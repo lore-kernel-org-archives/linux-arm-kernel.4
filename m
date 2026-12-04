@@ -2,74 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1F21606A692
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 19:43:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE037606A690
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 19:43:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nvTiXPrS;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GTUreTJv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lk6K9z3s;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kYDJY9yt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=SvY245d3SECscgS6GNlBwJGqVDqpb8JWNxnvfb3GMws=; b=nvTiXPrSV5Nmn0
-	2msJ/0nuSPxKiy2I8D0ZNtCrMsvt/qQSlmPgcdPDDITXD67IJO256Fifw0rnGH6+8pIbcIe/NlQ1A
-	BP1MUKd8JjG9E3Ws97B6NiHlIaixon7oOR1XC4DJQ/dSU4PL1p7E5ErPe/enBm4dj6VvBBUbZR6xh
-	R05PyAN2aXKuWUPYSnwwz9yKybfaPYT9MEGaUa/cJxK/dc0hfQj7BodDhzwc6WsYQFZvLgThjeH5D
-	+jH32VFMID1UUkDbFawsmvFy2hwiGP+NCT9p/EmLtcDgT1D2ysJ+x1WoK0npFeDlFO3afpMgYkIWK
-	jdzyeEMKAQOLVMzbkiZQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=U2Cgv9Y/OK5Kx0Yn8KGZgTgMq29CCv6oUf9KpUopeZU=; b=lk6K9z3sGhr3bSRR7nd21BsG9R
+	yfmXS5wph5Ev3PJbS4/df7geuiDD3cgnlXW3aRm3P1UthVMCQzZSJuOOGO8dTO55wSNnUDMubxvsH
+	WV0AEeKSLc2zDPCPyjBRr1vrBfZCu1Q2cWPyfoSZ3Gwv0PkmzFvVyDnYZBTG5PaJx+2qjOPasnbyS
+	GYThJtyrCzC/LNyde5GORU+iP0GcCiYDmPf2ET1WXiT7rphm8whRt2Q7eEsHG/cvbe0lp45xOPy8l
+	U0VnCyS+pmHKY3P/FEueuPcWa0Pkmxc6pbyDvPcK7e/uCdEFFq0y0074BA2F/CAqVj5NfT9f1c87K
+	Ut0arFsw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZZBh-00000001KcL-2i8y;
-	Fri, 04 Dec 2026 19:43:21 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZZAD-00000001KO1-0OJ1
+	id 1xZXoN-000000019cN-2bPz;
+	Fri, 04 Dec 2026 18:15:11 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZXo1-000000019a1-34Wc
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 19:42:45 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 88B3714BF;
-	Fri,  4 Dec 2026 11:41:44 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 18B503F9AB;
-	Fri,  4 Dec 2026 11:41:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796413307; bh=nLK9o6fcXLLxTC3WRSp7JTzwcCmBeUrrPi5lIHQX7Sg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=GTUreTJvUrzUzBkZ+i8+McaFlz9zYPCnR6WrR+wUjt8TFZg3IZZvisiDen6kJlXPQ
-	 PrgpJlBwiodeDZgSdj80wYSQ36R2Ay0TzfiSUuiWxkuZvAa1nA2itLwIUVCtX67SRC
-	 r5Wazwo/2UAsqT2A+d9n+lC+T85Pmm9jOMZaEszM=
-Message-ID: <8ba07015-aa6b-4d68-a455-f4695f520c8b@arm.com>
-Date: Fri, 4 Dec 2026 19:41:43 +0000
+	Fri, 04 Dec 2026 18:15:05 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id B78736299F;
+	Fri,  4 Dec 2026 18:14:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0B5E1F00A1C;
+	Fri,  4 Dec 2026 18:14:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796408088;
+	bh=U2Cgv9Y/OK5Kx0Yn8KGZgTgMq29CCv6oUf9KpUopeZU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kYDJY9ytSrdza3cxQ2GXgRQr/W7rwjzn4Pq5RNntv7+fF1tONF/6VgsmSME/yzT1f
+	 ZOkTATgjMI5lTp3UKMMXHZW9rwBToZayCkKA0wT3lz+xE1HMnbCKshstvXsyyyRVEg
+	 cIMsiylA+vBWCR4nfR0SXd6zTZP3FWLXilfipuCq9F5+KMJ9oFGqs4laJcSXGiewmh
+	 WTwah/oL//rfoyi55+334YwSznsapW7WDT/f6sCw6bvXzgEWp/aQzYoeDhW2ZOJc/E
+	 XvWj8MACUb9RBLzoU3MF/R7wBqK9qdSll/lBxstmgAWv2PRrai029bMMXTC5n++vqE
+	 4LjJLbNjA3LkA==
+Date: Fri, 4 Dec 2026 18:14:40 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Alexandru Elisei <alexandru.elisei@arm.com>
+Cc: maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, 
+	joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, 
+	yuzenghui@huawei.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+	will@kernel.org, mark.rutland@arm.com, linux-perf-users@vger.kernel.org, 
+	catalin.marinas@arm.com, james.clark@linaro.org
+Subject: Re: [RFC PATCH v7 13/28] KVM: arm64: Add SPE VCPU device attribute
+ to set the SPE device
+Message-ID: <axL4rayGF54n9Wpf@pazuzu>
+References: <20260903160623.315525-1-alexandru.elisei@arm.com>
+ <20260903160623.315525-14-alexandru.elisei@arm.com>
+ <auHUUHYtQXg0imDt@gremlin>
+ <awmdZLXCSa8fBtJw@raptor>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC v2 2/9] ACPI: Introduce IRQ methods for static fwnodes
-To: Lorenzo Pieralisi <lpieralisi@kernel.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Mark Rutland
- <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
- <tglx@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Danilo Krummrich <dakr@kernel.org>, Hanjun Guo <guohanjun@huawei.com>,
- Sudeep Holla <sudeep.holla@kernel.org>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Leo Yan <leo.yan@arm.com>
-Cc: linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev
-References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
- <20261130-acpi-static-table-irq-probe-defer-v2-2-7e854fe7aecd@kernel.org>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261130-acpi-static-table-irq-probe-defer-v2-2-7e854fe7aecd@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_114243_972784_CF19D632 
-X-CRM114-Status: GOOD (  26.75  )
-X-Spam-Score: -4.4 (----)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awmdZLXCSa8fBtJw@raptor>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,205 +74,479 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 30/11/2026 8:54 am, Lorenzo Pieralisi wrote:
-> To describe and map GSIs for firmware nodes created out of ACPI static
-> table entries in a uniform way later than at static tables parsing time,
-> it is required to store GSI data (number, trigger/polarity and name) in
-> the ACPI static fwnode for late retrieval.
-> 
-> Define an ACPI static fwnode structure and add to it data that can store
-> GSI number/flag/names to describe GSIs and their trigger mode/polarity,
-> and implement irq_get()/property_read_string_array() callbacks for static
-> fwnodes so that core code can retrieve and map IRQs for ACPI static fwnodes
-> in standard manner.
-> 
-> Signed-off-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
-> ---
-> Cc: Bartosz Golaszewski <brgl@kernel.org>
-> Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-> Cc: "Rafael J. Wysocki" <rafael@kernel.org>
-> ---
->   drivers/acpi/property.c | 41 ++++++++++++++++++++++++++++-
->   include/linux/acpi.h    | 68 +++++++++++++++++++++++++++++++++++++++++++------
->   2 files changed, 100 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/acpi/property.c b/drivers/acpi/property.c
-> index 8ee5a1f0eb48..4df29c725e44 100644
-> --- a/drivers/acpi/property.c
-> +++ b/drivers/acpi/property.c
-> @@ -1766,7 +1766,46 @@ static int acpi_fwnode_irq_get(const struct fwnode_handle *fwnode,
->   
->   DECLARE_ACPI_FWNODE_OPS(acpi_device_fwnode_ops);
->   DECLARE_ACPI_FWNODE_OPS(acpi_data_fwnode_ops);
-> -const struct fwnode_operations acpi_static_fwnode_ops;
-> +
-> +static int acpi_static_fwnode_read_string_array(const struct fwnode_handle *fwnode,
-> +						const char *propname,
-> +						const char **val, size_t nval)
-> +{
-> +	const struct acpi_static_fwnode *node = container_of(fwnode,
-> +						struct acpi_static_fwnode, fwnode);
+On Fri, Nov 27, 2026 at 03:10:28PM +0000, Alexandru Elisei wrote:
+> Hi Lorenzo,
+>
+> On Wed, Oct 28, 2026 at 01:11:54PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > On Thu, Sep 03, 2026 at 05:06:08PM +0100, Alexandru Elisei wrote:
+> > > To support systems where there is more than one SPE instance, or where not
+> > > all the PEs have SPE, add KVM_ARM_VCPU_SPE_CTRL(KVM_ARM_VCPU_SPE_ID) for
+> > > userspace to set the SPE instance it wants the virtual machine to use.
+> > > Similar to the PMU, it is entirely up to userspace to make sure the VCPUs
+> > > are run only on the physical CPUs which share this SPE instance.
+> >
+> > OK but this is enforced by KVM right? So while it's up to userspace to
+> > ensure affinity, this is checked for and if the user gets it wrong KVM will
+> > bail AFAICT?
+>
+> Yes.
+>
+> >
+> > So I'd probably add something here about what happens if you don't do this
+> > - i.e. 'this is checked on vCPU load via kvm_arch_vcpu_load(), and if the
+> > CPU does not share the SPE instance specified, KVM will eventually error
+> > out to userspace.'
+>
+> Ok.
+>
+> >
+> > >
+> > > If the ioctl is called for multiple VCPUs, userspace must use the same
+> > > SPE identifier for each of the VCPUs.
+> > >
+> > > Signed-off-by: Alexandru Elisei <alexandru.elisei@arm.com>
+> > > ---
+> > >  Documentation/virt/kvm/devices/vcpu.rst | 32 +++++++++
+> > >  arch/arm64/include/asm/kvm_host.h       |  4 ++
+> > >  arch/arm64/include/asm/kvm_spe.h        | 19 ++++++
+> > >  arch/arm64/include/uapi/asm/kvm.h       |  1 +
+> > >  arch/arm64/kvm/arm.c                    | 43 ++++++++++++
+> > >  arch/arm64/kvm/pmu-emul.c               | 11 ++-
+> > >  arch/arm64/kvm/spe.c                    | 90 +++++++++++++++++++++++++
+> > >  7 files changed, 198 insertions(+), 2 deletions(-)
+> > >
+> > > diff --git a/Documentation/virt/kvm/devices/vcpu.rst b/Documentation/virt/kvm/devices/vcpu.rst
+> > > index d30b2f7fec9a..d60dd1daa67f 100644
+> > > --- a/Documentation/virt/kvm/devices/vcpu.rst
+> > > +++ b/Documentation/virt/kvm/devices/vcpu.rst
+> > > @@ -329,3 +329,35 @@ Specifies the Profiling Buffer management interrupt number. The interrupt number
+> > >  must be a PPI and the interrupt number must be the same for each VCPU. Arm
+> > >  recommends 21 as the interrupt number. SPE virtualization requires an in-kernel
+> > >  vGIC implementation.
+> > > +
+> > > +5.2 ATTRIBUTE: KVM_ARM_VCPU_SPE_ID
+> > > +------------------------------------------
+> > > +
+> > > +:Parameters: in kvm_device_attr.addr the address to an int representing the SPE
+> > > +             identifier.
+> > > +
+> > > +:Returns:
+> >
+> > Hmm this is a nit obviously but this is inconsistent from the previous doc
+> > edit which uses 'Returns:' so I think better to choose one and stick with
+> > it :)
+>
+> I have chosen 'Returns:'.
+>
+> >
+> > > +
+> > > +	 =======  =========================================================
+> > > +	 -EBUSY   Virtual machine has already run
+> > > +	 -EFAULT  Error accessing the SPE identifier
+> > > +	 -EINVAL  A different SPE instance already assigned, or no physical
+> > > +                  CPUs found
+> >
+> > With the introduction of kvm_update_supported_cpus() and PMU also using
+> > that, I think you need to add an -EINVAL line to the PMU doc entry too.
+>
+> Will do.
 
-Perhaps a to_acpi_static_node() macro to save undue repetition?
+Thanks for all the above!
 
-> +	unsigned int i;
-> +
-> +	if (strcmp(propname, "interrupt-names") || !node->irq_count || !node->irqs[0].name)
-> +		return -EINVAL;
-> +
-> +	if (!val)
-> +		return node->irq_count;
-> +
-> +	nval = min_t(size_t, nval, node->irq_count);
-> +
-> +	for (i = 0; i < nval; i++)
-> +		val[i] = node->irqs[i].name;
-> +
-> +	return nval;
-> +}
-> +
-> +int acpi_static_fwnode_irq_get(const struct fwnode_handle *fwnode, unsigned int index)
-> +{
-> +	const struct acpi_static_fwnode *node = container_of(fwnode,
-> +						struct acpi_static_fwnode, fwnode);
-> +	const struct acpi_static_irq *irq;
-> +
-> +	if (index >= node->irq_count)
-> +		return -ENXIO;
-> +
-> +	irq = &node->irqs[index];
-> +	return acpi_register_gsi(NULL, irq->gsi, irq->trigger, irq->polarity);
-> +}
-> +
-> +const struct fwnode_operations acpi_static_fwnode_ops = {
-> +	.property_read_string_array = acpi_static_fwnode_read_string_array,
-> +	.irq_get = acpi_static_fwnode_irq_get,
-> +};
->   
->   bool is_acpi_device_node(const struct fwnode_handle *fwnode)
->   {
-> diff --git a/include/linux/acpi.h b/include/linux/acpi.h
-> index 9d3f039ebd94..8a4d218841c2 100644
-> --- a/include/linux/acpi.h
-> +++ b/include/linux/acpi.h
-> @@ -64,17 +64,58 @@ static inline acpi_handle acpi_device_handle(struct acpi_device *adev)
->   #define ACPI_HANDLE_FWNODE(fwnode)	\
->   				acpi_device_handle(to_acpi_device_node(fwnode))
->   
-> -static inline struct fwnode_handle *acpi_alloc_fwnode_static(void)
-> -{
-> -	struct fwnode_handle *fwnode;
->   
-> -	fwnode = kzalloc_obj(struct fwnode_handle);
-> -	if (!fwnode)
-> +struct acpi_static_irq {
-> +	u32 gsi;
-> +	u8 trigger;
-> +	u8 polarity;
-> +	const char *name;
-> +};
-> +
-> +struct acpi_static_fwnode {
-> +	struct fwnode_handle fwnode;
-> +	unsigned int irq_count;
-> +	unsigned int nr_irqs;
+>
+> >
+> > > +	 -ENXIO   SPE not supported or not properly configured, or the SPE
+> > > +                  module not loaded
+> > > +	 -ENODEV  KVM_ARM_VCPU_HAS_SPE VCPU feature not set
+> >
+> > Should be KVM_ARM_VCPU_SPE? Looking back I think you also typo'd this in
+> > the previous commit? Very easily done obviously :P
+>
+> Yeah, I kept going back and forth on the names.
 
-It took me a while to grasp why both of these and how they're 
-different... Might it be neater to just require callers to explicitly 
-pass an index to acpi_static_fwnode_add_irq()? Given that the 
-corresponding get_irq can equally look up by name or index, it's 
-arguably a bit weird that one is based purely on the data passed by the 
-provider, while the other is implicitly dependent on the order in which 
-they did so.
+Thanks, yeah it's very understandable! :)
 
-In fact having a bit more determinism here could even be considered an 
-improvement, since currently if an IORT consumer thought they could look 
-up a particular SMMUv3 interrupt by index based on the clear order in 
-the node structure, they may well get a surprise.
+>
+> >
+> > > +	 =======  =========================================================
+> > > +
+> > > +Required.
+> > > +
+> > > +Request that the VCPU uses the specified SPE instance. The SPE identifier can be
+> > > +read from the 'type' file for the desired SPE instance under /sys/devices (or,
+> > > +equivalent, /sys/bus/event_source). Must be set for at least one VCPU, in which
+> > > +case all the other VCPUs will use the same SPE instance. Once a SPE instance has
+> > > +been set, attempting to set a different one will result in an error.
+> > > +
+> >
+> > I think you need a paragraph here to explain that you must ensure that
+> > physical CPUs assigned to vCPUs must share the same SPE instance, and
+> > failing to do so will result in KVM returning an error when the vCPU is
+> > attempted to be run.
+>
+> Ok.
+>
+> >
+> > > +Similar to KVM_ARM_VCPU_PMU_V3_CTRL(KVM_ARM_VCPU_PMU_SET_PMU), userspace is
+> > > +responsible for making sure that the VCPU is run only on physical CPUs which
+> > > +share the specified SPE instance. If the VCPU has a PMU assigned, and there are
+> >
+> > I think the 'userspace is responsible for making sure that the VCPU is run
+> > only on physical CPUs which share the specified SPE instance' bit can be
+> > hoisted into the suggested paragraph above, leaving this one to focus on
+> > SPE/PMU interactions.
+> >
+> > And I think the SPE-specific bit shouldn't mention a similarity to PMU, I
+> > think that's confusing in itself.
+>
+> Ok.
+>
+> >
+> > > +no physical CPUs which share the same SPE and PMU instance, an error is
+> > > +returned.
+> >
+> > This is overall unclear I think. It starts with 'similar to PMU' then
+> > mentions an actual interaction between PMU/SPE. So, as above, I suggest
+> > separating these two out.
+> >
+> > And here I think you should be a lot clearer about that PMU/SPE
+> > interaction, something like:
+> >
+> > "Both SPE and PMU restrict supported physical CPUs to the subset which
+> > share the selected SPE or PMU instance.
+> >
+> > If both are selected, the subsets must overlap, otherwise there would be no
+> > physical CPU on which the vCPUs could run.
+> >
+> > If this happens, whichever of KVM_ARM_VCPU_SPE_ID or
+> > KVM_ARM_VCPU_PMU_V3_SET_PMU specified it returns -EINVAL.
+> >
+> > Note that the default PMU selected by KVM is not taken into account by this
+> > check, it only applies when a specific PMU instance has been selected via
+> > KVM_ARM_VCPU_PMU_V3_SET_PMU."
+>
+> Ok.
 
-Thanks,
-Robin.
+Thanks for this + the above!
 
-> +	struct acpi_static_irq irqs[];
-> +};
-> +
-> +int acpi_static_fwnode_irq_get(const struct fwnode_handle *fwnode,
-> +			       unsigned int index);
-> +
-> +static inline struct fwnode_handle *acpi_alloc_fwnode_static_irqs(unsigned int nr_irqs)
-> +{
-> +	struct acpi_static_fwnode *node;
-> +
-> +	node = kzalloc(struct_size(node, irqs, nr_irqs), GFP_KERNEL);
-> +	if (!node)
->   		return NULL;
->   
-> -	fwnode_init(fwnode, &acpi_static_fwnode_ops);
-> +	fwnode_init(&node->fwnode, &acpi_static_fwnode_ops);
-> +	node->nr_irqs = nr_irqs;
->   
-> -	return fwnode;
-> +	return &node->fwnode;
-> +}
-> +
-> +static inline struct fwnode_handle *acpi_alloc_fwnode_static(void)
-> +{
-> +	return acpi_alloc_fwnode_static_irqs(0);
-> +}
-> +
-> +static inline void acpi_static_fwnode_add_irq(struct fwnode_handle *fwnode,
-> +					      u32 gsi, u8 trigger, u8 polarity,
-> +					      const char *name)
-> +{
-> +	struct acpi_static_fwnode *node = container_of(fwnode,
-> +					  struct acpi_static_fwnode, fwnode);
-> +	struct acpi_static_irq *irq;
-> +
-> +	if (WARN_ON(node->irq_count >= node->nr_irqs))
-> +		return;
-> +	irq = &node->irqs[node->irq_count++];
-> +	irq->gsi = gsi;
-> +	irq->trigger = trigger;
-> +	irq->polarity = polarity;
-> +	irq->name = name;
->   }
->   
->   static inline void acpi_free_fwnode_static(struct fwnode_handle *fwnode)
-> @@ -82,7 +123,7 @@ static inline void acpi_free_fwnode_static(struct fwnode_handle *fwnode)
->   	if (WARN_ON(!is_acpi_static_node(fwnode)))
->   		return;
->   
-> -	kfree(fwnode);
-> +	kfree(container_of(fwnode, struct acpi_static_fwnode, fwnode));
->   }
->   
->   static inline bool has_acpi_companion(struct device *dev)
-> @@ -890,6 +931,17 @@ static inline bool is_acpi_device_node(const struct fwnode_handle *fwnode)
->   	return false;
->   }
->   
-> +static inline bool is_acpi_static_node(const struct fwnode_handle *fwnode)
-> +{
-> +	return false;
-> +}
-> +
-> +static inline int acpi_static_fwnode_irq_get(const struct fwnode_handle *fwnode,
-> +					     unsigned int index)
-> +{
-> +	return -ENXIO;
-> +}
-> +
->   static inline struct acpi_device *to_acpi_device_node(const struct fwnode_handle *fwnode)
->   {
->   	return NULL;
-> 
+>
+> >
+> > > diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+> > > index e7332bd82bf3..10fa223bdbda 100644
+> > > --- a/arch/arm64/include/asm/kvm_host.h
+> > > +++ b/arch/arm64/include/asm/kvm_host.h
+> > > @@ -382,6 +382,7 @@ struct kvm_arch {
+> > >  	 */
+> > >  	unsigned long *pmu_filter;
+> > >  	struct arm_pmu *arm_pmu;
+> > > +	struct kvm_spe kvm_spe;
+> >
+> > I think we can do away with the kvm_ prefix on the value name?
+>
+> I don't see a reason to change it.
 
+It's a nit really, kvm->arch.kvm_spe.spe_dev seems like a mouthful.
+
+>
+> This is an **RFC**, and I would rather we focus on the general approach and on
+> correctness, and leave variable name changes that propagate to almost all
+> remaining patches for when the series stabilizes.
+
+The intent of me reviewing this thoroughly is to get it into non-RFC shape as
+per the cover letter thread :)
+
+I am hoping to save you work in reiterations by dedicating a lot of time to at
+least one really pedantic run-through.
+
+But as above, that's a nit and not the most important thing in the world :)
+
+
+>
+> >
+> > > +};
+> >
+> > This looks a little silly as a one field struct, but presumably because you
+> > add more later. I think worth saying so in the commit message?
+>
+> I don't think it's worth it.
+
+OK!
+
+>
+> >
+> > > +
+> > >  struct kvm_vcpu_spe {
+> > >  	int irq_num;		/* Buffer management interrupt number */
+> > >  };
+> > > @@ -20,10 +25,17 @@ bool kvm_supports_spe(void);
+> > >  #define vcpu_has_spe(vcpu)					\
+> > >  	(vcpu_has_feature(vcpu, KVM_ARM_VCPU_SPE))
+> > >
+> > > +void kvm_spe_destroy_vm(struct kvm *kvm);
+> >
+> > This naming feels weird, reads to me like 'spe, destroy the vm' which is
+> > probably not the intent :P
+>
+> I see your point.
+>
+> >
+> > Maybe just kvm_spe_destroy()?
+>
+> I have changed it to kvm_destroy_vm_spe(kvm).
+
+Thanks!
+
+> > > diff --git a/arch/arm64/include/uapi/asm/kvm.h b/arch/arm64/include/uapi/asm/kvm.h
+> > > index b9e5019181eb..8ffa3e89d38c 100644
+> > > --- a/arch/arm64/include/uapi/asm/kvm.h
+> > > +++ b/arch/arm64/include/uapi/asm/kvm.h
+> > > @@ -448,6 +448,7 @@ enum {
+> > >  #define   KVM_ARM_VCPU_PVTIME_IPA	0
+> > >  #define KVM_ARM_VCPU_SPE_CTRL		3
+> > >  #define   KVM_ARM_VCPU_SPE_IRQ		0
+> > > +#define   KVM_ARM_VCPU_SPE_ID		1
+> > >
+> > >  /* KVM_IRQ_LINE irq field index values */
+> > >  #define KVM_ARM_IRQ_VCPU2_SHIFT		28
+> > > diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+> > > index 763b102dc51f..132df44c3088 100644
+> > > --- a/arch/arm64/kvm/arm.c
+> > > +++ b/arch/arm64/kvm/arm.c
+> > > @@ -336,6 +336,8 @@ void kvm_arch_destroy_vm(struct kvm *kvm)
+> > >  	kfree(kvm->arch.sysreg_masks);
+> > >  	kvm_destroy_vcpus(kvm);
+> > >
+> > > +	kvm_spe_destroy_vm(kvm);
+> > > +
+> > >  	kvm_unshare_hyp(kvm, kvm + 1);
+> > >
+> > >  	kvm_arm_teardown_hypercalls(kvm);
+> > > @@ -612,6 +614,47 @@ void kvm_arch_vcpu_unblocking(struct kvm_vcpu *vcpu)
+> > >
+> > >  }
+> > >
+> > > +int kvm_update_supported_cpus(struct kvm *kvm, cpumask_t *pmu_cpus,
+> > > +			      cpumask_t *spe_cpus)
+> >
+> > This interface is really awkward - it's unclear whether you need to pass
+> > one + other NULL, or both, and what happens in each situation.
+>
+> Yeah, it's not great, I'll try to make it better.
+
+Thanks!
+
+>
+> >
+> > And it turns out that actually you should only specify one of them with the
+> > other NULL as it stands.
+> >
+> > It seems to me SPE vs. PMU is just immaterial here, and you should simply
+> > have:
+> >
+> > int kvm_restrict_supported_cpus(struct kvm *kvm, const cpumask_t *mask)
+> > {
+> > 	lockdep_assert_held(&kvm->arch.config_lock);
+> >
+> > 	if (!cpumask_intersects(kvm->arch.supported_cpus, mask))
+> > 		return -EINVAL;
+> >
+> > 	cpumask_and(kvm->arch.supported_cpus, kvm->arch.supported_cpus, mask);
+> > 	return 0;
+> > }
+> >
+> > Then all the complexity goes away.
+> >
+> > I think it's then simplest to simply disallow re-selection for both SPE and
+> > PMU, returning -EBUSY if they're already selected.
+> >
+> > That way it's very clear-cut - you set these once and only once.
+>
+> I don't think it's a good idea to introduce a potentially userspace breaking
+> change because you don't like the code.
+
+Ack on the uAPI bit, perhaps not worth fiddling about with something that
+might be relied upon.
+
+>
+> If you feel strongly about it, you can send a patch right now to forbid
+> userspace from changing the PMU.
+
+:)))
+
+But I think we can still do better than an allocation/goto/etc. etc.
+
+So adapting the above something like:
+
+int kvm_set_supported_cpus(struct kvm *kvm, const struct cpumask *cpus,
+                           const struct cpumask *other)
+{
+	lockdep_assert_held(&kvm->arch.config_lock);
+
+	if (!other) {
+		cpumask_copy(kvm->arch.supported_cpus, cpus);
+		return 0;
+	}
+
+	if (!cpumask_intersects(cpus, other))
+		return -EINVAL;
+
+	cpumask_and(kvm->arch.supported_cpus, cpus, other);
+	return 0;
+}
+
+...
+
+/* PMU: recompute, so selecting a new PMU keeps working */
+ret = kvm_set_supported_cpus(kvm, &arm_pmu->supported_cpus,
+		kvm_spe_cpus(kvm));	/* NULL if no SPE device */
+
+...
+
+/* SPE: set once so subset whatever is there */
+ret = kvm_set_supported_cpus(kvm, &spe_pmu->supported_cpus,
+		kvm->arch.supported_cpus);
+
+Which I think should cover everything off?
+
+And also it means there's no longer an -ENOMEM to worry about or document
+here which is nice :) and I think the sashiko cpumask_var_t issue is
+resolved by it too.
+
+>
+> [..]
+> >
+> > > +
+> > >  static int kvm_arm_pmu_v3_set_pmu(struct kvm_vcpu *vcpu, int pmu_id)
+> > >  {
+> > >  	struct kvm *kvm = vcpu->kvm;
+> > > @@ -1104,8 +1109,11 @@ static int kvm_arm_pmu_v3_set_pmu(struct kvm_vcpu *vcpu, int pmu_id)
+> > >  				break;
+> > >  			}
+> > >
+> > > +			ret = kvm_pmu_update_supported_cpus(kvm, &arm_pmu->supported_cpus);
+> > > +			if (ret)
+> > > +				break;
+> > >  			kvm_arm_set_pmu(kvm, arm_pmu);
+> > > -			cpumask_copy(kvm->arch.supported_cpus, &arm_pmu->supported_cpus);
+> > > +
+> >
+> > Looks like a stray extra line here?
+>
+> Fixed.
+>
+> >
+> > >
+> > >  			/*
+> > >  			 * Since a specific PMU is explicitly selected,
+> > > @@ -1117,7 +1125,6 @@ static int kvm_arm_pmu_v3_set_pmu(struct kvm_vcpu *vcpu, int pmu_id)
+> > >  				kvm->arch.pmmir_slots =
+> > >  					FIELD_GET(ARMV8_PMU_SLOTS,
+> > >  						  arm_pmu->reg_pmmir);
+> > > -			ret = 0;
+> >
+> > I guess because you assign ret above (and if non-zero bail) you don't need
+> > to reset here, but probably worth keeping just to be really clear as to
+> > intent?
+>
+> Ok.
+
+Thanks for above bits! :)
+
+> > > +{
+> > > +	struct arm_spe_pmu *spe_pmu;
+> > > +
+> > > +	guard(mutex)(&spe_pmus_lock);
+> > > +
+> > > +	spe_pmu = kvm->arch.kvm_spe.spe_pmu;
+> > > +	if (!spe_pmu)
+> > > +		return;
+> > > +
+> > > +	module_put(spe_pmu->pmu.module);
+> >
+> > Does spe_pmus_lock (hopefully spe_instances_lock in future :P) need to be
+> > held over module_put()? Seems unnecessary.
+>
+> Looks alright to me.
+
+What is the lock protecting over module_put()? I thought only the spe_pmus list
+which isn't touched there is it?
+
+>
+> >
+> > > +}
+> > > +
+> > > +bool kvm_spe_pmu_set(struct kvm *kvm)
+> >
+> > See comments above re: naming.
+> >
+> > > +{
+> > > +	return !!kvm->arch.kvm_spe.spe_pmu;
+> >
+> > This !! is unnecessary. The conversion to bool handles it for you.
+>
+> Ok.
+
+Thanks!
+
+> > > +	struct spe_pmu_entry *entry;
+> > > +
+> > > +	if (kvm_vm_has_ran_once(kvm))
+> > > +		return -EBUSY;
+> > > +
+> > > +	guard(mutex)(&spe_pmus_lock);
+> > > +
+> > > +	list_for_each_entry(entry, &spe_pmus, link) {
+> > > +		if (entry->spe_pmu->pmu.type == spe_id) {
+> > > +			spe_pmu = entry->spe_pmu;
+> > > +			break;
+> > > +		}
+> > > +	}
+> > > +
+> > > +	if (!spe_pmu)
+> > > +		return -ENXIO;
+> > > +
+> > > +	existing_spe_pmu = kvm_spe->spe_pmu;
+> > > +	if (existing_spe_pmu) {
+> > > +		if (existing_spe_pmu != spe_pmu)
+> > > +			return -EINVAL;
+> >
+> > This really should be -EBUSY for consistency I think.
+>
+> Consistency with what?
+
+With how 'already configured, can't change it' errors are reported
+elsewhere. SET_PMU returns -EBUSY when a filter has been set for a
+different PMU, and this attribute itself returns -EBUSY once the VM has
+run, so this is inconsistent.
+
+It also matters for userspace to differentiate between failure states -
+EINVAL means both 'a different SPE device is already assigned' and 'no
+physical CPUs in common', returning -EBUSY for the first one solves that.
+
+> >
+> > Assuming you are on board with the suggested rework, I feel like this patch
+> > needs splitting up into:
+>
+> I'm not going to risk breaking userspace, and without that I don't see the need
+> to create a separate patch to introduce a one line helper.
+
+The suggested helper is >1 line and eliminates a bunch of code including
+allocation and a goto.
+
+With the suggested code above adapted to your uAPI comment it reduces ~48
+lines down to 16 and also eliminates an unnecessary allocation, and tricky
+failure paths as a result.
+
+Sorry if I didn't make it clear that this was the point of that!
+
+--
+Cheers, Lorenzo
 
