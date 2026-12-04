@@ -2,70 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D801606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 02:40:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA75F606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 02:43:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B/dMDMnL;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cx1+aBmR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P/QnYx6A;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aT9H47u1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
-	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mvHxDJmksnoGIpfDm1EhRiCcG62MBz9JFxomnlqzSAo=; b=B/dMDMnL6m8O7E
-	dVmDoFm6PNVkoSFcyw/EZ1VBKCMK7xkp3JtTnFrqwyJtOjPwhS+XlWWktoJ9MzvIfpbMaK0KCJBKw
-	EEc7vvRY3grh+Sj2d7CRv9urT6DeguB/yK76v6KCJVDepJFGuKcz9O4ILc9N1qNvGZnKt4CbvWapl
-	Iqq4JA65VWWLLsP6BtvqE9yzUCXmxs8tgebfOIwqPT4wk7f0pL1e2LO8PlST+YlMteQEA57rZnhg8
-	2hmaDQ6W5mZh1RpwnJG0W7My6IOuIQT0AXLCkSFsxdQzp292DxrDOb3+n9PaAXNGatUTMSDfkl+so
-	q71cwWfsWlD9REkV+mAA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=; b=P/QnYx6AOZPF3TLpzSm1z2mLx5
+	XK7+O5ostWVamOtsf6UBeaM4SvVEXEJJXk4kBiTSiwGHxtFv+a76i2EPOu8NmgVV2jwusI54SRfj9
+	vSHw0PGz+NZXLuf4+Ez9vjgvisfOpi062oH+4YWB4HwkbPg2LUWMH0JfbdkyPs0kRw5izYn3D41/M
+	k3erXmhteIMf79//1M5tKQ5k3rvWKJUz6nMPvDMk+4SYOy87Ux5d0c0jWEDtp9I4aEv2z4NMX6OYK
+	FDUuBOCKvniY7ZobFvJ5i3qMHR6R7LeFyf344RBO++qxnixUPOUsA7yQgIR+HGj8mq+6iqACoEKba
+	GDErKugg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZJDg-0000000GRoc-0VTR;
-	Fri, 04 Dec 2026 02:40:20 +0000
+	id 1xZJGE-0000000GS55-3FIH;
+	Fri, 04 Dec 2026 02:43:18 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZJDc-0000000GRnB-2zfp
+	id 1xZJG1-0000000GS3w-1sVi
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 02:40:17 +0000
+	Fri, 04 Dec 2026 02:42:46 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E3F1E621F8;
-	Fri,  4 Dec 2026 02:40:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAB6B1F000C2;
-	Fri,  4 Dec 2026 02:40:15 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id CAC2460626;
+	Fri,  4 Dec 2026 02:42:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 649981F000CE;
+	Fri,  4 Dec 2026 02:42:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796352015;
-	bh=mvHxDJmksnoGIpfDm1EhRiCcG62MBz9JFxomnlqzSAo=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=cx1+aBmR+CyeE6b9YNwW+a9silAzW/ZhW6/dGv/GFrcLeuRSUV0u2Ubx1xme0KR0W
-	 9sl323OQSA/tqFVjeSdauHwOfuQ6Fde5/g08EPUzK5Forr8iSt86FZFgPJLkZslvl5
-	 3KXUvo1CJzDR9m/yu2l4rI8pzKLWen15wp4nw+511RYCR3JuLdY7HTOwAnb3U2BEmD
-	 kD5q6eUaHEDHzXFlf4je/LKTcDYcXJIjdHWDHniUel4ZYVOpoNlmZ/6iz4AThbgCU3
-	 bKhSSOSLyBY7AJ++XJDL7PUQWAAb58ChB4iSQ+Q8SwP9DAmlkPRdUv9rq/tVzdczB+
-	 N9ot+v1YH9F2A==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 9D5333924A6F;
-	Fri,  4 Dec 2026 02:40:15 +0000 (UTC)
+	s=k20260515; t=1796352163;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=aT9H47u1tBhFBiDIyyv5VWS0rReCj6RF5Z/iuwwZw4fNUqzy8naHSrEbthy7oeqa7
+	 aTEdoMM3PZa1vO2k06Fy2N05ykyd2rzBTCNWh6fnzao4yPcG9kzJZoDb9oC7e036Iv
+	 3ObtlyQgE210ZLdG3A2agaFlqGg2iS7x5Q/xF2xZBQCPw+LjSisc1/9wMAUrDuKUWJ
+	 exGpJ+iGYbjcuF/D6srE78f/wwKvrxfmoIKfUBTiwZKCgl0HtWo6PH0lUGBts6qE5+
+	 WWxIlzE2BZG/RpWQ1M4hYWBZK2pbGDXo0+opQ4pQ1so8F8dda33tkv1XZAWJj36CQx
+	 fwZLPbBpKgh+Q==
+From: netdev-bot+sinfo@kernel.org
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: netdev@vger.kernel.org, Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>,
+ LABBE Corentin <clabbe.montjoie@gmail.com>,
+ Willem de Bruijn <willemb@google.com>, Nicolai Buchwitz <nbb@tipi-net.de>,
+ Jakub Kicinski <kuba@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH net-next v4 0/5] net: stmmac: support ethtool rx-all on sun8i
+Date: Fri, 04 Dec 2026 02:42:41 +0000
+Message-ID: <179635216184.3305.6004264509964039731@kernel.org>
+In-Reply-To: <20261203-submit-sun8i-rxall-v1-v4-0-af22aec6ae13@gmail.com>
+References: <20261203-submit-sun8i-rxall-v1-v4-0-af22aec6ae13@gmail.com>
+Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2] net: ethernet: cortina: Use
- devm_clk_get_enabled() in gemini_ethernet_port_probe()
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: <179635201453.779478.5221702166865365006.git-patchwork-notify@kernel.org>
-Date: Fri, 04 Dec 2026 02:40:14 +0000
-References: <ecbd05cf-9dca-4901-b38a-897c1fc3dbb2@web.de>
-In-Reply-To: <ecbd05cf-9dca-4901-b38a-897c1fc3dbb2@web.de>
-To: Markus Elfring <Markus.Elfring@web.de>
-Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- andrew+netdev@lunn.ch, christophe.jaillet@wanadoo.fr, error27@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, ulli.kroll@googlemail.com,
- kuba@kernel.org, julia.lawall@inria.fr, linusw@kernel.org,
- mirq-linux@rere.qmqm.pl, pabeni@redhat.com, linux-kernel@vger.kernel.org,
- kernel-janitors@vger.kernel.org, andriy.shevchenko@linux.intel.com,
- festevam@gmail.com, f.fainelli@gmail.com, Frank.Li@kernel.org,
- tobias.waldvogel@gmail.com
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,38 +77,29 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello:
+Hi!
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-On Sun, 29 Nov 2026 10:33:48 +0100 you wrote:
-> From: Markus Elfring <elfring@users.sourceforge.net>
-> Date: Sun, 29 Nov 2026 09:42:18 +0100
-> 
-> Replace the combination of devm_clk_get() and clk_prepare_enable()
-> by a devm_clk_get_enabled() call.
-> Delete a clk_disable_unprepare() call on an error handling path
-> and in the implementation of the function “gemini_port_remove”.
-> Drop the label “unprepare”.
-> 
-> [...]
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-Here is the summary with links:
-  - [net-next,v2] net: ethernet: cortina: Use devm_clk_get_enabled() in gemini_ethernet_port_probe()
-    https://git.kernel.org/netdev/net-next/c/7ac1e515a774
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-You are awesome, thank you!
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
 
