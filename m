@@ -2,73 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC818606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 14:23:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54C2D606A337
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 14:28:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LAR2Vqjh;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l4T+9LdB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YE3baE1G;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eq6VPD3o
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=j83ZGRoy6iPo/AZUhvOjdubpa6DbQ2Yolbow0/Z3Xlk=; b=LAR2VqjhXhzVYx
-	T4ylI/o2k7SC54GSm0bdN6PMSK9l+LcjvAJ5zePSt/enDcOePf1NE229hYyhPt8ESzpnARX+4gOAP
-	+KQovPOOeJC+vFsslMFaKVhCAsfjKvKCgwy2HLGH9qZhQQWT1zFBvqqLnTX8LVbeIhEUSE+hgENFw
-	4QoCdfoVbpxXR7fcKSUZqrv3jsrCIkJnPz9swebIWYvP++/DXJ9SkDrWu5C+ljWDnifPysAmdLkPO
-	U1CMZh/nCjTCk67Lk1+ZtQabBaw8PpbNpygKbqgmHvmAOpmFXP5F6qftAZvK9RvCbRpZ8H3Mt042B
-	7Cm4aRKRSyzMw4fxWlAQ==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=KVQ9fcpsCs0g1SzKP2wr2iIbb89AlsiWgFf/O30kXr8=; b=YE3baE1GKP+axk/szc4Kc2D4E0
+	irNQzNCvc8rjsVBvSJUkzY0kqCcFH1OpG4XuHCLLrkLPRzQlOFayRqavAE0GTEwkpTONtQNUGkkj2
+	MggpcToENnve15He/MEETcSzWJUYW7YwtYwA49l/qkkjTWtHQwtfMB9hl45C8WyUTCbbAXDBllIEE
+	kqfpJdvuiVrgua2yg2dOoBIf9QY1+Yb0eomhOsm/7hSB7X9/SlemzAxWeO00o79MZVeU5pUxgZB0T
+	ZpCdp0sAlJv6roL5KvPKYVXZxPJgukVpieVh7QC7qPd5va7wv3O1avwcTCoCPLhVSTSRUmJbIzF55
+	JUJchLGQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZUC3-00000000YuF-45Wt;
-	Fri, 04 Dec 2026 14:23:23 +0000
-Received: from out-114.mta1.migadu.com ([2001:41d0:203:375::72] helo=mta1.migadu.com)
+	id 1xZUGb-00000000ZtP-1IeJ;
+	Fri, 04 Dec 2026 14:28:05 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZUBQ-00000000Yph-0TLY
+	id 1xZUGW-00000000Zsd-1nBs
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 14:23:22 +0000
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=GdI3nz+eBJ9DBw3y9zOS+Rr9vMMPnVU07iAbOplCsZ0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796394147; v=1; x=1796998947;
- b=l4T+9LdBkLimz6/n81DjbIorJ2dvjQnbDD0rOIpEFaur7ciDtCP64GxmYUYnyoSG70xLax8d
- bHqpzJCmdP5tyh84KfiS+mcJD+3XJvhHeCGIeqnJS0XWnS0v05drtZjqtYJ/HUUgoal06ih6Ipi
- qMoly/u5O2kt9V4yJzPHxseE=
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id f4488cb974964e83;
-	Fri, 04 Dec 2026 14:22:27 +0000
-X-Mizu-Trace-ID: f4488cb974964e83
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <0220d594-041c-41f7-b8ba-84cfaffda1af@linux.dev>
-Date: Fri, 4 Dec 2026 14:22:26 +0000
+	Fri, 04 Dec 2026 14:28:04 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id C86A145D02;
+	Fri,  4 Dec 2026 14:27:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FEA61F00897;
+	Fri,  4 Dec 2026 14:27:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796394479;
+	bh=KVQ9fcpsCs0g1SzKP2wr2iIbb89AlsiWgFf/O30kXr8=;
+	h=From:To:Cc:Subject:Date;
+	b=Eq6VPD3oVjllxT1GrQE9ftaWngGny7Nh0LbSoARvrg8MPj+ROW0c+gS5gewhysjv9
+	 XmOmDueBFMoaLZtFbWi847H9JQjP3yeo6Bhgq7gvWsMzL6OVeDvzhLmxc568nqYKMj
+	 AZvJyztHiOEQ6oN0q37UA4ZSxcZhTgJtsRCpxyseuZ3kv3s2ZvOlsfYt8ay65/6DmV
+	 b5/s3jMsxC31EXMP8+fR9Q5XfzzYh90WR17NMssLQis9zi5K9e7QLkrHjrkDb9/d1F
+	 qtfNuyr24/4EsbJNW0HtzGuuN7IlvJ5/DoWDvXbVUAJ0+AC0zp3NWkDKPBlfU2Pfnx
+	 3UOsBFBVy0RbQ==
+From: Jisheng Zhang <jszhang@kernel.org>
+To: Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Lee Jones <lee@kernel.org>
+Cc: devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-clk@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	mfd@lists.linux.dev,
+	Richard GENOUD <richard.genoud@posteo.net>
+Subject: [PATCH v4 00/13] arm64: add Synaptics SL2610 SoCs and RDK boards
+Date: Fri,  4 Dec 2026 22:07:13 +0800
+Message-ID: <20261204140732.31223-1-jszhang@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache on
- user fault
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Marc Zyngier <maz@kernel.org>,
- Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
- Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
- <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>,
- Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Christoffer Dall <christoffer.dall@linaro.org>,
- Jintack Lim <jintack.lim@linaro.org>, Leonardo Bras <leo.bras@arm.com>,
- Wei-Lin Chang <weilin.chang@arm.com>, Yanan Wang <wangyanan55@huawei.com>
-Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
-Content-Language: en-US
-From: Usama Arif <usama.arif@linux.dev>
-In-Reply-To: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_062245_485528_92F3AA46 
-X-CRM114-Status: GOOD (  37.22  )
-X-Spam-Score: -2.1 (--)
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,130 +82,154 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Add initial support for the Synaptics SL261X SoCs and corresponding
+RDK boards.
 
+The SL261X SoCs include five pin-to-pin compatible SoCs: SL2611, SL2613,
+SL2615, SL2617, and SL2619.
 
-On 03/12/2026 10:45, Lorenzo Stoakes (ARM) wrote:
-> The S2 user fault path tops up the MMU memcache (used for page table
-> pre-allocation as the point at which page tables are installed may not
-> allocate) except when:
-> 
-> * It's a permission fault AND
-> * dirty page logging is disabled AND
-> * pKVM is disabled
-> 
-> At which point it is assumed no page table will be allocated.
-> 
-> However this is not safe - if the mapping size differs from that at which
-> the permission fault was taken, we must install a new mapping, which may
-> require a page table. This can happen when:
-> 
-> * A guest hypervisor replaces a block in its own S2 with a table without
->   issuing a TLBI (likely due to a bug) - the shadow S2 mapping size is
->   clamped to that of the guest's S2, so the shadow block has to be
->   collapsed.
-> 
-> * A guest hypervisor does issue the TLBI, but races with another vCPU
->   which has already taken a permission fault on the shadow block.
-> 
-> * Nested virtualisation isn't in use at all, but the VMM replaces a THP
->   with 64K hugetlb pages while a permission fault on it is in flight.
-> 
-> With the memcache empty, kvm_mmu_memory_cache_alloc() hits its
-> guest-triggerable WARN_ON(!nobjs) and falls back to a GFP_ATOMIC allocation
-> under mmu_lock, with a BUG_ON() if that fails.
-> 
-> Therefore, top up the memcache unconditionally. This is cheap, as the top
-> up does nothing if the cache already holds enough objects.
-> 
-> Note that dirty logging had a similar issue, addressed in
-> commit 56fd1fc526e6 ("KVM: arm64: Top up stage-2 memcache for dirty
-> logging faults").
-> 
-> Local testing with dirty logging disabled indicated no performance
-> impact.
-> 
-> kvm_page_table_test was modified to take 65,536 permission faults with
-> dirty logging disabled, and run on an Apple M2 with the kernel under test
-> running as an NV guest. The median time across ~70 runs was 1.059s without
-> this patch and 1.062s with it.
-> 
-> A control stage in the same runs, whose code this patch does not touch,
-> showed a similar level of variation so this is clearly within noise levels.
-> 
-> Fixes: 7d894834a305 ("KVM: arm64: Add usage of stage 2 fault lookup level in user_mem_abort()")
-> Fixes: fd276e71d1e7 ("KVM: arm64: nv: Handle shadow stage 2 page faults")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> Reviewed-by: Leonardo Bras <leo.bras@arm.com>
-> ---
-> v2:
-> * Switched to always topping up as per Usama.
-> * Got performance numbers as per Leo.
-> * Tweaked commit message to be more succinct.
-> * Retitled the patch as it is no longer NV-specific.
-> * Added a Fixes tag for the non-NV case, which predates NV support.
-> 
-> v1:
-> https://lore.kernel.org/r/20261126-fix-nv-cache-topup-v1-1-a22c936872fe@kernel.org
-> ---
->  arch/arm64/kvm/mmu.c | 19 +++----------------
->  1 file changed, 3 insertions(+), 16 deletions(-)
-> 
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index a0d4981ebb99..4ef32bedb327 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -2248,28 +2248,15 @@ static int kvm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
->  static int user_mem_abort(const struct kvm_s2_fault_desc *s2fd,
->  			  struct kvm_s2_fault_result *result)
->  {
-> -	bool perm_fault = kvm_s2_fault_is_perm(s2fd);
->  	struct kvm_s2_fault_vma_info s2vi = {};
->  	enum kvm_pgtable_prot prot;
->  	void *memcache;
->  	int ret;
->  
-> -	/*
-> -	 * Permission faults just need to update the existing leaf entry,
-> -	 * and so normally don't require allocations from the memcache. The
-> -	 * only exception to this is when dirty logging is enabled at runtime
-> -	 * and a fault needs to collapse a block entry into a table.
-> -	 * Under pKVM a permission fault can also collapse pages into a block,
-> -	 * which needs a fresh mapping object, and the hypervisor requires the
-> -	 * min-pages memcache even when the install allocates nothing.
-> -	 */
->  	memcache = get_mmu_memcache(s2fd->vcpu);
-> -	if (!perm_fault || memslot_is_logging(s2fd->memslot) ||
-> -	    is_protected_kvm_enabled()) {
-> -		ret = topup_mmu_memcache(s2fd->mmu, memcache);
-> -		if (ret)
-> -			return ret;
-> -	}
-> +	ret = topup_mmu_memcache(s2fd->mmu, memcache);
-> +	if (ret)
-> +		return ret;
->  
+Only reset, pinctrl, clk/pll, uart, gpio, i2c, spi, i3c are included in
+this series. The support for Ethernet, USB, SDHCI, CAN, DMAC, XSPI will
+be submitted after this series is merged.
 
-LGTM! Thanks for the fix!
+Since this series may be split once got acks from maintainers. So a
+consolidated MAINTAINERS update will follow once the subsystem series
+have merged, avoiding overlapping changes to the Synaptics entry.
 
-Acked-by: Usama Arif <usama.arif@linux.dev>
+Another note: the reset driver use "ENOTSUPP" instead of "EOPNOTSUPP"
+to keep unified style with reset core driver.
 
+Hi Linus Walleij, Conor,
 
->  	ret = kvm_s2_fault_pin_pfn(s2fd, &s2vi);
->  	if (ret == -EHWPOISON) {
-> 
-> ---
-> base-commit: 012e4bc01e339a65dc7c59181b5efb33b171d12c
-> change-id: 20261126-fix-nv-cache-topup-9ab1fd829014
-> 
-> Cheers,
+I didn't split the series in this version, because the same syscon node
+exports reset, pinctl and clk, so I want to collect some acks before
+split.
+
+And query one question: the reset IDs, clk IDs header files are
+needed by both pinctrl/reset drivers and soc dtsi/dts, so I'm not sure
+how to split the series, any suggestion is appreciated.
+
+since v3:
+ - use MODULE_LICENSE("GPL")
+ - drop "depend on MFD_SL2610_SYSCON" from RESET_SL2610
+ - drop "depend on MFD_SL2610_SYSCON" from SL2610_CLK too
+ - send out again. I dunno what happened why only 10 patches are
+   out
+
+since v2:
+ - fix a typo in "GPIO54" offset, 0x887c instead of 0x87c
+ - adopt Philipp suggestions into reset-sl2610.c
+ - put sl2610-syscon.c into mfd/ instead of soc/synapitcs/
+ - dt coding style fixes
+ - Drop bootargs
+ - Split the binding file
+ - move i2c timing properties to board dts
+
+since v1:
+ - rebase on latest rcN
+ - drop some patches which have been merged
+ - let the "gbl" node export pinctrl/reset/clk devices with
+   MFD_CELL_NAME()
+ - use <linux/platform_device.h> instead of <linux/mod_devicetable.h>
+ - adopt some coding suggestions from Uwe
+ - Use 0 and 1 to select normal and strong pull-up on 10-bit pads 
+ - collect Acked-by tag
+
+Jisheng Zhang (13):
+  arm64: kconfig: let ARCH_BERLIN cover Synaptics arm64 SoCs
+  pinctrl: berlin: use u16 instead of u8 for the offset
+  pinctrl: berlin: enable module build support
+  pinctrl: berlin: add optional pinconf support
+  dt-bindings: soc: synaptics: add SL2610 system controllers
+  mfd: synaptics: add SL2610 system controller support
+  reset: add Synaptics SL2610 reset controller support
+  pinctrl: berlin: add Synaptics SL2610 pin controller support
+  clk: berlin: add Synaptics clock controller helpers
+  clk: berlin: add Synaptics SL2610 clocks and PLLs
+  dt-bindings: arm: berlin: add Synaptics SL2610 SoCs and RDK boards
+  arm64: dts: synaptics: add SL2610 family SoCs
+  arm64: dts: synaptics: add SL2610 family RDK boards
+
+ .../bindings/arm/marvell,berlin.yaml          |  20 +
+ .../synaptics/syna,sl2610-avio-syscon.yaml    |  44 +
+ .../soc/synaptics/syna,sl2610-cpu-syscon.yaml |  58 ++
+ .../soc/synaptics/syna,sl2610-mcu-syscon.yaml |  97 +++
+ .../soc/synaptics/syna,sl2610-soc-syscon.yaml | 104 +++
+ arch/arm64/Kconfig.platforms                  |   4 +-
+ arch/arm64/boot/dts/synaptics/Makefile        |   5 +
+ arch/arm64/boot/dts/synaptics/sl2611-rdk.dts  |  16 +
+ arch/arm64/boot/dts/synaptics/sl2611.dtsi     | 466 +++++++++++
+ arch/arm64/boot/dts/synaptics/sl2613-rdk.dts  |  16 +
+ arch/arm64/boot/dts/synaptics/sl2613.dtsi     |  12 +
+ arch/arm64/boot/dts/synaptics/sl2615-rdk.dts  |  16 +
+ arch/arm64/boot/dts/synaptics/sl2615.dtsi     |  46 ++
+ arch/arm64/boot/dts/synaptics/sl2617-rdk.dts  |  16 +
+ arch/arm64/boot/dts/synaptics/sl2617.dtsi     |  46 ++
+ arch/arm64/boot/dts/synaptics/sl2619-rdk.dts  |  16 +
+ arch/arm64/boot/dts/synaptics/sl2619.dtsi     |  44 +
+ .../boot/dts/synaptics/sl261x-rdk-common.dtsi | 150 ++++
+ drivers/clk/Kconfig                           |   1 +
+ drivers/clk/berlin/Kconfig                    |  33 +
+ drivers/clk/berlin/Makefile                   |   4 +
+ drivers/clk/berlin/clk-sl2610.c               | 360 +++++++++
+ drivers/clk/berlin/sl-clk.c                   | 279 +++++++
+ drivers/clk/berlin/sl-clk.h                   |  31 +
+ drivers/clk/berlin/sl-sysmgr-clk.c            | 241 ++++++
+ drivers/clk/berlin/sl-sysmgr-clk.h            |  44 +
+ drivers/clk/berlin/sl2610-pll.c               | 145 ++++
+ drivers/clk/berlin/sl2610-pll.h               |  14 +
+ drivers/mfd/Kconfig                           |  16 +
+ drivers/mfd/Makefile                          |   1 +
+ drivers/mfd/sl2610-syscon.c                   |  84 ++
+ drivers/pinctrl/berlin/Kconfig                |  16 +
+ drivers/pinctrl/berlin/Makefile               |   1 +
+ drivers/pinctrl/berlin/berlin.c               | 255 +++++-
+ drivers/pinctrl/berlin/berlin.h               |  17 +-
+ drivers/pinctrl/berlin/pinctrl-sl2610.c       | 759 ++++++++++++++++++
+ drivers/reset/Kconfig                         |  12 +
+ drivers/reset/Makefile                        |   1 +
+ drivers/reset/reset-sl2610.c                  | 224 ++++++
+ include/dt-bindings/clock/syna,sl2610.h       | 131 +++
+ include/dt-bindings/reset/syna,sl2610-reset.h |  80 ++
+ 41 files changed, 3905 insertions(+), 20 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-avio-syscon.yaml
+ create mode 100644 Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-cpu-syscon.yaml
+ create mode 100644 Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-mcu-syscon.yaml
+ create mode 100644 Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-soc-syscon.yaml
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2611-rdk.dts
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2611.dtsi
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2613-rdk.dts
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2613.dtsi
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2615-rdk.dts
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2615.dtsi
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2617-rdk.dts
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2617.dtsi
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2619-rdk.dts
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2619.dtsi
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl261x-rdk-common.dtsi
+ create mode 100644 drivers/clk/berlin/Kconfig
+ create mode 100644 drivers/clk/berlin/clk-sl2610.c
+ create mode 100644 drivers/clk/berlin/sl-clk.c
+ create mode 100644 drivers/clk/berlin/sl-clk.h
+ create mode 100644 drivers/clk/berlin/sl-sysmgr-clk.c
+ create mode 100644 drivers/clk/berlin/sl-sysmgr-clk.h
+ create mode 100644 drivers/clk/berlin/sl2610-pll.c
+ create mode 100644 drivers/clk/berlin/sl2610-pll.h
+ create mode 100644 drivers/mfd/sl2610-syscon.c
+ create mode 100644 drivers/pinctrl/berlin/pinctrl-sl2610.c
+ create mode 100644 drivers/reset/reset-sl2610.c
+ create mode 100644 include/dt-bindings/clock/syna,sl2610.h
+ create mode 100644 include/dt-bindings/reset/syna,sl2610-reset.h
+
+-- 
+2.55.0
 
 
