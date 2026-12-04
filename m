@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E7C606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 14:29:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28CB7606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 14:29:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Bz59NVzu;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I20+jTSG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HS5dNy9I;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=edtIfJoT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=dlyM8LZ8160Xk/WGiZ4OTZ6xlqG6xxxO9wME58yDA7Y=; b=Bz59NVzuLJYKmW
-	yDjQAWhetIrM3d/SMQTFu0J4FI/wCz8eUdnLYDdOqUClZuKtQ9ZtT/sH2J5gT3oh/OILzYYvD/3t8
-	7SqeWuDeh2OiwkNX6T3mstLpEkUEagkX8DsWAozVODC95h/tRWcOoVeDeHcDZ0j/DprXu5gnf4Fpn
-	ibsUClW0RWLRWShCqdROxM2+knbGjMrYTA6Po6IiwW1xYiRuI4673UOmlZo8BIhAgkqeR/IANtOV/
-	77nxXFoWshkji9oqeQ7nT0Njp6jQusbdaEX4dr8IQtKLrJIhTjU98K3Og33YFLX6ARabP7FHf3VxA
-	yrZUC+XXBrie7OVz2byg==;
+	List-Owner; bh=8ZHhU8+oNW4tHHdAUCZ8aGx0qsWCk2nU2LbAg412HLw=; b=HS5dNy9I7Oi1AJ
+	ApCSb6RLo4gV0nnk/PLr23VawCkhAArTVB1CB/ouGW1gDuNSZZv6njholhm2TujhXx22CnWq0+5V4
+	RlupzNqisB2cFjZdKX5nhpn8vO3+S+SRmpLHtaWHA87mcEJMJ/Wx/TkBiEmWXvzy0TtrVu5nbZjdi
+	9ofWywcJ+nfX/vYWaOBFPelJEkdu398Wb+LyQXIvfR8+KQv211ESBro8SAEcJrNOgzK9hs4s9hLH9
+	tQKiWYx3xR/3DVtZEwecIDPJC7wjFnG53vxLnbr4UVtdXqhYc4Sug3UYuqJEKAKxply4UZ+HpZaeZ
+	4ownImgkBhr6P8wYx0yg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZUHi-00000000a9j-17LH;
-	Fri, 04 Dec 2026 14:29:14 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xZUHj-00000000aAg-0aZn;
+	Fri, 04 Dec 2026 14:29:15 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZUGk-00000000ZvN-3ApL
+	id 1xZUH7-00000000ZzH-14aV
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 14:28:27 +0000
+	Fri, 04 Dec 2026 14:28:42 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0CAEA614AE;
-	Fri,  4 Dec 2026 14:28:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8F9F1F00897;
-	Fri,  4 Dec 2026 14:28:05 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0953C417E2;
+	Fri,  4 Dec 2026 14:28:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B9D71F000C2;
+	Fri,  4 Dec 2026 14:28:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394493;
-	bh=dlyM8LZ8160Xk/WGiZ4OTZ6xlqG6xxxO9wME58yDA7Y=;
+	s=k20260515; t=1796394516;
+	bh=8ZHhU8+oNW4tHHdAUCZ8aGx0qsWCk2nU2LbAg412HLw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I20+jTSGK6dioKvsWbB1ztthDbIuGR5tAo9okSSB0P2XL3AIsnULCKFb8NHCh/NZy
-	 ttRXRvzsnQaaUZagmkJtzP8w5/GEQtFYe8H9kAPZhk3s+1O8Qxn/MRH8EjsbVUWY7d
-	 QlX/dwADbSwjMnokstxJS+Xaimjt2ixn5Vu1jZjKTKBHSs3YG1peuHHH5diGMz8HRy
-	 IvVd4YY2VkHmtUvaT9oscLoq+8WaKqv9nofNhNG2/OXYM6c0ot/3CGGul8ckjONHmm
-	 cnBsrgVnG4fIXCa8Mha8MpVIps639IzJC1F/DWbhsNpqU5Nem0nzRcTLTkfLL22Ahu
-	 9aiQGD0VQGZbg==
+	b=edtIfJoTPExKXaxaZ75SvzpsfKI57AbkpO9ipGVpCsaOz/mxGCOQKSur3fgqH92uC
+	 yAbmPcxRKnyxjjdMX9ZTQajzSpSUO2pWSLNFnZlEs8apA+Jn+qVfO/BphD8Cj7mAqV
+	 uptsqWsScUt9e5D7dZwPQ0LqtwrtPYlUfACn31Yia39EHO0uIWkbyF1U9s6xKiGRGq
+	 ab1nuNysCB5/UJEPr4JztvO6KJKUJjo2KSEI01mdP1hYONvOQ1aXjVoEX7+RQQiK06
+	 VhUDgGxO5Bn2SBQXbIRykbTwyNx6oW64GfDlQjYJWZnjLuMUlt8DycqHD8VD3CKtdy
+	 mtbwUD0klmGrQ==
 From: Jisheng Zhang <jszhang@kernel.org>
 To: Rob Herring <robh@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
@@ -64,9 +64,9 @@ Cc: devicetree@vger.kernel.org,
 	linux-gpio@vger.kernel.org,
 	mfd@lists.linux.dev,
 	Richard GENOUD <richard.genoud@posteo.net>
-Subject: [PATCH v4 02/13] pinctrl: berlin: use u16 instead of u8 for the offset
-Date: Fri,  4 Dec 2026 22:07:15 +0800
-Message-ID: <20261204140732.31223-3-jszhang@kernel.org>
+Subject: [PATCH v4 06/13] mfd: synaptics: add SL2610 system controller support
+Date: Fri,  4 Dec 2026 22:07:19 +0800
+Message-ID: <20261204140732.31223-7-jszhang@kernel.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261204140732.31223-1-jszhang@kernel.org>
 References: <20261204140732.31223-1-jszhang@kernel.org>
@@ -91,26 +91,148 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The u8 may not be enough for newer Synaptics SoCs.
+Create the clock, reset and pin controller platform devices implemented
+by each SL2610 system control block. Select the appropriate MFD cells
+from per-block compatible data while keeping register access available
+through the shared syscon.
 
 Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
 ---
- drivers/pinctrl/berlin/berlin.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/mfd/Kconfig         | 16 +++++++
+ drivers/mfd/Makefile        |  1 +
+ drivers/mfd/sl2610-syscon.c | 84 +++++++++++++++++++++++++++++++++++++
+ 3 files changed, 101 insertions(+)
+ create mode 100644 drivers/mfd/sl2610-syscon.c
 
-diff --git a/drivers/pinctrl/berlin/berlin.h b/drivers/pinctrl/berlin/berlin.h
-index 231aab61d415..7e7096842eda 100644
---- a/drivers/pinctrl/berlin/berlin.h
-+++ b/drivers/pinctrl/berlin/berlin.h
-@@ -17,7 +17,7 @@ struct berlin_desc_function {
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 87ed55c155f0..687012727bb5 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -1656,6 +1656,22 @@ config MFD_SUN6I_PRCM
+ 	  in the A31, A23, and A33 SoCs. Other Allwinner SoCs contain similar
+ 	  hardware, but they do not use this driver.
  
- struct berlin_desc_group {
- 	const char			*name;
--	u8				offset;
-+	u16				offset;
- 	u8				bit_width;
- 	u8				lsb;
- 	struct berlin_desc_function	*functions;
++config MFD_SL2610_SYSCON
++	tristate "Synaptics SL2610 system controller"
++	depends on ARCH_BERLIN || COMPILE_TEST
++	depends on OF && HAS_IOMEM
++	select MFD_CORE
++	select MFD_SYSCON
++	help
++	  Support the global and control register blocks on Synaptics SL2610
++	  SoCs. This creates devices for the clock, reset and pin controllers
++	  provided by each register block.
++
++	  Say Y here to enable access to these functions on SL2610 systems.
++
++	  To compile this driver as a module, choose M here: the module will be
++	  called sl2610-syscon.
++
+ config MFD_SYSCON
+ 	bool "System Controller Register R/W Based on Regmap"
+ 	select REGMAP_MMIO
+diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+index f8101d2a9ce9..7807d98c169f 100644
+--- a/drivers/mfd/Makefile
++++ b/drivers/mfd/Makefile
+@@ -239,6 +239,7 @@ sec-core-objs			:= sec-common.o sec-irq.o
+ obj-$(CONFIG_MFD_SEC_CORE)	+= sec-core.o
+ obj-$(CONFIG_MFD_SEC_ACPM)	+= sec-acpm.o
+ obj-$(CONFIG_MFD_SEC_I2C)	+= sec-i2c.o
++obj-$(CONFIG_MFD_SL2610_SYSCON)	+= sl2610-syscon.o
+ obj-$(CONFIG_MFD_SYSCON)	+= syscon.o
+ obj-$(CONFIG_MFD_LM3533)	+= lm3533-core.o lm3533-ctrlbank.o
+ obj-$(CONFIG_MFD_VEXPRESS_SYSREG)	+= vexpress-sysreg.o
+diff --git a/drivers/mfd/sl2610-syscon.c b/drivers/mfd/sl2610-syscon.c
+new file mode 100644
+index 000000000000..c6fc2955ac0d
+--- /dev/null
++++ b/drivers/mfd/sl2610-syscon.c
+@@ -0,0 +1,84 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (C) 2026 Synaptics Incorporated
++ */
++
++#include <linux/mfd/core.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
++
++struct sl2610_syscon_data {
++	const struct mfd_cell *cells;
++	unsigned int num_cells;
++};
++
++static const struct mfd_cell sl2610_soc_cells[] = {
++	MFD_CELL_NAME("sl2610-soc-clk"),
++	MFD_CELL_NAME("sl2610-soc-reset"),
++	MFD_CELL_NAME("sl2610-soc-pinctrl"),
++};
++
++static const struct mfd_cell sl2610_mcu_cells[] = {
++	MFD_CELL_NAME("sl2610-mcu-clk"),
++	MFD_CELL_NAME("sl2610-mcu-reset"),
++	MFD_CELL_NAME("sl2610-mcu-pinctrl"),
++};
++
++static const struct mfd_cell sl2610_avio_cells[] = {
++	MFD_CELL_NAME("sl2610-avio-clk"),
++};
++
++static const struct mfd_cell sl2610_cpu_cells[] = {
++	MFD_CELL_NAME("sl2610-cpu-clk"),
++};
++
++static const struct sl2610_syscon_data sl2610_soc_data = {
++	.cells = sl2610_soc_cells,
++	.num_cells = ARRAY_SIZE(sl2610_soc_cells),
++};
++
++static const struct sl2610_syscon_data sl2610_mcu_data = {
++	.cells = sl2610_mcu_cells,
++	.num_cells = ARRAY_SIZE(sl2610_mcu_cells),
++};
++
++static const struct sl2610_syscon_data sl2610_avio_data = {
++	.cells = sl2610_avio_cells,
++	.num_cells = ARRAY_SIZE(sl2610_avio_cells),
++};
++
++static const struct sl2610_syscon_data sl2610_cpu_data = {
++	.cells = sl2610_cpu_cells,
++	.num_cells = ARRAY_SIZE(sl2610_cpu_cells),
++};
++
++static int sl2610_syscon_probe(struct platform_device *pdev)
++{
++	const struct sl2610_syscon_data *data = device_get_match_data(&pdev->dev);
++
++	return devm_mfd_add_devices(&pdev->dev, PLATFORM_DEVID_AUTO,
++				    data->cells, data->num_cells, NULL, 0, NULL);
++}
++
++static const struct of_device_id sl2610_syscon_of_match[] = {
++	{ .compatible = "syna,sl2610-soc-syscon", .data = &sl2610_soc_data },
++	{ .compatible = "syna,sl2610-mcu-syscon", .data = &sl2610_mcu_data },
++	{ .compatible = "syna,sl2610-avio-syscon", .data = &sl2610_avio_data },
++	{ .compatible = "syna,sl2610-cpu-syscon", .data = &sl2610_cpu_data },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, sl2610_syscon_of_match);
++
++static struct platform_driver sl2610_syscon_driver = {
++	.probe = sl2610_syscon_probe,
++	.driver = {
++		.name = "sl2610-syscon",
++		.of_match_table = sl2610_syscon_of_match,
++	},
++};
++module_platform_driver(sl2610_syscon_driver);
++
++MODULE_AUTHOR("Jisheng Zhang <jszhang@kernel.org>");
++MODULE_DESCRIPTION("Synaptics SL2610 system controller");
++MODULE_LICENSE("GPL");
 -- 
 2.55.0
 
