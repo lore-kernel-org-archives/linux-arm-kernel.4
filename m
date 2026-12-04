@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 165B0606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 21:12:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 874C8606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 21:13:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ROt5HqvO;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=B9Iq+9QN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hi5fG4Ya;
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JeNvN6CM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,28 +14,28 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qkA/NQvOCRSgM4lRAAw6L3kkuuQ6xbCq7xpDVEIsNb8=; b=ROt5HqvOFrAaBavsHoHO+idMsE
-	MgxVNz/ivEC1tCps5EkblY9O7XjZRFtxZsbZGxsXCW/vKdhqwRW6pTlYxYF1cAAfd85uTd8t2oX5V
-	XRnYhS8sIKYEzRbRR8pOidbGjTq2gPA+o2yZsRMHb9/I2msclcjhPwZedYUDee+Z30/EVBq/G0kkS
-	7zN2fJTpzyjITfMsSaDXpy18JTYZ+5oOCVuRIt3oISiObT/rOspXDzHveIEAafIVTi1eX5gIOKIMX
-	5q0HeVu/J3aJu/3I8I7e8HY09QV4Nej0gtdtroV5zHMQGgPRXhvUbcvcmi3JNPPKOvT9cyOAGnhm/
-	kkNoZDmw==;
+	bh=ojhkxQi5SqvKs4embytbthPaqb419umeRHVdfiMmEtc=; b=hi5fG4YaCl5Rq6xs4wUglW15Do
+	tVwTImSDWTRHeiGHMlRndlYZlIYz0mcVJ9YJLWctg8QxWVyMzjTVve5rb3ZfgsgnTZpE10BfX9v3Z
+	i3mEiyIETow0iO/Z580FyeQABirxzrM4HJKCffmuzYHvieMWK9wFap7aT554h2FXSQ1Aw7wg0VuFD
+	EOKdNTHbOBe5+7HYAHc94+2ubSEjz2jfNiX/BX7tsql8uqz5LsSJbdAgRJzKv8Eulsbh57JemNnjB
+	7WVdSIszVg9vCgWYYWeasWWraNdYSKaszVOoUXbCLaJ63dvsZJNNPQt+nscseJixPHYZ3eAUkx3ja
+	SsVCumPw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZaZk-00000001Vbh-20c1;
-	Fri, 04 Dec 2026 21:12:16 +0000
-Received: from mail-westus3azlp170120001.outbound.protection.outlook.com ([2a01:111:f403:c107::1] helo=PH8PR06CU001.outbound.protection.outlook.com)
+	id 1xZab0-00000001VgI-3P9W;
+	Fri, 04 Dec 2026 21:13:34 +0000
+Received: from mail-southcentralusazlp170120001.outbound.protection.outlook.com ([2a01:111:f403:c10d::1] helo=SN4PR2101CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZaZW-00000001Vb7-37Ta
+	id 1xZaam-00000001Vf9-1pNh
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 21:12:15 +0000
+	Fri, 04 Dec 2026 21:13:25 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pr2UzPyw5E1U2XOx7Ju+COZZJFvQcJfHJKg9uD+oodaQGpIC8vcliibr4n8C9gu6B5G/UImFWBSRTyohpH9Z9JMmxAdcx+SEHY0sMx4Bl5oX1mRaplsa2s9bFRBw3FfY9d/fYNjur+Qh5nAK7VaZUIeyvMd4TmWiNXaEFxwiGc3VXXuqRrfAvBXiGG1Xjrxl0eYi/qFgYV37R869lfUciIknHMzphekvjXRsjQNgiwAdRLty77kAmVsAZ0Rtvn5RPd5FyBxbeyDeDwFEBvD4Bu3h3M2C2TgaIEp9QYJumErxF113Gn1U4K+WeeHLtbrOoAV1eONlGnZUiFdXeMASkQ==
+ b=VlzxyIINflz56Qzzwx6a7FFBRc/ljxTJdRTu2bbvdWXsTRnGlYcPvKzo8FQpz0NQkGJJ3e1RkLBdDI+nCg3qN9j+vXsN98DS34i97s/UmoBYWPewJh2lfJAYPqpJwIvJKN3d9IPb3RrEpoH34SC9rO0hFBCAeX81jTLUfO0u5boRLbiPBy8YJNTYFhthczX8/K4hNVb/d90FfvP5L5jQSkCH0aDaWESP52qCiAYlc23SZ4729tcAS4Ok91K+p3AAh9qFjaDDwz3ShWIjUbV2OJteM09x44ROsIDkJuwY/DwIWbLg6kWvWPu7ojTDa4ZqnwFL7Ql/yrtn8aTJrcJHzw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=qkA/NQvOCRSgM4lRAAw6L3kkuuQ6xbCq7xpDVEIsNb8=;
- b=YleuSml7kK73UZmWUfMH3PMsizeSGvBMITTMv4H4QW0G8oKgLn5pbc2qa/Fc/476H76nIeiGlpzpLSBiZR7phzEskhCuWNrqa6JNQuSq/FqKYbQAXKwUYLg/CjpWW45Gm+dyJJXunGT3V4xEkFENPv6YGN8YI4GtUGES4UOrKPrFClTSXLnoN7yg5HWLJawicC0h22Zj+i4abCsM9T7h02+PqQogU/nKK6cu4wQYPDSh7ilET8ysN6TPr5EKSK5Ozi9dN1iXn9xNxmwACEDoRNkLDqiJHF13xWSPtBshzzOxQt3dGhE8I6zUUr3d6GGfWodH7O0kEZi0X0BXw/mYMg==
+ bh=ojhkxQi5SqvKs4embytbthPaqb419umeRHVdfiMmEtc=;
+ b=U6KZTA9Tj9TNy6YKOX77LjRQc1DcAcgQinapmIHt0KrWUxakSkjzX+Nublt/JALqvSV9lpGz785MLAo7uIEQ92HG7u3F/v6SI9apdcn7W9Jj3wcKINF4t0gvjCeg1NC//GRX2j/lOhXWBA6fhsc1+tigCz89MrvHEBTgsoQi53yAs0JVfdrFlSCmfqICAtKlA5wuk0C0TDV2hM4+3bXumM/IkK9YBOtSDIvSU8wIt8vIDS6coOpj2S04E8KutF2+ha+gF+Gh6K4P45EimY+AJN01pozt02sS4zBd31q7Ql4duONJebMmfR7yQXcJZaEivwvDXKKWQTxUepiQkl5wQQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.118.232) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -43,18 +43,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=qkA/NQvOCRSgM4lRAAw6L3kkuuQ6xbCq7xpDVEIsNb8=;
- b=B9Iq+9QNNNrbl1UC3xj0GtvCLBAz9GsrzREd4RyAlF2ymNiczFphyLH0Nn0MdSnSJxdB+YtlJ3Z8RT1bRMqEsVpN/gfKLCoLJeufxYsD2iahPxF09Ljzhte6C/zuBDsPTdEyhdrEWKRiKzr7abwckppw5lIiYRQOp/Dq6DGiFvpNBGn7bQTKamMVe4y6ZP7Nq34UdCFtPC3OCIUaQ4oFAjUdyS5l+lQOaXeFufGoBNQOmjC+OOq84hp3WqBEv1udhUL3++xZVPbQr047QoG2nKklOw8tKQAH7cmVaV9EJzqorf5Yj8iIFvKzMQO5oIczllHC92JYYbvGPRdS+8taCg==
-Received: from MN0P223CA0015.NAMP223.PROD.OUTLOOK.COM (2603:10b6:208:52b::9)
- by DS0PR12MB8814.namprd12.prod.outlook.com (2603:10b6:8:14e::22) with
+ bh=ojhkxQi5SqvKs4embytbthPaqb419umeRHVdfiMmEtc=;
+ b=JeNvN6CMBY/ZzzRg/WNGaU8mGbj8g8IR/NzfxjBYrc7mNhf5gwJ1K/e0tcjPj/X4zpY1t+H7xtJA/ko22qsjprWWFZCHyECgHfwmC1PDuDHTtuX1upg4IRCgWETGEmuThBD0qQjWg2zl8cEysGbdF/nM2DXVNE7be61IMTEOyiojtNWiTujwdhuVDlmRZsu3xZaejnsTVNRv97q9ymIoowTqTXT2yydiuAk4GUMpbkCkBmYcE9C85pO9wZQcov5L7hfV17i8kdKfx0MV77fXGV0Ot0BuBePjvPn6Gy4LweLr1OreLuMFZsyn64V0jEKVhNoWqOmM0s+Kf1cAAXHSPA==
+Received: from BN9PR03CA0658.namprd03.prod.outlook.com (2603:10b6:408:13b::33)
+ by SA5PPFD8C5D7E64.namprd12.prod.outlook.com (2603:10b6:80f:fc04::8e3) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 21:11:50 +0000
-Received: from MN7PEPF00000150.namprd04.prod.outlook.com
- (2603:10b6:208:52b:cafe::5) by MN0P223CA0015.outlook.office365.com
- (2603:10b6:208:52b::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Fri, 4 Dec 2026
+ 21:13:08 +0000
+Received: from BN7PEPF0000009D.namprd04.prod.outlook.com
+ (2603:10b6:408:13b:cafe::8) by BN9PR03CA0658.outlook.office365.com
+ (2603:10b6:408:13b::33) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 21:11:50 +0000
+ Dec 2026 21:13:08 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.118.232) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
@@ -62,22 +62,22 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
  216.228.118.232 as permitted sender) receiver=protection.outlook.com;
  client-ip=216.228.118.232; helo=mail.nvidia.com; pr=C
 Received: from mail.nvidia.com (216.228.118.232) by
- MN7PEPF00000150.mail.protection.outlook.com (10.167.254.42) with Microsoft
+ BN7PEPF0000009D.mail.protection.outlook.com (10.167.248.149) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 21:11:50 +0000
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 21:13:08 +0000
 Received: from drhqmail202.nvidia.com (10.126.190.181) by mail.nvidia.com
  (10.127.129.5) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 13:11:19 -0800
+ 2026 13:12:47 -0800
 Received: from drhqmail203.nvidia.com (10.126.190.182) by
  drhqmail202.nvidia.com (10.126.190.181) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 13:11:18 -0800
+ 15.2.2562.57; Fri, 4 Dec 2026 13:12:46 -0800
 Received: from nvidia.com (10.127.8.14) by mail.nvidia.com (10.126.190.182)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
- Transport; Fri, 4 Dec 2026 13:11:16 -0800
-Date: Fri, 4 Dec 2026 13:11:15 -0800
+ Transport; Fri, 4 Dec 2026 13:12:45 -0800
+Date: Fri, 4 Dec 2026 13:12:43 -0800
 From: Nicolin Chen <nicolinc@nvidia.com>
 To: Jason Gunthorpe <jgg@nvidia.com>
 CC: <iommu@lists.linux.dev>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
@@ -87,41 +87,41 @@ CC: <iommu@lists.linux.dev>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
  Garry" <john.garry@arm.com>, Pasha Tatashin <pasha.tatashin@soleen.com>,
 	<patches@lists.linux.dev>, Pranjal Shrivastava <praan@google.com>, "Samiullah
  Khawaja" <skhawaja@google.com>, Mostafa Saleh <smostafa@google.com>
-Subject: Re: [PATCH v3 09/13] iommu/arm-smmu-v3: Remove io-pgtable-arm from
- sva.c
-Message-ID: <axMsczqsF0CkoIXr@nvidia.com>
+Subject: Re: [PATCH v3 10/13] iommu/arm-smmu-v3: Move the DMA API comment to
+ flush_iotlb_all
+Message-ID: <axMsy7Qj15USXnb6@nvidia.com>
 References: <0-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
- <9-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
+ <10-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-In-Reply-To: <9-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
+In-Reply-To: <10-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
 X-NV-OnPremToCloud: ExternallySecured
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MN7PEPF00000150:EE_|DS0PR12MB8814:EE_
-X-MS-Office365-Filtering-Correlation-Id: ec4090c7-314b-42cf-0cab-08df524b369f
+X-MS-TrafficTypeDiagnostic: BN7PEPF0000009D:EE_|SA5PPFD8C5D7E64:EE_
+X-MS-Office365-Filtering-Correlation-Id: 192832e0-df56-46f1-cc58-08df524b651c
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|36860700016|7416014|376014|23010399003|82310400026|261102123227099003|56012099006|10067099003|261021135927099003|261021121427099003|22082099003|18002099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info: LBSzPvDrcOVr0yT/jyCjNp6w8bpHOOpciWBUZ76Pi1gvfthXqNx0fDYyupXRxjQmGi3KX818PypMnnWI4NQP4PDDWS3EoipNWKL6Yml8rgnYTJyosYirSZl2LNVz9vveRKYndfA69LIJDl382DuiYd7YNuBxc5UWj2/5As50FFE+dcquyL5ib/MwL7VbzYxrurEx6uQyLpNRuBXraaHvPwSsQ6et6P8VOUyvABGZDISsI9fo1CVZqxUmq5cZXaLic1FHHVAlzg0wg9KUste9nNLZtbjOXj4N0ijgUOhi6pkmTyYMkKBFZeMRqBMtqpoYk4jLZbbVyjIjXjCWxIu3+IJJN+t1wW7feOlQoHiaT+B3nXjGNp71MK/Hmf1HbLC/Cx0wFUs+y77dNAJ8i6vrsctSywsQeNeF2LIgi8Ql2NtBlc79ltc6G4v2J3X4CbURYwl2ANCfB7VFkRrwD9EDAJ8F+LwCqYVoB2+k6QZjYZ2lbF8l/im2Zj2euhsLNEwquAJm9DektNXT1T5sCsxBWb5epMZNK2pvQZsO1k+Y5kSYXE24PawXyu/I8ZxELSSGJUwqTdsHMVSpybMpTO+d6Pr5CK0otQlhqlCIq2lKAf9C/ENEDhMMRB5KumVIrSaVRWPHaYjpUvqrEVbEaMPo1ExvUO54Ao13OrUgow7+LHvEITRiHmFevH7azf4dCFqZbEjTcHKH34TLGjTePsJuug==
-X-Forefront-Antispam-Report: CIP:216.228.118.232;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge1.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(7416014)(376014)(23010399003)(82310400026)(261102123227099003)(56012099006)(10067099003)(261021135927099003)(261021121427099003)(22082099003)(18002099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|7416014|376014|82310400026|1800799024|36860700016|11063799006|4143699003|6133799003|18002099003|22082099003|261009223027099003|261102123227099003|261021135927099003|261022075727099003|261021121427099003|56012099006|10067099003;
+X-Microsoft-Antispam-Message-Info: Fi1Fb+Z+FxDf24N9ajZdDJi0YsSs0OwTjSi/6o6yhsMXav2yqP7U/h1n8cQizhzEUD0MK9qQM5BzPsFOLPE21G/q66vPQOew/qoN+ow+/4XjMoyR19vpbGwHSe45kUMVc3UKnpinn1ENEzyJ+e9FBanhK021BZ+10anYTzqifRzb9hHiCwdzZua21Gbp+sghTcMKeEZYKfyxgpvagDwP1pOqnMTfKpXbVFjAifp9P7Hqbus7GJrT/EQfDAzXocLI13Ezg6daEMtVpt6hV3kjbMAca5T/EYFnKQs8mPAw/vpx0vfTCG/naF4Y45crOcZ6KYHDNj/oKuznxuqdnhuzCZN3VkkThXH2q1CT1LVr/ftCaab5dM0+/EUtV33CRIa1xDC7tvL6+Pwf80zGb6mv9oIxX5DO9W4oxZcP6RVEAImUfRYsLhBgUl2+BR0ft+WUwS48cCofCPLZLeHKaHQS+Gm3qcNCKnTeVz54NFo9rThn7ojYOX0Mnfm7G+sgLofaPG9EHE2c3y+1zlhZSIy1+fmOTvKAxxbS6dDFhTyaSrdT7WTzyqG0xKMKRLjph56lvGbA92Kw5IVrhnez9nGsW3fAEyxsNTfKuKWD7HyBKaFNnMkgANM8X+VenOntiQSLc7NJeVnQnshSYpggiO1YGzKort/qSa1HgMKisRvjk7JGmq3JC6TW/C98ymWL6FSw3L/QMKtSVwKM7+1FjPzirA==
+X-Forefront-Antispam-Report: CIP:216.228.118.232;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge1.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(82310400026)(1800799024)(36860700016)(11063799006)(4143699003)(6133799003)(18002099003)(22082099003)(261009223027099003)(261102123227099003)(261021135927099003)(261022075727099003)(261021121427099003)(56012099006)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: BpEG5waPKI6IPPrLuv0gH7KkU6dRzQyaD5wUpcz99Zk6jRyDuWCPPG8SKFzK9mNg5KjE3spNAYf7uMqAztzoqJXgiXgbb0sRrlU4bj6YxBQtLEgrBYoP4EAUz/DWxd4fXLvDLkOJQ/fDwqaXHHXnmolUzcXTCgYTMkAwd0DNkeeLxm68DQ6UkBae+mfIBcafTk9z1boL40YjbqyaraE9/FaftNwlSWryvp3ZNhjg+2I2jRqBeZiOEgLR7FKLZmNh7AsJAZ2Jnv8oJwj4LxuAG9wZlvNMNRKSAPx7MwudaHHGFXwMu/ETNTmEck2SAn908n2MLV/HhZt1Yht0uTfs3mMVa4vyCCuTpDDTJzN7x+jEFKFQmNBBw+TQJk+4Ofagu2ew93cRyHitOKYtrsxV6uHw9MdufT4+8wfK67AlrZw2A1UOoscJC1nIVmxqmWh7
+X-MS-Exchange-AntiSpam-MessageData-0: +PjLcW2iBcyrytYbsAthzZWdz4MKO05gfck+PI2KS8PCJjBL+jJE2wmJf9C429sDASuiQ6FKHTIYFjpHEAVk02aW/R2/XzxvE/gLJnZGqpBOS0qYfTXaMjUheVt0+5P4xHLaYoskkM6D52eR75VqPVwBhjcXLLk/EpBkEzD2Xys67XKgMd6wdveClq5GDYoTzIUGvxxLMKLSUoIHVm5ghLa0GOb5B/2D87wqZhPxbjSZlmnMFrv/AJXNh7CVFWG1M39OVo2hN1QPl6MYUj7BJddlO9/1NgDHKB5Vfz85zWAjduXFzDuXAKZbNNnr9qSdwRIadKmAFUDsI2nSvc5vaLRyZTa3EZ7hyw9ar+0kT4IalHtaFS7gUtxUOZXwisBw/7QBiVbSMktRAaJ34j9WWvo3L5VxxlhSE7Y6KOOl31xnZdi2zv87HbHZkFPTnctG
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 21:11:50.0371
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 21:13:08.0508
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ec4090c7-314b-42cf-0cab-08df524b369f
+X-MS-Exchange-CrossTenant-Network-Message-Id: 192832e0-df56-46f1-cc58-08df524b651c
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.232];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource: MN7PEPF00000150.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: BN7PEPF0000009D.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8814
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA5PPFD8C5D7E64
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_131202_809562_A9C11E7C 
-X-CRM114-Status: UNSURE (   8.51  )
+X-CRM114-CacheID: sfid-20261204_131321_487114_4B1924B3 
+X-CRM114-Status: UNSURE (   9.52  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.2 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -141,10 +141,13 @@ X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Nov 15, 2026 at 07:30:39PM -0400, Jason Gunthorpe wrote:
-> This is only being used to get some STE constants. Use the same constants
-> from the arm architecture code in sysreg.h instead.
+On Sun, Nov 15, 2026 at 07:30:40PM -0400, Jason Gunthorpe wrote:
+> arm_smmu_tlb_inv_context() is the wrong flush_all for this comment,
+> it is only called during io-pgtable destruction not during the dma-iommu
+> operation. Move it to arm_smmu_flush_iotlb_all() which is the flush
+> that is triggered by the dma-iommu lazy flush thread.
 > 
+> Reviewed-by: Mostafa Saleh <smostafa@google.com>
 > Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
 
 Reviewed-by: Nicolin Chen <nicolinc@nvidia.com>
