@@ -2,49 +2,49 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B8C606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 00:17:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5285E606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 00:17:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zaTt2FiV;
-	dkim=pass (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=S661rHdX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M8XOQp5x;
+	dkim=pass (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=Pj3ckMTp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:In-Reply-To:
 	Message-Id:Date:Content-Transfer-Encoding:Content-Type:MIME-Version:Cc:To:
 	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=k0ERjbySl1rpZJmxmzQMVKhaZj99ztIy06CbadqNmmk=; b=zaTt2FiVG1gV4P
-	bd72f/5O3N1YbxxKABZrCR+Xj4rzNwtI+XSjNR8hfN8KtIOrhFFGP4rSeLfTrehggUhvcVu3KdJvB
-	+cXNTDtmScH2/AYD8y7t/hTrkYLTriio1l5/JUyy0rGTJJ+OcrjqmmoodLGP4Xc8X3QvQBR8e3FwU
-	B7wEcJw2FJThLi3qIz53jTNHwxwVxqU5LE7d8HZRIpzUe3k5q4qK1CJ/GYRr0BvMI1YNzWHdKulOr
-	mGonuAuDy6OyfyJ9tee99Lp/+wMEfkOrsaOEpap5FAhniZOhZw6SutcJol6CC2JDFLoN3kUTLrLQZ
-	jQKGUeLnHPz0SP3XZ5dw==;
+	List-Owner; bh=20YPoHwmb9K1AsTFI3uvI4oVZX9+UK0czJuzPJ6SkJ0=; b=M8XOQp5xsW3V77
+	dNSTbNy/BceIuJIbPp+vC00nFB0GuNu4gwEcyLCAdTnVfTz851Fhj0ySGyrWuDVZSPiXZtO4hsZMZ
+	24ka/I6ab+l3PS1ogEqK6FKiFahN0HlZJ6QtoFAAL6Fyvkv1J5w0bw6yxp+PwNTkTwpOV/HFrLrKF
+	soHXKaKImUqcomDMw0OGUj5L3NaSfMf/LuMileCxhMCEPmGxl59EAmRdROhArVpVXZN88rmYdd42v
+	OX1ePdHp/UMJbSbgtXbOdjiLuG6HP9efWYHss19Jdb4m3ufYddlhInLp5vVpmvsrxV/ZF4LgMEQQa
+	CTsbyB0FFhKaMWHNDTug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZGzJ-0000000GDvW-3xSc;
-	Fri, 04 Dec 2026 00:17:21 +0000
-Received: from out-14.mta1.migadu.com ([2001:41d0:203:375::e] helo=mta1.migadu.com)
+	id 1xZGzP-0000000GDzO-0keg;
+	Fri, 04 Dec 2026 00:17:27 +0000
+Received: from out-18.mta1.migadu.com ([2001:41d0:203:375::12] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZGzB-0000000GDpW-10zP
+	id 1xZGzG-0000000GDst-3WEr
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 00:17:15 +0000
+	Fri, 04 Dec 2026 00:17:24 +0000
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=plaSZPz4gmfUf5+sIpO5/g5EKaqwuJUcuCcgMHUkzKI=;
+DKIM-Signature: a=rsa-sha256; bh=RFL2x/fEHtePrYr+Y6U0sbcSgD+MqTN4MlZySYNgca4=;
  c=simple/simple; d=cressey.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796343431; v=1; x=1796948231;
- b=S661rHdXe25e8z+g24ZkVZ9vbZGCWvtjpiM+wH9Swf+vimU8FS7cY6xHjt18t5z33qdVr+s8
- kGxyXfrJUGl/hcBEtycGgJWQ+RTKoUgmiOCT5RKWi+7ECDJEgTZyTXvj8b5rkpt6kXurGd2cV1a
- rDmBA/QVVgmzHKGR1cs8MSg14j7+0eUEd3wrQGqYqhCygafirbhIIwmKiYx4x7FNO3vLNVJppY2
- ilbIwSVzKIEctAMwA9JrfCvYIvcjX/v8vd5GT0eanypgd3Np1JFV5uEGn5L55nDIggCNY26dYwP
- hiJgxTsVjkGVAEmMjUlqoeKFzqXoyce9mm3jeSR1iLY2Q==
+ t=1796343436; v=1; x=1796948236;
+ b=Pj3ckMTpX/V1NCsf4EZsXJxS/fZkIpsQmwDq1WJ5jKgPPG99pnfRMBXzLyZ8iD0buOKM35q7
+ vqLByQ8FZ9QtG0TAt5MClO5n9gLKjuPVh+oCyAhtJe0UzAPc8v0mzV86qS0xd7UwVVrol9xOcf5
+ xNtzHdFMSl92krIj+JrlvAq2j66aB7RWpv6cGAun//+XNsaU208vBKFiifL5UBTMBzNNi3Xfa0W
+ fKGCZVv13aTlW6z1oYjRKKpGdytNaSDKattUyJnVNwoKPYSlbqPrRtBgQoy9DkV0uqkf9z9Mn1/
+ U1tZn8/0szMnXZhPRNPPSPkxPIubdFOnxErboqtxKodgA==
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 12d2d10f5d005853;
-	Fri, 04 Dec 2026 00:17:11 +0000
-X-Mizu-Trace-ID: 12d2d10f5d005853
+Received: by smtp.migadu.com with ESMTPS id 2000eaff4a8a27c6;
+	Fri, 04 Dec 2026 00:17:16 +0000
+X-Mizu-Trace-ID: 2000eaff4a8a27c6
 X-Migadu-Flow: FLOW_OUT
 From: Ben Cressey <ben@cressey.dev>
-Subject: [PATCH 03/11] clk: mmp: audio: Assign .num before accessing .hws
+Subject: [PATCH 04/11] clk: sifive: prci: Assign .num before accessing .hws
 To: Junhui Liu <junhui.liu@pigmoral.tech>, 
  Manivannan Sadhasivam <mani@kernel.org>, 
  Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
@@ -68,13 +68,13 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Date: Thu, 03 Dec 2026 16:15:41 -0800
-Message-Id: <20261203-clk-onecell-count-order-v1-3-2b0e4e8d9ea6@cressey.dev>
+Date: Thu, 03 Dec 2026 16:15:42 -0800
+Message-Id: <20261203-clk-onecell-count-order-v1-4-2b0e4e8d9ea6@cressey.dev>
 In-Reply-To: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
 References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_161714_411892_51A426D0 
-X-CRM114-Status: GOOD (  10.97  )
+X-CRM114-CacheID: sfid-20261203_161721_775215_3E99CEE4 
+X-CRM114-Status: GOOD (  11.18  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -94,10 +94,10 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hws[] is annotated with __counted_by(num), but register_clocks() fills
-it before it sets num. The count is still zero with Clang 20 and 21,
-where devm_kzalloc_flex() does not set it, and on v6.6 to v7.3, which
-use devm_kzalloc(). With __counted_by enabled, CONFIG_UBSAN_BOUNDS
+hws[] is annotated with __counted_by(num), but __prci_register_clocks()
+fills it before it sets num. The count is still zero with Clang 20 and
+21, where devm_kzalloc_flex() does not set it, and on v6.6 to v7.3,
+which use devm_kzalloc(). With __counted_by enabled, CONFIG_UBSAN_BOUNDS
 reports the accesses and CONFIG_UBSAN_TRAP makes the first one trap
 during probe.
 
@@ -109,29 +109,31 @@ Fixes: f316cdff8d67 ("clk: Annotate struct clk_hw_onecell_data with __counted_by
 Cc: stable@vger.kernel.org
 Signed-off-by: Ben Cressey <ben@cressey.dev>
 ---
- drivers/clk/mmp/clk-audio.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/clk/sifive/sifive-prci.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/clk/mmp/clk-audio.c b/drivers/clk/mmp/clk-audio.c
-index 19233684fbf9b..6b74aaed64b41 100644
---- a/drivers/clk/mmp/clk-audio.c
-+++ b/drivers/clk/mmp/clk-audio.c
-@@ -340,7 +340,6 @@ static int register_clocks(struct mmp2_audio_clk *priv, struct device *dev)
- 	priv->clk_data.hws[MMP2_CLK_AUDIO_SYSCLK] = &priv->sysclk_gate.hw;
- 	priv->clk_data.hws[MMP2_CLK_AUDIO_SSPA0] = &priv->sspa0_gate.hw;
- 	priv->clk_data.hws[MMP2_CLK_AUDIO_SSPA1] = &priv->sspa1_gate.hw;
--	priv->clk_data.num = CLK_AUDIO_NR_CLKS;
+diff --git a/drivers/clk/sifive/sifive-prci.c b/drivers/clk/sifive/sifive-prci.c
+index 402b905d010ed..b4544d024dd88 100644
+--- a/drivers/clk/sifive/sifive-prci.c
++++ b/drivers/clk/sifive/sifive-prci.c
+@@ -540,8 +540,6 @@ static int __prci_register_clocks(struct device *dev, struct __prci_data *pd,
+ 		pd->hw_clks.hws[i] = &pic->hw;
+ 	}
  
- 	return of_clk_add_hw_provider(dev->of_node, of_clk_hw_onecell_get,
- 				      &priv->clk_data);
-@@ -356,6 +355,7 @@ static int mmp2_audio_clk_probe(struct platform_device *pdev)
- 	if (!priv)
+-	pd->hw_clks.num = i;
+-
+ 	r = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
+ 					&pd->hw_clks);
+ 	if (r) {
+@@ -571,6 +569,8 @@ static int sifive_prci_probe(struct platform_device *pdev)
+ 	if (!pd)
  		return -ENOMEM;
  
-+	priv->clk_data.num = CLK_AUDIO_NR_CLKS;
- 	spin_lock_init(&priv->lock);
- 	platform_set_drvdata(pdev, priv);
- 
++	pd->hw_clks.num = desc->num_clks;
++
+ 	pd->va = devm_platform_ioremap_resource(pdev, 0);
+ 	if (IS_ERR(pd->va))
+ 		return PTR_ERR(pd->va);
 
 -- 
 2.56.0
