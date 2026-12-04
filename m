@@ -2,71 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EDE7606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 09:12:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F3FE606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 09:13:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gBJHVLNM;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Q1cd0w0D
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2CTwKfw7;
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Q0XsRTtX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	MIME-Version:Date:Subject:Cc:To:From:Message-ID:Reply-To:Content-Type:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=paRBfxM7Ls1BN3vx/G/+r7VjYl7s8nAH84beT/w2qwo=; b=gBJHVLNMk1E5Pyr0+RaHhiKix+
-	A8fZoM0I1g2GsCb0g27H/zTO7fOcD+fBRaN6ZVNEiK7audOY5cfRxhfYiQGgQnvT0oYtyUCahnVzi
-	XIaQKcrDs8ENJUu1iURoFj8ja8j71fWI+ATbH2RY/hhkOC2nuZgRkqXwhpoipTTfTna8Dz7pIpaIG
-	hqabeEY4r31zpYjn4jRlHob/xkSNZ73NPLoNj6dL2tlXPjvTaxvCPeb7cgFQiV8FZENWtvLqXOwYH
-	Hlq45dL9FjENzX3mXayUXnATlW1wAbVgWUGMDb7sV5u0KNeWKeGIfEWr1JvcDCWgPzGXmR5E7rDam
-	WsXX82tg==;
+	bh=DR/DxtbqCus0gYKIO5We5fmRmav7zE9BxfOQMqCC7Wo=; b=2CTwKfw7Irb1e4cTvWmWgpS7Hn
+	gdVuwMC+G8I7qUr8EsE6jPijwsnTFrwumo0IG9sza7xkgzORiUH3VJa7fIcJVFM/0uj79KbTDAMA4
+	lFLMdKvA87oe0N7VZuL3k5SvSa0Jhpu7yy0gVR/WeOx72nYSsNt7EaOVTYHLl5BPcYgKxiOB3fLZc
+	UiMLDKJHlhatsUGHk5KGiXkojR64ZNP2dQqh2oJBKu2b1HPYLcdfDupjG9qA9lex1ALtrMe4zrIFg
+	QDctP+kqf3EZxFa58kluc/4XnxaKHn71v2SdPytMUNM5OtJhgSiBPvJYm+auh/MFZW2QvQL5EEH9d
+	VqSe1Wgg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZPKo-0000000HJ8T-41eg;
-	Fri, 04 Dec 2026 09:12:06 +0000
-Received: from m16.mail.163.com ([220.197.31.3])
+	id 1xZPLx-0000000HJKT-4BVr;
+	Fri, 04 Dec 2026 09:13:18 +0000
+Received: from out203-205-221-236.mail.qq.com ([203.205.221.236])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZPKl-0000000HJ5g-29td;
-	Fri, 04 Dec 2026 09:12:05 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=pa
-	RBfxM7Ls1BN3vx/G/+r7VjYl7s8nAH84beT/w2qwo=; b=Q1cd0w0DbNRmvcyIdc
-	/1eWuczSdq29uXcwYb5Wf1g/3q7KRvpACbbJJ9vVxZlYeHUbiK3PcAsXEWwD0wCj
-	74p7l3dOP6HRyPfGdbXRwQgxw55y5sP9lPZpeo0IiWH+URwE2LZpNfHv5/yUBuk9
-	1KVL0xNeFE/fAAMM5H4/2sHLo=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3P5bHgxJri1kRMg--.27847S2;
-	Fri, 04 Dec 2026 17:11:35 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Yong Wu <yong.wu@mediatek.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	id 1xZPLp-0000000HJIS-0xM4
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 04 Dec 2026 09:13:16 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796375582; bh=DR/DxtbqCus0gYKIO5We5fmRmav7zE9BxfOQMqCC7Wo=;
+	h=From:To:Cc:Subject:Date;
+	b=Q0XsRTtX0UNTdv27KaHbcvU7usOH5rfPyFEbNvBnG4ICVdjy+6pEEeihu1kvBp0R/
+	 23nOFxsRttlebcSTXOalRUvF00xwJNxCOzCI2TcL5hh7B7MMw8PiHwAgvZJgR7U31a
+	 cn2Lch8ExEAL/jGfTS7cld3HA+LXhQYe2pGwoZIc=
+Received: from localhost.localdomain ([116.128.244.169])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id 3302723C; Fri, 04 Dec 2026 17:12:48 +0800
+X-QQ-mid: xmsmtpt1796375568t8vwrgowh
+Message-ID: <tencent_7F4786FE41389F6D2DF278CF72951B9CD209@qq.com>
+X-QQ-XMAILINFO: M1rD3f8svNznPy46ZabQig9DP+BDlUu50JMQxw3f4u7tP+SmjJvnxrlBKsKtz/
+	 WsW9pVoHBP1qvUGQKuHolRwJKLrUSCwfGygfW/NmomCAh8OuD2Q0vBF9197TZflhgR/lIMg5p3fZ
+	 TXnbaQsJmbVKHElgfed1dSJDt+15digFOEJpQLYoRIK7bIi6Te/Bs14Kz+1PvOt+tjluH+2D9L7/
+	 IkDXrp/liub8uOktNpAGAZKoF1S1IK8wGpccUVpL6N1YVkIJhlpIjdZNhxdQ6aKVRhPnFuOs2C+o
+	 wNWQyFumoLCjXHu4E3lcDEsWIydGATzdQ6imNXvvgbaDDEwmaEM2Pz0qulPfeclnemalc1aQysk7
+	 Kfy+8KN9AIuuU79EB5KM83Q+Ew9caZ+e8tEtjee1eYJxXYcOwQFSu/7ps3epqTyaYEQ1AWH3UikP
+	 QTwDdBuii48H+tGZvsEXL2Cxr1scRw6gdRwDCOH3/mcQFbfSWfOIOexVtMzn6YqrffCMpxyfHrN8
+	 kn9U6uW3qCr0Y1UAIfSTitK/pcwA3YCvHJ8OMCLbh7hJja++N1QY17TMZKOYtkE8Oa7tuixLVJn/
+	 SZU72/iB4YnBoXi4xUDnMhS8rDxDWFNxxObXBABknw533qC6R0tPQqGsQJPkcM9m92dfXvzigjHt
+	 i1rdgwfV6YiLwnzL5Ct8DwQ0EQFhePU8FkFwzZbDyeGUa0HydZyjJZEZRPTYKBor7/M64TVrtemy
+	 AWba46qJJO6aGXBLkzuFWS6b6KKojzvjDPBYCg7mh5HSKmRIU6/gdz+Zt/iskNSrxQ0Lfgq2mSXO
+	 2azWWusWglqrLViQLrEtCFgFb+4KwFqt2walPyjcZ3vBrE08CBvA6oEXfZAk9UG4fqLDZO1ZBS7C
+	 secj4Nhcz5276IdL+aEEpFmAgUH0ZkcPwggXWAwuLDjq3bbyHfqNsvBK9yCVpD68zcBeU+gplpXB
+	 DBWG13J/r1lxeYeICHBko38OdaVrXpYoauxHUMw+L/3vjT0UQFHkBDa6xUK/l9ubga3cqTC2ZPoM
+	 v+U1GMmwKNyD9DNoz2InZnbdg6JtGnnyBxpsnmHrxeruoxmQ3R5Py516dH0sNJHkSF6LAJoQ==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+From: Minhang Zhang <sesame_h@qq.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: stable@vger.kernel.org,
-	iommu@lists.linux.dev,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] iommu/mediatek: release frst_avail_smicomm_node on error path
-Date: Fri,  4 Dec 2026 17:11:33 +0800
-Message-ID: <20261204091133.1768448-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	Mark Rutland <mark.rutland@arm.com>,
+	Cornelia Huck <cohuck@redhat.com>,
+	Christoffer Dall <christoffer.dall@linaro.org>,
+	Dongjiu Geng <gengdongjiu@huawei.com>,
+	James Morse <james.morse@arm.com>,
+	Ben Horgan <ben.horgan@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	Minhang Zhang <zhangminhang@kylinos.cn>
+Subject: [PATCH 0/2] KVM: arm64: Fix RAS trapping and MTE_frac validation
+Date: Fri,  4 Dec 2026 17:12:23 +0800
+X-OQ-MSGID: <20261204091225.775137-1-sesame_h@qq.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wD3P5bHgxJri1kRMg--.27847S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ArW7KF1DAw47WF1rtF48Crg_yoW8ArW3pr
-	43GFZ0kryUJF4fWa4Iyryj9a4jyrnrAFW7Wa1Fkas7Zrsxt34FywsFgFyFkFnIyFWvyw13
-	tw1Ygr97CF1Yyw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jJ5rxUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7ghywmsSg8jbpQAA3a
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_011203_985012_B82F942C 
-X-CRM114-Status: UNSURE (   9.63  )
+X-CRM114-CacheID: sfid-20261204_011309_597940_523D773D 
+X-CRM114-Status: UNSURE (   8.33  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.8 (-)
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,56 +97,47 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=unavailable
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In mtk_iommu_mm_dts_parse(), frst_avail_smicomm_node holds an OF node
-reference acquired via of_parse_phandle() on the first valid larb
-iteration. If any subsequent iteration fails and jumps to err_larbdev_put,
-the error path releases data->larb_imu[] devices but never calls
-of_node_put(frst_avail_smicomm_node), leaking the OF node reference.
+From: Minhang Zhang <zhangminhang@kylinos.cn>
 
-Clear frst_avail_smicomm_node after its normal-path of_node_put() and
-call of_node_put(frst_avail_smicomm_node) on the err_larbdev_put path.
+This series fixes two independent issues in arm64 KVM.
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
+Patch 1 enables trapping of RAS error record accesses whenever the host's
+sanitised ID registers report RAS, including when CONFIG_ARM64_RAS_EXTN
+is disabled. Update both the host and hyp HCR initialisation paths so
+that this also applies in protected mode, where hyp rebuilds HCR_EL2.
+This keeps guest accesses under KVM's emulation, including when userspace
+hides RAS from the guest.
 
-Fixes: 6cde583d5352 ("iommu/mediatek: Improve safety for mediatek,smi property in larb nodes")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/iommu/mtk_iommu.c | 2 ++
- 1 file changed, 2 insertions(+)
+Patch 2 uses KVM's sanitised MTE field to decide whether to apply the
+MTE_frac compatibility rewrite. This avoids changing the zero MTE_frac
+reported for VMs where MTE is hidden, including nested virtualisation,
+while preserving compatibility with older KVM versions for MTE guests.
 
-diff --git a/drivers/iommu/mtk_iommu.c b/drivers/iommu/mtk_iommu.c
-index e3d471701..0e039593e 100644
---- a/drivers/iommu/mtk_iommu.c
-+++ b/drivers/iommu/mtk_iommu.c
-@@ -1265,6 +1265,7 @@ static int mtk_iommu_mm_dts_parse(struct device *dev, struct component_match **m
- 
- 	pcommdev = of_find_device_by_node(frst_avail_smicomm_node);
- 	of_node_put(frst_avail_smicomm_node);
-+	frst_avail_smicomm_node = NULL;
- 	if (!pcommdev) {
- 		ret = -ENODEV;
- 		goto err_larbdev_put;
-@@ -1282,6 +1283,7 @@ static int mtk_iommu_mm_dts_parse(struct device *dev, struct component_match **m
- 	return 0;
- 
- err_larbdev_put:
-+	of_node_put(frst_avail_smicomm_node);
- 	/* id mapping may not be linear, loop the whole array */
- 	for (i = 0; i < MTK_LARB_NR_MAX; i++)
- 		put_device(data->larb_imu[i].dev);
+The patches are independent.
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+Build-checked arch/arm64/kvm/sys_regs.o and the nVHE aggregate object
+arch/arm64/kvm/hyp/nvhe/kvm_nvhe.o with arm64 defconfig, CONFIG_KVM=y,
+and CONFIG_ARM64_RAS_EXTN both enabled and disabled, based on v7.4-rc5
+(fe6ff8d5d675). No KVM runtime testing or hardware reproduction was
+performed for either issue.
+
+Minhang Zhang (2):
+  KVM: arm64: Trap RAS error records whenever the host has RAS
+  KVM: arm64: Only clamp MTE_frac when the VM has MTE
+
+ arch/arm64/kvm/hyp/nvhe/pkvm.c |  8 +++++---
+ arch/arm64/kvm/sys_regs.c      | 17 +++++++++++++----
+ 2 files changed, 18 insertions(+), 7 deletions(-)
+
 -- 
-2.43.0
+2.25.1
 
 
