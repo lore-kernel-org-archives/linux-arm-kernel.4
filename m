@@ -2,128 +2,132 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51FDE606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 09:24:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94DD7606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 09:24:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oe6J9rlv;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=UrPfp+qe
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vDyP+uxt;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=sMudIifR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=8Upp+o52B0gjbtFDH7XsuA7JuvOVMPJZo8tmL7c+cmY=; b=oe6J9rlvvO7UtK
-	g9BX3ekY/4A5OtIEAtRI7haHrzNHGrp4hMrHSIg0CaFokWeh6KrW2oNYyKr3wa4xFpHIrAlhLVoPz
-	Upw2ewupNLiYFHH1nGAC25BIH7gHFb5drSqPh07vzSRDscx+5yUtEV1/Ds35+Du+YTi1KdF3WaX0g
-	U+9HFPwecRhSjNjB5v7R6EXi+ut6OZ/YWsQNGHFCObMqTMvekeMiQkx4017fOdzS+o6V3KvKBZdWr
-	2pWr/XUCCZPSZ5gSJlDYUHO/r4BLPKx2COaHLso0oXxuEMOdvP1aKtHvkG7yRwWTIijFIU9X1mE4R
-	I0i7rbCzjrPzDHz8QWqw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=oe5129/WFKywKVJrAWgSeKwY9y05K6B1M7k1P+F5tFs=; b=vDyP+uxtLnxtpfXr0yPf+kwl13
+	v43YVqc5AR8Ez5ZoVQqWoA8gg14a+qN9je9j/QYuuX7oSRwsxIhdzjzT1RRXh4iJILiF8R+KLxa+J
+	DlKx1ZxqahQEM/y9XuzkObTvH6ES1aY+UjYwW2NSxcumzVbxsSVTQhJkPnS2OyE515Eh/QjCfOo43
+	Q77pfHzX1kb2wXlb81uFM/lighTtD5MkKi0rSd1Xocy3IfocWQsEAxutDleBtWzX5dJdFPXiMtL6s
+	GQqxb5lT7/L7Uol3loUuNCTVVFFDTwIO1dlfWxgiRxRtsIo6d40BNCG3i6tH/iS3hPS80JDjwbZ6A
+	WpJ4Mklw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZPWY-0000000HLa8-1fJO;
-	Fri, 04 Dec 2026 09:24:14 +0000
-Received: from mail-wm1-x334.google.com ([2a00:1450:4864:20::334])
+	id 1xZPWr-0000000HLg5-27zR;
+	Fri, 04 Dec 2026 09:24:33 +0000
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZPWU-0000000HLYb-1up7
+	id 1xZPWj-0000000HLdc-28qK
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 09:24:12 +0000
-Received: by mail-wm1-x334.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso5183415e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 01:24:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796376248; x=1796981048; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8Upp+o52B0gjbtFDH7XsuA7JuvOVMPJZo8tmL7c+cmY=;
-        b=UrPfp+qes2J4BKCatArFrgamdImkW3tINoK4BQdk/QtnKnWnMDH1p9fzmuPnmOybLx
-         ORXNcg51vJL2VI369hnkG5UDOibR0yhkiyB3eNAhqZsQYDQAMN82q7bklpnn/Iox4eKS
-         caiQLGe8qo72QGCPUGfFhmT7puqdKNw0vPqFkPXDM0jc4p9CU1tMEvj6/IqtzHXMO9jG
-         eXJ30y24BdPnLFiw2zG14T9Kl2dGLyW/PR6tQAGtdpaPwBPRhounaEbZ8RMtlEmC1bhZ
-         rZzLgXY6s7dQnrtDdjEEHNyfavIGbi7i3ylumucgwOktZpRNzjEa4EH58jWo0nCHhCrb
-         Rvdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796376248; x=1796981048;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8Upp+o52B0gjbtFDH7XsuA7JuvOVMPJZo8tmL7c+cmY=;
-        b=y6XQQVRasI+D9IJWkwCmX3a4d87uXj5vzejto6ptjiM63pqG0fLhYTs1M4EkSKQEmx
-         1Wz5EdVxliuY9Kv87ZMRPEP/S1q7hMTuRMbEWoTkxWJNkcIoMHYvwVXQ3TbrkLdKW20/
-         Ba9c/11ggWJD2S/mtiRBm3sMY4efiqp9PeH+co5fN6GEy0lcAVjrz0Ht7qfjrEISQysA
-         JAa2KC7IBwjQkCp3pgmiFNLfrma7/28J9HGcRDh91t3aHE/pUe4tibzMoWXC42vPtEB7
-         heVd/RvyRMkuD6KFUuehq9nWFOmyEZ6FWbFD2O79sfTqPHuyj1IHJzBXZwb77C3Ytvjc
-         zPtA==
-X-Forwarded-Encrypted: i=1; AL+hErGmX2Wdj7QLQQhfBTW1BH+HPckkrgGK3F4sk8hERdqw0vjDTTOpEy5jykxoToeoNaw5FWDlUB6edyMzQbAMmpfT@lists.infradead.org
-X-Gm-Message-State: APuU4Z/l4dOeKchzWITJIz9EkoyDFiaZHp42uJ5dBqRuGmJ1Aag8HtSL
-	t/qB/Ax0U7J1HNvhORNGeJR1RxpykFAbGEIPb580Sal6ZkM+SoWu9acSRfK0QU6s3Bk=
-X-Gm-Gg: AZFdTZf+eCkJ++by4x5z/7QRgjWN/lRPWiEjYqTLy0neT8lXhopHjSMTklFXsISh7UF
-	T8pTA/oIk1YzUmLlj6MpkV01QdSjBn964Md6wln4D8cIQJC2Y2ULcI5+NTvyOfrYnJeSJKnfOkE
-	xSGjte9hNzG0geT8yxkjBZQratAe5zJFD9cZ13sXzLVOPHngYH6q1gonbytctxQ/rXEp/PQ1540
-	l+Unj8F5VAS1PfnYu9TK8VBNBaSbI+VKgw244C2vUNvQvfGWb+Hz41g8TYYzYJrh+3UXvafriTy
-	IZjGAYs/2fXWHn7Lg6qIOm/pbz5DPrBVBdgTfBtZe5447JbLvC2+yMrjGpwAip1+RxBGlwmr3dM
-	pvMtmYCg2UWcFAXOWPlxgY8gma1e0yO5ZGdWuhgNAS3HO6GEzEq2gAoP+xmRVQ4KCufg1hQvz9D
-	/qRk5czoUJWSFo70EdTlmbXraHrViYb0fO5qTc5iny1Pi++yA/M32Cme1AKcmEYwkVh5SHcH5jn
-	wAHd6fYIZYe7UslXjjGGU0dnY2V8Jhw2oLfkkj9dPGyMRSRbyhq42T3BKTZp2XYiu9O8wFavJ45
-	Pc38cRCX/oqu6Q/kj/RssDeCIM67nLAYKPVOTz9Wwe6b5nbf
-X-Received: by 2002:a05:600c:3114:b0:4bb:665f:7e52 with SMTP id 5b1f17b1804b1-4bbeb8bc05dmr27776635e9.10.1796376248680;
-        Fri, 04 Dec 2026 01:24:08 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea25cd84sm39809655e9.3.2026.12.04.01.24.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 01:24:08 -0800 (PST)
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Heiko Stuebner <heiko@sntech.de>, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, 
- "Thomas Richard (TI)" <thomas.richard@bootlin.com>, 
- Andrea della Porta <andrea.porta@suse.com>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Conor Dooley <conor.dooley@microchip.com>, 
- Dominique Belhachemi <db@domibel.de>, Doug Anderson <dianders@chromium.org>, 
- Emil Renner Berthing <kernel@esmil.dk>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Hal Feng <hal.feng@starfivetech.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Jonathan Hunter <jonathanh@nvidia.com>, 
- Joshua Peisach <jpeisach@ubuntu.com>, Linus Walleij <linusw@kernel.org>, 
- linux-clk@vger.kernel.org, linux-omap@vger.kernel.org, 
- linux-tegra@vger.kernel.org, Michael Turquette <mturquette@linaro.org>, 
- Michal Wilczynski <m.wilczynski@samsung.com>, 
- Naushir Patuck <naush@raspberrypi.com>, Nishanth Menon <nm@ti.com>, 
- Palmer Dabbelt <palmer@rivosinc.com>, 
- Prashant Gaikwad <pgaikwad@nvidia.com>, Rob Herring <robh@kernel.org>, 
- Rosen Penev <rosenp@gmail.com>, Santosh Shilimkar <ssantosh@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Tero Kristo <kristo@kernel.org>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Thomas Abraham <thomas.ab@samsung.com>, Timo Alho <talho@nvidia.com>, 
- Tony Lindgren <tony@atomide.com>, Wentao Liang <vulab@iscas.ac.cn>, 
- Xingyu Wu <xingyu.wu@starfivetech.com>
-In-Reply-To: <20261127192620.3443537-1-lee@kernel.org>
-References: <20261127192620.3443537-1-lee@kernel.org>
-Subject: Re: (subset) [PATCH 00/10] clk: Fix OOB writes, UAFs, ERR_PTR
- dereferences, and rate-calc bugs (batch 2)
-Message-Id: <179637624321.3916230.417624864974852305.b4-ty@b4>
-Date: Fri, 04 Dec 2026 10:24:03 +0100
+	Fri, 04 Dec 2026 09:24:30 +0000
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45YxHU1281463;
+	Fri, 4 Dec 2026 09:24:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=oe5129/WFKywKVJrAWgSeKwY9y05K6
+	B1M7k1P+F5tFs=; b=sMudIifRQljvRiHh7YnQvqwutHtQyA3mFa5Zc0toQmGW/5
+	F4mCbgc79PauFNmHbcx+cScFaXk1yFDOEVwDFVgxy+iG8CYv/oxUHXA4ekzq5yt1
+	KMkqFo9L1qqzEtJ+nE5YZO6i20E4NeAInLAu2H3klUNYAHZ087pmdBNDC3gXHPvU
+	8N6LvdhBvDsEFDw8hfcA26bYaMLM70D33tUMEnsMUBcWsZJVn4+j50kyraQsdWoN
+	4BbLE5CWY7hsSv8kTkLfKcR3t/GoQij/TmMo7szFJpiBcdlnP1pMc+g1D2LLdt+R
+	goGuGyPKw8KuNU+wlkoBfRjXOfWhap5HBUcJgyZA==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgerqj2-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 09:24:09 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B46OuAH1249736;
+	Fri, 4 Dec 2026 09:24:08 GMT
+Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1mk3r-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 09:24:08 +0000 (GMT)
+Received: from smtpav05.fra02v.mail.ibm.com (smtpav05.fra02v.mail.ibm.com [10.20.54.104])
+	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B49O6Kc49086810
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 09:24:06 GMT
+Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6F9CE20043;
+	Fri,  4 Dec 2026 09:24:06 +0000 (GMT)
+Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A6F7020040;
+	Fri,  4 Dec 2026 09:24:05 +0000 (GMT)
+Received: from osiris (unknown [9.87.139.90])
+	by smtpav05.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Fri,  4 Dec 2026 09:24:05 +0000 (GMT)
+Date: Fri, 4 Dec 2026 10:24:04 +0100
+From: Steffen Eiden <seiden@linux.ibm.com>
+To: Dan Carpenter <dan@pereq.eu>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
+        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        Marcelo Tosatti <mtosatti@redhat.com>,
+        Rusty Russell <rusty@rustcorp.com.au>,
+        James Morse <james.morse@arm.com>, Eric Auger <eric.auger@redhat.com>,
+        Sebastian Ott <sebott@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+        Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>,
+        Karthik Bhargavan <karthik@pereq.eu>,
+        =?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
+        linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-kselftest@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v4 2/9] KVM: arm64: Drop an incomplete MMIO access when
+ resetting a vcpu
+Message-ID: <20261204092404.159657-C-seiden@linux.ibm.com>
+References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
+ <20261204-double_exception_v4-v4-2-523921511673@pereq.eu>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1275; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=A+cJcaUZmXadE8evZl3wI7siVobWxxlb0DHUApQgbA0=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNlCbduzL+9gffrJ07ZC6dXFwEnXTN4uvXzdNNMpKsCz6
- Luz1K9zHaUsDGJcDLJiiiw13NXi7yS1vsyarnMbZg4rE8gQBi5OAZhI0QaG/4kf1vnP3CnspRK7
- jeunllVsXsg0y7PMlnu3CbaW625lmczIsDl725RjdVt8Pc7fbX4VdNGjw2Xm0fdbTe+ckWr6Ipi
- dxwIA
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-double_exception_v4-v4-2-523921511673@pereq.eu>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAzNiBTYWx0ZWRfX1i4mTWiyXRBt
+ B7FspPX7FbiLvev+/QYFz5wAgfCefTC4eImFlToaMQex/cGrobfB2IAt8hK2R2jPzfps+bmKRBv
+ 8mqFtmITbbVnKvCI7ivXVy+XvhwX/DytTU896mFmhXoqs+aW25NFTJ5699ro6RfStkgkY8o077C
+ ZknWFWvrK6SYRd7I07JdIWG7EJ+8PRo1Btrxcr0YJUXvXU4tbnI/GneF9ojYDE+0mWL1dqm2DzW
+ CatZ27EuBxtx7wsx1qjzAlMNljNolV5oXDSzZ6xWmuZGkJ+6WK8m2GnHm1+m7gGzwPsk6G59nep
+ kOn5+aGC5N0+FipUumyoF1aFJsLsP/ueZCCfAA0oiuTdRNANvw/Dztf/wsIXwl9F41Qp88EbIxH
+ 5T5UtNb+v2dSMC3sD6XzHjtCP52P1dXUTqgtntva0yGX9jYyDRji5Pz0G3wGNhBCUiQj7RSD3fN
+ G+oVRk/ieAxttHUzIjQ==
+X-Authority-Analysis: v=2.4 cv=Au17T+9P c=1 sm=1 tr=0 ts=6b1286b9 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
+ a=9T-HPDOZAAAA:8 a=VnNF1IyMAAAA:8 a=RuaHH4ram7Em_mJBMukA:9 a=CjuIK1q_8ugA:10
+ a=zZCYzV9kfG8A:10 a=PONNgiUjRR_v8ZwuZ4b9:22
+X-Proofpoint-GUID: rpzCgF75G5cA0IOjJzBqqjoNEoHvPNzn
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAzNiBTYWx0ZWRfX43lryH4QaVuw
+ enyVb264TQhvWeKCiDhihOV9SE9v9J48XsO/T4kIcT64/1Q7nPRa66u6Q06lF4eminw1D8oBYIW
+ MEhWQfp1ch2GfIdv7iLzb5uuCozfc10=
+X-Proofpoint-ORIG-GUID: lMvjkwTR2xxCe1wCTvmIgjDxa6IJfLHn
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 clxscore=1015 impostorscore=0 spamscore=0 phishscore=0
+ priorityscore=1501 lowpriorityscore=0 bulkscore=0 suspectscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040036
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_012410_678720_2A7ADA6F 
-X-CRM114-Status: UNSURE (   6.91  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261204_012425_563463_E9D5D1FF 
+X-CRM114-Status: GOOD (  14.24  )
+X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -134,37 +138,28 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Applied to clk/linux.git (clk-pile), thanks!
+On Fri, Dec 04, 2026 at 11:48:06AM +0300, Dan Carpenter wrote:
+> When a vcpu exits to userspace for an MMIO access, the next KVM_RUN
+> completes it.  So for a read, the next run increments the PC counter
+> and copies data from userspace to the destination vcpu register.
+> 
+> A reset should cancel the MMIO read/write access.  Otherwise the next
+> run will copy memory from userspace to the vcpu and increment the PC
+> which skips the first instruction.
+> 
+> Clear vcpu->mmio_needed in kvm_reset_vcpu().
+> 
+> Fixes: 45e96ea6b369 ("KVM: ARM: Handle I/O aborts")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Dan Carpenter <dan@pereq.eu>
 
-[01/10] clk: ti: fapll: Fix output clock array allocation and bounds check
-        https://git.kernel.org/clk/linux/c/2a866acf9b7f
-[02/10] clk: tegra: bpmp: Drop manual clock unregister on provider failure
-        https://git.kernel.org/clk/linux/c/b473edca8fe5
-[03/10] clk: starfive: jh7110-sys: Use devres for PLL0 clock and notifier
-        https://git.kernel.org/clk/linux/c/e625469a8c8a
-[04/10] clk: starfive: jh7110: Duplicate top clock bulk arrays per device
-        https://git.kernel.org/clk/linux/c/cd2dd80440c1
-[05/10] clk: rockchip: cpu: Allocate rate_table before registering notifier
-        https://git.kernel.org/clk/linux/c/039aa70776a7
-[06/10] clk: tegra: bpmp: Skip ERR_PTR entries in tegra_bpmp_clk_of_xlate()
-        https://git.kernel.org/clk/linux/c/f7f4c102cfda
-[07/10] clk: rp1: Propagate determine_rate() return value for PLL dividers
-        https://git.kernel.org/clk/linux/c/9d15232e8d44
-[08/10] clk: rp1: Reference secondary PLL divider clk_hw in parent tables
-        https://git.kernel.org/clk/linux/c/f94ba5db0590
-[10/10] clk: versatile: icst: Check kasprintf() and put parent node on error
-        https://git.kernel.org/clk/linux/c/443452dcbcc9
-
-Best regards,
---
-Jerome
-
+Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
+ 
 
