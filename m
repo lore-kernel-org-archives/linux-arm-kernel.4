@@ -2,150 +2,172 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C0CE606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 11:19:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86EB2606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 11:20:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0tZKEyIs;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=E7VoEBhp;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ck+tPcjH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nUR/928+;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XuFzOZnR;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=U0mTdzn5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=H6BqXhb/NLhfhmLsJ2ULMIzn7+WxfOTagEte2N64etU=; b=0tZKEyIsOLGpVtSbv/+YqVkgBd
-	GTN6B/mC9BfGi7Kz8aw+W5Qs+RWhDcWUzpQdceBT84P/mQNFGmiUWUi1B8HUEdzfeU8IQjQn6b+SQ
-	hH+glu2LYvf7OjOGOZbeoBcTKrHkpoMMQ8bXmzJ2dYDTJdAhbaK743MAoHg6ojSI9gTY8RercIVCz
-	4j9gpTmdNTxPFN2UI2WxpwOTwVIIyKG3BrFdh/9jNN6fC8MZwTFNw/0PFXHewafnoFE57fbmeEF9h
-	FtLXzVVGkTa5M00T67ezRu2OkchJB+n+7cNg6xY/6zWZvt6+dhvinaySzrmM39PUNCIFAmwxqE4wg
-	VZaMu4EQ==;
+	bh=4yHmlxuxKCPUQi//GgbidoEDXJKSzGCqJtPcfiTUz3s=; b=nUR/928+kYT3aC2biBzTHFm/iB
+	izD48dEQbA0IDtsjbAY75m0aFpu0Gs0Gj4KRix1AIMVFBl59YzFoOkM4/V/ZkO3MQEGtthWYwlzBY
+	w5KwnZ1+LfpgOHV6OWkdaIedgL8qUhVBjQkR6JE9wZ4Qstp7ytngtN0Kj1Rd9Y57DcTWUKfZ1ZX7w
+	rYDKiV5im16kat/5+adnNtu8TpTvD5EQNhY5S9YOwPXE4NDepARlQMg4qXZfj6/vf9Obpf/Ma5IZ8
+	tCGEafEuOAyso4W+OBT14k2pjjOsBb7PafxHJZAQqmSAGeObrJsUNFrQdDzzj8vxso20B/Jdk3sAo
+	ijdC6sEw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRI9-000000007m5-0uJr;
-	Fri, 04 Dec 2026 11:17:29 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xZQmw-000000001BI-1Xgc;
+	Fri, 04 Dec 2026 10:45:14 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRI5-000000007lN-3WLe
+	id 1xZQmo-0000000016U-0ijq
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 11:17:27 +0000
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45GQrh1440663
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 4 Dec 2026 11:17:25 GMT
+	Fri, 04 Dec 2026 10:45:09 +0000
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45JLut1545465
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 4 Dec 2026 10:45:05 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=H6BqXhb/NLhfhmLsJ2ULMIzn
-	7+WxfOTagEte2N64etU=; b=E7VoEBhpsh41o6ZthwfPniU5vJbKmCpYbb37a/4b
-	NQDw8jwwq31vp+gdHTJOEC4jWJC2ZYy0SbEJPgEH+R9ivNI01tfbhw1TwtD4ivHP
-	0oTpzPQOq4st909ZigyaZ0D2g4KCnwprblE2c6HDk8OsMKTU18uWytL6N5oHEoH+
-	QkIdboqpOe/kKEshNq+u7vlWV+fv7YDh+8CrpAQbE35Z9c+rGm1aoSdPTNfv+B3H
-	cLYg+x4rYMiz1hiFonxajdkMywnc9E6MdUIpdpLiV2xMlhTCbNbTomzIobOmmOAR
-	EAc46A/R2qlPxe85HU/iZiYMmwRJnUeQpoowul7XcZs/Vw==
-Received: from mail-ua1-f70.google.com (mail-ua1-f70.google.com [209.85.222.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7rh1t7-1
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=4yHmlxuxKCPUQi//Ggbido
+	EDXJKSzGCqJtPcfiTUz3s=; b=XuFzOZnR+VzPsjJQW7Yf1wRkyvKAt/qHdV5tUb
+	1EjtNryuggnknHEKhUrNyXFj7UMsdDTTk+dNskC+di4LQFVVdMAkvs6nGfNfzD3A
+	gknhJQsu1PWqP0L7/WuPBSYcRfsHT0JTCKbeYi5ClxCUxfZpsx9Q+5Huu143vJQh
+	MbHODmWkp2m/WK8MJHLT5PumMr3loQ/LYmYXrVJNb9lXQ9V7Xp0DKmIpE1c9s6WT
+	ESjwQd4WI4UkhofLDYDEiKu9UNOpBVfp2oYDJqlRev3ku6GYkFC0lnnrQF0y7K+E
+	41r9WQ/DG/hTnDvKpOoSVQfPu9K1Lo0GTKviZQMCbUT18ELg==
+Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq8ngysx-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 11:17:24 +0000 (GMT)
-Received: by mail-ua1-f70.google.com with SMTP id a1e0cc1a2514c-99e109028b4so555574241.3
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 03:17:24 -0800 (PST)
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 10:45:04 +0000 (GMT)
+Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7d27e34c97dso182292137.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 02:45:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796383044; x=1796987844; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=H6BqXhb/NLhfhmLsJ2ULMIzn7+WxfOTagEte2N64etU=;
-        b=Ck+tPcjHiWxxo/sOwBkO8u01RkGaMAHQ8h1/9SfItUgajbJ8rk70SVvmX++NgtgQ/F
-         H/r936RjU2JVRU7OftVskxFsIHtICr+PKktaplRl6qrIrwKbvVlKkXrDz4lvJ/CdXxlA
-         vLb1PNltWiucMoVQm+K2EJ2sqRsuM5zK4moik3FHwS+vxIsWTiLBpdadO3d37Deb5H/5
-         +hcnE77bVYFIfAkjAcjLzDXREMYPf63Hnl7AXU+XTeNSvCnTpq74sV7GysiziljlOBuk
-         USuQeX8ZLoMSV9wxrz0o9/uAu368+hiuTHYt+0bL0Y0iEIqOdaQc6FLSTI2YIgCcrWjb
-         jz4Q==
+        d=oss.qualcomm.com; s=google; t=1796381104; x=1796985904; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=4yHmlxuxKCPUQi//GgbidoEDXJKSzGCqJtPcfiTUz3s=;
+        b=U0mTdzn5D4VFYEqrleFUvaqERbBOXQ9iBPTULoi7U2G58RDs/AWgRpvzyQGtIxpgnH
+         xgqRbLTcS8Up97+Qsrr11SFyjTJx/XXm04ViQP+0HHxgAk7MTktLuCxZHyyNV3ZPnNhv
+         DUt4iJL5XR4Uq0x/2bUC7k91GiLnDdemE4E6zyyfZ3y2+e55lclAOZi39YMIx8b5HbFK
+         mTWKMRNZXiYmG8OYC2RXN2fvZJYRTb3kNeAvYtMdhoHuk2pZ7MIV/5j4YKw083CS3MVx
+         e2LE9qGSy8zStL0CKK9qH4rxH467g4HOyWWHKcrdWVq+r26BQ/niWseKN8caKX4DtQLu
+         SNHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796383044; x=1796987844;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=H6BqXhb/NLhfhmLsJ2ULMIzn7+WxfOTagEte2N64etU=;
-        b=dcVCHQ7WljzF6Mq9MTYmaOF6ypfPGz0V7SR5SbEbTwzE50qV/r0Q96mmZZVfK8jlZd
-         19G7ADRZfpFMdDiW1t4PwrryPz8VaXSqp08GVlzerhT58UGYrjBD5/LeCuZgiahyDnv+
-         +LdBERMf04AqNgXT/BbrbryXeGtu76NlfYLF0UuwQqZx228tgWQTTGiu2Ej1BFaBkyqt
-         XRGwaymFlp6n1W+1hcHEZqKmx327sC4L2XB1NCS2wIg4obRx8gqwrbGq5+wyRW8i1W+U
-         O3zjl6aA3scc87foXTK/7NQ2yyef9cNsnlXVp2ZnT5mAqWOL1fDiaTBYotlYbVxJVn/X
-         cURA==
-X-Forwarded-Encrypted: i=1; AL+hErHqjS1E+cDJyxtJ18iYy85xGydn7kvliChfjf8qYE3yJXDQsBFXw5nf61kmS8Q9EpxbKrQGTwO5ZcMNKetziJFN@lists.infradead.org
-X-Gm-Message-State: APuU4Z+NH4ZpdEgO4sLXnClVNXKZawN1EFFx3BTqQ4bVGr/Mm9h2XXdT
-	D358/j7V1xFGJfuC+XvR6G+/FkCrVNZ5xlRI7qXxFByk6b5dmzz2mYW/2zTI9RrTKg9wVpm8Dzq
-	uT7+IkpcjIjtiSWCJ++Vb7lv9/QLm8yHMBGn1gwuuLscunz8r6NsXOXHbCJsTTItaLN+TUM+FGA
-	aLP0r0r0i2ZQ==
-X-Gm-Gg: AZFdTZdLru1PoLelvO9/XlLwCQD+N0pEmrijCEKt7vEpNN7IVK1ffZzZ57NocvrzbMx
-	x9sYnDvADb+iEfwnSobCEB+FFUqj+LIQDLSJZlHR34KWDqoh/Z44D+54ZKxs0PQJDnJM501BDz8
-	z6PEcen2GPjJsaRUmz8HB/wxyNT+8i3Zjl+knuth+Sku/2Mmp+jmmx7zTfV6APeMw0qemRMv7K/
-	gJ708dJwk55iErG0/T52oFyyNq0SVm75DoBdwi/G5C65fY7zL/Dx/gN/YCJHAuhHlThTCFczwu8
-	dutl9k2jnolxQyOnM1VZSWyUJJZwv0fTNmWokrc9tKwESrUggcCuhOkAbr0vWWBIGzQ6PWWqa94
-	4VZY3K4JidWX2y+31YGIJro1jST9RPrCoJoCUhcyc2h4bUfFbowf9FyOughdmFw==
-X-Received: by 2002:a05:6102:3f13:b0:7d2:7827:c03 with SMTP id ada2fe7eead31-7daec870a60mr1171017137.25.1796383040821;
-        Fri, 04 Dec 2026 03:17:20 -0800 (PST)
-X-Received: by 2002:a05:6102:3f13:b0:7d2:7827:c03 with SMTP id ada2fe7eead31-7daec870a60mr1170999137.25.1796383040306;
-        Fri, 04 Dec 2026 03:17:20 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796381104; x=1796985904;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=4yHmlxuxKCPUQi//GgbidoEDXJKSzGCqJtPcfiTUz3s=;
+        b=hqH3zKqmtZW4pfjFC32kgmyFrSyv2+4yd+TBkfzGC/m9Qv+zC3+49jySBjuO+TXpRu
+         mX9QgEUI2BS5Uy5yv32XtEQsy8tSXgC5K5K1rUwyoEldPtRNk8H8E+3drIaXXvJFBzpg
+         zG/bNZp35LarafZIo09kQRnWdgJX7I3MnMt6TFuCTA8lgeu5t7WYQ0z0c8Jbrcj/G8Kr
+         D9CWNFGNqcwSTlAFYw5TxgCOBWPlR4s6tTcvqR7vhnGDdsYaUJKry9Ixy6eFMIQ0nboF
+         jYCb3xFUfc1pjKrIejOmuiKe/PxjajyVsCCNM44n7oKlaT6bQpaVMeleKmJ80t+m1E83
+         bB6w==
+X-Forwarded-Encrypted: i=1; AL+hErEqIOFs+klJzwHSqTPAUyVZlXs1+3R2wd4u9K2WQRdNgQ8b1dyNvlifbLh9B0p03glzUPEoc3le7lBKxLC7u25g@lists.infradead.org
+X-Gm-Message-State: APuU4Z+gUdtgDhqw0R3EXwuFboSGiP/3e/lNhoid9pcq+1blCAcR2VlF
+	eNCKTmHZymfAPAg0CtTK0TNNhQPc5A9y8lrkibj9agZpbZ4STSNJlKmHDyYd864NEsNmufUImYs
+	nazhvm9tPXae4LP5TJ+Z7z61OLoWdBqDSqQlOjB1hxPP1TIiQ+th0tHEHu5wfXtqO5TFFMFgpaS
+	Q8CA==
+X-Gm-Gg: AZFdTZfbWtkVPYVx1cjy0ta/n6RQLrD3NWSKFvhGyeioGlFdXn2Z2YXpxmUFXV/NDg+
+	NdXjz+/8JepfI9gcSDXfxFbRnrblvcR5Yf82IFmo9giqJRtB7LZKxD9WlcP/wOw+IL8qnzU34sa
+	sZ+v/5U9YCP30cBc4qC+s5rOna6XDdA6cc3YfHR0ZnYCeTQOfj8eykaVs31KIECdW6n0cxCEfVT
+	J+8pQl8lRHSRGE4ZDOUAisUnnkDO9nTBC/oZC5CQss9rpTsahcegIV274XaojLwaw18UiG7KmmG
+	U8jumerG7njpYc49JhVQoAtwmJrImpCbrfd1cKX1nQ+kih0CXaUwlxH7f9j3nxTJg5oT88/k687
+	kA4mkDUoGqg93R67fm5d6XBc2xNxqLZjeDpxsBfyRwR/7Yvws312y2c23MjchZxY=
+X-Received: by 2002:a05:6102:6887:b0:7c8:1fd5:82b5 with SMTP id ada2fe7eead31-7daec7b434bmr1176037137.14.1796381104182;
+        Fri, 04 Dec 2026 02:45:04 -0800 (PST)
+X-Received: by 2002:a05:6102:6887:b0:7c8:1fd5:82b5 with SMTP id ada2fe7eead31-7daec7b434bmr1176017137.14.1796381103600;
+        Fri, 04 Dec 2026 02:45:03 -0800 (PST)
 Received: from localhost ([130.25.105.85])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8e0bsm5041118f8f.38.2026.12.04.03.17.19
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17426821asm4390891f8f.45.2026.12.04.02.45.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 03:17:19 -0800 (PST)
-Date: Fri, 4 Dec 2026 12:17:18 +0100
+        Fri, 04 Dec 2026 02:45:02 -0800 (PST)
 From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: Savvas Etairidis <setairidis@gmail.com>
-Cc: netdev@vger.kernel.org, Maxime Chevallier <maxime.chevallier@bootlin.com>,
+Subject: [PATCH net-next v14 0/5] net: stmmac: introduce XDP rx multi-buff
+ support
+Date: Fri, 04 Dec 2026 11:44:43 +0100
+Message-Id: <20261204-stmmac-rx-mb-v14-0-5506796fd39e@oss.qualcomm.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/3XSzW7bMAwH8FcxdA4LkvrOqe9R7CDL1Gpgjjc7C
+ zIUefchObSCUp0J/Ej+yQ+1yzbLro7Dh9rkMu/zelLHgcxhUPk9nX4KzJM6DoqRHUYKsJ+XJWX
+ YrrCMQM64mNiTkaQOg/q9SZmvD+9NneQMJ7me1Y/DoN7n/bxu/x6NLvSof09eCAhwNJb8ZNCk8
+ rru+8ufv+lXXpflJa/Lw7twZTA1BgOBk8BOqBSNrmPoT4MQTWNoQLBYEnlKJUruGKY2XGMYQJC
+ STE7RG9FTx7C1ERvDAkLWoSQjKZEOHcNVBnFjOEBgZosWI9lMHcPXRpuHv+cx8eSxoOXc2yXUR
+ nvbcDeKDRlHtsHEjhG/DHrKNAJBxhhzZO2cGTsGYYU8BUIICJOe0IzOZjf2rktUK75VCBBiSTZ
+ rI4WN7SlcKU/PSgwIOgkXPWYhb3qKrhXbKvd/xeLGlK2WMH03y+12+w+9j/NF8gMAAA==
+X-Change-ID: 20260918-stmmac-rx-mb-16469a2714ea
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
         Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S . Miller" <davem@davemloft.net>,
+        "David S. Miller" <davem@davemloft.net>,
         Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
         Paolo Abeni <pabeni@redhat.com>,
         Maxime Coquelin <mcoquelin.stm32@gmail.com>,
         Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        linux-stm32@st-md-mailman.stormreply.com,
-        linux-arm-kernel@lists.infradead.org, saet@hms.se,
-        Andre Pribil <andpr@hms.se>, Bela Scholtes <besc@hms.se>,
-        Michail Georgios Etairidis <miet@hms.se>
-Subject: Re: [PATCH net] net: stmmac: hold the MDIO bus lock during the MAC
- soft reset
-Message-ID: <axKhPumSOfAyUbRE@lore-desk>
-References: <20261202170439.2911343-1-setairidis@gmail.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="CVnWj2UkPBoziEBP"
-Content-Disposition: inline
-In-Reply-To: <20261202170439.2911343-1-setairidis@gmail.com>
-X-Proofpoint-ORIG-GUID: zxE5eiGWXlp2r0aLfavy7h0yZ-R5XWTF
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX05QQp5NLMGIm
- D9B3B0Dd2YEKQWkc6BXuhY6mwsksxW19TCaXxc6gMZn2sJwrWKWvP0bzFxQJg7iK3bcaYsZUgUX
- YvT7fSlXnW3VBWVRAEi2GxfVGZ+m8cQ=
-X-Authority-Analysis: v=2.4 cv=PtEG/AM3 c=1 sm=1 tr=0 ts=6b12a145 cx=c_pps
- a=R6oCqFB+Yf/t2GF8e0/dFg==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
- a=42HPU-xKUVu5XyP6:21 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=s86zGsG6OUEQ0xMHEuEA:9 a=CjuIK1q_8ugA:10
- a=Ni2vtogw3-V3_oy5AYYA:9 a=TD8TdBvy0hsOASGTdmB-:22
-X-Proofpoint-GUID: zxE5eiGWXlp2r0aLfavy7h0yZ-R5XWTF
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX3RnUAokOseZI
- Sk/DXDVFe5br77snen+ibTnDnFFwBRdhVeTf3Ur1UfKDkfrpp0CWptOTfDA/TkCoOvlNY06LIOU
- UtFXnXGih9aA+EswKBHGGCWDMbyKLkhZ7pu5ECcVeJXlRWV3OQCG6SitRGGzTpBKK+TbJ7N0AvV
- eGfH5kUAta095QIeC//H8VWMuTq+zA09w0HghHz6ar9aSMENvJYSByKRh50Weuqq3n4G3gFP3AG
- PMAfgkHBbC0YbSbtpyAHU3yKmLE214CjNZPw299BFWleqALAmF6ydZ9QIAFgHJ3tcCvxY66etXQ
- hPlgLgn9MpPvhyjQLV9MayE5H8ia+vjaC0TYWEFc6SkdvtT1X8cxdFpHLmPsKJTNODsfYoHOzv5
- nFLLNfSxc2w/2uAdCJVA0t0dmdgFH1Q9vrFNlisnfuFPJtfadN8tC8OXKidf+mfQels6Vf7E6Fv
- EUww4/9/R54IWhZ+dbA==
+        Alexei Starovoitov <ast@kernel.org>,
+        Daniel Borkmann <daniel@iogearbox.net>,
+        Jesper Dangaard Brouer <hawk@kernel.org>,
+        John Fastabend <john.fastabend@gmail.com>,
+        Stanislav Fomichev <sdf@fomichev.me>,
+        Jose Abreu <Jose.Abreu@synopsys.com>,
+        Ong Boon Leong <boon.leong.ong@intel.com>,
+        Simon Horman <horms@kernel.org>, Andrii Nakryiko <andrii@kernel.org>,
+        Eduard Zingerman <eddyz87@gmail.com>,
+        Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+        Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+        Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+        Emil Tsalapatis <emil@etsalapatis.com>,
+        Ihor Solodrai <ihor.solodrai@linux.dev>,
+        Matthew Gerlach <matthew.gerlach@altera.com>,
+        Boon Khai Ng <boon.khai.ng@altera.com>,
+        Russell King <linux@armlinux.org.uk>,
+        Willem de Bruijn <willemb@google.com>
+Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        bpf@vger.kernel.org, Peilin He <he.peilin@zte.com.cn>,
+        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+        Nicolai Buchwitz <nb@tipi-net.de>
+X-Mailer: b4 0.14.3
+X-Proofpoint-ORIG-GUID: mbhP05yQ8g0dRaVSBYALrGgcLJIi5p2w
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0MiBTYWx0ZWRfXz9VNtG4NUh8j
+ gaUxX5frrgYmS57Cs+W7YKNZKDAIDVf8Td40pnnig8wqGAsF6qQIcNCKgDP9wiszcmD2bhzMcip
+ S5ceMU59rhfaF00IW73HoIui31/EOWs=
+X-Authority-Analysis: v=2.4 cv=dqdOmFg4 c=1 sm=1 tr=0 ts=6b1299b1 cx=c_pps
+ a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=93y8aKn5o8w3FQiO0KoA:9 a=QEXdDO2ut3YA:10
+ a=crWF4MFLhNY0qMRaF8an:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0MiBTYWx0ZWRfXzMvMxrcrTjiI
+ l0tRarxnxlI7VfT1i94GHMPG13VJcM4DyP7iRauHodt1cZdu7Oawi2z54SPkgcenhomf8+UCT8Z
+ WY9sKCjwRLAsBhbfGwRfNI8/PwFx5tXarQkDkuj0pRmDonknX74vkH0jAGQptScdAFl4xSzLC8d
+ 4gjsyam38gRPiJmlBwqZ7hGVrVBWSjh7k16szkLI6kmdkwocJjJF7iFni+oja0PgXqXQv4lKgiX
+ DHe/F9a6D1Om29+mnydSKXiQYEcY8rfmUlCafQd1687sPmocSDPsJsolezNZWeuHuJfVVRsCf5h
+ eJYUCgYrvHiLROSVMURlD979mQGq+WIiIXNI0pM02olfgL4m4OC56LouzkGAQMH7xTuxCz4Us4y
+ 9PdzQQwFSHwwpPjo8MOPfhImsSntMOzoG4tZK4SnupO+kuGS73mWMgP5Lk7rQpuGoQNGkYZKOc+
+ Spp9pfFKl2UiLR5IRxA==
+X-Proofpoint-GUID: mbhP05yQ8g0dRaVSBYALrGgcLJIi5p2w
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 lowpriorityscore=0 suspectscore=0 spamscore=0 adultscore=0
- priorityscore=1501 bulkscore=0 malwarescore=0 clxscore=1015 impostorscore=0
+ priorityscore=1501 lowpriorityscore=0 bulkscore=0 spamscore=0 clxscore=1015
+ phishscore=0 malwarescore=0 impostorscore=0 adultscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040044
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040042
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_031726_332162_FB34F340 
-X-CRM114-Status: GOOD (  26.67  )
+X-CRM114-CacheID: sfid-20261204_024507_303319_560F879E 
+X-CRM114-Status: GOOD (  18.64  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -157,86 +179,121 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---CVnWj2UkPBoziEBP
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Rework stmmac_rx() to build the xdp_buff from all the descriptors that make
+up a frame, so the XDP program runs on the whole (possibly fragmented)
+packet instead of the first buffer only. Fix possible rx_q state leaks
+when closing/opening the interface.
 
-> From: Savvas Etairidis <saet@hms.se>
->=20
-> The MAC soft reset in stmmac_init_dma_engine() stops the MDIO master.
-> If an MDIO transaction is in flight at that moment, it is cut off in
-> the middle of a frame. On a Realtek switch managed over MDIO (SMI),
-> this was seen to store a value in the wrong register (0x00bb written to
-> 0x08a2) or leave the switch not answering.
->=20
-> Take the MDIO bus lock around the reset with stmmac_mdio_lock(), as
-> dwmac-dwc-qos-eth already does for its pad calibration, so that no
-> transaction can be running while the reset happens. Every MDIO
-> transaction holds this lock for the whole frame.
->=20
-> On two boards, forced MAC resets triggered the corruption within 250
-> resets without the lock. With the lock, 36000 forced resets caused
-> none.
->=20
-> stmmac_init_dma_engine() is only called from __stmmac_open() and
-> stmmac_resume(), neither of which holds the bus lock.
->=20
-> This patch was developed with the help of an AI coding assistant
-> (Claude Code). It wrote the change and the changelog. I reviewed
-> both and tested the fix on 6.6.162 hardware (36000 forced MAC resets
-> with the lock, none failing).
->=20
-> Fixes: 47dd7a540b8a ("net: add support for STMicroelectronics Ethernet co=
-ntrollers.")
-> Signed-off-by: Savvas Etairidis <saet@hms.se>
+---
+Changes in v14:
+- Rebase on top of net-next main branch.
+- Link to v13: https://lore.kernel.org/r/20261125-stmmac-rx-mb-v13-0-0f6bac53e8d5@oss.qualcomm.com
 
-Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Changes in v13:
+- Drop __xdp_build_skb_from_buff() utility routine.
+- Cherry-pick patch 1/5 and 2/5 to remove sw vlan stripping.
+- Drop NETDEV_XDP_ACT_RX_SG XDP feature.
+- Link to v12: https://lore.kernel.org/r/20261121-stmmac-rx-mb-v12-0-3ae2f3bce174@oss.qualcomm.com
 
-> ---
->  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 3 +++
->  1 file changed, 3 insertions(+)
->=20
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
-net/ethernet/stmicro/stmmac/stmmac_main.c
-> index a685ce4638f6..1011e08f20c8 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -3331,7 +3331,10 @@ static int stmmac_init_dma_engine(struct stmmac_pr=
-iv *priv)
->  	if (ret)
->  		return ret;
-> =20
-> +	/* The soft reset stops the MDIO master, so keep the bus idle. */
-> +	stmmac_mdio_lock(priv);
->  	ret =3D stmmac_reset(priv);
-> +	stmmac_mdio_unlock(priv);
->  	if (ret) {
->  		netdev_err(priv->dev, "Failed to reset the dma\n");
->  		return ret;
-> --=20
-> 2.56.1
->=20
->=20
+Changes in v12:
+- Rebase on top of net-next main branch.
+- Link to v11: https://lore.kernel.org/r/20261117-stmmac-rx-mb-v11-0-9fa5c34ef245@oss.qualcomm.com
 
---CVnWj2UkPBoziEBP
-Content-Type: application/pgp-signature; name=signature.asc
+Changes in v11:
+- Fix kernel-doc for __xdp_build_skb_from_buff().
+- Add sanity checks for xdp_buff_shrink_tail().
+- Link to v10: https://lore.kernel.org/r/20261112-stmmac-rx-mb-v10-0-d3d04b65c6bc@oss.qualcomm.com
 
------BEGIN PGP SIGNATURE-----
+Changes in v10:
+- Introduce __xdp_return_buff(), xdp_buff_shrink_tail() and
+  __xdp_build_skb_from_buff() helpers.
+- Link to v9: https://lore.kernel.org/r/20261106-stmmac-rx-mb-v9-1-c099c923664b@oss.qualcomm.com
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxKhPgAKCRA6cBh0uS2t
-rDbXAQDWL2rWuXb3FTdiE4mgobceibRE4ILGX/I3+ZcHqqgcQwEAsqlWe7v/KfAP
-/Z2o1DkaQK2S9WDyekeoSRJLAHZePg0=
-=ftPd
------END PGP SIGNATURE-----
+Changes in v9:
+- Rebase on top of net-next main branch.
+- Link to v8: https://lore.kernel.org/r/20261018-stmmac-rx-mb-v8-0-5f58c0b25849@oss.qualcomm.com
 
---CVnWj2UkPBoziEBP--
+Changes in v8:
+- Add patch 'net: stmmac: fix VLAN tag stripping on non-linear RX
+  frames' to fix sw rx vlan parsing.
+- Rebase on top of net-next main branch.
+- Link to v7: https://lore.kernel.org/r/20261014-stmmac-rx-mb-v7-0-5d2d70f052cd@oss.qualcomm.com
+
+Changes in v7:
+- Take into account the case where buf2_len is not 0 for the single
+  descriptor case if the interface is running in xdp mode.
+- Report rx_not_ls bit if the packet is splitted over multiple
+  descriptors for dwmac100 and dwmac1000 cores.
+- Link to v6: https://lore.kernel.org/r/20261012-stmmac-rx-mb-v6-0-2225050915c1@oss.qualcomm.com
+
+Changes in v6:
+- Drop patch 'net: stmmac: allow non-linear xdp_buff in XDP mode' since
+  it requires some XDP fixes.
+- Introduce patch 'net: stmmac: drop split frames on AF_XDP zero-copy
+  RX' to always drop XDP multi-buff frames for AF_XDP mode since it not
+  yet supported there.
+- Introduce patch 'net: stmmac: drop multi-buffer frames in XDP mode' to
+  fix pending bugs due to missing XDP multi-buffer support before patch
+  'net: stmmac: rework stmmac_rx to support XDP rx multi-buff'
+- Link to v5: https://lore.kernel.org/r/20261009-stmmac-rx-mb-v5-0-c38fa4eaa138@oss.qualcomm.com
+
+Changes in v5:
+- Fix possible read after bound issue in patch 1/3.
+- Do not allow parsing non-linear XDP buffers if the program loaded does
+  not support frags.
+- Add patch 3/3 to remove MTU constraint for XDP prog.
+- Link to v4: https://lore.kernel.org/r/20261006-stmmac-rx-mb-v4-0-efa4ca974e3d@oss.qualcomm.com
+
+Changes in v4:
+- Reset in_progress flag when the packet is fully consumed.
+- Advetise NETDEV_XDP_ACT_RX_SG capability.
+- Link to v3: https://lore.kernel.org/r/20261004-stmmac-rx-mb-v3-0-50fa171af9ec@oss.qualcomm.com
+
+Changes in v3:
+- Return secondary page in case of error.
+- Introduce stmmac_xdp_shrink_tail() to remove the ethernet FCS.
+- Add patch 'net: stmmac: take ownership of saved RX state at poll
+  entry' from James.
+- Link to v2: https://lore.kernel.org/r/20260921-stmmac-rx-mb-v2-1-6e826e1ff306@oss.qualcomm.com
+
+Changes in v2:
+- Rely on xdp_buff_add_frag() to create xdp fragments
+- Fix bugs in rx_q state recording
+- Fix the corner case where we receive more than MAX_SKB_FRAGS fragments
+- Cosmetics
+- Link to v1: https://lore.kernel.org/r/20260918-stmmac-rx-mb-v1-1-0b4517d404af@oss.qualcomm.com
+
+---
+Lorenzo Bianconi (4):
+      net: stmmac: remove software VLAN tag stripping
+      net: xdp: add xdp_buff_shrink_tail() helper
+      net: xdp: add __xdp_return_buff() helper
+      net: stmmac: rework stmmac_rx to support XDP rx multi-buff
+
+Maxime Chevallier (1):
+      net: stmmac: selftests: Prevent RXC from being disabled in LPI
+
+ drivers/net/ethernet/stmicro/stmmac/stmmac.h       |  15 +-
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  | 317 +++++++++------------
+ .../net/ethernet/stmicro/stmmac/stmmac_selftests.c |   2 +
+ include/net/xdp.h                                  |  10 +-
+ net/core/filter.c                                  |  80 +-----
+ net/core/xdp.c                                     |  98 ++++++-
+ 6 files changed, 259 insertions(+), 263 deletions(-)
+---
+base-commit: 8a3d0368f58e34e34d402718c7655811902a6bd4
+change-id: 20260918-stmmac-rx-mb-16469a2714ea
+
+Best regards,
+-- 
+Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+
 
