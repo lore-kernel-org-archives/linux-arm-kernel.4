@@ -2,67 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A48D606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 20:06:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA48F606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 20:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RYOioHj1;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hE3q3lae
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rIqe9kVa;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHKy7XTs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Zk348rISyGfyMIzM1Gl7sDrK4b+CvIcQizVvTrQ2qXo=; b=RYOioHj1IvqZfR
-	kFxiR8Ayf+pieeI16aOA+5VuLTiGYnKZ6OdamTIS8JDnHvUmgv/LfHiUMM1/Q0SqyOQ5jhbMLmDR2
-	qE/TteoQVVp6juKqvzCYGXybDgLEukQMXNo9sSLo8ugUVPGSjInQYg7veaEkVHWJZ1MmUb2TPjnKW
-	/cYTMGrceh5QlRBMK4tKrleXvK13LEknWkjekYfxhT++1VSfPrDL2LRPZQyfUvCqvulWVKlxy5QPj
-	yi1Sqqn1wMptSWIDvtxcwOwawUMhmb28jlSWNPxpbGWtRzw78IwASuo7SslVpePO0m9Y2JLQs/9Al
-	ElH+I13gr5OxK8pSTlUg==;
+	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Pv28lHgTmj3/ZRxTldxNDSlDkEdnfSiiFlsx4erx/S0=; b=rIqe9kVaiQ8X0Af1QM2WSSEQVQ
+	VIT6fj3/cFb4ytyYE7MU6RGHpXuLsJeh79T0ca/WAx3ADrnfRs18WFVNvMcrKFoudnGaFaycN35Dx
+	recX6LkA+kKesTmzgTLDmQ1mODFp2LQ9hjv1Z//lGP7PYmTTIGuh0j+SyPOXJumUYl7xlz1w1MEBW
+	OIQT3kj+LQT4uQoVNu8U+EgRWdk4zDrh38lYHFF/dis23W7//ZZQK1YD1NaftiPRp7rXEKumjW7lz
+	ooUetaidbPXKEpyvgKDVNhaaqbnQ/eRhP9vnlnL1H73cVJYhR79NcgT3EPpRSIUNE8hL84sBo/1n6
+	374n16aw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWr8-000000011UX-2Id1;
-	Fri, 04 Dec 2026 17:13:58 +0000
+	id 1xZZZR-00000001Ou4-0zRt;
+	Fri, 04 Dec 2026 20:07:53 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWr7-000000011Tm-1QvO
+	id 1xZZZ0-00000001Osl-0znD
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 17:13:57 +0000
+	Fri, 04 Dec 2026 20:07:29 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C51BC60E4B;
-	Fri,  4 Dec 2026 17:13:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75BD71F00936;
-	Fri,  4 Dec 2026 17:13:54 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6D5DE62033
+	for <linux-arm-kernel@lists.infradead.org>; Fri,  4 Dec 2026 20:07:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D05E71F0093B;
+	Fri,  4 Dec 2026 20:07:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796404436;
-	bh=Zk348rISyGfyMIzM1Gl7sDrK4b+CvIcQizVvTrQ2qXo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hE3q3laeSLCv7B6QG0XKiMvTxQYS381KWGTneSuaPAu8bx3qCt2tHsrKXwfOyWrT/
-	 We21HTK2vVugp2badNogNw80HgLP3ztPBlhtQr0AKIgbFyHlHN4Fqwsh+sIsrQ6a7D
-	 8Uzfa5NZA1L6EJbKQanxog7LAlxjT2R/L7EfBuLroS5wWc+102CimkjYDbrOy3RHr1
-	 ls/tgbzA/SFGaS5/ukytf2Zty8FzfzOfi/tu9YZuLkm8tSASvfPd355IXGpqDP8d7h
-	 60EN6xhCIPQYOxHaZunzrR1ezYUsvz0jFzLH9YrAqgEt2eMSkUjMRzFRyvQPm/xTZI
-	 CwZFXgmoa1Vgg==
-From: Chen-Yu Tsai <wens@kernel.org>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej@kernel.org>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Andre Przywara <andre.przywara@arm.com>,
-	linux-sunxi@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Cristian Filipescu <filipescu.cristian@gmail.com>,
-	=?UTF-8?q?Ond=C5=99ej=20Jirman?= <megi@xff.cz>,
-	=?UTF-8?q?Cl=C3=A9ment=20P=C3=A9ron?= <peron.clem@gmail.com>,
-	Jagan Teki <jagan@edgeble.ai>
-Subject: [PATCH 8/9] arm64: dts: allwinner: h6: orangepi: Drop board model and compatible from dtsi
-Date: Sat,  5 Dec 2026 01:12:58 +0800
-Message-ID: <20261204171319.745792-9-wens@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261204171319.745792-1-wens@kernel.org>
-References: <20261204171319.745792-1-wens@kernel.org>
+	s=k20260515; t=1796414845;
+	bh=Pv28lHgTmj3/ZRxTldxNDSlDkEdnfSiiFlsx4erx/S0=;
+	h=From:To:Cc:Subject:Date;
+	b=FHKy7XTsN8KA7YuS5cjDzjwgPKR2Ak7+8KXHugSPDyAue7kBbCg9Z+Y7PdVErtVmY
+	 Qfkn3c5is0IPGpotjDzxbdpEOdUxuUP+2HNdFU97slzo/gFv83eSrLvqhuhD5QxOe+
+	 QpRBAWLjjz5yR9CiZEWuUOLYzSD1wnAL7t8vnuZY6tPC7w69TuEhg0mSUERKzO4sQM
+	 t11uXReXpWS+s28kM7g059Tcu00oIUrUgsi46V6olPgE/K8j/u4jrtHWfY7qgeKLaF
+	 OWL4oWgPdai9j1YnESOebAvwjNXX9e5WJ8A5mcbgFTUGZWcQRvLWdKwovBGXzf8t0C
+	 Cpm0Mv6uipLIw==
+From: Dinh Nguyen <dinguyen@kernel.org>
+To: linux-arm-kernel@lists.infradead.org,
+	soc@lists.linux.dev
+Cc: dinguyen@kernel.org
+Subject: [GIT PULL] arm: dts: SoCFPGA updates for v7.5
+Date: Fri,  4 Dec 2026 14:07:20 -0600
+Message-ID: <20261204200723.3832792-1-dinguyen@kernel.org>
+X-Mailer: git-send-email 2.42.0.411.g813d9a9188
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -74,44 +66,145 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-24.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Every board DTS including sun50i-h6-orangepi.dtsi sets its own model
-and compatible properties. Remove the leftover OrangePi One Plus
-model and compatible from the common .dtsi file.
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
-all four DTBs are identical.
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-This patch and commit message were drafted by Antigravity (AI coding
-assistant) based on the board schematics and user direction.
+are available in the Git repository at:
 
-Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
----
- arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi | 3 ---
- 1 file changed, 3 deletions(-)
+  git://git.kernel.org/pub/scm/linux/kernel/git/dinguyen/linux.git tags/socfpga_dts_updates_for_v7.5
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-index 7e97d72a7bfa..de8f570249d7 100644
---- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-+++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-@@ -11,9 +11,6 @@
- #include <dt-bindings/gpio/gpio.h>
- 
- / {
--	model = "OrangePi One Plus";
--	compatible = "xunlong,orangepi-one-plus", "allwinner,sun50i-h6";
--
- 	aliases {
- 		serial0 = &uart0;
- 	};
--- 
-2.47.3
+for you to fetch changes up to a9cf6778d8641a145228770fc0e158aac9d47099:
 
+  arm64: dts: socfpga: agilex5: add support for Terasic DE25-Nano (2026-11-30 16:13:20 -0600)
+
+----------------------------------------------------------------
+SoCFPGA DTS updates for v7.5
+dt-bindings:
+- Add the SOCDK eMMC and TSN config2 boards based on Agilex5
+- Update the interrupts spec for the Stratix10 Service Layer
+- Add Draeger M48 CPU Module
+- Add Terasic DE25-Nano board based on Agilex5
+dts:
+- Agilex5
+   - Add FPGA manager, region, and USB3.1 node in the base DTSI
+   - Add SD/eMMC on the SoCDK OOBE card
+   - Add the SoCDK eMMC daughter board
+   - Add support for the debug daughter card
+   - Add support for the SoCDK TSN Config2 board
+   - Add GMAC support
+   - Add EDAC support
+   - Add supoort for the Terasic DE25-Nano board
+- Add SDM interrupts for Agilex and Stratix10
+- Move all Altera SoCFPGA dts files to dts/altera
+- Add pinctrl for stratix10 and agilex5
+- Add support for the Agilex SoCDK multi-QSPI board
+- Add support for the Draeger M48 CPU Module(cyclone5)
+
+----------------------------------------------------------------
+Adrian Ng Ho Yin (3):
+      arm64: dts: intel: agilex5: add USB3.1 controller node
+      arm64: dts: intel: agilex5: remove usb0 in Agilex5 SoCDK
+      arm64: dts: agilex5: add support for debug daughter card
+
+Alexandra Østermark (3):
+      arm64: dts: socfpga: agilex5: add the service layer interrupt
+      dt-bindings: arm: altera: add Terasic DE25-Nano
+      arm64: dts: socfpga: agilex5: add support for Terasic DE25-Nano
+
+Dinh Nguyen (9):
+      arm64: dts: socfpga: agilex5: add FPGA manager and region nodes
+      arm64: dts: socfpga: agilex5: Add SoCDK TSN Config2 board
+      arm64: dts: altera: Move all SoCFPGA files to dts/altera
+      arm64: dts: socfpga: stratix10: fix i2c node for emmc and nand card
+      arm64: dts: socfpga: agilex5: add the pinctrl node
+      arm64: dts: agilex5: define the i2c0 pins for pinctrl
+      arm64: dts: stratix10: define the i2c1 pins for pinctrl
+      dt-bindings: edac: altera: agilex5: document new edac support
+      arm64: dts: socfpga: agilex5: add support for the ECC manager
+
+Genevieve Chan (2):
+      dt-bindings: arm: altera: add Agilex SoCDK multi-QSPI board
+      arm64: dts: socfpga: agilex: add SoCDK multi-QSPI board
+
+Mahesh Rao (3):
+      dt-bindings: firmware: Add interrupt specification for Intel Stratix 10 Service Layer
+      dts: stratix10: Add support for SDM mailbox interrupt for Intel Stratix10 SoCFPGA
+      dts: agilex: Add support for SDM mailbox interrupt for Intel Agilex SoCFPGA
+
+Nazim Amirul (1):
+      dt-bindings: arm: altera: Add Agilex5 SoCDK TSN Config2 board
+
+Petko Manolov (3):
+      dt-bindings: vendor-prefixes: add Draeger AG
+      dt-bindings: arm: altera: add Draeger M48 dual-cpu board
+      arm: dts: altera: add Draeger M48 CPU Module
+
+Tanmay Kathpalia (4):
+      arm64: dts: agilex5: add SD/eMMC host controller
+      arm64: dts: agilex5: enable SD card on SOCDK OOBE card
+      dt-bindings: arm: altera: add Agilex5 SOCDK eMMC board variant
+      arm64: dts: agilex5: add SOCDK eMMC daughter board
+
+ Documentation/devicetree/bindings/arm/altera.yaml  |   5 +
+ .../bindings/edac/altr,socfpga-ecc-manager.yaml    |  90 ++++++---
+ .../bindings/firmware/intel,stratix10-svc.yaml     |  10 +
+ .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
+ arch/arm/boot/dts/intel/socfpga/Makefile           |   1 +
+ .../intel/socfpga/socfpga_cyclone5_draeger_m48.dts | 102 ++++++++++
+ arch/arm64/boot/dts/altera/Makefile                |  16 +-
+ .../boot/dts/{intel => altera}/socfpga_agilex.dtsi |   2 +
+ .../{intel => altera}/socfpga_agilex3_socdk.dts    |   0
+ .../dts/{intel => altera}/socfpga_agilex5.dtsi     | 140 ++++++++++++++
+ .../boot/dts/altera/socfpga_agilex5_de25_nano.dts  |  95 +++++++++
+ .../boot/dts/altera/socfpga_agilex5_socdk.dts      | 146 ++++++++++++++
+ .../socfpga_agilex5_socdk_013b.dts                 |   0
+ .../dts/altera/socfpga_agilex5_socdk_debug.dts     | 121 ++++++++++++
+ .../boot/dts/altera/socfpga_agilex5_socdk_emmc.dts | 123 ++++++++++++
+ .../socfpga_agilex5_socdk_modular.dts              |   0
+ .../socfpga_agilex5_socdk_nand.dts                 |  20 ++
+ .../socfpga_agilex5_socdk_tsn_cfg2.dts}            |  40 ++--
+ .../dts/{intel => altera}/socfpga_agilex72.dtsi    |   0
+ .../{intel => altera}/socfpga_agilex72_socdk.dts   |   0
+ .../{intel => altera}/socfpga_agilex7m_socdk.dts   |   0
+ .../dts/{intel => altera}/socfpga_agilex_n6000.dts |   0
+ .../dts/{intel => altera}/socfpga_agilex_socdk.dts |   0
+ .../socfpga_agilex_socdk_emmc.dts                  |   0
+ .../dts/altera/socfpga_agilex_socdk_multiqspi.dts  | 213 +++++++++++++++++++++
+ .../socfpga_agilex_socdk_nand.dts                  |   0
+ .../dts/{intel => altera}/socfpga_n5x_socdk.dts    |   0
+ arch/arm64/boot/dts/altera/socfpga_stratix10.dtsi  |   4 +
+ .../dts/altera/socfpga_stratix10_socdk_emmc.dts    |  22 ++-
+ .../dts/altera/socfpga_stratix10_socdk_nand.dts    |  22 ++-
+ arch/arm64/boot/dts/intel/Makefile                 |  12 --
+ 31 files changed, 1135 insertions(+), 51 deletions(-)
+ create mode 100644 arch/arm/boot/dts/intel/socfpga/socfpga_cyclone5_draeger_m48.dts
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex.dtsi (99%)
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex3_socdk.dts (100%)
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex5.dtsi (86%)
+ create mode 100644 arch/arm64/boot/dts/altera/socfpga_agilex5_de25_nano.dts
+ create mode 100644 arch/arm64/boot/dts/altera/socfpga_agilex5_socdk.dts
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex5_socdk_013b.dts (100%)
+ create mode 100644 arch/arm64/boot/dts/altera/socfpga_agilex5_socdk_debug.dts
+ create mode 100644 arch/arm64/boot/dts/altera/socfpga_agilex5_socdk_emmc.dts
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex5_socdk_modular.dts (100%)
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex5_socdk_nand.dts (77%)
+ rename arch/arm64/boot/dts/{intel/socfpga_agilex5_socdk.dts => altera/socfpga_agilex5_socdk_tsn_cfg2.dts} (73%)
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex72.dtsi (100%)
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex72_socdk.dts (100%)
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex7m_socdk.dts (100%)
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex_n6000.dts (100%)
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex_socdk.dts (100%)
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex_socdk_emmc.dts (100%)
+ create mode 100644 arch/arm64/boot/dts/altera/socfpga_agilex_socdk_multiqspi.dts
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_agilex_socdk_nand.dts (100%)
+ rename arch/arm64/boot/dts/{intel => altera}/socfpga_n5x_socdk.dts (100%)
 
