@@ -2,91 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C7CF606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 12:53:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 616A6606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 12:54:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Eq6FcVzZ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T/UXCChL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eYjLCsWa;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oy/tPrnc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=N1yvt2XwzLooWXpasoPIiBYS32Rw4BOTmln4ifftet0=; b=Eq6FcVzZaU2OlgQ87OFsZTJ1zX
-	KHDdW6yE+RnmkdQYpoG4N0HuL9wJor0iHDB9L4uamzw+YEcqtDj+leHqBJ4d+xHnnIC3vk3E0NjOx
-	w4Ia91nP/T+Ta9Nd1r9EQfgtqAQwtLfM8+H/UcbghZek604vkDvFbeWm2ZOZvGvwIBtvlZ8ywEIJK
-	Ur7U+LM520A6DLx/Rf6+EkfJ/L53jhMxoY8gtsyPbC9hZGqCorTckGPiSlbEMWVcm0u/DCsPRBw2w
-	bJ6GCO1EGTcUr6sgIx/4+g4AKg4laR29CJb001GVZH+rEU9GqZlsI4i+h9uJqOpB6NbEcVnoIN0CX
-	TfujCt8Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=7I2pujMOtIMHp5HVvjZM6cYS/b5uv3C67Smd/CPA5jU=; b=eYjLCsWaBz6dVP
+	FWWHF6R63QkXEtc4KSvw6KpHGZYY6AXGro9HRYTGf9rHu2umMZXVDI6uGenEpUU4GdSBlALHcg/3J
+	BE1wEQ7mkaLAcnFk3+D+Lu7HmmzEvb2RD/bbKhnrvBjx+NPyYnoXWeJwEMDB+DkEEiEjOJCnyuirx
+	aj0PtWCEnEkDUnu5sp9Enw7ULpFOidSulbdDT7jMQZNV2IpujGsu9gahWzu2twLfSw1B3ztCJ30Dw
+	D6SOxGhf4Lwp2Z2wNSCwtjd5sCaxsw85BH6sQ6ZQfk8W6MiMwm7Y3CWAl1FHpyhBsAIbiwKufs7kf
+	XPo+1rEs+j094GL2wyJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYE4-00000005hfJ-0nrQ;
-	Mon, 07 Dec 2026 12:53:52 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xaYF0-00000005htw-2A8d;
+	Mon, 07 Dec 2026 12:54:50 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYE2-00000005hf3-3U87;
-	Mon, 07 Dec 2026 12:53:50 +0000
+	id 1xaYEz-00000005htX-0g6a
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 07 Dec 2026 12:54:49 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 60EEB437E6;
-	Mon,  7 Dec 2026 12:53:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB75D1F00936;
-	Mon,  7 Dec 2026 12:53:40 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5CF2C61FFC;
+	Mon,  7 Dec 2026 12:54:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80BB61F00A12;
+	Mon,  7 Dec 2026 12:54:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648030;
-	bh=N1yvt2XwzLooWXpasoPIiBYS32Rw4BOTmln4ifftet0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=T/UXCChL4jeahfNgAjnBZ9NMXLGAQ5rhJbD6+Dm7ysVFqnyMEGTw1do5S/8twWCgi
-	 Nsb+g9Ese7ilsgcHO5vAU8JBYvtZtjtdxjkOk6QiXHW3SEmLq+YMf69iM29013uPBy
-	 nKa7MoXqozFliJji2Tgtx+wpDVwAtNB/w9cs0QtDfFM/xO/l7flOrPFbwlE5Y4gTp+
-	 DQlgxVPR+DTPqRBT9L/sWwkwHIet98a3dKQOndDlYkXJ+1B+UeyH1Y7QgypWuufcQk
-	 AfzFB55Cq1109MjP+lKxi10sDLf0XZfs6sle3xR51Vtu+487Q9Nc9TBZz9VroqTvhN
-	 nI6fKYo4ZbpFg==
-Date: Mon, 7 Dec 2026 14:53:36 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: Heiko Carstens <hca@linux.ibm.com>, linux-mm@kvack.org,
-	Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Borislav Petkov <bp@alien8.de>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	David Hildenbrand <david@kernel.org>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	loongarch@lists.linux.dev, x86@kernel.org
-Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
-Message-ID: <axasUJOknSdOWZfc@kernel.org>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
- <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
- <20261203104925.77590A0b-hca@linux.ibm.com>
- <axF9BESVLl_aMnLm@kernel.org>
- <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
+	s=k20260515; t=1796648088;
+	bh=7I2pujMOtIMHp5HVvjZM6cYS/b5uv3C67Smd/CPA5jU=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Oy/tPrncVBWbG7Y3WKbr7bu0b4XD57xzZekJwjjh1q1FUJBSldrCoYi2vFOC4AV5U
+	 rNySCO8L6t6/OpkHc+a0GbqBDix3/5QfSLFLf/GnMEY0AZogG5d5Ubg/FXGKO5BJKs
+	 J85iU5rrbpiVjHULWA1I3PukrUOBKIxYOmsz9SWRQae+CWLQ9MiSfK6ROsxV3wtuah
+	 vdMAuaBxbZ/iIoJSr1WrewWLCYD2Soa6YCZBR72cgAvtVrl9vsna12GHoTdMozSJfE
+	 jf4kR4oJ+Gs1BLkDBAc2JWBx1Wbvm3Kvv12wYZIkgtylHMvSCGcFGDuz6Igxl6ambl
+	 IMVIjUO3/iXag==
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, 
+ Vincenzo Frascino <vincenzo.frascino@arm.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Michal Simek <michal.simek@amd.com>, 
+ Dhanunjanrao Katta <katta.dhanunjanrao@amd.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ naveen.gaddipati@amd.com, git@amd.com
+In-Reply-To: <20261130071020.2144873-1-katta.dhanunjanrao@amd.com>
+References: <20261130071020.2144873-1-katta.dhanunjanrao@amd.com>
+Subject: Re: [PATCH v2 0/6] ASoC: xlnx: update audio formatter support
+Message-Id: <179640923340.164407.15561516038239678505.b4-ty@b4>
+Date: Fri, 04 Dec 2026 18:33:53 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2027; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=oA2VrmgSrXcqJUhhwrZyIXJRT9PuXByMJIf9UXDw6Q0=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1ky2+JfxLaWgaKvnYcvf3MLibyvEk1t4d089Lxtc+
+ 611xRHJjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEykz5SR4airdd1q01lhXYof
+ 9119rxTBNfH9Dbl1ipenN37tCWdqXcnwP+UI//EnDawbLD6nxrrpRRtc8rE7t/na5zYRi2dKE+o
+ fcwEA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,60 +81,61 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DATE_IN_PAST_48_96,
+	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 10:40:58AM +0100, Christophe Leroy (CS GROUP) wrote:
+On Mon, 30 Nov 2026 12:40:14 +0530, Dhanunjanrao Katta wrote:
+> ASoC: xlnx: update audio formatter support
 > 
+> This series updates the Xilinx audio formatter driver and bindings.
 > 
-> Le 03/12/2026 à 15:30, Mike Rapoport a écrit :
-> > On Thu, Dec 03, 2026 at 11:49:25AM +0100, Heiko Carstens wrote:
-> > > On Thu, Nov 26, 2026 at 01:14:59PM +0200, Mike Rapoport (Microsoft) wrote:
-> > > > set_memory_rwnx() has no users since commit 33bd8d153c33 ("s390: Keep
-> > > > inittext section writable").
-> > > > 
-> > > > Remove it.
-> > > > 
-> > > > Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-> > > > ---
-> > > >   arch/s390/include/asm/set_memory.h | 1 -
-> > > >   1 file changed, 1 deletion(-)
-> > > 
-> > > I'd rather keep it, since it would be useful for execmem_force_rw(), which
-> > > is doing set_memory_nx() + set_memory_rw(), which could be replaced with
-> > > set_memory_rwnx().
-> > > 
-> > > set_memory*() calls are quite expensive on s390 (I guess that's true for all
-> > > architectures). Collapsing calls doesn't seem to be the worst idea.
-> > 
-> > I agree that it makes sense. riscv also has set_memory_rwnx() and it can be
-> > added on x86 and maybe others as well.
-> > 
-> > Since the rework is going to be slow, I can take it from here and post
-> > a more general patch that updates other architectures too.
+> It adds the AXI4-Stream clocks, enables the required clocks in the
+> driver, takes the DMA address width from the device tree, and adds
+> support for up to eight channels.
 > 
-> RISCV names it set_memory_rw_nx() not set_memory_rwnx().
+> [...]
 
-True, but the essence is the same :)
-And I like RISCV name better.
- 
-> > > Something like the below maybe?
-> 
-> Yes would be nice to just do like for set_memory_rox(), with a fallback in
-> include/linux/set_memory.h
+Applied to
 
-I'm rather thinking that all architectures that support set_memory should
-have one-step set_memory_rox() and set_memory_rw_nx() and the stub in
-include/linux/set_memory.h will be empty.
- 
-> Christophe
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
--- 
-Sincerely yours,
-Mike.
+Thanks!
+
+[1/6] ASoC: dt-bindings: xlnx,audio-formatter: move allOf to the bottom
+      https://git.kernel.org/broonie/sound/c/5cd76f2e304a
+[2/6] ASoC: dt-bindings: xlnx,audio-formatter: add the AXI4-Stream clocks
+      https://git.kernel.org/broonie/sound/c/6fd68981ecbc
+[3/6] ASoC: dt-bindings: xlnx,audio-formatter: add xlnx,addrwidth
+      https://git.kernel.org/broonie/sound/c/43ea69e5eb27
+[4/6] ASoC: xlnx: formatter: get the stream and audio clocks
+      https://git.kernel.org/broonie/sound/c/441913a93646
+[5/6] ASoC: xlnx: formatter: set the DMA mask from xlnx,addrwidth
+      https://git.kernel.org/broonie/sound/c/c08293505965
+[6/6] ASoC: xlnx: formatter: advertise up to eight channels
+      https://git.kernel.org/broonie/sound/c/6cfd4e521f07
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
 
