@@ -2,68 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D02AD606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 21:19:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A8F606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 21:24:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LNXqzBiV;
-	dkim=pass (2048-bit key) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=qVTppffb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v2R2LaiO;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hL5T7PYb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=v0VW/LrirTHX85Y+kwY75AzDGr4gZHnUoXFXnVsTdyU=; b=LNXqzBiVYVPI9x
-	iLl06CQRnc3neZ8tWRJgiMCRuSoyY91qjHex1R1YQVl9H56ug7iYOTocbmNygU+XFZTiS1iAQn551
-	aUfrNglnGE57L2CRdXkXTItZt5lxLgwHoUT2oMnYDFAeVjYaNyQHOl+pwC4jXH4LBZZPv4BRetZ+b
-	tukLr5AHgvTqxFyV8dCbj38s1abB55IIodGvQHyMJ/1JcVVv4gWJi60F6toxieQ2DsWu7BNo8yVYC
-	FRsTOv9u/1MQ4rg4a9AljNtjY7Orw04yShJXiXYaCoqeZY7ubT+GlJodASxVNg/pL8yInlPrqi/Y2
-	zhfvrbwoh4/oq8CsPswQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Date:Message-Id:
+	References:In-Reply-To:From:Subject:Reply-To:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=bVMzKu5my7RCe+JTJkRmBiB6NDwzFStm7XpYiypjxA8=; b=v2R2LaiOUWQDD8D22hhZS38Tlx
+	b+V7ZTJS/HC5oaC3sWL+/Hm6GgjMALZG5KeOP+6yplqJISHy+uxn06I0dWFZQu9CQiUcdODd8ba2R
+	ZQEZOkjU9OmJij9wyjrA51zO0reHM+juWP/Xaq9GgzPSZUgd3zvIOhtGNvlahkTRXa0FIGD7+Lx0u
+	yZLYXRQTrrlQ7whFGbXLjOqKSaZXuFDH5mj7KnoMbTpV1O3FrIENhoF/gS3NUmBWDnmisj6b6IrED
+	/Jx3ohjmA6iOww07TrsfbkgyM720IAzvAGR57zCZMhwnqNctzXkOoocI7PPAjK/tpJ60XhtRVhhgH
+	wI7TqH+g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZagT-00000001WKS-1hFb;
-	Fri, 04 Dec 2026 21:19:13 +0000
-Received: from mail.tipi-net.de ([2a03:4000:43:185::1])
+	id 1xZal7-00000001Wmw-1CXW;
+	Fri, 04 Dec 2026 21:24:01 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZafl-00000001WAx-38jM;
-	Fri, 04 Dec 2026 21:18:52 +0000
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F01AEA4B5A;
-	Fri, 04 Dec 2026 22:18:26 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
-	t=1796419107; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=v0VW/LrirTHX85Y+kwY75AzDGr4gZHnUoXFXnVsTdyU=;
-	b=qVTppffbqmDIP2Tw7ICldohhydca5DpDEDac5m/+m2YBl6IR0fFvVlrbwUxdwFnAJiqs4n
-	Ih5CW1j7l89dXS1KYc79q7uxSgMfsi9Hyht8l774GHW40vthDhvt3X+xuEYmpSRSdVrxHi
-	Liw/RVtWP5tgcbTM2obKeYbZ04vGOdN7NHh8jTIDvXKP7c6Mal9HQ0R5vuiQGbzeRO4xCB
-	6bqV8xFv4umwaSBx8T1qbEidXuzch0Fwy+4XaFE8hrZMNdK3VOciX9itvC2NIq5o3TPFH9
-	RbXeinR68P0xTIeD55rAT6auw2k61bYlAtZ110quecr6Pnp7brX3bEPMf/cpgQ==
-From: Nicolai Buchwitz <nb@tipi-net.de>
-Date: Fri, 04 Dec 2026 22:18:22 +0100
-Subject: [PATCH v2 2/3] irqchip/bcm2712-mip: Support multiple MSI ranges
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-nb-bcm2712-mip-msi-ranges-v2-2-d3f31e52429d@tipi-net.de>
-References: <20261204-nb-bcm2712-mip-msi-ranges-v2-0-d3f31e52429d@tipi-net.de>
-In-Reply-To: <20261204-nb-bcm2712-mip-msi-ranges-v2-0-d3f31e52429d@tipi-net.de>
-To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- Stanimir Varbanov <svarbanov@suse.de>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- Jonathan Bell <jonathan@raspberrypi.com>, Stefan Wahren <wahrenst@gmx.net>, 
- Nicolai Buchwitz <nb@tipi-net.de>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_131830_701337_4F21FFBE 
-X-CRM114-Status: GOOD (  21.81  )
-X-Spam-Score: -2.1 (--)
+	id 1xZakv-00000001WmD-1Pfr
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 04 Dec 2026 21:23:51 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 6C46D60A77;
+	Fri,  4 Dec 2026 21:23:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 251CD1F00936;
+	Fri,  4 Dec 2026 21:23:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796419428;
+	bh=bVMzKu5my7RCe+JTJkRmBiB6NDwzFStm7XpYiypjxA8=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=hL5T7PYb9sxTo7b9qlLO3sVVrnboiSNThhLkbzwN1YldNTw/Pw25S6pBpsnu5WtF+
+	 Kdnx6gq8vkDmeoZOPo1peqBFYwgZ06RVPwn8rq2SDMk1pO9JF00nIUaR/XwWzq6cBi
+	 y07qamxKhs9e5VLIl4lVfbPyP/Uh9YBKArx2AJQJh2Md1BrbBJYJRaWPMJhHQa/Ewz
+	 tu7Zhwvpi1jgRhi/kvHP9T81Z6A4M0HvSdLdhPLIyCnN4WlFhmhv/tJt+yIzlzKDV3
+	 mgc69Z4S81yhgR5iMl5rvg4DCuTPJoP5YPvNv+y9+q92sKV0PjVUcd6IEG6BehiHb6
+	 8XQEWJqB8Fs3w==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CC023808236;
+	Fri,  4 Dec 2026 21:23:48 +0000 (UTC)
+Subject: Re: [GIT PULL] arm64 fixes for 7.4-rc6
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <axMgXHk4Y71nBPvm@arm.com>
+References: <axMgXHk4Y71nBPvm@arm.com>
+X-PR-Tracked-List-Id: <linux-arm-kernel.lists.infradead.org>
+X-PR-Tracked-Message-Id: <axMgXHk4Y71nBPvm@arm.com>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux tags/arm64-fixes
+X-PR-Tracked-Commit-Id: caf9636865a8d7ca367d119d68459fc20d627077
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 4df3737acb8f5e3a8728d9669edfa0f738f7c05c
+Message-Id: <179641942678.1896328.5549884801401216027.pr-tracker-bot@kernel.org>
+Date: Fri, 04 Dec 2026 21:23:46 +0000
+To: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,260 +72,24 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-The MIP outputs are not wired to one contiguous block of GIC SPIs, so a
-single msi-ranges entry can only describe part of a MIP. Accept one
-entry per contiguous run, in output order, and look up the SPI for each
-message.
+The pull request you sent on Fri, 4 Dec 2026 20:19:40 +0000:
 
-brcm,msi-offset keeps its meaning for the existing single range and is
-rejected when more than one range is given.
+> git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux tags/arm64-fixes
 
-Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
----
- drivers/irqchip/irq-bcm2712-mip.c | 126 ++++++++++++++++++++++++--------------
- 1 file changed, 79 insertions(+), 47 deletions(-)
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/4df3737acb8f5e3a8728d9669edfa0f738f7c05c
 
-diff --git a/drivers/irqchip/irq-bcm2712-mip.c b/drivers/irqchip/irq-bcm2712-mip.c
-index 5a13bb4c18f6..be2630d20cf7 100644
---- a/drivers/irqchip/irq-bcm2712-mip.c
-+++ b/drivers/irqchip/irq-bcm2712-mip.c
-@@ -26,23 +26,25 @@
- #define MIP_INT_STATUSL_VPU	0xa0
- #define MIP_INT_STATUSH_VPU	0xb0
- 
-+#define MIP_NUM_IRQS		64
-+
- /**
-  * struct mip_priv - MSI-X interrupt controller data
-- * @lock:	Used to protect bitmap alloc/free
-- * @base:	Base address of MMIO area
-- * @msg_addr:	PCIe MSI-X address
-- * @msi_base:	MSI base
-- * @num_msis:	Count of MSIs
-- * @msi_offset:	MSI offset
-- * @bitmap:	A bitmap for hwirqs
-- * @parent:	Parent domain (GIC)
-- * @dev:	A device pointer
-+ * @lock:		Used to protect bitmap alloc/free
-+ * @base:		Base address of MMIO area
-+ * @msg_addr:		PCIe MSI-X address
-+ * @parent_irqs:	GIC SPI numbers indexed by MIP message data
-+ * @num_msis:		Count of MSIs
-+ * @msi_offset:		MSI offset
-+ * @bitmap:		A bitmap for hwirqs
-+ * @parent:		Parent domain (GIC)
-+ * @dev:		A device pointer
-  */
- struct mip_priv {
- 	spinlock_t		lock;
- 	void __iomem		*base;
- 	u64			msg_addr;
--	u32			msi_base;
-+	u32			parent_irqs[MIP_NUM_IRQS];
- 	u32			num_msis;
- 	u32			msi_offset;
- 	unsigned long		*bitmap;
-@@ -74,10 +76,9 @@ static int mip_alloc_hwirq(struct mip_priv *mip, unsigned int nr_irqs)
- 	unsigned long hwirq;
- 
- 	guard(spinlock)(&mip->lock);
--	hwirq = bitmap_find_next_zero_area_off(mip->bitmap, mip->num_msis, 0,
--					       nr_irqs, roundup_pow_of_two(nr_irqs) - 1,
--					       mip->msi_offset);
--	if (hwirq >= mip->num_msis)
-+	hwirq = bitmap_find_next_zero_area(mip->bitmap, MIP_NUM_IRQS, 0, nr_irqs,
-+					   roundup_pow_of_two(nr_irqs) - 1);
-+	if (hwirq >= MIP_NUM_IRQS)
- 		return -ENOSPC;
- 
- 	bitmap_set(mip->bitmap, hwirq, nr_irqs);
-@@ -95,8 +96,8 @@ static int mip_middle_domain_alloc(struct irq_domain *domain, unsigned int virq,
- 				   unsigned int nr_irqs, void *arg)
- {
- 	struct mip_priv *mip = domain->host_data;
-+	unsigned int hwirq, i, allocated = 0;
- 	struct irq_fwspec fwspec = {0};
--	unsigned int hwirq, i;
- 	struct irq_data *irqd;
- 	int irq, ret;
- 
-@@ -104,21 +105,24 @@ static int mip_middle_domain_alloc(struct irq_domain *domain, unsigned int virq,
- 	if (irq < 0)
- 		return irq;
- 
--	hwirq = irq + mip->msi_offset;
-+	hwirq = irq;
- 
- 	fwspec.fwnode = domain->parent->fwnode;
- 	fwspec.param_count = 3;
- 	fwspec.param[0] = 0;
--	fwspec.param[1] = hwirq + mip->msi_base;
- 	fwspec.param[2] = IRQ_TYPE_EDGE_RISING;
- 
--	ret = irq_domain_alloc_irqs_parent(domain, virq, nr_irqs, &fwspec);
--	if (ret)
--		goto err_free_hwirq;
--
- 	for (i = 0; i < nr_irqs; i++) {
-+		fwspec.param[1] = mip->parent_irqs[hwirq + i];
-+		ret = irq_domain_alloc_irqs_parent(domain, virq + i, 1, &fwspec);
-+		if (ret)
-+			goto err_free;
-+		allocated++;
-+
- 		irqd = irq_domain_get_irq_data(domain->parent, virq + i);
--		irqd->chip->irq_set_type(irqd, IRQ_TYPE_EDGE_RISING);
-+		ret = irqd->chip->irq_set_type(irqd, IRQ_TYPE_EDGE_RISING);
-+		if (ret)
-+			goto err_free;
- 
- 		ret = irq_domain_set_hwirq_and_chip(domain, virq + i, hwirq + i,
- 						    &mip_middle_irq_chip, mip);
-@@ -133,8 +137,8 @@ static int mip_middle_domain_alloc(struct irq_domain *domain, unsigned int virq,
- 	return 0;
- 
- err_free:
--	irq_domain_free_irqs_parent(domain, virq, nr_irqs);
--err_free_hwirq:
-+	if (allocated)
-+		irq_domain_free_irqs_parent(domain, virq, allocated);
- 	mip_free_hwirq(mip, irq, nr_irqs);
- 	return ret;
- }
-@@ -152,7 +156,7 @@ static void mip_middle_domain_free(struct irq_domain *domain, unsigned int virq,
- 	mip = irq_data_get_irq_chip_data(irqd);
- 	hwirq = irqd_to_hwirq(irqd);
- 	irq_domain_free_irqs_parent(domain, virq, nr_irqs);
--	mip_free_hwirq(mip, hwirq - mip->msi_offset, nr_irqs);
-+	mip_free_hwirq(mip, hwirq, nr_irqs);
- }
- 
- static const struct irq_domain_ops mip_middle_domain_ops = {
-@@ -185,7 +189,7 @@ static int mip_init_domains(struct mip_priv *mip, struct device_node *np)
- 		.fwnode		= of_fwnode_handle(np),
- 		.ops		= &mip_middle_domain_ops,
- 		.host_data	= mip,
--		.size		= mip->num_msis,
-+		.size		= MIP_NUM_IRQS,
- 		.parent		= mip->parent,
- 		.dev		= mip->dev,
- 	};
-@@ -208,37 +212,59 @@ static int mip_init_domains(struct mip_priv *mip, struct device_node *np)
- 
- static int mip_parse_dt(struct mip_priv *mip, struct device_node *np)
- {
--	struct of_phandle_args args;
-+	int ret, count;
-+	u32 first;
- 	u64 size;
--	int ret;
- 
- 	ret = of_property_read_u32(np, "brcm,msi-offset", &mip->msi_offset);
- 	if (ret)
- 		mip->msi_offset = 0;
-+	if (mip->msi_offset >= MIP_NUM_IRQS)
-+		return -EINVAL;
- 
--	ret = of_parse_phandle_with_args(np, "msi-ranges", "#interrupt-cells",
--					 0, &args);
-+	ret = of_property_read_reg(np, 1, &mip->msg_addr, &size);
- 	if (ret)
- 		return ret;
- 
--	ret = of_property_read_u32_index(np, "msi-ranges", args.args_count + 1,
--					 &mip->num_msis);
--	if (ret)
--		goto err_put;
-+	/* <&gic type spi flags span> per range */
-+	count = of_property_count_u32_elems(np, "msi-ranges");
-+	if (count <= 0 || count % 5)
-+		return -EINVAL;
-+	if (count > 5 && of_property_present(np, "brcm,msi-offset"))
-+		return -EINVAL;
- 
--	ret = of_property_read_reg(np, 1, &mip->msg_addr, &size);
--	if (ret)
--		goto err_put;
-+	first = mip->msi_offset;
-+	for (int range = 0; range < count / 5; range++) {
-+		struct of_phandle_args args;
-+		struct irq_domain *parent;
-+		u32 span, cells;
-+
-+		ret = of_parse_phandle_with_fixed_args(np, "msi-ranges", 4, range, &args);
-+		if (ret)
-+			return ret;
- 
--	mip->msi_base = args.args[1];
-+		ret = of_property_read_u32(args.np, "#interrupt-cells", &cells);
-+		parent = irq_find_host(args.np);
-+		of_node_put(args.np);
-+		if (ret)
-+			return ret;
- 
--	mip->parent = irq_find_host(args.np);
--	if (!mip->parent)
--		ret = -EINVAL;
-+		span = args.args[3];
-+		if (cells != 3 || args.args[0] != 0 || args.args[2] != IRQ_TYPE_EDGE_RISING ||
-+		    !span || span > MIP_NUM_IRQS - first)
-+			return -EINVAL;
- 
--err_put:
--	of_node_put(args.np);
--	return ret;
-+		if (!parent || (mip->parent && parent != mip->parent))
-+			return -EINVAL;
-+		mip->parent = parent;
-+
-+		/* The legacy offset shifts the SPI as well as the message data */
-+		for (unsigned int i = 0; i < span; i++)
-+			mip->parent_irqs[first + i] = args.args[1] + mip->msi_offset + i;
-+		first += span;
-+	}
-+	mip->num_msis = first - mip->msi_offset;
-+	return 0;
- }
- 
- static int mip_msi_probe(struct platform_device *pdev, struct device_node *parent)
-@@ -264,18 +290,24 @@ static int mip_msi_probe(struct platform_device *pdev, struct device_node *paren
- 		goto err_priv;
- 	}
- 
--	mip->bitmap = bitmap_zalloc(mip->num_msis, GFP_KERNEL);
-+	mip->bitmap = bitmap_alloc(MIP_NUM_IRQS, GFP_KERNEL);
- 	if (!mip->bitmap) {
- 		ret = -ENOMEM;
- 		goto err_base;
- 	}
-+	/*
-+	 * The bitmap is indexed by message data. Mark everything outside the
-+	 * outputs described in DT as allocated, so it is never handed out.
-+	 */
-+	bitmap_fill(mip->bitmap, MIP_NUM_IRQS);
-+	bitmap_clear(mip->bitmap, mip->msi_offset, mip->num_msis);
- 
- 	ret = mip_init_domains(mip, node);
- 	if (ret)
- 		goto err_map;
- 
--	dev_dbg(&pdev->dev, "MIP: MSI-X count: %u, base: %u, offset: %u, msg_addr: %llx\n",
--		mip->num_msis, mip->msi_base, mip->msi_offset, mip->msg_addr);
-+	dev_dbg(&pdev->dev, "MIP: MSI-X count: %u, offset: %u, msg_addr: %llx\n",
-+		mip->num_msis, mip->msi_offset, mip->msg_addr);
- 
- 	return 0;
- 
+Thank you!
 
 -- 
-2.53.0
-
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
 
