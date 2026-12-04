@@ -2,87 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D20606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 08:59:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E09606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 08:59:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NXm9hRTg;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xjKkS2B/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aOYwYr/e;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VsLK8lXO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
 	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=2/Rj3H+jn+2EPM34pcVQEYOjrPN3HeSvMOTpJOAIekE=; b=NXm9hRTgYuyQH/
-	VA/+gu8kHufJJk/2TaTmjj31XAljui3cuev70FUGBWEEYarWN++BK6yYEMCeYPYWyuMUf+gr7fMCZ
-	yM4w3RGiH2ZeS5b+D4MsMG5Hj6UTPLLKBHOyv3MR1OSvkl4VVz8PqJlRAeH4sF3b2K/VXH0qwgOJ2
-	6a4fw6yl+uWmaCv7L9++hG0z328MEsw9qibpg5aFW7kjyIEWA6EXpguI6Dir5ZT6GVIoDFzF0HT5b
-	BN5WXeo2VgwQnXqf3LO117DSokjcvNX93f1RGNy7MND5Kkx81ejKxSy0Wzv+bKpPsuCD9u3sp2YO0
-	cPrIcJWBnwX5VfuMxTUg==;
+	List-Owner; bh=RRnAV/xqDj8ouN0WOs54arnsqzdFC1JaQxZdn/UfwAU=; b=aOYwYr/ewQRsM2
+	U5O2l1GpDe6RRX0SMhTLzVyR4XXHM1FcPgSPPAc7I6+0QhvsTC/SfRhGP/4UqdQnt5SQF9ueDF5ta
+	atXf4kN0bV9Fz6vaaF260hQIH34Wpb/ydZvvFsM6ZndQrXHZLfw89qcu6EuhZGRcurln07Q49iHEP
+	xmQSdSdbqikdfywJexA+cS78Rde5oX8aiOE6L+TigyCnMnUtOz3hJWWUU9J8zwK4y+mV6uvNFH4GA
+	/QV5CTNhppamAFkrJ1RPAXPl/7LWiBiV4n0akqukSjpWC1AwF2fM04wjCduhR4ZiV0qSz4K4FLEVf
+	VVlnXrw7SWgH8R9EfUrQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZP87-0000000HFLp-1utB;
-	Fri, 04 Dec 2026 08:58:59 +0000
-Received: from mail-westusazlp170100005.outbound.protection.outlook.com ([2a01:111:f403:c001::5] helo=BYAPR05CU005.outbound.protection.outlook.com)
+	id 1xZP8B-0000000HFNV-13rB;
+	Fri, 04 Dec 2026 08:59:03 +0000
+Received: from mail-westus3azlp170100009.outbound.protection.outlook.com ([2a01:111:f403:c107::9] helo=PH7PR06CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZP7s-0000000HFHA-2b7H
+	id 1xZP7u-0000000HFHy-0MMb
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 08:58:57 +0000
+	Fri, 04 Dec 2026 08:58:58 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TQvwk7AGGDDYx4MtA3/BQrVlXKm+jLVn503CPupxtKAzDh3VZQyQ8qiAZLIqng60VJmsZLbzNoOmyk2uNbcyLUZlphqo1bnsxX4Sg3VDl+NBgsHb9mrqGEB+aN3m73TT64Ukew4AdAffoK4OpcirATUWhlxVqEIFmpsrA6iofrZpLSWuJJKplTRwN8qTEHaHaXQGG7wqlo1lNr4qdTrjaVtr1xG22h8yniL635HhR8LWBw2w5wLNHfnwhRV80s7nsVPNNRJnlImyQznLqxDNJ9fuu23kextG7t7Z0nvwEwyBjN7tzeF1AQJ7pIWh31t8UgjDkfh9vn1wAqDD2WJhpA==
+ b=fgEL2BmrqiQp8oIlGo8UdVwMWZ3PfO//SqGwoKpvXIJMSctSwhcCg8HDF9ZM1U4xebahfKtAMxjJWV5k/1vlKQtTSzt2l/giBHwGJZu7FU+uAd+SFShw7R/jzRF419PEhgpoM1KwUat03ilTluIVJ1vyp17JS9UOUSaygVt+YUdOZDEHeqeyfHtC6f6/YRG7QxRhSCd3ieNjN6xiu6v6oot3HIjI6f5O5+IjUfTdvBLLVz9m1dMCtSxTLoeWa0sinc5DbN5UpQVwgx3c+lqrVKNsEtPqTkZbqxuE647lkavPjmumCrnunknoTC4Vqa1fPsZNvaaFepDGezKX5NhZQw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2/Rj3H+jn+2EPM34pcVQEYOjrPN3HeSvMOTpJOAIekE=;
- b=Ia9iWcQucHWtx2/mId8UCfY9d8x6dgyMfF4XG3GRZh/hPFvupWRKI11PmQNkw6IpelM0vc/yg+uxUt/cjIvLy+QqDTUOrzia5nNUJQYRYFJZGDJbbFzfi//1CFDeqkmTpsqssfYNTy3x9PRYC1N6FPyknuw3RHJTXJrhsgGLvW29KRLQ3dICjuRD7ihnS72YDEOTNKoE4Gi/vQsxRqsaXx1E80U4W0/Kxjv8RMVKrPO/d3rTq/FmKsGT5IwQ/w/riyn7kZrtKRLCPaRU6jR4hs5z2vgUvNkkjF+eCgIH9VyZnnH1eLuvDbMWSCFwUef6Iao1gx0zSY37qGv1AzRpOA==
+ bh=RRnAV/xqDj8ouN0WOs54arnsqzdFC1JaQxZdn/UfwAU=;
+ b=jk0k+L+6KWj2o/zZwJmo9Vqm01P82HSWj7sb2XLjVujtRMuhZiy1aD88Ln8qkR2HQYu5KX+v4IY7BxqK1DrDbXY0oG/rTkTfRs0O5m2IpUPbbJspeseZxNbddAMw8XjAeoFRMCN7mOtyOxwfXskBL/O8UY/eobQ5WdFVH/hPQQtl/2yfCS2xaQbSi5FRGhpqxFOP/pwjz0Ipuxr6u9HLlaaX2J9CCF+H2aCuhAfeimZxSWpyKny/HtOfbS2yMzX8v6crJZhQjWK5ZZugHHTbG3mrbAd5Djrfq7rbHj9ciNNC8BkhTKCeARz9j5kgbvnySK6GsXxcK7Hfpv1+jKm85A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2/Rj3H+jn+2EPM34pcVQEYOjrPN3HeSvMOTpJOAIekE=;
- b=xjKkS2B/SIHORnYaYRdA9WjRMl/Vdey+reyEWnZ33Vd54Ej2NdqL8plJNOT4vh73CRKmB45Wz1eah2vfzxaXjhqYw80VBApyOqXHVuThYt0eE/WIO6vMAlH4whR7niwxHVDoQi7PW/X2B6d0G02EMUCg0ercZw8MU4JMG49yCdw=
-Received: from CY8P220CA0038.NAMP220.PROD.OUTLOOK.COM (2603:10b6:930:47::9) by
- SA1PR12MB7319.namprd12.prod.outlook.com (2603:10b6:806:2b5::19) with
+ bh=RRnAV/xqDj8ouN0WOs54arnsqzdFC1JaQxZdn/UfwAU=;
+ b=VsLK8lXOnPoujO93d3Hx+51hLhv01JfvOZRWoft5lxE4iP1jBaeYQVpL1EVz48JkVgXXTcf/rRv5hqIqvxL16Oy3/8KzoLhk70IVDPZ9kuAHgzprC6ovocDzsBBgRA6kt75UEp5AauF6AVZIHHJ2f8J4FCk73z1Vm/6at/BYYMk=
+Received: from DM6PR03CA0083.namprd03.prod.outlook.com (2603:10b6:5:333::16)
+ by LV9PR12MB9760.namprd12.prod.outlook.com (2603:10b6:408:2f0::12) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
- 2026 08:58:36 +0000
-Received: from CY7PEPF000000F0.namprd05.prod.outlook.com
- (2603:10b6:930:47:cafe::2f) by CY8P220CA0038.outlook.office365.com
- (2603:10b6:930:47::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 08:58:41 +0000
+Received: from DS8PEPF000000DD.namprd05.prod.outlook.com
+ (2603:10b6:5:333:cafe::42) by DM6PR03CA0083.outlook.office365.com
+ (2603:10b6:5:333::16) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 08:58:36 +0000
+ Dec 2026 08:58:40 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- CY7PEPF000000F0.mail.protection.outlook.com (10.167.247.148) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ DS8PEPF000000DD.mail.protection.outlook.com (10.167.23.198) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 08:58:36 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 08:58:40 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 02:58:36 -0600
+ 2026 02:58:40 -0600
 Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 02:58:35 -0600
+ 2026 02:58:39 -0600
 Received: from xhdnaggolla50x.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Fri, 4 Dec 2026 02:58:31 -0600
+ Transport; Fri, 4 Dec 2026 02:58:35 -0600
 From: Golla Nagendra <nagendra.golla@amd.com>
-Date: Fri, 4 Dec 2026 14:28:19 +0530
-Subject: [PATCH v8 2/3] dt-bindings: dma: xlnx,zynqmp-dma: Add Versal Net
- compatible
+Date: Fri, 4 Dec 2026 14:28:20 +0530
+Subject: [PATCH v8 3/3] dmaengine: zynqmp_dma: Add per-channel reset
+ support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261204-v7_reser_series_adma-v8-2-f160586a3b9c@amd.com>
+Message-ID: <20261204-v7_reser_series_adma-v8-3-f160586a3b9c@amd.com>
 References: <20261204-v7_reser_series_adma-v8-0-f160586a3b9c@amd.com>
 In-Reply-To: <20261204-v7_reser_series_adma-v8-0-f160586a3b9c@amd.com>
 To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, Rob Herring
@@ -93,39 +93,39 @@ To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, Rob Herring
 CC: Krzysztof Kozlowski <krzk@kernel.org>, <dmaengine@vger.kernel.org>,
 	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<linux-kernel@vger.kernel.org>, <git@amd.com>, Golla Nagendra
-	<nagendra.golla@amd.com>, Frank Li <Frank.Li@nxp.com>
+	<nagendra.golla@amd.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796374701; l=2031;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796374702; l=2066;
  i=nagendra.golla@amd.com; s=20261008; h=from:subject:message-id;
- bh=8Qoff09fcU/kD+isfsQE/dSew2dN+Zu4TtHTOAmsY9E=;
- b=7hYjQu3dABgp6su4vGuYxG1nqfpPQpX+Yt47qzbN07afZ+85wlgaDRgGkkJX6HuevEiBiMIid
- 0yUNZR0sydzDQkDjxfe3ura404b2R1Y3l4dvdBbCJHmlaA7d+Fefzxw
+ bh=euTO/3HW2Hk7CL3Q232uclRXRCObl94ygR12i8P4mLs=;
+ b=8BC2pLb+ViKc/UskHoHKZJbScT6Y4KMtXMDFo5dGM+dP5t3narGgnkM8Il2iBrysfJVuxMOrg
+ hq2QfyQyDp6DJDC/csQujShrePiwDtVi4JE+27h3zb/XrIV+y5Mo11d
 X-Developer-Key: i=nagendra.golla@amd.com; a=ed25519;
  pk=pCRGj/0mb0C3aDMpVVZeyBqOIQZUKGJjCKL4QZTu7nQ=
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY7PEPF000000F0:EE_|SA1PR12MB7319:EE_
-X-MS-Office365-Filtering-Correlation-Id: 34d04fc0-bf70-4970-756e-08df51e4c868
+X-MS-TrafficTypeDiagnostic: DS8PEPF000000DD:EE_|LV9PR12MB9760:EE_
+X-MS-Office365-Filtering-Correlation-Id: ba568417-f14b-4923-df9e-08df51e4caea
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|23010399003|36860700016|7416014|376014|1800799024|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261026140227099003|261026121527099003|261102123227099003|261022105027099003|261021121427099003|261022075727099003|261028144727099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info: EWiV0flwCD0RkXl5M53PKoRFrnVqJB9O9CrA/o2zqqCll3jv3Lv0woRsUVXhlWAaJiWAqkW3hCJe9ePietyOPbptq3zUsEzN3abIbCLmTsuPje2Mzl3LuV47Hlj86jmS87mlXCp6p+CFZj+9wljADhW15qeQcaSee4uqoawvrmebDPihZtVqjh8qKckXHvlVD532aht/rVzl7Ikm5O58TpnXP9lJuNAa2ZfxO5XPuhdkbFJNHDLCmwSg6kR7j3+CmOAfUVVA/f1zvk0x4+zrq/Y6AhtCqcBAeYNTSSfZjOIl3swweRqQ5VY3pOZRMv2WQcIoxoE6j3fpFPpj/QGoGaj4mm6kkOm8wgEG8gNqT5vJ2tduAB3ndhgDiC4qLKNOmLcdmXYmz3NPTatd5LkEvew3bAjFvl2Vt1lJuskldtgxlcT20if9eln8T0Mb1PE16Ee6ykSEx/GIxgncy1I28L7Cnc6f/Sx5rKQhkweNhcfztomvAifDl8z4g8N6dd9TSLw6uDkeEU4iW4JHf5eB/K3Z+mOMs4h/dnRQ3t2QyPdskoPlr7j/iKdI74q01Wvy5CHiY/C8JVm+GzFzLKWPkJDVB9qUBBObxVS10ZuWWGTuDRnV4rOKNUbsWHrIDIZOIk4GTcaQyYlhNt9Euh6tq2NaXKPQKV6BhAd44WYrk1iQroPQ4FQZ0aRq51QGYH03ef2al+DnLkoKudH6a6zMbg==
-X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(36860700016)(7416014)(376014)(1800799024)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261102123227099003)(261022105027099003)(261021121427099003)(261022075727099003)(261028144727099003)(261021123027099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|1800799024|7416014|376014|36860700016|23010399003|6133799003|11063799006|22082099003|18002099003|261026140227099003|10067099003|56012099006|261102123227099003|261021121427099003|261022105027099003|261022075727099003|261021123027099003|261028144727099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: OV6rNfyq+i5BYdG28NZY2B4vb+CSut5evrbW03Eey0lrO+lEDjmsSZBuEF3hrtS+iXtbezERQJmdTpMymHXquWxJVVAE8F77rqH1SsozHWm3LVgPa95OX3BE/pEZQEQGdXr5LpRE3uIjHSeIxjdKToqf/RIeAfI3ho6wNQtivOMaLDARWQDvPW0akNp2sGrMi6PFYQQieniwPODa9fu8ab5//+fy/xIIYPyv4gRWR2McK4ALNgkkHrNUdndbhsQPNlw+JVPChuYc4QoGJ9xyxDCRj5YQQHPUohEKmYomQVVXXCI7WViLSwOgsVNfy2cnG8TFnBLS3JXMd22z8xbFMK8orUXWOAfjGh91d71uGkxno+IydAVbIzSOQMmhhUpaFT5iTD1a08MVKRAtuJaP+5JZV+gx9/+kY5OLjRLgKw0r/8fgaQafkK36qULu1cjzRAVClMXtuXvLrENgwdcbqJaEh3K/Y7DtcOfpNjCw+jEnnFZ9yoQYrutLUmJ50HHG/Q5LKhGqUW+9JBpnZ7jBV5nufc0p8j/gYmfhgxxrEfWnqEpIHlHqDzCKaSTg2Ol8WhBVOSSm6x6sTqr6rhKd10dcgUDe3dDFdRE9qzyk/pc+0/C+KjRYtqzwW2Hv0jL1mIw0sv3/FHC0BwiftZo1ss+jbioAgbiwXxW7qmH3LOO1E2fYqhBzeSTFBK/w0H54MbPVqEIjOwDnsc4NEDy6tQ==
+X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(7416014)(376014)(36860700016)(23010399003)(6133799003)(11063799006)(22082099003)(18002099003)(261026140227099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261021123027099003)(261028144727099003)(261009223027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: y78mdTmfVpsiOKNrkUPiDOW2uWeM6rNrViy1ebpvND3z4rYnrB+L6OefWt2HOG0bsyUe1+OYqkGxV8tuI2Lr+E4JWQLWWJQKrHZd6gvThQbbmQBFT4LMKdYaS1/kJb4QNyQdHbGZMvJZYU8sclWi1cX7ZV9vJYW2noietI4FWAsejDYEGIoITqcM8Kq3ewCCIpE/+6mm6OwW69QDn1kFMoTXPnHQbhE7SDOAihfhotlIr9nYor+XGar+O3GLOQcG+mLZ9K/CCIK8T5iYtaRGsc5aDdMRAlyTBOk/Q1/BG2Uh1LuvJQc/LpbSswQTVoFwmT8ocM0RfdSivXUMySwwlm/nSR7LpkI1N4COzxbbpcjg1xeLvjKQTV1NDp56+C5GnPPhcsQRoJ+1FES8I9DGf4l7ZqAx8/G/Ri0a1S+/+OPUOb316cuMZFCMRLS/S/F5
+X-MS-Exchange-AntiSpam-MessageData-0: 7f/WF4aVlqO/tAuS1SODBjFBa4bX4YVs4oMSiFQcdLGuQYkIhAkvVkLj9pSMX5o313o9YT/NadBMEWNGTeK7HzA+JsnGjIkfMOczyESoSVLLaOh1/ZPzyzymLgCQLhcV+AyuNO0ZHtLeLRWkGwEIHJmR/VKPN3ZuOhEldhMb4tTGSiyVAn4t7sSYum2P7vm4G5w1fDjVl+qke5XOfho2Nnf2Yvs8jCKhCdg5oqpdUKmo0C999hbkvznvx5U4NaoT9Y/lhRYEmDki7IfBYhD27otJQms64fpmW8MxWvC2cZ+e/GrTwwZkl9maBWTlc6TN4U70u/HAwgf5LaO19GVADfblHzhABfHn6F1PcRsqTouvUhhIw54xNRkSfiJEKTLRR2ez3dULEAQrdi/LkZbYt6u+nOYJzfwFwYh4jNu+a0orF+FXYcDLxbq+ZKok1dKN
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 08:58:36.5706
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 08:58:40.7871
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 34d04fc0-bf70-4970-756e-08df51e4c868
+X-MS-Exchange-CrossTenant-Network-Message-Id: ba568417-f14b-4923-df9e-08df51e4caea
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: CY7PEPF000000F0.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: DS8PEPF000000DD.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7319
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV9PR12MB9760
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_005844_702936_DA3281FD 
-X-CRM114-Status: GOOD (  10.97  )
+X-CRM114-CacheID: sfid-20261204_005857_192976_F6632F19 
+X-CRM114-Status: GOOD (  14.93  )
 X-Spam-Score: -2.3 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -145,65 +145,62 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add support for the amd,versal-net-dma-1.0 compatible with
-xlnx,zynqmp-dma-1.0 as its fallback compatible.
+Versal Gen2 and Versal Net expose a dedicated reset line per ZDMA
+channel. Trigger a reset pulse during probe using
+device_reset_optional().
 
-Include the Versal Net compatible in the reset requirements,
-making the per-channel resets property mandatory for Versal Net
-devices.
+The binding requires resets for Versal Gen2 and Versal Net and forbids
+them for the legacy xlnx,zynqmp-dma-1.0 compatible. Since the same probe
+path serves all three, use device_reset_optional() to reset the channel
+when a reset is described while allowing legacy devices to continue
+probing.
+
+Remove the generic dev_err_probe() from the zynqmp_dma_probe()
+channel-probe failure path to avoid duplicate error reporting and to
+preserve the original deferred-probe reason set at the actual failure
+site in zynqmp_dma_chan_probe().
 
 Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
 ---
- .../bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml           | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ drivers/dma/xilinx/zynqmp_dma.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml b/Documentation/devicetree/bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml
-index 59dec441307e..7efbcf282a14 100644
---- a/Documentation/devicetree/bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml
-+++ b/Documentation/devicetree/bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml
-@@ -21,9 +21,13 @@ properties:
-     const: 1
+diff --git a/drivers/dma/xilinx/zynqmp_dma.c b/drivers/dma/xilinx/zynqmp_dma.c
+index 3b7dfa53f972..044e853f7724 100644
+--- a/drivers/dma/xilinx/zynqmp_dma.c
++++ b/drivers/dma/xilinx/zynqmp_dma.c
+@@ -19,6 +19,7 @@
+ #include <linux/clk.h>
+ #include <linux/io-64-nonatomic-lo-hi.h>
+ #include <linux/pm_runtime.h>
++#include <linux/reset.h>
  
-   compatible:
--    enum:
--      - amd,versal2-dma-1.0
--      - xlnx,zynqmp-dma-1.0
-+    oneOf:
-+      - enum:
-+          - amd,versal2-dma-1.0
-+          - xlnx,zynqmp-dma-1.0
-+      - items:
-+          - const: amd,versal-net-dma-1.0
-+          - const: xlnx,zynqmp-dma-1.0
+ #include "../dmaengine.h"
  
-   reg:
-     description: memory map for gdma/adma module access
-@@ -78,6 +82,7 @@ allOf:
-           contains:
-             enum:
-               - amd,versal2-dma-1.0
-+              - amd,versal-net-dma-1.0
-     then:
-       required:
-         - resets
-@@ -91,7 +96,7 @@ examples:
-   - |
+@@ -930,6 +931,11 @@ static int zynqmp_dma_chan_probe(struct zynqmp_dma_device *zdev,
+ 	if (IS_ERR(chan->regs))
+ 		return PTR_ERR(chan->regs);
  
-     fpd_dma_chan1: dma-controller@fd500000 {
--      compatible = "xlnx,zynqmp-dma-1.0";
-+      compatible = "amd,versal-net-dma-1.0", "xlnx,zynqmp-dma-1.0";
-       reg = <0xfd500000 0x1000>;
-       interrupt-parent = <&gic>;
-       interrupts = <0 117 0x4>;
-@@ -99,5 +104,6 @@ examples:
-       clock-names = "clk_main", "clk_apb";
-       clocks = <&zynqmp_clk 19>, <&zynqmp_clk 31>;
-       xlnx,bus-width = <128>;
-+      resets = <&reset 0>;
-       dma-coherent;
-     };
++	err = device_reset_optional(&pdev->dev);
++	if (err)
++		return dev_err_probe(&pdev->dev, err,
++					     "failed to reset channel\n");
++
+ 	chan->bus_width = ZYNQMP_DMA_BUS_WIDTH_64;
+ 	chan->dst_burst_len = ZYNQMP_DMA_MAX_DST_BURST_LEN;
+ 	chan->src_burst_len = ZYNQMP_DMA_MAX_SRC_BURST_LEN;
+@@ -1140,10 +1146,8 @@ static int zynqmp_dma_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	ret = zynqmp_dma_chan_probe(zdev, pdev);
+-	if (ret) {
+-		dev_err_probe(&pdev->dev, ret, "Probing channel failed\n");
++	if (ret)
+ 		goto free_chan_resources;
+-	}
+ 
+ 	p->dst_addr_widths = BIT(zdev->chan->bus_width / 8);
+ 	p->src_addr_widths = BIT(zdev->chan->bus_width / 8);
 
 -- 
 2.43.7
