@@ -2,111 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08662606A698
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 08:38:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0F4C606A6A9
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 08:39:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KTm6heh6;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=HmdSNCKK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aiE9fCm5;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=anWovB0T
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=24PbCfWJ6CpEHnSAuVzxLLr/64fXXckgskCdKxPv7wY=; b=KTm6heh6/gLnth0n8+7hVg9ODL
-	PBGnXZbsBA+PBHmN3Ov7rMFAJn7cIqewhsllgIufejehMSvBWA7eC9aBELPjBE5gUMOc+ZmQDqiWD
-	GhHhOeIoLkL81NmoTVfpbCJR5eq1I0ZiVGotBWSzpwdqgwJ3R/7KyaAhKsorHH6M0L42zWBc5DOK8
-	avwDDIX2mYmqoZwAis5oiQTCYSL2OGsik8EXCTmNUSMzxlT1S+kEzzsMt3nxdQjfPyaDdxLi/6fNz
-	v2aO0b8wwcJOoWbBslBQTzcrlfwEbo6MEBZP9P+UZpymhWkj9dLLRI4AhY9x52wiiYAu8I1Ss50YE
-	fFh38KBw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=ZsQhEsf0jWMRgcLAIhYbpGhHuj+2rYHyt0S75/ayN+o=; b=aiE9fCm553KX62
+	hiIHAch5Y/eTX5QAim2dYJv6IJtQOlaEoW2T+lQc72aaQs+j5oHbqJgv5kuJ5jVc1oSccqsOZ1O7C
+	eMQ9p6Nxypcm6qzxr1Ms2j+g43NPYJfhvN2khqBsWfCBGJYBkYgaBijZT0O1g777kmt5BxykPwbs2
+	JKhMTzLd+vUjmMJwRojA3caczixZRV7v3ZBy0FnoHbyMVX1p6NKggh0NAJcDcCoVpnxNjY8bt2emy
+	IHw14Vit9A8Fk7NZ+DOd2lCUWJthU2Glb2af+hxElDqNLVe7gp1nX21P77q21yLTpOwrcg9/NSYWs
+	DRnoGXl0xUhzA2rAqe5g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZOoF-0000000HC5u-2Huh;
-	Fri, 04 Dec 2026 08:38:27 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZOnp-0000000HBa5-24Wc
-	for linux-arm-kernel@bombadil.infradead.org;
-	Fri, 04 Dec 2026 08:38:01 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Type:Cc:To:Subject:Message-ID:
-	Date:From:In-Reply-To:References:MIME-Version:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=24PbCfWJ6CpEHnSAuVzxLLr/64fXXckgskCdKxPv7wY=; b=HmdSNCKKqQP5SGQXa5vZRodZFh
-	xShSpBlrQwryoxbCB+KpvA293ybMTGnq+okNf2dk8gopc/TuBDkbpqU9UiRweBh3jw0a1lD5tm8gg
-	MHIw+Mo2I300L4vDzjd4viJgR5LvRRgcWuQTVw0JyA5x6pNc6aYtYGCSe9qzjyrVVTP7Hz+jT4ECG
-	MKcBlfmV9A3Lw0UgRbpBkpn4A48XZzqvHNtK1pbVyrTYg+FtooPziAopzkJemDITDOxqp4phvKEFc
-	bBvJ4GO/ls4qyVVeif5vBvnpN3aB2Fm+25RNI+AZzPvY0tvGovfgw+ChVZYwQs2//TcQBUCqKw0sw
-	TqMJm2cw==;
-Received: from mail-wm1-f43.google.com ([209.85.128.43])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZOnm-0000000EAph-33Qk
+	id 1xZOpc-0000000HCap-1mpm;
+	Fri, 04 Dec 2026 08:39:52 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZOpU-0000000HCZ3-3h0T
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 08:38:00 +0000
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso6011025e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 00:37:57 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796373477; x=1796978277;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=24PbCfWJ6CpEHnSAuVzxLLr/64fXXckgskCdKxPv7wY=;
-        b=gAaUwbAcatvmJsEZgb4OLNznXpWCP33lpOPjhBDPzEpmGwkiS+/6Sm1QG7F/aWsqDs
-         SauxR+6nWmUSn2cn4x+0m3bEjCcXA9lJbSjSndtmyMWFh5w0i2v85o6KlPWhGylaL8g7
-         n3r1QfQGp2S8WjFx3ghbMCXu7jQgjRshfHuqHpwu4J88fFHk0oUN+hVJLOzf5px3OjWI
-         v/JzooqqtmGSNB42oUFH9Lb50O7mjDoKOyysC8YKBjKmKO6N5ofOItqciv/6kFAc5RcM
-         vIw6RZdK3T3WydmNdr4cJdUGSPr/pwWf/AiQv1mhf8+lcWq5R4dIgWXogXvL2tNBATf8
-         Jmnw==
-X-Forwarded-Encrypted: i=1; AL+hErEPgCEF6dypZ2/89BsdOm7Jm4owhEo0eWrelkmoHDJ50EuxFPHWiOrhIH+Lo0ESdXKzVdcvTnkAB7IYiQ2QRKKa@lists.infradead.org
-X-Gm-Message-State: APuU4Z9AfOVWu3q5HnIRfqIs5JbRByPaT+mUOhsW+t2zhyIPuQ+x/K7n
-	nhZAiZpc2nJbY/Ypq+1IfPHqJ1VDCQzOHeQA2TOX+bEqywSSixWc1SirdhwZzwyFnrE=
-X-Gm-Gg: AZFdTZdl7qG8mQzDuSrtydPpkWwZnI2gtfkY889oLQNZhHnb9kH5/jtITPZD4apd/2F
-	xXWaX8khl4PwlVjmaGAg0QreEzmgAN8Ir9NdPkPrV0CiGUs0RBfqvG3DLwC3hWAfhMtfUBf5g+i
-	WSJTzeBaoDGvM86lwVjhD0HtnX5HRfiO4VgnrlZH4ChIBfDyyVK5TDHugXhtn0QtPLuyQQQZHHf
-	A2szv7Isy8jSogzDO8NQ9jDgZcvZ5wMay5pNEATHPL5sdHOsYUEuCeg9RXADp42DBjIsQentabO
-	0kwL8kBdXSvNHQ81ApT3NGbxBDaSbu7cmebTVlQMHCGXZS9VMwb2HBDxC0+Z1oDzPorLsSVKHre
-	d8rlQknS1tMJfnJperz16W4gMlqb/5WZzUsmQg6+r4f09Xno9udOg2eSkmgaQv2OAvseRhyUxBZ
-	aZxN4XwfPUr+sJ5iQhGK8BGnYfUjMb1kbhUmn0vyMpi8buETz6/8kmqid9td3CNz+fXe88prQ4e
-	oglzPxecqXmovmm2zkjzz+iqTi7TvQaZXU7HFNaaqAzmQibnf+aUS+4dWhHleyzxYStZ3pacyKh
-	JHcLNUXByZwBqwpys6UnDME3nm5LdWAr3Px8SZUfxUHC0kHhrOoEyG9s9HcbmdfRZM9QtVofnDn
-	+Pnf45ujKnkM=
-X-Received: by 2002:a05:600c:5027:b0:4bb:6626:5a25 with SMTP id 5b1f17b1804b1-4bbeb8be480mr21805925e9.20.1796373476576;
-        Fri, 04 Dec 2026 00:37:56 -0800 (PST)
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com. [209.85.208.46])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2a0484sm37962235e9.11.2026.12.04.00.37.54
-        for <linux-arm-kernel@lists.infradead.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 00:37:54 -0800 (PST)
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b8815693e2so737885a12.0
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 00:37:54 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHVfFZNmlasoToXQdf6J23CVODGUxpePEOF1EsBH+3fTQ4rSKbPaxYNX796xg3miMghOFqdW1EJaVPP6hMBped6@lists.infradead.org
-X-Received: by 2002:a05:6402:5d0:b0:6b7:b12e:1638 with SMTP id
- 4fb4d7f45d1cf-6bcc1141f15mr721560a12.37.1796373473756; Fri, 04 Dec 2026
- 00:37:53 -0800 (PST)
+	Fri, 04 Dec 2026 08:39:47 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6600C14BF;
+	Fri,  4 Dec 2026 00:39:38 -0800 (PST)
+Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 298833F86F;
+	Fri,  4 Dec 2026 00:39:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796373581; bh=k/04+FTH1C+YUaJnTp8taCAwJO5Y84D59N+A+Bxos4k=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=anWovB0Tl8ScWjvaErV3XJ3yBprRZllSSYeEK4Y5wOMjb+3ORlNgrxxcuKzYB4Xhe
+	 G/9Eo863oiGeN9BZZgiGhi2Al6ZS9f/HBjLuLKrBteWb6ApMXpsMGSvXp4vi3ZKLfm
+	 osPstFF4RMshtEQklv9Pd9rZsAO1VPYkuzyNL35w=
+Message-ID: <7d9eb9dd-7c37-45f3-aaec-70356e080cc8@arm.com>
+Date: Fri, 4 Dec 2026 09:39:35 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261203170435.483894-1-ulf.hansson@oss.qualcomm.com>
-In-Reply-To: <20261203170435.483894-1-ulf.hansson@oss.qualcomm.com>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Fri, 4 Dec 2026 09:37:39 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdWt14N_e+kOvTP6zoFwz=4+G4DseqP1A2CMNRH0V4DwqA@mail.gmail.com>
-X-Gm-Features: Aa3M54pMPzzqhLh_FSsEcRHh0M4NjR5zzN-GrgS7tapIVB9BDYwlR4AGFe88JJA
-Message-ID: <CAMuHMdWt14N_e+kOvTP6zoFwz=4+G4DseqP1A2CMNRH0V4DwqA@mail.gmail.com>
-Subject: Re: [PATCH] driver core: fw_devlink: Print supplier's OF node for a
- pending sync_state
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
-	Saravana Kannan <saravanak@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, driver-core@lists.linux.dev, 
-	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, 
-	Linux-Renesas <linux-renesas-soc@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 5/5] arm64: dts: allwinner: add Radxa Cubie A7A board
+To: wens@kernel.org, Enzo Adriano <enzo.adriano.code@gmail.com>
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ jernej.skrabec@gmail.com, samuel@sholland.org,
+ Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+ linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>,
+ Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>,
+ Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+ Alexander Sverdlin <alex@sverdlin.org>, Jun Yan <jerrysteve1101@gmail.com>,
+ Lukas Schmid <lukas.schmid@netcube.li>,
+ Cristian Filipescu <filipescu.cristian@gmail.com>,
+ Norman Herms <dockseed@proton.me>, Daniel Golle <daniel@makrotopia.org>,
+ Alastair D'Silva <alastair@d-silva.org>
+References: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com>
+ <20261203-a733-cubie-a7s-dt-v7-5@gmail.com>
+ <CAGb2v643D+5GhVyNSfXS94VLsOufM65--WSspg=RYsvgKMvUaQ@mail.gmail.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <CAGb2v643D+5GhVyNSfXS94VLsOufM65--WSspg=RYsvgKMvUaQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_083758_638325_20A1B9EC 
-X-CRM114-Status: GOOD (  21.50  )
-X-Spam-Score: 0.9 (/)
+X-CRM114-CacheID: sfid-20261204_003945_030376_AC9C9AB2 
+X-CRM114-Status: GOOD (  20.02  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,81 +81,122 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 3 Dec 2026 at 18:06, Ulf Hansson <ulf.hansson@oss.qualcomm.com> wrote:
-> The current message that is printed when a supplier is waiting for a
-> pending consumer may in some cases be misleading. More precisely, when a
-> supplier represents multiple providers that share the same OF node, one
-> expects that it's the provider's device name that is printed, rather than
-> the supplier's device name.
->
-> Unfortunately fixing this accordingly isn't straightforward, as we don't
-> have access to the provider's device at this point. Instead, let's improve
-> the situation by printing the name and the unit address for the supplier's
-> OF node, as it's a better indication for where the consumer belongs to.
->
-> Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Hi,
 
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+On 12/4/26 04:18, Chen-Yu Tsai wrote:
+> On Fri, Dec 4, 2026 at 1:31 AM Enzo Adriano <enzo.adriano.code@gmail.com> wrote:
+>>
+>> From: Andre Przywara <andre.przywara@arm.com>
+>>
+>> The Radxa Cubie A7A is a single board computer using the Allwinner A733
+>> SoC. It features:
+>>    - Allwinner A733 SoC (6*Arm Cortex-A55 + 2*Arm Cortex-A76)
+>>    - Imagination BXM-4-64 MC1 GPU and 3 TOPS NPU
+>>    - 2-16 GiB LPDDR5 DRAM
+>>    - AXP318W PMIC
+>>    - eMMC and UFS socket
+>>    - single lane PCIe 3.0 via FPC connector
+>>    - microSD card slot
+>>    - bootable SPI NOR flash
+>>    - HDMI 2.0 and MIPI-DSI connector
+>>    - MIPI-CSI camera connector
+>>    - GBit Ethernet socket, with optional POE support
+>>    - unknown Bluetooth and WiFi
+>>    - USB-C 2.0 OTG port (also primary power supply)
+>>    - USB-A 3.1 host port
+>>    - 3* USB-A 2.0 host ports (via hub)
+>>    - 40 pin GPIO connector
+>>
+>> Add initial support for the peripherals we have DT bindings for so far,
+>> including UART, PMIC, SD card, some EEPROM and an external RTC chip.
+>> The PMIC rails assignment has been determined by the schematic.
+>>
+>> Signed-off-by: Andre Przywara <andre.przywara@arm.com>
+>> [enzo: use BLDO1 for vcc-pk as Jerome found, constrain ELDO1 to
+>>   0.87-1.12 V as agreed for LPDDR5 VDD2L, rename the 32 kHz clock node,
+>>   drop cap-sdio-irq and always-on from SWOUT2 and the fixed regulators,
+>>   use interrupts-extended and a level-low RTC interrupt, sort nodes and
+>>   drop unused labels]
+>> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
+>> ---
+> 
+> [...]
+> 
+>> +                       dcdc7 {
+>> +                               /* Voltage set by DRAM init routine */
+>> +                               regulator-name = "vcc-dram";
+>> +                               regulator-min-microvolt = <1050000>;
+>> +                               regulator-max-microvolt = <1100000>;
+> 
+> This is vcc-dram on the SoC side and VDD2H on the LPDDR5 DRAM side.
 
-E.g. on Salvator-XS with R-Car H3 ES2.0:
+Ah yes, can you put that in the comment, please, while applying?
 
--genpd_provider ca57-cpu0: sync_state() pending due to ee000000.usb
--renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
-to ee000000.usb
--genpd_provider ca57-cpu0: sync_state() pending due to fe000000.pcie
--renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
-to fe000000.pcie
--genpd_provider ca57-cpu0: sync_state() pending due to ee800000.pcie
--renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
-to ee800000.pcie
--genpd_provider ca57-cpu0: sync_state() pending due to fe860000.imr-lx4
--renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
-to fe860000.imr-lx4
--genpd_provider ca57-cpu0: sync_state() pending due to fe870000.imr-lx4
--renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
-to fe870000.imr-lx4
--genpd_provider ca57-cpu0: sync_state() pending due to fe880000.imr-lx4
--renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
-to fe880000.imr-lx4
--genpd_provider ca57-cpu0: sync_state() pending due to fe890000.imr-lx4
--renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
-to fe890000.imr-lx4
-+system-controller@e6180000: sync_state() pending due to ee000000.usb
-+clock-controller@e6150000: sync_state() pending due to ee000000.usb
-+system-controller@e6180000: sync_state() pending due to fe000000.pcie
-+clock-controller@e6150000: sync_state() pending due to fe000000.pcie
-+system-controller@e6180000: sync_state() pending due to ee800000.pcie
-+clock-controller@e6150000: sync_state() pending due to ee800000.pcie
-+system-controller@e6180000: sync_state() pending due to fe860000.imr-lx4
-+clock-controller@e6150000: sync_state() pending due to fe860000.imr-lx4
-+system-controller@e6180000: sync_state() pending due to fe870000.imr-lx4
-+clock-controller@e6150000: sync_state() pending due to fe870000.imr-lx4
-+system-controller@e6180000: sync_state() pending due to fe880000.imr-lx4
-+clock-controller@e6150000: sync_state() pending due to fe880000.imr-lx4
-+system-controller@e6180000: sync_state() pending due to fe890000.imr-lx4
-+clock-controller@e6150000: sync_state() pending due to fe890000.imr-lx4
+> There's no given range for the SoC side, but for VDD2H it is 1.01 ~ 1.12V,
+> and nominally at 1.05V.
 
-which looks much better, as the Cortex-A57 CPU nodes don't have anything
-to do with this, thus confusing the user.
+Yeah, good point, I don't think it's critical, but if you are it, please 
+feel free to adjust.
 
-Tested-by: Geert Uytterhoeven <geert+renesas@glider.be>
+> At least we should align the max with the other boards at 1.12V? Not sure
+> why the bootloader is pushing it so hard though. If nothing else comes up
+> I can fix it while applying.
+> 
+>> +                               regulator-always-on;
+>> +                       };
+>> +
+>> +                       dcdc8 {
+>> +                               regulator-name = "vcc-ufs-io";
+>> +                               regulator-min-microvolt = <1200000>;
+>> +                               regulator-max-microvolt = <1200000>;
+>> +                       };
+>> +
+>> +                       reg_dcdc9: dcdc9 {
+>> +                               regulator-name = "eldo-input";
+>> +                               /*
+>> +                                * The schematic says 1.25V, but the
+>> +                                * granularity of DCDC9 is 20mV in this range.
+>> +                                */
+>> +                               regulator-min-microvolt = <1240000>;
+>> +                               regulator-max-microvolt = <1260000>;
+>> +                       };
+>> +
+>> +                       dldo1 {
+>> +                               regulator-name = "vcc-efuse";
+>> +                               regulator-min-microvolt = <1800000>;
+>> +                               regulator-max-microvolt = <1800000>;
+>> +                               regulator-always-on;
+>> +                       };
+>> +
+>> +                       dldo6 {
+>> +                               regulator-name = "vcc-ufs";
+>> +                               regulator-min-microvolt = <2500000>;
+>> +                               regulator-max-microvolt = <2500000>;
+>> +                       };
+>> +
+>> +                       eldo1 {
+>> +                               regulator-name = "vcc09-lpddr5";
+>> +                               regulator-min-microvolt = <870000>;
+>> +                               regulator-max-microvolt = <1120000>;
+>> +                               regulator-always-on;
+> 
+> And just FTR, this is VDD2L, which is either 0.87-0.97V, nominally 0.9V,
+> for dual power rail operation, or the same as VDD2H for single rail operation.
 
-Gr{oetje,eeting}s,
+Yes, we figured the same in the discussion about the A7S. I used the 
+name given on the schematic.
+And the range is the union of the VDD2H and VDD2L range, to cater for 
+all cases. If you don't mind, feel free to add a comment to that effect.
 
-                        Geert
+Cheers,
+Andre
 
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
 
