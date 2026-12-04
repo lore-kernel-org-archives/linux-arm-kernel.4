@@ -2,127 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D697F606A696
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 07:50:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D24FD606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 07:51:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J3KyJtdc;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=Bo/CvRmN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wFD+MCk1;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YnPfeSdO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=UDFYJtzBo7cagbJk4GaludVzUboPSMCnsMWwZjdAAHc=; b=J3KyJtdcZmnIRp
-	kdtoeW+S7P8/icWPxcQFNo3uNdFS067Lz7tHJ8TGtf3NKi8VYFSYGZANoGRuumSWCcP5z+EZETRjP
-	wUdOU6vFZmftXzIBBz7i15lbQg9cwrIci9z1kG8uXeyh048TQeXAsdJu6QPo2Yt+oTNWrXDjMXw86
-	y/3Gm4q5hUc3dyiJNViFNxUbRWzCVqfOOs5HkOPNGBWkXjF27Z36/76SDdeKYrQutUZoegDZvx8so
-	OEGt+PCIbViVvrHD2ZI9cU6L+4u4f3f0oACXWz3HGrwFqUILB0zOX5jdcts5dBsQh1FnPKSbwWWrL
-	z+/Y06oTEBcRIT6haxww==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=uYD23LsOI7Rlnq0noFIWKyU9zh02NlqM1CYGJeQBuaw=; b=wFD+MCk1nFFpzJl71INRTJcBnT
+	cLgLw/R2NaiPPJkl82XeIUyGBONeF0sFTDmjjkjYY1ggL6RODR5uuG4IS/9TlJyWxZiwYiIiyYyKw
+	hvIKql95uAKB5GptLh4tZh6+59e5kt2442vRZXJACOdnQ+aPMosM78jg9QuPwgUt4eSH754ABeZvu
+	y9xR0wJfQ7qhT8KGhGhqDKazY18cQae3D4xecsrpvys9qLGvxP0nVqIddEccu/TKDkdfohHQU7xis
+	6zx9gv0yEU3yIp2zXuBoxPO1G1BYRzGCzwFiihmYkG9JFMIe6t+fQsCWFRoLb3nTA2GanPt2sngIW
+	HEl5P7+w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZO3M-0000000H1FK-0vIc;
-	Fri, 04 Dec 2026 07:50:00 +0000
-Received: from mail-northeuropeazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c200::5] helo=DUZPR83CU001.outbound.protection.outlook.com)
+	id 1xZO4d-0000000H1TR-0CUQ;
+	Fri, 04 Dec 2026 07:51:19 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZO2u-0000000H1Ae-3UVP
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 07:49:50 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=b2bGZfTyCTbp54oMS/L4l1dCzeClWfUq6lK8DYBn49Sf53ou0WlOC1sAJhoAw9C7cYNQ/8KJhG46qPldAk8gryDgdwCOMtFDWXJFp7yC+sa27FNQ0IemiDwjrOGMhQPR5HoGLewUPHyOyrO1TK3MThx3OPuTrsRnu0IiRs1IEdXqJKwR2Sk7UC8UrxpbpRnPUB9/go4t+cROpSSCktrugOggSfRG+nroiQmMwbU/5FmcoMvkEs/AB7prU42O6li22LzbFBi0j4wNmJmp4VU4R7Zi3gsdjfuPoeu7lA3qtvffKp80EUJ9/JPmISidgI43FzZyTE+f4hdfh78pmT92OA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=UDFYJtzBo7cagbJk4GaludVzUboPSMCnsMWwZjdAAHc=;
- b=D4SeFROrhRQ19oIdn1jOFUxMwf8EtJP0aOramEmRiH2z3FqIThpAjty62KvBmFM5QZinAvRGb249koxBFq4FDFHwyvpK8LQ4U6IDd4DMLZooEQnAquLjfW2d+YZimiYR+QMBRwR1LtbeP0LDAgwvc+TtSdtZ7rtWMGmMEH+Lj90U3usCbsLplH8DGMto1t5YqR3ygWYngsZuW3QMQ6XKcrtMeFj7H67dlVFJ9jJG2BejoSAvc2735FOS/mH2rMyb45n7ERZiW/9GjHIKnYHovLsS87Ec3jljKQRJyQTO2S0wQzKl5M+ddPEttDaX89HGA7uUx+3fG4JRDG8L65G83Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=UDFYJtzBo7cagbJk4GaludVzUboPSMCnsMWwZjdAAHc=;
- b=Bo/CvRmN9vxX20L7FAL0TwZ0HZkty6AAporjPCeVYG3etUKXIzK7hPj26alTomruR09yC28NlnmAD2tOdaOZtoaKbTD9xnEi/r9TTbxwubVW/QtwdmlXItHZdTZaMwVmu63o9hPL96TmHz9Y5doIkPtOPvMfiiwiziyS8wcuzudYa1rO0XyOimXYs9CIyjn7zy/fJ6eINS/gA5f4TDtuF1DZjiqpQ1SwlSsu305nX7gUwX/e8c96ObjQnUGED3wShz4IiserFzyj6WMn76EkEmwjpjpoHnRXclS03n2Tvc2QoahFEQNYxu7kczmvhct7v+goJs1W8LuEzCICmpp1AA==
-Received: from AS9PR05CA0063.eurprd05.prod.outlook.com (2603:10a6:20b:499::18)
- by AS8PR10MB7970.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:568::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.7; Fri, 4 Dec 2026
- 07:49:26 +0000
-Received: from AMS1EPF0000009E.eurprd02.prod.outlook.com
- (2603:10a6:20b:499:cafe::83) by AS9PR05CA0063.outlook.office365.com
- (2603:10a6:20b:499::18) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 07:49:26 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- AMS1EPF0000009E.mail.protection.outlook.com (10.167.242.75) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 07:49:26 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 08:50:46 +0100
-Received: from [10.48.86.79] (10.48.86.79) by STKDAG1NODE2.st.com
- (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 08:49:24 +0100
-Message-ID: <152c2b9d-6c43-40f4-8216-d666249d216e@foss.st.com>
-Date: Fri, 4 Dec 2026 08:49:24 +0100
+	id 1xZO4P-0000000H1Or-47Qx;
+	Fri, 04 Dec 2026 07:51:11 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 6F30762617;
+	Fri,  4 Dec 2026 07:51:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6531E1F0092C;
+	Fri,  4 Dec 2026 07:51:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796370665;
+	bh=uYD23LsOI7Rlnq0noFIWKyU9zh02NlqM1CYGJeQBuaw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=YnPfeSdOHihndzBw0/dt/rMITcGDIx7VHCmZn9DV8EJ5i9GXO4U1+vORzCXbxaORW
+	 N5OYlQVGZko/w0lFd7SuZ4GEgSTfn5/Qkotkty6EcK/zM+T/lAJvTP5gWxQ9kTvBq6
+	 ZIz6UnG4xZnGDWScmyAbotGNhugXmAzfxAjIxnh8lOaTseYXsxKbQAlcaJDFhGlL33
+	 4dQ+xGd4BMICsWCFalqDws/u/CySE71g1luGuyN5SrVXR7VWTPGIHhZqGdpgN0lVAT
+	 mD/NhQOeQ5NVq64WYW81n/Kc6++4jEk3iN9y3EBd+bFoiQvYkYQVuCdcoNuhqC4Ijk
+	 HHeX7C+ZbhwHQ==
+Subject: Re: [PATCH net-next v2 5/5] net: dsa: mt7530: disable regulators on
+ mt753x_setup() failure
+From: netdev-bot+sashiko@kernel.org
+To: wanghr2026@mail.zgclab.edu.cn
+Cc: chester.a.unal@arinc9.com, daniel@makrotopia.org, andrew@lunn.ch,
+ olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, matthias.bgg@gmail.com,
+ angelogioacchino.delregno@collabora.com, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Date: Fri, 04 Dec 2026 07:51:03 +0000
+Message-ID: <179637066398.3146.16717058703088608275@kernel.org>
+In-Reply-To: <179628050300.1224.2090604648819997374@mail.zgclab.edu.cn>
+References: <179628050300.1224.2090604648819997374@mail.zgclab.edu.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/15] Update watchdogs support on STM32MP platforms
-To: Antonio Borneo <antonio.borneo@foss.st.com>, Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, "Russell
- King" <linux@armlinux.org.uk>, Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>, Yannick Fertre
-	<yannick.fertre@foss.st.com>, Christophe Roullier
-	<christophe.roullier@foss.st.com>, <devicetree@vger.kernel.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-CC: <linux-watchdog@vger.kernel.org>, =?UTF-8?Q?Cl=C3=A9ment_Le_Goffic?=
-	<clement.legoffic@foss.st.com>, Amelie Delaunay
-	<amelie.delaunay@foss.st.com>, Sashiko <sashiko-bot@kernel.org>
-References: <20261116132416.1184447-1-antonio.borneo@foss.st.com>
-Content-Language: en-US
-From: Alexandre TORGUE <alexandre.torgue@foss.st.com>
-In-Reply-To: <20261116132416.1184447-1-antonio.borneo@foss.st.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AMS1EPF0000009E:EE_|AS8PR10MB7970:EE_
-X-MS-Office365-Filtering-Correlation-Id: def72e40-f2d6-4240-a6ff-08df51db1e8a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|36860700016|23010399003|7416014|376014|82310400026|921020|10067099003|56012099006|261102123227099003|261022105027099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261009223027099003|18002099003|22082099003|11063799006|6133799003|13003099007;
-X-Microsoft-Antispam-Message-Info: /lB75Z81DSYNJwEZjUhD47xd66fcAlGcLs06pftNrTgHZnOYqvFZ+PVtmPMwYqlrgEqQ/ZiRQidRk8G/hXyZznZj6FVmNCQ2Y4Dc84ySD6FkzCM9EWrakofqZmLw+4KJ7fiZjx/Gw+QqBdA095bwbqiVQeFzBTLk8vAsOjeSaxS1yD6xVl6FsyT+6AMmuPTbx2cVuFaE7WpXeUT35q5ESwnpPdv3XCVaONxc7D1ObJboW6FHstib8U4126058enLy8SB9xb+ERO833HKhekJcdA5GlCG2CZHHdVcboZSl9i0gNV4hvL4kQBUneb4QZ7vuV9XRvD1TTzDm25cGipOf42TtxHT8TTxe3Bwcae2EQ4+gn1d+7P8FnPPhrLRfe0Huji+48HqVash8yA03ine2L5AHs7hWGCQv/2dv9k1rowEJdf+8OlrY3nM4jBd8FFAPBHYoS1Ydf0OLL9HnmNJKuLvfHtnbAtUP8/6EzQxPvlYqiFO+95Nfu9B6tUsTnUKSYL+3fz14aEilJ4IZS0vycfRYRZt9fL+fPPmYuuOMbtUEJXIgQzi7lNZE2AIvtKJwwzVHyL7ZiIhVujrLjV7cgCyx1uXsSULc3eoPlisK2ib7mbK28ws3WB1l/aIkB8Ac/vQUYEWlTvYDj3tEzAnmaG13MisIpaoWUCxIkss4XBIdscKEUETS0+YuVqteCQvQNyGaqpAVBzaE+QVzBplNg==
-X-Forefront-Antispam-Report: CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(23010399003)(7416014)(376014)(82310400026)(921020)(10067099003)(56012099006)(261102123227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(6133799003)(13003099007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: TJYKBz3+W7jWACGT3HsIkGhlWkPuTUKMDYyqGjNJ11qOgwv2yoh5rgcAT4ncrg2qT20DVTzx6Zf9okHFUOvER87eVyBa0c69Shew1zt3vhVYmNrgSyXWOZF/dPtih9Fue/NSSGEvwg+1AbSGdxHLotpqbJp/dMsFyxKW924SLrAyT5XkXkQdQR18lvM1QzyWJY1LMhEIiPYD/yK9zxCk+eNG4dcSeMmyppKOy6L/BXrCFlEc2ASBMxORkZ36+ghyJQFWiAAo2OcojQmZs2P6HxfjM9BqATzRPQOBJvYcUPIuWxw7DgSdjRsoXzhSWwf0qfNDMz4BPzPs/SFd3xFcN5JHV5Yj0bT88POueCUW6YoE1qOr/3wsdzGx1QLxKn6sSVEOHhpLXaq6HAtrh3cKwyBiUGSBzVK30ww8MBWOoTpT+cMu3WWfntRzmcC7vRqH
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 07:49:26.1157
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: def72e40-f2d6-4240-a6ff-08df51db1e8a
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource: AMS1EPF0000009E.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR10MB7970
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_234933_864263_4E4CD0EC 
-X-CRM114-Status: GOOD (  22.83  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -133,106 +72,138 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Antonio
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-On 11/16/26 14:24, Antonio Borneo wrote:
-> This series allows the stm32_iwdg watchdog driver to determine
-> whether the watchdog is already running and adds support for
-> STM32MP2xx devices.
-> 
-> It also completes and rationalizes the configuration of secure and
-> non-secure watchdogs across STM32MP devices and ST boards.
-> 
-> For STM32MP1xx devices, it enables the ARM SMC watchdog driver in
-> the machine Kconfig.
-> 
-> Regards,
-> Antonio
-> 
-> 
-> Changes in v4:
-> - Add two fixes, one detected by Sashiko
-> - Add access-contollers property to bindingds
-> - Drop update on stm32mp21x DT since clock framework is still missing
-> - Add two fixes, one detected by Sashiko
-> - Integrate Sashiko comments
-> - Patch v4 06/15 (former v3 04/13) reposted unchanged, waiting for reply from Guenter Roeck
-> - Link to v3: https://lore.kernel.org/all/20261106163429.618392-1-antonio.borneo@foss.st.com/
-> 
-> Changes in v3:
-> - Add support for detecting watchdog running status
-> - Add pretimeout irq support on STM32MP2xx
-> - Build ARM SMC watchdog driver on STM32MP1xx
-> - Use ARM SMC watchdog on platforms that have secure IWDG1 and use the
->    native stm32_iwdg driver when the IWDG1 is non-secure
-> - Add iwdg1 and iwdg2 nodes on STM32MP2xx platforms
-> - Add the alias in device trees to have the system watchdog allocated
->    as watchdog0, independently from the probe order
-> - Link to v2: https://lore.kernel.org/lkml/20261015154826.1947492-1-antonio.borneo@foss.st.com/
-> 
-> Changes in v2:
-> - Drop addition of iwdg1 DT node, not needed as OP-TEE keep the watchdog
->    secure on all boards;
-> - Link to v1: https://lore.kernel.org/lkml/20261007151358.1166329-1-antonio.borneo@foss.st.com/
-> 
-> Amelie Delaunay (3):
->    ARM: dts: stm32: add iwdg1 node on stm32mp151 SoC
->    ARM: dts: stm32: enable iwdg1 on stm32mp15x ST boards
->    ARM: dts: stm32: enable arm smc watchdog on stm32mp15x scmi boards
-> 
-> Antonio Borneo (9):
->    watchdog: stm32_iwdg: set driver data before requesting interrupt
->    watchdog: stm32_iwdg: serialize accesses to EWCR register
->    watchdog: stm32_iwdg: add pretimeout support for iwdg v4.0
->    ARM: stm32: enable arm smc watchdog on stm32mp1xx
->    dt-bindings: watchdog: st,stm32-iwdg: add access-controllers property
->    ARM: dts: stm32: move arm smc watchdog to stm32mp151 SoC
->    ARM: dts: stm32: add watchdog0 alias on ST stm32mp1xx boards
->    arm64: dts: st: add iwdg1 and iwdg2 support to stm32mp231
->    arm64: dts: st: enable iwdg2 on stm32mp2xx ST boards
-> 
-> Clément Le Goffic (3):
->    watchdog: stm32_iwdg: get hardware version during probe
->    watchdog: stm32_iwdg: detect whether the watchdog is running
->    arm64: dts: st: add iwdg1 and iwdg2 support to stm32mp251
-> 
->   .../bindings/watchdog/st,stm32-iwdg.yaml      |  3 +
->   arch/arm/boot/dts/st/stm32mp135f-dk.dts       |  1 +
->   arch/arm/boot/dts/st/stm32mp15-scmi.dtsi      |  4 +
->   arch/arm/boot/dts/st/stm32mp151.dtsi          | 16 ++++
->   arch/arm/boot/dts/st/stm32mp157a-dk1-scmi.dts |  9 ++
->   arch/arm/boot/dts/st/stm32mp157c-dk2-scmi.dts |  9 ++
->   arch/arm/boot/dts/st/stm32mp157c-ed1-scmi.dts |  9 ++
->   arch/arm/boot/dts/st/stm32mp157c-ed1.dts      |  6 ++
->   arch/arm/boot/dts/st/stm32mp157c-ev1-scmi.dts |  9 ++
->   .../arm/boot/dts/st/stm32mp157f-dk2-scmi.dtsi |  7 --
->   arch/arm/boot/dts/st/stm32mp157f-dk2.dts      |  1 +
->   arch/arm/boot/dts/st/stm32mp15xx-dkx.dtsi     |  6 ++
->   arch/arm/mach-stm32/Kconfig                   |  2 +
->   arch/arm64/boot/dts/st/stm32mp231.dtsi        | 20 +++++
->   arch/arm64/boot/dts/st/stm32mp235f-dk.dts     |  6 ++
->   arch/arm64/boot/dts/st/stm32mp251.dtsi        | 20 +++++
->   arch/arm64/boot/dts/st/stm32mp257f-dk.dts     |  8 +-
->   arch/arm64/boot/dts/st/stm32mp257f-ev1.dts    |  6 ++
->   drivers/watchdog/stm32_iwdg.c                 | 86 +++++++++++++++----
->   19 files changed, 201 insertions(+), 27 deletions(-)
-> 
-> 
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-DT patches applied on stm32-next. Config patch has been dropped.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
+- [Medium] Two changes in mt753x_setup() (drivers/net/dsa/mt7530.c) now
+  power off the switch through sw_teardown while the GPIO controller is…
 
-regards
-Alex
+--
 
+net: dsa: mt7530: disable regulators on mt753x_setup() failure
 
+This patch sends every failure path in mt753x_setup() that runs after
+sw_setup() to a shared error label. That label frees the mdio irq and
+turns off the regulators. It also adds a per-variant sw_teardown()
+callback, and for the MT7530 variants that callback calls
+mt7530_disable_pwrs().
+
+> diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
+> index 1ae0ca2789690..32cf4a1ce2ace 100644
+> --- a/drivers/net/dsa/mt7530.c
+> +++ b/drivers/net/dsa/mt7530.c
+
+[ ... ]
+
+> @@ -3232,11 +3240,11 @@ mt753x_setup(struct dsa_switch *ds)
+>  
+>  	ret = mt7530_setup_irq(priv);
+>  	if (ret)
+> -		return ret;
+> +		goto err_disable_pwrs;
+>  
+>  	ret = mt7530_setup_mdio(priv);
+>  	if (ret)
+> -		goto err_disable_pwrs;
+> +		goto err_disable_pwrs;
+
+[Severity: Medium]
+Can these two new error paths leave the GPIO controller registered for a
+switch that has no power?
+
+By the time mt753x_setup() reaches mt7530_setup_irq(), sw_setup() has
+already run. The last thing mt7530_setup() does is register the gpiochip:
+
+drivers/net/dsa/mt7530.c:mt7530_setup() {
+    ...
+#ifdef CONFIG_GPIOLIB
+	if (of_property_read_bool(priv->dev->of_node, "gpio-controller")) {
+		ret = mt7530_setup_gpio(priv);
+		if (ret)
+			goto err_disable_pwrs;
+	}
+    ...
+}
+
+mt7530_setup_gpio() uses devm_gpiochip_add_data(). The gpiochip is
+therefore only removed when the switch device's devres unwinds.
+mt7530_teardown() does not remove it.
+
+On the mt7530_setup_mdio() failure path, the regmap IRQ chip registered
+by devm_regmap_add_irq_chip_fwnode() in mt7530_setup_irq() is also still
+live, together with its threaded handler.
+
+mt753x_setup()
+  sw_setup() == mt7530_setup()
+    mt7530_setup_gpio()
+      devm_gpiochip_add_data()
+  mt7530_setup_irq() fails (for example -EPROBE_DEFER from of_irq_get())
+  goto err_disable_pwrs
+    mt7530_teardown()
+      mt7530_disable_pwrs()
+        regulator_disable(core_pwr / io_pwr)
+
+The earlier patch in this series, "net: dsa: mt7530: register the GPIO
+controller last in setup", moved GPIO registration to the end of
+mt7530_setup(). The goal was that the controller would not stay
+registered across a failed setup that turns off the regulators. Doesn't
+this patch add new failure points after that registration? One of them
+is the -EPROBE_DEFER case the commit message calls common.
+
+In a single-switch tree this state only lasts until the failed probe's
+devres unwinds.
+
+In a multi-switch tree, dsa_tree_setup() runs from whichever member
+probes last. An MT7530 whose own probe already returned 0 would then keep
+its devm gpiochip, and possibly its regmap-irq handler, registered while
+its core and io rails are off. Any GPIO get/set/direction call would then
+do regmap accesses on an unpowered chip.
+
+Before this patch, these paths left the rails on. Only ID_MT7530 is
+affected, because mt7530_disable_pwrs() returns early for other ids.
+
+The commit message describes sw_teardown() as "symmetric with
+sw_setup()". mt7530_teardown() only undoes the regulator enable, though,
+not the gpiochip that sw_setup() registers. Would it make sense either to
+unregister the gpiochip (and the regmap irq chip) before cutting power
+here, or to keep the regulators on for these paths until devres cleanup
+runs?
+
+>  
+>  	/* Initialise the PCS devices */
+>  	for (i = 0; i < priv->ds->num_ports; i++) {
+
+[ ... ]
+
+> +	return 0;
+> +
+> +err_free_irq:
+> +	if (priv->irq_domain)
+> +		mt7530_free_mdio_irq(priv);
+> +err_disable_pwrs:
+> +	if (priv->info->sw_teardown)
+> +		priv->info->sw_teardown(ds);
+> +
+>  	return ret;
+>  }
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179628050300.1224.11499384961750115678%40mail.zgclab.edu.cn
 
