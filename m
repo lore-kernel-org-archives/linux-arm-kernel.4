@@ -2,85 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F263606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 16:39:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB586606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 16:39:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yz4n+NMb;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=iZrl0Cb1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B7wjKuGT;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=i3c9nROK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
 	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=86NjHK/Hqs2qAwtaKXARFvzbyVsqk1YOTlPVBWnZ7bI=; b=yz4n+NMbmIltD3
-	4tTS+JTCxQBNzb0a+moLciTZeLfAViErbzPm62jza5CCxpx2H+I3GVE1T/vCMT3ih/RZkI1M/4LM6
-	E/vwJWS9P6nd854fPU5f2OJrKgA+7kez3YF07NyO+XbpVH84SZiBpY/LDGQ/GsA0MxEQtgtc6KSM5
-	BQEw0pOZdd1JyHdxarllDJJtKC2o+2DRwOygHoyoev/T+swNcDp4IPVbaGzBZjXYakwmQVfR7b0Hq
-	wjLsn98PBevoE/tsqwrSiNetVjO20AmWddiFnZKdghrIOIt8h0VJFU8jig8tXEgqrmCyAhhyZ3srE
-	XTUWe1OiJIP9ElfPhWHw==;
+	List-Owner; bh=VGyUzA8B1mlHobfyAUVU8oNbKimqvGgeKFJBcCJATNw=; b=B7wjKuGTUO/v7I
+	YAVqgcstbDyuRv1ounmLhhlpypGpABBGnwAdF+WkDZ2pZVTtcDUoXjYS+qruokhlNADvt7lQ3VrQf
+	rPUkKxrkEB42Qiqqs0J4FRDLexQVwZU0hNRTINFEL+uM9Lms1IXNJmBW6L0QV44N2HRaCX5BTG7I5
+	tqRKqd3+qoi6lEwoGKqW8kubYJ1d5igDCJej+7WkkZEPw8bV4oFyheoeeySLdzr+SGkNpiV8powzt
+	/C//Byy5RdpmxxZhBM++xGXSzUodB1P5OWKlR7MPhjxGkY5AzMamy1L17XbEiQGyyexxbLw4J3+gH
+	NaWRPO+vQnwyHuN4DWaw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWJU-00000000xNs-3RbS;
-	Fri, 04 Dec 2026 16:39:12 +0000
-Received: from mail-northeuropeazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c200::5] helo=DUZPR83CU001.outbound.protection.outlook.com)
+	id 1xZWJl-00000000xVS-2WQo;
+	Fri, 04 Dec 2026 16:39:29 +0000
+Received: from mail-northeuropeazon11010064.outbound.protection.outlook.com ([52.101.84.64] helo=DB3PR0202CU003.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWJE-00000000xIt-2zE5
+	id 1xZWJF-00000000xJX-38kK
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 16:39:11 +0000
+	Fri, 04 Dec 2026 16:39:12 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BP+trBoPmx2hHUPC3B9/lS0Xz9x1F1I1QfzQPUsy0KFO+oOWt8RtNCCHqjKnuNeiU4wMZS/VfEy0pytIHmOIxWrz1ea5qkVgyfVg8GD6UcabIdUMDKm2HLI5qFZyyRyejNSvMerf1If675CwdIymr/CmInsh/ms0q6bJnxfbK7rhBDvOZ9zhgNtgoOekXkDWvBDp/Qhe3DN8CHyGyl/nETYNFTO7cEf2S1IAMNODO89Kp4WUQJbhsZ/bL+Yx+2iRI/Duxt0suw96yKLvhWXH7rG+AL9m55+C1KHMmgh1aPBj8WkJ8Beis/Xv0aHAJ1gtzH0lv9RkCgNrv2arcHSFIQ==
+ b=iSA0HhzsBBahV12NUT9iz934GjQjtRCZqV5nj6e2uJWR4VwrQk3GoUdxd70tudodzKfLXhA9UPfmyqB7dL5zIdR0Sk0QtJ2bJGiXAKfgsRm8U6trm6mAnmAXjzeeNmy7qGyNPohOqlwGF6Yp6vL6JT9n345ssLcy66O1YKPTUo5J3jhVfu7BsvGEoxvxN7stWignEGDuqAyHTkLBAag3N751BE0tXABeuF0nEeS2J/f6OOiiC4SE9KzOfCTJu9okMRaYOHN8lTezKCS8U59z8NgCcP/CN8ezU7dm/LGdXklO+D9ShvwK9wL2MHH99UeZz9cbQQAVuY7uwGu2II7O6g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=86NjHK/Hqs2qAwtaKXARFvzbyVsqk1YOTlPVBWnZ7bI=;
- b=lSARJVj3IUUTPfwjIWKTM5pPKhmsJTSxUqgJkK8NZ1z9skuUuxz/UET9ss+Q4FSNxu0rExjiPa32Wq9dqYgOT9GZN13sqMqhY6Ne5eNoNcRgtuJwGTl1EZYrK9ppuwjsRjacB/+429Z0IE7FLdbO7gzXKinWR9P8LhUod0Tf2JnurYG5TlwdX8p0O1o2aNtJmiXVm6hwD2o2srPi9EY8iF1W5BeF7TAgBwLlin7JBYWEanewsqT0RfNepgXbA4IXtSJp3klPMWQaG/D6beC9XlRX6bq8JeSA1XfcuVRkrD65J0EmsRebVRK9PGMVaNNsmSc8dq/U/I1tOmQvjSFHrw==
+ bh=VGyUzA8B1mlHobfyAUVU8oNbKimqvGgeKFJBcCJATNw=;
+ b=ERVGinqo3LSXMuuBqhfH6jVx+QolvLPGb5gr0RVFZQGzxH7L2d+/qsDrFFf0d4BuP1Z7XuBwTPPYAK+dgXGl3723wQf3WdSBE6BQA5yJFfbj3RzIVMYoFackZ6SPfLzle2pjnoeftP3ck5yFNS0xJxu1i+94ZX2TtqadvKtBwAZ8kojUzJF2kkbdEBzOvExQw/COqTXJpT83DqDf5+5DCOIMOK3ADj/LYUy9tvvMGeNaZSXw0EthiINTVPYjM33ajgzMfZtmHaDxFiIHYaWdA9wAaJb1w5ixzfhsl0fUhaRv/QPQ+Gf/kWXOPabFWg/OiclLZS4TocNYRfDJFNu48A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
  dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=86NjHK/Hqs2qAwtaKXARFvzbyVsqk1YOTlPVBWnZ7bI=;
- b=iZrl0Cb1Sn02f9oKm2myEiIxLwXuw/M2y5m77M0aTq0MWlcgvq+Z6WZ3lkRa9paDzVWM8r6XSZf3/SXrkBNYoSJYJ5MkNyljRAATXB7OoOuW+ZVMpBGNcRgHlc8UwOPQJ0HSolObIVjMEV6DaFbhl81+XX42H/y8xwe4S8MyagFY66/7KM3A/OpTZ8v4ptOiO8pYt3p7aE0qPQMciq+0ogZXgO8r9aPaRSs6VEM1DhH7oWwPivNRhLW+GYxtFng6J9GchUi6Ra6JDtECKlv+R958CAprE21UPwqCcdaAZN4eZcXadx8PDs8B/Ay6/1oyhipSwhFS5QQ/UgomWNqWng==
-Received: from DU2PR04CA0297.eurprd04.prod.outlook.com (2603:10a6:10:28c::32)
- by GVXPR10MB8727.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:1e5::20) with
+ bh=VGyUzA8B1mlHobfyAUVU8oNbKimqvGgeKFJBcCJATNw=;
+ b=i3c9nROKzWKyJsuYfRBNU5tv8j3XbauaUwIJ7ZAjrLUbrlTC9r3LQrGWpbqseQnNmv6dhSz94etX9eanKGPSkcRC605AdGwyMbFGeVA9wkv30E1UDKfhI2Mb3aW3D4DeNJWklLIiqy6DUZgUkU79pe6sgPyjT13iua8BWlM657zTVRsKEoxRT4HenvIp8iORU9hWqWIgmW3uoF3dH2552o6O/h4zFqzG2l2njRpzAZC8jeM3ttX2bJ4YIkcUWdH09lM6PwS2HTcnNhuYoHiZSl/X3B4CTyk3owwsga0EfVmEx8TimUJf+atnGZYUQcAcL+xzlQGtW+ktHukxd/gpFQ==
+Received: from PAYP264CA0011.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:11e::16)
+ by DBAPR10MB4025.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:1cd::18) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.7; Fri, 4 Dec 2026
- 16:38:48 +0000
-Received: from DB1PEPF000509EE.eurprd03.prod.outlook.com
- (2603:10a6:10:28c:cafe::56) by DU2PR04CA0297.outlook.office365.com
- (2603:10a6:10:28c::32) with Microsoft SMTP Server (version=TLS1_3,
+ 16:38:49 +0000
+Received: from MAD0EPF000008AC.eurprd04.prod.outlook.com
+ (2603:10a6:102:11e:cafe::70) by PAYP264CA0011.outlook.office365.com
+ (2603:10a6:102:11e::16) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 16:38:48 +0000
+ Dec 2026 16:38:49 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
  header.d=none;dmarc=fail action=none header.from=foss.st.com;
 Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- DB1PEPF000509EE.mail.protection.outlook.com (10.167.242.72) with Microsoft
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ MAD0EPF000008AC.mail.protection.outlook.com (10.167.241.185) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 16:38:47 +0000
-Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.688.5 via Frontend Transport; Fri, 4 Dec 2026 16:38:49 +0000
+Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 17:40:08 +0100
+ 2026 17:39:56 +0100
 Received: from localhost (10.252.10.163) by STKDAG1NODE1.st.com
  (10.75.128.132) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 17:38:46 +0100
+ 2026 17:38:47 +0100
 From: Patrice Chotard <patrice.chotard@foss.st.com>
-Date: Fri, 4 Dec 2026 17:38:28 +0100
-Subject: [PATCH v8 1/5] arm: dts: st: add bootph properties for STM32MP13
+Date: Fri, 4 Dec 2026 17:38:29 +0100
+Subject: [PATCH v8 2/5] arm: dts: st: add bootph properties for STM32MP15
  boards
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261204-upstream_uboot_properties-v8-1-d6d1e68661cc@foss.st.com>
+Message-ID: <20261204-upstream_uboot_properties-v8-2-d6d1e68661cc@foss.st.com>
 References: <20261204-upstream_uboot_properties-v8-0-d6d1e68661cc@foss.st.com>
 In-Reply-To: <20261204-upstream_uboot_properties-v8-0-d6d1e68661cc@foss.st.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -97,28 +97,28 @@ X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE1.st.com
  (10.75.128.132)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DB1PEPF000509EE:EE_|GVXPR10MB8727:EE_
-X-MS-Office365-Filtering-Correlation-Id: 838d7624-8f30-4269-2668-08df522511f9
+X-MS-TrafficTypeDiagnostic: MAD0EPF000008AC:EE_|DBAPR10MB4025:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8f56139c-0710-45e5-9e26-08df522512b7
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|376014|7416014|36860700016|1800799024|23010399003|11063799006|261009223027099003|22082099003|18002099003|3023799007|261022075727099003|56012099006|10067099003|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261021123027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info: AE6eQuIYqbPRozL47C7BL/sQ/n4Rdmn5QzwfdvnOEb6gUUBAsYbWWLI8E/yKZoCyFarO0cK8ljhFxTH3rRxUbnLTvOtoIIf+IoBYqV4M6WINTFufZrUZkiitJe45y5gBGOd5mXfL7P6Tpvy8kie3iC+M5+NrlqZAevq+u7YMbxqpxVsKCB6N+BEKcUQvbhbuXOgngsz1fztLaUJF6wfJ95xkQ8gliAro2XO+4bCbB0dh9d/KdXvTSmlwYpbDWh7ueRn52bQ9uT3QKQeSTRVH6Le8iUvHcCVl2Ll1dcgABjetQtKrboUmTblROryUyvb4m3LPreV8ykh/ydqHC8i4MxaeF0QHs6qy5dcl0kZI4CZA/aYnWrLdqyk9lhlPeA/U5BxxvWR1FuXJphUuiVeeW0L4lRMxKN31HFr3koB/8Oln/4XMQwDHZQXn2mVFQkDivnJaVDsfj9AO4oX7C7BAr2aljZxYd97kMr21GdmdenZYLaBLj/uCbYBs0fob76q/XyAgr8xOxw8NIe9nEWErIsq47gsLxrZXxW8r9m8myNJOpIAI3YPs9pL68MYD5aiXvE61e2qM6FWPYeoUCdrEMkU0E3Rj4L/heGBIqUUsrjnXl+7/KCFuCunu71b35EHkikIF4x+KdVY37kzlypxa1uu1msnlZ6Z2jcArvD5UHFvoL4IwfSxRW+7PeyBd6tWTEY28ijxjoOI+2CU8nRuGeQ==
-X-Forefront-Antispam-Report: CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(7416014)(36860700016)(1800799024)(23010399003)(11063799006)(261009223027099003)(22082099003)(18002099003)(3023799007)(261022075727099003)(56012099006)(10067099003)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|82310400026|36860700016|7416014|376014|23010399003|11063799006|22082099003|18002099003|3023799007|261026140227099003|10067099003|56012099006|261026121527099003|261028144727099003|261021135927099003|261009223027099003|261021121427099003|261022105027099003|261022075727099003|261021123027099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info: STBrneq1WAdKACqWJ1BK50jBYYH3GMIlFCB4AjmAvQp6Xgd9TvrifqJ/dtrvk314W8dgAPq1HtdickKvN1gKMkRRRNF8CsUmEiNunP5+XFcZbWxs4xr9kKZ2KxvweZ6qqhmiRk88ZFPrkIFmwDoBZvvEndjtFtk6X8s/rgGy3zpJUrn12DMWSYDSbNHAnGUHRx94R+FjY4rGobj5Zq7aRwpXhb12wshlVo92/tEQRynMOEUPRpX4E2VuLxopS7Xl+f3LSuAzjTEj2c8px3nnE0zLhiymqqqEyED0i/mZZawlKqO9CKX1RXViqo1M8dGJqWi0Z1KMxz57bImUqUVl0bZPxMYnlLyPZ+ZJAl4359AeUxyoLbxWjk7Zs0dunPDsgBUVxKdDtd5po9FaycTX2JWq8P/Avs1kcTWG0LLWRct4LG2ZmJ87XbhUsmpO4eJPx4ntRtaDqDQKD+yBEgSIw69pn6QPS4bovGF035eHT8k+ywB/YS9QzgtwGmjZfMBgj9AagFFSitNU4+Zr2UYx8iw7i3B8EX5FUM+1bQKS2wyasrLPakD43Gz6rffZMG0qL0+EqdKPy1RdfbBi/9MgOTItfudyF8vOB57usBy+kOTyDJQpNLPrc6j+z5lJ4e5FP59jrsvOWqrsZAnC6QbzXj+IDg/puPeZv6MG1tB58LtezXGq+ZqMQ/KNMV2Yt6r/Hu/uQV12yZTC+6vktw3DkA==
+X-Forefront-Antispam-Report: CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(82310400026)(36860700016)(7416014)(376014)(23010399003)(11063799006)(22082099003)(18002099003)(3023799007)(261026140227099003)(10067099003)(56012099006)(261026121527099003)(261028144727099003)(261021135927099003)(261009223027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261021123027099003)(261102123227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: xAkBXiL+aCbNyQYfZlQULdl/aldq4MLzYO60mNk8KMoesAueccy86N3m85jE4DIW/dkbVqiRTew+Ng/DAO2J7J5LWrG2h9ooLhNNvO4OAwgbq1UHEtrIiCjOwp86e/authe+mXrUjACAGRvrh6OWikM5Jm6BjRMB0mmKUaUVlM0VCtsx4nMU4icW95h/rXwuvnduxBaLZy/WmCZcCp+4AampMpT5THZbqbkkQeooy7idHp26exJuzXZpMWNCgmli3szB3Zyq5Q2oORgy7koeW9z5oDBM7rygb9GAJGQOqGxfSm2vOVclyPsMQuU7a+zZZ7XiUQwWsqSP8YWkbC5wa/9vxTlFCVlj4tw00jk2b2AH6ezsrEpt7Ag/Ux9lcSf2nTTvKBqRwnQYn5Wu4PgNWhriRQEsnVxdPEzqFuyftUIEhF18lYt/gLOprXTayauk
+X-MS-Exchange-AntiSpam-MessageData-0: BYwQdL205Uq8Bti2t8yJpjYLTk9IN4MDn2FzlD+z4PP310HijxkcRLkbiPOj5U3DfO9rVP8PAHyUDoBQGH8PliqCmqhaCyKjI2K/5XW/EiRw+0Nghmxy2KIlm2Pjrm9C9oLdfwnqR8feQixtzUkWOxbPm0hO67zCUNbiC8++DhHtzfnNcjBJV6WCNtMMAStCyqhDtXNllrWab9jAJS5PgxA9kh4y4mrDIthUU7vqALrSnSEWM4gneVG3EsQOcaltiunsCnGSGnr4ageQ2/2R48CWYFw37SD1BGzN2aOeLUVYn5tgZBVMaGs6JZVHIxxrxAAdJ+6lVzYeglMGZo9B0bUea1nr2lSV2xHm0x7egTk1sztlkPjWbpQAPNG5GWdB9E8dWdv9f+XwGcx4OmgkMyBezKnMoiyVzcEPJtaaXCJ+aV9LCO0/WirLXgBXvE6a
 X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 16:38:47.7520
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 16:38:49.0148
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 838d7624-8f30-4269-2668-08df522511f9
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8f56139c-0710-45e5-9e26-08df522512b7
 X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource: DB1PEPF000509EE.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource: MAD0EPF000008AC.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR10MB8727
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBAPR10MB4025
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_083856_906052_DA7427DA 
-X-CRM114-Status: GOOD (  11.95  )
+X-CRM114-CacheID: sfid-20261204_083900_301355_8B59919B 
+X-CRM114-Status: GOOD (  10.86  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -150,23 +150,39 @@ add them in its overlays.
 
 Signed-off-by: Patrice Chotard <patrice.chotard@foss.st.com>
 ---
- arch/arm/boot/dts/st/stm32mp135f-dhcor-dhsbc.dts | 126 +++++++++++++++++++++++
- arch/arm/boot/dts/st/stm32mp135f-dk.dts          |  96 +++++++++++++++++
- 2 files changed, 222 insertions(+)
+ .../boot/dts/st/stm32mp151a-dhcor-testbench.dts    | 259 ++++++++++++++++++++
+ arch/arm/boot/dts/st/stm32mp153c-dhcom-drc02.dts   | 258 ++++++++++++++++++++
+ .../boot/dts/st/stm32mp153c-dhcor-drc-compact.dts  | 259 ++++++++++++++++++++
+ .../boot/dts/st/stm32mp157a-dhcor-avenger96.dts    | 263 +++++++++++++++++++++
+ arch/arm/boot/dts/st/stm32mp157a-dk1-scmi.dts      |  90 +++++++
+ arch/arm/boot/dts/st/stm32mp157a-dk1.dts           | 157 ++++++++++++
+ .../dts/st/stm32mp157a-icore-stm32mp1-ctouch2.dts  | 180 ++++++++++++++
+ .../dts/st/stm32mp157a-icore-stm32mp1-edimm2.2.dts | 177 ++++++++++++++
+ ...m32mp157a-microgea-stm32mp1-microdev2.0-of7.dts | 146 ++++++++++++
+ .../stm32mp157a-microgea-stm32mp1-microdev2.0.dts  | 152 ++++++++++++
+ arch/arm/boot/dts/st/stm32mp157c-dhcom-pdk2.dts    | 258 ++++++++++++++++++++
+ arch/arm/boot/dts/st/stm32mp157c-dhcom-picoitx.dts | 258 ++++++++++++++++++++
+ arch/arm/boot/dts/st/stm32mp157c-dk2-scmi.dts      |  90 +++++++
+ arch/arm/boot/dts/st/stm32mp157c-dk2.dts           | 154 ++++++++++++
+ arch/arm/boot/dts/st/stm32mp157c-ed1-scmi.dts      |  90 +++++++
+ arch/arm/boot/dts/st/stm32mp157c-ed1.dts           | 172 ++++++++++++++
+ arch/arm/boot/dts/st/stm32mp157c-ev1-scmi.dts      | 119 +++++++++-
+ arch/arm/boot/dts/st/stm32mp157c-ev1.dts           | 221 +++++++++++++++++
+ arch/arm/boot/dts/st/stm32mp157c-odyssey.dts       | 172 ++++++++++++++
+ 19 files changed, 3473 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm/boot/dts/st/stm32mp135f-dhcor-dhsbc.dts b/arch/arm/boot/dts/st/stm32mp135f-dhcor-dhsbc.dts
-index 9b8baed6a022..bb60e8ef673d 100644
---- a/arch/arm/boot/dts/st/stm32mp135f-dhcor-dhsbc.dts
-+++ b/arch/arm/boot/dts/st/stm32mp135f-dhcor-dhsbc.dts
-@@ -31,6 +31,20 @@ aliases {
- 	chosen {
- 		stdout-path = "serial0:115200n8";
- 	};
+diff --git a/arch/arm/boot/dts/st/stm32mp151a-dhcor-testbench.dts b/arch/arm/boot/dts/st/stm32mp151a-dhcor-testbench.dts
+index e0f828ecc2fa..31f82f444465 100644
+--- a/arch/arm/boot/dts/st/stm32mp151a-dhcor-testbench.dts
++++ b/arch/arm/boot/dts/st/stm32mp151a-dhcor-testbench.dts
+@@ -14,4 +14,263 @@ / {
+ 	compatible = "dh,stm32mp151a-dhcor-testbench",
+ 		     "dh,stm32mp151a-dhcor-som",
+ 		     "st,stm32mp151";
 +
-+	firmware {
-+		optee {
-+			bootph-all;
-+		};
++	bootph-all;
++	clocks {
++		bootph-all;
 +	};
 +
 +	psci {
@@ -176,152 +192,148 @@ index 9b8baed6a022..bb60e8ef673d 100644
 +	soc {
 +		bootph-all;
 +	};
- };
- 
- &adc_1 {
-@@ -74,6 +88,10 @@ channel@12 {
- 	};
- };
- 
++};
++
 +&bsec {
 +	bootph-all;
 +};
 +
- &ethernet1 {
- 	nvmem-cell-names = "mac-address";
- 	nvmem-cells = <&ethernet_mac1_address>;
-@@ -176,11 +194,20 @@ led@1 {
- 	};
- };
- 
++&clk_csi {
++	bootph-all;
++};
++
++&clk_hse {
++	bootph-all;
++};
++
++&clk_hsi {
++	bootph-all;
++};
++
++&clk_lse {
++	bootph-all;
++};
++
++&clk_lsi {
++	bootph-all;
++};
++
 +&etzpc {
 +	bootph-all;
 +};
 +
 +&flash0 {
++	bootph-pre-ram;
++};
++
++&gpioa {
 +	bootph-all;
 +};
 +
- &gpioa {
- 	gpio-line-names = "", "", "", "",
- 			  "", "DHSBC_USB_PWR_CC1", "", "",
- 			  "", "", "", "DHSBC_nETH1_RST",
- 			  "", "DHCOR_HW-CODING_0", "", "DHSBC_HW-CODE_2";
++&gpiob {
 +	bootph-all;
- };
- 
- &gpiob {
-@@ -188,6 +215,7 @@ &gpiob {
- 			  "", "", "", "DHCOR_BT_HOST_WAKE",
- 			  "", "", "", "",
- 			  "", "DHSBC_nTPM_CS", "", "";
++};
++
++&gpioc {
 +	bootph-all;
- };
- 
- &gpioc {
-@@ -195,6 +223,7 @@ &gpioc {
- 			  "", "", "", "",
- 			  "", "", "", "",
- 			  "", "", "", "";
++};
++
++&gpiod {
 +	bootph-all;
- };
- 
- &gpiod {
-@@ -202,6 +231,7 @@ &gpiod {
- 			  "", "DHCOR_RAM-CODING_0", "", "",
- 			  "", "DHCOR_RAM-CODING_1", "", "",
- 			  "", "DHSBC_HW-CODE_1", "", "";
++};
++
++&gpioe {
 +	bootph-all;
- };
- 
- &gpioe {
-@@ -209,6 +239,7 @@ &gpioe {
- 			  "", "", "", "",
- 			  "", "DHSBC_nTPM_RST", "", "",
- 			  "DHSBC_nTPM_PIRQ", "", "DHCOR_WL_HOST_WAKE", "";
++};
++
++&gpiof {
 +	bootph-all;
- };
- 
- &gpiof {
-@@ -216,6 +247,7 @@ &gpiof {
- 			  "", "", "", "",
- 			  "", "", "", "",
- 			  "DHCOR_WL_REG_ON", "DHSBC_USB_PWR_CC2", "", "";
++};
++
++&gpiog {
 +	bootph-all;
- };
- 
- &gpiog {
-@@ -223,6 +255,7 @@ &gpiog {
- 			  "", "", "", "",
- 			  "DHSBC_nETH2_RST", "DHCOR_BT_DEV_WAKE", "", "",
- 			  "DHSBC_ETH1_INTB", "", "", "DHSBC_ETH2_INTB";
++};
++
++&gpioh {
 +	bootph-all;
- };
- 
- &gpioh {
-@@ -230,6 +263,7 @@ &gpioh {
- 			  "", "", "", "",
- 			  "", "", "", "",
- 			  "", "", "", "";
++};
++
++&gpioi {
 +	bootph-all;
- };
- 
- &gpioi {
-@@ -237,6 +271,7 @@ &gpioi {
- 			  "DHCOR_BT_REG_ON", "DHCOR_PMIC_nINT",
- 			  "DHSBC_BOOT0", "DHSBC_BOOT1",
- 			  "DHSBC_BOOT2", "DHSBC_USB-C_DATA_VBUS";
++};
++
++&gpioj {
 +	bootph-all;
- };
- 
- &i2c1 { /* Expansion connector: SDA:pin27 SCL:pin28 */
-@@ -265,6 +300,10 @@ &i2c5 { /* Expansion connector: SDA:pin3 SCL:pin5 */
- 	/delete-property/dma-names;
- };
- 
++};
++
++&gpiok {
++	bootph-all;
++};
++
++&gpioz {
++	bootph-all;
++};
++
++&i2c4 {
++	bootph-all;
++};
++
++&i2c4_pins_a {
++	bootph-all;
++	pins {
++		bootph-all;
++	};
++};
++
 +&iwdg2 {
 +	bootph-all;
 +};
 +
- &m_can1 { /* Expansion connector: TX:pin16 RX:pin18 */
- 	pinctrl-names = "default", "sleep";
- 	pinctrl-0 = <&m_can1_pins_a>;
-@@ -279,12 +318,45 @@ &m_can2 { /* Expansion connector: TX:pin22 RX:pin26 */
- 	status = "okay";
- };
- 
++&ltdc {
++	bootph-some-ram;
++};
++
 +&pinctrl {
 +	bootph-all;
 +};
 +
- &pwr_regulators {
- 	vdd-supply = <&vdd>;
- 	vdd_3v3_usbfs-supply = <&vdd_usb>;
- 	status = "okay";
- };
- 
-+&qspi {
++&pinctrl_z {
 +	bootph-all;
 +};
 +
-+&qspi_bk1_pins_a {
++&pmic {
 +	bootph-all;
-+	pins {
++	regulators {
 +		bootph-all;
++	};
++};
++
++&pwr_regulators {
++	bootph-all;
++};
++
++&qspi {
++	bootph-pre-ram;
++};
++
++&qspi_bk1_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
 +	};
 +};
 +
 +&qspi_clk_pins_a {
-+	bootph-all;
++	bootph-pre-ram;
 +	pins {
-+		bootph-all;
++		bootph-pre-ram;
 +	};
 +};
 +
 +&qspi_cs1_pins_a {
-+	bootph-all;
++	bootph-pre-ram;
 +	pins {
-+		bootph-all;
++		bootph-pre-ram;
 +	};
 +};
 +
@@ -329,43 +341,62 @@ index 9b8baed6a022..bb60e8ef673d 100644
 +	bootph-all;
 +};
 +
- &sai1 { /* Expansion connector: SCK-A:pin12 FS-A:pin35 SD-A:pin38 SD-B:pin40 */
- 	clocks = <&rcc SAI1>, <&rcc PLL3_Q>, <&rcc PLL3_R>;
- 	clock-names = "pclk", "x8k", "x11k";
-@@ -293,6 +365,18 @@ &sai1 { /* Expansion connector: SCK-A:pin12 FS-A:pin35 SD-A:pin38 SD-B:pin40 */
- 	pinctrl-1 = <&sai1a_sleep_pins_a &sai1b_sleep_pins_a>;
- };
- 
-+&scmi {
-+	bootph-all;
++&reg11 {
++	bootph-pre-ram;
 +};
 +
-+&scmi_clk {
-+	bootph-all;
++&reg18 {
++	bootph-pre-ram;
 +};
 +
-+&scmi_reset {
-+	bootph-all;
++&sdmmc1 {
++	bootph-pre-ram;
 +};
 +
- &scmi_voltd {
- 	status = "disabled";
- };
-@@ -322,6 +406,10 @@ &spi3 { /* Expansion connector: MOSI:pin19 MISO:pin21 SCK:pin22 nCS:pin24 */
- 	status = "disabled";
- };
- 
-+&syscfg {
-+	bootph-all;
++&sdmmc1_b4_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
 +};
 +
- &timers5 { /* Expansion connector: CH3:pin31 */
- 	/delete-property/dmas;
- 	/delete-property/dma-names;
-@@ -354,6 +442,21 @@ timer@c {
- 	};
- };
- 
++&sdmmc1_dir_pins_b {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc2 {
++	bootph-pre-ram;
++};
++
++&sdmmc2_b4_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc2_d47_pins_c {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
 +&uart4 {
 +	bootph-all;
 +};
@@ -381,21 +412,1348 @@ index 9b8baed6a022..bb60e8ef673d 100644
 +	};
 +};
 +
- &usart1 { /* Expansion connector: RX:pin33 TX:pin37 */
- 	pinctrl-names = "default", "sleep", "idle";
- 	pinctrl-0 = <&usart1_pins_b>;
-@@ -390,6 +493,7 @@ &usbotg_hs {
++&usb33 {
++	bootph-pre-ram;
++};
++
++&usbotg_hs {
++	bootph-pre-ram;
++};
++
++&usbotg_hs_pins_a {
++	bootph-pre-ram;
++};
++
++&usbphyc {
++	bootph-pre-ram;
++};
++
++&usbphyc_port0 {
++	bootph-pre-ram;
++};
++
++&usbphyc_port1 {
++	bootph-pre-ram;
++};
++
++&vdd_usb {
++	bootph-pre-ram;
+ };
+diff --git a/arch/arm/boot/dts/st/stm32mp153c-dhcom-drc02.dts b/arch/arm/boot/dts/st/stm32mp153c-dhcom-drc02.dts
+index b4e504f026ce..9d9e4b4635c5 100644
+--- a/arch/arm/boot/dts/st/stm32mp153c-dhcom-drc02.dts
++++ b/arch/arm/boot/dts/st/stm32mp153c-dhcom-drc02.dts
+@@ -18,12 +18,123 @@ / {
+ 	model = "DH electronics STM32MP153C DHCOM DRC02";
+ 	compatible = "dh,stm32mp153c-dhcom-drc02", "dh,stm32mp153c-dhcom-som",
+ 		     "st,stm32mp153";
++
++	clocks {
++		bootph-all;
++	};
++
++	psci {
++		bootph-some-ram;
++	};
++
++	soc {
++		bootph-all;
++	};
++};
++
++&bsec {
++	bootph-all;
++};
++
++&clk_csi {
++	bootph-all;
++};
++
++&clk_hse {
++	bootph-all;
++};
++
++&clk_hsi {
++	bootph-all;
++};
++
++&clk_lse {
++	bootph-all;
++};
++
++&clk_lsi {
++	bootph-all;
  };
  
- &usbphyc {
+ &cryp1 {
+ 	status = "okay";
+ };
+ 
++&etzpc {
++	bootph-all;
++};
++
++&flash0 {
++	bootph-pre-ram;
++};
++
++&gpioa {
++	bootph-all;
++};
++
++&gpiob {
++	bootph-all;
++};
++
++&gpioc {
++	bootph-all;
++};
++
++&gpiod {
++	bootph-all;
++};
++
++&gpioe {
++	bootph-all;
++};
++
++&gpiof {
++	bootph-all;
++};
++
++&gpiog {
++	bootph-all;
++};
++
++&gpioh {
++	bootph-all;
++};
++
++&gpioi {
++	bootph-all;
++};
++
++&gpioj {
++	bootph-all;
++};
++
++&gpiok {
++	bootph-all;
++};
++
++&gpioz {
++	bootph-all;
++};
++
++&i2c4 {
++	bootph-all;
++};
++
++&i2c4_pins_a {
++	bootph-all;
++	pins {
++		bootph-all;
++	};
++};
++
++&iwdg2 {
++	bootph-all;
++};
++
++&ltdc {
++	bootph-some-ram;
++};
++
+ &m_can1 {
+ 	pinctrl-names = "default", "sleep";
+ 	pinctrl-0 = <&m_can1_pins_a>;
+@@ -37,3 +148,150 @@ &m_can2 {
+ 	pinctrl-1 = <&m_can2_sleep_pins_a>;
+ 	status = "okay";
+ };
++
++&pinctrl {
++	bootph-all;
++};
++
++&pinctrl_z {
++	bootph-all;
++};
++
++&pmic {
++	bootph-pre-ram;
++	regulators {
++		bootph-pre-ram;
++	};
++};
++
++&pwr_regulators {
++	bootph-all;
++};
++
++&qspi {
++	bootph-pre-ram;
++};
++
++&qspi_bk1_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&qspi_clk_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&qspi_cs1_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&rcc {
++	bootph-all;
++};
++
++&reg11 {
++	bootph-pre-ram;
++};
++
++&reg18 {
++	bootph-pre-ram;
++};
++
++&sdmmc1 {
++	bootph-pre-ram;
++};
++
++&sdmmc1_b4_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc1_dir_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc2 {
++	bootph-pre-ram;
++};
++
++&sdmmc2_b4_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc2_d47_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&uart4 {
++	bootph-all;
++};
++
++&uart4_pins_a {
++	bootph-all;
++	pins1 {
++		bootph-all;
++	};
++
++	pins2 {
++		bootph-all;
++	};
++};
++
++&usb33 {
++	bootph-pre-ram;
++};
++
++&usbotg_hs {
++	bootph-pre-ram;
++};
++
++&usbotg_hs_pins_a {
++	bootph-pre-ram;
++};
++
++&usbphyc {
++	bootph-pre-ram;
++};
++
++&usbphyc_port0 {
++	bootph-pre-ram;
++};
++
++&usbphyc_port1 {
++	bootph-pre-ram;
++};
++
++&vdd_usb {
++	bootph-pre-ram;
++};
+diff --git a/arch/arm/boot/dts/st/stm32mp153c-dhcor-drc-compact.dts b/arch/arm/boot/dts/st/stm32mp153c-dhcor-drc-compact.dts
+index c8b9818499ea..1c1ac74659ee 100644
+--- a/arch/arm/boot/dts/st/stm32mp153c-dhcor-drc-compact.dts
++++ b/arch/arm/boot/dts/st/stm32mp153c-dhcor-drc-compact.dts
+@@ -20,6 +20,118 @@ / {
+ 	compatible = "dh,stm32mp153c-dhcor-drc-compact",
+ 		     "dh,stm32mp153c-dhcor-som",
+ 		     "st,stm32mp153";
++
++	bootph-all;
++	clocks {
++		bootph-all;
++	};
++
++	psci {
++		bootph-some-ram;
++	};
++
++	soc {
++		bootph-all;
++	};
++};
++
++&bsec {
++	bootph-all;
++};
++
++&clk_csi {
++	bootph-all;
++};
++
++&clk_hse {
++	bootph-all;
++};
++
++&clk_hsi {
++	bootph-all;
++};
++
++&clk_lse {
++	bootph-all;
++};
++
++&clk_lsi {
++	bootph-all;
++};
++
++&etzpc {
++	bootph-all;
++};
++
++&flash0 {
++	bootph-pre-ram;
++};
++
++&gpioa {
++	bootph-all;
++};
++
++&gpiob {
++	bootph-all;
++};
++
++&gpioc {
++	bootph-all;
++};
++
++&gpiod {
++	bootph-all;
++};
++
++&gpioe {
++	bootph-all;
++};
++
++&gpiof {
++	bootph-all;
++};
++
++&gpiog {
++	bootph-all;
++};
++
++&gpioh {
++	bootph-all;
++};
++
++&gpioi {
++	bootph-all;
++};
++
++&gpioj {
++	bootph-all;
++};
++
++&gpiok {
++	bootph-all;
++};
++
++&gpioz {
++	bootph-all;
++};
++
++&i2c4 {
++	bootph-all;
++};
++
++&i2c4_pins_a {
++	bootph-all;
++	pins {
++		bootph-all;
++	};
++};
++
++&iwdg2 {
++	bootph-all;
++};
++
++&ltdc {
++	bootph-some-ram;
+ };
+ 
+ &m_can1 {
+@@ -28,3 +140,150 @@ &m_can1 {
+ 	pinctrl-1 = <&m_can1_sleep_pins_c>;
+ 	status = "okay";
+ };
++
++&pinctrl {
++	bootph-all;
++};
++
++&pinctrl_z {
++	bootph-all;
++};
++
++&pmic {
++	bootph-pre-ram;
++	regulators {
++		bootph-pre-ram;
++	};
++};
++
++&pwr_regulators {
++	bootph-pre-ram;
++};
++
++&qspi {
++	bootph-pre-ram;
++};
++
++&qspi_bk1_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&qspi_clk_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&qspi_cs1_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&rcc {
++	bootph-all;
++};
++
++&reg11 {
++	bootph-pre-ram;
++};
++
++&reg18 {
++	bootph-pre-ram;
++};
++
++&sdmmc1 {
++	bootph-pre-ram;
++};
++
++&sdmmc1_b4_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc1_dir_pins_b {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc2 {
++	bootph-pre-ram;
++};
++
++&sdmmc2_b4_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc2_d47_pins_c {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&uart4 {
++	bootph-all;
++};
++
++&uart4_pins_d {
++	bootph-all;
++	pins1 {
++		bootph-all;
++	};
++
++	pins2 {
++		bootph-all;
++	};
++};
++
++&usb33 {
++	bootph-pre-ram;
++};
++
++&usbotg_hs {
++	bootph-pre-ram;
++};
++
++&usbotg_hs_pins_a {
++	bootph-pre-ram;
++};
++
++&usbphyc {
++	bootph-pre-ram;
++};
++
++&usbphyc_port0 {
++	bootph-pre-ram;
++};
++
++&usbphyc_port1 {
++	bootph-pre-ram;
++};
++
++&vdd_usb {
++	bootph-pre-ram;
++};
+diff --git a/arch/arm/boot/dts/st/stm32mp157a-dhcor-avenger96.dts b/arch/arm/boot/dts/st/stm32mp157a-dhcor-avenger96.dts
+index 275167f26fd9..8ab51a76d64f 100644
+--- a/arch/arm/boot/dts/st/stm32mp157a-dhcor-avenger96.dts
++++ b/arch/arm/boot/dts/st/stm32mp157a-dhcor-avenger96.dts
+@@ -20,6 +20,118 @@ / {
+ 	model = "Arrow Electronics STM32MP157A Avenger96 board";
+ 	compatible = "arrow,stm32mp157a-avenger96", "dh,stm32mp157a-dhcor-som",
+ 		     "st,stm32mp157";
++
++	bootph-all;
++	clocks {
++		bootph-all;
++	};
++
++	psci {
++		bootph-some-ram;
++	};
++
++	soc {
++		bootph-all;
++	};
++};
++
++&bsec {
++	bootph-all;
++};
++
++&clk_csi {
++	bootph-all;
++};
++
++&clk_hse {
++	bootph-all;
++};
++
++&clk_hsi {
++	bootph-all;
++};
++
++&clk_lse {
++	bootph-all;
++};
++
++&clk_lsi {
++	bootph-all;
++};
++
++&etzpc {
++	bootph-all;
++};
++
++&flash0 {
++	bootph-pre-ram;
++};
++
++&gpioa {
++	bootph-all;
++};
++
++&gpiob {
++	bootph-all;
++};
++
++&gpioc {
++	bootph-all;
++};
++
++&gpiod {
++	bootph-all;
++};
++
++&gpioe {
++	bootph-all;
++};
++
++&gpiof {
++	bootph-all;
++};
++
++&gpiog {
++	bootph-all;
++};
++
++&gpioh {
++	bootph-all;
++};
++
++&gpioi {
++	bootph-all;
++};
++
++&gpioj {
++	bootph-all;
++};
++
++&gpiok {
++	bootph-all;
++};
++
++&gpioz {
++	bootph-all;
++};
++
++&i2c4 {
++	bootph-all;
++};
++
++&i2c4_pins_a {
++	bootph-all;
++	pins {
++		bootph-all;
++	};
++};
++
++&iwdg2 {
++	bootph-all;
++};
++
++&ltdc {
++	bootph-some-ram;
+ };
+ 
+ &m_can1 {
+@@ -35,3 +147,154 @@ &m_can2 {
+ 	pinctrl-1 = <&m_can2_sleep_pins_a>;
+ 	status = "disabled";
+ };
++
++&pinctrl {
++	bootph-all;
++};
++
++&pinctrl_z {
++	bootph-all;
++};
++
++&pmic {
++	bootph-pre-ram;
++	regulators {
++		bootph-pre-ram;
++	};
++};
++
++&pwr_regulators {
++	bootph-pre-ram;
++};
++
++&qspi {
++	bootph-pre-ram;
++};
++
++&qspi_bk1_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&qspi_clk_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&qspi_cs1_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&rcc {
++	bootph-all;
++};
++
++&reg11 {
++	bootph-pre-ram;
++};
++
++&reg18 {
++	bootph-pre-ram;
++};
++
++&sdmmc1 {
++	bootph-pre-ram;
++};
++
++&sdmmc1_b4_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc1_dir_pins_b {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc2 {
++	bootph-pre-ram;
++};
++
++&sdmmc2_b4_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc2_d47_pins_c {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&uart4 {
++	bootph-all;
++};
++
++&uart4_pins_b {
++	bootph-all;
++	pins1 {
++		bootph-all;
++	};
++
++	pins2 {
++		bootph-all;
++	};
++};
++
++&usb33 {
++	bootph-pre-ram;
++};
++
++&usbotg_hs {
++	bootph-pre-ram;
++};
++
++&usbotg_hs_pins_a {
++	bootph-pre-ram;
++};
++
++&usbphyc {
++	bootph-pre-ram;
++};
++
++&usbphyc_port0 {
++	bootph-pre-ram;
++};
++
++&usbphyc_port1 {
++	bootph-pre-ram;
++};
++
++&vdd_io {
++	bootph-pre-ram;
++};
++
++&vdd_usb {
++	bootph-pre-ram;
++};
+diff --git a/arch/arm/boot/dts/st/stm32mp157a-dk1-scmi.dts b/arch/arm/boot/dts/st/stm32mp157a-dk1-scmi.dts
+index 2f4d212de3e9..90b6b7d909f5 100644
+--- a/arch/arm/boot/dts/st/stm32mp157a-dk1-scmi.dts
++++ b/arch/arm/boot/dts/st/stm32mp157a-dk1-scmi.dts
+@@ -23,6 +23,14 @@ optee@de000000 {
+ 			no-map;
+ 		};
+ 	};
++
++	soc {
++		bootph-all;
++	};
++
++	psci {
++		bootph-some-ram;
++	};
+ };
+ 
+ &arm_wdt {
+@@ -30,6 +38,10 @@ &arm_wdt {
+ 	status = "okay";
+ };
+ 
++&bsec {
++	bootph-all;
++};
++
+ &cpu0 {
+ 	clocks = <&scmi_clk CK_SCMI_MPU>;
+ };
+@@ -42,8 +54,53 @@ &dsi {
+ 	clocks = <&rcc DSI>, <&scmi_clk CK_SCMI_HSE>, <&rcc DSI_PX>;
+ };
+ 
++&gpioa {
++	bootph-all;
++};
++
++&gpiob {
++	bootph-all;
++};
++
++&gpioc {
++	bootph-all;
++};
++
++&gpiod {
++	bootph-all;
++};
++
++&gpioe {
++	bootph-all;
++};
++
++&gpiof {
++	bootph-all;
++};
++
++&gpiog {
++	bootph-all;
++};
++
++&gpioh {
++	bootph-all;
++};
++
++&gpioi {
++	bootph-all;
++};
++
++&gpioj {
++	bootph-all;
++};
++
++&gpiok {
++	bootph-all;
++};
++
+ &gpioz {
+ 	clocks = <&scmi_clk CK_SCMI_GPIOZ>;
++	bootph-all;
+ };
+ 
+ &hash1 {
+@@ -60,6 +117,10 @@ &iwdg2 {
+ 	clocks = <&rcc IWDG2>, <&scmi_clk CK_SCMI_LSI>;
+ };
+ 
++&ltdc {
++	bootph-some-ram;
++};
++
+ &m4_rproc {
+ 	/delete-property/ st,syscfg-holdboot;
+ 	resets = <&scmi_reset RST_SCMI_MCU>,
+@@ -74,6 +135,15 @@ &mdma1 {
+ &optee {
+ 	interrupt-parent = <&intc>;
+ 	interrupts = <GIC_PPI 15 (GIC_CPU_MASK_SIMPLE(2) | IRQ_TYPE_LEVEL_LOW)>;
++	bootph-some-ram;
++};
++
++&pinctrl {
++	bootph-all;
++};
++
++&pinctrl_z {
++	bootph-all;
+ };
+ 
+ &rcc {
+@@ -84,6 +154,7 @@ &rcc {
+ 		 <&scmi_clk CK_SCMI_CSI>,
+ 		 <&scmi_clk CK_SCMI_LSE>,
+ 		 <&scmi_clk CK_SCMI_LSI>;
++	bootph-all;
+ };
+ 
+ &rng1 {
+@@ -94,3 +165,22 @@ &rng1 {
+ &rtc {
+ 	clocks = <&scmi_clk CK_SCMI_RTCAPB>, <&scmi_clk CK_SCMI_RTC>;
+ };
++
++&scmi {
++	bootph-some-ram;
++};
++
++&uart4 {
++	bootph-all;
++};
++
++&uart4_pins_a {
++	bootph-all;
++	pins1 {
++		bootph-all;
++	};
++
++	pins2 {
++		bootph-all;
++	};
++};
+diff --git a/arch/arm/boot/dts/st/stm32mp157a-dk1.dts b/arch/arm/boot/dts/st/stm32mp157a-dk1.dts
+index 0da3667ab1e0..1b314bc71ce0 100644
+--- a/arch/arm/boot/dts/st/stm32mp157a-dk1.dts
++++ b/arch/arm/boot/dts/st/stm32mp157a-dk1.dts
+@@ -22,4 +22,161 @@ aliases {
+ 	chosen {
+ 		stdout-path = "serial0:115200n8";
+ 	};
++
++	clocks {
++		bootph-all;
++	};
++
++	psci {
++		bootph-some-ram;
++	};
++
++	soc {
++		bootph-all;
++	};
++};
++
++&bsec {
++	bootph-all;
++};
++
++&clk_csi {
++	bootph-all;
++};
++
++&clk_hse {
++	bootph-all;
++};
++
++&clk_hsi {
++	bootph-all;
++};
++
++&clk_lse {
++	bootph-all;
++};
++
++&clk_lsi {
++	bootph-all;
++};
++
++&etzpc {
++	bootph-all;
++};
++
++&gpioa {
++	bootph-all;
++};
++
++&gpiob {
++	bootph-all;
++};
++
++&gpioc {
++	bootph-all;
++};
++
++&gpiod {
++	bootph-all;
++};
++
++&gpioe {
++	bootph-all;
++};
++
++&gpiof {
++	bootph-all;
++};
++
++&gpiog {
++	bootph-all;
++};
++
++&gpioh {
++	bootph-all;
++};
++
++&gpioi {
++	bootph-all;
++};
++
++&gpioj {
++	bootph-all;
++};
++
++&gpiok {
++	bootph-all;
++};
++
++&gpioz {
++	bootph-all;
++};
++
++&i2c4 {
++	bootph-all;
++};
++
++&i2c4_pins_a {
++	bootph-all;
++	pins {
++		bootph-all;
++	};
++};
++
++&iwdg2 {
++	bootph-all;
++};
++
++&ltdc {
++	bootph-some-ram;
++};
++
++&pinctrl {
++	bootph-all;
++};
++
++&pinctrl_z {
++	bootph-all;
++};
++
++&pmic {
++	bootph-all;
++};
++
++&pwr_regulators {
++	bootph-all;
++};
++
++&rcc {
++	bootph-all;
++};
++
++&sdmmc1 {
++	bootph-pre-ram;
++};
++
++&sdmmc1_b4_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&uart4 {
++	bootph-all;
++};
++
++&uart4_pins_a {
++	bootph-all;
++	pins1 {
++		bootph-all;
++	};
++
++	pins2 {
++		bootph-all;
++	};
+ };
+diff --git a/arch/arm/boot/dts/st/stm32mp157a-icore-stm32mp1-ctouch2.dts b/arch/arm/boot/dts/st/stm32mp157a-icore-stm32mp1-ctouch2.dts
+index 60ce4425a7fd..d546ef9e59bf 100644
+--- a/arch/arm/boot/dts/st/stm32mp157a-icore-stm32mp1-ctouch2.dts
++++ b/arch/arm/boot/dts/st/stm32mp157a-icore-stm32mp1-ctouch2.dts
+@@ -24,6 +24,118 @@ aliases {
+ 	chosen {
+ 		stdout-path = "serial0:115200n8";
+ 	};
++
++	clocks {
++		bootph-all;
++	};
++
++	psci {
++		bootph-some-ram;
++	};
++
++	soc {
++		bootph-all;
++	};
++};
++
++&bsec {
++	bootph-all;
++};
++
++&clk_csi {
++	bootph-all;
++};
++
++&clk_hse {
++	bootph-all;
++};
++
++&clk_hsi {
++	bootph-all;
++};
++
++&clk_lse {
++	bootph-all;
++};
++
++&clk_lsi {
++	bootph-all;
++};
++
++&etzpc {
++	bootph-all;
++};
++
++&gpioa {
++	bootph-all;
++};
++
++&gpiob {
++	bootph-all;
++};
++
++&gpioc {
++	bootph-all;
++};
++
++&gpiod {
++	bootph-all;
++};
++
++&gpioe {
++	bootph-all;
++};
++
++&gpiof {
++	bootph-all;
++};
++
++&gpiog {
++	bootph-all;
++};
++
++&gpioh {
++	bootph-all;
++};
++
++&gpioi {
++	bootph-all;
++};
++
++&gpioj {
++	bootph-all;
++};
++
++&gpiok {
++	bootph-all;
++};
++
++&gpioz {
++	bootph-all;
++};
++
++&iwdg2 {
++	bootph-all;
++};
++
++&ltdc {
++	bootph-some-ram;
++};
++
++&pinctrl {
++	bootph-all;
++};
++
++&pinctrl_z {
++	bootph-all;
++};
++
++&pwr_regulators {
++	bootph-all;
++};
++
++&rcc {
++	bootph-all;
+ };
+ 
+ &sdmmc1 {
+@@ -35,9 +147,21 @@ &sdmmc1 {
+ 	pinctrl-2 = <&sdmmc1_b4_sleep_pins_a>;
+ 	st,neg-edge;
+ 	vmmc-supply = <&v3v3>;
 +	bootph-all;
  	status = "okay";
- 	vdda1v1-supply = <&reg11>;
- 	vdda1v8-supply = <&reg18>;
-@@ -434,12 +538,21 @@ connector {
- 	};
  };
  
++&sdmmc1_b4_pins_a {
++	bootph-all;
++	pins1 {
++		bootph-all;
++	};
++
++	pins2 {
++		bootph-all;
++	};
++};
++
+ &uart4 {
+ 	pinctrl-names = "default", "sleep", "idle";
+ 	pinctrl-0 = <&uart4_pins_a>;
+@@ -45,5 +169,61 @@ &uart4 {
+ 	pinctrl-2 = <&uart4_idle_pins_a>;
+ 	/delete-property/dmas;
+ 	/delete-property/dma-names;
++	bootph-all;
+ 	status = "okay";
+ };
++
++&uart4_pins_a {
++	bootph-all;
++	pins1 {
++		bootph-all;
++	};
++
++	pins2 {
++		bootph-all;
++	};
++};
++
++&v1v8 {
++	bootph-all;
++};
++
++&v2v8 {
++	bootph-all;
++};
++
++&v3v3 {
++	bootph-all;
++};
++
 +&vdd {
 +	bootph-all;
 +};
@@ -404,20 +1762,15 @@ index 9b8baed6a022..bb60e8ef673d 100644
 +	bootph-all;
 +};
 +
- /* LDO2 is expansion connector 3V3 supply on STM32MP13xx DHCOR DHSBC rev.200 */
- &vdd_ldo2 {
- 	regulator-always-on;
- 	regulator-boot-on;
- 	regulator-min-microvolt = <3300000>;
- 	regulator-max-microvolt = <3300000>;
++&vdd_sd {
 +	bootph-all;
- };
- 
- /* LDO5 is carrier board 3V3 supply on STM32MP13xx DHCOR DHSBC rev.200 */
-@@ -448,4 +561,17 @@ &vdd_sd {
- 	regulator-boot-on;
- 	regulator-min-microvolt = <3300000>;
- 	regulator-max-microvolt = <3300000>;
++};
++
++&vdd_usb {
++	bootph-all;
++};
++
++&vdda {
 +	bootph-all;
 +};
 +
@@ -425,34 +1778,26 @@ index 9b8baed6a022..bb60e8ef673d 100644
 +	bootph-all;
 +};
 +
-+&vddcpu {
++&vref_ddr {
 +	bootph-all;
 +};
 +
-+&vref_ddr {
++&vtt_ddr {
 +	bootph-all;
- };
-diff --git a/arch/arm/boot/dts/st/stm32mp135f-dk.dts b/arch/arm/boot/dts/st/stm32mp135f-dk.dts
-index 716e806d9a62..d1a4118550a7 100644
---- a/arch/arm/boot/dts/st/stm32mp135f-dk.dts
-+++ b/arch/arm/boot/dts/st/stm32mp135f-dk.dts
-@@ -45,6 +45,12 @@ clk_mco1: clk-mco1 {
++};
+diff --git a/arch/arm/boot/dts/st/stm32mp157a-icore-stm32mp1-edimm2.2.dts b/arch/arm/boot/dts/st/stm32mp157a-icore-stm32mp1-edimm2.2.dts
+index f8e404346396..61106278b972 100644
+--- a/arch/arm/boot/dts/st/stm32mp157a-icore-stm32mp1-edimm2.2.dts
++++ b/arch/arm/boot/dts/st/stm32mp157a-icore-stm32mp1-edimm2.2.dts
+@@ -42,6 +42,42 @@ panel_out_bridge: endpoint {
+ 			};
  		};
  	};
- 
-+	firmware {
-+		optee {
-+			bootph-all;
-+		};
++
++	clocks {
++		bootph-all;
 +	};
 +
- 	memory@c0000000 {
- 		device_type = "memory";
- 		reg = <0xc0000000 0x20000000>;
-@@ -128,6 +134,14 @@ panel_in_rgb: endpoint {
- 		};
- 	};
- 
 +	psci {
 +		bootph-some-ram;
 +	};
@@ -460,11 +1805,1181 @@ index 716e806d9a62..d1a4118550a7 100644
 +	soc {
 +		bootph-all;
 +	};
++};
 +
- 	v3v3_ao: v3v3-ao {
- 		compatible = "regulator-fixed";
- 		regulator-name = "v3v3_ao";
-@@ -172,6 +186,10 @@ &arm_wdt {
++&bsec {
++	bootph-all;
++};
++
++&clk_csi {
++	bootph-all;
++};
++
++&clk_hse {
++	bootph-all;
++};
++
++&clk_hsi {
++	bootph-all;
++};
++
++&clk_lse {
++	bootph-all;
++};
++
++&clk_lsi {
++	bootph-all;
+ };
+ 
+ &dsi {
+@@ -56,6 +92,58 @@ &dsi_out {
+ 	remote-endpoint = <&bridge_in_dsi>;
+ };
+ 
++&etzpc {
++	bootph-all;
++};
++
++&gpioa {
++	bootph-all;
++};
++
++&gpiob {
++	bootph-all;
++};
++
++&gpioc {
++	bootph-all;
++};
++
++&gpiod {
++	bootph-all;
++};
++
++&gpioe {
++	bootph-all;
++};
++
++&gpiof {
++	bootph-all;
++};
++
++&gpiog {
++	bootph-all;
++};
++
++&gpioh {
++	bootph-all;
++};
++
++&gpioi {
++	bootph-all;
++};
++
++&gpioj {
++	bootph-all;
++};
++
++&gpiok {
++	bootph-all;
++};
++
++&gpioz {
++	bootph-all;
++};
++
+ &i2c6 {
+ 	i2c-scl-falling-time-ns = <20>;
+ 	i2c-scl-rising-time-ns = <185>;
+@@ -91,7 +179,12 @@ bridge_out_panel: endpoint {
+ 	};
+ };
+ 
++&iwdg2 {
++	bootph-all;
++};
++
+ &ltdc {
++	bootph-some-ram;
+ 	status = "okay";
+ 
+ 	port {
+@@ -101,6 +194,22 @@ ltdc_out_dsi: endpoint {
+ 	};
+ };
+ 
++&pinctrl {
++	bootph-all;
++};
++
++&pinctrl_z {
++	bootph-all;
++};
++
++&pwr_regulators {
++	bootph-all;
++};
++
++&rcc {
++	bootph-all;
++};
++
+ &sdmmc1 {
+ 	bus-width = <4>;
+ 	disable-wp;
+@@ -110,9 +219,21 @@ &sdmmc1 {
+ 	pinctrl-2 = <&sdmmc1_b4_sleep_pins_a>;
+ 	st,neg-edge;
+ 	vmmc-supply = <&v3v3>;
++	bootph-all;
+ 	status = "okay";
+ };
+ 
++&sdmmc1_b4_pins_a {
++	bootph-all;
++	pins1 {
++		bootph-all;
++	};
++
++	pins2 {
++		bootph-all;
++	};
++};
++
+ &uart4 {
+ 	pinctrl-names = "default", "sleep", "idle";
+ 	pinctrl-0 = <&uart4_pins_a>;
+@@ -120,5 +241,61 @@ &uart4 {
+ 	pinctrl-2 = <&uart4_idle_pins_a>;
+ 	/delete-property/dmas;
+ 	/delete-property/dma-names;
++	bootph-all;
+ 	status = "okay";
+ };
++
++&uart4_pins_a {
++	bootph-all;
++	pins1 {
++		bootph-all;
++	};
++
++	pins2 {
++		bootph-all;
++	};
++};
++
++&v1v8 {
++	bootph-all;
++};
++
++&v2v8 {
++	bootph-all;
++};
++
++&v3v3 {
++	bootph-all;
++};
++
++&vdd {
++	bootph-all;
++};
++
++&vdd_ddr {
++	bootph-all;
++};
++
++&vdd_sd {
++	bootph-all;
++};
++
++&vdd_usb {
++	bootph-all;
++};
++
++&vdda {
++	bootph-all;
++};
++
++&vddcore {
++	bootph-all;
++};
++
++&vref_ddr {
++	bootph-all;
++};
++
++&vtt_ddr {
++	bootph-all;
++};
+diff --git a/arch/arm/boot/dts/st/stm32mp157a-microgea-stm32mp1-microdev2.0-of7.dts b/arch/arm/boot/dts/st/stm32mp157a-microgea-stm32mp1-microdev2.0-of7.dts
+index 5116a7785201..b88ebc073e7e 100644
+--- a/arch/arm/boot/dts/st/stm32mp157a-microgea-stm32mp1-microdev2.0-of7.dts
++++ b/arch/arm/boot/dts/st/stm32mp157a-microgea-stm32mp1-microdev2.0-of7.dts
+@@ -64,6 +64,94 @@ panel_in: endpoint {
+ 			};
+ 		};
+ 	};
++
++	clocks {
++		bootph-all;
++	};
++
++	psci {
++		bootph-some-ram;
++	};
++
++	soc {
++		bootph-all;
++	};
++};
++
++&bsec {
++	bootph-all;
++};
++
++&clk_csi {
++	bootph-all;
++};
++
++&clk_hse {
++	bootph-all;
++};
++
++&clk_hsi {
++	bootph-all;
++};
++
++&clk_lse {
++	bootph-all;
++};
++
++&clk_lsi {
++	bootph-all;
++};
++
++&etzpc {
++	bootph-all;
++};
++
++&gpioa {
++	bootph-all;
++};
++
++&gpiob {
++	bootph-all;
++};
++
++&gpioc {
++	bootph-all;
++};
++
++&gpiod {
++	bootph-all;
++};
++
++&gpioe {
++	bootph-all;
++};
++
++&gpiof {
++	bootph-all;
++};
++
++&gpiog {
++	bootph-all;
++};
++
++&gpioh {
++	bootph-all;
++};
++
++&gpioi {
++	bootph-all;
++};
++
++&gpioj {
++	bootph-all;
++};
++
++&gpiok {
++	bootph-all;
++};
++
++&gpioz {
++	bootph-all;
+ };
+ 
+ &i2c2 {
+@@ -75,9 +163,14 @@ &i2c2 {
+ 	status = "okay";
+ };
+ 
++&iwdg2 {
++	bootph-all;
++};
++
+ &ltdc {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&ltdc_pins>;
++	bootph-some-ram;
+ 	status = "okay";
+ 
+ 	port {
+@@ -88,6 +181,7 @@ ltdc_ep0_out: endpoint {
+ };
+ 
+ &pinctrl {
++	bootph-all;
+ 	ltdc_pins: ltdc-0 {
+ 		pins {
+ 			pinmux = <STM32_PINMUX('G', 10, AF14)>,	/* LTDC_B2 */
+@@ -125,6 +219,18 @@ pins {
+ 	};
+ };
+ 
++&pinctrl_z {
++	bootph-all;
++};
++
++&pwr_regulators {
++	bootph-all;
++};
++
++&rcc {
++	bootph-all;
++};
++
+ &sdmmc1 {
+ 	bus-width = <4>;
+ 	disable-wp;
+@@ -134,9 +240,21 @@ &sdmmc1 {
+ 	pinctrl-2 = <&sdmmc1_b4_sleep_pins_a>;
+ 	st,neg-edge;
+ 	vmmc-supply = <&vdd>;
++	bootph-all;
+ 	status = "okay";
+ };
+ 
++&sdmmc1_b4_pins_a {
++	bootph-all;
++	pins1 {
++		bootph-all;
++	};
++
++	pins2 {
++		bootph-all;
++	};
++};
++
+ &uart4 {
+ 	pinctrl-names = "default", "sleep", "idle";
+ 	pinctrl-0 = <&uart4_pins_a>;
+@@ -144,9 +262,21 @@ &uart4 {
+ 	pinctrl-2 = <&uart4_idle_pins_a>;
+ 	/delete-property/dmas;
+ 	/delete-property/dma-names;
++	bootph-all;
+ 	status = "okay";
+ };
+ 
++&uart4_pins_a {
++	bootph-all;
++	pins1 {
++		bootph-all;
++	};
++
++	pins2 {
++		bootph-all;
++	};
++};
++
+ /* J31: RS323 */
+ &uart8 {
+ 	pinctrl-names = "default";
+@@ -155,3 +285,19 @@ &uart8 {
+ 	/delete-property/dma-names;
+ 	status = "okay";
+ };
++
++&vdd {
++	bootph-all;
++};
++
++&vddcore {
++	bootph-all;
++};
++
++&vddq_ddr {
++	bootph-all;
++};
++
++&vin {
++	bootph-all;
++};
+diff --git a/arch/arm/boot/dts/st/stm32mp157a-microgea-stm32mp1-microdev2.0.dts b/arch/arm/boot/dts/st/stm32mp157a-microgea-stm32mp1-microdev2.0.dts
+index d949559be020..b24fcbd65fbc 100644
+--- a/arch/arm/boot/dts/st/stm32mp157a-microgea-stm32mp1-microdev2.0.dts
++++ b/arch/arm/boot/dts/st/stm32mp157a-microgea-stm32mp1-microdev2.0.dts
+@@ -25,6 +25,118 @@ aliases {
+ 	chosen {
+ 		stdout-path = "serial0:115200n8";
+ 	};
++
++	clocks {
++		bootph-all;
++	};
++
++	psci {
++		bootph-some-ram;
++	};
++
++	soc {
++		bootph-all;
++	};
++};
++
++&bsec {
++	bootph-all;
++};
++
++&clk_csi {
++	bootph-all;
++};
++
++&clk_hse {
++	bootph-all;
++};
++
++&clk_hsi {
++	bootph-all;
++};
++
++&clk_lse {
++	bootph-all;
++};
++
++&clk_lsi {
++	bootph-all;
++};
++
++&etzpc {
++	bootph-all;
++};
++
++&gpioa {
++	bootph-all;
++};
++
++&gpiob {
++	bootph-all;
++};
++
++&gpioc {
++	bootph-all;
++};
++
++&gpiod {
++	bootph-all;
++};
++
++&gpioe {
++	bootph-all;
++};
++
++&gpiof {
++	bootph-all;
++};
++
++&gpiog {
++	bootph-all;
++};
++
++&gpioh {
++	bootph-all;
++};
++
++&gpioi {
++	bootph-all;
++};
++
++&gpioj {
++	bootph-all;
++};
++
++&gpiok {
++	bootph-all;
++};
++
++&gpioz {
++	bootph-all;
++};
++
++&iwdg2 {
++	bootph-all;
++};
++
++&ltdc {
++	bootph-some-ram;
++};
++
++&pinctrl {
++	bootph-all;
++};
++
++&pinctrl_z {
++	bootph-all;
++};
++
++&pwr_regulators {
++	bootph-all;
++};
++
++&rcc {
++	bootph-all;
+ };
+ 
+ &sdmmc1 {
+@@ -36,9 +148,21 @@ &sdmmc1 {
+ 	pinctrl-2 = <&sdmmc1_b4_sleep_pins_a>;
+ 	st,neg-edge;
+ 	vmmc-supply = <&vdd>;
++	bootph-all;
+ 	status = "okay";
+ };
+ 
++&sdmmc1_b4_pins_a {
++	bootph-all;
++	pins1 {
++		bootph-all;
++	};
++
++	pins2 {
++		bootph-all;
++	};
++};
++
+ &uart4 {
+ 	pinctrl-names = "default", "sleep", "idle";
+ 	pinctrl-0 = <&uart4_pins_a>;
+@@ -46,9 +170,21 @@ &uart4 {
+ 	pinctrl-2 = <&uart4_idle_pins_a>;
+ 	/delete-property/dmas;
+ 	/delete-property/dma-names;
++	bootph-all;
+ 	status = "okay";
+ };
+ 
++&uart4_pins_a {
++	bootph-all;
++	pins1 {
++		bootph-all;
++	};
++
++	pins2 {
++		bootph-all;
++	};
++};
++
+ /* J31: RS323 */
+ &uart8 {
+ 	pinctrl-names = "default";
+@@ -57,3 +193,19 @@ &uart8 {
+ 	/delete-property/dma-names;
+ 	status = "okay";
+ };
++
++&vdd {
++	bootph-all;
++};
++
++&vddcore {
++	bootph-all;
++};
++
++&vddq_ddr {
++	bootph-all;
++};
++
++&vin {
++	bootph-all;
++};
+diff --git a/arch/arm/boot/dts/st/stm32mp157c-dhcom-pdk2.dts b/arch/arm/boot/dts/st/stm32mp157c-dhcom-pdk2.dts
+index 6dd8216c235e..e53d0a1153a4 100644
+--- a/arch/arm/boot/dts/st/stm32mp157c-dhcom-pdk2.dts
++++ b/arch/arm/boot/dts/st/stm32mp157c-dhcom-pdk2.dts
+@@ -18,15 +18,273 @@ / {
+ 	model = "DH electronics STM32MP157C DHCOM Premium Developer Kit (2)";
+ 	compatible = "dh,stm32mp157c-dhcom-pdk2", "dh,stm32mp157c-dhcom-som",
+ 		     "st,stm32mp157";
++
++	clocks {
++		bootph-all;
++	};
++
++	psci {
++		bootph-some-ram;
++	};
++
++	soc {
++		bootph-all;
++	};
++};
++
++&bsec {
++	bootph-all;
++};
++
++&clk_csi {
++	bootph-all;
++};
++
++&clk_hse {
++	bootph-all;
++};
++
++&clk_hsi {
++	bootph-all;
++};
++
++&clk_lse {
++	bootph-all;
++};
++
++&clk_lsi {
++	bootph-all;
+ };
+ 
+ &cryp1 {
+ 	status = "okay";
+ };
+ 
++&etzpc {
++	bootph-all;
++};
++
++&flash0 {
++	bootph-pre-ram;
++};
++
++&gpioa {
++	bootph-all;
++};
++
++&gpiob {
++	bootph-all;
++};
++
++&gpioc {
++	bootph-all;
++};
++
++&gpiod {
++	bootph-all;
++};
++
++&gpioe {
++	bootph-all;
++};
++
++&gpiof {
++	bootph-all;
++};
++
++&gpiog {
++	bootph-all;
++};
++
++&gpioh {
++	bootph-all;
++};
++
++&gpioi {
++	bootph-all;
++};
++
++&gpioj {
++	bootph-all;
++};
++
++&gpiok {
++	bootph-all;
++};
++
++&gpioz {
++	bootph-all;
++};
++
++&i2c4 {
++	bootph-all;
++};
++
++&i2c4_pins_a {
++	bootph-all;
++	pins {
++		bootph-all;
++	};
++};
++
++&iwdg2 {
++	bootph-all;
++};
++
++&ltdc {
++	bootph-some-ram;
++};
++
+ &m_can1 {
+ 	pinctrl-names = "default", "sleep";
+ 	pinctrl-0 = <&m_can1_pins_a>;
+ 	pinctrl-1 = <&m_can1_sleep_pins_a>;
+ 	status = "okay";
+ };
++
++&pinctrl {
++	bootph-all;
++};
++
++&pinctrl_z {
++	bootph-all;
++};
++
++&pmic {
++	bootph-pre-ram;
++	regulators {
++		bootph-pre-ram;
++	};
++};
++
++&pwr_regulators {
++	bootph-all;
++};
++
++&qspi {
++	bootph-pre-ram;
++};
++
++&qspi_bk1_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&qspi_clk_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&qspi_cs1_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&rcc {
++	bootph-all;
++};
++
++&reg11 {
++	bootph-pre-ram;
++};
++
++&reg18 {
++	bootph-pre-ram;
++};
++
++&sdmmc1 {
++	bootph-pre-ram;
++};
++
++&sdmmc1_b4_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc1_dir_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc2 {
++	bootph-pre-ram;
++};
++
++&sdmmc2_b4_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc2_d47_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&uart4 {
++	bootph-all;
++};
++
++&uart4_pins_a {
++	bootph-all;
++	pins1 {
++		bootph-all;
++	};
++
++	pins2 {
++		bootph-all;
++	};
++};
++
++&usb33 {
++	bootph-pre-ram;
++};
++
++&usbotg_hs {
++	bootph-pre-ram;
++};
++
++&usbotg_hs_pins_a {
++	bootph-pre-ram;
++};
++
++&usbphyc {
++	bootph-pre-ram;
++};
++
++&usbphyc_port0 {
++	bootph-pre-ram;
++};
++
++&usbphyc_port1 {
++	bootph-pre-ram;
++};
++
++&vdd_usb {
++	bootph-pre-ram;
++};
+diff --git a/arch/arm/boot/dts/st/stm32mp157c-dhcom-picoitx.dts b/arch/arm/boot/dts/st/stm32mp157c-dhcom-picoitx.dts
+index 7067a860aaff..c0fb57fb4b24 100644
+--- a/arch/arm/boot/dts/st/stm32mp157c-dhcom-picoitx.dts
++++ b/arch/arm/boot/dts/st/stm32mp157c-dhcom-picoitx.dts
+@@ -18,12 +18,123 @@ / {
+ 	model = "DH electronics STM32MP157C DHCOM PicoITX";
+ 	compatible = "dh,stm32mp157c-dhcom-picoitx", "dh,stm32mp157c-dhcom-som",
+ 		     "st,stm32mp157";
++
++	clocks {
++		bootph-all;
++	};
++
++	psci {
++		bootph-some-ram;
++	};
++
++	soc {
++		bootph-all;
++	};
++};
++
++&bsec {
++	bootph-all;
++};
++
++&clk_csi {
++	bootph-all;
++};
++
++&clk_hse {
++	bootph-all;
++};
++
++&clk_hsi {
++	bootph-all;
++};
++
++&clk_lse {
++	bootph-all;
++};
++
++&clk_lsi {
++	bootph-all;
+ };
+ 
+ &cryp1 {
+ 	status = "okay";
+ };
+ 
++&etzpc {
++	bootph-all;
++};
++
++&flash0 {
++	bootph-pre-ram;
++};
++
++&gpioa {
++	bootph-all;
++};
++
++&gpiob {
++	bootph-all;
++};
++
++&gpioc {
++	bootph-all;
++};
++
++&gpiod {
++	bootph-all;
++};
++
++&gpioe {
++	bootph-all;
++};
++
++&gpiof {
++	bootph-all;
++};
++
++&gpiog {
++	bootph-all;
++};
++
++&gpioh {
++	bootph-all;
++};
++
++&gpioi {
++	bootph-all;
++};
++
++&gpioj {
++	bootph-all;
++};
++
++&gpiok {
++	bootph-all;
++};
++
++&gpioz {
++	bootph-all;
++};
++
++&i2c4 {
++	bootph-all;
++};
++
++&i2c4_pins_a {
++	bootph-all;
++	pins {
++		bootph-all;
++	};
++};
++
++&iwdg2 {
++	bootph-all;
++};
++
++&ltdc {
++	bootph-some-ram;
++};
++
+ &m_can1 {
+ 	pinctrl-names = "default", "sleep";
+ 	pinctrl-0 = <&m_can1_pins_a>;
+@@ -37,3 +148,150 @@ &m_can2 {
+ 	pinctrl-1 = <&m_can2_sleep_pins_a>;
+ 	status = "okay";
+ };
++
++&pinctrl {
++	bootph-all;
++};
++
++&pinctrl_z {
++	bootph-all;
++};
++
++&pmic {
++	bootph-pre-ram;
++	regulators {
++		bootph-pre-ram;
++	};
++};
++
++&pwr_regulators {
++	bootph-all;
++};
++
++&qspi {
++	bootph-pre-ram;
++};
++
++&qspi_bk1_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&qspi_clk_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&qspi_cs1_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&rcc {
++	bootph-all;
++};
++
++&reg11 {
++	bootph-pre-ram;
++};
++
++&reg18 {
++	bootph-pre-ram;
++};
++
++&sdmmc1 {
++	bootph-pre-ram;
++};
++
++&sdmmc1_b4_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc1_dir_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc2 {
++	bootph-pre-ram;
++};
++
++&sdmmc2_b4_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc2_d47_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&uart4 {
++	bootph-all;
++};
++
++&uart4_pins_a {
++	bootph-all;
++	pins1 {
++		bootph-all;
++	};
++
++	pins2 {
++		bootph-all;
++	};
++};
++
++&usb33 {
++	bootph-pre-ram;
++};
++
++&usbotg_hs {
++	bootph-pre-ram;
++};
++
++&usbotg_hs_pins_a {
++	bootph-pre-ram;
++};
++
++&usbphyc {
++	bootph-pre-ram;
++};
++
++&usbphyc_port0 {
++	bootph-pre-ram;
++};
++
++&usbphyc_port1 {
++	bootph-pre-ram;
++};
++
++&vdd_usb {
++	bootph-pre-ram;
++};
+diff --git a/arch/arm/boot/dts/st/stm32mp157c-dk2-scmi.dts b/arch/arm/boot/dts/st/stm32mp157c-dk2-scmi.dts
+index 41ba8a5b756b..d3d86f1791f2 100644
+--- a/arch/arm/boot/dts/st/stm32mp157c-dk2-scmi.dts
++++ b/arch/arm/boot/dts/st/stm32mp157c-dk2-scmi.dts
+@@ -23,6 +23,14 @@ optee@de000000 {
+ 			no-map;
+ 		};
+ 	};
++
++	soc {
++		bootph-all;
++	};
++
++	psci {
++		bootph-some-ram;
++	};
+ };
+ 
+ &arm_wdt {
+@@ -30,6 +38,10 @@ &arm_wdt {
  	status = "okay";
  };
  
@@ -472,10 +2987,1261 @@ index 716e806d9a62..d1a4118550a7 100644
 +	bootph-all;
 +};
 +
+ &cpu0 {
+ 	clocks = <&scmi_clk CK_SCMI_MPU>;
+ };
+@@ -48,8 +60,53 @@ &dsi {
+ 	clocks = <&rcc DSI>, <&scmi_clk CK_SCMI_HSE>, <&rcc DSI_PX>;
+ };
+ 
++&gpioa {
++	bootph-all;
++};
++
++&gpiob {
++	bootph-all;
++};
++
++&gpioc {
++	bootph-all;
++};
++
++&gpiod {
++	bootph-all;
++};
++
++&gpioe {
++	bootph-all;
++};
++
++&gpiof {
++	bootph-all;
++};
++
++&gpiog {
++	bootph-all;
++};
++
++&gpioh {
++	bootph-all;
++};
++
++&gpioi {
++	bootph-all;
++};
++
++&gpioj {
++	bootph-all;
++};
++
++&gpiok {
++	bootph-all;
++};
++
+ &gpioz {
+ 	clocks = <&scmi_clk CK_SCMI_GPIOZ>;
++	bootph-all;
+ };
+ 
+ &hash1 {
+@@ -66,6 +123,10 @@ &iwdg2 {
+ 	clocks = <&rcc IWDG2>, <&scmi_clk CK_SCMI_LSI>;
+ };
+ 
++&ltdc {
++	bootph-some-ram;
++};
++
+ &m4_rproc {
+ 	/delete-property/ st,syscfg-holdboot;
+ 	resets = <&scmi_reset RST_SCMI_MCU>,
+@@ -80,6 +141,15 @@ &mdma1 {
+ &optee {
+ 	interrupt-parent = <&intc>;
+ 	interrupts = <GIC_PPI 15 (GIC_CPU_MASK_SIMPLE(2) | IRQ_TYPE_LEVEL_LOW)>;
++	bootph-some-ram;
++};
++
++&pinctrl {
++	bootph-all;
++};
++
++&pinctrl_z {
++	bootph-all;
+ };
+ 
+ &rcc {
+@@ -90,6 +160,7 @@ &rcc {
+ 		 <&scmi_clk CK_SCMI_CSI>,
+ 		 <&scmi_clk CK_SCMI_LSE>,
+ 		 <&scmi_clk CK_SCMI_LSI>;
++	bootph-all;
+ };
+ 
+ &rng1 {
+@@ -100,3 +171,22 @@ &rng1 {
+ &rtc {
+ 	clocks = <&scmi_clk CK_SCMI_RTCAPB>, <&scmi_clk CK_SCMI_RTC>;
+ };
++
++&scmi {
++	bootph-some-ram;
++};
++
++&uart4 {
++	bootph-all;
++};
++
++&uart4_pins_a {
++	bootph-all;
++	pins1 {
++		bootph-all;
++	};
++
++	pins2 {
++		bootph-all;
++	};
++};
+diff --git a/arch/arm/boot/dts/st/stm32mp157c-dk2.dts b/arch/arm/boot/dts/st/stm32mp157c-dk2.dts
+index 1ec3b8f2faa9..a9c4b51f3985 100644
+--- a/arch/arm/boot/dts/st/stm32mp157c-dk2.dts
++++ b/arch/arm/boot/dts/st/stm32mp157c-dk2.dts
+@@ -29,6 +29,42 @@ wifi_pwrseq: wifi-pwrseq {
+ 		compatible = "mmc-pwrseq-simple";
+ 		reset-gpios = <&gpioh 4 GPIO_ACTIVE_LOW>;
+ 	};
++
++	clocks {
++		bootph-all;
++	};
++
++	psci {
++		bootph-some-ram;
++	};
++
++	soc {
++		bootph-all;
++	};
++};
++
++&bsec {
++	bootph-all;
++};
++
++&clk_csi {
++	bootph-all;
++};
++
++&clk_hse {
++	bootph-all;
++};
++
++&clk_hsi {
++	bootph-all;
++};
++
++&clk_lse {
++	bootph-all;
++};
++
++&clk_lsi {
++	bootph-all;
+ };
+ 
+ &cryp1 {
+@@ -62,6 +98,58 @@ &dsi_out {
+ 	remote-endpoint = <&panel_in>;
+ };
+ 
++&etzpc {
++	bootph-all;
++};
++
++&gpioa {
++	bootph-all;
++};
++
++&gpiob {
++	bootph-all;
++};
++
++&gpioc {
++	bootph-all;
++};
++
++&gpiod {
++	bootph-all;
++};
++
++&gpioe {
++	bootph-all;
++};
++
++&gpiof {
++	bootph-all;
++};
++
++&gpiog {
++	bootph-all;
++};
++
++&gpioh {
++	bootph-all;
++};
++
++&gpioi {
++	bootph-all;
++};
++
++&gpioj {
++	bootph-all;
++};
++
++&gpiok {
++	bootph-all;
++};
++
++&gpioz {
++	bootph-all;
++};
++
+ &hdp {
+ 	pinctrl-names = "default", "sleep";
+ 	pinctrl-0 = <&hdp2_gpo &hdp2_pins_a>;
+@@ -79,7 +167,23 @@ touchscreen@38 {
+ 	};
+ };
+ 
++&i2c4 {
++	bootph-all;
++};
++
++&i2c4_pins_a {
++	bootph-all;
++	pins {
++		bootph-all;
++	};
++};
++
++&iwdg2 {
++	bootph-all;
++};
++
+ &ltdc {
++	bootph-some-ram;
+ 	status = "okay";
+ 
+ 	port {
+@@ -93,6 +197,26 @@ ltdc_ep1_out: endpoint@1 {
+ 	};
+ };
+ 
++&pinctrl {
++	bootph-all;
++};
++
++&pinctrl_z {
++	bootph-all;
++};
++
++&pmic {
++	bootph-all;
++};
++
++&pwr_regulators {
++	bootph-all;
++};
++
++&rcc {
++	bootph-all;
++};
++
+ &rtc {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&rtc_rsvd_pins_a>;
+@@ -103,6 +227,21 @@ rtc_lsco_pins_a: rtc-lsco-0 {
+ 	};
+ };
+ 
++&sdmmc1 {
++	bootph-pre-ram;
++};
++
++&sdmmc1_b4_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
+ /* Wifi */
+ &sdmmc2 {
+ 	pinctrl-names = "default", "opendrain", "sleep";
+@@ -127,6 +266,21 @@ brcmf: wifi@1 {
+ 	};
+ };
+ 
++&uart4 {
++	bootph-all;
++};
++
++&uart4_pins_a {
++	bootph-all;
++	pins1 {
++		bootph-all;
++	};
++
++	pins2 {
++		bootph-all;
++	};
++};
++
+ /* Bluetooth */
+ &usart2 {
+ 	pinctrl-names = "default", "sleep", "idle";
+diff --git a/arch/arm/boot/dts/st/stm32mp157c-ed1-scmi.dts b/arch/arm/boot/dts/st/stm32mp157c-ed1-scmi.dts
+index 2fad04ed6016..1e3e029e96cc 100644
+--- a/arch/arm/boot/dts/st/stm32mp157c-ed1-scmi.dts
++++ b/arch/arm/boot/dts/st/stm32mp157c-ed1-scmi.dts
+@@ -23,6 +23,14 @@ optee@fe000000 {
+ 			no-map;
+ 		};
+ 	};
++
++	soc {
++		bootph-all;
++	};
++
++	psci {
++		bootph-some-ram;
++	};
+ };
+ 
+ &arm_wdt {
+@@ -30,6 +38,10 @@ &arm_wdt {
+ 	status = "okay";
+ };
+ 
++&bsec {
++	bootph-all;
++};
++
+ &cpu0 {
+ 	clocks = <&scmi_clk CK_SCMI_MPU>;
+ };
+@@ -47,8 +59,53 @@ &dsi {
+ 	clocks = <&rcc DSI>, <&scmi_clk CK_SCMI_HSE>, <&rcc DSI_PX>;
+ };
+ 
++&gpioa {
++	bootph-all;
++};
++
++&gpiob {
++	bootph-all;
++};
++
++&gpioc {
++	bootph-all;
++};
++
++&gpiod {
++	bootph-all;
++};
++
++&gpioe {
++	bootph-all;
++};
++
++&gpiof {
++	bootph-all;
++};
++
++&gpiog {
++	bootph-all;
++};
++
++&gpioh {
++	bootph-all;
++};
++
++&gpioi {
++	bootph-all;
++};
++
++&gpioj {
++	bootph-all;
++};
++
++&gpiok {
++	bootph-all;
++};
++
+ &gpioz {
+ 	clocks = <&scmi_clk CK_SCMI_GPIOZ>;
++	bootph-all;
+ };
+ 
+ &hash1 {
+@@ -65,6 +122,10 @@ &iwdg2 {
+ 	clocks = <&rcc IWDG2>, <&scmi_clk CK_SCMI_LSI>;
+ };
+ 
++&ltdc {
++	bootph-some-ram;
++};
++
+ &m4_rproc {
+ 	/delete-property/ st,syscfg-holdboot;
+ 	resets = <&scmi_reset RST_SCMI_MCU>,
+@@ -79,6 +140,15 @@ &mdma1 {
+ &optee {
+ 	interrupt-parent = <&intc>;
+ 	interrupts = <GIC_PPI 15 (GIC_CPU_MASK_SIMPLE(2) | IRQ_TYPE_LEVEL_LOW)>;
++	bootph-some-ram;
++};
++
++&pinctrl {
++	bootph-all;
++};
++
++&pinctrl_z {
++	bootph-all;
+ };
+ 
+ &rcc {
+@@ -89,6 +159,7 @@ &rcc {
+ 		 <&scmi_clk CK_SCMI_CSI>,
+ 		 <&scmi_clk CK_SCMI_LSE>,
+ 		 <&scmi_clk CK_SCMI_LSI>;
++	bootph-all;
+ };
+ 
+ &rng1 {
+@@ -99,3 +170,22 @@ &rng1 {
+ &rtc {
+ 	clocks = <&scmi_clk CK_SCMI_RTCAPB>, <&scmi_clk CK_SCMI_RTC>;
+ };
++
++&scmi {
++	bootph-some-ram;
++};
++
++&uart4 {
++	bootph-all;
++};
++
++&uart4_pins_a {
++	bootph-all;
++	pins1 {
++		bootph-all;
++	};
++
++	pins2 {
++		bootph-all;
++	};
++};
+diff --git a/arch/arm/boot/dts/st/stm32mp157c-ed1.dts b/arch/arm/boot/dts/st/stm32mp157c-ed1.dts
+index 6c7dfbee2952..8636c733c48b 100644
+--- a/arch/arm/boot/dts/st/stm32mp157c-ed1.dts
++++ b/arch/arm/boot/dts/st/stm32mp157c-ed1.dts
+@@ -118,6 +118,18 @@ vin: vin {
+ 		regulator-max-microvolt = <5000000>;
+ 		regulator-always-on;
+ 	};
++
++	clocks {
++		bootph-all;
++	};
++
++	psci {
++		bootph-some-ram;
++	};
++
++	soc {
++		bootph-all;
++	};
+ };
+ 
+ &adc {
+@@ -146,6 +158,30 @@ channel@6 {
+ 	};
+ };
+ 
++&bsec {
++	bootph-all;
++};
++
++&clk_csi {
++	bootph-all;
++};
++
++&clk_hse {
++	bootph-all;
++};
++
++&clk_hsi {
++	bootph-all;
++};
++
++&clk_lse {
++	bootph-all;
++};
++
++&clk_lsi {
++	bootph-all;
++};
++
  &crc1 {
  	status = "okay";
  };
-@@ -243,6 +261,46 @@ phy0_eth1: ethernet-phy@0 {
+@@ -171,6 +207,58 @@ &dts {
+ 	status = "okay";
+ };
+ 
++&etzpc {
++	bootph-all;
++};
++
++&gpioa {
++	bootph-all;
++};
++
++&gpiob {
++	bootph-all;
++};
++
++&gpioc {
++	bootph-all;
++};
++
++&gpiod {
++	bootph-all;
++};
++
++&gpioe {
++	bootph-all;
++};
++
++&gpiof {
++	bootph-all;
++};
++
++&gpiog {
++	bootph-all;
++};
++
++&gpioh {
++	bootph-all;
++};
++
++&gpioi {
++	bootph-all;
++};
++
++&gpioj {
++	bootph-all;
++};
++
++&gpiok {
++	bootph-all;
++};
++
++&gpioz {
++	bootph-all;
++};
++
+ &hash1 {
+ 	status = "okay";
+ };
+@@ -182,6 +270,7 @@ &i2c4 {
+ 	i2c-scl-rising-time-ns = <185>;
+ 	i2c-scl-falling-time-ns = <20>;
+ 	clock-frequency = <400000>;
++	bootph-all;
+ 	status = "okay";
+ 	/* spare dmas for other usage */
+ 	/delete-property/dmas;
+@@ -328,6 +417,13 @@ watchdog {
+ 	};
+ };
+ 
++&i2c4_pins_a {
++	bootph-all;
++	pins {
++		bootph-all;
++	};
++};
++
+ &ipcc {
+ 	status = "okay";
+ };
+@@ -339,9 +435,14 @@ &iwdg1 {
+ 
+ &iwdg2 {
+ 	timeout-sec = <32>;
++	bootph-all;
+ 	status = "okay";
+ };
+ 
++&ltdc {
++	bootph-some-ram;
++};
++
+ &m4_rproc {
+ 	memory-region = <&retram>, <&mcuram>, <&mcuram2>, <&vdev0vring0>,
+ 			<&vdev0vring1>, <&vdev0buffer>;
+@@ -354,9 +455,26 @@ &m4_rproc {
+ 	status = "okay";
+ };
+ 
++&pinctrl {
++	bootph-all;
++};
++
++&pinctrl_z {
++	bootph-all;
++};
++
++&pmic {
++	bootph-all;
++};
++
+ &pwr_regulators {
+ 	vdd-supply = <&vdd>;
+ 	vdd_3v3_usbfs-supply = <&vdd_usb>;
++	bootph-all;
++};
++
++&rcc {
++	bootph-all;
+ };
+ 
+ &rng1 {
+@@ -384,9 +502,32 @@ &sdmmc1 {
+ 	sd-uhs-sdr25;
+ 	sd-uhs-sdr50;
+ 	sd-uhs-ddr50;
++	bootph-pre-ram;
+ 	status = "okay";
+ };
+ 
++&sdmmc1_b4_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc1_dir_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
+ &sdmmc2 {
+ 	pinctrl-names = "default", "opendrain", "sleep";
+ 	pinctrl-0 = <&sdmmc2_b4_pins_a &sdmmc2_d47_pins_a>;
+@@ -400,9 +541,28 @@ &sdmmc2 {
+ 	vmmc-supply = <&v3v3>;
+ 	vqmmc-supply = <&vdd>;
+ 	mmc-ddr-3_3v;
++	bootph-pre-ram;
+ 	status = "okay";
+ };
+ 
++&sdmmc2_b4_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc2_d47_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
+ &timers6 {
+ 	status = "okay";
+ 	/* spare dmas for other usage */
+@@ -420,9 +580,21 @@ &uart4 {
+ 	pinctrl-2 = <&uart4_idle_pins_a>;
+ 	/delete-property/dmas;
+ 	/delete-property/dma-names;
++	bootph-all;
+ 	status = "okay";
+ };
+ 
++&uart4_pins_a {
++	bootph-all;
++	pins1 {
++		bootph-all;
++	};
++
++	pins2 {
++		bootph-all;
++	};
++};
++
+ &usbotg_hs {
+ 	vbus-supply = <&vbus_otg>;
+ };
+diff --git a/arch/arm/boot/dts/st/stm32mp157c-ev1-scmi.dts b/arch/arm/boot/dts/st/stm32mp157c-ev1-scmi.dts
+index d14506e9b6f0..ba33fdd37a78 100644
+--- a/arch/arm/boot/dts/st/stm32mp157c-ev1-scmi.dts
++++ b/arch/arm/boot/dts/st/stm32mp157c-ev1-scmi.dts
+@@ -23,6 +23,14 @@ optee@fe000000 {
+ 			no-map;
+ 		};
+ 	};
++
++	soc {
++		bootph-all;
++	};
++
++	psci {
++		bootph-some-ram;
++	};
+ };
+ 
+ &arm_wdt {
+@@ -30,6 +38,10 @@ &arm_wdt {
+ 	status = "okay";
+ };
+ 
++&bsec {
++	bootph-all;
++};
++
+ &cpu0 {
+ 	clocks = <&scmi_clk CK_SCMI_MPU>;
+ };
+@@ -48,8 +60,53 @@ &dsi {
+ 	clocks = <&rcc DSI>, <&scmi_clk CK_SCMI_HSE>, <&rcc DSI_PX>;
+ };
+ 
++&gpioa {
++	bootph-all;
++};
++
++&gpiob {
++	bootph-all;
++};
++
++&gpioc {
++	bootph-all;
++};
++
++&gpiod {
++	bootph-all;
++};
++
++&gpioe {
++	bootph-all;
++};
++
++&gpiof {
++	bootph-all;
++};
++
++&gpiog {
++	bootph-all;
++};
++
++&gpioh {
++	bootph-all;
++};
++
++&gpioi {
++	bootph-all;
++};
++
++&gpioj {
++	bootph-all;
++};
++
++&gpiok {
++	bootph-all;
++};
++
+ &gpioz {
+ 	clocks = <&scmi_clk CK_SCMI_GPIOZ>;
++	bootph-all;
+ };
+ 
+ &hash1 {
+@@ -66,8 +123,8 @@ &iwdg2 {
+ 	clocks = <&rcc IWDG2>, <&scmi_clk CK_SCMI_LSI>;
+ };
+ 
+-&m_can1 {
+-	clocks = <&scmi_clk CK_SCMI_HSE>, <&rcc FDCAN_K>;
++&ltdc {
++	bootph-some-ram;
+ };
+ 
+ &m4_rproc {
+@@ -77,6 +134,10 @@ &m4_rproc {
+ 	reset-names = "mcu_rst", "hold_boot";
+ };
+ 
++&m_can1 {
++	clocks = <&scmi_clk CK_SCMI_HSE>, <&rcc FDCAN_K>;
++};
++
+ &mdma1 {
+ 	resets = <&scmi_reset RST_SCMI_MDMA>;
+ };
+@@ -84,6 +145,40 @@ &mdma1 {
+ &optee {
+ 	interrupt-parent = <&intc>;
+ 	interrupts = <GIC_PPI 15 (GIC_CPU_MASK_SIMPLE(2) | IRQ_TYPE_LEVEL_LOW)>;
++	bootph-some-ram;
++};
++
++&pinctrl {
++	bootph-all;
++};
++
++&pinctrl_z {
++	bootph-all;
++};
++
++&qspi {
++	bootph-pre-ram;
++};
++
++&qspi_bk1_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&qspi_bk2_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&qspi_clk_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
+ };
+ 
+ &rcc {
+@@ -94,6 +189,7 @@ &rcc {
+ 		 <&scmi_clk CK_SCMI_CSI>,
+ 		 <&scmi_clk CK_SCMI_LSE>,
+ 		 <&scmi_clk CK_SCMI_LSI>;
++	bootph-all;
+ };
+ 
+ &rng1 {
+@@ -104,3 +200,22 @@ &rng1 {
+ &rtc {
+ 	clocks = <&scmi_clk CK_SCMI_RTCAPB>, <&scmi_clk CK_SCMI_RTC>;
+ };
++
++&scmi {
++	bootph-some-ram;
++};
++
++&uart4 {
++	bootph-all;
++};
++
++&uart4_pins_a {
++	bootph-all;
++	pins1 {
++		bootph-all;
++	};
++
++	pins2 {
++		bootph-all;
++	};
++};
+diff --git a/arch/arm/boot/dts/st/stm32mp157c-ev1.dts b/arch/arm/boot/dts/st/stm32mp157c-ev1.dts
+index beba90ab1a2a..45b8f59ec6d9 100644
+--- a/arch/arm/boot/dts/st/stm32mp157c-ev1.dts
++++ b/arch/arm/boot/dts/st/stm32mp157c-ev1.dts
+@@ -24,6 +24,7 @@ chosen {
+ 	};
+ 
+ 	clocks {
++		bootph-all;
+ 		clk_ext_camera: clk-ext-camera {
+ 			#clock-cells = <0>;
+ 			compatible = "fixed-clock";
+@@ -73,6 +74,18 @@ panel_backlight: panel-backlight {
+ 		default-on;
+ 		status = "okay";
+ 	};
++
++	psci {
++		bootph-some-ram;
++	};
++
++	soc {
++		bootph-all;
++	};
++};
++
++&bsec {
++	bootph-all;
+ };
+ 
+ &cec {
+@@ -81,6 +94,26 @@ &cec {
+ 	status = "okay";
+ };
+ 
++&clk_csi {
++	bootph-all;
++};
++
++&clk_hse {
++	bootph-all;
++};
++
++&clk_hsi {
++	bootph-all;
++};
++
++&clk_lse {
++	bootph-all;
++};
++
++&clk_lsi {
++	bootph-all;
++};
++
+ &cs_cti_cpu0 {
+ 	status = "okay";
+ };
+@@ -195,6 +228,10 @@ phy0: ethernet-phy@0 {
+ 	};
+ };
+ 
++&etzpc {
++	bootph-all;
++};
++
+ &fmc {
+ 	pinctrl-names = "default", "sleep";
+ 	pinctrl-0 = <&fmc_pins_a>;
+@@ -213,6 +250,54 @@ nand@0 {
+ 	};
+ };
+ 
++&gpioa {
++	bootph-all;
++};
++
++&gpiob {
++	bootph-all;
++};
++
++&gpioc {
++	bootph-all;
++};
++
++&gpiod {
++	bootph-all;
++};
++
++&gpioe {
++	bootph-all;
++};
++
++&gpiof {
++	bootph-all;
++};
++
++&gpiog {
++	bootph-all;
++};
++
++&gpioh {
++	bootph-all;
++};
++
++&gpioi {
++	bootph-all;
++};
++
++&gpioj {
++	bootph-all;
++};
++
++&gpiok {
++	bootph-all;
++};
++
++&gpioz {
++	bootph-all;
++};
++
+ &i2c2 {
+ 	pinctrl-names = "default", "sleep";
+ 	pinctrl-0 = <&i2c2_pins_a>;
+@@ -271,6 +356,17 @@ joystick_pins: joystick-pins {
+ 	};
+ };
+ 
++&i2c4 {
++	bootph-all;
++};
++
++&i2c4_pins_a {
++	bootph-all;
++	pins {
++		bootph-all;
++	};
++};
++
+ &i2c5 {
+ 	pinctrl-names = "default", "sleep";
+ 	pinctrl-0 = <&i2c5_pins_a>;
+@@ -282,7 +378,12 @@ &i2c5 {
+ 	status = "okay";
+ };
+ 
++&iwdg2 {
++	bootph-all;
++};
++
+ &ltdc {
++	bootph-some-ram;
+ 	status = "okay";
+ 
+ 	port {
+@@ -299,6 +400,22 @@ &m_can1 {
+ 	status = "okay";
+ };
+ 
++&pinctrl {
++	bootph-all;
++};
++
++&pinctrl_z {
++	bootph-all;
++};
++
++&pmic {
++	bootph-all;
++};
++
++&pwr_regulators {
++	bootph-all;
++};
++
+ &qspi {
+ 	pinctrl-names = "default", "sleep";
+ 	pinctrl-0 = <&qspi_clk_pins_a
+@@ -314,6 +431,7 @@ &qspi_bk2_sleep_pins_a
+ 	reg = <0x58003000 0x1000>, <0x70000000 0x4000000>;
+ 	#address-cells = <1>;
+ 	#size-cells = <0>;
++	bootph-pre-ram;
+ 	status = "okay";
+ 
+ 	flash0: flash@0 {
+@@ -323,6 +441,7 @@ flash0: flash@0 {
+ 		spi-max-frequency = <108000000>;
+ 		#address-cells = <1>;
+ 		#size-cells = <1>;
++		bootph-pre-ram;
+ 	};
+ 
+ 	flash1: flash@1 {
+@@ -335,6 +454,93 @@ flash1: flash@1 {
+ 	};
+ };
+ 
++&qspi_bk1_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&qspi_bk2_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&qspi_clk_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&qspi_cs1_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&qspi_cs2_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
++&rcc {
++	bootph-all;
++};
++
++&sdmmc1 {
++	bootph-pre-ram;
++};
++
++&sdmmc1_b4_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc1_dir_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc2 {
++	bootph-pre-ram;
++};
++
++&sdmmc2_b4_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc2_d47_pins_a {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
+ &sdmmc3 {
+ 	pinctrl-names = "default", "opendrain", "sleep";
+ 	pinctrl-0 = <&sdmmc3_b4_pins_a>;
+@@ -416,6 +622,21 @@ timer@b {
+ 	};
+ };
+ 
++&uart4 {
++	bootph-all;
++};
++
++&uart4_pins_a {
++	bootph-all;
++	pins1 {
++		bootph-all;
++	};
++
++	pins2 {
++		bootph-all;
++	};
++};
++
+ &usart3 {
+ 	pinctrl-names = "default", "sleep", "idle";
+ 	pinctrl-0 = <&usart3_pins_b>;
+diff --git a/arch/arm/boot/dts/st/stm32mp157c-odyssey.dts b/arch/arm/boot/dts/st/stm32mp157c-odyssey.dts
+index a8b3f7a54703..759a8bb1919e 100644
+--- a/arch/arm/boot/dts/st/stm32mp157c-odyssey.dts
++++ b/arch/arm/boot/dts/st/stm32mp157c-odyssey.dts
+@@ -20,6 +20,42 @@ aliases {
+ 	chosen {
+ 		stdout-path = "serial0:115200n8";
+ 	};
++
++	clocks {
++		bootph-all;
++	};
++
++	psci {
++		bootph-some-ram;
++	};
++
++	soc {
++		bootph-all;
++	};
++};
++
++&bsec {
++	bootph-all;
++};
++
++&clk_csi {
++	bootph-all;
++};
++
++&clk_hse {
++	bootph-all;
++};
++
++&clk_hsi {
++	bootph-all;
++};
++
++&clk_lse {
++	bootph-all;
++};
++
++&clk_lsi {
++	bootph-all;
+ };
+ 
+ &dcmi {
+@@ -54,6 +90,58 @@ phy0: ethernet-phy@7 { /* KSZ9031RN */
  	};
  };
  
@@ -519,22 +4285,57 @@ index 716e806d9a62..d1a4118550a7 100644
 +	bootph-all;
 +};
 +
++&gpioj {
++	bootph-all;
++};
++
++&gpiok {
++	bootph-all;
++};
++
++&gpioz {
++	bootph-all;
++};
++
  &i2c1 {
  	pinctrl-names = "default", "sleep";
- 	/* SDA on PE8 = CN8.27, SCL on PD12 = CN8.28 */
-@@ -378,6 +436,7 @@ goodix: goodix-ts@5d {
+ 	pinctrl-0 = <&i2c1_pins_a>;
+@@ -65,6 +153,45 @@ &i2c1 {
+ 	/delete-property/dma-names;
+ };
  
- &iwdg2 {
- 	timeout-sec = <32>;
++&i2c2 {
 +	bootph-all;
- 	status = "okay";
- };
- 
-@@ -394,6 +453,14 @@ ltdc_out_rgb: endpoint {
- 	};
- };
- 
++};
++
++&i2c2_pins_a {
++	bootph-all;
++	pins {
++		bootph-all;
++	};
++};
++
++&iwdg2 {
++	bootph-all;
++};
++
++&ltdc {
++	bootph-some-ram;
++};
++
 +&pinctrl {
++	bootph-all;
++};
++
++&pinctrl_z {
++	bootph-all;
++};
++
++&pmic {
++	bootph-all;
++};
++
++&pwr_regulators {
 +	bootph-all;
 +};
 +
@@ -542,48 +4343,53 @@ index 716e806d9a62..d1a4118550a7 100644
 +	bootph-all;
 +};
 +
- &rtc {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&rtc_rsvd_pins_a>;
-@@ -405,6 +472,14 @@ rtc_lsco_pins_a: rtc-lsco-0 {
- 	};
- };
- 
-+&scmi {
-+	bootph-all;
-+};
-+
-+&scmi_clk {
-+	bootph-all;
-+};
-+
- &scmi_regu {
- 	scmi_vdd_adc: regulator@10 {
- 		reg = <VOLTD_SCMI_STPMIC1_LDO1>;
-@@ -428,6 +503,10 @@ scmi_v3v3_sw: regulator@19 {
- 	};
- };
- 
-+&scmi_reset {
-+	bootph-all;
-+};
-+
  &sdmmc1 {
  	pinctrl-names = "default", "opendrain", "sleep";
- 	pinctrl-0 = <&sdmmc1_b4_pins_a &sdmmc1_clk_pins_a>;
-@@ -484,6 +563,10 @@ spi5_dma_pool: dma-sram@1000 {
- 	};
+ 	pinctrl-0 = <&sdmmc1_b4_pins_a>;
+@@ -75,14 +202,59 @@ &sdmmc1 {
+ 	st,neg-edge;
+ 	bus-width = <4>;
+ 	vmmc-supply = <&v3v3>;
++	bootph-pre-ram;
+ 	status = "okay";
  };
  
-+&syscfg {
-+	bootph-all;
++&sdmmc1_b4_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
 +};
 +
- &timers3 {
- 	/delete-property/dmas;
- 	/delete-property/dma-names;
-@@ -577,9 +660,21 @@ &uart4 {
- 	pinctrl-2 = <&uart4_idle_pins_a>;
++&sdmmc2 {
++	bootph-pre-ram;
++};
++
++&sdmmc2_b4_pins_a {
++	bootph-pre-ram;
++	pins1 {
++		bootph-pre-ram;
++	};
++
++	pins2 {
++		bootph-pre-ram;
++	};
++};
++
++&sdmmc2_d47_pins_d {
++	bootph-pre-ram;
++	pins {
++		bootph-pre-ram;
++	};
++};
++
+ &uart4 {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&uart4_pins_a>;
  	/delete-property/dmas;
  	/delete-property/dma-names;
 +	bootph-all;
@@ -600,18 +4406,6 @@ index 716e806d9a62..d1a4118550a7 100644
 +		bootph-all;
 +	};
 +};
-+
- &uart8 {
- 	pinctrl-names = "default", "sleep", "idle";
- 	/* TX on PE1 = CN8.37, RX on PF9 = CN8.33 */
-@@ -648,6 +743,7 @@ usbotg_hs_ep: endpoint {
- };
- 
- &usbphyc {
-+	bootph-all;
- 	status = "okay";
- };
- 
 
 -- 
 2.43.0
