@@ -2,105 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6E0C606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 15:51:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13556606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 15:51:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pWZZG+Sp;
-	dkim=pass (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=aEbHSvmd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X0OX48Fh;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkSXJiIv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=DTM8wwJTbAUFBmBwg1eWEYsP71OB56QK0T+laMHbup4=; b=pWZZG+SpYeXsnn7L74vjtPYh9t
-	b9yraYzXATynBuDfgG7EIl/4hhZBJ/OEqcTG8Gumt9uUfIjniO9EaRZzRs4sWNDN+w9aBGvPzmiER
-	7Rhoj16TdjdKO7XDClaXmUCJfvHsw9kVz9z81NiJbePYBTY6aoypssUK/evO3ERI5t44Q/v9b/pXG
-	PR4hM1JoIZKTBhSLMQz0HHQzFMhocM88IPM/6egh6czjToKjTJvg9Ho0vaP9HZpYC5lwPfK7SOn+/
-	c8+jEer0vq69JW0XP/WRLtw1zybZJetU9O+dcfZBg9GHWA74TBdl7Qjgd2HYyQhtPqC39mgDNfkH5
-	umSmKlhw==;
+	bh=4Jcg/+mkaMkzC0ULkel+FCuq1cvSfNgnWKJ81JFIOSs=; b=X0OX48FhbWMl7DDUmM+k0FoHCx
+	G8F+RMxb/LQs1yIBi5pH/EXbl7imus/jcTBgA+st/R1X5T1Oq+9OCN7S3lGV61boEBl6dUwXiLj6a
+	BaLvCc4mH3IB+JDVpvb5nDz7/3W4Qhn9Jg8uPup1/y3A9Ebicd3o6MjRKRgqGbGJwumOTTTB230qu
+	9VloF4NVZ3StPrmMbbM6jFwxYAalCX8ieNpoG4mvMfnWNaIjH2UN7O/cNRe3ABcQmo6gXQTioIzcZ
+	ncaUonMFKLqiRJ1275PlXpQYqppTTJCzFDbJ7b+PCwCRme3BZbr6vHHOSgABB6qpjkZxybV5ejP+e
+	4ukBh21g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZUiN-00000000gg1-2fRM;
-	Fri, 04 Dec 2026 14:57:08 +0000
-Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
+	id 1xZVZ2-00000000prg-3DoC;
+	Fri, 04 Dec 2026 15:51:12 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZUi9-00000000gbS-2KGe
+	id 1xZVYs-00000000ppe-3Usl
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 14:56:44 +0000
-Received: by mail-wm1-x329.google.com with SMTP id 5b1f17b1804b1-4bb61185057so5898675e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 06:56:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1796396165; x=1797000965; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DTM8wwJTbAUFBmBwg1eWEYsP71OB56QK0T+laMHbup4=;
-        b=aEbHSvmdlEDhQ7dzlpJ3687FEILWv2QQD23nilVwh4a+DtbDUw+CWNCSds53rHSapU
-         pL6zKH8TTtEo2dhsiHVOeehpsj0fBSZOHNinbsFrwv5yImcczZb5hGgpQGHBXiBg8oi+
-         SqkaKtZQetJcjuHZS9Vx4VaZwvm4P/NBtd8ps=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796396165; x=1797000965;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DTM8wwJTbAUFBmBwg1eWEYsP71OB56QK0T+laMHbup4=;
-        b=zUORe82KSOmJp0QJORETzrRMyFmcAJwAIx+cEicIRex9PnWCPzmIYIOR1NCrWeAbbd
-         HgGWIoCYJ7EfmpBzgwTdSpzrnb/v3JYuUV8Qf1F8WDjy/xzR2LuRNhf2qtrFEg7K3uNf
-         7D5pJhlxMSazKsJfB9o/2Y+uRImk+YZ8Q4wdLi0699F7s4fruanUZ5HRQ/H9BX6FrH/Q
-         crPGBYc4ILEq3gbuWk1x3uMTtZam7j7MyVEEVyFdqlPBy/DpsUbaszrOSvIiX9Ow8CjR
-         ZB5ye5j3yGGm06TV2Gi8wukeiMkUAF5akd/vs2GKQQXs3kvzE7EPpzciwJAlL7DWpbCQ
-         PEvw==
-X-Forwarded-Encrypted: i=1; AL+hErHz5VungM1MYlXutycm2XU87k0TQiaEsj/BvdmoaNR5pEZJ9e3D9K2e2LpHfSFc/OCn8vdV7DtGAhZeI5OKOyuo@lists.infradead.org
-X-Gm-Message-State: APuU4Z9Eqh8EzHYKaQ8m/MvccAXzwfqUajvPHlOHoVmi5s2JWYja74Hn
-	5rCVlvCpwNHwh4rvCZHssP9osZucoh0G9adverNQJiWV0FtNfXvHkKkgNQLUszudcoU=
-X-Gm-Gg: AZFdTZcoKmL7CfUbTlBZuX8gKPBqk0laj8nNWnQG9LfmGfcnl/AaW+nTtl9rTmzgPkg
-	ThpjluMYjE0QFJ4q0/xL5rXZQiDk1vqrLSiEjM2nevfTqvrsQ66cNfd60V6AkNE2SZqnUsJHCSi
-	MNNXqKJYw8BtV1lVSeW2cz936SC7GavQXh04crEiIgFVL4oxi75OPvsptqKlCOy8dgWdP5PzuC2
-	70mPTD9ZuBS1imrV9VzAOmyru77GOo/ju/BAviOTMfkYtzpRqA8v/uBtL0cYONOhDp63Xttkcrk
-	fHsvaEUo7+4sHGNAr4aBSp+6b1WlG4xdVJw0tWq7K4RUZnYkmjg8I98CMwp24ZsECKW9Wn1E6If
-	VyLmcGlvbF7GFaLoSPRebL9gE3QHFk5E5ai0m4KG4kTv542t5xDG0vNvTGMMhxn49qOOVtSF1bm
-	OJ6CNSO/rJFtRQ6adgzLQshAo89K82IZ2EMbGh+kvbe/rklBCHQdLaZM5mLB51coNeWMH64w+dM
-	Rt9VZLjtvQ36GOyzPtrS3OShUbw9DE7/dHzNZL5chAYMB0rq0EhW0rMdM3rVNMkt4UjTF04C9lG
-	aYwQ87yJNAxELn+FkFZIpVVeEOJ0j1l1RuWZS2wkLOUP90zc6LaBlOmYg41h+TJM53GYW4MJw0y
-	NCkeokbY2O9S4unRRoh4/icTWc8TlkEEnuRwHfKhSL/frKIMbz3VFLk4woabRbtXjGv92FGiF+C
-	2BU+wqMtlPtxXXtIwRkUwIJu0Xug==
-X-Received: by 2002:a05:600c:621b:b0:4bb:a5e1:8288 with SMTP id 5b1f17b1804b1-4bbeb87c0damr44132565e9.6.1796396165044;
-        Fri, 04 Dec 2026 06:56:05 -0800 (PST)
-Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-14-29-58.business.telecomitalia.it. [79.14.29.58])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792besm155657755e9.4.2026.12.04.06.56.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:56:04 -0800 (PST)
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-To: Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>
-Cc: linux-stm32@st-md-mailman.stormreply.com,
-	linux-amarula@amarulasolutions.com,
-	michael@amarulasolutions.com,
-	linux-arm-kernel@lists.infradead.org,
-	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Luca Weiss <luca.weiss@fairphone.com>,
-	Michal Simek <michal.simek@amd.com>,
-	Sven Peter <sven@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: [RESEND PATCH] arm64: defconfig: enable STM32 RTC driver
-Date: Fri,  4 Dec 2026 15:55:50 +0100
-Message-ID: <20261204145600.699013-1-dario.binacchi@amarulasolutions.com>
-X-Mailer: git-send-email 2.43.0
+	Fri, 04 Dec 2026 15:51:05 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 964DF46238
+	for <linux-arm-kernel@lists.infradead.org>; Fri,  4 Dec 2026 15:51:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B7CE1F00937
+	for <linux-arm-kernel@lists.infradead.org>; Fri,  4 Dec 2026 15:51:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796399462;
+	bh=4Jcg/+mkaMkzC0ULkel+FCuq1cvSfNgnWKJ81JFIOSs=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=hkSXJiIv1/4xJCuRnE3GodMztNLQMHk4DCiigersU4uNNbVph7MBaVJL6IRMtXUTU
+	 neAoBA2kykH7WoRXokJxxbnnNQHT4McQs7x32YwFDpzS0YWtxTepaZ8GJWu6yhtjZ5
+	 YpMrDDmG+sNOA6oakjDmI+gFjkIzm37rva1MnTHU00Cd04Gs/TqT/z1PKyxzz7euPT
+	 5eP8b0iecX/9d6RPk7bBDZyqSM16GcqHYKexNGIVv9BG8rQB2bP2LqkOo7Vl0qg17M
+	 MgRSbcNcCrZ5U7VrknWtccuB1uM8Sr1qZFrY25BZZ7CQeG7cLP8unMJS7A0oxOweBr
+	 aMcQW/q5jIWcg==
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so1293831e87.1
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 07:51:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEaJuOzvcwmGAvbJ2Ty7rTNFvkNeLm8a0FZh0fBJQkkmrMxgi7X4S/j7jnz75z7KvZCcTGS3tpuOGkoMk+uOkaq@lists.infradead.org
+X-Gm-Message-State: APuU4Z81pOLddyPEZ6tzGYvjLpJS73QtE/WWD3BcAdAa+SJcrcTUkal9
+	iWddUpAwew6Had7PHDZg/Gy6Z/njjFebXnx3IgfnVsvZf7CqopskQ8AjJDg49chFdGEkpr/Pxv4
+	8jTXeMOF193aKBGzuSWBDvprV49s0XYo=
+X-Received: by 2002:a05:6512:31d5:b0:5c1:4f88:9af6 with SMTP id
+ 2adb3069b0e04-5c38619ca28mr578203e87.54.1796399460874; Fri, 04 Dec 2026
+ 07:51:00 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_065643_298720_CFB45EB2 
-X-CRM114-Status: UNSURE (   9.77  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+References: <20261128-stmmac-ndesc-tx-len-v1-1-69f737224dc0@gmail.com> <f12f2638-df9a-403e-a5e5-481d0badf1a8@bootlin.com>
+In-Reply-To: <f12f2638-df9a-403e-a5e5-481d0badf1a8@bootlin.com>
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Sat, 5 Dec 2026 00:50:47 +0900
+X-Gmail-Original-Message-ID: <CAGb2v65je-3YxZbxvW4c3s8WtOKLNzSZWY5+6cuQE=9C5fj-Eg@mail.gmail.com>
+X-Gm-Features: Aa3M54pDTNu2JmUq0RDQRECzSNHX5aj5qrwCRfNxv_pv5j0gQ1t2QTmGexiBz0Q
+Message-ID: <CAGb2v65je-3YxZbxvW4c3s8WtOKLNzSZWY5+6cuQE=9C5fj-Eg@mail.gmail.com>
+Subject: Re: [PATCH net] net: stmmac: Drop TX buffers too long for normal descriptors
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>, aiyengar1990@gmail.com
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+	linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,42 +80,131 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: wens@kernel.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable the STM32 RTC driver as module. It is used on the
-STM32MP257F-EV1 board.
+Hi,
 
-Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+On Fri, Dec 4, 2026 at 9:28=E2=80=AFPM Maxime Chevallier
+<maxime.chevallier@bootlin.com> wrote:
+>
+> Hi,
+>
+> On 11/28/26 20:00, Arun Iyengar via B4 Relay wrote:
+> > From: Arun Iyengar <aiyengar1990@gmail.com>
+> >
+> > Sashiko found in [1] that stmmac_xmit() does not check buffer sizes for
+> > normal descriptors, whose size field has 11 bits. As Chen-Yu Tsai noted
+> > in [2], only enhanced descriptors take the jumbo path that splits
+> > buffers, since commit 29896a674c8e ("stmmac: fix chained mode"). A
+> > longer buffer gets its size cut in chain mode, and in ring mode its
+> > rest goes to buffer 2 at DES3, which is 0.
+> >
+> > Such skbs come from MTUs above one buffer, and from act_mirred and BPF
+> > redirect, which do not check the MTU. Drop them and count them in
+> > tx_dropped.
+> >
+> > Link: https://lore.kernel.org/r/179542841718.3135.3290374626862889297@k=
+ernel.org [1]
+> > Link: https://lore.kernel.org/r/CAGb2v66oxp7G92psuF-pQsha5doh47j2gSMiTY=
+7PAB2dYfozUw@mail.gmail.com [2]
+> > Fixes: 48febf7e6476 ("stmmac: allow mtu bigger than 1500 in case of nor=
+mal desc (V4)")
+> > Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+> > ---
+>
+> Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+>
+> Maxime
+>
+> > Tested on an H616 (chain mode) with skbs of 1600 to 9000 bytes from
+> > tc mirred at MTU 1500. Without this patch, TX stops at a 2048-byte
+> > linear skb until the TX watchdog resets it. With it, every skb with a
+> > buffer of 2048 bytes or more is dropped and counted, and TX stays up.
+> > Ring mode is untested. AF_XDP zero-copy TX has the same gap and is not
+> > covered.
+> >
+> > Developed with Claude (Anthropic), which wrote the code and the commit
+> > message. I reviewed every change.
+> > ---
+> >  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 25 +++++++++++++++=
+++++++++
+> >  1 file changed, 25 insertions(+)
+> >
+> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driver=
+s/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > index a685ce4638f6..f21f7fc1beb7 100644
+> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > @@ -2033,6 +2033,25 @@ static void stmmac_set_tx_dma_last_segment(struc=
+t stmmac_tx_queue *tx_q,
+> >       tx_q->tx_skbuff_dma[entry].last_segment =3D true;
+> >  }
+> >
+> > +/* Normal descriptors have an 11-bit buffer size */
+> > +static bool stmmac_ndesc_tx_too_long(struct stmmac_priv *priv,
+> > +                                  struct sk_buff *skb)
+> > +{
+> > +     unsigned int i;
+> > +
+> > +     if (priv->hw->desc !=3D &ndesc_ops)
+> > +             return false;
+> > +
+> > +     if (skb_headlen(skb) >=3D BUF_SIZE_2KiB)
 
----
+I plan on sending a patch to drop BUF_SIZE_2KiB down to 2044 to fix the
+RX path, and align it with BUF_SIZE_8KiB and BUF_SIZE_16KiB size reductions=
+.
 
- arch/arm64/configs/defconfig | 1 +
- 1 file changed, 1 insertion(+)
+It will still work here, just be constrained a bit more. Or you could use
+FIELD_MAX(TDES1_BUFFER1_SIZE_MASK) here instead?
 
-diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
-index 7b4985b29b21..40b5c4990c4e 100644
---- a/arch/arm64/configs/defconfig
-+++ b/arch/arm64/configs/defconfig
-@@ -1389,6 +1389,7 @@ CONFIG_RTC_DRV_BBNSM=m
- CONFIG_RTC_DRV_IMX_SC=m
- CONFIG_RTC_DRV_MT6397=m
- CONFIG_RTC_DRV_XGENE=y
-+CONFIG_RTC_DRV_STM32=m
- CONFIG_RTC_DRV_TI_K3=m
- CONFIG_RTC_DRV_RENESAS_RTCA3=m
- CONFIG_RTC_DRV_MACSMC=m
----
-base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
-branch: arm64-defconfig-stm32-rtc
 
--- 
-2.43.0
+ChenYu
 
+> > +             return true;
+> > +
+> > +     for (i =3D 0; i < skb_shinfo(skb)->nr_frags; i++)
+> > +             if (skb_frag_size(&skb_shinfo(skb)->frags[i]) >=3D BUF_SI=
+ZE_2KiB)
+> > +                     return true;
+> > +
+> > +     return false;
+> > +}
+> > +
+> >  /**
+> >   * __init_dma_tx_desc_rings - init the TX descriptor ring (per queue)
+> >   * @priv: driver private structure
+> > @@ -4889,6 +4908,12 @@ static netdev_tx_t stmmac_xmit(struct sk_buff *s=
+kb, struct net_device *dev)
+> >               }
+> >       }
+> >
+> > +     if (unlikely(stmmac_ndesc_tx_too_long(priv, skb))) {
+> > +             dev_kfree_skb(skb);
+> > +             priv->xstats.tx_dropped++;
+> > +             return NETDEV_TX_OK;
+> > +     }
+> > +
+> >       if (unlikely(stmmac_tx_avail(priv, queue) < nfrags + 1)) {
+> >               if (!netif_tx_queue_stopped(netdev_get_tx_queue(dev, queu=
+e))) {
+> >                       netif_tx_stop_queue(netdev_get_tx_queue(priv->dev=
+,
+> >
+> > ---
+> > base-commit: 28a371228d4eb4857cc31eeb1a0d7d01e9c3ea2f
+> > change-id: 20261127-stmmac-ndesc-tx-len-ef99cde11a8b
+> >
+> > Best regards,
+> > --
+> > Arun Iyengar <aiyengar1990@gmail.com>
+>
 
