@@ -2,76 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA7E606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 15:49:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6E0C606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 15:51:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D3W4s4SM;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lsz4KI7s
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pWZZG+Sp;
+	dkim=pass (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=aEbHSvmd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=EAzvCaPeVJsXv1+Krsg89pbeRxLU02jAHryyTAIilws=; b=D3W4s4SM0ozd4h
-	zENeUWRXmOBwk0QPYSfTf7fORkegarWtQTBGHka4HjDPE/3jHrlYZ6POd/+d2MuK4iZFQGIo6/dit
-	PE43nZ8ioqb8uQ+Usa16wraOyAVjuV9fN+p30vY5zEeoPA67kHzRjc5EylmnoIasFrQPM+p40Ek+k
-	5RQf75u4IppaTcjd36LI4zA+fnPRUntHyn/Gq/cALXLIq7AuKCM+0K2TEKxtVtxmd5K7kx3ISi6vO
-	M2QIphl6zeim9ypwbMccR1TfQ+RV6VVMilwhzUPSzBGIPyhuP3siVgF0ezpsexK6H/JPELWlneLjN
-	u8rcelFjAGYT9VKahRDw==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=DTM8wwJTbAUFBmBwg1eWEYsP71OB56QK0T+laMHbup4=; b=pWZZG+SpYeXsnn7L74vjtPYh9t
+	b9yraYzXATynBuDfgG7EIl/4hhZBJ/OEqcTG8Gumt9uUfIjniO9EaRZzRs4sWNDN+w9aBGvPzmiER
+	7Rhoj16TdjdKO7XDClaXmUCJfvHsw9kVz9z81NiJbePYBTY6aoypssUK/evO3ERI5t44Q/v9b/pXG
+	PR4hM1JoIZKTBhSLMQz0HHQzFMhocM88IPM/6egh6czjToKjTJvg9Ho0vaP9HZpYC5lwPfK7SOn+/
+	c8+jEer0vq69JW0XP/WRLtw1zybZJetU9O+dcfZBg9GHWA74TBdl7Qjgd2HYyQhtPqC39mgDNfkH5
+	umSmKlhw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZVXH-00000000pJg-0ERk;
-	Fri, 04 Dec 2026 15:49:23 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xZUiN-00000000gg1-2fRM;
+	Fri, 04 Dec 2026 14:57:08 +0000
+Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZVX6-00000000pEc-3Npg
+	id 1xZUi9-00000000gbS-2KGe
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 15:49:15 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7E275454ED;
-	Fri,  4 Dec 2026 15:49:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C79191F00934;
-	Fri,  4 Dec 2026 15:49:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796399352;
-	bh=EAzvCaPeVJsXv1+Krsg89pbeRxLU02jAHryyTAIilws=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Lsz4KI7sHepnlUNzeanzGOlz85ePLqyqaPsDR5X6c4diyrrN0LdZhMgltyOvKrQ/z
-	 8FN4ekYev7hozYoQHFUSEBqqdRoPGQfjBUU4aE45XLpPp2KxsI/ZRpsJN30mm1l8mb
-	 P1BW6DoJ60Fm9+Evj3DUD7m9h+Zg6LDi0Xyk8536eRwT3CRL3lJq1x0FMPErPPwnbs
-	 AGtjtMSLHAJQTKE7rGgtvCQ2ahYUZbUCwl/x7W4s2Jst6vpz8X1wxGD0HCcQBEKfB2
-	 iHupcrXViu7XRv0EPp/sGkv9RP4VIslhDKno6VwOsZc5JiOlO4goslDcnLdkXp7lZn
-	 lUkVsv07y+2lw==
-From: Jisheng Zhang <jszhang@kernel.org>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	Fri, 04 Dec 2026 14:56:44 +0000
+Received: by mail-wm1-x329.google.com with SMTP id 5b1f17b1804b1-4bb61185057so5898675e9.1
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 06:56:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amarulasolutions.com; s=google; t=1796396165; x=1797000965; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DTM8wwJTbAUFBmBwg1eWEYsP71OB56QK0T+laMHbup4=;
+        b=aEbHSvmdlEDhQ7dzlpJ3687FEILWv2QQD23nilVwh4a+DtbDUw+CWNCSds53rHSapU
+         pL6zKH8TTtEo2dhsiHVOeehpsj0fBSZOHNinbsFrwv5yImcczZb5hGgpQGHBXiBg8oi+
+         SqkaKtZQetJcjuHZS9Vx4VaZwvm4P/NBtd8ps=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796396165; x=1797000965;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DTM8wwJTbAUFBmBwg1eWEYsP71OB56QK0T+laMHbup4=;
+        b=zUORe82KSOmJp0QJORETzrRMyFmcAJwAIx+cEicIRex9PnWCPzmIYIOR1NCrWeAbbd
+         HgGWIoCYJ7EfmpBzgwTdSpzrnb/v3JYuUV8Qf1F8WDjy/xzR2LuRNhf2qtrFEg7K3uNf
+         7D5pJhlxMSazKsJfB9o/2Y+uRImk+YZ8Q4wdLi0699F7s4fruanUZ5HRQ/H9BX6FrH/Q
+         crPGBYc4ILEq3gbuWk1x3uMTtZam7j7MyVEEVyFdqlPBy/DpsUbaszrOSvIiX9Ow8CjR
+         ZB5ye5j3yGGm06TV2Gi8wukeiMkUAF5akd/vs2GKQQXs3kvzE7EPpzciwJAlL7DWpbCQ
+         PEvw==
+X-Forwarded-Encrypted: i=1; AL+hErHz5VungM1MYlXutycm2XU87k0TQiaEsj/BvdmoaNR5pEZJ9e3D9K2e2LpHfSFc/OCn8vdV7DtGAhZeI5OKOyuo@lists.infradead.org
+X-Gm-Message-State: APuU4Z9Eqh8EzHYKaQ8m/MvccAXzwfqUajvPHlOHoVmi5s2JWYja74Hn
+	5rCVlvCpwNHwh4rvCZHssP9osZucoh0G9adverNQJiWV0FtNfXvHkKkgNQLUszudcoU=
+X-Gm-Gg: AZFdTZcoKmL7CfUbTlBZuX8gKPBqk0laj8nNWnQG9LfmGfcnl/AaW+nTtl9rTmzgPkg
+	ThpjluMYjE0QFJ4q0/xL5rXZQiDk1vqrLSiEjM2nevfTqvrsQ66cNfd60V6AkNE2SZqnUsJHCSi
+	MNNXqKJYw8BtV1lVSeW2cz936SC7GavQXh04crEiIgFVL4oxi75OPvsptqKlCOy8dgWdP5PzuC2
+	70mPTD9ZuBS1imrV9VzAOmyru77GOo/ju/BAviOTMfkYtzpRqA8v/uBtL0cYONOhDp63Xttkcrk
+	fHsvaEUo7+4sHGNAr4aBSp+6b1WlG4xdVJw0tWq7K4RUZnYkmjg8I98CMwp24ZsECKW9Wn1E6If
+	VyLmcGlvbF7GFaLoSPRebL9gE3QHFk5E5ai0m4KG4kTv542t5xDG0vNvTGMMhxn49qOOVtSF1bm
+	OJ6CNSO/rJFtRQ6adgzLQshAo89K82IZ2EMbGh+kvbe/rklBCHQdLaZM5mLB51coNeWMH64w+dM
+	Rt9VZLjtvQ36GOyzPtrS3OShUbw9DE7/dHzNZL5chAYMB0rq0EhW0rMdM3rVNMkt4UjTF04C9lG
+	aYwQ87yJNAxELn+FkFZIpVVeEOJ0j1l1RuWZS2wkLOUP90zc6LaBlOmYg41h+TJM53GYW4MJw0y
+	NCkeokbY2O9S4unRRoh4/icTWc8TlkEEnuRwHfKhSL/frKIMbz3VFLk4woabRbtXjGv92FGiF+C
+	2BU+wqMtlPtxXXtIwRkUwIJu0Xug==
+X-Received: by 2002:a05:600c:621b:b0:4bb:a5e1:8288 with SMTP id 5b1f17b1804b1-4bbeb87c0damr44132565e9.6.1796396165044;
+        Fri, 04 Dec 2026 06:56:05 -0800 (PST)
+Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-14-29-58.business.telecomitalia.it. [79.14.29.58])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792besm155657755e9.4.2026.12.04.06.56.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 06:56:04 -0800 (PST)
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Cc: linux-stm32@st-md-mailman.stormreply.com,
+	linux-amarula@amarulasolutions.com,
+	michael@amarulasolutions.com,
 	linux-arm-kernel@lists.infradead.org,
-	richard.genoud@bootlin.com
-Subject: [PATCH net-next v5 2/2] net: stmmac: Add glue layer for Synaptics SL2610 SoC
-Date: Fri,  4 Dec 2026 23:28:36 +0800
-Message-ID: <20261204152836.31432-3-jszhang@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261204152836.31432-1-jszhang@kernel.org>
-References: <20261204152836.31432-1-jszhang@kernel.org>
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Luca Weiss <luca.weiss@fairphone.com>,
+	Michal Simek <michal.simek@amd.com>,
+	Sven Peter <sven@kernel.org>,
+	linux-kernel@vger.kernel.org
+Subject: [RESEND PATCH] arm64: defconfig: enable STM32 RTC driver
+Date: Fri,  4 Dec 2026 15:55:50 +0100
+Message-ID: <20261204145600.699013-1-dario.binacchi@amarulasolutions.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261204_065643_298720_CFB45EB2 
+X-CRM114-Status: UNSURE (   9.77  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -90,223 +119,33 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add dwmac glue driver to support the DesignWare-based GMAC controllers
-in the Synaptics SL2610 SoC.
+Enable the STM32 RTC driver as module. It is used on the
+STM32MP257F-EV1 board.
 
-Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+
 ---
- drivers/net/ethernet/stmicro/stmmac/Kconfig   |  11 ++
- drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
- .../net/ethernet/stmicro/stmmac/dwmac-syna.c  | 165 ++++++++++++++++++
- 3 files changed, 177 insertions(+)
- create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/Kconfig b/drivers/net/ethernet/stmicro/stmmac/Kconfig
-index c6559e749c0c..79ffebcaba0e 100644
---- a/drivers/net/ethernet/stmicro/stmmac/Kconfig
-+++ b/drivers/net/ethernet/stmicro/stmmac/Kconfig
-@@ -310,6 +310,17 @@ config DWMAC_SUN55I
- 	  stmmac device driver. This driver is used for A523/T527
- 	  GMAC200 ethernet controller.
- 
-+config DWMAC_SYNA
-+	tristate "Synaptics SL2610 DWMAC support"
-+	depends on OF && HAS_DMA && (ARCH_BERLIN || COMPILE_TEST)
-+	select MFD_SYSCON
-+	help
-+	  Support for the Synaptics SL2610 DesignWare Ethernet MAC glue.
-+	  This configures the PHY interface through the system controller.
-+
-+	  To compile this driver as a module, choose M here. The module
-+	  will be called dwmac-syna.
-+
- config DWMAC_THEAD
- 	tristate "T-HEAD dwmac support"
- 	depends on OF && (ARCH_THEAD || COMPILE_TEST)
-diff --git a/drivers/net/ethernet/stmicro/stmmac/Makefile b/drivers/net/ethernet/stmicro/stmmac/Makefile
-index b16a456b730e..d132353e9403 100644
---- a/drivers/net/ethernet/stmicro/stmmac/Makefile
-+++ b/drivers/net/ethernet/stmicro/stmmac/Makefile
-@@ -35,6 +35,7 @@ obj-$(CONFIG_DWMAC_STM32)	+= dwmac-stm32.o
- obj-$(CONFIG_DWMAC_SUNXI)	+= dwmac-sunxi.o
- obj-$(CONFIG_DWMAC_SUN8I)	+= dwmac-sun8i.o
- obj-$(CONFIG_DWMAC_SUN55I)	+= dwmac-sun55i.o
-+obj-$(CONFIG_DWMAC_SYNA)	+= dwmac-syna.o
- obj-$(CONFIG_DWMAC_THEAD)	+= dwmac-thead.o
- obj-$(CONFIG_DWMAC_ULTRARISC)	+= dwmac-ultrarisc.o
- obj-$(CONFIG_DWMAC_DWC_QOS_ETH)	+= dwmac-dwc-qos-eth.o
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-new file mode 100644
-index 000000000000..b2cb47c0d39e
---- /dev/null
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-@@ -0,0 +1,165 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Synaptics DWMAC platform driver
-+ *
-+ * Copyright (C) 2026 Synaptics Incorporated
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ *
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+#include <linux/module.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/of.h>
-+#include <linux/of_device.h>
-+#include <linux/of_net.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+
-+#include "stmmac_platform.h"
-+
-+#define CTL_PHY_INTF_SEL	GENMASK(4, 1)
-+#define CTL_PHY_INTF_RGMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RGMII)
-+#define CTL_PHY_INTF_RMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RMII)
-+
-+#define SYNA_RGMII0_CTRL	0xa18
-+#define SYNA_RGMII1_CTRL	0xa3c
-+#define SYNA_TW_PORT_CTRL	0xa04
-+#define SYNA_MDIO_MASTER_SEL	BIT(4)
-+
-+struct syna_dwmac {
-+	struct plat_stmmacenet_data *plat;
-+	struct regmap *regmap;
-+	u32 rgmii_ctl;
-+	struct device *dev;
-+};
-+
-+/* Only one MAC can provide the shared external MDIO bus. */
-+static unsigned long syna_mdio_claimed;
-+
-+static void syna_dwmac_release_mdio(void *data)
-+{
-+	clear_bit(0, &syna_mdio_claimed);
-+}
-+
-+static int syna_dwmac_claim_mdio(struct syna_dwmac *dwmac)
-+{
-+	if (!dwmac->plat->mdio_node ||
-+	    !of_device_is_available(dwmac->plat->mdio_node))
-+		return 0;
-+
-+	if (test_and_set_bit(0, &syna_mdio_claimed))
-+		return dev_err_probe(dwmac->dev, -EINVAL,
-+				     "Shared MDIO bus already claimed\n");
-+
-+	return devm_add_action_or_reset(dwmac->dev, syna_dwmac_release_mdio, NULL);
-+}
-+
-+static int syna_dwmac_set_phy_intf_sel(void *bsp_priv, u8 phy_intf_sel)
-+{
-+	struct syna_dwmac *dwmac = bsp_priv;
-+	u32 phyif;
-+
-+	switch (phy_intf_sel) {
-+	case PHY_INTF_SEL_RMII:
-+		phyif = CTL_PHY_INTF_RMII;
-+		break;
-+	case PHY_INTF_SEL_RGMII:
-+		phyif = CTL_PHY_INTF_RGMII;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	return regmap_update_bits(dwmac->regmap, dwmac->rgmii_ctl, CTL_PHY_INTF_SEL, phyif);
-+}
-+
-+static int syna_dwmac_init(struct device *dev, void *priv)
-+{
-+	struct syna_dwmac *dwmac = priv;
-+	u32 mdio_sel;
-+
-+	/* Only the MAC providing the shared MDIO bus selects its master. */
-+	if (!dwmac->plat->mdio_node ||
-+	    !of_device_is_available(dwmac->plat->mdio_node))
-+		return 0;
-+
-+	/* Interface-control offsets identify the hardware MAC, unlike aliases. */
-+	switch (dwmac->rgmii_ctl) {
-+	case SYNA_RGMII0_CTRL:
-+		mdio_sel = 0;
-+		break;
-+	case SYNA_RGMII1_CTRL:
-+		mdio_sel = SYNA_MDIO_MASTER_SEL;
-+		break;
-+	default:
-+		return dev_err_probe(dev, -EINVAL,
-+				     "Unknown Ethernet interface register %#x\n",
-+				     dwmac->rgmii_ctl);
-+	}
-+
-+	return regmap_update_bits(dwmac->regmap, SYNA_TW_PORT_CTRL,
-+				  SYNA_MDIO_MASTER_SEL, mdio_sel);
-+}
-+
-+static int syna_dwmac_probe(struct platform_device *pdev)
-+{
-+	struct stmmac_resources stmmac_res;
-+	struct plat_stmmacenet_data *plat;
-+	struct syna_dwmac *dwmac;
-+	int ret;
-+
-+	ret = stmmac_get_platform_resources(pdev, &stmmac_res);
-+	if (ret)
-+		return dev_err_probe(&pdev->dev, ret,
-+				     "failed to get resources\n");
-+
-+	plat = devm_stmmac_probe_config_dt(pdev, stmmac_res.mac);
-+	if (IS_ERR(plat))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(plat),
-+				     "dt configuration failed\n");
-+
-+	dwmac = devm_kzalloc(&pdev->dev, sizeof(*dwmac), GFP_KERNEL);
-+	if (!dwmac)
-+		return -ENOMEM;
-+
-+	dwmac->regmap = syscon_regmap_lookup_by_phandle_args(pdev->dev.of_node,
-+							     "syna,syscon", 1,
-+							     &dwmac->rgmii_ctl);
-+	if (IS_ERR(dwmac->regmap))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(dwmac->regmap),
-+				     "Failed to get syscon regmap\n");
-+
-+	dwmac->dev = &pdev->dev;
-+	dwmac->plat = plat;
-+	plat->bsp_priv = dwmac;
-+	plat->init = syna_dwmac_init;
-+	plat->set_phy_intf_sel = syna_dwmac_set_phy_intf_sel;
-+
-+	ret = syna_dwmac_claim_mdio(dwmac);
-+	if (ret)
-+		return ret;
-+
-+	return devm_stmmac_pltfr_probe(pdev, plat, &stmmac_res);
-+}
-+
-+static const struct of_device_id syna_dwmac_match[] = {
-+	{ .compatible = "syna,sl2610-dwmac" },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, syna_dwmac_match);
-+
-+static struct platform_driver syna_dwmac_driver = {
-+	.probe = syna_dwmac_probe,
-+	.driver = {
-+		.name = "syna-dwmac",
-+		.pm = &stmmac_pltfr_pm_ops,
-+		.of_match_table = syna_dwmac_match,
-+	},
-+};
-+module_platform_driver(syna_dwmac_driver);
-+
-+MODULE_AUTHOR("Jisheng Zhang <jszhang@kernel.org>");
-+MODULE_DESCRIPTION("Synaptics DWMAC platform driver");
-+MODULE_LICENSE("GPL");
+ arch/arm64/configs/defconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
+index 7b4985b29b21..40b5c4990c4e 100644
+--- a/arch/arm64/configs/defconfig
++++ b/arch/arm64/configs/defconfig
+@@ -1389,6 +1389,7 @@ CONFIG_RTC_DRV_BBNSM=m
+ CONFIG_RTC_DRV_IMX_SC=m
+ CONFIG_RTC_DRV_MT6397=m
+ CONFIG_RTC_DRV_XGENE=y
++CONFIG_RTC_DRV_STM32=m
+ CONFIG_RTC_DRV_TI_K3=m
+ CONFIG_RTC_DRV_RENESAS_RTCA3=m
+ CONFIG_RTC_DRV_MACSMC=m
+---
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+branch: arm64-defconfig-stm32-rtc
+
 -- 
-2.55.0
+2.43.0
 
 
