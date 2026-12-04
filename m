@@ -2,137 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9149606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 12:13:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DB29606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 12:17:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O3oALxRl;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BezckODp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lWQaRRMx;
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=DAeuKERD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=P1EBnaA5NhSO0u6NzrwKENDv3FnJpW+lByGFteqV73k=; b=O3oALxRlL3JHNTo3h0lH5EyzSF
-	J+hISaa2kZW8U2/3ABeRx7fn8x67bc/KEChopp5U4dEUGOVyqY2FNNdwrVPkrilZ+108Z80Mpo7Ib
-	FTWz2PGXVNsJA+Oto4g9/fca66rMaEsAIDvPXWvPOLasXCZ7yM62R+GJGaRMcTA+D6ltBoUX/Vikg
-	0PA+pITCaGDGjHAY81tdgnBVEShNOkNzF9DTTyKsW5oh/ucIVkAfiTZXmZnPhpVYZXpujaldAq1Vr
-	o8OdLY+2KWEdWJD9SipOs5+A/upGnY13CL5hl7PVM5xsJGwLnKlQxAJzKYpKv0Z5+DWfKxpQ7XT42
-	ePYIWVJQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Gd3N1k2S4prA5kSN2sm7N/HC+HNijR5CMy8rhTdGiPE=; b=lWQaRRMxJrooyj
+	8f2t8FbVlPKUPIOU+oNhzs5O4qI/in7CIy8NHOr9XvoUk7zG3zZT4JpxcpXhj4Lura8gXp4Vhagy2
+	19CXnIej40K3cMquM5nobt0NBayXBGaIoXSrx3ejumfKp4k/qy8VI92+SRpspYaf3xFUL7Ty8T8rJ
+	8Q5Mtiy636zKFzvFiVFSJ8Y9clP7RPKgPghANjdt3KBzX/Z0JekIsuBDm0Sa4vuLpda2O637BTJpR
+	8eA+j6Vv6uCEIMcEFyKTzOHewYZXp932FkmprwCBmoIhQ1ciNEtxpJuHOGxVRhK27VecEfsyTdGKZ
+	MIZfgotWrngZ6iCJ3OlQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZS9k-00000000EpO-1i6i;
-	Fri, 04 Dec 2026 12:12:52 +0000
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+	id 1xZSDr-00000000FKm-2r5O;
+	Fri, 04 Dec 2026 12:17:07 +0000
+Received: from mail-m155101.qiye.163.com ([101.71.155.101])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZS9M-00000000EoY-3uOI
+	id 1xZSDb-00000000FGu-0aFy
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 12:12:51 +0000
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BYm5W2008791;
-	Fri, 4 Dec 2026 12:12:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=P1EBnaA5NhSO0u6NzrwKENDv3FnJpW
-	+lByGFteqV73k=; b=BezckODpzIZ0ZCNJmJJR9w2KxkcZu9HEgPV35oiQWfb4/y
-	X7qxDtS4THHzr97H9UOFAhpq1P8/RBIOHUuEfFsLtNWkEnQE64wfGy0NN9p2t3zC
-	iI3hPOZ2+aIF8HKDIVsOlhVM90xQH4fjtKdNPUmDXWSBsv2I32etYT38/W+cD/7W
-	e4MDi71XBNsgdCouXlyLo/Hh07PykTaa2h3XIBVPsY3zrpm9utfadk7DJMtUqMiG
-	5qg4tdxwUBrUKicNmJazr4XD0QXret86cA/79eFWE5hN6dPsssR++3s4IFEhbM0C
-	AsWNTgEMe9lkwg7/ut1ZwW+YDN2TwPoZNJamjx0Q==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgesg65-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 12:12:03 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJMXa3436058;
-	Fri, 4 Dec 2026 12:12:02 GMT
-Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jb2wa5te1-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 12:12:02 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4CBwsa40173862
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 12:11:58 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A2E6A20043;
-	Fri,  4 Dec 2026 12:11:58 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A75C220040;
-	Fri,  4 Dec 2026 12:11:57 +0000 (GMT)
-Received: from osiris (unknown [9.111.44.9])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Fri,  4 Dec 2026 12:11:57 +0000 (GMT)
-Date: Fri, 4 Dec 2026 13:11:56 +0100
-From: Heiko Carstens <hca@linux.ibm.com>
-To: Steffen Eiden <seiden@linux.ibm.com>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
-        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Zenghui Yu <yuzenghui@huawei.com>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-        Andreas Grapentin <gra@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Janosch Frank <frankja@linux.ibm.com>,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>,
-        Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Friedrich Welter <fritz@linux.ibm.com>,
-        Gautam Gala <ggala@linux.ibm.com>,
-        Hariharan Mari <hari55@linux.ibm.com>,
-        Hendrik Brueckner <brueckner@linux.ibm.com>,
-        Nico Boehr <nrb@linux.ibm.com>,
-        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
-        Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>,
-        linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-        linux-s390@vger.kernel.org
-Subject: Re: [PATCH v4 14/25] s390: Query arm guest time
-Message-ID: <20261204121156.18582Ef1-hca@linux.ibm.com>
-References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
- <20261127-sysreg-v4-14-a6318d18aab5@linux.ibm.com>
+	Fri, 04 Dec 2026 12:17:00 +0000
+Received: from user.localdomain (unknown [223.80.110.101])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 572225163;
+	Fri, 4 Dec 2026 20:16:47 +0800 (GMT+08:00)
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+To: vkoul@kernel.org
+Cc: Frank.Li@kernel.org,
+	dmaengine@vger.kernel.org,
+	vz@mleia.com,
+	manabian@gmail.com,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v3 2/7] dmaengine: lpc18xx-dmamux: Use managed DMA router registration
+Date: Fri,  4 Dec 2026 20:16:25 +0800
+Message-Id: <20261204121630.1720746-3-202300460064@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261204121630.1720746-1-202300460064@mail.sdu.edu.cn>
+References: <20261204121630.1720746-1-202300460064@mail.sdu.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-sysreg-v4-14-a6318d18aab5@linux.ibm.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0OCBTYWx0ZWRfX1QEYh0KCfbjE
- ccj2XMPBeZb4AdFr+G4Y1OrX6iI/BHCRldZjryJJJYzoJJfB45lNwWz8z9QFH2Wx/1+WqCqsGo+
- ycSAQvMAOFJxD9mU4ELK0huT7DCZVfsR+ku5sJySs/Dv8aLM+gtuQ2T531axN3W2TFApVM8pBrl
- 8C7eW9pR50iclHEOZSzofzF/zDixnEtm8J3vwEYipnbzAlprxo8ys4QsoEAsGRHi1sPEwwPFeuk
- 0aViiUDKE3oVHWOxZTkjZQnIEdvlNGf5EZigTbX/RjezCPyIvPxJRtbnrkJP1PUSChNzOmz7H2W
- zEJ7aOuJuwBQwGocQlOeDML3uVHuS+N9MfnF3rHX5nahkB3Ai2vFtlYSzpZgojTZA80El2LqxJP
- M4V8I0mkv/nyhOHvIw+2DDFTCbPFtBeZcEz+P5kdXw/B9YQW7qBc33Dblb5gTgqSFTsm5y1+oJf
- XEzSWzHshSyFGKDhtDQ==
-X-Authority-Analysis: v=2.4 cv=Au17T+9P c=1 sm=1 tr=0 ts=6b12ae14 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
- a=uWn9gPdacVcoj6TliSEA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-GUID: pm2bCkwxdxggKdLIgDynPsKuNF_0KZJD
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0OCBTYWx0ZWRfX5yhxsSPXTi6N
- IhI8y1JZYdUTEfleyflxGOtSpYzy0ts1gG3uVT10jNFKV8oLHu2fzJNjNSpV1ZReeDnFPv/Pp0o
- qOkQya4kVI4jweJ65UTzovd4NMox7/o=
-X-Proofpoint-ORIG-GUID: pm2bCkwxdxggKdLIgDynPsKuNF_0KZJD
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 clxscore=1015 impostorscore=0 spamscore=0 phishscore=0
- priorityscore=1501 lowpriorityscore=0 bulkscore=0 suspectscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040048
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa240fc501703a2kunm1884b72141891
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTkJOVk1DSkxNS0wfSh5KTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
+	NDTFVKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=DAeuKERDH+MLKTgWpR6yAUPlv0BqT29l5MUxjUPRLWyxzUK60KGizdip1SJUf9bdSS5qXptvn8ZjW+vJK7zVljU8v3WddVJJiZA/zHiZpL2GLOuXSjKSnlAXrG659cIDuwXGStii1A4cdOvB/y9L0K8Vx+xu2IZpAS4domoc0Dw=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=Gd3N1k2S4prA5kSN2sm7N/HC+HNijR5CMy8rhTdGiPE=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_041240_004865_F2059595 
-X-CRM114-Status: GOOD (  16.53  )
-X-Spam-Score: -2.6 (--)
+X-CRM114-CacheID: sfid-20261204_041654_371946_58924133 
+X-CRM114-Status: GOOD (  10.15  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -143,53 +71,43 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FROM_LOCAL_DIGITS,
+	FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 03:22:17PM +0100, Steffen Eiden wrote:
-> Add functions to convert between ARM guest time (LSB0) and s390 host
-> time (MSB0) using new ptff function codes.
-> 
-> Co-developed-by: Nico Boehr <nrb@linux.ibm.com>
-> Signed-off-by: Nico Boehr <nrb@linux.ibm.com>
-> Co-developed-by: Andreas Grapentin <gra@linux.ibm.com>
-> Signed-off-by: Andreas Grapentin <gra@linux.ibm.com>
-> Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
-> ---
->  arch/s390/include/asm/timex.h | 53 +++++++++++++++++++++++++++++++++++++++++++
->  1 file changed, 53 insertions(+)
+The DMA router remains in the OF registry after its device-managed
+data is released. Use managed registration to remove the routing
+entry before the router data is freed.
 
-...
+This issue was found by our static analysis tool under development.
 
-> +/*
-> + * ptff_qagto() - Query Arm Guest Time Offset
-> + *
-> + * @physical_time: Arm guest physical time
-> + *
-> + * Converts the Arm guest physical time into the Arm guest time offset.
-> + *
-> + * The caller must ensure that this PTFF function is available,
-> + * before calling this function. The condition code is discarded.
-> + *
-> + * Return: Arm guest time offset
-> + */
-> +static inline u64 ptff_qagto(u64 physical_time)
+Fixes: e5f4ae84be74 ("dmaengine: add driver for lpc18xx dmamux")
+Cc: stable+noautosel@kernel.org # relies on new API
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Reviewed-by: Vladimir Zapolskiy <vz@mleia.com>
+Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+---
+ drivers/dma/lpc18xx-dmamux.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-FWIW, the above looks like proper kernel-doc.
-
-> +/*
-> + * ptff_qagpt() - Query Arm Guest Physical Time
-
-...
-
-This too. It might make sense to convert to "/**" to make that
-official when applying. Or leave it as it is.
-
-In any case:
-
-Acked-by: Heiko Carstens <hca@linux.ibm.com>
+diff --git a/drivers/dma/lpc18xx-dmamux.c b/drivers/dma/lpc18xx-dmamux.c
+index d3ff52195..0c6758c53 100644
+--- a/drivers/dma/lpc18xx-dmamux.c
++++ b/drivers/dma/lpc18xx-dmamux.c
+@@ -166,8 +166,9 @@ static int lpc18xx_dmamux_probe(struct platform_device *pdev)
+ 	dmamux->dmarouter.dev = &pdev->dev;
+ 	dmamux->dmarouter.route_free = lpc18xx_dmamux_free;
+ 
+-	return of_dma_router_register(np, lpc18xx_dmamux_reserve,
+-				      &dmamux->dmarouter);
++	return devm_of_dma_router_register(&pdev->dev, np,
++					   lpc18xx_dmamux_reserve,
++					   &dmamux->dmarouter);
+ }
+ 
+ static const struct of_device_id lpc18xx_dmamux_match[] = {
 
