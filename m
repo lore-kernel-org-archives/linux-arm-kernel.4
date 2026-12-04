@@ -2,107 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19236606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 16:00:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D993606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 16:01:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f4F5lw11;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iN10Rcy8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hTsuw3hf;
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=lDnUREhI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=s8uySvOujxHRqbMuS/XE26/YEZ0rIphncB8y2333cv4=; b=f4F5lw11mKI570
-	kfdVf3DwrPMV9RVS5eA2LG6Io3a+c72ZrundC4URoW6AgS53+N0Wuvw0kdB4XF+XKvJZUuzSjZcKy
-	5FyE5uosEpB8H/lhuTIPufIvfdHTB3E+4Vc0K2AgGB9whNDHujMjKmIFMQ2DXmr/D/HpRQ/jbdBmU
-	sQ0RtHGHGeQDS0m+thV2N0XvmdXN5vZ3cigku7l5hpzcGGGd6OUFhYlmr+pXKZlcXEKtnBqIdPjsU
-	VVo7oOs5xmvqDHUso69Kc5yeCbHracoNjOEU/vwhQE5I9tfcn6L7cTE3Kmg0I8O9Fvn54c6YFFiLb
-	WPmucUUJKuyupHIT+/IQ==;
+	List-Owner; bh=7IUFGO/J3uQTMtnkF/ZrUBvIF/uow7FGdS7QdTDQ7QU=; b=hTsuw3hfMYViLn
+	OO63zCGQ4NttwJp8fIVDDe5SzpVe4jfUdAYyIMVHXtqDGccsqktq21GcU7M5VfzzXUzQMGPd9XHWt
+	gy8r4qTNYlW9b9sMfC/TBOouEMXeT0tUK0K2z0aFtxLs0D43tDx6U6TCjeL03JEAqNsunBd2qYQ+X
+	tCT1BJJNTGgeRPhntFFwaBwGSMURYnSVJ/XfSWA7H+zNi6Xh2HVa2kImk+aLM25v9omBhoDDilUu1
+	gcUElulZ1UYRTMuB8ZrHTpaReacbv3BAmq6gZ8KWA9vPxa2B8jN4bewtLpfttb0q79xtvT8l9hYGO
+	rfDiCqoddoFOQzTY527A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZVhQ-00000000qpM-0LjV;
-	Fri, 04 Dec 2026 15:59:58 +0000
-Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
+	id 1xZVie-00000000rGG-1HRk;
+	Fri, 04 Dec 2026 16:01:08 +0000
+Received: from mail-yx1-xb136.google.com ([2607:f8b0:4864:20::b136])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZVhM-00000000qoY-07sN
+	id 1xZViT-00000000rDs-28Pe
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 15:59:50 +0000
-Received: by mail-pl1-x62d.google.com with SMTP id d9443c01a7336-2f07a960666so11147355ad.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 07:59:47 -0800 (PST)
+	Fri, 04 Dec 2026 16:01:06 +0000
+Received: by mail-yx1-xb136.google.com with SMTP id 956f58d0204a3-67ea52372f7so1941595d50.1
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 08:00:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796400056; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KZRkXsvglSN3cbU/Q5/juM+XTcFeUNHcr7P/9Wh8P4k+sFLhsjzrWbZeQoizGXMKln
+         oy0MMngRXFJlE1g23hYtRT35VCfe6cSQSFHHgyMJeohc7wjzZguyaSMRwJ2MP/76hZf7
+         de4gNP+W128Zup9gYWooEn7Zcn6wlL9vmBS3qTPvrloOtB0HpnykfT7sCHjxUxTWdckp
+         HyMX6/1toD+MIeb+YT5+VZb3z/vgCzHM85QUdkK6K+kbf/hfWZYTV1Unz1rnr2zR/cdf
+         sHQMbP7aPaz64k6egvkfZi1yiV+cTQObAL23fKzUlBykOk0C3UtrZ5v2Lv0VM/4uSjfp
+         9PYg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=7IUFGO/J3uQTMtnkF/ZrUBvIF/uow7FGdS7QdTDQ7QU=;
+        fh=8vKDEDJMgmQpp2MGWVcQFseEVogOfbnKE2OQGV5Ajew=;
+        b=SzH8SVcsXr1q8BJoqwhGr52k2jphSC9Ceh2cgS/1jEQ2Jh7FGjFFt+Z/NcokrOpgFo
+         NisMkjeHfaCszuU9PAELOLG4EgSQKg9YR2t8Eds3UO+cTaR0F/nlPaN6geEmCIqjwSde
+         pJ5+oy8Ry2O4VpzJGgRSQ6/ci4vbgtoL5AccG8bPp4JyOrmWJJR/IOo2byTHePUNj1N/
+         HBdSSgmF/IpBEbJ+1bFV1vYwdiFMuA/uLPX+Yj5BQHQm5LBkgJ+9Q1BokYpMPS7J9YfH
+         47Bn/UplnbLfQqoxht83oseAFSx3/ZOxaaT7fCgaFgsRnxgcT2Jpb1bj6OKyw/rjLBpD
+         X1Pg==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796399987; x=1797004787; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=amarulasolutions.com; s=google; t=1796400056; x=1797004856; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=s8uySvOujxHRqbMuS/XE26/YEZ0rIphncB8y2333cv4=;
-        b=iN10Rcy8WLMh3+chehks74oyXuppspmf3Q/hLY4zR3ZdfaWwt/NcqJCZGpfvDzCnIr
-         M77eTPeqXponhavCaYt8BtuuKPL/hK8d/H0IsZndQdWM7RM1pEkoqvdO3FEINwVcfgNG
-         WrVKl/tB7DRzx6yZa7+Lult7n2K6UlkPnWPXxMpb7kemBq47K70Z92PIhbSr8pKE1+qB
-         LhX65ZkMvwMAvQd3fZOv3VIRQl2BXdiJzJwFY6XdpLcuEqq/ojzqcLHCLasLh6bJiSLR
-         mVfAva96XzUkPSZb7CqolbH3IxKEWmcCalDx5STKXQk8rKvZP43MB1dgSNUsxUW5dTkw
-         iubQ==
+        bh=7IUFGO/J3uQTMtnkF/ZrUBvIF/uow7FGdS7QdTDQ7QU=;
+        b=lDnUREhIoPS6LxYytYS9QYTBVwuhunmNrDVVq+GARis4Ly/45ZGxUCyvccrojUbETY
+         8fXDaDEYjs94uXTD7BeBSLE+ButfXsdfVDWq0tS+rvDmxE9yZNCiC/8YkpbAfiXGdAmH
+         ypmdOhY+pSG4ag8jGuJgj3zEaYywepe360yb0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796399987; x=1797004787;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796400056; x=1797004856;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=s8uySvOujxHRqbMuS/XE26/YEZ0rIphncB8y2333cv4=;
-        b=iMj9gaddPn4gAy39tpfV91OiZip3RmhCdE/dhdhk/UkZuDG0GubI5tU2Nx6PpfU6ib
-         FanYXWEk4C4Lfr+crbfOEuYqjNmD1i0O60TRsYuVQzKlEjukfZR2QoS0fQGi4Q2BiwWG
-         e9GA2fMCYrPKR7rLWufAiCEMiUiUbVX0r232oBz1LndwZFfKcmfyCriLmbA/KAbap9Qp
-         6o5pj4ixVtT3NMbFIzGV52RyJ3eNEc7XgwbpSldrAMHiX+ZoCiEtbGn/8MBGPzTFFs5p
-         Ir84HSUv0/a10YkitpW/cQHi0fkSkMDYdJq9larR+phaHu9g8/uqH9qAV/4G4CyXtuw+
-         zDWA==
-X-Forwarded-Encrypted: i=1; AL+hErHiUn8W6mIOZwHcaLmZ/rQLAsEgKvd0Zs7JXYYrT7EZHMZSp3DnA2elFMAr2mMQ8HzmNDh90QV8fyFMSM+6lbJ3@lists.infradead.org
-X-Gm-Message-State: AB4q+uEOELzULEIfb4uN3aZ8YI8LsXc1LmimbeQ/Rf9zhI5O+1cDdR1S
-	ulW4OwicMQ8tDt1aR7EPSbMeAA9WNrr9D30UNwRdnmClZTOFQRugUNlK
-X-Gm-Gg: AZFdTZc1EdDDnD1z7xiOqfX7heTxdJmYQQj8Bitbk4QQaqDCm2cZ20MfzINtEesd/yZ
-	C79ez62ASU+5ZdDUJvRzWJavcK9ydD+atSA+EaQGQpAhfkmoD4RA3ihlzInjOsDIGGyotX8nUYL
-	dANKgW8RLAhTxh91lRXAI//dYZH8roxoq2VCqwZuzgNKIVZU2XO2Y9J+hF4uo4vaCok5x8WZNN5
-	WAoN44dJ32Vah+BSk55NCGaKpH/fbnA+et9ByxPjzpxJmEUfaqaqxwRiQxzcsLT7jk93VBO5vBi
-	sXJeKfGa0mOwGJ/7DPUfKDPG9/mfFzT2R/e1SK4H9sGLkT/FxlVPl+iqDpdIthBRKALjXl1ha6W
-	0TX16EDxbQVXkuqGwZxO1iV6TRCG0+aQVjGa9MukZaZ4vdAPfjdQo2TEuJnA6GbS/irgqLJaZ41
-	K61OnzSuFz4r+Exv9VAs86kga/0a43vwDSvzpPb5sS3MhZsHjsFtsR4rP3EXWC61yxJ/YTCJhf6
-	GeHGeEKJd+Sq7isrRzIVyLcabD0anmjWnIAYsjttIancvWokS4D2uXB6HK82oUh8sBdBkcUK1h2
-	ekAP3WP7StCKLSnOb7E0pEE=
-X-Received: by 2002:a17:903:1104:b0:2e6:1c21:158d with SMTP id d9443c01a7336-2f1ba224d2dmr26660375ad.50.1796399986878;
-        Fri, 04 Dec 2026 07:59:46 -0800 (PST)
-Received: from m3pro ([192.227.246.212])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7940772sm15021975ad.48.2026.12.04.07.59.41
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 07:59:46 -0800 (PST)
-From: Harry Bit <idleassetsd@gmail.com>
-To: Arnd Bergmann <arnd@arndb.de>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Drew Fustini <fustini@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	soc@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/9] arm64: phytium: add minimal PE2204 SoC and Phytium Pi V2.1 support
-Date: Fri,  4 Dec 2026 23:59:38 +0800
-Message-ID: <20261204155938.29156-1-idleassetsd@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <0791f7d3-67d7-4146-8f05-b70a7ece1a7f@app.fastmail.com>
-References: <20261204005905.29740-1-idleassetsd@gmail.com> <0791f7d3-67d7-4146-8f05-b70a7ece1a7f@app.fastmail.com>
+        bh=7IUFGO/J3uQTMtnkF/ZrUBvIF/uow7FGdS7QdTDQ7QU=;
+        b=1i6wwW7XQpI6wX7pv1gjSz0SpUscwrXBIy2TjXsKfL4PYmxRmFHMa+enGQWtf4es6s
+         RXnyiG1Po5L0Ho0PhuOSTkYmSD3s78NRGYk7cGWCGbR9FON2OCwpbXBtTF4r7fUf4QAq
+         BgtZ01XV/q83mDRimw77dGRGMcuSOLOpkUb962gs+lpfnsPHYLlfmcwSREVDQsv36ag5
+         6SQ0FHffJuF28AOJrcAa9cJMKbrZVhx/0zxlV6HetfVu7qqUiVV8rFhJ1QFKIcL5omIj
+         2HE6STbSUlWpe3GFJLHw/uCQMo48fj5BXhZscbXLbG0ZLLWVzk/NJBDNWewhsVMBktIM
+         e1aw==
+X-Forwarded-Encrypted: i=1; AL+hErFyp4uYLQOX7st4gZB0JYFVaTzTIv7KDazQmwUQ5prwhh7STMbgkdy/QjaiCvdEK/2zGZv8aUqHHkPlZslqe1rQ@lists.infradead.org
+X-Gm-Message-State: AB4q+uGtnT49yBbtDgc8NSSL7TfFOdN1emPm7t+sl/ONTcBJWkJGxfGG
+	T4DlcmntHWY2LZ5P+MGXso03bte/A7Q8t5n4q/sYqRV9XqkzVFjJW5fLdbc9L9kxCJiHRwUxAWk
+	LYGWBhUqF+vn/7iB3iZtB0VQmzjfW2BvF16xEzPeW+A==
+X-Gm-Gg: AZFdTZfUwUOFgxuiYzUyZXPkRelYfWDdpMMYWifAPUe/P+swagmFFqV+20uqw8G2++h
+	XN/4eKE2lSC6qQ4YwcdR+4czZRgfkFM256YNKTZT8iKPvxp+8zrIIOnp+DJV18iflnDxAHtlZrg
+	JyloK75alIgyuj15unkQ6EAfBYKToQflykhZ2wemGY7G/GOht5w2KX6e2p1dvnX5etD8ptlV+tj
+	sy4kUSnpBTvmseTCAzJP/QPqXBrd4YtFZ5Z+/sxjq8M+iKYO8ED7sA8A183Us4AEpHCL84M06kq
+	xIliCUbHWPI21pnHFoAfCK4WxdM9mLL+bGcQiFpeQq55cflkbZN4dIcOfrhf+Huhu0WeVtW5G5y
+	aGN4yZUXN361NfaKmcOSLAy3zCyjaBerVXFIVGVY2PezZ2f+FawgjXpyhtA86tOAjeQ==
+X-Received: by 2002:a05:690e:4806:b0:67d:af5f:44aa with SMTP id
+ 956f58d0204a3-67f6eca24d4mr720344d50.42.1796400055862; Fri, 04 Dec 2026
+ 08:00:55 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261122205136.138173-1-dario.binacchi@amarulasolutions.com> <CAPx+jO9kioaEq14zdqVRp--eqvwS87MG7j6Ztg30Xs91wdOEHw@mail.gmail.com>
+In-Reply-To: <CAPx+jO9kioaEq14zdqVRp--eqvwS87MG7j6Ztg30Xs91wdOEHw@mail.gmail.com>
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Date: Fri, 4 Dec 2026 17:00:43 +0100
+X-Gm-Features: Aa3M54r2BX2og24K0bBiYWOIP9bRqAGP_cqkM05agIE9TfXRppLFkKwjoaBBZ9U
+Message-ID: <CABGWkvqv3HEL+=-bd7XkWvW=05JjNmK7sZqt5vMtyPD-iUXYug@mail.gmail.com>
+Subject: Re: [PATCH v4 0/4] pmdomain: imx: Keep the domains left on by the bootloader
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Lucas Stach <l.stach@pengutronix.de>, 
+	linux-amarula@amarulasolutions.com, michael@amarulasolutions.com, 
+	Peng Fan <peng.fan@nxp.com>, Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
+	Jacky Bai <ping.bai@nxp.com>, Kees Cook <kees+treewide@kernel.org>, Marek Vasut <marex@denx.de>, 
+	Ming Qian <ming.qian@oss.nxp.com>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+	Shawn Guo <shawnguo@kernel.org>, =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+	Xu Yang <xu.yang_2@nxp.com>, bui duc phuc <phucduc.bui@gmail.com>, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_075948_097707_DF4E3794 
-X-CRM114-Status: GOOD (  16.90  )
+X-CRM114-CacheID: sfid-20261204_080057_652651_31092456 
+X-CRM114-Status: GOOD (  28.89  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -114,76 +121,95 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Arnd,
+Hi Ulf,
 
-Thank you for reviewing the series and for raising these concerns
-directly. I completely understand why you want to verify who is behind a
-new SoC submission before accepting it.
+On Thu, Nov 26, 2026 at 2:32=E2=80=AFPM Ulf Hansson
+<ulf.hansson@oss.qualcomm.com> wrote:
+>
+> On Sun, Nov 22, 2026 at 9:51=E2=80=AFPM Dario Binacchi
+> <dario.binacchi@amarulasolutions.com> wrote:
+> >
+> > The i.MX8M power domain drivers register all their domains as off.
+> > A domain left on by the bootloader, e.g. to show a splash screen, is
+> > then powered up again by its first consumer, which on the i.MX8MN
+> > turns the display off and hangs the system.
+> >
+> > This series reads the state of the domains from the hardware, so that
+> > the ones left on are kept on until their consumers have probed.
+> >
+> > The first patch fixes an error path of the blk-ctrl probe. The clocks
+> > held by the last patch are released at sync_state, so they stay on
+> > until all the consumers of the blk-ctrl have probed.
+> >
+> > Tested on i.MX8MN (BSH SMM S2 PRO).
+> >
+> > Changes in v4:
+> > - Register the power notifier before powering up the bus domain
+> >
+> > Changes in v3:
+> > - Add Reported-by and Closes tags
+> > - Drop the runtime PM reference synchronously in the probe error path
+> > - Keep the bus domain on while the state of the domains is read
+> > - Remove the domains before releasing their boot-on references
+> >
+> > Changes in v2:
+> > - New patch
+> > - Release the resources of the domains left on when the driver is
+> >   removed
+> > - Take the references once the probe can no longer be deferred
+> > - Clear the boot-on state when the domain is powered off
+> > - Release the references when the driver is removed
+> > - Rebase on the changes of the previous patch
+> >
+> > Dario Binacchi (4):
+> >   pmdomain: imx8m-blk-ctrl: Remove the power notifier on probe failure
+> >   pmdomain: imx: gpcv2: Keep the domains left on by the bootloader
+> >   pmdomain: imx8m-blk-ctrl: Keep the domains left on by the bootloader
+> >   pmdomain: imx8m-blk-ctrl: Hold boot-on domain clocks until sync_state
+> >
+> >  drivers/pmdomain/imx/gpcv2.c          |  77 ++++++++++++-
+> >  drivers/pmdomain/imx/imx8m-blk-ctrl.c | 156 ++++++++++++++++++++++++--
+> >  2 files changed, 223 insertions(+), 10 deletions(-)
+> >
+> > ---
+> > base-commit: d0f871bfb831705d9f55479f5b2b40f636ea7b16
+> > branch: imx-pmdomain-boot-on-v4
+> >
+> > --
+> > 2.43.0
+> >
+>
+> I started by applying patch1 for fixes and by adding a stable tag for
+> it. Deferring the remaining three to conclude on the reviews.
 
-On Fri, 04 Dec 2026 14:09:29 +0100, Arnd Bergmann wrote:
-> Can you tell us a bit about yourself, what your interest in this
-> platform is and what you plan to do for the remaining device drivers?
+Peng has now reviewed the remaining three patches too. Can they be
+picked up, or do you prefer a v5 with the collected tags?
 
-I am an independent developer working on hardware tools, embedded Linux,
-and application software. My GitHub account is:
-https://github.com/LHX369963
+Thanks and regards,
+Dario
 
-My email address was previously kept private on GitHub (and some older
-repositories were committed under a different address), which is why my
-name and email did not show up in web searches. My public repositories
-include STM32 firmware and PCB design (custom-psu-firmware), Linux
-USBTMC lab instrument CLIs (such as sds824-cli), PCB review tooling, and
-application software (BIT101-dev/BIT101-iOS).
+>
+> Kind regards
+> Uffe
 
-I am expanding into upstream Linux kernel development. I started working
-with the Phytium Pi V2.1 (PE2204) for a performance-oriented embedded
-development competition, forward-ported the vendor BSP to mainline Linux
-(v7.4-rc5), and test directly on my own V2.1 board with serial console
-and cold power-cycle boots. I also recently had my first upstream kernel
-fix applied to broonie/sound.git for-7.5 (commit e09a197917f5, "ASoC:
-es8316: fix MCLK_DIV clearing and 20dB mic boost routing").
 
-I intend to keep maintaining this platform long-term and submit the
-remaining device support incrementally by subsystem:
-1. Minimal bootable SoC and board support (this v3 series)
-2. Core platform infrastructure (pinctrl, GPIO, reset, I2C/MIO)
-3. Storage and connectivity (MMC/SDIO, Ethernet/MACB, USB)
-4. Audio, display, and multimedia drivers once cleaned up to upstream
-   standards
 
-> Do you have a git tree with a complete port that you maintain
-> somewhere?
-
-Yes. I maintain my current full v7.4-rc5 out-of-tree BSP patch queue
-(86 ordered patches with build/check tooling) here:
-https://github.com/LHX369963/phytiumpi-kernel-bsp
-
-It is a working development queue verified on my Phytium Pi V2.1 board,
-from which I am cleaning up and extracting drivers piece by piece for
-upstream submission.
-
-> Are any distros using that kernel?
-
-No. I run a standard Debian arm64 userspace on top of it on my
-Phytium Pi V2.1 board for testing, while Phytium provides older
-LTS-based Debian/Ubuntu vendor images.
-
-> Are you coordinating this with the maintainers of the
-> https://gitee.com/phytium_embedded/phytium-linux-kernel tree?
-
-Not yet. This has been an independent community effort based on their
-public GPL-2.0 tree (linux-6.6 branch). I would be glad to reach out to
-the Phytium kernel maintainers and CC them on future series if that
-helps coordinate upstreaming.
-
-Best regards,
-Harry Bit
+--=20
+Dario Binacchi
+Senior Embedded Software Engineer
+M. +39 328 0625246
+dario.binacchi@amarulasolutions.com
+=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
+=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
+Amarula Solutions SRL
+ Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
+info@amarulasolutions.com
+www.amarulasolutions.com
 
