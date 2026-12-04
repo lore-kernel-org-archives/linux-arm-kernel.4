@@ -2,82 +2,93 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8B57606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 04:45:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C8BE606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 05:05:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RcDNOEyy;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SK/WBn38
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=loa1Tcme;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=ix/ZjnS1;
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=rPKFfe0+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From:Reply-To:
+	Cc:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5PRs/i2tuPWnrnMo0DYTg62LfLn1rKNH28GRhrP+5Ck=; b=RcDNOEyyMp3Zml
-	AK178q1mSGPLX/J+31rBFN495rV2NjjLusLQfgXaOedycltMdOdR/YkPSSg94dmmRNozDT8KsA8+4
-	qN8nH6/ywzFv3pp3NU2yruVUroBKNXRkZ4NLX0jwwrYjZThjnosl5UvvPqCS1BJEaar9EIYrIKogJ
-	IGkAkfp50f3vPB/2Xsr4TEh6if/qlfYLwjDoj3qpuWlnPYhMjhN155uFMuqkf5BGZE/QdF07EBqxd
-	XZkL0NHznH8yGkqejHnSLS3h26J6mwWiEANBQYPOb/qB5YmFlm/uHvsrQA9WQPUcXkj7ok/HMf+kq
-	9mwHaq+hZ0QsYVL11D+g==;
+	List-Owner; bh=N6BQx84MEEj2HsIdH75co8gx9t98dorH/c+HU/2CpFs=; b=loa1TcmeCpYSCR
+	hBCtp/GlddlTDE87uB+tgiBj/Oz9UBSwGk3M1mv7CUXeihGivGH4OtECx5vL2tzhVcD3SnQh1vE3c
+	2AqT7L1zR3GQICjNkQ1JW4AMRI5J8NZidYeH5EUjrpCk7OUya4FepXySoIGgmKbtjyJJutAJPy9aZ
+	abFmf7iqUATAhfLGkvi/lxswGylvuvdSDDsAru6h44iY80rmnbxnfkI6Mr/PXLKr6fNUWK1UZSYno
+	M1xbkL1OI+akjtxPMFK/v5DTlCciOoDhZdVR3ItB98sz6r/Xu3sDZJsBj3xYxMMhMgzsdn0yMokjp
+	NhMNLbuLmzWoxZaD8c+g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZLA5-0000000GehF-1ciO;
-	Fri, 04 Dec 2026 04:44:45 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xZLTv-0000000Gg8y-2tw7;
+	Fri, 04 Dec 2026 05:05:27 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZL9q-0000000Geg3-3frB
+	id 1xZLTl-0000000Gg77-1abx
+	for linux-arm-kernel@bombadil.infradead.org;
+	Fri, 04 Dec 2026 05:05:07 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
+	:References:In-Reply-To:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:
+	Content-Type:Content-ID:Content-Description;
+	bh=N6BQx84MEEj2HsIdH75co8gx9t98dorH/c+HU/2CpFs=; b=ix/ZjnS1hs0UKmbAqscm1XPL4x
+	LbvS0VHdFw1sLYyawVcEoBgwXAZrlOPKw+5cxSV2XhN3wvprtB1Mo7EGGqkzEQqro4EvJKjmgtNAG
+	kLQrCYO1+4Zj/5qPUm99FmiYKJqfw3SoD54/ayv6yE7n3wkbEEL+H4IccwrgAkasqtu0GY8aJTQUG
+	1lD/axeBdVCpa/uSuR8SjsvL9JVpZ2+mujUBoMyOfqTqnguQWFBfz3WXmGx2RLJuTbUtAGHVa/1M8
+	qg0AXw8nwCAfnmjdeSb2YiW8jYeRDmrfvMrAGhKTWDUnukfKfPz0x0vHJvZkXtr8szFkyGwqnGRta
+	WtV+Aulg==;
+Received: from linux.microsoft.com ([13.77.154.182])
+	by desiato.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZLTg-0000000Dzgr-21eU
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 04:44:43 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4C1A1457D7
-	for <linux-arm-kernel@lists.infradead.org>; Fri,  4 Dec 2026 04:44:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26FA91F0093A
-	for <linux-arm-kernel@lists.infradead.org>; Fri,  4 Dec 2026 04:44:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796359470;
-	bh=5PRs/i2tuPWnrnMo0DYTg62LfLn1rKNH28GRhrP+5Ck=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=SK/WBn38dqB7gOr46EKn7y1HJRBWilffH/lT7NZ6YGP4nwe7icJAX3aGFLKe7uD/M
-	 BLEKztI+UrIRojKEIGjVDHAj+HkSOyAaJ3sorHF3mZOujwbeEV1TnBNaIs/CuD0a/j
-	 64AcKp63wN7BdgRYuGtMbnj/09wWCrV+7GBWCbVT5lsKQPHlIl+6JCWywalsMtzHle
-	 SSSKcmdkyYhIzoOsEgnfqH3HBzRGZr6mYaMUfjPgqeWRBT8e4dqG8lhXm3eJ1w1JG/
-	 F4jqCvfgSYrpTmupN/l4Zq5L/AOpt64c1cf1Z+RW0yca2G3XVC2Ot2OD5Zvd2E8HRu
-	 2qFI4oOzDGMvw==
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-921df7e7f36so7687166d6.3
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 20:44:30 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHcpkg34hYfsTAB7ErdNW3P6ivFjhxMLI+xXDFaQaoPL1XMRMDL6EUD/KfObM+txoNpo2t81I9TIaLsSq9jDjMS@lists.infradead.org
-X-Gm-Message-State: APuU4Z/tXxzi1h4iEMK8LMi5eZZPbNWFwm4H4E3eVc7PlLAtEBF73+oC
-	uPl7shCaailoJ/NRKfejAvvdqVR2x4Kcns++0lF5d1eFTuEZ5TIyj1Dfm5KIfx1/e56TrmfCChV
-	VaXtt0YvoXjtv8sqCQ7Zof8x3s1UylaM=
-X-Received: by 2002:a05:620a:468f:b0:949:6d95:f63a with SMTP id
- af79cd13be357-94a82f179e3mr137129485a.78.1796359469233; Thu, 03 Dec 2026
- 20:44:29 -0800 (PST)
+	Fri, 04 Dec 2026 05:05:04 +0000
+Received: from linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net (linux.microsoft.com [13.77.154.182])
+	by linux.microsoft.com (Postfix) with ESMTPSA id E1AF320B716D;
+	Thu,  3 Dec 2026 21:04:55 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com E1AF320B716D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796360695;
+	bh=N6BQx84MEEj2HsIdH75co8gx9t98dorH/c+HU/2CpFs=;
+	h=From:To:Subject:Date:In-Reply-To:References:From;
+	b=rPKFfe0+n4rG3qgSztfVq5K6NyBiRapedxXp/KTaTM5zyRIDxNLhBsTQGb/fT9Wi+
+	 4o/eor7M+eBJY/dZpGiGnELGU9CGe5teCDL9a5wp6tHqZznYO8ivSkFv0QpxdN7PfQ
+	 gJHYE9EpJzVQlWVjWLr1kdymQSQIDm3LuHYt4wvQ=
+From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+To: ptsm@linux.microsoft.com,
+	jassisinghbrar@gmail.com,
+	michal.simek@amd.com,
+	tanmay.shah@amd.com,
+	saeed.nowshadi@amd.com,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	ssengar@linux.microsoft.com,
+	tgopinath@linux.microsoft.com,
+	srivatsa@csail.mit.edu,
+	jay.buddhabhatti@amd.com,
+	gregkh@linuxfoundation.org,
+	radheys@amd.com
+Subject: [PATCH v3 4/5] soc: xilinx: Fix event manager CPU hotplug state cleanup
+Date: Thu,  3 Dec 2026 21:04:52 -0800
+Message-ID: <20261204050453.18005-5-ptsm@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261204050453.18005-1-ptsm@linux.microsoft.com>
+References: <20261204050453.18005-1-ptsm@linux.microsoft.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local>
- <20261202121150.15e37fc8@gandalf.local.home> <undine-1796261589185057774-8ff3144da289638c@undined.local>
- <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com> <undine-1796351292985256604-4bff1b4983af2813@undined.local>
-In-Reply-To: <undine-1796351292985256604-4bff1b4983af2813@undined.local>
-From: Song Liu <song@kernel.org>
-Date: Thu, 3 Dec 2026 20:44:17 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com>
-X-Gm-Features: Aa3M54qzHdML2ey9EJpKWSmcRDb7YjeeKZ4J0JhPJ36NEj4bYZhLLWKkE5YU6NM
-Message-ID: <CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com>
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, 
-	bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
-	tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, 
-	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, 
-	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, 
-	daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, 
-	kernel-team@meta.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+	aws-us-west-2-korg-listserv-alma10-1
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261204_050500_668791_939C5373 
+X-CRM114-Status: GOOD (  13.12  )
+X-Spam-Score: -2.5 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -88,85 +99,80 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
-	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Masami,
+On driver removal, the event manager removes the CPUHP_AP_ONLINE_DYN
+CPU hotplug state instead of its actual state. This can leave the event
+manager callbacks dangling. Use the actual CPU hotplug state during
+driver removal.
 
-On Thu, Dec 3, 2026 at 6:28=E2=80=AFPM Masami Hiramatsu (Google)
-<mhiramat@kernel.org> wrote:
-[...]
-> >
-> > Does this make sense?
->
-> Yes, I understand the livepatch issue you are describing: when a function
-> is marked `inline` without `__always_inline` and the compiler generates
-> an instance, the implicit `notrace` on `inline` prevents ftrace (and
-> thus ftrace-based livepatching) from patching that copy, so you have to
-> convert it to `__always_inline` or drop `inline` for such cases.
->
-> My concern is that modifying inline macros globally could lead to the
-> exclusion of inline function calls, including those within the internal
-> execution paths of ftrace and call-graph tracing, from tracing (via
-> `notrace`), thus there is a risk of the loss of protection against
-> recursive calls.
->
-> -----
-> For example, `tracing_gen_ctx()` / `tracing_gen_ctx_flags()` (called in
-> `function_test_events_call()` before `preempt_disable_notrace()` and the
-> recursion counter check) call `arch_local_save_flags()` and
-> `arch_irqs_disabled_flags()`, `trace_test_and_set_recursion()` reads
-> `current` via `current_thread_info()` before setting
-> `current->trace_recursion`, and `is_kernel_text()` (called by
-> `core_kernel_text()` in MIPS `prepare_ftrace_return()` before
-> `function_graph_enter()`) calls `in_gate_area_no_mm()`. Across
-> architectures without an objtool-like static check for `notrace`, any
-> remaining or future plain `static inline` helper on those paths can
-> break silently.
-> -----
->
-> Also, regarding your earlier question about `__switch_to()`:
->
-> > Hmm.. Do we really have the protection today? For example, on x86,
-> > __switch_to is marked with __notrace_funcgraph. But __switch_to
-> > calls switch_to_extra, which calls __switch_to_xtra, and __switch_to_xt=
-ra
-> > is actually traceable.  Is this a problem?
->
-> That is actually fine, because __notrace_funcgraph on __switch_to()
-> is specifically for function_graph's current->ret_stack tracking across
-> the current task switch, not general ftrace recursion.
->
-> In __switch_to(), raw_cpu_write(current_task, next_p) updates `current`:
-> if __switch_to() itself were graph-traced, entry would push the return
-> address onto prev_p->ret_stack while return would pop from
-> next_p->ret_stack. On the other hand, switch_to_extra() is called after
-> current_task has already switched to next_p, so `current` remains
-> next_p across both entry and exit of __switch_to_xtra().
-> This consistency is important for function graph tracer.
+Hotplug registration failures are also ignored, allowing probe to
+succeed without the callbacks needed to enable event interrupts on
+CPUs brought online later.
 
-Thanks for the explanation! I can understand the concern here.
+Fixes: c7fdb2404f66 ("drivers: soc: xilinx: add xilinx event management driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+Reviewed-by: Jay Buddhabhatti <jay.buddhabhatti@amd.com>
+Reviewed-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+---
+ drivers/soc/xilinx/xlnx_event_manager.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-> On the other hand, if notrace is removed from inline macro without static
-> verification, an un-inlined "inline" helper called from notrace or
-> ftrace pre-recursion paths has no such safeguard. That is why I believe
-> we need compile-time validation (similar to noinstr checks) before
-> changing inline globally.
+diff --git a/drivers/soc/xilinx/xlnx_event_manager.c b/drivers/soc/xilinx/xlnx_event_manager.c
+index f733dc42b3b1..e09a315b65a6 100644
+--- a/drivers/soc/xilinx/xlnx_event_manager.c
++++ b/drivers/soc/xilinx/xlnx_event_manager.c
+@@ -24,6 +24,7 @@ static DEFINE_PER_CPU_READ_MOSTLY(int, dummy_cpu_number);
+ 
+ static int virq_sgi;
+ static int event_manager_availability = -EACCES;
++static enum cpuhp_state hp_state;
+ 
+ /* SGI number used for Event management driver */
+ #define XLNX_EVENT_SGI_NUM	(15)
+@@ -625,8 +626,6 @@ static int xlnx_event_init_sgi(struct platform_device *pdev)
+ 
+ static void xlnx_event_cleanup_sgi(struct platform_device *pdev)
+ {
+-	cpuhp_remove_state(CPUHP_AP_ONLINE_DYN);
+-
+ 	on_each_cpu(xlnx_disable_percpu_irq, NULL, 1);
+ 
+ 	irq_clear_status_flags(virq_sgi, IRQ_PER_CPU);
+@@ -660,8 +659,14 @@ static int xlnx_event_manager_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	/* Setup function for the CPU hot-plug cases */
+-	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "soc/event:starting",
+-			  xlnx_event_cpuhp_start, xlnx_event_cpuhp_down);
++	hp_state = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
++				     "soc/event:starting",
++				     xlnx_event_cpuhp_start,
++				     xlnx_event_cpuhp_down);
++	if (hp_state < 0) {
++		xlnx_event_cleanup_sgi(pdev);
++		return hp_state;
++	}
+ 
+ 	ret = zynqmp_pm_register_sgi(sgi_num, 0);
+ 	if (ret) {
+@@ -670,6 +675,7 @@ static int xlnx_event_manager_probe(struct platform_device *pdev)
+ 		else
+ 			dev_err(&pdev->dev, "SGI %d registration failed, err %d\n", sgi_num, ret);
+ 
++		cpuhp_remove_state(hp_state);
+ 		xlnx_event_cleanup_sgi(pdev);
+ 		return ret;
+ 	}
+@@ -704,6 +710,7 @@ static void xlnx_event_manager_remove(struct platform_device *pdev)
+ 	if (ret)
+ 		dev_err(&pdev->dev, "SGI unregistration over TF-A failed with %d\n", ret);
+ 
++	cpuhp_remove_state(hp_state);
+ 	xlnx_event_cleanup_sgi(pdev);
+ 
+ 	event_manager_availability = -EACCES;
+-- 
+2.49.0
 
-However, it appears that we are using "inline" as "notrace", which
-seems wrong. IIUC, recursion avoidance is the requirement for the
-tracing subsystem, but "inline means notrace" applies to the whole
-kernel.
-
-Shall we review all the "inline" uses in the tracing subsystem, and
-add "notrace" to functions that cannot be traced. Then, we can
-remove notrace from "inline". Would this work? AFAICT, we may
-or may not need a static analysis tool for this.
-
-Thanks,
-Song
 
