@@ -2,81 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6852D606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 17:17:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1EE8606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 17:19:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eV23MKPg;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PhSX/jxZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BkSCKHvk;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqFLz15d
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mxBplWgQxTskP91sYdqrwPyEvqoweUhNLkQaBtmrQ1Q=; b=eV23MKPgILiDE+
-	6i841/uKNN22psrx9tY2f50P7IwQpJS0R0CMQrY/f1S+I3hPXaRDSKDXqVBMQ8GcYZulwSDCcv7NI
-	fRDrzDJW3m9+WyFF+K3RWJvGvCjraTJ1QMx2GslW25Wrvj9mstCaMIG/spFPlPTFneuTqx9fEYUZ4
-	rQTxtdM9GWTeVCezW6L8BU4/sFjKZvW2V0u8HxbjlV4gIpzRTXhUqo8XK7Ek8zA0ugHyUfT0u0FtI
-	JLEkXC6wpWNFxx3tEbnzEKdPlp4FjV6JG87wgssU25TFaxCOjW7ni+8uuk7+7t1PQeR+7UZSHeM2L
-	aP0m5bqCQupdq5UP80Ow==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=nqyenAU89yA5PuDCvBOp9b1ehsSsZn3B36SZQIlC1i0=; b=BkSCKHvkbdjAi9mKAeZZKGsn9X
+	THZbH8BW8lM9lKshr/XUH2Cs7J0q9J4mPFMmJRwNqzZZHCctFrgz9E1peBm6cnTo+4lKEv19DFy7g
+	GR6nxd8sJFyb7fj+U5HjlQc2BkPiG31bDuwjqv/0vrRWCJkkame3HHi0ZdBrukumgewNLurmFvKFJ
+	IPUf0ngHc7fsp7+m/W0psVEePTAm3Sz+2R9dL9Snfaf6E46oUHW1c7W2peop4hs4z1/1Ttm6QUIGW
+	BLvlKpV9msqP2cIcyJ6uSi/cF7GjNpnFXw4LdI/nP691EKJHpv0izcowMR9GabwrdjkYAgwjbQB6l
+	KNS3GoJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWu2-000000012YU-2erX;
-	Fri, 04 Dec 2026 17:16:58 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+	id 1xZWwb-000000012qe-1UUK;
+	Fri, 04 Dec 2026 17:19:37 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWtr-000000012X0-1Wg9
+	id 1xZWwZ-000000012p8-0LVj
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 17:16:57 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id A121BC026D8;
-	Fri,  4 Dec 2026 17:16:56 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B060D603C4;
-	Fri,  4 Dec 2026 17:16:44 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 599F911EA1834;
-	Fri, 04 Dec 2026 18:16:32 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796404599; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=mxBplWgQxTskP91sYdqrwPyEvqoweUhNLkQaBtmrQ1Q=;
-	b=PhSX/jxZVWayikqs6S2Wtve1ziaQ5U09DdTXMTtH5p6Tlzza2W0CsJBlFUS1m5bIGnP4sH
-	xKZVHhGNGPzsQF46sOP3qIkm9wZp8VR23KyjXG8woIFMXTtbqLjO3O3AndSmgKltoAqjTX
-	LGVx4kaIph9VclwnVZ63rHkhazxrSNeF6jhu1azJiDZiTrfnifcV8rAcDxrcpO7bZdkpoc
-	xy3MZ6FAY3E7msYFUkwM8UjcIF09OKYulmOvVNJh/cZt4+b3MIe8jihNiZ1o2fzpGLRtYF
-	j1N3WUgi9ZF2r6VCUUjYJC5zBoHGPmaZZtFnc4Js6EbbyPCkidGsvLcPTj0a+w==
-Message-ID: <d4eda519-290f-46c3-bb39-51428869ef23@bootlin.com>
-Date: Fri, 4 Dec 2026 18:16:31 +0100
+	Fri, 04 Dec 2026 17:19:35 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 4BD7961B2B;
+	Fri,  4 Dec 2026 17:19:34 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796404774;
+	b=WraG75jaVeOXUMR/DQaPrkCrZSzHi6J+QFoqVSDIbYBrP0J1s4vRa12ugxMLTHsHKe7X
+	 fDS7Yr4BtkQBaGSXjdAMUHHvrJPg7WcOwCNBDUCtKaVxrJ8+5p9JXMm1eBE388Jnqt/YJ
+	 RhV/nxImpRCM/H9PIJDdYm+ZMNOYKLPUSMCcjxl3UIO3rdee5ddKB3HPK2jGwE/nEhffd
+	 jXTU6kMO14ApJFVlXh24sr01h/bcaRZLtwSFEXfSbyuq8ny04HmUup6oZtUJPa9r2z/cn
+	 wsxleAATcWgrs7JqGnKW3BWI4qy4hNc8A1x1PQiq1ibISYO2oDGiVCeug2xmyyfzm0w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796404774;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nqyenAU89yA5PuDCvBOp9b1ehsSsZn3B36SZQIlC1i0=;
+	b=kdnw7mnK7ppRAwhtkgP76tybboOLTrNsVGLpiVxPUX8SqTjAM6Eov2vN3wTPQa+uTCbR
+	 UIHkLHckXpDB3DEH+NkZrM7HORJ9Iwmdou5anY2UamVQijdVNnvU2jzZIngZIkLAD67iT
+	 5ijpUMWNzm/1pf2OOYfRp2BdcWuIUeAkflIwc2l3sVop75aS7yQn+bDvlAX3pzw6eBtd7
+	 MsmgX9jjc+vfSETbgltP+yezIJwbS7YQSTzOkucKC6xiNUA4mopPITb06mRSg9V1MlVpS
+	 4IYaACGF+lmlrs7uuB76cTEAeQaWJee8lIgaChqo5SLlrur64t6vfTNh3443J41lKrQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 605CE1F00A06;
+	Fri,  4 Dec 2026 17:19:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796404774;
+	bh=nqyenAU89yA5PuDCvBOp9b1ehsSsZn3B36SZQIlC1i0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ZqFLz15dgDGS6h0dmGQXNwQN4CGchAdlGpWdmEn78c2w8VlwixM/tOz0KESU6qcWi
+	 vdFOj83MTRUgCjqyahZ6RaXfjNt1qLae1UpeRnfRoup+jpg/2S/tg1u5gxyKEtjZxb
+	 s+30qO8uBsKRirsIYz6o0hNnUN6P3ZADZVDRegr0ujSbXYJUdZiSblYb4W93b3QEU5
+	 bhx7dT2dZ+mQFZRrjeW9UIo+1wuoL9F1sENOYPdpjSTENOHh4vKeLq5ub3ZCtyT9u8
+	 ZvEsDkhay3NGr6Y4ZzxCVRNJ1JARGAaj0LWcCduZea/Bkfnwz+/8vnsavZXx5moWZ5
+	 AIVjHewc3jVoA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B2EEB4DBE6;
+	Fri,  4 Dec 2026 17:19:32 +0000 (UTC)
+From: Xuheng Li via B4 Relay <devnull+xuheng.cs.columbia.edu@kernel.org>
+Date: Fri, 04 Dec 2026 17:19:17 +0000
+Subject: [PATCH] KVM: arm64: vgic-v3: Use the minimal BPR for the emulated
+ active priority
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 2/2] net: stmmac: Add glue layer for Synaptics
- SL2610 SoC
-To: Jisheng Zhang <jszhang@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
- Heiner Kallweit <hkallweit1@gmail.com>, Russell King
- <linux@armlinux.org.uk>, "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>,
- Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- richard.genoud@bootlin.com
-References: <20261204152836.31432-1-jszhang@kernel.org>
- <20261204152836.31432-3-jszhang@kernel.org>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261204152836.31432-3-jszhang@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261204-vgic-v3-active-priority-v1-1-9ce5187224ce@cs.columbia.edu>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MSwqEMBBF0a1IjS3IR4V2K+LAjqX9JioVCTbBv
+ RscnsG9maIoJFJfZVJJiNi3AltXFH7TtgpjLiZnXGedaTitCJw8T+FEEj4Uu+L8c+uN9W0Xvh/
+ bUKkPlQXXex7G+34AN6RSp2kAAAA=
+X-Change-ID: 20261204-vgic-v3-active-priority-5301356cb914
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, Eric Auger <eric.auger@redhat.com>
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+ Xuheng Li <xuheng@cs.columbia.edu>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796404771; l=3171;
+ i=xuheng@cs.columbia.edu; s=20261028; h=from:subject:message-id;
+ bh=cXSoK0yLiAlnpzKeRMnlvIaBDuhjU/9BbwZIjg94KyU=;
+ b=hTtsf5AXv071hbUMzKbEb+24OG85OlWQIW7L0LMb1TiJAytNyicyIH/xlP0OJB64nPIuLGn5M
+ Zy5s2GHAm/xAFCHC0U82Eg93JRpzrb5uOFjGwSUaOZAyP/lPxLUYwnq
+X-Developer-Key: i=xuheng@cs.columbia.edu; a=ed25519;
+ pk=L1HVV+goqxYmEMO/OXakL6uf9isSpgk2QrLlFqyZ2Qs=
+X-Endpoint-Received: by B4 Relay for xuheng@cs.columbia.edu/20261028 with
+ auth_id=1349
+X-Original-From: Xuheng Li <xuheng@cs.columbia.edu>
 Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_091652_551969_94CE00AC 
-X-CRM114-Status: GOOD (  29.11  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -86,242 +115,95 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: xuheng@cs.columbia.edu
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+From: Xuheng Li <xuheng@cs.columbia.edu>
 
-On 12/4/26 16:28, Jisheng Zhang wrote:
-> Add dwmac glue driver to support the DesignWare-based GMAC controllers
-> in the Synaptics SL2610 SoC.
-> 
-> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
-> ---
->  drivers/net/ethernet/stmicro/stmmac/Kconfig   |  11 ++
->  drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
->  .../net/ethernet/stmicro/stmmac/dwmac-syna.c  | 165 ++++++++++++++++++
->  3 files changed, 177 insertions(+)
->  create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/Kconfig b/drivers/net/ethernet/stmicro/stmmac/Kconfig
-> index c6559e749c0c..79ffebcaba0e 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/Kconfig
-> +++ b/drivers/net/ethernet/stmicro/stmmac/Kconfig
-> @@ -310,6 +310,17 @@ config DWMAC_SUN55I
->  	  stmmac device driver. This driver is used for A523/T527
->  	  GMAC200 ethernet controller.
->  
-> +config DWMAC_SYNA
-> +	tristate "Synaptics SL2610 DWMAC support"
-> +	depends on OF && HAS_DMA && (ARCH_BERLIN || COMPILE_TEST)
-> +	select MFD_SYSCON
-> +	help
-> +	  Support for the Synaptics SL2610 DesignWare Ethernet MAC glue.
-> +	  This configures the PHY interface through the system controller.
-> +
-> +	  To compile this driver as a module, choose M here. The module
-> +	  will be called dwmac-syna.
-> +
->  config DWMAC_THEAD
->  	tristate "T-HEAD dwmac support"
->  	depends on OF && (ARCH_THEAD || COMPILE_TEST)
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/Makefile b/drivers/net/ethernet/stmicro/stmmac/Makefile
-> index b16a456b730e..d132353e9403 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/Makefile
-> +++ b/drivers/net/ethernet/stmicro/stmmac/Makefile
-> @@ -35,6 +35,7 @@ obj-$(CONFIG_DWMAC_STM32)	+= dwmac-stm32.o
->  obj-$(CONFIG_DWMAC_SUNXI)	+= dwmac-sunxi.o
->  obj-$(CONFIG_DWMAC_SUN8I)	+= dwmac-sun8i.o
->  obj-$(CONFIG_DWMAC_SUN55I)	+= dwmac-sun55i.o
-> +obj-$(CONFIG_DWMAC_SYNA)	+= dwmac-syna.o
->  obj-$(CONFIG_DWMAC_THEAD)	+= dwmac-thead.o
->  obj-$(CONFIG_DWMAC_ULTRARISC)	+= dwmac-ultrarisc.o
->  obj-$(CONFIG_DWMAC_DWC_QOS_ETH)	+= dwmac-dwc-qos-eth.o
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-> new file mode 100644
-> index 000000000000..b2cb47c0d39e
-> --- /dev/null
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-> @@ -0,0 +1,165 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Synaptics DWMAC platform driver
-> + *
-> + * Copyright (C) 2026 Synaptics Incorporated
-> + * Author: Jisheng Zhang <jszhang@kernel.org>
-> + *
-> + */
-> +
-> +#include <linux/bitfield.h>
-> +#include <linux/bitops.h>
-> +#include <linux/module.h>
-> +#include <linux/mfd/syscon.h>
-> +#include <linux/of.h>
-> +#include <linux/of_device.h>
-> +#include <linux/of_net.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/regmap.h>
-> +
-> +#include "stmmac_platform.h"
-> +
-> +#define CTL_PHY_INTF_SEL	GENMASK(4, 1)
-> +#define CTL_PHY_INTF_RGMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RGMII)
-> +#define CTL_PHY_INTF_RMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RMII)
-> +
-> +#define SYNA_RGMII0_CTRL	0xa18
-> +#define SYNA_RGMII1_CTRL	0xa3c
-> +#define SYNA_TW_PORT_CTRL	0xa04
-> +#define SYNA_MDIO_MASTER_SEL	BIT(4)
-> +
-> +struct syna_dwmac {
-> +	struct plat_stmmacenet_data *plat;
-> +	struct regmap *regmap;
-> +	u32 rgmii_ctl;
-> +	struct device *dev;
-> +};
-> +
-> +/* Only one MAC can provide the shared external MDIO bus. */
-> +static unsigned long syna_mdio_claimed;
+When the ICV_IAR{0,1}_EL1 trap emulation acknowledges an interrupt,
+__vgic_v3_set_active_priority() records its priority in
+ICH_AP{0,1}R<n>_EL2. It first masks the priority with the group's
+current binary point, using __vgic_v3_pri_to_pre(), and only then
+normalizes it with the minimal BPR value. The comment above the function
+says the priority is normalized using the minimal BPR value, and the
+architecture agrees: VirtualReadIAR0/1() set the bit for
+VPriorityGroup(Priority), the priority group for the minimum BPR (IHI
+0069H.b, 13.1.15 and 13.1.16).
 
-If another SoC with this glue comes up without that muxing logic but instead
-uses one mdio per MAC, this won't work anymore :) But I don't see another
-clean way of doing the validation, let's roll with this for now,
+With a guest BPR above the minimum, the emulation therefore sets the
+wrong bit. A guest that acknowledges a Group 1 SGI at priority 0x78 with
+ICC_BPR1_EL1 = 7 reads ICC_AP1R0_EL1 = 0x1 and ICC_RPR_EL1 = 0x0 with
+the trap enabled (kvm-arm.vgic_v3_group1_trap=1), where a GIC-600
+without the trap gives 0x8000 and 0x78. While that interrupt is active,
+the emulated running priority is the highest possible, so the guest
+takes no interrupt that the hardware would let preempt it.
 
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Normalize the priority itself, as the comment describes. The preemption
+check in __vgic_v3_read_iar() keeps using the current BPR.
 
-Maxime
+The fix and this message were drafted with an AI assistant (Claude) and
+reviewed by the submitter.
 
-> +
-> +static void syna_dwmac_release_mdio(void *data)
-> +{
-> +	clear_bit(0, &syna_mdio_claimed);
-> +}
-> +
-> +static int syna_dwmac_claim_mdio(struct syna_dwmac *dwmac)
-> +{
-> +	if (!dwmac->plat->mdio_node ||
-> +	    !of_device_is_available(dwmac->plat->mdio_node))
-> +		return 0;
-> +
-> +	if (test_and_set_bit(0, &syna_mdio_claimed))
-> +		return dev_err_probe(dwmac->dev, -EINVAL,
-> +				     "Shared MDIO bus already claimed\n");
-> +
-> +	return devm_add_action_or_reset(dwmac->dev, syna_dwmac_release_mdio, NULL);
-> +}
-> +
-> +static int syna_dwmac_set_phy_intf_sel(void *bsp_priv, u8 phy_intf_sel)
-> +{
-> +	struct syna_dwmac *dwmac = bsp_priv;
-> +	u32 phyif;
-> +
-> +	switch (phy_intf_sel) {
-> +	case PHY_INTF_SEL_RMII:
-> +		phyif = CTL_PHY_INTF_RMII;
-> +		break;
-> +	case PHY_INTF_SEL_RGMII:
-> +		phyif = CTL_PHY_INTF_RGMII;
-> +		break;
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +
-> +	return regmap_update_bits(dwmac->regmap, dwmac->rgmii_ctl, CTL_PHY_INTF_SEL, phyif);
-> +}
-> +
-> +static int syna_dwmac_init(struct device *dev, void *priv)
-> +{
-> +	struct syna_dwmac *dwmac = priv;
-> +	u32 mdio_sel;
-> +
-> +	/* Only the MAC providing the shared MDIO bus selects its master. */
-> +	if (!dwmac->plat->mdio_node ||
-> +	    !of_device_is_available(dwmac->plat->mdio_node))
-> +		return 0;
-> +
-> +	/* Interface-control offsets identify the hardware MAC, unlike aliases. */
-> +	switch (dwmac->rgmii_ctl) {
-> +	case SYNA_RGMII0_CTRL:
-> +		mdio_sel = 0;
-> +		break;
-> +	case SYNA_RGMII1_CTRL:
-> +		mdio_sel = SYNA_MDIO_MASTER_SEL;
-> +		break;
-> +	default:
-> +		return dev_err_probe(dev, -EINVAL,
-> +				     "Unknown Ethernet interface register %#x\n",
-> +				     dwmac->rgmii_ctl);
-> +	}
-> +
-> +	return regmap_update_bits(dwmac->regmap, SYNA_TW_PORT_CTRL,
-> +				  SYNA_MDIO_MASTER_SEL, mdio_sel);
-> +}
-> +
-> +static int syna_dwmac_probe(struct platform_device *pdev)
-> +{
-> +	struct stmmac_resources stmmac_res;
-> +	struct plat_stmmacenet_data *plat;
-> +	struct syna_dwmac *dwmac;
-> +	int ret;
-> +
-> +	ret = stmmac_get_platform_resources(pdev, &stmmac_res);
-> +	if (ret)
-> +		return dev_err_probe(&pdev->dev, ret,
-> +				     "failed to get resources\n");
-> +
-> +	plat = devm_stmmac_probe_config_dt(pdev, stmmac_res.mac);
-> +	if (IS_ERR(plat))
-> +		return dev_err_probe(&pdev->dev, PTR_ERR(plat),
-> +				     "dt configuration failed\n");
-> +
-> +	dwmac = devm_kzalloc(&pdev->dev, sizeof(*dwmac), GFP_KERNEL);
-> +	if (!dwmac)
-> +		return -ENOMEM;
-> +
-> +	dwmac->regmap = syscon_regmap_lookup_by_phandle_args(pdev->dev.of_node,
-> +							     "syna,syscon", 1,
-> +							     &dwmac->rgmii_ctl);
-> +	if (IS_ERR(dwmac->regmap))
-> +		return dev_err_probe(&pdev->dev, PTR_ERR(dwmac->regmap),
-> +				     "Failed to get syscon regmap\n");
-> +
-> +	dwmac->dev = &pdev->dev;
-> +	dwmac->plat = plat;
-> +	plat->bsp_priv = dwmac;
-> +	plat->init = syna_dwmac_init;
-> +	plat->set_phy_intf_sel = syna_dwmac_set_phy_intf_sel;
-> +
-> +	ret = syna_dwmac_claim_mdio(dwmac);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return devm_stmmac_pltfr_probe(pdev, plat, &stmmac_res);
-> +}
-> +
-> +static const struct of_device_id syna_dwmac_match[] = {
-> +	{ .compatible = "syna,sl2610-dwmac" },
-> +	{ /* sentinel */ }
-> +};
-> +MODULE_DEVICE_TABLE(of, syna_dwmac_match);
-> +
-> +static struct platform_driver syna_dwmac_driver = {
-> +	.probe = syna_dwmac_probe,
-> +	.driver = {
-> +		.name = "syna-dwmac",
-> +		.pm = &stmmac_pltfr_pm_ops,
-> +		.of_match_table = syna_dwmac_match,
-> +	},
-> +};
-> +module_platform_driver(syna_dwmac_driver);
-> +
-> +MODULE_AUTHOR("Jisheng Zhang <jszhang@kernel.org>");
-> +MODULE_DESCRIPTION("Synaptics DWMAC platform driver");
-> +MODULE_LICENSE("GPL");
+Fixes: 132a324ab62f ("KVM: arm64: vgic-v3: Add ICV_IAR1_EL1 handler")
+Signed-off-by: Xuheng Li <xuheng@cs.columbia.edu>
+---
+Tested under QEMU (TCG, nVHE host) with kvm-arm.vgic_v3_group1_trap=1:
+the guest above now reads 0x8000 and 0x78, as on the GIC-600, and both
+read 0x0 and 0xff again after its EOI.
+
+QEMU's own GICv3 virtual CPU interface, with the trap off, also reports
+0x1 and 0x0 for this guest, so it can't serve as the reference here. The
+GIC-600 numbers are from an AWS c6g.metal.
+---
+ arch/arm64/kvm/hyp/vgic-v3-sr.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/arch/arm64/kvm/hyp/vgic-v3-sr.c b/arch/arm64/kvm/hyp/vgic-v3-sr.c
+index 2dfb5ff9db57..ef8f003cd52f 100644
+--- a/arch/arm64/kvm/hyp/vgic-v3-sr.c
++++ b/arch/arm64/kvm/hyp/vgic-v3-sr.c
+@@ -669,14 +669,13 @@ static u8 __vgic_v3_pri_to_pre(u8 pri, u32 vmcr, int grp)
+  * matter what the guest does with its BPR, we can always set/get the
+  * same value of a priority.
+  */
+-static void __vgic_v3_set_active_priority(u8 pri, u32 vmcr, int grp)
++static void __vgic_v3_set_active_priority(u8 pri, int grp)
+ {
+-	u8 pre, ap;
++	u8 ap;
+ 	u32 val;
+ 	int apr;
+ 
+-	pre = __vgic_v3_pri_to_pre(pri, vmcr, grp);
+-	ap = pre >> __vgic_v3_bpr_min();
++	ap = pri >> __vgic_v3_bpr_min();
+ 	apr = ap / 32;
+ 
+ 	if (!grp) {
+@@ -752,7 +751,7 @@ static void __vgic_v3_read_iar(struct kvm_vcpu *vcpu, u32 vmcr, int rt)
+ 	lr_val &= ~ICH_LR_STATE;
+ 	lr_val |= ICH_LR_ACTIVE_BIT;
+ 	__gic_v3_set_lr(lr_val, lr);
+-	__vgic_v3_set_active_priority(lr_prio, vmcr, grp);
++	__vgic_v3_set_active_priority(lr_prio, grp);
+ 	vcpu_set_reg(vcpu, rt, lr_val & ICH_LR_VIRTUAL_ID_MASK);
+ 	return;
+ 
+
+---
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+change-id: 20261204-vgic-v3-active-priority-5301356cb914
+
+Best regards,
+-- 
+Xuheng Li <xuheng@cs.columbia.edu>
+
 
 
