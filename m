@@ -2,84 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E11606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 13:22:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 524FF606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 13:25:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tt6KSmfT;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ScvwkPum
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=My3p0WWX;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWGnyKCA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=djRi90zJqrTpE1/kmuMRgpynykkKAh9kcb12wouX6yQ=; b=tt6KSmfT1pfTyEXygIYbcZOzq/
-	eJJRJbMeEPTVBfEbt7z//Hfq6/N9CYuDjTi5huki5nx7FV888lylqWH1vZGOckQjDPMhic8V621sF
-	So/M6146Km/w532MXwn3pUMfhKPWHcKmFnPIm6DkcbXxMaaRg854t4/++/Gd91NQ6XN5FrtdBAOY+
-	20MOsa6Go+Db4hJcrxZsA159s9/5vtUxqWA9fJa+0Os9HSc3pJgIslLUApna+I+KXoCAl5UADFYK8
-	UeeOJPhFJeYNG2fkknXsEYKpFsynqh4izln9UbiJMNmLUOeHtaimLY+JpkLFnkC3kXDhWd/xoIQnl
-	w/Jja0xg==;
+	bh=qVD456jVBZpwc75lc7A377CohfoyFroYmPVNU+Slap4=; b=My3p0WWX11wVg7BzIERYtxViTO
+	pRnFsQlynilEvZ4mOMZQvdeP2atOFxSxa+XR6WcBoeoI+8Ysr5oK0twgWOITbPqsTooy+tQK3ZDup
+	EWqC8NIJpU00t0aqn9j9ppBwbixW3ZfpYxGg9gU5YArkRnttu64ZOHYW6SyJmtPmksA/yzJZsDm+3
+	5s9muDYHgcD1jB1UdgqJq/zvnrlJRiEPKRls2WlyEIc+gKG42RiBldXOsR+VC97rQ3h7wttnxZ4i5
+	BEr1Wbifj+E0sBtTMckxHDGR8a5v1LyKL7lZl4vuI+jm8jG9PC6r9Or1oeeB2xN3HyOS6dprPrCXa
+	qW4dFTUA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTF4-00000000NKU-040j;
-	Fri, 04 Dec 2026 13:22:26 +0000
-Received: from out-124.mta1.migadu.com ([2001:41d0:203:375::7c] helo=mta1.migadu.com)
+	id 1xZTHX-00000000NnO-3bJP;
+	Fri, 04 Dec 2026 13:24:59 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTEk-00000000NHl-3oIY
+	id 1xZTGT-00000000NiU-2PaT
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 13:22:24 +0000
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=djRi90zJqrTpE1/kmuMRgpynykkKAh9kcb12wouX6yQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796390524; v=1; x=1796995324;
- b=ScvwkPumu1ahAULF/DGT6zGq5tNo99kEHRDmfp5F3dmIBqGlRliUDcWsXHfwJjp7Y+6N/bbe
- uFsil+ca2CDvkiTfAy+Xgin1YxwPn/W0PISi9gFRyV9OrW0UC57QOc4kOV4u6wuc4gid/2B7ltA
- t+jnTdfUCUZlX9JSqfGgUoZA=
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id be558f15bd5e7f07;
-	Fri, 04 Dec 2026 13:22:04 +0000
-X-Mizu-Trace-ID: be558f15bd5e7f07
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c144eb2f43so6196e87.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 05:22:02 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGe2ewjdPesCnJvBxyXVqJdVc04cAwg5M8bSTrYVo7a81cF1/UoQL+kReJgyIJghVRE93gwJTF5lrge3YQWZStS@lists.infradead.org
-X-Gm-Message-State: APuU4Z/1AsUaiNEk0cyXp06mkT7qdhlr+qTdEYgNe8ehu7SzoWW1jN67
-	9A4MrjOOQRWaZGOTMUdAo6xXBFu20tQIzWFi4BqCaaGF/snq5eE4E6fKgql5JEOh0MqG/BNTUp9
-	n2HKtNzTrTY7nobBGezcHzdKVySo9YaZlOJf/sZ11
-X-Received: by 2002:a05:6512:39d4:b0:5c3:6c15:d7b3 with SMTP id
- 2adb3069b0e04-5c38536ac5dmr46010e87.7.1796390522128; Fri, 04 Dec 2026
- 05:22:02 -0800 (PST)
+	Fri, 04 Dec 2026 13:24:07 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id EF894463B5;
+	Fri,  4 Dec 2026 13:23:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 792FA1F00934;
+	Fri,  4 Dec 2026 13:23:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796390632;
+	bh=qVD456jVBZpwc75lc7A377CohfoyFroYmPVNU+Slap4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oWGnyKCA47pLHwej47onyd8yKSmDN3zII6kMLKQ5hKLI7cOCva8ZdYc/6are5/+wK
+	 nK7jkW9eHZ8hFIdV8YIeWlCjMSUYqi3UKe9GNQgdbUyjVagRtQiHFh6tqEtDeRMez7
+	 7uz9s2Rb1oBd5PI4cqQx0mHyNvsjWegu1NHiBt8pDoUYCoYsxHsH9vgjmPQs2OXibQ
+	 9EVxvyu2xykxToADILmAaguXVdSaw+4oIiwqm6LK8rvww36KTZ7GKbAvUX10pZjCbM
+	 Oh9sfSp4Ntkzq2wDCLOIycku6ajYmAHTtjLWIHloT+tu6iCGZd+yrwOEjdqevkW4sc
+	 nSnG94clgwjBQ==
+Date: Fri, 4 Dec 2026 07:23:50 -0600
+From: Rob Herring <robh@kernel.org>
+To: Jisheng Zhang <jszhang@kernel.org>
+Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	netdev@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH net-next v4 1/2] dt-bindings: net: Add Synaptics SL2610
+ DWMAC
+Message-ID: <20261204132350.GA2486400-robh@kernel.org>
+References: <20261202151531.28480-1-jszhang@kernel.org>
+ <20261202151531.28480-2-jszhang@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261204115725.45272-1-steven.price@arm.com> <20261204115725.45272-10-steven.price@arm.com>
-In-Reply-To: <20261204115725.45272-10-steven.price@arm.com>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Fri, 4 Dec 2026 13:21:25 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTwcm66yCAQW5OX0af+kVX9Nt_g1G7s17k81yDtp5i5e1g@mail.gmail.com>
-X-Gm-Features: Aa3M54oH8VtvBwKQZcvEzvgndMYxUCYPMNjP6GMoYf7GuRTt2RujEIOe_OfRxpA
-Message-ID: <CA+EHjTwcm66yCAQW5OX0af+kVX9Nt_g1G7s17k81yDtp5i5e1g@mail.gmail.com>
-Subject: Re: [PATCH v6 09/11] KVM: arm64: Select protected VM behaviour by VM flavour
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
-	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei <alexandru.elisei@arm.com>, 
-	Christoffer Dall <christoffer.dall@arm.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Kohei Enju <enju.kohei@fujitsu.com>
-Content-Type: text/plain; charset="UTF-8"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_052209_189208_6E398E55 
-X-CRM114-Status: UNSURE (   8.78  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202151531.28480-2-jszhang@kernel.org>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -90,26 +80,151 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 4 Dec 2026 at 11:58, Steven Price <steven.price@arm.com> wrote:
->
-> Use the VM flavour when choosing the stage-2 fault lock, fault memory
-> cache, pre-fault policy and ptdump visibility. This prepares these paths
-> for Realm VMs, whose stage-2 tables are managed outside the host.
->
-> Move the VM flavour helper outside the nVHE guard so the shared
-> fault-lock helpers can use it.
->
-> Signed-off-by: Steven Price <steven.price@arm.com>
+On Wed, Dec 02, 2026 at 11:15:30PM +0800, Jisheng Zhang wrote:
+> Describe the Synaptics SL2610 integration of DWMAC 5.20. The PHY
+> interface mode and the routing of the shared MDC/MDIO signals are
+> controlled through system-controller registers.
+> 
+> Add the compatible to the common DWMAC schema and show a PHY connected
+> to MAC1's MDIO bus in the example.
+> 
+> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+> ---
+>  .../devicetree/bindings/net/snps,dwmac.yaml   |   1 +
+>  .../bindings/net/syna,sl2610-dwmac.yaml       | 124 ++++++++++++++++++
+>  2 files changed, 125 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
 
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+Please fix sashiko issues.
 
-Cheers,
-/fuad
+> 
+> diff --git a/Documentation/devicetree/bindings/net/snps,dwmac.yaml b/Documentation/devicetree/bindings/net/snps,dwmac.yaml
+> index 69d88a9b1925..619c389d8838 100644
+> --- a/Documentation/devicetree/bindings/net/snps,dwmac.yaml
+> +++ b/Documentation/devicetree/bindings/net/snps,dwmac.yaml
+> @@ -120,6 +120,7 @@ properties:
+>          - sophgo,sg2044-dwmac
+>          - starfive,jh7100-dwmac
+>          - starfive,jh7110-dwmac
+> +        - syna,sl2610-dwmac
+>          - tesla,fsd-ethqos
+>          - thead,th1520-gmac
+>          - ultrarisc,dp1000-gmac
+> diff --git a/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+> new file mode 100644
+> index 000000000000..37f91fdfddb1
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+> @@ -0,0 +1,124 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/syna,sl2610-dwmac.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Synaptics SL2610 DesignWare Ethernet MAC
+> +
+> +maintainers:
+> +  - Jisheng Zhang <jszhang@kernel.org>
+> +
+> +description: |
+
+Don't need '|'.
+
+> +  The Ethernet controllers share one external MDC/MDIO interface. Only
+> +  one controller may contain an enabled MDIO child node, describing all
+> +  devices on the shared bus. Other controllers reference those devices
+> +  through phy-handle and omit or disable their MDIO child nodes.
+> +
+> +select:
+> +  properties:
+> +    compatible:
+> +      contains:
+> +        const: syna,sl2610-dwmac
+> +  required:
+> +    - compatible
+> +
+> +allOf:
+> +  - $ref: snps,dwmac.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    items:
+> +      - const: syna,sl2610-dwmac
+> +      - const: snps,dwmac-5.20
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  interrupt-names:
+> +    const: macirq
+> +
+> +  clocks:
+> +    items:
+> +      - description: MAC clock
+> +      - description: Peripheral register interface clock
+> +      - description: PTP reference clock
+> +
+> +  clock-names:
+> +    items:
+> +      - const: stmmaceth
+> +      - const: pclk
+> +      - const: ptp_ref
+> +
+> +  resets:
+> +    maxItems: 1
+> +
+> +  reset-names:
+> +    const: stmmaceth
+> +
+> +  power-domains:
+> +    maxItems: 1
+> +
+> +  syna,syscon:
+> +    $ref: /schemas/types.yaml#/definitions/phandle-array
+> +    items:
+> +      - items:
+> +          - description: Phandle to the SL2610 system controller.
+> +          - description: Offset of the Ethernet interface control register.
+> +    description:
+> +      Phandle and register offset used to configure the Ethernet PHY
+> +      interface mode.
+> +
+> +  phy-mode:
+> +    enum:
+> +      - rmii
+> +      - rgmii
+> +      - rgmii-id
+> +      - rgmii-rxid
+> +      - rgmii-txid
+> +
+> +required:
+> +  - compatible
+> +  - clocks
+> +  - clock-names
+> +  - syna,syscon
+> +  - phy-mode
+> +
+> +dependencies:
+> +  resets: [reset-names]
+
+It's a bit odd the reset is optional. Either the SoC has resets or it 
+doesn't.
+
+> +  reset-names: [resets]
+
+The core schemas cover this dependency.
+
+Rob
 
