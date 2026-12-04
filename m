@@ -2,74 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ABDC606A332
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 10:34:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68EF7606A691
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 10:34:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0KU9lkxM;
-	dkim=pass (1024-bit key) header.d=chaosmail.tech header.i=@chaosmail.tech header.a=rsa-sha256 header.s=mail header.b=l70GbpOg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=btqEhOC2;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=00neCh9u
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/MF7jP2EleemeVpvcIpTLKL8ddN/+QP9p6hyONiuaiQ=; b=0KU9lkxMmWEJ8b
-	bV6iX0PJj1sqaLzUVk5/ggoMMWtspyqWCYaquBIfqVU4BDRO9SXanwy8vktTJ+Nc0OBWHtq7Kok7D
-	SOtHZVO/DGoBQ6GEosLMZzIZXuurjZL134TGmN/iHtRtf/NVIbG67fwLNno838IDSlTGjQqPHooFV
-	CKjcoMK20HmG59zKHeKypblvCeVH8Gx88loUIy8CvWBAJNYNHUk5M+/yCvP6TCjbcrpMBcZJicuBz
-	2RHOdOMX9oDqBNP/ZkS9MEhcDi26umtWLjeUesQx3QU5uCmNb2mP0CLXmydHCMoejMUwKnX1n+6fH
-	pCtCcFqpBFEQAeMHb+xA==;
+	List-Owner; bh=50LCxLXq1ONz60+fBQWM97PfWNlYgnOXKUeuJz0wWmg=; b=btqEhOC2w5Cz7m
+	T76Koh2RQkjhhgCJ4vueVaTr92LVhCOFk5gQoLCZQRKo07OtLVlSduA8JZqPBm6JFeHnrA/+zfF60
+	0y58VyqhsrShLj3cZRIgBrszAedMWwOgGpICMHIu4SldqXmtZM6pSEDker/vINahnDsoVUXtF/btM
+	fgo1iqlV/CqvYaK5rQQSScuW3S94c1MzD6ecb3JDk/XuUxaMetwrGakCl0NZsiSC++tHNugZ7GIWM
+	HWOc3CYQcW4QkIzs+voGerFPmh+aIOWYQtX6YMTa1ghS1Af7IV241NWx3sYJilmjGrNpLCvzPC0i6
+	vsOq84ACskmGuL9FHQTA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZQcP-0000000Ha4X-2A52;
-	Fri, 04 Dec 2026 10:34:21 +0000
-Received: from chaosmail.tech ([77.81.229.115])
+	id 1xZQXx-0000000HYD9-0AoJ;
+	Fri, 04 Dec 2026 10:29:45 +0000
+Received: from mail-ot1-x32b.google.com ([2607:f8b0:4864:20::32b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZQcH-0000000HZyC-1xXE
+	id 1xZQXU-0000000HXmx-3EpE
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 10:34:16 +0000
-Received: by chaosmail.tech (Postfix) id C5F161C3130;
-	Fri, 04 Dec 2026 10:33:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chaosmail.tech;
-	s=mail; t=1796380440;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/MF7jP2EleemeVpvcIpTLKL8ddN/+QP9p6hyONiuaiQ=;
-	b=l70GbpOgpIs+fylF7gqaIk1KubCjVUm8tXnohKAx3v5zpYWUh/TJ6JkIeZAstzCJKKHnri
-	WJJsPkuNaR9Dh+HPP1Y80lXUMU3Lb4NQXMJ6g0xsHPNU6o0YDEVJDKiGvDnJz0flN5UJKE
-	+rHT325caVsZ0t1jlpLU5mQH0OGuM3s=
-From: Sasha Finkelstein <k@chaosmail.tech>
-Date: Fri, 04 Dec 2026 11:33:58 +0100
-Subject: [PATCH v10 2/2] usb: typec: tipd: Add sn201202x support
+	Fri, 04 Dec 2026 10:29:20 +0000
+Received: by mail-ot1-x32b.google.com with SMTP id 46e09a7af769-84a248254f4so511037a34.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 02:29:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796380156; x=1796984956; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=50LCxLXq1ONz60+fBQWM97PfWNlYgnOXKUeuJz0wWmg=;
+        b=00neCh9u5i4uoBCCC94sU4btTLagDi6a/hae9Ic+H0NqIUwAE3gReCewZf5srRS7KB
+         Z8iDHHsuGBYYC1RQVB0eqyhSWhf7WYN9ovqn/msLMM5WunLIkTDdG06kUgCMBW6b0r30
+         BWoBdVbfyj4KaPtJmxinyb+bAUVGVETCsXGFIoZrUHkfiaoFK/HaT2VRBhmHOtDBf7A7
+         /E3xnPVxZrnJxE1hcooNtGe/8xQ/tI+IU4YnJQXu8LhAFjtPOorvnw2+MBhNM5Wah7oj
+         ea57KUBgfzKN3Wn8hdGjuxwEyeuteO+F4gQinzP81M0neoV+7LXGk2PiHXrSE1aNjo48
+         b2kQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796380156; x=1796984956;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=50LCxLXq1ONz60+fBQWM97PfWNlYgnOXKUeuJz0wWmg=;
+        b=orT9b66A5RGeCWnZQPLC8Z1npsWZlCQsiBhZ1vMudjs21SAS6dpXF9eVdJQPzN1ljK
+         1rrxDbQNPar5PbUjoUCZE2J8R+VkMohvo2xvzSqKEVzGSbszx5OdYBWPd912NuwF2P6j
+         LPoNNJ7MZFBgSZvTHI286mPnE43bUTvBv01OlB5zkAeiNpq/nL6AHx3kLgPEZf40vDc6
+         TW+2F0tUWxLSRLyZ6wQn8LLfUesDqtKFmmi/bk+66izEHXHNzmRhBxwwoQU0ZbzW0IlD
+         Oc85a2AkO2Lg5QNjD8+WOD2X6pe1WzQ2Umbak9cMkDSZsIiBc80fXo7MOu/wwIQ+gV68
+         zAZg==
+X-Forwarded-Encrypted: i=1; AL+hErF+0g74+LUKg3bfkFhplsXHFXonhJOBdWI8KlZUrm5F/nM0dkSXOuYu2pLtnLaOslcaAUrLkVm1dhGrgZbVs/6p@lists.infradead.org
+X-Gm-Message-State: APuU4Z+UGItEAif+TuCFtYvnYnWE6uEgUGPqxSAJjTxSWR5dFQRCR/Fk
+	uwM/kZEtFsRpYbRx0P7nxZVEGgjMD/SCu76/wSj6juRQwk8W6QIrgL3P
+X-Gm-Gg: AZFdTZe2xEHLlOQPZ3JHKUwMvA33cgKahIJ7KLeA4QUKsagtpPvCZQ63uLjwKhTKrzh
+	MA/hKWYZU8TIHRixore0zIdxf8c7RRnaRYEnsX6WN+BQ7sNmfhoS4tWBKRRWAQ45ICNLlo6v7b+
+	sAMBVB4xqnwM6qAPCkVxFirO5IRY0LgRscGScLkxqQMNzoGTtMJ7TqzwPspYTCePt8Y21sjNGYr
+	5aVL+Rj7BxpmwI6FvpALyeJhB/wPk19CKNJ60DVuUq39hmPWQzT+JN16S27AQLshicPMmtqJxSH
+	HSY282pmwS3uGNILxyc1qXXfGGhPN9c+41M8yI6JIyG6njlXVGDwjd3DZ47LOPxpq9d82yApkao
+	ZLLpssWRaKzA3ziYFFR3pfcca+P+yDCjP33cvldEA60cSlr5tHbvu++S3yQCHgFxd4raPBe16RA
+	x/mWbnYjdQuO9Pmwpbqfi0NQM3GIBOInDe0WfcXfdCx8+J6D2xpzS9j+vivWDr0a9sEk+S6Hjj4
+	/fFPWdKZysh21sd5AYIbh+dSq3gr+hWtlQ8fjxHspSvgE1nlLNZvKUGID/SfxEz0vW5bEMTF2hj
+	NxbUJaYTTeCsNrN1Ei9f4f7QqUu08kQXw0pKbBQu8xylLe/yTVFX52mon1YjlIBsQTXxNMSBtMz
+	xXZlcO5/PJl72m1ncKTszKl/FLAlRYmP7ZAUA+9IxSLgy7BlrWW+1diHfFrFFg5ygkmO/MBkRZl
+	2S60O0wl1Yj6EE0IGAugWNOSOdoDGTxsvJtj9VTqAswpX7zte/qKVcFPpCIW/KwpPR272eYonqh
+	hU=
+X-Received: by 2002:a05:6830:348a:b0:862:c685:84bf with SMTP id 46e09a7af769-863f892762amr1483240a34.4.1796380155767;
+        Fri, 04 Dec 2026 02:29:15 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f81fad14sm1747533a34.9.2026.12.04.02.29.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 02:29:15 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Fri, 04 Dec 2026 03:28:52 -0700
+Subject: [PATCH v10 07/11] dt-bindings: serial: snps-dw-apb-uart: add
+ Allwinner H616
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-tipd-ace3-v10-2-1b85a2c8501d@chaosmail.tech>
-References: <20261204-tipd-ace3-v10-0-1b85a2c8501d@chaosmail.tech>
-In-Reply-To: <20261204-tipd-ace3-v10-0-1b85a2c8501d@chaosmail.tech>
-To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
+Message-Id: <20261204-submit-h616-uart-fifo-v1-v10-7-1a9fb4f79635@gmail.com>
+References: <20261204-submit-h616-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com>
+In-Reply-To: <20261204-submit-h616-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
- linux-usb@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Sasha Finkelstein <k@chaosmail.tech>, 
- Alyssa Milburn <amilburn@zall.org>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796380438; l=13157;
- i=k@chaosmail.tech; s=20241124; h=from:subject:message-id;
- bh=Nhv35U59AuF/0Re+JNXRIPGLnqRIuDC2pO8/L59qA4c=;
- b=468lQflq/yNW9NvGkq4I+mPaX5hJ35LhKd+oZ6FVAIPtr7HA5lRnbcWn+776rW+tJR4mE0ybC
- Ftrh4xyS96QD74/giAcUrn3XcyHgwyW1XNt0vMg/GXY73qm3dWWS/vo
-X-Developer-Key: i=k@chaosmail.tech; a=ed25519;
- pk=aSkp1PdZ+eF4jpMO6oLvz/YfT5XkBUneWwyhQrOgmsU=
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, James Hilliard <james.hilliard1@gmail.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_023415_217903_E4C774A9 
-X-CRM114-Status: GOOD (  25.10  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261204_022916_848182_A9B3757A 
+X-CRM114-Status: UNSURE (   9.57  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,465 +115,41 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add support for sn201202x (aka ACE3), a tipd variant that uses a very
-similar register map, that is exposed over a "logical register"
-interface on the SPMI bus.
+The H616 UART has 256-byte transmit and receive FIFOs, but its DesignWare
+component parameter register does not report the FIFO depth. Its optional
+register layout also differs from the generic DesignWare integration.
 
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Co-developed-by: Alyssa Milburn <amilburn@zall.org>
-Signed-off-by: Alyssa Milburn <amilburn@zall.org>
-Reviewed-by: Sven Peter <sven@kernel.org>
-Signed-off-by: Sasha Finkelstein <k@chaosmail.tech>
+Add a specific compatible to identify this fixed configuration, retaining
+snps,dw-apb-uart as a fallback.
+
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- MAINTAINERS                       |   1 +
- drivers/usb/typec/Makefile        |   1 +
- drivers/usb/typec/tipd/Kconfig    |  13 ++
- drivers/usb/typec/tipd/Makefile   |   3 +
- drivers/usb/typec/tipd/core.c     |  22 +++
- drivers/usb/typec/tipd/spmi.c     | 303 ++++++++++++++++++++++++++++++++++++++
- drivers/usb/typec/tipd/tps6598x.h |   9 ++
- 7 files changed, 352 insertions(+)
+ Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 0d035cea83ed..9a3fbebda5a3 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -2766,6 +2766,7 @@ F:	drivers/soc/apple/*
- F:	drivers/spi/spi-apple.c
- F:	drivers/spmi/spmi-apple-controller.c
- F:	drivers/usb/dwc3/dwc3-apple.c
-+F:	drivers/usb/typec/tipd/spmi.c
- F:	drivers/video/backlight/apple_dwi_bl.c
- F:	drivers/watchdog/apple_wdt.c
- F:	include/dt-bindings/interrupt-controller/apple-aic.h
-diff --git a/drivers/usb/typec/Makefile b/drivers/usb/typec/Makefile
-index abe59dfd003d..69b1ee98fff1 100644
---- a/drivers/usb/typec/Makefile
-+++ b/drivers/usb/typec/Makefile
-@@ -6,6 +6,7 @@ obj-$(CONFIG_TYPEC)		+= altmodes/
- obj-$(CONFIG_TYPEC_TCPM)	+= tcpm/
- obj-$(CONFIG_TYPEC_UCSI)	+= ucsi/
- obj-$(CONFIG_TYPEC_TPS6598X)	+= tipd/
-+obj-$(CONFIG_TYPEC_SN201202X)	+= tipd/
- obj-$(CONFIG_TYPEC_ANX7411)	+= anx7411.o
- obj-$(CONFIG_TYPEC_FUSB15201)	+= fusb15201.o
- obj-$(CONFIG_TYPEC_HD3SS3220)	+= hd3ss3220.o
-diff --git a/drivers/usb/typec/tipd/Kconfig b/drivers/usb/typec/tipd/Kconfig
-index c87cbe6109ca..9b45b0549708 100644
---- a/drivers/usb/typec/tipd/Kconfig
-+++ b/drivers/usb/typec/tipd/Kconfig
-@@ -14,3 +14,16 @@ config TYPEC_TPS6598X
- 
- 	  If you choose to build this driver as a dynamically linked module, the
- 	  module will be called tps6598x.ko.
-+
-+config TYPEC_SN201202X
-+	tristate "TI SN201202x USB Power Delivery controller support"
-+	depends on SPMI
-+	select REGMAP
-+	select TYPEC_TPS6598X_CORE
-+	help
-+	  Say Y here to enable support for SN201202x, a TPS6598x variant
-+	  that uses SPMI as a host bus, and is found on Apple devices starting
-+	  from the M3 series.
-+
-+	  If you choose to build this driver as a dynamically linked module, the
-+	  module will be called sn201202x.ko.
-diff --git a/drivers/usb/typec/tipd/Makefile b/drivers/usb/typec/tipd/Makefile
-index c741bf44f52f..6f5ebc1e1a5f 100644
---- a/drivers/usb/typec/tipd/Makefile
-+++ b/drivers/usb/typec/tipd/Makefile
-@@ -7,3 +7,6 @@ tps6598x-core-$(CONFIG_TRACING)		+= trace.o
- 
- obj-$(CONFIG_TYPEC_TPS6598X)		+= tps6598x.o
- tps6598x-y				:= i2c.o
-+
-+obj-$(CONFIG_TYPEC_SN201202X)		+= sn201202x.o
-+sn201202x-y				:= spmi.o
-diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
-index 69e0f1f9b496..92fd4bc363fd 100644
---- a/drivers/usb/typec/tipd/core.c
-+++ b/drivers/usb/typec/tipd/core.c
-@@ -1981,11 +1981,33 @@ static const struct tipd_data tipd_tps25750_data = {
- 	.connect = tps6598x_connect,
- };
- 
-+static const struct tipd_data tipd_sn201202x_data = {
-+	.irq_handler = cd321x_interrupt,
-+	.irq_mask1 = APPLE_CD_REG_INT_POWER_STATUS_UPDATE |
-+		     APPLE_CD_REG_INT_DATA_STATUS_UPDATE |
-+		     APPLE_CD_REG_INT_PLUG_EVENT,
-+	.tps_struct_size = sizeof(struct sn201202x),
-+	.no_mode_control = true,
-+	.remove = cd321x_remove,
-+	.register_port = cd321x_register_port,
-+	.unregister_port = cd321x_unregister_port,
-+	.trace_data_status = trace_cd321x_data_status,
-+	.trace_power_status = trace_tps6598x_power_status,
-+	.trace_status = trace_tps6598x_status,
-+	.init = cd321x_init,
-+	.read_data_status = cd321x_read_data_status,
-+	.read_power_status = tps6598x_read_power_status,
-+	.reset = cd321x_reset,
-+	.switch_power_state = cd321x_switch_power_state,
-+	.connect = cd321x_connect,
-+};
-+
- const struct tipd_data *tipd_hw_variants[] = {
- 	[TIPD_VARIANT_CD321X] = &tipd_cd321x_data,
- 	[TIPD_VARIANT_TPS6598X] = &tipd_tps6598x_data,
- 	[TIPD_VARIANT_TPS66993] = &tipd_tps66993_data,
- 	[TIPD_VARIANT_TPS25750] = &tipd_tps25750_data,
-+	[TIPD_VARIANT_SN201202X] = &tipd_sn201202x_data,
- };
- EXPORT_SYMBOL_GPL(tipd_hw_variants);
- 
-diff --git a/drivers/usb/typec/tipd/spmi.c b/drivers/usb/typec/tipd/spmi.c
-new file mode 100644
-index 000000000000..8c6c97b0b3e2
---- /dev/null
-+++ b/drivers/usb/typec/tipd/spmi.c
-@@ -0,0 +1,303 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#include <linux/interrupt.h>
-+#include <linux/of_device.h>
-+#include <linux/of_irq.h>
-+#include <linux/regmap.h>
-+#include <linux/spmi.h>
-+
-+#include "tps6598x.h"
-+
-+#define tps_to_sn(tps) container_of_const((tps), struct sn201202x, cd.tps)
-+
-+static int regmap_sn201202x_select_reg(struct spmi_device *sdev, u8 reg)
-+{
-+	int err;
-+	u8 val;
-+	bool warned = false;
-+	int attempts = 5;
-+	struct tps6598x *tps = spmi_device_get_drvdata(sdev);
-+	struct sn201202x *sn = tps_to_sn(tps);
-+
-+	if (reg >= 0x80) {
-+		WARN_ON(1);
-+		return -EINVAL;
-+	}
-+	reinit_completion(&sn->select_completion);
-+	err = spmi_register_zero_write(sdev, reg);
-+	if (err)
-+		return err;
-+
-+	if (!wait_for_completion_timeout(&sn->select_completion, msecs_to_jiffies(100)))
-+		return -ETIMEDOUT;
-+
-+	while (--attempts) {
-+		err = spmi_register_read(sdev, 0, &val);
-+		if (err)
-+			return err;
-+		if (val == (reg | 0x80)) {
-+			if (!warned) {
-+				dev_warn(tps->dev,
-+					 "Got interrupt but selection not complete?\n");
-+				warned = true;
-+			}
-+			msleep(20);
-+			continue;
-+		}
-+		if (val == reg)
-+			return 0;
-+		return -EIO;
-+	}
-+
-+	return -EIO;
-+}
-+
-+static int regmap_sn201202x_read(void *context,
-+				 const void *reg, size_t reg_size,
-+				 void *val, size_t val_size)
-+{
-+	int err;
-+	unsigned int offset = 0x20;
-+	size_t len;
-+	u8 addr;
-+
-+	if (reg_size != 1) {
-+		WARN_ON(1);
-+		return -EINVAL;
-+	}
-+	if (val_size > 0x40) {
-+		WARN_ON(1);
-+		return -EINVAL;
-+	}
-+
-+	addr = *(u8 *)reg;
-+
-+	err = regmap_sn201202x_select_reg(context, addr);
-+	if (err)
-+		return err;
-+
-+	while (val_size) {
-+		len = min_t(size_t, val_size, 16);
-+		err = spmi_ext_register_read(context, offset, val, len);
-+		if (err)
-+			return err;
-+		offset += len;
-+		val += len;
-+		val_size -= len;
-+	}
-+
-+	return 0;
-+}
-+
-+static int regmap_sn201202x_write(void *context, const void *data,
-+				  size_t count)
-+{
-+	int err = 0;
-+	unsigned int offset = 0xa0;
-+	size_t len;
-+	u8 addr;
-+
-+	if (count < 1) {
-+		WARN_ON(1);
-+		return -EINVAL;
-+	}
-+
-+	addr = *(u8 *)data;
-+	data += 1;
-+	count -= 1;
-+
-+	if (count > 0x40) {
-+		WARN_ON(1);
-+		return -EINVAL;
-+	}
-+
-+	err = regmap_sn201202x_select_reg(context, addr);
-+	if (err)
-+		return err;
-+
-+	while (count) {
-+		len = min_t(size_t, count, 16);
-+		err = spmi_ext_register_write(context, offset, data, len);
-+		if (err)
-+			return err;
-+		offset += len;
-+		data += len;
-+		count -= len;
-+	}
-+
-+	return err;
-+}
-+
-+static irqreturn_t sn201202x_irq(int irq, void *data)
-+{
-+	struct completion *c = data;
-+
-+	complete(c);
-+	return IRQ_HANDLED;
-+}
-+
-+static const struct regmap_bus regmap_sn201202x = {
-+	.read				= regmap_sn201202x_read,
-+	.write				= regmap_sn201202x_write,
-+	.reg_format_endian_default	= REGMAP_ENDIAN_NATIVE,
-+	.val_format_endian_default	= REGMAP_ENDIAN_NATIVE,
-+};
-+
-+static struct regmap *__devm_regmap_init_sn201202x(struct spmi_device *sdev,
-+						   const struct regmap_config *config,
-+						   struct lock_class_key *lock_key,
-+						   const char *lock_name)
-+{
-+	return __devm_regmap_init(&sdev->dev, &regmap_sn201202x, sdev, config,
-+				  lock_key, lock_name);
-+}
-+
-+#define devm_regmap_init_sn201202x(dev, config)				\
-+	__regmap_lockdep_wrapper(__devm_regmap_init_sn201202x, #config,	\
-+				dev, config)
-+
-+static const struct of_device_id sn201202x_of_match[] = {
-+	{ .compatible = "apple,sn201202x", (void *)TIPD_VARIANT_SN201202X},
-+	{}
-+};
-+
-+static int sn201202x_probe(struct spmi_device *device)
-+{
-+	const struct of_device_id *match;
-+	const struct tipd_data *data;
-+	struct sn201202x *sn;
-+	struct tps6598x *tps;
-+	int irq_select, irq_sleep, irq_wake;
-+	int ret;
-+
-+	match = of_match_device(sn201202x_of_match, &device->dev);
-+	if (!match)
-+		return -EINVAL;
-+	data = tipd_hw_variants[(enum tipd_hw_variant)(uintptr_t)match->data];
-+
-+	sn = devm_kzalloc(&device->dev, data->tps_struct_size, GFP_KERNEL);
-+	if (!sn)
-+		return -ENOMEM;
-+	sn->sdev = device;
-+	tps = &sn->cd.tps;
-+
-+	mutex_init(&tps->lock);
-+	tps->dev = &device->dev;
-+	tps->data = data;
-+
-+	tps->irq = of_irq_get_byname(device->dev.of_node, "irq");
-+	if (tps->irq <= 0)
-+		return tps->irq ?: -EINVAL;
-+	irq_select = of_irq_get_byname(device->dev.of_node, "select");
-+	if (irq_select <= 0)
-+		return irq_select ?: -EINVAL;
-+	irq_sleep = of_irq_get_byname(device->dev.of_node, "sleep");
-+	if (irq_sleep <= 0)
-+		return irq_sleep ?: -EINVAL;
-+	irq_wake = of_irq_get_byname(device->dev.of_node, "wake");
-+	if (irq_wake <= 0)
-+		return irq_wake ?: -EINVAL;
-+
-+	init_completion(&sn->select_completion);
-+	init_completion(&sn->sleep_completion);
-+	init_completion(&sn->wake_completion);
-+
-+	ret = devm_request_irq(&device->dev, irq_select, sn201202x_irq,
-+			       0, NULL, &sn->select_completion);
-+	if (ret)
-+		return ret;
-+	ret = devm_request_irq(&device->dev, irq_sleep, sn201202x_irq,
-+			       0, NULL, &sn->sleep_completion);
-+	if (ret)
-+		return ret;
-+	ret = devm_request_irq(&device->dev, irq_wake, sn201202x_irq,
-+			       0, NULL, &sn->wake_completion);
-+	if (ret)
-+		return ret;
-+
-+	spmi_device_set_drvdata(device, tps);
-+	tps->regmap = devm_regmap_init_sn201202x(device, &tps6598x_regmap_config);
-+	if (IS_ERR(tps->regmap))
-+		return PTR_ERR(tps->regmap);
-+
-+	ret = spmi_command_wakeup(device);
-+	if (ret)
-+		return ret;
-+	if (!wait_for_completion_timeout(&sn->wake_completion, msecs_to_jiffies(100)))
-+		return -ETIMEDOUT;
-+
-+	ret = tipd_init(tps);
-+	if (ret)
-+		if (!spmi_command_sleep(device))
-+			wait_for_completion_timeout(&sn->sleep_completion, msecs_to_jiffies(100));
-+	return ret;
-+}
-+
-+static void sn201202x_remove(struct spmi_device *device)
-+{
-+	struct tps6598x *tps = spmi_device_get_drvdata(device);
-+	struct sn201202x *sn = tps_to_sn(tps);
-+
-+	tipd_remove(tps);
-+	reinit_completion(&sn->sleep_completion);
-+	if (!spmi_command_sleep(sn->sdev))
-+		wait_for_completion_timeout(&sn->sleep_completion, msecs_to_jiffies(100));
-+}
-+
-+static int __maybe_unused sn201202x_resume(struct device *dev)
-+{
-+	struct tps6598x *tps = dev_get_drvdata(dev);
-+	struct sn201202x *sn = tps_to_sn(tps);
-+	int err;
-+
-+	reinit_completion(&sn->wake_completion);
-+	err = spmi_command_wakeup(sn->sdev);
-+	if (err)
-+		return err;
-+	if (!wait_for_completion_timeout(&sn->wake_completion, msecs_to_jiffies(100)))
-+		return -ETIMEDOUT;
-+	return tipd_resume(tps);
-+}
-+
-+static int __maybe_unused sn201202x_suspend(struct device *dev)
-+{
-+	struct tps6598x *tps = dev_get_drvdata(dev);
-+	struct sn201202x *sn = tps_to_sn(tps);
-+	int err;
-+
-+	err = tipd_suspend(tps);
-+	if (err)
-+		return err;
-+	reinit_completion(&sn->sleep_completion);
-+	err = spmi_command_sleep(sn->sdev);
-+	if (err)
-+		goto out_resume;
-+	if (!wait_for_completion_timeout(&sn->sleep_completion, msecs_to_jiffies(100)))
-+		dev_err(dev, "Waiting for sleep complete irq timed out");
-+
-+	return 0;
-+
-+out_resume:
-+	tipd_resume(tps);
-+	return err;
-+}
-+
-+MODULE_DEVICE_TABLE(of, sn201202x_of_match);
-+
-+static const struct dev_pm_ops sn201202x_pm_ops = {
-+	SET_SYSTEM_SLEEP_PM_OPS(sn201202x_suspend, sn201202x_resume)
-+};
-+
-+static struct spmi_driver sn201202x_driver = {
-+	.driver = {
-+		.name = "sn201202x",
-+		.pm = &sn201202x_pm_ops,
-+		.of_match_table = sn201202x_of_match,
-+	},
-+	.probe = sn201202x_probe,
-+	.remove = sn201202x_remove,
-+};
-+module_spmi_driver(sn201202x_driver);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_DESCRIPTION("TI SN201202x USB Power Delivery Controller Driver");
-diff --git a/drivers/usb/typec/tipd/tps6598x.h b/drivers/usb/typec/tipd/tps6598x.h
-index 5af575d18354..a411392deb39 100644
---- a/drivers/usb/typec/tipd/tps6598x.h
-+++ b/drivers/usb/typec/tipd/tps6598x.h
-@@ -283,6 +283,7 @@ enum tipd_hw_variant {
- 	TIPD_VARIANT_TPS6598X,
- 	TIPD_VARIANT_TPS66993,
- 	TIPD_VARIANT_TPS25750,
-+	TIPD_VARIANT_SN201202X,
- 	TIPD_VARIANT_MAX,
- };
- 
-@@ -388,6 +389,14 @@ struct cd321x {
- 	struct usb_pd_identity cur_partner_identity;
- };
- 
-+struct sn201202x {
-+	struct cd321x cd;
-+	struct completion select_completion;
-+	struct completion sleep_completion;
-+	struct completion wake_completion;
-+	struct spmi_device *sdev;
-+};
-+
- extern const struct tipd_data *tipd_hw_variants[];
- extern const struct regmap_config tps6598x_regmap_config;
- 
+diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+index e2ca126d58ba..fc1289073241 100644
+--- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
++++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+@@ -60,6 +60,7 @@ properties:
+           - const: renesas,rzn1-uart
+       - items:
+           - enum:
++              - allwinner,sun50i-h616-uart
+               - anlogic,dr1v90-uart
+               - brcm,bcm11351-dw-apb-uart
+               - brcm,bcm21664-dw-apb-uart
 
 -- 
-2.56.1
+2.53.0
 
 
