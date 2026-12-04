@@ -2,59 +2,54 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7351D606A6A1
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 10:34:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ABDC606A332
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 10:34:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4bH8P/mO;
-	dkim=pass (1024-bit key) header.d=chaosmail.tech header.i=@chaosmail.tech header.a=rsa-sha256 header.s=mail header.b=TwoL9BdY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0KU9lkxM;
+	dkim=pass (1024-bit key) header.d=chaosmail.tech header.i=@chaosmail.tech header.a=rsa-sha256 header.s=mail header.b=l70GbpOg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=HG+nTxsGGOlGVg96usBWZq0WgJmFaB3hahGnCY3Ci6E=; b=4bH8P/mO1XjHNC8pHRxiPkY+5F
-	Yy9qwC+NPfKrHkOZ7ATCPxdOCpf+d5gRVeUZPJI+ksyrcnwI0YTU8rsSlevHj7xPiHVCpq3uEdqpD
-	0YafVmNW/fUJTB50kOcMqi/hYEVXyhZOFX3ev0llud7LLyxDrpd2aFQlix2QNrYi6Vn/TCRAEeDKJ
-	hBsg8DDtqce7MwKI9XAHXHtp9d7r4nz2RYcIfVVqg96G7HMzK8FoTLv+9AMMGWLDtKbFMQaSAhMx7
-	Bg8NZ76iP/1Yt9mzNAJilIWjbJN4eWqzbSjBVh+RhTOhuWAC7ozJ64znm7CeItvnHB5aTBHUQTTRC
-	12IVtWLg==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=/MF7jP2EleemeVpvcIpTLKL8ddN/+QP9p6hyONiuaiQ=; b=0KU9lkxMmWEJ8b
+	bV6iX0PJj1sqaLzUVk5/ggoMMWtspyqWCYaquBIfqVU4BDRO9SXanwy8vktTJ+Nc0OBWHtq7Kok7D
+	SOtHZVO/DGoBQ6GEosLMZzIZXuurjZL134TGmN/iHtRtf/NVIbG67fwLNno838IDSlTGjQqPHooFV
+	CKjcoMK20HmG59zKHeKypblvCeVH8Gx88loUIy8CvWBAJNYNHUk5M+/yCvP6TCjbcrpMBcZJicuBz
+	2RHOdOMX9oDqBNP/ZkS9MEhcDi26umtWLjeUesQx3QU5uCmNb2mP0CLXmydHCMoejMUwKnX1n+6fH
+	pCtCcFqpBFEQAeMHb+xA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZQcC-0000000HZwB-2oiC;
-	Fri, 04 Dec 2026 10:34:08 +0000
+	id 1xZQcP-0000000Ha4X-2A52;
+	Fri, 04 Dec 2026 10:34:21 +0000
 Received: from chaosmail.tech ([77.81.229.115])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZQc9-0000000HZtK-2ANS
+	id 1xZQcH-0000000HZyC-1xXE
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 10:34:07 +0000
-Received: by chaosmail.tech (Postfix) id 230281C312E;
-	Fri, 04 Dec 2026 10:33:58 +0000 (UTC)
+	Fri, 04 Dec 2026 10:34:16 +0000
+Received: by chaosmail.tech (Postfix) id C5F161C3130;
+	Fri, 04 Dec 2026 10:33:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chaosmail.tech;
-	s=mail; t=1796380438;
+	s=mail; t=1796380440;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=HG+nTxsGGOlGVg96usBWZq0WgJmFaB3hahGnCY3Ci6E=;
-	b=TwoL9BdYW9CVZIgXHAgKtH5ocfG2QBKD/EuTJ28sDF5PEaOAa3QwIVDBlpXNsyIZLm1xRP
-	KM+Nj7nG4jNV8eNc2RKEyA5cOXUQKrhWDrtai+A9Z5i7DbH2o4XcyEgR6dPZtoT9VlXv3w
-	JmEFByk9Ihg8oXYRLBY1E7Z631vDZ9A=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=/MF7jP2EleemeVpvcIpTLKL8ddN/+QP9p6hyONiuaiQ=;
+	b=l70GbpOgpIs+fylF7gqaIk1KubCjVUm8tXnohKAx3v5zpYWUh/TJ6JkIeZAstzCJKKHnri
+	WJJsPkuNaR9Dh+HPP1Y80lXUMU3Lb4NQXMJ6g0xsHPNU6o0YDEVJDKiGvDnJz0flN5UJKE
+	+rHT325caVsZ0t1jlpLU5mQH0OGuM3s=
 From: Sasha Finkelstein <k@chaosmail.tech>
-Subject: [PATCH v10 0/2] usb: typec: tipd: Add sn201202x (ACE3) support
-Date: Fri, 04 Dec 2026 11:33:56 +0100
-Message-Id: <20261204-tipd-ace3-v10-0-1b85a2c8501d@chaosmail.tech>
+Date: Fri, 04 Dec 2026 11:33:58 +0100
+Subject: [PATCH v10 2/2] usb: typec: tipd: Add sn201202x support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/23PzU7DMAwH8FdBOVMU2/moOfEeiEOaOiwItqktF
- Wjau5MOiWUiRyf+/W2f1CxTllk93p3UJGue82FfCtD3dyruwv5VujyWB4UanfZouyUfxy5EoU6
- zHpL1WpJlVfqPk6T8dQl7fvmt58/hTeKyBWwduzwvh+n7Mm2Fra+Vu0KnO0/lZyQH1Iensslh/
- gj5/WGRuFNb+Io19zXHwoGMZeuH0ZFtcrryXkPNy2FdT4QJJQaTYpObmruam2157q0dwGoG0+S
- 24ngz3RZOaIyMNIyRUpO7mt9Md4ULAyfiwBSwyf2VM+ia+8JddDIIAlNq8/6PA2iqeb/d7nUya
- BC8pSbnit/ezoVzwASEPhDpf/x8Pv8AsTmgWrICAAA=
-X-Change-ID: 20260725-tipd-ace3-090bf570ef59
+Message-Id: <20261204-tipd-ace3-v10-2-1b85a2c8501d@chaosmail.tech>
+References: <20261204-tipd-ace3-v10-0-1b85a2c8501d@chaosmail.tech>
+In-Reply-To: <20261204-tipd-ace3-v10-0-1b85a2c8501d@chaosmail.tech>
 To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -64,16 +59,16 @@ Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
  linux-usb@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Sasha Finkelstein <k@chaosmail.tech>, 
  Alyssa Milburn <amilburn@zall.org>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796380438; l=2757;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796380438; l=13157;
  i=k@chaosmail.tech; s=20241124; h=from:subject:message-id;
- bh=eosTcE6rdqKjLPDMhz/my6K7YaAJ2G5i3+8c6oYLy7M=;
- b=HljTdX4Fduo5xN2owJkboL/hqmp/3k7nxjpSfoXrKjyDKU3++sIFKTlYY2qKYSow+3uov9//+
- jNzXA3RZX1zCp6rOZ3zxSSF7H+cbbTyWvSBazoRVq8bY53hHilQz6sH
+ bh=Nhv35U59AuF/0Re+JNXRIPGLnqRIuDC2pO8/L59qA4c=;
+ b=468lQflq/yNW9NvGkq4I+mPaX5hJ35LhKd+oZ6FVAIPtr7HA5lRnbcWn+776rW+tJR4mE0ybC
+ Ftrh4xyS96QD74/giAcUrn3XcyHgwyW1XNt0vMg/GXY73qm3dWWS/vo
 X-Developer-Key: i=k@chaosmail.tech; a=ed25519;
  pk=aSkp1PdZ+eF4jpMO6oLvz/YfT5XkBUneWwyhQrOgmsU=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_023406_043328_2459CEC9 
-X-CRM114-Status: GOOD (  11.39  )
+X-CRM114-CacheID: sfid-20261204_023415_217903_E4C774A9 
+X-CRM114-Status: GOOD (  25.10  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -93,81 +88,457 @@ X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add support for sn201202x (a.k.a ACE3), an Apple-specific tps6598x
-variant that wraps the tps6598x core register set with a SPMI based
-regmap-like protocol, first appearing in Apple M3 devices. This series
-first makes the core parts bus-agnostic, and then adds the new SPMI
-interface as a custom regmap implementation.
+Add support for sn201202x (aka ACE3), a tipd variant that uses a very
+similar register map, that is exposed over a "logical register"
+interface on the SPMI bus.
 
-To simplify the merge strategy, the device tree entries will be sent
-in a future patch series.
-
+Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Co-developed-by: Alyssa Milburn <amilburn@zall.org>
+Signed-off-by: Alyssa Milburn <amilburn@zall.org>
+Reviewed-by: Sven Peter <sven@kernel.org>
 Signed-off-by: Sasha Finkelstein <k@chaosmail.tech>
 ---
-Changes in v10:
-- Rebase on usb-testing
-- Link to v9: https://patch.msgid.link/20261121-tipd-ace3-v9-0-9a2f1327a330@chaosmail.tech
-
-Changes in v9:
-- Add the new no_mode_control = true
-- Improve some error handling
-- Link to v8: https://patch.msgid.link/20261103-tipd-ace3-v8-0-770f42421753@chaosmail.tech
-
-Changes in v8:
-- Rebase on latest
-- Link to v7: https://patch.msgid.link/20260910-tipd-ace3-v7-0-6c6ebe2193f2@chaosmail.tech
-
-Changes in v7:
-- Rebase on usb-testing
-- Link to v6: https://patch.msgid.link/20260826-tipd-ace3-v6-0-e919f39a93a2@chaosmail.tech
-
-Changes in v6:
-- Fix rebase issues
-- Link to v5: https://patch.msgid.link/20260821-tipd-ace3-v5-0-3244ed3bdc3f@chaosmail.tech
-
-Changes in v5:
-- Rebase on usb-next
-- Link to v4: https://patch.msgid.link/20260806-tipd-ace3-v4-0-79855b150914@chaosmail.tech
-
-Changes in v4:
-- Unexport variant data
-- One more debugfs-safety fix
-- Link to v3: https://patch.msgid.link/20260801-tipd-ace3-v3-0-8332f2eca4fc@chaosmail.tech
-
-Changes in v3:
-- Restore accidentally deleted static
-- Fix building with tracepoints
-- Sleep the device on failed probe
-- Link to v2: https://patch.msgid.link/20260727-tipd-ace3-v2-0-1345957bd635@chaosmail.tech
-
-Changes in v2:
-- Use a -core module instead of building everything twice
-- Fix completion handling
-- Make regmaps debugfs-safe
-- Link to v1: https://patch.msgid.link/20260725-tipd-ace3-v1-0-73202d36138a@chaosmail.tech
-
----
-Alyssa Milburn (1):
-      usb: typec: tipd: Factor out i2c specifics
-
-Sasha Finkelstein (1):
-      usb: typec: tipd: Add sn201202x support
-
  MAINTAINERS                       |   1 +
  drivers/usb/typec/Makefile        |   1 +
- drivers/usb/typec/tipd/Kconfig    |  21 ++-
- drivers/usb/typec/tipd/Makefile   |  14 +-
- drivers/usb/typec/tipd/core.c     | 252 ++++++++-----------------------
- drivers/usb/typec/tipd/i2c.c      | 107 ++++++++++++++
+ drivers/usb/typec/tipd/Kconfig    |  13 ++
+ drivers/usb/typec/tipd/Makefile   |   3 +
+ drivers/usb/typec/tipd/core.c     |  22 +++
  drivers/usb/typec/tipd/spmi.c     | 303 ++++++++++++++++++++++++++++++++++++++
- drivers/usb/typec/tipd/tps6598x.h | 132 +++++++++++++++++
- 8 files changed, 633 insertions(+), 198 deletions(-)
----
-base-commit: d6ed2c3c5bb60dc173b2edf38044695b6aefedd2
-change-id: 20260725-tipd-ace3-090bf570ef59
+ drivers/usb/typec/tipd/tps6598x.h |   9 ++
+ 7 files changed, 352 insertions(+)
 
-Best regards,
---  
-Sasha Finkelstein <k@chaosmail.tech>
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 0d035cea83ed..9a3fbebda5a3 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -2766,6 +2766,7 @@ F:	drivers/soc/apple/*
+ F:	drivers/spi/spi-apple.c
+ F:	drivers/spmi/spmi-apple-controller.c
+ F:	drivers/usb/dwc3/dwc3-apple.c
++F:	drivers/usb/typec/tipd/spmi.c
+ F:	drivers/video/backlight/apple_dwi_bl.c
+ F:	drivers/watchdog/apple_wdt.c
+ F:	include/dt-bindings/interrupt-controller/apple-aic.h
+diff --git a/drivers/usb/typec/Makefile b/drivers/usb/typec/Makefile
+index abe59dfd003d..69b1ee98fff1 100644
+--- a/drivers/usb/typec/Makefile
++++ b/drivers/usb/typec/Makefile
+@@ -6,6 +6,7 @@ obj-$(CONFIG_TYPEC)		+= altmodes/
+ obj-$(CONFIG_TYPEC_TCPM)	+= tcpm/
+ obj-$(CONFIG_TYPEC_UCSI)	+= ucsi/
+ obj-$(CONFIG_TYPEC_TPS6598X)	+= tipd/
++obj-$(CONFIG_TYPEC_SN201202X)	+= tipd/
+ obj-$(CONFIG_TYPEC_ANX7411)	+= anx7411.o
+ obj-$(CONFIG_TYPEC_FUSB15201)	+= fusb15201.o
+ obj-$(CONFIG_TYPEC_HD3SS3220)	+= hd3ss3220.o
+diff --git a/drivers/usb/typec/tipd/Kconfig b/drivers/usb/typec/tipd/Kconfig
+index c87cbe6109ca..9b45b0549708 100644
+--- a/drivers/usb/typec/tipd/Kconfig
++++ b/drivers/usb/typec/tipd/Kconfig
+@@ -14,3 +14,16 @@ config TYPEC_TPS6598X
+ 
+ 	  If you choose to build this driver as a dynamically linked module, the
+ 	  module will be called tps6598x.ko.
++
++config TYPEC_SN201202X
++	tristate "TI SN201202x USB Power Delivery controller support"
++	depends on SPMI
++	select REGMAP
++	select TYPEC_TPS6598X_CORE
++	help
++	  Say Y here to enable support for SN201202x, a TPS6598x variant
++	  that uses SPMI as a host bus, and is found on Apple devices starting
++	  from the M3 series.
++
++	  If you choose to build this driver as a dynamically linked module, the
++	  module will be called sn201202x.ko.
+diff --git a/drivers/usb/typec/tipd/Makefile b/drivers/usb/typec/tipd/Makefile
+index c741bf44f52f..6f5ebc1e1a5f 100644
+--- a/drivers/usb/typec/tipd/Makefile
++++ b/drivers/usb/typec/tipd/Makefile
+@@ -7,3 +7,6 @@ tps6598x-core-$(CONFIG_TRACING)		+= trace.o
+ 
+ obj-$(CONFIG_TYPEC_TPS6598X)		+= tps6598x.o
+ tps6598x-y				:= i2c.o
++
++obj-$(CONFIG_TYPEC_SN201202X)		+= sn201202x.o
++sn201202x-y				:= spmi.o
+diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
+index 69e0f1f9b496..92fd4bc363fd 100644
+--- a/drivers/usb/typec/tipd/core.c
++++ b/drivers/usb/typec/tipd/core.c
+@@ -1981,11 +1981,33 @@ static const struct tipd_data tipd_tps25750_data = {
+ 	.connect = tps6598x_connect,
+ };
+ 
++static const struct tipd_data tipd_sn201202x_data = {
++	.irq_handler = cd321x_interrupt,
++	.irq_mask1 = APPLE_CD_REG_INT_POWER_STATUS_UPDATE |
++		     APPLE_CD_REG_INT_DATA_STATUS_UPDATE |
++		     APPLE_CD_REG_INT_PLUG_EVENT,
++	.tps_struct_size = sizeof(struct sn201202x),
++	.no_mode_control = true,
++	.remove = cd321x_remove,
++	.register_port = cd321x_register_port,
++	.unregister_port = cd321x_unregister_port,
++	.trace_data_status = trace_cd321x_data_status,
++	.trace_power_status = trace_tps6598x_power_status,
++	.trace_status = trace_tps6598x_status,
++	.init = cd321x_init,
++	.read_data_status = cd321x_read_data_status,
++	.read_power_status = tps6598x_read_power_status,
++	.reset = cd321x_reset,
++	.switch_power_state = cd321x_switch_power_state,
++	.connect = cd321x_connect,
++};
++
+ const struct tipd_data *tipd_hw_variants[] = {
+ 	[TIPD_VARIANT_CD321X] = &tipd_cd321x_data,
+ 	[TIPD_VARIANT_TPS6598X] = &tipd_tps6598x_data,
+ 	[TIPD_VARIANT_TPS66993] = &tipd_tps66993_data,
+ 	[TIPD_VARIANT_TPS25750] = &tipd_tps25750_data,
++	[TIPD_VARIANT_SN201202X] = &tipd_sn201202x_data,
+ };
+ EXPORT_SYMBOL_GPL(tipd_hw_variants);
+ 
+diff --git a/drivers/usb/typec/tipd/spmi.c b/drivers/usb/typec/tipd/spmi.c
+new file mode 100644
+index 000000000000..8c6c97b0b3e2
+--- /dev/null
++++ b/drivers/usb/typec/tipd/spmi.c
+@@ -0,0 +1,303 @@
++// SPDX-License-Identifier: GPL-2.0
++
++#include <linux/interrupt.h>
++#include <linux/of_device.h>
++#include <linux/of_irq.h>
++#include <linux/regmap.h>
++#include <linux/spmi.h>
++
++#include "tps6598x.h"
++
++#define tps_to_sn(tps) container_of_const((tps), struct sn201202x, cd.tps)
++
++static int regmap_sn201202x_select_reg(struct spmi_device *sdev, u8 reg)
++{
++	int err;
++	u8 val;
++	bool warned = false;
++	int attempts = 5;
++	struct tps6598x *tps = spmi_device_get_drvdata(sdev);
++	struct sn201202x *sn = tps_to_sn(tps);
++
++	if (reg >= 0x80) {
++		WARN_ON(1);
++		return -EINVAL;
++	}
++	reinit_completion(&sn->select_completion);
++	err = spmi_register_zero_write(sdev, reg);
++	if (err)
++		return err;
++
++	if (!wait_for_completion_timeout(&sn->select_completion, msecs_to_jiffies(100)))
++		return -ETIMEDOUT;
++
++	while (--attempts) {
++		err = spmi_register_read(sdev, 0, &val);
++		if (err)
++			return err;
++		if (val == (reg | 0x80)) {
++			if (!warned) {
++				dev_warn(tps->dev,
++					 "Got interrupt but selection not complete?\n");
++				warned = true;
++			}
++			msleep(20);
++			continue;
++		}
++		if (val == reg)
++			return 0;
++		return -EIO;
++	}
++
++	return -EIO;
++}
++
++static int regmap_sn201202x_read(void *context,
++				 const void *reg, size_t reg_size,
++				 void *val, size_t val_size)
++{
++	int err;
++	unsigned int offset = 0x20;
++	size_t len;
++	u8 addr;
++
++	if (reg_size != 1) {
++		WARN_ON(1);
++		return -EINVAL;
++	}
++	if (val_size > 0x40) {
++		WARN_ON(1);
++		return -EINVAL;
++	}
++
++	addr = *(u8 *)reg;
++
++	err = regmap_sn201202x_select_reg(context, addr);
++	if (err)
++		return err;
++
++	while (val_size) {
++		len = min_t(size_t, val_size, 16);
++		err = spmi_ext_register_read(context, offset, val, len);
++		if (err)
++			return err;
++		offset += len;
++		val += len;
++		val_size -= len;
++	}
++
++	return 0;
++}
++
++static int regmap_sn201202x_write(void *context, const void *data,
++				  size_t count)
++{
++	int err = 0;
++	unsigned int offset = 0xa0;
++	size_t len;
++	u8 addr;
++
++	if (count < 1) {
++		WARN_ON(1);
++		return -EINVAL;
++	}
++
++	addr = *(u8 *)data;
++	data += 1;
++	count -= 1;
++
++	if (count > 0x40) {
++		WARN_ON(1);
++		return -EINVAL;
++	}
++
++	err = regmap_sn201202x_select_reg(context, addr);
++	if (err)
++		return err;
++
++	while (count) {
++		len = min_t(size_t, count, 16);
++		err = spmi_ext_register_write(context, offset, data, len);
++		if (err)
++			return err;
++		offset += len;
++		data += len;
++		count -= len;
++	}
++
++	return err;
++}
++
++static irqreturn_t sn201202x_irq(int irq, void *data)
++{
++	struct completion *c = data;
++
++	complete(c);
++	return IRQ_HANDLED;
++}
++
++static const struct regmap_bus regmap_sn201202x = {
++	.read				= regmap_sn201202x_read,
++	.write				= regmap_sn201202x_write,
++	.reg_format_endian_default	= REGMAP_ENDIAN_NATIVE,
++	.val_format_endian_default	= REGMAP_ENDIAN_NATIVE,
++};
++
++static struct regmap *__devm_regmap_init_sn201202x(struct spmi_device *sdev,
++						   const struct regmap_config *config,
++						   struct lock_class_key *lock_key,
++						   const char *lock_name)
++{
++	return __devm_regmap_init(&sdev->dev, &regmap_sn201202x, sdev, config,
++				  lock_key, lock_name);
++}
++
++#define devm_regmap_init_sn201202x(dev, config)				\
++	__regmap_lockdep_wrapper(__devm_regmap_init_sn201202x, #config,	\
++				dev, config)
++
++static const struct of_device_id sn201202x_of_match[] = {
++	{ .compatible = "apple,sn201202x", (void *)TIPD_VARIANT_SN201202X},
++	{}
++};
++
++static int sn201202x_probe(struct spmi_device *device)
++{
++	const struct of_device_id *match;
++	const struct tipd_data *data;
++	struct sn201202x *sn;
++	struct tps6598x *tps;
++	int irq_select, irq_sleep, irq_wake;
++	int ret;
++
++	match = of_match_device(sn201202x_of_match, &device->dev);
++	if (!match)
++		return -EINVAL;
++	data = tipd_hw_variants[(enum tipd_hw_variant)(uintptr_t)match->data];
++
++	sn = devm_kzalloc(&device->dev, data->tps_struct_size, GFP_KERNEL);
++	if (!sn)
++		return -ENOMEM;
++	sn->sdev = device;
++	tps = &sn->cd.tps;
++
++	mutex_init(&tps->lock);
++	tps->dev = &device->dev;
++	tps->data = data;
++
++	tps->irq = of_irq_get_byname(device->dev.of_node, "irq");
++	if (tps->irq <= 0)
++		return tps->irq ?: -EINVAL;
++	irq_select = of_irq_get_byname(device->dev.of_node, "select");
++	if (irq_select <= 0)
++		return irq_select ?: -EINVAL;
++	irq_sleep = of_irq_get_byname(device->dev.of_node, "sleep");
++	if (irq_sleep <= 0)
++		return irq_sleep ?: -EINVAL;
++	irq_wake = of_irq_get_byname(device->dev.of_node, "wake");
++	if (irq_wake <= 0)
++		return irq_wake ?: -EINVAL;
++
++	init_completion(&sn->select_completion);
++	init_completion(&sn->sleep_completion);
++	init_completion(&sn->wake_completion);
++
++	ret = devm_request_irq(&device->dev, irq_select, sn201202x_irq,
++			       0, NULL, &sn->select_completion);
++	if (ret)
++		return ret;
++	ret = devm_request_irq(&device->dev, irq_sleep, sn201202x_irq,
++			       0, NULL, &sn->sleep_completion);
++	if (ret)
++		return ret;
++	ret = devm_request_irq(&device->dev, irq_wake, sn201202x_irq,
++			       0, NULL, &sn->wake_completion);
++	if (ret)
++		return ret;
++
++	spmi_device_set_drvdata(device, tps);
++	tps->regmap = devm_regmap_init_sn201202x(device, &tps6598x_regmap_config);
++	if (IS_ERR(tps->regmap))
++		return PTR_ERR(tps->regmap);
++
++	ret = spmi_command_wakeup(device);
++	if (ret)
++		return ret;
++	if (!wait_for_completion_timeout(&sn->wake_completion, msecs_to_jiffies(100)))
++		return -ETIMEDOUT;
++
++	ret = tipd_init(tps);
++	if (ret)
++		if (!spmi_command_sleep(device))
++			wait_for_completion_timeout(&sn->sleep_completion, msecs_to_jiffies(100));
++	return ret;
++}
++
++static void sn201202x_remove(struct spmi_device *device)
++{
++	struct tps6598x *tps = spmi_device_get_drvdata(device);
++	struct sn201202x *sn = tps_to_sn(tps);
++
++	tipd_remove(tps);
++	reinit_completion(&sn->sleep_completion);
++	if (!spmi_command_sleep(sn->sdev))
++		wait_for_completion_timeout(&sn->sleep_completion, msecs_to_jiffies(100));
++}
++
++static int __maybe_unused sn201202x_resume(struct device *dev)
++{
++	struct tps6598x *tps = dev_get_drvdata(dev);
++	struct sn201202x *sn = tps_to_sn(tps);
++	int err;
++
++	reinit_completion(&sn->wake_completion);
++	err = spmi_command_wakeup(sn->sdev);
++	if (err)
++		return err;
++	if (!wait_for_completion_timeout(&sn->wake_completion, msecs_to_jiffies(100)))
++		return -ETIMEDOUT;
++	return tipd_resume(tps);
++}
++
++static int __maybe_unused sn201202x_suspend(struct device *dev)
++{
++	struct tps6598x *tps = dev_get_drvdata(dev);
++	struct sn201202x *sn = tps_to_sn(tps);
++	int err;
++
++	err = tipd_suspend(tps);
++	if (err)
++		return err;
++	reinit_completion(&sn->sleep_completion);
++	err = spmi_command_sleep(sn->sdev);
++	if (err)
++		goto out_resume;
++	if (!wait_for_completion_timeout(&sn->sleep_completion, msecs_to_jiffies(100)))
++		dev_err(dev, "Waiting for sleep complete irq timed out");
++
++	return 0;
++
++out_resume:
++	tipd_resume(tps);
++	return err;
++}
++
++MODULE_DEVICE_TABLE(of, sn201202x_of_match);
++
++static const struct dev_pm_ops sn201202x_pm_ops = {
++	SET_SYSTEM_SLEEP_PM_OPS(sn201202x_suspend, sn201202x_resume)
++};
++
++static struct spmi_driver sn201202x_driver = {
++	.driver = {
++		.name = "sn201202x",
++		.pm = &sn201202x_pm_ops,
++		.of_match_table = sn201202x_of_match,
++	},
++	.probe = sn201202x_probe,
++	.remove = sn201202x_remove,
++};
++module_spmi_driver(sn201202x_driver);
++
++MODULE_LICENSE("GPL");
++MODULE_DESCRIPTION("TI SN201202x USB Power Delivery Controller Driver");
+diff --git a/drivers/usb/typec/tipd/tps6598x.h b/drivers/usb/typec/tipd/tps6598x.h
+index 5af575d18354..a411392deb39 100644
+--- a/drivers/usb/typec/tipd/tps6598x.h
++++ b/drivers/usb/typec/tipd/tps6598x.h
+@@ -283,6 +283,7 @@ enum tipd_hw_variant {
+ 	TIPD_VARIANT_TPS6598X,
+ 	TIPD_VARIANT_TPS66993,
+ 	TIPD_VARIANT_TPS25750,
++	TIPD_VARIANT_SN201202X,
+ 	TIPD_VARIANT_MAX,
+ };
+ 
+@@ -388,6 +389,14 @@ struct cd321x {
+ 	struct usb_pd_identity cur_partner_identity;
+ };
+ 
++struct sn201202x {
++	struct cd321x cd;
++	struct completion select_completion;
++	struct completion sleep_completion;
++	struct completion wake_completion;
++	struct spmi_device *sdev;
++};
++
+ extern const struct tipd_data *tipd_hw_variants[];
+ extern const struct regmap_config tps6598x_regmap_config;
+ 
+
+-- 
+2.56.1
 
 
