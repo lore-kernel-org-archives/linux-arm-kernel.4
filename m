@@ -2,49 +2,49 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B47E3606A6A0
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 21:47:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A073606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 21:47:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jpThpRpF;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=Wyp8sZgW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2XydVWsU;
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=tPji4KcQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=uZEk0F3W1xs36PeUe+Eg/I+tB2jW5kRot58KtaVO5Pk=; b=jpThpRpF174wbR
-	2L8EAoWoW7ssiPYwSJz6TFsheesCwBcdHp4HJXdgcT2g1hoQyvdrWTefe6nv4Egb8sDdZ+fPcZCHm
-	0lz03xnwOl9JSStjdKBePZtkK1Ck9MNla8iVIdsb42dJOEcxxO3vJD441B6Yv7mZsgv3Io8oeG0Ih
-	y3sXtdlR9VgYdUgDFUD+J96g/INzM4h56ONoamxlyeb66oWaRFjpRifaFgxi4lakjXfWeuN3o3UzC
-	L2GyaaNGBkVEDWeAfIWgXXFmR79Wu1PS6aYBWYF9AzEdSJfcVrIh6TyB1gEYi/gvaqiPcJHGfJwkj
-	EV+SgVpd/L7P7QN4Gcjg==;
+	List-Owner; bh=Fsud2Lfv9JtpSZrJB1riSCrWC0Z2cCSZyyj2BZeFMZ4=; b=2XydVWsUbQLHPp
+	qFTyf9UdzEVAS8HIVE4DzkMVvfF2UzdjoU9MeJEn5hdMviZVg9jfrwjbEdTCv8279kl+PeLrSAisJ
+	gmabSan8EWLiMT5hvBFSSMG3sxB3MgBYsmKjnRXH766ksBg72enP2hPZRyQ4bDMkwCiN17/D0trZF
+	JcxEDN8g7ivjerDpoFuy44PpQ86pWEYCQwN/Dj2ynfZ6gdDWAnYHa2QmBQT4vRHUpCG3xsNCN9dwb
+	DAC4WwaSZlUxJuPWH883C4OPz/GsHD+sd4oE6JK3XEIqPLOr/K789P2JXRN+GpZM4WCkRa66BKBty
+	IgOJlBEHhPTfs4ESQLmw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZb7s-00000001a5r-2BDF;
-	Fri, 04 Dec 2026 21:47:35 +0000
+	id 1xZb81-00000001a7j-1XW7;
+	Fri, 04 Dec 2026 21:47:41 +0000
 Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZb7p-00000001a4j-3FQo
+	id 1xZb7r-00000001a5R-1v7A
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 21:47:31 +0000
+	Fri, 04 Dec 2026 21:47:36 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
 	Reply-To:Content-ID:Content-Description;
-	bh=uZEk0F3W1xs36PeUe+Eg/I+tB2jW5kRot58KtaVO5Pk=; t=1796420849; x=1797630449; 
-	b=Wyp8sZgWwhU5DQ/eCpr5XdArfG3gTweNs8dM0CXaW8AE8i21p7Z832bhG5srSJVWZxTLYjLNY2t
-	5nahE4yaZaHoh/B6CTihRSOWIFVq1379nhRW6lNyrXdT/Yb4uwbMi0S8zKQ4WXKgVLqAc+9fNHxFj
-	/NOxvdshn6nikNbV8ZGYs6RH3jNsVzTYlDLkjXRDJ2StQGs97mOq/46We79TJu1DoNmgwWWYYm0TW
-	bhGvs6itWW342FO3HSUgkbERhNmkFHF+dkPxx6wXXPfBXhLjsljt+BVk6U5S3W2rOyP9BkN5Bkx4n
-	/Qen5vcFUuTw3iE3K8bMhe1h+EF6NDrKts7g==;
+	bh=Fsud2Lfv9JtpSZrJB1riSCrWC0Z2cCSZyyj2BZeFMZ4=; t=1796420851; x=1797630451; 
+	b=tPji4KcQXMgTiIuxWKUdQksZBx8bOLOP+OF1yPH8lR9uqFyjYBP99nvNxdGny3h3bt5ZAcC+7Gy
+	q5QgdT4s/cbO/RB7TIVibHZf223zkI277U8OuZJVJlxnJV7u4gG2bNn5oSWlOjWrhnfbbtV08t6Bx
+	WFt30kB22awgagd0BNMIspXp5XUUA7C0vhsLsVI/yhHZlFax/iJTod56iaFduEWjpMSr6QYVuMGpS
+	pD1MnxuWyWAHEphLMigr01wGW5YTsRTjPOkg+7zbcYuIQd9cXxSES1nCRXWc39RUcKBi/r9MaurLh
+	hR9BvJptBhgPGqhvDJubPXUIIo8z7alxEUCQ==;
 From: Andreas Kemnade <andreas@kemnade.info>
-Date: Fri, 04 Dec 2026 22:44:08 +0100
-Subject: [PATCH v3 3/4] ARM: dts: imx: Add backlight for Kobo Clara 2e
+Date: Fri, 04 Dec 2026 22:44:09 +0100
+Subject: [PATCH v3 4/4] arm: mach-imx: enable shared gpios
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-bl-aw99703-upstr-v3-3-b98b78720ac2@kemnade.info>
+Message-Id: <20261204-bl-aw99703-upstr-v3-4-b98b78720ac2@kemnade.info>
 References: <20261204-bl-aw99703-upstr-v3-0-b98b78720ac2@kemnade.info>
 In-Reply-To: <20261204-bl-aw99703-upstr-v3-0-b98b78720ac2@kemnade.info>
 To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, 
@@ -61,25 +61,25 @@ Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, 
  Andreas Kemnade <andreas@kemnade.info>
 X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1979; i=andreas@kemnade.info;
- h=from:subject:message-id; bh=J2eTPek+XZSVt5xH6C0Fpkf2b7GTYSl6MLt4R1eLb4U=;
- b=kA0DAAoBhGFF+kAo3PEByyZiAGsTNJOjIL6Mo1zD2ouNXOUMvztxrMdQOUVeUfrKT1gcbsp5l
- okCMwQAAQoAHRYhBNjrEJkvRMQTVcd8WIRhRfpAKNzxBQJrEzSTAAoJEIRhRfpAKNzxrocP/12l
- 7oFf9Izktrk6goo5A12BkVhz5qpWVCLz02hcyQztc0FOJ0qigoGEipolawDj7F5bF/XWqYANzlV
- Czld3/rkyDnILL97vN/Zm9DiJ366kdYNRO2vPlfQkr1bzyZhQZDoH/HRjr+Biz7h4uZuEN/eU3z
- SEIG422teUX92ArUiLU8JtwsyviMLyFPP9C3JRhSSaxM1w7dz4v7OziiGieOvLzhkxhk1IjfD94
- L/YxmHGdg33QQcRHL6886SV0FEv64iuS245TRhUV8f1w+VSz4Q1yoxBSeMnrQGSKn6V/GR6FVUf
- hs+SOqTAV1LMf+WX+pv20+X/+UrJIJkA5zaJfv1xtBJQN6Dpk83O/lh00EqmvnjtTjLZ4miJw1L
- lxW8sqat4EbVE6/YDd2u3+9Nezfj/2WGBl85Z6L0Hm9iNJQSOMt0tMlOnVBUQCi8lix6HgRAdsT
- xZG0z/QLhtzVNRcsv6Nkr/IuzKyDkswxRiRcl0pwO0LUBQgLqSACh5P5MsGgOAvWlpvetnhfW1N
- RYQ4jXFwvijP+k8LLyoA2sQQBpk5FU/Qx+Te/bR+t6Ga6jJj9HRujGhCcAA+3Qd5jjOb1ytqNiM
- e8zu4kMkZL/ia+kreQknX7MsW8MAr4kTlE0ClUav9iqasCN3O8M4YnwVWsee8CyxVpcIs9XnH8P
- DZo5g
+X-Developer-Signature: v=1; a=openpgp-sha256; l=576; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=SZDDq+kT9+NwzxJD5Yfr3A1GtjR6B3ouiNUf4z6+W1o=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrEzSXViKLV//l9aJOUltJrutALmr43dO6St1ei
+ yKPEsj2WKiJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxM0lwAKCRCEYUX6QCjc
+ 8UxmD/9SAglAOD793kHp4h6ryWLHPOq5DYEbCt1hqMn6Ut4KjY7Kijxbh2I7OJbKvwtHet4vLuu
+ GW5v/pZhTcDPTzgB03+m03O9dpYQRaiRyHnzeBtatyd1VtXDsyiI7cGl7gkR4KcYuBjWTVmX4Xw
+ aU+n7xye9O0FYnDeIp6tVlvZAKb4EDQ90AgwId/j5dwxh3YXH5LKLeZxQqECsaEiVx1QtWX2Xnp
+ pN0+J4dbg2YyehyBZ5Nspevs+OpAcXDHLDm3WmopFQNEbbf5IVq6S3AdhHJFn71xNYogygLgSbA
+ lzElTS4kRHZCStHudMSH2ohnjvey7zQDp4gvaPlpuVahGg6PlWH07Q3jdEAKnP7eHviwKWUpTFv
+ ziCnYrrppM4vKVXvy8kzMNlSOiea7Iy9jaNFIfvadSZyHSM39L8NlUERz+ZOdXvXK8KytAM1P0c
+ A4JINY1gziZRqdVHjuBXv0G/B3PY70ktxo3M0GZEpvkQZp8JhIR7viQ3L15tghDsXMtzUwVpnkG
+ mXIV9/nz5YJ+x2j+54W6raB9epNkjC34NWQXy7bQi7LImcdig1udf9OOyu+OJHbNH1R3TB5CdBo
+ t5eNK/41kLmCeLEAnLsQWK9J50VDjJ8PeRRhjQzAz+oHNkNIgZNfNu1u+8xPldnODBbFOTT8Zbi
+ 6Za2buDnJmgwR7A==
 X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
  fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_134730_100869_93200FD0 
-X-CRM114-Status: UNSURE (   9.75  )
+X-CRM114-CacheID: sfid-20261204_134731_571127_1F0BB814 
+X-CRM114-Status: UNSURE (   7.40  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -100,73 +100,25 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Describe the backlights for Kobo Clara 2e. The device has two backlights
-with different color temperature.
+Backlights of Kobo Clara 2e use a shared enable.
 
 Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 ---
- .../dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi   | 34 ++++++++++++++++++++--
- 1 file changed, 32 insertions(+), 2 deletions(-)
+ arch/arm/mach-imx/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-index 6f2deb366e029..6b60c94e21579 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-+++ b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-@@ -53,6 +53,14 @@ memory@80000000 {
- 		reg = <0x80000000 0x20000000>;
- 	};
+diff --git a/arch/arm/mach-imx/Kconfig b/arch/arm/mach-imx/Kconfig
+index 3f0521c652cb0..67b1e9e4dd743 100644
+--- a/arch/arm/mach-imx/Kconfig
++++ b/arch/arm/mach-imx/Kconfig
+@@ -10,6 +10,7 @@ menuconfig ARCH_MXC
+ 	select PM_OPP if PM
+ 	select SOC_BUS
+ 	select SRAM
++        select HAVE_SHARED_GPIOS
+ 	help
+ 	  Support for Freescale MXC/iMX-based family of processors
  
-+	reg_bl: regulator-backlight {
-+		compatible = "regulator-fixed";
-+		regulator-name = "bl_power";
-+		gpio = <&gpio5 13 GPIO_ACTIVE_HIGH>;
-+		startup-delay-us = <20000>;
-+		enable-active-high;
-+	};
-+
- 	reg_wifi: regulator-wifi {
- 		compatible = "regulator-fixed";
- 		regulator-name = "SD3_SPWR";
-@@ -80,7 +88,18 @@ &i2c1 {
- 	clock-frequency = <100000>;
- 	status = "okay";
- 
--	/* backlight aw99703 at 0x36 */
-+	backlight@36 {
-+		compatible = "awinic,aw99703";
-+		reg = <0x36>;
-+		vin-supply = <&reg_bl>;
-+		enable-gpios = <&gpio2 10 GPIO_ACTIVE_HIGH>;
-+		label = "cold";
-+
-+		awinic,ovp-microvolt = <24000000>;
-+		awinic,ocp-microamp = <900000>;
-+		awinic,channel-mask = <1>;
-+		awinic,inductor-nanohenry = <10000>;
-+	};
- };
- 
- &i2c2 {
-@@ -90,7 +109,18 @@ &i2c2 {
- 	clock-frequency = <100000>;
- 	status = "okay";
- 
--	/* backlight aw99703 at 0x36 */
-+	backlight@36 {
-+		compatible = "awinic,aw99703";
-+		reg = <0x36>;
-+		vin-supply = <&reg_bl>;
-+		enable-gpios = <&gpio2 10 GPIO_ACTIVE_HIGH>;
-+		label = "warm";
-+
-+		awinic,ovp-microvolt = <24000000>;
-+		awinic,ocp-microamp = <900000>;
-+		awinic,channel-mask = <1>;
-+		awinic,inductor-nanohenry = <10000>;
-+	};
- 
- 	touchscreen@38 {
- 		compatible = "focaltech,ft5426";
 
 -- 
 2.47.3
