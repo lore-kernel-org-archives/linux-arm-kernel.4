@@ -2,129 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9884C606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 06:23:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DFF7606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 06:24:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Dv/53mYH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cBDUTD7K;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gX/3Qyjr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Bu5cJH5PapBCWZQJshDQXe/ZW5KIqrekT6Y8Q35jxCw=; b=Dv/53mYHvHRWX3HNuyWxkE4q3Y
-	qvYx9Lj2EpL3iRWh2gCjMNpiMEoe6a3ZBrqXdZRYkrJfTYP2Owj7HVcdUei6ORPIiyVG+O/aVUUH0
-	XPMivhl1O4uzGjA/JzGTQYiUl1abQuMN0d/q4u4n+nA9WB32kM+AmLrGtQ5eBv+cgwyywmUyIvU7G
-	F1wCar++4HuF8D3YwWd7oJvU00ZlaZXRVxj3LTqg1h5s93vUymiHOoH7a2KPXf1V6sWvQy+caQl+R
-	r8LodgZr7ScCxBlfmCISbLYEE8qD7N41DQR7AATp2JOaMqrs6TaC782JoIOyxNIuYzOnPgtG1lfWS
-	o7dL3ZHQ==;
+	bh=2lppYAAK9w0VpOSI6NPBhMAeE06J2JhCezctDOYzHLw=; b=cBDUTD7K9X1iJWODy7z2ZxNkbg
+	0Hqht0UX+Pv6juS81yRBAlYCzfhkskwpH/f1yFvq8QQF7QN215pFGTKeCS2F4j8xNYbi9Tpd0z8dS
+	ypUHVh77ukWpDc3UWgz6xRL4N7Wq/tS7QBFvDDxmXiLGiKZsdhVM8arw0Qtaj5/WjjyTuLAhdn63q
+	kmKdzcNpcCZkxaaIytPIjxUFnsp5uLBgCuhhqXEIKvyM24wLKfoPijvv1ZCB985I+lalewRW513OV
+	EMWLvJ7oapriIDR4fZtnHP8doywHWgi1Q+0+IMFimKi5Xc46Q6Ul6/YQbqX5zTrB9Q7kqERzscVfO
+	5xpoigvQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZMgm-0000000GmWH-1Ics;
-	Fri, 04 Dec 2026 06:22:36 +0000
-Received: from exmail3.compal.com ([59.120.207.196] helo=tpecef21.compal.com)
+	id 1xZMib-0000000Gmme-1kwO;
+	Fri, 04 Dec 2026 06:24:29 +0000
+Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZMfu-0000000GmRt-0byU;
-	Fri, 04 Dec 2026 06:22:33 +0000
-X-UUID: f5a3c7f2efaa11f1b2470fb4f881575f-20261204
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.20,REQID:3e2304b6-cfa6-4971-9939-fb7c532279d3,IP:0,U
-	RL:25,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:25
-X-CID-META: VersionHash:291e20b,CLOUDID:3d382c67-4b51-4c95-bb1b-80ac6aad9c96,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|83|102|110|111|836|865|888|898,TC:-5,Con
-	tent:0|15|50|99,EDM:-3,IP:nil,URL:11|82|106|1,File:130,RT:0,Bulk:nil,QS:ni
-	l,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:
-	0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULN
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: f5a3c7f2efaa11f1b2470fb4f881575f-20261204
-Received: from sdmg11.sdbg.compal.com [(10.113.168.9)] by tpecef21.compal.com
-	(envelope-from <jackbb_wu@compal.com>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 585253176; Fri, 04 Dec 2026 14:21:36 +0800
-X-UUID: f2ca8084efaa11f1907ca11d1ee29896-20261204
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.15,REQID:ebca9c52-0581-4234-a911-17da5398f222,IP:0,U
-	RL:25,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:25
-X-CID-META: VersionHash:e276073,CLOUDID:3aa7721a-ae4c-4a2b-b1c4-72e411efd0c9,B
-	ulkID:nil,BulkQuantity:0,Recheck:0,SF:81|82|83|102|110|111|836|865|888|898
-	,TC:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:11|82|106|1,File:130,RT:0,Bulk
-	:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,
-	BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULN
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: f2ca8084efaa11f1907ca11d1ee29896-20261204
-Received: from sdbmbx12.tpe.compalcomm.com [(10.113.2.136)] by sdmg11.sdbg.compal.com
-	(envelope-from <jackbb_wu@compal.com>)
-	(Compal Mail Service with TLSv1.2 ECDHE-RSA-AES256-SHA 256/256)
-	with ESMTP id 757925881; Fri, 04 Dec 2026 14:21:32 +0800
-Received: from SDBMBX13.tpe.compalcomm.com (10.113.2.137) by
- SDBMBX12.tpe.compalcomm.com (10.113.2.136) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA) id 15.2.2562.43;
- Fri, 4 Dec 2026 14:21:22 +0800
-Received: from SDBMBX13.tpe.compalcomm.com ([fe80::cc21:35af:fde7:7d28]) by
- SDBMBX13.tpe.compalcomm.com ([fe80::cc21:35af:fde7:7d28%11]) with mapi id
- 15.02.2562.056; Fri, 4 Dec 2026 14:21:22 +0800
-From: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>, Sergey Ryazanov
-	<ryazanov.s.a@gmail.com>, Johannes Berg <johannes@sipsolutions.net>, "Andrew
- Lunn" <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
-	"Jakub Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Wen-Zhi
- Huang <wen-zhi.huang@mediatek.com>, Shi-Wei Yeh <shi-wei.yeh@mediatek.com>,
-	"Minano Tseng" <Minano.tseng@mediatek.com>, Matthias Brugger
-	<matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>, "Simon Horman" <horms@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	"Yu. Robert (GSM)" <robert_yu@compal.com>, "Chang. Jeff (GSM)"
-	<Jeff_Chang@compal.com>, Eric Dumazet <edumazet@kernel.org>, Eric Dumazet
-	<edumazet@kernel.org>, "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
-CC: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
-	<linux-mediatek@lists.infradead.org>, "linux-doc@vger.kernel.org"
-	<linux-doc@vger.kernel.org>
-Subject: Re: [PATCH net-next v14 0/6] net: wwan: t9xx: Add MediaTek T9XX WWAN
- driver
-Thread-Topic: [PATCH net-next v14 0/6] net: wwan: t9xx: Add MediaTek T9XX WWAN
- driver
-Thread-Index: AQHdg7euPn3CyuHhlU6zwtOx6svw8A==
-Date: Fri, 4 Dec 2026 06:21:22 +0000
-Message-ID: <d845b634f18e40dea3e454e73b7d1438@compal.com>
-References: <20261202-t9xx_driver_v1-v14-0-08ebc870ea94@compal.com>
-In-Reply-To: <20261202-t9xx_driver_v1-v14-0-08ebc870ea94@compal.com>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-tm-as-product-ver: SMEX-14.0.0.3239-9.1.2019-30360.005
-x-tm-as-result: No-10-0.755400-8.000000
-x-tmase-matchedrid: CEwNJ/T/RZQuv++HU7VXryRFbfQbCufdN0X64jGy2dbVc/AFNTvLS6UL
-	ir+3UWogEiKTmSPOUFeBp1xIMJ/Z+hl+HGk69aVusB15x1ZALMW9lzVGWamWgI1g3zDt1sv5UBU
-	hyXVOSdoGhuFLY/rERHGDuy8y1qku3W6IHoa8uBASPBCwN1yGzYsAMg/4cQi8/jLdwIC9nJ1UJ6
-	D79McjIj9XlKtYXlttXq4COjUSyiVpPS7HNHW7GDHWNbjrVXjuM7RaD7LrC5od/NUyeWJTWZ5M3
-	dwRdO5RZqiMopeY1U5wKbJm8PBDLa3lqFG8MgYtra3VVcd6EV7qoUyAmDhSfw==
-x-tm-as-user-approved-sender: No
-x-tm-as-user-blocked-sender: No
-x-tmase-result: 10-0.755400-8.000000
-x-tmase-version: SMEX-14.0.0.3239-9.1.2019-30360.005
-x-tm-snts-smtp: 84B842D111B52CA0BAE1440884C933C77738ECBD4EF5EAB00038B4FFF3CDAAD12000:8
-Content-Type: text/plain; charset="big5"
-Content-Transfer-Encoding: base64
+	id 1xZMiV-0000000GmkL-1z6M
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 04 Dec 2026 06:24:28 +0000
+Received: by mail-wm1-x329.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so3744215e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 22:24:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796365462; x=1796970262; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2lppYAAK9w0VpOSI6NPBhMAeE06J2JhCezctDOYzHLw=;
+        b=gX/3QyjrSAzF67WZd9k+zbb9l2/M21aT7mis68J928YV+LgLI51irHOtIkF0bzEqxz
+         oZ9l0D+lyDTeYbbOe/3Mf0RHwRvpEqWi02Xr34mPEyUaSFlM1jovuuyrDHo2oJtUKdGT
+         +NrwB5gfVZQr+XtuXgLuUp8NTG0iuUeGN08TVo9epJg6PPq4IJ+7oPSS+rHzbXoduEjq
+         Ou2m/QtOHQVmWZXVzyNuYe62Q9AkOaTdT/kLsM5SubjwHRoUMYm85eMh/lRWVDN17SzD
+         /QcIhh45pUbVJ29CXZK1ViBQXunOP/YMOXuPSVAXLHVmlEodoEFNOeYaCP2ietkhxDwN
+         7r9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796365462; x=1796970262;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2lppYAAK9w0VpOSI6NPBhMAeE06J2JhCezctDOYzHLw=;
+        b=n28muwACVJ3Y0WE1JtdywWucncM3bgc4aajXniRwoiFRv6L2d7y2KLltZct82P+1hL
+         +EaX6e9L2sk86lJzg/25aDuhGA+zEqqB5EwvXP5EOJrMLRO17pUvkFjyxod/lc5bbXrG
+         +y3Gt9f6erQuvrB+TaMn6ppEFbYk5jBSiI5WBKhjEeop0Upp1deZb53qq2KsT615kKEz
+         OfdrUaBuUY2easXijh0cZMlbxq8JEf7FZ3r5ZScr4JD7NLQYzKPw8RxtMwgVvC9J84FG
+         JEvuHuNmXyyCIxIVR4ycK+d8yDyWk9UTyS5Ofs3lEz3l0qi5I5ZJYiHMotnr/si1pjOf
+         jShw==
+X-Forwarded-Encrypted: i=1; AL+hErHmkFi30a5nxNpqL+oEx8o/buV7DlSUifHk3JqrVC3OP8IO51m/+B0Ll+GHt5B/ge2rp03KC/5KNtQDPpkK+eYY@lists.infradead.org
+X-Gm-Message-State: APuU4Z+9QKJizqzvfIX7qiqrKlFMqAmoNabXG6YhK0uy/6qqNSgQCTRZ
+	y2NbeqlgKY//RgjyOKen6h1BZ7YG2UVJctYmjIYydjpIg76mZ/NGhJU=
+X-Gm-Gg: AZFdTZeePu0tgMUY1DD2UsERqTRgOUK+yCEa4kv0dPSxlSBBHSIbP6q2zBYmjKruSvj
+	V6tife1OzJLbdKSNHhqkaggnfqeFIQOfpt3TK0Y/JrtqJLZoLEpor8Ei48YKSWnHXy2subn9rVm
+	aYhxfkK4dT3uauRNcZ2pKJqBfKMNwPgdk/VDK/n9Og4htaaBckqWYvRUvSe0yJyu8z6Z8QL2tDY
+	sdY0zLdJHANdgdhanYPZkW9hFOyAxzHFjdf+JZS0QPXkUeLQpeo0qxHyID5bNb2qMyy0MuTcz70
+	7ywGVTEn3BrrBMNVD8fRBjS5wLWiXtz+vtW5z9Reac0v2n1g7dEm9QPyiOdFXoYV3YseJbaiGTv
+	jEdYd8nftplOsuvqMCO0QHhuCjIWQtf9gPLZnfEs1+YY/DpHN7TEjBovqV/N2Z/RGn22NvENH4D
+	/XwXkc6y/tV9B7jLGWd+1cMmQm6DrOOUIT8KjjY/ybj6FMC1dK3XTWFPO0Wp9aRRBkOx4ohLql0
+	/65x+pAkPaG+H+h5GtVHcsVYFeT8ncHdUdh/L5joRn1gJ+i0hPrnxH6UdAqN793sL2bKSzN/UAs
+	47lj5ZSMJcAvn+qVMmBySxzo+KZsMVdaKlYapxQlmNaq0sBt0xlUYYfUlLHgUKAEZA/E5SIg1u8
+	9qojN7cJCrCY=
+X-Received: by 2002:a05:600c:4e93:b0:4bb:818d:8d8f with SMTP id 5b1f17b1804b1-4bbeb8c4879mr15642085e9.23.1796365461529;
+        Thu, 03 Dec 2026 22:24:21 -0800 (PST)
+Received: from localhost.localdomain ([151.43.68.108])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174c08b17sm3271445f8f.54.2026.12.03.22.24.19
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 22:24:21 -0800 (PST)
+From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+To: Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Sandy Huang <hjc@rock-chips.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Cc: Damon Ding <damon.ding@rock-chips.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jiaxing Hu <gahing@gahingwoo.com>,
+	iommu@lists.linux.dev,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [RFC PATCH 0/3] rockchip: keep the bootloader framebuffer mapped behind the VOP IOMMU
+Date: Fri,  4 Dec 2026 07:24:07 +0100
+Message-ID: <cover.1796334467.git.pavone.lawyer@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_222223_861542_A5EE862F 
-X-CRM114-Status: UNSURE (   5.38  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261203_222426_471103_C2698739 
+X-CRM114-Status: GOOD (  29.02  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -135,15 +117,130 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SSd2ZSByZXZpZXdlZCB0aGUgQ2xhc2hpa28gcmVwb3J0Og0KDQpodHRwczovL25ldGRldi1haS5i
-b3RzLmxpbnV4LmRldi9zYXNoaWtvLyMvcGF0Y2hzZXQvMjAyNjEyMDItdDl4eF9kcml2ZXJfdjEt
-djE0LTAtMDhlYmM4NzBlYTk0JTQwY29tcGFsLmNvbQ0KDQphbmQgY29uZmlybWVkIDUgTWVkaXVt
-IGlzc3VlcyBhcmUgbGVnaXQuDQoNClRoYW5rcy4NCg0KcHctYm90OiBjcg==
+Hi,
+
+This is the series Chaoyi asked for in [1]. On a ROCK 5B+ (RK3588)
+started from EDK2 the firmware leaves one VOP2 window scanning out of
+its framebuffer, and the VOP MMU faults on it: first when the default
+DMA domain is installed with an empty page table and, with the fbdev
+client on, again when the VOP is moved to the private domain of the
+DRM driver.
+
+Patch 1 makes rockchip-iommu report the reserved regions from the
+devicetree, so the core maps them 1:1 in the default domain. Patch 2
+lets a VOP2 node carry memory-region. Patch 3 gives the same regions a
+1:1 mapping in the DRM domain and keeps them out of the drm_mm.
+
+Tested on v7.4-rc5 on the ROCK 5B+, with this node added to the board
+DTS by hand (not part of the series):
+
+  reserved-memory {
+    fw_fb: framebuffer@e6810000 {
+      reg = <0x0 0xe6810000 0x0 0x00e10000>;
+      iommu-addresses = <&vop 0x0 0xe6810000 0x0 0x00e10000>;
+    };
+  };
+
+  &vop {
+    memory-region = <&fw_fb>;
+  };
+
+Boots with rk_iommu errors in the log:
+
+                              fbdev client off   fbdev client on
+  v7.4-rc5                    3 of 3             2 of 2
+  series, no node             2 of 2             2 of 2
+  series, node                0 of 4             0 of 4
+
+The two "series" rows are the same kernel image with a different DTB.
+With the client off the errors are the two "Enable stall request timed
+out" lines at 0.2 s. With the client on the same two lines come back
+when the compositor starts, in all four boots, and there are one to
+three page faults on the firmware buffer (0xe6810000 and up), at 0.4 s
+and in two of the four boots again at that point. With the node, the
+VOP group lists the region 0xe6810000-0xe761ffff as direct in
+reserved_regions and the log has no rk_iommu line at all.
+
+I watched one boot with the series, the node and the client on: the
+TV shows the firmware logo, then the kernel console, then the desktop,
+and never loses the signal.
+
+Robin, on the points you raised in [2]:
+
+ - rk_iommu_probe() does not touch the hardware. For the default
+   domain the page table is first loaded from the runtime resume, when
+   the VOP resumes through the device link, and by then the core has
+   already created the direct mappings. rk_iommu_enable() still does a
+   force reset first, with the window running; I have not changed
+   that.
+ - The switch to the DRM domain is different: it happens with the VOP
+   active, so rk_iommu_attach_device() turns paging off, resets and
+   loads the new table. Patch 3 has the region mapped in that table
+   before the attach. The logs above show no fault across it, but the
+   reset with a live window is still there.
+ - The IOMMU starts runtime suspended and I found nothing that resumes
+   it before the consumer link exists. On suspend the driver turns
+   paging off, which for a 1:1 region addresses the same memory, and
+   on resume it loads the same table again.
+
+What this does not cover, and where I would like your opinion:
+
+ - Patch 1 uses of_iommu_get_resv_regions() directly, not
+   iommu_dma_get_resv_regions(), so that patch 3 can read the regions
+   on 32-bit ARM, where IOMMU_DMA is not there. On 32-bit ARM the core
+   maps nothing (the default domain is the identity domain) and the
+   ARM DMA mapping installed for the VOP is empty, so until the DRM
+   attach nothing is mapped there. Compile-tested only on 32-bit ARM.
+ - The region is reported as direct, so the core keeps it as a
+   required direct mapping for the life of the device. Is that
+   acceptable for a buffer that is only needed until the first frame?
+ - The IOVA space is 32 bits. A buffer above 4 GiB cannot be mapped
+   1:1; patch 3 skips it with a warning, patch 1 does not check.
+ - Patch 3 calls iommu_get_resv_regions() from a DRM driver, which no
+   other driver does. Should this be a helper in the iommu core?
+ - The mapping and the hole in the IOVA space stay until the domain is
+   freed, because the driver does not know when the old buffer is read
+   for the last time.
+ - The power domain of the VOP is switched off as unused when the DRM
+   driver binds late, as a module. The picture is lost then, whatever
+   is mapped. I saw that on v7.4-rc4; not retested with the series.
+ - Nothing in mainline writes the node. The address depends on the
+   mode the firmware picked, so the firmware has to add it, the way
+   the exynos7870 boards describe theirs for the decon.
+ - VOP1 resets itself and turns its windows off at bind, so I left
+   rockchip-vop.yaml alone. Not tested on VOP1 hardware.
+
+dt_binding_check is clean for rockchip-vop2.yaml (dtschema 2026.9),
+and so is CHECK_DTBS for the board DTB with the node added.
+
+The patches were written with Claude (Anthropic). I ran the boots
+above on my board and checked the logs.
+
+[1] https://lore.kernel.org/all/2148a630-6aec-40ee-9c82-3541c65e87bc@rock-chips.com/
+[2] https://lore.kernel.org/all/2ea06ad1-779d-47fd-aa7a-20aba129d14e@arm.com/
+
+Francesco Saverio Pavone (3):
+  iommu/rockchip: Report the reserved regions from the devicetree
+  dt-bindings: display: vop2: Allow memory-region
+  drm/rockchip: Map the reserved regions 1:1 in the DRM IOMMU domain
+
+ .../display/rockchip/rockchip-vop2.yaml       |   6 +
+ drivers/gpu/drm/rockchip/rockchip_drm_drv.c   | 121 ++++++++++++++++++
+ drivers/gpu/drm/rockchip/rockchip_drm_drv.h   |   2 +
+ drivers/iommu/rockchip-iommu.c                |   2 +
+ 4 files changed, 131 insertions(+)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.54.0
+
 
