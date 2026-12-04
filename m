@@ -2,143 +2,132 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75A2E606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 11:21:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7495606A68A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 11:24:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h0YfxTc0;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tcgBjSZg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZlOHdVrA;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=EBsuVnZn;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=nG+jKWua
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=c8oAURR92OLNeT0zHFYfziPHMtRKindWwZuBd6OZ8io=; b=h0YfxTc0hut43g
-	0lBHGG9EebW4fJCBq0KMx2QfJhVliQY1S0DejC3Qqk8dmQ5VHPJnNX4ENJxsTJ0YMCgmksfJ3gDAS
-	wNoNonv/7pniF6RqllIkXm0MZvmXvS5iIgBK7jNskGsJmm9Qb6DqWFSQOnZU9nhPU+7CTPvMpUDJj
-	39DfYMTAVf3dvBR/qKB560MfwmsLxUuDzRsjJEmN6eiVJbeZqcaNj7c8yxHVwXGVxNIBUnb00pjGs
-	e2MrEokqF4WiKYx/tnUi7T5GodKxiPRJNcKpU9xL9mMQNSnhJsjh2iCyL7paOdcvYCYty7Mor2bUU
-	O+QmUZo7tfnUDUJ/jSKg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=s+Qbu+mLNV99Z6WbC29woLi+9kaKGh01ZvH3DPdwTLM=; b=ZlOHdVrA+QAl9BqDCRJ+OiFtaT
+	Aq/dsF38CmbfCmPdYIYe+b5h25a+0QqVg3Vx0gpGgAqOByLB//zgPD4KT6sS5B3hT9SOc5o+q2LP3
+	KIyyZLMgtRMIIHkEK9AVZLoa0M00Cy3GoJzL0C2IPYI+Etkyt0/O9DrOkuKzqOklU6Ju8SUQjktfV
+	GGsZP+bMfJ4ynSii9aWX8iiZwxAFvlFpXE2juEgX+2lpZZ8UZHUgEfA5XLun4+2UF8okEwHOx2bz/
+	augdoOlMI/FtHQslX1Z73SEuPpUoNBEizuicc6Y/m3ad99LF6vWZqdtQevTTYN5WhsKfATP7wZvoH
+	6VCrqnkA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRLV-000000008Jd-3viJ;
-	Fri, 04 Dec 2026 11:20:57 +0000
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+	id 1xZROs-000000008u1-3FbX;
+	Fri, 04 Dec 2026 11:24:26 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRLS-000000008JJ-3e3N
+	id 1xZROr-000000008tR-34fd
+	for linux-arm-kernel@bombadil.infradead.org;
+	Fri, 04 Dec 2026 11:24:25 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Type:Cc:To:Subject:Message-ID:
+	Date:From:In-Reply-To:References:MIME-Version:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=s+Qbu+mLNV99Z6WbC29woLi+9kaKGh01ZvH3DPdwTLM=; b=EBsuVnZnvo3FgG1zsLcj+StTzZ
+	92lZcaDn1UmuBh/znLfVJU7E8iqUVzf+rHz8BF5MiJJGGOVSiK++qln1a/t2KOyv/rD9TDwIlto4E
+	pQBqlSYjDWHLUKyC3fPb9QQdaXKRU80H6TQMOK9HLpaQMG9hONWBDBFeZCzKY65kOk8PwG+wG4EjM
+	RjV3CibTxYwW7kJnqZWj1YslTeKMDMJV196Zp/GeS19M5NyJz6qYrbUqA1CWRfW1nOpQ6H0gz0rh7
+	ltO6tj+Ao+phwHqAHgZL8MbgwtuYEFIrKxEqXhKqkO6HfP9Hdif253/YtCZUKrllif6CUMB4+uSyF
+	xeg8K8pA==;
+Received: from mail-pg1-x52d.google.com ([2607:f8b0:4864:20::52d])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZROp-0000000EJzg-0Zgq
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 11:20:56 +0000
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45Yx4Q1275860;
-	Fri, 4 Dec 2026 11:20:36 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=c8oAUR
-	R92OLNeT0zHFYfziPHMtRKindWwZuBd6OZ8io=; b=tcgBjSZgquLrlXUUYcpJLv
-	CFBmVOpez7cTmIdk62tHHC0d2ShasKqMWFRi3HzVZlk7InuA6os8etjldlnvZpY1
-	ob5iEamyzxwUCqVGUO9n83YsaHlahWjFDEsIYBzdc9tr8hz+tuEtZNKyTvfSWYTH
-	CwrXvbYA7pSXjHUTz8Wlc8c5Yism8I3/nvqNrDFKxH15fp380mkXBfgLUafKvPVB
-	vBQ4wgoJFwxNWFqypLVSoMfXkrbqooUsooEVlsL3w6X1xy6b72ekT7zsj7+xAkvw
-	a73wkwqwRG8rEPkQqefEA1OfKJNVYKTCKhctqjtg3Q+SURE2xRRWa00IKIiC/erw
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgg16mb-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 11:20:36 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJJi41936692;
-	Fri, 4 Dec 2026 11:20:35 GMT
-Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1n2wd-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 11:20:35 +0000 (GMT)
-Received: from smtpav05.fra02v.mail.ibm.com (smtpav05.fra02v.mail.ibm.com [10.20.54.104])
-	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4BKQ9547448474
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 11:20:26 GMT
-Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C714D2004B;
-	Fri,  4 Dec 2026 11:20:26 +0000 (GMT)
-Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 38F3E20040;
-	Fri,  4 Dec 2026 11:20:26 +0000 (GMT)
-Received: from [9.68.16.159] (unknown [9.68.16.159])
-	by smtpav05.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  4 Dec 2026 11:20:26 +0000 (GMT)
-Message-ID: <3b865c31-1659-4d88-9d01-4de049b15643@linux.ibm.com>
-Date: Fri, 4 Dec 2026 12:20:25 +0100
+	Fri, 04 Dec 2026 11:24:24 +0000
+Received: by mail-pg1-x52d.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so491868a12.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 03:24:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796383460; cv=none;
+        d=google.com; s=arc-20260327;
+        b=obRIeq6a+8xAs58Up6m8+KxXEfo6riC/tnjhuGF1R+Hpi97NV3soDkzwX7ThZSiQqd
+         Yjt+qXWme57w2X+C2dOWyke8HxER5pl3wHZg6TRcd7D3rgV70UdcDUZW60KZZFraHDWZ
+         vvJLtKZJxZxsE10/ITGjo2sR/tvw+dsy/gbOK0qaYSvkV1nQ66uhmVy0hAKVuhHP61Dd
+         AUiaLjLXb6T0jHzQbcSe0LsYIUeZqg3HyTG9Yq7QUb1tDFklfeeW2UvPovyl/8uDaxXu
+         OliW+oCMOrlTtX1Aa6wuo+QWHE/vdP1MvlPHKQq8tCq1aEJl//uYDHJiAHAU+BtzcO2L
+         4vCg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=s+Qbu+mLNV99Z6WbC29woLi+9kaKGh01ZvH3DPdwTLM=;
+        fh=PPpi4UM4JTaUctQ5QXg9UifHWS7riXDma8WkaOZwcAk=;
+        b=oLgVDXa32FSg9Vr72bXO/JOo5ZGwDJir7LCRMwIZ450g55PPHjrCQt/NX2ym+Vlccv
+         Vuu9co36EfBOnWMUpyl7aR2IADzbcq1FzMgpzsrRXy5q7xY5HscmvridW7UwsLJvcNX8
+         r+n35sBwl2+IZIN71AMKSgcNb6lipDb+Q0RpATrLTzQGgglJ0AosKsOOPnkjdguyMdC6
+         WFFam8TQVaH2lxVIC6d0cQIYjke34rO2uiK6PGSAwJvbMahT/de5ZrNFnBxBKbbELtYg
+         YWfxjWcr4oySzs4+ERER7/4WNOuzEKw+a1UEPFZB4pBXb5ixhQAUT9jKZNjexdO7QoCu
+         E26g==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796383460; x=1796988260; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=s+Qbu+mLNV99Z6WbC29woLi+9kaKGh01ZvH3DPdwTLM=;
+        b=nG+jKWua8vw5eJ7T9YY0kFezUt707vTZ4FykxORVbeco30i3zBEYUJZ1SMIHS5euAY
+         I13BI73m+G+jD8YVntNR55b0fMcu9uxfoBahDcCWDV/lf8nfJZ4xfpZKb9Ur3Au7pEry
+         GxzM3kpteDj3CZi3mleYYs1MaBgLaNHL/CcUy/LbCRJ7FaxLiOuwvEzhQyfhC4DqiK8g
+         4r5RLKQJ/puGGoOGPFSBXU9/o0Wb6GSXsesdFZHtl5bnZ416BDpzLNnaBmJyLQ7oHr2M
+         1lhETGLe4oE8jx+qy11zf7PG9R+IrpH862LETVRNp6Ej3WRQsN1h/yJtHtEIq5O97xvY
+         p6Lw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796383460; x=1796988260;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=s+Qbu+mLNV99Z6WbC29woLi+9kaKGh01ZvH3DPdwTLM=;
+        b=G/Rss4NA7Bzu1P2dEHRIJuyVBuUX2fhx6pTmepdV0dNsPB7+KwwYVpYYY3fW7TdrW5
+         rFiascWbzfNS75TN5pJwtKPFSN4BCz1LlUQaAZ9fldnS8INqPWpUyulQbo8lDxRJa4iP
+         2sCCJugvvTSHKlw2BXIqaZg0usu/VFg0NoYS+fOjMlx3/rdOKOhhaElAGDaFTsYRqhzH
+         8hvRsUtmLHuQV8r61l2wJ/W15+CwVNl/jLkFgsLJVrNUYFlwUkBrgvf9diaepRm/ueCW
+         Mp+uAT69Ut9KE5iLPY+ij1WqTsHQnKA36IEcdJdWGezMDdsFbtmbHjp1Wm04m4M8Jzsh
+         1kLg==
+X-Forwarded-Encrypted: i=1; AL+hErHaZQtVPaWM393d2kQXH/sfna9nLEgxyVIBAUAU7M6K7XfF0lAKdVng+ycWfdn1PkaUUvv9sd9UVErwE92aknh8@lists.infradead.org
+X-Gm-Message-State: APuU4Z8QOax6IvNP9xavWqWGz8T3+bn+8kTyY1RT9zj+wTAQGr3A1Rzc
+	5uR898mJz/gulJQiYJJY1h81/ZNnO4F4qBQ/MKETCLcCkmzZrbFJF4N2aJk9nlpYEa++9JSKjNS
+	JwXAchLQ3yazDGZt410N10yiRyuBbDxP6+lQ6AnPi/A==
+X-Gm-Gg: AZFdTZdn2ZaJEX2pq/FEiWTeOgjOPg2mvzY9ruaGxsS9QE5cWQBFc5As0iFkWNiYtgT
+	kjGEB6mRNm4uvp8itsQnh3zSbApXZSdnndJcRT6R0b+EkgUL+w0AOlDiSO8GZHytgyPnBSQdvxv
+	uk/wJoHQA0PRl4wodONo2RbBMk2LKqFZk3Be0+9tyMXL4gxlmFYWXq3try5ySsBECQTIoiePHsC
+	anEU2yd6XmxXKBX3sPhf2D8U6WjJXqn1MIIpZPJb9ZF3OtYlwBwl0TYG+PlEWoKO23VJV4TeuZx
+	fiAj4CIMWS1Ad97N1fWgAEKy40Z5f8rq3WpDNuWU/a3q9KmpZ4Ek36lZ251g9VMyxgx6Dn7eU+X
+	MoqRH94mRgBt9c3Pm6pUE5DTgIERtInlEs9A=
+X-Received: by 2002:a05:6a21:6450:b0:3e2:7c10:d465 with SMTP id
+ adf61e73a8af0-41562d15437mr1343002637.83.1796383460293; Fri, 04 Dec 2026
+ 03:24:20 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: (subset) [PATCH v4 00/25] KVM: s390: arm64: System Registers
-To: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>,
-        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Zenghui Yu
- <yuzenghui@huawei.com>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-        Andreas Grapentin <gra@linux.ibm.com>,
-        Janosch Frank
- <frankja@linux.ibm.com>,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev
- <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Friedrich Welter <fritz@linux.ibm.com>,
-        Gautam Gala <ggala@linux.ibm.com>,
-        Hariharan Mari <hari55@linux.ibm.com>,
-        Hendrik Brueckner <brueckner@linux.ibm.com>,
-        Nico Boehr <nrb@linux.ibm.com>,
-        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
-        Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>,
-        Steffen Eiden <seiden@linux.ibm.com>
-Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-        linux-s390@vger.kernel.org,
-        Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
-        Jens Remus <jremus@linux.ibm.com>
-References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
- <179633874508.2758552.6348810893886804231.b4-ty@kernel.org>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <179633874508.2758552.6348810893886804231.b4-ty@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: VKqmQ6FLcH-KWvWSMLamNQXwqR7vDmwG
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfXzhyOO/m1nKGX
- a5HIL+5vtx6LeH2Xu38wq/Xgosj8Xt6witMjDfj3jD1vU5nSSI+EJemw39slmRPbl1MEPAT/esy
- AsyZK5vvv5AmAUIVZpVGfmOfGaV/LVs=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX/ELnmbRU9dFt
- 0t44l6U/MCqFGKkZzUR3VzzwwLXgCBklGBuqyVP6JeL8IY6mDbSxndMPSC6W+853TRSvW8LUvx0
- T2hMVELzOYs9SQcfEFbCPfiIzFyDWvuSnwgCCxyFU4gH19QYdX9hChKsnfpQXiRXQtuOBl36ooD
- xMKY4l6j24NruyrisOl+bJWBGqZ34L2zwT485KtOuQyhHo2QL+4vHLJ29Zr+c/zxUR3lYFxZlg9
- wFiUkc8eYRl+MtNnyLUl+bFfwCirsGaL7lKqGrxyJtA/eGIcoTz4ywobujgnsYUkCL1Ds8UPDpL
- TAwSB+8nabqXiYzv0Zkktz8+PK17XejkJw2/IBDlkNMBbS5L6cNbutuJnDiDDoH92cC0QEkWfJ5
- uRuOimrJOYm0dpuqAnsWvAJ2hZwVP4n9Uo4nTPKICbcTC9g1lOith5P3Honwgd4WVCRRL9Rhrwb
- g0Rat8UGrZsywAu8TLA==
-X-Authority-Analysis: v=2.4 cv=PaJqFShd c=1 sm=1 tr=0 ts=6b12a204 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
- a=mCFHImWRfcHgqQ9J_wkA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: VKqmQ6FLcH-KWvWSMLamNQXwqR7vDmwG
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 priorityscore=1501 lowpriorityscore=0 suspectscore=0
- malwarescore=0 phishscore=0 bulkscore=0 adultscore=0 clxscore=1015
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040044
+References: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com> <Vrdt09nZT2iMW5lPBHQhyQ@collabora.com>
+In-Reply-To: <Vrdt09nZT2iMW5lPBHQhyQ@collabora.com>
+From: Alexandre Mergnat <amergnat@baylibre.com>
+Date: Fri, 4 Dec 2026 12:24:00 +0100
+X-Gm-Features: Aa3M54plhO-uOHiiH5ok6LFHjCH7U9rZNsdaluBcJR5c-cHU6kcX79Mdpe-ri4w
+Message-ID: <CAFGrd9qc_oQzbhr+FeUABx4x=rK=9EZ7HFk=yrenH-WujUePsw@mail.gmail.com>
+Subject: Re: [PATCH 0/3] Add the MT8196 GPU temperature sensor
+To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Ulf Hansson <ulfh@kernel.org>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, 
+	Moudy Ho <moudy.ho@mediatek.com>, Jerome Brunet <jbrunet@baylibre.com>, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_032055_033222_C0373317 
-X-CRM114-Status: GOOD (  19.39  )
-X-Spam-Score: -2.6 (--)
+X-CRM114-CacheID: sfid-20261204_112423_089125_A10672DE 
+X-CRM114-Status: GOOD (  22.72  )
+X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -149,67 +138,47 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Am 04.12.26 um 00:05 schrieb Oliver Upton:
-> On Fri, 27 Nov 2026 15:22:03 +0100, Steffen Eiden wrote:
->> Add system register handling for KVM/arm64 on s390. Share KVM/arm64
->> code, introduce ARM guest management functions for s390 hosts, and
->> implement host system register & exception handling.
->>
->> This is the second series on the way to arm64 guests on s390. The first
->> series laid the KVM foundation (basic module, vCPU run, simple page
->> faults) and is included in v7.4. This series builds the system register
->> layer on top and closes the biggest of the remaining gaps towards a
->> functional guest support.
->>
->> [...]
-> 
-> Next time around, can you please base your patches an rc tag? That's
-> usually how we handle patches in the kvmarm tree.
-> 
-> Christian, I've pushed a topic branch out for everything going
-> through kvmarm for you to take into s390. Let me know if you need
-> anything else from my end.
+On Tuesday, 1 December 2026 14:10:25 CET, Nicolas Frattaroli wrote:
+[...]
+> > On the test board, the value that the firmware
+> > reported stayed within one degree of the average of these sensors.
+>
+> Is any sensor compensation already done as part of the GPUEB firmware?
+> Usually hardware has some factory calibration fused into OTP registers,
+> though I don't know whether that's the case specifically for MT8196.
 
-No that is perfect, thank you.
+The efuse holds calibration data for the GPU sensors: lvts_thermal.c
+documents the GPU bytes, and the ChromeOS LVTS driver reads them. On
+the test board, the calibration registers of the GPU LVTS controller
+are already set with no Linux LVTS driver loaded, and the value that
+the GPUEB reports stays within one degree of the average of the two
+GPU sensors, converted with the efuse reference temperature. Which
+firmware programs that calibration, and whether the GPUEB applies more
+on top, is not documented in what I have.
 
-> 
-> git://git.kernel.org/pub/scm/linux/kernel/git/oupton/linux.git kvm-arm64/sysregs-s390
+[...]
 
-will merge into kvms390/next as soon as the question below is settled.
+> ACK from me for the general approach, as for implementation I haven't
+> looked too closely at it but am wondering whether this also means I messed
+> up when making the mtk-mfg-pmdomain.c driver a clock provider, instead of
+> having a clock provider driver suckling on an auxiliary bus there. Any
+> thoughts on whether that should be refactored, i.e. if there's a benefit?
 
-> 
-> Applied to next, thanks!
-> 
-> [01/25] KVM: arm64: Route VM ID register accesses through helpers
->          https://git.kernel.org/kvmarm/kvmarm/c/41787ce90104
-> [02/25] KVM: arm64: Refactor idreg caching into dedicated structure
->          https://git.kernel.org/kvmarm/kvmarm/c/47c2f45631cc
-> [03/25] KVM: arm64: Extract number of sys_reg_desc into a constant
->          https://git.kernel.org/kvmarm/kvmarm/c/b82cf2ec0c50
-> [04/25] arm64: sysreg: Convert OSLSR to automatic register generation
->          https://git.kernel.org/kvmarm/kvmarm/c/4441f11a5ae9
-> [05/25] arm64: vdso: Define ARM64_S390_COMMON=1 for all vdso builds
->          https://git.kernel.org/kvmarm/kvmarm/c/49a53572b2c5
-> [06/25] arm64: Prepare headers for sysreg sharing with s390
->          https://git.kernel.org/kvmarm/kvmarm/c/40e9057890e3
-
-Regarding Marc's comment. Are you going to respin or just provide an on top
-fix?
-
-> [07/25] arm64: Share system register related headers and functions with s390
->          https://git.kernel.org/kvmarm/kvmarm/c/c84b5a5230eb
-> [08/25] KVM: s390: arm64: Prepare for sharing arm64 SVE and ftr-reg code
->          https://git.kernel.org/kvmarm/kvmarm/c/f93928782085
-> [09/25] KVM: arm64: Prepare sys_regs.c for sharing with s390
->          https://git.kernel.org/kvmarm/kvmarm/c/a6593a50c287
-> [10/25] KVM: arm64: Share system register code with s390
->          https://git.kernel.org/kvmarm/kvmarm/c/150b1095045a
-> 
+A split would not change the DT: an auxiliary device created with
+devm_auxiliary_device_create() shares the node of the gpufreq device,
+so the clock provider would stay on that node. The two clocks only
+report the rate that the GPUEB gives, and the DVFS goes through the
+performance states of the power domain, so the clock driver would only
+hold that read. The benefit would be mostly organisational: the clock
+code would live in drivers/clk and reach the clk maintainers, the same
+way the thermal sensor reaches the thermal ones in this series. If you
+and the maintainers find it worth the churn, I can look at it in a
+separate series after this one.
 
