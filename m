@@ -2,110 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3455606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 13:03:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA641606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 13:11:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=whhA1uE+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJT1g7o9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jKgTvIiz;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=w6LuF6dg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qurGiIgDIjniFxWuiJHvhbEjbRN4toKfmpl6URnsPa8=; b=whhA1uE+bTePKjbHbkgEHsxxyB
-	s1EK0mPzLiTarW2WxEP9xvPPUPl1b+bEov3dX1XyKE3emhZStwHgP8qIN0FI4uqpPKRUZP1ZPnbAj
-	5cXlXqmelRbR2GdOa9J3shTtAA0dbWbZ9+loFXuT+PbFJGvN95OXZ+GYoY/S6DaylspJ0MoR6N12h
-	cLWUWxrmvEsxtvtWuvELh0vPSO9AjfyZE78pLoNSAKA0C+xmhpQEHU1Iwkv9+ofmuw2TRIJdkfBaZ
-	IQhan/M41egnBSIK7qM5bd73d1C5jHJdpxxLIYWPZAr7OGkVhhA/uoQkcRuulCAHMRCpp+S5gQm6S
-	9NnZclOA==;
+	bh=XLpODxub8deDJvTLTGDHL7oo9k5AA3DkAo1rygjHESo=; b=jKgTvIizQXpIao2sNd8RAM1zMH
+	50uGrKMdrXI7AsM/Zg4Z/xyOfS++CovyujNPD1NONV2e+yH0X4JL8KYzqtumjIgyVO0U6OK8N5tId
+	i227U+BCwGOmxxKXUn7J2nTGZjzl9DSi0SMtA80P89uztBjkalTOTqc/Om2EdHpgyHE3kusqBh07w
+	RznETsG5vCguMlgieOWTZ/MK2Iq3SosfvYlY+gCfqLdRcg87q7HRgH9fgLvrm4p/W4MK2vXB2Y+ua
+	qcVOpgT1lH79xzMPSuxbyrT2z7UKOU9Tx7kySMknuPF41hK1tnyKKkjwMcK6JpTLtfiDWycqX9z8l
+	sRdnAqoQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSr6-00000000L7L-0UgK;
-	Fri, 04 Dec 2026 12:57:40 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZT4R-00000000MUW-11JA;
+	Fri, 04 Dec 2026 13:11:27 +0000
+Received: from out-37.mta0.migadu.com ([2001:41d0:1004:224b::25] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSr2-00000000L6m-3Wm5
+	id 1xZT4O-00000000MTo-0oHU
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 12:57:38 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5D74945F8A;
-	Fri,  4 Dec 2026 12:57:36 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796389056;
-	b=lX3erhkK01YbltMlGEk5QiMaqlxO0dweMMNB7SokSB9LGpB3P4TbFYBeVgz6j/p3vE3y
-	 irYqL4LpfyBTZkF3jx5bBllk1rqRbIG+sF8lsaeiWKbLY52euXuEdqFuJhkQx9XSgn3o5
-	 +SAMzVHXX4OR5b7LO9HI/uhEqUknnGgpTJ3lc1lAOwcVld3NfiP8LGiqEQ7hPko1wck+v
-	 TIx+gZsEOi5Jgld45C5fX7gOgnE6rlYtQHN01mABuopSXBbwWf3sZnybjIs9AD/u0Fp42
-	 1cUwWoUDLlcTMPIKUfjTg/AVPYWeiZlW6Ji+waRngxoP2Hr1gMNdHiMGVSyNhr+ml6w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796389056;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=qurGiIgDIjniFxWuiJHvhbEjbRN4toKfmpl6URnsPa8=;
-	b=sxr7peJBRwzjA4bP6eZHuZZ9l4ilFvkvOYez9aSRHkJUDylgGXn9N+f7rMU9SfGN4Yry
-	 dZFvVPrsQgh212PmB06m8lUGAuVy/Df3tziJrUQ15Gtn+tQ9C7Eyq4qkEOeiutfQUUpx3
-	 hx/35SriWxMEGmbdAj6LyQDj1L2csQhlEHimyO9Y+c6sP+UO9cKYPJPVHBkA5VmkalC7e
-	 K9x0vZarJBxWyZsVS5BLh3MowzKxs8lW7SKx3oR2jh8W2JIFY77DeNMrw4PUs4xu6KR7b
-	 4C7SjSpSMG6AIjZxxhsAt/+0vRT7XcgXBn8PMm5fT9zoAWgPFgZYbnwrxZkOgZwMmZg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3D5BC1F00939;
-	Fri,  4 Dec 2026 12:57:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796389056;
-	bh=qurGiIgDIjniFxWuiJHvhbEjbRN4toKfmpl6URnsPa8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=eJT1g7o9yV7SSBZaYI6KLCII80lMaytHNvh1Hrp7QiJUeTtBzRJtaBYlIszHRmzni
-	 a7PL8K/FFRnjhKwxxnseeyuovdaBb6cfJX01meY/m+oFA3NZ1JN9nDzTcb+f0rs9cE
-	 9I5VXwhXeImoobfSpMtsEe7HqkSD+S7iNuKNMHOf+coxUkrURRfO2fdEUfOP/db9kj
-	 gUYfuHaoh4cHtzshhdmcfdIuvqFG8yLjBnzSxoI5s+Nl/UAJp31T/Raw/iktMQSrHc
-	 SNXBS3qzd8W/Yvy92mB/pRWiXccoo8lCx7JqRlhPTYmGHvM6rPkROt75OT+ZbBt+DN
-	 p+Lk6kF/eQllw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 915E14DACF;
-	Fri,  4 Dec 2026 12:57:30 +0000 (UTC)
-From: Ghennadi Procopciuc via B4 Relay <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>
-Subject: [PATCH 0/6] irqchip: Add NXP S32N79 MRU MSI controller
-Date: Fri, 04 Dec 2026 14:56:45 +0200
-Message-Id: <20261204-b4-s32n79-mru-msi-v1-0-e66f9b0dfa79@oss.nxp.com>
+	Fri, 04 Dec 2026 13:11:25 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=fGCcfr2MmNTQH1tJdOsnZpFbuvJwhokqWtvqGvVprBM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796389881; v=1; x=1796994681;
+ b=w6LuF6dgnQsNE7wB5yaYinUYIBEy0JFd37aDScvRtwcZuA8MHrscJDZjUY1F79YpxoxTww+0
+ Xd+xguDFURR/WRWebB1UwqzPqSbt8fP6T5MgVvmWJYGKz7HV8g+f7+pp84KLefqGozMQG1c5t3Z
+ iKAYcVBXYYdSaJCDpf5H8/w8=
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id 01a70129874105f6;
+	Fri, 04 Dec 2026 13:11:21 +0000
+X-Mizu-Trace-ID: 01a70129874105f6
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c00d7ac49dso6398e87.1
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 05:11:20 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFGI2CgQVTKyAFNlXslpPFFnwqvYipl9xRpMTO6MmF/6GmN+22SQKLC1lwWS0mbHA29635PhCvuXRaUhzRfeqX8@lists.infradead.org
+X-Gm-Message-State: APuU4Z+2f1u+oRG+3TC3sO0kGYRth0/5q7GEWszeDETtm6VqVPW5I+H1
+	JlI8czfpKvE5Wx+iaP/rIlQCi1f/YxWuLY3fxsuTk7bBm/7IrdfFuG6eOlwUTjrCo2ioQ9YIbIZ
+	EetUMyntXLhqSmL0Eq2ApqrlOFKk0n6bKDE06Ih6V
+X-Received: by 2002:a05:6512:3ca7:b0:5c1:4bd2:df42 with SMTP id
+ 2adb3069b0e04-5c3853721e4mr81999e87.12.1796389880016; Fri, 04 Dec 2026
+ 05:11:20 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAI24EmsC/yXMQQqDMBBA0avIrDtgUo3aq0gXJk50BNOSqUUQ7
- 27U5Vv8v4FQZBJ4ZRtE+rPwJySoRwZu7MJAyH0y6FwbpbRBW6A8daganOOCszAWZEqbe1f5pob
- UfSN5Xq9n+74ti53I/c4R7PsBUa36h3UAAAA=
-X-Change-ID: 20261126-b4-s32n79-mru-msi-4e65b0fc7f98
-To: Thomas Gleixner <tglx@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Sascha Hauer <s.hauer@pengutronix.de>, Rob Herring <robh@kernel.org>, 
- Frank Li <Frank.Li@nxp.com>, Conor Dooley <conor+dt@kernel.org>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>, imx@lists.linux.dev, 
- devicetree@vger.kernel.org, NXP S32 Linux Team <s32@nxp.com>, 
- linux-kernel@vger.kernel.org, Fabio Estevam <festevam@gmail.com>, 
- Radu Rendec <radu@rendec.net>, linux-arm-kernel@lists.infradead.org, 
- echanude@redhat.com, clizzi@redhat.com, aruizrui@redhat.com, 
- ghennadi.procopciuc@oss.nxp.com, eballetb@redhat.com
-X-Mailer: b4 0.15.1
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796389048; l=2713;
- i=ghennadi.procopciuc@oss.nxp.com; s=20261113; h=from:subject:message-id;
- bh=bqKo+fTMv5BkHHXCWDSNTvxmTCcN0rfpRNuWV5Z0RxE=;
- b=EnhM0+1ftNUwR4vyAmydNIutgS6tC8mxiF37m1QxFeYn5W8cZ0x46Z4DbIy29xXkNblpNibQ5
- B9TaudlrQIFA09Si4ipdPI+QRwkNbr5vxWN7XxEhCfRQ3OHaXoIYtV6
-X-Developer-Key: i=ghennadi.procopciuc@oss.nxp.com; a=ed25519;
- pk=hNLk4ZpONFOVJg3NdDWRU2LtaL+HBg4W2I1KU0+XBmo=
-X-Endpoint-Received: by B4 Relay for
- ghennadi.procopciuc@oss.nxp.com/20261113 with auth_id=1509
-X-Original-From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+References: <20261125-james-kvm-pin-pmu-test-v1-1-c3ce989233fb@linaro.org>
+In-Reply-To: <20261125-james-kvm-pin-pmu-test-v1-1-c3ce989233fb@linaro.org>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Fri, 4 Dec 2026 13:10:43 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTzc_jW==ohAmGCt4kmrOf7dNc=SRhdD_KJankubgT-PEA@mail.gmail.com>
+X-Gm-Features: Aa3M54oOlvjyX_6YimEqw110pXHtJsxhj58J0L4xE4wVuC-7MRa3LKOjiZw2Q20
+Message-ID: <CA+EHjTzc_jW==ohAmGCt4kmrOf7dNc=SRhdD_KJankubgT-PEA@mail.gmail.com>
+Subject: Re: [PATCH] KVM: arm64: selftests: Pin vpmu_counter_access to one CPU
+To: James Clark <james.clark@linaro.org>
+Cc: Leo Yan <leo.yan@arm.com>, Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>, 
+	Colton Lewis <coltonlewis@google.com>, linux-arm-kernel@lists.infradead.org, 
+	kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261204_051124_602942_6BB9C4FA 
+X-CRM114-Status: GOOD (  12.75  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,70 +82,37 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: ghennadi.procopciuc@oss.nxp.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On S32N79, a hardware erratum prevents the MSI and MSI-X writes of the
-integrated NETC endpoints from being translated by the GIC ITS, so their
-interrupts never fire. The PCIe controllers of the SoC are not affected
-and keep using the ITS.
+On Wed, 25 Nov 2026 at 15:36, James Clark <james.clark@linaro.org> wrote:
+>
+> The vpmu_counter_access test reads the maximum PMCR_EL0.N from one VM
+> and then creates new VMs for each number of counters up to that limit.
+> If the test migrates between CPU types the limit may not be valid for
+> the new VM which causes:
+>
+>   ==== Test Assertion Failure ====
+>     arm64/vpmu_counter_access.c:483: !ret
+>     pid=9165 tid=9165 errno=22 - Invalid argument
+>   ...
+>     KVM_SET_DEVICE_ATTR failed, rc: -1 errno: 22 (Invalid argument)
+>
+> For example on a Radxa Orion O6 with 20 counters on the big cores and 6
+> on the little cores, this happens on most runs.
+>
+> Fix it by pinning the test to the CPU that it starts on before any VMs
+> are created.
+>
+> Signed-off-by: James Clark <james.clark@linaro.org>
 
-This series uses the Message Receive Unit (MRU) blocks as the MSI
-controller for the NETC endpoints instead. An MRU instance has three
-channels, each with its own 64 KiB mailbox page. A write to the first
-mailbox of a channel raises the channel interrupt, and the channel
-interrupts of an instance are ORed into one GIC SPI.
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 
-The driver groups several MRU instances into one MSI parent domain:
-
- - Each vector gets a channel of its own, so PCI functions that are
-   isolated by the IOMMU cannot write to each other's mailboxes.
- - The channels of all the instances are handed out channel index first,
-   so consecutive vectors land on different MRUs and different SPIs.
- - When the endpoint sits behind an IOMMU, the mailbox page is mapped
-   with iommu_dma_prepare_msi(). That helper is not exported, so the
-   driver can only be built in.
-
-Patches 1-3 are meant for the irqchip tree and patches 4-6 for the
-i.MX/S32 DT tree. Patches 1-5 apply on mainline as they are.
-
-Patch 6 depends on commit 821b90b0e9cb ("arm64: dts: s32n79: add NETC
-IEP18 ECAM node for ENETC PPM ports"), which is only in net-next for now.
-The series is based on net-next/main for that reason. Patch 6 can only be
-applied to the i.MX/S32 DT tree once that commit has reached mainline.
-
-Signed-off-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
----
-Ghennadi Procopciuc (6):
-      dt-bindings: interrupt-controller: Add NXP S32N79 MRU MSI controller
-      irqchip: Add NXP S32N79 MRU MSI controller driver
-      MAINTAINERS: Add entry for NXP S32N79 MRU MSI controller driver
-      arm64: dts: s32n79: add MRU MSI controller node
-      arm64: dts: s32n79-rdb: enable the MRU MSI controller
-      arm64: dts: s32n79: route the NETC IEP18 MSIs to the MRU
-
- .../interrupt-controller/nxp,s32n79-mru-msi.yaml   |  86 +++++
- MAINTAINERS                                        |   9 +
- arch/arm64/boot/dts/freescale/s32n79-rdb.dts       |   4 +
- arch/arm64/boot/dts/freescale/s32n79.dtsi          |  32 +-
- drivers/irqchip/Kconfig                            |  21 ++
- drivers/irqchip/Makefile                           |   1 +
- drivers/irqchip/irq-mru-msi.c                      | 402 +++++++++++++++++++++
- 7 files changed, 554 insertions(+), 1 deletion(-)
----
-base-commit: 5f049e811762d6784392d9984ce910257224824b
-change-id: 20261126-b4-s32n79-mru-msi-4e65b0fc7f98
-
-Best regards,
---  
-Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
-
-
+Cheers,
+/fuad
 
