@@ -2,58 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34868606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 09:13:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 705AA606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 09:13:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s7M7AT4A;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=SIu1L2uj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NgtwyLAZ;
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=OxBZZbZh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Date:Subject:Cc:To:From:Message-ID:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TIDgkILbJsuaVGcdwjEj8lmplhMk0pH8FyzeYJ1E8B8=; b=s7M7AT4AFV9oBA
-	19oRHidDeLgWocbA5gPIOzPymDGipdky+5DZ6uqR5vObOnTKZ9C3eWVwXIpsf+T+FGkk761nsDziE
-	fYsIqDSPydHSTsbA02tilO02UONr/vulTrDi0zIQjAVYX+V7wLtrv8HPy0PwJmB++0vYa3O4HI4Fq
-	QbRJ+NntjqPwEuYA/1Els4REyS7Fb9+M/XIWSZW5PwKXjYxn4VE9J79ykJXNzhKj+V92lrX0r5quv
-	C0dbdjz2Agpf53VSUYKb3Zlwj7pI7rLFlNoZqyb9xPXusuKJc2GAkhI++Ky1DDbYBtVlvrfAEgG/z
-	fJJTcPM+u/gTxPFbPipA==;
+	List-Owner; bh=u15vkRbaslqjUePDfHvYv1c0A00tMHvco3LCKbqbwTA=; b=NgtwyLAZBkkppL
+	0ZRH7wuqBVZ4zq6ahrhib55zoegC5+8anpSh/HMiyob/hk40u3SU93ntLBPFs5anCOneVAofzPM4L
+	lTuDXdmE4OQ0SzusXLqOsU+WBcAokQmGidzY6m4NBLxHO4njyqLgFWd9VM7zyiGb1PSgBwpWS9H5C
+	TFYNBXN7AccCWXdB/vRd1qf1rFLtrp4LmXzQq09NXCeFFkxBzHmMQoKZT//ptavXhoCX00+Pvd0aU
+	dkmVn7CC7bRcTKNWhM411rqVG/WkXaaf8FHCG3v2IxSuh2BkJyjL9YBio+/6nKo+0HX4D+loNAFon
+	9EbaoKxdcgbuOXItS4lg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZPM0-0000000HJLu-0sKa;
-	Fri, 04 Dec 2026 09:13:20 +0000
-Received: from out203-205-221-191.mail.qq.com ([203.205.221.191])
+	id 1xZPM3-0000000HJOO-1JMd;
+	Fri, 04 Dec 2026 09:13:23 +0000
+Received: from out203-205-221-190.mail.qq.com ([203.205.221.190])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZPLt-0000000HJJN-08lD
+	id 1xZPM0-0000000HJL8-12XM
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 09:13:18 +0000
+	Fri, 04 Dec 2026 09:13:21 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796375590; bh=TIDgkILbJsuaVGcdwjEj8lmplhMk0pH8FyzeYJ1E8B8=;
+	t=1796375598; bh=u15vkRbaslqjUePDfHvYv1c0A00tMHvco3LCKbqbwTA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SIu1L2ujXtbvYOEo1MgQwtvww402lr2/cv+Zy14vEptclncIOGa9NN+Xs+JqCQcCv
-	 HRWyA3lPPZVg/GMWaxEOOuZL6Yx/YO/PQqM4+DijHNOFV7vltTIE6HTELFB/bVpFdC
-	 Xx85Re23iuKkQj4W8Nzb7I7h0V5IJ0IseBbTAjiI=
+	b=OxBZZbZh9f5vTgV35Tq4PH7GXlBAb3u2hBHuf0UsVwHBgZP9Awa6I2Ab3XcDq+yBm
+	 b6hxBMQw3Zou/zHCScKwfiL3GwbEY7tGUtHuAJm8taJ77y0A2RmV9OrqNonqFFcAl6
+	 OcdAZRb9DGiz9X3OySJy4rQ8c1eSGVAdqhMRmjiM=
 Received: from localhost.localdomain ([116.128.244.169])
 	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
 	id 3302723C; Fri, 04 Dec 2026 17:12:48 +0800
-X-QQ-mid: xmsmtpt1796375580txs049qb5
-Message-ID: <tencent_D220D7CF2E1652BC42B9CA0D60E9DD43C908@qq.com>
-X-QQ-XMAILINFO: NbgegmlEc3JupEV2jAImDOTNHFKFN4hGptn0BUzLO3Fst+39x61dUOoYy/WfB9
-	 y6iPNK3VmlZKdgnsaBUTcoR2OPN/Ud037dK7lefk7fgp4b61a1I531Z7LbeNPfLZfekLgZlxwX2E
-	 hlIGOz9iLlvmyv2ulf70/CiZ6SiuZfkStrLBkmj57s1Lf3/KEgS+nwraUtNYPljhLQ1bub2RwJew
-	 LoMn/q0sZ9j5FRfxh5obli12tZAMX9VTpPShU119ztSnGdLTCHDb4zynl/cw2ylIxlL1dMjwGJ+L
-	 PvagibZiy5UcFaQmXMhOODSmNABYjsBoSLMka0HYXzXaZfwY/48NI07kfVJwzirprtyDYoWiui8E
-	 FjckBZumX2BgPskxo+TG95a7K0rY7ctqbruA8tPnaevE6arcBUboy0fsCHn+5FuJnUtoWvCzyCBg
-	 5exhD9u41+0VpS7P81vB271aoQwBXgkT51auvfOP5wjBn/NFJOxm1pYHAzsVvearcPSGtuV6sH1N
-	 ZgZvnQYL13L7h1h91Yiwjt5vc+ImQ0eid34RY1M86IV5Rxe27eLn24ZGWIw5J0BG8Olumr/LBPTt
-	 uxZP+0wuhWg3Av+Fk7IVwUWMlflGP1QypakymvC0LlSJFaPzog5PIS2+hnb6bDW3hn6Dk46B3CZC
-	 btWSg+5wjKILBJNKONMgsrAu4tRK9+jI878I7ZDfD1mrNCOf1dEn0uENDKfts0eP+2ok4+gbi/pS
-	 WPgx+k1JONHDHkBv53RVImGohdU0WF9uvpYXrEINYfM217Xr7tnMwlxZ9o7Amzp8KUEnhKHn0PhP
-	 tvsQhZEO2Dr1Wx5IHHJXZfe8PWgN6sFFnkjrX3ZCEWin6M56Q5MZU1uht+j8KbpFNQF3rYKOhyL+
-	 5m9gehDMwqyrmQFqtUhjjIHOjNff2T7Qg2iJwLU4gEuanB0xcj4LfoRdUfQMPlDlB2GuWStDRsUs
-	 ZIcTNI/edyQEnRwUaDQEUTC+uI9G3lSiFAIRkpBA1zRzpiF13oSPNkNwJAlN9eWrNVRvmr0y0=
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-mid: xmsmtpt1796375589tojyyrv2c
+Message-ID: <tencent_489D5738F7A00121BD68A81804E299C2C205@qq.com>
+X-QQ-XMAILINFO: MRMtjO3A6C9X5R4LQ2Ol3H8N0vFzvhtkeD90Zvof1ahh93ssZo0p1QQL5yQMfL
+	 JB+hsMPv+b3dqUfVSpJSrIsumU5I2FmZBf7hPtyILnC9pWBOjTFo4UUBEavpcpeGZDBNsEBynmfo
+	 0WD9kGBlx8iiUAQcIV0ig18Ua0Eqg0w5mgOdCp5Es8/yatQ9Dv1PwHXXqM2jWtiNnaSnWCXYVBiz
+	 th8FNYn1I/LHpQXoFZbmxocUvBwF6mZpG+zT7bTyiOIGCiQC9gUT2VM/CLWP84ayFTGnkX3w12DW
+	 9aosjM74JI/xMftUwI/0VyrzOdO83n0+TVvk+MMDjSq83pswutICVH0PbDuH3Jjww+DDtiLDxOdv
+	 /arwHhZoM7I9tah5Jcvz7QSr9/+fU51LSyPc1yZxCNoLlEYRljHEoIjLyqgREwdJmVQt568pFXZA
+	 oZFX6cxm6ZE6slJeoxVeMG1Q9emNdputgjiKPD5sM8zUYc3NNZvJAvfx7qxqZY2SULGgEq34CJRE
+	 Z2RQF8Kt+dquF5S9aYGWzQMDHK8Au5yDlujp1PYM41M4KiIYv2ybnz7i87xxnqau/R/dq0/2m6U7
+	 5eJGdRmClfiwNJbHN+YdVT5QA7d1whNVWfFKNPB4m7xL7lYbeLsukDOMgA5gRP4A5et3jD78ncQn
+	 FmDTIiNDny8/myynCKuB4do090LXt5ZSKuNFRcvT3/7L1OsB/LrvLRT8hC7yD0w8jiRa97efb3yp
+	 2g5LSGh4Ik+T/1vvV5ZLScfPXKSekR/jLB/za7hl1S5WraT5yxtY0Eqz6vSGgyTBIenCe6R/4myv
+	 T6hX6Ki2SlwUbb1JTQS1L7kPMgYUCISaI/57ephRUIiYNNxabuZA0K1eB/8xt2+IJmK/mJ4sX37w
+	 dP6rN7aW/JVqq9r4DFc9NwakIs+MNPGxIJ/ASHauZ1YK66e/Db6hlULI/r8EAajjsXn4Eb4ecio3
+	 VPd4Od5O36L+iK9MS5lJf2Iiq3FtbHLFQJegMZ7IEvf/NHMSUhYCPJzhSRUErK+k3xtVOH5aSlgY
+	 tECWVJQg==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
 From: Minhang Zhang <sesame_h@qq.com>
 To: Marc Zyngier <maz@kernel.org>,
 	Oliver Upton <oupton@kernel.org>
@@ -74,9 +75,9 @@ Cc: Fuad Tabba <fuad.tabba@linux.dev>,
 	kvmarm@lists.linux.dev,
 	Minhang Zhang <zhangminhang@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/2] KVM: arm64: Trap RAS error records whenever the host has RAS
-Date: Fri,  4 Dec 2026 17:12:24 +0800
-X-OQ-MSGID: <20261204091225.775137-2-sesame_h@qq.com>
+Subject: [PATCH 2/2] KVM: arm64: Only clamp MTE_frac when the VM has MTE
+Date: Fri,  4 Dec 2026 17:12:25 +0800
+X-OQ-MSGID: <20261204091225.775137-3-sesame_h@qq.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261204091225.775137-1-sesame_h@qq.com>
 References: <20261204091225.775137-1-sesame_h@qq.com>
@@ -84,8 +85,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_011316_714764_1C7FE20F 
-X-CRM114-Status: GOOD (  14.49  )
+X-CRM114-CacheID: sfid-20261204_011320_629889_3397FD15 
+X-CRM114-Status: GOOD (  13.08  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -109,86 +110,53 @@ From: Minhang Zhang <zhangminhang@kylinos.cn>
 
 From: Minhang Zhang <zhangminhang@kylinos.cn>
 
-KVM uses HCR_EL2.TERR to trap guest accesses to the RAS error record
-registers and emulate them as RAZ/WI or UNDEF, according to the features
-exposed to the guest. However, vcpu_set_hcr() and pkvm_vcpu_reset_hcr()
-enable the trap only when cpus_have_final_cap(ARM64_HAS_RAS_EXTN) is true.
+On a host with ID_AA64PFR1_EL1.MTE == 2 and MTE_frac == 0xf,
+set_id_aa64pfr1_el1() rewrites a userspace MTE_frac value of 0 to 0xf.
+This preserves compatibility with older KVM versions that hid MTE_frac,
+without advertising asynchronous tag check faults that the host does
+not support.
 
-That capability is only registered when CONFIG_ARM64_RAS_EXTN is enabled.
-On a RAS-capable host built without this option, accesses can reach the
-physical error record registers instead of KVM's emulation.
+The rewrite also applies to VMs without MTE. For these VMs,
+sanitise_id_aa64pfr1_el1() clears both MTE and MTE_frac, so userspace
+reads MTE_frac == 0. Writing that value back changes it to 0xf, which
+does not match the sanitised value of this non-writable field.
 
-Commit 1fab657cb2a0 ("KVM: arm64: Make ID_AA64PFR0_EL1.RAS writable")
-also allows userspace to hide RAS from the guest. Without TERR, accesses
-by such a guest are not trapped for access_ras() to inject an UNDEF.
+When restoring the register to a VM whose ID registers have not yet
+been finalised, this causes arm64_check_features() to return -E2BIG,
+which set_id_reg() translates to -EINVAL for KVM_SET_ONE_REG. This can
+prevent userspace from restoring a VM even though MTE is disabled.
 
-Set HCR_EL2.TERR based on the RAS field in the host's sanitised
-ID_AA64PFR0_EL1, independently of CONFIG_ARM64_RAS_EXTN. Do this in both
-the host and hyp initialisation paths: in protected mode, hyp rebuilds
-HCR_EL2 and does not import TERR from the host. Use hyp's existing copy
-of the sanitised ID register for the latter.
+Checking the VM's MTE capability alone is insufficient: nested
+virtualisation also hides MTE and MTE_frac, even when that capability
+is enabled.
 
-Leave the capability check for HCR_EL2.TEA unchanged, as this change only
-concerns accesses to the error record registers.
+Use the MTE field from KVM's sanitised ID register, which includes both
+the VM's MTE capability and the nested virtualisation restrictions.
+Only apply the compatibility rewrite when that field reports MTE2,
+leaving MTE_frac at zero for VMs where KVM hides MTE.
 
-Fixes: 558daf693e0c ("KVM: arm64: Emulate RAS error registers and set HCR_EL2's TERR & TEA")
+Fixes: fe21ff5d4b46 ("KVM: arm64: Make MTE_frac masking conditional on MTE capability")
 Signed-off-by: Minhang Zhang <zhangminhang@kylinos.cn>
 Cc: stable@vger.kernel.org
 ---
- arch/arm64/kvm/hyp/nvhe/pkvm.c |  8 +++++---
- arch/arm64/kvm/sys_regs.c      | 14 +++++++++++---
- 2 files changed, 16 insertions(+), 6 deletions(-)
+ arch/arm64/kvm/sys_regs.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm64/kvm/hyp/nvhe/pkvm.c b/arch/arm64/kvm/hyp/nvhe/pkvm.c
-index 6442200cd40b..3ed8716d9257 100644
---- a/arch/arm64/kvm/hyp/nvhe/pkvm.c
-+++ b/arch/arm64/kvm/hyp/nvhe/pkvm.c
-@@ -52,12 +52,14 @@ static void pkvm_vcpu_reset_hcr(struct kvm_vcpu *vcpu)
- 	if (has_hvhe())
- 		vcpu->arch.hcr_el2 |= HCR_EL2_E2H;
- 
--	if (cpus_have_final_cap(ARM64_HAS_RAS_EXTN)) {
-+	if (cpus_have_final_cap(ARM64_HAS_RAS_EXTN))
- 		/* route synchronous external abort exceptions to EL2 */
- 		vcpu->arch.hcr_el2 |= HCR_EL2_TEA;
--		/* trap error record accesses */
-+
-+	/* Trap error record accesses whenever the host implements RAS. */
-+	if (SYS_FIELD_GET(ID_AA64PFR0_EL1, RAS,
-+			  id_aa64pfr0_el1_sys_val) != ID_AA64PFR0_EL1_RAS_NI)
- 		vcpu->arch.hcr_el2 |= HCR_EL2_TERR;
--	}
- 
- 	if (cpus_have_final_cap(ARM64_HAS_STAGE2_FWB))
- 		vcpu->arch.hcr_el2 |= HCR_EL2_FWB;
 diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index 5555e17a7710..3eb872c11428 100644
+index 3eb872c11428..bdb8da50d74f 100644
 --- a/arch/arm64/kvm/sys_regs.c
 +++ b/arch/arm64/kvm/sys_regs.c
-@@ -5831,12 +5831,20 @@ static void vcpu_set_hcr(struct kvm_vcpu *vcpu)
+@@ -2364,8 +2364,9 @@ static int set_id_aa64pfr1_el1(struct kvm_vcpu *vcpu,
+ 			       const struct sys_reg_desc *rd, u64 user_val)
+ {
+ 	u64 hw_val = read_sanitised_ftr_reg(SYS_ID_AA64PFR1_EL1);
++	u64 vm_val = kvm_read_sanitised_id_reg(vcpu, rd);
+ 	u64 mpam_mask = ID_AA64PFR1_EL1_MPAM_frac_MASK;
+-	u8 mte = SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE, hw_val);
++	u8 mte = SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE, vm_val);
+ 	u8 user_mte_frac = SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE_frac, user_val);
+ 	u8 hw_mte_frac = SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE_frac, hw_val);
  
- 	if (has_vhe() || has_hvhe())
- 		vcpu->arch.hcr_el2 |= HCR_EL2_E2H;
--	if (cpus_have_final_cap(ARM64_HAS_RAS_EXTN)) {
-+	if (cpus_have_final_cap(ARM64_HAS_RAS_EXTN))
- 		/* route synchronous external abort exceptions to EL2 */
- 		vcpu->arch.hcr_el2 |= HCR_EL2_TEA;
--		/* trap error record accesses */
-+
-+	/*
-+	 * Trap error record accesses whenever the host implements RAS. This is
-+	 * a property of the hardware, not of the kernel configuration, and the
-+	 * trap is what allows access_ras() to hide the registers from a guest
-+	 * that has been given ID_AA64PFR0_EL1.RAS == NI.
-+	 */
-+	if (SYS_FIELD_GET(ID_AA64PFR0_EL1, RAS,
-+			  read_sanitised_ftr_reg(SYS_ID_AA64PFR0_EL1)) !=
-+	    ID_AA64PFR0_EL1_RAS_NI)
- 		vcpu->arch.hcr_el2 |= HCR_EL2_TERR;
--	}
- 
- 	if (cpus_have_final_cap(ARM64_HAS_STAGE2_FWB))
- 		vcpu->arch.hcr_el2 |= HCR_EL2_FWB;
 -- 
 2.25.1
 
