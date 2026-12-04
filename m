@@ -2,106 +2,129 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4351D606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 15:30:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9E20606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 15:34:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EklmKf2e;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZ+f+vfC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vl0llslO;
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=f2P6zHz2;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FA6d1V5B
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=yCUcCb1wv4chHk613D9fChENQq8QctHeM2EM2qOP/hg=; b=EklmKf2eD9sZeXo4nIQ503xS4X
-	CqZW95yrqiE+WzdPJDa9xIYX7VgSQ5jOAr0OQAeWmommNVQsxdHS3qGfxDgweTuYUTke9YbSOMTBy
-	bzOLE7Jx7AAnwHoSJ639gdktCOLdkkjR9tA8bj+28nSrSzg+Q3H/JTA6JThjGOmUe+Lylk23fJoCf
-	K7zKX8oF9+bz5HxYUDMihxAdJM4jupLYQ3OJYvuD8IniajU8JfZtU+od+DMFDgroPAuSoGR7itlHx
-	Gfx5VtBASRbniuu/v0zDn0Jss5crMk+X15rjG8OrvB7M1e9mZWNEFw1MF5bTd7yTStMyCzRjuJJoc
-	OlftpYVQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=a7uxaNWy+eOP2ip/k35DvpPmovY252MxGfku3elxnSI=; b=Vl0llslOKgtDHZ
+	T7jIdihBsE4dfFahyRdUFfbjqOSa2oRP09+O7KRbUsg+Xuec1J3VGeJysZQobF5BFtIrFc9hpwxyY
+	vBDn9Rm3XdXRLprrIuZQA3Ei1fePYZqdj0BGFU0OSeqv8VK6aGcpQAs5yKRW+JMnzNp2h1WH/zVW5
+	HTPPQ5QYgzKgiYmv2m5OJtUlqX0QqK2NS6497F37B1rrDTswz3WddHXs9MbEqUQcCl1LTPcUDdERv
+	TisaeWSWuRl+YZwjKajwYZcpuxMaZEfbi6IDhZKNVjW4KDh3DiNqAopSs+HPVkGWnGrFE5rtO982s
+	ZtBjo2jcwSObkWtx3H1w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZVEO-00000000l5r-32Fq;
-	Fri, 04 Dec 2026 15:29:52 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xZVIL-00000000lxe-14Tn;
+	Fri, 04 Dec 2026 15:33:57 +0000
+Received: from fhigh-b2-smtp.messagingengine.com ([202.12.124.153])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZVE6-00000000l0p-1GaL;
-	Fri, 04 Dec 2026 15:29:37 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9FEF16302E;
-	Fri,  4 Dec 2026 15:29:33 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796398173;
-	b=xhqHHNt3DPYUYJsW21UVaIz4+sk4TJ0yLn1xko5drhfGxN6tRQnQThNXOVYRTMZ1trGO
-	 VRP3rIJKFWDxCqFoQeiYpSI+fiM9LYHJBSJ1PXVOiTwqldPR8Wy/OnA1DnLaF2jzJD/Za
-	 tax95aM+r34p9YelUvOLpfhKXcA2wv64oc+u5vftmcrJWT3DPEHEGldhJrV4UXsbnELr2
-	 5HEkwOFnmyE25YMPCXfvBeo3wLlubdrFnqnxZNsa0OPGSlMMW1R5ejUWmcBDicEUyYYyP
-	 NxRthM452jv1jQ3141ULWs1umZ9pHc8yH4fpt4xusqkQuGI0NGtBAhgrdKtB7vqZguQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796398173;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yCUcCb1wv4chHk613D9fChENQq8QctHeM2EM2qOP/hg=;
-	b=zZ+XciKzEVefSkhlsMO9ybJ79f8FMTmvVBnw02PGrJKk7YEFU0a5L2Nd7PptNo3r/rJY
-	 1VF8ubbQnndGKzj993YFiDm20hwZR8x3pLMdUZqI0+/Sb2v0KrAB9XHSQI3MGomN0Y61l
-	 xAsa+cAV4Nhg/SuF9WiOTsOLRHbxbQv55ENuxixBy8Kb6kwXx/wqUVlKpwvdGZ70b12qT
-	 C7b9apP3PeI8YYjgI9q/qoAVS+MqljGI46MlW+axIsYGnEDORo6XIHqS7owP7MzJEoTjw
-	 vAAmJsJUZeqE2+3To94c2Gw0oY7T1chaH8f32E4nHIfGYQZwl0C1GrhTyqCHPBb1f/A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 046A61F0092C;
-	Fri,  4 Dec 2026 15:29:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796398173;
-	bh=yCUcCb1wv4chHk613D9fChENQq8QctHeM2EM2qOP/hg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=YZ+f+vfC0XJ6Us1ZJVggvEuJ4SGZxAuLGRlyZRlUVxvagIarRA0ADbrfdt07/X+3k
-	 tj3np8YUE0QLcOjFweto0vdt6LeYRsSf32ude8MCBcvi0TdPRukZ6kIqsXTt6Iezoq
-	 Es0dTY2Rv6FktEEqmOrl0I7i8ISrOaUwB7nnCiXQNynANrTBcqwRfTdbp3rt3mOM/X
-	 l+dGEvsosMfZN4rm/C1LnktG2tuQ22Oh15ZjMMPHnsy70l2BhbGx6dBY2FdiZj6kX/
-	 Ia6+iazGHBO6LuUFFc082lH9qSRHGY/nNVuJFbXLe4/xVDu3Pca/w10Q80syyC//9x
-	 P5jikX5My5e7w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 883614DB9E;
-	Fri,  4 Dec 2026 15:29:29 +0000 (UTC)
-From: Ayubjon Qosimov via B4 Relay <devnull+ayubjon.amazon.de@kernel.org>
-Date: Fri, 04 Dec 2026 15:29:30 +0000
-Subject: [PATCH 2/5] resource, kunit: add test cases for
- reserve_memblock_reserved_resources()
+	id 1xZVDv-00000000l0V-2zCi
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 04 Dec 2026 15:29:49 +0000
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 69C507A01D2
+	for <linux-arm-kernel@lists.infradead.org>; Fri,  4 Dec 2026 10:29:22 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 04 Dec 2026 10:29:22 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796398153;
+	 x=1796484553; bh=a7uxaNWy+eOP2ip/k35DvpPmovY252MxGfku3elxnSI=; b=
+	f2P6zHz2Ff93DAJfJMdqAxJVNTYmCB798I+M+Yq6MydhzTr7jskpkQbLW02KiGfv
+	jLzdq+Bb8lElP5Mj80xoHLWCILWMYdUuTw1lt/H1FDyTSsVrqXFk+3j3sckEDT4r
+	5EwTpnu1A9obKAV7PPnHGb+xwQ6UCgURN0X7xdQObY8ZY1y55+HD2w5XsT6MhOCd
+	dvVhi3R6wzs4ewxU/qLOAu+ndzT2/HMNKPfkAV3zU92jBopoccUoauN4imw9lIKT
+	mDmnbSsIddB9yzcki07/2FOCpa3CW2lOBXm18NOxTWSHZcJ2z8BI4JOdgx3Fv263
+	ejcegBiDqJpcDaMcdwlSKg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796398153; x=
+	1796484553; bh=a7uxaNWy+eOP2ip/k35DvpPmovY252MxGfku3elxnSI=; b=F
+	A6d1V5BkCLSUd4mHFyW5XXO/SbQBuna0Hfier51Q++AzEL6Rp1/tWocA5371ZqJQ
+	yshl0rVD+2MtCGm4T7Mcn4oYR/3n99bF3Gbnmq8LxF4n3VuBmXyPsQ8iZRrJy6fa
+	PlctLy9i+1dhTlMZ231IaViEph+H6NwXw86kXmBf4ISH9RqMeXB5MLHqbbmFU7Qx
+	G499dXgFudBermJc5Rr91nhxVrqTYjvheK7fT2qYYsEXFHs+svpCnON0j3ipTnM+
+	fnPNIGnDec2iP1B3UgNZCb43piNyDmo8+7i0h6LgacuiuIawx7YKWkyEb3aHjZ4c
+	3WJ0z16SpwbiYWiWiHXNA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796398153; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
+	s=fm3:rsa-sha256:SGnSxYEFgrniv+srCNwd6a5a0/QbmJJg929fzAGz5KyIgyC
+	laLH/NEQg85SsMPdXbpf7qb2ODK04g9/QapCuGM/KDC8VQcnBOepuBpMyGCN84Hn
+	iJgAl+cwsuEnb8QP9edlB5/35x5l6Kb4VRds1BGfAebLeNmWJ0QlFI8JWCttepk4
+	RbaoDPv9iaUrUPgyiA1lKK9oBJ/jOtP9NDb2/s1qkHNY1sBxomoUU/U/o202itq+
+	dpPUoU7VMkK/P2Zm5HyVf/AmXM5SJx45I2C/OJlwsMuLQlMyE+chzaAle7ijYMsw
+	wdesjzeWzTJ1RFLRo8LMcRhohw9cXKBJfBEVCbQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:m8yOqn6whhiwuffxuO9252Jdl+Rc+/GFJIvJLXC3pcM=:qrRIUelZv5JjtcBLGC2Av5g31T44+JmXs0FVqH6tM+8=;
+X-ME-Sender: <xms:RNwSa_8qWhapkZHSZXz242BFJM6ZTqKXKxjb-MhajhNrnTh9VjVzlw>
+    <xme:RNwSa2g8qCdhp5SVbsJouqvJUcM3QDczgvSTw29dTISt-_dkcO64Rv3wKktr3jSvH
+    3HR-3h8y-C_VlMSMZReJPfXSxl_NhQ2x3bhmogvApijyWD4gMcVK-O7>
+X-ME-Proxy-Cause: dmFkZTG4Aalr/FPjehTOrA/JJ05kUizlbZrUTttsjtyycusOWozqUaSUwDyc2kayHOMAYo
+    gtYmF1mVelH6GVL7qeS+HGR/QH9x5AueCOdEuhIXQCpcfbfs1Jfdj/D1r61nfBSc3MXYql
+    gT7YU2cPAjHtKpCc+sg+73o+WPdFCyJH7bkQP6yfUI0uUTz6wxpskWEvAxhEPjdVUiNcDw
+    7nZNIwvNN3hU/qiq6xZJoWsoGPeuwI7gLcqMWENCXDC6nbqb8thuWbshyxxmQXkwa46R1h
+    I4Z7fpRzJgFyCpdgi72TlTd2cINyo/FvEB+nXI1s2enDfN7OPB+tT8YdwC2iu1YBHR+SLq
+    3HOvlpIQO+zi+7b6LeK5I4ljGgkTVvGK+R7GWUFXAZz0ha+Z2Axytf8kdKqNNmzLjfge2D
+    2NtCAn+VgdsegQHEpZuB0FDKmjvx2pfQQjDvbOiDKqh4D5tdSxTDqYJxPW2hUdZpv9QFS0
+    16+hEJcF7ry3BiUNVim0O/NJsysytDkw4JorXDftdrT/H79ZW8OYB/mlWYbtKqpfhavDhf
+    QocPVv9ClPmNk3ndGgirtrCb1txWNWPG89XcCq+P/zdRicvGiXELV9TLUXM8/lDYZfE7iC
+    bI3c4pvO3TWD1BexDAI4Fl4ImE6NGK4U2GNytEcnbjct4JAmclGW2CHSLmdQ
+X-ME-Proxy: <xmx:RtwSa-0ftArz2qwPkWQ41HjhwD1bVvjelF8wlK2XcVR2UJUHZxmsaw>
+    <xmx:RtwSa7xegnqYtJGgjPEBOl8u84DNiZmsxOqbKrlc93di9fdzUS1lnQ>
+    <xmx:RtwSa9jwrrQfJQRw5qcIWa8p5Mn0LGWzfydioiaYoaat988A0X28ng>
+    <xmx:RtwSa6w3Jw9GoNvAgp8gEZLdbBJOLMMO5xM0AjHYHBMj_PZPepuRMw>
+    <xmx:SdwSa2ow2U525wpQojIsZKUuA0XeLy87s1bjJD-2szJoBeWjdKtK2BHi>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 257E732A0099; Fri,  4 Dec 2026 10:29:08 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-b4-iomem-ev5-v1-2-ccf26a176cf6@amazon.de>
-References: <20261204-b4-iomem-ev5-v1-0-ccf26a176cf6@amazon.de>
-In-Reply-To: <20261204-b4-iomem-ev5-v1-0-ccf26a176cf6@amazon.de>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Mike Rapoport <rppt@kernel.org>, linux-mm@kvack.org, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, linux-arm-kernel@lists.infradead.org, 
- Paul Walmsley <pjw@kernel.org>, linux-riscv@lists.infradead.org, 
- Huacai Chen <chenhuacai@kernel.org>, loongarch@lists.linux.dev, 
- nh-open-source@amazon.com, linux-kernel@vger.kernel.org, 
- Ayubjon Qosimov <ayubjon@amazon.de>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796398168; l=12566;
- i=ayubjon@amazon.de; s=20261204; h=from:subject:message-id;
- bh=Rej3vNK/DvLfLY27iSWEQQ8jMqdsEwP3MHIOfCJnuV8=;
- b=Nj7ffMk+BjZ05pIuutxQLbbeniUWBp/UHhiXHYwayr040u3RZ0WBoDpfIKC5e4wO3WiQelL9K
- 9OCzP+IGX9fCEJLldZVUBvlO0FrTnjJXgT5V2KCmg+q5NxNINgOzG5e
-X-Developer-Key: i=ayubjon@amazon.de; a=ed25519;
- pk=KnzbUPrer2U+2wk5baVXtcZeIH2YKoyiwWDGMJt0X8Q=
-X-Endpoint-Received: by B4 Relay for ayubjon@amazon.de/20261204 with
- auth_id=1744
-X-Original-From: Ayubjon Qosimov <ayubjon@amazon.de>
+X-ThreadId: AIl51u1AkR0c
+Date: Fri, 04 Dec 2026 16:28:27 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Sven Schnelle" <svens@linux.ibm.com>, "Marc Zyngier" <maz@kernel.org>,
+ "Mark Rutland" <mark.rutland@arm.com>, "Joerg Roedel" <joro@8bytes.org>,
+ "Will Deacon" <will@kernel.org>
+Cc: "Robin Murphy" <robin.murphy@arm.com>,
+ "Catalin Marinas" <catalin.marinas@arm.com>,
+ "Sudeep Holla" <sudeep.holla@kernel.org>, "Ard Biesheuvel" <ardb@kernel.org>,
+ linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org,
+ "Christian Borntraeger" <borntraeger@linux.ibm.com>,
+ "Hendrik Brueckner" <brueckner@linux.ibm.com>,
+ "Ulrich Weigand" <Ulrich.Weigand@de.ibm.com>, linux-s390@vger.kernel.org
+Message-Id: <bd827cbb-534a-4c5a-b4da-d6e126510700@app.fastmail.com>
+In-Reply-To: <20261204144529.960326-4-svens@linux.ibm.com>
+References: <20261204144529.960326-1-svens@linux.ibm.com>
+ <20261204144529.960326-4-svens@linux.ibm.com>
+Subject: Re: [PATCH 3/3] drivers: firmware: add ARM on s390 accelerator driver
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261204_072937_493465_04E1C152 
+X-CRM114-Status: GOOD (  24.45  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,382 +134,90 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: ayubjon@amazon.de
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ayubjon Qosimov <ayubjon@amazon.de>
+On Fri, Dec 4, 2026, at 15:45, Sven Schnelle wrote:
+> s390 support for ARM guests supports hardware acceleration for
+> crypto and other functions. This is implemented by providing a special
+> memory region that can be accessed via st64bv0. To allow userspace to
+> utilize this functionality, add a driver to map the accelerator memory
+> region into the userspace process. Note that the misc device files
+> are created with permission 0666 so all userspace processes can use
+> the driver without additional configuration.
+>
+> Signed-off-by: Sven Schnelle <svens@linux.ibm.com>
 
-The hint that reserve_memblock_reserved_resources() uses must leave the
-resource tree exactly as reserve_region_with_split() builds it; it only
-changes where each walk starts.
+Hi Sven,
 
-Build the same tree under two identical roots, once with
-reserve_region_with_split() and once through
-__reserve_region_with_split() with a hint, for ascending ranges, ranges
-that overlap pre-existing children, ranges that overlap the hint (as page
-rounding produces) and unsorted ranges, and check after each range that
-the hint is a child of the root starting no higher than the range. A
-second case checks that a range a child already covers moves the hint
-onto that child. A third runs the helper's walk on a memblock table of
-its own, against the loop the architectures used: memory resources out
-of order, a range spanning two of them, a resource no range reaches,
-overlapping resources, a pre-existing child, and inverted and wrapping
-entries that must be skipped.
+I noticed a few details:
 
-For this, __reserve_region_with_split() and the walk,
-__reserve_memblock_resources(), are made visible to KUnit through
-kernel/resource_internal.h. The functions are __init, so the cases run
-in an init-section suite, and only when the test is built in.
+> +config PLATFORM_ACCEL
+> +	tristate "Acceleration driver for arm64"
+> +	depends on ARM64
+> +	select IOMMU_SVA
 
-Signed-off-by: Ayubjon Qosimov <ayubjon@amazon.de>
----
- kernel/resource.c          |  12 ++-
- kernel/resource_internal.h |  18 ++++
- kernel/resource_kunit.c    | 254 +++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 279 insertions(+), 5 deletions(-)
+CONFIG_IOMMU_SVA depends on CONFIG_IOMMU_SUPPORT, so you need to
+make this
 
-diff --git a/kernel/resource.c b/kernel/resource.c
-index 2b274f30fbde..247c4b56563d 100644
---- a/kernel/resource.c
-+++ b/kernel/resource.c
-@@ -31,6 +31,9 @@
- #include <linux/string.h>
- #include <linux/vmalloc.h>
- #include <asm/io.h>
-+#include <kunit/visibility.h>
-+
-+#include "resource_internal.h"
- 
- 
- struct resource ioport_resource = {
-@@ -1169,7 +1172,7 @@ int adjust_resource(struct resource *res, resource_size_t start,
- EXPORT_SYMBOL(adjust_resource);
- 
- /* Called with resource_lock held; @hint is passed to __request_resource_hint(). */
--static void __init
-+VISIBLE_IF_KUNIT void __init
- __reserve_region_with_split(struct resource *root, resource_size_t start,
- 			    resource_size_t end, const char *name,
- 			    struct resource **hint)
-@@ -1261,10 +1264,9 @@ reserve_region_with_split(struct resource *root, resource_size_t start,
- }
- 
- /* reserve_memblock_reserved_resources() on the ranges of @type. */
--static void __init __reserve_memblock_resources(struct memblock_type *type,
--						struct resource *res,
--						unsigned int nr,
--						const char *name)
-+VISIBLE_IF_KUNIT void __init
-+__reserve_memblock_resources(struct memblock_type *type, struct resource *res,
-+			     unsigned int nr, const char *name)
- {
- 	phys_addr_t r_start, r_end;
- 	unsigned int k;
-diff --git a/kernel/resource_internal.h b/kernel/resource_internal.h
-new file mode 100644
-index 000000000000..81a872b48385
---- /dev/null
-+++ b/kernel/resource_internal.h
-@@ -0,0 +1,18 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _KERNEL_RESOURCE_INTERNAL_H
-+#define _KERNEL_RESOURCE_INTERNAL_H
-+
-+#include <linux/ioport.h>
-+
-+#if IS_ENABLED(CONFIG_KUNIT)
-+/* Exposed for kernel/resource_kunit.c */
-+void __reserve_region_with_split(struct resource *root, resource_size_t start,
-+				 resource_size_t end, const char *name,
-+				 struct resource **hint);
-+struct memblock_type;
-+void __reserve_memblock_resources(struct memblock_type *type,
-+				  struct resource *res, unsigned int nr,
-+				  const char *name);
-+#endif
-+
-+#endif /* _KERNEL_RESOURCE_INTERNAL_H */
-diff --git a/kernel/resource_kunit.c b/kernel/resource_kunit.c
-index 9eeb2b1a85c0..75d7a92a23bb 100644
---- a/kernel/resource_kunit.c
-+++ b/kernel/resource_kunit.c
-@@ -9,6 +9,11 @@
- #include <linux/string.h>
- #include <linux/sizes.h>
- #include <linux/mm.h>
-+#include <linux/slab.h>
-+#include <linux/memblock.h>
-+#include <linux/pfn.h>
-+
-+#include "resource_internal.h"
- 
- #define R0_START	0x0000
- #define R0_END		0xffff
-@@ -305,5 +310,254 @@ static struct kunit_suite resource_test_suite = {
- };
- kunit_test_suite(resource_test_suite);
- 
-+#if IS_BUILTIN(CONFIG_RESOURCE_KUNIT_TEST)
-+/*
-+ * The functions below are __init, so these cases run in an init-section suite
-+ * and only when the test is built in.  Each case builds the same tree twice,
-+ * once the way the architectures used to and once with the hint, and checks
-+ * that the two match.
-+ */
-+struct hint_range {
-+	resource_size_t start, end;
-+};
-+
-+/* Frees every child below @root; they are all kmalloc'ed. */
-+static void __init hint_free_tree(struct resource *root)
-+{
-+	struct resource *p = root->child, *next;
-+
-+	root->child = NULL;
-+	for (; p; p = next) {
-+		next = p->sibling;
-+		hint_free_tree(p);
-+		kfree(p);
-+	}
-+}
-+
-+struct hint_roots {
-+	struct resource *res;
-+	unsigned int nr;
-+};
-+
-+/* Runs when the case ends, also after a failed assertion. */
-+static void __init hint_cleanup(void *data)
-+{
-+	struct hint_roots *roots = data;
-+	unsigned int k;
-+
-+	for (k = 0; k < roots->nr; k++)
-+		hint_free_tree(&roots->res[k]);
-+}
-+
-+static struct resource * __init hint_alloc_roots(struct kunit *test,
-+						 const struct hint_range *mem,
-+						 unsigned int nr)
-+{
-+	struct hint_roots *roots;
-+	unsigned int k;
-+
-+	roots = kunit_kzalloc(test, sizeof(*roots), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, roots);
-+	roots->res = kunit_kcalloc(test, nr, sizeof(*roots->res), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, roots->res);
-+	roots->nr = nr;
-+	for (k = 0; k < nr; k++) {
-+		resource_size_t size = mem[k].end - mem[k].start + 1;
-+
-+		roots->res[k] = DEFINE_RES_MEM_NAMED(mem[k].start, size, "mem");
-+	}
-+	resource_test_add_action_or_abort(test, hint_cleanup, roots);
-+	return roots->res;
-+}
-+
-+/* Request a kmalloc'ed [start, end] named "pre" under @a and under @b. */
-+static void __init hint_add_pre(struct kunit *test, struct resource *a,
-+				struct resource *b, resource_size_t start,
-+				resource_size_t end)
-+{
-+	struct resource *root[] = { a, b }, *r;
-+	int i, ret;
-+
-+	for (i = 0; i < 2; i++) {
-+		r = kzalloc_obj(*r);
-+		KUNIT_ASSERT_NOT_NULL(test, r);
-+		*r = DEFINE_RES_MEM_NAMED(start, end - start + 1, "pre");
-+		ret = request_resource(root[i], r);
-+		if (ret)
-+			kfree(r);
-+		KUNIT_ASSERT_EQ(test, 0, ret);
-+	}
-+}
-+
-+static void __init hint_expect_same(struct kunit *test, struct resource *a,
-+				    struct resource *b)
-+{
-+	struct resource *pa, *pb;
-+
-+	for (pa = a->child, pb = b->child; pa && pb;
-+	     pa = pa->sibling, pb = pb->sibling) {
-+		KUNIT_EXPECT_EQ(test, pa->start, pb->start);
-+		KUNIT_EXPECT_EQ(test, pa->end, pb->end);
-+		KUNIT_EXPECT_STREQ(test, pa->name, pb->name);
-+		KUNIT_EXPECT_PTR_EQ(test, pb->parent, b);
-+		hint_expect_same(test, pa, pb);
-+	}
-+	KUNIT_EXPECT_NULL(test, pa);
-+	KUNIT_EXPECT_NULL(test, pb);
-+}
-+
-+struct hint_case {
-+	const char *desc;
-+	struct hint_range pre[2];
-+	unsigned int npre;
-+	struct hint_range r[5];
-+	unsigned int n;
-+	bool tail;
-+};
-+
-+static const struct hint_case hint_cases[] = {
-+	{ "ascending", {}, 0,
-+	  { { 0x0000, 0x0fff }, { 0x2000, 0x2fff }, { 0x3000, 0x3fff },
-+	    { 0x8000, 0x80ff }, { 0x9000, 0xffff } }, 5, true },
-+	{ "pre-existing children", { { 0x1800, 0x27ff }, { 0x6000, 0x6fff } }, 2,
-+	  { { 0x1000, 0x1fff }, { 0x2000, 0x3fff }, { 0x5000, 0x7fff },
-+	    { 0x6100, 0x61ff }, { 0x8000, 0x8fff } }, 5, false },
-+	{ "overlapping the hint", {}, 0,
-+	  { { 0x1000, 0x1fff }, { 0x1000, 0x1fff }, { 0x1000, 0x2fff },
-+	    { 0x2000, 0x3fff }, { 0x4000, 0x4fff } }, 5, false },
-+	{ "unsorted", {}, 0,
-+	  { { 0x9000, 0x9fff }, { 0x5000, 0x5fff }, { 0x7000, 0x7fff },
-+	    { 0x1000, 0x1fff }, { 0x0000, 0x0fff } }, 5, false },
-+};
-+
-+static void hint_case_desc(const struct hint_case *c, char *desc)
-+{
-+	strscpy(desc, c->desc, KUNIT_PARAM_DESC_SIZE);
-+}
-+
-+KUNIT_ARRAY_PARAM(hint, hint_cases, hint_case_desc);
-+
-+static void __init resource_test_hint(struct kunit *test)
-+{
-+	static const struct hint_range root = { 0, SZ_64K - 1 };
-+	const struct hint_case *c = test->param_value;
-+	struct resource *a, *b, *hint = NULL;
-+	unsigned int i;
-+
-+	a = hint_alloc_roots(test, &root, 1);
-+	b = hint_alloc_roots(test, &root, 1);
-+	for (i = 0; i < c->npre; i++)
-+		hint_add_pre(test, a, b, c->pre[i].start, c->pre[i].end);
-+
-+	for (i = 0; i < c->n; i++) {
-+		reserve_region_with_split(a, c->r[i].start, c->r[i].end, "r");
-+		/* @b is not in the resource tree, so resource_lock is not needed. */
-+		__reserve_region_with_split(b, c->r[i].start, c->r[i].end, "r",
-+					    &hint);
-+
-+		/* The hint is a child of @b starting no higher than r[i].end. */
-+		KUNIT_ASSERT_NOT_NULL(test, hint);
-+		KUNIT_EXPECT_PTR_EQ(test, hint->parent, b);
-+		KUNIT_EXPECT_LE(test, hint->start, c->r[i].end);
-+		if (c->tail)
-+			KUNIT_EXPECT_NULL(test, hint->sibling);
-+	}
-+	hint_expect_same(test, a, b);
-+}
-+
-+static void __init resource_test_hint_absorbed(struct kunit *test)
-+{
-+	/* A range that a child covers moves the hint onto that child. */
-+	static const struct hint_range root = { 0, SZ_64K - 1 };
-+	struct resource *a, *b, *pre, *hint = NULL;
-+
-+	a = hint_alloc_roots(test, &root, 1);
-+	b = hint_alloc_roots(test, &root, 1);
-+	hint_add_pre(test, a, b, 0x6000, 0x6fff);
-+	pre = b->child;
-+
-+	__reserve_region_with_split(b, 0x5000, 0x5fff, "r", &hint);
-+	KUNIT_ASSERT_NOT_NULL(test, hint);
-+	KUNIT_EXPECT_PTR_EQ(test, hint->sibling, pre);
-+	__reserve_region_with_split(b, 0x6100, 0x61ff, "r", &hint);
-+	KUNIT_EXPECT_PTR_EQ(test, hint, pre);
-+	__reserve_region_with_split(b, 0x6200, 0x62ff, "r", &hint);
-+	KUNIT_EXPECT_PTR_EQ(test, hint, pre);
-+}
-+
-+static void __init resource_test_memblock_walk(struct kunit *test)
-+{
-+	/*
-+	 * Memory resources out of order: a range spans two of them, no range
-+	 * reaches one, one overlaps another, one has a child already, and an
-+	 * inverted and a wrapping one must be skipped.
-+	 */
-+	static struct memblock_region regions[] __initdata = {
-+		{ .base = 1 * PAGE_SIZE, .size = PAGE_SIZE },
-+		{ .base = 3 * PAGE_SIZE, .size = 2 * PAGE_SIZE },
-+		{ .base = 7 * PAGE_SIZE + PAGE_SIZE / 2, .size = PAGE_SIZE / 16 },
-+		{ .base = 10 * PAGE_SIZE, .size = PAGE_SIZE / 16 },
-+		{ .base = 12 * PAGE_SIZE, .size = 4 * PAGE_SIZE },
-+	};
-+	static struct memblock_type type __initdata = {
-+		.regions = regions,
-+		.cnt = ARRAY_SIZE(regions),
-+		.max = ARRAY_SIZE(regions),
-+		.name = "test",
-+	};
-+#define P(n) ((resource_size_t)(n) * PAGE_SIZE)
-+	static const struct hint_range mem[] __initconst = {
-+		{ P(14), P(17) - 1 }, { P(9), P(10) - 1 }, { P(4), P(8) - 1 },
-+		{ P(11), P(14) - 1 }, { P(0), P(4) - 1 }, { P(2), P(6) - 1 },
-+		{ P(32), P(32) - 1 }, { 0, ~(resource_size_t)0 },
-+	};
-+#undef P
-+	const unsigned int nr = ARRAY_SIZE(mem);
-+	phys_addr_t r_start, r_end;
-+	struct resource *a, *b;
-+	unsigned int k;
-+	u64 i;
-+
-+	a = hint_alloc_roots(test, mem, nr);
-+	b = hint_alloc_roots(test, mem, nr);
-+	hint_add_pre(test, &a[2], &b[2], 4 * PAGE_SIZE + PAGE_SIZE / 4,
-+		     4 * PAGE_SIZE + PAGE_SIZE / 2 - 1);
-+
-+	/* The loop the helper replaces, on the six valid resources. */
-+	for (k = 0; k < nr - 2; k++) {
-+		__for_each_mem_range(i, &type, NULL, NUMA_NO_NODE, MEMBLOCK_NONE,
-+				     &r_start, &r_end, NULL) {
-+			resource_size_t start, end;
-+
-+			start = max(PFN_PHYS(PFN_DOWN(r_start)), a[k].start);
-+			end = min(PFN_PHYS(PFN_UP(r_end)) - 1, a[k].end);
-+			if (start > a[k].end || end < a[k].start)
-+				continue;
-+			reserve_region_with_split(&a[k], start, end, "r");
-+		}
-+	}
-+	__reserve_memblock_resources(&type, b, nr, "r");
-+
-+	for (k = 0; k < nr; k++)
-+		hint_expect_same(test, &a[k], &b[k]);
-+	KUNIT_EXPECT_NOT_NULL(test, b[0].child);
-+	KUNIT_EXPECT_NULL(test, b[1].child);
-+	KUNIT_EXPECT_NOT_NULL(test, b[3].child);
-+}
-+
-+static struct kunit_case __refdata resource_init_test_cases[] = {
-+	KUNIT_CASE_PARAM(resource_test_hint, hint_gen_params),
-+	KUNIT_CASE(resource_test_hint_absorbed),
-+	KUNIT_CASE(resource_test_memblock_walk),
-+	{}
-+};
-+
-+static struct kunit_suite resource_init_test_suite = {
-+	.name = "resource_init",
-+	.test_cases = resource_init_test_cases,
-+};
-+kunit_test_init_section_suite(resource_init_test_suite);
-+#endif /* IS_BUILTIN(CONFIG_RESOURCE_KUNIT_TEST) */
-+
- MODULE_DESCRIPTION("I/O Port & Memory Resource manager unit tests");
- MODULE_LICENSE("GPL");
+      depends on IOMMU_SUPPORT
 
--- 
-2.47.3
+Ideally it would also be 'depends on ARM64 || COMPILE_TEST' to
+give it build test coverage on other architectures, but only
+if you can easily make it compile portably.
 
+> +static int platform_accel_mmap(struct file *filep, struct 
+> vm_area_struct *vma)
 
+Lorenzo has been going through device drivers to convert the .mmap()
+callback to .mmap_prepare(), see https://lore.kernel.org/all/?q=mmap_prepare
+for recent patches. It's probably best to do the same thing here.
+
+> +static int platform_accel_probe(struct platform_device *pdev)
+> +{
+> +	struct platform_accel *dev;
+> +	int err;
+> +
+> +	if (!system_supports_ls64_accdata())
+> +		return -ENODEV;
+
+I think the system_supports_ls64_accdata() call is the only compile time
+dependency on my "arm64: dynamically enable st64bv0 for SVA" patch,  but it's
+not actually a runtime dependency as the hypervisor platform should
+only provide the device if it can be used, and the failure mode should
+still be fine, as userspace should probably check the hwcap as well.
+
+If you take out this call or open-code the check for ARM64_HAS_LS64_ACCDATA,
+the series can be merged independently through another tree.
+
+> +      dev_info(&pdev->dev, "mmio at %pR\n", r);
+
+I'd drop this from the production version, as working drivers are
+supposed to be quiet.
+
+> +#if IS_ENABLED(CONFIG_ACPI)
+> +static const struct acpi_device_id platform_accel_acpi_match[] = {
+> +	{ "IBM077A", (kernel_ulong_t)&platform_accel_dev_cpacf },
+> +	{ "IBM077B", (kernel_ulong_t)&platform_accel_dev_dfltcc },
+> +	{},
+> +};
+> +MODULE_DEVICE_TABLE(acpi, platform_accel_acpi_match);
+> +#endif
+
+No need for the #if check here
+
+> +#if IS_ENABLED(CONFIG_ACPI)
+> +		.acpi_match_table = ACPI_PTR(platform_accel_acpi_match),
+> +#endif
+
+or the ACPI_PTR() here, which just duplicates the #if check.
+I would just always leave the .acpi_match_table entry and waste
+a few bytes of .rodata in favor of readability.
+
+      Arnd
 
