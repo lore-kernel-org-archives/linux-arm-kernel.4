@@ -2,12 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E01FD606A692
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 18:28:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C42606A6BD
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 18:28:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=p9VV9le0;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=W0L+L4Ua;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmQCsLaI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Zs4nGfXH;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Zex1JL+F;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eO9LYwaY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -15,72 +15,95 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6zqEjATheBaCNLwp07YOAGgEwfDX8+Ej3PfgJ7qih+Y=; b=p9VV9le0lzdHMvAqpu3jjNDw6K
-	zqIDfzCg5ALwORQGpETFigGPpQH9ux8JE4EX8DuUf634L8Kl8K3VKXgFo2AudOf3adZ6uiPL02QhA
-	zP7crv0t4pKk6pmDGAG2zBDoxcGpy0iIc5tdUCojMhLaRoy2iGV6Lf7FT8aUA+2Oz1GrLKQUSdEtD
-	TZ35pQeC7tFkUKT71T77nMVsoz2XPeUlSGlWMPSQgxxTBH/kqgxTWuIXnrmXPlmVA8YbvNm97l7D7
-	czCtwV66wwvnbDVbv4OCEFZ70gcAU1x7aeIIibjkoAb1sU65vr4X2nvgII3DjglyC+sVE5g7IGoxZ
-	q0e13DgQ==;
+	bh=3CiJNyisqRFg9h86YrW0krGcB+qiL9Yywwk+5saikk8=; b=Zs4nGfXHdjBgldxABMddTJk2s7
+	G0TekaYEmDnVVXXa2YRBg0PHHChPn/TjF72Kx9chsvF2YgHXRJ4+n3N8GqT0+F3YgBvZCWS3wGfbw
+	gI2iTFR8U8ituwgRZoYkzCoxDMaywbom+/jY8JUYFwIFgjLHxOiACnGKmDhZ/TbvWuZ+7XI5IXVDE
+	YLQWWoDHS1HrliHLKxOGArH8qKTzhEJjPm4rigc7GV4gHqdQNDvOxpCbGzvkQhZCoe8GKS1TTcBf4
+	yaKBnB/41o7ALpjObFQEYuAv5dTfwawA5MUmsBQTlV5YZ8XtrVIplohMohzwQoGDCQjJGD4AItp2X
+	I0DElsmg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZXy9-00000001AA8-0DZ7;
-	Fri, 04 Dec 2026 18:25:18 +0000
-Received: from desiato.infradead.org ([90.155.92.199])
+	id 1xZXy8-00000001A9m-2lr7;
+	Fri, 04 Dec 2026 18:25:16 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZXxa-00000001A3c-1HVt
+	id 1xZXtG-000000019px-3y7z
 	for linux-arm-kernel@bombadil.infradead.org;
-	Fri, 04 Dec 2026 18:24:43 +0000
+	Fri, 04 Dec 2026 18:20:15 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
 	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=6zqEjATheBaCNLwp07YOAGgEwfDX8+Ej3PfgJ7qih+Y=; b=W0L+L4UaRZ63mTG0T9GtZzWKtu
-	oLuO2Hy5uPDVX7h3y5kpq1vwk+/sllLBfahzAUpqWdNsFPspCo3sGwgky5tRtP2iH38OYYEb7dXiK
-	Ebupy/oEcBBaIM/gGaRPs4eAx1na863ohwgf29cZitKb+YyE/+POv0XZQM4vXzAHSwec+Q/F3BTWr
-	vCW7lIpt3S3ZSVZY7Gqfr68oRA2xSMGTxNH36Z16ylAJooU9BveglMOefWPx0PRSka9XX2BrpCVRr
-	hxBKuz8xhy6847g1H76DEDvP+z3DO3LVzllqHOdY2J8GJydCOHWXIqz+q1tY2zPZIRC/9Jrf/5ejq
-	N/i90uBQ==;
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	bh=3CiJNyisqRFg9h86YrW0krGcB+qiL9Yywwk+5saikk8=; b=Zex1JL+FnryQn/S7N2k9oYBk2U
+	ctaN7iH/AdVSEvg4hNokP2i7DmphgWvQ5303kG0dTgAI1F/cgOre1p/z0z+UcccFIeFAzd+IEIWz4
+	2W7cHfczrWH7ptrFi6yalRwF+/6rN0H2YUUksmKf8hDCO0hXUA25bZIV6MEQdbbdWzrQ9YbM8vf20
+	aYDHxkdS8aJbVpXRoheyepilYvtcSkhoFCuIRn+dq6WrMWs6cNnt5Wg1pxqFZj03YYmnzrveSKsW8
+	KeXvJhN/2r/j6MAPx3oj17PDbgOdk19Pp+gAAJ/eSEa9CvQktpOwY2u/GMKL2sf6FVqtv1aTEsim+
+	C/G8FUAA==;
+Received: from mgamail.intel.com ([198.175.65.12])
 	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZXxU-0000000EgYT-3DL7
+	id 1xZXtD-0000000EgJS-2W91
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 18:24:39 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4291540C59;
-	Fri,  4 Dec 2026 18:22:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D79401F01815;
-	Fri,  4 Dec 2026 18:22:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796408524;
-	bh=6zqEjATheBaCNLwp07YOAGgEwfDX8+Ej3PfgJ7qih+Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mmQCsLaINFCGBaY5vtJwfZSun526aCPGQ/7oPdM4xG7ju4BvABgoNPVIQdEZ5Bp0s
-	 vKY889MsnfzkUiKD71hJhZ17PpAMwRcD4PFed0w93kZMKmhpjc2lfMuT4OqqfeVTO5
-	 pk/3E6iBF995elDmFJQHYDqClNNM81oGQygP25H2iTIelMCoGg/1AFprKvjj0lbNZZ
-	 pzeerv6RoKfv6KgukRM1OXbAhLAPh0C/y75CdZUVL+zBZOBN8KdxM44pkERab72rqK
-	 /8ko1K8S839Fhzgcvd40J23X33ljWzOERfhCVh4agTEUS7B5xIT75udDtQWhizTmjJ
-	 XzE1BUpFn33zw==
-Date: Fri, 4 Dec 2026 18:21:58 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Alexandru Elisei <alexandru.elisei@arm.com>
-Cc: maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, 
-	joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, 
-	yuzenghui@huawei.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
-	will@kernel.org, mark.rutland@arm.com, linux-perf-users@vger.kernel.org, 
-	catalin.marinas@arm.com, james.clark@linaro.org
-Subject: Re: [RFC PATCH v7 13/28] KVM: arm64: Add SPE VCPU device attribute
- to set the SPE device
-Message-ID: <axMEnOIWvuq3gUF_@pazuzu>
-References: <20260903160623.315525-1-alexandru.elisei@arm.com>
- <20260903160623.315525-14-alexandru.elisei@arm.com>
- <auHUUHYtQXg0imDt@gremlin>
- <awmdZLXCSa8fBtJw@raptor>
- <aw8FhaUjUWKcfvzP@raptor>
+	Fri, 04 Dec 2026 18:20:13 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796408411; x=1827944411;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=3CiJNyisqRFg9h86YrW0krGcB+qiL9Yywwk+5saikk8=;
+  b=eO9LYwaYGPDoFY/hgF2lau0Zuao3Rl583Q/txd0yivqbzX7KdX1QL4v3
+   U+nSn2HYR8OLEALEg2ch3TVb4KrIc/XYXbBlxWmBgfxjKmkfNSxBeZybZ
+   XqhI2sHCIEF/QEhJltpiQQZrpmtvtKNMCSAigg4C1rYBC88Qqo+FJyEZ3
+   GJGI/83hcipn5gVnqpbZgkCIsEv8mU2w9PVZkVn766WR2HLfItogPgrE/
+   21wbkh4K7UM7UIPsyIfZCxkqTH6Uy9RSc59JfuiMcw1PgStVexzb0m5oq
+   ekX8ssmsAF6wTOIIhWJwXXAmP8OfZjPQz7zu8frMgaQABBt9HG/hMmJfn
+   g==;
+X-CSE-ConnectionGUID: LKWfcmbbQOiVHAnj9fz+iQ==
+X-CSE-MsgGUID: UstyQtYWR0SWjTgPYx4e+A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5320868"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5320868"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:20:08 -0800
+X-CSE-ConnectionGUID: 1RgKIpmnRVWA5nuZdA+r6Q==
+X-CSE-MsgGUID: o5qV5jMKQOmwR2Tyd2EkbQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14137243"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:20:04 -0800
+Date: Fri, 4 Dec 2026 20:19:56 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Lorenzo Pieralisi <lpieralisi@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Leo Yan <leo.yan@arm.com>,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev
+Subject: Re: [PATCH RFC v2 0/9] ACPI: ARM64: Implement IRQ mapping probe
+ deferral for static table devices
+Message-ID: <axMETGgCJy3ivXda@ashevche-desk.local>
+References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aw8FhaUjUWKcfvzP@raptor>
+In-Reply-To: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261204_182012_060138_6B57928E 
+X-CRM114-Status: GOOD (  36.16  )
+X-Spam-Score: -2.5 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,105 +114,94 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Ack and thanks on the below, I trimmed those bits out when replying to the
-parent mail as obviously addressed here :)
+On Mon, Nov 30, 2026 at 09:54:32AM +0100, Lorenzo Pieralisi wrote:
+> On ACPI ARM64 some platform devices (ie SMMUs, MPAM, MMIO MEM timer) are
+> created when the respective static ACPI table (GTDT, IORT, MPAM) entries
+> are parsed and the platform device resources, inclusive of their
+> IRQ number are stashed in the platform device resources to be used by
+> device drivers at probe time to retrieve the resource values.
+> 
+> For IRQs, this works well as long as interrupt controller drivers
+> managing IRQs for those devices are probed before the code creating
+> the  IRQ mapping out of static table GSI numbers is run, in that the
+> interrupt controller drivers create the IRQ domain that allow the actual
+> IRQ mappings.
+> 
+> So far, that's always been the case on ACPI ARM64 systems given that
+> IRQs were routed to the GICv<5 interrupt controllers (wired and MSI)
+> and those controllers drivers probe earlier than any code creating
+> GSI mappings out of static ACPI table entries.
+> 
+> With the advent of GICv5 - wired IRQs (former GICv3 SPIs) can be routed
+> to a GICv5 IWB; the IWB is modelled as a device and its IRQ domain
+> is created when the IWB driver probes - that might be later than
+> the device drivers for platform devices created out of static ACPI tables
+> probe, resulting in failures to map the IRQs because the IRQ domain is not
+> registered yet so the IRQ mapping cannot be resolved.
+> 
+> This RFC series aims at solving this issue and should be used as
+> a starting point to build a solution and hopefully get some feedback.
+> 
+> PATCH 4 is a fixlet, I included with the series since I noticed
+> while updating the arch MEM MMIO timer driver.
+> 
+> Herein below, some technical details behind the patchset decisions
+> and questions to be addressed.
+> 
+> ================
+> Misc design info
+> ================
+> 
+> The main idea behind the patchset relies in augmenting the ACPI
+> static fwnode with a structure backing to stash GSI number,
+> trigger and polarity (and possibly its "name") so that the device drivers
+> can retrieve their values in a uniform manner when the device drivers
+> probe, the same way it is done on OF.
+> 
+> I converted IORT table platform devices to provide an example of
+> what it looks like and check whether that's the right direction of travel.
+> 
+> A question I have about this approach is that resources for a given
+> device are stored in separate data, struct resource for MMIO address
+> space and ACPI static fwnode for GSI data.
+> 
+> I decided to handle the arch MMIO timer conversion differently as
+> a point solution. Converting the arch MMIO timer to ACPI static fwnodes
+> would require creating an ACPI static fwnode per-frame and would
+> complicate things for not much. Instead, I just stash the GSI
+> number and properties in static data per frame (that exists already,
+> struct arch_timer_mem_frame) at GTDT parse time that can be
+> used by the driver later to map the GSI when the MMIO timer driver
+> probes.
+> 
+> acpi_register_gsi() was augmented to return -EPROBE_DEFER to handle
+> a missing IRQ domain and therefore enabling probe deferral.
+> 
+> The fwnode API was augmented as well so that device drivers can actually
+> retrieve IRQ numbers using standard platform device APIs:
+> 
+> platform_get_irq*()
+> 
+> when the fwnode itself is an ACPI static fwnode value.
+> 
+> I tested this on a GICv5 FVP model by re-routing MMIO timer and SMMUv3
+> IRQs to an IWB and checking that IRQ mappings and probe deferral work.
+> 
+> Feedback more than welcome.
 
-On Tue, Dec 01, 2026 at 05:36:05PM +0000, Alexandru Elisei wrote:
-> Hi,
->
-> While I was refactoring the patch, I reconsidered some things, below.
->
-> On Fri, Nov 27, 2026 at 03:10:28PM +0000, Alexandru Elisei wrote:
-> > Hi Lorenzo,
-> >
-> > On Wed, Oct 28, 2026 at 01:11:54PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > > On Thu, Sep 03, 2026 at 05:06:08PM +0100, Alexandru Elisei wrote:
-> > > > [..]
-> > > > diff --git a/arch/arm64/include/asm/kvm_spe.h b/arch/arm64/include/asm/kvm_spe.h
-> > > > index 8ded2d821bff..b8afb419c851 100644
-> > > > --- a/arch/arm64/include/asm/kvm_spe.h
-> > > > +++ b/arch/arm64/include/asm/kvm_spe.h
-> > > > @@ -11,6 +11,11 @@ struct kvm_vcpu;
-> > > >  struct kvm_device_attr;
-> > > >
-> > > >  #ifdef CONFIG_KVM_ARM_SPE
-> > > > +struct arm_spe_pmu;
-> > > > +struct kvm_spe {
-> > > > +	struct arm_spe_pmu *spe_pmu;
-> > >
-> > > I feel like 'spe_pmu' as a name is pretty confusing as there is PMU as
-> > > regards the perf driver thing, which SPE is implemented as, and also the
-> > > general PMUv3 architecture :)
-> > >
-> > > Maybe the _pmu suffix makes sense then on the type (which has to be a
-> > > performance monitoring unit driver), but could we replace '_pmu' with
-> > > '_instance' in the field, etc. names?
-> >
-> > The driver that KVM depends on calls it a spe_pmu, and this comes directly from
-> > the driver. I think the name is appropriate.
->
-> I have settled on calling it spe_dev and started replacing all references to SPE
-> 'instance' with 'device': that's what it is from the kernel's point of view, and
-> the device lives under /sys/devices, where userspace interacts with it.
->
-> > > > [..]
-> > > > diff --git a/arch/arm64/kvm/spe.c b/arch/arm64/kvm/spe.c
-> > > > index dd5f80318ba4..87fcdbbcbd67 100644
-> > > > --- a/arch/arm64/kvm/spe.c
-> > > > +++ b/arch/arm64/kvm/spe.c
-> > > > +static int kvm_spe_set_spe_id(struct kvm_vcpu *vcpu, int spe_id)
-> > > > +{
-> > > > +	struct kvm *kvm = vcpu->kvm;
-> > > > +	struct kvm_spe *kvm_spe = &kvm->arch.kvm_spe;
-> > > > +	struct arm_spe_pmu *existing_spe_pmu, *spe_pmu = NULL;
-> > > > +	struct spe_pmu_entry *entry;
-> > > > +
-> > > > +	if (kvm_vm_has_ran_once(kvm))
-> > > > +		return -EBUSY;
-> > > > +
-> > > > +	guard(mutex)(&spe_pmus_lock);
-> > > > +
-> > > > +	list_for_each_entry(entry, &spe_pmus, link) {
-> > > > +		if (entry->spe_pmu->pmu.type == spe_id) {
-> > > > +			spe_pmu = entry->spe_pmu;
-> > > > +			break;
-> > > > +		}
-> > > > +	}
-> > > > +
-> > > > +	if (!spe_pmu)
-> > > > +		return -ENXIO;
-> > > > +
-> > > > +	existing_spe_pmu = kvm_spe->spe_pmu;
-> > > > +	if (existing_spe_pmu) {
-> > > > +		if (existing_spe_pmu != spe_pmu)
-> > > > +			return -EINVAL;
-> > > > +		return 0;
-> > > > +	}
-> > > > +
-> > > > +	if (!try_module_get(spe_pmu->pmu.module))
-> > > > +		return -ENXIO;
-> > > > +
-> > > > +	if (kvm_spe_update_supported_cpus(kvm, &spe_pmu->supported_cpus)) {
-> > >
-> > > You're ignoring the error here, better to do:
-> >
-> > I'm not ignoring the error, I am deliberately choosing to return -EINVAL to
-> > userspace, as per the documentation, instead of propagating the error code from
-> > the internal function.
->
-> I reconsidered this, and documented -ENOMEM as a possible return return code for
-> the ioctl.
->
-> Thanks,
-> Alex
+It doesn't look awful in my opinion. But claiming them ACPI static nodes seems
+too premature. These are for IRQ so far, perhaps name them accordingly?
 
---
-Cheers, Lorenzo
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
 
