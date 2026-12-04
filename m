@@ -2,55 +2,56 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F14B8606A339
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 14:30:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 719C1606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 14:31:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A8gky3+w;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8tjQE9I
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v1TET4Lm;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cs6U9Ff1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=uWBQ/WDT+xSqGSHpXS2qh8z1kKCfhfvVz13tmH7k9gk=; b=A8gky3+wQrenP8
-	nJcadEMgMmJGASBbiWeLikuldTMvXy0Yla3sszpLiNXUnM1cIcqNyks2re9tLQFIxMfisVPjtDxAy
-	dNX7PyR8IVNC+SLsn2SSvX5C3FAPOx+IUzg9fHw1SXQRaC5TOjIblytKGhPFVBprtb8G6dJaTzgxi
-	NnZUtn9/SOs8X6nVb/BYBNzKZnQ5slDybSNK3Tr2oG/Um0niRvgqmROqSDgxErhQmDQeIwXliFrgO
-	FBiDDwYuIIJMmw8O3NadCzlN6NxMG65UHatCPvnYXsGvwo9ielR1ePJgUzDf/tssEjhUCTYMB7tSX
-	cPCXmuv4hLlcQhxQJffQ==;
+	List-Owner; bh=F3xADMgktN5s0+7ua7y64TPLC9kTi58w81TTv+ZrNLU=; b=v1TET4LmcWXwIt
+	YP95ObXHIZmWsRZSarI3msf1KAJSmZkabiwks9daWmfdlknZe+MKz9oFBjKagJb9StJ/MOL2sGlBB
+	EpZPbWhgJz8yZbgy5ZGKxpdoMih5kNKaBUx3PxSE1hNd0DbJ5+Z/IaC3Lg47L1DrCQEhWkvAlD+kv
+	m/B7ULStYou+UjxGj/25GufT9UjAkTyZSIuS/cvJmXF/w201U6cU4lSijZRZwvKuTyhuq8FsBGk6M
+	FfOW7wjVzdNKqtsLQruwR4sCCTLLKzM0axMVhuTeKVDC4Ixa2dPc8r7nlAJCUBt7m8HU98E8qw3qF
+	NNixax+S267ovSBVk3RQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZUIR-00000000am3-1x76;
-	Fri, 04 Dec 2026 14:29:59 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xZUIp-00000000b1O-13Td;
+	Fri, 04 Dec 2026 14:30:23 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZUHk-00000000aDF-3jLB
+	id 1xZUHn-00000000aGL-407h
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 14:29:17 +0000
+	Fri, 04 Dec 2026 14:29:20 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4ECBE630F4
-	for <linux-arm-kernel@lists.infradead.org>; Fri,  4 Dec 2026 14:29:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC8FA1F0092C;
-	Fri,  4 Dec 2026 14:29:14 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id AF4A3436FB
+	for <linux-arm-kernel@lists.infradead.org>; Fri,  4 Dec 2026 14:29:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DC881F0092C;
+	Fri,  4 Dec 2026 14:29:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394556;
-	bh=uWBQ/WDT+xSqGSHpXS2qh8z1kKCfhfvVz13tmH7k9gk=;
+	s=k20260515; t=1796394559;
+	bh=F3xADMgktN5s0+7ua7y64TPLC9kTi58w81TTv+ZrNLU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=G8tjQE9IjU5ahnmNHotDzcFTfTOVZFnIO+yubJyn9EC626C2yc3CkVmkLOfR3DWKX
-	 +opnZRbAKxxFfV8mgwY5UG9WkzBPa6IP1D2s2gQT/7z9jaHglV6LeQ1lwjcouLcplP
-	 uxYBIwhxmYn9lPuPyM6jNPUa+C3pHE9Je2UApHfpoAQWMd+h0PZmr0QxjFJyMoBuGy
-	 LnQAIkPkWKQpDY58xBYOilLlSgoMGJWr459Upd2EFzgmcGaqnt2KYifbKIw9CLQXe2
-	 w01KBhRgmGu/hHjQLOGdQDInXtkMxogIfTttQYswSMq6tjMcvsuiUpiCDjCrrl/YDQ
-	 6QuIy2TaulQCg==
+	b=Cs6U9Ff17WNiCRDvaImkoeqLlzaJ2cUkRiq9l03jmAJP7/lLKVarbvo5yg4Ht/C1a
+	 iVCX2PfOxy4zbsuwGVEiHrn2PYHIjBhh5cCNGMp+TNWoclmOmSENmhp9pq5t7rKDTj
+	 +LzdOGRF7Fg4orZ31R+9XjRXoDUC5Q6tiyvXqHPk0FzUFoustmbhAGqI9B7gD+RhOS
+	 4S6OjnFHiQc50W6prpkKFVxqpXg9ul33tEblgOLJ6nr28CKcTVammBAX9auc/qGhda
+	 Bb+TMJYSuViFsvlB02Ex00zM3ck23hIyTkesc61SYmb0mECyr6d+3nJztIu1bgtwQf
+	 NX5dwVNRR+05A==
 From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 04 Dec 2026 15:28:59 +0100
-Subject: [PATCH v2 15/20] ARM: dts: ste: Use valid I2C bus node names
+Date: Fri, 04 Dec 2026 15:29:01 +0100
+Subject: [PATCH v2 17/20] ARM: dts: nomadik: Correct cache controller and
+ clock unit addresses
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-ux500-dts-after-powerdomains-v2-15-989e676de581@kernel.org>
+Message-Id: <20261204-ux500-dts-after-powerdomains-v2-17-989e676de581@kernel.org>
 References: <20261204-ux500-dts-after-powerdomains-v2-0-989e676de581@kernel.org>
 In-Reply-To: <20261204-ux500-dts-after-powerdomains-v2-0-989e676de581@kernel.org>
 To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -76,444 +77,543 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Give the Ux500 GPIO I2C buses a single suffix after i2c- and name the
-S8815 GPIO I2C bus i2c-bitbang. Use the MMIO addresses for the Nomadik
-I2C controller nodes and update both board overrides to match. Use bus
-for the Nomadik AMBA simple bus. Found with CHECK_DTBS=1.
+Use the MMIO address in the cache controller node name. Remove
+frequency and dummy unit addresses from clock nodes without reg. Keep
+the base names used by the clock driver. Found with W=1 CHECK_DTBS=1.
 
-Fixes: 451f2334f09c ("ARM: nomadik: device tree for NHK15 board")
+Fixes: f2b56a6b2b07 ("ARM: dts: ste: Align L2 cache-controller nodename with dtschema")
 Signed-off-by: Linus Walleij <linusw@kernel.org>
 ---
- arch/arm/boot/dts/st/ste-nomadik-nhk15.dts            |  4 ++--
- arch/arm/boot/dts/st/ste-nomadik-s8815.dts            |  6 +++---
- arch/arm/boot/dts/st/ste-nomadik-stn8815.dtsi         |  6 +++---
- arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dts |  8 ++++----
- arch/arm/boot/dts/st/ste-ux500-samsung-codina.dts     |  8 ++++----
- arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dts     | 12 ++++++------
- arch/arm/boot/dts/st/ste-ux500-samsung-golden.dts     |  8 ++++----
- arch/arm/boot/dts/st/ste-ux500-samsung-janice.dts     | 16 ++++++++--------
- arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dts       |  8 ++++----
- arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dts     |  8 ++++----
- 10 files changed, 42 insertions(+), 42 deletions(-)
+ arch/arm/boot/dts/st/ste-nomadik-stn8815.dtsi | 142 +++++++++++++-------------
+ 1 file changed, 71 insertions(+), 71 deletions(-)
 
-diff --git a/arch/arm/boot/dts/st/ste-nomadik-nhk15.dts b/arch/arm/boot/dts/st/ste-nomadik-nhk15.dts
-index cdff33063d6f..b39cee4b7021 100644
---- a/arch/arm/boot/dts/st/ste-nomadik-nhk15.dts
-+++ b/arch/arm/boot/dts/st/ste-nomadik-nhk15.dts
-@@ -89,7 +89,7 @@ ethernet@300 {
- 		};
- 	};
- 
--	i2c0 {
-+	i2c@101f8000 {
- 		lis3lv02dl@1d {
- 			/* Accelerometer */
- 			compatible = "st,lis3lv02dl-accel";
-@@ -173,7 +173,7 @@ mmcsd-hog {
- 		};
- 	};
- 
--	amba {
-+	bus {
- 		clcd@10120000 {
- 			status = "okay";
- 			pinctrl-names = "default";
-diff --git a/arch/arm/boot/dts/st/ste-nomadik-s8815.dts b/arch/arm/boot/dts/st/ste-nomadik-s8815.dts
-index 7c7a53604204..3941abcdb700 100644
---- a/arch/arm/boot/dts/st/ste-nomadik-s8815.dts
-+++ b/arch/arm/boot/dts/st/ste-nomadik-s8815.dts
-@@ -106,7 +106,7 @@ ethernet@300 {
- 		};
- 	};
- 
--	i2c1 {
-+	i2c@101f7000 {
- 		lis3lv02dl@1d {
- 			/* Accelerometer */
- 			compatible = "st,lis3lv02dl-accel";
-@@ -115,7 +115,7 @@ lis3lv02dl@1d {
- 	};
- 
- 	/* GPIO I2C connected to the USB portions of the STw4811 only */
--	gpio-i2c {
-+	i2c-bitbang {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio2 10 0>;
- 		scl-gpios = <&gpio2 9 0>;
-@@ -131,7 +131,7 @@ stw4811@2d {
- 	};
- 
- 
--	amba {
-+	bus {
- 		/* Activate RXTX on UART 0 */
- 		uart0: serial@101fd000 {
- 			pinctrl-names = "default";
 diff --git a/arch/arm/boot/dts/st/ste-nomadik-stn8815.dtsi b/arch/arm/boot/dts/st/ste-nomadik-stn8815.dtsi
-index b7c3bb5717dd..c02be25b1f21 100644
+index c02be25b1f21..76db00fcba18 100644
 --- a/arch/arm/boot/dts/st/ste-nomadik-stn8815.dtsi
 +++ b/arch/arm/boot/dts/st/ste-nomadik-stn8815.dtsi
-@@ -689,7 +689,7 @@ partition@1b80000 {
+@@ -15,7 +15,7 @@ memory@0 {
+ 		    <0x08000000 0x04000000>;
  	};
  
- 	/* I2C0 connected to the STw4811 power management chip */
--	i2c0 {
-+	i2c@101f8000 {
- 		compatible = "st,nomadik-i2c", "arm,primecell";
- 		reg = <0x101f8000 0x1000>;
+-	L2: cache-controller {
++	L2: cache-controller@10210000 {
+ 		compatible = "arm,l210-cache";
+ 		reg = <0x10210000 0x1000>;
  		interrupt-parent = <&vica>;
-@@ -715,7 +715,7 @@ vmmc_regulator: vmmc {
- 	};
- 
- 	/* I2C1 connected to various sensors */
--	i2c1 {
-+	i2c@101f7000 {
- 		compatible = "st,nomadik-i2c", "arm,primecell";
- 		reg = <0x101f7000 0x1000>;
- 		interrupt-parent = <&vica>;
-@@ -738,7 +738,7 @@ stw5095@1a {
+@@ -195,7 +195,7 @@ src: src@101e0000 {
+ 		 * MXTAL "Main Chrystal" is a chrystal oscillator @19.2 MHz
+ 		 * that is parent of TIMCLK, PLL1 and PLL2
+ 		 */
+-		mxtal: mxtal@19.2M {
++		mxtal: mxtal {
+ 			#clock-cells = <0>;
+ 			compatible = "fixed-clock";
+ 			clock-frequency = <19200000>;
+@@ -207,7 +207,7 @@ mxtal: mxtal@19.2M {
+ 		 * divided by 8. This clock is used by the timers and
+ 		 * watchdog. See page 105 ff.
+ 		 */
+-		timclk: timclk@2.4M {
++		timclk: timclk {
+ 			#clock-cells = <0>;
+ 			compatible = "fixed-factor-clock";
+ 			clock-div = <8>;
+@@ -216,7 +216,7 @@ timclk: timclk@2.4M {
  		};
- 	};
  
--	amba {
-+	bus {
- 		compatible = "simple-bus";
- 		#address-cells = <1>;
- 		#size-cells = <1>;
-diff --git a/arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dts b/arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dts
-index 2d71366c479b..a24b113a98c2 100644
---- a/arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dts
-+++ b/arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dts
-@@ -215,7 +215,7 @@ led {
- 	};
+ 		/* PLL1 is locked to MXTALI and variable from 20.4 to 334 MHz */
+-		pll1: pll1@0 {
++		pll1: pll1 {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-pll-clock";
+ 			pll-id = <1>;
+@@ -224,13 +224,13 @@ pll1: pll1@0 {
+ 		};
  
- 	/* Bit-banged I2C on GPIO143 and GPIO144 also called "SUBPMU I2C" */
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 16 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 15 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -228,7 +228,7 @@ i2c-gpio-0 {
- 	};
+ 		/* HCLK divides the PLL1 with 1,2,3 or 4 */
+-		hclk: hclk@0 {
++		hclk: hclk {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-hclk-clock";
+ 			clocks = <&pll1>;
+ 		};
+ 		/* The PCLK domain uses HCLK right off */
+-		pclk: pclk@0 {
++		pclk: pclk {
+ 			#clock-cells = <0>;
+ 			compatible = "fixed-factor-clock";
+ 			clock-div = <1>;
+@@ -239,27 +239,27 @@ pclk: pclk@0 {
+ 		};
  
- 	/* Bit-banged I2C on GPIO151 and GPIO152 also called "COMP I2C" */
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 24 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 23 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -689,7 +689,7 @@ codina_cfg1 {
+ 		/* PLL2 is usually 864 MHz and divided into a few fixed rates */
+-		pll2: pll2@0 {
++		pll2: pll2 {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-pll-clock";
+ 			pll-id = <2>;
+ 			clocks = <&mxtal>;
  		};
- 	};
- 	/* GPIO-based I2C bus for subpmu */
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		i2c_gpio_0_default: i2c_gpio_0 {
- 			codina_cfg1 {
- 				pins = "GPIO143_D12", "GPIO144_B13";
-@@ -698,7 +698,7 @@ codina_cfg1 {
+-		clk216: clk216@216M {
++		clk216: clk216 {
+ 			#clock-cells = <0>;
+ 			compatible = "fixed-factor-clock";
+ 			clock-div = <4>;
+ 			clock-mult = <1>;
+ 			clocks = <&pll2>;
  		};
- 	};
- 	/* GPIO-based I2C bus for the NFC */
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		i2c_gpio_1_default: i2c_gpio_1 {
- 			codina_cfg1 {
- 				pins = "GPIO151_D17", "GPIO152_D16";
-diff --git a/arch/arm/boot/dts/st/ste-ux500-samsung-codina.dts b/arch/arm/boot/dts/st/ste-ux500-samsung-codina.dts
-index c81531adcd63..1ec9558ad6fe 100644
---- a/arch/arm/boot/dts/st/ste-ux500-samsung-codina.dts
-+++ b/arch/arm/boot/dts/st/ste-ux500-samsung-codina.dts
-@@ -285,7 +285,7 @@ led {
- 	};
+-		clk108: clk108@108M {
++		clk108: clk108 {
+ 			#clock-cells = <0>;
+ 			compatible = "fixed-factor-clock";
+ 			clock-div = <2>;
+ 			clock-mult = <1>;
+ 			clocks = <&clk216>;
+ 		};
+-		clk72: clk72@72M {
++		clk72: clk72 {
+ 			#clock-cells = <0>;
+ 			compatible = "fixed-factor-clock";
+ 			/* The data sheet does not say how this is derived */
+@@ -267,7 +267,7 @@ clk72: clk72@72M {
+ 			clock-mult = <1>;
+ 			clocks = <&pll2>;
+ 		};
+-		clk48: clk48@48M {
++		clk48: clk48 {
+ 			#clock-cells = <0>;
+ 			compatible = "fixed-factor-clock";
+ 			/* The data sheet does not say how this is derived */
+@@ -275,7 +275,7 @@ clk48: clk48@48M {
+ 			clock-mult = <1>;
+ 			clocks = <&pll2>;
+ 		};
+-		clk27: clk27@27M {
++		clk27: clk27 {
+ 			#clock-cells = <0>;
+ 			compatible = "fixed-factor-clock";
+ 			clock-div = <4>;
+@@ -284,7 +284,7 @@ clk27: clk27@27M {
+ 		};
  
- 	/* Bit-banged I2C on GPIO143 and GPIO144 also called "SUBPMU I2C" */
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 16 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 15 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -305,7 +305,7 @@ magnetometer@c {
- 	};
+ 		/* This apparently exists as well */
+-		ulpiclk: ulpiclk@60M {
++		ulpiclk: ulpiclk {
+ 			#clock-cells = <0>;
+ 			compatible = "fixed-clock";
+ 			clock-frequency = <60000000>;
+@@ -295,193 +295,193 @@ ulpiclk: ulpiclk@60M {
+ 		 * peripheral clocking, clock gates.
+ 		 */
  
- 	/* Bit-banged I2C on GPIO151 and GPIO152 also called "NFC I2C" */
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 24 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 23 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -834,7 +834,7 @@ codina_cfg1 {
+-		hclkdma0: hclkdma0@48M {
++		hclkdma0: hclkdma0 {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <0>;
+ 			clocks = <&hclk>;
  		};
- 	};
- 	/* GPIO-based I2C bus for subpmu */
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		i2c_gpio_0_default: i2c_gpio_0 {
- 			codina_cfg1 {
- 				pins = "GPIO143_D12", "GPIO144_B13";
-@@ -843,7 +843,7 @@ codina_cfg1 {
+-		hclksmc: hclksmc@48M {
++		hclksmc: hclksmc {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <1>;
+ 			clocks = <&hclk>;
  		};
- 	};
- 	/* GPIO-based I2C bus for the NFC */
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		i2c_gpio_1_default: i2c_gpio_1 {
- 			codina_cfg1 {
- 				pins = "GPIO151_D17", "GPIO152_D16";
-diff --git a/arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dts b/arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dts
-index 323887f8a858..4ee2d02bbaed 100644
---- a/arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dts
-+++ b/arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dts
-@@ -249,7 +249,7 @@ ktd259: backlight {
- 	};
+-		hclksdram: hclksdram@48M {
++		hclksdram: hclksdram {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <2>;
+ 			clocks = <&hclk>;
+ 		};
+-		hclkdma1: hclkdma1@48M {
++		hclkdma1: hclkdma1 {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <3>;
+ 			clocks = <&hclk>;
+ 		};
+-		hclkclcd: hclkclcd@48M {
++		hclkclcd: hclkclcd {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <4>;
+ 			clocks = <&hclk>;
+ 		};
+-		pclkirda: pclkirda@48M {
++		pclkirda: pclkirda {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <5>;
+ 			clocks = <&pclk>;
+ 		};
+-		pclkssp: pclkssp@48M {
++		pclkssp: pclkssp {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <6>;
+ 			clocks = <&pclk>;
+ 		};
+-		pclkuart0: pclkuart0@48M {
++		pclkuart0: pclkuart0 {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <7>;
+ 			clocks = <&pclk>;
+ 		};
+-		pclksdi: pclksdi@48M {
++		pclksdi: pclksdi {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <8>;
+ 			clocks = <&pclk>;
+ 		};
+-		pclki2c0: pclki2c0@48M {
++		pclki2c0: pclki2c0 {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <9>;
+ 			clocks = <&pclk>;
+ 		};
+-		pclki2c1: pclki2c1@48M {
++		pclki2c1: pclki2c1 {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <10>;
+ 			clocks = <&pclk>;
+ 		};
+-		pclkuart1: pclkuart1@48M {
++		pclkuart1: pclkuart1 {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <11>;
+ 			clocks = <&pclk>;
+ 		};
+-		pclkmsp0: pclkmsp0@48M {
++		pclkmsp0: pclkmsp0 {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <12>;
+ 			clocks = <&pclk>;
+ 		};
+-		hclkusb: hclkusb@48M {
++		hclkusb: hclkusb {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <13>;
+ 			clocks = <&hclk>;
+ 		};
+-		hclkdif: hclkdif@48M {
++		hclkdif: hclkdif {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <14>;
+ 			clocks = <&hclk>;
+ 		};
+-		hclksaa: hclksaa@48M {
++		hclksaa: hclksaa {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <15>;
+ 			clocks = <&hclk>;
+ 		};
+-		hclksva: hclksva@48M {
++		hclksva: hclksva {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <16>;
+ 			clocks = <&hclk>;
+ 		};
+-		pclkhsi: pclkhsi@48M {
++		pclkhsi: pclkhsi {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <17>;
+ 			clocks = <&pclk>;
+ 		};
+-		pclkxti: pclkxti@48M {
++		pclkxti: pclkxti {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <18>;
+ 			clocks = <&pclk>;
+ 		};
+-		pclkuart2: pclkuart2@48M {
++		pclkuart2: pclkuart2 {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <19>;
+ 			clocks = <&pclk>;
+ 		};
+-		pclkmsp1: pclkmsp1@48M {
++		pclkmsp1: pclkmsp1 {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <20>;
+ 			clocks = <&pclk>;
+ 		};
+-		pclkmsp2: pclkmsp2@48M {
++		pclkmsp2: pclkmsp2 {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <21>;
+ 			clocks = <&pclk>;
+ 		};
+-		pclkowm: pclkowm@48M {
++		pclkowm: pclkowm {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <22>;
+ 			clocks = <&pclk>;
+ 		};
+-		hclkhpi: hclkhpi@48M {
++		hclkhpi: hclkhpi {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <23>;
+ 			clocks = <&hclk>;
+ 		};
+-		pclkske: pclkske@48M {
++		pclkske: pclkske {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <24>;
+ 			clocks = <&pclk>;
+ 		};
+-		pclkhsem: pclkhsem@48M {
++		pclkhsem: pclkhsem {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <25>;
+ 			clocks = <&pclk>;
+ 		};
+-		hclk3d: hclk3d@48M {
++		hclk3d: hclk3d {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <26>;
+ 			clocks = <&hclk>;
+ 		};
+-		hclkhash: hclkhash@48M {
++		hclkhash: hclkhash {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <27>;
+ 			clocks = <&hclk>;
+ 		};
+-		hclkcryp: hclkcryp@48M {
++		hclkcryp: hclkcryp {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <28>;
+ 			clocks = <&hclk>;
+ 		};
+-		pclkmshc: pclkmshc@48M {
++		pclkmshc: pclkmshc {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <29>;
+ 			clocks = <&pclk>;
+ 		};
+-		hclkusbm: hclkusbm@48M {
++		hclkusbm: hclkusbm {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <30>;
+ 			clocks = <&hclk>;
+ 		};
+-		hclkrng: hclkrng@48M {
++		hclkrng: hclkrng {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <31>;
+@@ -489,159 +489,159 @@ hclkrng: hclkrng@48M {
+ 		};
  
- 	/* Bit-banged I2C on GPIO143 and GPIO144 also called "SUBPMU I2C" */
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 16 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 15 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -321,7 +321,7 @@ panel_in: endpoint {
- 	};
- 
- 	/* Bit-banged I2C on GPIO201 and GPIO202 also called "MOT_I2C" */
--	i2c-gpio-2 {
-+	i2c-gpio2 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio6 10 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio6 9 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -364,7 +364,7 @@ ldo {
- 	};
- 
- 	/* Bit-banged I2C on GPIO196 and GPIO197 also called "MPR_I2C" */
--	i2c-gpio-3 {
-+	i2c-gpio3 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio6 5 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio6 4 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -830,7 +830,7 @@ gavini_cfg1 {
+ 		/* IP kernel clocks */
+-		clcdclk: clcdclk@0 {
++		clcdclk: clcdclk {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <36>;
+ 			clocks = <&clk72 &clk48>;
  		};
- 	};
- 	/* GPIO-based I2C bus for magnetometer and NCP6914 */
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		i2c_gpio_0_default: i2c_gpio_0 {
- 			gavini_cfg1 {
- 				pins = "GPIO143_D12", "GPIO144_B13";
-@@ -839,7 +839,7 @@ gavini_cfg1 {
+-		irdaclk: irdaclk@48M {
++		irdaclk: irdaclk {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <37>;
+ 			clocks = <&clk48>;
  		};
- 	};
- 	/* GPIO-based I2C bus for the Immersion ISA1200 */
--	i2c-gpio-2 {
-+	i2c-gpio2 {
- 		i2c_gpio_2_default: i2c_gpio_2 {
- 			gavini_cfg1 {
- 				pins = "GPIO201_AF24", "GPIO202_AF25";
-@@ -848,7 +848,7 @@ gavini_cfg1 {
+-		sspiclk: sspiclk@48M {
++		sspiclk: sspiclk {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <38>;
+ 			clocks = <&clk48>;
  		};
- 	};
- 	/* GPIO-based I2C bus for the TI DPP2601 */
--	i2c-gpio-3 {
-+	i2c-gpio3 {
- 		i2c_gpio_3_default: i2c_gpio_3 {
- 			gavini_cfg1 {
- 				pins = "GPIO196_AG26", "GPIO197_AH24";
-diff --git a/arch/arm/boot/dts/st/ste-ux500-samsung-golden.dts b/arch/arm/boot/dts/st/ste-ux500-samsung-golden.dts
-index 52a54732719e..0d5106144061 100644
---- a/arch/arm/boot/dts/st/ste-ux500-samsung-golden.dts
-+++ b/arch/arm/boot/dts/st/ste-ux500-samsung-golden.dts
-@@ -56,7 +56,7 @@ bat_therm: thermistor {
- 		#thermal-sensor-cells = <0>;
- 	};
- 
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio2 14 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio2 13 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -82,7 +82,7 @@ touchkey@20 {
+-		uart0clk: uart0clk@48M {
++		uart0clk: uart0clk {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <39>;
+ 			clocks = <&clk48>;
  		};
- 	};
- 
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 24 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 23 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -554,7 +554,7 @@ golden_cfg1 {
+-		sdiclk: sdiclk@48M {
++		sdiclk: sdiclk {
+ 			/* Also called MCCLK in some documents */
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <40>;
+ 			clocks = <&clk48>;
  		};
- 	};
- 
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		i2c_gpio_0_default: i2c_gpio_0 {
- 			golden_cfg1 {
- 				pins = "GPIO77",	/* TOUCHKEY_SCL */
-@@ -573,7 +573,7 @@ golden_cfg1 {
+-		i2c0clk: i2c0clk@48M {
++		i2c0clk: i2c0clk {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <41>;
+ 			clocks = <&clk48>;
  		};
- 	};
- 
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		i2c_gpio_1_default: i2c_gpio_1 {
- 			golden_cfg1 {
- 				pins = "GPIO151",	/* COMP_SCL */
-diff --git a/arch/arm/boot/dts/st/ste-ux500-samsung-janice.dts b/arch/arm/boot/dts/st/ste-ux500-samsung-janice.dts
-index f0ccf370710f..50634fcbd9d6 100644
---- a/arch/arm/boot/dts/st/ste-ux500-samsung-janice.dts
-+++ b/arch/arm/boot/dts/st/ste-ux500-samsung-janice.dts
-@@ -240,7 +240,7 @@ led {
- 	};
- 
- 	/* Bit-banged I2C on GPIO143 and GPIO144 also called "SUBPMU I2C" */
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 16 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 15 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -324,7 +324,7 @@ gp2a_shunt: current-sense-shunt {
- 	};
- 
- 	/* Bit-banged I2C on GPIO196 and GPIO197 also called "TOUCHKEY_I2C" */
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio6 5 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio6 4 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -352,7 +352,7 @@ touchkey@20 {
- 	};
- 
- 	/* Bit-banged I2C on GPIO201 and GPIO202 also called "MOT_I2C" */
--	i2c-gpio-2 {
-+	i2c-gpio2 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio6 10 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio6 9 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -395,7 +395,7 @@ ldo {
- 	};
- 
- 	/* Bit-banged I2C on GPIO151 and GPIO152 also called "NFC_I2C" */
--	i2c-gpio-3 {
-+	i2c-gpio3 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 24 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 23 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -905,7 +905,7 @@ janice_cfg1 {
+-		i2c1clk: i2c1clk@48M {
++		i2c1clk: i2c1clk {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <42>;
+ 			clocks = <&clk48>;
  		};
- 	};
- 	/* GPIO-based I2C bus for magnetometer and NCP6914 */
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		i2c_gpio_0_default: i2c_gpio_0 {
- 			janice_cfg1 {
- 				pins = "GPIO143_D12", "GPIO144_B13";
-@@ -914,7 +914,7 @@ janice_cfg1 {
+-		uart1clk: uart1clk@48M {
++		uart1clk: uart1clk {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <43>;
+ 			clocks = <&clk48>;
  		};
- 	};
- 	/* GPIO-based I2C bus for the Cypress touchkeys */
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		i2c_gpio_1_default: i2c_gpio_1 {
- 			janice_cfg1 {
- 				pins = "GPIO196_AG26", "GPIO197_AH24";
-@@ -923,7 +923,7 @@ janice_cfg1 {
+-		mspclk0: mspclk0@48M {
++		mspclk0: mspclk0 {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <44>;
+ 			clocks = <&clk48>;
  		};
- 	};
- 	/* GPIO-based I2C bus for the Immersion ISA1200 */
--	i2c-gpio-2 {
-+	i2c-gpio2 {
- 		i2c_gpio_2_default: i2c_gpio_2 {
- 			janice_cfg1 {
- 				pins = "GPIO201_AF24", "GPIO202_AF25";
-@@ -932,7 +932,7 @@ janice_cfg1 {
+-		usbclk: usbclk@48M {
++		usbclk: usbclk {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <45>;
+ 			clocks = <&clk48>; /* 48 MHz not ULPI */
  		};
- 	};
- 	/* GPIO-based I2C bus for the NFC */
--	i2c-gpio-3 {
-+	i2c-gpio3 {
- 		i2c_gpio_3_default: i2c_gpio_3 {
- 			janice_cfg1 {
- 				pins = "GPIO151_D17", "GPIO152_D16";
-diff --git a/arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dts b/arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dts
-index 0d2d5bcc32d2..791910749c98 100644
---- a/arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dts
-+++ b/arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dts
-@@ -196,7 +196,7 @@ led {
+-		difclk: difclk@72M {
++		difclk: difclk {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <46>;
+ 			clocks = <&clk72>;
  		};
- 	};
- 
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 16 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 15 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -207,7 +207,7 @@ i2c-gpio-0 {
- 		/* TODO: this should be used by the NCP6914 Camera power management unit */
- 	};
- 
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 24 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 23 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -627,7 +627,7 @@ kyle_cfg1 {
+-		ipi2cclk: ipi2cclk@48M {
++		ipi2cclk: ipi2cclk {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <47>;
+ 			clocks = <&clk48>; /* Guess */
  		};
- 	};
- 	/* GPIO-based I2C bus for NCP6914 */
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		i2c_gpio_0_default: i2c_gpio_0 {
- 			kyle_cfg1 {
- 				pins = "GPIO143_D12", "GPIO144_B13";
-@@ -636,7 +636,7 @@ kyle_cfg1 {
+-		ipbmcclk: ipbmcclk@48M {
++		ipbmcclk: ipbmcclk {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <48>;
+ 			clocks = <&clk48>; /* Guess */
  		};
- 	};
- 	/* GPIO-based I2C bus for ALPS HSCD compass */
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		i2c_gpio_1_default: i2c_gpio_1 {
- 			kyle_cfg1 {
- 				pins = "GPIO151_B17", "GPIO152_D16";
-diff --git a/arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dts b/arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dts
-index 335539be55fd..b89a4922a073 100644
---- a/arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dts
-+++ b/arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dts
-@@ -175,7 +175,7 @@ led {
+-		hsiclkrx: hsiclkrx@216M {
++		hsiclkrx: hsiclkrx {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <49>;
+ 			clocks = <&clk216>;
  		};
- 	};
- 
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 16 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 15 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -186,7 +186,7 @@ i2c-gpio-0 {
- 		/* TODO: this should be used by the NCP6914 Camera power management unit */
- 	};
- 
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 24 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 23 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -614,7 +614,7 @@ skomer_cfg1 {
+-		hsiclktx: hsiclktx@108M {
++		hsiclktx: hsiclktx {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <50>;
+ 			clocks = <&clk108>;
  		};
- 	};
- 	/* GPIO-based I2C bus for NCP6914 */
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		i2c_gpio_0_default: i2c_gpio_0 {
- 			skomer_cfg1 {
- 				pins = "GPIO143_D12", "GPIO144_B13";
-@@ -623,7 +623,7 @@ skomer_cfg1 {
+-		uart2clk: uart2clk@48M {
++		uart2clk: uart2clk {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <51>;
+ 			clocks = <&clk48>;
  		};
- 	};
- 	/* GPIO-based I2C bus for ALPS HSCD compass */
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		i2c_gpio_1_default: i2c_gpio_1 {
- 			skomer_cfg1 {
- 				pins = "GPIO151_B17", "GPIO152_D16";
+-		mspclk1: mspclk1@48M {
++		mspclk1: mspclk1 {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <52>;
+ 			clocks = <&clk48>;
+ 		};
+-		mspclk2: mspclk2@48M {
++		mspclk2: mspclk2 {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <53>;
+ 			clocks = <&clk48>;
+ 		};
+-		owmclk: owmclk@48M {
++		owmclk: owmclk {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <54>;
+ 			clocks = <&clk48>; /* Guess */
+ 		};
+-		skeclk: skeclk@48M {
++		skeclk: skeclk {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <56>;
+ 			clocks = <&clk48>; /* Guess */
+ 		};
+-		x3dclk: x3dclk@48M {
++		x3dclk: x3dclk {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <58>;
+ 			clocks = <&clk48>; /* Guess */
+ 		};
+-		pclkmsp3: pclkmsp3@48M {
++		pclkmsp3: pclkmsp3 {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <59>;
+ 			clocks = <&pclk>;
+ 		};
+-		mspclk3: mspclk3@48M {
++		mspclk3: mspclk3 {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <60>;
+ 			clocks = <&clk48>;
+ 		};
+-		mshcclk: mshcclk@48M {
++		mshcclk: mshcclk {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <61>;
+ 			clocks = <&clk48>; /* Guess */
+ 		};
+-		usbmclk: usbmclk@48M {
++		usbmclk: usbmclk {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <62>;
+ 			/* Stated as "48 MHz not ULPI clock" */
+ 			clocks = <&clk48>;
+ 		};
+-		rngcclk: rngcclk@48M {
++		rngcclk: rngcclk {
+ 			#clock-cells = <0>;
+ 			compatible = "st,nomadik-src-clock";
+ 			clock-id = <63>;
 
 -- 
 2.56.1
