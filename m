@@ -2,68 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6855A606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 18:59:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CAA3606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 18:59:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZvtnC8Vr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MtgeGifN;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=thLjX3Lx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=EPgbVTohpl9/1edCrAWU/Zt36pXgabrG3aZJCVdqhkc=; b=ZvtnC8Vrqw4O9A
-	SwME9FS+U2xkUlRk4L4ZZ/R8XslGlbufSn7DtMjv+5b4Twf4oMGroQ0EWC/LYc43n7xPa4zzkGJyC
-	pKsLDpRdqPi/zV8VGfykRDVZsTHFWgQfXIVeK/Ixeppj9w4tAqvXWo//ry+6McUp5vRShFzMF4uVD
-	XWqaPwPE+bIbglGmwsKewlN0OFGmEoUqUiLl+CD7L0M/MjT2ZEScY5+oW6HmnBSuTC5buaT7SANa2
-	doJF1xoYLQ5Kf5GWZ5fQ6C5OM7v9UZM/566qIVUA24HjtsybvHx63VesSxzbPp7YcE4agS4QC5+qa
-	6fPXy+pIUUCZ8cXezvTQ==;
+	List-Owner; bh=t2iqR6Ey6a+r8PN7YM+w9RXLDOloF0estjIDEjwntFk=; b=MtgeGifNkVAk+3
+	yQS3mDrm5zvVS+woljccZ6AtNekc8lgcS9ztT4AeByFqZj7cLZQUvwlF/yRRFjwOQy4ro+30cTb+W
+	kqENrGAIbNc4NXVWWHVTyP+kOspoqVGT/KYwGt8HMOutYxiM0GBNedNSJfur8jxQnGpM7kK7imjZZ
+	9vRFclI/J900dxuZyf2VNwiT2cTdYdNOdBJmW36R/Bqj5AVCdNCEOK23WUPQeSIe8AGQSjjp3erW9
+	Ar3JvDtpXAHKC8TX/G/gTH12P6xj22OGfMDbF21/yCOIoVJ1hJkzl1NJ/CkZL1Tdsjsuh5d4Qvnnh
+	5bVXO7kTirCODf2aeESA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZYUc-00000001ELE-3IKM;
-	Fri, 04 Dec 2026 18:58:50 +0000
-Received: from nbd.name ([46.4.11.11])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZYUS-00000001EFT-0HZ0
+	id 1xZYVC-00000001EV5-0GNP;
+	Fri, 04 Dec 2026 18:59:26 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZYVA-00000001EUE-0M83
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 18:58:44 +0000
-Received: from [2a04:4540:1400:b6fc:7b90:6b35:724f:c910] (helo=bertha10..)
-	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <john@phrozen.org>)
-	id 1xZYUI-00Cits-27;
-	Fri, 04 Dec 2026 19:58:30 +0100
-From: John Crispin <john@phrozen.org>
-To: Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ray Liu <ray.liu@airoha.com>,
-	Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Christian Marangi <ansuelsmth@gmail.com>,
-	devicetree@vger.kernel.org,
-	lei.dong@airoha.com,
-	Linqi.zhang@airoha.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-spi@vger.kernel.org,
-	Rajeev.kumar@airoha.com,
-	upstream@airoha.com,
-	Weifeng.xu@airoha.com,
-	zhengping.zhang@airoha.com
-Subject: [PATCH v2 2/2] spi: airoha: add support for AN7589
-Date: Fri,  4 Dec 2026 19:58:23 +0100
-Message-Id: <20261204185823.3797250-3-john@phrozen.org>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204185823.3797250-1-john@phrozen.org>
-References: <20261204185823.3797250-1-john@phrozen.org>
+	Fri, 04 Dec 2026 18:59:25 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1AD9A14BF;
+	Fri,  4 Dec 2026 10:59:20 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A15A33F7D8;
+	Fri,  4 Dec 2026 10:59:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796410762; bh=iGSM77hJYiDa3OvM5bZndkjGTKDQg3C0r5UQwMBME84=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=thLjX3LxYNbl5twBkDSJiwDUUUitjn+E9F2k76dIKiNItnu539x2D5ZPwFuXrEWL1
+	 p0IVe1ing1oaVHwtF4yZ7SFkbdHvSYecfZGwnQjRDhatL9RjSEpznNRkZNdatTjLnv
+	 srvY5djI0Sa3aFMps+rF9Q/EEMCaFLABfFOxJfC0=
+Message-ID: <77b863a4-0809-4e67-832c-d8aca811c3cd@arm.com>
+Date: Fri, 4 Dec 2026 18:59:18 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v2 8/9] iommu/arm-smmu-v3: Add IRQ mapping
+ -EPROBE_DEFER handling
+To: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Mark Rutland
+ <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
+ <tglx@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Danilo Krummrich <dakr@kernel.org>, Hanjun Guo <guohanjun@huawei.com>,
+ Sudeep Holla <sudeep.holla@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Leo Yan <leo.yan@arm.com>
+Cc: linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev
+References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
+ <20261130-acpi-static-table-irq-probe-defer-v2-8-7e854fe7aecd@kernel.org>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261130-acpi-static-table-irq-probe-defer-v2-8-7e854fe7aecd@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_105840_136171_DE3A7C39 
-X-CRM114-Status: GOOD (  17.59  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261204_105924_207661_62891C52 
+X-CRM114-Status: GOOD (  22.05  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,142 +81,111 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The AN7589 NFI takes a 36 bit DMA address: the upper 4 bits go into a
-second register at 0x88. Add match data with the width of the DMA
-address, use it for the DMA mask and write the upper register only on
-the AN7589, so the EN7581 and EN7523 never touch an offset they do not
-document.
+On 30/11/2026 8:54 am, Lorenzo Pieralisi wrote:
+> With the advent of GICv5, IRQs mapping can fail if the interrupt
+> controller the wired SMMU interrupts are routed to has not probed
+> yet when the SMMU driver probes.
+> 
+> Handle -EPROBE_DEFER gracefully for IRQ mappings failures.
+> 
+> Signed-off-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
+> ---
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Robin Murphy <robin.murphy@arm.com>
+> ---
+>   drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c | 43 +++++++++++++++++++----------
+>   1 file changed, 28 insertions(+), 15 deletions(-)
+> 
+> diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+> index 6d4520c47308..602a31ea3bd1 100644
+> --- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+> +++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+> @@ -5779,13 +5779,26 @@ static struct arm_smmu_device *arm_smmu_impl_probe(struct arm_smmu_device *smmu)
+>   	return ERR_PTR(ret);
+>   }
+>   
+> +static int arm_smmu_get_irq(struct platform_device *pdev, const char *name,
+> +			    int *irq_out)
+> +{
+> +	int irq = platform_get_irq_byname_optional(pdev, name);
+> +
+> +	if (irq == -EPROBE_DEFER)
+> +		return dev_err_probe(&pdev->dev, irq, "failed to get %s IRQ\n", name);
+> +	if (irq > 0)
+> +		*irq_out = irq;
+> +
+> +	return 0;
 
-Signed-off-by: John Crispin <john@phrozen.org>
----
-Changes in v2:
-- Fail the probe when there is no match data (Mark).
+Might it be simpler to just return max(irq,0) by value here? Such that:
 
- drivers/spi/spi-airoha-snfi.c | 53+++++++++++++++++++++++++++++------
- 1 file changed, 45 insertions(+), 8 deletions(-)
+	smmu->irq = arm_smmu_get_irq(dev, name);
+	if (smmu->irq < 0) // can only be -EPROBE_DEFER
+		return smmu->irq;
 
-diff --git a/drivers/spi/spi-airoha-snfi.c b/drivers/spi/spi-airoha-snfi.c
-index 95bfde7c8e7f..aa4b56d1d5cb 100644
---- a/drivers/spi/spi-airoha-snfi.c
-+++ b/drivers/spi/spi-airoha-snfi.c
-@@ -132,6 +132,8 @@
- #define REG_SPI_NFI_STA				0x0060
- #define REG_SPI_NFI_FIFOSTA			0x0064
- #define REG_SPI_NFI_STRADDR			0x0080
-+#define REG_SPI_NFI_STRADDR_2			0x0088
-+#define SPI_NFI_STRADDR_2_ADDR_HI		GENMASK(3, 0)
- #define REG_SPI_NFI_FDM0L			0x00a0
- #define REG_SPI_NFI_FDM0M			0x00a4
- #define REG_SPI_NFI_FDM7L			0x00d8
-@@ -218,13 +220,33 @@ enum airoha_snand_cs {
- 	SPI_CHIP_SEL_LOW,
- };
- 
-+struct airoha_snand_data {
-+	u8 dma_addr_bits;
-+};
-+
- struct airoha_snand_ctrl {
- 	struct device *dev;
- 	struct regmap *regmap_ctrl;
- 	struct regmap *regmap_nfi;
- 	struct clk *spi_clk;
-+	const struct airoha_snand_data *data;
- };
- 
-+static int airoha_snand_set_dma_addr(struct airoha_snand_ctrl *as_ctrl,
-+				     dma_addr_t dma_addr)
-+{
-+	int err;
-+
-+	err = regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR,
-+			   lower_32_bits(dma_addr));
-+	if (err || as_ctrl->data->dma_addr_bits <= 32)
-+		return err;
-+
-+	return regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR_2,
-+			    FIELD_PREP(SPI_NFI_STRADDR_2_ADDR_HI,
-+				       upper_32_bits(dma_addr)));
-+}
-+
- static int airoha_snand_set_fifo_op(struct airoha_snand_ctrl *as_ctrl,
- 				    u8 op_cmd, int op_len)
- {
-@@ -647,9 +669,7 @@ static ssize_t airoha_snand_dirmap_read(struct spi_mem_dirmap_desc *desc,
- 	if (err)
- 		goto error_dma_mode_off;
- 
--	/* set dma addr */
--	err = regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR,
--			   dma_addr);
-+	err = airoha_snand_set_dma_addr(as_ctrl, dma_addr);
- 	if (err)
- 		goto error_dma_unmap;
- 
-@@ -836,9 +856,7 @@ static ssize_t airoha_snand_dirmap_write(struct spi_mem_dirmap_desc *desc,
- 	if (err)
- 		goto error_dma_mode_off;
- 
--	/* set dma addr */
--	err = regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR,
--			   dma_addr);
-+	err = airoha_snand_set_dma_addr(as_ctrl, dma_addr);
- 	if (err)
- 		goto error_dma_unmap;
- 
-@@ -1051,8 +1069,23 @@ static const struct regmap_config spi_nfi_regmap_config = {
- 	.max_register	= REG_SPI_NFI_SNF_NFI_CNFG,
- };
- 
-+static const struct airoha_snand_data airoha_en7581_snand_data = {
-+	.dma_addr_bits = 32,
-+};
-+
-+static const struct airoha_snand_data airoha_an7589_snand_data = {
-+	.dma_addr_bits = 36,
-+};
-+
- static const struct of_device_id airoha_snand_ids[] = {
--	{ .compatible	= "airoha,en7581-snand" },
-+	{
-+		.compatible	= "airoha,an7589-snand",
-+		.data		= &airoha_an7589_snand_data,
-+	},
-+	{
-+		.compatible	= "airoha,en7581-snand",
-+		.data		= &airoha_en7581_snand_data,
-+	},
- 	{ /* sentinel */ }
- };
- MODULE_DEVICE_TABLE(of, airoha_snand_ids);
-@@ -1073,6 +1106,9 @@ static int airoha_snand_probe(struct platform_device *pdev)
- 
- 	as_ctrl = spi_controller_get_devdata(ctrl);
- 	as_ctrl->dev = dev;
-+	as_ctrl->data = device_get_match_data(dev);
-+	if (!as_ctrl->data)
-+		return -ENODEV;
- 
- 	base = devm_platform_ioremap_resource(pdev, 0);
- 	if (IS_ERR(base))
-@@ -1114,7 +1150,8 @@ static int airoha_snand_probe(struct platform_device *pdev)
- 		}
- 	}
- 
--	err = dma_set_mask(as_ctrl->dev, DMA_BIT_MASK(32));
-+	err = dma_set_mask(as_ctrl->dev,
-+			   DMA_BIT_MASK(as_ctrl->data->dma_addr_bits));
- 	if (err)
- 		return err;
- 
--- 
-2.34.1
+Or perhaps it's just me and the fact that I'm never particularly fond of 
+output arguments...
+
+Cheers,
+Robin.
+
+> +}
+> +
+>   static int arm_smmu_device_probe(struct platform_device *pdev)
+>   {
+> -	int irq, ret;
+>   	struct resource *res;
+>   	resource_size_t ioaddr;
+>   	struct arm_smmu_device *smmu;
+>   	struct device *dev = &pdev->dev;
+> +	int ret;
+>   
+>   	smmu = devm_kzalloc(dev, sizeof(*smmu), GFP_KERNEL);
+>   	if (!smmu)
+> @@ -5833,22 +5846,22 @@ static int arm_smmu_device_probe(struct platform_device *pdev)
+>   
+>   	/* Interrupt lines */
+>   
+> -	irq = platform_get_irq_byname_optional(pdev, "combined");
+> -	if (irq > 0)
+> -		smmu->combined_irq = irq;
+> -	else {
+> -		irq = platform_get_irq_byname_optional(pdev, "eventq");
+> -		if (irq > 0)
+> -			smmu->evtq.q.irq = irq;
+> +	ret = arm_smmu_get_irq(pdev, "combined", &smmu->combined_irq);
+> +	if (ret)
+> +		return ret;
+>   
+> -		irq = platform_get_irq_byname_optional(pdev, "priq");
+> -		if (irq > 0)
+> -			smmu->priq.q.irq = irq;
+> -
+> -		irq = platform_get_irq_byname_optional(pdev, "gerror");
+> -		if (irq > 0)
+> -			smmu->gerr_irq = irq;
+> +	if (!smmu->combined_irq) {
+> +		ret = arm_smmu_get_irq(pdev, "eventq", &smmu->evtq.q.irq);
+> +		if (ret)
+> +			return ret;
+> +		ret = arm_smmu_get_irq(pdev, "priq", &smmu->priq.q.irq);
+> +		if (ret)
+> +			return ret;
+> +		ret = arm_smmu_get_irq(pdev, "gerror", &smmu->gerr_irq);
+> +		if (ret)
+> +			return ret;
+>   	}
+> +
+>   	/* Probe the h/w */
+>   	ret = arm_smmu_device_hw_probe(smmu);
+>   	if (ret)
+> 
 
 
