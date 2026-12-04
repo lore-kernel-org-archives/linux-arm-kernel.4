@@ -2,49 +2,49 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5DF2606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA361606A683
 	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 11:08:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ca70l+Pt;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vMiYb70D
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YskQ3EC+;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EWggkElF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=9ay772sD9IaexDkxaEL7kut+HSXbut9md5ttDEXyuKE=; b=Ca70l+Pt0+LKTQ
-	sunSDxKwH89y3xaF/58GiUrfbkdzemfOyRyfzsgm8uuQFfId3jwdEbeWd7fZSXD0PUHCZT/GqbX9O
-	y0A+XCc0BejcCXoGPB+NNqqDHDM4h0jryOxeDNVAKGB577FWcfj7BOauqpeevhHHNcIDwp1i10qka
-	S4r7XW3dwVKZazXNv1wzIU5UnToZBlnXOdrRINLCHQDJFqU9VcH50C3N775pAjJLlnX9L8o/ssqCW
-	Ace8HLZA5z9LBAguKTyVYfDieGcFXP/qZ2ZqFxKKN4rqhFbXZGhre3O3DZSXtn9h/lHa3uV4jb7/F
-	NaChiZbN+guvATG2bIgQ==;
+	List-Owner; bh=Uorag8LR926WUddDcJuXFFJReErbubNSLxk26Lf9W+Y=; b=YskQ3EC+UX0+ci
+	HRlRPkMwDGSz9C8DNYb+fCMFCdqNnIPYkK7GbXbZ20XlowQUdHfih4OnymK2zS7l7WQbtQ1D18HAB
+	tGwlFekGQmcJLyr2VKlrbHRCDBt3oKPStURbx42D6QCAWeJHbUzl0AfG2UvWLkk3k7OqaraIfgiDk
+	OT8PhX0uj5C1Yn7GNwW3qkzWAAatDXhrLbSGTDYifROBUMAC2zw11bIXU/eGhYhKvAKI0lwJq7aeN
+	+6k0516mxqDlJU6vJ0i3R6pHjUUuOhAxcocuLGOfYxtbH/r0tOZ+tM3+jk/rM8AEns/ND6hzg2ymn
+	G8uNcA3pTFpJHl5Pcl4Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZR9C-000000004Ys-2zWE;
-	Fri, 04 Dec 2026 11:08:16 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+	id 1xZR9F-000000004aE-10DM;
+	Fri, 04 Dec 2026 11:08:17 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZR8d-000000004MO-3DI5
+	id 1xZR8l-000000004Mi-3jwY
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 11:07:47 +0000
+	Fri, 04 Dec 2026 11:07:50 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id AB548C026D7;
-	Fri,  4 Dec 2026 11:07:49 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 401FF4E4185D;
+	Fri,  4 Dec 2026 11:07:46 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D4564603C4;
-	Fri,  4 Dec 2026 11:07:37 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1D9DB11EA191D;
-	Fri, 04 Dec 2026 12:07:28 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id E2DCE6088A;
+	Fri,  4 Dec 2026 11:07:45 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6861111EA18ED;
+	Fri, 04 Dec 2026 12:07:35 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796382454; h=from:subject:date:message-id:to:cc:mime-version:
+	t=1796382462; h=from:subject:date:message-id:to:cc:mime-version:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=9ay772sD9IaexDkxaEL7kut+HSXbut9md5ttDEXyuKE=;
-	b=vMiYb70DGXvFt+6Be5YZP5cEWUjD0OuwA3av7J47wrKTdclzhwlBy/TDM0XDCluaKz52q6
-	VhTvhEPn2e4yG95vWVMGNzbluNKqWW1avhDB885TD3vdYoRAHzku0dmkHFbV6heAekLXou
-	1qo+k6za2h6xs0wWMJNRqAFNZefC9DQ2RwGMkOmqRzdYXV2MXsOAIot7BiuvgZjts7UzNf
-	D/F0KYCdMzAsNVbq5nt6lH85yO2a92TzL1eaQpN2K6dqMYqV1XZR+tOcIgNTp7NvF7MLtV
-	6YYWfTdXa4ZQ0oaSuufJxI3sFerIbwwoPop08QkEdJODbrwat9FxmgIppnlOTw==
+	bh=Uorag8LR926WUddDcJuXFFJReErbubNSLxk26Lf9W+Y=;
+	b=EWggkElF65/1tPNjummAkcf975EPXxgVixG6uhGnLrVYPs8GEwAsJBkNnVnksx5pevKNWf
+	4/1+plwe2zh+jwhr68Ln2vXXUC66q+J+iWz5wkHr/QiXWck++SmdteQSoYfZF7F+EUJhz3
+	fv/v2kzfvA7tWFjcbEkcUKiPg/T3H9yEJ0/4EH8+XytSCmHnOTCEfQIhgfYjNy21FQ850i
+	NjZ1/J63mFDIL8KzhW/KVDfq6534M5eOpNlyZ31u4VjgICwEANxuDJVx90JCG2zuhVNZ+K
+	5enSn8aEXwUTT3fhn3NTSmhX/P+lU7xkYALIHUPbmkToLEsLlYIn5q9W7pwgdw==
 From: Maxime Chevallier <maxime.chevallier@bootlin.com>
 To: davem@davemloft.net,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -80,9 +80,9 @@ Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
 	Frank Wunderlich <frank.wunderlich@linux.dev>,
 	Pietro Ameruoso <p.ameruoso@live.it>,
 	Aleksei Sviridkin <f@lex.la>
-Subject: [PATCH net-next 07/12] net: phylink: Factor out phylink_clear_phydev()
-Date: Fri,  4 Dec 2026 12:06:16 +0100
-Message-ID: <20261204110622.1106492-8-maxime.chevallier@bootlin.com>
+Subject: [PATCH net-next 08/12] net: phy: phy_mux: Add phy_mux_set_mac_managed_pm()
+Date: Fri,  4 Dec 2026 12:06:17 +0100
+Message-ID: <20261204110622.1106492-9-maxime.chevallier@bootlin.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
 References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
@@ -91,8 +91,8 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_030746_706103_F051482E 
-X-CRM114-Status: GOOD (  13.19  )
+X-CRM114-CacheID: sfid-20261204_030748_078560_EB7E7B33 
+X-CRM114-Status: GOOD (  12.90  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -112,68 +112,72 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When disconnecting from a PHY, phylink first clears its internal
-references to it, then calls phy_disconnect().
+MAC drivers that deal with the suspend/resume of their PHY on their own
+say so with the mac_managed_pm flag, that ends-up being set on the PHY
+when the MAC connects to it.
 
-For PHYs that sit behind a mux, we'll only need the first part, as the
-mux is the one that attaches and detaches the PHYs from the netdev.
+With a mux, the PHYs are attached by the mux and the parent only gets to
+see the PHY of the selected port. The flag is needed on all of them
+though, as they are all attached to the netdev.
 
-Split that out in phylink_clear_phydev(), in preparation for the phy_mux
-support. No functional change intended.
+Add a helper for the mux's parent to set the flag on all the PHYs behind
+the mux.
 
 Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 ---
- drivers/net/phy/phylink.c | 28 ++++++++++++++++++----------
- 1 file changed, 18 insertions(+), 10 deletions(-)
+ drivers/net/phy/phy_mux.c | 15 +++++++++++++++
+ include/linux/phy_mux.h   |  5 +++++
+ 2 files changed, 20 insertions(+)
 
-diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-index 6f5af388210d..03e255f5ceb1 100644
---- a/drivers/net/phy/phylink.c
-+++ b/drivers/net/phy/phylink.c
-@@ -2553,14 +2553,7 @@ int phylink_fwnode_phy_connect(struct phylink *pl,
+diff --git a/drivers/net/phy/phy_mux.c b/drivers/net/phy/phy_mux.c
+index de3336970bd9..ed0bb8a3f429 100644
+--- a/drivers/net/phy/phy_mux.c
++++ b/drivers/net/phy/phy_mux.c
+@@ -413,6 +413,21 @@ void phy_mux_detach(struct phy_mux *mux)
  }
- EXPORT_SYMBOL_GPL(phylink_fwnode_phy_connect);
+ EXPORT_SYMBOL_GPL(phy_mux_detach);
  
--/**
-- * phylink_disconnect_phy() - disconnect any PHY attached to the phylink
-- *   instance.
-- * @pl: a pointer to a &struct phylink returned from phylink_create()
-- *
-- * Disconnect any current PHY from the phylink instance described by @pl.
-- */
--void phylink_disconnect_phy(struct phylink *pl)
-+static struct phy_device *phylink_clear_phydev(struct phylink *pl)
- {
- 	struct phy_device *phy;
- 
-@@ -2579,10 +2572,25 @@ void phylink_disconnect_phy(struct phylink *pl)
- 	}
- 	mutex_unlock(&pl->phydev_mutex);
- 
--	if (phy) {
-+	if (phy)
- 		flush_work(&pl->resolve);
++/**
++ * phy_mux_set_mac_managed_pm() - Leave the PM of the PHYs to the MAC driver
++ * @mux: The mux, attached
++ */
++void phy_mux_set_mac_managed_pm(struct phy_mux *mux)
++{
++	struct phy_mux_port *port;
++	unsigned long id;
 +
-+	return phy;
++	xa_for_each(&mux->ports, id, port)
++		if (port->attached)
++			port->phydev->mac_managed_pm = true;
++}
++EXPORT_SYMBOL_GPL(phy_mux_set_mac_managed_pm);
++
+ /**
+  * phy_mux_start() - Start selecting ports
+  * @mux: The mux, attached
+diff --git a/include/linux/phy_mux.h b/include/linux/phy_mux.h
+index 77cf389b8c77..00703371eea8 100644
+--- a/include/linux/phy_mux.h
++++ b/include/linux/phy_mux.h
+@@ -94,6 +94,7 @@ int fwnode_phy_mux_attach(const struct fwnode_handle *fwnode,
+ void phy_mux_detach(struct phy_mux *mux);
+ void phy_mux_start(struct phy_mux *mux);
+ void phy_mux_stop(struct phy_mux *mux);
++void phy_mux_set_mac_managed_pm(struct phy_mux *mux);
+ struct fwnode_handle *
+ fwnode_phy_mux_find_sfp_port(const struct fwnode_handle *fwnode);
+ struct phy_mux_port *phy_mux_get_sfp_port(struct phy_mux *mux);
+@@ -121,6 +122,10 @@ static inline void phy_mux_stop(struct phy_mux *mux)
+ {
+ }
+ 
++static inline void phy_mux_set_mac_managed_pm(struct phy_mux *mux)
++{
 +}
 +
-+/**
-+ * phylink_disconnect_phy() - disconnect any PHY attached to the phylink
-+ *   instance.
-+ * @pl: a pointer to a &struct phylink returned from phylink_create()
-+ *
-+ * Disconnect any current PHY from the phylink instance described by @pl.
-+ */
-+void phylink_disconnect_phy(struct phylink *pl)
-+{
-+	struct phy_device *phy = phylink_clear_phydev(pl);
-+
-+	if (phy)
- 		phy_disconnect(phy);
--	}
- }
- EXPORT_SYMBOL_GPL(phylink_disconnect_phy);
- 
+ static inline struct fwnode_handle *
+ fwnode_phy_mux_find_sfp_port(const struct fwnode_handle *fwnode)
+ {
 -- 
 2.56.1
 
