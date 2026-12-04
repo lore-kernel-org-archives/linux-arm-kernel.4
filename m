@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF919606A684
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 10:51:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C90C606A33C
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 10:51:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OkFTtN51;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W7m2oNOI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RnhHokff;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jj7sW+Q1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=e0lMJxcY3WWTKsNPbUrATiCHKaBVCw4kfInwHIufOs8=; b=OkFTtN51kVvipBuUyCug79K4CX
-	k9/2WUI1P9tUdh7k7tTxWtQooNmeiNHDWCSQ+BW6Dq93Na3dor+x4nU0pHex5jcJ8aoY+02ND4ssY
-	I4f6+Ri54ABVU2W6icHbsDX5PDO2Jgm1NDMBok0b+6XfMUywJlOCqpRljW+vJU4oyo6tyhYU4ci6b
-	upfU3S+U7+Twem3zkMyPVtwePV8IwTyuT/OKZQ1H3SE4PEn40PFeVT8FxsV+rOfUu6v/2tus3tciU
-	JGpxXe0+eXJeCQhOIQITx10qr618iMAn2zrkyjZmD8IjjeNwdp0d/k3BYHoY3bbb+0eW2e4MsP/SP
-	bK1UeRPA==;
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=HE4aOaMM6rfgfLxamiGTUaP3vk+wjNz3+/pqgNF8zrA=; b=RnhHokffP9VWan
+	Ymbw/Wvo39zmhvOF6nD+w5BmRq9WlDQ27cwl4iOgsWykzhEOqemUfzef4enaVauyIHrpRHx/TeRPI
+	M6ZaRJ632Q5w2giEfGeGFbjf1VNiNsgRjOxt4WX5EPUP2mxUOTu1OZxGW55PPnHfuF21kx6KCZ8sl
+	wD11NLQhH2B8oCQBBXWznTxy7dqFCRvU789ON4LTYm/LA4T8Ye5JJVSQrUqEOiwWnh2HAsvaayIOL
+	VpP2cCH6c6rMFwZS/oF16z2S55euchiU0khpRUZwQIHGeICv0KvpeiWd7IvnnOUroy47Jtqj4o6pr
+	u5EPoeSVg6ZCH44c4TjA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZQt2-000000002mq-2QQc;
-	Fri, 04 Dec 2026 10:51:32 +0000
-Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
+	id 1xZQt9-000000002ox-2q4z;
+	Fri, 04 Dec 2026 10:51:39 +0000
+Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZQsy-000000002ly-0MsT
+	id 1xZQt6-000000002nB-0QW0
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 10:51:31 +0000
-Received: by mail-wr1-x433.google.com with SMTP id ffacd0b85a97d-4a42b34e930so667108f8f.2
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 02:51:27 -0800 (PST)
+	Fri, 04 Dec 2026 10:51:37 +0000
+Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so725767f8f.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 02:51:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796381486; x=1796986286; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=e0lMJxcY3WWTKsNPbUrATiCHKaBVCw4kfInwHIufOs8=;
-        b=W7m2oNOI0MCt2r3qh1r+2RqwqFO6X7zcFoACUScdWIwBbLgV07nDA6sPucRGkOdaIZ
-         YBdWTFiKWHxq8mL5XZKX7MD8e4DA+UyCgdXQY8LkrOj/AqOZWt8PSviy8OtGuZO2wT3j
-         Su8XiJQzccQqLZ3GjH4Abm/Jgra5KurzEfIcO3ov2G6FQDz/AAaph55PjQKE+7FIiM/a
-         5z2ga9ti3a5bEUxEZFwZsAL8G+FvRa4zA8ZqPd3vm9PKY3Qf1PE+KnwfnF6PBrOOqqqa
-         jSgXxckPNIxDtSnQ8U8JrNHEu5slnPFB6HHcruwk1eqDtqDed7fGst9AgBD9BYqzjtMZ
-         wIrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796381486; x=1796986286;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796381494; x=1796986294; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=e0lMJxcY3WWTKsNPbUrATiCHKaBVCw4kfInwHIufOs8=;
-        b=w2qWW9a3DnyaKEMh0KcLdqJLjnLC1fBgSfHeFN8ovVj4FA98Mewth9CSB8qr3FEv+N
-         Rkm13t5KmOPIbh22hwm91zWXGxSNZ+MhuyExl4M3ggEHqhV49tqZd7Ri2XbElbs+aJNM
-         nPPGM9N1F+QJn7O60eEmUZ+efZzxbZlKrqZ7Tsfn4hqQqdH4UUY+G39Fs0WIFGbfhwVc
-         /e3EGt4mFC0oSz7znk2y24g7rlaJBERR3nI1PCk4DvpTEdW3WWoihBB4N/6h271av10V
-         yTYHbAkqOioSSL2Jjrsevs7mTbluJx5ZQ+g/WU/zrBrYYzwSgVnbcbHVBlvmkSg1q7Ek
-         UQTA==
-X-Forwarded-Encrypted: i=1; AL+hErGflNYfrebNBw6av7RXh/ssKs5U3nmPViFgb9kifGX5Zuwx75jCZrHuZEoY8cAwvvzOUjW9UoIfH0aOlI6jG+HK@lists.infradead.org
-X-Gm-Message-State: APuU4Z90/N2JK8N4s5Igui0OCTYHflgUj553Y4yLeeJE8JaZ6qdc7/ES
-	UqcTs9VjCGvo6Bz0A6Tj2InfiRlPH+Ekoxq/V/fJZkR89N/a/ajs7ViM
-X-Gm-Gg: AZFdTZcEgaOyolLIZN3PF/s9qaNQ4YlseTgkC9dxW9+FxnZRjyCkAtRgu5iG9x/78Gr
-	1K2ZvMv3DweHlIu3hIEH84plHiawU4QM7jkhlHv7Ka7Wd9iQmIfiIwqRtJ+w+iM6kNhWV5bJ2Rx
-	5N1wbNwhJOb0B/6qP/ugOECD0hmn0hCbN5tlXlLte2Jl798ICLiXrffJGqTLfcKDzb5jqewCy8s
-	xKuUQtzTX+zfL2BhHvwTodCiBbuHIGrRGOfjpNb7m0DaFEqPQ5JPQ2jCRsw8rv4O1ikAOJgEkyF
-	BIMhhx7OwG6r4GVEWpiuuJJ7U3PA30AmewCubMG1gXyc8PzZFo9VfENFnFAjgRw3oDwQieQIc4F
-	hRQ6QSd0YpTqqeC+IKjeRPw+FLwyBzzM0v1q64pJ8oms3v7JZMCgMCF0S7jdOf1CikQM05x4XkH
-	XBx7ZaUP0RMMA6cLtA2mOzTB63XMTYMbdl1aVTUwf/5rsG0kv8jmot0+acnlgNEQJgS7VM5n9Iq
-	iNpX8w10XKUNAJX7ZB+647HmehbHN8vx1MPLqIzIiDLlKTSkDteASSUE5s9IirAiHVXZsv++PLy
-	yqWyZDoCylyjVxi28gj8aGWEhMhAhVfaFVfAajtpIuH29RCpTiRSCmih1kx0ke/bQPrNnlX0owo
-	2fJzwsBiDYsDQrNNBuQgaTDcWFYwMaP0l
-X-Received: by 2002:a05:600c:1da2:b0:4bb:8701:a2df with SMTP id 5b1f17b1804b1-4bbeb895a79mr29938375e9.17.1796381485965;
-        Fri, 04 Dec 2026 02:51:25 -0800 (PST)
+        bh=HE4aOaMM6rfgfLxamiGTUaP3vk+wjNz3+/pqgNF8zrA=;
+        b=Jj7sW+Q1MetFppMAXvzxwdAXOMimjFFUaDDUWuKlGuKjOcQHqmK3xwnQRqn3udZ7CY
+         yYgyfAdITUpNNa1mxceS/NQbj1F1C9segEyTtT7KxtpuwTlE1D+crW+w4bDuFPRhwRjH
+         ZedHfd5Axk0B9UX0uQoPHb8Bz8LmRDGb8/ma65Y24Kpe4vm5VeZQfcYuSJT9hwMnIZVx
+         kI2ndWqA3yPk++8DiTmlZRZ8msp6HtmcLMLr5O4tAyXxBsZFVsF2pF2HHt3xMuDkhqcQ
+         TaycDF6RePOSSP4jo9l15YwpjbpMVY2oRwx02ajVqwg4i0qV2ZPqiC9A/EZbmUpYu108
+         cYWw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796381494; x=1796986294;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HE4aOaMM6rfgfLxamiGTUaP3vk+wjNz3+/pqgNF8zrA=;
+        b=WO1Mz1U97PEEOeRcA/91/jQO0rDkQVgn0qdhUZ8hlG1ZrFgrL4XAAsjR3n2QrzgFMl
+         zdY+8U4BJIrzD3BSZyEvFcLgkSVZBYYtFLGhwoWhteedlqch5su8jwUiJdOTdH0fwl97
+         gqUxFibVcjeIbqIHCUFXZOSJHaBYeZiFiO5WoEM84WhvXx8MR962r05Sjvr7Zxbc8Ie2
+         kvSiOXxCduR+Z6zA9Gn9k98+Jwnor0xZwdgwG2UodADEkky3SM8Fj7zoFsg73o98BKJh
+         c58mJWc2osdmp+zPIoNJqsjQUr6CGXlZE63SPMluxIpjxhSoOAwM3pwlgGavuKNJH4QA
+         /0Vw==
+X-Forwarded-Encrypted: i=1; AL+hErE+u02lGa3sTrNhEGpQ9KMd3S0RaOZDRVNVb4tzugLQRM922XpBibkJHAywEM0vHEwxMhtDahHWnlQSMzS697ZK@lists.infradead.org
+X-Gm-Message-State: APuU4Z+NsHey1zaaVIsfWDc2pIJsRFcEwwl6PjS101QIJElFalDcGzbL
+	26S1Mgz4qodBgykSpfYO5Atb0BtQVNRwP1IUEZtqTy4W77x34EnB9gbp
+X-Gm-Gg: AZFdTZeF4QUsoSJq/UspUwbv8KkKXKqLHGMJeorSfSe+NWD8otveUf3GUH6ZBMCsjkL
+	rS5bUCbO+zKUWXgslJi493oH36Iu4CNRqBxXcfuxyZEr0NrcZyXW/h+GzgAF+pbdczATddfufoo
+	4DKTBJwNqdmv8q8iUNNv37LZoOzJIggX57OLNeU7sNeC5TFDhGmEfnbZAGhoTtk+XszttMgMPq9
+	B1GqvTe3ycHzbA7SsEBixZG8Dj7mEaqaQN3SiZ6eoB7D1UrrI5F4E5z2rhGzK0Yso3GSIHFyDqi
+	EnMBpc2Pow0HttieZWIaf8Fm/b8gs+IbuVHbyp64wkGU1HRW2ztsCIrBBWr78J1kdXJyMOul++b
+	3X/iKjuzysMzBZgSY2JrxPeKbfzvxYLHnZ/lhM91MTxfOKuoZT4M/+UU437hN/HL1MBwl7Empu+
+	i1veONAQ4LYZW7jRVOr9FdbFny0GAuBUERJkr8de41rMwCrHCrCQm+ndehzDHYqrVn4ZYyp4PiN
+	FMSm7p4YB4irWVECVP88KojpOEbqxMwu8H6aPIWndHwD2WR0ZOkJ5EIhNsxn9IcWP6tL4n9d5XO
+	cSsNwlXhEVIchDlUKvmNMoeWm3yOuTWoJ1jJPogJ51TT6irYxp6incfFy4lKzd6JdUi59FcoWgH
+	T2yP6k9b+Jr98trWQct97ONuSbwmmVQ5g
+X-Received: by 2002:a5d:6f13:0:b0:4be:385b:afde with SMTP id ffacd0b85a97d-4d1ebe8a7bfmr2864880f8f.46.1796381494161;
+        Fri, 04 Dec 2026 02:51:34 -0800 (PST)
 Received: from thinkpad ([5.211.179.92])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2ac245sm41159185e9.13.2026.12.04.02.51.24
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb63sm4886344f8f.37.2026.12.04.02.51.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:51:25 -0800 (PST)
+        Fri, 04 Dec 2026 02:51:33 -0800 (PST)
 From: Arash Golgol <arash.golgol@gmail.com>
 To: linux-media@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
@@ -84,18 +84,19 @@ Cc: yong.deng@magewell.com,
 	jernej.skrabec@gmail.com,
 	samuel@sholland.org,
 	Arash Golgol <arash.golgol@gmail.com>
-Subject: [PATCH v1 RESEND 0/3] media: sun6i-csi: Improve capture and bridge
-Date: Fri,  4 Dec 2026 14:21:11 +0330
-Message-Id: <20261204105114.23758-1-arash.golgol@gmail.com>
+Subject: [PATCH v1 RESEND 1/3] media: sun6i-csi: capture: Align size to 16 for NV12_16L16
+Date: Fri,  4 Dec 2026 14:21:12 +0330
+Message-Id: <20261204105114.23758-2-arash.golgol@gmail.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261204105114.23758-1-arash.golgol@gmail.com>
+References: <20261204105114.23758-1-arash.golgol@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_025128_141130_7F7DBF3E 
-X-CRM114-Status: UNSURE (   9.21  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261204_025136_162694_744959A7 
+X-CRM114-Status: GOOD (  12.40  )
+X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,47 +107,71 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+The NV12_16L16 format is made of 16x16 tiles, so both the width and
+the height must be a multiple of 16. The format preparation always
+aligned dimensions to 2 pixels, whatever the pixel format, which
+allowed sizes covering partial tiles.
 
-I'm resending this series as I haven't received any feedback on the
-initial submission. This series improves sun6i-csi capture and bridge.
+Select the alignment from the pixel format, and do so after the
+pixel format fallback so that the final format is the one used.
 
-Patch 1 fixes sun6i_csi_capture_format_prepare() to align both width
-and height to 16 for NV12_16L16, as its 16x16 tiles require.
+Assisted-by: Claude:claude-sonnet-5-5
+Signed-off-by: Arash Golgol <arash.golgol@gmail.com>
+---
+ .../sunxi/sun6i-csi/sun6i_csi_capture.c       | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-Patch 2 adds vidioc_enum_framesizes() to sun6i-csi-capture, using the
-same alignment.
-
-Patch 3 removes duplicated mbus codes from sun6i-csi-bridge. It was
-posted earlier and carries Paul's Reviewed-by.
-Link: https://patchwork.linuxtv.org/project/linux-media/patch/20260527124552.33815-1-arash.golgol@gmail.com/
-
-Tested on LicheePi Zero Dock (Allwinner V3s) with:
-  ov5647 -> sun6i-mipi-csi2 -> sun6i-csi-bridge -> sun6i-csi-capture
-
-As ov5647 only outputs Bayer, streaming HM12/NV12 is not possible on
-this setup, so I did not test real streaming. I checked that
-v4l2-ctl --try-fmt-video, --set-fmt-video, --get-fmt-video and
---list-framesizes report the expected sizes for HM12 (16 aligned) and
-NV12 (2 aligned).
-
-Arash Golgol (3):
-  media: sun6i-csi: capture: Align size to 16 for NV12_16L16
-  media: sun6i-csi: capture: Add enum_framesizes support
-  media: sun6i-csi: bridge: Remove duplicate mbus format entries
-
- .../sunxi/sun6i-csi/sun6i_csi_bridge.c        | 12 -----
- .../sunxi/sun6i-csi/sun6i_csi_capture.c       | 45 ++++++++++++++++---
- 2 files changed, 39 insertions(+), 18 deletions(-)
-
+diff --git a/drivers/media/platform/sunxi/sun6i-csi/sun6i_csi_capture.c b/drivers/media/platform/sunxi/sun6i-csi/sun6i_csi_capture.c
+index d90abba21309..f55edfd0b174 100644
+--- a/drivers/media/platform/sunxi/sun6i-csi/sun6i_csi_capture.c
++++ b/drivers/media/platform/sunxi/sun6i-csi/sun6i_csi_capture.c
+@@ -41,6 +41,12 @@ void sun6i_csi_capture_format(struct sun6i_csi_device *csi_dev,
+ 		*field = csi_dev->capture.format.fmt.pix.field;
+ }
+ 
++static unsigned int sun6i_csi_capture_format_align(u32 pixelformat)
++{
++	/* Returns log2 of the required alignment. */
++	return pixelformat == V4L2_PIX_FMT_NV12_16L16 ? 4 : 1;
++}
++
+ /* Format */
+ 
+ static const struct sun6i_csi_capture_format sun6i_csi_capture_formats[] = {
+@@ -665,17 +671,19 @@ static void sun6i_csi_capture_format_prepare(struct v4l2_format *format)
+ {
+ 	struct v4l2_pix_format *pix_format = &format->fmt.pix;
+ 	const struct v4l2_format_info *info;
+-	unsigned int width, height;
+-
+-	v4l_bound_align_image(&pix_format->width, SUN6I_CSI_CAPTURE_WIDTH_MIN,
+-			      SUN6I_CSI_CAPTURE_WIDTH_MAX, 1,
+-			      &pix_format->height, SUN6I_CSI_CAPTURE_HEIGHT_MIN,
+-			      SUN6I_CSI_CAPTURE_HEIGHT_MAX, 1, 0);
++	unsigned int width, height, align;
+ 
+ 	if (!sun6i_csi_capture_format_find(pix_format->pixelformat))
+ 		pix_format->pixelformat =
+ 			sun6i_csi_capture_formats[0].pixelformat;
+ 
++	align = sun6i_csi_capture_format_align(pix_format->pixelformat);
++
++	v4l_bound_align_image(&pix_format->width, SUN6I_CSI_CAPTURE_WIDTH_MIN,
++			      SUN6I_CSI_CAPTURE_WIDTH_MAX, align,
++			      &pix_format->height, SUN6I_CSI_CAPTURE_HEIGHT_MIN,
++			      SUN6I_CSI_CAPTURE_HEIGHT_MAX, align, 0);
++
+ 	width = pix_format->width;
+ 	height = pix_format->height;
+ 
 -- 
 2.34.1
 
