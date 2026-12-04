@@ -2,87 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4A10606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 12:20:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D627606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 12:21:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UdH7OzsV;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ESbj7kV6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oF1y4Lmo;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WCSu6hPK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=vyHzrjvo7QiqYI9hupKfM2VIybycz/9dLlsjn5zz22Y=; b=UdH7OzsVV2H9hd
-	j/1DYyyOiBYpJ1e0tNV9pfPol7YgSfUeVyQA4zjSTttnxdSWAC8op79BSk5eSwZGABJZGh74eYOCI
-	qn+nujae32RLLstpop9qnbS8K373OP9dzGjrk+jEKd2puex8nXgD4Hma5MJO56BcR6OyrKJYACn1j
-	X4iYx97Z66lm2pELXXNj4Y37wg3/4plZHf/tU1190VspVA/gDu9FmOk5TWNrfY0br71daTymyCDo4
-	jxUVSRgCCffOFL/ojbSQwRMCnYoDcLZiXaHndxMdUjvgqr/AslVdocFMm7ipWOOeRY+MTTQwQZr+S
-	KLGmii1K26sfh31buhzg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=XBoz6k2mrjrhAPRhOg/RWGnSSOtvfti12mW1avqUaGw=; b=oF1y4LmoD4B7UwFpN2UJMqiGGk
+	sXO+eyrjgOTG4DXgOlhSCAJXGRCic7Caph+pTy7NI7L7KDqsGsd6roAuqQz/LoQIHMfq2j2X7aVc3
+	RP+es35bUK0gkY7wbl7/jg2rOtH3wDZLhpRQ/tc6ML7UAhb8fkW78ur1n1G/ayP8VsrWu3f2M8dnJ
+	qY1uUXEdZ9Bbp/UaQ/PsbZ4wSYfO25tpE8tCVOLzFEQaz9k4PZH+gEj61kMiTpcUVuaMdd+KU0zUC
+	qRK+Aavnl3Zt9mBu+cK+HZo5X5MxG/eW1+MutfT7rs/sgRfxE9MylYdQqwloxE3RGeeoxsF2+C3NU
+	bqyk49cg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSH9-00000000G7p-3zvt;
-	Fri, 04 Dec 2026 12:20:31 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSH8-00000000G6u-2lHA;
-	Fri, 04 Dec 2026 12:20:30 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0A5094054D;
-	Fri,  4 Dec 2026 12:20:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A76191F000CE;
-	Fri,  4 Dec 2026 12:20:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796386829;
-	bh=vyHzrjvo7QiqYI9hupKfM2VIybycz/9dLlsjn5zz22Y=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=ESbj7kV675TxKduaazMubeEhx1DhIDgoXfXMDDS1+oXJndHV4uE038n4aH04Zhs5C
-	 ifDhq4nqbxjKjZjo9E/RJuBREQ/IBVa95AaEIukcOGE9+ju1cYk7bZr53rNMjSpQSE
-	 B4FK2OKvwU1tqvAN9OGXu3HPDKccqNTkCveh/oP5DSQvFxHCHmcq2kLtzJNhUVja/e
-	 BDLl2b4lPMBmm1oP1nm1F0vgE0JnnxkmRahM9WEJCzwfU6BC8bAeZdRPf/7Xab5fCI
-	 a7HGX3olI8tr7+qB3442/qXnusXwGh+wY9hroTDX11Y2/huN8ELQpqKFIzbhTwTTrW
-	 S0y9q2Z1iSjpg==
-From: Mark Brown <broonie@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- Anton Vorontsov <avorontsov@ru.mvista.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
- Boris Brezillon <bbrezillon@kernel.org>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- Chris Boot <bootc@bootc.net>, Chunyan Zhang <zhang.lyra@gmail.com>, 
- Dhruva Gole <d-gole@ti.com>, Felix Gu <ustc.gu@gmail.com>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Foon Tan <lftan@altera.com>, Frieder Schrempf <frieder.schrempf@kontron.de>, 
- Gabor Juhos <juhosg@openwrt.org>, 
- Giulio Benetti <giulio.benetti@benettiengineering.com>, 
- Graham Moore <grmoore@opensource.altera.com>, 
- Grant Likely <grant.likely@secretlab.ca>, Han Xu <han.xu@nxp.com>, 
- imx@lists.linux.dev, Jayshri Pawar <jpawar@cadence.com>, 
- Jisheng Zhang <jszhang@kernel.org>, Johan Hovold <johan@kernel.org>, 
- Johannes Thumshirn <jth@kernel.org>, Konrad Kociolek <konrad@cadence.com>, 
- Linus Walleij <linusw@kernel.org>, linux-arm-kernel@lists.infradead.org, 
- linux-rpi-kernel@lists.infradead.org, linux-spi@vger.kernel.org, 
- Murugan R <vadivel.muruganx.ramuthevar@intel.com>, 
- Orson Zhai <orsonzhai@gmail.com>, Parshuram Thombare <pthombar@cadence.com>, 
- Pratyush Yadav <p.yadav@ti.com>, Ray Jui <rjui@broadcom.com>, 
- Scott Branden <sbranden@broadcom.com>, Suresh Gupta <suresh.gupta@nxp.com>, 
- Tomoya MORINAGA <tomoya.rohm@gmail.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, 
- Witold Sadowski <wsadowski@marvell.com>, 
- Yogesh Gaur <yogeshnarayan.gaur@nxp.com>
-In-Reply-To: <20261127153158.2969573-1-lee@kernel.org>
-References: <20261127153158.2969573-1-lee@kernel.org>
-Subject: Re: [PATCH v2 00/10] spi: Fix DMA, bounds, clock, and chip-select
- bugs
-Message-Id: <179632041483.72655.9340505845712827654.b4-ty@b4>
-Date: Thu, 03 Dec 2026 17:53:34 +0000
+	id 1xZSHM-00000000GDt-0sMN;
+	Fri, 04 Dec 2026 12:20:44 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZSHH-00000000GBg-1MvN
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 04 Dec 2026 12:20:42 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2A0DD1477;
+	Fri,  4 Dec 2026 04:20:35 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8B29F3F86F;
+	Fri,  4 Dec 2026 04:20:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796386837; bh=ENCDSbm3MO5Rk+ZBy12w8GyLTMOX700D1p7myfKpq8A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=WCSu6hPKu1LoQgUzK7CHl58qn8kWt2D3iUXBGHo2gMgeaeRYmwzELM7nVWRJlPelr
+	 m3J6Qrls25vTfzDJIkXUu/sPg+/yV8OZhfzXLFMlnhx1HA/XjzyM+R84tTNCc0qQwj
+	 c5UYpW1zR0nwzD4qQzlPFhanEVW2G/5CFRqSYuLc=
+Date: Fri, 4 Dec 2026 12:20:35 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: James Clark <james.clark@linaro.org>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Colton Lewis <coltonlewis@google.com>,
+	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH] KVM: arm64: selftests: Pin vpmu_counter_access to one CPU
+Message-ID: <20261204122035.GA3159023@e132581.arm.com>
+References: <20261125-james-kvm-pin-pmu-test-v1-1-c3ce989233fb@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125-james-kvm-pin-pmu-test-v1-1-c3ce989233fb@linaro.org>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261204_042039_409892_B04FD97E 
+X-CRM114-Status: GOOD (  14.08  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,68 +77,35 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
-	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 27 Nov 2026 15:31:03 +0000, Lee Jones wrote:
-> spi: Fix DMA, bounds, clock, and chip-select bugs
+On Wed, Nov 25, 2026 at 03:36:03PM +0000, James Clark wrote:
+> The vpmu_counter_access test reads the maximum PMCR_EL0.N from one VM
+> and then creates new VMs for each number of counters up to that limit.
+> If the test migrates between CPU types the limit may not be valid for
+> the new VM which causes:
 > 
-> These issues were reported by Sashiko.
+>   ==== Test Assertion Failure ====
+>     arm64/vpmu_counter_access.c:483: !ret
+>     pid=9165 tid=9165 errno=22 - Invalid argument
+>   ...
+>     KVM_SET_DEVICE_ATTR failed, rc: -1 errno: 22 (Invalid argument)
 > 
-> This v2 series addresses Theo Lebrun's review feedback on
-> cadence-quadspi (patch 06) and rebases onto spi/for-next.
+> For example on a Radxa Orion O6 with 20 counters on the big cores and 6
+> on the little cores, this happens on most runs.
 > 
-> [...]
+> Fix it by pinning the test to the CPU that it starts on before any VMs
+> are created.
 
-Applied to
+It seems pinning the test thread is sufficient here. The same thread
+calls vcpu_run(), so the guest also runs on that CPU.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+> Signed-off-by: James Clark <james.clark@linaro.org>
 
-Thanks!
-
-[01/10] spi: fsl-cpm: Map the zero page's address, not its struct page
-        https://git.kernel.org/broonie/spi/c/52a59f65a90e
-[02/10] spi: bcm2835: Store native chip-select GPIO descriptor per device
-        https://git.kernel.org/broonie/spi/c/f3ca646dc670
-[03/10] spi: ch341: Limit transfers to the hardware packet size
-        https://git.kernel.org/broonie/spi/c/8bde9cf59840
-[04/10] spi: sprd-adi: Do not copy uninitialised data to rx_buf on read failure
-        https://git.kernel.org/broonie/spi/c/f2302b1e9112
-[05/10] spi: topcliff-pch: Advance tx_buf between DMA chunks
-        https://git.kernel.org/broonie/spi/c/0accb66ebf97
-[06/10] spi: cadence-quadspi: Validate num-cs against CQSPI_MAX_CHIPSELECT
-        https://git.kernel.org/broonie/spi/c/c72b22856d2a
-[07/10] spi: cadence-xspi: Zero the tail word in m_iowriteq()
-        https://git.kernel.org/broonie/spi/c/706029b34742
-[08/10] spi: fsl-qspi: Propagate clock errors from fsl_qspi_select_mem()
-        https://git.kernel.org/broonie/spi/c/9d00ac50ec8c
-[09/10] spi: cadence-xspi: Advance tx pointer between Marvell b0 chunks
-        https://git.kernel.org/broonie/spi/c/59c0deee0a5c
-[10/10] spi: cadence-xspi: Skip tail read for qword-aligned Marvell b0 receives
-        https://git.kernel.org/broonie/spi/c/a43aa75bda32
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+Reviewed-by: Leo Yan <leo.yan@arm.com>
 
