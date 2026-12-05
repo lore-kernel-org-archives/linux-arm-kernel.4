@@ -2,84 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36768606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 08:35:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE2AF606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 08:35:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HdJxEorL;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=piFXZaCZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jBALJFZm;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=b5iPMtpK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=CFVvGkV0j7EO69jIR9ekbFlmUEzuyO35NAyReIrU4xY=; b=HdJxEorLPV1sbOl8N+xiSkUrEa
-	xW8+uOWesJbGnvQfbChgMPrVdnL752Yv813udUOO2E/SnAZDp0NzZ0OaTj6xs4MkexdF6KLvtHKLh
-	VAi5Qco2GOK+eGfuxHsTjxHShRhWGV+sIxQ9YBsiH4SZ8E4oxmRTSKcFbP4q8vjpfMkjqH9E3lZpf
-	Qebl8cDU6Smrb/f3B8tRS+JqiOKHiv/Zk9eMztDubt2wOXn5mCMMzDlxleY0sz7OLahDREq4PYfHu
-	i8rHQX+2HF8QAs5zx2nDFR/0k1KVCdJoHdGh/W1MxhDnzedltuZe7NP369tPKkw/lp4EnZtF4qltS
-	F6xShIdA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=STfqb6h1gbfbQnzvBkJRn/8WIKJMHGoyrDULKRcmQmk=; b=jBALJFZm9n2aP9
+	f0G9/tzWCPl0hyBWN5AaIUTCYay/uXoDzP6128CS4/eUZTlk92nGSzENRXg6yVhoeM8EX71lGPfmK
+	+V+zl/gMW7Bvb4Ep+JE4WUT9DtgalrXMljQ1Qz2aAdaBbUXkglEIZW0nh1zXJmdjBrXDQ8w2Mp4Ia
+	4KSPwff9TKiP4PoA3o1LPLLiWaNLeeKhh0khSOHe/mlMs0ZoPFZqGfMAZB3Fjdz0FXtp4755RL9Lj
+	MisXmQ8gTnS2MRNn3GShHwYJvt2VVT5vJn56unQbbGrzFzBhgbtZO20evF+s5NywMZWfL8qwxJxCI
+	BnHoIFsYQfLeSmf7acIw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZlEf-00000002AmB-1nAy;
-	Sat, 05 Dec 2026 08:35:13 +0000
-Received: from mailgw01.mediatek.com ([216.200.240.184])
+	id 1xZlEn-00000002AvT-1F6m;
+	Sat, 05 Dec 2026 08:35:21 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZlDl-00000002A0H-3usm;
-	Sat, 05 Dec 2026 08:34:22 +0000
-X-UUID: a535f088f08611f1a36277631523a8d6-20261205
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=CFVvGkV0j7EO69jIR9ekbFlmUEzuyO35NAyReIrU4xY=;
-	b=piFXZaCZseHZrRddkgV1vYUptK19SHaKXRUV9zXi5hJ7oQQQEFwGNRJe9d/2XtDsldihFjKK+65bcSSPRW8ouC6g7qR/NLSW7DGRXdAPXPMCDkDmRGo9qTIZn7v5H2D7GzQx7jrcijyZA/T9AbnYlVKNnLYLibLEp2RGyXFSbdc=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:048e000d-e3e7-4844-9e1b-d54a5c81fb35,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:24027e1a-ae4c-4a2b-b1c4-72e411efd0c9,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|836|865|888|898,TC:-5,Content:0|15|5
-	0|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0
-	,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: a535f088f08611f1a36277631523a8d6-20261205
-Received: from mtkmbs11n1.mediatek.inc [(172.21.101.185)] by mailgw01.mediatek.com
-	(envelope-from <chunfeng.yun@mediatek.com>)
-	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1672326783; Sat, 05 Dec 2026 01:34:11 -0700
-Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
- mtkmbs11n1.mediatek.inc (172.21.101.185) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 5 Dec 2026 16:34:08 +0800
-Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
- mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sat, 5 Dec 2026 16:34:08 +0800
-From: Chunfeng Yun <chunfeng.yun@mediatek.com>
-To: Mika Westerberg <westeri@kernel.org>
-CC: Andreas Noever <andreas.noever@gmail.com>, Konrad Dybcio
-	<konrad.dybcio@oss.qualcomm.com>, Sven Peter <sven@kernel.org>, Yehezkel
- Bernat <YehezkelShB@gmail.com>, Matthias Brugger <matthias.bgg@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>, <linux-kernel@vger.kernel.org>,
-	<linux-usb@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-mediatek@lists.infradead.org>, Chunfeng Yun
-	<chunfeng.yun@mediatek.com>
-Subject: [PATCH v4 14/14] thunderbolt: Drop WARN_ON() in tb_disconnect_pci()
-Date: Sat, 5 Dec 2026 16:33:39 +0800
-Message-ID: <20261205083342.4009278-15-chunfeng.yun@mediatek.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
-References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
+	id 1xZlE0-00000002A9Q-1u4I
+	for linux-arm-kernel@lists.infradead.org;
+	Sat, 05 Dec 2026 08:34:38 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id BD80F4E418B1;
+	Sat,  5 Dec 2026 08:34:29 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7406960766;
+	Sat,  5 Dec 2026 08:34:29 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 326A411EA00F0;
+	Sat, 05 Dec 2026 09:34:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796459668; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=STfqb6h1gbfbQnzvBkJRn/8WIKJMHGoyrDULKRcmQmk=;
+	b=b5iPMtpKBR4jmwei7uK8y1MymNUyT2tn6S8j0FHgVuBVqitwzqA9E6e370OqWKVri0tLuY
+	Jy1K4zDS8SQF97o0Wu7f3TMvogr3Sk7AovWw2nN4J8tQlcpKMxLz+pnScoPJxJnWLYTSCO
+	KdutA/KFjIiIzn8hkQcjYB81Zmboy4a2ZuP61eFVrNYucSBl06ctmc2PTXKOpTljRw8d6J
+	lFLUKujxLtiMHOeZqa/qXLBQQT6Z58YcHVKS5fuCCeocXjcNeCs3ERmAVqrUsAOQI9A+Em
+	ZQmX6FhlXK7U5uHOOeQmOfXY/Yn/6d8bxGRuSDu2252HfoHszIL5Lgi5Z3AcFg==
+Message-ID: <46ef0af5-8b40-4b96-bcd8-a3575d4a1836@bootlin.com>
+Date: Sat, 5 Dec 2026 09:34:19 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2] net: stmmac: dwmac-sun8i: Drop received MAC
+ control frames
+To: aiyengar1990@gmail.com, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ LABBE Corentin <clabbe.montjoie@gmail.com>
+Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
+References: <20261128-sun8i-emac-ctl-frames-v2-1-fdfb23123c38@gmail.com>
+Content-Language: en-US
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+In-Reply-To: <20261128-sun8i-emac-ctl-frames-v2-1-fdfb23123c38@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_003418_216130_454C5F86 
-X-CRM114-Status: GOOD (  14.74  )
+X-CRM114-CacheID: sfid-20261205_003435_547708_2D288AA3 
+X-CRM114-Status: GOOD (  19.26  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -91,71 +83,71 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-tb_disconnect_pci() uses WARN_ON() if the upstream PCIe adapter port
-or the associated PCIe tunnel cannot be found. This triggers a full
-kernel stack trace in dmesg.
+Hi,
 
-However, tb_disconnect_pci() is invoked when userspace deauthorizes
-a router via sysfs (writing 0 to 'authorized'). Under dynamic runtime
-conditions, an upstream port or active tunnel may not exist.
-For example:
-- If a USB4 router fails to resume or is unplugged during system/link
-  sleep, the disconnect flow may tear down and free the PCIe tunnel
-  before userspace deauthorization runs.
-- If PCIe tunnel activation previously failed (e.g., due to link
-  training or Type-C handshake hiccups), the tunnel was never
-  established in the first place.
+On 11/28/26 18:28, Arun Iyengar via B4 Relay wrote:
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+> 
+> sun8i_dwmac_set_filter() sets CTL_FRM_FILTER to "receive all control
+> frames", so every PAUSE frame reaches the stack and is counted in
+> rx_dropped. Leave it at 0, "drop", as the Allwinner BSP does; the MAC
+> still obeys PAUSE.
+> 
+> Fixes: 9f93ac8d4085 ("net-next: stmmac: Add dwmac-sun8i")
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+> ---
+> Tested on an Orange Pi Zero2 (H616), net-next, MAC loopback, PAUSE
+> (quanta 0xffff) sent to itself from a raw socket: the next frame waits
+> 32.6 ms with and without this patch; rx_dropped per 20 PAUSE 20 -> 0.
+> ethtool -t Flow Control passes on both (the test sets promiscuous mode).
+> Claude (AI) helped find the cause and write the patch; I reviewed and
+> tested it.
 
-it seems unnecessary due to it does not indicate a kernel bug.
-Furthermore, it causes unnecessary kernel panics on systems
-booted with panic_on_warn.
+Thanks a lot for running the "ethtool -t" selftests, this is what I'd have
+asked anyway :)
 
-Since -ENODEV is already returned to notify callers, simply drop the
-WARN_ON() checks while keeping the -ENODEV return.
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 
-Fixes: 3da88be24997 ("thunderbolt: Add support for de-authorizing devices")
+Maxime
 
-Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
----
-v4: Add Fixes in commit message
-
-v3:
-* Modify commit message.
-* Reworked sw->is_unplugged checks to directly drop the WARN_ON(!up)
-  and WARN_ON(!tunnel) checks in tb_disconnect_pci()
-
-v2: no changes
----
- drivers/thunderbolt/tb.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/thunderbolt/tb.c b/drivers/thunderbolt/tb.c
-index 57c11ba13459..5f674c305d43 100644
---- a/drivers/thunderbolt/tb.c
-+++ b/drivers/thunderbolt/tb.c
-@@ -2267,11 +2267,11 @@ static int tb_disconnect_pci(struct tb *tb, struct tb_switch *sw)
- 	struct tb_port *up;
- 
- 	up = tb_switch_find_port(sw, TB_TYPE_PCIE_UP);
--	if (WARN_ON(!up))
-+	if (!up)
- 		return -ENODEV;
- 
- 	tunnel = tb_find_tunnel(tb, TB_TUNNEL_PCI, NULL, up);
--	if (WARN_ON(!tunnel))
-+	if (!tunnel)
- 		return -ENODEV;
- 
- 	tb_switch_xhci_disconnect(sw);
--- 
-2.45.2
+> ---
+> Changes in v2:
+> - Target net-next (Maxime).
+> - Keep the EMAC_FRM_FLT_CTL define (Andrew).
+> - Add the flow control test results (Maxime).
+> - Link to v1: https://patch.msgid.link/20261126-sun8i-emac-ctl-frames-v1-1-e90ac94bc8c7@gmail.com
+> ---
+>  drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+> index 613199da57c1..aa1b62f84d07 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+> @@ -728,7 +728,7 @@ static void sun8i_dwmac_set_filter(struct mac_device_info *hw,
+>  	struct netdev_hw_addr *ha;
+>  	int macaddrs = netdev_uc_count(dev) + netdev_mc_count(dev) + 1;
+>  
+> -	v = EMAC_FRM_FLT_CTL;
+> +	v = 0;
+>  
+>  	if (dev->flags & IFF_PROMISC) {
+>  		v = EMAC_FRM_FLT_RXALL;
+> 
+> ---
+> base-commit: ccb81d5e317b0ae2cc66ca1c628c0ca907928f94
+> change-id: 20261122-sun8i-emac-ctl-frames-186c03e03399
+> 
+> Best regards,
+> --  
+> Arun Iyengar <aiyengar1990@gmail.com>
 
 
