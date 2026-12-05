@@ -2,107 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B06EF606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0898606A332
 	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 12:19:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oZ/VK5GM;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/FsnxKj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sNkn6PcL;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKyMWgLR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=p9LH+3W0fXxAN2Y+2b0H6cznb0dMGmYx3yFn/6BhM6U=; b=oZ/VK5GMwv5RlFYmrGBl3ij8+r
-	NlIWGQXhu+G+pPu5/v4wl8fmTkacMXPdv0Bz46AYTfilr6ka2ptW84VPpeDIgABJW5kpfPOnHz8/P
-	e8VLzEupNwPY4GIgbA09XqzUAXu26PWiHkKTQCzSJpo+rQjPJYYn+PYynU1Mi80jg/tXbMxi4o98E
-	xmdXOECSWYraZiQxJmkm6prxOtGzMjJs/+kDUrVtAhfsgrVDfKEpCkWmTgWPc45lWC1WtqbEk/MOS
-	AhQt1HBi9qIElQmzk6igrfX3qOg7wte5Lzwed6COo/MxyvIE/Nq3b4GKEeydGrSQjstwepB0lxPZO
-	unt/bhiA==;
+	bh=nL7199qu4KhLqXPhUGywa0akk4OhDmXvVcIBrJM8o5g=; b=sNkn6PcLsNtGbZi8DZ6AJhIMsy
+	LwXIA8rk7mNueXHULFbNTYABLJ2653X0CM586vepZZWBQj+ELeHIzH1NiTnmG7tgfu06y1POECcKc
+	Q+FXhtA8kDjcoWL/9qA7tQQZGFW/gh3etKwyrvuDzpKdpJkQ6pu6asvxXDjAGXdp5ABxQOYgcN/QV
+	H7SXw8ilQsAUX0wxhU8ul9ZBv3Ryupo7U6L9tHvI1H9tM9kSJGmdTmmFh6aeiNejUskWgKy8w4D0K
+	jVtxpBMWM+lD+v63xn3dCDJcRxsozPGaKGmhUTgXO7TF7chZYESnqGg1ckNLsmnv9YAPetnZdBSZ9
+	a7fEnPEQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZojD-00000002PB2-3NL0;
-	Sat, 05 Dec 2026 12:18:59 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZojC-00000002P9X-20gc;
+	Sat, 05 Dec 2026 12:18:58 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZoit-00000002P2I-3RNF;
-	Sat, 05 Dec 2026 12:18:42 +0000
+	id 1xZoip-00000002P1J-0yCA
+	for linux-arm-kernel@lists.infradead.org;
+	Sat, 05 Dec 2026 12:18:37 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 929AD45CF2;
-	Sat,  5 Dec 2026 12:18:39 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796473119;
-	b=Yo0dw9/Q+yN07qICzdcfqk0h72y6h/mYH1gu3k5eGudyW+NpsgrbsK3FOWnTnzmGT00h
-	 A8YXBjCatRa3f3e5xPKri7Zt90lRLBNe4Axrh5BJ6NUSGKUvYLv85e7r+oFDaiJiB/YxG
-	 67AwTHHhyJnlcTqwyIWDiFl8eSlVR4y4zkNUNcnvQZKaK7I7iV2S0hOCLU47xqroMOY/6
-	 Dnkp2fYWFw2BEwlApfB4QGJ5s0ImXBOCPiAKy8DgtcPC7Qjp0+jL2AM1qcP6Fq0rHsrx0
-	 hflyPHKz+0HPyBDtKltt1qqoylv8yI6+GH42tkph0Rvz00oDLSUdQ9EVMl19gmYhiIg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796473119;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=p9LH+3W0fXxAN2Y+2b0H6cznb0dMGmYx3yFn/6BhM6U=;
-	b=UJsGpqwmwTHtkkgjCh9bFLm9JDwtaE3cqKZjU4klhKvbmRuF7xYk6FBRLSvYrUgUV4cf
-	 NKvMF3BwHtEN9sAYEUJJhX0S9sEkVooKYPjTHmw8tTbMqnq4dcWeRpNF2acNVM6VeXhko
-	 By20JGZHFFu68/UmUYygJGC1p9s3z/uW7NfUZ3jZ6Mb8an5s/AQJqWeWK34rnicth8Uhy
-	 2x8c+Jz6CuGtyUchWFka/w2/H/zzbQPBym26w65qpcxaaqEI6/CySLaadmCgWaBYh6g9Q
-	 duoiVtJytFaUh8WRmN3p90kgPM/jGNKlawLzKbQ/S2LrWZh/4j3w+RuXDC+qzPqpCaw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A2DBF1F00A15;
-	Sat,  5 Dec 2026 12:18:38 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B7BBC4484A;
+	Sat,  5 Dec 2026 12:18:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D04911F00A25;
+	Sat,  5 Dec 2026 12:18:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796473119;
-	bh=p9LH+3W0fXxAN2Y+2b0H6cznb0dMGmYx3yFn/6BhM6U=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=O/FsnxKjO30lf9xkZ9DGgmmFQHT5Zf50Rl2IwswdiTALdvNrMzb7FvixQMbCc0TRN
-	 zIuxJkkY2xkxfcwneJNa3aFiE4QDZ6ySxfsNsDcT2nL6RD8P+03vNbhTEk+edR+6gY
-	 /CNcrbDHJNHF8z7Bh76qzFdyK3eDVTzYsSO7NPSwRuopn38eAJGfH2TTlmeRyNW7Ry
-	 dDPyxobj8kunsWP9eiBQpHXGtSJLeWm/sRgYSpGhUjsInQ9veqt+WTzcED8LgvvHty
-	 Hvd+GUCGitK60B12RKbwA6LyYb/BjFRhBJ12K3xaBHHUcS526iB8w2X+5WzHv0oAKC
-	 zr6JJAYsCdJ3w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 06F3550304;
-	Sat,  5 Dec 2026 12:18:38 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sat, 05 Dec 2026 12:18:38 +0000
-Subject: [PATCH] media: verisilicon: av1: Set the monochrome flag
+	s=k20260515; t=1796473114;
+	bh=nL7199qu4KhLqXPhUGywa0akk4OhDmXvVcIBrJM8o5g=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fKyMWgLRkYzDJkeQduDv/nRjjemT+1kfPMgYtb+ATHwhjhFQ616R55FJZwMa/EZRP
+	 2b/jZ1RRvqmO5HxY0RLQxcGqkW61aumRogia6i+XRyFnKeNPinejMoKwAGZ6OziUDm
+	 5mQVpkI7zstv1/UtpY82bIDA6zp6XyRKXy1MJCzHAr8UlBZKhDJklwF5oUH6czaskd
+	 Vf4vHIHOjDkrgxH6IoSsdC2n7rLDujqdD1kIpiHEJHCEyrag+A/cMQlfyDdlf3X25b
+	 epdOGzKXkNTPChmin/pSkLx7exoGtTyr5eK6UdXcMJ3huLGYYviHziWusW2nQWb7QD
+	 nAuo90fomUiww==
+Subject: Re: [PATCH net-next 06/12] net: phy: phy_mux: Support SFP cage ports
+From: netdev-bot+sashiko@kernel.org
+To: maxime.chevallier@bootlin.com
+Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
+ edumazet@kernel.org, willemb@google.com, pabeni@redhat.com,
+ linux@armlinux.org.uk, kabel@kernel.org, sebastian.hesselbarth@gmail.com,
+ gregory.clement@bootlin.com, hkallweit1@gmail.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org, conor+dt@kernel.org,
+ krzk+dt@kernel.org, robh@kernel.org, christophe.leroy@csgroup.eu,
+ herve.codina@bootlin.com, f.fainelli@gmail.com, vladimir.oltean@nxp.com,
+ kory.maincent@bootlin.com, o.rempel@pengutronix.de, nicveronese@gmail.com,
+ horms@kernel.org, marcin.s.wojtas@gmail.com, daniel@makrotopia.org,
+ dimitri.fedrau@liebherr.com, frank.wunderlich@linux.dev, p.ameruoso@live.it,
+ f@lex.la
+Date: Sat, 05 Dec 2026 12:18:32 +0000
+Message-ID: <179647311238.3146.3730324098600663207@kernel.org>
+In-Reply-To: <20261204110622.1106492-7-maxime.chevallier@bootlin.com>
+References: <20261204110622.1106492-7-maxime.chevallier@bootlin.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-av1-mono-flag-v1-1-ed0773444996@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrB1wUhHqVYqLiU50ik1KoiKId
- 2+qy7f4/4AkUSVBWxwQZdOkwWdQWUA/sR8FdcgGU5mG6FEhb4Sf4AO6mUccGlez4achK5CbbxS
- n+/V7dbfTat/SL/8JnOcPIrsDJnEAAAA=
-X-Change-ID: 20261130-av1-mono-flag-d6f4a2a921be
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796473117; l=1823;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=wj/7MSvRbzYkJrdWXXBqtN55zELqMyGMhpXbxaybvD0=;
- b=L5pZRfq7gjkPdTr1vTwF/N2jIlTTzQQh/DOEDgh6goxEMFQhVavnOK5UNdEtO2oF/Q1/5wyDZ
- gbYNVOY3fE+AmE3OTBn0e/Cr4pKgFCB5berRb/cffAQ3NwebuRVCRm0
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,57 +77,316 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: aiyengar1990@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-The decoder's monochrome flag is always cleared, so a 4:0:0 stream is
-parsed as 4:2:0 and decodes to garbage. Set it from the sequence header.
+Critical: 0 · High: 0 · Medium: 2 · Low: 3
 
-Fixes: 727a400686a2 ("media: verisilicon: Add Rockchip AV1 decoder")
-Cc: stable@vger.kernel.org
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
-Tested on an Orange Pi 5 (RK3588S) with fluster av1-1-b8-24-monochrome
-and av1-1-b10-24-monochrome: luma is bit-exact (was wrong). The chroma
-planes of NV12/P010 are not written; a GREY format follows separately.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Developed with Claude (Anthropic), which wrote the code and the commit
-messages. I reviewed every change.
----
- drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+- [Medium] When a port switch fails, nothing is selected and the mux core
+  never retries.
+- [Medium] net: phy: phy_mux_detach() races with unregister, free, and
+  attach
+- [Low] This patch changes phy_mux_start() from synchronous to deferred
+  selection without saying so.
+- [Low] In include/linux/phy_mux.h, the kernel-doc for struct
+  phy_mux_port::interface says "The MII mode the link runs in when this…
+- [Low] net: phy: commit message overstates auto-mux scope and omits
+  design
 
-diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-index f143df99cdb5..6c8c3f7de2dc 100644
---- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-+++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-@@ -1259,7 +1259,8 @@ static void rockchip_vpu981_av1_dec_set_parameters(struct hantro_ctx *ctx)
- 		hantro_reg_write(vpu, &av1_force_interger_mv,
- 				 !!(ctrls->frame->flags & V4L2_AV1_FRAME_FLAG_FORCE_INTEGER_MV));
- 
--	hantro_reg_write(vpu, &av1_blackwhite_e, 0);
-+	hantro_reg_write(vpu, &av1_blackwhite_e,
-+			 !!(ctrls->sequence->flags & V4L2_AV1_SEQUENCE_FLAG_MONO_CHROME));
- 	hantro_reg_write(vpu, &av1_delta_q_res_log, ctrls->frame->quantization.delta_q_res);
- 	hantro_reg_write(vpu, &av1_delta_q_present,
- 			 !!(ctrls->frame->quantization.flags
+--
 
----
-base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
-change-id: 20261130-av1-mono-flag-d6f4a2a921be
+net: phy: phy_mux: Support SFP cage ports
 
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
+This adds SFP cage ports to the phy_mux core, with at most one SFP cage
+per mux. It tracks whether each port is available and lets a port take
+precedence over the others. Port selection moves into a work item, and
+phy_mux_port_set_available() switches ports when a module is inserted or
+removed.
 
+> diff --git a/drivers/net/phy/phy_mux.c b/drivers/net/phy/phy_mux.c
+> index 407269980edc1..de3336970bd9b 100644
+> --- a/drivers/net/phy/phy_mux.c
+> +++ b/drivers/net/phy/phy_mux.c
 
+[ ... ]
+
+> @@ -122,6 +129,109 @@ static const struct phy_mux_port_ops phy_mux_phy_power_ops = {
+
+[ ... ]
+
+> +static void phy_mux_state_machine(struct work_struct *work)
+> +{
+> +	struct phy_mux *mux = container_of(work, struct phy_mux, state_work);
+> +
+> +	rtnl_lock();
+> +
+> +	switch (mux->state) {
+> +	case PHY_MUX_STOPPED:
+> +		break;
+> +
+> +	case PHY_MUX_STARTED:
+> +		phy_mux_select(mux, phy_mux_choose_port(mux));
+> +		break;
+> +	}
+> +
+> +	rtnl_unlock();
+> +}
+
+[ ... ]
+
+> +void phy_mux_port_set_available(struct phy_mux_port *port, bool available)
+> +{
+> +	struct phy_mux *mux = port->mux;
+> +
+> +	ASSERT_RTNL();
+> +
+> +	if (port->available == available)
+> +		return;
+> +
+> +	port->available = available;
+> +
+> +	if (available && mux->state == PHY_MUX_STARTED) {
+> +		phy_mux_select(mux, phy_mux_choose_port(mux));
+> +		return;
+> +	}
+> +
+> +	phy_mux_trigger(mux);
+> +}
+
+[Severity: Low]
+The last sentence of the changelog says this patch implements the
+automatic mux, but only the core side is here. The mii-mux-auto driver
+and the parsing of the takes-precedence property only arrive later in
+the series, in drivers/net/phy/mux/mii_mux_auto.c. Nothing in this
+patch sets port->has_precedence either; phy_mux_choose_port() reads
+it, and setting it is left to an init_port callback.
+
+Could the changelog say this adds what an auto-mux driver needs,
+rather than the auto-mux itself?
+
+It also doesn't explain the split in phy_mux_port_set_available().
+When a port becomes available on a started mux, phy_mux_select() runs
+synchronously, under the caller's rtnl, and the parent's select and
+deselect ops are called from inside phy_mux_port_set_available().
+When a port becomes unavailable, the selection is deferred to
+state_work, which takes rtnl again later from
+system_freezable_power_efficient_wq. So for the SFP port, a module
+insertion switches the mux before the call returns, while after a
+module removal the SFP port stays current_port until the worker runs.
+
+Is there a reason the two directions need to differ? Either way, could
+the commit message and a comment above that branch explain it, so
+parent drivers know which of their callbacks can run from within
+phy_mux_port_set_available()?
+
+[Severity: Medium]
+This isn't introduced here, but since phy_mux_free() is touched: what
+serializes phy_mux_detach() against phy_mux_unregister() and
+phy_mux_free()?
+
+phy_mux_detach() takes neither phy_mux_mutex nor rtnl, and its
+kernel-doc allows calling it without rtnl when the mux is stopped.
+phylink_destroy() does that later in this series. phy_mux_unregister()
+drops phy_mux_mutex right after list_del(), then only takes rtnl
+before testing mux->netdev and mux->pops and calling
+mux->pops->detach(mux, mux->parent_priv). fwnode_phy_mux_attach()
+serializes phy_mux_attach() with phy_mux_mutex only.
+
+So with the MAC driver and the mux driver unbound at the same time:
+
+CPU0 (MAC unbind)              CPU1 (mux unbind)
+phylink_destroy()
+  phy_mux_detach()
+    mux->netdev is set
+                               phy_mux_unregister()
+                                 rtnl_lock()
+                                 mux->pops->detach()
+                                   phy_mux_detach()
+                                 rtnl_unlock()
+                               phy_mux_free()
+                                 kfree(mux)
+    phy_mux_detach_phys(mux)
+    mux->pops = NULL
+
+Both sides can run phy_mux_detach_phys() and device_link_del(), giving
+a double phy_detach()/put_device(). CPU1 can also see mux->pops set and
+then call through it after CPU0 has cleared it, or pass a parent_priv
+the parent already freed. struct phy_mux has no refcount, so
+phy_mux_free() can destroy the ports and kfree(mux) while CPU0 is
+still writing to them. The disable_work_sync() added here only waits
+for state_work.
+
+The device link from phy_mux_attach() is DL_FLAG_STATELESS, so it does
+not make the driver core unbind the MAC before the mux either.
+
+Attach vs detach has the same problem, since the two paths hold
+different locks (or none) while updating mux->netdev, mux->pops,
+mux->devlink, port->attached, port->phydev and phydev->mux_port.
+
+This needs root to unbind both devices, but nothing later in the
+series adds locking or a refcount. Should phy_mux_detach() and
+phy_mux_unregister() share a lock held across the whole teardown, or
+should struct phy_mux be refcounted while a parent is attached? Would
+a managed device link be enough to guarantee the unbind ordering?
+
+[Severity: Medium]
+What happens when the switch to the new port fails?
+
+phy_mux_state_machine() and phy_mux_port_set_available() both ignore the
+return value of phy_mux_select(). phy_mux_select() deselects the old port
+before it tries the new one, and nothing is rolled back:
+
+phy_mux_select() {
+    ...
+	if (mux->current_port) {
+		__phy_mux_deselect_port(mux, mux->current_port);
+		mux->current_port = NULL;
+	}
+    ...
+	ret = __phy_mux_select_port(mux, port);
+	if (ret)
+		return ret;
+    ...
+}
+
+For a PHY port, __phy_mux_deselect_port() also calls phy_suspend()
+through phy_mux_phy_power_down() and clears netdev->phydev.
+
+The phylink parent added later in this series makes the switch back to
+copper after an SFP module removal reachable:
+
+phylink_sfp_module_remove()
+  phy_mux_port_set_available(sfp, false)
+    phy_mux_trigger()
+      phy_mux_state_machine()
+        phy_mux_select()
+          __phy_mux_deselect_port(SFP)
+          __phy_mux_select_port(PHY)
+            phylink_mux_select()
+              phylink_bringup_phy()
+
+phylink_bringup_phy() can fail in phylink_validate_phy(). It can also
+fail when phy_eee_rx_clock_stop() hits an MDIO error, or return -EBUSY if
+pl->phydev is still set.
+
+A PHY port's available flag is set once in phy_mux_register_port() and
+never changes. A repeated phy_mux_port_set_available() call with the same
+value returns early.
+
+Can this leave current_port NULL, with no port selected while the copper
+cable is still connected, and nothing retrying until ifdown/ifup or the
+next SFP event? Should the error at least be logged, or should
+phy_mux_choose_port() fall back to another available port?
+
+Before this patch, phy_mux_select() was only called with current_port
+NULL from phy_mux_start(), or with port NULL from phy_mux_stop(). A
+deselect followed by a failed select could not happen then.
+
+[ ... ]
+
+> @@ -312,13 +422,8 @@ EXPORT_SYMBOL_GPL(phy_mux_detach);
+>   */
+>  void phy_mux_start(struct phy_mux *mux)
+>  {
+> -	struct phy_mux_port *port;
+> -	unsigned long id = 0;
+> -
+>  	mux->state = PHY_MUX_STARTED;
+> -
+> -	port = xa_find(&mux->ports, &id, ULONG_MAX, XA_PRESENT);
+> -	phy_mux_select(mux, port);
+> +	phy_mux_trigger(mux);
+>  }
+
+[Severity: Low]
+This changes phy_mux_start() from synchronous to deferred selection for
+every mux, PHY-only ones included. The commit message doesn't mention
+it.
+
+Before, pops->select() had run and netdev->phydev was set by the time
+phy_mux_start() returned. Now the work is queued on
+system_freezable_power_efficient_wq, and phy_mux_state_machine() takes
+rtnl_lock(). Callers of phy_mux_start() already hold rtnl, so selection
+only happens after the caller drops rtnl. On resume paths it also waits
+for the freezable workqueue to thaw.
+
+The kernel-doc above phy_mux_start() still says:
+
+ * To be called when the parent is ready to use the PHY of the selected
+ * port, typically when the interface is brought up. Caller must hold rtnl.
+
+Could the kernel-doc of phy_mux_start() and struct phy_mux_parent_ops
+say that select/deselect may now run later from a worker, or
+synchronously from phy_mux_port_set_available()?
+
+The later commit "net: phylink: Support PHYs reached through a phy_mux"
+documents this for phylink ("the first selection, which only happens
+after phylink_start()"). The core API documentation in this patch says
+nothing about it.
+
+The commit message also doesn't mention three other changes:
+
+- the new init_port parameter of the exported phy_mux_fwnode_add_ports()
+- the new selection policy: the precedence port first, then the first
+  available port
+- the deferred start described above
+
+Could those be described as well?
+
+[ ... ]
+
+> diff --git a/include/linux/phy_mux.h b/include/linux/phy_mux.h
+> index 6a42ffff02b7b..77cf389b8c776 100644
+> --- a/include/linux/phy_mux.h
+> +++ b/include/linux/phy_mux.h
+
+[ ... ]
+
+> @@ -30,9 +31,14 @@ enum phy_mux_port_type {
+>   * @type: What sits behind that port
+>   * @phydev: For PHY_MUX_PORT_PHY, the PHY device behind the port, while the
+>   *	    mux is attached
+> - * @fwnode: For PHY_MUX_PORT_PHY, the firmware node of that PHY
+> + * @fwnode: For PHY_MUX_PORT_PHY, the firmware node of that PHY. For
+> + *	    PHY_MUX_PORT_SFP, the port's own firmware node, carrying the sfp
+> + *	    property.
+>   * @ops: How to drive that port
+>   * @interface: The MII mode the link runs in when this port is selected
+
+[Severity: Low]
+Is this description still accurate for SFP ports?
+
+phy_mux_add_sfp_port() never sets port->interface, so it stays at the
+kzalloc_obj() value of 0 (PHY_INTERFACE_MODE_NA). The mii-mux binding
+forbids phy-mode on sfp ports, so there is nothing to parse. The real
+mode depends on the inserted module and isn't tracked by the mux.
+
+Should @interface be limited to PHY_MUX_PORT_PHY, like @phydev and
+@attached?
+
+> + * @available: The port can be used (e.g. an SFP module is plugged)
+> + * @has_precedence: The port is selected as soon as it is available, whatever
+> + *		  the other ports do.
+>   * @attached: For PHY_MUX_PORT_PHY, the PHY is attached to the mux's netdev
+>   * @selected: The port currently drives the MII
+>   */
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204110622.1106492-1-maxime.chevallier%40bootlin.com
 
