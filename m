@@ -2,120 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BABEE606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 23:45:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52880606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 23:49:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XaAryDDN;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0Fi9dpG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zBWyEycA;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nMzQijRC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=LR9Xq6AFoBiTwHtDYFszqH6mqZiUImZh4c5XrmpS2yo=; b=XaAryDDNer8kfQY+55iRNEvCD0
-	eGHZtHgax//6cOgdTH/LniDjcJKyLhzpwEL53tKHtyvL2DO9S/eL1d5h01sSx1kQeu3i3qN1Hk9Nf
-	2TAZrNiwKGxrJ/ZAPS3cmxfd5VZRdkksgjE3ZL6t3N1+4yD2cbNrVhK9tlcscDN8q0NxbWueviSUn
-	g4gtT6XuxhReC83l7WbtvOtoz+jDAaJEuZ+NBhaGt0Ryg+qFgHcFXDVPYi2aCJJ6az95UiWnTKZ4P
-	bVeSN6hkLBaMErnt9HYtr8Q/XfDkVukrULinNKg+Jbp3F4FjCy3ew1vQ1ua/QcKfYSPyw/SM7zNSr
-	3lCHox5g==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=AjMfjWLx/nhypBsfa3TBtWfPvmOs7bWJdJfSFcAcWDY=; b=zBWyEycAW5AeIv
+	rrnk4Kkpufl0cVb13L86+EhY+w7Qvm86yq+LBgUGLge5gLB27u5svgEwMM1p9VZWmI4lEmx7MvThW
+	SEiTXoCtrS2Q1HmKtMY8KXnYk6io0huwYm/QLGWH0V8GC9iX2LgmgRuDajf/23PRiBdqYnbmozMVA
+	VGoKlgzQd1ren9ibM1Nes3OlUpLjRW+soG0R5WjaLP+J6q7Xokv1/ChmJm8UQB8H5oFteE4mSMNI5
+	HIDF4PtRr9+DDzYM18Cw7oe8QXpg6z//61AVsiiEZTevEhOsp8O6HMLQMW5siwFtXVkl99k0RmbvF
+	E035TbRZVXeyc6GM+jeg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZzR1-000000030Zc-1oUf;
-	Sat, 05 Dec 2026 23:44:55 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZzUy-000000031A2-1ENK;
+	Sat, 05 Dec 2026 23:49:00 +0000
+Received: from mail-dy2-x09.google.com ([2607:f8b0:4864:36::9])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZzQv-000000030YO-0vRl
+	id 1xZzUv-0000000319g-2628
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 23:44:49 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CA00645303;
-	Sat,  5 Dec 2026 23:44:48 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796514288;
-	b=L0UvmydSiGHUbGb8yKQIdvxvrW9EhcIreToXUtHwRZ7KnfRmBXI9S0VpZMSfF1XpM8GA
-	 k2upj/rMq4+7gQEUPyqLA7WTknNQtGgJfZL4HQCQzWa2FhJNc4H0PSR8RAw4W59TB95N3
-	 Z+3XG9UxzGcGSwz3GYNgqoi+AVcbTG0sMU5cD6Nn/Dw+wmP/jgZFeizY9l8GZUV/4yN7+
-	 XRrsM18WbbTWGINHqurXrk7pereJcX+4/5ILIPvZ1sH4U4agS6N/nV63zgTk1Ku0QkUvF
-	 VN0BVXgrMQozN3ROzLYZnpOKSf04NayiXOV8HzK6fjoZEOf/7qdxpLn7O/XeJA83TrQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796514288;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LR9Xq6AFoBiTwHtDYFszqH6mqZiUImZh4c5XrmpS2yo=;
-	b=1tI2Gi32xnmU3KxJI5zfrG6DVIQDrITtFWovPPqaRsSHKXDmOMvkIQvuPeul1Gq49e09
-	 r4rbWmm2HJ6MKXhfJf1vxiDdGzgsrfx4IUIQJl5rXqM9EmJEj4FWreaLjtI5AUlqrB26F
-	 hXUl77YD1pcM6yPgoV5hb/888OQGtkca5i5sgUzejR4nCzlLjt/kJVqMCoIzzXOHZWSP0
-	 LPpxrhjzGPF0ZxQh5h7vmcm3zIcrJuFMHxVgDOBSVIsosbv9ba3hRyixYi5elpCu/GEln
-	 1xPO/dLBNn+sjJfQV7pe/o5vThnIMlnEJENmP3czdYn7xLdx6y9xCkjE6PuWBhPlqtQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 856FF1F00A12;
-	Sat,  5 Dec 2026 23:44:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796514288;
-	bh=LR9Xq6AFoBiTwHtDYFszqH6mqZiUImZh4c5XrmpS2yo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=M0Fi9dpGb4ccJRaUsAHmFeVNrmyGpo0DT8PJrF5US+p3QpwW9FFvfJ5fxem3NwG0G
-	 Zf6v4iL+NRSEn0MWetLDJSsoV36Dgbc2r0xQzsunrMlxdX9RV8UCTWuALgdbCpOfba
-	 ehpREcQ0g2r02En4kNwHC8J97oN0ErOsNvSzoaDkwIvLyMM/9uE0mTqU5jAqLb55wI
-	 xmYpwtMu533t4BqrohbaApnImy1GH1coolVyGzVGly/cKI7y87ud25IEElU5hn1met
-	 QBU5HLjLQ0uGIFMLxxT7XWzEL6WDJvMV5fcjISR2xyJUEZ0gKr1v1gNmqlsJxOI80V
-	 eDjpZk6L2DgpA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0DDCE5050D;
-	Sat,  5 Dec 2026 23:44:47 +0000 (UTC)
-From: Alexandre Marquet via B4 Relay <devnull+tb.a-marquet.fr@kernel.org>
-Date: Sun, 06 Dec 2026 00:44:27 +0100
-Subject: [PATCH v2 3/4] drm/panel-edp: put panel delays in lexical order
+	Sat, 05 Dec 2026 23:48:58 +0000
+Received: by mail-dy2-x09.google.com with SMTP id 5a478bee46e88-387506f230eso66781eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 05 Dec 2026 15:48:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796514536; x=1797119336; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AjMfjWLx/nhypBsfa3TBtWfPvmOs7bWJdJfSFcAcWDY=;
+        b=nMzQijRCJumgZzE9xRbGgb1/Kkl1zScKjfnjMt73c9VxDai9KEpWldyY4jnb7qk/8W
+         kYprZOIFjMBI8b2v3P41vQSwSKcMK3DQ8HYZfve+XedpwuODH+MgfCFK9zETqLmu926Q
+         CCrr5w+F06zv04trLB4UeR+wvlXrRxm57n5PBJ6vY6rQZyI/4qNaFei41uZuua96IAUu
+         TTUkNkNgbLmIFJaflPTsyRsqIaW971zenPG85Iyhwica408cZuHwGBuuEcHpyfWyjV+L
+         p3HnvMqHYffzI+d95jUNkqzJX/TJLs+aJAnrpwD7MOxH70tpd0+nyHyOdksQKxi6MhRo
+         6aLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796514536; x=1797119336;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AjMfjWLx/nhypBsfa3TBtWfPvmOs7bWJdJfSFcAcWDY=;
+        b=qjRajZhDA/mEnFR96PiVAZEwPPRl+RomxBhH9M6Zzks8uDZTOEJpxF7AK0JrQsx3Xk
+         1TogtWaK/h2/5RaK4tJ6hNRT033TzKdCZeQyULmTI14uy6m8se8w5Iv1ZugVGuQOCx/N
+         xGO6sKQaOEmXlM3C4nTI6icwgqF/M4SCThaEnJbEHn9LXbr284afM8+D7mXPh02y0Gws
+         pp57ukPHAFAbOG6QRTfQfdkkMmBze2wp7QwFdnqfIcK71UwdDHGxQcSJsAwiA/s3STr6
+         rrHxZCcCVAvwXn4LO0/rdX5E49qgccX/ZKK8o7sfbkl/lmul4M7TsmX1BbS4zAAbkuQn
+         AW5w==
+X-Forwarded-Encrypted: i=1; AL+hErFE84lh1lofPyJlB/V4rrGlMJalMiTQZNyJqan2mVNM+Adspd4M4sqqIPSwi4IxzCrblxXkFCcO8x8Af2sH5GKn@lists.infradead.org
+X-Gm-Message-State: AB4q+uF8Ec9R744DdCO+yUgcLU2LqdzEQgNACSxP8FSjbEIpWWCD9Ha2
+	dk+8w1+kYRcMT0bmS8eIjotg/5k4AMko2j1zUpbtCkeBYoPbKLJCfQxTxEnj91jq
+X-Gm-Gg: AZFdTZfP8GQUlzGqB8GFej28YOUkIltVqCtEBrcg0JHwNXwphKAMFAWIYkPfiQ/q0MS
+	FJvq7EeeeCGuK4uhd8gcbFiCMlYpY2TQgBUkh8H2HQshPUZaAjtKdqr0wbBYfU+TIs8Tkkgspsa
+	aQeMqko0Uvg9wdcW8nMi4cirWFtcdO84fgL/2xKexu6LqwtuF0D2VXweH1mPyrQz0jOK0CbI2/Q
+	wQORVawN6hWtZXEH83ot0HbBcca2aGjw9TOcaXLR60UttXW1IlMk5oRsTW+i2Es8MZudLSuQlcd
+	uOaKt0tDn8M1gsYZwULuSTvGYFz/GtdtBo293cCSM/YgiEPdqSaikJ6UkeXF/bJeYS+umn45cap
+	ZaKIeIbOmQuCHNq6OuQAv8NtXMyZVz8syoyxcmWEE+cYvTkfDf6+TZw62aZ8PMrG2ikCFKg5oX2
+	A5sFhBU/Eiic8yGyLC4GB0irCyz2EqnR3xi2JME6NO4Og2CLD2U4+Qcqhx/vtlaRZ1yNQozTU7C
+	+hIqfMYb+8SE3oBVJOqOGoYl6r+nz7DvVRKkoFB+DyJq5hyrFalDaA8quwmEWPLzUR/i2ux3Bpi
+	di3pkppjP5u5DlfaRs0ublr2+3TBCptgPli8AhoCrJ+I59zUNzMXkmA4X5Nt7alxslOmwGpwXay
+	xC9n9DXrQ1wrtLLokezr1oen9NtYFde7DKAfCDG3wFBlVcgPniAwI57ZT1u/6GSzmkP5m0DRZoQ
+	ecg0eT0XZt4sc+PB3sqejm91nUmPWoZaI=
+X-Received: by 2002:a05:693c:811a:b0:381:5fe2:a079 with SMTP id 5a478bee46e88-38751fc26femr6339556eec.1.1796514536301;
+        Sat, 05 Dec 2026 15:48:56 -0800 (PST)
+Received: from [192.168.1.16] (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224895asm23776402eec.27.2026.12.05.15.48.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 05 Dec 2026 15:48:56 -0800 (PST)
+Message-ID: <6e65b544-ac64-42b4-a204-8bb2ea0008a7@gmail.com>
+Date: Sat, 5 Dec 2026 15:48:54 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-drm-misc-next-manta-auxbus-v2-3-390b739ce0db@a-marquet.fr>
-References: <20261206-drm-misc-next-manta-auxbus-v2-0-390b739ce0db@a-marquet.fr>
-In-Reply-To: <20261206-drm-misc-next-manta-auxbus-v2-0-390b739ce0db@a-marquet.fr>
-To: Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jingoo Han <jingoohan1@gmail.com>, Inki Dae <inki.dae@samsung.com>, 
- Inki Dae <daeinki@gmail.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
- Kyungmin Park <kyungmin.park@samsung.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Douglas Anderson <dianders@chromium.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- Lukas Timmermann <linux@timmermann.space>, 
- Henrik Grimler <henrik@grimler.se>, Hendrik Noack <hendrik-noack@gmx.de>, 
- Nikita Zhandarovich <n.zhandarovich@fintech.ru>, 
- Alexandre Marquet <tb@a-marquet.fr>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796514285; l=6380;
- i=tb@a-marquet.fr; s=20261023; h=from:subject:message-id;
- bh=cdSt4ibq2fHqbO0GFqTM41oWcNalUlMnHfAR352dBe4=;
- b=YYZC9ocXSgtn4155OM6KxYm1rQ5ebP938q90fvMSV6BN/BWZFT+J3E/yad86ah9iOXtkrB05F
- 0ogUL9CJFGYAwY9erE6tbFxeETT2s14uKulEpkj1JAe2/erB3N/WxkS
-X-Developer-Key: i=tb@a-marquet.fr; a=ed25519;
- pk=zVRSO6FDK46rqmeA2GuzAhM24eFlUq1QpmXi9/KCFyk=
-X-Endpoint-Received: by B4 Relay for tb@a-marquet.fr/20261023 with
- auth_id=1334
-X-Original-From: Alexandre Marquet <tb@a-marquet.fr>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [GIT PULL] soc: deprecated platform removal for 7.5
+To: Arnd Bergmann <arnd@arndb.de>, soc@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Russell King <rmk+kernel@armlinux.org.uk>, Vladimir Zapolskiy
+ <vz@mleia.com>, Aaro Koskinen <aaro.koskinen@iki.fi>,
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
+ Andrew Lunn <andrew@lunn.ch>,
+ Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+ Gregory Clement <gregory.clement@bootlin.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, Frank Li
+ <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+ Daniel Mack <daniel@zonque.org>, Haojian Zhuang <haojian.zhuang@gmail.com>,
+ Robert Jarzmik <robert.jarzmik@free.fr>
+References: <7d052ff3-6d0a-47ff-a1cb-b7864ad2c248@app.fastmail.com>
+Content-Language: en-US
+From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+In-Reply-To: <7d052ff3-6d0a-47ff-a1cb-b7864ad2c248@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261205_154857_550873_E2274652 
+X-CRM114-Status: GOOD (  21.64  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -125,256 +115,63 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: tb@a-marquet.fr
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PULL_REQUEST,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Alexandre Marquet <tb@a-marquet.fr>
+Hi, Arnd,
 
-No functional change. Ordering is actually pseudo-lexical, as numbers
-are compared as a whole (to get 1-2-10-20 rather than 1-10-2-20).
+On 11/12/26 07:47, Arnd Bergmann wrote:
+> The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
+> 
+>    Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
+> 
+> are available in the Git repository at:
+> 
+>    https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git tags/board-remove-for-7.5
+> 
+> for you to fetch changes up to 273a6e23f66433952300d1810b5274786e7e4a25:
+> 
+>    ARM: at91: remove samv7 support (2026-11-10 22:18:44 +0100)
+> 
+> ----------------------------------------------------------------
+> soc: deprecated platform removal for 7.5
+> 
+> In the 7.3 kernel, I marked a number of platforms and features as
+> deprecated, with the plan to keep these around for the LTS kernel.
+> I originally submitted this for 7.4, but then retracted this because
+> it was unclear whether that would be the LTS kernel.
+> 
+> Cleaning out the deprecated platform code has turned into a larger effort
+> than I expected, currently standing at 300 patches, with a lot of them
+> still in need of being split up into smaller ones, see [2] for a current
+> snapshot.
+> 
+> The first series here removes just the bits in arch/arm/mach-*/, plus
+> the portions that directly depend on the removed Kconfig symbols where
+> these are trivial to remove.
+> 
+> The parts that are not included are those that remove architectural
+> features and device drivers that become unused after this series.
+> The RiscPC platform that was marked as deprecated is left in place
+> for the moment, as there was still some discussion about reviving
+> compiler support for it.
+> 
+> The LSI/Intel Axxia platform still has users trying to get it back
+> into work order and will not be removed as originally planned.
+> 
+> Link: [1] https://lore.kernel.org/all/20260701212353.2196041-1-arnd@kernel.org/
+> Link: [2] https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git/log/?h=board-remove-7.4
 
-Signed-off-by: Alexandre Marquet <tb@a-marquet.fr>
----
- drivers/gpu/drm/panel/panel-edp.c | 136 +++++++++++++++++++-------------------
- 1 file changed, 68 insertions(+), 68 deletions(-)
+This doesn't exist. Are you planning to push the final patch set there, 
+or did you mean to point to 
+https://git.kernel.org/pub/scm/linux/kernel/git/arnd/playground.git/log/?h=board-remove-7.4 
+?
 
-diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
-index fe2c1ce998475..9aab41dbc304e 100644
---- a/drivers/gpu/drm/panel/panel-edp.c
-+++ b/drivers/gpu/drm/panel/panel-edp.c
-@@ -1741,31 +1741,52 @@ static const struct of_device_id platform_of_match[] = {
- };
- MODULE_DEVICE_TABLE(of, platform_of_match);
- 
--static const struct panel_delay delay_200_500_p2e80 = {
--	.hpd_absent = 200,
-+static const struct panel_delay delay_50_500_e200_d200_po2e335 = {
-+	.hpd_absent = 50,
- 	.unprepare = 500,
--	.prepare_to_enable = 80,
-+	.enable = 200,
-+	.disable = 200,
-+	.powered_on_to_enable = 335,
- };
- 
--static const struct panel_delay delay_200_500_e50_p2e80 = {
--	.hpd_absent = 200,
-+static const struct panel_delay delay_80_500_e50 = {
-+	.hpd_absent = 80,
- 	.unprepare = 500,
- 	.enable = 50,
--	.prepare_to_enable = 80,
- };
- 
--static const struct panel_delay delay_200_500_p2e100 = {
--	.hpd_absent = 200,
-+static const struct panel_delay delay_80_500_e50_d50 = {
-+	.hpd_absent = 80,
- 	.unprepare = 500,
--	.prepare_to_enable = 100,
-+	.enable = 50,
-+	.disable = 50,
- };
- 
--static const struct panel_delay delay_200_500_p2e200 = {
--	.hpd_absent = 200,
-+static const struct panel_delay delay_80_500_e80_p2e200 = {
-+	.hpd_absent = 80,
- 	.unprepare = 500,
-+	.enable = 80,
- 	.prepare_to_enable = 200,
- };
- 
-+static const struct panel_delay delay_100_500_e200 = {
-+	.hpd_absent = 100,
-+	.unprepare = 500,
-+	.enable = 200,
-+};
-+
-+static const struct panel_delay delay_200_150_e50 = {
-+	.hpd_absent = 200,
-+	.unprepare = 150,
-+	.enable = 50,
-+};
-+
-+static const struct panel_delay delay_200_150_e200 = {
-+	.hpd_absent = 200,
-+	.unprepare = 150,
-+	.enable = 200,
-+};
-+
- static const struct panel_delay delay_200_500_e50 = {
- 	.hpd_absent = 200,
- 	.unprepare = 500,
-@@ -1780,63 +1801,59 @@ static const struct panel_delay delay_200_500_e50_d50_p2e200 = {
- 	.prepare_to_enable = 200,
- };
- 
--static const struct panel_delay delay_200_500_e80 = {
-+static const struct panel_delay delay_200_500_e50_d100 = {
- 	.hpd_absent = 200,
- 	.unprepare = 500,
--	.enable = 80,
-+	.enable = 50,
-+	.disable = 100,
- };
- 
--static const struct panel_delay delay_200_500_e80_d50 = {
-+static const struct panel_delay delay_200_500_e50_p2e80 = {
- 	.hpd_absent = 200,
- 	.unprepare = 500,
--	.enable = 80,
--	.disable = 50,
-+	.enable = 50,
-+	.prepare_to_enable = 80,
- };
- 
--static const struct panel_delay delay_80_500_e50 = {
--	.hpd_absent = 80,
-+static const struct panel_delay delay_200_500_e50_po2e200 = {
-+	.hpd_absent = 200,
- 	.unprepare = 500,
- 	.enable = 50,
-+	.powered_on_to_enable = 200,
- };
- 
--static const struct panel_delay delay_80_500_e80_p2e200 = {
--	.hpd_absent = 80,
-+static const struct panel_delay delay_200_500_e50_po2e200_d100 = {
-+	.hpd_absent = 200,
- 	.unprepare = 500,
--	.enable = 80,
--	.prepare_to_enable = 200,
-+	.enable = 50,
-+	.powered_on_to_enable = 200,
-+	.disable = 100,
- };
- 
--static const struct panel_delay delay_200_500_e80_pu100 = {
-+static const struct panel_delay delay_200_500_e80 = {
- 	.hpd_absent = 200,
- 	.unprepare = 500,
- 	.enable = 80,
--	.pre_unprepare = 100,
--};
--
--static const struct panel_delay delay_100_500_e200 = {
--	.hpd_absent = 100,
--	.unprepare = 500,
--	.enable = 200,
- };
- 
--static const struct panel_delay delay_200_500_e200 = {
-+static const struct panel_delay delay_200_500_e80_d50 = {
- 	.hpd_absent = 200,
- 	.unprepare = 500,
--	.enable = 200,
-+	.enable = 80,
-+	.disable = 50,
- };
- 
--static const struct panel_delay delay_200_500_e200_d100 = {
-+static const struct panel_delay delay_200_500_e80_pu100 = {
- 	.hpd_absent = 200,
- 	.unprepare = 500,
--	.enable = 200,
--	.disable = 100,
-+	.enable = 80,
-+	.pre_unprepare = 100,
- };
- 
--static const struct panel_delay delay_200_500_e200_d200 = {
-+static const struct panel_delay delay_200_500_e200 = {
- 	.hpd_absent = 200,
- 	.unprepare = 500,
- 	.enable = 200,
--	.disable = 200,
- };
- 
- static const struct panel_delay delay_200_500_e200_d10 = {
-@@ -1853,31 +1870,18 @@ static const struct panel_delay delay_200_500_e200_d50 = {
- 	.disable = 50,
- };
- 
--static const struct panel_delay delay_200_150_e200 = {
--	.hpd_absent = 200,
--	.unprepare = 150,
--	.enable = 200,
--};
--
--static const struct panel_delay delay_200_500_e50_po2e200 = {
--	.hpd_absent = 200,
--	.unprepare = 500,
--	.enable = 50,
--	.powered_on_to_enable = 200,
--};
--
--static const struct panel_delay delay_200_500_e50_po2e200_d100 = {
-+static const struct panel_delay delay_200_500_e200_d100 = {
- 	.hpd_absent = 200,
- 	.unprepare = 500,
--	.enable = 50,
--	.powered_on_to_enable = 200,
-+	.enable = 200,
- 	.disable = 100,
- };
- 
--static const struct panel_delay delay_200_150_e50 = {
-+static const struct panel_delay delay_200_500_e200_d200 = {
- 	.hpd_absent = 200,
--	.unprepare = 150,
--	.enable = 50,
-+	.unprepare = 500,
-+	.enable = 200,
-+	.disable = 200,
- };
- 
- static const struct panel_delay delay_200_500_e250 = {
-@@ -1886,26 +1890,22 @@ static const struct panel_delay delay_200_500_e250 = {
- 	.enable = 250,
- };
- 
--static const struct panel_delay delay_50_500_e200_d200_po2e335 = {
--	.hpd_absent = 50,
-+static const struct panel_delay delay_200_500_p2e80 = {
-+	.hpd_absent = 200,
- 	.unprepare = 500,
--	.enable = 200,
--	.disable = 200,
--	.powered_on_to_enable = 335,
-+	.prepare_to_enable = 80,
- };
- 
--static const struct panel_delay delay_200_500_e50_d100 = {
-+static const struct panel_delay delay_200_500_p2e100 = {
- 	.hpd_absent = 200,
- 	.unprepare = 500,
--	.enable = 50,
--	.disable = 100,
-+	.prepare_to_enable = 100,
- };
- 
--static const struct panel_delay delay_80_500_e50_d50 = {
--	.hpd_absent = 80,
-+static const struct panel_delay delay_200_500_p2e200 = {
-+	.hpd_absent = 200,
- 	.unprepare = 500,
--	.enable = 50,
--	.disable = 50,
-+	.prepare_to_enable = 200,
- };
- 
- #define EDP_PANEL_ENTRY(vend_chr_0, vend_chr_1, vend_chr_2, product_id, _delay, _name) \
-
--- 
-2.43.0
-
-
+Ethan
 
