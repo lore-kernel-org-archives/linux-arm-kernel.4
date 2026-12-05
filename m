@@ -2,154 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59940606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 11:48:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44404606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 11:53:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=22P1uOP+;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZVFqDWl7;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=e/1xioQQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rGMm77so;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=diYzBsUY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=XiEEZBU43t62vcE91luiVW3iuG0oBaEFkPZ6ESIuXjU=; b=22P1uOP++rzlNyqpIznQwtKTjB
-	pYa83UqJ3Xx+z+yu9n/TieNgfp4Tz3Gva45FWwuUIgyI0ZtToXwfBzE3nQJ9qch8KYS5eN7i4U8so
-	tO3lAzfYpdDvsbSTaI4DB5VU64u2N5q+An2PwoT7uFlAZZst8VpZmQ9XpL67yaBeZtpt/oAFTdeW8
-	yKrUF/L1p93yO6mD67t6CyGXSzv4wV25rWhaFVdMz6haMj38II8s7yucbhfr1BL2XCbDBUxcgVlxA
-	0IfVFmx6b8XCO7kXPugxanUHhYxHgV8tvz1PrpfIF/hdg4cU9p1mCHPrjTWUJdGcvMvvp6QlF7WEQ
-	+4MDLFxw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Z10iLhMdOiNnR4C5ARy3tEjNAAaQWCxQu9UkRBzYL5A=; b=rGMm77sodNuX69
+	uJWYvLJCUmVwbRFbQIiAaENk5csWZPCrwPoSDFEXTztBjMYawsHJAKQbdxcu37qkgXHYRmv0GO6GZ
+	OC4iSd0MwsMS+99d9+IApebdnzEN/WzuvpY+YQmAX1pBmKPF4Hq1GuBxwLw5GyEOgHITNDaEOykKf
+	G+Tq48qBNmZsFKtS6oUorL/SLqY/XWfjNZlnJlTSGK2llDbyRsPnlbuI6BaJ6lFrMATb3Bj6HWSAw
+	00uE6eCrqHofQTNooMoZIoeVzCsND5Vlu8H/2Wkm7lkp/rbDzDevRVnpOLt0Eq29mW4FUvoMitumU
+	mjhUnz3R+d/XU0i9+3ZA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZoFt-00000002N2L-27Zm;
-	Sat, 05 Dec 2026 11:48:41 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xZoKC-00000002NOZ-1WjE;
+	Sat, 05 Dec 2026 11:53:08 +0000
+Received: from mail-wr1-x42e.google.com ([2a00:1450:4864:20::42e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZoFp-00000002N1K-1y3r
+	id 1xZoK9-00000002NOE-31Eu
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 11:48:39 +0000
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B5965HN2256188
-	for <linux-arm-kernel@lists.infradead.org>; Sat, 5 Dec 2026 11:48:36 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=XiEEZBU43t62vcE91luiVW3i
-	uG0oBaEFkPZ6ESIuXjU=; b=ZVFqDWl7cLJTVonNs9qpDWDwAtqzkxLK/iVl0YzQ
-	FtHryKxAaM8ovj4PccyjHcMO+ayAkcMG8uFNoMWANJYtuBUCh/1GQaWpflRpZBmq
-	1A3q5d8ZlpBELpnB46zLVwadk48CH54oz1w6I9mXtTphnGnCRMTKRSatiqo6ytFT
-	l5uFxoM4YHRwAV7T4KGmyXSyrY5zzTfya6rgLx55IB/voWZhQrlSzIiAVFdmFRZE
-	QW6OEsOiQDUahjLORwsXm6ltz/AfBNjWx7/ZriWCeHrkNE+C7Yydj/ax0h6VwS3l
-	F1AZWEWGP6Uzg2gu05cF08ZyRunb74EwnRV69Y6B832PHg==
-Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjh0tmm-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Sat, 05 Dec 2026 11:48:36 +0000 (GMT)
-Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f0221e7bbaso288462e0c.1
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 05 Dec 2026 03:48:35 -0800 (PST)
+	Sat, 05 Dec 2026 11:53:07 +0000
+Received: by mail-wr1-x42e.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so1384152f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 05 Dec 2026 03:53:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796471315; x=1797076115; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796471583; x=1797076383; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=XiEEZBU43t62vcE91luiVW3iuG0oBaEFkPZ6ESIuXjU=;
-        b=e/1xioQQ6R8jOg1KAGAOpyKMcj79vVAMoO/XXEsR3U+KqWlxTrtpOOmUQuIrk6YxA6
-         pFt3nAnjNvBMPt9jC4Kh3yvWLHazX6o6QIWsvTu6fb++1/b2LyYr/zqdlLGA+PKrKnNr
-         nQjpL54OAQprNmuDBjJf0m+b+kxk28pk/d2aiTug0GuMA+BW7zSgtqTM3wv1f5qzGsj2
-         aPelxQjp85QFc0a+4/zYLTbKoEJRx53JTsrsdp2ceS4XU6KXrpB/bY7ls7PCmGNSNIH9
-         x9UkBTEWdNyw0cIo65dVteb7FStJuFsjONedzRcY1TqODdMJvIw3u1bYaZrzXJCXeUDk
-         VrOA==
+        bh=Z10iLhMdOiNnR4C5ARy3tEjNAAaQWCxQu9UkRBzYL5A=;
+        b=diYzBsUYAheU1OCeQGVjP7kY1jd0A2QsKtMdhPigdyTKvcTVkmL8KAQJ8ooBs5B6I3
+         N7ribYshVRXNp7zkcPoC3XRFLsgvBzP66u/qpxFZ2L8inNa6tgdMlKIcYSLe6I6Ecnns
+         JgZijS32sIfoJLa6ZKmEKEMqSEfDN0D1DTMFy9jW8eacykGP6rx2pYCucEcqKyA4l1nT
+         GJmfcDzL5g9TpgTYKKlu4GEsonyXx4qARnpVt1Q894KuuU1WKG7cnjdjjGwdjiRgE+PQ
+         XhAWTB+REcNN1dD/kz06EtEOe+5C2/YO5Ox5LxHlZrOairBchfN8pVzmke30xsI/ZV5Z
+         ywkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796471315; x=1797076115;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796471583; x=1797076383;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XiEEZBU43t62vcE91luiVW3iuG0oBaEFkPZ6ESIuXjU=;
-        b=dRh1mvuzbQSSdvWHqp8KBHAntavMrZBMt/Ygcz7mIFIIkOFVc9K734eu48TqgmdpQx
-         33RIeA17BA2e24sf/gDOaceaYUNUUFhS2NOFECkr5dhINYB/JLQmRbiIDuN03v7WPCsl
-         1u4H+99PwBgfk6SE10e9nZgcdV0bFsOjzAkqStl/PD95dFfuo0sx2EcrVItkm2SiW49V
-         EFhRTxBJeag8G7hCrW1ciWImTM9Z0FhNypkdzZR1WtYPTe2uG3LS4g498YUWOrrXwMr5
-         gdTIcov5IIHxkmqD3crhH/WMBzQbRXrEbFzYw5pgd2Yc+vY7pr+1GlAWO15ywQ7EJ2kD
-         Xl+Q==
-X-Forwarded-Encrypted: i=1; AL+hErEt+iRL4FGKyXM6yLW0+VTzanrRmiTEZAjLqsLiZpLdl174MZ+OdJQMk74aPZZAhPJrjPCGFam3L5RounvSGCnE@lists.infradead.org
-X-Gm-Message-State: AB4q+uGMk9Eb/G8X9MPmmzqSWfIFniP+aELF8qDqyB6+vyho6vUQbyGt
-	bPlAWbudeuCX+5O33p/8ovmh2qwlphnkDesjIe18RYTC5x+WroIiDCKJRFNPnzO6a5atm7IlOjb
-	7vVGZU0wDiYFDVAjIOCyJft+9PMRgLr5iu8kULcHK5b5sX317nc83gGmlhbXSVyLVyvwsdMVzJx
-	PEHQ==
-X-Gm-Gg: AZFdTZcQlrinZCnHt2m39dxkzw5ajNDcxarJSLE4JdJI/vM4vuPvjSvjd7wlTyk9CnC
-	bx2bVNkLn/1ti8BEQoGjVO84tSbskN0J7pTMC6XPgcdRGPvz/KTgGNj74jg3HkKzKIrce8Qzh8X
-	8CQNhUB1euZiqGuo0TQleQnUaMpqVA3pqO2vtpLAx7U4s1NRurGvHblzoDI+2p+PyHN1x2GzwxX
-	cQc2i4Hho+jSb7al3RIXEmz8LE/bi1TMc59FAaGlGLo/Er+Z7QvC00CGCCakMDJqVJsbBpaHb9M
-	3VqwWvGyVmgl3SKpOqAK3VBjg5hH7ToPzZiMlJeWwrHtCEZNw6rM3iI20A9SU2YnJhzSEB/92BL
-	YSToYDVvVEY5Nsv3UnJ2ElrFbsZxoiAe2ekDz4QGCHBqO59Z8fMNK3efITmiNqQ==
-X-Received: by 2002:a05:6102:3ec9:b0:7d0:6db8:dc43 with SMTP id ada2fe7eead31-7daec867f55mr4151916137.24.1796471314641;
-        Sat, 05 Dec 2026 03:48:34 -0800 (PST)
-X-Received: by 2002:a05:6102:3ec9:b0:7d0:6db8:dc43 with SMTP id ada2fe7eead31-7daec867f55mr4151882137.24.1796471313953;
-        Sat, 05 Dec 2026 03:48:33 -0800 (PST)
-Received: from localhost ([130.25.105.85])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfa05sm11474884f8f.35.2026.12.05.03.48.31
+        bh=Z10iLhMdOiNnR4C5ARy3tEjNAAaQWCxQu9UkRBzYL5A=;
+        b=WAGJM+ct68HR2PgaS5joLLOsq3jljer2koV+tKWVJMVHbmdoWrdIXH6tbBZ4jEHn1P
+         t8uAc3C/oLouPEU30z6QmCVHLiXWp/3Ihv0yViWDapIC+QD6wBLgTgcsQ3NwxdrZmg3t
+         YzTUQkA4cbu8B8TYTUQe/3MH7YaekAvHSC9/awKNT2E3vdodl+nhw9ZTMbHUr5W8kzKN
+         3LUpnEv7PiZ2HFBNXqPE8JD+gsptEYwVrymemsfTD07R3LtW0LhZaI5l26aLvPcu88fM
+         M1cl9dW1R1bVW2zANpXc1nyIvI/h9bsR/1XDx93JpkrZuXMl880x9vsQpRVf1FguDWfH
+         sK+Q==
+X-Forwarded-Encrypted: i=1; AL+hErEj+6EP/TPxkYr+7ZmtiMH3ESZurmtmkOyFEi/m4F4ZKfHIk5bFmdt3sAX8azf8nXlzlgrQFCW/eV+OfHvudLke@lists.infradead.org
+X-Gm-Message-State: AB4q+uGQ4UJWdsl6OGWW3LM43T+umfYc5CSRPJmrl6xYnuGSm2DfeLCg
+	RSmhM/1Uzxb6MueG8bOGHs77v4y/Df6RAV7LalrZNKKdxyGUwZvdBypA
+X-Gm-Gg: AZFdTZeQyAiO4IaOjxYoAyTAcZMR5o7+0vW2Ps6vplv4UGnfVcmGg6qiFgaB+gBkH7q
+	654aSzEimP47BT7SBo/Yb183hS6VmHo3IjbukuejmVVyAv0t+JSiK1XeiWhyOmfxlW9mILdrUBa
+	ISAscnXNitcOFkincrPBrF6C5RBZxofb8tkHj9Sl3Q1bIi7jbmzGtw3FJqUq14QDnwWE/OKtCRn
+	RoCU6Sc5HM9rsVx7Ffs7HfwW4ny1R1D3W/Dho78yQCfBQmsndnUE4K7YD4QSx07K50TS2h36yIi
+	nup3yKzSfuPGvcJ9ce1aAiGeZdz43RyFxW1NayYDwUE2Ufhjxw5Cy0+kltyTwoH17e/w4hUf6mT
+	p/n59wjLAfK88hCxS6RlIoRIRe8W6h4UnagksPMiHt4LOKDUrQur6+LBaPf0dT1RZSnyRbjk13F
+	GkmzNOI3QPgSuAQWhGX5HsfXDc2K1Hw6RwGeyf85H3Gh58n6eN/UegsWXi5Cew7M0fJoB0ocBQA
+	UQVVcZFyGlLsaF9akgT0cXrxFOtem7P90W4KNZrWoSnMJ5mw/P4SR9+KdZSSpFR3jsthmA5sfrS
+	6STN2wFxmCyOPFzcTzAAl/cj2VGEliXONmh2HJM3c8CImJhoUUdaqfqwsUcfiEkD
+X-Received: by 2002:a05:6000:25c3:b0:48e:7508:bc20 with SMTP id ffacd0b85a97d-4d1e291c3b1mr10926262f8f.2.1796471583113;
+        Sat, 05 Dec 2026 03:53:03 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0c9sm10496566f8f.28.2026.12.05.03.53.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 03:48:32 -0800 (PST)
-Date: Sat, 5 Dec 2026 12:48:31 +0100
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
-        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-        mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
-        ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
-        john.fastabend@gmail.com, sdf@fomichev.me, Jose.Abreu@synopsys.com,
-        boon.leong.ong@intel.com, horms@kernel.org, andrii@kernel.org,
-        eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
-        song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
-        emil@etsalapatis.com, ihor.solodrai@linux.dev,
-        matthew.gerlach@altera.com, boon.khai.ng@altera.com,
-        linux@armlinux.org.uk, willemb@google.com, netdev@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org,
-        nb@tipi-net.de
-Subject: Re: [PATCH net-next v14 2/5] net: stmmac: remove software VLAN tag
- stripping
-Message-ID: <axP6DyBA-92gZtO9@lore-desk>
-References: <20261204-stmmac-rx-mb-v14-2-5506796fd39e@oss.qualcomm.com>
- <179646788129.3146.10432733850677593398@kernel.org>
+        Sat, 05 Dec 2026 03:53:02 -0800 (PST)
+Date: Sat, 5 Dec 2026 11:53:01 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>, Jonathan Cameron
+ <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Nicolas Ferre <nicolas.ferre@microchip.com>, Alexandre Belloni
+ <alexandre.belloni@bootlin.com>, Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+ Maxime Ripard <mripard@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, u.kleine-koenig@baylibre.com,
+ linux-iio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
+Subject: Re: [PATCH v6 7/8] iio: adc: at91_adc: use HZ_PER_KHZ instead of
+ raw 1000
+Message-ID: <20261205115301.02c2a170@pumpkin>
+In-Reply-To: <axLTiX7d6VUKpopD@ashevche-desk.local>
+References: <20261203-at91-adc-v6-v6-0-bfa754299f54@gmail.com>
+	<20261203-at91-adc-v6-v6-7-bfa754299f54@gmail.com>
+	<20261204143302.3aa7b7ed@pumpkin>
+	<axLTiX7d6VUKpopD@ashevche-desk.local>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="77XUscDjRDU+qUOK"
-Content-Disposition: inline
-In-Reply-To: <179646788129.3146.10432733850677593398@kernel.org>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA0NiBTYWx0ZWRfXzVFGQ1BJGMyY
- xt+aDWUqmksw/lxJnd00MkpW/6TOc5cL2GKVPBGhjvo73ftQWcNbOUM3rj8+tZ0be/MnFT10HRG
- IIiNBsRYwdadO9cuMLvGMc7rOxivCJv0s18OtuO4BwyfAqrCe8NS34jZUEie7Lzf+Q1p4zCh2y/
- QuhmENqkmZrw98zXA9SbO8rIlEPMH+OURX5redotwqY+8vFSq/VjUP786OntpxZJm+52C26on3y
- RazO8e9v3hLvjWaX0/dkM72yQ0zybvqTsHOs//BG0P2OPV0BHe49QYIaq1ZNIg5HkCh45QWC3JD
- /JiuiuHLF4Yu2v3uWdWq5PckBSMSSiOwvFFhyWy13t5NZXQskaPyLj57QLWyn4J4l7wwKlqxCy2
- MGuH0MkVwp0sjVnTjVjdHs5KX8SOYnwcQ5DUT7aH+QJQN5+nBzJpNqoKGPxtwxnsg7iNRHhmJ0U
- sn/XtPt2RrCWobmVQyQ==
-X-Authority-Analysis: v=2.4 cv=NYpzRGD4 c=1 sm=1 tr=0 ts=6b13fa14 cx=c_pps
- a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=9R54UkLUAAAA:8
- a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=yYRB35bOVUg2bXbUDdYA:9 a=wPNLvfGTeEIA:10
- a=JzKZBT1h1_UQ6mc5CisA:9 a=hhpmQAJR8DioWGSBphRh:22 a=YTcpBFlVQWkNscrzJ_Dz:22
-X-Proofpoint-ORIG-GUID: xmjmmcBntWJya8ku0c48KJfGIF_2CRU7
-X-Proofpoint-GUID: xmjmmcBntWJya8ku0c48KJfGIF_2CRU7
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA0NiBTYWx0ZWRfXyk9TQnqbmP1s
- EICOZvF6DNM2iCVCyHT3r5pVNKcRh5v8qETP2qNtE50WW/XY3LDKab+1hmuHMOF9eUV5EHty/Rl
- QyCh7IRsjvrJizjeaj4kuH2V7NsfV/w=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-05_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 suspectscore=0 clxscore=1015 lowpriorityscore=0
- adultscore=0 priorityscore=1501 phishscore=0 malwarescore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050046
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_034837_686793_40246761 
-X-CRM114-Status: GOOD (  38.65  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261205_035306_060406_85CB6BAD 
+X-CRM114-Status: GOOD (  15.45  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -160,139 +112,39 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---77XUscDjRDU+qUOK
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Fri, 4 Dec 2026 16:51:53 +0200
+Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
 
-On Dec 05, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->=20
-> Critical: 0 =B7 High: 0 =B7 Medium: 1 =B7 Low: 0
->=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
->=20
-> - [Medium] With this patch, the PHY is allowed to stop RXC in LPI on
->   dwmac100/dwmac1000 and on DWXLGMAC builds that have no vlhash/vlins.
->=20
-> --
->=20
-> net: stmmac: remove software VLAN tag stripping
->=20
-> This removes the software VLAN stripping fallback in stmmac_rx_vlan().
-> stmmac_has_ip_ethertype() is reworked so it still recognises IPv4/IPv6
-> behind a single in-payload C-tag on RX. NETIF_F_HW_VLAN_CTAG_RX and
-> NETIF_F_HW_VLAN_STAG_RX are now advertised only on cores that actually
-> provide hardware RX VLAN offload.
->=20
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driver=
-s/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > index b3524d46863da..c429cb9e1ccbe 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
->=20
-> [ ... ]
->=20
-> > @@ -8282,15 +8255,15 @@ static int __stmmac_dvr_probe(struct device *de=
-vice,
-> >  	ndev->features |=3D ndev->hw_features | NETIF_F_HIGHDMA;
-> >  	ndev->watchdog_timeo =3D msecs_to_jiffies(watchdog);
-> >  #ifdef STMMAC_VLAN_TAG_USED
-> > -	/* Both mac100 and gmac support receive VLAN tag detection */
-> > -	ndev->features |=3D NETIF_F_HW_VLAN_CTAG_RX;
-> > -	if (priv->plat->core_type =3D=3D DWMAC_CORE_XGMAC)
-> > -		ndev->features |=3D NETIF_F_HW_VLAN_STAG_RX;
-> > -
-> > -	if (dwmac_is_xmac(priv->plat->core_type)) {
-> > +	if (stmmac_rx_8021q_offload(priv)) {
-> > +		ndev->features |=3D NETIF_F_HW_VLAN_CTAG_RX;
-> >  		ndev->hw_features |=3D NETIF_F_HW_VLAN_CTAG_RX;
-> >  		priv->hw->hw_vlan_en =3D true;
-> >  	}
-> > +
-> > +	if (stmmac_rx_8021ad_offload(priv))
-> > +		ndev->features |=3D NETIF_F_HW_VLAN_STAG_RX;
-> > +
->=20
-> [Severity: Medium]
-> Can this change let the PHY stop RXC in LPI on cores where it never could
-> before, with CONFIG_VLAN_8021Q=3Dy?
->=20
-> Before this patch, NETIF_F_HW_VLAN_CTAG_RX was set on every core. Now
-> dwmac100/dwmac1000 have no .vlan ops, and dwxlgmac2_vlan_ops has no
-> .rx_hw_vlan. On those cores without vlhash/vlins, NETIF_F_VLAN_FEATURES
-> is therefore empty by the time stmmac_phylink_setup() runs:
->=20
-> stmmac_phylink_setup() {
->     ...
-> 	if (!(priv->plat->flags & STMMAC_FLAG_RX_CLK_RUNS_IN_LPI) &&
-> 	    !(priv->dev->features & NETIF_F_VLAN_FEATURES))
-> 		config->eee_rx_clk_stop_enable =3D true;
->     ...
-> }
->=20
-> Because of that, RX clock stop is now on by default for dwmac1000 with EEE
-> and for DWXLGMAC without vlhash/vlins.
->=20
-> stmmac_set_rx_mode() still writes the MAC address, hash and frame filter
-> registers through stmmac_set_filter() with BH disabled. It does not call
-> phylink_rx_clk_stop_block():
->=20
->  *  FIXME: This may need RXC to be running, but it may be called with BH
->  *  disabled, which means we can't call phylink_rx_clk_stop*().
->  */
-> static void stmmac_set_rx_mode(struct net_device *dev)
->=20
-> If a multicast join, unicast address change or promisc toggle arrives
-> while the link is idle in LPI and RXC is stopped, can the hardware filter
-> end up out of sync with the software lists? One example is a missed IPv6
-> solicited-node multicast address, which would break ND until the next
-> set_rx_mode call.
->=20
-> The commit message acknowledges this window and says a dedicated
-> follow-up will fix it. That follow-up does not seem to be part of this
-> series. At the last commit of the series ("net: stmmac: rework stmmac_rx
-> to support XDP rx multi-buff"), stmmac_phylink_setup() still uses the
-> same NETIF_F_VLAN_FEATURES gate.
->=20
-> The patch also carries "Fixes: 534df0c1724b", so stable could pick it up
-> without the decoupling change. Could eee_rx_clk_stop_enable be decoupled
-> from NETIF_F_VLAN_FEATURES before this patch, or in the same series?
+> On Fri, Dec 04, 2026 at 02:33:02PM +0000, David Laight wrote:
+> > On Thu, 03 Dec 2026 19:30:11 +0200
+> > Abdelnasser Hussein <abdelnasserhussein11@gmail.com> wrote:  
+> 
+> ...
+> 
+> > >	adc_clk = clk_get_rate(st->adc_clk);
+> > > -	adc_clk_khz = adc_clk / 1000;
+> > > +	adc_clk_khz = adc_clk / HZ_PER_KHZ;  
+> > 
+> > That doesn't seem to be the correct name for the division.
+> > HZ_PER_KHZ is (named) for converting between Hz and kHz,
+> > but you are converting between MHz and kHz so it is worse than
+> > the literal 1000.  
+> 
+> Can you elaborate? adc_clk is in Hz, and dividing by 1000 (HZ_PER_KHZ)
+> we convert the Hz to kHz.
+> 
 
-As previously pointed out this issue is not introduced by this patch
-(CONFIG_VLAN_8021Q=3Dn) so I think it should be fixed with a dedicated patc=
-h.
+My brain hurts :-(
+I do just prefer the constants...
 
-Regards,
-Lorenzo
+David
 
->=20
-> --=20
-> Sashiko AI review =B7 https://netdev-ai.bots.linux.dev/sashiko/#/patchset=
-/20261204-stmmac-rx-mb-v14-0-5506796fd39e%40oss.qualcomm.com
-
---77XUscDjRDU+qUOK
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxP6DwAKCRA6cBh0uS2t
-rA0lAQC3jtqrB74JSCSdl5H4Yyf/cV2apCHmY9VfJ7JHt4BsGQD/bd969MIZF3BM
-+p6DXr+2a23eeHjeLjFKzxFc95IEaAU=
-=SJCx
------END PGP SIGNATURE-----
-
---77XUscDjRDU+qUOK--
 
