@@ -2,103 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4149D606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 07:35:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BD08606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 07:37:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=5EFyviUk;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0wn2weK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Gm1IHOie;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=arFVuZtF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Gm/NUiGfuUjNLTgJ02mZua6F7RnfxUj6Ga6r8OmuU4Q=; b=5EFyviUkdMVgQD3gCuOzP9QrOu
-	w3S8wDIMC9bJaTZDB3oBTqJf9/45UMRTRSeu3a9D8opwW+cD/4FkwoH/HgWfj4r6NGz2e8c4b3LJV
-	42g+v3O/mIX13xxBYZ8OPX0fUa8QsZZdY1eNLLWp6ZqkKLnj1AvpWp4xVLqUa9gUSfl1DByf6xuhB
-	EB3DJ/PY6hOL3VlRIVYgN2RUXhmlhoOqQFTNk0B1EWCdGnZ8zDpg228r0FBTWgH1DIKIkXDk3queP
-	hmTbmBOBpOBdSjnY17lx9Elf/5H+KYLhOLxVbfaJ8HiAaoCdAWIwuVQjHp1BxpASKD7pozJdPB0gc
-	7mgrOpVw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=CYvKDSXjoKvW5W1RHLm4ymcuSEMC3g9i9CH9Quqq3Ds=; b=Gm1IHOieF8TBVH
+	ukpO+KiEsvFGmedeY/4psd2ebv1Suw0lqrTOUDvVJQLanHVTekg8ImApQfwyQ3Uc23CxnZQWPVRxX
+	FjyU2c80tjFmj5LpehZfjwGZphn+NNZNdQaZdzovA1qMMRAPBs2VQghgQbQXWpxrkD+odpLUAT4Jl
+	wgQuDVmBB+6zxSXxVk6T8j0jKALJfbd6GUU6OzZb4SdOW290GI7dV/1HXIePG1aDx4/AuVHRxfEKR
+	/mUXfUnfgDNluPlH8Vfri6EjC/vMm98zUo9UKGJw3+3XXgCmidrITfQ358EY1sX+9N6aa3Y4Lntxv
+	BaW/qorTi7ApPGe6x+OQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZkIG-0000000279U-1SOQ;
-	Sat, 05 Dec 2026 07:34:52 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZkKB-000000027dM-3dhb;
+	Sat, 05 Dec 2026 07:36:51 +0000
+Received: from [113.46.200.218] (helo=canpmsgout03.his.huawei.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZkIE-00000002794-31w4
+	id 1xZkK5-000000027cH-2vdQ
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 07:34:50 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 20F6D40350;
-	Sat,  5 Dec 2026 07:34:50 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796456090;
-	b=oeh+d6Gua7POwUOzdUhFD6hnxEqyJZBeoGZBS9idFX4Us9HNG/Xv+Ds49un2jVEQcl+X
-	 9V2J0ZkO11pzOW9vbUmohJ3z/pfUm3DsYbS9lb7HW4TTZfiix8oXCuZTH5FD6uoJ0RocH
-	 m4APlkzsowjep62cmiOr5Jafpg71F4Z1Lq2iC1eB8fNqvlpidlLU1kJnS/d+Dz3l0ZOK0
-	 FlDD9WWvTlqJHRC5G2VTVikf/JVh1aX656aPeKsR9+MFRmTvwLF0wga8x5qK21ww+YFTj
-	 8yHLsz0pbVT6s5Fgj6oPH2ad6VY1NJq5Y6ramREx+TgY+VDHRUgPM4sXw+NleD8be2g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796456090;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Gm/NUiGfuUjNLTgJ02mZua6F7RnfxUj6Ga6r8OmuU4Q=;
-	b=T2pMyJ70W7R3wvijtl09xC32MMXikxbDHzond0BS8Iw6NUqRtv3vK2Tij7mhFPiVsMgO
-	 tvg6ibnRCCcpCAaGSMsLAol1kG4qTmoVC0RNJ4m7TMPbgrCrzpFTARZ09AhnD7FxyxVAG
-	 Ed1lGg4cMvw6gKPJLjO9hyUnpb023BO5ZbYQDLV/TO0lKQS7W6Ghk2YtVoL/g8L6u+D29
-	 oBGJBWGRijyNkxINMchsP/9eypWpkCfxIMFget1wgswdwj9r0D4UrDvbej4DSzexvYnsL
-	 8wGf7eWpOOmOZ+ty/4pyNdWzYs5vIREPf8EdY7IFhU3mPHGaArRIpDZCcJFFKreR91g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 39BDD1F00A14;
-	Sat,  5 Dec 2026 07:34:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796456090;
-	bh=Gm/NUiGfuUjNLTgJ02mZua6F7RnfxUj6Ga6r8OmuU4Q=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Z0wn2weK81nHNBspvy9pljFRPMeQYN4QTRfNcQkBxSb1D04aX2dIbRcShqRkjajQq
-	 zLoPuxSpaXN7mG+i4QoJI3QcJUuG6r031pk9Tkmyz+UF7LhpCFHpORoGG746xJrWt3
-	 hQk2zgzf8iNh4MazAdVG85stT0hvedCQs0oo0UUyccz4OQ5S7P+ChkSJ4WfO8SCe4Y
-	 oMo26p/8xdlLD4cW9ZZWXaZBZ5qT6KHTaF3ZKHCPFSjuhGaIzgPl/XwAQAokQR31TP
-	 yeBQDIm3ALgzSKyeegPzTkmWLB98OTp2MiOq2g7lIx+y8t9tCTsRoffWwlDPo2sdpH
-	 g+KNPAPJaIwnQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BDFE65020A;
-	Sat,  5 Dec 2026 07:34:48 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Sat, 05 Dec 2026 10:34:49 +0300
-Subject: [PATCH v8 3/3] MAINTAINERS: Add Cortina Systems CS7542 RTC support
+	Sat, 05 Dec 2026 07:36:50 +0000
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=CYvKDSXjoKvW5W1RHLm4ymcuSEMC3g9i9CH9Quqq3Ds=;
+	b=arFVuZtFseBVYXtcX9zeojWwmoHxJ3Kv3HyFV7PoBRpMOKJ1gFvcmsUpGZq1M7W/Osh1WlLVV
+	s6uNnDP/4BLwL6AAXanLsGZMjscDm27kupvDIHw26YVyAxvOS9YTSF2Oe5MYKpZrnYVwUkN0/LV
+	S2IUs85yu1QM7aKlWRI7sJM=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jhKrj2h5kzpStk;
+	Sat,  5 Dec 2026 15:35:01 +0800 (CST)
+Received: from whupemo200004.china.huawei.com (unknown [7.152.184.18])
+	by mail.maildlp.com (Postfix) with ESMTPS id 5FDE920333;
+	Sat,  5 Dec 2026 15:36:21 +0800 (CST)
+Received: from [10.67.120.233] (10.67.120.233) by
+ whupemo200004.china.huawei.com (7.152.184.18) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Sat, 5 Dec 2026 15:36:18 +0800
+Message-ID: <ca0fb25c-4942-4bda-99af-a052b83ea667@huawei.com>
+Date: Sat, 5 Dec 2026 15:36:17 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-b4-cs7542-rtc-v8-3-b3ee34c6cac8@gmail.com>
-References: <20261205-b4-cs7542-rtc-v8-0-b3ee34c6cac8@gmail.com>
-In-Reply-To: <20261205-b4-cs7542-rtc-v8-0-b3ee34c6cac8@gmail.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796456087; l=866;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=I7qIYAh4s+zkg3kLOSP9Nag13EmnEMz0ZLmVGnNes8s=;
- b=6vqevMf9vP6rpplNP1X+JmpMSLbdjt2mVur/1eVonYWj7nFfSfLVyoC5xe7uxL+z1gm9KpiY2
- U9HC4pTPs13C2OO68JTOKFJtS7F26ch3c7He0ImDaL90eAaNTDAgka4
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/8] Enhance TLP packet decoder with field-level
+ parsing and versioning
+To: Suzuki K Poulose <suzuki.poulose@arm.com>
+CC: <rostedt@goodmis.org>, <mhiramat@kernel.org>,
+	<mathieu.desnoyers@efficios.com>, <corbet@lwn.net>,
+	<skhan@linuxfoundation.org>, <bhelgaas@google.com>, <yangyccccc@gmail.com>,
+	<jic23@kernel.org>, <john.g.garry@oracle.com>, <will@kernel.org>,
+	<james.clark@linaro.org>, <mike.leach@arm.com>, <leo.yan@linux.dev>,
+	<peterz@infradead.org>, <mingo@redhat.com>, <namhyung@kernel.org>,
+	<mark.rutland@arm.com>, <alexander.shishkin@linux.intel.com>,
+	<jolsa@kernel.org>, <irogers@google.com>, <adrian.hunter@intel.com>,
+	<wangyushan12@huawei.com>, <wuzongyu1@huawei.com>,
+	<linux-kernel@vger.kernel.org>, <linux-pci@vger.kernel.org>,
+	<linux-perf-users@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-doc@vger.kernel.org>, <linuxarm@huawei.com>,
+	<prime.zeng@hisilicon.com>, Arnaldo Carvalho de Melo <acme@kernel.org>
+References: <20260908140509.2485649-1-liusizhe5@huawei.com>
+ <aqB37YCMUYKodo3N@x2> <4019452b-b25f-4c17-bc5c-570a28782bf1@huawei.com>
+ <8b654253-c79d-46cf-9f80-220d36ec3226@arm.com>
+From: Sizhe Liu <liusizhe5@huawei.com>
+In-Reply-To: <8b654253-c79d-46cf-9f80-220d36ec3226@arm.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ whupemo200004.china.huawei.com (7.152.184.18)
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261204_233646_468313_11B2C1D1 
+X-CRM114-Status: GOOD (  32.17  )
+X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,47 +88,199 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: filipp.dunsky@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+On 2026/12/1 0:03, Suzuki K Poulose wrote:
+> Hi Sizhe,
+> 
+> On 11/09/2026 07:41, Sizhe Liu wrote:
+>> On 2026/9/9 5:02, Arnaldo Carvalho de Melo wrote:
+>>> On Tue, Sep 08, 2026 at 10:05:01PM +0800, Sizhe Liu wrote:
+>>>> The original hisi-ptt-decoder only prints raw hex values with
+>>>> generic field names for DW0/DW1/DW2/DW3, without classifying TLP
+>>>> types or decoding DW0/DW1/DW2/DW3 fields according to the hardware-
+>>>> defined packet format.
+>>>>
+>>>> This series enhances the HiSilicon PTT (PCIe Trace and Tuning) packet
+>>>> decoder in perf tool to provide detailed field-level parsing of TLP
+>>>> headers based on message type, and adds a versioning mechanism for
+>>>> backward compatibility both in hisi_ptt driver and perf tool.
+>>>
+>>> Series is sashiko clean by now, has a Reviewed-by, but it touches both
+>>> kernel and tools, I wouldn't have a problem if it was processed by whoever
+>>> maintains the kernel part.
+>>>
+>>> - Arnaldo
+>>>
+>>
+>> Hi Suzuki,
+>>
+>> The series is now Sashiko-clean and has Reviewed-by tags. It touches both
+>> driver and tools. Arnaldo is fine with the tools part. Would you mind
+>> reviewing the driver part and picking it up through your tree if it looks good?
+>>
+>> If there are any changes needed, please let me know.
+>>
+>> Link: https://lore.kernel.org/all/20260908140509.2485649-1- liusizhe5@huawei.com/
+> 
+> I ran AI review and it came up with the following. Now, I am not an
+> expert on the topic, so take it with a pinch of salt. Please could
+> you take a look ?
+> 
+> For patch "perf hisi-ptt: Add field-level parsing for header DW0/DW1/DW2/DW3"
+> 
+> 
+> Under the documented TLP layout, MRd requests with TH=1 carry a steering tag in DW1’s low byte. Both new printers interpret this as byte enables. A synthetic request with DW1=0x123456a5 produces:
+> 
+>       Tag<7:0> 56 Last DW BE a First DW BE 5
+> 
+>       It should report ST<7:0> a5. I reproduced this with both trace formats. Related cases include MWr with TPH, where the tag field carries ST, and AtomicOp requests, whose byte-enable fields are reserved when TH is clear. The decoder needs to retain TH
+>       and select the appropriate interpretation. See PCIe 6.0, §2.2.7.1 (https://courses.cs.washington.edu/courses/cse470/26sp/readings/PCI%20Express%20Base%20Specification%20Revision%206.0.pdf)
+> 
+That's right, in non-flit mode, the mapping of ST[7:0] is different
+for Memory Requests. Per PCIe r7.0 sec 2.2.7.1.1 fig 2-43 and fig 2-44,
+The Steering Tag (ST[7:0]) reuses the Byte6 (Tag[7:0]) position
+in Memory Write Request Header; The ST[7:0] reuses the Byte7
+(Last DW BE & First DW BE) position in Memory Read, DMWr, and AtomicOP
+Request Headers.
 
-Route changes to the CS7542 calendar clock driver and binding
-to their subsystem mailing list and the platform maintainer.
+I think it's ok for this patch series, because there is a more general
+representation of Memory Request Headers, per PCIe r7.0 sec 2.2.7.1 fig 2-36
+and fig 2-37.
 
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
----
- MAINTAINERS | 7 +++++++
- 1 file changed, 7 insertions(+)
+AI brought up something worth optimizing, a more detailed division for
+Memory Requests of TPH scenario. I will consider it as the next patch work.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 44540a1eb2..e7f97fb962 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -2949,6 +2949,13 @@ F:	tools/perf/tests/shell/coresight/*
- F:	tools/perf/util/cs-etm-decoder/*
- F:	tools/perf/util/cs-etm.*
- 
-+ARM/CORTINA SYSTEMS CS7542 RTC
-+M:	Fil Dunsky <filipp.dunsky@gmail.com>
-+L:	linux-rtc@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/rtc/cortina,cs7542-rtc.yaml
-+F:	drivers/rtc/rtc-cs75xx.c
-+
- ARM/CORTINA SYSTEMS GEMINI ARM ARCHITECTURE
- M:	Hans Ulli Kroll <ulli.kroll@googlemail.com>
- M:	Linus Walleij <linusw@kernel.org>
-
--- 
-2.53.0
-
+Regards,
+Sizhe> 
+> 
+> Here is a test that it generated :
+> 
+> $ cat decoder-test.py
+> 
+> # SPDX-License-Identifier: GPL-2.0
+> import pathlib
+> import random
+> import subprocess
+> import sys
+> 
+> root = pathlib.Path(__file__).resolve().parent
+> 
+> def decode(binary, words, pattern, header):
+>      args = [str(root / binary), str(words), str(pattern)]
+>      args += [hex(n) for n in header]
+>      return subprocess.check_output(args, text=True)
+> 
+> rng = random.Random(12345)
+> for words in (4, 8):
+>      for _ in range(32):
+>          header = [rng.getrandbits(32) for _ in range(4)]
+>          before = decode("decoder-baseline", words, 0, header)
+>          after = decode("decoder-current", words, 0, header)
+>          assert before == after, (words, header, before, after)
+> print("PASS: legacy output matches origin/next for 64 pairs of packets")
+> 
+> # PCIe memory read with a TPH Steering Tag (TH=1), not byte enables.
+> for words in (4, 8):
+>      head0 = (1 << 22) if words == 4 else (1 << 16)
+>      output = decode("decoder-current", words, 1, [head0, 0x123456a5, 0x1000, 0])
+>      (root / ("tph-" + str(words) + "dw.txt")).write_text(output)
+>      print("TPH example:", words, "DW:", output.splitlines()[1 if words == 4 else 2].strip())
+> 
+> # AtomicOp FetchAdd: byte enables are reserved when TH=0.
+> for words in (4, 8):
+>      head0 = (2 << (30 if words == 4 else 29)) | (0xc << (25 if words == 4 else 24))
+>      output = decode("decoder-current", words, 1, [head0, 0x12345600, 0x1000, 0])
+>      (root / ("atomic-" + str(words) + "dw.txt")).write_text(output)
+> print("Saved TPH/AtomicOp reproducer output.")
+> 
+> if "--fixed" in sys.argv:
+>      count = 0
+>      for words in (4, 8):
+>          for fmt in range(4):
+>              for typ in range(32):
+>                  h0 = (fmt << (30 if words == 4 else 29)) | (typ << (25 if words == 4 else 24))
+>                  header = [h0, 0x123456a5, 0x1000, 0]
+>                  old = decode("decoder-current", words, 0, header)
+>                  new = decode("decoder-fixed", words, 0, header)
+>                  assert old == new
+>                  if typ not in (0xc, 0xd, 0xe) or fmt < 2:
+>                      assert decode("decoder-current", words, 1, header) == decode("decoder-fixed", words, 1, header)
+>                  count += 1
+>      for words in (4, 8):
+>          for fmt, typ in ((0, 0), (1, 0), (2, 0), (3, 0), (2, 0x1b), (3, 0x1b), (2, 0xc), (3, 0xc), (2, 0xd), (3, 0xd), (2, 0xe), (3, 0xe)):
+>              for th in (0, 1):
+>                  h0 = (fmt << (30 if words == 4 else 29)) | (typ << (25 if words == 4 else 24)) | (th << (22 if words == 4 else 16))
+>                  out = decode("decoder-fixed", words, 1, [h0, 0x123456a5, 0x1000, 0])
+>                  line = out.splitlines()[1 if words == 4 else 2]
+>                  if th and typ == 0 and fmt >= 2:
+>                      assert "ST<7:0> 56" in line and "Tag<7:0>" not in line
+>                      assert "Last DW BE a First DW BE 5" in line
+>                  elif th:
+>                      assert "ST<7:0> a5" in line and "DW BE" not in line
+>                  elif typ in (0xc, 0xd, 0xe):
+>                      assert "Reserved a5" in line and "DW BE" not in line
+>                  else:
+>                      assert "Last DW BE a First DW BE 5" in line
+>      print("PASS: candidate fix, 48 TH/type/width cases and", count, "compatibility cases")
+> 
+> 
+> 
+> 
+>>
+>> Thanks for your time!
+>> Sizhe
+>>
+>>>> --- Changes in v4: - Add missing space in hisi-ptt.rst (Sashiko). -
+>>>> Widen the pattern bit field in struct hisi_ptt_trace_ctrl (Sashiko). - Add protocol defined TLP header length parsing in patch 05/08. -
+>>>> Add MRd and DMRr message types parsing in patch 05/08. - Add comment
+>>>> for enum hisi_ptt_pkt_msg_type in patch 05/08. - Add DW0 and DW1
+>>>> fields analysing in patch 06/08. - Refine bit-fields parsing of DW0/
+>>>> DW1/DW2/DW3 based on different requests in patch 06/08. - Refine the
+>>>> description of pattern=1 in the document in patch 07/08. - Extract
+>>>> the bit-field printing of v1 version into functions in patch 08/08. -
+>>>> Link to v3: https://lore.kernel.org/linux-
+>>>> pci/20260903075241.1445338-1-liusizhe5@huawei.com/
+>>>>
+>>>> Changes in v3: - Add explicit inclusion of <stdbool.h> (Sashiko). -
+>>>> Make patch 07/08 apply cleanly to mainline (Yushan). - Pick up the
+>>>> reviewed-by tag (Yushan). - Link to v2: https://lore.kernel.org/
+>>>> linux-pci/20260827140442.2031128-1-liusizhe5@huawei.com/
+>>>>
+>>>> Changes in v2: - Split patch 01/10 and patch 02/10 from series v1
+>>>> into independent patch series for backporting (Bjorn). - Use bitwise
+>>>> operations instead of C bitfields for cross-platform cases (Sashiko).
+>>>> - Add `pattern` parameter in hisi_ptt driver for layout
+>>>> compatibility. - Link to v1: https://lore.kernel.org/linux-
+>>>> pci/20260604075005.2219785-1-liusizhe5@huawei.com/
+>>>>
+>>>> --- Sizhe Liu (8): perf hisi-ptt: Abstract trace data buf and offset perf hisi-ptt: Complete the field names for 4DW and 8DW packets perf
+>>>> hisi-ptt: Extract the raw data printing part perf hisi-ptt: Merge
+>>>> 4DW and 8DW HEAD0 printing perf hisi-ptt: Add parsing of supported
+>>>> message types and proto length perf hisi-ptt: Add field-level
+>>>> parsing for header DW0/DW1/DW2/DW3 hwtracing: hisi_ptt: Add pattern
+>>>> PMU config for trace format selection perf hisi-ptt: Pass pattern
+>>>> version to decoder for compatibility
+>>>>
+>>>> Documentation/trace/hisi-ptt.rst              |  26 +- drivers/
+>>>> hwtracing/ptt/hisi_ptt.c              |  25 +- drivers/hwtracing/ptt/
+>>>> hisi_ptt.h              |   4 + tools/perf/arch/arm64/util/hisi-
+>>>> ptt.c         |  18 + .../hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
+>>>> | 593 ++++++++++++++++-- .../hisi-ptt-decoder/hisi-ptt-pkt-
+>>>> decoder.h   | 241 ++++++- tools/perf/util/hisi-
+>>>> ptt.c                    |  51 +- tools/perf/util/hisi-
+>>>> ptt.h                    |   9 +- 8 files changed, 872
+>>>> insertions(+), 95 deletions(-)
+>>>>
+>>>> -- 2.33.0
+>>
+> 
 
 
