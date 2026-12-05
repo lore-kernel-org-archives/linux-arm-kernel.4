@@ -2,98 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B0F0606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 06:40:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79135606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 06:51:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WtNC1x5e;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CvjNsoX6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XweAQHQL;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ToAPlU+6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BWxhzDUuEapzHv348rvIIcraL6BsUm2/pbowmnBmNME=; b=WtNC1x5eIMmnL9lVug+or4WA57
-	DhmBL4GbmN+AqMAsFyCssJl1J7FnhwwfFAflpW6OSa7FYBnaz7ZiGdtE5JEm/i2kdRPRSL0AkYwb9
-	hBOng5xqYIaMjKgYPFNLFPNR8+2XwFO0EvYrbkSWifuSAFc+z3kIpA4m+d3dHcz3RkUj5bIrCSJhZ
-	iy0T/AdEEuh8bVCCfNHPbRmeFW5JGI3/A8ULjJKuW2L1fp+srvfnFKPZuFVnt9i30Jfiq3OVQCaBY
-	T9VPcxP4XCULM8/ASRgImEi6B7a/9CO51Wxjg42iG3ZUNIiTp8AF6obAv25iN8ShWAQ+C1UV+QIpV
-	gBhVSh5Q==;
+	bh=7XCr+AB8Wyt/T6nh/NfW64s7inyX1/OmGgJtK6XuKwA=; b=XweAQHQLkBLXs41SXGR+kEnS/7
+	8ilYg7wptQCWI49Du9MCXY89Byp0xFLKWvV+YEilECp8IwlI4j42rik+qshCBceLyjb2NHWHX4Ujb
+	kInLALXBkBYpHCnTnwt4IGhp85XqZjTKPpSE5ZEDJssaRw9yTES4CaG7CtRczlZ9D1TYpEegrD4GE
+	+l6cAZPHJQxDSQYkAJVVotaAoShsk6i1haHKjvH4BuZKmaGw0wO3+3rQgF5efmm4ZI1RsvMAr03Tt
+	CtUFo/+67lBUPROfzwB4mJI9MBPrygFbn8LMohKkyFaxCFxrPbqgDbEuUmIqqoUBpNrbJX5VEY6wg
+	p1u4iUog==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZjRd-000000024r8-0Wd1;
-	Sat, 05 Dec 2026 06:40:29 +0000
-Received: from mail-dl1-x1231.google.com ([2607:f8b0:4864:20::1231])
+	id 1xZjcG-000000025W6-2fjO;
+	Sat, 05 Dec 2026 06:51:29 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZjRa-000000024qP-3W6A
-	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 06:40:28 +0000
-Received: by mail-dl1-x1231.google.com with SMTP id a92af1059eb24-170135e43c7so3940496c88.0
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 22:40:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796452826; x=1797057626; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BWxhzDUuEapzHv348rvIIcraL6BsUm2/pbowmnBmNME=;
-        b=CvjNsoX6iIs4vSYMN0sgaDn38BTbyOPdPn4zlIfPZsxdPDbG/HU8gDS/4e6FP1OjmF
-         u+0WPeqkwtyG5xhlGLp9B5QQIbXQxkv1bV1feupJ4TYX31BE5Zvb9921M7VyD188/luU
-         nVbyYyk0nZcxr+2GNmDKUcSbLUMcaPvJjWL+26g/jyPtvDj2CORlGXNVAE8E2uK5ELmA
-         W7hvoh+yapiI2VU1FIpT6CHCg/7wi61Q0NcPtOj8I/JTT50g6O15BflW1MCyGDjxxCR9
-         Z+fyxDP2cSnWhR2LD+QmD/a8zd1qjL5lIbHo/wosH1U59n0ItTlh3mNxZvMPrKRC4sjA
-         OArg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796452826; x=1797057626;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BWxhzDUuEapzHv348rvIIcraL6BsUm2/pbowmnBmNME=;
-        b=ym8QKfmElU/FJnAGTeZbJS7ZYZE1ZvyZ9db0xWdpzdr6G6ApAFMRzQinQxynBvpa8+
-         ceMpnSDQIf4X3O6u+olyp+D+ervAUvKFX81LsEDPq+xnlXptUMU7ynbGeMtdDzUnkkZP
-         QPU0EhiQzyY6ImAH0AFFfOqi+YH87cuC/3tTClp1VQinxWqg4gFypHGbrm3QzXdqi8E0
-         A7RLUjPt/g2vEnM6EnCwybyO/t7M7ZLzQaPCdtkQkqQYtzhqPBICaalUxyFD98VYp2Un
-         YpbdnAzFO8UEnTncHJgUxmJvkcq+meLJYknsMDfJ4PHBUt1Ne/ClLXptQGyInH+5mc+I
-         F0Sw==
-X-Forwarded-Encrypted: i=1; AL+hErF8DMUL5M4HmP5FHNtAYJEMcvKxl80t6nn5P4xoVvlDYpEO0eLMG93WZp0LqbNevn6AC0frQDZGZ4H8k94USH1z@lists.infradead.org
-X-Gm-Message-State: AB4q+uEdknTVE1KpWBCUSho6+UYE4ZEHPnQzSwlYtc6ChibnEaWPe99H
-	8t6TzMfPk3n2GDwrUuaK8VQQYdQzcBTsEXXlm46mN4OCm6FWY58jtrzR
-X-Gm-Gg: AZFdTZf7xcXKAQc4eOlGvXLOUtxuecr5CV9ChD4PLKCFXlrtuHEsK1Wtc3QgAw3PSB5
-	X1/dhA9zePs5Sm4LIZoRZfnIQpVowmYogi9afxj9ypdfljj37076mmWGh6lTlsia6re/0Z8hzhH
-	Yc+ybGsn1NPrYmnEuw2NhQZmRJmVSnd9WWM3PsMo69zqvZKHs0aOAUsUZwjWk12ynNlojSCajju
-	wyxA65dzLmKUcaduqoMYysy9ZhsXpzhV/wgKR7UT/L+mw5LR0FX668BNym4fkGJi24yObrNTHZv
-	RQ09o6uJEY+vFUC/kVuFteZ58H8NC1D1B5IYBeyI0IIw/mGlnkavAxdnS2qQBcoc/p/p/1SgYLA
-	cQvIqMo9zwFq68p81eb0T/kp0Y3gQSjaB1k0HKFt3O56830WJlTgWuW+tE6W9p9YY+N+l7W0gwt
-	3u6pba24nO32IQqNlFwZJ2LeDhVLejXKcabiSjszhX9i9WYO6axYL9rZ3lCV/3Lnbwwrj//1EWN
-	7B+mV99dstjIMK0GMUgLhMMLZs+iRFf1ZRVgsnKlfyO6Pha4GHbx1vRsNMDEt0dKBQlrjvDR8Lp
-	wkOKUVuKG5+WnbpoiZVbm2EXUcZla4/Xqvy4uIEUlOwbJmp10eQBdtZuxYb8CXyIlVKH
-X-Received: by 2002:a05:7301:d805:b0:36d:3c0f:cc6f with SMTP id 5a478bee46e88-38751fc94b6mr4240814eec.3.1796452825882;
-        Fri, 04 Dec 2026 22:40:25 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875221a4a3sm14766308eec.24.2026.12.04.22.40.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:40:25 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Heiko Stuebner <heiko@sntech.de>
-Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	stable@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] clk: rockchip: Skip PLL lock wait when GRF regmap is unavailable
-Date: Fri,  4 Dec 2026 22:40:16 -0800
-Message-Id: <20261205064016.2525825-1-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	id 1xZjcE-000000025VM-4ANZ;
+	Sat, 05 Dec 2026 06:51:27 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id BBA4B410BD;
+	Sat,  5 Dec 2026 06:51:26 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796453486;
+	b=K8VsX2WPvrz38mB1QcZtrJPpql4oXZVZwHiEcxa2ucdquA74z4YXvqHTKHT/cLa//e0h
+	 4aE6A5aWH5G/6S7aJjLci1dAoknU1l2Ke8oaoqYUsB+L7E09/4DEJnAwPBuOoC7V1Z78m
+	 XqiioLw9H1bZoiUspjgrQnjdh8GVMvhGtkP3tdfmYwbpd4IhoV25H4trG9IJf1Y3wH+5K
+	 bKT6hYM5qe9mX5w4U0o3eBbAFnIKqa0ibBsrZ3FEslTVtEumCTKsy0LmL37fGYu6DBPUO
+	 FanjHcRwaNA6lEV+r8+TjiBymw0sWCZEzK6HXLcTji4Y18vy+DBL4ASs4N2iK8fkouA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796453486;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=7XCr+AB8Wyt/T6nh/NfW64s7inyX1/OmGgJtK6XuKwA=;
+	b=mNvZbp6rE/sExCBtG9HNybn/UhCku1tgLcn32Wpoep9b5VM8JQMf+CISsPXWWWONIjer
+	 UCTVnU6+90oU5N7gGbiWtZrHz2u3sxbxpwdOy56XcMktgoTrWVfXMslm0tVGpNknkrOni
+	 JsSQBLePCcVR4UUL5sKfdXyo8lEwIARBcOT6Clzvchx2Kn/zf9RN7cV8XWAdhTUchV53x
+	 X5batfXKx/rIiOMVaBFW/AdHzmTvy/8Onsp3Q5dmb463Ug3irJwIeBrfFdIGxQlIbO3mA
+	 UXh+H3uR2/eW1wiFgwSE5TAYEVhFFTQK8kd09jiEVVf5hPLuy9jy6jROKdp5fxDW8Gg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id BDBE81F0092B;
+	Sat,  5 Dec 2026 06:51:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796453486;
+	bh=7XCr+AB8Wyt/T6nh/NfW64s7inyX1/OmGgJtK6XuKwA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ToAPlU+6gYO7xm61Fk3QFZe/PF2xCUDn02NE+y9PnTNEbZOOCwm5bEzYWR9M/kMPO
+	 GV8AHhpC4fZjHVCFsdA6m1m8nlpClli3TBjB06IgZzDdUDImtfEbHwemMFpSpoab4C
+	 UKg0zH0iHq8TvD7ZwXN2W1Wivavsa2qfoppfjpH1N+HsNCdzK3OSzNwVAaz6bU5zGx
+	 Esjme+7txGDT66u3DsfHYiY1ufXynt84qO/crGJV/j3DkM1/0Xa+7iNH2lLN0hmVwd
+	 Ftel06B8dVloN32tCkCGQ+w1d/pkEK+EbbT9mjVyh5aocGzh8j3vJGy3NEfVZU8R15
+	 s3n99ZPPgBlHQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 51BF7501DD;
+	Sat,  5 Dec 2026 06:51:25 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Sat, 05 Dec 2026 06:51:24 +0000
+Subject: [PATCH v6 1/2] media: verisilicon: Don't report VDPU2 decoder
+ errors as success
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_224026_927156_5215F6EB 
-X-CRM114-Status: GOOD (  15.73  )
-X-Spam-Score: -1.8 (-)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-vdpu2-errreset-v6-1-efd43e527e33@gmail.com>
+References: <20261205-vdpu2-errreset-v6-0-efd43e527e33@gmail.com>
+In-Reply-To: <20261205-vdpu2-errreset-v6-0-efd43e527e33@gmail.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, Jonas Karlman <jonas@kwiboo.se>, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Arun Iyengar <aiyengar1990@gmail.com>, stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796453484; l=1243;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=okAdGBzDDvsWDal+BkwV5SPJdb9yOgolroK8C/ZQV9g=;
+ b=CQIxlZYoSh9QF8DiowJ+fZ5KlIcPIu4hXxMVv84XoTWE8zF+/uWbfTVstsu5tP5Mmer6bRVyP
+ 92vOIGoejp2CDygIBg5FA3cn2CEn2vaHriDbwpsSMde2hwDMx16uJVc
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,68 +113,48 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: aiyengar1990@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the DT node for a CRU has no rockchip,grf phandle,
-syscon_regmap_lookup_by_phandle() stores an error pointer in ctx->grf.
-For rk3066-type PLLs the registration code then selects the no-rate ops.
-Those ops still install the .enable callback. rockchip_pll_enable()
-calls rockchip_pll_wait_lock(), which passes the error pointer to
-regmap_read_poll_timeout().
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-The only way to reach this state is a DT error, so the harm is limited
-to robustness against a broken DT. Add an IS_ERR() check on the GRF
-regmap in rockchip_pll_wait_lock() and return 0 when it is missing.
-Without the GRF the lock bit cannot be polled, so the PLL is assumed to
-lock after the powerdown bit is cleared. The set_rate path that also
-uses the GRF is already excluded by the ops selection.
+The VDPU2 interrupt handler completes the job as done whenever the
+decoder raised an interrupt. DEC_IRQ is set for every interrupt,
+including timeouts, bus errors and stream errors, so failed decodes
+are returned to userspace as valid frames.
 
-This was found by an LLM-based audit that checks code against the rules
-stated in kernel comments.
+Check the picture ready bit instead, as the G1 handler does.
 
-Fixes: 90c590254051 ("clk: rockchip: add clock type for pll clocks and pll used on rk3066")
+Fixes: 879dee56a40c ("media: rockchip/vpu: Add MPEG2 decoding support to RK3399")
 Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
+ drivers/media/platform/verisilicon/rockchip_vpu_hw.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Notes:
-    This was found by an LLM-based audit, part of research at UCSB SecLab.
-    An LLM turned a kernel comment into a rule, and three LLM votes checked
-    the code against it. The fix and changelog were drafted with GLM-5.3 and
-    checked against the source with Claude Opus 5.5. I reviewed the patch
-    and take responsibility for it.
-    
-    Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
-    clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
-    reproducer. I do not have this hardware.
-
- drivers/clk/rockchip/clk-pll.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/clk/rockchip/clk-pll.c b/drivers/clk/rockchip/clk-pll.c
-index d371c66800df..88bced1915e6 100644
---- a/drivers/clk/rockchip/clk-pll.c
-+++ b/drivers/clk/rockchip/clk-pll.c
-@@ -95,6 +95,9 @@ static int rockchip_pll_wait_lock(struct rockchip_clk_pll *pll)
- 	unsigned int val;
- 	int ret;
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+index 614d54e3a8ef..5784140f729f 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
+@@ -392,7 +392,7 @@ static irqreturn_t rockchip_vpu2_vdpu_irq(int irq, void *dev_id)
+ 	u32 status;
  
-+	if (IS_ERR(grf))
-+		return 0;
-+
- 	ret = regmap_read_poll_timeout(grf, pll->lock_offset, val,
- 				       val & BIT(pll->lock_shift), 0, 1000);
- 	if (ret)
+ 	status = vdpu_read(vpu, VDPU_REG_INTERRUPT);
+-	state = (status & VDPU_REG_INTERRUPT_DEC_IRQ) ?
++	state = (status & VDPU_REG_INTERRUPT_DEC_RDY_INT) ?
+ 		VB2_BUF_STATE_DONE : VB2_BUF_STATE_ERROR;
+ 
+ 	vdpu_write(vpu, 0, VDPU_REG_INTERRUPT);
 
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
 -- 
-2.25.1
+2.55.0
+
 
 
