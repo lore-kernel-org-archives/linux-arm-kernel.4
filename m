@@ -2,71 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09419606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 22:14:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC2E4606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 22:19:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AUVqykgG;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCwRy0pO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3+JLQ+zA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dq9hLEzV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=jsW7y+9JwcT6M5XqvD58yQ4asjyW1t6jeGT65l7oK88=; b=AUVqykgGGtEI+l
-	uoNz721eF1+G/wOiSBnxZ9+35U8mqyybq7YC9D9GJMbJt7MEa4CEb7YZKbTcpf6NHfqtOAKqHHFpE
-	KfYXloere2uJ3LUaTSAGpvPG/42STiu8OlwhALPqV5Qagr6M3PoHOagHSCcJAY8V7TVxNRNC7QDDt
-	kiunfCfev6rQIeWT7wT6cZDw4r7g8hO+aI8/MVzxx8BA52h2R7NKrnK3RFhuwAOiLa3nUccMVj2Dg
-	5MrVXRd0/ExRoUr942AGvYOepaskO9HYTEn4pClppZVnOHwuQ5iHBfXfCjKxS0ZoP0GceRt3JHY+w
-	/Z68x0kKFF2PSRNHRvKA==;
+	List-Owner; bh=iZYaQZ9DWgfzoYnKn21muzRGpZEoIAG18tNWQ0k+Jak=; b=3+JLQ+zAnv1it8
+	GLiqMnM/NedtRafjk9oyKfeZjBZLnWUOSU8ThZiecsZttr0J5QmB7A7NzvZLP6JyRMxWiRbcW4Dm/
+	vtJ5lQPgcgraoEF1Wtyc+hqbmdzF4XlFeaWZP0n0WIA5soHrSeJ+Jek1L5Zz0L5qBlJqLRDwqjVFi
+	1wK5VXhgIlAu6RwqMMlWFvH5mKzC2BwJZDAn5h/vd2p7qdCWh9kkOssH39NXPDFpw41VO/ZmvSM2L
+	yMvzKJipoL4gmAm+FWRBbF69JP64J8CreS797YHAsI6IAFy3GTjrjwbpTp47mMr3BaeE9yNlfjtcw
+	OvJiH1TeBcLFub18zkDw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZy12-00000002w9f-2OW2;
-	Sat, 05 Dec 2026 22:14:00 +0000
+	id 1xZy5m-00000002wMf-1PPD;
+	Sat, 05 Dec 2026 22:18:54 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZy10-00000002w9W-44Xj
+	id 1xZy5l-00000002wMN-0NsG
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 22:13:58 +0000
+	Sat, 05 Dec 2026 22:18:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6EA7543937
-	for <linux-arm-kernel@lists.infradead.org>; Sat,  5 Dec 2026 22:13:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53E6F1F00A11
-	for <linux-arm-kernel@lists.infradead.org>; Sat,  5 Dec 2026 22:13:58 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A3E8D4525F
+	for <linux-arm-kernel@lists.infradead.org>; Sat,  5 Dec 2026 22:18:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88DF81F00A10
+	for <linux-arm-kernel@lists.infradead.org>; Sat,  5 Dec 2026 22:18:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796508838;
-	bh=jsW7y+9JwcT6M5XqvD58yQ4asjyW1t6jeGT65l7oK88=;
+	s=k20260515; t=1796509131;
+	bh=iZYaQZ9DWgfzoYnKn21muzRGpZEoIAG18tNWQ0k+Jak=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=bCwRy0pOfUlDewblHuka0XzpyJNWXEACDMutB1zr+ZAK7yDvpVLEQ+S6+5fUD1SPX
-	 4n53SUJPUIgwbhrNbipA7fsRpuSzZnvvgSsL2rCvMM90ATiZyBEELipFe1j5gN8BBY
-	 h8qH221s4B2q4K8UEuMw8SP81nQqkQIFJjXfFEMjoI8PA6XbdBXacP244nhKm8TnUY
-	 3jnaCH18dAwp6wnLqNt4muklNQOF4MNASuBxfTiulNqGo/xQ1YDpXPLRyiayHm24jp
-	 XORgOalNGKGvdvf+1HvlX0JiObGjH+wpyXh/VHIDOOFA4MHR5nooG4udDoHNjIrxmv
-	 NYrX896GCr4Mw==
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3ae25dcbd81so18577841fa.3
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 05 Dec 2026 14:13:58 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHd0E+cmxzgMLO2XEB8iEbGrnIjFfrfrbLdrZnCMyHrDIlh+HSF1lS+k1bGM8X5D318slCVJI8uxQXn9GsykmPJ@lists.infradead.org
-X-Gm-Message-State: AB4q+uHwMn0dB4x/LnpTw+9Z18CTp/Vwpn4+YEO199v8+LtxeTLeNjaR
-	01CFnOrU3LXsCA8yJdEvQNtLy+Dr2lWMPitJP9q0rp7uAeENTPn8QuTSCPac1c10L2Nkz4iHn/2
-	LcCZ/1jXReoxgElDvDnroPHlH0gwIVuA=
-X-Received: by 2002:a05:651c:3135:b0:3af:fe52:1b84 with SMTP id
- 38308e7fff4ca-3b004430e44mr16510751fa.14.1796508837154; Sat, 05 Dec 2026
- 14:13:57 -0800 (PST)
+	b=dq9hLEzVBw+5stIIdaR71YIKl0OEaPc66HKGJlY12nBfNMFR8/NGH0pcAkaEEN+pf
+	 HRRnRBI8twwwfn/JRAdKBa+FFKQyt2XWds+4f+xYYAXhp0AXXrJK+VQ4JiCIlSEHh8
+	 tNa0Q7+CUD8pbAmWrrL2AIXtxvxLdZIqj3jdwucBdsaXrwSnIYRUy7mOLURab/6Kfa
+	 FHTgTtI0osX2EMEyfeK/ydcpj48stEobcpGdO9L+/h0WumSISznfLjyoFPNiJcIjqd
+	 3K0e0QqV7qJXG/4pyRpvy6WHju8ouhSCerGUfZMQturpT9p+jdbG4yAQKyF9bw9e0r
+	 rTbm7049rLiGQ==
+Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c3959a7dd4so136042e87.2
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 05 Dec 2026 14:18:51 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFRZgkYzAkiYcFOpldqXWIIk2Df4WYPIUp3tg5G4LAc9VJ1kJgafzeVbpsgR45C+SVhLHLnbkQ6YCzU43EAPLVV@lists.infradead.org
+X-Gm-Message-State: AB4q+uGGxIV6m2Bkf05RgRpI7afdJz69pj0c2FwhgFG28M+JgJQ6JkFC
+	PFdt+QrTAghaj12KfsjJ6SQmNt9Xpft9KF4yV4mkAuFwrwfUgt8fNxuEwj1Z8MLo/f3yAK8FsE8
+	8CDKLEHLiUNaDodR+LCvu1vIMU/dehuw=
+X-Received: by 2002:a05:6512:252a:b0:5c3:3af7:6d86 with SMTP id
+ 2adb3069b0e04-5c386166ab5mr1492804e87.11.1796509130352; Sat, 05 Dec 2026
+ 14:18:50 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261126104954.441427-1-alastair@d-silva.org>
-In-Reply-To: <20261126104954.441427-1-alastair@d-silva.org>
+References: <20261127113329.390439-1-202300460064@mail.sdu.edu.cn>
+In-Reply-To: <20261127113329.390439-1-202300460064@mail.sdu.edu.cn>
 From: Linus Walleij <linusw@kernel.org>
-Date: Sat, 5 Dec 2026 23:13:44 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmViw2Sxan+7YRg0=mc=xs7bk_VqKffOn1B5RfC9mmZNA@mail.gmail.com>
-X-Gm-Features: Aa3M54pdzIUYT7nXMOMESifCbIWacFir_zBqh4vqwLMpSjsJQF4rNHnACjW0_m0
-Message-ID: <CAD++jLmViw2Sxan+7YRg0=mc=xs7bk_VqKffOn1B5RfC9mmZNA@mail.gmail.com>
-Subject: Re: [PATCH] pinctrl: sunxi: Drop unused parameter from sunxi_grp_config_reg()
-To: "Alastair D'Silva" <alastair@d-silva.org>
-Cc: Andre Przywara <andre.przywara@arm.com>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	linux-gpio@vger.kernel.org, linux-sunxi@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Date: Sat, 5 Dec 2026 23:18:37 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkHzzQ-KrVndGNSaKHkn8hUx10UALD5Pk5PPnSm31j1Gw@mail.gmail.com>
+X-Gm-Features: Aa3M54qQ57_1R8PyVChQatvyvH-YZCyEnYwgYrqQM894R1STNahir1TZEobDZPE
+Message-ID: <CAD++jLkHzzQ-KrVndGNSaKHkn8hUx10UALD5Pk5PPnSm31j1Gw@mail.gmail.com>
+Subject: Re: [PATCH] pinctrl: bcm2835: Use managed GPIO chip registration
+To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Cc: florian.fainelli@broadcom.com, rjui@broadcom.com, sbranden@broadcom.com, 
+	nsaenz@kernel.org, bcm-kernel-feedback-list@broadcom.com, 
+	linux-gpio@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -86,17 +86,25 @@ X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 26, 2026 at 11:49=E2=80=AFAM Alastair D'Silva <alastair@d-silva=
-.org> wrote:
+On Fri, Nov 27, 2026 at 12:33=E2=80=AFPM Tian Xuechen
+<202300460064@mail.sdu.edu.cn> wrote:
 
-> sunxi_grp_config_reg() takes a pctl parameter that is never used.
-> Drop it to match the original signature.
+> From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 >
-> Fixes: 8b367fc08be4 ("pinctrl: sunxi: refactor IRQ register accessors")
-> Assisted-by: LLM
-> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> Module removal releases the managed pinctrl context but leaves its
+> GPIO chip registered. The chip and its IRQ callbacks can then reference
+> freed storage.
+>
+> Manage GPIO registration so the chip is removed before its resources
+> are released.
+>
+> This issue was found by our static analysis tool under development.
+>
+> Fixes: 4434f4c50345 ("pinctrl: bcm2835: Allow building driver as a module=
+")
+> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-Patch applied as nonurgent fix, dropped LLM tag.
+Patch applied!
 
 Yours,
 Linus Walleij
