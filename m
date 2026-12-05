@@ -2,77 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2926B606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 10:39:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92153606A686
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 10:41:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UBdsKfYH;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=c8UumhAz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M6fMbN/U;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B8RKWowc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=SBiWgnIdolaCL4kXkWSt4Nve5c0xHD8OxMHoz92i+Ms=; b=UBdsKfYH+TbP6F
-	je+pFqjnJIlvSOjFqY+CmVdRTutfiySx7JdINyz2u6runuaingyF/XdKZfQ8mhRza7pm3Y/+LhRAy
-	Ha4DtaQijvJMjaaynIdrxpdLp3H3ZfG2NAN10k3LjHGjHmdf4BJHPzL4gQQ9Lc2EhU/AEDK1k+Dt7
-	NONvh7rLruS6luU6WZjEa4BJnE2iy9KC0bwPb0Ga5CZgKG0nKjoST69WJMy8q/+TQO9F7p7+qFTR5
-	8z+rFhRynFtvcG9/0bfXfKAk5kS1tY48N0O4sPTWz7obLr1ZlpoYjh2ZLzQf/U6odJ4l2ZycRNi8h
-	v+St6bmD+T0Ss21BdRBA==;
+	List-Owner; bh=oE82Z7/6NCVmpgozSFHxofXzivOabyY9lBaHLQAvIBI=; b=M6fMbN/UvadWCg
+	avnoVc8YF5MGqc0/8hE20FC5KoD5rVj3NKbc2NRRr/Z4J7g4k9iU8VV8J4aFA5AEC/AKETDkudno9
+	NH4ISn4hn57aifpXP4VeHMj8I0UML0l9IPD+dvqxZihArNPK5pUFAFeEccf/MrwZJ8lCPVaPeCLsm
+	9KP4rXKLt8g+xXx23B/5BZXLidosR+oVtsXGY9D2CNh7rxsVDE80lhsVGMclBJH0dIyt9zxVzclV8
+	jJO3FrWxAe34AiZWKrUtmtL5Ksbl+ThP+v5t/uAqWMI4pu7hQgqOlfckkO4mvGfI267+Re1RMU4hP
+	OcKUlJrCK8k9ILG3tDzQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZnAo-00000002HVn-2sHp;
-	Sat, 05 Dec 2026 10:39:22 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZnAk-00000002HTc-0wyN
+	id 1xZnCs-00000002Hm9-1sQU;
+	Sat, 05 Dec 2026 10:41:30 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZnCr-00000002HlH-0fMX
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 10:39:20 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 86DCE1655;
-	Sat,  5 Dec 2026 02:39:14 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id D46D53F632;
-	Sat,  5 Dec 2026 02:39:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796467157; bh=3kamxqljvCekuaMEDYFhnAAdaFsMMzOoxtzKBMVu/KI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=c8UumhAzqZ6x1o+tuTUTtIfpZPMyhNyc8a27vseoIVXMwphekUKYdmGqaAyQ034yS
-	 6wbL9ZtBLFmTvfnopOd++nptQJZyv0U26aDWxZt2SVSocvO71G/9wNA1BtdzEIeewo
-	 BP98J3p8UcTsIZp+Mj2U70h0NnMNwVh7uVy6Idlg=
-From: Jia He <justin.he@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: Jia He <justin.he@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
+	Sat, 05 Dec 2026 10:41:29 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id E5CA341318;
+	Sat,  5 Dec 2026 10:41:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEC9B1F00A10;
+	Sat,  5 Dec 2026 10:41:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796467288;
+	bh=oE82Z7/6NCVmpgozSFHxofXzivOabyY9lBaHLQAvIBI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=B8RKWowctXNL4Zf0tu4fkB6YewpY6fxi2TwbX4S/reBJLiUPZZEHlq/pOmMWtMyvd
+	 nWf7yecVytqoW0bk4scB8ckGVNVxcy3cdK7eqryLziYUyRZJ4l+8UB6ZWlzOhD9XkA
+	 pX9r2PfyYy5i0W1djTBRaz9Gnf8S8dihhLP+JeixpcG+7gIjYgGm/VL2O4C48QCipC
+	 ykU/3BjcxrZoaX3rn0kzDh4Kn5I82AiiEYyTy5W+k4fLiyOr8bVBITB2CUhvrkCo4+
+	 jf0W8zE31eG2k3rK1gCK1oQ1YAKeIzGHlF3C00u/FKX6izQSpuapqLLee+8GvLlCF8
+	 K2raHqFE5tcgA==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xZnCo-00000007USJ-43vl;
+	Sat, 05 Dec 2026 10:41:27 +0000
+From: Marc Zyngier <maz@kernel.org>
+To: kvmarm@lists.linux.dev,
 	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 3/3] KVM: arm64: selftests: Add a test for VNCR_EL2 translation faults
-Date: Sat,  5 Dec 2026 10:38:44 +0000
-Message-Id: <20261205103844.3405166-4-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261205103844.3405166-1-justin.he@arm.com>
-References: <20261205103844.3405166-1-justin.he@arm.com>
+	linux-arm-kernel@lists.infradead.org
+Cc: Steffen Eiden <seiden@linux.ibm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Oliver Upton <oupton@kernel.org>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 7.3.y 5/5] KVM: arm64: vgic: Linearise AP list pruning process
+Date: Sat,  5 Dec 2026 10:41:17 +0000
+Message-ID: <20261205104117.1431915-6-maz@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261205104117.1431915-1-maz@kernel.org>
+References: <20261205104117.1431915-1-maz@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_023918_443286_C88EE989 
-X-CRM114-Status: GOOD (  22.77  )
-X-Spam-Score: -4.4 (----)
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, seiden@linux.ibm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, oupton@kernel.org, yuzenghui@huawei.com, fuad.tabba@linux.dev, pbonzini@redhat.com, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,303 +92,249 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Read VTTBR_EL2 from a nested context with HCR_EL2.{NV,NV2} set, so
-that the read goes through the VNCR page. With TCR_EL2.HA set, check
-that the read succeeds with a writable table and AF clear, or with a
-read-only table and AF set. A read-only table with AF clear must
-instead produce a level-3 table-walk SEA.
+commit 504fa43c028d491fd772eb9c264d56bd68a75460 upstream.
 
-Use a 4K guest EL2 stage-1 granule and leave HCR_EL2.VM clear. Pick
-a VNCR VA whose bits [15:12] differ from those of its PA. On Neoverse-N2
-hosts with 16K and 64K pages, the read returned zero with the VA
-offset and the expected value with the PA offset.
+The algorithm used to prune IRQs sitting in the AP list has a quadratic
+complexity, as any concurrent change in the list results in a restart of
+the processing. The locking is also rather complicated, as we have to
+take the locks for both source and target vcpus, plus the per-irq lock.
 
-Signed-off-by: Jia He <justin.he@arm.com>
+While this has served us well so far, people are finding new and amusing
+ways to abuse the locking and perform a DoS on the host. Not fun.
+
+Instead, switch to a linear approach where potentially moved IRQs are
+taken off the AP list and then dispatched onto their new targets. This
+simplifies the locking (only one vcpu lock at any given time), and only
+the interrupts that have been changed during that process are evaluated
+again. This allows the pruning process to converge much quicker.
+
+Signed-off-by: Marc Zyngier <maz@kernel.org>
+Reviewed-by: Oliver Upton <oupton@kernel.org>
+Cc: stable@vger.kernel.org
 ---
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../selftests/kvm/arm64/nv_vncr_abort.c       | 260 ++++++++++++++++++
- 2 files changed, 261 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/arm64/nv_vncr_abort.c
+ arch/arm64/kvm/vgic/vgic.c | 175 ++++++++++++++++++-------------------
+ 1 file changed, 87 insertions(+), 88 deletions(-)
 
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 17a4256e9081..2cf70b585c03 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -185,6 +185,7 @@ TEST_GEN_PROGS_arm64 += arm64/hello_el2
- TEST_GEN_PROGS_arm64 += arm64/host_sve
- TEST_GEN_PROGS_arm64 += arm64/hypercalls
- TEST_GEN_PROGS_arm64 += arm64/nv_pre_fault_memory_test
-+TEST_GEN_PROGS_arm64 += arm64/nv_vncr_abort
- TEST_GEN_PROGS_arm64 += arm64/external_aborts
- TEST_GEN_PROGS_arm64 += arm64/mmio_sign_ext
- TEST_GEN_PROGS_arm64 += arm64/page_fault_test
-diff --git a/tools/testing/selftests/kvm/arm64/nv_vncr_abort.c b/tools/testing/selftests/kvm/arm64/nv_vncr_abort.c
-new file mode 100644
-index 000000000000..017bc63cf99c
---- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/nv_vncr_abort.c
-@@ -0,0 +1,260 @@
-+// SPDX-License-Identifier: GPL-2.0-only
+diff --git a/arch/arm64/kvm/vgic/vgic.c b/arch/arm64/kvm/vgic/vgic.c
+index 7061b4ab206c9..e2f2c6bd13390 100644
+--- a/arch/arm64/kvm/vgic/vgic.c
++++ b/arch/arm64/kvm/vgic/vgic.c
+@@ -739,6 +739,29 @@ int kvm_vgic_set_owner(struct kvm_vcpu *vcpu, unsigned int intid, void *owner)
+ 	return ret;
+ }
+ 
 +/*
-+ * nv_vncr_abort - Test KVM's handling of VNCR_EL2 translation faults.
-+ *
-+ * The guest hypervisor enters a nested context with HCR_EL2.{NV,NV2} set
-+ * and reads VTTBR_EL2, which FEAT_NV2 turns into a load from the VNCR page.
-+ * KVM translates VNCR_EL2 with its software stage-1 walker. The last-level
-+ * table for the VNCR page is placed in a read-only memslot, optionally with
-+ * the access flag clear. With TCR_EL2.HA set, KVM then cannot update the
-+ * descriptor and must inject an SEA on translation table walk into the
-+ * guest hypervisor.
-+ *
-+ * The VNCR page is mapped at a VA whose bits [15:12] differ from those of
-+ * its PA, so that on a host with 16K or 64K pages KVM has to locate the
-+ * VNCR page in the host page from its PA.
++ * This helper checks the target *and* does the laundry, nuking the irq off
++ * the ap_list when necessary, and doing the refcount drop on LPIs. -ENOENT
++ * is returned when LPI release is warranted.
 + */
-+#include <errno.h>
-+#include <signal.h>
-+#include <sys/time.h>
-+
-+#include "kselftest.h"
-+#include "kvm_util.h"
-+#include "processor.h"
-+#include "test_util.h"
-+#include "ucall.h"
-+
-+#include <asm/sysreg.h>
-+
-+#define VNCR_BASE_VA	0x80000000UL
-+#define RO_PT_GPA	0x100000000UL
-+#define RO_PT_SLOT	10
-+#define VNCR_VTTBR_EL2	0x20
-+#define VNCR_MAGIC	0x5a5a1234a5a5beefUL
-+#define TIMEOUT_SEC	5
-+
-+enum test_mode {
-+	RW_PT_AF_CLEAR,	/* AF set by KVM, VNCR page mapped */
-+	RO_PT_AF_SET,	/* nothing to update, VNCR page mapped */
-+	RO_PT_AF_CLEAR,	/* AF update fails, SEA expected */
-+	NR_TEST_MODES,
-+};
-+
-+static const char * const mode_name[] = {
-+	[RW_PT_AF_CLEAR]	= "read-write table, AF clear",
-+	[RO_PT_AF_SET]		= "read-only table, AF set",
-+	[RO_PT_AF_CLEAR]	= "read-only table, AF clear",
-+};
-+
-+static volatile sig_atomic_t timed_out;
-+static bool expect_sea;
-+static u64 vncr_va;
-+
-+#define copy_el2_to_el1(reg)						\
-+	write_sysreg_s(read_sysreg_s(SYS_##reg##_EL1), SYS_##reg##_EL12)
-+
-+/*
-+ * Runs in the nested context. No stack: SP_EL1 is not set up. The read of
-+ * VTTBR_EL2 is redirected to the VNCR page by FEAT_NV2, and its value is
-+ * handed back to the guest hypervisor through HVC.
-+ */
-+asm(".pushsection .text, \"ax\"\n"
-+	".global l2_code\n"
-+	"l2_code:\n"
-+	"	mrs	x0, S3_4_C2_C1_0\n"	/* VTTBR_EL2 */
-+	"	hvc	#0\n"
-+	"	b	.\n"
-+	".popsection\n");
-+extern char l2_code[];
-+
-+static void hvc_handler(struct ex_regs *regs)
++static struct kvm_vcpu *vgic_predict_target(struct kvm *kvm, struct vgic_irq *irq)
 +{
-+	__GUEST_ASSERT(!expect_sea, "expected SEA, VNCR read returned %lx",
-+		       regs->regs[0]);
-+	GUEST_ASSERT_EQ(regs->regs[0], VNCR_MAGIC);
-+	GUEST_DONE();
-+}
++	struct kvm_vcpu *target;
 +
-+static void dabt_handler(struct ex_regs *regs)
-+{
-+	u64 esr = read_sysreg(esr_el1);
++	lockdep_assert_held(&irq->irq_lock);
 +
-+	__GUEST_ASSERT(expect_sea, "unexpected data abort, esr %lx", esr);
-+	__GUEST_ASSERT(esr & ESR_ELx_VNCR, "not a VNCR abort, esr %lx", esr);
-+	__GUEST_ASSERT((esr & ESR_ELx_FSC) == ESR_ELx_FSC_SEA_TTW(3),
-+		       "unexpected FSC, esr %lx", esr);
-+	GUEST_DONE();
-+}
++	target = vgic_target_oracle(irq);
++	if (!target) {
++		list_del(&irq->ap_list);
++		irq->vcpu = NULL;
 +
-+static void guest_code(void)
-+{
-+	sysreg_clear_set(tcr_el1, 0, TCR_HA);
-+	isb();
-+
-+	/* Reuse the stage-1 MMU context from EL2 in the nested context */
-+	copy_el2_to_el1(SCTLR);
-+	copy_el2_to_el1(MAIR);
-+	copy_el2_to_el1(TCR);
-+	copy_el2_to_el1(TTBR0);
-+	copy_el2_to_el1(TTBR1);
-+
-+	write_sysreg_s(vncr_va, SYS_VNCR_EL2);
-+	write_sysreg(0, vtcr_el2);
-+	write_sysreg(0, vttbr_el2);
-+	sysreg_clear_set(hcr_el2, HCR_EL2_TGE | HCR_EL2_VM,
-+			 HCR_EL2_NV | HCR_EL2_NV2);
-+
-+	write_sysreg((u64)l2_code, elr_el2);
-+	write_sysreg(PSR_MODE_EL1h | PSR_D_BIT | PSR_A_BIT | PSR_I_BIT | PSR_F_BIT,
-+		     spsr_el2);
-+	isb();
-+	asm volatile("eret");
-+
-+	GUEST_FAIL("ERET to the nested context returned");
-+}
-+
-+/*
-+ * Map the VNCR page and move its last-level table to a read-only memslot.
-+ * The guest never accesses vncr_va itself, so only KVM walks that table.
-+ */
-+static void setup_vncr_page(struct kvm_vm *vm, enum test_mode mode)
-+{
-+	u64 oa_mask = GENMASK_ULL(47, 12);
-+	gpa_t data_gpa, table_gpa;
-+	u64 *l2e, *table;
-+	int idx;
-+
-+	data_gpa = vm_phy_page_alloc(vm, MEM_REGION_DATA);
-+	vncr_va = VNCR_BASE_VA | ((data_gpa + 0x1000) & GENMASK_ULL(15, 12));
-+	idx = (vncr_va >> 12) & 511;
-+	virt_pg_map(vm, vncr_va, data_gpa);
-+	*(u64 *)(addr_gpa2hva(vm, data_gpa) + VNCR_VTTBR_EL2) = VNCR_MAGIC;
-+
-+	l2e = virt_get_pte_hva_at_level(vm, vncr_va, 2);
-+	TEST_ASSERT((*l2e & 3) == 3, "level 2 entry is not a table: %lx", *l2e);
-+	table_gpa = *l2e & oa_mask;
-+	table = addr_gpa2hva(vm, table_gpa);
-+
-+	if (mode == RW_PT_AF_CLEAR) {
-+		table[idx] &= ~PTE_AF;
-+		return;
++		if (vgic_put_irq_norelease(kvm, irq))
++			target = ERR_PTR(-ENOENT);
 +	}
 +
-+	/* A memslot must cover whole host pages */
-+	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, RO_PT_GPA, RO_PT_SLOT,
-+				    vm_adjust_num_guest_pages(vm->mode, 1),
-+				    KVM_MEM_READONLY);
-+	memcpy(addr_gpa2hva(vm, RO_PT_GPA), table, vm->page_size);
-+	if (mode == RO_PT_AF_CLEAR)
-+		((u64 *)addr_gpa2hva(vm, RO_PT_GPA))[idx] &= ~PTE_AF;
-+
-+	*l2e = (*l2e & ~oa_mask) | RO_PT_GPA;
++	return target;
 +}
 +
-+static void sigalrm_handler(int sig)
-+{
-+	timed_out = 1;
-+}
+ /**
+  * vgic_prune_ap_list - Remove non-relevant interrupts from the list
+  *
+@@ -750,109 +773,83 @@ int kvm_vgic_set_owner(struct kvm_vcpu *vcpu, unsigned int intid, void *owner)
+ static void vgic_prune_ap_list(struct kvm_vcpu *vcpu)
+ {
+ 	struct vgic_cpu *vgic_cpu = &vcpu->arch.vgic_cpu;
++	DECLARE_BITMAP(pend_map, VGIC_V3_MAX_CPUS) = {};
++	DECLARE_BITMAP(kick_map, VGIC_V3_MAX_CPUS) = {};
++	struct kvm_vcpu *irq_target;
+ 	struct vgic_irq *irq, *tmp;
+ 	bool deleted_lpis = false;
++	LIST_HEAD(culling_list);
++	int i;
+ 
+ 	DEBUG_SPINLOCK_BUG_ON(!irqs_disabled());
+ 
+-retry:
+ 	raw_spin_lock(&vgic_cpu->ap_list_lock);
+ 
+ 	list_for_each_entry_safe(irq, tmp, &vgic_cpu->ap_list_head, ap_list) {
+-		struct kvm_vcpu *target_vcpu, *vcpuA, *vcpuB;
+-		bool target_vcpu_needs_kick = false;
+-
+-		raw_spin_lock(&irq->irq_lock);
+-
++		guard(raw_spinlock)(&irq->irq_lock);
+ 		BUG_ON(vcpu != irq->vcpu);
+ 
+-		target_vcpu = vgic_target_oracle(irq);
+-
+-		if (!target_vcpu) {
+-			/*
+-			 * We don't need to process this interrupt any
+-			 * further, move it off the list.
+-			 */
+-			list_del(&irq->ap_list);
+-			irq->vcpu = NULL;
+-			raw_spin_unlock(&irq->irq_lock);
+-
+-			/*
+-			 * This vgic_put_irq call matches the
+-			 * vgic_get_irq_ref in vgic_queue_irq_unlock,
+-			 * where we added the LPI to the ap_list. As
+-			 * we remove the irq from the list, we drop
+-			 * also drop the refcount.
+-			 */
+-			deleted_lpis |= vgic_put_irq_norelease(vcpu->kvm, irq);
+-			continue;
+-		}
+-
+-		if (target_vcpu == vcpu) {
+-			/* We're on the right CPU */
+-			raw_spin_unlock(&irq->irq_lock);
++		/*
++		 * We skip the processing of an irq in a few cases:
++		 * - the irq is on the correct target: nothing to do.
++		 * - the target is NULL: vgic_predict_target() will have
++		 *   culled the irq from the ap_list.
++		 * - we get an error back: the LPI has been deleted.
++		 */
++		irq_target = vgic_predict_target(vcpu->kvm, irq);
++		if (irq_target == vcpu || IS_ERR_OR_NULL(irq_target)) {
++			deleted_lpis |= IS_ERR(irq_target);
+ 			continue;
+ 		}
+ 
+ 		/*
+-		 * This interrupt looks like it has to be migrated,
+-		 * make sure it is kept alive while locks are dropped.
++		 * Snapshot the vcpus to visit (more may be added later),
++		 * and move the IRQ onto the culling list.
+ 		 */
+-		vgic_get_irq_ref(irq);
+-
+-		raw_spin_unlock(&irq->irq_lock);
+-		raw_spin_unlock(&vgic_cpu->ap_list_lock);
+-
+-		/*
+-		 * Ensure locking order by always locking the smallest
+-		 * ID first.
+-		 */
+-		if (vcpu->vcpu_id < target_vcpu->vcpu_id) {
+-			vcpuA = vcpu;
+-			vcpuB = target_vcpu;
+-		} else {
+-			vcpuA = target_vcpu;
+-			vcpuB = vcpu;
+-		}
+-
+-		raw_spin_lock(&vcpuA->arch.vgic_cpu.ap_list_lock);
+-		raw_spin_lock_nested(&vcpuB->arch.vgic_cpu.ap_list_lock,
+-				      SINGLE_DEPTH_NESTING);
+-		raw_spin_lock(&irq->irq_lock);
+-
+-		/*
+-		 * If the interrupt is still ours and its affinity has
+-		 * been preserved, move it around. Otherwise, it means
+-		 * things have changed while the interrupt was unlocked
+-		 * (it may even have been taken off the list with its
+-		 * affinity left untouched), and we need to replay this.
+-		 *
+-		 * In all cases, we cannot trust the list not to have
+-		 * changed, so we restart from the beginning.
+-		 */
+-		if (irq->vcpu == vcpu && target_vcpu == vgic_target_oracle(irq)) {
+-			struct vgic_cpu *new_cpu = &target_vcpu->arch.vgic_cpu;
+-
+-			list_del(&irq->ap_list);
+-			irq->vcpu = target_vcpu;
+-			list_add_tail(&irq->ap_list, &new_cpu->ap_list_head);
+-			target_vcpu_needs_kick = true;
+-		}
+-
+-		raw_spin_unlock(&irq->irq_lock);
+-		raw_spin_unlock(&vcpuB->arch.vgic_cpu.ap_list_lock);
+-		raw_spin_unlock(&vcpuA->arch.vgic_cpu.ap_list_lock);
+-
+-		deleted_lpis |= vgic_put_irq_norelease(vcpu->kvm, irq);
+-
+-		if (target_vcpu_needs_kick) {
+-			kvm_make_request(KVM_REQ_IRQ_PENDING, target_vcpu);
+-			kvm_vcpu_kick(target_vcpu);
+-		}
+-
+-		goto retry;
++		__set_bit(irq_target->vcpu_id, pend_map);
++		list_move_tail(&irq->ap_list, &culling_list);
+ 	}
+ 
++	raw_spin_unlock(&vgic_cpu->ap_list_lock);
 +
-+static void check_prerequisites(void)
-+{
-+	struct kvm_vcpu_init init;
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	u64 mmfr1;
++retry:
++	BUG_ON(bitmap_empty(pend_map, VGIC_V3_MAX_CPUS) != list_empty(&culling_list));
 +
-+	TEST_REQUIRE(test_supports_el2());
++	for_each_set_bit(i, pend_map, VGIC_V3_MAX_CPUS) {
++		struct kvm_vcpu *target = kvm_get_vcpu_by_id(vcpu->kvm, i);
 +
-+	vm = vm_create(1);
-+	kvm_get_default_vcpu_target(vm, &init);
-+	init.features[0] |= BIT(KVM_ARM_VCPU_HAS_EL2);
-+	vcpu = aarch64_vcpu_add(vm, 0, &init, guest_code);
-+	kvm_arch_vm_finalize_vcpus(vm);
++		guard(raw_spinlock)(&target->arch.vgic_cpu.ap_list_lock);
 +
-+	mmfr1 = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ID_AA64MMFR1_EL1));
-+	__TEST_REQUIRE(SYS_FIELD_GET(ID_AA64MMFR1_EL1, HAFDBS, mmfr1),
-+		       "Hardware AF management not supported");
-+	TEST_REQUIRE(vm->page_size == 4096);
++		list_for_each_entry_safe(irq, tmp, &culling_list, ap_list) {
++			guard(raw_spinlock)(&irq->irq_lock);
 +
-+	kvm_vm_free(vm);
-+}
++			/*
++			 * Check again, now that we hold all the locks.  If
++			 * the irq has been moved again, leave it for later.
++			 */
++			irq_target = vgic_predict_target(vcpu->kvm, irq);
++			if (IS_ERR_OR_NULL(irq_target)) {
++				deleted_lpis |= IS_ERR(irq_target);
++				continue;
++			}
++			/* Catch a potential affinity change */
++			if (irq_target != target) {
++				__set_bit(irq_target->vcpu_id, pend_map);
++				continue;
++			}
 +
-+static void run_test(enum test_mode mode)
-+{
-+	struct itimerval arm = {
-+		.it_value = { .tv_sec = TIMEOUT_SEC },
-+		.it_interval = { .tv_usec = 100000 },
-+	};
-+	struct itimerval disarm = {};
-+	struct kvm_vcpu_init init;
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	struct ucall uc;
-+	int ret, err;
++			irq->vcpu = target;
++			list_move_tail(&irq->ap_list, &target->arch.vgic_cpu.ap_list_head);
++			__set_bit(target->vcpu_id, kick_map);
++		}
 +
-+	vm = vm_create(1);
-+	kvm_get_default_vcpu_target(vm, &init);
-+	init.features[0] |= BIT(KVM_ARM_VCPU_HAS_EL2);
-+	vcpu = aarch64_vcpu_add(vm, 0, &init, guest_code);
-+	kvm_arch_vm_finalize_vcpus(vm);
-+
-+	vm_init_descriptor_tables(vm);
-+	vcpu_init_descriptor_tables(vcpu);
-+	vm_install_sync_handler(vm, VECTOR_SYNC_LOWER_64, ESR_ELx_EC_HVC64,
-+				hvc_handler);
-+	vm_install_sync_handler(vm, VECTOR_SYNC_LOWER_64, ESR_ELx_EC_DABT_LOW,
-+				dabt_handler);
-+	vm_install_sync_handler(vm, VECTOR_SYNC_LOWER_64, ESR_ELx_EC_DABT_CUR,
-+				dabt_handler);
-+
-+	expect_sea = mode == RO_PT_AF_CLEAR;
-+	sync_global_to_guest(vm, expect_sea);
-+	setup_vncr_page(vm, mode);
-+	sync_global_to_guest(vm, vncr_va);
-+
-+	timed_out = 0;
-+	TEST_ASSERT(!setitimer(ITIMER_REAL, &arm, NULL), "setitimer failed");
-+	do {
-+		ret = __vcpu_run(vcpu);
-+		err = errno;
-+	} while (ret && err == EINTR && !timed_out);
-+	TEST_ASSERT(!setitimer(ITIMER_REAL, &disarm, NULL),
-+		    "setitimer disarm failed");
-+
-+	if (timed_out)
-+		TEST_FAIL("%s: vCPU made no progress in %ds (%lu exits)",
-+			  mode_name[mode], TIMEOUT_SEC,
-+			  vcpu_get_stat(vcpu, exits));
-+	errno = err;
-+	TEST_ASSERT(!ret, KVM_IOCTL_ERROR(KVM_RUN, ret));
-+
-+	switch (get_ucall(vcpu, &uc)) {
-+	case UCALL_DONE:
-+		ksft_test_result_pass("%s\n", mode_name[mode]);
-+		break;
-+	case UCALL_ABORT:
-+		REPORT_GUEST_ASSERT(uc);
-+		break;
-+	default:
-+		TEST_FAIL("%s: unexpected ucall %lu", mode_name[mode], uc.cmd);
++		__clear_bit(i, pend_map);
 +	}
 +
-+	kvm_vm_free(vm);
-+}
++	/* Leftovers? Same player shoot again! */
++	if (unlikely(!list_empty(&culling_list)))
++		goto retry;
 +
-+int main(void)
-+{
-+	struct sigaction sa = { .sa_handler = sigalrm_handler };
+ 	/*
+ 	 * Fix the last_lr_irq refcount which was obtained while
+ 	 * populating the LRs. This can also result in the LPI being
+@@ -864,10 +861,12 @@ static void vgic_prune_ap_list(struct kvm_vcpu *vcpu)
+ 		*host_data_ptr(last_lr_irq) = NULL;
+ 	}
+ 
+-	raw_spin_unlock(&vgic_cpu->ap_list_lock);
+-
+ 	if (unlikely(deleted_lpis))
+ 		vgic_release_deleted_lpis(vcpu->kvm);
 +
-+	check_prerequisites();
-+	TEST_ASSERT(!sigaction(SIGALRM, &sa, NULL), "sigaction failed");
-+
-+	ksft_print_header();
-+	ksft_set_plan(NR_TEST_MODES);
-+
-+	run_test(RW_PT_AF_CLEAR);
-+	run_test(RO_PT_AF_SET);
-+	run_test(RO_PT_AF_CLEAR);
-+
-+	ksft_finished();
-+}
++	for_each_set_bit(i, kick_map, VGIC_V3_MAX_CPUS)
++		kvm_make_request_and_kick(KVM_REQ_IRQ_PENDING,
++					  kvm_get_vcpu_by_id(vcpu->kvm, i));
+ }
+ 
+ static void vgic_fold_state(struct kvm_vcpu *vcpu)
 -- 
-2.34.1
+2.47.3
 
 
