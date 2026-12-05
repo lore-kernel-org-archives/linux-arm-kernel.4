@@ -2,54 +2,53 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F86E606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 10:42:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8BE6606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 10:43:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VH121I+a;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzbNRJvx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kwnV2Ray;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPv+nxMT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=pZGgMVnIJ+Pgh4zV9SZpRnoecgGOzFOQCCbTB+aHhco=; b=VH121I+aSShXJPtK7zklB8mLej
-	XfAIphQ149Tvr4mH2Vs+JT9KNJYh0mK1ikLkUhSjw2tv+o4c0Jj3QV5AYjnxh4l3GFpPyx7+VwWzz
-	1DxXnARfuR+VAGj3vTetShTXVDNJOfykSqkLBl3M6h2VHW8aGXCqe8gVi5IKOd+H3LrbjNRoB+A2f
-	M0ifSEKoknjuWlTrskO4I59bECNU5b1gv8X9QanBm4zuBtmrwVyKCr5h9jtMByiABbYBFDbqk8cyb
-	NPvYNvFkTGnHgwboQ4hgMjj85897yIgiHE6tS8bFwTlpzDRVDNVnmWbvCy4BBWPOPkfAzcDG8yJC3
-	xg6sn3LQ==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=wSlF1pQhvvDtd0T6g3CfjcjHTw2IPLTLNlgNtp4rPlo=; b=kwnV2RayaDx0HC
+	hPkcnuzn7umef9mc5HxH5kuA0CUFy8gngmFEEZUuXntyjeaKYY2b+EDMt0cTjNxOheb5runzPAEdZ
+	CIKtagvlDnuKzzzKubAQRa1PboS3/GJI3YBzG/6nZs4Gg4nLPodO9V8/SZsazbShEcyQJDYhY0ll9
+	ndgwpvhTSX1TwytaeH7F2KebKUsdp2ZEfX6JIgQL7VPByoffow5yOKbZ0vUGKGmLMWsTlZTAcAy51
+	1g0DA92b81YL6DvUMP6WPH7OV96fbw8lwT5JRuKNPxRW0WVPXz6a6OtBnSmSuapvtMzYB9zpkH0GD
+	NlYo3f6S4lTP/axviqvA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZnDw-00000002IVZ-2ce9;
-	Sat, 05 Dec 2026 10:42:38 +0000
+	id 1xZnE2-00000002Ieu-3AwZ;
+	Sat, 05 Dec 2026 10:42:43 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZnD7-00000002HwP-188G
+	id 1xZnD8-00000002HxP-16om
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 10:41:45 +0000
+	Sat, 05 Dec 2026 10:41:46 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0B735415EA;
+	by sea.source.kernel.org (Postfix) with ESMTP id 0A74E4330B;
+	Sat,  5 Dec 2026 10:41:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1EC51F0092B;
 	Sat,  5 Dec 2026 10:41:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0F381F00A12;
-	Sat,  5 Dec 2026 10:41:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796467304;
-	bh=pZGgMVnIJ+Pgh4zV9SZpRnoecgGOzFOQCCbTB+aHhco=;
-	h=From:To:Cc:Subject:Date;
-	b=YzbNRJvxPBA47cDI0wQ2yfCMalzSi3RDwgUbuQP+eQdeww8TlFLBXbPybufj6GIF3
-	 HDSsF1S+m2cqBV6Q1ztgC3me16IqtcYjYgLroPZm58oF+HwHs8au38SjB94Xknu2k6
-	 dDIfng5o+DR9pk9NbVLaCkObHiCNOPAlumUacjRgAOEKoc8oML48c8KcIqaJDi4JUl
-	 E5bLCSWHhzsNmbG17YE5V9SaWUvvm5+WlwYIZcyXjY5vljBbJHdB5KMOZmoYv/uhRj
-	 bEFKy1FGNJBqn0IHVF0K/Syo1w1QcA9qVVglyjARqsRhdZlwUELWcjbq63z8ZU2Bjc
-	 Pv+fAbc8IE+dw==
+	s=k20260515; t=1796467305;
+	bh=wSlF1pQhvvDtd0T6g3CfjcjHTw2IPLTLNlgNtp4rPlo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=FPv+nxMT5anc35xPn2Z3wPHbgxPOXCL+XUM+p8TTMCcR2FzViKz/VmXdpgVvwBb/o
+	 rdJ+I55Rk+5iIZwvIX+zTPGDErUOA9YJsVWS96CF2+H/ta2lKrM3wr0myCAL8uNkRT
+	 ZV5q3NXI8mwpyy2MKo+dW1P2qZWRzAXd1+WhJZdQpYDR5ORrXPCq3ZCEUYs09kdeUn
+	 DvyUxncTmzffp0OV83q/QCnpjXk4M7bQmi+2sLL7f3SMxbGtf7MLUoSP5Oof3KqUcn
+	 6/oIFDxxBSar4j1Ww4sEk7jvG9jyL6PHNH3m2TlZLK7tC6Xxnd1RUVvD58YVxCnYye
+	 cNCtn7RKvjTzQ==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xZnD5-00000007UWT-1AI2;
-	Sat, 05 Dec 2026 10:41:43 +0000
+	id 1xZnD6-00000007UWT-0Bh3;
+	Sat, 05 Dec 2026 10:41:44 +0000
 From: Marc Zyngier <maz@kernel.org>
 To: kvmarm@lists.linux.dev,
 	kvm@vger.kernel.org,
@@ -61,16 +60,20 @@ Cc: Steffen Eiden <seiden@linux.ibm.com>,
 	Zenghui Yu <yuzenghui@huawei.com>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
 	Paolo Bonzini <pbonzini@redhat.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 6.6.y 0/5] KVM/arm64 stable fixes
-Date: Sat,  5 Dec 2026 10:41:33 +0000
-Message-ID: <20261205104138.1432063-1-maz@kernel.org>
+	stable@vger.kernel.org,
+	Stefan Teodorescu <fane@google.com>,
+	Damiano Melotti <melotti@google.com>
+Subject: [PATCH 6.6.y 3/5] irqchip/gic-v4: Contain VMAPTI vINTID to the expected boundaries
+Date: Sat,  5 Dec 2026 10:41:36 +0000
+Message-ID: <20261205104138.1432063-4-maz@kernel.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261205104138.1432063-1-maz@kernel.org>
+References: <20261205104138.1432063-1-maz@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, seiden@linux.ibm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, oupton@kernel.org, yuzenghui@huawei.com, fuad.tabba@linux.dev, pbonzini@redhat.com, stable@vger.kernel.org
+X-SA-Exim-Rcpt-To: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, seiden@linux.ibm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, oupton@kernel.org, yuzenghui@huawei.com, fuad.tabba@linux.dev, pbonzini@redhat.com, stable@vger.kernel.org, fane@google.com, melotti@google.com
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -83,48 +86,45 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-    - Make the ITS MOVALL command a full synchronisation point for the
-      whole VM, stopping it so that the command can execute withough
-      having to fight for locks.
+commit 6ddf1c750857c66c25bf1e7d13b29bcfd06634f5 upstream.
 
-    - Bound PINTID during ITE table restore, avoiding the possibility
-      that the guest plants an out-of-range LPI INTID in its own
-      in-memory ITS tables prior to restore.
+Do not blindly trust the vINTID field coming from KVM, and reject
+anything that is out of the boundaries that the hardware ITS is
+configured to support. These LPIs can still be injected as purely
+virtual interrupt.
 
-    - Do not blindly trust the vINTID field coming from KVM, and
-      reject anything that is out of the boundaries that the hardware
-      ITS is configured to support.
+Fixes: d011e4e654d7f ("irqchip/gic-v3-its: Add VLPI map/unmap operations")
+Reported-by: Stefan Teodorescu <fane@google.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Marc Zyngier <maz@kernel.org>
+Signed-off-by: Damiano Melotti <melotti@google.com>
+Signed-off-by: Marc Zyngier <maz@kernel.org>
+---
+ drivers/irqchip/irq-gic-v3-its.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-    - Add signal_pending checks to the scan_its_table() loop; device
-      table entries with num_eventid_bits = 16 (or 65536 EventIDs per
-      device) are valid but takes a long time to restore.
-
-    - Remove quadratic complexity from the algorithm used to prune
-      IRQs sitting in the AP list has a quadratic complexity, and
-      simplify the locking while at that.
-
-Marc Zyngier (3):
-  KVM: arm64: vgic-its: Stop the VM when handling MOVALL
-  irqchip/gic-v4: Contain VMAPTI vINTID to the expected boundaries
-  KVM: arm64: vgic: Linearise AP list pruning process
-
-Raghavendra Rao Ananta (2):
-  KVM: arm64: vgic-its: Bound PINTID during ITE table restore
-  KVM: arm64: vgic-its: Add signal checks in scan_its_table()
-
- arch/arm64/kvm/vgic/vgic-its.c   |  19 +++-
- arch/arm64/kvm/vgic/vgic.c       | 170 ++++++++++++++++---------------
- drivers/irqchip/irq-gic-v3-its.c |   3 +-
- 3 files changed, 107 insertions(+), 85 deletions(-)
-
+diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
+index 0794bb3e89a94..8a786d95547b3 100644
+--- a/drivers/irqchip/irq-gic-v3-its.c
++++ b/drivers/irqchip/irq-gic-v3-its.c
+@@ -1934,7 +1934,8 @@ static int its_vlpi_map(struct irq_data *d, struct its_cmd_info *info)
+ 	struct its_device *its_dev = irq_data_get_irq_chip_data(d);
+ 	u32 event = its_get_event_id(d);
+ 
+-	if (!info->map)
++	if (!info->map || info->map->vintid < 8192 ||
++	    info->map->vintid >= BIT_ULL(LPI_NRBITS))
+ 		return -EINVAL;
+ 
+ 	if (!its_dev->event_map.vm) {
 -- 
 2.47.3
 
