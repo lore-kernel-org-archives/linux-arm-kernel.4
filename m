@@ -2,113 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E13DF606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 15:17:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A55606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 15:17:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2d6Y4iZl;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2f0Cnv3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fKOEjbVB;
+	dkim=pass (2048-bit key, unprotected) header.d=mieulab.com header.i=@mieulab.com header.a=rsa-sha256 header.s=key1 header.b=NaZZEOKP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:In-Reply-To:Cc:To
+	:Subject:Message-ID:From:Content-Transfer-Encoding:Content-Type:Date:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=04f7jHhGFAPBw5ZO59NvYPlMVl2hucZ/x6UEvnbyY/s=; b=2d6Y4iZlFXtQZY
-	vuGl3T3GgLtqpzOB0s3C3AMKsk36b5soDb6hQ5VC15Y0PmCKSAUxYrWB8OpQi9+zigQBEj/o7dEvJ
-	+f8Kfkgo9msBGOAWYj4fcJvIPluOIDiR98XxcKM0NE8gI0HYHgyAVZ6ZaSNybdQhouApyKG/sKODi
-	Paf0H7xoA6cV6IvUap2V89Af0aSe4dauyCjuYac7+vZHsJDwbhoRIHk9gjGfBRnjOmOWiA5z9QVun
-	XUl5MlXLqD16uqdFO4ZmvJENTdziE/yy9f/C9XPDIfSAejEAIwnDWtIauOlWO62gicboUpQr3wt1F
-	wU/VEEqA/dBQkUrMVx2A==;
+	List-Owner; bh=Mm7GWle9Jw9kaCB0m1qr1qQpzOoWlhjm5PZa7nPzPtE=; b=fKOEjbVBT4LJvq
+	mDyxrF5BrrhvpLRN9+y1aEnIM3w+qDI6/Bnl6AUiBDQkjFtjdrg5K51EPgU2xfYZIdv9uJz40zSJR
+	emzkVr4UShfXq38CI48Ky7JqS/UUy8+mVUMhuOgefUuj4GPhVOOossOt7P2WB5y3koHYdw45usdFK
+	JqFFiZElXZtLF3HxHJCqkQS9iaZ15394zIoXlsOQwVBoTnMNYP10gN3aheIPEw3WM+q8g56hueq/4
+	p5GIx8mIK4EHcSvhaHEXDIMTHkufpJX80+QGU5ijR8eKSeu12+gjd1PGmDj0VcESbYtuMM10aRXbF
+	snNlIhiiVuBcpowB61mg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZrVd-00000002aWw-2fMw;
-	Sat, 05 Dec 2026 15:17:09 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xZrWJ-00000002acZ-00fh;
+	Sat, 05 Dec 2026 15:17:51 +0000
+Received: from out-66.mta1.migadu.com ([2001:41d0:203:375::42] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZrVb-00000002aWj-2oBf;
-	Sat, 05 Dec 2026 15:17:07 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 120C743C54;
-	Sat,  5 Dec 2026 15:17:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C03081F00A10;
-	Sat,  5 Dec 2026 15:17:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796483827;
-	bh=04f7jHhGFAPBw5ZO59NvYPlMVl2hucZ/x6UEvnbyY/s=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=J2f0Cnv34FavDLTH7T6aa38EN6UnB7Arf3EmN4YO6MZfdGGkofwK7pV6Zw7JEUCbm
-	 p+yod8DFBoqhPPiBP/V0v/KVZk3CHddJoScvnCqQVpaPuwqT7zcnNBRXAJTdKxCkjM
-	 dXcp6vPs+CGKR8GVAvIf07IOtgjNOooyLtmiK+4wWzYsbrULoazDh3voFdDIvf9WYA
-	 qsH/zqnugHtQQCnpmscyRUt66XJ5X6WdbbADVev2hvRZJ2jZIxgJqUC+D1CF7fL7cc
-	 +iN/j9WiqZH/QE2MijhnZ2L9nUlEFFjv6cWYrjkRbs5oN4WyFb0XTsaEAEFg7/on4y
-	 pjtC0QEhRZaOw==
-Message-ID: <aa5d1ce8-9078-4a71-9cc5-e73a2d81d15b@kernel.org>
-Date: Sat, 5 Dec 2026 16:16:56 +0100
+	id 1xZrWG-00000002abR-17ZH
+	for linux-arm-kernel@lists.infradead.org;
+	Sat, 05 Dec 2026 15:17:49 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=Mm7GWle9Jw9kaCB0m1qr1qQpzOoWlhjm5PZa7nPzPtE=;
+ c=simple/simple; d=mieulab.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796483866; v=1; x=1797088666;
+ b=NaZZEOKP853R70/poryqEeBzRuhPSzmdFE/9aAxKtJPv0t5IZw7wXsIE+bkV/gh9P4OY39Lb
+ RvtS/r4bEYLEqfrx2Qi1RAV0iVIIeb2mpO2fhowftSlvC1FJCgtIWPMjfBne9vIyjefV/K2UUvt
+ mscYwAWUcxfnDfar8m1ApsAEyxjq51LuuYOGojkF+Ra12A+U7DFtUSaX51AKqvkuAqGt4sZgnv5
+ nq3s8SIIzNf1DNcGHHuHFUmsA64MVhY5jmr3YWZW9T5MqPvi2/EoW0QiNNUy3/evoryIvTnsTEL
+ 14XvaY7Kujz0JvWGMXJ5wk3QTcZIrGrrGzG+/4kgGQC4A==
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id 2ea0d1a782be4478;
+	Sat, 05 Dec 2026 15:17:46 +0000
+X-Mizu-Trace-ID: 2ea0d1a782be4478
+X-Migadu-Flow: FLOW_OUT
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/7] arm64: dts: qcom: eliza-evk: Add display support
-To: Vishnu Saini <vishnu.saini@oss.qualcomm.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-leds@vger.kernel.org,
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- venkata.valluru@oss.qualcomm.com, Jessica Zhang <jesszhan0024@gmail.com>
-References: <20261127-eliza_disp_all-v1-0-a18be7f65fd4@oss.qualcomm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261127-eliza_disp_all-v1-0-a18be7f65fd4@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Sat, 05 Dec 2026 15:17:45 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+From: zinan@mieulab.com
+Message-ID: <e798fca4f10331d4dacb80722925fa061fcd7202@mieulab.com>
+TLS-Required: No
+Subject: Re: [RFC PATCH 0/2] drm/meson: add HDMI support for GXLX2
+To: "Neil Armstrong" <neil.armstrong@linaro.org>
+Cc: "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
+ <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Maarten
+ Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
+ <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>, "David
+ Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Kevin
+ Hilman" <khilman@baylibre.com>, "Jerome Brunet" <jbrunet@baylibre.com>,
+ "Martin Blumenstingl" <martin.blumenstingl@googlemail.com>,
+ dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <afcf78be-b017-485c-8e11-402b0948c9f8@linaro.org>
+References: <20260718111527.119231-1-zinan@mieulab.com>
+ <ac5ef957c03ab3bf3fdb464680f3b024a883aefa@mieulab.com>
+ <afcf78be-b017-485c-8e11-402b0948c9f8@linaro.org>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261205_071748_457687_85B18243 
+X-CRM114-Status: UNSURE (   3.37  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -119,35 +82,27 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 27/11/2026 09:49, Vishnu Saini wrote:
-> Qualcomm Eliza EVK is using Lyra carrier card which supports multiple
-> display configurations through the DSI0 interface. The DSI0 signals can
-> be routed either to the DSI0 B2B connector or to the DSI0 22-pin
-> connector, selected by the SW3.5 hardware switch.
-> 
-> This series enables HDMI output on the base Eliza EVK DT using the
-> LT9611UXD DSI-to-HDMI bridge on the DSI0 B2B connector. It also adds
-> overlays for the DLC0697 DSI panel and AUO G133HAN01 LVDS daughter cards
-> on the DSI0 B2B connector, and for Raspberry Pi 7-inch and Waveshare
-> 8-inch DSI touch panels on the DSI0 22-pin connector.
-> 
-> The HDMI, DLC0697 and LVDS DSI0 B2B connector paths expect SW3.5 to be
-> off. The Raspberry Pi and Waveshare DSI0 22-pin connector paths expect
-> SW3.5 to be on.
+> Please rebase on https://lore.kernel.org/all/20261123-meson-drm-create-=
+hdmitx-phy-v4-0-3fb94f5534ca@aliel.fr/ and adapt your patch.
 
-For more ~three  months this is in HWE branch, yet you just took pieces
-of it without any coordination.
+Hi Neil,
 
-https://github.com/qualcomm-linux/kernel-topics/tree/early/hwe/eliza
+Thanks for pointing me to Ronald's series. I rebased the GXLX2 HDMI
+changes onto v6 and posted the revised RFC:
+https://lists.infradead.org/pipermail/linux-amlogic/2026-December/031503.=
+html
 
-Best regards,
-Krzysztof
+On the HG680-LC, I tested 2560x1440 at 74.97 Hz (304.250 MHz), which
+exercises the GXLX2-specific PHY setting. Stereo HDMI audio also
+worked at 2560x1440 at 59.95 Hz.
+
+Thanks,
+Zinan
 
