@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ABDC606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 17:22:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22051606A68E
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 17:22:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lgniMF4H;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGH9H1OT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xUELlYSF;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z05RmYnP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=NUiwcorMfX5vjwskrChYeX5wsBnJmC3k5TVWcIGxjNQ=; b=lgniMF4H6cOn4yTc84x3G1Dw7e
-	ilXG+Ag/6hd0PjIWYEueJIvh1IVgSSGlVL4zmtKTxrDD752f26dSw6ze9t1+s94+MMN9PGyyZHslC
-	QyifYOWpkVUQWrtaJsCl4kV9rq7KycX4+O4y+5zxRp79ieE12trJUx/NtFzPcYXvSTA+MjiQGtSXI
-	5gokv5Mnyjiis2TUobxEHYxWldKkDzlZxs9aXWzNWVO+oOvRmpafkk470tqk1wYI+QzbGYBvrTAwB
-	X9GAiATqHincEjny1WuABZxrHtZVX3c9c7LoqCjsyd8SHVIpE+J5IdSZtwT5wXNvnLrA9bDeGJlu0
-	I0FHrkow==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=nzL1bR4mvr1PX/KH4uQDg+/LklnlZh40Fvc0cW8Lhlo=; b=xUELlYSFqVYNJf
+	FIAXyA9VWLSOPgzMzc9gz9zkdtHxYUEWBKdGosr7YmkoxfceU9hzjH0Q5yUeIT/jlLZvrf3a+01Hq
+	QQRg2t8JRgJdEZ6Vq2gzerbAwHxzi9oSnpSRQ+8QrCi2Rr9w9Q5gr1L53c5yJNnXCSlDS1BwZ9o1c
+	21C37SyAJd1GJTgWw5PEsWpeSrVfV01No2plW9hDCCkIpqI2zP4o/ezZEplLiLa94A9UFNE6PPSaR
+	dMM1vK+5051v8TWwf4uZUKSVWaezn6ue3t3VscbRqBfPNHvKTWlryA6IbsSdPqoH4oZr2oqMiifDv
+	vrLw4W68pAEGpPNn+2Lg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZtSm-00000002gbU-3Gzw;
-	Sat, 05 Dec 2026 17:22:20 +0000
-Received: from mail-pf1-x436.google.com ([2607:f8b0:4864:20::436])
+	id 1xZtSu-00000002gfw-32Sm;
+	Sat, 05 Dec 2026 17:22:28 +0000
+Received: from mail-pj1-x1036.google.com ([2607:f8b0:4864:20::1036])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZtSi-00000002gak-3GhO
+	id 1xZtSo-00000002gcF-3czn
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 17:22:19 +0000
-Received: by mail-pf1-x436.google.com with SMTP id d2e1a72fcca58-8b271e573adso912800b3a.2
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 05 Dec 2026 09:22:16 -0800 (PST)
+	Sat, 05 Dec 2026 17:22:26 +0000
+Received: by mail-pj1-x1036.google.com with SMTP id 98e67ed59e1d1-3b487f44ee0so1316876a91.0
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 05 Dec 2026 09:22:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796491335; x=1797096135; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NUiwcorMfX5vjwskrChYeX5wsBnJmC3k5TVWcIGxjNQ=;
-        b=RGH9H1OTYo8I7FYUv0f0OA2N7YCp2B2HoMhmlXI0TDuQ77ZF9t9qatVGws455St8fX
-         wUjcI0ipadRz0dm6YmEH/OysEfdcnOHAirW0zpAsRhNpC7rejT17encs3kWZL2GkwYWU
-         f3RWL8nNxVOSBkAN7bB5YTEU1eCVy9ah/VSbqZFhpgsRlFcsJ6Udd/3J2xv5Cb2CCzMF
-         IcHBdGFnU8GJhjozSTxeI0vf2WtHzM2kAZhuVu4Ollr15Fira+a6KP69LfrHu9CSKJl0
-         U+1cfOKsmXXIMbfe1Lk5ISC8vl0cdDHu4CYEj1ouKQiAiWKy/4XeerkcdMPLT1q/kEwY
-         jnkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796491335; x=1797096135;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796491342; x=1797096142; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NUiwcorMfX5vjwskrChYeX5wsBnJmC3k5TVWcIGxjNQ=;
-        b=XT7NiAr6L0M2LNgWlPNu4wdOg8L16JzOLhJMGsP/e7Z5f73e8yJFeWABEvIwJQYB0M
-         ZZyg+vWthtS9WQBXfFG3F3yT/7Jr+eyew2KgKr2PuHPnECXbtu6QFj66vocn15FNUIJA
-         v7xIh6X5hLFmNFVd4gWrIL/zuXIFu0TWhoGqZ25xmJywUh/t6ZAaKqieek1z/ojFLw9l
-         1eKXkhlnsR8iawHNCjjVonCwa89R8lfQYlYqQkZMG7JlsPHydhKRVogG5utn2I2QihqW
-         kcGqionF4qtNzg9gQQm+lnXYm54fKY7roy7Ve+mQG0F3n8ZH9rEn69EBEGORqPHgKKL5
-         E0sA==
-X-Forwarded-Encrypted: i=1; AL+hErG1kRB7Kwu9wZSWKBO0jBTo9k14LQvrdiqrtGsB/TF/X3KJ6kXK6PWxxIp65bbTsVHR59cC7ugUeDuWvqxJgHFu@lists.infradead.org
-X-Gm-Message-State: AB4q+uG3x1so8qFiiixDDYEJ5EQU61sA1LYV/OMKtTDpPOblKYMi5K6l
-	IEg3hSaeAK0TYm06Oy3YBzE0UbMZYmM+Fn8YrcberxO4nYcyJtJ1I1Yz
-X-Gm-Gg: AZFdTZcKaOHI12G0GbI4pXxr4I111LkaHkluZrdEEaMbjkr6qG2VC/uhiGuIaoPh2aV
-	QvQK0o5KMaNfvmJmehEjODPdVoDiFFY7D5wlpjUPQOS5XHvXBYJb7ulr52OKTOpFXeL1UR+P/EK
-	fdnNZP1lwSMy8Hfk/yU1xIxavpuhm+wbpayxFo5nfSjggiCMbSpOmUit+bVtKib45hHSIEVa8Hc
-	A7Au2GwqMhPr1VLRG9lYpiReMCe5fCkfItBaL6IcPntGNAel/JX9mD2WymvrUVwZe7SbL0eBEn7
-	a7BKu2h80Wf69J0s2cplETfaQz2S+qH2/hoDlyumY38YKfQ8kHAwvNtCFasjsqDJMy+dFUqWcdr
-	oQ1QKC6qPlZxwwPi/SVJ86vdEnzo4h2PAg1dIfMp5lRXu7bwsKM0sdXz6k2mwrmH2SnIwTcExan
-	QkNhEJ9pH7Pn+DUtJBpykMKCikPuREhv4TDV1N4xgW2kZmudsMRWp9rawaBsZtUlsqquHEJnUUN
-	YWkjFetPsDQfqwgOvXRk9EUzG77sP6dlgp4Eu3ajWxeiXMOR7IQt9OYbIHQO8zsCIYofWivgP9I
-	yZLcJ1KxWOr3Sg37lgW02cWihRLuCSQfq/6S9X+MSLLnpyxC/UDDIRMLjVEeOLnppH5tAx3IdSL
-	LQNToWc32ChQr17HIwaYicZNMmLSgm/4Oe1buX+zzjdQxfw==
-X-Received: by 2002:a17:90b:3912:b0:3b0:a3eb:75a0 with SMTP id 98e67ed59e1d1-3b5e05d670amr5066961a91.23.1796491335549;
-        Sat, 05 Dec 2026 09:22:15 -0800 (PST)
+        bh=nzL1bR4mvr1PX/KH4uQDg+/LklnlZh40Fvc0cW8Lhlo=;
+        b=z05RmYnPA4Y6sE+aBBnQt3yIFMfeZ5FN463adCKXsSSkH5QFr5ACvqTJrdkLj7EBWN
+         R3S0XRgzL4lw0M3G8o25Ow+uirFOn5GlkJD8hIFfa5XY2gEiSPxqWJJ4mK9amJsUCP/J
+         hIkiQH/MIT7djLFx8DXNP/xpKAAH6utjkQGmI0jSfyslAD3Se6B0/z8CVL6ArTSgw7nP
+         hIPuj/40wTGe8fgd6i57PTZ73LzC/akPljMa99OFhDSiBeA/xkWPDyfC1ig69tgqvJOG
+         gDpTGL3rCDIBd8wJ+dSVPQPoamxtV1JyFwny/ynflmT20ZoqZSO1b8fXZFwwtRiJ0AbH
+         Y/pw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796491342; x=1797096142;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nzL1bR4mvr1PX/KH4uQDg+/LklnlZh40Fvc0cW8Lhlo=;
+        b=ftbghCywQQnw/OUyiu9tjCeUVcTJCERxeyD+D99xodAYhzC2MzCPPc1PK20KkZRu3H
+         m514ST1QfYVuZ5N3NGa0ePvHaEuz4TsHvQ1WmiH0OqlT7Aj3oKXoQLJmFkA6BGdxXEhO
+         eOofFrb14wgBF0LJzKr45dK1jFeRdgkB5qKnpSaMSA7LYgHMAWFC76R1wykpz/cS69ca
+         HjpxiajNrwBMVFRJQOPRV+iAhk5LY4B9kTJu/3kcD9zCeQxXQWaJLcgAadQUc75TIPBs
+         UZcMtgvIzV7qKyleAAE+ZRY9KHafwMbfam1v2q+SDEk3kc4chRY/Ysu7Q/hT8o300c3z
+         XWBg==
+X-Forwarded-Encrypted: i=1; AL+hErGLem9w4jkiQ1DfxIksf3k0Q2gLvDG16SO+km5uQy6fgjpaElb4PoF4cgRCggK2YsMMBF2W1VkFtl+0zT5gdQoM@lists.infradead.org
+X-Gm-Message-State: AB4q+uG/Tnn7sHf5lgHuyyLsQSEaKnY9xvE7rFGbPlqB5jTn/j6W7KTT
+	16P6i2fAKUH6fPvr1dsrOPFikKnino/jzHNajqsYQdvB+N51Fgl+VivJ
+X-Gm-Gg: AZFdTZcjyrW/Uev7BC9jvj/cO5wVyX15X7z+K3CaDLDzJKtV610ym+H1yuBJJQCqLPc
+	iStji2H1c7nieXgk94ZHUohZs1AYJnGyRzjIPrQKBLNJl8uqTRV0GdiY4wzqhlatfw5P7Ucbeyn
+	4q2A6NMhHdpMD3x99p3lk8DN5dQBtrgYnj98gpZuFwQsFb05p+Ic7LdjDhzhpBpH7LsJzwQYnca
+	fBudk3KnHPIW6UdNVYw5+hBFHo7DAeiDGBM3ucKwNj+oRXfBpAMn1coAwksX3HU03+NVFD1661c
+	6fVucs2nXcgIBmUpjMmvvtxUetXygrknFZSwqKFV9b9P+fiI6PJtvcQNCMF8pDCGMnqY5rZWe/l
+	clTYU4/jcAbo2JhcVQGSnimbnGX5nd5sI41pJiFflN+KLlnG5fRVvYZEKSk7f1MtkpsJCJKmHJL
+	ovrjQ9AO/775vTYwKBkpR9UZWKu1LZPIACYDOeRcyIGTGyBQuimQ/KlNRyNu6qmZyolujMS6EfC
+	rvNtmJONFficr4fIAHExMsiErmthKda/Hb1v5UOU/vqHJ7ay5Goq1Fp/zeeszD3rj6T8kh7AP8x
+	BOitzckVw2fQu0KD2rJxwVU/vL8QcqlE38Lx9zO2B96p1o9NsT8KFbx4ewuBRwVqNghsTrzUBL+
+	nI7t/DeN4MFz5mD0urxghXvEDpN9r6vLUue4+iF2dARrn
+X-Received: by 2002:a17:90b:1809:b0:3b0:9317:5842 with SMTP id 98e67ed59e1d1-3b5e06978aemr5711420a91.48.1796491341794;
+        Sat, 05 Dec 2026 09:22:21 -0800 (PST)
 Received: from acemagic-m1.tail4fb79.ts.net ([2401:7400:c804:b668:f48e:f199:3436:a1e6])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm14863602a91.0.2026.12.05.09.22.10
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm14863602a91.0.2026.12.05.09.22.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 09:22:15 -0800 (PST)
+        Sat, 05 Dec 2026 09:22:21 -0800 (PST)
 From: Ho Jie Feng <hjf3108@gmail.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -94,16 +94,18 @@ Cc: netdev@vger.kernel.org,
 	linux-mediatek@lists.infradead.org,
 	Gleb Pesin <dormancygrace@gmail.com>,
 	Ho Jie Feng <hjf3108@gmail.com>
-Subject: [PATCH net-next 00/13] net: ethernet: mtk_eth_soc: add support for RT3883 and related SoCs
-Date: Sun,  6 Dec 2026 01:21:39 +0800
-Message-ID: <20261205172152.3142989-1-hjf3108@gmail.com>
+Subject: [PATCH net-next 01/13] net: ethernet: mtk_eth_soc: reset PDMA TX completion index on ring setup
+Date: Sun,  6 Dec 2026 01:21:40 +0800
+Message-ID: <20261205172152.3142989-2-hjf3108@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261205172152.3142989-1-hjf3108@gmail.com>
+References: <20261205172152.3142989-1-hjf3108@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_092216_888409_D4FC7764 
-X-CRM114-Status: GOOD (  10.83  )
+X-CRM114-CacheID: sfid-20261205_092222_936710_1E724403 
+X-CRM114-Status: GOOD (  11.32  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -115,57 +117,42 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Adds support for RT3883 and related families to mtk_eth_soc. It is
-similar enough to MT7628 that it can be added alongside the branches for
-MT7628.
+mtk_poll_tx_pdma() resumes from ring->cpu_idx, and that field is only
+ever written by the poll function itself. mtk_tx_alloc() resets the
+hardware CPU and DMA indices of a new PDMA ring, but leaves the software
+cursor at the value it had when the previous ring was torn down.
 
-Tested on ASUS RT-N56U, RT3662F, an RT3883 family chip.
+Start the software cursor at descriptor zero together with the hardware
+indices.
 
-Not tested on the other chips added in the patch series, those patches
-are RFT. If there are no testers for this,
-I will remove it in later revisions.
+Fixes: 296c9120752b ("net: ethernet: mediatek: Add MT7628/88 SoC support")
+Link: https://github.com/dormancygrace/net-next/commit/c865cc487e7008aabd7a6616be5515b7541a657d
+Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+---
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Related OpenWrt PR: https://github.com/openwrt/openwrt/pull/26849
-
-MDIO, the PPE and reset recovery are not supported yet. RT305x also
-needs a driver for its embedded switch, which is not upstream.
-
-The rt3883.dtsi ethernet node will be submitted separately to the
-MIPS tree.
-
-Ho Jie Feng (13):
-  net: ethernet: mtk_eth_soc: reset PDMA TX completion index on ring
-    setup
-  net: ethernet: mtk_eth_soc: move PDMA TX ring registers to the
-    register map
-  net: ethernet: mtk_eth_soc: add a per-SoC TX done interrupt mask
-  net: ethernet: mtk_eth_soc: complete PDMA TX on the right MAC
-  dt-bindings: net: mediatek,net: fix the ralink,rt5350-eth constraints
-  dt-bindings: net: mediatek,net: add ralink,rt3883-eth
-  net: ethernet: mtk_eth_soc: use BIT_ULL() for the required clocks
-  net: ethernet: mtk_eth_soc: add RT3883 support
-  net: ethernet: mtk_eth_soc: allow building for RT5350
-  dt-bindings: net: mediatek,net: add ralink,rt2880-eth
-  net: ethernet: mtk_eth_soc: add RT2880 support
-  dt-bindings: net: mediatek,net: add ralink,rt3050-eth
-  net: ethernet: mtk_eth_soc: add RT305x support
-
- .../devicetree/bindings/net/mediatek,net.yaml |  67 ++-
- drivers/net/ethernet/mediatek/Kconfig         |   3 +-
- drivers/net/ethernet/mediatek/mtk_eth_soc.c   | 383 +++++++++++++++---
- drivers/net/ethernet/mediatek/mtk_eth_soc.h   |  75 +++-
- 4 files changed, 466 insertions(+), 62 deletions(-)
-
-
-base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
+diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+index 21abeccfe0..e4b703a79d 100644
+--- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
++++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+@@ -2749,6 +2749,7 @@ static int mtk_tx_alloc(struct mtk_eth *eth)
+ 		if (mtk_is_netsys_v2_or_greater(eth))
+ 			mtk_w32(eth, val, soc->reg_map->qdma.tx_sch_rate + 4);
+ 	} else {
++		ring->cpu_idx = 0;
+ 		mtk_w32(eth, ring->phys_pdma, MT7628_TX_BASE_PTR0);
+ 		mtk_w32(eth, ring_size, MT7628_TX_MAX_CNT0);
+ 		mtk_w32(eth, 0, MT7628_TX_CTX_IDX0);
 -- 
 2.53.0
 
