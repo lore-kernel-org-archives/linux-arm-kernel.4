@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8676A606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 08:42:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8389A606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 08:42:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mUQ/e+EQ;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Px+xvuXE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mEMRTJpr;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UtPxQWla
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=9lJ3Uekv+BFFs5Zc8FJofFFxOTXX+7WHVwi5fZjYYhQ=; b=mUQ/e+EQu5Ae0r
-	adwKzXylMx1AqR6GBgDw89wJTOa5kZynr7rJ3Uh7x0Xx9k0J2a7pzD54Y4x6acFeg2v0+s3z0q0R9
-	1ebp9eOMFy82L0sZQXmvA7VCoJ5pRrEz8QWduosQr0Wo9/G2JDBK2YC58tBEFHamSmfbHhZ3X1t8C
-	cL8vvwZRtxssgCruh/iTGU+14lDyTu+V3is2/EZj/EOeWrUsfUJsVBzS/BYdSeXaCUrjb96NXimmo
-	br39UpPm0t5o61tMPXOzWT2lxTlRr4zLIXlAxj5RLRFrTmUYW2rz0cEw0Jlz0YpvuUjgOYFFEwrzW
-	Cb+iHDsRqFgZm94s3xLQ==;
+	List-Owner; bh=i3f/N0sBBR9WUsZopVBobKuFDng+4glUFfAc7T+RSMI=; b=mEMRTJprPSGWkX
+	8sZgnLzUxovEs/pqird4Orzmur9koUlZaStEmRFce4Y77s35pUR6FdZ+6R8pXIyDbtS/APgemcnFj
+	lTKtV2phhiWJnOjbc1Q2ca2G/bUIU8RYnRNTTBvciAaz5r/7JB9+pRpHQVrXWrvyCBgQmtniaY4rP
+	LfHfdOettpx60y0uaOGJumunXePGoylVuI3WAykqkCQ2mrRtiyLKNW2kFNbtBua1ry60jRvDyFZhF
+	R6I7A8f4SSQb0RAmNLIAd3ttrCcFQkFCb0qYMVeWBpPsIGPrVdrRt4k4/wIItyMap32Wmo/UTcwiP
+	fj8fwCb7/VRj9S5vpAbA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZlM0-00000002BuM-1cZg;
-	Sat, 05 Dec 2026 08:42:48 +0000
-Received: from mail-pj1-x102d.google.com ([2607:f8b0:4864:20::102d])
+	id 1xZlM5-00000002Bwd-2EUY;
+	Sat, 05 Dec 2026 08:42:53 +0000
+Received: from mail-pl1-x632.google.com ([2607:f8b0:4864:20::632])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZlLy-00000002BtV-0mJl
+	id 1xZlM2-00000002BvX-3veL
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 08:42:47 +0000
-Received: by mail-pj1-x102d.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so983380a91.0
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 05 Dec 2026 00:42:45 -0800 (PST)
+	Sat, 05 Dec 2026 08:42:52 +0000
+Received: by mail-pl1-x632.google.com with SMTP id d9443c01a7336-2f0458cc9easo18062455ad.3
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 05 Dec 2026 00:42:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796460165; x=1797064965; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796460170; x=1797064970; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9lJ3Uekv+BFFs5Zc8FJofFFxOTXX+7WHVwi5fZjYYhQ=;
-        b=Px+xvuXEqKQzmQItf/CInjMbDrorN7dGNvtdXxTcFLaL9Yv3OWBBTRxjkgDntLrVw/
-         DQtD4WIZdzWWqqkk6myMkRQwi78TF1ZAFayDdL4RrG1/tnDZcWCaaLrECI9oa5+bGlYC
-         SQE1w42x0Noz1oiPkPkx4GFLBkQdvViWRRrIRGaWquXKr5AyqPcQ/t37xR/jbLhonlCT
-         HZSjNMH6VZOYCTWAgMeLnB3GkDi6FRQQuSgUe4Ee7Rm9Du+NPXcg8CRPx5y3F58N39hD
-         5+pCttMKWFe43YbCRmuBQ8wzQytxN54KQITQk/xVe76oSmlYaQw0uCr90FD/E98hFaTz
-         /D4Q==
+        bh=i3f/N0sBBR9WUsZopVBobKuFDng+4glUFfAc7T+RSMI=;
+        b=UtPxQWlat4pixo6/iqfahpyFgcJGQar7bRYglJ4glPF8RjoIh0Cz/KqPFAQgPPB4b/
+         FV1hnVzXykuo6XHW4ZKPb9lN5jYBWw8cFTPdl91imseCfrt1dqNtHZC9QI/ESGxJjUo+
+         fm8PpwHA1V7rqwM9I9UJtuwUgEupkvuz1lqU0Oq+VsIo2rlcykxm2uU/lPaNFItSAIwD
+         uFELDWCJ0909SZRu15dgxUIi3PhzxIbtvkdia8TXqhqh51DFixevtN0ZE4YBgcmRuRRX
+         C0tC/d+vtxogfccGkSQDs9UgRy64hYkR/Hu1oc/VLAd6TDOt+QXh7nk0nbp21Fc0fDys
+         FZ/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796460165; x=1797064965;
+        d=1e100.net; s=20260707; t=1796460170; x=1797064970;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9lJ3Uekv+BFFs5Zc8FJofFFxOTXX+7WHVwi5fZjYYhQ=;
-        b=NaJOh7H+QT1zEa+Cj5o+MkVMDKtbZ45skwCzP1IYhDpvbZ2UaQlgoIlkiK/yDVdHXv
-         +r6Xwmhw+RGPcXO3npMowlUPx5V4Zmoq6xwhpcKJVSXW6ETyOAhR7RPGiR4JfZKKTFIS
-         xyYUSHw8vWgJIxGRXCOngAVgovvwn/QJ/c15i7M3sT5Uve0I7P5ELKgbT9pYahw9Dgxd
-         7W0qZKmEPXmP+HoLILYsexpxRYiCkiG4eTBBVHqNP6Oqb50lYoqA7B8R3JUOpi2h2uPt
-         e+kawozUqJu6mhqvlJ6ZtSQABE2jFi3rA/l1NspD6mIEifGqZTFiDE04CFfFkAYUa5gc
-         qEBw==
-X-Forwarded-Encrypted: i=1; AL+hErHfTKKxDt/xF7hO/kAZMoQyEn6bEMI78zZXsQp+mEdMGtTAs5IF/gfXYHQTKvd7RgwL4OjiWQK17a5bcXO0dYFx@lists.infradead.org
-X-Gm-Message-State: AB4q+uEnTWe9xmSE8YpBogYvARh0HhPoZJQ9bZNQ9RNZtFASr5UQKnOA
-	oNtZlw3orgIA8e4ATH/thMfP31e1G9ncF4stYBbpW41wgRfeWAb8S/fpQoeurIkzp5o=
-X-Gm-Gg: AZFdTZf3g2dfnX9Yx0J2vWB/RlnLdjDi4vVEX0Ndh8y0tUnUfgNDyjqmLYinlROe7AX
-	Pq2V9SQwEQ2Tw8sVWRUg+HEJrw3Qku7oIoX3qh4k6SbOg4xY/kGz4TLd8gX6c03I0eK83C4f4Kn
-	TQQQy81ptTf+xtoOUHGiPpCvGqhdqHpP4oydmWZ2Elb0GsERwyadDdPzeN0+y/DxRcNCvHbqpkD
-	uD4nAoi/uUh5c4cinoR4LBbde1qUZJ3aetazGE82UiTKgCJfAQYIbKADFCMLJY5N7gURGk/Kq97
-	Yjw4HseasKta0oxEWQ0Ns2xizvpfS9RemLZwPqqV5HYHN6pbPQx2U4kqKtusyIF57FdFzwbu2kd
-	styCDfwTcQWnqoc2bPKlgjx6ZOewcJI8JO+f1foygv1lUV2wBQxS7vIvY4NFQ6fMN8wVY9J3Qnj
-	hTS+GfGXWdR/cJumEtoCYPXKEChE5ZDy3BFPQTNhHZ67cxDLyOWWfw17BeV0fQz8nvz4B/ReWDA
-	Jm79sElNZAzdffEspDXfJOHbWY2BePmLO0h7hKy1+8vnsPHinHJBn+AUHJOMZqJU8YEPmmYqAGk
-	UlfaR/Az3cFWZ2hw1yzJNyPwKRRqVV+/jRFGOh+LGzbPINyU6TheUHEuG545h4YXwjyfQFztgmS
-	ntKnGguM56ku4QfRGJj6163wheezD4VwD3488QmMbgy4=
-X-Received: by 2002:a17:90b:590f:b0:3b1:21d9:4c3d with SMTP id 98e67ed59e1d1-3b5e06846a0mr3933542a91.39.1796460165175;
-        Sat, 05 Dec 2026 00:42:45 -0800 (PST)
+        bh=i3f/N0sBBR9WUsZopVBobKuFDng+4glUFfAc7T+RSMI=;
+        b=SxItA2XE4tvTlGRJ2vNokN9NTqPLHZVw6Fv6GEjatuESv7TpJeWLhPLJyNMAvug9C3
+         05i9FBC3vNd30HSNl61NExrd8ezj2T/k6i3IzMT5Mf9bizNYxuHb8jiIVeFYPMiiSP2T
+         NVIclit2sFFKOEYHkEITGfO1U7oIpgEdN6uUu+X6fWTTA5YpIHCXROzj7aschnCXaYQ/
+         QeJKkpjE4PMGsqy/I88Pknw4jwRGJeLvMAu9FfILK8TFo70qHav+L2IFAT1OduLgo2FJ
+         rnK8ECmRVEej0bP0+yoc3KAEIO2Wqyh6nF2hGzD1JldwHDNYcl0S21H3suXRhMNAhn3e
+         34PQ==
+X-Forwarded-Encrypted: i=1; AL+hErHpjV4gFb8v54Y8jot2tkMbFW8wXuHj47/3iVaJV5pJi6lBVtqE0FNqlcpBCTSuFGwoG7Ht6IsiCDSy8ne3d2f6@lists.infradead.org
+X-Gm-Message-State: AB4q+uG9GFyFqqCCautX2IzuI9ydwaj8AOuHAue0qUGbixK2PFDPhiyD
+	ZANPwSIeHHpPSNaSn8AtzdWkEETmC4ET1a1qYMxhcBbYBXCNlQ6y+lfN53ekA4clqCA=
+X-Gm-Gg: AZFdTZez3LNHki6zsmv/6jkKK2sq75usUCuX55KWcq9dMh6xuVwL7yCHBCGWw/+Btoj
+	dEz14InhOHweSjCwgJ0HYm/3BEvXPcpjll6fM0RLg9WdNvjGVFSaShVi38YsDvk5Vx6eqLJaQSI
+	bU5dZZvzkTqdr6+c+DYb7RJblfOu/3RCqc4Uxf9o0nEM22waUMeS7m6EiWcLc5eFCZ+6cIEAupi
+	b282SLtt/y0tvezsajSCpdJAaOrA2xMg8EJk67mQnyMS9aO/BU1dRs9TdZX3rB4wMwoNa8sW2QE
+	ePnAhCkeOPv7/SLa0vfTLmkfTV9/vLHYnI+UD9bJwjfOtEKq5OA4S/8pUf1kGZ5jRuyhqIjR+CG
+	zQgKC3ATWAWirItoRBlcBuiUxmj+/VlCIUdKSceaKPhYfr3//fAHZqOjXrsVcTXZXJeHCeFG23L
+	ZABsuFbKRj8rBYuEnjY8tWW/w+5iQ2emS6dLbMny1DIxgfs8SH+o0B7Onv3mfZXxCv7tWsGWyR5
+	7Mt8xsHmBFWvCM08uO5/Kcz1C55BZK5U6qh8sXoPBgRRa9sOOBGJ1sFnoB4JuKU7slkK2+iVRAc
+	PIlWOY6CwzrdPrLYE2xKzGCeJ9vwXGp5J7lXQTX9ftm7dqZOTX8GJFeRo+o/b4BwqLUkXXNKO1O
+	4NxrRhl0qgyyys68RebOO2kFVTauTJifCWD3SqFEnZHQ=
+X-Received: by 2002:a17:90b:524a:b0:3b5:35eb:5e89 with SMTP id 98e67ed59e1d1-3b5e06481cbmr4232405a91.37.1796460169964;
+        Sat, 05 Dec 2026 00:42:49 -0800 (PST)
 Received: from acemagic-m1.tail4fb79.ts.net ([2401:7400:c804:b668:4635:cacc:386:30e9])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc15f49sm7753670a91.5.2026.12.05.00.42.41
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc15f49sm7753670a91.5.2026.12.05.00.42.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 00:42:44 -0800 (PST)
+        Sat, 05 Dec 2026 00:42:49 -0800 (PST)
 From: Ho Jie Feng <hjf3108@gmail.com>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -87,9 +87,9 @@ Cc: devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Ho Jie Feng <hjf3108@gmail.com>
-Subject: [PATCH 2/5] ARM: dts: bcm47622: Add GPIO blocks
-Date: Sat,  5 Dec 2026 16:42:18 +0800
-Message-ID: <20261205084221.1564842-3-hjf3108@gmail.com>
+Subject: [PATCH 3/5] ARM: dts: bcm47622: Add I2C bus block
+Date: Sat,  5 Dec 2026 16:42:19 +0800
+Message-ID: <20261205084221.1564842-4-hjf3108@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205084221.1564842-1-hjf3108@gmail.com>
 References: <20261205084221.1564842-1-hjf3108@gmail.com>
@@ -97,8 +97,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_004246_303175_3DDA5DAB 
-X-CRM114-Status: UNSURE (   9.61  )
+X-CRM114-CacheID: sfid-20261205_004250_993031_6702A0B9 
+X-CRM114-Status: UNSURE (   9.37  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -119,66 +119,34 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The BCM47622 has four MMIO GPIO register banks compatible with
-brcm,bcm6345-gpio.
+The BCM47622 has a Broadcom peripheral BSC I2C master controller
+matching the brcm,brcmper-i2c compatible.
 
 Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 ---
- arch/arm/boot/dts/broadcom/bcm47622.dtsi | 41 ++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
+ arch/arm/boot/dts/broadcom/bcm47622.dtsi | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/arch/arm/boot/dts/broadcom/bcm47622.dtsi b/arch/arm/boot/dts/broadcom/bcm47622.dtsi
-index f7953effc1..f0359f7ae8 100644
+index f0359f7ae8..d4da9de269 100644
 --- a/arch/arm/boot/dts/broadcom/bcm47622.dtsi
 +++ b/arch/arm/boot/dts/broadcom/bcm47622.dtsi
-@@ -126,6 +126,47 @@ bus@ff800000 {
- 		#size-cells = <1>;
- 		ranges = <0 0xff800000 0x800000>;
+@@ -199,6 +199,15 @@ nandcs: nand@0 {
+ 			};
+ 		};
  
-+		/* GPIOs 0 .. 31 */
-+		gpio0: gpio@500 {
-+			compatible = "brcm,bcm6345-gpio";
-+			reg = <0x500 0x04>, <0x520 0x04>;
-+			reg-names = "dirout", "dat";
-+			gpio-controller;
-+			#gpio-cells = <2>;
++		i2c0: i2c@2100 {
++			compatible = "brcm,brcmper-i2c";
++			reg = <0x2100 0x60>;
++			interrupts = <GIC_SPI 77 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <1>;
++			#size-cells = <0>;
 +			status = "disabled";
 +		};
 +
-+		/* GPIOs 32 .. 63 */
-+		gpio1: gpio@504 {
-+			compatible = "brcm,bcm6345-gpio";
-+			reg = <0x504 0x04>, <0x524 0x04>;
-+			reg-names = "dirout", "dat";
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+			status = "disabled";
-+		};
-+
-+		/* GPIOs 64 .. 95 */
-+		gpio2: gpio@508 {
-+			compatible = "brcm,bcm6345-gpio";
-+			reg = <0x508 0x04>, <0x528 0x04>;
-+			reg-names = "dirout", "dat";
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+			status = "disabled";
-+		};
-+
-+		/* GPIOs 96 .. 107 */
-+		gpio3: gpio@50c {
-+			compatible = "brcm,bcm6345-gpio";
-+			reg = <0x50c 0x04>, <0x52c 0x04>;
-+			reg-names = "dirout", "dat";
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+			ngpios = <12>;
-+			status = "disabled";
-+		};
-+
- 		rng: rng@b80 {
- 			compatible = "brcm,iproc-rng200";
- 			reg = <0xb80 0x28>;
+ 		uart0: serial@12000 {
+ 			compatible = "arm,pl011", "arm,primecell";
+ 			reg = <0x12000 0x1000>;
 -- 
 2.53.0
 
