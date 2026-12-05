@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 374ED606A33B
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 10:39:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2926B606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 10:39:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2gf9BZI7;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=o4ljZ2my
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UBdsKfYH;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=c8UumhAz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4Lp7ZW8J64ICiVpLClumxoxf3Zg+dHdAwNNecQocHO8=; b=2gf9BZI7Mj40im
-	Xcfzfg3DohUX5/9lKV5poo3QKrIC1hv04562snVMfanm2A3fGxJhEltqTmVB8mVQzhz5OxZ5cilkP
-	7W2TeetI9Rx4HZVdYJAGXYCLdqVovtCNOFEsVSVq/UjCe4KSqI/zBtjC874/rbLyUQyDcfdbV15nz
-	L0nTXxomMNaW80pfFb6/gTLIfoNvZikNJ8KuYdYFfKlnylmpeUjBuGptb0e84wUjW8OAmxQE6jiJv
-	IsZ3VyaqH8m5XYtJgoknqbAz9fVqB8DctBP7FULsh6pY49JXC3oGYb5XUjYldMqjKlwosnC0n0Ntq
-	ofgd8V+uSkfmrxA9Bxig==;
+	List-Owner; bh=SBiWgnIdolaCL4kXkWSt4Nve5c0xHD8OxMHoz92i+Ms=; b=UBdsKfYH+TbP6F
+	je+pFqjnJIlvSOjFqY+CmVdRTutfiySx7JdINyz2u6runuaingyF/XdKZfQ8mhRza7pm3Y/+LhRAy
+	Ha4DtaQijvJMjaaynIdrxpdLp3H3ZfG2NAN10k3LjHGjHmdf4BJHPzL4gQQ9Lc2EhU/AEDK1k+Dt7
+	NONvh7rLruS6luU6WZjEa4BJnE2iy9KC0bwPb0Ga5CZgKG0nKjoST69WJMy8q/+TQO9F7p7+qFTR5
+	8z+rFhRynFtvcG9/0bfXfKAk5kS1tY48N0O4sPTWz7obLr1ZlpoYjh2ZLzQf/U6odJ4l2ZycRNi8h
+	v+St6bmD+T0Ss21BdRBA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZnAj-00000002HSz-1AAF;
-	Sat, 05 Dec 2026 10:39:17 +0000
+	id 1xZnAo-00000002HVn-2sHp;
+	Sat, 05 Dec 2026 10:39:22 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZnAe-00000002HRi-244o
+	id 1xZnAk-00000002HTc-0wyN
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 10:39:15 +0000
+	Sat, 05 Dec 2026 10:39:20 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 67A271655;
-	Sat,  5 Dec 2026 02:39:08 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 86DCE1655;
+	Sat,  5 Dec 2026 02:39:14 -0800 (PST)
 Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 382B33F632;
-	Sat,  5 Dec 2026 02:39:04 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id D46D53F632;
+	Sat,  5 Dec 2026 02:39:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796467151; bh=gJQ8p+i2KKlxw/ot5zevr33Usf3bB+aHRTMWC5igFNY=;
+	t=1796467157; bh=3kamxqljvCekuaMEDYFhnAAdaFsMMzOoxtzKBMVu/KI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=o4ljZ2mySy7vO+em/sdGdsLYEtDIfdC4SmMPMrj2sk0PSxa8hElooekSPL+pwdvn3
-	 onki9A+vV+58k11j5p7nhu1uDNkD12tIIA3+zEWcEAu7V7c/ZZhkuC+Bi9v12Vkuip
-	 qcyUgtMXVxxfWTv+auLbOAi//DFrUJPu6ZmzATgs=
+	b=c8UumhAzqZ6x1o+tuTUTtIfpZPMyhNyc8a27vseoIVXMwphekUKYdmGqaAyQ034yS
+	 6wbL9ZtBLFmTvfnopOd++nptQJZyv0U26aDWxZt2SVSocvO71G/9wNA1BtdzEIeewo
+	 BP98J3p8UcTsIZp+Mj2U70h0NnMNwVh7uVy6Idlg=
 From: Jia He <justin.he@arm.com>
 To: Marc Zyngier <maz@kernel.org>,
 	Oliver Upton <oupton@kernel.org>
@@ -59,12 +59,10 @@ Cc: Jia He <justin.he@arm.com>,
 	kvmarm@lists.linux.dev,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sashiko <sashiko-bot@kernel.org>,
-	Yuan Yao <yaoyuan@linux.alibaba.com>
-Subject: [PATCH v5 2/3] KVM: arm64: nv: Inject an SEA when the VNCR walk cannot set the AF
-Date: Sat,  5 Dec 2026 10:38:43 +0000
-Message-Id: <20261205103844.3405166-3-justin.he@arm.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v5 3/3] KVM: arm64: selftests: Add a test for VNCR_EL2 translation faults
+Date: Sat,  5 Dec 2026 10:38:44 +0000
+Message-Id: <20261205103844.3405166-4-justin.he@arm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261205103844.3405166-1-justin.he@arm.com>
 References: <20261205103844.3405166-1-justin.he@arm.com>
@@ -72,9 +70,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_023912_774530_225354E7 
-X-CRM114-Status: UNSURE (   8.49  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261205_023918_443286_C88EE989 
+X-CRM114-Status: GOOD (  22.77  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -94,39 +91,302 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With TCR_EL2.HA set and AF clear, the VNCR stage-1 walk tries to
-update the leaf descriptor. If the table is in a read-only memslot,
-__kvm_at_swap_desc() returns -EPERM and walk_s1() records an SEA on
-the table walk. The VNCR walk uses the EL2&0 regime, so nested stage-2
-permissions do not enter into this case.
+Read VTTBR_EL2 from a nested context with HCR_EL2.{NV,NV2} set, so
+that the read goes through the VNCR page. With TCR_EL2.HA set, check
+that the read succeeds with a writable table and AF clear, or with a
+read-only table and AF set. A read-only table with AF clear must
+instead produce a level-3 table-walk SEA.
 
-kvm_handle_vncr_abort() ignores -EPERM and re-enters the guest, which
-takes the same abort again. Handle -EPERM and inject the recorded SEA.
+Use a 4K guest EL2 stage-1 granule and leave HCR_EL2.VM clear. Pick
+a VNCR VA whose bits [15:12] differ from those of its PA. On Neoverse-N2
+hosts with 16K and 64K pages, the read returned zero with the VA
+offset and the expected value with the PA offset.
 
-On Neoverse-N2 the unpatched case took about 1.3 million exits in five
-seconds. With the fix the guest received a level-3 table-walk SEA.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-230439@kernel.org/
-Fixes: bff8aa213dee ("KVM: arm64: Implement HW access flag management in stage-1 SW PTW")
-Reviewed-by: Yuan Yao <yaoyuan@linux.alibaba.com>
 Signed-off-by: Jia He <justin.he@arm.com>
 ---
- arch/arm64/kvm/nested.c | 1 +
- 1 file changed, 1 insertion(+)
+ tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+ .../selftests/kvm/arm64/nv_vncr_abort.c       | 260 ++++++++++++++++++
+ 2 files changed, 261 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/arm64/nv_vncr_abort.c
 
-diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-index ff78d2784db5..867bcdd69382 100644
---- a/arch/arm64/kvm/nested.c
-+++ b/arch/arm64/kvm/nested.c
-@@ -1718,6 +1718,7 @@ int kvm_handle_vncr_abort(struct kvm_vcpu *vcpu)
- 	case -EINVAL:
- 	case -ENOENT:
- 	case -EACCES:
-+	case -EPERM:
- 		/*
- 		 * Translation failed, inject the corresponding
- 		 * exception back to EL2.
+diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
+index 17a4256e9081..2cf70b585c03 100644
+--- a/tools/testing/selftests/kvm/Makefile.kvm
++++ b/tools/testing/selftests/kvm/Makefile.kvm
+@@ -185,6 +185,7 @@ TEST_GEN_PROGS_arm64 += arm64/hello_el2
+ TEST_GEN_PROGS_arm64 += arm64/host_sve
+ TEST_GEN_PROGS_arm64 += arm64/hypercalls
+ TEST_GEN_PROGS_arm64 += arm64/nv_pre_fault_memory_test
++TEST_GEN_PROGS_arm64 += arm64/nv_vncr_abort
+ TEST_GEN_PROGS_arm64 += arm64/external_aborts
+ TEST_GEN_PROGS_arm64 += arm64/mmio_sign_ext
+ TEST_GEN_PROGS_arm64 += arm64/page_fault_test
+diff --git a/tools/testing/selftests/kvm/arm64/nv_vncr_abort.c b/tools/testing/selftests/kvm/arm64/nv_vncr_abort.c
+new file mode 100644
+index 000000000000..017bc63cf99c
+--- /dev/null
++++ b/tools/testing/selftests/kvm/arm64/nv_vncr_abort.c
+@@ -0,0 +1,260 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * nv_vncr_abort - Test KVM's handling of VNCR_EL2 translation faults.
++ *
++ * The guest hypervisor enters a nested context with HCR_EL2.{NV,NV2} set
++ * and reads VTTBR_EL2, which FEAT_NV2 turns into a load from the VNCR page.
++ * KVM translates VNCR_EL2 with its software stage-1 walker. The last-level
++ * table for the VNCR page is placed in a read-only memslot, optionally with
++ * the access flag clear. With TCR_EL2.HA set, KVM then cannot update the
++ * descriptor and must inject an SEA on translation table walk into the
++ * guest hypervisor.
++ *
++ * The VNCR page is mapped at a VA whose bits [15:12] differ from those of
++ * its PA, so that on a host with 16K or 64K pages KVM has to locate the
++ * VNCR page in the host page from its PA.
++ */
++#include <errno.h>
++#include <signal.h>
++#include <sys/time.h>
++
++#include "kselftest.h"
++#include "kvm_util.h"
++#include "processor.h"
++#include "test_util.h"
++#include "ucall.h"
++
++#include <asm/sysreg.h>
++
++#define VNCR_BASE_VA	0x80000000UL
++#define RO_PT_GPA	0x100000000UL
++#define RO_PT_SLOT	10
++#define VNCR_VTTBR_EL2	0x20
++#define VNCR_MAGIC	0x5a5a1234a5a5beefUL
++#define TIMEOUT_SEC	5
++
++enum test_mode {
++	RW_PT_AF_CLEAR,	/* AF set by KVM, VNCR page mapped */
++	RO_PT_AF_SET,	/* nothing to update, VNCR page mapped */
++	RO_PT_AF_CLEAR,	/* AF update fails, SEA expected */
++	NR_TEST_MODES,
++};
++
++static const char * const mode_name[] = {
++	[RW_PT_AF_CLEAR]	= "read-write table, AF clear",
++	[RO_PT_AF_SET]		= "read-only table, AF set",
++	[RO_PT_AF_CLEAR]	= "read-only table, AF clear",
++};
++
++static volatile sig_atomic_t timed_out;
++static bool expect_sea;
++static u64 vncr_va;
++
++#define copy_el2_to_el1(reg)						\
++	write_sysreg_s(read_sysreg_s(SYS_##reg##_EL1), SYS_##reg##_EL12)
++
++/*
++ * Runs in the nested context. No stack: SP_EL1 is not set up. The read of
++ * VTTBR_EL2 is redirected to the VNCR page by FEAT_NV2, and its value is
++ * handed back to the guest hypervisor through HVC.
++ */
++asm(".pushsection .text, \"ax\"\n"
++	".global l2_code\n"
++	"l2_code:\n"
++	"	mrs	x0, S3_4_C2_C1_0\n"	/* VTTBR_EL2 */
++	"	hvc	#0\n"
++	"	b	.\n"
++	".popsection\n");
++extern char l2_code[];
++
++static void hvc_handler(struct ex_regs *regs)
++{
++	__GUEST_ASSERT(!expect_sea, "expected SEA, VNCR read returned %lx",
++		       regs->regs[0]);
++	GUEST_ASSERT_EQ(regs->regs[0], VNCR_MAGIC);
++	GUEST_DONE();
++}
++
++static void dabt_handler(struct ex_regs *regs)
++{
++	u64 esr = read_sysreg(esr_el1);
++
++	__GUEST_ASSERT(expect_sea, "unexpected data abort, esr %lx", esr);
++	__GUEST_ASSERT(esr & ESR_ELx_VNCR, "not a VNCR abort, esr %lx", esr);
++	__GUEST_ASSERT((esr & ESR_ELx_FSC) == ESR_ELx_FSC_SEA_TTW(3),
++		       "unexpected FSC, esr %lx", esr);
++	GUEST_DONE();
++}
++
++static void guest_code(void)
++{
++	sysreg_clear_set(tcr_el1, 0, TCR_HA);
++	isb();
++
++	/* Reuse the stage-1 MMU context from EL2 in the nested context */
++	copy_el2_to_el1(SCTLR);
++	copy_el2_to_el1(MAIR);
++	copy_el2_to_el1(TCR);
++	copy_el2_to_el1(TTBR0);
++	copy_el2_to_el1(TTBR1);
++
++	write_sysreg_s(vncr_va, SYS_VNCR_EL2);
++	write_sysreg(0, vtcr_el2);
++	write_sysreg(0, vttbr_el2);
++	sysreg_clear_set(hcr_el2, HCR_EL2_TGE | HCR_EL2_VM,
++			 HCR_EL2_NV | HCR_EL2_NV2);
++
++	write_sysreg((u64)l2_code, elr_el2);
++	write_sysreg(PSR_MODE_EL1h | PSR_D_BIT | PSR_A_BIT | PSR_I_BIT | PSR_F_BIT,
++		     spsr_el2);
++	isb();
++	asm volatile("eret");
++
++	GUEST_FAIL("ERET to the nested context returned");
++}
++
++/*
++ * Map the VNCR page and move its last-level table to a read-only memslot.
++ * The guest never accesses vncr_va itself, so only KVM walks that table.
++ */
++static void setup_vncr_page(struct kvm_vm *vm, enum test_mode mode)
++{
++	u64 oa_mask = GENMASK_ULL(47, 12);
++	gpa_t data_gpa, table_gpa;
++	u64 *l2e, *table;
++	int idx;
++
++	data_gpa = vm_phy_page_alloc(vm, MEM_REGION_DATA);
++	vncr_va = VNCR_BASE_VA | ((data_gpa + 0x1000) & GENMASK_ULL(15, 12));
++	idx = (vncr_va >> 12) & 511;
++	virt_pg_map(vm, vncr_va, data_gpa);
++	*(u64 *)(addr_gpa2hva(vm, data_gpa) + VNCR_VTTBR_EL2) = VNCR_MAGIC;
++
++	l2e = virt_get_pte_hva_at_level(vm, vncr_va, 2);
++	TEST_ASSERT((*l2e & 3) == 3, "level 2 entry is not a table: %lx", *l2e);
++	table_gpa = *l2e & oa_mask;
++	table = addr_gpa2hva(vm, table_gpa);
++
++	if (mode == RW_PT_AF_CLEAR) {
++		table[idx] &= ~PTE_AF;
++		return;
++	}
++
++	/* A memslot must cover whole host pages */
++	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, RO_PT_GPA, RO_PT_SLOT,
++				    vm_adjust_num_guest_pages(vm->mode, 1),
++				    KVM_MEM_READONLY);
++	memcpy(addr_gpa2hva(vm, RO_PT_GPA), table, vm->page_size);
++	if (mode == RO_PT_AF_CLEAR)
++		((u64 *)addr_gpa2hva(vm, RO_PT_GPA))[idx] &= ~PTE_AF;
++
++	*l2e = (*l2e & ~oa_mask) | RO_PT_GPA;
++}
++
++static void sigalrm_handler(int sig)
++{
++	timed_out = 1;
++}
++
++static void check_prerequisites(void)
++{
++	struct kvm_vcpu_init init;
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++	u64 mmfr1;
++
++	TEST_REQUIRE(test_supports_el2());
++
++	vm = vm_create(1);
++	kvm_get_default_vcpu_target(vm, &init);
++	init.features[0] |= BIT(KVM_ARM_VCPU_HAS_EL2);
++	vcpu = aarch64_vcpu_add(vm, 0, &init, guest_code);
++	kvm_arch_vm_finalize_vcpus(vm);
++
++	mmfr1 = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ID_AA64MMFR1_EL1));
++	__TEST_REQUIRE(SYS_FIELD_GET(ID_AA64MMFR1_EL1, HAFDBS, mmfr1),
++		       "Hardware AF management not supported");
++	TEST_REQUIRE(vm->page_size == 4096);
++
++	kvm_vm_free(vm);
++}
++
++static void run_test(enum test_mode mode)
++{
++	struct itimerval arm = {
++		.it_value = { .tv_sec = TIMEOUT_SEC },
++		.it_interval = { .tv_usec = 100000 },
++	};
++	struct itimerval disarm = {};
++	struct kvm_vcpu_init init;
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++	struct ucall uc;
++	int ret, err;
++
++	vm = vm_create(1);
++	kvm_get_default_vcpu_target(vm, &init);
++	init.features[0] |= BIT(KVM_ARM_VCPU_HAS_EL2);
++	vcpu = aarch64_vcpu_add(vm, 0, &init, guest_code);
++	kvm_arch_vm_finalize_vcpus(vm);
++
++	vm_init_descriptor_tables(vm);
++	vcpu_init_descriptor_tables(vcpu);
++	vm_install_sync_handler(vm, VECTOR_SYNC_LOWER_64, ESR_ELx_EC_HVC64,
++				hvc_handler);
++	vm_install_sync_handler(vm, VECTOR_SYNC_LOWER_64, ESR_ELx_EC_DABT_LOW,
++				dabt_handler);
++	vm_install_sync_handler(vm, VECTOR_SYNC_LOWER_64, ESR_ELx_EC_DABT_CUR,
++				dabt_handler);
++
++	expect_sea = mode == RO_PT_AF_CLEAR;
++	sync_global_to_guest(vm, expect_sea);
++	setup_vncr_page(vm, mode);
++	sync_global_to_guest(vm, vncr_va);
++
++	timed_out = 0;
++	TEST_ASSERT(!setitimer(ITIMER_REAL, &arm, NULL), "setitimer failed");
++	do {
++		ret = __vcpu_run(vcpu);
++		err = errno;
++	} while (ret && err == EINTR && !timed_out);
++	TEST_ASSERT(!setitimer(ITIMER_REAL, &disarm, NULL),
++		    "setitimer disarm failed");
++
++	if (timed_out)
++		TEST_FAIL("%s: vCPU made no progress in %ds (%lu exits)",
++			  mode_name[mode], TIMEOUT_SEC,
++			  vcpu_get_stat(vcpu, exits));
++	errno = err;
++	TEST_ASSERT(!ret, KVM_IOCTL_ERROR(KVM_RUN, ret));
++
++	switch (get_ucall(vcpu, &uc)) {
++	case UCALL_DONE:
++		ksft_test_result_pass("%s\n", mode_name[mode]);
++		break;
++	case UCALL_ABORT:
++		REPORT_GUEST_ASSERT(uc);
++		break;
++	default:
++		TEST_FAIL("%s: unexpected ucall %lu", mode_name[mode], uc.cmd);
++	}
++
++	kvm_vm_free(vm);
++}
++
++int main(void)
++{
++	struct sigaction sa = { .sa_handler = sigalrm_handler };
++
++	check_prerequisites();
++	TEST_ASSERT(!sigaction(SIGALRM, &sa, NULL), "sigaction failed");
++
++	ksft_print_header();
++	ksft_set_plan(NR_TEST_MODES);
++
++	run_test(RW_PT_AF_CLEAR);
++	run_test(RO_PT_AF_SET);
++	run_test(RO_PT_AF_CLEAR);
++
++	ksft_finished();
++}
 -- 
 2.34.1
 
