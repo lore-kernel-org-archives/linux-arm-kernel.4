@@ -2,53 +2,53 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B2BE606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6257C606A338
 	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 10:41:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VgLI/Czd;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TfkrwTu2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B8UMyc1g;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViUAMakT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=9OcnxPYeSoZA04StX+4KLPNZY21UvLt3HVEtkLQ+bD0=; b=VgLI/Czdm+ujyp
-	UPbQAcI16AHcA8Gb5LiwSr35lOE3A4JdaeDvo148r70ROVCwSXCUkZJDrUQcu/X22GcRuqXvtyWTU
-	GZ9bKDU25GbWTDwu4ohOoZWfnPUZTGlssM9R155oT9gHQVowqDco08xwcRZoYYtPyqpponBkTuErd
-	8wv9mDOPTSHRT7HLwQyY65/cQeKSHvWnBtSpE/wocBl/ZUom/gJR+y3Ww9/lNzteonncB0NoVMEtZ
-	SxelEoJwCACD9t56A4gkXBFJ0lZqImiDZn73a1pZVeOsNq7VIjXAB1HUzPbyILMVn0Lf372PGsSYE
-	U1wIjw+eSomtDPp/5WYg==;
+	List-Owner; bh=KDGMmCtrl7xVLYIpvDYP8DrqeyUDz8LYI5zMUskk4ME=; b=B8UMyc1gS21waL
+	vkUJEfsEtvw7Rm98+WNRNf09sZNvlIyaR9Z95R9chg2M3QuvJmkEYxG0Ab1I+W8CXF4hTJf6DQjxI
+	Ryf9v75zw58bRo7ew+EK1c+gcs2CrrlTjOcDuMCSkKr3bz8bIxfF4ff8Xs94Wz9oYiE7bSsbXUnEX
+	eA2AI+MCE6iMgz4ZWA7xfGhMgYbNS5BlkKtiQfn8MkbOxxd/kA/C9mNamC4kZlDpk063/dWPM6xzI
+	MA82eqrMmil8NL6ZtQn0IuZgvMi2BZd7feQNK0b3m4ieiTRMahN02yiRezkIOIz31ZlifvDUT5f+O
+	JJcMINPe19f0VV8estiQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZnD7-00000002Hwm-1d3w;
-	Sat, 05 Dec 2026 10:41:45 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZnDB-00000002Hyo-0EhY;
+	Sat, 05 Dec 2026 10:41:50 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZnCv-00000002HoW-08pb
+	id 1xZnCu-00000002HoF-3VPM
 	for linux-arm-kernel@lists.infradead.org;
 	Sat, 05 Dec 2026 10:41:33 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BF2B8404F2;
+	by sea.source.kernel.org (Postfix) with ESMTP id 8C35445AD6;
 	Sat,  5 Dec 2026 10:41:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A46E41F00A1E;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71C121F00A22;
 	Sat,  5 Dec 2026 10:41:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796467292;
-	bh=9OcnxPYeSoZA04StX+4KLPNZY21UvLt3HVEtkLQ+bD0=;
+	bh=KDGMmCtrl7xVLYIpvDYP8DrqeyUDz8LYI5zMUskk4ME=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TfkrwTu2Anz2Rh1Ook7lnSPNVbcTf2jz9P9BqQ7UE3bLQqCAt+qB19e+MqWEI+Q9q
-	 Qhr9wRHwPEkcWuZ2br5mo9r9xYIHY/3a9cV335qG4g7k9k3xDTHAEFcytnDHz9Yb22
-	 jEX8Sk+mORiM0ujE+fmERPrTi7+Y/ELbY1O3VeQqVB9Vb1BYLHlZF8j2jA0OuQ2gt5
-	 M4C+Z4wHlOLH6S5d7ytz9Ls4TF+XRzz82iWPHvet0Hoc1SxFyjwl74kQ9GN7N7bsEo
-	 IgqLYXBrer1ke5nMSx8o8BzMy4cMVlB3eZ/KsQ5TvGHge6eS5iPWA9/duTYWkOFlNG
-	 NqCWkVvi/yH9g==
+	b=ViUAMakTMBlEogZdzvFgEJo2nGybI9q2KCMnxUp38+kKs5tKDsJkiQUT+fvPflBd0
+	 /wH633eBIaCT81aY95hEWBduGqoZ/SuBq7Kk+53j3BdlsFPv4silDy7GSGO2ZBe7ZI
+	 QWes9XLHv0gTtv7rJ66y3GDKdopkUzQMU3xaOhTx8VAIPExdkrE6i3c98+iwR32uf5
+	 GkicdR7cJzMVbz7Sib6sBzY32XPyGurYkdVq6Nq4JXLXDZh3dLWdl5DHy3ghyzcdbq
+	 2Kw2jBxn2GJTBDZDtw6sLDw63kT1bxvruZmoFUHhFqlgrmJQ7olpjdw0k1vT42mCgm
+	 5TG/XvNLmWZmA==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xZnCs-00000007USd-472E;
-	Sat, 05 Dec 2026 10:41:31 +0000
+	id 1xZnCs-00000007USd-2sIH;
+	Sat, 05 Dec 2026 10:41:30 +0000
 From: Marc Zyngier <maz@kernel.org>
 To: kvmarm@lists.linux.dev,
 	kvm@vger.kernel.org,
@@ -60,13 +60,10 @@ Cc: Steffen Eiden <seiden@linux.ibm.com>,
 	Zenghui Yu <yuzenghui@huawei.com>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
 	Paolo Bonzini <pbonzini@redhat.com>,
-	stable@vger.kernel.org,
-	Raghavendra Rao Ananta <rananta@google.com>,
-	Stefan Teodorescu <fane@google.com>,
-	Damiano Melotti <melotti@google.com>
-Subject: [PATCH 6.18.y 2/5] KVM: arm64: vgic-its: Bound PINTID during ITE table restore
-Date: Sat,  5 Dec 2026 10:41:24 +0000
-Message-ID: <20261205104127.1431965-3-maz@kernel.org>
+	stable@vger.kernel.org
+Subject: [PATCH 6.18.y 1/5] KVM: arm64: vgic-its: Stop the VM when handling MOVALL
+Date: Sat,  5 Dec 2026 10:41:23 +0000
+Message-ID: <20261205104127.1431965-2-maz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205104127.1431965-1-maz@kernel.org>
 References: <20261205104127.1431965-1-maz@kernel.org>
@@ -74,7 +71,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, seiden@linux.ibm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, oupton@kernel.org, yuzenghui@huawei.com, fuad.tabba@linux.dev, pbonzini@redhat.com, stable@vger.kernel.org, rananta@google.com, fane@google.com, melotti@google.com
+X-SA-Exim-Rcpt-To: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, seiden@linux.ibm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, oupton@kernel.org, yuzenghui@huawei.com, fuad.tabba@linux.dev, pbonzini@redhat.com, stable@vger.kernel.org
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -95,68 +92,56 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Raghavendra Rao Ananta <rananta@google.com>
+commit b31bce255a009b17c26bcada1f23c15ebc3fbff1 upstream.
 
-commit 1e9b13ae786d3846a3722e88907e4f3b371c343f upstream.
+MOVALL is a royal pain, as it requires us to iterate over all the LPIs
+and move them around if they are on the correct source vcpu, and
+requiring locking for each of them.
 
-During ITS table restore (KVM_DEV_ARM_ITS_RESTORE_TABLES), vgic_its_restore_ite()
-validates only that the restored interrupt ID satisfies `lpi_id >= VGIC_MIN_LPI`
-(8192) and fails to validate the upper bound against max_lpis_propbaser(propbaser).
+This locking can result in contention for vcpus that enter and exit
+the guest, and hinders forward progress. In order to make sure such
+process is not contended, just stop the VM altogether.
 
-Since the ITE PINTID field is 32-bit (bits 47:16), a guest can plant an
-out-of-range LPI INTID in its own in-memory ITS tables prior to restore.
-When direct MSI forwarding attaches (via kvm_vgic_v4_set_forwarding()), this
-unchecked intid causes two severe consequences:
+Nobody in their right mind uses MOVALL anyway, as this is a rather
+braindead aspect of the GICv3 architecture.
 
-1. Out-of-Bounds Memory Write:
-   In its_vlpi_map(), lpi_write_config() calculates the configuration byte
-   target address as `page_address(map->vm->vprop_page) + hwirq - 8192`.
-   Since vprop_page is a 64KB page-granular host allocation and hwirq is
-   unbounded, this causes a 1-byte read-modify-write up to 4GB past the
-   allocation into neighboring memory, with both the offset and written value
-   controlled by the guest.
-
-2. Hardware Command Queue Wedge (Host MSI/IRQ DoS):
-   Immediately following the write, its_vlpi_map() issues a physical VMAPTI
-   command with `virt_id = map->vintid`. Because virt_id exceeds the hardware's
-   architected ID limits, the physical GICv4.1 ITS command queue halts on the
-   malformed descriptor. The hardware read pointer becomes stuck, causing all
-   subsequent ITS commands to time out and permanently breaking host-wide MSI
-   handling until reboot:
-
-     ITS cmd its_build_discard_cmd failed
-     ITS queue timeout (24768 24481)
-     ITS cmd its_build_mapd_cmd failed
-     ITS queue timeout (24800 24481)
-     ITS cmd its_build_vmapp_cmd failed
-
-Fix this by validating the upper bound of lpi_id against max_lpis_propbaser()
-in vgic_its_restore_ite(), mirroring the check in vgic_its_cmd_handle_mapi().
-
-Fixes: eff484e0298d ("KVM: arm64: vgic-its: ITT save and restore")
-Reported-by: Stefan Teodorescu <fane@google.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Raghavendra Rao Ananta <rananta@google.com>
-Signed-off-by: Damiano Melotti <melotti@google.com>
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+Tested-by: Fuad Tabba <fuad.tabba@linux.dev>
+Link: https://patch.msgid.link/20261015100539.1011760-8-maz@kernel.org
 Signed-off-by: Marc Zyngier <maz@kernel.org>
 ---
- arch/arm64/kvm/vgic/vgic-its.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ arch/arm64/kvm/vgic/vgic-its.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/arch/arm64/kvm/vgic/vgic-its.c b/arch/arm64/kvm/vgic/vgic-its.c
-index 397c882609314..451acdc0b356d 100644
+index 0f77c755b16f9..397c882609314 100644
 --- a/arch/arm64/kvm/vgic/vgic-its.c
 +++ b/arch/arm64/kvm/vgic/vgic-its.c
-@@ -2212,7 +2212,8 @@ static int vgic_its_restore_ite(struct vgic_its *its, u32 event_id,
- 	if (!lpi_id)
- 		return 1; /* invalid entry, no choice but to scan next entry */
+@@ -1399,6 +1399,15 @@ static int vgic_its_cmd_handle_movall(struct kvm *kvm, struct vgic_its *its,
+ 	if (vcpu1 == vcpu2)
+ 		return 0;
  
--	if (lpi_id < VGIC_MIN_LPI)
-+	if (lpi_id < VGIC_MIN_LPI ||
-+	    lpi_id >= max_lpis_propbaser(kvm->arch.vgic.propbaser))
- 		return -EINVAL;
++	/*
++	 * Bulk operations such as MOVALL are a pain, as they can clash
++	 * badly locking-wise with other vcpus entering and exiting the
++	 * guest, should they be affected by it. Stopping the guest is a
++	 * safer bet to ensure uncontended access and ultimately forward
++	 * progress. Yeah...
++	 */
++	kvm_arm_halt_guest(kvm);
++
+ 	xa_for_each(&dist->lpi_xa, intid, irq) {
+ 		irq = vgic_get_irq(kvm, intid);
+ 		if (!irq)
+@@ -1411,6 +1420,8 @@ static int vgic_its_cmd_handle_movall(struct kvm *kvm, struct vgic_its *its,
  
- 	offset = val >> KVM_ITS_ITE_NEXT_SHIFT;
+ 	vgic_its_invalidate_cache(its);
+ 
++	kvm_arm_resume_guest(kvm);
++
+ 	return 0;
+ }
+ 
 -- 
 2.47.3
 
