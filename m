@@ -2,116 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8343606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 13:18:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6689606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 13:23:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UgJNUEZ4;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCQtc3cS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TeidSwtA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pobbwaw+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=vyL55ILHWF/LmLsqH6Mcmg3Hs59UEFuLl75Qn7wQLNw=; b=UgJNUEZ4+eMYpk
-	z0G9N5uhMkNbW4I+ConF+5wp1BA7UdoFkG5MB7AwlBcMKt3TKbzM4qqD2kCwQrpo3QEtTNON8Ouu9
-	AV2V6WB9yuPuDCoI5SmCumjpaEJv7Lw8F98Z8mtw1los3Gx58vOm0mlWZ+eQbqxXSS7F+gQzCCa6n
-	/NlVF3NVafFRWe9qfXYY05+SbFrFVXUlInZOITbK34dZFNLsrsetLDD48zHhKxLPECONAiwSHEzLT
-	yJD132aul7fZL0zDUiiYKl6VXIkdZ67YN7OIjEyc7la3fpbby+coQ/82r9wD4NQk/TZRdlJ0J44TD
-	0t3AanlYDX5TiWf/M9aQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=RzuNsOiJkKDlfVHv5kL8m/MMHF91RmQ51dT9TzZiUlI=; b=TeidSwtAYh8a5YujY1WfonNMeJ
+	IoFw7lYa/sOB9secZEJcg39m0oucv+DVnsjeQwb0uJxgQVN1Q1dPf28evmYcwN6lr2jw8Iz3ZAOgB
+	LcVnsICLWKCWv295xseWkWjksqTf2dZqY9KgkwPeRkyXOuWuF4U2Rcmg1NPUSB9JUapBxRiXo8gRW
+	McanZe76JfQ8jk/G8wZLsOUGzCqusXsW2sXLFMoOB2qyIZT9iCvwqkkzm3ciokv55T49MOw2pyGLS
+	LH2ZyaHil5Ck76zWo/T40f36GcT2yC4Yq2Zlev+owskCjbF0pA+Y5pfdLeilmOWM6c1f9L/Xc60qb
+	i0HJxyMw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZpea-00000002Sz1-32N2;
-	Sat, 05 Dec 2026 13:18:16 +0000
+	id 1xZpjR-00000002TK5-1OCS;
+	Sat, 05 Dec 2026 13:23:17 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZpeZ-00000002Syt-0I3M
+	id 1xZpjP-00000002TJt-1to2
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 13:18:15 +0000
+	Sat, 05 Dec 2026 13:23:15 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6992E40F3B;
-	Sat,  5 Dec 2026 13:18:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B95B1F00A11;
-	Sat,  5 Dec 2026 13:18:08 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id DE98040741;
+	Sat,  5 Dec 2026 13:23:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 352CA1F0092B;
+	Sat,  5 Dec 2026 13:23:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796476694;
-	bh=vyL55ILHWF/LmLsqH6Mcmg3Hs59UEFuLl75Qn7wQLNw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=eCQtc3cSyi89W8x/LftYg33yGgdp9AIc0dK9SOB7FE6A6D7pimz3h3ZIzypkNx3k1
-	 l2IGccJ/tFkhzAmXjM6DKQW2TD/21QopFsadANvsjbOuA/y9W10x5IFM0y1vfMxOal
-	 LqgZ3JFrNnnW5Pyjqw2xxth+lDo0YmVygXZylLcFhU2iiyeL0ylk5Suo95LE4Uhg3D
-	 BWkfmVnGkIQ93fpqeO3FGfA5uvgafJLlrz9/8hwzYhX44+MkhxiqNTgR+mtt5iq9Py
-	 /v+6eCuetU13y0gikRWoFYhzp6CoDqVEu7NgnPOpstzM7LDeJ3TPGpQV7M9saZkL8R
-	 XCt6StLsDqGSg==
-Message-ID: <39ebe1a9-63de-46e0-9601-26fa69ffcd9f@kernel.org>
-Date: Sat, 5 Dec 2026 14:18:05 +0100
+	s=k20260515; t=1796476994;
+	bh=RzuNsOiJkKDlfVHv5kL8m/MMHF91RmQ51dT9TzZiUlI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Pobbwaw+ZonW15XrS3qMqVFGqW4cNnYobby5XNRQd6/kMAxG3tJMhBtjrgWGIY8Ak
+	 HmECdFW+hkFOItPht87kLg0ghgQZh7Zv/8h3V011i5p//WR2ey9hs4tHA/237ANsiN
+	 +8IknMnYAxdpdC8EbjagLJrISGdPJsWbGspw4Ol8AdaEgugx2LliLNfheB7FY2v6MX
+	 yLd8kRHXjZvzU0Pr/NBsZ0rMyV6qCtJmjeEaOQc0f2XivaBDRFozF8x1+Bh5Ef2y+D
+	 dcsdu9thbZ5CgAxpc6D3GvFQxu0gQbndM7YG6uwVVsBWxffDPDGlxjyvfQYBv1ZRqg
+	 V9h0CE3DiNicg==
+Subject: Re: [PATCH net-next] net: sparx5/lan969x: ignore attributes of other bridges
+From: netdev-bot+sashiko@kernel.org
+To: daniel.machon@microchip.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, Steen.Hegelund@microchip.com,
+ UNGLinuxDriver@microchip.com, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+Date: Sat, 05 Dec 2026 13:23:13 +0000
+Message-ID: <179647699367.3146.13735320739386424098@kernel.org>
+In-Reply-To: <20261204-sparx5-vlan-filtering-other-bridges-v1-1-b72e9562019f@microchip.com>
+References: <20261204-sparx5-vlan-filtering-other-bridges-v1-1-b72e9562019f@microchip.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] dt-bindings: firmware: platform-accel: add yaml
- documentation
-To: Sven Schnelle <svens@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Will Deacon <will@kernel.org>
-Cc: Robin Murphy <robin.murphy@arm.com>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Sudeep Holla <sudeep.holla@kernel.org>, Ard Biesheuvel <ardb@kernel.org>,
- linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Hendrik Brueckner <brueckner@linux.ibm.com>,
- Ulrich Weigand <Ulrich.Weigand@de.ibm.com>, Arnd Bergmann <arnd@arndb.de>,
- linux-s390@vger.kernel.org
-References: <20261204144529.960326-1-svens@linux.ibm.com>
- <20261204144529.960326-3-svens@linux.ibm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
- cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
- JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
- gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
- J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
- NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
- BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
- vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
- Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
- TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
- S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
- FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
- /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
- s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
- EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
- rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
- DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
- IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
- vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
- oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
- sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
- vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
- Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
- BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
- 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
- f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
- WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
- XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
- IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
- YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
- p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
- GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
- YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
- vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
- ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
- QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
- +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
- wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
- c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
- K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
- n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
- qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261204144529.960326-3-svens@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -122,55 +70,183 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 04/12/2026 15:45, Sven Schnelle wrote:
-> Add the yaml file describing platform-accel. Also add the file to
-> MAINTAINERS.
-> 
-> Signed-off-by: Sven Schnelle <svens@linux.ibm.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Please use scripts/get_maintainers.pl to get a list of necessary people
-and lists to CC. It might happen, that command when run on an older
-kernel, gives you outdated entries. Therefore please be sure you base
-your patches on recent Linux kernel.
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-Tools like b4 or scripts/get_maintainer.pl provide you proper list of
-people, so fix your workflow. Tools might also fail if you work on some
-ancient tree (don't, instead use mainline) or work on fork of kernel
-(don't, instead use mainline). Just use b4 and everything should be
-fine, although remember about `b4 prep --auto-to-cc` if you added new
-patches to the patchset.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-You missed at least devicetree list (maybe more), so this won't be
-tested by automated tooling. Performing review on untested code might be
-a waste of time.
+- [Medium] net: sparx5: BRIDGE_AGEING_TIME check drops br_init_port()
+  port orig_dev
+- [Low] The patch fixes a real, user-visible bug that dates back to
+  commit d6fce5141929 ("net: sparx5: add switching support"), but it has…
+- [Low] The new SWITCHDEV_ATTR_ID_BRIDGE_AGEING_TIME filter in
+  sparx5_port_attr_set() only checks `attr->orig_dev !=…
 
-Please kindly resend and include all necessary To/Cc entries.
+--
 
-> ---
->  .../bindings/firmware/platform-accel.yaml     | 37 +++++++++++++++++++
->  MAINTAINERS                                   |  7 ++++
->  2 files changed, 44 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/firmware/platform-accel.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/firmware/platform-accel.yaml b/Documentation/devicetree/bindings/firmware/platform-accel.yaml
-> new file mode 100644
-> index 000000000000..056a62b05a7c
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/firmware/platform-accel.yaml
+net: sparx5/lan969x: ignore attributes of other bridges
 
-Just one comment to spare you review cycle as I am not reviewing the
-rest due to skipped DT list and automation: filename should follow
-compatible naming.
+With this patch, sparx5_port_attr_set() applies port attributes only when
+attr->orig_dev is the port itself. It applies bridge attributes only when
+they come from the offloaded bridge. Attributes from other bridges, which
+arrive through a VLAN upper or a bond that is not offloaded, now return
+-EOPNOTSUPP.
 
+> diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+> index 322806fbfe2bb..9e85a746414c4 100644
+> --- a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+> +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+> @@ -140,18 +140,39 @@ static int sparx5_port_attr_set(struct net_device *dev, const void *ctx,
 
-Best regards,
-Krzysztof
+[ ... ]
+
+>  	case SWITCHDEV_ATTR_ID_PORT_STP_STATE:
+> +		/* Ignore it from a bridge port other than the port itself */
+> +		if (attr->orig_dev != dev)
+> +			return -EOPNOTSUPP;
+> +
+>  		sparx5_attr_stp_state_set(port, attr->u.stp_state);
+>  		break;
+
+[Severity: Low]
+Should this have a Fixes: tag?
+
+The commit message describes a user-visible bug. Removing a VLAN upper
+such as eth0.100 from a foreign bridge runs br_stp_disable_port(). That
+sends PORT_STP_STATE=DISABLED with orig_dev set to eth0.100.
+
+__switchdev_handle_port_attr_set() then recurses into the lower eth0, and
+sparx5_attr_stp_state_set() clears eth0's bits in bridge_fwd_mask and
+bridge_lrn_mask. eth0 then stops forwarding in the offloaded bridge.
+
+The unchecked STP state, bridge flags, ageing time and vlan_filtering
+cases look unchanged since commit d6fce5141929 ("net: sparx5: add
+switching support"). PORT_PRE_BRIDGE_FLAGS and PORT_MROUTER were added
+later and have the same gap.
+
+The note below the --- line says:
+
+  This does not fix a regression, so it is targeted at net-next.
+
+Documentation/process/submitting-patches.rst asks for a Fixes: tag
+whenever a patch fixes a bug in a specific commit, not only for
+regressions. Without the tag, backport tooling will not pick up the fix.
+
+>  	case SWITCHDEV_ATTR_ID_BRIDGE_AGEING_TIME:
+> +		/* Ignore it from a bridge the switch does not offload */
+> +		if (attr->orig_dev != port->sparx5->hw_bridge_dev)
+> +			return -EOPNOTSUPP;
+> +
+>  		sparx5_port_attr_ageing_set(port, attr->u.ageing_time);
+>  		break;
+
+[Severity: Medium]
+Does this also drop the ageing time that the bridge sends when a port
+joins or comes up?
+
+br_init_port() calls __set_ageing_time() with the bridge port, not the
+bridge:
+
+net/bridge/br_stp_if.c:br_init_port() {
+    ...
+	err = __set_ageing_time(p->dev, p->br->ageing_time);
+    ...
+}
+
+__set_ageing_time() stores that device in attr.orig_dev. br_init_port()
+runs from new_nbp() in br_add_if() and from br_stp_enable_port(). For a
+sparx5 port, the attribute therefore arrives with orig_dev == dev, and
+that never equals hw_bridge_dev. The new check returns -EOPNOTSUPP, and
+SWITCHDEV_F_SKIP_EOPNOTSUPP hides the failure.
+
+Only br_set_ageing_time() and __br_set_topology_change() send the
+attribute with br->dev as orig_dev. sparx5_port_bridge_join() does not
+apply br_get_ageing_time() itself, and sparx5_port_bridge_leave() does
+not restore the default. After this patch, nothing programs the
+hardware ageing when a port joins.
+
+Two examples. First, create a bridge with ageing_time 30s and then add
+the sparx5 ports. The ageing_time change happened before any sparx5 port
+was a member, so the switch keeps the probe-time value from
+sparx5_mact_init(). Second, delete a bridge that used a short ageing
+time and create a new one. The hardware keeps the old value. In both
+cases the hardware FDB ages differently from the software bridge until
+userspace sets ageing_time again.
+
+Would it work to also accept orig_dev == dev here, as long as the port
+is set in bridge_mask? That still ignores the br_init_port() event from
+a VLAN upper, and the one from a join that sparx5_port_bridge_join()
+rejected. Another option is for sparx5_port_bridge_join() to apply
+br_get_ageing_time(bridge) on join, the way
+dsa_port_switchdev_sync_attrs() does for DSA.
+
+[Severity: Low]
+Can hw_bridge_dev point at a bridge that is not offloaded when this check
+runs?
+
+sparx5_port_bridge_join() sets hw_bridge_dev on the first join. Its error
+path does not reset it:
+
+drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c:sparx5_port_bridge_join() {
+    ...
+	first = bitmap_empty(sparx5->bridge_mask, SPX5_PORTS);
+	if (first)
+		/* First bridged port */
+		sparx5->hw_bridge_dev = bridge;
+    ...
+	err = switchdev_bridge_port_offload(ndev, ndev, NULL, NULL, NULL,
+					    false, extack);
+	if (err)
+		goto err_switchdev_offload;
+    ...
+err_switchdev_offload:
+	clear_bit(port->portno, sparx5->bridge_mask);
+	return err;
+}
+
+Suppose switchdev_bridge_port_offload() fails on that first join, for
+example with -EBUSY from nbp_switchdev_hwdom_set(). Then bridge_mask is
+empty, but hw_bridge_dev still names that bridge.
+
+Next, a sparx5 VLAN upper or a bond with sparx5 members joins the same
+bridge as a software port, and ageing_time is changed:
+
+br_set_ageing_time()
+  __set_ageing_time(br->dev, t)
+    __switchdev_handle_port_attr_set()
+      sparx5_port_attr_set()
+        sparx5_port_attr_ageing_set()
+
+orig_dev == hw_bridge_dev, so the new check passes. The global hardware
+ageing is then set from a bridge that the switch does not offload.
+
+The VLAN_FILTERING case below avoids this because it also tests
+bridge_mask. Would it make sense to add a bridge_mask check here too?
+Another option is to reset hw_bridge_dev to NULL in the join error path
+when first is true.
+
+>  	case SWITCHDEV_ATTR_ID_BRIDGE_VLAN_FILTERING:
+> +		/* Ignore it from a bridge the port is not offloaded in */
+> +		if (!test_bit(port->portno, port->sparx5->bridge_mask) ||
+> +		    attr->orig_dev != port->sparx5->hw_bridge_dev)
+> +			return -EOPNOTSUPP;
+> +
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204-sparx5-vlan-filtering-other-bridges-v1-1-b72e9562019f%40microchip.com
 
