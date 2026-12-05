@@ -2,68 +2,117 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68CA8606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 00:54:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E261A606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 01:06:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Cg/xhWMc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q226idhw;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lelAZXsy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
-	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=tCNcpdYzS1h9z75uWV4JWMmPtilPLs2wyFyWlzfH1ro=; b=Cg/xhWMcQTErai
-	6UZqpgJ+BmQLrIt/bQ+/UuX41MabGWyIWCw/qBqWDpELRkqDpLoLShzYYq5lEo3BDMTdN+VVIjAjM
-	CWwDDRzWRACJZF9HN4wErTnUPRcJ+1Ay2U5+IhVyrrBzOdQ2IKOA1F/pveNBsdUWtBYVV0Q06kbyh
-	UBhb2K55qJ//ven0aTw+mGkQ/JLzx45PN6flEaUhBPR/vl04faGRHeMUhc0J0b+/pAebDBZYRzLmc
-	2Fu8W8eZK84f7IMW0rpGG2SO1oOGQ/kbuh0DBfidWetgVQvENWxonh8tVBj35cugqjPNjHL3P6+KA
-	6wEt6ua9s0vinc7MC09A==;
+	List-Owner; bh=Mal6H+s5kQzkiZjrzMWdbtxezc37L9cess2+xOcjZEs=; b=Q226idhwDnByBW
+	Y1KWorVnMLqfbkIyTwnRjJOkFkPND1EkWpX3rSSSebbnWKYfkGjIwN3nZRpyG0XU7THUK0WOVIcdr
+	E36A2cp9RKbaL8gNH/6cEhh/J3pdwovnl2iLq8Y+aGMVdQ2iz9+WkD+pxmQKwYhm1ynpgEl/sPp0o
+	rqtvpdF2h/ujI0D2JH7BmEf8qvV5mcTzNpOUyn+29bgJEhtGz5/et/+e4xKU8zj8NmOG6N1fOsDdC
+	ZrlsuNxsLpv3tJTAXJT08p69krwbJXF8IbAf3Bd4Q1Omf7Y2JIJwoVNDZS3yE2tAQeiSf8JHbq2Ro
+	0gYTw4nngNYSzXbYmjrA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZe2q-00000001pk7-1hgQ;
-	Sat, 05 Dec 2026 00:54:32 +0000
-Received: from mail.aspeedtech.com ([211.20.114.72] helo=twmbx01.aspeedtech.com)
+	id 1xZeEF-00000001qd1-3ZA0;
+	Sat, 05 Dec 2026 01:06:19 +0000
+Received: from mail-yw1-x1135.google.com ([2607:f8b0:4864:20::1135])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZe2Z-00000001pLe-0nW9
+	id 1xZeEA-00000001qcg-1XtB
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 00:54:25 +0000
-Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Sat, 5 Dec
- 2026 08:53:35 +0800
-Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Sat, 5 Dec 2026 08:53:35 +0800
-From: Ryan Chen <ryan_chen@aspeedtech.com>
-Date: Sat, 5 Dec 2026 08:53:42 +0800
-Subject: [PATCH v8 10/10] MAINTAINERS: Step down as Aspeed AST2500 EDAC
- driver maintainer
+	Sat, 05 Dec 2026 01:06:18 +0000
+Received: by mail-yw1-x1135.google.com with SMTP id 00721157ae682-8b4d26094beso13224937b3.1
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 17:06:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796432773; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JP9j67bjHl3sdYbwvP7Ijg0PqjKpWGgFofBc4g4/EDjIQK9rV/xdAwZxvs4qlJKatp
+         cb/MPQ/JQ4yXiu/jYuTNy6DeHWkVo7fx029HcAnB34QNAIaFlEEopKzqBSUBI8Sh91TD
+         z3Ldxx4IJT/MujTU0EJ24AtQxarEtmkzb2jzcWzmvbJ+Fsae6RHxIBmA3SxPGkdPJudh
+         WE7ZjoSaRMO64VmCWyC7Sql/PsICnr6NLXwugePhUJFoAlSy2MQpSwglEq2+pk4t8iDX
+         6NXknaHUZ5F77pRwuP5Lrz+oWJiYMM8oh/+wbLyysQAIOklSCclTyd90XoxYP3HyKRXS
+         TyyA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Mal6H+s5kQzkiZjrzMWdbtxezc37L9cess2+xOcjZEs=;
+        fh=R3ViicYtlsJfOONBR6namyRvWtkMw1qo82oZCAep8JY=;
+        b=kD23gtVyjGRnl7xugRh7jEZlx10iZE3/xBMXfsywoFI+X19fhnjjxtIsAbne2qexiG
+         x9PKMOs+j8/MbQrGeDsONV+6G+t0IP5Y5gBh+aOThPj84P9pA3UPHf+ud47UMnREzsGE
+         +DCBKoujPYomg6jrc0RA/6dcZvIzTo41DIPeT4NGEIugUeewUqYfbUbzkcfFsTz1WrgR
+         uO9EBIs+N7vU5+B6t0eEE9gufMFVut0/WxOJlPrfqWuiC16mK+t52RVp+aL2f+sGQl4r
+         IiDQsPGx+YWFO69Bk0D0GhkygjSVTJoYytb71Yyhi8NaIQr0s9j99ln5FsjCWFTkfxR8
+         iGMg==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796432773; x=1797037573; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Mal6H+s5kQzkiZjrzMWdbtxezc37L9cess2+xOcjZEs=;
+        b=lelAZXsyCSInpzpu9bRfHDY0aGG5/hZA9viiNYUzOu36zKkxIgtHjca+qsdeEeMLEg
+         zMb8Bfc/1BtPw0ciB6HCyGLyQXCPjB0ZcJVkYcVS5Dm3C0OH6CTmzI47ofApVraV6q5n
+         s8txmqUS9GjgZ4M9Ime+ckaAZnB4Xm2TR2o6p1ef/YFTjBmivp3EGCKQZof34xeR8/hQ
+         PjiZdZGfiCQa5G7SjtzJ6wx6TqS3eMPWoKzgUFe1TyheMmie61RNhwCdyjA5U+KpFDDg
+         0U7lf+/SYhGmBmHZBWiksRdtXyUGQRiAU8weP+9uivUiquagu7epNFUDFc8P2q57kavP
+         o1lw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796432773; x=1797037573;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Mal6H+s5kQzkiZjrzMWdbtxezc37L9cess2+xOcjZEs=;
+        b=gaxcRe+60h6TuYKecd3cqKeJnEGJvWZ3YrmReGP2D3qy3g1Q8/a1cGL7i0UId9omaX
+         JT9cJgsu9QcluFsztvrkBRmdDDKyvyMH6UFC2+SDHSNORwWD2zGr0LY0iK4THp5A9Lwd
+         2eCr6OnSOcldyN3Fjl33N+tAJ3Db1qsEEoezrEKi5keFXJEKXsxjZeYfr1dAwawA5IrU
+         voO593OUNYm+7TPcPzIE4y7JSxRpHtWDlrsT9G+KmCkj+IUastXAEj7/5+IdTz1wA6Dz
+         WKGVbXgGIWeyezwzVt5k4K0MIbo0BdJTNsg9/eO8DuQw7Qvwge1NwnJ9fGdnWgdVy+l1
+         DbOg==
+X-Forwarded-Encrypted: i=1; AL+hErE2wlUhPXNFtJ9qFX4pnsn2RXH+UYir3BCDrR/wSdbdeK7vs38urC9e7xFJxYWamV+vp9639lz6OzgMdwHpzhCA@lists.infradead.org
+X-Gm-Message-State: AB4q+uEg/Fv3EVweUvKP5lCet5rI/xmmUX0RnNcXpiGtMESyoPDXATr8
+	h21IMmxSmkJI+QAOyCo96P3RZdH3LMkZqLjNFvUZSokUH9FMdaChQ2w2Vv8nQONg80ZHuJUefrG
+	iB5ZjGDP1FoyRmbh8B6bbDlu0i/fOFMQ=
+X-Gm-Gg: AZFdTZfRicB63oFFuI8uh8TEbx+KpcYnWdZuOY9ow8G1ogjJLClmN/q1OFm9ilvx9PN
+	n6Llj/2CBm7ngpHBshCiqmTpy9gde112AuJWRYpwbEhdvgx2WdnDgz9SNNUhmVJAYeA5fbTgDJo
+	5uk/z4Croue3NtO4IJZp3zXY34QbOvnFKDgmM9ctTHB/t8LIe6fXt52YLeynyIgFAjDGM584DMk
+	mz6R9+UB4eZo47YUimExO4bdQ2Uy6rhpa/7AMM8RfFjaA5RGfsj8mp1zU08XQm8VQ/M3AHbjOI5
+	WftxY7LHn6rSw54waKe/J6nO0tU3r1msSN9gwimfBY2MR4WD9DG+YaDo8DUE/TdqBdsv5H+puoK
+	ghyB/bQltHcR+VYdzaKIy7NSgWaWgAfrJ87JdXcY=
+X-Received: by 2002:a05:690c:f8b:b0:8b0:a352:f994 with SMTP id
+ 00721157ae682-8b66065858dmr22444437b3.10.1796432772835; Fri, 04 Dec 2026
+ 17:06:12 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261205-edac-v8-10-8a27981a6053@aspeedtech.com>
-References: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
-In-Reply-To: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
-To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, Billy Tsai
-	<billy_tsai@aspeedtech.com>
-CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
-	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796432014; l=2944;
- i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
- bh=G3PC/QkgRIYDVHFsxEsU/LG3WHjKg5hH8g0SdTPjZw4=;
- b=lWuvajU52OeYlzO7/6FqQHYqD25aZYCJ2PniNYqhZcK1IlbxAeeIX/hhwjtNIFhdH+F81FN5l
- PrpLsn0P/9xDIQTwChRkwmEM4/dWv46Th8dzFu/ea9txmiCPAzZ5aGg
-X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
- pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
+References: <20261127025817.20090-1-prasanth.padarthi10@gmail.com>
+ <20261127025817.20090-3-prasanth.padarthi10@gmail.com> <9c7e2c877422850b71221efc3c1316157e563a90.camel@codeconstruct.com.au>
+ <CAMFFDGgU2rVreDZp53e8Kviy247omqNJCLTRZrVv03nfCm7-SA@mail.gmail.com> <e92989540519f4c136dae00d8d1d7cdaf1530b5d.camel@codeconstruct.com.au>
+In-Reply-To: <e92989540519f4c136dae00d8d1d7cdaf1530b5d.camel@codeconstruct.com.au>
+From: Prasanth <prasanth.padarthi10@gmail.com>
+Date: Sat, 5 Dec 2026 06:36:01 +0530
+X-Gm-Features: Aa3M54oollGDLR520BAnxs8nzSejBUTNftm3ymYh2jqscmuCdm92VikIFngqMWM
+Message-ID: <CAMFFDGjAazObZQp2G1N+RZNNbnRwm3PMxW6_txhh_Mc=8UwMDA@mail.gmail.com>
+Subject: Re: [PATCH v4 2/2] nvmem: aspeed: Add read-only AST2600 OTP support
+To: Andrew Jeffery <andrew@codeconstruct.com.au>
+Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>, 
+	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	Neal Liu <neal_liu@aspeedtech.com>, Tan Siewert <tan.siewert@9elements.com>, 
+	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_165415_277370_E7D63161 
-X-CRM114-Status: GOOD (  11.25  )
+X-CRM114-CacheID: sfid-20261204_170616_594562_D87C4AD5 
+X-CRM114-Status: GOOD (  27.79  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -75,94 +124,86 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Stefan M Schaeckeler <sschaeck@cisco.com>
+Hi Andrew,
 
-I am stepping down as a maintainer for drivers/edac/aspeed_edac.c and
-Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
+You=E2=80=99re right that this driver never writes SEC54. I retained the
+per-read check because Neal clarified that the register is monotonic
+and may be increased by firmware or another privileged agent until ARM
+reset.
 
-Move my entry from the MAINTAINERS file to CREDITS to reflect my past
-contributions.
+Our board had SEC54 =3D 0, and we did not induce a protected-read case,
+so we do not currently have hardware evidence describing the
+controller=E2=80=99s response to such a read.
 
-[ ryan: keep the EDAC-AST2500 entry and list myself as its reviewer
-  rather than removing it, and take over the binding's maintainers
-  field ]
+Neal, can you confirm whether Linux is expected to coexist with
+another agent that may increase SEC54 after probe? If not, I can
+simplify the driver to rely on the fixed NVMEM keepout and remove the
+live check. If such changes are supported, I propose retaining the
+conservative per-read check and returning -EACCES before issuing a
+command for a sampled protected range.
 
-Signed-off-by: Stefan M Schaeckeler <sschaeck@cisco.com>
-Link: https://lore.kernel.org/r/20260920225846.4039017-1-sschaeck@cisco.com
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
-Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
----
-Changes in v5:
-- Also hand over the maintainers field inside the binding, which
-  get_maintainer.pl reads directly for .yaml files.
+Regards,
+Prasanth
 
-Changes in v4:
-- Merge Stefan's step-down patch into this one, keeping the MAINTAINERS
-  entry alive with a reviewer instead of removing it.
-
-Changes in v3:
-- New patch.
----
- CREDITS                                                           | 8 ++++++++
- .../devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml       | 2 +-
- MAINTAINERS                                                       | 2 +-
- 3 files changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/CREDITS b/CREDITS
-index c6c7b173b064..855062c309fe 100644
---- a/CREDITS
-+++ b/CREDITS
-@@ -3696,6 +3696,14 @@ D: I2O kernel layer (config, block, core, pci, net). I2O disk support for LILO
- D: XScale (IOP, IXP) porting and other random ARM bits
- S: Portland, OR
- 
-+N: Stefan Schaeckeler
-+E: sschaeck@cisco.com
-+E: schaecsn@gmx.net
-+D: Author and initial maintainer of the Aspeed AST2500 EDAC driver
-+S: 2253 Anna Dr.
-+S: Santa Clara, CA 95050
-+S: USA
-+
- N: Eric Schenk
- E: Eric.Schenk@dna.lth.se
- D: Random kernel debugging.
-diff --git a/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml b/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
-index 685b6815f293..971d4c862fe7 100644
---- a/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
-+++ b/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
-@@ -7,7 +7,7 @@ $schema: http://devicetree.org/meta-schemas/core.yaml#
- title: Aspeed BMC SoC SDRAM EDAC controller
- 
- maintainers:
--  - Stefan Schaeckeler <sschaeck@cisco.com>
-+  - Ryan Chen <ryan_chen@aspeedtech.com>
- 
- description: >
-   The Aspeed BMC SoCs support DDR memory with and without ECC (error
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 93abbb315065..323b2f90536d 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -9607,7 +9607,7 @@ F:	Documentation/devicetree/bindings/memory-controllers/marvell,mvebu-sdram-cont
- F:	drivers/edac/armada_xp_*
- 
- EDAC-AST2500
--M:	Stefan Schaeckeler <sschaeck@cisco.com>
-+R:	Ryan Chen <ryan_chen@aspeedtech.com>
- S:	Supported
- F:	Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
- F:	drivers/edac/aspeed_edac.c
-
--- 
-2.34.1
-
+On Fri, Dec 4, 2026 at 11:14=E2=80=AFAM Andrew Jeffery
+<andrew@codeconstruct.com.au> wrote:
+>
+> Hi Prasanth,
+>
+> On Fri, 2026-12-04 at 07:21 +0530, Prasanth wrote:
+> > Hi Andrew,
+> >
+> > Thanks for the detailed review. I=E2=80=99ll address these points in th=
+e next revision.
+> > - fix the continuation indentation and unwrap the short bounds check.
+> > - use readl_poll_timeout() for idle polling. The 1 =C2=B5s delay will
+> > remain only after issuing an OTP command, as required by ASPEED=E2=80=
+=99s
+> > clarification.
+> > - reject odd addresses in the internal pair-read helper. Public reads
+> > may still begin at an odd word by selecting the containing even pair.
+> > - move offset and length validation into the helper that performs the
+> > arithmetic and copying, while preserving zero-length success and
+> > overflow-safe bounds checks.
+> > - ensure the failure latch is checked before any further controller
+> > operation. Probe already stops after the first initialization failure
+> > and only performs relock cleanup.
+> > - consider the mutex annotations and context-analysis support for
+> > state protected by the mutex.
+> > - inline the single-use initialization helper if that makes the flow cl=
+earer.
+> > - use devm_kzalloc_obj() if there is no compatibility concern with the
+> > supported kernel baseline.
+> >
+> > The probe-time NVMEM keepout covers the fixed CONF0 range. Neal
+> > confirmed that SEC54 can increase until an ARM reset, including while
+> > Linux is running,
+> >
+>
+> Sure, but what actually increases it? Nothing I saw in the driver does
+> so.
+>
+> >  and recommended checking it on each read.
+> > https://lore.kernel.org/linux-aspeed/KL1PR0601MB3986A356BD06F98D0FF9AD5=
+E80792@KL1PR0601MB3986.apcprd06.prod.outlook.com/
+>
+> I don't think we should be accounting for it changing outside of the
+> driver's control.
+>
+> > If SEC54 grows after probe and a request falls within the newly
+> > protected range, would you prefer the driver to return -EACCES before
+> > issuing the read, or rely on the controller=E2=80=99s response?
+>
+> If we can't rely on the controller's response here I wonder how we rely
+> on the controller at all? Can you describe its behaviour when you try
+> accessing the secure region?
+>
+> Andrew
 
