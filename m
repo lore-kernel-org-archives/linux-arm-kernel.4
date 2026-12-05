@@ -2,87 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D12E4606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0CAA606A31F
 	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 19:51:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sgWlRAtH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEhZvDao
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ND9LoPf/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7FZwUKv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5L48cUpvP9wYSzQDueu8a42AEYB6cQlt/uD9bL5FvBk=; b=sgWlRAtHzBBnx1eF6e1ltUuZsx
-	9lzqdv5NxDQTa4kG+EvMy+Keza5anwFZ0U1lBDrEPkoxy3/H8Nz1V0TA1MgeK7tJC7+HoNnTLh5fm
-	KL3cmeQAN042Z/+NXTVLtqH3Pafnuo5DMB2bViFiq7ubyPJLTRV/bre9an9NIAuMzVpT6NNSo8LQd
-	fNpcc1361ORgNAaeiPdhLNjLQFXffTjoUra7+73qI+1LG9NxYIrNj7rXId92++pQHkuzMsrDR7ND2
-	MSiYusMh0mBh7kpu7kulZwiK/Ct17/IRfI4EBktI52habXoMZ76Y8H94WLwYTDN3UbBx0UuaXSDNg
-	zkAqNM8g==;
+	bh=zQUlXxcAqDQ1Mz+/p1HRCKo7e2/9MSpZZfm2YgPlBxg=; b=ND9LoPf/QWjzwjHs5owsjnM2I9
+	h2nyGt7HzC+xehBKXrSFRYqRwrBTK05ifDT52fafY0vIi0AXbLWKpCz/GFltJSDc46TyV8JlwaUpl
+	dIPt+ir0S7t/Im/s2svTFKcPyq8ig1j6UYevFGF1G4odXbOyM7kYad7je3U6cOVHYhkvHoRJ/VFjk
+	/cOiVokIRq4Dp5gUJR1ioXVhm/DL+f69iKdgbG0B1UacWxDX65ZZwLHB0ucCF5y9qDXC8i+6CIyVR
+	poKdb2XFKrZnSn5RB/nvpyaAAMQ0vgWj0822KF4FyixSmVDBkY9Dki8B8e92gn+4Z+A8CsNwecOgo
+	fHf2SPrw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZvnR-00000002pBW-3Qwp;
-	Sat, 05 Dec 2026 19:51:49 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xZvnS-00000002pBe-09Es;
+	Sat, 05 Dec 2026 19:51:50 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZvnP-00000002pB9-4Bne
+	id 1xZvnQ-00000002pB6-0jxB
 	for linux-arm-kernel@lists.infradead.org;
 	Sat, 05 Dec 2026 19:51:48 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7F07C419E6;
+	by tor.source.kernel.org (Postfix) with ESMTP id 216C9605F9;
 	Sat,  5 Dec 2026 19:51:47 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796500307;
-	b=YaexgWDaTVVCqYS+vbsH410AEQA1G4zAliOBC2smjhl5xvgsOQvJGQ9F8TP/a6BmfnN6
-	 /rVHIbB3gNUeEXyeAPitHwHKILLX2BHgW8GMNq3QT8tYWrGhcwvbhpU5RE2TFHLLrfT3s
-	 Tv+wnNZb5lpTw/FedWoYoFk9tN+T2iYU+k5AISwqc+0IgU0t7ikPecD9GHfs/fIfN7dgL
-	 er+m0zD24JD2Oph8pOMp/axH/YmQdfNqmtQwgOe9sw+42mOx6HrxHKrQ0a2wQYU69ZxX0
-	 LOylGgu1WHf3g7bO43JXZeMnyWfe3SFzlRiHelfIKT5uYBankEj5Om/MvciUx81Ug1Q==
+	t=1796500306;
+	b=Uu0qRnO+Wm8fmwEQMW+mguwvWQb+q2Dpb1136mx+pEa7Fhmc8YUv/q24zEMVte2J9IJb
+	 HiY42itBbu4MjpBAdk0rHmpXJVWTXl+YO0A7iqjFx81vfc8YMR89abizPdjVYxgnfM4u9
+	 V5HO7b1NnRwG2uqpv2RILAqRVPbyG7F5QVqpOWKXY8c6VJcP6mTqfcRmJxtdYC6pyE9To
+	 U00F5qV8XEpJ4d1knVuQ87cxNMY2JSyElmWOHRdaiKnBLxeq951/6/en5ivFkFGwFQ88k
+	 JDJvulKjHABYfpzAorLol664kV7Cgdt9dnj/tZ+bIch5xyiPthFYBumTQNxsnOKxkLg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796500307;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5L48cUpvP9wYSzQDueu8a42AEYB6cQlt/uD9bL5FvBk=;
-	b=OCLSNZRDlieaUjqAe191/0kHAPj4YQNQX++3eaqLbSy4WepsCEo2hCo1ppfspzz6gv2u
-	 ptXOVAhLBZZcMbu+GEg929xjW62tVj2KqaEI9fg+MAFckMWF8Z1BotJ7Um1VH5qg4ZKkv
-	 AT6nzzl7lG2GVFQFN65B5r2itopr6LjALqf3DLdAnIZ1vdwArfMgbewM5pdJBDoeT5ByC
-	 x0zA+qPQN2qzAFiroEEzlFqyo15D5tv3VsTOp6NaBIbpRBkX7a5ptKhO55KujxN8O4K7b
-	 AW3PFkqPNfJ+PFXX9wnPW/eGPsB+MNa0U6wjPLd4e8JHPf1lghPpC3JouH9HLCwT9iA==
+	c=relaxed/relaxed; t=1796500306;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=zQUlXxcAqDQ1Mz+/p1HRCKo7e2/9MSpZZfm2YgPlBxg=;
+	b=K9rPFr5J7eRM6dFR5dBgxIGu+q/emb4SYnVC0ji313ucIm+2apPsEca9cad4+NSJZJ5X
+	 daYq3xI89FwytbvEekzt6d025MvuYMhDkcnk/I93LO+fCcZL2rfddDXblaPGUy3kK4Nd+
+	 R2DAgcWlhAST5IOm+YGtmPwWfAGyGR0ouWPhgrNWwSu13bm12EpjpePIfVNQtxzTj71Ce
+	 1CsKBcLp42+ySZSLowC82jEwmv6yGcGwv5UnrkW+t9Qq5OEaLLhWJUtDuJ8pzH6NFggQ6
+	 kQL4TbYxfARH+oZ7MHRP+n9LezZQIefeG3qhZ3zYsr447EtHVdQSGtXWkCkbBm7YXQQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C1FEB1F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id 648B21F00A10;
 	Sat,  5 Dec 2026 19:51:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796500307;
-	bh=5L48cUpvP9wYSzQDueu8a42AEYB6cQlt/uD9bL5FvBk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=cEhZvDaoqB12aTUY5UObJQ3Wjcg27KVoy4WarSy083XRMTAltN19wsURi9PUOJ98M
-	 XVCVVmvi8KNtgJDjG3F6S5uneycSnR2Y5GvbRcWWRi1HvQsJqIKP/xLiAzFWsAOXT4
-	 DTVHYm4XZPu8Wc6QBS5HWdo7u6n7kZRTF7Gp2sGJAAvedTr6zxPfHwrURD+HBJrcyg
-	 N5/e2t89ZqosT7SJ+Nb7uSfvvk+x+4DvITFiHfoP7GuyXrxZwRYq3A6Xa89/eBvPMG
-	 yoexbLCW1kwMTtYoWC3U0VAXNhtdo/uVAOnUHNDpCFb/ClfrG4MS1sb83pdOcsp/+2
-	 tMTliV3RyDXqw==
+	s=k20260515; t=1796500306;
+	bh=zQUlXxcAqDQ1Mz+/p1HRCKo7e2/9MSpZZfm2YgPlBxg=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Y7FZwUKvFOY3i9aQZAGGDkoEbrYx8e14YeP6CDZ+evbi26RGtAYxCIJTPQls6YAgh
+	 NREf1iZekLnHBCWz0AKszhu/M3vneG8Utu+qe2ATe5l2/Jx0IM3TC3UCK8JL4DDkkg
+	 LncJTws7n/XdqbcKdf/+4oIjI4Zhd8LnjhWJrzTQmqWqnOxwvXTz0ShuL1jfx5tSQW
+	 DFeDY8JzWTb9u8D8QrgxH1hd88M41Urhc/EgtH7flKzCT2a6tMpPHmqLpIiy1ZLMYY
+	 0Dq39NZHPw5aE6vBRQLIoFLMMPaH7LKTICp2tWlO5HmSy7LHIGr6FEoJoq/mSNwPly
+	 LPC3Asmr7GSTg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4DB4F50455;
-	Sat,  5 Dec 2026 19:51:45 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id B54DF5046C;
+	Sat,  5 Dec 2026 19:51:44 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Sat, 05 Dec 2026 22:51:44 +0300
-Subject: [PATCH v4 1/3] ARM: dts: cortina: Describe CS7542 peripheral
- controllers
+Subject: [PATCH v4 0/3] ARM: dts: cortina: Enable CS7542 Almond+
+ peripherals
+Date: Sat, 05 Dec 2026 22:51:43 +0300
+Message-Id: <20261205-b4-cs7542-peripherals-dts-v4-0-f4e93d42533a@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-b4-cs7542-peripherals-dts-v4-1-f4e93d42533a@gmail.com>
-References: <20261205-b4-cs7542-peripherals-dts-v4-0-f4e93d42533a@gmail.com>
-In-Reply-To: <20261205-b4-cs7542-peripherals-dts-v4-0-f4e93d42533a@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/41VXY8bNwz8Kwc/dwt+SJR0KIr+j6IPJCXltsmdL
+ 7bjJAjy30vf5YrzoknzYBtr7IzIGQ71ZXcch3Ucd7c3X3aHcV6P6/4hHtIvNzu/04c3Y1l7PO8
+ ISBCJF0uLH0tOtDwG8vFuHPTdcemn+Ewl0Owl1bkL/ONhzPXTE/effz0/Hz/Y38NPF8JvbxzG+
+ w9x6On5tZ3pcSy+v79fT7c3JtqmcvKRsBY3aZ0916rJbE5n9JG7PR92P45Hfar29ua3b8XSS7G
+ fPi3ntsCC09EaWIdW/nhzr+u7X+Os37+Hhxfw+nDy5ZyDYZKNkj2PVvz/GbC9MLx5XPfLWYKBi
+ 46uoPHdf6KGfxtYKUqoQdChAliTUqv8BAEuerhfTh/78rGfLjLgUhFrh1R99vFTJbww+Lu9v10
+ e9qd1ruOwnDHIhBpzLqCDtpo+6snvnqiozEEZcjbXbuw8zatdWpjhIk0rDfvkeo3SIc2yu8pMA
+ qkVYgCtLSFad4Wh2NRyuUbl3D1NHC3crpkTeEpEiStRnhlmn8JSWrtGicw4aBTSOltGdRgDK6U
+ Go9WcWCc163WDKtNGS5BJ8pjccbhQqJswaxIHENTZi2/6gjIqZLj89DzAsYOMDDHsc0Rhs3VBM
+ 86bvhiQIwIhySyikiHGMA5BE7aJIJzGhWGDGlXmUGhUS1OJYkeZ0Go38c5J1DPmyhsNUxuaSht
+ SzfuMuJVGo8QwMRiRW3OnzmXT17gIVAoJV+99SCFIM9RrErOWmaDQrFPSNYoFSLWicEjOIXpvD
+ OTEbppbT5WHtl7xGoUFuUQbFTtjgh7v1KirQiwH9aZKpFEgbCrU8MjcYoak9gLQay1ZGs8wMWa
+ sS89Kz379dxRio7x3rW8jD/vFPp/GchekEYb1YT09J8IlJaAc62rqdxMRHQ1vpTEpOmvyhF27p
+ EgRS+rcwrhK6JuuLTYsixABQzWsksKS2CWTNHNoiIAzxn0zb5rDO8hGZjWlWKAjtFNCtRLbVbV
+ 5j4mVa5RBZZBc0WYk6qJMxMAgTCoZIf6SEiblzZSKT0OfAqXPSbnE1EVek3MEmWprl0VhRXWDi
+ ohHNBvHSsLBfRL2kixTHj6jYBrZIRe7RtXey6QuuUG8F/zdwVzEcswSxoJLHMQdd5fb5249nva
+ Hz08X3RmfLptvppYf3GlhKCzFB6VQjoxfGfrEeqbXTPVHTBRMsWKssaqXMrdM/IqJ4UdMfLmIW
+ ldkLBGy+prp69ev/wB8i/gL1AcAAA==
+X-Change-ID: 20261123-b4-cs7542-peripherals-dts-dfa20a5c748f
 To: Russell King <linux@armlinux.org.uk>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Kees Cook <kees@kernel.org>, 
@@ -91,17 +109,16 @@ To: Russell King <linux@armlinux.org.uk>, Rob Herring <robh@kernel.org>,
 Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Fil Dunsky <filipp.dunsky@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796500303; l=12711;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796500303; l=7347;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=ncIs+/tZ50vwgJd9C9xCLOsmbfMOLvSogVMOijZG5Ps=;
- b=NJSj6ST/L8JSZDvVEjp3AKUpJgpzre4qqd8sqtcSkHgladPDsjiXLaAARi2JktgaaJF9zv1r5
- odbIhTRthvhCzwh5/FmOsEx+JdcCokjQVU0BbbGdBaFdIpjp/gnQKwt
+ bh=OrL5gMNa2DWW5/ZJ3VkXoF+AP903jk014MrRkgBKhEE=;
+ b=b9VbkXBOUh87jx/jpcQCjILAMkg6a7qlHCcklLz0ljaoH4ORMs5etutKDzCdfbIZ4idmRmT5i
+ 1JCSL93DnckD/qxh7ZxNM5ez/+uszUKz9TiqmudbdaRmv4o/Kjuga2c
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
  auth_id=1085
 X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,451 +138,137 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Describe the CS7542 controllers in cs7542.dtsi and the Almond+ wiring in
+cs7542-securifi-almondplus.dts. Enable the peripheral drivers in
+multi_v7_defconfig. Platform v9 supplies the minimal bootable SoC and board
+descriptions; this series completes them using the subsystem bindings.
 
-Describe the shared global clock and pin controllers, peripheral
-interrupt controller and GPIO banks, I2C, RTC, TRNG, NAND PIO
-controller, MDIO, network engine and three PCIe root ports.
+Use the global syscon for clocks and seven independent network-engine
+resets. Describe all three PCIe Root Ports, with one owner for GPIO92
+shared by the Wi-Fi endpoints. Put endpoint addresses and factory NVMEM
+cells on the actual PCI children. Both QCA8337 CPU links use rgmii-id,
+matching the tested board wiring. The MDIO input is the APB clock, as
+confirmed by a differentiating clock-domain measurement on Almond+.
 
-Use the global syscon for clocks and resets, a separate PCIe PHY
-provider and the complete exclusive Ethernet DMA/reset domain. Keep the
-optional controllers disabled until the board supplies wiring, reserved
-memory and endpoint descriptions. Replace the fixed APB assumption with
-strap-selected clocks. Migrate the existing UART and watchdog clock
-consumers and remove the board APB-rate override in this same patch, so
-the board remains buildable after each commit.
+The NAND node describes the AXI clock, interrupt, data aperture and
+separate flash reset from the vendor resources and posted NAND v5 binding.
+The NAND driver has passed the recorded Almond+ checks; that is driver
+evidence, not execution of this publication commit. The board properties
+follow the tested OpenWrt integration.
+
+Validation: the final sources pass unsuppressed preprocessing/dtc and
+complete board schema validation. Reset/clock specifiers, PCIe addresses,
+shared PERST ownership and NVMEM cells were checked explicitly. The final
+dependency stack is checked with b4 against the base commit below.
+Earlier combined revisions passed full native ARM builds and RAM tests;
+no new hardware result is claimed for these DT-only changes.
+
+Clock/reset/pinctrl v6, MDIO v4, Ethernet v4, NAND v5 and PCIe v4 are now
+posted. Prerequisites select their published code and binding patches;
+independent MAINTAINERS-only additions are not needed by this DTS stack.
+The bindings and drivers can proceed through their subsystem trees, with
+this board series following once those dependencies are available.
+No offload-specific overrides or personal LCD package are included.
 
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- .../dts/cortina/cs7542-securifi-almondplus.dts     |   4 -
- arch/arm/boot/dts/cortina/cs7542.dtsi              | 321 ++++++++++++++++++++-
- 2 files changed, 311 insertions(+), 14 deletions(-)
+Changes in v4:
+- Refresh the PCIe host dependency to the published v4 driver.
+- Drop the deprecated NAND ECC mode property. The existing on-host
+  Hamming-256 format comes from the NAND core and Cortina driver.
+- Link to v3: https://lore.kernel.org/r/20261130-b4-cs7542-peripherals-dts-v3-0-f9da13176728@gmail.com
 
-diff --git a/arch/arm/boot/dts/cortina/cs7542-securifi-almondplus.dts b/arch/arm/boot/dts/cortina/cs7542-securifi-almondplus.dts
-index e3152fd1db..2da3645927 100644
---- a/arch/arm/boot/dts/cortina/cs7542-securifi-almondplus.dts
-+++ b/arch/arm/boot/dts/cortina/cs7542-securifi-almondplus.dts
-@@ -37,10 +37,6 @@
- 	};
- };
- 
--&apb_clk {
--	clock-frequency = <150000000>;
--};
--
- &uart0 {
- 	status = "okay";
- };
-diff --git a/arch/arm/boot/dts/cortina/cs7542.dtsi b/arch/arm/boot/dts/cortina/cs7542.dtsi
-index 29b0b7da86..3d827502c9 100644
---- a/arch/arm/boot/dts/cortina/cs7542.dtsi
-+++ b/arch/arm/boot/dts/cortina/cs7542.dtsi
-@@ -3,6 +3,8 @@
-  * Device Tree Source for the Cortina Systems CS7542 SoC
-  */
- 
-+#include <dt-bindings/clock/cortina,cs7542-clock.h>
-+#include <dt-bindings/reset/cortina,cs7542-reset.h>
- #include <dt-bindings/interrupt-controller/arm-gic.h>
- 
- / {
-@@ -10,11 +12,10 @@
- 	#size-cells = <1>;
- 	interrupt-parent = <&gic>;
- 
--	/* Rate is selected by the boot strap pins, set by the board */
--	apb_clk: clock-apb {
-+	ref24: clock-24mhz {
- 		compatible = "fixed-clock";
- 		#clock-cells = <0>;
--		clock-output-names = "apb";
-+		clock-frequency = <24000000>;
- 	};
- 
- 	cpus {
-@@ -26,6 +27,7 @@
- 			compatible = "arm,cortex-a9";
- 			reg = <0>;
- 			next-level-cache = <&l2>;
-+			clocks = <&global CS7542_CLK_CPU>;
- 		};
- 
- 		cpu@1 {
-@@ -35,6 +37,7 @@
- 			enable-method = "cortina,cs7542-smp";
- 			cpu-release-addr = <0 0xf00000b8>;
- 			next-level-cache = <&l2>;
-+			clocks = <&global CS7542_CLK_CPU>;
- 		};
- 	};
- 
-@@ -44,11 +47,227 @@
- 		#address-cells = <1>;
- 		#size-cells = <1>;
- 
-+		pcie0: pcie@80000000 {
-+			compatible = "cortina,cs7542-pcie";
-+			reg = <0x80000000 0x1000>, <0x80001000 0x1000>, <0xf00a0000 0x100>;
-+			reg-names = "dbi", "config", "app";
-+			#address-cells = <3>;
-+			#size-cells = <2>;
-+			device_type = "pci";
-+			linux,pci-domain = <0>;
-+			bus-range = <0 0xff>;
-+			num-lanes = <1>;
-+			ranges = <0x82000000 0 0x80200000 0x80200000 0 0x1fe00000>;
-+			interrupts = <GIC_SPI 33 IRQ_TYPE_LEVEL_HIGH>;
-+			interrupt-names = "msi";
-+			clocks = <&global CS7542_CLK_PCIE0>;
-+			resets = <&global CS7542_RESET_PCIE0>;
-+			phys = <&serdes 0>;
-+			phy-names = "pcie";
-+			#interrupt-cells = <1>;
-+			interrupt-map-mask = <0 0 0 7>;
-+			interrupt-map = <0 0 0 1 &pcie0_intc 1>,
-+					<0 0 0 2 &pcie0_intc 2>,
-+					<0 0 0 3 &pcie0_intc 3>,
-+					<0 0 0 4 &pcie0_intc 4>;
-+			status = "disabled";
-+
-+			pcie0_port: pcie@0,0 {
-+				compatible = "pciclass,0604";
-+				reg = <0 0 0 0 0>;
-+				device_type = "pci";
-+				#address-cells = <3>;
-+				#size-cells = <2>;
-+				ranges;
-+			};
-+
-+			pcie0_intc: interrupt-controller {
-+				#address-cells = <0>;
-+				#interrupt-cells = <1>;
-+				interrupt-controller;
-+			};
-+		};
-+
-+		pcie1: pcie@a0000000 {
-+			compatible = "cortina,cs7542-pcie";
-+			reg = <0xa0000000 0x1000>, <0xa0001000 0x1000>, <0xf00a0400 0x100>;
-+			reg-names = "dbi", "config", "app";
-+			#address-cells = <3>;
-+			#size-cells = <2>;
-+			device_type = "pci";
-+			linux,pci-domain = <1>;
-+			bus-range = <0 0xff>;
-+			num-lanes = <1>;
-+			ranges = <0x82000000 0 0xa0200000 0xa0200000 0 0x1fe00000>;
-+			interrupts = <GIC_SPI 34 IRQ_TYPE_LEVEL_HIGH>;
-+			interrupt-names = "msi";
-+			clocks = <&global CS7542_CLK_PCIE1>;
-+			resets = <&global CS7542_RESET_PCIE1>;
-+			phys = <&serdes 1>;
-+			phy-names = "pcie";
-+			#interrupt-cells = <1>;
-+			interrupt-map-mask = <0 0 0 7>;
-+			interrupt-map = <0 0 0 1 &pcie1_intc 1>,
-+					<0 0 0 2 &pcie1_intc 2>,
-+					<0 0 0 3 &pcie1_intc 3>,
-+					<0 0 0 4 &pcie1_intc 4>;
-+			status = "disabled";
-+
-+			pcie1_port: pcie@0,0 {
-+				compatible = "pciclass,0604";
-+				reg = <0 0 0 0 0>;
-+				device_type = "pci";
-+				#address-cells = <3>;
-+				#size-cells = <2>;
-+				ranges;
-+			};
-+
-+			pcie1_intc: interrupt-controller {
-+				#address-cells = <0>;
-+				#interrupt-cells = <1>;
-+				interrupt-controller;
-+			};
-+		};
-+
-+		pcie2: pcie@c0000000 {
-+			compatible = "cortina,cs7542-pcie";
-+			reg = <0xc0000000 0x1000>, <0xc0001000 0x1000>, <0xf00a0800 0x100>;
-+			reg-names = "dbi", "config", "app";
-+			#address-cells = <3>;
-+			#size-cells = <2>;
-+			device_type = "pci";
-+			linux,pci-domain = <2>;
-+			bus-range = <0 0xff>;
-+			num-lanes = <1>;
-+			ranges = <0x82000000 0 0xc0200000 0xc0200000 0 0x1fe00000>;
-+			interrupts = <GIC_SPI 35 IRQ_TYPE_LEVEL_HIGH>;
-+			interrupt-names = "msi";
-+			clocks = <&global CS7542_CLK_PCIE2>;
-+			resets = <&global CS7542_RESET_PCIE2>;
-+			phys = <&serdes 2>;
-+			phy-names = "pcie";
-+			#interrupt-cells = <1>;
-+			interrupt-map-mask = <0 0 0 7>;
-+			interrupt-map = <0 0 0 1 &pcie2_intc 1>,
-+					<0 0 0 2 &pcie2_intc 2>,
-+					<0 0 0 3 &pcie2_intc 3>,
-+					<0 0 0 4 &pcie2_intc 4>;
-+			status = "disabled";
-+
-+			pcie2_port: pcie@0,0 {
-+				compatible = "pciclass,0604";
-+				reg = <0 0 0 0 0>;
-+				device_type = "pci";
-+				#address-cells = <3>;
-+				#size-cells = <2>;
-+				ranges;
-+			};
-+
-+			pcie2_intc: interrupt-controller {
-+				#address-cells = <0>;
-+				#interrupt-cells = <1>;
-+				interrupt-controller;
-+			};
-+		};
-+
-+		global: syscon@f0000000 {
-+			compatible = "cortina,cs7542-syscon", "syscon", "simple-mfd";
-+			reg = <0xf0000000 0x100>;
-+			#clock-cells = <1>;
-+			#reset-cells = <1>;
-+
-+			pinctrl: pinctrl {
-+				compatible = "cortina,cs7542-pinctrl";
-+			};
-+		};
-+
-+		ethernet: ethernet@f0010000 {
-+			compatible = "cortina,cs7542-ethernet";
-+			reg = <0xf0010000 0x500>,
-+			      <0xf0090000 0x800>, <0xf0020000 0x4000>,
-+			      <0xf0030000 0x400>, <0xf0040000 0x800>,
-+			      <0xf0060000 0x100>, <0xf0400000 0x100000>;
-+			reg-names = "ni", "dma", "fe", "qm", "tm",
-+				    "sch", "xram";
-+			interrupts = <GIC_SPI 37 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 38 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 39 IRQ_TYPE_LEVEL_HIGH>;
-+			interrupt-names = "eth0", "eth1", "eth2";
-+			resets = <&global CS7542_RESET_NI>,
-+				 <&global CS7542_RESET_FE>,
-+				 <&global CS7542_RESET_TM>,
-+				 <&global CS7542_RESET_SCH>,
-+				 <&global CS7542_RESET_QM>,
-+				 <&global CS7542_RESET_DMA>,
-+				 <&global CS7542_RESET_NI_XRAM>;
-+			reset-names = "ni", "fe", "tm", "sch", "qm", "dma", "xram";
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			cortina,global-syscon = <&global>;
-+			status = "disabled";
-+
-+			gmac0: ethernet-port@0 {
-+				reg = <0>;
-+				status = "disabled";
-+			};
-+
-+			gmac1: ethernet-port@1 {
-+				reg = <1>;
-+				status = "disabled";
-+			};
-+
-+			gmac2: ethernet-port@2 {
-+				reg = <2>;
-+				status = "disabled";
-+			};
-+		};
-+
-+		nandc: nand-controller@f0050000 {
-+			compatible = "cortina,cs7542-nand";
-+			reg = <0xf0050000 0x300>, <0xe0000000 0x08000000>;
-+			reg-names = "regs", "data";
-+			interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&global CS7542_CLK_AXI>;
-+			resets = <&global CS7542_RESET_FLASH>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		intc: interrupt-controller@f0070004 {
-+			compatible = "cortina,cs7542-intc";
-+			reg = <0xf0070004 0x8>;
-+			interrupts = <GIC_SPI 3 IRQ_TYPE_LEVEL_HIGH>;
-+			interrupt-controller;
-+			#interrupt-cells = <1>;
-+		};
-+
-+		mdio0: mdio@f00700a0 {
-+			compatible = "cortina,cs7542-mdio";
-+			reg = <0xf00700a0 0x14>;
-+			clocks = <&global CS7542_CLK_APB>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c: i2c@f00700e8 {
-+			compatible = "cortina,cs7542-i2c";
-+			reg = <0xf00700e8 0x28>;
-+			interrupt-parent = <&intc>;
-+			interrupts = <11>;
-+			clocks = <&global CS7542_CLK_APB>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			status = "disabled";
-+		};
-+
- 		uart0: serial@f0070110 {
- 			compatible = "cortina,cs7542-uart";
- 			reg = <0xf0070110 0x30>;
- 			interrupts = <GIC_SPI 6 IRQ_TYPE_LEVEL_HIGH>;
--			clocks = <&apb_clk>;
-+			clocks = <&global CS7542_CLK_APB>;
- 
- 			status = "disabled";
- 		};
-@@ -57,7 +276,7 @@
- 			compatible = "cortina,cs7542-uart";
- 			reg = <0xf0070140 0x30>;
- 			interrupts = <GIC_SPI 7 IRQ_TYPE_LEVEL_HIGH>;
--			clocks = <&apb_clk>;
-+			clocks = <&global CS7542_CLK_APB>;
- 
- 			status = "disabled";
- 		};
-@@ -66,7 +285,7 @@
- 			compatible = "cortina,cs7542-uart";
- 			reg = <0xf0070170 0x30>;
- 			interrupts = <GIC_SPI 8 IRQ_TYPE_LEVEL_HIGH>;
--			clocks = <&apb_clk>;
-+			clocks = <&global CS7542_CLK_APB>;
- 
- 			status = "disabled";
- 		};
-@@ -75,8 +294,90 @@
- 			compatible = "cortina,cs7542-uart";
- 			reg = <0xf00701a0 0x30>;
- 			interrupts = <GIC_SPI 9 IRQ_TYPE_LEVEL_HIGH>;
--			clocks = <&apb_clk>;
-+			clocks = <&global CS7542_CLK_APB>;
-+
-+			status = "disabled";
-+		};
-+
-+		gpio0: gpio@f00701d0 {
-+			compatible = "cortina,cs7542-gpio";
-+			reg = <0xf00701d0 0x20>;
-+			interrupt-parent = <&intc>;
-+			interrupts = <6>;
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+		};
-+
-+		gpio1: gpio@f00701f0 {
-+			compatible = "cortina,cs7542-gpio";
-+			reg = <0xf00701f0 0x20>;
-+			interrupt-parent = <&intc>;
-+			interrupts = <7>;
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+		};
-+
-+		gpio2: gpio@f0070210 {
-+			compatible = "cortina,cs7542-gpio";
-+			reg = <0xf0070210 0x20>;
-+			interrupt-parent = <&intc>;
-+			interrupts = <8>;
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+		};
-+
-+		gpio3: gpio@f0070230 {
-+			compatible = "cortina,cs7542-gpio";
-+			reg = <0xf0070230 0x20>;
-+			interrupt-parent = <&intc>;
-+			interrupts = <9>;
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+		};
-+
-+		gpio4: gpio@f0070250 {
-+			compatible = "cortina,cs7542-gpio";
-+			reg = <0xf0070250 0x20>;
-+			interrupt-parent = <&intc>;
-+			interrupts = <10>;
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+		};
-+
-+		serdes: phy@f00a1000 {
-+			compatible = "cortina,cs7542-pcie-phy";
-+			reg = <0xf00a1000 0x400>, <0xf00a5000 0x400>,
-+			      <0xf00a9000 0x400>, <0xf00a0e00 0x180>;
-+			reg-names = "phy0", "phy1", "phy2", "status";
-+			clocks = <&ref24>;
-+			cortina,global-syscon = <&global>;
-+			#phy-cells = <1>;
-+		};
-+
-+		trng: rng@f0600000 {
-+			compatible = "cortina,cs7542-trng";
-+			reg = <0xf0600000 0x20>;
-+			cortina,syscon = <&global>;
-+			status = "disabled";
-+		};
- 
-+		rtc0: rtc@f4920000 {
-+			compatible = "cortina,cs7542-rtc";
-+			reg = <0xf4920000 0x50>;
-+			interrupt-names = "alarm", "periodic";
-+			interrupt-parent = <&gic>;
-+			interrupts = <GIC_SPI 10 IRQ_TYPE_LEVEL_HIGH>,
-+					<GIC_SPI 11 IRQ_TYPE_LEVEL_HIGH>;
- 			status = "disabled";
- 		};
- 
-@@ -99,21 +400,21 @@
- 			compatible = "arm,cortex-a9-global-timer";
- 			reg = <0xf8000200 0x20>;
- 			interrupts = <GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(2) | IRQ_TYPE_EDGE_RISING)>;
--			clocks = <&apb_clk>;
-+			clocks = <&global CS7542_CLK_APB>;
- 		};
- 
- 		timer@f8000600 {
- 			compatible = "arm,cortex-a9-twd-timer";
- 			reg = <0xf8000600 0x20>;
- 			interrupts = <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(2) | IRQ_TYPE_EDGE_RISING)>;
--			clocks = <&apb_clk>;
-+			clocks = <&global CS7542_CLK_APB>;
- 		};
- 
- 		watchdog@f8000620 {
- 			compatible = "arm,cortex-a9-twd-wdt";
- 			reg = <0xf8000620 0x20>;
- 			interrupts = <GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(2) | IRQ_TYPE_EDGE_RISING)>;
--			clocks = <&apb_clk>;
-+			clocks = <&global CS7542_CLK_APB>;
- 		};
- 
- 		gic: interrupt-controller@f8001000 {
+Changes in v3:
+- Use the published v6 global-control bindings and reset provider.
+  The symbolic DTS reset references are unchanged.
+- Clock/reset/pinctrl v6: https://lore.kernel.org/all/20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com/
+- Link to v2: https://patch.msgid.link/20261128-b4-cs7542-peripherals-dts-v2-0-ccab93aac77f@gmail.com
 
--- 
-2.53.0
+Changes in v2:
+- Remove the board APB-rate override in the same patch that replaces the
+  fixed APB provider, keeping the DTB buildable after every commit
+  (sashiko-bot).
+- Clarify that the existing watchdog node changes its clock provider; it
+  is not newly introduced (sashiko-bot).
+- Validate the Almond+ DTB after each of the three patches; final tree
+  contents are unchanged from v1.
+- Link to v1: https://patch.msgid.link/20261127-b4-cs7542-peripherals-dts-v1-0-7ce24b842b3a@gmail.com
+
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Kees Cook <kees@kernel.org>
+To: Tony Luck <tony.luck@intel.com>
+To: "Guilherme G. Piccoli" <gpiccoli@igalia.com>
+To: Russell King <linux@armlinux.org.uk>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+
+---
+Fil Dunsky (3):
+      ARM: dts: cortina: Describe CS7542 peripheral controllers
+      ARM: dts: cortina: Enable Almond+ board peripherals
+      ARM: multi_v7_defconfig: Enable CS7542 board peripherals
+
+ .../dts/cortina/cs7542-securifi-almondplus.dts     | 341 ++++++++++++++++++++-
+ arch/arm/boot/dts/cortina/cs7542.dtsi              | 321 ++++++++++++++++++-
+ arch/arm/configs/multi_v7_defconfig                |  16 +
+ 3 files changed, 665 insertions(+), 13 deletions(-)
+---
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+change-id: 20261123-b4-cs7542-peripherals-dts-dfa20a5c748f
+prerequisite-message-id: <20261122-b4-cs75xx-v9-0-1fc1b90bd097@gmail.com>
+prerequisite-patch-id: 104c6fb668f30ac8c2c5b3b6c524c18caa8808c4
+prerequisite-patch-id: e7d503348cbec7558cd084162133f8e34df1c1bc
+prerequisite-patch-id: 1d5770db02b983d012f6c58806fbf3f5291a06c9
+prerequisite-patch-id: 8515988ae3509d4289a8d845803353f5ed412982
+prerequisite-patch-id: 6c0137d52f201d8ec085ee6cc7b2d49af15583d8
+prerequisite-patch-id: f591d13e0d394441e3cd28149633c1133bfb79ee
+prerequisite-patch-id: b3dad3ee0f7e08ea9e942fd83f3d2a06ff8fb164
+prerequisite-patch-id: 4fdf33aaedc9ca7f4d7a59b48e4ae55c497462e4
+prerequisite-patch-id: 9b4a468b7b74861017ef533ba0a5574bc14b212e
+prerequisite-patch-id: 1f232c94dd3fc0d862203b7c0c1449e6ba9a6859
+prerequisite-message-id: <20261120-cs75xx-intc-v5-0-f2be75c5e97c@gmail.com>
+prerequisite-patch-id: d1aa6857057b1e76a68ba14d4ea17352ffa90c7e
+prerequisite-patch-id: 1fd32c18f2d4a7700528bf45da72b30b62744171
+prerequisite-message-id: <20261119-cs75xx-gpio-v6-0-37aeda0aaedd@gmail.com>
+prerequisite-patch-id: 7189d6a033e0e18b87b72f3f9b49a1c71a97a2b8
+prerequisite-patch-id: a70999df9edd8fbb4ea81ca7e782aa89f52b4a06
+prerequisite-message-id: <20261124-cs75xx-i2c-v8-0-d0800b967886@gmail.com>
+prerequisite-patch-id: 1ccad6a46a6b3391a0244edbdbc4949b6614e271
+prerequisite-patch-id: ac9ec16b2e96d5580a256823ab1330098380ae32
+prerequisite-message-id: <20261121-arm-twd-wdt-v9-1-8118d048cfde@gmail.com>
+prerequisite-patch-id: e8d416021a43d45b01ac95877bb1c42a46d30153
+prerequisite-message-id: <20261124-arm-twd-clock-notifier-v1-1-62933570ae27@gmail.com>
+prerequisite-patch-id: 66eb0299dcb45847726974805c675a856fea149d
+prerequisite-patch-id: 27fe25055bcadb3c3fbc8b6788f31c2fb791df38
+prerequisite-patch-id: ae69b5cca6f4604972300a89411bdca0ea19ab57
+prerequisite-patch-id: 55dc4f1e91fc85340c4422438225f50fdf636799
+prerequisite-patch-id: 66fccae72a8f951ac0ee182490e98543af29bd89
+prerequisite-patch-id: 7fbe9405265ef3d1ec62811415a46c0061afd7c8
+prerequisite-patch-id: 07e805007e8d5e0c1d06e50a9ffe799f9d61bb35
+prerequisite-patch-id: 5301369d9b5f76a650c5e6c01b63bf10634e9ffe
+prerequisite-patch-id: 5e86fea092879a6940e7f098db6cd346ac515837
+prerequisite-patch-id: 49ea479e68bcdf4bb792e712130b22cb9cc2d378
+prerequisite-patch-id: ebd89772638cdde67204f9859648c532072f8f64
+prerequisite-patch-id: 3602aa81630ee3e18d9302c23cba59d483ea9d81
+prerequisite-patch-id: 1713798d81d3140dea98cb980a4bac9aa22a3780
+prerequisite-patch-id: ead1ebcb89468d700d8875693f405460d6d5a2c8
+prerequisite-message-id: <20261124-b4-qca8k-two-byte-header-init-v1-1-c644025b69fa@gmail.com>
+prerequisite-patch-id: 48d4c38319b803b22db91864e3321abdb6ab32b0
+prerequisite-patch-id: 9d8ec97932a1c3a4c41dad64e27364d395e8821c
+prerequisite-patch-id: 1b20a366220308b1864130aaef2a53816101f442
+prerequisite-patch-id: 0a571205b2bb84488ae379a21ab734caa9cd15a6
+prerequisite-patch-id: b08306581bf5dcd6d5543b00ee75105dc67c2355
+prerequisite-patch-id: 6cfb1cf607dff2578799414c3b5c289970aeb7aa
+prerequisite-patch-id: 6a6f50f93cfd1e3df21d74b525ecf4882e5c057b
+prerequisite-patch-id: 8dd7f2d65905ec5c2dc0bc66b56301048436a6d1
+
+Best regards,
+--  
+Fil Dunsky <filipp.dunsky@gmail.com>
 
 
 
