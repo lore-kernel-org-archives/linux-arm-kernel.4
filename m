@@ -2,98 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 902DA606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 05:04:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 331C5606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 06:30:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KurleVLM;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pSD7N/8d
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3rFSFLJn;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BrqcNEtL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=tsJ1szEE3q+ntnWa64ZnWn4zPe0XFGUW1A9qbDqNCh0=; b=KurleVLM/DtvKv
-	EOZBdq670hF1B4TsrmVzkmT5NTaVqHGWHytTXCSi0dmjYxj+wFOyihcx4ArCu1S3C0DTVgR1kPYk0
-	zuK2ZQX1cqiyQ2L7iGW/DAWBRLxnTnWKGoKA8I6U9RbQ2fnFYM3ywKLGJTQeBgLX65904u0lMHCUB
-	FOiPsT1xYjYFQNjvsA6mLYs27ZxnL/8anQhvJ6K6zNHaUlaBC7YCam9RjcJdqg1JExyWYeUiEFoHU
-	WFaTs7y9X0czNvCdwVmWBpWBP/rEwiaRW7tJXkJrLKz05WaJnGTYT6qxPiQvl5eaZjMYGBijt+unJ
-	9XZbi7k6tEE3uQh6M8/Q==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=SOYkCZqSs4wzWNsibPvCsyJUGYjpo8QdjSGkbEP6H1U=; b=3rFSFLJnS/e1Z8xr11179w7wuG
+	F6cFWw02U/tUVu9JLgiruFZBeG8PHadJcAJwH6mWid6WAI9X9XvpA21ReBmxgF0wN+XktBKSmS0wk
+	clt8GcIUrEwozassH8wq/2ug970VQhbfb15GkRDmnPTChGQtFDul/b39mjxJW4E3oEvkwbgBTXLjB
+	CRw9tcvtGXTylpKUWK2gzVVOrs2BgCj97VkmtEWU7t+YyTUqikH3D/Ha86SlV9m/ZbFFL2Hrdqic6
+	95qGI3WeXbPYEsi9lSQYA/9UeFOKy9LuBLavu8gp8GWxhzU1DrNIi5p/1V+XolURe5Uf0Aj7uX9Q4
+	0TIyjP3A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZhwq-000000021Al-3SS0;
-	Sat, 05 Dec 2026 05:04:36 +0000
-Received: from mail-pf1-x436.google.com ([2607:f8b0:4864:20::436])
+	id 1xZjHk-000000023k5-0LaI;
+	Sat, 05 Dec 2026 06:30:16 +0000
+Received: from mail-yx2-x04.google.com ([2607:f8b0:4864:41::4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZhwl-0000000219Q-1eCg
+	id 1xZjHg-000000023jj-1plo
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 05:04:32 +0000
-Received: by mail-pf1-x436.google.com with SMTP id d2e1a72fcca58-8a07078200fso967091b3a.2
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 21:04:31 -0800 (PST)
+	Sat, 05 Dec 2026 06:30:14 +0000
+Received: by mail-yx2-x04.google.com with SMTP id 00721157ae682-8b4d0c15898so2652127b3.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 22:30:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796447071; x=1797051871; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tsJ1szEE3q+ntnWa64ZnWn4zPe0XFGUW1A9qbDqNCh0=;
-        b=pSD7N/8dFb4/FiemLvHvz+rkZq6q/o8Jg/F5O5RQJdhd1+fwbJSwSeo53gHL7fVZDh
-         0mSVujjVh/DUNo0zIsz7DYuSWf0ISvEaRBMKwB2qpW2nY6IkY9k7T/dxlmepWzaq3kFK
-         NKBe5guahEW165Q5T3jk8IDseE5Km+NnM6TNaQ2wCKU2ckcef14m3nt2e0S4543FJXwl
-         aBvqe0Cip8q+EBSSAcYrwn5Ey87kLrtFYcnS/0PLumGhziasca+q5sJ4V0Z+HMW2PSDf
-         qvTmMzozkWInQdbmlKwYc+xLvR4ztuEXvOU5zEsyo5xt3P3a+yM7I30kjuXXEKzSx0Df
-         I+4g==
+        d=gmail.com; s=20260707; t=1796452211; x=1797057011; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SOYkCZqSs4wzWNsibPvCsyJUGYjpo8QdjSGkbEP6H1U=;
+        b=BrqcNEtLlmIIkrBAdzAk8KzLDqqkQtT/TUzAt5wgaekb6HsVoJ6Jd/BM22l6YDtBF4
+         eeAlBYJUcYVvELdBGKOdFgoECYyFHxS05OzPe06ljbQkaeVhAeir5hEH6EU3SJMx+sH5
+         QtpL+Za6S3HBCvINPGfjo6wh2Jp4GcWwuInEA7wKluaIaZRT9IFdHl0/z0P9hEc6vc0v
+         DB+YuDl5vr6C2omPQC9PqDQMrrNo0surY187zDTrOTHkYdgE7hpwhk+mQfRWhB0GjJOj
+         bl07s0ZrmP+pX5gWQTwlBniKt5tqMWYLg8y7RrPCekzgSzNpCKZ1PBjhFf7SzTSGvxiJ
+         64ow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796447071; x=1797051871;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tsJ1szEE3q+ntnWa64ZnWn4zPe0XFGUW1A9qbDqNCh0=;
-        b=G3C11itXPaMUWhu5l+Xphbc2ix0H4UpYKGXeig/4vU8OBhnhrRcoMGppr8Kf21+eUY
-         8vH9bj/GiyjHoU/IYOlDmR1v9til/vJApMRkiBlTDW2sx72/Rm99p1AXiHLJm775LPY9
-         ot92QBQe7nQmwbLKoUtX/9V9oarpOVf92CRtwggceAKs1acaFj/EuOq9cwsSSZ4cPT4S
-         qYD0X7aFmEqghJakFAs2s0swLtBlcqitetLV7HbfZuvT+nhzo5Ysg1yvPwvEOrJHUO5g
-         VFXe24G+63vtNk+gjens0ATtmM3IGLPMNv1sQC7TYeUtwriwjc1OxtuGnRSeEh6VwrhK
-         i2DQ==
-X-Gm-Message-State: APuU4Z9bO6trD/uPSFFcVVOLYq5nw6HqfuGw4zKIq2/Cj4HTCLanbUPr
-	O1XxM0+fmMRmfR0ua1SDUTotWYFdOb73R9BHNMckY401diGGPG/trwXu
-X-Gm-Gg: AZFdTZcL5/Dg9jOPqKACd2BE+sNQIJDr1RZ9fieY7Ti3Df1nm2GhFO8y9cPeVE/icGZ
-	5TiOzqJF3BkHSRPCJsr3wc30gtbHQHNztGYo1GIHBgSuJLm4ufz7t+gmFrbnqU9kVfUNppo8lRb
-	mDyIpUhCe+e6YQYxGqcDzL0Mckocw9VKCVldcMkdJsW6IzyaJ4OOlk/myrJrdbkUQRNWOqd0B5f
-	7XcALGEYw5Zc5tUbEw8HjfgJXK768J/3TEabtIrvEFI+9JnYJzaebWlHjQ2f31BxO0xzRNW6upx
-	g+ZDPI944Aeox3dZmdgFxhGFEctYpLy5cbe+KTeGUqNRivp+QkHE57Yvb3K8L/0CrMhOm8Mb+y6
-	70GhX8+SC8+OCUGM4Y6MjZ4Ywr9PR5ZRJ70pyY8faWoAapmIqq8zJlc5sxD9YdvdYgb088ufa2r
-	/lnvGOJDa9FnygVX6s0kQk8awouTHclTFW37cun9HVZSrW8BUj7QsfoQks203z8gLNT0AuQeQYO
-	i/erN1L0fisLwE59ToRjK5F3U+xykdcMlP4vIlQMbwTL9zjcnApZqy1H+rN/7z389aVbvSG3c14
-	7OFGAYtYmJCBiR6xM4/lV9Vqhs2StTN6bR+L5aqxBnACJoaj19fJBlByYylAu+ZzLpEcsmQZ85o
-	912g4kJCuWi59VvdQTL4ybeIqHhQO3ycOLykfSHjwq/pbrru7yJdUtXbhLafusO9rQeRlCoUJ2b
-	rvOw==
-X-Received: by 2002:a05:6a00:3d06:b0:8b6:1c5a:e38a with SMTP id d2e1a72fcca58-8de2a699aeamr3612855b3a.3.1796447070739;
-        Fri, 04 Dec 2026 21:04:30 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e35])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de0f00f0d3sm2829470b3a.4.2026.12.04.21.04.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 21:04:30 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Gregory Clement <gregory.clement@bootlin.com>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org
-Subject: [PATCH 2/2] ARM: dts: marvell: armada-385-linksys: use rgmii phy-mode for eth0
-Date: Fri,  4 Dec 2026 21:04:17 -0800
-Message-ID: <20261205050417.61345-3-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261205050417.61345-1-rosenp@gmail.com>
-References: <20261205050417.61345-1-rosenp@gmail.com>
+        d=1e100.net; s=20260707; t=1796452211; x=1797057011;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SOYkCZqSs4wzWNsibPvCsyJUGYjpo8QdjSGkbEP6H1U=;
+        b=EFWCAy9N5pFcYo8v6W/U/wiVhxJH01eJ/fKF2S1RBwYCVyakNeOyxR6jjr6Xy6HCgj
+         ODtb2DvtgYY00HrX2XXZ4CEvQGj24rN8NleumhrwPHHrOGoJgL11fd4Zq6fULpcyytEp
+         vu0R6bIrB97izNiCUswyuAf5WVTaLxkoT70cGKJKvYGmcK79VFYcilxqqbXcSwhTMbhZ
+         towImrFlVTzEcbE+1wzI7qqEopP2yiOJ5uRtmvXGWOeQU7mgrO0SzGdC4Kj8tTVoOSuy
+         TxnXETB9dbHFZY1IOzdyKdAzCI2w0gpw3v6k0+0c7ZUvdqHE5aHkexU2g0qqiszMf7ws
+         E/vA==
+X-Forwarded-Encrypted: i=1; AL+hErHMyND8zQlL0XujRORdzx46mQNeQ0B7R65AffiUnZblXB1/44jpRk/GNv9AN3mFv/OIxxVkJgQ7ekO9vHWrkSia@lists.infradead.org
+X-Gm-Message-State: AB4q+uGDLoZlY386qyo5nBmJE5yxOU5dhcOXqutzpOiPnulrO2Py2tCT
+	6pvkeP/t5BHPYnfNj+ArQSREIaCDkZSuTcosTDmndnrJUTmISVs5jtDC
+X-Gm-Gg: AZFdTZcQASr68UTAOiOllYC8/94oKM6SksU7uQjZ5M9NEgoepiQPiEmBn5SM7qNaPE8
+	RIqjRp7nP8XL7X0OJvsiWIUFQTO0W9yYkyRsncV0w7FZXOkq1rX03CJihmMnDrTHviQeJ62jk8W
+	S8jiF/d+Kmxz0S/7udcOmXYF6+6d8/GbfDnY3qInBvIZQPXOx3LH+aWPzw5uqk38uwzxx2iQBcY
+	dBgXrvYcVZ+ZzjVkY1U0lqXFgbKAFlFOF50qNCvwqtd9T3DuoPnkWq9q9R62qJOrnWZjLIjs0TL
+	KLRHd0ba8tc8zqr6jXjwHMY073ySfJm9UVA9LKfJG9iN9B2ukAgpv7gapnOrnSp9z3x8YYgPq+B
+	i79GqcUzuDDRjj+bG9gZrzk32WdYTA/4MzYyyxwiINgcdBDGHPY0m4LZzPRIx0cM1d4js/QZ++i
+	J3lfx8gUHXDCf4MPz7pyol6usCsuEUoTpmy2+fwjtymLybRV8QfS3uBpKd16581jyVILaab/Nte
+	6GUoyuK7PjER3O7J1g/IsBTCePdYT+cOOa8ndIFMblGqNiRuXYJy+J2dNCxJsl7m37VcdIVfq+O
+	q3pS8CSwYzHXY9IjmJoqTVdZbOVfJD+4SbM2Tr4167tmGWePaRHfsAi6H+VxH1ePfXkTksQ6MTj
+	WM6mRgqJ0qSTFQ9SG1SV+JIHLrgxt
+X-Received: by 2002:a05:690c:3510:b0:8b5:5e99:b04f with SMTP id 00721157ae682-8b660d4b699mr17510257b3.37.1796452211007;
+        Fri, 04 Dec 2026 22:30:11 -0800 (PST)
+Received: from Xinshengs-MBP.attlocal.net ([2600:1702:7d20:7d20:9cee:247c:b219:2f5e])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b6608668f9sm19557057b3.9.2026.12.04.22.30.10
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 04 Dec 2026 22:30:10 -0800 (PST)
+From: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+To: linux-usb@vger.kernel.org
+Cc: nkapron@google.com,
+	gregkh@linuxfoundation.org,
+	daniel@zonque.org,
+	haojian.zhuang@gmail.com,
+	robert.jarzmik@free.fr,
+	bigeasy@linutronix.de,
+	clrkwllms@kernel.org,
+	rostedt@goodmis.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rt-devel@lists.linux.dev
+Subject: [PATCH usb-next v2] usb: gadget: pxa27x_udc: fix locking in req_done() on PREEMPT_RT
+Date: Sat,  5 Dec 2026 01:30:00 -0500
+Message-ID: <20261205063000.75015-1-xinsheng.zhu.ny@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_210431_431975_4F982128 
-X-CRM114-Status: GOOD (  11.89  )
+X-CRM114-CacheID: sfid-20261204_223012_524472_83C26750 
+X-CRM114-Status: GOOD (  13.23  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,34 +114,140 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-eth0 is connected to switch port 6 through a fixed link. The RGMII clock
-delays are added by the switch, which is described as rgmii-id, so the
-MAC side should be plain rgmii. This matches the Turris Omnia, which has
-the same eth0/eth1 to 88E6176 wiring.
+req_done() explicitly disables local interrupts around
+usb_gadget_giveback_request(). The completion callback may acquire
+spinlocks, which become sleeping locks on PREEMPT_RT and cannot be
+acquired with interrupts disabled.
 
-mvneta does not implement RGMII delays and treats all RGMII modes alike,
-so there is no functional change.
+Use spin_unlock() and spin_lock() around the giveback, following
+the locking pattern introduced in commit 8d63c83d8eb9
+("USB: gadget: dummy-hcd: Fix locking bug in RT-enabled kernels")
+and commit 09bf21bf5249 ("usbip: Fix locking bug in RT-enabled kernels").
+This keeps interrupts disabled during the giveback on non-RT kernels
+without explicitly disabling them on PREEMPT_RT.
 
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
+When pflags is NULL, acquire ep->lock before ep_del_request() to
+protect the request removal and status update. Release the lock
+and restore the interrupt state before returning.
+
+Fixes: 5e23e90f3388 ("USB: pxa27x_udc: Fix deadlocks on request queueing")
+Signed-off-by: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
 ---
- arch/arm/boot/dts/marvell/armada-385-linksys.dtsi | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Changes in v2:
+- Acquire ep->lock before ep_del_request().
+- Keep ep->lock held across request lookup and removal in
+  pxa_ep_dequeue().
+- Update the kernel-doc for pflags in req_done() and its wrappers.
 
-diff --git a/arch/arm/boot/dts/marvell/armada-385-linksys.dtsi b/arch/arm/boot/dts/marvell/armada-385-linksys.dtsi
-index 58ee283735e0..3005a3afbb59 100644
---- a/arch/arm/boot/dts/marvell/armada-385-linksys.dtsi
-+++ b/arch/arm/boot/dts/marvell/armada-385-linksys.dtsi
-@@ -98,7 +98,8 @@ &bm_bppi {
+v1: https://lore.kernel.org/r/20261205031306.25065-1-xinsheng.zhu.ny@gmail.com
+
+ drivers/usb/gadget/udc/pxa27x_udc.c | 39 ++++++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/usb/gadget/udc/pxa27x_udc.c b/drivers/usb/gadget/udc/pxa27x_udc.c
+index 9fd079cb65c6..2c4e46533999 100644
+--- a/drivers/usb/gadget/udc/pxa27x_udc.c
++++ b/drivers/usb/gadget/udc/pxa27x_udc.c
+@@ -650,17 +650,23 @@ static void ep_del_request(struct pxa_ep *ep, struct pxa27x_request *req)
+  * @ep: pxa physical endpoint
+  * @req: pxa request
+  * @status: usb request status sent to gadget API
+- * @pflags: flags of previous spinlock_irq_save() or NULL if no lock held
++ * @pflags: non-NULL if the caller holds ep->lock with spin_lock_irqsave(),
++ *          NULL otherwise
+  *
+- * Context: ep->lock held if flags not NULL, else ep->lock released
++ * Context: ep->lock held if @pflags is non-NULL, otherwise unlocked.
+  *
+- * Retire a pxa27x usb request. Endpoint must be locked.
++ * Retire a pxa27x usb request. Acquire the endpoint lock if needed
++ * and temporarily release it around the completion callback.
++ * Return with the original lock state restored.
+  */
+ static void req_done(struct pxa_ep *ep, struct pxa27x_request *req, int status,
+ 	unsigned long *pflags)
+ {
+ 	unsigned long	flags;
  
- &eth0 {
- 	status = "okay";
--	phy-mode = "rgmii-id";
-+	/* RGMII delays are added by switch port 6 */
-+	phy-mode = "rgmii";
- 	buffer-manager = <&bm>;
- 	bm,pool-long = <0>;
- 	bm,pool-short = <1>;
++	if (!pflags)
++		spin_lock_irqsave(&ep->lock, flags);
++
+ 	ep_del_request(ep, req);
+ 	if (likely(req->req.status == -EINPROGRESS))
+ 		req->req.status = status;
+@@ -672,20 +678,20 @@ static void req_done(struct pxa_ep *ep, struct pxa27x_request *req, int status,
+ 			&req->req, status,
+ 			req->req.actual, req->req.length);
+ 
+-	if (pflags)
+-		spin_unlock_irqrestore(&ep->lock, *pflags);
+-	local_irq_save(flags);
++	spin_unlock(&ep->lock);
+ 	usb_gadget_giveback_request(&req->udc_usb_ep->usb_ep, &req->req);
+-	local_irq_restore(flags);
+-	if (pflags)
+-		spin_lock_irqsave(&ep->lock, *pflags);
++	spin_lock(&ep->lock);
++
++	if (!pflags)
++		spin_unlock_irqrestore(&ep->lock, flags);
+ }
+ 
+ /**
+  * ep_end_out_req - Ends endpoint OUT request
+  * @ep: physical endpoint
+  * @req: pxa request
+- * @pflags: flags of previous spinlock_irq_save() or NULL if no lock held
++ * @pflags: non-NULL if the caller holds ep->lock with spin_lock_irqsave(),
++ *          NULL otherwise
+  *
+  * Context: ep->lock held or released (see req_done())
+  *
+@@ -702,7 +708,8 @@ static void ep_end_out_req(struct pxa_ep *ep, struct pxa27x_request *req,
+  * ep0_end_out_req - Ends control endpoint OUT request (ends data stage)
+  * @ep: physical endpoint
+  * @req: pxa request
+- * @pflags: flags of previous spinlock_irq_save() or NULL if no lock held
++ * @pflags: non-NULL if the caller holds ep->lock with spin_lock_irqsave(),
++ *          NULL otherwise
+  *
+  * Context: ep->lock held or released (see req_done())
+  *
+@@ -721,7 +728,8 @@ static void ep0_end_out_req(struct pxa_ep *ep, struct pxa27x_request *req,
+  * ep_end_in_req - Ends endpoint IN request
+  * @ep: physical endpoint
+  * @req: pxa request
+- * @pflags: flags of previous spinlock_irq_save() or NULL if no lock held
++ * @pflags: non-NULL if the caller holds ep->lock with spin_lock_irqsave(),
++ *          NULL otherwise
+  *
+  * Context: ep->lock held or released (see req_done())
+  *
+@@ -738,7 +746,8 @@ static void ep_end_in_req(struct pxa_ep *ep, struct pxa27x_request *req,
+  * ep0_end_in_req - Ends control endpoint IN request (ends data stage)
+  * @ep: physical endpoint
+  * @req: pxa request
+- * @pflags: flags of previous spinlock_irq_save() or NULL if no lock held
++ * @pflags: non-NULL if the caller holds ep->lock with spin_lock_irqsave(),
++ *          NULL otherwise
+  *
+  * Context: ep->lock held or released (see req_done())
+  *
+@@ -1180,9 +1189,9 @@ static int pxa_ep_dequeue(struct usb_ep *_ep, struct usb_request *_req)
+ 		break;
+ 	}
+ 
+-	spin_unlock_irqrestore(&ep->lock, flags);
+ 	if (!rc)
+-		req_done(ep, req, -ECONNRESET, NULL);
++		req_done(ep, req, -ECONNRESET, &flags);
++	spin_unlock_irqrestore(&ep->lock, flags);
+ 	return rc;
+ }
+ 
+
+base-commit: 9357829ac604c28510b71b154cb6630af81226ff
 -- 
-2.56.1
+2.54.0 (Apple Git-157)
 
 
