@@ -2,67 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C191606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 02:53:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A37C8606A332
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 02:55:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ufHKnKg8;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a7gcX9Yo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VdoeLYdK;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHlHwwwZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	Cc:To:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=DKRUs5kA2X8NqovZ5eQAVr9r/1ptjo9chDlRmQWshrY=; b=ufHKnKg8vhuWQhWbkvfsDTRzgj
-	vT/7Oe5sme7KMVN41Gxomm02unxmMqWBgqm75RNobEz4JkDJcnbjGzG2o6s1TnuWuFHy3PGdK3dok
-	VtrAaaYXmgwyuAwEe1pk6ezc7VneOOpmHaIUa7+HiqZgpd8cPW1ZPVt4olwLj9aG8UfXrOWk0NUu9
-	Vz9FALFd++VqBdYICqoJQIR/tiKej8MHhijxrddHU9ql2x8rjJghwrOk4QyphYbhjinpYLeKMMOj5
-	+gZzPWDdU38gl+b7aaCCjwhDgcQlY5oWEAMy+mrbgV+l+1CvEwhZB4Dmq7QMpHuaQo9o/XpKoTGD5
-	3WCGeDUg==;
+	bh=pS3EvdYYUndTobu3WZ97qFkO4yv/2nKdHJkDikEssbg=; b=VdoeLYdKhAriKiOr4WjeeW3bXG
+	OJ8VhKGUyhhKW3KKCemg8stqPNewF/VdQ+GH4gIOCKW82V4ePsStD1VA+NF6ss5ffJOdleV+JCixJ
+	fHuf3av9fI8RZDxexK78jjqL4HrPVATcgpSn4sRC8LKNcIEMTvpJAsMxaYt3NrcP0H1NRyuLarEDl
+	kwTxQaJO3tcGOufUVh6I6suRatD5z/xlZvE9uUD+UQZD+ltOw8i673dleLBbnKougcCQ5CvbdMIVb
+	uX5oE6wI7syQQV1XMOcRfncwqCsHxPjJjOwZf5IF4myDbIp6Dp3asHNgbgD9ybWmr/+/catcImqlK
+	BNRN41dA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZfth-00000001vCs-1SIa;
-	Sat, 05 Dec 2026 02:53:13 +0000
+	id 1xZfvp-00000001vWg-3AIw;
+	Sat, 05 Dec 2026 02:55:25 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZftU-00000001vBz-3e3f
-	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 02:53:03 +0000
+	id 1xZfvo-00000001vWQ-2M1E;
+	Sat, 05 Dec 2026 02:55:24 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9DAC341770;
-	Sat,  5 Dec 2026 02:53:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 794D01F00936;
-	Sat,  5 Dec 2026 02:52:59 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 51E0842A5A;
+	Sat,  5 Dec 2026 02:55:24 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796439324;
+	b=cLa1jcFSiPNT7gM83hO3ILP7jk3cpVGqM0SlQsDZQHl4UbnQJ/nLfdRR+VJpg1pJ1qtW
+	 WdEk5WwIiJscLz+e0jYVKhjpD8cqPhvV793HtqY27w2S6lDemvEBcsGHBvMLVaUn3sbJ0
+	 VHk733dp7miEIpr0r62bAiB1eYU9ehfUB1Ff0hm+W3rIIWFpTRAI7PgOOEO+xUnEC+Iuv
+	 oB2lNCHb5x9ra4aG781oJc8IIu7rCc6/PwYGUeWdR3yzrqicc51Ct/nhYifIh9EYq6kPd
+	 nQMkxqdRIvfm2XzMmO5cxr+ERfzu0/DY4vTT7it5WVgGOskp30V0rVfT1OSVz+8XomQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796439324;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=pS3EvdYYUndTobu3WZ97qFkO4yv/2nKdHJkDikEssbg=;
+	b=aMZwDxDn1ft7ThONpLUKKZM+aDXbya4Ep0uZucpC6Q45LjojbTfiX3S2ESsV5FcEHjse
+	 rXvAV/dPo7fWI7Rwk9ZgbvO0dUra1Ep6IXYNmRDoOF+ci9vKCI8rCJhftt6F3rSY9eixq
+	 ITZp5CE9gIWBUvECAP8meV2w6pBvI9yavu5auiVHJukV8PiMBEAnhO5EF+liggBNBpsEO
+	 b6OFFpgstjYFdUSG5YVFhlkl6RB9+PEPxoetwNRpApjtHAcsBsePVSJ2M13CgSAawS1Mz
+	 1wbEpDIvQm4bYdxC7slFfZQe1iENAiewmP9hYtlovOXCqDDpkfb7nEUiyJtxXlgLtCw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A58231F00A10;
+	Sat,  5 Dec 2026 02:55:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796439180;
-	bh=DKRUs5kA2X8NqovZ5eQAVr9r/1ptjo9chDlRmQWshrY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=a7gcX9YopH1Eoo7bchZM8UJA2uZZN2R+RdrGBMjrQgSboAPj4U1Aj8owXxDnW/qbJ
-	 hWjo/nrdqfQVPuOwcRHQv0l7aBaInbLaGG4T4UnMpZdlBdDOsPnqynHJnWfWt+uley
-	 PIoyNE2j/LDcN5QlrdEJMMINGtkyOQmt9TlxrXkfPH1Pa52Gnr42SFzlu62NHPqYyE
-	 fHi8yvO2t4bxkWwDeoAKa8eo80QzStOLUiTkuLONSHcwkQ+/BQELP/upAXGRtpFYeO
-	 owb5U4t4DmfsmNiKNY4JxXfulJDNEhiXUhooYP4UabwpT/otrzkaoUhc1LlWeX9X/D
-	 VhBzOKvLPewSA==
-Subject: Re: [PATCH net-next v4 4/5] net: stmmac: add common RXALL handling
-From: netdev-bot+sashiko@kernel.org
-To: james.hilliard1@gmail.com
-Cc: netdev@vger.kernel.org, maxime.chevallier@bootlin.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- pabeni@redhat.com, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- wens@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org,
- clabbe.montjoie@gmail.com, willemb@google.com, nbb@tipi-net.de,
- kuba@kernel.org, o.rempel@pengutronix.de,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
-Date: Sat, 05 Dec 2026 02:52:59 +0000
-Message-ID: <179643917903.3146.16853339147522457093@kernel.org>
-In-Reply-To: <20261203-submit-sun8i-rxall-v1-v4-4-af22aec6ae13@gmail.com>
-References: <20261203-submit-sun8i-rxall-v1-v4-4-af22aec6ae13@gmail.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796439324;
+	bh=pS3EvdYYUndTobu3WZ97qFkO4yv/2nKdHJkDikEssbg=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=nHlHwwwZP8rG8TZfHof5cl3N5ECcQ/98tvz9iI+GkSkgz+lekxjiFu2dIvh4MYOu/
+	 qeudax1C/QakWymzfQ1KG87kep8rVNWlmkFgt+6B7696QOhg7azjBntE+X7Qn37hP6
+	 ++eGBak3g+CAnYKTcWRK4vXnmmQR9oy+FvU9TEgLPeqtOD7MPKqV4zKpUEO/6mlUvi
+	 Tqm0xFAsdrnCKLXCuwr65IP8moGuYzzQkWIfUR9rNcN9mYxHeLSgmGIfeaSbwHjV33
+	 dTxwIZoegFhhDkG4xBSm/e77mbqSL9xEXDec3Ax/23hdrDXy6Gp6ybepE+5dWXMuIN
+	 blRFnUcuEDeAA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0B24850155;
+	Sat,  5 Dec 2026 02:55:23 +0000 (UTC)
+From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
+To: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
+Cc: rva333@protonmail.com, amergnat@baylibre.com, me@adomerle.pw, 
+ devicetree@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, phone-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+Subject: [PATCH v7 0/3] soc: mediatek: pwrap: Add MT6789 support
+Date: Sat, 05 Dec 2026 02:55:22 +0000
+Message-Id: <20261205025522.1434-1-iasnezhkov@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796439322; l=1483;
+ i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
+ bh=ACeD5SWgyLj/KRPsTZx2H4mJmtkSXC5o4A4YCx6Y9/I=;
+ b=/8ErLCpmuUIOUZkFXS3WwYm/YaqyG8Doiba5/C7dlAzz1jaQAA9lt+Qs16MQZTehGQg3t1eu3
+ iuvjgCSpBcUCuTsvTh8S3Z5fE6pNo9yv3SDs+0/5gooWI1J2eEOU3SD
+X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
+ pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
+X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
+ auth_id=1643
+X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,208 +106,52 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: iasnezhkov@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+This series continues the MediaTek MT6789 (Helio G99/G99+/G100/G200,
+MT8781) PMIC wrapper support originally posted by Arseniy Velikanov
+(on CC). Original authorship and Signed-off-by are preserved on patches
+1 and 3.
 
-Low priority / nit picks for your consideration:
+Changes since v6:
+- Patch 2/3: tightened the commit message to clarify that only
+  PWRAP_WDT_SRC_EN was written unconditionally on arbiter SoCs, while
+  PWRAP_WDT_SRC_EN_1 was already gated by PWRAP_CAP_WDT_SRC1 and is
+  moved into the !PWRAP_CAP_ARB block for consistency (per Sashiko AI
+  review).
 
-- [Low] Concern: frames that stmmac_rx() and stmmac_dispatch_skb_zc()
-  deliver as rx_error_frame under NETIF_F_RXALL could be marked…
-- [Low] Concern: set_rx_all() is called only from stmmac_set_features()
-  and only while the interface is running and present.
-- [Low] Concern: the new stmmac_ops::set_rx_all() callback has no locking
-  contract, and stmmac_set_features() calls it without hw->reg_lock.
-- [Low] Concern: stmmac_set_features() calls set_rx_all() outside
-  phylink_rx_clk_stop_block()/unblock(), so if the PHY stopped RXC in…
+Previous versions:
+- v1: https://lore.kernel.org/linux-mediatek/20250715225746.1321-1-me@adomerle.pw/
+- v3: https://lore.kernel.org/r/20261126031001.27288-1-iasnezhkov@gmail.com
+- v4: https://lore.kernel.org/r/20261127030009.10572-1-iasnezhkov@gmail.com
+- v5: https://lore.kernel.org/r/20261128043629.67417-1-iasnezhkov@gmail.com
+- v6: https://lore.kernel.org/r/20261205014926.58916-1-iasnezhkov@gmail.com
 
-Pre-existing issues:
-- [Medium] priv->xstats.rx_errors and priv->xstats.rx_dropped are device-
-  wide counters.
+The v3-v7 rebases and arbiter fix were prepared with an AI coding
+assistant.
 
---
+Arseniy Velikanov (2):
+  dt-bindings: soc: mediatek: pwrap: Add compatible for MT6789
+  soc: mediatek: mtk-pmic-pwrap: Add MT6789 support
 
-net: stmmac: add common RXALL handling
+Ilia Snezhkov (1):
+  soc: mediatek: mtk-pmic-pwrap: Skip WDT source and init on arbiter
+    SoCs
 
-This adds an rx_error_frame status bit. A MAC can use it to mark complete
-frames with wire errors separately from descriptors that must always be
-discarded. With NETIF_F_RXALL enabled, those frames are delivered on the
-page-pool and zero-copy RX paths but are not counted as good packets.
-NETIF_F_RXALL is advertised only when the MAC provides the new
-set_rx_all() callback.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
-> index 08de79107c503..91025ebd1afbc 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
-> @@ -372,6 +372,8 @@ enum rx_frame_status {
->  	llc_snap = 0x4,
->  	dma_own = 0x8,
->  	rx_not_ls = 0x10,
-> +	/* Complete frame with a wire error, deliverable only with RXALL. */
-> +	rx_error_frame = 0x20,
->  };
-
-[Severity: Low]
-The commit message says these frames are delivered "without trusting
-their checksum". Does anything in this patch enforce that?
-
-The checksum test in stmmac_rx() and stmmac_dispatch_skb_zc() has not
-changed, and it does not look at rx_error_frame:
-
-	if (unlikely(!coe) || !stmmac_has_ip_ethertype(skb) ||
-	    (status & csum_none))
-		skb_checksum_none_assert(skb);
-	else
-		skb->ip_summed = CHECKSUM_UNNECESSARY;
-
-If a frame had rx_error_frame set and csum_none clear, it would be passed
-up as CHECKSUM_UNNECESSARY.
-
-This doesn't happen anywhere in the series. The only producer is
-sun8i_dwmac_rx_status(), added later in "net: stmmac: dwmac-sun8i:
-support ethtool rx-all", and it returns rx_error_frame | csum_none.
-sun8i also doesn't use extended descriptors, so
-stmmac_rx_extended_status() never rewrites that status.
-
-Could this comment say that producers of rx_error_frame must also set
-csum_none? Alternatively, the common checksum test could treat
-rx_error_frame like csum_none.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.h b/drivers/net/ethernet/stmicro/stmmac/hwif.h
-> index 6849b58ba2f82..5f910df7f7658 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/hwif.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/hwif.h
-> @@ -354,6 +354,8 @@ struct stmmac_ops {
->  				   struct mac_device_info *hw, u32 chan);
->  	/* Multicast filter setting */
->  	void (*set_filter)(struct mac_device_info *hw, struct net_device *dev);
-> +	/* Program the MAC receive mode for NETIF_F_RXALL. */
-> +	void (*set_rx_all)(struct stmmac_priv *priv, bool enable);
-
-[Severity: Low]
-What locking rule applies to set_rx_all()? stmmac_set_features() calls
-it without holding hw->reg_lock. Meanwhile, set_filter() can run
-read-modify-write cycles on MAC filter registers from ndo_set_rx_mode,
-for example GMAC_PACKET_FILTER_RA in dwmac4_set_filter().
-
-There is no race in the series today. sun8i_dwmac_set_rx_all(), the only
-implementer, takes hw->reg_lock inside sun8i_dwmac_update_rx_ctl1().
-sun8i_dwmac_set_filter() writes EMAC_RX_FRM_FLT, not EMAC_RX_CTL1.
-
-Should this comment state that implementers must serialize against other
-writers of the same register?
-
->  	/* Flow control setting */
->  	void (*flow_ctrl)(struct mac_device_info *hw, unsigned int duplex,
->  			  unsigned int fc, unsigned int pause_time, u8 tx_cnt);
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 99252fb836750..842d6d7f82a44 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-
-[ ... ]
-
-> @@ -5713,6 +5715,21 @@ static struct stmmac_xdp_buff *xsk_buff_to_stmmac_ctx(struct xdp_buff *xdp)
->  	return (struct stmmac_xdp_buff *)xdp;
->  }
->  
-> +static bool stmmac_rx_discard(struct stmmac_priv *priv, int status, u32 *rx_errors)
-> +{
-> +	if (likely(!(status & (discard_frame | rx_error_frame))))
-> +		return false;
-> +
-> +	if (status & discard_frame) {
-> +		if (!priv->hwts_rx_en)
-> +			(*rx_errors)++;
-> +		return true;
-> +	}
-> +
-> +	(*rx_errors)++;
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch. The
-local count kept here is added to device-wide counters without any
-synchronization. At the end of stmmac_rx() and stmmac_rx_zc():
-
-	priv->xstats.rx_dropped += rx_dropped;
-	priv->xstats.rx_errors += rx_errors;
-
-stmmac_dispatch_skb_zc() also does priv->xstats.rx_dropped++ directly.
-
-These paths run in per-queue NAPI contexts, which can poll on different
-CPUs at the same time. If two RX queues finish polling at once, can
-increments to priv->xstats.rx_errors and priv->xstats.rx_dropped get
-lost?
-
-This patch only sends the new rx_error_frame class into the same
-counter. sun8i, the only RXALL implementer, has a single RX queue by
-default, so the race doesn't occur there.
-
-> +	return !(READ_ONCE(priv->dev->features) & NETIF_F_RXALL);
-> +}
-
-[ ... ]
-
-> @@ -6468,6 +6481,11 @@ static int stmmac_set_features(struct net_device *netdev,
->  			stmmac_enable_sph(priv, priv->ioaddr, sph_en, chan);
->  	}
->  
-> +	if (((netdev->features ^ features) & NETIF_F_RXALL) &&
-> +	    netif_running(netdev) && netif_device_present(netdev) &&
-> +	    priv->hw->mac->set_rx_all)
-> +		priv->hw->mac->set_rx_all(priv, features & NETIF_F_RXALL);
-
-[Severity: Low]
-Is set_rx_all() called again after a reset? This is its only call site,
-and it is skipped while the interface is down. stmmac_hw_setup() doesn't
-call it after the DMA/MAC reset on open, resume or reconfiguration.
-
-The MAC could then filter normally while dev->features still shows
-NETIF_F_RXALL. An rx-all change made while the interface was down would
-also never reach the hardware.
-
-This patch on its own has no implementer. In the later "net: stmmac:
-dwmac-sun8i: support ethtool rx-all" commit, sun8i_dwmac_dma_reset()
-clears EMAC_RX_CTL1. stmmac_hw_setup() then calls stmmac_core_init(),
-and sun8i_dwmac_core_init() rebuilds the register from dev->features:
-
-	if (dev->features & NETIF_F_RXALL)
-		v |= EMAC_RX_RUNT_FRM;
-	writel(v, ioaddr + EMAC_RX_CTL1);
-
-That covers sun8i. Should the callback documentation say that core_init()
-must restore the RXALL state from dev->features? Another option is for
-stmmac_hw_setup() to call set_rx_all() itself.
-
-[Severity: Low]
-This call is made outside the phylink_rx_clk_stop_block() and
-phylink_rx_clk_stop_unblock() pair used below for the VLAN registers. If
-the PHY has stopped RXC in EEE LPI, could the set_rx_all() register
-write be lost or stall?
-
-This can't happen on sun8i. Its DMA ops have no get_hw_feature callback,
-so dma_cap.eee stays 0. stmmac_phylink_setup() then never sets
-lpi_capabilities, and phylink disables EEE on the PHY.
-
-stmmac_rx_ipc() and stmmac_enable_sph() are also called outside the
-block in this function. Would a future set_rx_all() implementer on an
-EEE-capable MAC need this call moved inside the block?
-
->  	if (features & NETIF_F_HW_VLAN_CTAG_RX)
->  		priv->hw->hw_vlan_en = true;
->  	else
-
-[ ... ]
+ .../bindings/soc/mediatek/mediatek,pwrap.yaml |  1 +
+ drivers/soc/mediatek/mtk-pmic-wrap.c          | 50 +++++++++++++++----
+ 2 files changed, 42 insertions(+), 9 deletions(-)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-submit-sun8i-rxall-v1-v4-0-af22aec6ae13%40gmail.com
+2.54.0 (Apple Git-157)
+
+
 
