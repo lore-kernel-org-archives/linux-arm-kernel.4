@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C23606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 902DA606A32D
 	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 05:04:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nZhhXhmt;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bhnPJPrB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KurleVLM;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pSD7N/8d
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=CrfWwb9grUh15TpGB15LXkBvozrETQA1WiDKFnVhizw=; b=nZhhXhmtceJ8EA
-	BxRcXErHH5A4Aia3huq6968U68XQOFmmsivViZJbB02BLMVoKEuSaH4uioUEkBG3qkNRgUo+aJ9S5
-	FKIXIugsitQaG3wibKX3Ph9q1uybkOPKznUya56F6G6HmR2+tWSwLN286GGpHJS/AtaLbFrM6D102
-	qMOxm8HBT5dChcZK0uc+/pswaH6ByVnipSDReCopOEUQ76YAckylQxNj60x/+087uRAyL3j2pa5oN
-	BlMoQ/OHgX8spZSsQaPdLr/qHlrbrV16FgECYjcH1Gwm+vqtP+L3BLsDN0WKHxwGr6ZX+Zlel3L2L
-	J+So28u21NsDzr433F1w==;
+	List-Owner; bh=tsJ1szEE3q+ntnWa64ZnWn4zPe0XFGUW1A9qbDqNCh0=; b=KurleVLM/DtvKv
+	EOZBdq670hF1B4TsrmVzkmT5NTaVqHGWHytTXCSi0dmjYxj+wFOyihcx4ArCu1S3C0DTVgR1kPYk0
+	zuK2ZQX1cqiyQ2L7iGW/DAWBRLxnTnWKGoKA8I6U9RbQ2fnFYM3ywKLGJTQeBgLX65904u0lMHCUB
+	FOiPsT1xYjYFQNjvsA6mLYs27ZxnL/8anQhvJ6K6zNHaUlaBC7YCam9RjcJdqg1JExyWYeUiEFoHU
+	WFaTs7y9X0czNvCdwVmWBpWBP/rEwiaRW7tJXkJrLKz05WaJnGTYT6qxPiQvl5eaZjMYGBijt+unJ
+	9XZbi7k6tEE3uQh6M8/Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZhwn-000000021A0-2lbi;
-	Sat, 05 Dec 2026 05:04:33 +0000
-Received: from mail-pf1-x42b.google.com ([2607:f8b0:4864:20::42b])
+	id 1xZhwq-000000021Al-3SS0;
+	Sat, 05 Dec 2026 05:04:36 +0000
+Received: from mail-pf1-x436.google.com ([2607:f8b0:4864:20::436])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZhwk-0000000219B-25QB
+	id 1xZhwl-0000000219Q-1eCg
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 05:04:31 +0000
-Received: by mail-pf1-x42b.google.com with SMTP id d2e1a72fcca58-8a9f9473029so1015791b3a.2
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 21:04:30 -0800 (PST)
+	Sat, 05 Dec 2026 05:04:32 +0000
+Received: by mail-pf1-x436.google.com with SMTP id d2e1a72fcca58-8a07078200fso967091b3a.2
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 21:04:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796447070; x=1797051870; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796447071; x=1797051871; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CrfWwb9grUh15TpGB15LXkBvozrETQA1WiDKFnVhizw=;
-        b=bhnPJPrBGwafDY7GGOh2Djx0X7qEHuYy5VqpznW+Kc7e471xvzkV+r2I9u9dK2gBto
-         mGmNFc/iHzWVyVbjDYXjubPvzgt4RH8q/dgOBKWPEDLn6SOk1S0D++UcM53d66POA9S7
-         lWU6UbczKdw7mHhyt9Kl0HpAcdhYUBpuRjA51nFdNGqTYtRmHb+gAkMKyetMe0Gx1DuL
-         FXjsTMTciCObvSsc2LDmNnAZ1WfvHEPpG74KR/mBc2shXFn+D1TYkCksX52zWpZ8eI6Q
-         cyD2nKa7kcOITKhI7QmKU0YVCTpNhCfJf1NI/TJA4aJsBNHNz9ls4xu1cI33TPmCGCWA
-         DFMQ==
+        bh=tsJ1szEE3q+ntnWa64ZnWn4zPe0XFGUW1A9qbDqNCh0=;
+        b=pSD7N/8dFb4/FiemLvHvz+rkZq6q/o8Jg/F5O5RQJdhd1+fwbJSwSeo53gHL7fVZDh
+         0mSVujjVh/DUNo0zIsz7DYuSWf0ISvEaRBMKwB2qpW2nY6IkY9k7T/dxlmepWzaq3kFK
+         NKBe5guahEW165Q5T3jk8IDseE5Km+NnM6TNaQ2wCKU2ckcef14m3nt2e0S4543FJXwl
+         aBvqe0Cip8q+EBSSAcYrwn5Ey87kLrtFYcnS/0PLumGhziasca+q5sJ4V0Z+HMW2PSDf
+         qvTmMzozkWInQdbmlKwYc+xLvR4ztuEXvOU5zEsyo5xt3P3a+yM7I30kjuXXEKzSx0Df
+         I+4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796447070; x=1797051870;
+        d=1e100.net; s=20260707; t=1796447071; x=1797051871;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CrfWwb9grUh15TpGB15LXkBvozrETQA1WiDKFnVhizw=;
-        b=jSr+P7Y6Y8KEZsnNqm7BXY8L8RnxKKmMeeRtnD+C1osNTaeKzcKmany+Px8uOwfup7
-         QAXUIMfaf0oF+S+5RgaHBLE4BxXVs0LZaZKN0Ds+PZjJUDnBGJvZ+2UyzBS7c4IBgJ/W
-         VIaz6jcbyKpcEPTa0lIBKqOEIKe/EjO0sJoRD1ZtDADZuSCtYGFqCjHgo7IRrg2+6C0a
-         eXeAz3sdVMOYhC4CsRHpNW38+FWGDPa9lZVIu7oBQPhi7UCcAucbB+rmgUSgKOMGhwMD
-         0l4tXTB9aUkcmetGES4764CUPcRpfdFIK1mtInx4uf7GM5YY7d1dGcO3FKyZZhhbCd8M
-         FbAA==
-X-Gm-Message-State: APuU4Z9sV9lmomcZr2EFMX+G6PXio9+v+ZkpQkDMh7GFE+GRf5Ohzuth
-	xzXoikbN466lgBFAz/90IVVOsKQJMpNMwnqN40RHAfjcI70HYHvIs8Eo
-X-Gm-Gg: AZFdTZdonoESCEWzAo3IUJEI+VR9B9S/Myvmc1eD9f7eIxo9P0A1Wm+M+KLr5BhGKA8
-	b7PK8/dQ4+EeSRzUCMrtkF2FELYaZlkrhRp470p1oSZ+NQSZTanZ6i7q920vxYUc77WtndB93A0
-	dPI4PuhagLZxPCTrephuNcqg3/d5Ltrh+C3I3lBYAHVxf5a41XZxKZK0YosZGE8nxS2+/fVyMT6
-	RwPZw8aSHsb1XQzh3mcTrVxAiH6nH9okmysGU8pn1g6WwkQ/CdsqrJFwSQo+oT7wP/4uz1UapPA
-	pFe2DcZSnGfiqBxC8neTKRZBguC6+59Z0CHBLQWNE/fouqswvpK6bAqjxN+/udJmKd4exKFgeyt
-	cRG1+CMscWQ2j03MqYRrGYAmYygdC9fkleiWFMlVYoFMU/5kEbTbzWgOaEEeMaWDCTEJc/DiIZT
-	UmrqbkrhHD0BUwqxZ9Q59ipIQ2ZVJ/FM+z4eeM4Jc8vgJo8Z1v2R9o2QNvbiSIZ19X2mmeR0UEy
-	nNOoGxKaIr4aoxq4ej+9I3oIhLJ+xToQqu31b4DwPXKAe8Qg1Rn8mXcs2E1rx6VtvhCSdbz/W9U
-	qeKH4c0jpQQw9ASpAPqndsIOt29L2vNwEfu1A8Khktzw54cPNpz5+7YsgWpgDjQosU9Q4Aglshv
-	+guM+AN+fMkUFVFP8IErbYt3AmicMJffPbE5RzuuvtK3ZD+jvVxu2Eo8pRBmeIVdPKXRh0mAHPE
-	754Q==
-X-Received: by 2002:a05:6a00:909b:b0:876:194e:b8fe with SMTP id d2e1a72fcca58-8de2d32fdc0mr3866101b3a.26.1796447069590;
-        Fri, 04 Dec 2026 21:04:29 -0800 (PST)
+        bh=tsJ1szEE3q+ntnWa64ZnWn4zPe0XFGUW1A9qbDqNCh0=;
+        b=G3C11itXPaMUWhu5l+Xphbc2ix0H4UpYKGXeig/4vU8OBhnhrRcoMGppr8Kf21+eUY
+         8vH9bj/GiyjHoU/IYOlDmR1v9til/vJApMRkiBlTDW2sx72/Rm99p1AXiHLJm775LPY9
+         ot92QBQe7nQmwbLKoUtX/9V9oarpOVf92CRtwggceAKs1acaFj/EuOq9cwsSSZ4cPT4S
+         qYD0X7aFmEqghJakFAs2s0swLtBlcqitetLV7HbfZuvT+nhzo5Ysg1yvPwvEOrJHUO5g
+         VFXe24G+63vtNk+gjens0ATtmM3IGLPMNv1sQC7TYeUtwriwjc1OxtuGnRSeEh6VwrhK
+         i2DQ==
+X-Gm-Message-State: APuU4Z9bO6trD/uPSFFcVVOLYq5nw6HqfuGw4zKIq2/Cj4HTCLanbUPr
+	O1XxM0+fmMRmfR0ua1SDUTotWYFdOb73R9BHNMckY401diGGPG/trwXu
+X-Gm-Gg: AZFdTZcL5/Dg9jOPqKACd2BE+sNQIJDr1RZ9fieY7Ti3Df1nm2GhFO8y9cPeVE/icGZ
+	5TiOzqJF3BkHSRPCJsr3wc30gtbHQHNztGYo1GIHBgSuJLm4ufz7t+gmFrbnqU9kVfUNppo8lRb
+	mDyIpUhCe+e6YQYxGqcDzL0Mckocw9VKCVldcMkdJsW6IzyaJ4OOlk/myrJrdbkUQRNWOqd0B5f
+	7XcALGEYw5Zc5tUbEw8HjfgJXK768J/3TEabtIrvEFI+9JnYJzaebWlHjQ2f31BxO0xzRNW6upx
+	g+ZDPI944Aeox3dZmdgFxhGFEctYpLy5cbe+KTeGUqNRivp+QkHE57Yvb3K8L/0CrMhOm8Mb+y6
+	70GhX8+SC8+OCUGM4Y6MjZ4Ywr9PR5ZRJ70pyY8faWoAapmIqq8zJlc5sxD9YdvdYgb088ufa2r
+	/lnvGOJDa9FnygVX6s0kQk8awouTHclTFW37cun9HVZSrW8BUj7QsfoQks203z8gLNT0AuQeQYO
+	i/erN1L0fisLwE59ToRjK5F3U+xykdcMlP4vIlQMbwTL9zjcnApZqy1H+rN/7z389aVbvSG3c14
+	7OFGAYtYmJCBiR6xM4/lV9Vqhs2StTN6bR+L5aqxBnACJoaj19fJBlByYylAu+ZzLpEcsmQZ85o
+	912g4kJCuWi59VvdQTL4ybeIqHhQO3ycOLykfSHjwq/pbrru7yJdUtXbhLafusO9rQeRlCoUJ2b
+	rvOw==
+X-Received: by 2002:a05:6a00:3d06:b0:8b6:1c5a:e38a with SMTP id d2e1a72fcca58-8de2a699aeamr3612855b3a.3.1796447070739;
+        Fri, 04 Dec 2026 21:04:30 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e35])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de0f00f0d3sm2829470b3a.4.2026.12.04.21.04.28
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de0f00f0d3sm2829470b3a.4.2026.12.04.21.04.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 21:04:29 -0800 (PST)
+        Fri, 04 Dec 2026 21:04:30 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Andrew Lunn <andrew@lunn.ch>,
 	Gregory Clement <gregory.clement@bootlin.com>,
@@ -82,9 +82,9 @@ To: Andrew Lunn <andrew@lunn.ch>,
 	Conor Dooley <conor+dt@kernel.org>
 Cc: linux-arm-kernel@lists.infradead.org,
 	devicetree@vger.kernel.org
-Subject: [PATCH 1/2] ARM: dts: marvell: armada-385-linksys: add switch port 6 node
-Date: Fri,  4 Dec 2026 21:04:16 -0800
-Message-ID: <20261205050417.61345-2-rosenp@gmail.com>
+Subject: [PATCH 2/2] ARM: dts: marvell: armada-385-linksys: use rgmii phy-mode for eth0
+Date: Fri,  4 Dec 2026 21:04:17 -0800
+Message-ID: <20261205050417.61345-3-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261205050417.61345-1-rosenp@gmail.com>
 References: <20261205050417.61345-1-rosenp@gmail.com>
@@ -92,8 +92,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_210430_566090_AC24D5E6 
-X-CRM114-Status: GOOD (  10.71  )
+X-CRM114-CacheID: sfid-20261204_210431_431975_4F982128 
+X-CRM114-Status: GOOD (  11.89  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,42 +113,33 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Switch port 6 is connected to eth0 over RGMII, but only port 5 (SGMII to
-eth2) is described. Add port 6 as a second CPU port, as was done for the
-Turris Omnia.
+eth0 is connected to switch port 6 through a fixed link. The RGMII clock
+delays are added by the switch, which is described as rgmii-id, so the
+MAC side should be plain rgmii. This matches the Turris Omnia, which has
+the same eth0/eth1 to 88E6176 wiring.
 
-The port is strapped to RGMII with both RX and TX clock delays enabled
-on the switch side (port status 0x0e07, physical control 0xc03e), so
-describe it as rgmii-id.
+mvneta does not implement RGMII delays and treats all RGMII modes alike,
+so there is no functional change.
 
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- arch/arm/boot/dts/marvell/armada-385-linksys.dtsi | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ arch/arm/boot/dts/marvell/armada-385-linksys.dtsi | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/arch/arm/boot/dts/marvell/armada-385-linksys.dtsi b/arch/arm/boot/dts/marvell/armada-385-linksys.dtsi
-index 4116ed60f709..58ee283735e0 100644
+index 58ee283735e0..3005a3afbb59 100644
 --- a/arch/arm/boot/dts/marvell/armada-385-linksys.dtsi
 +++ b/arch/arm/boot/dts/marvell/armada-385-linksys.dtsi
-@@ -201,6 +201,18 @@ fixed-link {
- 					full-duplex;
- 				};
- 			};
-+
-+			/* RGMII, delays strapped on the switch */
-+			ethernet-port@6 {
-+				reg = <6>;
-+				phy-mode = "rgmii-id";
-+				ethernet = <&eth0>;
-+
-+				fixed-link {
-+					speed = <1000>;
-+					full-duplex;
-+				};
-+			};
- 		};
- 	};
- };
+@@ -98,7 +98,8 @@ &bm_bppi {
+ 
+ &eth0 {
+ 	status = "okay";
+-	phy-mode = "rgmii-id";
++	/* RGMII delays are added by switch port 6 */
++	phy-mode = "rgmii";
+ 	buffer-manager = <&bm>;
+ 	bm,pool-long = <0>;
+ 	bm,pool-short = <1>;
 -- 
 2.56.1
 
