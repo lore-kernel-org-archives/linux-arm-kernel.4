@@ -2,99 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B2C2606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 12:15:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D9260A2619
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 12:18:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CtL+oH9L;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U9zCEmhj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VU5LXm+j;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XxRp5pKd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+KcGILtRlMROPKfDFFXprrPmFS+3ISROsxIl70rpu8c=; b=CtL+oH9Ly3GRfM
-	N7ztlslCk1Xu8BfVG48WzmmAQ4h4JkKqM2nh8GpLzAHMWsfr8wcO6wEg8OrmgDp4Xio/GautN2fz7
-	wiT01hqk7QLLlAxcn6BTuWr51RDNVgC7Dl6ESuYxULCbZdYC3LpE4XIuYk6eDb+3cTjVJNAt2Ddu3
-	C6gxgVCWd01PV0hTPanLbVh84EQxHm6uOdsUaXAiEfPw6ALQctcvVOG6wwvrZYaLEf/w6LND0mjiq
-	GSn6xyCBHdU8wuZcV49qUz8jQ2mCYxRrGwNzKtQYFSQoOO/3J5RWFxUhPg9I3nd8UL9qGN/1/i5S/
-	jTVcpXZn3td3GQJ+VUcQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=w4U7Z6HmU7Gqk7EoMIifSNCTL0m/hU4bbahMltq+qLc=; b=VU5LXm+jHGYdsPFaimFrWZAQaq
+	9R07QeleVRoGNhMmLX2V2yW5lJzC/uKHRpiNKcjK3eHX3lMvlxFbrhXCskWpZltMfDsh9HHxAKDS6
+	5wq29jYJ2fqqX3e2sf1T/wT7Gvg326KAj/W+wyvWz/5SxnR2HVxfSarRm8tn9HG5T9PtIsIOxsA39
+	7PAtpUlelwo5p8SFaxYWmaw0v5e1R++VDxolkOZ4qv7PBSxWfNKNYKN1iU43wRSXry6Wae8fuhK8+
+	tM5sySBPyyZmZqOeGoscyMeQCYtENPUIEKUe1fDKs+D/rSE/kb2rsCO/yzH/lRIKE/4cx1VVEzyoA
+	dAULvMyA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZog4-00000002OZV-0LEG;
-	Sat, 05 Dec 2026 12:15:44 +0000
-Received: from mail-pg1-x52e.google.com ([2607:f8b0:4864:20::52e])
+	id 1xZoik-00000002Ozy-2dmC;
+	Sat, 05 Dec 2026 12:18:30 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZofo-00000002ONx-0uHZ
+	id 1xZoig-00000002OzN-0ynv
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 12:15:34 +0000
-Received: by mail-pg1-x52e.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso1166855a12.0
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 05 Dec 2026 04:15:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796472927; x=1797077727; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+KcGILtRlMROPKfDFFXprrPmFS+3ISROsxIl70rpu8c=;
-        b=U9zCEmhjokQbT4EnelxQt1bcYipZAUTdDzKUPH0HPGzcKlquL4zxsKqoF6vuuMsbUW
-         x5/aT54dWAlDAKQ+wyaCLPz3Zf95ILS2x66kHYdhWA57JrOqYNb8DzitimqlXujtfKm7
-         yOlNkm5iqn1/tT8f2OJYEqK0zUAcpI8nguCAKChkIGmUccPfIhlfunzmOXz9x/5zj8s8
-         y6yL+emXRGoa+pD4JpaiXD4ANQ1F0e3UM64nyscGR1XFofeoaJ5J0T6K3EUOJ+1knRvC
-         ZRPx7EVcC9Cy4rXBUkrBC9Tw8kRvQJHP/yCIw9uTwJuUTp+n5B2YLWf5IOFFZ65GNf3i
-         jopg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796472927; x=1797077727;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+KcGILtRlMROPKfDFFXprrPmFS+3ISROsxIl70rpu8c=;
-        b=tx37ptTnWcFc0Ei9szJmjcbuZ9fPBMhRUvUyV62/ll0FcO/+CkK7Uq3IcRN+h6NieY
-         xvq0JJ/NlS1NZo5EFtZ4Xv+b3dI6SKefeqBygNlV9SHC+7xJzXW7UtUDUtbdb1Ob2keM
-         21G4v27kTttWEWU+p1WsUSMc3rvsOqCkcsvIuXAqxbhIAbTohCKu/rT6TVdHcfizdQ2B
-         j61l5GKHMLV9lblvKZ3pPLNgXOYTRhnUmJz306c97qXt/BDMo0hGzUjshGbywOG4O7SQ
-         ygvs+G+RebOarwj6E1v+kgMYLNvdukApIL4m602JYXGcMd7M20feUpPpxuawjkgLiNI/
-         o69Q==
-X-Forwarded-Encrypted: i=1; AL+hErGWmbKroxLrUugyUBZsAbWpYOpgtKXopSxwuJZxzQfVZuBZETpeud/CeQWTVlrU9Z/DuV1zqCM1TqlMFtutl/G1@lists.infradead.org
-X-Gm-Message-State: APuU4Z9eOqaFOWc7ec9wPHZerWjDmmY2FQQBnqMejDm34OA5zDAXTsv0
-	vJtSKjNVLv6jMVW4n8LF9oSjB9aUef9dRWYySmfZZktVw2ui82loy7E+
-X-Gm-Gg: AZFdTZfBpkuMsxg7pzEjtUyBG1bO485ZhPwDoj732WucBclWDOZTALW+aLZuG0Kf6M9
-	SXXONnEywNIK4i4pO/pXkp7VNMOLRUSzbmjjQipgA/5btwGb93mLLkDfv2QL2O97chV7kM15BXv
-	AcDJ56daxMlNzZHteuuc2u7f2aLAOx4Rvp1IjvWuBkLfAO/J8/3IVCf6Ccmd6o3/fnpbkhytp4o
-	jZjRTaPBIEI3giWaqUBPPfP0HJSeNx2UsWIVd59/9hTLwcjUE+fSuVn15BfNpRMJjxp9C/cGajt
-	TMCfJ3dnhqmq501NrbzO3xxzVnQCm5cH0xiFAnwR+ImKWlc8x//lVmsyI7fKiqttEhlQ9ZeRCmA
-	MBKMcPnlT6trteVbtRbPVbcRflObJdfl1kv+gN3qsrOi82LZe8UlkP6JhvOc2PZjiBPiLGckyWR
-	TmMQI2IVXU4cwuemO/QVYUvXRW1gnTPPWfs6hMugcx7EkkwJuBHzu9CLlyAOmdbTCFnHHvpvBfj
-	KJfO/UknGToP+DMZApWWtJ3z2mCaiHdNxZqqJwtCnpqrDqQcXqmPYZ9WLhig8eSFSV0z2JTpQoX
-	69T9pb9n/Rn7XYKMUKJxg2w0JnswoG3IpwzBQL8=
-X-Received: by 2002:a05:6a21:691:b0:40a:56b8:2555 with SMTP id adf61e73a8af0-41561b36c70mr5279045637.40.1796472927284;
-        Sat, 05 Dec 2026 04:15:27 -0800 (PST)
-Received: from arch.localdomain ([152.175.35.13])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237e81c0sm2769609a12.26.2026.12.05.04.15.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 04:15:25 -0800 (PST)
-From: Jun Yan <jerrysteve1101@gmail.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>
-Cc: devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Jun Yan <jerrysteve1101@gmail.com>
-Subject: [PATCH 3/3] arm64: dts: rockchip: rk3328: Add Meibeike BeikeYun P1
-Date: Sat,  5 Dec 2026 20:15:07 +0800
-Message-ID: <20261205121507.52434-4-jerrysteve1101@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261205121507.52434-1-jerrysteve1101@gmail.com>
-References: <20261205121507.52434-1-jerrysteve1101@gmail.com>
+	Sat, 05 Dec 2026 12:18:29 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 34728609E2;
+	Sat,  5 Dec 2026 12:18:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2332E1F00936;
+	Sat,  5 Dec 2026 12:18:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796473104;
+	bh=w4U7Z6HmU7Gqk7EoMIifSNCTL0m/hU4bbahMltq+qLc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=XxRp5pKdgpwBFNsBVJ623RePuKHYLXyWBMgHql2qJDsbyWt8j//HfiZp5q89QSpI4
+	 s7Bn8qtuCgMR/Dt8IS74Ou+jnLc1eJhbS6iKPmqTyW1v4XhCK5Z/I10JXH2nmG5BBP
+	 bnxm3zEakRrLrWPV+I1ks8oSf+zjHesfBUv4cRE8JMFUpvdFjrEaCLEWbApFxjGA2u
+	 gH/gKHx0wV29UIxcVYjxmL/pb07heBIOAEoHW4/DF1H0xToExg75qbtbJqGrski1BL
+	 UPr8ZgtvOUAFyMkcneG0Fm5tgAdNNlaZ4NorUUbdjpIGnQEP5Ievcog9EcZceU6z/0
+	 zthuRehEr80Wg==
+Subject: Re: [PATCH net-next 01/12] dt-bindings: net: Add Ethernet MII multiplexers
+From: netdev-bot+sashiko@kernel.org
+To: maxime.chevallier@bootlin.com
+Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
+ edumazet@kernel.org, willemb@google.com, pabeni@redhat.com,
+ linux@armlinux.org.uk, kabel@kernel.org, sebastian.hesselbarth@gmail.com,
+ gregory.clement@bootlin.com, hkallweit1@gmail.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org, conor+dt@kernel.org,
+ krzk+dt@kernel.org, robh@kernel.org, christophe.leroy@csgroup.eu,
+ herve.codina@bootlin.com, f.fainelli@gmail.com, vladimir.oltean@nxp.com,
+ kory.maincent@bootlin.com, o.rempel@pengutronix.de, nicveronese@gmail.com,
+ horms@kernel.org, marcin.s.wojtas@gmail.com, daniel@makrotopia.org,
+ dimitri.fedrau@liebherr.com, frank.wunderlich@linux.dev, p.ameruoso@live.it,
+ f@lex.la
+Date: Sat, 05 Dec 2026 12:18:22 +0000
+Message-ID: <179647310262.3146.1000393445396503445@kernel.org>
+In-Reply-To: <20261204110622.1106492-2-maxime.chevallier@bootlin.com>
+References: <20261204110622.1106492-2-maxime.chevallier@bootlin.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_041530_938618_32726C37 
-X-CRM114-Status: GOOD (  16.78  )
-X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -105,302 +78,184 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a device tree for the BeikeYun P1, an RK3328 based set-top box from
-Meibeike.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-The device tree is based on unifreq's out-of-tree Linux v6.18 device
-tree:
+Low priority / nit picks for your consideration:
 
-https://github.com/unifreq/linux-6.18.y/blob/main/arch/arm64/boot/dts/rockchip/rk3328-beikeyun-1296mhz.dts
+- [Low] In mii-mux-auto.yaml, the description says the mux has two ports
+  and that exactly one of them takes precedence, but the schema enforces…
+- [Low] ethernet-controller.yaml adds `mii-mux-handle` (lines 103-107) as
+  a bare phandle.
+- [Low] mii-mux-auto.yaml defines `takes-precedence` (lines 29-33) as
+  "The multiplexer switches to this port by itself as soon as the port…
 
-It has been reworked to follow the mainline bindings and conventions.
+--
 
-Hardware description:
+dt-bindings: net: Add Ethernet MII multiplexers
 
-- SoC: RK3328 (no PMIC)
-- RAM: 1G DDR3L
-- Storage: 8G eMMC
-- Gigabit Ethernet port
-- HDMI port
-- USB 3.0 via a GL3520 4-port USB hub
-- USB 2.0 OTG
-- Two GPIO LEDs
+This adds mii-mux.yaml, a generic binding for an Ethernet MII
+multiplexer and its ports. It also adds mii-mux-auto.yaml for two-port
+muxes that the hardware switches by itself. A new mii-mux-handle
+property in ethernet-controller.yaml lets a MAC point to the mux node.
 
-Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
----
- .../boot/dts/rockchip/rk3328-beikeyun-p1.dts  | 257 ++++++++++++++++++
- 1 file changed, 257 insertions(+)
- create mode 100644 arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts
+> diff --git a/Documentation/devicetree/bindings/net/ethernet-controller.yaml b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
+> index 30b2a335116e9..e2836351cd7ad 100644
+> --- a/Documentation/devicetree/bindings/net/ethernet-controller.yaml
+> +++ b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
+> @@ -100,6 +100,12 @@ properties:
+>      description:
+>        Specifies a reference to a node representing a PHY device.
+>  
+> +  mii-mux-handle:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description:
+> +      Specifies a reference to a node representing an Ethernet MII
+> +      multiplexer.
+> +
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts b/arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts
-new file mode 100644
-index 000000000000..db4f51b5708f
---- /dev/null
-+++ b/arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts
-@@ -0,0 +1,257 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+// Copyright (C) 2026 unifreq
-+// Copyright (C) 2026 Jun Yan <jerrysteve1101@gmail.com>
-+
-+/dts-v1/;
-+
-+#include <dt-bindings/leds/common.h>
-+#include "rk3328.dtsi"
-+
-+/ {
-+	model = "BeikeYun P1";
-+	compatible = "meibeike,beikeyun-p1", "rockchip,rk3328";
-+
-+	aliases {
-+		mmc0 = &emmc;
-+		serial2 = &uart2;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial2:1500000n8";
-+	};
-+
-+	gmac_clkin: external-gmac-clock {
-+		compatible = "fixed-clock";
-+		clock-frequency = <125000000>;
-+		clock-output-names = "gmac_clkin";
-+		#clock-cells = <0>;
-+	};
-+
-+	leds {
-+		compatible = "gpio-leds";
-+
-+		led-0 {
-+			color = <LED_COLOR_ID_RED>;
-+			function = LED_FUNCTION_DISK_ACTIVITY;
-+			gpios = <&gpio2 RK_PD2 GPIO_ACTIVE_HIGH>;
-+			linux,default-trigger = "mmc0";
-+		};
-+
-+		led-1 {
-+			color = <LED_COLOR_ID_WHITE>;
-+			function = LED_FUNCTION_STATUS;
-+			gpios = <&gpio2 RK_PC7 GPIO_ACTIVE_HIGH>;
-+			default-state = "on";
-+		};
-+	};
-+
-+	vcc_sys_12v: vcc-sys-12v {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_sys_12v";
-+		regulator-min-microvolt = <12000000>;
-+		regulator-max-microvolt = <12000000>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	vcc_sys_5v: vcc-sys-5v {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_sys_5v";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		vin-supply = <&vcc_sys_12v>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	vccio_1v8: vccio-1v8 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vccio_1v8";
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		regulator-always-on;
-+	};
-+
-+	vccio_3v3: vccio-3v3 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vccio_3v3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		regulator-always-on;
-+	};
-+
-+	vdd_arm: vdd-arm {
-+		compatible = "pwm-regulator";
-+		pwms = <&pwm0 0 5000 1>;
-+		regulator-name = "vcc_arm";
-+		regulator-min-microvolt = <950000>;
-+		regulator-max-microvolt = <1400000>;
-+		regulator-settling-time-up-us = <250>;
-+		regulator-ramp-delay = <12500>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	vdd_logic: vdd-logic {
-+		compatible = "pwm-regulator";
-+		pwms = <&pwm1 0 5000 1>;
-+		regulator-name = "vcc_log";
-+		regulator-min-microvolt = <900000>;
-+		regulator-max-microvolt = <1300000>;
-+		regulator-settling-time-up-us = <250>;
-+		regulator-ramp-delay = <12500>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+};
-+
-+&cpu0 {
-+	cpu-supply = <&vdd_arm>;
-+};
-+
-+&cpu1 {
-+	cpu-supply = <&vdd_arm>;
-+};
-+
-+&cpu2 {
-+	cpu-supply = <&vdd_arm>;
-+};
-+
-+&cpu3 {
-+	cpu-supply = <&vdd_arm>;
-+};
-+
-+&emmc {
-+	bus-width = <8>;
-+	max-frequency = <150000000>;
-+	cap-mmc-highspeed;
-+	mmc-hs200-1_8v;
-+	non-removable;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&emmc_clk>, <&emmc_cmd>, <&emmc_bus8>;
-+	vmmc-supply = <&vccio_3v3>;
-+	vqmmc-supply = <&vccio_1v8>;
-+	status = "okay";
-+};
-+
-+&gmac2io {
-+	assigned-clocks = <&cru SCLK_MAC2IO>, <&cru SCLK_MAC2IO_EXT>;
-+	assigned-clock-parents = <&gmac_clkin>, <&gmac_clkin>;
-+	clock_in_out = "input";
-+	phy-handle = <&rtl8211f>;
-+	phy-supply = <&vccio_3v3>;
-+	/* TX and RX delays are applied by the MAC, see tx_delay/rx_delay. */
-+	phy-mode = "rgmii";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&rgmiim1_pins>;
-+	snps,aal;
-+	snps,pbl = <0x4>;
-+	tx_delay = <0x26>;
-+	rx_delay = <0x11>;
-+	status = "okay";
-+
-+	mdio {
-+		compatible = "snps,dwmac-mdio";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		rtl8211f: ethernet-phy@0 {
-+			reg = <0>;
-+			reset-assert-us = <30000>;
-+			reset-deassert-us = <50000>;
-+			reset-gpios = <&gpio2 RK_PC1 GPIO_ACTIVE_LOW>;
-+		};
-+	};
-+};
-+
-+&gpu {
-+	mali-supply = <&vdd_logic>;
-+};
-+
-+&hdmi {
-+	status = "okay";
-+};
-+
-+&hdmi_sound {
-+	status = "okay";
-+};
-+
-+&hdmiphy {
-+	status = "okay";
-+};
-+
-+&i2s0 {
-+	status = "okay";
-+};
-+
-+&io_domains {
-+	vccio1-supply = <&vccio_3v3>;
-+	vccio2-supply = <&vccio_1v8>;
-+	vccio3-supply = <&vccio_3v3>;
-+	vccio4-supply = <&vccio_1v8>;
-+	vccio5-supply = <&vccio_3v3>;
-+	vccio6-supply = <&vccio_3v3>;
-+	pmuio-supply = <&vccio_3v3>;
-+	status = "okay";
-+};
-+
-+&pwm0 {
-+	status = "okay";
-+};
-+
-+&pwm1 {
-+	status = "okay";
-+};
-+
-+&tsadc {
-+	rockchip,hw-tshut-mode = <0>;
-+	rockchip,hw-tshut-polarity = <0>;
-+	status = "okay";
-+};
-+
-+&uart2 {
-+	status = "okay";
-+};
-+
-+&u2phy {
-+	status = "okay";
-+};
-+
-+&u2phy_host {
-+	status = "okay";
-+};
-+
-+&u2phy_otg {
-+	status = "okay";
-+};
-+
-+/*
-+ * The OTG port is routed to through-holes on the board and is used
-+ * for factory firmware download, so keep it in peripheral mode.
-+ */
-+&usb20_otg {
-+	dr_mode = "peripheral";
-+	status = "okay";
-+};
-+
-+&usb_host0_ehci {
-+	status = "okay";
-+};
-+
-+&usb_host0_ohci {
-+	status = "okay";
-+};
-+
-+/* A Genesys Logic GL3520 4-port USB 3.0 hub is connected to this port. */
-+&usbdrd3 {
-+	dr_mode = "host";
-+	status = "okay";
-+};
-+
-+&vop {
-+	status = "okay";
-+};
-+
-+&vop_mmu {
-+	status = "okay";
-+};
+[Severity: Low]
+How should mii-mux-handle interact with the MAC-level phy-handle, sfp,
+fixed-link, managed and phy-mode properties?
+
+Nothing here stops those properties from appearing next to
+mii-mux-handle. The description also doesn't say which one wins. The mux
+ports in mii-mux.yaml then define phy-handle, phy-mode and sfp again for
+the same MAC-to-PHY link.
+
+The mii-mux-auto.yaml example sets phy-mode = "sgmii" on both the MAC
+and port@1. What does the MAC-level mode mean when the SFP port@0 is
+selected? The port oneOf in mii-mux.yaml forbids phy-mode on that port.
+
+Later in the series, phylink uses a precedence that this binding doesn't
+describe. phylink_fwnode_phy_connect() returns early once a mux is
+attached:
+
+	if (pl->mux)
+		return 0;
+
+	phy_fwnode = fwnode_get_phy_node(fwnode);
+
+But phylink_attach_mux() returns without attaching a mux when the option
+is disabled:
+
+	if (pl->mux || !IS_ENABLED(CONFIG_PHY_MUX))
+		return 0;
+
+In that case the MAC-level phy-handle is used. The Turris Omnia DTS in
+this series depends on this and keeps both on &eth2:
+
+	phy-mode = "sgmii";
+	phy-handle = <&phy1>;
+	mii-mux-handle = <&wan_mux>;
+
+Could the binding either forbid the conflicting MAC-level link
+properties when mii-mux-handle is present, or say which level takes
+precedence?
+
+Separately, the RGMII rx/tx-internal-delay-ps conditional in the allOf
+of ethernet-controller.yaml only checks the MAC-level phy-mode. Is there
+a way to express delays for a port-level rgmii-* mode?
+
+None of the later patches in the series change the binding files.
+
+> diff --git a/Documentation/devicetree/bindings/net/mii-mux-auto.yaml b/Documentation/devicetree/bindings/net/mii-mux-auto.yaml
+> new file mode 100644
+> index 0000000000000..7a965f6e8dcce
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/mii-mux-auto.yaml
+
+[ ... ]
+
+> +patternProperties:
+> +  "^port@[0-9a-f]+$":
+> +    $ref: mii-mux.yaml#/$defs/port
+> +    unevaluatedProperties: false
+> +
+> +    properties:
+> +      takes-precedence:
+> +        type: boolean
+> +        description:
+> +          The multiplexer switches to this port by itself as soon as the
+> +          port gets active, whatever the state of the other port.
+
+[Severity: Low]
+What does "gets active" mean here?
+
+On the Turris Omnia, which the commit message uses as the example, the
+select line is the SFP cage's mod_def0 signal. The hardware therefore
+switches on module presence, not on link or LOS state.
+
+For a PHY port, the binding gives "active" no defined meaning. Even so,
+the schema accepts takes-precedence on either port, whether that port
+has sfp or phy-handle.
+
+The only driver is mii_mux_auto_check_ports() in
+drivers/net/phy/mux/mii_mux_auto.c, added later in the series. It only
+accepts the flag on the SFP port:
+
+	if (n_sfp != 1 || n_phy != 1 || n_prec != 1 || n_sfp_prec != 1)
+		return -EOPNOTSUPP;
+
+So a DT with takes-precedence on the PHY port passes dt_binding_check
+but then fails to probe.
+
+Could the binding describe the trigger as module presence on the SFP
+port, and only allow takes-precedence on the port that has sfp?
+
+> +
+> +required:
+> +  - compatible
+> +  - port@0
+> +  - port@1
+> +
+> +oneOf:
+> +  - properties:
+> +      port@0:
+> +        required:
+> +          - takes-precedence
+> +  - properties:
+> +      port@1:
+> +        required:
+> +          - takes-precedence
+
+[Severity: Low]
+The description calls this a two-port mux where exactly one port takes
+precedence. Does the schema enforce either of those?
+
+The "^port@[0-9a-f]+$" pattern accepts any number of ports. The required
+list only asks for port@0 and port@1, and this oneOf only checks
+takes-precedence on those two ports.
+
+For example, this node passes dt_binding_check:
+
+    port@0 { reg = <0>; sfp = <&sfp0>; takes-precedence; };
+    port@1 { reg = <1>; phy-handle = <&phy0>; phy-mode = "sgmii"; };
+    port@2 { reg = <2>; sfp = <&sfp1>; takes-precedence; };
+
+The port@0 branch matches and the port@1 branch fails, so oneOf is
+satisfied. port@2 matches patternProperties, so unevaluatedProperties
+never triggers.
+
+Later in the series, mii_mux_auto_check_ports() rejects this layout at
+probe time with -EOPNOTSUPP. The schema and the driver therefore
+disagree.
+
+Would restricting the pattern to "^port@[01]$" for this compatible make
+the required list and the oneOf complete?
+
+None of the later patches in the series change the binding files.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204110622.1106492-1-maxime.chevallier%40bootlin.com
 
