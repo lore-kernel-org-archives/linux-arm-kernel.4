@@ -2,76 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F1D2606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 02:19:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 329AB606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 02:53:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P7oXjpmq;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=h56TofR5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3+wIiuSc;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNO+V9bR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=j+UwdBM8gYnju1/iVyDnGC23heGs9r1JBoonuAoC/OI=; b=P7oXjpmqIPKola
-	0dtF/v/Xpp95A8HcVfibH2RL1noKwQC4c0eWctggbqK35/KqZpeNGlmGfiSxuspRvED8twEK95xe6
-	cx9R+adfbnWxBHKoWJKZ4XgqaCQp//6iVAY4A3uTGOYzI00d3MRRyCH5OihbLskIuK/Wo5gLUhCZW
-	6K02rczWl0o66WdBkVX+AyuSYKakqw8gyadmEntPGzZaVptDw6MgLuJFf1xdRJjUWTVGCbzCs7yRZ
-	7f1x+kO8z4bEfZIXFAn4p63Fj96rSFls39HoITQhzS4kujDgLW9x36QUP6Cr0SwzjUUokfebRf0dV
-	yiyWTRTwWBXNXVtxDNig==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=R35AcVNmWUvi/GQi1x0KhE+oeg7cC6GP7PAi0TDfQn4=; b=3+wIiuSc+Aj9jVa1A34UM+cOaX
+	W29K3IIrzI+uFmIT5yqJpWunBjVJVr6gcgbis26jJNNeVWXZV5U3qjp4MKq5EASc0IQv/RbUYJybc
+	vvTMzymMHbrXSV++B8rY9ElaeWdq19pMQyanDliFO9gkGzwwzav1OKT/1BYj/EchC87L9bq738S0S
+	XlVIUq2u6+wbfJ1cN8Q/gO/1ra3wBdvcGnm/eDOLLuAKzJQJ7ndWEKckj3ao6lByRRQl1VmMA4eOA
+	f3YtaUPvusChigdmmTSFMTFzEGJ7a7uosYGafFkKKUqT24UdfNqMICv8GD5HXI5K9BC2rNuX2+2E7
+	J4DbMO7Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZfND-00000001tm8-2w1u;
-	Sat, 05 Dec 2026 02:19:40 +0000
-Received: from mail-m82234.xmail.ntesmail.com ([156.224.82.234])
+	id 1xZftX-00000001vC8-2irU;
+	Sat, 05 Dec 2026 02:53:03 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZfN1-00000001tjz-3OzC;
-	Sat, 05 Dec 2026 02:19:33 +0000
-Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 6fce62210;
-	Sat, 5 Dec 2026 10:19:09 +0800 (GMT+08:00)
-Message-ID: <480259ce-4971-45d4-b34e-e8b5a8e6ee29@rock-chips.com>
-Date: Sat, 5 Dec 2026 10:19:07 +0800
+	id 1xZftS-00000001vBq-2ogK
+	for linux-arm-kernel@lists.infradead.org;
+	Sat, 05 Dec 2026 02:52:58 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 8184C60DEA;
+	Sat,  5 Dec 2026 02:52:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F20A1F0092B;
+	Sat,  5 Dec 2026 02:52:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796439177;
+	bh=R35AcVNmWUvi/GQi1x0KhE+oeg7cC6GP7PAi0TDfQn4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=lNO+V9bR7lDVN4FBweAXLTwy12jfAynksxKgpRNSZPBYQbwI20BfBvK95Fjbx64v2
+	 CXhFi8MQgYB/3NCLDPik8mlxJ1DcXT5kgZU8kEfZp+jZRGeqO8MEqetMLbcFpp5brH
+	 MjOjzeEnkgMZLAMg9UT2mhmdeZqiLCkBGpYHqiz20GbHyAD6vWFj3eZzdJBnQk1TOP
+	 8z84kGcsWst40SakLPUL5o2LRswESyUicG2p9pGRaEpAYLpqYS4RYVlPV4J+DXZaFi
+	 aDCzuCw4upf5g6unUxzU387Xh/ImwiJR5n0yeLiBWLJDrJ372FExu3FVtg8Ome5lN8
+	 2rfFIp7PCwc3A==
+Subject: Re: [PATCH net-next v4 1/5] net: stmmac: dwmac-sun8i: deliver RX
+ checksum errors to the stack
+From: netdev-bot+sashiko@kernel.org
+To: james.hilliard1@gmail.com
+Cc: netdev@vger.kernel.org, maxime.chevallier@bootlin.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ wens@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org,
+ clabbe.montjoie@gmail.com, willemb@google.com, nbb@tipi-net.de,
+ kuba@kernel.org, o.rempel@pengutronix.de,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
+Date: Sat, 05 Dec 2026 02:52:55 +0000
+Message-ID: <179643917558.3146.3016621462138909746@kernel.org>
+In-Reply-To: <20261203-submit-sun8i-rxall-v1-v4-1-af22aec6ae13@gmail.com>
+References: <20261203-submit-sun8i-rxall-v1-v4-1-af22aec6ae13@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 3/3] drm/rockchip: Map the reserved regions 1:1 in
- the DRM IOMMU domain
-To: Robin Murphy <robin.murphy@arm.com>,
- Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>,
- Andy Yan <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
- iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org
-References: <f32c3bfc-366d-43e2-926d-8bb6366ba929@arm.com>
- <20261204153227.7794-1-pavone.lawyer@gmail.com>
- <b2d9a43d-13cd-452d-9aa3-b46df94d85e3@arm.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <b2d9a43d-13cd-452d-9aa3-b46df94d85e3@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa243ff87ec03a7kunmba5229301f6d88
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTkwZVkkfTRlMGUpJSU9JTVYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=h56TofR5Z8QAWLPISpQQeZGGMmPekI2RnJykBkFRyg/NJwBCO01h62iTtLV+bBzfWC5yxWgNY7Bm4HZG65FNwTYorR7YSbVS9v4v7fF372bkzaafe2CB+LoQKx99fOs31AN9K7kHq1H/IXqk+T2vSDgAaAADBt0CV9bFSZbK19E=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=j+UwdBM8gYnju1/iVyDnGC23heGs9r1JBoonuAoC/OI=;
-	h=date:mime-version:subject:message-id:from;
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_181931_323595_9A3A8958 
-X-CRM114-Status: GOOD (  19.54  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,87 +74,211 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-On 12/5/2026 1:14 AM, Robin Murphy wrote:
-> On 04/12/2026 3:32 pm, Francesco Saverio Pavone wrote:
->> Hi Robin,
->>
->> On 2026-12-04 12:00, Robin Murphy wrote:
->>> If you reach the point of creating private abstractions of entire
->>> IOMMU API concepts inside a DRM driver, you should probably stop and
->>> think "Why aren't other drivers doing this?"
->>
->> Thank you. That was blunt, and it was right. I went and looked: no
->> driver outside drivers/iommu walks the reserved regions the way my
->> patch does.
-> 
-> Heh, sometimes it's hard to see the wood for the trees when you're working backwards from one very specific symptom of a larger issue.
-> 
->> I am withdrawing the series.
->>
->> The driver already does the standard takeover. I think the real gap
->> is smaller: the VOP2 is not stopped before it is attached to the
->> IOMMU domain, while the older VOP driver resets itself first. I will
->> look at that instead, and only send something if it removes the
->> faults on my board.
-> 
-> I don't doubt that both the IOMMU driver and the VOP drivers might need a bit of smoothing out to make this properly work, it's just one of those scenarios where I'm almost certain that taking a step back to do things the "right" way will end up being easier.
-> 
-> And that's not to say that this "minimal glitch" approach of pre-mapping the initial framebuffer prior to attaching the domain (and ideally unmapping it again as soon as we're sure it's out of use) isn't still potentially worth exploring, just that I'd hope we could pull the relevant config straight out of the VOP registers, or at worst add a DRM-appropriate way to query any existing sysfb aperture. But yeah, if just stopping the thing for the duration of driver registration is good enough for now, even simpler!
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] This patch carries a Fixes: tag pointing at the 2017 driver
+  addition (9f93ac8d4085, "net-next: stmmac: Add dwmac-sun8i"), so…
+- [Low] net: stmmac: sun8i_dwmac_rx_status() counts sub-18-byte runts as
+  rx_desc
+
+--
+
+net: stmmac: dwmac-sun8i: deliver RX checksum errors to the stack
+
+This patch sets EMAC_RX_ERR_FRM so the sun8i MAC forwards frames with IP
+or L4 checksum errors instead of dropping them. It adds a sun8i-specific
+RX status decoder that both RX paths reach through a new
+mac_device_info->rx_status hook. It also keeps the hardware checksum
+checker enabled whenever the receiver is on.
+
+> Backports need commit ee0aace5f844 ("net: stmmac: Correctly handle Rx
+> checksum offload errors") so the skb path honors CHECKSUM_NONE. Trees
+> with the AF_XDP zero-copy receive path also need commit fcfc52fcf89a
+> ("net: stmmac: honour Rx checksum errors in the AF_XDP zero-copy path").
 >
+> Fixes: 9f93ac8d4085 ("net-next: stmmac: Add dwmac-sun8i")
 
-Yes, this depends largely on what we are trying to achieve. 
+[Severity: Medium]
 
-If we merely want to eliminate the IOMMU warnings, then resetting the
-hardware before attach, or stopping the DMA, would easily accomplish that.
+The Fixes: tag points at the 2017 driver addition. Could stable tooling
+then pick this patch for trees that have neither ee0aace5f844 nor
+fcfc52fcf89a?
 
-But if we want the display to remain completely continuous throughout the
-entire boot process and to transition smoothly from IOMMU disabled to
-IOMMU enabled, then it may require more effort.
+The dependency is described only in prose. There is no prerequisite
+line in the form stable tooling parses:
 
-I saw some interesting examples:
+  Cc: <stable@vger.kernel.org> # <ver>: <sha>: <subject>
 
-- Exynos uses a default domain. 
-- Msm mdp4/mdp5 disable display before attaching IOMMU.
-- i915 wraps the reserved region as a GEM object (DRM framebuffer)
-  and displays it.
+Also, ee0aace5f844 has no Fixes: or Cc: stable tag of its own, so it
+won't be pulled in automatically.
 
-If we adopt an i915-style takeover, perhaps we need to do the following:
+In a tree without ee0aace5f844, stmmac_rx() still has:
 
-{
-  rockchip_gem_alloc_object() /* alloc object */
-  drm_mm_reserve_node() /* optional? reserve old iova */
-  iommu_map_sgtable() /* map old iova to new GEM */
-  /* copy old fb data to new GEM */
-}
+	if (unlikely(!coe) || !stmmac_has_ip_ethertype(skb))
+		skb_checksum_none_assert(skb);
+	else
+		skb->ip_summed = CHECKSUM_UNNECESSARY;
 
-/* Now iova is in private domain */
+sun8i_dwmac_rx_ipc() returns 1, so coe is always set on sun8i.
 
-rockchip_drm_dma_attach_device() /* IOMMU take over! */
+With this patch, sun8i_dwmac_core_init() writes EMAC_RX_ERR_FRM to
+EMAC_RX_CTL1, so the MAC forwards checksum-error frames it used to drop.
+sun8i_dwmac_rx_status() returns csum_none for frames with
+RDES0_IPC_CSUM_ERROR or RDES0_PAYLOAD_CSUM_ERR set, but the older
+stmmac_rx() never tests that bit.
 
-/* after userspace take over */
-{
-  iommu_unmap();
-  drm_mm_remove_node();
-  drm_gem_object_put();
-}
+Would those frames then reach the stack marked CHECKSUM_UNNECESSARY?
+That seems worse than the drop this patch fixes. The AF_XDP zero-copy
+path, stmmac_dispatch_skb_zc(), has the same dependency on fcfc52fcf89a.
 
-This looks more like something done in the DRM world. 
-Robin, what do you think of this? Thank you.
+For comparison, the similar dwmac4 change fe4042797651 ("net: stmmac:
+dwmac4: stop hardware from dropping checksum-error packets") was merged
+without a Fixes: tag and stated that it depends on the error-propagation
+patches.
 
-> Cheers,
-> Robin.
+Would it be safer to either drop the Fixes: tag, or add Cc: stable
+prerequisite lines for ee0aace5f844 and fcfc52fcf89a?
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+> @@ -1081,6 +1078,83 @@ static const struct stmmac_ops sun8i_dwmac_ops = {
+>  	.set_mac_loopback = sun8i_dwmac_set_mac_loopback,
+>  };
+>  
+> +static void sun8i_dwmac_rx_error_stats(struct stmmac_extra_stats *x, u32 status)
+> +{
+> +	if (status & RDES0_DESCRIPTOR_ERROR)
+> +		x->rx_desc++;
+> +	if (status & RDES0_OVERFLOW_ERROR)
+> +		x->overflow_error++;
+> +	if (status & RDES0_RECEIVE_WATCHDOG)
+> +		x->rx_watchdog++;
+> +	if (status & RDES0_SA_FILTER_FAIL)
+> +		x->sa_filter_fail++;
+> +	if ((status & RDES0_FRAME_TYPE) && (status & RDES0_IPC_CSUM_ERROR))
+> +		x->ipc_csum_error++;
+> +	if (status & RDES0_COLLISION)
+> +		x->rx_collision++;
+> +	if (status & RDES0_CRC_ERROR)
+> +		x->rx_crc_errors++;
+> +	if (status & RDES0_MII_ERROR)
+> +		x->rx_mii++;
+> +	if (status & RDES0_LENGTH_ERROR)
+> +		x->rx_length++;
+> +}
+> +
+> +static int sun8i_dwmac_rx_status(struct stmmac_extra_stats *x, struct dma_desc *p)
+> +{
+> +	const u32 csum_mask = RDES0_IPC_CSUM_ERROR | RDES0_PAYLOAD_CSUM_ERR;
+> +	const u32 dma_errors = RDES0_DESCRIPTOR_ERROR | RDES0_OVERFLOW_ERROR;
+> +	const u32 wire_errors = RDES0_CRC_ERROR | RDES0_MII_ERROR |
+> +				RDES0_RECEIVE_WATCHDOG | RDES0_COLLISION |
+> +				RDES0_LENGTH_ERROR;
+> +	u32 status = le32_to_cpu(READ_ONCE(p->des0));
+> +	u32 len = FIELD_GET(RDES0_FRAME_LEN_MASK, status);
+> +	bool runt = len < ETH_ZLEN + ETH_FCS_LEN;
+> +
+> +	if (unlikely(status & RDES0_OWN))
+> +		return dma_own;
+> +	if (unlikely(!(status & RDES0_LAST_DESCRIPTOR)))
+> +		return discard_frame | rx_not_ls;
+> +	if (unlikely(!(status & RDES0_FIRST_DESCRIPTOR))) {
+> +		x->rx_length++;
+> +		return discard_frame;
+> +	}
+> +
+> +#ifdef STMMAC_VLAN_TAG_USED
+> +	if (status & RDES0_VLAN_TAG)
+> +		x->vlan_tag++;
+> +#endif
+> +	if (unlikely(status & RDES0_DRIBBLING))
+> +		x->dribbling_bit++;
+> +	if (unlikely(status & (RDES0_ERROR_SUMMARY | wire_errors | dma_errors))) {
+> +		sun8i_dwmac_rx_error_stats(x, status);
+> +		if (status & dma_errors)
+> +			return discard_frame;
+> +		/* An unexplained error summary is not a checksum verdict. */
+> +		if (!(status & wire_errors) &&
+> +		    (!(status & RDES0_FRAME_TYPE) || !(status & csum_mask)))
+> +			return discard_frame;
+> +	}
+> +
+> +	/* One buffer per chain descriptor; the reported length includes FCS. */
+> +	if (unlikely(len < ETH_HLEN + ETH_FCS_LEN ||
+> +		     len > FIELD_GET(RDES1_BUFFER1_SIZE_MASK, le32_to_cpu(p->des1)))) {
+> +		x->rx_desc++;
+> +		return discard_frame;
+> +	}
+> +	if (unlikely(runt || (status & wire_errors))) {
+> +		if (runt && !(status & RDES0_LENGTH_ERROR))
+> +			x->rx_length++;
+> +		return discard_frame;
+> +	}
+> +
+> +	/* Only a checked IP frame is eligible for CHECKSUM_UNNECESSARY. */
+> +	if (!(status & RDES0_FRAME_TYPE) || (status & (csum_mask | RDES0_DRIBBLING)))
+> +		return csum_none;
+> +
+> +	return good_frame;
+> +}
+> +
+>  static int sun8i_dwmac_setup(void *ppriv, struct mac_device_info *mac)
+>  {
+>  	struct stmmac_priv *priv = ppriv;
+
+[Severity: Low]
+When len is below ETH_HLEN + ETH_FCS_LEN (18 bytes), this branch
+increments x->rx_desc and returns before the runt accounting just
+below it. Is that the intended attribution?
+
+Elsewhere x->rx_desc counts RDES0_DESCRIPTOR_ERROR. That holds in
+sun8i_dwmac_rx_error_stats() and in the norm_desc.c and enh_desc.c
+decoders. A frame that is too short is not a descriptor error.
+
+Two kinds of frame end up here.
+
+The first is a collision, CRC or MII error fragment shorter than 18
+bytes. EMAC_RX_ERR_FRM now forwards these. Such a fragment falls
+through the error block because wire_errors is set and dma_errors is
+not. sun8i_dwmac_rx_error_stats() has already counted it in
+rx_collision, rx_crc_errors or rx_mii, and this branch then counts it
+a second time as rx_desc.
+
+The second is a runt shorter than 18 bytes without RDES0_LENGTH_ERROR
+set. It returns here and never reaches the x->rx_length++ in the next
+block, while an 18..63 byte runt does reach it. stmmac_get_stats64()
+reports x->rx_length as rx_length_errors. So the shortest runts are
+missing from rx_length_errors and show up as descriptor errors in
+ethtool -S instead.
+
+The frame is still dropped in both cases, so only the statistics are
+affected. The same code is still there at the end of the series, after
+the rx-all patch enables EMAC_RX_RUNT_FRM.
+
+Could the two conditions be split? x->rx_desc would be kept for the
+len > buffer size case. The short-length case would count x->rx_length
+(when RDES0_LENGTH_ERROR is not already set) and still be discarded
+unconditionally.
 
 -- 
-Best, 
-Chaoyi
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-submit-sun8i-rxall-v1-v4-0-af22aec6ae13%40gmail.com
 
