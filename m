@@ -2,69 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31976606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 16:03:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E5EF606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 16:44:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0AW5EK1S;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+f4ojTI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z5TyuyGQ;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bHhd9EPg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
+	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=B0pB0pcXmDNs/n8/oDlmXgKKJ175xy388bv4PeAraOc=; b=0AW5EK1S/MzQcpnl9P+De/Lwe+
-	aSDqXfCgVy8iYPENr9/xv2Msmqq1i7M86SRiWGQl0NoAcg02wXElpNMFSJzhgKvo1I9UShNnarGdt
-	FsgX+b+XEiB9s93WmmbyyN5pD/zHQck90lwaDLlU/o3cdJQntw/UirjRHFvWROZm8Tb355q7xnHAL
-	clu7uDDoOgxIZuiTwEp77svtJoPuHw6z+OqqlsQwD6QHTY7qBTskCN2d7c3jyqZEGzQ5hiWLSSXrv
-	2K6NxEMK4g+jX4xGEcrORB6P4gziMans32EJpSEHfTqi7jYM4A0xwUnAFSxUgb0CjRl2ma0cn7+o8
-	1O43Bzew==;
+	bh=Nw/HKiBc3sfoQbljTuN6zAst/Zj05CXOFG7L66vZNwY=; b=Z5TyuyGQg9VYYw7IsXASRrm8J4
+	zuajCZgVe4A6YO/TTRpDfIitgcgl8ubw40QrGJNuIMPSd26Iofbm5ofC3iSYLtgDw0QJ0KyxCilkt
+	AyohVbhqVgUs3Q8UDY9zUKyLLX2usrhZqWZYRqcwGASwcpo1p+YgekGZq3LlAuZTjSk+x1jyqNdLK
+	tZfSdp5KMvCIAsqC59SgNb+OxvXyTB8oguMH7GA4iVCEbGtpY2aLTTKoYrVMKFvaPkolr3sTe29CJ
+	ZbLcj+YXfS1WrNaSTrGL107cr2YEKCjKTCd7LzuJOAniICtnoPTq2aRTxM4TaNSMAGTz7wVtCuKU/
+	HUTx2jmw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZsEk-00000002dlr-0oVv;
-	Sat, 05 Dec 2026 16:03:46 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xZsrs-00000002fsj-2B0F;
+	Sat, 05 Dec 2026 16:44:12 +0000
+Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZsEi-00000002dlG-1Hac
+	id 1xZsrp-00000002fsP-0Hd4
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 16:03:44 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7563761242;
-	Sat,  5 Dec 2026 16:03:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36E671F0092B;
-	Sat,  5 Dec 2026 16:03:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796486623;
-	bh=B0pB0pcXmDNs/n8/oDlmXgKKJ175xy388bv4PeAraOc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Q+f4ojTI04hSzCiZfJo33mKTE0jRZrK5V7f2pEE6pUQOzOmCovq6v1G9L+7tcgXlv
-	 XDPlTnGsN9pYzczcDzW279oFVGnVUhaaSDPx5b8wtHpFeBum0gWruYhIwvQE9kD7ut
-	 9rGYDhnNYIl4NRnZWqVs+9fFzmwyPQ6PFfeAyipI4DO0jYsOhU1fc0k82L3LChaEk6
-	 4c5+e5q1KaZYZBLNYTEvjmVoqSHUiNDWK/doBc+x5BsRI1PmCOwu5XWwFguz3f2ZS0
-	 BlgnH07fny4OUCw2QHZIqok8kdvvrNRSmWGalN8Zn/IZLICCaTWqRQVjXi3wzmamER
-	 rbW8uTpewSnPw==
-Subject: Re: [PATCH net-next v5 2/2] net: stmmac: Add glue layer for Synaptics
- SL2610 SoC
-From: netdev-bot+sashiko@kernel.org
-To: jszhang@kernel.org
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- sebastian.hesselbarth@gmail.com, maxime.chevallier@bootlin.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- richard.genoud@bootlin.com
-Date: Sat, 05 Dec 2026 16:03:41 +0000
-Message-ID: <179648662180.3146.5110527824140503520@kernel.org>
-In-Reply-To: <20261204152836.31432-3-jszhang@kernel.org>
-References: <20261204152836.31432-3-jszhang@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	Sat, 05 Dec 2026 16:44:10 +0000
+Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4bb55cda775so11663665e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 05 Dec 2026 08:44:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796489047; x=1797093847; darn=lists.infradead.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Nw/HKiBc3sfoQbljTuN6zAst/Zj05CXOFG7L66vZNwY=;
+        b=bHhd9EPgsP9gVdJ0exfAnjDWZJ/E1e119l0dfCHZ59FGYuEaJtlX+9nqROwKBXCwKD
+         xDMScqzfe+aOtb3g1NN8AX96kJz2XV7+khmlvxJKAOmQXbUQHxF9ejT6+0n4r7a2n6V3
+         Cw34IZmWRa8fSBekZhmVAEVJmcXBk3jKMw8jPSTgPQX/vqsjq4bNDIosaYIr8f7825s9
+         hVbMZIL8JCPPAOSuBS6HUZyBIv/oEUA4BsK+MDH011L1CerxZc1s4M9P793SYdGGnulj
+         o+NoS5Fn6ayCPxN7muj/pZT4ypgMew/HlkPxGWlP7rA3CymeMb/1r4a9U9Eh5Bl7e672
+         eRBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796489047; x=1797093847;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Nw/HKiBc3sfoQbljTuN6zAst/Zj05CXOFG7L66vZNwY=;
+        b=hLX4wzsKv0zPyQ3AQeAcSa62Z0p/6DPOZ6dyxnC4uVPoXm4mxqpcspO8AiFU2JoQpf
+         6Rj+YAe2IBY2jRCOUDDHUSgOF758V1y1YQownAO84VKOiIHwINGrSlWAKlMZmKvJrS9J
+         KYj1QFC2XEgNClxhKa0O7X2zT0vQXOGDvTSsLqN2SjCudTTnnpSGCjmagppyhDxuTqqh
+         Da4/KTIcuxhKgDLHGjVct2IE3Axk7LWAdhG17kUTELBebeIlXiW6SAAnM67L0hGfM+lV
+         HdQKp2G8ZYuIv9lQ5Ip+svF4F/Iz6R5ulNg071bS93k9UsJrQ/j60ax0v2NsbvwVEjix
+         xWTQ==
+X-Forwarded-Encrypted: i=1; AL+hErGhpkbTGSQ4jyte+sm/vgXArEgkOFNjRS5grcDYVFnE6M9wmUAjZC25UEBdF+JeiTu+kSgerXKhN18cjBigqiH2@lists.infradead.org
+X-Gm-Message-State: APuU4Z9x/hvT9ZL4ZcSNKbDMN6vPgsHcugrNpL7KdQWnw5ccBU9JCJ4W
+	Ho003CIECY5hR4gY9NczuvC6BFT+uwS9akcW8sBVREmWudg29oUTiJHP
+X-Gm-Gg: AZFdTZcEIgiUNth0NdysCEwjciWG+r21yvy5RHkd84F0eFTFjR9jl7CyauHmBNaQZKb
+	tw1Eu+9xHv32fWPJcByH4sLGJ3k4zV2zLUyJzw9qFYZiPzbqE1kXZyh4p7Kyu1BmB30629PhMyo
+	9rwKKzPeNIUYKb7d82HW/INF0m/N5jj2//I2Ahfc8gsbkG6/rGxM1lAVBEI8tvQyc/+ADP5y0Sr
+	7JHMlEqsT4DwOzJbr98ZblblhH4aoikBJen73UoghrXBLzbBwsYN0jTZN0HG//Rs1WM03/i0odw
+	XjfP6uqHuLpC0KcULMcnJ52y6UiwaixyERVrny1EgzMGMSevWaIKzdCadZH0k35Uo7hga9K+eEp
+	w169Ep72rM4RpIe7uYBiBfbSwIJ+dJ/LKEZsNQUynxesqNMyt/5P/8kU9HF/A/0POOSk9t6HMU7
+	LXZxxIejNEJ51L7+lq9jfP+2d35o2rKGe3p1KaTThxsHP4ZK1pz4gh6w4O+3Xdge+LaEjCW2fQQ
+	auOcbpU6/6LZNfFUjfs6WrM4ieZlbw6lLha6Wa+sweXPDlJT43hXbKnyeS0iB1u470dban9h449
+	e6c+udm0gZqwvq3VdngSaJgbzHRSC0jxFe87KFaBRcvHdFi10nUXTC2vIhrw8xcyLctjE0/lpfI
+	fUPEhMfqq9UwhDYXgAWxblyL27N1o
+X-Received: by 2002:a05:600c:4e52:b0:4b4:a551:681a with SMTP id 5b1f17b1804b1-4bbeb8512bemr117873085e9.3.1796489046769;
+        Sat, 05 Dec 2026 08:44:06 -0800 (PST)
+Received: from [192.168.0.10] (catv-78-139-0-46.catv.fixed.one.hu. [78.139.0.46])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8e3fsm12698313f8f.42.2026.12.05.08.44.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 08:44:06 -0800 (PST)
+Message-ID: <c8862d7bcf900f7fe10a2b7ce41db083e22d251f.camel@gmail.com>
+Subject: Re: [PATCH 0/3] Add the Exynos7885 watchdog
+From: David Virag <virag.david003@gmail.com>
+To: Paul Menzel <pmenzel@molgen.mpg.de>, Wim Van Sebroeck
+	 <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Peter Griffin
+ <peter.griffin@linaro.org>, Alim Akhtar	 <alim.akhtar@samsung.com>, Umer
+ Uddin <umer.uddin@mentallysanemainliners.org>, 
+	linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org
+Date: Sat, 05 Dec 2026 17:44:05 +0100
+In-Reply-To: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
+References: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261205_084409_161379_301DBA27 
+X-CRM114-Status: GOOD (  25.62  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,160 +108,97 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On Fri, 2026-12-04 at 18:48 +0100, Paul Menzel wrote:
+> The Exynos7885 has the usual Samsung watchdog at 0x10060000,
+> controlled
+> through the PMU like on Exynos7, but with bit 24 in DISABLE_WDT,
+> MASK_WDT_RESET and RST_STAT. Add the compatible, the driver variant
+> and
+> the SoC node (disabled).
+>=20
+> The values come from Samsung=E2=80=99s kernel source for the SM-T510 (Lin=
+ux
+> 4.4) [1]: the samsung,exynos8-wdt variant of s3c2410_wdt.c, which the
+> SoC uses, with mask and reset status bit 24 [2], and the watchdog
+> node
+> of the SoC device tree [3].
+>=20
+> Patches 1 and 2 are for the watchdog tree, patch 3 for the Samsung
+> SoC
+> tree.
+>=20
+> Tested on the Samsung Galaxy Tab A 10.1 (2019, Wi-Fi, SM-T510) with a
+> board device tree that enables the node (not upstream yet =E2=80=93 it is
+> meant
+> to share a dtsi with the SM-T515, exynos7885-gta3xllte): the timer
+> runs
+> and is petted through /dev/watchdog, an unexpected close resets the
+> SoC
+> after the 60 s margin, and RST_STAT bit 24 shows the watchdog reset
+> in
+> the next boot. dt_binding_check, and dtbs_check of the Exynos7885
+> boards with the node enabled, report nothing.
+>=20
+> I found no other work on this watchdog on the lists.
+>=20
+> Claude Code (claude-opus-5-5) helped with this series: it looked up
+> the
+> values in Samsung=E2=80=99s kernel source and device tree for the SM-T510=
+,
+> wrote the changes and commit messages, ran the checks, and ran the
+> tests
+> on the tablet. Each patch carries a note saying so.
+>=20
+> [1]:
+> https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/tree/00e4b948=
+1434f9b0b644925a9bb2feaf3940219d
+> [2]:
+> https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/blob/00e4b948=
+1434f9b0b644925a9bb2feaf3940219d/drivers/watchdog/s3c2410_wdt.c#L181-L200
+> [3]:
+> https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/blob/00e4b948=
+1434f9b0b644925a9bb2feaf3940219d/arch/arm64/boot/dts/exynos/dtbo/exynos7885=
+.dts#L1976-L1984
+>=20
+> Paul Menzel (3):
+> =C2=A0 dt-bindings: watchdog: samsung-wdt: Add Exynos7885 compatible
+> =C2=A0 watchdog: s3c2410_wdt: Add Exynos7885 support
+> =C2=A0 arm64: dts: exynos: exynos7885: Add the watchdog
+>=20
+> =C2=A0.../devicetree/bindings/watchdog/samsung-wdt.yaml=C2=A0=C2=A0=C2=A0=
+ |=C2=A0 4 +++-
+> =C2=A0arch/arm64/boot/dts/exynos/exynos7885.dtsi=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 11
+> +++++++++++
+> =C2=A0drivers/watchdog/s3c2410_wdt.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 | 12
+> ++++++++++++
+> =C2=A03 files changed, 26 insertions(+), 1 deletion(-)
+>=20
+>=20
+> base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+For the whole set:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Exynos7885 has two watchdogs. The other one is present at 0x10050000
+like on the Exynos850. The IRQ I haven't tested but I suspect it to be
+232. As for the PMU registers, I currently have no information.
 
-- [Medium] net: stmmac: dwmac-syna: legacy MDIO fallback bypasses shared
-  MDIO guard
-- [Low] The new driver dwmac-syna.c adds a devicetree ABI that nothing in
-  the tree documents.
-- [Low] The driver does more than the commit message and Kconfig help
-  describe, and the extra behaviour is not obvious.
+This is the reason I haven't submitted WDT patches so far, as the other
+WDT is kind of undocumented currently.
 
---
+If information on this gets discovered, then at least the DT bindings
+will probably be wrong, as samsung,cluster-index will be needed.
 
-net: stmmac: Add glue layer for Synaptics SL2610 SoC
-
-This commit adds a dwmac glue driver for the DesignWare GMAC controllers
-in the Synaptics SL2610 SoC. The driver gets a syscon regmap and a
-per-MAC interface control register offset from the device tree. It uses
-them to set the PHY interface and to select the master of the shared
-MDIO bus.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-> new file mode 100644
-> index 0000000000000..b2cb47c0d39e4
-> --- /dev/null
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-
-[ ... ]
-
-> +/* Only one MAC can provide the shared external MDIO bus. */
-> +static unsigned long syna_mdio_claimed;
-> +
-> +static void syna_dwmac_release_mdio(void *data)
-> +{
-> +	clear_bit(0, &syna_mdio_claimed);
-> +}
-> +
-> +static int syna_dwmac_claim_mdio(struct syna_dwmac *dwmac)
-> +{
-> +	if (!dwmac->plat->mdio_node ||
-> +	    !of_device_is_available(dwmac->plat->mdio_node))
-> +		return 0;
-> +
-> +	if (test_and_set_bit(0, &syna_mdio_claimed))
-> +		return dev_err_probe(dwmac->dev, -EINVAL,
-> +				     "Shared MDIO bus already claimed\n");
-
-[Severity: Medium]
-Does this guard cover the case where stmmac falls back to the legacy
-MDIO bus?
-
-devm_stmmac_probe_config_dt() calls stmmac_mdio_setup(). When the MAC
-node has no mdio child, no phy-handle and no fixed-link, legacy_mdio is
-set and plat->mdio_bus_data is allocated, but plat->mdio_node stays
-NULL.
-
-In that case both syna_dwmac_claim_mdio() and syna_dwmac_init() return
-0 early. syna_mdio_claimed is never set, and SYNA_MDIO_MASTER_SEL in
-SYNA_TW_PORT_CTRL is never written. stmmac_mdio_register() only checks
-plat->mdio_bus_data, though. It calls of_mdiobus_register() with a
-NULL node, which registers and scans a live bus on that MAC.
-
-Suppose MAC0 takes the legacy path. It scans the shared external MDIO
-bus without claiming it. When MAC1 later probes with an available mdio
-child, the claim succeeds and syna_dwmac_init() switches
-SYNA_MDIO_MASTER_SEL to MAC1 underneath MAC0's registered bus. MAC0's
-PHY accesses would then go out through the other MAC. If MAC1 takes
-the legacy path instead, it scans the bus without selecting itself as
-master at all.
-
-If the legacy auto-probe isn't supported on SL2610, should the driver
-clear plat->mdio_bus_data when there is no available mdio node? Or
-should the claim and the master select key off plat->mdio_bus_data,
-which is the condition stmmac_mdio_register() uses?
-
-[Severity: Low]
-The commit message only says this adds glue for the SL2610 GMACs. The
-Kconfig help says "This configures the PHY interface through the system
-controller." Could the changelog also describe the shared MDIO handling?
-
-The two MACs appear to share one external MDIO bus. syna_dwmac_init()
-picks the master by writing SYNA_MDIO_MASTER_SEL in SYNA_TW_PORT_CTRL,
-and the value depends on which RGMIIx_CTRL offset the DT supplied.
-
-syna_mdio_claimed is module-global. If a second MAC instance has an
-available mdio child node, its whole probe fails here with -EINVAL. That
-Ethernet port is then lost, not just its MDIO bus.
-
-The syscon offset is only checked against SYNA_RGMII0_CTRL and
-SYNA_RGMII1_CTRL on the MAC that owns the MDIO bus. On the other MAC,
-syna_dwmac_set_phy_intf_sel() writes to whatever offset the DT provides,
-with no check.
-
-These rules decide how board DTs have to be written. Only one MAC may
-carry an mdio child, and the other has to use a phy-handle into that
-bus. Would it make sense to state them in the commit message, and to
-explain there why the cross-instance global state is needed?
-
-> +
-> +	return devm_add_action_or_reset(dwmac->dev, syna_dwmac_release_mdio, NULL);
-> +}
-
-[ ... ]
-
-> +	dwmac->regmap = syscon_regmap_lookup_by_phandle_args(pdev->dev.of_node,
-> +							     "syna,syscon", 1,
-> +							     &dwmac->rgmii_ctl);
-> +	if (IS_ERR(dwmac->regmap))
-> +		return dev_err_probe(&pdev->dev, PTR_ERR(dwmac->regmap),
-> +				     "Failed to get syscon regmap\n");
-
-[ ... ]
-
-> +static const struct of_device_id syna_dwmac_match[] = {
-> +	{ .compatible = "syna,sl2610-dwmac" },
-> +	{ /* sentinel */ }
-> +};
-
-[Severity: Low]
-This adds the "syna,sl2610-dwmac" compatible. syna_dwmac_probe() also
-requires the "syna,syscon" property: a phandle plus one argument cell,
-which is used as the RGMIIx_CTRL offset. Is there a devicetree binding
-for these?
-
-I couldn't find a schema for syna,sl2610-dwmac under
-Documentation/devicetree/bindings/net/, and snps,dwmac.yaml doesn't list
-it. The only sl2610 bindings in the tree seem to be syna,sl2610-uart and
-syna,sl2610-spi.
-
-Without a binding, dtbs_check can't validate board DTs, and checkpatch
-will warn about an undocumented compatible. Nothing states that the
-syscon argument cell must be 0xa18 or 0xa3c, as syna_dwmac_init()
-expects.
-
-Should a binding patch be posted before or alongside this driver?
-
-> +MODULE_DEVICE_TABLE(of, syna_dwmac_match);
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204152836.31432-1-jszhang%40kernel.org
+Best regards,
+David
 
