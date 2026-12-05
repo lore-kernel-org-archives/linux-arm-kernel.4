@@ -2,70 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1170606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 23:54:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF3C606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 23:56:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3vHIA8GM;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LcYQI+bN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HTMU2qfw;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdQUpPJ6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=2t9hKuU8vXSOm655+/rM3ogumqNjZbZgmG+kd3v1wOw=; b=3vHIA8GMzSQKBK
-	qb8Ho/DQxjR4SK74a52dEpmJ6A8S3hlYMAl4ZxuLDXym3BXDcuMchGpFpKjUG5Qdh3BTDx+sTtOqD
-	tMSmhxESw3YCeAfXMk30T8/sCURl77WeN9yks4usznEdbNtbInPSrQy27Omu7cv/WxdPio78UA+KQ
-	Bc8kFaLiE3Z0TnzlPPH32a2/rVYyjDucs6P1pspiOIubSMqGn2T1dVOU/C/MHCYFJjNtkAPuJtu7t
-	nGbp0Pacl/eIhXooPdskflofkc96O33P9WA0QdLAmGtesVLyha0sO5/UQt7WTvUcT/Co+jGVljYLs
-	Z4kUNVJhff8dc515LZww==;
+	List-Owner; bh=wsg772TVbUtzT6d7zvYssPrekTQIHgPQ8n7DkVlntCs=; b=HTMU2qfwQudYXc
+	DyCp0Nv6bgAas06QdczTSnWrBG86182UXb2yYF+nqyKVh34UeGotKqpGc6RXJ0PUGS/CaAz0DstXi
+	M4gbgERWf8+dIE8Px3SXi73ZqqmpSjwHTocd3p+R4YhZbtgKsLWaUCpjsH2XsagFU8lU7bCv/LWlk
+	hKtx2LmsSnBzVukaASFYwTtkmmbWyflB2wjb62TTlFuqr6ERWThBjLWG5ZvTZwTrMu72Fvp57Bpze
+	XsKsPE92Xn5b7tbLqiwnnUAHY4b0R7Tpvysm/88DgEA0VneH7K/QFjtBjAtT1osKkUczYIe/vG9tm
+	SRAQcZc2JF4+9bLATljg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZzZq-000000031Rn-0IGE;
-	Sat, 05 Dec 2026 23:54:02 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xZzby-000000031bN-1gYl;
+	Sat, 05 Dec 2026 23:56:14 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZzZo-000000031Rf-2nQa
+	id 1xZzbw-000000031b4-4A9m
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 23:54:00 +0000
+	Sat, 05 Dec 2026 23:56:13 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E6A7860A01;
-	Sat,  5 Dec 2026 23:53:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 411C61F0092B;
-	Sat,  5 Dec 2026 23:53:55 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 84F5D45090
+	for <linux-arm-kernel@lists.infradead.org>; Sat,  5 Dec 2026 23:56:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68AA61F00A1B
+	for <linux-arm-kernel@lists.infradead.org>; Sat,  5 Dec 2026 23:56:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796514838;
-	bh=2t9hKuU8vXSOm655+/rM3ogumqNjZbZgmG+kd3v1wOw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=LcYQI+bNYcVTO6yzz9dkz0nLTKxr9T3u8/YSYI184TwA2miq8vZ2DSQckhx4IjUUV
-	 ChiiXjcR7CR0Mxifs+zLthodNbgRzMxbcuHFfRM+zeng+3DGEaW7Ndz1PagnVG8fQN
-	 0aPgRAroOSsaUpEDjJlpDSrbIX38VbXs+Zk3P98j6W2eS6Hp7/mVCn1xwwuG4hPH5u
-	 QzlRSSOav9K2CBch+n15FHJCtLfbYyh5vNkMOYHK+I8ztPFq0olaRKI0h5OhCXzQ5p
-	 MJ6Y4K6KrvHCCiNByqAde15WQ9a8tWWErK5IM7V6sI8JZ2LYmja+r5M4B7jL7JMDNR
-	 DlPqfd97PKvNA==
-Date: Sat, 5 Dec 2026 23:53:51 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Varshini Rajendran <varshini.rajendran@microchip.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>, Claudiu Beznea
- <claudiu.beznea@tuxon.dev>, Eugen Hristev <ehristev@kernel.org>, David
- Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, "Nicolas Ferre" <nicolas.ferre@microchip.com>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- <linux-iio@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v7 08/18] iio: adc: at91-sama5d2_adc: adapt the driver
- for sama7d65
-Message-ID: <20261205235351.62799059@jic23-hlaptop>
-In-Reply-To: <20261202070458.87970-9-varshini.rajendran@microchip.com>
-References: <20261202070458.87970-1-varshini.rajendran@microchip.com>
-	<20261202070458.87970-9-varshini.rajendran@microchip.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1796514970;
+	bh=wsg772TVbUtzT6d7zvYssPrekTQIHgPQ8n7DkVlntCs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=UdQUpPJ61UqaDUqkC6fjFPfmwdfrcDeAnfJpp1Qv2r7qdrn1eUNrkMoz4maUTOkDZ
+	 Oh9+xilTn/rXl9umnBIoejSXe5ocxD1y3SnXYD8SXFQa5Y/yB4dRtB2Iorjrj1ycr8
+	 crJ/izx36E6pT0MYQe4t63tpLhkB4ofCFZ/wtwP6vaVyjf9oTBUmz+8SbV8OjSIpIA
+	 aXpQD19DBjSsJKtK6Y4XlC4e2Jy4wGCVLmHnpyaV8eZOviNQyvYsbu2L5zmt6kdQta
+	 DgKMBPpNo0WcHYrd8btDLLlPgEN0Q9H8knVE9CkuWBzkOnUXfaIQNqh9NyYxrXQrnD
+	 iNHGP5di6t8vA==
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3b00573377eso12042141fa.1
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 05 Dec 2026 15:56:10 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEi9TcwNdi6oabIfUIEzpJTKvBDXY47Lkdx8EDHs7WX2PRWwctnrv8/14+M7s4ED7db9IbOJF3ZR8zX7W0WjIoA@lists.infradead.org
+X-Gm-Message-State: AB4q+uFwJ3dTRACt11mSbgyHkYHRCxmFDQm1PcETeWyJ4MSY6ln86i8s
+	p6+B0rsmoZUEaaNNmIAdnMzply4xc79oxenAg6/jtfzGXqp4DKlbDUQP7iLnc1P1HYgNP6JlbXe
+	3Y2xUbdQcpMWmyi4KJFH/3y9RbXVX/0Q=
+X-Received: by 2002:a05:6512:3994:b0:5c1:ac34:5c26 with SMTP id
+ 2adb3069b0e04-5c3861ca3b8mr1322706e87.59.1796514969090; Sat, 05 Dec 2026
+ 15:56:09 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com> <20261204131619.5059-6-atharvatiwarilinuxdev@gmail.com>
+In-Reply-To: <20261204131619.5059-6-atharvatiwarilinuxdev@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Sun, 6 Dec 2026 00:55:57 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnvvFTbeoLuX4-Pjjn8=weLJK0y1O6bC9MXZP7uSUSCKw@mail.gmail.com>
+X-Gm-Features: Aa3M54qWmivBgNExZjF3NDLo0fjC9JANZaNwsUTX2iRYdaxzhlpEB3EG5XM2TYk
+Message-ID: <CAD++jLnvvFTbeoLuX4-Pjjn8=weLJK0y1O6bC9MXZP7uSUSCKw@mail.gmail.com>
+Subject: Re: [PATCH 05/14] iio/accel: add driver for apple SMS
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>, 
+	Antoniu Miclaus <antoniu.miclaus@analog.com>, Nuno Sa <nuno.sa@analog.com>
+Cc: Ihor Odainyi <pv4k@odayny.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
+	Neal Gompa <neal@gompa.dev>, Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>, 
+	David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, linux-gpio@vger.kernel.org, 
+	asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org, mfd@lists.linux.dev, 
+	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,99 +85,81 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 2 Dec 2026 12:34:46 +0530
-Varshini Rajendran <varshini.rajendran@microchip.com> wrote:
+Hi Atharva,
 
-> Add support for sama7d65 ADC. The differences are highlighted with the
-> compatible. The calibration data layout is the main difference.
-> 
-> Update Kconfig help text to mention SAMA7 SoC family support.
-> 
-> Signed-off-by: Varshini Rajendran <varshini.rajendran@microchip.com>
-https://sashiko.dev/#/patchset/20261202070458.87970-1-varshini.rajendran%40microchip.com
+thanks for your patch!
 
-If the two comments are wrong, then just reply here to say why.
-(Note I didn't look, but they sounded plausible!)
+On Fri, Dec 4, 2026 at 2:20=E2=80=AFPM Atharva Tiwari
+<atharvatiwarilinuxdev@gmail.com> wrote:
 
-> ---
->  drivers/iio/adc/Kconfig            |  2 +-
->  drivers/iio/adc/at91-sama5d2_adc.c | 29 +++++++++++++++++++++++++++++
->  2 files changed, 30 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
-> index a802d8ee4dd9..10e726b2b68f 100644
-> --- a/drivers/iio/adc/Kconfig
-> +++ b/drivers/iio/adc/Kconfig
-> @@ -665,7 +665,7 @@ config AT91_SAMA5D2_ADC
->  	select IIO_TRIGGERED_BUFFER
->  	help
->  	  Say yes here to build support for Atmel SAMA5D2 ADC which is
-> -	  available on SAMA5D2 SoC family.
-> +	  available on SAMA5D2 and SAMA7 SoC families.
->  
->  	  To compile this driver as a module, choose M here: the module will be
->  	  called at91-sama5d2_adc.
-> diff --git a/drivers/iio/adc/at91-sama5d2_adc.c b/drivers/iio/adc/at91-sama5d2_adc.c
-> index 604434fec2ba..7403d62e8120 100644
-> --- a/drivers/iio/adc/at91-sama5d2_adc.c
-> +++ b/drivers/iio/adc/at91-sama5d2_adc.c
-> @@ -528,6 +528,15 @@ static const struct at91_adc_temp_calib_layout sama7g5_temp_calib = {
->  	.p1_scale = { .numerator = 1000, .denominator = 1 },
->  };
->  
-> +static const struct at91_adc_temp_calib_layout sama7d65_temp_calib = {
-> +	.tag_idx = 1,
-> +	.p1_idx = 3,
-> +	.p4_idx = 2,
-> +	.p6_idx = 5,
-> +	.min_len = 11,
-> +	.p1_scale = { .numerator = 1, .denominator = 1000 },
-> +};
+> Add a driver for the Sudden Motion Sensor accelerometer,
+> exposed through IIO. It reports the three axes and also
+> drop, orientation and shock events.
+>
+> This replaces the motion sensor support in applesmc.
+>
+> Tested-by: Ihor Odainyi <pv4k@odayny.com>
+> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+
+(...)
+> +static int macsmc_accel_event(struct notifier_block *nb, unsigned long e=
+vent, void *data)
+> +{
+> +       struct macsmc_accel *drv =3D container_of(nb, struct macsmc_accel=
+, nb);
+> +       u64 code;
 > +
->  /* Temperature sensor calibration - Vtemp voltage sensitivity to temperature. */
->  #define AT91_ADC_TS_VTEMP_DT		(2080U)
->  
-> @@ -766,6 +775,23 @@ static const struct at91_adc_platform sama7g5_platform = {
->  	.temp_calib_layout = &sama7g5_temp_calib,
->  };
->  
-> +static const struct at91_adc_platform sama7d65_platform = {
-> +	.layout = &sama7g5_layout,
-> +	.adc_channels = &at91_sama7g5_adc_channels,
-> +	.nr_channels = AT91_SAMA7G5_SINGLE_CHAN_CNT +
-> +		       AT91_SAMA7G5_DIFF_CHAN_CNT +
-> +		       AT91_SAMA7G5_TEMP_CHAN_CNT,
-> +	.max_channels = ARRAY_SIZE(at91_sama7g5_adc_channels),
-> +	.max_index = AT91_SAMA7G5_MAX_CHAN_IDX,
-> +	.hw_trig_cnt = AT91_SAMA7G5_HW_TRIG_CNT,
-> +	.osr_mask = GENMASK(18, 16),
-> +	.oversampling_avail = { 1, 4, 16, 64, 256 },
-> +	.oversampling_avail_no = 5,
-> +	.chan_realbits = 16,
-> +	.temp_sensor = true,
-> +	.temp_calib_layout = &sama7d65_temp_calib,
-> +};
-> +
->  static int at91_adc_chan_xlate(struct iio_dev *indio_dev, int chan)
->  {
->  	int i;
-> @@ -2636,6 +2662,9 @@ static const struct of_device_id at91_adc_dt_match[] = {
->  	}, {
->  		.compatible = "microchip,sama7g5-adc",
->  		.data = &sama7g5_platform,
-> +	}, {
-> +		.compatible = "microchip,sama7d65-adc",
-> +		.data = &sama7d65_platform,
->  	}, {
->  		/* sentinel */
->  	}
+> +       switch (event) {
+> +       case SMC_INT_SMS_DROP:
+> +               code =3D IIO_MOD_EVENT_CODE(IIO_ACCEL, 0, IIO_MOD_X_AND_Y=
+_AND_Z,
+> +                                         IIO_EV_TYPE_THRESH, IIO_EV_DIR_=
+FALLING);
+> +               break;
+> +       case SMC_INT_SMS_ORIENTATION:
+> +               code =3D IIO_MOD_EVENT_CODE(IIO_ACCEL, 0, IIO_MOD_X_OR_Y_=
+OR_Z,
+> +                                         IIO_EV_TYPE_CHANGE, IIO_EV_DIR_=
+NONE);
+> +               break;
+> +       case SMC_INT_SMS_SHOCK:
+> +               code =3D IIO_MOD_EVENT_CODE(IIO_ACCEL, 0, IIO_MOD_X_OR_Y_=
+OR_Z,
+> +                                         IIO_EV_TYPE_THRESH, IIO_EV_DIR_=
+RISING);
+> +               break;
+> +       default:
+> +               return NOTIFY_DONE;
+> +       }
 
+I see there is a precedent for free-fall and shock detection being reported
+like this in the ADXL372 driver.
+
+Still I'm a bit confused: is it *crystal clear* to a userspace consumer wha=
+t is
+going on here?
+
+Have you (or anyone else...) considered just adding IIO_MOD_FREE_FALL
+and IIO_MOD_SHOCK_IMPACT? Wouldn't that be easier to understand
+that this dubious use of IIO_MOD_X_AND_Y_AND_Z and
+IIO_MOD_X_OR_Y_OR_Z?
+
+(Really a Jonathan question but I wanna raise it, perhaps existing
+drivers like ADXL372 would need to be changed because two wrongs
+don't make one right.)
+
+The orientation thingy I don't fully understand, we usually deduce orientat=
+ion
+from gravity and a mount matrix translating it such that you can see what
+way is "down".
+
+Yours,
+Linus Walleij
 
