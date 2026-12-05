@@ -2,71 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A782606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 13:45:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18582606A6A3
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 14:04:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ztCp+pTH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GV4SBhF2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4hIQ0u3o;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqIgozpD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gXLiMowl62QLVVEvFfTQ6OsPiakI/lvGP9C+AtokR2M=; b=ztCp+pTHVDOx/1PhjUQz31J4zb
-	mW4Muoz2jQimcEHueP77YtdCXUq5vpQtTG0XVV1IsOiRtMEP7RwWtfBf110tgWW8aZPErVG+3nn1I
-	WDJqltMAdVRtdm2KqKiguLskevcTYX7G0g0tzMj1oGfsSxiFjcViUlSV8eE1RlmHW4MeDfbEByMbN
-	+aVrwuWNqbIXtP01/D+hWAThDfh/FSQkua3yyXjnmyu6aKWICI7tqCLFEmATksO/aNC4JQQxYuju6
-	Wynd8OmfIkYX2KjBloJH3QcUsbzyJMbt5ipw8xkq5WGL4Lg7SedbAfqydcOq/gScTcRIRgZtyKcoz
-	SAQX1KtA==;
+	bh=iXfDYngTGXjnE/ulMrg88nhzUWlVAJD9XplBbEeQzzs=; b=4hIQ0u3oPgXdUPFe2V0QGnlJo8
+	mf8ZN/yobQ+a0hXBdaHfgThn9+Q6IYEnlcspBgkpctxRLU/VXYC3H/5jQGrdGTKaK0BhvRTSKk4gc
+	SVE3hO++tEGxV+bL6R8Iwju/zQY3XIPNqv5m/an9l/84y8TbJrb/zkuP6sNA61iqLleUF6aw+0YH3
+	5j+AqKn45P/1Li4WD6wpG+Veqj1+S3S3c+bu2xVyVvhLgW4Q3lUO45PUo+8GXu2sqY3OCdFdZifg9
+	NRxkI64r1akabtu1pZmdOXgqMkc4lU2OfHMaWAyHza3HK5g6UgzqQ4Oy01pfZpBgHwr43S5v5QgaQ
+	vRw0SzYQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZq4Z-00000002UdZ-01Zq;
-	Sat, 05 Dec 2026 13:45:07 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xZqNb-00000002Vk5-2bJM;
+	Sat, 05 Dec 2026 14:04:47 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZq4W-00000002UdG-3Eun
+	id 1xZqNa-00000002VjO-0IlQ
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 13:45:04 +0000
+	Sat, 05 Dec 2026 14:04:46 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B23AD611AE;
-	Sat,  5 Dec 2026 13:45:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E490A1F00936;
-	Sat,  5 Dec 2026 13:45:02 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 704C2435AA;
+	Sat,  5 Dec 2026 14:04:45 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796479485;
+	b=tgg2AW8cd/MymvjkR7plPmqIHiOpGEGdeIFm6wfjY0TOdHstlkcBzkh/AJHkWViXHolF
+	 mtrsxQ9hSUjO2eV4XxE3RxiCT6tyeiYtEjI87wqcibbq4y9UjnGZ7a+Y/JaCJ+BxI5tr9
+	 i/Pwc7AqLzo0/Jed4c9HbOmCbsmabd7SExH+6p57qnp7a0wvZ6BkXxlXyYUs9Wlzx8+Tm
+	 yIetF+nvLKqj8FP8aosKgRCE5pEVY6iRwbVKEkUs3vBvZfbwe7db4JEJuDcuMl+PH9xmU
+	 BK9wDoYYWcMsxGgEz5zF18T77YeYgGYv7XzCXFAn5+JooXnf/677VNjRnkDSzDpnUOg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796479485;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=iXfDYngTGXjnE/ulMrg88nhzUWlVAJD9XplBbEeQzzs=;
+	b=QJmYzTtG6ptLkpqU+ZQzVcqbkf7Ndkkf6sEwmQo7bkJFlF3qMuVvWPwVmtzO4K009Naw
+	 ivLrtUnnaTVC540m4JM4oJTbxJfB+bOdPgL55avo53o2/C25iD6nfSAUdyl5zjKqZHosG
+	 eJChzzAhFtZnpVIlJdrv+lh3D1oL9NETOWzvIn7PqmD1TKWJ7y4b5NJ9PyCONhTkby6Nr
+	 bwEE0OW1AcxzNcqId83MgYLt49weytbQqPh6AXjIEZqLh/4ckfI+ZKZtX3mWUVq6m8R/m
+	 fNQ1Q2eYlZtQjhyDnM7urM+DE87HJ/4cHsxSJYVCrXmNaf4QuzYCLc8WJVeQDg5DuMA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 881A81F00936;
+	Sat,  5 Dec 2026 14:04:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796478303;
-	bh=gXLiMowl62QLVVEvFfTQ6OsPiakI/lvGP9C+AtokR2M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GV4SBhF2UiquuqTU02wzXmTjcIYUXJ3i84LH7B5LmBQLsFx+mWnZYhyBPpAdDiLmn
-	 r4/A+z1hmjItBCB4nvOawEnvuxK4lZE/k9z7cNaZa4e0HoOwdiRjVULsPaY/yvJevK
-	 XwpXQCJe/xs/NUPiDFw2FohfMlTyx68aoUQ9W3eYOf2/6Zr+5AcECCepCjRcUif1oB
-	 w4e+cslCQNjOdmHs6rOGnttJQtgHmDLVCaXNmDzPpaKST3QLMY8KIkKt1To8aoF/ZP
-	 qNPqXmAC7Y9yG/LytbXbGh8UQpKhlzJjpT+22yDHxNn/NdW0CFky86ywmV9gt7DXIF
-	 uZaGZr/xXOTug==
-Date: Sat, 5 Dec 2026 14:45:01 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: John Crispin <john@phrozen.org>
-Cc: Ray Liu <ray.liu@airoha.com>, Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	devicetree@vger.kernel.org, lei.dong@airoha.com,
-	Linqi.zhang@airoha.com, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org,
-	Rajeev.kumar@airoha.com, upstream@airoha.com, Weifeng.xu@airoha.com,
-	zhengping.zhang@airoha.com
-Subject: Re: [PATCH v2 2/2] spi: airoha: add support for AN7589
-Message-ID: <axQVXfr1cDKrTYtx@lore-desk>
-References: <20261204185823.3797250-1-john@phrozen.org>
- <20261204185823.3797250-3-john@phrozen.org>
+	s=k20260515; t=1796479485;
+	bh=iXfDYngTGXjnE/ulMrg88nhzUWlVAJD9XplBbEeQzzs=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=dqIgozpDyvMwUC+nWXYMfswlPagrV5nj5A93JCgL/VQZh8z1IEe/YF15FshMgLpyg
+	 /QO3TpxiesxxAuUpSN3iUNi1xT1+8v+TVsCCMgk1UkVFL4L3YzC2VduDaEx0qZLioK
+	 pm5IzDKmEWfP6Px43aUecU9/r3BWLDo0+3MC6VZ0G1dp/jNAe9rfNUWFzF6WY1+eut
+	 gb5RGuqswqomHWFZa8UM20VlLG3GxGT0LbUa6D1OHHmX6BTsPnkVLkkQVEj1yODllS
+	 3AFgCd5imbIdgpLbtCKt1CZ0GFQt90wROM6Z9qQyicZ6KkUE9DwaifW+dQBI0gGnOc
+	 POdJTcxgYX9zg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 148D450354;
+	Sat,  5 Dec 2026 14:04:44 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Sat, 05 Dec 2026 17:04:43 +0300
+Subject: [PATCH net-next v9 1/3] dt-bindings: net: Add Cortina CS7542
+ network engine
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="XUkczMemohhoLdLL"
-Content-Disposition: inline
-In-Reply-To: <20261204185823.3797250-3-john@phrozen.org>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-b4-cs7542-ethernet-v9-1-8fbf7e3314a5@gmail.com>
+References: <20261205-b4-cs7542-ethernet-v9-0-8fbf7e3314a5@gmail.com>
+In-Reply-To: <20261205-b4-cs7542-ethernet-v9-0-8fbf7e3314a5@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>, 
+ Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
+ Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, Willem de Bruijn <willemb@google.com>, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796479482; l=5945;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=yJpboUqCukwTMRNjM+9EUZFGgLe2Bww+0uIVevU0Kyg=;
+ b=FJ1nPsHBAat2r1hxooBk+gPGaK1GN+7fCTM3hBNrVBpk6JG/qqgxSQOhUqwfSs4V9o6MihTjv
+ bM2MTdbUoArDfyCtp/Sl8xepGPxzdErFyZZYJqKhHQvschNPOMv72ED
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,190 +114,201 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: filipp.dunsky@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---XUkczMemohhoLdLL
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-> The AN7589 NFI takes a 36 bit DMA address: the upper 4 bits go into a
-> second register at 0x88. Add match data with the width of the DMA
-> address, use it for the DMA mask and write the upper register only on
-> the AN7589, so the EN7581 and EN7523 never touch an offset they do not
-> document.
->=20
-> Signed-off-by: John Crispin <john@phrozen.org>
+Describe the CS7542 network engine register windows, interrupts, GMACs
+and reserved queue-manager memory. Require exclusive ownership of the
+seven NI/FE/TM/SCH/QM/DMA/NI-XRAM reset controls from the global provider.
+The shared DMA line includes both LSO and SSP. Use rgmii-id for the
+example switch peer which inserts RX and TX clock delays.
 
-Hi John,
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+---
+ .../bindings/net/cortina,cs7542-ethernet.yaml      | 162 +++++++++++++++++++++
+ 1 file changed, 162 insertions(+)
 
-just a couple of nits inline. Fixing them:
+diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
+new file mode 100644
+index 000000000..c5ba9b30e
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
+@@ -0,0 +1,162 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/cortina,cs7542-ethernet.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Cortina Systems CS7542 network engine
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++description: |
++  The CS7542 network engine contains three GMACs, the network interface (NI),
++  forwarding engine (FE), queue manager (QM), traffic manager (TM), scheduler,
++  CPU XRAM interface and packet DMA. The CPU datapath uses the DMA-LSO TX
++  queue and QM-managed RX buffers. The complete DMA-LSO/SSP register block
++  and the combined reset domain must be exclusively owned by this device;
++  a separate SSP DMA consumer cannot operate concurrently. A NAND controller
++  using PIO does not consume that DMA block.
++  The three GMAC station addresses share their first five bytes in NI
++  registers; only the last byte is independent for each port.
++
++properties:
++  compatible:
++    const: cortina,cs7542-ethernet
++
++  reg:
++    items:
++      - description: NI registers
++      - description: Complete DMA-LSO and DMA-SSP registers
++      - description: FE registers and indirect table interfaces
++      - description: QM registers
++      - description: TM registers
++      - description: Scheduler registers
++      - description: CPU XRAM
++
++  reg-names:
++    items:
++      - const: ni
++      - const: dma
++      - const: fe
++      - const: qm
++      - const: tm
++      - const: sch
++      - const: xram
++
++  interrupts:
++    items:
++      - description: GMAC0 CPU receive queue interrupt
++      - description: GMAC1 CPU receive queue interrupt
++      - description: GMAC2 CPU receive queue interrupt
++
++  interrupt-names:
++    items:
++      - const: eth0
++      - const: eth1
++      - const: eth2
++
++  cortina,global-syscon:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: Global control syscon for network drive strength and status.
++
++  resets:
++    items:
++      - description: Network interface reset.
++      - description: Forwarding engine reset.
++      - description: Traffic manager reset.
++      - description: Scheduler reset.
++      - description: Queue manager reset.
++      - description: Shared DMA-LSO/SSP reset, exclusively owned by this consumer.
++      - description: Network interface XRAM reset.
++
++  reset-names:
++    items:
++      - const: ni
++      - const: fe
++      - const: tm
++      - const: sch
++      - const: qm
++      - const: dma
++      - const: xram
++
++  memory-region:
++    maxItems: 1
++    description: |
++      Reserved no-map DDR region used by the packet queue manager. Initial
++      support uses the upper 64 MiB of the 512 MiB DDR layout at 0x1c000000.
++
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 0
++
++patternProperties:
++  "^ethernet-port@[0-2]$":
++    type: object
++    $ref: ethernet-controller.yaml#
++    unevaluatedProperties: false
++    properties:
++      reg:
++        maxItems: 1
++      phy-mode:
++        enum: [rgmii, rgmii-id, rgmii-rxid, rgmii-txid]
++    required:
++      - reg
++      - phy-mode
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - interrupts
++  - interrupt-names
++  - cortina,global-syscon
++  - resets
++  - reset-names
++  - memory-region
++  - "#address-cells"
++  - "#size-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/reset/cortina,cs7542-reset.h>
++
++    ethernet@f0010000 {
++        compatible = "cortina,cs7542-ethernet";
++        reg = <0xf0010000 0x500>, <0xf0090000 0x800>,
++              <0xf0020000 0x4000>, <0xf0030000 0x400>,
++              <0xf0040000 0x800>, <0xf0060000 0x100>,
++              <0xf0400000 0x100000>;
++        reg-names = "ni", "dma", "fe", "qm", "tm", "sch", "xram";
++        interrupts = <GIC_SPI 37 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 38 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 39 IRQ_TYPE_LEVEL_HIGH>;
++        interrupt-names = "eth0", "eth1", "eth2";
++        cortina,global-syscon = <&global>;
++        resets = <&global CS7542_RESET_NI>,
++                 <&global CS7542_RESET_FE>,
++                 <&global CS7542_RESET_TM>,
++                 <&global CS7542_RESET_SCH>,
++                 <&global CS7542_RESET_QM>,
++                 <&global CS7542_RESET_DMA>,
++                 <&global CS7542_RESET_NI_XRAM>;
++        reset-names = "ni", "fe", "tm", "sch", "qm", "dma", "xram";
++        memory-region = <&qm_reserved>;
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        ethernet-port@1 {
++            reg = <1>;
++            /* Fixed MAC-to-switch link; peer inserts RX/TX clock delays. */
++            phy-mode = "rgmii-id";
++            fixed-link {
++                speed = <1000>;
++                full-duplex;
++            };
++        };
++    };
 
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
+-- 
+2.53.0
 
-Regards,
-Lorenzo
 
-> ---
-> Changes in v2:
-> - Fail the probe when there is no match data (Mark).
->=20
->  drivers/spi/spi-airoha-snfi.c | 53+++++++++++++++++++++++++++++------
->  1 file changed, 45 insertions(+), 8 deletions(-)
->=20
-> diff --git a/drivers/spi/spi-airoha-snfi.c b/drivers/spi/spi-airoha-snfi.c
-> index 95bfde7c8e7f..aa4b56d1d5cb 100644
-> --- a/drivers/spi/spi-airoha-snfi.c
-> +++ b/drivers/spi/spi-airoha-snfi.c
-> @@ -132,6 +132,8 @@
->  #define REG_SPI_NFI_STA				0x0060
->  #define REG_SPI_NFI_FIFOSTA			0x0064
->  #define REG_SPI_NFI_STRADDR			0x0080
-> +#define REG_SPI_NFI_STRADDR_2			0x0088
-> +#define SPI_NFI_STRADDR_2_ADDR_HI		GENMASK(3, 0)
-
-nit: REG_SPI_NFI_STRADDR_HIGH		0x0088
-     SPI_NFI_STRADDR_HIGH		GENMASK(3, 0)
-
->  #define REG_SPI_NFI_FDM0L			0x00a0
->  #define REG_SPI_NFI_FDM0M			0x00a4
->  #define REG_SPI_NFI_FDM7L			0x00d8
-> @@ -218,13 +220,33 @@ enum airoha_snand_cs {
->  	SPI_CHIP_SEL_LOW,
->  };
-> =20
-> +struct airoha_snand_data {
-> +	u8 dma_addr_bits;
-> +};
-> +
->  struct airoha_snand_ctrl {
->  	struct device *dev;
->  	struct regmap *regmap_ctrl;
->  	struct regmap *regmap_nfi;
->  	struct clk *spi_clk;
-> +	const struct airoha_snand_data *data;
->  };
-> =20
-> +static int airoha_snand_set_dma_addr(struct airoha_snand_ctrl *as_ctrl,
-> +				     dma_addr_t dma_addr)
-> +{
-> +	int err;
-> +
-> +	err =3D regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR,
-> +			   lower_32_bits(dma_addr));
-> +	if (err || as_ctrl->data->dma_addr_bits <=3D 32)
-> +		return err;
-
-nit: I guess it is more clear doing:
-
-	if (err)
-		return err;
-
-	if (as_ctrl->data->dma_addr_bits <=3D 32)
-		return 0;
-
-> +
-> +	return regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR_2,
-> +			    FIELD_PREP(SPI_NFI_STRADDR_2_ADDR_HI,
-> +				       upper_32_bits(dma_addr)));
-> +}
-> +
->  static int airoha_snand_set_fifo_op(struct airoha_snand_ctrl *as_ctrl,
->  				    u8 op_cmd, int op_len)
->  {
-> @@ -647,9 +669,7 @@ static ssize_t airoha_snand_dirmap_read(struct spi_me=
-m_dirmap_desc *desc,
->  	if (err)
->  		goto error_dma_mode_off;
-> =20
-> -	/* set dma addr */
-> -	err =3D regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR,
-> -			   dma_addr);
-> +	err =3D airoha_snand_set_dma_addr(as_ctrl, dma_addr);
->  	if (err)
->  		goto error_dma_unmap;
-> =20
-> @@ -836,9 +856,7 @@ static ssize_t airoha_snand_dirmap_write(struct spi_m=
-em_dirmap_desc *desc,
->  	if (err)
->  		goto error_dma_mode_off;
-> =20
-> -	/* set dma addr */
-> -	err =3D regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR,
-> -			   dma_addr);
-> +	err =3D airoha_snand_set_dma_addr(as_ctrl, dma_addr);
->  	if (err)
->  		goto error_dma_unmap;
-> =20
-> @@ -1051,8 +1069,23 @@ static const struct regmap_config spi_nfi_regmap_c=
-onfig =3D {
->  	.max_register	=3D REG_SPI_NFI_SNF_NFI_CNFG,
->  };
-> =20
-> +static const struct airoha_snand_data airoha_en7581_snand_data =3D {
-> +	.dma_addr_bits =3D 32,
-> +};
-> +
-> +static const struct airoha_snand_data airoha_an7589_snand_data =3D {
-> +	.dma_addr_bits =3D 36,
-> +};
-> +
->  static const struct of_device_id airoha_snand_ids[] =3D {
-> -	{ .compatible	=3D "airoha,en7581-snand" },
-> +	{
-> +		.compatible	=3D "airoha,an7589-snand",
-> +		.data		=3D &airoha_an7589_snand_data,
-> +	},
-> +	{
-> +		.compatible	=3D "airoha,en7581-snand",
-> +		.data		=3D &airoha_en7581_snand_data,
-> +	},
->  	{ /* sentinel */ }
->  };
->  MODULE_DEVICE_TABLE(of, airoha_snand_ids);
-> @@ -1073,6 +1106,9 @@ static int airoha_snand_probe(struct platform_devic=
-e *pdev)
-> =20
->  	as_ctrl =3D spi_controller_get_devdata(ctrl);
->  	as_ctrl->dev =3D dev;
-> +	as_ctrl->data =3D device_get_match_data(dev);
-> +	if (!as_ctrl->data)
-> +		return -ENODEV;
-> =20
->  	base =3D devm_platform_ioremap_resource(pdev, 0);
->  	if (IS_ERR(base))
-> @@ -1114,7 +1150,8 @@ static int airoha_snand_probe(struct platform_devic=
-e *pdev)
->  		}
->  	}
-> =20
-> -	err =3D dma_set_mask(as_ctrl->dev, DMA_BIT_MASK(32));
-> +	err =3D dma_set_mask(as_ctrl->dev,
-> +			   DMA_BIT_MASK(as_ctrl->data->dma_addr_bits));
->  	if (err)
->  		return err;
-> =20
-> --=20
-> 2.34.1
->=20
-
---XUkczMemohhoLdLL
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxQVXQAKCRA6cBh0uS2t
-rOP9AQC5TlV4zt6v8PJnTIfLh0NUi5kBbPS8yFU9QzmAr7Kz0wD+Jer3KeutLWGk
-aqtSslR/APkLsuaRe+doNV67+gh80Qo=
-=+BPL
------END PGP SIGNATURE-----
-
---XUkczMemohhoLdLL--
 
