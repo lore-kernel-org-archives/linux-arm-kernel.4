@@ -2,78 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 988BC606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 04:40:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CD3D606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 05:04:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UMXs5ORk;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=ZKuIupGf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GOoNvuu0;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c1VeMTqk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=eto3VWOmORBLJ4mYHNG0mJsQLd/KQsch/HEJgAy7xvM=; b=UMXs5ORkiOdr36
-	Ot1Us8TXb0K7mHZH7b23W6YmkaoWO3r5BDfRMqIz47WWo41BDrxFd25/rNK58jt8dHM+a9vV+hYQA
-	h0RcNhfpAQzub3bAqV6FhGDBbZOQdq47zfBStV6qDQ1X+oYB+FTnlOqwb9Re55FJOJ8fHTaVyEsB/
-	BG7mYuNj93wq8e17ctPodGafLTOkItz2C4ckdTkIaZmGvGZC9AgnHrLyo2kl8g91aHnsDaHCZvGX7
-	4+at1RTy5txciFOW7Ql+1rdqIGdkWuSZEFhUBVNJyYGrpGU3EROFpVi+JG+5IMklL3AQV3iYKs2Tz
-	WyZZvosbEs8lzyCYNznA==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=IgDClbaQV20s9P8HFff9bcmx3+xdl9Fjakjg4qvjL7M=; b=GOoNvuu0I/y5GMJQfy4tL3GuDc
+	0Fjtqunl9/Es5y22NR32REXVCHZTcdhhHA/UwbCUHv+inrnyt6QajYN/HWHo0JYY/GNppdJKRV/n4
+	6gf7frabLXHFDHyeD12rgakS1AjYmsA2r1L+sNsE/PE9qotLo1w0Bd6er94VbS0vc+lqC24QF7Zd2
+	sPK0Fa3hj6A5/18+LmSlqKCU++rVsMFYr6r4yMUno/jw/7o5ncEHzUY1vhMsM9CnLOLQXDsRUhBI6
+	KstKouIWBSjdX7C8XrLf5lhZEemAJn+DeLJ973vuDLCvqnvXzdLNXRZmfOLsoL0vl9lM7D8VMmttt
+	QVMEFZcQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZhZg-000000020l7-3Zlm;
-	Sat, 05 Dec 2026 04:40:40 +0000
-Received: from mail-m16023652138.xmail.ntesmail.com ([160.236.52.138])
+	id 1xZhwm-0000000219q-2num;
+	Sat, 05 Dec 2026 05:04:33 +0000
+Received: from mail-pf1-x436.google.com ([2607:f8b0:4864:20::436])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZhZc-000000020kc-1K1r;
-	Sat, 05 Dec 2026 04:40:39 +0000
-Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 6fd05f4da;
-	Sat, 5 Dec 2026 12:40:28 +0800 (GMT+08:00)
-Message-ID: <6c9cea64-a491-48ca-84da-ad4db2fb0833@rock-chips.com>
-Date: Sat, 5 Dec 2026 12:40:26 +0800
+	id 1xZhwj-0000000218x-2RC0
+	for linux-arm-kernel@lists.infradead.org;
+	Sat, 05 Dec 2026 05:04:31 +0000
+Received: by mail-pf1-x436.google.com with SMTP id d2e1a72fcca58-8dfe501002eso81226b3a.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 21:04:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796447068; x=1797051868; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IgDClbaQV20s9P8HFff9bcmx3+xdl9Fjakjg4qvjL7M=;
+        b=c1VeMTqkVo1yqLm10umAvPEX12V+fS8wsMgIwxyO+XEidrBPsLzEPEH0uoPvM3+2dX
+         4UZ4WFmMk2O8GIMA7kX/w8u5opdhLrgTRXVvTwxIehp03LbqtqyCavGTrfjAsliyPv/1
+         KfKWADfwieoURkKjeAQyU6qz+dXiQLFM3mtcivXiT9OR/3I7dDuP4IQankig8szwv9Sj
+         Zx4pUzvTplamlsCpO5LML/hYwuqu22U9TlQ/WQNRP571lfHQzXLQSOgPA3FFAaRktyUT
+         ek/aZAZ34XFcFGpG+zm/EtKUzhU0p7fY8R0W084YLw95SXygwx/F2E6inLsRO35bK+yd
+         m3sA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796447068; x=1797051868;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IgDClbaQV20s9P8HFff9bcmx3+xdl9Fjakjg4qvjL7M=;
+        b=baV9LM3m9gu8T6EZbmReexlkq8sBmI00vAv5k+8D2X26GuFAbCi1uB6R8a2clMKnxc
+         MGE0Oyq5TL7IDY/6A8//HSR4/B5vmf65ljcQUjCFsPsoRpF13SK8UARhv1RA8yyoQtCA
+         lGho6SbYQhCxql5FRCtm3ZWAGwroDIzdCU05JWBdB3B1kDFNNZTURExCq8pX7kuAR/Pl
+         BupvKxe7mqlrjgkPwBv304NM04r2FGkfKhqJbRJ/7xEav808mJMu3qwzxPobEBS/zXN7
+         N4d7MFbN1bg3Fcu3bMOpHe2CJMMDOirYWZBj6Z4vkApwjYESBjLpzYRaHeA/6rdGAEXY
+         5ClA==
+X-Gm-Message-State: APuU4Z8T7rFWzp/QCz+ccWy7wJGppDRRHdWMwijBP3RYHAP/CWewYDvc
+	zLEQtax6xouahfLBl1yFVi5b/hzOk6R5nEXB8aiGDUThRM8xgZCD+7EdGtabSw==
+X-Gm-Gg: AZFdTZc3JKlEgczdBAvKksP7I9AvHMi0DxiJzPY875Kd7glquiGO77PhViQWLeqC1hJ
+	/oJAhd4jYFpP9OUrxWY1H205mP8/4t3gzXWSLJnO0uTV5L4GKKaZBzIR0G/OTleswiP/7CCA4HQ
+	v5v5EyU6zCxY+IBlfz9st9v9CEcwD/7/Bt1fvh08RmlXIwd9N8njju2feXwz6Xwr6ycvpHCGiHG
+	vtZQgWobSXjqRb4NqKcvn4P8/WfqWWjbBm9SCgKNgAr9mb8URygJGBO+G4QLZAhiZv7YZDeE+Y5
+	07EvaWWJmtAMtXs7JzUY4oeXMdgh4OkBLlYVtTE24b+8vUnKabrAKv7LrOO21hBN5h7SjPMCwQ+
+	pEjUMZQSZV4nCcv/qm+A0fV98Flf8RsluuQMygqNgBwFZpesRy32nk61YMR66wpBrr9L7wT1cBQ
+	aC9mGKKGr27ZH0tFImncQgpn2CTrn9Yp+IX9GCRIj1/79T6aGwgsT/YJt+oAVPCZM7TdNouRlB6
+	64r1UYnkCxAAsYCmylUT7hDSAV05A54h/auLZxH+w35D2qHzTrvXgDzE2x9siSPwfSONmMk5bHW
+	LgpmdZ18A1osGX5+tsAkoqL0x5qus6Pjw65ghmfZl5frdtaiJapJ7E/gQHaW7MyOGfCdbT4QUuU
+	RWYAZQqpjaoFHic4kijEPFnOL7qssMEZhTsXqQEFaCDnPtGpK7dxplp26LjXyoIrtf7uT/K+qPg
+	XqxQ==
+X-Received: by 2002:a05:6a00:2194:b0:8bf:ef6e:1eb5 with SMTP id d2e1a72fcca58-8de2dd04851mr3848338b3a.43.1796447068440;
+        Fri, 04 Dec 2026 21:04:28 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e35])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de0f00f0d3sm2829470b3a.4.2026.12.04.21.04.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 21:04:26 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Gregory Clement <gregory.clement@bootlin.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org
+Subject: [PATCH 0/2] ARM: dts: armada-385-linksys: describe switch port 6
+Date: Fri,  4 Dec 2026 21:04:15 -0800
+Message-ID: <20261205050417.61345-1-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 3/3] drm/rockchip: Map the reserved regions 1:1 in
- the DRM IOMMU domain
-To: Sebastian Reichel <sebastian.reichel@collabora.com>
-Cc: Robin Murphy <robin.murphy@arm.com>,
- Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>,
- Andy Yan <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
- iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org
-References: <f32c3bfc-366d-43e2-926d-8bb6366ba929@arm.com>
- <20261204153227.7794-1-pavone.lawyer@gmail.com>
- <b2d9a43d-13cd-452d-9aa3-b46df94d85e3@arm.com>
- <480259ce-4971-45d4-b34e-e8b5a8e6ee29@rock-chips.com>
- <axOLv-dNDUzEM3Ps@venus>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <axOLv-dNDUzEM3Ps@venus>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa24480e9a903a7kunm6289fd472129b5
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHx9JVk1LT0xOQkxJHUNOHlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
-	5LVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=ZKuIupGfnZ5ieDMygn5EvCc/qcbxaNNm0haXKX0eSXlfs9d21lkA+hu7Jw0W2XixDEHjYUzosA/vID00Mk6a+dHDf6/7V7PSs4f+TmNsMD7yqpG7o9jT0nEwrKYNi4D/5Hwk1zFCiOYvraVBybO6LQtWOlYpa1L6Ktp2eX00D7c=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=eto3VWOmORBLJ4mYHNG0mJsQLd/KQsch/HEJgAy7xvM=;
-	h=date:mime-version:subject:message-id:from;
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_204037_005193_57AC3CB8 
-X-CRM114-Status: GOOD (  24.97  )
+X-CRM114-CacheID: sfid-20261204_210429_623988_050C3D45 
+X-CRM114-Status: UNSURE (   8.67  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -85,113 +104,33 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sebastian,
+On the Armada 385 Linksys boards, eth0 is wired to port 6 of the
+88E6176/88E6352 switch over RGMII, but only port 5 (SGMII to eth2) is
+described. Patch 1 adds port 6 as a second CPU port, as was done for the
+Turris Omnia in f87db2005f73. Patch 2 changes eth0 to plain rgmii, as
+the switch adds the clock delays. This makes no functional difference
+with mvneta.
 
-On 12/5/2026 12:06 PM, Sebastian Reichel wrote:
-> Hi,
-> 
-> On Sat, Dec 05, 2026 at 10:19:07AM +0800, Chaoyi Chen wrote:
->> Hi,
->>
->> On 12/5/2026 1:14 AM, Robin Murphy wrote:
->>> On 04/12/2026 3:32 pm, Francesco Saverio Pavone wrote:
->>>> Hi Robin,
->>>>
->>>> On 2026-12-04 12:00, Robin Murphy wrote:
->>>>> If you reach the point of creating private abstractions of entire
->>>>> IOMMU API concepts inside a DRM driver, you should probably stop and
->>>>> think "Why aren't other drivers doing this?"
->>>>
->>>> Thank you. That was blunt, and it was right. I went and looked: no
->>>> driver outside drivers/iommu walks the reserved regions the way my
->>>> patch does.
->>>
->>> Heh, sometimes it's hard to see the wood for the trees when you're working backwards from one very specific symptom of a larger issue.
->>>
->>>> I am withdrawing the series.
->>>>
->>>> The driver already does the standard takeover. I think the real gap
->>>> is smaller: the VOP2 is not stopped before it is attached to the
->>>> IOMMU domain, while the older VOP driver resets itself first. I will
->>>> look at that instead, and only send something if it removes the
->>>> faults on my board.
->>>
->>> I don't doubt that both the IOMMU driver and the VOP drivers might need a bit of smoothing out to make this properly work, it's just one of those scenarios where I'm almost certain that taking a step back to do things the "right" way will end up being easier.
->>>
->>> And that's not to say that this "minimal glitch" approach of pre-mapping the initial framebuffer prior to attaching the domain (and ideally unmapping it again as soon as we're sure it's out of use) isn't still potentially worth exploring, just that I'd hope we could pull the relevant config straight out of the VOP registers, or at worst add a DRM-appropriate way to query any existing sysfb aperture. But yeah, if just stopping the thing for the duration of driver registration is good enough for now, even simpler!
->>>
->>
->> Yes, this depends largely on what we are trying to achieve. 
->>
->> If we merely want to eliminate the IOMMU warnings, then resetting the
->> hardware before attach, or stopping the DMA, would easily accomplish that.
->>
->> But if we want the display to remain completely continuous throughout the
->> entire boot process and to transition smoothly from IOMMU disabled to
->> IOMMU enabled, then it may require more effort.
->>
->> I saw some interesting examples:
->>
->> - Exynos uses a default domain. 
->> - Msm mdp4/mdp5 disable display before attaching IOMMU.
->> - i915 wraps the reserved region as a GEM object (DRM framebuffer)
->>   and displays it.
->>
->> If we adopt an i915-style takeover, perhaps we need to do the following:
->>
->> {
->>   rockchip_gem_alloc_object() /* alloc object */
->>   drm_mm_reserve_node() /* optional? reserve old iova */
->>   iommu_map_sgtable() /* map old iova to new GEM */
->>   /* copy old fb data to new GEM */
->> }
->>
->> /* Now iova is in private domain */
->>
->> rockchip_drm_dma_attach_device() /* IOMMU take over! */
->>
->> /* after userspace take over */
->> {
->>   iommu_unmap();
->>   drm_mm_remove_node();
->>   drm_gem_object_put();
->> }
->>
->> This looks more like something done in the DRM world. 
->> Robin, what do you think of this? Thank you.
-> 
-> FYI there is some ongoing work for generic DRM helpers regarding DRM
-> state readout from prior boot stages (I haven't found the time to
-> look at this closer myself, so not sure how much they help with the
-> IOMMU specifically):
-> 
-> https://lore.kernel.org/dri-devel/20261127-drm-state-readout-v10-0-0259582d45a8@kernel.org/
-> 
+Tested on a WRT3200ACM (Rango).
 
-Yes, I noticed this series earlier, but I think its benefit for the
-IOMMU is limited.
+Claude Code (Opus) was used to help prepare these patches.
 
-It is intended to establish the initial state by reading hardware
-registers. In my view, this can help us maintain resources such as
-clocks and power domains during the boot process, and without needing
-to repeatedly perform enable and similar operations on the PHY.
+Rosen Penev (2):
+  ARM: dts: marvell: armada-385-linksys: add switch port 6 node
+  ARM: dts: marvell: armada-385-linksys: use rgmii phy-mode for eth0
 
-And once the IOMMU operations described above are justified, the two
-could perhaps be combined in some way.
-
-> Greetings,
-> 
-> -- Sebastian
+ arch/arm/boot/dts/marvell/armada-385-linksys.dtsi | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
 -- 
-Best, 
-Chaoyi
+2.56.1
+
 
