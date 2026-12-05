@@ -2,86 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3911D606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 13:37:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A782606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 13:45:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fcieklWD;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UbH4SjBi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ztCp+pTH;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GV4SBhF2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
-	Subject:Message-ID:Mime-Version:Date:Reply-To:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3phJX1PiBSqAF7XIO/PRQkVkwGlGPR+o3oVGZ5/saUE=; b=fcieklWDT8HfWOxaMeLJpd8i2C
-	c9z69O8tC+fZN7bnwvKj+2m4f0L1VE+TqS1Kfw0Lu0PB6Dr6CGbS9hy4Qbs2O+mHTQC/dyWu0LZVG
-	KuGqQVzrg9zURLrR8G/n72BK6uoItU1nTf25ZF/8Ohpk5qfUFvXdcD6kHNq3X/ctMjljnI0Cs2ymS
-	Lc6/FGRuqWeO/iZ/f0NK/gZWtHme9kQEFf9bUw4lU3+Agtb+W/aOAKy2x3BWkNBXJhEV2JZxes8Ds
-	SOWaBK4qjzbuaHGgxjf/Q4EKWP5eVb1JeMg5ciIqUuXRvriZaXN4w42FJe1Fe8GXQB3ltzYFDR6A2
-	uzE17x8A==;
+	bh=gXLiMowl62QLVVEvFfTQ6OsPiakI/lvGP9C+AtokR2M=; b=ztCp+pTHVDOx/1PhjUQz31J4zb
+	mW4Muoz2jQimcEHueP77YtdCXUq5vpQtTG0XVV1IsOiRtMEP7RwWtfBf110tgWW8aZPErVG+3nn1I
+	WDJqltMAdVRtdm2KqKiguLskevcTYX7G0g0tzMj1oGfsSxiFjcViUlSV8eE1RlmHW4MeDfbEByMbN
+	+aVrwuWNqbIXtP01/D+hWAThDfh/FSQkua3yyXjnmyu6aKWICI7tqCLFEmATksO/aNC4JQQxYuju6
+	Wynd8OmfIkYX2KjBloJH3QcUsbzyJMbt5ipw8xkq5WGL4Lg7SedbAfqydcOq/gScTcRIRgZtyKcoz
+	SAQX1KtA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZpx8-00000002UEB-0cOg;
-	Sat, 05 Dec 2026 13:37:26 +0000
-Received: from mail-pf1-x445.google.com ([2607:f8b0:4864:20::445])
+	id 1xZq4Z-00000002UdZ-01Zq;
+	Sat, 05 Dec 2026 13:45:07 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZpx3-00000002UCV-1UjH
+	id 1xZq4W-00000002UdG-3Eun
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 13:37:24 +0000
-Received: by mail-pf1-x445.google.com with SMTP id d2e1a72fcca58-89fb6a45c48so1424394b3a.1
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 05 Dec 2026 05:37:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796477840; x=1797082640; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3phJX1PiBSqAF7XIO/PRQkVkwGlGPR+o3oVGZ5/saUE=;
-        b=UbH4SjBigPPdlqUmHS9c13ybXSlH4yBzytznbHCMzj2BJiQsALJhSwgqWidR0H9iym
-         GeVRw/0hKwVNbuQNHcbjN6Mt+Ot9V4dvCmLZuy0GT5ZQ2lirjTD4ITfWKFVly4jJ0yEZ
-         UVnmEgVvmcxaDu5GUPbxSb0MMuClle6r31RVUUdda/4QSj5F7vZzBAbDHaKTLzX6lE2a
-         ULu/w3FQsOzNDogsdoyd3h/K4wdKIC+rHzZLpBVfUMLnu5MYapltqFua34KkFQkupdjI
-         Z6D6goQswSPld6elSp5dYQsJ430k75EvFQCs1hKjPh2Mg+f+iMaxJypGS8aMjvL8cytv
-         D+vg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796477840; x=1797082640;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3phJX1PiBSqAF7XIO/PRQkVkwGlGPR+o3oVGZ5/saUE=;
-        b=nJ4t8rPJIFXi5gzqc3PFXgCyA5j0C3iAu0U/4MUiS52N21wzWLqo0QCsUBbDiBNP0l
-         QcAdFNVd3dSPPtHYU2xQTsUkZi8cKgCyejGPiQnU3oq4L9MQbXDCGCYCGkZ4+FTMUlqE
-         WtaC7HZsIITi7S4bwL1IVO2hUJCgSjNBlVxuUeCOUf9aDgTIOpzdq7TMdbBlCM9lzyA0
-         AQmFRj/ooQMQb2ZJ3up/nf5I7YMRu153AyEWPKuk0jYbdgwhXTUR3J7IkORtukBWxY5o
-         9AccDJckooxb6FCOgSKXjcz2QzY8DdobLupTmU8ota0aFD6Kt2ny9RS3zfAt5vkQThA5
-         tnmA==
-X-Forwarded-Encrypted: i=1; AL+hErG2jWXT90tyFz+wLZmRiYSxdxGHaOq/daXNH1YXWRlZyJYlLhwD13awweqjfSQnapNjkBszZW9lcmZR1ZN/pdPu@lists.infradead.org
-X-Gm-Message-State: APuU4Z+alWabO8qaAAYYNrkEHtiszwOWIcQxz8HSNecfK/711Oi4mxGF
-	LXY4SMN+76FmpMYs0dMb4RB92bG0koR0kR4zdQ1ycM2S22jXn1yVMEZKmgU1e83BosXhdrjQeoT
-	OEg==
-X-Received: from pfgu33.prod.google.com ([2002:a05:6a00:9a1:b0:88f:3126:fa44])
- (user=wakel job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a00:22c8:b0:89f:d9b2:4a1c
- with SMTP id d2e1a72fcca58-8de2d52a9eemr4438188b3a.28.1796477839479; Sat, 05
- Dec 2026 05:37:19 -0800 (PST)
-Date: Sat,  5 Dec 2026 13:37:17 +0000
+	Sat, 05 Dec 2026 13:45:04 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id B23AD611AE;
+	Sat,  5 Dec 2026 13:45:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E490A1F00936;
+	Sat,  5 Dec 2026 13:45:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796478303;
+	bh=gXLiMowl62QLVVEvFfTQ6OsPiakI/lvGP9C+AtokR2M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GV4SBhF2UiquuqTU02wzXmTjcIYUXJ3i84LH7B5LmBQLsFx+mWnZYhyBPpAdDiLmn
+	 r4/A+z1hmjItBCB4nvOawEnvuxK4lZE/k9z7cNaZa4e0HoOwdiRjVULsPaY/yvJevK
+	 XwpXQCJe/xs/NUPiDFw2FohfMlTyx68aoUQ9W3eYOf2/6Zr+5AcECCepCjRcUif1oB
+	 w4e+cslCQNjOdmHs6rOGnttJQtgHmDLVCaXNmDzPpaKST3QLMY8KIkKt1To8aoF/ZP
+	 qNPqXmAC7Y9yG/LytbXbGh8UQpKhlzJjpT+22yDHxNn/NdW0CFky86ywmV9gt7DXIF
+	 uZaGZr/xXOTug==
+Date: Sat, 5 Dec 2026 14:45:01 +0100
+From: Lorenzo Bianconi <lorenzo@kernel.org>
+To: John Crispin <john@phrozen.org>
+Cc: Ray Liu <ray.liu@airoha.com>, Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	devicetree@vger.kernel.org, lei.dong@airoha.com,
+	Linqi.zhang@airoha.com, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org,
+	Rajeev.kumar@airoha.com, upstream@airoha.com, Weifeng.xu@airoha.com,
+	zhengping.zhang@airoha.com
+Subject: Re: [PATCH v2 2/2] spi: airoha: add support for AN7589
+Message-ID: <axQVXfr1cDKrTYtx@lore-desk>
+References: <20261204185823.3797250-1-john@phrozen.org>
+ <20261204185823.3797250-3-john@phrozen.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261205133717.1004788-1-wakel@google.com>
-Subject: [PATCH] arch_topology: Always call cpu_smt_set_num_threads() at init
-From: Wake Liu <wakel@google.com>
-To: Sudeep Holla <sudeep.holla@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J . Wysocki" <rafael@kernel.org>
-Cc: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
-	Yicong Yang <yangyicong@hisilicon.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Pierre Gondois <pierre.gondois@arm.com>, 
-	Jonathan Cameron <Jonathan.Cameron@huawei.com>, Hanjun Guo <guohanjun@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Wake Liu <wakel@google.com>
-Content-Type: text/plain; charset="UTF-8"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_053721_432767_94648817 
-X-CRM114-Status: GOOD (  16.96  )
-X-Spam-Score: -9.5 (---------)
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="XUkczMemohhoLdLL"
+Content-Disposition: inline
+In-Reply-To: <20261204185823.3797250-3-john@phrozen.org>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -92,99 +77,189 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Currently cpu_smt_set_num_threads() is only called at the end of
-parse_socket() and parse_acpi_topology(). Several initialization paths
-in init_cpu_topology() return without ever calling it, including DT
-systems without a /cpus or /cpus/cpu-map node (such as arm64 virtual
-machines without a DT topology map), early error returns in
-parse_socket() when parse_cluster() fails on a socket node, early error
-returns in parse_acpi_topology() when PPTT is absent or invalid, and
-systems with neither ACPI nor a populated DT.
+--XUkczMemohhoLdLL
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-In addition, if parse_dt_topology() fails after parse_socket() succeeds
-(for example, when a possible CPU has package_id < 0),
-init_cpu_topology() discards the topology via reset_cpu_topology() but
-leaves SMT control enabled with the discarded max_smt_thread_num.
+> The AN7589 NFI takes a 36 bit DMA address: the upper 4 bits go into a
+> second register at 0x88. Add match data with the width of the DMA
+> address, use it for the DMA mask and write the upper register only on
+> the AN7589, so the EN7581 and EN7523 never touch an offset they do not
+> document.
+>=20
+> Signed-off-by: John Crispin <john@phrozen.org>
 
-When cpu_smt_set_num_threads() is never called on an architecture that
-selects CONFIG_HOTPLUG_SMT (such as arm64), kernel/cpu.c leaves
-cpu_smt_control as CPU_SMT_ENABLED, cpu_smt_max_threads as 0, and
-cpu_smt_num_threads as UINT_MAX. Reading
-/sys/devices/system/cpu/smt/control then hits control_show() and prints
-"-1" instead of "notsupported", violating the sysfs ABI and failing LTP
-sys_cpu_smt01.
+Hi John,
 
-Have parse_acpi_topology() update the file-scope max_smt_thread_num
-instead of a shadowed local variable, reset max_smt_thread_num to 1
-alongside reset_cpu_topology() on any topology parsing error, and call
-cpu_smt_set_num_threads() unconditionally once in init_cpu_topology().
+just a couple of nits inline. Fixing them:
 
-Fixes: 5deb9c789ae4 ("arch_topology: Support SMT control for OF based system")
-Fixes: e6b18ebfaf63 ("arm64: topology: Support SMT control on ACPI based system")
-Signed-off-by: Wake Liu <wakel@google.com>
----
- drivers/base/arch_topology.c | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
 
-diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
-index e51fc9f5e976..816099269116 100644
---- a/drivers/base/arch_topology.c
-+++ b/drivers/base/arch_topology.c
-@@ -639,17 +639,6 @@ static int __init parse_socket(struct device_node *socket)
- 	if (!has_socket)
- 		ret = parse_cluster(socket, 0, -1, 0);
- 
--	/*
--	 * Reset the max_smt_thread_num to 1 on failure. Since on failure
--	 * we need to notify the framework the SMT is not supported, but
--	 * max_smt_thread_num can be initialized to the SMT thread number
--	 * of the cores which are successfully parsed.
--	 */
--	if (ret)
--		max_smt_thread_num = 1;
--
--	cpu_smt_set_num_threads(max_smt_thread_num, max_smt_thread_num);
--
- 	return ret;
- }
- 
-@@ -854,7 +843,6 @@ static bool __init acpi_cpu_is_threaded(int cpu)
-  */
- __weak int __init parse_acpi_topology(void)
- {
--	unsigned int max_smt_thread_num = 1;
- 	struct cpu_smt_info *entry;
- 	struct xarray hetero_cpu;
- 	unsigned long hetero_id;
-@@ -923,7 +911,6 @@ __weak int __init parse_acpi_topology(void)
- 		kfree(entry);
- 	}
- 
--	cpu_smt_set_num_threads(max_smt_thread_num, max_smt_thread_num);
- 	xa_destroy(&hetero_cpu);
- 	return 0;
- }
-@@ -944,8 +931,11 @@ void __init init_cpu_topology(void)
- 		 * arch-specific early cache level detection a chance to run.
- 		 */
- 		reset_cpu_topology();
-+		max_smt_thread_num = 1;
- 	}
- 
-+	cpu_smt_set_num_threads(max_smt_thread_num, max_smt_thread_num);
-+
- 	for_each_possible_cpu(cpu) {
- 		ret = fetch_cache_info(cpu);
- 		if (!ret)
--- 
-2.56.1.915.g69d5ec7298-goog
+Regards,
+Lorenzo
 
+> ---
+> Changes in v2:
+> - Fail the probe when there is no match data (Mark).
+>=20
+>  drivers/spi/spi-airoha-snfi.c | 53+++++++++++++++++++++++++++++------
+>  1 file changed, 45 insertions(+), 8 deletions(-)
+>=20
+> diff --git a/drivers/spi/spi-airoha-snfi.c b/drivers/spi/spi-airoha-snfi.c
+> index 95bfde7c8e7f..aa4b56d1d5cb 100644
+> --- a/drivers/spi/spi-airoha-snfi.c
+> +++ b/drivers/spi/spi-airoha-snfi.c
+> @@ -132,6 +132,8 @@
+>  #define REG_SPI_NFI_STA				0x0060
+>  #define REG_SPI_NFI_FIFOSTA			0x0064
+>  #define REG_SPI_NFI_STRADDR			0x0080
+> +#define REG_SPI_NFI_STRADDR_2			0x0088
+> +#define SPI_NFI_STRADDR_2_ADDR_HI		GENMASK(3, 0)
+
+nit: REG_SPI_NFI_STRADDR_HIGH		0x0088
+     SPI_NFI_STRADDR_HIGH		GENMASK(3, 0)
+
+>  #define REG_SPI_NFI_FDM0L			0x00a0
+>  #define REG_SPI_NFI_FDM0M			0x00a4
+>  #define REG_SPI_NFI_FDM7L			0x00d8
+> @@ -218,13 +220,33 @@ enum airoha_snand_cs {
+>  	SPI_CHIP_SEL_LOW,
+>  };
+> =20
+> +struct airoha_snand_data {
+> +	u8 dma_addr_bits;
+> +};
+> +
+>  struct airoha_snand_ctrl {
+>  	struct device *dev;
+>  	struct regmap *regmap_ctrl;
+>  	struct regmap *regmap_nfi;
+>  	struct clk *spi_clk;
+> +	const struct airoha_snand_data *data;
+>  };
+> =20
+> +static int airoha_snand_set_dma_addr(struct airoha_snand_ctrl *as_ctrl,
+> +				     dma_addr_t dma_addr)
+> +{
+> +	int err;
+> +
+> +	err =3D regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR,
+> +			   lower_32_bits(dma_addr));
+> +	if (err || as_ctrl->data->dma_addr_bits <=3D 32)
+> +		return err;
+
+nit: I guess it is more clear doing:
+
+	if (err)
+		return err;
+
+	if (as_ctrl->data->dma_addr_bits <=3D 32)
+		return 0;
+
+> +
+> +	return regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR_2,
+> +			    FIELD_PREP(SPI_NFI_STRADDR_2_ADDR_HI,
+> +				       upper_32_bits(dma_addr)));
+> +}
+> +
+>  static int airoha_snand_set_fifo_op(struct airoha_snand_ctrl *as_ctrl,
+>  				    u8 op_cmd, int op_len)
+>  {
+> @@ -647,9 +669,7 @@ static ssize_t airoha_snand_dirmap_read(struct spi_me=
+m_dirmap_desc *desc,
+>  	if (err)
+>  		goto error_dma_mode_off;
+> =20
+> -	/* set dma addr */
+> -	err =3D regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR,
+> -			   dma_addr);
+> +	err =3D airoha_snand_set_dma_addr(as_ctrl, dma_addr);
+>  	if (err)
+>  		goto error_dma_unmap;
+> =20
+> @@ -836,9 +856,7 @@ static ssize_t airoha_snand_dirmap_write(struct spi_m=
+em_dirmap_desc *desc,
+>  	if (err)
+>  		goto error_dma_mode_off;
+> =20
+> -	/* set dma addr */
+> -	err =3D regmap_write(as_ctrl->regmap_nfi, REG_SPI_NFI_STRADDR,
+> -			   dma_addr);
+> +	err =3D airoha_snand_set_dma_addr(as_ctrl, dma_addr);
+>  	if (err)
+>  		goto error_dma_unmap;
+> =20
+> @@ -1051,8 +1069,23 @@ static const struct regmap_config spi_nfi_regmap_c=
+onfig =3D {
+>  	.max_register	=3D REG_SPI_NFI_SNF_NFI_CNFG,
+>  };
+> =20
+> +static const struct airoha_snand_data airoha_en7581_snand_data =3D {
+> +	.dma_addr_bits =3D 32,
+> +};
+> +
+> +static const struct airoha_snand_data airoha_an7589_snand_data =3D {
+> +	.dma_addr_bits =3D 36,
+> +};
+> +
+>  static const struct of_device_id airoha_snand_ids[] =3D {
+> -	{ .compatible	=3D "airoha,en7581-snand" },
+> +	{
+> +		.compatible	=3D "airoha,an7589-snand",
+> +		.data		=3D &airoha_an7589_snand_data,
+> +	},
+> +	{
+> +		.compatible	=3D "airoha,en7581-snand",
+> +		.data		=3D &airoha_en7581_snand_data,
+> +	},
+>  	{ /* sentinel */ }
+>  };
+>  MODULE_DEVICE_TABLE(of, airoha_snand_ids);
+> @@ -1073,6 +1106,9 @@ static int airoha_snand_probe(struct platform_devic=
+e *pdev)
+> =20
+>  	as_ctrl =3D spi_controller_get_devdata(ctrl);
+>  	as_ctrl->dev =3D dev;
+> +	as_ctrl->data =3D device_get_match_data(dev);
+> +	if (!as_ctrl->data)
+> +		return -ENODEV;
+> =20
+>  	base =3D devm_platform_ioremap_resource(pdev, 0);
+>  	if (IS_ERR(base))
+> @@ -1114,7 +1150,8 @@ static int airoha_snand_probe(struct platform_devic=
+e *pdev)
+>  		}
+>  	}
+> =20
+> -	err =3D dma_set_mask(as_ctrl->dev, DMA_BIT_MASK(32));
+> +	err =3D dma_set_mask(as_ctrl->dev,
+> +			   DMA_BIT_MASK(as_ctrl->data->dma_addr_bits));
+>  	if (err)
+>  		return err;
+> =20
+> --=20
+> 2.34.1
+>=20
+
+--XUkczMemohhoLdLL
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxQVXQAKCRA6cBh0uS2t
+rOP9AQC5TlV4zt6v8PJnTIfLh0NUi5kBbPS8yFU9QzmAr7Kz0wD+Jer3KeutLWGk
+aqtSslR/APkLsuaRe+doNV67+gh80Qo=
+=+BPL
+-----END PGP SIGNATURE-----
+
+--XUkczMemohhoLdLL--
 
