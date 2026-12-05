@@ -2,104 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 036E3606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 01:49:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F1D2606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 02:19:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2+KZBaH+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DS2ev6vB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P7oXjpmq;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=h56TofR5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:In-Reply-To:
-	Message-Id:Date:Subject:Cc:To:From:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=8NkWnVw9bHAWJ1iIvbcquSvZDjppD1qLPX+nFf2DUMg=; b=2+KZBaH+xyej3TSRTuo6/deHqx
-	xpCsMhyuWARLoPXYQYfE8dsne7fsH4Xid+5Y+RKxbpKreSCxNX1G6z8FOWm+tmg/tO/f7BMsWHbC2
-	m1ImCBUMWglXEn0yaSjwIS1Pzwn+uAc1MDRwPHMzXfN4vYwoaGfwkX8kF1mRw1FwdvYsdOBxzHaXL
-	mTX5rXzTSDUOV53C8i5v/kR3tp1muEDyIRIcmpdZvz4UNEnxebMQ1itrU7T29MNNUWt7YmFduNSvo
-	82zmh1CbCyXssFDyA3B45l1wwlZQeSD55Jwzph9rOuNCCm4xe6TUd3Uk0/4UU7RgMDLfLFvu1JtNP
-	Hvrpxj/A==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=j+UwdBM8gYnju1/iVyDnGC23heGs9r1JBoonuAoC/OI=; b=P7oXjpmqIPKola
+	0dtF/v/Xpp95A8HcVfibH2RL1noKwQC4c0eWctggbqK35/KqZpeNGlmGfiSxuspRvED8twEK95xe6
+	cx9R+adfbnWxBHKoWJKZ4XgqaCQp//6iVAY4A3uTGOYzI00d3MRRyCH5OihbLskIuK/Wo5gLUhCZW
+	6K02rczWl0o66WdBkVX+AyuSYKakqw8gyadmEntPGzZaVptDw6MgLuJFf1xdRJjUWTVGCbzCs7yRZ
+	7f1x+kO8z4bEfZIXFAn4p63Fj96rSFls39HoITQhzS4kujDgLW9x36QUP6Cr0SwzjUUokfebRf0dV
+	yiyWTRTwWBXNXVtxDNig==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZeuB-00000001slg-12MA;
-	Sat, 05 Dec 2026 01:49:39 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xZfND-00000001tm8-2w1u;
+	Sat, 05 Dec 2026 02:19:40 +0000
+Received: from mail-m82234.xmail.ntesmail.com ([156.224.82.234])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZeu1-00000001sjd-3768;
-	Sat, 05 Dec 2026 01:49:29 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2FB024337F;
-	Sat,  5 Dec 2026 01:49:29 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796435369;
-	b=WYc2G4yUMimQRvMQrYY4qNVqBfbpaBQUwGXNODAf/qXEfu8WldGkmKbGa0lxTOgHJv4N
-	 I/VITQPp+4W0t8+oOXn2TwycXjY5jzwLPaJiqIupTv4hjrv1t4dFea38IngDFtxfT1YfS
-	 DBsKTpalqeMV1HEQEXP/X5t9nSYy5rEei3jzbR3IAc/KVbULYqfrU+ALBu5Tb6ZQ3AKu/
-	 INlQ+Oid/VOh3FVcFIiAQcsI8DVYeEy+xOKji2JXwCOLgGCyBywBYn3NXAoN4sKLzvqmC
-	 m4CZphgY093lBCKSGiOdIRImv3cBcAFUy352BnxSQa/ZoSAymjZOhCnEaU7gNy/QbKQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796435369;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8NkWnVw9bHAWJ1iIvbcquSvZDjppD1qLPX+nFf2DUMg=;
-	b=BiXagKPCxiZ8pfSIVU+MlcW8AASobpykYtf4OHN/PPNHuaAO6qVFFQSK0H6sMJkvtBiC
-	 iOjdpSqlpnsa+sR3OAjj/tltAAsR+NuA9J9kQ/euCMVEcNvdDZjQbaCtR7X8mwYvIofPd
-	 +JpMxO6pcWeP1DjhWrWiAAx5mQVHtCqSRIf7KEKE1Rq9nWi4gOrzJJNPo9MKiTCb1PCVW
-	 25m5B+z1VC6SiVu7Tf050L8HWBQYkUBimYlpWVqWcnCD5sQR4XgEXZRiJ8O6o0T01wBS3
-	 jJdh6ItW5N998Aa5hfMsVu5r0LQO1BMWs+6W9M21F/SKZ4QKqgxbv6AOk0dINeeuCzA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4C94C1F00A07;
-	Sat,  5 Dec 2026 01:49:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796435369;
-	bh=8NkWnVw9bHAWJ1iIvbcquSvZDjppD1qLPX+nFf2DUMg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=DS2ev6vBIcE7DtRAomEGyIKpvLzNgjrFtwdF95B+JSNhOZetH2s8b6P6oyUPd6M65
-	 NTlJfppp9KRIl9/oGiO+e3QtWwKow/l/SRfuiYb5gchrt0FOuVtHpYPiDv3yrW33EI
-	 hzt+86VwcQs+8aTgTJWl2ofcgueAtZnoQ7mqT5T2XNvDNmB6LuiimBDBpzIqtWLxlC
-	 2iEA0l28WnTVzzkIm/sUSnfUY9y1aq6X2dkyMymO6mNjBETYF5TcnfGu3TRHvv1FlA
-	 WckS1LISCS/yOS9AjKQCgUUvYJs/bAKbYDU1cHzD3/r/zm1QnIevrLfmU0K4fPPGij
-	 gcRulbMV3Lr0A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D169C50129;
-	Sat,  5 Dec 2026 01:49:27 +0000 (UTC)
-From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
-To: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: rva333@protonmail.com, amergnat@baylibre.com, me@adomerle.pw, 
- devicetree@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, phone-devel@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-Subject: [PATCH v6 2/3] soc: mediatek: mtk-pmic-pwrap: Skip WDT source and
- init on arbiter SoCs
-Date: Sat, 05 Dec 2026 01:49:28 +0000
-Message-Id: <20261205014926.58916-3-iasnezhkov@gmail.com>
-In-Reply-To: <20261205014926.58916-1-iasnezhkov@gmail.com>
-References: <20261205014926.58916-1-iasnezhkov@gmail.com>
+	id 1xZfN1-00000001tjz-3OzC;
+	Sat, 05 Dec 2026 02:19:33 +0000
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 6fce62210;
+	Sat, 5 Dec 2026 10:19:09 +0800 (GMT+08:00)
+Message-ID: <480259ce-4971-45d4-b34e-e8b5a8e6ee29@rock-chips.com>
+Date: Sat, 5 Dec 2026 10:19:07 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796435366; l=3079;
- i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
- bh=m0xuj9za68Br/7PCJVwUv+MuyKjVcTO9grIIogMp69M=;
- b=hznODdWAh8Pnva33NQVgp3Xj/zZYzepSOXW+k6qiQp2Kmo5DUjJ2+mPtVwDQR4LECPU+x/UiL
- ZsfYlczTeVXDfmmaVrp4zYSjFgwgIdoPryvGoGP5wuRY6dlQneLvVUg
-X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
- pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
-X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
- auth_id=1643
-X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v2 3/3] drm/rockchip: Map the reserved regions 1:1 in
+ the DRM IOMMU domain
+To: Robin Murphy <robin.murphy@arm.com>,
+ Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>,
+ Andy Yan <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
+References: <f32c3bfc-366d-43e2-926d-8bb6366ba929@arm.com>
+ <20261204153227.7794-1-pavone.lawyer@gmail.com>
+ <b2d9a43d-13cd-452d-9aa3-b46df94d85e3@arm.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <b2d9a43d-13cd-452d-9aa3-b46df94d85e3@arm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa243ff87ec03a7kunmba5229301f6d88
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTkwZVkkfTRlMGUpJSU9JTVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=h56TofR5Z8QAWLPISpQQeZGGMmPekI2RnJykBkFRyg/NJwBCO01h62iTtLV+bBzfWC5yxWgNY7Bm4HZG65FNwTYorR7YSbVS9v4v7fF372bkzaafe2CB+LoQKx99fOs31AN9K7kHq1H/IXqk+T2vSDgAaAADBt0CV9bFSZbK19E=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=j+UwdBM8gYnju1/iVyDnGC23heGs9r1JBoonuAoC/OI=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261204_181931_323595_9A3A8958 
+X-CRM114-Status: GOOD (  19.54  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,91 +81,88 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: iasnezhkov@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+Hi,
 
-Commit 9d498d0b4043 ("soc: mediatek: pwrap: add arbiter capability")
-added PWRAP_CAP_ARB for PMIF-SPI arbiter SoCs (MT6873, MT8195, and the
-upcoming MT6789), where the bootloader already initializes the wrapper
-and the watchdog registers (PWRAP_WDT_UNIT, PWRAP_WDT_SRC_EN, and
-PWRAP_WDT_SRC_EN_1) are absent from the per-SoC register tables.
+On 12/5/2026 1:14 AM, Robin Murphy wrote:
+> On 04/12/2026 3:32 pm, Francesco Saverio Pavone wrote:
+>> Hi Robin,
+>>
+>> On 2026-12-04 12:00, Robin Murphy wrote:
+>>> If you reach the point of creating private abstractions of entire
+>>> IOMMU API concepts inside a DRM driver, you should probably stop and
+>>> think "Why aren't other drivers doing this?"
+>>
+>> Thank you. That was blunt, and it was right. I went and looked: no
+>> driver outside drivers/iommu walks the reserved regions the way my
+>> patch does.
+> 
+> Heh, sometimes it's hard to see the wood for the trees when you're working backwards from one very specific symptom of a larger issue.
+> 
+>> I am withdrawing the series.
+>>
+>> The driver already does the standard takeover. I think the real gap
+>> is smaller: the VOP2 is not stopped before it is attached to the
+>> IOMMU domain, while the older VOP driver resets itself first. I will
+>> look at that instead, and only send something if it removes the
+>> faults on my board.
+> 
+> I don't doubt that both the IOMMU driver and the VOP drivers might need a bit of smoothing out to make this properly work, it's just one of those scenarios where I'm almost certain that taking a step back to do things the "right" way will end up being easier.
+> 
+> And that's not to say that this "minimal glitch" approach of pre-mapping the initial framebuffer prior to attaching the domain (and ideally unmapping it again as soon as we're sure it's out of use) isn't still potentially worth exploring, just that I'd hope we could pull the relevant config straight out of the VOP registers, or at worst add a DRM-appropriate way to query any existing sysfb aperture. But yeah, if just stopping the thing for the duration of driver registration is good enough for now, even simpler!
+>
 
-However, pwrap_probe() only guarded PWRAP_WDT_UNIT with
-!HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB), leaving the writes to
-PWRAP_WDT_SRC_EN and PWRAP_WDT_SRC_EN_1 unconditional. Because omitted
-entries in static const int regs[] default to 0, those writes land at
-offset 0x0 (PWRAP_INIT_DONE2) and overwrite it with wdt_src
-(0xffffffff) on every probe. Similarly, falling into pwrap_init() on
-PWRAP_CAP_ARB SoCs would write legacy non-arbiter registers whose
-offsets also default to 0x0.
+Yes, this depends largely on what we are trying to achieve. 
 
-Extend the !HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB) guard in
-pwrap_probe() to cover PWRAP_WDT_SRC_EN, PWRAP_WDT_SRC_EN_1, and the
-cold pwrap_init() fallback.
+If we merely want to eliminate the IOMMU warnings, then resetting the
+hardware before attach, or stopping the DMA, would easily accomplish that.
 
-Fixes: 9d498d0b4043 ("soc: mediatek: pwrap: add arbiter capability")
-Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
----
-Changes since v5:
-- None.
+But if we want the display to remain completely continuous throughout the
+entire boot process and to transition smoothly from IOMMU disabled to
+IOMMU enabled, then it may require more effort.
 
-Added in v3. Drafted with an AI coding assistant.
+I saw some interesting examples:
 
- drivers/soc/mediatek/mtk-pmic-wrap.c | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+- Exynos uses a default domain. 
+- Msm mdp4/mdp5 disable display before attaching IOMMU.
+- i915 wraps the reserved region as a GEM object (DRM framebuffer)
+  and displays it.
 
-diff --git a/drivers/soc/mediatek/mtk-pmic-wrap.c b/drivers/soc/mediatek/mtk-pmic-wrap.c
-index 11f6f30..bdc0f90 100644
---- a/drivers/soc/mediatek/mtk-pmic-wrap.c
-+++ b/drivers/soc/mediatek/mtk-pmic-wrap.c
-@@ -2553,7 +2553,8 @@ static int pwrap_probe(struct platform_device *pdev)
- 	 * The PMIC could already be initialized by the bootloader.
- 	 * Skip initialization here in this case.
- 	 */
--	if (!pwrap_readl(wrp, PWRAP_INIT_DONE2)) {
-+	if (!HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB) &&
-+	    !pwrap_readl(wrp, PWRAP_INIT_DONE2)) {
- 		ret = pwrap_init(wrp);
- 		if (ret)
- 			return dev_err_probe(wrp->dev, ret, "init failed\n");
-@@ -2571,16 +2572,18 @@ static int pwrap_probe(struct platform_device *pdev)
- 				     "initialization isn't finished\n");
- 
- 	/* Initialize watchdog, may not be done by the bootloader */
--	if (!HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB))
-+	if (!HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB)) {
- 		pwrap_writel(wrp, 0xf, PWRAP_WDT_UNIT);
- 
--	/*
--	 * Since STAUPD was not used on mt8173 platform,
--	 * so STAUPD of WDT_SRC which should be turned off
--	 */
--	pwrap_writel(wrp, wrp->master->wdt_src, PWRAP_WDT_SRC_EN);
--	if (HAS_CAP(wrp->master->caps, PWRAP_CAP_WDT_SRC1))
--		pwrap_writel(wrp, wrp->master->wdt_src, PWRAP_WDT_SRC_EN_1);
-+		/*
-+		 * Since STAUPD was not used on mt8173 platform,
-+		 * so STAUPD of WDT_SRC which should be turned off
-+		 */
-+		pwrap_writel(wrp, wrp->master->wdt_src, PWRAP_WDT_SRC_EN);
-+		if (HAS_CAP(wrp->master->caps, PWRAP_CAP_WDT_SRC1))
-+			pwrap_writel(wrp, wrp->master->wdt_src,
-+				     PWRAP_WDT_SRC_EN_1);
-+	}
- 
- 	if (HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB))
- 		pwrap_writel(wrp, 0x3, PWRAP_TIMER_EN);
+If we adopt an i915-style takeover, perhaps we need to do the following:
+
+{
+  rockchip_gem_alloc_object() /* alloc object */
+  drm_mm_reserve_node() /* optional? reserve old iova */
+  iommu_map_sgtable() /* map old iova to new GEM */
+  /* copy old fb data to new GEM */
+}
+
+/* Now iova is in private domain */
+
+rockchip_drm_dma_attach_device() /* IOMMU take over! */
+
+/* after userspace take over */
+{
+  iommu_unmap();
+  drm_mm_remove_node();
+  drm_gem_object_put();
+}
+
+This looks more like something done in the DRM world. 
+Robin, what do you think of this? Thank you.
+
+> Cheers,
+> Robin.
+
 -- 
-2.54.0 (Apple Git-157)
-
-
+Best, 
+Chaoyi
 
