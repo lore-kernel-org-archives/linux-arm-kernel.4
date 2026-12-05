@@ -2,110 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52880606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 23:49:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1170606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 23:54:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zBWyEycA;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nMzQijRC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3vHIA8GM;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LcYQI+bN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=AjMfjWLx/nhypBsfa3TBtWfPvmOs7bWJdJfSFcAcWDY=; b=zBWyEycAW5AeIv
-	rrnk4Kkpufl0cVb13L86+EhY+w7Qvm86yq+LBgUGLge5gLB27u5svgEwMM1p9VZWmI4lEmx7MvThW
-	SEiTXoCtrS2Q1HmKtMY8KXnYk6io0huwYm/QLGWH0V8GC9iX2LgmgRuDajf/23PRiBdqYnbmozMVA
-	VGoKlgzQd1ren9ibM1Nes3OlUpLjRW+soG0R5WjaLP+J6q7Xokv1/ChmJm8UQB8H5oFteE4mSMNI5
-	HIDF4PtRr9+DDzYM18Cw7oe8QXpg6z//61AVsiiEZTevEhOsp8O6HMLQMW5siwFtXVkl99k0RmbvF
-	E035TbRZVXeyc6GM+jeg==;
+	List-Owner; bh=2t9hKuU8vXSOm655+/rM3ogumqNjZbZgmG+kd3v1wOw=; b=3vHIA8GMzSQKBK
+	qb8Ho/DQxjR4SK74a52dEpmJ6A8S3hlYMAl4ZxuLDXym3BXDcuMchGpFpKjUG5Qdh3BTDx+sTtOqD
+	tMSmhxESw3YCeAfXMk30T8/sCURl77WeN9yks4usznEdbNtbInPSrQy27Omu7cv/WxdPio78UA+KQ
+	Bc8kFaLiE3Z0TnzlPPH32a2/rVYyjDucs6P1pspiOIubSMqGn2T1dVOU/C/MHCYFJjNtkAPuJtu7t
+	nGbp0Pacl/eIhXooPdskflofkc96O33P9WA0QdLAmGtesVLyha0sO5/UQt7WTvUcT/Co+jGVljYLs
+	Z4kUNVJhff8dc515LZww==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZzUy-000000031A2-1ENK;
-	Sat, 05 Dec 2026 23:49:00 +0000
-Received: from mail-dy2-x09.google.com ([2607:f8b0:4864:36::9])
+	id 1xZzZq-000000031Rn-0IGE;
+	Sat, 05 Dec 2026 23:54:02 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZzUv-0000000319g-2628
+	id 1xZzZo-000000031Rf-2nQa
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 23:48:58 +0000
-Received: by mail-dy2-x09.google.com with SMTP id 5a478bee46e88-387506f230eso66781eec.1
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 05 Dec 2026 15:48:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796514536; x=1797119336; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AjMfjWLx/nhypBsfa3TBtWfPvmOs7bWJdJfSFcAcWDY=;
-        b=nMzQijRCJumgZzE9xRbGgb1/Kkl1zScKjfnjMt73c9VxDai9KEpWldyY4jnb7qk/8W
-         kYprZOIFjMBI8b2v3P41vQSwSKcMK3DQ8HYZfve+XedpwuODH+MgfCFK9zETqLmu926Q
-         CCrr5w+F06zv04trLB4UeR+wvlXrRxm57n5PBJ6vY6rQZyI/4qNaFei41uZuua96IAUu
-         TTUkNkNgbLmIFJaflPTsyRsqIaW971zenPG85Iyhwica408cZuHwGBuuEcHpyfWyjV+L
-         p3HnvMqHYffzI+d95jUNkqzJX/TJLs+aJAnrpwD7MOxH70tpd0+nyHyOdksQKxi6MhRo
-         6aLg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796514536; x=1797119336;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AjMfjWLx/nhypBsfa3TBtWfPvmOs7bWJdJfSFcAcWDY=;
-        b=qjRajZhDA/mEnFR96PiVAZEwPPRl+RomxBhH9M6Zzks8uDZTOEJpxF7AK0JrQsx3Xk
-         1TogtWaK/h2/5RaK4tJ6hNRT033TzKdCZeQyULmTI14uy6m8se8w5Iv1ZugVGuQOCx/N
-         xGO6sKQaOEmXlM3C4nTI6icwgqF/M4SCThaEnJbEHn9LXbr284afM8+D7mXPh02y0Gws
-         pp57ukPHAFAbOG6QRTfQfdkkMmBze2wp7QwFdnqfIcK71UwdDHGxQcSJsAwiA/s3STr6
-         rrHxZCcCVAvwXn4LO0/rdX5E49qgccX/ZKK8o7sfbkl/lmul4M7TsmX1BbS4zAAbkuQn
-         AW5w==
-X-Forwarded-Encrypted: i=1; AL+hErFE84lh1lofPyJlB/V4rrGlMJalMiTQZNyJqan2mVNM+Adspd4M4sqqIPSwi4IxzCrblxXkFCcO8x8Af2sH5GKn@lists.infradead.org
-X-Gm-Message-State: AB4q+uF8Ec9R744DdCO+yUgcLU2LqdzEQgNACSxP8FSjbEIpWWCD9Ha2
-	dk+8w1+kYRcMT0bmS8eIjotg/5k4AMko2j1zUpbtCkeBYoPbKLJCfQxTxEnj91jq
-X-Gm-Gg: AZFdTZfP8GQUlzGqB8GFej28YOUkIltVqCtEBrcg0JHwNXwphKAMFAWIYkPfiQ/q0MS
-	FJvq7EeeeCGuK4uhd8gcbFiCMlYpY2TQgBUkh8H2HQshPUZaAjtKdqr0wbBYfU+TIs8Tkkgspsa
-	aQeMqko0Uvg9wdcW8nMi4cirWFtcdO84fgL/2xKexu6LqwtuF0D2VXweH1mPyrQz0jOK0CbI2/Q
-	wQORVawN6hWtZXEH83ot0HbBcca2aGjw9TOcaXLR60UttXW1IlMk5oRsTW+i2Es8MZudLSuQlcd
-	uOaKt0tDn8M1gsYZwULuSTvGYFz/GtdtBo293cCSM/YgiEPdqSaikJ6UkeXF/bJeYS+umn45cap
-	ZaKIeIbOmQuCHNq6OuQAv8NtXMyZVz8syoyxcmWEE+cYvTkfDf6+TZw62aZ8PMrG2ikCFKg5oX2
-	A5sFhBU/Eiic8yGyLC4GB0irCyz2EqnR3xi2JME6NO4Og2CLD2U4+Qcqhx/vtlaRZ1yNQozTU7C
-	+hIqfMYb+8SE3oBVJOqOGoYl6r+nz7DvVRKkoFB+DyJq5hyrFalDaA8quwmEWPLzUR/i2ux3Bpi
-	di3pkppjP5u5DlfaRs0ublr2+3TBCptgPli8AhoCrJ+I59zUNzMXkmA4X5Nt7alxslOmwGpwXay
-	xC9n9DXrQ1wrtLLokezr1oen9NtYFde7DKAfCDG3wFBlVcgPniAwI57ZT1u/6GSzmkP5m0DRZoQ
-	ecg0eT0XZt4sc+PB3sqejm91nUmPWoZaI=
-X-Received: by 2002:a05:693c:811a:b0:381:5fe2:a079 with SMTP id 5a478bee46e88-38751fc26femr6339556eec.1.1796514536301;
-        Sat, 05 Dec 2026 15:48:56 -0800 (PST)
-Received: from [192.168.1.16] (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224895asm23776402eec.27.2026.12.05.15.48.55
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 05 Dec 2026 15:48:56 -0800 (PST)
-Message-ID: <6e65b544-ac64-42b4-a204-8bb2ea0008a7@gmail.com>
-Date: Sat, 5 Dec 2026 15:48:54 -0800
+	Sat, 05 Dec 2026 23:54:00 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id E6A7860A01;
+	Sat,  5 Dec 2026 23:53:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 411C61F0092B;
+	Sat,  5 Dec 2026 23:53:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796514838;
+	bh=2t9hKuU8vXSOm655+/rM3ogumqNjZbZgmG+kd3v1wOw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=LcYQI+bNYcVTO6yzz9dkz0nLTKxr9T3u8/YSYI184TwA2miq8vZ2DSQckhx4IjUUV
+	 ChiiXjcR7CR0Mxifs+zLthodNbgRzMxbcuHFfRM+zeng+3DGEaW7Ndz1PagnVG8fQN
+	 0aPgRAroOSsaUpEDjJlpDSrbIX38VbXs+Zk3P98j6W2eS6Hp7/mVCn1xwwuG4hPH5u
+	 QzlRSSOav9K2CBch+n15FHJCtLfbYyh5vNkMOYHK+I8ztPFq0olaRKI0h5OhCXzQ5p
+	 MJ6Y4K6KrvHCCiNByqAde15WQ9a8tWWErK5IM7V6sI8JZ2LYmja+r5M4B7jL7JMDNR
+	 DlPqfd97PKvNA==
+Date: Sat, 5 Dec 2026 23:53:51 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Varshini Rajendran <varshini.rajendran@microchip.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>, Claudiu Beznea
+ <claudiu.beznea@tuxon.dev>, Eugen Hristev <ehristev@kernel.org>, David
+ Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, "Nicolas Ferre" <nicolas.ferre@microchip.com>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ <linux-iio@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v7 08/18] iio: adc: at91-sama5d2_adc: adapt the driver
+ for sama7d65
+Message-ID: <20261205235351.62799059@jic23-hlaptop>
+In-Reply-To: <20261202070458.87970-9-varshini.rajendran@microchip.com>
+References: <20261202070458.87970-1-varshini.rajendran@microchip.com>
+	<20261202070458.87970-9-varshini.rajendran@microchip.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [GIT PULL] soc: deprecated platform removal for 7.5
-To: Arnd Bergmann <arnd@arndb.de>, soc@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Russell King <rmk+kernel@armlinux.org.uk>, Vladimir Zapolskiy
- <vz@mleia.com>, Aaro Koskinen <aaro.koskinen@iki.fi>,
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
- Andrew Lunn <andrew@lunn.ch>,
- Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
- Gregory Clement <gregory.clement@bootlin.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>, Frank Li
- <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
- Daniel Mack <daniel@zonque.org>, Haojian Zhuang <haojian.zhuang@gmail.com>,
- Robert Jarzmik <robert.jarzmik@free.fr>
-References: <7d052ff3-6d0a-47ff-a1cb-b7864ad2c248@app.fastmail.com>
-Content-Language: en-US
-From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-In-Reply-To: <7d052ff3-6d0a-47ff-a1cb-b7864ad2c248@app.fastmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_154857_550873_E2274652 
-X-CRM114-Status: GOOD (  21.64  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,62 +76,99 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PULL_REQUEST,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi, Arnd,
+On Wed, 2 Dec 2026 12:34:46 +0530
+Varshini Rajendran <varshini.rajendran@microchip.com> wrote:
 
-On 11/12/26 07:47, Arnd Bergmann wrote:
-> The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
+> Add support for sama7d65 ADC. The differences are highlighted with the
+> compatible. The calibration data layout is the main difference.
 > 
->    Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
+> Update Kconfig help text to mention SAMA7 SoC family support.
 > 
-> are available in the Git repository at:
-> 
->    https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git tags/board-remove-for-7.5
-> 
-> for you to fetch changes up to 273a6e23f66433952300d1810b5274786e7e4a25:
-> 
->    ARM: at91: remove samv7 support (2026-11-10 22:18:44 +0100)
-> 
-> ----------------------------------------------------------------
-> soc: deprecated platform removal for 7.5
-> 
-> In the 7.3 kernel, I marked a number of platforms and features as
-> deprecated, with the plan to keep these around for the LTS kernel.
-> I originally submitted this for 7.4, but then retracted this because
-> it was unclear whether that would be the LTS kernel.
-> 
-> Cleaning out the deprecated platform code has turned into a larger effort
-> than I expected, currently standing at 300 patches, with a lot of them
-> still in need of being split up into smaller ones, see [2] for a current
-> snapshot.
-> 
-> The first series here removes just the bits in arch/arm/mach-*/, plus
-> the portions that directly depend on the removed Kconfig symbols where
-> these are trivial to remove.
-> 
-> The parts that are not included are those that remove architectural
-> features and device drivers that become unused after this series.
-> The RiscPC platform that was marked as deprecated is left in place
-> for the moment, as there was still some discussion about reviving
-> compiler support for it.
-> 
-> The LSI/Intel Axxia platform still has users trying to get it back
-> into work order and will not be removed as originally planned.
-> 
-> Link: [1] https://lore.kernel.org/all/20260701212353.2196041-1-arnd@kernel.org/
-> Link: [2] https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git/log/?h=board-remove-7.4
+> Signed-off-by: Varshini Rajendran <varshini.rajendran@microchip.com>
+https://sashiko.dev/#/patchset/20261202070458.87970-1-varshini.rajendran%40microchip.com
 
-This doesn't exist. Are you planning to push the final patch set there, 
-or did you mean to point to 
-https://git.kernel.org/pub/scm/linux/kernel/git/arnd/playground.git/log/?h=board-remove-7.4 
-?
+If the two comments are wrong, then just reply here to say why.
+(Note I didn't look, but they sounded plausible!)
 
-Ethan
+> ---
+>  drivers/iio/adc/Kconfig            |  2 +-
+>  drivers/iio/adc/at91-sama5d2_adc.c | 29 +++++++++++++++++++++++++++++
+>  2 files changed, 30 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
+> index a802d8ee4dd9..10e726b2b68f 100644
+> --- a/drivers/iio/adc/Kconfig
+> +++ b/drivers/iio/adc/Kconfig
+> @@ -665,7 +665,7 @@ config AT91_SAMA5D2_ADC
+>  	select IIO_TRIGGERED_BUFFER
+>  	help
+>  	  Say yes here to build support for Atmel SAMA5D2 ADC which is
+> -	  available on SAMA5D2 SoC family.
+> +	  available on SAMA5D2 and SAMA7 SoC families.
+>  
+>  	  To compile this driver as a module, choose M here: the module will be
+>  	  called at91-sama5d2_adc.
+> diff --git a/drivers/iio/adc/at91-sama5d2_adc.c b/drivers/iio/adc/at91-sama5d2_adc.c
+> index 604434fec2ba..7403d62e8120 100644
+> --- a/drivers/iio/adc/at91-sama5d2_adc.c
+> +++ b/drivers/iio/adc/at91-sama5d2_adc.c
+> @@ -528,6 +528,15 @@ static const struct at91_adc_temp_calib_layout sama7g5_temp_calib = {
+>  	.p1_scale = { .numerator = 1000, .denominator = 1 },
+>  };
+>  
+> +static const struct at91_adc_temp_calib_layout sama7d65_temp_calib = {
+> +	.tag_idx = 1,
+> +	.p1_idx = 3,
+> +	.p4_idx = 2,
+> +	.p6_idx = 5,
+> +	.min_len = 11,
+> +	.p1_scale = { .numerator = 1, .denominator = 1000 },
+> +};
+> +
+>  /* Temperature sensor calibration - Vtemp voltage sensitivity to temperature. */
+>  #define AT91_ADC_TS_VTEMP_DT		(2080U)
+>  
+> @@ -766,6 +775,23 @@ static const struct at91_adc_platform sama7g5_platform = {
+>  	.temp_calib_layout = &sama7g5_temp_calib,
+>  };
+>  
+> +static const struct at91_adc_platform sama7d65_platform = {
+> +	.layout = &sama7g5_layout,
+> +	.adc_channels = &at91_sama7g5_adc_channels,
+> +	.nr_channels = AT91_SAMA7G5_SINGLE_CHAN_CNT +
+> +		       AT91_SAMA7G5_DIFF_CHAN_CNT +
+> +		       AT91_SAMA7G5_TEMP_CHAN_CNT,
+> +	.max_channels = ARRAY_SIZE(at91_sama7g5_adc_channels),
+> +	.max_index = AT91_SAMA7G5_MAX_CHAN_IDX,
+> +	.hw_trig_cnt = AT91_SAMA7G5_HW_TRIG_CNT,
+> +	.osr_mask = GENMASK(18, 16),
+> +	.oversampling_avail = { 1, 4, 16, 64, 256 },
+> +	.oversampling_avail_no = 5,
+> +	.chan_realbits = 16,
+> +	.temp_sensor = true,
+> +	.temp_calib_layout = &sama7d65_temp_calib,
+> +};
+> +
+>  static int at91_adc_chan_xlate(struct iio_dev *indio_dev, int chan)
+>  {
+>  	int i;
+> @@ -2636,6 +2662,9 @@ static const struct of_device_id at91_adc_dt_match[] = {
+>  	}, {
+>  		.compatible = "microchip,sama7g5-adc",
+>  		.data = &sama7g5_platform,
+> +	}, {
+> +		.compatible = "microchip,sama7d65-adc",
+> +		.data = &sama7d65_platform,
+>  	}, {
+>  		/* sentinel */
+>  	}
+
 
