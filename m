@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFC81606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 00:54:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 645F7606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 00:54:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qIkHoeuc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QoXU44uT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
 	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mVcSoqjIXNkETbZGu+NZ7wrwr9Ub3KVXeklg6A9r+2Q=; b=qIkHoeucnQlTnG
-	rnlR/x8YViw8KpjbqGFLTRjc3lPGjOi+eHoKmFiXKjbXmDxa3CwMgCNzPSGCLdWkXB+U8nqppZ5vO
-	IUYUYcLmH9dMVlTWX6whm0WOc3YYU6GowXGaXSfNtizu2U3IB4Wsb8J7Luk+42UsDShUv2puslIQn
-	ekaQeMdEejs6KoWwd44vZpVqkGcNhVn1ZVMsR563YZDRcUfiAObxEbGcF4BK8tMrlNs8WW4HngUpD
-	pjh8iyiZH5xEC2wTBSbeXUAd1/i68rLnyh/R7pkHAIlWRU/QrQ4ACFbELzyR7SKshrx9xd2lyVxQr
-	9pFV1s8WOk89CmXI9Ufw==;
+	List-Owner; bh=W+p66Gsef59ouNqA3AhuN2VpGa2nhHXELCWakuRNI6c=; b=QoXU44uTeavJmE
+	uz1bPa83FF45pzZxz1TF2ncqpQh954fkv1pV7beX2i5GTATTTHbZlvBOF03jejY/7O3chQAiQJ5NI
+	k2pT+v7s4u+MqgfwRdC67EvQnlMtsxWRAQZ6zQ4AMr5JV2U6bReakpE6XAgr0nM14Rkh41JNwFSX1
+	f4KJYK4jLbzBqC2Hx+/GQcap95EkJHIA7rFJz17UXH+ak7dhBZa454Is6tJa/qbhLYr3OYIvM+sEC
+	hYbTR43nMZ0LVoJ9D7iT3LRi9lgQ333on2+4c3GTc/E0wZbFPpF9xABmVaM32fG5I0JpGlB4Aj5lz
+	DCrljusHIMpBZ9gJDPWg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZe2R-00000001pRO-0bod;
-	Sat, 05 Dec 2026 00:54:07 +0000
+	id 1xZe2Y-00000001pY2-3EXT;
+	Sat, 05 Dec 2026 00:54:14 +0000
 Received: from mail.aspeedtech.com ([211.20.114.72] helo=twmbx01.aspeedtech.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZe2H-00000001pLe-3Ndv
+	id 1xZe2V-00000001pLe-3Ft2
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 00:53:58 +0000
+	Sat, 05 Dec 2026 00:54:13 +0000
 Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Sat, 5 Dec
- 2026 08:53:34 +0800
+ 2026 08:53:35 +0800
 Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Sat, 5 Dec 2026 08:53:34 +0800
+ Transport; Sat, 5 Dec 2026 08:53:35 +0800
 From: Ryan Chen <ryan_chen@aspeedtech.com>
-Date: Sat, 5 Dec 2026 08:53:35 +0800
-Subject: [PATCH v8 03/10] EDAC/aspeed: Put the differences between chips in
- a table
+Date: Sat, 5 Dec 2026 08:53:40 +0800
+Subject: [PATCH v8 08/10] EDAC/aspeed: Disable interrupts before requesting
+ the interrupt line
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261205-edac-v8-3-8a27981a6053@aspeedtech.com>
+Message-ID: <20261205-edac-v8-8-8a27981a6053@aspeedtech.com>
 References: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
 In-Reply-To: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
 To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
@@ -54,16 +54,17 @@ CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
 	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796432014; l=4213;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796432014; l=859;
  i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
- bh=kvoRZkz68UtEE8WqzTB3tF2ku5TF0xjFDnRmjkLyfmk=;
- b=guFpiHjdIRQKZ/SlLaIg98XowT4Nlqf0Ljrm/fDAjyqwhzuxnhiVRPtYRsjZCUZZo661+DfVz
- /ni4upSwCYrC3DmQBrU+pxoboneEs//tAGAjM/Ml+Jozt40z2wWEYQS
+ bh=F4hf+bW2o9YBy4u7x25QeTEVZxMZMN55SPbsSRy89Ps=;
+ b=vOuN4lKmXWabiPW3Uh6YYAO2q8nPXqVPNIwyJ5lA97Eq39hHnMthkQ/OspJms8Yolr4eO45Hn
+ NHupO7TG321Ao/4D9JzQsqzixVi+9GXFOAtg9snDEkxzu/X9zpLQHnS
 X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
  pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_165357_867501_2F462F9F 
-X-CRM114-Status: GOOD (  15.54  )
+X-CRM114-CacheID: sfid-20261204_165411_873835_D25884C2 
+X-CRM114-Status: UNSURE (   8.44  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -83,135 +84,30 @@ X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Prepare for the AST2700, which has its ECC enable and DRAM type bits in
-a different register and supports DDR4 and DDR5 instead of DDR3 and
-DDR4. With these in a table, it only needs one more entry.
+Prepare for the AST2700, whose interrupt line also carries memory
+controller events the driver doesn't handle. They may already be
+enabled when the driver loads, so turn them off before the handler is
+installed.
 
 Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
 ---
- drivers/edac/aspeed_edac.c | 45 +++++++++++++++++++++++++++++++++++----------
- 1 file changed, 35 insertions(+), 10 deletions(-)
+ drivers/edac/aspeed_edac.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c
-index bedfea243ce7..d8e10df5a895 100644
+index 5b741e4a9587..4435820b2091 100644
 --- a/drivers/edac/aspeed_edac.c
 +++ b/drivers/edac/aspeed_edac.c
-@@ -8,6 +8,7 @@
- #include <linux/interrupt.h>
- #include <linux/io.h>
- #include <linux/module.h>
-+#include <linux/of.h>
- #include <linux/of_address.h>
- #include <linux/platform_device.h>
- #include <linux/spinlock.h>
-@@ -29,7 +30,16 @@
- #define ASPEED_MCR_INTR_CTRL_CNT_UNREC  GENMASK(15, 12)
- #define ASPEED_MCR_INTR_CTRL_ENABLE     (BIT(0) | BIT(1))
+@@ -211,6 +211,9 @@ static int config_irq(void *ctx, struct platform_device *pdev)
+ 	if (irq < 0)
+ 		return irq;
  
-+struct aspeed_mc {
-+	u32 conf_reg;
-+	u32 conf_ecc;
-+	u32 conf_dram_type;
-+	enum mem_type dram_type[2];
-+	unsigned long mtype_cap;
-+};
++	/* keep interrupts off until the handler is in place */
++	priv->mc->set_irq(priv, false);
 +
- struct driver_priv {
-+	const struct aspeed_mc *mc;
- 	void __iomem *regs;
- 	/* serializes register updates */
- 	spinlock_t lock;
-@@ -196,12 +206,13 @@ static int config_irq(void *ctx, struct platform_device *pdev)
- static int init_csrows(struct mem_ctl_info *mci)
- {
- 	struct driver_priv *priv = mci->pvt_info;
-+	const struct aspeed_mc *mc = priv->mc;
- 	struct csrow_info *csrow = mci->csrows[0];
- 	u32 nr_pages, dram_type;
- 	struct dimm_info *dimm;
- 	struct device_node *np;
- 	struct resource r;
--	u32 reg04;
-+	u32 conf;
- 	int rc;
- 
- 	/* retrieve info about physical memory from device tree */
-@@ -227,8 +238,8 @@ static int init_csrows(struct mem_ctl_info *mci)
- 	nr_pages = resource_size(&r) >> PAGE_SHIFT;
- 	csrow->last_page = csrow->first_page + nr_pages - 1;
- 
--	reg04 = readl(priv->regs + ASPEED_MCR_CONF);
--	dram_type = (reg04 & ASPEED_MCR_CONF_DRAM_TYPE) ? MEM_DDR4 : MEM_DDR3;
-+	conf = readl(priv->regs + mc->conf_reg);
-+	dram_type = mc->dram_type[!!(conf & mc->conf_dram_type)];
- 
- 	dimm = csrow->channels[0]->dimm;
- 	dimm->mtype = dram_type;
-@@ -244,20 +255,25 @@ static int init_csrows(struct mem_ctl_info *mci)
- 
- static int aspeed_probe(struct platform_device *pdev)
- {
-+	const struct aspeed_mc *mc;
- 	struct edac_mc_layer layers[2];
- 	struct driver_priv *priv;
- 	struct mem_ctl_info *mci;
- 	void __iomem *regs;
--	u32 reg04;
-+	u32 conf;
- 	int rc;
- 
-+	mc = of_device_get_match_data(&pdev->dev);
-+	if (!mc)
-+		return -ENODEV;
-+
- 	regs = devm_platform_ioremap_resource(pdev, 0);
- 	if (IS_ERR(regs))
- 		return PTR_ERR(regs);
- 
- 	/* bail out if ECC mode is not configured */
--	reg04 = readl(regs + ASPEED_MCR_CONF);
--	if (!(reg04 & ASPEED_MCR_CONF_ECC)) {
-+	conf = readl(regs + mc->conf_reg);
-+	if (!(conf & mc->conf_ecc)) {
- 		dev_err(&pdev->dev, "ECC mode is not configured in u-boot\n");
- 		return -EPERM;
- 	}
-@@ -277,11 +293,12 @@ static int aspeed_probe(struct platform_device *pdev)
- 		return -ENOMEM;
- 
- 	priv = mci->pvt_info;
-+	priv->mc = mc;
- 	priv->regs = regs;
- 	spin_lock_init(&priv->lock);
- 
- 	mci->pdev = &pdev->dev;
--	mci->mtype_cap = MEM_FLAG_DDR3 | MEM_FLAG_DDR4;
-+	mci->mtype_cap = mc->mtype_cap;
- 	mci->edac_ctl_cap = EDAC_FLAG_SECDED;
- 	mci->edac_cap = EDAC_FLAG_SECDED;
- 	mci->scrub_cap = SCRUB_FLAG_HW_SRC;
-@@ -337,10 +354,18 @@ static void aspeed_remove(struct platform_device *pdev)
- 	edac_mc_free(mci);
- }
- 
-+static const struct aspeed_mc ast2400_mc = {
-+	.conf_reg = ASPEED_MCR_CONF,
-+	.conf_ecc = ASPEED_MCR_CONF_ECC,
-+	.conf_dram_type = ASPEED_MCR_CONF_DRAM_TYPE,
-+	.dram_type = { MEM_DDR3, MEM_DDR4 },
-+	.mtype_cap = MEM_FLAG_DDR3 | MEM_FLAG_DDR4,
-+};
-+
- static const struct of_device_id aspeed_of_match[] = {
--	{ .compatible = "aspeed,ast2400-sdram-edac" },
--	{ .compatible = "aspeed,ast2500-sdram-edac" },
--	{ .compatible = "aspeed,ast2600-sdram-edac" },
-+	{ .compatible = "aspeed,ast2400-sdram-edac", .data = &ast2400_mc },
-+	{ .compatible = "aspeed,ast2500-sdram-edac", .data = &ast2400_mc },
-+	{ .compatible = "aspeed,ast2600-sdram-edac", .data = &ast2400_mc },
- 	{},
- };
- 
+ 	rc = request_irq(irq, priv->mc->irq_handler, IRQF_TRIGGER_HIGH,
+ 			 DRV_NAME, ctx);
+ 	if (rc)
 
 -- 
 2.34.1
