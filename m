@@ -2,103 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E2D606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 22:32:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF75606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 22:52:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GQ0Ep0/u;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gbw11c8Y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DDFQeiDv;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBoeu6cR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WcHiidAQPgcpCgRMQ5Nrq+LpolHoss9hZG0QdvSgG9A=; b=GQ0Ep0/uTWDunysa8xxoJuvGiM
-	VT3eQbxRZ62aRlhDMj1cHjQtt/PgKnvip+seYnvON3I+FazjEDkXZ8IrK1LB/uYamhY7UDrcGYpke
-	Sy76qQrHQmH8z6EMLewlX3EHtIFM0GH12CjJaecu1+O7sI8tTYgutlUh2+UbJz8D8gEHwluTRDfF0
-	lb/Fo+MBjAbDKSvC0Y6GNcCJQaEmL7NxSjtg1MgysWXa27fsTNQd57Ivs8sra+bUSDcZelqkKxjvp
-	XMOpW1JDT5o3lcTYEIfhi+kYcRGExsWKTV28Uk2R4KRx1ZU9YyqcnRw9Kt/nUqzM7ijovD8qMDZ/w
-	rnj6+3iw==;
+	bh=4CHf87nQ71TkIxcZ3LKiJSNJpUquVZN3KfD0XiZ0VRo=; b=DDFQeiDvuSc+YbvvO6+dT1SZ4k
+	I0rwKchWtVx9AZ8SK9Nie647j7/0EikkBJWZTras3ZIcals7okcbTJ6BQsQKaKEGphKfiwd6h8TWc
+	mZxWXfQnGS/C3J7JaxbFpqyrmEmskATpB+CGLXqY/Jde7hAfd4xtOR6XR0QJVNEzx5YOU0BCK2Vru
+	Xx25WcBrG3U7Esu3asGUPQrvKKPlYIVM1Fc4zM7bgnZ8VUn0YcJuiBwpvB99ntnXkSrg6TTHbY9PB
+	Fw4F3VKQotBxh1WQJmyPfhVjMGJAHsT7CpAgExxznppjrJ0zBJuTQXeOEjRG0XCP8IjnLsK54wSbI
+	2VQ+RIGQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZxcV-00000002uc8-0NHx;
-	Sat, 05 Dec 2026 21:48:39 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZycI-00000002xzA-41Zu;
+	Sat, 05 Dec 2026 22:52:30 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZxcT-00000002ubX-3TjE;
-	Sat, 05 Dec 2026 21:48:37 +0000
+	id 1xZycH-00000002xyu-0YbQ;
+	Sat, 05 Dec 2026 22:52:29 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 32EB7418DB;
-	Sat,  5 Dec 2026 21:48:37 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 87673413E8;
+	Sat,  5 Dec 2026 22:52:28 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796507317;
-	b=T2lN8vT3EzjgboOisexsyu+p7ZU0PGEWSnSKJqJO2acSsCMtdBT0OpGno3Z4DHULsKFq
-	 WC61t+pUtYL7xL34LUiMK9NMR/iZerWLIj9rQxUhY5VOirbrKIi5NjNMX8SsR/yDIi4U+
-	 KyR/EX7lhSHWTPiXw3ggGJCBHiS3r8XPFCxVamhq0XsSCckSIqH4CaX8VOO7vgz8bdazK
-	 cwI4csj/8fmsn/m7E2lPIt5PArvDihmjagcdNrVNewC4JQpWZCNMy2eZnbX9xq7hMaqIE
-	 qMUQjvGtpZ8x8BqRR8/qC2mnPKgUChTe3OA+pyDsMrAEjUmABIgFfxuS6SXDRW9Qsxg==
+	t=1796511148;
+	b=n7OyhcWs7+g5O9I2w1/pzu8ecGsNnfjURLtbBSroKd4A88F+Qy8ObXJCWDDHEDn+XHtr
+	 vEijpcpxSJegBy6H4pedbMwPWxm1O+vbG3zto8BPcT2dHvv7drSGCHCOQg8zD9qL7qAg8
+	 /euDOhOMIFBFidz9aN9WzaUgsExM3kri80I3E+/QI7D2DIZC6lXwvU0nQIj7piQOx7ceg
+	 lXFXm3aWU5WsJyH3eSeecFHt0YWWriqeRbypts+X1+FYm9J7bv7bgayNb2WR4sAKitHkb
+	 Y6Al6UmdM3CA833XflgIf+3a4bUs3skv9iu3Dau8EmAdg2dG8TV1AoOk83IpID6YoPQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796507317;
+	c=relaxed/relaxed; t=1796511148;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WcHiidAQPgcpCgRMQ5Nrq+LpolHoss9hZG0QdvSgG9A=;
-	b=BgR7Rc9HBkonXnpx91Sfj7ZBlwrANyTRZv/wcN5/1hmLfZRurB9TJsoBuXlbSSQ+vWWu
-	 6aD7rU2P4iBOo/5AgVbhLdVJ7ac+lzSZX9F4pvHPLyNbVWC3eRxnuMRdKZo7BF4Z6qSqZ
-	 fxVFn8muIAaoyD796eHlnPzEyGqg18QU+G/85onfQqIVCPVmn/5lydRUyYa0VTyCBRACu
-	 FUPAAx85FSnK7OUP1JJbK1P5x8AlEY8JBN5T6H3TGXL91d6f1YGF4jw9Jl+Yx3vQgkBS8
-	 BOZyuYigJiyNQUMioTeXsQbfSUYOCJEJQYjgK8sY/O8XC6Wr/dsKDnl4TVMWj9J6Hfw==
+	bh=4CHf87nQ71TkIxcZ3LKiJSNJpUquVZN3KfD0XiZ0VRo=;
+	b=yocyBSwHHiBTZQq4WEZyiuXQfVZV1HC25Rc8tnIlaTZcpru4LD3kV2zNlgVChu0OR8Lc
+	 p4QxIvk+kOUZS5llbKStzy0hO1x/p/mtMMgfUnX7CGIMuKWQt9Yq4R97fG8NSPJvrEQdN
+	 IIPcN6xx8hdmaozUvmB5WUtycBJDBSxi+yz9cVQ1NU4POueWO5qQVGdtrkmsJE5Vz2nkv
+	 O36oLMx/wX64ffMQXRtwptZVvWmu1aB831Dj0R15KyLmcVEKHP6Ir0elEkcWskT1i+MhB
+	 bwo0CEXSe0d6x9iGj8FDEYqjaYkn9s8DR1DNbDFy1066LoQYAKpkntXO3I76ZdjjOMg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 932AA1F00936;
-	Sat,  5 Dec 2026 21:48:36 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 65F371F00936;
+	Sat,  5 Dec 2026 22:52:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796507317;
-	bh=WcHiidAQPgcpCgRMQ5Nrq+LpolHoss9hZG0QdvSgG9A=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Gbw11c8YYy/GFGxMUVEPIqSyqHpdR8H51xnRH4QT4G0ykbNEeHHcNtI9fIfOd1qAh
-	 zjBE/dK8xGS1BbGYHTMDOKu+oatsehcDOjS4bt+yMvuPh/2v4Kg+0WoJBcyD27CL1l
-	 XO6qGyF+yG3ELp55mYPrdzLtJHnKdTeFoSBCmtSu1JtYCZQi4DT3c593LWpOSzF47c
-	 93zLAE1QcuKYbTcgEtx+VifnGwLX6HWreHXLfCBBNNE9IirPGgKn0sFlA3U1m5qjqT
-	 dqvs/WYnM3flegxCGcx+SgANqBMsdYLAXS35Hequ+XrET5yQRMzy1MTmHHnmipIr18
-	 eKn11CTdCx5fw==
+	s=k20260515; t=1796511148;
+	bh=4CHf87nQ71TkIxcZ3LKiJSNJpUquVZN3KfD0XiZ0VRo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=nBoeu6cR6Yh3l2NHk4KyNS0Byvz/pYfIod4/LM8aVL9TWzu3cVSPx37omK1Umc7R7
+	 XltBaszfUTvfpWxqqlotID4oFC6qeiS1Ld14N97Qf03h85K9H4+qfRtyyANkTLTGHz
+	 tWaa2qaBGBymC7E9ruZ7GXBxJG5TfqKl9PyBIVGK3Jk/sQPrg84Zl1Wrm1dTF0Y1HA
+	 oTxQ81ojw3tLtnyvIHgFrQr5ZVX/NyYYMKbxV7+LX8BahvTNrTvB3Ivb1Cg2agY0oJ
+	 rOG6io7WSz8R7xWO6CdIRiJ9vLYM1EoPM6d/fJ/KucX5HTa7exVBNb0Ep3HlXHVeJ/
+	 brGOGtGWWoo2w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1F40E504C2;
-	Sat,  5 Dec 2026 21:48:36 +0000 (UTC)
-From: Sylvain LE FLOCH via B4 Relay <devnull+vantom.protonmail.ch@kernel.org>
-Date: Sat, 05 Dec 2026 22:45:34 +0100
-Subject: [PATCH 1/2] arm64: dts: rockchip: Enable PCIe for the M.2 slot on
- NanoPi Zero2
+	by lkml.kernel.org (Postfix) with ESMTP id BB3FF504E0;
+	Sat,  5 Dec 2026 22:52:26 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Sat, 05 Dec 2026 22:52:27 +0000
+Subject: [PATCH] media: verisilicon: av1: Refuse frames 57 to 64 pixels
+ high
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-zero2-dts-v1-1-eb08c4eb5ab3@protonmail.ch>
-References: <20261205-zero2-dts-v1-0-eb08c4eb5ab3@protonmail.ch>
-In-Reply-To: <20261205-zero2-dts-v1-0-eb08c4eb5ab3@protonmail.ch>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
- Jonas Karlman <jonas@kwiboo.se>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Sylvain LE FLOCH <vantom@protonmail.ch>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796507315; l=1592;
- i=vantom@protonmail.ch; s=20261205; h=from:subject:message-id;
- bh=K6J8fs9x+pIe7kRyTz5GwPQlQsbxH1SMGSKMVrKy2Cw=;
- b=4ondFVEHYvFBKQrmy3F41ZVEZbJcpbQ250RH5A+6k2dGTaTAGkwklSskv4KXAKe3cDqPzJuF7
- 1qoHmSV8Dg3B27sJuK9h2P//Lfcr3qk0VPdow+GYacDBUjAKrrPlREK
-X-Developer-Key: i=vantom@protonmail.ch; a=ed25519;
- pk=ORBr5XNfveJmgl+kBwhJe88MWmutg2SXHQM+1fWxdMk=
-X-Endpoint-Received: by B4 Relay for vantom@protonmail.ch/20261205 with
- auth_id=1756
-X-Original-From: Sylvain LE FLOCH <vantom@protonmail.ch>
+Message-Id: <20261205-b4-av1-min-height-v1-1-52f646349e56@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrB3IDDbVXkVcaDo1UzCWREUQ7
+ 97YLt/i/wOSRJUEj+KAKJsmnUMGlQU434dRUJ/ZwIYtsbnhUGG/EU4a0IuOfkGurWUyzd3VBLn
+ 7RHnp/nu23d9pHd7ilmsE5/kFxczz+XUAAAA=
+X-Change-ID: 20261205-b4-av1-min-height-286621097c81
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796511146; l=2288;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=psg2tgNymHgTbAgu9TslpA9gqOuSgsqBApHGYBcaLRI=;
+ b=hJTiL6XJcwCGLrN6nFHEQwSK52fBnENnSxE0LyZKrum6OeHgqyZkIQCZsM1haf+sn48cy1QQI
+ VbKWwHRsmIfCE/eb2s6zzOiEOArVa3vF2tsrAFT96jFXKx2IzjxEA8T
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
 Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -109,69 +113,74 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: vantom@protonmail.ch
+Reply-To: aiyengar1990@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Sylvain LE FLOCH <vantom@protonmail.ch>
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-The NanoPi Zero2 has an M.2 Key-E 2230 slot for Wi-Fi/Bluetooth cards,
-wired to the RK3528's PCIe 2.1 x1 controller through the combo PHY, on
-the PCIe pins of mux 1: CLKREQ# GPIO1_A0, WAKE# GPIO1_A1 and PERST#
-GPIO1_A2.
+The RK3588 AV1 decoder does not finish a frame that is 8 blocks (57 to 64
+pixels) high: 64 at widths 16 to 256, and 58, 60 and 62 at width 128,
+with 64 and 128 pixel superblocks. Each frame ends in the decoder timeout
+(status 0x00040100) after about 0.7 seconds and its buffer is returned
+with the error flag. Rockchip's MPP computes the height-dependent
+registers the same way and has no special case for these heights.
 
-Enable the combo PHY and the PCIe controller with the pciem1_pins group,
-PERST# driven as a GPIO, and the slot powered from vcc_3v3, as on the
-Radxa E20C, which uses the same pins.
+Fail these frames before starting the decoder.
 
-Tested on two boards: with an empty slot, the controller probes and
-reports that no device is found; with a Realtek RTL8822CE card, the link
-comes up at 2.5 GT/s x1, the card's limit, and rtw88_8822ce brings up
-its Wi-Fi.
-
-Signed-off-by: Sylvain LE FLOCH <vantom@protonmail.ch>
+Fixes: 727a400686a2 ("media: verisilicon: Add Rockchip AV1 decoder")
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- arch/arm64/boot/dts/rockchip/rk3528-nanopi-zero2.dts | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Tested on an Orange Pi 5 (RK3588S): AV1 frames 128 wide and 57 to 64 high
+are refused without starting the decoder (before: 0.7 s timeout per frame
+at heights 58, 60, 62 and 64); heights 49 to 56 and 65 to 80 decode
+bit-exact with FFmpeg and GStreamer.
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3528-nanopi-zero2.dts b/arch/arm64/boot/dts/rockchip/rk3528-nanopi-zero2.dts
-index 05ae03622e85..2e43f1f4c2f3 100644
---- a/arch/arm64/boot/dts/rockchip/rk3528-nanopi-zero2.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3528-nanopi-zero2.dts
-@@ -45,12 +45,24 @@ usb2_host_5v: regulator-5v0-usb2-host {
- 	};
- };
- 
-+&combphy {
-+	status = "okay";
-+};
-+
- &led1 {
- 	default-state = "on";
- 	function = LED_FUNCTION_STATUS;
- 	linux,default-trigger = "default-on";
- };
- 
-+&pcie {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pciem1_pins>;
-+	reset-gpios = <&gpio1 RK_PA2 GPIO_ACTIVE_HIGH>;
-+	vpcie3v3-supply = <&vcc_3v3>;
-+	status = "okay";
-+};
-+
- &pinctrl {
- 	usb {
- 		usb20_host1_pwren: usb20-host1-pwren {
+Developed with Claude (Anthropic), which wrote the code and the commit
+messages. I reviewed every change.
+---
+ drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
--- 
-2.53.0
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+index f143df99cdb5..171b4088b49e 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+@@ -1375,6 +1375,7 @@ rockchip_vpu981_av1_dec_set_output_buffer(struct hantro_ctx *ctx)
+ 
+ int rockchip_vpu981_av1_dec_run(struct hantro_ctx *ctx)
+ {
++	struct hantro_av1_dec_ctrls *ctrls = &ctx->av1_dec.ctrls;
+ 	struct hantro_dev *vpu = ctx->dev;
+ 	struct vb2_v4l2_buffer *vb2_src;
+ 	int ret;
+@@ -1385,6 +1386,12 @@ int rockchip_vpu981_av1_dec_run(struct hantro_ctx *ctx)
+ 	if (ret)
+ 		goto prepare_error;
+ 
++	/* The decoder times out on frames 8 blocks (57 to 64 pixels) high */
++	if (DIV_ROUND_UP(ctrls->frame->frame_height_minus_1 + 1, 8) == 8) {
++		ret = -EINVAL;
++		goto prepare_error;
++	}
++
+ 	vb2_src = hantro_get_src_buf(ctx);
+ 	if (!vb2_src) {
+ 		ret = -EINVAL;
+
+---
+base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
+change-id: 20261205-b4-av1-min-height-286621097c81
+
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
 
 
 
