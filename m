@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC5AF606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 10:51:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C13BB606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 10:51:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EFH3l2TF;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lvkSEkfY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lyebHker;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JcnromjL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,37 +14,38 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ryw6fYBNqO+itRUr/RKbK1BBXz96hbyVCggeEpVOupo=; b=EFH3l2TF2dcDUkup6mNKEhvTTb
-	VWIVYtnSvXmk2rMwrpqz6wEK6saiMfNcFB6KR0YZF+RM84+afBTktNeJDbs05HpHCh6QiRVDZ8ZMr
-	27maq5NGqhk2QxDe1zd7Vln5PqIwUw5BFxzqxu1yd+vyU3CE3ZRqHB1Ooe8/VR3KRtM3oV0OJe3te
-	uGQPFen4HaJX1J6OVK928VQ+dXuDu3H5k01Sx+f1HXYmuEup+MpxrRXccEKKpSzxGQl/Ojbw0Px5i
-	RNIHXpMyNK+W1BxLCz8uijyVi/I5r2z2VOd9qg/1oENOPLs44U8GECLMoRxQGXPEJwDRaONEA+jPS
-	Br9NdvCw==;
+	bh=e5o2SC1IH5aQSqc3UelwIIueTXO8MR1oz+C4oX5w0BU=; b=lyebHkert0Ts1r+7lHu5YQQxKw
+	3BfNvS59/mp5e8/8qsLYoe1fgR5oiJNg3UEU0sycuXzImLmD+40WuQxbxkk55uFktq1W/qw8IbXyM
+	GQPmKjDGqMyPSXjkKB6WqEgh90IvKGhRmFBPlnwiFWrBUYubsCvU29BFu+3eYUh33uZeVyYpkXinu
+	t5RDtrbJG1YoXxbAgi14A4VAQmTFkiHi+pv0DoM7TrQkUdyz0okAP5aQCyVhNN3uyYCEKIih00y+a
+	IV8fzub6tFfjuC8MbxAy72l6U4dgvuXXJreFKput5EfizsknqxulH8IcNWsPr0oNS/QcnVOOUPud1
+	EQvrsQsw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZnMV-00000002KLa-174a;
-	Sat, 05 Dec 2026 10:51:27 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xZnMf-00000002KNL-1qzy;
+	Sat, 05 Dec 2026 10:51:37 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZnMS-00000002KLT-34RT
+	id 1xZnMV-00000002KLZ-0I4t
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 10:51:25 +0000
+	Sat, 05 Dec 2026 10:51:27 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DD72E6060C;
-	Sat,  5 Dec 2026 10:51:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2D0F1F00936;
-	Sat,  5 Dec 2026 10:51:21 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 583A9614A2;
+	Sat,  5 Dec 2026 10:51:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37EB61F00936;
+	Sat,  5 Dec 2026 10:51:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796467883;
-	bh=ryw6fYBNqO+itRUr/RKbK1BBXz96hbyVCggeEpVOupo=;
+	s=k20260515; t=1796467886;
+	bh=e5o2SC1IH5aQSqc3UelwIIueTXO8MR1oz+C4oX5w0BU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=lvkSEkfYKx2n2gd5G4BZmZ39Lvuhl6qpAbR7pNQg2JXp14nbhBRiOOiVR3lJdqrik
-	 ox9T9oRA3Ev5Zby/e5L78jPLSpRFB8oZzyw/AfAsduWLUh8Ck8ZJk8qFEJuT2qZnBu
-	 /ZGAN/SSzA1dpB4/ZnDqtPbR0RdDT47y/3SqWRvYchb47pHBO290uc4o9OB2jOCMt+
-	 PsayPHNl0P+d4mtl9tarG8aUkzMuqvL76Vwa4O2XfaLAm8IdKIR298CT6xyAf5/V24
-	 UwdZmH0Jlepzg1nwbgIQnBSciRVdd50gPurQMDUYi7NoGJNLltviZstHodFE/47+9A
-	 myHE7IVXTizfA==
-Subject: Re: [PATCH net-next v14 2/5] net: stmmac: remove software VLAN tag stripping
+	b=JcnromjLXScb3v9kDMF9GBXmXy2mBlizupFJrvfNO5oziZrbUUgt2/G4oNSC0iVLj
+	 tqu5DfnZjxnfmwoeKA+shmcr1F78odQpkvNw3f69cYDBV0KEJBwCCmQxFKug4Ku6hS
+	 MdjLovhG9p0plOvT+QoJgaN1XjafNwTqHeCK02zpPHDPxfZAykLdtPsxTJ7V20NNWT
+	 LNu1mDorJYFpG8IzaajLCFOUejKgSVE8ajd91DJk+Oj/ebbcSjZKSyTgta+2alD65W
+	 Df4n/4OIbWjM2S/gCdXkbw2eZHdChE9e/um17nbRMyXjAlDz5L53hsWl8SvlEdksbS
+	 oiD6Iuqux0mDg==
+Subject: Re: [PATCH net-next v14 5/5] net: stmmac: rework stmmac_rx to support
+ XDP rx multi-buff
 From: netdev-bot+sashiko@kernel.org
 To: lorenzo.bianconi@oss.qualcomm.com
 Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -58,10 +59,10 @@ Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  matthew.gerlach@altera.com, boon.khai.ng@altera.com, linux@armlinux.org.uk,
  willemb@google.com, netdev@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org, nb@tipi-net.de
-Date: Sat, 05 Dec 2026 10:51:21 +0000
-Message-ID: <179646788129.3146.10432733850677593398@kernel.org>
-In-Reply-To: <20261204-stmmac-rx-mb-v14-2-5506796fd39e@oss.qualcomm.com>
-References: <20261204-stmmac-rx-mb-v14-2-5506796fd39e@oss.qualcomm.com>
+Date: Sat, 05 Dec 2026 10:51:23 +0000
+Message-ID: <179646788378.3146.10539328034123068463@kernel.org>
+In-Reply-To: <20261204-stmmac-rx-mb-v14-5-5506796fd39e@oss.qualcomm.com>
+References: <20261204-stmmac-rx-mb-v14-5-5506796fd39e@oss.qualcomm.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -84,10 +85,10 @@ X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -95,90 +96,378 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] With this patch, the PHY is allowed to stop RXC in LPI on
-  dwmac100/dwmac1000 and on DWXLGMAC builds that have no vlhash/vlins.
+- [Medium] TX descriptor buffer-length field overflow on XDP_TX of a
+  tail-grown fragment.
+- [Low] net: stmmac: stale xdp_frags_truesize after
+  xdp_buff_shrink_tail()
+
+Pre-existing issues:
+- [High] Concurrent lockless page_pool direct recycling from a different
+  NAPI context.
 
 --
 
-net: stmmac: remove software VLAN tag stripping
+net: stmmac: rework stmmac_rx to support XDP rx multi-buff
 
-This removes the software VLAN stripping fallback in stmmac_rx_vlan().
-stmmac_has_ip_ethertype() is reworked so it still recognises IPv4/IPv6
-behind a single in-payload C-tag on RX. NETIF_F_HW_VLAN_CTAG_RX and
-NETIF_F_HW_VLAN_STAG_RX are now advertised only on cores that actually
-provide hardware RX VLAN offload.
+This commit reworks stmmac_rx() to collect every descriptor of a frame
+in an xdp_buff kept in rx_q->state, so the XDP program sees the whole
+frame, including any fragments. Fragmented frames only go to programs
+loaded with BPF_F_XDP_HAS_FRAGS, and the skb is built with
+xdp_build_skb_from_buff(). The xdp_rxq is now registered with the
+page_pool page size as frag_size, so bpf_xdp_adjust_tail() can grow
+fragments.
 
 > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index b3524d46863da..c429cb9e1ccbe 100644
+> index c429cb9e1ccbe..0edc92d5fb306 100644
 > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 
 [ ... ]
 
-> @@ -8282,15 +8255,15 @@ static int __stmmac_dvr_probe(struct device *device,
->  	ndev->features |= ndev->hw_features | NETIF_F_HIGHDMA;
->  	ndev->watchdog_timeo = msecs_to_jiffies(watchdog);
->  #ifdef STMMAC_VLAN_TAG_USED
-> -	/* Both mac100 and gmac support receive VLAN tag detection */
-> -	ndev->features |= NETIF_F_HW_VLAN_CTAG_RX;
-> -	if (priv->plat->core_type == DWMAC_CORE_XGMAC)
-> -		ndev->features |= NETIF_F_HW_VLAN_STAG_RX;
-> -
-> -	if (dwmac_is_xmac(priv->plat->core_type)) {
-> +	if (stmmac_rx_8021q_offload(priv)) {
-> +		ndev->features |= NETIF_F_HW_VLAN_CTAG_RX;
->  		ndev->hw_features |= NETIF_F_HW_VLAN_CTAG_RX;
->  		priv->hw->hw_vlan_en = true;
+> @@ -2351,6 +2349,10 @@ static int __alloc_dma_rx_desc_resources(struct stmmac_priv *priv,
+>  		goto err_free_buf_pool;
 >  	}
+>  
+> +	rx_q->queue_index = queue;
+> +	rx_q->priv_data = priv;
+> +	rx_q->napi_skb_frag_size = PAGE_SIZE << pp_params.order;
 > +
-> +	if (stmmac_rx_8021ad_offload(priv))
-> +		ndev->features |= NETIF_F_HW_VLAN_STAG_RX;
-> +
+>  	if (priv->extend_desc)
+>  		rx_q->dma_erx = addr;
+>  	else
+> @@ -2362,7 +2364,8 @@ static int __alloc_dma_rx_desc_resources(struct stmmac_priv *priv,
+>  	else
+>  		napi_id = ch->rx_napi.napi_id;
+>  
+> -	ret = xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi_id);
+> +	ret = __xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi_id,
+> +				 rx_q->napi_skb_frag_size);
 
 [Severity: Medium]
-Can this change let the PHY stop RXC in LPI on cores where it never could
-before, with CONFIG_VLAN_8021Q=y?
+Registering a frag_size here turns on bpf_xdp_frags_increase_tail() for
+this rxq. Can a frags-capable program now grow a fragment beyond what a
+single TX descriptor can describe?
 
-Before this patch, NETIF_F_HW_VLAN_CTAG_RX was set on every core. Now
-dwmac100/dwmac1000 have no .vlan ops, and dwxlgmac2_vlan_ops has no
-.rx_hw_vlan. On those cores without vlhash/vlins, NETIF_F_VLAN_FEATURES
-is therefore empty by the time stmmac_phylink_setup() runs:
+stmmac_rx() attaches the buf2 payload as a fragment at offset 0:
 
-stmmac_phylink_setup() {
+    if (!stmmac_build_xdp_frags(priv, rx_q, buf2_len,
+                                buf->sec_page, 0,
+                                dma_dir, &ctx.xdp)) {
+
+This happens on any core with buf2 capability (GMAC4/XGMAC), not only
+with SPH. GMAC4 also sets GMAC_CONFIG_JE, so frames longer than
+dma_buf_sz can use buf2 or several descriptors even at MTU 1500.
+
+With frag_size equal to PAGE_SIZE << order, bpf_xdp_adjust_tail() can
+grow the last fragment to the full page_pool page. That is 16384 bytes
+on 16K-page kernels and up to about 64K on 64K-page kernels.
+
+If the program then returns XDP_TX, stmmac_xdp_xmit_xdpf() puts each
+fragment into one descriptor and never checks the length:
+
+    int len = frag ? skb_frag_size(frag) : xdpf->len;
     ...
-	if (!(priv->plat->flags & STMMAC_FLAG_RX_CLK_RUNS_IN_LPI) &&
-	    !(priv->dev->features & NETIF_F_VLAN_FEATURES))
-		config->eee_rx_clk_stop_enable = true;
-    ...
-}
+    stmmac_prepare_tx_desc(priv, desc, !i, len, false, ...
 
-Because of that, RX clock stop is now on by default for dwmac1000 with EEE
-and for DWXLGMAC without vlhash/vlins.
+The descriptor helpers then mask the length to 14 bits:
 
-stmmac_set_rx_mode() still writes the MAC address, hash and frame filter
-registers through stmmac_set_filter() with BH disabled. It does not call
-phylink_rx_clk_stop_block():
+dwmac4_rd_prepare_tx_desc():
+    p->des2 |= cpu_to_le32(len & TDES2_BUFFER1_SIZE_MASK);
 
- *  FIXME: This may need RXC to be running, but it may be called with BH
- *  disabled, which means we can't call phylink_rx_clk_stop*().
- */
-static void stmmac_set_rx_mode(struct net_device *dev)
+dwxgmac2_prepare_tx_desc():
+    p->des2 |= cpu_to_le32(len & XGMAC_TDES2_B1L);
 
-If a multicast join, unicast address change or promisc toggle arrives
-while the link is idle in LPI and RXC is stopped, can the hardware filter
-end up out of sync with the software lists? One example is a missed IPv6
-solicited-node multicast address, which would break ND until the next
-set_rx_mode call.
+Wouldn't a 16384-byte fragment be programmed as a 0-byte buffer, and
+larger ones wrap modulo 16K? The descriptor would then disagree with the
+mapped length and with the total frame length in TDES3. That could put
+truncated or malformed frames on the wire, or cause TX DMA errors.
 
-The commit message acknowledges this window and says a dedicated
-follow-up will fix it. That follow-up does not seem to be part of this
-series. At the last commit of the series ("net: stmmac: rework stmmac_rx
-to support XDP rx multi-buff"), stmmac_phylink_setup() still uses the
-same NETIF_F_VLAN_FEATURES gate.
+On 64K-page kernels the linear head could already hit this before this
+patch. The fragment case is new.
 
-The patch also carries "Fixes: 534df0c1724b", so stable could pick it up
-without the decoupling change. Could eee_rx_clk_stop_enable be decoupled
-from NETIF_F_VLAN_FEATURES before this patch, or in the same series?
+Should frag_size be capped, or should stmmac_xdp_xmit_xdpf() reject
+buffers over the hardware per-buffer limit?
+
+[ ... ]
+
+> @@ -6005,120 +6020,79 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+
+[ ... ]
+
+> +		ctx.desc = p;
+> +		ctx.ndesc = np;
+> +
+> +		skb = stmmac_xdp_run_prog(priv, &ctx.xdp);
+> +		/* For Not XDP_PASS verdict */
+> +		if (IS_ERR(skb)) {
+> +			unsigned int xdp_res = -PTR_ERR(skb);
+> +
+> +			if (xdp_res & STMMAC_XDP_CONSUMED) {
+> +				__xdp_return_buff(&ctx.xdp, true);
+> +				rx_dropped++;
+> +			} else if (xdp_res & (STMMAC_XDP_TX |
+> +					      STMMAC_XDP_REDIRECT)) {
+> +				xdp_status |= xdp_res;
+> +			}
+>  			goto next;
+>  		}
+
+[Severity: High]
+This isn't a bug introduced by this patch. However, now that multi-buffer
+frames can reach XDP_TX, the patch seems to make an existing page_pool
+race worse.
+
+When an XDP_TX frame completes, stmmac_tx_clean() frees it with direct
+recycling:
+
+    if (xdpf &&
+        tx_q->tx_skbuff_dma[entry].buf_type == STMMAC_TXBUF_T_XDP_TX) {
+        xdp_return_frame_rx_napi(xdpf);
+        tx_q->xdpf[entry] = NULL;
+    }
+
+This reaches the lockless alloc cache with allow_direct=true:
+
+xdp_return_frame_rx_napi()
+  __xdp_return(..., napi_direct=true)
+    page_pool_put_full_netmem(pool, netmem, true)
+      page_pool_put_unrefed_netmem()
+        __page_pool_put_page()
+          page_pool_recycle_in_cache()
+
+stmmac_tx_clean() runs from the TX NAPI (tx_napi or rxtx_napi) of the
+queue that stmmac_xdp_xmit_back() picks:
+
+    queue = stmmac_xdp_get_tx_queue(priv, cpu);
+
+That queue is cpu % tx_queues, so it need not be the RX queue that owns
+the page_pool. Even when the queue matches, tx_napi and rx_napi are
+separate napi_structs and do not exclude each other.
+
+At the same time, the owning RX NAPI can run on another CPU. It pops
+from the same alloc cache in stmmac_rx_refill(). It also pushes to it
+through __xdp_return_buff(&ctx.xdp, true) and
+page_pool_put_full_page(..., true). Those RX paths do not take the
+netdev TX queue lock that stmmac_tx_clean() holds.
+
+Can interleaved updates of pool->alloc.count and pool->alloc.cache[]
+give the same page to two RX descriptors, or lose a page? This looks
+reachable with per-channel MSI RX/TX IRQs on different CPUs, with the TX
+coalesce hrtimer, or with threaded NAPI.
+
+With this patch, each XDP_TX completion now returns 1 + nr_frags pages
+through that path instead of a single page.
+
+[ ... ]
+
+> @@ -6005,120 +6020,79 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+>  		buf2_len = stmmac_rx_buf2_len(priv, p, status, len);
+>  		len += buf2_len;
+>  
+> -		/* Drop the packet if it is split over buf1 and buf2 on a
+> -		 * single descriptor if the interface is running in XDP mode.
+> -		 */
+> -		if (unlikely(stmmac_xdp_is_enabled(priv) && buf2_len)) {
+> -			rx_dropped++;
+> -			goto next;
+> -		}
+> -
+> -		/* ACS is disabled; strip manually. */
+> -		if (likely(!(status & rx_not_ls)))
+> -			len -= ETH_FCS_LEN;
+> -
+> -		if (!skb) {
+> -			/* Each frame starts here: reset the FCS handling */
+> -			fcs_stripped = false;
+> -
+> +		if (!n_descs) {
+>  			dma_sync_single_for_cpu(priv->device, buf->addr,
+>  						buf1_len, dma_dir);
+>  			net_prefetch(page_address(buf->page) +
+>  				     buf->page_offset);
+>  
+> -			if (stmmac_xdp_is_enabled(priv) && !buf2_len) {
+> -				buf1_len -= ETH_FCS_LEN;
+> -				fcs_stripped = true;
+> -			}
+> -
+>  			xdp_init_buff(&ctx.xdp, bufsz, &rx_q->xdp_rxq);
+>  			xdp_prepare_buff(&ctx.xdp, page_address(buf->page),
+>  					 buf->page_offset, buf1_len, true);
+> -
+> -			ctx.priv = priv;
+> -			ctx.desc = p;
+> -			ctx.ndesc = np;
+> -
+> -			skb = stmmac_xdp_run_prog(priv, &ctx.xdp);
+> -			/* For Not XDP_PASS verdict */
+> -			if (IS_ERR(skb)) {
+> -				unsigned int xdp_res = -PTR_ERR(skb);
+> -
+> -				if (xdp_res & STMMAC_XDP_CONSUMED) {
+> -					page_pool_recycle_direct(rx_q->page_pool,
+> -								 virt_to_head_page(ctx.xdp.data));
+> -					buf->page = NULL;
+> +			buf->page = NULL;
+> +		} else if (buf1_len) {
+> +			if (!stmmac_build_xdp_frags(priv, rx_q, buf1_len,
+> +						    buf->page,
+> +						    buf->page_offset,
+> +						    dma_dir, &ctx.xdp)) {
+> +				if (!error)
+>  					rx_dropped++;
+> -					goto next;
+> -				} else if (xdp_res & (STMMAC_XDP_TX |
+> -						      STMMAC_XDP_REDIRECT)) {
+> -					xdp_status |= xdp_res;
+> -					buf->page = NULL;
+> -					goto next;
+> -				}
+> -			}
+> -		}
+> -
+> -		if (!skb) {
+> -			unsigned int metasize;
+> -
+> -			/* XDP program may expand or reduce tail */
+> -			buf1_len = ctx.xdp.data_end - ctx.xdp.data;
+> -
+> -			skb = napi_build_skb(page_address(buf->page),
+> -					     rx_q->napi_skb_frag_size);
+> -			if (!skb) {
+> -				page_pool_recycle_direct(rx_q->page_pool,
+> -							 buf->page);
+> -				buf->page = NULL;
+> -				rx_dropped++;
+>  				error = 1;
+> -				goto drain_data;
+>  			}
+> -
+> -			/* XDP program may adjust header */
+> -			skb_reserve(skb,
+> -				    ctx.xdp.data - ctx.xdp.data_hard_start);
+> -			skb_put(skb, buf1_len);
+> -			skb_mark_for_recycle(skb);
+> -
+> -			metasize = ctx.xdp.data - ctx.xdp.data_meta;
+> -			if (metasize)
+> -				skb_metadata_set(skb, metasize);
+> -			buf->page = NULL;
+> -		} else if (buf1_len) {
+> -			dma_sync_single_for_cpu(priv->device, buf->addr,
+> -						buf1_len, dma_dir);
+> -			skb_add_rx_frag(skb, skb_shinfo(skb)->nr_frags,
+> -					buf->page, buf->page_offset, buf1_len,
+> -					priv->dma_conf.dma_buf_sz);
+>  			buf->page = NULL;
+>  		}
+>  
+>  		if (buf2_len) {
+> -			dma_sync_single_for_cpu(priv->device, buf->sec_addr,
+> -						buf2_len, dma_dir);
+> -			skb_add_rx_frag(skb, skb_shinfo(skb)->nr_frags,
+> -					buf->sec_page, 0, buf2_len,
+> -					priv->dma_conf.dma_buf_sz);
+> +			if (!stmmac_build_xdp_frags(priv, rx_q, buf2_len,
+> +						    buf->sec_page, 0,
+> +						    dma_dir, &ctx.xdp)) {
+> +				if (!error)
+> +					rx_dropped++;
+> +				error = 1;
+> +			}
+>  			buf->sec_page = NULL;
+>  		}
+> +		n_descs++;
+>  
+> -drain_data:
+>  		if (likely(status & rx_not_ls))
+>  			goto read_again;
+> -		if (!skb)
+> -			goto next;
+>  
+> -		/* Got entire packet into SKB. Finish it. */
+> +		/* ACS is disabled; strip manually. */
+> +		len -= ETH_FCS_LEN;
+> +		if (xdp_buff_shrink_tail(&ctx.xdp, ETH_FCS_LEN)) {
+> +			if (!error)
+> +				rx_dropped++;
+> +			error = 1;
+> +		}
+>  
+> -		/* Remove FCS if needed */
+> -		if (!fcs_stripped && pskb_trim(skb, len)) {
+> -			dev_kfree_skb_any(skb);
+> -			rx_dropped++;
+> +		if (unlikely(error))
+> +			goto error_free_frag;
+> +
+> +		ctx.desc = p;
+> +		ctx.ndesc = np;
+> +
+> +		skb = stmmac_xdp_run_prog(priv, &ctx.xdp);
+> +		/* For Not XDP_PASS verdict */
+> +		if (IS_ERR(skb)) {
+> +			unsigned int xdp_res = -PTR_ERR(skb);
+> +
+> +			if (xdp_res & STMMAC_XDP_CONSUMED) {
+> +				__xdp_return_buff(&ctx.xdp, true);
+> +				rx_dropped++;
+> +			} else if (xdp_res & (STMMAC_XDP_TX |
+> +					      STMMAC_XDP_REDIRECT)) {
+> +				xdp_status |= xdp_res;
+> +			}
+>  			goto next;
+>  		}
+>  
+> +		skb = xdp_build_skb_from_buff(&ctx.xdp);
+> +		if (!skb) {
+> +			rx_dropped++;
+> +			goto error_free_frag;
+> +		}
+> +
+> +		/* Got entire packet into SKB. Finish it. */
+>  		stmmac_get_rx_hwtstamp(priv, p, np, skb);
+>  
+>  		if (priv->hw->hw_vlan_en) {
+
+[Severity: Low]
+Does the FCS strip here leave sinfo->xdp_frags_truesize stale when it
+frees a trailing fragment?
+
+stmmac_build_xdp_frags() attaches every fragment with
+xdp_buff_add_frag(..., xdp->frame_sz). That makes __xdp_buff_add_frag()
+add one full page_pool allocation to sinfo->xdp_frags_truesize for each
+fragment.
+
+Sometimes the last buffer of a multi-buffer frame holds only 1 to 4 of
+the FCS bytes. In that case xdp_buff_shrink_tail() goes through
+xdp_frags_shrink_tail(), which returns that page to the pool and updates
+sinfo->nr_frags and sinfo->xdp_frags_size. It never decrements
+sinfo->xdp_frags_truesize, though.
+
+If at least one fragment is left, xdp_build_skb_from_buff() then does:
+
+    tsize = sinfo->xdp_frags_truesize ? : nr_frags * xdp->frame_sz;
+
+So skb->truesize is overcharged by xdp->frame_sz for a page the skb no
+longer owns. That is 4K up to 64K, depending on page size and pool
+order.
+
+This path runs for every non-XSK RX frame, whether or not an XDP program
+is loaded. Before this patch, the FCS was removed with pskb_trim(). That
+goes through skb_condense(), which recomputed truesize whenever the
+remaining frag data fit in the head tailroom. So regular stmmac RX
+traffic did not see this before.
+
+The impact is limited to socket receive buffer accounting. Nothing is
+leaked or corrupted.
+
+Every stmmac fragment has the same truesize. Would it be enough to pass
+0 as truesize to xdp_buff_add_frag(), and let xdp_build_skb_from_buff()
+fall back to nr_frags * xdp->frame_sz from the post-shrink nr_frags?
+Or should xdp_frags_shrink_tail() subtract the truesize of the
+fragments it frees? bpf_xdp_adjust_tail() shares that helper and seems
+to have the same omission.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204-stmmac-rx-mb-v14-0-5506796fd39e%40oss.qualcomm.com
