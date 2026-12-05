@@ -2,102 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7689D606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 01:48:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D83606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 01:49:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YffImAIP;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IpCLacdY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=r6CM8PLI;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaUCWmy/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/h2Z6+hXT2N4V/8VHSd9OClLPwxgU6AhOtv8nlB9x1Q=; b=YffImAIPRc2osP
-	whq3hP0umWqcHKTvGHSFRfaoWK11BJP3x7iuOyj5RFVRBfmOmteGuFAz+HL8r4XRAKRkrtqFvj6lZ
-	BMTKwmHAlVR8AkizX28Vbn/+Z4FinSuIVYdc7aSF49Vr2UllE/Qrdq5U3XO3DOmwDCN5Yyc6Xl8NR
-	afeYG8In1/LUPPAXLZ6MgZXMuul8VNV2a1iTDWnf+2kogyWBWTIUgjl0rzMSagD6QU7iFBe77WmLV
-	8Pknss3PVVLsaZ1Xc40k6LHJnhjgvZ3JAc6O4uR/BQiVzoz/TyFUv9jANatE9srjwTVvpjQh9HSvI
-	y2MwN7syG2zLLOgKzvKg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	Cc:To:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=WQnHFCms9WMbQmNh8EtdHcSm2s8I37rPkufbi0EEYDA=; b=r6CM8PLIm1wv+3EVNkpIY55ClX
+	Oh164Uq3q5B3ptWedSb88tmzo4OKPPo5sZUHuGHOjKWpeNjQ5m5CyMmdsf/bT0bQgGsGVc8dHxMwr
+	6m0y6jx7dA7WufWOi/MMaWlBbRGQqJ4aif+aNCl9qdy61MUUcX79ROtu+azu2XioqyredKp7f1bVb
+	V2maFoQTiwm85pSJt62DRWn/5ksD9QFpxAbFgOqki1mb3wrWfRuQuralsaTOrP6yWkPENkLbbo1Yo
+	5rCKa8H+mOYraE9hF4jpq0ckHmr98vv6983q+FUTqfY+uWv4uZs/zOsUXOaXLU3nRhFh8F9D1oKfr
+	xl39FpMw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZesw-00000001scL-3w6x;
-	Sat, 05 Dec 2026 01:48:26 +0000
-Received: from mail-dl1-x1234.google.com ([2607:f8b0:4864:20::1234])
+	id 1xZeuA-00000001slC-3Vk7;
+	Sat, 05 Dec 2026 01:49:38 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZesr-00000001sc2-1qzy
-	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 01:48:21 +0000
-Received: by mail-dl1-x1234.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso3008563c88.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 17:48:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796435296; x=1797040096; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/h2Z6+hXT2N4V/8VHSd9OClLPwxgU6AhOtv8nlB9x1Q=;
-        b=IpCLacdYEqmskJcThAXPWSqP2PnFzkvnWsCpbEqEV0EusnT7nUQQ9cbof4iO4+hldz
-         6UlbIfX+ABI8LC+oAljIMi7IR4/Zof3mPJJ543n7uf0QoydwDFP2YKyXk4Us/+4k8NNw
-         EQiki2Vul1y3o6CKXHm3MASnNG3Gmgq0yQYyomoYTaVsX2yv5PyfmBxKvOFZfQZxbAQS
-         nQKe5+O20uwHJDe9svsUvfZ/hH/ZAtuqwPVAkpM2PXrZX+PZf1jkIzLkPXpIllKVEv6P
-         tkiuT8R1ZsVn7e8BWg/XKYTKVayNnvHebiWvmc3y8pHYhozfjl9pe3S+IPYJimBb7hxp
-         5VYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796435296; x=1797040096;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/h2Z6+hXT2N4V/8VHSd9OClLPwxgU6AhOtv8nlB9x1Q=;
-        b=pu+qtXpn8tiV2cs80RXVj52aAWSBVPzMCYCsiZbm2+B29Dpx+d+nNasCWOWJKlvIE4
-         rvYM29l9iuFEfGmF/SCEBXt0Lul1C6m1EX+wt7bV1bADClmBFjkKPivS5782lmqy3D99
-         XzZ6XBQ32n2xzT4iZimfc/qDIRaUPhaWR/eUk5Qcgut7sp6ih2u2ClvUfpn9BHyPzWkE
-         qln5tPlR3Wfulgo9Z29xNm0JbvgR1hsxvn+VfxNb5u4e5/HnFyKC5Ph+dj6T6ctxEn9Z
-         auOMm1HBkjTny+hRiH5ac4584X+32NnBinEBPELwW7M4AwUPKcIfDSnSXlinNeuz+7a2
-         slxw==
-X-Forwarded-Encrypted: i=1; AL+hErEb/hMYr21x+AAoIaoTj5rxpV7TWLAvmCKoqhtXgYPw+1vUntwfxIHJlVB2oyq5RcbdFfcepJOVsjh2Y26AFaYC@lists.infradead.org
-X-Gm-Message-State: APuU4Z/mnymxQ1v4htZznH4BoH5Q/I689Uj6dGCHU7Uw/x1/p8VFlQn4
-	3L1XLMZL8VzKW8IrYxpfwzPKI0DLlNT0fPBd9CzaHdbkxW3URG1r66Sh
-X-Gm-Gg: AZFdTZekRtaR4mdfB8AQSshqZ3I9sMrWfDjYNNyBe4z2p4Hcfg2Hjbgza1ADPLzMaFa
-	ivK8Na/yLZRrfgOzzwpMdCmdwL667MBDmoG6iJlfpe9ZoJeYoeh7keYABM7STZyJtfG03aPuYhb
-	8EeTNnVo/NFw5q1ZxU7jKLpSfo3XxCyKsnS9JcmphfDKaAoa0ZcEYsVUxDt8nWkhkTWQ60i0oxd
-	C5CgiCHaswMTS5yq5rUsQvuNSDTmpainB0HVK/Gc7W3K5yNX/YplZrZQ7zkEJMgWzavcI1mPOqB
-	97GN1cLQnTAzZnlAlCSYpF7IrgCPRqqZ0GbeRoLIYX7Q/XZQzawjeJ1XsVeYlgudKBJ1j96Ck5A
-	yV/fybxdNRr6p+/4ZSOIgVyPY8ESnMm0QI6KuR7sm7MXFyDxhX3t0Q26gYe3cIdDc+Yp51OOzD2
-	4JRXxim0WoezrX8vX8AtBvI0TZoqLCCutAa+KtOY22i/3a49dEbebU6jTWQDR3pA3JEGOH02tCU
-	ctF/K1eJUUd7TrI/UvfZcEkFFs8BaGhclwyrp3JkaTnLzAwPCNHp0rb+laaQ9fID/3v5IfbKqHq
-	eQ/DajWr6bjlwIVJYvVAPWdznrZ4oaOUSTQXMxLaYFyxsvhkebDIGJ0=
-X-Received: by 2002:a05:701b:2203:b0:1b5:c1c7:6a4a with SMTP id a92af1059eb24-1b5d70ed213mr3292295c88.25.1796435296131;
-        Fri, 04 Dec 2026 17:48:16 -0800 (PST)
-Received: from debian.tfbnw.net ([2620:10d:c090:400::5:ebce])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642e254sm11495992c88.4.2026.12.04.17.48.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 17:48:15 -0800 (PST)
-From: Pablo Mazzini <pmazzini@gmail.com>
-To: Frank Li <Frank.Li@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Pablo Mazzini <pmazzini@gmail.com>,
-	Alistair Francis <alistair@alistair23.me>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 2/2] ARM: imx_v6_v7_defconfig: drop the SY7636A MFD option
-Date: Sat,  5 Dec 2026 01:47:12 +0000
-Message-ID: <20261205014712.44844-1-pmazzini@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261129234207.138115-3-pmazzini@gmail.com>
-References: <20261129234207.138115-1-pmazzini@gmail.com> <20261129234207.138115-3-pmazzini@gmail.com>
+	id 1xZeu2-00000001sjf-0Fpl;
+	Sat, 05 Dec 2026 01:49:36 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id EAE5860D33;
+	Sat,  5 Dec 2026 01:49:28 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796435368;
+	b=KgefXYmdQr/0ijHhwD3cmo1n3GvpGucjM6swS1bSDIFXbqpzC8QQo6OOd+0cq/kZbvtD
+	 7asT8tMNdMKbL/iPyG0qzr6h7SC3Lp1HA7y7Tu7PBOzvohKukALEUT6d09TpJXqaXU4OG
+	 yAyGjIZkPgN6fIqc0Jvn+FvEi+zoVjvFDl1u60rflqL0OCPpp3IJyTvUELIDLNrYun00c
+	 GwJr8bag8kxjw4oms9+RLaawMQkzEVHGTqq/8btdAGgJG+MNqxkCpk4iHepi1iQMvUQQ5
+	 +ltPa0OA0OVlXiIIvZwFAaVidTqTiDwElsLJj9iHc3bP7I/PiPFC8mpVFw6iEWsdh4Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796435368;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=WQnHFCms9WMbQmNh8EtdHcSm2s8I37rPkufbi0EEYDA=;
+	b=J7uFGtNQghPDAbW/Fb2QS4PH0lTo72p6styfViSO/sBMhvl7/lLviQOqXZX0wHndd0TY
+	 fhcB7Dwtz6fiJkyLxW30I6fqKwTXH1OOPuNKB1c+5cvWjq/VeIPN4ZmjNld25RSUU41Hh
+	 dkTpbTKIU0oTTE1NUalCmIShMSoCaey9SoyysJe7MKH5NzWy5pJuNYRozimRp8uPuvaej
+	 CsMAsUYeKGoGNQrcyISN7+2xq5Ksqelnto5F0xOo1/C9KY8dXvxidJAXBJO3CfrCmf9G1
+	 3irU4J6k2qE4CLjNTF6g0K2hCQ5iyp7/y9aHrNIqoKHpENEhBy9Avz1ZElsBeYDB9fw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1E6D01F00936;
+	Sat,  5 Dec 2026 01:49:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796435368;
+	bh=WQnHFCms9WMbQmNh8EtdHcSm2s8I37rPkufbi0EEYDA=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=oaUCWmy/AbH43EVYCQaKsBwoZTb187kzyy0Y/Dmy6hwCaJuMcKT72NsIhZppekspn
+	 gd9Dmw0ukJsBZycTBeo3ANqIS8rR4jh8pYvqqzXyIFANI7hOo0RcUTLW6VRuVtChQd
+	 anj7faY1KbjYluoidw9Anah46O6ls7qznRM72ugFXFZjIIqjUEivDQtF7PeoKw4Eus
+	 GsmRiweHt1KnAGFITtwY1aXBeXJYWhjNA0qxO/XQqx7Omg5f+BZ6b6m5wXOU7CYEcJ
+	 QlWr7Wt3lhm15nAZCYSncrBwXHpoEAft03eetyfMTHTEtsTC7gJH6qpZv+fq7D8pBd
+	 Zwb8XcGwQgGqg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 78CAA50125;
+	Sat,  5 Dec 2026 01:49:27 +0000 (UTC)
+From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
+To: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
+Cc: rva333@protonmail.com, amergnat@baylibre.com, me@adomerle.pw, 
+ devicetree@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, phone-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+Subject: [PATCH v6 0/3] soc: mediatek: pwrap: Add MT6789 support
+Date: Sat, 05 Dec 2026 01:49:26 +0000
+Message-Id: <20261205014926.58916-1-iasnezhkov@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_174817_502776_82C1B351 
-X-CRM114-Status: UNSURE (   8.18  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796435366; l=1303;
+ i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
+ bh=1iBlxwHJj0kJZtnFxcidVsH2bVbaRrFakv9Zgpfm4Vs=;
+ b=36/BD1RCx+jFsG4db+xbgK4PXiibo/jtoFNRs/Zcj3yx8rN8BaIejXXzexCEaiMQ57Z4k3mXX
+ ciyQmpSutXoCihNWgguxjzsZw6NmbrVGa+92j2l9sNuJ/mShfHvWpRp
+X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
+ pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
+X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
+ auth_id=1643
+X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,23 +106,49 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: iasnezhkov@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Nov 29, 2026 at 11:42:07PM +0000, Pablo Mazzini wrote:
-> The SY7636A is no longer bound through an MFD.
+This series continues the MediaTek MT6789 (Helio G99/G99+/G100/G200,
+MT8781) PMIC wrapper support originally posted by Arseniy Velikanov
+(on CC). Original authorship and Signed-off-by are preserved on patches
+1 and 3.
 
-Hi Frank,
+Changes since v5:
+- Patch 3/3: reworded the commit message to drop the non-upstream MT6833
+  reference and describe the MT8195 register layout as similar rather
+  than identical (per Roman Vivchar).
 
-Could you ack this, so Mark can take both patches? 1/2 is acked by
-Guenter, and both depend on 5f828ac25ef9 in regulator for-7.5.
+Previous versions:
+- v1: https://lore.kernel.org/linux-mediatek/20250715225746.1321-1-me@adomerle.pw/
+- v3: https://lore.kernel.org/r/20261126031001.27288-1-iasnezhkov@gmail.com
+- v4: https://lore.kernel.org/r/20261127030009.10572-1-iasnezhkov@gmail.com
+- v5: https://lore.kernel.org/r/20261128043629.67417-1-iasnezhkov@gmail.com
 
-Thanks,
-Pablo
+The v3-v6 rebases and arbiter fix were prepared with an AI coding
+assistant.
+
+Arseniy Velikanov (2):
+  dt-bindings: soc: mediatek: pwrap: Add compatible for MT6789
+  soc: mediatek: mtk-pmic-pwrap: Add MT6789 support
+
+Ilia Snezhkov (1):
+  soc: mediatek: mtk-pmic-pwrap: Skip WDT source and init on arbiter
+    SoCs
+
+ .../bindings/soc/mediatek/mediatek,pwrap.yaml |  1 +
+ drivers/soc/mediatek/mtk-pmic-wrap.c          | 50 +++++++++++++++----
+ 2 files changed, 42 insertions(+), 9 deletions(-)
+
+-- 
+2.54.0 (Apple Git-157)
+
+
 
