@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36247606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FE9B606A333
 	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 19:59:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lzjMYtNk;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEeR3leR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b5+2u5pF;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOZrp9P5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,73 +14,73 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=q591Wp/NLrEED85h8WX1tOKyf9/7Vp4Qb+2HOcEWqA0=; b=lzjMYtNkuoxHcMIKALro48Zoa8
-	jPtzfMRGCe27uxWO+5BNn/a0QPca+xu55MUK9k8ucb/2mxYUMBXqh1xCVmmfQ2AAHdL5qkOyCsY2n
-	Mc5QHNwKvwlWgPT9GC1yvRPpcwNpe8LbpVuwLlEbMe1X5OIgravZL6w4OQTu5Z6y+fhAPUaNKkCcg
-	gTVjFUhWzHkwaddEJ9bd6dNvd53WKSxNsOENyMySWcU3TbQYF7Xou+mLU6aRISPVC0bbkHIg6l+YF
-	DrhlwivzjoCxqLHLJPy0B3sOaNJ6/WXUi3eBeUTzU5w/nuRkYUIvPRYMQet6OZDSvOW7SqSjQToeZ
-	na90DGSA==;
+	bh=lx+ym9U/E5fZ/LBf8QfXAx+PbT58/VohpOIhVt+t6Ic=; b=b5+2u5pFz9078b513YtuhdDzLm
+	b3ncTmJoYaiuoxjnL+bD70ScRNO+BkTvBupVGYSBwJcNIuxeP55I/fwyvGcvwwVi0VZaXuCGDoIdT
+	yfJsTIbme3zjCGxGtPrhfgnXwSQIiGwmh5IFPjPEtDTY/OqXLppDVdpbV/Ue+fwEcD7W+gg/cve1w
+	rBFU0Q8PHfCjceZ/QR6mqFzYGSn1JO80r5DZXkDDfzDX2u3mFfA+p75N7D4TJ2fdcoUwjrS+Hg5D3
+	KuG6nCOXMv3jvnbIN/nUGIv1xIsqQkioxDcOig19k58VTPzDOlOp4uv4MTilkNl1ecwkHKbls51vE
+	aH1WYy5A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZvv6-00000002q74-0bYf;
+	id 1xZvv6-00000002q7O-1czo;
 	Sat, 05 Dec 2026 19:59:44 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZvv4-00000002q6b-3so7
+	id 1xZvv4-00000002q6Z-49il
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 19:59:42 +0000
+	Sat, 05 Dec 2026 19:59:43 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7FF88450C8;
+	by tor.source.kernel.org (Postfix) with ESMTP id 0EB92612A5;
 	Sat,  5 Dec 2026 19:59:42 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796500782;
-	b=k1+jAwNqb7yMBT4KXMhsiuT6Kcumd5kiv7h3prjeAuQ3IDo9btZzBqZjZ8JK30yJasK1
-	 xZ4mxyndsbIpDhiV+DoCvE5U1E43hJ5OH03YBstwm70N1V3NSc8QWC6P+2hJtVlZt3Z+j
-	 DPMndwBKAlohdWHenz1O2zsRBCvWfaNOmCALJ278GFk9BBcd1jtSYF/ZHyGAHWDvF+2VV
-	 /5l7i2VSXDNoJYj2t1om4P96EV8wGgrpSK0xCbohYehGw7K/GOevPTex0VbIoE5V3yrse
-	 ROk/nBMZ0KOZXuF57841OOfgReMOKbq6Hbx2eL6oy7JCz+0DDN2Z5XBGFfNWjt7MJLg==
+	t=1796500781;
+	b=M3rAerBvPMP2rLaOYucBOwzfg0GyH8DbeDdF4hOhTlSLObYmuscXzMLx0cMekbTjwgM8
+	 3iLYdOUh0sunP3pncSPCKfUoBqniudNS1K61YT/Erfs95c/wxeuHfi+IMc/3HpWN3e9hR
+	 fmxbQG+hj7vzVElXZn+9gpeG4jRe4JgXk5sXD9856AVyrUPF1guPYFjp6zDWnCi9Xz3P6
+	 Gzgv0M1Ydl6arlvIGz+UHonWX82gyPbD80SBMfbLGOZ5ua0BlVngfDpUSbqYcCPUaLinM
+	 r6KEIllYQjrclWBIAJCLVtXYR+wu/HHtGU6WfNhv368T0z7fCmE+1lhgPtIlC1wqBMw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796500782;
+	c=relaxed/relaxed; t=1796500781;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=q591Wp/NLrEED85h8WX1tOKyf9/7Vp4Qb+2HOcEWqA0=;
-	b=fWG7OO3r/3dlmnJFB4n/mZ+aUe1AulvJXyrmjCecbGq8U3KtpkYMTri+JBrDe9bYzAQK
-	 s4FDNwxtmAuleXH+beyt4t+eL1YZSJA4EXIhqMr0CgEOcP79BE2aV8mvATvRWm1ZZBEcP
-	 ifKKVyJWviTz63IEWaSm+iftYSChsGBZhRU9Ay2YFNSHIsrZU2twlmvAb0noBKy0QBRkM
-	 Cb4nC43lEX6IYrfXfZWygy+cfrr5XgHtwnHlpYN1SDztd7soAByIFWTx5AYNDWJ/14DLo
-	 pYDHtPf/dL8nlkaflrVaYclc6bfkftWyntqgn0uMrjWZaybf3eFF87EINBtoXpjGEtg==
+	bh=lx+ym9U/E5fZ/LBf8QfXAx+PbT58/VohpOIhVt+t6Ic=;
+	b=yhKUyOKqmWRT6nJJWokVmwgfzylnIm0XJfLbmoGpndkDy/s68OBULS7DyUk87q6Xo77R
+	 GzsJKF/huPcWL6KcEDZSe9MY+wCpkJZHdrkRVW6BF12BZy0VuPlf6XbdaXnvvvQ80gqdT
+	 5eoEyT8eUBIoiAhwz4CjzXtvvj2maacCIPSNn1ODeeS2NaYP/azWk+B7RHpa6OEffSCi0
+	 QA5eFwoWuie9XRLNOagVm1MeEjU2XPCpcENplPk6b2bkOWrydHBHqUp4RtJR+F5jjGg3h
+	 sRejwUESU3Sw7oXchXGjTESy8++B1vIu39BI1igqXRI62Gft4e0CIAYon5toZdsAfsg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7FD281F00A10;
+	by smtp.kernel.org (Postfix) with ESMTPS id 281531F00936;
 	Sat,  5 Dec 2026 19:59:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796500782;
-	bh=q591Wp/NLrEED85h8WX1tOKyf9/7Vp4Qb+2HOcEWqA0=;
+	s=k20260515; t=1796500781;
+	bh=lx+ym9U/E5fZ/LBf8QfXAx+PbT58/VohpOIhVt+t6Ic=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CEeR3leR6ro6EVgbtB5QsP/FBanFQ45psyeRISdgVL8U/PLTDbaFwGodM79WDLFUF
-	 zhRBgpbzhuWV6S66yWIAu7W/Ks7+wmhoi/Cn5YL0hlieEizC1KcpXG69K9s88lUmX0
-	 zSrBP278owfaDrFRXtxetVHXRzE/rcDH52ARbrOT2sS6fdT5MJtcOdfbBBGjwBdX0F
-	 ur5M4krA628J59CF8svJ68PJRBfBlVrVjx+MNuYi9wUWbIue7bmVK1qLu38r4E31NP
-	 4XmT/g6/KukMyPotJWX6oIh8PxejtXzbDJFFJgG6nWEMMepsDEmdP2SsnYzDMn8Kww
-	 XBIuALMltv+HQ==
+	b=HOZrp9P5xLtFPH2UvO9zqde/trzWdx+67+UgyeCiM/3G2j0xQVb6BoOGWbh9wjjuq
+	 DMzS5PJPJEUPcsdGvyngV6Hxf4WlXVQK4arDBTKZ9U36LmJX1lhnVzlr0AsERJE9Xj
+	 lW5h2h3fNuiECYDIWVjVsPjIaynChBWpuRyTjs38Myb/vO9xae3KELnQrHBAKDy4Tn
+	 rJzstDZnlwi+TZKlD8o/iYVeyhEfor6emD8wVz//vj4CAACJTC/zNMImdHg94gVjng
+	 Nd9QkzX+cnrub7EncMbOUQMFmwHWg5eJ7lt+8XcZ+PL5IQsV219a0JqIkdOKehvnLo
+	 2lAv8DYt0gg3g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0AEAA50482;
-	Sat,  5 Dec 2026 19:59:41 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A8FC55047C;
+	Sat,  5 Dec 2026 19:59:40 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Sat, 05 Dec 2026 22:59:42 +0300
-Subject: [PATCH v8 3/3] irqchip: Add Cortina Systems CS75xx peripheral
- interrupt controller
+Date: Sat, 05 Dec 2026 22:59:40 +0300
+Subject: [PATCH v8 1/3] irqdomain: Pass temporary data to initialization
+ callbacks
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-cs75xx-intc-v8-3-a8159d212d38@gmail.com>
+Message-Id: <20261205-cs75xx-intc-v8-1-a8159d212d38@gmail.com>
 References: <20261205-cs75xx-intc-v8-0-a8159d212d38@gmail.com>
 In-Reply-To: <20261205-cs75xx-intc-v8-0-a8159d212d38@gmail.com>
 To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
@@ -89,11 +89,11 @@ To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
 Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, Fil Dunsky <filipp.dunsky@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796500779; l=6623;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796500779; l=3272;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=nEt0A9rlOX4bkNV3zqhtzEKBkW4TxO8gRdED/mHqo0Q=;
- b=QBqzK/UzOl3roa0fK16knAeJO06mPJf3OBJTp5hFrHREFB1+1en+TFwQvSSVIMDaZhC9vnCxq
- 0KndJcpfhaWCg2iVOHJgwlUWH6Fkk8X6HNaFMWWyadftkskxKdxoyO5
+ bh=lmP6mNjT5a7f7ChsIyWDWiSxPGiMYH79FT6ViiBi3L8=;
+ b=ZdY1FLEvKBxwCjIUeCOGyhOkKQyQyolzvg1CKXBYT6SsaO0GFepAYvoTrQ67gy5iDv04ojQ/6
+ 6uLMxmnkOdOCEzsKPdQqHVlPb6BA48nBmDA0Y3RvlP1R7hKzHjeqE99
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
@@ -121,206 +121,82 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-The low-speed peripherals of the Cortina Systems CS75xx SoCs share one
-GIC interrupt. A status register reports the level of 15 sources, and
-an enable register masks them. Each source is cleared in its peripheral.
+Interrupt controller drivers may need the same temporary setup data in
+both their generic chip and domain initialization callbacks. Passing it
+through host_data requires managing its lifetime outside the core and
+risks exposing the transient pointer with a published domain.
 
-Add a chained driver using a generic chip on a linear domain. The driver
-depends on OF and HAS_IOMEM and can be enabled independently of CS75xx
-platform support.
+Add init_data for the initialization callbacks and clear it before
+the domain is published. Callbacks must not retain this pointer.
 
-Use irq_domain_instantiate() to initialize the generic chip and install
-the parent handler before the domain is published. Pass the transient
-register base and parent IRQ through init_data.
-
-Take the generic chip lock while reading the interrupt status and mask
-cache so a concurrent mask change cannot mix stale status with a new
-mask. Release the lock before dispatching child IRQs, which can update
-the mask themselves.
-
-Link: https://lore.kernel.org/all/87mrqpov7z.ffs@fw13/
+Suggested-by: Thomas Gleixner <tglx@kernel.org>
 Link: https://lore.kernel.org/r/87zeuoogwp.ffs@fw13
-Link: https://lore.kernel.org/all/sashiko-outbox-250607@kernel.org/
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- drivers/irqchip/Kconfig      |  12 ++++
- drivers/irqchip/Makefile     |   1 +
- drivers/irqchip/irq-cs75xx.c | 135 +++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 148 insertions(+)
+ include/linux/irqdomain.h | 7 +++++++
+ kernel/irq/irqdomain.c    | 3 +++
+ 2 files changed, 10 insertions(+)
 
-diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
-index aafd2e625f..afe426e628 100644
---- a/drivers/irqchip/Kconfig
-+++ b/drivers/irqchip/Kconfig
-@@ -187,6 +187,18 @@ config BRCMSTB_L2_IRQ
- 	select GENERIC_IRQ_CHIP
- 	select IRQ_DOMAIN
+diff --git a/include/linux/irqdomain.h b/include/linux/irqdomain.h
+index d8caafcecc..2c5b9a2fe7 100644
+--- a/include/linux/irqdomain.h
++++ b/include/linux/irqdomain.h
+@@ -149,6 +149,9 @@ struct irq_domain_chip_generic;
+  * @gc:		Pointer to a list of generic chips. There is a helper function for
+  *		setting up one or more generic chips for interrupt controllers
+  *		drivers using the generic chip library which uses this pointer.
++ * @init_data:	Temporary private data for the domain and generic chip init
++ *		callbacks. It may point to stack memory and is cleared before
++ *		the domain is published. Callbacks must not retain this pointer.
+  * @dev:	Pointer to the device which instantiated the irqdomain
+  *		With per device irq domains this is not necessarily the same
+  *		as @pm_dev.
+@@ -188,6 +191,7 @@ struct irq_domain {
+ 	const struct msi_parent_ops	*msi_parent_ops;
+ #endif
+ 	void				(*exit)(struct irq_domain *d);
++	void				*init_data;
  
-+config CS75XX_INTC
-+	bool "Cortina Systems CS75xx peripheral interrupt controller"
-+	depends on OF
-+	depends on HAS_IOMEM
-+	select GENERIC_IRQ_CHIP
-+	select IRQ_DOMAIN
-+	help
-+	  Support for the interrupt controller of the Cortina Systems
-+	  CS75xx SoCs that combines the interrupts of the low speed
-+	  peripherals (timers, GPIO banks, I2C, MDIO, SPI) into a single
-+	  GIC interrupt. Say Y if you have a board with such an SoC.
-+
- config DAVINCI_CP_INTC
- 	bool
- 	select GENERIC_IRQ_CHIP
-diff --git a/drivers/irqchip/Makefile b/drivers/irqchip/Makefile
-index eb539d4125..b37a55d7f7 100644
---- a/drivers/irqchip/Makefile
-+++ b/drivers/irqchip/Makefile
-@@ -136,3 +136,4 @@ obj-$(CONFIG_MCHP_EIC)			+= irq-mchp-eic.o
- obj-$(CONFIG_SOPHGO_SG2042_MSI)		+= irq-sg2042-msi.o
- obj-$(CONFIG_SUNPLUS_SP7021_INTC)	+= irq-sp7021-intc.o
- obj-$(CONFIG_IRQCHIP_XILINX_SMMU_CSR)	+= irq-xilinx-smmu-csr.o
-+obj-$(CONFIG_CS75XX_INTC)		+= irq-cs75xx.o
-diff --git a/drivers/irqchip/irq-cs75xx.c b/drivers/irqchip/irq-cs75xx.c
-new file mode 100644
-index 0000000000..f6bc46f450
---- /dev/null
-+++ b/drivers/irqchip/irq-cs75xx.c
-@@ -0,0 +1,135 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Cortina Systems CS75xx peripheral interrupt controller
-+ *
-+ * The low speed peripherals on the register bus (timers, GPIO banks, I2C,
-+ * MDIO, SPI, ...) share a single GIC interrupt. A status register shows
-+ * the level of the 15 sources and an enable register masks them; there is
-+ * nothing to acknowledge, the sources are cleared in the peripherals.
-+ */
-+
-+#include <linux/bitops.h>
-+#include <linux/cleanup.h>
-+#include <linux/io.h>
-+#include <linux/ioport.h>
-+#include <linux/irq.h>
-+#include <linux/irqchip.h>
-+#include <linux/irqchip/chained_irq.h>
-+#include <linux/irqdomain.h>
-+#include <linux/of.h>
-+#include <linux/of_address.h>
-+#include <linux/of_irq.h>
-+
-+#define CS75XX_INTC_STATUS	0x00
-+#define CS75XX_INTC_ENABLE	0x04
-+
-+#define CS75XX_INTC_NR_IRQS	15
-+
-+static void cs75xx_intc_handler(struct irq_desc *desc)
-+{
-+	struct irq_domain *domain = irq_desc_get_handler_data(desc);
-+	struct irq_chip *chip = irq_desc_get_chip(desc);
-+	struct irq_chip_generic *gc;
-+	unsigned long pending;
-+	unsigned int hwirq;
-+
-+	gc = irq_get_domain_generic_chip(domain, 0);
-+	guard_chained_irq(chip, desc);
-+
-+	scoped_guard(raw_spinlock, &gc->lock)
-+		pending = readl(gc->reg_base + CS75XX_INTC_STATUS) & gc->mask_cache;
-+	for_each_set_bit(hwirq, &pending, CS75XX_INTC_NR_IRQS)
-+		generic_handle_domain_irq(domain, hwirq);
-+}
-+
-+struct cs75xx_intc_setup {
-+	void __iomem *base;
-+	unsigned int parent_irq;
-+};
-+
-+static int __init cs75xx_intc_chip_init(struct irq_chip_generic *gc)
-+{
-+	const struct cs75xx_intc_setup *setup = gc->domain->init_data;
-+
-+	gc->reg_base = setup->base;
-+	gc->chip_types[0].regs.mask = CS75XX_INTC_ENABLE;
-+	gc->chip_types[0].chip.irq_mask = irq_gc_mask_clr_bit;
-+	gc->chip_types[0].chip.irq_unmask = irq_gc_mask_set_bit;
-+
-+	return 0;
-+}
-+
-+static int __init cs75xx_intc_domain_init(struct irq_domain *domain)
-+{
-+	const struct cs75xx_intc_setup *setup = domain->init_data;
-+
-+	irq_set_chained_handler_and_data(setup->parent_irq, cs75xx_intc_handler, domain);
-+	return 0;
-+}
-+
-+static int __init cs75xx_intc_init(struct device_node *np, struct device_node *parent)
-+{
-+	struct cs75xx_intc_setup setup;
-+	struct irq_domain_chip_generic_info gc_info = {
-+		.name			= "cs75xx-intc",
-+		.handler		= handle_level_irq,
-+		.irqs_per_chip		= CS75XX_INTC_NR_IRQS,
-+		.num_ct			= 1,
-+		.irq_flags_to_clear	= IRQ_NOREQUEST,
-+		.irq_flags_to_set	= IRQ_LEVEL | IRQ_NOPROBE,
-+		.gc_flags		= IRQ_GC_INIT_MASK_CACHE,
-+		.init		= cs75xx_intc_chip_init,
-+	};
-+	struct irq_domain_info info = {
-+		.fwnode		= of_fwnode_handle(np),
-+		.size		= CS75XX_INTC_NR_IRQS,
-+		.hwirq_max	= CS75XX_INTC_NR_IRQS,
-+		.ops		= &irq_generic_chip_ops,
-+		.dgc_info	= &gc_info,
-+		.init		= cs75xx_intc_domain_init,
-+		.init_data	= &setup,
-+	};
-+	struct irq_domain *domain;
-+	struct resource res;
-+	void __iomem *base;
-+	int ret, parent_irq;
-+
-+	ret = of_address_to_resource(np, 0, &res);
-+	if (ret)
-+		return ret;
-+
-+	base = of_io_request_and_map(np, 0, of_node_full_name(np));
-+	if (IS_ERR(base)) {
-+		pr_err("%pOF: unable to map registers\n", np);
-+		return PTR_ERR(base);
-+	}
-+
-+	/* Mask everything before the chained handler is installed */
-+	writel(0, base + CS75XX_INTC_ENABLE);
-+
-+	parent_irq = irq_of_parse_and_map(np, 0);
-+	if (!parent_irq) {
-+		pr_err("%pOF: unable to map parent interrupt\n", np);
-+		ret = -EINVAL;
-+		goto err_unmap;
-+	}
-+
-+	setup.base = base;
-+	setup.parent_irq = parent_irq;
-+	domain = irq_domain_instantiate(&info);
-+	if (IS_ERR(domain)) {
-+		ret = PTR_ERR(domain);
-+		goto err_dispose;
-+	}
-+
-+	return 0;
-+
-+err_dispose:
-+	irq_dispose_mapping(parent_irq);
-+err_unmap:
-+	iounmap(base);
-+	release_mem_region(res.start, resource_size(&res));
-+	return ret;
-+}
-+
-+IRQCHIP_DECLARE(cs7542_intc, "cortina,cs7542-intc", cs75xx_intc_init);
+ 	/* reverse map data. The linear map gets appended to the irq_domain */
+ 	irq_hw_number_t			hwirq_max;
+@@ -325,6 +329,8 @@ struct irq_domain_chip_generic_info;
+  *			domains are added using same fwnode
+  * @ops:		Domain operation callbacks
+  * @host_data:		Controller private data pointer
++ * @init_data:		Temporary data for the domain and generic chip init
++ *			callbacks. It may point to stack memory.
+  * @dev:		Device which creates the domain
+  * @dgc_info:		Geneneric chip information structure pointer used to
+  *			create generic chips for the domain if not NULL.
+@@ -345,6 +351,7 @@ struct irq_domain_info {
+ 	const char				*name_suffix;
+ 	const struct irq_domain_ops		*ops;
+ 	void					*host_data;
++	void					*init_data;
+ 	struct device				*dev;
+ #ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
+ 	/**
+diff --git a/kernel/irq/irqdomain.c b/kernel/irq/irqdomain.c
+index 4fdcb6df53..daa7894c05 100644
+--- a/kernel/irq/irqdomain.c
++++ b/kernel/irq/irqdomain.c
+@@ -332,6 +332,7 @@ static struct irq_domain *__irq_domain_instantiate(const struct irq_domain_info
+ 	domain->flags |= info->domain_flags;
+ 	domain->exit = info->exit;
+ 	domain->dev = info->dev;
++	domain->init_data = info->init_data;
+ 
+ #ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
+ 	if (info->parent) {
+@@ -353,6 +354,8 @@ static struct irq_domain *__irq_domain_instantiate(const struct irq_domain_info
+ 			goto err_domain_gc_remove;
+ 	}
+ 
++	/* The temporary data may live on the caller's stack. */
++	domain->init_data = NULL;
+ 	__irq_domain_publish(domain);
+ 
+ 	if (cond_alloc_descs && info->virq_base > 0)
 
 -- 
 2.53.0
