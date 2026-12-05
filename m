@@ -2,95 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8759C606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 00:29:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 280EF606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 00:54:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ya1e75Wv;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=SDuTOV3y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I8+Ma2RP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
+	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=bZ+dfe5DAalpGB9NCHuBmwiRNm13yzKfNXhG3m6pwOw=; b=ya1e75Wvl6lfby
-	aIA3oOLhaNck4OVW/1WV3DrnBujD3AjLS//KxWBLiv/aZPmtoFPw8jtUwH58QchFgiIwdRdWssaY/
-	caccN0riyriF4Y654dyyfngkkDxOf0ZOA2FF57iAr1Xw1mRjuINvxYv8clMCmbHXb+z9Dri4+Fbnf
-	CayxQHceCczoQhOXNk1fAC+BOoXdQeRVxaiVpOrMTPj2UOeQb+90b5vwDhq5wKBChqbboHEoY3BRh
-	FtfiUv42NKCA8k6q5tTzk9vbvxs8VNMpoL6JtFwgydJG9cOuWTtD7iz09Qd4DxzAdERNnOWIugMeI
-	OaYO+NYihn66WFjVUhtg==;
+	List-Owner; bh=BA2osu/nC6MBi5iAZ9AOrH/QllGnw2kI+Tpi2ZWo8/s=; b=I8+Ma2RPLoIobL
+	MLeWMLovHHHG7T8GyTRQl9sl22IfbAe+DVqFKjyve6K3449CqpwElgF422abaa7JWUfEiamN9WGZu
+	fwvMbpu4fQH/GQV7zeOsGDdI16kcd+9VF3j1swIJ5fwRtvfb5S61zLMHbFP+LEY5SYDSvTzOy4qZZ
+	kSY9vEdjUISkt1V6UqMm0JiEn68uo1aCDpv18H2LJ+/pOXpzDp8X7M8uSzA9a/PgeMxv/w5Yy3MXV
+	bkBr1uww8I92VYjaV1ZrqFZo+Q4NX0q6IDybXadXNG3ScIraw9rbS4kL2BhwOhd5yQa3B8LPx/fS6
+	VDeisvVoFe3Q1fGjELlg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZdeV-00000001nxf-1ZTL;
-	Sat, 05 Dec 2026 00:29:23 +0000
-Received: from linux.microsoft.com ([13.77.154.182])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZdeO-00000001nwn-1LAl
+	id 1xZe2H-00000001pOB-32p9;
+	Sat, 05 Dec 2026 00:53:57 +0000
+Received: from mail.aspeedtech.com ([211.20.114.72] helo=twmbx01.aspeedtech.com)
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZe2E-00000001pLe-1FGR
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 00:29:18 +0000
-Received: from localhost (unknown [4.194.122.162])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 19D4920B7178;
-	Fri,  4 Dec 2026 16:28:59 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 19D4920B7178
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796430552;
-	bh=bZ+dfe5DAalpGB9NCHuBmwiRNm13yzKfNXhG3m6pwOw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=SDuTOV3y9tyXJEgNy4iS39UeenCHzah8/oM17nxpYle44HwfmApmYbPcFSkBq0OtI
-	 tD5dxcTZ4ipu2KirFrY5Dm6OSpjbAPWv7K8PsaFjoF///T7kiQHOwYkXj/ZlP6hkaj
-	 lO/amItJlW1B/9cJ0JuFAfQqZZX6bRia3yrhYt+Y=
-Date: Fri, 4 Dec 2026 16:28:55 -0800
-From: Jacob Pan <jacob.pan@linux.microsoft.com>
-To: "Tian, Kevin" <kevin.tian@intel.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, "Aneesh Kumar K.V (Arm)"
- <aneesh.kumar@kernel.org>, "linux-coco@lists.linux.dev"
- <linux-coco@lists.linux.dev>, Alex Williamson <alex@shazbot.org>, Alexey
- Kardashevskiy <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>, Catalin
- Marinas <catalin.marinas@arm.com>, Joerg Roedel <joro@8bytes.org>,
- "Jonathan Cameron" <jic23@kernel.org>, Jonathan Hunter
- <jonathanh@nvidia.com>, "Krishna Reddy" <vdumpa@nvidia.com>, Lukas Wunner
- <lukas@wunner.de>, Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy
- <robin.murphy@arm.com>, Samuel Ortiz <sameo@rivosinc.com>, Shameer Kolothum
- <shameerali.kolothum.thodi@huawei.com>, Steven Price
- <steven.price@arm.com>, Suravee Suthikulpanit
- <suravee.suthikulpanit@amd.com>, Suzuki K Poulose <suzuki.poulose@arm.com>,
- Thierry Reding <thierry.reding@kernel.org>, "Vasant Hegde"
- <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>, Xu Yilun
- <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>, Herbert Xu
- <herbert@gondor.apana.org.au>, Jonathan Cameron
- <jonathan.cameron@huawei.com>, Tom Lendacky <thomas.lendacky@amd.com>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>, "iommu@lists.linux.dev"
- <iommu@lists.linux.dev>, "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>, "linux-pci@vger.kernel.org"
- <linux-pci@vger.kernel.org>, "linux-tegra@vger.kernel.org"
- <linux-tegra@vger.kernel.org>, "patches@lists.linux.dev"
- <patches@lists.linux.dev>, jacob.pan@linux.microsoft.com
-Subject: Re: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU
- backing with a tag
-Message-ID: <20261204162855.00002cfc@linux.microsoft.com>
-In-Reply-To: <CO1PR11MB4835B828576D75D3BB1E62CA8C4A2@CO1PR11MB4835.namprd11.prod.outlook.com>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
-	<20261125081121.379481-15-aneesh.kumar@kernel.org>
-	<CO1PR11MB4835458425AAF082CFFBAFF68C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
-	<20261203155422.GE1074888@ziepe.ca>
-	<CO1PR11MB4835B828576D75D3BB1E62CA8C4A2@CO1PR11MB4835.namprd11.prod.outlook.com>
-Organization: LSG
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+	Sat, 05 Dec 2026 00:53:55 +0000
+Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Sat, 5 Dec
+ 2026 08:53:34 +0800
+Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Sat, 5 Dec 2026 08:53:34 +0800
+From: Ryan Chen <ryan_chen@aspeedtech.com>
+Date: Sat, 5 Dec 2026 08:53:33 +0800
+Subject: [PATCH v8 01/10] EDAC/aspeed: Add a driver private struct
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_2 autolearn=no autolearn_force=no
-	version=4.0.1
-X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
-	aws-us-west-2-korg-listserv-alma10-1
+Message-ID: <20261205-edac-v8-1-8a27981a6053@aspeedtech.com>
+References: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
+In-Reply-To: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
+To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, Billy Tsai
+	<billy_tsai@aspeedtech.com>
+CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
+	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796432014; l=6066;
+ i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
+ bh=fGcVKOKjeA28vONap/H5Qna5HH/gq+U15U5azuc32ok=;
+ b=JER/6WINccnrRpTUckRlbEPYx1Vk2fhqa2s1Lui6lWGm+wHXAWugSFYodzbYD+ysTqOsGqQSF
+ Eb1+fZk1cztDJ/wuzMWXvCx19Dq1hVhfa083gx57wdM7Lq1Kv8OLiMA
+X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
+ pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_162916_555623_CAC44CF7 
-X-CRM114-Status: GOOD (  34.05  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261204_165354_347495_E04B69C2 
+X-CRM114-Status: GOOD (  15.40  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -101,69 +74,186 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
+X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Kevin,
+Collect all driver-specific variables in a private driver structure,
+like it is usually done for EDAC drivers.
 
-On Fri, 4 Dec 2026 02:49:22 +0000
-"Tian, Kevin" <kevin.tian@intel.com> wrote:
+Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
+---
+ drivers/edac/aspeed_edac.c | 50 ++++++++++++++++++++++++++++------------------
+ 1 file changed, 31 insertions(+), 19 deletions(-)
 
-> > From: Jason Gunthorpe <jgg@ziepe.ca>
-> > Sent: Thursday, December 3, 2026 11:54 PM
-> > 
-> > On Thu, Dec 03, 2026 at 06:42:51AM +0000, Tian, Kevin wrote:
-> >   
-> > > this patch and next intend to put that constraint only on the
-> > > legacy usage, probably based on the observation that there is
-> > > only one tsm in a platform so one tsm viommu can support all
-> > > kinds of devices behind different  
-> > physical  
-> > > IOMMUs.  
-> > 
-> > That won't be true for ARM or AMD. Any viommu that has a direct
-> > bypass command queue to the guest must have viommu 1:1 with piommu.
-> > 
-> > For these tsm cases the viommu driver should be selecting if it is
-> > compatible
-> > 
-> > And maybe that is the proper generalization, make all the drivers
-> > work that way and the physical drivers simple always require 1:1  
-> 
-> yes, that way we keep the current semantics. No need of various
-> backing tags as done here.
-> 
-> >   
-> > > We have two options here. One is to inherit the current uapi
-> > > definition for tsm then abandon this patch. otherwise to not
-> > > break the existing uapi we'd better introduce a new viommu_alloc
-> > > flag to explicitly mark the viommu as CC type which then can be
-> > > defined with a different semantics from legacy.  
-> > 
-> > Not sure I see the uAPI issue? The VMM basically needs to know the
-> > rules for the viommu it selected when it selects it. If it is a 1:1
-> > with physical or not is baked into the selection, I Think, or should
-> > be returned by one of the driver's GET_INFOs ?
-> >   
-> 
-> the 1:1 restriction is written in current uAPI description, while
-> this patch seems to violate it for tsm viommu in iommufd core.
-> 
-> I'd opt for inheriting the 1:1 restriction for all tsm viommus. It's
-> simpler.
+diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c
+index 610da8aa2a22..3a1dfe114d36 100644
+--- a/drivers/edac/aspeed_edac.c
++++ b/drivers/edac/aspeed_edac.c
+@@ -30,8 +30,10 @@
+ #define ASPEED_MCR_INTR_CTRL_CNT_UNREC  GENMASK(15, 12)
+ #define ASPEED_MCR_INTR_CTRL_ENABLE     (BIT(0) | BIT(1))
+ 
+-static struct regmap *aspeed_regmap;
+-static int aspeed_irq;
++struct driver_priv {
++	struct regmap *regmap;
++	int irq;
++};
+ 
+ static int regmap_reg_write(void *context, unsigned int reg, unsigned int val)
+ {
+@@ -147,11 +149,12 @@ static void count_un_rec(struct mem_ctl_info *mci, u8 un_rec_cnt,
+ static irqreturn_t mcr_isr(int irq, void *arg)
+ {
+ 	struct mem_ctl_info *mci = arg;
++	struct driver_priv *priv = mci->pvt_info;
+ 	u32 rec_addr, un_rec_addr;
+ 	u32 reg50, reg5c, reg58;
+ 	u8  rec_cnt, un_rec_cnt;
+ 
+-	regmap_read(aspeed_regmap, ASPEED_MCR_INTR_CTRL, &reg50);
++	regmap_read(priv->regmap, ASPEED_MCR_INTR_CTRL, &reg50);
+ 	dev_dbg(mci->pdev, "received edac interrupt w/ mcr register 50: 0x%x\n",
+ 		reg50);
+ 
+@@ -162,18 +165,18 @@ static irqreturn_t mcr_isr(int irq, void *arg)
+ 	dev_dbg(mci->pdev, "%d recoverable interrupts and %d unrecoverable interrupts\n",
+ 		rec_cnt, un_rec_cnt);
+ 
+-	regmap_read(aspeed_regmap, ASPEED_MCR_ADDR_UNREC, &reg58);
++	regmap_read(priv->regmap, ASPEED_MCR_ADDR_UNREC, &reg58);
+ 	un_rec_addr = reg58;
+ 
+-	regmap_read(aspeed_regmap, ASPEED_MCR_ADDR_REC, &reg5c);
++	regmap_read(priv->regmap, ASPEED_MCR_ADDR_REC, &reg5c);
+ 	rec_addr = reg5c;
+ 
+ 	/* clear interrupt flags and error counters: */
+-	regmap_update_bits(aspeed_regmap, ASPEED_MCR_INTR_CTRL,
++	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
+ 			   ASPEED_MCR_INTR_CTRL_CLEAR,
+ 			   ASPEED_MCR_INTR_CTRL_CLEAR);
+ 
+-	regmap_update_bits(aspeed_regmap, ASPEED_MCR_INTR_CTRL,
++	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
+ 			   ASPEED_MCR_INTR_CTRL_CLEAR, 0);
+ 
+ 	/* process recoverable and unrecoverable errors */
+@@ -183,7 +186,7 @@ static irqreturn_t mcr_isr(int irq, void *arg)
+ 	if (!rec_cnt && !un_rec_cnt)
+ 		dev_dbg(mci->pdev, "received edac interrupt, but did not find any ECC counters\n");
+ 
+-	regmap_read(aspeed_regmap, ASPEED_MCR_INTR_CTRL, &reg50);
++	regmap_read(priv->regmap, ASPEED_MCR_INTR_CTRL, &reg50);
+ 	dev_dbg(mci->pdev, "edac interrupt handled. mcr reg 50 is now: 0x%x\n",
+ 		reg50);
+ 
+@@ -192,6 +195,8 @@ static irqreturn_t mcr_isr(int irq, void *arg)
+ 
+ static int config_irq(void *ctx, struct platform_device *pdev)
+ {
++	struct mem_ctl_info *mci = ctx;
++	struct driver_priv *priv = mci->pvt_info;
+ 	int irq;
+ 	int rc;
+ 
+@@ -205,10 +210,10 @@ static int config_irq(void *ctx, struct platform_device *pdev)
+ 	if (rc)
+ 		return rc;
+ 
+-	aspeed_irq = irq;
++	priv->irq = irq;
+ 
+ 	/* enable interrupts */
+-	regmap_update_bits(aspeed_regmap, ASPEED_MCR_INTR_CTRL,
++	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
+ 			   ASPEED_MCR_INTR_CTRL_ENABLE,
+ 			   ASPEED_MCR_INTR_CTRL_ENABLE);
+ 
+@@ -217,6 +222,7 @@ static int config_irq(void *ctx, struct platform_device *pdev)
+ 
+ static int init_csrows(struct mem_ctl_info *mci)
+ {
++	struct driver_priv *priv = mci->pvt_info;
+ 	struct csrow_info *csrow = mci->csrows[0];
+ 	u32 nr_pages, dram_type;
+ 	struct dimm_info *dimm;
+@@ -248,7 +254,7 @@ static int init_csrows(struct mem_ctl_info *mci)
+ 	nr_pages = resource_size(&r) >> PAGE_SHIFT;
+ 	csrow->last_page = csrow->first_page + nr_pages - 1;
+ 
+-	regmap_read(aspeed_regmap, ASPEED_MCR_CONF, &reg04);
++	regmap_read(priv->regmap, ASPEED_MCR_CONF, &reg04);
+ 	dram_type = (reg04 & ASPEED_MCR_CONF_DRAM_TYPE) ? MEM_DDR4 : MEM_DDR3;
+ 
+ 	dimm = csrow->channels[0]->dimm;
+@@ -267,7 +273,9 @@ static int aspeed_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+ 	struct edac_mc_layer layers[2];
++	struct driver_priv *priv;
+ 	struct mem_ctl_info *mci;
++	struct regmap *regmap;
+ 	void __iomem *regs;
+ 	u32 reg04;
+ 	int rc;
+@@ -276,13 +284,13 @@ static int aspeed_probe(struct platform_device *pdev)
+ 	if (IS_ERR(regs))
+ 		return PTR_ERR(regs);
+ 
+-	aspeed_regmap = devm_regmap_init(dev, NULL, (__force void *)regs,
+-					 &aspeed_regmap_config);
+-	if (IS_ERR(aspeed_regmap))
+-		return PTR_ERR(aspeed_regmap);
++	regmap = devm_regmap_init(dev, NULL, (__force void *)regs,
++				  &aspeed_regmap_config);
++	if (IS_ERR(regmap))
++		return PTR_ERR(regmap);
+ 
+ 	/* bail out if ECC mode is not configured */
+-	regmap_read(aspeed_regmap, ASPEED_MCR_CONF, &reg04);
++	regmap_read(regmap, ASPEED_MCR_CONF, &reg04);
+ 	if (!(reg04 & ASPEED_MCR_CONF_ECC)) {
+ 		dev_err(&pdev->dev, "ECC mode is not configured in u-boot\n");
+ 		return -EPERM;
+@@ -298,10 +306,13 @@ static int aspeed_probe(struct platform_device *pdev)
+ 	layers[1].size = 1;
+ 	layers[1].is_virt_csrow = false;
+ 
+-	mci = edac_mc_alloc(0, ARRAY_SIZE(layers), layers, 0);
++	mci = edac_mc_alloc(0, ARRAY_SIZE(layers), layers, sizeof(*priv));
+ 	if (!mci)
+ 		return -ENOMEM;
+ 
++	priv = mci->pvt_info;
++	priv->regmap = regmap;
++
+ 	mci->pdev = &pdev->dev;
+ 	mci->mtype_cap = MEM_FLAG_DDR3 | MEM_FLAG_DDR4;
+ 	mci->edac_ctl_cap = EDAC_FLAG_SECDED;
+@@ -346,12 +357,13 @@ static int aspeed_probe(struct platform_device *pdev)
+ static void aspeed_remove(struct platform_device *pdev)
+ {
+ 	struct mem_ctl_info *mci = platform_get_drvdata(pdev);
++	struct driver_priv *priv = mci->pvt_info;
+ 
+ 	/* disable interrupts */
+-	regmap_update_bits(aspeed_regmap, ASPEED_MCR_INTR_CTRL,
++	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
+ 			   ASPEED_MCR_INTR_CTRL_ENABLE, 0);
+ 
+-	free_irq(aspeed_irq, mci);
++	free_irq(priv->irq, mci);
+ 
+ 	/* free resources */
+ 	edac_mc_del_mc(&pdev->dev);
 
-I think mshv/pkvm use case of viommu may present a subtle exception
-here.
+-- 
+2.34.1
 
-In case of attaching device to a VM with hypervisor owned S2, it is mshv
-or pkvm that owns the pIOMMU, so host IOMMUFD has no visibility into the
-mapping of 1:1 mapping. As we discussed earlier [1], we could fish the
-viommu ops from partition vm file. viommu is per VM[2]. So in this case,
-the iommu_dev is synthetic, does not represent a physical slice of the
-hw iommu.
-
-I think this restriction "device->iommu_dev == viommu->iommu_dev" still
-works for mshv but just wanted to see if there are things I missed.
-
-[1] https://lore.kernel.org/all/20261109184901.GQ663069@ziepe.ca/
-[2]
-https://lore.kernel.org/all/20260925190742.1575380-3-jacob.pan@linux.microsoft.com/
 
