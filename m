@@ -2,83 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BD08606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 07:37:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E39606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 07:42:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Gm1IHOie;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=arFVuZtF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XxHOoSIr;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VCCOcRfc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
+	Content-Type:In-Reply-To:From:References:To:Subject:Cc:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=CYvKDSXjoKvW5W1RHLm4ymcuSEMC3g9i9CH9Quqq3Ds=; b=Gm1IHOieF8TBVH
-	ukpO+KiEsvFGmedeY/4psd2ebv1Suw0lqrTOUDvVJQLanHVTekg8ImApQfwyQ3Uc23CxnZQWPVRxX
-	FjyU2c80tjFmj5LpehZfjwGZphn+NNZNdQaZdzovA1qMMRAPBs2VQghgQbQXWpxrkD+odpLUAT4Jl
-	wgQuDVmBB+6zxSXxVk6T8j0jKALJfbd6GUU6OzZb4SdOW290GI7dV/1HXIePG1aDx4/AuVHRxfEKR
-	/mUXfUnfgDNluPlH8Vfri6EjC/vMm98zUo9UKGJw3+3XXgCmidrITfQ358EY1sX+9N6aa3Y4Lntxv
-	BaW/qorTi7ApPGe6x+OQ==;
+	List-Owner; bh=HUH/xiy3ujTmXLrrhPWKnCzz4sU5x5kr3u9DO9r9MHc=; b=XxHOoSIrDirgTC
+	CfNA3jyHF0VNma14x4wOhoOxNNNFR7BpSeN2i/cZdFQBg9vm2pBsarsYVTmvC1S6xUfcQk2VttGbI
+	gV8hk50GRUSoU6NcJaahXZ0shIeJBo/YJ1jiNdfQKCqFHKiSQkOsxU2Pcolwv2ACwZRUKuDhDzXqY
+	g/DINIs7Yl/Llsb8/v6e93j4Y3xfPv8zvWmcPJ55PUUvpxsbSp9ViyXY1iHli3Gyspqwlfs2ma7uF
+	lPregLYXZja4vpPyOu5+wT/1eXFuTSv7aFT46rZWf8yGNTO5TP1Y+NXcIpMlJTejG9wEXg94BS80O
+	BqdKDmebh9Vs05uIKzHw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZkKB-000000027dM-3dhb;
-	Sat, 05 Dec 2026 07:36:51 +0000
-Received: from [113.46.200.218] (helo=canpmsgout03.his.huawei.com)
+	id 1xZkPh-000000027lw-23Zo;
+	Sat, 05 Dec 2026 07:42:33 +0000
+Received: from mgamail.intel.com ([192.198.163.19])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZkK5-000000027cH-2vdQ
+	id 1xZkPe-000000027lY-0LLF
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 07:36:50 +0000
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=CYvKDSXjoKvW5W1RHLm4ymcuSEMC3g9i9CH9Quqq3Ds=;
-	b=arFVuZtFseBVYXtcX9zeojWwmoHxJ3Kv3HyFV7PoBRpMOKJ1gFvcmsUpGZq1M7W/Osh1WlLVV
-	s6uNnDP/4BLwL6AAXanLsGZMjscDm27kupvDIHw26YVyAxvOS9YTSF2Oe5MYKpZrnYVwUkN0/LV
-	S2IUs85yu1QM7aKlWRI7sJM=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jhKrj2h5kzpStk;
-	Sat,  5 Dec 2026 15:35:01 +0800 (CST)
-Received: from whupemo200004.china.huawei.com (unknown [7.152.184.18])
-	by mail.maildlp.com (Postfix) with ESMTPS id 5FDE920333;
-	Sat,  5 Dec 2026 15:36:21 +0800 (CST)
-Received: from [10.67.120.233] (10.67.120.233) by
- whupemo200004.china.huawei.com (7.152.184.18) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 5 Dec 2026 15:36:18 +0800
-Message-ID: <ca0fb25c-4942-4bda-99af-a052b83ea667@huawei.com>
-Date: Sat, 5 Dec 2026 15:36:17 +0800
+	Sat, 05 Dec 2026 07:42:31 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796456550; x=1827992550;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=HUH/xiy3ujTmXLrrhPWKnCzz4sU5x5kr3u9DO9r9MHc=;
+  b=VCCOcRfcNCQhPDfQCIXCiYZVyfw0YNKuA3MVT0z+BCOfPJ1m3e2QchYm
+   /kdKH1alsrrtvcG5svI89YL+vhiywQwfirflKXcc/cweXYRKnlwaF9nV+
+   FxtzUkGRpf8vPmjx+qxRBdl2vVWGz/zEldlbFDW2Fk/OSU3RuO9as1JJR
+   uPlwhjpFLurjD/W/ANf0FtL6UFBbtjcfQuLkyLRRp81VQGUrpNIRMtDBp
+   BdqVUA9JNEg4VlumtCZkK7nKKSO0/7Lc5n/qKez9CArafg/PBW4AdBvdA
+   d+JSqT08xevrEOwBwxMARGwDfIrEsjt9cqaNs0GZFaUABC7wDJpzzdfQC
+   w==;
+X-CSE-ConnectionGUID: DLLnzsXnQeipGl+8RSYUCA==
+X-CSE-MsgGUID: V+/g8Vo/Qd+WPvHPncxoOg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5453537"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5453537"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 23:42:27 -0800
+X-CSE-ConnectionGUID: y6ckf4pIRBW/mRq0x9SCmw==
+X-CSE-MsgGUID: SaFyA9+ATqaXpFW0FtkEOg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14076951"
+Received: from blu2-mobl.ccr.corp.intel.com (HELO [10.124.249.52]) ([10.124.249.52])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 23:42:24 -0800
+Message-ID: <538b7bd3-8c4d-4054-b7d2-61635d82d616@linux.intel.com>
+Date: Sat, 5 Dec 2026 15:42:21 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/8] Enhance TLP packet decoder with field-level
- parsing and versioning
-To: Suzuki K Poulose <suzuki.poulose@arm.com>
-CC: <rostedt@goodmis.org>, <mhiramat@kernel.org>,
-	<mathieu.desnoyers@efficios.com>, <corbet@lwn.net>,
-	<skhan@linuxfoundation.org>, <bhelgaas@google.com>, <yangyccccc@gmail.com>,
-	<jic23@kernel.org>, <john.g.garry@oracle.com>, <will@kernel.org>,
-	<james.clark@linaro.org>, <mike.leach@arm.com>, <leo.yan@linux.dev>,
-	<peterz@infradead.org>, <mingo@redhat.com>, <namhyung@kernel.org>,
-	<mark.rutland@arm.com>, <alexander.shishkin@linux.intel.com>,
-	<jolsa@kernel.org>, <irogers@google.com>, <adrian.hunter@intel.com>,
-	<wangyushan12@huawei.com>, <wuzongyu1@huawei.com>,
-	<linux-kernel@vger.kernel.org>, <linux-pci@vger.kernel.org>,
-	<linux-perf-users@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-doc@vger.kernel.org>, <linuxarm@huawei.com>,
-	<prime.zeng@hisilicon.com>, Arnaldo Carvalho de Melo <acme@kernel.org>
-References: <20260908140509.2485649-1-liusizhe5@huawei.com>
- <aqB37YCMUYKodo3N@x2> <4019452b-b25f-4c17-bc5c-570a28782bf1@huawei.com>
- <8b654253-c79d-46cf-9f80-220d36ec3226@arm.com>
-From: Sizhe Liu <liusizhe5@huawei.com>
-In-Reply-To: <8b654253-c79d-46cf-9f80-220d36ec3226@arm.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
- whupemo200004.china.huawei.com (7.152.184.18)
+Cc: baolu.lu@linux.intel.com, robin.murphy@arm.com, joro@8bytes.org,
+ praan@google.com, kevin.tian@intel.com, smostafa@google.com,
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org, jamien@nvidia.com, kas@kernel.org,
+ Cristian Prundeanu <cpru@amazon.com>, Breno Leitao <leitao@kernel.org>,
+ xueshuai@linux.alibaba.com, john.garry@arm.com
+Subject: Re: [PATCH v13 01/12] iommu: Pass in NULL old_domain when attaching a
+ deferred device
+To: Nicolin Chen <nicolinc@nvidia.com>, will@kernel.org, jgg@nvidia.com
+References: <cover.1794942324.git.nicolinc@nvidia.com>
+ <d38f0479995fe866a56bfcedb55368816622f9fa.1794942324.git.nicolinc@nvidia.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <d38f0479995fe866a56bfcedb55368816622f9fa.1794942324.git.nicolinc@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_233646_468313_11B2C1D1 
-X-CRM114-Status: GOOD (  32.17  )
-X-Spam-Score: -1.0 (-)
+X-CRM114-CacheID: sfid-20261204_234230_171771_5B1FFCA0 
+X-CRM114-Status: GOOD (  19.01  )
+X-Spam-Score: -4.3 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,198 +90,50 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026/12/1 0:03, Suzuki K Poulose wrote:
-> Hi Sizhe,
+On 11/18/2026 3:21 AM, Nicolin Chen wrote:
+> When a driver defers the default domain attachment of a device, the IOMMU
+> core skips the attachment in __iommu_device_set_domain() but still sets the
+> group->domain to the group->default_domain. Since the driver has not seen
+> this attachment, iommu_deferred_attach() later finalizes it by passing in a
+> NULL old_domain.
 > 
-> On 11/09/2026 07:41, Sizhe Liu wrote:
->> On 2026/9/9 5:02, Arnaldo Carvalho de Melo wrote:
->>> On Tue, Sep 08, 2026 at 10:05:01PM +0800, Sizhe Liu wrote:
->>>> The original hisi-ptt-decoder only prints raw hex values with
->>>> generic field names for DW0/DW1/DW2/DW3, without classifying TLP
->>>> types or decoding DW0/DW1/DW2/DW3 fields according to the hardware-
->>>> defined packet format.
->>>>
->>>> This series enhances the HiSilicon PTT (PCIe Trace and Tuning) packet
->>>> decoder in perf tool to provide detailed field-level parsing of TLP
->>>> headers based on message type, and adds a versioning mechanism for
->>>> backward compatibility both in hisi_ptt driver and perf tool.
->>>
->>> Series is sashiko clean by now, has a Reviewed-by, but it touches both
->>> kernel and tools, I wouldn't have a problem if it was processed by whoever
->>> maintains the kernel part.
->>>
->>> - Arnaldo
->>>
->>
->> Hi Suzuki,
->>
->> The series is now Sashiko-clean and has Reviewed-by tags. It touches both
->> driver and tools. Arnaldo is fine with the tools part. Would you mind
->> reviewing the driver part and picking it up through your tree if it looks good?
->>
->> If there are any changes needed, please let me know.
->>
->> Link: https://lore.kernel.org/all/20260908140509.2485649-1- liusizhe5@huawei.com/
+> However, two other paths pass in the group->domain as the old_domain for a
+> deferred device:
+>   - __iommu_device_set_domain(), when attaching a non-default domain
+>   - pci_dev_reset_iommu_prepare(), when attaching the group->blocking_domain
 > 
-> I ran AI review and it came up with the following. Now, I am not an
-> expert on the topic, so take it with a pinch of salt. Please could
-> you take a look ?
+> A driver uses the given old_domain to clean up the device's state in that
+> domain. However, a deferred device has no state in the group->domain, since
+> the driver has never attached the device to it. So, the driver would end up
+> cleaning up a state that does not exist.
 > 
-> For patch "perf hisi-ptt: Add field-level parsing for header DW0/DW1/DW2/DW3"
+> In practice, the first path is unlikely, since it requires the device to be
+> attached to a non-default domain before its first DMA mapping. The second
+> path is reachable when an ATS supported device gets reset before its first
+> DMA mapping.
 > 
+> Pass in a NULL old_domain on both paths for a deferred device.
 > 
-> Under the documented TLP layout, MRd requests with TH=1 carry a steering tag in DW1’s low byte. Both new printers interpret this as byte enables. A synthetic request with DW1=0x123456a5 produces:
+> Note that pci_dev_reset_iommu_done() can keep using the group->domain for
+> recovering the device, because pci_dev_reset_iommu_prepare() has unset the
+> attach_deferred flag.
 > 
->       Tag<7:0> 56 Last DW BE a First DW BE 5
+> This will be needed for the SMMUv3 driver to support the kdump mode, where
+> it relies on the given old_domain to unreference the invalidation entries
+> of a master.
 > 
->       It should report ST<7:0> a5. I reproduced this with both trace formats. Related cases include MWr with TPH, where the tag field carries ST, and AtomicOp requests, whose byte-enable fields are reserved when TH is clear. The decoder needs to retain TH
->       and select the appropriate interpretation. See PCIe 6.0, §2.2.7.1 (https://courses.cs.washington.edu/courses/cse470/26sp/readings/PCI%20Express%20Base%20Specification%20Revision%206.0.pdf)
-> 
-That's right, in non-flit mode, the mapping of ST[7:0] is different
-for Memory Requests. Per PCIe r7.0 sec 2.2.7.1.1 fig 2-43 and fig 2-44,
-The Steering Tag (ST[7:0]) reuses the Byte6 (Tag[7:0]) position
-in Memory Write Request Header; The ST[7:0] reuses the Byte7
-(Last DW BE & First DW BE) position in Memory Read, DMWr, and AtomicOP
-Request Headers.
+> Signed-off-by: Nicolin Chen<nicolinc@nvidia.com>
+> ---
+>   drivers/iommu/iommu.c | 9 ++++++++-
+>   1 file changed, 8 insertions(+), 1 deletion(-)
 
-I think it's ok for this patch series, because there is a more general
-representation of Memory Request Headers, per PCIe r7.0 sec 2.2.7.1 fig 2-36
-and fig 2-37.
-
-AI brought up something worth optimizing, a more detailed division for
-Memory Requests of TPH scenario. I will consider it as the next patch work.
-
-Regards,
-Sizhe> 
-> 
-> Here is a test that it generated :
-> 
-> $ cat decoder-test.py
-> 
-> # SPDX-License-Identifier: GPL-2.0
-> import pathlib
-> import random
-> import subprocess
-> import sys
-> 
-> root = pathlib.Path(__file__).resolve().parent
-> 
-> def decode(binary, words, pattern, header):
->      args = [str(root / binary), str(words), str(pattern)]
->      args += [hex(n) for n in header]
->      return subprocess.check_output(args, text=True)
-> 
-> rng = random.Random(12345)
-> for words in (4, 8):
->      for _ in range(32):
->          header = [rng.getrandbits(32) for _ in range(4)]
->          before = decode("decoder-baseline", words, 0, header)
->          after = decode("decoder-current", words, 0, header)
->          assert before == after, (words, header, before, after)
-> print("PASS: legacy output matches origin/next for 64 pairs of packets")
-> 
-> # PCIe memory read with a TPH Steering Tag (TH=1), not byte enables.
-> for words in (4, 8):
->      head0 = (1 << 22) if words == 4 else (1 << 16)
->      output = decode("decoder-current", words, 1, [head0, 0x123456a5, 0x1000, 0])
->      (root / ("tph-" + str(words) + "dw.txt")).write_text(output)
->      print("TPH example:", words, "DW:", output.splitlines()[1 if words == 4 else 2].strip())
-> 
-> # AtomicOp FetchAdd: byte enables are reserved when TH=0.
-> for words in (4, 8):
->      head0 = (2 << (30 if words == 4 else 29)) | (0xc << (25 if words == 4 else 24))
->      output = decode("decoder-current", words, 1, [head0, 0x12345600, 0x1000, 0])
->      (root / ("atomic-" + str(words) + "dw.txt")).write_text(output)
-> print("Saved TPH/AtomicOp reproducer output.")
-> 
-> if "--fixed" in sys.argv:
->      count = 0
->      for words in (4, 8):
->          for fmt in range(4):
->              for typ in range(32):
->                  h0 = (fmt << (30 if words == 4 else 29)) | (typ << (25 if words == 4 else 24))
->                  header = [h0, 0x123456a5, 0x1000, 0]
->                  old = decode("decoder-current", words, 0, header)
->                  new = decode("decoder-fixed", words, 0, header)
->                  assert old == new
->                  if typ not in (0xc, 0xd, 0xe) or fmt < 2:
->                      assert decode("decoder-current", words, 1, header) == decode("decoder-fixed", words, 1, header)
->                  count += 1
->      for words in (4, 8):
->          for fmt, typ in ((0, 0), (1, 0), (2, 0), (3, 0), (2, 0x1b), (3, 0x1b), (2, 0xc), (3, 0xc), (2, 0xd), (3, 0xd), (2, 0xe), (3, 0xe)):
->              for th in (0, 1):
->                  h0 = (fmt << (30 if words == 4 else 29)) | (typ << (25 if words == 4 else 24)) | (th << (22 if words == 4 else 16))
->                  out = decode("decoder-fixed", words, 1, [h0, 0x123456a5, 0x1000, 0])
->                  line = out.splitlines()[1 if words == 4 else 2]
->                  if th and typ == 0 and fmt >= 2:
->                      assert "ST<7:0> 56" in line and "Tag<7:0>" not in line
->                      assert "Last DW BE a First DW BE 5" in line
->                  elif th:
->                      assert "ST<7:0> a5" in line and "DW BE" not in line
->                  elif typ in (0xc, 0xd, 0xe):
->                      assert "Reserved a5" in line and "DW BE" not in line
->                  else:
->                      assert "Last DW BE a First DW BE 5" in line
->      print("PASS: candidate fix, 48 TH/type/width cases and", count, "compatibility cases")
-> 
-> 
-> 
-> 
->>
->> Thanks for your time!
->> Sizhe
->>
->>>> --- Changes in v4: - Add missing space in hisi-ptt.rst (Sashiko). -
->>>> Widen the pattern bit field in struct hisi_ptt_trace_ctrl (Sashiko). - Add protocol defined TLP header length parsing in patch 05/08. -
->>>> Add MRd and DMRr message types parsing in patch 05/08. - Add comment
->>>> for enum hisi_ptt_pkt_msg_type in patch 05/08. - Add DW0 and DW1
->>>> fields analysing in patch 06/08. - Refine bit-fields parsing of DW0/
->>>> DW1/DW2/DW3 based on different requests in patch 06/08. - Refine the
->>>> description of pattern=1 in the document in patch 07/08. - Extract
->>>> the bit-field printing of v1 version into functions in patch 08/08. -
->>>> Link to v3: https://lore.kernel.org/linux-
->>>> pci/20260903075241.1445338-1-liusizhe5@huawei.com/
->>>>
->>>> Changes in v3: - Add explicit inclusion of <stdbool.h> (Sashiko). -
->>>> Make patch 07/08 apply cleanly to mainline (Yushan). - Pick up the
->>>> reviewed-by tag (Yushan). - Link to v2: https://lore.kernel.org/
->>>> linux-pci/20260827140442.2031128-1-liusizhe5@huawei.com/
->>>>
->>>> Changes in v2: - Split patch 01/10 and patch 02/10 from series v1
->>>> into independent patch series for backporting (Bjorn). - Use bitwise
->>>> operations instead of C bitfields for cross-platform cases (Sashiko).
->>>> - Add `pattern` parameter in hisi_ptt driver for layout
->>>> compatibility. - Link to v1: https://lore.kernel.org/linux-
->>>> pci/20260604075005.2219785-1-liusizhe5@huawei.com/
->>>>
->>>> --- Sizhe Liu (8): perf hisi-ptt: Abstract trace data buf and offset perf hisi-ptt: Complete the field names for 4DW and 8DW packets perf
->>>> hisi-ptt: Extract the raw data printing part perf hisi-ptt: Merge
->>>> 4DW and 8DW HEAD0 printing perf hisi-ptt: Add parsing of supported
->>>> message types and proto length perf hisi-ptt: Add field-level
->>>> parsing for header DW0/DW1/DW2/DW3 hwtracing: hisi_ptt: Add pattern
->>>> PMU config for trace format selection perf hisi-ptt: Pass pattern
->>>> version to decoder for compatibility
->>>>
->>>> Documentation/trace/hisi-ptt.rst              |  26 +- drivers/
->>>> hwtracing/ptt/hisi_ptt.c              |  25 +- drivers/hwtracing/ptt/
->>>> hisi_ptt.h              |   4 + tools/perf/arch/arm64/util/hisi-
->>>> ptt.c         |  18 + .../hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
->>>> | 593 ++++++++++++++++-- .../hisi-ptt-decoder/hisi-ptt-pkt-
->>>> decoder.h   | 241 ++++++- tools/perf/util/hisi-
->>>> ptt.c                    |  51 +- tools/perf/util/hisi-
->>>> ptt.h                    |   9 +- 8 files changed, 872
->>>> insertions(+), 95 deletions(-)
->>>>
->>>> -- 2.33.0
->>
-> 
-
+Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
 
