@@ -2,119 +2,150 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15134606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 17:50:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E34606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 18:08:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3KXcCbC7;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gGRpnVJK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v098mMzU;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ZBP8yWst
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=8vUapsRfYSi9bpcYrKmNeTv8DBmONHm0HB30zvngEX4=; b=3KXcCbC7GoMkKzqYTMmF0Y1I6o
-	NvETOXOouqzZjIYe6zAI5Cc4aPvOO2CaPFXh38+J/lKWc6Dvz8BKp9MojaLlUGng3v32yfZAzarLG
-	1b0P1DFu9pFbLVfaWLADhky0ZsYDMRd32cLZfELJuGzcHD5MC3y3JDn+gIGTVE8twOtDOF9XFWt5M
-	sw5GgIYhJVBoZyUqvt2C6at0gxsyCgkU8xb2lGLvzYXw/qnWlhUkTNXkNYtol8KE6jQ8pkEGsDqxr
-	1H/mJQBfSQN8HwC7MDNRwZUn5l24XciZP3aTQVqx7FeewfdB0dttIzPJVOsVTr5pIfvUieb7SjdsH
-	gaKsVdPA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=R/XUX7q5TJR1NsJo7RAE0PAPOtqvUM5C8YE/e8uEoNI=; b=v098mMzUD1V/Kd
+	kXrEr67Zalquf9kVjbBgCe/CQpj39FghheQlDvShL88xuk4xle1fb4zGY9sxqUveGRlgL98aBDEXd
+	52WQqqDEilUGoAyNc41WGlo4OnAS5iSiwjvSRrMq0OdR26z+WfeSym9gpybC2YLg6+D2r96+dnvIQ
+	XThEPRxmmSus/VxHN7a1zKVYF/GX5DfAwAGDQ899/NnSdXSCZlvd1LD4pN+GfvA3AJjcn4JqdtRd1
+	tpdce3gOjuTEhRViK5RXwIjywdrC9AnAL9JU4N6AEx4Wo3m+w2MxyxZcpvd+EA9BubvbMKSKdu+/v
+	C0hfiPjktsQlD5eDy0Mw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZtu0-00000002kaA-00VU;
-	Sat, 05 Dec 2026 17:50:28 +0000
-Received: from mail-oa1-x2f.google.com ([2001:4860:4864:20::2f])
+	id 1xZuBQ-00000002ktN-2Q1t;
+	Sat, 05 Dec 2026 18:08:28 +0000
+Received: from omta34.uswest2.a.cloudfilter.net ([35.89.44.33])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZttw-00000002kZQ-0GWU
+	id 1xZuBO-00000002ksy-2f8h
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 17:50:26 +0000
-Received: by mail-oa1-x2f.google.com with SMTP id 586e51a60fabf-483c607ccb4so1110716fac.0
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 05 Dec 2026 09:50:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796493022; cv=none;
-        d=google.com; s=arc-20260327;
-        b=V0s24u5hxJyTzucfOCYmSzguXvpzIqkViKN31uFRIz8aEYNdE5jyTWXiYRRGrGVp4U
-         HlDe9jULFo0/j4yv/rOMarX0hq5MLswilsOb+yh/xs86PnRy5QWymfsmcRj7JsBwIksB
-         ri2RJzEO9FCrqpE0AvrUBEJRE/f5E7Wq5uVWp8rfo4AhqSriXYCUmU7cmaqqkDPXWy9r
-         BMM5ZPWBP8DbHr1vRD5y6tfvVmBydt7VwsvzHSeYY+3vPb4olT9z59xJyoimYtlqhsLf
-         yQWyqvaVn6pYSxmZksHDCev1PLnjv4FN+FXaSKR02bXGnUVGxhlwwCMYTNClIbfFptAz
-         E21g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=8vUapsRfYSi9bpcYrKmNeTv8DBmONHm0HB30zvngEX4=;
-        fh=b7CrI5EA4w/WK/b/FE3agU1ATICR4ASUUp7V1NVzM3M=;
-        b=Yf4rkQK6m+49T/3aRK78/Msj0Npw7R/myYhExPeQJIMMULu6CCR65JOgFRbMpvwmpW
-         WQiJ19Ez7njkk8CXzBJoyq7k9hQULc+Cp8lGQ7+7tnDqnqf1ncNe3nR6g89ef0PyFmgS
-         lWCHhPWFpnCnx6F0BZPvcxfvOdJtm8nK1gfnf2PnR4oj5S3DS1KWAd4K5WrW5XnxWOTg
-         xFpcsgL4sDUIcbAfNiXfT85TqNDprJrnEHg2/NpRSV3ZXnpzQKibgk0ZXXWEjy/0/xFG
-         BbZ9D8qN7Y8i5SleuBhmkaLfqH3CNOaNuGXYDv2uEigYv2LFIQWmRZBjLYlO3tfF5M9S
-         xTjQ==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796493022; x=1797097822; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8vUapsRfYSi9bpcYrKmNeTv8DBmONHm0HB30zvngEX4=;
-        b=gGRpnVJKoszbYfW8jMJ4WC5xSHUzDEWeZ7ylgR5UoQPf3aavUh0LAHUkasmztU4MDm
-         W+iXT7tI5lecVEbVpHrNzrkI8CU8DKQER1IGMdwygOE93Imhw2D5pIwUg+8OXxCPJcYP
-         L3LerqdA5YsQXKwv0j9IYodhNGmyou+G911G7Qjr3bV1qPtembg63+v4e7BXTWMFuafe
-         l7IoQsLkHi/9QhHYCNo+6+M26A1lfcIe2mZRiSJfujHk2HC7NuFE0GrRTJ3wbYjvif9w
-         Npx01evanctvOCxqbjkn+h0e/Yh5wsXWJq6eyg/D5bg3oAEuutexKlgMjw/8zmKZ9/hk
-         fgJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796493022; x=1797097822;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8vUapsRfYSi9bpcYrKmNeTv8DBmONHm0HB30zvngEX4=;
-        b=QxbHHbtd2ykzZB0NY+QqYgZf1PXn3eIL7Pkz5ERFcVRMXf3NpCdxjcyvzKLnqsogIr
-         HgMuAWL9kQTX9iD2y7AuwVRF048MnopiVyRNmbhVuIZiYs8lMWr90/740/EoxTr3JLqH
-         J8AeYQGIW4z9eE5BH6AFpg4ely4pYCHZT2NukuimYM4ABNOypGXR75iJxXzbMhAmfVNU
-         SN8za43XhNEsjHzqjAeWm9pU3puuEKnG4SKqz9UwCR3+A1iZa/a6d5jkvZ26Smy/gOga
-         QmDEYJSAIwRv/X987zNpBC9+zueSpGqp8DpzEOfEXBbzu/nac1G2jV8fxuwLRfdODKTr
-         hCcA==
-X-Forwarded-Encrypted: i=1; AL+hErE9XGg5Yt03PKUKk+dC7YAlw4f52z6W8X2vIkO7Aynty/eUodZMwlcvmHtPoBVzdxDtSooPSQZts4eUWT2dylR3@lists.infradead.org
-X-Gm-Message-State: AB4q+uG7oTqCH+Db9oDIcyLCqN+1PVM4UY/UoAbAJfUTlHsIn0bYaWe+
-	E9jJ+1x0bOUUy2ztaRuBefWs9j8CVQnrB/1ikjYDujtgaSbK703+a63Yags9BD3C7PNuX/m+cy6
-	dgNoNV0CdhslaCDB8tg1tPfxUACrzIiE=
-X-Gm-Gg: AZFdTZfGX+7IAOfvluUTndc4cuM3RlGxgBMm2TCi6SNzM9oXnxhmUtQjT6nUGoXpriA
-	Lk/OA5GHkJgtME5jO2PgfvzeoMGdh/cRWl5omoqekMKSTm1X/qiS4ULtS5G7OzYrWxYzO9Awi4t
-	29P6Q0ehWnPUxjF+JcyjkktUmK7rkTWnTvW+SUDuklgmpSoW++9wpDXmFXKNHLwTIuUAc9heGVC
-	/hKR6CAiHhhXwe03JFqyGe2xndbONHuAMovFRrPfdXtKIXrNyYvieYAMSzXJzPMC8Z/JDsqxXFM
-	4rFBS5L9H8g3ZKv3H4gd2pI4AAMuvsbCVksYeRwQH2BkmPE2yS+R8975AT4Il7AIa0z5eBXpcQi
-	unbm4iE6a3MZmV87yPfOZdktenx6RxhZYkcjy6jlK5GLy2Fuh27doMC9uoG1pH6XpfpmlbQPPz6
-	prL9YwE/TfiCCbUBDZKT59YoP9kKZWhp4=
-X-Received: by 2002:a05:6870:2f0b:b0:475:e2e9:4f55 with SMTP id
- 586e51a60fabf-4e3d6608462mr5076824fac.35.1796493022393; Sat, 05 Dec 2026
- 09:50:22 -0800 (PST)
+	Sat, 05 Dec 2026 18:08:27 +0000
+Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
+	by cmsmtp with ESMTPS
+	id Zt7DxRTXOAR1iZuBBxHtsz; Sat, 05 Dec 2026 18:08:13 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id ZuBAxNAbLZHbuZuBAxl6q0; Sat, 05 Dec 2026 18:08:13 +0000
+X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b14530d
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=NEAV23lmAAAA:8
+ a=hzGXtpNrAAAA:20 a=UtKbHMNHlESTDrwYSLIA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22 a=bA3UWDv6hWIuX7UZL3qL:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=R/XUX7q5TJR1NsJo7RAE0PAPOtqvUM5C8YE/e8uEoNI=; b=ZBP8yWstGPcG
+	UPBpSIDbRgXXSFL3v4lBu1ttM5sUZHh7fhbAOfO2CWflnoBAbfT8poEs9RLIqFKt8B5YyxmXXHLUx
+	VsEZcPhIisv1BK+yysGaWlnQhr1KeJoDt3CeeEW+IiQ0w+v+suFfh0bzEUqkX3/C4OkfHWmxG62Xz
+	AzEbeMZXNVLC5W4j4lPV+9jaZ52XCx/Q7UkBXJx5uuV/8HOz96cgxZ1pwXWYekUjI99F9n5shp5Xp
+	qg/nPc65ZgHRff8jNBXs6C4tlpvKVKgrGxUBdItjgwfxygrO6oblGclQe/gzHePUK+vTSvFDk31Fe
+	mKFYJ91uIySBTwsMByfNwQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:46850)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xZuB9-00000000jBa-34YV;
+	Sat, 05 Dec 2026 23:38:11 +0530
+Message-ID: <9255c16e-0f61-49d6-97c2-a2cc5a3bb59d@roeck-us.net>
+Date: Sat, 5 Dec 2026 10:08:10 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261205172152.3142989-1-hjf3108@gmail.com> <179649173545.3305.17875935913926139200@kernel.org>
-In-Reply-To: <179649173545.3305.17875935913926139200@kernel.org>
-From: Jie Feng <hjf3108@gmail.com>
-Date: Sun, 6 Dec 2026 01:49:44 +0800
-X-Gm-Features: Aa3M54pB2BYr7vmtbB8baJoJkTWsds9DQJDCrWgye1vOdvfW94gBEOoReYcISyA
-Message-ID: <CABOQOSWBFS-gZSFbm0v4CD3k8+sSh=-mYjat+_N_ORWakfvKqg@mail.gmail.com>
-Subject: Re: [PATCH net-next 00/13] net: ethernet: mtk_eth_soc: add support
- for RT3883 and related SoCs
-To: netdev-bot+sinfo@kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/3] Add the Exynos7885 watchdog
+To: David Virag <virag.david003@gmail.com>,
+ Paul Menzel <pmenzel@molgen.mpg.de>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Peter Griffin
+ <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
+ Umer Uddin <umer.uddin@mentallysanemainliners.org>,
+ linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org
+References: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
+ <c8862d7bcf900f7fe10a2b7ce41db083e22d251f.camel@gmail.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <c8862d7bcf900f7fe10a2b7ce41db083e22d251f.camel@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.infradead.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xZuB9-00000000jBa-34YV
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:46850
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 2
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfEVia+8R7cKfvMCyncaWXMUy4E7RLhYWG38+dceW3YJj8jX8duzmQuIo9kt5loPwJpKHRpwMLA733LXWbi7Tb/dQcLcoeUHS0tsjlSLYI2K6aATRgXOW
+ XqgoFLBAcLtocoerAncQPAqt/2KPYzomJlVc6OYHQ/JYPpWm6z/CAduoUXldbf0/XlPC+Q56rFVPoNx9n4VwvogpM3PBs9ASj5Id/B+8L9lo4RlKQBvekDrI
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_095024_138085_FAEAD912 
-X-CRM114-Status: GOOD (  20.59  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261205_100826_751010_B9ABC5A2 
+X-CRM114-Status: GOOD (  23.20  )
+X-Spam-Score: -0.1 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -125,37 +156,95 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 6 Dec 2026 at 01:28, <netdev-bot+sinfo@kernel.org> wrote:
->
-> Hi!
->
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
-Only the first commit is a fix, and is obtained from the github link.
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
->
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> --
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
-Other patches do not seem to affect existing chip support, only the
-new RT3883 added here.
+Hi,
+
+On 12/5/26 08:44, David Virag wrote:
+> On Fri, 2026-12-04 at 18:48 +0100, Paul Menzel wrote:
+>> The Exynos7885 has the usual Samsung watchdog at 0x10060000,
+>> controlled
+>> through the PMU like on Exynos7, but with bit 24 in DISABLE_WDT,
+>> MASK_WDT_RESET and RST_STAT. Add the compatible, the driver variant
+>> and
+>> the SoC node (disabled).
+>>
+>> The values come from Samsung’s kernel source for the SM-T510 (Linux
+>> 4.4) [1]: the samsung,exynos8-wdt variant of s3c2410_wdt.c, which the
+>> SoC uses, with mask and reset status bit 24 [2], and the watchdog
+>> node
+>> of the SoC device tree [3].
+>>
+>> Patches 1 and 2 are for the watchdog tree, patch 3 for the Samsung
+>> SoC
+>> tree.
+>>
+>> Tested on the Samsung Galaxy Tab A 10.1 (2019, Wi-Fi, SM-T510) with a
+>> board device tree that enables the node (not upstream yet – it is
+>> meant
+>> to share a dtsi with the SM-T515, exynos7885-gta3xllte): the timer
+>> runs
+>> and is petted through /dev/watchdog, an unexpected close resets the
+>> SoC
+>> after the 60 s margin, and RST_STAT bit 24 shows the watchdog reset
+>> in
+>> the next boot. dt_binding_check, and dtbs_check of the Exynos7885
+>> boards with the node enabled, report nothing.
+>>
+>> I found no other work on this watchdog on the lists.
+>>
+>> Claude Code (claude-opus-5-5) helped with this series: it looked up
+>> the
+>> values in Samsung’s kernel source and device tree for the SM-T510,
+>> wrote the changes and commit messages, ran the checks, and ran the
+>> tests
+>> on the tablet. Each patch carries a note saying so.
+>>
+>> [1]:
+>> https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/tree/00e4b9481434f9b0b644925a9bb2feaf3940219d
+>> [2]:
+>> https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/blob/00e4b9481434f9b0b644925a9bb2feaf3940219d/drivers/watchdog/s3c2410_wdt.c#L181-L200
+>> [3]:
+>> https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/blob/00e4b9481434f9b0b644925a9bb2feaf3940219d/arch/arm64/boot/dts/exynos/dtbo/exynos7885.dts#L1976-L1984
+>>
+>> Paul Menzel (3):
+>>    dt-bindings: watchdog: samsung-wdt: Add Exynos7885 compatible
+>>    watchdog: s3c2410_wdt: Add Exynos7885 support
+>>    arm64: dts: exynos: exynos7885: Add the watchdog
+>>
+>>   .../devicetree/bindings/watchdog/samsung-wdt.yaml    |  4 +++-
+>>   arch/arm64/boot/dts/exynos/exynos7885.dtsi           | 11
+>> +++++++++++
+>>   drivers/watchdog/s3c2410_wdt.c                       | 12
+>> ++++++++++++
+>>   3 files changed, 26 insertions(+), 1 deletion(-)
+>>
+>>
+>> base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
+> 
+> For the whole set:
+> 
+> Exynos7885 has two watchdogs. The other one is present at 0x10050000
+> like on the Exynos850. The IRQ I haven't tested but I suspect it to be
+> 232. As for the PMU registers, I currently have no information.
+> 
+> This is the reason I haven't submitted WDT patches so far, as the other
+> WDT is kind of undocumented currently.
+> 
+> If information on this gets discovered, then at least the DT bindings
+> will probably be wrong, as samsung,cluster-index will be needed.
+> 
+Sorry, I don't immediately see the point you are trying to make.
+Does the existence of another watchdog in the hardware in any way
+prevent, impact, or even influence adding support for _this_ watchdog ?
+
+Thanks,
+Guenter
+
 
