@@ -2,102 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18B4F606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 09:47:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF0D8606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Sat,  5 Dec 2026 10:39:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nPJ14PsN;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=QnNK9PCR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1MLYsX8c;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=obJOTIPA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=A3iFNr9/gt8L88fZSCL6wBniiYy0/GAKI/h94oVW3fU=; b=nPJ14PsNI2IBDiGmwivwHnke06
-	zSKzzrB/2UIec51gih3kq26kwpGMZD/fY0dpmUSqihoe89adIqn5VC3wrc8JPJzyB8h0GrfBWkK4S
-	KT2tTON9x3Cz4K8x1rZ6oLf/tmheFDswQV3Z+I3QF74e1yHdBYjhLfwYDW5sRU9bwQEk0h22E6mSe
-	xi71fa+L/oe/3H2jh4S0BolzZIKQIkUQTY9rwa65OK97END4/bKdmhN0u5P2wqbuFz9hhbJrKZTzU
-	QAObKcKIx9S/CfitSYmUew5wkTK5oc9HMiHVTs7N4LxBQ6wxPAshD9NTVYZhQqlHspsKBkxBFcNfa
-	DVqcMwHA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=R4xUseo6bSNVqnrdVCLflv/mUxvSM6eONAcRMKedAQs=; b=1MLYsX8cfRcT+4
+	inhQQPDnA+rmql4n6gIBZDopVZAqqPwESnKbrkI7YLqgPhViKFeBPqJsUTfLddcR35MLVxYpoArio
+	RhoSXQTgN5K+97Cp1202jMpDITsPk07SJb749wV+BYQWjd/yo3XMzvSOELGDk8krwYFLcyou+RX7k
+	ta/EiErOwCGy7kJ5mFT/PPFOUG2fyZUM8CCJQM5m3P+zzXTtyp+Mn/AIZTGtTGHmFJuVKWB+7PxYi
+	fRt3ahQh9K3IbJMT62tdEinVqDu1PxHS8EDSheinWMlpSVOV20axZcnQHiltZAvFMYxajjqxQsMoX
+	P5W9ua3vEkItoNZ+N8+w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZmMo-00000002FZo-0Ei9;
-	Sat, 05 Dec 2026 09:47:42 +0000
-Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZmMj-00000002FX4-2THh
+	id 1xZnAf-00000002HS3-2Dqg;
+	Sat, 05 Dec 2026 10:39:15 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZnAY-00000002HQz-00w3
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 05 Dec 2026 09:47:40 +0000
-Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso10397345e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 05 Dec 2026 01:47:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796464056; x=1797068856; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=A3iFNr9/gt8L88fZSCL6wBniiYy0/GAKI/h94oVW3fU=;
-        b=QnNK9PCRiPEmHZMM5WMhn/Ru9GfbSy/AvEuTW9sqojHRxFcjN5a4fkmlTx7x4evhwM
-         LMj/Czg+AQ7eChyD2ftoxnWzcHGfiWxJjqg1PR0NW/uk8hqzQ29A81USH9xJyvtWMsjm
-         yXAA091DOj75P4SEENtJYgckaP+Cqwccc/uhWx30TKe70tQ8bWhHzh1NdTw0wmrxjaH9
-         RhBO+ZNlVWWRQyb+XQTKZGltOWR5Q51PlseTVhY5sSvok+Qr+dt3KRfglDsGPpfZ/8uJ
-         yCcuGNXQ+9Ovt8t4NpiI7os8DX1vqFyGYmURVkKKhyNKpS6i1wiZ8hGT/UzDKgaRI0e6
-         9Vlw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796464056; x=1797068856;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=A3iFNr9/gt8L88fZSCL6wBniiYy0/GAKI/h94oVW3fU=;
-        b=0UZMA2Xwwe/M5vjLYrza9/NT/9NBTQdolE1vUhxUquXc0h/wYhrgSw0jeBh9qW5W8E
-         IYEPIn/axXeFkvdDmqeBc4wUrB9V+RXh+fDrkHQulNUyKpBBdVOxM6bIOdWc+/D8MwYO
-         EAR16dZElqUBQziSXxDQXu6lcvCw43P3a7Lzi+ki7p68cJ+h4TDeSe3ozluKnoIHwomb
-         Lr8wQzJSuZDCKTo0kCd3sOsz1+qgLtKxJmOnYrVgWJCZPA+S+inis8UEuNxhxppVtXNO
-         +b6uRMkMCSZLzEyeQwthp0b7iwPCsOlX2BCxDV49gGb2f0X4zo2VCUthl6Ghhf6M1UK2
-         mBpA==
-X-Forwarded-Encrypted: i=1; AL+hErECG20q+Y7LXUrPstASE1cjgeWsR++zXSAGzP0wGEEVAbcChk4u5QXjeWXSod4y3L4DhtvshpOnHM+PYkJEl+KI@lists.infradead.org
-X-Gm-Message-State: APuU4Z9By3cfUIDA5TjelT4C05aV93ySDHMZrTJPMjvio2iyRQ8YRBR0
-	LxmrkUE2hshn9iord3+GqjNaeQg8jcm9/0tiKIiL+/YwWZASrffSv87MRC6L1+61fxI=
-X-Gm-Gg: AZFdTZcy5sArrsnRWCwcDe1uSJUl0hnZfKIWkx/8ABVHp35hZSICtPZX9UEY6F0Tgwl
-	xa2zyFUuwEAwLWFVptsOve9zp/PkA39qLi+HOVzrqxcdMfBA0dvrxWUiI2IH0nN3y/zSftzNc0V
-	SRdPXJoDHudqbhtcPJXW0m5dZ1Dix3xyiX6aL3698PB+HEJQxZDNW3j2oyvVGwtXszUwXxxR1hG
-	yixGnB5cMdFp0eNOmQIlIm/Q+GNCtEDAXVpgVfzLtgDQgi/6WcJ4jZNNPlFHiUQm7ZsDHHnI6G+
-	oS8BRk1f43Ro36t03lWoetuwxSgWe0rEzf3MzjtCWKQMlbH8SglYadarFcJTncQ90LuzE6Kwcvs
-	yXzuRRC/5fXUfFsXfP1hwUUHmVefZkKg+cLdiNzvktTTuItBRMSa4J7MTf75MSCo2NXgV/v19kk
-	dpslZ0hBGEDdxWgseJIHXrblF+6T1cUgudy//B6i3kHxEl5xIVEV03msNn8NGRM8FqiE5rHckaD
-	Dzp99Aflk45b3PxUWSyizM5vpwcRR06C5BhSxqneUwiKesWEAvisC0P8ylRWfP2dYoB0G3tTxvz
-	soyC13T49SjEZ5qm20YxfDMgHeFQ/vqCoQ==
-X-Received: by 2002:a05:600c:1d05:b0:4bb:6823:3d3c with SMTP id 5b1f17b1804b1-4bbeb8d2315mr92040435e9.20.1796464055648;
-        Sat, 05 Dec 2026 01:47:35 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbe00daf7fsm234548425e9.13.2026.12.05.01.47.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 01:47:34 -0800 (PST)
-Date: Sat, 5 Dec 2026 10:47:33 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Sven Schnelle <svens@linux.ibm.com>
-Cc: Marc Zyngier <maz@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	"Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
-	Robin Murphy <robin.murphy@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Sudeep Holla <sudeep.holla@kernel.org>, Ard Biesheuvel <ardb@kernel.org>, linux-kernel@vger.kernel.org, 
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Hendrik Brueckner <brueckner@linux.ibm.com>, 
-	Ulrich Weigand <Ulrich.Weigand@de.ibm.com>, Arnd Bergmann <arnd@arndb.de>, linux-s390@vger.kernel.org
-Subject: Re: [PATCH 3/3] drivers: firmware: add ARM on s390 accelerator driver
-Message-ID: <axPcb4_Z6UJIBf2d@monoceros>
-References: <20261204144529.960326-1-svens@linux.ibm.com>
- <20261204144529.960326-4-svens@linux.ibm.com>
+	Sat, 05 Dec 2026 10:39:07 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C185316F8;
+	Sat,  5 Dec 2026 02:39:01 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id D09353F632;
+	Sat,  5 Dec 2026 02:38:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796467144; bh=nNO9wLgXkRaag3/N+nWG9Okn1rYWlO2NBr1iKmEwFzk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=obJOTIPAubZg/ADO495oxviKgFP+Sc+N+KE2orXvWYJcwbefuRSfljGehwwG16B+w
+	 UfBDU0ujTy/ekcWOls3gVVCvyEyFqOMgdu3bJGJOVFUAMLSi0ybjSjcz/iU8Yc1WZ+
+	 Ovyp1G/qR536wWrJgveQ52wFgKOOZMEuhila6sBg=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: Jia He <justin.he@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH v5 1/3] KVM: arm64: nv: Locate the VNCR page in the host page from its PA
+Date: Sat,  5 Dec 2026 10:38:42 +0000
+Message-Id: <20261205103844.3405166-2-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261205103844.3405166-1-justin.he@arm.com>
+References: <20261205103844.3405166-1-justin.he@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="rr645amwjien2dq5"
-Content-Disposition: inline
-In-Reply-To: <20261204144529.960326-4-svens@linux.ibm.com>
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_014739_016085_A2AAC6F5 
-X-CRM114-Status: GOOD (  16.60  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261205_023906_210112_5E3DB1F2 
+X-CRM114-Status: GOOD (  16.04  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,97 +84,137 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+The VNCR area is 4K aligned. On a host with 16K or 64K pages, KVM
+maps the host page containing the VNCR area at a fixmap address.
+__compute_hcr() currently takes the offset within that page from the
+guest's VNCR_EL2, which holds a VA.
 
---rr645amwjien2dq5
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH 3/3] drivers: firmware: add ARM on s390 accelerator driver
-MIME-Version: 1.0
+The guest hypervisor can use a smaller EL2 stage-1 granule than the
+host page size. This is possible with nested stage-2 disabled
+(HCR_EL2.VM clear), or with a nested stage-2 granule at least as large
+as the host page. The VA and PA offsets can then differ, and VNCR
+accesses land in the wrong 4K area.
 
-Hello,
+Keep the translated offset in the cached HPA. Align the HPA when
+installing the fixmap and use its offset when programming VNCR_EL2.
 
-On Fri, Dec 04, 2026 at 03:45:29PM +0100, Sven Schnelle wrote:
-> +#include <linux/mod_devicetable.h>
-> +#include <linux/platform_device.h>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-232440@kernel.org/
+Fixes: 73e1b621b25d ("KVM: arm64: nv: Program host's VNCR_EL2 to the fixmap address")
+Signed-off-by: Jia He <justin.he@arm.com>
+---
+ arch/arm64/include/asm/kvm_nested.h | 20 ++++++++++++++++++++
+ arch/arm64/kvm/hyp/vhe/switch.c     |  7 +++++--
+ arch/arm64/kvm/nested.c             | 24 +++---------------------
+ 3 files changed, 28 insertions(+), 23 deletions(-)
 
-<linux/platform_device.h> already provides acpi_device_id and
-of_device_id, so please don't include <linux/mod_devicetable.h>. I want
-to remove the latter and so appreciate every driver that doesn't
-introduce a use. (And for your motivation: <linux/mod_devicetable.h>
-pulls in several definitions that your driver doesn't need and thus
-introduces useless build dependencies.)
+diff --git a/arch/arm64/include/asm/kvm_nested.h b/arch/arm64/include/asm/kvm_nested.h
+index 0f899addafa8..4b0057413229 100644
+--- a/arch/arm64/include/asm/kvm_nested.h
++++ b/arch/arm64/include/asm/kvm_nested.h
+@@ -430,6 +430,26 @@ int __kvm_find_s1_desc_level(struct kvm_vcpu *vcpu, u64 va, u64 ipa,
+ 			     int *level);
+ 
+ /* VNCR management */
++struct vncr_tlb {
++	/* The guest's VNCR_EL2 */
++	u64			gva;
++	struct s1_walk_info	wi;
++	struct s1_walk_result	wr;
++
++	/* Host physical address of the 4K VNCR page. */
++	u64			hpa;
++	bool			hpa_writable;
++
++	/* -1 when not mapped on a CPU */
++	atomic_t		cpu;
++
++	/*
++	 * true if the TLB is valid. Can only be changed with the
++	 * mmu_lock held.
++	 */
++	bool			valid;
++};
++
+ int kvm_vcpu_allocate_vncr_tlb(struct kvm_vcpu *vcpu);
+ int kvm_handle_vncr_abort(struct kvm_vcpu *vcpu);
+ void kvm_handle_s1e2_tlbi(struct kvm_vcpu *vcpu, u32 inst, u64 val);
+diff --git a/arch/arm64/kvm/hyp/vhe/switch.c b/arch/arm64/kvm/hyp/vhe/switch.c
+index 3f2390a13173..c6aab5940376 100644
+--- a/arch/arm64/kvm/hyp/vhe/switch.c
++++ b/arch/arm64/kvm/hyp/vhe/switch.c
+@@ -94,8 +94,11 @@ static u64 __compute_hcr(struct kvm_vcpu *vcpu)
+ 		if (guest_hcr & HCR_EL2_NV) {
+ 			u64 va = __fix_to_virt(vncr_fixmap(smp_processor_id()));
+ 
+-			/* Inherit the low bits from the actual register */
+-			va |= __vcpu_sys_reg(vcpu, VNCR_EL2) & GENMASK(PAGE_SHIFT - 1, 0);
++			/*
++			 * Inherit the offset within the fixmap page from the PA
++			 * obtained after translating the guest's VA.
++			 */
++			va |= offset_in_page(vcpu->arch.vncr_tlb->hpa);
+ 			write_sysreg_s(va, SYS_VNCR_EL2);
+ 
+ 			/* Force NV2 in case the guest is forgetful... */
+diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+index 4d83281a7a28..ff78d2784db5 100644
+--- a/arch/arm64/kvm/nested.c
++++ b/arch/arm64/kvm/nested.c
+@@ -19,25 +19,6 @@
+ #include "sys_regs.h"
+ #include "vgic/vgic.h"
+ 
+-struct vncr_tlb {
+-	/* The guest's VNCR_EL2 */
+-	u64			gva;
+-	struct s1_walk_info	wi;
+-	struct s1_walk_result	wr;
+-
+-	u64			hpa;
+-	bool			hpa_writable;
+-
+-	/* -1 when not mapped on a CPU */
+-	atomic_t		cpu;
+-
+-	/*
+-	 * true if the TLB is valid. Can only be changed with the
+-	 * mmu_lock held.
+-	 */
+-	bool			valid;
+-};
+-
+ /*
+  * Ratio of live shadow S2 MMU per vcpu. This is a trade-off between
+  * memory usage and potential number of different sets of S2 PTs in
+@@ -1643,7 +1624,7 @@ static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
+ 		}
+ 
+ 		vt->gva = va;
+-		vt->hpa = pfn << PAGE_SHIFT;
++		vt->hpa = (pfn << PAGE_SHIFT) | offset_in_page(vt->wr.pa);
+ 		vt->hpa_writable = writable;
+ 		vt->valid = true;
+ 		atomic_set(&vt->cpu, -1);
+@@ -1805,7 +1786,8 @@ static void kvm_map_l1_vncr(struct kvm_vcpu *vcpu)
+ 	 */
+ 	if (pgprot_val(prot) != pgprot_val(PAGE_NONE)) {
+ 		atomic_set(&vt->cpu, smp_processor_id());
+-		__set_fixmap(vncr_fixmap(atomic_read(&vt->cpu)), vt->hpa, prot);
++		__set_fixmap(vncr_fixmap(atomic_read(&vt->cpu)),
++			     vt->hpa & PAGE_MASK, prot);
+ 		host_data_set_flag(L1_VNCR_MAPPED);
+ 	}
+ }
+-- 
+2.34.1
 
-> [...]
-> +static const struct of_device_id platform_accel_of_match[] = {
-> +	{ .compatible = "ibm,platform-accel-v1.0-cpacf", .data = &platform_accel_dev_cpacf },
-> +	{ .compatible = "ibm,platform-accel-v1.0-dfltcc", .data = &platform_accel_dev_dfltcc },
-> +	{},
-> +};
-> +MODULE_DEVICE_TABLE(of, platform_accel_of_match);
-> +
-> +#if IS_ENABLED(CONFIG_ACPI)
-
-Is this still how things are done? I thought these tables are supposed
-to be used unconditionally nowadays.
-
-> +static const struct acpi_device_id platform_accel_acpi_match[] = {
-> +	{ "IBM077A", (kernel_ulong_t)&platform_accel_dev_cpacf },
-> +	{ "IBM077B", (kernel_ulong_t)&platform_accel_dev_dfltcc },
-> +	{},
-
-Please use named initializers and drop the trailing comma after the list
-terminator. Also note that { } is more common than {}. (Also applies to
-the of_device_id array above.)
-
-> +};
-> +MODULE_DEVICE_TABLE(acpi, platform_accel_acpi_match);
-> +#endif
-> +
-> +static struct platform_driver platform_accel_driver = {
-> +	.probe = platform_accel_probe,
-> +	.remove = platform_accel_remove,
-> +	.driver = {
-> +		.name = "platform-accel",
-> +		.of_match_table = platform_accel_of_match,
-> +#if IS_ENABLED(CONFIG_ACPI)
-> +		.acpi_match_table = ACPI_PTR(platform_accel_acpi_match),
-> +#endif
-> +	},
-> +};
-> +
-
-That empty line is unusual.
-
-> +module_platform_driver(platform_accel_driver);
-> +
-> +MODULE_AUTHOR("IBM Corporation");
-> +MODULE_DESCRIPTION("IBM s390 ARM acceleration platform driver");
-> +MODULE_LICENSE("GPL");
-
-Best regards
-Uwe
-
---rr645amwjien2dq5
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsT3bIACgkQj4D7WH0S
-/k77DQgAidO6W9UkrESMHAXz9GEbm/3CciN+xIkmLzO7eMJE2Cwf2ORuJ5W/BDpe
-v8gL+5kmIvoKovgZot4NPZr6kI7QKxjxKejo/bbvNuhkWgEsVccO1OCASqbODmTj
-c+sEwRIwT0XV3wP83vB6OYqDqXRZjtPj1AlrLwpGXy/mbmbSQ5Fde6FT6D4gt0Ay
-GK9p5AOxnTia4mcaNvJXS/lIp0blyAsTvh59DmzX6/vAlFLonsj5f14k1yIvatgL
-cO9A4p2GNhGvQXhsqy3YiFB3hZOkJp0uXQh31z+EIiWLG+jfIbX2ub1V4/mvBtYI
-Nxh+yoNAPjJ+S8y9rmaxt/Eg6fACGw==
-=7z5B
------END PGP SIGNATURE-----
-
---rr645amwjien2dq5--
 
