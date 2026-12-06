@@ -2,119 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA854606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 06:40:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3877B606A321
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 06:42:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Zg3AxDjm;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fp7jrr/d
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cJ323wIK;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1YYN0CN4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=RVYJCRBD6N8vQ2Gu0gRcE3m6QdNMGuT2fWtuZiOddm8=; b=Zg3AxDjmgHxnAx48omC4J4kRbt
-	s4FCvHSG1dMx46SgEl7aqAQUo2/fcn6ldtZrxFDHU976Hv5UfWeNkxZCe6AdiikrwJX/7ccYFSoRT
-	AQoNYAzrCxyL7FuYfzdin1iiRwGun7xuU6MWVcJsyS89cEa1Uywr89I5DiERsdVseWzN/FLs3yXn+
-	QcdzmOtIQHYm0A/1KKL2wGUjUQ+V4v+Dom3u5FhHSz6V0bK7KXXoYFCbj6adUO9Gtnk83gZN95EUd
-	B9xKV4F1QuI7zM143/fs3/iQ2vhvmHiJslHDiqsv58OZ2la6PU4cbHJMUWqBnMsTGkyf8g4Hn84r6
-	3k1Ndacg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=i1/fTnBX7C8lZ6Vfjw9UwBq/LdiHyqlxXKMVCjAvNxk=; b=cJ323wIK/QZE06
+	1RbpmOY1ukuca2ixy4GmVJV7H4M1OFZX75Ld2XtfYNpf1hPn1hy9N8bQQ9b1561CDnd4xS0slpm9q
+	X/8ELz2RXadmA+SPL55sogXQaAmE85Jv5x1bf/0ZviCnNOjZntDsOcRlp4gvCh98Zb+LxR/pwtWtg
+	o4a2P2MPV2rspcJL41AtdScaKo0aSEYES72YLk2OswAqKaazm1GmKZnsPR0VFI1nAXSybQxq9U26k
+	06/k++WfdV17Bn1jV1N9tJpg+Hb4RvDU6PayiaPrJrG6DC2wOJaTzldukt5LQh24MSfpmSh5gXVZp
+	C8H+v5tNhnDQfQbBIyrw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa5Fo-00000003Gp0-18P8;
-	Sun, 06 Dec 2026 05:57:44 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xa5wp-00000003KlT-406T;
+	Sun, 06 Dec 2026 06:42:11 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa5Fk-00000003GlD-1nQs;
-	Sun, 06 Dec 2026 05:57:40 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E7328452A8;
-	Sun,  6 Dec 2026 05:57:39 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796536659;
-	b=U1z1dwj5ntTluI7xJqDrpIP+CMkGfQ+xNYeP63UGx5IfWaaWlZYJwFNvfUtD/6dJZAql
-	 Fu/8qIx0W8xfiEENW1SgD64NvYDDbMexUh20VrlET/lSVXGHmEOgc/m/URD4y5O+ssS66
-	 mMmhAfeMiMOeNhuKek8XAPG7VFjsC1nV1uCu3R5ynol8LHPqYICIaDBiG0E1lxbo9/eqB
-	 kvvD9EpiwwwzlruZSrRB+20TbnvWO3mvv56rKkFrt940y8Dd/baaEpxa9kZaY72F2LwLZ
-	 tjVfw7T4qzOKZWMp0A1oOQm/AmFLLVdoPToRWP8r9GLHSIvuXaK5kDnh3BoMFShcuzw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796536659;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RVYJCRBD6N8vQ2Gu0gRcE3m6QdNMGuT2fWtuZiOddm8=;
-	b=UXVwl/yoyUQ6XhC28YO4wLuCF500gNtzpLQQpxq0L8M4bGffZ93FzkB8vkVShYk3+Fxj
-	 pO+XP5wE6mqjn9G/uk+xQYnIu8cc+vH7rh4TBsy9lJJi6ychNfLv/GpNIqdqMhiU9uWqM
-	 otWcIE/fLWioiZKeFnIspdwh252sQKfHxzC6wdszNPwdwVE0BcOCJEASOMxz/46Hbdrk7
-	 uXYMGz1UK//l0Gy7XVUy+4u0KjBFIqCKSGjGkv+rNnyYqLeSYW8b4jM4EiT4dbOqPdaIC
-	 vPC4VTdDZWYBDGL5hxfbBTIBGydphIZtxrgFycN/GYfzvOWXoeXXyEz7Al4027Q0mDg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1F58B1F00A11;
-	Sun,  6 Dec 2026 05:57:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796536659;
-	bh=RVYJCRBD6N8vQ2Gu0gRcE3m6QdNMGuT2fWtuZiOddm8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fp7jrr/dEsCVtFlSdfGnkQS6JPXpq1xHR/77v2vREIWvZVbcARg0zCcQDoBALbYrN
-	 g+XLefrqBAbcvH3rcgLgZK62VFnQ9lvR+ln7K4z84PkvTHLFOmm+8sXTFcEPSZB813
-	 f6C7nUFCR9X8Q/prgRQv9ngwIvTEjICrGAG8Psgx9lCEzTNUss0PiGn06CyKe3rRBG
-	 mgHroVg5pTJ/MneTpCMg6MItHED5bqWU0I+B3pflt90dGi/102YlapyqmMGqGg8p5S
-	 wX7B2WpwcE/4dgYMKKfI/GwUneGuh3CawSn9wkTM6Amfcd2w3JI74MCBrhiq7yB2md
-	 S07kAMBIdv6fw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9B0F45061D;
-	Sun,  6 Dec 2026 05:57:38 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 05:57:39 +0000
-Subject: [PATCH v4 04/18] media: verisilicon: Copy the buffer metadata
- before a job can fail
+	id 1xa5wl-00000003Kkt-3LDy;
+	Sun, 06 Dec 2026 06:42:10 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 88A314E418D6;
+	Sun,  6 Dec 2026 06:42:04 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3E9E8604C0;
+	Sun,  6 Dec 2026 06:42:04 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 54F1311EA179C;
+	Sun, 06 Dec 2026 07:41:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796539322; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=i1/fTnBX7C8lZ6Vfjw9UwBq/LdiHyqlxXKMVCjAvNxk=;
+	b=1YYN0CN4iZ+vrZXfvBQR5CwZRi5CBVPALZUZF50TObCKPkYDrWN2+2TEcsMPXbJndquno1
+	xObyBdnE4OEFAnhZ0/Swhfm6FusZ1lrZT4A/ME6yaBW8sKZig7s5nY/dhkdteJn4zFmKC3
+	Q2Ky6VY9DRr75jnJ9WRc5UOXYKaOhAyX8wd40+/698R8bfaMWqqIJG4Ul3ZWtjJnz23o6G
+	XvHC6RoCN5gHm/64OeAAhKbQudLzB/Whnr5Wl4YGgq0to7vTt6fEkc5Xpy+hsLe75pVNQ5
+	xvnexgn9YKX/jIxgG9Z8fASnwjuYXHXJb6s+1uk4n9C31n9icis2txRuaIhfxA==
+Message-ID: <5262a37b-57b2-47b7-9ef5-83227b84a17f@bootlin.com>
+Date: Sun, 6 Dec 2026 07:41:48 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-hantro-robust-v4-4-b99d33a5ec6d@gmail.com>
-References: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
-In-Reply-To: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
- Nicolas Frattaroli <frattaroli.nicolas@gmail.com>, 
- Andrzej Pietrasiewicz <andrzej.p@collabora.com>, 
- Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
- Hans Verkuil <hverkuil@kernel.org>, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, Ulf Hansson <ulfh@kernel.org>
-Cc: linux-media@vger.kernel.org, iommu@lists.linux.dev, 
- linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Sergei Khomenkov <shomenkow@gmail.com>, 
- Tharit Tangkijwanichakul <tharitt97@gmail.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796536657; l=1246;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=OB5Gtw+zjNXr0FzxiBH7YDVEnqCby3NQ2otGfQ7xI5Q=;
- b=KUxsrufjgIjI8lO+3cC+m1FYUsUD/ntPZLKeEt3QagzsiNlvs7ogLvZ2Jpx+frs7G+E6JjYKH
- CTlAgj03i4WBysXk2H+loBhYnO4Yoi/30Pwf9EuOd9mA3KBaLa69cNS
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v10 0/5] net: phy: postpone PHY interrupts during
+ sleep with MAC-managed PM
+To: iav@iav.lv, Andrew Lunn <andrew@lunn.ch>,
+ Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+ <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org,
+ Lukas Wunner <lukas@wunner.de>,
+ "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, Wei Fang
+ <wei.fang@nxp.com>, =?UTF-8?Q?Niklas_S=C3=B6derlund?=
+ <niklas.soderlund@ragnatech.se>, Paul Barker <paul@pbarker.dev>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Doug Berger <opendmb@gmail.com>,
+ Thangaraj Samynathan <Thangaraj.S@microchip.com>,
+ Shenwei Wang <shenwei.wang@nxp.com>,
+ Haoning Cheng <Haoning.CHENG@cn.bosch.com>,
+ Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261202-b4-phylib-mac-pm-irq-v3-v10-0-2f938d473f17@iav.lv>
+Content-Language: en-US
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+In-Reply-To: <20261202-b4-phylib-mac-pm-irq-v3-v10-0-2f938d473f17@iav.lv>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261205_224207_985333_AAC6DA74 
+X-CRM114-Status: UNSURE (   5.89  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,53 +90,32 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: aiyengar1990@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+Hi Igor,
 
-device_run() copies the OUTPUT buffer metadata to the CAPTURE buffer
-only after pm_runtime_resume_and_get(). If that fails, the CAPTURE
-buffer is returned with the error flag and a stale timestamp, so
-userspace that matches buffers by timestamp drops the wrong frame.
+On 12/2/26 21:16, Igor Velkov via B4 Relay wrote:
+> When the MAC driver manages PHY PM, phylib never sets irq_suspended, and
+> a PHY interrupt during the sleep transition runs the PHY driver's
+> handler while the MDIO bus may be powered down. On Helios64 (dwmac-rk)
+> this hangs the board on suspend as well as on resume.
 
-Copy the metadata first.
+Few notes on the series in general. Being a 5-patch series with quite a lot
+of cleanup coming from sashiko, this is net-next material now, especially
+this late in the cycle.
 
-Fixes: 6c2eb77bf566 ("media: hantro: Move copy_metadata() before doing a decode operation")
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
- drivers/media/platform/verisilicon/hantro_drv.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Also, can you work a bit on the commit logs ? They are quite verbose,
+not easy to review :(
 
-diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
-index fa867168b947..40ff60dd098a 100644
---- a/drivers/media/platform/verisilicon/hantro_drv.c
-+++ b/drivers/media/platform/verisilicon/hantro_drv.c
-@@ -202,12 +202,12 @@ static void device_run(void *priv)
- 	src = hantro_get_src_buf(ctx);
- 	dst = hantro_get_dst_buf(ctx);
- 
-+	v4l2_m2m_buf_copy_metadata(src, dst);
-+
- 	ret = pm_runtime_resume_and_get(vpu->dev);
- 	if (ret < 0)
- 		goto err_cancel_job;
- 
--	v4l2_m2m_buf_copy_metadata(src, dst);
--
- 	ret = ctx->codec_ops->run(ctx);
- 	if (ret)
- 		hantro_job_finish(ctx, VB2_BUF_STATE_ERROR);
+Thanks,
 
--- 
-2.55.0
-
+Maxime
 
 
