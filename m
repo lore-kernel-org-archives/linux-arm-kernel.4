@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FEFC606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 01:18:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D47D606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 01:18:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=flDVJIq3;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gt8+ZlRa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zd/VpaXk;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dm4yOE/y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mXuBvPqefWEodQyP3aXP9wk4qJ3K/LSrjiL9VG5GYGo=; b=flDVJIq33NbwtT3jsEaFew5QUj
-	USNk5XyUJOJIjffaQWqPiwrAXnoevZJRWLQE9EEHEu51NxiCq84QHo+HyPazuw5kYZtw1O1F/ai37
-	tlQ1526yMdFeKPUgQdXWNypsO1NlYKvl6Qftb0LkVgwMY/jPHH4TyqlUJCpnjo5G7Qp2sLMNEJYPu
-	ToUnoGTUA88ESFSjG+v56/zEdmRGPja71SSlQPHWq/L7mIQ7MSFg2kMKRxV2gNipr8skDLiIOftyd
-	Y9MEkItWKhSyY0BUXvkzqOMaZr+W3pNAhAPZV1GUsjQJ8Q20wzPS8iUG8PccrugNT4e1Asva/edpm
-	R0wh3Uew==;
+	bh=rIX5sad4+MR78MwMgTHSoNFju5/TM6vxtqT9XJ12W8U=; b=zd/VpaXkGAJ5sjsOW3/i0PMoEO
+	BOxt/XzySl1oEeTU8pPe9bk9IaU+7cwYRZfQx15l7CB1FFw1FqiphDUcmzAn5fkPDQaRe9uTZ18Ln
+	K7OUzJAZEIsFR3Vp2rk61QgYIgK9ft7lLv9y61zGLVoVZ9vn6t+hnLzXUpngtj8qB6cnbyOG/HOAZ
+	jY3UEiOzz3xPxcmbT+DL+11ph2F98pYx+GIhGNFXdE+xZS0PHPoswgfva8s1wnlyRXp12aSAhxYzv
+	h/Pg0szCpmhtDKvziGKOQ3skRU67/sXA2Fm4OVMrMAEhU/56zquqMNKV+Rr11OI/3lZlL30tJWcy0
+	XGLHHAEw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa0t1-000000034dM-0hn0;
-	Sun, 06 Dec 2026 01:17:55 +0000
+	id 1xa0t0-000000034d8-42gV;
+	Sun, 06 Dec 2026 01:17:54 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa0sz-000000034cG-1REs;
+	id 1xa0sz-000000034cB-0uME;
 	Sun, 06 Dec 2026 01:17:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 109B440C13;
-	Sun,  6 Dec 2026 01:17:53 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E42BA4056A;
+	Sun,  6 Dec 2026 01:17:52 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796519872;
-	b=Xy7E87gQxaWDINiXMMGn95GsxKpmM1TLNL9vvYaQP2mc/XAFkxIcDYOPrIv15IYNF2UZ
-	 KJGMyoQgUz+9M4K/VdYyXb3jCepHU5VyLGg/iKPZl6Zn1zf8Ra9IMHpSVR1IKxyQHVDAn
-	 HZwfItz/kk6fXmQXyLJ9aE0BsVzgdAsv0dP8Cu1wZoxw8YMljGpzz36xJdeGUaxORRBql
-	 ZnL+k5rnXjf+nTENmWuCB7b2x6Gas3y/lP/U9Ty0PUzv/5G8jG2Sm7t0OYYY+//gzR2IJ
-	 aHg7Nfi13ud81uTmRlIW8jNZY5m4X5r6fF5Dy56H0Tx1FmqOQ6drMkazmR5TFw0Kw/A==
+	b=hvbuwH8ihbhfRY8KD4QiiR7KHJ3hNM9FZ5D1CiqqviqeFN+SBIDbnimpp6+fwfZ/mazm
+	 FOeoRlQTPk79n4VjEGjA8cFCRGXGbSYwq7za+Czm3DJcN/3GC9m/gyw1puluMc6Xzy92I
+	 e/6y7axghzJ8iyhfu7+5kVBNRS71+Zsv3L0trgV2y7cN/ZbDM/5SOJm181Kr5NsnZRmaQ
+	 ljkYNEHRwIue+FWTWlfJ1gl3pM6ohEt6c67MGX5AC+UBZ6OE+Wnu4+APt/ZpZaB681WQF
+	 bSJH3CU71mu8o7jx+7S5qcod8oBCKxLJcXPKghZzuWfWdhd0JqyQs0cSM/cQ5Js32Sg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796519872;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mXuBvPqefWEodQyP3aXP9wk4qJ3K/LSrjiL9VG5GYGo=;
-	b=G7MBiJ8vYJj4wf3km/Ryudm1Y4dZSkZKo31oX49zu+blw1c4umzdPtRMpPz5BhajrGYw
-	 yDoOvd36dIxDvcYQOArg305UAz5QSLRXJIhJtRVtJH14FU0E87SU86n4sAM76Z/2Jq8VX
-	 fO6IXl1/k3u+bQ8C+UTTMyzwhHtdz8pAj8ifwEO1jbcDr9xs1jmTeUUAXviIyxPyk6k+s
-	 lergQUo1w5zSf9FKZczHT0Apt4q0w9lKMXdHg/4SvijbCnLhoxpSZS1hYo2RGu4O3iLyK
-	 2YaTJgFxp2EawPEl6rqEyXUs/4gIHeIHF9yl8Rc5U04zsMog/J/GwieGoCTkR9ofYSQ==
+	bh=rIX5sad4+MR78MwMgTHSoNFju5/TM6vxtqT9XJ12W8U=;
+	b=xYCIi7zVBuLx95y1B2HkhtpxrPrhS9EAsBk3KR5iWZA5la5KszG7YjKfoIU69KQ24IpA
+	 MyTy8b2uAp/VjWHefYK3rJ/BiVsPoyI6WESgq7ud0gzlL+WprvF7dHwQShfJzsK/xWOqK
+	 QICZWH8mA4ozVc6Zcp9ZeOcyX+LxW8XUzRMFpPjbgHZS+LGAb9FMFemJ4TXiTaV6Iyerz
+	 zdqkkd+69INLUH3i6MtomkvkI0hzIRzuS+tDDDJDnnkAaPLlCnS05dw7zMHUpClxikVUg
+	 IaBrQQVQ8sU8vwZhkSCvuOI57E4NJRTUIzWb9VWevhI+FLMReyeJ8F76SpLvEc4WJLg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 635E41F00A10;
+	by smtp.kernel.org (Postfix) with ESMTPS id 328671F0093B;
 	Sun,  6 Dec 2026 01:17:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796519872;
-	bh=mXuBvPqefWEodQyP3aXP9wk4qJ3K/LSrjiL9VG5GYGo=;
+	bh=rIX5sad4+MR78MwMgTHSoNFju5/TM6vxtqT9XJ12W8U=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gt8+ZlRaCL+FIKSXhzCca+WK1mj/8SrNnBZ55pJbg+NazobOXuKXUaG8VxS4v0Jjw
-	 RmYYFkqZm1AdTNeJZ6ZHoXRgW+be3kIOOtrbUq8AJf17EUQ9XefMbeLrq5ameXAjLa
-	 4D7regY2/dMvURlZIBFz6nZsG8QqjLxsq3Yuj9jFBqdk1wIzDoGFrVLjV0jv/uZ4ZC
-	 /40YAe4fRp+Lmcjuim8tHr/6z68ZN+ZkzPo0wN+8ZoeQhbbm45tnRxI1MfaBDIuNiX
-	 hpIkTxzb50GvQcSaCQk3bGXlMHZkTAMoZTQebw7U8ThIH0n2kaMXEkxRTs1lCS/Kz8
-	 Wxs9qyCTlBlTA==
+	b=Dm4yOE/yiF7YnVLnCI35Uxj+MlFdDTJHcaXaqn37Yg1aOguzBaic7weJHw+FA2u3L
+	 HT9moR34sEKbJGhLRWTJqlsph7vwvpFoWdEE484aEULveZhENhvSHOzkOKIF953SD9
+	 S82vgOAyq5pC42BUjA29OcmJk/34BJCbQ4MmAS4jOp7P/5pijqn9ejgPRMC1j6qCH4
+	 /PzcvxcJA/hFIO1d+qWoqiLzyRCBwGFpt/WxARfxBt2QjY2NoQ4cIGP7j8dyuR5biB
+	 XHOC0fBefv7N4WkueOp45EaKMLKGR5izfvh/tRKgqPEdwTidIiWjd/1vPDUvn4d8H8
+	 1N88w4UgDHyXw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DEF505054C;
+	by lkml.kernel.org (Postfix) with ESMTP id B242550548;
 	Sun,  6 Dec 2026 01:17:51 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 01:17:53 +0000
-Subject: [PATCH v3 3/4] iommu/rockchip: Fix the poll period and timeout of
- FORCE_RESET
+Date: Sun, 06 Dec 2026 01:17:52 +0000
+Subject: [PATCH v3 2/4] iommu/rockchip: Rate-limit the page fault reports
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-iommu-rockchip-faults-v3-3-c74f38a3b6eb@gmail.com>
+Message-Id: <20261206-iommu-rockchip-faults-v3-2-c74f38a3b6eb@gmail.com>
 References: <20261206-iommu-rockchip-faults-v3-0-c74f38a3b6eb@gmail.com>
 In-Reply-To: <20261206-iommu-rockchip-faults-v3-0-c74f38a3b6eb@gmail.com>
 To: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
@@ -89,11 +88,11 @@ Cc: Simon Xue <xxm@rock-chips.com>, iommu@lists.linux.dev,
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
  linux-kernel@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796519871; l=1162;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796519871; l=3051;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=izg6rAapDsHycd81j4IgMl9rWUUw69SA11tsZU+uC48=;
- b=foyEVcuoc1pqq8gKDj8uqTWaCL0Kcke2UhpxdTilwHgD7sN/j3jEGv6AbmFJdn2N33P4Nqf9Y
- btiKnA2ZDkzCVlXctJaNpZWqXnZR4Dpb3ehw4EU3btTuPCoyboy/TYW
+ bh=fwvB/RVFzlkFc5G0ZU3tFcWpJLXMyAJHBgL2AXTPwVA=;
+ b=pOVgBegy2nxSEyrsXk/MsYgx+K3T48Tm8oIddignapc+PXZpzr0PyIEVoZUJHyc6opanKiuTJ
+ eNCZZEMoXcdAoYaKmyPtxEJJaEuS6A8o7N2tctlWQ+nNieb2wAlNABN
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -121,33 +120,87 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-rk_iommu_force_reset() passes the 100 ms timeout as the poll period and
-the 1 ms poll timeout as the timeout. A reset that is not done at the
-first read sleeps 25-100 ms, reads once more and gives up.
+rk_iommu_irq() prints three lines per page fault from the hard
+interrupt handler, now with iommu->lock held. A VEPU121 core on RK3588
+that kept faulting took 149 faults in its 2 s timeout, and a 115200
+baud console kept the CPU in the handler for about all of it.
 
-Poll every RK_MMU_POLL_PERIOD_US for up to RK_MMU_FORCE_RESET_TIMEOUT_US.
+Print at most DEFAULT_RATELIMIT_BURST reports per
+DEFAULT_RATELIMIT_INTERVAL and IOMMU. BUS_ERROR stays unlimited, it is
+not part of the fault storm. report_iommu_fault() is still called for
+every fault.
 
-Fixes: 0416bf6479ac ("iommu/rockchip: Use iopoll helpers to wait for hardware")
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/iommu/rockchip-iommu.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/iommu/rockchip-iommu.c | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
-index 1dc4fb8fb476..b54603d294b5 100644
+index c9e1183daa5f..1dc4fb8fb476 100644
 --- a/drivers/iommu/rockchip-iommu.c
 +++ b/drivers/iommu/rockchip-iommu.c
-@@ -536,8 +536,8 @@ static int rk_iommu_force_reset(struct rk_iommu *iommu)
- 	rk_iommu_command(iommu, RK_MMU_CMD_FORCE_RESET);
+@@ -23,6 +23,7 @@
+ #include <linux/of_platform.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
++#include <linux/ratelimit.h>
+ #include <linux/slab.h>
+ #include <linux/spinlock.h>
+ #include <linux/string_choices.h>
+@@ -117,6 +118,7 @@ struct rk_iommu {
+ 	struct iommu_domain *domain; /* domain to which iommu is attached */
+ 	spinlock_t lock;
+ 	const struct rk_iommu_ops *rk_ops;
++	struct ratelimit_state fault_rs; /* for the fault reports */
+ };
  
- 	ret = readx_poll_timeout(rk_iommu_is_reset_done, iommu, val,
--				 val, RK_MMU_FORCE_RESET_TIMEOUT_US,
--				 RK_MMU_POLL_TIMEOUT_US);
-+				 val, RK_MMU_POLL_PERIOD_US,
-+				 RK_MMU_FORCE_RESET_TIMEOUT_US);
- 	if (ret) {
- 		dev_err(iommu->dev, "FORCE_RESET command timed out\n");
- 		return ret;
+ struct rk_iommudata {
+@@ -606,6 +608,7 @@ static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
+ 	u32 int_status;
+ 	dma_addr_t iova;
+ 	irqreturn_t ret = IRQ_NONE;
++	bool print;
+ 	int i, err;
+ 
+ 	err = pm_runtime_get_if_in_use(iommu->dev);
+@@ -632,11 +635,14 @@ static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
+ 			flags = (status & RK_MMU_STATUS_PAGE_FAULT_IS_WRITE) ?
+ 					IOMMU_FAULT_WRITE : IOMMU_FAULT_READ;
+ 
+-			dev_err(iommu->dev, "Page fault at %pad of type %s\n",
+-				&iova,
+-				str_write_read(flags == IOMMU_FAULT_WRITE));
+-
+-			log_iova(iommu, domain, i, iova);
++			/* A faulting master faults again at once; don't print every time */
++			print = __ratelimit(&iommu->fault_rs);
++			if (print) {
++				dev_err(iommu->dev, "Page fault at %pad of type %s\n",
++					&iova,
++					str_write_read(flags == IOMMU_FAULT_WRITE));
++				log_iova(iommu, domain, i, iova);
++			}
+ 
+ 			/*
+ 			 * Report page fault to any installed handlers.
+@@ -646,7 +652,7 @@ static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
+ 			if (domain != &rk_identity_domain)
+ 				report_iommu_fault(domain, iommu->dev, iova,
+ 						   flags);
+-			else
++			else if (print)
+ 				dev_err(iommu->dev, "Page fault while iommu not attached to domain?\n");
+ 
+ 			rk_iommu_base_command(iommu->bases[i], RK_MMU_CMD_ZAP_CACHE);
+@@ -1278,6 +1284,8 @@ static int rk_iommu_probe(struct platform_device *pdev)
+ 
+ 	iommu->reset_disabled = device_property_read_bool(dev,
+ 					"rockchip,disable-mmu-reset");
++	ratelimit_state_init(&iommu->fault_rs, DEFAULT_RATELIMIT_INTERVAL,
++			     DEFAULT_RATELIMIT_BURST);
+ 
+ 	/*
+ 	 * Take every clock the devicetree provides.  Most IOMMU instances
 
 -- 
 2.55.0
