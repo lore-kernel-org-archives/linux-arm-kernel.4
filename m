@@ -2,56 +2,56 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1866606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 14:31:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E50BA606A33D
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 14:38:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nNKfHGpf;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NrKhbG+B
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=efopNS01;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Uj8Suklc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=YTl0xqtPtmbXH3dlBCM6djAXO4Cvm4XnRMbAYVyZzxo=; b=nNKfHGpfafrxr0
-	c9LZuPoL11YqUOP/4EMp1HwBBmyT4zl3ebIIji67vEGvx8XaMbZlm+z5/LZKLNVoG8qv/QdHy02T3
-	D1WNOYKFpjDuG4gyVDza+tvtchyVkSTvnBmTo3dRovhs8ntTaoQgeuo5hrJWmd0mJ3XSS9q1zP7MQ
-	mMq5fHpUHANONIx+VoNlIosR4xqrf+rjloEHNAArVxRk3C0NAC68gSaJtSgTpSOAnThXeyL0sb8r3
-	C+D07dfqJj2P8tCV1aKogYPiqIFv26bl3e8Gzpirf/ki8lemzxXGhYGZ4gmuLgKRMjlrf+m5XStYp
-	Ptg9ap9ZxjliVWnEjP/g==;
+	List-Owner; bh=F551lJn/1Lbn3k2hlFZDP7L2052tW3AbsPmjeYb8jno=; b=efopNS012o+Blm
+	qnqYpptFfexrTw93xSba8sg2OZ53O0HvGd8v3YevoQ94hXYOCz4DUvW1BA0qxqwp0uxBiDtroh2Qd
+	MSUnggRDm2hBrDqbrLyhGWS9XkFrZX0P8y5/JgNEXSaZUhUYi8haHqhyuOp2frtffIbXX7RDdUNa7
+	TFUCGJIZ5Dc5xhpyBDsW5GMB8YBgwZt0AmyfZv4hYZQKy5HNhaqUDnuiCdELN65PBQplPDyd2Vcd3
+	Gdc3I8BoOPDJJIruRqkw42dySX1TKr71+Ui+e7w0xh8bdOZhwk2sV5FK0PGO/XkRKdL+gkgf9qKmB
+	A6n1t8DgVVLJvuqX+GZQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaDGv-00000003fVQ-40wS;
-	Sun, 06 Dec 2026 14:31:26 +0000
+	id 1xaDNJ-00000003foZ-3KTv;
+	Sun, 06 Dec 2026 14:38:01 +0000
 Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaDGs-00000003fUs-0hAw
+	id 1xaDNG-00000003foA-1V93
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 06 Dec 2026 14:31:24 +0000
+	Sun, 06 Dec 2026 14:37:59 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 98FCEC026D8;
-	Sun,  6 Dec 2026 14:31:31 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 66117C026D8;
+	Sun,  6 Dec 2026 14:38:08 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B56C3604C0;
-	Sun,  6 Dec 2026 14:31:18 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 60D2F11EA1788;
-	Sun, 06 Dec 2026 15:30:59 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7CB5C604C0;
+	Sun,  6 Dec 2026 14:37:55 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2A27011EA16D6;
+	Sun, 06 Dec 2026 15:37:45 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796567477; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796567873; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=YTl0xqtPtmbXH3dlBCM6djAXO4Cvm4XnRMbAYVyZzxo=;
-	b=NrKhbG+BnJAtBBiLGz6p/NspnJEAsOztUy3oz26wxOXTZMXh8U+V/tlLbWHfyNGbDcMgyo
-	A4Bg7FegLr7LP/W1EysCnhHjP8dWnVCEv5WTj+8FLUMWvgO9DK0NID6+zbNf5yBdeo1gBc
-	W3n61bCcpM7cXQ3PAuZYN+h7Rv/mdvN8+HeLmn+/oUyuDiuuLYCIjkHJp7F1zfWsWycG8H
-	mqLMr8K8QHIeJeBWxsHe++fCi6hwny6ME2j6dtsY6SN18OJyGxNlfh1xOrClUjfolgprE1
-	ht5QyInR9Il5yeT5q/Dsoo36sRI+F6XDJhoyE7c51pXr+D+d8umSmeUa+ps8/A==
-Message-ID: <762d81b0-6f2b-4568-b500-9ad06a9d5b04@bootlin.com>
-Date: Sun, 6 Dec 2026 15:30:58 +0100
+	bh=F551lJn/1Lbn3k2hlFZDP7L2052tW3AbsPmjeYb8jno=;
+	b=Uj8Suklc+NTlLBKq9w7gUFBjiHWHZ2wdh/iGnJU2fHPS4LcpVYQJQbhK8ulvve66n32q0r
+	kcAv70yU4dyVPz7xrPYr5VnfSSHyMbQwpCZd/9NrjCCANyh5gTfNawPf0XnHOikycvHkjA
+	iQrVXlj3JRdSlt1kRMlTqlutOcq0lDScvK6zxXyXCp5ONWmpnGhhhl7vIaRUR72acB+kd8
+	1myS67S6rANf/1AgnYrbElwaUmWB59e84Tk7cIqa4ijOvorX/H2NNs+xoHjfD6srOxvtB3
+	VftPwVtJqfzBWpwP3Yt7JiXoI1qTBw+O4UKnzKqzS3TS1sfxw6SeP1DJigHtsQ==
+Message-ID: <a19d46d2-516d-4af4-a0b8-609d3ee229f3@bootlin.com>
+Date: Sun, 6 Dec 2026 15:37:45 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 03/12] net: phy: Don't create the sysfs links for
- PHYs behind a mux
+Subject: Re: [PATCH net-next 04/12] net: phy: phy_mux: Allow attaching a mux
+ to a net_device
 To: netdev-bot+sashiko@kernel.org
 Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
  edumazet@kernel.org, willemb@google.com, pabeni@redhat.com,
@@ -65,17 +65,17 @@ Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
  nicveronese@gmail.com, horms@kernel.org, marcin.s.wojtas@gmail.com,
  daniel@makrotopia.org, dimitri.fedrau@liebherr.com,
  frank.wunderlich@linux.dev, p.ameruoso@live.it, f@lex.la
-References: <20261204110622.1106492-4-maxime.chevallier@bootlin.com>
- <179647310509.3146.4826722371590579464@kernel.org>
+References: <20261204110622.1106492-5-maxime.chevallier@bootlin.com>
+ <179647310752.3146.1046625871089751112@kernel.org>
 Content-Language: en-US
 From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <179647310509.3146.4826722371590579464@kernel.org>
+In-Reply-To: <179647310752.3146.1046625871089751112@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_063122_409672_26984E18 
-X-CRM114-Status: GOOD (  12.94  )
+X-CRM114-CacheID: sfid-20261206_063758_625909_792551FC 
+X-CRM114-Status: GOOD (  28.66  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -98,56 +98,120 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 On 12/5/26 13:18, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
+> Thank you for your contribution! Sashiko AI review found 6 potential
 > issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 3 · Low: 3
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] Only the parent's optional pops->detach can undo an attach.
+> - [Medium] At this commit phy_mux_detach() takes no lock and asserts
+>   none, yet it clears mux->pops, mux->parent_priv and mux->netdev and…
+> - [Medium] net: phy: phy_mux: phy_mux_attach() clobbers dev->sfp_bus
+> - [Low] The commit message and kernel-doc describe things this commit
+>   does not contain.
+> - [Low] The patch deletes the still-accurate kernel-doc line "The mux
+>   still has to be freed with phy_mux_free()" from phy_mux_unregister().
+> - [Low] fwnode_phy_mux_attach() holds the global phy_mux_mutex across
+>   phy_attach_direct() for every muxed PHY, across device_link_add(), and…
 
 [...]
 
 > [Severity: Medium]
-> Does skipping the whole helper also drop the attached_dev link for mux
-> PHYs? phy_sysfs_create_links() creates two links:
+> phy_attach_direct() does more than set dev->phydev. When the PHY has a
+> downstream SFP cage, it also does this:
 > 
->     err = sysfs_create_link(&phydev->mdio.dev.kobj, &dev->dev.kobj,
->                             "attached_dev");
+> drivers/net/phy/phy_device.c:phy_attach_direct() {
 >     ...
->     err = sysfs_create_link_nowarn(&dev->dev.kobj,
->                                    &phydev->mdio.dev.kobj,
->                                    "phydev");
+> 	if (dev) {
+> 		phydev->attached_dev = dev;
+> 		dev->phydev = phydev;
 > 
-> The attached_dev link is created under each PHY's own mdio device kobject.
-> Several PHYs behind the same mux therefore can't collide on it. Only the
-> netdev side "phydev" link can conflict.
-> 
-> Later in the series, phy_mux_attach() calls phy_mux_port_bind_phy(), which
-> sets phydev->mux_port, and then calls phy_attach_direct():
-> 
->     ret = phy_mux_port_bind_phy(port);
+> 		if (phydev->sfp_bus_attached)
+> 			dev->sfp_bus = phydev->sfp_bus;
 >     ...
->     ret = phy_attach_direct(dev, port->phydev, phy_flags,
->                             port->interface);
+> }
 > 
-> phy_attach_direct() still sets phydev->attached_dev = dev and adds the PHY
-> to the link topology. Every mux PHY is attached to the netdev, but
-> /sys/class/mdio_bus/<bus>/<device>/attached_dev is never created for any
-> of them.
+> The sysfs link creation is skipped when phydev->mux_port is set, but
+> this assignment is not. phy_mux_attach() then resets dev->phydev to
+> NULL and leaves dev->sfp_bus as it is.
 > 
-> Documentation/ABI/testing/sysfs-class-net-phydev describes attached_dev as
-> a symbolic link to the network device this PHY device is attached to. It
-> makes no exception for muxes. The phydev entry in
-> Documentation/ABI/testing/sysfs-class-net doesn't mention the mux case
-> either.
-> 
-> Skipping the netdev side phydev link seems fine, because phy_mux_attach()
-> sets dev->phydev = NULL anyway.
-> 
-> Would it make sense to keep creating attached_dev for mux PHYs and only
-> skip the netdev side link? If not, could the exception be documented in
-> the ABI files?
+> Suppose one of the muxed PHYs has its own SFP cage, through an sfp
+> property handled by phy_sfp_probe() as on 88E1510, 88X3310 or QCA807x.
+> Attaching the mux then overwrites whatever dev->sfp_bus already held.
+> That could be the mux SFP cage that phylink_register_mux_sfp() sets up
+> later in the series, or another muxed PHY's cage.
 
-True yeah, I can adddress that, so in sysfs :
+So,
+          /--- SFP
+MAC --- MUX
+          \--- PHY --- SFP
 
- - phydev's attached_dev stays
- - netdev's phydev disapears.
+This is creative, we don't handle that no.
+
+> [ ... ]
+
+> [Severity: Medium]
+> phy_mux_detach() clears mux->pops, mux->parent_priv, mux->netdev and the
+> per-port attached state without taking or asserting any lock.
+> phy_mux_attach() writes these fields under phy_mux_mutex. The
+> check-then-call on them in phy_mux_unregister() below holds only rtnl.
+> 
+> Suppose a parent calls phy_mux_detach() without rtnl while the mux driver
+> is being unbound. Could that race with phy_mux_unregister() and cause a
+> NULL mux->pops dereference, or a double phy_detach()/put_device() on the
+> muxed PHYs?
+
+I can add an ASSERT_RTNL here ye
+
+
+
+> [Severity: Medium]
+> Is the optional pops->detach() the only thing that can undo an attach?
+> phy_mux_attach() treats the ops as optional:
+> 
+>     if (pops && pops->attach)
+>         pops->attach(mux, priv);
+> 
+> fwnode_phy_mux_attach() only returns an int. The parent can therefore
+> only get the mux pointer that phy_mux_detach() needs through
+> pops->attach.
+> 
+> If pops or pops->detach is NULL, or the detach callback does not call
+> phy_mux_detach(), nothing here detaches the PHYs. phy_mux_free() then
+> calls phy_mux_port_destroy() on every port. For ports that still have
+> port->attached set, that only unbinds the PHY and never calls
+> phy_detach():
+> 
+> drivers/net/phy/phy_mux.c:phy_mux_port_destroy() {
+>     ...
+> 	case PHY_MUX_PORT_PHY:
+> 		phy_mux_port_unbind_phy(mux_port);
+> 		fwnode_handle_put(mux_port->fwnode);
+> 		break;
+>     ...
+> }
+> 
+> Would this leak the references taken by phy_attach_direct(), the
+> link_topo entry and mux->devlink? It would also leave
+> phydev->attached_dev pointing at a netdev that may be freed later.
+> 
+> At the end of the series, the only in-tree parent is phylink. It always
+> passes phylink_mux_ops with all callbacks, and phylink_mux_detach()
+> calls phy_mux_detach(). Triggering this would take a caller that misuses
+> the API.
+> 
+> Could phy_mux_attach() reject NULL attach/detach ops with -EINVAL? As an
+> alternative, phy_mux_unregister() could call phy_mux_detach() itself when
+> mux->netdev is still set after the callback.
+> 
+
+This is defensive programming :(
 
 Maxime
 
