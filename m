@@ -2,54 +2,54 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01BBB606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 21:44:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E72F0606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 21:44:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w0EBf099;
-	dkim=pass (2048-bit key) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=oKtqGzit
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MKKCp+tf;
+	dkim=pass (2048-bit key) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=ingnJ4LX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TxEPgJFI9mx1uk6oL8uL6Lq6ytGitlJeTkkklcU6oXc=; b=w0EBf099L2nRvw
-	7GMR/7SGq7ftkNbCJIjTgutveM0xx+lGxvBLzELoNva1nxt74K6BXAgO1alNcOeu/Ul69M4ZdJaqH
-	YXwJx2cUWU8+3snjD7tRNJoCaEiVomPuXEtEvhK7Llq4Gva9UNqicBmg3PVp7BsJI/O543sCApgu8
-	2eqrG439fgwS6EOVK4SOxEIhEL72uB7EPC4pVRX818IWsC8XZ6ArKsdP6XvrAybmqBOXWY9LPlxfw
-	i0nR1km4FDCJhaXQmFIVmW4Y7dhiCfA0ZSY4cJrnE9ZEEloCZBCGIjRLU4uCGnMI1Lw6NdtHQaiXM
-	EIS29vPlj9mgdumlkn9Q==;
+	List-Owner; bh=1hEPIb8B/W0abrQvKDT0g8UcoydjepY4Epzjeo+6NSk=; b=MKKCp+tfQ308bJ
+	cvNepXfamE/q/3TRTflnPh5O2/7UQoIiKwYuuQhZFliH92LAcFHy0hwS5017qXZAyhKFVe5hgtCkZ
+	qNi0rjtNyFtMIwtrrIQxnmTRr9OShIPkOIOAdMKLpJSXQGWmT+Hycgzz6fFLpAyNxJJaeH4dv5HJC
+	zuQ9wN4jlC3Jmam+MDi6lbxjoIr+F7PYnYvnn4DvU1KfBcJKF1NihCvlYLwmNZp/9TyFRo+m2gdfj
+	6Jn2S8LXrls/eCDQw3DyE73hmmVQsIevqYMGdI578J8IiYIPDQdgmjABGwwjQSuLfJmu2SquL+uii
+	VeCv+RWNwq9vBEhxjiYg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaK1Y-000000047NY-0Jsg;
-	Sun, 06 Dec 2026 21:44:00 +0000
+	id 1xaK1d-000000047Ro-38pM;
+	Sun, 06 Dec 2026 21:44:05 +0000
 Received: from xs1.mindbit.ro ([80.86.107.70] helo=mail.mindbit.ro)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaK1R-000000047J2-2M6I
+	id 1xaK1W-000000047Lz-1bNO
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 06 Dec 2026 21:43:54 +0000
+	Sun, 06 Dec 2026 21:43:59 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
-	s=default; t=1796593431;
-	bh=8opAHv6j17wCxoKI0sO1feeYF+Db4IaHSerIMZvKJhA=;
+	s=default; t=1796593436;
+	bh=owrhaiDE0BW7TaFhO2JO6Zqn3Hteefm3qViYfbxdHAU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=oKtqGzitl4tGZYg2deNTccZxVwAEwMMNHP6IRvITQPuRPJ+rWCpXuMR38pMGlISCC
-	 c3ycb8NQcnJPHrjydx5s+f5d/qh8izak0GeXLR/h7w1cULV4TFnbcKHQGXeaLcSvQw
-	 3icuOgIpTp3C7QxD716JDMexKewdw9aO2v6PV+mfAgfS6nB2BhcW/S4mr0BbX+ioHR
-	 mpL2wVf2tgSm2R6i0tVuy69liaDPbM56l241Fi64juf75tcUMgchxu5JiXBNL71W80
-	 DdWI6B4W3b2x5G7YrzcwK5jRTabWJb+PlnfX6xF0nEZupmcuG9jlVkkNETy+zvj2tn
-	 9xkFY7f/F4ysQ==
+	b=ingnJ4LXESH1/UHA0yK5SDLsBe4AGJMJ0t73cH/plmz7H6jKD1MyGHFnAvIKFAarv
+	 X2KDodaDakYaUEcn4TilDAWb1kwcuotiSGrOiji5Reml8Cn8jvoP23310it9GUJUQT
+	 +VXitymHu3jilWeJiiJISHUpPikHy9z5zU45f5qWIC5EyOArsBZwvJpOkOnKDBH3bD
+	 Z9PZzJjGrI2Cvun2Or+QR48FhKp48A5HwY4M16/jL54F+mzZhdVJ9WCrbur3+TbhzV
+	 3GwS8O00ybCD50DHUa5JCQK8fej0dGbc1ufk/nONRJ3BWWJEHQyhgAHsyX0wZmN8DJ
+	 S2db3IOEnpi1w==
 Received: from dog.kanata.rendec.net (pool-174-112-193-187.cpe.net.cable.rogers.com [174.112.193.187])
-	by mail.mindbit.ro (Postfix) with ESMTPSA id A7D361C0638;
-	Sun, 06 Dec 2026 23:43:49 +0200 (EET)
+	by mail.mindbit.ro (Postfix) with ESMTPSA id 6C4C21C03EC;
+	Sun, 06 Dec 2026 23:43:54 +0200 (EET)
 From: Radu Rendec <radu@rendec.net>
-Date: Sun, 06 Dec 2026 16:43:05 -0500
-Subject: [PATCH 3/5] irqchip/ts4800: Use the implicit irq mapping disposal
- on remove
+Date: Sun, 06 Dec 2026 16:43:07 -0500
+Subject: [PATCH 5/5] irqchip/stm32mp-exti: Use
+ devm_irq_domain_create_hierarchy()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-irq-rm-mappings-v1-3-47f61a6ef487@rendec.net>
+Message-Id: <20261206-irq-rm-mappings-v1-5-47f61a6ef487@rendec.net>
 References: <20261206-irq-rm-mappings-v1-0-47f61a6ef487@rendec.net>
 In-Reply-To: <20261206-irq-rm-mappings-v1-0-47f61a6ef487@rendec.net>
 To: Thomas Gleixner <tglx@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
@@ -65,9 +65,8 @@ Cc: linux-kernel@vger.kernel.org, imx@lists.linux.dev,
  linux-stm32@st-md-mailman.stormreply.com, Radu Rendec <radu@rendec.net>
 X-Mailer: b4 0.14.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_134353_788420_05054FD1 
-X-CRM114-Status: UNSURE (   9.78  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261206_134358_607980_41E4BABB 
+X-CRM114-Status: GOOD (  10.19  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -87,42 +86,63 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-irq_domain_remove() can dispose of the active irq mappings automatically
-if a specific domain flag is set; use that instead of open-coding the
-irq mapping disposal.
+Use the new devres-managed sibling of irq_domain_create_hierarchy() and
+avoid calling devm_add_action_or_reset() and implementing a devres
+action handler that just wraps irq_domain_remove().
+
+While at it, pass a domain flag to have the irq mappings disposed of
+automatically on domain removal. Failing to dispose of any active irq
+mappings before removing the domain leaves behind dangling pointers to
+the removed domain structure, as irq_domain_remove() makes no internal
+checks (and this behavior is documented).
 
 Signed-off-by: Radu Rendec <radu@rendec.net>
+Fixes: cfbf9e497094 ("irqchip/stm32: Use a platform driver for stm32mp1-exti device")
 ---
- drivers/irqchip/irq-ts4800.c | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ drivers/irqchip/irq-stm32mp-exti.c | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/irqchip/irq-ts4800.c b/drivers/irqchip/irq-ts4800.c
-index af4b40feb5e6cbc4d3a76a9d236ab3ed7b1f8807..630487849d5411af369099b8e671712e56b491f4 100644
---- a/drivers/irqchip/irq-ts4800.c
-+++ b/drivers/irqchip/irq-ts4800.c
-@@ -129,6 +129,8 @@ static int ts4800_ic_probe(struct platform_device *pdev)
+diff --git a/drivers/irqchip/irq-stm32mp-exti.c b/drivers/irqchip/irq-stm32mp-exti.c
+index a19e91fbd0100f8b230aaab0292f2bdaf497545a..9f50657780e649d51fbd623657eb482f0f30e1e5 100644
+--- a/drivers/irqchip/irq-stm32mp-exti.c
++++ b/drivers/irqchip/irq-stm32mp-exti.c
+@@ -611,13 +611,6 @@ static void stm32mp_exti_check_rif(struct stm32mp_exti_host_data *host_data)
+ 	}
+ }
+ 
+-static void stm32mp_exti_remove_irq(void *data)
+-{
+-	struct irq_domain *domain = data;
+-
+-	irq_domain_remove(domain);
+-}
+-
+ static int stm32mp_exti_probe(struct platform_device *pdev)
+ {
+ 	const struct stm32mp_exti_drv_data *drv_data;
+@@ -681,17 +674,16 @@ static int stm32mp_exti_probe(struct platform_device *pdev)
+ 		return -EINVAL;
+ 	}
+ 
+-	domain = irq_domain_create_hierarchy(parent_domain, 0, drv_data->bank_nr * IRQS_PER_BANK,
+-					     dev_fwnode(dev), &stm32mp_exti_domain_ops, host_data);
++	domain = devm_irq_domain_create_hierarchy(dev, parent_domain,
++						  IRQ_DOMAIN_FLAG_RM_MAPPINGS,
++						  drv_data->bank_nr * IRQS_PER_BANK,
++						  dev_fwnode(dev), &stm32mp_exti_domain_ops,
++						  host_data);
+ 	if (!domain) {
+ 		dev_err(dev, "Could not register exti domain\n");
  		return -ENOMEM;
  	}
  
-+	data->domain->flags |= IRQ_DOMAIN_FLAG_RM_MAPPINGS;
-+
- 	irq_set_chained_handler_and_data(parent_irq,
- 					 ts4800_ic_chained_handle_irq, data);
- 
-@@ -141,13 +143,8 @@ static int ts4800_ic_probe(struct platform_device *pdev)
- static void ts4800_ic_remove(struct platform_device *pdev)
- {
- 	struct ts4800_irq_data *data = platform_get_drvdata(pdev);
--	unsigned int hwirq;
- 
- 	irq_set_chained_handler_and_data(data->parent_irq, NULL, NULL);
+-	ret = devm_add_action_or_reset(dev, stm32mp_exti_remove_irq, domain);
+-	if (ret)
+-		return ret;
 -
--	for (hwirq = 0; hwirq < 8; hwirq++)
--		irq_dispose_mapping(irq_find_mapping(data->domain, hwirq));
--
- 	irq_dispose_mapping(data->parent_irq);
+ 	host_data->dt_has_irqs_desc = of_property_present(np, "interrupts-extended");
  
- 	irq_domain_remove(data->domain);
+ 	return 0;
 
 -- 
 2.47.3
