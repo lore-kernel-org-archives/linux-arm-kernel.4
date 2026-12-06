@@ -2,80 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA965606A33F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 12:24:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F387606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 12:26:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ygzrj9qP;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=AW1rJMM6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IcK6EacD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9kuePAx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=JnYPGZ8BjdqaK3g1qvQIsg4CbML9RcFhXF2QkKTcG3o=; b=Ygzrj9qPtmEI12
-	X/P4mUZZp9bWy95F0bBpfHKgtXu5A4otjG3lUEcGbZSZHIYu5vX5zVyaVHgov/rQ5vGlyy+hc4Qzf
-	FMF6GLeR8TYMfXjnweGx8S6WK0Wk7oLHY7r0J5spLkbWpnzGXbjXCEB6xjWQDjBXRqokhcP7/R8C6
-	biDZ2pixA9Zi2pttN+RfFmEiKmXDIIcplnVlJ1P8VL01SAZRoLW5PfR157a/yTeIRLsMl7ZzN0BM2
-	NB4S8W1Zs1HsPegHu+3zGCyYogwLB/kpJ9J/kQFtWkQxlo4U1ogvo5l3cjecWO3kPXvuZV09WvnxV
-	URdmB+AUwa/cdFr33oCQ==;
+	List-Owner; bh=5ESeKNAuoSjhL5A1/CDuNsQolU7JShoEBEnPZIGcT+8=; b=IcK6EacDjYvrkZ
+	DuZau4FuSkYUZZ0ANfXsOXkBuZyYnzoMlxRh8e9UhtFOD5OKtkJykEqt0aGiLaKe9GSK+TcBaQdi4
+	k5HldaB2hHEk3j5tkhBmqO9Mot04HhUPOiLRXUpxbPgsyE45pMrSBYyFpA4GZC3CgeLPvq8i4Rvdl
+	T993Uh5+vOG/UVQTIl+19dIlex7Q6p1JyEc39cMn916uo/vcue8zYFTHSMrKqXUVf6PHnO77m+OR7
+	VNAV/abnckEOZTRbX7IYg+xVOTWCjp+BlKZ6Q4k+l8ta6Om0C8cqCdJPfbZEAsITO/21CyzxQzzk1
+	2ZlQfZ/6ZQ8yeVhz6eYA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaBHl-00000003Yz0-3aNL;
-	Sun, 06 Dec 2026 12:24:09 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xaBJk-00000003ZAn-0iOH;
+	Sun, 06 Dec 2026 12:26:12 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaBHh-00000003YyB-42bX
+	id 1xaBJj-00000003ZAR-0Lhi
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 06 Dec 2026 12:24:08 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 5E1E71A19A7;
-	Sun,  6 Dec 2026 12:24:00 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 26191604C0;
-	Sun,  6 Dec 2026 12:24:00 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 041A511EA00AE;
-	Sun, 06 Dec 2026 13:23:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796559839; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=JnYPGZ8BjdqaK3g1qvQIsg4CbML9RcFhXF2QkKTcG3o=;
-	b=AW1rJMM6SVL43jEv6YgnIXLKsnlfW5hx6Vqk4vtB5owcYsCOYeZDI4dcJ5nrhfusfD6GBq
-	rYiwipSeyd6ZUE+zG0Q/j8biY1kocS7e2ch0gMGWLYe9isvOShx1QYQA7IlfNebmLs2U8D
-	Lu1ZZn3oXuiJF4kjL9ymbgXOR6gVYDfOPsgv7eMqz3rtVSJMzQUTBrv1gzAMDrZEct3d0v
-	IvP5xId42y5hMct9X48+l3Dg5qezRB6w13v5L1WFWDWDKTXnAPWhBO5VdHFJD0q5ja7buX
-	tFCfOcetcvLXCgKX6us5TTpozvZA8+klO2+W3y841IluyAQyw/E4/zkEw2yVVg==
-Message-ID: <40dbae2a-5ca1-4f04-b48f-a74aeaf11ab1@bootlin.com>
-Date: Sun, 6 Dec 2026 13:23:50 +0100
+	Sun, 06 Dec 2026 12:26:11 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 3A2FE60D90;
+	Sun,  6 Dec 2026 12:26:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E01761F0092B;
+	Sun,  6 Dec 2026 12:26:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796559969;
+	bh=5ESeKNAuoSjhL5A1/CDuNsQolU7JShoEBEnPZIGcT+8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=j9kuePAxMGILiaBkm+EMTXG3X4ed5AuSOSgaxNyT0Z1wWcgbjhERV4DjCKOHZ6eO1
+	 M+W+um6X8OjAGsRw/PZSasRNVa2pFsaY15Jkd4tOepPO5P+8xmwOKT0aVFUFVRcvIT
+	 cmfeaN62sR5QsioYxIjGIN13OKTXSlXIAcYgV46p33q7z2ehaqjlocTRTQfzPS+3DY
+	 HOsUPwyXrE+s+GL+LKGgJ06MyZgpUJo/oSjQG+bC4Nf+KttPAVOLoy6BdxYae7/tKp
+	 lDEPtYgf18nnWI9rMt4Zn2XM+fNKXpW5aX7FWTSDIls7lHzbD1gPDs/rDyL71AWOB3
+	 K/CoOMDObbB0Q==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xaBJf-00000007kYW-1XCz;
+	Sun, 06 Dec 2026 12:26:07 +0000
+From: Marc Zyngier <maz@kernel.org>
+To: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>
+Cc: kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	James Clark <james.clark@linaro.org>
+Subject: Re: [PATCH 0/2] KVM: arm64: Fix PMU counter overflows for non-protected guests in pKVM
+Date: Sun,  6 Dec 2026 12:26:02 +0000
+Message-ID: <179655995031.1548505.13534884686843688816.b4-ty@b4>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261204104911.2797512-1-fuad.tabba@linux.dev>
+References: <20261204104911.2797512-1-fuad.tabba@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: stmmac: keep RXC running for atomic filter
- updates
-To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Cc: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Russell King <linux@armlinux.org.uk>,
- "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
- Jacob Keller <jacob.e.keller@intel.com>, netdev@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-References: <20261205-stmmac-keep-rxc-running-v1-1-35f8cb71cb98@oss.qualcomm.com>
- <ab898725-46fb-4793-82b5-8a9aba269910@bootlin.com>
- <axVP7a_l0kHA3ASk@lore-desk>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <axVP7a_l0kHA3ASk@lore-desk>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_042406_146330_48AB9FE9 
-X-CRM114-Status: GOOD (  16.42  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: oupton@kernel.org, fuad.tabba@linux.dev, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, vdonnefort@google.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, james.clark@linaro.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -86,66 +92,35 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
-
-On 12/6/26 13:07, Lorenzo Bianconi wrote:
->> Hi,
->>
->> On 12/5/26 18:31, Lorenzo Bianconi wrote:
->>> stmmac_phylink_setup() allows the PHY to stop the RX clock in LPI
->>> whenever the platform does not need RXC in LPI and no VLAN features are
->>> advertised. The VLAN feature check was only a proxy for "the driver may
->>> program RXC-dependent registers from atomic context":
->>> stmmac_set_rx_mode() and the VLAN filter callbacks run with bottom
->>> halves disabled and cannot use phylink_rx_clk_stop_block().
->>>
->>> That proxy is fragile because it changes with the advertised offload
->>> set, and it does not cover CONFIG_VLAN_8021Q=n. A filter update while the
->>> link is in LPI with RXC stopped can be lost, leaving the hardware filter
->>> out of sync with the software address lists.
->>>
->>> Since the driver cannot know whether a filter update will happen while
->>> RXC is stopped, keep RXC running and never let the PHY stop it during
->>> LPI. A platform that has verified its filter programming does not need
->>> RXC can restore the power saving in a follow-up with an explicit opt-in.
->>>
->>> STMMAC_FLAG_RX_CLK_RUNS_IN_LPI is now redundant, so remove it and its
->>> qcs404 setting; keeping RXC running everywhere supersedes it.
->>
->> That would introduce some power consumption impacts though no ?
+On Fri, 04 Dec 2026 10:49:09 +0000, Fuad Tabba wrote:
+> A non-protected guest in pKVM loses PMU counter overflows. When a
+> counter overflows, the host sets the counter's bit in its copy of
+> PMOVSSET_EL0, and the next lazy state sync overwrites that copy with the
+> hyp vCPU's stale one. The guest then takes no overflow interrupt, or
+> takes it with the overflow bit clear. Patch 1 leaves the PMU registers
+> out of the sync.
 > 
-> Yes, you are right. I guess this is a trade-off between correctness and
-> simplicity of the fix.
-> If we disable CONFIG_VLAN_8021Q (CONFIG_VLAN_8021Q=n) there are multiple spots
-> (not just ndo_set_rx_mode_async()) where we can access sensible DMA/MAC regs
-> while the RXC clock is gated.
-> I drafted a possible fix in [0] but as you can see it is much more complex :)
-> 
-> Regards,
-> Lorenzo
-> 
-> [0] https://github.com/LorenzoBianconi/net-next/commit/87da83ada7e971e78908ccbd5bbe104b00654124
+> [...]
 
-Quickly looking at it, it's complex but not as bad as I expected, this can be
-a nice series on its own :)
+Applied to fixes, thanks!
 
-It's important we get this right, the RXC thing have been a never ending source
-of problems with dwmac, and we have the plumbing in phylink to deal with that,
-I'd be very happy with this being behind us !
+[1/2] KVM: arm64: Don't copy the PMU registers between the host and hyp vCPU
+      commit: 97224791c1605187493b7957f3629d68b4e7d62a
+[2/2] KVM: arm64: selftests: Test PMU counter overflow in vpmu_counter_access
+      commit: 3c1ee63f6276423a7efb94a931faf080a6ded7df
 
-but hey we know how it goes now, 3 patches in a small series, a few sashiko replies
-and suddently we have a 20-patches backlog...
+Cheers,
 
-Do you feel like sending your more complete change ?
+	M.
+-- 
+Without deviation from the norm, progress is not possible.
 
-Maxime
 
 
