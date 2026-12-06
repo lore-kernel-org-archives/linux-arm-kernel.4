@@ -2,120 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B5A9606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 22:39:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C306606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 22:43:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bvKpC3ek;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j37/wQpu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t2oMuN1i;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GLV/xvKN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=PIh+L0LmzbWb5IaW5PzLq8elNqJILCRG2TJeaMOdDJI=; b=bvKpC3eknXnhMDX83aPr/YwACX
-	uEXK4U1OlnDU58zpuUEUUToyVhQOpQvUMk4qXSBu2IOD5wLdu4l7+COOeECaw8t2sztqbIKixQuXM
-	xsf8AAQmgmxpMAb4sciUM+JVGMzmMIABOr+wJcEbfrwdYQwrU04gFZBzFvWRo1jg3OT1DbZ9BhpqO
-	C7skRK1VGujq/kJ0jq/noskM8SY10RGFA45xfC4GsQp44WkKW94ReXqb6bIwn/v1Bd9e3eMGUAoIw
-	Yu+DXdl1BEB0QAA2zTVpqs4AZh4JRuna+00630KA82yFux0k0A42pbmGRLWq8/XnBdIPL+lF+Z63n
-	5RFOc3kg==;
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=R+Arm+YD8E38aqd6iOnNpbZC1Vmt1pw+zoDyfpsulkU=; b=t2oMuN1iE+28UQ
+	rJO6o/Hw3H9EfqVnPN4YaKFCh7wg3PO833hB2+A/35uMNk6x/SKP3Z0nOo7/oCO4kHJcVD14Ot2e8
+	Odu6Fd4bJzHq5xpyuxKzjAb19LpZQ+TSON6M0fsKWq1dRtGbyemzNIiX6dNS/107kqqxJop1Ft6Bw
+	P6hRSUwh2v2KwfjH4x2sHl7YGTQ7wWOm2Ygy30EZP6qZ+P9s34t5s8g0TXsR3YoHAe6swxfXuBh/R
+	8HvJ/c8Jrq1lKoXl/jcw1M9xYYTyEdQkFYxA3cfPPdLf9L0XksvnevubtQ153zuYfZAA+MTiRvrHg
+	sAzTcyxr3khKsSCgokCg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaKtP-00000004AxQ-2pZr;
-	Sun, 06 Dec 2026 22:39:39 +0000
-Received: from mail-dl1-x1244.google.com ([2607:f8b0:4864:20::1244])
+	id 1xaKxB-00000004B7J-0wiN;
+	Sun, 06 Dec 2026 22:43:33 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaKtM-00000004Ax2-03TX
-	for linux-arm-kernel@lists.infradead.org;
-	Sun, 06 Dec 2026 22:39:37 +0000
-Received: by mail-dl1-x1244.google.com with SMTP id a92af1059eb24-1b5e3f5d4b7so702800c88.0
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 06 Dec 2026 14:39:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796596775; x=1797201575; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PIh+L0LmzbWb5IaW5PzLq8elNqJILCRG2TJeaMOdDJI=;
-        b=j37/wQpumn6idQ89sX1M4x4vU+f92gw3WHWL6WLscJV2A2OPMs/7NUtH1rC6ay5oGr
-         8xuW2oBWcf2OKOdNZVzfSrLPZA162dQSOPC5Sn0F60A4JvsRFlhyT1Gb+Q70nm0jGwzc
-         ISGldwnz5tKOpkuvahGrw7rirWEmvbp9PAvOrZh993YMFDoYnbp/Qnv3qpaapZMYS/O6
-         oqvakKukVlAlTUinbGw3m2EDIrE3uA+s+HBREo+kNhb489bZgpwsO8z4QvPToFfs3mUr
-         GCTZvET+Ryzw7gWlXIQRJmKFWjlxuRkZVPDNq2e7/YHQ1E99pAKJGOpbUJvjfP6oZmYG
-         +0UQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796596775; x=1797201575;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PIh+L0LmzbWb5IaW5PzLq8elNqJILCRG2TJeaMOdDJI=;
-        b=VRQycWrzE+pgza77LnNcUUtv0wcxBdb4dAv0fDAeK7mqTTYwx4cfFziNm9fE6Wwfgw
-         BZRXH80MIQSBh0DiHuPJVGdhanuCEgYIB3Arxndg5YgBgry54Pp1hnlCwDCflmQfpk7v
-         W+ab7HPr5Qp8N2p55JzDSEq9ub0RtDFkenGCFP0/L6+PD1HeNBpOxmSL8/9VqXFVIBeX
-         y8NzCiRjBv/BH5hNRTF9P9scF1sq0oSulKULIH/GVkhLamnhkQ6QvLe2S2L1aL1IZEzE
-         QAbAiLOjJvkLIZOvwKr/V4u+OgWcpkjl3jRugB7Rs51xz7Lq8c1w6h15AqXfc2GQjyWP
-         1mmQ==
-X-Forwarded-Encrypted: i=1; AL+hErGAYPIWrHqctXPgJ0ZbLt6jBgGzj6FWuSlRNDqeXzGAnJraXrSogzUgNDHlG/J8qJpi6t2rbjsjTkJfPFupYkNI@lists.infradead.org
-X-Gm-Message-State: APuU4Z93hDVjkvf5o31lKSY9A8oJYIE7e5pfIZfSbWxRLKgFSuztsjCZ
-	bcyUJhZA/rnaddBxivSJRjXAxRCtil6rg6eNkNiiTzcI7lCSLwdzX7ha
-X-Gm-Gg: AZFdTZeyU9X+WtOlZ4vyLuQNoPE7b3gtPgWVorkfVCH5qqR2b6vdefmeg44FuyFJZjn
-	cCdYqqH941cBkAvgoiE52ztvrjluK0rcvgAAHwzoT0d9B0P2QlrCF7p3vpEah8TqwvmQMMZHU03
-	FrPDKcQgm7ipfQTuuFlRgv+V3P7Xj8NmZilsOH987HjO13SY86RqHNU5IU9lbARS1F2mHqkp/8E
-	c5QW/sABmmpo52qFP93YVFmYSS/wlB0bCQGzHmHlw4HOu8+46ddL4/fSr8iQvpWaNNAI1CFQmtB
-	xjZ9DkqZMltm8kkOodbInK9Vx2i6H5YI5m3x9jTynxT3QY3Z0Zoh5IJL2dFha4MbShzS4Mqqhhj
-	MLmb0i6t+rnCZIkbq0qWkFYBa8++fAJxL6Nrvxa+u/BpkWfCc1cnikkBSC69uXQ3b37YLmbhB4E
-	HuRY6azFHXEUUABVGKKj8g0oBFPJSVPH27xEEodVsCWWQzWZTQ2DS7H5v+xu15ZbayTxHDkzUzW
-	VysEpBEYpggzp07aoMOhC+2BS4XdNOGyLLDpHE14myScLltF7a1Kwwd5IKQ5uKTuTSZFNBSym1g
-	cGEZfTp6kbCCG94u79nltkUTJW+38OuPdQWQME7+2C3qZHA8ndgFPP6qKuKkl37svouoUcDIxUf
-	HlGkFb9XW5Qp229sricIieJTH8jXbhrhaPnKZNI3MbODySzaCcjCSz5r4q+aL0Qkq0UUK9WM6mf
-	8C2mJpF/aIgXmSSofFP3w=
-X-Received: by 2002:a05:701b:4509:10b0:1b5:1a15:5d18 with SMTP id a92af1059eb24-1b5ceda6ecfmr10068068c88.14.1796596774318;
-        Sun, 06 Dec 2026 14:39:34 -0800 (PST)
-Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642e254sm29923884c88.4.2026.12.06.14.39.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 14:39:34 -0800 (PST)
-From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-To: Paolo Abeni <pabeni@redhat.com>,
-	bui duc phuc <phucduc.bui@gmail.com>,
-	Li Youhong <liyouhong@kylinos.cn>,
-	Frank Li <Frank.Li@nxp.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Rosen Penev <rosenp@gmail.com>,
-	Marek Vasut <marex@nabladev.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
-	Danilo Krummrich <dakr@kernel.org>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
-	netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-stm32@st-md-mailman.stormreply.com
-Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Marcin Wojtas <marcin.s.wojtas@gmail.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Vladimir Zapolskiy <vz@mleia.com>,
-	Simon Horman <horms@kernel.org>
-Subject: [PATCH] net: ethernet: replace GPLv2 license headers with SPDX-License-Identifier
-Date: Sun,  6 Dec 2026 14:27:49 -0800
-Message-ID: <20261206222830.341855-1-enelsonmoore@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	id 1xaKx9-00000004B7A-2Zn6;
+	Sun, 06 Dec 2026 22:43:31 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 0BFFE4342F;
+	Sun,  6 Dec 2026 22:43:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3B0B1F0092B;
+	Sun,  6 Dec 2026 22:43:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796597010;
+	bh=R+Arm+YD8E38aqd6iOnNpbZC1Vmt1pw+zoDyfpsulkU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=GLV/xvKN+NejAhCprRhUKGM0fBABmmW5QqFC+LFHERdxfrL1xClG2UxZ3EPjxpLPW
+	 IyHDBxCAPSQVP8jIf3qkP9Y5QtJGfF02Bd83uQcGRBu+jmIbVpBJojMhLiHL+fL8kE
+	 N8uDopTtw7opRJ7tcgTeXADoJKZBYM72jEP2S7/n9jFe5G5K0H4dvKXICxCaEdFSip
+	 cxh+CsablGdwfjoYcnoE9zLusrNAaslYzYbMbOUGxdslEUTb3m4MEhQfEkHf/rakjU
+	 biQoUDtHa/GJy5/7f54wXk9S6Qi/Q1Ehf0S3fMO80lcAJ3rA/b/JW/EYQcuXP1nqA6
+	 l10OpIynNKL4w==
+Date: Sun, 6 Dec 2026 22:43:23 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Arnav Kapoor <kapoorarnav43@gmail.com>
+Cc: akshatrawat095@gmail.com, David Lechner <dlechner@baylibre.com>, Nuno Sa
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Heiko Stuebner
+ <heiko@sntech.de>, linux-iio@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] iio: adc: rockchip_saradc: disable vref on resume
+ failure
+Message-ID: <20261206224323.2efe3caa@jic23-hlaptop>
+In-Reply-To: <20261204202812.1049983-1-kapoorarnav43@gmail.com>
+References: <20261204111238.425-1-akshatrawat095@gmail.com>
+	<20261204202812.1049983-1-kapoorarnav43@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_143936_072352_3F0CD1C9 
-X-CRM114-Status: GOOD (  12.19  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -126,335 +71,65 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_2 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Many Ethernet-related files in contain GPLv2 boilerplate text in their
-header comments. Replace this text with SPDX-License-Identifier
-comments. Also take the opportunity to remove the file path from the
-header of one file, which is bad form, and fix a small formatting issue.
+On Sat,  5 Dec 2026 01:58:07 +0530
+Arnav Kapoor <kapoorarnav43@gmail.com> wrote:
 
-These changes were largely scripted.
+> On Fri, Dec 04, 2026 at 11:12:37AM +0000, Akshat Rawat wrote:
+> > In rockchip_saradc_resume(), info->vref is enabled before preparing and
+> > enabling info->pclk and info->clk. If enabling either clock fails, the
+> > error paths return without disabling info->vref, leaving its enable
+> > count unbalanced.  
+> 
+> I'm not sure the count is unbalanced today. probe() doesn't release
+> vref or the clocks in a remove() callback; it hands them to devm:
+> vref to devm_add_action_or_reset(rockchip_saradc_regulator_disable)
+> and the clocks to devm_clk_get_enabled(). So with the current code,
+> after a failed resume:
+> 
+>   probe:          vref enabled (1)
+>   suspend:        vref disabled (0)
+>   resume:         vref enabled (1), pclk fails, return
+>   unbind (devm):  regulator_disable() -> 0, balanced
+> 
+> With this patch the error path drops vref to 0, and the devm action
+> then disables it a second time on unbind, which the regulator core
+> warns about as an unbalanced disable. pclk already behaves like this
+> since 560c6b914c6e ("iio: adc: rockchip_saradc: fix missing
+> clk_disable_unprepare() on error in rockchip_saradc_resume"), which
+> predates the devm_clk_get_enabled() conversion. A following suspend
+> would likewise disable all three again.
+> 
+> So whether resume should unwind at all here seems to be a question of
+> what state the driver assumes after a failed resume. Jonathan, do you
+> have a preference? If unwinding is wanted, I think the commit message
+> should say that it trades the leftover enable for a double disable at
+> unbind (or the devm teardown would need to know resume failed).
 
-Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
----
- drivers/net/ethernet/allwinner/sun4i-emac.c         | 5 +----
- drivers/net/ethernet/allwinner/sun4i-emac.h         | 5 +----
- drivers/net/ethernet/freescale/fec_mpc52xx.c        | 6 +-----
- drivers/net/ethernet/freescale/fec_mpc52xx.h        | 8 ++------
- drivers/net/ethernet/freescale/fec_mpc52xx_phy.c    | 5 +----
- drivers/net/ethernet/freescale/xgmac_mdio.c         | 5 +----
- drivers/net/ethernet/marvell/mvmdio.c               | 5 +----
- drivers/net/ethernet/marvell/mvneta.c               | 5 +----
- drivers/net/ethernet/marvell/mvneta_bm.c            | 5 +----
- drivers/net/ethernet/marvell/mvneta_bm.h            | 5 +----
- drivers/net/ethernet/moxa/moxart_ether.c            | 5 +----
- drivers/net/ethernet/moxa/moxart_ether.h            | 5 +----
- drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c | 5 +----
- drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c | 5 +----
- include/linux/davinci_emac.h                        | 7 +++----
- 15 files changed, 18 insertions(+), 63 deletions(-)
+We should balance in resume. Once that fails suspend is not called on
+a later suspend path, but resume I believe can be called again.
+Thus we'd get an extra resume.
 
-diff --git a/drivers/net/ethernet/allwinner/sun4i-emac.c b/drivers/net/ethernet/allwinner/sun4i-emac.c
-index 09b2abdfc9e8..35a8e4dcea5e 100644
---- a/drivers/net/ethernet/allwinner/sun4i-emac.c
-+++ b/drivers/net/ethernet/allwinner/sun4i-emac.c
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Allwinner EMAC Fast Ethernet driver for Linux.
-  *
-@@ -6,10 +7,6 @@
-  *
-  * Based on the Linux driver provided by Allwinner:
-  * Copyright (C) 1997  Sten Wang
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/clk.h>
-diff --git a/drivers/net/ethernet/allwinner/sun4i-emac.h b/drivers/net/ethernet/allwinner/sun4i-emac.h
-index 90bd9ad77607..930b205d6ff8 100644
---- a/drivers/net/ethernet/allwinner/sun4i-emac.h
-+++ b/drivers/net/ethernet/allwinner/sun4i-emac.h
-@@ -1,3 +1,4 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
- /*
-  * Allwinner EMAC Fast Ethernet driver for Linux.
-  *
-@@ -6,10 +7,6 @@
-  *
-  * Based on the Linux driver provided by Allwinner:
-  * Copyright (C) 1997  Sten Wang
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #ifndef _SUN4I_EMAC_H_
-diff --git a/drivers/net/ethernet/freescale/fec_mpc52xx.c b/drivers/net/ethernet/freescale/fec_mpc52xx.c
-index 5188551add0b..1a39ede8a1a5 100644
---- a/drivers/net/ethernet/freescale/fec_mpc52xx.c
-+++ b/drivers/net/ethernet/freescale/fec_mpc52xx.c
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Driver for the MPC5200 Fast Ethernet Controller
-  *
-@@ -7,11 +8,6 @@
-  * Copyright (C) 2007  Domen Puncer, Telargo, Inc.
-  * Copyright (C) 2007  Sylvain Munaut <tnt@246tNt.com>
-  * Copyright (C) 2003-2004  MontaVista, Software, Inc.
-- *
-- * This file is licensed under the terms of the GNU General Public License
-- * version 2. This program is licensed "as is" without any warranty of any
-- * kind, whether express or implied.
-- *
-  */
- 
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-diff --git a/drivers/net/ethernet/freescale/fec_mpc52xx.h b/drivers/net/ethernet/freescale/fec_mpc52xx.h
-index 10afa54dd062..b415e5a75746 100644
---- a/drivers/net/ethernet/freescale/fec_mpc52xx.h
-+++ b/drivers/net/ethernet/freescale/fec_mpc52xx.h
-@@ -1,14 +1,10 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
- /*
-- * drivers/net/ethernet/freescale/fec_mpc52xx.h
-- *
-  * Driver for the MPC5200 Fast Ethernet Controller
-  *
-  * Author: Dale Farnsworth <dfarnsworth@mvista.com>
-  *
-- * 2003-2004 (c) MontaVista, Software, Inc.  This file is licensed under
-- * the terms of the GNU General Public License version 2.  This program
-- * is licensed "as is" without any warranty of any kind, whether express
-- * or implied.
-+ * 2003-2004 (c) MontaVista, Software, Inc.
-  */
- 
- #ifndef __DRIVERS_NET_MPC52XX_FEC_H__
-diff --git a/drivers/net/ethernet/freescale/fec_mpc52xx_phy.c b/drivers/net/ethernet/freescale/fec_mpc52xx_phy.c
-index e25111bcbf16..0d96644755ca 100644
---- a/drivers/net/ethernet/freescale/fec_mpc52xx_phy.c
-+++ b/drivers/net/ethernet/freescale/fec_mpc52xx_phy.c
-@@ -1,12 +1,9 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Driver for the MPC5200 Fast Ethernet Controller - MDIO bus driver
-  *
-  * Copyright (C) 2007  Domen Puncer, Telargo, Inc.
-  * Copyright (C) 2008  Wolfram Sang, Pengutronix
-- *
-- * This file is licensed under the terms of the GNU General Public License
-- * version 2. This program is licensed "as is" without any warranty of any
-- * kind, whether express or implied.
-  */
- 
- #include <linux/kernel.h>
-diff --git a/drivers/net/ethernet/freescale/xgmac_mdio.c b/drivers/net/ethernet/freescale/xgmac_mdio.c
-index c7df63305068..7096856d96c9 100644
---- a/drivers/net/ethernet/freescale/xgmac_mdio.c
-+++ b/drivers/net/ethernet/freescale/xgmac_mdio.c
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * QorIQ 10G MDIO Controller
-  *
-@@ -6,10 +7,6 @@
-  *
-  * Authors: Andy Fleming <afleming@freescale.com>
-  *          Timur Tabi <timur@freescale.com>
-- *
-- * This file is licensed under the terms of the GNU General Public License
-- * version 2.  This program is licensed "as is" without any warranty of any
-- * kind, whether express or implied.
-  */
- 
- #include <linux/acpi.h>
-diff --git a/drivers/net/ethernet/marvell/mvmdio.c b/drivers/net/ethernet/marvell/mvmdio.c
-index d59cf332d1ec..87e8481c1b44 100644
---- a/drivers/net/ethernet/marvell/mvmdio.c
-+++ b/drivers/net/ethernet/marvell/mvmdio.c
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Driver for the MDIO interface of Marvell network interfaces.
-  *
-@@ -11,10 +12,6 @@
-  * Copyright (C) 2012 Marvell
-  *
-  * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/acpi.h>
-diff --git a/drivers/net/ethernet/marvell/mvneta.c b/drivers/net/ethernet/marvell/mvneta.c
-index 915c4c35364a..de7102fd2c86 100644
---- a/drivers/net/ethernet/marvell/mvneta.c
-+++ b/drivers/net/ethernet/marvell/mvneta.c
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Driver for Marvell NETA network card for Armada XP and Armada 370 SoCs.
-  *
-@@ -5,10 +6,6 @@
-  *
-  * Rami Rosen <rosenr@marvell.com>
-  * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/clk.h>
-diff --git a/drivers/net/ethernet/marvell/mvneta_bm.c b/drivers/net/ethernet/marvell/mvneta_bm.c
-index 41d654041939..a600c406cf9c 100644
---- a/drivers/net/ethernet/marvell/mvneta_bm.c
-+++ b/drivers/net/ethernet/marvell/mvneta_bm.c
-@@ -1,13 +1,10 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Driver for Marvell NETA network controller Buffer Manager.
-  *
-  * Copyright (C) 2015 Marvell
-  *
-  * Marcin Wojtas <mw@semihalf.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/clk.h>
-diff --git a/drivers/net/ethernet/marvell/mvneta_bm.h b/drivers/net/ethernet/marvell/mvneta_bm.h
-index 57ac039df6f7..411b53475150 100644
---- a/drivers/net/ethernet/marvell/mvneta_bm.h
-+++ b/drivers/net/ethernet/marvell/mvneta_bm.h
-@@ -1,13 +1,10 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
- /*
-  * Driver for Marvell NETA network controller Buffer Manager.
-  *
-  * Copyright (C) 2015 Marvell
-  *
-  * Marcin Wojtas <mw@semihalf.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #ifndef _MVNETA_BM_H_
-diff --git a/drivers/net/ethernet/moxa/moxart_ether.c b/drivers/net/ethernet/moxa/moxart_ether.c
-index 8bd60168624a..f2438e641bab 100644
---- a/drivers/net/ethernet/moxa/moxart_ether.c
-+++ b/drivers/net/ethernet/moxa/moxart_ether.c
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /* MOXA ART Ethernet (RTL8201CP) driver.
-  *
-  * Copyright (C) 2013 Jonas Jensen
-@@ -6,10 +7,6 @@
-  *
-  * Based on code from
-  * Moxa Technology Co., Ltd. <www.moxa.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/module.h>
-diff --git a/drivers/net/ethernet/moxa/moxart_ether.h b/drivers/net/ethernet/moxa/moxart_ether.h
-index bf4c3029cd0c..f066f91175cd 100644
---- a/drivers/net/ethernet/moxa/moxart_ether.h
-+++ b/drivers/net/ethernet/moxa/moxart_ether.h
-@@ -1,3 +1,4 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
- /* MOXA ART Ethernet (RTL8201CP) driver.
-  *
-  * Copyright (C) 2013 Jonas Jensen
-@@ -6,10 +7,6 @@
-  *
-  * Based on code from
-  * Moxa Technology Co., Ltd. <www.moxa.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #ifndef _MOXART_ETHERNET_H
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c
-index b9218c07eb6b..0b5a416bb8cd 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c
-@@ -1,12 +1,9 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Generic DWMAC platform driver
-  *
-  * Copyright (C) 2007-2011  STMicroelectronics Ltd
-  * Copyright (C) 2015 Joachim Eastwood <manabian@gmail.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/module.h>
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c
-index c68d7de1f8ac..af513778e04c 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c
-@@ -1,11 +1,8 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * DWMAC glue for NXP LPC18xx/LPC43xx Ethernet
-  *
-  * Copyright (C) 2015 Joachim Eastwood <manabian@gmail.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/mfd/syscon.h>
-diff --git a/include/linux/davinci_emac.h b/include/linux/davinci_emac.h
-index 28e6cf1356da..9cdee42f2998 100644
---- a/include/linux/davinci_emac.h
-+++ b/include/linux/davinci_emac.h
-@@ -1,13 +1,12 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
- /*
-  * TI DaVinci EMAC platform support
-  *
-  * Author: Kevin Hilman, Deep Root Systems, LLC
-  *
-- * 2007 (c) Deep Root Systems, LLC. This file is licensed under
-- * the terms of the GNU General Public License version 2. This program
-- * is licensed "as is" without any warranty of any kind, whether express
-- * or implied.
-+ * 2007 (c) Deep Root Systems, LLC.
-  */
-+
- #ifndef _LINUX_DAVINCI_EMAC_H
- #define _LINUX_DAVINCI_EMAC_H
- 
--- 
-2.43.0
+If we happen to get a failure in the resume just before a remove, then
+indeed we'll get an underflow.  I'm not that bothered about pretty
+handling for that failure path.  IIRC it's not fatal, we just get
+some error prints from the regulator framework.
+
+Things get messier for runtime pm, but here it's suspend and resume
+only.
+
+Jonathan
+
+
+
+
+
 
 
