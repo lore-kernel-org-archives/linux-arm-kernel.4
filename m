@@ -2,118 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DFBE606A324
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 11:17:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BEE1606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 11:48:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FiLMJb35;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZEvnvfN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fi93kaAO;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eH5bFl6E
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=W+nW8JSSE/KiALuFe2AScsd83TTRKbl1YpegFWaLhFA=; b=FiLMJb35MZ24Zi99SF6rh3haCK
-	BJvEg0k57DHC/M15Jw6KpEhz5ou9MYcPHoXZDz0qBXAMhaGVP6Aj5+g2kEM+oxZdIg1r3GeO7HINR
-	NEkLaNxIuSjxufd6n41oziy78mpuw+nVsmeevUh+d7Pdim14LT7zyTcsEkXpnJM5TGw64lUueyL5G
-	S7wR+tAtQbmV9Li5VsdBoUf6yUKiwmov+acymdZlYB8c2hwbjyZ/5XyEoJY554sNXMU2YcVc2B+Q8
-	S0Pmz+D++4KG252THNfemmCqtkV8UgbX8hspR00mTHwILXfc/l3Wdbf1J7IXszQ/em4mRxCiYDDZS
-	fx+Q5QIQ==;
+	bh=/tjPV1TJwe/yznhlXKYtgL63Qo0pdV2R0LTSLXN9wT8=; b=fi93kaAOk6rXkS3WfYB+eADODo
+	tDNHhlsqjBTO3M1fkLj2eiaZdGfQJSTvtts6JV88GwufRnjYeNEFjkUaPkyMCwF1XVWQEAIM9PEWT
+	Et820cJ38AFn71dG3isjCUDhZlYiy2gxCBXmhK7ZuZSLphL/FAutlc+1QfO6cV7ydmBAnSTMVqC2u
+	u3keODYWV8X0Mz9+0MK5rVWA/JkxL17LLQnJBliAqvubHCqSb8VWr5Rcw0eq1UApJMIuZqRNGhw+4
+	FK/PTj5PzxNM+TD6hTos3YoC8g26z2Wh1I4ic4Cd8domQVxMAcLg8c8bx2V3elbyrKYi37JtNxT7D
+	9xfYVIBg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaAF4-00000003VR0-3kZA;
-	Sun, 06 Dec 2026 11:17:18 +0000
+	id 1xaAip-00000003Xyc-14rz;
+	Sun, 06 Dec 2026 11:48:03 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaAF4-00000003VQS-0RhK;
-	Sun, 06 Dec 2026 11:17:18 +0000
+	id 1xaAin-00000003XyT-37qt
+	for linux-arm-kernel@lists.infradead.org;
+	Sun, 06 Dec 2026 11:48:01 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9042541853;
-	Sun,  6 Dec 2026 11:17:17 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796555837;
-	b=QV1mt4n6gzarVzS2zKgO/fqKtCG7jde3i0zUYyjzzz7PfnXeZIM8/CtDoJzL+wBzoptE
-	 erikUfXoxBGEGRGS/ZqalF0SqFygU+Gei5bPw7Kz1X4jVuXfhLwIpaRJszGtzLVc9A0yp
-	 0BZYz0tst9pICdgB7X0UtlNDc/bihpzvU+UBnzKnwkezYDcMIyAnxDzXgzdBxm1kkkXco
-	 BcxgHZDWO1FieRf/UCzQiLzwPxN/FXfelcBbzdIvCb0vo/LWXvCurkS0ectK71lyBB2VA
-	 ieFvQkM5fJkXUkIxjRygKoLDh07bb38PorXhgxqPMuvyNK3AmjjIR/6G3iZ4M4l620w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796555837;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=W+nW8JSSE/KiALuFe2AScsd83TTRKbl1YpegFWaLhFA=;
-	b=jHfnHF+y3OrPpk/71eAw7fYG/sshaaj/1WfjGpiSzE9YBZ12pyMyXoTJkNVBFUeawDg6
-	 Gcp+Ju4mQb7e3zVH3NFuzo2wKuhgrLiTW9NsDxyfZlu3HqGn2lb6t2a2NK8pIN7zXteZe
-	 wf34ipmaoaQ3umCzpNvJlYr8qvcyuF6/CFdlTZvpauuLfVS3jhD4Tw8+xDIRoNIQepqMa
-	 VcFhimdUnpHZmKID/z6PtTD7vZjdUKtGIF7Fkb8XO8jOqMejHlDzeLL0cJbI3QhKaehRo
-	 RSBr7B9Bi+8eOU0ZbzADX41byXB8fZ+jI2iR4KlRzNBsbePSJtMu8GD/RDZ8K2khIMA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D62FC1F00A10;
-	Sun,  6 Dec 2026 11:17:16 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2F6E844880;
+	Sun,  6 Dec 2026 11:48:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D82E1F0092B;
+	Sun,  6 Dec 2026 11:48:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796555837;
-	bh=W+nW8JSSE/KiALuFe2AScsd83TTRKbl1YpegFWaLhFA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=PZEvnvfNbmfrtmgJF+l7vnL0/NfiwO7YvMkfStfCECevFv0XoYoxgIKnklIe4SVUJ
-	 kOYVhAglmOe5TypCRlGAxANO0GoBLamsoKO6w69EY3twnm2oL8ZbXMZ5DFk118x3dJ
-	 eA+ojlarnaUzZ7tDg+Jw8A3gHzlI9F1joKYBbz6l9+ybq0VD1wErHoK55Fn7YVOiHN
-	 /X1gCZMrBNkSGEHB8p8qW6dlp++he/JBFhKjExiZT6MU3lhENr0KA/2LnZmLm4WJoK
-	 I5OGD+Qf8vFTmCjvXlTaAIp4XWRLFO2P1NxWgBK7n2aK1woVWZh30IFe0g1IOaAfRY
-	 Nou3BHa69T0qw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5E5C350744;
-	Sun,  6 Dec 2026 11:17:16 +0000 (UTC)
-From: Chiyuki Akatsuki via B4 Relay <devnull+thesnowfield.sakurapi.org@kernel.org>
-Date: Sun, 06 Dec 2026 19:17:12 +0800
-Subject: [PATCH 3/3] arm64: dts: rockchip: Add VOP and LCDC pinctrl to
- RK3308
+	s=k20260515; t=1796557681;
+	bh=/tjPV1TJwe/yznhlXKYtgL63Qo0pdV2R0LTSLXN9wT8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=eH5bFl6EpdAiiVh1EOhTV4+sWdy57lWfsgGs6rQASK1j5Jkywe0QY8wJE6+Zkx/hD
+	 bk6P6m6b4c9yRy8YVFVK7bTAAtmTZlSHfIU7TW8skQJgblHbhY4gP9WMJ1i7x0rqGs
+	 NhoSSTgcieTf2CeGhEJiYyiP832eZnU6QczO8Z+N7f3xG7+zmGfVHVwzpHUEXlhnDe
+	 ORJu4Xe8CpoELRXRq5y0MLKICTI5/fh+bqC4fOK0imWkeg1XzxXqjI3TWsxP4bCK9n
+	 IRgliM9ZOVZx3dE9BwZgppqNSFxpkeGgpsboy3gE39c11WAolBYMi/DdxgfmrVoSV3
+	 UVCsYC6cmg/eg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xaAik-00000007kCw-21a2;
+	Sun, 06 Dec 2026 11:47:58 +0000
+Date: Sun, 06 Dec 2026 11:47:57 +0000
+Message-ID: <86mrqiwryq.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Dan Carpenter <dan@pereq.eu>
+Cc: Oliver Upton <oupton@kernel.org>,	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,	Zenghui Yu
+ <yuzenghui@huawei.com>,	Catalin Marinas <catalin.marinas@arm.com>,	Will
+ Deacon <will@kernel.org>,	Mark Rutland <mark.rutland@arm.com>,	Marcelo
+ Tosatti <mtosatti@redhat.com>,	Rusty Russell <rusty@rustcorp.com.au>,	James
+ Morse <james.morse@arm.com>,	Eric Auger <eric.auger@redhat.com>,	Sebastian
+ Ott <sebott@redhat.com>,	Paolo Bonzini <pbonzini@redhat.com>,	Sean
+ Christopherson <seanjc@google.com>,	Shuah Khan <shuah@kernel.org>,	Karthik
+ Bhargavan <karthik@pereq.eu>,	=?UTF-8?B?Q2zDqW1lbnQ=?= Blaudeau
+ <clement@cryspen.com>,	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,	linux-kernel@vger.kernel.org,	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,	stable@vger.kernel.org
+Subject: Re: [PATCH v4 3/9] KVM: arm64: Reset SP_EL1, ELR_EL1 and SPSR_EL1 when resetting a vcpu
+In-Reply-To: <20261204-double_exception_v4-v4-3-523921511673@pereq.eu>
+References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
+	<20261204-double_exception_v4-v4-3-523921511673@pereq.eu>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-b4-rk3308-vop-v1-3-f686c327e0e7@sakurapi.org>
-References: <20261206-b4-rk3308-vop-v1-0-f686c327e0e7@sakurapi.org>
-In-Reply-To: <20261206-b4-rk3308-vop-v1-0-f686c327e0e7@sakurapi.org>
-To: Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
- Damon Ding <damon.ding@rock-chips.com>
-Cc: Yuanpai Zhang <ssp97@sakurapi.org>, dri-devel@lists.freedesktop.org, 
- devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Chiyuki Akatsuki <thesnowfield@sakurapi.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3750;
- i=thesnowfield@sakurapi.org; h=from:subject:message-id;
- bh=Z5dX/e8HQHEJItTeFEhDHVjpAd4S+pfQN1pXfdVG4qw=;
- b=owEBbQKS/ZANAwAKAf0QWRfOSKdCAcsmYgBrFUQ5TGvBmHxuQa75voZjBEznzMn09F3o/sAtB
- ULZnqV6Q4aJAjMEAAEKAB0WIQTMQFercuRbcSOsU3v9EFkXzkinQgUCaxVEOQAKCRD9EFkXzkin
- QjSlD/0ed3tSK2p0hHyLtZg8SQI00GwTtP82q6kKG1v189JuhZbtrJS3QBq800WV+h+7TWkBMBY
- QKdG6wLOqHaaXhGnut+rrb+vhlStQ3ImxAIvJ+vVtQFp+FVB3L1JqRhswdIjdndcqwaBCCo3Mqi
- Am3r5Kntk2Ch3ZFWm7XKXEV2ro3U/8IqDGrJVRmcX8EpvV0HUEkVyAJkVY+CasCgI0HMW+aya0Y
- aSZUx/I+4rxe6CvT5szwG5Q4RXHD857/W3Wue7YqOKetYzxUJj2RywWSMEMlNDEkKITY35T7fT4
- Nx4nAdn3nF5K5+VNB5glWhRYgPPBDKP7MU/MY9007WGWfCZfb5OZDggcbKrh4LP3///pEH6B740
- OA3M2zkn/YKcDKYmoC6/wc7OCvra23a2SEmR3F5ZJeC576D0v5aA0LE9SdPrBWOmHXKwMatGztW
- u5tB4+ovFkji2vaP50AGY4N/PeYD018eDR8/DOh4goMtVy3IFJMhHo6ZQ4hae2k9nIx603NnE/a
- OSCPXvdI8lBsiv30J575jdibOAD4iEU0j0m+uw7aXQuVUt7ny6tkUPY0wzswPg7f4EsQXQsPJpM
- JUdE1cSYxeZ9qwku2mvMuJY6s3pAWgkuAr6L8uVjt+B6QT8y8bYYaDG8RiT6Bj2qRTR+Z2PJzwc
- gTPiiUgAhMRhFbg==
-X-Developer-Key: i=thesnowfield@sakurapi.org; a=openpgp;
- fpr=CC4057AB72E45B7123AC537BFD105917CE48A742
-X-Endpoint-Received: by B4 Relay for thesnowfield@sakurapi.org/default with
- auth_id=1762
-X-Original-From: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: dan@pereq.eu, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, mtosatti@redhat.com, rusty@rustcorp.com.au, james.morse@arm.com, eric.auger@redhat.com, sebott@redhat.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, karthik@pereq.eu, clement@cryspen.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -123,158 +90,81 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: thesnowfield@sakurapi.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
+On Fri, 04 Dec 2026 08:48:07 +0000,
+Dan Carpenter <dan@pereq.eu> wrote:
+> 
+> Resetting a vcpu keeps the old values of SP_EL1, ELR_EL1 and SPSR_EL1.
+> Commit e47c2055c68e ("KVM: arm64: Make struct kvm_regs userspace-only")
+> changed the reset to only clear the general purpose registers, SP, PC
+> and PSTATE, and later commits moved these three registers to the system
+> register array without a reset value.  Commit 85d703746154 ("KVM: arm64:
+> Fully zero the vcpu state on reset") fixed the FP registers and the
+> 32-bit SPSRs the same commit missed, but not these three.
+> 
+> The impact is that the guest that boots next can read the previous
+> kernel's stack pointer and exception return address.  KVM_GET_ONE_REG
+> also returns the old values to userspace, and a rebooted VM doesn't
+> start in the same state as a new one.
+> 
+> Zero them in kvm_reset_vcpu_core(), which pkvm_reset_vcpu() also uses
+> when a protected vcpu is turned on with PSCI CPU_ON.
+> 
+> Fixes: e47c2055c68e ("KVM: arm64: Make struct kvm_regs userspace-only")
+> Fixes: 9d4ec80be2eb ("KVM: arm64: Handle PSCI calls for protected VMs at EL2")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
+> Signed-off-by: Dan Carpenter <dan@pereq.eu>
+> ---
+> v4: Drop the "NULL on s390" comment (Steffen Eiden)
+> v3: Suzuki K Poulose pointed out this should be done in
+>     kvm_reset_vcpu_core() instead of kvm_reset_vcpu().
+> v2: new patch
+> ---
+>  arch/arm64/include/asm/kvm_emulate.h | 7 +++++++
+>  1 file changed, 7 insertions(+)
+> 
+> diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
+> index 2d7c82cfb8a4..b66689818515 100644
+> --- a/arch/arm64/include/asm/kvm_emulate.h
+> +++ b/arch/arm64/include/asm/kvm_emulate.h
+> @@ -777,6 +777,8 @@ static inline void kvm_reset_fpsimd(struct kvm_vcpu *vcpu)
+>  /* Reset a vcpu's core registers. */
+>  static inline void kvm_reset_vcpu_core(struct kvm_vcpu *vcpu)
+>  {
+> +	u64 *elr_el1 = __ctxt_sys_reg(&vcpu->arch.ctxt, ELR_EL1);
+> +	u64 *spsr_el1 = __ctxt_sys_reg(&vcpu->arch.ctxt, SPSR_EL1);
+>  	u32 pstate;
+>  
+>  	if (vcpu_el1_is_32bit(vcpu))
+> @@ -790,6 +792,11 @@ static inline void kvm_reset_vcpu_core(struct kvm_vcpu *vcpu)
+>  	memset(vcpu_gp_regs(vcpu), 0, sizeof(vcpu_gp_regs(vcpu)));
+>  	*vcpu_pc(vcpu) = 0;
+>  	*vcpu_sp_el0(vcpu) = 0;
+> +	*vcpu_sp_el1(vcpu) = 0;
+> +	if (elr_el1)
+> +		*elr_el1 = 0;
+> +	if (spsr_el1)
+> +		*spsr_el1 = 0;
 
-Add the display-subsystem, VOP controller, and LCDC RGB pinmux
-configurations to the RK3308 SoC device tree.
+I don't think we should be concerned with checking for NULL at all.
+ELR_EL1 and SPSR_EL1 must exist, always, and if that is an issue for
+S390, that's where it needs to be fixed.
 
-Co-developed-by: Yuanpai Zhang <ssp97@sakurapi.org>
-Signed-off-by: Yuanpai Zhang <ssp97@sakurapi.org>
-Signed-off-by: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
----
- arch/arm64/boot/dts/rockchip/rk3308.dtsi | 102 +++++++++++++++++++++++++++++++
- 1 file changed, 102 insertions(+)
+I'll drop that when applying the fixes.
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3308.dtsi b/arch/arm64/boot/dts/rockchip/rk3308.dtsi
-index 31c25de2d..f4607f86b 100644
---- a/arch/arm64/boot/dts/rockchip/rk3308.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk3308.dtsi
-@@ -142,6 +142,12 @@
- 		interrupt-affinity = <&cpu0>, <&cpu1>, <&cpu2>, <&cpu3>;
- 	};
- 
-+	display_subsystem: display-subsystem {
-+		compatible = "rockchip,display-subsystem";
-+		ports = <&vop_out>;
-+		status = "disabled";
-+	};
-+
- 	mac_clkin: external-mac-clock {
- 		compatible = "fixed-clock";
- 		clock-frequency = <50000000>;
-@@ -607,6 +613,20 @@
- 		#dma-cells = <1>;
- 	};
- 
-+	vop: vop@ff2e0000 {
-+		compatible = "rockchip,rk3308-vop";
-+		reg = <0x0 0xff2e0000 0x0 0x200>;
-+		interrupts = <GIC_SPI 46 IRQ_TYPE_LEVEL_HIGH>;
-+		clocks = <&cru ACLK_VOP>, <&cru DCLK_VOP>, <&cru HCLK_VOP>;
-+		clock-names = "aclk_vop", "dclk_vop", "hclk_vop";
-+		resets = <&cru SRST_VOP_A>, <&cru SRST_VOP_H>, <&cru SRST_VOP_D>;
-+		reset-names = "axi", "ahb", "dclk";
-+		status = "disabled";
-+
-+		vop_out: port {
-+		};
-+	};
-+
- 	/*
- 	 * - can be clock producer or consumer
- 	 * - up to 8 capture channels and 2 playback channels
-@@ -1448,6 +1468,88 @@
- 			};
- 		};
- 
-+		lcdc {
-+			lcdc_ctl: lcdc-ctl {
-+				rockchip,pins =
-+					/* dclk */
-+					<1 RK_PA0 1 &pcfg_pull_none_12ma>,
-+					/* hsync */
-+					<1 RK_PA1 1 &pcfg_pull_none>,
-+					/* vsync */
-+					<1 RK_PA2 1 &pcfg_pull_none>,
-+					/* den */
-+					<1 RK_PA3 1 &pcfg_pull_none>,
-+					/* d0 */
-+					<1 RK_PA4 1 &pcfg_pull_none>,
-+					/* d1 */
-+					<1 RK_PA5 1 &pcfg_pull_none>,
-+					/* d2 */
-+					<1 RK_PA6 1 &pcfg_pull_none>,
-+					/* d3 */
-+					<1 RK_PA7 1 &pcfg_pull_none>,
-+					/* d4 */
-+					<1 RK_PB0 1 &pcfg_pull_none>,
-+					/* d5 */
-+					<1 RK_PB1 1 &pcfg_pull_none>,
-+					/* d6 */
-+					<1 RK_PB2 1 &pcfg_pull_none>,
-+					/* d7 */
-+					<1 RK_PB3 1 &pcfg_pull_none>,
-+					/* d8 */
-+					<1 RK_PB4 1 &pcfg_pull_none>,
-+					/* d9 */
-+					<1 RK_PB5 1 &pcfg_pull_none>,
-+					/* d10 */
-+					<1 RK_PB6 1 &pcfg_pull_none>,
-+					/* d11 */
-+					<1 RK_PB7 1 &pcfg_pull_none>,
-+					/* d12 */
-+					<1 RK_PC0 1 &pcfg_pull_none>,
-+					/* d13 */
-+					<1 RK_PC1 1 &pcfg_pull_none>,
-+					/* d14 */
-+					<1 RK_PC2 1 &pcfg_pull_none>,
-+					/* d15 */
-+					<1 RK_PC3 1 &pcfg_pull_none>,
-+					/* d16 */
-+					<1 RK_PC4 1 &pcfg_pull_none>,
-+					/* d17 */
-+					<1 RK_PC5 1 &pcfg_pull_none>;
-+			};
-+
-+			lcdc_rgb888_m0: lcdc-rgb888-m0 {
-+				rockchip,pins =
-+					/* d18 */
-+					<1 RK_PC6 6 &pcfg_pull_none>,
-+					/* d19 */
-+					<1 RK_PC7 6 &pcfg_pull_none>,
-+					/* d20 */
-+					<2 RK_PB1 3 &pcfg_pull_none>,
-+					/* d21 */
-+					<2 RK_PB2 3 &pcfg_pull_none>,
-+					/* d22 */
-+					<2 RK_PB7 3 &pcfg_pull_none>,
-+					/* d23 */
-+					<2 RK_PC0 3 &pcfg_pull_none>;
-+			};
-+
-+			lcdc_rgb888_m1: lcdc-rgb888-m1 {
-+				rockchip,pins =
-+					/* d18 */
-+					<3 RK_PA6 3 &pcfg_pull_none>,
-+					/* d19 */
-+					<3 RK_PA7 3 &pcfg_pull_none>,
-+					/* d20 */
-+					<3 RK_PB0 3 &pcfg_pull_none>,
-+					/* d21 */
-+					<3 RK_PB1 3 &pcfg_pull_none>,
-+					/* d22 */
-+					<3 RK_PB2 4 &pcfg_pull_none>,
-+					/* d23 */
-+					<3 RK_PB3 4 &pcfg_pull_none>;
-+			};
-+		};
-+
- 		pdm_m0 {
- 			pdm_m0_clk: pdm-m0-clk {
- 				rockchip,pins =
+Thanks,
+
+	M.
 
 -- 
-2.47.3
-
-
+Without deviation from the norm, progress is not possible.
 
