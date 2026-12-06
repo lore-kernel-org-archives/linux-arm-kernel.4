@@ -2,76 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BC37606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75349606A326
 	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 19:35:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AuPmjvBt;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dp9RuG7r
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Nf8ipb0T;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kuvz219p
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=dIOyqDSNq0LDBaOHEZ2/y3GRV6e225lRzaXgJ4MHG+Y=; b=AuPmjvBtHFV4sAMX7Ktgzigtw0
-	zH/pmmMytxSOk9qApW3Ak3w0WeYRnH8mPO4LIAmGVqhgHakJ7EpdmyUB1yJl07sMGXZbuxTC5GxoD
-	fqoFluu0UqxuEuT5pDzTzJU0i0dDoEOW9j4MF45WrsoADAtwymFDCGywFhIQwubzioCN5SAnkyc+m
-	KlCjqO9CFAK+hY0hB579Ig5T1mapTN6gS4EXIayzTTS3sA2DhRGt3UdLbkWF/r1AH67l7GyTIGGMI
-	0HNplWyPU7uPcurx84tJwU7D3Z/E9z9Eg7QcjnJmNBxEozeQj8dPxiP2Uu1d6ix+kue5kG1WWfPzb
-	z/uZ/TvQ==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=7Qgfqn0VnSUJ3d9Bom2pJYxMiGPy3dMOuxI4nLfvPwU=; b=Nf8ipb0TkGGdiJ
+	tYCPgIPAxwadpvFAN6CT+ZhPH3qcaY2JUFshrZXeRIMyV07g2FRS9nGY2WS22ak66PGAv5Li4vzMa
+	1LBV+z7oOVtzqXk2YT2WVRrB75wCKc+FS7g1JiaErNENaZieu7TbVRXR8CGsKyYFjCMjInBIwLckG
+	DCbScGL0wZrLgZZ5KxEhihymugHV1j+CIvkVSYK4gdGky+EEi+MpzYvZW287uggr+FHxOY3hhXUZ9
+	vbQD2v/Oo6boSKjq32cxPaxXpxOudFkbSEqVANOj3oWqiaVS70WGZpHijhdJ/H9HJt3tCHcLH5ypJ
+	gL1Dk10YioXVVczMg3hA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaI1A-000000040Bj-1ji0;
+	id 1xaI1A-000000040Bt-25ul;
 	Sun, 06 Dec 2026 19:35:28 +0000
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
+Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaI15-000000040AH-22S2
+	id 1xaI16-000000040AM-2kbN
 	for linux-arm-kernel@lists.infradead.org;
 	Sun, 06 Dec 2026 19:35:26 +0000
-Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so22414885e9.2
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 06 Dec 2026 11:35:22 -0800 (PST)
+Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so2150810f8f.0
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 06 Dec 2026 11:35:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796585721; x=1797190521; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dIOyqDSNq0LDBaOHEZ2/y3GRV6e225lRzaXgJ4MHG+Y=;
-        b=Dp9RuG7rBK40whtw7z8pvGKpxFML5dKXnQTZNFCb0MfIehWUAIadA85Z8m6tMwaEqQ
-         XyAG5HrzlzPj3RUxHj3F43qVUc1o9xKYW2xQlXHnrgOu/BUBQuO/iokuAvmnGlA887RP
-         5rGrM65prTZEb3rUk+3Zif1OvtH3QBosA4uh5Oq8MFriQYucghosW1RuJung4vvaJY4W
-         mDWN+EnmeCa/wl7JhzP1MW63MeY5Z3Tbkh/mhLP/BkUWGVxe+l5nt8YrmTJXNlGcO7YU
-         uclolAsyAZR3UJ1AciL/ZZt1z/4O4mgCFdDIEYp+d2nQRAr1U7LdFHSglGLdJORQDbIg
-         oogQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796585721; x=1797190521;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796585723; x=1797190523; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dIOyqDSNq0LDBaOHEZ2/y3GRV6e225lRzaXgJ4MHG+Y=;
-        b=ql7tNOPCTlVgknoxvzouS2pTFd2b9Xgjs4a/iJPshOb7sauRJliRHqbY/idOiyfbpV
-         h92xiSoJBfGvfDNG7dOvTEWb8F8jeSfj1NfLlYYH/0Y9cTQGes0pFlYbNgQIm2gwwpB5
-         T4edOmOgxw0MVZWKnp0KEB2S4mvyIyNYUFrq/wvLS+qZNUFKoGSE087vq+Z3kABeUaX+
-         eJfUHJrRo/JTCAb7H6D+qDgvUuWUPQuhwUvgMG06dQi2IUXZiuQIWzWTble+0nzK91sU
-         mwtgebXjyDARdl8cQiG5QTb1T8ZG5wdu0EsVZbnzULm+d6J8UL5KeiKwXyTqjc1rkxtS
-         KXfQ==
-X-Forwarded-Encrypted: i=1; AL+hErFV7GPMrFjlvOrrrGauf46IkL4mpkZuUbAbkLqIDt46mIXfJElIrkVdCFUdJnpqA+Ly8Zso8meOxvKP3sboUDWJ@lists.infradead.org
-X-Gm-Message-State: APuU4Z+XOnxk/F/kSm4XwEfO09hhSwrC9n2CO62pvxxyH7sUIpLMa079
-	c9WPgkmIUO24zbwlGBTtPLqGNteDvMH9weI8IBlts7jsNHBmlrD1t7bU
-X-Gm-Gg: AZFdTZc5iwuqQAMXztE+u2DhUUDvatmYlQ66IUjsnvrBhRlnzVlMvWpFutZZ/FJskzh
-	qHaZQlZK75E7H91JbKrrByizGVskJ2hUjVldwM0TfEwS4KmTC9lUPp1HnPmSa8SE2zEyrrIazUZ
-	Ioj8gghPpISiF8l+DmYKJWE8fLwlrlc3bjGcvOYgXB+PGqQDiLDyKDHAOsQLO2597w/BKwBEYFB
-	caRhVc8u2zpxTBLBKvJOuckjnjVcnoV3C7/NjLDCaf7GFfdTFinQTEU4wbDMItPsvVG4KEHEzkj
-	UmtWYsZtw1AlFtoDdvGSLKXIueVNNIf7VPcqs8CNrHaHbQDMYAK1d2eUvROLdRATZj+jVj2Qt0E
-	OKPRpFAIUgzFhjzA18zjjvB6CwjK+zaQP0XW7x7ECL9F/OPrhIAR0ayXaig6dJeLnEZq/dVlQ2W
-	c7O6f11nY8RMMDUeq7JTA1VWvsTR6VJpASDhhHynFZW8F6xOZcq/qIQnSpBPUVWuRCxyEs07Zdy
-	hkR44cGqIqPuFvhq25RdMij16d1iRmK5Xg+IFeoLs0jL7qvv1G0XEhWpHzEvDMtoacB6NCjElkJ
-	Q17ZP9TPkPntH1zB2mLaF4wSng==
-X-Received: by 2002:a05:600c:6306:b0:4a5:75d2:c104 with SMTP id 5b1f17b1804b1-4bbeb8b9319mr161143455e9.22.1796585721446;
-        Sun, 06 Dec 2026 11:35:21 -0800 (PST)
+        bh=7Qgfqn0VnSUJ3d9Bom2pJYxMiGPy3dMOuxI4nLfvPwU=;
+        b=Kuvz219pqvM3k1LjaD7+YMFB81QSz16sYTSAf++d53QQLrbu6VsFUdSSa8O4prrAi8
+         mbOZia/1y9PPtQ8z/SWi4WY0Fa/quQz+sAcjb7SkY67+uX6NjMOq+eHnNq5eqB1I/AZo
+         F4sWXWN+lsjjyCUrTaoZvXXvH0pBkQLrgrArjIBCsLVvRA4mkR3cG43SU10ysaysBh5d
+         UFehO8JkaLrUzMJEVI6gZFLSAyyrhcOVdyMuhxVfVlhWBKLq2nLRSZKVb+lmzx78ORsE
+         WaErHNwU1xJc2lIOJxJqFt/KC0TVDEl4VA5IhpTDXw2XHsk9k7rjXakRLZ5nexybFdst
+         rW1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796585723; x=1797190523;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7Qgfqn0VnSUJ3d9Bom2pJYxMiGPy3dMOuxI4nLfvPwU=;
+        b=e+SMPYnymp3zxXhssVzCqMMyh3mqmdjDo3ZrXhwfstpz6ltMXnMy+21e/+IC/yD4pz
+         vkPKTHDjZzf3rDXdN+cizd4KnHS97ThyPiIXlEWd82jnclk/RxZVVPgvR6PtCBKPeDnO
+         gwvcBNZdBa8O3dUnXcRC58eVUmgZ+AxFwCaeu3P4OIaQNVFGqxP50Ck84U10c6xeqnfv
+         5T9nqHqtY+3agKfEM5baFiPiePEdDoP/DHJI1GJ8J/n44T2WJEJAT38RjwBXWMPvGBtn
+         3jJVGbUjlIHSBLuSU2kYbJXMvBFZr0eBmAERs2VJWM2RHoKhR7qeeF9/mduuUg1bjdMS
+         wFng==
+X-Forwarded-Encrypted: i=1; AL+hErEkYUN+3THm3o4C4ZBOcal6Rbct4RyP3GPKIkuy1EGyFQBurIx87Cfq5KnSfq00dsa/5CEC0C8YxLsReEcJkGeD@lists.infradead.org
+X-Gm-Message-State: APuU4Z8WMvfANudwYOFhBAy9i1qjTvvCAmIApFW5IC7vuXPVEHv9vizj
+	GGguksOMWNtV8UiIFNC03pgqGS2gjBscyE8M6pJQZzPx4rpVgR/QcLIQ
+X-Gm-Gg: AZFdTZdAUD8gbpQSzk/CYkxztOLEoFj3cTCuwSfddLtSebPNiPvWmnWNxDF7S1hKP9l
+	o0jjISg5aE6m3yvej2ri3MtmnfVcrvOvnaMoYGk2J3QVYBNYR8rRsnZCgWNOTp05P9+L9VIvwop
+	P3VKtwg/uPyKxckOdQ36j0t5cwrfknJ4guf3JlzO/AB4OmpmRH1xgK3WxIVufiBx0AOxGogS32J
+	Qz6l52y+i3wK7cWthqVAcuDjhwfiYwCviIWD5mItHp2AfTvFZvPdOHVp0N51yDR4QUyZwkkRuDB
+	fTLmwv0nGn0gIg9Dx+hH0X3Zcuz5Dr9ht9XYybjHCymFbT+PAbTjfy994XR69nhTc24To0cVUfn
+	8fNyU1+Smaj37U7VIdrBJ92pg88fPvt0fsU4VPkz90jus9GA9FkzLt6LajymOPZy5J43UM3uIoq
+	kHSxxgv/lTVBKp/W+qs8PF9g9JHDyWn6vOpm4KsxPp+x/riG7+B3kfxCvJUBkP3UXhD5roVlAgM
+	suxD+8el2NmtbjudKvxPwel+6v3dgNoUp28/yNd9QF25OYiwOn87VDFXN4tW3wJtreuNOt/48Kl
+	FqPUhDwr/w9FmSW/Gf8rCK6+Qd8=
+X-Received: by 2002:a05:600c:4514:b0:4bb:7571:5743 with SMTP id 5b1f17b1804b1-4bbeb8bf3a0mr174586715e9.27.1796585722463;
+        Sun, 06 Dec 2026 11:35:22 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:a7a0:969:aa02:c198:7d11])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d2f5494205sm12617021f8f.6.2026.12.06.11.35.20
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00dafdfsm316894295e9.12.2026.12.06.11.35.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 11:35:21 -0800 (PST)
+        Sun, 06 Dec 2026 11:35:22 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: netdev@vger.kernel.org,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -94,16 +94,18 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Wadim Mueller <wafgo01@gmail.com>
-Subject: [PATCH net-next v2 0/2] Add Broadcom BCMBCA SYSTEMPORT driver
-Date: Sun,  6 Dec 2026 20:35:14 +0100
-Message-ID: <20261206193516.136771-1-wafgo01@gmail.com>
+Subject: [PATCH net-next v2 1/2] dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
+Date: Sun,  6 Dec 2026 20:35:15 +0100
+Message-ID: <20261206193516.136771-2-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261206193516.136771-1-wafgo01@gmail.com>
+References: <20261206193516.136771-1-wafgo01@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_113524_740627_5CC6AA35 
-X-CRM114-Status: GOOD (  13.97  )
+X-CRM114-CacheID: sfid-20261206_113524_739809_1944A781 
+X-CRM114-Status: GOOD (  14.34  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -115,64 +117,111 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is a driver for the SYSTEMPORT Ethernet controller in BCM47622
-family SoCs (BCM6755 on ASUS RT-AX56U).
+Add binding for the SYSTEMPORT Ethernet controller in BCM47622 family
+SoCs. It uses the same UniMAC as brcm,systemport but the DMA engine is
+different, so it is not compatible.
 
-UniMAC is the same as in bcmsysport, but the DMA engine is different
-(DDR descriptor rings, 32 byte RX status block, other register layout).
-So I made a new driver and share only unimac.h, like genet and
-bcm4908_enet do. Only one RX and one TX ring, no Broadcom tag yet.
-
-Tested on the WAN port of RT-AX56U with a local DTS node: ping with
-small and 1500 byte frames, oversized frames, MTU change, link down/up,
-MAC address from NVMEM. The DTS node comes with the board series when
-this binding is accepted.
-
-Changes since RFC v1:
-- binding: all six interrupts with names, fix the example (Jie Feng)
-- RX: check length, SOP/EOP and error bits from the status block, drop
-  truncated oversized frames (Jie Feng)
-- add ndo_change_mtu, ndo_get_stats64, ndo_set_rx_mode (promisc only)
-- reset UniMAC before stopping TDMA, a pause frame can stall it (Jie Feng)
-- fix interrupt ack ordering, mask all INTRL2 banks, IRQ_NONE if idle
-- NET_SKB_PAD headroom, max frame length includes FCS
-- remove tx_lock, use netif_txq_maybe_stop()/netif_txq_completed_wake()
-- named register fields, fix RXCHK/MISC_CNTL masks, error path in
-  hw_init
-- TX NAPI: no completion with budget 0, dma_rmb() after index reads
-
-ethtool -C (coalescing) I would like to add in a follow-up.
-
-The vendor driver is only available as binary objects, I used Ghidra
-to understand the DMA setup and the RX status block.
-
-Thanks to Florian Fainelli, Jie Feng and the Sashiko review.
-
-v1: https://lore.kernel.org/all/20261204143652.386911-1-wafgo01@gmail.com/
-
-Wadim Mueller (2):
-  dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
-  net: ethernet: broadcom: Add BCMBCA SYSTEMPORT driver
-
- .../net/brcm,bcm47622-systemport.yaml         |   81 ++
- MAINTAINERS                                   |    7 +
- drivers/net/ethernet/broadcom/Kconfig         |   13 +
- drivers/net/ethernet/broadcom/Makefile        |    1 +
- .../net/ethernet/broadcom/bcmbca_sysport.c    | 1143 +++++++++++++++++
- 5 files changed, 1245 insertions(+)
+Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
+---
+ .../net/brcm,bcm47622-systemport.yaml         | 81 +++++++++++++++++++
+ 1 file changed, 81 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
- create mode 100644 drivers/net/ethernet/broadcom/bcmbca_sysport.c
 
-
-base-commit: 76c4fde2458287eb92924f35fe7888e5fc427ed5
+diff --git a/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+new file mode 100644
+index 000000000000..ab489ec1a6ef
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+@@ -0,0 +1,81 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/brcm,bcm47622-systemport.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Broadcom BCMBCA SYSTEMPORT Ethernet controller
++
++maintainers:
++  - Wadim Mueller <wafgo01@gmail.com>
++
++description:
++  SYSTEMPORT Ethernet controller in BCM47622 family SoCs (e.g. BCM6755).
++  Not compatible with brcm,systemport, the DMA engine is different.
++
++allOf:
++  - $ref: ethernet-controller.yaml#
++
++properties:
++  compatible:
++    const: brcm,bcm47622-systemport
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    minItems: 2
++    items:
++      - description: INTRL2_0 interrupt controller output
++      - description: INTRL2_1 interrupt controller output
++      - description: INTRL2_2 interrupt controller output
++      - description: INTRL2_3 interrupt controller output
++      - description: INTRL2_4 interrupt controller output
++      - description: Wake-on-LAN (MPD) interrupt
++
++  interrupt-names:
++    minItems: 2
++    items:
++      - const: intrl2-0
++      - const: intrl2-1
++      - const: intrl2-2
++      - const: intrl2-3
++      - const: intrl2-4
++      - const: wol
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - interrupt-names
++  - phy-mode
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    ethernet@80400000 {
++        compatible = "brcm,bcm47622-systemport";
++        reg = <0x80400000 0x10000>;
++        interrupts = <GIC_SPI 96 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 97 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 98 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 99 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 101 IRQ_TYPE_LEVEL_HIGH>;
++        interrupt-names = "intrl2-0", "intrl2-1", "intrl2-2", "intrl2-3",
++                          "intrl2-4", "wol";
++        phy-handle = <&phy8>;
++        phy-mode = "internal";
++    };
++
++    mdio {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        phy8: ethernet-phy@8 {
++            reg = <8>;
++        };
++    };
 -- 
 2.56.1
 
