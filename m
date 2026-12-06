@@ -2,151 +2,117 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9616606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 08:08:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38122606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 08:21:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ut1NsZwv;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Bq3S+B/E
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OsLAQknQ;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Blcgl3Ti
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+O/BlMiNXTeBOZ7kcuuktpgAAa0Nd8aN6NQkmCIwsT4=; b=Ut1NsZwvnw9KXS
-	Y6K+qzOHJq0rmzYtniYrg4AxTU6+i6ksqBx0GNaVHE/hn8Hns4kLS4mXF69d9cqIi03Ac4tYN5VmJ
-	BlFNd1YbzPwlE2nH7Hm6R6+YSlseqUPK4VMGDymebjXRtzpO2EqLE+w6GY2z1/WELGXmIzrH+TXRE
-	8zmatXc94vO+j4crhXv0xh4vKPahm5LEFHxBIs11KHQGIt9eCXIkkR/abl8zog3XKqQBHJZJ6v9u8
-	lcdINAsBwHFoSvBokf9hcMvHnjJKxdVcswWRvDRzURwY/Nnn5jsrxaap9ywE6NvSWp+zyR2awlgUf
-	MEyPtCK9xtCpb8nolzqw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=ttFCLqrur2Ut4NQvnSJIIGZih/D5YQ4Jh7/vUbbY92o=; b=OsLAQknQ6j0lxiyVwJdgWIv0VZ
+	ND+Ew0kPqpCJMSvTmfMU8mbhwlVYPbEIEP2aBbSOEOA7b8TahKzR+TpntP3Gau0BUqJ7JWBH5rOfd
+	geeWPh+lCP8rau+TXTYgJkX1cU3y491TZiVaWmB8O9H+LcN9Dl/Oy+1uzmnTHAaIpx0ngNHpioHS1
+	ZDxZWw8XLJPe+9ZhJ96lN3K0LP3KUR0sLVqAlmDWhpO0ruWMI2p13qxT/cEWlZOSTNklow8O2eLkA
+	X21Nep8EMYtTrVdWtF8AuNK+2hwHNBDcenwRZj15smZgLx1NCYztpvSKzC1T5ftVLc5hs24dZtHjs
+	czMaT7Wg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa7I3-00000003OXj-3FMt;
-	Sun, 06 Dec 2026 08:08:11 +0000
-Received: from omta036.useast.a.cloudfilter.net ([44.202.169.35])
+	id 1xa7Uw-00000003P3t-0HIn;
+	Sun, 06 Dec 2026 08:21:30 +0000
+Received: from mail-ed1-x531.google.com ([2a00:1450:4864:20::531])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa7I1-00000003OX4-2CXI
+	id 1xa7Us-00000003P38-0FVH
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 06 Dec 2026 08:08:10 +0000
-Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
-	by cmsmtp with ESMTPS
-	id a1A4xzKfR4vCDa7I0xwiMl; Sun, 06 Dec 2026 08:08:08 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id a7HyxfpjkhDA5a7HzxboSl; Sun, 06 Dec 2026 08:08:07 +0000
-X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b1517e7
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=_jlGtV7tAAAA:8
- a=1AbE386YxtH6bNdQQX8A:9 a=QEXdDO2ut3YA:10 a=nlm17XC03S6CtCLSeiRr:22
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=+O/BlMiNXTeBOZ7kcuuktpgAAa0Nd8aN6NQkmCIwsT4=; b=Bq3S+B/Ea8qq
-	VGSMyM6ueEPj0RtB3OK4GNxEQ2QvO7DMAW9oA26Dq7GMG8dXNoOHoNIaXFMtMcTgm3wL3T5sIQRyY
-	ncTz38g89PYjwF5NjzMiWhpe+BVl7KNZkdBvTUWwXu55s0XeYEFM7kQ8zaCBWfrKfKAxsyfXkEDl9
-	HiYggw4pL3b97W6x8pVL5RRNfm5mm7AcX6esFTSVi6TMW1L1O6Pve/ggjOSkFHlcx44F0mniK0zRp
-	GYuFw0x3X4OU/kj31IpxAlSn5Bl4ry4fQpWaKhKhFFwMIOm/gESXMn5xwkul5VrGmJs+JQc2zWxB7
-	N2tYzWYKmrmSSwnD5pD7YA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:45136)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xa7Hy-00000002wkh-2DJa;
-	Sun, 06 Dec 2026 13:38:06 +0530
-Message-ID: <8f39583f-b741-46c8-bfa0-984d44f4e680@roeck-us.net>
-Date: Sun, 6 Dec 2026 00:08:04 -0800
+	Sun, 06 Dec 2026 08:21:27 +0000
+Received: by mail-ed1-x531.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so2543696a12.3
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 06 Dec 2026 00:21:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796545284; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iDSBeoHqOqcJFEx5R7PeL/ftwWLsUYWTEvN1rYpe5kU/fapOtlzx7Pa0tYRpeUWgKS
+         ZpObHsZxv+mpOzSN+e9zExzRzBm1wzu4379Byb+XwgzRcD2Kdx0m8YQ16zSOIcH7gfeL
+         N3mPxwFvbayTjbW4oXEqmOWRBMiZAs55Lb57HGyQwYzuRRNaS/6+0WygM4L2zcaacc6m
+         ke0pOQNyadm7D56OL/AAe+SY9vG1IHUO1eYrX0sv5PoTitmnuifwD/AhGLAkgCwiSJja
+         cOewCMJBYtUi+jfPvb/6Mle5x+EtnmHjiDyobkxTuX92qguEu6D3SGSHfySlpQXHs0bD
+         AJpA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=ttFCLqrur2Ut4NQvnSJIIGZih/D5YQ4Jh7/vUbbY92o=;
+        fh=FZE0/Ss2HGvZZM+HYiSVVgcItZyWlZP6uCBVCKUGRco=;
+        b=r7gAmatBtjcJht+wZalfT2o3T8oqrFZjrSAprr9bLKLYc0ULAHfp0N579jcFUQJJ2x
+         hefMDu5Q9paHmyLj1Dw7C5QMXJm3oUyoPNUonZ0V6wWJTffGGBBd4mjyKx7zhsc/Qkt0
+         np5oKqnUn+miCapHFPf2d/gdz4lyyKgizKsXGFGgNnyAbL95CFs4UMrO0G1wxe9ZuBMn
+         DuJm3ki8zaLDABn9mp5No6epfLlbY9HgcB1I1+5McI0i+8p84GIVI3Rru3S9pPrhMsSS
+         u3BcTcwdeVBdHHc6cEQar3KgFRzRTmrvJt3sznatu30wmD96fhs5n13LOMloAmAOJnbF
+         jcWw==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796545284; x=1797150084; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ttFCLqrur2Ut4NQvnSJIIGZih/D5YQ4Jh7/vUbbY92o=;
+        b=Blcgl3Ti9znb+CqsDFKiORCgoSZrhHOUaUqvy9VBkZxu6xjDdtJfoK0lLDPa7NSTAT
+         8QVH9PhfTyVed8sU0ThBB/21orueo0N2eMc8zBAyl+fVBMpwGjXkuD6c1Tc2nEse8ImB
+         dG55na75Yc5zHeqgVvLJBbHFkGgW4Y4GyW6d5zo6FcYu6FmVd0PZlbsixgFvhX/HXOcZ
+         oDAbl6FSSLHwUM4mVCnVQD849sKUOIAqpkj08ujmKmJ7wzd+Jz+fpZ5SLjttoF0i5ZlD
+         Y0OTP80lBVQ4NrAnr9peu9C6EpX3MwX2/wQt7U1UxfTWXLkXfpXhH99nWOlmBl/kqZKD
+         7AmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796545284; x=1797150084;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ttFCLqrur2Ut4NQvnSJIIGZih/D5YQ4Jh7/vUbbY92o=;
+        b=ulpnnEYyDRSnujAzZdlKfv8hKGtsV8BeA4UzED+avs6dTDPkKQdGs936X8W08rftif
+         Uta16KUhywFpvjJbuCL7dL7LFW8b8S9jifcrJGCwezEKkB3SM3783GA3QnA7n57dB3li
+         O54K89L7iA7l8HrJiAw9vMRjp8iqlwD4dL0pXnK/mj4kvAWSgBgvUIGWamNqDrw8IOQ4
+         JS35gre04acQc+KOuZCmNhQHjwUJ4oWLH6tIZKSeXN3c8UHxD1sETYFyXDrWF72y8dNV
+         AupAsDuyellwRBF4Th1QZ1o7cylif69v7IkCv2Go4J9kKmVtPJ2b+0h/gTS4i0kS8Znc
+         uyZg==
+X-Forwarded-Encrypted: i=1; AL+hErGoFgUOGpGZt2e9cFv3RMktLto7D1zdV96YDjabSufMI+Brz0MULVWvPSAFGAGCkVB17HLNMoOExkarXHpcdHTu@lists.infradead.org
+X-Gm-Message-State: AB4q+uGQ61PHGGyjFl/+hSvSqIPDXvaK8d4Q//wlEtSsB7CBF7VKWolo
+	JCsEAmDZFKei5UhRy0Yfl8kocHm1xvHT2/+JNZborSG2q9pyX5aDn2xo1Qxz+OfM8ZrBUyuNtcH
+	qW+ieNvgIkcJKfafXcltVrRmibNNAx44=
+X-Gm-Gg: AZFdTZeMtFn4D2eDqwGhTxWrVou0vYAb/T3Ho1iFyCJB6/ZF07YtXG1Wa4YN+dD/4rE
+	rEgrzTXtdrYR0M3QGLtl/5u+aVcHnDb9D5UEg65dlH7I2HX+at06LuBIwkihv1XMx7jKYdBQgB6
+	ZofSuTGUV6c0p6qD9hhwXwZnO/2AVZ8CWh1X0r341fzSmX/tLo5cbj474XYMXz9CYj6juQetuoI
+	ac2WLm+UnXT5btPU0aTsu56kZYtyenLkPMZqjNWr+k+bms8QKJrJJdwjiUG+TpfvfIPmk2orZhM
+	XuA5l4k14VU6yyKC2J9xRrn0T4CfbyUKxbn1/xFtfWyE6j35t8c3KcsouXI3nhPINqANnfhIEwD
+	tmwoM5IuW4NeCw8m9rZlCcb4XqsjIzjZ3x6s=
+X-Received: by 2002:a05:6402:510e:b0:6bc:91a2:2d24 with SMTP id
+ 4fb4d7f45d1cf-6bcc1643a4cmr5483546a12.11.1796545283551; Sun, 06 Dec 2026
+ 00:21:23 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 0/3] hwmon: add Raspberry Pi 5 PMIC driver
-To: Sander Speetjens <sander.speetjens@gmail.com>,
- Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Stefan Wahren <wahrenst@gmx.net>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org,
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
- Peter Robinson <pbrobinson@gmail.com>
 References: <20261201-hwmon-da9091-v7-0-cfe7a426f645@gmail.com>
- <CAAOJLPG=ryGbG-78Vxf=PeQmX3v2fGr1Hmr29iNn7oHyi0hjpg@mail.gmail.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <CAAOJLPG=ryGbG-78Vxf=PeQmX3v2fGr1Hmr29iNn7oHyi0hjpg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.infradead.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xa7Hy-00000002wkh-2DJa
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:45136
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 10
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfPrgdtL/GBPdPVwfo8cNGBtoI0WlYew0NyXS6SE2R9cH6kSqxVnSlDmYzX+69RL2hR0g7HUEuasmGg+hj/lYqA5EjnASy3HX9OU0I9Bbld6Db7KCtMxb
- VxYJt5TQoS/xS2Qoqyj8ARxLDTjOO6bUkr6FsFpIaJjKC+nibfPj7dOkvi18Djk9jcli2YQ1m9esQI953djSKUji4ohyL4h7a3pw3n9gnbfTR5waxLcKoICy
+ <CAAOJLPG=ryGbG-78Vxf=PeQmX3v2fGr1Hmr29iNn7oHyi0hjpg@mail.gmail.com> <8f39583f-b741-46c8-bfa0-984d44f4e680@roeck-us.net>
+In-Reply-To: <8f39583f-b741-46c8-bfa0-984d44f4e680@roeck-us.net>
+From: Sander Speetjens <sander.speetjens@gmail.com>
+Date: Sun, 6 Dec 2026 09:21:17 +0100
+X-Gm-Features: Aa3M54qudOqB_Wj9SMtcl1CMzEyl8qgSKknl9qcq1TTEmQFtkGcM_JT8IL2PHxo
+Message-ID: <CAAOJLPF-WW58QQ+dU136ZZxOKqBdTukz29P_yyNb_HraCAer6g@mail.gmail.com>
+Subject: Re: [PATCH v7 0/3] hwmon: add Raspberry Pi 5 PMIC driver
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: Florian Fainelli <florian.fainelli@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Stefan Wahren <wahrenst@gmx.net>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org, 
+	linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
+	Peter Robinson <pbrobinson@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_000809_626646_B0E72901 
-X-CRM114-Status: UNSURE (   7.55  )
+X-CRM114-CacheID: sfid-20261206_002126_138367_E815E9FA 
+X-CRM114-Status: UNSURE (   8.32  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -0.1 (/)
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -157,28 +123,22 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/5/26 23:00, Sander Speetjens wrote:
-> Hi Florian,
-> 
->   > This patch is making changes in a non-hwmon include file, so I can
->   > not apply it, or at least not without an Acked-by: from a maintainer.
->   > Assuming it will be applied through some other tree,
->   > Acked-by: Guenter Roeck <linux@roeck-us.net>
-> Guenter has Acked the hwmon portions but noted that the series also
-> touches the non-hwmon raspberrypi-firmware header, so he prefers not
-> to take it without an Ack (or for it to go through another tree)
-> 
+Hi Guenter,
 
-This has nothing to do with preferences. I said I _can_ not apply it.
-I did not say "I prefer not to apply it".
+On Sun, 6 Dec 2026 at 09:08, Guenter Roeck <linux@roeck-us.net> wrote:
+> This has nothing to do with preferences. I said I _can_ not apply it.
+> I did not say "I prefer not to apply it".
+Sorry for the imprecise wording. You are of course right, you said you
+cannot apply it, not that you prefer not to.
 
-Guenter
+Thanks for the clarification (and for the Ack).
 
+Sander Speetjens
 
