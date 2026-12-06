@@ -2,81 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96589606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 14:49:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C70F606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 15:16:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ElfQ1+Vz;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xFBDE07x
+	dkim=pass (2048-bit key, unprotected) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fvXqQ7wB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fMGFYzCb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Ntaj8DJ5YXSQ8Z8lg5xN75mT/hTaGphesqUlp6LgWjM=; b=ElfQ1+VzfLFW1E
-	fB4ZWWC/CMf/vyYFJMsz9T3UljeJ3zVfeAbW/LLjv0HtMMKktzfk7tEYphXGtx4R6f5quzDk6A50a
-	zKJqcQX5sVg+a8qC8gUAzPDhS9njUOX7cGLUBzT0A40UjfvOymt/DVv4dXqaQwx40nsXStI9zOP+l
-	btJgXYiDLJzj6JPiuGNAn437NzeyLryUnw6/1J1w9MZmlWNaAtZsD2S2ZYa99F+tBbXGsOkbqIgUR
-	/FzRTj9mrUlWKBPkprMWubQuDSGmhctRzJ30eEjcjQBPgFSIOymj4tj1Pjof5pMxf/HPuFGou/3o0
-	6jRImes44Q704q5IBuSQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=ovw4RBbGPzeyCGMy2kHnKQI1MdJpFkSsrvzmzfve5z8=; b=fvXqQ7wBfRgaoJvHlHNGgqavsW
+	cTYthhgM27JgVjghc9ntT2WoEWUHRheTsLWdDM0s6BTQ4bevFCtmrlrhMRp9IZUZo5pw73MbbR1w9
+	9jbi4iIixxSK82GEvvaOpMB7lJ/jq1q18TBy+wst+VzdXKf1CZiFNrFURnsR+yaFpguNKKVXy4aRK
+	kZ/IJFA637qWxJ+Vp8AP3boxRkgOz8xwiRzKCPwgxwgvLYgyL6I66mdRTcaXNWNJAOWBQFnxJ6t3f
+	4yd+qKaV1wvFV1ch0Z1kABOTyJC9ep8M9eoWIEJLCmo9xGvfbK6V1brtiXi84frVeyKHp2Mo79Mw4
+	QRAKtJ4A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaDYM-00000003gj7-0eic;
-	Sun, 06 Dec 2026 14:49:26 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xaDxv-00000003hMO-2jpD;
+	Sun, 06 Dec 2026 15:15:51 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaDYJ-00000003gih-1O3k
+	id 1xaDxt-00000003hM6-2kmg
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 06 Dec 2026 14:49:24 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 5DB2E1A199A;
-	Sun,  6 Dec 2026 14:49:21 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2A4EA604C0;
-	Sun,  6 Dec 2026 14:49:21 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2066311EA178D;
-	Sun, 06 Dec 2026 15:49:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796568559; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=Ntaj8DJ5YXSQ8Z8lg5xN75mT/hTaGphesqUlp6LgWjM=;
-	b=xFBDE07xGr6yQrTbGmVymU+H5f4IL8dvUYXSRRaFQJx7kgQsFbKxZKkT8/8pQGvZGdbF71
-	8nxc/wGwA546i3EAONhaYU+8VSr3VxHkajD/FpvzTKB2pDtYiqplQcvKixyej6o1U8bAoT
-	SmYemik0Eeu8Sstu+0x46reReYLx1uoaSfStS9MJnCNOph9lXoZ9dwNyHCPKcXNA3RZ/V6
-	wdH3eOFo/evJRK+/MBbxlTuWn0t404z375yeWKKuZtYNEzjnrZk5LC0UMpRJIKw4l+8olG
-	4cYZO5qlljHmU+RTEb+/8E1PrmLZfl2sCMqQrUWh5TDM+bK4EF/AASmFjM++bw==
-Message-ID: <4759d07e-aa4b-406f-b080-09bce6af8cf3@bootlin.com>
-Date: Sun, 6 Dec 2026 15:49:08 +0100
+	Sun, 06 Dec 2026 15:15:49 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 1363D41E99;
+	Sun,  6 Dec 2026 15:15:49 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796570149;
+	b=B0Aa8C07a1MSl8WhVR/jQi3lLCQOxMZNdmk8fQ+XlhnzJNYttkwX4IiI0LSZyCEjp2F3
+	 B0mYW7i1UYkLvHbwBypUd5AUoNLl6RLUoIRi+oey22Gjn7Zgmyzex5K9DWy7E2BZj4ieD
+	 ODH/bBz2I/0KmkfAAbUwlwV5mj+iJ8IT6QwKG/DnzX3N5CJ43CdX6xpVaSDUS8o4RzZzf
+	 R8lUaP6+v+lY560Yt7+u5QUq0BdNAZ5eFSI4j9BNCknE41MU30myNMTW8UDotGT2vCIQ6
+	 sp7UPYN4Rro9GjkC7O4qIdqzLTeorFAUIENjCpvJ1odfghvrJBDz+TGmKUEOLWZ2log==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796570149;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=ovw4RBbGPzeyCGMy2kHnKQI1MdJpFkSsrvzmzfve5z8=;
+	b=wr0WKe2uflncRMZr21y0NMKp5r/fS/nvCVdqXyZci8X9G4domZPVc9SV/pIPrIyxi/BA
+	 /KcPGPcYs8NiMp1LjIZVAWggEyymGdcfQBrtjf5KDbqVC39lr7I6xZQnGzZhH3Aw9t7H3
+	 9ZetOI3Oc023LuwzdWYlXMqzdxi64KJe8fW4vwj5GkZulS2/NQPS5RjdB26bRrFhj8Tf0
+	 8p9hlioA2LKNgNRrT/aZ4EK1y4YKnwFcfwOpvqIfYxPuxmY8lRvtLpq+eqjCbuH9HZCDz
+	 1OL2n2l8+0UPI3W7y+O5Q1N1UAyFF8EWnywAuP5oqBAMIXOR3gose813p5RAzcd61xg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 085FC1F0092B;
+	Sun,  6 Dec 2026 15:15:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796570148;
+	bh=ovw4RBbGPzeyCGMy2kHnKQI1MdJpFkSsrvzmzfve5z8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=fMGFYzCb4hiALt1KqYS4/IAE4kBAJC90/iPxL4I4nk4sshPOTFKYPgpmVeRod1BJ6
+	 6vTYyLX8JnY8JG6QFYsNGH/IhqP+uN2Nj4n0Gj3aq/hxJcZ/DMDc7n5IoOgOJwrFFS
+	 gN2PdAJWkNdwgmvlIKvBit7dzKczDwFsU9vGM0MBLl5ggfUmPAqjdi6XLxVjAX/ULk
+	 o5f/aBHfdjWddOCIau/Yrz2Hm1NftSy2ry1frmlkQ0hhbmrql9Jzh+db7c7Ld/B5AB
+	 vp1T9ToLTwU/x8efmfIzmPbfZXPu7d9yc5QwETZixy95kGyhXvrL00nkdz/hcDrnm8
+	 NMTrDRskfv6JA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5E268507CD;
+	Sun,  6 Dec 2026 15:15:47 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Subject: [PATCH net-next v10 0/3] Add Cortina Systems CS7542 network engine
+ support
+Date: Sun, 06 Dec 2026 18:15:33 +0300
+Message-Id: <20261206-b4-cs7542-ethernet-v10-0-d78a9c49c6e9@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 09/12] net: phylink: Support PHYs reached through
- a phy_mux
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
- edumazet@kernel.org, willemb@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, kabel@kernel.org, sebastian.hesselbarth@gmail.com,
- gregory.clement@bootlin.com, hkallweit1@gmail.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org,
- conor+dt@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
- christophe.leroy@csgroup.eu, herve.codina@bootlin.com, f.fainelli@gmail.com,
- vladimir.oltean@nxp.com, kory.maincent@bootlin.com, o.rempel@pengutronix.de,
- nicveronese@gmail.com, horms@kernel.org, marcin.s.wojtas@gmail.com,
- daniel@makrotopia.org, dimitri.fedrau@liebherr.com,
- frank.wunderlich@linux.dev, p.ameruoso@live.it, f@lex.la
-References: <20261204110622.1106492-10-maxime.chevallier@bootlin.com>
- <179647311481.3146.4575966133992501685@kernel.org>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <179647311481.3146.4575966133992501685@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_064923_728974_B6CC286D 
-X-CRM114-Status: GOOD (  50.54  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33RS07DMBAG4KtUWWPk96NCiHsgFvZ4TINICnEat
+ ap6d5xQ1BAilrbHn//xnKuMXY252m7OVYdDnet9WxaM3m0q2Pn2FUkdy0bFKdeMcUGCJJCNkpx
+ gv8OuxZ4oB0zFAAYNVuXiR4epPk7qczUWtHjsq5fvk3wIbwj9aF5rO/w8lIf764XgMxLYN03db
+ zcevY7okw4CrOdUcsm9BM9SDFyjRSMjqgQj1WDOfgq83Txc87qfsPmUYd+SQRNKlBIRJFAmNX1
+ 6bXz9fl/ee5wS7urc77vT9CEDmwL91/rAileyKLTAo6L25k3cwOeEWiV4ISJFL0BjEEYtCTEn9
+ Cohxq5KiigMRxbikpBzwqwSshDoZbQQNSb2pxF1Izhlq4QqBAVqXHJgAwtLQs8JvkqM4/EWmKM
+ Kk3dpSZg5sT4RM/2F8zolE8DpJWHnhFwlbCFk0FwBuoSWLwk3J9aH6gphU0gGhWDS/xrq5XL5A
+ oDyQWF5AwAA
+X-Change-ID: 20261123-b4-cs7542-ethernet-59c15dbc7e7e
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>, 
+ Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
+ Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, Willem de Bruijn <willemb@google.com>, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796570144; l=9605;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=jn0tDpBscPMAjL8ka8NYQFjjrXLE9sfICJ+RC7Y9oXA=;
+ b=UGf7FLOzakCTVbcKf23boheh+OaITYMSfUnoVe+R7fwU7gm5NsTal3BIzHJOuQXX8My7n9TYw
+ 17+yMOJRXloBuS8aTMC09IBVahVaxd4Hy+LfCKZWALc9wBCvfpM5l3X
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -86,454 +121,187 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: filipp.dunsky@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Add the CS7542 CPU network datapath with phylink for three GMACs.
+Almond+ connects two GMACs to QCA8337 CPU ports handled by DSA.
 
+This series depends on the combined CS7542 global controls v6 series.
+The consumer exclusively acquires NI, FE, TM, SCH, QM, DMA and NI-XRAM
+reset controls. Board DTS support is separate. The verified 64 MiB
+no-map queue-manager reservation is required. NAND uses PIO; a separate SSP DMA consumer cannot run
+concurrently with the shared DMA reset domain.
 
-On 12/5/26 13:18, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 8 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 1 · Medium: 5 · Low: 2
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [High] net: phylink: phylink_mux_select() configures suspended PHY
-> - [Medium] With a mux, phylink has no PHY every time the interface is
->   down, not only before the first selection as the commit message says.
-> - [Medium] The patch changes what
->   phylink_fwnode_phy_connect()/phylink_of_phy_connect() guarantee on…
-> - [Medium] On MACs that set mac_requires_rxc (stmmac sets it
->   unconditionally), the PHYs behind a mux are left in BMCR power-down…
-> - [Medium] With a mux, phylink_suspend() with PHY-handled WoL breaks the
->   wake path.
-> - [Medium] net: phylink: missing rtnl_lock() in phylink_destroy() mux
->   detach
-> - [Low] The kernel-doc for phylink_of_phy_connect() still says "Actions
->   specified in phylink_connect_phy() will be performed": attach the PHY,…
-> - [Low] phylink_mux_select() writes `pl->link_config.interface =
->   port->interface;` with only rtnl held, after phylink_bringup_phy() has…
-> 
-> --
-> 
-> net: phylink: Support PHYs reached through a phy_mux
-> 
-> This makes phylink act as the parent of a phy_mux. When the MAC node has
-> a mii-mux-handle property, phylink_fwnode_phy_connect() attaches to the
-> mux instead of connecting a PHY. phylink starts and stops the mux along
-> with the interface, and the select/deselect parent ops bring up or stop
-> the selected port's PHY and reconfigure the MAC.
-> 
->> diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
->> index 03e255f5ceb17..702614adcb945 100644
->> --- a/drivers/net/phy/phylink.c
->> +++ b/drivers/net/phy/phylink.c
-> 
-> [ ... ]
-> 
->> @@ -2494,6 +2510,34 @@ int phylink_of_phy_connect(struct phylink *pl, struct device_node *dn,
->>  }
->>  EXPORT_SYMBOL_GPL(phylink_of_phy_connect);
->>  
->> +static const struct phy_mux_parent_ops phylink_mux_ops;
->> +
->> +static int phylink_attach_mux(struct phylink *pl,
->> +			      const struct fwnode_handle *fwnode, u32 flags)
->> +{
->> +	struct fwnode_handle *mux_fwnode;
->> +	int ret;
->> +
->> +	if (pl->mux || !IS_ENABLED(CONFIG_PHY_MUX))
->> +		return 0;
->> +
->> +	if (pl->config->type != PHYLINK_NETDEV)
->> +		return 0;
->> +
->> +	mux_fwnode = fwnode_find_reference(fwnode, "mii-mux-handle", 0);
->> +	if (IS_ERR(mux_fwnode))
->> +		return 0;
->> +
->> +	if (pl->config->mac_requires_rxc)
->> +		flags |= PHY_F_RXC_ALWAYS_ON;
->> +
->> +	ret = fwnode_phy_mux_attach(mux_fwnode, pl->netdev, flags,
->> +				    &phylink_mux_ops, pl);
-> 
-> [Severity: Medium]
-> On MACs that set mac_requires_rxc, can the PHYs behind the mux still be
-> powered down when the MAC runs its DMA reset?
-> 
-> phy_mux_attach() resumes each PHY through phy_attach_direct(), but then
-> deselects every port:
-> 
-> drivers/net/phy/phy_mux.c:phy_mux_attach() {
->     ...
-> 	xa_for_each(&mux->ports, id, port)
-> 		phy_mux_port_deselect(port);
->     ...
-> }
-> 
-> For PHY ports this ends up in phy_mux_phy_power_down() -> phy_suspend().
-> phylink_fwnode_phy_connect() then returns with pl->phydev == NULL.
-> 
-> phylink_prepare_resume() is the helper that guarantees RXC for these
-> MACs, and it only looks at pl->phydev:
-> 
-> 	if (pl->config->mac_requires_rxc && phydev && phydev->suspended)
-> 		phy_resume(phydev);
-> 
-> stmmac sets mac_requires_rxc unconditionally. __stmmac_open() calls
-> phylink_prepare_resume() and then stmmac_hw_setup(), both before
-> phylink_start(), so no PHY gets resumed. On resume, phylink_suspend() ->
-> phylink_stop() -> phy_mux_stop() has already cleared pl->phydev, so the
-> same thing seems to happen there.
-> 
-> If the PHY stops RXC in power-down, wouldn't the DMA reset fail, so that
-> open or resume fails with "Hw setup failed"?
-> 
-> stmmac takes this path when its node has both phy-handle and
-> mii-mux-handle. No in-tree DT pairs stmmac with a mux today.
-> 
->> +	fwnode_handle_put(mux_fwnode);
->> +
->> +	return ret == -EPROBE_DEFER ? -ENODEV : ret;
->> +}
->> +
->>  /**
->>   * phylink_fwnode_phy_connect() - connect the PHY specified in the fwnode.
->>   * @pl: a pointer to a &struct phylink returned from phylink_create()
->> @@ -2501,7 +2545,7 @@ EXPORT_SYMBOL_GPL(phylink_of_phy_connect);
->>   * @flags: PHY-specific flags to communicate to the PHY device driver
->>   *
->>   * Connect the phy specified @fwnode to the phylink instance specified
->> - * by @pl.
->> + * by @pl, or attach to the PHY multiplexer it refers to.
-> 
-> [Severity: Low]
-> This isn't a bug, but phylink_of_phy_connect() forwards to this function,
-> and its kernel-doc still says:
-> 
->  * Connect the phy specified in the device node @dn to the phylink instance
->  * specified by @pl. Actions specified in phylink_connect_phy() will be
->  * performed.
-> 
-> With mii-mux-handle, none of those actions (attaching the PHY,
-> restricting its advertisement, starting it, enabling interrupts, updating
-> the supported/advertising masks) happen until phylink_mux_select() runs
-> after phylink_start().
-> 
-> Should that comment be updated as well? It is still unchanged at the end
-> of the series.
-> 
->>   *
->>   * Returns 0 on success or a negative errno.
->>   */
->> @@ -2516,6 +2560,13 @@ int phylink_fwnode_phy_connect(struct phylink *pl,
->>  	if (!phylink_expects_phy(pl))
->>  		return 0;
->>  
->> +	ret = phylink_attach_mux(pl, fwnode, flags);
->> +	if (ret)
->> +		return ret;
->> +
->> +	if (pl->mux)
->> +		return 0;
-> 
-> [Severity: Medium]
-> This changes what a successful phylink_fwnode_phy_connect() or
-> phylink_of_phy_connect() guarantees. Are the existing callers ready for
-> pl->phydev to be NULL here?
-> 
-> mvneta_mdio_probe() queries WoL right after connecting:
-> 
-> drivers/net/ethernet/marvell/mvneta.c:mvneta_mdio_probe() {
->     ...
-> 	int err = phylink_of_phy_connect(pp->phylink, pp->dn, 0);
->     ...
-> 	phylink_ethtool_get_wol(pp->phylink, &wol);
-> 	device_set_wakeup_capable(&pp->dev->dev, !!wol.supported);
->     ...
-> }
-> 
-> The Turris Omnia WAN port is an mvneta, and the DTS change in this series
-> gives it mii-mux-handle. There, wol.supported would be 0 and the netdev
-> would be marked not wakeup-capable, even though the 88E1514 behind the
-> mux supports WoL.
-> 
-> stmmac_init_phy() also calls phylink_ethtool_get_eee()/set_eee() right
-> after connecting, to program the PHY's tx_lpi_timer. With a mux that
-> would silently do nothing.
-> 
-> Also, stmmac_init_phy() only calls phylink_fwnode_phy_connect() when
-> fwnode_get_phy_node() finds a phy-handle:
-> 
-> 	if (!phy_fwnode || IS_ERR(phy_fwnode)) {
-> 		int addr = priv->plat->phy_addr;
-> 
-> So a MAC node that only has mii-mux-handle, like the mii-mux-auto.yaml
-> example, never reaches phylink_attach_mux(). It fails with "no phy found"
-> when phy_addr < 0.
-> 
-> Should these callers be adapted along with this change?
-> 
->> +
->>  	phy_fwnode = fwnode_get_phy_node(fwnode);
->>  	if (IS_ERR(phy_fwnode)) {
->>  		/* PHY mode requires a PHY to be specified. */
-> 
-> [ ... ]
-> 
->> @@ -2727,6 +2787,8 @@ void phylink_stop(struct phylink *pl)
->>  {
->>  	ASSERT_RTNL();
->>  
->> +	if (pl->mux)
->> +		phy_mux_stop(pl->mux);
-> 
-> [Severity: Medium]
-> The commit message says phylink has no PHY "between the time it attaches
-> to the mux and the first selection". Doesn't every phylink_stop() also
-> drop the PHY?
-> 
-> phylink_stop()
->   phy_mux_stop()
->     phy_mux_select(mux, NULL)
->       __phy_mux_deselect_port()
->         phylink_mux_deselect()
->           phylink_clear_phydev()
-> 
-> After that, phy_mux_port_set_parent_phy(..., false) sets netdev->phydev
-> to NULL.
-> 
-> While the interface is down, phylink_ethtool_ksettings_set() with
-> cfg_link_an_mode == MLO_AN_PHY and no PHY falls through to the branch
-> commented "All that is left are in-band links". It stores speed, duplex
-> and advertising in pl->link_config and returns 0.
-> 
-> On the next open, phylink_mux_select() -> phylink_bringup_phy()
-> overwrites pl->link_config.advertising with phy->advertising. The PHY
-> itself was never reprogrammed.
-> 
-> So would an ethtool -s, or a systemd .link file applied while the device
-> is down, be accepted and then silently lost?
-> 
-> In the same state, phylink_ethtool_set_wol() and phylink_ethtool_set_eee()
-> return -EOPNOTSUPP, and phylink_ethtool_get_wol() reports no support.
-> ksettings_get reports the leftover pl->supported/advertising of whichever
-> PHY was selected last.
-> 
->>  	if (pl->sfp_bus)
->>  		sfp_upstream_stop(pl->sfp_bus);
->>  	if (pl->phydev)
-> 
-> [ ... ]
-> 
->> +static int phylink_mux_select(struct phy_mux *mux, struct phy_mux_port *port,
->> +			      void *priv)
->> +{
->> +	struct phylink *pl = priv;
->> +	struct phy_device *phy;
->> +	int ret;
->> +
->> +	if (port->type != PHY_MUX_PORT_PHY)
->> +		return -EOPNOTSUPP;
->> +
->> +	if (pl->phydev)
->> +		return -EBUSY;
->> +
->> +	phy = port->phydev;
->> +
->> +	ret = phylink_bringup_phy(pl, phy, port->interface);
->> +	if (ret) {
->> +		phy->phylink = NULL;
->> +		return ret;
->> +	}
->> +
->> +	pl->link_config.interface = port->interface;
-> 
-> [Severity: High]
-> Is the PHY still suspended when phylink_mux_select() runs?
-> 
-> phy_mux_attach() deselects every port right after phy_attach_direct().
-> For PHY ports that ends in phy_mux_phy_power_down() -> phy_suspend(),
-> and every later deselection suspends the port again. Nothing in
-> phy_mux.c resumes the PHY before it calls pops->select().
-> 
-> phylink_mux_select() then calls phylink_bringup_phy() and
-> phylink_mac_initial_config() on that suspended PHY. Only the final
-> phy_start() goes through __phy_resume(). Before that point:
-> 
->  - phylink_bringup_phy() does MDIO accesses through phy_support_eee(),
->    phy_eee_tx_clock_stop_capable() and phy_eee_rx_clock_stop()
-> 
->  - phy_request_interrupt() -> phy_enable_interrupts() calls
->    config_intr()
-> 
->  - phylink_major_config() calls phy_config_inband()
-> 
-> Without a mux this ordering doesn't occur, because phy_attach_direct()
-> resumes the PHY before phylink_bringup_phy() is called.
-> 
-> Several in-tree drivers don't tolerate register accesses in that
-> state:
-> 
->  - bcm54xx_resume() notes that writes to registers other than BMCR
->    are ignored until PDOWN is cleared, and resume can soft-reset and
->    re-run config_init
-> 
->  - kszphy_resume() says leaving power-down generates an internal
->    global reset
-> 
->  - rtl821x_suspend() gates priv->clk while suspended
-> 
-> On those PHYs, the interrupt enable written by config_intr(), or the
-> inband and EEE clock-stop settings, could be ignored or wiped by the
-> resume in phy_start(). phylib would then believe interrupts are
-> enabled and stop polling while the hardware still has them masked.
-> The link would never come up. If config_intr() fails outright, the
-> PHY is silently downgraded to PHY_POLL.
-> 
-> Should the PHY be resumed before phylink_bringup_phy(), either here
-> (and suspended again if select fails) or by phy_mux before it calls
-> pops->select()?
+Use normal NAPI weight 64 and external-DDR QM/TM setup, with no module
+parameters. Support scatter-gather TX and multi-buffer RX, bounded
+initialization, tracked DMA ownership, shared NI register serialization
+and protective reset before freeing active mappings. No checksum/NAT
+offload or performance capability is added.
 
-Ah I missed that yeah, OK this needs addressing.
+The port byte counters previously wrapped at 4 GiB on 32-bit ARM.
+Use the network core's 64-bit per-CPU totals and preserve the existing
+error and drop counters. Allow independent MAC addresses on each
+netdev. With PAUSE temporarily enabled for testing, QCA8337 PAUSE
+frames stopped transmission on both GMACs with different addresses.
+The MAC accepts PAUSE on full-duplex fixed links to a partner described
+as asymmetric-only. The board DTS change uses the standard asym-pause
+property and is separate. On Almond+ with TX PAUSE enabled for testing,
+no outgoing PAUSE frames were observed when the CPU RX ring filled on
+either GMAC. Leave hardware generation disabled and omit symmetric
+PAUSE from the advertised MAC capabilities.
 
-pw-bot: cr
+The driver exposes no MAC-level Wake-on-LAN support. The NI
+magic-packet comparator uses the shared MAC prefix and cannot follow
+arbitrary independent netdev MAC addresses. PHY-based wake support can be considered separately once
+the PHY capability and board wake path are verified.
 
-> 
-> [Severity: Low]
-> Can this store race with phylink_resolve()?
-> 
-> phylink_mux_select() runs from the mux state work after phylink_start()
-> has cleared PHYLINK_DISABLE_STOPPED. phylink_bringup_phy() has already
-> published pl->phydev at this point. This line writes
-> pl->link_config.interface with only rtnl held.
-> 
-> phylink_resolve() can be queued at the same time by phylink_pcs_change(),
-> phylink_mac_change() or phylink_phy_change(). It reads and writes the
-> same field under state_mutex:
-> 
-> drivers/net/phy/phylink.c:phylink_resolve() {
->     ...
-> 	if ((mac_config && link_state.interface != pl->link_config.interface) ||
-> 	    pl->force_major_config) {
-> 		...
-> 		pl->link_config.interface = link_state.interface;
->     ...
-> }
-> 
-> Could resolve compare against a stale interface and run an extra major
-> config while select is changing it?
-> 
-> Later in the series, this same unlocked block also gets
-> clear_bit(PHYLINK_DISABLE_LINK) and a pl->req_link_an_mode store.
-> 
->> +	phylink_mac_initial_config(pl, false);
->> +	phy_start(phy);
->> +
->> +	return 0;
->> +}
->> +
->> +static void phylink_mux_deselect(struct phy_mux *mux,
->> +				 struct phy_mux_port *port, void *priv)
->> +{
->> +	struct phylink *pl = priv;
->> +	struct phy_device *phy;
->> +
->> +	if (pl->phydev != port->phydev)
->> +		return;
->> +
->> +	phy = port->phydev;
->> +
->> +	if (phy_is_started(phy) || phy->state == PHY_ERROR)
->> +		phy_stop(phy);
->> +
->> +	phylink_clear_phydev(pl);
->> +
->> +	if (phy_interrupt_is_valid(phy))
->> +		phy_free_interrupt(phy);
-> 
-> [Severity: Medium]
-> phylink_destroy() is called without rtnl held. Both of its neighbours
-> here, sfp_bus_del_upstream() and phylink_destroy_sfp_cage_port(),
-> take rtnl_lock() themselves. phylink_detach_mux() takes no lock at
-> all, but the paths it can race with rely on rtnl:
-> 
->  - phy_mux_unregister() takes rtnl_lock() before it checks
->    mux->netdev and calls pops->detach(). That ends in
->    phylink_mux_detach(), which clears pl->mux.
-> 
->  - phy_mux_state_machine() runs phy_mux_select() under rtnl.
->    phy_mux_stop() only does cancel_work(), not cancel_work_sync(), so
->    rtnl is the only thing keeping the work from running alongside
->    detach.
-> 
-> If pl->mux is still set when phylink_destroy() runs, could
-> phylink_destroy() and phy_mux_unregister() both detach the same mux,
-> so that phy_detach() and device_link_del() run twice? Could a state
-> work item that is already running still dereference pl after the
-> kfree(pl) at the end of phylink_destroy()?
-> 
-> If the mux was started, the chain phy_mux_detach() -> phy_mux_stop()
-> -> phylink_mux_deselect() -> phylink_clear_phydev() also hits
-> ASSERT_RTNL().
-> 
-> Most drivers call phylink_disconnect_phy() under rtnl before
-> phylink_destroy(). So this needs a teardown or error path where the
-> mux is still attached at destroy time.
-> 
-> Should phylink_destroy() take rtnl_lock() around phylink_detach_mux(),
-> and should phylink_detach_mux() get an ASSERT_RTNL()?
-> 
-> [Severity: Medium]
-> With a mux, does PHY-based Wake-on-LAN still work across suspend?
-> 
-> When the PHY handles WoL, phylink_suspend() calls phylink_stop(). That
-> now goes through phy_mux_stop() -> phylink_mux_deselect(), which reaches
-> this phy_free_interrupt().
-> 
-> phy_free_interrupt() calls config_intr(PHY_INTERRUPT_DISABLED) and then
-> frees the IRQ. Some PHYs signal WoL through their interrupt enable
-> register: at803x writes 0 to AT803X_INTR_ENABLE, and Marvell clears the
-> IMASK register that holds WOL_EIE. On those PHYs this disables the wake
-> source.
-> 
-> phy_suspend() in the port deselect returns -EBUSY because WoL is enabled.
-> The PHY therefore stays powered but can no longer raise a wake.
-> 
-> Without a mux, phylink_stop() only calls phy_stop(), which leaves the
-> interrupt configuration and the IRQ in place.
-> 
-> phylink_suspend() then does:
-> 
-> 	} else {
-> 		phylink_stop(pl);
-> 	}
-> 
-> 	if (phylink_phy_pm_speed_ctrl(pl))
-> 		phylink_speed_down(pl, false);
-> 
-> phylink_phy_pm_speed_ctrl() needs pl->phydev, and deselect has already
-> cleared it. When wol_phy_speed_ctrl is set, wouldn't phylink_speed_down()
-> be skipped, leaving the PHY at full link speed during WoL suspend?
-> 
->> +
->> +	phy->phylink = NULL;
->> +}
-> 
-> [ ... ]
-> 
+The driver builds for ARM with W=1 and warnings as errors, both as a
+module and built in. Full allmodconfig and allyesconfig builds complete
+with W=1 after leaving pre-existing base-tree warnings non-fatal.
+On Almond+, an OpenWrt RAM build exercised LAN1 over each QCA8337
+CPU port with the standard two-byte QCA tag. Five two-packet ICMP
+exchanges succeeded while assigning and changing different MAC
+addresses for the two GMACs. RX/TX counters increased on the
+selected GMAC in each case. All MTD partitions were read-only and
+the watchdog returned to OpenWrt.
+
+Earlier combined-kernel Almond+ checks covered reset/probe/removal, LAN1
+protected-data transfers and automatic watchdog return to normal OpenWrt.
+Separate earlier fixtures checked 600 UDP echoes, 20 ICMPv6 replies and
+448 scatter-gather/jumbo frames. Protected-region hashes and flash layout
+matched; unrelated concurrent settings activity was excluded from any
+unchanged-settings claim. These observations predate the new retry/context
+fixes and are integration/functional checks, not throughput or offload
+results.
+
+The v10 driver also builds on ARM with W=1 and -Werror. In a native
+Linux RAM boot, Almond+ passed bidirectional TCP and UDP and ICMP on
+both external ports. LAN passed 8000-byte ICMP and UDP payloads.
+All NAND partitions were read-only and the board returned to the
+installed system automatically.
+
+Changes in v10:
+- Reject frames above the TX descriptor limit before DMA mapping.
+- Map TX buffers before taking the shared ring lock and consume completed
+  SKBs after dropping it. Initialize the TX lock once during probe.
+- Retain the pending RX refill deadline, use bottom-half locking and
+  batch DMA buffer reposting.
+- Validate XRAM links and buffer pools. Use order-zero pages for jumbo
+  RX payload and recheck the write pointer after clearing IRQ status.
+- Preserve the receive calendar slots of enabled GE2 ports.
+- Link to review: https://lore.kernel.org/all/sashiko-outbox-252467@kernel.org/
+- Link to v9: https://patch.msgid.link/20261205-b4-cs7542-ethernet-v9-0-8fbf7e3314a5@gmail.com
+
+Changes in v9:
+- Disable netpoll for the shared TX lock and acquire the GMAC OF node
+  through phylink and netdev teardown.
+- Use standard drop/error counters and sleepable RX pool allocation.
+- Drain RX from the refreshed write pointer and preserve the vendor
+  tail settle time.
+- Write little-endian TX descriptors, publish the head after the full
+  mapping succeeds and program the shared DRR shaper once per port.
+- Honour RX PAUSE on fixed asymmetric links. In an Almond+ register
+  A/B/A test with a congested receiver, the TCP retransmit counts were
+  1838 with RX PAUSE off, 75 with it on, and 1066 with it off again.
+- Publish consumed RX descriptors in eight-packet batches. In paired
+  200 Mbit/s receive tests on the combined image, the ring was nearly
+  full in 3.80% and 0.89% of samples, with 142 and 38 TCP retransmits.
+  The combined image includes the board DTS and downstream support.
+- Link to the v8 review: https://lore.kernel.org/all/sashiko-outbox-251080@kernel.org/
+- Link to v8: https://patch.msgid.link/20261204-b4-cs7542-ethernet-v8-0-4b625ce9fe82@gmail.com
+
+Changes in v8:
+- Rebase onto current net-next (Willem de Bruijn).
+- Anchor MAINTAINERS independently of the global-controls entry.
+- Pick up Rob Herring's Reviewed-by on the unchanged binding.
+- Link to v7: https://patch.msgid.link/20261203-b4-cs7542-ethernet-v7-0-5d9a6ff7bc96@gmail.com
+
+Changes in v7:
+- Address Andrew Lunn's review. Simplify the FE return path and order
+  local declarations. Separate RX packet handling from the NAPI loop.
+- Allow independent MAC addresses, retain NVMEM probe deferral and
+  leave hardware pause disabled.
+- Link to v6: https://patch.msgid.link/20261202-b4-cs7542-ethernet-v6-0-a8c1905efa9f@gmail.com
+
+Changes in v6:
+- Keep zero-budget NAPI polling limited to TX completions.
+- Link to v5: https://lore.kernel.org/r/20261201-b4-cs7542-ethernet-v5-0-0c079f9c8b1b@gmail.com
+
+Changes in v5:
+- Use the network core's 64-bit per-CPU packet and byte totals.
+- Pack the MAC register value with get_unaligned_le32().
+- Update the global-controls dependency to v6.
+- Link to v4: https://lore.kernel.org/all/20261127-b4-cs7542-ethernet-v4-0-ea4d8cd6ef18@gmail.com/
+
+Changes in v4:
+- Bound DMA-owned RX head polling and defer retries with the IRQ masked.
+- Schedule NAPI with bottom halves disabled from process context.
+- Link to v3: https://lore.kernel.org/all/20261126-b4-cs7542-ethernet-v3-0-5db5d372e1bd@gmail.com/
+
+Changes in v3:
+- Include FCS in RX buffer recycling and retry transient descriptor ownership.
+- Validate the shared MAC prefix and reject sibling-clobbering changes.
+- Drop the RESET_CONTROLLER select from the Ethernet consumer.
+- Rely on reset provider error propagation instead of redundant status reads.
+- Use bulk deassert on bring-up; preserve all protective assertions on teardown.
+- Link to v2: https://patch.msgid.link/20261125-b4-cs7542-ethernet-v2-0-d0ea3c6eb375@gmail.com
+
+Changes in v2:
+- Use the common parent provider and all seven exclusive reset lines;
+  remove the virtual reset child, duplicate provider and consumer hook.
+- Assert and verify every line without protective-assert rollback;
+  retain active DMA allocations on any error and deassert in reverse order.
+- Use rgmii-id in the binding example for switch-inserted RX/TX delays.
+- Remove module parameters and unused internal-buffer mode; retain the
+  previous default external-DDR initialization policy.
+- Use NAPI weight64, plain static MMIO helpers and goto-based open cleanup;
+  retain the lock-protected publication and stopping gates.
+- Serialize shared NI RMW and stop on the first scheduler command error.
+- Keep MAC preflight before hardware cleanup registration and preserve
+  a late NVMEM probe defer instead of replacing it with a random MAC.
+- Recycle bounded RX fragments also when the frame is dropped.
+- Poll already queued RX after open and retain safe closed-port TX reaping.
+- Review Sashiko 231860: existing NI/SCH/NAPI fixes address the older v1;
+  temporary BM initialization bypass clearing follows the vendor sequence.
+- Link to v1: https://lore.kernel.org/all/20261123-b4-cs7542-ethernet-v1-0-fdb5e8c2d508@gmail.com/
+
+---
+Fil Dunsky (3):
+      dt-bindings: net: Add Cortina CS7542 network engine
+      net: cortina: Add CS7542 CPU network datapath
+      MAINTAINERS: Add CS7542 network engine support
+
+ .../bindings/net/cortina,cs7542-ethernet.yaml      |  162 ++
+ MAINTAINERS                                        |    7 +
+ drivers/net/ethernet/cortina/Kconfig               |   13 +
+ drivers/net/ethernet/cortina/Makefile              |    3 +
+ drivers/net/ethernet/cortina/cs752x_fe.c           |  475 +++++
+ drivers/net/ethernet/cortina/cs752x_ne.c           | 2002 ++++++++++++++++++++
+ drivers/net/ethernet/cortina/cs752x_ne.h           |   13 +
+ drivers/net/ethernet/cortina/cs752x_sch_tm.c       |  689 +++++++
+ 8 files changed, 3364 insertions(+)
+---
+base-commit: aea6deaf6b3c8a204242a4ca1fdb26e8e74de5fc
+change-id: 20261123-b4-cs7542-ethernet-59c15dbc7e7e
+prerequisite-message-id: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
+prerequisite-patch-id: 27fe25055bcadb3c3fbc8b6788f31c2fb791df38
+prerequisite-patch-id: ae69b5cca6f4604972300a89411bdca0ea19ab57
+prerequisite-patch-id: 55dc4f1e91fc85340c4422438225f50fdf636799
+prerequisite-patch-id: 66fccae72a8f951ac0ee182490e98543af29bd89
+prerequisite-patch-id: 7fbe9405265ef3d1ec62811415a46c0061afd7c8
+prerequisite-patch-id: 01ece2c91e080d5cae6af81944159373776484ca
+
+Best regards,
+--  
+Fil Dunsky <filipp.dunsky@gmail.com>
+
 
 
