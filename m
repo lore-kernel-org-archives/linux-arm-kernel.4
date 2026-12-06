@@ -2,80 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E50BA606A33D
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 14:38:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EA0A606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 14:42:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=efopNS01;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Uj8Suklc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mnf5rbd9;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oHALiAL6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=F551lJn/1Lbn3k2hlFZDP7L2052tW3AbsPmjeYb8jno=; b=efopNS012o+Blm
-	qnqYpptFfexrTw93xSba8sg2OZ53O0HvGd8v3YevoQ94hXYOCz4DUvW1BA0qxqwp0uxBiDtroh2Qd
-	MSUnggRDm2hBrDqbrLyhGWS9XkFrZX0P8y5/JgNEXSaZUhUYi8haHqhyuOp2frtffIbXX7RDdUNa7
-	TFUCGJIZ5Dc5xhpyBDsW5GMB8YBgwZt0AmyfZv4hYZQKy5HNhaqUDnuiCdELN65PBQplPDyd2Vcd3
-	Gdc3I8BoOPDJJIruRqkw42dySX1TKr71+Ui+e7w0xh8bdOZhwk2sV5FK0PGO/XkRKdL+gkgf9qKmB
-	A6n1t8DgVVLJvuqX+GZQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=jSnd4SKjfpiAufpNi2F9PswTY068UpBY1DA8Fs0AZuw=; b=mnf5rbd9Zx5Db+PAyYK3CztVXU
+	7ngGKUX5jqvNCW5mF+xmtFNq3XMMvaJ2uiIfi1pv9TBr1AOWaLkMdCMtw9ANDPDe4VVHrnw5AMkFa
+	EEN4irNC6vAN8uvG/W68s3eyErIS6PU/8yUFGbquWCWYk8UlD97JARzXbXLS4DJFyG58aTg/MIxtV
+	raA5oavMms869O66h7ZrKdovLOs4pzF1/SaktMUEdzx0SLiY45Z4GkYZ97Jl+IrEUjWwFUWIx32tz
+	p0gWa10TT3mbHGEeDec/PFRlFMGvuO0OUJbmdogC/QTeHhUdFisXnqema+vteCZEbmHxnN2Ibjjqq
+	JMeS9yvw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaDNJ-00000003foZ-3KTv;
-	Sun, 06 Dec 2026 14:38:01 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+	id 1xaDRX-00000003g20-1ckP;
+	Sun, 06 Dec 2026 14:42:23 +0000
+Received: from out-217.mta1.migadu.com ([2001:41d0:203:375::d9] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaDNG-00000003foA-1V93
+	id 1xaDRU-00000003g1F-2aPf
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 06 Dec 2026 14:37:59 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 66117C026D8;
-	Sun,  6 Dec 2026 14:38:08 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7CB5C604C0;
-	Sun,  6 Dec 2026 14:37:55 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2A27011EA16D6;
-	Sun, 06 Dec 2026 15:37:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796567873; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=F551lJn/1Lbn3k2hlFZDP7L2052tW3AbsPmjeYb8jno=;
-	b=Uj8Suklc+NTlLBKq9w7gUFBjiHWHZ2wdh/iGnJU2fHPS4LcpVYQJQbhK8ulvve66n32q0r
-	kcAv70yU4dyVPz7xrPYr5VnfSSHyMbQwpCZd/9NrjCCANyh5gTfNawPf0XnHOikycvHkjA
-	iQrVXlj3JRdSlt1kRMlTqlutOcq0lDScvK6zxXyXCp5ONWmpnGhhhl7vIaRUR72acB+kd8
-	1myS67S6rANf/1AgnYrbElwaUmWB59e84Tk7cIqa4ijOvorX/H2NNs+xoHjfD6srOxvtB3
-	VftPwVtJqfzBWpwP3Yt7JiXoI1qTBw+O4UKnzKqzS3TS1sfxw6SeP1DJigHtsQ==
-Message-ID: <a19d46d2-516d-4af4-a0b8-609d3ee229f3@bootlin.com>
-Date: Sun, 6 Dec 2026 15:37:45 +0100
+	Sun, 06 Dec 2026 14:42:22 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=jSnd4SKjfpiAufpNi2F9PswTY068UpBY1DA8Fs0AZuw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796568138; v=1; x=1797172938;
+ b=oHALiAL6GzrYTq0rOOIK8qN7SVN7ysiY1sblFdRN5kQVMJqIo8zlvgZkDAsE6NUScMruh24H
+ sCxDy1i3HXcqTKut4QQqZFsBWO7vuVMu6TYOciSUW5qd0+XUOkBS/j5j1Jc6CD6bMcAHa9XiWwH
+ 9YtYU7kLs13mMRQkmmmGwVwM=
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id 0697210bcf6fa9e6;
+	Sun, 06 Dec 2026 14:42:17 +0000
+X-Mizu-Trace-ID: 0697210bcf6fa9e6
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c390766295so2654e87.1
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 06 Dec 2026 06:42:13 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH+g6Wwi5jJkViDbo76w7rxnWnPkkSbx9mZ63ljuaGKFe0RaBm2bdjJISI9MuLxPjHcuQvkut72WTOFjXRm+EAz@lists.infradead.org
+X-Gm-Message-State: AB4q+uGCLKURYCr7arbgo+VKu6Rd8zpd/c3XfaYNrEbGpD6hrIYeEZqG
+	R1vSOg9k87nxKXZRCVcRTRY2xKGN4jQN9tfPqPEPvr5XozoHct6zoD/v1p5bC+qKI4JQ14unBi+
+	B9or6WhUEH5JXbbUxaxzEFrykt3y4uvHlgIp0rp35
+X-Received: by 2002:a05:6512:15a2:b0:5c3:9e8a:9619 with SMTP id
+ 2adb3069b0e04-5c39e8a9918mr4489e87.33.1796568131038; Sun, 06 Dec 2026
+ 06:42:11 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 04/12] net: phy: phy_mux: Allow attaching a mux
- to a net_device
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
- edumazet@kernel.org, willemb@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, kabel@kernel.org, sebastian.hesselbarth@gmail.com,
- gregory.clement@bootlin.com, hkallweit1@gmail.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org,
- conor+dt@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
- christophe.leroy@csgroup.eu, herve.codina@bootlin.com, f.fainelli@gmail.com,
- vladimir.oltean@nxp.com, kory.maincent@bootlin.com, o.rempel@pengutronix.de,
- nicveronese@gmail.com, horms@kernel.org, marcin.s.wojtas@gmail.com,
- daniel@makrotopia.org, dimitri.fedrau@liebherr.com,
- frank.wunderlich@linux.dev, p.ameruoso@live.it, f@lex.la
-References: <20261204110622.1106492-5-maxime.chevallier@bootlin.com>
- <179647310752.3146.1046625871089751112@kernel.org>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <179647310752.3146.1046625871089751112@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+References: <20261204091225.775137-1-sesame_h@qq.com> <tencent_D220D7CF2E1652BC42B9CA0D60E9DD43C908@qq.com>
+In-Reply-To: <tencent_D220D7CF2E1652BC42B9CA0D60E9DD43C908@qq.com>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Sun, 6 Dec 2026 14:41:34 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTxa8D_iBj1+zPdkUgMioKTdnmoVis8bzrf6_kP=Y+xjiw@mail.gmail.com>
+X-Gm-Features: Aa3M54qVv2_ww_UW3VkmlDf3fq40yZSaUk94TdV3EjMyRenu7exDcO1CobNwEDc
+Message-ID: <CA+EHjTxa8D_iBj1+zPdkUgMioKTdnmoVis8bzrf6_kP=Y+xjiw@mail.gmail.com>
+Subject: Re: [PATCH 1/2] KVM: arm64: Trap RAS error records whenever the host
+ has RAS
+To: Minhang Zhang <sesame_h@qq.com>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Joey Gouly <joey.gouly@arm.com>, 
+	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Cornelia Huck <cohuck@redhat.com>, Christoffer Dall <christoffer.dall@linaro.org>, 
+	Dongjiu Geng <gengdongjiu@huawei.com>, James Morse <james.morse@arm.com>, 
+	Ben Horgan <ben.horgan@arm.com>, linux-arm-kernel@lists.infradead.org, 
+	kvmarm@lists.linux.dev, Minhang Zhang <zhangminhang@kylinos.cn>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_063758_625909_792551FC 
-X-CRM114-Status: GOOD (  28.66  )
+X-CRM114-CacheID: sfid-20261206_064220_875933_180BEF79 
+X-CRM114-Status: UNSURE (   6.81  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -87,131 +87,26 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Minhang,
 
-
-On 12/5/26 13:18, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 6 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 3 · Low: 3
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] Only the parent's optional pops->detach can undo an attach.
-> - [Medium] At this commit phy_mux_detach() takes no lock and asserts
->   none, yet it clears mux->pops, mux->parent_priv and mux->netdev and…
-> - [Medium] net: phy: phy_mux: phy_mux_attach() clobbers dev->sfp_bus
-> - [Low] The commit message and kernel-doc describe things this commit
->   does not contain.
-> - [Low] The patch deletes the still-accurate kernel-doc line "The mux
->   still has to be freed with phy_mux_free()" from phy_mux_unregister().
-> - [Low] fwnode_phy_mux_attach() holds the global phy_mux_mutex across
->   phy_attach_direct() for every muxed PHY, across device_link_add(), and…
-
+On Fri, 04 Dec 2026 09:12:24 +0000, Minhang Zhang <sesame_h@qq.com> wrote:
 [...]
+> That capability is only registered when CONFIG_ARM64_RAS_EXTN is enabled.
+> On a RAS-capable host built without this option, accesses can reach the
+> physical error record registers instead of KVM's emulation.
 
-> [Severity: Medium]
-> phy_attach_direct() does more than set dev->phydev. When the PHY has a
-> downstream SFP cage, it also does this:
-> 
-> drivers/net/phy/phy_device.c:phy_attach_direct() {
->     ...
-> 	if (dev) {
-> 		phydev->attached_dev = dev;
-> 		dev->phydev = phydev;
-> 
-> 		if (phydev->sfp_bus_attached)
-> 			dev->sfp_bus = phydev->sfp_bus;
->     ...
-> }
-> 
-> The sysfs link creation is skipped when phydev->mux_port is set, but
-> this assignment is not. phy_mux_attach() then resets dev->phydev to
-> NULL and leaves dev->sfp_bus as it is.
-> 
-> Suppose one of the muxed PHYs has its own SFP cage, through an sfp
-> property handled by phy_sfp_probe() as on 88E1510, 88X3310 or QCA807x.
-> Attaching the mux then overwrites whatever dev->sfp_bus already held.
-> That could be the mux SFP cage that phylink_register_mux_sfp() sets up
-> later in the series, or another muxed PHY's cage.
+Can you please fix the VDISR_EL2 save and restore as well, in a separate
+patch? It's also keyed on ARM64_HAS_RAS_EXTN. With HCR_EL2.AMO set,
+guest accesses to DISR_EL1 are redirected to VDISR_EL2, so a vCPU can
+read what a vCPU of another VM wrote.
 
-So,
-          /--- SFP
-MAC --- MUX
-          \--- PHY --- SFP
-
-This is creative, we don't handle that no.
-
-> [ ... ]
-
-> [Severity: Medium]
-> phy_mux_detach() clears mux->pops, mux->parent_priv, mux->netdev and the
-> per-port attached state without taking or asserting any lock.
-> phy_mux_attach() writes these fields under phy_mux_mutex. The
-> check-then-call on them in phy_mux_unregister() below holds only rtnl.
-> 
-> Suppose a parent calls phy_mux_detach() without rtnl while the mux driver
-> is being unbound. Could that race with phy_mux_unregister() and cause a
-> NULL mux->pops dereference, or a double phy_detach()/put_device() on the
-> muxed PHYs?
-
-I can add an ASSERT_RTNL here ye
-
-
-
-> [Severity: Medium]
-> Is the optional pops->detach() the only thing that can undo an attach?
-> phy_mux_attach() treats the ops as optional:
-> 
->     if (pops && pops->attach)
->         pops->attach(mux, priv);
-> 
-> fwnode_phy_mux_attach() only returns an int. The parent can therefore
-> only get the mux pointer that phy_mux_detach() needs through
-> pops->attach.
-> 
-> If pops or pops->detach is NULL, or the detach callback does not call
-> phy_mux_detach(), nothing here detaches the PHYs. phy_mux_free() then
-> calls phy_mux_port_destroy() on every port. For ports that still have
-> port->attached set, that only unbinds the PHY and never calls
-> phy_detach():
-> 
-> drivers/net/phy/phy_mux.c:phy_mux_port_destroy() {
->     ...
-> 	case PHY_MUX_PORT_PHY:
-> 		phy_mux_port_unbind_phy(mux_port);
-> 		fwnode_handle_put(mux_port->fwnode);
-> 		break;
->     ...
-> }
-> 
-> Would this leak the references taken by phy_attach_direct(), the
-> link_topo entry and mux->devlink? It would also leave
-> phydev->attached_dev pointing at a netdev that may be freed later.
-> 
-> At the end of the series, the only in-tree parent is phylink. It always
-> passes phylink_mux_ops with all callbacks, and phylink_mux_detach()
-> calls phy_mux_detach(). Triggering this would take a caller that misuses
-> the API.
-> 
-> Could phy_mux_attach() reject NULL attach/detach ops with -EINVAL? As an
-> alternative, phy_mux_unregister() could call phy_mux_detach() itself when
-> mux->netdev is still set after the callback.
-> 
-
-This is defensive programming :(
-
-Maxime
+Cheers,
+/fuad
 
