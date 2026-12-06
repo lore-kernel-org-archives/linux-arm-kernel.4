@@ -2,109 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7DAE606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 15:16:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2529D606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 15:19:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OvgCPMmq;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRniXiJK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P2Do/yh9;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Dfbo7n4v
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=iXfDYngTGXjnE/ulMrg88nhzUWlVAJD9XplBbEeQzzs=; b=OvgCPMmqGC3UgMQJ+fIFMa/uWn
-	tVFG3DNE9OUBhmDBwBlHQIRcWA2tqeMhN/t013ZUBH9qt+Awxhn7gjtQqbAakj1ocPzpqYPzKXXeS
-	+GTFSf5fmqW6FymFx9wdWVNg02miqXts7wWiqHwQxHAkAMFlfegaR+X5Jdw+ZTDmfV3/bvKLirTcq
-	FkcdHocyfcP1Le19troAhEDNmBB6GqT/v7aX7RLVQTNRWmKs1M/kzZaWplVHXqhORYWsZ6gXZuzq7
-	feJCabZOr0nQbcfDvqrjCArgj4/6oJU+26DIcHVP2YrUeaSetvkpq6XU6zps0bXePRy6s4LoTk4yf
-	P0HpSq/w==;
+	bh=VjeF4szM/Li9JmeKPubrepgLQQ1LzW+z0zcbJ1YhCzQ=; b=P2Do/yh9WDUDjD3lDIQ4ToxynN
+	Xm2qXunJzgPA6BQMl9/hfMFkIhyDH6uWEMcjwh3VgDiSJJgD1DA5QCHwKfiWSHuQalEMSQ9Y7dYov
+	jCFaC3/6UYzRK+gHFaxVUxZZlK9aUlejWNaay4k3LYtbUfdUspaAgPlKB/8UuUp8PkDT2KrO7NDRM
+	Iu1yF60gezEyLlQUcx8QvfC2lWNCYTlETNfAfVSlMKZVd6oakgoVnrJgelzlahdnf3oh/pzDHWg5P
+	Klyzs2hZyu8l3DCOmCWmy8NIzwPASH/kokA/xyZ5vNnSMNfvknwPa4+toLSS82PVeYNcNslAiNvi+
+	X8RL1oWA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaDxv-00000003hMX-3u2o;
-	Sun, 06 Dec 2026 15:15:51 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xaE1P-00000003hkZ-40eo;
+	Sun, 06 Dec 2026 15:19:27 +0000
+Received: from out-159.mta1.migadu.com ([2001:41d0:203:375::9f] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaDxt-00000003hM4-3T9b
+	id 1xaE1M-00000003hkB-12OD
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 06 Dec 2026 15:15:49 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E1146441C8;
-	Sun,  6 Dec 2026 15:15:48 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796570148;
-	b=xXrf12WyiOtGYCdSAMJ5K+nZoSRuVcu/Ihc0KTYtqHPhFUYTmWop3mLD3WujXONNDdnB
-	 M/oixM3S1j86tzcb3ASd3DvHuHz+e9HIDgamQk+gCQJbVB7TFALKuoamNO8ElvBGhsxDG
-	 ylEk5dD8zeWkAM31ZxfADgFiQHP6oaxfjOwSUOPCVCzn4+Zc51pdk3/q0aQi5y0DfqdDG
-	 2krB8rP4MpDXUZNAzUlpHZtQBaUs2lXQP0d4ICxuzotMu8sZH1kmWDsv44rZ89ScwGjEz
-	 eu1qOkxdihoJn+te7SfoyOI55zEpe2+mUqS5Fl3yeFeP0hfcHtzKnORLAh5XkYuF7Ww==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796570148;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iXfDYngTGXjnE/ulMrg88nhzUWlVAJD9XplBbEeQzzs=;
-	b=H7ri94J3T8/8rNuN97GJPsm4ymp1gv9xASWEFPq9zhwj+UJJ2hEn3YiG/AoX6YGzeNfx
-	 FrteDqmFLw8R27k8/vpf2e8+1dewlrEZM047bEjZPJRqhWBA1gbdISgMFBkQlPQ8OG99h
-	 lda1uKfZlUBdx6RY9QYJpoA8U6xOrp2n1EkiReyQS1bFrSeLVo4OWv6gy9L83f0Tes40F
-	 szJlrS5pzRRtp/P55zbOaNz/i7JusIm+Y9ngD4fVCzO1olI6XRxeDS2HliS2lyuxSmXLD
-	 F1nZ9CCsR3+SNTdNDUxqCXEhVd6c+Fs+WEOVksaXO/2MvNGuBfxq4/H1FHFnn/VeY9A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2141D1F0093B;
-	Sun,  6 Dec 2026 15:15:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796570148;
-	bh=iXfDYngTGXjnE/ulMrg88nhzUWlVAJD9XplBbEeQzzs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=iRniXiJK2EPHpP4eA/09pQAE8Bgw3df/R4phbJmkSDeQlrjAcK2g1kXatNDsPxaWe
-	 Bur7N5yI8OcJClEjTg+JmhdLlU9SLreXrNohB4nQmMs1B7kMK9KlnhkshRJJjNE50N
-	 LU+Oq8nT93xnSkCXCIV+DYMhnU3u4b7bM7m40w9iC1QPt9Ir4f11p6hkYN5kPZvAH5
-	 mffp4k540xsZyYDG/22uA5zmM4ArA2PpXvBR7oxovycxdao0auvZIYd4/XpDfshFJY
-	 TJ37/dBx80u9kxbg6URXBL0KXX6CMCYgtNeKxoKlUXD6ZJhRT119V2ne8zmNCn8Z03
-	 cTrezHhQsDk6Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A2369507C6;
-	Sun,  6 Dec 2026 15:15:47 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 18:15:34 +0300
-Subject: [PATCH net-next v10 1/3] dt-bindings: net: Add Cortina CS7542
- network engine
+	Sun, 06 Dec 2026 15:19:26 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=VjeF4szM/Li9JmeKPubrepgLQQ1LzW+z0zcbJ1YhCzQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796570360; v=1; x=1797175160;
+ b=Dfbo7n4v3C38C7P9k6cNAYgPQs/+0Hwm4glFwvRDlEh4V32hkTt5ViRNHLBwaUylKSI5iXuU
+ k15Oc0/CYBtB8atJHB9UEplTPXgttmRMhxe4y8FPhk0NfQgMRMqLwHg8UcnKBrJMOp7doYhXCrQ
+ SU4PSFUguVhmrMTXGIKjWoTw=
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id 4f7a3002acaacd9a;
+	Sun, 06 Dec 2026 15:19:20 +0000
+X-Mizu-Trace-ID: 4f7a3002acaacd9a
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c00d7ac49dso4893e87.1
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 06 Dec 2026 07:19:15 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGAs32i0mNrvkjdppZakw56beqaXocpQo0anyk+7XQJpW8aAiES9jPoFAi3zu8DLyNkfkkjd2+yZAV23EqN2ytX@lists.infradead.org
+X-Gm-Message-State: AB4q+uGNYkg6MQO9TJrl1XLWb1AGmfZ88mLfzJnf7mAHuxXYwnvMrh6G
+	M15oUFmJkubAct1v0zPqeg4aOnf5XGmnVUsZXb10Q9McgVnG5oAmjMLe6KTlJuOIvRwgSb7RB8x
+	MXbULU7yly2oDkgeiWeLe5vIflMx2co+nZB0ETtV/
+X-Received: by 2002:ac2:51d0:0:b0:5c3:a01c:2da6 with SMTP id
+ 2adb3069b0e04-5c3a01c2f35mr56e87.22.1796570354739; Sun, 06 Dec 2026 07:19:14
+ -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-b4-cs7542-ethernet-v10-1-d78a9c49c6e9@gmail.com>
-References: <20261206-b4-cs7542-ethernet-v10-0-d78a9c49c6e9@gmail.com>
-In-Reply-To: <20261206-b4-cs7542-ethernet-v10-0-d78a9c49c6e9@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>, 
- Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
- Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, Willem de Bruijn <willemb@google.com>, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796570144; l=5945;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=yJpboUqCukwTMRNjM+9EUZFGgLe2Bww+0uIVevU0Kyg=;
- b=+QowkFvtQP9fV34y2Q1jkD+QknNTiNybaNohtbB0E9zs25hVFOWq909BwvS1maaQvaC/1+5jU
- OnsfN65DUWZD0kFhxwsnIUee1vK+xjWRl85CCTJjVuEdmBXB/uDFFtF
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Content-Transfer-Encoding: 7bit
+References: <20261204091225.775137-1-sesame_h@qq.com> <tencent_489D5738F7A00121BD68A81804E299C2C205@qq.com>
+In-Reply-To: <tencent_489D5738F7A00121BD68A81804E299C2C205@qq.com>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Sun, 6 Dec 2026 15:18:00 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTxr-8Pm=e5AC+kYWmbkNv==rFJMJJ6NhQeZ2FJQU9P+Xw@mail.gmail.com>
+X-Gm-Features: Aa3M54qqyL5v2glmsUtrP512gOX88p7M2UK7dSrg1u9AeGQLHOH1EgGrpWoff9k
+Message-ID: <CA+EHjTxr-8Pm=e5AC+kYWmbkNv==rFJMJJ6NhQeZ2FJQU9P+Xw@mail.gmail.com>
+Subject: Re: [PATCH 2/2] KVM: arm64: Only clamp MTE_frac when the VM has MTE
+To: Minhang Zhang <sesame_h@qq.com>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Joey Gouly <joey.gouly@arm.com>, 
+	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Cornelia Huck <cohuck@redhat.com>, Christoffer Dall <christoffer.dall@linaro.org>, 
+	Dongjiu Geng <gengdongjiu@huawei.com>, James Morse <james.morse@arm.com>, 
+	Ben Horgan <ben.horgan@arm.com>, linux-arm-kernel@lists.infradead.org, 
+	kvmarm@lists.linux.dev, Minhang Zhang <zhangminhang@kylinos.cn>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261206_071924_943588_3C7CA2E2 
+X-CRM114-Status: UNSURE (   8.72  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,201 +85,32 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: filipp.dunsky@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Hi Minhang,
 
-Describe the CS7542 network engine register windows, interrupts, GMACs
-and reserved queue-manager memory. Require exclusive ownership of the
-seven NI/FE/TM/SCH/QM/DMA/NI-XRAM reset controls from the global provider.
-The shared DMA line includes both LSO and SSP. Use rgmii-id for the
-example switch peer which inserts RX and TX clock delays.
+On Fri, 04 Dec 2026 09:12:25 +0000, Minhang Zhang <sesame_h@qq.com> wrote:
+[...]
+> Use the MTE field from KVM's sanitised ID register, which includes both
+> the VM's MTE capability and the nested virtualisation restrictions.
+> Only apply the compatibility rewrite when that field reports MTE2,
+> leaving MTE_frac at zero for VMs where KVM hides MTE.
+>
+> Fixes: fe21ff5d4b46 ("KVM: arm64: Make MTE_frac masking conditional on MTE capability")
+> Signed-off-by: Minhang Zhang <zhangminhang@kylinos.cn>
+> Cc: stable@vger.kernel.org
 
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
----
- .../bindings/net/cortina,cs7542-ethernet.yaml      | 162 +++++++++++++++++++++
- 1 file changed, 162 insertions(+)
+As you note in the cover, this doesn't depend on 1/2, so it doesn't
+need to wait for a respin of that patch.
 
-diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
-new file mode 100644
-index 000000000..c5ba9b30e
---- /dev/null
-+++ b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
-@@ -0,0 +1,162 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/net/cortina,cs7542-ethernet.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Cortina Systems CS7542 network engine
-+
-+maintainers:
-+  - Fil Dunsky <filipp.dunsky@gmail.com>
-+
-+description: |
-+  The CS7542 network engine contains three GMACs, the network interface (NI),
-+  forwarding engine (FE), queue manager (QM), traffic manager (TM), scheduler,
-+  CPU XRAM interface and packet DMA. The CPU datapath uses the DMA-LSO TX
-+  queue and QM-managed RX buffers. The complete DMA-LSO/SSP register block
-+  and the combined reset domain must be exclusively owned by this device;
-+  a separate SSP DMA consumer cannot operate concurrently. A NAND controller
-+  using PIO does not consume that DMA block.
-+  The three GMAC station addresses share their first five bytes in NI
-+  registers; only the last byte is independent for each port.
-+
-+properties:
-+  compatible:
-+    const: cortina,cs7542-ethernet
-+
-+  reg:
-+    items:
-+      - description: NI registers
-+      - description: Complete DMA-LSO and DMA-SSP registers
-+      - description: FE registers and indirect table interfaces
-+      - description: QM registers
-+      - description: TM registers
-+      - description: Scheduler registers
-+      - description: CPU XRAM
-+
-+  reg-names:
-+    items:
-+      - const: ni
-+      - const: dma
-+      - const: fe
-+      - const: qm
-+      - const: tm
-+      - const: sch
-+      - const: xram
-+
-+  interrupts:
-+    items:
-+      - description: GMAC0 CPU receive queue interrupt
-+      - description: GMAC1 CPU receive queue interrupt
-+      - description: GMAC2 CPU receive queue interrupt
-+
-+  interrupt-names:
-+    items:
-+      - const: eth0
-+      - const: eth1
-+      - const: eth2
-+
-+  cortina,global-syscon:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description: Global control syscon for network drive strength and status.
-+
-+  resets:
-+    items:
-+      - description: Network interface reset.
-+      - description: Forwarding engine reset.
-+      - description: Traffic manager reset.
-+      - description: Scheduler reset.
-+      - description: Queue manager reset.
-+      - description: Shared DMA-LSO/SSP reset, exclusively owned by this consumer.
-+      - description: Network interface XRAM reset.
-+
-+  reset-names:
-+    items:
-+      - const: ni
-+      - const: fe
-+      - const: tm
-+      - const: sch
-+      - const: qm
-+      - const: dma
-+      - const: xram
-+
-+  memory-region:
-+    maxItems: 1
-+    description: |
-+      Reserved no-map DDR region used by the packet queue manager. Initial
-+      support uses the upper 64 MiB of the 512 MiB DDR layout at 0x1c000000.
-+
-+  "#address-cells":
-+    const: 1
-+
-+  "#size-cells":
-+    const: 0
-+
-+patternProperties:
-+  "^ethernet-port@[0-2]$":
-+    type: object
-+    $ref: ethernet-controller.yaml#
-+    unevaluatedProperties: false
-+    properties:
-+      reg:
-+        maxItems: 1
-+      phy-mode:
-+        enum: [rgmii, rgmii-id, rgmii-rxid, rgmii-txid]
-+    required:
-+      - reg
-+      - phy-mode
-+
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+  - interrupts
-+  - interrupt-names
-+  - cortina,global-syscon
-+  - resets
-+  - reset-names
-+  - memory-region
-+  - "#address-cells"
-+  - "#size-cells"
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/reset/cortina,cs7542-reset.h>
-+
-+    ethernet@f0010000 {
-+        compatible = "cortina,cs7542-ethernet";
-+        reg = <0xf0010000 0x500>, <0xf0090000 0x800>,
-+              <0xf0020000 0x4000>, <0xf0030000 0x400>,
-+              <0xf0040000 0x800>, <0xf0060000 0x100>,
-+              <0xf0400000 0x100000>;
-+        reg-names = "ni", "dma", "fe", "qm", "tm", "sch", "xram";
-+        interrupts = <GIC_SPI 37 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 38 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 39 IRQ_TYPE_LEVEL_HIGH>;
-+        interrupt-names = "eth0", "eth1", "eth2";
-+        cortina,global-syscon = <&global>;
-+        resets = <&global CS7542_RESET_NI>,
-+                 <&global CS7542_RESET_FE>,
-+                 <&global CS7542_RESET_TM>,
-+                 <&global CS7542_RESET_SCH>,
-+                 <&global CS7542_RESET_QM>,
-+                 <&global CS7542_RESET_DMA>,
-+                 <&global CS7542_RESET_NI_XRAM>;
-+        reset-names = "ni", "fe", "tm", "sch", "qm", "dma", "xram";
-+        memory-region = <&qm_reserved>;
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        ethernet-port@1 {
-+            reg = <1>;
-+            /* Fixed MAC-to-switch link; peer inserts RX/TX clock delays. */
-+            phy-mode = "rgmii-id";
-+            fixed-link {
-+                speed = <1000>;
-+                full-duplex;
-+            };
-+        };
-+    };
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 
--- 
-2.53.0
-
-
+Cheers,
+/fuad
 
