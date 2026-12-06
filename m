@@ -2,108 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9370A606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 07:00:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08A63606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 07:01:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Wrm6PE12;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCrA1oQL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yXocUw2y;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a/vVYsQX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=jP/hVsL32Itc1BhVw7i16KSMxmEZIsxtSrA7hZFPo1g=; b=Wrm6PE12M97j2r5BGyeyjgT6hB
-	n2dv1pmdM+k0F3Dn7RiFv7w+OgTAC0GtN8fOlj6TeHlJePhynI+5S3E3cjAefBtCwgDW9QAAHSPu9
-	j8QFyJRpSSCgcguiULFXQT/lpBp2U+01g1c9rYMDhNMqN2uPmjllPU7rwytyM3XepmO2Ci00aXH3l
-	7FcOjWktUhNOFL8nGVOjIxEQVrnybHTkh3ZKT4i15e2yF0bFASg6w+kYgp2ZVfztWHYPSIPtMMBQb
-	SlqSE0S3lFjLbz1X4Cxra1rCjPka2l48qdTcFGgnH1I1W7v8zY3o37kZbsn6zAUtrdWe3j7Lo5cvh
-	HOM7zqnw==;
+	bh=VZRDWv/pNVjK6R+VIWTtV1XmfjXTyzI0K0KKy8w3pCU=; b=yXocUw2ytHprH3ujSgaJuYjkXh
+	8aHON5DhFyzVbh6fWwMkFNFi+/J6tdMVBguyfBaBSezmnipcQbzaMjr9x9NpHnqGUQhMNw08faXSo
+	/Kf3zJ4SBejIdT6RzO2/ox+0wRpUWJP/T1jFogYnkpOiG0g0Ted109hTrJKrzEJqWxgWpvVMINcvK
+	hwaG0jKEVfK0R+YrCUc5mAdiQkM3hbkh5nkzTMTyKHd1j8HWbMvHBOLoqO/JVkNDDdjf6snZyf6N6
+	aMUIpcAJpaT0A4kKS1L2kLbALqjmFCQjbakDehSBX6vT1AuRh0IQ5ViX7mmxB/ovWIbwNtLho+gHg
+	Av7/A6Hg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa6EW-00000003LPo-0y9O;
-	Sun, 06 Dec 2026 07:00:28 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xa6Er-00000003LbP-2tiL;
+	Sun, 06 Dec 2026 07:00:49 +0000
+Received: from mail-ed1-x532.google.com ([2a00:1450:4864:20::532])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa6EQ-00000003LOg-0WmP;
-	Sun, 06 Dec 2026 07:00:23 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 340936117F;
-	Sun,  6 Dec 2026 07:00:21 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796540420;
-	b=psYpUv7scJeDlK9OVCRdyckbGZ1pUVefmPzES601KkraZeR9WU6vu1QsoWndlyHVNis2
-	 WxV6QG67z1fgBzKUH1VAUex2bG/cE4rG0+pz6B1nolITXMYtUgcbu5QmzmiMg7JO4rfSk
-	 uTrK6JaP7jUD+Z2toGjKedQrimaulbYl5Xn/Py25Ffx8yinRoJml2/W6L5rtRQdD4UDXw
-	 au9kbzPK12gAhiYTQQpMBXJmcvkn9dkVlUuPEcxPsWn5Smgkqygy/Pm3yIwa66WE5OYOj
-	 y6FKK8yKybOo+l/5Nf1WOgYcpbZ9KqLFPXD3xMCPQm2pmz7DkkU3/UaLwB33q/nIIuw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796540420;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jP/hVsL32Itc1BhVw7i16KSMxmEZIsxtSrA7hZFPo1g=;
-	b=kY6H1NG5d0j5W/mdsDgI9xkx3r9imMJKRDn4U+AHjIfg3RSPbbvYkBZx+za7JOmLCyls
-	 YxhGb/I+q6dhA3e9zAh9Bxboaa1nPEcjq9Y3y3A7l3BjXi466QPy3rgmSDr+Uc62dbNAc
-	 79FNTUZ5tI9Ns7hTDeJzsQYuv/rXAyZizwBDtkVJEScrQg3+Y53eWsd/65LzpKLHHeS/D
-	 2yaAcR6l4IQPJhN7uwIw1B/HNx8f7ESwU5mNwN53QxYj/ifigPAaASPbGEc5gWV2a7wQc
-	 QXGmxmcGNRKHP0ADup2bpDWAA5SKsVuHhrtjfM3KWyBh+3Y4ljcXmaJMZHe1yK9jnIA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 51D5F1F0092B;
-	Sun,  6 Dec 2026 07:00:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796540420;
-	bh=jP/hVsL32Itc1BhVw7i16KSMxmEZIsxtSrA7hZFPo1g=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=YCrA1oQL0JLLsoJ52fWIKp0jdeBaB8E+hcu6ZSBIkVo2NXe2LA86sO+5pKWe1heRP
-	 2Lgkrcb2+AQgpefWHJjrNRoVe3ophpbppRbgQqBs6eG3w8WPioksM0nUo2IvangBgB
-	 KwSgjZP2CBRsuN/NL6rlgVYsiLrQaoIGWngDTww8JHLRbI4/PI56ku0E3DvlX1hfiZ
-	 iDF3SlSPeYGMung+7+aR0xuC40VZkodTfvRvSpGCjGtuC3jQ7GekRWrYjrbPBvSDlF
-	 2LjUI+weNjMsgSzegBTWaDIQr1SzXbYZkepeZiphl+xSi7lQO5vk8ufdOG0rT0sU62
-	 LAALm1aNfQjpg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CA7D45066B;
-	Sun,  6 Dec 2026 07:00:19 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 07:00:19 +0000
-Subject: [PATCH v7 2/2] media: verisilicon: Reset the VDPU2 decoder after
- an error
+	id 1xa6Eo-00000003LZb-0Ue4
+	for linux-arm-kernel@lists.infradead.org;
+	Sun, 06 Dec 2026 07:00:47 +0000
+Received: by mail-ed1-x532.google.com with SMTP id 4fb4d7f45d1cf-6bc48670261so5346167a12.1
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 05 Dec 2026 23:00:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796540444; cv=none;
+        d=google.com; s=arc-20260327;
+        b=j7MxeFm0I02562wHS1mlE1tlTtvSlKEPZhKC3TJ+SrKBYiPWEY8ZHMmI/8uDozvBni
+         BMUAnoK4BcdgelxZUVo2Mu/MxgqI4D67MaxXyqFCTJkZyS1bS7hNKsfUYyvUE7KWmiG1
+         4ET95BC5ZhhsOcL26LoD/H6/eIbOcAvz0GjYNKuvfArqa1k0vJ3isHuxauEU3QKEmZMe
+         4nyyKf8LzWCmPdZerztXhlGm47yE62b9D3Bw0+I6MTL5CqZ2jaaCqRzreIAdYiNzfbBP
+         wlNTaytTMwfj+Fcvxb6lL3S288PM5gUySQSlzetouqSU6DyXWWr4guCOJR3bIULBj9i8
+         wOFg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=VZRDWv/pNVjK6R+VIWTtV1XmfjXTyzI0K0KKy8w3pCU=;
+        fh=4AHvs77bueiX1DsnimyBejdlAoo5TBfpGJv/Fzwwg14=;
+        b=Jp56H63uPs4JN+54Ie/IrMLjgX8mWwFjyXUYm+RX/A+IOy64Y7eazzPqlXN2Z9eRXt
+         Oy5U+G0eHVdo6U5Mr3NxrBb3MDthwgZVyBIoFnqYPeLDIEMC5rzVzW9hzdK70DFZx+w/
+         XtM1ROF+iU2OHYjvmI/tj8JWQ8LWZ1Cvxe4fsh52rskltXGFHK41iW4ENJo/ijoWWI33
+         0Wohw4qlCYC7wzwV0yuc4X/0uQ7m9wia+XSQnul0cYW5k36uGwmKjsY3yXyjzP8esq0z
+         d+TeLnfZK8VahssaHLfBVw0fpd/dHZn3b1CeYEx4JCXZ8p0nF+YblFMDbq57z8K2mWZp
+         /jDg==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796540444; x=1797145244; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VZRDWv/pNVjK6R+VIWTtV1XmfjXTyzI0K0KKy8w3pCU=;
+        b=a/vVYsQXJTG13Cv9b5xO0w3RsQxUUr+hcgHl+U7DaVmPThU7WtAWWm1C6/IMsSn08Z
+         le8ofIonFkvfgnfb8z/B8akleRNIzw/Xq9r2nffgiK10h32137L1VbodCiv1rGTb25O/
+         jjl3PnMs0HNgY3AJIUqlZM3hS398iDe5OB1AK7dNtLOgLFLClF5x71yHm7g5rzs3EKsR
+         52yjNp3WZBT4QJ2ZKb0Bo0M8CNN6f/T8hzlf7DbKXJI0XEp00s/velUsEhkwkEb1bsnz
+         2uadj/oxBsP/QUB2Kb75OjIdHvEm3cczk2ddIOIbjc/wEsLfSsNjMuw8Nd24DGXt2EaX
+         JoQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796540444; x=1797145244;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=VZRDWv/pNVjK6R+VIWTtV1XmfjXTyzI0K0KKy8w3pCU=;
+        b=XeQpm2a/LEI4yks//23M+xGB0wD8UN1quXkhs+X+arYnJOl+q0e45HOVo37vsKsuqJ
+         WeULsSY2V0wtpN+fc7FEcPptXpfMHBt7VJAK3mi0zCOYRHh9Q9z7WLMTph+Ewq4p/N1P
+         KcZFuaBoFnuQNlnUH5lvrRRoaU7J3/QhL1uKS1Ch2KIrrdwB5rqtRZcqxXJ4yERYU4Rd
+         sH/boT6cjL40nBLNmsVV+70172QEyh9MLms/kAuZY8aw26s+p7uALUoeE/gAkfK8gR6j
+         kejGyeYbEDWI5a1njRZFCs74JiOSS/Mme2yVSZgI6TTFQPjBC/ZJMr6FJeueTHhVgjV3
+         zM4Q==
+X-Forwarded-Encrypted: i=1; AL+hErFoP7GSIu0HYDdHECqyD1JcD45Ux9QhET2Hw65yHI2CEuSIxlgJAProyAx4GWaGHu34ZyGHNN+1GLBwEKYHM82b@lists.infradead.org
+X-Gm-Message-State: AB4q+uHXOu7L9xgh78AYfB/asyTLm6DDSmiEl1ww77a3UFyZlMRNsAS7
+	MoqJnBuxC3F/beDUfNOxUcBlOx3aYMS+XjQXt/4yhowWtoDBGFatZoDyD/EN7EfzGwRKdauTwHa
+	yYnAlas5j0Ypvnx5steGvf0ZWLOltnuA=
+X-Gm-Gg: AZFdTZf6ccv0CYHGUcQNvTtfX3TnJ9u87GDilKgQCzHLPTHG6HTnWi4MZxptc+kW4zr
+	i5MI2WK/2I2YUWVB4tu8ZbHiXk8RHz9r+ABrUH57f1OrnJ3pOwOIpGglAk23zPmp6poyicLgNZF
+	gCnTQFOTRpa0QeB7hhGEqt8iUInWv4CPRSQd/BkYh8jCIco2qvaD3UofiVrtzRqmiCjNCKVK+md
+	WbChJCpEavgQHTez7pEP66ObTPybSuvuGxqDejh0jI9BpITUFZ2mxEovVRAkgbFQ2jwZAxJe2ep
+	Lm6/rzQ647vDmduKAT1bJzmG0ws37RejJ2eAYEfJZBNpZZfzuIERJvlFMIkXK0WS8tRs0mtiLem
+	MjouFkZJldzWWmkOTv1gBLoV3823/SFvbZuk=
+X-Received: by 2002:a17:906:9fd1:b0:c52:58b1:aae4 with SMTP id
+ a640c23a62f3a-c5258b1ab7amr519571866b.21.1796540443456; Sat, 05 Dec 2026
+ 23:00:43 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-vdpu2-errreset-v7-2-7229b820ade3@gmail.com>
-References: <20261206-vdpu2-errreset-v7-0-7229b820ade3@gmail.com>
-In-Reply-To: <20261206-vdpu2-errreset-v7-0-7229b820ade3@gmail.com>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, Jonas Karlman <jonas@kwiboo.se>, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Arun Iyengar <aiyengar1990@gmail.com>, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796540418; l=3791;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=SIxz14HQTNL80C8FTlcf422vb2xQ6y1gjCFf6DwnB5E=;
- b=Ku5X6MJtXNejzt95TFZH7EUDIp1X4eqneiSYKO9YO/hPQGo7X24KAjLDF0vPrFNc6BBHOee2g
- dohBd6GQcd5Bw3x57wqprNvO68f7Rf3NE56mrJ+NGsitZ0qjI5RPGT0
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Content-Transfer-Encoding: 7bit
+References: <20261201-hwmon-da9091-v7-0-cfe7a426f645@gmail.com>
+In-Reply-To: <20261201-hwmon-da9091-v7-0-cfe7a426f645@gmail.com>
+From: Sander Speetjens <sander.speetjens@gmail.com>
+Date: Sun, 6 Dec 2026 08:00:00 +0100
+X-Gm-Features: Aa3M54rdb7MBrTK4f1CogygxdXq-0VsJTZ1fpuc735jcnrpDeqRbb4X4f2N5NTI
+Message-ID: <CAAOJLPG=ryGbG-78Vxf=PeQmX3v2fGr1Hmr29iNn7oHyi0hjpg@mail.gmail.com>
+Subject: Re: [PATCH v7 0/3] hwmon: add Raspberry Pi 5 PMIC driver
+To: Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Stefan Wahren <wahrenst@gmx.net>, 
+	Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	linux-kernel@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org, 
+	linux-doc@vger.kernel.org, Peter Robinson <pbrobinson@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261205_230046_209960_387160EC 
+X-CRM114-Status: GOOD (  10.81  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,125 +119,31 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: aiyengar1990@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+Hi Florian,
 
-After a buffer empty interrupt the VDPU2 core stays enabled, waiting for
-more stream, but the handler finishes the job. On the RK3588 VPU121 the
-core then read IOVA 0 until the hardware timeout and left the IOMMU in
-page fault.
+ > This patch is making changes in a non-hwmon include file, so I can
+ > not apply it, or at least not without an Acked-by: from a maintainer.
+ > Assuming it will be applied through some other tree,
+ > Acked-by: Guenter Roeck <linux@roeck-us.net>
+Guenter has Acked the hwmon portions but noted that the series also
+touches the non-hwmon raspberrypi-firmware header, so he prefers not
+to take it without an Ack (or for it to go through another tree)
 
-Lay the handler out like hantro_g2_irq() after Nicolas Dufresne's commit
-19c286b75507 ("media: verisilicon: Fix CPU stalls on G2 bus error"):
-ignore interrupts the decoder did not raise and report the error type.
-Where G2 lets a still enabled core run into its timeout, soft-reset it,
-then fail the job. rockchip_vpu2_dec_reset() now waits for the reset too.
+Stefan Wahren has already Reviewed-by the later patches (2/3 and 3/3).
 
-Fixes: 879dee56a40c ("media: rockchip/vpu: Add MPEG2 decoding support to RK3399")
-Cc: stable@vger.kernel.org
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
- .../media/platform/verisilicon/rockchip_vpu_hw.c   | 50 +++++++++++++++++++---
- 1 file changed, 44 insertions(+), 6 deletions(-)
+The series is already based on your broadcom/stblinux tree. Would you
+prefer to take the firmware property tag patch (and possibly the
+whole series) into your tree? That seems the cleanest route.
 
-diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-index 5784140f729f..c9e553fd2e79 100644
---- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-+++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-@@ -7,6 +7,7 @@
-  */
- 
- #include <linux/clk.h>
-+#include <linux/iopoll.h>
- 
- #include "hantro.h"
- #include "hantro_av1.h"
-@@ -385,21 +386,59 @@ static irqreturn_t rockchip_vpu1_vepu_irq(int irq, void *dev_id)
- 	return IRQ_HANDLED;
- }
- 
-+static void rockchip_vpu2_dec_soft_reset(struct hantro_dev *vpu)
-+{
-+	u32 val;
-+
-+	vdpu_write(vpu, 0, VDPU_REG_EN_FLAGS);
-+	vdpu_write(vpu, 1, VDPU_REG_SOFT_RESET);
-+	if (read_poll_timeout_atomic(vdpu_read, val, !val, 1, 5, false, vpu,
-+				     VDPU_REG_SOFT_RESET))
-+		dev_warn_ratelimited(vpu->dev, "decoder soft reset timed out\n");
-+}
-+
- static irqreturn_t rockchip_vpu2_vdpu_irq(int irq, void *dev_id)
- {
- 	struct hantro_dev *vpu = dev_id;
--	enum vb2_buffer_state state;
- 	u32 status;
- 
- 	status = vdpu_read(vpu, VDPU_REG_INTERRUPT);
--	state = (status & VDPU_REG_INTERRUPT_DEC_RDY_INT) ?
--		VB2_BUF_STATE_DONE : VB2_BUF_STATE_ERROR;
-+
-+	if (!(status & VDPU_REG_INTERRUPT_DEC_IRQ))
-+		return IRQ_NONE;
-+
-+	/*
-+	 * Unlike G2, DEC_E is not in the status register and the decoder
-+	 * stays enabled after a buffer empty. Stop it before the status clear.
-+	 */
-+	if (!(status & VDPU_REG_INTERRUPT_DEC_RDY_INT) &&
-+	    (vdpu_read(vpu, VDPU_REG_EN_FLAGS) & VDPU_REG_INTERRUPT_DEC_E))
-+		rockchip_vpu2_dec_soft_reset(vpu);
- 
- 	vdpu_write(vpu, 0, VDPU_REG_INTERRUPT);
- 	vdpu_write(vpu, 0, VDPU_REG_AXI_CTRL);
- 
--	hantro_irq_done(vpu, state);
-+	if (status & VDPU_REG_INTERRUPT_DEC_RDY_INT) {
-+		hantro_irq_done(vpu, VB2_BUF_STATE_DONE);
-+		return IRQ_HANDLED;
-+	}
-+
-+	if (status & VDPU_REG_INTERRUPT_DEC_BUS_INT)
-+		dev_warn_ratelimited(vpu->dev, "bus error detected.\n");
-+
-+	if (status & VDPU_REG_INTERRUPT_DEC_ERROR_INT)
-+		dev_warn_ratelimited(vpu->dev, "decode error detected.\n");
-+
-+	if (status & VDPU_REG_INTERRUPT_DEC_TIMEOUT)
-+		dev_warn_ratelimited(vpu->dev, "frame decode timed out.\n");
- 
-+	if (status & VDPU_REG_INTERRUPT_DEC_BUFFER_INT)
-+		dev_warn_ratelimited(vpu->dev, "stream buffer empty.\n");
-+
-+	if (status & VDPU_REG_INTERRUPT_DEC_ASO_INT)
-+		dev_warn_ratelimited(vpu->dev, "ASO error detected.\n");
-+
-+	hantro_irq_done(vpu, VB2_BUF_STATE_ERROR);
- 	return IRQ_HANDLED;
- }
- 
-@@ -483,8 +522,7 @@ static void rockchip_vpu2_dec_reset(struct hantro_ctx *ctx)
- 	struct hantro_dev *vpu = ctx->dev;
- 
- 	vdpu_write(vpu, VDPU_REG_INTERRUPT_DEC_IRQ_DIS, VDPU_REG_INTERRUPT);
--	vdpu_write(vpu, 0, VDPU_REG_EN_FLAGS);
--	vdpu_write(vpu, 1, VDPU_REG_SOFT_RESET);
-+	rockchip_vpu2_dec_soft_reset(vpu);
- }
- 
- static void rockchip_vpu2_enc_reset(struct hantro_ctx *ctx)
-
--- 
-2.55.0
-
-
+Thanks,
+Sander Speetjens
 
