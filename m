@@ -2,79 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 241F4606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 13:55:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDE2F606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 14:18:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BblbGr0H;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cMyeDfZ2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Bmio2yD4;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZSSTdeOd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=3co3rtaDcY6AzVgyEcGTVlBs7BHapoAcbuE4CJx+SQg=; b=BblbGr0Hy9E3hY
-	9sZU36zDXmBV54eP6Qt2xoR22uOkIad8ZE88i/VdHK7kiYRZyKPVZVi0JxM7mcZBKtG9XnXQGecKT
-	2fWsoPSMkKyH/x5WmTyyJDELVTpai3EQINowYFQ4tO+9DWhLNSdtOdVlKnwGpPouGwAenwYsQEC7p
-	SpzlrpKhnUV9pwj1dWfbKPZtzqC8f7i1ymYBq89e3VSCj3eHPtHJv5E+KYXG6ETcRxQr7i7IXXDl5
-	pcdx5abvFax8mNlfsjG7VhksMQJ8v3Y5LFE8bfgHa6KuA0PtA2UOOZi5M0xB94Rp0TLj+BikPGJ1a
-	7OfLDJKRdb2PefAH03Ow==;
+	List-Owner; bh=8WSbhcnKbYRmj1ufS53m9yHIx/ryxM6w5MnXil91R0U=; b=Bmio2yD4twsHD9
+	1mu2HE79FDajFy6eWo3+QZz+/KPzNSxkzoN3Rd0lfVVm7GgzK5A82N/l6Culwzt+Y1c0z942CbDL7
+	QWbj5n7wMtfnTBqaqcKwhr6RK50AofDmfRB+5WGvrd1cj8YF43YQbhn5oV2VP4wCfo6+e9nE1kE8d
+	N22r94g9e3qcH7zslJidd7pcTheBWzqvY2l+f/reigZscgdi8AeAW8HhFrC7IONsQrbSwhouCSGuI
+	ZXHGwE5U+axijAFyAETitlKNYFFZBdDpE18058S50qV3ZYb4M6sFC2FdzBYvnlyNvfrAlUKp/2Oci
+	H7CpQxCUAvuvC/VtYyfQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaCiA-00000003dDW-235s;
-	Sun, 06 Dec 2026 13:55:31 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaCi8-00000003dBl-0W9N
+	id 1xaD4C-00000003ePs-2SMw;
+	Sun, 06 Dec 2026 14:18:16 +0000
+Received: from out-234.mta1.migadu.com ([2001:41d0:203:375::ea] helo=mta1.migadu.com)
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xaD48-00000003ePQ-15sE
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 06 Dec 2026 13:55:29 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4722D1477;
-	Sun,  6 Dec 2026 05:55:24 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 173C73F632;
-	Sun,  6 Dec 2026 05:55:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796565327; bh=QcrPxXrAI2iUYdGY6xneoWfBW3YE3eIjYEmBMNbh36s=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=cMyeDfZ27xpE096gbAldthre7DBDHaWLqE9fmeOKqbwVRecGmexdwcCmLr4LkAMnh
-	 sbQwINx2CwFJqtd81JKscOClmMIWd2ie2hiiTzxTw3c3XxAygrO0J1PtRmW4JokqZj
-	 cBDmCp8SD393wttv8Hjy0s1a0CPeeShcvlmWFMXQ=
-From: Jia He <justin.he@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
+	Sun, 06 Dec 2026 14:18:15 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=IOFx2xOrO5QC3gt/cI/MmCSdcDX0gn/kmX6ZpHvpn5M=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796566687; v=1; x=1797171487;
+ b=ZSSTdeOdRWTQy/Tp8Ob6YF4ZRBmGOx8Gyc6PatOXpzudJyXhi+Elnp8bOcllNjBDDK5QOUF6
+ 54HgQgcYpc4cSulCvABlHzVvbk4AcUwUEM5Kw3WNI/h8MRf4OovgoAWl9K2CzRBAqBHh22GzCUD
+ PnKKe4CtDkXQNmZsGO+OCZZg=
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id 0221ef282658f637;
+	Sun, 06 Dec 2026 14:18:06 +0000
+X-Mizu-Trace-ID: 0221ef282658f637
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Xuheng Li <xuheng@cs.columbia.edu>
+Cc: Marc Zyngier <maz@kernel.org>,
 	Oliver Upton <oupton@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>
-Cc: nd@arm.com,
-	Jia He <justin.he@arm.com>,
 	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Zenghui Yu <yuzenghui@huawei.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Radu Rendec <radu@rendec.net>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Ricardo Koller <ricarkol@google.com>,
-	Andrew Jones <andrew.jones@linux.dev>,
-	kvmarm@lists.linux.dev,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 10/10] KVM: arm64: selftests: Check SGI delivery after VGIC restore
-Date: Sun,  6 Dec 2026 13:53:54 +0000
-Message-Id: <20261206135354.1519499-11-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261206135354.1519499-1-justin.he@arm.com>
-References: <20261206135354.1519499-1-justin.he@arm.com>
+	kvmarm@lists.linux.dev,
+	Fuad Tabba <tabba@google.com>
+Subject: Re: [PATCH] KVM: arm64: pkvm: Roll back only the caller's own CPU_ON
+Date: Sun,  6 Dec 2026 14:18:01 +0000
+Message-ID: <20261206141801.1947386-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261204-pkvm-cpu-on-rollback-v1-1-958da5cb7337@cs.columbia.edu>
+References: <20261204-pkvm-cpu-on-rollback-v1-1-958da5cb7337@cs.columbia.edu>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_055528_357017_92005954 
-X-CRM114-Status: GOOD (  18.63  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261206_061812_861846_C0336FC6 
+X-CRM114-Status: GOOD (  18.92  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,354 +86,78 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a selftest covering userspace GICD_CTLR restore and SGI enable
-state with direct vSGIs:
+Hi Xuheng,
 
-- native: restore nASSGIreq=1 with distributor disabled
-- software: restore nASSGIreq=0 with distributor disabled
-- software-enabled: restore nASSGIreq=0 with distributor enabled
-- enable-cold: restore SGI disabled and pending before first KVM_RUN
-- enable-warm: restore SGI disabled and pending in place after running
-- enable-guest: guest disables and re-enables a direct SGI itself
+On Fri, 04 Dec 2026 20:08:27 +0000, Xuheng Li <xuheng@cs.columbia.edu> wrote:
+> When the host answers a protected vCPU's forwarded PSCI CPU_ON with a
+> failure, handle_pvm_entry_hvc64() rolls the target back by moving its
+> power_state from ON_PENDING to OFF. ON_PENDING does not say whose CPU_ON
+> made it so. Between the forward and the caller's next entry the target
+> can run, power itself off, and be targeted by another vCPU's CPU_ON. The
+> rollback then cancels that other CPU_ON:
+>
+>   vCPU i                  vCPU j                  target t
+>   CPU_ON(t): OFF ->
+>   ON_PENDING, publish;
+>   the host fails it but
+>   runs t anyway
+>                                                   reset, ON, ..., CPU_OFF
+>                           CPU_ON(t): OFF ->
+>                           ON_PENDING
+>   re-entry: rollback
+>   ON_PENDING -> OFF
+>                           publish pc/r0; SUCCESS
+>
+> i's caller is told INTERNAL_FAILURE although t ran its CPU_ON, and j's
+> caller is told SUCCESS, but t stays OFF and never runs j's entry point.
+> As the rollback leaves reset_state.reset set, the next CPU_ON of t can
+> also boot it from j's pc/r0, or from a mix of j's and its own values if
+> t's reset runs before that CPU_ON has written them.
+>
+> Only a host that fails a forwarded CPU_ON yet runs its target can set
+> this up, but that is exactly the case to defend against: pKVM does not
+> trust the host, and a protected guest must be able to rely on the PSCI
+> results and power-on semantics that EL2 gives it, whatever the host
+> does with its scheduling or its return values.
+>
+> Keep the protocol in power_state. An ON_PENDING value now also carries
+> its caller (vcpu_idx + 1, or 0 for the first run) and a PUBLISHED bit:
+> pvm_psci_vcpu_on() moves OFF to its own pending value, writes
+> reset_state, and publishes with a release of the published value; the
+> rollback moves only its own published value back to OFF; and
+> pkvm_reset_vcpu() resets only a published ON_PENDING, with an acquire
+> cmpxchg from the value it read, so the reset_state it reads is the one
+> that value published. reset_state.reset is no longer used at EL2.
+>
+> The caller tag only fits for vcpu_idx below 2^23, so __pkvm_init_vm()
+> now also rejects a VM with more than KVM_MAX_VCPUS vCPUs, which the host
+> never creates. Without that bound, a host could create a VM in which two
+> vCPUs share a tag.
+>
+> Fixes: 872383bd12e1 ("KVM: arm64: Add per-EC entry/exit state marshalling for protected guests")
+> Signed-off-by: Xuheng Li <xuheng@cs.columbia.edu>
 
-The first three cases verify pending preservation across pending-table
-save and check active state in the guest handler to distinguish direct
-injection from LR injection. The last three verify a disabled pending
-vSGI is not taken until re-enabled. A single case can be selected on
-the command line.
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 
-Signed-off-by: Jia He <justin.he@arm.com>
----
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../selftests/kvm/arm64/vgic_sgi_restore.c    | 306 ++++++++++++++++++
- 2 files changed, 307 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/arm64/vgic_sgi_restore.c
+Tested on QEMU with a protected guest, with CPU hotplug and with a
+test-only host change that fails CPU_ON before or after it wakes the
+target:
+Tested-by: Fuad Tabba <fuad.tabba@linux.dev>
 
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index b51cdf07cb9c..8d4709ee6381 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -199,6 +199,7 @@ TEST_GEN_PROGS_arm64 += arm64/vgic_init
- TEST_GEN_PROGS_arm64 += arm64/vgic_irq
- TEST_GEN_PROGS_arm64 += arm64/vgic_its_save
- TEST_GEN_PROGS_arm64 += arm64/vgic_lpi_stress
-+TEST_GEN_PROGS_arm64 += arm64/vgic_sgi_restore
- TEST_GEN_PROGS_arm64 += arm64/vgic_v5
- TEST_GEN_PROGS_arm64 += arm64/vpmu_counter_access
- TEST_GEN_PROGS_arm64 += arm64/no-vgic
-diff --git a/tools/testing/selftests/kvm/arm64/vgic_sgi_restore.c b/tools/testing/selftests/kvm/arm64/vgic_sgi_restore.c
-new file mode 100644
-index 000000000000..7fc17e8e50f9
---- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/vgic_sgi_restore.c
-@@ -0,0 +1,306 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <linux/sizes.h>
-+
-+#include "kvm_util.h"
-+#include "processor.h"
-+#include "test_util.h"
-+#include "arch_timer.h"
-+#include "gic.h"
-+#include "gic_v3.h"
-+#include "vgic.h"
-+
-+#define SGI 1
-+#define SGI_MASK BIT(SGI)
-+#define CTLR_BASE (GICD_CTLR_ARE_NS | GICD_CTLR_DS)
-+#define WAIT_MS 100
-+
-+static bool irq_received;
-+
-+static void guest_irq_handler(struct ex_regs *regs)
-+{
-+	unsigned int intid = gic_get_and_ack_irq();
-+
-+	if (intid == IAR_SPURIOUS)
-+		return;
-+	GUEST_ASSERT(!READ_ONCE(irq_received));
-+	GUEST_ASSERT_EQ(intid, SGI);
-+	GUEST_SYNC(1);
-+	gic_set_eoi(intid);
-+	WRITE_ONCE(irq_received, true);
-+}
-+
-+static void guest_code(bool initial_hardware, bool final_hardware)
-+{
-+	u64 end;
-+
-+	local_irq_disable();
-+	gic_init(GIC_V3, 1);
-+	gic_irq_enable(SGI);
-+	writel(CTLR_BASE, GICD_BASE_GVA + GICD_CTLR);
-+	dsb(sy);
-+	writel(CTLR_BASE | (initial_hardware ? GICD_CTLR_nASSGIreq : 0),
-+	       GICD_BASE_GVA + GICD_CTLR);
-+	dsb(sy);
-+	GUEST_SYNC(0);
-+	GUEST_ASSERT_EQ(readl(GICD_BASE_GVA + GICD_CTLR) &
-+			(GICD_CTLR_nASSGIreq | GICD_CTLR_ENABLE_SS_G1),
-+			(final_hardware ? GICD_CTLR_nASSGIreq : 0) |
-+			GICD_CTLR_ENABLE_SS_G1);
-+	end = timer_get_cntct(VIRTUAL) + msec_to_cycles(WAIT_MS);
-+	local_irq_enable();
-+	while (!READ_ONCE(irq_received) && timer_get_cntct(VIRTUAL) < end)
-+		cpu_relax();
-+	local_irq_disable();
-+	GUEST_ASSERT(READ_ONCE(irq_received));
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ICC_RPR_EL1), 0xff);
-+	GUEST_ASSERT_EQ(gic_get_and_ack_irq(), IAR_SPURIOUS);
-+	GUEST_DONE();
-+}
-+
-+static u32 read_sgi_reg(int gic_fd, unsigned int offset)
-+{
-+	u32 value;
-+
-+	kvm_device_attr_get(gic_fd, KVM_DEV_ARM_VGIC_GRP_REDIST_REGS,
-+			    SZ_64K + offset, &value);
-+	return value & 0xffff;
-+}
-+
-+static void restore_ctlr(int gic_fd, bool hardware, bool enabled)
-+{
-+	u32 value = CTLR_BASE | (hardware ? GICD_CTLR_nASSGIreq : 0) |
-+			 (enabled ? GICD_CTLR_ENABLE_SS_G1 : 0);
-+
-+	kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_DIST_REGS, GICD_CTLR,
-+			    &value);
-+}
-+
-+static void run_to_sync(struct kvm_vcpu *vcpu, unsigned int stage)
-+{
-+	struct ucall uc;
-+
-+	vcpu_run(vcpu);
-+	if (get_ucall(vcpu, &uc) == UCALL_ABORT)
-+		REPORT_GUEST_ASSERT(uc);
-+	TEST_ASSERT_EQ(uc.cmd, UCALL_SYNC);
-+	TEST_ASSERT_EQ(uc.args[1], stage);
-+}
-+
-+static void run_test(bool final_hardware, bool keep_enabled)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	struct ucall uc;
-+	u32 value;
-+	int gic_fd;
-+
-+	vm = vm_create_with_one_vcpu(&vcpu, guest_code);
-+	vm_init_descriptor_tables(vm);
-+	vm_install_exception_handler(vm, VECTOR_IRQ_CURRENT, guest_irq_handler);
-+	vcpu_init_descriptor_tables(vcpu);
-+	gic_fd = vgic_v3_setup(vm, 1, 64);
-+	TEST_ASSERT(gic_fd >= 0, "Failed to create VGICv3");
-+	kvm_device_attr_get(gic_fd, KVM_DEV_ARM_VGIC_GRP_DIST_REGS, GICD_TYPER2,
-+			    &value);
-+	TEST_REQUIRE(value & GICD_TYPER2_nASSGIcap);
-+	vcpu_args_set(vcpu, 2, !final_hardware, final_hardware);
-+	run_to_sync(vcpu, 0);
-+	value = SGI_MASK;
-+	kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_REDIST_REGS,
-+			    SZ_64K + GICD_ISPENDR, &value);
-+	TEST_ASSERT_EQ(read_sgi_reg(gic_fd, GICD_ISPENDR), SGI_MASK);
-+	if (keep_enabled)
-+		restore_ctlr(gic_fd, true, true);
-+	restore_ctlr(gic_fd, final_hardware, keep_enabled);
-+	/* As for a migration. The SGI must still be pending afterwards. */
-+	kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_CTRL,
-+			    KVM_DEV_ARM_VGIC_SAVE_PENDING_TABLES, NULL);
-+	TEST_ASSERT_EQ(read_sgi_reg(gic_fd, GICD_ISPENDR), SGI_MASK);
-+	restore_ctlr(gic_fd, final_hardware, true);
-+	run_to_sync(vcpu, 1);
-+	TEST_ASSERT_EQ(read_sgi_reg(gic_fd, GICD_ISPENDR), 0);
-+	/*
-+	 * The guest syncs from its handler, before the EOI. KVM only reports
-+	 * the SW active state, as GICv4.1 can't report it for a vSGI, so a SW
-+	 * SGI reads as active here and a directly injected one doesn't. This
-+	 * tells us which path delivered the SGI.
-+	 */
-+	TEST_ASSERT_EQ(read_sgi_reg(gic_fd, GICD_ISACTIVER),
-+		       final_hardware ? 0 : SGI_MASK);
-+	vcpu_run(vcpu);
-+	if (get_ucall(vcpu, &uc) == UCALL_ABORT)
-+		REPORT_GUEST_ASSERT(uc);
-+	TEST_ASSERT_EQ(uc.cmd, UCALL_DONE);
-+	TEST_ASSERT_EQ(read_sgi_reg(gic_fd, GICD_ISPENDR), 0);
-+	TEST_ASSERT_EQ(read_sgi_reg(gic_fd, GICD_ISACTIVER), 0);
-+	close(gic_fd);
-+	kvm_vm_free(vm);
-+}
-+
-+/*
-+ * The SGI is disabled and pending with direct vSGIs, and must not be taken
-+ * until it is enabled again:
-+ * - ENABLE_COLD: userspace restores it before the first KVM_RUN, so the guest
-+ *   only sets up its CPU interface, and enables the SGI itself afterwards.
-+ * - ENABLE_WARM: the guest has enabled the SGI with direct vSGIs, userspace
-+ *   restores it in place, and enables it afterwards.
-+ * - ENABLE_GUEST: the guest disables the SGI itself with direct vSGIs, and
-+ *   enables it itself afterwards. Userspace only makes it pending.
-+ */
-+enum { ENABLE_COLD, ENABLE_WARM, ENABLE_GUEST };
-+
-+static void guest_irq_handler_raw(struct ex_regs *regs)
-+{
-+	u32 intid = read_sysreg_s(SYS_ICC_IAR1_EL1) & 0xffffff;
-+
-+	if (intid == IAR_SPURIOUS)
-+		return;
-+	GUEST_ASSERT_EQ(intid, SGI);
-+	write_sysreg_s(intid, SYS_ICC_EOIR1_EL1);
-+	isb();
-+	WRITE_ONCE(irq_received, true);
-+}
-+
-+static void guest_code_enable(int mode)
-+{
-+	u32 ctlr = CTLR_BASE | GICD_CTLR_nASSGIreq | GICD_CTLR_ENABLE_SS_G1;
-+	u64 end;
-+
-+	local_irq_disable();
-+	if (mode == ENABLE_COLD) {
-+		write_sysreg_s(0xff, SYS_ICC_PMR_EL1);
-+		write_sysreg_s(ICC_IGRPEN1_EL1_MASK, SYS_ICC_IGRPEN1_EL1);
-+		isb();
-+	} else {
-+		gic_init(GIC_V3, 1);
-+		gic_irq_enable(SGI);
-+		writel(CTLR_BASE, GICD_BASE_GVA + GICD_CTLR);
-+		writel(ctlr, GICD_BASE_GVA + GICD_CTLR);
-+		if (mode == ENABLE_GUEST)
-+			gic_irq_disable(SGI);
-+		GUEST_SYNC(0);
-+	}
-+	GUEST_ASSERT_EQ(readl(GICD_BASE_GVA + GICD_CTLR) &
-+			(GICD_CTLR_nASSGIreq | GICD_CTLR_ENABLE_SS_G1),
-+			GICD_CTLR_nASSGIreq | GICD_CTLR_ENABLE_SS_G1);
-+
-+	end = timer_get_cntct(VIRTUAL) + msec_to_cycles(WAIT_MS);
-+	local_irq_enable();
-+	while (timer_get_cntct(VIRTUAL) < end)
-+		cpu_relax();
-+	local_irq_disable();
-+	__GUEST_ASSERT(!READ_ONCE(irq_received),
-+		       "SGI %d taken while disabled", SGI);
-+
-+	if (mode == ENABLE_WARM)
-+		GUEST_SYNC(1);
-+	else
-+		writel(SGI_MASK, GICR_BASE_GVA + SZ_64K + GICR_ISENABLER0);
-+
-+	end = timer_get_cntct(VIRTUAL) + msec_to_cycles(WAIT_MS);
-+	local_irq_enable();
-+	while (!READ_ONCE(irq_received) && timer_get_cntct(VIRTUAL) < end)
-+		cpu_relax();
-+	local_irq_disable();
-+	__GUEST_ASSERT(READ_ONCE(irq_received), "SGI %d not taken once enabled", SGI);
-+	GUEST_DONE();
-+}
-+
-+static void run_vcpu(struct kvm_vcpu *vcpu, unsigned int cmd, unsigned int stage)
-+{
-+	struct ucall uc;
-+
-+	vcpu_run(vcpu);
-+	if (get_ucall(vcpu, &uc) == UCALL_ABORT)
-+		REPORT_GUEST_ASSERT(uc);
-+	TEST_ASSERT_EQ(uc.cmd, cmd);
-+	if (cmd == UCALL_SYNC)
-+		TEST_ASSERT_EQ(uc.args[1], stage);
-+}
-+
-+static void run_enable_test(int mode)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	u32 value;
-+	int gic_fd;
-+
-+	irq_received = false;
-+	vm = vm_create_with_one_vcpu(&vcpu, guest_code_enable);
-+	vm_init_descriptor_tables(vm);
-+	vm_install_exception_handler(vm, VECTOR_IRQ_CURRENT, guest_irq_handler_raw);
-+	vcpu_init_descriptor_tables(vcpu);
-+	gic_fd = vgic_v3_setup(vm, 1, 64);
-+	TEST_ASSERT(gic_fd >= 0, "Failed to create VGICv3");
-+	kvm_device_attr_get(gic_fd, KVM_DEV_ARM_VGIC_GRP_DIST_REGS, GICD_TYPER2,
-+			    &value);
-+	TEST_REQUIRE(value & GICD_TYPER2_nASSGIcap);
-+	vcpu_args_set(vcpu, 1, mode);
-+	if (mode != ENABLE_COLD)
-+		run_vcpu(vcpu, UCALL_SYNC, 0);
-+
-+	value = SGI_MASK;
-+	if (mode != ENABLE_GUEST) {
-+		/* In the order a VMM restores them: GICD_CTLR first */
-+		restore_ctlr(gic_fd, true, true);
-+		kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_REDIST_REGS,
-+				    SZ_64K + GICD_ICENABLER, &value);
-+	}
-+	kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_REDIST_REGS,
-+			    SZ_64K + GICD_ISPENDR, &value);
-+
-+	if (mode == ENABLE_WARM) {
-+		run_vcpu(vcpu, UCALL_SYNC, 1);
-+		kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_REDIST_REGS,
-+				    SZ_64K + GICD_ISENABLER, &value);
-+	}
-+	run_vcpu(vcpu, UCALL_DONE, 0);
-+	close(gic_fd);
-+	kvm_vm_free(vm);
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	static const struct {
-+		const char *name;
-+		bool hardware;
-+		bool enabled;
-+	} cases[] = {
-+		{ "native", true, false },
-+		{ "software", false, false },
-+		{ "software-enabled", false, true },
-+	};
-+	static const struct {
-+		const char *name;
-+		int mode;
-+	} enable_cases[] = {
-+		{ "enable-cold", ENABLE_COLD },
-+		{ "enable-warm", ENABLE_WARM },
-+		{ "enable-guest", ENABLE_GUEST },
-+	};
-+	unsigned int completed = 0;
-+
-+	TEST_ASSERT(argc <= 2,
-+		    "Usage: %s [native|software|software-enabled|enable-cold|enable-warm|enable-guest]",
-+		    argv[0]);
-+	TEST_REQUIRE(kvm_supports_vgic_v3());
-+	test_disable_default_vgic();
-+	for (unsigned int index = 0; index < ARRAY_SIZE(cases); index++) {
-+		if (argc == 2 && strcmp(argv[1], cases[index].name))
-+			continue;
-+		run_test(cases[index].hardware, cases[index].enabled);
-+		printf("PASS: %s pending restore and IRQ delivery\n",
-+		       cases[index].name);
-+		completed++;
-+	}
-+	for (unsigned int index = 0; index < ARRAY_SIZE(enable_cases); index++) {
-+		if (argc == 2 && strcmp(argv[1], enable_cases[index].name))
-+			continue;
-+		run_enable_test(enable_cases[index].mode);
-+		printf("PASS: %s\n", enable_cases[index].name);
-+		completed++;
-+	}
-+	TEST_ASSERT(completed, "Unknown restore mode: %s",
-+		    argc == 2 ? argv[1] : "");
-+	return 0;
-+}
--- 
-2.34.1
+> diff --git a/arch/arm64/kvm/hyp/nvhe/pkvm.c b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+[...]
+> @@ -479,8 +478,9 @@ static int pkvm_vcpu_init_psci(struct pkvm_hyp_vcpu *hyp_vcpu, u32 mp_state)
+>          host_vcpu = hyp_vcpu->host_vcpu;
+>          reset_state->pc = READ_ONCE(*vcpu_pc(host_vcpu));
+>          reset_state->r0 = READ_ONCE(vcpu_gp_regs(host_vcpu)[0]);
+> -        reset_state->reset = true;
+> -        hyp_vcpu->power_state = PSCI_0_2_AFFINITY_LEVEL_ON_PENDING;
+> +        /* The first run: published, with no caller to roll it back. */
+> +        hyp_vcpu->power_state = PSCI_0_2_AFFINITY_LEVEL_ON_PENDING |
+> +                                PKVM_POWER_PUBLISHED;
 
+nit: this assignment fits on one line.
+
+Cheers,
+/fuad
 
