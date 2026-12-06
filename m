@@ -2,106 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CFD3606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 18:25:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 287CD606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 18:35:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=S2tw1HRR;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Aj4AUTY5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BZcfR9o7;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYm9I/Ty
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=b1qCBNpPrF96AVUvtYxlcpCaDnSRQF9zaJvf4DR4msg=; b=S2tw1HRRk6zUOl
-	uaVlvqI2CH3QvN05+0qCqVG/vjT5ls3pB0A5vGLZ1V/YqDjBgQBhzTvnNQhOk5edLf2ugu4qExnUp
-	G5oiOz/OKZSHs/DEmbjifGcWmgbmywW2Ye8kCzkkEYfxL5SJpe+ZGE6TE9V+eiELTdljAVFSzU2hs
-	2IOYESPOcwiCD/ZgLJ4VgmoAPc0jw6LwIhN8By1LwsMNCRrKuaBORq54eZdqfpEMdW4iapmOHm4zG
-	D2/LcjIOYnIHbqzBN60YJu/fqva0uvjak9LR2bRubc1xDVeqiAnALDnZFaATm3XUJ4HwlUle2dAZ1
-	dFO9bDf8cSoP6KD4Epnw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=0885Tip/W7mp17E3UEd9bq0DGhyeR3yaafzbPiPQ/rU=; b=BZcfR9o7kjWghYkWbC64MqUgyO
+	2KZz9FLLZvpqEGKZgSnb99cenJFFzvnS3G8D0x8uap/nPoiucQGxSIoIO25v4KL2PsBWuDe2lJ+pM
+	E2DYwZWGap9lCFkxU3CVhcV2Hc6Bx7GwxRrSQxsiDZTZSuibYhq9k6kvS6LWsnUcUyAtdVSD2zfHv
+	/K5MT6Q5Dc8WyAqLdpP7eFhayQOtJJeWMTWUtaJoHw4Uj2e38GFmMeFQXBUj8E+Qq+kFmdRHf9Fzc
+	9mWq1AExqJE2y7Q2i5VAf3+fLVPMMhg2vAHNI63sVjONZCghNbyLd7Ki/BIm3eQwYFXcJUtluj03Y
+	GjFOh7VQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaGux-00000003vxl-0vP9;
-	Sun, 06 Dec 2026 18:24:59 +0000
-Received: from mail-dy1-x132e.google.com ([2607:f8b0:4864:20::132e])
+	id 1xaH5I-00000003x7r-31jY;
+	Sun, 06 Dec 2026 18:35:40 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaGut-00000003vuF-2TgO
+	id 1xaH5H-00000003x7N-3Jt0
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 06 Dec 2026 18:24:58 +0000
-Received: by mail-dy1-x132e.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso5789060eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 06 Dec 2026 10:24:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796581495; x=1797186295; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b1qCBNpPrF96AVUvtYxlcpCaDnSRQF9zaJvf4DR4msg=;
-        b=Aj4AUTY59mz/K9t7axUNfKcdQQth84L0IMyPTyEWLbr3jrf3d2UJO4edyACCPf2fJa
-         pJfICSOX1N51kyHoPqEyesDN+dL556nbgOkWgoANCaxlf2JfPlxnBlE6H5V3LbjhG+mH
-         KrQk7yEfgyKyKDYbNwWXLbeBdKWGnFH9lnFaYi2uxizGp4RWuH9PD3JeiWay53JzePbj
-         5c9M/LMYabEnw86qtExNh8+4u+x6vEgtdtFG4Y5Ral/GhzKexMOnrV/1CpS34xmr8Qq5
-         AX0w339J4M9kEkYQ/i046kKhFOgL/jggdxdRRu7LadmHuvqb8cvxOzPVZl097wRyOsEq
-         N2Nw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796581495; x=1797186295;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b1qCBNpPrF96AVUvtYxlcpCaDnSRQF9zaJvf4DR4msg=;
-        b=JYUqO7Glreyl5EoqMmrI6zMxG46wARR72or4D2GY/AUGBkfvYMy+hx21uCTxyaEUZp
-         HWSrKlmYIlbl/mpJmWZo/9j8Pjnpx5hUTsTzbWC9e4GHYjWjSpxEg0Q4lyU3hTWSE6Su
-         hukTcapg0Y6LFHzj2yaY7UaliEHZzccw8tQ7+de/U8/Q5hqAPIKYWhlxzOIuqNRydP7j
-         zQ654rsLNjax8uGAD6fq7A3dNi3x9e+RX9HRx3XJVHFK1VeU4rTYCBQmjSCSzYRsSGBK
-         LEXQ7BPR8w//PUBbiIyFXC3GK4u3Ku7PFBE5mrXEwixqL2hojE90o10pHFqiShKfORbS
-         01GA==
-X-Forwarded-Encrypted: i=1; AL+hErFf0orB4HE5YvI5YmsvFvHExTwETvQpwTxh/3ItlNnpkUS8sHwesZ3VNoErszgMDu82ay/mpaUqpXdcB1gVQpnM@lists.infradead.org
-X-Gm-Message-State: AB4q+uFlZ7IJuNWR/2fEQvveOfESnzSULgNyBAiEx8xP7txJ14JYWywE
-	jfFKdZtkJAK/AZFU9aimkB1MoHO9wbcmshg0oqSQzmprOl3/PdyHwt6P
-X-Gm-Gg: AZFdTZd/ZfH/g2fZEq1I/3E3Q/Myrwr3eTj+IiN/OErs0gfifGt2Y9wWXy8ZaJ+zV1t
-	GPLFYmjb+B8GwNsQIkjYqdQojXngeZFzTbmZxA6zOhxrBZ+S6vGzC8/fyKw53UFKZeqYTK7zSA7
-	tX5CftcplCmMkgZUnUkFvT1pYN6VC8X9bQFjTppwfNaU6pie/jZKJ9M2PDsz3k+g0gJRbxvfvNB
-	wjymJYFoTzjTZlHS2NIEODmppQfsLnRdxFYVIehOlFfRqAdlyS7ttrTovR/kIcZjojqKFlGhOE4
-	/LzxQv33VrV+fPHYZz3oafd5D/xX0/tvkTMBqhxDMB9AE1Reh5JTjoUyCjMU4T8W4rt9/SjDTPU
-	ikFarOeYrK9Ff5POrJKnQkK+BhF+SHfPXq1fumOvweP5eKnLpFCFnuRIh7f46BhIotT1ILpX/Jh
-	Gi8l3oICl+ZVjikhArHH99AYZ+oRsw83I6yVKUGS8ts2gNa+UOjYOMPyl/j5YkJPEuZ9gspXeZg
-	8LXKDwW4ezOcU6UVonm7hnaOkAlm0UXDJLbbMPE4RvbtJFUpfe0okyt+zklrzgo9/UC507iBN8c
-	fs9g3YcCCtRHYNEGEJsjnWECZbyk/J8aQpTGApbKqdITkc0=
-X-Received: by 2002:a05:693c:8843:b0:381:c532:3d88 with SMTP id 5a478bee46e88-3875212ff71mr9425800eec.23.1796581494501;
-        Sun, 06 Dec 2026 10:24:54 -0800 (PST)
-Received: from debian.prasanth ([103.175.135.204])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm33301315eec.12.2026.12.06.10.24.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 10:24:54 -0800 (PST)
-From: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-To: linux-remoteproc@vger.kernel.org
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Shuah Khan <shuah@kernel.org>,
-	devicetree@vger.kernel.org,
+	Sun, 06 Dec 2026 18:35:39 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id C70466186A;
+	Sun,  6 Dec 2026 18:35:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DCEC1F0093B;
+	Sun,  6 Dec 2026 18:35:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796582138;
+	bh=0885Tip/W7mp17E3UEd9bq0DGhyeR3yaafzbPiPQ/rU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=iYm9I/Ty4CmDMKqDYtE8AUKQsLZupmhmKbfUkFYmRl0qrJcdXJ5ODHegQAzFoXCAQ
+	 W9tSU0/xQ5376SaDKnZTPmQwbiPMhn8NxmIm4utlWh3CyTYgPZgGs42NdHAraLeMfR
+	 8GVOePc6tqdrjo05PmQnVcUM4fR/xquQ/m6/s50qWcF7h2e6zFyn0OtoptzGI8Y+2O
+	 qY3Khh+ZPw/I6mwEyNxWBGBYfhnT66uqEKib6OFhxOiIFRi9HHv/mZBkv28yJNLgrE
+	 IrLEuW3OopwDDVhS7HyNWlymTrrxeoolq4y1xusvFR7koV/UTYnYDx3M6hMEXJUcp3
+	 fCvuGRbW2UDFQ==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xaH5E-00000007pU3-1MiS;
+	Sun, 06 Dec 2026 18:35:36 +0000
+Date: Sun, 06 Dec 2026 18:39:29 +0000
+Message-ID: <87cxrenti6.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: xuheng@cs.columbia.edu
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-aspeed@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [RFC PATCH v1 6/6] ARM: dts: aspeed: Add opt-in B650D4U SSP lab DTB
-Date: Sun,  6 Dec 2026 23:53:04 +0530
-Message-ID: <20261206182304.105150-7-prasanth.padarthi10@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
-References: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
+	kvmarm@lists.linux.dev
+Subject: Re: [PATCH v2] KVM: arm64: pkvm: Roll back only the caller's own CPU_ON
+In-Reply-To: <20261206-pkvm-cpu-on-rollback-v2-1-d4ff782ca183@cs.columbia.edu>
+References: <20261206-pkvm-cpu-on-rollback-v2-1-d4ff782ca183@cs.columbia.edu>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_102456_153269_3EC3AC27 
-X-CRM114-Status: GOOD (  11.53  )
-X-Spam-Score: -1.9 (-)
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: xuheng@cs.columbia.edu, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,57 +88,95 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add an explicitly built lab DTB with a dynamic, no-map SSP DDR
-reservation. Keep the search window below the CMA ranges observed on
-the B650D4U and let memblock select an available base.
+On Sun, 06 Dec 2026 18:15:47 +0000,
+Xuheng Li via B4 Relay <devnull+xuheng.cs.columbia.edu@kernel.org> wrote:
+> 
+> From: Xuheng Li <xuheng@cs.columbia.edu>
+> 
+> When the host answers a protected vCPU's forwarded PSCI CPU_ON with a
+> failure, handle_pvm_entry_hvc64() rolls the target back by moving its
+> power_state from ON_PENDING to OFF. ON_PENDING does not say whose CPU_ON
+> made it so. Between the forward and the caller's next entry the target
+> can run, power itself off, and be targeted by another vCPU's CPU_ON. The
+> rollback then cancels that other CPU_ON:
+> 
+>   vCPU i                  vCPU j                  target t
+>   CPU_ON(t): OFF ->
+>   ON_PENDING, publish;
+>   the host fails it but
+>   runs t anyway
+>                                                   reset, ON, ..., CPU_OFF
+>                           CPU_ON(t): OFF ->
+>                           ON_PENDING
+>   re-entry: rollback
+>   ON_PENDING -> OFF
+>                           publish pc/r0; SUCCESS
+> 
+> i's caller is told INTERNAL_FAILURE although t ran its CPU_ON, and j's
+> caller is told SUCCESS, but t stays OFF and never runs j's entry point.
+> As the rollback leaves reset_state.reset set, the next CPU_ON of t can
+> also boot it from j's pc/r0, or from a mix of j's and its own values if
+> t's reset runs before that CPU_ON has written them.
+> 
+> Only a host that fails a forwarded CPU_ON yet runs its target can set
+> this up, but that is exactly the case to defend against: pKVM does not
+> trust the host, and a protected guest must be able to rely on the PSCI
+> results and power-on semantics that EL2 gives it, whatever the host
+> does with its scheduling or its return values.
+> 
+> Keep the protocol in power_state. An ON_PENDING value now also carries
+> its caller (vcpu_idx + 1, or 0 for the first run) and a PUBLISHED bit:
+> pvm_psci_vcpu_on() moves OFF to its own pending value, writes
+> reset_state, and publishes with a release of the published value; the
+> rollback moves only its own published value back to OFF; and
+> pkvm_reset_vcpu() resets only a published ON_PENDING, with an acquire
+> cmpxchg from the value it read, so the reset_state it reads is the one
+> that value published. reset_state.reset is no longer used at EL2.
+> 
+> The caller tag only fits for vcpu_idx below 2^23, so __pkvm_init_vm()
+> now also rejects a VM with more than KVM_MAX_VCPUS vCPUs, which the host
+> never creates. Without that bound, a host could create a VM in which two
+> vCPUs share a tag.
+> 
+> Fixes: 872383bd12e1 ("KVM: arm64: Add per-EC entry/exit state marshalling for protected guests")
+> Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+> Tested-by: Fuad Tabba <fuad.tabba@linux.dev>
+> Signed-off-by: Xuheng Li <xuheng@cs.columbia.edu>
+> ---
+> Reproduced under QEMU (TCG, nVHE host, kvm-arm.mode=protected) with a
+> three-vCPU protected guest and a test-only change to the host's
+> kvm_psci_vcpu_on(). The change fails vCPU 0's CPU_ON of vCPU 2 after
+> waking vCPU 2, holds vCPU 0 until vCPU 1's CPU_ON of vCPU 2 has been
+> forwarded, and delays that wake-up so that vCPU 0 re-enters EL2 first.
+> vCPU 2's first entry point records its context ID and calls CPU_OFF:
+> - without this patch, vCPU 0 is told INTERNAL_FAILURE although vCPU 2 ran
+>   its entry point, vCPU 1 is told SUCCESS, and vCPU 2 never runs vCPU 1's
+>   entry point: its next KVM_RUN fails with -EINVAL;
+> - with it, vCPU 0 is told SUCCESS, and vCPU 2 starts at vCPU 1's entry
+>   point with its context ID.
+> The host change, the VMM and the guest are not part of this patch; I can
+> post them if they help.
+> 
+> arch/arm64/kvm builds with W=1 and no new warnings.
+> 
+> The patch and its commit message were drafted with an AI assistant
+> (Claude) and reviewed by me.
 
-Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
----
- .../aspeed-bmc-asrock-b650d4u-ssp-lab.dts     | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.dts
+The commit message is absolutely impossible to parse, evidently being
+the unadulterated regurgitation of an AI agent. If you feel the need
+to paraphrase it as you do in the notes, then it is wrong.
 
-diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.dts b/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.dts
-new file mode 100644
-index 000000000000..c4f96953fa3f
---- /dev/null
-+++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.dts
-@@ -0,0 +1,26 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#include "aspeed-bmc-asrock-b650d4u.dts"
-+
-+/ {
-+	model = "ASRock Rack B650D4U BMC (SSP lab)";
-+
-+	reserved-memory {
-+		ssp_memory: ssp-memory {
-+			/*
-+			 * SDK window size and alignment. Keep the allocation
-+			 * below the live board's video and graphics CMA pools.
-+			 */
-+			size = <0x02000000>;
-+			alignment = <0x01000000>;
-+			alloc-ranges = <0x80000000 0x1c000000>;
-+			no-map;
-+		};
-+	};
-+
-+	secondary-service-processor {
-+		compatible = "aspeed,ast2600-ssp";
-+		aspeed,scu = <&syscon>;
-+		memory-region = <&ssp_memory>;
-+	};
-+};
+I'm not taking this until it actually makes sense.
+
+	M.
+
 -- 
-2.47.3
-
+Jazz isn't dead. It just smells funny.
 
