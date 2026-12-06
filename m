@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC4F606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC437606A322
 	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 05:58:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fNmPmIoC;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VnS+Ufp4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bFWQeiG7;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OTZdDYCj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=CjBFrzLoP9/qATcwwKRjTfjoIA8bkSzSbPHS2U5ymaE=; b=fNmPmIoCmOhQREVy3yAhPrsqby
-	Fq/yQ7IxXT85IkYAOAW4i76nU3cRhWezjDqItyTwVXb/mDcM/NGTTviRDUGzfxQVRV/ZIJRa3DU8N
-	lZNqYKQ0qGuLbL9P0kWKDKjSNw/WeI8i3peEVtWNB0KxpSEy2w8EgpcpEgd2PQ1YL5bBpaerCj4ub
-	6QN+pbjkh5/mPdyIKWhiLp9czM2cSQqyfxjRxknrCHX/LGhNNS2TTlNSL0JUZdJJXtOJKmKgWYzB4
-	+qVlj9MTO2FOkDEyilX6zL4gKA3br0nFeMHyvZUZHxCvIEZchaKZ4zBkNUyCFFVTakfDfGk2rz7oH
-	VBvI288g==;
+	bh=6u6ouOlvy5CVnvBiIqB2qWs2l1HgXmIcb1tzDxLx/uA=; b=bFWQeiG7TUr9YTbBI/DEHT16tt
+	y+ll54/Yb29C9ZN1JhTVSNdff0dkDwX2Z+sTnvP39fOGHA6/mW+5Or9uyPrwFq/dU0FtYdz9LSvAb
+	wtqbOIr3I7Tu6nEAVKiAqFbInvOCumtS5xPHzRtRvAjY/HWrbcPPLi04dC5EofSBkaPeBY6L5+G/o
+	jI1a/fo/r3LkVzgEQvthGhJVz+x/jxjaDQM5gUaozbitcLq3IhRlzUEc87aiqougXxJj3lI6z+wtP
+	ZAWnbqeAZoTF99fdqxhCJyIBQkNU1Ws1iY2XhuMwPB0vaZtiG809SqvRaUKXPhHEZ0QwYRyVONSjs
+	/H/Dej/A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa5Fv-00000003H2l-1Ctk;
-	Sun, 06 Dec 2026 05:57:51 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xa5Fq-00000003GtA-3j86;
+	Sun, 06 Dec 2026 05:57:46 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa5Fm-00000003GnF-3GX2;
-	Sun, 06 Dec 2026 05:57:42 +0000
+	id 1xa5Fl-00000003Gm2-0Zki;
+	Sun, 06 Dec 2026 05:57:41 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8635240069;
-	Sun,  6 Dec 2026 05:57:42 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D1DFE44047;
+	Sun,  6 Dec 2026 05:57:40 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796536662;
-	b=Uue2Yn0DtP5/BzGGAVWNgCs/IIb+xjYHQGnA6eF2CykUJf+QToxRaO0fzY1HdCOhuS0Y
-	 pw69k5ub4BNpQX2hpzzCf+CDnWW/Jg9bxKTDu2diLfH6YTrjQwvLYDQD2mkzKR8NO9Q7k
-	 dWq/H9L6glLlyZYT6FMT81ajutQQdglHjEvGNxCuH1+jroC7KiQ04bPMVRQKiizM2oex4
-	 rwpWWGE7NEN+Qp1WPjXShA9pcaXWXYqUrhig4RtNiQmLs1G4Q5kiAYWKpZX/QPhv0/izF
-	 cdOBrMOHbyfD7mm3XWcMoLWpjGDa524AEca9+J/rv9QtjIJT5gGVrtjcC0L9NeYon/A==
+	t=1796536660;
+	b=yfNCsdlyz281TdCIoUJXYWBdI5/UIpJkPaJZizVCFqq4PfKSJ29ltrDrwDlnEVZr53M4
+	 OcxmYjFkCgBoBq40cgkIbqTrXij030ngvySqxqEsCUtWoHyEXa21GEpwJU0lF5748JB2k
+	 Lg1nBj3oHh/MxzqSi6cdvBYy6L4sfAM+iJx1Fk8anwp4AhxfWN/W6Qpjy8UyT1vii1N7C
+	 s6olicOZ8IKqEA0zkpb4xra+1CF8wXAWUyzoBqZiakvbyWRT/D+yIDdkMsqWYR0Di9ec+
+	 3qJr+60LJpU8F0EeMgwZ23ROaTkELODs5VCCUOJWBlbD/J1dqKXrY1fXF4ZEUIf9ZTw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796536662;
+	c=relaxed/relaxed; t=1796536660;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CjBFrzLoP9/qATcwwKRjTfjoIA8bkSzSbPHS2U5ymaE=;
-	b=mJqq48NdiqCiqyF6DP86hwGEblNpEYrC0RxX4UItAcwuV90UlzGD+a6yuStgRg78QyB+
-	 sTKjte6GbzYa/fy3VW8q9L2XLVjmh6Ay5o2v/sgyxCHdI2aI0iRGN/vPUzalTBcEJlVhC
-	 Hz2BqPqEfHnPq1o7hynOFgswiKhvz5LvIl/fxt+vJ42WWmucxo8mOtZwTxWvLVWhon3Tm
-	 Ds4C9QbPvkjYCOkezOWf+5U/mgF4OiAzKChDfcPPEnsbFoaRaZjRa6huaKUA0Esg9VV6X
-	 MJkdfpFOtYwasMjik66QKmp5DRqVTEJna/SIgx37XQtJsozDfVRqLgssDxZvMVLRnUg==
+	bh=6u6ouOlvy5CVnvBiIqB2qWs2l1HgXmIcb1tzDxLx/uA=;
+	b=AL+WPSMfBnFaMhXSsHYmH85NacM//PxUfnRuI60ZhiRsCzp3o6mn+NEmRy7VTKcj7z6M
+	 2ro9xftQ1Wa6TfIVDWF6p3haNXK+z9hqYFDmZVIprCLGOgNff5Q+o96pDGv01XItLhU5u
+	 AJej6QVjejt8sLw7DyEL1UeHAsfC0yOf94hPDi4GTbbdM/SZAPACto0PPvREoDBArbscU
+	 uyfR4KMF0TPIVLZ/r92uSN4tt/NasXZUdYpsLZNp8DYUd+mVCR+X4L5Lhh6Sg9wUVFFgE
+	 defOjFp6BRoUAyEZ6DTAXyJvb7HiWoWHSmXcZBtdsR/sjA7D/Mf+TiYyt5CqupvIAqw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EF4441F00A22;
+	by smtp.kernel.org (Postfix) with ESMTPS id EC6801F00A21;
 	Sun,  6 Dec 2026 05:57:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796536662;
-	bh=CjBFrzLoP9/qATcwwKRjTfjoIA8bkSzSbPHS2U5ymaE=;
+	s=k20260515; t=1796536660;
+	bh=6u6ouOlvy5CVnvBiIqB2qWs2l1HgXmIcb1tzDxLx/uA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=VnS+Ufp4DobetFsc2WB3DUK+G3xS6TSWLOWqbSE1DKYo5cYSSotDZd90qVvpDqhYF
-	 1GCWsQ7Eur0wFwNMBIiYnX40JlCJRHLquCpsjObWA3NgknlOAC6hOh2aHgRJikmQ7X
-	 FI8F0tZQ6tfQvKs75iJ2Tn6NK0Rte7trbgYqGgB7FPmU5cbxD9kAEUzdyniA1u0S8y
-	 3pToF6UFZfBEdS7k2r4wFTNw4QezULW7g/ncxxAIPXng1v9UtwbpG5NqJT3Q0fAcuT
-	 fyhDyW7IgO7+51/mHOuqejFk6/nsLNf8KNljVBJOSZMQBjPEc/J/WyeLEdcCg+7fbL
-	 fut8V824tgVMA==
+	b=OTZdDYCjh4fsQyYHrLuzdJ5EWsOYkGQL27DCvzNOiVCvg4S5MVZvaJpmX2xrPlZ3T
+	 9qw5ZX4qIM5uNZ+1xeP5Me0nABiHms8mv+t7J7+jmL6huiZUzw0iub6dHpZxHfdmNY
+	 SkXpkNjyTNXQjAJsFBcnB/Ua3X2cMig6Nt/zGoQAV+GOp5MDosCCHvQwGiWBFGCwED
+	 //YkKjJ2YLh8ukHGYfDR/xN/MMFoJxhMyDeFY+zq0s5tfRrV4nnMXy6Ef9VY0sK4ch
+	 I0aQ1xhqQf8onHixnprzx6spYWxjXvRYbY6nOqbgNXbj+1CaM4tE8etC0dNS7hJF95
+	 hbpwrkM208N0A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 51D145062C;
+	by lkml.kernel.org (Postfix) with ESMTP id 2745150628;
 	Sun,  6 Dec 2026 05:57:39 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 05:57:43 +0000
-Subject: [PATCH v4 08/18] media: verisilicon: Reset the Rockchip encoder
- cores on timeout
+Date: Sun, 06 Dec 2026 05:57:42 +0000
+Subject: [PATCH v4 07/18] media: verisilicon: Enable the Rockchip encoder
+ interrupt again after a reset
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-hantro-robust-v4-8-b99d33a5ec6d@gmail.com>
+Message-Id: <20261206-hantro-robust-v4-7-b99d33a5ec6d@gmail.com>
 References: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
 In-Reply-To: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
 To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
@@ -102,13 +102,13 @@ Cc: linux-media@vger.kernel.org, iommu@lists.linux.dev,
  linux-kernel@vger.kernel.org, Sergei Khomenkov <shomenkow@gmail.com>, 
  Tharit Tangkijwanichakul <tharitt97@gmail.com>, 
  Sascha Hauer <s.hauer@pengutronix.de>, 
- Arun Iyengar <aiyengar1990@gmail.com>
+ Arun Iyengar <aiyengar1990@gmail.com>, stable@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796536657; l=2986;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796536657; l=1763;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=xL+dv2FUvSJNqxOsO/IpZW1f8bVt9ntnifyY6mU3QT4=;
- b=rMDIPRq8J5ShFBG5s7vzticDhz57+kv0WcA505mTcL2bZQy2HUqdP/o8lxYw5YKkl2GtXV4ac
- Q3NdWEdXRVyBrh6G7NSXu3plFDGvkr8d60NrmKKmJea+1oyBEsTxYmB
+ bh=WzjqG5v94Z+yzb3QqWHlFua8zDRIQYJu4wXEckikBO4=;
+ b=XGX4BisjV7I+GEOo0A1poAslE9NoudE7DjdW91yrhmqoiwi4o2W0UWufIzVK66EePCgX2OzRL
+ cLXiew4fGF6CyWE6E/L+nDvJeUSGFAreLuIl/siuzgTkS1ntpeLWnv5
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -136,84 +136,44 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-On a job timeout, the Rockchip VEPU1 and VEPU2 reset operations mask the
-interrupt and clear the encode enable and AXI control registers. On
-RK3588, when a VEPU121 core reads an IOVA that isn't mapped, the IOMMU
-reports a page fault and the core never becomes idle again: its AXI
-transactions stay outstanding, the IOMMU can't be stalled anymore
-("Enable stall request timed out", then "Disable paging request timed
-out" on runtime suspend), and every later job times out as well.
+The reset operations of the Rockchip VEPU1 and VEPU2 encoders disable
+the encoder interrupt before stopping the encoder. Nothing enables it
+again: the encoder run functions don't write the interrupt register,
+only the interrupt handler does. Every later job on the encoder then
+times out as well.
 
-Pulse the optional reset lines in the encoder reset operations, after
-stopping the core through its registers, as the Rockchip BSP MPP driver
-does. The job that timed out still holds the clocks. Nothing changes
-for device trees without the resets.
+Clear the interrupt register at the end of the reset, as the interrupt
+handler does after each frame.
 
+Fixes: 775fec69008d ("media: add Rockchip VPU JPEG encoder driver")
+Cc: stable@vger.kernel.org
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- .../media/platform/verisilicon/rockchip_vpu_hw.c   | 28 ++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
+ drivers/media/platform/verisilicon/rockchip_vpu_hw.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-index d54ba36d4449..2ec25d6dac86 100644
+index 614d54e3a8ef..d54ba36d4449 100644
 --- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
 +++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-@@ -7,6 +7,7 @@
-  */
- 
- #include <linux/clk.h>
-+#include <linux/delay.h>
- 
- #include "hantro.h"
- #include "hantro_av1.h"
-@@ -469,6 +470,31 @@ static void rk3066_vpu_dec_reset(struct hantro_ctx *ctx)
- 	vdpu_write(vpu, G1_REG_CONFIG_DEC_CLK_GATE_E, G1_REG_CONFIG);
- }
- 
-+/*
-+ * A core stuck on the bus, e.g. after an IOMMU fault, can't be stopped
-+ * through its registers and keeps the IOMMU from stalling. Pulse its reset
-+ * lines, if any.
-+ */
-+static void rockchip_vpu_enc_hw_reset(struct hantro_dev *vpu)
-+{
-+	int ret;
-+
-+	if (!vpu->resets)
-+		return;
-+
-+	ret = reset_control_assert(vpu->resets);
-+	if (ret) {
-+		dev_warn(vpu->dev, "Failed to assert resets: %d\n", ret);
-+		return;
-+	}
-+
-+	udelay(5);
-+
-+	ret = reset_control_deassert(vpu->resets);
-+	if (ret)
-+		dev_err(vpu->dev, "Failed to deassert resets: %d\n", ret);
-+}
-+
- static void rockchip_vpu1_enc_reset(struct hantro_ctx *ctx)
- {
- 	struct hantro_dev *vpu = ctx->dev;
-@@ -476,6 +502,7 @@ static void rockchip_vpu1_enc_reset(struct hantro_ctx *ctx)
+@@ -476,6 +476,8 @@ static void rockchip_vpu1_enc_reset(struct hantro_ctx *ctx)
  	vepu_write(vpu, H1_REG_INTERRUPT_DIS_BIT, H1_REG_INTERRUPT);
  	vepu_write(vpu, 0, H1_REG_ENC_CTRL);
  	vepu_write(vpu, 0, H1_REG_AXI_CTRL);
-+	rockchip_vpu_enc_hw_reset(vpu);
- 	/* Only the interrupt handler writes this register: enable the interrupt again. */
- 	vepu_write(vpu, 0, H1_REG_INTERRUPT);
++	/* Only the interrupt handler writes this register: enable the interrupt again. */
++	vepu_write(vpu, 0, H1_REG_INTERRUPT);
  }
-@@ -496,6 +523,7 @@ static void rockchip_vpu2_enc_reset(struct hantro_ctx *ctx)
+ 
+ static void rockchip_vpu2_dec_reset(struct hantro_ctx *ctx)
+@@ -494,6 +496,8 @@ static void rockchip_vpu2_enc_reset(struct hantro_ctx *ctx)
  	vepu_write(vpu, VEPU_REG_INTERRUPT_DIS_BIT, VEPU_REG_INTERRUPT);
  	vepu_write(vpu, 0, VEPU_REG_ENCODE_START);
  	vepu_write(vpu, 0, VEPU_REG_AXI_CTRL);
-+	rockchip_vpu_enc_hw_reset(vpu);
- 	/* Only the interrupt handler writes this register: enable the interrupt again. */
- 	vepu_write(vpu, 0, VEPU_REG_INTERRUPT);
++	/* Only the interrupt handler writes this register: enable the interrupt again. */
++	vepu_write(vpu, 0, VEPU_REG_INTERRUPT);
  }
+ 
+ /*
 
 -- 
 2.55.0
