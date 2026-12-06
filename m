@@ -2,114 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 526E9606A339
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 21:24:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C621606A33B
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 21:24:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kRbIEkBt;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tp0b2Svg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IGd/3F1q;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PpG2D8u/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=DMNvzSj1pidvQadJjlLRrv8J2IPu+qX08SP9GfjW268=; b=kRbIEkBtsBAAnOU4gKCpR/Cb8Q
-	6KjtjUNK3wSD4ytRZl2XWeWpXRa1TN2mMSuwXZ5a+8p/GjipSprLNio0nsqK5Ww+BJnIt5zbXqo3I
-	1eawNXkfG5A6hVQ3+dsab6X2aMdPWpzKtjX+1/PnW8eDbVxpepdzcuPasddrJXZlD/b9ymwDY7jV3
-	y+XKoAhMviAN+144sVYKLj4zuLXt+3wjaHIzytvDQ+G3jul9HJQGfoMRw8DcqLomfBCXj+xRi2IuM
-	gpoL8VkoBe3CRz/68VckhqYbCQCS8N8R7krI3DTYF8fRxNRy8M711BEJ1EsTTmzgK+5HVOcCr7YDb
-	b9gKSz6Q==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=3vqMOEvSdtlL8E/o9H9HuIsTBjxGi+7/F/0W4usYJvY=; b=IGd/3F1qZyb/lF
+	qVVUTAbZUCqyslTfAeqJcXEUPAbO9nGM0ZHJ5mWMl1rsKQRWYfUl5/wBA+o7kwKINYpNIUJcJ98wK
+	SbOn29YrGx/+Fesx5JS1kOVDUy2wS76AmLgJoI9+yIdIuFSLogIxgiD4nvxOfaiMk5R8kOwBmALRa
+	+VDWCbr+JVGd30KV5xw2FuDbwitV1/Mg1ZbiRGU71zjN5XIS0loCUgxLgf3P7c3QiRvfAFNhRQFTs
+	3pyx/3hZcsJAMyVxmMnFEmTG/o67l3tCQ8NIFts7HMfYfhRwuBg1vkgMARMqO2LR5/MnXRdFPx9sI
+	Y2jhYaCB1l5haCc1MQtg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaJiO-000000044U4-26py;
-	Sun, 06 Dec 2026 21:24:12 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xaJiU-000000044W5-3Hg3;
+	Sun, 06 Dec 2026 21:24:18 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaJiN-000000044Tc-0HG7
+	id 1xaJiT-000000044Vp-2lqR
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 06 Dec 2026 21:24:11 +0000
+	Sun, 06 Dec 2026 21:24:17 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2615960119;
-	Sun,  6 Dec 2026 21:24:10 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796592249;
-	b=fMua4PSE9AkqZokA/9peFxUMlc+OiuyHKO9FN/pTm65aKD0eWkEvc8IZ6ySwM0Y9pjGk
-	 myao+/D+TQa4dY78mmN8h1qFwDQ9EZpy3uHjzjPfMCBNpUt0+LTQRsmiwBwFlR2yzeJ3/
-	 xtTb4kW250dpc6prUnNUecTK8KYr8rW6rwd+V+RHJxQhCtVk1cCKOl0DWKQJIjjAQb1yG
-	 LJOzQRR1yw2DV3C9u3F3ImP/xU39iAHi8P6OSW+Ohr8s/yOnhwxqmcyHMzbWl40z0K5AW
-	 84BzxWBMof1Pa3mAKfg5V0W+lEa5NHtfywpyNXD0xbylqxm9EMl1L30xb6g6+5P6xuA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796592249;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=DMNvzSj1pidvQadJjlLRrv8J2IPu+qX08SP9GfjW268=;
-	b=g5JVFJ2Zsj4VLgOMo+KTDrqSlDYVNNUG5h51IKSCWwImQY+2HNa8sQ7v/YFWKh/IwIDQ
-	 1h6LJ4NEL/EtDCZ5kYpbcJHhzYJN7VQnN9dtBu8mZXxUp5VGCGF3GR12Utr8zS6lhP4pU
-	 VCNP5bq9R79qlSHK/LEAN6NyZKha7S2MzMprAkMIZU+0frYV6aZGDdjDkmis8Gk/9NUFl
-	 y8LgZTy9I8CfmRyd/RuYdBBhLwpeda2Q/mYCueWiCMjkGcpRsBuGJsklVMRopPTk+k2y8
-	 YOR/IgMnkS3CKzDDnJVaEAHXJFYBKmVzBzpHDy+w1GHsGquKxLFPukHNA+G5dPKMZhw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 659941F0092B;
-	Sun,  6 Dec 2026 21:24:09 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0F4D6418F8;
+	Sun,  6 Dec 2026 21:24:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9773E1F0093B;
+	Sun,  6 Dec 2026 21:24:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796592249;
-	bh=DMNvzSj1pidvQadJjlLRrv8J2IPu+qX08SP9GfjW268=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Tp0b2SvgoM2sPR7tfK5nwuqzBnVNlrNp1i4ZacT8mp8EzB3PfgvX7l2wBOpV6h6mc
-	 X91JsPn7xJXBiD8RKQSafYSToCPaic8C3n5fbUlHIpaoSukaM5mvATPL6x/qMlwc3r
-	 kb9t2iLET5iQHUkStctS9ab0ZqHXd2mjB6HqmSgM+KoJikSkhk6I8xYotj3NnZgABU
-	 W+Acn5OjB1/BEd/285EiIv1SQJTkUybk/fDG+tcbTiXjFy2vy5tNh2ouUZb9/8c7pu
-	 1exhGKw6SfMxrB6A2n/M9yVNbuW2FxHhwKlliLmRjglPpYrMgLxkTIZ9gnngEAQpim
-	 msQKsgHLN7dZw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DA7DD50963;
-	Sun,  6 Dec 2026 21:24:08 +0000 (UTC)
-From: Xuheng Li via B4 Relay <devnull+xuheng.cs.columbia.edu@kernel.org>
-Subject: [PATCH v2 0/2] KVM: arm64: vgic-v3: Fix the emulated active
- priority for non-default BPRs
-Date: Sun, 06 Dec 2026 21:23:49 +0000
-Message-Id: <20261206-vgic-v3-active-priority-v2-0-5319af0896d2@cs.columbia.edu>
+	s=k20260515; t=1796592256;
+	bh=3vqMOEvSdtlL8E/o9H9HuIsTBjxGi+7/F/0W4usYJvY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=PpG2D8u/Mysr2ydNVRqjUTjxlrYKjJLfXJscJjCrC39uNCoUOlUMui+IRfDJ0JyY+
+	 vBYk6uI580XLZsSKekgA/yV8cOuLJ9Eg/u3rrcN/tRBNuZ7fPefImvKubz5ImSqtQV
+	 4oXql2koCWR4NofQvdElkg4Ca33ybLBGyBlf32Ru3scFsFlakXJmladn7AioVZF0Rk
+	 sCrsqFHOUl9tzOwuUK1D0oZZzxV0XpmwCrQSLOLA2ekzv6Y4z1qRtkGCSUlL0ojTew
+	 1/5N3QLDBPEbtPpuPopJ/LBbbZMVlqj+tmtnC8BmJ5GoewaBDFdIhm4WisfXrlIIqJ
+	 E0rDSGWdEvr8A==
+From: Sasha Levin <sashal@kernel.org>
+To: kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Oliver Upton <oupton@kernel.org>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	stable@vger.kernel.org,
+	Marc Zyngier <maz@kernel.org>
+Subject: Re: [PATCH 7.3.y 0/5] KVM/arm64 stable fixes
+Date: Sun,  6 Dec 2026 16:23:56 -0500
+Message-ID: <2026-12-06-1-daily-reply-0005@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261205104117.1431915-1-maz@kernel.org>
+References: <20261205104117.1431915-1-maz@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNSw6CQBAFr0J6bRN6+CiuvIdhAU0LnahDZmAiI
- dzdkQu4rEpevQ28OBUP12QDJ0G92ncEc0qAx/Y9CGofGUxmKjJZgWFQxpBjy7MGwcmpdTqvWOY
- Z5WXFXU0FxPXk5KGfo3xvIo/qZ+vW4yjQz/5vBkLCmqWky9mYguXGPmX7XF6dtqn0CzT7vn8B8
- 0WDScQAAAA=
-X-Change-ID: 20261204-vgic-v3-active-priority-5301356cb914
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
- Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
- Steffen Eiden <seiden@linux.ibm.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Zenghui Yu <yuzenghui@huawei.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, Eric Auger <eric.auger@redhat.com>, 
- Paolo Bonzini <pbonzini@redhat.com>, 
- Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
- kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Xuheng Li <xuheng@cs.columbia.edu>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796592248; l=1518;
- i=xuheng@cs.columbia.edu; s=20261028; h=from:subject:message-id;
- bh=ZR0lCDz5FlOG2i7REgR4iuTpQ/QxriDAE5z8bVp2Zbc=;
- b=LXYDuEM3YrAa38O/TOihC0Ae1UBgBxhjHPug7/Dy7BaHMwN4T1PHaGiZ+1rz5X9UDPCdYPVFM
- PrW86tzJG8aB2yX5Mghj6FxNDKXLMfJJbeYBRjmNeVDGy0ktAhSU2ZD
-X-Developer-Key: i=xuheng@cs.columbia.edu; a=ed25519;
- pk=L1HVV+goqxYmEMO/OXakL6uf9isSpgk2QrLlFqyZ2Qs=
-X-Endpoint-Received: by B4 Relay for xuheng@cs.columbia.edu/20261028 with
- auth_id=1349
-X-Original-From: Xuheng Li <xuheng@cs.columbia.edu>
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -119,53 +75,21 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: xuheng@cs.columbia.edu
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When KVM emulates the GICv3 CPU interface, acknowledging an interrupt
-with a non-default binary point sets the wrong active priority bit.
-Patch 1 fixes it, and patch 2 adds a vgic_irq test for it, as Marc
-asked.
+>     - Bound PINTID during ITE table restore, avoiding the possibility
+>       that the guest plants an out-of-range LPI INTID in its own
+>       in-memory ITS tables prior to restore.
 
-Tested with vgic_irq:
-- QEMU with kvm-arm.vgic_v3_group1_trap=1: the new test fails without
-  patch 1 and passes with it.
-- AWS c6g.metal (GIC-600) with a stock 7.0 kernel: it passes without
-  the trap, and fails with kvm-arm.vgic_v3_group1_trap=1.
-QEMU's GICv3 model has the same bug (since v2.9, still in v10.2), so
-under QEMU the new test also fails without the trap.
+Queued the series for 7.3, 6.18, 6.12, 6.6 and 6.1, thanks.
 
-The patches were drafted with an AI assistant (Claude) and reviewed by
-me.
-
-Changes in v2:
-- Also fix the preemption and EOI checks, which v1 left inconsistent.
-- Add a vgic_irq test (Marc).
-- Move the note on AI assistance out of the commit message.
-- Link to v1: https://lore.kernel.org/r/20261204-vgic-v3-active-priority-v1-1-9ce5187224ce@cs.columbia.edu
-
----
-Xuheng Li (2):
-      KVM: arm64: vgic-v3: Use the minimal BPR for the emulated active priority
-      KVM: arm64: selftests: Test non-default binary points in vgic_irq
-
- arch/arm64/kvm/hyp/vgic-v3-sr.c              | 36 ++++++-----
- tools/testing/selftests/kvm/arm64/vgic_irq.c | 89 ++++++++++++++++++++++++++++
- 2 files changed, 111 insertions(+), 14 deletions(-)
----
-base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
-change-id: 20261204-vgic-v3-active-priority-5301356cb914
-
-Best regards,
 -- 
-Xuheng Li <xuheng@cs.columbia.edu>
-
-
+Thanks,
+Sasha
 
