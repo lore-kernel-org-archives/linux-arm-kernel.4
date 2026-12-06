@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00047606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 17:21:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EE86606A324
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 17:21:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YOiQNeVn;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OgzrUsja
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GSX/EBaI;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Zk7U2jYY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
@@ -14,63 +14,63 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fFU7EEgf1bXOZhRbK57kXo6bPU/jD/Dtkdyxb7AxbXE=; b=YOiQNeVn3aznnn+IN6/yUAF3gN
-	2dGTtAZtj8Ubxj9HxUvmBlKQI0895no5u7ymbkv6MOOFui2lmqz6IkrXR2ZutUAQzqNQcB2NVK9DX
-	1u7mWDpvSR0qq1innAuOkWfldyj5e/3N+nFWUcU3V3m+U3FaBYHDFNV1sNX0ShauhqqBK6s/VNxmK
-	XMLyF2IKHu1cIOuDMWs+5w8fE0aqJZPVEin40M4HcT9v1lxA+3Kn5k/x8FUErRZVyRWZ6UcNrdMbV
-	nuihNL7JZbyKBCXEaGlKxe4dVHOJzcIbHSfyKiRK3ay5gxtXwFaEhI23adMxpg/Wn681qX7QrahOV
-	4J1n+Nsw==;
+	bh=Q5dBctb7QcRLxv1pkuKXsZ7yz/ddpijW2ntncSZfwd4=; b=GSX/EBaIqOudMqMA3aqHvajUr1
+	B/3xw7B80zmqZxcBJ8NdHyyZwquCc/6IPDRpJEljvQ5JSBNF9mpL1FiWg7E21R90thoVznSYxKkgq
+	bTZstgEnicvJ04VJnl23de+UfHvQe21cDTOqYusLnSNnQOsX7Gorm5hIEEugy87v77b+mSvEyTP1/
+	n+v0eGS1r0Q9XNAqcj5fhBYN318KcxVX5KD1Qv3eUHUxqX6MZAF9QMmwG6TFpMqjsK0KsQYSUq/ap
+	Xbtr8tt/zbvsoUQGJ5YcXDtRW9LOYv8+yqR5kg4yxOmSYuefpy6Bo8P1PI0jQi2F375C/DZP7+cJm
+	sEUg1x0g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaFvD-00000003qmu-01Ws;
+	id 1xaFvD-00000003qn5-0QtJ;
 	Sun, 06 Dec 2026 17:21:11 +0000
-Received: from mail-dy1-x1346.google.com ([2607:f8b0:4864:20::1346])
+Received: from mail-oi1-x247.google.com ([2607:f8b0:4864:20::247])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaFv6-00000003qjk-1vef
+	id 1xaFv7-00000003qkg-3W63
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 06 Dec 2026 17:21:05 +0000
-Received: by mail-dy1-x1346.google.com with SMTP id 5a478bee46e88-38355b03cb8so1493756eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 06 Dec 2026 09:21:01 -0800 (PST)
+	Sun, 06 Dec 2026 17:21:07 +0000
+Received: by mail-oi1-x247.google.com with SMTP id 5614622812f47-57eac2a0602so2564155b6e.2
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 06 Dec 2026 09:21:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796577660; x=1797182460; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796577664; x=1797182464; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fFU7EEgf1bXOZhRbK57kXo6bPU/jD/Dtkdyxb7AxbXE=;
-        b=OgzrUsjaILak7aZ6zaAxzX9qRTcoxIy+8jj72pTdEk5d8BDNTHTC1FSF++8SNCfAe5
-         4nkV6Ib/+8crW6XFudOXJS4/KkZqUf8CeM87kE5Pi11tV8CF4Ldif7fyFTgHLFTBCB51
-         R4/4CzD+CHpY2Ng190GHtUQ/zng6n/fRzbv4yP1y06Bk43i92pSK5TfhernDYpPTInuO
-         aCI2/SbUCgP5Dc+p55pfLvMwv4YYoF0gjAQvT1S1SlgX99LtO2aJ6fPo6+e9Sy25Neau
-         lsiGTeOD/g63BszTOrYSqIJPIV0ehhPWICOYgM/mR3FFTODPRgwNsqpjfpkl8a5g425W
-         2Erw==
+        bh=Q5dBctb7QcRLxv1pkuKXsZ7yz/ddpijW2ntncSZfwd4=;
+        b=Zk7U2jYYQvjt6SzSRmQCyJfTblOUAebW93B/l2nA9FLSvn35bs6bC9vNdINmLSYkyb
+         mBhVRhsxiSjOkYFHcTjNeWD6hhWf3xaB6SMJhgCsF61r1jmdj0sOuBYQzUAcRUM9DJAs
+         Y/384ltZMpxMJXdkAm4Hl44VJxGR/GN+/HAQVFst5+oxkQKExDOSwPBA00rGGX8uqZEF
+         jAVDzCFttekNgLYyKRzi5+W6Qmw8b8Ly4NBChgXAKS4/VfuLA8yso1qiirzJbbZmoURY
+         9sRtf+/zVoWAnOksNwAt++0nyzyLQ9TI/G561cqmDq47NRtlkO3Gcq/zsbupXBG0o0MX
+         jbhg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796577660; x=1797182460;
+        d=1e100.net; s=20260707; t=1796577664; x=1797182464;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fFU7EEgf1bXOZhRbK57kXo6bPU/jD/Dtkdyxb7AxbXE=;
-        b=U0iYkO01BB6AwzvRknwiqV+03IfPjzd3syz92+feR409lLKQTItI2Z/VO7Kax5KdNo
-         zcgNph6VsB7PPdq9LeN9naS5TyU8T7dSVDRJZjjb2vjBpbW7BRm1bvNXxZi+2T+iiacV
-         YGzUPaUPvPZhRB+8xkTOejM8EctGGW+woholiA0F2JanHD5z4uOMbhxZByN+bxlfkYsg
-         /8m9B9Cv7N28nS4whwklyzeE5RZvwTCFaxA8mhAMqYmBMV5WbIrForRSgiIMqGoOY5Wp
-         039URFxmwSjv8XnJuWe6KusKi09NP4z9PuMjYPEUnBkVn/sDBx2cI1aJlL4hrG84tqn9
-         CpXg==
-X-Forwarded-Encrypted: i=1; AL+hErGbRyEfaIHWsJgsBb01AcgxLH8UD/CEFjXf3pxd2Cm6p0AUWUXeKw/79kjXfQJO0IQtq2KVZsPzLAjUMmlAcVIO@lists.infradead.org
-X-Gm-Message-State: AB4q+uG37nP+jc6PKZT2+HgL4EmS9fjC2TuWRgXG6hLgf5a6iUdlv7ho
-	vaO4Ri+Pqy8N1dsTU1SUB/gMXG5bKgZXefYFPBWMAISNBdg3de+ZSxLpvSBlybuUw/U9fnEn7fV
-	xwIdveNVYjA==
-X-Received: from dybpj8.prod.google.com ([2002:a05:7301:4248:b0:36c:a092:ca28])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:6f0b:b0:387:474a:c46c
- with SMTP id 5a478bee46e88-38752139e7dmr8586121eec.12.1796577660095; Sun, 06
- Dec 2026 09:21:00 -0800 (PST)
-Date: Sun,  6 Dec 2026 09:20:51 -0800
+        bh=Q5dBctb7QcRLxv1pkuKXsZ7yz/ddpijW2ntncSZfwd4=;
+        b=Z0ovJZvYsQF+alQWFlmVgJkLEuVwIBb9jq9M8B5858fOo4c20n7LIfFhHIfROBN+Zt
+         0ftjinvhSmLYX/tDZq5RK+eAY2kVizk7TSaT1QQjONuNCz3izsmLi2KxoQnNcuILvvvg
+         Y+krZqqw5J+oiFm/dlwQLOv5hb1DWYMdR6J0gkctMp7mbak4cQyMxxv/gJicgLwN0KrQ
+         vLAQfPP5aIN/qBhJAbOiKEVkO1ME6LNwapAsBwPS5kEnBUXY+W2oqhBxgdhBLHUksYbn
+         QlwueXpAOfyq+HEtD49xsqHWg7xLI4yFHpcSMLIlJQmkCZcqSOTb1k50phP5aMG1+wTR
+         o6sQ==
+X-Forwarded-Encrypted: i=1; AL+hErGO4b/IafyTpQmBocVT93Wiuch1WoomcCwmhRS9QaqkFq4+HHDchZDIqq0XWJ4MiqvzYmCvt8xtKskyOZj4292X@lists.infradead.org
+X-Gm-Message-State: APuU4Z9jCrbHw81GKNkfBARLkp1ggHK2tIynLmRHA9JccigL8gEykh6S
+	nqRhILJ9br6XKR+U24BiSfuR2NPHI42Q8qHm30ii5JzyGXuQ5dFto4+X9TKsrFij8LJRqA8GngF
+	yPnb2vKe+Fg==
+X-Received: from iobp27-n1.prod.google.com ([2002:a05:6602:869b:10b0:9c7:6571:3e03])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:e85:b0:4f4:3790:65fd
+ with SMTP id 5614622812f47-57f20740b9bmr6933129b6e.29.1796577664077; Sun, 06
+ Dec 2026 09:21:04 -0800 (PST)
+Date: Sun,  6 Dec 2026 09:20:52 -0800
 In-Reply-To: <20261206172052.3906812-1-irogers@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261206172052.3906812-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206172052.3906812-3-irogers@google.com>
-Subject: [PATCH 2/3] pinctrl: max77620: Set .owner = THIS_MODULE in max77620_pinctrl_desc
+Message-ID: <20261206172052.3906812-4-irogers@google.com>
+Subject: [PATCH 3/3] pinctrl: bcm4908: Set .owner = THIS_MODULE in bcm4908_pinctrl_desc
 From: Ian Rogers <irogers@google.com>
 To: "=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?=" <rafal@milecki.pl>, Linus Walleij <linusw@kernel.org>, Sven Peter <sven@kernel.org>, 
 	Janne Grunau <j@jannau.net>
@@ -80,8 +80,8 @@ Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_092104_515752_ED1FCD24 
-X-CRM114-Status: GOOD (  10.20  )
+X-CRM114-CacheID: sfid-20261206_092105_883655_51044131 
+X-CRM114-Status: GOOD (  10.42  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,14 +106,16 @@ and pin_request() / pin_free() in drivers/pinctrl/pinmux.c call
 try_module_get(pctldev->owner) / module_put(pctldev->owner) to keep the
 pin controller module pinned while consumers hold pinmux reservations.
 
-Because max77620_pinctrl_desc omits .owner, pctldev->owner remains NULL
-and try_module_get(NULL) silently succeeds without taking a module
-reference. When built as a module (CONFIG_PINCTRL_MAX77620=m), the
-driver can be unloaded while consumers are actively using its pins.
+Because bcm4908_pinctrl_desc omits .owner (and bcm4908_pinctrl_probe()
+copies it verbatim before calling devm_pinctrl_register()),
+pctldev->owner remains NULL and try_module_get(NULL) silently succeeds
+without taking a module reference. When built as a module
+(CONFIG_PINCTRL_BCM4908=m), the driver can be unloaded while consumers
+are actively using its pins.
 
-Set .owner = THIS_MODULE in max77620_pinctrl_desc.
+Set .owner = THIS_MODULE in bcm4908_pinctrl_desc.
 
-Fixes: 2df723d49cda ("pinctrl: max77620: add pincontrol driver for MAX77620/MAX20024")
+Fixes: f7e322d99f11 ("pinctrl: bcm: add driver for BCM4908 pinmux")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
 Context:
@@ -127,21 +129,21 @@ Context:
 
   [1] https://lpc.events/event/20/contributions/2392/
 
- drivers/pinctrl/pinctrl-max77620.c | 1 +
+ drivers/pinctrl/bcm/pinctrl-bcm4908.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/pinctrl/pinctrl-max77620.c b/drivers/pinctrl/pinctrl-max77620.c
-index b181cde6d7c5..1741b430e379 100644
---- a/drivers/pinctrl/pinctrl-max77620.c
-+++ b/drivers/pinctrl/pinctrl-max77620.c
-@@ -539,6 +539,7 @@ static const struct pinconf_ops max77620_pinconf_ops = {
- };
+diff --git a/drivers/pinctrl/bcm/pinctrl-bcm4908.c b/drivers/pinctrl/bcm/pinctrl-bcm4908.c
+index 3ccfc45f7a8d..5e822ac0621e 100644
+--- a/drivers/pinctrl/bcm/pinctrl-bcm4908.c
++++ b/drivers/pinctrl/bcm/pinctrl-bcm4908.c
+@@ -457,6 +457,7 @@ static const struct pinmux_ops bcm4908_pinctrl_pmxops = {
  
- static struct pinctrl_desc max77620_pinctrl_desc = {
+ static const struct pinctrl_desc bcm4908_pinctrl_desc = {
+ 	.name = "bcm4908-pinctrl",
 +	.owner = THIS_MODULE,
- 	.pctlops = &max77620_pinctrl_ops,
- 	.pmxops = &max77620_pinmux_ops,
- 	.confops = &max77620_pinconf_ops,
+ 	.pctlops = &bcm4908_pinctrl_ops,
+ 	.pmxops = &bcm4908_pinctrl_pmxops,
+ };
 -- 
 2.56.1.915.g69d5ec7298-goog
 
