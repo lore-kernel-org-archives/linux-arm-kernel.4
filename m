@@ -2,95 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C70F606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F11AD606A6A2
 	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 15:16:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fvXqQ7wB;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fMGFYzCb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RyDCPrvs;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DW6AB2f4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ovw4RBbGPzeyCGMy2kHnKQI1MdJpFkSsrvzmzfve5z8=; b=fvXqQ7wBfRgaoJvHlHNGgqavsW
-	cTYthhgM27JgVjghc9ntT2WoEWUHRheTsLWdDM0s6BTQ4bevFCtmrlrhMRp9IZUZo5pw73MbbR1w9
-	9jbi4iIixxSK82GEvvaOpMB7lJ/jq1q18TBy+wst+VzdXKf1CZiFNrFURnsR+yaFpguNKKVXy4aRK
-	kZ/IJFA637qWxJ+Vp8AP3boxRkgOz8xwiRzKCPwgxwgvLYgyL6I66mdRTcaXNWNJAOWBQFnxJ6t3f
-	4yd+qKaV1wvFV1ch0Z1kABOTyJC9ep8M9eoWIEJLCmo9xGvfbK6V1brtiXi84frVeyKHp2Mo79Mw4
-	QRAKtJ4A==;
+	bh=HrkkS+1iBV5dpRkVmrcH6dYRjPHHI/E6R6W7zKci9rg=; b=RyDCPrvsOPxR+PXdNEW2eMvzmQ
+	a98HaLynWrVilNCV0NsnIkkxerBX0V6ae9G5d/HJSXTdlSv9WhuBqTztOEPmUwWEJHp99p9S7NLG1
+	MJ0NCC03jv14fLsNyfC5fKAq5Nd2RI2ZDQjkuookIt9mdK3cA73ZqEXBOWsw1Na5Ks4yHjTw6cPqe
+	AHnf17VN8DozvhWMJivA0qldZpmuP0aujKZb40PnYtvKqt4jMaMtwKEQRVWWNpsFZ5McRGje8vbub
+	LmLMcDUF01FwmxYeaA6NXTKXnwo3ky+aEidmCcsDTcpVbO4hcajdRDlg0ya0C4kTsqc/FZn4bysSK
+	hIJz+N3Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaDxv-00000003hMO-2jpD;
+	id 1xaDxv-00000003hMT-3T6u;
 	Sun, 06 Dec 2026 15:15:51 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaDxt-00000003hM6-2kmg
+	id 1xaDxt-00000003hM7-3T7J
 	for linux-arm-kernel@lists.infradead.org;
 	Sun, 06 Dec 2026 15:15:49 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1363D41E99;
+	by sea.source.kernel.org (Postfix) with ESMTP id 8E43A413A8;
 	Sun,  6 Dec 2026 15:15:49 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796570149;
-	b=B0Aa8C07a1MSl8WhVR/jQi3lLCQOxMZNdmk8fQ+XlhnzJNYttkwX4IiI0LSZyCEjp2F3
-	 B0mYW7i1UYkLvHbwBypUd5AUoNLl6RLUoIRi+oey22Gjn7Zgmyzex5K9DWy7E2BZj4ieD
-	 ODH/bBz2I/0KmkfAAbUwlwV5mj+iJ8IT6QwKG/DnzX3N5CJ43CdX6xpVaSDUS8o4RzZzf
-	 R8lUaP6+v+lY560Yt7+u5QUq0BdNAZ5eFSI4j9BNCknE41MU30myNMTW8UDotGT2vCIQ6
-	 sp7UPYN4Rro9GjkC7O4qIdqzLTeorFAUIENjCpvJ1odfghvrJBDz+TGmKUEOLWZ2log==
+	b=mgpqYUHOMZRUEU2+XG0z3GLsUKVVIO1aScwQjGMg881yVyNua0CXsvj4XKHkhFtvRBqY
+	 pQViD8Iy5SUx4VPIOIDuRJPMYgFRomh1qMovrpqXcYcruoaT2s9knOkkvKO2Qmc2ndB3L
+	 F9rnfaL1htpgjDFcPLKbb0LQ6jD8eGT6MYTp/38kakKo5YVMBZNe72xylmbr0fsVzLCzp
+	 WbG6PUSFF/D7I3uHtAjASMskavatw+tNVpoidIbEmgSqvSvBu2Y2VVFH+ylNjZN/5zJp/
+	 OqsG+ik0+/bSSSVGb0GFUx/O1K3X1YCkKOCbn59mqhwrNyx9HouYyJAbSnS96l8qtUg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796570149;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=ovw4RBbGPzeyCGMy2kHnKQI1MdJpFkSsrvzmzfve5z8=;
-	b=wr0WKe2uflncRMZr21y0NMKp5r/fS/nvCVdqXyZci8X9G4domZPVc9SV/pIPrIyxi/BA
-	 /KcPGPcYs8NiMp1LjIZVAWggEyymGdcfQBrtjf5KDbqVC39lr7I6xZQnGzZhH3Aw9t7H3
-	 9ZetOI3Oc023LuwzdWYlXMqzdxi64KJe8fW4vwj5GkZulS2/NQPS5RjdB26bRrFhj8Tf0
-	 8p9hlioA2LKNgNRrT/aZ4EK1y4YKnwFcfwOpvqIfYxPuxmY8lRvtLpq+eqjCbuH9HZCDz
-	 1OL2n2l8+0UPI3W7y+O5Q1N1UAyFF8EWnywAuP5oqBAMIXOR3gose813p5RAzcd61xg==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=HrkkS+1iBV5dpRkVmrcH6dYRjPHHI/E6R6W7zKci9rg=;
+	b=kmzUZkhYLI1bgRqS6x1FdqBDGYBtHsRHHR7pf9fW28o/a8NdCMVy/3WGqYV2V2NphAaG
+	 dHZ+DLTx59EzCPbPCXV0DTSwCCaWgw1ZdfspGl95uoI241zxauYN49WxdTM1CKxbSQ2J1
+	 vkbZY4GDI66ekd97l0Tz4VVhZh+Y+7tWsD/AhVQWmj78R+mFDCyXAN/w3/oIL9+8onitR
+	 aizu58EJPEL/rJHexw9z0g2WcqYfAPd+k4iv2T9GeQTZSpGbcTJrzn9e6jJrYmK19xOfD
+	 LtmnV6TjWS4s+XnhH7IiwIqRniSSJ/gPTsQS/SIX/D9In3MAgrK+hMMuzCdC0LFpFMA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 085FC1F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 812F71F00A11;
 	Sun,  6 Dec 2026 15:15:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796570148;
-	bh=ovw4RBbGPzeyCGMy2kHnKQI1MdJpFkSsrvzmzfve5z8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=fMGFYzCb4hiALt1KqYS4/IAE4kBAJC90/iPxL4I4nk4sshPOTFKYPgpmVeRod1BJ6
-	 6vTYyLX8JnY8JG6QFYsNGH/IhqP+uN2Nj4n0Gj3aq/hxJcZ/DMDc7n5IoOgOJwrFFS
-	 gN2PdAJWkNdwgmvlIKvBit7dzKczDwFsU9vGM0MBLl5ggfUmPAqjdi6XLxVjAX/ULk
-	 o5f/aBHfdjWddOCIau/Yrz2Hm1NftSy2ry1frmlkQ0hhbmrql9Jzh+db7c7Ld/B5AB
-	 vp1T9ToLTwU/x8efmfIzmPbfZXPu7d9yc5QwETZixy95kGyhXvrL00nkdz/hcDrnm8
-	 NMTrDRskfv6JA==
+	s=k20260515; t=1796570149;
+	bh=HrkkS+1iBV5dpRkVmrcH6dYRjPHHI/E6R6W7zKci9rg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=DW6AB2f40LwdRhC76QrAb73d+Pn5OjwZZUvkNJ/5Rp5FXSpwRHzTNwa3igAnoUEmm
+	 vBl/ne24mqPc1cHIJuu2IInPbsDlO58kRMvEc6H6vKu/CBPXbbpEDMsgRzS+glZLHd
+	 9kL9edYaqswGvth+Y/0IddoGsQqj6Ckj5Cy7voflke/p9O9FOqLoyqYHmrTXyoaF7Q
+	 U6Ecd/FZMxW8mUSuCD48NUc0O9hA3XYlq3K9agElxXq/kM7lHriPB5ieuRsCHE7F/D
+	 2VuohkV4ielUsB+YeD7NAg9lba0Bw/1leUewJNtJdWNhWjUoSJ1OHFiZUwT4lCWH/b
+	 5PdUuWricC4Kg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5E268507CD;
-	Sun,  6 Dec 2026 15:15:47 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0B15F507D5;
+	Sun,  6 Dec 2026 15:15:48 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Subject: [PATCH net-next v10 0/3] Add Cortina Systems CS7542 network engine
+Date: Sun, 06 Dec 2026 18:15:36 +0300
+Subject: [PATCH net-next v10 3/3] MAINTAINERS: Add CS7542 network engine
  support
-Date: Sun, 06 Dec 2026 18:15:33 +0300
-Message-Id: <20261206-b4-cs7542-ethernet-v10-0-d78a9c49c6e9@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33RS07DMBAG4KtUWWPk96NCiHsgFvZ4TINICnEat
- ap6d5xQ1BAilrbHn//xnKuMXY252m7OVYdDnet9WxaM3m0q2Pn2FUkdy0bFKdeMcUGCJJCNkpx
- gv8OuxZ4oB0zFAAYNVuXiR4epPk7qczUWtHjsq5fvk3wIbwj9aF5rO/w8lIf764XgMxLYN03db
- zcevY7okw4CrOdUcsm9BM9SDFyjRSMjqgQj1WDOfgq83Txc87qfsPmUYd+SQRNKlBIRJFAmNX1
- 6bXz9fl/ee5wS7urc77vT9CEDmwL91/rAileyKLTAo6L25k3cwOeEWiV4ISJFL0BjEEYtCTEn9
- Cohxq5KiigMRxbikpBzwqwSshDoZbQQNSb2pxF1Izhlq4QqBAVqXHJgAwtLQs8JvkqM4/EWmKM
- Kk3dpSZg5sT4RM/2F8zolE8DpJWHnhFwlbCFk0FwBuoSWLwk3J9aH6gphU0gGhWDS/xrq5XL5A
- oDyQWF5AwAA
-X-Change-ID: 20261123-b4-cs7542-ethernet-59c15dbc7e7e
+Message-Id: <20261206-b4-cs7542-ethernet-v10-3-d78a9c49c6e9@gmail.com>
+References: <20261206-b4-cs7542-ethernet-v10-0-d78a9c49c6e9@gmail.com>
+In-Reply-To: <20261206-b4-cs7542-ethernet-v10-0-d78a9c49c6e9@gmail.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
@@ -102,16 +94,17 @@ Cc: Philipp Zabel <p.zabel@pengutronix.de>,
  linux-arm-kernel@lists.infradead.org, Willem de Bruijn <willemb@google.com>, 
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796570144; l=9605;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796570144; l=837;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=jn0tDpBscPMAjL8ka8NYQFjjrXLE9sfICJ+RC7Y9oXA=;
- b=UGf7FLOzakCTVbcKf23boheh+OaITYMSfUnoVe+R7fwU7gm5NsTal3BIzHJOuQXX8My7n9TYw
- 17+yMOJRXloBuS8aTMC09IBVahVaxd4Hy+LfCKZWALc9wBCvfpM5l3X
+ bh=1KzdVs1Yll9MRoVg6D16qVSbPengZL8v7TXQaaXdssw=;
+ b=BZFSZVohGVlPpdwMffpT/CX/FUksINJ8x37Q0yMCdWuzFhj3wFOK/3o6qewSFQEaQuLdxqXAc
+ jyx/c+finxgAGxFdlOP492gM1orQmuGYNNi6+o1caYUpngMM+rxUwry
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
  auth_id=1085
 X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -123,185 +116,45 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Reply-To: filipp.dunsky@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the CS7542 CPU network datapath with phylink for three GMACs.
-Almond+ connects two GMACs to QCA8337 CPU ports handled by DSA.
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-This series depends on the combined CS7542 global controls v6 series.
-The consumer exclusively acquires NI, FE, TM, SCH, QM, DMA and NI-XRAM
-reset controls. Board DTS support is separate. The verified 64 MiB
-no-map queue-manager reservation is required. NAND uses PIO; a separate SSP DMA consumer cannot run
-concurrently with the shared DMA reset domain.
+Cover the Ethernet binding and network engine datapath. The shared
+global reset provider is maintained separately under global control.
 
-Use normal NAPI weight 64 and external-DDR QM/TM setup, with no module
-parameters. Support scatter-gather TX and multi-buffer RX, bounded
-initialization, tracked DMA ownership, shared NI register serialization
-and protective reset before freeing active mappings. No checksum/NAT
-offload or performance capability is added.
-
-The port byte counters previously wrapped at 4 GiB on 32-bit ARM.
-Use the network core's 64-bit per-CPU totals and preserve the existing
-error and drop counters. Allow independent MAC addresses on each
-netdev. With PAUSE temporarily enabled for testing, QCA8337 PAUSE
-frames stopped transmission on both GMACs with different addresses.
-The MAC accepts PAUSE on full-duplex fixed links to a partner described
-as asymmetric-only. The board DTS change uses the standard asym-pause
-property and is separate. On Almond+ with TX PAUSE enabled for testing,
-no outgoing PAUSE frames were observed when the CPU RX ring filled on
-either GMAC. Leave hardware generation disabled and omit symmetric
-PAUSE from the advertised MAC capabilities.
-
-The driver exposes no MAC-level Wake-on-LAN support. The NI
-magic-packet comparator uses the shared MAC prefix and cannot follow
-arbitrary independent netdev MAC addresses. PHY-based wake support can be considered separately once
-the PHY capability and board wake path are verified.
-
-The driver builds for ARM with W=1 and warnings as errors, both as a
-module and built in. Full allmodconfig and allyesconfig builds complete
-with W=1 after leaving pre-existing base-tree warnings non-fatal.
-On Almond+, an OpenWrt RAM build exercised LAN1 over each QCA8337
-CPU port with the standard two-byte QCA tag. Five two-packet ICMP
-exchanges succeeded while assigning and changing different MAC
-addresses for the two GMACs. RX/TX counters increased on the
-selected GMAC in each case. All MTD partitions were read-only and
-the watchdog returned to OpenWrt.
-
-Earlier combined-kernel Almond+ checks covered reset/probe/removal, LAN1
-protected-data transfers and automatic watchdog return to normal OpenWrt.
-Separate earlier fixtures checked 600 UDP echoes, 20 ICMPv6 replies and
-448 scatter-gather/jumbo frames. Protected-region hashes and flash layout
-matched; unrelated concurrent settings activity was excluded from any
-unchanged-settings claim. These observations predate the new retry/context
-fixes and are integration/functional checks, not throughput or offload
-results.
-
-The v10 driver also builds on ARM with W=1 and -Werror. In a native
-Linux RAM boot, Almond+ passed bidirectional TCP and UDP and ICMP on
-both external ports. LAN passed 8000-byte ICMP and UDP payloads.
-All NAND partitions were read-only and the board returned to the
-installed system automatically.
-
-Changes in v10:
-- Reject frames above the TX descriptor limit before DMA mapping.
-- Map TX buffers before taking the shared ring lock and consume completed
-  SKBs after dropping it. Initialize the TX lock once during probe.
-- Retain the pending RX refill deadline, use bottom-half locking and
-  batch DMA buffer reposting.
-- Validate XRAM links and buffer pools. Use order-zero pages for jumbo
-  RX payload and recheck the write pointer after clearing IRQ status.
-- Preserve the receive calendar slots of enabled GE2 ports.
-- Link to review: https://lore.kernel.org/all/sashiko-outbox-252467@kernel.org/
-- Link to v9: https://patch.msgid.link/20261205-b4-cs7542-ethernet-v9-0-8fbf7e3314a5@gmail.com
-
-Changes in v9:
-- Disable netpoll for the shared TX lock and acquire the GMAC OF node
-  through phylink and netdev teardown.
-- Use standard drop/error counters and sleepable RX pool allocation.
-- Drain RX from the refreshed write pointer and preserve the vendor
-  tail settle time.
-- Write little-endian TX descriptors, publish the head after the full
-  mapping succeeds and program the shared DRR shaper once per port.
-- Honour RX PAUSE on fixed asymmetric links. In an Almond+ register
-  A/B/A test with a congested receiver, the TCP retransmit counts were
-  1838 with RX PAUSE off, 75 with it on, and 1066 with it off again.
-- Publish consumed RX descriptors in eight-packet batches. In paired
-  200 Mbit/s receive tests on the combined image, the ring was nearly
-  full in 3.80% and 0.89% of samples, with 142 and 38 TCP retransmits.
-  The combined image includes the board DTS and downstream support.
-- Link to the v8 review: https://lore.kernel.org/all/sashiko-outbox-251080@kernel.org/
-- Link to v8: https://patch.msgid.link/20261204-b4-cs7542-ethernet-v8-0-4b625ce9fe82@gmail.com
-
-Changes in v8:
-- Rebase onto current net-next (Willem de Bruijn).
-- Anchor MAINTAINERS independently of the global-controls entry.
-- Pick up Rob Herring's Reviewed-by on the unchanged binding.
-- Link to v7: https://patch.msgid.link/20261203-b4-cs7542-ethernet-v7-0-5d9a6ff7bc96@gmail.com
-
-Changes in v7:
-- Address Andrew Lunn's review. Simplify the FE return path and order
-  local declarations. Separate RX packet handling from the NAPI loop.
-- Allow independent MAC addresses, retain NVMEM probe deferral and
-  leave hardware pause disabled.
-- Link to v6: https://patch.msgid.link/20261202-b4-cs7542-ethernet-v6-0-a8c1905efa9f@gmail.com
-
-Changes in v6:
-- Keep zero-budget NAPI polling limited to TX completions.
-- Link to v5: https://lore.kernel.org/r/20261201-b4-cs7542-ethernet-v5-0-0c079f9c8b1b@gmail.com
-
-Changes in v5:
-- Use the network core's 64-bit per-CPU packet and byte totals.
-- Pack the MAC register value with get_unaligned_le32().
-- Update the global-controls dependency to v6.
-- Link to v4: https://lore.kernel.org/all/20261127-b4-cs7542-ethernet-v4-0-ea4d8cd6ef18@gmail.com/
-
-Changes in v4:
-- Bound DMA-owned RX head polling and defer retries with the IRQ masked.
-- Schedule NAPI with bottom halves disabled from process context.
-- Link to v3: https://lore.kernel.org/all/20261126-b4-cs7542-ethernet-v3-0-5db5d372e1bd@gmail.com/
-
-Changes in v3:
-- Include FCS in RX buffer recycling and retry transient descriptor ownership.
-- Validate the shared MAC prefix and reject sibling-clobbering changes.
-- Drop the RESET_CONTROLLER select from the Ethernet consumer.
-- Rely on reset provider error propagation instead of redundant status reads.
-- Use bulk deassert on bring-up; preserve all protective assertions on teardown.
-- Link to v2: https://patch.msgid.link/20261125-b4-cs7542-ethernet-v2-0-d0ea3c6eb375@gmail.com
-
-Changes in v2:
-- Use the common parent provider and all seven exclusive reset lines;
-  remove the virtual reset child, duplicate provider and consumer hook.
-- Assert and verify every line without protective-assert rollback;
-  retain active DMA allocations on any error and deassert in reverse order.
-- Use rgmii-id in the binding example for switch-inserted RX/TX delays.
-- Remove module parameters and unused internal-buffer mode; retain the
-  previous default external-DDR initialization policy.
-- Use NAPI weight64, plain static MMIO helpers and goto-based open cleanup;
-  retain the lock-protected publication and stopping gates.
-- Serialize shared NI RMW and stop on the first scheduler command error.
-- Keep MAC preflight before hardware cleanup registration and preserve
-  a late NVMEM probe defer instead of replacing it with a random MAC.
-- Recycle bounded RX fragments also when the frame is dropped.
-- Poll already queued RX after open and retain safe closed-port TX reaping.
-- Review Sashiko 231860: existing NI/SCH/NAPI fixes address the older v1;
-  temporary BM initialization bypass clearing follows the vendor sequence.
-- Link to v1: https://lore.kernel.org/all/20261123-b4-cs7542-ethernet-v1-0-fdb5e8c2d508@gmail.com/
-
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
-Fil Dunsky (3):
-      dt-bindings: net: Add Cortina CS7542 network engine
-      net: cortina: Add CS7542 CPU network datapath
-      MAINTAINERS: Add CS7542 network engine support
+ MAINTAINERS | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
- .../bindings/net/cortina,cs7542-ethernet.yaml      |  162 ++
- MAINTAINERS                                        |    7 +
- drivers/net/ethernet/cortina/Kconfig               |   13 +
- drivers/net/ethernet/cortina/Makefile              |    3 +
- drivers/net/ethernet/cortina/cs752x_fe.c           |  475 +++++
- drivers/net/ethernet/cortina/cs752x_ne.c           | 2002 ++++++++++++++++++++
- drivers/net/ethernet/cortina/cs752x_ne.h           |   13 +
- drivers/net/ethernet/cortina/cs752x_sch_tm.c       |  689 +++++++
- 8 files changed, 3364 insertions(+)
----
-base-commit: aea6deaf6b3c8a204242a4ca1fdb26e8e74de5fc
-change-id: 20261123-b4-cs7542-ethernet-59c15dbc7e7e
-prerequisite-message-id: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
-prerequisite-patch-id: 27fe25055bcadb3c3fbc8b6788f31c2fb791df38
-prerequisite-patch-id: ae69b5cca6f4604972300a89411bdca0ea19ab57
-prerequisite-patch-id: 55dc4f1e91fc85340c4422438225f50fdf636799
-prerequisite-patch-id: 66fccae72a8f951ac0ee182490e98543af29bd89
-prerequisite-patch-id: 7fbe9405265ef3d1ec62811415a46c0061afd7c8
-prerequisite-patch-id: 01ece2c91e080d5cae6af81944159373776484ca
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 27bfe399c..7268b0796 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -7213,6 +7213,13 @@ M:	Jaya Kumar <jayakumar.alsa@gmail.com>
+ S:	Maintained
+ F:	sound/pci/cs5535audio/
+ 
++CS7542 CORTINA NETWORK ENGINE
++M:	Fil Dunsky <filipp.dunsky@gmail.com>
++L:	netdev@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
++F:	drivers/net/ethernet/cortina/cs752x_*
++
+ CTU CAN FD DRIVER
+ M:	Pavel Pisa <pisa@cmp.felk.cvut.cz>
+ M:	Ondrej Ille <ondrej.ille@gmail.com>
 
-Best regards,
---  
-Fil Dunsky <filipp.dunsky@gmail.com>
+-- 
+2.53.0
 
 
 
