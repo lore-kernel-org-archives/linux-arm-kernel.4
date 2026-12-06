@@ -2,103 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D47D606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 01:18:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89641606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 02:15:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zd/VpaXk;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dm4yOE/y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HulnGSdu;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hgP1Eoek
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=rIX5sad4+MR78MwMgTHSoNFju5/TM6vxtqT9XJ12W8U=; b=zd/VpaXkGAJ5sjsOW3/i0PMoEO
-	BOxt/XzySl1oEeTU8pPe9bk9IaU+7cwYRZfQx15l7CB1FFw1FqiphDUcmzAn5fkPDQaRe9uTZ18Ln
-	K7OUzJAZEIsFR3Vp2rk61QgYIgK9ft7lLv9y61zGLVoVZ9vn6t+hnLzXUpngtj8qB6cnbyOG/HOAZ
-	jY3UEiOzz3xPxcmbT+DL+11ph2F98pYx+GIhGNFXdE+xZS0PHPoswgfva8s1wnlyRXp12aSAhxYzv
-	h/Pg0szCpmhtDKvziGKOQ3skRU67/sXA2Fm4OVMrMAEhU/56zquqMNKV+Rr11OI/3lZlL30tJWcy0
-	XGLHHAEw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=+mnkn7zPmHBZDe3hkl+s4i1dPcccozTC3tsbZ0P95iE=; b=HulnGSduvaiQIE
+	i3dpagg5WplZ+z2A+FbmudByiTrBIHb/xNWzUueEwvYxb8t7P1mKZstgekREaLLKLkzUl/PEEDMin
+	li8cuysTJmiim0A+OSAgw+mPiaU156y4ivSV6RKpyLOMMxnKus7wY8hCaJK4E3PNJXe9G2lnpYnFJ
+	1X2+YQX0/jhoib2QzvtPG8PnbzntUKwG7JXQAi0aZXwlypsLJe7uI8fGCa1ZRQltplfRvXO4C54KI
+	HenOivvqWBLwbgOs/89sMJhuIy9+ZF3KS8grNF1I+IclFu0Z9aCs42a6/tO0T5k1a30ay/dk2E2Di
+	wA3b8RxCbLeoDuf67rXA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa0t0-000000034d8-42gV;
-	Sun, 06 Dec 2026 01:17:54 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xa1mr-000000037kf-37JZ;
+	Sun, 06 Dec 2026 02:15:37 +0000
+Received: from mail-dy1-x1329.google.com ([2607:f8b0:4864:20::1329])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa0sz-000000034cB-0uME;
-	Sun, 06 Dec 2026 01:17:53 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E42BA4056A;
-	Sun,  6 Dec 2026 01:17:52 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796519872;
-	b=hvbuwH8ihbhfRY8KD4QiiR7KHJ3hNM9FZ5D1CiqqviqeFN+SBIDbnimpp6+fwfZ/mazm
-	 FOeoRlQTPk79n4VjEGjA8cFCRGXGbSYwq7za+Czm3DJcN/3GC9m/gyw1puluMc6Xzy92I
-	 e/6y7axghzJ8iyhfu7+5kVBNRS71+Zsv3L0trgV2y7cN/ZbDM/5SOJm181Kr5NsnZRmaQ
-	 ljkYNEHRwIue+FWTWlfJ1gl3pM6ohEt6c67MGX5AC+UBZ6OE+Wnu4+APt/ZpZaB681WQF
-	 bSJH3CU71mu8o7jx+7S5qcod8oBCKxLJcXPKghZzuWfWdhd0JqyQs0cSM/cQ5Js32Sg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796519872;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rIX5sad4+MR78MwMgTHSoNFju5/TM6vxtqT9XJ12W8U=;
-	b=xYCIi7zVBuLx95y1B2HkhtpxrPrhS9EAsBk3KR5iWZA5la5KszG7YjKfoIU69KQ24IpA
-	 MyTy8b2uAp/VjWHefYK3rJ/BiVsPoyI6WESgq7ud0gzlL+WprvF7dHwQShfJzsK/xWOqK
-	 QICZWH8mA4ozVc6Zcp9ZeOcyX+LxW8XUzRMFpPjbgHZS+LGAb9FMFemJ4TXiTaV6Iyerz
-	 zdqkkd+69INLUH3i6MtomkvkI0hzIRzuS+tDDDJDnnkAaPLlCnS05dw7zMHUpClxikVUg
-	 IaBrQQVQ8sU8vwZhkSCvuOI57E4NJRTUIzWb9VWevhI+FLMReyeJ8F76SpLvEc4WJLg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 328671F0093B;
-	Sun,  6 Dec 2026 01:17:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796519872;
-	bh=rIX5sad4+MR78MwMgTHSoNFju5/TM6vxtqT9XJ12W8U=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Dm4yOE/yiF7YnVLnCI35Uxj+MlFdDTJHcaXaqn37Yg1aOguzBaic7weJHw+FA2u3L
-	 HT9moR34sEKbJGhLRWTJqlsph7vwvpFoWdEE484aEULveZhENhvSHOzkOKIF953SD9
-	 S82vgOAyq5pC42BUjA29OcmJk/34BJCbQ4MmAS4jOp7P/5pijqn9ejgPRMC1j6qCH4
-	 /PzcvxcJA/hFIO1d+qWoqiLzyRCBwGFpt/WxARfxBt2QjY2NoQ4cIGP7j8dyuR5biB
-	 XHOC0fBefv7N4WkueOp45EaKMLKGR5izfvh/tRKgqPEdwTidIiWjd/1vPDUvn4d8H8
-	 1N88w4UgDHyXw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B242550548;
-	Sun,  6 Dec 2026 01:17:51 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 01:17:52 +0000
-Subject: [PATCH v3 2/4] iommu/rockchip: Rate-limit the page fault reports
+	id 1xa1mp-000000037kH-1DcZ
+	for linux-arm-kernel@lists.infradead.org;
+	Sun, 06 Dec 2026 02:15:36 +0000
+Received: by mail-dy1-x1329.google.com with SMTP id 5a478bee46e88-387486ad5abso3604222eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 05 Dec 2026 18:15:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796523334; x=1797128134; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+mnkn7zPmHBZDe3hkl+s4i1dPcccozTC3tsbZ0P95iE=;
+        b=hgP1Eoek9ndNBjMVa2K3NVytDBXPbtI9fRiumfRz4jbVgjYKt+Rtw8mvSMeyJF1hnq
+         IXoyI/l7E57/sbhvQJCCD8Rvk5NLC9ZGOavyejEUeH4Xt1f9oqs6w0/lnaPHnyVaZoS3
+         e8hsa9h02XoIagcPUmL/TBMje6UaFbbHzWM1wdlpJct8XPO0+4B5jX0k0uJmZZsnrh3U
+         +/Exi29PSC7EwyP1bM9m87tH/lS9PxnIccRqa6lhCk8zDXvId/c9uJ56u41pbBlr6xTu
+         y6GwSUBXQ6Vd/fM+CHEC8c/MNmNiwkvp6kr48pkzj+Tqt7tMpaPujeJtcV0Ab0DEYjuW
+         Ck8w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796523334; x=1797128134;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+mnkn7zPmHBZDe3hkl+s4i1dPcccozTC3tsbZ0P95iE=;
+        b=ktjig0fYOtF+kFwa79vHCNtDjyxT5N8x3rWRFMwRFifgS721za8u1fGDsWVKEYDMVg
+         Ge08c4xor1ND7Dd4vfegzMu6J1Q7dvLnZ7BVGPuJzH+cqXy8J+IGGLvEU+As0JxVMphs
+         G7jWw6j/EB7GUfw8tq/TkBqIn0ea+7DUx8GQHCuwWuqP6bRroDYFm/YlUAKHMiIBddBT
+         3GBeAiz4IZZYKt2jqSCeDLMYifebQ4fy8eN85Rqxhtv+WJEK2EkxHhE7QaRJO908bqlY
+         RiPtU+VR2RUa6/Mla1n+SHxmGJsQJUE95qsbTN4mK567QHkEVEBIbd/l2s5AyWfeB3pp
+         oUKw==
+X-Forwarded-Encrypted: i=1; AL+hErHCDA7u1+x6xtkquEUlHbKCwNmeJf43myd+i9RhxaKdWtJ/b6KeeXSAGSCXdKULSzXkwTOPWF0Ak209SDD3p5sv@lists.infradead.org
+X-Gm-Message-State: AB4q+uFm/kH8JmXa3om8soqL7TTsADFv6kXC8BES6Iw3+Bq7WSLer22V
+	x3BKZVyVvnhA0XY250Yfd6C1UQVCBK0gbQOsPgYhmCocgCU06SFKg7c=
+X-Gm-Gg: AZFdTZegDyZJaKwfZZnxgQ1zvlhrSoR18ntDPlBpBCYdeggoF7PyfdN3onC1AQvg3aB
+	l9nTC4vq5wxW8pnjNOd/hkr2fGD43MOkOaQ3azuo7XmMJuf15KMAQ9qyxllPMJLcqEGDTcnaYge
+	twE5eIIGV4ez69cFdaItZTTZ6LiXYPAi5VXDQ28xbHo03Vsgv5yLT/UO09JwQ9X6EjAHcU991L3
+	8P7fHGpctbZxLOw3nVY7JSd9/7uJ7fRYrFUd/6kTR1WBy2sarP/AzufdZM+cHKx3y+AUm7DegsN
+	ySYXEvblkKC9mCAYTBj9GhEG0XAqq0Rf0gQ5VWOwwBuYHjgKnVSmv2EubTfWc5sLo20FsU804Xl
+	sKjek1xAa1IyU4+EMDN71HBHvw66SePKwsGPsExpxmaWV9OfJR7rfmIZrXAQtsylASotUoU3LUs
+	brt3+udXzXSGv5PPnWjt2wUn98vzbj1BYsogXZimiYj52My+ry/KC1vbU3E+TrQaXNlbXJ8fynf
+	lcE2+ngvtTZk0hBAmCJTjCQcgzJaT25JXJ/+T5IGuMyyzZQLCa38PHaiC8yScr/R4Stufxl/qne
+	WO/jdrdeCb9JrmM2T8VIqlNLJtzZrn0FUarQ6IG+oqQW/yFMYJpp9c3Ctq8l800=
+X-Received: by 2002:a05:7300:ac82:b0:386:b621:d8ec with SMTP id 5a478bee46e88-3875218f90fmr8161032eec.19.1796523334091;
+        Sat, 05 Dec 2026 18:15:34 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([117.99.50.232])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm28483047eec.0.2026.12.05.18.15.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 18:15:33 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: linusw@kernel.org
+Cc: andy@kernel.org,
+	antoniu.miclaus@analog.com,
+	asahi@lists.linux.dev,
+	atharvatiwarilinuxdev@gmail.com,
+	bp@alien8.de,
+	brgl@kernel.org,
+	dave.hansen@linux.intel.com,
+	dlechner@baylibre.com,
+	j@jannau.net,
+	jic23@kernel.org,
+	lenb@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux@roeck-us.net,
+	mfd@lists.linux.dev,
+	neal@gompa.dev,
+	nuno.sa@analog.com,
+	pv4k@odayny.com,
+	rafael@kernel.org,
+	sven@kernel.org,
+	x86@kernel.org
+Subject: Re: [PATCH 05/14] iio/accel: add driver for apple SMS
+Date: Sat,  5 Dec 2026 21:15:22 -0500
+Message-ID: <20261206021522.5225-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <CAD++jLnvvFTbeoLuX4-Pjjn8=weLJK0y1O6bC9MXZP7uSUSCKw@mail.gmail.com>
+References: <CAD++jLnvvFTbeoLuX4-Pjjn8=weLJK0y1O6bC9MXZP7uSUSCKw@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-iommu-rockchip-faults-v3-2-c74f38a3b6eb@gmail.com>
-References: <20261206-iommu-rockchip-faults-v3-0-c74f38a3b6eb@gmail.com>
-In-Reply-To: <20261206-iommu-rockchip-faults-v3-0-c74f38a3b6eb@gmail.com>
-To: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, Heiko Stuebner <heiko@sntech.de>, 
- Jeffy Chen <jeffy.chen@rock-chips.com>, Tomasz Figa <tfiga@chromium.org>
-Cc: Simon Xue <xxm@rock-chips.com>, iommu@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796519871; l=3051;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=fwvB/RVFzlkFc5G0ZU3tFcWpJLXMyAJHBgL2AXTPwVA=;
- b=pOVgBegy2nxSEyrsXk/MsYgx+K3T48Tm8oIddignapc+PXZpzr0PyIEVoZUJHyc6opanKiuTJ
- eNCZZEMoXcdAoYaKmyPtxEJJaEuS6A8o7N2tctlWQ+nNieb2wAlNABN
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261205_181535_337841_B6983647 
+X-CRM114-Status: GOOD (  17.33  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,102 +121,45 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: aiyengar1990@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+> I see there is a precedent for free-fall and shock detection being reported
+> like this in the ADXL372 driver.
+> 
+> Still I'm a bit confused: is it *crystal clear* to a userspace consumer what is
+> going on here?
+> 
+> Have you (or anyone else...) considered just adding IIO_MOD_FREE_FALL
+> and IIO_MOD_SHOCK_IMPACT? Wouldn't that be easier to understand
+> that this dubious use of IIO_MOD_X_AND_Y_AND_Z and
+> IIO_MOD_X_OR_Y_OR_Z?
+> 
+> (Really a Jonathan question but I wanna raise it, perhaps existing
+> drivers like ADXL372 would need to be changed because two wrongs
+> don't make one right.)
+> 
+> The orientation thingy I don't fully understand, we usually deduce orientation
+> from gravity and a mount matrix translating it such that you can see what
+> way is "down".
+> 
+> Yours,
+> Linus Walleij
 
-rk_iommu_irq() prints three lines per page fault from the hard
-interrupt handler, now with iommu->lock held. A VEPU121 core on RK3588
-that kept faulting took 149 faults in its 2 s timeout, and a 115200
-baud console kept the CPU in the handler for about all of it.
+I did some variations of what you're suggesting in the previous version of the driver:
 
-Print at most DEFAULT_RATELIMIT_BURST reports per
-DEFAULT_RATELIMIT_INTERVAL and IOMMU. BUS_ERROR stays unlimited, it is
-not part of the fault storm. report_iommu_fault() is still called for
-every fault.
+https://lore.kernel.org/all/20261029085504.3547-6-atharvatiwarilinuxdev@gmail.com/
 
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
- drivers/iommu/rockchip-iommu.c | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+But Jonathan said that I should use IIO_MOD_X_AND_Y_AND_Z instead of custom interrupts, so I removed it.
 
-diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
-index c9e1183daa5f..1dc4fb8fb476 100644
---- a/drivers/iommu/rockchip-iommu.c
-+++ b/drivers/iommu/rockchip-iommu.c
-@@ -23,6 +23,7 @@
- #include <linux/of_platform.h>
- #include <linux/platform_device.h>
- #include <linux/pm_runtime.h>
-+#include <linux/ratelimit.h>
- #include <linux/slab.h>
- #include <linux/spinlock.h>
- #include <linux/string_choices.h>
-@@ -117,6 +118,7 @@ struct rk_iommu {
- 	struct iommu_domain *domain; /* domain to which iommu is attached */
- 	spinlock_t lock;
- 	const struct rk_iommu_ops *rk_ops;
-+	struct ratelimit_state fault_rs; /* for the fault reports */
- };
- 
- struct rk_iommudata {
-@@ -606,6 +608,7 @@ static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
- 	u32 int_status;
- 	dma_addr_t iova;
- 	irqreturn_t ret = IRQ_NONE;
-+	bool print;
- 	int i, err;
- 
- 	err = pm_runtime_get_if_in_use(iommu->dev);
-@@ -632,11 +635,14 @@ static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
- 			flags = (status & RK_MMU_STATUS_PAGE_FAULT_IS_WRITE) ?
- 					IOMMU_FAULT_WRITE : IOMMU_FAULT_READ;
- 
--			dev_err(iommu->dev, "Page fault at %pad of type %s\n",
--				&iova,
--				str_write_read(flags == IOMMU_FAULT_WRITE));
--
--			log_iova(iommu, domain, i, iova);
-+			/* A faulting master faults again at once; don't print every time */
-+			print = __ratelimit(&iommu->fault_rs);
-+			if (print) {
-+				dev_err(iommu->dev, "Page fault at %pad of type %s\n",
-+					&iova,
-+					str_write_read(flags == IOMMU_FAULT_WRITE));
-+				log_iova(iommu, domain, i, iova);
-+			}
- 
- 			/*
- 			 * Report page fault to any installed handlers.
-@@ -646,7 +652,7 @@ static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
- 			if (domain != &rk_identity_domain)
- 				report_iommu_fault(domain, iommu->dev, iova,
- 						   flags);
--			else
-+			else if (print)
- 				dev_err(iommu->dev, "Page fault while iommu not attached to domain?\n");
- 
- 			rk_iommu_base_command(iommu->bases[i], RK_MMU_CMD_ZAP_CACHE);
-@@ -1278,6 +1284,8 @@ static int rk_iommu_probe(struct platform_device *pdev)
- 
- 	iommu->reset_disabled = device_property_read_bool(dev,
- 					"rockchip,disable-mmu-reset");
-+	ratelimit_state_init(&iommu->fault_rs, DEFAULT_RATELIMIT_INTERVAL,
-+			     DEFAULT_RATELIMIT_BURST);
- 
- 	/*
- 	 * Take every clock the devicetree provides.  Most IOMMU instances
-
--- 
-2.55.0
-
-
+And as for your orientation question, I can't really tell you because I don't know either.
+The names were taken directly from the macOS driver,
+and when testing I wasn't able to get an orientation interrupt at all,
+so I can't really tell what it means.
 
