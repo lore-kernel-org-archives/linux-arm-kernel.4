@@ -2,79 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2529D606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 15:19:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B0C4606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 16:04:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P2Do/yh9;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Dfbo7n4v
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kpt92yNf;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AGMLsrQT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=VjeF4szM/Li9JmeKPubrepgLQQ1LzW+z0zcbJ1YhCzQ=; b=P2Do/yh9WDUDjD3lDIQ4ToxynN
-	Xm2qXunJzgPA6BQMl9/hfMFkIhyDH6uWEMcjwh3VgDiSJJgD1DA5QCHwKfiWSHuQalEMSQ9Y7dYov
-	jCFaC3/6UYzRK+gHFaxVUxZZlK9aUlejWNaay4k3LYtbUfdUspaAgPlKB/8UuUp8PkDT2KrO7NDRM
-	Iu1yF60gezEyLlQUcx8QvfC2lWNCYTlETNfAfVSlMKZVd6oakgoVnrJgelzlahdnf3oh/pzDHWg5P
-	Klyzs2hZyu8l3DCOmCWmy8NIzwPASH/kokA/xyZ5vNnSMNfvknwPa4+toLSS82PVeYNcNslAiNvi+
-	X8RL1oWA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=noI043snFv/RpiEFdXdVC2l/5IGqYPveNqaRsk3n83k=; b=kpt92yNf7HH0HM
+	ykwzI/JnkHA/Kfb8Kp0V3bwKVQqrkYmMFQaC+ODr0senik8GeY+HQ2WKeJjtAN0pagTlrIa/oKxC6
+	Fze49HjVtscikfxz3bB6JYLnyMLKFE/MjzKKxtMqaqnNs/4k+EBI7QPBT2kRAXkNatObzPc1rwJG2
+	q+cnzWsLE4H6aCH0zIYPyP7F4+XxR5NH0WPafY0fs118IkA4J9zoxV5Bm2NYc4u/nFdiO4oAWyZYV
+	2g/I9byXCOW59kMcHBingTccwbKnft8FF3oEx0Rlcy5bkR4zf3Dg9yf04vAJ3T+rQ+XfYw4h2Pf+A
+	tRLQ7xG6vXemPJMgP+lQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaE1P-00000003hkZ-40eo;
-	Sun, 06 Dec 2026 15:19:27 +0000
-Received: from out-159.mta1.migadu.com ([2001:41d0:203:375::9f] helo=mta1.migadu.com)
+	id 1xaEib-00000003jPG-17EF;
+	Sun, 06 Dec 2026 16:04:05 +0000
+Received: from mail-ej2-x03.google.com ([2a00:1450:4864:34::3])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaE1M-00000003hkB-12OD
+	id 1xaEiY-00000003jOV-31rU
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 06 Dec 2026 15:19:26 +0000
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=VjeF4szM/Li9JmeKPubrepgLQQ1LzW+z0zcbJ1YhCzQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796570360; v=1; x=1797175160;
- b=Dfbo7n4v3C38C7P9k6cNAYgPQs/+0Hwm4glFwvRDlEh4V32hkTt5ViRNHLBwaUylKSI5iXuU
- k15Oc0/CYBtB8atJHB9UEplTPXgttmRMhxe4y8FPhk0NfQgMRMqLwHg8UcnKBrJMOp7doYhXCrQ
- SU4PSFUguVhmrMTXGIKjWoTw=
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 4f7a3002acaacd9a;
-	Sun, 06 Dec 2026 15:19:20 +0000
-X-Mizu-Trace-ID: 4f7a3002acaacd9a
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c00d7ac49dso4893e87.1
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 06 Dec 2026 07:19:15 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGAs32i0mNrvkjdppZakw56beqaXocpQo0anyk+7XQJpW8aAiES9jPoFAi3zu8DLyNkfkkjd2+yZAV23EqN2ytX@lists.infradead.org
-X-Gm-Message-State: AB4q+uGNYkg6MQO9TJrl1XLWb1AGmfZ88mLfzJnf7mAHuxXYwnvMrh6G
-	M15oUFmJkubAct1v0zPqeg4aOnf5XGmnVUsZXb10Q9McgVnG5oAmjMLe6KTlJuOIvRwgSb7RB8x
-	MXbULU7yly2oDkgeiWeLe5vIflMx2co+nZB0ETtV/
-X-Received: by 2002:ac2:51d0:0:b0:5c3:a01c:2da6 with SMTP id
- 2adb3069b0e04-5c3a01c2f35mr56e87.22.1796570354739; Sun, 06 Dec 2026 07:19:14
- -0800 (PST)
+	Sun, 06 Dec 2026 16:04:04 +0000
+Received: by mail-ej2-x03.google.com with SMTP id a640c23a62f3a-c525c72af22so148290966b.0
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 06 Dec 2026 08:04:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796573040; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QD3bUgoHsMpduS3f1X4lY3G5I0Pv9m6y83sgI0d3V5H2lP9UTbNGGuOi7CihLSYOLA
+         80UzdGn3ZoyXD9t2Ie8BeAJKfWRJfQAVv+szHpjTcCtLIif3tbP9FuA5X52SAD4alEDL
+         CdJbYVDro/cO+eOEI+Z2A8sfbe7/Bs0nxA540HAnhw67WhghpCzRjDy1z8TRhkyN0nxP
+         Ahymp/u1DdiD3o+XAFlcFtTWqnVhPaYdusDRp1u3MMYbynmo/UNbjwhzFHzTTJ4JuOh+
+         ohnD4FdGf+QHLxoJOf10YBza2wEW2mG+66LEGcPxuelwlsf0vd3ldrJVi5H5PEpljJMs
+         BC8g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=noI043snFv/RpiEFdXdVC2l/5IGqYPveNqaRsk3n83k=;
+        fh=5yNb8FL2D49fJZ5va3MS007Fj6PAVhlcjYmryhlvIm4=;
+        b=JVmvXuY2n9v2l6Jg2hLyEcHH2mg1OirMnlUnvOI/YT/uiMhtCpC+SZTtYxOjDfGfXa
+         t+mC7Rl+KU0xOrwVCWUhc0uuz4NHq3AO/UzQnxWmGrLhhqy0mFTCjW3Wl7tnllsFmb5I
+         Kso7XlDbVu53gkdgsu3YuQHlgWVUqIAtYVA+K4QVuq9UYxbh1sliNDdAwnUKMcaV+OHz
+         /nZIX/LNWcUzPrUK/WaYObCGFka00j0ZIs8kjC4UvvUTdEpBB5On1m6ru0gAH6EfSVQY
+         T4XQuYGdhpOD2AXd4HoPyCXMK7OI/4p2QeIyfHeUwGRSX7bEcQ1J2+PmORzZLAgS3u6q
+         nl/A==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796573040; x=1797177840; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=noI043snFv/RpiEFdXdVC2l/5IGqYPveNqaRsk3n83k=;
+        b=AGMLsrQTKvctFrj4W7J1eC2JcA/haQ8soIJJSaDyd4rVMymXESZwq42pW6Qpfu2X9g
+         xbxFOvoZyR9PfF/ZnO2DJ/L1U25eUGasl2hdLUwOxNryRTLbJIW6Ao7hUi0UxQlTim6i
+         1paavH4rihL0pN9Df/ltG3Nb0eCXZJFD2aDGPQQN6l9cgMTqrmyjd/rorVslfmVnT5wD
+         rDyIJ1jT7cJkc6DnRKwgaZivwUBRxK8L/YhI5xDJ6Ihr3iOeQeCY+sqmIZxtj9TA47gf
+         zFFoBOKnnqe5YBMHkgB8DpgMO6ISqKZZZIJ/uF3+Na9zHtg0jwqllc9gPkRckIrfcOFy
+         rWRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796573040; x=1797177840;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=noI043snFv/RpiEFdXdVC2l/5IGqYPveNqaRsk3n83k=;
+        b=JrGXqK/VkJEmT5dhpS6t/J3JglVlkg1H9oHDn13dHqhYVRviCL8LW/hdGMzr8vMx4k
+         rCw0XnQhn3qJKLq9aTPelPdwyR0gGWBu9JB82/3bxPfqIrM6+XdwS5UaGOCARsJqV1kS
+         cFbUFfpxeoM1jDKAZcosXh/xJ90jTwCOjZCaj+h40frVORvi+GG/JHwxBglk2CFTY+TS
+         m8SOd2Fxt/FsqIiehSqcSJ1EnL4avuR088oQ+/05Q/Ge7ePGp6XSl/cSF8qBJDQZpkul
+         ojurM8tClYlnYKG19Io7z8+mdjjYqAR5NTg9G6XuH8kNjzJB3U8ZS9BfJbn9OlcSE20F
+         lpLA==
+X-Forwarded-Encrypted: i=1; AL+hErFm/Tx3TFCCbX2Ys0xh1Jyk/bhLmDAQxbojzXLsFZ1guw+Lk1lAMOosAqMGhsp2KAZVIwYK90nGWTglpYaqv67O@lists.infradead.org
+X-Gm-Message-State: APuU4Z+t33zcb4VSECA22oyuW37zHVsMo76VON6R8WObYT2IORPHhnXi
+	M1zn386UqsCGIlnZmsM6HeuTIgENGQuFCCdJWdViinPTGY9FnZphHbw4AF81wFVcZ1ST83cXyMC
+	bq4v4xiXKmq5M5fidAL98YWCgaEere8E=
+X-Gm-Gg: AZFdTZep9Js71jcI82OE9peunN2U2h8kArIxCK8G+jc/OvH+oh5Zl4w4YVz/YCqChnD
+	lhRa2AoZswGDoSq7C6Lc8Gaca63rQk5T0I1cPnlQKY4CJvF0nEKrw2hEWX3AYEnUV+pO3pnzzeP
+	lMeAo8MWaYedhpqmr/A9YURwxS3kmps54XI8cTY2ky5iiYQ/zjaAn3UMcUW8o9jw7IQ1/sEX0ax
+	sZk4UNKwNpuJcXv+alvaDVXbpxKrGOC2jWbq94J5XDWsS+6WJvXEDpHfQahQssoaVNnsituT0YF
+	42qTwlarultBpVKyYrYZWOnb1Z86PzJX9yRwaIEs7klNWj3D+CE02IEmSLTAAYR09sefxwsD4d8
+	7eBBfcqcTQn62hNmnXk0wfJdtCY14uykrxeTT63QEJLyEm4c5JdvU2GJsV3xPjSgX5eZuSYw=
+X-Received: by 2002:a17:907:60c9:b0:c50:62ca:6f7 with SMTP id
+ a640c23a62f3a-c5262571017mr450922666b.25.1796573038590; Sun, 06 Dec 2026
+ 08:03:58 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261204091225.775137-1-sesame_h@qq.com> <tencent_489D5738F7A00121BD68A81804E299C2C205@qq.com>
-In-Reply-To: <tencent_489D5738F7A00121BD68A81804E299C2C205@qq.com>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Sun, 6 Dec 2026 15:18:00 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTxr-8Pm=e5AC+kYWmbkNv==rFJMJJ6NhQeZ2FJQU9P+Xw@mail.gmail.com>
-X-Gm-Features: Aa3M54qqyL5v2glmsUtrP512gOX88p7M2UK7dSrg1u9AeGQLHOH1EgGrpWoff9k
-Message-ID: <CA+EHjTxr-8Pm=e5AC+kYWmbkNv==rFJMJJ6NhQeZ2FJQU9P+Xw@mail.gmail.com>
-Subject: Re: [PATCH 2/2] KVM: arm64: Only clamp MTE_frac when the VM has MTE
-To: Minhang Zhang <sesame_h@qq.com>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Joey Gouly <joey.gouly@arm.com>, 
-	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Cornelia Huck <cohuck@redhat.com>, Christoffer Dall <christoffer.dall@linaro.org>, 
-	Dongjiu Geng <gengdongjiu@huawei.com>, James Morse <james.morse@arm.com>, 
-	Ben Horgan <ben.horgan@arm.com>, linux-arm-kernel@lists.infradead.org, 
-	kvmarm@lists.linux.dev, Minhang Zhang <zhangminhang@kylinos.cn>, stable@vger.kernel.org
+References: <20261123165703.667564-1-coiaprant@gmail.com>
+In-Reply-To: <20261123165703.667564-1-coiaprant@gmail.com>
+From: Coia Prant <coiaprant@gmail.com>
+Date: Mon, 7 Dec 2026 00:03:48 +0800
+X-Gm-Features: Aa3M54rBFdKmw1MXBnbAvcuNgJNfAmBnQ2sJY-i794hs1O84RzxW0lLMbsKbuOM
+Message-ID: <CALj3r0gAdahEMX6XWPoNDT2OAyAMO+cSFnqg0vAydUWtV8MM6Q@mail.gmail.com>
+Subject: Re: [PATCH v13 0/3] arm64: dts: rockchip: add RK3568 XPCS nodes and
+ enable SGMII on Photonicat
+To: heiko@sntech.de
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_071924_943588_3C7CA2E2 
-X-CRM114-Status: UNSURE (   8.72  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261206_080402_853903_4BB7B37A 
+X-CRM114-Status: GOOD (  14.16  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -86,31 +119,51 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Minhang,
-
-On Fri, 04 Dec 2026 09:12:25 +0000, Minhang Zhang <sesame_h@qq.com> wrote:
-[...]
-> Use the MTE field from KVM's sanitised ID register, which includes both
-> the VM's MTE capability and the nested virtualisation restrictions.
-> Only apply the compatibility rewrite when that field reports MTE2,
-> leaving MTE_frac at zero for VMs where KVM hides MTE.
+Coia Prant <coiaprant@gmail.com> =E4=BA=8E2026=E5=B9=B411=E6=9C=8824=E6=97=
+=A5=E5=91=A8=E4=BA=8C 00:57=E5=86=99=E9=81=93=EF=BC=9A
 >
-> Fixes: fe21ff5d4b46 ("KVM: arm64: Make MTE_frac masking conditional on MTE capability")
-> Signed-off-by: Minhang Zhang <zhangminhang@kylinos.cn>
-> Cc: stable@vger.kernel.org
+> This series adds the RK3568 XPCS node, describes the RGMII PHY LEDs on
+> the Ariaboard Photonicat, and enables the SGMII LAN port on the same
+> board.
+>
+> Changes since v12:
+>
+> - Move the XPCS reference clock from the SoC dtsi to the Photonicat
+>   board dts (Heiko).
+> - Set rockchip,sgmii-mac-sel =3D <0> now that the PHY binding has landed
+>   in linux-next.
+>   https://patchwork.kernel.org/series/1180426/
+>
+> Previous version:
+> - https://lore.kernel.org/all/20261023053548.1595033-1-coiaprant@gmail.co=
+m/
+>
+> The XPCS node is disabled by default and is only enabled on boards that
+> use SGMII.
+>
+> dtbs_check passes with the current linux-next.
+> ---
+> Coia Prant (3):
+>   arm64: dts: rockchip: rk3568: add XPCS node
+>   arm64: dts: rockchip: rk3568-photonicat: add RGMII PHY LEDs
+>   arm64: dts: rockchip: rk3568-photonicat: enable SGMII LAN port
+>
+>  .../boot/dts/rockchip/rk3568-photonicat.dts   | 75 ++++++++++++++++++-
+>  arch/arm64/boot/dts/rockchip/rk3568.dtsi      |  9 +++
+>  2 files changed, 82 insertions(+), 2 deletions(-)
+>
+> --
+> 2.47.3
 
-As you note in the cover, this doesn't depend on 1/2, so it doesn't
-need to wait for a respin of that patch.
+Ping :)
 
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-
-Cheers,
-/fuad
+- Coia
 
