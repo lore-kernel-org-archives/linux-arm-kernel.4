@@ -2,75 +2,119 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C835B606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 05:57:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B91606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 05:58:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j43/5GRs;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=LwHdnpfp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n4pVbLFQ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dg7QJyPe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Vx5ToooHmdO4LjXdCndrCeuwFCPXViyno9W+D5Pa/Jc=; b=j43/5GRsNckVoI
-	sUaj1K1G20ChAXkbJRFQ8Q+pDjXxyoWVuvsJ4jGbTWI2wG/UYGk4Juflgcdly5Zhvzprdnz6vIpUX
-	lwTBhJd4CtKMINlHmpqF2e+HwSc0W1kIkiJrEhb8r7/VMzsCh7HpHQdjpeb0nrD4MwuXEnRWMhmP7
-	U6JF26h9EkES4EAo+W9Tqg61wxNLL1ryRGXRgx7EOyiWGKzhYsOA2Aa2EZ6XcgkmP3p1KGJDxtXdV
-	3sLvfllRguYCVbrz/METIHfzYImDBFhpojauiXlr1oiT6vKEU1yfU+SyvSjyPEy7/+AB3/5AyFxUS
-	pbYV6KDAvr5SKC5g60Nw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=mXW1wewczGT/BPFwqoIqLmcYwudOKcPA0BnU2Yj5JTw=; b=n4pVbLFQc2KmsCps/5THdYZOlB
+	oFSLuQiHTPFtHudEqFTaN5I18hmu1ksrb/yLgzLfuB5fgj4srHLARCutJ6q/GLmD4k1bG21qsX/E+
+	FVK18/yMT9W3bb/ybpw/rlvlX6VLV3ocn7mBWBwQvaKGqWODPx7MrcwLuhp5UIr5PATE3iWdjIQDe
+	0VQ0HgL+Bo0SN/0XE3eaA3HsmwxVf+2fOjLo95TjYOWNJukVc7F8IUVN2N1e1PRfi4oKOMAhlblgr
+	O3ZwBghJL9dV87At94qKHQfZfJJD+itaQuKBTDRXKX0h+7KJJ1VLxLvWBsLUcSpQO60QX/pn9Ae0W
+	RqOPLuQg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa5F2-00000003Gh4-2pEY;
-	Sun, 06 Dec 2026 05:56:56 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xa5Fr-00000003GvF-2qnY;
+	Sun, 06 Dec 2026 05:57:47 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xa5Ey-00000003Ggg-1Nwr
-	for linux-arm-kernel@lists.infradead.org;
-	Sun, 06 Dec 2026 05:56:54 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 59CE01A1999;
-	Sun,  6 Dec 2026 05:56:49 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2499D604C0;
-	Sun,  6 Dec 2026 05:56:49 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D2E4411EA179C;
-	Sun, 06 Dec 2026 06:56:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796536608; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=Vx5ToooHmdO4LjXdCndrCeuwFCPXViyno9W+D5Pa/Jc=;
-	b=LwHdnpfpQ0kqJN58N7PvRs3yDcmCD2jzGPWWV93CmH20g4XU8FLZa0gLHYu3Pb+/PqX3kK
-	JsCLnQv8Gc8xKt0ytxIu4LsIvlv/Qxm6N527tzqGC/bSshzVndY9T6Thlr++LBCe0zSuE8
-	36ubyOURk/f22G5QL9BXz4ilH60HwitZfnBHrlIJaw7OdQKJDk3Iz6g0bq+NTaiNstEtW6
-	KMzn8dw0LvdJp8+v8NNoVgff58zx99e+nU6fHZjpn6KIIq4JOAWUjjtqH342ecJ29A3TcN
-	dA29bqmKYYzcpLXYq3m48kB0tmzlevvyDqGCePeabbXdDCsQzl/SKjDjQtma1A==
-Message-ID: <5d6b1d95-d942-4cb8-b452-29f980223c27@bootlin.com>
-Date: Sun, 6 Dec 2026 06:56:41 +0100
+	id 1xa5Fl-00000003GmD-1E6r;
+	Sun, 06 Dec 2026 05:57:41 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 0A74640907;
+	Sun,  6 Dec 2026 05:57:41 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796536660;
+	b=nuA/ClHN7eLd96+w7aCdvryobNvD0Kzt5E9o9ussc1dNj6uoqkWTEzs2rjh8s3+VLsPs
+	 4b8nkZtEEiakTnFle0MNB+pSAIPaQsymPFHhE3q8K6ACjtrUgqF2tE15qzjqTBnTiZitY
+	 RgQfc5pneWR3m5LgeY2JAHXjwl5QtnacHgBEaB4PZkM2ac5/TmKt+DsHUJi/txDj8xWY5
+	 nf1TGjtV5l4yUd2zHgczKVv9Vo79Crj+ct8qCjHTsvrxtwDnQX++lT15ah2cbgsI3CVyR
+	 mLcH1pO4mifSdaONjHPj62rPAQ917E1BusfqafpbxcOVLoWMdrgns4vZP/JIDFXTW+w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796536660;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mXW1wewczGT/BPFwqoIqLmcYwudOKcPA0BnU2Yj5JTw=;
+	b=0+R+Ax8Dnu9cjdEFqhV64UqZdwmU2X8wrICcoiwH/uVK6QMETavzkBszwMn3Y+nV0g1t
+	 OJQ/zgGwJoLxT93OXSOIgy9UKdrfqFSRZBsbNAzQU0hOL1a/RcuuHToFcYZVfLtMtHyLC
+	 sMPXpScRxsE1HEKiBUxn0coeGP5+SzX6hTMQX3s6Q1BzvnuRusTnhBVOgmZEkPuP7gxqF
+	 zyGERwlhxOrfWIE/go5N8BygC6l9IqgSNtidjsdJA3j1OO8A4ZA7aa6za3HBbUy6ooNRk
+	 WHgoWy7EnX1pblTyF0MIbJ/hONsHVdRm2oNHqp2+GLbppC/FAkQ47rxkBfWtJ3rWQow==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C1D591F00A17;
+	Sun,  6 Dec 2026 05:57:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796536660;
+	bh=mXW1wewczGT/BPFwqoIqLmcYwudOKcPA0BnU2Yj5JTw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=dg7QJyPe4Bjkn8AqSRqi8xLhvXkqRoSLdsKHG1/fGpd8bjHr10ffWRxMQhILNc8gO
+	 eGEbo3KBn/R11O6zmJjOEx36mWwvgOzubz/OqRlykBxBXlhAQVftIkd8hz7UivPQpx
+	 n6MHfPo1xKVqeJtrgu33OArPTIiyJ0Q6UomO6V8iESb4uB2O0/zs5tiVTC/GQepSws
+	 HaXYRbEn9z+7lvKD39QqGwJE2iVztf2BDD10ruP1RhR07GBbtdJ8+0rAZfOQdYgBnm
+	 TQ0dniZ+6QDjFgqalQqbJevmdrOTKSeoCjq3n9XzUJyqlRwzifvyhFxnfYJyxErza4
+	 rR0EERZIvTXvQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C66C950620;
+	Sun,  6 Dec 2026 05:57:38 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Sun, 06 Dec 2026 05:57:40 +0000
+Subject: [PATCH v4 05/18] media: verisilicon: Don't hold the VPU in reset
+ after remove
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: stmmac: do not toggle RX VLAN offload while
- running
-To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Lai Peter Jun Ann <jun.ann.lai@intel.com>
-Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-References: <20261205-stmmac-do-not-flip-vlan-offload-v1-1-5b3fa52c306b@oss.qualcomm.com>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <20261205-stmmac-do-not-flip-vlan-offload-v1-1-5b3fa52c306b@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-hantro-robust-v4-5-b99d33a5ec6d@gmail.com>
+References: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
+In-Reply-To: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+ Nicolas Frattaroli <frattaroli.nicolas@gmail.com>, 
+ Andrzej Pietrasiewicz <andrzej.p@collabora.com>, 
+ Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, Ulf Hansson <ulfh@kernel.org>
+Cc: linux-media@vger.kernel.org, iommu@lists.linux.dev, 
+ linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Sergei Khomenkov <shomenkow@gmail.com>, 
+ Tharit Tangkijwanichakul <tharitt97@gmail.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Arun Iyengar <aiyengar1990@gmail.com>, stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796536657; l=2111;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=vw61HNLr/JIDPjihzl5fPdOMCuOqD7r+QCdrFifNkw0=;
+ b=EOabO5iDK64wrbrmyujXoWHSKMhbIbgSTdA+aeSoFnsoTxw0DydHCDlhuQ/Dt8n+KYqtIG89f
+ AH0YeAaVYiQCgeYjtMFRHwAFpPJgMeJ83Su1n81JKWSeASMJlFbwmLf
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
 Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_215652_544773_D8C761AA 
-X-CRM114-Status: GOOD (  27.04  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,101 +124,71 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: aiyengar1990@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Lorenzo,
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-On 12/5/26 18:26, Lorenzo Bianconi wrote:
-> The RX VLAN offload mode is consumed by the receive path: stmmac_rx()
-> and stmmac_dispatch_skb_zc() use hw_vlan_en to decide whether to take
-> the VLAN tag from the RX descriptor, and the software stripping path
-> uses the advertised RX VLAN feature bits.
-> 
-> stmmac_set_features() changes that state at runtime, while RX NAPI can
-> run concurrently. A frame received with one setting can therefore be
-> processed after the setting has changed, which may lose a tag that was
-> stripped or duplicate a tag that is still in the frame. The MAC register
-> update also cannot be made atomic with respect to frames already in
-> flight without stopping RX DMA and flushing the descriptor rings.
-> 
-> Since this is an RX offload mode change and there is no cheap way to
-> synchronize it with the receive path, only allow it while the interface
-> is down. Mask the RX VLAN feature bits back to their currently advertised
-> state in stmmac_fix_features() when the device is running, so
-> ndo_set_features() never changes the mode under a live RX path. A request
-> made while the interface is running is ignored and is not deferred to the
-> next open; userspace must bring the interface down to change the RX VLAN
-> offload.
-> 
-> Fixes: 750011e239a5 ("net: stmmac: Add support for HW-accelerated VLAN stripping")
-> Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+On the RK3588 the AV1 decoder resets include its bus interface resets,
+which also reset its IOMMU. On unbind, hantro_remove() asserts them while
+the IOMMU is runtime active; when it autosuspends, vsi_iommu_suspend()
+writes its registers in reset and the SError panics the system. Hit when
+reloading the module.
 
-This triggered some new failures on the Netdev CI for 6 stmmac runners:
+A runtime suspended VPU has its resets deasserted and its clocks off.
+Leave it so on remove and on probe failure instead of asserting the
+resets.
 
-  - https://netdevci.bootlin.com/stmmac/outputs/941929-bootlin-stmmac-rk3568/test-outputs/24-vlan-py/
-  - https://netdevci.bootlin.com/stmmac/outputs/941929-bootlin-stmmac-imx8mp/test-outputs/24-vlan-py/
-  - https://netdevci.bootlin.com/stmmac/outputs/941929-bootlin-stmmac-jh7110/test-outputs/24-vlan-py/
-  - https://netdevci.bootlin.com/stmmac/outputs/941929-bootlin-stmmac-socfpga-agilex5/test-outputs/24-vlan-py/
-  - https://netdevci.bootlin.com/stmmac/outputs/941929-bootlin-stmmac-stm32mp1/test-outputs/24-vlan-py/
-  - https://netdevci.bootlin.com/stmmac/outputs/941929-bootlin-stmmac-stm32mp2/test-outputs/24-vlan-py/
+Fixes: ea71631b7129 ("media: hantro: add support for reset lines")
+Cc: stable@vger.kernel.org
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/verisilicon/hantro_drv.c | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-The test fails precisely because we can't switch offload mode while interface is on.
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index 40ff60dd098a..a5d0c09a3534 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -1224,7 +1224,7 @@ static int hantro_probe(struct platform_device *pdev)
+ 	ret = clk_bulk_prepare(vpu->variant->num_clocks, vpu->clocks);
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "Failed to prepare clocks\n");
+-		goto err_pm_disable_assert_reset;
++		goto err_pm_disable;
+ 	}
+ 
+ 	ret = v4l2_device_register(&pdev->dev, &vpu->v4l2_dev);
+@@ -1278,11 +1278,6 @@ static int hantro_probe(struct platform_device *pdev)
+ 	v4l2_device_unregister(&vpu->v4l2_dev);
+ err_clk_unprepare:
+ 	clk_bulk_unprepare(vpu->variant->num_clocks, vpu->clocks);
+-err_pm_disable_assert_reset:
+-	pm_runtime_dont_use_autosuspend(vpu->dev);
+-	pm_runtime_disable(vpu->dev);
+-	reset_control_assert(vpu->resets);
+-	return ret;
+ err_pm_disable:
+ 	pm_runtime_dont_use_autosuspend(vpu->dev);
+ 	pm_runtime_disable(vpu->dev);
+@@ -1318,7 +1313,6 @@ static void hantro_remove(struct platform_device *pdev)
+ 	}
+ 	v4l2_device_unregister(&vpu->v4l2_dev);
+ 	clk_bulk_unprepare(vpu->variant->num_clocks, vpu->clocks);
+-	reset_control_assert(vpu->resets);
+ }
+ 
+ static int hantro_runtime_resume(struct device *dev)
 
-Besides the selftest, is it worth fixing ? We may have an error on one frame
-while it's being actively reconfigured, I guess a lot of other drivers are
-subject to the same class of problem... Is it a bit too defensive ?
+-- 
+2.55.0
 
-I may be wrong here, I don't know exactly what's the netdev policy regarding
-wether it's OK to have potentially one frame corrupt while the user is
-reconfiguring offloads...
-
-Maxime
-
-> ---
->  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 11 +++++++++++
->  1 file changed, 11 insertions(+)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index d32d3e7b1b8c..b978e64399d4 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -6371,6 +6371,8 @@ static netdev_features_t stmmac_fix_features(struct net_device *dev,
->  					     netdev_features_t features)
->  {
->  	struct stmmac_priv *priv = netdev_priv(dev);
-> +	netdev_features_t vlan_rx = NETIF_F_HW_VLAN_CTAG_RX |
-> +				    NETIF_F_HW_VLAN_STAG_RX;
->  
->  	if (priv->plat->rx_coe == STMMAC_RX_COE_NONE)
->  		features &= ~NETIF_F_RXCSUM;
-> @@ -6393,6 +6395,15 @@ static netdev_features_t stmmac_fix_features(struct net_device *dev,
->  			features &= ~NETIF_F_HW_VLAN_STAG_RX;
->  	}
->  
-> +	/* The RX VLAN mode cannot be changed while RX is running: frames
-> +	 * received under the old mode might otherwise be processed with the
-> +	 * new one. Keep the current mode and defer the change until the
-> +	 * interface is down.
-> +	 */
-> +	if (netif_running(dev) &&
-> +	    (features & vlan_rx) != (dev->features & vlan_rx))
-> +		features = (features & ~vlan_rx) | (dev->features & vlan_rx);
-> +
->  	return features;
->  }
->  
-> 
-> ---
-> base-commit: e9d78fc6741ac06d438cf64e314c28e57014432a
-> change-id: 20261205-stmmac-do-not-flip-vlan-offload-613a9cad635b
-> 
-> Best regards,
 
 
