@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28350606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 13:55:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B913606A337
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 13:55:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zCl7atsN;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=sfvo91z2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G9cRJ75K;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Knov3Kge
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=KpFcAxw843mVaX1c324ptzekJ/C/kunB3xAkqJZaVTg=; b=zCl7atsNlxUCRu
-	0oQE2wsFQkG3UqbqD2mZgVLBafz5QPQOrztbu7tEjTVkLCpUq8rSNDomOQPhbhJrY/UQPHzRSUBdB
-	rr1Uf/YojF0ssEqYQoUvhpb2kzySWygo6EMLBB9nq51fBC6HLRTxQVEZ6V28nxgZgyzRHWoQ4G90w
-	vKpocvVOpVAj3bfu/6Apgg6Eq6t5diSN3n3vyGyiyBbBucbFzY/w3sRYll2OJX3AS6s6FEAQWXp/Q
-	Oh2yU8E/rkzC07kCzgA31DnbWWwsgcjTjDtzPPSclxdqr+cxp9m6B0wFcxvZ2vSatQR5mfGoZcg17
-	kQplWgZ9hnjbhE8WOgLg==;
+	List-Owner; bh=xmYdyE8hyOWfqAKJAKOPuSr7cJB64S2uAHkN/vJ+tgM=; b=G9cRJ75KJklQqR
+	NJCnc5eRQL0bYZ5K4Xn5Q1u10NbsuUagCsD2RotponsKhNngXVu+l6y75A4P5RVMvq5wwPPVIbBPS
+	676UckVbj4BwzMq+ZQ+Eha6dk4sbqBRDUqVIXlgWps/xdMJUoIhsQlOuHXQy4Yr9d+M4tZv7aQrDQ
+	WKUQcWoP73Pf4cbzxCulglR/Da3eR8/n+07pIdi4eeTTyD+mlwvb5kucN7+YxOLGOuk9FVt2EbLqg
+	N6XH6w+biA84Qvcm+p9lC5YwEs0/D+Rug/Bwg33DkrZTsiYrPkyaqLpfsSjT/QZmUqBPkPSXSmIhL
+	IALHSXuFvxe2nCzpL3HQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaChe-00000003cp0-4C2F;
-	Sun, 06 Dec 2026 13:54:59 +0000
+	id 1xaChn-00000003cwF-1jrp;
+	Sun, 06 Dec 2026 13:55:07 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaChd-00000003co7-1iYS
+	id 1xaChk-00000003ctv-211S
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 06 Dec 2026 13:54:58 +0000
+	Sun, 06 Dec 2026 13:55:06 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 524581477;
-	Sun,  6 Dec 2026 05:54:53 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1310014BF;
+	Sun,  6 Dec 2026 05:55:01 -0800 (PST)
 Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 20D383F632;
-	Sun,  6 Dec 2026 05:54:48 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id D57B03F632;
+	Sun,  6 Dec 2026 05:54:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796565296; bh=XuCkpP1LvetaHai3PmvS7vn75ZfXWiQvHxMV3BX7TT8=;
+	t=1796565303; bh=V/kkQydYxEUhNqCaTdQHaaf+lxU7IkKhKKg2KJKka54=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=sfvo91z2mno4EUPmRm8Ai5tHhztXEgpVBy0sOLOcXp/YjXC+f6p2YTK2i9ASa4mDg
-	 hRarQUBsBXj2Yr5gtzPiL4rFi0mqHqCi6qRzLLh0Urzi6ee0BQRMyVkjjJA8HtPVrS
-	 8T0OM3d4VyMRORvtNVxqHw3enJvzX5uF9pXINkMo=
+	b=Knov3KgeokuySypOCLS9FWCZ8QDTMRqPm+qY6hUzLutSKpxcjz4Cq9PzI1t49CI8i
+	 W9xsRglS3aalQvsPJUIOU5xIoqDYUvZiuIj9VbRtRb5oseaa3Ml5rHX5KMHMKBSfR/
+	 qE6GmwmvqfyVkfOfVGGVICjUzo7taHQ87BUmMMz4=
 From: Jia He <justin.he@arm.com>
 To: Marc Zyngier <maz@kernel.org>,
 	Oliver Upton <oupton@kernel.org>,
@@ -62,9 +62,9 @@ Cc: nd@arm.com,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 06/10] KVM: arm64: vgic: Pass the enable state of HW SGIs to the ITS
-Date: Sun,  6 Dec 2026 13:53:50 +0000
-Message-Id: <20261206135354.1519499-7-justin.he@arm.com>
+Subject: [PATCH 07/10] KVM: arm64: Synchronize vSGI state when restoring GICD_CTLR
+Date: Sun,  6 Dec 2026 13:53:51 +0000
+Message-Id: <20261206135354.1519499-8-justin.he@arm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261206135354.1519499-1-justin.he@arm.com>
 References: <20261206135354.1519499-1-justin.he@arm.com>
@@ -72,8 +72,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_055457_588373_869AC3A8 
-X-CRM114-Status: GOOD (  14.86  )
+X-CRM114-CacheID: sfid-20261206_055504_822817_05311295 
+X-CRM114-Status: GOOD (  17.29  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -93,164 +93,161 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With direct vSGIs, the ITS holds each SGI's enable state in the vPE's
-sgi_config. Guest writes to GICR_ISENABLER0/ICENABLER0 currently use
-enable_irq()/disable_irq_nosync() on the host IRQ, while userspace
-accessors do not update the ITS at all.
+Userspace writes to GICD_CTLR update dist->nassgireq without moving
+vSGIs between HW and SW. On a VM that has already run (such as reset or
+in-place restore), the restored nASSGIreq does not take effect until
+the guest next toggles it.
 
-Because vgic_v4_enable_vsgis() only activates the host IRQs, their
-descriptors remain disabled and masked. disable_irq_nosync() therefore
-only bumps the disable depth and never reaches the ITS, leaving the SGI
-enabled in hardware.
+Move the nASSGIreq switch and distributor-enable queueing into a shared
+helper called by both guest and userspace writes. On a fresh VM, vSGIs
+now move to HW before userspace restores redistributor registers, which
+relies on the previous patch propagating SGI enable state to the ITS.
 
-Update sgi_config and send a VSGI command for both guest and userspace
-enable/disable writes, matching group and priority updates. On failure,
-the hardware enable state is unknown, so mark the VM dead and return
--EIO to userspace (a guest vCPU exits on KVM_REQ_VM_DEAD). Group and
-priority updates continue to only warn.
+Unlike the guest, userspace can clear nASSGIreq while the distributor
+remains enabled. Queue each SGI as soon as it moves to SW so pending
+SGIs are not stranded.
 
+Userspace writes hold kvm->lock, all vCPU mutexes, and config_lock, so
+the switch runs in sleepable context with no vCPU running. Return -EIO
+if vgic_v4_configure_vsgis() fails and marks the VM dead.
+
+Fixes: 2291ff2f2a56 ("KVM: arm64: GICv4.1: Plumb SGI implementation selection in the distributor")
 Signed-off-by: Jia He <justin.he@arm.com>
 ---
- arch/arm64/kvm/vgic/vgic-mmio.c | 69 ++++++++++++++++++++++++---------
- 1 file changed, 51 insertions(+), 18 deletions(-)
+ arch/arm64/kvm/vgic/vgic-mmio-v3.c | 37 ++++++++++++++++++++++--------
+ arch/arm64/kvm/vgic/vgic-v4.c      | 12 ++++++++--
+ arch/arm64/kvm/vgic/vgic.h         |  2 +-
+ 3 files changed, 38 insertions(+), 13 deletions(-)
 
-diff --git a/arch/arm64/kvm/vgic/vgic-mmio.c b/arch/arm64/kvm/vgic/vgic-mmio.c
-index fddb9da0403d..af84f18d057b 100644
---- a/arch/arm64/kvm/vgic/vgic-mmio.c
-+++ b/arch/arm64/kvm/vgic/vgic-mmio.c
-@@ -66,6 +66,22 @@ static void vgic_update_vsgi(struct vgic_irq *irq)
- 	WARN_ON(its_prop_update_vsgi(irq->host_irq, irq->priority, irq->group));
+diff --git a/arch/arm64/kvm/vgic/vgic-mmio-v3.c b/arch/arm64/kvm/vgic/vgic-mmio-v3.c
+index f97bf8fc3a79..66d7dc71d7c7 100644
+--- a/arch/arm64/kvm/vgic/vgic-mmio-v3.c
++++ b/arch/arm64/kvm/vgic/vgic-mmio-v3.c
+@@ -115,6 +115,29 @@ static unsigned long vgic_mmio_read_v3_misc(struct kvm_vcpu *vcpu,
+ 	return value;
  }
  
 +/*
-+ * Must be called with the irq_lock held. On failure, the caller must mark
-+ * the VM dead once it has dropped the lock.
++ * Called with config_lock held after the guest or userspace has written
++ * GICD_CTLR. If the vSGIs can't be switched, the VM is marked dead.
 + */
-+static int vgic_set_hw_sgi_enable(struct vgic_irq *irq, bool enable)
++static int vgic_v3_ctlr_updated(struct kvm *kvm, bool was_enabled,
++				bool was_hwsgi)
 +{
-+	struct its_vpe *vpe = &irq->target_vcpu->arch.vgic_cpu.vgic_v3.its_vpe;
++	struct vgic_dist *dist = &kvm->arch.vgic;
++	int ret;
 +
-+	if (irq->enabled == enable)
-+		return 0;
++	/* Switching HW SGIs? */
++	if (was_hwsgi != dist->nassgireq) {
++		ret = vgic_v4_configure_vsgis(kvm);
++		if (ret)
++			return ret;
++	}
 +
-+	irq->enabled = enable;
-+	vpe->sgi_config[irq->intid].enabled = enable;
-+	return its_prop_update_vsgi(irq->host_irq, irq->priority, irq->group);
++	if (!was_enabled && dist->enabled)
++		vgic_queue_pending_irqs(kvm);
++
++	return 0;
 +}
 +
- void vgic_mmio_write_group(struct kvm_vcpu *vcpu, gpa_t addr,
- 			   unsigned int len, unsigned long val)
- {
-@@ -126,17 +142,14 @@ void vgic_mmio_write_senable(struct kvm_vcpu *vcpu,
+ static void vgic_mmio_write_v3_misc(struct kvm_vcpu *vcpu,
+ 				    gpa_t addr, unsigned int len,
+ 				    unsigned long val)
+@@ -142,13 +165,9 @@ static void vgic_mmio_write_v3_misc(struct kvm_vcpu *vcpu,
+ 			val |= FIELD_PREP(GICD_CTLR_nASSGIreq, is_hwsgi);
+ 		}
  
- 		raw_spin_lock_irqsave(&irq->irq_lock, flags);
- 		if (irq->hw && vgic_irq_is_sgi(irq->intid)) {
--			if (!irq->enabled) {
--				struct irq_data *data;
+-		/* Switching HW SGIs? */
+ 		dist->nassgireq = val & GICD_CTLR_nASSGIreq;
+-		if (is_hwsgi != dist->nassgireq)
+-			vgic_v4_configure_vsgis(vcpu->kvm);
 -
--				irq->enabled = true;
--				data = &irq_to_desc(irq->host_irq)->irq_data;
--				while (irqd_irq_disabled(data))
--					enable_irq(irq->host_irq);
--			}
-+			int ret = vgic_set_hw_sgi_enable(irq, true);
+-		if (!was_enabled && dist->enabled)
+-			vgic_queue_pending_irqs(vcpu->kvm);
++		/* On failure, the vCPU exits on KVM_REQ_VM_DEAD */
++		vgic_v3_ctlr_updated(vcpu->kvm, was_enabled, is_hwsgi);
  
- 			raw_spin_unlock_irqrestore(&irq->irq_lock, flags);
- 			vgic_put_irq(vcpu->kvm, irq);
-+			if (ret) {
-+				kvm_vm_dead(vcpu->kvm);
-+				return;
-+			}
+ 		if (vgic_supports_direct_sgis(vcpu->kvm) &&
+ 		    was_enabled != dist->enabled)
+@@ -205,6 +224,7 @@ static int vgic_mmio_uaccess_write_v3_misc(struct kvm_vcpu *vcpu,
+ 		}
+ 	case GICD_CTLR: {
+ 		bool was_enabled = dist->enabled;
++		bool was_hwsgi = dist->nassgireq;
  
- 			continue;
- 		} else if (vgic_irq_is_mapped_level(irq)) {
-@@ -167,20 +180,24 @@ void vgic_mmio_write_cenable(struct kvm_vcpu *vcpu,
- 			     unsigned long val)
- {
- 	u32 intid = VGIC_ADDR_TO_INTID(addr, 1);
--	int i;
-+	int i, ret = 0;
- 	unsigned long flags;
+ 		/* Not a GICv4.1? No HW SGIs */
+ 		if (!vgic_supports_direct_sgis(vcpu->kvm))
+@@ -212,10 +232,7 @@ static int vgic_mmio_uaccess_write_v3_misc(struct kvm_vcpu *vcpu,
  
- 	for_each_set_bit(i, &val, len * 8) {
- 		struct vgic_irq *irq = vgic_get_vcpu_irq(vcpu, intid + i);
- 
- 		raw_spin_lock_irqsave(&irq->irq_lock, flags);
--		if (irq->hw && vgic_irq_is_sgi(irq->intid) && irq->enabled)
--			disable_irq_nosync(irq->host_irq);
+ 		dist->enabled = val & GICD_CTLR_ENABLE_SS_G1;
+ 		dist->nassgireq = val & GICD_CTLR_nASSGIreq;
 -
--		irq->enabled = false;
-+		if (irq->hw && vgic_irq_is_sgi(irq->intid))
-+			ret = vgic_set_hw_sgi_enable(irq, false);
-+		else
-+			irq->enabled = false;
+-		if (!was_enabled && dist->enabled)
+-			vgic_queue_pending_irqs(vcpu->kvm);
+-		return 0;
++		return vgic_v3_ctlr_updated(vcpu->kvm, was_enabled, was_hwsgi);
+ 	}
+ 	}
  
+diff --git a/arch/arm64/kvm/vgic/vgic-v4.c b/arch/arm64/kvm/vgic/vgic-v4.c
+index b2fd23366aff..d9b3ea783bbd 100644
+--- a/arch/arm64/kvm/vgic/vgic-v4.c
++++ b/arch/arm64/kvm/vgic/vgic-v4.c
+@@ -196,6 +196,11 @@ static int vgic_v4_disable_vsgis(struct kvm_vcpu *vcpu)
+ 
+ 		desc = irq_to_desc(irq->host_irq);
+ 		irq_domain_deactivate_irq(irq_desc_get_irq_data(desc));
++
++		/* This is now a SW interrupt, queue it if it is pending */
++		vgic_queue_irq_unlock(vcpu->kvm, irq, flags);
++		vgic_put_irq(vcpu->kvm, irq);
++		continue;
+ 	unlock:
  		raw_spin_unlock_irqrestore(&irq->irq_lock, flags);
  		vgic_put_irq(vcpu->kvm, irq);
-+		if (ret) {
-+			kvm_vm_dead(vcpu->kvm);
-+			return;
-+		}
- 	}
+@@ -206,12 +211,12 @@ static int vgic_v4_disable_vsgis(struct kvm_vcpu *vcpu)
+ 	return 0;
  }
  
-@@ -189,17 +206,26 @@ int vgic_uaccess_write_senable(struct kvm_vcpu *vcpu,
- 			       unsigned long val)
+-void vgic_v4_configure_vsgis(struct kvm *kvm)
++int vgic_v4_configure_vsgis(struct kvm *kvm)
  {
- 	u32 intid = VGIC_ADDR_TO_INTID(addr, 1);
--	int i;
-+	int i, ret = 0;
- 	unsigned long flags;
+ 	struct vgic_dist *dist = &kvm->arch.vgic;
+ 	struct kvm_vcpu *vcpu;
+ 	unsigned long i;
+-	int ret;
++	int ret = 0;
  
- 	for_each_set_bit(i, &val, len * 8) {
- 		struct vgic_irq *irq = vgic_get_vcpu_irq(vcpu, intid + i);
+ 	lockdep_assert_held(&kvm->arch.config_lock);
  
- 		raw_spin_lock_irqsave(&irq->irq_lock, flags);
--		irq->enabled = true;
--		vgic_queue_irq_unlock(vcpu->kvm, irq, flags);
-+		if (irq->hw && vgic_irq_is_sgi(irq->intid)) {
-+			ret = vgic_set_hw_sgi_enable(irq, true);
-+			raw_spin_unlock_irqrestore(&irq->irq_lock, flags);
-+		} else {
-+			irq->enabled = true;
-+			vgic_queue_irq_unlock(vcpu->kvm, irq, flags);
-+		}
- 
- 		vgic_put_irq(vcpu->kvm, irq);
-+		if (ret) {
-+			kvm_vm_dead(vcpu->kvm);
-+			return -EIO;
-+		}
+@@ -225,11 +230,14 @@ void vgic_v4_configure_vsgis(struct kvm *kvm)
+ 		if (ret) {
+ 			/* There is no way back from a partial switch */
+ 			kvm_vm_dead(kvm);
++			ret = -EIO;
+ 			break;
+ 		}
  	}
  
- 	return 0;
-@@ -210,17 +236,24 @@ int vgic_uaccess_write_cenable(struct kvm_vcpu *vcpu,
- 			       unsigned long val)
- {
- 	u32 intid = VGIC_ADDR_TO_INTID(addr, 1);
--	int i;
-+	int i, ret = 0;
- 	unsigned long flags;
+ 	kvm_arm_resume_guest(kvm);
++
++	return ret;
+ }
  
- 	for_each_set_bit(i, &val, len * 8) {
- 		struct vgic_irq *irq = vgic_get_vcpu_irq(vcpu, intid + i);
+ /*
+diff --git a/arch/arm64/kvm/vgic/vgic.h b/arch/arm64/kvm/vgic/vgic.h
+index 595552aef444..3d547ec5a581 100644
+--- a/arch/arm64/kvm/vgic/vgic.h
++++ b/arch/arm64/kvm/vgic/vgic.h
+@@ -483,7 +483,7 @@ int vgic_its_invall(struct kvm_vcpu *vcpu);
  
- 		raw_spin_lock_irqsave(&irq->irq_lock, flags);
--		irq->enabled = false;
-+		if (irq->hw && vgic_irq_is_sgi(irq->intid))
-+			ret = vgic_set_hw_sgi_enable(irq, false);
-+		else
-+			irq->enabled = false;
- 		raw_spin_unlock_irqrestore(&irq->irq_lock, flags);
+ int vgic_v4_init(struct kvm *kvm);
+ void vgic_v4_teardown(struct kvm *kvm);
+-void vgic_v4_configure_vsgis(struct kvm *kvm);
++int vgic_v4_configure_vsgis(struct kvm *kvm);
+ void vgic_v4_get_vlpi_state(struct vgic_irq *irq, bool *val);
+ int vgic_v4_request_vpe_irq(struct kvm_vcpu *vcpu, int irq);
  
- 		vgic_put_irq(vcpu->kvm, irq);
-+		if (ret) {
-+			kvm_vm_dead(vcpu->kvm);
-+			return -EIO;
-+		}
- 	}
- 
- 	return 0;
 -- 
 2.34.1
 
