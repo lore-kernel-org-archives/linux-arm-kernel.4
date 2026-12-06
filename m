@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4155D606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 21:58:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B5A9606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 22:39:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tejR02Vt;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IgZYAlLs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bvKpC3ek;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j37/wQpu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,96 +14,107 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BzJFygjiU6puyyT2mw8NcO/5khX3CYR2qdWJ0sH/sy0=; b=tejR02Vt78J7jLrne9CUdIATGf
-	n+3Cr1+adsNOTlARGyDTV5QzjJcq4sk+ItQQNp2dEv1xtkp5FB+t7w8cTOngoWi81WRcFg6/egYjb
-	Dj6/ktllkzpnGJLZSZTnLwmtkMcBI42PS5xMaujiSsUs1zgg/PiVyfbQswzQLEFSBdJcSVi3tb9t0
-	3+D7bZol6nKB5EYdyDp8uqmFA37nLUUjJQkE9SRZC0cyumaBSOoa/FI6/JLOkIByFaH4U6WzG40RS
-	NJuiaWqvRWkaaak2u9Clm4naFiG/P/Cs5E0Qf47RE5fAw0VFDpsiXNoirGUTKocTDfFmr9m7TW6OT
-	eDpDzMlA==;
+	bh=PIh+L0LmzbWb5IaW5PzLq8elNqJILCRG2TJeaMOdDJI=; b=bvKpC3eknXnhMDX83aPr/YwACX
+	uEXK4U1OlnDU58zpuUEUUToyVhQOpQvUMk4qXSBu2IOD5wLdu4l7+COOeECaw8t2sztqbIKixQuXM
+	xsf8AAQmgmxpMAb4sciUM+JVGMzmMIABOr+wJcEbfrwdYQwrU04gFZBzFvWRo1jg3OT1DbZ9BhpqO
+	C7skRK1VGujq/kJ0jq/noskM8SY10RGFA45xfC4GsQp44WkKW94ReXqb6bIwn/v1Bd9e3eMGUAoIw
+	Yu+DXdl1BEB0QAA2zTVpqs4AZh4JRuna+00630KA82yFux0k0A42pbmGRLWq8/XnBdIPL+lF+Z63n
+	5RFOc3kg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaKFq-000000048gW-2A8k;
-	Sun, 06 Dec 2026 21:58:46 +0000
-Received: from mail-dl2-x07.google.com ([2607:f8b0:4864:38::7])
+	id 1xaKtP-00000004AxQ-2pZr;
+	Sun, 06 Dec 2026 22:39:39 +0000
+Received: from mail-dl1-x1244.google.com ([2607:f8b0:4864:20::1244])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaKFn-000000048gB-0oGo
+	id 1xaKtM-00000004Ax2-03TX
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 06 Dec 2026 21:58:45 +0000
-Received: by mail-dl2-x07.google.com with SMTP id a92af1059eb24-13985f8229aso1468355c88.1
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 06 Dec 2026 13:58:42 -0800 (PST)
+	Sun, 06 Dec 2026 22:39:37 +0000
+Received: by mail-dl1-x1244.google.com with SMTP id a92af1059eb24-1b5e3f5d4b7so702800c88.0
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 06 Dec 2026 14:39:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796594322; x=1797199122; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796596775; x=1797201575; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BzJFygjiU6puyyT2mw8NcO/5khX3CYR2qdWJ0sH/sy0=;
-        b=IgZYAlLsKfLtSJPlNd/yJTjrGcER17IdkQPVQT7MvfUhCBH2PZcsRdQI//HFO0H5Yt
-         JnFlmi3WbKL/dv8FQqfWVHOoWGqJVu/lB348rYLPH6ZxCdXNi4vXyYncyWQ0D3Ngj8/d
-         K43SyQg/MiRtckl0gAxhDmlaFZzOwzmE4kwBJrzzJ+YtZteLf/fAfVy5yK+rIYHPDQdn
-         BAsfEje1V1GwCSuWN6/FFJYnPgbhUgCKDHKRtcK3UR86TtC2X5HpUaABe0NyNjs/mTEm
-         0Voxb7isHSaslBu1xCcw8fbP3yMHQWaOW2/Dl5Cb+pz+zT78Ikp/6Z3zLUjlqJWLFzhL
-         0rGA==
+        bh=PIh+L0LmzbWb5IaW5PzLq8elNqJILCRG2TJeaMOdDJI=;
+        b=j37/wQpumn6idQ89sX1M4x4vU+f92gw3WHWL6WLscJV2A2OPMs/7NUtH1rC6ay5oGr
+         8xuW2oBWcf2OKOdNZVzfSrLPZA162dQSOPC5Sn0F60A4JvsRFlhyT1Gb+Q70nm0jGwzc
+         ISGldwnz5tKOpkuvahGrw7rirWEmvbp9PAvOrZh993YMFDoYnbp/Qnv3qpaapZMYS/O6
+         oqvakKukVlAlTUinbGw3m2EDIrE3uA+s+HBREo+kNhb489bZgpwsO8z4QvPToFfs3mUr
+         GCTZvET+Ryzw7gWlXIQRJmKFWjlxuRkZVPDNq2e7/YHQ1E99pAKJGOpbUJvjfP6oZmYG
+         +0UQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796594322; x=1797199122;
+        d=1e100.net; s=20260707; t=1796596775; x=1797201575;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BzJFygjiU6puyyT2mw8NcO/5khX3CYR2qdWJ0sH/sy0=;
-        b=Ihozu7mRVDTLMW9PxGtxnOLoAYW76Cz4bYyHzAlSt2Sk46oQV4FRTMeEDMnEFZxsur
-         LFSCkOwks7UV0Lp6LFlnb2tLxW2eJunxWZfh+5ThSIQRi2zi1XIZrPxFdzI+glrSsPPT
-         GPC+/mWI9+v4FDs9zbxmatprq4+Kd8TEno1S00u5r5BetjlXcMKLchijm9eVfss8Q3An
-         6JZpMeqVE4pgezmLvqjrDEIF0uC6U7edwcTZvHXJWADWL4e0rBzz59NWLZxAH7aqOULt
-         SVwGnewJbBPY2vcsR7gT16xyVbELtccpsN9iItXjcV6c9sa0YND/aoAbWe8zl9srk6xM
-         l53w==
-X-Forwarded-Encrypted: i=1; AL+hErG1ng6JUztqDQESdO2AvH5EEQ17zT5IDDS2EBdhThashkgC9p59TDd1SVKIpY9/XtPle54xmRMktQrLQv0RByXu@lists.infradead.org
-X-Gm-Message-State: AB4q+uFQhfh1Ant5AsFr4JnpfPkjPT710njHHjWqDTzVkZINPgwTjYNe
-	lsOmuBs0iW495sIPMLbYD2kXZWE2CMR/j8jlnJMYRoE+eot//oXcPvSP
-X-Gm-Gg: AZFdTZctJkWWEsdssQkHS/6vzFy332LmeKn3TK9Rba7Gm5svbqI2LrBMeGefDGy39Jq
-	lEMr09y5tdX97LEMiLObIZYq2XA8ZrWwnFARc5M8zSYls8KvRzYADNWr1bFQy9e5Q9n49BcJpMu
-	8PeS8bfXcvINGsMjHKxYWL5vgtO3BTQlRD2wLVPQeV+3NSaDckGF9wYxYV8vCXnVzGEQ8/djVCc
-	bWCmJqgUb83PWXbnmBjyuk+A+p+R3UbK4kIJUDkpxN/toTcvegpRu74ljNckXM9I58bNSF5x1HM
-	0wXD6IqaLelR21pPET9o3IIn8yieZQr4KhDkMDkzsGE8iDop9RzXJV7GWQbRbBG3GeJw8EOIIIc
-	Vef937APBA10DGnIe2pOCyq/sXxl62fJGQ7kayTjCN9RBNK6bqhK7jJRbfig83Z791mjIHZCsNR
-	QVMyfq16axqRIcRuGy+vcB+ygdey7g8PQLeCzL/o9LzELNtqIXA8FXqqy9PGw5UMXwnoGj1ca2Z
-	lKf0+zVM9k7RskJ3kkJ6eGVs2b77hlmISOb6AxznAreKQEmMrpzVHqfhw1GJTPg0F08rJd8/eD2
-	esgL4qPbwXpkDNdrZMJtUUl1xMtWMkdRKVikI4POlrZHFQBmbiEeRS070E4oYAhpMRlXSepWsLt
-	LD1utzsGCo78XwU8ocbyEahRR5dYUw5nb/nKyMTfzrPKCenuAIil2Lzc4iwnJik780tk13JSQLB
-	mNUG6dG3x/itISmkEg+ns=
-X-Received: by 2002:a05:7300:430b:b0:384:988d:6ec2 with SMTP id 5a478bee46e88-387521f68dfmr14648409eec.33.1796594321777;
-        Sun, 06 Dec 2026 13:58:41 -0800 (PST)
+        bh=PIh+L0LmzbWb5IaW5PzLq8elNqJILCRG2TJeaMOdDJI=;
+        b=VRQycWrzE+pgza77LnNcUUtv0wcxBdb4dAv0fDAeK7mqTTYwx4cfFziNm9fE6Wwfgw
+         BZRXH80MIQSBh0DiHuPJVGdhanuCEgYIB3Arxndg5YgBgry54Pp1hnlCwDCflmQfpk7v
+         W+ab7HPr5Qp8N2p55JzDSEq9ub0RtDFkenGCFP0/L6+PD1HeNBpOxmSL8/9VqXFVIBeX
+         y8NzCiRjBv/BH5hNRTF9P9scF1sq0oSulKULIH/GVkhLamnhkQ6QvLe2S2L1aL1IZEzE
+         QAbAiLOjJvkLIZOvwKr/V4u+OgWcpkjl3jRugB7Rs51xz7Lq8c1w6h15AqXfc2GQjyWP
+         1mmQ==
+X-Forwarded-Encrypted: i=1; AL+hErGAYPIWrHqctXPgJ0ZbLt6jBgGzj6FWuSlRNDqeXzGAnJraXrSogzUgNDHlG/J8qJpi6t2rbjsjTkJfPFupYkNI@lists.infradead.org
+X-Gm-Message-State: APuU4Z93hDVjkvf5o31lKSY9A8oJYIE7e5pfIZfSbWxRLKgFSuztsjCZ
+	bcyUJhZA/rnaddBxivSJRjXAxRCtil6rg6eNkNiiTzcI7lCSLwdzX7ha
+X-Gm-Gg: AZFdTZeyU9X+WtOlZ4vyLuQNoPE7b3gtPgWVorkfVCH5qqR2b6vdefmeg44FuyFJZjn
+	cCdYqqH941cBkAvgoiE52ztvrjluK0rcvgAAHwzoT0d9B0P2QlrCF7p3vpEah8TqwvmQMMZHU03
+	FrPDKcQgm7ipfQTuuFlRgv+V3P7Xj8NmZilsOH987HjO13SY86RqHNU5IU9lbARS1F2mHqkp/8E
+	c5QW/sABmmpo52qFP93YVFmYSS/wlB0bCQGzHmHlw4HOu8+46ddL4/fSr8iQvpWaNNAI1CFQmtB
+	xjZ9DkqZMltm8kkOodbInK9Vx2i6H5YI5m3x9jTynxT3QY3Z0Zoh5IJL2dFha4MbShzS4Mqqhhj
+	MLmb0i6t+rnCZIkbq0qWkFYBa8++fAJxL6Nrvxa+u/BpkWfCc1cnikkBSC69uXQ3b37YLmbhB4E
+	HuRY6azFHXEUUABVGKKj8g0oBFPJSVPH27xEEodVsCWWQzWZTQ2DS7H5v+xu15ZbayTxHDkzUzW
+	VysEpBEYpggzp07aoMOhC+2BS4XdNOGyLLDpHE14myScLltF7a1Kwwd5IKQ5uKTuTSZFNBSym1g
+	cGEZfTp6kbCCG94u79nltkUTJW+38OuPdQWQME7+2C3qZHA8ndgFPP6qKuKkl37svouoUcDIxUf
+	HlGkFb9XW5Qp229sricIieJTH8jXbhrhaPnKZNI3MbODySzaCcjCSz5r4q+aL0Qkq0UUK9WM6mf
+	8C2mJpF/aIgXmSSofFP3w=
+X-Received: by 2002:a05:701b:4509:10b0:1b5:1a15:5d18 with SMTP id a92af1059eb24-1b5ceda6ecfmr10068068c88.14.1796596774318;
+        Sun, 06 Dec 2026 14:39:34 -0800 (PST)
 Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm57886971eec.18.2026.12.06.13.58.40
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642e254sm29923884c88.4.2026.12.06.14.39.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 13:58:41 -0800 (PST)
+        Sun, 06 Dec 2026 14:39:34 -0800 (PST)
 From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-To: Radu Rendec <radu@rendec.net>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-openrisc@vger.kernel.org,
-	linux-sunxi@lists.linux.dev
-Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Baruch Siach <baruch@tkos.co.il>,
+To: Paolo Abeni <pabeni@redhat.com>,
+	bui duc phuc <phucduc.bui@gmail.com>,
+	Li Youhong <liyouhong@kylinos.cn>,
+	Frank Li <Frank.Li@nxp.com>,
 	Andrew Lunn <andrew@lunn.ch>,
-	Gregory Clement <gregory.clement@bootlin.com>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Rosen Penev <rosenp@gmail.com>,
+	Marek Vasut <marex@nabladev.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+	Danilo Krummrich <dakr@kernel.org>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
+	netdev@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-stm32@st-md-mailman.stormreply.com
+Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Subject: [PATCH] irqchip: replace GPLv2 license headers with SPDX-License-Identifier
-Date: Sun,  6 Dec 2026 13:58:33 -0800
-Message-ID: <20261206215838.253587-1-enelsonmoore@gmail.com>
+	Samuel Holland <samuel@sholland.org>,
+	Marcin Wojtas <marcin.s.wojtas@gmail.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Vladimir Zapolskiy <vz@mleia.com>,
+	Simon Horman <horms@kernel.org>
+Subject: [PATCH] net: ethernet: replace GPLv2 license headers with SPDX-License-Identifier
+Date: Sun,  6 Dec 2026 14:27:49 -0800
+Message-ID: <20261206222830.341855-1-enelsonmoore@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_135843_264754_51458055 
-X-CRM114-Status: GOOD (  10.03  )
+X-CRM114-CacheID: sfid-20261206_143936_072352_3F0CD1C9 
+X-CRM114-Status: GOOD (  12.19  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -123,378 +134,326 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Many irqchip-related files contain GPLv2 boilerplate text in their
+Many Ethernet-related files in contain GPLv2 boilerplate text in their
 header comments. Replace this text with SPDX-License-Identifier
-comments. Also take the opportunity to fix a few formatting issues
-noticed while reviewing these changes.
+comments. Also take the opportunity to remove the file path from the
+header of one file, which is bad form, and fix a small formatting issue.
 
 These changes were largely scripted.
 
 Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 ---
- drivers/irqchip/irq-atmel-aic-common.c | 5 +----
- drivers/irqchip/irq-atmel-aic-common.h | 5 +----
- drivers/irqchip/irq-atmel-aic.c        | 5 +----
- drivers/irqchip/irq-atmel-aic5.c       | 5 +----
- drivers/irqchip/irq-digicolor.c        | 5 +----
- drivers/irqchip/irq-dw-apb-ictl.c      | 5 +----
- drivers/irqchip/irq-mvebu-gicp.c       | 5 +----
- drivers/irqchip/irq-mvebu-icu.c        | 5 +----
- drivers/irqchip/irq-mvebu-odmi.c       | 5 +----
- drivers/irqchip/irq-mvebu-pic.c        | 5 +----
- drivers/irqchip/irq-ompic.c            | 6 +-----
- drivers/irqchip/irq-orion.c            | 5 +----
- drivers/irqchip/irq-sun4i.c            | 5 +----
- drivers/irqchip/irq-sunxi-nmi.c        | 5 +----
- drivers/irqchip/irq-ts4800.c           | 5 +----
- drivers/irqchip/irqchip.c              | 5 +----
- drivers/irqchip/spear-shirq.c          | 6 ++----
- include/linux/irqchip.h                | 5 +----
- 18 files changed, 19 insertions(+), 73 deletions(-)
+ drivers/net/ethernet/allwinner/sun4i-emac.c         | 5 +----
+ drivers/net/ethernet/allwinner/sun4i-emac.h         | 5 +----
+ drivers/net/ethernet/freescale/fec_mpc52xx.c        | 6 +-----
+ drivers/net/ethernet/freescale/fec_mpc52xx.h        | 8 ++------
+ drivers/net/ethernet/freescale/fec_mpc52xx_phy.c    | 5 +----
+ drivers/net/ethernet/freescale/xgmac_mdio.c         | 5 +----
+ drivers/net/ethernet/marvell/mvmdio.c               | 5 +----
+ drivers/net/ethernet/marvell/mvneta.c               | 5 +----
+ drivers/net/ethernet/marvell/mvneta_bm.c            | 5 +----
+ drivers/net/ethernet/marvell/mvneta_bm.h            | 5 +----
+ drivers/net/ethernet/moxa/moxart_ether.c            | 5 +----
+ drivers/net/ethernet/moxa/moxart_ether.h            | 5 +----
+ drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c | 5 +----
+ drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c | 5 +----
+ include/linux/davinci_emac.h                        | 7 +++----
+ 15 files changed, 18 insertions(+), 63 deletions(-)
 
-diff --git a/drivers/irqchip/irq-atmel-aic-common.c b/drivers/irqchip/irq-atmel-aic-common.c
-index 7a1d60ee0d51..f9d52436b2e4 100644
---- a/drivers/irqchip/irq-atmel-aic-common.c
-+++ b/drivers/irqchip/irq-atmel-aic-common.c
+diff --git a/drivers/net/ethernet/allwinner/sun4i-emac.c b/drivers/net/ethernet/allwinner/sun4i-emac.c
+index 09b2abdfc9e8..35a8e4dcea5e 100644
+--- a/drivers/net/ethernet/allwinner/sun4i-emac.c
++++ b/drivers/net/ethernet/allwinner/sun4i-emac.c
 @@ -1,3 +1,4 @@
 +// SPDX-License-Identifier: GPL-2.0-only
  /*
-  * Atmel AT91 common AIC (Advanced Interrupt Controller) code shared by
-  * irq-atmel-aic and irq-atmel-aic5 drivers
-@@ -8,10 +9,6 @@
-  *  Copyright (C) 2014 Free Electrons
+  * Allwinner EMAC Fast Ethernet driver for Linux.
   *
-  *  Author: Boris BREZILLON <boris.brezillon@free-electrons.com>
+@@ -6,10 +7,6 @@
+  *
+  * Based on the Linux driver provided by Allwinner:
+  * Copyright (C) 1997  Sten Wang
 - *
 - * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without any
+- * License version 2. This program is licensed "as is" without any
 - * warranty of any kind, whether express or implied.
   */
  
- #include <linux/errno.h>
-diff --git a/drivers/irqchip/irq-atmel-aic-common.h b/drivers/irqchip/irq-atmel-aic-common.h
-index 242e62c1851e..0bdd7b985865 100644
---- a/drivers/irqchip/irq-atmel-aic-common.h
-+++ b/drivers/irqchip/irq-atmel-aic-common.h
+ #include <linux/clk.h>
+diff --git a/drivers/net/ethernet/allwinner/sun4i-emac.h b/drivers/net/ethernet/allwinner/sun4i-emac.h
+index 90bd9ad77607..930b205d6ff8 100644
+--- a/drivers/net/ethernet/allwinner/sun4i-emac.h
++++ b/drivers/net/ethernet/allwinner/sun4i-emac.h
 @@ -1,3 +1,4 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
  /*
-  * Atmel AT91 common AIC (Advanced Interrupt Controller) header file
+  * Allwinner EMAC Fast Ethernet driver for Linux.
   *
-@@ -7,10 +8,6 @@
-  *  Copyright (C) 2014 Free Electrons
+@@ -6,10 +7,6 @@
   *
-  *  Author: Boris BREZILLON <boris.brezillon@free-electrons.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #ifndef __IRQ_ATMEL_AIC_COMMON_H
-diff --git a/drivers/irqchip/irq-atmel-aic.c b/drivers/irqchip/irq-atmel-aic.c
-index 4a7935e75e4d..dcf5f307536b 100644
---- a/drivers/irqchip/irq-atmel-aic.c
-+++ b/drivers/irqchip/irq-atmel-aic.c
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Atmel AT91 AIC (Advanced Interrupt Controller) driver
-  *
-@@ -7,10 +8,6 @@
-  *  Copyright (C) 2014 Free Electrons
-  *
-  *  Author: Boris BREZILLON <boris.brezillon@free-electrons.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/init.h>
-diff --git a/drivers/irqchip/irq-atmel-aic5.c b/drivers/irqchip/irq-atmel-aic5.c
-index efc791da5832..f09086752276 100644
---- a/drivers/irqchip/irq-atmel-aic5.c
-+++ b/drivers/irqchip/irq-atmel-aic5.c
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Atmel AT91 AIC5 (Advanced Interrupt Controller) driver
-  *
-@@ -7,10 +8,6 @@
-  *  Copyright (C) 2014 Free Electrons
-  *
-  *  Author: Boris BREZILLON <boris.brezillon@free-electrons.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/init.h>
-diff --git a/drivers/irqchip/irq-digicolor.c b/drivers/irqchip/irq-digicolor.c
-index eb5a8de82751..6920c2abc94f 100644
---- a/drivers/irqchip/irq-digicolor.c
-+++ b/drivers/irqchip/irq-digicolor.c
-@@ -1,13 +1,10 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Conexant Digicolor SoCs IRQ chip driver
-  *
-  * Author: Baruch Siach <baruch@tkos.co.il>
-  *
-  * Copyright (C) 2014 Paradox Innovation Ltd.
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/io.h>
-diff --git a/drivers/irqchip/irq-dw-apb-ictl.c b/drivers/irqchip/irq-dw-apb-ictl.c
-index b3673bc1205c..b56eb2414d7f 100644
---- a/drivers/irqchip/irq-dw-apb-ictl.c
-+++ b/drivers/irqchip/irq-dw-apb-ictl.c
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Synopsys DW APB ICTL irqchip driver.
-  *
-@@ -5,10 +6,6 @@
-  *
-  * based on GPL'ed 2.6 kernel sources
-  *  (c) Marvell International Ltd.
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/io.h>
-diff --git a/drivers/irqchip/irq-mvebu-gicp.c b/drivers/irqchip/irq-mvebu-gicp.c
-index 10ff1f49425e..6b7868ffaa4d 100644
---- a/drivers/irqchip/irq-mvebu-gicp.c
-+++ b/drivers/irqchip/irq-mvebu-gicp.c
-@@ -1,11 +1,8 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Copyright (C) 2017 Marvell
-  *
-  * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
+  * Based on the Linux driver provided by Allwinner:
+  * Copyright (C) 1997  Sten Wang
 - *
 - * This file is licensed under the terms of the GNU General Public
 - * License version 2. This program is licensed "as is" without any
 - * warranty of any kind, whether express or implied.
   */
  
- #include <linux/io.h>
-diff --git a/drivers/irqchip/irq-mvebu-icu.c b/drivers/irqchip/irq-mvebu-icu.c
-index 74ccf72497e0..e5da7568baf9 100644
---- a/drivers/irqchip/irq-mvebu-icu.c
-+++ b/drivers/irqchip/irq-mvebu-icu.c
+ #ifndef _SUN4I_EMAC_H_
+diff --git a/drivers/net/ethernet/freescale/fec_mpc52xx.c b/drivers/net/ethernet/freescale/fec_mpc52xx.c
+index 5188551add0b..1a39ede8a1a5 100644
+--- a/drivers/net/ethernet/freescale/fec_mpc52xx.c
++++ b/drivers/net/ethernet/freescale/fec_mpc52xx.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Driver for the MPC5200 Fast Ethernet Controller
+  *
+@@ -7,11 +8,6 @@
+  * Copyright (C) 2007  Domen Puncer, Telargo, Inc.
+  * Copyright (C) 2007  Sylvain Munaut <tnt@246tNt.com>
+  * Copyright (C) 2003-2004  MontaVista, Software, Inc.
+- *
+- * This file is licensed under the terms of the GNU General Public License
+- * version 2. This program is licensed "as is" without any warranty of any
+- * kind, whether express or implied.
+- *
+  */
+ 
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+diff --git a/drivers/net/ethernet/freescale/fec_mpc52xx.h b/drivers/net/ethernet/freescale/fec_mpc52xx.h
+index 10afa54dd062..b415e5a75746 100644
+--- a/drivers/net/ethernet/freescale/fec_mpc52xx.h
++++ b/drivers/net/ethernet/freescale/fec_mpc52xx.h
+@@ -1,14 +1,10 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+- * drivers/net/ethernet/freescale/fec_mpc52xx.h
+- *
+  * Driver for the MPC5200 Fast Ethernet Controller
+  *
+  * Author: Dale Farnsworth <dfarnsworth@mvista.com>
+  *
+- * 2003-2004 (c) MontaVista, Software, Inc.  This file is licensed under
+- * the terms of the GNU General Public License version 2.  This program
+- * is licensed "as is" without any warranty of any kind, whether express
+- * or implied.
++ * 2003-2004 (c) MontaVista, Software, Inc.
+  */
+ 
+ #ifndef __DRIVERS_NET_MPC52XX_FEC_H__
+diff --git a/drivers/net/ethernet/freescale/fec_mpc52xx_phy.c b/drivers/net/ethernet/freescale/fec_mpc52xx_phy.c
+index e25111bcbf16..0d96644755ca 100644
+--- a/drivers/net/ethernet/freescale/fec_mpc52xx_phy.c
++++ b/drivers/net/ethernet/freescale/fec_mpc52xx_phy.c
 @@ -1,12 +1,9 @@
 +// SPDX-License-Identifier: GPL-2.0-only
  /*
-  * Copyright (C) 2017 Marvell
+  * Driver for the MPC5200 Fast Ethernet Controller - MDIO bus driver
   *
-  * Hanna Hawa <hannah@marvell.com>
-  * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
+  * Copyright (C) 2007  Domen Puncer, Telargo, Inc.
+  * Copyright (C) 2008  Wolfram Sang, Pengutronix
 - *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
+- * This file is licensed under the terms of the GNU General Public License
+- * version 2. This program is licensed "as is" without any warranty of any
+- * kind, whether express or implied.
   */
  
- #include <linux/interrupt.h>
-diff --git a/drivers/irqchip/irq-mvebu-odmi.c b/drivers/irqchip/irq-mvebu-odmi.c
-index 94e7eda46e81..9cf3e59a5a67 100644
---- a/drivers/irqchip/irq-mvebu-odmi.c
-+++ b/drivers/irqchip/irq-mvebu-odmi.c
-@@ -1,11 +1,8 @@
+ #include <linux/kernel.h>
+diff --git a/drivers/net/ethernet/freescale/xgmac_mdio.c b/drivers/net/ethernet/freescale/xgmac_mdio.c
+index c7df63305068..7096856d96c9 100644
+--- a/drivers/net/ethernet/freescale/xgmac_mdio.c
++++ b/drivers/net/ethernet/freescale/xgmac_mdio.c
+@@ -1,3 +1,4 @@
 +// SPDX-License-Identifier: GPL-2.0-only
  /*
-  * Copyright (C) 2016 Marvell
+  * QorIQ 10G MDIO Controller
   *
-  * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
+@@ -6,10 +7,6 @@
+  *
+  * Authors: Andy Fleming <afleming@freescale.com>
+  *          Timur Tabi <timur@freescale.com>
 - *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #define pr_fmt(fmt) "GIC-ODMI: " fmt
-diff --git a/drivers/irqchip/irq-mvebu-pic.c b/drivers/irqchip/irq-mvebu-pic.c
-index b33f08eed98f..b03813ad348f 100644
---- a/drivers/irqchip/irq-mvebu-pic.c
-+++ b/drivers/irqchip/irq-mvebu-pic.c
-@@ -1,12 +1,9 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Copyright (C) 2016 Marvell
-  *
-  * Yehuda Yitschak <yehuday@marvell.com>
-  * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/interrupt.h>
-diff --git a/drivers/irqchip/irq-ompic.c b/drivers/irqchip/irq-ompic.c
-index f0e0b435bb1d..8431ea072715 100644
---- a/drivers/irqchip/irq-ompic.c
-+++ b/drivers/irqchip/irq-ompic.c
-@@ -1,13 +1,10 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Open Multi-Processor Interrupt Controller driver
-  *
-  * Copyright (C) 2014 Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>
-  * Copyright (C) 2017 Stafford Horne <shorne@gmail.com>
-  *
 - * This file is licensed under the terms of the GNU General Public License
 - * version 2.  This program is licensed "as is" without any warranty of any
 - * kind, whether express or implied.
-- *
-  * The ompic device handles IPI communication between cores in multi-core
-  * OpenRISC systems.
-  *
-@@ -55,7 +52,6 @@
-  *   | ompic  |<===/    | Device |<===/
-  *   |  IPI   |         +--------+
-  *   +--------+*
-- *
   */
  
- #include <linux/io.h>
-diff --git a/drivers/irqchip/irq-orion.c b/drivers/irqchip/irq-orion.c
-index dddbc05917c0..47bda261f243 100644
---- a/drivers/irqchip/irq-orion.c
-+++ b/drivers/irqchip/irq-orion.c
-@@ -1,11 +1,8 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Marvell Orion SoCs IRQ chip driver.
-  *
-  * Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/io.h>
-diff --git a/drivers/irqchip/irq-sun4i.c b/drivers/irqchip/irq-sun4i.c
-index b095d45da75d..54f24c08388c 100644
---- a/drivers/irqchip/irq-sun4i.c
-+++ b/drivers/irqchip/irq-sun4i.c
+ #include <linux/acpi.h>
+diff --git a/drivers/net/ethernet/marvell/mvmdio.c b/drivers/net/ethernet/marvell/mvmdio.c
+index d59cf332d1ec..87e8481c1b44 100644
+--- a/drivers/net/ethernet/marvell/mvmdio.c
++++ b/drivers/net/ethernet/marvell/mvmdio.c
 @@ -1,3 +1,4 @@
 +// SPDX-License-Identifier: GPL-2.0-only
  /*
-  * Allwinner A1X SoCs IRQ chip driver.
+  * Driver for the MDIO interface of Marvell network interfaces.
   *
-@@ -8,10 +9,6 @@
-  * Based on code from
-  * Allwinner Technology Co., Ltd. <www.allwinnertech.com>
-  * Benn Huang <benn@allwinnertech.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/io.h>
-diff --git a/drivers/irqchip/irq-sunxi-nmi.c b/drivers/irqchip/irq-sunxi-nmi.c
-index 3a5e81ddcb7c..717bb375e987 100644
---- a/drivers/irqchip/irq-sunxi-nmi.c
-+++ b/drivers/irqchip/irq-sunxi-nmi.c
-@@ -1,11 +1,8 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Allwinner A20/A31 SoCs NMI IRQ chip driver.
-  *
-  * Carlo Caione <carlo.caione@gmail.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #define DRV_NAME	"sunxi-nmi"
-diff --git a/drivers/irqchip/irq-ts4800.c b/drivers/irqchip/irq-ts4800.c
-index 1698cd8a43a4..dc4963d07720 100644
---- a/drivers/irqchip/irq-ts4800.c
-+++ b/drivers/irqchip/irq-ts4800.c
-@@ -1,11 +1,8 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Multiplexed-IRQs driver for TS-4800's FPGA
-  *
-  * Copyright (c) 2015 - Savoir-faire Linux
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/interrupt.h>
-diff --git a/drivers/irqchip/irqchip.c b/drivers/irqchip/irqchip.c
-index 689c8e448901..0cbd36eebf3e 100644
---- a/drivers/irqchip/irqchip.c
-+++ b/drivers/irqchip/irqchip.c
-@@ -1,11 +1,8 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Copyright (C) 2012 Thomas Petazzoni
+@@ -11,10 +12,6 @@
+  * Copyright (C) 2012 Marvell
   *
   * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
 - *
 - * This file is licensed under the terms of the GNU General Public
-- * License version 2.  This program is licensed "as is" without any
+- * License version 2. This program is licensed "as is" without any
 - * warranty of any kind, whether express or implied.
   */
  
  #include <linux/acpi.h>
-diff --git a/drivers/irqchip/spear-shirq.c b/drivers/irqchip/spear-shirq.c
-index 576e55569d77..063f256f44a4 100644
---- a/drivers/irqchip/spear-shirq.c
-+++ b/drivers/irqchip/spear-shirq.c
+diff --git a/drivers/net/ethernet/marvell/mvneta.c b/drivers/net/ethernet/marvell/mvneta.c
+index 915c4c35364a..de7102fd2c86 100644
+--- a/drivers/net/ethernet/marvell/mvneta.c
++++ b/drivers/net/ethernet/marvell/mvneta.c
 @@ -1,3 +1,4 @@
 +// SPDX-License-Identifier: GPL-2.0-only
  /*
-  * SPEAr platform shared irq layer source file
+  * Driver for Marvell NETA network card for Armada XP and Armada 370 SoCs.
   *
-@@ -6,11 +7,8 @@
+@@ -5,10 +6,6 @@
   *
-  * Copyright (C) 2012 ST Microelectronics
-  * Shiraz Hashim <shiraz.linux.kernel@gmail.com>
+  * Rami Rosen <rosenr@marvell.com>
+  * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
 - *
 - * This file is licensed under the terms of the GNU General Public
 - * License version 2. This program is licensed "as is" without any
 - * warranty of any kind, whether express or implied.
   */
-+
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
  
- #include <linux/err.h>
-diff --git a/include/linux/irqchip.h b/include/linux/irqchip.h
-index bc4ddacd6ddc..b86f8524e32d 100644
---- a/include/linux/irqchip.h
-+++ b/include/linux/irqchip.h
-@@ -1,11 +1,8 @@
+ #include <linux/clk.h>
+diff --git a/drivers/net/ethernet/marvell/mvneta_bm.c b/drivers/net/ethernet/marvell/mvneta_bm.c
+index 41d654041939..a600c406cf9c 100644
+--- a/drivers/net/ethernet/marvell/mvneta_bm.c
++++ b/drivers/net/ethernet/marvell/mvneta_bm.c
+@@ -1,13 +1,10 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Driver for Marvell NETA network controller Buffer Manager.
+  *
+  * Copyright (C) 2015 Marvell
+  *
+  * Marcin Wojtas <mw@semihalf.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2. This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/clk.h>
+diff --git a/drivers/net/ethernet/marvell/mvneta_bm.h b/drivers/net/ethernet/marvell/mvneta_bm.h
+index 57ac039df6f7..411b53475150 100644
+--- a/drivers/net/ethernet/marvell/mvneta_bm.h
++++ b/drivers/net/ethernet/marvell/mvneta_bm.h
+@@ -1,13 +1,10 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
  /*
-  * Copyright (C) 2012 Thomas Petazzoni
+  * Driver for Marvell NETA network controller Buffer Manager.
   *
-  * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
+  * Copyright (C) 2015 Marvell
+  *
+  * Marcin Wojtas <mw@semihalf.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2. This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #ifndef _MVNETA_BM_H_
+diff --git a/drivers/net/ethernet/moxa/moxart_ether.c b/drivers/net/ethernet/moxa/moxart_ether.c
+index 8bd60168624a..f2438e641bab 100644
+--- a/drivers/net/ethernet/moxa/moxart_ether.c
++++ b/drivers/net/ethernet/moxa/moxart_ether.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /* MOXA ART Ethernet (RTL8201CP) driver.
+  *
+  * Copyright (C) 2013 Jonas Jensen
+@@ -6,10 +7,6 @@
+  *
+  * Based on code from
+  * Moxa Technology Co., Ltd. <www.moxa.com>
 - *
 - * This file is licensed under the terms of the GNU General Public
 - * License version 2.  This program is licensed "as is" without any
 - * warranty of any kind, whether express or implied.
   */
  
- #ifndef _LINUX_IRQCHIP_H
+ #include <linux/module.h>
+diff --git a/drivers/net/ethernet/moxa/moxart_ether.h b/drivers/net/ethernet/moxa/moxart_ether.h
+index bf4c3029cd0c..f066f91175cd 100644
+--- a/drivers/net/ethernet/moxa/moxart_ether.h
++++ b/drivers/net/ethernet/moxa/moxart_ether.h
+@@ -1,3 +1,4 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
+ /* MOXA ART Ethernet (RTL8201CP) driver.
+  *
+  * Copyright (C) 2013 Jonas Jensen
+@@ -6,10 +7,6 @@
+  *
+  * Based on code from
+  * Moxa Technology Co., Ltd. <www.moxa.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #ifndef _MOXART_ETHERNET_H
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c
+index b9218c07eb6b..0b5a416bb8cd 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c
+@@ -1,12 +1,9 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Generic DWMAC platform driver
+  *
+  * Copyright (C) 2007-2011  STMicroelectronics Ltd
+  * Copyright (C) 2015 Joachim Eastwood <manabian@gmail.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2. This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/module.h>
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c
+index c68d7de1f8ac..af513778e04c 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c
+@@ -1,11 +1,8 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * DWMAC glue for NXP LPC18xx/LPC43xx Ethernet
+  *
+  * Copyright (C) 2015 Joachim Eastwood <manabian@gmail.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2. This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/mfd/syscon.h>
+diff --git a/include/linux/davinci_emac.h b/include/linux/davinci_emac.h
+index 28e6cf1356da..9cdee42f2998 100644
+--- a/include/linux/davinci_emac.h
++++ b/include/linux/davinci_emac.h
+@@ -1,13 +1,12 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+  * TI DaVinci EMAC platform support
+  *
+  * Author: Kevin Hilman, Deep Root Systems, LLC
+  *
+- * 2007 (c) Deep Root Systems, LLC. This file is licensed under
+- * the terms of the GNU General Public License version 2. This program
+- * is licensed "as is" without any warranty of any kind, whether express
+- * or implied.
++ * 2007 (c) Deep Root Systems, LLC.
+  */
++
+ #ifndef _LINUX_DAVINCI_EMAC_H
+ #define _LINUX_DAVINCI_EMAC_H
+ 
 -- 
 2.43.0
 
