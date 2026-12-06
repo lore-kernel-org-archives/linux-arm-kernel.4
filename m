@@ -2,112 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B0C4606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 16:04:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB03606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 16:28:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kpt92yNf;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AGMLsrQT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wIIFeFty;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=O2QzaUvW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=noI043snFv/RpiEFdXdVC2l/5IGqYPveNqaRsk3n83k=; b=kpt92yNf7HH0HM
-	ykwzI/JnkHA/Kfb8Kp0V3bwKVQqrkYmMFQaC+ODr0senik8GeY+HQ2WKeJjtAN0pagTlrIa/oKxC6
-	Fze49HjVtscikfxz3bB6JYLnyMLKFE/MjzKKxtMqaqnNs/4k+EBI7QPBT2kRAXkNatObzPc1rwJG2
-	q+cnzWsLE4H6aCH0zIYPyP7F4+XxR5NH0WPafY0fs118IkA4J9zoxV5Bm2NYc4u/nFdiO4oAWyZYV
-	2g/I9byXCOW59kMcHBingTccwbKnft8FF3oEx0Rlcy5bkR4zf3Dg9yf04vAJ3T+rQ+XfYw4h2Pf+A
-	tRLQ7xG6vXemPJMgP+lQ==;
+	List-Owner; bh=1zGmC640Vz5P3WctYtJfjjGsTMonb7UH4orFbC1pC2w=; b=wIIFeFtyMZ9rUM
+	AUGQ/cW5ocXCTtAVPVbJ+GY6Pfq47MtjU/EHFRcZyYQJRtDUO6OIrKh1Jcw2DmpF0BQWkvHUP8EJx
+	qSAZAFhZOFwtN0U+fj3+MTgaSXGEDbv+KCou5EM+szG1dA70saBcXoyp6eMLIGP6/nAruhgc1zGh2
+	6BKgD73IXhorOBjkOKhnfKo2PAaPvQkdNHr28eUfyAC8DXaGxzpU9PDF0HGOAlgbYalzGEMjzrWL7
+	dboerR0ToutcslSUWaS1hqa0h67SFA/bf15vktScuG3r1d0Kqz0hA3tN+mtqsALN3/FEppboj/uja
+	VETdgKTjLYr78aol0T7w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaEib-00000003jPG-17EF;
-	Sun, 06 Dec 2026 16:04:05 +0000
-Received: from mail-ej2-x03.google.com ([2a00:1450:4864:34::3])
+	id 1xaF5b-00000003kDB-13Cu;
+	Sun, 06 Dec 2026 16:27:51 +0000
+Received: from out-138.mta0.migadu.com ([2001:41d0:1004:224b::8a] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaEiY-00000003jOV-31rU
+	id 1xaF5X-00000003kCi-1vCC
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 06 Dec 2026 16:04:04 +0000
-Received: by mail-ej2-x03.google.com with SMTP id a640c23a62f3a-c525c72af22so148290966b.0
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 06 Dec 2026 08:04:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796573040; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QD3bUgoHsMpduS3f1X4lY3G5I0Pv9m6y83sgI0d3V5H2lP9UTbNGGuOi7CihLSYOLA
-         80UzdGn3ZoyXD9t2Ie8BeAJKfWRJfQAVv+szHpjTcCtLIif3tbP9FuA5X52SAD4alEDL
-         CdJbYVDro/cO+eOEI+Z2A8sfbe7/Bs0nxA540HAnhw67WhghpCzRjDy1z8TRhkyN0nxP
-         Ahymp/u1DdiD3o+XAFlcFtTWqnVhPaYdusDRp1u3MMYbynmo/UNbjwhzFHzTTJ4JuOh+
-         ohnD4FdGf+QHLxoJOf10YBza2wEW2mG+66LEGcPxuelwlsf0vd3ldrJVi5H5PEpljJMs
-         BC8g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=noI043snFv/RpiEFdXdVC2l/5IGqYPveNqaRsk3n83k=;
-        fh=5yNb8FL2D49fJZ5va3MS007Fj6PAVhlcjYmryhlvIm4=;
-        b=JVmvXuY2n9v2l6Jg2hLyEcHH2mg1OirMnlUnvOI/YT/uiMhtCpC+SZTtYxOjDfGfXa
-         t+mC7Rl+KU0xOrwVCWUhc0uuz4NHq3AO/UzQnxWmGrLhhqy0mFTCjW3Wl7tnllsFmb5I
-         Kso7XlDbVu53gkdgsu3YuQHlgWVUqIAtYVA+K4QVuq9UYxbh1sliNDdAwnUKMcaV+OHz
-         /nZIX/LNWcUzPrUK/WaYObCGFka00j0ZIs8kjC4UvvUTdEpBB5On1m6ru0gAH6EfSVQY
-         T4XQuYGdhpOD2AXd4HoPyCXMK7OI/4p2QeIyfHeUwGRSX7bEcQ1J2+PmORzZLAgS3u6q
-         nl/A==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796573040; x=1797177840; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=noI043snFv/RpiEFdXdVC2l/5IGqYPveNqaRsk3n83k=;
-        b=AGMLsrQTKvctFrj4W7J1eC2JcA/haQ8soIJJSaDyd4rVMymXESZwq42pW6Qpfu2X9g
-         xbxFOvoZyR9PfF/ZnO2DJ/L1U25eUGasl2hdLUwOxNryRTLbJIW6Ao7hUi0UxQlTim6i
-         1paavH4rihL0pN9Df/ltG3Nb0eCXZJFD2aDGPQQN6l9cgMTqrmyjd/rorVslfmVnT5wD
-         rDyIJ1jT7cJkc6DnRKwgaZivwUBRxK8L/YhI5xDJ6Ihr3iOeQeCY+sqmIZxtj9TA47gf
-         zFFoBOKnnqe5YBMHkgB8DpgMO6ISqKZZZIJ/uF3+Na9zHtg0jwqllc9gPkRckIrfcOFy
-         rWRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796573040; x=1797177840;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=noI043snFv/RpiEFdXdVC2l/5IGqYPveNqaRsk3n83k=;
-        b=JrGXqK/VkJEmT5dhpS6t/J3JglVlkg1H9oHDn13dHqhYVRviCL8LW/hdGMzr8vMx4k
-         rCw0XnQhn3qJKLq9aTPelPdwyR0gGWBu9JB82/3bxPfqIrM6+XdwS5UaGOCARsJqV1kS
-         cFbUFfpxeoM1jDKAZcosXh/xJ90jTwCOjZCaj+h40frVORvi+GG/JHwxBglk2CFTY+TS
-         m8SOd2Fxt/FsqIiehSqcSJ1EnL4avuR088oQ+/05Q/Ge7ePGp6XSl/cSF8qBJDQZpkul
-         ojurM8tClYlnYKG19Io7z8+mdjjYqAR5NTg9G6XuH8kNjzJB3U8ZS9BfJbn9OlcSE20F
-         lpLA==
-X-Forwarded-Encrypted: i=1; AL+hErFm/Tx3TFCCbX2Ys0xh1Jyk/bhLmDAQxbojzXLsFZ1guw+Lk1lAMOosAqMGhsp2KAZVIwYK90nGWTglpYaqv67O@lists.infradead.org
-X-Gm-Message-State: APuU4Z+t33zcb4VSECA22oyuW37zHVsMo76VON6R8WObYT2IORPHhnXi
-	M1zn386UqsCGIlnZmsM6HeuTIgENGQuFCCdJWdViinPTGY9FnZphHbw4AF81wFVcZ1ST83cXyMC
-	bq4v4xiXKmq5M5fidAL98YWCgaEere8E=
-X-Gm-Gg: AZFdTZep9Js71jcI82OE9peunN2U2h8kArIxCK8G+jc/OvH+oh5Zl4w4YVz/YCqChnD
-	lhRa2AoZswGDoSq7C6Lc8Gaca63rQk5T0I1cPnlQKY4CJvF0nEKrw2hEWX3AYEnUV+pO3pnzzeP
-	lMeAo8MWaYedhpqmr/A9YURwxS3kmps54XI8cTY2ky5iiYQ/zjaAn3UMcUW8o9jw7IQ1/sEX0ax
-	sZk4UNKwNpuJcXv+alvaDVXbpxKrGOC2jWbq94J5XDWsS+6WJvXEDpHfQahQssoaVNnsituT0YF
-	42qTwlarultBpVKyYrYZWOnb1Z86PzJX9yRwaIEs7klNWj3D+CE02IEmSLTAAYR09sefxwsD4d8
-	7eBBfcqcTQn62hNmnXk0wfJdtCY14uykrxeTT63QEJLyEm4c5JdvU2GJsV3xPjSgX5eZuSYw=
-X-Received: by 2002:a17:907:60c9:b0:c50:62ca:6f7 with SMTP id
- a640c23a62f3a-c5262571017mr450922666b.25.1796573038590; Sun, 06 Dec 2026
- 08:03:58 -0800 (PST)
+	Sun, 06 Dec 2026 16:27:49 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=1F8b0TAbm+sfBqqVXw/rsQ7Jfha0ywK26OgQFBVwuSM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796574462; v=1; x=1797179262;
+ b=O2QzaUvWH7QVYpGu0oEvvb81/eh+7Zl5J4tj7rkSPAguk4Mo8+T460uNybSFxe6nCcYnDO2A
+ Wi13UFhaLfCE/y/1s1MaDTDCly5J468RQRQ15mhVmuo1xmiZwFNVExGcgCNDGtGI9nAxYADUz6O
+ xiFZpz+lomaIwWzzSQzjQrtc=
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id e6cf4293331b23f3;
+	Sun, 06 Dec 2026 16:27:42 +0000
+X-Mizu-Trace-ID: e6cf4293331b23f3
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <15ccbbd3-88d4-48fb-8f07-2285a437264e@linux.dev>
+Date: Mon, 7 Dec 2026 00:27:33 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261123165703.667564-1-coiaprant@gmail.com>
-In-Reply-To: <20261123165703.667564-1-coiaprant@gmail.com>
-From: Coia Prant <coiaprant@gmail.com>
-Date: Mon, 7 Dec 2026 00:03:48 +0800
-X-Gm-Features: Aa3M54rBFdKmw1MXBnbAvcuNgJNfAmBnQ2sJY-i794hs1O84RzxW0lLMbsKbuOM
-Message-ID: <CALj3r0gAdahEMX6XWPoNDT2OAyAMO+cSFnqg0vAydUWtV8MM6Q@mail.gmail.com>
-Subject: Re: [PATCH v13 0/3] arm64: dts: rockchip: add RK3568 XPCS nodes and
- enable SGMII on Photonicat
-To: heiko@sntech.de
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] irqchip/gic-v5: Replace the dead linear IST ID cap with a
+ build-time check
+To: Lorenzo Pieralisi <lpieralisi@kernel.org>
+Cc: Zenghui Yu <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, maz@kernel.org, tglx@kernel.org,
+ radu@rendec.net, wangzhigang17@huawei.com
+References: <20261204092042.1457-1-yuzenghui@huawei.com>
+ <axKntDfq9JDCtyFg@red-moon>
+Content-Language: en-US
+From: Zenghui Yu <zenghui.yu@linux.dev>
+In-Reply-To: <axKntDfq9JDCtyFg@red-moon>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_080402_853903_4BB7B37A 
-X-CRM114-Status: GOOD (  14.16  )
+X-CRM114-CacheID: sfid-20261206_082748_367346_6A34D72E 
+X-CRM114-Status: GOOD (  33.80  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -119,51 +73,138 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Coia Prant <coiaprant@gmail.com> =E4=BA=8E2026=E5=B9=B411=E6=9C=8824=E6=97=
-=A5=E5=91=A8=E4=BA=8C 00:57=E5=86=99=E9=81=93=EF=BC=9A
->
-> This series adds the RK3568 XPCS node, describes the RGMII PHY LEDs on
-> the Ariaboard Photonicat, and enables the SGMII LAN port on the same
-> board.
->
-> Changes since v12:
->
-> - Move the XPCS reference clock from the SoC dtsi to the Photonicat
->   board dts (Heiko).
-> - Set rockchip,sgmii-mac-sel =3D <0> now that the PHY binding has landed
->   in linux-next.
->   https://patchwork.kernel.org/series/1180426/
->
-> Previous version:
-> - https://lore.kernel.org/all/20261023053548.1595033-1-coiaprant@gmail.co=
-m/
->
-> The XPCS node is disabled by default and is only enabled on boards that
-> use SGMII.
->
-> dtbs_check passes with the current linux-next.
-> ---
-> Coia Prant (3):
->   arm64: dts: rockchip: rk3568: add XPCS node
->   arm64: dts: rockchip: rk3568-photonicat: add RGMII PHY LEDs
->   arm64: dts: rockchip: rk3568-photonicat: enable SGMII LAN port
->
->  .../boot/dts/rockchip/rk3568-photonicat.dts   | 75 ++++++++++++++++++-
->  arch/arm64/boot/dts/rockchip/rk3568.dtsi      |  9 +++
->  2 files changed, 82 insertions(+), 2 deletions(-)
->
-> --
-> 2.47.3
+On 12/4/26 7:44 PM, Lorenzo Pieralisi wrote:
+> On Fri, Dec 04, 2026 at 05:20:42PM +0800, Zenghui Yu wrote:
+> > gicv5_irs_init_ist_linear() has a cap intended to keep the linear IST
+> > within the kmalloc() limit. It is broken in two ways:
+> >
+> > (a) It adds @istsz instead of subtracting it when computing the ID bits;
+> >
+> > (b) and it only updates its local lpi_id_bits, so the caller keeps using
+> >     the original, uncapped value when publishing the LPI ID space
+> >     (gicv5_init_lpis()).
+> 
+> Bah. See below. Thank you for spotting it and fixing it.
+> 
+> > The branch is dead code, though. With the current LPI_ID_BITS_LINEAR (12),
+> 
+> Yep, that's a symptom of how useless the current check is, (a) and (b) are
+> the obvious consequences.
+> 
+> > a linear IST is used with at most 14 LPI ID bits. On 1-level-only HW,
+> > lpi_id_bits is at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS), and
+> > MIN_LPI_ID_BITS is at most 14 as per the specification. On 2-level-capable
+> > HW, a linear table is used only when lpi_id_bits fits in
+> > ((10-ISTSZ) + (2*L2SZ)), which is at most 14 as well. A table with 14 LPI
+> > ID bits and 16-byte ISTEs is 256KB, while KMALLOC_MAX_SIZE is 4MB on arm64
+> > with 4K pages and larger with 16K/64K pages.
+> >
+> > Rather than fixing the dead code, remove the cap and add a build-time
+> > assertion: the maximum possible linear table, derived from
+> > GICV5_IRS_LINEAR_MAX_ID_BITS and the largest ISTE, must fit in
+> > KMALLOC_MAX_SIZE. This catches a future increase of LPI_ID_BITS_LINEAR or a
+> > page/MAX_ORDER configuration that would make the table too large.
+> >
+> > Signed-off-by: Zenghui Yu <yuzenghui@huawei.com>
+> > ---
+> >  drivers/irqchip/irq-gic-v5-irs.c   | 46 +++++++++++++++++-------------
+> >  include/linux/irqchip/arm-gic-v5.h |  2 ++
+> >  2 files changed, 28 insertions(+), 20 deletions(-)
+> >
+> > diff --git a/drivers/irqchip/irq-gic-v5-irs.c b/drivers/irqchip/irq-gic-v5-irs.c
+> > index 9d60f474aa4f..79176a9a7c2f 100644
+> > --- a/drivers/irqchip/irq-gic-v5-irs.c
+> > +++ b/drivers/irqchip/irq-gic-v5-irs.c
+> > @@ -7,7 +7,6 @@
+> >  
+> >  #include <linux/acpi.h>
+> >  #include <linux/kmemleak.h>
+> > -#include <linux/log2.h>
+> >  #include <linux/of.h>
+> >  #include <linux/of_address.h>
+> >  
+> > @@ -16,11 +15,32 @@
+> >  
+> >  /*
+> >   * Hardcoded ID_BITS limit for systems supporting only a 1-level IST
+> > - * table. Systems supporting only a 1-level IST table aren't expected
+> > - * to require more than 2^12 LPIs. Tweak as required.
+> > + * table. Such systems aren't expected to require more than 2^12 LPIs.
+> > + * Tweak as required; raising it above 14 also raises the size bound
+> > + * checked below.
+> 
+> Nit: 14 seems to come out of thin air. Maybe we can move the two defines
+> below together with the single comment (very clear) that you wrote below
+> explaining the reasoning as a whole.
 
-Ping :)
+Agreed. I will send a v2 using:
 
-- Coia
+/*
+ * Upper bound of LPI ID bits used by a linear IST.
+ *
+ * On hardware that only supports a 1-level IST, gicv5_irs_init_ist()
+ * asks for at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID
+ * bits. MIN_LPI_ID_BITS is at most 14 as per the architecture, so
+ * currently the table is at most 256KB (with 16-byte ISTEs).
+ *
+ * LPI_ID_BITS_LINEAR is the hardcoded LPI_ID_BITS limit for such
+ * systems, which aren't expected to require more than 2^12 LPIs. It may
+ * be raised above 14 as required; the assertion below makes sure the
+ * maximum possible table fits in one kmalloc() chunk.
+ *
+ * On hardware with 2-level IST support, it uses a linear table only
+ * when the whole ID space fits in one L2 table. The table is then at
+ * most 64KB, which the assertion below already covers.
+ */
+#define LPI_ID_BITS_LINEAR              12
+#define GICV5_IRS_LINEAR_MAX_ID_BITS    \
+        ((LPI_ID_BITS_LINEAR) > 14 ? (LPI_ID_BITS_LINEAR) : 14)
+
+static_assert(BIT(GICV5_IRS_LINEAR_MAX_ID_BITS + 2 +
+                  GICV5_IRS_IST_CFGR_ISTSZ_MAX) <= KMALLOC_MAX_SIZE,
+              "GICv5 linear IST does not fit in KMALLOC_MAX_SIZE");
+
+Please let me what do you think.
+
+> >   */
+> >  #define LPI_ID_BITS_LINEAR		12
+> >  
+> > +/*
+> > + * Upper bound of LPI ID bits used by a linear IST.
+> > + *
+> > + * On hardware that only supports a 1-level IST, gicv5_irs_init_ist()
+> > + * asks for at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID
+> > + * bits; MIN_LPI_ID_BITS is at most 14 as per the architecture. On
+> > + * hardware with 2-level IST support, it uses a linear table only when
+> > + * ((10-ISTSZ) + (2*L2SZ)) covers the ID space, which is at most 14 as
+> > + * well.
+> > + *
+> > + * LPI_ID_BITS_LINEAR may ask for more than 14; the assertion makes sure
+> > + * the maximum possible table fits in one kmalloc() chunk.
+> > + */
+> > +#define GICV5_IRS_LINEAR_MAX_ID_BITS	\
+> > +	((LPI_ID_BITS_LINEAR) > 14 ? (LPI_ID_BITS_LINEAR) : 14)
+> > +
+> > +static_assert(BIT(GICV5_IRS_LINEAR_MAX_ID_BITS + 2 +
+> > +		  GICV5_IRS_IST_CFGR_ISTSZ_MAX) <= KMALLOC_MAX_SIZE,
+> > +	      "GICv5 linear IST does not fit in KMALLOC_MAX_SIZE");
+> 
+> Nit: if I really had to be picky this caters for the worst case where
+> MIN_LPI_ID_BITS is at its max level and so is ISTSZ, which I don't necessarily
+> expect but this patch makes sense to me, certainly more than current code.
+
+I had the same concern but I can only use the strictest form as a
+build-time check. :-)
+
+Thanks for your review!
+
+Zenghui
 
