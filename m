@@ -2,73 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28430606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 11:54:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 958F9606A321
+	for <linux-arm-kernel@archiver.kernel.org>; Sun,  6 Dec 2026 12:00:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YfsfshJk;
-	dkim=pass (1024-bit key) header.d=xff.cz header.i=@xff.cz header.a=rsa-sha256 header.s=mail header.b=Z8dpwAMg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LJyFPqg8;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgqGylKP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wHtZvXlY9tVwHwNQ5tZKO7c+qsawh7CAe1JgtlISrDc=; b=YfsfshJkfgVb3ZtHfbXwuXsSMs
-	zwjr+kx66CVeXpdV9dPIn7lDDU37C5gTEEUhes5kLLVSHjbQOa1+1rjjufJLljNwniq6j9zzKVWgI
-	REw7XEQB5PNz+zsBy2ppnYtjcVf+frPbd0b+yK/YyXG/G9IhBCln7NhnbCcI8EbJU3d/lO9ThvuUm
-	cgfVyQI7Weq63st73OiyH3W+1QWNjsyogATgQCMhn2nYVIkVHVRMGEc4o2kYFae730gMPVSX9Dhr2
-	mlI/XmuijM7tbuSr492dM+g2XJkitUxheryUd3lpGUYS6OgIVMOLB5Ky9XAvOnDKIJZcOfZ5ybvE/
-	CrC+wpKQ==;
+	bh=7Pe9ayN7besmmz2k2wkQixS9YtkeSkcEKsXYF1CtOsQ=; b=LJyFPqg8DmgEWBiKIIuO+wq1Ya
+	Pi/SObMs6qu8oeLFcyK7/S4cVxOcGRhFmbD2Qsxq55Io9PI6colMceP9HdhCV5tr35cO1xndUnogL
+	100xeSu0Fh+iwu+fNKvfzuJdO7Hj55Ewl3Alqp/CvjSdy2UW0xUyn+oPsUglVsafo8kAQ5eYimclw
+	7r00MSw7VrDsjGCUgs+w9BzVlVptZIAk4WOIJtY13lMTLeawkdMgo/GkgrkgQPd6eozS4lg78g1MD
+	hXWi7U7ISss8iNybTk5P+UV7fzNh37tnQHwxyVlPiJVHS2rCdnS8NlFkfjGNPqerGkQg+PLIiJI89
+	/zT1Qzpw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaAop-00000003Y8u-3jul;
-	Sun, 06 Dec 2026 11:54:15 +0000
-Received: from vps.xff.cz ([195.181.215.36])
+	id 1xaAul-00000003YI2-2Add;
+	Sun, 06 Dec 2026 12:00:23 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaAom-00000003Y8Z-3ymE
+	id 1xaAuk-00000003YHv-0l5v
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 06 Dec 2026 11:54:14 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=xff.cz; s=mail;
-	t=1796558049; bh=+K8KmlhcrHpznT5/ANsdL14ksWq6mXhWe/Xj3YmliQ8=;
-	h=Date:From:To:Cc:Subject:X-My-GPG-KeyId:References:From;
-	b=Z8dpwAMgDYOg4g+kqu5bdyACy/64uX5aUdDZkdMt/jRKffin/w7OkiXXPKPldw4rV
-	 hJZ5Pe3FLnOPQvxi8jgB928KhE05UKKiI1xYQqKbuv5GciaxYX90brTYVs+RNMPb5w
-	 NT4IlrMupXK8vO9U4KQUcze6S0/tO1ubuSQEeTc8=
-Date: Sun, 6 Dec 2026 12:54:08 +0100
-From: =?utf-8?Q?Ond=C5=99ej?= Jirman <megi@xff.cz>
-To: Chen-Yu Tsai <wens@kernel.org>
-Cc: Andre Przywara <andre.przywara@arm.com>, 
-	Jernej Skrabec <jernej@kernel.org>, Samuel Holland <samuel@sholland.org>, 
-	linux-sunxi@lists.linux.dev, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Cristian Filipescu <filipescu.cristian@gmail.com>, =?utf-8?B?Q2zDqW1lbnQgUMOpcm9u?= <peron.clem@gmail.com>, 
-	Jagan Teki <jagan@edgeble.ai>
-Subject: Re: [PATCH 7/9] arm64: dts: allwinner: h6: orangepi: Drop unused
- usb0_id_det-gpios
-Message-ID: <oe6wwqygjrlqojwtcgef7htbwcxh5omlqdq2ujxcvu62cmafoy@fltkjoyvvywp>
-Mail-Followup-To: =?utf-8?Q?Ond=C5=99ej?= Jirman <megi@xff.cz>, 
-	Chen-Yu Tsai <wens@kernel.org>, Andre Przywara <andre.przywara@arm.com>, 
-	Jernej Skrabec <jernej@kernel.org>, Samuel Holland <samuel@sholland.org>, 
-	linux-sunxi@lists.linux.dev, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Cristian Filipescu <filipescu.cristian@gmail.com>, =?utf-8?B?Q2zDqW1lbnQgUMOpcm9u?= <peron.clem@gmail.com>, 
-	Jagan Teki <jagan@edgeble.ai>
-X-My-GPG-KeyId: EBFBDDE11FB918D44D1F56C1F9F0A873BE9777ED
- <https://xff.cz/key.txt>
-References: <20261204171319.745792-1-wens@kernel.org>
- <20261204171319.745792-8-wens@kernel.org>
- <20261205120946.6c6c953e@ryzen.lan>
- <dilqs5wma2ep6p6nplqupy7y67gkvw2m33dkjgwmdhlhhoaexk@j7qnzumexm3d>
- <CAGb2v65YcKheodEeAL_Hz3w9Tbu7WrLQWKP3gFdokY3dYgL=cA@mail.gmail.com>
+	Sun, 06 Dec 2026 12:00:22 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 52A3B601BE;
+	Sun,  6 Dec 2026 12:00:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 062CB1F0092B;
+	Sun,  6 Dec 2026 12:00:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796558421;
+	bh=7Pe9ayN7besmmz2k2wkQixS9YtkeSkcEKsXYF1CtOsQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=UgqGylKPBn0Ir2Whi/aydcW9CpqDv/jNkzp0VCDyfukTqNxk4aGibdsuM8bJJXG4G
+	 RDYIZ3FPlBGbhWrrdek7RB4J2WXB8oxh2iBCbh7/Z80n1GtcktvgxUQFZi40mkmvK5
+	 RQZRgBJnW9WtMhGEMmW3mBAuJph8tQ5fAwvCF/fOXWFI/oxkBbNOO4okaXUdI8T1zt
+	 YOUZI9be2D/1nr1+XPYbFt9KxH8knGX27iQ5xhStNDwzM6qwWwbTpZUwnMe/7GIme5
+	 DgL31/c0g+wIWMwNUCOdGePTxxsgi3iQAHvtWRdhTtJu8t1/yF09VB3IlmeQ4NPnPi
+	 48CPh7zZ0sKfQ==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xaAug-00000007kJI-1bLz;
+	Sun, 06 Dec 2026 12:00:18 +0000
+Date: Sun, 06 Dec 2026 12:00:17 +0000
+Message-ID: <86ld62wre6.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Dan Carpenter <dan@pereq.eu>
+Cc: Oliver Upton <oupton@kernel.org>,	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,	Zenghui Yu
+ <yuzenghui@huawei.com>,	Catalin Marinas <catalin.marinas@arm.com>,	Will
+ Deacon <will@kernel.org>,	Mark Rutland <mark.rutland@arm.com>,	Marcelo
+ Tosatti <mtosatti@redhat.com>,	Rusty Russell <rusty@rustcorp.com.au>,	James
+ Morse <james.morse@arm.com>,	Eric Auger <eric.auger@redhat.com>,	Sebastian
+ Ott <sebott@redhat.com>,	Paolo Bonzini <pbonzini@redhat.com>,	Sean
+ Christopherson <seanjc@google.com>,	Shuah Khan <shuah@kernel.org>,	Karthik
+ Bhargavan <karthik@pereq.eu>,	=?UTF-8?B?Q2zDqW1lbnQ=?= Blaudeau
+ <clement@cryspen.com>,	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,	linux-kernel@vger.kernel.org,	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,	stable@vger.kernel.org
+Subject: Re: [PATCH v4 4/9] KVM: arm64: Discard a pending SError when resetting a vcpu
+In-Reply-To: <20261204-double_exception_v4-v4-4-523921511673@pereq.eu>
+References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
+	<20261204-double_exception_v4-v4-4-523921511673@pereq.eu>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAGb2v65YcKheodEeAL_Hz3w9Tbu7WrLQWKP3gFdokY3dYgL=cA@mail.gmail.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_035413_608320_A6BEB4B9 
-X-CRM114-Status: GOOD (  40.23  )
-X-Spam-Score: -2.1 (--)
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: dan@pereq.eu, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, mtosatti@redhat.com, rusty@rustcorp.com.au, james.morse@arm.com, eric.auger@redhat.com, sebott@redhat.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, karthik@pereq.eu, clement@cryspen.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -87,154 +99,53 @@ X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 06, 2026 at 11:53:55AM +0900, Chen-Yu Tsai wrote:
-> On Sat, Dec 5, 2026 at 8:55 PM Ondřej Jirman <megi@xff.cz> wrote:
-> >
-> > On Sat, Dec 05, 2026 at 12:09:46PM +0100, Andre Przywara wrote:
-> > > On Sat,  5 Dec 2026 01:12:57 +0800
-> > > Chen-Yu Tsai <wens@kernel.org> wrote:
-> > >
-> > > > All Orange Pi H6 boards force usb2otg to host-only mode because USB0
-> > > > VBUS is hardwired to 5 V. In host mode, phy-sun4i-usb never reads
-> > > > usb0_id_det-gpios, and because H6 Port C has no interrupt support,
-> > > > specifying PC6 or PC15 only forces unnecessary periodic polling (in
-> > > > addition to conflicting with eMMC on PC6 for boards with eMMC).
-> > > >
-> > > > Drop usb0_id_det-gpios from sun50i-h6-orangepi.dtsi and remove the
-> > > > board-specific override and deletion from Orange Pi 3 and 3 LTS.
-> > >
-> > > Shame that the 5V supply line is hardwired to the micro-B(!) port,
-> > > but that's from the era of micro-USB power supplies. And we indeed
-> > > declare the port as host-only already, so ID-det GPIO is pointless.
-> >
-> > You can use/power Orange Pi 3 from microUSB port and use it in
-> > otg/peripheral mode. ID-det is not pointless. It's how I do recovery without
-> > network. ;)
-> >
-> > I have adbd running on the OTG USB port, and this would break it. I patch
-> > dr_mode via fdtput during install. Having to patch usb0_id_det-gpios back in
-> > would be way more annoying, since it's not just a string.
-> >
-> > Anyway, just saying that there's nothing inherently unsupported about
-> > having otg enabled instead on orange pi 3. Just don't connect anything
-> > else to the board.
+On Fri, 04 Dec 2026 08:48:08 +0000,
+Dan Carpenter <dan@pereq.eu> wrote:
 > 
-> OK. Let me rework the phy driver instead to not do needless polls.
+> Resetting a vcpu with the KVM_ARM_VCPU_INIT ioctl keeps a pending
+> SError.  We used to rely on vcpu_reset_hcr() to clear the SError but
+> commit f1ff3fc5209a ("KVM: arm64: unify code to prepare traps") changed
+> it to only reset HCR_EL2 before the vcpu's very first KVM_RUN.
 > 
-> > It'd make more sense to just enable dr_mode = "otg" instead. Maybe with
-> > a comment. In any case, connecting power supply while having board powered
-> > from microUSB is risky regardless of dr_mode value.
+> If we reboot a guest while there is a pending SError then KVM delivers
+> it to the freshly booted guest.
 > 
-> I'm curious how gadget mode works though, given there is no vbus detection
-> to trigger the gadget to start.
-
-It's a pretty typical USB device situation. USB host supplies power and mode
-(peripheral) is determined by ID pin being high at boot.
-
-Without connection there's no power, so plugin => powerup + boot. Disconnect
-loses power for the whole board, so there's nothing for the drivers to handle.
-Phy driver should be able to see on boot the ID pin status and decide peripheral
-(high) or host (low) mode and leave it at that.
-
-As far as self-powered situation + connecting to a PC. That's explicitely
-forbidden by the spec, so we can perhaps ignore it.
-
-So the only catch is self-powered + plugging in OTG adapter. I did not think it
-through with the dr_mode = "otg" suggestion. The driver would see ID change from
-high to low at runtime but no vbus change.
-
-What I set dr_mode to is "peripheral" not "otg" so none of the above is really
-a consideration in that situation and thinking more about removal of usb0_id_det-gpios
-that I reacted to, I think it does not mater to me after all.
-
-With dr_mode = "peripheral" that I use, the phy driver will force id status
-anyway, so it should continue working for me even without usb0_id_det-gpios.
-
-Regards,
-	o.
-
+> Clear HCR_EL2.VSE in kvm_reset_vcpu().
 > 
-> ChenYu
+> Fixes: f1ff3fc5209a ("KVM: arm64: unify code to prepare traps")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
+> Signed-off-by: Dan Carpenter <dan@pereq.eu>
+> ---
+> v4: no change
+> v3: no change
+> v2: new patch
+> ---
+>  arch/arm64/kvm/reset.c | 3 +++
+>  1 file changed, 3 insertions(+)
 > 
-> > Thanks,
-> >         o.
-> >
-> > > > Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
-> > > > 3 LTS DTB is identical, and One Plus, Lite 2, and Orange Pi 3 only drop
-> > > > usb0_id_det-gpios from usb2phy.
-> > > >
-> > > > This patch and commit message were drafted by Antigravity (AI coding
-> > > > assistant) based on the board schematics and user direction.
-> > > >
-> > > > Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
-> > >
-> > > Reviewed-by: Andre Przywara <andre.przywara@arm.com>
-> > >
-> > > Thanks,
-> > > Andre
-> > >
-> > > > ---
-> > > >  .../boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts      | 4 ----
-> > > >  arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts   | 4 ----
-> > > >  arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi    | 9 ++++++---
-> > > >  3 files changed, 6 insertions(+), 11 deletions(-)
-> > > >
-> > > > diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-> > > > index 0d1a899a7446..a571fb1adf89 100644
-> > > > --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-> > > > +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-> > > > @@ -109,10 +109,6 @@ &mmc2 {
-> > > >     status = "okay";
-> > > >  };
-> > > >
-> > > > -&usb2phy {
-> > > > -   /delete-property/ usb0_id_det-gpios;
-> > > > -};
-> > > > -
-> > > >  &usb3phy {
-> > > >     status = "okay";
-> > > >  };
-> > > > diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
-> > > > index 1b2181ce603d..27bba0455093 100644
-> > > > --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
-> > > > +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
-> > > > @@ -106,10 +106,6 @@ bluetooth {
-> > > >     };
-> > > >  };
-> > > >
-> > > > -&usb2phy {
-> > > > -   usb0_id_det-gpios = <&pio 2 15 GPIO_ACTIVE_HIGH>; /* PC15 */
-> > > > -};
-> > > > -
-> > > >  &usb3phy {
-> > > >     status = "okay";
-> > > >  };
-> > > > diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> > > > index f77a6c496a75..7e97d72a7bfa 100644
-> > > > --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> > > > +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> > > > @@ -286,8 +286,7 @@ &uart0 {
-> > > >
-> > > >  &usb2otg {
-> > > >     /*
-> > > > -    * OrangePi Lite 2 and One Plus, where this DT is used, don't
-> > > > -    * have a controllable VBUS even though they do have an ID pin.
-> > > > +    * OrangePi H6 boards don't have a controllable VBUS on USB0.
-> > > >      * Using it as anything but a USB host is unsafe.
-> > > >      */
-> > > >     dr_mode = "host";
-> > > > @@ -295,7 +294,11 @@ &usb2otg {
-> > > >  };
-> > > >
-> > > >  &usb2phy {
-> > > > -   usb0_id_det-gpios = <&pio 2 6 GPIO_ACTIVE_HIGH>; /* PC6 */
-> > > > +   /*
-> > > > +    * USB0 ID detect (PC6 on One Plus and Lite 2, PC15 on Orange Pi 3;
-> > > > +    * absent on 3 LTS) is not assigned because usb2otg is forced to
-> > > > +    * host-only mode and Port C has no IRQ support (causing polling).
-> > > > +    */
-> > > >     usb0_vbus-supply = <&reg_vcc5v>;
-> > > >     usb3_vbus-supply = <&reg_vcc5v>;
-> > > >     status = "okay";
-> > >
+> diff --git a/arch/arm64/kvm/reset.c b/arch/arm64/kvm/reset.c
+> index 26081d273408..4b1917b48edc 100644
+> --- a/arch/arm64/kvm/reset.c
+> +++ b/arch/arm64/kvm/reset.c
+> @@ -204,6 +204,9 @@ void kvm_reset_vcpu(struct kvm_vcpu *vcpu)
+>  	/* Reset system registers */
+>  	kvm_reset_sys_regs(vcpu);
+>  
+> +	/* Discard a pending SError */
+> +	vcpu->arch.hcr_el2 &= ~HCR_EL2_VSE;
+> +
+
+It isn't obvious to me why that should be the case.  SError can be
+level-triggered (see R_KTWMT), and therefore keeps being asserted.
+I also don't see a requirement in the architecture for an SError to go
+away, even if it is edge-triggered (as it would when it comes to the
+memory subsystem).
+
+Thanks,
+
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
 
