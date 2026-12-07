@@ -2,111 +2,126 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5238606A339
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 19:35:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B032606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 19:38:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FQiHdvmZ;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M/86EvT8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yzvB1SyI;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cZAgj/tO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=lqfQxmInWk/8FTHgme3jvXsSvY341Fvxj+RrTDoWmdk=; b=FQiHdvmZ1+HA7hYWLShD6eXRCj
-	bG3ql6tkY8muv/JwlLtx0EdJGX4QpQevY8Je+7LihxmneNJVPYH5QwUESj8rhWQQj/wk55KHv3ZX6
-	TS4f8bRzWH+LDb8skuA8OpTfyvSgAuaiy1prEWXczBbyOjBKce0wW2iOCXntkMY7O2L9bHSIYGqwW
-	NYEQTL3pOQkSegnqezfaVRn9Hp7tDA8wysLPnxxTsH7z7Cq7nn020y4dFrcsb3qhx70D2TRdUnm+B
-	6+V8n7T4eB2njpz5UT7jqw9TqRzw4baCn5lfBA2vqOcfr0QUPsCa2595g6FxHCy+GJQnm8eEwI6px
-	VUz2Khmg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=bTt7ZbFw6HLrOeTDnGPY6Qhk/zY2Wvu0k/RJpBq3HyA=; b=yzvB1SyIX4/5Jg
+	XWTU0VzS9DhC2zSsjFb26M32vIhUVQvY6IKRibEtuQ002EzIUS0NGQfiqp1c34FdUJM4lkMkj5pV4
+	pGiAv1fRT4juTmYEJFySkHtRiPbPckbMKc4v31k23rbshSDDqGMUFsA5jwFyeCDek5UreD8EzUO/u
+	4NnDLp/b3jGGQZrUA5ZqCgdiaC5W+9YOZ8QA2DuCCB3rAcYcUw/MTPezvNZSYiGNUp2x+zeITsJBr
+	4f/j5Xa3nggfNdlRcUxwZJp9QC2IyorMPuA/7z1Fo0QZA+VD5mDzo+fiAzhlZKFn/NrvHQSxFjn6K
+	TAq5Uag9aJJPzIcG8GIw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaeUz-000000075HJ-3TWb;
-	Mon, 07 Dec 2026 19:35:45 +0000
-Received: from mail-oo1-xc2a.google.com ([2607:f8b0:4864:20::c2a])
+	id 1xaeXD-000000075uq-3COt;
+	Mon, 07 Dec 2026 19:38:03 +0000
+Received: from mail-lj1-x229.google.com ([2a00:1450:4864:20::229])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaeUy-000000075Gn-01mN
+	id 1xaeXA-000000075u4-2XeA
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 19:35:45 +0000
-Received: by mail-oo1-xc2a.google.com with SMTP id 006d021491bc7-71af0656bedso2091702eaf.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 11:35:43 -0800 (PST)
+	Mon, 07 Dec 2026 19:38:02 +0000
+Received: by mail-lj1-x229.google.com with SMTP id 38308e7fff4ca-3b023d545d6so12495051fa.3
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 11:37:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796672278; cv=none;
+        d=google.com; s=arc-20260327;
+        b=IsUmqZrxyz1Uijb/3D+VWROFmd9K/H4spc8lY70QPwGKj4z+FgTppphI2lXqvr1Z3U
+         uiWAIqJl/NabOJrHuP5HbEA30FlyKK6wOX8eurm49x4hDT6PeILRwnhlApc3FFpFLjhf
+         2B45j9xIt4h89OH1OhzMLIRfrVyJaPLFtBmVBxQt6b+RyWu/iugjn1IIYjrbb9sfHQhg
+         XXWAt2G9oCFJb7RxENyw12koXdByLFaTyYBgyKlcQcwBqwJxAEsGEswtiIjKtverkaQG
+         xC8yXZcIeWArOZfZiJiqb+idpH1i3YZvdlsWP2DuEDhC0tThvzTo5qPL+mhKjujsTE8y
+         MJ0Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=bTt7ZbFw6HLrOeTDnGPY6Qhk/zY2Wvu0k/RJpBq3HyA=;
+        fh=VpruCmzz4PgXNHL35gFag6bOqpkcLjl1pWTdwqikrRg=;
+        b=GnlxfVk63zsrXKTRniGlhmwosx15cCtw2YGV7sBkgRueyGwmUjeF/vs8eknnIzd5/W
+         DtKwqbtG/V4LzkQMgJW7HvHfIuAcTjSDOehnbQr2desTNbm+83j+dRNVa3dRGUWQYGBc
+         2OUcuD0rnAAXAc385igPUxCpPLrlFuEYk5KmKRsOz+HJ6tbBq3Gzdc7Q1WzWc8jsgQpZ
+         OgSNkgjXYEOMbA6PW9KvqRqwAFAS/rIbBaBkIZIWVsnX6MdNrdnlM61HQ0bb8T1thLLa
+         oSSdoz8izmSWFZKnM5TkOWSGECA8r3XvbjNH6GR9q+xCLJmurJuxQX8s05WjuXk4bflM
+         zBNQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796672143; x=1797276943; darn=lists.infradead.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=lqfQxmInWk/8FTHgme3jvXsSvY341Fvxj+RrTDoWmdk=;
-        b=M/86EvT8bDVqFFJUfzclSFaVoIKlFGFHUaklAnx45HeKLVXkYedmgXzCS77PURM0v9
-         D54n605kRMM032+PcJ4/ojGTJRlwk8wAEDwiGqNbljtrAC8C5r3yTApHAAvhmUkHhSpI
-         GkrbKq4A/6WXPu5+cbdaJHxRAEqRDqzuklBNl55bf1heQjp8Q+r7WTInsvkc9rz8Bl20
-         OM6kpQRyYo5Bgk9wULtR8WNDQX2a7FAdjQAhkpVheRSBll4sM54Oua8GQe1Fx2yZyUMM
-         jfE0woHySmxvtSj8e4R6AihLVsdnXtV44WwU2zGDFvush21g3sgYk/SobwxGpsifi0ZL
-         G3Cg==
+        d=gmail.com; s=20260707; t=1796672278; x=1797277078; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=bTt7ZbFw6HLrOeTDnGPY6Qhk/zY2Wvu0k/RJpBq3HyA=;
+        b=cZAgj/tOfumpCSpqvLXmYj/rIv9Y79uar1p39dbeANw3aBpdRje1ik+U8UkRtqmmWL
+         sCi318B3Y6gUZjIJn0lLq0r0kN8cuV/hBAYU3me9bL6+uBvg7vAvYV1fKcr4MGTYJO85
+         DR0KA+eTkJc1PTR97pp0lRbuq1ijm46JgU/Nef8nDX3k0KJf924lvfsl3jU4zvUJrkRW
+         PiZFDsll/f8GqiDZyZuesyBmGQY4nfAWJvFZouizAARuEiYdmXDPxKLWvm47VltsWBel
+         NGcMChM2q3XRAcMflxgdKLB/mf1BZiue6K5Z/Aln5MVZIYyMcg6KMKEuqtJx8Fu5ZM+l
+         bHXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796672143; x=1797276943;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=lqfQxmInWk/8FTHgme3jvXsSvY341Fvxj+RrTDoWmdk=;
-        b=ZRCmdGN/wCvrLEF/l2Kw7PZe5CN2czq4SIE7eP0xVmJEBzBmmN1H9HcRIeFoSEZoAi
-         1bNlAY7RLHphd7VXj1H9FMR60aYGI1o23VtIvRL1m/SVhaHJIabeUxBxgPUlPo8cPJ6g
-         3RewRpDlVzTVoZIOXplqrkXK00crFLXWG0yYqh7B9MJvbZwfZOlWYQFTaZKL2QfbynK2
-         nABrxYEv2RElNlZLeiAUni7QUSD25gftxIgRiXSSCUW9nOiynlbY5k8KHWuU9frjiRk3
-         tHZXcX/Pq9VkgVKWX6ByQ7eJohOMBF972z3lFDVQZlldWEVTbNWVkA1FpCpQnHrQ3sMN
-         hUwg==
-X-Gm-Message-State: APuU4Z9D3la+ZvMG2MB9JMa/KcZhl28LwsYHAjhWFFB9L8BmuuseyAL6
-	1ccPtgSnpF5tOY1q/DdJiCV+Cde9m7gJSFHN+ZQXeyej4JV4hta/zi1m
-X-Gm-Gg: AZFdTZeY069dINlfg1gTJIq9z9We4p1zhS2FiZV2hr6ZZenTIvkqXexthzYmdoo+bBr
-	QZQiZzbRQ3bCmJJiVciau8bPdEQshsNGj9NYCBe5y+q8Sz1l40FzB4pWRJFMXSugTlYGrLO8F3A
-	Q6jNGN5b+W4XaNX4v2sR2mZPaDtBxvN8SuVZ4sdAhp2hPwFT8w3CblHwZi9S6g0IVFP+a34XjFu
-	gTjXfWHM48h5sdQ2G5GXjW3Odc0S7PwF+Pq+VdehR6MSzv6qe1AeuYM3oiEmXDxTb1cY4N2/xID
-	qoWv2a+RuLH2rX1FdVMSOk+ZztAe6cuCQITbdW9GoieO5kV4Abm+IOmSi/lXs6FaVA0T3XUkAT6
-	n/JgQU1WuCqKv0YJjFMm2zZYiaJCX9M+vcWRXPZ9rrWgTxuONNUCWrruNkGS/hh8dKdPZrHd4FQ
-	CHpaLl5R8XZcSdcrzUSOxvWwO2rW+tuxFQvI+KgDlpy63rs9bs846SgwkwSevd0TgOJVYjUGWVt
-	pPQfqVVS4fpSZ8113fpcmb0sVxLw92fxH/yzHMN3w6yql5pFKejAQ/wUzsSXbg/A46IKjpmL/yU
-	xNjYNG7xtdcsW4AyTuU2nhXdx0knkhtLX0buwg8aFmc1mKHNLgLL+PdftdzoKoGa1oSI63ptlBo
-	oFYqAtpUsru6PsEy/YiUlVbJFvuVOTubT0DvZXKfrcn24E3mah+5knEl8gU5kalJcqtYMbag7tf
-	6H6u2Cjz26f3Rhpq8vHpautFJ3/4/PbfiVXZgvzBeJP8PVUfZljU6Jjy4=
-X-Received: by 2002:a05:6820:1611:b0:6f8:2346:cd8e with SMTP id 006d021491bc7-71bf20a9580mr9434484eaf.80.1796672143000;
-        Mon, 07 Dec 2026 11:35:43 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8313082sm11858944a34.16.2026.12.07.11.35.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:35:42 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 07 Dec 2026 12:35:37 -0700
-Subject: [PATCH net v6] net: stmmac: preserve RX checksum capability when
- offload is disabled
+        d=1e100.net; s=20260707; t=1796672278; x=1797277078;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bTt7ZbFw6HLrOeTDnGPY6Qhk/zY2Wvu0k/RJpBq3HyA=;
+        b=BcBNHKEyQL9ctXHjxT++qRRB6wVmxHkkpr1qlQ/bvugPYETTH+vmXulYGkP4tJfAM3
+         kueY9Ov54S3ESoam7Ru+z3h6fE1WtQzc60pOoBdSmL2a+Qwa2grwKk4VI1vlXe9HENW+
+         YGkyazp25Lamt6uJ+3BdD+0WVe+mmtrdx3xPCMqeeGrd8r1Dgdt2YC3W/2Au4b5RBkU5
+         61QS/kgY8+cDZXICKkRO6CfrcibFPI8xq3PdoXAV4/H54AnxD12uvEdD71O7kn8rX39U
+         7BKQBzg3So2xia4MVSYJ44BmhagXxxEozVYVz1GkauOSPS+TYROGaJHqT7cxy716gIxf
+         NOBw==
+X-Forwarded-Encrypted: i=1; AL+hErFKpVn5LS6EMZwXR55ZPuz6fkcayDum46IeaGXrQyH5LSTQwlF89nklNW0ySKQ/lneF/Y6rDFdVRvvL8UZ8Elob@lists.infradead.org
+X-Gm-Message-State: AB4q+uEjv2brr/GS4EJzZ4Nbt7ZOlhKd5dkuaQ3SDfLqvPkS3NbSyx8A
+	NAZxSPmQJzovRsRVPAv9louqLUZBWyS0IRGv3Be3GEvv31h7wLpaC/i7a1VTsKKLWaYgTr9rwXm
+	tff/LzTSG/x4MlxJbGsdR0nki+5kjItM=
+X-Gm-Gg: AZFdTZehaIs8epG6wBW/7sF4PyOQuCgAQ8TusgOwwmfCJ6SWoTM3Wdqryt/+GuT1eb0
+	IzemIDMIIag7DjPhYvN9jeC1OPb1iDr5UZ0vns98Yo5SLSgcPZU2WUaErjWzLYJYdN4XM1mLwvP
+	MnkSqBWjDr0PcCpBZGxUs8raXmcaaRrzo1unTgOGAkU8OvkYryt9PFPKqBUYs3Jvg1BBJn7rxx3
+	lTZfHnKSqMGOqEp1Q7gVs2fzu7uX9aZpALCuLnVP9Tg0l3QZqj4HJg4QYbA7XIRYmOT2VVaA0uS
+	xDsTc0sRI1mSPOWxAhk856WoTKr+5jinKYO2hOzsJ8/E58qIM3gERAErbpqnJLwymtUnKCTbXMQ
+	EbXkeNZ6XpfBHP67HniNm7S/vJvsijg0hedcnb7o1BmBMGL3LCvUyqmHAjFhgYM1JVJknw4X+jA
+	UVWd1GHvZ1Om+KalMUaz9R4hvKZw==
+X-Received: by 2002:a05:6512:a86:b0:5c3:35fd:125e with SMTP id
+ 2adb3069b0e04-5c3861aa30fmr2529771e87.65.1796672277978; Mon, 07 Dec 2026
+ 11:37:57 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-submit-stmmac-rx-checksum-capability-v1-v6-1-92458d03b9c9@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XSzW4CIRAH8FcxnEsDLF/TU9+j6QHYQWm7ahfca
- Izv3nHtYeNJEy7A5PcnM5xZxbFgZW+rMxtxKrXstrSxLyuWNmG7Rl562jMllJVSGl4PcSiN1zY
- MIfHxyNMG03c9DDyFfYjlp7QTnyTHbK02znsAxUjbj5jLcU76YFts7PN2SN4XpnbNuJZtSm278
- TS/Z5Jz8dPRtCg/KJtDZz1EfF8Pofy8pt0wp05q6brHXUWuMJBBA6TO23u3W7hKPO521/cCytx
- 7kzsv7l29dNXjriY3OkUdyMqC6e9ds3Sf6K8h18QoA6BKEdLSvdzGOuLvgT5T+x94DBU53ZNPn
- 8to4XUPoLVy6JNzfeiFDSBs9kZGnaQz1GDCLn+1MVUqoQIAAA==
-X-Change-ID: 20261115-submit-stmmac-rx-checksum-capability-v1-ef6645788992
-To: netdev@vger.kernel.org, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Giuseppe CAVALLARO <peppe.cavallaro@st.com>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-sunxi@lists.linux.dev, James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+References: <cover.1790693249.git.stefano.r@variscite.com> <9a0f70dc168278a484bb336835bf2e419a9d089d.1790693249.git.stefano.r@variscite.com>
+In-Reply-To: <9a0f70dc168278a484bb336835bf2e419a9d089d.1790693249.git.stefano.r@variscite.com>
+From: Fabio Estevam <festevam@gmail.com>
+Date: Mon, 7 Dec 2026 16:37:46 -0300
+X-Gm-Features: Aa3M54q2buQNnGKrMBlpWjhKORxAwk96ChiiYUqeUPeceK4yMDRS2-oCjf3-9G4
+Message-ID: <CAOMZO5CEC2x=6wTFNnzE+iD0Ok3pTx_gr_n814vBdppWdD-Mqg@mail.gmail.com>
+Subject: Re: [PATCH v4 05/13] dt-bindings: net: micrel: Fix RMII clock select
+ property type
+To: Stefano Radaelli <stefano.radaelli21@gmail.com>
+Cc: Frank Li <Frank.Li@nxp.com>, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, pierluigi.p@variscite.com, 
+	Stefano Radaelli <stefano.r@variscite.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
+	Shawn Guo <shawnguo@kernel.org>, Joseph Guo <qijian.guo@nxp.com>, 
+	Josua Mayer <josua@solid-run.com>, Ernest Van Hoecke <ernest.vanhoecke@toradex.com>, 
+	Mehmet Fide <mehmet.fide@screeningeagle.com>, 
+	Francesco Dolcini <francesco.dolcini@toradex.com>, 
+	Markus Niebel <Markus.Niebel@ew.tq-group.com>, Hugo Villeneuve <hvilleneuve@dimonoff.com>, 
+	Stefan Eichenberger <eichest@gmail.com>, netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_113544_065944_548CF119 
-X-CRM114-Status: GOOD (  21.33  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261207_113800_670264_EA161D7E 
+X-CRM114-Status: GOOD (  11.44  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,111 +132,51 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The GMAC, GMAC4 and XGMAC rx_ipc callbacks return whether checksum offload
-is enabled after programming the requested state. A zero return is
-therefore expected when hw->rx_csum is zero.
+Hi Stefano,
 
-stmmac_hw_setup() treats every zero return as a lack of hardware support
-and clears plat->rx_coe. Disabling RX checksum offload with ethtool and
-then reopening the interface loses the saved capability. Subsequent
-attempts to enable offload are rejected by stmmac_fix_features(), which
-uses plat->rx_coe to filter NETIF_F_RXCSUM.
+On Tue, Sep 29, 2026 at 12:17=E2=80=AFPM Stefano Radaelli
+<stefano.radaelli21@gmail.com> wrote:
+>
+> From: Stefano Radaelli <stefano.r@variscite.com>
+>
+> The binding describes micrel,rmii-reference-clock-select-25-mhz as a
+> boolean. dt-schema requires properties ending in -mhz to contain an
+> unsigned integer value. A bare property therefore produces a
+> property-units.yaml type warning.
+>
+> Describe 25 MHz selection as <1> and keep the property restricted to
+> KSZ8021, KSZ8031, KSZ8081 and KSZ8091 PHYs, which have the RMII
+> reference clock select bit. The driver checks only for the property
+> presence, so this does not change runtime behavior.
+>
+> Signed-off-by: Stefano Radaelli <stefano.r@variscite.com>
 
-Only clear the capability if offload was requested but could not be
-enabled. Keep calling rx_ipc when offload is disabled so that the hardware
-is still programmed with the requested state.
+In linux-next 20261207, I still get:
 
-Found while investigating RX checksum offload behavior on H616. Maxime
-Chevallier reproduced the capability loss on AgileX5, CycloneV and
-STM32MP1 and verified that this change fixes it.
+arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto.dtb: ethernet-phy@1
+(ethernet-phy-ieee802.3-c22):
+micrel,rmii-reference-clock-select-25-mhz: True is not of type 'array'
+from schema $id: http://devicetree.org/schemas/property-units.yaml
+arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto.dtb: ethernet-phy@3
+(ethernet-phy-ieee802.3-c22):
+micrel,rmii-reference-clock-select-25-mhz: True is not of type 'array'
+from schema $id: http://devicetree.org/schemas/property-units.yaml
+arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dtb:
+ethernet-phy@1 (ethernet-phy-ieee802.3-c22):
+micrel,rmii-reference-clock-select-25-mhz: True is not of type 'array'
+from schema $id: http://devicetree.org/schemas/property-units.yaml
+arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dtb:
+ethernet-phy@3 (ethernet-phy-ieee802.3-c22):
+micrel,rmii-reference-clock-select-25-mhz: True is not of type 'array'
+from schema $id: http://devicetree.org/schemas/property-units.yaml
 
-Fixes: d2afb5bdffde3 ("stmmac: fix the rx csum feature")
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
-Changes in v6:
-- Restore the v2 one-line fix, following Maxime's review.
-- Split live-enable failure handling into a separate net-next patch.
-- Remove the Sun8i prerequisite; the fix applies to net on its own.
-- Link to v5: https://patch.msgid.link/20261125-submit-stmmac-rx-checksum-capability-v1-v5-1-5bb1a9e2cb9c@gmail.com
-
-Changes in v5:
-- Base on posted Sun8i checksum-delivery v3 and retain its always-on
-  checker while adding the callback's enable argument.
-- Apply unrelated features in the same request when a live RX checksum
-  enable fails; report the active mask to ethtool.
-- Recheck a previously failed checker before RX starts. Recalculate
-  features only when the checker's availability changes.
-- When merging the RXALL series mentioned below, apply RXALL alongside
-  VLAN stripping even if RXCSUM is refused.
-- Link to v4: https://patch.msgid.link/20261122-submit-stmmac-rx-checksum-capability-v1-v4-1-b729bef2695d@gmail.com
-
-IPC readback confirms the register state, not whether frames already in
-the FIFO or ring were checked. The live NAPI and FIFO transition is
-unchanged.
-
-Changes in v4:
-- Repeat feature negotiation after a reset-time RX checksum retry fails,
-  so RXCSUM is masked before unrelated requested features are applied.
-- Link to v3: https://patch.msgid.link/20261120-submit-stmmac-rx-checksum-capability-v1-v3-1-e9e1fd85f380@gmail.com
-
-The sun8i checksum-delivery fix for net [0] renames the RX IPC callback.
-When merging, keep its new name and body, and add the bool enable
-argument from this patch. The RXALL series for net-next [1] also changes
-stmmac_set_features(); apply the RXALL setting after the RX checksum
-change succeeds.
-
-[0] https://lore.kernel.org/r/20261122-submit-sun8i-rx-features-v1-v2-1-24a2564f6edf@gmail.com/
-[1] https://lore.kernel.org/r/20261122-submit-sun8i-rxall-v1-v1-0-607789772c56@gmail.com/
-
-Changes in v3:
-- Check a live enable before reporting hardware-verified checksums;
-  defer requests made while down to hardware setup.
-- Keep a failed enable from blocking unrelated feature changes and
-  recheck the saved request before RX starts on open and resume.
-- Pass the requested state directly to the MAC and document the
-  callback's return value.
-- Link to v2: https://patch.msgid.link/20261117-submit-stmmac-rx-checksum-capability-v1-v2-1-059f9499c386@gmail.com
-
-Changes in v2:
-- Correct the Fixes tag to reference the mainline commit.
-- Add Maxime Chevallier's Reviewed-by and Tested-by tags.
-- Include the discovery and hardware confirmation context.
-- Link to v1: https://patch.msgid.link/20261115-submit-stmmac-rx-checksum-capability-v1-v1-1-ea26fa3689be@gmail.com
----
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 39a65e9753ab..3a74f8d16b25 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -3738,7 +3738,7 @@ static int stmmac_hw_setup(struct net_device *dev)
- 	stmmac_safety_feat_configuration(priv);
- 
- 	ret = stmmac_rx_ipc(priv, priv->hw);
--	if (!ret) {
-+	if (priv->hw->rx_csum && !ret) {
- 		netdev_warn(priv->dev, "RX IPC Checksum Offload disabled\n");
- 		priv->plat->rx_coe = STMMAC_RX_COE_NONE;
- 		priv->hw->rx_csum = 0;
-
----
-base-commit: 654084d994427e8c77dad06a906f851b4c1759c3
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git main
-change-id: 20261115-submit-stmmac-rx-checksum-capability-v1-ef6645788992
-
-Best regards,
---  
-James Hilliard <james.hilliard1@gmail.com>
-
+Could you please take a look?
 
