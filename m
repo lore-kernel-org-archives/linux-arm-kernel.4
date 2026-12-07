@@ -2,93 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41236606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 21:55:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C098606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 21:57:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=5FUXcsRm;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PJXn+dIJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aewWtz8G;
+	dkim=pass (2048-bit key, unprotected) header.d=timsurber.de header.i=@timsurber.de header.a=rsa-sha256 header.s=MBO0001 header.b=IfNnuvd3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
-	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pmrerdL4Z7BD2VmycoNFgHWFGB3Cp99o1EL2GjR+rAw=; b=5FUXcsRmqyMXzqRPz5XpEfV6ar
-	ygNPVWRw/pu+gHYMjJ3NH6Rv63F/bOyLCoca3Ts1DH3WXpRVGp5odYrKD/Kk9FNhjpn45go6G4EJA
-	UlSudDeYHWdhrGa3nVaVc8zh8sS7Gv0f1ECPUZcgR+AMfRgpE3GWk8hRP0py6VjLY47jgALUwNwDn
-	JW9OyqmmuQSBhc3W1BlHAjgu+QmHUVgwJRGw8jM4OEBbLm/ScmQG5aiBJZ7kasEwQv7U5mrJzYu2U
-	DSh9VJ7DLaJyeNbpT2djXd3fCPDwsgTx5PjQrwSLS6E2LIIFQxwCQa5DsggT9x3hTZ4YpvG6/GFjT
-	o2/Q+7Bw==;
+	bh=LMd4XQXn0Kc+VdqXrPWdgkU+nnGWA/A7wlKMFgXGinQ=; b=aewWtz8Grds6ORjjioznTJLQ58
+	ecOnKRamUJ6Uy1uR/vOxx9LDhtAU5Q3g7kaRV/zxKMbPfZ8t2kC/y0lsg8AfUY6CsbcD2q87VtUr5
+	PqljLWFMZqTNZGEDKplMhWQCmUQ/1jOB4l8477pwgWLI08qDEtJ3cfzNk6aDZQsjUTZpOEDiAg8Rn
+	8EnoYD8P4vhCsZkoU2jE0sXPLdbby692B5r9Epg+VKJZsCzLwpPh9iCa2s4BkO75hkXDDCBdRPbEj
+	lD9BDHmgowozIVpEidaNcizu9s/sZCqGO8LKwPYMSgwYx3d+uSgO5Lz3BljSl2td1iSx3uS30PGqm
+	SQfC8UyQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagEd-00000007PxE-1wBF;
-	Mon, 07 Dec 2026 21:26:59 +0000
-Received: from mail-oi1-x245.google.com ([2607:f8b0:4864:20::245])
+	id 1xagiR-00000007YI8-1Hhw;
+	Mon, 07 Dec 2026 21:57:47 +0000
+Received: from mout-p-101.mailbox.org ([80.241.56.151])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagET-00000007PeX-1wY9
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 21:26:51 +0000
-Received: by mail-oi1-x245.google.com with SMTP id 5614622812f47-4dab94dc3e7so5028290b6e.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 13:26:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796678807; x=1797283607; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pmrerdL4Z7BD2VmycoNFgHWFGB3Cp99o1EL2GjR+rAw=;
-        b=PJXn+dIJsvwZOL4KsmCMb+YqboD3E8YaDhlrbutQ71qkx4jIXzLiCQw+I5Osl6IzK3
-         ly9ZHp/qAsbPaMA2eTFfV3gyleCjpPzVrvyVLPHkQdxL5dUiD9QYymC4WILwN/QGxL0d
-         +HTgUI7IWg1Hi3bEst62TRG+OuV4JvTVN/CEU7AfferKNHCmk/dc6B/IFAX7POD0LtD5
-         7z+Pa85ktBaH1k1g/D+F6j+S6M5ca+kAAmxZUtWQZUIjdWicFFwaTSqZCmnLD2QD94Yy
-         Vx7DU53VequaLgGQElnGVYd/ByirYvVIhz5CQZT+eUWsOLPwmZRUuNavXzHTPYEm5Jz3
-         sPbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796678807; x=1797283607;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pmrerdL4Z7BD2VmycoNFgHWFGB3Cp99o1EL2GjR+rAw=;
-        b=pm869K26QRfRjZDa51YE6dvNvxhU4GUfvfrhgZfldrVQl/SZuOG1sP49oY3VQ3io2J
-         MTWAw8A36BQnhidoGy/p3Gbwc8M5//WQSIKQPIerYjsQHeKzpOPMhI+NYPKa0rD78utq
-         yq6WzuZK+0hg8j9vMC01hoN2PJaAxzjYNHEN1IR+oRbRyj+SKjBFtAl94N8ALClu5vmW
-         /quqJ5W6UWQS8MQ2ZE20NgWh7CGpKFN74fiIkoB/xV/F847SmHR0zoA6rrI1JJO0lE4r
-         64VG68hinJXpg5bdkKn3HG8dyANgz378KmCCU0+2E76v/ulnyrGgKNg7Ess4P/8g6aMf
-         Ywig==
-X-Forwarded-Encrypted: i=1; AL+hErHg7FnWvAZRyF17OCcBLkwk58wrJ2lWBWVIBjnuo0QaeTm7yBJeVZ7eXu6Z5F619gZ27IWfd8/W9wKSwONN5dHc@lists.infradead.org
-X-Gm-Message-State: APuU4Z/ScNzG4ifw0UqkeQZTFpzS2TK5moKVU44nMh5s/APoQ53Pi9cC
-	QdzcVZ0mmt98LxAjFvhcZuNJTCtQQW4cwEvOXNsQXxiTBWcCuAdBXgUy/w4bcn04g0P5Hic70ub
-	39VIomAc4FA==
-X-Received: from oicn18.prod.google.com ([2002:a05:6808:48d2:b0:533:1da8:dd16])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:bc4:b0:572:f1d1:d6b3
- with SMTP id 5614622812f47-57f205e0678mr10456857b6e.21.1796678807287; Mon, 07
- Dec 2026 13:26:47 -0800 (PST)
-Date: Mon,  7 Dec 2026 13:26:22 -0800
-In-Reply-To: <20261207212625.1532012-1-irogers@google.com>
+	id 1xagiL-00000007YH8-13DO;
+	Mon, 07 Dec 2026 21:57:45 +0000
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jjwv44hngz8v5n;
+	Mon, 07 Dec 2026 22:57:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=timsurber.de;
+	s=MBO0001; t=1796680656;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=LMd4XQXn0Kc+VdqXrPWdgkU+nnGWA/A7wlKMFgXGinQ=;
+	b=IfNnuvd3c5v7uoNDPBmYsL4h/HbM+o6OZ/OdSKI98U+OGhfW/XlT0VG2xmKYKIMLL3X3KK
+	YedCJURQY+VBvXN516smw2Ua2bUP5OcgI4hYn9inpDRHD/PQGlbgO9ym4p/5wKdYsJtcZ8
+	etAT5j/ZXppVajhWMRf+IDA1/MyXWvMeOi4hbC9BVPHiMhww3hRvkydO3WS3pOokp0n9io
+	wT4ggKCKVt31iLvQ4UY03q45S4gwdQ+PT+oHFWBro4nDnuojM37e24xw7/I1tRKRxjxDdM
+	TUZN4uEbFSakewlShgczk4pgoJgN3nzz8CN+dUJEyhUKRy7J5wU50BJ8kYIjvA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of me@timsurber.de designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=me@timsurber.de
+From: Tim Surber <me@timsurber.de>
+To: Heiko Stuebner <heiko@sntech.de>,
+	Stephen Boyd <sboyd@kernel.org>
+Cc: Tim Surber <me@timsurber.de>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Elaine Zhang <zhangqing@rock-chips.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	linux-clk@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] clk: rockchip: rk3588: Allow I2S5 TX and I2S6 RX frac to set parent rate
+Date: Mon,  7 Dec 2026 22:57:17 +0100
+Message-ID: <20261207215723.847452-1-me@timsurber.de>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261207212625.1532012-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261207212625.1532012-6-irogers@google.com>
-Subject: [RFC PATCH v3 5/8] arm64: unwind_user: Support Minimal DWARF CFI and
- FP user unwinding
-From: Ian Rogers <irogers@google.com>
-To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org, 
-	mingo@redhat.com, tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, 
-	x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com, will@kernel.org, 
-	mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	linux-riscv@lists.infradead.org, shuah@kernel.org, 
-	linux-kselftest@vger.kernel.org, acme@kernel.org, namhyung@kernel.org, 
-	linux-perf-users@vger.kernel.org, jremus@linux.ibm.com, 
-	indu.bhagat@oracle.com, wnliu@google.com, dylanbhatch@google.com, 
-	Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jjwv44hngz8v5n
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_132649_551903_F11912F1 
-X-CRM114-Status: GOOD (  20.98  )
-X-Spam-Score: -9.5 (---------)
+X-CRM114-CacheID: sfid-20261207_135743_045540_DE0A8291 
+X-CRM114-Status: GOOD (  14.08  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -99,286 +82,93 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-27.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-24.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Wire up CONFIG_HAVE_UNWIND_USER_CFI and CONFIG_HAVE_UNWIND_USER_FP on
-arm64 by providing arch/arm64/include/asm/unwind_user.h and
-unwind_user_sigreturn():
+All RK3588 audio fractional dividers except clk_i2s5_8ch_tx_frac and
+clk_i2s6_8ch_rx_frac are registered with CLK_SET_RATE_PARENT. Without
+it, the divider cannot raise the rate of its *_src parent again once the
+parent has been lowered, so e.g. 176.4 kHz playback on HDMI0 after a
+192 kHz stream runs at about 54% speed.
 
- - Populate DWARF CFI register mappings for both 64-bit AArch64
-   (ws=8, sp=31, fp=29, lr=30) and 32-bit AArch32 compat tasks
-   (ws=4, sp=13, fp=11, lr=14).
- - Expose the user frame pointer (x29 / compat_fp) and link register
-   (x30 / compat_lr) via unwind_user_frame_pointer() and
-   unwind_user_link_register(), and override unwind_user_fp_sets_sp() to
-   return false because AArch64 frame records live at the bottom of the
-   callee's stack frame rather than at caller_sp - 16.
- - Implement unwind_user_sigreturn() in arch/arm64/kernel/signal.c to
-   recover pc, sp, x29, and x30 directly from rt_sigframe.uc.uc_mcontext
-   at __kernel_rt_sigreturn when state->sp_valid is true (falling back
-   to user->next_frame via FP otherwise), preserving interrupted leaf
-   functions and SA_ONSTACK alternate signal stacks.
- - Strip user-space pointer authentication codes via
-   ptrauth_strip_user_insn_pac() (and clear Thumb bit 0 for compat user
-   tasks) in unwind_user_strip_pac(), and define ARCH_INIT_USER_FP_FRAME
-   for both 64-bit AArch64 PCS frame records and 32-bit AArch32
-   compat_frame_tail layouts.
+Add CLK_SET_RATE_PARENT to both dividers, as on all other RK3588 I2S
+and SPDIF fractional dividers and in the vendor kernel.
 
-Signed-off-by: Ian Rogers <irogers@google.com>
+Fixes: f1c506d152ff ("clk: rockchip: add clock controller for the RK3588")
+Signed-off-by: Tim Surber <me@timsurber.de>
 ---
- arch/arm64/Kconfig                   |   2 +
- arch/arm64/include/asm/unwind_user.h | 148 +++++++++++++++++++++++++++
- arch/arm64/kernel/signal.c           |  55 ++++++++++
- 3 files changed, 205 insertions(+)
- create mode 100644 arch/arm64/include/asm/unwind_user.h
+Changes in v2:
+- Shorten the commit message; move the reproducer, test results and
+  vendor kernel links below the cut line
+- Link to v1: https://lore.kernel.org/linux-rockchip/20261111220656.3603628-1-me@timsurber.de/
 
-diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-index 9b08b2457a55..8e5d19ea1584 100644
---- a/arch/arm64/Kconfig
-+++ b/arch/arm64/Kconfig
-@@ -228,6 +228,8 @@ config ARM64
- 	select HAVE_STACKPROTECTOR
- 	select HAVE_STATIC_CALL if CFI
- 	select HAVE_SYSCALL_TRACEPOINTS
-+	select HAVE_UNWIND_USER_CFI
-+	select HAVE_UNWIND_USER_FP
- 	select HAVE_KPROBES
- 	select HAVE_KRETPROBES
- 	select HOTPLUG_CORE_SYNC_DEAD if HOTPLUG_CPU
-diff --git a/arch/arm64/include/asm/unwind_user.h b/arch/arm64/include/asm/unwind_user.h
-new file mode 100644
-index 000000000000..68278c31107c
---- /dev/null
-+++ b/arch/arm64/include/asm/unwind_user.h
-@@ -0,0 +1,148 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#ifndef __ASM_ARM64_UNWIND_USER_H
-+#define __ASM_ARM64_UNWIND_USER_H
-+
-+#ifdef CONFIG_UNWIND_USER
-+
-+#include <linux/sched.h>
-+#include <linux/sched/task_stack.h>
-+#include <linux/unwind_dwarf_cfi.h>
-+#include <linux/unwind_user_types.h>
-+#include <asm/compiler.h>
-+#include <asm/ptrace.h>
-+
-+/**
-+ * unwind_user_word_size() - Return the user-space word size in bytes on arm64
-+ * @regs: User-mode register state.
-+ *
-+ * Return: 4 for AArch32 compat user mode, or 8 for AArch64 user mode.
-+ */
-+static inline int unwind_user_word_size(struct pt_regs *regs)
-+{
-+	return compat_user_mode(regs) ? 4 : 8;
-+}
-+
-+/**
-+ * unwind_user_frame_pointer() - Fetch the user frame pointer from @regs
-+ * @regs: User-mode register state.
-+ *
-+ * Return: r11 (compat_fp) for AArch32 compat tasks, or x29 for AArch64 tasks.
-+ */
-+static inline unsigned long unwind_user_frame_pointer(struct pt_regs *regs)
-+{
-+	return compat_user_mode(regs) ? regs->compat_fp : frame_pointer(regs);
-+}
-+
-+#define unwind_user_frame_pointer unwind_user_frame_pointer
-+
-+/**
-+ * unwind_user_fp_sets_sp() - Indicate ARM64 FP records do not recover caller SP
-+ *
-+ * AArch64 PCS places {x29, x30} at the bottom of the callee's frame rather than
-+ * adjacent to the caller's stack pointer, so FP unwinding only yields a lower
-+ * bound on the caller's SP.
-+ *
-+ * Return: Always false on arm64.
-+ */
-+static inline bool unwind_user_fp_sets_sp(void)
-+{
-+	return false;
-+}
-+
-+#define unwind_user_fp_sets_sp unwind_user_fp_sets_sp
-+
-+/**
-+ * unwind_user_link_register() - Fetch the user link register from @regs
-+ * @regs: User-mode register state.
-+ * @ra: Output link register value (r14 for AArch32 compat, x30 for AArch64).
-+ *
-+ * Return: Always true on arm64 because a link register is architecturally
-+ * present in both AArch64 and AArch32 execution states.
-+ */
-+static inline bool unwind_user_link_register(struct pt_regs *regs,
-+					     unsigned long *ra)
-+{
-+	if (compat_user_mode(regs))
-+		*ra = regs->compat_lr;
-+	else
-+		*ra = procedure_link_pointer(regs);
-+	return true;
-+}
-+
-+#define unwind_user_link_register unwind_user_link_register
-+
-+/**
-+ * unwind_user_strip_pac() - Normalize user return address on arm64
-+ * @ip: Recovered user return address.
-+ * @ra_signed: Whether CFI marked the return address as PAC-signed (unused;
-+ *             arm64 strips user instruction PAC bits unconditionally via the
-+ *             task's configured pointer authentication mask).
-+ *
-+ * Return: @ip with Thumb bit 0 cleared for AArch32 compat tasks, or @ip with
-+ * user instruction PAC bits stripped for AArch64 tasks.
-+ */
-+static inline unsigned long unwind_user_strip_pac(unsigned long ip,
-+						  bool ra_signed)
-+{
-+	if (IS_ENABLED(CONFIG_COMPAT) &&
-+	    compat_user_mode(task_pt_regs(current)))
-+		return ip & ~1UL;
-+	return ptrauth_strip_user_insn_pac(ip);
-+}
-+
-+#define unwind_user_strip_pac unwind_user_strip_pac
-+
-+/**
-+ * unwind_user_cfi_arch() - Populate AArch64/AArch32 DWARF register numbers
-+ * @ws: User word size in bytes (8 for AArch64, 4 for AArch32 compat).
-+ * @arch: Output DWARF CFI architecture descriptor.
-+ *
-+ * Return: true if @ws is 4 or 8, false otherwise.
-+ */
-+static inline bool unwind_user_cfi_arch(unsigned int ws,
-+					struct dwarf_cfi_arch *arch)
-+{
-+	if (ws == 8) {
-+		*arch = (struct dwarf_cfi_arch){
-+			.ws	= 8,
-+			.sp_reg	= 31,	/* sp */
-+			.fp_reg	= 29,	/* x29 */
-+			.ra_reg	= 30,	/* x30 (lr) */
-+		};
-+		return true;
-+	}
-+	if (ws == 4) {
-+		*arch = (struct dwarf_cfi_arch){
-+			.ws	= 4,
-+			.sp_reg	= 13,	/* r13 (sp) */
-+			.fp_reg	= 11,	/* r11 (fp) */
-+			.ra_reg	= 14,	/* r14 (lr) */
-+		};
-+		return true;
-+	}
-+	return false;
-+}
-+
-+bool unwind_user_sigreturn(struct unwind_user_state *state);
-+#define unwind_user_sigreturn unwind_user_sigreturn
-+
-+#endif /* CONFIG_UNWIND_USER */
-+
-+#ifdef CONFIG_HAVE_UNWIND_USER_FP
-+
-+/*
-+ * AArch64 PCS stores {fp, lr} at [fp, fp + 16), while 32-bit AArch32 compat
-+ * APCS stores struct compat_frame_tail {fp, sp, lr} at [compat_fp - 12, compat_fp).
-+ */
-+#define ARCH_INIT_USER_FP_FRAME(ws)			\
-+	.cfa_rule	= UNWIND_USER_CFA_FP,		\
-+	.cfa_off	= (ws) == 8 ? 2 * (ws) : 0,	\
-+	.sp_rule	= UNWIND_USER_REG_SAME,		\
-+	.ra_rule	= UNWIND_USER_REG_OFFSET,	\
-+	.ra_off		= -1 * (ws),			\
-+	.fp_rule	= UNWIND_USER_REG_OFFSET,	\
-+	.fp_off		= (ws) == 8 ? -2 * (ws) : -3 * (ws),
-+
-+#endif /* CONFIG_HAVE_UNWIND_USER_FP */
-+
-+#endif /* __ASM_ARM64_UNWIND_USER_H */
-diff --git a/arch/arm64/kernel/signal.c b/arch/arm64/kernel/signal.c
-index 80398ac83c3b..1cc4f3992e1a 100644
---- a/arch/arm64/kernel/signal.c
-+++ b/arch/arm64/kernel/signal.c
-@@ -21,6 +21,7 @@
- #include <linux/rseq.h>
- #include <linux/syscalls.h>
- #include <linux/pkeys.h>
-+#include <linux/unwind_user.h>
- 
- #include <asm/daifflags.h>
- #include <asm/debug-monitors.h>
-@@ -1705,6 +1706,60 @@ void __init minsigstksz_setup(void)
- 		16; /* max alignment padding */
- }
- 
-+#ifdef CONFIG_UNWIND_USER
-+/**
-+ * unwind_user_sigreturn() - Unwind an AArch64 vDSO rt_sigreturn signal frame
-+ * @state: Current user unwind state.
-+ *
-+ * __kernel_rt_sigreturn intentionally omits .eh_frame directives in the arm64
-+ * vDSO so libgcc uses its sigcontext fallback path, and the synthetic
-+ * user->next_frame FP record skips the interrupted PC. Recover the interrupted
-+ * PC, SP, x29, and x30 directly from &rt_sigframe.uc.uc_mcontext so leaf
-+ * functions, -fomit-frame-pointer code, and alternate signal stacks unwind
-+ * accurately.
-+ *
-+ * Return: true if @state was at __kernel_rt_sigreturn and advanced to the
-+ * interrupted user context, false otherwise.
-+ */
-+bool unwind_user_sigreturn(struct unwind_user_state *state)
-+{
-+	struct mm_struct *mm = current->mm;
-+	struct rt_sigframe __user *sf;
-+	unsigned long sigtramp;
-+	u64 fp_lr[2], sp_pc[2];
-+
-+	if (!mm || state->ws != 8 || !state->sp_valid || !mm->context.vdso)
-+		return false;
-+
-+	sigtramp = (unsigned long)VDSO_SYMBOL(mm->context.vdso, sigtramp);
-+	if (state->ip != sigtramp &&
-+	    !(state->topmost && state->ip == sigtramp + 4))
-+		return false;
-+
-+	if (state->sp & 0xfUL)
-+		return false;
-+
-+	sf = (struct rt_sigframe __user *)state->sp;
-+	if (copy_from_user(fp_lr, &sf->uc.uc_mcontext.regs[29], sizeof(fp_lr)) ||
-+	    copy_from_user(sp_pc, &sf->uc.uc_mcontext.sp, sizeof(sp_pc)))
-+		return false;
-+
-+	sp_pc[1] = ptrauth_strip_user_insn_pac(sp_pc[1]);
-+	if ((sp_pc[0] & 7ULL) || !sp_pc[1])
-+		return false;
-+
-+	state->fp = fp_lr[0];
-+	state->ra = ptrauth_strip_user_insn_pac(fp_lr[1]);
-+	state->sp = sp_pc[0];
-+	state->ip = sp_pc[1];
-+	state->ra_valid = true;
-+	state->sp_valid = true;
-+	state->signal = true;
-+	state->topmost = false;
-+	return true;
-+}
-+#endif
-+
- /*
-  * Compile-time assertions for siginfo_t offsets. Check NSIG* as well, as
-  * changes likely come with new fields that should be added below.
+On RK3588, 176.4 kHz playback on HDMI0 runs at about 54% speed if it
+follows a 192 kHz stream. The 24.576 MHz MCLK for 192 kHz is an integer
+divisor of AUPLL (786.432 MHz / 32), so the mux selects
+clk_i2s5_8ch_tx_src directly and sets its divider to 32. For 176.4 kHz
+the mux switches to the fractional divider.
+rockchip_fractional_approximation() sees that the parent is less than
+20 times the requested rate and computes m/n against AUPLL, but without
+CLK_SET_RATE_PARENT the parent stays at 24.576 MHz. The divider is
+programmed with m/n = 147/160, which it cannot produce.
+
+Reproducer, on any RK3588 board with HDMI0 audio enabled and a sink
+that accepts 192 and 176.4 kHz LPCM:
+
+  aplay -q -D hw:HDMI0 -t raw -f S16_LE -c 2 -r 192000 -d 1 /dev/zero
+  time aplay -q -D hw:HDMI0 -t raw -f S16_LE -c 2 -r 176400 -d 2 /dev/zero
+
+On linux-rockchip for-next the second command takes 3.7 s instead of
+2.0 s, and clk_i2s5_8ch_tx_src stays at 24.576 MHz.
+
+Tested on a FriendlyElec CM3588 NAS with HDMI0 cabled into its HDMI
+receiver, the receiver's EDID advertising 192 and 176.4 kHz.
+
+With the patch the 32 to 192 kHz rates still play at their nominal
+rate, and a frame counter played at 176.4 kHz after a 192 kHz stream
+was captured bit-exact by the HDMI receiver. I2S6 RX is not used on
+this board and was not tested.
+
+Vendor kernel, which sets the flag on both dividers:
+
+  https://github.com/rockchip-linux/kernel/blob/470f9dccbdc42e7b8a824d0a5c5640a10e9457d2/drivers/clk/rockchip/clk-rk3588.c#L2037
+  https://github.com/rockchip-linux/kernel/blob/470f9dccbdc42e7b8a824d0a5c5640a10e9457d2/drivers/clk/rockchip/clk-rk3588.c#L2055
+
+ drivers/clk/rockchip/clk-rk3588.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/clk/rockchip/clk-rk3588.c b/drivers/clk/rockchip/clk-rk3588.c
+index 24baa0ef9..63aeeb501 100644
+--- a/drivers/clk/rockchip/clk-rk3588.c
++++ b/drivers/clk/rockchip/clk-rk3588.c
+@@ -2024,7 +2024,8 @@ static struct rockchip_clk_branch rk3588_early_clk_branches[] __initdata = {
+ 	COMPOSITE(CLK_I2S5_8CH_TX_SRC, "clk_i2s5_8ch_tx_src", gpll_aupll_p, 0,
+ 			RK3588_CLKSEL_CON(140), 10, 1, MFLAGS, 5, 5, DFLAGS,
+ 			RK3588_CLKGATE_CON(62), 6, GFLAGS),
+-	COMPOSITE_FRACMUX(CLK_I2S5_8CH_TX_FRAC, "clk_i2s5_8ch_tx_frac", "clk_i2s5_8ch_tx_src", 0,
++	COMPOSITE_FRACMUX(CLK_I2S5_8CH_TX_FRAC, "clk_i2s5_8ch_tx_frac", "clk_i2s5_8ch_tx_src",
++			CLK_SET_RATE_PARENT,
+ 			RK3588_CLKSEL_CON(141), 0,
+ 			RK3588_CLKGATE_CON(62), 7, GFLAGS,
+ 			&rk3588_i2s5_8ch_tx_fracmux),
+@@ -2043,7 +2044,8 @@ static struct rockchip_clk_branch rk3588_early_clk_branches[] __initdata = {
+ 	COMPOSITE(CLK_I2S6_8CH_RX_SRC, "clk_i2s6_8ch_rx_src", gpll_aupll_p, 0,
+ 			RK3588_CLKSEL_CON(146), 7, 1, MFLAGS, 2, 5, DFLAGS,
+ 			RK3588_CLKGATE_CON(63), 0, GFLAGS),
+-	COMPOSITE_FRACMUX(CLK_I2S6_8CH_RX_FRAC, "clk_i2s6_8ch_rx_frac", "clk_i2s6_8ch_rx_src", 0,
++	COMPOSITE_FRACMUX(CLK_I2S6_8CH_RX_FRAC, "clk_i2s6_8ch_rx_frac", "clk_i2s6_8ch_rx_src",
++			CLK_SET_RATE_PARENT,
+ 			RK3588_CLKSEL_CON(147), 0,
+ 			RK3588_CLKGATE_CON(63), 1, GFLAGS,
+ 			&rk3588_i2s6_8ch_rx_fracmux),
+
+base-commit: c3baae5f1a15645cddadcb2b9abddef5df291f59
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.55.0
 
 
