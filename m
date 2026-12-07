@@ -2,83 +2,147 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2725606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 14:29:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C2A4606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 14:31:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xEZCok9G;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FITLzslu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gOulSYmk;
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jdkldTER
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=AbSCKDdXhfBXvjx52xOCX9G9M+uftqdws0tH70OEFZI=; b=xEZCok9GcdHy8u
-	c+sLGsyzGTr1cp2nRmHBjJuxvF5W65AFkXLcNJb14s71hj0Pt9spCOgozaRitBOQkoiXKcfmqaYYW
-	prQxwDlTy2nin7AOX4FnSBrgRQ40DoU2fwX+qckLSMMx7n2rWBJHNAmWESSrHdSVZDP3qi6jBmY5w
-	HCnEIedU7Xmnrqu4YVU4o7zRmkyaEpN1GENWwABKLTV66sgUv4DdFKF+ZQdLFcMbQj/dJION9pKRd
-	N3qTcnoWSqpVq2n87pPNhCVmSPXjI/Nx8f7G/7TTFj7kyGBqzwXoFhnm7txc2R7sKhnV/uFpK2k8a
-	IL0jcGF446BJtjtcOggw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=aoAZgYhZGACTPxVRQ/cOAbqQdh/jbtT/nRVUlLe33Mg=; b=gOulSYmkHTm+c8mr5BHqrh4PHK
+	7v4RUkTyUfKgKfKzIlW5BF4X8EBmTCp07h9fAASOUV5AJD0vlH37eF7BBlaEv5NZPMrUv8+5w3N5I
+	u+RvTwxNYvztirRBwm2WnWOUgI2JGqxIBbhI79Rq+/43RayhgRq0q8XPJAdoSqc+TYMv9lCcO69BC
+	fEKo5ZjvMLEl/fIkxZ3S7w0Y3ZpfoMKDtIXqpPS+fGHk0rjUpa6QS6kXDdJzxA4MZODSWpCD+9yTj
+	S1MbzAFg4vYV9D6h83TGuSjo7NuwhLwIhp1uNAQDV0HB6zu04yKQRBkfxSLp6q5p5sWD1AdrO5UCs
+	fir6DkVQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaZii-00000005zF5-2GvH;
-	Mon, 07 Dec 2026 14:29:36 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaZie-00000005zC8-15ci
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 14:29:36 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EFED11477;
-	Mon,  7 Dec 2026 06:29:28 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id B9D6D3F7B4;
-	Mon,  7 Dec 2026 06:29:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796653771; bh=lXmHRjbgeWJ+TEpvKhT7n6ShDIIg21E1K9dyf0gQMtc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=FITLzslu+aIVSpMB6bvdRAy107rjven51W+3gkhrlCXFYOlZ9M/ozfbJcCCaEk4gi
-	 x28Ix2XrHeo/ZtEcJHDNAnaWVStwv5AI9SszoA8UzCd8COeS3198lXAx0L3B1K3r+B
-	 TQ+k/bMXOvtGD/pg/aMhB7xFdwHTx8gyoztsoV98=
-From: Jia He <justin.he@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>
-Cc: nd@arm.com,
-	Jia He <justin.he@arm.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
+	id 1xaZkk-00000005zm7-086V;
+	Mon, 07 Dec 2026 14:31:42 +0000
+Received: from mail-southcentralusazlp170120001.outbound.protection.outlook.com ([2a01:111:f403:c10d::1] helo=SN4PR2101CU001.outbound.protection.outlook.com)
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xaZkh-00000005zkp-3Fon;
+	Mon, 07 Dec 2026 14:31:40 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=iJXpTaGNEC9vFc5V9Y5sZ4yfDFc71NjWVpLZR+KlEtkqamWT8uWdh2cC6vejenPHFreIjwxSwe5T1MXPSMV17prq0VTJgaUAc0RFUx25QdABU9Pm5R6yzZ95FXTefipe+EmelW406eYWfSdopqU8vFVVR1gsYhIMoakM33kKNuFlSk9qeNgW817L/XVnu//8Klep0KmAlo5Wtmx3usyddoOZcdjLiCG69IxMYuukQl1uMsxCgql0b22QA9725jmU/tEfpn+7v0TTR0+KJ0knh9lEOym3OKwsYZLYHCrLoQTFddKlg7UDIhVDukY3uzlolggPEjlOtzbhMNlaLsJWQA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=aoAZgYhZGACTPxVRQ/cOAbqQdh/jbtT/nRVUlLe33Mg=;
+ b=naJckR1WWKfFOTim9ZXJ/x1uWwZShEtBKVkRV8UWE1N35OzyUasHjq71KzbGYvcbY6mdF/yXJLin/A7S2YH8qMhjAgXaUm/UtZllCjryashmLR+HRAjN3rHGBxlSxxHz/3P44nv507bFNLKzUSZqROS/pudetUraj9HkyLrxW7FLk20wBPoZWRuaG2jCUMdHgC1bUsrIEXqELOWG/gmyDK1u6M9y9sCCteRRMWwa1xbuYN+s7mcXCg/l2aBPGbk7cRmt97TPqMrnPtcROCA2hbBn6p9ENAx3f5yEIa9IQtxYPetLcp5fsiNZ4diVbpLe3DsvW2Y+l8sLhi74kgi4ow==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=aoAZgYhZGACTPxVRQ/cOAbqQdh/jbtT/nRVUlLe33Mg=;
+ b=jdkldTERDZ0Ln+pP109Q1WuPa0ovC2PF66Ca/PV3/C5E8kAnWmQ+zDJ5k7Il9m3fZtGRILYktd2okZMAVP5usDYhxKanfl3yJYzBpaXQ9wyRX6CakI2l1NSU82YfNojpPxRJ4mSO925qnADSHZihKgSi2aE+z/Tn9LhxtBQpevW4P31kZC9tZtWlZBog2hhlJZTGzyTjMmtVaHNahFq+9gsn48Qf5AIPIXC5FmVH/xSGfc1r/MCH8lS88x5AOcCYXfjiRyBK+aMx4mqYwDRmqRjObuPKtU69PgOBKA2mpJca6xHB8+1loME5dqc8YrQe3Mr5n3E3TFeEpuUHOSrdwg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by IA4PR12MB176581.namprd12.prod.outlook.com
+ (2603:10b6:207:141::18) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 14:31:32 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 14:31:31 +0000
+Date: Mon, 7 Dec 2026 10:31:30 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Cc: Alexandre Ghiti <alex@ghiti.fr>, Albert Ou <aou@eecs.berkeley.edu>,
+	Ard Biesheuvel <ardb@kernel.org>,
 	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Dan Carpenter <dan@pereq.eu>,
-	Yao Yuan <yaoyuan@linux.alibaba.com>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH v4 3/3] KVM: selftests: arm64: Test pre-first-run KVM_PRE_FAULT_MEMORY and KVM_SET_VCPU_EVENTS
-Date: Mon,  7 Dec 2026 14:28:51 +0000
-Message-Id: <20261207142851.3709151-4-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261207142851.3709151-1-justin.he@arm.com>
-References: <20261207142851.3709151-1-justin.he@arm.com>
+	Jonathan Corbet <corbet@lwn.net>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	Justin Stitt <justinstitt@google.com>,
+	linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
+	linux-efi@vger.kernel.org, linux-riscv@lists.infradead.org,
+	llvm@lists.linux.dev, Mark Rutland <mark.rutland@arm.com>,
+	Bill Wendling <morbo@google.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Will Deacon <will@kernel.org>, linux-integrity@vger.kernel.org,
+	patches@lists.linux.dev,
+	Piotr =?utf-8?B?S3LDs2w=?= <piotr.krol@3mdeb.com>,
+	Ross Philipson <ross.philipson@gmail.com>
+Subject: Re: [PATCH v3 02/11] efi/libstub: Use free_addr/size as the arg to
+ handle_kernel_image
+Message-ID: <20261207143130.GA17448@nvidia.com>
+References: <0-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+ <2-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+ <20261202114138.000076af@oss.qualcomm.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202114138.000076af@oss.qualcomm.com>
+X-ClientProxiedBy: YT1PR01CA0086.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:2d::25) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|IA4PR12MB176581:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5a4722fb-852a-40b2-4aed-08df546ec9ae
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|11063799006|4143699003|261009223027099003|261021135927099003|261021123027099003|261021121427099003|261021133027099003|261021130227099003|22082099003|18002099003|56012099006|261102123227099003|261026121527099003|261026130827099003|261022113327099003|261022115727099003|261026135527099003|261026140227099003|261022075727099003|261028144727099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: fx6x8hKCsVf3qABgwnc3Pxiu1CjS+sKUN1Gr+T/0/YauIFJuupbhM66ul7+nlNYvanRci1y9/2Ba9X1sQ/ybzY2NRer5v+q9weWlefNiDT7E8NHKvUMT0W22hEYktCbY9BHd4MIbHHgzW0H9PDO/Kb2Jgd8IaTGLUt7wK7HV6qq/UaY8XY3L0FJrNsq2qXuoSk6LzGdibKrdaJBzn3UoxiaDdv8gk8HfIrLQ0uB03hir4HCBFCXFTCquAIWeeFiGASIG687kUMhNH6xC/Y4G1fPymntHn46WEQhyCqBOqjqVD6khpr9JucKBAZhhixt9SpAILVBoXbrHv5liYerWK7+i9SJKvfxK581dYTwhEj4YrXO9THD/199pI00TxpQ+buC0IJqGT7rT3l2D7DHof8c+0FeVqluHjx8ivCP1pazpdZYHBANih+80HoJbnqm9w44p/6kMms1bZrywoZ6c2+2r2Cxi9Byz6JjM+WgSPCUyrMXCKsEf/N0G78gPlrONdkgTly5z96EAzV9ouQ8vRgnsYwgZjJgiYSleSzq4xchClv+uG/d1DERvW5ZalZ4jdd1giXP065Ioq55dgjbiRE6rLj6CQ6Bk/GgDoU7Na3SfrJssubnCkaGycJogIJML+QjCzXYIRQQffvsrxb0c6Su+HcBvPxm8GJnWO2g69Yk=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(11063799006)(4143699003)(261009223027099003)(261021135927099003)(261021123027099003)(261021121427099003)(261021133027099003)(261021130227099003)(22082099003)(18002099003)(56012099006)(261102123227099003)(261026121527099003)(261026130827099003)(261022113327099003)(261022115727099003)(261026135527099003)(261026140227099003)(261022075727099003)(261028144727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?MokxTsbGNnbHqX5jE7zwSYAx0/S7ozyaMjyNed0kGaylZ8XrsZlAgVVOo3un?=
+ =?us-ascii?Q?S0IhSk4oubkzS/MZJBSu89JIgXq2fM8+n/KW9tEdPJwkvAZOtUuGwWwXeKE/?=
+ =?us-ascii?Q?NRrcsM8GIf2RoLmeo763SYr+LB79ka4t6sh8kk7+b+pWucEXlWiCKBwjoZSO?=
+ =?us-ascii?Q?ImxRAqnGJM81s4pMpk9t9tl9BKNuYLLAxG9m9hZkWpu5A3tpEogiE9xOFMgn?=
+ =?us-ascii?Q?/gWqHM4I+B6Q+/dq1X9PCwoQtv8Zed0KrSd3usf6C8q0r8G7jGtZKOwlvE+J?=
+ =?us-ascii?Q?Zfd9iIquIp9Zkc0awBL4+TIox4cu0j7k+guuF8LghgqxrAMwHp6vKtXAXe6R?=
+ =?us-ascii?Q?bjyTE5tpl+HcJ65K+UDsyASzr0jkwNOrjLQlq9SWP/GCSgOVtMKjrJdTY13Q?=
+ =?us-ascii?Q?Vu0srXUqku7x5t9j8TLnRglx5uo2cJclUgXBovv4df/QcC43moZv4Z2mKvRY?=
+ =?us-ascii?Q?jiGIs2xz7+z9dV89Rh9GvVlAEYAw/stP7MG9AIOb7V0ZcyZ/Oss+yk864vUU?=
+ =?us-ascii?Q?kCNjf3/5qQYldIVD0I8mv5pKD0d93FvREBeGBlOoI0S9n+UOPVacBcr1OEZD?=
+ =?us-ascii?Q?ujobFMOrmP5hT19uYHmHG7C9N1C+hkIKS+zHXXbZx9AwmkeN9pGXzi4e1FNT?=
+ =?us-ascii?Q?Dc28UywPTvPoVw69EI0a91GpOO0Bk/SL9wDNBqG502BdcQNS/eICL3jDSmtR?=
+ =?us-ascii?Q?OuuvV5fjLgAeAb0iw4B0b3tTnbM23KHE1ulbQlGzLbeaXeTCX6jkICygREQe?=
+ =?us-ascii?Q?HXfPSlf4ZYNzltDiubn+xZQKrOTqrck5Dk+boappLjhV5/yg+ErqTamqSO/S?=
+ =?us-ascii?Q?jqYiq5m3dDcelFE6WnlMkQd6/IKjlDBakke2TZ19C3BX6IPqrwbJZVgcMwTH?=
+ =?us-ascii?Q?pfXHnZIvBJvD2YKgC56P33tFuOYV4iB00R8MZxYUMpuTQf28XLqTHf3Vm1G2?=
+ =?us-ascii?Q?kBqQRJ2oSzPWumXx9iEkw/APGTECxHjTAskUk6cHwSUKy5ei1ecE/HzS16qr?=
+ =?us-ascii?Q?VVDGCX15xSbXCGjOnGmwTe2JXt/KPxNe6tkMxjraNjZIvXq8fN+4PRLTnEFb?=
+ =?us-ascii?Q?up349v1fhvM604QAeRJZpauBRhkEcCQ1MFpnSR/RW58JhH+itIhKfJlbjPOD?=
+ =?us-ascii?Q?UR2JF5Fl2LJjevMOW87L3UEJX+avtIZ7ZgAa6tDow4J3YUL6LzUHQiSdBQa6?=
+ =?us-ascii?Q?VsSz6tCLsZufyXSqMKWatAMm61swXHSNQ6M3LDl9qyRukn+ccnLpBz6HibIO?=
+ =?us-ascii?Q?JnO7qYCpxWT2OyulMWnAjz9SyUnknLdS2VTJ6jIKliy2ugm7H+FYatn4lKLu?=
+ =?us-ascii?Q?w3ijefLHSGASCVN35eyKnhuc77R/g/5x97Q6qdRC6IpHLN5ZrG1WbiSSFieQ?=
+ =?us-ascii?Q?EgMvqil2UAJN4qV5Jh+Acx5Om73Pk2MloJ6fG+6i0dGvkwNP646DKkDPUYmP?=
+ =?us-ascii?Q?15o6EcPw3mREW6NWugn3vHnLVsH/n/jkNe1XMPLWvYfmlYYAp2sZNJTrmpIP?=
+ =?us-ascii?Q?lGtU34E/WXZVOdtEQKf+1OsGN+EcWAs/Tmt98jsfMET523yv2wpRvP1ZQMSR?=
+ =?us-ascii?Q?ZB7H3O/RIjfXzhoYcH/ZHmrgQ7kwCVHlIoTkUe2Z3ufTmpI62G9zJint2xCn?=
+ =?us-ascii?Q?G5RD9m4EjYKMcc/0yvq8vtludImapngAtLqMx+gk76sofbVH1HIvzZhtfU+h?=
+ =?us-ascii?Q?6+aWxLi3u25A2K4YgtGmk7f8tz1XVA27OT3Ubi1ZCUu10lIC?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5a4722fb-852a-40b2-4aed-08df546ec9ae
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 14:31:31.8106
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: H/3wGJK6dlkxOyagWCzLj84Bopm1laYiMGix4Iuj0yIRwTMcS4RIna+juwTYPFNB
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB176581
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_062932_388163_82112797 
-X-CRM114-Status: GOOD (  25.15  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261207_063139_817413_4C8BE948 
+X-CRM114-Status: GOOD (  11.49  )
+X-Spam-Score: -2.4 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,517 +153,44 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Extend nv_pre_fault_memory_test to exercise KVM_PRE_FAULT_MEMORY and
-KVM_SET_VCPU_EVENTS before the first KVM_RUN.
+On Wed, Dec 02, 2026 at 11:41:38AM -0800, Jonathan Cameron wrote:
+> > +static void efi_kaslr_copy_kernel(unsigned long image_addr,
+> > +				  unsigned long *free_addr,
+> > +				  unsigned long *free_size,
+> > +				  const struct efi_image_info **image_info)
+> > +{
+> > +	unsigned long kernel_base	= efistub_kernel_base(*image_info);
+> > +	unsigned long kernel_size	= efistub_kernel_size(*image_info);
+> > +	unsigned long kernel_codesize	= efistub_kernel_codesize(*image_info);
+> > +	unsigned long kernel_memsize	= efistub_kernel_memsize(*image_info);
+> > +
+> > +	memcpy((void *)image_addr, (void *)kernel_base, kernel_size);
+> > +	*free_addr = image_addr;
+> > +	*free_size = kernel_memsize;
+> 
+> This feels like it's in slightly the wrong place.  The allocation
+> was what made these necessary to free not the copy.
 
-Without EL2:
-1. immediate_exit on the first KVM_RUN after pre-faulting.
-2. Pre-faulting fails with -EPERM before SVE finalisation and succeeds
-   after KVM_ARM_VCPU_FINALIZE.
-3. Moving the vCPU between two threads around its first run.
+I put it here to avoid duplication, the copy is mandatory because of
+the allocation, and image_addr/kernel_allocsize is always the size of
+the allocation.
 
-With EL2:
-1. ID_AA64MMFR4_EL1.NV_frac=0 with HCR_EL2.NV=1 at EL1h (verifies
-   HCR_EL2.NV is masked RES0 during pre-faulting and no NULL vncr_tlb
-   dereference occurs on the first KVM_RUN).
-2. Pre-first-run KVM_SET_VCPU_EVENTS: all-zero events do not trigger
-   early init, while SEA injection with NV_frac=0 and RAS hidden masks
-   HCR_EL2.{NV,TEA} RES0, commits the SEA to EL1, and runs the EL1
-   handler on the first KVM_RUN.
-3. Thread handoff as above.
+Probably the function name is just misleading, I called it copy_kernel
+but it is really 'finish full allocation'
 
-Signed-off-by: Jia He <justin.he@arm.com>
----
- .../kvm/arm64/nv_pre_fault_memory_test.c      | 416 ++++++++++++++++--
- 1 file changed, 376 insertions(+), 40 deletions(-)
+> Could we set those two just before calling this copy function?
+> Means duplicating these two lines which isn't ideal.
 
-diff --git a/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c b/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c
-index 09c1db303856..00a669897df7 100644
---- a/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c
-+++ b/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c
-@@ -1,15 +1,13 @@
- // SPDX-License-Identifier: GPL-2.0-only
- /*
-- * nv_pre_fault_memory_test - Test KVM_PRE_FAULT_MEMORY on a vCPU whose
-- * last-run context is nested.
-- *
-- * The guest enters vEL2, sets up its EL2 translation configuration into the
-- * real EL1 registers then ERETs to vEL1 and exits to userspace so its vCPU
-- * last-run context is nested backed by a shadow stage 2 MMU.
-- *
-- * Assert that pre-faulting ignores that and targets the canonical stage-2
-- * page tables only.
-+ * nv_pre_fault_memory_test - Test KVM_PRE_FAULT_MEMORY on arm64 before the
-+ * first KVM_RUN, across vCPU thread changes, and, with nested virtualisation,
-+ * from a live nested context.
-  */
-+#include <pthread.h>
-+#include <sched.h>
-+
-+#include "kvm_syscalls.h"
- #include "kvm_util.h"
- #include "processor.h"
- #include "test_util.h"
-@@ -22,18 +20,30 @@
- #define TEST_MEM_SIZE		SZ_2M
- #define TEST_MEM_GPA		SZ_1G
- 
-+static void guest_el1_touch_and_done(void)
-+{
-+	u64 offset;
-+
-+	GUEST_ASSERT_EQ(get_current_el(), 1);
-+
-+	for (offset = 0; offset < TEST_MEM_SIZE; offset += SZ_4K)
-+		READ_ONCE(*(u64 *)(TEST_MEM_GPA + offset));
-+
-+	GUEST_DONE();
-+}
-+
- static void guest_el1_code(void)
- {
- 	u64 offset;
- 
- 	GUEST_ASSERT_EQ(get_current_el(), 1);
- 
--	/* Exit to userspace with the vEL1 (nested) context live. */
-+	/* Exit to userspace (in vEL1 when running nested). */
- 	GUEST_SYNC(1);
- 
- 	/*
--	 * Touch the prefaulted range. vstage-2 is disabled, so the shadow
--	 * stage-2 is a 1:1 view of the canonical IPA space.
-+	 * Touch the prefaulted range. When nested, vstage-2 is disabled, so
-+	 * the shadow stage-2 is a 1:1 view of the canonical IPA space.
- 	 */
- 	for (offset = 0; offset < TEST_MEM_SIZE; offset += SZ_4K)
- 		READ_ONCE(*(u64 *)(TEST_MEM_GPA + offset));
-@@ -97,22 +107,56 @@ static void pre_fault(struct kvm_vcpu *vcpu, u64 gpa, u64 size)
- 	TEST_ASSERT_EQ(range.size, 0);
- }
- 
--int main(void)
-+static void expect_ucall_sync(struct kvm_vcpu *vcpu, u64 expected)
-+{
-+	struct ucall uc;
-+
-+	switch (get_ucall(vcpu, &uc)) {
-+	case UCALL_SYNC:
-+		TEST_ASSERT_EQ(uc.args[1], expected);
-+		break;
-+	case UCALL_ABORT:
-+		REPORT_GUEST_ASSERT(uc);
-+		break;
-+	default:
-+		TEST_FAIL("Unhandled ucall: %ld", uc.cmd);
-+	}
-+}
-+
-+static void expect_ucall_done(struct kvm_vcpu *vcpu)
-+{
-+	struct ucall uc;
-+
-+	switch (get_ucall(vcpu, &uc)) {
-+	case UCALL_DONE:
-+		break;
-+	case UCALL_ABORT:
-+		REPORT_GUEST_ASSERT(uc);
-+		break;
-+	default:
-+		TEST_FAIL("Unhandled ucall: %ld", uc.cmd);
-+	}
-+}
-+
-+static struct kvm_vm *setup_test_vm(bool has_el2, bool has_sve,
-+				    void *guest_fn, struct kvm_vcpu **vcpu_out)
- {
- 	struct kvm_vcpu_init init;
- 	struct kvm_vcpu *vcpu;
- 	struct kvm_vm *vm;
--	struct ucall uc;
- 	u64 npages;
- 
--	TEST_REQUIRE(test_supports_el2());
--	TEST_REQUIRE(kvm_check_cap(KVM_CAP_PRE_FAULT_MEMORY));
--
- 	vm = vm_create(1);
- 
- 	kvm_get_default_vcpu_target(vm, &init);
--	init.features[0] |= BIT(KVM_ARM_VCPU_HAS_EL2);
--	vcpu = aarch64_vcpu_add(vm, 0, &init, guest_code);
-+	if (has_el2)
-+		init.features[0] |= BIT(KVM_ARM_VCPU_HAS_EL2);
-+	else
-+		init.features[0] &= ~BIT(KVM_ARM_VCPU_HAS_EL2);
-+	if (has_sve)
-+		init.features[0] |= BIT(KVM_ARM_VCPU_SVE);
-+
-+	vcpu = aarch64_vcpu_add(vm, 0, &init, guest_fn);
- 	kvm_arch_vm_finalize_vcpus(vm);
- 
- 	npages = TEST_MEM_SIZE / vm->page_size;
-@@ -120,39 +164,331 @@ int main(void)
- 				    TEST_MEM_SLOT, npages, 0);
- 	virt_map(vm, TEST_MEM_GPA, TEST_MEM_GPA, npages);
- 
-+	*vcpu_out = vcpu;
-+	return vm;
-+}
-+
-+static void test_nested_post_run_pre_fault(void)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+
-+	pr_info("Testing post-run pre-fault from nested vEL1 context\n");
-+	vm = setup_test_vm(true, false, guest_code, &vcpu);
-+
- 	/* Run the guest until it has ERET'd from vEL2 to vEL1. */
- 	vcpu_run(vcpu);
--	switch (get_ucall(vcpu, &uc)) {
--	case UCALL_SYNC:
--		TEST_ASSERT_EQ(uc.args[1], 1);
--		break;
--	case UCALL_ABORT:
--		REPORT_GUEST_ASSERT(uc);
--		break;
--	default:
--		TEST_FAIL("Unhandled ucall: %ld", uc.cmd);
--	}
-+	expect_ucall_sync(vcpu, 1);
- 
- 	/*
- 	 * The vCPU's last-run context is vEL1, so its hw_mmu is a shadow
--	 * stage-2 MMU.
--	 *
--	 * Pre-faulting must ignore that and populate the canonical stage-2.
-+	 * stage-2 MMU. Pre-faulting must ignore that and populate the
-+	 * canonical stage-2.
- 	 */
- 	pre_fault(vcpu, TEST_MEM_GPA, TEST_MEM_SIZE);
- 
- 	/* Resume at vEL1 and touch the prefaulted range. */
- 	vcpu_run(vcpu);
--	switch (get_ucall(vcpu, &uc)) {
--	case UCALL_DONE:
--		break;
--	case UCALL_ABORT:
--		REPORT_GUEST_ASSERT(uc);
--		break;
--	default:
--		TEST_FAIL("Unhandled ucall: %ld", uc.cmd);
-+	expect_ucall_done(vcpu);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+/* Copy the EL2 S1 configuration into the EL1 sysregs for vEL1. */
-+static void copy_el2_sysregs_to_el1(struct kvm_vcpu *vcpu)
-+{
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_SCTLR_EL1),
-+		     vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_SCTLR_EL2)));
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_TCR_EL1),
-+		     vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_TCR_EL2)));
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_TTBR0_EL1),
-+		     vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_TTBR0_EL2)));
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_MAIR_EL1),
-+		     vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_MAIR_EL2)));
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_CPACR_EL1), 3ULL << 20);
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_VBAR_EL1),
-+		     vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_VBAR_EL2)));
-+	vcpu_set_reg(vcpu, ARM64_CORE_REG(sp_el1),
-+		     vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_SP_EL2)));
-+}
-+
-+/*
-+ * Pre-fault before the first KVM_RUN with ID_AA64MMFR4_EL1.NV_frac == 0
-+ * (no vncr_tlb) and HCR_EL2.NV=1 at EL1h. Early vCPU initialisation during
-+ * pre-faulting finalises sysreg_masks (masking HCR_EL2.NV RES0) before
-+ * vcpu_load(), avoiding the NULL vncr_tlb dereference on the first KVM_RUN.
-+ */
-+static void test_pre_first_run_no_nv2(void)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	u64 val;
-+
-+	pr_info("Testing pre-first-run pre-fault with NV_frac=0 and HCR_EL2.NV=1\n");
-+	vm = setup_test_vm(true, false, guest_el1_touch_and_done, &vcpu);
-+
-+	copy_el2_sysregs_to_el1(vcpu);
-+
-+	val = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ID_AA64MMFR4_EL1));
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ID_AA64MMFR4_EL1),
-+		     val & ~ID_AA64MMFR4_EL1_NV_frac);
-+
-+	val = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_HCR_EL2));
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_HCR_EL2),
-+		     (val & ~HCR_EL2_TGE) | HCR_EL2_NV | HCR_EL2_RW);
-+	vcpu_set_reg(vcpu, ARM64_CORE_REG(regs.pstate),
-+		     PSR_MODE_EL1h | PSR_F_BIT | PSR_I_BIT | PSR_A_BIT | PSR_D_BIT);
-+
-+	pre_fault(vcpu, TEST_MEM_GPA, TEST_MEM_SIZE);
-+
-+	val = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_HCR_EL2));
-+	TEST_ASSERT(!(val & HCR_EL2_NV),
-+		    "Expected HCR_EL2.NV to be masked RES0 after pre-fault, got 0x%lx",
-+		    val);
-+
-+	vcpu_run(vcpu);
-+	expect_ucall_done(vcpu);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+struct handoff_args {
-+	struct kvm_vcpu *vcpu;
-+	int cpu;
-+};
-+
-+static void *first_run_worker(void *arg)
-+{
-+	struct handoff_args *h = arg;
-+
-+	if (h->cpu >= 0)
-+		pin_self_to_cpu(h->cpu);
-+	pre_fault(h->vcpu, TEST_MEM_GPA + SZ_1M, TEST_MEM_SIZE - SZ_1M);
-+
-+	vcpu_run(h->vcpu);
-+	expect_ucall_sync(h->vcpu, 1);
-+	return NULL;
-+}
-+
-+/*
-+ * Pre-fault in the main thread, then pre-fault and run the vCPU for the
-+ * first time in a worker thread, then pre-fault and run it again in the
-+ * main thread. vcpu->pid changes on both KVM_RUN calls: from NULL to the
-+ * worker, then from the worker to the main thread. If at least two CPUs
-+ * are available, the two threads are pinned to different CPUs.
-+ */
-+static void test_thread_handoff(bool has_el2)
-+{
-+	struct handoff_args h = { .cpu = -1 };
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	cpu_set_t allowed;
-+	int cpu, cpu0 = -1;
-+	pthread_t thr;
-+
-+	pr_info("Testing pre-fault across a thread handoff (%s vCPU)\n",
-+		has_el2 ? "EL2" : "EL1");
-+
-+	CPU_ZERO(&allowed);
-+	kvm_pthread_getaffinity(pthread_self(), &allowed);
-+	for (cpu = 0; cpu < CPU_SETSIZE; cpu++) {
-+		if (!CPU_ISSET(cpu, &allowed))
-+			continue;
-+		if (cpu0 < 0) {
-+			cpu0 = cpu;
-+		} else {
-+			h.cpu = cpu;
-+			break;
-+		}
-+	}
-+	if (h.cpu < 0)
-+		pr_info("Only one CPU available, not testing CPU migration\n");
-+
-+	if (cpu0 >= 0)
-+		pin_self_to_cpu(cpu0);
-+	vm = setup_test_vm(has_el2, false,
-+			   has_el2 ? guest_code : guest_el1_code, &vcpu);
-+	pre_fault(vcpu, TEST_MEM_GPA, SZ_1M);
-+
-+	h.vcpu = vcpu;
-+	kvm_pthread_create(&thr, NULL, first_run_worker, &h);
-+	kvm_pthread_join(thr, NULL);
-+
-+	pre_fault(vcpu, TEST_MEM_GPA, TEST_MEM_SIZE);
-+	vcpu_run(vcpu);
-+	expect_ucall_done(vcpu);
-+
-+	kvm_pthread_setaffinity(pthread_self(), &allowed);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+static void test_pre_first_run_el1(void)
-+{
-+	int feature = KVM_ARM_VCPU_SVE;
-+	size_t page_size = getpagesize();
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	int ret;
-+
-+	pr_info("Testing pre-fault, then immediate_exit on the first KVM_RUN\n");
-+	vm = setup_test_vm(false, false, guest_el1_touch_and_done, &vcpu);
-+	pre_fault(vcpu, TEST_MEM_GPA, page_size);
-+
-+	vcpu->run->immediate_exit = 1;
-+	ret = __vcpu_run(vcpu);
-+	TEST_ASSERT(ret == -1 && errno == EINTR,
-+		    "Expected -EINTR on immediate_exit, got ret=%d errno=%d",
-+		    ret, errno);
-+	vcpu->run->immediate_exit = 0;
-+
-+	pre_fault(vcpu, TEST_MEM_GPA, TEST_MEM_SIZE);
-+	vcpu_run(vcpu);
-+	expect_ucall_done(vcpu);
-+	kvm_vm_free(vm);
-+
-+	if (!kvm_check_cap(KVM_CAP_ARM_SVE)) {
-+		pr_info("SVE not supported, skipping SVE finalisation test\n");
-+		return;
-+	}
-+
-+	pr_info("Testing pre-fault before and after SVE finalisation\n");
-+	vm = setup_test_vm(false, true, guest_el1_touch_and_done, &vcpu);
-+	{
-+		struct kvm_pre_fault_memory range = {
-+			.gpa = TEST_MEM_GPA,
-+			.size = page_size,
-+		};
-+
-+		ret = __vcpu_ioctl(vcpu, KVM_PRE_FAULT_MEMORY, &range);
-+		TEST_ASSERT(ret == -1 && errno == EPERM,
-+			    "Expected -EPERM before SVE finalisation, got ret=%d errno=%d",
-+			    ret, errno);
- 	}
- 
-+	vcpu_ioctl(vcpu, KVM_ARM_VCPU_FINALIZE, &feature);
-+	pre_fault(vcpu, TEST_MEM_GPA, page_size);
-+	pre_fault(vcpu, TEST_MEM_GPA + page_size, page_size);
-+	vcpu_run(vcpu);
-+	expect_ucall_done(vcpu);
-+	kvm_vm_free(vm);
-+}
-+
-+static void sea_el1_handler(struct ex_regs *regs)
-+{
-+	u64 esr = read_sysreg(esr_el1);
-+
-+	GUEST_ASSERT_EQ(get_current_el(), 1);
-+	GUEST_ASSERT_EQ(ESR_ELx_EC(esr), ESR_ELx_EC_DABT_CUR);
-+	GUEST_ASSERT_EQ(esr & ESR_ELx_FSC, ESR_ELx_FSC_EXTABT);
-+	GUEST_SYNC(2);
-+}
-+
-+/*
-+ * Verify pre-first-run KVM_SET_VCPU_EVENTS on an EL2 vCPU: all-zero events
-+ * are a no-op, while SEA injection runs early init so that raw HCR_EL2.NV
-+ * (with NV_frac=0) and HCR_EL2.TEA (with RAS hidden) are masked RES0 before
-+ * routing.
-+ */
-+static void test_pre_first_run_set_events(void)
-+{
-+	struct kvm_vcpu_events events = { };
-+	u64 vbar_el1, esr_el2_before, val;
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+
-+	pr_info("Testing pre-first-run KVM_SET_VCPU_EVENTS on EL2 vCPU\n");
-+	vm = setup_test_vm(true, false, guest_el1_touch_and_done, &vcpu);
-+
-+	vm_init_descriptor_tables(vm);
-+	vcpu_init_descriptor_tables(vcpu);
-+	vm_install_sync_handler(vm, VECTOR_SYNC_CURRENT, ESR_ELx_EC_DABT_CUR,
-+				sea_el1_handler);
-+
-+	copy_el2_sysregs_to_el1(vcpu);
-+	vbar_el1 = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_VBAR_EL1));
-+
-+	val = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ID_AA64MMFR4_EL1));
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ID_AA64MMFR4_EL1),
-+		     val & ~ID_AA64MMFR4_EL1_NV_frac);
-+
-+	val = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_HCR_EL2));
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_HCR_EL2),
-+		     (val & ~HCR_EL2_TGE) | HCR_EL2_NV | HCR_EL2_RW);
-+	vcpu_set_reg(vcpu, ARM64_CORE_REG(regs.pstate),
-+		     PSR_MODE_EL1h | PSR_F_BIT | PSR_I_BIT | PSR_A_BIT | PSR_D_BIT);
-+
-+	/* All-zero events must not trigger early init or finalise sysreg masks. */
-+	vcpu_ioctl(vcpu, KVM_SET_VCPU_EVENTS, &events);
-+	val = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_HCR_EL2));
-+	TEST_ASSERT(val & HCR_EL2_NV,
-+		    "All-zero KVM_SET_VCPU_EVENTS should not finalise sysreg masks");
-+
-+	/* Hide RAS and set raw HCR_EL2.TEA=1; early init must mask TEA RES0. */
-+	val = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ID_AA64PFR0_EL1));
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ID_AA64PFR0_EL1),
-+		     val & ~ID_AA64PFR0_EL1_RAS);
-+	val = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_HCR_EL2));
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_HCR_EL2), val | HCR_EL2_TEA);
-+	val = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_HCR_EL2));
-+	TEST_ASSERT(val & HCR_EL2_TEA,
-+		    "Expected raw HCR_EL2.TEA=1 before KVM_SET_VCPU_EVENTS, got 0x%lx",
-+		    val);
-+
-+	esr_el2_before = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ESR_EL2));
-+
-+	events.exception.ext_dabt_pending = 1;
-+	vcpu_ioctl(vcpu, KVM_SET_VCPU_EVENTS, &events);
-+
-+	val = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_HCR_EL2));
-+	TEST_ASSERT(!(val & (HCR_EL2_NV | HCR_EL2_TEA)),
-+		    "Expected HCR_EL2.{NV,TEA} to be masked RES0, got 0x%lx", val);
-+
-+	val = vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pstate));
-+	TEST_ASSERT_EQ(val & PSR_MODE_MASK, PSR_MODE_EL1h);
-+
-+	val = vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pc));
-+	TEST_ASSERT_EQ(val, vbar_el1 + 0x200);
-+
-+	val = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ESR_EL1));
-+	TEST_ASSERT_EQ(ESR_ELx_EC(val), ESR_ELx_EC_DABT_CUR);
-+	TEST_ASSERT_EQ(val & ESR_ELx_FSC, ESR_ELx_FSC_EXTABT);
-+
-+	val = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ESR_EL2));
-+	TEST_ASSERT_EQ(val, esr_el2_before);
-+
-+	/* Verify the first KVM_RUN executes the EL1 SEA handler without oops. */
-+	vcpu_run(vcpu);
-+	expect_ucall_sync(vcpu, 2);
-+
- 	kvm_vm_free(vm);
-+}
-+
-+int main(void)
-+{
-+	bool has_prefault = kvm_check_cap(KVM_CAP_PRE_FAULT_MEMORY);
-+	bool has_el2 = test_supports_el2();
-+
-+	TEST_REQUIRE(has_prefault || has_el2);
-+
-+	if (has_prefault) {
-+		test_pre_first_run_el1();
-+		test_thread_handoff(false);
-+	} else {
-+		pr_info("KVM_CAP_PRE_FAULT_MEMORY not supported, skipping pre-fault tests\n");
-+	}
-+
-+	if (!has_el2) {
-+		pr_info("EL2 not supported, skipping nested tests\n");
-+		return 0;
-+	}
-+
-+	test_pre_first_run_set_events();
-+	if (has_prefault) {
-+		test_nested_post_run_pre_fault();
-+		test_pre_first_run_no_nv2();
-+		test_thread_handoff(true);
-+	}
-+
- 	return 0;
- }
--- 
-2.34.1
+Yes, and yes.
 
+I'd rather leave it than duplicate
+
+Jason
 
