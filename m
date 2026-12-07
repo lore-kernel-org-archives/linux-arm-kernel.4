@@ -2,85 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C719A606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 02:58:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDAEE606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 03:01:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CguxMXsh;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=6sXQ+7LE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bh5VTOB2;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=RqOgvFrC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=u77m773gvHokvEJ6A02828IktzB5TPROXgoSMaXZ0zA=; b=CguxMXsh4Qh/sx
-	/lq5K3ZUUEHSRDvpApeqYTnDixtI/dPvGrGRPL/Lgnd6IP0OSSDbdsVnO1t3bIq8CqUrkqidmje4U
-	YFhS9Vbp3fKG4A8jzaGLbTCgyTLTgux4a04/76rDgmcdWljUApU/HQsZvDeBAFpokCCrebxZc6Gh2
-	0DUgDHDq1ibHJzqh4zBEOwUoYxSperp/yAxZ04GrP1Vu0w5MptdXfl9iIMsZEPTTdCyTGolDKOHoU
-	e/SyTxwep2hRjjd5ZGsplbBMgYhsmrVv8J1rZfSDW55KInp/11Z2GDeoWpZiTit+cIWAz755FZ8ko
-	1HEjJ4/mFk1pfnt/paUA==;
+	Content-Type:In-Reply-To:From:References:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From
+	:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=eQQq9yQtz0zY+beAI/ZdfWP5v/X4myYaLbiCg7dKbAM=; b=bh5VTOB2wcQW9Z
+	84S8ucSglvK9bmzVVXa9zopJflHJ6IqcQlc02CGXge8DKRnEBSuvdZY8fA2q2pzfMiONABzDwjb9Z
+	3qP0HgzFEn0wa/+FmTZGhgo0Pw96XD2VKCXHBugN9Pf/5RrRq8ZKWQBBOJ7zc49cx0IOMr+1jlkfd
+	Jmx3nKtnw6RzERy/RtpSd1i3Lq7i8YXq5xp77QVCCXsMjbUHk6Gij/zgOVscuTxPmDq+F7q9NQyIt
+	kLYfKlrOQBy3KpCozojJoeNDg9VY2KT1iKarOgjHaSy5GVe9jE+TQeF6bkKgUR5ra4BQah+iYfKXe
+	kuh4CXpKwe60zd8asVmQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaOvp-00000004U9y-1sVR;
-	Mon, 07 Dec 2026 02:58:25 +0000
-Received: from canpmsgout12.his.huawei.com ([113.46.200.227])
+	id 1xaOyr-00000004UTl-2wWU;
+	Mon, 07 Dec 2026 03:01:34 +0000
+Received: from canpmsgout11.his.huawei.com ([113.46.200.226])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaOvl-00000004U8M-1BVa
+	id 1xaOym-00000004URr-3gLg
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 02:58:23 +0000
+	Mon, 07 Dec 2026 03:01:30 +0000
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=u77m773gvHokvEJ6A02828IktzB5TPROXgoSMaXZ0zA=;
-	b=6sXQ+7LEfRsSjylla4gfuUgg0fm8goZ1fkaBSR6QHfeSdTWxQUEkwCd54wNxNu90JHj6mnI8B
-	XDz4nDEG1irDafZnNuvKzJrN12qeavBOrdFXXiDhw/+7jomevFGMKN0xj5Iqz6xu2CBAsmMUmRp
-	yqEa6nyyyr79amrw2R5CMOY=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
-	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jjRbW2mmVznTWt;
-	Mon,  7 Dec 2026 10:57:27 +0800 (CST)
-Received: from kwepemr100010.china.huawei.com (unknown [7.202.195.125])
-	by mail.maildlp.com (Postfix) with ESMTPS id 92AD440586;
-	Mon,  7 Dec 2026 10:58:09 +0800 (CST)
-Received: from [10.67.120.103] (10.67.120.103) by
- kwepemr100010.china.huawei.com (7.202.195.125) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 7 Dec 2026 10:58:08 +0800
-Message-ID: <3020e83d-0abb-4138-9d22-41e0a326151b@huawei.com>
-Date: Mon, 7 Dec 2026 10:58:07 +0800
+	bh=eQQq9yQtz0zY+beAI/ZdfWP5v/X4myYaLbiCg7dKbAM=;
+	b=RqOgvFrC3JY1hSzB6uwQ5+mZ9j9MKMv9XxUFJ7lk04XlZU4mImEDU/igl7xaM36mZ0J555Isp
+	PXFZ/x7Og2i6zpMZqJb08i9ZW3ZXeszMz8FnwG2JmAkayQHA0wYGTOdhLFAxm/n5virOwrz9acA
+	V94RsdUYeQQfy65U0HGdZkI=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jjRfF0TKLzKm4h;
+	Mon,  7 Dec 2026 10:59:49 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 02D1A4057A;
+	Mon,  7 Dec 2026 11:01:17 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 7 Dec
+ 2026 11:01:16 +0800
+Message-ID: <c338a22f-01ad-4acf-be63-f728f0825879@huawei.com>
+Date: Mon, 7 Dec 2026 11:01:15 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 13/15] KVM: arm64: Add HDBSS buffer size ioctl for
- dirty-bitmap mode
-To: Leonardo Bras <leo.bras@arm.com>
-CC: <maz@kernel.org>, <oupton@kernel.org>, <catalin.marinas@arm.com>,
-	<will@kernel.org>, <corbet@lwn.net>, <pbonzini@redhat.com>,
-	<yuzenghui@huawei.com>, <wangzhou1@hisilicon.com>, <yangjinqian1@huawei.com>,
-	<caijian11@h-partners.com>, <liuyonglong@huawei.com>,
-	<tangchengchang@huawei.com>, <yezhenyu2@huawei.com>, <yubihong@huawei.com>,
-	<linuxarm@huawei.com>, <joey.gouly@arm.com>, <kvmarm@lists.linux.dev>,
-	<kvm@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <seiden@linux.ibm.com>,
-	<suzuki.poulose@arm.com>, <fuad.tabba@linux.dev>, <mark.rutland@arm.com>,
-	<seanjc@google.com>, <rdunlap@infradead.org>, <linux-doc@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <skhan@linuxfoundation.org>
-References: <20260929103655.85107-1-zhengtian10@huawei.com>
- <20260929103655.85107-14-zhengtian10@huawei.com> <auioRICO9Frhk-zT@LeoBrasDK>
- <5a096cca-713a-4449-83dc-c763dc06c085@huawei.com>
- <au30PSHX_UBIIx_Y@LeoBrasDK>
- <0a0952f9-30b3-4799-b3fc-fb871a7f40d8@huawei.com>
- <axGay9W103SJXo7S@LeoBrasDK>
- <ca41596c-5784-4321-8673-748b83a0204e@huawei.com>
- <axKzq_4xl-lky4Hc@LeoBrasDK>
-From: Tian Zheng <zhengtian10@huawei.com>
-In-Reply-To: <axKzq_4xl-lky4Hc@LeoBrasDK>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- kwepemr100010.china.huawei.com (7.202.195.125)
+Subject: Re: [PATCH v4] arm_mpam: resctrl: Use the domain's counter ID
+To: Ben Horgan <ben.horgan@arm.com>, <james.morse@arm.com>,
+	<reinette.chatre@intel.com>, <fenghuay@nvidia.com>, <jic23@kernel.org>,
+	<will@kernel.org>, <tan.shaopeng@jp.fujitsu.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+References: <20261124074552.1701376-1-ruanjinjie@huawei.com>
+ <69a5e5d5-359a-48e3-8473-22741f7ec42b@arm.com>
+ <86e8de33-5699-4cfb-860b-0377fd52f390@huawei.com>
+ <9077d012-1b3e-49ba-8064-d27b0a5a3ae0@arm.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <9077d012-1b3e-49ba-8064-d27b0a5a3ae0@arm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_185822_021453_167A2745 
-X-CRM114-Status: GOOD (  42.09  )
+X-CRM114-CacheID: sfid-20261206_190129_248663_F6388A32 
+X-CRM114-Status: GOOD (  46.25  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -102,293 +89,392 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-On 12/4/2026 8:35 PM, Leonardo Bras wrote:
-> On Fri, Dec 04, 2026 at 06:57:58PM +0800, Tian Zheng wrote:
->>
->>
->> On 12/4/2026 12:37 AM, Leonardo Bras wrote:
->>> On Thu, Dec 03, 2026 at 12:56:57PM +0800, Tian Zheng wrote:
->>>>
->>>>
->>>> On 11/6/2026 11:37 PM, Leonardo Bras wrote:
->>>>> On Fri, Nov 06, 2026 at 06:27:27PM +0800, Tian Zheng wrote:
->>>>>>
->>>>>>
->>>>>> On 11/2/2026 11:12 PM, Leonardo Bras wrote:
->>>>>>> On Tue, Sep 29, 2026 at 06:36:53PM +0800, Tian Zheng wrote:
->>>>>>>> In dirty-bitmap mode, a larger HDBSS buffer lets the guest dirty more
->>>>>>>> pages between VM exits, at the cost of memory. The default of one page
->>>>>>>> per vCPU is a reasonable starting point, so allow userspace to opt
->>>>>>>> into a larger buffer via KVM_CAP_ARM_HDBSS_BUFFER_SIZE.
->>>>>>>>
->>>>>>>> The size is specified in bytes through KVM_ENABLE_CAP and must be a
->>>>>>>> power of two in [PAGE_SIZE, SZ_2M]: the upper bound is the largest
->>>>>>>> HDBSSBR_EL2.SZ encoding, and the power-of-two requirement matches the
->>>>>>>> buddy allocator. It must be set before any vCPU is created: -EINVAL
->>>>>>>> after vCPUs exist, -EBUSY if already set.
->>>>>>>>
->>>>>>>> The capability is rejected in dirty-ring mode, where the size is
->>>>>>>> pinned by kvm_arch_dirty_ring_size_updated().
->>>>>>>>
->>>>>>>> KVM_CHECK_EXTENSION returns the configured size for a VM, or SZ_2M
->>>>>>>> when queried globally with a NULL kvm.
->>>>>>>>
->>>>>>>> Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
->>>>>>>> ---
->>>>>>>>      arch/arm64/kvm/arm.c     | 34 ++++++++++++++++++++++++++++++++++
->>>>>>>>      include/uapi/linux/kvm.h |  1 +
->>>>>>>>      2 files changed, 35 insertions(+)
->>>>>>>>
->>>>>>>> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
->>>>>>>> index 5a7046acb62e..eadbf3a88d31 100644
->>>>>>>> --- a/arch/arm64/kvm/arm.c
->>>>>>>> +++ b/arch/arm64/kvm/arm.c
->>>>>>>> @@ -19,6 +19,7 @@
->>>>>>>>      #include <linux/kvm.h>
->>>>>>>>      #include <linux/kvm_irqfd.h>
->>>>>>>>      #include <linux/irqbypass.h>
->>>>>>>> +#include <linux/log2.h>
->>>>>>>>      #include <linux/sched/stat.h>
->>>>>>>>      #include <linux/psci.h>
->>>>>>>>      #include <trace/events/kvm.h>
->>>>>>>> @@ -203,6 +204,31 @@ int kvm_vm_ioctl_enable_cap(struct kvm *kvm,
->>>>>>>>      		r = 0;
->>>>>>>>      		set_bit(KVM_ARCH_FLAG_EXIT_SEA, &kvm->arch.flags);
->>>>>>>>      		break;
->>>>>>>> +	case KVM_CAP_ARM_HDBSS_BUFFER_SIZE: {
->>>>>>>> +		u64 size = cap->args[0];
->>>>>>>> +
->>>>>>>> +		if (!system_supports_hdbss())
->>>>>>>> +			break;
->>>>>>>> +		if (kvm->dirty_ring_size)
->>>>>>>> +			break;
->>>>>>>> +		if (size < KVM_ARM_HDBSS_DEFAULT_SIZE ||
->>>>>>>> +		    size > KVM_ARM_HDBSS_MAX_SIZE)
->>>>>>>> +			break;
->>>>>>>> +		if (!is_power_of_2(size))
->>>>>>>> +			break;
->>>>>>>> +
->>>>>>>> +		mutex_lock(&kvm->lock);
->>>>>>>> +		if (kvm->created_vcpus) {
->>>>>>>> +			r = -EINVAL;
->>>>>>>> +		} else if (kvm->arch.hdbss_buffer_size) {
->>>>>>>> +			r = -EBUSY;
->>>>>>>> +		} else {
->>>>>>>> +			kvm->arch.hdbss_buffer_size = size;
->>>>>>>> +			r = 0;
->>>>>>>> +		}
->>>>>>>> +		mutex_unlock(&kvm->lock);
->>>>>>>> +		break;
->>>>>>>> +	}
->>>>>>>>      	default:
->>>>>>>>      		break;
->>>>>>>>      	}
->>>>>>>> @@ -500,6 +526,14 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
->>>>>>>>      		else
->>>>>>>>      			r = KVM_ARM_EAGER_SPLIT_CHUNK_SIZE_DEFAULT;
->>>>>>>>      		break;
->>>>>>>> +	case KVM_CAP_ARM_HDBSS_BUFFER_SIZE:
->>>>>>>> +		if (!system_supports_hdbss())
->>>>>>>> +			r = 0;
->>>>>>>> +		else if (kvm)
->>>>>>>> +			r = kvm->arch.hdbss_buffer_size ?: KVM_ARM_HDBSS_DEFAULT_SIZE;
->>>>>>>
->>>>>>> This whole thing of allowing hdbss_buf_size to be set only once makes
->>>>>>> everything more complex. Why do we have this limitation again?
->>>>>>>
->>>>
->>>> Hi Leo,
->>>>
->>>> I'll drop the -EBUSY gate on hdbss_buffer_size:
->>>>
->>>> ```
->>>> +		} else if (kvm->arch.hdbss_buffer_size) {
->>>> +			r = -EBUSY;
->>>> ```
->>>>
->>>> On the ioctl design itself, I have two points: one on freeing the buffers,
->>>> one on when the size can change.
->>>>
->>>> **when to free the buffers:**
->>>>
->>>> I will free at vCPU destroy only, which means the buffers live from the
->>>> first enable until the vCPU is destroyed.
->>>
->>> If that's the case, changing buffer size should return error after the
->>> buffer is allocated, if the set value != from current.
->>>
->>
->> Yes.
->>
->>>>
->>>> The alternative is freeing at disable, but the RELOAD request we send
->>>> when disabling only guarantees that every vCPU has left the guest; the
->>>> flush runs after the request IPI is acknowledged, so freeing right after
->>>> the request returns would race an in-flight drain.
->>>
->>> Wait.. reading your current patchset: when you receive the request, you
->>> leave the guest and drain the HDBSS buffer. Then you reload stage2 to get
->>> the updated VTCR_EL2. I don't see the in-flight drain happening here.
->>>
->>> Could you please ellaborate?
->>>
->>
->> You're right that the drain completes before the RELOAD is processed. The
->> problem is that the disable path doesn't wait for the RELOAD to be
->> processed. kvm_make_all_cpus_request() returns at the IPI ack, which is
->> before the drain, so free happens while the drain is still in flight.
->>
->> ```
->> CPU 0                                CPU 3 (vCPU-1, in guest)
->> ----------------------------------   ------------------------------
->> HDBSS off (shared VTCR)
->> kick all vCPUs and wait
->>
->>                                       IPI arrives -> exits guest
->>                                       IRQs re-enabled
->>                                       ack_kick() runs here
->> (1) wait returns <------------------
->>
->> free the HDBSS buffers
->> (2) frees the pages                  drain the HDBSS buffer
->>      ^ CPU 3 still reading -> UAF       (2) still running...
->>
->>                                       ...
->>                                       process the request, reload
->>                                       VTCR_EL2 (3) only here
->>
->>                                       enter guest
->> ```
->>
->> Which will cause UAF if we do so without a lock.
->>
->>>> Moving the drain
->>>> ahead of the request-ack point would mean draining with interrupts
->>>> disabled, which is milliseconds on a full buffer. So vCPU destroy is the
->>>> simplest correct point.
->>>>
->>>>>>> I mean, if we want to restrict size changes after the first hdbss buffer
->>>>>>> gets allocated, it makes sense, other than that, I would like to understand
->>>>>>> the reason for that.
->>>>>>>
->>>>
->>>> Based on the above freeing design, the second point is about when userspace
->>>> is allowed to use this ioctl to configure the size.
->>>>
->>>> We adopt lazy allocation to save memory, which means the buffers are
->>>> allocated at the first dirty-logging enable and freed only at vCPU
->>>> destroy, so a VM that never migrates never allocates them. Given that,
->>>> the remaining question is **when the size can be changed** (there are three
->>>> methods):
->>>>
->>>> - Allow changes only before the first vCPU is created. The size is a setup
->>>> parameter: no extra state, no races.
->>>>
->>>> - Allow changes any time before the first HDBSS enable. This needs a flag
->>>> recording that the first enable happened, and the ioctl has to take the
->>>> memslot lock to serialize against a concurrent enable.
->>>
->>> If you always allocate the buffers for every vcpu at once, you can only
->>> check if one of the vcpus has a non-NULL buffer. No need to have a
->>> 'enabled' flag.
->>>
->>
->> Sure. If we end up going with option 2, we don't need a flag.
->>
->>>>
->>>> - Allow changes any time HDBSS is off, even after an enable. This means
->>>> freeing the old buffers from the ioctl: serialize against concurrent
->>>> enables, drain in-flight exit-path drains, then free and let the next enable
->>>> allocate at the new size.
->>>
->>> If we opt to free buffers when we disable dirty-tracking, we could only
->>> check if there is a buffer already, and then deny in this case.
->>>
->>
->> About this problem, please see my analysis below.
->>
->>>>
->>>> I think the first two are reasonable. I'd also like to hear your opinion on
->>>> this, and I'd really appreciate a reply whenever you get a chance.
->>>>
->>>
->>> I still did not get what is preventing us to free the buffer in dirty-track
->>> disable. It should all be already flushed by the time we RELOAD_STAGE2.
->>>
->>> (If the race is about actually freeing the buffer (not draining), we could
->>> do that in the RELOAD_STAGE2, but I don't think it's needed.)
->>>
->>> Thanks!
->>> Leo
->>
->> If we want to avoid UAF, we should lock and wait for all vcpus finish drain.
->> The request wait only guarantees the IPI was acked, not that the drain
->> finished:
->>
->> ```
->> CPU 0 (disabling HDBSS)              CPU 3 (vCPU-1, in guest)
->>        ----------------------------      -----------------------------
->>
->>        HDBSS off (shared VTCR)            running guest
->>        kick all vCPUs, wait for           IPI arrives -> exits guest
->>        the IPIs to be acked               mode = OUTSIDE_GUEST_MODE
->>
->>                                           [IRQs still off]
->>                                           if (HDBSS has entries)
->>                                               enter kvm->srcu       (1)
->>                                           local_irq_enable()
->>                                             IPI acknowledged  ----> wait
->> returns
->>                                           drain the HDBSS buffer
->>                                               (2) inside kvm->srcu
->>                                           ...
->>                                           leave kvm->srcu     ----> sync done
->>                                           process RELOAD,
->>                                           VTCR_EL2 updated
->>
->>        synchronize_srcu(&kvm->srcu)
->>        [waits for the last (2) to leave]
->>        free the HDBSS buffers
->>        (3) no readers left
->> ```
->>
->> So the UAF can be resolved, but only by adding synchronize_srcu() to the
->> disable path and moving the drain inside the SRCU section.
->>
->> So here are the three size-change options and how each would be implemented:
->>
->> 1. Only before the first vCPU is created.
->> 2. Before the first HDBSS enable.
->> 3. Any time HDBSS is off.(Need lock)
->>
->> Is this explanation clear? And which of the three would you prefer?
+在 2026/12/5 0:11, Ben Horgan 写道:
+> Hi Jinjie,
 > 
-> Ah, yes, I got it now. Thanks for explaining!
-> 
+> On 04/12/2026 06:53, Jinjie Ruan wrote:
+>>
+>>
+>> 在 2026/12/3 17:26, Ben Horgan 写道:
+>>> Hi Jinjie,
+>>
+>> Hi Ben,
 
-Glad it helped.
+Hi Jinjie
 
->>> (If the race is about actually freeing the buffer (not draining), we could
->>> do that in the RELOAD_STAGE2, but I don't think it's needed.)
+>>
+>>>
+>>> On 24/11/2026 07:45, Jinjie Ruan wrote:
+>>>> resctrl assigns MBM counters per domain: mbm_L3_assignments takes a
+>>>> domain ID, a group can have a counter in one domain and none in
+>>>> another, and resctrl_arch_cntr_read() and resctrl_arch_reset_cntr()
+>>>> are given the counter to use.
+>>>>
+>>>> The driver ignores that counter and looks the monitor up in
+>>>> mbwu_idx_to_mon[], indexed by CLOSID and RMID.
+>>>> resctrl_arch_config_cntr() fills that array without looking at the
+>>>> domain, so each group has one monitor for the whole resource.
+>>>> Whichever assignment is written last selects the monitor the group
+>>>> reads in every domain.
+>>>>
+>>>> For example, with the counter ID each group uses for mbm_total_bytes
+>>>> on each domain and "_" for none:
+>>>>
+>>>>                                 domain 0         domain 1
+>>>>   mount, mkdir g1               default=0 g1=1   default=0 g1=1
+>>>>   unassign both on domain 1     default=0 g1=1   default=_ g1=_
+>>>>   assign g1 on domain 1         default=0 g1=1   default=_ g1=0
+>>>>
+>>>> g1 is assigned the lowest free counter on domain 1, counter 0. That
+>>>> assignment is the last one written for g1, so it selects the monitor
+>>>> g1 reads in every domain. On domain 0, g1 uses counter 1, but reads
+>>>> the monitor of counter 0:
+>>>>
+>>>>                       counter whose monitor is read on domain 0
+>>>>                       default      g1
+>>>>   expected            0            1
+>>>>   actual              0            0
+>>>
+>>> I'd like to assess how serious a problem this is. Have you seen this on real hardware? The only system that I have
+>>> access to with exposed bandwidth counters and multiple domains only has a single counter on each domain and so rather
+>>> than seeing incorrect counts I see a counter being unexpectedly Unassigned.
+>>
+>> Yes, and I reproduced exactly that on hardware.
+>>
+>> The driver keeps one monitor per group for the whole resource, so the
+>> last mbm_L3_assignments write for a group selects the monitor that group
+>> reads in every domain.  What that costs depends on how many counters
+>> there are.
+>>
+>> ## Plenty of counters
+>>
+>> I have 256 per domain, with the counter each group uses for mbm_total_bytes
+>> on each domain and "_" for none:
+>>
+>>                                 domain 0         domain 1
+>>   mount, mkdir g1               default=0 g1=1   default=0 g1=1
+>>   unassign both on domain 1     default=0 g1=1   default=_ g1=_
+>>   assign g1 on domain 1         default=0 g1=1   default=_ g1=0
+>>
+>> g1 gets counter 0 on domain 1, and that assignment is the last one
+>> written for g1, so it selects the monitor g1 reads everywhere.  On
+>> domain 0 g1 owns counter 1, but reads the monitor of counter 0:
+>>
+>>                       counter whose monitor is read on domain 0
+>>                       default      g1
+>>   expected            0            1
+>>   actual              0            0
+>>
+>> kprobe on mpam_msmon_read shows it: both groups end up on the same
+>> monitor instance, and only the domain written last reads the right
+>> counter.
+>>
+>> The numbers are still correct, even though two groups now share a
+>> monitor instance.  The read path puts the reader's own CLOSID into the
+>> filter before it touches the counter:
+>>
+>>   resctrl_arch_cntr_read(..., closid, rmid, cntr_id, ...)
+>>     __read_mon(...):
+>>         cfg = (struct mon_cfg) { .mon = mon_idx,      /* possibly wrong */
+>>                                  .match_pmg = true,
+>>                                  .partid = closid,    /* the reader */
+>>                                  .pmg = rmid };
+>>     mpam_msmon_read(mon_comp, &cfg, ...)
+>>       __ris_msmon_read_locked(m):                    /* under mon_sel
+>> lock */
+>>           mpam_mon_sel_lock_held(msc);
+>>           write MSMON_CFG_MON_SEL = cfg->mon
+>>           gen_msmon_ctl_flt_vals():
+>>               *flt_val = FIELD_PREP(MSMON_CFG_x_FLT_PARTID, ctx->partid);
+>>           write MSMON_CFG_MBWU_FLT = flt_val
+>>           read  MSMON_MBWU
+>>
+>>   So .mon may be the wrong counter, but the filter is always the
+>> reader's own PARTID/PMG, and the whole sequence is serialised by the
+>>   per-MSC monitor select lock.  Measured: g1 streaming on domain 1 while
+>>   default is idle gives g1 d1=21881, default d1=236.
+>>
+>> So with plenty of counters this is a bookkeeping problem: the assignment
+>> tells you one thing and the driver uses another, but the value is yours.
 > 
-> What I meant by the above is a 4th option, in which we can free the buffers
-> when processing the RELOAD_STAGE2 request, such as:
+> If you end up with a set up where the same counter for the same domain is used for two different
+> groups then you will get the wrong count. This requires an unassign and reassign of counters because
+> of the removal of the mbwu_idx_to_mon mapping on any unassign.
 > 
-> Reload stage2. If HDBSS was enabled for this vcpu and now is disabled, we
-> free the buffer (and zero the buffer variable). Since every vcpu will be
-> freeing it's own buffer, we don't need locks, as none will be
-> using/draining the buffer when dealing with a request.
-> 
-> Thoughts?
-> 
-> Thanks!
-> Leo
+> I gave this a go on a model you know well - thanks ;)
 
-Good idea, thanks. Freeing the buffer in the RELOAD_STAGE2 handler
-avoids the race and needs no lock. I'll implement this in the next
-version.
 
-Thanks!
-Tian
+QEMU is indeed convenient for testing, and I am working hard to
+familiarize myself with the code related to QEMU, resctrl, and mpam.
+
+> 
+> # cd /sys/fs/resctrl
+> # cat info/L3_MON/num_mbm_cntrs
+> 33751040=2;33751042=2
+> # cat mbm_L3_assignments
+> mbm_total_bytes:33751040=e;33751042=e
+> # mkdir g1
+> [  128.403130] ben: assign counter 1
+> [  128.403247] ben: assign counter 1
+> 
+> Set up so the next group created gets 1 of each counter
+> 
+> # echo 'mbm_total_bytes:33751040=e;33751042=_' > mbm_L3_assignments
+> # echo 'mbm_total_bytes:33751040=_;33751042=e' > g1/mbm_L3_assignments
+> # mkdir g2
+> [  205.971055] ben: assign counter 1
+> [  205.971162] ben: assign counter 0
+> 
+> Undo and reassign counter 0 for the default group.
+> 
+> # echo 'mbm_total_bytes:33751040=_;33751042=_' > mbm_L3_assignments
+> # echo 'mbm_total_bytes:33751040=e;33751042=_' > mbm_L3_assignments
+> [  255.836622] ben: assign counter 0
+> 
+> Now, counter 0 is in use for the first domain of the default group and as it was the last assigned
+> counter on g2, both domains on g2 use counter 0. So, a read of the bandwidth counters for g2 will
+> read counter 0 and for the default group will read counter 0. At each switch of configuration, the
+> filter will change and so the driver will reset the counter. As this happens repeatedly, because of
+> the overflow handler in resctrl, neither of the counters is usable from that point onwards.
+> 
+> # cat mon_data/mon_L3_3375104*/mbm_total_bytes
+> 6731740440
+> Unassigned
+> # cat mon_data/mon_L3_3375104*/mbm_total_bytes
+> 2003772090
+> Unassigned
+> # cat mon_data/mon_L3_3375104*/mbm_total_bytes
+> 7183926770
+> Unassigned
+> # cat mon_data/mon_L3_3375104*/mbm_total_bytes
+> 4983624620
+> 
+> The counters stay low and go up and down. I was wondering if you were able to reproduce this on
+> actual hardware rather than just the model?
+> 
+> In any case the commit message needs updating to include that we can get incorrect counts when there
+> are multiple counters and multiple domains.
+
+Thank you for the reproduction operation.
+
+I can reproduce the issue of hitting the same counter when using your
+operation sequence under the 2-counter configuration.
+
+The numerical oscillation cannot be reproduced because my machine reads
+instantaneous bandwidth values, not cumulative byte counts. After a
+reset, it recovers quickly, so I do not see jumps in the billions.
+
+But under the 256-counter configuration, it does not collide: the RMID
+pool only has 128, so the counters are not exhausted.
+
+Best regards,
+Jinjie
+
+> 
+> Thanks,
+> 
+> Ben
+> 
+> 
+>>
+>> ## A single counter
+>>
+>> I limited num_mbm_cntrs to 2 per domain and left default on counter 0,
+>> so only one is free:
+>>
+>>                                 domain 0         domain 1
+>>   mount, mkdir g1               default=0 g1=1   default=_ g1=_
+>>
+>> g1 has counter 1 on domain 0 and none on domain 1:
+>>
+>>   g1: mbm_total_bytes:0=e;1=_;2=_;3=_
+>>   g1 d0 read: g1's own traffic
+>>   g1 d1 read: Unassigned
+>>
+>> Now make g1 give up domain 0 and take domain 1 instead -- the last write
+>> moves g1's monitor to counter 1, and domain 0 has no entry left:
+>>
+>>   g1: mbm_total_bytes:0=_;1=e;2=_;3=_
+>>   g1 d0 read: Unassigned        /* g1 gave this up */
+>>   g1 d1 read: Unassigned        /* but this one was granted */
+>>
+>> kprobe on resctrl_arch_config_cntr shows the domain 1 assignment did
+>> succeed:
+>>
+>>   cfg: closid=0x1 cntr_id=0x1 assign=0x1
+>>
+>> The counter exists and mbm_L3_assignments says =e, yet the read comes
+>> back Unassigned.  Writing the same assignment a second time makes it
+>> readable.
+>>
+>> That is the state you are describing.  With one counter per domain the
+>> array can only ever hold one answer, so any group whose last write was
+>> on a different domain reads Unassigned where it holds a counter.
+>>
+>> Thanks,
+>> Jinjie
+>>
+>>
+>>
+>>>
+>>> Thanks,
+>>>
+>>> BEn
+>>>
+>>>>
+>>>> That is the default group's monitor.
+>>>>
+>>>> Translate the counter ID with assigned_counters[], which maps a counter
+>>>> ID to a monitor of the class and is valid in every domain.
+>>>>
+>>>> mbwu_idx_to_mon[] is left alone: resctrl_arch_config_cntr() still fills
+>>>> it, but the read and reset paths no longer consult it, and a future
+>>>> default mbm_assign_mode may use the array, so removing it can be
+>>>> considered separately. Unassigning a counter now resets its monitor,
+>>>> where before the lookup made the reset a no-op; the monitor is reset
+>>>> again when the counter is next assigned.
+>>>>
+>>>> Fixes: a5ff6ef2d73e ("arm_mpam: resctrl: Add resctrl_arch_cntr_read() & resctrl_arch_reset_cntr()")
+>>>> Suggested-by: Ben Horgan <ben.horgan@arm.com>
+>>>> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+>>>> Cc: <stable@vger.kernel.org>
+>>>> ---
+>>>> v4:
+>>>> - Rename: mon_for_cntr() -> mon_idx_from_cntr_id(), and drop the comment. (Ben)
+>>>> - Add is_cntr parameter to make read_mon_cdp_safe() and
+>>>>   reset_mon_cdp_safe() the same pattern. (Ben)
+>>>> - v3: https://lore.kernel.org/all/20261118125417.671859-1-ruanjinjie@huawei.com/
+>>>> v3:
+>>>> - Keep mbwu_idx_to_mon[] and remove the cleanup. (Ben)
+>>>> - Split out as a mpam seperate patch.
+>>>> - Remove unnessary stable version.
+>>>> - v2: https://lore.kernel.org/all/20261113083506.4129060-2-ruanjinjie@huawei.com/
+>>>> ---
+>>>>  drivers/resctrl/mpam_resctrl.c | 49 ++++++++++++++++++++++++++--------
+>>>>  1 file changed, 38 insertions(+), 11 deletions(-)
+>>>>
+>>>> diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
+>>>> index 8e9d5c68c2c1..a81adb1b1bfc 100644
+>>>> --- a/drivers/resctrl/mpam_resctrl.c
+>>>> +++ b/drivers/resctrl/mpam_resctrl.c
+>>>> @@ -463,6 +463,14 @@ void resctrl_arch_mon_ctx_free(struct rdt_resource *r,
+>>>>  	resctrl_arch_mon_ctx_free_no_wait(evtid, mon_idx);
+>>>>  }
+>>>>  
+>>>> +static int mon_idx_from_cntr_id(struct mpam_resctrl_mon *mon, int cntr_id,
+>>>> +			enum resctrl_conf_type cdp_type)
+>>>> +{
+>>>> +	u32 idx = resctrl_get_config_index(cntr_id, cdp_type);
+>>>> +
+>>>> +	return mon->assigned_counters[idx];
+>>>> +}
+>>>> +
+>>>>  static int __read_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
+>>>>  		      enum mpam_device_features mon_type,
+>>>>  		      int mon_idx,
+>>>> @@ -500,19 +508,25 @@ static int __read_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon_c
+>>>>  }
+>>>>  
+>>>>  static int read_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
+>>>> -			     enum mpam_device_features mon_type,
+>>>> +			     enum mpam_device_features mon_type, bool is_cntr,
+>>>>  			     int mon_idx, u32 closid, u32 rmid, u64 *val)
+>>>>  {
+>>>>  	if (cdp_enabled) {
+>>>> +		int code_idx = mon_idx, data_idx = mon_idx;
+>>>>  		u64 code_val = 0, data_val = 0;
+>>>>  		int err;
+>>>>  
+>>>> -		err = __read_mon(mon, mon_comp, mon_type, mon_idx,
+>>>> +		if (is_cntr) {
+>>>> +			code_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_CODE);
+>>>> +			data_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_DATA);
+>>>> +		}
+>>>> +
+>>>> +		err = __read_mon(mon, mon_comp, mon_type, code_idx,
+>>>>  				 CDP_CODE, closid, rmid, &code_val);
+>>>>  		if (err)
+>>>>  			return err;
+>>>>  
+>>>> -		err = __read_mon(mon, mon_comp, mon_type, mon_idx,
+>>>> +		err = __read_mon(mon, mon_comp, mon_type, data_idx,
+>>>>  				 CDP_DATA, closid, rmid, &data_val);
+>>>>  		if (err)
+>>>>  			return err;
+>>>> @@ -521,6 +535,9 @@ static int read_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component
+>>>>  		return 0;
+>>>>  	}
+>>>>  
+>>>> +	if (is_cntr)
+>>>> +		mon_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_NONE);
+>>>> +
+>>>>  	return __read_mon(mon, mon_comp, mon_type, mon_idx,
+>>>>  			  CDP_NONE, closid, rmid, val);
+>>>>  }
+>>>> @@ -552,13 +569,13 @@ int resctrl_arch_rmid_read(struct rdt_resource *r, struct rdt_domain_hdr *hdr,
+>>>>  
+>>>>  	mon_type = mpam_feat_msmon_csu;
+>>>>  
+>>>> -	return read_mon_cdp_safe(mon, mon_comp, mon_type, mon_idx,
+>>>> +	return read_mon_cdp_safe(mon, mon_comp, mon_type, false, mon_idx,
+>>>>  				 closid, rmid, val);
+>>>>  }
+>>>>  
+>>>>  /* MBWU counters when in ABMC mode */
+>>>>  int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
+>>>> -			   u32 closid, u32 rmid, int mon_idx,
+>>>> +			   u32 closid, u32 rmid, int cntr_id,
+>>>>  			   enum resctrl_event_id eventid, u64 *val)
+>>>>  {
+>>>>  	struct mpam_resctrl_mon *mon = &mpam_resctrl_counters[eventid];
+>>>> @@ -574,8 +591,8 @@ int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
+>>>>  	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
+>>>>  	mon_comp = l3_dom->mon_comp[eventid];
+>>>>  
+>>>> -	return read_mon_cdp_safe(mon, mon_comp, mpam_feat_msmon_mbwu,
+>>>> -				 USE_PRE_ALLOCATED, closid, rmid, val);
+>>>> +	return read_mon_cdp_safe(mon, mon_comp, mpam_feat_msmon_mbwu, true,
+>>>> +				 cntr_id, closid, rmid, val);
+>>>>  }
+>>>>  
+>>>>  static void __reset_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
+>>>> @@ -603,12 +620,22 @@ static void __reset_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon
+>>>>  }
+>>>>  
+>>>>  static void reset_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
+>>>> -			       int mon_idx, u32 closid, u32 rmid)
+>>>> +			       bool is_cntr, int mon_idx, u32 closid, u32 rmid)
+>>>>  {
+>>>>  	if (cdp_enabled) {
+>>>> -		__reset_mon(mon, mon_comp, mon_idx, CDP_CODE, closid, rmid);
+>>>> -		__reset_mon(mon, mon_comp, mon_idx, CDP_DATA, closid, rmid);
+>>>> +		int code_idx = mon_idx, data_idx = mon_idx;
+>>>> +
+>>>> +		if (is_cntr) {
+>>>> +			code_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_CODE);
+>>>> +			data_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_DATA);
+>>>> +		}
+>>>> +
+>>>> +		__reset_mon(mon, mon_comp, code_idx, CDP_CODE, closid, rmid);
+>>>> +		__reset_mon(mon, mon_comp, data_idx, CDP_DATA, closid, rmid);
+>>>>  	} else {
+>>>> +		if (is_cntr)
+>>>> +			mon_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_NONE);
+>>>> +
+>>>>  		__reset_mon(mon, mon_comp, mon_idx, CDP_NONE, closid, rmid);
+>>>>  	}
+>>>>  }
+>>>> @@ -631,7 +658,7 @@ void resctrl_arch_reset_cntr(struct rdt_resource *r, struct rdt_l3_mon_domain *d
+>>>>  	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
+>>>>  	mon_comp = l3_dom->mon_comp[eventid];
+>>>>  
+>>>> -	reset_mon_cdp_safe(mon, mon_comp, USE_PRE_ALLOCATED, closid, rmid);
+>>>> +	reset_mon_cdp_safe(mon, mon_comp, true, cntr_id, closid, rmid);
+>>>>  }
+>>>>  
+>>>>  /*
+>>>
+>>
+> 
 
 
