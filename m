@@ -2,104 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3AF8606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 04:27:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13FA8606A324
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 04:27:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t/W17SDZ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PzB+COG6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q8Gyp9OX;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AB7m4aNp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=nsXr4g2o5oS/vIEopqsT/sGCPYcKYM22WdHGkJF/Ji4=; b=t/W17SDZCU967G1fsIuYlYivl0
-	/DLPZVU11kKo4r+6IHuLTqEnf6amy7lTJVWiUC+08kAOXFEMpsJCXNDmuxsAP2+Aka0EfVSIvBY62
-	g00Sl9Zj5FSoOT9cjtKFjjuG3m0ImKS1P03jKpmG1D0fz8u251VNWat8Vd4jh+SA12+8pyz/I6sig
-	IDqvMVWW5WSed4AqtUEYsR7d2/mEufNdBzcNFbzVeS5bWbcGpr3i8rlQrnvxLrckaf0t+lC3Bik8S
-	vw5tOZBIYgyR6wWVj4fkSHes2vAPKxhKQarbWcbJRDpJkZZWbcBQq+dJftRCfeaKYBd6pC1YuQwOK
-	ylto4B6Q==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=5Y5vjIpPMKUJ7JvmkMH38ptGaDNVO2iOXmvFwvrGigc=; b=Q8Gyp9OXWEPT+m
+	Wnk4YKpjCTQnbcSR3v02NrJkcXyE9QoqK6fDWIzh8AlOXemRz+g0FQvuLAm+vz2t52kSF4441ko67
+	pboyIb/vXZYkjTydLPpqL2SHIFXnzxEykdjtpF3YkkLNqSkUnILWLkmBEY9fjCA4CZC/m1hTckWnZ
+	Ek8yyCoL+6/rzcPJQ9Zm9m0pCze4wnJcw9ZjsLXtW49vS/VPRCHHkomirsDVnptgGRSoes/Q2FrKC
+	t6QxgmmGauTiK0xV+uxtXxULt3oGWaaSfoF63+CmJF6mkK2iWcLAJUzN3sWZXm8xUzyA7xaTayww/
+	Wt7ztl0+w78KcDlzq3zQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaQJN-00000004b1F-3Khg;
-	Mon, 07 Dec 2026 04:26:49 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xaQJr-00000004bA6-0a8G;
+	Mon, 07 Dec 2026 04:27:19 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaQJM-00000004b0u-2Uwn;
-	Mon, 07 Dec 2026 04:26:48 +0000
+	id 1xaQJq-00000004b9a-0rvT;
+	Mon, 07 Dec 2026 04:27:18 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A23706004E;
-	Mon,  7 Dec 2026 04:26:47 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796617607;
-	b=WshrUg0viwV6/GaY3c28h+/zg6RZWnOviGgmhGDN67Ro6IjBO89rCYbrwU3h3FVTlg49
-	 MS3yctCx/csAhkUZtHLRdBxcbo/6xvScxTyliIzw01LzyJfc2vciFXZZ7WMqWNLzeuDlM
-	 QGPKtfLcJICqx7PXdb/ZyxyBjK3u+V1Zc78lt6LvULW4TNeo4uLmXSYGzv7g10MuTyG7R
-	 qHdUUjV9B9kknmLjFB45TsRRbQ4V2WezulUd6PPjWeSnikJqFgbrKhuvQDO4nW1gJQ8N/
-	 1kblF69MtwUQJyPtoK/V79eu8+NlZbSexBjNiRlkBjh7ZxDe21KITyseY6L0PxlRn0A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796617607;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=nsXr4g2o5oS/vIEopqsT/sGCPYcKYM22WdHGkJF/Ji4=;
-	b=kzGAw8jDSt6h5ifqEJMTgtMXO6PCrghYpoLegfWIsv4f1wmh493hW2rj+9KCsdlw5lwA
-	 53XgauY25FAGkRO1yy62m38HqKAdEv8KySK/SfBfQEl0MO5Dkh70b8AjkcHTBBc7Uvx2/
-	 C3t4aAiuJRp7hCLvAgXTpRl5afIJ1r+X/+dL0A6v1fmC+qoaid7jYEPy3ytanDOracDHT
-	 LcFgkXSfr+JdVsGAybYQfxOy9V442fgLCsZZp5ONeshLAfM6C7oq39c+XY1X2LhWYhipw
-	 pXLVv1Gq+kZqGduCih06W3dB6oFTLoJaT30oSCCVyZFR+xKpC+QySlKE56+SknNTipg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DA1091F00A07;
-	Mon,  7 Dec 2026 04:26:46 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7F9C2601D4;
+	Mon,  7 Dec 2026 04:27:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C5D61F0093B;
+	Mon,  7 Dec 2026 04:27:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796617607;
-	bh=nsXr4g2o5oS/vIEopqsT/sGCPYcKYM22WdHGkJF/Ji4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=PzB+COG6+x1Sz7R4Tv77k3fAtuQHslKmQo6Wbl2B/1weV8jNGQb8bDzqpdDE2axsX
-	 50ROrV/7wBnosfvBOIM5yeTTJ4lmo8mqNwE30tMfAtGslvVSLXVohA7xSa/ue8hSwH
-	 b7B2aWktWkNPB2zS+7MZkgCthQ28e/vEKqIYX5FaHVl3frB8bZtsCJveHVQo2rOmNL
-	 tUnsO2U28uLs+AsXpjl73Vq2O3NFZAU0JfLWMM4bDX4rBpTGwesty6U4KsVKYzNgSN
-	 y6OVTQGDOt8qrIJ+ahjYyavn0qA+Moh9/1Je03e2jKvxmdksIwUy/NuEyEhpQ3BNFW
-	 lNHJcdBZWkEDg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5E39050AD9;
-	Mon,  7 Dec 2026 04:26:46 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Mon, 07 Dec 2026 04:26:45 +0000
-Subject: [PATCH] arm64: dts: rockchip: Describe the Ethernet PHY on ROCK64
+	s=k20260515; t=1796617637;
+	bh=5Y5vjIpPMKUJ7JvmkMH38ptGaDNVO2iOXmvFwvrGigc=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=AB7m4aNp7H92+oAKSq3bfwcvd3h/fit2e/DLnmz39w7UxdsM2xpcyYwdQKPwyYB+1
+	 bRK/OnzrkeC5cSdo2oBwerSnlK9aX2TL8nFX8R6Hc6zDpotasOJy7ZuzwkQciFiSoi
+	 Wg7kaJF0pLVj6vBnHZ6bwr4CM3Ls75Rf92TjNTUQFalhq3uTz7ZvF8W7B2Kf+Bp6RG
+	 r5KVpbP3tE4up1V6zILdLSa3xPgWicN7dYIWCswt7LrC1rWJxA/bCDo7DBJa6T6w7T
+	 s7E9W2eZV7E/d6dtJ18tOrizyupYnf9tEN0bo4kb7uemhKklsTze7TfGzdoSKzsOiy
+	 LYm/oTzy33jEg==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-b4-rock64-gmac-phy-v1-1-cabf0c1852e1@iav.lv>
-X-B4-Tracking: v=1; b=H4sIAIQ1FmsC/x3MQQqAIBBA0avErBsoC62uEi3MxhwiDYUoorsnL
- d/i/wcSRaYEQ/FApJMTB59RlwUYp/1KyEs2iErIWlQK5xZjMJtscd21wcPdqPulsbYTUnYKcnh
- Esnz903F63w8WYFh1ZAAAAA==
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1957; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=ijE5GBzmPuh5zvKuhO7xF+yK8D2ze6awflx4jD1BG2c=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNlipq3bwo24NvQfjd7qP9P/5tlfLc1HFpzfbqTz6tgfC
- Yk5wlNvdZSyMIhxMciKKbJMOKRxK2PJ1b/+HuYPYOawMoEMYeDiFICJpK9i+O/ksO2ZlO7/6KNm
- h1LF46/K/AuOad/owvE+Q1o/Ni19636Gf0o5O1WlXZUyOtzZVn2tkzzqqtJRukr5StXHFxrdQYu
- UOQA=
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 1/3] dt-bindings: vendor-prefixes: Add Meibeike
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Jun Yan <jerrysteve1101@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261206034545.183825-2-jerrysteve1101@gmail.com>
+References: <20261206034545.183825-1-jerrysteve1101@gmail.com>
+ <20261206034545.183825-2-jerrysteve1101@gmail.com>
+Date: Mon, 07 Dec 2026 05:27:13 +0100
+Message-Id: <179661763354.531324.4128070993843023598.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,7 +69,6 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: iav@iav.lv
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
@@ -119,66 +78,22 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Igor Velkov <iav@iav.lv>
+On 2026-12-06 11:45 +0800, Jun Yan wrote:
+> Add the "meibeike" vendor prefix for Shenzhen Meibeike Technology
+> Co., Ltd., a company that develops and trades electronic, smart home
+> and cloud computing hardware and software.
+> 
+> Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+> ---
+>  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
 
-The ROCK64 GMAC node has no mdio subnode and no phy-handle, so stmmac
-scans the whole MDIO bus. The RTL8211F answers at address 1 and at the
-Realtek broadcast address 0, so two phy_devices are created for one
-chip, and the netdev attaches to the one at address 0.
-
-On system suspend mdio_bus_phy_suspend() leaves the attached PHY to the
-MAC (mac_managed_pm) but suspends the unattached one, which writes
-BMCR_PDOWN into the same chip. With s2idle and a MAC Wake-on-LAN magic
-packet, none of 6 cycles woke on the packet; after an RTC alarm woke
-the board, the link came up but passed no traffic.
-
-Describe the PHY at address 1 and point phy-handle at it, so only one
-phy_device is created. With that, 20 of 20 s2idle cycles woke on a
-magic packet sent 15 s into sleep.
-
-Fixes: 955bebde057e ("arm64: dts: rockchip: add rk3328-rock64 board")
-Signed-off-by: Igor Velkov <iav@iav.lv>
----
- arch/arm64/boot/dts/rockchip/rk3328-rock64.dts | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/rockchip/rk3328-rock64.dts b/arch/arm64/boot/dts/rockchip/rk3328-rock64.dts
-index 592fd8ca21df..7742d53dc1b5 100644
---- a/arch/arm64/boot/dts/rockchip/rk3328-rock64.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3328-rock64.dts
-@@ -142,6 +142,7 @@ &gmac2io {
- 	clock_in_out = "input";
- 	phy-supply = <&vcc_io>;
- 	phy-mode = "rgmii";
-+	phy-handle = <&rgmii_phy>;
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&rgmiim1_pins>;
- 	snps,reset-gpio = <&gpio1 RK_PC2 GPIO_ACTIVE_LOW>;
-@@ -150,6 +151,16 @@ &gmac2io {
- 	tx_delay = <0x24>;
- 	rx_delay = <0x18>;
- 	status = "okay";
-+
-+	mdio {
-+		compatible = "snps,dwmac-mdio";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		rgmii_phy: ethernet-phy@1 {
-+			reg = <1>;
-+		};
-+	};
- };
- 
- &gpu {
-
----
-base-commit: ef6427a0fcc86af4f434bc92b9d01fdc5c094e5c
-change-id: 20261207-b4-rock64-gmac-phy-a9d3ff826687
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
+Krzysztof
+
 -- 
-Igor Velkov <iav@iav.lv>
-
-
+Krzysztof Kozlowski <krzk@kernel.org>
 
