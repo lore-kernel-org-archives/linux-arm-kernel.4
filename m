@@ -2,65 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AA4C606A689
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 18:03:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12849606A684
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 18:03:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qQaY8FY+;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=gpNo4urP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CdYQ3j3n;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ahn2luVn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:To:Subject
-	:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Fa4rDamzYah4E1Qikfl7qidzSfcenfmwGMeiB1B2m4A=; b=qQaY8FY+1YgKXhmYsGPNq5cm6q
-	8i3Y0+BG98PkNvkvJ0lz4aWQ0lg4vNB7svs5GVgC0bvwyayB8KbCCq0LBkFtO2DmY2H1v+hqLw/RG
-	pv8PX+GasaP9DiHXAOubLNbvmrinUV8uZpm5eq0PBqFdcoNj5hKChXiImEn41IiSRdLx2Y6BBCfMZ
-	sV7W0PJvhJS54+7ch7w24W3CWcYuzUEGdjPqZ70BlkrXuRTO6QeNibWy17GrOjo6odg3ud6z9fZKU
-	lCxlHzfZ4uPu0uxAoA2Wj5VFLIWainYHSOF+9FuLtpjYorgssp5iPVs/BZfVXoHGwQWIe015+nC6h
-	3ZfzkFDw==;
+	bh=ewQxtwtNNjvylc4wzdy1JJQkZhNRHCWPhd7IogfZmJc=; b=CdYQ3j3nEOpKR0I8l3CI01PVRS
+	nZi7TjXxS4k3/s0S9Q7wRm4THhRiR05pMJxulpxtK5+lFOF8mB4/VCNL9Dyw/9/3wr38IKOq9zBWf
+	+AOhwOMNZ/adR8NAQJAUtNhDDS9word+y8E+swM1vnhNFQHW848sZGtSgOqIHXg3YTXrbpyYr1if0
+	c7T7QfPCNCg+MUprDM9126frzx3TCrXoYJtm9vurPdMF9sknUR+8OTk+7s4N2NmskBnE1GlZd0JKY
+	tIj3A90D2oIT62Dp1sS7pcSIKSKF4OaWSnLx0VzG0DIFSn82d0VbDiNlLrKJhdZyv/93Hlmj6Pc4t
+	lVCrqzrg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xad3M-00000006owA-3xdn;
-	Mon, 07 Dec 2026 18:03:08 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xad3K-00000006ovh-0on0
+	id 1xad3u-00000006p3T-0Nuc;
+	Mon, 07 Dec 2026 18:03:42 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xad3t-00000006p2z-2dLG
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 18:03:07 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E2A111476;
-	Mon,  7 Dec 2026 10:03:01 -0800 (PST)
-Received: from [10.57.32.51] (unknown [10.57.32.51])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1D7073F7B4;
-	Mon,  7 Dec 2026 10:03:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796666584; bh=+CeOEeTajxO7yhGVdSwgeG6fi2L+w2EyQ2KVPp7cJDw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=gpNo4urP+YfXUVOY+59rdXoyrxqAJ+ePshxOnADyAQmO0h397tyIGapGSCnQMs4xc
-	 aTUdfANv1WOGajt4E8zflF66usVq+Abc5jVTj5JbV3bZ2a+O8m8zhlskvD+yi+pBB8
-	 aac27anJlBKpdhsJiqnDJJwC1WPxLV4p4yCoj8Zg=
-Message-ID: <9c5636f9-859b-4d5a-99ae-d2e92bf072f4@arm.com>
-Date: Mon, 7 Dec 2026 18:02:56 +0000
+	Mon, 07 Dec 2026 18:03:41 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 0191741AD8;
+	Mon,  7 Dec 2026 18:03:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96BFD1F0093B;
+	Mon,  7 Dec 2026 18:03:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796666620;
+	bh=ewQxtwtNNjvylc4wzdy1JJQkZhNRHCWPhd7IogfZmJc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ahn2luVnJw7Pbdch++YOvQD17YZertzPKyfw2x5RfvRe6JpKNYLRuxK00v4sx15mn
+	 F7uRKwRS0J/8Suz4iLtI7mtqLoA/ZA18CcraOvfRfxwL+T7Ndx+aCczC32rnpTBRXp
+	 1GkXSyo4DZGiOYkOxZfpVmRWB336md670ikKiAvmgnnHQLSoX4IrEmcs2PX3vKsydM
+	 55H3LEUGxux3iAvA3iqhAEY5Klz/es6yHhSwoycYoqI2QSew6ctc9Qpgx7Dsuh7T7j
+	 fFLptXcRODVbKP0vfCZcp7uH8cO7QOpc7+MNo9DCe3G9JsXArIB0nxD728QKUJS+wG
+	 jJ6G0gOdNs0+A==
+Date: Mon, 7 Dec 2026 12:03:39 -0600
+From: Rob Herring <robh@kernel.org>
+To: Geert Uytterhoeven <geert@kernel.org>
+Cc: soc@lists.linux.dev, Magnus Damm <magnus.damm@gmail.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-renesas-soc@vger.kernel.org,
+	Geert Uytterhoeven <geert+renesas@glider.be>
+Subject: Re: [GIT PULL 2/2] Renesas DTS updates for v7.5 (take two)
+Message-ID: <20261207180339.GA1439594-robh@kernel.org>
+References: <cover.1796654055.git.geert+renesas@glider.be>
+ <cover.1796654059.git.geert+renesas@glider.be>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] arm64: insn: fix sysreg encodings, simplify dependent
- code
-To: Will Deacon <will@kernel.org>
-References: <20261016164648.251258-1-ada.coupriediaz@arm.com>
- <awm_Mrhdl33J2kyK@willie-the-truck>
-From: Ada Couprie Diaz <ada.coupriediaz@arm.com>
-Content-Language: en-US, en-GB, fr
-Organization: Arm Ltd.
-In-Reply-To: <awm_Mrhdl33J2kyK@willie-the-truck>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_100306_279313_C51F5A73 
-X-CRM114-Status: GOOD (  15.97  )
-X-Spam-Score: -4.4 (----)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1796654059.git.geert+renesas@glider.be>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,51 +69,106 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Cc: Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>, Barry Song <baohua@kernel.org>, Vladimir Murzin <vladimir.murzin@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, Lucas Wei <lucaswei@google.com>, Mark Brown <broonie@kernel.org>, Andre Przywara <andre.przywara@arm.com>, Tejun Heo <tj@kernel.org>, Oliver Upton <oupton@kernel.org>, Sascha Bischoff <Sascha.Bischoff@arm.com>, linux-arm-kernel@lists.infradead.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Will,
+On Mon, Dec 07, 2026 at 03:58:32PM +0100, Geert Uytterhoeven wrote:
+> From: Geert Uytterhoeven <geert+renesas@glider.be>
+> 
+> The following changes since commit df85c8ee22391046200bb057c85717eb906e464a:
+> 
+>   arm64: dts: renesas: rzg3s-smarc: Enable CAN-FD (2026-11-23 11:05:32 +0100)
+> 
+> are available in the Git repository at:
+> 
+>   git://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-devel.git tags/renesas-dts-for-v7.5-tag2
+> 
+> for you to fetch changes up to 5eca4bca6022171c1e985373542996d17df498a6:
+> 
+>   arm64: dts: renesas: r8a78000: Add GPIO controller nodes (2026-12-03 17:33:12 +0100)
+> 
+> ----------------------------------------------------------------
+> Renesas DTS updates for v7.5 (take two)
+> 
+>   - Prepare gPTP support for the R-Car V4H SoC,
+>   - Add Input Video Control (IVC) and Arm Mali-C55 Image Signal
+>     Processor (ISP) support for the RZ/V2H SoC and the RZ/V2H EVK and
+>     Kakip boards,
+>   - Add thermal (TSU), USB2.0, SD, eMMC, SDHI, and ADV7535 DSI-to-HDMI
+>     and ITE6263 LVDS-to-HDMI overlay support for the RZ/G3L SoC and its
+>     SMARC development board,
+>   - Add ADC support for the RZ/V2H and RZ/N2H SoCs and their EVK boards,
+>   - Add GPIO support for the R-Car X5H SoC,
+>   - Miscellaneous fixes and improvements.
+> 
+> Note that this includes DT binding definition updates for the R-Car X5H
+> SoC, which are shared by the clock subsystem and DT source files.
+> 
+> Thanks for pulling!
+> 
+> ----------------------------------------------------------------
+> Biju Das (9):
+>       arm64: dts: renesas: r9a08g046: Enable TSU
+>       arm64: dts: renesas: r9a08g046: Add USB2.0 host/phy device nodes
+>       arm64: dts: renesas: r9a08g046: Add USB2.0 function device nodes
+>       arm64: dts: renesas: r9a08g046l48-smarc: Enable USB2.0 support
+>       arm64: dts: renesas: r9a08g046l48-smarc: Add overlay for ADV7535 DSI-to-HDMI
+>       arm64: dts: renesas: r9a08g046l48-smarc: Add overlay for ITE6263 LVDS-to-HDMI
+>       arm64: dts: renesas: r9a08g046: Add SDHI nodes for RZ/G3L SoC and SDHI1 pincontrol on SMARC EVK
+>       arm64: dts: renesas: rzg3l-smarc-som: Enable SD/eMMC on SDHI0
+>       arm64: dts: renesas: rzg3l-smarc-som: Enable SDHI2
+> 
+> Daniel Scally (3):
+>       arm64: dts: renesas: r9a09g057: Add IVC and ISP nodes
+>       arm64: dts: renesas: r9a09g057h44-rzv2h-evk: Add ISP and IVC nodes
+>       arm64: dts: renesas: r9a09g057h48-kakip: Enable ISP and IVC nodes
+> 
+> Geert Uytterhoeven (7):
+>       dt-bindings: clock: renesas,r8a78000-cpg: Add remaining PERW clocks
+>       dt-bindings: clock: renesas,r8a78000-cpg: Add remaining RT clocks
+>       dt-bindings: clock: renesas,r8a78000-cpg: Add all PERE clocks
+>       dt-bindings: clock: renesas,r8a78000-cpg: Add all HSCN clocks
+>       arm64: dts: renesas: r9a09g056: Move wdt1 node
+>       arm64: dts: renesas: r9a09g057: Move wdt1 node
+>       Merge tag 'renesas-r8a78000-dt-binding-defs-tag4' into renesas-dts-for-v7.5
+> 
+> Lad Prabhakar (10):
+>       arm64: dts: renesas: r9a09g047: Drop GBETH filter properties
+>       arm64: dts: renesas: r9a08g046: Drop GBETH filter properties
+>       arm64: dts: renesas: r9a09g056: Drop GBETH filter properties
+>       arm64: dts: renesas: r9a09g057: Drop GBETH filter properties
+>       arm64: dts: renesas: r9a09g077: Drop GBETH filter properties
+>       arm64: dts: renesas: r9a09g087: Drop GBETH filter properties
+>       arm64: dts: renesas: r9a09g057: Add ADC node
+>       arm64: dts: renesas: r9a09g056: Add ADC nodes
+>       arm64: dts: renesas: r9a09g057h44-rzv2h-evk: Enable ADC
+>       arm64: dts: renesas: r9a09g056n48-rzv2n-evk: Enable ADC
+> 
+> Marek Vasut (1):
+>       arm64: dts: renesas: r8a78000: Add GPIO controller nodes
 
-On 27/11/2026 17:34, Will Deacon wrote:
-> Hi Ada,
->
-> On Fri, Oct 16, 2026 at 05:46:44PM +0100, Ada Couprie Diaz wrote:
->> This is a follow-up to [0] which goes further than initially anticipated.
->> Indeed, after Vladimir's comment I checked what was going on
->> in more details and realized that the system register definitions had some
->> mistakes, were quite inconsistent and duplicated the sysreg definitions
->> in `arch/arm64/include/sysreg.h`.
->>
->> Thus this series takes the approach of re-using the encodings we already
->> define and depend on, and making easier to re-use if needed.
->> That meant I could also clean up unecessary operations and distinctions.
->>
->> This simplification _could_ be taken further by completely removing the
->> insn enum in favour of using the sysreg.h definitions directly,
->> but I figured it was useful to keep the enum for typing/argument hints.
->>
->> I was unsure of how to split this series, so patch 2 and 3 could reasonably
->> be squashed into patch 4 if that does not make the commit too unscrutable.
-> This doesn't apply on top of arm64's for-next/sysregs branch. Please can
-> you rebase it and post a new version, taking into account Vladimir's
-> minor comments?
-Sorry for the delay, I was away last week.
-v2 is rebased on top of for-next/sysreg and includes the changes 
-suggested by Vladimir,
-it should be at 
-https://lore.kernel.org/r/20261207175651.254449-1-ada.coupriediaz@arm.com .
+This adds warnings:
 
-I did not have any conflict applying to for-next/sysreg, so hopefully 
-that was the correct branch ?
-> Cheers,
->
-> Will
-Thanks,
-Ada
+      1 gpio@c9b00910 (renesas,gpio-r8a78000): "gpio-ranges" is a required property
+      1 gpio@c9b00110 (renesas,gpio-r8a78000): "gpio-ranges" is a required property
+      1 gpio@c1081110 (renesas,gpio-r8a78000): "gpio-ranges" is a required property
+      1 gpio@c1080910 (renesas,gpio-r8a78000): "gpio-ranges" is a required property
+      1 gpio@c1080110 (renesas,gpio-r8a78000): "gpio-ranges" is a required property
+      1 gpio@c0800910 (renesas,gpio-r8a78000): "gpio-ranges" is a required property
+      1 gpio@c0800110 (renesas,gpio-r8a78000): "gpio-ranges" is a required property
+      1 gpio@c0401910 (renesas,gpio-r8a78000): "gpio-ranges" is a required property
+      1 gpio@c0401110 (renesas,gpio-r8a78000): "gpio-ranges" is a required property
+      1 gpio@c0400910 (renesas,gpio-r8a78000): "gpio-ranges" is a required property
+      1 gpio@c0400110 (renesas,gpio-r8a78000): "gpio-ranges" is a required property
+
+Please adjust the binding or add "gpio-ranges". Clearly not required if 
+working.
+
+Rob
 
