@@ -2,73 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5831F606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 12:28:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E2FC606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 12:28:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Noqzp/sc;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C1ZzpYtc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Wz2T1CYu;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ve7z3acK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:To:
 	From:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4/LkYTgFiAjS6g+AflF91u9PxJ2n3ULjtZgz7HHcofE=; b=Noqzp/sc3wL0pK
-	lsI91P5rZwxQsiNw/i5VkWSXKVECKd57Qt89HZCW+VJy8rVNlBpNJg+6jbwJrNae4Mm+bkOXra4qH
-	RLOAv6A1u4CYtUBgXjopzBUo/A+jiaGfRNCC3XQvkAYMNKSWLx8+LWfIe9ZrizurZpBAxsCL74Hi5
-	j3zqRgSoPFIqtUytjOf9i+vr2WK1Hmojt+cwyBlkSQ6BUAJetKn1SySzwZQbTJrjjSSjiqPbxZFyW
-	rkLRDGW+TZqTA+XEXjM+7F4BEU4kgmw8IvZUc0zf5obGmRYUapIAXAEseAM1XwPPKwGcmuw2vioyh
-	rf2PmOKHUP1Y/sDoWJnQ==;
+	List-Owner; bh=061LGvC7OE279fO8gYPluNPHqOQQJGh17RAFDDgB22Q=; b=Wz2T1CYuW+K0S6
+	XMv0F0/DfeTY3+cWw4S68awxRNtIOdV0aOCJP9nKW2G4KQGlHv0FPXTZrq7SA81FwHQymcSs48BGG
+	yNR9J3LlZR4TEU23qTfuW5GjkBnU3ESQjeYjQsGsTlL2PpzG/hn5QH0qXDA+S9wNXwsMb/gzfK0BW
+	NSYXygl3VEdUaZIerCW0ZVLEUh0jN4Tn4vNlC4wu+LjXcTwft9ysNO+/BVdjIUwG55QdL5foezJLD
+	eZwEtqVM7L6AHU7+DuXLSfRspMfWA4YQRrr0jJXJslvKzh5qGYCnUHa7NY++SfCn3bNQ3Ed8ITUMk
+	RocQp6qYOvo637IjzekA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xauJ6-00000008x5f-24cF;
-	Tue, 08 Dec 2026 12:28:32 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xauJL-00000008x7h-1tyr;
+	Tue, 08 Dec 2026 12:28:47 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xauJ4-00000008x5Y-3uls
+	id 1xauJA-00000008x5z-0xHZ
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 12:28:30 +0000
+	Tue, 08 Dec 2026 12:28:37 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 39E3545135;
-	Tue,  8 Dec 2026 12:28:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1AD41F00936;
-	Tue,  8 Dec 2026 12:28:27 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 37F7C61B63;
+	Tue,  8 Dec 2026 12:28:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A841B1F0092B;
+	Tue,  8 Dec 2026 12:28:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796732910;
-	bh=4/LkYTgFiAjS6g+AflF91u9PxJ2n3ULjtZgz7HHcofE=;
+	s=k20260515; t=1796732914;
+	bh=061LGvC7OE279fO8gYPluNPHqOQQJGh17RAFDDgB22Q=;
 	h=From:To:In-Reply-To:References:Subject:Date;
-	b=C1ZzpYtcOGtoTGGgHsZ5F4wN7ftxi8ea7QVsDPUTLPFp4ve4GbvVvXh57sTaZnpQJ
-	 7Ch1FY+iF6cnf1d+ZReb/Q9BlrJlePhM3TSZpvf4hGor/UAzRg7R2+Agkn/7D1N7jX
-	 SG7qeP0SGJHxMck4w7aWGONtWv+/HAGAP9N6qBw3DMPaxvXfUw5TCo0lngTNw6UWxU
-	 885r0Et3KSrtdsUiJTUMv90b8Yzenn8TDD9XcnTGL1eVtnl9/Pnx6MEbSeJUCQc2I5
-	 E1qIB0ZioRdTofWwoD4hMk2xwnudiSco/Yd4TQ3eECLWtoc3cVFvAi6Io8lKBGANEx
-	 JLclpJTjJdYzg==
+	b=Ve7z3acKxc19Ncfj2GhU/Qjp6qfE4o9dUonqUoykg5BDDr8B0IXVbsRLWKGHFMNtU
+	 aN7NNXdT2By6+Fr3E9mkPCYi2JNFe037RBejQC6YXQ4rzYODtU9R22645XUCO0E+Cj
+	 pnL+BAD2jrzBZFBHjaZDtuuPLBCDHk6GlhNLF7pcKgwK3JS8OBikkfRs/APa4POUbk
+	 TCdx+rS0WakQVfBKzfRMSHRGq+0UmjES8RfMbBqC442obU5X+h4QI5p9S3ky4jbiAQ
+	 5OL2ok8aN8+1KnQ0bmiT6w7I9gd6mQVzXFhQMrjEJfIFjDzZJeN+Lf0+2mRJJ5TU/c
+	 nOrAHPy4xza5Q==
 From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+To: Ban Tao <fengzheng923@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
  Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>, 
- linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+ Samuel Holland <samuel@sholland.org>, linux-sound@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, 
  Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
-In-Reply-To: <20261202150416.174091-1-tien.nguyenminh@embeddedlinux.blog>
-References: <20261202150416.174091-1-tien.nguyenminh@embeddedlinux.blog>
-Subject: Re: [PATCH] dt-bindings: sound: sun4i-i2s: Add Allwinner A733
+In-Reply-To: <20261202150446.174811-1-tien.nguyenminh@embeddedlinux.blog>
+References: <20261202150446.174811-1-tien.nguyenminh@embeddedlinux.blog>
+Subject: Re: [PATCH] dt-bindings: sound: sun50i-h6-dmic: Add Allwinner A733
  compatible
-Message-Id: <179666812886.222727.10728966319858512138.b4-ty@b4>
-Date: Mon, 07 Dec 2026 18:28:48 +0000
+Message-Id: <179666840072.222727.7333253172695985061.b4-ty@b4>
+Date: Mon, 07 Dec 2026 18:33:20 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1142; i=broonie@kernel.org;
- h=from:subject:message-id; bh=stYUWJAfx1dhDp7bfInKn0j2aZJmGWq12959tXffo3g=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFv7800Fh1ZcmNmYdvNb/33ZNetL/8UI9DQ/nNSztXz
- TbZ7sjP0VHKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJWCQyMrzaUivNx8cVwSpQ
- +Zgv7YjjhA1SE+RWWkUKFUfxnX8XUsnwV6b385cGg892fbJLc00jb0zau7k2b5GVZseea94fFh9
- z4QYA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1152; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=9ngMaYgyrNFodv1gPUdWEMyZq2DWnVGZRq/ay/cPXQg=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFv79vybVlltULTptpy/xtf9HnHVNbjx3YsWtdsZun1
+ 8NGff6GjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEzkGT8jw0fOzIA/qrPdbq94
+ u32SdJioQtiqy5kB8Xrh6/R+NGZ6lzMyXJVnlntq/MFXvedC9Ytbj64uuCV5029b9FX2vN9bry3
+ 4wwIA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -89,8 +89,8 @@ X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 02 Dec 2026 22:04:16 +0700, Nguyen Minh Tien wrote:
-> dt-bindings: sound: sun4i-i2s: Add Allwinner A733 compatible
+On Wed, 02 Dec 2026 22:04:46 +0700, Nguyen Minh Tien wrote:
+> dt-bindings: sound: sun50i-h6-dmic: Add Allwinner A733 compatible
 
 Applied to
 
@@ -98,8 +98,8 @@ Applied to
 
 Thanks!
 
-[1/1] dt-bindings: sound: sun4i-i2s: Add Allwinner A733 compatible
-      https://git.kernel.org/broonie/sound/c/75e4f38f2c96
+[1/1] dt-bindings: sound: sun50i-h6-dmic: Add Allwinner A733 compatible
+      https://git.kernel.org/broonie/sound/c/afb974df932a
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
