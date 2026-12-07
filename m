@@ -2,62 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C2A6606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 17:52:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B106606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 17:52:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fjTFS4aY;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbiidBKy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B+ZWyTOP;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkdJh4h4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=tQYPh3R7L04fkYkw02LIhPLDDU2vwX2u5ivXgGyzFt4=; b=fjTFS4aYXfgjqy
-	CEvfQgkONeTXlV9ZF03J2ap5w6NEQp1fLTe1KnLlkIVzZPGfSDWatC3JYxjGYNl6WWs8nh1o9d1tX
-	D0Uh+RP1L0XE5/K7hMWFJP6caVDs4UoOJEynkaGHba1e4WdU1cq0mpQAKjlaYcMYSm0ETYwc/AxDG
-	1xI7RnnTw8R91ZGF/mkKkR+w+zONHT/2voM0AVBWqAV0JoYg2SQ68YGzmaW3rttleqMddSwtWsi4Y
-	u63EvKu5TGgmRCZTytVggZNU8/VWdb45MzX8dcov04Cx7bxDTwoo/kuh2yPoEk5GncCCj2KRCtEXd
-	KXNDkI/ijYu22jUuyTmA==;
+	List-Owner; bh=gK83FtVLEROqIAg9UG9gCLU5pVBfoxsg77XSr+0WyyE=; b=B+ZWyTOP3hCYPY
+	Z8mqVWXrKbtjI9jF7v9cyLtO+rooG66WtbCAUL8dZrCTYEvQii1w71RaYIxfth2+0rL8hY8Oz/evv
+	AWDqOWA65Dh4kUom6+TcmoIkeKqFNqBxqtzWNpKWd/WkzHtq5V/G5RWgezadbd2/n6MOXE5+n4JQI
+	Utw8DEzXocj6DQOXR+m3YNWaK9dkqMo/0W+GjJUoadXqN6ioWCRmDlSLQFlK55YYxhsCzdY1m/nVX
+	FGnGYR+qmbIIXut3kcy9WSbZcZst+5GEjJdHsZvwOZcL4gZ0mmjntR3ZdLj03O1oUNBaBNB8ltr1K
+	e0mJS5lykNTP/G0dd2Rg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xact9-00000006mJP-27cq;
+	id 1xact9-00000006mJB-1jFn;
 	Mon, 07 Dec 2026 17:52:35 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xact4-00000006mGp-2lhX
+	id 1xact6-00000006mGt-1UuY
 	for linux-arm-kernel@lists.infradead.org;
 	Mon, 07 Dec 2026 17:52:33 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0749461301;
+	by tor.source.kernel.org (Postfix) with ESMTP id B3A7060E84;
+	Mon,  7 Dec 2026 17:52:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29AD51F00936;
 	Mon,  7 Dec 2026 17:52:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 954E31F00A04;
-	Mon,  7 Dec 2026 17:52:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796665949;
-	bh=tQYPh3R7L04fkYkw02LIhPLDDU2vwX2u5ivXgGyzFt4=;
+	s=k20260515; t=1796665951;
+	bh=gK83FtVLEROqIAg9UG9gCLU5pVBfoxsg77XSr+0WyyE=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=EbiidBKyyLTF9blrHHzqJHBCH8tsnFMfxk+8Nab7Tlgcr4S0DYyHAuejPX9JGtRtn
-	 KVNpOABkaPPYScg/k55IOuRdgbWR4ScOIcZpAscBthXgvhWsfteFzpp+XngVIUzjzX
-	 W84VETbVT0F3Hxf6y6tK4eOj8gtNkZ7Rc/Z81+3eOKquNALfQPYyZufzRnF7wE3YJO
-	 FoRTvfwr6nDx5SEXMS87zJeRcbz/f9/JLfQxE5ezTP5L4uH8HdZLme26GZPY425Ut8
-	 WWPad4FCH1aWFtI2cC/Lt9pI+LKJM3EeYOiODoEGisZCpmBOqdLPB6idxkpQKkLpFf
-	 PxuLBua8aGxOA==
+	b=YkdJh4h4UiippoSRQOmwxv8DljC6KWpnqFOmeQ4z3Nyeg4lkQ29bC75J5V4mrv2LK
+	 OvIWQ1HQM4tabmIuixByVdhHbirEdfeKJErur+IQKiZseZ9zdq1ovP+rfZsCTTvj21
+	 l055r4Vh2BdlkF6b9CQSdEeaAtKTtahFOcz4ZjZ5Rc1OBf0UovAk5YZixiv+3HoAn3
+	 2d60m4LPD8rs6MeERWGv4Z7MNv/k7MY7X3UgVH8+kA49UY2R30e93i7AhO/Q+WvP4V
+	 r/xExL1mut42aysozR19sOtRt2rLJkdnJO0lWlyVztL/HaP0fIrn7qTu2zfHk2R15+
+	 yif2DkauSZyCA==
 From: Chen-Yu Tsai <wens@kernel.org>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>, 
- Martin Kelly <mkelly@xevo.com>, Jelle van der Waa <jelle@vdwaa.nl>, 
- Abel Vesa <abel.vesa@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev
-In-Reply-To: <20261203-arm-dts-nanopi-neo-air-wifi-lpo-v1-1-e768313a9e9e@oss.qualcomm.com>
-References: <20261203-arm-dts-nanopi-neo-air-wifi-lpo-v1-1-e768313a9e9e@oss.qualcomm.com>
-Subject: Re: [PATCH] ARM: dts: allwinner: nanopi-neo-air: Add LPO clock to
- WiFi pwrseq
-Message-Id: <179666594736.1978496.1400534021570582400.b4-ty@kernel.org>
-Date: Tue, 08 Dec 2026 01:52:27 +0800
+To: Yang Siyuan <hsyysy@163.com>
+Cc: Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261117094551.13555-1-hsyysy@163.com>
+References: <20261117092024.12163-1-hsyysy@163.com>
+ <20261117094551.13555-1-hsyysy@163.com>
+Subject: Re: [PATCH v2] arm64: dts: allwinner: rg35xx: keep RTL8821CS
+ powered during suspend
+Message-Id: <179666594992.1978496.10029909559444598355.b4-ty@kernel.org>
+Date: Tue, 08 Dec 2026 01:52:29 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -81,21 +79,24 @@ X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 03 Dec 2026 23:25:26 +0200, Abel Vesa wrote:
-> The AP6212 module on the NanoPi NEO Air needs the 32.768 kHz LPO clock,
-> which comes from the RTC clock fanout (CLK_OSC32K_FANOUT). That clock is
-> currently only referenced by the Bluetooth node on UART3, so nothing
-> enables it when brcmfmac probes the SDIO function. The WiFi probe then
-> fails with:
+On Tue, 17 Nov 2026 17:45:51 +0800, Yang Siyuan wrote:
+> The RTL8821CS SDIO WiFi on the RG35XX Plus/SP is soldered and powered by
+> CLDO4.  rtw88's SDIO suspend callback asks the MMC host to keep power
+> during system suspend:
 > 
->   brcmfmac: brcmf_sdio_htclk: HT Avail timeout (1000000): clkctl 0x50
+>     rtw88_8821cs mmc1:0001:1: Failed to host PM flag MMC_PM_KEEP_POWER
+> 
+> sdio_set_host_pm_flags() only accepts MMC_PM_KEEP_POWER when the host's
+> pm_caps contains it, and mmc_of_parse() sets that flag from the
+> "keep-power-in-suspend" DT property.  Without it, the first s2idle
+> suspend aborts with -EINVAL before the system can enter suspend.
 > 
 > [...]
 
 Applied to sunxi/dt-for-7.5 in sunxi, thanks!
 
-[1/1] ARM: dts: allwinner: nanopi-neo-air: Add LPO clock to WiFi pwrseq
-      https://git.kernel.org/sunxi/linux/c/dddf186b8e8b
+[1/1] arm64: dts: allwinner: rg35xx: keep RTL8821CS powered during suspend
+      https://git.kernel.org/sunxi/linux/c/2a36207d0e7b
 
 Best regards,
 -- 
