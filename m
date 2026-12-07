@@ -2,98 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95F75606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 01:05:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFEC7606A33F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 01:06:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m7P66A9F;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=tNEDpo/M
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jGra32sl;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V5ubIhXw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:Content-Type:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=k0Hu2vPhf0vgAJTk7iHi6GaPdr7rli4BSDVCo/xcZTk=; b=m7P66A9F9BbYwA
-	27eVA4CNnTyLe/XWrm79MWBxjGjdBMDFKOiK/dKbO2yTRLHh3npS9FXBAeS48PPZXActiS0AATfkf
-	etO7nvOXgnN+FdwmiDyejwHBXfYGa/BiiHBCAKND0hzxOyWQyIj8bp/8k6XEnbSbub9Z1DSAskVAK
-	bMnCLC1pjXcvGrpQ4MDnGKocbIEH6UzJxw559/KIG4+PJGhRrIvdSzStGGvqBWCn5y9ZS7LXqUo9G
-	cC99xIMMRl39i1vRnsNkAUzmET6nJtwOTQjU8DGKv+q/P1XzUShxgSGQZYXIjVqzlY89x+WFANicP
-	j5cIs0ZYrYVgsy/iFtUg==;
+	List-Owner; bh=CL3dLvY+EgG6S/TmNhK8Em6zw7OLBgYEF5dysbw2vjw=; b=jGra32slZ8tSNX
+	xS0UXfkXje2OcOCj1SsJEv8MDmSQkexLYNyI6rlDw5hxFlJiMmsdrSrMoRm81YufMH0Lm4+FWV388
+	rVYO6CXaLm1E+iKAVHpcNKW67kS0h2QPfIIABVJSUZIsEz/kI7dE3dtGuui8PRQENyvs+t2w5CUeD
+	Uxq8tySOW9jVtCyA4ei0vRP1t6t7VNz7YgiBjr4KHz2+QI5GmzNviO2ae//7qpsNzEP8P0jA+gAxT
+	rb34pjGJoclLe4Zr9i98Qsu4ILuMdqFqmxVm/4dtvqE7m2z6+AKYoBzPVdad6cI52JKE0ABICNeQ4
+	5rHCNdge8fl4TjyGs5AQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaNAd-00000004I0i-3ZPB;
-	Mon, 07 Dec 2026 01:05:35 +0000
-Received: from out30-131.freemail.mail.aliyun.com ([115.124.30.131])
+	id 1xaNBZ-00000004IAE-0Xpa;
+	Mon, 07 Dec 2026 01:06:33 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaNAa-00000004I0G-0rbw
+	id 1xaNBY-00000004I9p-1biR
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 01:05:35 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796605525; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=k0Hu2vPhf0vgAJTk7iHi6GaPdr7rli4BSDVCo/xcZTk=;
-	b=tNEDpo/MxNVhe6VCY8kGlrVIXhgFgRxJNwnvA+JOAmL1rQERT8xKdNmxyZZ+zIrpE2+x5h3V1x7StH51U3R3+MGZSqyEl/BfzpmfCP+Aj+n6xuRTrOgePAsAYZTWQuDbYjih1uJ7KSB39YLr8UvlWZsn3kxa9SIFPlGJCe4EB1Y=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=42;SR=0;TI=SMTPD_---0XGMmlRm_1796605513;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGMmlRm_1796605513 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 07 Dec 2026 09:05:23 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: Shivank Garg <shivankg@amd.com>
-Cc: david.laight.linux@gmail.com,
-	torvalds@linuxfoundation.org,
-	ying.huang@linux.alibaba.com,
-	Hrushikesh.Salunke@amd.com,
-	usama.arif@linux.dev,
-	ryan.roberts@arm.com,
-	david@kernel.org,
-	mhocko@suse.com,
-	pfalcato@suse.de,
-	tglx@kernel.org,
-	rientjes@google.com,
-	lance.yang@linux.dev,
-	peterz@infradead.org,
-	liam@infradead.org,
-	linux-kernel@vger.kernel.org,
-	catalin.marinas@arm.com,
-	bharata@amd.com,
-	tianruidong@linux.alibaba.com,
-	x86@kernel.org,
-	bp@alien8.de,
-	rppt@kernel.org,
-	baolin.wang@linux.alibaba.com,
-	dev.jain@arm.com,
-	surenb@google.com,
-	nhuhuan@google.com,
-	will@kernel.org,
-	hpa@zytor.com,
-	mingo@redhat.com,
-	nico.pache@linux.dev,
-	baohua@kernel.org,
+	Mon, 07 Dec 2026 01:06:32 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id CB85D419AA;
+	Mon,  7 Dec 2026 01:06:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2849A1F00936;
+	Mon,  7 Dec 2026 01:06:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796605591;
+	bh=CL3dLvY+EgG6S/TmNhK8Em6zw7OLBgYEF5dysbw2vjw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=V5ubIhXwdM4wNvcF/FfOCiqWU80TIHDZiHbLYKru5AHEAGsWBOmf5lz6Y7u8O0lMc
+	 xKfZb1d5ekCvUKxVdYTPw4fJHR8vAUQjbe/jlnZuirBkefNRiCbHp2JqNxrJUURIfK
+	 f74mnSOGt8rAICNy0UN0Zlnt0kvG0vh8dn9TYodQ203zLBx8IhxIU8Ol3Kd7Mrh0O/
+	 HWE7rOPZwVJM3IXJDMZgmtkJ+S1NQvhlQUJ3PegFa6RG/CRr2ERyQFDs/tqvdcnXH8
+	 lGW7mHwKO583veIGGS2/AJN2MDbqyRyy13cP+D3xMhWLvV5zkrxEEYvZVbzaWqVCxJ
+	 +97wa1Xl37yKA==
+From: Thierry Reding <thierry.reding@kernel.org>
+To: Hemanth Selam <hemanth.selam@gmail.com>
+Cc: Russell King <linux@armlinux.org.uk>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
 	linux-arm-kernel@lists.infradead.org,
-	ziy@nvidia.com,
-	vbabka@kernel.org,
-	tejavojjala@google.com,
-	ankur.a.arora@oracle.com,
-	linux-mm@kvack.org,
-	akpm@linux-foundation.org,
-	kas@kernel.org,
-	dave.hansen@linux.intel.com,
-	ljs@kernel.org,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: Re: [PATCH v4 1/6] mm/highmem: introduce copy_mc_can_batch() and __copy_mc_pages()
-Date: Mon,  7 Dec 2026 09:05:11 +0800
-Message-ID: <20261207010511.4091411-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <d070009c356f7c7093555f1950efff19197285bb.camel@amd.com>
-References: <20261201-batpagecopy-v4-1-dd82a573e573@amd.com> <20261204034522.302814-1-jiangtianfeng@linux.alibaba.com> <d070009c356f7c7093555f1950efff19197285bb.camel@amd.com>
+	linux-tegra@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] ARM: tegra: fix typo "fuction" in comment
+Date: Mon,  7 Dec 2026 02:06:19 +0100
+Message-ID: <20261207010623.877028-2-thierry.reding@kernel.org>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261006060149.44677-1-hemanth.selam@gmail.com>
+References: <20261006060149.44677-1-hemanth.selam@gmail.com>
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_170532_925509_E64CFE21 
-X-CRM114-Status: UNSURE (   7.24  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,56 +71,24 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Shivank,
+From: Thierry Reding <treding@nvidia.com>
 
-Thanks. Reusing __HAVE_ARCH_COPY_MC{_USER}_HIGHPAGE is cleaner than a
-new Kconfig symbol, and I am happy to go with your version.
+On Tue, 06 Oct 2026 11:31:48 +0530, Hemanth Selam wrote:
+> Fix a typo in a comment, reported by scripts/checkpatch.pl using the
+> misspelling list in scripts/spelling.txt.  Only a comment is touched,
+> there is no code change.
 
-Checked against the arm64 series:
+Applied, thanks!
 
-  https://lore.kernel.org/all/20261205012435.1406255-1-jiangtianfeng@linux.alibaba.com/
+[1/1] ARM: tegra: fix typo "fuction" in comment
+      commit: 80d074abc61b
 
-  - 6/9 "arm64: support copy_mc_[user]_highpage()" defines both
-    macros in arch/arm64/include/asm/page.h, under
-    #ifdef CONFIG_ARCH_HAS_COPY_MC. Nothing else in the tree defines
-    them, so x86-64 and ppc64 keep the fast path with no change, as
-    you said.
-
-  - The same 6/9 also adds the #ifndef __HAVE_ARCH_COPY_MC_HIGHPAGE
-    and #ifndef __HAVE_ARCH_COPY_MC_USER_HIGHPAGE guards around the
-    generic copy_mc_highpage() and copy_mc_user_highpage() in
-    include/linux/highmem.h, and it is the patch that selects
-    ARCH_HAS_COPY_MC on arm64. So the macro, the guards and the
-    Kconfig select arrive together; there is no window where arm64
-    has ARCH_HAS_COPY_MC but not the macros.
-
-  - With those guards in place there is no reverse gap either: an
-    architecture that provides its own copy_mc_highpage() has to
-    define __HAVE_ARCH_COPY_MC_HIGHPAGE, otherwise the generic static
-    inline and the arch version are both defined and the build
-    fails.
-
-  - include/linux/highmem.h reaches arch/arm64/include/asm/page.h
-    through linux/mm.h, so the macros are visible at the point where
-    copy_mc_can_batch() would live in the same header.
-
-One thing to be aware of: the test asks whether an arch helper
-exists, not whether it carries extra semantics, so an architecture
-whose copy_mc_highpage() is a plain raw-copy wrapper would lose the
-fast path unnecessarily. Conservative, and fine by me.
-
-The arm64 series still needs a respin on my side. That respin keeps
-the arch-specific per-page helpers, so copy_mc_can_batch() returns
-false on arm64.
-
-Thanks,
-Jiangtian
+Branch: for-7.5/arm/core
 
