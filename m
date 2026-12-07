@@ -2,60 +2,56 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2F44606A33C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 10:18:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50553606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 10:18:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ebOfmOSo;
-	dkim=pass (2048-bit key) header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=FtKVnFad
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BFi4wvBm;
+	dkim=pass (2048-bit key) header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=c1o2kJ4K
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=GYASZTvY9FHBIDL2/eVibEjIxaY/Hs3adLUX/ztKkRg=; b=ebOfmOSof/T+jd
-	Ryaj3eUMgZvydjvZcSM8iO1NKKqFQGpF51bgSDkzSnkc0glA3aj2gKN+7KnK+dFTAw+5VVa8PNCN2
-	fYv6PBIUa4GB789YOJGOS1bBBxo1B7AzoYqBlMMCPp3Dw2XvaGAhoJjWCeP1SY3qzxbbB9GjR1wtv
-	UBeG/TA6KL8CS6j6DLWvZgkq53Rpr8YLFqLudhwOqYbGpzwE/HdAbAa9vpGY5TNwuCpPFEBmHuwwS
-	1TB14+Ex3WX/rDcDWEyaz5n8okEzaca899fFox4b5pN6cMnt0NGUAn3QtSXLvvLwpLITISlbczexv
-	8ZQXdDi9v8AsETZWrBfA==;
+	List-Owner; bh=VDBEiwThs73AST0Gy/WskUHlh6C1+yLNr086X9HyelA=; b=BFi4wvBmZPYeXw
+	IF632/wJdTvljUxmDTM9HTtP06kLgPnMiKQDrHuncccLczRzq7c6sJ2GZdgWbmM3XsFtuNjynm3Bs
+	Gjark+Y6cWKjqAKdpBLTT5fWYnq0la7wvh30gUOP9bJRhPeH1xlTvOEYn34ZuphBw+7G/CsPhteq6
+	kiA2Lr0XqcffYZYV0BekmnZusTTav8cEM+zfaj6KPi27kgXIeGKip/9UDOt0Epe/eW8dKOLbDKvCu
+	4Cqjm9+Uth7fVzjWEUvnPUGyZ1PnCzjME1VsGnm1NftfshqYfC+Y42DBZ6Dx1nkUFhPS+/rLY4YUt
+	WtNQZRFFhB9ZfTpniqYw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVnW-00000005D6U-0ENo;
-	Mon, 07 Dec 2026 10:18:18 +0000
+	id 1xaVnb-00000005D9R-1z0Q;
+	Mon, 07 Dec 2026 10:18:23 +0000
 Received: from mail.thorsis.com ([217.92.40.78])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVnT-00000005D5i-13BU
+	id 1xaVnY-00000005D6u-3IuF
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 10:18:17 +0000
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 801121497A22;
-	Mon, 07 Dec 2026 11:18:14 +0100 (CET)
+	Mon, 07 Dec 2026 10:18:22 +0000
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A4CEB1497B7D;
+	Mon, 07 Dec 2026 11:18:24 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=thorsis.com; s=dkim;
-	t=1796638698; h=from:subject:date:message-id:to:cc:mime-version:
+	t=1796638705; h=from:subject:date:message-id:to:cc:mime-version:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=GYASZTvY9FHBIDL2/eVibEjIxaY/Hs3adLUX/ztKkRg=;
-	b=FtKVnFadSNg6wKfg5ksHolpraRapxvX0Cxwrp8tPYUNxRHCu9d2Y0aeslzKyo9BHURVuip
-	Ac3bu9r2rxOu54bFrsjmWHBC5bqo4uFJvribIV4+VJGPi/HGswyp3pEgxJISYH2TMl/h6N
-	qWyF9q/AfPygkmvN8byjBvYH0WKvLhcCS7JN4rG0jtYMCGFy1X7feYZDvdctvNB3iWYAck
-	WSsIdPc6nv8w+Y+uUkADQJTK+or0XT0INNrBjm2v76JcNdK081EE80eObijcFQePQfQqLd
-	n8xp+2qUGUIzZuk4hvOh17ZlFXiHXpgeyp8/NKPEnxZbqVrsXHE1/ByuMd6C8w==
+	bh=VDBEiwThs73AST0Gy/WskUHlh6C1+yLNr086X9HyelA=;
+	b=c1o2kJ4KUh199/JVLG3pDxAl0ItK6dL/OFUV3HBKyqTnZMKjVI1kTiN7+zRNZULZ7xArYZ
+	fKtWhamKDpW+sKuLuxawpGjUmystcdmYeBjBOmYLJXsCS7g7f6syeM6ZoN5SyU146Z7oUS
+	ZPYPBsjmahsAek3gsEDBxQxRt7YWrPoRavsuzUCK/IbJZDthmLqV8jhMvg+DaHhwBOXQBP
+	RxYisHZfMnhxeFCnXjoKpIuDUSur6VaJneZ4nlj5t+0rR7wCmBFwnIhnVhKyk0f/uw/Jbl
+	d5XgnDwN8J7Du6B0U1rinny7w9GvGos06pSCxUUU83/XwWWfZn/On486yj1NKA==
 From: Alexander Dahl <ada@thorsis.com>
 To: Claudiu Beznea <claudiu.beznea@tuxon.dev>
 Cc: Nicolas Ferre <nicolas.ferre@microchip.com>,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	Ryan Wanner <ryan.wanner@microchip.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Mihai Sain <mihai.sain@microchip.com>,
-	Manikandan Muralidharan <manikandan.m@microchip.com>,
-	Durai Manickam KR <durai.manickamkr@microchip.com>,
-	linux-clk@vger.kernel.org (open list:COMMON CLK FRAMEWORK),
-	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Microchip (AT91) SoC support),
+	stable@vger.kernel.org,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-arm-kernel@lists.infradead.org (moderated list:MICROCHIP OTPC DRIVER),
 	linux-kernel@vger.kernel.org (open list)
-Subject: [PATCH v5 05/16] clk: at91: Allow enabling main_rc_osc through DT
-Date: Mon,  7 Dec 2026 10:15:31 +0100
-Message-ID: <20261207091603.37152-6-ada@thorsis.com>
+Subject: [PATCH v5 08/16] nvmem: microchip-otpc: Avoid reading a write-only register
+Date: Mon,  7 Dec 2026 10:15:34 +0100
+Message-ID: <20261207091603.37152-9-ada@thorsis.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207091603.37152-1-ada@thorsis.com>
 References: <20261207091603.37152-1-ada@thorsis.com>
@@ -64,8 +60,8 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_021815_764988_78755A20 
-X-CRM114-Status: GOOD (  12.97  )
+X-CRM114-CacheID: sfid-20261207_021821_012062_F2D42F28 
+X-CRM114-Status: GOOD (  10.22  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -85,92 +81,53 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SAM9X60 Datasheet (DS60001579G) Section "23.4 Product Dependencies"
-states:
+The OTPC Control Register (OTPC_CR) has just write-only members.
+Reading from that register leads to a warning in OTPC Write Protection
+Status Register (OTPC_WPSR) in field Software Error Type (SWETYP) of
+type READ_WO (A write-only register has been read (warning).)
 
-    "The OTPC is clocked through the Power Management Controller (PMC).
-    The user must power on the main RC oscillator and enable the
-    peripheral clock of the OTPC prior to reading or writing the OTP
-    memory."
+Just create the register write content from scratch is sufficient here.
 
-The code for enabling/disabling the main rc oscillator clock is already
-present, however, after the at91 clock device tree binding rework in
-2018 (kernel v4.19), it was no longer possible to hook it up via DT.
-
-Export the main RC oscillator for all SoCs featuring an OTPC controller
-where the main RC oscillator is required for proper operation.
-
+Fixes: 98830350d3fc ("nvmem: microchip-otpc: add support")
+Cc: stable@vger.kernel.org
+Reviewed-by: Claudiu Beznea <claudiu.beznea@tuxon.dev>
 Signed-off-by: Alexander Dahl <ada@thorsis.com>
 ---
 
 Notes:
     v5:
-    - address compiler/sashiko warnings
-    
-    v4:
-    - reword commit message
-    
-    v3:
     - no changes
     
+    v4:
+    - Add Reviewed-by tag (thanks Claudiu)
+    
+    v3:
+    - Reorder tags
+    - Add stable tag
+    
     v2:
-    - split out dt-bindings changes into separate patch
-    - extend to drivers for other SoCs providing the OTPC
+    - Add Fixes tag
+    - Remove temporary variable usage
+    - Reword misleading subject (s/writing/reading/)
 
- drivers/clk/at91/sam9x60.c  | 1 +
- drivers/clk/at91/sam9x7.c   | 1 +
- drivers/clk/at91/sama7d65.c | 1 +
- drivers/clk/at91/sama7g5.c  | 1 +
- 4 files changed, 4 insertions(+)
+ drivers/nvmem/microchip-otpc.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/drivers/clk/at91/sam9x60.c b/drivers/clk/at91/sam9x60.c
-index eba6e8c16044d..4a7ff559522eb 100644
---- a/drivers/clk/at91/sam9x60.c
-+++ b/drivers/clk/at91/sam9x60.c
-@@ -227,6 +227,7 @@ static void __init sam9x60_pmc_setup(struct device_node *np)
- 					   50000000);
- 	if (IS_ERR(hw))
- 		goto err_free;
-+	sam9x60_pmc->chws[SAM9X60_PMC_MAIN_RC] = hw;
+diff --git a/drivers/nvmem/microchip-otpc.c b/drivers/nvmem/microchip-otpc.c
+index df979e8549fdb..e2851c63cc0b4 100644
+--- a/drivers/nvmem/microchip-otpc.c
++++ b/drivers/nvmem/microchip-otpc.c
+@@ -82,9 +82,7 @@ static int mchp_otpc_prepare_read(struct mchp_otpc *otpc,
+ 	writel_relaxed(tmp, otpc->base + MCHP_OTPC_MR);
  
- 	hw = at91_clk_register_main_osc(regmap, "main_osc", mainxtal_name, NULL, 0);
- 	if (IS_ERR(hw))
-diff --git a/drivers/clk/at91/sam9x7.c b/drivers/clk/at91/sam9x7.c
-index 1fc4b01a04abf..194a8e44aa0ec 100644
---- a/drivers/clk/at91/sam9x7.c
-+++ b/drivers/clk/at91/sam9x7.c
-@@ -763,6 +763,7 @@ static void __init sam9x7_pmc_setup(struct device_node *np)
- 					   50000000);
- 	if (IS_ERR(hw))
- 		goto err_free;
-+	sam9x7_pmc->chws[SAM9X7_PMC_MAIN_RC] = hw;
+ 	/* Set read. */
+-	tmp = readl_relaxed(otpc->base + MCHP_OTPC_CR);
+-	tmp |= MCHP_OTPC_CR_READ;
+-	writel_relaxed(tmp, otpc->base + MCHP_OTPC_CR);
++	writel_relaxed(MCHP_OTPC_CR_READ, otpc->base + MCHP_OTPC_CR);
  
- 	hw = at91_clk_register_main_osc(regmap, "main_osc", mainxtal_name, NULL, 0);
- 	if (IS_ERR(hw))
-diff --git a/drivers/clk/at91/sama7d65.c b/drivers/clk/at91/sama7d65.c
-index 0b5356467fa52..d0c0c46677d27 100644
---- a/drivers/clk/at91/sama7d65.c
-+++ b/drivers/clk/at91/sama7d65.c
-@@ -1138,6 +1138,7 @@ static void __init sama7d65_pmc_setup(struct device_node *np)
- 						   50000000);
- 	if (IS_ERR(main_rc_hw))
- 		goto err_free;
-+	sama7d65_pmc->chws[SAMA7D65_PMC_MAIN_RC] = main_rc_hw;
- 
- 	bypass = of_property_read_bool(np, "atmel,osc-bypass");
- 
-diff --git a/drivers/clk/at91/sama7g5.c b/drivers/clk/at91/sama7g5.c
-index 99b4c1d9bdcca..441139fbaa8da 100644
---- a/drivers/clk/at91/sama7g5.c
-+++ b/drivers/clk/at91/sama7g5.c
-@@ -1014,6 +1014,7 @@ static void __init sama7g5_pmc_setup(struct device_node *np)
- 						   50000000);
- 	if (IS_ERR(main_rc_hw))
- 		goto err_free;
-+	sama7g5_pmc->chws[SAMA7G5_PMC_MAIN_RC] = main_rc_hw;
- 
- 	bypass = of_property_read_bool(np, "atmel,osc-bypass");
- 
+ 	/* Wait for packet to be transferred into temporary buffers. */
+ 	return read_poll_timeout(readl_relaxed, tmp, !(tmp & MCHP_OTPC_SR_READ),
 -- 
 2.47.3
 
