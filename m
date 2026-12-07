@@ -2,71 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F413606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 17:03:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5691606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 17:06:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1Ku0DhxV;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BuZKbquS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NNHWiORw;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NUZlKCcQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Qfgll5HNvxjmZCGwt/N1PDEO9E4r96pq5DlfSlDtnPw=; b=1Ku0DhxVcf0yKgQ/RqraJE4AFl
-	JZPMkm4G/WE84KfRbhcP4phGNID0wxFNeWYy4OGQVuxskk0+aNggW/mStL3K7EWJ6eRBI4bfGIq4l
-	28HeNpwix62orcprGlVeIFIUCn8GqW7cumCGkJppnRse5Pj/CARBJ15Yl/ZDO+enXaq97bu9yKasJ
-	pOSsD2sMGMLfCH6Ras5Lz/iYttI1gfk9VFPX+o33S1FyLL2bzncxXndMC7I9CpFg0lNWIXvUpgjWx
-	zO2JjNWObYEFC/neeAg6reDiHZtu+cQMt2DdOCf9LiVWO68uwf3THVgeiRZRuEkGwUqAVdiRfMs8d
-	nPUG2JMw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=kcVemmIT8ZCTFBMOwCxFJTY9WxrDnb6UcAvMWvV4g7c=; b=NNHWiORwDmjKPt
+	q1G1seSB94fmkqCLlRpEJn2uXNqi6Tlf/JuaXMhsOptrwTgANZwIIL9UPAhfV8lvwwHXOcp3rTctX
+	dHE0x72/dvu9VL5oJNY2c03QZqIZSOOfqN6zB1uVfTSkCD5GLrUM/lxGoAmG4Hu+9mzw85w9Uj40Y
+	7xMlGuKI/JfXk6rujLXjULrXrXABKARzky+crvW+ME5zLBQ35j/+gy66B+vihI1XU/XIXHAOP0dib
+	sCMHb/UduiXSqzpAVG5hRpCiIzzijbq1npZQusYdjRkUeXk19Aut7bhj4owTqpN/jaHoxiH5g/m1K
+	VDLIVmWn0GMYp1wjcX9A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xac7V-00000006cK8-2YfR;
-	Mon, 07 Dec 2026 17:03:21 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xac7U-00000006cIA-06cG
+	id 1xacAd-00000006d04-0tze;
+	Mon, 07 Dec 2026 17:06:35 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xacAY-00000006czX-3bb7
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 17:03:20 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2D4BB60052;
-	Mon,  7 Dec 2026 17:03:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B9BC1F00936;
-	Mon,  7 Dec 2026 17:03:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796662998;
-	bh=Qfgll5HNvxjmZCGwt/N1PDEO9E4r96pq5DlfSlDtnPw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BuZKbquSEZ2WugaKgvBj4A/A3Uvjdsh6QqgBZjszG8XdmNY0A1VZVvNpQkv/I/QF1
-	 uZ/E2L1JYeGFjVjD/EO9unSLEbvqnsHimF5d6ZDp7Who0CJ6HLxYd0rnktBjrTtNnb
-	 pUwjXkfUD/0BNPnR0gz7lyPpKWVBZvnv7LSIYaPZdlcywgb1M+jFmbYKSb/jdnsOib
-	 liTqgmp8fxp0XJNyc02qBp80RK60KNfop9+kBnztKKCg7ZcIIIZHz9YQBsR4tg2aAd
-	 qZAiyPvrFCTR9W7j4Esp2mwc7FcDQ4JETAhhY3GmDHua56uzAwno+4sedFA/+h4Bbv
-	 Ns/SPliU1nTJA==
-Date: Mon, 7 Dec 2026 11:03:16 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Gerard Marull-Paretas <gerard@teslabs.com>
-Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	linux-stm32@st-md-mailman.stormreply.com,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	linux-arm-kernel@lists.infradead.org,
-	Conor Dooley <conor+dt@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Fabien Dessenne <fabien.dessenne@foss.st.com>,
-	devicetree@vger.kernel.org, linux-remoteproc@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>
-Subject: Re: [PATCH] dt-bindings: hwlock: st,stm32-hwspinlock: add mailbox
- cells and interrupt
-Message-ID: <179666299634.1007109.8835763286712470402.robh@kernel.org>
-References: <20261125135231.98914-1-gerard@teslabs.com>
+	Mon, 07 Dec 2026 17:06:32 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 426091476;
+	Mon,  7 Dec 2026 09:06:24 -0800 (PST)
+Received: from [10.2.212.8] (e134344.arm.com [10.2.212.8])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4E88D3F7B4;
+	Mon,  7 Dec 2026 09:06:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796663187; bh=Om/T3GWaoo0+pC39TF10jninnuL5q/aL+uINJ08cFfw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=NUZlKCcQCeyK6Ae5iIKzyhVmA0W1A4s9ycTSRMK9LEi+M75fk09XLsTZpGXvGYH3N
+	 cj4sm0NCZr2+mtg6SvkQbyIAs+ezntdyA/Wzwq8Ew/jQ/Sf2PJUOKnlwrCUUrv9/d4
+	 Ah14jIbPQAtU4P1ZqW92fJ+7ZQzQ+J5P2PaEwymk=
+Message-ID: <fb92024c-ec80-45ec-b6dc-742cfa1abd64@arm.com>
+Date: Mon, 7 Dec 2026 17:06:23 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125135231.98914-1-gerard@teslabs.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm_mpam: resctrl: reset a CPU's default PARTID/PMG when
+ it comes online
+To: Fenghua Yu <fenghuay@nvidia.com>, James Morse <james.morse@arm.com>,
+ Reinette Chatre <reinette.chatre@intel.com>, Will Deacon <will@kernel.org>,
+ Dave Martin <Dave.Martin@arm.com>, Catalin Marinas
+ <catalin.marinas@arm.com>, Kevin Huang <kevinhuan@nvidia.com>,
+ Shaopeng Tan <tan.shaopeng@fujitsu.com>, Richard Cheng <icheng@nvidia.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+References: <20261207155635.28851-1-fenghuay@nvidia.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <20261207155635.28851-1-fenghuay@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261207_090630_942729_F2749B7D 
+X-CRM114-Status: GOOD (  18.61  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,36 +73,68 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Fenghua,
 
-On Wed, 25 Nov 2026 14:52:31 +0100, Gerard Marull-Paretas wrote:
-> Besides locking, releasing a hardware semaphore raises the interrupt of
-> each core that enabled it for that semaphore. On multi-core parts
-> without an IPCC, such as the STM32H745/H747/H755/H757 (Cortex-M7 and
-> Cortex-M4), this is how the cores signal each other, each semaphore
-> serving as a doorbell.
+On 07/12/2026 15:56, Fenghua Yu wrote:
+> The per-CPU default PARTID/PMG survives CPU offline, and
+> mpam_thread_switch() installs it for a default-group task. resctrl puts
+> an onlined CPU in the default group, but mpam_resctrl_online_cpu() never
+> resets the per-CPU value, so a CPU offlined from a group with a bandwidth
+> limit comes back in the default group still applying the old group's
+> PARTID. A default-group task on it stays throttled until the CPU is
+> explicitly reassigned.
+
+Oops
+
 > 
-> Allow '#mbox-cells', its cell being the semaphore, and the interrupt of
-> the semaphores. Each core has an interrupt of its own (HSEM1 for the
-> Cortex-M7, HSEM2 for the Cortex-M4 on STM32H747), so a description
-> gives the one of the CPU it is for.
+> Reset the CPU to the default group's closid/rmid from the arch online
+> hook before resctrl_online_cpu(), as x86 does with clear_closid_rmid()
+> in resctrl_arch_online_cpu().
 > 
-> PebbleOS, whose STM32H747 port uses the semaphores as doorbells between
-> its two cores, describes and uses these.
-> 
-> Signed-off-by: Gerard Marull-Paretas <gerard@teslabs.com>
+> Signed-off-by: Fenghua Yu <fenghuay@nvidia.com>
 > ---
->  .../bindings/hwlock/st,stm32-hwspinlock.yaml       | 14 ++++++++++++++
->  1 file changed, 14 insertions(+)
+>  drivers/resctrl/mpam_resctrl.c | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
 > 
+> diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
+> index 5468367776e2..63d3846b4e3a 100644
+> --- a/drivers/resctrl/mpam_resctrl.c
+> +++ b/drivers/resctrl/mpam_resctrl.c
+> @@ -1803,6 +1803,16 @@ int mpam_resctrl_online_cpu(unsigned int cpu)
+>  		}
+>  	}
+>  
+> +	/*
+> +	 * The per-CPU default PARTID/PMG outlives CPU offline and is what
+> +	 * mpam_thread_switch() installs for a default-group task. resctrl
+> +	 * puts an onlined CPU in the default group, so give the CPU the
+> +	 * default group's values too. Otherwise it keeps the policy of the
+> +	 * group it was in when it went offline.
+> +	 */
+> +	resctrl_arch_set_cpu_default_closid_rmid(cpu, RESCTRL_RESERVED_CLOSID,
+> +						 RESCTRL_RESERVED_RMID);
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Why did you choose to fix this in the architecture code? To me it seems that, whilst this is an MPAM
+specific bug, the policy of a CPU coming back online in the default group is a cross-architectural
+concern that should be managed from resctrl. How about calling
+resctrl_arch_set_cpu_default_closid_rmid() from resctrl_online_cpu() and dropping the arch specific
+handling in x86?
+
+Thanks,
+
+Ben
+
+> +
+>  	resctrl_online_cpu(cpu);
+>  
+>  	return 0;
 
 
