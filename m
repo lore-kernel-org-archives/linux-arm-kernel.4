@@ -2,98 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA3F606A332
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 05:57:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C558606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 06:07:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UO+jEv42;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZscId20/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=475KJ3De;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fIiFl36n
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=JfeoLwq8iLUI/rXNnlXv/IWP/p8L67FMpxcITHJPRHo=; b=UO+jEv42SWWU9uh9fKEXTGBU77
-	sxzwbGhQ2/V9ywdjNoqgbCCWgnAu8W3h0EQTouB1U0lseC9lYTGlfU+9BFkEa8wIv+APc5JFSl9FU
-	xCvffowx4+vcHrJnNaz060pIhAwAvenAb4HMz0myazx6x6A9ABRJrYRghiSYgk43CyOgRAr11I/o0
-	8YRYrqXXuc3LO8grRa16QgGR8gICIvr7507p54Ks/jc06sM7MU4flCJs+gvNExsMpwCBxbKM5ZIYo
-	edGpH37j08QtCPabub7SPOT/iKXOw8Dh85zVtA6BU2kRJ8dCXwyJ9O2ksYYk8jNxtgq27LIxlS42Q
-	mCWshXSQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=04RNIxLcFzbxTL338YUijkIhvMAMsxULcf72Z/i0R6w=; b=475KJ3DesNjjH8
+	2/kCy6//ej/dM5cW4SWdkRRNC+Fb9Cmatu4kc8mPPzlCFV1avDouBz2eYIQffgwa5uS/Ji8UUHZfX
+	rMjc/0+56gseoi5XpGHfsFm8vpLH2NqGPAedTAozvYKSKiv2vKlDuXSIHN436a7hDet0iaP0tVBvL
+	WIkynWWZ1LqwPujYSuQ8uojbIzVF6jalvFXwlRx+5bn8ka2v0sg1fUwQHk5nXTSiz9OIOzVj0Jd+e
+	LZmDXBcol+TPf8HSxl3cGwOK6HPeiPVTORzmvNGxbG8XgzsGnhSKfqutAf5b3PRJwLUPFly2Q60lP
+	vl8jYXu42KsTTwE4AwYg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaRiW-00000004g0Y-37ox;
-	Mon, 07 Dec 2026 05:56:52 +0000
-Received: from mail-dl1-x122d.google.com ([2607:f8b0:4864:20::122d])
+	id 1xaRsF-00000004gkI-455V;
+	Mon, 07 Dec 2026 06:06:55 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaRiU-00000004g0F-1mJu
+	id 1xaRsE-00000004gkC-2dt2
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 05:56:51 +0000
-Received: by mail-dl1-x122d.google.com with SMTP id a92af1059eb24-1b59dfe466bso3573692c88.1
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 06 Dec 2026 21:56:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796623009; x=1797227809; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JfeoLwq8iLUI/rXNnlXv/IWP/p8L67FMpxcITHJPRHo=;
-        b=ZscId20/qQmQbZ23+IUqGoUsOgAwREMrRnbkNkCZigXizjkbMle75pW82qXJKktt5L
-         V8ygEhu+dj0MB09bQGz5klTzFPabMdNhv6KJBiG461l2PiHDwjMKSxdjtYnZcH54bYUn
-         Lxaq0XFYYB3Xab+zTyvVpme1vCQRhZGNd2wiZZqEQ7LBDaCyBQmLh/nbXi98Fh9OFZgw
-         Z7bqpSVlfbINg2DemPJJ5yl+XwIIDDwcgfAqbHUuSOgzwwtqrkXqbaa23ZpA6cWCXhMN
-         yfe8jaUm07raH+WGoMF1msbXAq1NvcQVbTxbQOXExFJq9sE6GAcGgejJKOvzHwS07w/a
-         p3ug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796623009; x=1797227809;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JfeoLwq8iLUI/rXNnlXv/IWP/p8L67FMpxcITHJPRHo=;
-        b=iLOtAvvCrZwOZSKqzqBcXE67aJT6Zq0SJlW4hy6q3JfedrD8V1djOIP2orS33VfCB1
-         WsJyzSOoRtBQDFrSPydoZmAygv4A2vFu+5Rl2MwAON1lsLsKB8vW2RtESv295+FXZR29
-         x/mxIgRAkeP3LbrUF+nLbLKDmMqyFrQaPeGhOu6st52MAusXRHpTsuTZEHcfIIFnOP1W
-         IGIpfDw/v1T0hOpMEdZSrntHht9UTp75XQq4CvjoB2obAyQ3oIs1nfPazajOCycA23gH
-         WkJnz5H+gAWT4qsN2W6O/6pCL8FQ2DCMJJTgpIshrzxMd5nu2ojjBGSXE0yCWAZlHxUP
-         hRJw==
-X-Gm-Message-State: APuU4Z8glwv12HLuwaub3AaT86Lls3kR687peyWCFGzXfb7WGL1f19hT
-	C3w4bvXOEjR2Iqhj9iiSEh5rc80NhQyZoPp2RwXNs5BvM+Wr9JsD/pt2fngXwuFuVxxPFcjRNEF
-	3DCxt
-X-Gm-Gg: AZFdTZfhVCfpvBei0CxzyCFifOMhFTW3vY4lhswSiBL4DaeAzVovSEsWwJa73OWwLLh
-	E5aFes7poLtYZCc9WlDuHCFDLqUpjHDD0CLQOSJ9HFhn8AqEb9+70itnIcsHP6FKe2iYC9BB/uJ
-	Vr/4RqyV5lFraFog5Sk1ov6K6XhFI4o3myomEV8VBClHY/NNwKsA/zxZZlQa7W+TXDjy821CoQ8
-	k6nZGImXtq0FUXnnanvDha0sT9lVeTOBtv9D3NyoOouq2ZlgpUw26iBHB8Ky/4fMReHrcYaQkki
-	Phath4b0QJ/ApKm7vM0dvXimd5OJnCuUlI6opus86GIc5+kmx2vA3fB/4fasxJ2QIMooeRbcHNr
-	ylpke5iZGdNM6Ws7nNOOIhC+EweTMMLb+UsLGphYXB3Bq9vTcy6u4x+LqDWg7pzVYQRzBB3IHlB
-	oZ73M+XXXOChirimWN82rA1o39urxtQGTq2G029o0GpsfX37BHDcN9rILAD44xzT8Ty9jKOTbqk
-	RxCQqvMrcwXNMmHRZAZBy166bRxj5feodkX7wCQA3QknB+G5DmRe7XIqKBdDDdvthV7qRxAwv5k
-	97B4SzoHEmaHXVMJYB81u/D6SW8e
-X-Received: by 2002:a05:701b:2704:b0:185:b157:f271 with SMTP id a92af1059eb24-1b5d70f698dmr8850843c88.23.1796623008366;
-        Sun, 06 Dec 2026 21:56:48 -0800 (PST)
-Received: from localhost ([122.172.83.31])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d64706d3sm31701272c88.13.2026.12.06.21.56.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 21:56:47 -0800 (PST)
-Date: Mon, 7 Dec 2026 11:26:45 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, soc@lists.linux.dev,
-	linux-gpio@vger.kernel.org, Viresh Kumar <vireshk@kernel.org>,
-	Linus Walleij <linusw@kernel.org>
-Subject: Re: [PATCH] pinctrl: spear: replace GPLv2 license headers with
- SPDX-License-Identifier
-Message-ID: <axZKnccvZVpDKFZ_@vireshk-B250M-D3H>
-References: <20261206214649.216303-1-enelsonmoore@gmail.com>
+	Mon, 07 Dec 2026 06:06:54 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 1C3A041229;
+	Mon,  7 Dec 2026 06:06:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D1631F0093B;
+	Mon,  7 Dec 2026 06:06:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796623614;
+	bh=04RNIxLcFzbxTL338YUijkIhvMAMsxULcf72Z/i0R6w=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=fIiFl36n85CB1Q7/UFjpcDl9cWnlqEEqxa0CjPIi/5Uv8MSBwHsSXfSS0Bh8lDc/h
+	 wwlfsYTQHFtRS3Fn90zb5csywG3dfPQny0AsNTPuwowDNY/QWttjOyMVwKtw0jCW0y
+	 OWMCeFoVqwBalPBMSlXdSjN1VyU4M3qA+HsIWx20yP6KCz0jajzAHUw7krCXDvh4g7
+	 im2NPXLuH00mVqIHRN8F2lMZplpQKQZ/G/HmOgdcv157E8Jm2OgG6f1NTdaQ08YFGR
+	 3CfUmsB5cPjqcq968LCQ4cvgNWy7IJJe8fffZKKmISEq0CI6u+vyN65uZpiGmlQKjd
+	 g+KuNmO1MnfmQ==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206214649.216303-1-enelsonmoore@gmail.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_215650_471616_550FDC51 
-X-CRM114-Status: UNSURE (   9.35  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 1/3] dt-bindings: thermal: Add Apple T7000 die
+ temperature sensors
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Jeroen Trappers <jeroen.trappers@gmail.com>
+Cc: rafael@kernel.org, daniel.lezcano@kernel.org, sven@kernel.org, 
+ j@jannau.net, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+ rui.zhang@intel.com, lukasz.luba@arm.com, neal@gompa.dev, 
+ towinchenmi@gmail.com, konradybcio@kernel.org, asahi@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261204074328.3741080-2-jeroen.trappers@gmail.com>
+References: <20261204074328.3741080-1-jeroen.trappers@gmail.com>
+ <20261204074328.3741080-2-jeroen.trappers@gmail.com>
+Date: Mon, 07 Dec 2026 07:06:50 +0100
+Message-Id: <179662361004.586375.3793944469141549035.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,37 +74,118 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 06-12-26, 13:46, Ethan Nelson-Moore wrote:
-> Many files in drivers/pinctrl/spear contain GPLv2 boilerplate text in
-> their header comments. Replace this text with SPDX-License-Identifier
-> comments.
+On 2026-12-04 08:43 +0100, Jeroen Trappers wrote:
+> The Apple A8 (T7000) has five die temperature sensors, the tempsensor0..4
+> nodes of Apple's device tree, in two independent blocks with their own
+> register pages and layouts: two sensors in the power manager (PMGR) and
+> three in the CPU complex (TCC). Describe each block as its own thermal
+> sensor node, with a compatible per block and the sensor within the block
+> as the cell.
 > 
-> These changes were largely scripted.
-> 
-> Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-> ---
->  drivers/pinctrl/spear/pinctrl-plgpio.c    | 5 +----
->  drivers/pinctrl/spear/pinctrl-spear.c     | 5 +----
->  drivers/pinctrl/spear/pinctrl-spear.h     | 5 +----
->  drivers/pinctrl/spear/pinctrl-spear1310.c | 5 +----
->  drivers/pinctrl/spear/pinctrl-spear1340.c | 5 +----
->  drivers/pinctrl/spear/pinctrl-spear300.c  | 5 +----
->  drivers/pinctrl/spear/pinctrl-spear310.c  | 5 +----
->  drivers/pinctrl/spear/pinctrl-spear320.c  | 5 +----
->  drivers/pinctrl/spear/pinctrl-spear3xx.c  | 5 +----
->  drivers/pinctrl/spear/pinctrl-spear3xx.h  | 5 +----
->  10 files changed, 10 insertions(+), 40 deletions(-)
+> The binding was drafted with an LLM coding assistant and reviewed by me.
 
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+Drop sentence. It should not be in commit msg, but changelog.
+
+> 
+> Signed-off-by: Jeroen Trappers <jeroen.trappers@gmail.com>
+> ---
+>  .../bindings/thermal/apple,t7000-thermal.yaml | 57 +++++++++++++++++++
+>  MAINTAINERS                                   |  7 +++
+>  2 files changed, 64 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml b/Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
+> new file mode 100644
+> index 000000000000..1d969a8fbab2
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
+> @@ -0,0 +1,57 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/thermal/apple,t7000-thermal.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Apple T7000 (A8) die temperature sensors
+> +
+> +maintainers:
+> +  - Jeroen Trappers <jeroen.trappers@gmail.com>
+> +
+> +description:
+> +  The Apple A8 (T7000) has two blocks of die temperature sensors, each with
+> +  its own register page and layout. The power manager (PMGR) block has two
+> +  sensors; the CPU complex (TCC) block has three. Each sensor accumulates
+> +  samples between a start and a freeze of its control register; the result
+> +  is a signed fixed-point temperature in degrees Celsius, converted with the
+> +  calibration the boot chain programs.
+> +
+> +$ref: thermal-sensor.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - apple,t7000-pmgr-thermal
+> +      - apple,t7000-tcc-thermal
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  "#thermal-sensor-cells":
+> +    const: 1
+> +    description:
+> +      The sensor within the block, 0 to 1 in the power manager block and
+> +      0 to 2 in the CPU complex block.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - "#thermal-sensor-cells"
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    thermal-sensor@e02b000 {
+> +        compatible = "apple,t7000-pmgr-thermal";
+> +        reg = <0x0e02b000 0x1000>;
+> +        #thermal-sensor-cells = <1>;
+> +    };
+> +
+> +  - |
+> +    thermal-sensor@2230000 {
+> +        compatible = "apple,t7000-tcc-thermal";
+> +        reg = <0x02230000 0x1000>;
+> +        #thermal-sensor-cells = <1>;
+
+Drop the second example. It's the same as first one.
+
+> +    };
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 84cb98ef4c49..667f9f37b824 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -2140,6 +2140,13 @@ L:	linux-hwmon@vger.kernel.org
+>  S:	Odd fixes
+>  F:	drivers/hwmon/applesmc.c
+>  
+> +APPLE T7000 THERMAL DRIVER
+> +M:	Jeroen Trappers <jeroen.trappers@gmail.com>
+> +L:	asahi@lists.linux.dev
+> +L:	linux-pm@vger.kernel.org
+
+You do not need linux-pm here, most likely.
+
+Best regards,
+Krzysztof
 
 -- 
-viresh
+Krzysztof Kozlowski <krzk@kernel.org>
 
