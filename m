@@ -2,69 +2,93 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D4F606A688
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 22:05:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9001F606A6BD
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 22:11:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UFiH6nx8;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PDt4wQk5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vfgnvkRp;
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C6baG0jD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=aMkI3ksdmstNRNxkVVdMZsOOasnHICYOrFoZ4i73syw=; b=UFiH6nx84gnH2xqGINPO+4FFps
-	LZUFSKanO7B5FDS5NsPKS8rrEBNwpEBg+hYloytgTYHWr2YXHJOZqR/b3E9e8gC1ocogHb+fFzfb6
-	HUZy8Fs9k2QAtOGrxRW6SNoL4Mzqcd2MHKL0mI6dr/5/pH+agvSXQba/RQefdBuOhnq3oDJAaUOix
-	7UpH2FfQpJZK9nKWf5xQ03a85cYIxokLtXuGQwgcCLZRznutNcqRfjVxVYk5MWfK9R8XcOEBZa5/J
-	EcsZJzE5btJFATMYOEikjNXVNxTdD4W7WlTBm68H0XJgoFCsES7XmW4Fj8quLvZvhDDQ/1pRinFGE
-	+LpmfNKg==;
+	bh=VWazz0tGGXjarvba8sqkC02qPkhvWBQU7f8zXzcNn+g=; b=vfgnvkRpY4yIJvCADVszisnIGD
+	1DaJ5qk1EZRFmDtgKlD1hXHa6C1bCdiczoRHnr4phQJUbx9EEc+gzwCtAJuWfu/9T2IJROquvb/wL
+	QIDUJT730dILoVlCVpoT79dn+S2+6roIka0UpwE8Q+MGE1+NOFdmc5I2W/HNzejCZkpjuk2yIX02Q
+	0YbCpdCH7Mg3nnUizEy8QdJcU4QI2BvITZTkP5bsKGbTjXgpZ/7k9az+Odot/2pyRwMrD/PD0tvMw
+	NA7RQlflBJQ1ZLTg6AGqhb/c6T2Uz5PMBm6kxj+C8Dtv1RKH3EXJuz1YMWDiDk9V03CmuQMfcrbkq
+	6EB57MZA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagqB-00000007arr-0TzM;
-	Mon, 07 Dec 2026 22:05:47 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xagEt-00000007QMc-3uWj;
+	Mon, 07 Dec 2026 21:27:15 +0000
+Received: from mail-dy1-x1345.google.com ([2607:f8b0:4864:20::1345])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagqA-00000007arR-1Cwk
+	id 1xagEc-00000007Pvb-3dfy
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 22:05:46 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CC4994006C;
-	Mon,  7 Dec 2026 22:05:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E43101F00936;
-	Mon,  7 Dec 2026 22:05:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796681144;
-	bh=aMkI3ksdmstNRNxkVVdMZsOOasnHICYOrFoZ4i73syw=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=PDt4wQk5kXgBPbYtmElvuhMxI3T2ZL5wktzs8M8GvfGLz7G1W7gTqugVuvDHXMgJm
-	 WP5/zkK72KvXXYh7ecCsuRrLoaqK4/LLqdQ+8MJbYNZO1g61435oNVXcmhHWtMPBkX
-	 LLdCa0uk0paQPmZvHx/obyoy6BDB0judvzZA48d5BkaawRPz1dg3xB0oSCnQkEJnj3
-	 RjFgy6OUC0TVTT0YeI3xB/UcjCOlVuoqTmbuYvQypHRJ26blxtS2Ry7zkqMVNJyhRG
-	 hl0am1NOA/vZUormaB84/ooN/2OqiNm6HK/5Yt0Q741gl3mJP6rfIlyGW01yWpxrac
-	 t3v2FacrfBLbw==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Ashok Raj <ashok.raj@oss.qualcomm.com>, Linux ARM Kernel
- <linux-arm-kernel@lists.infradead.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, Vladimir
- Murzin <vladimir.murzin@arm.com>, Catalin Marinas
- <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Mark Rutland
- <mark.rutland@arm.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, Jinjie
- Ruan <ruanjinjie@huawei.com>, Liaochang <liaochang1@huawei.com>, Marc
- Zyngier <maz@kernel.org>, Radu Rendec <radu@rendec.net>, Jonathan Cameron
- <jonathan.cameron@oss.qualcomm.com>, Ashok Raj
- <ashok.raj@oss.qualcomm.com>, Sathvika Vasireddy
- <sathvika.vasireddy@oss.qualcomm.com>
-Subject: Re: [RFC PATCH v1 1/2] genirq: Add migratable NMI registration mode
-In-Reply-To: <20261114234946.818072-2-ashok.raj@oss.qualcomm.com>
-References: <20261114234946.818072-1-ashok.raj@oss.qualcomm.com>
- <20261114234946.818072-2-ashok.raj@oss.qualcomm.com>
-Date: Mon, 07 Dec 2026 23:05:41 +0100
-Message-ID: <87fqw8kaq2.ffs@fw13>
+	Mon, 07 Dec 2026 21:27:12 +0000
+Received: by mail-dy1-x1345.google.com with SMTP id 5a478bee46e88-386c3309469so224252eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 13:26:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796678818; x=1797283618; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VWazz0tGGXjarvba8sqkC02qPkhvWBQU7f8zXzcNn+g=;
+        b=C6baG0jD1zjgzs9JcZSD3Xe6aBjyt5jXz62WRQVqpj+ic07F35SZbyWOHfkNYfzB9n
+         kObEvXWtGJu4Rj/AbEdc/MvAV0dxoig/ebpSbwdF9zfACbieiNie0jSJ8lbK8Y9VGHpg
+         yJ8cJPDzcFtmKcDYnKT0kFFyfezNh4GKsi0hIkhlBAJi9HFSpgKc2EpvRDW0na13fxKQ
+         IUe1s2tjf7J8j0DkahsNvEuRe3Atz45C4iYO9BgaOJZpbYPpnhKHvkhBFbPn5subLK5L
+         hnyflczeOQ2kUNiSoKGCS7BHOqnBVd6lPSnaYwMqqRRhoZF/z95gVo9Nqvp8X8ii+0Rb
+         tduQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796678818; x=1797283618;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VWazz0tGGXjarvba8sqkC02qPkhvWBQU7f8zXzcNn+g=;
+        b=Y5weAKkXcoRTG1MrcUbXUBJRGmAyI/Ewd9XACIXFeqLwzx7RXifGpl0+6Y1UHNBYq/
+         cI+uqGLmK8E/F6EWBnoQNdUpjWrx/5+bl8MoS0GEi/9XBSMNEOnQRn6l3Q4QKZj5F5Yt
+         IOYNqjv/b5UDIjyRTy4gfC0EUOr3rOLomwsXy/dTP4Kzu0fePsDcusBEu8cYG2/WPh/8
+         jR/Bq4xQ278LHlCUdsfEfrcHHPv65iI2p1Mso1u2dGygr+4kQYgcsDcQHi2MlPeeGRsJ
+         vvx8oGJDsqd1eBLs8AVU6NUaD2UFDOJJ5Ns/1QBo1RuO5v1uqHDb4Ocv22qIrK8WTF8x
+         4X2Q==
+X-Forwarded-Encrypted: i=1; AL+hErEkXgRHWjEW6Za+YzInUl8O1xyyxrP2aQEzXr+B0o70YjuWm8ZmFZoiHlnuz6EFb882gR2qBiOfzr1XQA+/2DmE@lists.infradead.org
+X-Gm-Message-State: APuU4Z+3pleYikxzwVptYbPoJ2WRzDrDvxuZH6MC1fMXWuWtjsfK9jC9
+	EE9Tf0SomUZlnOnvpvz9eGzIZaApxN4l3uGv6CzahCNFQL3cOVSjGGu7m1riIaY/n9hitgVZIni
+	FPcpT8ujIow==
+X-Received: from dlgj7-n2.prod.google.com ([2002:a05:7023:e47:20b0:1b5:b49b:ce13])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:438d:b0:1b5:c1c7:6a48
+ with SMTP id a92af1059eb24-1b5d72399b2mr18509327c88.26.1796678817601; Mon, 07
+ Dec 2026 13:26:57 -0800 (PST)
+Date: Mon,  7 Dec 2026 13:26:25 -0800
+In-Reply-To: <20261207212625.1532012-1-irogers@google.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain
+Mime-Version: 1.0
+References: <20261207212625.1532012-1-irogers@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261207212625.1532012-9-irogers@google.com>
+Subject: [RFC PATCH v3 8/8] MAINTAINERS: Add Minimal DWARF CFI stack unwinding entry
+From: Ian Rogers <irogers@google.com>
+To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org, 
+	mingo@redhat.com, tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, 
+	x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com, will@kernel.org, 
+	mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, pjw@kernel.org, 
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	linux-riscv@lists.infradead.org, shuah@kernel.org, 
+	linux-kselftest@vger.kernel.org, acme@kernel.org, namhyung@kernel.org, 
+	linux-perf-users@vger.kernel.org, jremus@linux.ibm.com, 
+	indu.bhagat@oracle.com, wnliu@google.com, dylanbhatch@google.com, 
+	Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261207_132658_957304_6382EFCC 
+X-CRM114-Status: UNSURE (   9.97  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,100 +99,58 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-27.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Nov 14 2026 at 15:49, Ashok Raj wrote:
-> diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
-> index ee2dd5349697..58c917ce7655 100644
-> --- a/include/linux/interrupt.h
-> +++ b/include/linux/interrupt.h
-> @@ -46,6 +46,7 @@
->   * IRQF_TIMER - Flag to mark this interrupt as timer interrupt
->   * IRQF_PERCPU - Interrupt is per cpu
->   * IRQF_NOBALANCING - Flag to exclude this interrupt from irq balancing
-> + * IRQF_NMI_MIGRATABLE - NMI source can be migrated during CPU hotplug
+Add a MAINTAINERS entry for Minimal DWARF CFI stack unwinding covering
+the core .eh_frame / .eh_frame_hdr bytecode interpreter and KUnit tests,
+the user-space PT_GNU_EH_FRAME VMA unwinder, and the deferred user-space
+CFI kselftest.
 
-What has this to do with CPU hotplug. If affinity can be set for an NMI,
-then obviously hotplug can migrate it. So restricting this to hotplug
-migration makes no sense at all. All of this is a big misnomer.
+Also add arch/*/include/asm/unwind_user*.h to USERSPACE STACK UNWINDING
+so architectural unwind_user headers on x86, arm64, riscv, and future
+ports are routed to the user-space unwinding maintainers.
 
->   * IRQF_IRQPOLL - Interrupt is used for polling (only the interrupt that is
->   *                registered first in a shared interrupt is considered for
->   *                performance reasons)
-> @@ -86,6 +87,7 @@
->  #define IRQF_NO_AUTOEN		0x00080000
->  #define IRQF_NO_DEBUG		0x00100000
->  #define IRQF_COND_ONESHOT	0x00200000
-> +#define IRQF_NMI_MIGRATABLE	0x00400000
->  
->  #define IRQF_TIMER		(__IRQF_TIMER | IRQF_NO_SUSPEND | IRQF_NO_THREAD)
->  
-> diff --git a/kernel/irq/irq_test.c b/kernel/irq/irq_test.c
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+ MAINTAINERS | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Please don't mix functional code changes and tests. They need to be seperate.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2f49dfb82fa2..d127c53343fc 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -9497,6 +9497,16 @@ Q:	http://patchwork.linuxtv.org/project/linux-media/list/
+ F:	drivers/media/usb/dvb-usb-v2/dvb_usb*
+ F:	drivers/media/usb/dvb-usb-v2/usb_urb.c
+ 
++DWARF CFI STACK UNWINDING
++M:	Ian Rogers <irogers@google.com>
++L:	linux-trace-kernel@vger.kernel.org
++L:	linux-kernel@vger.kernel.org
++S:	Maintained
++F:	include/linux/unwind_dwarf_cfi.h
++F:	kernel/unwind/dwarf_cfi*.c
++F:	kernel/unwind/user_cfi.c
++F:	tools/testing/selftests/perf_events/unwind_user_cfi.c
++
+ DYNAMIC DEBUG
+ M:	Jason Baron <jbaron@akamai.com>
+ M:	Jim Cromie <jim.cromie@gmail.com>
+@@ -29285,6 +29295,7 @@ USERSPACE STACK UNWINDING
+ M:	Josh Poimboeuf <jpoimboe@kernel.org>
+ M:	Steven Rostedt <rostedt@goodmis.org>
+ S:	Maintained
++F:	arch/*/include/asm/unwind_user*.h
+ F:	include/linux/unwind*.h
+ F:	kernel/unwind/
+ 
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-> +#ifdef CONFIG_SMP
-> +static bool irq_is_migratable_nmi(struct irq_desc *desc)
-> +{
-> +	return irq_is_nmi(desc) && desc->action &&
-> +	       (desc->action->flags & IRQF_NMI_MIGRATABLE) &&
-> +	       desc->irq_data.chip->irq_set_affinity;
-> +}
-> +#endif
-
-Just distinguishing this via the existance of the set_affinity() callback is
-as wrong as it gets. The underlying chip has to indicate that it can
-support affinity changes of NMIs. The chip can have the SUPPORTS_NMI
-flag set and provide a set_affinity() callback but relies on the core code
-to prevent invoking it. You cannot assume that this just works because
-it did not explode in your face right away.
-
-> @@ -2299,7 +2312,9 @@ int request_nmi(unsigned int irq, irq_handler_t handler,
->  	if (irqflags & (IRQF_SHARED | IRQF_COND_SUSPEND | IRQF_IRQPOLL))
->  		return -EINVAL;
->  
-> -	if (!(irqflags & IRQF_PERCPU))
-> +	/* Exactly one NMI topology must be specified. */
-> +	if (!!(irqflags & IRQF_PERCPU) ==
-> +	    !!(irqflags & IRQF_NMI_MIGRATABLE))
->  		return -EINVAL;
->  	if (!handler)
-> @@ -2311,7 +2326,11 @@ int request_nmi(unsigned int irq, irq_handler_t handler,
->  	    !(irqflags & IRQF_NO_AUTOEN)) ||
->  	    !irq_settings_can_request(desc) ||
->  	    WARN_ON(irq_settings_is_per_cpu_devid(desc)) ||
-> -	    !irq_supports_nmi(desc))
-> +	    !irq_supports_nmi(desc) ||
-> +	    ((irqflags & IRQF_NMI_MIGRATABLE) &&
-> +	     (irqd_is_per_cpu(&desc->irq_data) ||
-> +	      irq_settings_is_per_cpu(desc) ||
-> +	      !desc->irq_data.chip->irq_set_affinity)))
->  		return -EINVAL;
-
-Bah. This really needs to be seperated so that it's entirely clear what
-this is about.
-
-request_nmi() want's to be renamed to request_percpu_nmi() and then
-request_nmi() can be used for these magic mushroom NMIs.
-
-That also requires to have a dedicated flow handler function. Just
-because the GIC happens to work for you does not mean it's actually
-bullet proof given the amount of broken GIC implementations out
-there. Aside of that this just opens a door for other architectures to
-provide "NMI" support that way.
-
-The flow handler must provide some basic re-entrancy protection which
-prevents that the thing is executed on two CPUs in parallel. If that's
-detected it needs to warn and ignore the NMI. That might result in the
-originating device becoming stale due to a non-handled NMI, but that's
-better than dying from silent data corruption in a non-debuggable way.
-
-Thanks,
-
-        tglx
 
