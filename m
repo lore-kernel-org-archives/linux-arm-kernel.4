@@ -2,63 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13741606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C112606A32D
 	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 23:42:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CGLYu8qe;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=nZGTp7/y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=r4fzZaYY;
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=H+ZJ5E8G
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ATuuUr2CH50V48vMpWAzS7AXse0Z0oe8K1jUdPiRJ0s=; b=CGLYu8qeTFY52Q
-	UL8LTUYQsWj6FJ73xU2Ue0LM1xlM1j2p/rquEPpgeW3lG1oYX+JhffNpVMaU3YXvGyJvx1+MfUy9K
-	jANQksh+TE3yiIBA2OtLmsVi7SHdcWxmcQCzc0gdF+29IXoZIN6imIYpzeobqnNU8zMINoF5D9DJf
-	ejrUIejq6P18bGrvipxueGQfag7FJB+FQshg541lBZLknP0pId6yl4fGlcJfDr+q+L+CPdnsAZcqe
-	7/KRMtvwGvw5AgDyy6HEI/X0qnUtDjG3nBwx9MSXn9TbJlof4AiiZdYqXCf3OHr6/N7QGWUCcAPaQ
-	1PHKuOTMWm/Y4OaiC3tw==;
+	List-Owner; bh=n9HCJPZP4xHMhboib0Lgi3rgSyE0PAuuOfnH+LIPtvI=; b=r4fzZaYYGdvk58
+	FzOEBbv4fUnGmTTASZ6wobkB2OjnntQxVFum30ctKc1lecKgzKEm8r0oAFNG5I5IXFat8JwcJCj7t
+	nYgjr0TMPzh60avIQF9X2dXmqiR1RnZGIcZlim4xMc/8rHABcqAxnGKhVomGTT17fUa/3Vu6KEZ+a
+	pbdMsE3C0xGh1cTAk5kIlsrH2Z0a9F7p6nNbN5+NYoRlfvri3NfO9uv8F6DGWnDiJjvGGkAWJoA/U
+	CgOlk7a5LHwiIN5WtOoEsZe1KEKlCvp5X8aKTVWDSAvvggHwP78cjRXgUCEZQGmobl3sEJdKo3VjG
+	7VIf1VLHqbte1BvsXdRA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaiLJ-00000007knE-3R34;
-	Mon, 07 Dec 2026 23:42:01 +0000
+	id 1xaiLK-00000007knw-0GDd;
+	Mon, 07 Dec 2026 23:42:02 +0000
 Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaiLA-00000007kcz-07eC;
-	Mon, 07 Dec 2026 23:41:53 +0000
+	id 1xaiLA-00000007kdC-2dks;
+	Mon, 07 Dec 2026 23:41:54 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
 	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=ATuuUr2CH50V48vMpWAzS7AXse0Z0oe8K1jUdPiRJ0s=; b=nZGTp7/y+hLcMkMgS++yPNrOrg
-	QGf2taTNQDUjTOxFSntNMM6GUqZpLx3W3ZAW8aMBti6LvQnOU7VQqEQl6GQfDWJFwQCXJuP1bY8Lv
-	bvKvU7I4skzGuawlyI5VslFtfuisWg3E3eIiUln72BuxPMQTsiQKMrZ6J9SyKC6bQWraz1y9fkAOI
-	P+fjgntJNTgQPZGNBf3SLEE/PgvyvmUgn4wNsIPunOkM2YWOY8LYrzB3FIClHZS6YwLBywWDGRlNw
-	SMom/OzsVNRdR4kjAE2FdymNImn8K0xKISOScAoaAKEfK/TwJpmx/NyetIj2N0QACAaPGAsFdPzay
-	i4lmhW0g==;
+	bh=n9HCJPZP4xHMhboib0Lgi3rgSyE0PAuuOfnH+LIPtvI=; b=H+ZJ5E8G/ZC29vBypduz32DbUU
+	MCD4AFw4xQ2a2DPgGh5bwVC7Sa+NXA5CMFecESz16DplXxPFPrstPqrX0hFnp1FF5/tSWypF5Xp9g
+	55RnsCPcNF6tjRMuqlM3l3nC3N6rTPo+1edFshOryqS1AWfUvZbnsWbztDGn3r6YXLBW3eEUER+i2
+	O26ajhFlMgqsPv/d0IFfquUmMHQsKetZoTpTRJ4QHKFho9orc/Xt3wvJkaxn9HZh4jllHbBBD5hrC
+	quPfLIdpHStIL6fwX+vi8/d8iz8xD5y9NJuVf8UABg8bjXxeIIacGloTt3+h/OcpEICIFGf4IydBH
+	NZopQhuw==;
 From: Heiko Stuebner <heiko@sntech.de>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Dang Huynh <dang.huynh@mainlining.org>
+	Bob Hui <bg9oxa@163.com>
 Cc: Heiko Stuebner <heiko@sntech.de>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v2] arm64: dts: rockchip: Add CD GPIO to Orange Pi 5/5B/5Pro
-Date: Tue,  8 Dec 2026 00:41:23 +0100
-Message-ID: <179668688569.2247511.3254978346642600890.b4-ty@b4>
+	devicetree@vger.kernel.org,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	linux-kernel@vger.kernel.org,
+	Conor Dooley <conor.dooley@microchip.com>
+Subject: Re: [PATCH v16 0/2] arm64: dts: rockchip: Add ALIENTEK QuarkPi-CA2
+Date: Tue,  8 Dec 2026 00:41:18 +0100
+Message-ID: <179668688579.2247511.10794867138219025450.b4-ty@b4>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203-orange-pi-5-sdcard-v2-1-f72b4310cbc5@mainlining.org>
-References: <20261203-orange-pi-5-sdcard-v2-1-f72b4310cbc5@mainlining.org>
+In-Reply-To: <20261105-quarkpi-ca2-v16-0-b48eacb64a60@163.com>
+References: <20261105-quarkpi-ca2-v16-0-b48eacb64a60@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_154152_075698_899638FB 
-X-CRM114-Status: UNSURE (   9.41  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261207_154152_671336_785FAB81 
+X-CRM114-Status: GOOD (  12.01  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -78,23 +81,24 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Thu, 03 Dec 2026 08:54:04 +0000, Dang Huynh wrote:
-> CD GPIO is currently not defined in Orange Pi 5, this breaks
-> SD card hotplugging.
+On Thu, 05 Nov 2026 21:03:29 +0800, Bob Hui wrote:
+> This series adds support for the ALIENTEK QuarkPi-CA2, an RK3588S based
+> single board computer. The binding patch documents the board, the DTS
+> patch describes the hardware.
 > 
-> The SDMMC_DET_L pin is connected to GPIO0_A4 on both OPi 5[0],
-> OPi 5B[1] and OPi 5 Pro[2].
-> 
-> [0]: https://drive.google.com/file/d/1Wsp-Q7IyG0Ky_W-z1n5oXcFG4oqIbtOb/view?usp=sharing
-> [1]: https://drive.google.com/file/d/19iPdpAXhA1vFkVOgG5Sz7L6cV8BB6004/view?usp=sharing
-> [2]: https://drive.google.com/file/d/1qs1DratHuh7C6J6MEtQIwUsiSrg8qgTi/view?usp=sharing
+> The DTS was rebuilt from scratch against the vendor 5.10 BSP device tree
+> and then translated to current mainline bindings, so that every node and
+> property has a vendor-side or schematic origin instead of being carried
+> over from the earlier revisions.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: rockchip: Add CD GPIO to Orange Pi 5/5B/5Pro
-      commit: 7bab0bd1c15f998ce3d51ba3fc8df4eaccb58dc1
+[1/2] dt-bindings: arm: rockchip: Add ALIENTEK QuarkPi-CA2
+      commit: dea40b643f5e2be8f35c5a19acfe21ee6401ca8a
+[2/2] arm64: dts: rockchip: Add ALIENTEK QuarkPi-CA2
+      commit: 98d5b6654b38897ffc6afa475d60b1850dfd8980
 
 Best regards,
 -- 
