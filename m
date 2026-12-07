@@ -2,109 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5097606A324
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 14:14:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 680DE606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 14:19:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zsCQgUus;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e9K5lLD5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M3RK8s7y;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AxA5PNF1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=mLnS8dHy95B3MjcCy42Lv0GWS+I7kA6/aQr9uz+bICE=; b=zsCQgUusmbCOcN7chuMzT5ZJIS
-	HnQhHZWS4ggQmYhERS/cxEE6JOits4M0NUt1JoWtx7g7mJ5WgX8vHMVblJ/FjiXCAoqu1bS+74du2
-	VJ1oqk6hGVJiGmwRt+BY+YZOW3nbb+KEmbQ1+DELzkUoo1LHIb4DRuIS2g5ZVzBYh8kk3qx1ehHli
-	8rEEpbAZPalJ/SfKRULbJJkbjG04oU1QISBDbQ80cvGhPmZ9NQMB/ThMaDNA/L/c57pHZP8GIlzVy
-	RBI9anYPwZ5D23e51+/IL0heZr09C3goWy+lnOwPJuFcxLPoyNJPUE+LMhGI+w3Y3eo8XNdDls95R
-	BaBFtG0w==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=DVLUDdpIjCA+hW6qooQTKGaBbCKxDH41SXbOOf/o7Oo=; b=M3RK8s7ybnUDed
+	5Qs4k0veCKmKNxGtf6QbWXCkh7Uz+qKeWAFGi2eg0wVg3yhK0RKKmZaUDMLYoCZxSRxKSHSjYwx9u
+	D9v5ZwwrpyeGsV9a/1EjtmIxmjwiCi8/8H2Ebyz2/i0xYGCXNAaCrbAkmD+/XvibjzT/eXNaqsXi+
+	a13fudj6YKtFIdRizzMj+vJBmiI9ZINp9ihhBHcOldIBHuNcdslX0dcN+2BZoErZIkQI8iCxyBYtz
+	sXBIdeBvch4kyzoGS/HhSygWW4eWIa7lLcretD1L8zNp7+V/+G6k/CdVocZdb/jH5OUCQhGCmHVf4
+	z14YhejOVqJM5Ndj5OZA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXvv-00000005deA-3aJr;
-	Mon, 07 Dec 2026 12:35:07 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xaZYO-00000005xGP-12EF;
+	Mon, 07 Dec 2026 14:18:56 +0000
+Received: from mail-pg1-x530.google.com ([2607:f8b0:4864:20::530])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXvu-00000005dcc-0VLZ
+	id 1xaZYM-00000005xFM-2JWi
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 12:35:06 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 903B64389E;
-	Mon,  7 Dec 2026 12:35:05 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796646905;
-	b=EupIBMWR5A7t1ghqyx/VPmBG0c+Ojg13b07aqgcfdMGSyqdECJ7QGT/FLiXTMwUZSfUp
-	 iWU/Jeqc3f81SOyBcwpDuvVjLkFOsILBwLIfAwVj/h1BUMXk3RtPssuhrdr3fg4J/HgSY
-	 MsMYm3+FUIhYm3qq+QpS7l8umCnuPWo5LcyGElcH2laLhS2VUZ3GgY7C/BNAPbgCsdMUJ
-	 W9JQqVaCBXYzPt5Uj+Wg7ZLcHaWhwgcYaHskEuZ23diuUbTw5nPxUHsDBU2i1PLjO0BvC
-	 BQyDUcKVFP9kvXnrbnmzDOyx06QcVMx3sMINtOoPuKOa84O/DAmd9mSuOIMIUz2fOnw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796646905;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mLnS8dHy95B3MjcCy42Lv0GWS+I7kA6/aQr9uz+bICE=;
-	b=nycgfHcHGagi6DeZevJEZVsACWPtnZXPU7g2JPUS9KFwgw+aXOl79Ckk1PqgoTf1NpX5
-	 SHGqe6Ed8qDq5OCazgcjLPIK+L5gWeoxtUDLlSzsmTMz6EV9pbQpfJr7gNzxMyQOmYI7F
-	 dL0ZivGS6DvtiV6WmoyhDlxRhg3NvtZGV1uyE6dLYEFZUjy4+6E731pKtRfvsRDhJA1jJ
-	 BHvYOkeXJrbEWSpSfmv9sA6VLFqRZVhsax6YkaSfMAUjc+gnSq6xQ7T+qC1IF9GV9Ow5U
-	 pMdsespZgh5ugAlydNWAlh/W4862Y3JFAUSFyS9FTDtr9kMvBzItaBKJRX8FqrUMRAA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8AA8F1F00A1D;
-	Mon,  7 Dec 2026 12:35:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646905;
-	bh=mLnS8dHy95B3MjcCy42Lv0GWS+I7kA6/aQr9uz+bICE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=e9K5lLD5bfPah8zyfier2khQZvimf6PG7iA7rkrzMTJXXGKBqHsKY4Glf6wS0RvOO
-	 cBiN05BfoQQ2ikwowYEwRkAZA/CWib3O7A1ZnS4hNVp1K2IMo+JbcXvgPhWq7bU8ec
-	 pc3nMeShgoRBnp1XOlHDmmou/6/1uI151lZ573Q+nn7Qih+X0cqZ0up5ZpJ9AgKvmx
-	 HmfCw7hXXMrhsYYpUP2Ha5i63hDdkZikn/HW6XbYUXkLv33JZ5CIrrzgH+EkPElNV1
-	 GQ6YsU2SPpF4ObrZOAV8ZUKM/x9vmg3sKom7avFfK5y2+EO5nHSh37o/9KijysjfHW
-	 T7HoAA4zvIy5Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 179BE50CB7;
-	Mon,  7 Dec 2026 12:35:00 +0000 (UTC)
-From: Michael Reeves via B4 Relay <devnull+michael.reeves077.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 12:34:57 +0000
-Subject: [PATCH v6 1/8] dt-bindings: mailbox: apple: Add DockChannel
- mailbox
+	Mon, 07 Dec 2026 14:18:55 +0000
+Received: by mail-pg1-x530.google.com with SMTP id 41be03b00d2f7-ce1525052a1so378059a12.2
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 06:18:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796653134; x=1797257934; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DVLUDdpIjCA+hW6qooQTKGaBbCKxDH41SXbOOf/o7Oo=;
+        b=AxA5PNF1lHhq+jEdltHreqFgfkD+qy+KkItxYBnd8ttox8HLKb3teH3w1+Is1oYR3W
+         oNw8Sp3EEVGHnjQgGXzPhewmfg0DoPDgQVVIVuTpQ4JZFAZ8SuQhyCVSMnq3smrHEhOE
+         /FW5ZCc9rG07B/whSBcll4lkV20HXijrBx2dUva8eo8Twqn7LZWPSUXyZVZwPjuJrCtH
+         YKVFTMlnRLWSblTZMcyT7gLhplc3314EKz8Mzf+gun6vub3U/7l6lwmimgD17QYOykLt
+         cMNoY4b3qvYgTxSweJdbYCFbpu6A8ZhTYsxNNMkVkOCQWfOjDc07z72YYmkIZ/uOeo+A
+         /c1Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796653134; x=1797257934;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DVLUDdpIjCA+hW6qooQTKGaBbCKxDH41SXbOOf/o7Oo=;
+        b=MjvI7RK6uAuO6UWn6UfE0+1CbPNjpc+NKewuwvdwLvRZOIQTeY6BkAXFEeJcpoDvui
+         RVNkeogtBUtlyRhdlpcN8CKpPSxSQqxw+GBahBEFxJCoheapsf4tmOblkWNu4mvTi5q7
+         /sWo96jca443maQDQgcxrja45P/YcfiAwc00/iGs3VPbCbeIhrvVR4q0MUZACA0PVJ8i
+         N1ag6h4WeIhgZDT5Vfwc8Xv+vqWA2zl9WWNce+Dfcvo7IPH8Ob1SeC72occb3wHE6rcC
+         qEolAyRTHVXc8gpc7Uhl92ORwAuZIV5bSRodBaw0BBg6RSuCd2UoFUaSOEpmxUO+BQ2t
+         Qw7A==
+X-Forwarded-Encrypted: i=1; AL+hErGGnLcXkWvu7DrrJXjpa5AgveDnVqyURl0ssQHZjL43020DEVQR+JCzTq/RALnBgQbGFSrpV1PcNWQ/U5WCeGJ9@lists.infradead.org
+X-Gm-Message-State: APuU4Z/iOOyRpr6rTJdkDnWWHmOlaPymrrNTSxLceuEBgCAEHCOjrGph
+	l+gV9X93bfduWNf9P/FMmXW8CMg9W4iIFH0vteiqnYMIflh4CzYPr7lE
+X-Gm-Gg: AZFdTZfZ0PX7jvTwSIjMrFEmcozE59ofyPw8zTg5IlEpd5lFJte+VitsrlPOf1R6sBc
+	uCyIshR7PQ/zAcPsYl9gF3uKwUIg6AvyPm++UTWPnIjAnKTLpF0Zu7/WYAFXJrU7oWTAB2q4ZJM
+	tyZzEVbaQHEmbABFiOcuQHdkFBskfJtw/ZGg/oa/Eqst6Bayx/YhVbQBIacHxnjqhUny6v6z15K
+	IUphGHX5LU+cXAvWdf4Ux7SykVZ79KPUj5b6YMFBYtb/BC2dXBHhPnYWLLvtg56DKStSrJ27+2N
+	kuPG4JDYuJiXmIb8p6vD1wSuP0vQj5f+f8C8RP/4CV3+mV8LXPX5HWrL9LV73QhZfZpPGgVa2HZ
+	7RbKaGXn7bNQDraANowAqMGoQdVtPY6FWsdOrc5wCRqkFr4Nzo2FkOcLqThaZG1df6y22vOpaE2
+	Ofoqw7hd3PWZvAp9aj0IzoS4FVGKMfHb3mfB9Fw6c5t86xtNe/up0O1e+AKcXKsCI7mdl3CIh2l
+	oF82iR4/tZdT7v0ML5q4GeKw4wFISyeEOZtmoVLAc126ALhtT1Q3K7HLqco+EoahVm0omyrfhAs
+	ejazhq2ilJFb
+X-Received: by 2002:a05:6a21:6111:b0:3e2:aaf9:3a17 with SMTP id adf61e73a8af0-4156173ffc5mr10394244637.25.1796653133557;
+        Mon, 07 Dec 2026 06:18:53 -0800 (PST)
+Received: from plex ([2406:6d00:a27c:4200::7be])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237e81c0sm5085334a12.26.2026.12.07.06.18.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 06:18:53 -0800 (PST)
+From: Chris Scott <gilroyscott1970@gmail.com>
+To: lorenzo@kernel.org
+Cc: netdev@vger.kernel.org,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	matthias.bgg@gmail.com,
+	angelogioacchino.delregno@collabora.com,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	pawlik.dan@gmail.com,
+	zhengping.zhang@airoha.com
+Subject: Re: [PATCH net-next 3/3] net: airoha: npu: use coherent memory for mailbox messages
+Date: Tue,  8 Dec 2026 00:18:43 +1000
+Message-ID: <20261207141843.99971-1-gilroyscott1970@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <axazK1i6rGKqvSIs@lore-desk>
+References: <20261207120955.88611-1-gilroyscott1970@gmail.com> <20261207120955.88611-4-gilroyscott1970@gmail.com> <axazK1i6rGKqvSIs@lore-desk>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-b4-apple-mtp-keyboard-v6-1-5981a5a9700d@gmail.com>
-References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
-In-Reply-To: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
-To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
- Neal Gompa <neal@gompa.dev>, Jassi Brar <jassisinghbrar@gmail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jiri Kosina <jikos@kernel.org>, 
- Benjamin Tissoires <bentiss@kernel.org>, 
- Michael Reeves <michael.reeves077@gmail.com>
-Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-input@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796646898; l=4106;
- i=michael.reeves077@gmail.com; s=20261107; h=from:subject:message-id;
- bh=g9DTNmWFl5NeCmtAAKO5LkmwVAD9ApfGF280J12Dq7I=;
- b=Tt+37LJ9LXHKeTw2Jw/3wL8t6UZeuOKhJvtYV0j7ndgWoKxLmvceLXttjTWysHxCyVRyzCCX3
- xPNX482auNUBZIGOB6kKTL/R2cqQyshXVKx7ibNgOMWBXiOpsSRxIlF
-X-Developer-Key: i=michael.reeves077@gmail.com; a=ed25519;
- pk=ykwkLcuByJYb/cdLc2UuoYP03pIzwrscEZg30+4tJL8=
-X-Endpoint-Received: by B4 Relay for michael.reeves077@gmail.com/20261107
- with auth_id=1442
-X-Original-From: Michael Reeves <michael.reeves077@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261207_061854_592127_00D27E30 
+X-CRM114-Status: GOOD (  14.22  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,142 +113,41 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: michael.reeves077@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Michael Reeves <michael.reeves077@gmail.com>
+Hi Lorenzo,
 
-DockChannel is a FIFO and interrupt block used by Apple coprocessors
-to exchange byte-stream traffic with the AP.
+Thanks for the review.
 
-Describe it as a mailbox provider for HID and serial clients. The FIFO
-interrupt pair is configurable because MTP and DebugUSB use different
-pairs.
+> why do you need to use __airoha_npu_send_msg() here? I do not think you are
+> waiting for a reply. I think you can just use airoha_npu_send_msg(). Am I
+> missiing something?
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-Reviewed-by: Neal Gompa <neal@gompa.dev>
-Signed-off-by: Michael Reeves <michael.reeves077@gmail.com>
----
- .../bindings/mailbox/apple,t8112-dockchannel.yaml  | 88 ++++++++++++++++++++++
- MAINTAINERS                                        |  1 +
- 2 files changed, 89 insertions(+)
+airoha_npu_ppe_stats_setup() does use the reply: right after the send it
+does devm_ioremap() of ppe_data->stats_info.npu_stats_addr, and that
+address is filled in by the NPU in its response. With
+airoha_npu_send_msg() the reply is not copied back, so npu_stats_addr
+would stay 0 and we would ioremap address 0. It is the only SET caller
+that reads the response, so I kept it on __airoha_npu_send_msg() and
+left airoha_npu_send_msg() without a copy-back for all the others.
 
-diff --git a/Documentation/devicetree/bindings/mailbox/apple,t8112-dockchannel.yaml b/Documentation/devicetree/bindings/mailbox/apple,t8112-dockchannel.yaml
-new file mode 100644
-index 000000000000..9afd58613074
---- /dev/null
-+++ b/Documentation/devicetree/bindings/mailbox/apple,t8112-dockchannel.yaml
-@@ -0,0 +1,88 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/mailbox/apple,t8112-dockchannel.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Apple DockChannel FIFO Mailbox
-+
-+maintainers:
-+  - Michael Reeves <michael.reeves077@gmail.com>
-+
-+description:
-+  DockChannel is a hardware FIFO and interrupt block used on Apple SoCs for
-+  low-latency byte stream communication with co-processors.
-+
-+properties:
-+  compatible:
-+    oneOf:
-+      - items:
-+          - const: apple,t8112-dockchannel
-+      - items:
-+          - enum:
-+              - apple,t6020-dockchannel
-+              - apple,t6030-dockchannel
-+              - apple,t6031-dockchannel
-+              - apple,t8122-dockchannel
-+          - const: apple,t8112-dockchannel
-+
-+  reg:
-+    items:
-+      - description: Interrupt control registers
-+      - description: FIFO configuration registers
-+      - description: FIFO data registers
-+
-+  reg-names:
-+    items:
-+      - const: irq
-+      - const: config
-+      - const: data
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  "#mbox-cells":
-+    const: 0
-+
-+  apple,irq-index:
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    maximum: 15
-+    default: 1
-+    description: |
-+      Index of the FIFO interrupt pair in the interrupt control registers.
-+      TX uses bit (2 * index) and RX uses bit (2 * index + 1). The configuration
-+      and data register resources must describe the corresponding FIFO.
-+      If absent, pair 1 is used for compatibility with older keyboard nodes.
-+
-+  nonposted-mmio: true
-+
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+  - interrupts
-+  - "#mbox-cells"
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/apple-aic.h>
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+
-+    soc {
-+        #address-cells = <2>;
-+        #size-cells = <2>;
-+
-+        mailbox@24eb14000 {
-+            compatible = "apple,t8112-dockchannel";
-+            reg = <0x2 0x4eb14000 0x0 0x4000>,
-+                  <0x2 0x4eb30000 0x0 0x4000>,
-+                  <0x2 0x4eb34000 0x0 0x4000>;
-+            reg-names = "irq", "config", "data";
-+            interrupt-parent = <&aic>;
-+            interrupts = <AIC_IRQ 850 IRQ_TYPE_LEVEL_HIGH>;
-+            #mbox-cells = <0>;
-+            apple,irq-index = <1>;
-+        };
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 2f49dfb82fa2..0460fa60b458 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -2719,6 +2719,7 @@ F:	Documentation/devicetree/bindings/iommu/apple,dart.yaml
- F:	Documentation/devicetree/bindings/iommu/apple,sart.yaml
- F:	Documentation/devicetree/bindings/leds/backlight/apple,dwi-bl.yaml
- F:	Documentation/devicetree/bindings/mailbox/apple,mailbox.yaml
-+F:	Documentation/devicetree/bindings/mailbox/apple,t8112-dockchannel.yaml
- F:	Documentation/devicetree/bindings/mfd/apple,smc.yaml
- F:	Documentation/devicetree/bindings/net/bluetooth/brcm,bcm4377-bluetooth.yaml
- F:	Documentation/devicetree/bindings/nvme/apple,nvme-ans.yaml
+> can you just move it in the for loop above? Maybe you need to move even
+> dma_set_mask_and_coherent() but I guess that's fine.
 
--- 
-2.56.0
+Sure, will do in v2: dma_set_mask_and_coherent() moves before the first
+cores loop and the mailbox buffer is allocated there. The DMA pool is
+already attached at that point (airoha_npu_reserve_mem_region() runs
+before it), so the buffers still come from the pool.
 
+I will wait for the other reviews before sending v2.
 
+Regards,
+Chris
 
