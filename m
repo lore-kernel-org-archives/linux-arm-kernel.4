@@ -2,122 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0B77606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 12:04:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5831F606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 12:28:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j7uLU7yH;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=DC9LhQu5;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Zl3WTJSB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Noqzp/sc;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C1ZzpYtc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:To:
+	From:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=T+LCS3ReyvsPDDWMOPsw7FgeY0ujNKcMfSiTAPAeP94=; b=j7uLU7yHnZAzlj
-	iM+gOA7JCaT/9iQLpkbqYSTIrpBKS6zwHnARs1wRMyJlizugPmMBkeNWZ/d6wlb59N4g/sZHhnRhX
-	6Zx4ymM1YOVULhbFvIqdZ5b58Ht8aq2eEnYt7xO0LhDuLV/hSLiDkMnShe9LAc0sovr4tT+szi9OR
-	iefbRIrmmGM2EhAuxCMkhefbb8TKCQx3c/SX56Fa2G5V3U3EWvh9AIE7Jkk+CmSW4LwWRx+JT45e9
-	SvBRwRG9w4lz3HnHFi2YXaXelmUMuKsugKmr+5geK426N6w2OJLnb2e1M7Vo/yU0HAcNYjPh833/8
-	2lhgwkYad3EXcj72JrLA==;
+	List-Owner; bh=4/LkYTgFiAjS6g+AflF91u9PxJ2n3ULjtZgz7HHcofE=; b=Noqzp/sc3wL0pK
+	lsI91P5rZwxQsiNw/i5VkWSXKVECKd57Qt89HZCW+VJy8rVNlBpNJg+6jbwJrNae4Mm+bkOXra4qH
+	RLOAv6A1u4CYtUBgXjopzBUo/A+jiaGfRNCC3XQvkAYMNKSWLx8+LWfIe9ZrizurZpBAxsCL74Hi5
+	j3zqRgSoPFIqtUytjOf9i+vr2WK1Hmojt+cwyBlkSQ6BUAJetKn1SySzwZQbTJrjjSSjiqPbxZFyW
+	rkLRDGW+TZqTA+XEXjM+7F4BEU4kgmw8IvZUc0zf5obGmRYUapIAXAEseAM1XwPPKwGcmuw2vioyh
+	rf2PmOKHUP1Y/sDoWJnQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xatvV-00000008uVz-0heT;
-	Tue, 08 Dec 2026 12:04:09 +0000
-Received: from flow-a8-smtp.messagingengine.com ([103.168.172.143])
+	id 1xauJ6-00000008x5f-24cF;
+	Tue, 08 Dec 2026 12:28:32 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xatvS-00000008uVc-2ABc
+	id 1xauJ4-00000008x5Y-3uls
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 12:04:08 +0000
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 67F7C138038E
-	for <linux-arm-kernel@lists.infradead.org>; Tue,  8 Dec 2026 07:04:01 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Tue, 08 Dec 2026 07:04:01 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796731439;
-	 x=1796735039; bh=T+LCS3ReyvsPDDWMOPsw7FgeY0ujNKcMfSiTAPAeP94=; b=
-	DC9LhQu5tNec/QG3NCRGSz6FsMXT5B92beg0mndzsRCVc7N63x2osmFkIwuBC1Xg
-	6UW+REEaIZxEipPbB2mOqPd+i8ewCsbh4sq57qqSA+lbrdAgHAhQXl5EzCLsPmIV
-	/J8alDYog3MQITgAlb03q4j1pq5yLdh9cxUcpWpB+BkjWAK3XfnDU3TbO1g26U6c
-	+Z529CGzIpFnz9vHYlpyLLrPWLpKz603pEVUroxu+0PpHPjtt5CWCJEvTQI1WkkQ
-	MDXt3JiEzT9bs0Eljqnp+NT6x/CXDjh9fUrAH+wMM08AUd/7dZqMdE87L8svAyh+
-	1FH0kruy4BdOuEHR7J+5CQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796731439; x=
-	1796735039; bh=T+LCS3ReyvsPDDWMOPsw7FgeY0ujNKcMfSiTAPAeP94=; b=Z
-	l3WTJSBi14wuOkA8mGYmg3G9IisaO5hziouSfOyy4AmjGWnRa49g2GqGPGb5fC/u
-	e4pum5AGd3nH3myVyM4LgOO/F1fE6D7Um9umgvl23oSWbVZVV2aAfdGqmHAWTg/I
-	agoVqQgHQSE4FDeoDWDSHEwBgBL4rmMxQGS7RUVS4YZZ9U0QUJgZU2fvE6DYJ7cz
-	QWhvsoZSDLLSOuurEIm3c86H4nFjfinxDRwX0v8ahDwkb3DCy2/Z+0CS6IPa0iZ+
-	K2c19B2bThYq8BiLVY9qrHO4RR56zo0G0MJ0JSK9SJex8xXDNtkeOhfrnW7YhKnZ
-	Njyrhaf+PajtIKFFNm3Eg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796731439; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm1:rsa-sha256:my8xhYp8wkt5uVsGq5ZfnBQ++YDhcs7+RHt+1lyhQQ/kp/Q
-	+xMToaOPHk6R3qjRYs9ARZtbg9y5nptOZbDV0Y6mB1d7Z1w10W9o193Gq5hV5QuH
-	bhv1W/tbzOQbXYn9QYnffsxP3ermd1KpKSLy8f+ovZ8HrFUoDWbGfNW/VTClivIQ
-	xIuaPkj+oNGo7AlrBKyQAQ2Hxwqu4OHsHlu/zzSMHY4xnLq8Yk9JAKC9j0aMmREV
-	huR3y5SqiJwBH64Hm0M9BAa7nJyJZI6urHrJZ9kio/WjTdR7BUG/pkZVWTsQHyo6
-	+/LQNyZt18uogjJkN1wK7kq54WLEMY07bjzgv3w==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:kvM3lJlFhHy6vlOK7GeLa27twdNM0ZMLwr48I5/7jGU=:lAzKbCz/UZ2HyyEFUqjgfWafcM27wZAigS06/XCUxt4=;
-X-ME-Sender: <xms:LPIXa-X6VbpqPvQj0PzcqXJ9-0UycznsKk7G3ktIBIXQVm0hFO0BUQ>
-    <xme:LPIXa1ZlsFJjIiYyApIP2ER0lgx9pqFpK5Mpz1B1aTBZwHCO28nKzTuSpRgP7CgRh
-    Rgk80YVUN5kbGgl7Sx0ykSlsCUkdMkLSo3MlwNj_tx5DzX4lVD134Q>
-X-ME-Proxy-Cause: dmFkZTGnYLAb9fRX1dhbIymHwS4dk8JyBZT2PS4ZxH9/Cum2wnH+zDqCuKuu7N6pl/oOoE
-    01u7j/CmRjxq0sZdvf5mDEELf64e00yIvSjPqLAybmAdn38ilN3VaM5opkNeJwaNY4PoaO
-    O2OpmVefWAGlsGntBjAZwHrEfKjwoR6ZwX8tdG9ky969dkXf3Lk5BMrF7gZ+7zTT3QS4BN
-    bOBp0g8ku9Kpf1PAClNqFgGkoYMOk9MA0tR7XO+2HiJNnPWJtpGskV6nlxceexNvYxgeVA
-    Dc1cRZZ+O30KKX9rF99KlYeWMib6MbaV9ale9yqzpLSLc/HDQoVfztsx9aPkq56jQdtrXU
-    RPZ2hYuBurOG+d//uRseTGl8XEiXooYsVXIWq9ahZhL5DprDkmau0T8p0RQVDgzkoaxK/p
-    FoCdB9vy0Rq31HnavxSiFso2vGhim56a7b6RfG2dnzz1cnxkduEgtlOqdTa1L+icm8tAgD
-    RsgFXwR4DegqMVibMdWrAvU1+y4XOf81T7XTdtO2W4+P53Fsbi/sfzGuPSfEqIbDyCWDG1
-    e9mo0DFxXlBdOcgJsOOxXxvyAziI6haExcFQdOJwxeHnRz/Pcwy6LisWPH5Dhrsb2RSNcD
-    4GUbUIL9gDd3ljkx22fl1IjJO7dsv97g5TTGwvHT1v98ZwPC2t22Bvl6HF1Q
-X-ME-Proxy: <xmx:LvIXa1pp-9XC3tv4XRfTOm72tBBtyd48D6L6NcEsOzminYxHLaS_gw>
-    <xmx:LvIXa7X4Gx_O4zwe_hE8ii1r-TfJh7ib3lIeUU30VOqEXdctQYKgBg>
-    <xmx:LvIXa8Dd-uVpF3OexnqRxlvQO-3NcJaNgFtFaePqc4UDV7DJDkq1hA>
-    <xmx:LvIXa31a-B_O16_xYKb5P8zxZCaSQR21CFhf6-YjLgX2rPrAHp964g>
-    <xmx:L_IXa6zY9Jik6790K1kjPUXadNeRiDJr7g23r4JGpxbGBVXwUPLJx1tv>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 406B1F8009C; Tue,  8 Dec 2026 07:03:56 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	Tue, 08 Dec 2026 12:28:30 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 39E3545135;
+	Tue,  8 Dec 2026 12:28:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1AD41F00936;
+	Tue,  8 Dec 2026 12:28:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796732910;
+	bh=4/LkYTgFiAjS6g+AflF91u9PxJ2n3ULjtZgz7HHcofE=;
+	h=From:To:In-Reply-To:References:Subject:Date;
+	b=C1ZzpYtcOGtoTGGgHsZ5F4wN7ftxi8ea7QVsDPUTLPFp4ve4GbvVvXh57sTaZnpQJ
+	 7Ch1FY+iF6cnf1d+ZReb/Q9BlrJlePhM3TSZpvf4hGor/UAzRg7R2+Agkn/7D1N7jX
+	 SG7qeP0SGJHxMck4w7aWGONtWv+/HAGAP9N6qBw3DMPaxvXfUw5TCo0lngTNw6UWxU
+	 885r0Et3KSrtdsUiJTUMv90b8Yzenn8TDD9XcnTGL1eVtnl9/Pnx6MEbSeJUCQc2I5
+	 E1qIB0ZioRdTofWwoD4hMk2xwnudiSco/Yd4TQ3eECLWtoc3cVFvAi6Io8lKBGANEx
+	 JLclpJTjJdYzg==
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>, 
+ linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+ Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
+In-Reply-To: <20261202150416.174091-1-tien.nguyenminh@embeddedlinux.blog>
+References: <20261202150416.174091-1-tien.nguyenminh@embeddedlinux.blog>
+Subject: Re: [PATCH] dt-bindings: sound: sun4i-i2s: Add Allwinner A733
+ compatible
+Message-Id: <179666812886.222727.10728966319858512138.b4-ty@b4>
+Date: Mon, 07 Dec 2026 18:28:48 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: AgJH47soSk6o
-Date: Tue, 08 Dec 2026 13:03:36 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Rob Herring" <robh@kernel.org>
-Cc: soc@lists.linux.dev, "Magnus Damm" <magnus.damm@gmail.com>,
- linux-arm-kernel@lists.infradead.org, linux-renesas-soc@vger.kernel.org
-Message-Id: <4445fed2-6078-4966-8170-a368c7415350@app.fastmail.com>
-In-Reply-To: <20261207180339.GA1439594-robh@kernel.org>
-References: <cover.1796654055.git.geert+renesas@glider.be>
- <cover.1796654059.git.geert+renesas@glider.be>
- <20261207180339.GA1439594-robh@kernel.org>
-Subject: Re: [GIT PULL 2/2] Renesas DTS updates for v7.5 (take two)
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_040406_764806_A349656B 
-X-CRM114-Status: GOOD (  21.24  )
-X-Spam-Score: -2.1 (--)
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1142; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=stYUWJAfx1dhDp7bfInKn0j2aZJmGWq12959tXffo3g=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFv7800Fh1ZcmNmYdvNb/33ZNetL/8UI9DQ/nNSztXz
+ TbZ7sjP0VHKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJWCQyMrzaUivNx8cVwSpQ
+ +Zgv7YjjhA1SE+RWWkUKFUfxnX8XUsnwV6b385cGg892fbJLc00jb0zau7k2b5GVZseea94fFh9
+ z4QYA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -128,66 +81,43 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
+	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Rob,
+On Wed, 02 Dec 2026 22:04:16 +0700, Nguyen Minh Tien wrote:
+> dt-bindings: sound: sun4i-i2s: Add Allwinner A733 compatible
 
-On Mon, Dec 7, 2026, at 19:03, Rob Herring wrote:
-> On Mon, Dec 07, 2026 at 03:58:32PM +0100, Geert Uytterhoeven wrote:
->> From: Geert Uytterhoeven <geert+renesas@glider.be>
->> 
->> The following changes since commit df85c8ee22391046200bb057c85717eb906e464a:
->> 
->>   arm64: dts: renesas: rzg3s-smarc: Enable CAN-FD (2026-11-23 11:05:32 +0100)
->> 
->> are available in the Git repository at:
->> 
->>   git://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-devel.git tags/renesas-dts-for-v7.5-tag2
->> 
->> for you to fetch changes up to 5eca4bca6022171c1e985373542996d17df498a6:
->> 
->>   arm64: dts: renesas: r8a78000: Add GPIO controller nodes (2026-12-03 17:33:12 +0100)
->> 
->> ----------------------------------------------------------------
->> Renesas DTS updates for v7.5 (take two)
+Applied to
 
->>   - Add GPIO support for the R-Car X5H SoC,
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.4
 
->> Marek Vasut (1):
->>       arm64: dts: renesas: r8a78000: Add GPIO controller nodes
+Thanks!
 
-> This adds warnings:
->
->       1 gpio@c9b00910 (renesas,gpio-r8a78000): "gpio-ranges" is a 
-> required property
+[1/1] dt-bindings: sound: sun4i-i2s: Add Allwinner A733 compatible
+      https://git.kernel.org/broonie/sound/c/75e4f38f2c96
 
-[...]
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-> Please adjust the binding or add "gpio-ranges". Clearly not required if 
-> working.
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-This can indeed work, iff the pins used are still configured
-for GPIO operation, which is the power-on default for many pins.
-Unfortunately one cannot add a pin control node yet, as there is no
-upstream DT binding or driver support, and a placeholder node would
-cause the GPIO driver probe to be deferred forever.
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
-I have sent a patch to adjust the binding:
-https://lore.kernel.org/82760d1d522636f24cf48c451cc29acabf7a59b9.1796730892.git.geert+renesas@glider.be
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
-Gr{oetje,eeting}s,
+Thanks,
+Mark
 
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
 
