@@ -2,140 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A247606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 09:25:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2B5A606A68D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 09:32:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3hnZlWnJ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=JkhyvosY;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=E8GC54bn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w91LCjME;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lM3XaqUs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:Message-ID:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=7gj1vwuimHuOYoSBpwe5N0Uqpwq73Elm9KyuSXgYttE=; b=3hnZlWnJ42PwzZyqI4yoJp5edc
-	JMAZURiINa+ayy91cJ0IABu8iKCLta8BgCjA0r8cDT1uFh+sS+v1qc010UC/FtHea7qwXP6P3GadV
-	0On3vP1tgULheRmxVrdeuAdyM+PXpJasDkU8yf+Oc9Dxel68hdeQ0M7imAVhxIJj0vg0PkMoOR9RS
-	SvVYZYvQDO5cHBZDrwcxe4vPzB57/rkojRqRo+lkcX4f9APCuOe6Af0kuwsAnSy21trB6SRpTZWdl
-	nwDdLSoMc3nr/H3EfPUKyHwio4/tAYaDGVmBhfUb2bk98Evt31IC7ThaMWnjGLGn3kBRV2u7xPVkA
-	nWzUqomQ==;
+	bh=FxuK05PLRbwy7sNPEJGHahSJXm3txp/yBgs41EN6uSo=; b=w91LCjMETewLiiq7W0Slon+QPP
+	WOJnOE9XEL+b8S/NkcAWBPP9FZAg/39rJXPjm6CMPOHFXghJqVw5Qz7aQaj6NcY+t/L+dWQZ7LFV8
+	xavLpsqLUux+79sI0DXrcfAWrAkE074vX5jFdL/R9EtzLZEJYu1Dt411L1f1ZmeBSqM1+UwNmjUBX
+	nLRQZ+Sp89sLe0idBoauV+SV7pxp2iMho8VnVJn46If4eudkJtBfGBei+HYbpco8ZSFY6/PExsW+0
+	FCBRphgBzta4I3eytpf42wFZkrtThyfGS3+kj4AWxKlEDREz1kE7p3liFC0DbR4mz6TWebsSZ6iiC
+	HYVxOOhw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUyg-000000055bX-03Aw;
-	Mon, 07 Dec 2026 09:25:46 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
+	id 1xaV4a-000000056NS-2Fir;
+	Mon, 07 Dec 2026 09:31:52 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUyc-000000055YV-25HO
-	for linux-arm-kernel@bombadil.infradead.org;
-	Mon, 07 Dec 2026 09:25:43 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=CC:To:Message-ID:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender:
-	Reply-To:Content-ID:Content-Description:In-Reply-To:References;
-	bh=7gj1vwuimHuOYoSBpwe5N0Uqpwq73Elm9KyuSXgYttE=; b=JkhyvosYavf0yRx5okCZOvX60u
-	RdSdXVfErYRWcYrhtn3kuG0wGrbNYVoWfbBkZhfYfoSNes0pU6MBpcUFoHiq+acPsN+p+o7IOE3wG
-	L7L9Em31jL7dChn0n0JPHgcfQppb2TBNmflCnmQTcJ0k5IbfC1OBDPW3rib5/ICf0Gyt7MDZwaLvD
-	aggJS9sJyRI6/zziDwej2B457asUSQB0I3ARM7+jzfmrHAfC2luMYwRjbXFSeLSeyAcCEGiebfw9N
-	klOoyK8BKpznEVG7J1xxsvW9meWHB5etB6fCQ5b8rJaCegulbTn465uWQinFqIDQYfv9HlVzLuPRq
-	QwGPQI8g==;
-Received: from mail-westcentralusazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c112::7] helo=CY3PR05CU001.outbound.protection.outlook.com)
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUyR-00000004Xt8-2nyg
+	id 1xaV4Y-000000056N7-2ETa
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 09:25:39 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xY+Auv7VagxeMLafZABdj2VVyrWHra7XNfiyMLrMbx2PEdjuMeolQu1qv6v35aYXWlvcZpdO92I2HPzmSnOx/Z7k1x7DAni2ENhSsj2QQpxQTQ4watveP68VnvK3c6L0OqGmnsHX5bU013fq6zqkXUYVaz6RLB+bw9/9I3K2uiEP4nrpMwBzmvLep/ijSvNIry6ipxBkzN078FDv+ZKyATQEFLMnAva5qiZZp0jRRmUzcZglgLhsy0nS+6W/diI3iSm3nISffk6hNt/PiM/RIasIuc94tEewJCQGiueDfqZVvH/aU5YEqCRFgAWZgkBzSbbtKSlcCtWDGzFAWLAt2A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7gj1vwuimHuOYoSBpwe5N0Uqpwq73Elm9KyuSXgYttE=;
- b=HOTAnqSDE1jOUTzCE/MdgjlQKfJ70bLGbIIFOPmozx7oy0S6YUWAPQmzhNT0k4KyLX0z62EFtg0jlEFQrSXHZcwPIN/zuAcqb6K1bNK426BJHW8PV9d4eA+GPVaHA3t31tDGBO43iUZTeQPJmcYByiDhDEgG9H4eL6nc2LSGPdkXTMjnVG0+4f8ctXoh9za0m5/goh7JnPlRv4ugliZPg+fCixArLUeaZeeLs64polEOnO8EXH/+IZypjjjIYm1iYB4yCAsIc5+ZHaYgYG5CdxkXI9itwmmoJbEAzy0y9qavkVcYs70PiOV8xNd98R8CKFXjzyZkoLeCssN3haBDAQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7gj1vwuimHuOYoSBpwe5N0Uqpwq73Elm9KyuSXgYttE=;
- b=E8GC54bnmXbhVht3BPukoFolgD0gGhhOJ3FD/20LgMLlbSqIfG3V+/h7E+bK7Z0atOp6GLl5E6IW7Mizn/kGIlcbbM/J4lVavXg5Z4VeYkTJ8XgYUy8D5eSjNt8KHkitr5UGH5FXkFE+V71KcqegdnNxR8AJYnAtpfFFV9dIl5U=
-Received: from PH8P222CA0013.NAMP222.PROD.OUTLOOK.COM (2603:10b6:510:2d7::15)
- by SN7PR12MB6862.namprd12.prod.outlook.com (2603:10b6:806:265::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 09:25:15 +0000
-Received: from PH4PEPF0000B60F.namprd21.prod.outlook.com
- (2603:10b6:510:2d7:cafe::e) by PH8P222CA0013.outlook.office365.com
- (2603:10b6:510:2d7::15) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 09:25:14 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- PH4PEPF0000B60F.mail.protection.outlook.com (10.167.243.90) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.0 via Frontend Transport; Mon, 7 Dec 2026 09:25:14 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 03:25:04 -0600
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 03:25:02 -0600
-Received: from xhdvtandra50x.amd.com (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 7 Dec 2026 03:24:59 -0600
-From: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
-Date: Mon, 7 Dec 2026 14:54:51 +0530
-Subject: [PATCH RESEND v2] i2c: xiic: Rework dynamic-mode RX FIFO drain in
- xiic_read_rx
+	Mon, 07 Dec 2026 09:31:50 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 01959411A1;
+	Mon,  7 Dec 2026 09:31:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F0F01F00A10;
+	Mon,  7 Dec 2026 09:31:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796635909;
+	bh=FxuK05PLRbwy7sNPEJGHahSJXm3txp/yBgs41EN6uSo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lM3XaqUsliRCi0WOqDU9EXXJQN0aUtdiSgGnFSrWqCaYHBFRmYi3yTa0Z3U9BQWUy
+	 9DKIZ3wpOYqu/i32KcHoHjuMKXfEkBug7kerOdzWAHlJTFNfAA1MCZf5SHb1aDLP3Q
+	 e9Hl+PPVE6HoVC7PUENzmorQP0t0wnjT/Kc4fj8lv5b5GYH7OLb/RqF+fYVex0P/4h
+	 dvOejma7fAf15UDp2ddbtalzurl9H7zjIfFmJU/EfWBiNVKfJDgoZ6k7svZXYDcSH9
+	 DmacMhvwKdeSDJQa6Sqz+6rgh9UuHOiCTKi2bK/OGD4fX3mwzBavFGafuOTgLlWdcW
+	 F4RxAbtYXSpCg==
+Date: Mon, 7 Dec 2026 09:31:45 +0000
+From: Sudeep Holla <sudeep.holla@kernel.org>
+To: Wake Liu <wakel@google.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Yicong Yang <yangyicong@hisilicon.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Pierre Gondois <pierre.gondois@arm.com>,
+	Jonathan Cameron <Jonathan.Cameron@huawei.com>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arch_topology: Always call cpu_smt_set_num_threads() at
+ init
+Message-ID: <20261207-opalescent-porcupine-of-pluck-3cfa1c@sudeepholla>
+References: <20261205133717.1004788-1-wakel@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-ID: <20261207-xiic-resend-v2-v2-1-322c854dba49@amd.com>
-X-B4-Tracking: v=1; b=H4sIAGJ7FmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
- vPSU3UzU4B8JSMDIzNDIwNz3YrMzGTdotTi1LwU3TIjXQNDYwPLtFSTpCSTRCWgpoKi1LTMCrC
- B0UpBrsGufi5KsRDx4tKkrNTkEpBpSrW1AFoD0Kp6AAAA
-X-Change-ID: 20261207-xiic-resend-v2-01309fe4bb4a
-To: <shubhrajyoti.datta@amd.com>
-CC: <git@amd.com>, Vasantha Likitha T <vasanthalikitha.tandra@amd.com>, Michal
- Simek <michal.simek@amd.com>, Andi Shyti <andi.shyti@kernel.org>,
-	=?utf-8?q?Richard_R=C3=B6jfors?= <richard.rojfors@pelagicore.com>, Ben Dooks
-	<ben-linux@fluff.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-i2c@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-X-Mailer: b4 0.16.0
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH4PEPF0000B60F:EE_|SN7PR12MB6862:EE_
-X-MS-Office365-Filtering-Correlation-Id: 02645755-b7e5-4af6-6c3d-08df5444003b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|1800799024|23010399003|82310400026|376014|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261022075727099003|261022105027099003|261021123027099003|261026121527099003|261026140227099003|261021121427099003|261009223327099003|261009221727099003|261009223027099003|261009220027099003|261009221227099003|11063799006;
-X-Microsoft-Antispam-Message-Info: MwkLTEw+p4QPrQRTZakB3YfVjTKTWB79i8ZtONgt+nQUHGUxyjQytUsw3v7odrlQITGV2cDwlgKTePEZMyv7y2Vays7HpIQGQBuzl56qGpRvui6A5Z4D/sqQ3KQsuSK4qqWjQk9XgG+TjVGjaug2PIlwrII+p98VMEsuUqEQN2ayL2jz4CbUDfasv8T5RyZHBnmeqNxVO/r871G3YzMvZqjJOTUfNFEs8zbX/L2AQyuQ3qtsVpnfoFCyVSLkjs9km5/hjapWPkkaLl/M4koxW5hT1OwadGSMufw+6y/1/s/ROS49/wQbVXyFdtRgfOUs7yhqgeUodCMk1uzzUKHWE0uf3QkMaVPQRHvkr3RtwhJ9wU6c/JntauNVap7MoV0j3grl12n1HTtBaTsh/iuzF+yJzMk2tuoJQpXmoAEJmMfxn1ZQ0EMR0f0M7XfRcByaesRUP/YyqFHAtLS++gO2E+qZ4BkNXcTs7k78FEqFZFPfXjwUbxFDfE0+qxsOhkft80i+aFSyEkJW2/tg5MB9DkD6gIyQZeKhSjL+FVt8MVi20MFIxcRtu/Kyn4dyU49+mZd30XK2q0jW5Y9IqCmi6tOjAbmLCy2lNeTCCg1GmWbOSTjoVGKjJI6k3AWp7mwQ5fqx4yLQNjcPNklaL4ouZpF04JsUTPGxP0v9fr/huLLxwoGlwHv/T9kzeCyy6lQCcNjBK4LdMVQ6zzCigG10gA==
-X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(376014)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022075727099003)(261022105027099003)(261021123027099003)(261026121527099003)(261026140227099003)(261021121427099003)(261009223327099003)(261009221727099003)(261009223027099003)(261009220027099003)(261009221227099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 5iftx2R1Jnj0YitN78B1qqBE/HLsxjLjKHGEqgZ74JmrPjhNKrEUgkSN37di60L5EPu5meV6cRwaH6J3fz1qm8ngmz9YPeOO/HNm3/yCs2fTW/Pi+FsJ62qbuSNkJ97v9ckANkq9TGFS+HZWObJKhCxND66H8TPQabh3Vws7XeBq0Zp042UOjYud4dgtWvtQmzeod6VxnhSyy5R7O+68YTMQMKe94LfB+86EAoHsCl8M3T85Fo/JuRQxi/+FaT6fmfoDUXogIjQ7CPVh7a5U5ev9qno/y6PC40YnS6vS4UsPu/dBLYtXohM5IYe5WXDD7Z5N93B7/rCzEjZpFI8ntk/hTVokAmiX9HZyzxFI4zwqQsxiIQkW8zt4j+iG9e58gqo+DqHaVtOhHsgv3tX2OZ5vXDx+TbovtOLHSzBwUV/ITbU2vX0WpsUg2Drk+MJI
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 09:25:14.7492
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 02645755-b7e5-4af6-6c3d-08df5444003b
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: PH4PEPF0000B60F.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB6862
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_092531_869423_342E771B 
-X-CRM114-Status: GOOD (  15.15  )
-X-Spam-Score: -2.9 (--)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261205133717.1004788-1-wakel@google.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -146,146 +77,48 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+On Sat, Dec 05, 2026 at 01:37:17PM +0000, Wake Liu wrote:
+> Currently cpu_smt_set_num_threads() is only called at the end of
+> parse_socket() and parse_acpi_topology(). Several initialization paths
+> in init_cpu_topology() return without ever calling it, including DT
+> systems without a /cpus or /cpus/cpu-map node (such as arm64 virtual
+> machines without a DT topology map), early error returns in
+> parse_socket() when parse_cluster() fails on a socket node, early error
+> returns in parse_acpi_topology() when PPTT is absent or invalid, and
+> systems with neither ACPI nor a populated DT.
+> 
+> In addition, if parse_dt_topology() fails after parse_socket() succeeds
+> (for example, when a possible CPU has package_id < 0),
+> init_cpu_topology() discards the topology via reset_cpu_topology() but
+> leaves SMT control enabled with the discarded max_smt_thread_num.
+> 
+> When cpu_smt_set_num_threads() is never called on an architecture that
+> selects CONFIG_HOTPLUG_SMT (such as arm64), kernel/cpu.c leaves
+> cpu_smt_control as CPU_SMT_ENABLED, cpu_smt_max_threads as 0, and
+> cpu_smt_num_threads as UINT_MAX. Reading
+> /sys/devices/system/cpu/smt/control then hits control_show() and prints
+> "-1" instead of "notsupported", violating the sysfs ABI and failing LTP
+> sys_cpu_smt01.
+> 
+> Have parse_acpi_topology() update the file-scope max_smt_thread_num
+> instead of a shadowed local variable, reset max_smt_thread_num to 1
+> alongside reset_cpu_topology() on any topology parsing error, and call
+> cpu_smt_set_num_threads() unconditionally once in init_cpu_topology().
+>
 
-Programming the RFD (RX FIFO depth) threshold at runtime causes a
-spurious SCL clock pulse which results in the STOP condition being
-missed.
+I have a series of fixes that addressed a set of issues reported by
+sashiko [1]. Let me know they address the issue you are trying to here.
 
-Fix this by programming RFD once, when the receive transfer starts, and
-handling the final-byte sequencing in software: select how many bytes to
-drain from the RX FIFO on each RX_FULL interrupt instead of
-reprogramming RFD after every read.
+-- 
+Regards,
+Sudeep
 
-RX_FULL is then always raised at the same threshold. When fewer bytes
-remain to be received after the current FIFO contents are accounted for,
-drain only that remaining count and retain the other bytes in the FIFO.
-The retained bytes together with the bytes still arriving restore the
-FIFO occupancy to the fixed threshold. Otherwise, drain the FIFO
-completely.
-
-Fixes: e1d5b6598cdc ("i2c: Add support for Xilinx XPS IIC Bus Interface")
-Signed-off-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
-Co-developed-by: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
-Signed-off-by: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
----
-Programming the RFD (RX FIFO depth) threshold at runtime causes a
-spurious SCL clock pulse which results in the STOP condition being
-missed.
-
-Fix this by programming RFD once, when the receive transfer starts, and
-handling the final-byte sequencing in software: select how many bytes to
-drain from the RX FIFO on each RX_FULL interrupt instead of
-reprogramming RFD after every read.
-
-RX_FULL is then always raised at the same threshold. When fewer bytes
-remain to be received after the current FIFO contents are accounted for,
-drain only that remaining count and retain the other bytes in the FIFO.
-The retained bytes together with the bytes still arriving restore the
-FIFO occupancy to the fixed threshold. Otherwise, drain the FIFO
-completely.
----
-Changes in v2:
-- Updated commit message and Fixes tag
-- Removed dead code
-- Reused cached rx_space
-- Improved comment wording
----
-To: Michal Simek <michal.simek@amd.com>
-To: Andi Shyti <andi.shyti@kernel.org>
-To: Richard Röjfors <richard.rojfors@pelagicore.com>
-To: Ben Dooks <ben-linux@fluff.org>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-i2c@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: git@amd.com
-Signed-off-by: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
----
- drivers/i2c/busses/i2c-xiic.c | 39 +++++++++++++++++++++++++--------------
- 1 file changed, 25 insertions(+), 14 deletions(-)
-
-diff --git a/drivers/i2c/busses/i2c-xiic.c b/drivers/i2c/busses/i2c-xiic.c
-index ab7916745ad3..28e8dd258f11 100644
---- a/drivers/i2c/busses/i2c-xiic.c
-+++ b/drivers/i2c/busses/i2c-xiic.c
-@@ -602,7 +602,8 @@ static void xiic_smbus_trim_len(struct xiic_i2c *i2c)
- static void xiic_read_rx(struct xiic_i2c *i2c)
- {
- 	u8 bytes_in_fifo, cr = 0, bytes_to_read = 0;
--	u32 bytes_rem = 0;
-+	u32 bytes_rem;
-+	u32 rx_space;
- 	int i;
- 
- 	bytes_in_fifo = xiic_getreg8(i2c, XIIC_RFO_REG_OFFSET) + 1;
-@@ -614,13 +615,32 @@ static void xiic_read_rx(struct xiic_i2c *i2c)
- 			xiic_getreg8(i2c, XIIC_SR_REG_OFFSET),
- 			xiic_getreg8(i2c, XIIC_CR_REG_OFFSET));
- 
--	if (bytes_in_fifo > xiic_rx_space(i2c))
--		bytes_in_fifo = xiic_rx_space(i2c);
-+	rx_space = xiic_rx_space(i2c);
-+
-+	/* Do not read more bytes than are still expected for this message */
-+	if (bytes_in_fifo > rx_space)
-+		bytes_in_fifo = rx_space;
- 
- 	bytes_to_read = bytes_in_fifo;
- 
--	if (!i2c->dynamic) {
--		bytes_rem = xiic_rx_space(i2c) - bytes_in_fifo;
-+	if (i2c->dynamic) {
-+		/*
-+		 * RFD is set by xiic_start_recv() and must not be changed during
-+		 * a transfer, because reprogramming it may generate a spurious
-+		 * SCL pulse and cause the STOP condition to be missed.
-+		 */
-+		bytes_rem = rx_space - bytes_in_fifo;
-+
-+		/*
-+		 * If fewer bytes remain to arrive than are currently in the FIFO,
-+		 * drain only that remaining count. The retained FIFO bytes together
-+		 * with the bytes still arriving restore the FIFO occupancy to the
-+		 * fixed threshold. Otherwise, drain the FIFO completely.
-+		 */
-+		if (bytes_rem && bytes_rem < bytes_in_fifo)
-+			bytes_to_read = bytes_rem;
-+	} else {
-+		bytes_rem = rx_space - bytes_in_fifo;
- 
- 		/* Set msg length if smbus_block_read */
- 		if (i2c->rx_msg->flags & I2C_M_RECV_LEN) {
-@@ -660,15 +680,6 @@ static void xiic_read_rx(struct xiic_i2c *i2c)
- 		i2c->rx_msg->buf[i2c->rx_pos++] =
- 			xiic_getreg8(i2c, XIIC_DRR_REG_OFFSET);
- 	}
--
--	if (i2c->dynamic) {
--		u8 bytes;
--
--		/* Receive remaining bytes if less than fifo depth */
--		bytes = min_t(u8, xiic_rx_space(i2c), IIC_RX_FIFO_DEPTH);
--		bytes--;
--		xiic_setreg8(i2c, XIIC_RFD_REG_OFFSET, bytes);
--	}
- }
- 
- static bool xiic_error_check(struct xiic_i2c *i2c)
-
----
-base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
-change-id: 20261207-xiic-resend-v2-01309fe4bb4a
-
-Best regards,
---  
-Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
-
+[1] https://lore.kernel.org/all/20261111100331.2945297-1-sudeep.holla@kernel.org
 
