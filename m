@@ -2,71 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2B5A606A68D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 09:32:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FD1E606A33D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 09:32:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w91LCjME;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lM3XaqUs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HFP2JMjY;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lA0VDZ8c
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:
+	From:Cc:Subject:Message-Id:Date:Content-Type:Mime-Version:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FxuK05PLRbwy7sNPEJGHahSJXm3txp/yBgs41EN6uSo=; b=w91LCjMETewLiiq7W0Slon+QPP
-	WOJnOE9XEL+b8S/NkcAWBPP9FZAg/39rJXPjm6CMPOHFXghJqVw5Qz7aQaj6NcY+t/L+dWQZ7LFV8
-	xavLpsqLUux+79sI0DXrcfAWrAkE074vX5jFdL/R9EtzLZEJYu1Dt411L1f1ZmeBSqM1+UwNmjUBX
-	nLRQZ+Sp89sLe0idBoauV+SV7pxp2iMho8VnVJn46If4eudkJtBfGBei+HYbpco8ZSFY6/PExsW+0
-	FCBRphgBzta4I3eytpf42wFZkrtThyfGS3+kj4AWxKlEDREz1kE7p3liFC0DbR4mz6TWebsSZ6iiC
-	HYVxOOhw==;
+	bh=jxvj/qYIIvXlWC2TlHjT5UC2Pi+YjYl76VVENNvQW64=; b=HFP2JMjYyrtkCw1+NXXELf35qM
+	sq6+ehP/CBxFfe8GJggxKdd/rk9rk7OrQuP9p3hp9cmra71wROoQgvW3scTondK31pbeoBGETw1Zo
+	3CgHaVbP6sMzhWzHUWYhV86FOGScIfAQlDFOeZRVuIRLcNZJy7R/Xy+n2iDtX5DgHaq2PSwPZocHk
+	IGWfdU7RdK39TIfq79LWO2waWxDq+PCOZLm2I2Vhxlf6ODm2n1GJ8vcBoEPI1yGf6MQPx30Vm2Bts
+	CxVnYIWX69WD2jHhDaHILon9RB6gsZtHqpEsdH9X4CkvB2QxdzM+TRKiGLS5xy1ayUkph7nw1a8AH
+	gQUQWz/g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaV4a-000000056NS-2Fir;
-	Mon, 07 Dec 2026 09:31:52 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xaV51-000000056UA-2ktk;
+	Mon, 07 Dec 2026 09:32:19 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaV4Y-000000056N7-2ETa
+	id 1xaV4z-000000056Ts-0Us3
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 09:31:50 +0000
+	Mon, 07 Dec 2026 09:32:17 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 01959411A1;
-	Mon,  7 Dec 2026 09:31:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F0F01F00A10;
-	Mon,  7 Dec 2026 09:31:47 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id 8401741633;
+	Mon,  7 Dec 2026 09:32:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DBBF61F00A07;
+	Mon,  7 Dec 2026 09:32:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796635909;
-	bh=FxuK05PLRbwy7sNPEJGHahSJXm3txp/yBgs41EN6uSo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lM3XaqUsliRCi0WOqDU9EXXJQN0aUtdiSgGnFSrWqCaYHBFRmYi3yTa0Z3U9BQWUy
-	 9DKIZ3wpOYqu/i32KcHoHjuMKXfEkBug7kerOdzWAHlJTFNfAA1MCZf5SHb1aDLP3Q
-	 e9Hl+PPVE6HoVC7PUENzmorQP0t0wnjT/Kc4fj8lv5b5GYH7OLb/RqF+fYVex0P/4h
-	 dvOejma7fAf15UDp2ddbtalzurl9H7zjIfFmJU/EfWBiNVKfJDgoZ6k7svZXYDcSH9
-	 DmacMhvwKdeSDJQa6Sqz+6rgh9UuHOiCTKi2bK/OGD4fX3mwzBavFGafuOTgLlWdcW
-	 F4RxAbtYXSpCg==
-Date: Mon, 7 Dec 2026 09:31:45 +0000
-From: Sudeep Holla <sudeep.holla@kernel.org>
-To: Wake Liu <wakel@google.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Yicong Yang <yangyicong@hisilicon.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Pierre Gondois <pierre.gondois@arm.com>,
-	Jonathan Cameron <Jonathan.Cameron@huawei.com>,
-	Hanjun Guo <guohanjun@huawei.com>,
-	linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arch_topology: Always call cpu_smt_set_num_threads() at
- init
-Message-ID: <20261207-opalescent-porcupine-of-pluck-3cfa1c@sudeepholla>
-References: <20261205133717.1004788-1-wakel@google.com>
+	s=k20260515; t=1796635936;
+	bh=jxvj/qYIIvXlWC2TlHjT5UC2Pi+YjYl76VVENNvQW64=;
+	h=Date:Subject:Cc:From:To:References:In-Reply-To;
+	b=lA0VDZ8cbkPe1i705+hCZLAnOPLvNJsovJ2Nc3QRXe9J6JdZ/0HXDaxYcSVChV72C
+	 YAhmFlCuxWSAaCrLfDh2q1Ad7Y/kwbQYH+8j0Mfed4HcKZjhbS5Vl6cQHnFDRxmNzG
+	 sqAaFf7mTwvRUmqgSnPKuAW/7FawlRYMlVZ3LlEwak6LKu/J9oJDT3tPLTsgDvgrtk
+	 2eHKoyfcvtQEIjvEcO64AimaPSe9rnINZR3jY01wUm7IRor+Hv5vEWVT78A1LywVIy
+	 cUo5NmL5XSqwSnRUrz76MUZEkVR0XbkFLQwv4MqH+m46QSgCibJblGibk4VAl2wlnb
+	 8QfG0o3nE+Ogg==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205133717.1004788-1-wakel@google.com>
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=b40d06945f6f12da6f3a3d06869ec8e43f8b583d1624a9e8666687ceff90;
+ micalg=pgp-sha384; protocol="application/pgp-signature"
+Date: Mon, 07 Dec 2026 10:32:12 +0100
+Message-Id: <DNEEA921WU7N.317591BAHCRC7@kernel.org>
+Subject: Re: [RFT PATCH v2 01/14] gpio: regmap: use the correct number for
+ .ngpio_per_reg
+Cc: "William Breathitt Gray" <wbg@kernel.org>, "Linus Walleij"
+ <linusw@kernel.org>, "Bartosz Golaszewski" <brgl@kernel.org>, "Petar
+ Stepanovic" <pstepanovic@axiado.com>, "SriNavmani A"
+ <srinavmani@axiado.com>, "Prasad Bolisetty" <pbolisetty@axiado.com>,
+ "Tzu-Hao Wei" <twei@axiado.com>, "Karthikeyan Mitran" <kmitran@axiado.com>,
+ "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>, "Lee Jones"
+ <lee@kernel.org>, "Long Zhao" <longzhao@ambarella.com>, "Joseph Telaak"
+ <joseph@telaak.dev>, <linux-gpio@vger.kernel.org>,
+ <linux-arm-kernel@lists.infradead.org>, "Sashiko" <sashiko-bot@kernel.org>
+From: "Michael Walle" <mwalle@kernel.org>
+To: "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>
+X-Mailer: aerc 0.20.0
+References: <20261127145232.814492-1-mwalle@kernel.org>
+ <20261127145232.814492-2-mwalle@kernel.org>
+ <awm7qL5J02ivp_XC@ashevche-desk.local>
+ <DN8GXX4639K9.32SWJ70NVKHVD@kernel.org>
+ <axFAnZgZ7m7-Tke9@ashevche-desk.local>
+In-Reply-To: <axFAnZgZ7m7-Tke9@ashevche-desk.local>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,41 +88,47 @@ X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 05, 2026 at 01:37:17PM +0000, Wake Liu wrote:
-> Currently cpu_smt_set_num_threads() is only called at the end of
-> parse_socket() and parse_acpi_topology(). Several initialization paths
-> in init_cpu_topology() return without ever calling it, including DT
-> systems without a /cpus or /cpus/cpu-map node (such as arm64 virtual
-> machines without a DT topology map), early error returns in
-> parse_socket() when parse_cluster() fails on a socket node, early error
-> returns in parse_acpi_topology() when PPTT is absent or invalid, and
-> systems with neither ACPI nor a populated DT.
-> 
-> In addition, if parse_dt_topology() fails after parse_socket() succeeds
-> (for example, when a possible CPU has package_id < 0),
-> init_cpu_topology() discards the topology via reset_cpu_topology() but
-> leaves SMT control enabled with the discarded max_smt_thread_num.
-> 
-> When cpu_smt_set_num_threads() is never called on an architecture that
-> selects CONFIG_HOTPLUG_SMT (such as arm64), kernel/cpu.c leaves
-> cpu_smt_control as CPU_SMT_ENABLED, cpu_smt_max_threads as 0, and
-> cpu_smt_num_threads as UINT_MAX. Reading
-> /sys/devices/system/cpu/smt/control then hits control_show() and prints
-> "-1" instead of "notsupported", violating the sysfs ABI and failing LTP
-> sys_cpu_smt01.
-> 
-> Have parse_acpi_topology() update the file-scope max_smt_thread_num
-> instead of a shadowed local variable, reset max_smt_thread_num to 1
-> alongside reset_cpu_topology() on any topology parsing error, and call
-> cpu_smt_set_num_threads() unconditionally once in init_cpu_topology().
+--b40d06945f6f12da6f3a3d06869ec8e43f8b583d1624a9e8666687ceff90
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+
+On Thu Dec 3, 2026 at 11:12 AM CET, Andy Shevchenko wrote:
+> On Mon, Nov 30, 2026 at 11:21:09AM +0100, Michael Walle wrote:
+>> On Fri Nov 27, 2026 at 6:19 PM CET, Andy Shevchenko wrote:
 >
+> ...
+>
+>> >>  	/* if not set, assume there is only one register */
+>> >
+>> > ^^^ Seems like the comment lacks of an adjustment.
+>>=20
+>> No sure what you mean. If ngpio_per_reg is not set, it's still
+>> assumed there is only one register. Regardless what ngpio is now
+>> initialized with. Or do I miss something?
+>
+> But can one register be longer say 32- or 64-bit?
 
-I have a series of fixes that addressed a set of issues reported by
-sashiko [1]. Let me know they address the issue you are trying to here.
+It can only be "unsigned int" because we are bound to that by
+regmap. Thus I still think the comment is correct.
 
--- 
-Regards,
-Sudeep
+>
+>> >>  	gpio->ngpio_per_reg =3D config->ngpio_per_reg;
+>> >>  	if (!gpio->ngpio_per_reg)
+>> >> -		gpio->ngpio_per_reg =3D config->ngpio;
+>> >> +		gpio->ngpio_per_reg =3D chip->ngpio;
 
-[1] https://lore.kernel.org/all/20261111100331.2945297-1-sudeep.holla@kernel.org
+
+--b40d06945f6f12da6f3a3d06869ec8e43f8b583d1624a9e8666687ceff90
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCaxZ9HBIcbXdhbGxlQGtl
+cm5lbC5vcmcACgkQEic87j4CH/h02wF8Drf61TXkID+42xf12CdfksUSoSaovCuF
++qmMrDI7eKv51GN6NtuSHFPxu5L9RCTRAYDFOBUr17W06HvAE5QFr5UplHYeSbd/
+I8LlIl1joCVriwVImwjIFIhDbU8nPxyocu4=
+=0fOj
+-----END PGP SIGNATURE-----
+
+--b40d06945f6f12da6f3a3d06869ec8e43f8b583d1624a9e8666687ceff90--
 
