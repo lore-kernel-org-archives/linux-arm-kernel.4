@@ -2,86 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DED606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 07:16:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59402606A324
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 07:16:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BNblXmlt;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=a2O+xJX3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ogGerhve;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=G2ylGTti
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
 	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=sGo9iI6aUrIJhGdy/EpfAxIqLfTYg6ttJi7vJfCZXZk=; b=BNblXmltTts+RI
-	ipWwrXnEvYUfqtqof4dOEW0yW7F1JuKMJ3HSLfFr6WzN+jHJEiQLXoIoiZPNhBa2BfP27GLBTZqE/
-	qrr1TpgcfIRqjqrKNea/z4uY2oLZBqH1P64K4Dju+bP+4kas/qW2rbYBxqFQDXFYd9CBOy4w88IA9
-	YAZFBdxKyAK64/3zpmF+sefDs4l6iPUlSij7bWUmNFaRppJhUhEHale1/tKHb34llODXNir91M2lo
-	25zmXAdUAb/9n6Th93sxlHvwm21+BvfMEUu1KNY7djljPoScmC+TujXERsuVsAraagFafvPf30VqK
-	HwxaKD8Zcw7blgW2Ti2A==;
+	List-Owner; bh=lPnJ/pP4YOwUwLpokG+D2RUQO/Q6mBH6tRNBsgCpU6A=; b=ogGerhveWX7bAo
+	EwH3yj02CV37z9KoBq212GXZkM2tVON6z14i5zhK5d1l7E3sRMOiT8tEDOMIrV8cxgmd9u/yq1qhw
+	xQheviHtra8nTAOwBg0Cp1LNc4ypP7AbGJ9H6WnLrRj9XB356x01JDJWgRCPtQZMXbJhkoVeNACiV
+	Uu5ub2r2Kkr+WG9gT1X74cRvygBsM6gl/+1OaqsCXzLiZBltsOt7kxfw/fCsprRzkXBV/Uj2ZnA48
+	/JAhL9qXBlIeCEV/sVSY6LVOIU/W7cT5s0W6m3ZqRlLj+nVHOaj/6w5koVsp+AaWYGbUqH0alwN/9
+	0Z6oGVx03E9amhpvdpfw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaSxh-00000004kqq-072d;
-	Mon, 07 Dec 2026 07:16:37 +0000
-Received: from mail-eastus2azlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c110::1] helo=BN1PR04CU002.outbound.protection.outlook.com)
+	id 1xaSxg-00000004kqm-3swH;
+	Mon, 07 Dec 2026 07:16:36 +0000
+Received: from mail-northcentralusazon11010002.outbound.protection.outlook.com ([52.101.193.2] helo=CH1PR05CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaSxT-00000004koX-1fln
+	id 1xaSxQ-00000004knz-0FuC
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 07:16:31 +0000
+	Mon, 07 Dec 2026 07:16:22 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=beuci/toH87sqKiU/bGDJz0bdehkyTU2VJdVf1NhBLKiSo5suCUyGfgt/2ceeNkHkHxqvVegDRZCSsbyrxBAPP0COUAwC7qEkwpuylpAqxocfYsyElc2IIRDZe9Ri80pa9pN5HG0d72ozOa4cGu+Dlby1ftjwMUJ6yGJL1O0CQK2DcGh+QyJ1ok9GT3RsLS/rVJnMqz26qPnQfbLbI4lKS9u7IX+S8dRcpt53kriXbhw+m3AB5j+K/uO8uB0oYXNRKFDiGRVqzDGZYwBAzSL7FS77E3RMqssCKbNdnTiZhnAsoah+VnadzWN5j/txBJ5Eq9t+sm3hw07QlVUU0Bglg==
+ b=q9lJVqiv5QTbAlCNdXlAOctHn671tGBnhXZDDtkT6MfnFtMZO3Ig/K8kWu8MpJVe0Fd11FF9JDHtyavCRg9ZotE3AIsXIK88J47hpm++AqWAvfwVLCD68kQza73PeaHIhW1jXwFP1QnaVUQh8YQYCyoxL2An1u4yVeI3CBiFB1UVRlxArD2x51tbmM6M9pRYMA6qTSCkft8HWtoEE/3jxg/EaHM4zDenno9fjxYyetwubEBbaKsGplJ1iiJJ3yEiKyNg7qsqb2SnodU193TWUo4/VFF09f+HT/rK48N7s1rffLZnJiNItvdbZANpL8oQmTUd25iDAWGQdLsK5SoZ7w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sGo9iI6aUrIJhGdy/EpfAxIqLfTYg6ttJi7vJfCZXZk=;
- b=quad/eXE+wl6FlGnT3p9fW2joJQ2ni+QJiGfK/Lb9qKwjJwvBZxFFx/XQrumID5xy9nVIVzfM8IuHfEIk+NmPqd+bZ2jZcU+snn3cbf9HjnIsprKKSdGmSze1WE9AeNEXUPWOJ7hBjMSy2RfOmF8uVYOEysFMQhJJXb3ti4kn1yIbmIw3LY0tNySKyyTf8/HLPKQzDp9NyBmpykhpHZQ7mJ8W2q1yLlgbkQQ3dUGHiohyKiw9N2kvxSg8xOmv0nrKzk7j88o1KcPn/wwWnG6fPlZx06Jp/6ia/8WwhyNaA7SuRaY0frT9ztDKc689wSpeoyIiTOOhPLgze8sMMPV2A==
+ bh=lPnJ/pP4YOwUwLpokG+D2RUQO/Q6mBH6tRNBsgCpU6A=;
+ b=qJ1k+SaYUiReyGfjFVjkM9cf1vehgOq8ZfQQWswz0d7TWRteDjQohLUYpZ1y63v9njWF6kRkUD0UQT+VzHTYmCgYsfQ7+qhUt2yKQUWiaa1OxbYFp+z5urhvjYrt3yl/sRU/KEykNRlOlKMZy9PBCoM/hOCBKKOIqGZf3CVzy3qf6CV4SjZIf1W2SJqmDXU/Ouu5egEpWH8lC7/cicayNXXcT5OTklwEIvJ34ApDu+NEfBX1+qANr9fVSWJqpw3SCkVEEOXeF41bp23Iiy0WC9MdcT1SLuen/aJXh91GhQuzUGj5o35bp70lbHht9z+iGPNeAyK6zAcplA2hcFGi9A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sGo9iI6aUrIJhGdy/EpfAxIqLfTYg6ttJi7vJfCZXZk=;
- b=a2O+xJX3g1IqJaoW9qaELr+fuSLhWFGz2m9FI9W6C69wSjoInoO8fzTdtSeHxpVwfKiixj3nIf0imAIsGWI9IUxISMD1KUZD+bHwP363a0FUE5o9eOv1e41zDbtmQQXDRvtBBowYTNFXHe72nr2CDSOsLrlhzdb0oVGqId6BtJg=
-Received: from LV3P220CA0009.NAMP220.PROD.OUTLOOK.COM (2603:10b6:408:234::18)
- by LV3PR12MB9095.namprd12.prod.outlook.com (2603:10b6:408:1a6::22) with
+ bh=lPnJ/pP4YOwUwLpokG+D2RUQO/Q6mBH6tRNBsgCpU6A=;
+ b=G2ylGTtiqFY8+ELZFAeM1TT9KeWONnXP36Sh8cZf7FQ4d3DlLdhceHrDKknMp8ij2qmyEZCs3xOfJQEk0xTLoqkZNK+E85rO1A/9E7+hKOvYr8XVVtFGKUZEZSPmcHp1DmKe2BhF0eML20IT+1zOwZda8yksRQlmo828hDmVW3E=
+Received: from CH0PR13CA0039.namprd13.prod.outlook.com (2603:10b6:610:b2::14)
+ by SACPR12MB220062.namprd12.prod.outlook.com (2603:10b6:806:546::6) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Mon, 7 Dec
- 2026 07:16:16 +0000
-Received: from BN3PEPF00022BC4.namprd05.prod.outlook.com
- (2603:10b6:408:234:cafe::8f) by LV3P220CA0009.outlook.office365.com
- (2603:10b6:408:234::18) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 07:16:16 +0000
+ 2026 07:16:12 +0000
+Received: from BL2PEPF000352CF.namprd02.prod.outlook.com
+ (2603:10b6:610:b2:cafe::c) by CH0PR13CA0039.outlook.office365.com
+ (2603:10b6:610:b2::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Mon, 7
+ Dec 2026 07:16:12 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- BN3PEPF00022BC4.mail.protection.outlook.com (10.167.248.216) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ BL2PEPF000352CF.mail.protection.outlook.com (10.167.249.137) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 07:16:15 +0000
-Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 07:16:12 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 01:16:15 -0600
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 01:16:15 -0600
+ 2026 01:16:11 -0600
 Received: from xhdvtandra50x.amd.com (10.180.168.240) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 7 Dec 2026 01:16:11 -0600
+ Transport; Mon, 7 Dec 2026 01:16:08 -0600
 From: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
-Date: Mon, 7 Dec 2026 12:45:59 +0530
-Subject: [PATCH 2/3] gpio: zynq: Skip register accesses of unused banks
+Date: Mon, 7 Dec 2026 12:45:58 +0530
+Subject: [PATCH 1/3] dt-bindings: gpio: zynq: Add Versal Gen 2 GPIO
+ compatible
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261207-gpio-versal2-v1-2-6339011e1fc5@amd.com>
+Message-ID: <20261207-gpio-versal2-v1-1-6339011e1fc5@amd.com>
 References: <20261207-gpio-versal2-v1-0-6339011e1fc5@amd.com>
 In-Reply-To: <20261207-gpio-versal2-v1-0-6339011e1fc5@amd.com>
 To: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>, Srinivas Neeli
@@ -95,29 +92,30 @@ CC: <linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
 X-Mailer: b4 0.16.0
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF00022BC4:EE_|LV3PR12MB9095:EE_
-X-MS-Office365-Filtering-Correlation-Id: 064ad56e-2078-42d0-88f0-08df5431fb89
+X-MS-TrafficTypeDiagnostic: BL2PEPF000352CF:EE_|SACPR12MB220062:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0158efd4-7e8e-4c52-1b4f-08df5431f956
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|36860700016|23010399003|376014|82310400026|22082099003|261028144727099003|261022105027099003|56012099006|261021121427099003|261026140227099003|261102123227099003|10067099003|18002099003|11063799006|261009223027099003;
-X-Microsoft-Antispam-Message-Info: JV3Oalsw/EYjKnZgLGCo4rqRm/CiqyUybQ+rE8pjK44xnJKc4k/+EwkXGxM1Tl7ZTKWPlFj24Z+fuN8yeH6ay6pSLPaUZVEKQQikY7S1yMKZLAM88fFMQvQuA2omTy5FASIyir7G0YxCvVJr+vcJB0b3fphS1IW5sQiqA3jas3Ot79NBUzVz1YTOGCM6Avy6UaeXrq4BO4GQwArPwhLxjkkiZuhFOZiHacDQgpXWTe7JuFnG7ypG7+Gu4AMRaD8znyGCh846N2lknCR/KQn1Z/y+MfKj+Cq0rQ1yomWTNZCNfmomPOQqrDMtUsh38H2HyrQGfWFH7jshN+6ZlS2/XBtdpprWjYPgMhEuogAQYDeEyofeN3roHdH3aabwBQVps8Wz/PPbleNMFKND0i7hbrFAHI1ue7X8xTtBjAuoXeDCWrI7y+3JGomEKLKRbC1+epsOnOcKlQAWlFbMELvuLlZabgHnSD6knXf2JSWVt8MzjCUgRRELJXLrz+HzmnJyLeq25pPLKxT7bXuqsC8zEU0iQNCDKhPCip1eGc3jtwS6IpUjZw7n6HxnKLHFF4HyIqSHinhtZoCGHWvREU6L9HpHD5m7MwILWrOOPbIfHSQCb9reboq/NaDLV0Ikpci/fQToI2R63eXx4jbjhqPPt6JW8905aPc2Sfaxy3rf4TEC2FloGGg6vGnnJSrNa/ZzWu4DLyE1ZJGn1F8BqH+ueQ==
-X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(23010399003)(376014)(82310400026)(22082099003)(261028144727099003)(261022105027099003)(56012099006)(261021121427099003)(261026140227099003)(261102123227099003)(10067099003)(18002099003)(11063799006)(261009223027099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|82310400026|376014|1800799024|36860700016|11063799006|261009223027099003|261026121527099003|261028144727099003|10067099003|56012099006|261026140227099003|261021121427099003|261022105027099003|261102123227099003|22082099003|18002099003;
+X-Microsoft-Antispam-Message-Info: Dgb4yoDkFipZfAZDBhvg7mh2TxaQvye5Ac0ljF3ua0t0qJfmxIY27coPFJm4tfUIvos7pG86TFh9LYu9Dg3S/hJfiSgyuMqApoL7W7j7O8G5+nAR07WMnVwKbrXJrBXsHL+jjoub2yqEO2Ccm4XMSR6c7DBX/bMdyrK0UH0pd8RYVzz2cprYN4EOaDmMkhEWQ4IflyRHroR3zbFbm3Kxgtr18sZ2X1NxxMOhCUuMiXx092iNVQyTHcdEkEU1YsyqgZS6myGfGfRar6UyL8PSDlLSncUZquwONObdo4GkoGIPrY0bohfxNqOJC38yXNRTjqDOO1qVZXOjOWyF4yNwJWpiuNxeC4jIN2/Him0YgICSb1iQ/r3fHgiOo3QjZawcpP9wCwwE1RDI5RZvobJ+pz8Lyc7XeO3n9OLjBV5zmHZBjtjp1UxGRNvqm0F22dpFgyQGFNFpn30tgo5R+z10JEjs/J/YXtjGC7DlYmgvTyKMRrRgIiXF8+8tCeO6/BVauaE0T7ZNJo87ZNe/TpVRmmDTnfSzHuF/DZd+rTTzqyZEDe20eCMgT5aUh8c30yJ2L5AqJToqsBZetCE4B010w5YrL1CLUg9mFAq1U05Boee33BQSV5MCCdE/sMOEYgasNZerQF+WufTvUNGKg01aj1HammaA8OxKN7A2L2YVVsYs9YHjTkik3VM8W+o2NVY/r5fX4JT07NYevLRNtqpWRg==
+X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(376014)(1800799024)(36860700016)(11063799006)(261009223027099003)(261026121527099003)(261028144727099003)(10067099003)(56012099006)(261026140227099003)(261021121427099003)(261022105027099003)(261102123227099003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: ftWArTlTnaZBYYO3lPcz7pODStzcenlosTdF3GrOcOGcdTNkTIdpZuEoo0jcNnaO6rlw1/WvHcKm8PcfV9ThnJOVEutJSWtMGQsJ3VDuwx/lMN0aUd/pXlB+qAcirMQaXSirL269aNRXbG/EMvZ5SH4E2pFmsY4NXLrYEIgbFZbw8bQ+snrCnrqBAbXzxhhBSXvX0nLb4rk7UnlMLjkn8LvVAnl0qnn/TKDwP9vUH3CqML92wUxiRDdufcHX49K4RI+YVVCmdVsR4oYw9zMCfHN8q/DtWVkWRTmsW3CdCjEHl5GCbv/3L3lTfwRGOzmiCrmxfhk4AcGCZDBm7H0teD4O7egAdHIwpxrtC/ijtu1Erzg5h6pWxapAL3ZqLQIbgfJWLjjLFpW+p+8UDkK13Zui+CynQWz6Pb4xWUaqkWuPljhX++zPY5bGvMY2/QQp
+X-MS-Exchange-AntiSpam-MessageData-0: P/ZBy+lblkDpkqRQs9yGm1BTf6zuYzA7FZtHf5eXukfmrE7n8FeiazHyc2XYc3yvveySpvt1yiCXiCdigV5CGnlo/0XFQxaR130K956Wby1JXMl2+1mfLFoytHy2WzwiQ3PjwR9eQ0MTHk9St6Daeni4IaAb7IJZdbImavm0ezKt9D0FeNqaAAjd7NyhICKqtfbML0TB8FPuQsxvSgJVHRJOLGYr6OzTzg4HOljqnDTReiCs7V0FGSTf1UgyiVuYJUS29ea0VEwAtw5tEwCVadhKn1h9byqC+xsy/klKG3084jXhTyd/LR68OsfzAl812JmndDL53bZvBREfZXtRuztxXo4l1iudqHl7H2TOXlcWHI/CgNhBS4WDAk2A+pGlPabTSbCFeS0AF7zCzbSTLG4jF7UUZBGxvBqA48kG5f2hJCvspdSwBLx7i+ytuj3z
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 07:16:15.9733
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 07:16:12.2759
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 064ad56e-2078-42d0-88f0-08df5431fb89
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0158efd4-7e8e-4c52-1b4f-08df5431f956
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN3PEPF00022BC4.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: BL2PEPF000352CF.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR12MB9095
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SACPR12MB220062
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_231630_276717_42A5A7B8 
-X-CRM114-Status: GOOD (  15.31  )
-X-Spam-Score: -2.9 (--)
+X-CRM114-CacheID: sfid-20261206_231620_111101_687C1DEB 
+X-CRM114-Status: UNSURE (   8.85  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -3.0 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -136,105 +134,45 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some controllers implement only some of the bank indices below
-max_bank, while the loops over all banks read and write the registers
-of every index. The Versal quirk skips a fixed number of indices after
-bank 0, so it cannot describe other layouts.
-
-Add GPIO_QUIRK_SPARSE_BANKS, which skips banks with an empty pin range
-in the bank loops: the pin lookup, the interrupt handler, the context
-save and restore, and the interrupt disable in probe. No platform data
-use it yet and the GPIO numbering is unchanged.
+Add the amd,versal2-gpio-1.0 compatible string for the LPD GPIO
+controller. It has three hardware banks: bank 0 (26 MIO pins), bank 3
+(32 EMIO pins) and bank 4 (32 EMIO pins), so 90 GPIOs in total.
 
 Signed-off-by: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
 ---
- drivers/gpio/gpio-zynq.c | 31 +++++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
+ Documentation/devicetree/bindings/gpio/gpio-zynq.yaml | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/gpio/gpio-zynq.c b/drivers/gpio/gpio-zynq.c
-index 365c4fcf6d02..78c99dc35c63 100644
---- a/drivers/gpio/gpio-zynq.c
-+++ b/drivers/gpio/gpio-zynq.c
-@@ -101,6 +101,7 @@
- #define ZYNQ_GPIO_QUIRK_IS_ZYNQ	BIT(0)
- #define GPIO_QUIRK_DATA_RO_BUG	BIT(1)
- #define GPIO_QUIRK_VERSAL	BIT(2)
-+#define GPIO_QUIRK_SPARSE_BANKS	BIT(3)
+diff --git a/Documentation/devicetree/bindings/gpio/gpio-zynq.yaml b/Documentation/devicetree/bindings/gpio/gpio-zynq.yaml
+index fffeb5ec0645..707dd8ef9759 100644
+--- a/Documentation/devicetree/bindings/gpio/gpio-zynq.yaml
++++ b/Documentation/devicetree/bindings/gpio/gpio-zynq.yaml
+@@ -12,6 +12,7 @@ maintainers:
+ properties:
+   compatible:
+     enum:
++      - amd,versal2-gpio-1.0
+       - xlnx,eio-gpio-1.0
+       - xlnx,pmc-gpio-1.0
+       - xlnx,versal-gpio-1.0
+@@ -52,6 +53,17 @@ patternProperties:
+       - gpio-hog
  
- struct gpio_regs {
- 	u32 datamsw[ZYNQMP_GPIO_MAX_BANK];
-@@ -177,6 +178,26 @@ static int gpio_data_ro_bug(struct zynq_gpio *gpio)
- 	return !!(gpio->p_data->quirks & GPIO_QUIRK_DATA_RO_BUG);
- }
- 
-+/**
-+ * zynq_gpio_bank_used - Check whether a hardware bank is implemented
-+ * @p_data:	platform data of the gpio controller
-+ * @bank:	hardware bank index
-+ *
-+ * Controllers flagged with GPIO_QUIRK_SPARSE_BANKS implement only some of the
-+ * bank indices below max_bank. A bank with an empty pin range is not
-+ * implemented and its registers must not be accessed.
-+ *
-+ * Return: true if the bank can be accessed.
-+ */
-+static inline bool zynq_gpio_bank_used(const struct zynq_platform_data *p_data,
-+				       unsigned int bank)
-+{
-+	if (!(p_data->quirks & GPIO_QUIRK_SPARSE_BANKS))
-+		return true;
+ allOf:
++  - if:
++      properties:
++        compatible:
++          enum:
++            - amd,versal2-gpio-1.0
++    then:
++      properties:
++        gpio-line-names:
++          minItems: 90
++          maxItems: 90
 +
-+	return p_data->bank_max[bank] > p_data->bank_min[bank];
-+}
-+
- /**
-  * zynq_gpio_get_bank_pin - Get the bank number and pin number within that bank
-  * for a given pin in the GPIO device
-@@ -197,6 +218,8 @@ static inline void zynq_gpio_get_bank_pin(unsigned int pin_num,
- 	int bank;
- 
- 	for (bank = 0; bank < gpio->p_data->max_bank; bank++) {
-+		if (!zynq_gpio_bank_used(gpio->p_data, bank))
-+			continue;
- 		if ((pin_num >= gpio->p_data->bank_min[bank]) &&
- 		    (pin_num <= gpio->p_data->bank_max[bank])) {
- 			*bank_num = bank;
-@@ -662,6 +685,8 @@ static void zynq_gpio_irqhandler(struct irq_desc *desc)
- 	chained_irq_enter(irqchip, desc);
- 
- 	for (bank_num = 0; bank_num < gpio->p_data->max_bank; bank_num++) {
-+		if (!zynq_gpio_bank_used(gpio->p_data, bank_num))
-+			continue;
- 		int_sts = readl_relaxed(gpio->base_addr +
- 					ZYNQ_GPIO_INTSTS_OFFSET(bank_num));
- 		int_enb = readl_relaxed(gpio->base_addr +
-@@ -679,6 +704,8 @@ static void zynq_gpio_save_context(struct zynq_gpio *gpio)
- 	unsigned int bank_num;
- 
- 	for (bank_num = 0; bank_num < gpio->p_data->max_bank; bank_num++) {
-+		if (!zynq_gpio_bank_used(gpio->p_data, bank_num))
-+			continue;
- 		gpio->context.datalsw[bank_num] =
- 				readl_relaxed(gpio->base_addr +
- 				ZYNQ_GPIO_DATA_LSW_OFFSET(bank_num));
-@@ -708,6 +735,8 @@ static void zynq_gpio_restore_context(struct zynq_gpio *gpio)
- 	unsigned int bank_num;
- 
- 	for (bank_num = 0; bank_num < gpio->p_data->max_bank; bank_num++) {
-+		if (!zynq_gpio_bank_used(gpio->p_data, bank_num))
-+			continue;
- 		writel_relaxed(ZYNQ_GPIO_IXR_DISABLE_ALL, gpio->base_addr +
- 				ZYNQ_GPIO_INTDIS_OFFSET(bank_num));
- 		writel_relaxed(gpio->context.datalsw[bank_num],
-@@ -957,6 +986,8 @@ static int zynq_gpio_probe(struct platform_device *pdev)
- 
- 	/* disable interrupts for all banks */
- 	for (bank_num = 0; bank_num < gpio->p_data->max_bank; bank_num++) {
-+		if (!zynq_gpio_bank_used(gpio->p_data, bank_num))
-+			continue;
- 		writel_relaxed(ZYNQ_GPIO_IXR_DISABLE_ALL, gpio->base_addr +
- 			       ZYNQ_GPIO_INTDIS_OFFSET(bank_num));
- 		if (gpio->p_data->quirks & GPIO_QUIRK_VERSAL)
+   - if:
+       properties:
+         compatible:
 
 -- 
 2.43.7
