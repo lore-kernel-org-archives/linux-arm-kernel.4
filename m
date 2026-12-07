@@ -2,106 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C6E5606A335
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 21:38:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C6A7606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 21:39:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1S00ciJL;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DVKzBRJu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CF+gdJxq;
+	dkim=pass (2048-bit key, unprotected) header.d=timsurber.de header.i=@timsurber.de header.a=rsa-sha256 header.s=MBO0001 header.b=hxBkdiBC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=LauMUM2RoTDk4QlaSBMXxG4wesgBYMLoHB9ACClq6Kc=; b=1S00ciJLvEHTrb
-	RitZfYAXxWBhMvkWq2dx2h9S7oF+u6AYID/aJHNtRB15dFfddZyHGa26Nv96K8CYCYDtGKxnXhOxk
-	hMtB/rz+2sxbHy4o4ti6PC5aduujvq33p6CzODZdq21MBggy3UKwdCbk0FXvZYE7bTdPPdCvPMger
-	Ty+J3tXj5MRBr5pHJ/6yQmCLwxI7RWq1cPXROM4RLlI39ftbGDI/YIxe+lNzwQzM/fJyh8jbf70Dx
-	reQ3xMP2JF4RWekLNePl7gO973zHgTrm1lSdM3nNXEFOUi8APvPJB8JdUscu8JUCICXv3dul0iOdb
-	8ccczdfKHmnQrUU+CdzQ==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=FWJf1wiRaJ/Wk9QN/T5vZpV9sLbF1aFErm+bh5GKD3c=; b=CF+gdJxqHJiVzW4dCdTmCp/04/
+	bS0x+WgSvDj2GDwvIauvl0K5QopIAbJB54JRBtF1Ru9dVccskeQI1nXC2bnWF9IYsTtAjVmN2e3gJ
+	V0TXlzkRKy7Ci/rPR3jAHfNqWh6IxpwPO9pphlFKxF/V4RFVCcy+cOuBvofnBYFrBPsGMUOyjxx0e
+	y5mFNXegEkvz5UvysVaCiL/ziDmA3u0has3cjTxIJ0OvPO/XSJDY+96rPxZe8Mhh2furrbQvsqSfT
+	F82+6dkq89C8ZKt78vplodBIyshnBb33zeFowKK/tFPIu/Mg0fxeD1yw9NJZPjnQqOv+ohc6rZoNS
+	6ZwKRa1g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagQ6-00000007UCR-2JPO;
-	Mon, 07 Dec 2026 21:38:50 +0000
-Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f])
+	id 1xagQF-00000007UHX-4AcN;
+	Mon, 07 Dec 2026 21:38:59 +0000
+Received: from mout-p-201.mailbox.org ([80.241.56.171])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagPv-00000007UAQ-2WET
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 21:38:49 +0000
-Received: by mail-wr1-x42f.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso2125882f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 13:38:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796679517; x=1797284317; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LauMUM2RoTDk4QlaSBMXxG4wesgBYMLoHB9ACClq6Kc=;
-        b=DVKzBRJubKq7OPX5widxPxcvrCd35Ez83ORHD9DFsOjmu7DvZFQbBrw63lo89QoBWi
-         LDG+DMFjy7fhnZnNXXqy9vbEuCuMqywS5iUHCU/iFDveW0xZW2w5OrDLWenruN3VQ/9z
-         f3Q2BNspAHVoy5/HCgVAuWgUZsiXq8F5hYVyu02xnIARvZEdk1kwvZRaOCSaJyVe1Qrh
-         ieHAGX4OcUZIlAB+O9G79zawAgjFFTLvZ38x4jXYlE+DZp7MaLGBMFwXKsj1X2koCvvE
-         4UJJQWQ9vJl+d5P3/wgRPnWUBbicoVRL3CTD4PR5qyMu4dgfNzBjMY3WkO2iYIgQg98B
-         wQvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796679517; x=1797284317;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LauMUM2RoTDk4QlaSBMXxG4wesgBYMLoHB9ACClq6Kc=;
-        b=TEoZnTlYMvEEtD5/wnuuRtP6+hUSlTzAh3Xk2L094Y4c+OG7ui96DaZTDrmajnDDAd
-         /f2coVeR24aKhJzejHiH3UiEryhSP9V04yw3oCYAj4el17hh17Yo93v+yPZlPXoaPtzZ
-         GZoobMLoR2mvhjOIv1rFOvvjwTrSXitYBFe3aXWXT/S8vbUhZk64oBSET32rjBpWMr0q
-         TsGq8Vgda9CdySkWnnXIbRHFS5wQWjjlSxCCHk+X7L2um3FaDS2tQhKu9+ZAQtGhJMqY
-         5dTZcoPYGYq6IX7DrBTXHrNKmiVcPGiimUc+pXbh7kujeYD3iCAHfmY24qCxRGgbqSzk
-         EMzw==
-X-Gm-Message-State: AB4q+uHgUEBoQhRcoE4uARWWPELqcYgvwZUGOyQxpWTFD2Wdfkjzfyjm
-	q4HhgnWA1FT1fTH5YCqKptQx2XzxCTs1msRG/Hkn3PRoklNb7dhN2A1n
-X-Gm-Gg: AZFdTZeYcLukKTvIsGmd7bxgRWMIW4QSmZNOw6YfrrTqeH+GbpZsjwWlLzTzSvZKQDy
-	cUYh5hoPO1QWPf0/HjdqGhrBSH7D2YKUnt9C85scEAj3t8z+3j4MfdqD8lo3x5p/5r6M8FielHw
-	ucjy4KH2g1Z3x0k6FzTiXk2JD7sIWZDfBdBfe2+z6D2htBVweVn5M8Fu4waEVrPjNer9A1b5dwq
-	azfLbBij6hgTrYp39yGreVtaVaJG5rDwaHQQmISNNr+XMH7L7revwc8UywA5qeB+8WPw+9/rAJR
-	q3axOMxpTOF3waJVdd1beQsRxwWv7SOzBfScMgV1cGlr3Ygfh69MF0kkR6aUPujfn9JmlM7XM+3
-	2lNaTenHrYCvhQkIjhUhTjh9UO8CdaqaEGXSQeyKcTtMTRYetmk9IbUsLZfou6zE5sH2aM3jFiU
-	jfwmkQ8vfWehG4UWr/432S4o2scInq0e4GPl9+p7JosFGot5+cNVMDcz2j7wkLcmezyk47+gMaX
-	+vOn6CGEBUs+e4SvkIaN3l4tovUWz1wz/LZ08CtZ9L1jyMmCvzOGMkv1OdITwYnJQ3jczMjsxLG
-	dhWk1B3UTGFujPSchZwjR5RIuXrtLjBst8qBJer3FvV5aVUayn6IMJuWVX2VsxC2QHeEgROIxg=
-	=
-X-Received: by 2002:a05:6000:2c04:b0:498:1a65:50ce with SMTP id ffacd0b85a97d-4d1ea4b377emr24447341f8f.22.1796679516630;
-        Mon, 07 Dec 2026 13:38:36 -0800 (PST)
-Received: from localhost (ip-084-119-181-099.um24.pools.vodafone-ip.de. [84.119.181.99])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb80sm27663040f8f.36.2026.12.07.13.38.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:38:36 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: Conor Dooley <conor@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	William Zhang <william.zhang@broadcom.com>,
-	Anand Gore <anand.gore@broadcom.com>,
-	Kursad Oney <kursad.oney@broadcom.com>,
-	=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
-	Jie Feng <hjf3108@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	bcm-kernel-feedback-list@broadcom.com,
-	devicetree@vger.kernel.org,
+	id 1xagQ9-00000007UBb-14mr;
+	Mon, 07 Dec 2026 21:38:58 +0000
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jjwTL01gWzMlmk;
+	Mon, 07 Dec 2026 22:38:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=timsurber.de;
+	s=MBO0001; t=1796679526;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=FWJf1wiRaJ/Wk9QN/T5vZpV9sLbF1aFErm+bh5GKD3c=;
+	b=hxBkdiBCx1Ied9zvVvczBV4KDjyezO0IQmwBfptygr+g7P04XaNVahhyuKHp1M7csPEjWf
+	X4XLap5zeT4Iuel8mfEAn3oTioJzeSgXrXY9QBag0ENnkzxLGopPHaZKwRB0xfYwxBD7q0
+	bkjrvfGJrOK2vaQKJh795cejZXK79SQ0IqzcQrdQ5S6ei8WroYWi02CRdDw5EqqL1vP0m1
+	XtotpG3CuytbD+V+Op5Qc6ws14yRadDaEe7uYUbIW6k8i4C9REGsKoTRe8CRJRez5oKcc/
+	7dCYATYRlWiI3BkFi5apdYkrZa8Vhk/opAoOMJYEHRGNstwXmPDIJvu9zaGXRA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of me@timsurber.de designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=me@timsurber.de
+From: Tim Surber <me@timsurber.de>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: Tim Surber <me@timsurber.de>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	Sandy Huang <hjc@rock-chips.com>,
+	Andy Yan <andyshrk@163.com>,
+	Andy Yan <andy.yan@rock-chips.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Daniel Stone <daniel@fooishbar.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	kernel@collabora.com,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/4] dt-bindings: mfd: brcm,twd: Add BCM47622
-Date: Mon,  7 Dec 2026 22:38:27 +0100
-Message-ID: <20261207213829.42977-1-wafgo01@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207-mystified-vagrancy-be5d5e57ec1b@spud>
-References: <20261206193528.136838-1-wafgo01@gmail.com> <20261206193528.136838-2-wafgo01@gmail.com> <20261207-mystified-vagrancy-be5d5e57ec1b@spud>
+Subject: [PATCH v3] drm/rockchip: vop2: Reset the AXI master after detaching the IOMMU
+Date: Mon,  7 Dec 2026 22:38:20 +0100
+Message-ID: <20261207213828.842285-1-me@timsurber.de>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jjwTL01gWzMlmk
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_133840_093884_7D144BE3 
-X-CRM114-Status: GOOD (  10.27  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261207_133853_775505_21877E0E 
+X-CRM114-Status: GOOD (  14.11  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,24 +92,87 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Conor,
+Asserting the AXI reset in vop2_disable(), while the IOMMU is still
+attached, can hang RK3588 hard when buffers are mapped into or unmapped
+from the VOP's IOMMU domain at the same time, e.g. when a KMS client
+exits and fbcon takes the display back.
 
-On Mon, Dec 07, 2026 at 08:17:39PM +0000, Conor Dooley wrote:
-> If only this device has the reboot, then the schema should conditionally
-> only allow it for this device.
+Assert the reset after the IOMMU is detached instead. Mapping and
+unmapping buffers then no longer goes through the VOP's IOMMU, so it
+cannot race with the reset.
 
-I will drop the reboot node in v3. Linus pointed out that the bcm7038
-watchdog already does the restart, so the patch will only add the
-compatible.
+Fixes: 67a391e50271 ("drm/rockchip: vop2: Reset AXI and DCLK to improve robustness")
+Suggested-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Reviewed-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Tested-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Signed-off-by: Tim Surber <me@timsurber.de>
+---
+Changes in v3:
+- Add Suggested-by: Chaoyi Chen (Cristian Ciocaltea)
+- Collect Reviewed-by and Tested-by from Cristian Ciocaltea
+- Rebase on current drm-misc-next
+- Link to v2: https://lore.kernel.org/linux-rockchip/20261202200037.309413-1-me@timsurber.de/
 
-Thanks,
-Wadim
+Changes in v2:
+- Keep the reset in vop2_disable(), after the IOMMU is detached, instead
+  of moving it to vop2_enable() (Chaoyi Chen)
+- Link to v1: https://lore.kernel.org/linux-rockchip/20261125204511.2867433-1-me@timsurber.de/
+
+Reproducer, as root on RK3588 with a display on HDMI and fbcon on it:
+
+  python3 - <<'EOF' &
+  import fcntl, os, struct
+  fd = os.open("/dev/dri/by-path/platform-display-subsystem-card", os.O_RDWR)
+  try:
+      fcntl.ioctl(fd, 0x641F)        # DRM_IOCTL_DROP_MASTER: leave KMS to fbcon
+  except OSError:
+      pass
+  while True:
+      b = bytearray(struct.pack("6IQ", 2160, 3840, 32, 0, 0, 0, 0))
+      fcntl.ioctl(fd, 0xC02064B2, b)                         # DRM_IOCTL_MODE_CREATE_DUMB
+      handle = struct.unpack("6IQ", b)[4]
+      fcntl.ioctl(fd, 0xC00464B4, struct.pack("I", handle))  # DRM_IOCTL_MODE_DESTROY_DUMB
+  EOF
+  while :; do
+  	echo 4 > /sys/class/graphics/fb0/blank; sleep 0.3
+  	echo 0 > /sys/class/graphics/fb0/blank; sleep 0.7
+  done
+
+Tested on a FriendlyElec CM3588: without this patch the board hangs
+within about a minute; with it, 300 blank cycles ran without a hang.
+
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+index 76d151b8bc52..539181570127 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+@@ -973,10 +973,11 @@ static int vop2_enable(struct vop2 *vop2)
+ 
+ static void vop2_disable(struct vop2 *vop2)
+ {
+-	vop2_reset_assert_deassert(vop2, vop2->axi_rst);
+-
+ 	rockchip_drm_dma_detach_device(vop2->drm, vop2->dev);
+ 
++	/* Resetting with the IOMMU still attached can hang the SoC */
++	vop2_reset_assert_deassert(vop2, vop2->axi_rst);
++
+ 	regcache_drop_region(vop2->map, 0, vop2_regmap_config.max_register);
+ 
+ 	vop2_core_clks_disable_unprepare(vop2);
+
+base-commit: a4aab69428326b81bec087235b386aa7d9b7c932
+-- 
+2.55.0
+
 
