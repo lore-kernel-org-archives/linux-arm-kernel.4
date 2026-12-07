@@ -2,35 +2,34 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEA3F606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 12:31:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 785BD606A68A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 12:31:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=36w22Ns+;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=jep7BtRf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VaCYOx5b;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=NuIL5I5E
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=RQysrJ2kCgfQHVGvbPi4IkSAT32FO0ehg1Wu76CQHdM=; b=36w22Ns+0LTlGHyddVqM7GZfUX
-	iwFOQ1m+QtmwoQ0E5t4mh9ceBIQQdw7CXTWqXzRQOmOtc/QaIN1tnA/U1z+MZCTbAhp5ezuOH/eDs
-	dfa70K5EpD/7+2X98QOr+ElRHuApKWqXJyZAhI+bx/U0NXvMm0Gam9iFgxlJVM77Z3lys0eeMF431
-	DHIwG68KfBsC1eKPG6AiL9iMkPlWquIzp+hzEMlMsrVu29wTK6oi8+qTklDW6zsI+j+gpV5lP8tOC
-	j/COoMgrUFfK57Rv8Tx+st0zFdBibeXXtglYmvH/xz9BQ9TdTruJKxl4wIGAKsnQi7i4eKeqD/CcU
-	34OD0j2w==;
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=xY6DFccX4FNA2MZDY1VnCQTrbmPMkqx/s2WCVTk9uWw=; b=VaCYOx5bfUJ7Yq
+	kbcqd/P+NK+vPP+0iBSa97R7IXctJEXJkUxGVV7KKzSK3rpvpNGk6XhZ7KI+orFDZy2SGfNaG2iwL
+	D0joSqKicnZLUlbTxbgrDoI4XOjtX23o3SEQBjsWELH/bohjqkUiY7nRj0J5AKPaird7I3XSN1VXg
+	crRtdgq+G9r12UpO+MHIFQQYb7f2bpqjVW5I1Obfl1i/bcocvN5X8F3h94RmQOtjWbatt5HZvVjM3
+	ZxIC1nu6KI8+gACx0raGTji+izGxDV8eXdiPckQmQu3BGDTCFf+lzKSRwWeGdG6QZtbos18LjxLXk
+	w5wwPOIGwkXQDptDNU5Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXro-00000005cEO-375F;
-	Mon, 07 Dec 2026 12:30:52 +0000
-Received: from mail-m16023652134.xmail.ntesmail.com ([160.236.52.134])
+	id 1xaXrs-00000005cIO-0Fkp;
+	Mon, 07 Dec 2026 12:30:56 +0000
+Received: from mail-m128156.netease.com ([103.209.128.156])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXri-00000005cBh-3qTY;
-	Mon, 07 Dec 2026 12:30:50 +0000
+	id 1xaXrm-00000005cBw-1PlD;
+	Mon, 07 Dec 2026 12:30:52 +0000
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7002b5dd5;
-	Mon, 7 Dec 2026 20:30:39 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7002b623d;
+	Mon, 7 Dec 2026 20:30:46 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
 	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
@@ -56,26 +55,29 @@ Cc: Amin Gattout <amin.gattout@gmail.com>,
 	linux-kernel@vger.kernel.org,
 	mfd@lists.linux.dev,
 	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v6 0/5] Add support for Rockchip PWMv4
-Date: Mon,  7 Dec 2026 20:30:21 +0800
-Message-Id: <20261207123026.2491912-1-damon.ding@rock-chips.com>
+Subject: [PATCH v6 5/5] arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi
+Date: Mon,  7 Dec 2026 20:30:26 +0800
+Message-Id: <20261207123026.2491912-6-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261207123026.2491912-1-damon.ding@rock-chips.com>
+References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2507c18df03a8kunmc4eca8ca24fdcd
+X-HM-Tid: 0aa2507c31d403a8kunmc4eca8ca24fe00
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHRgfVh8ZQhlOTx1CGBkeQ1YVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQ08aVhoYT04eThhMHhpLS1YVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=jep7BtRflly/Dehmv0Q9aO8WU0ODz2bUIVKuGiCZ/ZedKiid4/Id+95qpqflCHPGJbm8aEyg7jsPWSjM4cnlc47rPsaHQCBFa9MPF8+Ob4t5gPc+YIjc2a7Rar2SMp2+4i/PhV2sc4vSkKe3fQa4Yx2YsUgZg8tEmKx211WNR5U=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=RQysrJ2kCgfQHVGvbPi4IkSAT32FO0ehg1Wu76CQHdM=;
+	b=NuIL5I5EbfRyTeJGltcf202BZKxjvUGtr3eH+4cVl7rG0qwPFi1xBEJqRzVQYmLtCCINPPaJ4Dv1RGDRUwX2UrW0K0OmKLBSiCoZwEdZlbw6UbGzOIM7qyewXribkuIQ0A/mxYDCxs+jqKoJkJK6NGKKW3rge6wOTUUuZaBORmc=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=xY6DFccX4FNA2MZDY1VnCQTrbmPMkqx/s2WCVTk9uWw=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_043048_331877_6F303515 
-X-CRM114-Status: GOOD (  20.04  )
+X-CRM114-CacheID: sfid-20261207_043050_703434_A9EC6861 
+X-CRM114-Status: UNSURE (   8.71  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -87,165 +89,456 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNWANTED_LANGUAGE_BODY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Picked from https://lore.kernel.org/all/20260420-rk3576-pwm-v5-0-ae7cfbbe5427@collabora.com/
-(Related plan [0])
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 
-The RK3576 introduces the PWMv4 IP. Compared to the previous Rockchip
-PWM generations, each channel exposes several functions (PWM
-generation, capture, ...) that share one register range, one set of
-working clocks and one interrupt.
+The RK3576 SoC features three distinct PWM controllers, with variable
+numbers of channels. Add each channel as a separate node to the SoC's
+device tree.
 
-With reference to the implementation of the STM32 timers drivers
-(drivers/mfd/stm32-timers.c, drivers/pwm/pwm-stm32.c), each channel is
-modeled as a controller node with statically selected function child
-nodes, so the individual features become separate hardware modules
-outside the pwm subsystem.
+Each channel is modelled as a multi-function controller node carrying
+the shared resources. Its function children use a suffix:
+"<channel>_output" for PWM generation and "<channel>_capture" for
+capture.
 
-This is the shape intended for the upcoming PWMv5 generation, where
-these functions live in independent hardware blocks; keeping them as
-separate function devices from the start avoids the extra duplicated
-work that porting a single all-in-one MFD device to v5 would require.
-
-For generations that already integrate capture (v3 and before, e.g.
-RK3568), the existing dts configurations stay untouched; capture
-support there is planned by overriding the compatible of those nodes
-and implementing the driver with reference to the TI eCAP driver
-(drivers/counter/ti-ecap-capture.c).
-
-Tested on RK3576 EVB1 with a KingstVIS LA2016, using libpwm test tools
-like:
-
-  /data/pwmset -c 0..7 -p 0 -P 1000000 -D 200000
-  /data/pwmset -c N -p 0 -P 0
-  /data/pwmset -c 0 -p 0 -P 500000 -D 100000
-  /data/pwmset -e -c 0 -p 0 -P 1000001
-  /data/pwmround -c 0 -p 0 -P 333333 -D 111111 -v
-  /data/pwmtestperf -c 0 -p 0 -P 1000000 -S 100
-  echo 1 > /sys/devices/counter0/count0/enable
-  cat /sys/devices/counter0/count0/count
-
-Test results:
-- All 8 PWM2 channels start output (1 kHz to 200 kHz, 25% duty).
-- Disable settles at the inactive level after at most one period;
-  repeated enable/disable cycles and reconfiguration while running
-  behave.
-- Non-divisible period/duty requests round per the documented rules;
-  exact mode rejects unrepresentable requests with -EDOM.
-- Multiple channels run concurrently on the shared working clock.
-- Six counter captures fed by different output frequencies measure
-  LPC/HPC level durations in working clock cycles and match theory
-  exactly.
-- No PWM_DEBUG warnings throughout.
-
-[0] https://lore.kernel.org/all/68d54499-044c-45af-abbb-9aa7bc212db5@rock-chips.com/
-
-Nicolas Frattaroli (5):
-  dt-bindings: pwm: Add a new binding for rockchip,rk3576-pwm
-  mfd: Add Rockchip PWMv4 core driver
-  pwm: rockchip: Add support for PWMv4
-  counter: Add rockchip-pwm-capture driver
-  arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi
-
- .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 140 ++++++
- MAINTAINERS                                   |  13 +
- arch/arm64/boot/dts/rockchip/rk3576.dtsi      | 400 ++++++++++++++++++
- drivers/counter/Kconfig                       |   7 +
- drivers/counter/Makefile                      |   1 +
- drivers/counter/rockchip-pwm-capture.c        | 398 +++++++++++++++++
- drivers/mfd/Kconfig                           |  15 +
- drivers/mfd/Makefile                          |   1 +
- drivers/mfd/rockchip-pwm-v4.c                 | 203 +++++++++
- drivers/pwm/pwm-rockchip.c                    | 321 +++++++++++++-
- include/linux/mfd/rockchip-pwm-v4.h           | 142 +++++++
- 11 files changed, 1638 insertions(+), 3 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
- create mode 100644 drivers/counter/rockchip-pwm-capture.c
- create mode 100644 drivers/mfd/rockchip-pwm-v4.c
- create mode 100644 include/linux/mfd/rockchip-pwm-v4.h
+Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 
 ---
 
 Changes in v6:
-(YAML)
-- Model the PWMv4 block as a multi-function controller node with
-  function child nodes instead of a single PWM controller node.
-- Add child bindings for the PWM generation and capture functions.
-- Describe the clocks as controller working clocks, and select the
-  source statically via "rockchip,clk-src".
-- Drop the Reviewed-by tags, as the binding was substantially reworked.
-(MAINTAINERS)
-- Rename the section from "ROCKCHIP MFPWM" to "ROCKCHIP PWM".
-(MFD)
-- Replace the runtime MFD cell based feature arbitration with a static
-  device-tree selection: the core owns the shared resources and
-  populates real function child devices.
-- Select the working clock source statically from "rockchip,clk-src"
-  property instead of allowing it to be switched at runtime.
-- Provide a regmap to the function drivers and drop readl()/writel()
-  wrappers.
-- Register the clock mux with devm_clk_hw_register_mux_parent_hws()
-  and obtain the consumer clock with devm_clk_hw_get_clk(), removing
-  the manual unregister path.
-- Use dev_err_probe() on the clock mux prepare failure, drop the
-  redundant ioremap error message, and acquire the clocks in a loop.
-- Rename the instance data to "ddata" and name the header and Kconfig
-  symbol after PWMv4 (rockchip-pwm-v4.h, MFD_ROCKCHIP_PWM_V4).
-- Condense the shared register header to short Rockchip-style
-  definitions.
-- Refuse to probe if more than one function child is enabled, since
-  the hardware mode is shared between functions.
-- Enable the bus clock around the clock mux registration, since the
-  common clock core reads the current parent from the controller's
-  CLK_CTRL register while registering the mux.
-(PWM)
-- Merge the PWMv4 support into the existing pwm-rockchip driver
-  instead of adding a separate pwm-rockchip-v4 driver.
-- Drive PWMv4 through the waveform API, keeping the legacy revisions
-  on their apply/get_state callbacks and selecting the ops per
-  compatible.
-- Bind to the "rockchip,rk3576-pwm-output" function child and use the
-  parent's regmap and clocks instead of mapping registers directly.
-- Drop the manual pclk enable/disable around register accesses; the
-  parent's regmap gates pclk for each access.
-- Remove the PWMv4 debug prints and include the shared
-  rockchip-pwm-v4.h header.
-- Rename the ns-to-ticks helper, clamp duty to the period, and enforce
-  the period/duty/offset constraints.
-- Enable the functional clock and take the rate lock before writing
-  the registers, and disable the clock after the writes.
-- Wait one full PWM period before disabling the functional clock, so
-  the output settles at the inactive polarity (as done downstream).
-- Latch the parameter registers with the CTRL_UPDATE strobe before
-  setting PWM_EN/PWM_CLK_EN.
-(COUNTER)
-- Bind the counter to the "rockchip,rk3576-pwm-capture" function child
-  instead of relying on the MFD core to create a platform device.
-- Obtain the shared registers, clocks and interrupt from the PWMv4
-  core device.
-- Use regmap_read()/regmap_write() instead of the removed
-  readl()/writel() helpers.
-- Keep the APB clock enabled while capture is running, as the capture
-  interrupts require it.
-- Enable the functional clock and take the rate lock before
-  programming the capture registers, and release them after stopping
-  capture.
-- Model the PWM clock and PWM input as separate Signals, use a rising
-  edge action for the clock and none for the input, and implement
-  action_read().
-- Drop the redundant double negation in the enable comparison.
-(DTSI)
-- Model each channel as a PWMv4 controller node with function child
-  nodes in the SoC dtsi.
+- Model each channel as a PWMv4 controller node with function child nodes.
 - Add a PWM generation child and a capture child per channel.
+---
+ arch/arm64/boot/dts/rockchip/rk3576.dtsi | 400 +++++++++++++++++++++++
+ 1 file changed, 400 insertions(+)
 
+diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
+index 9d9e9d7868a0..5a87511ef667 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
+@@ -1047,6 +1047,56 @@ uart1: serial@27310000 {
+ 			status = "disabled";
+ 		};
+ 
++		pwm0_2ch_0: pwm@27330000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x27330000 0x0 0x1000>;
++			clocks = <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,
++				 <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <0>;
++			#size-cells = <0>;
++			status = "disabled";
++
++			pwm0_2ch_0_output: pwm {
++				compatible = "rockchip,rk3576-pwm-output";
++				pinctrl-names = "default";
++				pinctrl-0 = <&pwm0m0_ch0>;
++				#pwm-cells = <3>;
++				status = "disabled";
++			};
++
++			pwm0_2ch_0_capture: capture {
++				compatible = "rockchip,rk3576-pwm-capture";
++				status = "disabled";
++			};
++		};
++
++		pwm0_2ch_1: pwm@27331000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x27331000 0x0 0x1000>;
++			clocks = <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,
++				 <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 101 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <0>;
++			#size-cells = <0>;
++			status = "disabled";
++
++			pwm0_2ch_1_output: pwm {
++				compatible = "rockchip,rk3576-pwm-output";
++				pinctrl-names = "default";
++				pinctrl-0 = <&pwm0m0_ch1>;
++				#pwm-cells = <3>;
++				status = "disabled";
++			};
++
++			pwm0_2ch_1_capture: capture {
++				compatible = "rockchip,rk3576-pwm-capture";
++				status = "disabled";
++			};
++		};
++
+ 		pmu: power-management@27380000 {
+ 			compatible = "rockchip,rk3576-pmu", "syscon", "simple-mfd";
+ 			reg = <0x0 0x27380000 0x0 0x800>;
+@@ -2809,6 +2859,356 @@ uart9: serial@2adc0000 {
+ 			status = "disabled";
+ 		};
+ 
++		pwm1_6ch_0: pwm@2add0000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2add0000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
++				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <0>;
++			#size-cells = <0>;
++			status = "disabled";
++
++			pwm1_6ch_0_output: pwm {
++				compatible = "rockchip,rk3576-pwm-output";
++				pinctrl-names = "default";
++				pinctrl-0 = <&pwm1m0_ch0>;
++				#pwm-cells = <3>;
++				status = "disabled";
++			};
++
++			pwm1_6ch_0_capture: capture {
++				compatible = "rockchip,rk3576-pwm-capture";
++				status = "disabled";
++			};
++		};
++
++		pwm1_6ch_1: pwm@2add1000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2add1000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
++				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 103 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <0>;
++			#size-cells = <0>;
++			status = "disabled";
++
++			pwm1_6ch_1_output: pwm {
++				compatible = "rockchip,rk3576-pwm-output";
++				pinctrl-names = "default";
++				pinctrl-0 = <&pwm1m0_ch1>;
++				#pwm-cells = <3>;
++				status = "disabled";
++			};
++
++			pwm1_6ch_1_capture: capture {
++				compatible = "rockchip,rk3576-pwm-capture";
++				status = "disabled";
++			};
++		};
++
++		pwm1_6ch_2: pwm@2add2000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2add2000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
++				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 104 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <0>;
++			#size-cells = <0>;
++			status = "disabled";
++
++			pwm1_6ch_2_output: pwm {
++				compatible = "rockchip,rk3576-pwm-output";
++				pinctrl-names = "default";
++				pinctrl-0 = <&pwm1m0_ch2>;
++				#pwm-cells = <3>;
++				status = "disabled";
++			};
++
++			pwm1_6ch_2_capture: capture {
++				compatible = "rockchip,rk3576-pwm-capture";
++				status = "disabled";
++			};
++		};
++
++		pwm1_6ch_3: pwm@2add3000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2add3000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
++				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 105 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <0>;
++			#size-cells = <0>;
++			status = "disabled";
++
++			pwm1_6ch_3_output: pwm {
++				compatible = "rockchip,rk3576-pwm-output";
++				pinctrl-names = "default";
++				pinctrl-0 = <&pwm1m0_ch3>;
++				#pwm-cells = <3>;
++				status = "disabled";
++			};
++
++			pwm1_6ch_3_capture: capture {
++				compatible = "rockchip,rk3576-pwm-capture";
++				status = "disabled";
++			};
++		};
++
++		pwm1_6ch_4: pwm@2add4000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2add4000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
++				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 106 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <0>;
++			#size-cells = <0>;
++			status = "disabled";
++
++			pwm1_6ch_4_output: pwm {
++				compatible = "rockchip,rk3576-pwm-output";
++				pinctrl-names = "default";
++				pinctrl-0 = <&pwm1m0_ch4>;
++				#pwm-cells = <3>;
++				status = "disabled";
++			};
++
++			pwm1_6ch_4_capture: capture {
++				compatible = "rockchip,rk3576-pwm-capture";
++				status = "disabled";
++			};
++		};
++
++		pwm1_6ch_5: pwm@2add5000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2add5000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
++				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 107 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <0>;
++			#size-cells = <0>;
++			status = "disabled";
++
++			pwm1_6ch_5_output: pwm {
++				compatible = "rockchip,rk3576-pwm-output";
++				pinctrl-names = "default";
++				pinctrl-0 = <&pwm1m0_ch5>;
++				#pwm-cells = <3>;
++				status = "disabled";
++			};
++
++			pwm1_6ch_5_capture: capture {
++				compatible = "rockchip,rk3576-pwm-capture";
++				status = "disabled";
++			};
++		};
++
++		pwm2_8ch_0: pwm@2ade0000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2ade0000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
++				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 108 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <0>;
++			#size-cells = <0>;
++			status = "disabled";
++
++			pwm2_8ch_0_output: pwm {
++				compatible = "rockchip,rk3576-pwm-output";
++				pinctrl-names = "default";
++				pinctrl-0 = <&pwm2m0_ch0>;
++				#pwm-cells = <3>;
++				status = "disabled";
++			};
++
++			pwm2_8ch_0_capture: capture {
++				compatible = "rockchip,rk3576-pwm-capture";
++				status = "disabled";
++			};
++		};
++
++		pwm2_8ch_1: pwm@2ade1000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2ade1000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
++				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <0>;
++			#size-cells = <0>;
++			status = "disabled";
++
++			pwm2_8ch_1_output: pwm {
++				compatible = "rockchip,rk3576-pwm-output";
++				pinctrl-names = "default";
++				pinctrl-0 = <&pwm2m0_ch1>;
++				#pwm-cells = <3>;
++				status = "disabled";
++			};
++
++			pwm2_8ch_1_capture: capture {
++				compatible = "rockchip,rk3576-pwm-capture";
++				status = "disabled";
++			};
++		};
++
++		pwm2_8ch_2: pwm@2ade2000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2ade2000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
++				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 110 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <0>;
++			#size-cells = <0>;
++			status = "disabled";
++
++			pwm2_8ch_2_output: pwm {
++				compatible = "rockchip,rk3576-pwm-output";
++				pinctrl-names = "default";
++				pinctrl-0 = <&pwm2m0_ch2>;
++				#pwm-cells = <3>;
++				status = "disabled";
++			};
++
++			pwm2_8ch_2_capture: capture {
++				compatible = "rockchip,rk3576-pwm-capture";
++				status = "disabled";
++			};
++		};
++
++		pwm2_8ch_3: pwm@2ade3000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2ade3000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
++				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 111 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <0>;
++			#size-cells = <0>;
++			status = "disabled";
++
++			pwm2_8ch_3_output: pwm {
++				compatible = "rockchip,rk3576-pwm-output";
++				pinctrl-names = "default";
++				pinctrl-0 = <&pwm2m0_ch3>;
++				#pwm-cells = <3>;
++				status = "disabled";
++			};
++
++			pwm2_8ch_3_capture: capture {
++				compatible = "rockchip,rk3576-pwm-capture";
++				status = "disabled";
++			};
++		};
++
++		pwm2_8ch_4: pwm@2ade4000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2ade4000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
++				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 112 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <0>;
++			#size-cells = <0>;
++			status = "disabled";
++
++			pwm2_8ch_4_output: pwm {
++				compatible = "rockchip,rk3576-pwm-output";
++				pinctrl-names = "default";
++				pinctrl-0 = <&pwm2m0_ch4>;
++				#pwm-cells = <3>;
++				status = "disabled";
++			};
++
++			pwm2_8ch_4_capture: capture {
++				compatible = "rockchip,rk3576-pwm-capture";
++				status = "disabled";
++			};
++		};
++
++		pwm2_8ch_5: pwm@2ade5000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2ade5000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
++				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 113 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <0>;
++			#size-cells = <0>;
++			status = "disabled";
++
++			pwm2_8ch_5_output: pwm {
++				compatible = "rockchip,rk3576-pwm-output";
++				pinctrl-names = "default";
++				pinctrl-0 = <&pwm2m0_ch5>;
++				#pwm-cells = <3>;
++				status = "disabled";
++			};
++
++			pwm2_8ch_5_capture: capture {
++				compatible = "rockchip,rk3576-pwm-capture";
++				status = "disabled";
++			};
++		};
++
++		pwm2_8ch_6: pwm@2ade6000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2ade6000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
++				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 114 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <0>;
++			#size-cells = <0>;
++			status = "disabled";
++
++			pwm2_8ch_6_output: pwm {
++				compatible = "rockchip,rk3576-pwm-output";
++				pinctrl-names = "default";
++				pinctrl-0 = <&pwm2m0_ch6>;
++				#pwm-cells = <3>;
++				status = "disabled";
++			};
++
++			pwm2_8ch_6_capture: capture {
++				compatible = "rockchip,rk3576-pwm-capture";
++				status = "disabled";
++			};
++		};
++
++		pwm2_8ch_7: pwm@2ade7000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2ade7000 0x0 0x1000>;
++			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
++				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
++			clock-names = "pwm", "pclk", "osc", "rc";
++			interrupts = <GIC_SPI 115 IRQ_TYPE_LEVEL_HIGH>;
++			#address-cells = <0>;
++			#size-cells = <0>;
++			status = "disabled";
++
++			pwm2_8ch_7_output: pwm {
++				compatible = "rockchip,rk3576-pwm-output";
++				pinctrl-names = "default";
++				pinctrl-0 = <&pwm2m0_ch7>;
++				#pwm-cells = <3>;
++				status = "disabled";
++			};
++
++			pwm2_8ch_7_capture: capture {
++				compatible = "rockchip,rk3576-pwm-capture";
++				status = "disabled";
++			};
++		};
++
+ 		saradc: adc@2ae00000 {
+ 			compatible = "rockchip,rk3576-saradc", "rockchip,rk3588-saradc";
+ 			reg = <0x0 0x2ae00000 0x0 0x10000>;
 -- 
 2.34.1
+
 
