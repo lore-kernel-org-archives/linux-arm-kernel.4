@@ -2,87 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB4C0606A337
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 12:06:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0CCF606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 12:06:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jeHOTbqe;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Roxaxfwi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AMdXeSnk;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zKuEKsGN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=NEkCHmeUcAbKCvTaAOBgdAXcH9wj2MubG5HtpK4oiSo=; b=jeHOTbqeZ2ml+F
-	927aXxjQTRHpqpwGsoRY/1tmmmXPsH3vM9hhAUJfcJk6S6RTBWamAukUVrDNxG2C1U70U/8A7JE9C
-	cGhnLyUldLta1uORJN+2VvwzeCy6CXB+6k0ta+XBcKSfc/VCaOm70IKoNIg2I3lf75BePpGr2uopq
-	tIF8mJWUAtCLTctZIoRtNEG0sc0mPBGOLj4gLCjIR8P40TxMc7VktYfmEj2tN2PUM1bKzHOSb4ojc
-	ICOAogNGewWkE7ttwMDEpw+uj+IkInvQZAXRn4a4qcgRpb4YplqOWXxr7zKDHVUje5CLVvHvbX1/e
-	4ti13rzQFlof0651WF2A==;
+	List-Owner; bh=nTjYOL+K6bzblKkod+F7Ebp3YOanT6M4lr1RYYRxkBE=; b=AMdXeSnk2x/Usb
+	pwByKmPchTrNYjf68Zp7tc33g1tgw20uqQo8Jwtxeo8hkilXchlHEWlKrHWKhwZA3hknt00q4rxjR
+	w9a9/K9lmXtw3+mRdB/SuLHt5o1sIB+l7G9W7/gz9hhUQ0petPxIBm9uJ4ZrPggkyBdDIuORBCxr/
+	Akpp7y9cAy5NW4NqknYAjUyn+bxxSpkk7+4Mtut/56XsB+j6WH+HbCmxgx6TkVCMTuaVsTtoApm68
+	qMfqOAPOVCVYJQ/6WkyDLkR8oTD76/NmFCRntSN89i+VVKN4q02owgnVW0t+JbuLZh2UNPWjdlynt
+	KaOPIyy4kjTjazvgIGRg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXUE-00000005Wr9-2qmR;
+	id 1xaXUE-00000005Wr5-2BXR;
 	Mon, 07 Dec 2026 12:06:30 +0000
-Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
+Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXUB-00000005Wp1-0cQG
+	id 1xaXU9-00000005Woy-3rfH
 	for linux-arm-kernel@lists.infradead.org;
 	Mon, 07 Dec 2026 12:06:28 +0000
-Received: by mail-wm1-x331.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so34348105e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 04:06:26 -0800 (PST)
+Received: by mail-wr1-x433.google.com with SMTP id ffacd0b85a97d-492f0a1b685so2831151f8f.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 04:06:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796645185; x=1797249985; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796645184; x=1797249984; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NEkCHmeUcAbKCvTaAOBgdAXcH9wj2MubG5HtpK4oiSo=;
-        b=RoxaxfwinQN6iPuVazzGa20I1ZMN507k25RL3Pv8Og4Tf5GWXVFI85nyJLa986ubHd
-         +SKln2klZLD0jnwl+h/AuwTvedBzYFf7eY7OXuDSNadOyVtpmIpjPGJb2aXHmFkZJBTU
-         4oFw+n/88GM7jVWgz4lQvcKndv3huSVKkPjsnRR0a/zG2NFjLJvDmdit+bnSuQDgqtl3
-         rTlmcGUBotZ2uWQYJwv9KFLgVnDDFzd90weiZ0hPDMYaQeW/ir9JZKRTd0yGmgUy9flV
-         XUnj3hQM2gFtLUp1AdBl44d52yHmW1jzrD+sJF4gX31nyO/LksEj+fHM+lcVQS0VN3JB
-         lCyA==
+        bh=nTjYOL+K6bzblKkod+F7Ebp3YOanT6M4lr1RYYRxkBE=;
+        b=zKuEKsGNbmzi38F5zavNnSJXCfmPpgXjfnmDbYBd+WHqjbPnPIvui6ED6JAd2pYABb
+         5qOdTMDYIzPfxw66fG7AZwDNuZYX4qiJFZM8BlU5CjWyrZRNPhIzTB6ezrwL6bBpRBEy
+         tHtHkzryBgyXXXL7sEr0rtq9dmF4UcyRoc90t6OcPpXCiYvHWLwobNHxfBq9RgdHW9eF
+         6PHd1BuQXzdE/A+NI2w+q/GCjJRiyq13UH452cugdiCAE2HMLgA1IpqAwwN8y0YJivxW
+         dj2iUn1m1d+7wvcmJ+ov4njhaxi4RyGSQqbJ9EAAgb/i2g/T70et8OY47U1XOQSIbyQE
+         otlQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796645185; x=1797249985;
+        d=1e100.net; s=20260707; t=1796645184; x=1797249984;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NEkCHmeUcAbKCvTaAOBgdAXcH9wj2MubG5HtpK4oiSo=;
-        b=zWuQVOSrwm5TJH5bYgvX+KbPzUMSZLj4z2cBqYISmmfr5R2xzxP5AyhDrS79H/KHUG
-         kXP3ZCwyzbdOtYNNSmu0ZA4S1BUVSDxXOk4xwqk5pUGuV07c9zfuBszugW4sGbIkgoGv
-         RpjaFPzfGKhMOslanI0QGgjQjUhFHmUIiJkIXgOawZCj9Iq63thsWKfQnjU3zecqEj6Q
-         k7PKRtays5YlBKDnHBkE/7+A2Qy4fB6dQswPj0yyI0EdRU5Td2SYB9GOiN7hBCCdZMdD
-         /uhfoBNX1wZaj7M5m7chkYCnRh5WeYuGnkgcndWdBPs8FWhWd8BaOFHv76Vut6ZY9kt3
-         9Tag==
-X-Forwarded-Encrypted: i=1; AL+hErFAV2bKuLji7zcQaqrB5CoZGCFSgmp/OC1y6vn2+0Y8myasLTi/LjlOoNiAvKBWXuFRJD96XBceJWtwSPXUHd6C@lists.infradead.org
-X-Gm-Message-State: APuU4Z/FcMyDzfIGAtT6KO+2w1y02ORq3djWEKMabd/r9VH9wjzcEEyf
-	cDX3b2o4+aSahjUILQjKno6+UCa5G7EehOd6WOosncQS4+xAdRI6/9qv
-X-Gm-Gg: AZFdTZcCHfMzGnvpYOXUqrxyeMHgGpVVdidr3FMB/sr3kqlVdB2zqvTz2NlSN6yku5U
-	i4vQOfgUQUuARDrZreZboNZLaQ2pnWxZDiyNJ8KqXQNaBA3BhTjZ5kSwT8/U/fuKNCPnX9a7Y99
-	jDd7LaEU0vuq9IANxg/mneznVUwn7mt4u8nTFH1pm2lxB91yeH06BRJIviPuESg7QsekQ7Q8qWo
-	1usm2CWsHJyGP32Y/DWjONMjPEMV2gQSHGlh+8cMtU0K00qLu+9C6SHupj4wF3dqa9XRc2810lZ
-	TAAV5xG54CIm9Uy+DQlTLCxz7QZBGqCIZ2Ns38VWFIeCxxbVTutTUFoNg/CbI4zpygmcY2QPDln
-	ptdfpKWNAXUgtluHTW1iceur/uSNX6LkkNfQ+6pluX9UnmBXqChbhgJ+TxofkJg0SLMqPjW1JON
-	4skeHEFOcTw412ibaumziAYjXbNB630s7QbWcFW8DEnmwA1hUh2jv5muFY9Aq23YBymIkovZUIz
-	dqH546emwmmShziaT3bht4xFv9Hp7zSXwGRpA1opPLr4rGVPXrfw8FunlMYDzilexhpVq45Sp2o
-	oSFApAF1iVKDFKLZ7kB0B4e54xc9lqVv6d6KSpAm8SpQ76AXSU5/aWtlKqgeks7zRY1HvPSSgnY
-	o6okUNC5g/vhPPEvS/+HeVFkEWLhrRA==
-X-Received: by 2002:a05:600c:8b23:b0:4a2:59:f568 with SMTP id 5b1f17b1804b1-4bbeb899f1cmr195542545e9.14.1796645184822;
-        Mon, 07 Dec 2026 04:06:24 -0800 (PST)
+        bh=nTjYOL+K6bzblKkod+F7Ebp3YOanT6M4lr1RYYRxkBE=;
+        b=HSe5y32AlBhBPpKaLZvLWdCKFk4wgKCPrnyl8Y3JeZ/LicWkN9LCTOzYDfErF0omw5
+         /ZoJgJTh9e/OroKGCBLWStq5M2s1HLW/xlQetF9RYfRzeGj+AOSQlNdNbziFg2ERY9q2
+         glSfMDGxHCiPG5D4e0KMOaN0opRxBS8bQvfcPyBF0ufn+9dSwUPT8GTZ9Sxpa/lK5Js6
+         OfEBbMM5mcmSf6ckyzWuip1XLIx9Hr+8fjjmogyhtAEmHNUyxFriPdH7iVGwVKRkavuv
+         a3kDHRJ5HplRL+2//pMnkwfwLLPkJEJNTpA26bfsABS6ykhM/5d1xxZDjovTmAL07EiU
+         BOBQ==
+X-Forwarded-Encrypted: i=1; AL+hErEcW0YzCRH9DQaSqP39vj3sFy/oAFpk+xHssYmj80Bgf5Bg6Yr22MdIXIEyQOf+FkvSOk1pzlzk2wQ0VkJdl/ft@lists.infradead.org
+X-Gm-Message-State: APuU4Z8+Fpn9FPMwjdAeBmVR1Oi1dVFnDVmmSNUJFz0rmHcmyI7BF5LU
+	JQFpTnOlQ88lytfpIHBkyjuSs/Mg3HPokhT6XCYIOHI4iBjI7pjl2GET
+X-Gm-Gg: AZFdTZcvvKy53bC0yrCIFqI4F4mg87O9WyXnsXfJaMfTQ+WpReNxiUn4vSMVA23l9cA
+	XfTx6kxvUBFKoy8W2iNQa+ZYlJniDZMm5GkxWv25YQf9etZhOkJBmeYvPWUlOmDgUld0Yk6yUW4
+	V3muoE1yjzEfmSPB2IQfCWjydaUvwMpsxylWfQs3cRmsTR173yuCgKbehCUN8rCqhAoJKp33Wso
+	88S6d8XvYcL4tzdVVjv1J2UzZMsTv8YFNJR/eVZfmmASL68+5X3uLpiEZL76RF5yO3aggBdcyUH
+	CvXXnEfcwTRCMkcNikxOjfOgAKkfQ1XMWo2dTMx6IVa/2fVub14m+ojoIc2FUHSOPgSoXYg/564
+	orNMTJim9BdBFiHcfDBZ12RL4RH9pNSOEwGxaNmLStgYbjD9Q6RIzEpp6mDQVZ4kXpLDBrDWAUV
+	U0kcVQJ29LXSt3F/ZKU/EJ6G1SrcCW/kDGI5g06wwY8Ltz4AVU6dp2/+3302CKL2XGa4hwtWP/b
+	iv6wsuprvsMxdDK6wKugfzrd0SnCAkYq8/mF35m4bAVt2tBBSFZAY0/jBX9mLtqLnXazVDyVIWy
+	boNhSYSgl5LVDUdKLI+G7khvHOpfEoYwdM4Mg5nOff0350991RIR1Xce34fVeLtZ1TNGUOMnJ9b
+	64BoS1wfALRTUbs7fAVSUfGjzRoW0
+X-Received: by 2002:a05:600c:3b29:b0:4bb:ac6c:de67 with SMTP id 5b1f17b1804b1-4bbeb895630mr216121525e9.14.1796645183883;
+        Mon, 07 Dec 2026 04:06:23 -0800 (PST)
 Received: from ernest.hoecke-nb (248.201.173.83.static.wline.lns.sme.cust.swisscom.ch. [83.173.201.248])
         by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792c9sm413161715e9.3.2026.12.07.04.06.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:06:24 -0800 (PST)
+        Mon, 07 Dec 2026 04:06:23 -0800 (PST)
 From: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
-Date: Mon, 07 Dec 2026 13:06:19 +0100
-Subject: [PATCH v2 3/3] arm64: dts: imx8mp-verdin: Add Toradex Capacitive
- Touch Display 7" DSI
+Date: Mon, 07 Dec 2026 13:06:18 +0100
+Subject: [PATCH v2 2/3] arm64: dts: imx8mp-verdin: Add Toradex Capacitive
+ Touch Display 10.1" DSI
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-verdin-imx8mp-non-camera-overlays-ready-v2-3-2b083c472ba6@toradex.com>
+Message-Id: <20261207-verdin-imx8mp-non-camera-overlays-ready-v2-2-2b083c472ba6@toradex.com>
 References: <20261207-verdin-imx8mp-non-camera-overlays-ready-v2-0-2b083c472ba6@toradex.com>
 In-Reply-To: <20261207-verdin-imx8mp-non-camera-overlays-ready-v2-0-2b083c472ba6@toradex.com>
 To: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
@@ -95,8 +95,8 @@ Cc: imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
  Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
 X-Mailer: b4 0.16.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_040627_238405_41AB1C19 
-X-CRM114-Status: GOOD (  15.21  )
+X-CRM114-CacheID: sfid-20261207_040626_010159_F1712451 
+X-CRM114-Status: GOOD (  15.48  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -118,70 +118,83 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
 
-Add a device tree overlay for the Toradex Capacitive Touch Display 7"
-on the Verdin DSI_1 interface. The display features an internal Texas
-Instruments SN65DSI83 DSI-to-LVDS bridge driving a Riverdi
-RVT70HSLNWCA0 7" WSVGA IPS TFT LCD panel. The touch input is provided
-by an Ilitek ILI2132 capacitive touch controller.
+Add a device tree overlay for the Toradex Capacitive Touch Display
+10.1" on the Verdin DSI_1 interface. The display features an internal
+Texas Instruments SN65DSI83 DSI-to-LVDS bridge driving a Riverdi
+RVT101HVLNWC00 10.1" WXGA IPS TFT LCD panel. The touch input is
+provided by an Ilitek ILI2132 capacitive touch controller.
 
-The overlay is also combined with the Verdin iMX8M Plus Development
-Board device tree to provide a ready-to-use DTB for the WiFi SoM
-variant.
+The overlay is also combined with the Verdin iMX8M Plus Dahlia carrier
+board device trees to provide ready-to-use DTBs in both WiFi and
+non-WiFi SoM variants.
 
-Link: https://developer.toradex.com/hardware/accessories/displays/capacitive-touch-display-7inch-dsi
+Link: https://developer.toradex.com/hardware/accessories/displays/capacitive-touch-display-101inch-dsi
 Link: https://developer.toradex.com/hardware/accessories/add-ons/dsi-display-adapter
 Signed-off-by: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
 ---
- arch/arm64/boot/dts/freescale/Makefile             |   4 +
- ...mx8mp-verdin-tdx-panel-cap-touch-7inch-dsi.dtso | 134 +++++++++++++++++++++
- 2 files changed, 138 insertions(+)
+The image is unstable on mainline until commit 4af021a97773 is reverted,
+see the cover letter.
+---
+ arch/arm64/boot/dts/freescale/Makefile             |   7 ++
+ ...x8mp-verdin-tdx-panel-cap-touch-10inch-dsi.dtso | 133 +++++++++++++++++++++
+ 2 files changed, 140 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/freescale/Makefile b/arch/arm64/boot/dts/freescale/Makefile
-index cd5a27c91387..dd6f1fb43682 100644
+index 39c214feefa6..cd5a27c91387 100644
 --- a/arch/arm64/boot/dts/freescale/Makefile
 +++ b/arch/arm64/boot/dts/freescale/Makefile
-@@ -815,6 +815,7 @@ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-nonwifi-zinnia.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-tdx-panel-cap-touch-10inch-dsi.dtbo
+@@ -802,6 +802,7 @@ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-dsi-to-hdmi.dtbo
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-dsi-to-lvds-tdx-panel-cap-touch-10inch-v1.dtbo
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-dsi-to-lvds-tdx-panel-cap-touch-10inch-v2.dtbo
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-nonwifi-dahlia-dsi-to-hdmi.dtb
++dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-nonwifi-dahlia-tdx-panel-cap-touch-10inch-dsi.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-nonwifi-dahlia.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-nonwifi-dev-dsi-to-hdmi.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-nonwifi-dev-uart4-mcu.dtb
+@@ -811,9 +812,11 @@ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-nonwifi-mallow.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-nonwifi-yavia-dsi-to-hdmi.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-nonwifi-yavia.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-nonwifi-zinnia.dtb
++dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-tdx-panel-cap-touch-10inch-dsi.dtbo
  dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-tdx-panel-cap-touch-10inch-lvds-v1.dtbo
  dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-tdx-panel-cap-touch-10inch-lvds-v2.dtbo
-+dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-tdx-panel-cap-touch-7inch-dsi.dtbo
  dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dahlia-dsi-to-hdmi.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dahlia-tdx-panel-cap-touch-10inch-dsi.dtb
++dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dahlia-tdx-panel-cap-touch-10inch-dsi.dtb
  dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dahlia.dtb
-@@ -824,6 +825,7 @@ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v1.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v2.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-nau8822-btl.dtb
-+dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-tdx-panel-cap-touch-7inch-dsi.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-ivy.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-mallow-tdx-panel-cap-touch-10inch-lvds-v1.dtb
-@@ -856,6 +858,8 @@ imx8mp-verdin-wifi-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v2-dtbs := \
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-dsi-to-hdmi.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch-10inch-v1.dtb
+@@ -831,10 +834,14 @@ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-yavia.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-zinnia.dtb
+ 
+ imx8mp-verdin-nonwifi-dahlia-dsi-to-hdmi-dtbs := imx8mp-verdin-nonwifi-dahlia.dtb imx8mp-verdin-dsi-to-hdmi.dtbo
++imx8mp-verdin-nonwifi-dahlia-tdx-panel-cap-touch-10inch-dsi-dtbs := imx8mp-verdin-nonwifi-dahlia.dtb \
++	imx8mp-verdin-tdx-panel-cap-touch-10inch-dsi.dtbo
+ imx8mp-verdin-nonwifi-dev-dsi-to-hdmi-dtbs := imx8mp-verdin-nonwifi-dev.dtb imx8mp-verdin-dsi-to-hdmi.dtbo
+ imx8mp-verdin-nonwifi-dev-uart4-mcu-dtbs := imx8mp-verdin-nonwifi-dev.dtb imx-tdx-uart-mcu.dtbo
+ imx8mp-verdin-nonwifi-yavia-dsi-to-hdmi-dtbs := imx8mp-verdin-nonwifi-yavia.dtb imx8mp-verdin-dsi-to-hdmi.dtbo
+ imx8mp-verdin-wifi-dahlia-dsi-to-hdmi-dtbs := imx8mp-verdin-wifi-dahlia.dtb imx8mp-verdin-dsi-to-hdmi.dtbo
++imx8mp-verdin-wifi-dahlia-tdx-panel-cap-touch-10inch-dsi-dtbs := imx8mp-verdin-wifi-dahlia.dtb \
++	imx8mp-verdin-tdx-panel-cap-touch-10inch-dsi.dtbo
+ imx8mp-verdin-wifi-dev-dsi-to-hdmi-dtbs := imx8mp-verdin-wifi-dev.dtb imx8mp-verdin-dsi-to-hdmi.dtbo
+ imx8mp-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch-10inch-v1-dtbs := \
  	imx8mp-verdin-wifi-dev.dtb \
- 	imx8mp-verdin-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v2.dtbo
- imx8mp-verdin-wifi-dev-nau8822-btl-dtbs := imx8mp-verdin-wifi-dev.dtb imx-tdx-nau8822-btl.dtbo
-+imx8mp-verdin-wifi-dev-tdx-panel-cap-touch-7inch-dsi-dtbs := imx8mp-verdin-wifi-dev.dtb \
-+	imx8mp-verdin-tdx-panel-cap-touch-7inch-dsi.dtbo
- imx8mp-verdin-wifi-mallow-tdx-panel-cap-touch-10inch-lvds-v1-dtbs := \
- 	imx8mp-verdin-wifi-mallow.dtb \
- 	imx8mp-verdin-tdx-panel-cap-touch-10inch-lvds-v1.dtbo
-diff --git a/arch/arm64/boot/dts/freescale/imx8mp-verdin-tdx-panel-cap-touch-7inch-dsi.dtso b/arch/arm64/boot/dts/freescale/imx8mp-verdin-tdx-panel-cap-touch-7inch-dsi.dtso
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp-verdin-tdx-panel-cap-touch-10inch-dsi.dtso b/arch/arm64/boot/dts/freescale/imx8mp-verdin-tdx-panel-cap-touch-10inch-dsi.dtso
 new file mode 100644
-index 000000000000..594315e9b95c
+index 000000000000..93eac76a06a7
 --- /dev/null
-+++ b/arch/arm64/boot/dts/freescale/imx8mp-verdin-tdx-panel-cap-touch-7inch-dsi.dtso
-@@ -0,0 +1,134 @@
++++ b/arch/arm64/boot/dts/freescale/imx8mp-verdin-tdx-panel-cap-touch-10inch-dsi.dtso
+@@ -0,0 +1,133 @@
 +// SPDX-License-Identifier: GPL-2.0-only OR MIT
 +/*
 + * Copyright (c) Toradex
 + *
-+ * Toradex Capacitive Touch Display 7" on Verdin DSI_1.
++ * Toradex Capacitive Touch Display 10.1" on Verdin DSI_1.
 + * On Dahlia (X17) and Development Board (X48), DSI_1 is exposed via a
 + * Samtec LSS-130 connector and requires the Toradex DSI Display Adapter
 + * to convert to FFC/FPC connector.
 + *
-+ * https://developer.toradex.com/hardware/accessories/displays/capacitive-touch-display-7inch-dsi
-+ * https://www.toradex.com/accessories/capacitive-touch-display-7-inch-dsi
++ * https://developer.toradex.com/hardware/accessories/displays/capacitive-touch-display-101inch-dsi
++ * https://www.toradex.com/accessories/capacitive-touch-display-10.1-inch-dsi
 + * https://developer.toradex.com/hardware/accessories/add-ons/dsi-display-adapter
 + * https://www.toradex.com/accessories/verdin-dsi-display-adapter
 + */
@@ -203,31 +216,30 @@ index 000000000000..594315e9b95c
 +	};
 +
 +	panel-lvds-bridge {
-+		compatible = "riverdi,rvt70hslnwca0", "panel-lvds";
++		compatible = "riverdi,rvt101hvlnwc00", "panel-lvds";
 +		backlight = <&backlight_pwm3>;
 +		data-mapping = "vesa-24";
-+		height-mm = <86>;
-+		width-mm = <154>;
++		height-mm = <136>;
++		width-mm = <217>;
 +
 +		/*
-+		 * Use a combined horizontal sync and back porch of 160 pixels. Treating
-+		 * the panel data sheet's 160-pixel back porch separately from the sync
-+		 * pulse results in unstable display output.
++		 * 69.3 MHz instead of the panel data sheet's 71.1 MHz: the default
++		 * video PLL rate of 1039.5 MHz divides to it exactly.
 +		 */
 +		panel-timing {
-+			clock-frequency = <51200000>;
++			clock-frequency = <69300000>;
 +			de-active = <1>;
-+			hactive = <1024>;
-+			hback-porch = <100 100 100>;
-+			hfront-porch = <16 160 216>;
++			hactive = <1280>;
++			hback-porch = <64 64 64>;
++			hfront-porch = <72 72 72>;
 +			hsync-active = <0>;
-+			hsync-len = <50 60 140>;
++			hsync-len = <32 32 32>;
 +			pixelclk-active = <1>;
-+			vactive = <600>;
-+			vback-porch = <23 23 23>;
-+			vfront-porch = <1 12 126>;
++			vactive = <800>;
++			vback-porch = <15 15 15>;
++			vfront-porch = <15 15 15>;
 +			vsync-active = <0>;
-+			vsync-len = <1 10 20>;
++			vsync-len = <8 8 8>;
 +		};
 +
 +		port {
