@@ -2,75 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3C33606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 10:43:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 617F4606A6B0
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 11:01:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pvoAyPVM;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LqXsJn5h
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Dih2B+yL;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=CbRsO3UD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:
-	From:Cc:Subject:Message-Id:Date:Content-Type:Mime-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Chuuo9N8DkAThqSoTtbEPBLuXwpyjDdQkALGIzW+smI=; b=pvoAyPVMbrG1B18eiogLtU4ndS
-	LvJjP5Mtb4Azxba5bTYLnpLF7vcBxIDNreJNOUImwJ5uRzjUhStFOzpRHrkBvQ8cVJDehkGAJ8lPo
-	Imr1X6jjTWh5fZc8iZX+Mqijiifnwfwslc5Z4ItZTKi5yG0uQ5ZdrXNEWPU0C5lkNJZAc7Y5j9YV1
-	fjljyXtb2YpINhg113BE2xW12eQgHdMYWuWq6y+srGzUYD3PkW6y8BRo0U0bFX/uHuZU8EeRUCMEc
-	JnS6kfvPF5hJCRgfldcI1swDqv5QkQpHtiKlUqmqUjK2PYHaOFi35UERmtLw4uxX8ou7UPx5J0S3D
-	5OlqcQyg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=LN55FevueCSpgrf/yglA1ahNWl9iVPOBwH9tWUd+Rbo=; b=Dih2B+yLLYbCww
+	1SjTKsb1Yez5+y2ZU8iLuVFUMdzTuzmN8zprYYhdWrvICieG8HU78jOt53hCUOLqRpjTPwosZrVBm
+	LCsFOcQ3UTS7coqgKGh2+5IeENTAbS7cDirUJGLwrXrfArVwHAaoPRTEQ/6S4vbdZa040AFhyD4tu
+	pAns1eUv0GWhy9Jsn26vQ/GQYOBtnfQuvcCg75b7WFGs9v38rOsqHX//00YKg5qO+MG1pLMon2pe1
+	OHC21iZTAlgDeVcd+1Kt7YHadezYbmeyUwvwctehtsW2F8T17N6MS6lJU0N3kMlEUtwRQXKnBBbHu
+	AVA5pFT85ae3D/CJVRag==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaWBo-00000005Gy7-39R4;
-	Mon, 07 Dec 2026 10:43:24 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xaWTV-00000005IVS-3xcP;
+	Mon, 07 Dec 2026 11:01:41 +0000
+Received: from mail-m128158.netease.com ([103.209.128.158])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaWBn-00000005Gxu-0SoY
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 10:43:23 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 5B0FD61356;
-	Mon,  7 Dec 2026 10:43:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 810061F0093B;
-	Mon,  7 Dec 2026 10:43:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796640202;
-	bh=Chuuo9N8DkAThqSoTtbEPBLuXwpyjDdQkALGIzW+smI=;
-	h=Date:Subject:Cc:From:To:References:In-Reply-To;
-	b=LqXsJn5hEi/C+UrDrklweRofNCScVCzo6RDeMW9V0VJmgnJ2RYyUGr+fU8l8k009b
-	 2WoOQOeSO4tezuRgIjhC+t+NNqDmVrz8H5gJOCW1ctmrp+AuLHWQCk1hxq5HpP11qx
-	 XzCYmM0DAS4VhHoUGw0ycHaYJdAvCBX+zGvDmCasBMkHgPodrM9tECGVRRVIyv+ZUP
-	 gpyjJHyzJMUoL6CMMAdV6gVFh/FswRrINhKRnQlot8JmEEpCaiX8VGQiN4OPU7K1Q3
-	 zrLBy3NeGcbJhWlYtLdfz0ipiYcGWPhDgNUjBMKHDGrrv0pCp97nCB8uR0aM3tD7z7
-	 cy7cOV2sk4XLA==
+	id 1xaWTR-00000005IS1-2mK7;
+	Mon, 07 Dec 2026 11:01:39 +0000
+Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70006ec69;
+	Mon, 7 Dec 2026 19:01:31 +0800 (GMT+08:00)
+From: Damon Ding <damon.ding@rock-chips.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Jingoo Han <jingoohan1@gmail.com>,
+	Inki Dae <inki.dae@samsung.com>,
+	Seung-Woo Kim <sw0312.kim@samsung.com>,
+	Kyungmin Park <kyungmin.park@samsung.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Sandy Huang <hjc@rock-chips.com>,
+	Andy Yan <andyshrk@163.com>
+Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	Damon Ding <damon.ding@rock-chips.com>
+Subject: [PATCH v9 02/21] drm/bridge: analogix_dp: Drop the redundant pm_runtime_mark_last_busy() calls
+Date: Mon,  7 Dec 2026 19:00:53 +0800
+Message-Id: <20261207110112.2487420-3-damon.ding@rock-chips.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261207110112.2487420-1-damon.ding@rock-chips.com>
+References: <20261207110112.2487420-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=916461891ee4466e348a2ff2fe682257da3f40f8f49965656b543794e8d0;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Mon, 07 Dec 2026 11:43:17 +0100
-Message-Id: <DNEFSOKH63QT.2VS9DJXMR210X@kernel.org>
-Subject: Re: [RFT PATCH v2 04/14] gpio: rtd1625: create the IRQ domain from
- the gpio-regmap callback
-Cc: "William Breathitt Gray" <wbg@kernel.org>, "Linus Walleij"
- <linusw@kernel.org>, "Bartosz Golaszewski" <brgl@kernel.org>, "Petar
- Stepanovic" <pstepanovic@axiado.com>, "SriNavmani A"
- <srinavmani@axiado.com>, "Prasad Bolisetty" <pbolisetty@axiado.com>,
- "Tzu-Hao Wei" <twei@axiado.com>, "Karthikeyan Mitran" <kmitran@axiado.com>,
- "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>, "Lee Jones"
- <lee@kernel.org>, "Long Zhao" <longzhao@ambarella.com>, "Joseph Telaak"
- <joseph@telaak.dev>, <linux-gpio@vger.kernel.org>,
- <linux-arm-kernel@lists.infradead.org>
-From: "Michael Walle" <mwalle@kernel.org>
-To: "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>
-X-Mailer: aerc 0.20.0
-References: <20261127145232.814492-1-mwalle@kernel.org>
- <20261127145232.814492-5-mwalle@kernel.org>
- <awnMYpXTtH7scMet@ashevche-desk.local>
- <DN8ME0YWUW7K.OMN0VMKO6B8M@kernel.org>
- <axFCcOIS02In2zCR@ashevche-desk.local>
-In-Reply-To: <axFCcOIS02In2zCR@ashevche-desk.local>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2502a7c3003a8kunm797fa635245ec0
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCT0lMVh5NQ09NQxhDS08YSlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=CbRsO3UDjZMX2+uaxjLSiYBBqeZLgE/kOlrjln1qE6B/p3WMAMKWiMGmol1qwC9FJ0ixJQHhOzQ9PpY7jFOmDbmvXRBB+yz7eiENvpiRpFH1l5/mTK0IoJdvDppWQ87+/zqK+3jofw9aTYDrs2Jbz6VwbyKPsbFc9Vzril19R/o=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=LN55FevueCSpgrf/yglA1ahNWl9iVPOBwH9tWUd+Rbo=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261207_030138_284044_52026841 
+X-CRM114-Status: UNSURE (   8.36  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,92 +94,52 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---916461891ee4466e348a2ff2fe682257da3f40f8f49965656b543794e8d0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+Since commit b3db492e8335 ("PM: runtime: Mark last busy stamp in
+pm_runtime_put_autosuspend()"), pm_runtime_put_autosuspend() updates
+the last busy timestamp itself, so the explicit
+pm_runtime_mark_last_busy() calls right before it are no longer needed.
 
-On Thu Dec 3, 2026 at 11:20 AM CET, Andy Shevchenko wrote:
-> On Mon, Nov 30, 2026 at 03:37:17PM +0100, Michael Walle wrote:
->
-> ...
->
->> >> +static void rtd1625_gpio_remove_irq_domain(struct gpio_regmap *gpio_=
-reg)
->> >> +{
->> >> +	struct rtd1625_gpio *data =3D gpio_regmap_get_drvdata(gpio_reg);
->> >> +
->> >> +	for (unsigned int i =3D 0; i < RTD1625_MAX_IRQS; i++) {
->> >
->> >> +		if (data->irqs[i])
->> >
->> > Do you need this? It seems to me that irq_to_desc() returns NULL
->> > and scoped_irqdesc_get_and_buslock() does nothing. Yes, I know
->> > it's a tricky code.
->>=20
->> Maybe, but I couldn't find any code already relying on that. So do
->> we really want to do that here?
->
-> Because nobody before really went via the macro jungle to understand
-> the behaviour? It took me half an hour to hour to get it, actually.
->
->> Alternatively, we could add num_irqs to struct rtd1625_gpio and just
->> end the for loop at that boundary. But I'm not sure that's worth it.
->>=20
->> I don't care too much. I'm fine either way, but I haven't looked too
->> closely if passing 0 as irq is fine.
->
-> This depends on the IRQ =3D=3D 0 valid or invalid. In Linux we consider I=
-RQ =3D=3D 0
-> as NOIRQ.  Do we have some specific code that break this?
+Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 
-It boils down to can irq_to_desc(0) return a non-NULL value, correct?
-I think on arm32 with SPARSE_IRQ enabled, there is an irq #0, see
-[1].
+---
 
-We are using irq=3D=3D0 as an indicator to say "this slot is unused" if
-num_irqs < RTD1625_MAX_IRQS. So if the above is true, we'd actually
-call the disconnect with a valid irq_desc.
+Changes in v7:
+- Add this patch to drop the redundant pm_runtime_mark_last_busy()
+  calls, as pm_runtime_put_autosuspend() updates the last busy stamp
+  since commit b3db492e8335.
+---
+ drivers/gpu/drm/bridge/analogix/analogix_dp_core.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-This being an arm64 driver, it's not affected, but it might be a bad
-precedent example.
+diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+index 8bb4c48aa3b4..50da43d64034 100644
+--- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
++++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+@@ -1369,7 +1369,6 @@ static ssize_t analogix_dpaux_transfer(struct drm_dp_aux *aux,
+ 
+ 	ret = analogix_dp_transfer(dp, msg);
+ out:
+-	pm_runtime_mark_last_busy(dp->dev);
+ 	pm_runtime_put_autosuspend(dp->dev);
+ 
+ 	return ret;
+@@ -1389,7 +1388,6 @@ static int analogix_dpaux_wait_hpd_asserted(struct drm_dp_aux *aux, unsigned lon
+ 	ret = readx_poll_timeout(analogix_dp_get_plug_in_status, dp, val, !val,
+ 				 wait_us / 100, wait_us);
+ 
+-	pm_runtime_mark_last_busy(dp->dev);
+ 	pm_runtime_put_autosuspend(dp->dev);
+ 
+ 	return ret;
+-- 
+2.34.1
 
-If you say drop it, I'll drop in v3 :)
-
--michael
-
-[1] https://elixir.bootlin.com/linux/v7.3.4/source/kernel/irq/irqdesc.c#L55=
-2
-
->
->> >> +			irq_set_chained_handler_and_data(data->irqs[i], NULL, NULL);
->> >> +	}
->> >> +
->> >> +	for (irq_hw_number_t hwirq =3D 0; hwirq < data->info->num_gpios; hw=
-irq++)
->> >> +		irq_dispose_mapping(irq_find_mapping(data->domain, hwirq));
->> >> +
->> >> +	irq_domain_remove(data->domain);
->> >> +}
-
-
---916461891ee4466e348a2ff2fe682257da3f40f8f49965656b543794e8d0
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCaxaNxhIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/j+pgF/Vhyufj5/PAu/MgBug8o/xTAhFTdEiuZF
-mZzBtyYOprIEkVEOU1hgkgFKRysXr0tBAYDZU/WY/jdo+wrnr/cfOLPeeVLFprFp
-Kk1m1YqyYZZ/RMpewYAvelE0sUF+3SXOnSU=
-=wYmm
------END PGP SIGNATURE-----
-
---916461891ee4466e348a2ff2fe682257da3f40f8f49965656b543794e8d0--
 
