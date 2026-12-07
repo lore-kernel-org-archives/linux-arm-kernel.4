@@ -2,70 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E125606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 16:20:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD43B606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 16:24:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PC+zYRi3;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=D9EKmtx2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2C5eVBHw;
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=N9AgnqQu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ifWJlSgCfo2R+Ij8/jLNu1BhLLssCgS/tU0aftq4MGI=; b=PC+zYRi3LXMP9E/004KRXgYzIw
-	rnYZUgb2uOKw/gCwChDmg9zehWwkavRYGpFB6RUmKZSr3e4nhsH5uputsv1ob/jEjrGczWNJIAyDv
-	AsHfSIgXenQelIn4dvrB2uXZKVXJ85hPUnn2uA0xnDZ1ypR0jjChgL0u3xWpOrjLd9Xw89jPXwyur
-	k68Kpe2vgevygNjv06aec5SOVHUXoy8C/Xlnns3KXJrkt/YJw2L3M4pCX+Rnn3SEHTt3VrHN5dOcI
-	RkwEGlgVoZr35tBPLvpVrL0r4yILjxxVKpPQNprE265yTzLRjwWAntyuuCLGpv7bEXe5/rMHljKnA
-	eOrZt5Zw==;
+	bh=zk/+fuzxDZllZWDdG3zK5fyHY5iWRR7QS3WxONgJbqU=; b=2C5eVBHwA9xJmRlawsUoU6LdSF
+	nZP28dz4TiCa+sf31ylEIUWQ+L3kYdM86UrfMop4ZdhchtpZb/PQgOoe0j4+6PhI6hlePmRMG1uvN
+	+Nny26iyWPfxpKI0viW5Z5jvzWGNfHA9c6+p26Y4tM3J4T4W6g9/pyQy+B2eYPhTwFIRLR6Du0lpw
+	hyIiBnrqZCLpjFiwdz5QJ4TPtsoOvb5z32h8SqkrorlrPw8qflxDAqE6Y/O8ivOzekxALGEf7PILs
+	YatEdTRPFLz3rKla0iZo07OvGeHjHTHl9waTDDf0dnan7N01SSefSJ+VApNIZymom0SJLCD8v63ZH
+	B4PiwEww==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabSI-00000006S3H-2TZR;
-	Mon, 07 Dec 2026 16:20:46 +0000
-Received: from sender5-op-o14.zoho.com ([165.173.182.14])
+	id 1xabVw-00000006SpO-2Q3k;
+	Mon, 07 Dec 2026 16:24:33 +0000
+Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabSF-00000006S1g-1nvf;
-	Mon, 07 Dec 2026 16:20:45 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1796660428; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=kVbU1Xhc5GoI0TVDtjemyJZ98zqJogtblR8qKQx+xFkyBvXvTyWieoEulftfC4/EKGAboqjAmmCNOZTQUizt6MURFMsQTxXUbaPSN5smDA4cIaynAaT2TO4oby93/lQRvA195w2oWIi2o6SkdTR6g046yqge4r1/j2gOuV4EPxI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796660428; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=ifWJlSgCfo2R+Ij8/jLNu1BhLLssCgS/tU0aftq4MGI=; 
-	b=HfrtUOZG4JilqVJmczbGQdaxlmLfXC+6IM2SJm8S4fdVv9f50szxOIZYgkWcaEYL3w2GTDvDB63OIdhs6TjA6Lh7zFtmCohgpMAi8DYKUB+vvwaEGa59E++VmGiTLup9XZoipjDYpx9xIwvJUdPSBOPo5/ksc5jhpBReYm3Tsss=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=adrian.larumbe@collabora.com;
-	dmarc=pass header.from=<adrian.larumbe@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=D9EKmtx2WjJVisH3VZZsgfq4trKYyxhM96Gk8+jYPbEOfYkHzRW/JumghfhJ8rFJr4Lvp4U0mcDzwkuHMnfcLK5e0bqQFztT3fCbD3oL+lS5loVq0gZWHBlYNCF0FQgxqv+nei1VG/V+Fx1X2b0GZHnYsRG7x2YGBwt348JfVtw=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=ifWJlSgCfo2R+Ij8/jLNu1BhLLssCgS/tU0aftq4MGI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796660425399368.05243584178663;
-	Mon, 7 Dec 2026 08:20:25 -0800 (PST)
-Date: Mon, 7 Dec 2026 16:20:20 +0000
-From: =?utf-8?Q?Adri=C3=A1n?= Larumbe <adrian.larumbe@collabora.com>
-To: iav@iav.lv
-Cc: Boris Brezillon <boris.brezillon@collabora.com>, 
-	Rob Herring <robh@kernel.org>, Steven Price <steven.price@arm.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Heiko Stuebner <heiko@sntech.de>, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
-	Daniel Stone <daniel@fooishbar.org>
-Subject: Re: [PATCH v3] drm/panfrost: Enable GPU_PM_RT for RK3399
-Message-ID: <axbctt5FThI07pJd@sobremesa>
-References: <20261123-panfrost-rk3399-pm-rt-v3-1-04c7c58d1140@iav.lv>
+	id 1xabVt-00000006SoH-2JhV;
+	Mon, 07 Dec 2026 16:24:31 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=zk/+fuzxDZllZWDdG3zK5fyHY5iWRR7QS3WxONgJbqU=; b=N9AgnqQuxBvakg4MeE8bCq4VA9
+	cBKMEPtdJmpmRpb+Ne85itF+/E3aPzECp9LNJ6VCkilP248qAp3co3vh2qouQGqX4U9hvbzHQfwTM
+	RwJ/nLTl1/InPo8TECGxY1QVbgRreh4i2YzpV2NnA7OhGsI7v8AIMJrB+RK/8hmR/lMPBWMiHbThd
+	2Bdclqt9q3Go7PmcR29TS7/WT0wwJjV7sprjWOEORasd4EoiaNm22Yiub9KxHZgwssRTlW99gYyZ8
+	L6mVOnMIHnCfqKUIYyt99oS5WrXu7oo0kipbGai9a2DqAxDb627irg5yF+ZIzllJW0nJIINcBCJIB
+	8MSgkbrA==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: Shawn Lin <shawn.lin@rock-chips.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Ricardo Pardini <ricardo@pardini.net>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ Kevin Zhuang <kevin.zhuang@focalcrest.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>
+Subject: Re: [PATCH 3/4] arm64: dts: rockchip: Add Mixtile Blade 3
+Date: Mon, 07 Dec 2026 17:24:21 +0100
+Message-ID: <vaj6LVKdS1KOGcoThJeXKw@sntech.de>
+In-Reply-To: <8IeTV-QQQyyjx-y6fVOHOA@sntech.de>
+References: <20261206-rk3588-mixtile-blade3-v1-0-49e5e73f3968@pardini.net>
+ <0543a8a1-b303-4268-8545-5fb0494b7f12@pardini.net>
+ <8IeTV-QQQyyjx-y6fVOHOA@sntech.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261123-panfrost-rk3399-pm-rt-v3-1-04c7c58d1140@iav.lv>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.651.51
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_082043_659064_AA23131B 
-X-CRM114-Status: GOOD (  22.75  )
+X-CRM114-CacheID: sfid-20261207_082429_590223_389B7ABB 
+X-CRM114-Status: GOOD (  25.10  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -77,78 +70,75 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Pushed to drm-misc-next.
+Am Montag, 7. Dezember 2026, 17:01:11 Mitteleurop=C3=A4ische Normalzeit sch=
+rieb Heiko St=C3=BCbner:
+> Hi Ricardo,
+>=20
+> Am Montag, 7. Dezember 2026, 16:42:19 Mitteleurop=C3=A4ische Normalzeit s=
+chrieb Ricardo Pardini:
+> > Hi Shawn, thanks for the review.
+> >=20
+> > On 07/12/2026 10:41, Shawn Lin wrote:
+> > > =E5=9C=A8 2026/12/07 =E6=98=9F=E6=9C=9F=E4=B8=80 1:38, Ricardo Pardin=
+i via B4 Relay =E5=86=99=E9=81=93:
+> > >> From: Ricardo Pardini <ricardo@pardini.net>
+> > > ...
+> > >> +
+> > >> +&sdhci {
+> > >> +    bus-width =3D <8>;
+> > >> +    no-sd;
+> > >> +    no-sdio;
+> > >> +    non-removable;
+> > >> +    mmc-hs200-1_8v;
+> > >=20
+> > > This is redundant, as the sdhci driver already reads the supported bus
+> > > speeds from the capability register, except for HS400.
+> >=20
+> > Indeed; this was meant as a "HS400 doesn't work" marker from a while ag=
+o.=20
+> > I forgot about it until your review.
+> > The vendor kernel (6.1-rkr7.2) works with HS400.
+> >=20
+> > So I investigated a bit; in the vendor kernel, Yifeng Zhao (in ed08d01e=
+c6a94)=20
+> > changed the RK3588 HS400 TX DLL tap from 0xA to 0x9.=20
+> > That was only a few months before the mainline port, which has 0xA to t=
+his day.
+> >=20
+> > I've just tested, and on Blade 3, HS400 works fine with 0x9 in mainline.
+> > Unfortunately, the driver ignores rockchip,txclk-tapnum DT property for=
+ HS400.
+> >=20
+> > Do you think I should submit a separate mmc series for those (0x9 by de=
+fault,
+> > allow for DT override)? I suspect it might help with other boards too, =
+eg,
+> > Armbian has downgrade-to-HS200 patches for Rock 5B and ITX, and I think
+> > Sebastian/Collabora has the same (added him to Cc: here).
+>=20
+> The difficult part is, to not bleed controller internals into the DT.
+> Similar to the gmac's tx_delay+rx_delay values, the "tap" value seems to
+> denote "delay element number"s of some unspecified unit.
+> (and the gmac delays get flak for that exact reason)
+>=20
+> So for the DT you'd need a value with some sort of unit that you then
+> could convert into that register value. Just having "random" settings
+> of "0xa" or "0x9" in the DT won't fly.
 
-On 23.11.2026 17:33, Igor Velkov via B4 Relay wrote:
-> From: Igor Velkov <iav@iav.lv>
-> 
-> The RK3399 Mali-T860 matches arm,mali-t860 and gets default_data, so
-> panfrost enables aclk_gpu at probe and keeps it enabled until unbind;
-> runtime suspend powers the GPU off but leaves the clock on.
-> 
-> On ROCK Pi 4A restore from hibernation hangs in genpd_restore_noirq()
-> of the GPU when the hibernated kernel had panfrost bound and the
-> kernel that loads the image does not. There clk_disable_unused()
-> gates aclk_gpu, while the restored image still holds an enable count
-> on it, so powering the GPU domain back on does not ungate the clock.
-> With the clock gated in runtime suspend, as on the Allwinner H616 and
-> the Renesas RZ/G3L and RZ/G3E, restore completes.
-> 
-> Match rockchip,rk3399-mali to default_pm_rt_data, which differs from
-> default_data only in GPU_PM_RT.
-> 
-> Reviewed-by: Steven Price <steven.price@arm.com>
-> Signed-off-by: Igor Velkov <iav@iav.lv>
-> ---
-> Tested on ROCK Pi 4A, drm-misc-next c408466a4dfa with the rkvdec fix [1]
-> applied: hibernation restores 9 of 9 with this patch (3 with an HDMI
-> mode held, 3 right after glmark2-es2-drm, 3 idle), and the GPU renders
-> after restore. With the GPU node left with arm,mali-t860 only, restore
-> hangs 2 of 2, in genpd_restore_noirq() of the GPU.
-> [1] fixes the same kind of hang in rkvdec, which otherwise hits first;
-> this patch applies and builds without it.
-> 
-> [1] https://lore.kernel.org/r/20261030-rkvdec-runtime-pm-clocks-v2-1-8ff510a231de@iav.lv
-> 
-> Changes in v3:
-> - Retitle as Steven suggested, say what GPU_PM_RT changes
-> - Add Steven's Reviewed-by, given on v1 (same code)
-> - Link to v2: https://lore.kernel.org/r/20261122-panfrost-rk3399-pm-rt-v2-1-40f1791aa1a8@iav.lv
-> 
-> Changes in v2:
-> - Name the SoCs that already use default_pm_rt_data
-> - Say why restore hangs
-> - Rebase onto drm-misc-next
-> - Link to v1: https://lore.kernel.org/r/20261030-panfrost-rk3399-pm-rt-v1-1-e94437159a9d@iav.lv
-> ---
->  drivers/gpu/drm/panfrost/panfrost_drv.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/gpu/drm/panfrost/panfrost_drv.c b/drivers/gpu/drm/panfrost/panfrost_drv.c
-> index eeda113037fe..91acfa13ef42 100644
-> --- a/drivers/gpu/drm/panfrost/panfrost_drv.c
-> +++ b/drivers/gpu/drm/panfrost/panfrost_drv.c
-> @@ -983,6 +983,7 @@ static const struct of_device_id dt_match[] = {
->  	  .data = &amlogic_data, },
->  	{ .compatible = "renesas,r9a08g046-mali", .data = &default_pm_rt_data },
->  	{ .compatible = "renesas,r9a09g047-mali", .data = &default_pm_rt_data },
-> +	{ .compatible = "rockchip,rk3399-mali", .data = &default_pm_rt_data },
->  	{ .compatible = "arm,mali-t604", .data = &default_data, },
->  	{ .compatible = "arm,mali-t624", .data = &default_data, },
->  	{ .compatible = "arm,mali-t628", .data = &default_data, },
-> 
-> ---
-> base-commit: c408466a4dfaee4b12587e926c5b85e68c8b3c40
-> change-id: 20261030-panfrost-rk3399-pm-rt-cea3fc1790d9
-> 
-> Best regards,
-> -- 
-> Igor Velkov <iav@iav.lv>
+should've read the code before sending ;-) .
+
+So 0xa is DLL_TXCLK_TAPNUM_90_DEGREES, so I guess the unit is rotation
+degrees ... though finding the degree -> register value might get
+interesting - i.e. what number of degrees is each value-step.
+
+
+
+
 
