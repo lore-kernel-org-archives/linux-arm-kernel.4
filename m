@@ -2,84 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B74EB606A687
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 09:50:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CE66606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 09:50:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DSKI9J68;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Se3di+K3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f70Rtool;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lN9I9buU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VUJ/fAr6VNMby11/vpzUa83loyeR1QjtR4arNWqG7FM=; b=DSKI9J68DPgh1Bl+QpqYtm2+Ai
-	3xQfo6avDeJFqqH4EhUKEHZcijAbsPdhWa3kvFhewu3P+Hx8mXeMRZs+YyAFwQuJAsT2Kq+3ODanb
-	KrYblPV/hDiS4LNqgwpyv65KTuANT84TeJoaw1b2yQorGo2td6W8vzywIVY58Mqe3OLOvCX6C4gBs
-	EFSoNiyr8fxCZWuu3EzdfOYAHYT5B81/m2exlC2VMvwr1mRjybDj7NOOi6DheLsjZxPeHjhLmXCc0
-	DVL8wq1P3sAGFf82FIq6xWCPd+2GtXlppgyqHXaIQwhOn01z7/ZQuY7pfSnOK04yHmVHJUNCYTtiV
-	4tXtdXbg==;
+	bh=RLS/jgeLOKWzdwCj4pd6cH1OV040FEIUeXWjXTT8HNQ=; b=f70RtoolSkKp80jHn4vfomVmca
+	lKX3eipOUpLs9gHCZ5859fBOIDeWRCa6EFQe/FozBoP7S/0694LS4U0v5zxxsKu/tCqEiLweXRgZo
+	TU3TK2YIYmIMmzU9iZm8tVgA26UA6UAFQT1ER3R97ggRCmPx0fGSqJUPBay9gfJyhEgQriIBp+tJo
+	18ioxsL7Z39K/qNSeuPKOqi+fkkKcpOIeDJ6Ah/6JNYOXm0UpAK1rqB2V21ohi/UjIEX+Pi1TJDM9
+	wYGr07x3rL/aEzsU/Tso61nOHj340VgdJiPXfzdvwKCVPDE/3Py5JpL64tgHRYJoaeolTgcfdboed
+	IjuRNOYA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVMe-000000059iW-3bXD;
+	id 1xaVMe-000000059i4-2KIH;
 	Mon, 07 Dec 2026 09:50:32 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVMd-000000059hN-164v;
+	id 1xaVMd-000000059hO-0k9Z;
 	Mon, 07 Dec 2026 09:50:31 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B40C860EF9;
+	by sea.source.kernel.org (Postfix) with ESMTP id E87AC446CF;
 	Mon,  7 Dec 2026 09:50:30 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796637030;
-	b=0umV5HOCfUBQKVCSOXEe0JkQgB4mS9cQG3ZesQt88P7xdDI+K+tXmJyCzTUDPOgdT7WH
-	 CYhBjTvcOVFtwh15VRnFhtCDPBrTDZAiCKGjxMZqZX+sVgKCled6Aer4DvKeI67jhKY4J
-	 pHhWnAhFtSAe5vN1gU670JkIEv70GwTYym03LAweUO73obKWqPEE10NXDCPlee3/0SYcK
-	 tAg6LVZEFGfiNmrVG4XnA9qSYwbWn3mKwlhucJVQ5gJDqobp/O+cYty/UREjah1i0w4VY
-	 U4hnnlyOrrumRB4v5aX/J7+LUvERUCd6w5mAc3KSDLp9TYCgcYgf/cduhGEj5Oo9IZw==
+	b=dStheRNYT4tPkJEj2zBi4ZJPNazEf3pOQrRiK8SMLkquN1YtlRL5/gqOdWPee35BGtrU
+	 6CsvPTP4C48yrYDqMXSNW1N3Ex92SIP7Z4N/uHJ17VH35FfoZaEkTDkCnfdJcRbfxuH62
+	 lY7surjyVP3WE4qtvtWsy689vvodgVVEVJxLLAu5g3LG5q/LVggQHpszK66QPCFToebD4
+	 tH7wX3eF7fWxcmXQYsg8wicygFlNdD+Soj86SMaWwpu94traMaezgBjPqGC/KmPPvqq0q
+	 yV675pihlyhyibL7ausN5GmaeQ8t6Eij5doSczd9YbTj0QpOBQ0QDIoTfhbCyJwO8fA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796637030;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:To:Cc:X-Mailer:
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=VUJ/fAr6VNMby11/vpzUa83loyeR1QjtR4arNWqG7FM=;
-	b=V7XCuUKXsM1+1ayNur3VcF7XuhWAR1NurHvyPCz6jMlUPmZ4anaqJ8h5cqLfv2/UVJut
-	 HiA3STzSkLDRLj8ZEXwnNsuTGK4IVqTRc+MuguQCiqmQ3vFpdle0aAN//ItqeFxkId1xi
-	 UH58a8oDSXvMOZ6G1AZYDarKnhkCsTfZHhcfkHWDsW/hAwHeWlyJJr4Dy0r3ve79g8+Wt
-	 f438vugKnkWHWl8DoZARAIcQLYYaQzY8KaGsloal26nvkHjr6Kw/MKAuGdnfmYlP/xo8Y
-	 +Q0cm0GtUm+9cjzNuPrUKZ0p6sqUOPBVHV1NTPewX0xI75J+DSJJyZBucOMF0BZpkKg==
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RLS/jgeLOKWzdwCj4pd6cH1OV040FEIUeXWjXTT8HNQ=;
+	b=V43m8e2Ij4+/8BR3Y9xjPt7nB6q4l0kuMPoGuj7yyglnMzJmW5tVhDyJS1RGyuEHsMq8
+	 D9CFhwMKkbPFpqJgyUCYykEA38F5Qejzw2ohnXSTqsAJE7ojcKdpiu4/mk8SwobLfnRTM
+	 D4RNbMP74z4p5tJu9QX12tuXuYTzOBxTAzT7vsMPUPMOApQniH5V80cNS92Z/JyX5t35X
+	 iBVNIJ87izCQgwTYMUEQs/Ucm1kLN7YxqUxm4LW86NWVeqf49XDg0VOxXlGm1zPQK9KIE
+	 eBhYbdXhXpOsX02IPedIkUFCzp21XUdmkWrNBV8uBGScSCSD4D2buUqhzEagd2gCfkg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E7D8F1F00936;
-	Mon,  7 Dec 2026 09:50:29 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3C86C1F00A07;
+	Mon,  7 Dec 2026 09:50:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796637030;
-	bh=VUJ/fAr6VNMby11/vpzUa83loyeR1QjtR4arNWqG7FM=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Se3di+K3QeV+rT48ncknmFClY+buRXycrn2+qMwVc/opuYyUBKItOZDAaJDsiGO9E
-	 YsNZYYTE4P64BAbd0S2U1jAf3bFqa/ko2+pM/sJU4noVXU8vLF/JrM2/i91A/tzbnJ
-	 9x64B7Jx18S3GeWKZnikslkp4n7nWPCSDFAi4PmCkMSOCP1uSFUM+4jIrOIx4S7Yxb
-	 KLe934QzpOs1E3nlqjvjHJqYqAxk6fh3FQ42gAyXWgR0ZgsazMaZLwfqpFCdw7gdCV
-	 +iGPmvo+xRhy16o8l8c5Mo8fF9vR6y5aMqeQS6XaeIUJLtVD9mfEf1HYGSzcLdq7hE
-	 HH8Nsd2/hoPDQ==
+	bh=RLS/jgeLOKWzdwCj4pd6cH1OV040FEIUeXWjXTT8HNQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=lN9I9buU1U6D7hczwUYM5GzI42ekH1bAMFPtvruV2x2knACLUhodYU9UBd2RdLSWt
+	 NIG19pdNFcWW6XdWhsvX5DpCsXemz/S0gtFsfNB2HtJWYw7V2YPe7ZZzEwOxyLWVgg
+	 OEm/IF8o+7V2eVaSQKs5BL3xMmyoknPTEogu/Gwxkfbx7qtRzQoXHD49NqwEoCi99w
+	 28pGx/z3u6ecWq1WTNjBgdckkl6LEaHyhrPOgI6V+ePFPyRb+eyjnmPopXP0sT8rmA
+	 vA3AN8YjQ9BxnBGouAn6Vg59dMy7++aKemNCWgwpJc1Gl1dC+frIO6ejenqDjwOuMp
+	 8Sn5jeao0bmVw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4317850C11;
+	by lkml.kernel.org (Postfix) with ESMTP id B791950C29;
 	Mon,  7 Dec 2026 09:50:29 +0000 (UTC)
 From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
-Subject: [PATCH RESEND v4 0/2] ir: support IR for Amlogic A9 SoC
-Date: Mon, 07 Dec 2026 09:50:21 +0000
-Message-Id: <20261207-a9-ir-v4-0-59697b0e7109@amlogic.com>
+Date: Mon, 07 Dec 2026 09:50:23 +0000
+Subject: [PATCH RESEND v4 2/2] arm64: dts: amlogic: a9: Add IR controller
+ support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-a9-ir-v4-2-59697b0e7109@amlogic.com>
+References: <20261207-a9-ir-v4-0-59697b0e7109@amlogic.com>
+In-Reply-To: <20261207-a9-ir-v4-0-59697b0e7109@amlogic.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
@@ -88,19 +90,19 @@ To: Mauro Carvalho Chehab <mchehab@kernel.org>,
  Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Xianwei Zhao <xianwei.zhao@amlogic.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+ linux-kernel@vger.kernel.org, Xianwei Zhao <xianwei.zhao@amlogic.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796637027; l=1248;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796637027; l=2083;
  i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
- bh=lP8dWaYvlkNxblzfl6GBLSnU86I9FtR51w4nRbCwyHs=;
- b=JO1wcHwj0NlQbzalaEoyjQZd13fHjJNEiXDZcb9pATWbhBl9Rx5pqrUCmohqKyBaCfCnNJLSt
- ogi7FXiKPiWB6pjt37XfAHwirujCOvIFyiIQgmynqwqJ7DWB1psEayn
+ bh=uVqKmngtre8D85X97L1agM7jjiKqs/7e0xWwzs/gfjw=;
+ b=yaNpOYAXX+570f+PJBdA1of/2/LtmUO98geUJUVoe08kp/Objs+i5LIPL0c5XqtVnbexQe985
+ z83KHJWn37pDwBo3UkpB6qXvse5WV9OGmnR4pnY6a2TS3i8HS43zkLy
 X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
  pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
 X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
  auth_id=578
 X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,39 +122,70 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document the Amlogic A9 IR controller compatible string and
-add the IR controller node for the Amlogic A9 SoC.
+From: Xianwei Zhao <xianwei.zhao@amlogic.com>
 
+Add the IR controller node for the Amlogic A9 SoC and describe the
+corresponding remote input pin configuration.
+
+Enable the IR controller on the Amlogic A9 A311Y3 BY401 board with the
+proper pinctrl setting.
+
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
 ---
-Changes in v4:
-- Add Neil Armstrong's Reviewed-by tag.
-- Link to v3: https://lore.kernel.org/r/20260903-a9-ir-v3-0-cd471c667c15@amlogic.com
+ arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts |  6 ++++++
+ arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi             | 14 ++++++++++++++
+ 2 files changed, 20 insertions(+)
 
-Changes in v3:
-- Align the node of group-remote-input-ao-pins.
-- Link to v2: https://lore.kernel.org/r/20260709-a9-ir-v2-0-42c21d7a6ffc@amlogic.com
+diff --git a/arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts b/arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts
+index a6b380ca47a5..389c9de3dc3c 100644
+--- a/arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts
++++ b/arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts
+@@ -38,3 +38,9 @@ secmon_reserved: secmon@5000000 {
+ &uart_b {
+ 	status = "okay";
+ };
++
++&ir {
++	status = "okay";
++	pinctrl-0 = <&remote_input_ao_pins>;
++	pinctrl-names = "default";
++};
+diff --git a/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi
+index 91f4cf319b0d..b1766ea57c2a 100644
+--- a/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi
++++ b/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi
+@@ -246,6 +246,13 @@ test_n: gpio@c0 {
+ 					#gpio-cells = <2>;
+ 					gpio-ranges = <&aobus_pinctrl 0 (AMLOGIC_GPIO_TEST_N<<8) 1>;
+ 				};
++
++				func-ir-in {
++					remote_input_ao_pins: group-remote-input-ao-pins {
++						pinmux = <AML_PINMUX(AMLOGIC_GPIO_D, 5, 1)>;
++						bias-disable;
++					};
++				};
+ 			};
+ 
+ 			gpio_ao_intc: interrupt-controller@4080 {
+@@ -259,6 +266,13 @@ gpio_ao_intc: interrupt-controller@4080 {
+ 					394 395 396 397 398 399 400 401 402 403>;
+ 			};
+ 
++			ir: ir@14080 {
++				compatible = "amlogic,a9-ir", "amlogic,meson-s4-ir";
++				reg = <0x0 0x14080 0x0 0x30>;
++				interrupts = <GIC_SPI 413 IRQ_TYPE_EDGE_RISING>;
++				status = "disabled";
++			};
++
+ 			uart_b: serial@1e000 {
+ 				compatible = "amlogic,a9-uart",
+ 					     "amlogic,meson-s4-uart";
 
-Changes in v2:
-- Rename the IR input pinctrl group and its phandle from remote_pins to remote_input_ao_pins.
-- Link to v1: https://lore.kernel.org/r/20260706-a9-ir-v1-0-4f082ca8aaf1@amlogic.com
-
----
-Xianwei Zhao (2):
-      dt-bindings: media: meson6-ir: Add Amlogic A9 IR compatible
-      arm64: dts: amlogic: a9: Add IR controller support
-
- .../devicetree/bindings/media/amlogic,meson6-ir.yaml       |  4 ++++
- arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts    |  6 ++++++
- arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi                | 14 ++++++++++++++
- 3 files changed, 24 insertions(+)
----
-base-commit: 807a34cf91c1d91f2beb3cacef9eaa98bd56d172
-change-id: 20260706-a9-ir-354fb297e716
-
-Best regards,
 -- 
-Xianwei Zhao <xianwei.zhao@amlogic.com>
+2.52.0
 
 
 
