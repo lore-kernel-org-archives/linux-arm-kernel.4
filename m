@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E3DC606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E713606A31F
 	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 13:11:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uUAdK2jn;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+dhkuAv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u9hZln8T;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=icVCMsfe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:Content-Type:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TTwXDEl3Y2i5WhdDyiVoQKzo1SYOCK/J8E3GrznBoMk=; b=uUAdK2jnksjNG5
-	m/rd3gvzKIfAdwcgI3dLaNOiX4IbVPJWGmHjAfSDg4UAv7NL4f5oQSkQ/p83dx2Xgm6wZzTyt5yys
-	8lxHhI6uD6H19DVRSZixCZG2VVeXoWkIA/RJ6lGkUm8CGpTyxArKHZaPopWxkvl9XpNwgYeHFl7F1
-	cxSqK2tsBs6Nof3/SlR9bDdSQKt8Q16hrhc7GOhVX8g8yOkDjd5zSILwwQAd6qEsNIQHevr0uUv5w
-	vmx/dl5Ami2EP0r1UxR9h064Z6/Ki+Ccm6s5lHjdM1zAQvD0gakR/AWYp4JMuT3+g3s0nyCIG0rVU
-	raixKcGJlHAr9mdGc8zQ==;
+	List-Owner; bh=xw0h1oXF+IdxuGeEVC1dDUVCNO6MFNtwvEC8JvSwzJ0=; b=u9hZln8TPyGG25
+	IeJKoCQ+u6y89QideAYStzL/WQHgbVk/N4ayvFwTQ7rbNPYiLZjQ4prZt1dNUP3r0kJe+M7LjmSIV
+	iuSEni9doeszPV6fKdLyOIfEs8UNlXMofq89UkY3DxxF5+jlBlXC6Zyq8T2+jWINQZU7KDBiZrG83
+	UkkFg24jYg5v5D5jFipTtHZAaSxXuzXCuxoIPXAl2y6GG8X2/RhDCO0M05BmvZmdJ8NY46AYbnlj4
+	6kluadQT8ZYCTmDsBQPoz5dEhBSxUxXHHyd6ntKZkmx1xpVdi7rK77RP0LrxUTcy79fF8sWOWe8qP
+	07PdwGbycibmBVligrgg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYVK-00000005ku1-0i9F;
+	id 1xaYVK-00000005kuC-19Jr;
 	Mon, 07 Dec 2026 13:11:42 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYVF-00000005kq2-2Xt9
+	id 1xaYVH-00000005ksH-3wIt
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 13:11:37 +0000
+	Mon, 07 Dec 2026 13:11:39 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1227761182;
-	Mon,  7 Dec 2026 13:11:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34BCC1F00A11;
-	Mon,  7 Dec 2026 13:11:36 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B02E543B86;
+	Mon,  7 Dec 2026 13:11:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0987F1F00A17;
+	Mon,  7 Dec 2026 13:11:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796649096;
-	bh=TTwXDEl3Y2i5WhdDyiVoQKzo1SYOCK/J8E3GrznBoMk=;
+	s=k20260515; t=1796649099;
+	bh=xw0h1oXF+IdxuGeEVC1dDUVCNO6MFNtwvEC8JvSwzJ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T+dhkuAvLgtnjwZYbTXx7d/HHfHcLRub0jrhr76K9jR8avLMvw3OH+4UQokzv9iaL
-	 HXyfHvD2oeOWSxSIPo4ba/J2kmn+9YnARBE8/uA2Y9y3HBtpoPCBp5kTv6J4EjTdBL
-	 tKJyQ1nawFvImtiq8lcI6FMJxtFgwPFFdrTyCLxcv+t6ZcuscXew5A33jammFi/arW
-	 JNuqrYsOAxKuVO5iJLdp7o7oEfA7ZBiYyL1ygrNXrv7DqBICnzOsq4SepDczsL2qds
-	 PoJgzTz/vZ/gUrMH4w0s9akBbavutvznTVN7cWb2NXdaRmtukS4APmVU/Owgp0ig+1
-	 iq1RPvCvhanlg==
+	b=icVCMsfenflGA33p/hQ/ImXjCWmDKm+m4qowjg4BQ4NXFrheYfgJB6QolHMzGyWfg
+	 /v6P7V1uwUQohR3kQ7tsidY+Qku9GlOjhFKXDwZmNr1kgM5wxHkVWrNVYncE3oUN2x
+	 AGv+z4A3ar94iOcqfSBBvntYOBMTvWZWCkMXoOatPqyqzaFkROgArvdaU2lUJKXP/I
+	 D3x0eoDv5hyhQvI7d6OtltWNANk3+b2lao9Sy3Sxb9Dq3yEwRvcsKVA0qCM+PRonNH
+	 PBLkNsRdrwjCMir9UuRHHnBVYkFP+jTUS0sEFiHfX1/0+f9jC8XyqxL6Wx96EgrNVz
+	 JtYQv0O9Z2icQ==
 From: Thierry Reding <thierry.reding@kernel.org>
 To: arm@kernel.org,
 	soc@kernel.org
@@ -50,9 +50,9 @@ Cc: Thierry Reding <thierry.reding@kernel.org>,
 	Jon Hunter <jonathanh@nvidia.com>,
 	linux-tegra@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: [GIT PULL 6/7] arm64: tegra: Changes for v7.5-rc1
-Date: Mon,  7 Dec 2026 14:11:17 +0100
-Message-ID: <20261207131120.1407443-6-thierry.reding@kernel.org>
+Subject: [GIT PULL 7/7] arm64: tegra: Default configuration changes for v7.5-rc1
+Date: Mon,  7 Dec 2026 14:11:18 +0100
+Message-ID: <20261207131120.1407443-7-thierry.reding@kernel.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261207131120.1407443-1-thierry.reding@kernel.org>
 References: <20261207131120.1407443-1-thierry.reding@kernel.org>
@@ -88,25 +88,25 @@ The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
 are available in the Git repository at:
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/tegra/linux.git tags/tegra-for-7.5-arm64-dt
+  git://git.kernel.org/pub/scm/linux/kernel/git/tegra/linux.git tags/tegra-for-7.5-arm64-defconfig
 
-for you to fetch changes up to db88ac9ed4ef45e35b1868b35ea5faca4a6d073c:
+for you to fetch changes up to a2101b64218a2c7b17f6bdf79e2e23730e5a1244:
 
-  arm64: tegra: Enable and mark the Tegra264 GPU PCIe controller as ATS supported (2026-12-07 00:35:48 +0100)
+  arm64: defconfig: Enable DWMAC_DWC_QOS_ETH as module (2026-11-17 13:45:59 +0100)
 
 Thanks,
 Thierry
 
 ----------------------------------------------------------------
-arm64: tegra: Changes for v7.5-rc1
+arm64: tegra: Default configuration changes for v7.5-rc1
 
-Contains two changes that enable the integrated GPU on Tegra264.
+This enables the DWMAC DWC QOS Ethernet driver as a module, which is
+needed for network support on Jetson TX2 and Jetson AGX Xavier.
 
 ----------------------------------------------------------------
-Mikko Perttunen (2):
-      arm64: tegra: Add node for the GB10B GPU on Tegra264
-      arm64: tegra: Enable and mark the Tegra264 GPU PCIe controller as ATS supported
+Mikko Perttunen (1):
+      arm64: defconfig: Enable DWMAC_DWC_QOS_ETH as module
 
- arch/arm64/boot/dts/nvidia/tegra264.dtsi | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ arch/arm64/configs/defconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
