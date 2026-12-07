@@ -2,85 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A5B0606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 08:54:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7539F606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 08:55:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IUxfZO1u;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Uz61KBau;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=wQZy3goU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fMyVpgCK;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HNobs5XB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=GBUYJBJbyRiYOH1qu67KicYg/y43WuVtU0QOCPwfi8E=; b=IUxfZO1upvJlq6
-	kS7ineL/esVskAoKDaUvUnI8+coSGBVlQ3tNTb0xdTQEjsdRgdDzkIFSOgnP6BoDVgW9LWbkPS2xF
-	AN7pDJSfh7p/S7I3CP7QpPV2dwuB/Ui+tT/kg7j+RDjaSMql2abLVrFKJY/QpGfJUWfFwyOWXClnK
-	Z4oGCdvlep5ecVL7/0IpROSyE/jZLV9YC9Xz2HuETSs7hoFbm9iKDavtBk9LocNBv1oP3mzXbgbTj
-	cc/SM2jq4vTnJ3zUa98nYyoGAhmkK9zNqc4okLQHqWFPITEV9TL1G/bBb1R0rGR1jZL4kcmiETvjX
-	tYh+5ECfvU/W96+z+yFw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:
+	From:Cc:Subject:Message-Id:Date:Content-Type:Mime-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=XdEFzg9J7NyMyBwCK342gyHeg7oHs9rbheNLjnlEw9w=; b=fMyVpgCKjliYL07fbmWeA4Nphp
+	rJuADVQXnPjk8pc0U4hiQPN6/0wyPCu+K6d5AVFM3ltVxoa+zONDvegwyP3Z2mHvt2LcXFJxKuGDD
+	pOaxRwYJQMw+5gUa8nF8G7vUXGGSqsKVxtkYnePlUIrZSRUqToBuQ2stf88SNzzssdPowa7FoFq9m
+	RPZuPUueniQjkkF4VuY+3DBYwxE08PC8++yimIMxCIRbbX1XMtLxTXmmjlowePIvc2BY32CgvTT4M
+	aqksV/3XBmbAYCoGs260sU+B9GRpqWiZMInB2ASRGElIYf3KPG0lYY8uzHBJ5TmqgQFD2cDY3nPwh
+	2p9/131A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUUh-00000004zqp-2APs;
-	Mon, 07 Dec 2026 08:54:47 +0000
-Received: from galois.linutronix.de ([2a0a:51c0:0:12e:550::1])
+	id 1xaUUw-000000050Dk-0yti;
+	Mon, 07 Dec 2026 08:55:02 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUUY-00000004ziW-3PVL;
-	Mon, 07 Dec 2026 08:54:41 +0000
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796633675;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GBUYJBJbyRiYOH1qu67KicYg/y43WuVtU0QOCPwfi8E=;
-	b=Uz61KBaufsk4oRs26mouS4ZltthFYYr5I3SE1di7NGm5CBhhHuIs9HvXTyZlZmhds+g7DI
-	ocSEksiqpIBXnr2UshJ1GSGSV2lz9TBINYiB8PU5nlGX0i430whOBQf7kn2z15fdNMfxmf
-	Y+m06OHJTT8nZyicoKnINkhB3FQwy4cxSuIsFZza9Xz1qxHu8j1wN482NQCa3HkMkR85Wu
-	i4QIAi6SwCzqz/V50zqB1qghlvRcuo+2ZapvADL3pQ44ojDueDSzbOF4aVBvWzWefRi6xC
-	5rhUxoSi4aTFgsFQIU8YCLgf3oPslr2EGIt7vROHhM4NLiMdtZQU9jusvsloog==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796633675;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GBUYJBJbyRiYOH1qu67KicYg/y43WuVtU0QOCPwfi8E=;
-	b=wQZy3goU/oxPofAUgpoCGk+Dak1ugNuNpa2tuMuyoFZnFpD986eEukNeDBB71YRDhBZnbh
-	Y/8JWlOd/hkT0NAQ==
-Date: Mon, 07 Dec 2026 09:54:23 +0100
-Subject: [PATCH v2 4/4] clocksource: Drop the inclusion of
- asm/clocksource.h
+	id 1xaUUv-000000050BI-07i2
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 07 Dec 2026 08:55:01 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 384B161EA3;
+	Mon,  7 Dec 2026 08:55:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 62E851F00A12;
+	Mon,  7 Dec 2026 08:54:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796633699;
+	bh=XdEFzg9J7NyMyBwCK342gyHeg7oHs9rbheNLjnlEw9w=;
+	h=Date:Subject:Cc:From:To:References:In-Reply-To;
+	b=HNobs5XBw97tE4/4aPF80kix8bQkCrg3pe9tR+Pb9I9/s9WAR0SrPJK106fZCV0Nh
+	 8VBZURpCOCdhtKD1GzJmxlpWxQC7jNRlGp/7kWbVJ7wPzX7V3WZiQNl5CAWBwXyPxC
+	 xC57wmrTcg7CsvKu2SvON83htvweDXSCM8/1xIvYGgZJercYMyjCWgd19tWL9SPCDJ
+	 WiPE7ryCiiPIIxL5OuOysqKM/bTFEqOBa7TmhhwFxpFSQ3115stXCaELMe6llB32NK
+	 7/D752MahrZV8qVEWyO3yd+XUa6Tjpam91+ILBKZYi/EY91MEPRFrTO9kTGPZhomq7
+	 7JmaRxvjF/hqQ==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-vdso-asm-clocksource-v2-4-b18f58d1758b@linutronix.de>
-References: <20261207-vdso-asm-clocksource-v2-0-b18f58d1758b@linutronix.de>
-In-Reply-To: <20261207-vdso-asm-clocksource-v2-0-b18f58d1758b@linutronix.de>
-To: Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>, 
- Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-csky@vger.kernel.org, 
- loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
- sparclinux@vger.kernel.org, 
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796633668; l=5643;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=z4H3rfYSOyit4WjzliLyGCACoCpx5g15lw+vaZeIM5Y=;
- b=CeyFwj592nM81ly0ao3De9VuSJ602ub1wfKSsuCsDt0ZljcI1rfL3jnsIU45MpcJzyIhFaNnn
- XeGsX6ruivTCMp5ueU4LLUMS2mXQDVZQLyuZ3PyUn+QeoRC+kydS4yy
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_005438_996976_F539A9E2 
-X-CRM114-Status: UNSURE (   8.83  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -4.4 (----)
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=159a4cdf12264ee09dc6ae8772e4f36da78cb56c17e44911c58500340bf0;
+ micalg=pgp-sha384; protocol="application/pgp-signature"
+Date: Mon, 07 Dec 2026 09:54:55 +0100
+Message-Id: <DNEDHPNYPS70.3SK6JNILO0ZRU@kernel.org>
+Subject: Re: [RFT PATCH v2 00/14] gpio: regmap: IRQ domain cleanups
+Cc: "Linus Walleij" <linusw@kernel.org>, "Bartosz Golaszewski"
+ <brgl@kernel.org>, "Petar Stepanovic" <pstepanovic@axiado.com>, "SriNavmani
+ A" <srinavmani@axiado.com>, "Prasad Bolisetty" <pbolisetty@axiado.com>,
+ "Tzu-Hao Wei" <twei@axiado.com>, "Karthikeyan Mitran" <kmitran@axiado.com>,
+ "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>, "Lee Jones"
+ <lee@kernel.org>, "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>,
+ "Long Zhao" <longzhao@ambarella.com>, "Joseph Telaak" <joseph@telaak.dev>,
+ <linux-gpio@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
+From: "Michael Walle" <mwalle@kernel.org>
+To: "William Breathitt Gray" <wbg@kernel.org>
+X-Mailer: aerc 0.20.0
+References: <20261127145232.814492-1-mwalle@kernel.org>
+ <20261203173032.636221-1-wbg@kernel.org>
+In-Reply-To: <20261203173032.636221-1-wbg@kernel.org>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,188 +76,45 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Only x86 requires asm/clocksource.h. As the generic vDSO infrastructure
-includes this header all other architectures are force to provide it.
-But on x86 all users of the header already include it explicitly,
-making the inclusion from linux/clocksource.h unnecessary.
+--159a4cdf12264ee09dc6ae8772e4f36da78cb56c17e44911c58500340bf0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-Drop the inclusion of asm/clocksource.h from linux/clocksource.h.
+On Thu Dec 3, 2026 at 6:30 PM CET, William Breathitt Gray wrote:
+> On Fri, Nov 27, 2026 at 03:52:17PM +0100, Michael Walle wrote:
+>> There is one change in behavior: sl28cpld, ws16c48 and 104-idi-48
+>> now lock their interrupt lines and cannot switch to output while
+>> they are locked. The remaining ones already used the locking or now
+>> use the _nolock() variant and retain their current behavior.
+>
+> When are the interrupt lines unlocked? The 104-idi-48 features only
+> input lines so it won't need to configure GPIO output. However, I want
+> to make sure we don't regress on ws16c48 which should be capable of
+> switching between the two modes as users desire.
 
-Also remove all the now unused architecture-specific files.
+request_irq() will lock it and free_irq() will unlock it. Do you
+actually use it as an output while it is used as an output?
 
-Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
-Reviewed-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
+-michael
 
----
-An alternative would be to have an empty asm-generic/clocksource.h.
-But given that the header only exsits on x86 and all users are
-architecture-specific, I went with this aproach.
----
- arch/arm/include/asm/clocksource.h       |  7 -------
- arch/arm64/include/asm/clocksource.h     |  7 -------
- arch/csky/include/asm/clocksource.h      |  8 --------
- arch/loongarch/include/asm/clocksource.h | 12 ------------
- arch/mips/include/asm/clocksource.h      | 11 -----------
- arch/powerpc/include/asm/clocksource.h   |  7 -------
- arch/riscv/include/asm/clocksource.h     |  7 -------
- arch/s390/include/asm/clocksource.h      |  7 -------
- arch/sparc/include/asm/clocksource.h     |  8 --------
- include/linux/clocksource.h              |  4 ----
- 10 files changed, 78 deletions(-)
+--159a4cdf12264ee09dc6ae8772e4f36da78cb56c17e44911c58500340bf0
+Content-Type: application/pgp-signature; name="signature.asc"
 
-diff --git a/arch/arm/include/asm/clocksource.h b/arch/arm/include/asm/clocksource.h
-deleted file mode 100644
-index 13651c731a81..000000000000
---- a/arch/arm/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,7 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_CLOCKSOURCE_H
--#define _ASM_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif /* _ASM_CLOCKSOURCE_H */
-diff --git a/arch/arm64/include/asm/clocksource.h b/arch/arm64/include/asm/clocksource.h
-deleted file mode 100644
-index 482185566b0c..000000000000
---- a/arch/arm64/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,7 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_CLOCKSOURCE_H
--#define _ASM_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif
-diff --git a/arch/csky/include/asm/clocksource.h b/arch/csky/include/asm/clocksource.h
-deleted file mode 100644
-index 54da0e49efa1..000000000000
---- a/arch/csky/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,8 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--
--#ifndef __ASM_VDSO_CSKY_CLOCKSOURCE_H
--#define __ASM_VDSO_CSKY_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif
-diff --git a/arch/loongarch/include/asm/clocksource.h b/arch/loongarch/include/asm/clocksource.h
-deleted file mode 100644
-index 58e64aa05d26..000000000000
---- a/arch/loongarch/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,12 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--/*
-- * Author: Huacai Chen <chenhuacai@loongson.cn>
-- * Copyright (C) 2020-2022 Loongson Technology Corporation Limited
-- */
--
--#ifndef __ASM_CLOCKSOURCE_H
--#define __ASM_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif /* __ASM_CLOCKSOURCE_H */
-diff --git a/arch/mips/include/asm/clocksource.h b/arch/mips/include/asm/clocksource.h
-deleted file mode 100644
-index 2f1ebbea3d72..000000000000
---- a/arch/mips/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,11 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0-or-later */
--/*
-- * Copyright (C) 2015 Imagination Technologies
-- * Author: Alex Smith <alex.smith@imgtec.com>
-- */
--#ifndef __ASM_CLOCKSOURCE_H
--#define __ASM_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif /* __ASM_CLOCKSOURCE_H */
-diff --git a/arch/powerpc/include/asm/clocksource.h b/arch/powerpc/include/asm/clocksource.h
-deleted file mode 100644
-index 0a26ef13a34a..000000000000
---- a/arch/powerpc/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,7 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_POWERPC_CLOCKSOURCE_H
--#define _ASM_POWERPC_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif /* _ASM_POWERPC_CLOCKSOURCE_H */
-diff --git a/arch/riscv/include/asm/clocksource.h b/arch/riscv/include/asm/clocksource.h
-deleted file mode 100644
-index 482185566b0c..000000000000
---- a/arch/riscv/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,7 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_CLOCKSOURCE_H
--#define _ASM_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif
-diff --git a/arch/s390/include/asm/clocksource.h b/arch/s390/include/asm/clocksource.h
-deleted file mode 100644
-index 03434369fce4..000000000000
---- a/arch/s390/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,7 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--/* s390-specific clocksource additions */
--
--#ifndef _ASM_S390_CLOCKSOURCE_H
--#define _ASM_S390_CLOCKSOURCE_H
--
--#endif /* _ASM_S390_CLOCKSOURCE_H */
-diff --git a/arch/sparc/include/asm/clocksource.h b/arch/sparc/include/asm/clocksource.h
-deleted file mode 100644
-index 68303ad26eb2..000000000000
---- a/arch/sparc/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,8 +0,0 @@
--/*
-- * Copyright (c) 2017 Oracle and/or its affiliates. All rights reserved.
-- */
--
--#ifndef _ASM_SPARC_CLOCKSOURCE_H
--#define _ASM_SPARC_CLOCKSOURCE_H
--
--#endif /* _ASM_SPARC_CLOCKSOURCE_H */
-diff --git a/include/linux/clocksource.h b/include/linux/clocksource.h
-index 283d7297aa79..f5939229697c 100644
---- a/include/linux/clocksource.h
-+++ b/include/linux/clocksource.h
-@@ -25,10 +25,6 @@ struct clocksource_base;
- struct clocksource;
- struct module;
- 
--#if defined(CONFIG_GENERIC_GETTIMEOFDAY)
--#include <asm/clocksource.h>
--#endif
--
- #include <vdso/clocksource.h>
- 
- /**
+-----BEGIN PGP SIGNATURE-----
 
--- 
-2.56.1
+iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCaxZ0YBIcbXdhbGxlQGtl
+cm5lbC5vcmcACgkQEic87j4CH/gGjAGAkU7rnObgThaebZOcGp/uqB4sFEu5QHfJ
+HzmWvoNDkt7pxJL5oJB/sXFhGJS1WSFMAX9YZ7BRX02GkjzHlJcb0g3Qj/dNt0jn
+SCmhc9ci8BQ24ODwnXHSLPOaCoMPWgAELmY=
+=mN2/
+-----END PGP SIGNATURE-----
 
+--159a4cdf12264ee09dc6ae8772e4f36da78cb56c17e44911c58500340bf0--
 
