@@ -2,104 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4452E606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 14:40:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A9F1606A332
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 14:40:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NGSd75fM;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=J5I+A7jG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HFLvzJpg;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cTDR9f98
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VGn1CuMXezbQJ15rrd7IpSKnM9KUbKLPEv0btcC2oAc=; b=NGSd75fMkXgWY+DtvKtDW7DV1R
-	rPj5Yk7CK77CRaWSLU2GLw8Axi01v3lDFrXapqHWOH4FehFFyzji5OmZnRKe1/atG3Ohwiv1vrI3N
-	3hJ2zjOZadgo1N9N3qSbC9OcLuRrrzYMQYjCTAzqwIFY1ENGFavstAkHbCoyV4269YQ0HpUi66OKh
-	qxoU77BBaPIXLefyr7LpH+EASZC1XcILyM/qHKYSjIYEepbltsIvMdu7BaGHokcLyV6AN9+l0Pzjs
-	CBsp81V7u9CBF+X/WrfXN5wWAP66YAt1aRQ8D1KxY+2IFaguxQwf79Yz21XDKmWKru1WSwuBniX62
-	Ia7oiCTg==;
+	bh=u3Lg0Ji222gI+CkxwZR0QVnErUOybpJGYqj4C9Y2Cns=; b=HFLvzJpghKQ9BrgfwvIplRn07M
+	FsvoWDxziIEgB2bSj4Sh2OfgT1uIzkQiJbDV0I3Wy7/mAVM7DF3QSSpmMDnJnwlPcw3B7wuhI7l/W
+	N87+JQwn2GRGhxV5zf1B0omO3B//Hd+YEfhKn28vhiYzgaCETEEzzMHKVwCu/ZVxXYg8k0oUTRa0X
+	hYBywmQA/yquQHuryzCzR4v0UvyhbcdvdNV8sTH817h8JMXCEyMWbzhhBM4T51br8AJ6j6U+/y5wo
+	gMUlnDmJ2G/mqEU1W64LD79gVfW3uQBC01qIePqjBihIggMv2yp4CrfdI3xj0ZYvONVUgqGEJotFP
+	qk6b3HHw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaZgP-00000005yNa-0tkH;
-	Mon, 07 Dec 2026 14:27:13 +0000
-Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
+	id 1xaZtX-000000061Ou-115A;
+	Mon, 07 Dec 2026 14:40:47 +0000
+Received: from mail-pg1-x545.google.com ([2607:f8b0:4864:20::545])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaZgM-00000005yLJ-1s9W
+	id 1xaZtU-000000061OA-1Xxp
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 14:27:12 +0000
-Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.4.pengutronix.de [10.17.1.12])
-	(Authenticated sender: relay-from-dude04.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id E8FCF20179C;
-	Mon, 07 Dec 2026 15:27:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796653621;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=VGn1CuMXezbQJ15rrd7IpSKnM9KUbKLPEv0btcC2oAc=;
-	b=J5I+A7jG7gz7e/EyQ07TfdWzzo1O61hyWDiuVD7crk0h9T2ap+tfubq3Fw7SAd2wf1k01v
-	r0rxIO1y3Ksta4jOkJwozY7mftG3gCi/mKKkNJoAoYjh2agIEO837Bb/OqIuVSMnYTNRGA
-	H1U4Uy3i2JXth7qvMMmQi43Sqk27I54VZOW44o0TyZzG87bBywFy9M58h6hjotyLdeQx8j
-	cJe6CWZfcyWx0mRXpOjHSnXyz1qdUwwixTRFvLA9HuiSRa+EHaaftk1fsLQnp4Cct34kFj
-	IqIDJhgX3oNoOXfeqB+jxaY0ZdifAt+X6hIzL8K8nRrFs1/M0YkOzwCKtu54Ig==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796653621;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=VGn1CuMXezbQJ15rrd7IpSKnM9KUbKLPEv0btcC2oAc=;
-	b=gU7feoB410s3K0wRQV++iPcM3gBww1ovpPjAl8ON2Ty4+obGerBMcgrUNqb5Wznm/0jiyJ
-	A4f1VWUqZv+0nfVkgQrn7DtQSRQVhhRIv+QwG8JeYt0572pcS8oRpJwJ4EWbtD/bUDKHuV
-	SiPNf2n+MD8ZPfjYCnf4p/89U4Wnc94QFKBxUoRBZUPSgYDG7oM2kNdnvdRqTccY7KvXuI
-	zSVwAfppisfUXNbvgMDNucBAOONz8fHETJeWLeRehE0DJFjBlAj3X1JfLRgXEdRjy83XvQ
-	pC+ZxaC2C0+t/Q8yKbF+YTufu4IhC8Flkts5+uWcoo/V4wxaTZ2hPSgM0b2PCA==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796653621; a=rsa-sha256;
-	cv=none;
-	b=FcTAP6mNS93g0elFgtvTZc08LAFIzE27FpN2EdKeGnH5oo/a5WWSV2CKcmimAeYuUTE4ee
-	URxU3ttAzBVzQgRfxkXyGTp2PN5H197505MRzMd85/3ktfRtFhFVJyxvznPh77/t6MHnbG
-	4mrxNHLrB0aTmDpvM4QcZdhNAe7v6JXF3W49OjGisGFRAnGmtY2DrZM7lvJGNV4M0BXrPB
-	2xyg/RsrZfPZKAjzCLTUOSjOrY8k9BoKbUtRrPDvjSLedqEsKYCUvlfSvMH8PQpmIJcmmj
-	jN2QkpMMn49dORVmboSIflejaHLFmejmCIwJkiCB0/ntme4Qj7ySOMXBObiaYA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-dude04.red.stw.pengutronix.de smtp.mailfrom=rhi@pengutronix.de
-Received: by dude04.red.stw.pengutronix.de (Postfix, from userid 1059)
-	id D8CF638053E; Mon, 07 Dec 2026 15:27:01 +0100 (CET)
-From: Roland Hieber <rhi@pengutronix.de>
-Subject: [PATCH 0/2] ARM: dts: imx6qdl-icore: minor improvements
-Date: Mon, 07 Dec 2026 15:26:50 +0100
-Message-Id: <20261207-dts-imx6qdl-icore-v1-0-60c8aebe9891@pengutronix.de>
+	Mon, 07 Dec 2026 14:40:45 +0000
+Received: by mail-pg1-x545.google.com with SMTP id 41be03b00d2f7-ce1535a5474so793804a12.3
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 06:40:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796654442; x=1797259242; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=u3Lg0Ji222gI+CkxwZR0QVnErUOybpJGYqj4C9Y2Cns=;
+        b=cTDR9f98iGiAvxdXr0OyvMuO05q49BZ1Xg2RcW8MciTwe9ev5SIqap8Tw1+uv2JPXo
+         gFOgU0AUzKOu9JweUH4CvnfUHpbX8rYbeE3rEtH0IfPgi9KfveGtPpuaDIcgVIGQbhJm
+         97ZbqooRqI7UfgrOdc3V9gWcECJ7X/zdP07a7R7Dfyjfq3JHe+E1EanKrS/KY4UDXJOZ
+         YV0b9l34qkBfULhsgD9lnLfzQCgU1FvPDtO5FvxVf/nJ7YaXUW/p+//EUqbWSH+gef8B
+         zCiUxWgL4HhW6jo4p4veJ0FoF/sEsvNI2CJvQIWcGGRg46p+2oQE2zD536yBVskAqjEp
+         3oug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796654442; x=1797259242;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=u3Lg0Ji222gI+CkxwZR0QVnErUOybpJGYqj4C9Y2Cns=;
+        b=L4idXd8al4j+bwtK2uOghsvOtckJENWDy3dwlrOkFDxj9/Wx2or3N2Uoj5zKIxiNFB
+         Vt5FjdQv+sw6GLY6eU3lIPJZbM0ZY7Mle9DajiOOOBBRNS7a2QQPq74Zuf7QYIHYsVi6
+         X0aqoR1K7ODXT0yXKoI/3q1GYm/0eD69klaN6uLpEEsFulv6NHsp3tWhzy5rA493YW8u
+         eqjP9pS+svG/x7pnO/rUius4GwHMSakNNqTo3/VEe+dhdkQrVZQ5LJcRLDEr+42ekz+x
+         74+oSM1NQHq/cXZ8GH8N8VzXp7Mbw2bMoPW7p63DM8GKhni5uEtxJzMh1cIpiok/dBmS
+         Zd+w==
+X-Forwarded-Encrypted: i=1; AL+hErEDRSII/Q4Ec0EB0oON7iqAJBfAl32utsdDoSM2Htrd35TEXN2ceHWWCBSMThylmdAvo9MHAzbPRPCvEcvL1o20@lists.infradead.org
+X-Gm-Message-State: APuU4Z+XxPBz7rZAtxa3pce7Kdgil2QUGMJUfs2Ay2t6lcYXGmhM/Ddl
+	iXEtayaxn2kL/qcnvPKBw6j6vSJl709o0YObZkFFFw3uqCMnDEJ1Iu7FclGFzY3nmF8Q6Ga1TYD
+	XxB4bVm+yVj1wNNOgmR2zMUTWvA==
+X-Received: from pgcjt10-n2.prod.google.com ([2002:a05:6a02:8b0a:20b0:cd8:baff:81d8])
+ (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a20:9684:b0:417:df56:5b7c with SMTP id adf61e73a8af0-417df565c68mr3864505637.16.1796654442213;
+ Mon, 07 Dec 2026 06:40:42 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:40:35 +0000
+In-Reply-To: <axMgXKkaFfD7OKoG@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIACrCFmsC/x3MTQqAIBBA4avErBvQIVS6SrQInWqgX40IpLsnL
- b/FexkSR+EEbZUh8i1J9q1A1xX4edgmRgnFQIqMJmUxXAllfcwZFhS/R0Y3EFujbaPIQemOyKM
- 8/7Pr3/cDYDCOPmMAAAA=
-X-Change-ID: 20261207-dts-imx6qdl-icore-8a2e76174028
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, 
- Richard Cochran <richardcochran@gmail.com>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org, 
- Roland Hieber <rhi@pengutronix.de>, Ahmad Fatoum <a.fatoum@pengutronix.de>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796653621; l=882;
- i=rhi@pengutronix.de; s=20261207; h=from:subject:message-id;
- bh=vbTieJS3ojgNmW3eIUDsrOZEx91Y7yGz9hMm7+eQBtQ=;
- b=SktVDU1AcNi9Y+ixmdouRtpS86pME6t0QWa9k9AN0foSnNvnsmV26TXWU2lvaER6MjV8qdrj+
- h72wGr3zTVGBzFcT8HWqtYrmyp4p0Jw6A168yeJoR3JOWfrXRhxMb+x
-X-Developer-Key: i=rhi@pengutronix.de; a=ed25519;
- pk=7hK3a66eGgF/KjGBASxtPv9fpQNKixAzvo4r/A2f64A=
+Mime-Version: 1.0
+References: <20261202001946.1226273-1-suseendranb@google.com>
+ <20261202001946.1226273-2-suseendranb@google.com> <axMgXKkaFfD7OKoG@chrisdown.name>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261207144037.2079479-1-suseendranb@google.com>
+Subject: Re: [RFC PATCH 01/11] mm/cma: clamp multi-range search to 4G and
+ honor memblock flags
+From: Suseendran Bhaskaran <suseendranb@google.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+	Dan Williams <djbw@kernel.org>, David Hildenbrand <david@kernel.org>, Alexander Graf <graf@amazon.com>, 
+	Alison Schofield <alison.schofield@intel.com>, Andy Lutomirski <luto@kernel.org>, 
+	Borislav Petkov <bp@alien8.de>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Changyuan Lyu <changyuanl@google.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Dave Jiang <dave.jiang@intel.com>, David Rientjes <rientjes@google.com>, 
+	Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>, Ingo Molnar <mingo@redhat.com>, 
+	Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	"Liam R. Howlett" <liam@infradead.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Michal Hocko <mhocko@suse.com>, Oscar Salvador <osalvador@suse.de>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Will Deacon <will@kernel.org>, kexec@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-cxl@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	nvdimm@lists.linux.dev, x86@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_062710_906520_F439DF70 
-X-CRM114-Status: GOOD (  10.67  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261207_064044_400841_0C6C65E3 
+X-CRM114-Status: UNSURE (   8.72  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,34 +109,23 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Two minor improvements for the Engicam i.Core MX6 SoM device tree that I
-noticed while getting it running on a recent kernel.
+Hi Chris,
 
-Signed-off-by: Roland Hieber <rhi@pengutronix.de>
----
-Roland Hieber (2):
-      ARM: dts: imx6qdl-icore: fix 'clocks' / 'clock-names' mismatch
-      ARM: dts: imx6qdl-icore: support SoMs with < 2 GiB of RAM
+Thanks for testing this, catching Mike's 4 GiB fix in mm-new, and
+carrying the pared-down flags fix in your series [1].
 
- arch/arm/boot/dts/nxp/imx/imx6qdl-icore.dtsi | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261207-dts-imx6qdl-icore-8a2e76174028
+I'll drop this from v1 of the extmem series.
 
-Best regards,
--- 
-Roland Hieber, Pengutronix e.K.          | rhi@pengutronix.de          |
-Steuerwalder Str. 21                     | https://www.pengutronix.de/ |
-31137 Hildesheim, Germany                | Phone: +49-5121-206917-0    |
-Amtsgericht Hildesheim, HRA 2686         | Fax:   +49-5121-206917-5555 |
+[1] https://lore.kernel.org/all/d111263f759cdf0ecbe91347784ee3f862f798bd.1796592593.git.chris@chrisdown.name/
 
+Thanks,
+Suseendran
 
