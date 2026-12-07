@@ -2,110 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5D77606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 12:51:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C7CF606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 12:53:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3ZAojzFZ;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D28gCI5w
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Eq6FcVzZ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T/UXCChL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+rs6oCwVlrIdzchi4q23YtIiHFTAvNDktchlsJmi7Z4=; b=3ZAojzFZwTnnPdwTiHr+dYUlz1
-	oyDKVo7yLdHu1Q0yMFoBxMaKXx/1cJATe80uhxOldclqWxvteaJG/KTqtoIi7DMz7bCt4vnMJpcuA
-	Q9wCk22Rv/7IUX12S754s8ttTJYAbvhq6fNj426EZZqOxFTOrBdtp/fFeVnDqBPKFw9C92+bAYvU2
-	i9+7pu5wkpNcWxxekG7Ffx/IuNA8OKVY8gwOnsvtVq1QOM4Uip90IkCN2+7VBrPaTNfSDHlGa+n08
-	hmkXhfMTUhtQX59/3Pk2FTDcYdF3odsx47Ywmn6nAfIntiCkFFm4Z0uFKukOXnyixfP2HOMuRnUlC
-	ZoeHZU0w==;
+	bh=N1yvt2XwzLooWXpasoPIiBYS32Rw4BOTmln4ifftet0=; b=Eq6FcVzZaU2OlgQ87OFsZTJ1zX
+	KHDdW6yE+RnmkdQYpoG4N0HuL9wJor0iHDB9L4uamzw+YEcqtDj+leHqBJ4d+xHnnIC3vk3E0NjOx
+	w4Ia91nP/T+Ta9Nd1r9EQfgtqAQwtLfM8+H/UcbghZek604vkDvFbeWm2ZOZvGvwIBtvlZ8ywEIJK
+	Ur7U+LM520A6DLx/Rf6+EkfJ/L53jhMxoY8gtsyPbC9hZGqCorTckGPiSlbEMWVcm0u/DCsPRBw2w
+	bJ6GCO1EGTcUr6sgIx/4+g4AKg4laR29CJb001GVZH+rEU9GqZlsI4i+h9uJqOpB6NbEcVnoIN0CX
+	TfujCt8Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYBh-00000005hGd-3LZE;
-	Mon, 07 Dec 2026 12:51:25 +0000
-Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
+	id 1xaYE4-00000005hfJ-0nrQ;
+	Mon, 07 Dec 2026 12:53:52 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYBd-00000005hDm-1JEv
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 12:51:25 +0000
-Received: by mail-wm1-x32f.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso21814055e9.2
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 04:51:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796647879; x=1797252679; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+rs6oCwVlrIdzchi4q23YtIiHFTAvNDktchlsJmi7Z4=;
-        b=D28gCI5wsKiBfOqo+rmnh/j2XB1cTuWdGSn95558Vhv2frxlLDdrwZ1pLWwzEvmNyp
-         BKETdMaza0trweaegMVFinnYGiJ7YOmI3nxI0aHjQ1lcFnet+/dlnjruOc13nncUrCJy
-         S2JQTRJk1BGdG+UIaJdgV+PuL61ne5Oz9fxxJwEZ7tEFMpG/Y2tvvOxpoKQ2ymS8GxQ8
-         4G+BnWPe8ovCC9+/n00phN5T85lmZIeCIm8pn/nb9hYopinqGKse7xUYiBi0MPPM1rar
-         SyUjC/OIBGxi/7Nz3ARuGaAgFZkbA3zmZgBv4dgJ2Y09A+fTfW1cwuM5Hh5UWjWG/5gp
-         q44g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796647879; x=1797252679;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+rs6oCwVlrIdzchi4q23YtIiHFTAvNDktchlsJmi7Z4=;
-        b=ciTzSyQ9JuYlJ9PIvlcmGn8tEsdvt3HA+dOo6RZMYfMdjoTCxgBsOH8+92eFQ5Xd8v
-         BpaFHC+x932kepwVNZi93aDG4KeBciFL6uIqlH7Qsi4wvbfI6/GtjaB1peKLAGI9OA/A
-         epJllP2MoL9ovhWEdttbA71/tvYN0rL5DHieYtvfvgYWL9up0lFqFMtet5Dh2qI4CDXf
-         Njb98+r3lqRUwVT340c6RcUiZbuZuP2M6Ff97cZsQ3EItjEWSomUZgOpZFjGvAC8Jj4+
-         lzhPtHc2FsPf9GgtjAp0dd86DsOb+EEie4kd0HJbU4yITCqqfEIOvGthmcJUuGrdwPKW
-         9zgQ==
-X-Forwarded-Encrypted: i=1; AL+hErEqpj86phtBRMGeU0REFdXIfz418/Kz0PsdkdSW1bzwYLsbSt1l37p7ifISfamz3cKnJdMqHwQUkEz7o5c7yOI3@lists.infradead.org
-X-Gm-Message-State: APuU4Z/V5sD5WBE/Wdw+ocsYDOQkHbUNTWVysuYYRRsEvM+BKjO33oUh
-	c204v7vjRvRRrhmBfRFwsyy5UJ1SMUgpRfctmt2+N+KzhGaoAcKUU38D
-X-Gm-Gg: AZFdTZd286Jwy4ruAI58lwI21ji4FP6gGo3AqRoipVMtvjLs/vOJhcG99FV2CTU061T
-	mpavRPUmRNzHODyhZB2ivOUlfzlzBgFrbPX6QC7jC3SuVHblcPZtquPlyhYg0psGtMzATiXy1Rs
-	cmPhH03hDJ6qKA9kriYSoOQwPe2DCaELS2tKSgdK9YSaHVB8Z9SM0S7wAu2tCfCx12I2Qd6zXrI
-	KYtFGfWBYQyC+tPC6g5SKRE2RqWzPct46DtQuiMPYM4rsYvv0GSpedeXgUWXIgz18QA/rEuSRgM
-	nKHPtl7Kw6U8BWFLKgAn+KcwGcSvRO3RBVDMASEq8skDm/2UoIa4lw7roy93hiAzQji1w4hK4dF
-	tTPnYKu0TjNKCio7yU7WmBne/NOO30C2xagehzVlvpudFyw7q20b2oI1R1ME+dZCooeVxFpE+XC
-	JAg8NyjpzBHCrmnWsFHx7Pqc3SWAnh/FYg5o8N9db7FuyAeDmYdSeGz/yAR0CWt3kRCFdIeM+m+
-	IfpPtnm+nt5ObtjIzbXumLmmPqUNx/hUN2U/jrrCF0ct6a4tO2Ay6aNsucswvvI54SNeb062YM+
-	AzV+Cw4R3CXSGKseIsbWH8394SQ8qv7IoRpG7GrB41zg1FPd
-X-Received: by 2002:a05:600c:354b:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bbeb8d43eemr206726885e9.31.1796647878933;
-        Mon, 07 Dec 2026 04:51:18 -0800 (PST)
-Received: from salem.tailf58dcc.ts.net ([86.125.23.23])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dce37dc3aesm530297f8f.42.2026.12.07.04.51.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:51:17 -0800 (PST)
-From: Lorena Tanase <tanaselorena3@gmail.com>
-To: bjorn.andersson@oss.qualcomm.com
-Cc: dmitry.baryshkov@oss.qualcomm.com,
-	konrad.dybcio@oss.qualcomm.com,
-	linusw@kernel.org,
-	arnd@arndb.de,
-	luca.weiss@fairphone.com,
-	ebiggers@kernel.org,
-	michal.simek@amd.com,
-	sven@kernel.org,
-	linux-kernel@vger.kernel.org,
-	imx@lists.linux.dev,
-	tomeu@tomeuvizoso.net,
-	frank.li@nxp.com,
-	daniel.baluta@nxp.com,
-	linux-arm-kernel@lists.infradead.org,
-	robh@kernel.org,
-	dri-devel@lists.freedesktop.org,
-	s.hauer@pengutronix.de,
-	kernel@pengutronix.de,
-	festevam@gmail.com,
-	Lorena Tanase <tanaselorena3@gmail.com>
-Subject: [PATCH v2] arm64: defconfig: Enable Arm Ethos-U NPU driver
-Date: Mon,  7 Dec 2026 14:51:06 +0200
-Message-ID: <20261207125106.11928-1-tanaselorena3@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	id 1xaYE2-00000005hf3-3U87;
+	Mon, 07 Dec 2026 12:53:50 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 60EEB437E6;
+	Mon,  7 Dec 2026 12:53:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB75D1F00936;
+	Mon,  7 Dec 2026 12:53:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796648030;
+	bh=N1yvt2XwzLooWXpasoPIiBYS32Rw4BOTmln4ifftet0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=T/UXCChL4jeahfNgAjnBZ9NMXLGAQ5rhJbD6+Dm7ysVFqnyMEGTw1do5S/8twWCgi
+	 Nsb+g9Ese7ilsgcHO5vAU8JBYvtZtjtdxjkOk6QiXHW3SEmLq+YMf69iM29013uPBy
+	 nKa7MoXqozFliJji2Tgtx+wpDVwAtNB/w9cs0QtDfFM/xO/l7flOrPFbwlE5Y4gTp+
+	 DQlgxVPR+DTPqRBT9L/sWwkwHIet98a3dKQOndDlYkXJ+1B+UeyH1Y7QgypWuufcQk
+	 AfzFB55Cq1109MjP+lKxi10sDLf0XZfs6sle3xR51Vtu+487Q9Nc9TBZz9VroqTvhN
+	 nI6fKYo4ZbpFg==
+Date: Mon, 7 Dec 2026 14:53:36 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: Heiko Carstens <hca@linux.ibm.com>, linux-mm@kvack.org,
+	Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Borislav Petkov <bp@alien8.de>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	David Hildenbrand <david@kernel.org>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	loongarch@lists.linux.dev, x86@kernel.org
+Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
+Message-ID: <axasUJOknSdOWZfc@kernel.org>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
+ <20261203104925.77590A0b-hca@linux.ibm.com>
+ <axF9BESVLl_aMnLm@kernel.org>
+ <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_045121_359038_032F07A0 
-X-CRM114-Status: UNSURE (   9.93  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+In-Reply-To: <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,41 +97,60 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable the DRM accel framework and the Arm Ethos-U65/U85 NPU driver
-as a module, used on the NXP FRDM i.MX93 board.
+On Fri, Dec 04, 2026 at 10:40:58AM +0100, Christophe Leroy (CS GROUP) wrote:
+> 
+> 
+> Le 03/12/2026 à 15:30, Mike Rapoport a écrit :
+> > On Thu, Dec 03, 2026 at 11:49:25AM +0100, Heiko Carstens wrote:
+> > > On Thu, Nov 26, 2026 at 01:14:59PM +0200, Mike Rapoport (Microsoft) wrote:
+> > > > set_memory_rwnx() has no users since commit 33bd8d153c33 ("s390: Keep
+> > > > inittext section writable").
+> > > > 
+> > > > Remove it.
+> > > > 
+> > > > Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+> > > > ---
+> > > >   arch/s390/include/asm/set_memory.h | 1 -
+> > > >   1 file changed, 1 deletion(-)
+> > > 
+> > > I'd rather keep it, since it would be useful for execmem_force_rw(), which
+> > > is doing set_memory_nx() + set_memory_rw(), which could be replaced with
+> > > set_memory_rwnx().
+> > > 
+> > > set_memory*() calls are quite expensive on s390 (I guess that's true for all
+> > > architectures). Collapsing calls doesn't seem to be the worst idea.
+> > 
+> > I agree that it makes sense. riscv also has set_memory_rwnx() and it can be
+> > added on x86 and maybe others as well.
+> > 
+> > Since the rework is going to be slow, I can take it from here and post
+> > a more general patch that updates other architectures too.
+> 
+> RISCV names it set_memory_rw_nx() not set_memory_rwnx().
 
-Acked-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Signed-off-by: Lorena Tanase <tanaselorena3@gmail.com>
----
-Changes since v1:
-* addressed Tomeu feedback, modified commit message to specify FRDM
-* dropped RFC tag
-* picked-up Tomeu Ack by
- arch/arm64/configs/defconfig | 2 ++
- 1 file changed, 2 insertions(+)
+True, but the essence is the same :)
+And I like RISCV name better.
+ 
+> > > Something like the below maybe?
+> 
+> Yes would be nice to just do like for set_memory_rox(), with a fallback in
+> include/linux/set_memory.h
 
-diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
-index 331ff5827dd6..0565af5624e4 100644
---- a/arch/arm64/configs/defconfig
-+++ b/arch/arm64/configs/defconfig
-@@ -1089,6 +1089,8 @@ CONFIG_BACKLIGHT_GPIO=m
- CONFIG_LOGO=y
- # CONFIG_LOGO_LINUX_MONO is not set
- # CONFIG_LOGO_LINUX_VGA16 is not set
-+CONFIG_DRM_ACCEL=y
-+CONFIG_DRM_ACCEL_ARM_ETHOSU=m
- CONFIG_SOUND=m
- CONFIG_SND=m
- CONFIG_SND_ALOOP=m
+I'm rather thinking that all architectures that support set_memory should
+have one-step set_memory_rox() and set_memory_rw_nx() and the stub in
+include/linux/set_memory.h will be empty.
+ 
+> Christophe
+
 -- 
-2.43.0
-
+Sincerely yours,
+Mike.
 
