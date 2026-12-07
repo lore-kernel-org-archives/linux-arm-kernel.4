@@ -2,98 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61120606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 09:01:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7A58606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 09:03:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t2ts05DH;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SK2I263K
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B8SbWmiP;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lge7tB9F
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Zqk9kk7GxC/6Un9vIWzYphggGUUbq0kicmBZEWX5t2o=; b=t2ts05DHyRlFmyn45/DSKAdS0O
-	vQDJK1gknc+P2Wp28xAjT9UM/XZIrP601x+tyVUCkZk4827oNbez3X8CLDOKa0MaQOfAepjDsb4s1
-	6UGfTmZsd3K2QB0iSMDb3tuVyv4zPCIF2ad7tiBHnCMudhKqrOxYuqVFwnWr4A0CopDP9qb5x63tt
-	2NNypthD/dcMTQlqggtbKc1Hzu+ZMiXOVdVaulyi4mvTO3Rf1yfK92Yy/kyNkEW37hrqN1tajCgkQ
-	hQYcL3wbU03MzCgKpFMKHiJ03Ab+quTIJq0Nso3rHX/lpi9VlaAKWqr2lANngPVKfLCFCiJoRyUtt
-	paCvWfCQ==;
+	bh=2311ASTInq8bEFohzeDBad6zT5bjG93DKTVxygnHsyM=; b=B8SbWmiPAd+C33RCbt2VHwfLZa
+	Pm6Mn/RPyLfP1eV4qeSPL9C4P2lHz5v2zA7JftFITRtkRpJ8SKBzrs/L/IykaZyC92sjNb+sQnAZ7
+	SdOLWyBxMz5WXf09L6r5A4fdu5xX2Lgpb/MI1PxZMfkE4wt6a3BAVZsACPM4wlvgz1oPic49LVQ4Q
+	+lSIggjQEbI7A+Sr1QqDGB6M4EO9dPxoeSPQ7tU6VIzrzV1oM4NN1v88H6G3yhUQF7Z57k8F9fzAX
+	qgkMrx06OoMw30tWW4jjNXSb78RgEdk+Vwsp4EybIhpyb9FFkesFb6Vw5JJ7vhw4rwD2QDiHefwLW
+	5XTbES4w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUbB-0000000526i-33a6;
-	Mon, 07 Dec 2026 09:01:29 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xaUcr-000000052Hq-0ZQl;
+	Mon, 07 Dec 2026 09:03:15 +0000
+Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUb8-0000000525Q-2eyl
+	id 1xaUco-000000052Gr-0BFz
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 09:01:28 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id D9E0E1A19B6;
-	Mon,  7 Dec 2026 09:01:22 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id A7C53602E2;
-	Mon,  7 Dec 2026 09:01:22 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 202C811EA1531;
-	Mon, 07 Dec 2026 10:01:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796634080; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Zqk9kk7GxC/6Un9vIWzYphggGUUbq0kicmBZEWX5t2o=;
-	b=SK2I263KwsymMIAABInP+Aa3uVCshggTCAsKHJiVIBShvkC18M1ki4DaVSNMjZAxGTsIo8
-	w+/vOrw02hefotw1hEqJhEKE/yf8FiTV62JWnmJizi5jfN3JE5gXwYGd3ytTHFtWiAHZWy
-	aIBL1A+L6UdokrdEysokgYNmD1AVARc+FiX5wN7S+QKM6oTAalwU00G6VGQgFlezDZB1J4
-	VNBL0PhxkRQCTIM9iYUF5F/OfEoqn5V49FVJ8CtxzBV75tMZAoextE7QWb+3Rz5Sw8I/Hm
-	UsS3QIvF6hjFTylnUiMixVSKF9PYRVZUxrwuFoDKdQnSmMC2jkc2++43Q5ZN1w==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: Swapnil Kashinath Jakhade <sjakhade@cadence.com>,
- Milind Parab <mparab@cadence.com>
-Cc: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>,
- "thomas.petazzoni@bootlin.com" <thomas.petazzoni@bootlin.com>,
- Chintan Vankar <c-vankar@ti.com>, Abhash Kumar Jha <a-kumar2@ti.com>,
- Thomas Richard <thomas.richard@bootlin.com>,
- Gregory CLEMENT <gregory.clement@bootlin.com>,
- =?UTF-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>,
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
- "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>,
- "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "linux-phy@lists.infradead.org" <linux-phy@lists.infradead.org>,
- Dmitry Guzman <Dmitry.Guzman@mobileye.com>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: Re: [PATCH v2 06/22] phy: torrent: fix `RX_DIAG_NQST_CTRL` register address
-Date: Mon, 07 Dec 2026 10:01:08 +0100
-Message-ID: <1Gxpa8K2QaG14Y43brM5XQ@bootlin.com>
-In-Reply-To: <h4JgwitLRBSdcLppi-K_Xw@bootlin.com>
-References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
- <DS0PR07MB11686704DF7F405A563D54C1FC54A2@DS0PR07MB11686.namprd07.prod.outlook.com>
- <h4JgwitLRBSdcLppi-K_Xw@bootlin.com>
+	Mon, 07 Dec 2026 09:03:11 +0000
+Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so25273255e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 01:03:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796634187; x=1797238987; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2311ASTInq8bEFohzeDBad6zT5bjG93DKTVxygnHsyM=;
+        b=Lge7tB9F+zRptIjl33t5whXFbpylaUqL+PXEMtUtBn09eFtQv9npqs1Ww/wSt73DwD
+         QwUF/ORwkRfzUGCh0w2PToCbvpA8sZ7Vw8N5scuWsqzrVSmOGCxuU76HQzWFfjqK+VHe
+         gBlesAHm7kcSpn+/+h5JDp7nPcsTL8VLfYkZ8UyqTTlaMgGUiLrUGoWzsWjrDQXWtsU1
+         PSAjKp9lF8yuWZCfp7a0hwGMnWOhRz46mrKr/ISobN3dWlTjUhtVBU5dhMKGBt/KD08a
+         1HDR7+uSgtua/OZh65U17B+Aabgsw3DoHRXFDuod0qRleOLow8y3fStD9qUx34/jldHI
+         MPRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796634187; x=1797238987;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2311ASTInq8bEFohzeDBad6zT5bjG93DKTVxygnHsyM=;
+        b=R+yRlFP5mlwiDx+ZZkcD+W5F2XBdMl8wPPSPO+Hq/LofrOr+xpnByUZCTxCdtzcSJY
+         +jds0Amj5TcPYC2bNYuUpThYrLoy8MFCGNe1WMpwUR4BbVNz8Jr9AkDMUrCRIebdb0U8
+         YMbQePWXfUAGSBC2EN6HDInakmUkUtV0CF+0JkV3jnR/RBrvasawIsqV7XtdZ8baDT6b
+         tQ29+igM/E7y22hBJ7w2pAUaEQxDx/pDi5qa6VOP+JOr1klb+mmHBSWUvXaC2AZ/qhgm
+         bhUxx+R9N8qm0O93XDrlCzpIOY3GzgRFMdj1mDE44gN6Li9UOxzPRxqhh+n0Cmoqv1qx
+         YCrg==
+X-Forwarded-Encrypted: i=1; AL+hErFu89kcYarydhoc4RSwrlrlAZF1g38o3iFG0MijqHYrp2FObB/U9wSmGnoj9WvMaK+Lr6T8Xrc2oXqP8uhJKE9g@lists.infradead.org
+X-Gm-Message-State: APuU4Z+lAfvKvwOsKro6Keikep9oKxv1ot0c+gGMpQCb1oj5Cmhalbbu
+	45WNN+eE0PmFVRAe7PuvDAXe79BomwZ8LABpOG+jnhs9uqTbGHU/mJo7XgbijCTgdQ==
+X-Gm-Gg: AZFdTZdpuO5TqTLqDMQdj/CQ8a//o7bKCMC38fzlJrjmaPA/Nf0fc1Y5NJO0YCKLc6Z
+	O+4QD+bkAvVSpmAfaiFGc6u2oaPmDZbtnjdd9wIPFVrxf64Oid6mZl2vpr3lyKwJp8EC+fgW9uB
+	ePjJ33mBZ2JcCOSvFQ3cg7bnT8MFSGePtuAI7U95/B0LQCnsUBxgXci0+PTSsdXX0a/WCcQdf9y
+	d8NY8POLpU6xlmAqidKttKeCvo8CDmMuRS6Hgq0Q6L+Z7aJar4YU5WrFJYH/+8Q1bD7cj6Ud93q
+	O7CSYNjx5P1k0/YJNXHlBAWKfw4zXDV2xuXslmTR0i0bdrK2Ww/Ne3BddzdL5YY4H5LZ08yzBTM
+	SqQFb9+GZojAJARURhEUgiU6gpr6db8v7XmIGoqoLg9e0nKba/l7yPh0txEaHq9w+VM/KlJEhuk
+	9vuT/q5nb8VimmfFTM+x9y9+TJP7AxoKxJGUxNA2p7b5fVL8lwGiAbPODZbRU9l5sBp26H//MvX
+	snx++6VIaU4CwbEusVtz6ToAEUT/L1P1/PxnWqnNK8fgv0G78fyfaxIQMkE8mbo5d/pRRP9l9Xo
+	xGLEaXo2XNZYWCCZKFp8fmuFt4GhkOg8A3PjZOGrLoono61JSb5vh4vGBbCAXgkGM6n5HoaOoqm
+	3MLHKS3/tWjg3xZz0vc1W
+X-Received: by 2002:a05:600c:8b48:b0:4a2:a3b:7aa8 with SMTP id 5b1f17b1804b1-4bbeb6eefb8mr215061195e9.3.1796634186690;
+        Mon, 07 Dec 2026 01:03:06 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17cd773sm127982035e9.3.2026.12.07.01.03.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 01:03:05 -0800 (PST)
+Date: Mon, 7 Dec 2026 09:03:01 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Quentin Perret <qperret@google.com>,
+	Martijn Bogaard <martijnbogaard@google.com>,
+	Steffen Eiden <seiden@linux.ibm.com>, Fuad Tabba <tabba@google.com>,
+	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] KVM: arm64: Check PGD alignment when creating a
+ pVM
+Message-ID: <axZ2Rf8pk9ghwNpM@google.com>
+References: <20261207085456.3756860-1-fuad.tabba@linux.dev>
+ <20261207085456.3756860-2-fuad.tabba@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207085456.3756860-2-fuad.tabba@linux.dev>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_010126_812837_DBA523C6 
-X-CRM114-Status: GOOD (  23.45  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261207_010310_134764_6802EA2E 
+X-CRM114-Status: GOOD (  24.61  )
+X-Spam-Score: -14.3 (--------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,82 +113,87 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	FSL_HELO_FAKE,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Friday, December 4, 2026 at 3:00=E2=80=AFPM, Benjamin Robin wrote:
-> On Friday, December 4, 2026 at 12:50=E2=80=AFPM, Swapnil Kashinath Jakhad=
-e wrote:
-> > > From: Dmitry Guzman <Dmitry.Guzman@mobileye.com>
-> > >=20
-> > > The address of register `RX_DIAG_NQST_CTRL` is defined as 0x01E5.
-> > > According to the datasheet, the correct address is 0x01E6.
-> > >=20
-> > > Fix the register address value by replacing `0x01E5` with `0x01E6`.
-> > >=20
-> >=20
-> > Could you please clarify which datasheet is being referenced here? The =
-earlier register
-> > offset is correct (as per cdn_sd0801_t16ffc_pmaspec_r130_v0.24.pdf) for=
- the Torrent (SD0801)
-> > PHY implemented on the T16FFC process node.
-> > Register offsets may differ slightly across implementations based on di=
-fferent process nodes,
-> > so, this may need a proper handling.
->=20
-> I have the following versions, provided by Mobileye:
->  - cdn_sd0801_t5g_intgrguide_r130_v2.9.pdf (IP Rev: R130 - Doc Rev: V0.11,
->    June 01, 2023)
->  - cdn_sd0801_t5g_pmaspec_r130_v0.14.pdf
->=20
-> I have not checked, yet, with Dmitry Guzman why this fix was made;
-> I'm going to ask him.
+On Mon, Dec 07, 2026 at 08:54:54AM +0000, Fuad Tabba wrote:
+> From: Quentin Perret <qperret@google.com>
+> 
+> Martijn reported a hypervisor crash when providing pKVM with an
+> undersized PGD allocation. Indeed, although the size of the PGD
+> allocation at EL2 is not under host control, a smaller host-side
+> allocation can lead to providing pKVM with a misaligned PGD, which will
+> cause the guest stage-2 init to fail in a bad way. Specifically,
+> guest_s2_zalloc_pages_exact() expects a successful allocation from
+> hyp_alloc_pages(), which can only happen if the pool has been pre-filled
+> with a physically aligned high-order page.
+> 
+> In order to guarantee allocation success in this path, check the
+> host-provided PGD alignment early on.
+> 
+> Fixes: 60dfe093ec13 ("KVM: arm64: Instantiate guest stage-2 page-tables at EL2")
+> Reported-by: Martijn Bogaard <martijnbogaard@google.com>
+> Signed-off-by: Quentin Perret <qperret@google.com>
+> [fuad: Returned -EINVAL, with the check ahead of hyp_alloc(). Cast
+>  pgd_hva, updated the comment and the Fixes: target. Made
+>  guest_s2_zalloc_pages_exact() return NULL on a failed allocation.]
+> Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+> ---
+>  arch/arm64/kvm/hyp/nvhe/mem_protect.c | 3 +++
+>  arch/arm64/kvm/hyp/nvhe/pkvm.c        | 8 ++++++--
+>  2 files changed, 9 insertions(+), 2 deletions(-)
+> 
+> diff --git a/arch/arm64/kvm/hyp/nvhe/mem_protect.c b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
+> index d4c332a918035..bdcd0083b9d3c 100644
+> --- a/arch/arm64/kvm/hyp/nvhe/mem_protect.c
+> +++ b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
+> @@ -186,6 +186,9 @@ static void *guest_s2_zalloc_pages_exact(size_t size)
+>  {
+>  	void *addr = hyp_alloc_pages(&current_vm->pool, get_order(size));
+>  
+> +	if (!addr)
+> +		return NULL;
+> +
+>  	WARN_ON(size != (PAGE_SIZE << get_order(size)));
+>  	hyp_split_page(hyp_virt_to_page(addr));
+>  
+> diff --git a/arch/arm64/kvm/hyp/nvhe/pkvm.c b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+> index fc0475f0877d1..03e530e15b4a2 100644
+> --- a/arch/arm64/kvm/hyp/nvhe/pkvm.c
+> +++ b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+> @@ -892,8 +892,8 @@ void teardown_selftest_vm(void)
+>   *
+>   * host_kvm: A pointer to the host's struct kvm.
+>   * pgd_hva: The host va of the area being donated for the stage-2 PGD for
+> - *	    the VM. Must be page aligned. Its size is implied by the VM's
+> - *	    VTCR.
+> + *	    the VM. Must be aligned to its size, which is implied by the
+> + *	    VM's VTCR.
+>   *
+>   * Return 0 success, negative error code on failure.
+>   */
+> @@ -924,6 +924,10 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
+>  
+>  	vm_size = pkvm_get_hyp_vm_size(nr_vcpus);
+>  	pgd_size = kvm_pgtable_stage2_pgd_size(host_mmu.arch.mmu.vtcr);
+> +	if (!IS_ALIGNED((unsigned long)pgd_hva, pgd_size)) {
+> +		ret = -EINVAL;
+> +		goto err_unpin_kvm;
+> +	}
+>  
+>  	hyp_vm = hyp_alloc(vm_size);
+>  	if (!hyp_vm) {
+> -- 
+> 2.47.3
+> 
 
-After verification with Mobileye, the Torrent PHY integrated in their SoC
-is an SD0801, TSMC-5, rev 100 (verified by reading the identification
-registers).
+Reviewed-by: Vincent Donnefort <vdonnefort@google.com>
 
-In their SoC, both `block_offset` and `reg_offset` are equal to 1.
-
-The value 0x0b98 is read at offset 0x103cc with this version of the
-Torrent PHY, which means that the correct address for `RX_DIAG_NQST_CTRL`
-is 0x01E6 for their SoC.
-
-Do you know when the register layout changed for at least these
-registers: `RX_DIAG_DFE_AMP_TUNE_4`, `RX_DIAG_REE_DAC_CTRL`, and
-`RX_DIAG_NQST_CTRL`?
-
-In other words, what is the correct logic to follow for these
-three register addresses?
-
-Could you also confirm that the register address of
-`RX_DIAG_SIGDET_TUNE` has not changed?
-
-> Right after receiving your email, I checked on the J784S4XEVM
-> (TSMC-16, rev 130). The address 0x050783CA (register offset 0x01E5)
-> returns 0x0B98, which is the default value of RX_DIAG_NQST_CTRL.
->=20
-> So it looks like the previous address for RX_DIAG_NQST_CTRL was right
-> I will drop that patch (at least in its current form) in v3.
->=20
-> I tried to check the default values of the surrounding registers,
-> but most of the expected values do not match. Was the
-> RX_DIAG_DFE_AMP_TUNE_4 register dropped?
->=20
-> Do you know whether a more recent version of the user guide can be shared?
-> I will ask Mobileye (again), but they previously said that it is the late=
-st
-> version they have for integrating the Torrent PHY in their SoC.
-
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
-
-
+-- 
+Vincent
 
