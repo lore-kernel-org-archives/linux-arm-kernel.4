@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0F9C606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 13:11:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1B7F606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 13:11:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oYOHk27R;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XioG/24W
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SOAYrppI;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xr9wVsyo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:Content-Type:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=HqVnzOihFcphshHWAOU7mLNKMsKAgnNLrpKEfnVUhNg=; b=oYOHk27RW5gPrX
-	o1cofw8cNhBji1TY8kBbrvqSt3M7opE/QYDFla/lEbN0ZovlBD0hGdAxV4m+4kzc4vQrDL/6DdxyK
-	sJUZpLCaeDQrEAIRWtmTNaCXlPBmh7UIRxCsGvySrArWvjx9jJmGkn9UBHRs2elnHXg+hCT/4WbIS
-	Hs4OjuGzZlxFKWzFRXQmXGlNbbuQt3QI2N/w7edEP7NFQXVwtBEVurG27NWamfJwK6UuomWAG8WR/
-	tJi6aUZK+IAZyxDdTE0ju6mzMNny8yA36Bx+CWJY2LsCznmYjOywvkVcH+MbpoOGiGbJ5FiklrM5L
-	O71NvUSGPp5Q/9H4jJIw==;
+	List-Owner; bh=pJu5pbgQPVM/p8xVJ3F7Ywrn/N4Set1KCJ4DGZz7bb4=; b=SOAYrppI+JG5jp
+	M7rRzXvm31ajE3AuUfvh83+/MsZRp4hpQ1AnyXjE6usKLKIjJR8Do6ADWcJi0xyvmUp7NSKf59oXa
+	kkZ3N5odXnMhfNDr+p94tcr/YlzTeNzMMj3y9ccKYSdTqxuEO+Y8UYIXpPnG6SF6e3e5/lIkMk1NM
+	QNm/iTO3cMyL3m6vg0QDCo66E57GijeJpbR8b8aXO/siduoVsK9wJmmPhmEPtTjZ67Wa2mDbaEz/U
+	p9sqrtYpC8nFje7kCzc/KXI6sv9M+rz6K3yYmYEmzDQL7Zb9CrZsXcCQZ/aeFsEj328/irLtFSntc
+	TnDpbkHHpNNLS8OYgskw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYV6-00000005klU-3Bog;
-	Mon, 07 Dec 2026 13:11:28 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xaYVA-00000005knF-3ZaO;
+	Mon, 07 Dec 2026 13:11:32 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYV4-00000005kkh-37lG
+	id 1xaYV7-00000005klW-1dUz
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 13:11:26 +0000
+	Mon, 07 Dec 2026 13:11:29 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EEB6C61FE0;
-	Mon,  7 Dec 2026 13:11:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D3861F00936;
-	Mon,  7 Dec 2026 13:11:24 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 99D2D60D52;
+	Mon,  7 Dec 2026 13:11:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC9071F00A13;
+	Mon,  7 Dec 2026 13:11:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796649085;
-	bh=HqVnzOihFcphshHWAOU7mLNKMsKAgnNLrpKEfnVUhNg=;
+	s=k20260515; t=1796649088;
+	bh=pJu5pbgQPVM/p8xVJ3F7Ywrn/N4Set1KCJ4DGZz7bb4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XioG/24WJhJmFcTDYX9nRlgWiKLjLYrYfLcuaoLeKbkGMsYTjvLJ/NtrUV/PbxR+C
-	 ebM5FjeA32VxCDmFyP62avHRlYd3LwgxZPyvj+4e6j0ZhRQBaSFOhSvcCopdD2HOZY
-	 060ZW1PMAIVvDQazKyYh1yZEEgFj+71aSkZG80HTMOYVyrjDNebOfiRerZ80Ww7+zy
-	 meFvOzWZoJZa8j0ZYNL5HLi8s/Ad4zv99ULb6ew5EWfLTNdKN6Ub35kgs3fX2GtHYI
-	 c8+L5Hv5VKlaJue/XuV/ye36JjDCesAjtYE7Gj6wj44/q/CsfPattav1Fvd+FWa7WG
-	 O8r271mpH+LYw==
+	b=Xr9wVsyoUl0+IOwJZ0JAHn5qIhZfBkRI85n4PBOd1io5YpQZQUPhHdBBmBIaTFzN1
+	 nns6PjSllXidntflDErH6/Mac33+AT4yKAYFKMR6qS0UEQLhsu3/TbEFKeEwKUii9v
+	 2TlMFlzOlgaIMcyJLzdtIyE9P9WF/9zDHSwDd3tHqzV3hfGVzviFbmB+iswABQyeEG
+	 lLeRSl3xYSXOScEbDTOxAJ5yb5I4bunmxQyUtnOM8GTyuhOx4W/Jj1amZagTQLuwK5
+	 tyecKF2Y5IT+P7rbaJmwLNE6PkPJ3P3ZSpVX7kIpOqRkJKO1nGd8wRXYtMPm4TCPlS
+	 PHsdkED7m4Fhw==
 From: Thierry Reding <thierry.reding@kernel.org>
 To: arm@kernel.org,
 	soc@kernel.org
@@ -50,9 +50,9 @@ Cc: Thierry Reding <thierry.reding@kernel.org>,
 	Jon Hunter <jonathanh@nvidia.com>,
 	linux-tegra@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: [GIT PULL 2/7] ARM: tegra: Core changes for v7.5-rc1
-Date: Mon,  7 Dec 2026 14:11:13 +0100
-Message-ID: <20261207131120.1407443-2-thierry.reding@kernel.org>
+Subject: [GIT PULL 3/7] soc/tegra: Changes for v7.5-rc1
+Date: Mon,  7 Dec 2026 14:11:14 +0100
+Message-ID: <20261207131120.1407443-3-thierry.reding@kernel.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261207131120.1407443-1-thierry.reding@kernel.org>
 References: <20261207131120.1407443-1-thierry.reding@kernel.org>
@@ -88,24 +88,31 @@ The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
 are available in the Git repository at:
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/tegra/linux.git tags/tegra-for-7.5-arm-core
+  git://git.kernel.org/pub/scm/linux/kernel/git/tegra/linux.git tags/tegra-for-7.5-soc
 
-for you to fetch changes up to 80d074abc61b08908d347b0e797c83315d8bbc12:
+for you to fetch changes up to 50bb5ba8510230aded2d4b2b327b85aad2b577e3:
 
-  ARM: tegra: fix typo "fuction" in comment (2026-12-07 02:00:07 +0100)
+  soc/tegra: fuse: Replace chan->device->dev with dmaengine_get_provider_device() (2026-12-07 02:19:11 +0100)
 
 Thanks,
 Thierry
 
 ----------------------------------------------------------------
-ARM: tegra: Core changes for v7.5-rc1
+soc/tegra: Changes for v7.5-rc1
 
-Not much to see here. A simple oneline typofix is all there is.
+This contains a couple of minor fixes for the Tegra114 speed values as
+well as API updates for DMA engine.
 
 ----------------------------------------------------------------
-Hemanth Selam (1):
-      ARM: tegra: fix typo "fuction" in comment
+Frank Li (2):
+      soc/tegra: fuse: Use dmaengine_desc_set_callback()
+      soc/tegra: fuse: Replace chan->device->dev with dmaengine_get_provider_device()
 
- arch/arm/mach-tegra/pm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Patrick Fischer (2):
+      soc/tegra: fuse: Fix Tegra114 speedo fuse offsets
+      soc/tegra: fuse: Store Tegra114 CPU and SoC speedo values
+
+ drivers/soc/tegra/fuse/fuse-tegra20.c    |  5 ++---
+ drivers/soc/tegra/fuse/speedo-tegra114.c | 16 ++++++++++++----
+ 2 files changed, 14 insertions(+), 7 deletions(-)
 
