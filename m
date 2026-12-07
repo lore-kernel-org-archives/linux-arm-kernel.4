@@ -2,145 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78223606A688
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 15:01:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17263606A6A7
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 15:11:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3uvn1H47;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=F0nAzcSD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CMXiBp3P;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A9otT8Fn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KtHFZfwD8YCLtCJ566NMOs4gbwige2Lwy01mzOyWniM=; b=3uvn1H47GJn5uLgqTAiY8M5P8S
-	m9R0qEweCIEIVHXuloYxP5uX0oHYgBGTUIR3azeMljIXSbPvpqCU8zJcF/PWwJ+bNhu4Wk5ZYgd0s
-	TrxXrihUqccKqMtVD3vjzKaHiB2ojzFU2mKMeIJOVP9g8Tumcu1alagWun7KIJZxS/TwMEDJrQgbY
-	mx60fErPALxenacZucHZ5eG8M6Hn+wuJDmDTB5nrlRsyMV5PIiZgv5kTrFqlmqM1vx77AkmE3TuZk
-	ESuYPDqOHU+IUQjeLzW4CwiEuuH/kIapL/FHyn6hHeXOUHDS7LCS83XyVK2m/bNtaR/GW6XEsWOH4
-	70g6lDLQ==;
+	bh=asTZMauCyngEjdr8YFIj+9yMSeMedV4xiu8hYlOHxNI=; b=CMXiBp3P74K2tbR7jE7DGOze+Q
+	hjJUdeueFDRJ8YzpaYdbPYIFvIcbAAgKb2HSUAyvbxBkogOKUvsNUwWr22IvB0nrV8Amhq3jrwZic
+	6DfXjaHP336le4rlTVu7Bhv+ciwWwi2D0lGFIDZbWFagiLUh55CtmGpu2FalipSfUhHgR8DFjTuCD
+	ZX43sEP7tvlsFBt2s6lGxxTIyJZIbXOcwYiBUWSLt2Na+zuTXxMHyDixdo9YZtMcYiI6hNFSV+r/D
+	s6DeFZI76PYhPWuu7/oBJXDCtx4eaLyyj41r861bToUep6b5eNeqU+WHfnS4pECTVco1T8jVCvRsu
+	RCFbqLcQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaaD1-0000000672P-3nAr;
-	Mon, 07 Dec 2026 15:00:55 +0000
-Received: from mail-francecentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20a::7] helo=PA4PR04CU001.outbound.protection.outlook.com)
+	id 1xaaMo-000000068NW-33jD;
+	Mon, 07 Dec 2026 15:11:02 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaaCx-0000000670N-2bUH
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 15:00:53 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Vm3UPoNcafJkwxJullS4Du4gqG/u0KzqEAyXmM4vL3rr5cJ3Us7Nq51RIDPXpVEXs5/trDELLXVWaw3Kgzv/uXfdFPxalvVGkupS0cemdLSHQuQUeuLQYCOnHH8zQvQ8RoASFhCoCFDKpybiSyze2LZ7ZO7ecstatDR1Fdk/3gMvBGuMEpUYrw1TQDzp4B+RfLqLpl/Tw8wE2lzRP6q9rkAS85/f2C3m4uchQ9O8pbX6X01RK/W7RVGu+cxSrEmOj03hMjZ2hcLLbLNPyBf8k+A2tBaPUp80c3hrpa//iikxPfWo5AjJLxqnm9yO+UvAR1FXYQK1r0eMsk2XZBwzfw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KtHFZfwD8YCLtCJ566NMOs4gbwige2Lwy01mzOyWniM=;
- b=fsONk1HV8lMWhTnTwnNOEb6byz76ET/le/S7c3ZrhJ0Jc2L4kMDhxccsXVg2WHEHt5rE+6/42BDhVyY3QzR0dMFqcn7nlZo3n0QhkP/kF9HB0qR0qS3A4we7IBnor7UI5q3O1oPABBWRBzziyoz6Q4lXuav5S83i/TA/uNxBfcDdJna4lED9LeehmgPZbfQSnT6kBj1QqpgNWGNcm6w8TWwspdj1NETcwuRbai2uykerD6xvGCGnLQU73a3ZQPv5caR1dmxTeP2FjNpIHITaMQCeh+DtRGL0xyWsr8JFQ3LtG78ccoKpoE3V1ccJEVMw4kRBhp3eENcAlAoYWG79fA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=KtHFZfwD8YCLtCJ566NMOs4gbwige2Lwy01mzOyWniM=;
- b=F0nAzcSDKWKaUFeFNO58Z6e6blqpDYrAHsCxiEhQZmIW+2HVIp8Us19OHl3+BJP463GMYrxvYgPUf8Icl1PLQmLdvMSlrMlthzFLbxJyjEecL3MmXlNkLK0jdvl5upqQZvI40V5PiMDAxSLpKwMRy7P95kfND/gVgSRz4Qlw0arClZMFGwlf8YwCkazf2HREUpYfwpdpP+2vd9T57nvlhy3qb8hDo5FG7FThWiNkHvCt0t6698brwlLjALVsAVoAwGkso9Gz0oz1N2gsFOW/t0w/ZuHlqOUlRjjB3GSrgy7yBAGMvvSy5wPB5LjbQ1muU8yZjbXd8CnFY/65iIcdBA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
- by DU4PR04MB11816.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec
- 2026 15:00:45 +0000
-Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
- ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
- ([fe80::aed9:e8b9:c352:9ba0%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 15:00:45 +0000
-From: Stefan Ghetu <stefan.ghetu@nxp.com>
-To: Richard Zhu <hongxing.zhu@nxp.com>,
-	Lucas Stach <l.stach@pengutronix.de>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Frank Li <Frank.Li@nxp.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Shawn Guo <shawnguo@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	linux-pci@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	LnxRevLi@nxp.com,
-	stable@vger.kernel.org,
-	Stefan Ghetu <stefan.ghetu@nxp.com>
-Subject: [PATCH v3 0/1] imx9x: PCIe EP max link speed fixes
-Date: Mon,  7 Dec 2026 17:00:39 +0200
-Message-ID: <20261207150040.2949859-1-stefan.ghetu@nxp.com>
-X-Mailer: git-send-email 2.53.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: AM0PR02CA0167.eurprd02.prod.outlook.com
- (2603:10a6:20b:28d::34) To AM6PR04MB4472.eurprd04.prod.outlook.com
- (2603:10a6:20b:23::20)
+	id 1xaaMm-000000068NN-0gTk;
+	Mon, 07 Dec 2026 15:11:01 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id A88614040E;
+	Mon,  7 Dec 2026 15:10:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B98001F00A07;
+	Mon,  7 Dec 2026 15:10:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796656259;
+	bh=asTZMauCyngEjdr8YFIj+9yMSeMedV4xiu8hYlOHxNI=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=A9otT8Fn9f3QJoUX6VrkGhb7PkhY9bhkbrd+UBi9XtwHh5JN1kNMK1227dh3iTVdL
+	 R3guHQ/HnnNb38x2WHkPq5FEy7yDwXNXZSwAl1UhXEglRXLYYWZOupbp2X8HLDSTTt
+	 pbl+DsBZPdlYgaglqVu1s2opUXUWVcgPDDr5tm2/Jw+1iDq1Ck/UD0GipXgGwlMBHA
+	 gu9gbe4n5FhlJ4PC1zogpX0GU83dj6giaD1C4yWsDacPOel9UEU5QI6vd4gV4+D5si
+	 qIqaFN+Pugzzj5aOOmeSISiXdeDAWVhkYb/qnGbheOJg8S1LxvgrqgCpKK7zeYEMRo
+	 tH96N6BpWD5zg==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Han / =?utf-8?B?7ZWc7IOB7JqwU2FuZ3dvbw==?= <sangwoo.han@nearthlab.com>
+Cc: Bjorn Helgaas <helgaas@kernel.org>, jim2101024@gmail.com,
+ florian.fainelli@broadcom.com, lpieralisi@kernel.org,
+ kwilczynski@kernel.org, mani@kernel.org, bhelgaas@google.com,
+ bcm-kernel-feedback-list@broadcom.com, robh@kernel.org,
+ linux-pci@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Inochi
+ Amaoto <inochiama@gmail.com>, Radu Rendec <radu@rendec.net>, Manivannan
+ Sadhasivam <manivannan.sadhasivam@linaro.org>, Chaoyong Zhou
+ <zhouchaoyong@ruijie.com.cn>
+Subject: PCI/MSI: Enforce power of two allocations for MSI
+In-Reply-To: <87jylrnu2x.ffs@fw13>
+References: <CAFg7d9becn9_=ZzNwQ7bSBBNid28t_RnofL-Vb1cZVHVHxS9fw@mail.gmail.com>
+ <20261013160612.GA1522005@bhelgaas>
+ <CAFg7d9a2p2jtGyThS1M=2ZFDX0y5rpSK3H34ZuTz09R5r_ff0A@mail.gmail.com>
+ <87h5i3xael.ffs@fw13> <87fqxbwla2.ffs@fw13>
+ <CAFg7d9bXZEy78HqxyJ9J103FvRZLQ_jyDWUimDrHfEAQtNWDfw@mail.gmail.com>
+ <87qzg2r6vg.ffs@fw13>
+ <CAFg7d9bGPzqJ94rAaWMG+ianvWiWyrDRkQyJP9O-TAMwKKqpBw@mail.gmail.com>
+ <87jylrnu2x.ffs@fw13>
+Date: Mon, 07 Dec 2026 16:10:55 +0100
+Message-ID: <87wlpljfcw.ffs@fw13>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|DU4PR04MB11816:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: bb38cd1d-a5f0-48cf-bf22-52d36c0601c4
-request-id: 1f9fc7ae-f76e-4974-3942-08df5472dece
-X-MS-Office365-Filtering-Correlation-Id: 1f9fc7ae-f76e-4974-3942-08df5472dece
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|19092799006|18002099003|10067099003|56012099006|261026121527099003|261022075727099003|261022113327099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: dgxw4+bZz1oGRw8uMYJT+W0p0GTMj+MqEoclp9p5UR1Jm+ekgiPM/F+1WGRHUeDpGMVDbj2uRewYUB20DtAt87Rw25dBi0nQSG0QQZc+yATgwaQBnymvH36fteMXxH6P47TPdPHEWj8i8q2vJ63ZjEK8M36HIMF5FIgkj8m9dGkZcXkPzaWvH4V5/YWZUGlbevj4UM+PTlBkPsnoVnwAxF+ttWTdJ8sqi87iFsWKCeH5La8A9vQm9QuEb8UF9l7+agbc/oj9g1NIWYjmgeeBoidP9YxZ2Ohu7uNjxNzoKVJ2KHSIPU6UH6Rhzua9VyU2fDTV64woZ33GK1eIN+VxIZsO8Gg6jilwGK9eJzrqt18RBb4DYmsKt1LNaTO6cAtoFWvKCBdJGJGhbD6zv3X8LfMsBDMM9FcxSY4kQO4WoD6Up15xk7U75fACodjl72vNVaJWOeHJk+quu92ohNT23mC1dNaoDhfa1R6yZRF/cVs/a0LbmW3YpFTyBlWR1+EmRFrutp3sp4UTn74PoAoOibGxd4TZgkb2z2hU0cXS+LwnRZWEyHKhlqilZeznZmlbB9653uKiSg3sxqyww5ueDjKCC3iXTe8LwpDBjfbFlYbjRlCVMysrz3beBXw4WPcb
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(19092799006)(18002099003)(10067099003)(56012099006)(261026121527099003)(261022075727099003)(261022113327099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?QppfNlRcTcD5btNha2GvOlhSf2FBO+yoV1pNdyVFXhMOZyLL+VIpsGHkRn4Y?=
- =?us-ascii?Q?4DyqRd6xGeWtyyN5lAFglcGALLvmH5ySmM9bTkwDBdiT49fEiq/uvRdZPLbD?=
- =?us-ascii?Q?8LbaIisaLeYVljWvcXyAvzHaP96MAOPdLujePQGVjslBw4IyRSNJXF16W3P0?=
- =?us-ascii?Q?TPOBOcPqy5ty2JpN8tLfOR67ccd3D6Zm8h6p2DNJogp3o+tDoGlkQ+xklWAC?=
- =?us-ascii?Q?WAC/Sfi8xAtL2AgTOU5cSRTnoWtrwwBXsYu37eA9+XNF2707uuHxvOJwzNJp?=
- =?us-ascii?Q?imWXP8hvpNjhT61rTA7Pl3la2f/e5RAzwevOOPURlGbP4jb6aatVRQsdNVMp?=
- =?us-ascii?Q?aP06FDPq8eEE1mbuGeLpOdXUdgy0DOWJav3QIiTK6IR5SeqOeVGhsH8uBvTe?=
- =?us-ascii?Q?DiYZbip68y9f95QYprios7jL0wQdPE5AMyrNS2cvvR0TUTtMFs2LLPLcpp1z?=
- =?us-ascii?Q?zSXUbNJHnCIQL8Je06Fp9soRYT1Tjybaj4lexocRCUjRRlTkW+5zcEdNCLqW?=
- =?us-ascii?Q?hS8+UzyS/IH33PDXZqh7RUhZHMmM+Op8eFyR0OpCJarcwKVkJ3p8bNZ4tk79?=
- =?us-ascii?Q?Vm6JHJWFlxy9j8QLyLCgnpvu/GfY8q4KdDKWY9mhS+Ch1vsHJPkmeEbxMPum?=
- =?us-ascii?Q?ibQwW0z2ZD7rK6/JkhxPI9pkQ4KQJHYkaaw8MKEr7Ni+5UMHPuWpnx+C/HNe?=
- =?us-ascii?Q?mBzNe+2/eeu10Ch7NMSsHvk0RsOS7SJL/DbEwjiGh8n6TaMXAjY8ek+h9neq?=
- =?us-ascii?Q?afYQxPAr+VdXhog6jhTsrP7lMvlDcKE/ZdPhKGo354jlJi2XowtDaAQz3wYi?=
- =?us-ascii?Q?7aHNyIgMaJWDPu6cqS59zaJBo02MA05qKDOfGe4djyzaHlifnyicXMo1HxKQ?=
- =?us-ascii?Q?wwAEKfdl2E+I0yJ0oE8gZGdLYzp36LbuknnyJcSQczPwUQ5dvYeSfEJo+rkR?=
- =?us-ascii?Q?IbsW+evYTLEY3lCk11V6V7OiNu03AY+VWYOH0JdsUq5AM5CL3R4jPnjQtPEb?=
- =?us-ascii?Q?fctg6ye+FvnDC1Nve9JTKCxbjnJQpUibqadm450ZKRq2qYyNrgGUHHHlW7MK?=
- =?us-ascii?Q?OQdlPbT3EAMq/Hn0TjlQXP8D0cnPlGCHFxNrKunocVsVAy1ZZgivSgMc1DVx?=
- =?us-ascii?Q?jUX66Z+jzq2yVcXvvJgmb3Is/78iOTyl89aO8S2e9BW/nzLkmhtnmN5oxehX?=
- =?us-ascii?Q?pdZVzZVu3BqjCje0q5/Ailc+o1Pm+4zgLlChv1pAyMi105l5egs702AVo6Uh?=
- =?us-ascii?Q?GonJJ4yMBHeKOWL1WBm/jAVTeA7HEBDRWbDTTlrdH5vTabRhscELHA7Sar0q?=
- =?us-ascii?Q?zRuqTlWWtOHRJnUNmFx9M8f//JSg/XVsmqcBXU5nzbSkk6kf/iKsoj5mPpg2?=
- =?us-ascii?Q?CmAc0g0JD+p13PEG/zIel3ZqUd7BEdPcmW573C+DICZ4eQUmCtLvn3NAidHI?=
- =?us-ascii?Q?gLkzQzis2b70NwPLYG+TyELA5f+cfzqLaj4UvwH9Cv7XHuT/WC/VAf1KrSeY?=
- =?us-ascii?Q?jr1B7xXV0suSQsyoMhLZ812v4icCeXGqIAysp6kKflFdBtwKPJXamJed5hXa?=
- =?us-ascii?Q?YqZg5ECMEifoTvPgjxNgr/yr5yV/68ZNJJK1HhJy+lOt0BVOVb2ENooF+qZZ?=
- =?us-ascii?Q?8noifP4s+GPDvJt95ondVB6SjWB+I+CjELYt9nIJ6FE63QCL5odXVDVNmN1a?=
- =?us-ascii?Q?Ghbd5tJAP6WvNsZCCE2aDhswMwKMiX3EIjjNMM0yfoMRLxQNxXfnJhMOC+Ox?=
- =?us-ascii?Q?dxXFiOmdyA=3D=3D?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1f9fc7ae-f76e-4974-3942-08df5472dece
-X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 15:00:45.1930
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: r6byI0YlrNrKDnzEN3RpbO0CI/1jKG0dxJqb+c2/H2tHicmukrlFyKRTbkX77wOmqHweRVu+sGrFaX1fi2vEgw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR04MB11816
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_070051_677293_34ED8917 
-X-CRM114-Status: GOOD (  10.57  )
-X-Spam-Score: -1.1 (-)
+Content-Type: text/plain
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -151,48 +79,225 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The i.MX95, i.MX94 and i.MX943 PCIe endpoint nodes do not set
-fsl,max-link-speed, while the RC nodes of the same controllers set it
-to <3>. The pci-imx6 driver initializes pci->max_link_speed to 1 and
-only overrides it from that property, so dw_pcie_link_set_max_speed()
-programs PCI_EXP_LNKCTL2_TLS and PCI_EXP_LNKCAP_SLS to 2.5 GT/s and
-the endpoint is limited to Gen1.
+PCI/MSI supports multiple interrupts. The hardware allows to enable up to
+the maximum supported number in power of two steps. Quite some MSI parent
+domains require power of two allocations for that as well.
 
-Instead of adding fsl,max-link-speed to each DT node, this adds a
-max_link_speed default to struct imx_pcie_drvdata and sets it to 3 for
-the i.MX95 RC and EP variants. i.MX94 and i.MX943 use the
-"fsl,imx95-pcie(-ep)" fallback compatible, so all affected EP nodes
-get Gen3 without DT changes. fsl,max-link-speed can still override the
-default.
+Device drivers do not necessarily request a power of two aligned number
+of interrupts and on teardown of a PCI/MSI descriptor the core code
+frees the interrupts one by one, which can leave the unused
+overallocated vectors stale and unusable in the MSI parent domain.
 
-Changes in v3:
-- Drop the DTS patches, the driver default covers all affected EP
-  nodes (Daniel)
-- Link to v2: https://lore.kernel.org/all/20261207094559.2858121-1-stefan.ghetu@nxp.com/
+PCI/MSI-X is not affected because it allocates vectors one by one and does
+not have the MSI requirement of consecutive vectors which all are based on
+a single MSI message where the device MSI mechanism indicates in the lower
+bits which of the consecutive vectors to trigger.
 
-Changes in v2:
-- Set the default max link speed in imx_pcie_drvdata instead of adding
-  fsl,max-link-speed to each EP node (Frank)
-- Add patch 1/4 (PCI: imx6) with the driver default
-- Patches 2/4 to 4/4 (DTS) unchanged from v1
+Fix this by enforcing power of two allocations for multi-MSI. This requires
+addinitional changes:
 
-Stefan Ghetu (1):
-  PCI: imx6: Add default max link speed to i.MX95 driver data
+  - The affinity spreading must take the extra unused vectors into account
+    and initialize their affinity mask with the default affinity mask.
+    Otherwise the interrupt descriptor allocation which copies the masks
+    would access the mask array out of bounds for the extra allocated
+    vectors. This is handled in msi_alloc_desc() to confine the insanity to
+    the MSI internals. The PCI/MSI core still creates the affinity
+    descriptors based on the number of used vectors.
 
- drivers/pci/controller/dwc/pci-imx6.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+  - Free MSI vectors in bulk and not one by one to ensure that the
+    allocated space is freed in one go.
 
+    That ensures that power of two allocations in the MSI parent domains
+    are completely mopped up.
 
-base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
--- 
-2.53.0
+The downside is that this approach uses a bit more memory for the unused
+vectors, but the upside is that these unused interrupts become the target
+for a spurious interrupt on misbehaving hardware instead of triggering an
+adjacent vector which is owned by some other device.
 
+The extra allocations are unlikely to exhaust the vector space on CPUs
+which provide a large space, e.g. the ARM[64] GIC variants. On vector space
+constraint CPUs, e.g. x86, this is not a problem either because those do
+not natively support multi-MSI. On such CPUs multi-MSI is only available
+with interrupt remapping. Interrupt remapping itself is a memory table
+which is sized to the maximum supported vectors of a device anyway. The
+actual vector consumption of the overallocated interrupts is not an issue
+because unrequested interrupts are remapped to a catch all spurious vector.
+
+Fixes: 4615fbc3788d ("genirq/irqdomain: Don't try to free an interrupt that has no mapping")
+Reported-by: Han Sangwoo <sangwoo.han@nearthlab.com>
+Reported-by: Manivannan Sadhasivam <manivannan.sadhasivam@linaro.org>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+---
+Han: This is a new variant. I thought about it some more and picked up
+     your suggestion of overallocating the msi_desc::affinity array.
+     That makes it less intrusive and confines the insanity to the
+     MSI internals.
+
+The Fixes tag is arbitrary, but it's good enough as that commit hit
+mainline in 5.11, which means all non EOL stable kernels are covered.
+
+---
+ include/linux/msi.h    |   28 +++++++++++++++-------------
+ kernel/irq/irqdomain.c |   13 +++++++++++++
+ kernel/irq/msi.c       |   27 ++++++++++++++++++++++-----
+ 3 files changed, 50 insertions(+), 18 deletions(-)
+
+--- a/include/linux/msi.h
++++ b/include/linux/msi.h
+@@ -161,29 +161,32 @@ struct msi_desc_data {
+ 
+ /**
+  * struct msi_desc - Descriptor structure for MSI based interrupts
+- * @irq:	The base interrupt number
+- * @nvec_used:	The number of vectors used
+- * @dev:	Pointer to the device which uses this descriptor
+- * @msg:	The last set MSI message cached for reuse
+- * @affinity:	Optional pointer to a cpu affinity mask for this descriptor
+- * @iommu_msi_iova: Optional shifted IOVA from the IOMMU to override the msi_addr.
+- *                  Only used if iommu_msi_shift != 0
+- * @iommu_msi_shift: Indicates how many bits of the original address should be
+- *                   preserved when using iommu_msi_iova.
++ * @irq:		The base interrupt number
++ * @nvec_used:		The number of vectors used
++ * @nvec_alloc:		The number of vectors allocated. pow2(@nvec_used) for PCI Multi-MSI
++ * @msi_index:		Index of the msi descriptor
++ * @dev:		Pointer to the device which uses this descriptor
++ * @msg:		The last set MSI message cached for reuse
++ * @affinity:		Optional pointer to a cpu affinity mask for this descriptor
++ * @iommu_msi_iova:	Optional shifted IOVA from the IOMMU to override the msi_addr.
++ *			Only used if iommu_msi_shift != 0
++ * @iommu_msi_shift:	Indicates how many bits of the original address should be
++ *			preserved when using iommu_msi_iova.
+  * @sysfs_attrs:	Pointer to sysfs device attribute
+  *
+  * @write_msi_msg:	Callback that may be called when the MSI message
+  *			address or data changes
+  * @write_msi_msg_data:	Data parameter for the callback.
+  *
+- * @msi_index:	Index of the msi descriptor
+- * @pci:	PCI specific msi descriptor data
+- * @data:	Generic MSI descriptor data
++ * @pci:		PCI specific msi descriptor data
++ * @data:		Generic MSI descriptor data
+  */
+ struct msi_desc {
+ 	/* Shared device/bus type independent data */
+ 	unsigned int			irq;
+ 	unsigned int			nvec_used;
++	unsigned int			nvec_alloc;
++	u16				msi_index;
+ 	struct device			*dev;
+ 	struct msi_msg			msg;
+ 	struct irq_affinity_desc	*affinity;
+@@ -198,7 +201,6 @@ struct msi_desc {
+ 	void (*write_msi_msg)(struct msi_desc *entry, void *data);
+ 	void *write_msi_msg_data;
+ 
+-	u16				msi_index;
+ 	union {
+ 		struct pci_msi_desc	pci;
+ 		struct msi_desc_data	data;
+--- a/kernel/irq/irqdomain.c
++++ b/kernel/irq/irqdomain.c
+@@ -1611,6 +1611,19 @@ static void irq_domain_free_irqs_hierarc
+ 	if (!domain->ops->free)
+ 		return;
+ 
++	/*
++	 * MSI free() operations free the interrupts of each assigned MSI
++	 * descriptor. Except for PCI multi-MSI there is only one per MSI
++	 * descriptor. PCI multi-MSI free() can be done in bulk. If the domain
++	 * data exists for the first interrupt, then related interrupts must
++	 * have domain data as well.
++	 */
++	if (domain->flags & (IRQ_DOMAIN_FLAG_MSI_PARENT | IRQ_DOMAIN_FLAG_MSI_DEVICE)) {
++		if (irq_domain_get_irq_data(domain, irq_base))
++			domain->ops->free(domain, irq_base, nr_irqs);
++		return;
++	}
++
+ 	for (i = 0; i < nr_irqs; i++) {
+ 		if (irq_domain_get_irq_data(domain, irq_base + i))
+ 			domain->ops->free(domain, irq_base + i, 1);
+--- a/kernel/irq/msi.c
++++ b/kernel/irq/msi.c
+@@ -83,12 +83,24 @@ static struct msi_desc *msi_alloc_desc(s
+ 
+ 	desc->dev = dev;
+ 	desc->nvec_used = nvec;
++
++	/* PCI Multi-MSI allocations must be power of two aligned */
++	desc->nvec_alloc = roundup_pow_of_two(nvec);
++
+ 	if (affinity) {
+-		desc->affinity = kmemdup_array(affinity, nvec, sizeof(*desc->affinity), GFP_KERNEL);
++		/*
++		 * Over-allocate and set the affinity of the unused vectors to
++		 * default. The caller initialized @affinity for @nvec, but
++		 * interrupt descriptor allocation requires @desc::nvec_alloc size.
++		 */
++		desc->affinity = kcalloc(desc->nvec_alloc, sizeof(*desc->affinity), GFP_KERNEL);
+ 		if (!desc->affinity) {
+ 			kfree(desc);
+ 			return NULL;
+ 		}
++		memcpy(desc->affinity, affinity, desc->nvec_alloc * sizeof(*desc->affinity));
++		for (unsigned int i = nvec; i < desc->nvec_alloc; i++)
++			cpumask_copy(&desc->affinity[i].mask, irq_default_affinity);
+ 	}
+ 	return desc;
+ }
+@@ -1333,20 +1345,25 @@ static int __msi_domain_alloc_irqs(struc
+ 
+ 		ops->set_desc(&arg, desc);
+ 
+-		virq = __irq_domain_alloc_irqs(domain, -1, desc->nvec_used,
++		virq = __irq_domain_alloc_irqs(domain, -1, desc->nvec_alloc,
+ 					       dev_to_node(dev), &arg, false,
+ 					       desc->affinity);
+ 		if (virq < 0)
+ 			return msi_handle_pci_fail(domain, desc, allocated);
+ 
+-		for (i = 0; i < desc->nvec_used; i++) {
++		for (i = 0; i < desc->nvec_alloc; i++) {
+ 			irq_set_msi_desc_off(virq, i, desc);
+ 			irq_debugfs_copy_devname(virq + i, dev);
+ 			ret = msi_init_virq(domain, virq + i, vflags);
+ 			if (ret)
+ 				return ret;
+ 		}
++
+ 		if (info->flags & MSI_FLAG_DEV_SYSFS) {
++			/*
++			 * This only exposes desc->nvec_used and ignores the
++			 * overallocated MULTI-MSI ones.
++			 */
+ 			ret = msi_sysfs_populate_desc(dev, desc);
+ 			if (ret)
+ 				return ret;
+@@ -1610,13 +1627,13 @@ static void __msi_domain_free_irqs(struc
+ 			continue;
+ 
+ 		/* Make sure all interrupts are deactivated */
+-		for (i = 0; i < desc->nvec_used; i++) {
++		for (i = 0; i < desc->nvec_alloc; i++) {
+ 			irqd = irq_domain_get_irq_data(domain, desc->irq + i);
+ 			if (irqd && irqd_is_activated(irqd))
+ 				irq_domain_deactivate_irq(irqd);
+ 		}
+ 
+-		irq_domain_free_irqs(desc->irq, desc->nvec_used);
++		irq_domain_free_irqs(desc->irq, desc->nvec_alloc);
+ 		if (info->flags & MSI_FLAG_DEV_SYSFS)
+ 			msi_sysfs_remove_desc(dev, desc);
+ 		desc->irq = 0;
 
