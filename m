@@ -2,106 +2,143 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE2BF606A33B
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 15:32:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FEE1606A685
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 15:33:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jW9X3NYI;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=QZhUIXEb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ddVU6EmB;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=tyUMJ9M9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ImfR0VeldCAyf4ElwnKhD/PwWHL5+/10Rx5oRaCq0g4=; b=jW9X3NYI64aqt7ii92qCdAlgAJ
-	K94YqzzaCrvMB67LMJDbMmCxoNgbP8gws+PaAQv73d8GCn19mhTUXDjh47gEYu82KVUm+epj0UERq
-	9TEaK2qQRXcv0a9K0uHr9m4VAd4pFzLmpCW4acCqQ442iggnBdH4+xVQZnVYgo8H/N6Gt8Hhtna+b
-	K927GxjYHCmINOZF4XbhC/1hbAAqjDtPgGmeSm1Q2I8Gj/6oPjQxRRfJe+5PZhK8tk074vJhOlhpL
-	D2J4ttADAUxk2okhGfS45+a7dEXIyPvojDZmYKwz1Xp6htv6xJVB49ov0CQ913H8PMO2Hsyxmyejl
-	CeG3+08A==;
+	bh=hat0zR6byxVj8IDjnQeA4zF0JoL7+blYhSC1wHumSZY=; b=ddVU6EmBz65Yg5LhnQngfqXkYJ
+	TplTm+ayYcVojpGVXbGXznbQGsWNwrGQChKg838WH2HqtRDFJZK9gCq5izbg8D9Yt6Mllvk1LF6Ds
+	+SsHo8yP8a2SziGJXKerKDT6PiUVEX8K6nww74yTH4WUJRbhKUHDPKrOiznTf6PG1HbfceZ19wUTd
+	P5g01gPkKKveSjCambcK7ch27Cdy8NFHXDo1f/gPOlqCUxmhgh6jgZmjbxGaEEuXKMTHQ63aoBFhx
+	0zcLGOzwAVcxaBp7fZrKmDlE6gTnrDfWlf09WruwTAiv16d7NiQ+9PI9MyPHYUddn7kz/F51xwM56
+	Qx9f+GpA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaahc-00000006DJA-0sWR;
-	Mon, 07 Dec 2026 15:32:32 +0000
-Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
+	id 1xaahu-00000006DO7-1PLt;
+	Mon, 07 Dec 2026 15:32:50 +0000
+Received: from mail-westeuropeazlp170130006.outbound.protection.outlook.com ([2a01:111:f403:c201::6] helo=AM0PR02CU008.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaahZ-00000006DHe-1DZH
+	id 1xaahs-00000006DMo-0IUb
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 15:32:30 +0000
-Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso2308639f8f.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 07:32:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1796657547; x=1797262347; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ImfR0VeldCAyf4ElwnKhD/PwWHL5+/10Rx5oRaCq0g4=;
-        b=QZhUIXEbitAPSC9TC88T7YcgOZ7VVItv7oLIt7nVlSxflLrL8rw58ZrGEzOoaEPX4m
-         W3X9XCUR1NwbhWXt28tptCxNKJ8lyZdr+riQZRkgu3mkCtFVCJe3/nuxLTgO4HhIdy7G
-         2PuV5a2rqIg/C6IlB7yBpe07fc2mqJIP0Kol8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796657547; x=1797262347;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ImfR0VeldCAyf4ElwnKhD/PwWHL5+/10Rx5oRaCq0g4=;
-        b=wc7P6h+VkuHXL+sGPrGv9aJR2Dqo8OlSXYt6qPcBpF1K00MldA2UK0yoNRxp8DJovi
-         E/EX/9XYGFFQddUaTMcNidzkFfOY1VjpLkCAIsWM0yC1cHDW97P+6xUFHh8KKnGmx4Mi
-         ddgeFJAQtyfMxR73Bk1gBijpAwB5apG5+GcRgq4E/dK3HiHPObCJg2/dFnexX57luzBY
-         JVGo/NIWzd/NiLZOsBmjdY9LxkMorYGZqq21wbP1TjjLNh5gKshQo26/LFwhlkp18WLb
-         5HDa7qcJY3lY8laS2VgDSRuY96CuDhZoLYL6zTTHlw9DY9ObACbXs0QwVzqNP6gNwomF
-         x8lA==
-X-Forwarded-Encrypted: i=1; AL+hErGXwMFh63zOWWHHneiBz4xL2/NdNjKkmHq/IRhbiHQq1iKYmzrnAInF21O12Xaxidh/OOiqZz15+Q6JaFfAEjNS@lists.infradead.org
-X-Gm-Message-State: APuU4Z8hVdWlPisAKti3hKkLfqtAWergbNU1+tN9LyewhXYKasNT2NTZ
-	0LLMthllR2QBgsL35BxUyRowFMr8WDMXVaRZeyieTDwSpvOcC/T+CzAuNvUfGnYUReqJawG6yHg
-	VmGHu
-X-Gm-Gg: AZFdTZfOhwKnDaYmHeoti8BHuQW0GF09mGOAyI8nlcUlydYSeqDdLR0uwqS7k7e6Ywr
-	B8B/sff1IBryN7C1ZH9kqFX8ZvHNVHYkzmcrNb2+s/a/NH/bcvXFxsuuT4ZdJAHeMVfGb/dzabF
-	lhBTzTFxR9G1BOtVl3p+DmMDgR88C+CHa/tvNLtGnKq8Ud8chArOY9yl4DcEG6hBDRJD7c+rOo6
-	cuc/pR7dVHQ6RLbe7314g3Gp6hHX65rC8u5BEle65v8giKVenB83xhI0bG/e6UfFZ1gl5MAElzk
-	kSWCNv5qP5CCW9usFAOnFA275c4GlVW3h+4QHb/kR4AK1oDzU7eo1P83i9LLzxnGy6yuW5cPBAZ
-	RUSIgGYFSHwwuY8ATCm1Ks1VLE6T7t/tJOMzJWPyHvzikF2jrM95iUUAsmIFCsJgZqpf8R0MmyS
-	DaJtQYkbp+lKtpPxPhfMVGTskTVq177E72tFBSDgu6GXakAMDKngeXdYAXna/hZeg99xJoVh+WI
-	yahKmYIBsvPRbZLbEVJJfSrvi8+4REw3Lb2W9u2RNVAuwa3Dz82/mKiqG2F27/FGCiZ3eAIxczY
-	EH+JKF/1vMBi+GDyeg+pES1xO1rz8wwduQvv4bqMA3pSmxq+zITu2qK5StZibe7ols1e7TKI3k+
-	/5rz4cucgLPM/ad5awY5kE/VPO39pXqngbmhZ/iip5dSc8/T0mrYKZgMVCnRnjOotSCPC1MCNlb
-	frtXMpmeGt9LFzx4/cWN3OvJyw3Q==
-X-Received: by 2002:a05:600c:670e:b0:4bb:c507:3d74 with SMTP id 5b1f17b1804b1-4bbeb8fd385mr205298995e9.30.1796657547243;
-        Mon, 07 Dec 2026 07:32:27 -0800 (PST)
-Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-14-29-58.business.telecomitalia.it. [79.14.29.58])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ace7csm22898006f8f.14.2026.12.07.07.32.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:32:26 -0800 (PST)
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-To: Yannick Fertre <yannick.fertre@foss.st.com>,
-	Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>,
-	Philippe Cornu <philippe.cornu@foss.st.com>
-Cc: linux-amarula@amarulasolutions.com,
-	michael@amarulasolutions.com,
-	linux-kernel@vger.kernel.org,
-	Gabriel Fernandez <gabriel.fernandez@foss.st.com>,
-	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	David Airlie <airlied@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Simona Vetter <simona@ffwll.ch>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	dri-devel@lists.freedesktop.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-stm32@st-md-mailman.stormreply.com
-Subject: [RFC PATCH] drm/stm: ltdc: disable the LTDC left enabled by the bootloader
-Date: Mon,  7 Dec 2026 16:32:13 +0100
-Message-ID: <20261207153223.1582744-1-dario.binacchi@amarulasolutions.com>
-X-Mailer: git-send-email 2.43.0
+	Mon, 07 Dec 2026 15:32:49 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Ndf0428RDN9va7LFZ6HC1p1x4/Cx294Exrl5jfcbsz183a2+1G3dGfT+CEjI9z6KRJ/xWd6D4DXxEDrVHRvbHbCW2OrAjTHLKT77R0ppsY4VYsjuogcHH+X5oWqlgrjiQw4obKqOsToxP6CWmMMiNeq4X0mDTZQ9iaBuu3MTYEJIAbKATJEJxJ5fDjvyKAdKVVWNitnjHsB1n/obRKNxvfoyNjatVf+6YzEBr598890BEW7zTAnzVcY8c33AHkHzo5SwBSWJtkkNlHCKCVjgzBZYIhU8lRI7TVMy16Ez3Z8ZwFWepkomvLy9ZDHSUCdlKBOfagg1rMDV/Csshvpk1Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=hat0zR6byxVj8IDjnQeA4zF0JoL7+blYhSC1wHumSZY=;
+ b=o5/j0h7S3IVi6cAPbWgjP0IthTyMAvFUR+92bHhsie9J3tXwBwJUeOY4nVwgWu5sKqteQMov0VpSiwdM+WbkCkHlWjrYb7ngGxm0J/7BfSng6DwP0BtpZX0jJyt3jCvyMgmphtKKjHJB5zyl6EhuS9flYIRK+40E1uuBUq0qAkdiU8iDCL4W4mzPwQBz4R2pAlvlnmrz3+ZWgMt20b96IsCdy3DnF6zCQfrav/FKSHzrfw4fmEDcTM8GxC+dMm+ZWX1AXwuHSVXDtQsUyhuwdZisZLEGdrzFZuOxjIBGcvTWNayU+CNrrR6GnM6hl/0Yqx7UxOw8zsgupmdye5qLkw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=hat0zR6byxVj8IDjnQeA4zF0JoL7+blYhSC1wHumSZY=;
+ b=tyUMJ9M99/qVqQBC31zW3d9nC/tjnErYfHAKiuD8LG/lyndL9wExScVaXPjwyTCuWj81zPcegxsSNucWV0M55vROep9t22+czR6Nrx/nIFcTErd3YhA6HNThVJlMVTKVFM1sLUONWLhkfWs6ehdXaLJK652c97Rzhx3Zcpil5OzhTDCub/lzGl2FALJTsF3KxYB6JUMAww60f578kn0bvt/zGgGtRAcwT6rKNgpTGE3Gf5ZxvTpIlgb2QW4WPNdkZ061+u7o/fZoo59hScqW2wEkjwdcArvMhr8gl1ayGcan8K4Da0ltEEy84IFFy9Qd5jikSQpChnyad13OhckYUg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by GV1PR04MB10941.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec
+ 2026 15:32:39 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 15:32:39 +0000
+Date: Mon, 7 Dec 2026 09:32:29 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Stefan Ghetu <stefan.ghetu@nxp.com>
+Cc: Richard Zhu <hongxing.zhu@nxp.com>,
+	Lucas Stach <l.stach@pengutronix.de>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, Frank Li <Frank.Li@nxp.com>,
+	Rob Herring <robh@kernel.org>, Shawn Guo <shawnguo@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, linux-pci@vger.kernel.org,
+	devicetree@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, LnxRevLi@nxp.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 1/1] PCI: imx6: Add default max link speed to i.MX95
+ driver data
+Message-ID: <axbRjc-OFib2RkrX@SMW015318>
+References: <20261207150040.2949859-1-stefan.ghetu@nxp.com>
+ <20261207150040.2949859-2-stefan.ghetu@nxp.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207150040.2949859-2-stefan.ghetu@nxp.com>
+X-ClientProxiedBy: CPAP307CA0011.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:3::8)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV1PR04MB10941:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 18dd7ad6-51a5-44be-9d56-6711d1d54e17
+request-id: b2d3f8a4-ada2-4071-8d58-08df54775369
+X-MS-Office365-Filtering-Correlation-Id: b2d3f8a4-ada2-4071-8d58-08df54775369
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|7416014|376014|18002099003|22082099003|10067099003|56012099006|261102123227099003|261022075727099003|261021123027099003|261026121527099003|261021121427099003|261009223027099003|4143699003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info: mi8xZGocT1pYq9bvXtgUOzoBsb8sMdfbx4dUMGLomF0faeebRIkyIHvO1dVpmlYh6l+GS7jNB3/xMSQP8MUoG9l680Zlrw2fp4in+g8OMhKTl/sDP/CzUD+IrMGk6mWetXNFDdmo7N13nU5nakNRoqOxvL431/LbSr/KXxWuUutfr0CMH6k/w3IXhaQaABkwpFmMQX6tbo7Zs6awl7p8Z0sgGhMuNO7DqWfyCLr3YTnS1q2QIWnpqEMt/DG9t50J44QHM4R2mPMVZ2HPlq2qNDCotznKBzMya3orX4dyeyKgb2hLSefytYAoah46SdCBRM2aIBVd8iUjUx+pFn+uJMpLHQXPwEclg4y3ceDNGrgT1nHRcraDn34iVfD3x7IEtmUtGildEz7fdW4NySvSUd0nzilP+voDFOjZor+N+J4qPdzLSS73HEymZRN4DQGPG8rGku2VLaIqEa8VIc2xE/lq+5xECGjtzdcMztC+x7D//QiEBmksgv10by+gVzDfQ1Qb+CY6xw15nDwJMaar7pVw0aNZJPRnFDl6JsrenYC/qs/KHd/eqKxytCwI56xI2GriN1QzJmyKIkN4Gd2Ds9BpjzDYfzcwpscRo8j90+SCmest7yKqFJZa0tuu/UdVjRQtIAjViKi5HsKau5EB7cnQRLspGILpGHGgK+LLOaI=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(7416014)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261022075727099003)(261021123027099003)(261026121527099003)(261021121427099003)(261009223027099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?jk1vL81inY0fWCviBnT3VlDjqi53yyYSHAgkv2Ol5eGYG9KITRYTKh3z9dtE?=
+ =?us-ascii?Q?XpXj0t572ZtrsSf07WjybhpOKcuv6CBAGl1jOi8pdxxB6bf5BF0RV8YkiABR?=
+ =?us-ascii?Q?EqgeVG4X4fOiR2EP17Qm+Bum1tXBebcgdQciew8ombjnlMJzUJ276JI4SZD4?=
+ =?us-ascii?Q?R7IAstqv5mUPLqVhls+JmFlqwz5hi5JJLOAahYig2fAcrCxjQE5UcutQCj9a?=
+ =?us-ascii?Q?f0ipDfrprYzMc1fyv5TpuYTX8snTBfQq+2P8CnCO1dZCeJZkeXV6Pk6QUCRC?=
+ =?us-ascii?Q?MZko5a5F+78X9PknJkShN0hIejQP9uTi5FZI8VyUAw3nHdKuTb5N9I1HOjhU?=
+ =?us-ascii?Q?LtqAQc5GfNigOlWm8Eg83WgGUl5Tqyy8mpaQxoziNLASYN9yVBhBXsKDXrq7?=
+ =?us-ascii?Q?jSYlCmikAMkjwaFC04iB4kiw+kHhtR5qVTPvehiHYOu+5PrMMsDwW3tqG29B?=
+ =?us-ascii?Q?E+K5AjZro/WI4Lc30IPM4MtbRyfN5sF+2WuYeNq3qw7kh2TOUDK8Vyc/JYy3?=
+ =?us-ascii?Q?vL8MhvdP1UesouqpCuVrR78ZTkX05B/0SdhAv7QjL6Qjo3lUKh7kS4KM6whU?=
+ =?us-ascii?Q?lohwKRl/eBbc2PD4/aNXCC7Mmrw0SOXwugRO/dUsBIYXmUMVd9HNaCohMn6Y?=
+ =?us-ascii?Q?MFzTKaZJ1WYo1tXLyu+EpZyf4YfLZtAuawA8PNHjcZYW9wAJf6kK7iqXGO8N?=
+ =?us-ascii?Q?0H5InT/vJ6QXXl0iYFRHxiSHJpZnRi9Xe3TOgqM/9Fp61j3dxU1qo9EL4C/H?=
+ =?us-ascii?Q?iAamB3hWnL3VDMdCGze5G5wIw8T3raoRnpMDjEqOvFimRO5c4nwnZSzWUPG1?=
+ =?us-ascii?Q?BrtmvIP96rCjKiJITA3YqFdk6QABHEE3jWoZEBlFCbCEREn6cqE/s8B7wDsO?=
+ =?us-ascii?Q?GAyqin17lbpok9SsTK2QPHuJL3tzEnQAmMHEZmm2EVd/IsJFgrrpePHs39S5?=
+ =?us-ascii?Q?LjsorccunFmqGjO9gGvuXzEJyGlMlk7TNFhekyVgipcEw+xMzhGy+AffJbMN?=
+ =?us-ascii?Q?8xCWWZIEpLFFh081t5SL6/SOtm4W0cyW6PZkpL4v+J9CpiEVynm0F/sphCwE?=
+ =?us-ascii?Q?ds2UYaRsKXBZBjkvbcHg+R3ADXB6+RsHrYQaOwbq3/R2066xjD1JRIDsB5df?=
+ =?us-ascii?Q?3YX28i3DM6Bfa/46nxG3Zw3pYW00poK42FCHkSL8jFteeFK0J5ATyl3W2iXH?=
+ =?us-ascii?Q?/SkGktwxMfb6CTtaAWzo5PQ+sJb0KlJVv/FzMWpfwj8NbCgXkg7WFKn3Wr8d?=
+ =?us-ascii?Q?4Pf77/TXhMJTTKnEe/xii7U+udYaj1N4iiEj0Oub5Lxiw7Aqr12VodIqSrj2?=
+ =?us-ascii?Q?pYJZMKzI0mS3bZA0CKPzDZcZGb3jL9/mCXLbGs2vT/YwivoOsL5vu0/kZips?=
+ =?us-ascii?Q?W/JYUICfHzcXgyovzsbRbvD3a8eyMzj1qTN8G3FyeJN567dH2qaQ4LZjQywy?=
+ =?us-ascii?Q?qYW9p5bklhO3WvBvQJe47Ovb17PHi5OyujXWpjw0JiBXlB8IFrCbsQZ2rv0v?=
+ =?us-ascii?Q?p0kl4wmabZtpfqatSyX+ICleZy25I1XTeb0wcHYwekXL+Q3cEwmVkmq7e9Y4?=
+ =?us-ascii?Q?aJhSohitiF7cFyN9PqsuIOX3jfd57oHdiyR0XI8FSa1F58CiBdVJrBfbZtYv?=
+ =?us-ascii?Q?SEn0J22UkajEF3wn8JOZXaF1G9CZSUvPUSquRkjDOFDWMUKnTUfmCPOBagXN?=
+ =?us-ascii?Q?tMDQYE8ZMqq91HCwb2f4MmevcQV1p2vX7NhIrqOxp6mXZMq291Gk9bSJC7jK?=
+ =?us-ascii?Q?mnjO1RNSaS0HX6uYC33qXWkLRXxd0yfb+N1sjmZErYrQMGTxet+l?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b2d3f8a4-ada2-4071-8d58-08df54775369
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 15:32:39.0072
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: gbpX5tZokgqeAeeA9bKMRnRaHl6mtd+a0BFdMgo4/juZxLfeB8wch5xhNc/32eSUNjqRgqak3SmEdLE6HQEoUy5OmoBtpfw+gHhScuyqFK1X3JWvxckHNg+ZYGbzJMX1
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR04MB10941
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_073229_366324_646B0669 
-X-CRM114-Status: GOOD (  18.78  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261207_073248_118798_7246C516 
+X-CRM114-Status: GOOD (  23.19  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,154 +149,88 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Removing the firmware framebuffer releases the LTDC clocks. If the
-bootloader left the LTDC enabled, they are gated while it is still
-fetching the framebuffer, which may hang the system, as seen on the
-Engicam MicroGEA-STM32MP257D-RMM.
+On Mon, Dec 07, 2026 at 05:00:40PM +0200, Stefan Ghetu wrote:
+> The driver initializes pci->max_link_speed to 1 and only overrides it
+> from the optional fsl,max-link-speed property. The i.MX94/i.MX95 PCIe
+> EP nodes do not set this property, so dw_pcie_link_set_max_speed()
+> limits the endpoint to 2.5 GT/s (Gen1) even though the controller
+> supports 8 GT/s.
+>
+> Rather than duplicating fsl,max-link-speed in every DT node, add a
+> max_link_speed field to struct imx_pcie_drvdata and use it as the
+> default. Set it to 3 (8 GT/s) for IMX95 and IMX95_EP. Variants that do
+> not set it keep the Gen1 default, and fsl,max-link-speed still
+> overrides the value.
+>
+> Fixes: b7d67c6130ee0 ("PCI: imx6: Add iMX95 Endpoint (EP) support")
+> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+> ---
+> Changes in v3:
+> - None
+>
+> Changes in v2:
+> - New patch
+>
+>  drivers/pci/controller/dwc/pci-imx6.c | 10 ++++++++--
+>  1 file changed, 8 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
+> index 38a59795f98f1..149c1c3a4c155 100644
+> --- a/drivers/pci/controller/dwc/pci-imx6.c
+> +++ b/drivers/pci/controller/dwc/pci-imx6.c
+> @@ -146,6 +146,7 @@ struct imx_pcie_drvdata {
+>  	enum dw_pcie_device_mode mode;
+>  	u32 flags;
+>  	int dbi_length;
+> +	u32 max_link_speed;
+>  	const char *gpr;
+>  	const u32 ltssm_off;
+>  	const u32 ltssm_mask;
+> @@ -1973,8 +1974,11 @@ static int imx_pcie_probe(struct platform_device *pdev)
+>  				 &imx_pcie->tx_swing_low))
+>  		imx_pcie->tx_swing_low = 127;
+>
+> -	/* Limit link speed */
+> -	pci->max_link_speed = 1;
+> +	/*
+> +	 * Use the SoC default link speed, falling back to Gen1 if none is
+> +	 * provided. The fsl,max-link-speed property can still override it.
+> +	 */
+> +	pci->max_link_speed = imx_pcie->drvdata->max_link_speed ?: 1;
 
-Disable the LTDC before removing the firmware framebuffer and give
-it time to stop, as gating the clocks right after disabling it is
-not safe either.
+Can you update all drvdata's .max_link_speed? I suppose only imx6 and imx7
+is Gen1. You can check related dts.
 
-Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Frank
 
----
-Tested on the Engicam MicroGEA-STM32MP257D-RMM with the display left
-on by U-Boot. Without the patch the board hung in 4 of about 780 cold
-boots, with the patch in none of 639.
-
-I do not know why gating the clocks of a running LTDC hangs this
-board, hence the RFC. The ST downstream tree keeps the LTDC clocks
-enabled across the removal of the firmware framebuffer instead. Would
-you rather have that approach in mainline?
-
- drivers/gpu/drm/stm/drv.c  |  4 +++
- drivers/gpu/drm/stm/ltdc.c | 62 ++++++++++++++++++++++++++++++++++++++
- drivers/gpu/drm/stm/ltdc.h |  3 ++
- 3 files changed, 69 insertions(+)
-
-diff --git a/drivers/gpu/drm/stm/drv.c b/drivers/gpu/drm/stm/drv.c
-index 0967b9b3451d..97a65e978a9b 100644
---- a/drivers/gpu/drm/stm/drv.c
-+++ b/drivers/gpu/drm/stm/drv.c
-@@ -190,6 +190,10 @@ static int stm_drm_platform_probe(struct platform_device *pdev)
- 
- 	DRM_DEBUG("%s\n", __func__);
- 
-+	ret = ltdc_stop(pdev);
-+	if (ret)
-+		return ret;
-+
- 	ret = aperture_remove_all_conflicting_devices(drv_driver.name);
- 	if (ret)
- 		return ret;
-diff --git a/drivers/gpu/drm/stm/ltdc.c b/drivers/gpu/drm/stm/ltdc.c
-index 5311e0b3e8dc..c6b1c59a7c5e 100644
---- a/drivers/gpu/drm/stm/ltdc.c
-+++ b/drivers/gpu/drm/stm/ltdc.c
-@@ -12,6 +12,7 @@
- #include <linux/component.h>
- #include <linux/delay.h>
- #include <linux/interrupt.h>
-+#include <linux/io.h>
- #include <linux/media-bus-format.h>
- #include <linux/module.h>
- #include <linux/of.h>
-@@ -1921,6 +1922,67 @@ int ltdc_resume(struct drm_device *ddev)
- 	return ret;
- }
- 
-+/*
-+ * The clocks of an LTDC left enabled by the bootloader must not be gated while
-+ * it is fetching the framebuffer, so disable it before they are released.
-+ */
-+int ltdc_stop(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct clk *pixel_clk, *bus_clk;
-+	struct resource *res;
-+	void __iomem *regs;
-+	int ret;
-+	u32 gcr;
-+
-+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-+	if (!res)
-+		return -EINVAL;
-+
-+	pixel_clk = clk_get(dev, "lcd");
-+	if (IS_ERR(pixel_clk))
-+		return PTR_ERR(pixel_clk);
-+
-+	bus_clk = clk_get_optional(dev, "bus");
-+	if (IS_ERR(bus_clk)) {
-+		ret = PTR_ERR(bus_clk);
-+		goto put_pixel_clk;
-+	}
-+
-+	ret = clk_prepare_enable(pixel_clk);
-+	if (ret)
-+		goto put_bus_clk;
-+
-+	ret = clk_prepare_enable(bus_clk);
-+	if (ret)
-+		goto disable_pixel_clk;
-+
-+	regs = ioremap(res->start, resource_size(res));
-+	if (!regs) {
-+		ret = -ENOMEM;
-+		goto disable_bus_clk;
-+	}
-+
-+	gcr = readl(regs + LTDC_GCR);
-+	if (gcr & GCR_LTDCEN) {
-+		writel(gcr & ~GCR_LTDCEN, regs + LTDC_GCR);
-+		/* Let the LTDC stop before its clocks can be gated */
-+		usleep_range(5000, 6000);
-+	}
-+
-+	iounmap(regs);
-+disable_bus_clk:
-+	clk_disable_unprepare(bus_clk);
-+disable_pixel_clk:
-+	clk_disable_unprepare(pixel_clk);
-+put_bus_clk:
-+	clk_put(bus_clk);
-+put_pixel_clk:
-+	clk_put(pixel_clk);
-+
-+	return ret;
-+}
-+
- int ltdc_load(struct drm_device *ddev)
- {
- 	struct platform_device *pdev = to_platform_device(ddev->dev);
-diff --git a/drivers/gpu/drm/stm/ltdc.h b/drivers/gpu/drm/stm/ltdc.h
-index 452352e645d7..d319fc054372 100644
---- a/drivers/gpu/drm/stm/ltdc.h
-+++ b/drivers/gpu/drm/stm/ltdc.h
-@@ -63,6 +63,9 @@ struct ltdc_device {
- 	bool crc_active;
- };
- 
-+struct platform_device;
-+
-+int ltdc_stop(struct platform_device *pdev);
- int ltdc_load(struct drm_device *ddev);
- void ltdc_unload(struct drm_device *ddev);
- void ltdc_suspend(struct drm_device *ddev);
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-branch: drm-stm-ltdc-stop
-
--- 
-2.43.0
-
+>  	of_property_read_u32(node, "fsl,max-link-speed", &pci->max_link_speed);
+>  	imx_pcie->supports_clkreq = of_property_read_bool(node, "supports-clkreq");
+>
+> @@ -2183,6 +2187,7 @@ static const struct imx_pcie_drvdata drvdata[] = {
+>  	},
+>  	[IMX95] = {
+>  		.variant = IMX95,
+> +		.max_link_speed = 3,
+>  		.flags = IMX_PCIE_FLAG_HAS_SERDES |
+>  			 IMX_PCIE_FLAG_HAS_LUT |
+>  			 IMX_PCIE_FLAG_8GT_ECN_ERR051586 |
+> @@ -2243,6 +2248,7 @@ static const struct imx_pcie_drvdata drvdata[] = {
+>  	},
+>  	[IMX95_EP] = {
+>  		.variant = IMX95_EP,
+> +		.max_link_speed = 3,
+>  		.flags = IMX_PCIE_FLAG_HAS_SERDES |
+>  			 IMX_PCIE_FLAG_8GT_ECN_ERR051586 |
+>  			 IMX_PCIE_FLAG_SUPPORT_64BIT,
+> --
+> 2.53.0
+>
+>
 
