@@ -2,96 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF748606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 00:42:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3302D606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 00:54:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UoL/9sIU;
-	dkim=pass (2048-bit key) header.d=mleia.com header.i=@mleia.com header.a=rsa-sha256 header.s=mail header.b=UyVp76eX;
-	dkim=pass (2048-bit key) header.d=mleia.com header.i=@mleia.com header.a=rsa-sha256 header.s=mail header.b=UyVp76eX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rGaDnIsj;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g3x0Yu2t
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0rmZ+0aVW67varGGWoWG0RCrQDScVY92RiYXIngBH1k=; b=UoL/9sIUIolO21
-	men11vSC2jVx3vO9BmzVqdKSY8Rt4cahXWunvIEU926eUQBEi0I2SQkwBHxwi/SQ4vljUP++iK+LX
-	B+zVmi5U3RFj2FSpMkgud+MmZeCoBa9skC8lJI6jy37pyFJpPbWTvxvNE3c3r2WVsz1FNF2TOJcVu
-	r/I4Gev2PuCsh2V+/JyPKdzjOzf+3BlgN0msGHUtOx2GDCwwLqypIwLqjfOHkU0whBdGZLRfzLS7/
-	BqjGEJ21yMLX5nN0900fVjkqkOn/XNv7L2KHU9eOQwEvelKrA4yfmKaFmWKFwshtrc+/j2803OW3F
-	UdMbwLwBPlnvFdcrEzDA==;
+	List-Owner; bh=PluSXD6pfmAK2MlNTEqI+/6EnvPeUzLJwWTm7yRpfhs=; b=rGaDnIsj7WEWxa
+	Dj2N9ovSrkBt9A4sULVchBV9nLjkNesd+U8EJbWtONJaNhCUirsdIyfFjeJ1EIMbGM5WzJj2n0G3o
+	pmHKnaQ4sBV1YqA+W8pq9w40HGfktr3dwW59yGOocXFCED0fKVIyTClScnvJH8LBIkr/SPtt2uTtq
+	iRBCC2quTyEvI8ZC5IxFf9NvgIZ2v3mQAi9asTF7KXYj8GY+K9cIRiOdZ3o17MPM6xcqdelJtXG7c
+	RxRDJQ/mfpzMvTfv/O3MiGwsJvhUcvfuZkAH8q6prXYBqs4nxLjjxacyQQcIMKsax12l8JWT3xcOK
+	02RwQm+P3tcdmXUOVYNg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaMnk-00000004HPU-1c8r;
-	Mon, 07 Dec 2026 00:41:56 +0000
-Received: from mleia.com ([178.79.152.223] helo=mail.mleia.com)
+	id 1xaN04-00000004HkR-02P6;
+	Mon, 07 Dec 2026 00:54:40 +0000
+Received: from mail-pj1-x1036.google.com ([2607:f8b0:4864:20::1036])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaMng-00000004HOj-1Wip
+	id 1xaN02-00000004Hk5-0zlE
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 00:41:54 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mleia.com; s=mail;
-	t=1796604110; bh=lrxug+wv4NUr7qmKRBeRWrXsqggVRQUYHyLAzNTA9/0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=UyVp76eXjvCMP3c7/B9a7s8pN+7MTItSuTo7/jyh83PibXfWXcekifeHOOaqTh8qR
-	 N3yQ9WpF2UsnuomNNLHJq4rq9hxvCaSy4xLjg8IRRhtVnQWh/pU4/jdspswYQshZqk
-	 ROXe95B8uT7dYsqy3yJhQdFeXhfwCtdGs8W+6BBdO0eKx4SB4yi/U1Urft/2ah9wUy
-	 QFEQJlI3HXosXdAzFFGWhdJGcFjOqy1ildbosmmMWM8FbIBBRM7BjYdP4kXczhWNBu
-	 1Q+J64xgs6hyLM1fwas86fSmF82imcDDCuRu5kG7EJ1Xq3IcK98mQH0JVrwqSk0YdB
-	 Rmc7AnMY1AG0g==
-Received: from mail.mleia.com (localhost [127.0.0.1])
-	by mail.mleia.com (Postfix) with ESMTP id C659C417118;
-	Mon,  7 Dec 2026 00:41:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mleia.com; s=mail;
-	t=1796604110; bh=lrxug+wv4NUr7qmKRBeRWrXsqggVRQUYHyLAzNTA9/0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=UyVp76eXjvCMP3c7/B9a7s8pN+7MTItSuTo7/jyh83PibXfWXcekifeHOOaqTh8qR
-	 N3yQ9WpF2UsnuomNNLHJq4rq9hxvCaSy4xLjg8IRRhtVnQWh/pU4/jdspswYQshZqk
-	 ROXe95B8uT7dYsqy3yJhQdFeXhfwCtdGs8W+6BBdO0eKx4SB4yi/U1Urft/2ah9wUy
-	 QFEQJlI3HXosXdAzFFGWhdJGcFjOqy1ildbosmmMWM8FbIBBRM7BjYdP4kXczhWNBu
-	 1Q+J64xgs6hyLM1fwas86fSmF82imcDDCuRu5kG7EJ1Xq3IcK98mQH0JVrwqSk0YdB
-	 Rmc7AnMY1AG0g==
-Message-ID: <9bafd781-0be6-48c9-935c-bba06214139f@mleia.com>
-Date: Mon, 7 Dec 2026 02:41:48 +0200
+	Mon, 07 Dec 2026 00:54:39 +0000
+Received: by mail-pj1-x1036.google.com with SMTP id 98e67ed59e1d1-3b3fb193c03so1489268a91.2
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 06 Dec 2026 16:54:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796604876; x=1797209676; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PluSXD6pfmAK2MlNTEqI+/6EnvPeUzLJwWTm7yRpfhs=;
+        b=g3x0Yu2t+pvuMT86AG+M2Eek9l1xjtORdXCzBEyqbkMagx8YM93xERtf6OhVOhgHg8
+         RwIfd4akH5u3t51mHAWIkB3JtHaB7dPD8TgLea0E/ZJY1u709YrGWtXBrU5JTpBNmxc5
+         QwDDKEM+jn2rZoc40EBHGX6RAAlyFxOKJSNmUFHv8q4jtrNA2U7PrL5wFniy6WNbP+50
+         I9zU4TgYIzHE/Vl1IeARW8wx7YtQhLkEa8fwWaoUFxjK53d2TIlmL8qkMOcPtjwl4ZjX
+         UPW510NCJhEyndn2QgVxuibvlrLWorUivveK6AvSOXYyyCUV2r/zs9xNMsAsLyg32URS
+         F3hA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796604876; x=1797209676;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PluSXD6pfmAK2MlNTEqI+/6EnvPeUzLJwWTm7yRpfhs=;
+        b=RZrz2yETenUg8r7SvVoMkz39/OFMYqLAkf8AZIiWeoVm5fNuKR7GqzgMd7tuDlz9Xc
+         IHMbaUepivAZpMJUn0hqvecF1UMro+NHdaXWizLBWFURJAyQv2gAsLAj7cwjqoPcCc9J
+         UqEaQWujyryJtInfjTSNEYDvzAFrWL4L5ZANclSOMYN1P84oVAamnsII2gcPUsiMLvgn
+         VnJHth3MxK4XFSdM15V8g8Zs5wtP/4ol1IieywJdFjsb9vMbE8gOnKGmHT/XCGzNy5Fr
+         gl66ZLfCCVN7UL3Xhcruas6+fZrlO8ZKyJBjlUH8l4SkqbSKIfdZKAi3Ukw0dXJs4+qE
+         HmlQ==
+X-Forwarded-Encrypted: i=1; AL+hErGjLoVWR8fONPIBnD/I2hxtS/rLPtCTgmEUDcXnM5AJvZljhkOE/hpg8Hs36m1kcI9Rk8h+crBFYE0jwhz5z0c6@lists.infradead.org
+X-Gm-Message-State: AB4q+uHixbLVw9iNc5Qqo4tInxd3YNUlWWo0/gc+uLeXgYQpjHxLFVGi
+	cVGxcyk+ukybkObGUOqQRHYls4c+EOz5Mqra9+XyCaa0zwIDRcGtl8W4
+X-Gm-Gg: AZFdTZf0qG8uECk1gmcNb084ABSF9gwQeJGpyWmqQ04x5SBPxSJqAdPDW7JCH0Wk1Br
+	73SmlPMW6wKpMEdC+SQQYmxz+nipKmcvFi6baaAzVPr7YZ1mUir7fvx7D32EN7FMA+rRS9d3qD+
+	ZspT0eSexmxfBsN79IBva8kKr0qVXXkmAQY33kevQ4N0Um/Ggj8b4hnen6Mn9YbTss7gVvW20Xb
+	qBkEzxIEuY/ABZsAWC9bNf6XlxwzURJqtlqK1fSl9OytUcvOu7RCtqMwKWvO77Q2HC78fueN0rC
+	OrmFteWLvPGyNS35oc4ThNLqds1AHYJBZbEvH6E3aw4614zWZHflwpm24jP5kVGrMehF4jugBdp
+	kvNwE1sJLR8e7R2PBunuSpUF6KqJ+Q3u5J7Ifq8sBYOJ+a3A5HfQqUqDjioVnV11CQQPAjQ+0QI
+	14/caHmpw+acsRJzoF33e5gJZHx0P4TZH1fsAU+MiMghEHjYX+TfHVpNJbQ+NyS1jS/cWP/FjpI
+	Bwkd/06i07u4gP/kcX8iE749eIrCes/R7nqDV3jc1t5ZZWs9HIsWaFD4dOXPCl19AVmTTUf4y6T
+	+b9/ptQMNHIgqWywNtwKSwyoUuLlXtNiNK13TzD/t/2ia/TUQlDhLrBU6Wpe1f1Qp1QZfRz/trg
+	lJPAEYmt/dj/r+Qk=
+X-Received: by 2002:a17:90b:4987:b0:3b5:cf2c:be2 with SMTP id 98e67ed59e1d1-3b5e0622dc2mr7344693a91.28.1796604875553;
+        Sun, 06 Dec 2026 16:54:35 -0800 (PST)
+Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc35aecsm13721434a91.9.2026.12.06.16.54.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 16:54:35 -0800 (PST)
+From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+To: "Luck, Tony" <tony.luck@intel.com>
+Cc: Stefan Schaeckeler <sschaeck@cisco.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	linux-edac@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-aspeed@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] EDAC/aspeed: do not fail probe when ECC is disabled
+Date: Mon,  7 Dec 2026 08:53:54 +0800
+Message-ID: <20261207005355.2257138-1-ericyunlinchiang@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CH8PR11MB40343352584477366613868821FC4A2@CH8PR11MB403433.namprd11.prod.outlook.com>
+References: <20261204005637.2354401-1-ericyunlinchiang@gmail.com> <CH8PR11MB40343352584477366613868821FC4A2@CH8PR11MB403433.namprd11.prod.outlook.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] net: ethernet: replace GPLv2 license headers with
- SPDX-License-Identifier
-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
- Paolo Abeni <pabeni@redhat.com>, bui duc phuc <phucduc.bui@gmail.com>,
- Li Youhong <liyouhong@kylinos.cn>, Frank Li <Frank.Li@nxp.com>,
- Andrew Lunn <andrew@lunn.ch>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Jakub Kicinski <kuba@kernel.org>, Rosen Penev <rosenp@gmail.com>,
- Marek Vasut <marex@nabladev.com>, Bjorn Helgaas <bhelgaas@google.com>,
- Takashi Sakamoto <o-takashi@sakamocchi.jp>,
- Danilo Krummrich <dakr@kernel.org>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig_=28The_Capable_Hub=29?=
- <u.kleine-koenig@baylibre.com>, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
- linux-stm32@st-md-mailman.stormreply.com
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>,
- Marcin Wojtas <marcin.s.wojtas@gmail.com>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Simon Horman <horms@kernel.org>
-References: <20261206222830.341855-1-enelsonmoore@gmail.com>
-From: Vladimir Zapolskiy <vz@mleia.com>
-In-Reply-To: <20261206222830.341855-1-enelsonmoore@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.8.0 (BSD) ) MR-49551924 
-X-CRM114-CacheID: sfid-20261207_004150_848630_DB113712 
-X-CRM114-Status: UNSURE (   9.29  )
-X-CRM114-Notice: Please train this message. 
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_004150_848630_DB113712 
-X-CRM114-Status: UNSURE (   9.86  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261206_165438_280934_A8A49332 
+X-CRM114-Status: GOOD (  13.26  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -103,46 +108,39 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/7/26 00:27, Ethan Nelson-Moore wrote:
-> Many Ethernet-related files in contain GPLv2 boilerplate text in their
-> header comments. Replace this text with SPDX-License-Identifier
-> comments. Also take the opportunity to remove the file path from the
-> header of one file, which is bad form, and fix a small formatting issue.
-> 
-> These changes were largely scripted.
-> 
-> Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-> ---
->   drivers/net/ethernet/allwinner/sun4i-emac.c         | 5 +----
->   drivers/net/ethernet/allwinner/sun4i-emac.h         | 5 +----
->   drivers/net/ethernet/freescale/fec_mpc52xx.c        | 6 +-----
->   drivers/net/ethernet/freescale/fec_mpc52xx.h        | 8 ++------
->   drivers/net/ethernet/freescale/fec_mpc52xx_phy.c    | 5 +----
->   drivers/net/ethernet/freescale/xgmac_mdio.c         | 5 +----
->   drivers/net/ethernet/marvell/mvmdio.c               | 5 +----
->   drivers/net/ethernet/marvell/mvneta.c               | 5 +----
->   drivers/net/ethernet/marvell/mvneta_bm.c            | 5 +----
->   drivers/net/ethernet/marvell/mvneta_bm.h            | 5 +----
->   drivers/net/ethernet/moxa/moxart_ether.c            | 5 +----
->   drivers/net/ethernet/moxa/moxart_ether.h            | 5 +----
->   drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c | 5 +----
->   drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c | 5 +----
+On Fri, Dec 04, 2026 at 04:05:36PM +0000, Luck, Tony wrote:
+> What's the use of an EDAC driver on a system that doesn't have ECC enabled?
 
-Acked-by: Vladimir Zapolskiy <vz@mleia.com> # NXP LPC18xx
+None, and the v2 changelog should have said that this patch keeps it
+so: without ECC the driver still does not bind, and it still logs why
+("ECC mode is not configured in u-boot"), at info level instead of
+error. What changes is the return code. The driver core reports -EPERM
+as "probe with driver aspeed-edac failed with error -1"; -ENODEV only
+gets a dev_dbg (drivers/base/dd.c, really_probe()). Returning -ENODEV
+with an info message is what i5100_edac and synopsys_edac do when ECC
+is off ("ECC not enabled", KERN_INFO). altera_edac returns -ENODEV too
+but logs at KERN_ERR, so the message can stay at dev_err if you prefer
+the check to stay loud.
 
->   include/linux/davinci_emac.h                        | 7 +++----
->   15 files changed, 18 insertions(+), 63 deletions(-)
-> 
+The driver is probed at all because the sdram node in aspeed-g6.dtsi
+has no status property, and no AST2600 dts in mainline overrides it,
+while aspeed_g5_defconfig (which also builds AST2600, MACH_ASPEED_G6=y)
+has EDAC_ASPEED=y. The AST2500 node is status = "disabled".
 
--- 
-Best wishes,
-Vladimir
+The other way would be to disable the node in aspeed-g6.dtsi and let
+ECC boards enable it. That leaves the driver alone, but ECC boards
+would need a dts change to keep EDAC, and an old dtb would still probe
+it.
+
+Which would you take: this patch, this patch with the message kept at
+dev_err, or the dtsi change? I'll do that in v3, with the reason in the
+changelog.
 
