@@ -2,65 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56485606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 23:42:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B41BF606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 23:42:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=48xdJyHS;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=QGngbR7p
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OMKo/ki3;
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=JN9tUx/D
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=PZvfKwMJGHeLW+R6a0kDadVRa4zB+IDqsIktFRVuneI=; b=48xdJyHSx4XIFe
-	LxbOMM3pt2VSpFW37lb8B+fKtDb7IlajViu8dftftT7ML9oZEA6+sZ/GbbGfa1RLwjStSzLXrRsSz
-	Mo3kd+kqoiQfbkuMBPBTvhUFfX+1d5fDEukEyyOk+ObdBIjjzgjVkQ7lpKhzcyiIljL29w05kKbqp
-	NX/gGbZ+Gx3p+l4dtVmMGvR6jqV5NXrKd6pg/XoV+MquFE6MY8zvOVXVYs4Q8LMMer/EWwRh3AJDA
-	qxc/zx5xOFd1ZKcMK0KmCxlASFfgCAehDA/ojYmyosL2+i80VxfE+HBSuFVZ/OjV0TM6C9XZqueUq
-	0ffQWG95Gj2HluCiKbzQ==;
+	List-Owner; bh=/W0n49cgjxck6+8nLLG5bvR9C/cg2KVRk/+kArkFhLA=; b=OMKo/ki3K1edEz
+	JcC5Wbx3xlzcyeAEglhUUmVW6RF/+4IFvTxDQiSlDiGV4wtOs7ewFl50ZP4B0VpaUPhOoTNXPzozG
+	3BExCnd2xwZEmdH/lTehXlubpVLQfFcEcrCQ5/5peSXU6G9Ngx5uH753xaqbvHQsYFssBGCmJ+pIG
+	ushzqLSwE2As0oGnf/oUjn318ZGgjwuJbr6GKmMGA1dwJxmBwdWcFEdBX7UEhyPneqb3w4oH1KUU1
+	6ygyUZkOXIeO3EPVYqHJqPshW7m9UuVZJEcBeLUrfgr8bxh8Fsz6S6XN1Ac2cuPaMK68Kd/rrOCw1
+	A166UphL0IjV2LQdUsTQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaiLJ-00000007kmd-2TZa;
-	Mon, 07 Dec 2026 23:42:01 +0000
+	id 1xaiLO-00000007kzv-2scV;
+	Mon, 07 Dec 2026 23:42:06 +0000
 Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaiL9-00000007kcu-3ykZ;
-	Mon, 07 Dec 2026 23:41:53 +0000
+	id 1xaiLB-00000007kdW-06ir;
+	Mon, 07 Dec 2026 23:41:55 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
 	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=PZvfKwMJGHeLW+R6a0kDadVRa4zB+IDqsIktFRVuneI=; b=QGngbR7pyGFVjqVGyHxmv2U9ed
-	lHzHbFE2ExjDhwABBfHRyhvZG3I0PcIh/OhFK6jzTgegk8lcEHnpkzZZjA1tZya8VOOwQD4z9okLd
-	Cd8mSuzpwHYP3HdHwM88cAYZNXIkaLWmMpgnaBCRhwtf0dEFViV19/u+fGmplBev7GnPDEw0D9QfQ
-	bV3zGUXEkH5Gkhqn6tiWxuHeTJv05RBUC3JiswJvyLfVuGgjN9GK0/M998lqVBOBMzzdveAMdsISC
-	ZMxB8HeYUn5Dzbu2468QNaKcdlA6Otd5lRl//eYSlUZtoLHGRxrI3BeQ67wDjFbESmqMpR7NLZC7Y
-	vCBVZVqw==;
+	bh=/W0n49cgjxck6+8nLLG5bvR9C/cg2KVRk/+kArkFhLA=; b=JN9tUx/DnzrSJCo0TrSDlGwi4I
+	MIVdWNtAbi+4L0rxyWD3jQEzwFzRUvkyuoIswbsehwrrFLIyYTWEQAZR8wCumbpyYW/Y/LIC4Za17
+	wW92q9AkU+TGjZ/tYh76BnOsER08Z2vD+7ZKYhoZwjU2TULZlkMGvvyXnOuTXQ21vdx2+vvYRN5J2
+	puTkw4a9esQIlsY72xjS6IXuJ7BOku0t7rHOMB57dJ6UaAlE5X7mhZ0vYZ6Ax+L03ZBnjCJUitRS8
+	tQypHG9wnedILKd1TWDJODkjbSbw+lYsEwPDG02T+0PjNT8A5s2mAlWYCKkDWHrfTi5is+jlrRj8I
+	YsO82VCA==;
 From: Heiko Stuebner <heiko@sntech.de>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Igor Velkov <iav@iav.lv>
+To: linux-rockchip@lists.infradead.org,
+	Abduwaris Nurmemet <daabu@qq.com>
 Cc: Heiko Stuebner <heiko@sntech.de>,
+	Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
 	devicetree@vger.kernel.org,
-	Artem Shimko <a.shimko.dev@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: rockchip: Add the watchdog reset to RK3399
-Date: Tue,  8 Dec 2026 00:41:26 +0100
-Message-ID: <179668688576.2247511.4715662974868078569.b4-ty@b4>
+	linux-kernel@vger.kernel.org,
+	Chiyuki Akatsuki <thesnowfield@sakurapi.org>
+Subject: Re: [PATCH v2] arm64: dts: rockchip: fix SDIO Wi-Fi on the Sakura Pi RK3308B
+Date: Tue,  8 Dec 2026 00:41:22 +0100
+Message-ID: <179668688580.2247511.5688516650119709749.b4-ty@b4>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261027-rk3399-wdt-reset-v1-1-de9615abb0ec@iav.lv>
-References: <20261027-rk3399-wdt-reset-v1-1-de9615abb0ec@iav.lv>
+In-Reply-To: <tencent_8CBF26AEE0A30976D669C6FF243C03645907@qq.com>
+References: <tencent_8CBF26AEE0A30976D669C6FF243C03645907@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_154151_993173_52470CB5 
-X-CRM114-Status: GOOD (  11.36  )
+X-CRM114-CacheID: sfid-20261207_154153_098079_2FA40CB2 
+X-CRM114-Status: GOOD (  10.30  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -80,20 +79,25 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Tue, 27 Oct 2026 02:20:40 +0200, Igor Velkov wrote:
-> The RK3399 watchdog at 0xff848000 is reset by SRST_P_WDT0 (bit 5 of
-> CRU_SOFTRST_CON20), but its node has no resets property. Its clock is
-> gated from SECURE_GRF_SOC_CON3[8], out of reach for Linux, so without
-> the reset dw_wdt_stop() can only set WDOG_HW_RUNNING and the watchdog
-> keeps counting through s2idle: on a Kobol Helios64 and a ROCK Pi 4A,
-> s2idle longer than the watchdog timeout ends in a watchdog reset.
+On Sun, 29 Nov 2026 17:14:38 +0800, Abduwaris Nurmemet wrote:
+> The AP6255 (BCM43455) SDIO Wi-Fi module is wired to VCCIO4, which this
+> board supplies with 1.8 V.  VCCIO3 (eMMC and SPI flash I/O) is also
+> 1.8 V, while VCCIO0, VCCIO1, VCCIO2 and VCCIO5 run at 3.3 V.
+> 
+> Describe those rails on the io-domains node so that the rockchip-iodomain
+> driver programs GRF_SOC_CON0 for the voltages the board actually uses,
+> and add the matching vqmmc-supply to the SDIO controller.  Without this
+> the SoC configures its SDIO pads for a 3.3 V I/O domain although the
+> module runs at 1.8 V; the resulting drive and slew mismatch makes the bus
+> unreliable, and the card either fails to enumerate (mmc2: error -84) or
+> only links up at a very low clock rate.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: rockchip: Add the watchdog reset to RK3399
-      commit: df58e045be9dcdd5a51c2ebdf93d5146410bcbd5
+[1/1] arm64: dts: rockchip: fix SDIO Wi-Fi on the Sakura Pi RK3308B
+      commit: c0356bf9c11851eb22ad1885221012cd36041ae6
 
 Best regards,
 -- 
