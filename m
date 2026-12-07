@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C15E606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 20:12:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C5FF606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 20:12:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HVVGNYEz;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lk6eTPUm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1CwVWQ8P;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyAQLV/w
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,57 +14,57 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=OEk2VtONIz4mgxjAIGoj/R1GdVQM2+wM2+uRtJtBmTQ=; b=HVVGNYEzmU1nP2GDEnjs7VYxKE
-	5ZeTmmJzy5yhYfyDpYiBnlFMKqo/4EXJxtBEUSVhYQsM5gKetyfF5nbEk4shYCIaKzIEhGdNbGaWY
-	2XmvEe/VyblqsIWt6oXQKVw+cC0OvzG2Q1arfT12aKEAhHURN2R3Xq9AVMoMiGzGlmxTZvkyAzCQ+
-	3IdC9Qawuo758OcOd3Z7dOzgvY8guVY+bjrB632f3HCEz06eERIncj+a1xXIlbtPHsKK6ojovUwff
-	CN0T+y6HY8rqR9egDP6DJ/STRR6dEIl14D2Wa/BTzmuEL5lrCHs8tx1/o3vuM7KTthG9lkDzKmG6j
-	UGCX86VA==;
+	bh=wIi5Bx+XlVNTeWLI7TXylrCHKACC9AzgROjaX/g8pYk=; b=1CwVWQ8Ph52sYdKtUrU8t5cO9x
+	gG4XxgginPgW+hJRUh3veJbEeX+rdzjR7fZjzoIXuCDh5UhdLy0NiSvPkuPXTrLaDMzELvzZh7DTC
+	LTBjo/sjyM7tM0ADdYobl4d0zCemeNmgmF+1ufUsFUNnr/RDEAhR4b+aL/ISuMQgKW4B0xiOvOQmc
+	TssvUm88oyqKuxkmJsRB3+DdQ4xA6GYyGf4K1Y9uIiOgt9RpcafnTr4XkFktPMJNRFCd0Rqv9cFc5
+	MUy6YUfwF2Tew8XdHUujYzjQ8fhg91aOh5VOdj23P38Z6Npp+jy9RJGeIyYahrnFRnYeXFURSfYUr
+	bsXO4MfA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaf40-00000007AzY-2Jz2;
-	Mon, 07 Dec 2026 20:11:56 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xaf4V-00000007BAJ-2vRO;
+	Mon, 07 Dec 2026 20:12:27 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaf3z-00000007Ayr-0Fdi
+	id 1xaf4P-00000007B7S-3pbc
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 20:11:55 +0000
+	Mon, 07 Dec 2026 20:12:22 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CAADB4372A;
-	Mon,  7 Dec 2026 20:11:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F3311F00936;
-	Mon,  7 Dec 2026 20:11:54 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4531A62040;
+	Mon,  7 Dec 2026 20:12:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B16F11F00936;
+	Mon,  7 Dec 2026 20:12:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796674314;
-	bh=OEk2VtONIz4mgxjAIGoj/R1GdVQM2+wM2+uRtJtBmTQ=;
+	s=k20260515; t=1796674341;
+	bh=wIi5Bx+XlVNTeWLI7TXylrCHKACC9AzgROjaX/g8pYk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Lk6eTPUmgQXT/DeSUj3i43ivdUEnjPMLj3KJKcEUevYm94h+vvWQyfvydptoHsN58
-	 7tRpUpTlsMYd00urgXl2fct3jtCPOfHWUMJZW3zA/CLhUIKcowLm4n1ozz020jDjEd
-	 d+ElOwHXCPf92TusKgL55sd/kWaifHf/UbmStiOBTfxdCn1IkQEC1KpDECC2fSZURx
-	 iysvh3Guu4+iF0zKt5xEWm4vp5v/lV2ohOndd57H1xGIKFbJpY6x+9rdpPHs0jvsG5
-	 PwAEFA7tbMf1BQYu+jp7W+KiQ5ay1zpr7y6oj4FJhh0i3xRw69T0D5Ma/subfjkSyJ
-	 Yhpk87gfeR4lA==
-Date: Mon, 7 Dec 2026 14:11:52 -0600
+	b=TyAQLV/wxRZnTaFnJXxkdyZUHhmy1JWGGH/RaazBp3Sp0UXGF3fOakxSM6LziAHkH
+	 GOidW3coZaeXXk98IjvfG9wDgDOELV1bpQI9UV73QePFT55G6YYr6xHtBLTOjaIQnW
+	 DarDBuPVEPLXp9kWXXsFP7+HsqcoUAtB+5i6127808xmqnFqlO6DFl+8F4m42tzHtx
+	 aZXfU1g3p59LI/JmcSD+Et4mlP7FCffbRsuuR8yX/Q6xh1xY+tEBbZrMoYC2n1Bnij
+	 JZDpEHwcU+e9SEBvRKx7ZfR7cWPd8la5pfyzaBAuC8eRTwQDDPYLKAdEuUqftZEWpm
+	 2y15+pt5AsWWA==
+Date: Mon, 7 Dec 2026 14:12:18 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
 To: Rajan Yadav <rajanyadav0307@gmail.com>
-Cc: linux-sunxi@lists.linux.dev, Andre Przywara <andre.przywara@arm.com>,
+Cc: Andre Przywara <andre.przywara@arm.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org,
 	Paul Kocialkowski <paulk@sys-base.io>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Maxime Ripard <mripard@kernel.org>, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Chen-Yu Tsai <wens@kernel.org>,
+	linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	Samuel Holland <samuel@sholland.org>, linux-kernel@vger.kernel.org,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 1/4] dt-bindings: vendor-prefixes: Add KickPi
-Message-ID: <179667431191.3012506.8363679453042478781.robh@kernel.org>
+	Chen-Yu Tsai <wens@kernel.org>
+Subject: Re: [PATCH v2 2/4] dt-bindings: arm: sunxi: Add KickPi K5C
+Message-ID: <179667433804.3016786.6977060993961930314.robh@kernel.org>
 References: <20261128-k5c-dt-v1-v2-0-eac2647049cd@gmail.com>
- <20261128-k5c-dt-v1-v2-1-eac2647049cd@gmail.com>
+ <20261128-k5c-dt-v1-v2-2-eac2647049cd@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261128-k5c-dt-v1-v2-1-eac2647049cd@gmail.com>
+In-Reply-To: <20261128-k5c-dt-v1-v2-2-eac2647049cd@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,28 +84,24 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 28 Nov 2026 17:32:55 -0600, Rajan Yadav wrote:
-> KickPi K5C with Allwinner A133 SoC is made by
-> Shenzhen Kickpi Digital Technology Co., Ltd.
-> Add a vendor prefix for them.
+On Sat, 28 Nov 2026 17:32:56 -0600, Rajan Yadav wrote:
+> KickPi K5C is a Single Board Computer with Allwinner A133 SoC.
+> Add its compatible.
 > 
-> Link: https://www.kickpi.com/
 > Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
 > ---
 > Changes in v2:
 > - rebased on next-20261127
 > - moved AI note from commit message below "---" line
-> - the trademark sentence dropped
-> - the subject shortened
 > 
-> Anthropic's Claude Code (Opus 5.5) added the 2 YAML lines in v1.
+> Anthropic's Claude Code (Opus 5.5) added the 5 YAML lines in v1.
 > For v2 it rebased the patch onto next-20261127 and ran checkpatch,
 > dt_binding_check and dtbs_check.
 > I reviewed the code line by line, ensuring correctness and purpose
 > of change.
 > ---
->  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
->  1 file changed, 2 insertions(+)
+>  Documentation/devicetree/bindings/arm/sunxi.yaml | 5 +++++
+>  1 file changed, 5 insertions(+)
 > 
 
 Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
