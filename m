@@ -2,107 +2,127 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4266606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 08:20:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF5BD606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 08:24:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zFkbTgOi;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTP4Dm+s
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zSiySILv;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=NH9ZLnvV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=TSOzhGM00lt7DVig2s850sk7VY/5nl81MWEhOSYXrZY=; b=zFkbTgOiKfbAZc7eJdgdevhBHP
-	OKeloutde2tGz1hp/SxgkghrUIa6yUypQt1VxbUYMd5RNSSMaCCMqisABYwpJsFj5Vmk+C3YxHIhU
-	uDIxqyNUi8gI5FBrGhxMjTMtm+C4bC1smnqJbs65O/G1WkYEmjeEhblaYKjEnwyFr1FSgXB5QsE4T
-	EF5fFZeP2/Mmeojy6Uabw00CRxkIWUaoXzp9An6pE52ieQ3SpDjajvwfLYHYhHIjDQXsaz2pDbh/f
-	DHC2O9+mR0qm4e4H+aP22BOKJ1iNtrts5DDklrsXrSg/wh9sQY0cJux2g7W24p1aV9Kn6flUFIjpP
-	uCS1jYxw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=2VlnIuNHoXsSOWVsEKuwXNitsx52Ad4lmyXXuunj9OM=; b=zSiySILvIhG2Tn
+	vUJ9wkrvSB9cULURgfVwpXXDunVOgmb5vJjOHETmEr1sm6+u+zKnSNYRf7PiywDEbKiSkg7Io5QVX
+	d0CZLBolC+/FSSJ2W6S31Bbdl2maY1o/LfuswQfw8B4xn/9W2oqEcZuEu+QgIjzZGnfrJppH3HEuG
+	Jbb6snfwZrknhhGryEQITlw3L+tg/afaRjhEj4X+S/1IK/HTVCavQ9623HWGxf1V9P0U5E73yBo8Q
+	zH/U25fZxLqx29rOJ5fj5fGwJ1OhWza6AvVGCnJzYLXCe7OkxmU9qD8uCLARsu1McrLYlsn+IG5bx
+	MsZOKvrS6FQYmVExaPHQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaTxs-00000004tl3-2RUW;
-	Mon, 07 Dec 2026 08:20:52 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xaU14-00000004uAi-0aOf;
+	Mon, 07 Dec 2026 08:24:10 +0000
+Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaTxr-00000004tkq-3cjU
+	id 1xaU0y-00000004u9h-3NSp
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 08:20:51 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9C4594140E;
-	Mon,  7 Dec 2026 08:20:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D9741F00A18;
-	Mon,  7 Dec 2026 08:20:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796631651;
-	bh=TSOzhGM00lt7DVig2s850sk7VY/5nl81MWEhOSYXrZY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=dTP4Dm+sdQkIBN/s4RL8PyAf7X10DYQXTvaxEqXFDJn30R0k//rPIGtHgQI3BIKWe
-	 EAPvNlYYiYpRkdaaSX5Dp/kpPS0Y17N1bT/cLQfWzre8seXaa6CVfpzIGT3WpVToA7
-	 sgn2WuQK/NHDRqBnowTsH56XLsHzlYoCQe8KR5sagMhd7pcGFusgzalnLf2kT/iUru
-	 3bt87wymRaqW0QNoXSMpPUXfCk4Nvh32fVL6HHodthklV6BKPCfU9di2cMltZspISX
-	 uI0Ire8BlfNHDDTkWEugTJCTRcPGT4ytVAwQEM5HYLbybcge3qhvdhvwPrwgzaB+hf
-	 r12dKd5F6PfKA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xaTxo-000000081Fw-41Pw;
-	Mon, 07 Dec 2026 08:20:49 +0000
-Date: Mon, 07 Dec 2026 08:20:48 +0000
-Message-ID: <86jyllwlgf.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Justin He <Justin.He@arm.com>
-Cc: Wei Lin Chang <WeiLin.Chang@arm.com>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	nd <nd@arm.com>,
-	Joey Gouly <Joey.Gouly@arm.com>,
-	Steffen Eiden
-	<seiden@linux.ibm.com>,
-	Suzuki Poulose <Suzuki.Poulose@arm.com>,
-	Zenghui Yu
-	<yuzenghui@huawei.com>,
-	Catalin Marinas <Catalin.Marinas@arm.com>,
-	Will
- Deacon <will@kernel.org>,
-	Mark Rutland <Mark.Rutland@arm.com>,
-	Paolo Bonzini
-	<pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan
-	<shuah@kernel.org>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Lorenzo
- Stoakes <ljs@kernel.org>,
-	Dan Carpenter <dan@pereq.eu>,
-	Yao Yuan
-	<yaoyuan@linux.alibaba.com>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>,
-	"kvmarm@lists.linux.dev"
-	<kvmarm@lists.linux.dev>,
-	"linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH v3 1/2] KVM: arm64: Don't load hardware vCPU state before first run
-In-Reply-To: <AS2PR08MB97865C5B146B6474A85C7CD4F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
-References: <20261206031105.497206-1-justin.he@arm.com>
-	<20261206031105.497206-2-justin.he@arm.com>
-	<oqqh3xwyszpkern4hrpvrl6ydcl2c7sncito4p3c27smv5wvis@547m3aowjrbi>
-	<AS2PR08MB97865C5B146B6474A85C7CD4F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	Mon, 07 Dec 2026 08:24:08 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=F9Its9AJxfkthYeipFwtMBGbif4d90ez1ZzcuidWKbUzqEIekdAgV9V2Rh56OoGb1sVw32g12Wk+9OgEEIe98J9XTugrTKif0wJ0FTOl5sZtnP2ICuZBn0fhlFROaMMJGwOvaZTYlQlaI3P828j9VsTsFs5N53c43I2oVWaOlg0wtRAtlZ7dspSVEVVcR0DiqfHMWKOE2tRpQVgMRkA2o2RNrFr/OVKz/LUw09SuXPE15X305E/F3jpntHb1f/sIpEGvlJEEaBiQui60JM+do/3PBJfQigm4538YPQj6tCgqWVfNRnISU1l/HLl+UmHQxWYnBuyazuNt9rW/PhfOqw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2VlnIuNHoXsSOWVsEKuwXNitsx52Ad4lmyXXuunj9OM=;
+ b=QhJgur2JOdYVFKjpiaG2qtFVsiIKcor4kZaeLjpi6mh7NIS7ab+F2I2J/jpf0XvOnndJwI4giVcSM40g5KJzS3Zksnzqjh56s6mXrSuMBBNz0CPfsqHoX1BDP3uL3X54Arz1wovVo9H4SRR7DHTBD4qkPLkK+xcQ2sNR3qLc6NG9W6zfuwOhDQKLhUpE0Fo7qJnZCPXY5oqlfDroyOvFQm2jbZwyCKO/KrqUeFt5pS45qIyseLaU1BL3njPzzaF4aKnqCZf7UnrvyHUYq0l5sPlH7EGPwGasTf5J4Ii7X0wDeabGC8JOo6cFfqPV3AQqhnlBkoTKqL0GGYPGYPvgMg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.59) smtp.rcpttodomain=bootlin.com smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2VlnIuNHoXsSOWVsEKuwXNitsx52Ad4lmyXXuunj9OM=;
+ b=NH9ZLnvVvbVBpKtJt7rp+cPEruB0h+uWBVzhkJbFEKoBiMofBpptKfxJ22I5HDUBqoEG1Qf/zNamV5eaJPZpTDdXdNzcn+gA05kKQg78BJPWZt/eAeRF44Um0rePNx/Y5RG5ORQ5TYfp+H4v/Us0J5+Bf8JesOyeWo3Bo0Hy2Ui0V2i6EmHzfWvAYQ3H6HQEOCdwP/Y9YTOLe7nDKXiWOhK1sgIgByoBSFvkA8yJWJrmZ/jmH7fNfzjyAde4NZ4d6Mnm16z+iqaRPZsZQtQJzASLMV0xhskEE6boP1XJV0HyE+QW2IPRGhisCG+BNk8tjMgkevNNVU3XbgXBsUADsQ==
+Received: from PR1P264CA0153.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:346::16)
+ by AS8PR10MB7043.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:5aa::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Mon, 7 Dec 2026
+ 08:23:54 +0000
+Received: from MAD0EPF000008BF.eurprd04.prod.outlook.com
+ (2603:10a6:102:346:cafe::2c) by PR1P264CA0153.outlook.office365.com
+ (2603:10a6:102:346::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
+ Dec 2026 08:23:54 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ MAD0EPF000008BF.mail.protection.outlook.com (10.167.241.168) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.3 via Frontend Transport; Mon, 7 Dec 2026 08:23:54 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 7 Dec
+ 2026 09:25:02 +0100
+Received: from [10.48.87.222] (10.48.87.222) by STKDAG1NODE2.st.com
+ (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 7 Dec
+ 2026 09:23:52 +0100
+Message-ID: <6198ce5f-f25c-4d69-9fdd-f0d2faa28805@foss.st.com>
+Date: Mon, 7 Dec 2026 09:23:52 +0100
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: Justin.He@arm.com, WeiLin.Chang@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, nd@arm.com, Joey.Gouly@arm.com, seiden@linux.ibm.com, Suzuki.Poulose@arm.com, yuzenghui@huawei.com, Catalin.Marinas@arm.com, will@kernel.org, Mark.Rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, Sascha.Bischoff@arm.com, ljs@kernel.org, dan@pereq.eu, yaoyuan@linux.alibaba.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [Linux-stm32] [PATCH] arm64: dts: st: fix ethernet2 PHY reset
+ deassert delay on stm32mp257f-ev1
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	"Alexandre Torgue" <alexandre.torgue@foss.st.com>, Christophe Roullier
+	<christophe.roullier@foss.st.com>, Marek Vasut <marex@denx.de>, Andrew Lunn
+	<andrew@lunn.ch>
+CC: =?UTF-8?Q?K=C3=B6ry_Maincent?= <kory.maincent@bootlin.com>,
+	<thomas.petazzoni@bootlin.com>, <devicetree@vger.kernel.org>,
+	<linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+References: <20261206085434.77855-1-maxime.chevallier@bootlin.com>
+Content-Language: en-US
+From: Amelie Delaunay <amelie.delaunay@foss.st.com>
+In-Reply-To: <20261206085434.77855-1-maxime.chevallier@bootlin.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MAD0EPF000008BF:EE_|AS8PR10MB7043:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7acfcde7-1037-44d2-5eea-08df543b6e66
+X-LD-Processed: 75e027c9-20d5-47d5-b82f-77d7cd041e8f,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|23010399003|36860700016|7416014|376014|1800799024|11063799006|6133799003|18002099003|22082099003|13003099007|10067099003|56012099006|261022075727099003|261022105027099003|261021135927099003|261026140227099003|261026121527099003|261028144727099003|261021121427099003|261102123227099003|261021123027099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: JFUvngpJ0s4E0ik8VMWmMwnei2ew28GCzooBgPPT78ugC7aPV3fNWRI4Flcq4gZUhd13IcMSpUeWNndYbyr2x0tF8YPacx/Lz8QhgSOHSXYcUtvbJAGgagbuFkvs4R3Iz8YXW5VL4JO1bknLj8bOU+FOuejANP6WJHIwbODgs1VPBujHzEdBGR0vEVvcd3Q6KCfg2oUWmsCI5rRppBuaKx9tScD8ZDWu4Q2WHiEU4H5mjb5cyo6S5/z5OT3j7ImcUTgpvnvIo7twvWdh+L6ePRpREv04k4Xs4sGjm50reAguNtkjjzFon1yV4kv7GSmBgWUPQIQErCVnsynI1GWskhd/SsvY30TKv+m2mEGYMw1jH5YsBRT0iuzLpxxj8CWrc2Jm9fouQ0pzRppmIgdfIPYs/IpbbWYC3ms/mVhtwCnXnw82RIzD8u4+f7weWMnoNSOPz0+Xj8nAH3WwIAySX6gFl+RJ5xd/2iE5UvjyAx8e9ybm5Fr2lZNSZt0byQ2i89NCOshJIxFK3r8XmL/Rzq+hD8jHaYfcW7+WtJkzvASN9DNzZP61MsMFKYwRfxIp1syvnlaKn78puKHkmnf3IaCA50aSGZz/LE4mr6cjROTSNykXnIFMCbaqpJdQDmtfuz8Nf5mTOZpq0s/VbQ62MHkT9V2Uz0qdgCD/wRsJMkVq6Jcla5SYub11lEES3438aTyaY+GiXRQftI6/EB8taw==
+X-Forefront-Antispam-Report: CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(36860700016)(7416014)(376014)(1800799024)(11063799006)(6133799003)(18002099003)(22082099003)(13003099007)(10067099003)(56012099006)(261022075727099003)(261022105027099003)(261021135927099003)(261026140227099003)(261026121527099003)(261028144727099003)(261021121427099003)(261102123227099003)(261021123027099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: hR4+tZATSlzDGRvdmTWpNfjmYdNRr6qlzoKXmgPMP2Ec1/xJO/0swjUHiS4nUxrqkLiI4p8y77zF0tTQbu8mBrCytebw0OD6Eba9ILmUdaqq3uwAiC7bo9m6q6jZfdTvrf/h9IqHxz3Y8rx+Zp+JwP0nZG3Lobcq5iVO7fJYbUKZZyzJw3bA8VTP6/0hpuZgEcrZkL9D6rCTYWQmf+vmJShdLmD5oU+lZWmx1CC9OYr23H7Ze6+9xdPlJJkGDMK9Sshh7646tq+j24ck91EXvr8cHVhX/bxBiIH/2bXpJJm241yTpDjQ6KftWsDLaV+7c2FOFU3X1Ul7QA4d4RV95FU137y78HfttPWbBaJhQ8awEPykDR01N/wyis/73Zujnqpgv9JuhZl2bFKQT2P9lcCC752QtxXUiiK1iqwqY4wwfT478miERG9zPTCry43p
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 08:23:54.0803
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7acfcde7-1037-44d2-5eea-08df543b6e66
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource: MAD0EPF000008BF.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR10MB7043
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261207_002405_107484_E949A0D7 
+X-CRM114-Status: GOOD (  23.80  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,128 +133,68 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-23.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 07 Dec 2026 01:07:33 +0000,
-Justin He <Justin.He@arm.com> wrote:
+Hi Maxime,
+
+On 12/6/26 09:54, Maxime Chevallier wrote:
+> The 2 network interfaces on the stm32mp257f EV1 devkit have the same
+> characteristics. It's the same kind of MAC, and the same Realtek
+> RTL8211F PHY is used.
 > 
-> Hi Wei-Lin,
+> However ethernet1's PHY has a reset deassert delay of 80ms, whereas the
+> one on ethernet2 has only 300 microseconds, which is way too short.
+> The PHY needs more time to come out of reset.
 > 
-> Thanks for taking a look.
+> This causes some bad register values to be read at PHY bringup,
+> especially the PHY capabilities appear corrupted.
 > 
-> > -----Original Message-----
-> > From: Wei-Lin Chang <weilin.chang@arm.com>
-> > Sent: Monday, December 7, 2026 7:54 AM
-> > To: Justin He <Justin.He@arm.com>; Marc Zyngier <maz@kernel.org>; Oliver
-> > Upton <oupton@kernel.org>; Fuad Tabba <fuad.tabba@linux.dev>
-> > Cc: nd <nd@arm.com>; Joey Gouly <Joey.Gouly@arm.com>; Steffen Eiden
-> > <seiden@linux.ibm.com>; Suzuki Poulose <Suzuki.Poulose@arm.com>;
-> > Zenghui Yu <yuzenghui@huawei.com>; Catalin Marinas
-> > <Catalin.Marinas@arm.com>; Will Deacon <will@kernel.org>; Mark Rutland
-> > <Mark.Rutland@arm.com>; Paolo Bonzini <pbonzini@redhat.com>; Sean
-> > Christopherson <seanjc@google.com>; Shuah Khan <shuah@kernel.org>;
-> > Sascha Bischoff <Sascha.Bischoff@arm.com>; Lorenzo Stoakes
-> > <ljs@kernel.org>; Dan Carpenter <dan@pereq.eu>; Yao Yuan
-> > <yaoyuan@linux.alibaba.com>; linux-arm-kernel@lists.infradead.org;
-> > kvmarm@lists.linux.dev; linux-kernel@vger.kernel.org; kvm@vger.kernel.org;
-> > linux-kselftest@vger.kernel.org
-> > Subject: Re: [PATCH v3 1/2] KVM: arm64: Don't load hardware vCPU state
-> > before first run
-> > 
-> > On Sun, Dec 06, 2026 at 03:11:04AM +0000, Jia He wrote:
-> > > KVM_PRE_FAULT_MEMORY and KVM_SET_VCPU_EVENTS call vcpu_load()
-> > before
-> > > the first KVM_RUN, whereas arm64 only initialises sysreg_masks, trap
-> > > configuration, vncr_tlb and nested vGIC state on the first KVM_RUN in
-> > > kvm_arch_vcpu_run_pid_change().
-> > >
-> > > Running the full vcpu_load() path early reads unsanitised guest sysregs
-> > > and touches uninitialised nested state. For instance, if userspace
-> > > clears ID_AA64MMFR4_EL1.NV_frac to 0 (so vncr_tlb is never allocated),
-> > > sets HCR_EL2.NV=1 at EL1 and calls either ioctl, kvm_vcpu_load_hw_mmu()
-> > > queues KVM_REQ_MAP_L1_VNCR_EL2. The first KVM_RUN then
-> > dereferences a
-> > > NULL vncr_tlb in kvm_map_l1_vncr() with preemption disabled and
-> > > kvm->mmu_lock held for read:
-> > >
-> > >   [   73.636014] Unable to handle kernel NULL pointer dereference at virtual
-> > address 0000000000000078
-> > >   [   73.801972] pc : kvm_map_l1_vncr+0x48/0x2d0
-> > >   [   73.884820] Call trace:
-> > >   [   73.887253]  kvm_map_l1_vncr+0x48/0x2d0 (P)
-> > >   [   73.891422]  check_nested_vcpu_requests+0xb8/0x168
-> > >   [   73.896200]  check_vcpu_requests+0x2a0/0x428
-> > >   [   73.900458]  kvm_arch_vcpu_ioctl_run+0x2d8/0x6d8
-> > >   [   73.905062]  kvm_vcpu_ioctl+0x388/0xaf0
-> > >
-> > > Neither ioctl needs hardware vCPU state loaded before the first run.
-> > > kvm_arch_vcpu_pre_fault_memory() only populates &kvm->arch.mmu and
-> > only
-> > > needs generic vcpu_load() to set kvm_running_vcpu for dirty-ring
-> > > tracking. KVM_SET_VCPU_EVENTS has nothing to put before the first run,
-> > > and the first KVM_RUN loads the updated state.
-> > >
-> > > Skip the arch vcpu_load()/vcpu_put() callbacks until vcpu_has_run_once()
-> > > is true. In KVM_RUN, vcpu->pid is set under vcpu->mutex after
-> > > kvm_arch_vcpu_run_pid_change() succeeds and before vcpu_load(). Also
-> > > skip kvm_pmu_nested_transition() before the first run, otherwise
-> > > KVM_SET_VCPU_EVENTS injecting a nested exception calls
-> > > kvm_vcpu_pmu_restore_guest() while kvm_arch_vcpu_put() skips
-> > > kvm_vcpu_pmu_restore_host(), leaking VHE PMU EL0 counter filtering.
-> > >
-> > > With kvm_running_vcpu now set without VHE state on the CPU, an MMU
-> > > notifier triggered during pre-faulting (e.g. by concurrent or direct
-> > > reclaim) for another stage-2 MMU would cause VHE enter_vmid_context()/
-> > > exit_vmid_context() to save and load vcpu->arch.hw_mmu even though it
-> > > was never loaded. Use host_ctxt->__hyp_running_vcpu instead, matching
-> > > nVHE.
-> > >
-> > > Fixes: 34cfa9b3af17 ("KVM: arm64: Implement KVM_PRE_FAULT_MEMORY")
-> > > Fixes: 5651590be08a ("KVM: arm64: Load the vcpu in
-> > KVM_SET_VCPU_EVENTS")
-> > > Signed-off-by: Jia He <justin.he@arm.com>
-> > 
-> > [following v1's discussion]
-> > Just sharing:
-> > I don't really like this partial loading, e.g.
-> > kvm_running_vcpu != __hyp_running_vcpu does not look clean to me, but I
-> > struggle to find another way. I was thinking we could finalize the vCPU
-> > before the vcpu_load()s in the two ioctls but that doesn't seem to work
-> > as it gets hacky and affects API (because finalization can fail).
+> ethernet2's PHY reports 1000BaseX support, and no EEE available, whereas
+> it can do EEE but can't do fiber.
 > 
-> I agree, the split between kvm_running_vcpu and __hyp_running_vcpu on
-> VHE isn't graceful. I couldn't find a cleaner option either without
-> changing the generic KVM_PRE_FAULT_MEMORY path or breaking userspace
-> setup ordering - as you noted, finalizing early can fail and would
-> also block configuring ID regs, vGIC, PMU, or SVE after pre-faulting
-> and before the first KVM_RUN.
+> Bump the deassert delay to 80ms, like on ethernet1.
+> 
+> The value comes purely from the ethernet1 configuration, not from
+> datasheets. Looking at other DT files for boards with a similar PHY,
+> it's always in the order of 50 to 100ms, so this sounds about right and
+> is enough to get reliable readings from the PHY after reset.
+> 
+> This has been found while trying to test EEE on stm32mp2 while
+> implementing kselftests for this feature.
+> 
+> Fixes: e0fc47d897fb ("arm64: dts: st: enable Ethernet2 on stm32mp257f-ev1 board")
+> Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 
-On the other hand, we have a unique opportunity to avoid the papering
-over the issue:
+Thanks for your patch.
 
-- pre-faulting is brand new, and we can still break in as much as we
-  want (we can even take as long as we want to fix it if I disable it
-  upstream right now)
+Indeed, we encountered the same issue and addressed it downstream with 
+the same reset deassert value 
+(https://github.com/STMicroelectronics/linux/commit/af7fe513a951d9f05fb6e46f3fdf2724b6c0f137).
 
-- injecting an event is not something that makes sense much sense
-  without having the state configured. Even if an SError can be
-  injected in the non-NV case, an SEA absolutely depends on having
-  VBAR and such configured.
+Reviewed-by: Amelie Delaunay <amelie.delaunay@foss.st.com>
 
-Given that, pre-faulting and event injection before having defined the
-state is pretty stupid. So I'd really like to explore what it takes to
-get these two suckers to do an early init rather than making
-everything else even more fragile.
+> ---
+>   arch/arm64/boot/dts/st/stm32mp257f-ev1.dts | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/arch/arm64/boot/dts/st/stm32mp257f-ev1.dts b/arch/arm64/boot/dts/st/stm32mp257f-ev1.dts
+> index 782b4bb843ee..ddcda503cbb3 100644
+> --- a/arch/arm64/boot/dts/st/stm32mp257f-ev1.dts
+> +++ b/arch/arm64/boot/dts/st/stm32mp257f-ev1.dts
+> @@ -224,7 +224,7 @@ phy0_eth2: ethernet-phy@1 {
+>   			compatible = "ethernet-phy-id001c.c916";
+>   			reg = <1>;
+>   			reset-assert-us = <10000>;
+> -			reset-deassert-us = <300>;
+> +			reset-deassert-us = <80000>;
+>   			reset-gpios = <&gpiog 6 GPIO_ACTIVE_LOW>;
+>   		};
+>   	};
 
-Thanks,
-
-	M.
-
--- 
-Without deviation from the norm, progress is not possible.
 
