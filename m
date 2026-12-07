@@ -2,69 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E27C2606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 16:13:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22305606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 16:20:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bCBLOFZc;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=S4QT0Qdw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Bvxn/RWH;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cqdl9vbB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=K9Krkjf4R1H2dLZQ/EAjBxLix3yJF6Cv+J/OGCaiMq4=; b=bCBLOFZcqAO8WjRWLAJ7XBNANl
-	q6PqAJFsxKEUzZn4NUZeO4ZQp+ZWh5VUZP5n67mwWt9IaXE+7y1XWt3+BUN0aH7G4tiq8JFieI+eM
-	yU+DehlF8DtchIOZN96fjZ8TOn48PojsX7d+5NgXsy9LKRvjiwxBIW8Qq4mqA4TNwKC383DbE3tsU
-	zJlq2812lkaz+O5jX8Y5/ejvMraK25Bn/twgh2mb0ApMYc1KLSU2nWdbuC7TXUnWQ8KEPtoYNSEv/
-	ztm1wYTT/622uH7ui6nNgtgnKE2Ty0q9uFrrBaStl8LgcGuHIvClwbNG/amQOq9T9NpiWm7M7Tyi1
-	J+z4JZ1g==;
+	bh=Xiv3IFU76m2g2YP311kSvAU8+JpJsTzU3zxrt3yruos=; b=Bvxn/RWHUAAKwCBpX2CPiQV2se
+	u2odLMMtgImGhs8h2Fxda69/WJ4boL6MvqhrUUmi3zfDyQfOaPe0YEWpfhpT/pDNJwfX3S103g443
+	5zvF7eIp54HNc6Wnz+BDFLf2YcJDyeyX5GmskgJXMfJ3p/RmNUaz+qzpn4It1een7qahbvy1vrCTL
+	jHOHiURxdhGDsX1/fP+GUsfe2vVkOAgO+Jm1OFBZlbpRsO8Qft1YN3sqS1M+4fGxxnTN5Pwtu9VzE
+	7f4NsFsZB6TT6PCW6tHHZ0HPurQloP+w8Ps5ton5NL+74tHMoWrTAitzaswv4k5aGuifHdfiL7DOq
+	NARY2SDA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabLd-00000006Qf5-0Bjh;
-	Mon, 07 Dec 2026 16:13:53 +0000
-Received: from mail11.truemail.it ([217.194.8.81])
+	id 1xabRg-00000006RqP-17gF;
+	Mon, 07 Dec 2026 16:20:08 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabLR-00000006QZN-2KXj
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 16:13:51 +0000
-Received: from francesco-nb.. (xcpe-178-82-167-143.dyn.res.sunrise.net [178.82.167.143])
-	by mail11.truemail.it (Postfix) with ESMTPA id 2028C1F8DA;
-	Mon,  7 Dec 2026 17:13:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1796660019;
-	bh=K9Krkjf4R1H2dLZQ/EAjBxLix3yJF6Cv+J/OGCaiMq4=; h=From:To:Subject;
-	b=S4QT0QdwWQ/kcaTZJXfaxaAYfHoYmTUSMyphr1HpgC/f76WzN89GYR0ZPetU/XDEh
-	 xaR4DT5LKgOk2JHWsgFg7cFpWuZFnDmqIU+L2AAKo+Tm1q4j8E/FJbuGvG2bIxJS20
-	 lMjXFviGlZHF6FoywMDzMpIyh+jgH43fCq03Lely0XsNRfWCmYtVFBQxtDQWepi7p6
-	 /YvCtYpSTW3IYFYsXsgiWxEx9gBpfwfWj8PkAUhOg7MSBi5xPHRpXIIs4A4hkw8SQH
-	 q+AUiDJqLqWLE/BudM6az+RdPoFLYEnO9DjA+dR8yiIe1kDy6NlJpyhJw1s5NRXQDO
-	 Ny+cJp9rKTW6Q==
-From: Francesco Dolcini <francesco@dolcini.it>
-To: Francesco Dolcini <francesco.dolcini@toradex.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>
-Cc: linux-bsp@toradex.com,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v2] ARM: dts: imx7-colibri: fix UART_A CTS/RTS SODIMM pin comments
-Date: Mon,  7 Dec 2026 17:13:34 +0100
-Message-ID: <20261207161335.353425-1-francesco@dolcini.it>
-X-Mailer: git-send-email 2.47.3
+	id 1xabRf-00000006RqF-1fks;
+	Mon, 07 Dec 2026 16:20:07 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id ACD0541AAC;
+	Mon,  7 Dec 2026 16:20:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68B641F00936;
+	Mon,  7 Dec 2026 16:19:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796660406;
+	bh=Xiv3IFU76m2g2YP311kSvAU8+JpJsTzU3zxrt3yruos=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Cqdl9vbBzFSQxPtC35R0a5AGD0rWhNVfCkpVCb70WpwzzOMuyuolW8ifDR5cCIFjT
+	 PvUqu8a+6ac4yACDz3EBUA9tapOIsDvCq6XV9LD1q2IGu3vA8hN/Tt1z1I+q37tDzE
+	 OgtzdpkVxrKW5w5RkkOvtKvqccQScV2shK1w5JAlsXLbft4EmPqONDu5eV6KD7nIc7
+	 9pW5zHvKYwsfJvqAl85EzMSrjv1+u9H37zQdp2e/xL1l+H6EFAkPIiVzzfNhFwDnJt
+	 xt7hIp9AUM5zfzcKW9Bd9TZgv3/0jsJl8sAvhjC7ojdqpbQCcu3nhu8kINu5/AvvmS
+	 2qt4HV0Avk2VA==
+Date: Mon, 7 Dec 2026 18:19:50 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Heiko Carstens <hca@linux.ibm.com>
+Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, linux-mm@kvack.org,
+	Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Borislav Petkov <bp@alien8.de>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	David Hildenbrand <david@kernel.org>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	loongarch@lists.linux.dev, x86@kernel.org
+Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
+Message-ID: <axbcpoFlFd0Rrliv@kernel.org>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
+ <20261203104925.77590A0b-hca@linux.ibm.com>
+ <axF9BESVLl_aMnLm@kernel.org>
+ <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
+ <axasUJOknSdOWZfc@kernel.org>
+ <20261207154905.27838Ecc-hca@linux.ibm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_081342_300705_59AE3483 
-X-CRM114-Status: GOOD (  10.14  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207154905.27838Ecc-hca@linux.ibm.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,46 +98,32 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Francesco Dolcini <francesco.dolcini@toradex.com>
+On Mon, Dec 07, 2026 at 04:49:05PM +0100, Heiko Carstens wrote:
+> On Mon, Dec 07, 2026 at 02:53:36PM +0200, Mike Rapoport wrote:
+> > On Fri, Dec 04, 2026 at 10:40:58AM +0100, Christophe Leroy (CS GROUP) wrote:
+> > > RISCV names it set_memory_rw_nx() not set_memory_rwnx().
+> > 
+> > True, but the essence is the same :)
+> > And I like RISCV name better.
+> 
+> s390 would have named it also set_memory_rw_nx() iff set_memory_rox()
+> would have been named set_memory_ro_x().
 
-The pinctrl_uart1 comments have SODIMM 25 and SODIMM 27 swapped.
+> But maybe it is only me who sees some inconsisteny here :)
 
-UART_A RTS is on SODIMM 27, connected to ball D8 (SAI2_TXC, muxed as
-UART1_DTE_CTS, which is the output in DTE mode). UART_A CTS is on SODIMM
-25, connected to ball D9 (SAI2_TXFS, muxed as UART1_DTE_RTS). The gpio6
-gpio-line-names already match this.
+It's inconsistent indeed, but unlike rwnx, rox can be pronounced as a
+single syllable :) 
 
-Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
----
-v2: dropped Fixes tag (Frank)
----
- arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Do we want to vote? :)
 
-diff --git a/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi b/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi
-index bd66745312a0..ad192d6701aa 100644
---- a/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi
-+++ b/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi
-@@ -943,8 +943,8 @@ MX7D_PAD_GPIO1_IO11__PWM4_OUT		0x79 /* SODIMM 67 */
- 
- 	pinctrl_uart1: uart1grp {
- 		fsl,pins = <
--			MX7D_PAD_SAI2_TX_BCLK__UART1_DTE_CTS	0x79 /* SODIMM 25 */
--			MX7D_PAD_SAI2_TX_SYNC__UART1_DTE_RTS	0x79 /* SODIMM 27 */
-+			MX7D_PAD_SAI2_TX_BCLK__UART1_DTE_CTS	0x79 /* SODIMM 27 */
-+			MX7D_PAD_SAI2_TX_SYNC__UART1_DTE_RTS	0x79 /* SODIMM 25 */
- 			MX7D_PAD_UART1_RX_DATA__UART1_DTE_TX	0x79 /* SODIMM 35 */
- 			MX7D_PAD_UART1_TX_DATA__UART1_DTE_RX	0x79 /* SODIMM 33 */
- 		>;
 -- 
-2.47.3
-
+Sincerely yours,
+Mike.
 
