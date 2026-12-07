@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F194B606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 20:11:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C15E606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 20:12:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tgxUA5A7;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/yG0DoV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HVVGNYEz;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lk6eTPUm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,54 +14,57 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gZyZD1RjtdhWc3/zDNX2l4dNyFsNlpzkeoQV7KTQpBc=; b=tgxUA5A7raYjycb6IaYQQ9XE2R
-	iRsw0ZLUH1uqnuvYVSvLux+pKqLlApEO6KdRaiTtyVA7/dT8S5Myqt+5RFa77lGrct3Ovignn9UkK
-	HevEv2hoomU1vv4I3L6VgL3x5TvnctVWf3qKySRn7lyfR53I726eLuVbsEte1NnqxbIubD9dIzP7u
-	x/R9UDYa2gwd/rObCwwOB8SGFn6X2hDW63gGbcp4e80QfsthazovdarhUu3lksC5+8+p5oIqqZAeh
-	aMOKwj1Dlxpsu1+wiZHJEDpEd9RKhRAlk5x4THuNOaEIlLh8rec5DrFut4KPNjfumwK6kTU2d9a2n
-	rxVA/0TQ==;
+	bh=OEk2VtONIz4mgxjAIGoj/R1GdVQM2+wM2+uRtJtBmTQ=; b=HVVGNYEzmU1nP2GDEnjs7VYxKE
+	5ZeTmmJzy5yhYfyDpYiBnlFMKqo/4EXJxtBEUSVhYQsM5gKetyfF5nbEk4shYCIaKzIEhGdNbGaWY
+	2XmvEe/VyblqsIWt6oXQKVw+cC0OvzG2Q1arfT12aKEAhHURN2R3Xq9AVMoMiGzGlmxTZvkyAzCQ+
+	3IdC9Qawuo758OcOd3Z7dOzgvY8guVY+bjrB632f3HCEz06eERIncj+a1xXIlbtPHsKK6ojovUwff
+	CN0T+y6HY8rqR9egDP6DJ/STRR6dEIl14D2Wa/BTzmuEL5lrCHs8tx1/o3vuM7KTthG9lkDzKmG6j
+	UGCX86VA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaf3X-00000007AmP-29gP;
-	Mon, 07 Dec 2026 20:11:29 +0000
+	id 1xaf40-00000007AzY-2Jz2;
+	Mon, 07 Dec 2026 20:11:56 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaf3V-00000007Am2-3C3d;
-	Mon, 07 Dec 2026 20:11:25 +0000
+	id 1xaf3z-00000007Ayr-0Fdi
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 07 Dec 2026 20:11:55 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 832F9430AC;
-	Mon,  7 Dec 2026 20:11:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B3531F00936;
-	Mon,  7 Dec 2026 20:11:25 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id CAADB4372A;
+	Mon,  7 Dec 2026 20:11:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F3311F00936;
+	Mon,  7 Dec 2026 20:11:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796674285;
-	bh=gZyZD1RjtdhWc3/zDNX2l4dNyFsNlpzkeoQV7KTQpBc=;
+	s=k20260515; t=1796674314;
+	bh=OEk2VtONIz4mgxjAIGoj/R1GdVQM2+wM2+uRtJtBmTQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=F/yG0DoVqaz6yjROPSx8QFRSOLsgF9r75FEb2iFZ7Caq2KPc2gueroZB6YLTU088W
-	 +MURZI0z8I+imTngxB5zw0sHaAFowLi2y4MZY5sFm0UhTfqi9+7Zvs0/Pp7O6bRMd9
-	 Y9clQMKMhN59Fn5mjkAlsppvK5NzsKetwqGh3zHdfAkj7K2HEXqGwuCrnAfSE3it8y
-	 PN9IEtZcQYrzjZeL85xLgDYOlczZnVDOU041qnVlfKt6oPq7YHruYxBVqjs9AM3bjK
-	 HbrJZvc0Mnop8TMfw26FxmEU4YLsmkXlnUCvJl+LARV2eWe6X82zqmeeNN0UGAe567
-	 TYvQH760XlLMQ==
-Date: Mon, 7 Dec 2026 14:11:23 -0600
+	b=Lk6eTPUmgQXT/DeSUj3i43ivdUEnjPMLj3KJKcEUevYm94h+vvWQyfvydptoHsN58
+	 7tRpUpTlsMYd00urgXl2fct3jtCPOfHWUMJZW3zA/CLhUIKcowLm4n1ozz020jDjEd
+	 d+ElOwHXCPf92TusKgL55sd/kWaifHf/UbmStiOBTfxdCn1IkQEC1KpDECC2fSZURx
+	 iysvh3Guu4+iF0zKt5xEWm4vp5v/lV2ohOndd57H1xGIKFbJpY6x+9rdpPHs0jvsG5
+	 PwAEFA7tbMf1BQYu+jp7W+KiQ5ay1zpr7y6oj4FJhh0i3xRw69T0D5Ma/subfjkSyJ
+	 Yhpk87gfeR4lA==
+Date: Mon, 7 Dec 2026 14:11:52 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Jonas Karlman <jonas@kwiboo.se>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-rockchip@lists.infradead.org,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Srinivas Kandagatla <srini@kernel.org>,
+To: Rajan Yadav <rajanyadav0307@gmail.com>
+Cc: linux-sunxi@lists.linux.dev, Andre Przywara <andre.przywara@arm.com>,
+	Paul Kocialkowski <paulk@sys-base.io>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Maxime Ripard <mripard@kernel.org>, linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	Heiko Stuebner <heiko@sntech.de>
-Subject: Re: [PATCH 1/3] dt-bindings: nvmem: rockchip,otp: Add compatible for
- RK3506
-Message-ID: <179667428314.3008502.7863843044391038877.robh@kernel.org>
-References: <20261128221713.47445-1-jonas@kwiboo.se>
- <20261128221713.47445-2-jonas@kwiboo.se>
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>, devicetree@vger.kernel.org
+Subject: Re: [PATCH v2 1/4] dt-bindings: vendor-prefixes: Add KickPi
+Message-ID: <179667431191.3012506.8363679453042478781.robh@kernel.org>
+References: <20261128-k5c-dt-v1-v2-0-eac2647049cd@gmail.com>
+ <20261128-k5c-dt-v1-v2-1-eac2647049cd@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261128221713.47445-2-jonas@kwiboo.se>
+In-Reply-To: <20261128-k5c-dt-v1-v2-1-eac2647049cd@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,16 +84,30 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 28 Nov 2026 22:17:10 +0000, Jonas Karlman wrote:
-> Add compatible string for the OTP controller in RK3506. Similar to the
-> RK3528 the OTP in RK3506 does not have a phy clock or reset.
+On Sat, 28 Nov 2026 17:32:55 -0600, Rajan Yadav wrote:
+> KickPi K5C with Allwinner A133 SoC is made by
+> Shenzhen Kickpi Digital Technology Co., Ltd.
+> Add a vendor prefix for them.
 > 
-> Signed-off-by: Jonas Karlman <jonas@kwiboo.se>
+> Link: https://www.kickpi.com/
+> Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
 > ---
->  Documentation/devicetree/bindings/nvmem/rockchip,otp.yaml | 2 ++
+> Changes in v2:
+> - rebased on next-20261127
+> - moved AI note from commit message below "---" line
+> - the trademark sentence dropped
+> - the subject shortened
+> 
+> Anthropic's Claude Code (Opus 5.5) added the 2 YAML lines in v1.
+> For v2 it rebased the patch onto next-20261127 and ran checkpatch,
+> dt_binding_check and dtbs_check.
+> I reviewed the code line by line, ensuring correctness and purpose
+> of change.
+> ---
+>  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
 >  1 file changed, 2 insertions(+)
 > 
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
 
