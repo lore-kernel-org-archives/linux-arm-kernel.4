@@ -2,76 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 839E4606A693
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 15:23:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C683C606A33E
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 15:23:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s5GWahAO;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGTEnfNC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NhIlYBC8;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qaMDjKXM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=7SAMB7wiFK/atdS7m+cpRNeXki1DH1ECosyFdSPwmJg=; b=s5GWahAOprVTuE+qDq++FmmxiC
-	YjYkjHRf7HZnG9nI46MWaLVep0hcfhHL8yn51Luue3Ot2rfIeyegMEPnLMxDXHEyAJz1vw0Cehves
-	UcrbJig9HBvV0Q9BkznC4fqeC4/M89/kkjoIdgBmsBFICOqywwijE2o+2gndZLiWJMHFdIQnYPxB0
-	/RBRm5Uz+GgaAgE+bCazUuQFr0NlqWTblVmgA2xjFKvu6BgPSEbVi11HRVYP7i2uAxl957iro/MaD
-	Y5qWfcAVxpOHfd8DEKWviCGRD6JW42jX2YYUoNq6MK9qZmc9F7lSQK7s3ZIBgUSBmBgRJ4jmgoNZv
-	SfhSjWyw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=kwC3Uf+EqRCyq1wSlnRpvdC8R9AGzz1mufAWBBySVA4=; b=NhIlYBC89ByRic
+	i5Kj1p3fM1zymO01YE02tKBjmYZlwl97M87NslodkOqwo2ZfOSh8Qhp+lQUip2WCK3pqOxI9m8RDc
+	fywcxfTF5lqqYxZQoFgYNT+NQL4lk9gn0YrtFzkiGYsVPO7ODBjiI1Ue8f17ygVmmRJNxzf3UeMb6
+	LqrWgo1Uv0bTLMnLcBMLbMMUaMhLZL/d+gnn+a7SUYaoIhaN7dXE8Q3AN2r+7bcqcQ8YnbOzdH0Di
+	rGUnrntIARwJiIJB7ddEBkg12go75K1gx+flpqwIZK0/kGGyzKNtEphRAc7A0wRltouypnIXrvZ8u
+	8yMi/QrA+uCW95E+nFkQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaaYL-0000000699G-2FE8;
-	Mon, 07 Dec 2026 15:22:57 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xaaYj-000000069GB-08l0;
+	Mon, 07 Dec 2026 15:23:21 +0000
+Received: from out-88.mta1.migadu.com ([2001:41d0:203:375::58] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaaYK-0000000698R-3JT8
+	id 1xaaYf-000000069Ed-2kN4
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 15:22:56 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id F213340655;
-	Mon,  7 Dec 2026 15:22:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A234D1F00A2E;
-	Mon,  7 Dec 2026 15:22:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796656975;
-	bh=7SAMB7wiFK/atdS7m+cpRNeXki1DH1ECosyFdSPwmJg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cGTEnfNCLFzYk0lYfr+i9rZlOALHElujPLo1Nq4gViCWU0kUONqK6Bp3vD/nud1Kd
-	 hPKP6ZxP8TKlk0LWiuW/ZaWsASL44PSw6F0bRT8jhMrbEogPB6m5lE3Fo/6OQmX8rM
-	 Iyhio3pUaT0duYdJH8qyojaQ73l9lHnXZbat2DTD0+NDdaTjNk0rQuFp7JOCfwWk11
-	 tVymEBxiF3ExwOMn/XfOhMn2AFqi8+FF6uwmi3NJ4/aXm1NpqJX6D4t+qBKAgEorWk
-	 mnNjPHWeXfxIkYkKBRtr+8/nQeoJvck2nAkQoDyBMT7SR6XfnxNQ7HQ1LkFWfkOhn3
-	 0woedi9eGCOtQ==
-Date: Mon, 7 Dec 2026 09:22:53 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Brian Norris <briannorris@chromium.org>
-Cc: linux-pm@vger.kernel.org, Peter Griffin <peter.griffin@linaro.org>,
-	Jakub =?utf-8?B?R8WCb3dhY2tp?= <jglow@google.com>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-clk@vger.kernel.org,
-	google-soc@lists.linux.dev, Brian Masney <bmasney+clk@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
-	Mariano Marciello <mmarciello@google.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	Douglas Anderson <dianders@chromium.org>,
-	Radu Rendec <radu@rendec.net>, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 1/9] dt-bindings: power: google: Add Google Tensor CPM
-Message-ID: <179665697343.20393.2474874551668736529.robh@kernel.org>
-References: <20261125000349.3385325-1-briannorris@chromium.org>
- <20261124160343.v2.1.Ib692ddd35c1dbea1757d9b1db6c1c7e938fc4ea6@changeid>
+	Mon, 07 Dec 2026 15:23:19 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=55zXee4VRj0izOACxFxu7IXxI17Brlb3DPJ8Qfrfj9Y=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796656995; v=1; x=1797261795;
+ b=qaMDjKXMq6GdYHumchUd+oj/JfEQ/irxlJJ5G2LE53yPPjFNjkHRE+0/+bCHjZ9EhoyPOJKN
+ QK17mUI43m3f3aEBUwhKNRvcNOBTDREh0XLa1KhO6Q/+cPUPcHdv2MpUK7SyEUMSn0gvyXpNNUL
+ TSCcWiYlgES6uTaDdB2eJbDk=
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id 67d7179080d0dfee;
+	Mon, 07 Dec 2026 15:23:15 +0000
+X-Mizu-Trace-ID: 67d7179080d0dfee
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <6b898874-1707-4a6e-849b-791cd83648c0@linux.dev>
+Date: Mon, 7 Dec 2026 23:23:09 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261124160343.v2.1.Ib692ddd35c1dbea1757d9b1db6c1c7e938fc4ea6@changeid>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] irqchip/gic-v5: Replace the dead linear IST ID cap
+ with a build-time check
+To: Marc Zyngier <maz@kernel.org>
+Cc: Zenghui Yu <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, lpieralisi@kernel.org, tglx@kernel.org,
+ radu@rendec.net, wangzhigang17@huawei.com,
+ Sascha Bischoff <Sascha.Bischoff@arm.com>
+References: <20261207081554.404-1-yuzenghui@huawei.com>
+ <86h5gpwgtm.wl-maz@kernel.org>
+Content-Language: en-US
+From: Zenghui Yu <zenghui.yu@linux.dev>
+In-Reply-To: <86h5gpwgtm.wl-maz@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261207_072317_992828_24D5192B 
+X-CRM114-Status: GOOD (  38.85  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,92 +74,134 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Marc,
 
-On Tue, 24 Nov 2026 16:03:35 -0800, Brian Norris wrote:
-> The Central Power Manager (CPM) is a co-processor on the Google Tensor
-> SoCs, as used on Pixel phones. CPM supports power-management and a
-> number of other features.
+On 12/7/26 6:00 PM, Marc Zyngier wrote:
+> [+ Sascha]
 > 
-> The Application Processor communicates with CPM over a pair of mailbox
-> channels. CPM provides clock, power-domain, reset, and interrupt
-> services.
+> On Mon, 07 Dec 2026 08:15:54 +0000,
+> Zenghui Yu <yuzenghui@huawei.com> wrote:
+> >
+> > gicv5_irs_init_ist_linear() has a cap intended to keep the linear IST
+> > within the kmalloc() limit. It is broken in two ways:
+> >
+> > (a) It adds @istsz instead of subtracting it when computing the ID bits;
+> >
+> > (b) and it only updates its local lpi_id_bits, so the caller keeps using
+> >     the original, uncapped value when publishing the LPI ID space
+> >     (gicv5_init_lpis()).
+> >
+> > The branch is dead code, though.
+> >
+> > On 1-level-only HW, lpi_id_bits is at most max(LPI_ID_BITS_LINEAR,
+> > MIN_LPI_ID_BITS). We currently choose LPI_ID_BITS_LINEAR as 12; and
+> > MIN_LPI_ID_BITS is at most 14 as per the architecture. A table with 14 LPI
+> > ID bits and 16-byte ISTEs is 256KB, while KMALLOC_MAX_SIZE is 4MB on arm64
+> > with 4K pages and larger with 16K/64K pages.
+> >
+> > On 2-level-capable HW, a linear table is used only when the whole ID space
+> > fits in one L2 table. The table is then at most 64KB, which is far smaller
+> > than KMALLOC_MAX_SIZE.
+> >
+> > Rather than fixing the dead code, remove the cap and add a build-time
+> > assertion: the maximum possible linear table, derived from
+> > GICV5_IRS_LINEAR_MAX_ID_BITS and the largest ISTE, must fit in
+> > KMALLOC_MAX_SIZE. This catches a future increase of LPI_ID_BITS_LINEAR or a
+> > page/MAX_ORDER configuration that would make the table too large.
+> >
+> > Signed-off-by: Zenghui Yu <yuzenghui@huawei.com>
+> > ---
+> >
+> > * From v1 [1]:
+> >   - merge the two comment blocks, so 14 is explained where it is introduced
+> >     (Lorenzo)
+> >   - for 2-level-capable HW: make it explicit that the linear table can not
+> >     be bigger than 64KB
+> >
+> > [1] https://lore.kernel.org/20261204092042.1457-1-yuzenghui@huawei.com
+> >
+> >  drivers/irqchip/irq-gic-v5-irs.c   | 46 ++++++++++++++++--------------
+> >  include/linux/irqchip/arm-gic-v5.h |  2 ++
+> >  2 files changed, 27 insertions(+), 21 deletions(-)
+> >
+> > diff --git a/drivers/irqchip/irq-gic-v5-irs.c b/drivers/irqchip/irq-gic-v5-irs.c
+> > index ead76560ea08..4a58e8aada91 100644
+> > --- a/drivers/irqchip/irq-gic-v5-irs.c
+> > +++ b/drivers/irqchip/irq-gic-v5-irs.c
+> > @@ -7,7 +7,6 @@
+> >  
+> >  #include <linux/acpi.h>
+> >  #include <linux/kmemleak.h>
+> > -#include <linux/log2.h>
+> >  #include <linux/of.h>
+> >  #include <linux/of_address.h>
+> >  #include <linux/spinlock.h>
+> > @@ -16,11 +15,30 @@
+> >  #include <linux/irqchip/arm-gic-v5.h>
+> >  
+> >  /*
+> > - * Hardcoded ID_BITS limit for systems supporting only a 1-level IST
+> > - * table. Systems supporting only a 1-level IST table aren't expected
+> > - * to require more than 2^12 LPIs. Tweak as required.
+> > + * Upper bound of LPI ID bits used by a linear IST.
+> > + *
+> > + * On hardware that only supports a 1-level IST, gicv5_irs_init_ist()
+> > + * asks for at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID
+> > + * bits. LPI_ID_BITS_LINEAR is the hardcoded LPI_ID_BITS limit for such
+> > + * systems, which aren't expected to require more than 2^12 LPIs.
+> > + * MIN_LPI_ID_BITS is at most 14 as per the architecture, so currently
+> > + * the table is at most 256KB (with 16-byte ISTEs).
+> > + *
+> > + * LPI_ID_BITS_LINEAR may be raised above 14 as required; the assertion
+> > + * below makes sure the maximum possible table fits in one kmalloc()
+> > + * chunk.
 > 
-> Notable features of this binding:
-> 
->  * Resets and interrupts have a naive mapping to their underlying
->    resource on the remote (firmware) end, so they directly utilize the
->    firmware indexing (LPCM ID + reset ID, #reset-cells = <2>; and
->    interrupt ID, #interrupt-cells = <1>)
-> 
->  * Clocks and power domains also map relatively directly to CPM firmware
->    IDs (LPCM ID and object ID), but they have a more complicated
->    hierarchy, non-uniform characteristics, and even covering multiple
->    service protocols (especially for power-domains). So these use a
->    1-cell identifier, leaving software to perform the DT-to-firmware
->    mapping.
-> 
-> Notably, CPM manages other services that are not yet included in this
-> binding -- some attached PMICs, an RTC, and more. For simplicity, we
-> don't try to describe and support all features all at once.
-> 
-> Because it may be useful both for reviewers familiar with the downstream
-> Linux support for these devices, or for future developers looking at
-> adapting/improving/adding further features later on, it's worth noting
-> some major deviations from downstream bindings:
-> 
->  * CPM does not sit on the soc bus, and does not have any IO/reg region
->    of its own. The downstream bindings included some not-quite-related
->    hardware resources in the same "device", to aid doing some similar
->    things in the same driver. For instance, some power domains
->    (specifically, the GPU) are not managed by CPM, and instead are left
->    for direct-register-access. Such a domain should be described
->    separately, and not within the CPM node.
-> 
->  * Downstream bindings tended to describe every CPM-using service as its
->    own node, with a (fake) mailbox-phandle back to the CPM node. We try
->    as much as possible here to avoid separate nodes if we can help it.
->    And see the next point:
-> 
->  * Downstream bindings tended to describe every individual clock, reset,
->    and power-domain as their own sub-node, with various
->    software-describing properties as part of each node. These properties
->    are inherent to the SoC, however, so we avoid sub-nodes and instead
->    just provide appropriate #{clock,power-domain,reset}-cells, and leave
->    the per-{power-domain,clock} properties to the driver.
-> 
-> Signed-off-by: Brian Norris <briannorris@chromium.org>
-> ---
-> 
-> Changes in v2:
->  * Move bindings to power/, not soc/
->  * Make binding prefix/suffix pattern consistent (no LGA_*; put type
->    first (CLK_*, PD_*))
->  * Consistent naming for dt-bindings headers
->  * Drop unneeded IRQ number dt-binding header (these were simply naming
->    documentation, at best; I inline these into the DTS instead)
->  * Drop unneeded reset number dt-binding header (these were simply
->    naming documentation; I move the macro definitions directly into the
->    dts/ folder instead)
->  * List properties in alphabetical order
->  * Flatten clock IDs to 1 cell
-> 
->  .../bindings/power/google,lga-cpm.yaml        |  68 +++++++
->  include/dt-bindings/clock/google,lga-cpm.h    | 173 ++++++++++++++++++
->  include/dt-bindings/power/google,lga-cpm.h    |  79 ++++++++
->  3 files changed, 320 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/power/google,lga-cpm.yaml
->  create mode 100644 include/dt-bindings/clock/google,lga-cpm.h
->  create mode 100644 include/dt-bindings/power/google,lga-cpm.h
-> 
+> I am really ambivalent about this comment. What would be the criterion
+> to bump things up? I could see a point in this being driven by the
+> page size, but given that we don't make this a configurable item, I'd
+> drop the comment altogether.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+I'll drop the "may be raised" paragraph. It was only meant to note that the
+assertion re-checks the bound if LPI_ID_BITS_LINEAR is ever changed, not to
+suggest a tuning rule.
 
+> > + *
+> > + * On hardware with 2-level IST support, it uses a linear table only
+> > + * when the whole ID space fits in one L2 table. The table is then at
+> > + * most 64KB, which the assertion below already covers.
+> >   */
+> >  #define LPI_ID_BITS_LINEAR		12
+> > +#define GICV5_IRS_LINEAR_MAX_ID_BITS	\
+> > +	((LPI_ID_BITS_LINEAR) > 14 ? (LPI_ID_BITS_LINEAR) : 14)
+> 
+> nit: isn't this MAX(LPI_ID_BITS_LINEAR, 14)?
+
+Yes, I'll use MAX() in v3.
+
+> > +
+> > +static_assert(BIT(GICV5_IRS_LINEAR_MAX_ID_BITS + 2 +
+> > +		  GICV5_IRS_IST_CFGR_ISTSZ_MAX) <= KMALLOC_MAX_SIZE,
+> > +	      "GICv5 linear IST does not fit in KMALLOC_MAX_SIZE");
+> 
+> I think a separate macro turning a GICV5_IRS_IST_CFGR_ISTSZ into a
+> number of bits would be nice (every time I read this code I have to
+> work out the meaning of the "+ 2"...).
+
+Seems that we can use the GICV5_ISTE_SIZE() and GICV5_LINEAR_IST_SIZE()
+helpers in vgic-v5-tables.c for this purpose.
+
+> 
+> Other than this nitpicking, this look OK to me..
+
+Thanks!
+
+Zenghui
 
