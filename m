@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C230E606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 16:59:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE93606A33D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 16:59:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I0lCAObv;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FB5twtkJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K6Aa16+W;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oIIi7gO/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=KdfLyI4opTzxUszrkNRfCYD8pviUIsUQ3sXZwa0Q6is=; b=I0lCAObvtD6XBv
-	NQW4xm9seuiQGCnm7BpIaqWGVzsYGYmcPu3cyfDcFl3M4dugZdFgJd+DovRw+v5Zkct3k+F/g/Ul8
-	41QWt/myJA3eNRzqlmpbsNa44UmaImjtX1J01Bk5uuRK/QgUBW/K/DAEc29ty2QGostk1F1Oh+oYw
-	y4DLMPgM3fAtneiN1RGTo93nttdB55WZHi3otHNzxV8EdPB948KPJqlEnMwWcfbl4pjHBLtkCbpgu
-	8Z9twBeudcqlhDkxOc2aMFq6ArtIPUJIgCiMRkABJWBDO0j7Zl+PcNPT8QjsClVuefUgLXW4JsEtl
-	6y93izkA9GssjL5OPtLQ==;
+	List-Owner; bh=+UTL8Pr+v3RZ+YNlO9FS4pzQIbYyoRK/eltkwJsNvdw=; b=K6Aa16+WsGyF09
+	CWc5P75jaxD/Rt4tIBuzcHOQlprEhndTukKLhIhbGrF6k0iDYwHpL75sykMQ65sWuLtQvAK23uTFB
+	hPwVZyH236CK4rSJyNNKGk/DeGjN19agfHnyUWO+XBj0hvOqR3bUQVpwylTjH5V5U40RdOmchwtEH
+	oMaao351ASG7LmcGIAMQnLYhAALUm6ZIAZlbkpcOgi5lTGLPp5/m8oFdFUcgRMupVdOued31x1798
+	BDdVUuKEe882MgFoESKWkUM8vrzL+q5XNuCw2rZlzhaQ6iO52uNgZcFyEFxdo8oG+nkrYdryZIY87
+	h6ea2hjh6fC91UQXQOAw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xac3j-00000006bF2-3zmQ;
-	Mon, 07 Dec 2026 16:59:27 +0000
+	id 1xac3r-00000006bJ1-0CdX;
+	Mon, 07 Dec 2026 16:59:35 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xac3i-00000006bEF-3As6
+	id 1xac3p-00000006bIH-29v6
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 16:59:26 +0000
+	Mon, 07 Dec 2026 16:59:33 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 347A045573;
-	Mon,  7 Dec 2026 16:59:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 611891F00936;
-	Mon,  7 Dec 2026 16:59:24 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 4565E43794;
+	Mon,  7 Dec 2026 16:59:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CECA1F00A1B;
+	Mon,  7 Dec 2026 16:59:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796662766;
-	bh=KdfLyI4opTzxUszrkNRfCYD8pviUIsUQ3sXZwa0Q6is=;
+	s=k20260515; t=1796662773;
+	bh=+UTL8Pr+v3RZ+YNlO9FS4pzQIbYyoRK/eltkwJsNvdw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FB5twtkJ+2ZsuHZAgpnS3UMCealR+3J/LhVaWK9HmAyRhARTMBMubgMyvka0hc9Xi
-	 MTKQz/YwUeSGD48g6bDCatP4Ecnt2hhGgKMmnKZPghma5hHseStg4Dcxn9TXXLe7Qb
-	 uxKWV/+aHFN72TW5Qz0hIFFhGQ7RmT0pUPOZrBBrDqEFcWjCkNOqXS22heaDHlTyXX
-	 +WeQ6REg6uurOk8kx0yYojL4QMXNGBKh74LRkIx3XIgdiYi3rUUXPYTa6yZsfL03sS
-	 ergwQfirAfe334aIuP7aVug8o9g3wSbpCUCprOFSit4fCigbTVo1s35aljM4U4lflj
-	 UpTJGNu1bvDsg==
+	b=oIIi7gO/MIcl12PwjQjCj5GfsTUdJ3vsGbMAb8jEk2sVxx5aCmiz3dTVQPFjbrVcT
+	 oPPYUM0O5NEbrpVat4y1uf+jLYrEH5w8RabV00IYTGdU4ouG5CSPkhGDshbTchFOd+
+	 bNuS/PfI1L1Dcu5BxILx3U952aNQeSjZuZqjZmjEwAgbaVeunE6VieuraHdew/p2J5
+	 Lq0zgg+MwdKTLIiDk13G3fZtat49NsLgySaVp3NZVeNbUCgeqq4BT3Dz0S9DmGku3u
+	 8nDP6SY7ey3QSgyoeWzfYUwuHkRedrOqc3Y7loEvKdzmv2NTGolsqFjl3bAXpezE+o
+	 W07HZQ+/R76vw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Jacky Huang <ychuang3@nuvoton.com>,
@@ -54,9 +54,9 @@ To: lee@kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-serial@vger.kernel.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH 01/10] serial: ma35d1: Validate serial alias index in ma35d1serial_probe()
-Date: Mon,  7 Dec 2026 16:58:18 +0000
-Message-ID: <20261207165913.619240-2-lee@kernel.org>
+Subject: [PATCH 02/10] serial: ma35d1: Set and validate uartclk for port 0 in probe
+Date: Mon,  7 Dec 2026 16:58:19 +0000
+Message-ID: <20261207165913.619240-3-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207165913.619240-1-lee@kernel.org>
 References: <20261207165913.619240-1-lee@kernel.org>
@@ -81,35 +81,42 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ma35d1serial_probe() checks only ret < 0 after of_alias_get_id() before
-indexing ma35d1serial_ports[ret].  A device tree alias >= MA35_UART_NR
-writes out of bounds past the static ma35d1serial_ports array.
+ma35d1serial_probe() skips setting up->port.uartclk when
+up->port.line == 0, assuming the serial console already initialised it.
+When port 0 is not configured as a console (or when clk_get_rate()
+returns 0), up->port.uartclk remains 0 and causes a divide-by-zero in
+baud rate calculations.
 
-Reject alias indices >= MA35_UART_NR with -EINVAL.
+Always populate up->port.uartclk from clk_get_rate(up->clk) and fail
+probe cleanly if the rate is zero.
 
 Fixes: 930cbf92db01 ("tty: serial: Add Nuvoton ma35d1 serial driver support")
-Closes: https://sashiko.dev/#/bug/linux-24e4bfc6-1e16-4873-ab31-f4503088f0d2
+Closes: https://sashiko.dev/#/bug/linux-12897ba9-a25d-4de8-8e3b-517a610486e5
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/tty/serial/ma35d1_serial.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/tty/serial/ma35d1_serial.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/tty/serial/ma35d1_serial.c b/drivers/tty/serial/ma35d1_serial.c
-index 3be30fb05513..a1c4535bb204 100644
+index a1c4535bb204..96c3b58d6d0e 100644
 --- a/drivers/tty/serial/ma35d1_serial.c
 +++ b/drivers/tty/serial/ma35d1_serial.c
-@@ -704,6 +704,10 @@ static int ma35d1serial_probe(struct platform_device *pdev)
- 		dev_err(&pdev->dev, "failed to get alias/pdev id, errno %d\n", ret);
- 		return ret;
- 	}
-+	if (ret >= MA35_UART_NR) {
-+		dev_err(&pdev->dev, "serial%d out of range\n", ret);
-+		return -EINVAL;
+@@ -734,8 +734,12 @@ static int ma35d1serial_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		goto err_put_clk;
+ 
+-	if (up->port.line != 0)
+-		up->port.uartclk = clk_get_rate(up->clk);
++	up->port.uartclk = clk_get_rate(up->clk);
++	if (!up->port.uartclk) {
++		dev_err(&pdev->dev, "failed to get core clk rate\n");
++		ret = -EINVAL;
++		goto err_clk_disable;
 +	}
- 	up = &ma35d1serial_ports[ret];
- 	up->port.line = ret;
- 	res_mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+ 
+ 	ret = platform_get_irq(pdev, 0);
+ 	if (ret < 0)
 -- 
 2.56.1.915.g69d5ec7298-goog
 
