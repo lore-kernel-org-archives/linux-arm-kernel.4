@@ -2,120 +2,117 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE15606A6A6
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 16:11:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95DEE606A687
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 16:12:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uWNzotyZ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQ3VIH2u
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F8kdg+ky;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=irUbielX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KBlxR47A07IQTvUABljqIvMJck9oFjXfS9NN0jy3u6Y=; b=uWNzotyZ4dyDKSn/LU0ibTj3x3
-	3sFxuOjXiVhpYvcDQRKZ71B4gHyW3QDCwfdU3M+nHuTOEfRq6zpGt905TpGFnWDREhFWvVXWdpz+a
-	n2eOdxqxE055+CR58RIoO6FwqMP1eUzxUjt4o7107HMBdOnjOjKA2qDhFSb6OAVb4EcxF1//KsoyT
-	dXsaUG8VXtRaqh8uQF8ttEtlFiYLosfLmoN8MIyN4iD6cwDTSb0/Frlz2wEgv6cfqUwLI+49Sd8lz
-	Y9WOiDGxJVqZbtDDuUWt6uvx70Fex5RO6EhdqAi2D0O0+LqCMk6x0WumpgEkwvc5Olk0Hy1outVIu
-	nDtwvqeA==;
+	bh=0f80v41kGzDz6ww3dhajhC9FIw7j9bxuFg69AGSDJFY=; b=F8kdg+kyQllSZKVIU1kE6bLq9j
+	ggodqP1fy15OsyvC8Ach57YdDvskTWQCUDgqtpFflQi9tlE9dhdTRdVXhi+tsaUnxFRQ6NKnaqTxS
+	kxlj6Lfyyh8/5GUEjZLVQTeQFyYtxYgavcjIqQQSFS4/8MgFnN/WmfXLfc2X6AV40w9PH98lrOn9j
+	wlKAuTXdjMVcaCV3YnrEXV56wTe9tAbQL8Ew3vuq4jRYflanarDcwnx5cK6l+13TAFCG6SHHoa+oK
+	o6H3l/j6sp2W7LTYpbEX6ocAT7S/T2xRt7xwl6YEHtEA+1fK1J+lFl2KhIozg5xu/T+cSmtNzbCO+
+	pfqF8gwQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabJE-00000006NUj-44Wk;
-	Mon, 07 Dec 2026 16:11:25 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xabJr-00000006Olo-36Yd;
+	Mon, 07 Dec 2026 16:12:03 +0000
+Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabIn-00000006MWJ-1MrO;
-	Mon, 07 Dec 2026 16:10:58 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 13E234557B;
-	Mon,  7 Dec 2026 16:10:57 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796659856;
-	b=IDlQ/GBtXi+CEsjsPQPcMnaZVqeZpfdmYAX/14KliHVnN8o+/KyN8VGH6dWIuX1CKeMB
-	 fXtWD/MNKC+RbLGgw314+SUN3OhCj8PcthABB1B1bTfhvwLZT8mmxoCRda2o8PGHGXX3o
-	 t4O33qO22tBEBeTgf1ug2cptFQDbOqDK15vDxUXWTIkF3gmLVdAk59dHUuWLS65uW2dUk
-	 uxuQ7vT2qGeJcbXtT4+Q8OUfbBY4Djfv5jdI8F8EBCXnCwSNsdE5iPO3v2pEkzOnjbReF
-	 kL4YZcyqHPHUFKHkaYHxZdWbSxPbO9QnZk/jRX+rrsUGsvoSUbUJ30wEquuP1Tdsy7Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796659856;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KBlxR47A07IQTvUABljqIvMJck9oFjXfS9NN0jy3u6Y=;
-	b=fzKc1cMiSJsj9cP7BcqG2+6deEF9ZYGzgKJGkH2hJvAdXlU8DkX1jF6kvuzRU+H4SqSd
-	 pTnYST4jk/kNT0BzYMH54Pi2r5As+6h2yf1jhiyrP7jbM0xcr36ks+9osVM22RlavfVMC
-	 WE0bHKaEhnZicd4yrZlgbrBntosCacHf5IpfdF4JFa6/vI6VmsICwAzr9hkC9MVHVNT9F
-	 dyR2BrV3y9Qaewml7b3Wl/ZS2/Y4hVBYM0uL0lGLFsPkvBOV6G6/ILYgLid4GkoyxVVhh
-	 WXpbCUFly0YmywZeCtBcCzyb0G2qPjmZIzj8nowTq7g1DWB5uQqNMtNfJNGiDDBlNrA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7D4D81F00A13;
-	Mon,  7 Dec 2026 16:10:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796659856;
-	bh=KBlxR47A07IQTvUABljqIvMJck9oFjXfS9NN0jy3u6Y=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZQ3VIH2u7ti82yQTZs9NAPCRFzltceGNNW8E65GEBSs9dUBjaa1EafcPeP9r8xIiF
-	 kDgO02IvTcnBh6X3WC65L+r42guzcckI6jEt33x4IedRKw+wj1yl5CGNx+ZrhZ+Lso
-	 YI6RiWaLJTCDnEzFpETdEaEJ+zV12i32YjZSBfNQKuSONtHzjvFhgygFULg0W7K0eq
-	 QCoBiWy81dgNZ52nRF78anuMwvSH7/VRMvyhILd0lm5HK65X9povTAUGw+KxqtbtTj
-	 TEeZSNgDnqHGdRvOvVupF0qUPF2Lt/Ghsr4Z9lyl8NErNBsB05LtDsSyHpnW6KDvsc
-	 6ZcLLhO9K/m9Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8194C50E11;
-	Mon,  7 Dec 2026 16:10:35 +0000 (UTC)
-From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Tue, 08 Dec 2026 00:09:48 +0800
-Subject: [PATCH v2 09/17] clk: sunxi-ng: add support for the Allwinner V861
- CCU
+	id 1xabJb-00000006OFv-13KZ
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 07 Dec 2026 16:11:58 +0000
+Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso20415375e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 08:11:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796659905; x=1797264705; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=0f80v41kGzDz6ww3dhajhC9FIw7j9bxuFg69AGSDJFY=;
+        b=irUbielXhVQhHCPpe3AEDKRByKCD/IRB32HDbtnMNfrmzoDLGJt9YJ9XD+3VpfSi3U
+         uf/sVxct2/W6lthtSKYd+/FL3nolHMaBNGPQdaQSznNxOqEKN27vsoidX1tfbUWCOpsM
+         qLriUoDRnQjKT2i8C078tYJ/uwidQZomTTWZfzudelps/+m8A0C27+fXKYTc/OTXX1iG
+         7N1pFoneBKQamNcH21nkAvG6+4+FE9x71EyDKpkvFEnl7GmzvPOQgc+kAehM6NuRO5d5
+         s4o3bpZw5WmXnH9v7lO7+wr5ojk5b2iiYl/NjrxuxnRalo/jmUaWmmCqteOIyJ9qHcAx
+         kLeg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796659905; x=1797264705;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=0f80v41kGzDz6ww3dhajhC9FIw7j9bxuFg69AGSDJFY=;
+        b=T1+dxCHWlE//sQACk+a3CgAqWI/G3jMpLncdZm/NBzWWwa+TFcSnPWO6NUNsrDzyL4
+         Kn9YsaYoMGAR20ImP7qZOqHyyX98Fee3qb4FiUUdwJHwclgaC+edDFEg/c6JafWlBrw2
+         e3QSoDyX5Y4lVVx8irdBuaGcs0gZNLzzACpl2mMAw/CbpVjzrec4mDdbnQIrX81T2rvA
+         pw6XulhGuL2OmgoqIS/mt5aX3vj3it/h5Yeqp63F2Sx03UHI0iztUrovEEbN5uSdjzIL
+         6UJoBLtm4BR2VXliHSEOiBtbg08t3ju2FIa6/10aWyZxAEnREM6QSfkJj9zLzWvp+LjU
+         3fIA==
+X-Forwarded-Encrypted: i=1; AL+hErE0MY+ECJ7BFGTZqy7Doj/jGuT2SnuTTkO0vuoTDWVRhMH545+Zqz5nWLYpaqN5zZJ3B51M1DO1cm5GGExYDYEf@lists.infradead.org
+X-Gm-Message-State: APuU4Z9xTcM5DjJ+CxoX27zjS8/3nOAbYNEMlzSdbmTGOHm6i84Vyt8e
+	HxCU5BbzQqUJqs7ME4z66EWcmd8nDKtGTPoW0eN82D7NL6A3T2YgmHH1t1ZajZKrj7M=
+X-Gm-Gg: AZFdTZe4bXfeUCgRGwAjpZKqgJ6puiHvzTfY0pQ3nX/gxZbFn5Xh0WgOoopcG3b09/d
+	qBLlPQ/6xK1qReOUnp3/etr+9VboEiWl6ZZdNQpa5Y3cTz+TvSRwwws8LHbPLwrczO2u9ENgFiG
+	b1YgH8qxFgih2NHZ0S1RGSLbfjx4oMLRIfl/9XoNwEWyWL3TI3Xn05VkTk+BrTORlna1TqV/asU
+	p1/3d68C9jXLnzkdkuRogcOChjg5r9SOKFjHdOhHyzM5beBZhRAolKJPp15ITPRs6b7pt+thEqq
+	BnO8mLE7WlaWc0ItyO9zkIl0HfT4F1GS7aArXh1HF6maQ+pylQjpTsjz4D6bvTu4U4OF10HACL2
+	tzRl8xq1oCjtZJ33vAIfTOpUMPzmeB43bd5UIJZfMq5x9CpnJmT0GNvBe2pRiKtqrKW81NsVvwF
+	t+EzXnqtGNhHymyf5KqrXe9u9STa5/k576AQ5+RFt404mi4TTPI6h+p81JUlDkCAEsu7rkLeRyj
+	ItSQslQCLhK+6XMyV1SK9V0+RorXKpF4+5zqUsoBPDmHl1Pu+FoKY23+1n/L3DO91jJz8G2ZLcA
+	uk7Ncop16tqkb1jE+zXHCxyCZ7I1ZoWz+g+0kyrpJWWjH2G2Jow=
+X-Received: by 2002:a05:600c:8b10:b0:4bb:5de1:e92c with SMTP id 5b1f17b1804b1-4bbeb8bf30amr214696205e9.26.1796659904733;
+        Mon, 07 Dec 2026 08:11:44 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea285a26sm281859075e9.7.2026.12.07.08.11.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 08:11:44 -0800 (PST)
+From: Guillaume La Roque <glaroque@baylibre.com>
+Subject: [PATCH v5 00/11] drm/meson: add a second RGB plane on G12A
+Date: Mon, 07 Dec 2026 17:10:44 +0100
+Message-Id: <20261207-meson-g12a-osd2-v5-0-b51b88720aa7@baylibre.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-v861-v2-9-5f227d05c20a@iscas.ac.cn>
-References: <20261208-v861-v2-0-5f227d05c20a@iscas.ac.cn>
-In-Reply-To: <20261208-v861-v2-0-5f227d05c20a@iscas.ac.cn>
-To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Guo Ren <guoren@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
- Samuel Holland <samuel.holland@sifive.com>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Inochi Amaoto <inochiama@outlook.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>, Han Gao <gaohan@iscas.ac.cn>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Maxime Ripard <mripard@kernel.org>
-Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Paul Walmsley <paul.walmsley@sifive.com>, 
- Palmer Dabbelt <palmer@sifive.com>, Conor Dooley <conor@kernel.org>, 
- devicetree@vger.kernel.org, linux-csky@vger.kernel.org, 
- linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, linux-rtc@vger.kernel.org, 
- Icenowy Zheng <uwu@icenowy.me>, Han Gao <rabenda.cn@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659831; l=40584;
- i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=xA0Z266fUPfAf41TPUHfWNIRsZYhGc3GnPQPy4inN0Y=;
- b=4Njo45WvZf1tDzMDxES+6pYzjGqO2hXMRXwKumRa3u9A8a0mW+35GkYrzAkwoxh1SuldaBE3o
- TOEYlqMrHm7COL3o8PqUxM8wqA/Oe21pGNaQ9Q4gsrSVGxEg2OaGXi3
-X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
- pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
-X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
- auth_id=1262
-X-Original-From: Han Gao <gaohan@iscas.ac.cn>
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAIzaFmsC/4XQ3U4DIRAF4FdpuBaFAXa3XvkejRf8TLsYFxrYk
+ jbNvrtQNRq3iXccMnw5w5VkTB4zed5cScLis4+hBvWwIXbU4YDUu5oJMOg4B0knzDHQAwdNY3Z
+ AQRo+aGE5swOpr44J9/58E3evnzmfzBvauTFtwuiM1CQd7NiuXJro5LN9+j7QgOe5DY4+zzFdb
+ t0Kb+BXDcFWNQqnjGq9HUAwZoHhi9GXd28SPto4kdakwA8BTKwJqMSgpVa9E4DA7hDiH0JUAuy
+ +73rYGuXUHUL+Jtb/WWRbxAnVCcmccd0fYlmWD45c7aS1AQAA
+X-Change-ID: 20261124-meson-g12a-osd2-24b18a3c10c8
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Maxime Jourdan <mjourdan@baylibre.com>, 
+ Chris Wilson <chris@chris-wilson.co.uk>, 
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+ =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Simona Vetter <simona.vetter@ffwll.ch>, linux-kernel@vger.kernel.org, 
+ Guillaume La Roque <glaroque@baylibre.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659903; l=4204;
+ i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
+ bh=7/jd2EXE2ZhmYjhtNYxlWoZaXGCzRkgZ2zjJY6ybf/Y=;
+ b=4+EqG/kqsPUakWO03/3+8QrcnKT6QcUTOUfLxAtJYdOSf81Ljtjnd1O4mO5yCDYQS2vuAOU/Y
+ 4kt5EB1rrfUC+ESYufvEXwUzIW8yCLzJwT4Ix2J/VQFeL6dIi+iLOo1
+X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
+ pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261207_081147_357484_15830735 
+X-CRM114-Status: GOOD (  12.67  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -125,1200 +122,103 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: gaohan@iscas.ac.cn
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Han Gao <gaohan@iscas.ac.cn>
+VD1 only accepts YUV buffers. Add OSD2 as a second RGB plane on G12A,
+G12B and SM1.
 
-Add the main CCU driver for the V861, based on the A523 one. The driver
-leaves the CPU PLL, the CPU subsystem clocks and the E907 clocks to the
-firmware.
+OSD2 supports linear 32-bit RGB buffers, alpha blending and clipping.
+Scaling, AFBC and interlaced output are not supported.
 
-Unlike on the A523, the second divider of the 27 MHz output is a power
-of two. pll-audio-4x does not pass rate changes up, as its parent also
-feeds the UART clock mux.
+Tested on VIM3 with modetest and atomic KMS tests: 1080p, 720p, clipping,
+framebuffer offsets, alpha and enable/disable cycles. Canvas pitch limits
+and devices-only suspend/resume also pass. On v2, a green 100x100 OSD2
+plane at (1000,600) was checked against a border drawn by the primary
+plane.
 
-Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+Runtime testing is limited to VIM3 (G12B); G12A and SM1 are untested.
+
+Based on drm-misc-next at b5a1ab58fb65.
+Built for arm64 with Clang and W=1.
+
 ---
- drivers/clk/sunxi-ng/Kconfig            |   10 +
- drivers/clk/sunxi-ng/Makefile           |    2 +
- drivers/clk/sunxi-ng/ccu-sun252i-v861.c | 1117 +++++++++++++++++++++++++++++++
- 3 files changed, 1129 insertions(+)
+Changes in v5:
+- Sashiko found an early canvas release on unbind (patch 9) and a clipping
+  overflow at INT_MIN (patch 10) during local runs.
+- Check OSD1 address alignment even when the plane is fully clipped.
+- Check the AFBC offset and size at framebuffer creation. Use the
+  superblock-aligned height for the G12A decoder.
+- Send the flip event after the OSD and VD1 updates. Keep the old
+  framebuffer until that flip completes.
+- Stop ENCI on CVBS disable.
+- Set up the OSD2 canvas before enabling the plane.
+- Link to v4: https://patch.msgid.link/20261204-meson-g12a-osd2-v4-0-ad356340dbd6@baylibre.com
 
-diff --git a/drivers/clk/sunxi-ng/Kconfig b/drivers/clk/sunxi-ng/Kconfig
-index 6af2d020e03e..890a0cbb45b6 100644
---- a/drivers/clk/sunxi-ng/Kconfig
-+++ b/drivers/clk/sunxi-ng/Kconfig
-@@ -22,6 +22,16 @@ config SUN20I_D1_R_CCU
- 	default ARCH_SUNXI
- 	depends on MACH_SUN8I || RISCV || COMPILE_TEST
- 
-+config SUN252I_V861_CCU
-+	tristate "Support for the Allwinner V861 CCU"
-+	default ARCH_SUNXI
-+	depends on RISCV || COMPILE_TEST
-+	help
-+	  Support for the main clock control unit of the Allwinner V861
-+	  SoC. It provides the PLLs, the bus and module clocks and the
-+	  reset lines of most peripherals, so it is required on boards
-+	  based on this SoC.
-+
- config SUN50I_A64_CCU
- 	tristate "Support for the Allwinner A64 CCU"
- 	default ARCH_SUNXI
-diff --git a/drivers/clk/sunxi-ng/Makefile b/drivers/clk/sunxi-ng/Makefile
-index a1c4087d7241..01869330dc4e 100644
---- a/drivers/clk/sunxi-ng/Makefile
-+++ b/drivers/clk/sunxi-ng/Makefile
-@@ -27,6 +27,7 @@ sunxi-ccu-y			+= ccu_mp.o
- obj-$(CONFIG_SUNIV_F1C100S_CCU)	+= suniv-f1c100s-ccu.o
- obj-$(CONFIG_SUN20I_D1_CCU)	+= sun20i-d1-ccu.o
- obj-$(CONFIG_SUN20I_D1_R_CCU)	+= sun20i-d1-r-ccu.o
-+obj-$(CONFIG_SUN252I_V861_CCU)	+= sun252i-v861-ccu.o
- obj-$(CONFIG_SUN50I_A64_CCU)	+= sun50i-a64-ccu.o
- obj-$(CONFIG_SUN50I_A100_CCU)	+= sun50i-a100-ccu.o
- obj-$(CONFIG_SUN50I_A100_R_CCU)	+= sun50i-a100-r-ccu.o
-@@ -55,6 +56,7 @@ obj-$(CONFIG_SUN9I_A80_CCU)	+= sun9i-a80-usb-ccu.o
- suniv-f1c100s-ccu-y		+= ccu-suniv-f1c100s.o
- sun20i-d1-ccu-y			+= ccu-sun20i-d1.o
- sun20i-d1-r-ccu-y		+= ccu-sun20i-d1-r.o
-+sun252i-v861-ccu-y		+= ccu-sun252i-v861.o
- sun50i-a64-ccu-y		+= ccu-sun50i-a64.o
- sun50i-a100-ccu-y		+= ccu-sun50i-a100.o
- sun50i-a100-r-ccu-y		+= ccu-sun50i-a100-r.o
-diff --git a/drivers/clk/sunxi-ng/ccu-sun252i-v861.c b/drivers/clk/sunxi-ng/ccu-sun252i-v861.c
-new file mode 100644
-index 000000000000..af84c49fbaf1
---- /dev/null
-+++ b/drivers/clk/sunxi-ng/ccu-sun252i-v861.c
-@@ -0,0 +1,1117 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) 2026 Han Gao <gaohan@iscas.ac.cn>
-+ *
-+ * Based on the A523 CCU driver:
-+ *   Copyright (C) 2023-2024 Arm Ltd.
-+ */
-+
-+#include <linux/clk-provider.h>
-+#include <linux/io.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+
-+#include <dt-bindings/clock/sun252i-v861-ccu.h>
-+#include <dt-bindings/reset/sun252i-v861-ccu.h>
-+
-+#include "ccu_common.h"
-+#include "ccu_reset.h"
-+
-+#include "ccu_div.h"
-+#include "ccu_gate.h"
-+#include "ccu_mp.h"
-+#include "ccu_mux.h"
-+#include "ccu_nkmp.h"
-+#include "ccu_nm.h"
-+
-+static const struct clk_parent_data osc24M[] = {
-+	{ .fw_name = "hosc" }
-+};
-+
-+/**************************************************************************
-+ *                              PLLs                                      *
-+ **************************************************************************/
-+
-+/* The CPU PLL at 0x000 is left to the firmware. */
-+
-+#define SUN252I_V861_PLL_DDR_REG	0x010
-+static struct ccu_nkmp pll_ddr_clk = {
-+	.enable		= BIT(27),
-+	.lock		= BIT(28),
-+	.n		= _SUNXI_CCU_MULT_MIN(8, 8, 11),
-+	.m		= _SUNXI_CCU_DIV(1, 1), /* input divider */
-+	.p		= _SUNXI_CCU_DIV(0, 1), /* output divider */
-+	.common		= {
-+		.reg		= SUN252I_V861_PLL_DDR_REG,
-+		.hw.init	= CLK_HW_INIT_PARENTS_DATA("pll-ddr", osc24M,
-+							   &ccu_nkmp_ops,
-+							   CLK_SET_RATE_GATE |
-+							   CLK_IS_CRITICAL),
-+	},
-+};
-+
-+/*
-+ * There is no clock output at the VCO rate (2.4 GHz). The outputs have their
-+ * own dividers, so model them as divider clocks of the VCO.
-+ */
-+#define SUN252I_V861_PLL_PERIPH0_REG	0x020
-+static struct ccu_nm pll_periph0_4x_clk = {
-+	.enable		= BIT(27),
-+	.lock		= BIT(28),
-+	.n		= _SUNXI_CCU_MULT_MIN(8, 8, 11),
-+	.m		= _SUNXI_CCU_DIV(1, 1), /* input divider */
-+	.common		= {
-+		.reg		= SUN252I_V861_PLL_PERIPH0_REG,
-+		.hw.init	= CLK_HW_INIT_PARENTS_DATA("pll-periph0-4x",
-+							   osc24M, &ccu_nm_ops,
-+							   CLK_SET_RATE_GATE),
-+	},
-+};
-+
-+static const struct clk_hw *pll_periph0_4x_hws[] = {
-+	&pll_periph0_4x_clk.common.hw
-+};
-+
-+static SUNXI_CCU_M_HWS(pll_periph0_2x_clk, "pll-periph0-2x",
-+		       pll_periph0_4x_hws, 0x020, 16, 3, 0);
-+static const struct clk_hw *pll_periph0_2x_hws[] = {
-+	&pll_periph0_2x_clk.common.hw
-+};
-+
-+static SUNXI_CCU_M_HWS(pll_periph0_800M_clk, "pll-periph0-800M",
-+		       pll_periph0_4x_hws, 0x020, 20, 3, 0);
-+static SUNXI_CCU_M_HWS(pll_periph0_480M_clk, "pll-periph0-480M",
-+		       pll_periph0_4x_hws, 0x020, 2, 3, 0);
-+static const struct clk_hw *pll_periph0_480M_hws[] = {
-+	&pll_periph0_480M_clk.common.hw
-+};
-+
-+static CLK_FIXED_FACTOR_HWS(pll_periph0_600M_clk, "pll-periph0-600M",
-+			    pll_periph0_2x_hws, 2, 1, 0);
-+static CLK_FIXED_FACTOR_HWS(pll_periph0_400M_clk, "pll-periph0-400M",
-+			    pll_periph0_2x_hws, 3, 1, 0);
-+static const struct clk_hw *pll_periph0_400M_hws[] = {
-+	&pll_periph0_400M_clk.hw
-+};
-+
-+static CLK_FIXED_FACTOR_HWS(pll_periph0_300M_clk, "pll-periph0-300M",
-+			    pll_periph0_2x_hws, 4, 1, 0);
-+static const struct clk_hw *pll_periph0_300M_hws[] = {
-+	&pll_periph0_300M_clk.hw
-+};
-+
-+static CLK_FIXED_FACTOR_HWS(pll_periph0_200M_clk, "pll-periph0-200M",
-+			    pll_periph0_400M_hws, 2, 1, 0);
-+static CLK_FIXED_FACTOR_HWS(pll_periph0_150M_clk, "pll-periph0-150M",
-+			    pll_periph0_300M_hws, 2, 1, 0);
-+static const struct clk_hw *pll_periph0_150M_hws[] = {
-+	&pll_periph0_150M_clk.hw
-+};
-+
-+static CLK_FIXED_FACTOR_HWS(pll_periph0_160M_clk, "pll-periph0-160M",
-+			    pll_periph0_480M_hws, 3, 1, 0);
-+static const struct clk_hw *pll_periph0_160M_hws[] = {
-+	&pll_periph0_160M_clk.hw
-+};
-+
-+/*
-+ * The video, CSI and NPU PLLs share one layout: the 4x output divides the
-+ * VCO by one or two, while the 2x and 1x outputs divide it by two and four.
-+ */
-+#define SUN252I_V861_PLL_VIDEO_REG	0x040
-+static struct ccu_nm pll_video_8x_clk = {
-+	.enable		= BIT(27),
-+	.lock		= BIT(28),
-+	.n		= _SUNXI_CCU_MULT_MIN(8, 8, 11),
-+	.m		= _SUNXI_CCU_DIV(1, 1), /* input divider */
-+	.common		= {
-+		.reg		= SUN252I_V861_PLL_VIDEO_REG,
-+		.hw.init	= CLK_HW_INIT_PARENTS_DATA("pll-video-8x",
-+							   osc24M, &ccu_nm_ops,
-+							   CLK_SET_RATE_GATE),
-+	},
-+};
-+
-+static const struct clk_hw *pll_video_8x_hws[] = {
-+	&pll_video_8x_clk.common.hw
-+};
-+
-+static SUNXI_CCU_M_HWS(pll_video_4x_clk, "pll-video-4x",
-+		       pll_video_8x_hws, 0x040, 0, 1, 0);
-+static CLK_FIXED_FACTOR_HWS(pll_video_2x_clk, "pll-video-2x",
-+			    pll_video_8x_hws, 2, 1, 0);
-+static CLK_FIXED_FACTOR_HWS(pll_video_1x_clk, "pll-video-1x",
-+			    pll_video_8x_hws, 4, 1, 0);
-+
-+#define SUN252I_V861_PLL_CSI_REG	0x048
-+static struct ccu_nm pll_csi_8x_clk = {
-+	.enable		= BIT(27),
-+	.lock		= BIT(28),
-+	.n		= _SUNXI_CCU_MULT_MIN(8, 8, 11),
-+	.m		= _SUNXI_CCU_DIV(1, 1), /* input divider */
-+	.common		= {
-+		.reg		= SUN252I_V861_PLL_CSI_REG,
-+		.hw.init	= CLK_HW_INIT_PARENTS_DATA("pll-csi-8x",
-+							   osc24M, &ccu_nm_ops,
-+							   CLK_SET_RATE_GATE),
-+	},
-+};
-+
-+static const struct clk_hw *pll_csi_8x_hws[] = {
-+	&pll_csi_8x_clk.common.hw
-+};
-+
-+static SUNXI_CCU_M_HWS(pll_csi_4x_clk, "pll-csi-4x",
-+		       pll_csi_8x_hws, 0x048, 0, 1, 0);
-+static CLK_FIXED_FACTOR_HWS(pll_csi_2x_clk, "pll-csi-2x",
-+			    pll_csi_8x_hws, 2, 1, 0);
-+static CLK_FIXED_FACTOR_HWS(pll_csi_1x_clk, "pll-csi-1x",
-+			    pll_csi_8x_hws, 4, 1, 0);
-+
-+/*
-+ * The audio PLL VCO feeds three output dividers. Two further dividers, in
-+ * the pre-divider register at 0xe00, derive the 4x and 1x audio clocks.
-+ * Their alternative fractional dividers are not used, see the probe function.
-+ */
-+#define SUN252I_V861_PLL_AUDIO_REG	0x078
-+static struct ccu_nm pll_audio_clk = {
-+	.enable		= BIT(27),
-+	.lock		= BIT(28),
-+	.n		= _SUNXI_CCU_MULT_MIN(8, 8, 11),
-+	.m		= _SUNXI_CCU_DIV(1, 1), /* input divider */
-+	.common		= {
-+		.reg		= SUN252I_V861_PLL_AUDIO_REG,
-+		.hw.init	= CLK_HW_INIT_PARENTS_DATA("pll-audio",
-+							   osc24M, &ccu_nm_ops,
-+							   CLK_SET_RATE_GATE),
-+	},
-+};
-+
-+static const struct clk_hw *pll_audio_hws[] = {
-+	&pll_audio_clk.common.hw
-+};
-+
-+static SUNXI_CCU_M_HWS(pll_audio_div2_clk, "pll-audio-div2",
-+		       pll_audio_hws, 0x078, 16, 3, 0);
-+static SUNXI_CCU_M_HWS(pll_audio_div3_clk, "pll-audio-div3",
-+		       pll_audio_hws, 0x078, 20, 3, 0);
-+static SUNXI_CCU_M_HWS(pll_audio_div5_clk, "pll-audio-div5",
-+		       pll_audio_hws, 0x078, 2, 3, 0);
-+static const struct clk_hw *pll_audio_div2_hws[] = {
-+	&pll_audio_div2_clk.common.hw
-+};
-+
-+static const struct clk_hw *pll_audio_div5_hws[] = {
-+	&pll_audio_div5_clk.common.hw
-+};
-+
-+/*
-+ * The audio PLL P0 divider also feeds the UART bus clock mux, so keep audio
-+ * rate changes from propagating to it.
-+ */
-+#define SUN252I_V861_PLL_AUDIO_PRE_DIV_REG	0xe00
-+static SUNXI_CCU_M_HWS(pll_audio_4x_clk, "pll-audio-4x",
-+		       pll_audio_div2_hws, 0xe00, 5, 5, 0);
-+static SUNXI_CCU_M_HWS(pll_audio_1x_clk, "pll-audio-1x",
-+		       pll_audio_div5_hws, 0xe00, 0, 5, CLK_SET_RATE_PARENT);
-+
-+#define SUN252I_V861_PLL_NPU_REG	0x080
-+static struct ccu_nm pll_npu_8x_clk = {
-+	.enable		= BIT(27),
-+	.lock		= BIT(28),
-+	.n		= _SUNXI_CCU_MULT_MIN(8, 8, 11),
-+	.m		= _SUNXI_CCU_DIV(1, 1), /* input divider */
-+	.common		= {
-+		.reg		= SUN252I_V861_PLL_NPU_REG,
-+		.hw.init	= CLK_HW_INIT_PARENTS_DATA("pll-npu-8x",
-+							   osc24M, &ccu_nm_ops,
-+							   CLK_SET_RATE_GATE),
-+	},
-+};
-+
-+static const struct clk_hw *pll_npu_8x_hws[] = {
-+	&pll_npu_8x_clk.common.hw
-+};
-+
-+static SUNXI_CCU_M_HWS(pll_npu_4x_clk, "pll-npu-4x",
-+		       pll_npu_8x_hws, 0x080, 0, 1, 0);
-+static CLK_FIXED_FACTOR_HWS(pll_npu_2x_clk, "pll-npu-2x",
-+			    pll_npu_8x_hws, 2, 1, 0);
-+static CLK_FIXED_FACTOR_HWS(pll_npu_1x_clk, "pll-npu-1x",
-+			    pll_npu_8x_hws, 4, 1, 0);
-+
-+/**************************************************************************
-+ *                           bus clocks                                   *
-+ **************************************************************************/
-+
-+/*
-+ * The CPU subsystem clocks between 0x4fc and 0x50c, including the IPMC used
-+ * for CPU power management, are left to the firmware.
-+ */
-+
-+static const struct clk_parent_data ahb_apb_parents[] = {
-+	{ .fw_name = "hosc" },
-+	{ .fw_name = "losc" },
-+	{ .fw_name = "iosc" },
-+	{ .hw = &pll_periph0_600M_clk.hw },
-+};
-+
-+static SUNXI_CCU_MP_DATA_WITH_MUX(ahb_clk, "ahb", ahb_apb_parents, 0x510,
-+				  0, 5,		/* M */
-+				  8, 2,		/* P */
-+				  24, 2,	/* mux */
-+				  CLK_IS_CRITICAL);
-+static const struct clk_hw *ahb_hws[] = { &ahb_clk.common.hw };
-+
-+static SUNXI_CCU_MP_DATA_WITH_MUX(apb0_clk, "apb0", ahb_apb_parents, 0x520,
-+				  0, 5,		/* M */
-+				  8, 2,		/* P */
-+				  24, 2,	/* mux */
-+				  0);
-+static const struct clk_hw *apb0_hws[] = { &apb0_clk.common.hw };
-+
-+static SUNXI_CCU_MP_DATA_WITH_MUX(apb1_clk, "apb1", ahb_apb_parents, 0x524,
-+				  0, 5,		/* M */
-+				  8, 2,		/* P */
-+				  24, 2,	/* mux */
-+				  0);
-+static const struct clk_hw *apb1_hws[] = { &apb1_clk.common.hw };
-+
-+static const struct clk_parent_data apb_uart_parents[] = {
-+	{ .fw_name = "hosc" },
-+	{ .fw_name = "losc" },
-+	{ .fw_name = "iosc" },
-+	{ .hw = &pll_periph0_600M_clk.hw },
-+	{ .hw = &pll_audio_div2_clk.common.hw },
-+};
-+
-+static SUNXI_CCU_MP_DATA_WITH_MUX(apb_uart_clk, "apb-uart", apb_uart_parents,
-+				  0x528,
-+				  0, 5,		/* M */
-+				  8, 2,		/* P */
-+				  24, 3,	/* mux */
-+				  0);
-+static const struct clk_hw *apb_uart_hws[] = { &apb_uart_clk.common.hw };
-+
-+/**************************************************************************
-+ *                          mod clocks with gates                         *
-+ **************************************************************************/
-+
-+static const struct clk_hw *de_g2d_parents[] = {
-+	&pll_periph0_300M_clk.hw,
-+	&pll_video_1x_clk.hw,
-+};
-+
-+static SUNXI_CCU_M_HW_WITH_MUX_GATE(de_clk, "de", de_g2d_parents, 0x600,
-+				    0, 5,	/* M */
-+				    24, 1,	/* mux */
-+				    BIT(31),	/* gate */
-+				    0);
-+
-+static SUNXI_CCU_GATE_HWS(bus_de_clk, "bus-de", ahb_hws, 0x60c, BIT(0), 0);
-+
-+static SUNXI_CCU_M_HW_WITH_MUX_GATE(g2d_clk, "g2d", de_g2d_parents, 0x630,
-+				    0, 5,	/* M */
-+				    24, 1,	/* mux */
-+				    BIT(31),	/* gate */
-+				    0);
-+
-+static SUNXI_CCU_GATE_HWS(bus_g2d_clk, "bus-g2d", ahb_hws, 0x63c, BIT(0), 0);
-+
-+static const struct clk_parent_data ce_parents[] = {
-+	{ .fw_name = "hosc" },
-+	{ .hw = &pll_periph0_400M_clk.hw },
-+	{ .hw = &pll_periph0_300M_clk.hw },
-+};
-+
-+static SUNXI_CCU_M_DATA_WITH_MUX_GATE(ce_clk, "ce", ce_parents, 0x680,
-+				      0, 4,	/* M */
-+				      24, 3,	/* mux */
-+				      BIT(31),	/* gate */
-+				      0);
-+
-+static SUNXI_CCU_GATE_HWS(bus_ce_clk, "bus-ce", ahb_hws, 0x68c, BIT(0), 0);
-+static SUNXI_CCU_GATE_HWS(bus_ce_sys_clk, "bus-ce-sys", ahb_hws, 0x68c,
-+			  BIT(1), 0);
-+
-+static const struct clk_hw *ve_parents[] = {
-+	&pll_periph0_300M_clk.hw,
-+	&pll_periph0_400M_clk.hw,
-+	&pll_periph0_480M_clk.common.hw,
-+	&pll_periph0_600M_clk.hw,
-+	&pll_video_4x_clk.common.hw,
-+	&pll_csi_4x_clk.common.hw,
-+	&pll_audio_div3_clk.common.hw,
-+};
-+
-+static SUNXI_CCU_M_HW_WITH_MUX_GATE(ve_clk, "ve", ve_parents, 0x690,
-+				    0, 5,	/* M */
-+				    24, 3,	/* mux */
-+				    BIT(31),	/* gate */
-+				    0);
-+
-+static SUNXI_CCU_GATE_HWS(bus_ve_clk, "bus-ve", ahb_hws, 0x69c, BIT(0), 0);
-+
-+static const struct clk_hw *npu_parents[] = {
-+	&pll_periph0_800M_clk.common.hw,
-+	&pll_periph0_600M_clk.hw,
-+	&pll_npu_4x_clk.common.hw,
-+};
-+
-+static SUNXI_CCU_M_HW_WITH_MUX_GATE(npu_clk, "npu", npu_parents, 0x6e0,
-+				    0, 5,	/* M */
-+				    24, 2,	/* mux */
-+				    BIT(31),	/* gate */
-+				    0);
-+
-+static SUNXI_CCU_GATE_HWS(bus_npu_clk, "bus-npu", ahb_hws, 0x6ec, BIT(0), 0);
-+
-+static SUNXI_CCU_GATE_HWS(bus_sgdma_clk, "bus-sgdma", ahb_hws, 0x70c,
-+			  BIT(0), 0);
-+static SUNXI_CCU_GATE_HWS(bus_ndma_clk, "bus-ndma", ahb_hws, 0x70c,
-+			  BIT(1), 0);
-+
-+static SUNXI_CCU_GATE_HWS(bus_msgbox0_clk, "bus-msgbox0", ahb_hws, 0x71c,
-+			  BIT(0), 0);
-+static SUNXI_CCU_GATE_HWS(bus_msgbox1_clk, "bus-msgbox1", ahb_hws, 0x71c,
-+			  BIT(1), 0);
-+
-+static SUNXI_CCU_GATE_HWS(bus_spinlock_clk, "bus-spinlock", ahb_hws, 0x72c,
-+			  BIT(0), 0);
-+
-+static SUNXI_CCU_GATE_HWS(bus_hstimer_clk, "bus-hstimer", ahb_hws, 0x73c,
-+			  BIT(0), 0);
-+
-+static SUNXI_CCU_GATE_DATA(avs_clk, "avs", osc24M, 0x740, BIT(31), 0);
-+
-+/* The timer bus clock gate has its own register, apart from the reset. */
-+static SUNXI_CCU_GATE_HWS(bus_timer_clk, "bus-timer", apb0_hws, 0x744,
-+			  BIT(31), 0);
-+
-+static SUNXI_CCU_GATE_HWS(bus_dbg_clk, "bus-dbg", ahb_hws, 0x78c, BIT(0), 0);
-+
-+static SUNXI_CCU_GATE_HWS(bus_pwm_clk, "bus-pwm", apb0_hws, 0x7ac, BIT(0), 0);
-+
-+static const struct clk_parent_data dram_parents[] = {
-+	{ .fw_name = "hosc" },
-+	{ .hw = &pll_ddr_clk.common.hw },
-+	{ .hw = &pll_periph0_2x_clk.common.hw },
-+	{ .hw = &pll_periph0_800M_clk.common.hw },
-+};
-+
-+static SUNXI_CCU_MP_DATA_WITH_MUX_GATE_FEAT(dram_clk, "dram", dram_parents,
-+					    0x800,
-+					    0, 5,	/* M */
-+					    8, 2,	/* P */
-+					    24, 3,	/* mux */
-+					    BIT(31),	/* gate */
-+					    CLK_IS_CRITICAL,
-+					    CCU_FEATURE_UPDATE_BIT);
-+
-+/* MBUS runs at a quarter of the DRAM clock. */
-+static CLK_FIXED_FACTOR_HW(mbus_clk, "mbus", &dram_clk.common.hw, 4, 1, 0);
-+static const struct clk_hw *mbus_hws[] = { &mbus_clk.hw };
-+
-+static SUNXI_CCU_GATE_HWS(mbus_dma_clk, "mbus-dma", mbus_hws,
-+			  0x804, BIT(0), 0);
-+static SUNXI_CCU_GATE_HWS(mbus_ve_clk, "mbus-ve", mbus_hws,
-+			  0x804, BIT(1), 0);
-+static SUNXI_CCU_GATE_HWS(mbus_ce_clk, "mbus-ce", mbus_hws,
-+			  0x804, BIT(2), 0);
-+static SUNXI_CCU_GATE_HWS(mbus_csi_clk, "mbus-csi", mbus_hws,
-+			  0x804, BIT(8), 0);
-+static SUNXI_CCU_GATE_HWS(mbus_isp_clk, "mbus-isp", mbus_hws,
-+			  0x804, BIT(9), 0);
-+static SUNXI_CCU_GATE_HWS(mbus_g2d_clk, "mbus-g2d", mbus_hws,
-+			  0x804, BIT(10), 0);
-+
-+static SUNXI_CCU_GATE_HWS(bus_dram_clk, "bus-dram", ahb_hws, 0x80c,
-+			  BIT(0), CLK_IS_CRITICAL);
-+
-+/*
-+ * The MMC controllers use timing mode 1, in which the card clock is half
-+ * of the module clock, so model that with a fixed post-divider.
-+ */
-+static const struct clk_parent_data mmc0_mmc1_parents[] = {
-+	{ .fw_name = "hosc" },
-+	{ .hw = &pll_periph0_400M_clk.hw },
-+	{ .hw = &pll_periph0_300M_clk.hw },
-+	{ .hw = &pll_video_4x_clk.common.hw },
-+	{ .hw = &pll_ddr_clk.common.hw },
-+};
-+
-+static SUNXI_CCU_MP_DATA_WITH_MUX_GATE_POSTDIV(mmc0_clk, "mmc0",
-+					       mmc0_mmc1_parents, 0x830,
-+					       0, 4,	/* M */
-+					       8, 2,	/* P */
-+					       24, 3,	/* mux */
-+					       BIT(31),	/* gate */
-+					       2,	/* post-div */
-+					       0);
-+
-+static SUNXI_CCU_MP_DATA_WITH_MUX_GATE_POSTDIV(mmc1_clk, "mmc1",
-+					       mmc0_mmc1_parents, 0x834,
-+					       0, 4,	/* M */
-+					       8, 2,	/* P */
-+					       24, 3,	/* mux */
-+					       BIT(31),	/* gate */
-+					       2,	/* post-div */
-+					       0);
-+
-+static const struct clk_parent_data mmc2_parents[] = {
-+	{ .fw_name = "hosc" },
-+	{ .hw = &pll_periph0_600M_clk.hw },
-+	{ .hw = &pll_periph0_800M_clk.common.hw },
-+	{ .hw = &pll_video_4x_clk.common.hw },
-+	{ .hw = &pll_ddr_clk.common.hw },
-+};
-+
-+static SUNXI_CCU_MP_DATA_WITH_MUX_GATE_POSTDIV(mmc2_clk, "mmc2",
-+					       mmc2_parents, 0x838,
-+					       0, 4,	/* M */
-+					       8, 2,	/* P */
-+					       24, 3,	/* mux */
-+					       BIT(31),	/* gate */
-+					       2,	/* post-div */
-+					       0);
-+
-+static SUNXI_CCU_GATE_HWS(bus_mmc0_clk, "bus-mmc0", ahb_hws, 0x84c, BIT(0), 0);
-+static SUNXI_CCU_GATE_HWS(bus_mmc1_clk, "bus-mmc1", ahb_hws, 0x84c, BIT(1), 0);
-+static SUNXI_CCU_GATE_HWS(bus_mmc2_clk, "bus-mmc2", ahb_hws, 0x84c, BIT(2), 0);
-+
-+static const struct clk_parent_data psram_parents[] = {
-+	{ .fw_name = "hosc" },
-+	{ .hw = &pll_periph0_480M_clk.common.hw },
-+	{ .hw = &pll_periph0_400M_clk.hw },
-+	{ .hw = &pll_periph0_300M_clk.hw },
-+};
-+
-+static SUNXI_CCU_M_DATA_WITH_MUX_GATE(psram_clk, "psram", psram_parents, 0x850,
-+				      0, 5,	/* M */
-+				      24, 3,	/* mux */
-+				      BIT(31),	/* gate */
-+				      0);
-+
-+static SUNXI_CCU_GATE_HWS(bus_psram_clk, "bus-psram", ahb_hws, 0x85c,
-+			  BIT(0), 0);
-+
-+static SUNXI_CCU_GATE_HWS(bus_uart0_clk, "bus-uart0", apb_uart_hws, 0x90c,
-+			  BIT(0), 0);
-+static SUNXI_CCU_GATE_HWS(bus_uart1_clk, "bus-uart1", apb_uart_hws, 0x90c,
-+			  BIT(1), 0);
-+static SUNXI_CCU_GATE_HWS(bus_uart2_clk, "bus-uart2", apb_uart_hws, 0x90c,
-+			  BIT(2), 0);
-+static SUNXI_CCU_GATE_HWS(bus_uart3_clk, "bus-uart3", apb_uart_hws, 0x90c,
-+			  BIT(3), 0);
-+
-+static SUNXI_CCU_GATE_HWS(bus_i2c0_clk, "bus-i2c0", apb1_hws, 0x91c,
-+			  BIT(0), 0);
-+static SUNXI_CCU_GATE_HWS(bus_i2c1_clk, "bus-i2c1", apb1_hws, 0x91c,
-+			  BIT(1), 0);
-+static SUNXI_CCU_GATE_HWS(bus_i2c2_clk, "bus-i2c2", apb1_hws, 0x91c,
-+			  BIT(2), 0);
-+static SUNXI_CCU_GATE_HWS(bus_i2c3_clk, "bus-i2c3", apb1_hws, 0x91c,
-+			  BIT(3), 0);
-+
-+static const struct clk_parent_data spi_parents[] = {
-+	{ .fw_name = "hosc" },
-+	{ .hw = &pll_periph0_300M_clk.hw },
-+	{ .hw = &pll_periph0_200M_clk.hw },
-+};
-+
-+static SUNXI_CCU_MP_DATA_WITH_MUX_GATE(spi0_clk, "spi0", spi_parents, 0x940,
-+				       0, 4,	/* M */
-+				       8, 2,	/* P */
-+				       24, 3,	/* mux */
-+				       BIT(31),	/* gate */
-+				       0);
-+static SUNXI_CCU_MP_DATA_WITH_MUX_GATE(spi1_clk, "spi1", spi_parents, 0x944,
-+				       0, 4,	/* M */
-+				       8, 2,	/* P */
-+				       24, 3,	/* mux */
-+				       BIT(31),	/* gate */
-+				       0);
-+static SUNXI_CCU_MP_DATA_WITH_MUX_GATE(spi2_clk, "spi2", spi_parents, 0x948,
-+				       0, 4,	/* M */
-+				       8, 2,	/* P */
-+				       24, 3,	/* mux */
-+				       BIT(31),	/* gate */
-+				       0);
-+
-+static const struct clk_parent_data spif_parents[] = {
-+	{ .fw_name = "hosc" },
-+	{ .hw = &pll_periph0_400M_clk.hw },
-+	{ .hw = &pll_periph0_300M_clk.hw },
-+};
-+
-+static SUNXI_CCU_MP_DATA_WITH_MUX_GATE(spif_clk, "spif", spif_parents, 0x950,
-+				       0, 4,	/* M */
-+				       8, 2,	/* P */
-+				       24, 3,	/* mux */
-+				       BIT(31),	/* gate */
-+				       0);
-+
-+static SUNXI_CCU_GATE_HWS(bus_spi0_clk, "bus-spi0", ahb_hws, 0x96c, BIT(0), 0);
-+static SUNXI_CCU_GATE_HWS(bus_spi1_clk, "bus-spi1", ahb_hws, 0x96c, BIT(1), 0);
-+static SUNXI_CCU_GATE_HWS(bus_spi2_clk, "bus-spi2", ahb_hws, 0x96c, BIT(2), 0);
-+static SUNXI_CCU_GATE_HWS(bus_spif_clk, "bus-spif", ahb_hws, 0x96c, BIT(4), 0);
-+
-+static SUNXI_CCU_GATE_HWS_WITH_PREDIV(gmac_25M_clk, "gmac-25M",
-+				      pll_periph0_150M_hws,
-+				      0x970, BIT(31) | BIT(30), 6, 0);
-+static SUNXI_CCU_GATE_HWS(bus_gmac_clk, "bus-gmac", ahb_hws, 0x97c,
-+			  BIT(0), 0);
-+
-+static SUNXI_CCU_GATE_HWS(bus_gpadc_clk, "bus-gpadc", apb0_hws, 0x9ec,
-+			  BIT(0), 0);
-+
-+static SUNXI_CCU_GATE_HWS(bus_ths_clk, "bus-ths", apb0_hws, 0x9fc, BIT(0), 0);
-+
-+static const struct clk_hw *audio_parents[] = {
-+	&pll_audio_1x_clk.common.hw,
-+	&pll_audio_4x_clk.common.hw,
-+};
-+
-+static SUNXI_CCU_M_HW_WITH_MUX_GATE(i2s0_clk, "i2s0", audio_parents, 0xa10,
-+				    0, 4,	/* M */
-+				    24, 1,	/* mux */
-+				    BIT(31),	/* gate */
-+				    CLK_SET_RATE_PARENT);
-+
-+static SUNXI_CCU_GATE_HWS(bus_i2s0_clk, "bus-i2s0", apb0_hws, 0xa2c,
-+			  BIT(0), 0);
-+
-+static SUNXI_CCU_M_HW_WITH_MUX_GATE(audio_codec_dac_clk, "audio-codec-dac",
-+				    audio_parents, 0xa50,
-+				    0, 4,	/* M */
-+				    24, 1,	/* mux */
-+				    BIT(31),	/* gate */
-+				    CLK_SET_RATE_PARENT);
-+
-+static SUNXI_CCU_M_HW_WITH_MUX_GATE(audio_codec_adc_clk, "audio-codec-adc",
-+				    audio_parents, 0xa54,
-+				    0, 4,	/* M */
-+				    24, 1,	/* mux */
-+				    BIT(31),	/* gate */
-+				    CLK_SET_RATE_PARENT);
-+
-+static SUNXI_CCU_GATE_HWS(bus_audio_codec_clk, "bus-audio-codec", apb0_hws,
-+			  0xa5c, BIT(0), 0);
-+
-+/*
-+ * The first two parents provide 12 MHz, from a 48 MHz clock synchronized by
-+ * pll-periph0 and from the 24 MHz oscillator.
-+ */
-+static const struct clk_parent_data usb_ohci_parents[] = {
-+	{ .hw = &pll_periph0_4x_clk.common.hw },
-+	{ .fw_name = "hosc" },
-+	{ .fw_name = "losc" },
-+	{ .fw_name = "iosc" },
-+};
-+
-+static const struct ccu_mux_fixed_prediv usb_ohci_predivs[] = {
-+	{ .index = 0, .div = 200 },
-+	{ .index = 1, .div = 2 },
-+};
-+
-+static struct ccu_mux usb_ohci0_clk = {
-+	.enable		= BIT(31),
-+	.mux		= {
-+		.shift		= 24,
-+		.width		= 2,
-+		.fixed_predivs	= usb_ohci_predivs,
-+		.n_predivs	= ARRAY_SIZE(usb_ohci_predivs),
-+	},
-+	.common		= {
-+		.reg		= 0xa70,
-+		.features	= CCU_FEATURE_FIXED_PREDIV,
-+		.hw.init	= CLK_HW_INIT_PARENTS_DATA("usb-ohci0",
-+							   usb_ohci_parents,
-+							   &ccu_mux_ops,
-+							   0),
-+	},
-+};
-+
-+static SUNXI_CCU_GATE_HWS(bus_ohci0_clk, "bus-ohci0", ahb_hws, 0xa8c,
-+			  BIT(0), 0);
-+static SUNXI_CCU_GATE_HWS(bus_ehci0_clk, "bus-ehci0", ahb_hws, 0xa8c,
-+			  BIT(4), 0);
-+static SUNXI_CCU_GATE_HWS(bus_otg_clk, "bus-otg", ahb_hws, 0xa8c, BIT(8), 0);
-+
-+static SUNXI_CCU_GATE_HWS(bus_dpss_top_clk, "bus-dpss-top", ahb_hws, 0xabc,
-+			  BIT(0), 0);
-+
-+static const struct clk_hw *tcon_lcd_parents[] = {
-+	&pll_video_4x_clk.common.hw,
-+	&pll_periph0_2x_clk.common.hw,
-+	&pll_csi_4x_clk.common.hw,
-+};
-+
-+static SUNXI_CCU_MP_HW_WITH_MUX_GATE(tcon_lcd_clk, "tcon-lcd",
-+				     tcon_lcd_parents, 0xb60,
-+				     0, 4,	/* M */
-+				     8, 2,	/* P */
-+				     24, 3,	/* mux */
-+				     BIT(31),	/* gate */
-+				     CLK_SET_RATE_PARENT);
-+
-+static SUNXI_CCU_GATE_HWS(bus_tcon_lcd_clk, "bus-tcon-lcd", ahb_hws, 0xb7c,
-+			  BIT(0), 0);
-+
-+static const struct clk_hw *csi_parents[] = {
-+	&pll_periph0_300M_clk.hw,
-+	&pll_periph0_400M_clk.hw,
-+	&pll_video_4x_clk.common.hw,
-+	&pll_csi_4x_clk.common.hw,
-+};
-+
-+static SUNXI_CCU_M_HW_WITH_MUX_GATE(csi_clk, "csi", csi_parents, 0xc04,
-+				    0, 5,	/* M */
-+				    24, 3,	/* mux */
-+				    BIT(31),	/* gate */
-+				    0);
-+
-+static const struct clk_parent_data csi_mclk_parents[] = {
-+	{ .fw_name = "hosc" },
-+	{ .hw = &pll_csi_4x_clk.common.hw },
-+	{ .hw = &pll_video_4x_clk.common.hw },
-+	{ .hw = &pll_periph0_2x_clk.common.hw },
-+};
-+
-+static SUNXI_CCU_MP_DATA_WITH_MUX_GATE(csi_mclk0_clk, "csi-mclk0",
-+				       csi_mclk_parents, 0xc08,
-+				       0, 5,	/* M */
-+				       8, 2,	/* P */
-+				       24, 3,	/* mux */
-+				       BIT(31),	/* gate */
-+				       0);
-+static SUNXI_CCU_MP_DATA_WITH_MUX_GATE(csi_mclk1_clk, "csi-mclk1",
-+				       csi_mclk_parents, 0xc0c,
-+				       0, 5,	/* M */
-+				       8, 2,	/* P */
-+				       24, 3,	/* mux */
-+				       BIT(31),	/* gate */
-+				       0);
-+static SUNXI_CCU_MP_DATA_WITH_MUX_GATE(csi_mclk2_clk, "csi-mclk2",
-+				       csi_mclk_parents, 0xc10,
-+				       0, 5,	/* M */
-+				       8, 2,	/* P */
-+				       24, 3,	/* mux */
-+				       BIT(31),	/* gate */
-+				       0);
-+
-+static SUNXI_CCU_GATE_HWS(bus_csi_clk, "bus-csi", ahb_hws, 0xc2c, BIT(0), 0);
-+
-+/* The E907 clocks between 0xd00 and 0xd0c are left to the firmware. */
-+
-+static SUNXI_CCU_GATE_DATA(fanout_24M_clk, "fanout-24M", osc24M,
-+			   0xf30, BIT(0), 0);
-+static SUNXI_CCU_GATE_DATA_WITH_PREDIV(fanout_12M_clk, "fanout-12M", osc24M,
-+				       0xf30, BIT(1), 2, 0);
-+
-+static SUNXI_CCU_GATE_HWS_WITH_PREDIV(fanout_16M_clk, "fanout-16M",
-+				      pll_periph0_160M_hws,
-+				      0xf30, BIT(2), 10, 0);
-+static SUNXI_CCU_GATE_HWS_WITH_PREDIV(fanout_25M_clk, "fanout-25M",
-+				      pll_periph0_150M_hws,
-+				      0xf30, BIT(3), 6, 0);
-+
-+static const struct clk_parent_data fanout_27M_parents[] = {
-+	{ .hw = &pll_video_1x_clk.hw },
-+	{ .hw = &pll_csi_1x_clk.hw },
-+	{ .hw = &pll_periph0_300M_clk.hw },
-+};
-+
-+/* Unlike in the A523, the second divider is a power of two. */
-+static SUNXI_CCU_MP_DATA_WITH_MUX_GATE(fanout_27M_clk, "fanout-27M",
-+				       fanout_27M_parents, 0xf34,
-+				       0, 5,	/* M */
-+				       8, 2,	/* P */
-+				       24, 2,	/* mux */
-+				       BIT(31),	/* gate */
-+				       0);
-+
-+static const struct clk_parent_data fanout_pclk_parents[] = {
-+	{ .hw = &apb0_clk.common.hw }
-+};
-+
-+static SUNXI_CCU_DUALDIV_MUX_GATE(fanout_pclk_clk, "fanout-pclk",
-+				  fanout_pclk_parents, 0xf38,
-+				  0, 5,		/* div0 */
-+				  5, 5,		/* div1 */
-+				  0, 0,		/* mux */
-+				  BIT(31),	/* gate */
-+				  0);
-+
-+static const struct clk_parent_data fanout_parents[] = {
-+	{ .fw_name = "losc" },
-+	{ .hw = &fanout_12M_clk.common.hw, },
-+	{ .hw = &fanout_16M_clk.common.hw, },
-+	{ .hw = &fanout_24M_clk.common.hw, },
-+	{ .hw = &fanout_25M_clk.common.hw, },
-+	{ .hw = &fanout_27M_clk.common.hw, },
-+	{ .hw = &fanout_pclk_clk.common.hw, },
-+};
-+
-+static SUNXI_CCU_MUX_DATA_WITH_GATE(fanout0_clk, "fanout0", fanout_parents,
-+				    0xf3c,
-+				    0, 3,	/* mux */
-+				    BIT(21),	/* gate */
-+				    0);
-+static SUNXI_CCU_MUX_DATA_WITH_GATE(fanout1_clk, "fanout1", fanout_parents,
-+				    0xf3c,
-+				    3, 3,	/* mux */
-+				    BIT(22),	/* gate */
-+				    0);
-+static SUNXI_CCU_MUX_DATA_WITH_GATE(fanout2_clk, "fanout2", fanout_parents,
-+				    0xf3c,
-+				    6, 3,	/* mux */
-+				    BIT(23),	/* gate */
-+				    0);
-+
-+static struct ccu_common *sun252i_v861_ccu_clks[] = {
-+	&pll_ddr_clk.common,
-+	&pll_periph0_4x_clk.common,
-+	&pll_periph0_2x_clk.common,
-+	&pll_periph0_800M_clk.common,
-+	&pll_periph0_480M_clk.common,
-+	&pll_video_8x_clk.common,
-+	&pll_video_4x_clk.common,
-+	&pll_csi_8x_clk.common,
-+	&pll_csi_4x_clk.common,
-+	&pll_audio_clk.common,
-+	&pll_audio_div2_clk.common,
-+	&pll_audio_div3_clk.common,
-+	&pll_audio_div5_clk.common,
-+	&pll_audio_4x_clk.common,
-+	&pll_audio_1x_clk.common,
-+	&pll_npu_8x_clk.common,
-+	&pll_npu_4x_clk.common,
-+	&ahb_clk.common,
-+	&apb0_clk.common,
-+	&apb1_clk.common,
-+	&apb_uart_clk.common,
-+	&de_clk.common,
-+	&bus_de_clk.common,
-+	&g2d_clk.common,
-+	&bus_g2d_clk.common,
-+	&ce_clk.common,
-+	&bus_ce_clk.common,
-+	&bus_ce_sys_clk.common,
-+	&ve_clk.common,
-+	&bus_ve_clk.common,
-+	&npu_clk.common,
-+	&bus_npu_clk.common,
-+	&bus_sgdma_clk.common,
-+	&bus_ndma_clk.common,
-+	&bus_msgbox0_clk.common,
-+	&bus_msgbox1_clk.common,
-+	&bus_spinlock_clk.common,
-+	&bus_hstimer_clk.common,
-+	&avs_clk.common,
-+	&bus_timer_clk.common,
-+	&bus_dbg_clk.common,
-+	&bus_pwm_clk.common,
-+	&dram_clk.common,
-+	&mbus_dma_clk.common,
-+	&mbus_ve_clk.common,
-+	&mbus_ce_clk.common,
-+	&mbus_csi_clk.common,
-+	&mbus_isp_clk.common,
-+	&mbus_g2d_clk.common,
-+	&bus_dram_clk.common,
-+	&mmc0_clk.common,
-+	&mmc1_clk.common,
-+	&mmc2_clk.common,
-+	&bus_mmc0_clk.common,
-+	&bus_mmc1_clk.common,
-+	&bus_mmc2_clk.common,
-+	&psram_clk.common,
-+	&bus_psram_clk.common,
-+	&bus_uart0_clk.common,
-+	&bus_uart1_clk.common,
-+	&bus_uart2_clk.common,
-+	&bus_uart3_clk.common,
-+	&bus_i2c0_clk.common,
-+	&bus_i2c1_clk.common,
-+	&bus_i2c2_clk.common,
-+	&bus_i2c3_clk.common,
-+	&spi0_clk.common,
-+	&spi1_clk.common,
-+	&spi2_clk.common,
-+	&spif_clk.common,
-+	&bus_spi0_clk.common,
-+	&bus_spi1_clk.common,
-+	&bus_spi2_clk.common,
-+	&bus_spif_clk.common,
-+	&gmac_25M_clk.common,
-+	&bus_gmac_clk.common,
-+	&bus_gpadc_clk.common,
-+	&bus_ths_clk.common,
-+	&i2s0_clk.common,
-+	&bus_i2s0_clk.common,
-+	&audio_codec_dac_clk.common,
-+	&audio_codec_adc_clk.common,
-+	&bus_audio_codec_clk.common,
-+	&usb_ohci0_clk.common,
-+	&bus_ohci0_clk.common,
-+	&bus_ehci0_clk.common,
-+	&bus_otg_clk.common,
-+	&bus_dpss_top_clk.common,
-+	&tcon_lcd_clk.common,
-+	&bus_tcon_lcd_clk.common,
-+	&csi_clk.common,
-+	&csi_mclk0_clk.common,
-+	&csi_mclk1_clk.common,
-+	&csi_mclk2_clk.common,
-+	&bus_csi_clk.common,
-+	&fanout_24M_clk.common,
-+	&fanout_12M_clk.common,
-+	&fanout_16M_clk.common,
-+	&fanout_25M_clk.common,
-+	&fanout_27M_clk.common,
-+	&fanout_pclk_clk.common,
-+	&fanout0_clk.common,
-+	&fanout1_clk.common,
-+	&fanout2_clk.common,
-+};
-+
-+static struct clk_hw_onecell_data sun252i_v861_hw_clks = {
-+	.num	= CLK_FANOUT2 + 1,
-+	.hws	= {
-+		[CLK_PLL_DDR]		= &pll_ddr_clk.common.hw,
-+		[CLK_PLL_PERIPH0_4X]	= &pll_periph0_4x_clk.common.hw,
-+		[CLK_PLL_PERIPH0_2X]	= &pll_periph0_2x_clk.common.hw,
-+		[CLK_PLL_PERIPH0_800M]	= &pll_periph0_800M_clk.common.hw,
-+		[CLK_PLL_PERIPH0_480M]	= &pll_periph0_480M_clk.common.hw,
-+		[CLK_PLL_PERIPH0_600M]	= &pll_periph0_600M_clk.hw,
-+		[CLK_PLL_PERIPH0_400M]	= &pll_periph0_400M_clk.hw,
-+		[CLK_PLL_PERIPH0_300M]	= &pll_periph0_300M_clk.hw,
-+		[CLK_PLL_PERIPH0_200M]	= &pll_periph0_200M_clk.hw,
-+		[CLK_PLL_PERIPH0_160M]	= &pll_periph0_160M_clk.hw,
-+		[CLK_PLL_PERIPH0_150M]	= &pll_periph0_150M_clk.hw,
-+		[CLK_PLL_VIDEO_8X]	= &pll_video_8x_clk.common.hw,
-+		[CLK_PLL_VIDEO_4X]	= &pll_video_4x_clk.common.hw,
-+		[CLK_PLL_VIDEO_2X]	= &pll_video_2x_clk.hw,
-+		[CLK_PLL_VIDEO_1X]	= &pll_video_1x_clk.hw,
-+		[CLK_PLL_CSI_8X]	= &pll_csi_8x_clk.common.hw,
-+		[CLK_PLL_CSI_4X]	= &pll_csi_4x_clk.common.hw,
-+		[CLK_PLL_CSI_2X]	= &pll_csi_2x_clk.hw,
-+		[CLK_PLL_CSI_1X]	= &pll_csi_1x_clk.hw,
-+		[CLK_PLL_AUDIO]		= &pll_audio_clk.common.hw,
-+		[CLK_PLL_AUDIO_DIV2]	= &pll_audio_div2_clk.common.hw,
-+		[CLK_PLL_AUDIO_DIV3]	= &pll_audio_div3_clk.common.hw,
-+		[CLK_PLL_AUDIO_DIV5]	= &pll_audio_div5_clk.common.hw,
-+		[CLK_PLL_AUDIO_4X]	= &pll_audio_4x_clk.common.hw,
-+		[CLK_PLL_AUDIO_1X]	= &pll_audio_1x_clk.common.hw,
-+		[CLK_PLL_NPU_8X]	= &pll_npu_8x_clk.common.hw,
-+		[CLK_PLL_NPU_4X]	= &pll_npu_4x_clk.common.hw,
-+		[CLK_PLL_NPU_2X]	= &pll_npu_2x_clk.hw,
-+		[CLK_PLL_NPU_1X]	= &pll_npu_1x_clk.hw,
-+		[CLK_AHB]		= &ahb_clk.common.hw,
-+		[CLK_APB0]		= &apb0_clk.common.hw,
-+		[CLK_APB1]		= &apb1_clk.common.hw,
-+		[CLK_APB_UART]		= &apb_uart_clk.common.hw,
-+		[CLK_DE]		= &de_clk.common.hw,
-+		[CLK_BUS_DE]		= &bus_de_clk.common.hw,
-+		[CLK_G2D]		= &g2d_clk.common.hw,
-+		[CLK_BUS_G2D]		= &bus_g2d_clk.common.hw,
-+		[CLK_CE]		= &ce_clk.common.hw,
-+		[CLK_BUS_CE]		= &bus_ce_clk.common.hw,
-+		[CLK_BUS_CE_SYS]	= &bus_ce_sys_clk.common.hw,
-+		[CLK_VE]		= &ve_clk.common.hw,
-+		[CLK_BUS_VE]		= &bus_ve_clk.common.hw,
-+		[CLK_NPU]		= &npu_clk.common.hw,
-+		[CLK_BUS_NPU]		= &bus_npu_clk.common.hw,
-+		[CLK_BUS_SGDMA]		= &bus_sgdma_clk.common.hw,
-+		[CLK_BUS_NDMA]		= &bus_ndma_clk.common.hw,
-+		[CLK_BUS_MSGBOX0]	= &bus_msgbox0_clk.common.hw,
-+		[CLK_BUS_MSGBOX1]	= &bus_msgbox1_clk.common.hw,
-+		[CLK_BUS_SPINLOCK]	= &bus_spinlock_clk.common.hw,
-+		[CLK_BUS_HSTIMER]	= &bus_hstimer_clk.common.hw,
-+		[CLK_AVS]		= &avs_clk.common.hw,
-+		[CLK_BUS_TIMER]		= &bus_timer_clk.common.hw,
-+		[CLK_BUS_DBG]		= &bus_dbg_clk.common.hw,
-+		[CLK_BUS_PWM]		= &bus_pwm_clk.common.hw,
-+		[CLK_DRAM]		= &dram_clk.common.hw,
-+		[CLK_MBUS]		= &mbus_clk.hw,
-+		[CLK_MBUS_DMA]		= &mbus_dma_clk.common.hw,
-+		[CLK_MBUS_VE]		= &mbus_ve_clk.common.hw,
-+		[CLK_MBUS_CE]		= &mbus_ce_clk.common.hw,
-+		[CLK_MBUS_CSI]		= &mbus_csi_clk.common.hw,
-+		[CLK_MBUS_ISP]		= &mbus_isp_clk.common.hw,
-+		[CLK_MBUS_G2D]		= &mbus_g2d_clk.common.hw,
-+		[CLK_BUS_DRAM]		= &bus_dram_clk.common.hw,
-+		[CLK_MMC0]		= &mmc0_clk.common.hw,
-+		[CLK_MMC1]		= &mmc1_clk.common.hw,
-+		[CLK_MMC2]		= &mmc2_clk.common.hw,
-+		[CLK_BUS_MMC0]		= &bus_mmc0_clk.common.hw,
-+		[CLK_BUS_MMC1]		= &bus_mmc1_clk.common.hw,
-+		[CLK_BUS_MMC2]		= &bus_mmc2_clk.common.hw,
-+		[CLK_PSRAM]		= &psram_clk.common.hw,
-+		[CLK_BUS_PSRAM]		= &bus_psram_clk.common.hw,
-+		[CLK_BUS_UART0]		= &bus_uart0_clk.common.hw,
-+		[CLK_BUS_UART1]		= &bus_uart1_clk.common.hw,
-+		[CLK_BUS_UART2]		= &bus_uart2_clk.common.hw,
-+		[CLK_BUS_UART3]		= &bus_uart3_clk.common.hw,
-+		[CLK_BUS_I2C0]		= &bus_i2c0_clk.common.hw,
-+		[CLK_BUS_I2C1]		= &bus_i2c1_clk.common.hw,
-+		[CLK_BUS_I2C2]		= &bus_i2c2_clk.common.hw,
-+		[CLK_BUS_I2C3]		= &bus_i2c3_clk.common.hw,
-+		[CLK_SPI0]		= &spi0_clk.common.hw,
-+		[CLK_SPI1]		= &spi1_clk.common.hw,
-+		[CLK_SPI2]		= &spi2_clk.common.hw,
-+		[CLK_SPIF]		= &spif_clk.common.hw,
-+		[CLK_BUS_SPI0]		= &bus_spi0_clk.common.hw,
-+		[CLK_BUS_SPI1]		= &bus_spi1_clk.common.hw,
-+		[CLK_BUS_SPI2]		= &bus_spi2_clk.common.hw,
-+		[CLK_BUS_SPIF]		= &bus_spif_clk.common.hw,
-+		[CLK_GMAC_25M]		= &gmac_25M_clk.common.hw,
-+		[CLK_BUS_GMAC]		= &bus_gmac_clk.common.hw,
-+		[CLK_BUS_GPADC]		= &bus_gpadc_clk.common.hw,
-+		[CLK_BUS_THS]		= &bus_ths_clk.common.hw,
-+		[CLK_I2S0]		= &i2s0_clk.common.hw,
-+		[CLK_BUS_I2S0]		= &bus_i2s0_clk.common.hw,
-+		[CLK_AUDIO_CODEC_DAC]	= &audio_codec_dac_clk.common.hw,
-+		[CLK_AUDIO_CODEC_ADC]	= &audio_codec_adc_clk.common.hw,
-+		[CLK_BUS_AUDIO_CODEC]	= &bus_audio_codec_clk.common.hw,
-+		[CLK_USB_OHCI0]		= &usb_ohci0_clk.common.hw,
-+		[CLK_BUS_OHCI0]		= &bus_ohci0_clk.common.hw,
-+		[CLK_BUS_EHCI0]		= &bus_ehci0_clk.common.hw,
-+		[CLK_BUS_OTG]		= &bus_otg_clk.common.hw,
-+		[CLK_BUS_DPSS_TOP]	= &bus_dpss_top_clk.common.hw,
-+		[CLK_TCON_LCD]		= &tcon_lcd_clk.common.hw,
-+		[CLK_BUS_TCON_LCD]	= &bus_tcon_lcd_clk.common.hw,
-+		[CLK_CSI]		= &csi_clk.common.hw,
-+		[CLK_CSI_MCLK0]		= &csi_mclk0_clk.common.hw,
-+		[CLK_CSI_MCLK1]		= &csi_mclk1_clk.common.hw,
-+		[CLK_CSI_MCLK2]		= &csi_mclk2_clk.common.hw,
-+		[CLK_BUS_CSI]		= &bus_csi_clk.common.hw,
-+		[CLK_FANOUT_24M]	= &fanout_24M_clk.common.hw,
-+		[CLK_FANOUT_12M]	= &fanout_12M_clk.common.hw,
-+		[CLK_FANOUT_16M]	= &fanout_16M_clk.common.hw,
-+		[CLK_FANOUT_25M]	= &fanout_25M_clk.common.hw,
-+		[CLK_FANOUT_27M]	= &fanout_27M_clk.common.hw,
-+		[CLK_FANOUT_PCLK]	= &fanout_pclk_clk.common.hw,
-+		[CLK_FANOUT0]		= &fanout0_clk.common.hw,
-+		[CLK_FANOUT1]		= &fanout1_clk.common.hw,
-+		[CLK_FANOUT2]		= &fanout2_clk.common.hw,
-+	},
-+};
-+
-+static const struct ccu_reset_map sun252i_v861_ccu_resets[] = {
-+	[RST_MBUS]		= { 0x540, BIT(30) },
-+	[RST_BUS_DE]		= { 0x60c, BIT(16) },
-+	[RST_BUS_G2D]		= { 0x63c, BIT(16) },
-+	[RST_BUS_CE]		= { 0x68c, BIT(16) },
-+	[RST_BUS_CE_SYS]	= { 0x68c, BIT(17) },
-+	[RST_BUS_VE]		= { 0x69c, BIT(16) },
-+	[RST_BUS_NPU]		= { 0x6ec, BIT(16) },
-+	[RST_BUS_SGDMA]		= { 0x70c, BIT(16) },
-+	[RST_BUS_NDMA]		= { 0x70c, BIT(17) },
-+	[RST_BUS_MSGBOX0]	= { 0x71c, BIT(16) },
-+	[RST_BUS_MSGBOX1]	= { 0x71c, BIT(17) },
-+	[RST_BUS_SPINLOCK]	= { 0x72c, BIT(16) },
-+	[RST_BUS_HSTIMER]	= { 0x73c, BIT(16) },
-+	[RST_BUS_TIMER]		= { 0x74c, BIT(16) },
-+	[RST_BUS_DBG]		= { 0x78c, BIT(16) },
-+	[RST_BUS_PWM]		= { 0x7ac, BIT(16) },
-+	[RST_BUS_DRAM]		= { 0x80c, BIT(16) },
-+	[RST_BUS_MMC0]		= { 0x84c, BIT(16) },
-+	[RST_BUS_MMC1]		= { 0x84c, BIT(17) },
-+	[RST_BUS_MMC2]		= { 0x84c, BIT(18) },
-+	[RST_BUS_PSRAM]		= { 0x85c, BIT(16) },
-+	[RST_BUS_UART0]		= { 0x90c, BIT(16) },
-+	[RST_BUS_UART1]		= { 0x90c, BIT(17) },
-+	[RST_BUS_UART2]		= { 0x90c, BIT(18) },
-+	[RST_BUS_UART3]		= { 0x90c, BIT(19) },
-+	[RST_BUS_I2C0]		= { 0x91c, BIT(16) },
-+	[RST_BUS_I2C1]		= { 0x91c, BIT(17) },
-+	[RST_BUS_I2C2]		= { 0x91c, BIT(18) },
-+	[RST_BUS_I2C3]		= { 0x91c, BIT(19) },
-+	[RST_BUS_SPI0]		= { 0x96c, BIT(16) },
-+	[RST_BUS_SPI1]		= { 0x96c, BIT(17) },
-+	[RST_BUS_SPI2]		= { 0x96c, BIT(18) },
-+	[RST_BUS_SPIF]		= { 0x96c, BIT(20) },
-+	[RST_BUS_GMAC]		= { 0x97c, BIT(16) },
-+	[RST_BUS_GPADC]		= { 0x9ec, BIT(16) },
-+	[RST_BUS_THS]		= { 0x9fc, BIT(16) },
-+	[RST_BUS_I2S0]		= { 0xa2c, BIT(16) },
-+	[RST_BUS_AUDIO_CODEC]	= { 0xa5c, BIT(16) },
-+	[RST_USB_PHY0]		= { 0xa70, BIT(30) },
-+	[RST_BUS_OHCI0]		= { 0xa8c, BIT(16) },
-+	[RST_BUS_EHCI0]		= { 0xa8c, BIT(20) },
-+	[RST_BUS_OTG]		= { 0xa8c, BIT(24) },
-+	[RST_BUS_DPSS_TOP]	= { 0xabc, BIT(16) },
-+	[RST_BUS_TCON_LCD]	= { 0xb7c, BIT(16) },
-+	[RST_BUS_CSI]		= { 0xc2c, BIT(16) },
-+};
-+
-+static const struct sunxi_ccu_desc sun252i_v861_ccu_desc = {
-+	.ccu_clks	= sun252i_v861_ccu_clks,
-+	.num_ccu_clks	= ARRAY_SIZE(sun252i_v861_ccu_clks),
-+
-+	.hw_clks	= &sun252i_v861_hw_clks,
-+
-+	.resets		= sun252i_v861_ccu_resets,
-+	.num_resets	= ARRAY_SIZE(sun252i_v861_ccu_resets),
-+};
-+
-+static const u32 pll_regs[] = {
-+	SUN252I_V861_PLL_DDR_REG,
-+	SUN252I_V861_PLL_PERIPH0_REG,
-+	SUN252I_V861_PLL_VIDEO_REG,
-+	SUN252I_V861_PLL_CSI_REG,
-+	SUN252I_V861_PLL_AUDIO_REG,
-+	SUN252I_V861_PLL_NPU_REG,
-+};
-+
-+static int sun252i_v861_ccu_probe(struct platform_device *pdev)
-+{
-+	void __iomem *reg;
-+	u32 val;
-+	int i;
-+
-+	reg = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(reg))
-+		return PTR_ERR(reg);
-+
-+	/*
-+	 * The PLL clock code does not model all bits, for instance it does
-+	 * not support a separate enable and gate bit. We present the
-+	 * gate bit(27) as the enable bit, but then have to set the
-+	 * PLL Enable, LDO Enable, and Lock Enable bits on all PLLs here.
-+	 */
-+	for (i = 0; i < ARRAY_SIZE(pll_regs); i++) {
-+		val = readl(reg + pll_regs[i]);
-+		val |= BIT(31) | BIT(30) | BIT(29);
-+		writel(val, reg + pll_regs[i]);
-+	}
-+
-+	/* Derive the 4x and 1x audio clocks from the integer PLL outputs. */
-+	val = readl(reg + SUN252I_V861_PLL_AUDIO_PRE_DIV_REG);
-+	val &= ~(BIT(28) | BIT(24));
-+	writel(val, reg + SUN252I_V861_PLL_AUDIO_PRE_DIV_REG);
-+
-+	return devm_sunxi_ccu_probe(&pdev->dev, reg, &sun252i_v861_ccu_desc);
-+}
-+
-+static const struct of_device_id sun252i_v861_ccu_ids[] = {
-+	{ .compatible = "allwinner,sun252i-v861-ccu" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, sun252i_v861_ccu_ids);
-+
-+static struct platform_driver sun252i_v861_ccu_driver = {
-+	.probe	= sun252i_v861_ccu_probe,
-+	.driver	= {
-+		.name			= "sun252i-v861-ccu",
-+		.suppress_bind_attrs	= true,
-+		.of_match_table		= sun252i_v861_ccu_ids,
-+	},
-+};
-+module_platform_driver(sun252i_v861_ccu_driver);
-+
-+MODULE_IMPORT_NS("SUNXI_CCU");
-+MODULE_DESCRIPTION("Support for the Allwinner V861 CCU");
-+MODULE_LICENSE("GPL");
+Changes in v4:
+- Reject unaligned OSD1 framebuffer offsets.
+- Publish page-flip events with the pending updates and clear pending
+  OSD1 updates when the plane is disabled.
+- Link to v3: https://patch.msgid.link/20261203-meson-g12a-osd2-v3-0-2cf76729b5d5@baylibre.com
 
--- 
-2.55.0
+Changes in v3:
+- Rebase onto drm-misc-next.
+- Link to v2: https://patch.msgid.link/20261203-meson-g12a-osd2-v2-0-8a4a57d32e20@baylibre.com
 
+Changes in v2:
+- Address Neil's comments and add his Reviewed-by tags.
+- Keep the AFBC preparation in the OSD2 patch.
+- Lock the legacy CRTC disable path against the IRQ.
+- Split out the OSD1 pending-update fix, which also applies to older SoCs.
+- Bypass the OSD2 RGB-to-YUV matrix on DSI.
+- Flush OSD2 only when its plane is part of the atomic commit.
+- Document the DIN0/DIN3 bypass paths and check an offset overlay on VIM3.
+- Link to v1: https://patch.msgid.link/20261130-meson-g12a-osd2-v1-0-aa982300c20e@baylibre.com
+
+---
+Guillaume La Roque (11):
+      drm/meson: honor framebuffer offsets for the primary plane
+      drm/meson: isolate primary plane scaler setup
+      drm/meson: keep RGB scanout state per OSD
+      drm/meson: parameterize the G12A OSD color matrix setup
+      drm/meson: handle primary plane zpos allocation failure
+      drm/meson: select RGB plane registers by OSD index
+      drm/meson: serialize OSD state updates with the IRQ
+      drm/meson: publish pending plane updates with the flip event
+      drm/meson: release canvas slots after stopping scanout
+      drm/rect: avoid overflow when clipping distant rectangles
+      drm/meson: add a linear RGB overlay on G12A OSD2
+
+ drivers/gpu/drm/drm_gem_framebuffer_helper.c | 116 ++++----
+ drivers/gpu/drm/drm_rect.c                   |  19 +-
+ drivers/gpu/drm/meson/meson_crtc.c           | 200 +++++++++----
+ drivers/gpu/drm/meson/meson_drv.c            | 134 ++++++++-
+ drivers/gpu/drm/meson/meson_drv.h            |  46 ++-
+ drivers/gpu/drm/meson/meson_encoder_cvbs.c   |   3 +
+ drivers/gpu/drm/meson/meson_encoder_dsi.c    |   2 +
+ drivers/gpu/drm/meson/meson_osd_afbcd.c      |  36 +--
+ drivers/gpu/drm/meson/meson_overlay.c        |   5 +-
+ drivers/gpu/drm/meson/meson_plane.c          | 418 +++++++++++++++++----------
+ drivers/gpu/drm/meson/meson_plane.h          |   2 +-
+ drivers/gpu/drm/meson/meson_registers.h      |   5 +
+ drivers/gpu/drm/meson/meson_viu.c            |  57 ++--
+ drivers/gpu/drm/meson/meson_vpp.c            |   3 +-
+ drivers/gpu/drm/tests/drm_rect_test.c        |  29 ++
+ include/drm/drm_gem_framebuffer_helper.h     |   3 +
+ 16 files changed, 743 insertions(+), 335 deletions(-)
+---
+base-commit: 215a33db83473a5e9826301b7648084d1568092d
+base-tree: https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
+change-id: 20261124-meson-g12a-osd2-24b18a3c10c8
+
+Best regards,
+--  
+Guillaume La Roque <glaroque@baylibre.com>
 
 
