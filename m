@@ -2,41 +2,41 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03678606A6BC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D142606AF37
 	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 11:58:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4B0u5tdm;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=e1DQa3++
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qYvTBuNw;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=iuQ3Ed3r
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=eaMpxjdY6NXmhhvCnBFtmyizdWZA+Z5M0j/sQmJ32Xg=; b=4B0u5tdmu3rRls
-	lmZMXZcaQGasFqqLeW6w1Gq2sLhs0waLlmV67QMURLO9GxlrLY1k0BlCaP93+8w13+tExpQOqxcM7
-	mJ9Ek+tPMOGUHPfP8B/pX+bYPnNMty1SSa+7atb6A8yVCJUj3YkIfLYMw1ERx5w20uCviU0I25bt6
-	hwYcMXxqkfcqF5SrbyNVEIluVZ2B6/e3dcrh2JQ4SSorrWCtNziN5U1b3TtDL8mjVkC3+MZq9p88f
-	Pn8UQJU2ydBj2/bo1pyDc/i1wyvTEunuOCLnjBqHcskqN8DrwkWxK/9dyvh/ZQD0W73InzKJ5wMgZ
-	zqhi453njqBbyQVmIHhA==;
+	List-Owner; bh=n42ysjli5lMlIvo1KYcS2Z1VNKm+a6opgrUGBCSTyXo=; b=qYvTBuNwIEpbm6
+	MwZIdiQ4wI1mTOBkEj75GRUzFx96dRjFkxPPpKTqjZoHNFsDTWM6nLQolpzCZK2UEykrFkjMZui7a
+	YcKq9rRZ2Km/RlDVPB7JcqZfZ5/aX/H+X43Fz6FajSfLWBvRCT3+BZz5O+Zj5pgQSpXEySTn/yQc/
+	SkwrV60JuF6AcDAEMyKBLgd5dct9hjRAuqMAVRZyqVI+JhD/Z7PU2/GxA3JEzRrNULLIfWVpvYNAH
+	TtIw8eFiNVkoEwMz85eXeHTB34MVBpm8Ej6WaFu7Wj5xMVsXhv1jTBq4/F9rHCeUIEDmwEHLEMk4W
+	/M6C4h1nucGJRJ1Bma9A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXM9-00000005Rtm-3UwC;
-	Mon, 07 Dec 2026 11:58:09 +0000
-Received: from out30-110.freemail.mail.aliyun.com ([115.124.30.110])
+	id 1xaXM8-00000005RpW-0FLj;
+	Mon, 07 Dec 2026 11:58:08 +0000
+Received: from out30-124.freemail.mail.aliyun.com ([115.124.30.124])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXLs-00000005RKr-12JI
+	id 1xaXLp-00000005RHe-20KA
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 11:57:53 +0000
+	Mon, 07 Dec 2026 11:57:50 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796644669; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=eaMpxjdY6NXmhhvCnBFtmyizdWZA+Z5M0j/sQmJ32Xg=;
-	b=e1DQa3++1ryznwrq6R7DOJc6uDPZ08BF6iSpZKUdV6dl6q3sVAn4GNNzbPwmzB2B5AXb41EFOs3CYdoB83JJ4RmpflQGbz6iuJJySIk2mvmC5BrVD0xWby88lb6PpEjSx5CEdODMpw0qFZN536VO5CL8hQRSBCi09U1GvtJwi0U=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R681e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGVpu87_1796644666;
-Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGVpu87_1796644666 cluster:ay36)
+	t=1796644666; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=n42ysjli5lMlIvo1KYcS2Z1VNKm+a6opgrUGBCSTyXo=;
+	b=iuQ3Ed3rGM4TOLC96ueo6jXEJLShiGeIICEyBRxYJSQQQePiO9pt+k6GNuDnr4tTbgmUpuG1Ui0PAyoNF5bEOYyFVHszq4tS4cN8Utb0ouL5g24xLY2VMd2VShevAG8lvbhcyH/m4KmuaSt0zacLr4wVJa/MQx73DbNDQoclEJw=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R891e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGVpu1v_1796644661;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGVpu1v_1796644661 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Mon, 07 Dec 2026 19:57:47 +0800
+          Mon, 07 Dec 2026 19:57:42 +0800
 From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 To: guanghuifeng@linux.alibaba.com
 Cc: adrian.larumbe@collabora.com,
@@ -67,9 +67,9 @@ Cc: adrian.larumbe@collabora.com,
 	wei.guo.simon@linux.alibaba.com,
 	will@kernel.org,
 	xlpang@linux.alibaba.com
-Subject: [PATCH v4 15/33] iommu/mtk_v1: implement iova_to_phys_length
-Date: Mon,  7 Dec 2026 19:56:33 +0800
-Message-ID: <20261207115651.989223-16-guanghuifeng@linux.alibaba.com>
+Subject: [PATCH v4 10/33] iommu/ipmmu-vmsa: implement iova_to_phys_length
+Date: Mon,  7 Dec 2026 19:56:28 +0800
+Message-ID: <20261207115651.989223-11-guanghuifeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
 References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
@@ -78,8 +78,9 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_035752_468361_D8330AAD 
-X-CRM114-Status: GOOD (  11.24  )
+X-CRM114-CacheID: sfid-20261207_035749_731081_F846A2BE 
+X-CRM114-Status: UNSURE (   9.75  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -100,68 +101,51 @@ X-Spam-Status: No, score=-27.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Implement iova_to_phys_length for MediaTek v1 IOMMU driver, returning the
-contiguous length from @iova within the current mapping entry.
-Also fix pre-existing bug: add page offset to physical address.
+Migrate IPMMU-VMSA to implement iova_to_phys_length, passing through
+mapped_length from io-pgtable.
 
-The reported length is measured from @iova to the end of the page
-that translates it, clamped to @last_iova, and a failed translation
-returns PHYS_ADDR_MAX instead of 0.
+Adapt to the new callback signature that takes the range end
+@last_iova: the length reported by the io-pgtable layer is measured
+from @iova to the end of the entry, clamped to @last_iova, and a
+failed translation now returns PHYS_ADDR_MAX instead of 0.
 
 Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 ---
- drivers/iommu/mtk_iommu_v1.c | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ drivers/iommu/ipmmu-vmsa.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/iommu/mtk_iommu_v1.c b/drivers/iommu/mtk_iommu_v1.c
-index 66df5bb67a47..9b04d1c6c3fe 100644
---- a/drivers/iommu/mtk_iommu_v1.c
-+++ b/drivers/iommu/mtk_iommu_v1.c
-@@ -393,7 +393,10 @@ static size_t mtk_iommu_v1_unmap(struct iommu_domain *domain, unsigned long iova
- 	return size;
+diff --git a/drivers/iommu/ipmmu-vmsa.c b/drivers/iommu/ipmmu-vmsa.c
+index f32dceb32237..aa130a1d80ee 100644
+--- a/drivers/iommu/ipmmu-vmsa.c
++++ b/drivers/iommu/ipmmu-vmsa.c
+@@ -699,14 +699,17 @@ static void ipmmu_iotlb_sync(struct iommu_domain *io_domain,
+ 	ipmmu_flush_iotlb_all(io_domain);
  }
  
--static phys_addr_t mtk_iommu_v1_iova_to_phys(struct iommu_domain *domain, dma_addr_t iova)
-+static phys_addr_t
-+mtk_iommu_v1_iova_to_phys_length(struct iommu_domain *domain,
-+				   dma_addr_t iova, dma_addr_t last_iova,
-+				   size_t *mapped_length)
+-static phys_addr_t ipmmu_iova_to_phys(struct iommu_domain *io_domain,
+-				      dma_addr_t iova)
++static phys_addr_t ipmmu_iova_to_phys_length(struct iommu_domain *io_domain,
++					      dma_addr_t iova,
++					      dma_addr_t last_iova,
++					      size_t *mapped_length)
  {
- 	struct mtk_iommu_v1_domain *dom = to_mtk_domain(domain);
- 	unsigned long flags;
-@@ -401,9 +404,25 @@ static phys_addr_t mtk_iommu_v1_iova_to_phys(struct iommu_domain *domain, dma_ad
+ 	struct ipmmu_vmsa_domain *domain = to_vmsa_domain(io_domain);
  
- 	spin_lock_irqsave(&dom->pgtlock, flags);
- 	pa = *(dom->pgt_va + (iova >> MT2701_IOMMU_PAGE_SHIFT));
-+	/*
-+	 * A valid descriptor with a physical address of 0 (a raw PTE
-+	 * of e.g. 0xa) is legal, check the validity bit on the raw
-+	 * PTE before masking the address out of it.
-+	 */
-+	if (!(pa & F_DESC_VALID)) {
-+		spin_unlock_irqrestore(&dom->pgtlock, flags);
-+		return PHYS_ADDR_MAX;
-+	}
- 	pa = pa & (~(MT2701_IOMMU_PAGE_SIZE - 1));
- 	spin_unlock_irqrestore(&dom->pgtlock, flags);
+ 	/* TODO: Is locking needed ? */
  
-+	pa |= (iova & (MT2701_IOMMU_PAGE_SIZE - 1));
-+	if (mapped_length)
-+		*mapped_length = min_t(size_t,
-+				MT2701_IOMMU_PAGE_SIZE -
-+				(iova & (MT2701_IOMMU_PAGE_SIZE - 1)),
-+				last_iova - iova + 1);
-+
- 	return pa;
+-	return domain->iop->iova_to_phys(domain->iop, iova);
++	return domain->iop->iova_to_phys_length(domain->iop, iova, last_iova,
++						 mapped_length);
  }
  
-@@ -590,7 +609,7 @@ static const struct iommu_ops mtk_iommu_v1_ops = {
- 		.attach_dev	= mtk_iommu_v1_attach_device,
- 		.map_pages	= mtk_iommu_v1_map,
- 		.unmap_pages	= mtk_iommu_v1_unmap,
--		.iova_to_phys	= mtk_iommu_v1_iova_to_phys,
-+		.iova_to_phys_length = mtk_iommu_v1_iova_to_phys_length,
- 		.free		= mtk_iommu_v1_domain_free,
+ static int ipmmu_init_platform_device(struct device *dev,
+@@ -892,7 +895,7 @@ static const struct iommu_ops ipmmu_ops = {
+ 		.unmap_pages	= ipmmu_unmap,
+ 		.flush_iotlb_all = ipmmu_flush_iotlb_all,
+ 		.iotlb_sync	= ipmmu_iotlb_sync,
+-		.iova_to_phys	= ipmmu_iova_to_phys,
++		.iova_to_phys_length = ipmmu_iova_to_phys_length,
+ 		.free		= ipmmu_domain_free,
  	}
  };
 -- 
