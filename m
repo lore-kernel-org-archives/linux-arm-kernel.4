@@ -2,71 +2,121 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4561D606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 16:10:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68FEE60A3806
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 16:10:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kb4VpYYs;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHs18Mij
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=twT2QIlH;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nm7DociZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=QqmmeS/sUHMNycYTrJjTZoUwjHODzK3XQoX+kP9ix9w=; b=kb4VpYYs9S5QfE+cXfbj+xoZCN
-	UFnfV9sJraQ4zTk1K8T/jbj77j7g7aIM/NATUInUBvdwYYxu/aQYKgt1lmT5d5juocm50mpJ96KuI
-	RcMVHQrpf5ghgKavaA/J6HLZqZHF3U37Th1bOB5qOEZQ1ug42idrYAuFM683eVG/8kQ2TmpRLoY1U
-	yLp2dF/b+stkOKGz4R9fpydFOkUPB8HsjtApqgLbUhlCQ8za0GmSl8n47htTsgxDZMZXfAs1hFRSH
-	XKBgWEkLuBtJyJaztcPWpzwmQe0vvvLS46HICONcxsW1JZjYeWn8Petng4uGC7DCR1Dvy7qnqkX5c
-	c1Lmg1TQ==;
+	bh=TbR/GIqMeO8AyfBQ3mFs38PUiqYbfF/msnBTjbIXOjc=; b=twT2QIlHudpgBnGmzC4G1vUosi
+	Uxlj6umzjNuPtsCADiM5GBqcXFh4R91AGBVxUIv3fsowfLTu2NyB7iLTynR2mezkCCYL5UMd/HOV0
+	4CHlLsCL44C7ibpSnslyV5o/6VY3oupYNeq3NH7i2ia4dgWu2+jZ1ydfyl37U/gVYTg67gqJ7clH3
+	6HBPRaviaDgTx3te9dNWDhlmxDclczex1NfzPwBr39XAaOS5v+oy1F8cc8CmeJeBDWfiUueA/j1QI
+	Bm9w4Hs8XktL9VJJAVEguOSo1yiP+d2QGmy8ggpzO1Lvj90DxatPvPKWGhsaDHoGwTAS93uaJxfja
+	aO+jKMuA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabHt-00000006LxV-1U6y;
-	Mon, 07 Dec 2026 16:10:01 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xabIU-00000006MBW-2ue0;
+	Mon, 07 Dec 2026 16:10:38 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabHs-00000006Lwc-12qD;
-	Mon, 07 Dec 2026 16:10:00 +0000
+	id 1xabIT-00000006MAu-188M;
+	Mon, 07 Dec 2026 16:10:37 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 9F82544667;
-	Mon,  7 Dec 2026 16:09:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E10111F00A1A;
-	Mon,  7 Dec 2026 16:09:58 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BEF78443D1;
+	Mon,  7 Dec 2026 16:10:36 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796659836;
+	b=rFXozm32leMsD76j6f5YhTdNigl3nQHvKv6BLIv4xB2veFA+juKFyhWRfg2BHwJhYl5+
+	 q5tpEFNzu0yjKhUtZdNY8w7HrekVZTJyn9smsa16egM34+Cz0660g1yoARKOWnGwJqnTD
+	 zT/9Tgy/yjtCrIB74rT/FhwThKOxbqAKOvfRskqjwgU9ZEYepuRTstxBo0hmmyW2iLXGT
+	 CRhEQ6mpxXg5aJMLuyRe8nkVLtZldZAjpNVqDBb2rXoZYvlt0+4fSmzle0vN6kXli/PpV
+	 PEyiR5idL8t58FO+bSSVgMmpPCDGRdTDInB9uSfp9i74rSShQIBSDkqNvr/qW+2mZtQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796659836;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TbR/GIqMeO8AyfBQ3mFs38PUiqYbfF/msnBTjbIXOjc=;
+	b=fbE1Y+4d1DEt/znhPK4/MefFsgbTUke2DROd7LbCpcElcz+7xKsicsrdPyWNqPrxuhEa
+	 +Qb/WhBQZ8DV0nww4rT9qBPG0NCRMDSRDgSlIdY11AnsSz8+8O+/4uPdib1jJo/mnq/Fu
+	 4g9HBqYJ1fI5n0nN/+xvHp7lKVyTJJ5zwMElGYeOR5bij/GSu6GtpLAD9foN6wAtXV4nF
+	 sH1uIUwbjQLS+ae/Ib+ykP0iU4NFp5A3cOWmEhjZZCOo3nDiSbDhv9nfuKy7u9bPr1sjY
+	 WruPXIg8L5dwbZtpYIaLjuiEhXtMabxXVA3SiNEGC8jFJ+mgrSHUyicQWYRAY/L2jww==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8CA201F00A12;
+	Mon,  7 Dec 2026 16:10:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796659799;
-	bh=QqmmeS/sUHMNycYTrJjTZoUwjHODzK3XQoX+kP9ix9w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LHs18MijDXfuAqCRmqWfziUPHm3QWAfvx3nmnYcoJPwYom/mp+VgozKqomNBTbhuN
-	 I9rHZYuk/HuVAlAK16IG0c56M1UMzzTLTXDyFnVMf1AeO/T69hvTxxbDuWRZppT/x7
-	 L6Eser3x6LP5wgcJdT5z036aOhI7yFcPHYYFrJr1qtBZJ5HxM9w7FEWFQ689xb6uEN
-	 YYNIHwps0zzlhaFV/poVWl38qMul2UO9W+Ac77M8NIJf0JBUST+FD6zf+5o2YrdW7R
-	 u2uPrXfO66Q8AN8VyzpzbybJFzUpi60IJDoI4eMxwA6Y7P/9o7QVCd/0MnU60jEi9+
-	 2b1DLWCQzIMgw==
-Date: Mon, 7 Dec 2026 17:09:56 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Damon Ding <damon.ding@rock-chips.com>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
-	William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>, 
-	Amin Gattout <amin.gattout@gmail.com>, Sebastian Reichel <sebastian.reichel@collabora.com>, 
-	Michael Riesch <michael.riesch@collabora.com>, Alexey Charkov <alchark@flipper.net>, 
-	Detlev Casanova <detlev.casanova@collabora.com>, Shawn Lin <shawn.lin@rock-chips.com>, 
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
-	linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org, linux-iio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, mfd@lists.linux.dev
-Subject: Re: [PATCH v6 4/5] counter: Add rockchip-pwm-capture driver
-Message-ID: <axbZ5LkpUfREBjRu@monoceros>
-References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
- <20261207123026.2491912-5-damon.ding@rock-chips.com>
+	s=k20260515; t=1796659836;
+	bh=TbR/GIqMeO8AyfBQ3mFs38PUiqYbfF/msnBTjbIXOjc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Nm7DociZr3iNessYK9BMQ3LAGFq6ublCET79wozlu1EMp21a8r+7ljchs7cugJMs+
+	 /Z3xjbv9Hj5HP+dR1pTQe8qRuSZ1nB/yBZeHq/p2v5gRQ0Wdigemk2cwO1gKjsXm0c
+	 qfscNMPOOY71wpl8c+gT4LmXAPZDcZm3qHyCCgqqLDLJdzWXqmWFcslme6cJ8gEIn2
+	 B0wnFIZPzaLx6aoK99NQt44neaZxYugW7wKzjBWJEG+JPlXws0/QehQRGkJ+ixEbgU
+	 M/BJPXRXYzMjpVULRw0n9zeo3lgT9fZgyfPbK/i9z+rRfoB5XwtOU7DqKKZsvDP4yE
+	 MShQWHdtG/5yQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1B7D250DEF;
+	Mon,  7 Dec 2026 16:10:34 +0000 (UTC)
+From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
+Date: Tue, 08 Dec 2026 00:09:40 +0800
+Subject: [PATCH v2 01/17] riscv: sunxi: describe the wider Allwinner SoC
+ family
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="j5wifuzko277it5i"
-Content-Disposition: inline
-In-Reply-To: <20261207123026.2491912-5-damon.ding@rock-chips.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-v861-v2-1-5f227d05c20a@iscas.ac.cn>
+References: <20261208-v861-v2-0-5f227d05c20a@iscas.ac.cn>
+In-Reply-To: <20261208-v861-v2-0-5f227d05c20a@iscas.ac.cn>
+To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Guo Ren <guoren@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+ Samuel Holland <samuel.holland@sifive.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Inochi Amaoto <inochiama@outlook.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Han Gao <gaohan@iscas.ac.cn>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Maxime Ripard <mripard@kernel.org>
+Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Paul Walmsley <paul.walmsley@sifive.com>, 
+ Palmer Dabbelt <palmer@sifive.com>, Conor Dooley <conor@kernel.org>, 
+ devicetree@vger.kernel.org, linux-csky@vger.kernel.org, 
+ linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-rtc@vger.kernel.org, 
+ Icenowy Zheng <uwu@icenowy.me>, Han Gao <rabenda.cn@gmail.com>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659831; l=1042;
+ i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
+ bh=n4Ne2Y8/6vgsTIFTkn6M8bIW7CsHM9VOTCpWwiwkr1Y=;
+ b=yfXhzhIzP3gTADgmZQfJZM/KIR2+lN34fnM8KASemcSOS8aG90S53BHXzVvBKYRYzv04kCn/Y
+ l5b4SM9H9z3DDT7UgOzhiJgiLKClz6b0tIH3rLGt8/fBauBjMvlbwcY
+X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
+ pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
+X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
+ auth_id=1262
+X-Original-From: Han Gao <gaohan@iscas.ac.cn>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,62 +126,51 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: gaohan@iscas.ac.cn
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Han Gao <gaohan@iscas.ac.cn>
 
---j5wifuzko277it5i
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v6 4/5] counter: Add rockchip-pwm-capture driver
-MIME-Version: 1.0
+ARCH_SUNXI is about to cover the V861 as well. Make its prompt and help
+text generic instead of adding another option.
 
-Hello,
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Acked-by: Paul Walmsley <pjw@kernel.org> # arch/riscv
+Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+---
+ arch/riscv/Kconfig.socs | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-On Mon, Dec 07, 2026 at 08:30:25PM +0800, Damon Ding wrote:
-> +#include <linux/clk.h>
-> +#include <linux/counter.h>
-> +#include <linux/interrupt.h>
-> +#include <linux/mfd/rockchip-pwm-v4.h>
-> +#include <linux/mod_devicetable.h>
-> +#include <linux/of.h>
-> +#include <linux/platform_device.h>
+diff --git a/arch/riscv/Kconfig.socs b/arch/riscv/Kconfig.socs
+index cecbce0c4983..fa2fbe4a1aec 100644
+--- a/arch/riscv/Kconfig.socs
++++ b/arch/riscv/Kconfig.socs
+@@ -61,13 +61,12 @@ config SOC_STARFIVE
+ 	  This enables support for StarFive SoC platform hardware.
+ 
+ config ARCH_SUNXI
+-	bool "Allwinner sun20i SoCs"
++	bool "Allwinner SoCs"
+ 	depends on MMU
+ 	select ERRATA_THEAD
+ 	select SUN4I_TIMER
+ 	help
+-	  This enables support for Allwinner sun20i platform hardware,
+-	  including boards based on the D1 and D1s SoCs.
++	  This enables support for Allwinner SoC platform hardware.
+ 
+ config ARCH_TENSTORRENT
+ 	bool "Tenstorrent SoCs"
 
-<linux/platform_device.h> already provides of_device_id, so
-please don't include <linux/mod_devicetable.h>.=20
+-- 
+2.55.0
 
-> +#include <linux/regmap.h>
-> [...]
-> +
-> +static const struct of_device_id rockchip_pwm_capture_of_match[] =3D {
-> +	{ .compatible =3D "rockchip,rk3576-pwm-capture" },
-> +	{ /* sentinel */ },
 
-Please drop the trailing , after the list terminator
-
-> +};
-> +MODULE_DEVICE_TABLE(of, rockchip_pwm_capture_of_match);
-
---j5wifuzko277it5i
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsW2lEACgkQj4D7WH0S
-/k7uZQf/RxMhFrZrC0f8WIcGL26b/BMLethrhW0OzI07l/R/7tfQre+nV8N+y4it
-/xMcE5TAdjVDSDamGR94E1TsASPAksl3KmbzRHG8XysWjb6YHdmjPeXnRNnwPaWB
-q7xK9wVu/swa4U9SaFAEFgkYXayoHa5IjqiSHf9weYJDm2qlFQq9DN6ANVcFXI3X
-/RUwmNTBe0Y8CQtFgfDtCllxE9MLJF/kJUEvDRzXSSdshHJA6jp1C6P0/v+1XDov
-UZVsAyPso2t1r/orOANrEUmBPI9wIMDAsf5+3tRrdJdr25rEuuDRiFyaxYiPuUaR
-q7i5gBLzbWwrRK4m8JLPzmDiiRvHsQ==
-=FRJL
------END PGP SIGNATURE-----
-
---j5wifuzko277it5i--
 
