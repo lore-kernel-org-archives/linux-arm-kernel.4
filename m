@@ -2,77 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 883F4606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 12:42:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 603B1606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 12:45:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AOsLpQOG;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fu4uO8K5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M8iZmBrC;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJjousPs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Subject:Message-Id:
+	References:In-Reply-To:To:Cc:From:MIME-Version:Content-Transfer-Encoding:
+	Content-Type:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4BDS3eH438yvFZcdhSsWpFCcCiqE6fuzZGx4mNiVRHU=; b=AOsLpQOGirGcZdcFfQrw70hny8
-	OmnOdCA66A24KQH4JyweAoi0D8fc+UcBDJJmG3o1J/MxoxVrZVP8tzu/eH5HaRhlzAwdr5XIjvR28
-	bIAxEyWVUsZkckl/gu/CBzLkxV7zDoJuOHu4ZK+EUR7iQPV4+KKrzXG27wzsHpD9/fU1XyTx6ySZp
-	KiAMy3lVbx3hldOAWWT0hPUf9lnUyElu4tjw8r1EwZC9a48PEIFCA+l0ahdY4QM/OQm3bu3Y69WBF
-	hSHEQiNdamv6HCD5fkeJAJEJfEPD8O/Z6JX0m+4BQXeyEpndvh47UW6X1vh2n64D0Mt9KQLILG7Wh
-	xnEhAqEQ==;
+	bh=/RzchYhGGnxbyzunv8VvDP7NG+98fN1UkDcvo5gExeE=; b=M8iZmBrCfc9zVP0V4RhhgQk+In
+	xi31Cbnwj93TaRaYtSI8p/iE+ez4PD4Ox2OEGqVGI26thF1otnmpHXqluzKx0jkD6HYWfrl4l5QhI
+	YVmssVXrMeEk+3A8ZsSFzAU/fZ7Cx5Di3CM/pXk1ElUkcmFSvuYAfClfJfxzu9j7awMr9iAmDRea7
+	iNkpl91N8LfGuXLb93uj64vUTUz4h9X5yrmrregXe+mP/zMepah6fdk00TjVyWYBDjf4fpjzKYAB2
+	wmVrz0E5lYKclB0i+KGmdL32jgUsVVXOT/DvzrvTF1dZjlQC2SsILoRRQOaXe5jNRPevk0BVCB/Hm
+	u3xxw8gA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaY37-00000005f2b-3vGA;
-	Mon, 07 Dec 2026 12:42:33 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xaY5x-00000005fHT-12P9;
+	Mon, 07 Dec 2026 12:45:29 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaY36-00000005f2G-2vsF
+	id 1xaY5v-00000005fH3-192R
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 12:42:32 +0000
+	Mon, 07 Dec 2026 12:45:27 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0EF4A42383;
-	Mon,  7 Dec 2026 12:42:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3A281F00936;
-	Mon,  7 Dec 2026 12:42:31 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id C589943749;
+	Mon,  7 Dec 2026 12:45:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B4311F00A13;
+	Mon,  7 Dec 2026 12:45:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796647351;
-	bh=4BDS3eH438yvFZcdhSsWpFCcCiqE6fuzZGx4mNiVRHU=;
-	h=From:To:Cc:Subject:Date;
-	b=fu4uO8K53hUJWPo1+2toui2wOu35+gQagJe1L1XdlDI0+EAsH28bDzjzJovUOBKhM
-	 HG7gpFL1csYlw2VIoxKwOJAwZAXdRkWRKTrMsd5WnvfkyNMgBCaZHU+QYs/EbD0aKE
-	 uH0nMrxlH+ee/eqMbYf1iPLevsqRDBIB3SO4LxmdWs5EYJZQeIEQgGGTsYeVxo4Uvt
-	 9TtBCbN2Etf02/0xnT+w2WBKnUrPI7RnFeTgkwu1FgbgGlVpDCXm1RiqopE/RXuZdN
-	 WmcTA3b/uMvhdu/OjEaFks0FwI5xfCOa14i4FXVfdH1fygbjPsW3osNnmVKnseVbpI
-	 zN5NkokxpVggQ==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xaY33-000000088n6-3h3h;
-	Mon, 07 Dec 2026 12:42:30 +0000
-From: Marc Zyngier <maz@kernel.org>
-To: kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org
-Cc: Steffen Eiden <seiden@linux.ibm.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Oliver Upton <oupton@kernel.org>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Dan Carpenter <dan@pereq.eu>,
-	stable@vger.kernel.org
-Subject: [PATCH] KVM: arm64: Fix fault reporting when the walk configuration is invalid
-Date: Mon,  7 Dec 2026 12:42:27 +0000
-Message-ID: <20261207124227.1569755-1-maz@kernel.org>
-X-Mailer: git-send-email 2.47.3
+	s=k20260515; t=1796647526;
+	bh=/RzchYhGGnxbyzunv8VvDP7NG+98fN1UkDcvo5gExeE=;
+	h=Date:From:Cc:To:In-Reply-To:References:Subject;
+	b=OJjousPsN2aLLn0KqNiZf7LCILmsJ1UlsMvHGwl9bYWUW9t3cbU4AGUy7e57qXu67
+	 D3KuCTdYe3XsiX0XqsYe0sIBK3oOmP8ViILhLX81CELtZHSmygJsRNmfaUuDC+tkcY
+	 retKfLnFPydMlXw96GQCkOnJ+ysfPnG/NfT+VRPkhQs9HDZFaPnTlbnZ97VOqTxuIS
+	 0ombckHg2wqgxWlu7FGjNN0EJf+HksbVIkPU5Y9/u0nIQmdfFYxDQuFuq/zPlzJuQK
+	 UNUK7CqrrcYx/aOtRqX5JM2G+wU7FkZBZOeZVL7t5g+tb4oQTpcbXQZX8RQzRfl6Wr
+	 J/Aq6pnrh9azQ==
+Date: Mon, 07 Dec 2026 06:45:24 -0600
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, seiden@linux.ibm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, oupton@kernel.org, yuzenghui@huawei.com, fuad.tabba@linux.dev, dan@pereq.eu, stable@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+From: "Rob Herring (Arm)" <robh@kernel.org>
+Cc: nicolas.ferre@microchip.com, devicetree@vger.kernel.org, 
+ mfd@lists.linux.dev, alexandre.belloni@bootlin.com, lee@kernel.org, 
+ conor+dt@kernel.org, krzk+dt@kernel.org, 
+ linux-arm-kernel@lists.infradead.org, claudiu.beznea@tuxon.dev
+To: Shaunak Datar <shaunakkdatar@gmail.com>
+In-Reply-To: <20261204213115.366227-1-shaunakkdatar@gmail.com>
+References: <20261204213115.366227-1-shaunakkdatar@gmail.com>
+Message-Id: <179664749518.3211398.7580172672868007464.robh@kernel.org>
+Subject: Re: [PATCH] dt-bindings: mfd: atmel,at91sam9260-smc: Convert to DT
+ schema
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,45 +70,54 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In all cases where the parameters defining a walk are invalid, the
-reported fault is at level 0, and just 0. The start level is never used.
 
-Fix the nonsense introduced by dabf9f73fed86 ("KVM: arm64: Report faults
-from S1 walk setup at the expected start level") and stick to 0.
+On Sat, 05 Dec 2026 03:01:15 +0530, Shaunak Datar wrote:
+> Convert the Atmel SMC binding to DT Schema format.
+> 
+> Changes during conversion:
+> - Add the "atmel,at91sam9260-smc" fallback for sam9x60, as used in DTS
+> - Add "simple-mfd", interrupts, clocks, #address-cells, #size-cells,
+>   ranges and the ecc-engine child node, as used on sama5 SoCs
+> 
+> Signed-off-by: Shaunak Datar <shaunakkdatar@gmail.com>
+> ---
+>  .../bindings/mfd/atmel,at91sam9260-smc.yaml   | 105 ++++++++++++++++++
+>  .../devicetree/bindings/mfd/atmel-smc.txt     |  22 ----
+>  2 files changed, 105 insertions(+), 22 deletions(-)
+>  create mode 100644 Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml
+>  delete mode 100644 Documentation/devicetree/bindings/mfd/atmel-smc.txt
+> 
 
-Reported-by: Dan Carpenter <dan@pereq.eu>
-Link: https://lore.kernel.org/r/awk7z5-ZlzQDqfcz@stanley.mountain
-Fixes: dabf9f73fed86 ("KVM: arm64: Report faults from S1 walk setup at the expected start level")
-Signed-off-by: Marc Zyngier <maz@kernel.org>
-Cc: stable@vger.kernel.org
----
- arch/arm64/kvm/at.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+My bot found errors running 'make dt_binding_check' on your patch:
 
-diff --git a/arch/arm64/kvm/at.c b/arch/arm64/kvm/at.c
-index 30d8f062b2c29..9884c4afa36cb 100644
---- a/arch/arm64/kvm/at.c
-+++ b/arch/arm64/kvm/at.c
-@@ -422,8 +422,8 @@ static int setup_s1_walk(struct kvm_vcpu *vcpu, struct s1_walk_info *wi,
- 	return -EFAULT;
- 
- transfault:
--	/* Translation Fault on start level */
--	fail_s1_walk(wr, ESR_ELx_FSC_FAULT_L(wi->sl), false);
-+	/* Translation Fault on level 0 */
-+	fail_s1_walk(wr, ESR_ELx_FSC_FAULT_L(0), false);
- 	return -EFAULT;
- }
- 
--- 
-2.47.3
+yamllint warnings/errors:
+
+dtschema/dtc warnings/errors:
+Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.example.dtb: /example-0/smc@ffffc000/ecc-engine@ffffc070: failed to match any schema with compatible: ['atmel,at91sam9g45-pmecc']
+
+doc reference errors (make refcheckdocs):
+
+See https://patchwork.kernel.org/project/devicetree/patch/20261204213115.366227-1-shaunakkdatar@gmail.com
+
+The base for the series is generally the latest rc1. A different dependency
+should be noted in *this* patch.
+
+If you already ran 'make dt_binding_check' and didn't see the above
+error(s), then make sure 'yamllint' is installed and dt-schema is up to
+date:
+
+pip3 install dtschema --upgrade
+
+Please check and re-submit after running the above command yourself. Note
+that DT_SCHEMA_FILES can be set to your schema file to speed up checking
+your schema. However, it must be unset to test all examples with your schema.
 
 
