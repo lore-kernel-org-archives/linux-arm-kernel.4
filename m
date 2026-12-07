@@ -2,145 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41BF6606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 09:46:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C65606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 09:47:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Obtk6Zd9;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=IwRphvGD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f1dMP5on;
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=bMhpnpkB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=BZd45YfJsOCeSkGi4x5zP6wayrpAEFlUdrnubOoFItw=; b=Obtk6Zd9NzowB0
-	iPqhtExq16g8MMAojXPSSQyW9/lHreOdn7YfHFvUyfFFnMkIa3GE7ka+azyF1E3VpwxmOXq0yjB4Z
-	SLzt2py9E8x8L9c2leCDHI181//0GJAQavFbI4pL117RHbv5LdT7Kj0sjeYYCEdYPMP/0gpX6Q7R3
-	wxUTFwrlZn3R2Cpw+4Ub8Bk+0+DvtlFXkcUFOQxuSfl6h+okz/XVV0SN4U1g3qe7cd/2cv2bFguka
-	Q9Bhx2LwoYLLvnWVh6tXRY+qcOjHhpssLuK4jpxSFVlTetlvrM4bu9lJlPEIkeaHaOOdhQ1NxPRLC
-	bG+0aKt8IDhtR1jUqAFA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:CC:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=LA4OVS5S0v53krNI3SnF9VIrvKScYA2Wwczch7Rksag=; b=f1dMP5onsEvEZT46bxXNNtOHyF
+	dmDanYM8iQQmIeoWzAiy7vIxWlqCI0dnKuNGxB1iSDayT2cWl/LU5SYx4BGRCiD9TtZrzvNZvjEeY
+	4hYo3E1zVSe0ks2Rjkooe89OR1ibxa+8DVY6Pndv6MzzbgOAaGqyO4Q79eZsw/spKbG73Idd9cmAu
+	ovSnDWzKMOytumDEKKdrl6YmOXga8U/PeTPeHiW2CqpbDmaUxDe/c8t6Vd+i43lZ6lLPDk/rxb2Vp
+	oxqwEmDmFtSeR616SPu6chW96/X9eI3rLa8H1cgRKHNA4q47BduII4Fv5UlGKW42eydRxweDKaj3J
+	FQ6UrmUQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVId-000000058YW-1x9A;
-	Mon, 07 Dec 2026 09:46:23 +0000
-Received: from mail-francecentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20a::7] helo=PA4PR04CU001.outbound.protection.outlook.com)
+	id 1xaVJk-0000000591H-0pt0;
+	Mon, 07 Dec 2026 09:47:32 +0000
+Received: from esa.microchip.iphmx.com ([68.232.153.233])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVIZ-000000058UY-1SsC
+	id 1xaVJi-0000000590d-00S9
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 09:46:20 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vtSSkghV6aKsIMaxD55oZZEwRMQJts1yQNW/TExfT283jMXrvI/nXgN/UdswAy4Tto+9xcGRlMY6Md/e/BHEJ1tFa170Gu6leuLQrcOVzR4LWzoB0jNhmFYrJKU0t5cyqV4qmQqoWj8bVTJ5ujsJKAOyV6tpWJKgpoB9cQa1sPUHpQwMNLPbctqoHpJOxkrLjpOHRmk9mhXm5ZhscfLvx2tfpguc7nRgeGoNZ+IEpRuvuMrZi07KK+nhTmlT8s0BSzM1of89s9YeRugiB9aSuxoBl5E8X/PGR7p3XXKMGOhXAtxl06hfpxcgvZmbPwFaBf9dF6U2oGK0r4IP+dw2Sg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BZd45YfJsOCeSkGi4x5zP6wayrpAEFlUdrnubOoFItw=;
- b=g6f2N661uM3zmX2TW9D7olhIYoJHEhHVHWkNGE8VlbODNjOpQMfNqMAIAGcdwsI0uycvLO/++2ZdECZsZUuLP6l/r4DsjUeuXhws29vmUgYLY+MohL/5XDWhpTlxLjeiWBBa0lacbDpXlStSb4f1o6ZOEoL5KVEy8loefMA1EJNGQ5V/YCEf4gpLATZJdvgT3NWYL0wUdpTjxLcY8sCa5IuuubU/9cqwHxTRGEfU91RlKBFhDU7GoZKolGyS3J3rHECslZbfieSEpMt/GIql8Lc+tC89jXY/VHmGIoHNZUUlaBruKcYJceEqdztWTON/rHevE/y746sgJPmJh0ZbnQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=BZd45YfJsOCeSkGi4x5zP6wayrpAEFlUdrnubOoFItw=;
- b=IwRphvGDXxeipPC3wM2f5ip/tpz1dXL7ZkB4Gho7dCisEvAhsJN0O5MVgwzwMPdgSVmiNdkYcYqzSwy7Q0bWkibQuoUiXhKVOBj0RjXVQ5/up/jY9mm9TwyLPoAbD3nC5aDTRt3SvgK4fgGFFFZNM3cJmtctzkvV0AESr+pI+BezP7xdduNSg5mXJHWM50Ji80m/5CE5aCCT58CV+UnVZ+wL1x96ynmck0jp8IE6rWU0bcqcwar0VOj2ykNlPuaW4jx8B939VodVDaMGR0imKobBG3ffdgqOs/VV83RIRiRS6ii6D9TGgv9isorQx5Pq1SIt61fuQm6CUT8vj09EUw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
- by VI1PR04MB10028.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec
- 2026 09:46:09 +0000
-Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
- ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
- ([fe80::aed9:e8b9:c352:9ba0%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 09:46:09 +0000
-From: Stefan Ghetu <stefan.ghetu@nxp.com>
-To: Richard Zhu <hongxing.zhu@nxp.com>,
-	Lucas Stach <l.stach@pengutronix.de>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Frank Li <Frank.Li@nxp.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Shawn Guo <shawnguo@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	linux-pci@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	LnxRevLi@nxp.com,
-	stable@vger.kernel.org,
-	Stefan Ghetu <stefan.ghetu@nxp.com>
-Subject: [PATCH v2 2/4] arm64: dts: imx95: Add fsl,max-link-speed to PCIe EP nodes
-Date: Mon,  7 Dec 2026 11:45:56 +0200
-Message-ID: <20261207094559.2858121-3-stefan.ghetu@nxp.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207094559.2858121-1-stefan.ghetu@nxp.com>
-References: <20261207094559.2858121-1-stefan.ghetu@nxp.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: FR2P281CA0123.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:9d::16) To AM6PR04MB4472.eurprd04.prod.outlook.com
- (2603:10a6:20b:23::20)
+	Mon, 07 Dec 2026 09:47:31 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796636859; x=1828172859;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=FQVi7wzmrJi0z+iDcikyzM6zVdH4VQBBBPbHUsSTKDA=;
+  b=bMhpnpkBHWqXTXy3xTr538R5FNmxLDTr38qzu1DiMGQMkwAptQCKNxMA
+   R4Mi08dhGorcPaKtsjiqQ0OreYICvHhCjt70aKGO0StMif3zxQuUz3E8N
+   R0Ke3ekJgVTb1o0xJ7cUDjyghxGwRWdoZro0HQihDxU3bkQIZE7k9/RXo
+   RcwAgRWix7NtETVWopPaqnOttW0oQCMWx4/daD/uoMzPowNlsfF1Mo8f1
+   DZvtVGcuQsyJgi3WRbV9efZQAaBAfdG7rS4YX5Zhcb/b7cA/tMgQgn/u8
+   9oQOG331vaChJh0B2kBvrCgQpqev32OVu6gWHX2nq4WesPUrOjNLkslxO
+   Q==;
+X-CSE-ConnectionGUID: 7nsmQdbnQlug3KPM6GebEg==
+X-CSE-MsgGUID: ZfkX0CXGS6mDYyALWAqFAg==
+X-IronPort-AV: E=Sophos;i="6.29,83,1794898800"; 
+   d="scan'208";a="298960564"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 07 Dec 2026 02:47:38 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Mon, 7 Dec 2026 02:47:28 -0700
+Received: from DEN-DL-M70577 (10.10.85.11) by chn-vm-ex01.mchp-main.com
+ (10.10.85.143) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
+ Transport; Mon, 7 Dec 2026 02:47:25 -0700
+Date: Mon, 7 Dec 2026 10:47:25 +0100
+From: Daniel Machon <daniel.machon@microchip.com>
+To: <netdev-bot+sashiko@kernel.org>
+CC: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+	<kuba@kernel.org>, <pabeni@redhat.com>, <Steen.Hegelund@microchip.com>,
+	<UNGLinuxDriver@microchip.com>, <casper.casan@gmail.com>,
+	<netdev@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<haoxiang_li2024@163.com>
+Subject: Re: [PATCH net v3] net: sparx5/lan969x: remove MDB entries on last
+ bridge leave
+Message-ID: <20261207094725.tikq63llzovrerew@DEN-DL-M70577>
+References: <20261203-sparx5-mdb-bridge-leave-v3-1-835c752ef628@microchip.com>
+ <179639723737.3146.2801107171885145585@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|VI1PR04MB10028:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 46267748-bc65-47ff-96ff-0a192da99ada
-request-id: 27e994e9-a1d8-4b84-7b14-08df5446ebe3
-X-MS-Office365-Filtering-Correlation-Id: 27e994e9-a1d8-4b84-7b14-08df5446ebe3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|7416014|376014|366016|23010399003|1800799024|11063799006|6133799003|261009223027099003|3023799007|22082099003|18002099003|261028144727099003|10067099003|56012099006|261102123227099003|261021121427099003|261026140227099003|261026121527099003|261022105027099003|261022075727099003|261022113327099003;
-X-Microsoft-Antispam-Message-Info: yHdNKzLQCDHL8htskjb/qOTmisxJ8Vo1Pkl7wCtw5AcjNH6CHsUQ+82PzeovTFxmgN/AeK6Ssom3UvBxq+MUD7Lf7Z2K9QsgFDC6NsVYgV1/SPBCfDuhWeAYEnCK1yzhXZsA/Z8sSBdZTBAZMZ0AxW7bl2JPmREO1epTXqyF3y50K1T0E4bpeRx8wVB/aOao8iDQbNwNWdTS0m99nJDIGuyvlDLcsYddGb08/I2QTYRPb6DqWLt2BrjgUfpOd9CFN8fC/3kdO2sfcfcsYn7otQMWrd3tnKq5j2xI7Dd6/xAjXBzuH7OEELFQS0nWk0GwfavOMH2cN+Bf7f0IwqEVh/MlA9wx8cD1JV1DdAmS9cd8JTIo0Yr0hkkjXtTb2EqUzUwVRglbDDq33PCXb7+wS81o/fhpf7vw6c8BY3UprpjsmeJ/0RukR0+AWIExzDi9Wdr5yimHVGyIFtyZ5AcjvgtdFMtU5HPSD7JOPQxUHrZfOblOpnkXwtk5puMkcSlAq/GrH+KMzSVyPyf90afe7FObP66+2y7JCwUDYEywf+YYI71XzYMEU/wpsMfeL6cMgUN5DmTHsIUgZjToOieML/JYuebv0KPT/hmrStsfawNBn8GSyzZ7YoTwsRZNJW1pnKldChqIdKxqJHo8CLFp79apg4k+tgOLmFMc3j7oz4Y=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(376014)(366016)(23010399003)(1800799024)(11063799006)(6133799003)(261009223027099003)(3023799007)(22082099003)(18002099003)(261028144727099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261026140227099003)(261026121527099003)(261022105027099003)(261022075727099003)(261022113327099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?PtBss7Okyk+YoP9aXsuRZcJeRob0iw24HiYtVoG/Gtde5IuhVyDAQFP3XA8f?=
- =?us-ascii?Q?nNSHvb/nGDGWJNkFGj5fbJLERkcQgg6IEyndfN9xeSHx8nGnR6o7QsmAmIQ4?=
- =?us-ascii?Q?QwLnQsCLtblxglynVCC1JwDNSci/7KqJYbMz0ZQeK1ku4qwAlT8BOKQ6bNzV?=
- =?us-ascii?Q?sSxWA4cPk3pFr47oPjvf/7DfZ9tqTlUnnTmYUSGbRRNQVOTbEADTckKiCz+P?=
- =?us-ascii?Q?xvpghv1qwOFPJ71hgIybNr4JbPGi1016ZjJu/+/47en8cvREaNmNA5dFS4n+?=
- =?us-ascii?Q?6lwxcr8Ai6EYlNUWiodTo604DSAUwZjWKjHuVVjQ9jM5UTHQHvRyVSgGcrBY?=
- =?us-ascii?Q?+9YT26ADlWYb8VQWgL0EwRhckLW80qWVkXv3BMrq9L0ruBvMDJcyQPWoXJn1?=
- =?us-ascii?Q?dTm29/mrx+DenuwksEZLKSmcaki7XUbmK95bsdapNgaDvkf55WjvKslbL/uK?=
- =?us-ascii?Q?nw41VDTBsg6wjKRDy2ms6jlazdIunDS1+Fo1SrvfNTA84z06km6JNk0ooQ5Y?=
- =?us-ascii?Q?sNT7ookvIQQV6FGKpRIdzmEMAj0l8pliVvKddmV0PdF7j2+BDhj2B9gtN1Qo?=
- =?us-ascii?Q?L7T8OSGxzZRcj6oI0pUemyOIOa8B0J6V4oUrB1C78902X//T0mA/g93PQyVD?=
- =?us-ascii?Q?d+8WpQ96nxIkiOAEjb8W6LXhiS7fMivBMn+1+msXWhDq651GfJzGqfc69/in?=
- =?us-ascii?Q?p4QpBUU1OU4M8F7zZzqdNtWRQviIAEE+ngkzprQA2b4BJNO1iB7h1KMejTv2?=
- =?us-ascii?Q?y2BdHAHxkKAEx9GJ1H72YaQo0kk85FfeKp2fxqvTe6T8IbL/Bfu/UnNkkRDu?=
- =?us-ascii?Q?uhXy+C9AqJfcdOOsB0vIBHIfElKUoWGRPxujvQGf7jc4l308XissdBxOhLJv?=
- =?us-ascii?Q?H7fERQizQUGwy366Mjq5RCpnKj7VWlCXMGNTgmfZamqzyOy44OR7tjUFJ0/C?=
- =?us-ascii?Q?AXrLW2Ac3y2iavP/K1T5c9odtfvYfsWKD/xLxKQ1/78fxK17XVdgcx2yiUiM?=
- =?us-ascii?Q?69/cC0OLnUOLskJD3lI0BOWaAWv7X4T9bhCHpBho4SIKlpq/Xk1k0o8pik60?=
- =?us-ascii?Q?QeIeuEAv5pdfhvbeZRurXO+mFlSGr6udJBRUr5bpfi1U3uREiEyUFkurQR8k?=
- =?us-ascii?Q?uPdIdXVnc4OWLFGmXs5Zqa0veMff9nWWzD2RgOAE4RJMIZrHm2SjHfXhcvIK?=
- =?us-ascii?Q?JW5vWQxUeHjgPyGD5jWukIU3ObEFi3waaJUqfENdJg79bPAguyOv6NKYWJoc?=
- =?us-ascii?Q?izWEsbSAj7I1z9qPdxuU8EGAgB1Qy6Rn/iMhU++4K3s1aXVf2ulTPjlS8ox0?=
- =?us-ascii?Q?E7XwpHjRZM/kFzSPXkUimZK9BEr2e5Wnfwy78vSsSzYMYfYXjPisMAvQn8x+?=
- =?us-ascii?Q?w80/s5zuCZHExXiQmmQNwjRaSZlZUG1jck1P6OyevBuedmW5qCRNdNIq3tfW?=
- =?us-ascii?Q?nh8CySZ6BSOFMzXPI3vo4k/cYyvStV/Ftj5T2al7IMmRgCf+Le9UZIROVIQ0?=
- =?us-ascii?Q?flfmrmcBIfRO1PWqNWB+2BXEBee176CzEwQtNK+/KSY4rDv9Th81jIImM2aG?=
- =?us-ascii?Q?FpDJNL8mPbBAOVN3FgTufOh4qlDq0MaV4Bp1YmtOyYa1AGuzITyV1HozEO/u?=
- =?us-ascii?Q?5J+EXUnsSDNiMsZPOROh8hE9JAIkgUV7tg2KZi3pGitni+TfvGS6m8YtJDmH?=
- =?us-ascii?Q?6VDZG0PxHOb6HZ2e0YLF68wcrmk8H9Yh2mVoef2Bkp9Bejm/?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 27e994e9-a1d8-4b84-7b14-08df5446ebe3
-X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 09:46:09.3351
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Js3R3e604vJcvVAVPfy6lX1sf9vJ9vcMZt1vkb7eihg2RZgJ6nNJnfnKhdLtF/aCJyhcBtCojJ+MaOK5yWxP4A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB10028
+Content-Type: text/plain; charset="utf-8"
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179639723737.3146.2801107171885145585@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_014619_394901_EC208A73 
-X-CRM114-Status: GOOD (  10.87  )
-X-Spam-Score: -1.1 (-)
+X-CRM114-CacheID: sfid-20261207_014730_269239_CC4C8C86 
+X-CRM114-Status: GOOD (  28.47  )
+X-Spam-Score: -4.7 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -151,61 +89,100 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Richard Zhu <hongxing.zhu@nxp.com>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0 (1)
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] The patch flushes all MDB entries, host groups included, on
+>   the last bridge leave (sparx5_port_bridge_leave(),…
+> 
+> Pre-existing issues:
+> - [High] This problem wasn't introduced by this patch, but
+>   sparx5_register_notifier_blocks() registers the atomic switchdev…
+> - [Low] The new ctx filter in sparx5_handle_port_obj_add() (`if
+>   (info->info.ctx && info->info.ctx != netdev_priv(dev)) return 0;`,…
+> 
+> --
+> 
+> net: sparx5/lan969x: remove MDB entries on last bridge leave
+> 
+> This patch flushes all MDB entries when the last sparx5 port leaves the
+> bridge, before hw_bridge_dev is cleared. It also ignores MDB add/del while
+> no bridge is offloaded. To restore host groups, it has the bridge replay
+> its MDB on join and filters out replayed objects that belong to other
+> ports.
+> 
+> > diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+> > index dac4dd833127a..5bd5d3474e54a 100644
+> > --- a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+> > +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+> 
+> [ ... ]
+> 
+> > @@ -227,8 +256,10 @@ static void sparx5_port_bridge_leave(struct sparx5_port *port,
+> >  	switchdev_bridge_port_unoffload(port->ndev, NULL, NULL, NULL);
+> >  
+> >  	clear_bit(port->portno, sparx5->bridge_mask);
+> > -	if (bitmap_empty(sparx5->bridge_mask, SPX5_PORTS))
+> > +	if (bitmap_empty(sparx5->bridge_mask, SPX5_PORTS)) {
+> > +		sparx5_mdb_flush(sparx5);
+> >  		sparx5->hw_bridge_dev = NULL;
+> > +	}
+> 
+> [Severity: Medium]
+> This flush also removes the host groups. The commit message relies on the
+> MDB replay at the next join to bring them back. Is the replay guaranteed
+> to happen?
+> 
+> br_switchdev_mdb_replay() returns early when multicast snooping is off:
+> 
+> net/bridge/br_switchdev.c:br_switchdev_mdb_replay() {
+>     ...
+> 	if (!br_opt_get(br, BROPT_MULTICAST_ENABLED))
+> 		return 0;
+>     ...
+> }
+> 
+> Turning snooping back on in br_multicast_toggle() only calls
+> br_multicast_open() and br_multicast_enable_all_ports(). Nothing replays
+> the MDB to switchdev.
+> 
+> For example:
+> 
+>   bridge mdb add dev br0 port br0 grp 239.1.1.1 permanent
+>   ip link set br0 type bridge mcast_snooping 0
+>   ip link set <last sparx5 port> nomaster   -> sparx5_mdb_flush()
+>   ip link set <port> master br0             -> replay skipped
+>   ip link set br0 type bridge mcast_snooping 1
+> 
+> After this, the bridge MDB still has the host group, but the switch has no
+> PGID/MAC entry and no CPU copy for it. sparx5_port_bridge_join() unsyncs
+> the standalone mc list. Would the host then stop receiving this group's
+> traffic from the sparx5 ports?
+> 
+> Before this patch, the host group's hardware entry was not touched on
+> leave, so this sequence kept working.
 
-The pci-imx6 driver initializes pci->max_link_speed to 1 and only
-overrides it from the fsl,max-link-speed property. The i.MX95 PCIe EP
-nodes do not set this property.
+This depends on disabling multicast snooping, which sparx5 does not handle. It
+ignores SWITCHDEV_ATTR_ID_BRIDGE_MC_DISABLED, so the hardware is already out of
+sync with the bridge while snooping is off.  Before this patch, the host entry
+survived only because nothing was ever removed. The same entries leaked on every
+bridge delete.
 
-During endpoint initialization, dw_pcie_ep_init_registers() calls
-dw_pcie_setup() through dw_pcie_ep_init_non_sticky_registers(), and
-dw_pcie_link_set_max_speed() then programs PCI_EXP_LNKCTL2_TLS and
-PCI_EXP_LNKCAP_SLS to 2.5 GT/s. As a result, the endpoint is limited
-to Gen1.
-
-The RC nodes of the same controllers already set
-fsl,max-link-speed = <3>. Add the same setting to the pcie0_ep and
-pcie1_ep nodes.
-
-Fixes: 3b1d5deb29ffd ("arm64: dts: imx95: add pcie[0,1] and pcie-ep[0,1] support")
-Signed-off-by: Richard Zhu <hongxing.zhu@nxp.com>
-Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
----
-Changes in v2:
-- None
-
- arch/arm64/boot/dts/freescale/imx95.dtsi | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/freescale/imx95.dtsi b/arch/arm64/boot/dts/freescale/imx95.dtsi
-index ed5f4759f05ea..5e039f8d8191d 100644
---- a/arch/arm64/boot/dts/freescale/imx95.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx95.dtsi
-@@ -2024,6 +2024,7 @@ pcie0_ep: pcie-ep@4c300000 {
- 						 <&scmi_clk IMX95_CLK_SYSPLL1_PFD1_DIV2>;
- 			msi-map = <0x0 &its 0x10 0x1>;
- 			power-domains = <&scmi_devpd IMX95_PD_HSIO_TOP>;
-+			fsl,max-link-speed = <3>;
- 			status = "disabled";
- 		};
- 
-@@ -2117,6 +2118,7 @@ pcie1_ep: pcie-ep@4c380000 {
- 						 <&scmi_clk IMX95_CLK_SYSPLL1_PFD1_DIV2>;
- 			msi-map = <0x0 &its 0x98 0x1>;
- 			power-domains = <&scmi_devpd IMX95_PD_HSIO_TOP>;
-+			fsl,max-link-speed = <3>;
- 			status = "disabled";
- 		};
- 
--- 
-2.53.0
+Toggling snooping will be handled properly once support for that is upstreamed.
 
 
