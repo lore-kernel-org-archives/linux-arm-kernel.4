@@ -2,64 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD43B606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 16:24:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E46F0606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 16:24:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2C5eVBHw;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=N9AgnqQu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UUQ7psCy;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jUsSXhgw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=zk/+fuzxDZllZWDdG3zK5fyHY5iWRR7QS3WxONgJbqU=; b=2C5eVBHwA9xJmRlawsUoU6LdSF
-	nZP28dz4TiCa+sf31ylEIUWQ+L3kYdM86UrfMop4ZdhchtpZb/PQgOoe0j4+6PhI6hlePmRMG1uvN
-	+Nny26iyWPfxpKI0viW5Z5jvzWGNfHA9c6+p26Y4tM3J4T4W6g9/pyQy+B2eYPhTwFIRLR6Du0lpw
-	hyIiBnrqZCLpjFiwdz5QJ4TPtsoOvb5z32h8SqkrorlrPw8qflxDAqE6Y/O8ivOzekxALGEf7PILs
-	YatEdTRPFLz3rKla0iZo07OvGeHjHTHl9waTDDf0dnan7N01SSefSJ+VApNIZymom0SJLCD8v63ZH
-	B4PiwEww==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=rcejy2A7eS7PzE8sKP2cxT77YnZUnl9qmhco2Logln0=; b=UUQ7psCylt9U+P
+	Ukgj7ESMBSSB1m84hLff8XwBsRVW/7vfmijZox9q5BJori1VLnFukE7kAWIZIIvkFlLth0WRko//S
+	1bLjIGDDJSuWjl503Q6W5Ii6MeHkebCbiMrQnfV3YPX1Yp6NMBzOsDsHc+wtKgMjDWyxlo0bWwzyv
+	JFkGBMHRaZbtPIQ/bQDK24T5C1/Zl8875RwUep0e5XCi0K6fqSmPz/qNF/+55e2osj6ci0oswyjSW
+	dzjKBVp4mQ+Ezn3TS4IeopvrbYINETLlSn2Lap8hy0NZaFrINLKDo5MKh0MZq9TufN4gCw+hakmla
+	OYju3XAV2YpADQ7xXMHg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabVw-00000006SpO-2Q3k;
-	Mon, 07 Dec 2026 16:24:33 +0000
-Received: from gloria.sntech.de ([185.11.138.130])
+	id 1xabWA-00000006SwM-3uoc;
+	Mon, 07 Dec 2026 16:24:46 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabVt-00000006SoH-2JhV;
-	Mon, 07 Dec 2026 16:24:31 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=zk/+fuzxDZllZWDdG3zK5fyHY5iWRR7QS3WxONgJbqU=; b=N9AgnqQuxBvakg4MeE8bCq4VA9
-	cBKMEPtdJmpmRpb+Ne85itF+/E3aPzECp9LNJ6VCkilP248qAp3co3vh2qouQGqX4U9hvbzHQfwTM
-	RwJ/nLTl1/InPo8TECGxY1QVbgRreh4i2YzpV2NnA7OhGsI7v8AIMJrB+RK/8hmR/lMPBWMiHbThd
-	2Bdclqt9q3Go7PmcR29TS7/WT0wwJjV7sprjWOEORasd4EoiaNm22Yiub9KxHZgwssRTlW99gYyZ8
-	L6mVOnMIHnCfqKUIYyt99oS5WrXu7oo0kipbGai9a2DqAxDb627irg5yF+ZIzllJW0nJIINcBCJIB
-	8MSgkbrA==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Shawn Lin <shawn.lin@rock-chips.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Ricardo Pardini <ricardo@pardini.net>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- Kevin Zhuang <kevin.zhuang@focalcrest.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>
-Subject: Re: [PATCH 3/4] arm64: dts: rockchip: Add Mixtile Blade 3
-Date: Mon, 07 Dec 2026 17:24:21 +0100
-Message-ID: <vaj6LVKdS1KOGcoThJeXKw@sntech.de>
-In-Reply-To: <8IeTV-QQQyyjx-y6fVOHOA@sntech.de>
-References: <20261206-rk3588-mixtile-blade3-v1-0-49e5e73f3968@pardini.net>
- <0543a8a1-b303-4268-8545-5fb0494b7f12@pardini.net>
- <8IeTV-QQQyyjx-y6fVOHOA@sntech.de>
+	id 1xabWA-00000006Svi-08Q1;
+	Mon, 07 Dec 2026 16:24:46 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 66A5943E9E;
+	Mon,  7 Dec 2026 16:24:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 990601F0093B;
+	Mon,  7 Dec 2026 16:24:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796660685;
+	bh=rcejy2A7eS7PzE8sKP2cxT77YnZUnl9qmhco2Logln0=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=jUsSXhgwzkeL5fbqL15F2heOOWfVoTE+YSrKPtiM2S9pJKLfCAXXEmZVzOcN82ux3
+	 ZAp7hsB9oODwM2VpKvYChyZCAMg99ucw0H9E3e0GjT1k64DZNPny0MxXSg/l5iY/IK
+	 wRqnAnhc74B4GykMbvE/i9kO1xsWhKOUOTH+CgYlxEcjo9yDbXZWc8LOjDLdszr1X6
+	 J0Ncb5/npFeadXfTVlp2vyaerPP04u/LyBjAEULocOqDYG6B8+NnQv332sW+l1O5Qq
+	 xq5IgiIq1KGcZV2+nz73tH1hDh65AHFL30pZmThNeKHgSzw1yGP+z/ixBAPHS7Sq5j
+	 l91Wk7GdRdXzQ==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 19C18198004A;
+	Mon,  7 Dec 2026 11:24:42 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 11:24:42 -0500
+X-ME-Sender: <xms:xd0Wa_cEW3JgaJSRdI7NLLplZf8-Jga0bC3_oGZqqvWpI2RekTwNpg>
+    <xme:xd0WawDbeRjyoz-ry3l08HZvyeNh32mIOoi69723fTuUJ33OyCUVytewoyEEIjKk7
+    ULM19bh0mEwcsT_ai8813C-PkMyfb-heYIskPmjHWL93sO5UzTXP46W>
+X-ME-Proxy-Cause: dmFkZTFfhFdn+foDq7387+KR4SrMFW2B52rVQ4EJJsrmUIf/jcCOxaXzM83VPS3Qjwm8Yx
+    Y4EY9+imCRq6oT6A6mi6xb07aqMZae/Gmq3lW8kyUABtk9zfSzL2886rTc4jiRL7V4umSS
+    3d7P9x1+ESTj5FOF1DhDtKydeIIE8+tWnzcIi2kIPVOTSG5vskDgm3JMtkfci+cHWQ7iSw
+    qNMT5novh1kixQHZTVC+J6FOZ8TUbIumvN/2VkaEQ66j+fjkpHrc3jOTa2lP69T1GcqkRW
+    wbpFWz7cRMCU/3Qq7Lo/VVu4zzTQ8fd9KDvT8iRIjE9vrtELXq8+dXcdXTqy9yC8ZkjVGc
+    Jkpv3BhhfnGjEVxzaEtQJFBxfj/fxPiNnvVJ5CwYWx7V7gWRBPBB+gleK7k+OOIuXo1luD
+    puR2Zx26nuw7af+hPFOvJDIfhxSYibY0S+uUctVzUV8mevdSgK+39Eg26IKnGJ0i993ffT
+    2H5zfyw0YlV+CQNElQFu5d1ddziN/hQZyUJqeGKzgmz63d516iLic3sgWLne78St88GQny
+    fvBLgRO7bs8+PqBmo45xgsBK9vC0q3iUDINQkZnBW2wntD5KPQ/vWQXekyCHtegosUMazA
+    9rY8VoKYKq9UZD+zDMJwk8wjDqklvO5hX4C+VMJlXCqkff6NmbhAwhg3YRhw
+X-ME-Proxy: <xmx:yt0Wa2ywTvOvhrWwgvuc6nfq6K3RRoChl1FnQOMyeT-opob081OG_g>
+    <xmx:yt0Wa3Y8NiCmt1QqSjVSGxXl4fMDZBn7D7sjQYVr9CRwp2DriotCeQ>
+    <xmx:yt0Wa_nL4tFI7-q2H4-SVYSC3rcUafoPaom-Vkp5nO3v2fuGcvEIww>
+    <xmx:yt0Wa0FwDBaz4lyz02_WivxfKjgLLcVd2J1PwBZWZr0iIRbfLLgWyg>
+    <xmx:yt0Wa-iENadYO7_7vdWd_ORwa0qxlTj2qZCaqSPCWvtoibcjXm82EDlB>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 7C589F80093; Mon,  7 Dec 2026 11:24:37 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_082429_590223_389B7ABB 
-X-CRM114-Status: GOOD (  25.10  )
-X-Spam-Score: -2.1 (--)
+Date: Mon, 07 Dec 2026 17:24:17 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Jason Gunthorpe" <jgg@nvidia.com>,
+ "Jonathan Cameron" <jonathan.cameron@oss.qualcomm.com>
+Cc: "Alexandre Ghiti" <alex@ghiti.fr>, "Albert Ou" <aou@eecs.berkeley.edu>,
+ "Catalin Marinas" <catalin.marinas@arm.com>,
+ "Jonathan Corbet" <corbet@lwn.net>,
+ "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
+ "Justin Stitt" <justinstitt@google.com>,
+ linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
+ linux-efi@vger.kernel.org, linux-riscv@lists.infradead.org,
+ llvm@lists.linux.dev, "Mark Rutland" <mark.rutland@arm.com>,
+ "Bill Wendling" <morbo@google.com>, "Nathan Chancellor" <nathan@kernel.org>,
+ "Nick Desaulniers" <ndesaulniers@google.com>,
+ "Palmer Dabbelt" <palmer@dabbelt.com>, "Paul Walmsley" <pjw@kernel.org>,
+ "Randy Dunlap" <rdunlap@infradead.org>,
+ "Shuah Khan" <skhan@linuxfoundation.org>, "Will Deacon" <will@kernel.org>,
+ linux-integrity@vger.kernel.org, patches@lists.linux.dev,
+ =?UTF-8?Q?Piotr_Kr=C3=B3l?= <piotr.krol@3mdeb.com>,
+ "Ross Philipson" <ross.philipson@gmail.com>
+Message-Id: <063dcdd0-8fec-49e6-b466-4b62532fca37@app.fastmail.com>
+In-Reply-To: <20261207143130.GA17448@nvidia.com>
+References: <0-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+ <2-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+ <20261202114138.000076af@oss.qualcomm.com>
+ <20261207143130.GA17448@nvidia.com>
+Subject: Re: [PATCH v3 02/11] efi/libstub: Use free_addr/size as the arg to
+ handle_kernel_image
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,68 +118,46 @@ X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Am Montag, 7. Dezember 2026, 17:01:11 Mitteleurop=C3=A4ische Normalzeit sch=
-rieb Heiko St=C3=BCbner:
-> Hi Ricardo,
->=20
-> Am Montag, 7. Dezember 2026, 16:42:19 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Ricardo Pardini:
-> > Hi Shawn, thanks for the review.
-> >=20
-> > On 07/12/2026 10:41, Shawn Lin wrote:
-> > > =E5=9C=A8 2026/12/07 =E6=98=9F=E6=9C=9F=E4=B8=80 1:38, Ricardo Pardin=
-i via B4 Relay =E5=86=99=E9=81=93:
-> > >> From: Ricardo Pardini <ricardo@pardini.net>
-> > > ...
-> > >> +
-> > >> +&sdhci {
-> > >> +    bus-width =3D <8>;
-> > >> +    no-sd;
-> > >> +    no-sdio;
-> > >> +    non-removable;
-> > >> +    mmc-hs200-1_8v;
-> > >=20
-> > > This is redundant, as the sdhci driver already reads the supported bus
-> > > speeds from the capability register, except for HS400.
-> >=20
-> > Indeed; this was meant as a "HS400 doesn't work" marker from a while ag=
-o.=20
-> > I forgot about it until your review.
-> > The vendor kernel (6.1-rkr7.2) works with HS400.
-> >=20
-> > So I investigated a bit; in the vendor kernel, Yifeng Zhao (in ed08d01e=
-c6a94)=20
-> > changed the RK3588 HS400 TX DLL tap from 0xA to 0x9.=20
-> > That was only a few months before the mainline port, which has 0xA to t=
-his day.
-> >=20
-> > I've just tested, and on Blade 3, HS400 works fine with 0x9 in mainline.
-> > Unfortunately, the driver ignores rockchip,txclk-tapnum DT property for=
- HS400.
-> >=20
-> > Do you think I should submit a separate mmc series for those (0x9 by de=
-fault,
-> > allow for DT override)? I suspect it might help with other boards too, =
-eg,
-> > Armbian has downgrade-to-HS200 patches for Rock 5B and ITX, and I think
-> > Sebastian/Collabora has the same (added him to Cc: here).
->=20
-> The difficult part is, to not bleed controller internals into the DT.
-> Similar to the gmac's tx_delay+rx_delay values, the "tap" value seems to
-> denote "delay element number"s of some unspecified unit.
-> (and the gmac delays get flak for that exact reason)
->=20
-> So for the DT you'd need a value with some sort of unit that you then
-> could convert into that register value. Just having "random" settings
-> of "0xa" or "0x9" in the DT won't fly.
-
-should've read the code before sending ;-) .
-
-So 0xa is DLL_TXCLK_TAPNUM_90_DEGREES, so I guess the unit is rotation
-degrees ... though finding the degree -> register value might get
-interesting - i.e. what number of degrees is each value-step.
 
 
+On Mon, 7 Dec 2026, at 15:31, Jason Gunthorpe wrote:
+> On Wed, Dec 02, 2026 at 11:41:38AM -0800, Jonathan Cameron wrote:
+>> > +static void efi_kaslr_copy_kernel(unsigned long image_addr,
+>> > +				  unsigned long *free_addr,
+>> > +				  unsigned long *free_size,
+>> > +				  const struct efi_image_info **image_info)
+>> > +{
+>> > +	unsigned long kernel_base	= efistub_kernel_base(*image_info);
+>> > +	unsigned long kernel_size	= efistub_kernel_size(*image_info);
+>> > +	unsigned long kernel_codesize	= efistub_kernel_codesize(*image_info);
+>> > +	unsigned long kernel_memsize	= efistub_kernel_memsize(*image_info);
+>> > +
+>> > +	memcpy((void *)image_addr, (void *)kernel_base, kernel_size);
+>> > +	*free_addr = image_addr;
+>> > +	*free_size = kernel_memsize;
+>> 
+>> This feels like it's in slightly the wrong place.  The allocation
+>> was what made these necessary to free not the copy.
+>
+> I put it here to avoid duplication, the copy is mandatory because of
+> the allocation, and image_addr/kernel_allocsize is always the size of
+> the allocation.
+>
+> Probably the function name is just misleading, I called it copy_kernel
+> but it is really 'finish full allocation'
+>
+>> Could we set those two just before calling this copy function?
+>> Means duplicating these two lines which isn't ideal.
+>
+> Yes, and yes.
+>
+> I'd rather leave it than duplicate
+>
 
+For the next round, can we drop the logic that attempts to keep the Image
+in place and allocate adjacent memory, and just relocate it in that case?
+
+We can always bring it back later, but it is creating a mess in this area
+that I would prefer to avoid if we can.
 
 
