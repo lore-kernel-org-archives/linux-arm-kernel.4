@@ -2,156 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BCF4606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 08:39:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16EBE606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 08:42:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Dcwpm6Hx;
-	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=lS350zJR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nL0g+bHD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ef7yxr5s
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Cc:To:
-	In-Reply-To:References:Message-Id:Content-Transfer-Encoding:Content-Type:
-	Subject:Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2Zo7uEKBw2yzz6ztXHMiP1xwq7oOCv8yghd8VuPn/nY=; b=Dcwpm6HxANhfefSRrnfNjUfK3M
-	I3qi86NYdQPvCOJlcHnx9+VX9tTkezv84i5A4POrFcAUJbm+h18yIR1TgcdoKezObr/2uQyGG/EQ0
-	6+yRBozy0Jay/kWcLq4P3Oxt8zL+NwCscQSqRBmjP/ofdmydAvOn4GM5NDmzpm0osmxNRR3LtE+hD
-	+QKujpA5HwTSOcPcM76M8jWcUbPX3l3NuTNe3reu0RZAtz1WnuW4bp/vR70bZHK4B5fjzOelHorAr
-	NsWZdhUEzt/zdGUsLr5mOSTQxAU1Ljiog7yBT3TVFnPZqU3pSjPWVoxmem7LswgwPLVfS4swFQdk+
-	7LndY+xA==;
+	bh=8e7//YmuW8b3+AZG2LDJ5ZOqdreFoDrTvfGXuRWheI4=; b=nL0g+bHDirDk1IJpxpHYIKL9Ls
+	GXckXTnINSlvT/0OEbsCnBqOpLkzf16BBGgkvYSbANQFF9DyHbt/D9M1LecFyTT0LSIRTs+1Kl5bg
+	Sk9JhUpslOXknNmFHY6TA138ErQTg1knMjXzGDvwA0X2Ud06l6qVNXbWK/O3eRy0+oRJ16SDdoQSK
+	Ua1+uUOrvPg9lIe51pM3kYdIWOJYapSaYAt/5EVH3bMXiXOtLHGj1fw527N4jnn6oI0iecnJ68Cjq
+	DslKYDq2YhL7LyHURu6WnDyyVYuIf89WTZASNu7XP/EsVuCukH1iy56x2FQp3i3P/7Lzxvm45zSKv
+	WlIslEyw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUFW-00000004xa2-0ZhO;
-	Mon, 07 Dec 2026 08:39:06 +0000
-Received: from mail-northeuropeazon11010044.outbound.protection.outlook.com ([52.101.84.44] helo=DB3PR0202CU003.outbound.protection.outlook.com)
+	id 1xaUIM-00000004yXl-0ya6;
+	Mon, 07 Dec 2026 08:42:02 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUF0-00000004x0Q-1spQ
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 08:38:50 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=y0f+hnD0KZZMmulKowm+Qv0cCBrZGNU9kxPC8P46a5hp0s4TyDcZlhnE11aRHprivoVK0ySTihdlHb0Bq0W8OfEt/igjzVZbzTzYxFfVZbRmRFqTdxFr8+pxF+IGuonL0ZzFlzynJiruCDyPaoFdYaIg68Jf/vJcY4HCvApQCf1G3b/jIjzI6wUpD3PPt26Fr+lcZvU/myHKvXrW+XmQvTsIansndeykZTr3nLr/yHgGwr6aWDZTEqJfLaooBXSkmxGW4tlFlfYlCVVl0XU1xWCW0+iKXZ4SYrOCgEILN8swqe/1srFxaHpeqA+VDeTzq72j8TRuHHIpQ1KlyyZp9g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2Zo7uEKBw2yzz6ztXHMiP1xwq7oOCv8yghd8VuPn/nY=;
- b=ycSe8oDSZCPIBwHqvXX9y0AMQK2oo4fkhudo4tvZJwa/DuIoSHQ4XSnDpi+nivczEm0Gn51vzaBksFx7dCzpPILMwAkFEl+OSjjZOR7PnSe7kRY1xNoWx6jPVFe0qZxv+FrYAWA45QfA1gPSeKg34j4BaqvWSxveC0sqfs/cMZRjcHnvALX2tdJ2T5Cv5FTCOulTYGgIVbZPj09Wp/fMaq1mk5MZiMlPbkaDfJDOzvsdTRYCekQt/9YIgfaSUOQDb7eyWUMFR5Lgfl2vAu2Gv/65nyDI5Mg2tKB/VCy0/OI+PoY2gWkVzVW4+k32bdBjax3qhWOSJQX2PuOOyI/mpg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=axis.com; dmarc=pass action=none header.from=axis.com;
- dkim=pass header.d=axis.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2Zo7uEKBw2yzz6ztXHMiP1xwq7oOCv8yghd8VuPn/nY=;
- b=lS350zJR061f/WLc7oJQWc/2eoqdinoK8+fzAzlSlL2ObXPFe5nKQtVUEl2PfU7eyrB9fKg8ty//kuMRmfzTseuN1q4++EWvJ6WlcDbPvSti61TutVzFNkGVlrTdNccUF3+S+/nZAxTiRt4yhN/250/DCpzmGp7YY2Xz6MXRNcI=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=axis.com;
-Received: from PR3PR02MB6107.eurprd02.prod.outlook.com (2603:10a6:102:69::13)
- by DB9PR02MB7844.eurprd02.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
- 08:38:30 +0000
-Received: from PR3PR02MB6107.eurprd02.prod.outlook.com
- ([fe80::d5ff:af3e:123b:3865]) by PR3PR02MB6107.eurprd02.prod.outlook.com
- ([fe80::d5ff:af3e:123b:3865%2]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 08:38:30 +0000
-From: Henrik Grimler <henrik.grimler@axis.com>
-Date: Mon, 07 Dec 2026 09:36:33 +0100
-Subject: [PATCH 20/22] ARM: dts: samsung: exynos3250-monk: add blank lines
- where applicable
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-exynos-arm-cleanup2-v1-20-d703c6e16ec3@grimler.se>
-References: <20261207-exynos-arm-cleanup2-v1-0-d703c6e16ec3@grimler.se>
-In-Reply-To: <20261207-exynos-arm-cleanup2-v1-0-d703c6e16ec3@grimler.se>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: kernel@axis.com, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Henrik Grimler <henrik.grimler@axis.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2820; i=henrik@grimler.se;
- h=from:subject:message-id; bh=+HxabB+kL6lopAFGSpzMYjDJFPTAQutder0D7H9rBnY=;
- b=owEBbQGS/pANAwAKAbAHbkkLcWFrAcsmYgBrFnBMIRUCF1qL2pVQuzfDyQRgaU6gg9zZ0lhor
- oSHidiSwIyJATMEAAEKAB0WIQQsfymul4kfZBmp4s2wB25JC3FhawUCaxZwTAAKCRCwB25JC3Fh
- a2U7CACdMmRtzUcTUdEsVj4dolKA0cnPyFxg3pTokvixEDqa0t0TJ+6tJFNq8V347ZWVmE3yWKy
- girKyN1MiZBJgSG5F+VTz3BC9qeJh24Jto4uWqrFOF+hHmiyU5NnAr3W0zKicHirNJPigyZXmwh
- 203qxsnLsFRzGvx2wfqNmU8JlTi5j/QJY95QLXKQ4MYlNILe3Vt1Tbo5YSIClAAL0YeKdR+pEIY
- KFwZoBBuivxGikOmvRgZD8vfi8OvKpJntkSjRYFfy7Gnc7t+S6cxaDKa9DZrxpD2BcR/HbgPlcY
- NJUH3unns+MDRms+EtYzLywGqh13njRwQsHx2NnCranppsfz
-X-Developer-Key: i=henrik@grimler.se; a=openpgp;
- fpr=2C7F29AE97891F6419A9E2CDB0076E490B71616B
-X-ClientProxiedBy: GVYP280CA0011.SWEP280.PROD.OUTLOOK.COM
- (2603:10a6:150:fa::14) To PR3PR02MB6107.eurprd02.prod.outlook.com
- (2603:10a6:102:69::13)
+	id 1xaUIK-00000004yWn-0AZu;
+	Mon, 07 Dec 2026 08:42:00 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 3439B61909;
+	Mon,  7 Dec 2026 08:41:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65A131F00936;
+	Mon,  7 Dec 2026 08:41:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796632918;
+	bh=8e7//YmuW8b3+AZG2LDJ5ZOqdreFoDrTvfGXuRWheI4=;
+	h=From:Date:Subject:To:Cc;
+	b=ef7yxr5sd5jx96Ixv9czbq2/MzFB4MW9prRjVkzuMeTX0Wj+fNwlrNAQiiULuCgoW
+	 P+0zxORzyCYT1L+cJURe0lKilAOUVauxwH6MIVlluBzTdwXVXXRwlYilosY5k3Ckeb
+	 EO7ZOH1/H955x6731C9eirJuxRHn0/pDGNM1KiC3B7KEESNfmGf9LBQXHtrhJUOL01
+	 TiouDvctCGOqyItDoMXsM6Vg6P2cwp4cA2n5jtVslS2MurIVkCUyohO5IkwbuUHEB1
+	 OBHIszT9Q14KLr8r+8ZPWYx/aEP7EaaPMZgIQ6fwIklAHKefNzFaR/BtIJmTxZ9vxj
+	 h/EtnX9uFaFnw==
+From: Lorenzo Bianconi <lorenzo@kernel.org>
+Date: Mon, 07 Dec 2026 09:41:46 +0100
+Subject: [PATCH] wifi: mt76: fix rcu_replace_pointer() usage in
+ mt76_npu_deinit()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PR3PR02MB6107:EE_|DB9PR02MB7844:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 708cdde0-5c0b-4fa4-b56a-1b5e95366624
-request-id: 0433b965-5cc5-4edc-6388-08df543d788c
-X-MS-Office365-Filtering-Correlation-Id: 0433b965-5cc5-4edc-6388-08df543d788c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|7416014|376014|1800799024|11063799006|22082099003|18002099003|56012099006|10067099003|261026121527099003|261021123027099003|261021121427099003|261009223027099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info: uwq3yurHDmsY/BzLIAVHstZVrtCVtyKxE9WjUlY49brOxYWvfLuU3J0KBbCQPB85wzAQSjRsTKAIZzHrJhqCfbikKKcm4+OUlVCT/sH33fbp/Mt7HQxpTS9b3bNV0b+hAOmkvYAtD/aFVa5d4JDms4U/y2Gt/AZP3p46UHZYvEi8F+QLS7y3gmzgappj9U3bCicN9sFP2/ykpWDpgDGpUF66HW6BKKhTDwFeVbH7j1zuxLcPso4pTUraa0xGLBw/gAJymH6ikYnB7BuBN9+5J6hIYR9BLZzwwg7GKWvHdi0I1WrvIZy92lY1Ecz6n0wrnjzguSWT6RHYwmzi4ZVvjgUeRKpyogJku5qlZeADlzS7BS495PJvvFyoDLcWz6bO/R2kzDJfwpFKDIeDdpWYHMmxJoaAKwLLyJ+wnPqH4DtLz76+zIzmfm78hxcMk2wQMWyLdAzWls46yUSWyFM1Jnw3cN5aIeF1d2tHpXkmTUkUFscSI7KawJkTLXXyoFabQYL4PUW+C9j4gKkcmQeZubA6squp8ZAgVjTZM0COj4tvk45XU4mr1qBcD6Z4uAhfvsGy6TjwBRHW8IdZgHtOQYRH6xyRQCBTfXhH5hW8dlhhlQvnt5O+T0EjBAh5JCXRn+7CWlCd2npJhJG8jQ136Fp15PWM2IjksWT6wTLs/x8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(376014)(1800799024)(11063799006)(22082099003)(18002099003)(56012099006)(10067099003)(261026121527099003)(261021123027099003)(261021121427099003)(261009223027099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?S1NRR1pyQUIxV2JFR2o2UFAxR1Qyc0pQWFFUdUl0TS9YY3BXcUcvUVVIUWU3?=
- =?utf-8?B?Nyt4K0dVY0NtdThkRnFObkFkM29mMWF5OStJbzVqVTRyMHpBbENtZDV6L0Na?=
- =?utf-8?B?RXk1Rjd5NHIwSDRoQ0xjUXpmVVIzTGJEampra1F1VzBWc3Nsa3QzZEllSEdk?=
- =?utf-8?B?QXF6QllRalVVemdNaHkyaFJ2eHBxazByVlBjUUhZMDVZQUMyRjhGQTRqUDV2?=
- =?utf-8?B?R1lGNS9lNTlJNFNVM3NGOVZjMVN2RXVMcy9HcFhFZUEvNFU5MGxKOGtjdlpQ?=
- =?utf-8?B?UmZXRTFCRDlqazZmb0ZPdzBGU2s3N3dzajVuRnluanF1bVBtaXFiY2dFdzRs?=
- =?utf-8?B?emdlSzdwaGh3cW9pMkpMQ3g4OUUvR0FNcjMwNHhVQmNUOGVLSk1MMUtYREc4?=
- =?utf-8?B?NTFEaFR6VEJhVEZROXNMR1pHbWRZNkVLZ1dFcEdxNTJkaUkzUW9kUTQyTGFH?=
- =?utf-8?B?encxWm9sK0lxaGJRRjlrcEYyREtyV1krb0pLczNvcloxeHRDNmEzMW56V2x5?=
- =?utf-8?B?Zm10cnMvZUxaWjBXRnVjeVhPcHF6WWRLNEdhRFRWU2taMHV4cWVRQy9rTTJl?=
- =?utf-8?B?OEFGRm5XeXl2bGUzWS9nTEJ2TjFtY3NHVWptTFdsSHJ6L0ZkdElzdmdhTU1J?=
- =?utf-8?B?RHB5ZUluUFp6NGJtdm1VRXVHTC9zVG5Ea1A3eFJ2VkRVT2FXay92TlQ5aWVM?=
- =?utf-8?B?STBNbkNNUXh0dXQvMzBQbTJXczNyRnRyWXk5UEFkU2g2SVBIMzFnRUtUaTB5?=
- =?utf-8?B?SDk0c3NxcEptcUduZXVJVE9CaDdQenN6bGhxRjRoTm9GUUZsT1RHblBqeGNa?=
- =?utf-8?B?Z1JXc1dvdlRoUm9iY1I2bFZTbWg3UzNpUjN4dDhEVmo5L2svTEhrcDBHNjQz?=
- =?utf-8?B?QTd6Q0ljMDdBS044a3dwb1NnZ1Vxa0ZZeWZPUkxhcTRxZ3FudEMyN241Vmw2?=
- =?utf-8?B?bHpPZ0p5cW5xMVNOZkljY3V5Y2NBSkR2clZOZGhXc09KZkhPaUwrc0tmY3dW?=
- =?utf-8?B?UmlacGRJbW9hSmRrZGNxeDVHeStmbkR1eFdPUUhTeFVja1QrdkxJVjhyNXR0?=
- =?utf-8?B?YXYvTG9OUkhCcHdwaEJMTHdUcm1FWVlTQXE5TnFBZnl0bFE0MkNXb2llS1Jw?=
- =?utf-8?B?ZGIzUnZpTHVoZmdLSnJjbHhwL1lNVTY5RFhhakRZRmUwSzI0YmkwV2d3Tkox?=
- =?utf-8?B?NjIyZWRKcGlhR1BJOXdLL1RFZHlKaHV6eVVCSUMyZHd0REpONWN6U0Z2Qllz?=
- =?utf-8?B?Wk9nY255NWRkdlhXK0ZHaC9iMWtCME5ZNjgxdldDWkJGemxmbmRJN2dhcGYv?=
- =?utf-8?B?VDNqU3dsTXZqdGpPR0RqYzMvMDNZZy9MTVZsY1p1R05sbGp3eFEyMDRXSS9s?=
- =?utf-8?B?MEJ0K2pKc3RjRm5NNWxIaXVTY3YrcjN2QjVwYjhoSk9rSWRVWndna3hFaFdI?=
- =?utf-8?B?dkZkRUUwVUVuQi91a1pDcnRwU0NNaUpPR0crMDBqOGRkc0FWNitTRE8rRlkr?=
- =?utf-8?B?TWl4Nlc5WWhadkVONnpZdldXN3hHd0FvSTZsdExkNE5zd0hUMXNwTS8xRER3?=
- =?utf-8?B?NTFobnVMZ1VLRS90NHF5aDhvV1c3dzRpejJOeDRkVmdJVGgzcXo1ZG5OdlRN?=
- =?utf-8?B?cTJEMVF6L1N3N1RwaURpVTNKckVicWRXN2l5ZDNrMVpaRGNJTnFFVDZGdkRs?=
- =?utf-8?B?M2FIb1RubGpwK2FoTGRpRHkyRG1DNUVWUU4zYnRmdmJzbG5kOVJXaXZzSFB5?=
- =?utf-8?B?U0NVODBUTzB0V2NzVVJCNDZlMUwwSjZGa1c4cnB6aUw1QnRyQkJ0U3BhRUg5?=
- =?utf-8?B?QVJaSnEycWlKcDNUMGsyNEw0eFUyMlZMekM1VUJyNTVhZHRab3VmdW8rZlVC?=
- =?utf-8?B?dC9BYUNqL1lNSUkzcTVwcnQ3MzZ3UWxwbUozNERWMWJpNVIySm9nbS9pNXkr?=
- =?utf-8?B?NzQ4UnZJeS90aUpQbEU5czNZT3lUWmJ1bXZzYmt3Y044aWlWZEpCV0NHOTNV?=
- =?utf-8?B?a2E2aXNNVUhxb0FGTUJ2ciswdlhMYWRMbVVNcmp6TmhJcnZpMmd3dHhHL2NK?=
- =?utf-8?B?Y0gzbHRPaCtMOHJRK2ZlMlBueEw3dUVTeEtxNXJsYldFZXhUTGc3MTBabi9R?=
- =?utf-8?B?VmNjSVQ2T0ZUZ2xReEpXRWlUblQyRzBxVjV3VTJmWU52QnlOemZIcC9wUjNh?=
- =?utf-8?B?TWxRV2c1L3NBUEVmT3VqRzNIbndiYnNtTWVjZTFQKzVYS3BjK0s4Q1FSL3Vp?=
- =?utf-8?B?RTJ3ZXRQckZ1Uk1MMjI5blNVSDU2ZTlGa0dYSTZsWlFxeGRWZVA5eDdKVU96?=
- =?utf-8?B?U1FSYlRUdS84QXhDaW82UTNCTHBtWnZQTWNTc3puL25yeUJmV01tdz09?=
-X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0433b965-5cc5-4edc-6388-08df543d788c
-X-MS-Exchange-CrossTenant-AuthSource: PR3PR02MB6107.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 08:38:30.4528
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: U5UEZL4hHAguMO+nSMsAAMlFl+RHYVfE85LPD+GsxefIjBBlJEAwn/It40fLbkQmyAIk3qN1W/+Sb2IQH51TFw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR02MB7844
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_003835_843351_BDAFC44E 
-X-CRM114-Status: UNSURE (   8.99  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-mt76-npu-sparse-fix-v1-1-78f204b6d8c1@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf+1AHNpocxXpQtKxnYVpyNgii
+ Hcv9B3gHXBtpo5EB5p+ze1dkKjvCPk1l6eyPZAIEiT2EgZetyFyqR/2OjdXXmznW5YcLjJGvUZ
+ 0hNp0sf2/Tvfz/AEwkOtQZQAAAA==
+X-Change-ID: 20261207-mt76-npu-sparse-fix-9c2c04286e56
+To: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>, 
+ Shayne Chen <shayne.chen@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-wireless@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, kernel test robot <lkp@intel.com>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>
+X-Mailer: b4 0.14.3
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -165,133 +77,70 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Children in nodes should be separated by a blank lines, and the status
-property should be sorted last, and follow a blank line. Add the
-missing blank lines. Fixes dt-check-style warnings like:
+rcu_replace_pointer() declares its local temporary with typeof(ptr), so
+passing an untyped NULL makes that temporary a void *, while
+rcu_dereference_protected() returns a struct airoha_npu * or a
+struct airoha_ppe_dev *. This results in the following sparse warnings:
 
-  samsung/exynos3250-monk.dts:178: [required-blank-lines] "status" must be preceded by a blank line
+  npu.c:514:15: sparse: incorrect type in initializer
+     (different base types)
+     expected void *__tmp
+     got struct airoha_npu *
+  npu.c:519:19: sparse: incorrect type in initializer
+     (different base types)
+     expected void *__tmp
+     got struct airoha_ppe_dev *
 
-Signed-off-by: Henrik Grimler <henrik.grimler@axis.com>
+Initialize the local pointers to NULL and pass them to
+rcu_replace_pointer(), so the temporary is inferred with the correct
+pointer type.
+
+Fixes: 7fb554b1b623 ("wifi: mt76: Introduce the NPU generic layer")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261205065756.MAVmJQWB-lkp@intel.com/
+Signed-off-by: Lorenzo Bianconi <lorenzo@kernel.org>
 ---
- arch/arm/boot/dts/samsung/exynos3250-monk.dts | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ drivers/net/wireless/mediatek/mt76/npu.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/arch/arm/boot/dts/samsung/exynos3250-monk.dts b/arch/arm/boot/dts/samsung/exynos3250-monk.dts
-index 8367e7a8e042..f4bd6b251d0b 100644
---- a/arch/arm/boot/dts/samsung/exynos3250-monk.dts
-+++ b/arch/arm/boot/dts/samsung/exynos3250-monk.dts
-@@ -76,6 +76,7 @@ extcon {
+diff --git a/drivers/net/wireless/mediatek/mt76/npu.c b/drivers/net/wireless/mediatek/mt76/npu.c
+index c4c7c0af6321..91f22b2bc441 100644
+--- a/drivers/net/wireless/mediatek/mt76/npu.c
++++ b/drivers/net/wireless/mediatek/mt76/npu.c
+@@ -506,17 +506,17 @@ EXPORT_SYMBOL_GPL(mt76_npu_init);
  
- 			regulators {
- 				compatible = "maxim,max77836-regulator";
-+
- 				safeout_reg: SAFEOUT {
- 					regulator-name = "SAFEOUT";
- 				};
-@@ -126,6 +127,7 @@ map0 {
- 					cooling-device = <&cpu0 5 5>,
- 							 <&cpu1 5 5>;
- 				};
-+
- 				map1 {
- 					/* Correspond to 200MHz at freq_table */
- 					cooling-device = <&cpu0 8 8>,
-@@ -138,10 +140,11 @@ map1 {
+ void mt76_npu_deinit(struct mt76_dev *dev)
+ {
+-	struct airoha_ppe_dev *ppe_dev;
+-	struct airoha_npu *npu;
++	struct airoha_ppe_dev *ppe_dev = NULL;
++	struct airoha_npu *npu = NULL;
  
- &adc {
- 	vdd-supply = <&ldo3_reg>;
--	status = "okay";
- 	assigned-clocks = <&cmu CLK_SCLK_TSADC>;
- 	assigned-clock-rates = <6000000>;
+ 	mutex_lock(&dev->mutex);
  
-+	status = "okay";
-+
- 	thermistor-ap {
- 		compatible = "murata,ncp15wb473";
- 		pullup-uv = <1800000>;
-@@ -162,6 +165,7 @@ thermistor-battery {
- &bus_dmc {
- 	devfreq-events = <&ppmu_dmc0_3>, <&ppmu_dmc1_3>;
- 	vdd-supply = <&buck1_reg>;
-+
- 	status = "okay";
- };
+-	npu = rcu_replace_pointer(dev->mmio.npu, NULL,
++	npu = rcu_replace_pointer(dev->mmio.npu, npu,
+ 				  lockdep_is_held(&dev->mutex));
+ 	if (npu)
+ 		airoha_npu_put(npu);
  
-@@ -175,11 +179,13 @@ &cpu0 {
- 
- &exynos_usbphy {
- 	vbus-supply = <&safeout_reg>;
-+
- 	status = "okay";
- };
- 
- &gpu {
- 	mali-supply = <&buck3_reg>;
-+
- 	status = "okay";
- };
- 
-@@ -187,6 +193,7 @@ &hsotg {
- 	vusb_d-supply = <&ldo15_reg>;
- 	vusb_a-supply = <&ldo12_reg>;
- 	dr_mode = "peripheral";
-+
- 	status = "okay";
- };
- 
-@@ -194,6 +201,7 @@ &i2c_0 {
- 	samsung,i2c-sda-delay = <100>;
- 	samsung,i2c-slave-addr = <0x10>;
- 	samsung,i2c-max-bus-freq = <100000>;
-+
- 	status = "okay";
- 
- 	pmic@66 {
-@@ -415,6 +423,7 @@ &i2c_1 {
- 	samsung,i2c-sda-delay = <100>;
- 	samsung,i2c-slave-addr = <0x10>;
- 	samsung,i2c-max-bus-freq = <400000>;
-+
- 	status = "okay";
- 
- 	fuelgauge@36 {
-@@ -447,12 +456,14 @@ &mshc_0 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&sd0_cmd &sd0_bus1 &sd0_bus4 &sd0_bus8>;
- 	bus-width = <8>;
-+
- 	status = "okay";
- };
- 
- &serial_0 {
- 	assigned-clocks = <&cmu CLK_SCLK_UART0>;
- 	assigned-clock-rates = <100000000>;
-+
- 	status = "okay";
- };
- 
-@@ -462,12 +473,14 @@ &serial_1 {
- 
- &tmu {
- 	vtmu-supply = <&ldo7_reg>;
-+
- 	status = "okay";
- };
- 
- &rtc {
- 	clocks = <&cmu CLK_RTC>, <&s2mps14_osc S2MPS11_CLK_AP>;
- 	clock-names = "rtc", "rtc_src";
-+
- 	status = "okay";
- };
- 
+-	ppe_dev = rcu_replace_pointer(dev->mmio.ppe_dev, NULL,
++	ppe_dev = rcu_replace_pointer(dev->mmio.ppe_dev, ppe_dev,
+ 				      lockdep_is_held(&dev->mutex));
+ 	if (ppe_dev)
+ 		airoha_ppe_put_dev(ppe_dev);
 
+---
+base-commit: 2dcd468aff400f859d8e520e41814e7fd35e35aa
+change-id: 20261207-mt76-npu-sparse-fix-9c2c04286e56
+
+Best regards,
 -- 
-2.43.0
+Lorenzo Bianconi <lorenzo@kernel.org>
 
 
