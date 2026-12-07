@@ -2,142 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D07606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 16:55:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A22A1606A324
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 16:56:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m0A7ruUw;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OkMag5is
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dmVvdSXh;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O0TqcwSM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fpGIo0XpPgDJVBbXADbJ4jn30cYSvFSONkDChvBo+i0=; b=m0A7ruUwU6USvmkYISaT+W/B7T
-	uVlL+3iPdlEJVCTax+1o7kn7UTgeUb0tL8aJmz1e7xr5aaHfA4v+ALP32VH8iYs5VYSJLXwwY+IJQ
-	cp6CbJkVqVzxGalkJjaSP3eGiksjmsU+8jK9jwH35tMZzpKNhRxlIWgroySHuKEBOeMdIYYULuSgt
-	9yhndUEtNUav35ztjK/okpF5ZiIITUYx5SSvwYiSlQKMNJ4NapL78l5BRlV0bY9nSp1/YAgl3dKN0
-	W6R4kvc72maCNCuy4ag9Ed90Z/eHW0o4fSz8qf65hkOrOq8ojVrHSplPc9bwR/5hayeiBec4zcD1r
-	QlS1Cf+A==;
+	bh=S2N+hgveZWGtKtdf42vjqgRnfMccXgCojx4FUc5Q9r8=; b=dmVvdSXhw1f8AFmZntVwm5pGiC
+	n9xoGf6DnG0zyX+1B8JdVb0A/FIIrD7SqmClXUmO/CLgyKDXJqPg1UsjomN+U6lI4ZyT6Z8zns39D
+	wKMcJe4YINuoWR384ireWScxOVDXOMG5x0CST/u8zOusH+p8SK487a0YLT2ggw8JnPmJpa6Pc2prc
+	ik3joI8V/txmbZqYsNMzzKwZFNr+xk+OHNcLV9wbmFSViPoFTDPXguqoJY5g3hczLQF0EQPr2JK3q
+	1Yr9pt0c92WmCcraHZvEh0CK1zjCpUeZvrr93cJpgzK18QXhwoWABZblsYIAFKW9Crdt2jP5R2ioa
+	HHLh/ang==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabzp-00000006YVf-1Ad5;
-	Mon, 07 Dec 2026 16:55:25 +0000
-Received: from mail-eastus2azlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c110::3] helo=BN8PR05CU002.outbound.protection.outlook.com)
+	id 1xac0S-00000006Yec-2BP4;
+	Mon, 07 Dec 2026 16:56:04 +0000
+Received: from mail-wr1-x434.google.com ([2a00:1450:4864:20::434])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabzn-00000006YV5-0xpl
+	id 1xac0N-00000006YcC-3ULh
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 16:55:24 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hlfmB7HTIW9jxcBOUb8OhA3oeXO6TzgN+wsOL8YwEYilOkz7wwMmp7+N10lsyJ3trvMcgHqILk8fVZ4l8Pgw+WyTz/ZKrfVS4mEn2g/RUO48J4Iiz5QObQv2RKdXoZ1P7Zu/YXAZDgOsSJ+UpScF0bJb+Mt/NslxcvV2OqiG+TrRD4IC0DhrZT/Be00QkWFVzDd1nQzfZ/Mx8QJ+qZlN22qcrXv/c167Xkvigdb2ajmLbeL8BW49jpj/XlHXCPF4OHHkpDqAheEpqWIQcLHs3h6QpX8q3PgY8MBPCXS4DCbzKAWNmHr5AUKLhz+TI1N7r2/eL0GHZS9rDo5i3rXlNA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fpGIo0XpPgDJVBbXADbJ4jn30cYSvFSONkDChvBo+i0=;
- b=uiU7MKyhopKeyskZciNaSonW/Xs1TLH0d3EXjgLmd1nNrpozqWW9vZGFOWynsMiZWD67u7aBCjYQA3aVQLPk9CEvJW+CdpSNLFxvsikbr+ATY0M2YVm2sOJ2lllALTj9pqiNNPhTn4QZnVX8BvKtfOg0onueUiSKHwWsoHr6Z1tVJJ7HUV2asTBokflqQBAos5xPvpgQlKiF0AgLFciM82kta1yiSdxG+EtOZWOPsZJEtvscjZ339h6WnMUcjkne63GfF8MkkffxPMYwMezwpvBGpgb0+KVXwydlBENef2X9JDMwaXQcNNOaBNa30+UI5NBEdCnQkRWVWxYWl+qn0w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fpGIo0XpPgDJVBbXADbJ4jn30cYSvFSONkDChvBo+i0=;
- b=OkMag5isjQEjtU/ePvKTKHNNe9V28lwzvcAlwv4h6HAGj5t45+heCzaRPVZIQhDs9qbCVGmQpWmKQZy1B0DoSavGV4HhRtNCQp0PQsM/64PUdguULEcKm/7jgnCiiFpfu2GPUjvqflWhl6tKWlrjNYQC4GosQiaWWbNxOHrPqOrFi4reF5XYL5+jUcrgfseFEfbMH93F87KSHUi8lnr2JIo//md/oCO3HQ6ZfxSE8P4uwGOV7OnO0JvqbeGQd1NdShOY4pRX3vyVslCGwqHcZyQ+iJZ1NsRcDU94zrT5BDCkhuWjLzk28aNLBY1Oce+WcLH/oFD5t56uK5UK18zeog==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS4PR12MB033229.namprd12.prod.outlook.com (2603:10b6:8:50c::24)
- by SJ1PR12MB6074.namprd12.prod.outlook.com (2603:10b6:a03:45f::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 16:55:14 +0000
-Received: from DS4PR12MB033229.namprd12.prod.outlook.com
- ([fe80::d666:2f16:7d21:b7f0]) by DS4PR12MB033229.namprd12.prod.outlook.com
- ([fe80::d666:2f16:7d21:b7f0%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 16:55:14 +0000
-From: Fenghua Yu <fenghuay@nvidia.com>
-To: Reinette Chatre <reinette.chatre@intel.com>,
-	Tony Luck <tony.luck@intel.com>,
-	Ben Horgan <ben.horgan@arm.com>,
-	James Morse <james.morse@arm.com>,
-	Babu Moger <babu.moger@amd.com>,
-	Drew Fustini <fustini@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	Dave Martin <Dave.Martin@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Kevin Huang <kevinhuan@nvidia.com>,
-	Shaopeng Tan <tan.shaopeng@fujitsu.com>,
-	Richard Cheng <icheng@nvidia.com>,
-	Matt Ochs <mochs@nvidia.com>
-Cc: linux-kernel@vger.kernel.org,
-	x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Fenghua Yu <fenghuay@nvidia.com>
-Subject: [PATCH RFC] resctrl: refresh forked task's closid/rmid when it is published
-Date: Mon,  7 Dec 2026 08:55:01 -0800
-Message-ID: <20261207165501.38342-1-fenghuay@nvidia.com>
-X-Mailer: git-send-email 2.43.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SJ2PR07CA0007.namprd07.prod.outlook.com
- (2603:10b6:a03:505::12) To DS4PR12MB033229.namprd12.prod.outlook.com
- (2603:10b6:8:50c::24)
+	Mon, 07 Dec 2026 16:56:03 +0000
+Received: by mail-wr1-x434.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so2244894f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 08:55:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796662557; x=1797267357; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=S2N+hgveZWGtKtdf42vjqgRnfMccXgCojx4FUc5Q9r8=;
+        b=O0TqcwSMrH65NW028p+BSE1nQy5qvR/dQSyNH9Kx5zj7J3RzUlaQm5pQQi6LSrYOUl
+         q5959x9V2fqsxvojSj+nelwTyNxur/xUCDRBe27Elo4hGp2L/bxzhKtFAHXfdJgqCk+X
+         9YzGkeEfl0BlVSzwUOLerf317xG1rx2MJkK8RxIv/I4u56XfifU2gzGiw3993Dx+sSLq
+         50n1jookBejw88yPdcZAnqg2BDq/qqzzT0fxzXgIi92WMFEouevcvLGDcktAmM3/x1AB
+         UJLigGr1h/7iNmGi2E6rtD8Ed9i0yN7zZoRAzkYnSP1YNMNWfegKA1cC+TkGNrbXXRN8
+         +UcQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796662557; x=1797267357;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=S2N+hgveZWGtKtdf42vjqgRnfMccXgCojx4FUc5Q9r8=;
+        b=hQDPQ2T/wYoaRZ7DLo5juZJA8RVfeFHSoiIA7kAjBqnWhg1Tg7tUTDUU0owRrRnHTA
+         S03RfXZNQTeuPrsu7tQ6xBtIDfvtWQTSkRBTDH4onGaSdVlHsI7NeVUT7GEWh/7D5u2p
+         4VWni1jVlFstKBgWQNF55+txatu4at++hAYBCuvciywD8dmt/pJvu1fi51zcULIsl4eh
+         /ZMj8OP3POOERP2YiK9VAMa3wIl3Mv+yXYCX+fjBvkxFjT/VZWQo0/yupW0Di5lIibZ/
+         lGngrnvmqUwaoZIpUlkc2ua1pzcQ+ixmRNNoxcAHoqLB0CkPMD9QE4xgjY8KApvaUMdt
+         U2ig==
+X-Forwarded-Encrypted: i=1; AL+hErHyxfq+IBnjmOx1nf5g1Mc8Xm+XLqCRBbX9j6dsq3lyh1qbDTbOmA3suT+WsiCH2Fb/hmcS7Qcn7UvUvJ5o9dI9@lists.infradead.org
+X-Gm-Message-State: AB4q+uF+8ndAHpZr41Tfq4u96Xa3kQnbZUcDP32LTE//zO+TuWoMtWcA
+	6DieQQoLiOe3Wi0By49PfS6SXVkoYEBsBzsyR4LwS1iuXmspkz6Qrmh+
+X-Gm-Gg: AZFdTZe4dUVi8Qo5qeGKKRpQ2b4C2+6wQDVD+GBawA23dk4zIq7L/L8+J3/etPkH9Xj
+	RHZr0A8Da8IB1iW7GSXMG8d5rejqhRylBPHhFK/6TSNzt7qORgOefRS8YwOqmx5raVTOTcwb15H
+	PcNqy1hZ/t/Q0dkK5usjZW7+jKaPWQs0EIpdHglJAGl6rJT0mMsT7SEFdUPU/Gnjl7vLIYSwPxM
+	f4D8/P2rdf0Yh2+2ZX8KOWVjUNI9ZT8gYh+dudkwzzdGoLbLyCDeHC5SpSAJHpqWc8cX/yFp7Jl
+	PuEAmnxga++OGEY8OdBvl75ud/RvZlpBz9/6JUeaXVLyamn10y1sJeX0Sjj4NF9Rc7peI9d5CHT
+	IurIZXSr6wY3QspXKfJmZLkNxi2nCSd9UkfwnJIuPWMa6ohQcVU4+9nAjimEFsUIgusbBDberxr
+	YeZfz8eN9IE2eLfCh77FiQDzRAOVH3rShLtJH0qcYnPCnAliJDrpnmYRKNNgQ2WCo6ZtyEUlhG7
+	gaTKKEP6qNa+U/LbwEIlAXonamjGLf6DnqMPSaVE1j8NFM9p+gDXkvMep/BLFjwH8utYWtaNQvf
+	W8bUlg+ZO42SO28ax2WQ5yeq/aS8fYGhHCh6FqB/RgqVHg+/B0AqUjWJ9BsG7JewT5M18e3T
+X-Received: by 2002:adf:e189:0:b0:4b7:80c1:11bd with SMTP id ffacd0b85a97d-4d1e9b209d0mr19956735f8f.35.1796662556536;
+        Mon, 07 Dec 2026 08:55:56 -0800 (PST)
+Received: from [192.168.1.100] ([2a00:1370:81aa:2314:e157:3256:2dc2:48fd])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm31884996f8f.9.2026.12.07.08.55.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 08:55:56 -0800 (PST)
+From: Alexander Letuchiy <asalde.le1@gmail.com>
+Subject: [PATCH 00/19] clk: mediatek: Add MT6895 clock support
+Date: Mon, 07 Dec 2026 19:55:48 +0300
+Message-Id: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PR12MB033229:EE_|SJ1PR12MB6074:EE_
-X-MS-Office365-Filtering-Correlation-Id: 97b64b54-54ee-438d-4952-08df5482dd32
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|376014|7416014|366016|23010399003|18002099003|921020|10067099003|261102123227099003|56012099006|261026140227099003|261028144727099003|261022105027099003|261022075727099003|261021123027099003|261009223027099003|261021121427099003|11063799006|5023799004|6133799003;
-X-Microsoft-Antispam-Message-Info: Q7FSTT03Tb81Rjy5er2+oMBMjAqlJ++QecxWUVvFLxPeDX7IP8gZBDTjbRB+ytcp7X4VNZQqTAecChc0EwN7MhtEdXiJn8WFWi1mkuicTUW4usCNHKp3OLoTVtunsSgVZ2sgQQWvPTBdPGOHgGzCMM1Ztv45VonAa5urJDhVqHpqKMiJF63IcGs79cnftLS1QpRfol4EnDUDojz9ND9WwLa/zwQ7eATZDJLrDRppLbazX+fgzu2peu4VAtGLOOyk0u6EJredXmdYjqz0+UGmlK2Xpb3AVFuAfRM2nD4LucKi+7vI/w8K+cZVPwkWNZI0TsmafqIUm0ZBmWwt7HPTOevkCyoAeOl5jL0O918AgRAren7UjB/hLqcBDMX7gRWAlF5gPzLIxbv1r9wacSQBx9m0UrjN5hcRNbCpjNPKSPejaKQOD+GPQY5Nwag5f8Mu3CG9kIeyKbdLaXswEvoZE+yHvdtui8UvyiFC2Zyx7T6fY7jLwLweP2CUll+IbUADXO6Ezur59ovJo/a7K3DKWzONYdZ7Tp9AHfSG1ZCR2Lh1IUB8O7zPR4+GuvlDJNEfd/N8nng7iASjaeNeYn930Zk6keTLJFTfL4qjCnX6rXPqz0KL3LgDpcWIAEplAPnMmXf/+f81vtREoM/QmRGJWTfNNYdifbVmjnhzYP9V75Dv9hPfbUART347ZxX4a+6DzPXgIDUxCudb23DT3va0qw==
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR12MB033229.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(366016)(23010399003)(18002099003)(921020)(10067099003)(261102123227099003)(56012099006)(261026140227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021123027099003)(261009223027099003)(261021121427099003)(11063799006)(5023799004)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?jGUZr9HFeYo7+EbRzbpnvdLSJ/+wTJ+y3276yEn4SzSfhPxaXQ8G0ucnhnzY?=
- =?us-ascii?Q?t9xsn612SYUCF6sAyYfYny4itf0bO9h3RUbDDC4TakllKza2kPFKejxWjxYF?=
- =?us-ascii?Q?I1PW+T6lkDd6c/oaMC1dHAQmPAxQkqhkAe9GYRWE7Zdh2RsaBo9JtIj0NoaS?=
- =?us-ascii?Q?Zu1HCoqNZld4/pAYzYmjm4J9LvKtsDFsjV+lIao1Luuh/Fl4qTcFkxN1J+Xx?=
- =?us-ascii?Q?OiYxAOiKX8a8qhsbcOYI/wC6pDOmIFaDADcgCq65Y9G/AfbCb6Ewhoi1d7nE?=
- =?us-ascii?Q?aCuKHAOLSV7KTjr43fxYKa1FMtsHjp+kGKMIAI2Rz2COKnyF8nJnD+c/pgSS?=
- =?us-ascii?Q?cp1EpTozE19Sx+SCfmJN7AcEuc5HBp1o/jGUsrqMAsJ+lVxy2xEkTlrRBN83?=
- =?us-ascii?Q?p4hk5dQL+2nxIR9H/6wSktZU421Nu7ulKGIyprVr8X2eay3rlDSfAUtegjOL?=
- =?us-ascii?Q?itTBLK8qNZX0seKYHexLVG/innn06J7JHB99ppN1ufXgS9hsZgJGwYMFWtbK?=
- =?us-ascii?Q?sz2jkeLuK3EFRZqNA8XmkayJv/Sen5k3af5eB0apUlD9cNL/I0yPj/86Huxn?=
- =?us-ascii?Q?sK9zngekxTPqpvuFSw1/oSu5wStEHDGvMofnbK4jTzqCxW6WxIkAi7ByM79g?=
- =?us-ascii?Q?OIG0naXgjEwxv+50XNSymN0BCJpoH/HgGIM15hsXBYWwLaRtkiHK4+VefXS5?=
- =?us-ascii?Q?pxbGjJWCGAMc5X8ZdtMM6mOyCFEpamtd7BmFLPz8xfhyQUtO+ZqU9xo2Nq3A?=
- =?us-ascii?Q?g1eE9E9oiZsXLpdNEEj6R61+kd5WXRDmaKHO29s4JfT1QDTeu0IYlSUh1YLk?=
- =?us-ascii?Q?hzdZ3c3ZYzRyQTMmxgQW43GWMQYK+nr4tp3tA+kGg9LLKJTTWXpFcgFVEcjx?=
- =?us-ascii?Q?V1/m0YARAAUTFL7onexZnzLaqgAkJ1/PnCG77+y/GIs3kEyflnzy0EXLdQlo?=
- =?us-ascii?Q?Du/wlNeUOxouLEOKXYu0H2ed0deu8KLvFRsmVbY4kjoUs6IRPyrYOGYi5ske?=
- =?us-ascii?Q?5mZaMRd00W605vxfcmz3+tyExfCDwTXKP4Av64ObmcXZUNw8urIQjvsVcb8x?=
- =?us-ascii?Q?tzy6RSnWjaiwfL+TkjRaCep0C3mFXueBC/ubxgRhGPZ6q7YsZ555vgjwE2Lh?=
- =?us-ascii?Q?XcA+/ZbOsb7DQ6PBnpbrluG8m0EuWQN9id5BdrrP2lhafWpJPdZixjaLHKzI?=
- =?us-ascii?Q?yuQxfqFuCC6Cp7+l71zpuJSfc4prGQ37Xc5yCTh0xtS/f5K+28hO9AJgaWiV?=
- =?us-ascii?Q?vMKefNm2VujOxU3AwKSaP+5QPOX9thms83rZ3QuVo6zUSP7nr5wDZTIE9CLe?=
- =?us-ascii?Q?gew2dqNY29dtpmsO/OpTdkl4Ah1maz4W5/7iN3Wa0jY7NHuApLoivkBSa0v/?=
- =?us-ascii?Q?YxJagtyjvXrTirzhP6XR9GzmAo7QVEqVte40mZ4IBNy+Yi0JGx1ofb6v0B8u?=
- =?us-ascii?Q?zPw6AvM0o+d5Ck0pnat+ciuvV772QaBinQ/01DfK+R8x3c7oE/ZbLMw2V9ns?=
- =?us-ascii?Q?AZzdhemqW1Ygd0AU5S7WGSg/9fbmV/4RSYd/vJIdjNsCjHlu8BDWqziB2Ln4?=
- =?us-ascii?Q?DzBRzQkvPLUvKVaL0LM5pG8SM4lYAmyPnQn7+fDDHauIKL+DlX4VtB8uEKun?=
- =?us-ascii?Q?WWwBqVoCPzxpF52LquzoHgEpVpYO/u/3HFuWRKjpNre2w/CZgDGth9fKzo8n?=
- =?us-ascii?Q?aSDl1bRAXvO+bhyoesU6gjQTfouKq3pBLJxFcx1molo4VTMfkQlGnezVOflN?=
- =?us-ascii?Q?99JAJVmA9g=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 97b64b54-54ee-438d-4952-08df5482dd32
-X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB033229.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 16:55:14.4929
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: m3AUQ/URgI035NiG9tlq+KHDoGBk3uOKTTPt9Q/CyqnlDeq0T3hjy35KT5UEo/D72Hb3RQTYma2hCzwb/6ww7g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR12MB6074
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ5AMBBA4avIrDVpK0pdRSyowfhPi0jE3RXLb
+ /HeBQ4toYMsuMDiQY6W2UOEAZiunFtkVHuD5FIJwTUz48CmTaU6ZpEqeVJLWSnNwQerxYbOb5Y
+ Xv91e9Wi29wD3/QBgCLmkbgAAAA==
+X-Change-ID: 20261109-clk-mt6895-36a07d22b690
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, Lee Jones <lee@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ mfd@lists.linux.dev, devicetree@vger.kernel.org
+X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_085523_280062_A292B014 
-X-CRM114-Status: GOOD (  16.71  )
-X-Spam-Score: -2.4 (--)
+X-CRM114-CacheID: sfid-20261207_085600_049116_0145B62A 
+X-CRM114-Status: GOOD (  23.97  )
+X-Spam-Score: -0.8 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -148,156 +109,138 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Removing a resctrl control group while its tasks fork can leave a live
-child carrying the deleted group's CLOSID. Once rmdir succeeds the child
-cannot be read back (its membership lookup fails with ENOENT), and when
-a later group reuses that CLOSID the child silently shows up in the new
-group's tasks file without any task-assignment write.
+This series adds the clock drivers for the MediaTek MT6895 (Dimensity
+8000/8100): apmixedsys, topckgen, infracfg_ao, pericfg_ao, the I2C
+wrappers, vlpckgen, the GPU PLLs, the UFS clock controllers and the
+multimedia clock controllers (mminfra_config, mmsys0/1, mdpsys0/1,
+imgsys, camsys, ccusys, vdecsys, vencsys). The infracfg_ao and the UFS
+clock controllers also provide the reset lines of the thermal and UFS
+host controllers.
 
-copy_process() calls dup_task_struct() to copy the parent, including its
-resctrl closid/rmid (PARTID/PMG on arm64), well before the child is made
-visible under the tasklist_lock write lock. rdt_move_group_tasks() walks
-the visible tasks under a tasklist_lock read lock, so a child copied
-before the rmdir scan but published afterwards is missed by the move,
-and keeps an identifier that rmdir then frees.
+Four of the PLLs and nine topckgen mux gates on MT6895 are shared with
+other masters and controlled through the hardware voter (HWV). MT8196
+also has HWV muxes, but reports their state through FENC, which MT6895
+does not have for muxes, and there is no upstream support for HWV PLLs,
+so the first two patches add ops for both.
 
-Add resctrl_arch_task_fork() and call it right after the write lock is
-taken, re-copying the parent's current closid/rmid into the child. The
-resctrl scan and the publishing of the child now exclude each other:
-either the scan ran first and has already moved the parent, so the child
-inherits the new group, or the child is published first and the scan
-sees and moves it.
+A PLL or mux that the bootloader left running without a vote stays on:
+it reads as prepared or enabled, so clk_disable_unused() clears the AP
+vote, which was never set, and the clock keeps running. The MT8196 HWV
+muxes and gates behave the same way, so this is left for a separate
+series covering all HWV users.
 
-Signed-off-by: Fenghua Yu <fenghuay@nvidia.com>
+The vendor kernel for MT6895 does not describe the UART mux and two VLP
+muxes. They follow the vendor driver for MT6983 and agree with what the
+preloader selects and with the frequency meter on the stock firmware,
+see the topckgen and vlpckgen patches. The gates of the second USB port
+and of the UFS host controller and UniPro get different parents from the
+vendor driver, after tests on xaga, see the pericfg_ao and UFS patches.
+
+SCPSYS needs some of the multimedia gates as subsys clocks to switch
+the multimedia power domains: the SMI common, larb and GALS gates, and
+the gates that clock the ISP and camera sub-blocks. The bus protection
+of a domain is only acknowledged with them on. The controllers that
+hold such gates have no power-domains and no runtime PM, as on MT8192
+and MT8195, since SCPSYS could not get its clocks from a controller
+that waits for it; the others (dip, wpe, ipe, venc) use the power
+domain of their block, as on MT8196. The list of these gates follows
+the vendor DT; on xaga, powering MDP0, MDP1, ISP_MAIN, VDE0 and VDE1
+off times out with the gate closed and succeeds with it open. On
+MT6895 the gate registers of a powered-off block read as 0 and ignore
+writes (also checked on xaga), so clk_disable_unused() and clk_summary
+do not hang on the controllers without runtime PM.
+
+Three groups of clocks are left out on purpose:
+- the bg3d gate of mfgcfg: the vendor kernel registers it, but nothing
+  uses it through the clock framework (gpufreq drives the GPU block
+  itself). With it closed, the mfgcfg registers fault on read and
+  powering MFG1 off raises an SError. It belongs with the GPU support,
+  where it will be clear whether the kernel or the GPUEB firmware owns
+  it, as on MT8196;
+- the audio (AFE) gates: they share AUDIO_TOP_CON with the AFE and will
+  be registered by the ASoC driver, as on MT8195;
+- the three APU PLLs (apupll, npupll, apupll1): the bootloader sets up
+  their rate and frequency hopping once while the APU is powered, and
+  from then on the APU power controller turns them on and off in
+  hardware. With the APU off, writing their registers raises an SError
+  (checked on xaga). The vendor kernel does not register them either;
+  they belong with the APU power driver.
+
+The display gates of mmsys0 and mmsys1 are registered by the mmsys
+driver, as on MT8196. The mediatek,mmsys.yaml compatibles and the
+mtk-mmsys driver data for these blocks come with the display support
+in a separate series; until then these clocks are not registered.
+
+Tested on the Xiaomi Poco X4 GT (xaga), together with the MT6895 SCPSYS
+series and the mtk-mmsys data for mmsys0/1.
+
+Parts of this series were assisted by Claude Opus 5.5.
+
 ---
- arch/arm64/include/asm/mpam.h    | 13 +++++++++++++
- arch/arm64/include/asm/resctrl.h |  7 +++++++
- arch/x86/include/asm/resctrl.h   | 13 +++++++++++++
- include/linux/resctrl.h          |  3 +++
- kernel/fork.c                    | 11 +++++++++++
- 5 files changed, 47 insertions(+)
+Alexander Letuchiy (19):
+      clk: mediatek: pll: Add ops for PLLs voted through HWV
+      clk: mediatek: clk-mux: Add ops for HWV muxes without FENC
+      dt-bindings: mfd: syscon: Add MediaTek MT6895 hardware voter
+      dt-bindings: clock: mediatek: Describe MT6895 clock controllers
+      clk: mediatek: Add MT6895 apmixedsys clock support
+      clk: mediatek: Add MT6895 topckgen clock support
+      clk: mediatek: Add MT6895 infracfg_ao clock support
+      clk: mediatek: Add MT6895 pericfg_ao clock support
+      clk: mediatek: Add MT6895 I2C wrapper clock support
+      clk: mediatek: Add MT6895 vlpckgen clock support
+      clk: mediatek: Add MT6895 GPU PLL clock support
+      clk: mediatek: Add MT6895 UFS clock support
+      clk: mediatek: Add MT6895 mmsys clock support
+      clk: mediatek: Add MT6895 mdpsys clock support
+      clk: mediatek: Add MT6895 imgsys clock support
+      clk: mediatek: Add MT6895 camsys clock support
+      clk: mediatek: Add MT6895 ccusys clock support
+      clk: mediatek: Add MT6895 vdecsys clock support
+      clk: mediatek: Add MT6895 vencsys clock support
 
-diff --git a/arch/arm64/include/asm/mpam.h b/arch/arm64/include/asm/mpam.h
-index 70d396e7b6da..e63a450ae7bc 100644
---- a/arch/arm64/include/asm/mpam.h
-+++ b/arch/arm64/include/asm/mpam.h
-@@ -63,6 +63,19 @@ static inline void mpam_set_task_partid_pmg(struct task_struct *tsk,
- 	WRITE_ONCE(task_thread_info(tsk)->mpam_partid_pmg, regval);
- }
- 
-+/*
-+ * dup_task_struct() copies the parent's PARTID/PMG into the child well before
-+ * the child is visible to resctrl's task walks. Called under the tasklist_lock
-+ * write lock that publishes the child, so a concurrent resctrl group move or
-+ * removal has either already updated the parent or will see the child.
-+ */
-+static inline void mpam_fork_sync(struct task_struct *child,
-+				  struct task_struct *parent)
-+{
-+	WRITE_ONCE(task_thread_info(child)->mpam_partid_pmg,
-+		   mpam_get_regval(parent));
-+}
-+
- static inline void mpam_thread_switch(struct task_struct *tsk)
- {
- 	u64 oldregval;
-diff --git a/arch/arm64/include/asm/resctrl.h b/arch/arm64/include/asm/resctrl.h
-index b506e95cf6e3..8db103f31030 100644
---- a/arch/arm64/include/asm/resctrl.h
-+++ b/arch/arm64/include/asm/resctrl.h
-@@ -1,2 +1,9 @@
- /* SPDX-License-Identifier: GPL-2.0 */
- #include <linux/arm_mpam.h>
-+
-+#include <asm/mpam.h>
-+
-+static inline void resctrl_arch_task_fork(struct task_struct *child)
-+{
-+	mpam_fork_sync(child, current);
-+}
-diff --git a/arch/x86/include/asm/resctrl.h b/arch/x86/include/asm/resctrl.h
-index 8f6edcdcfd87..862f92b0258f 100644
---- a/arch/x86/include/asm/resctrl.h
-+++ b/arch/x86/include/asm/resctrl.h
-@@ -153,6 +153,18 @@ static inline void resctrl_arch_set_closid_rmid(struct task_struct *tsk,
- 	WRITE_ONCE(tsk->rmid, rmid);
- }
- 
-+/*
-+ * dup_task_struct() copies the parent's closid/rmid into the child well before
-+ * the child is visible to resctrl's task walks. Called under the tasklist_lock
-+ * write lock that publishes the child, so a concurrent resctrl group move or
-+ * removal has either already updated the parent or will see the child.
-+ */
-+static inline void resctrl_arch_task_fork(struct task_struct *child)
-+{
-+	resctrl_arch_set_closid_rmid(child, READ_ONCE(current->closid),
-+				     READ_ONCE(current->rmid));
-+}
-+
- static inline bool resctrl_arch_match_closid(struct task_struct *tsk, u32 closid)
- {
- 	return READ_ONCE(tsk->closid) == closid;
-@@ -199,6 +211,7 @@ void resctrl_cpu_detect(struct cpuinfo_x86 *c);
- #else
- 
- static inline void resctrl_arch_sched_in(struct task_struct *tsk) {}
-+static inline void resctrl_arch_task_fork(struct task_struct *child) {}
- static inline void resctrl_cpu_detect(struct cpuinfo_x86 *c) {}
- 
- #endif /* CONFIG_X86_CPU_RESCTRL */
-diff --git a/include/linux/resctrl.h b/include/linux/resctrl.h
-index 10dfdca7f4bf..811c2aab510c 100644
---- a/include/linux/resctrl.h
-+++ b/include/linux/resctrl.h
-@@ -10,6 +10,9 @@
- 
- #ifdef CONFIG_ARCH_HAS_CPU_RESCTRL
- #include <asm/resctrl.h>
-+#else
-+struct task_struct;
-+static inline void resctrl_arch_task_fork(struct task_struct *child) { }
- #endif
- 
- /* CLOSID, RMID value used by the default control group */
-diff --git a/kernel/fork.c b/kernel/fork.c
-index 6d7ca36f2611..be4c2d3a46bc 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -64,6 +64,7 @@
- #include <linux/task_io_accounting_ops.h>
- #include <linux/rcupdate.h>
- #include <linux/ptrace.h>
-+#include <linux/resctrl.h>
- #include <linux/mount.h>
- #include <linux/audit.h>
- #include <linux/memcontrol.h>
-@@ -2466,6 +2467,16 @@ __latent_entropy struct task_struct *copy_process(
- 	 */
- 	write_lock_irq(&tasklist_lock);
- 
-+	/*
-+	 * dup_task_struct() copied the parent's resctrl closid/rmid long ago.
-+	 * resctrl moves tasks between groups (and removes groups) under a
-+	 * tasklist_lock read lock, but only sees tasks that are already
-+	 * visible. A group removed after the copy but before this point would
-+	 * leave the child with a stale, possibly reused, closid. Refresh it
-+	 * now; once the child is published resctrl will find it itself.
-+	 */
-+	resctrl_arch_task_fork(p);
-+
- 	/* CLONE_PARENT re-uses the old parent */
- 	if (clone_flags & (CLONE_PARENT|CLONE_THREAD)) {
- 		p->real_parent = current->real_parent;
--- 
-2.43.0
+ .../bindings/clock/mediatek,mt6895-clock.yaml      |  151 +++
+ .../bindings/clock/mediatek,mt6895-sys-clock.yaml  |  119 ++
+ Documentation/devicetree/bindings/mfd/syscon.yaml  |    1 +
+ drivers/clk/mediatek/Kconfig                       |   80 ++
+ drivers/clk/mediatek/Makefile                      |   13 +
+ drivers/clk/mediatek/clk-mt6895-apmixedsys.c       |  128 ++
+ drivers/clk/mediatek/clk-mt6895-cam.c              |  192 +++
+ drivers/clk/mediatek/clk-mt6895-ccu.c              |   59 +
+ drivers/clk/mediatek/clk-mt6895-img.c              |  147 +++
+ drivers/clk/mediatek/clk-mt6895-imp_iic_wrap.c     |   80 ++
+ drivers/clk/mediatek/clk-mt6895-infra_ao.c         |  131 ++
+ drivers/clk/mediatek/clk-mt6895-mdpsys.c           |  122 ++
+ drivers/clk/mediatek/clk-mt6895-mfg.c              |   73 ++
+ drivers/clk/mediatek/clk-mt6895-mminfra.c          |   67 ++
+ drivers/clk/mediatek/clk-mt6895-mmsys.c            |  200 +++
+ drivers/clk/mediatek/clk-mt6895-peri_ao.c          |  107 ++
+ drivers/clk/mediatek/clk-mt6895-topckgen.c         | 1270 ++++++++++++++++++++
+ drivers/clk/mediatek/clk-mt6895-ufs.c              |  104 ++
+ drivers/clk/mediatek/clk-mt6895-vdec.c             |  110 ++
+ drivers/clk/mediatek/clk-mt6895-venc.c             |   80 ++
+ drivers/clk/mediatek/clk-mt6895-vlpckgen.c         |  189 +++
+ drivers/clk/mediatek/clk-mux.c                     |   35 +
+ drivers/clk/mediatek/clk-mux.h                     |   34 +
+ drivers/clk/mediatek/clk-pll.c                     |  101 +-
+ drivers/clk/mediatek/clk-pll.h                     |   26 +-
+ drivers/clk/mediatek/clk-pllfh.c                   |    2 +-
+ include/dt-bindings/clock/mediatek,mt6895-clock.h  |  627 ++++++++++
+ include/dt-bindings/reset/mediatek,mt6895-resets.h |   20 +
+ 28 files changed, 4264 insertions(+), 4 deletions(-)
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261109-clk-mt6895-36a07d22b690
+
+Best regards,
+--  
+Alexander Letuchiy <asalde.le1@gmail.com>
 
 
