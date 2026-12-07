@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E88F606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 06:38:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C941D606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 06:40:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R7Jt7jcp;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=Ui6C97Dx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FL8p9Hz8;
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=eahH1A9d
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qfJwCxbllJm3a9a4CoznBP2yzvjcX3ZhwMg5dZzDdoU=; b=R7Jt7jcpPPgWTtqRAp381PPas7
-	Pl0rxQCXzuPfABMvZ5M8/OZcFjF0Z0XDUr6hlMlqqzS1SrIQIQ1e96uNvxO/wh3HR3BwFD0lANfka
-	zjvLnoHVbJIGIHYhtJNfNqiJzlOEl8lhmXkVt65euFhT2zMttTnfZ/Oa2x//WBoHjrHRjfc8lTKPz
-	xOBVdfxd17nH27guS7viGpU+NnSQIWTYXbowk9bT7gb/nhHqtybIgbDZBPTJG9PGBkQmnk2Rk2NSH
-	lcG/tHzvKzGiKQjbFIeUes3p5xGmik+qJZMvKgZ8JcgZzTSGDWAwP6Oi58fvrDqyx05sQI8mNM84D
-	yaLFluBQ==;
+	bh=s0QO2HJoKVAofbnNKl1L2dTntQH9QGoGSXyrzA8yRiI=; b=FL8p9Hz8eIt3lo+jm7G7nGGjER
+	8aR6lKIJSBLeBigrZt8qYCn9QglGKsWQsbB2J2SGNDwkHY35d/fzMxb9GKW4X+Agtvob76PIa9A8G
+	W7q5lnnQ8DWAcWuELhoaimy227cmXdv93o5ameMaqF9jUAT0YRdOm49zSmyFhRwQbkdLRnX8i7YfB
+	MHfHmRetNVEZ8HBdU5VHIjnn/lBXUDzaZU1tgQOXZKefc20y/SnXG50PScYMfyO+Ny0pczgbZgcGl
+	cVteMpXc8oRTUTqVWQ/JpDAdaU0gVv9N1tjs38kpMTicMJKCH+hAP2D69B/jXAHQV2wXfHfP8xIht
+	Vi0HkNsA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaSMW-00000004j2c-2Nr1;
-	Mon, 07 Dec 2026 06:38:15 +0000
+	id 1xaSOD-00000004jIQ-3yR7;
+	Mon, 07 Dec 2026 06:39:58 +0000
 Received: from pi.codeconstruct.com.au ([203.29.241.158] helo=codeconstruct.com.au)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaSMQ-00000004j0w-3FVz
+	id 1xaSOB-00000004jH2-2THE
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 06:38:11 +0000
+	Mon, 07 Dec 2026 06:39:56 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796625484;
-	bh=qfJwCxbllJm3a9a4CoznBP2yzvjcX3ZhwMg5dZzDdoU=;
+	d=codeconstruct.com.au; s=2022a; t=1796625593;
+	bh=s0QO2HJoKVAofbnNKl1L2dTntQH9QGoGSXyrzA8yRiI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Ui6C97DxciT77AG/bj9wkC7NStttxM8SGpo2lJwDh29GWUwoYCegD7jaFS8IuX95P
-	 Khtmrp84gFf1B57+qUNmqwN9X7Irkga/1pmMNRllDBnQIm7TaK/hgaUIQ36WURBVsf
-	 enShl85PLuP4wqF6jUXnUQQxpzVgN7U29PYS5SgfZ3oQykoykSz8z9/gy+Gw7HSbNx
-	 uCztBHVs/ht1z/USZjrfXfDra/zgdRL9FDTPs2BxSS+9duSo0D2eeZN2CZUia6Scu8
-	 M5z0h/IHb181e7qhGkysudk9rthS3AjFO1kXzELqMRcx6ARZ3RiYDt1HNVBZIN0qlU
-	 gmOgQWJJK+U0A==
+	b=eahH1A9dpF1r/Wo+HCRFZflz6g1AeH5/krGj9gGTwh73vpvJS2nLidzjJu4TuJU9O
+	 jLg/Pd7z8VEje/1moj38AGx1588ePciRSrNa7xT/48Oc0nBoOqb7JOEJMiJjZtJsuS
+	 RZAgB7AbfkKdePKH8w2cfkgdpQrrnB8EsW1SpLrzXh6qERwJpbtV8G0BkvHvDjDGj5
+	 PXkRqMIqk1QEM1rY9eOxSiKuCER9Dmfz6AzhW9U8MHKeX722FhEf4tE1AeJ47z1lEj
+	 oqJ7oRJj+74EJF7s+phJdwKdHWosuJ+bJG4fr+QT56/Q+V0k3NlHcOyeE9vObYXf5q
+	 SIn5Qnwn/EqYg==
 Received: from [192.168.68.117] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 5ED8C60349;
-	Mon,  7 Dec 2026 14:38:04 +0800 (AWST)
-Message-ID: <06aea385832944faf0966e5f1c57185d0f46bb5e.camel@codeconstruct.com.au>
-Subject: Re: [PATCH v2 1/5] ARM: dts: aspeed: ventura2: Add LTC2305 ADCs
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 0027960349;
+	Mon,  7 Dec 2026 14:39:52 +0800 (AWST)
+Message-ID: <35fd977cd009eca0541c077dda6fa7414513b574.camel@codeconstruct.com.au>
+Subject: Re: [PATCH v2 2/5] ARM: dts: aspeed: ventura2: Add ADS1015 ADC
 From: Andrew Jeffery <andrew@codeconstruct.com.au>
 To: Kyle Hsieh <kylehsieh1995@gmail.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski
@@ -52,18 +52,18 @@ To: Kyle Hsieh <kylehsieh1995@gmail.com>, Rob Herring <robh@kernel.org>,
 	 <billy_tsai@aspeedtech.com>
 Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
 	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Date: Mon, 07 Dec 2026 17:08:04 +1030
-In-Reply-To: <20261111-ventura2-dts-update-v2-1-bce5b5dafc1f@gmail.com>
+Date: Mon, 07 Dec 2026 17:09:52 +1030
+In-Reply-To: <20261111-ventura2-dts-update-v2-2-bce5b5dafc1f@gmail.com>
 References: <20261111-ventura2-dts-update-v2-0-bce5b5dafc1f@gmail.com>
-	 <20261111-ventura2-dts-update-v2-1-bce5b5dafc1f@gmail.com>
+	 <20261111-ventura2-dts-update-v2-2-bce5b5dafc1f@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_223807_008991_7D32AA71 
-X-CRM114-Status: GOOD (  15.99  )
+X-CRM114-CacheID: sfid-20261206_223955_826998_3E421BAB 
+X-CRM114-Status: GOOD (  13.06  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -83,87 +83,49 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Kyle,
-
 On Wed, 2026-11-11 at 14:14 +0800, Kyle Hsieh wrote:
-> Ventura2 has three LTC2305 2-channel 12-bit ADCs: one behind channel 2
-> of the PCA9548 mux on I2C bus 0, and two on I2C bus 3 at addresses
-> 0x08 and 0x09.=C2=A0
->=20
+> Ventura2 has a TI ADS1015 4-channel 12-bit ADC at address 0x48 on I2C
+> bus 10.
 
-In the future we could do without this detail, as that's what's
-described by the devicetree now.
-
-> The bus 3 ADCs read the valve voltages.
-
-This helps explain the motivation for the patch. Thanks.
+Please don't describe the details that are provided by the patch
+itself. The commit message is to explain why you're making the change,
+not what the change is.
 
 >=20
-> Describe the ADCs and expose the bus 3 channels through iio-hwmon so
-> the voltages are reported as hwmon sensors.
+> Describe the ADC so it is instantiated by the ti-ads1015 driver.
 
-That's a Linux-specific detail. Please keep descriptions to the
-hardware.
+Please don't discuss drivers in devicetree patches.
 
-I will remove this when applying it.
+This commit message doesn't explain why this ADC is necessary in the
+system. Please fix.
 
 Andrew
 
 >=20
-> The ADCs use their internal 4.096V reference, so no vref-supply is
-> described.
->=20
 > Signed-off-by: Kyle Hsieh <kylehsieh1995@gmail.com>
 > ---
-> =C2=A0.../dts/aspeed/aspeed-bmc-facebook-ventura2.dts=C2=A0=C2=A0=C2=A0=
-=C2=A0 | 21 ++++++++++++++++++++-
-> =C2=A01 file changed, 20 insertions(+), 1 deletion(-)
+> =C2=A0arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-ventura2.dts | 7
+> +++++++
+> =C2=A01 file changed, 7 insertions(+)
 >=20
-> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-ventura2.dts b/=
-arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-ventura2.dts
-> index f3dbdece3076..50e652cc37a1 100644
+> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-
+> ventura2.dts b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-
+> ventura2.dts
+> index 50e652cc37a1..21c40dd4bb84 100644
 > --- a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-ventura2.dts
 > +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-ventura2.dts
-> @@ -190,7 +190,8 @@ iio-hwmon {
-> =C2=A0		io-channels =3D
-> =C2=A0			<&adc0 0>, <&adc0 1>, <&adc0 2>, <&adc0 3>,
-> =C2=A0			<&adc0 4>, <&adc0 5>, <&adc0 6>, <&adc0 7>,
-> -			<&adc1 2>;
-> +			<&adc1 2>,
-> +			<&adc_op_fb1 0>, <&adc_op_fb1 1>, <&adc_op_fb2 0>;
+> @@ -2405,6 +2405,13 @@ power-monitor@44 {
+> =C2=A0		shunt-resistor-micro-ohms =3D <500>;
 > =C2=A0	};
 > =C2=A0
-> =C2=A0	leds {
-> @@ -392,6 +393,12 @@ i2c0mux0ch2: i2c@2 {
-> =C2=A0			reg =3D <2>;
-> =C2=A0			#address-cells =3D <1>;
-> =C2=A0			#size-cells =3D <0>;
-> +
-> +			adc@8 {
-> +				compatible =3D "lltc,ltc2305";
-> +				reg =3D <0x08>;
-> +				#io-channel-cells =3D <1>;
-> +			};
-> =C2=A0		};
-> =C2=A0
-> =C2=A0		i2c0mux0ch3: i2c@3 {
-> @@ -583,6 +590,18 @@ &i2c3 {
-> =C2=A0
-> =C2=A0	status =3D "okay";
-> =C2=A0
-> +	adc_op_fb1: adc@8 {
-> +		compatible =3D "lltc,ltc2305";
-> +		reg =3D <0x08>;
-> +		#io-channel-cells =3D <1>;
+> +	adc@48 {
+> +		compatible =3D "ti,ads1015";
+> +		reg =3D <0x48>;
+> +		#address-cells =3D <1>;
+> +		#size-cells =3D <0>;
 > +	};
 > +
-> +	adc_op_fb2: adc@9 {
-> +		compatible =3D "lltc,ltc2305";
-> +		reg =3D <0x09>;
-> +		#io-channel-cells =3D <1>;
-> +	};
-> +
-> =C2=A0	dac@c {
-> =C2=A0		compatible =3D "adi,ad5612";
-> =C2=A0		reg =3D <0x0c>;
+> =C2=A0	gpio@64 {
+> =C2=A0		compatible =3D "nxp,pca9555";
+> =C2=A0		reg =3D <0x64>;
 
