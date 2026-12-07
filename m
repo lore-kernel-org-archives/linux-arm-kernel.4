@@ -2,86 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F13606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 16:53:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41E74606A324
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 16:53:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=URH6+DQ8;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MVG4Y3cL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KZ9cN2Nn;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZgyJ9I4B
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=nu4ymHyKef7yNnw1EVIF5WdsATqwOR3tHHntKKPYH/s=; b=URH6+DQ8NI9n9C
-	vtT+fkMXoGF1xo8uynsUcChCorBA9U3D9iO1ah2yi4Zl+WES39Xor90rqy9xzSZpKCbJS1YvEnJ0C
-	vz5Yo36O/7XlIkY1G9KIPty3GqzstG+YnuhimTt/sj9o1wgcXACikEUbEGqTDPvIzkdorUnA27HR+
-	iXBmE/UW0oivSbq/s2OzxcchskZ0roRH0izdUksRgU8OT4qjiXutLCgfqBplVlEcPDTtHaDBsluu8
-	CFstU92WuH6naScpNRLptIOCLApKRa01G0hJ/QVhbuWbI9tPqvy8Xk40ElHecOl7dD3HU3XlGB0+b
-	jjoLptg/lhcCzUs+euaQ==;
+	List-Owner; bh=AzP/BepOGJN9bB0Cv8U3xsEXsUmPefBAW8/5sKoMzd0=; b=KZ9cN2NnNJ75lW
+	DuYG/cSRxGAOo8uDYUUGCuSnLq49AJUQ0YDh2RO2xkPzm17Xisv6BE/6YLSyzAzukY3vNztyTf0w2
+	cpxxpGIeUwP2XFlCmXItoW3B/KVWSavaOoVhZjeBHBADEgRez8yDjNTB5oFnr2BnhJmvPycFd8+NF
+	PGVlG2X381P6uuEYrQUHXAmu6WlzqbGKfS5aRbskoy04flEgKeqvVTMJm8Cy/CV0xBfccen5h9/yv
+	vzGqqV0RawohybXEmJmVC7ABovALoMI/BM31XnL8cV7epNLVrQlnUrp+7EbGmgQvkOfd0eQ4URBPp
+	Nf9eM1DTo7qHgkJNysTg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabxk-00000006XQk-0hPv;
+	id 1xabxk-00000006XQp-19WX;
 	Mon, 07 Dec 2026 16:53:16 +0000
-Received: from mail-ed1-x52b.google.com ([2a00:1450:4864:20::52b])
+Received: from mail-ed1-x52f.google.com ([2a00:1450:4864:20::52f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabxh-00000006XP1-0UoY
+	id 1xabxd-00000006XNl-3jlM
 	for linux-arm-kernel@lists.infradead.org;
 	Mon, 07 Dec 2026 16:53:14 +0000
-Received: by mail-ed1-x52b.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so3719356a12.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 08:53:12 -0800 (PST)
+Received: by mail-ed1-x52f.google.com with SMTP id 4fb4d7f45d1cf-6b8a2518f7cso3798554a12.2
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 08:53:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796662391; x=1797267191; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1796662387; x=1797267187; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nu4ymHyKef7yNnw1EVIF5WdsATqwOR3tHHntKKPYH/s=;
-        b=MVG4Y3cLT/hTzNcaX0dKA85igNW7Xk9YgT4G9M40D5tBZb481QgfG+OwG86gu+ZGwS
-         VXrSmvucJGQeu/hrGA/EnFkDvTo81n91eS6epcM01cJfA52fbMk8tfz/7Q9wsDJpjfWS
-         gaDf9sQlsVXK04asWPG4vo5gJvXvq4X80BMXwqkxRQgo8Mr01T6Tl7ErUxGMPeSZ8Sts
-         0/bt7i0uYF2KA98PsWri06ZohD24FthjfnlXuthVXrKtTgPturPkwuO2xOBSO8lOilnO
-         lKlNbhLpY9OjlYKzEK5rfGOh6nX4lk+6JmEHIOTm5pgQcyWDZ/PQez0p0EXlNrr+liro
-         3ZXg==
+        bh=AzP/BepOGJN9bB0Cv8U3xsEXsUmPefBAW8/5sKoMzd0=;
+        b=ZgyJ9I4BTPIOwL/dEAiqmE4EKByb+OJ3D4TOHEB7W07G2d8bR9Z58+KS9z9lSHyTLe
+         xLRzfMBJtqPH9drMl07cSAh/G6mLJeJdw5brrPGQ6FW7vRk2SuF3LZSZqaZs8SA700u7
+         SyWJMBYv65OjEGHdFM/coNCtXhfX/qxnUx8b2+fXNkmqvXewpgllise8/zJ9WDUJCQT7
+         xQs6usOD8B4W9hNgBv+Z9Gdp+UVLT+nwWE7oJoCOWfU+rj0Fdm93lArzOwXKk2Vfi0II
+         y73bW/T2fJkkvqvSrcqJaQOL7jdF/4d78rCiMd1cpRyDjXhdnbI4o0g009602SW2dUsK
+         1PgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796662391; x=1797267191;
+        d=1e100.net; s=20260707; t=1796662387; x=1797267187;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nu4ymHyKef7yNnw1EVIF5WdsATqwOR3tHHntKKPYH/s=;
-        b=gUoeTKIZn5VFW7l+nDk4CDCsLLcf1/PRi/E8WFjpLQLBIxgi8TymGWTbgAJsNzkuOh
-         FZV2qzf9Y7hxGlt7CxF+SryLYV3fPMYG2tmqmhBYGt5xCQ/E4E7tKRr0UibaDAfar94C
-         i1hx/u2stcUv09Qpc14WcuT2eHbtcCHoCtMluZ18pqoWT9l3MEJUJyUbDZw6/hZHcIpc
-         ArV/aCe8ibWNznkCDjj++RDwoOfy4Gg4rpxj5Ql8vJJ6mxrqKd2V7/eSTZPN5oTWTekH
-         wpTQa5mwpG5jlB0sgJzq5NvqIeiHHaaQBVf5vARhFF31ETQIvobMjv/S5e0vTl7o7EIo
-         JA7g==
-X-Forwarded-Encrypted: i=1; AL+hErGAjU9RQxComXcX48wGJZ+1nP37MaFM66ET5MeWAYImkPmFMTP//INPG+MRHyXSVxNetYoWU4zrJu/+/xHFnJoH@lists.infradead.org
-X-Gm-Message-State: AB4q+uGsOY7A0Og/OhRqBxjvuQ+0QUVHDrIbZlzdUTBjMRCsFC0HFQ4U
-	C6sq4gJpdsPakK+LxUGlU6haGzwLPR2ONA4+IHU+xQBjbQb+nkDNr4ruzrgXtPkfWp8=
-X-Gm-Gg: AZFdTZcXvD/ymAeucEzTXYrl9gFS+g9heycNWbuO6b4FDyDHsyGFj6CtxxJECkQYzcb
-	3l4TzsfUQTMOIthPu6SB/r5PU/yeZjTvXotxJ9foxtLrKayVJUPzbioRXzjQCPGgFp1rVv3L7vu
-	YOUpB7lAscf5lAJblA5YgY/SqF3V4Uj0T4aC7H2JOuutSQe5aKgiROdMhn5GGoTxDXtbzacUQ+t
-	Cnx+PSsMxVsHof7XU9NAnEs4MJAd+s5wGx0oQiuSLSTVl/vi7PmRMTJ0ZlEen068klIlL89fWp5
-	FU/WKMry3DRJQGnlZrjm/QOupx94d6a7CIr4LajaA3HJ2DFguxSTEg+7GbqwKfIFBqXuSRgfAEm
-	zzZ+Q2+MOxUocCybGGru7g7whBsXFP0T8ryXaCe24u6Qhte2V/fAXBt1LXWO7NMft3JZCNoHeU0
-	BRssiP5hJ6PKASBTs+f5jRm1EJyKzBKjiQJXXs51hZa4ZGzxC9FkofOqAhYHSLfaL7T7RMkEFlk
-	D2nTe7IljeJ17SRAd+HQxAwpARiD6aXcnWHoedWh71comXM4PQLYuNNKE05UNxHq2WcaGL2CJSx
-	1TTXzH+dYLWCjspJY1zM6P871L98ZdkDUC8Wy0u3ptvT7MIg76pq6ubKsXutkPFCv0pgaFOsw6Y
-	DEy2GUoDeIPtvanGKJQ==
-X-Received: by 2002:a05:6402:4443:b0:6bc:550e:f9ae with SMTP id 4fb4d7f45d1cf-6bcc1645d72mr6251335a12.19.1796662391081;
-        Mon, 07 Dec 2026 08:53:11 -0800 (PST)
+        bh=AzP/BepOGJN9bB0Cv8U3xsEXsUmPefBAW8/5sKoMzd0=;
+        b=FFQFbFT/88JwlLA2QgAhz5ajzBDgdFPiKGL5abDvuD56X20gvl5QT8tYnATtXjytMc
+         RFldKMD0I9C0YTwcv+ntmc6a+YArcVgLzjwetHogdeIk8+4iEu6UtivL9F0N43+sPOHy
+         9Ar0Ag//ioFf38whGcKeI+96X+ucPlKUX37D+Wn1Xt64NywWL394wQSvEGkwJ15vTs3c
+         OpKK4FWXZk6zp1H5HkVjK5eqhiotAXTrLfrG/59Tr1100lmpiPJsku+hGy5Qjd/+5YJA
+         f1Z3TwK3rdKKY6rRYjyrFLbWad+1bOMTP0qDO4mAJ2QV4uk4IVhJgnjvpQXijlNLzN6t
+         KdrA==
+X-Forwarded-Encrypted: i=1; AL+hErHhagmI/Iesr4r2qHYpF6FSBlM1R28CQKwx6XfVTbcCxhJfCfG9+fGozJuN6WjOUA4cB+7w0yNCc8JHBYQUvsYZ@lists.infradead.org
+X-Gm-Message-State: AB4q+uFCujOyDK8bfhMKMR5IDpgNYkUImuItVyvu2o4FiD7rYoVOtQmX
+	oHhXQGtnp1sKgjtp/Lppmt8C+GpQED4RWFouIC/FIhA15PV+4dhQCDYRTWkxj+GPanc=
+X-Gm-Gg: AZFdTZekg4QLwk5G8UkcYlXn/pk6b1YTGJkXRcumU88r32eOXAJXlJ7hvUc4LXFqacx
+	WPhHxAe4Pyqv+2ZawzqCt4vhpVE2m9pg9hqE+S2o4L7uqP7hS+2dbE9/RnxBFXpD02fU0yS1LGN
+	sec2rCU4j4TkbFlv090QGihF3Q8HbVXlH1ueg82FYc19QO18Hp7Ot1dIGEaQUUVFlQtsQ2foQdo
+	yEy6hLpdC9usqgQrXgUyvuNohDvJaorFPBS0ujbV5oanndPdlbglwmqYzKKVowf54V4nulh1B+4
+	4Xr3YotelVbwejCR+j4X7QZ+0KKJG8j/Z5wvrm5me5z2T8Et51rIhTzyxsso6YvT0B5V9YZWY03
+	V7adpAHdc5B5fQfp+bayXE9B/Oxmpy0ay9UF7zjW7W0O4gkRDsLm4tA5kFcn50ziUoC5tcXh0u0
+	qvPDBKLkqcQmB1nHM2EvldRj0n9kQCB+OGf7lfXwCpsGiNFDXM4r9gVN+My9M5GQkrQVhUxLxw2
+	HK8i3E3eHLARaBRAPGaVR25Iu0mR74fI+bO9ZNGwDaC511qIEk5vEu5VBI+RM4cSRWARr2+F6/f
+	or/5X/BDYpRKAyo40kzC0/3p+pLZdgWvAgHXwPG/0JXldMYjft7ZuNKAWbawmlz4b3mpJAxL5JJ
+	7N2xpgN9J78GAxi+0Ds37Ah/MwsO/b9EJd7WqAx8=
+X-Received: by 2002:a05:6402:249e:b0:6b8:791e:5d4d with SMTP id 4fb4d7f45d1cf-6bcc0c6220bmr6103035a12.27.1796662387534;
+        Mon, 07 Dec 2026 08:53:07 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbc00ed87sm3419771a12.34.2026.12.07.08.53.09
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbc00ed87sm3419771a12.34.2026.12.07.08.53.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:53:09 -0800 (PST)
+        Mon, 07 Dec 2026 08:53:07 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Mon, 07 Dec 2026 16:53:03 +0000
-Subject: [PATCH v3 3/7] firmware: samsung: acpm: add TMU set_hysteresis op
+Date: Mon, 07 Dec 2026 16:53:01 +0000
+Subject: [PATCH v3 1/7] arm64: dts: exynos: gs101: raise critical trips
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-b4-acpm-tmu-irq-storm-v3-3-cf7a288d17cb@linaro.org>
+Message-Id: <20261207-b4-acpm-tmu-irq-storm-v3-1-cf7a288d17cb@linaro.org>
 References: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
 In-Reply-To: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
 To: Tudor Ambarus <tudor.ambarus@linaro.org>, 
@@ -98,12 +98,11 @@ Cc: Christian Loehle <christian.loehle@arm.com>,
  linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- stable@vger.kernel.org
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.14.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_085313_199819_771A0BBF 
-X-CRM114-Status: GOOD (  15.33  )
+X-CRM114-CacheID: sfid-20261207_085309_959386_0A882B96 
+X-CRM114-Status: GOOD (  13.60  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -123,130 +122,66 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The ACPM TMU protocol has no helper for the ACPM_TMU_HYSTERESIS (0x16)
-command, so all eight threshold slots of a zone keep the firmware's
-default hysteresis of 5 K.
+Pixel 6 can shut itself down for overheating shortly after boot. A
+debug kernel (KASAN, lockdep) based on next-20261123 with
+"thermal/drivers/samsung/acpm-tmu: Fix spurious CPU throttling" [1]
+and unrelated pending fixes did so in two boots, 67 s and 68 s after
+the kernel started and about 12 s after the login prompt, with no load
+test running:
 
-When a zone is enabled, the firmware programs the falling comparator of
-each slot to threshold - hysteresis. A client enabling a slot's
-interrupt therefore always gets a falling interrupt 5 K below its
-threshold and cannot adjust it.
+    thermal thermal_zone0: cpucl2-thermal: critical temperature reached
+    reboot: HARDWARE PROTECTION shutdown (Temperature too high)
 
-Add acpm_tmu_set_hysteresis() and expose it through struct acpm_tmu_ops.
-"thermal/drivers/samsung: acpm-tmu: fix IRQ storm" needs it, so this is
-marked for stable as well.
+The critical trips of the three GS101 CPU thermal zones are at 105 °C,
+only 5 K above their hot trips at 100 °C. The acpm-tmu driver programs
+the hot trip into the TMU as the temperature at which the hardware
+throttles the CPUs, so a loaded cluster is expected to reach 100 °C and
+to exceed it briefly. On a non-debug kernel with all eight cores loaded
+under step_wise, the big cluster zone reaches 101-102 °C within 22 s
+in four of four test runs (two boots, sampled every 100 ms, load
+stopped at 101 °C), leaving only 3 K of margin.
 
-Cc: stable@vger.kernel.org
+Raise the critical trips to 115 °C, matching the final trip of these
+zones in the vendor gs101.dtsi.
+
+Link: https://lore.kernel.org/r/20261125173959.2198116-1-christian.loehle@arm.com [1]
+Fixes: c916d3263609 ("arm64: dts: exynos: gs101: Add thermal management unit")
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/firmware/samsung/exynos-acpm-tmu.c         | 29 +++++++++++++++++-----
- drivers/firmware/samsung/exynos-acpm-tmu.h         |  3 +++
- drivers/firmware/samsung/exynos-acpm.c             |  1 +
- .../linux/firmware/samsung/exynos-acpm-protocol.h  |  3 +++
- 4 files changed, 30 insertions(+), 6 deletions(-)
+ arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/firmware/samsung/exynos-acpm-tmu.c b/drivers/firmware/samsung/exynos-acpm-tmu.c
-index c68d60b4c0b3..c92ab9a00e2a 100644
---- a/drivers/firmware/samsung/exynos-acpm-tmu.c
-+++ b/drivers/firmware/samsung/exynos-acpm-tmu.c
-@@ -26,6 +26,7 @@
- #define ACPM_TMU_INTEN		0x12
- #define ACPM_TMU_CONTROL	0x13
- #define ACPM_TMU_IRQ_CLEAR	0x14
-+#define ACPM_TMU_HYSTERESIS	0x16
+diff --git a/arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi b/arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi
+index 5ca8360ee97e..b81c332e6c42 100644
+--- a/arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi
++++ b/arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi
+@@ -46,7 +46,7 @@ little_hot: little-hot {
+ 				};
  
- #define ACPM_TMU_TX_DATA_LEN	8
- #define ACPM_TMU_RX_DATA_LEN	7
-@@ -115,20 +116,20 @@ int acpm_tmu_read_temp(struct acpm_handle *handle, unsigned int acpm_chan_id,
- 	return 0;
- }
+ 				little_critical: little-critical {
+-					temperature = <105000>;
++					temperature = <115000>;
+ 					hysteresis = <2000>;
+ 					type = "critical";
+ 				};
+@@ -86,7 +86,7 @@ mid_hot: mid-hot {
+ 				};
  
--int acpm_tmu_set_threshold(struct acpm_handle *handle,
--			   unsigned int acpm_chan_id, u8 tz,
--			   const u8 temperature[8], size_t tlen)
-+static int acpm_tmu_set_data(struct acpm_handle *handle,
-+			     unsigned int acpm_chan_id, u8 type, u8 tz,
-+			     const u8 *data, size_t len)
- {
- 	union acpm_tmu_msg msg = {0};
- 	struct acpm_xfer xfer;
- 	int ret;
+ 				mid_critical: mid-critical {
+-					temperature = <105000>;
++					temperature = <115000>;
+ 					hysteresis = <2000>;
+ 					type = "critical";
+ 				};
+@@ -126,7 +126,7 @@ big_hot: big-hot {
+ 				};
  
--	if (tlen > ACPM_TMU_TX_DATA_LEN)
-+	if (len > ACPM_TMU_TX_DATA_LEN)
- 		return -EINVAL;
- 
--	msg.tx.type = ACPM_TMU_THRESHOLD;
-+	msg.tx.type = type;
- 	msg.tx.tzid = tz;
--	memcpy(msg.tx.data, temperature, tlen);
-+	memcpy(msg.tx.data, data, len);
- 
- 	acpm_set_xfer(&xfer, msg.data, ARRAY_SIZE(msg.data), acpm_chan_id,
- 		      true);
-@@ -140,6 +141,22 @@ int acpm_tmu_set_threshold(struct acpm_handle *handle,
- 	return acpm_tmu_to_linux_err(msg.rx.ret);
- }
- 
-+int acpm_tmu_set_threshold(struct acpm_handle *handle,
-+			   unsigned int acpm_chan_id, u8 tz,
-+			   const u8 temperature[8], size_t tlen)
-+{
-+	return acpm_tmu_set_data(handle, acpm_chan_id, ACPM_TMU_THRESHOLD,
-+				 tz, temperature, tlen);
-+}
-+
-+int acpm_tmu_set_hysteresis(struct acpm_handle *handle,
-+			    unsigned int acpm_chan_id, u8 tz,
-+			    const u8 hysteresis[8], size_t hlen)
-+{
-+	return acpm_tmu_set_data(handle, acpm_chan_id, ACPM_TMU_HYSTERESIS,
-+				 tz, hysteresis, hlen);
-+}
-+
- int acpm_tmu_set_interrupt_enable(struct acpm_handle *handle,
- 				  unsigned int acpm_chan_id, u8 tz, u8 inten)
- {
-diff --git a/drivers/firmware/samsung/exynos-acpm-tmu.h b/drivers/firmware/samsung/exynos-acpm-tmu.h
-index 8b89f29fda67..960bbc86afc8 100644
---- a/drivers/firmware/samsung/exynos-acpm-tmu.h
-+++ b/drivers/firmware/samsung/exynos-acpm-tmu.h
-@@ -17,6 +17,9 @@ int acpm_tmu_read_temp(struct acpm_handle *handle, unsigned int acpm_chan_id,
- int acpm_tmu_set_threshold(struct acpm_handle *handle,
- 			   unsigned int acpm_chan_id, u8 tz,
- 			   const u8 temperature[8], size_t tlen);
-+int acpm_tmu_set_hysteresis(struct acpm_handle *handle,
-+			    unsigned int acpm_chan_id, u8 tz,
-+			    const u8 hysteresis[8], size_t hlen);
- int acpm_tmu_set_interrupt_enable(struct acpm_handle *handle,
- 				  unsigned int acpm_chan_id, u8 tz, u8 inten);
- int acpm_tmu_tz_control(struct acpm_handle *handle, unsigned int acpm_chan_id,
-diff --git a/drivers/firmware/samsung/exynos-acpm.c b/drivers/firmware/samsung/exynos-acpm.c
-index 15d2f708b0c7..383b27235eb9 100644
---- a/drivers/firmware/samsung/exynos-acpm.c
-+++ b/drivers/firmware/samsung/exynos-acpm.c
-@@ -689,6 +689,7 @@ static const struct acpm_ops exynos_acpm_driver_ops = {
- 		.init = acpm_tmu_init,
- 		.read_temp = acpm_tmu_read_temp,
- 		.set_threshold = acpm_tmu_set_threshold,
-+		.set_hysteresis = acpm_tmu_set_hysteresis,
- 		.set_interrupt_enable = acpm_tmu_set_interrupt_enable,
- 		.tz_control = acpm_tmu_tz_control,
- 		.clear_tz_irq = acpm_tmu_clear_tz_irq,
-diff --git a/include/linux/firmware/samsung/exynos-acpm-protocol.h b/include/linux/firmware/samsung/exynos-acpm-protocol.h
-index c6b35c0ff300..8d4d3f5a33a8 100644
---- a/include/linux/firmware/samsung/exynos-acpm-protocol.h
-+++ b/include/linux/firmware/samsung/exynos-acpm-protocol.h
-@@ -41,6 +41,9 @@ struct acpm_tmu_ops {
- 	int (*set_threshold)(struct acpm_handle *handle,
- 			     unsigned int acpm_chan_id, u8 tz,
- 			     const u8 temperature[8], size_t tlen);
-+	int (*set_hysteresis)(struct acpm_handle *handle,
-+			      unsigned int acpm_chan_id, u8 tz,
-+			      const u8 hysteresis[8], size_t hlen);
- 	int (*set_interrupt_enable)(struct acpm_handle *handle,
- 				    unsigned int acpm_chan_id, u8 tz, u8 inten);
- 	int (*tz_control)(struct acpm_handle *handle, unsigned int acpm_chan_id,
+ 				big_critical: big-critical {
+-					temperature = <105000>;
++					temperature = <115000>;
+ 					hysteresis = <2000>;
+ 					type = "critical";
+ 				};
 
 -- 
 2.56.1.915.g69d5ec7298-goog
