@@ -2,77 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47E72606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F98F606A695
 	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 09:43:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eGvpQndE;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JOv432xR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E8gqwxhG;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCESU7aE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ZscaLgEKj6vNqV7zBNsvXjlSUuerVrZ1HooA/55p+lg=; b=eGvpQndEfPGwTI
-	ceUeWrbvTir3qxhCv5inxZ/tUd6nrVhoWiVeIA16JZ55mQZ4dFeChmbNalZyu7hFw3J5gN0rEU0qU
-	QSKtNJWrCZ9pJm5dEIxs9273BkCmCzOxdjYhxEAlhd/0dyPT2iYuzw0ETYrbGbVqMcucz2CYWj0lW
-	el5UNOs+bcOyOHdf63tRLtGLDV75fZDL0TAvnHBCkCXM6eLpGZFjQJ3eNwONV/o8NPlnkrEaxHuGA
-	Tm4cqMINjB2G3GSNg5NELoEOL7x9MWJfZKB4qT4WSOeOxPqn78iT2nic6GYJSCgy401D4JYo6s7ap
-	jVGxyPpQo5M1tiE2uOUg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=aLj5lUi5ocg5hNbhy+ReTN//w7rVCGfQZIZgRGzaFa0=; b=E8gqwxhGY81i1Ac34tx66yxklR
+	G/9QTeF4z1Hm6pBdxZSh/42nHu5xo60Q6YW1vZ7zI+tTE7fchEL564garoPOJOuQ6c2fH9TqFjJ9o
+	J9I0HYxXwx+9rgbv54BFveaYVEgrZqGYlx7vsizOH4oZ/XVQ+0kJaxoNubtf8mQn+2Ae5fQnoKptq
+	ioUE3nTgwHVeB+MzljTVDEfYpvQ0XM/PlKySLueoPLw8utYaSehc/svXFrG9BI6ckTD00Ychm0n+s
+	zV4aoxsDxW31YH4iAiqxVTNds/mQAzUhQbefcktoPiNB2Juc+fGOgARn5R74/sjVpQqiazW4sLMlH
+	x1CV70yw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVG2-0000000585o-1vgq;
+	id 1xaVG2-0000000585s-2OS8;
 	Mon, 07 Dec 2026 09:43:42 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVFz-00000005851-04Ee
+	id 1xaVG1-0000000585c-0dQq
 	for linux-arm-kernel@lists.infradead.org;
 	Mon, 07 Dec 2026 09:43:41 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 50D37C08F42;
-	Mon,  7 Dec 2026 09:43:48 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 26BCD602E2;
-	Mon,  7 Dec 2026 09:43:35 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7EFEA11EA0DEF;
-	Mon, 07 Dec 2026 10:43:30 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796636614; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=ZscaLgEKj6vNqV7zBNsvXjlSUuerVrZ1HooA/55p+lg=;
-	b=JOv432xRHc9OCwZm3usxXTa60oNuGqqv7naL2MEx1VB+bEOfwRvN0sE3/GZoPwYep3Wr/J
-	MWNnTvcFzfdtDr+qef8jzfBi6SWTi4iwpIM/RRoRochTbUR43Dnifp+WRAusejIZ6eVZpy
-	s7tHd/L+/dASbgDpgBSmQ1z2FpcVRjTvDWqDVP3d8o31F+n+aC48w2Ge6hkJ+pa3XsTO2n
-	6JXF1yl+DjrJ2jBY4XgYLtkmQctJaiHyidWIywZmjkV2PQGATiEVCH3QyR39dcpHwlwbn6
-	+rDkSZfcqVL5Mia6YYAzZALY4qj6sDN2NhehCOPOZuPDfzGO9lbQe6GPmIz8Tg==
-Message-ID: <b54314af-b76a-4793-8fa5-5e8589a62cae@bootlin.com>
-Date: Mon, 7 Dec 2026 10:43:29 +0100
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 4EBF86061F;
+	Mon,  7 Dec 2026 09:43:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 789C31F00A15;
+	Mon,  7 Dec 2026 09:43:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796636620;
+	bh=aLj5lUi5ocg5hNbhy+ReTN//w7rVCGfQZIZgRGzaFa0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LCESU7aEySzlz/EsqnC1PE8Oqzm1KiVkTKNkTLQASM6VQKwLEEW9voYkRUMyRvfgg
+	 VWZ7JvLWzgua5c19nXCJ9QhqUB9TyjH4SDxEj9gfY+GVxiTrWJooAuQjkzeESf6Pec
+	 tSghN5ahyl68OgQN4+bgwS/aVs4Mx2NrJJ1f9AZRH0Zj7NbAZBwFo6aZgShdK5wv2F
+	 aRaoa1zwL8sDNCjLX9kdVYB9O12d+j9X4sbLtN+3wkoAcWsNcjkw/FB3w8V1bMyY1s
+	 PKjF8cZLrHLEh7XDRJb71No3qA1s+BCkpvkJHXhkBwwzbUNJLri345j1WxDvzTWbAB
+	 eKezUDPTzsBJw==
+Date: Mon, 7 Dec 2026 10:43:37 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Karl Mehltretter <kmehltretter@gmail.com>
+Cc: Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
+	Nicolas Ferre <nicolas.ferre@microchip.com>, Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+	linux-pwm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] pwm: atmel: Fix arithmetic overflows for long periods
+Message-ID: <axZ1nSdytIz_DzXC@monoceros>
+References: <20261016161221.16553-1-kmehltretter@gmail.com>
+ <20261027022755.52912-1-kmehltretter@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH] arm64: dts: st: fix ethernet2 PHY reset deassert delay on
- stm32mp257f-ev1
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Christophe Roullier <christophe.roullier@foss.st.com>,
- Marek Vasut <marex@denx.de>, Andrew Lunn <andrew@lunn.ch>
-Cc: thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261206085434.77855-1-maxime.chevallier@bootlin.com>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261206085434.77855-1-maxime.chevallier@bootlin.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_014339_217601_027FDBA3 
-X-CRM114-Status: GOOD (  17.67  )
-X-Spam-Score: -2.1 (--)
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="4qrjm3evmwouozed"
+Content-Disposition: inline
+In-Reply-To: <20261027022755.52912-1-kmehltretter@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,46 +71,237 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
+--4qrjm3evmwouozed
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v3] pwm: atmel: Fix arithmetic overflows for long periods
+MIME-Version: 1.0
 
-On 12/6/26 09:54, Maxime Chevallier wrote:
-> The 2 network interfaces on the stm32mp257f EV1 devkit have the same
-> characteristics. It's the same kind of MAC, and the same Realtek
-> RTL8211F PHY is used.
-> 
-> However ethernet1's PHY has a reset deassert delay of 80ms, whereas the
-> one on ethernet2 has only 300 microseconds, which is way too short.
-> The PHY needs more time to come out of reset.
-> 
-> This causes some bad register values to be read at PHY bringup,
-> especially the PHY capabilities appear corrupted.
-> 
-> ethernet2's PHY reports 1000BaseX support, and no EEE available, whereas
-> it can do EEE but can't do fiber.
-> 
-> Bump the deassert delay to 80ms, like on ethernet1.
-> 
-> The value comes purely from the ethernet1 configuration, not from
-> datasheets. Looking at other DT files for boards with a similar PHY,
-> it's always in the order of 50 to 100ms, so this sounds about right and
-> is enough to get reliable readings from the PHY after reset.
-> 
-> This has been found while trying to test EEE on stm32mp2 while
-> implementing kselftests for this feature.
+On Tue, Oct 27, 2026 at 03:27:55AM +0100, Karl Mehltretter wrote:
+> atmel_pwm_calculate_cprd_and_pres() first multiplies the requested
+> period by the clock rate in a u64 and only then divides by
+> NSEC_PER_SEC. The product can overflow even when the quotient and the
+> resulting hardware configuration are representable.
+>=20
+> For example, at 12 MHz a 1600 s period has 19.2 billion clock cycles
+> and fits with prescaler 3, but the intermediate product exceeds U64_MAX.
+> It wraps and the driver programs a period of about 62.8 s instead. This
+> remains broken after changing fls() to fls64(). The duty-cycle
+> calculation has the same overflow.
+>=20
+> Use mul_u64_u64_div_u64() for both conversions and use fls64() when
+> deriving the prescaler. The multiply/divide result cannot overflow if
+> the clock rate is at most NSEC_PER_SEC, so hold the clock rate exclusive
+> and validate it at probe time.
+>=20
+> The reverse conversion in atmel_pwm_get_state() can overflow too: it
+> multiplies CPRD or CDTY by NSEC_PER_SEC and then shifts the u64 by the
+> prescaler. Convert the scaled clock ticks with the overflow-safe,
+> round-up helper instead. Explicitly saturate values that cannot be
+> represented by the u64 nanosecond API, rather than relying on the
+> architecture-specific helper's quotient-overflow behaviour.
 
-Reviewed-by: Kory Maincent <kory.maincent@bootlin.com>
+The commit log is too detailed IMHO.=20
+=20
+> Fixes: a9d887dc1c60 ("pwm: Convert period and duty cycle to u64")
+> Cc: stable@vger.kernel.org
+> Reported-by: Uwe Kleine-K=F6nig <ukleinek@kernel.org>
+> Link: https://lore.kernel.org/r/atnHHaOwTkI78_tc@monoceros
+> Suggested-by: Uwe Kleine-K=F6nig <ukleinek@kernel.org>
+> Assisted-by: LLM
+> Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+> ---
+> Changes in v3:
+> - Use mul_u64_u64_div_u64() for the period conversion as suggested by
+>   Uwe, and for the analogous duty-cycle conversion.
+> - Fix the corresponding overflow in the get_state() conversion and
+>   explicitly saturate results that cannot be represented in nanoseconds.
+> - Hold the clock rate exclusive and validate the rate bound required by
+>   the arithmetic.
+> - Rebase onto v7.3-rc7.
+>=20
+> Testing:
+> - Built an ARM zImage with clang 22.1.8 and W=3D1.
+> - Passed 14 host boundary tests, 53 oracle-checked SAM9X75 QEMU boots,
+>   and all 20 PWM device-model qtests.
+> - Passed 89/89 checks on a physical SAM9X75, including overflow cases.
+>   A 69.175-second period measured 69.210 seconds between interrupts; no
+>   kernel errors were found.
+>=20
+>  drivers/pwm/pwm-atmel.c | 46 +++++++++++++++++++++++++++++------------
+>  1 file changed, 33 insertions(+), 13 deletions(-)
+>=20
+> diff --git a/drivers/pwm/pwm-atmel.c b/drivers/pwm/pwm-atmel.c
+> index 86918523d8..db7a14c66a 100644
+> --- a/drivers/pwm/pwm-atmel.c
+> +++ b/drivers/pwm/pwm-atmel.c
+> @@ -23,6 +23,7 @@
+>  #include <linux/delay.h>
+>  #include <linux/err.h>
+>  #include <linux/io.h>
+> +#include <linux/math64.h>
+>  #include <linux/module.h>
+>  #include <linux/of.h>
+>  #include <linux/platform_device.h>
+> @@ -183,19 +184,18 @@ static int atmel_pwm_calculate_cprd_and_pres(struct=
+ pwm_chip *chip,
+>  					     unsigned long *cprd, u32 *pres)
+>  {
+>  	struct atmel_pwm_chip *atmel_pwm =3D to_atmel_pwm_chip(chip);
+> -	unsigned long long cycles =3D state->period;
+> +	unsigned long long cycles;
 
-Thank you!
--- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
+I suggest to make cycles u64 to match the return value of
+mul_u64_u64_div_u64().
 
+>  	int shift;
+> =20
+>  	/* Calculate the period cycles and prescale value */
+> -	cycles *=3D clkrate;
+> -	do_div(cycles, NSEC_PER_SEC);
+> +	cycles =3D mul_u64_u64_div_u64(state->period, clkrate, NSEC_PER_SEC);
+> =20
+>  	/*
+>  	 * The register for the period length is cfg.period_bits bits wide.
+>  	 * So for each bit the number of clock cycles is wider divide the input
+>  	 * clock frequency by two using pres and shift cprd accordingly.
+>  	 */
+> -	shift =3D fls(cycles) - atmel_pwm->data->cfg.period_bits;
+> +	shift =3D fls64(cycles) - atmel_pwm->data->cfg.period_bits;
+> =20
+>  	if (shift > PWM_MAX_PRES) {
+>  		dev_err(pwmchip_parent(chip), "pres exceeds the maximum value\n");
+> @@ -218,12 +218,23 @@ static void atmel_pwm_calculate_cdty(const struct p=
+wm_state *state,
+>  {
+>  	unsigned long long cycles =3D state->duty_cycle;
+> =20
+> -	cycles *=3D clkrate;
+> -	do_div(cycles, NSEC_PER_SEC);
+> +	cycles =3D mul_u64_u64_div_u64(cycles, clkrate, NSEC_PER_SEC);
+>  	cycles >>=3D pres;
+
+To make this match the calculation above, please make this
+
+	u64 cycles;
+
+	cycles =3D mul_u64_u64_div_u64(state->duty_cycle, clkrate, NSEC_PER_SEC);
+
+> +
+>  	*cdty =3D cprd - cycles;
+>  }
+> =20
+> +static u64 atmel_pwm_ticks_to_ns(u64 ticks, unsigned long rate)
+> +{
+> +	u64 max_ticks;
+> +
+> +	max_ticks =3D mul_u64_u64_div_u64(U64_MAX, rate, NSEC_PER_SEC);
+> +	if (ticks > max_ticks)
+> +		return U64_MAX;
+
+I agree to David's feedback here that max_ticks should be calculated
+only once.
+
+> +
+> +	return mul_u64_u64_div_u64_roundup(ticks, NSEC_PER_SEC, rate);
+> +}
+> +
+>  static void atmel_pwm_update_cdty(struct pwm_chip *chip, struct pwm_devi=
+ce *pwm,
+>  				  unsigned long cdty)
+>  {
+> @@ -352,24 +363,22 @@ static int atmel_pwm_get_state(struct pwm_chip *chi=
+p, struct pwm_device *pwm,
+>  	if (sr & (1 << pwm->hwpwm)) {
+>  		unsigned long rate =3D clk_get_rate(atmel_pwm->clk);
+>  		u32 cdty, cprd, pres;
+> -		u64 tmp;
+> +		u64 ticks;
+> =20
+>  		pres =3D cmr & PWM_CMR_CPRE_MSK;
+> =20
+>  		cprd =3D atmel_pwm_ch_readl(atmel_pwm, pwm->hwpwm,
+>  					  atmel_pwm->data->regs.period);
+> -		tmp =3D (u64)cprd * NSEC_PER_SEC;
+> -		tmp <<=3D pres;
+> -		state->period =3D DIV64_U64_ROUND_UP(tmp, rate);
+> +		ticks =3D (u64)cprd << pres;
+> +		state->period =3D atmel_pwm_ticks_to_ns(ticks, rate);
+> =20
+>  		/* Wait for an updated duty_cycle queued in hardware */
+>  		atmel_pwm_wait_nonpending(atmel_pwm, pwm->hwpwm);
+> =20
+>  		cdty =3D atmel_pwm_ch_readl(atmel_pwm, pwm->hwpwm,
+>  					  atmel_pwm->data->regs.duty);
+> -		tmp =3D (u64)(cprd - cdty) * NSEC_PER_SEC;
+> -		tmp <<=3D pres;
+> -		state->duty_cycle =3D DIV64_U64_ROUND_UP(tmp, rate);
+> +		ticks =3D (u64)(cprd - cdty) << pres;
+> +		state->duty_cycle =3D atmel_pwm_ticks_to_ns(ticks, rate);
+> =20
+>  		state->enabled =3D true;
+>  	} else {
+> @@ -487,6 +496,7 @@ static int atmel_pwm_probe(struct platform_device *pd=
+ev)
+>  {
+>  	struct atmel_pwm_chip *atmel_pwm;
+>  	struct pwm_chip *chip;
+> +	unsigned long rate;
+>  	int ret;
+> =20
+>  	chip =3D devm_pwmchip_alloc(&pdev->dev, 4, sizeof(*atmel_pwm));
+> @@ -507,6 +517,16 @@ static int atmel_pwm_probe(struct platform_device *p=
+dev)
+>  		return dev_err_probe(&pdev->dev, PTR_ERR(atmel_pwm->clk),
+>  				     "failed to get prepared PWM clock\n");
+> =20
+> +	ret =3D devm_clk_rate_exclusive_get(&pdev->dev, atmel_pwm->clk);
+> +	if (ret)
+> +		return dev_err_probe(&pdev->dev, ret,
+> +				     "failed to get exclusive PWM clock rate\n");
+> +
+> +	rate =3D clk_get_rate(atmel_pwm->clk);
+> +	if (!rate || rate > NSEC_PER_SEC)
+> +		return dev_err_probe(&pdev->dev, -EINVAL,
+> +				     "invalid PWM clock rate %lu Hz\n", rate);
+> +
+
+Store rate in atmel_pwm_chip. This also has the advantage that
+clk_get_rate() currently is the only sleeping function call in .apply()
+(unless I missed something, I only skimmed quickly) allowing to set
+chip->atomic.
+
+Also note that you should call clk_get_rate() only on an enabled clock.
+
+With all these addtions the patch probably needs splitting.
+
+Best regards
+Uwe
+
+--4qrjm3evmwouozed
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsWf8YACgkQj4D7WH0S
+/k7VKgf/SIaKhsCb2w8bhh5olzZmEhI/fxlurHTK/yXzkLQQzttFl3i0X6vk+T0j
+wigrfxhnNtedSClPRo50slNjLDvD4cODG7WhzH134hQWh/HtI34X6CM8HK0GYnZr
+vsbloWkDnPDr41zOh6xBQij9wo5rN07BEty5swBpG+DYwpLSmpZD88EgMPDtDsK3
++PbaKv+nm5jiyw11HwLlS6jNK5K5TMGHqV+Xfz27jTzjTYJqs/Lq8W8jBa9RwVle
+UVWu/BVzeG2cxgEfaVgcGd51ujxI4WXxOTnnI7xWCUTk/SAb+GOGmLR+SdElGD9S
+ioSGQHJZ/vSgl9jD0yXFONoBjRC2zA==
+=sYsP
+-----END PGP SIGNATURE-----
+
+--4qrjm3evmwouozed--
 
