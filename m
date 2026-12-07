@@ -2,105 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0916606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 15:42:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63028606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 15:42:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tclCDNUs;
-	dkim=pass (2048-bit key) header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=JKXEUm31
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NvodEjfm;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BYYxbeVz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=vVut2unLgAx07kgKHS85raczb7qEREdo2/z+BNJ4gK0=; b=tclCDNUsTc6kTG
-	frD9YUJARu2ogRvdfR9UpJDnZeGDs+siro5li6RecNsQHJdsUNM/wXojzGG20Og364lkgDp15MB/G
-	/O+NIW8pFstWDeZP8NK9ANQDfSniiyf0Pq0gP6W3F/ZjT7XXRgEzt0tOtSSGMAQfuavd81umK9nHy
-	X5qoxP3wWpgJbKpqFzKgejfmYduqwz1yrp+nu+pqoH+1CVgvjg7H6/ACUCpI82tTm731ziHxcyUb+
-	J15InmBwBQ6vwVo8/4JtzaV8dgAOadZeQt7//VBhf7D72GjMMtq4qV3i/8j76BmW7WZhtCxpUjiLM
-	cMW638l1Xl22KzPlhKTg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=; b=NvodEjfmkRJyepMteeP/GnrCz8
+	SM1QLBy/7wH96HqkTdJFFEAUs/v+Kz261WHMulceoMm4v4N16XMsGfS/OEf0iOR5rErrQjoIFtE7D
+	hGV+5To+YsZkfC6vnWjQXDVOAscLkGW2J34EGRyh6NOHSrhLJ3qjpdpph0GS6RPqA+3fCKweTAKjK
+	zGhwzo2n1Cstvph/uu6+bX5xdh3z1O/45UG6xWJYNkKAbenP31gGXRkTbuF4w+JHHUxwcO9V7UVXC
+	UOOdI4CGBaEuC77pxL1lHGe2NWAEDZdNUyY/NgYW93MxBxDqA6yGRAnXdZ1aBUo3GSjVhts49H++2
+	Gb/jfD/A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaarA-00000006GIZ-3KqL;
-	Mon, 07 Dec 2026 15:42:24 +0000
-Received: from mail-ej1-x633.google.com ([2a00:1450:4864:20::633])
+	id 1xaarU-00000006GQv-0qoO;
+	Mon, 07 Dec 2026 15:42:44 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaar8-00000006GHo-1rSt
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 15:42:23 +0000
-Received: by mail-ej1-x633.google.com with SMTP id a640c23a62f3a-c52748f6330so372261966b.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 07:42:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pardini.net; s=google; t=1796658140; x=1797262940; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vVut2unLgAx07kgKHS85raczb7qEREdo2/z+BNJ4gK0=;
-        b=JKXEUm31tC0UcqFDfnfYOwmuKDr3vDzUW7+fq1of/OsXJuXfq8ORnNP+FmFeGO74iZ
-         EPS/StfpQQOtqsddc1lbcPlhPrO+HHbJVFM08rbUupZsZVXO6uUlYyLhIb1XpaBd6im1
-         6Jb2MuFKIaXQbeMoff3ZjqvPwB8GNNn2RQwmghJl05qGTX9D7f96It/ka4jqJs5C/MP6
-         IpcgDuiq//eoexKP+g1TPnBs86arruBuJbEkiVcsjT2T0x0ufBlCErYXz7Z2Yzi5x/1l
-         y0YwLYcQb3Lxh9fM7bDIYYYjogxbIpyMAliwiAMZuF5DtjthWX8XMcNb/gq0kJo4Rr8a
-         dnpA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796658140; x=1797262940;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vVut2unLgAx07kgKHS85raczb7qEREdo2/z+BNJ4gK0=;
-        b=AK9m1bZT1WDO7exvrjmwayDgkEWhgHJlPJPL0jYt3SlySOQQIVjjQuGwBs1d9y+MpF
-         6lDGzzpMzNCiQBQEcTwber6+f4zVJVLYk3S4kgXe8+bEEQ9tkOhJSv66rFp4qqMmlDah
-         qkvCU2h2o7Rjp33GrEhWsQ4OjU6ZfHRrQAjNqaYtWybcIhcBQ/KsRb2jvxzsOHtsqCv9
-         gWQooCwLliI30U4Iws7LvQwmpS5in8M38V0SI2A5O7Wa0UOr5YaTASgIVrCwwjLe067h
-         /TgPU4q1XYv/chWo72nIz+BUGAn/uokY0zVvng15jFUWYzmFLH2CVoQC+PXebdFDrP9F
-         hkSw==
-X-Forwarded-Encrypted: i=1; AL+hErEbQIHeKAqp7UfLVWuYC5bzq0oUzAJu+Zc32j4j9udZJGRPfhPmHPiioKFB52ssTF4k2ddbEKhTMcdPq7JYrtaC@lists.infradead.org
-X-Gm-Message-State: APuU4Z9r8xLe1nYoTc2eDy5y9dNA5EiQ04SWcAXk3SyaMHXEp2au07qM
-	PaTrB+RaGza/EGgymYHMXBHhyFJiodDsOb/vzBe1PHhjN7cNwlQ62hU1DuKvAhrEUA==
-X-Gm-Gg: AZFdTZdmnNXgDH38DJRst55U2stLjAE3GjBSZ27ndTOtsj9eNMyGPZyOHOrKNH3vkAF
-	yfV0PFAC5ogE85ZJBDOUj1RNFd/hMRi/ZqnxCES7l5u0cXwrWyPfO5599a5GwX7+3RSobusfgU6
-	z88dwKVlbWcdmboDmniuwQMnbQlq/e4X1WhpOlm4I8gtowduWlNCPPpqMPk58cG7nDkbND0QJ9x
-	F9UtG7T9WkY0JYVUfAOABORzgBbUGa08O7kJSahSscdagyy5aqnijy0ZaYz/eefvIKVt+Wh1h7o
-	k7Uzi1VAARtAO8qP2TTBm2MVTGqJJUBBDGW6IFjUSesBc60sAYxHhdJu/p3+IxsnLovfHlEuVt/
-	8dvonPpOGKY/gtIcHdEoo1DrSpDtr3CTxbUI4syrmc0NdHKm3kiE02QEiBi7SRDRyrPH2wbU+kP
-	aHsXrjzwocZa/bJLjWXKyIFiVHeKZu2kNVOvde8B5U12rAoc/InoyjJErJKKsezsvK/Rdu7gWc7
-	bCQFhsRgu3j9uVcan2kAviiUZ/U+tnaKlmGhH+6PVckfGZ0RI9axvpvsp5+D06VR5QW7LupD69a
-	YJG78IVksF6VULMF7XzS7pNK94w9j/6a0ckFwCmfmk1Y+fKFMcJhGUnoV7LDsXrSZSsYgKUU8Gs
-	IJwFGYneHh7zGPtummOQBtkik5Ja7SQjSbvo8py+62K3oz7tUAi6GS9lQBCcLLVufqWWiUocRvB
-	i/
-X-Received: by 2002:a17:907:3ea1:b0:c41:21ef:26ef with SMTP id a640c23a62f3a-c5262204ddemr647915166b.20.1796658140552;
-        Mon, 07 Dec 2026 07:42:20 -0800 (PST)
-Received: from ?IPV6:2a02:a466:4d7a:0:414c:d22b:ed46:6cc1? (2a02-a466-4d7a-0-414c-d22b-ed46-6cc1.fixed6.kpn.net. [2a02:a466:4d7a:0:414c:d22b:ed46:6cc1])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b64e0fcsm428765566b.82.2026.12.07.07.42.19
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 07:42:20 -0800 (PST)
-Message-ID: <0543a8a1-b303-4268-8545-5fb0494b7f12@pardini.net>
-Date: Mon, 7 Dec 2026 16:42:19 +0100
+	id 1xaarT-00000006GQO-0Uiv;
+	Mon, 07 Dec 2026 15:42:43 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 64BC961D7E;
+	Mon,  7 Dec 2026 15:42:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 770FA1F00A14;
+	Mon,  7 Dec 2026 15:42:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796658162;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=BYYxbeVz5z5WSgCGfZrmR/mFAlQ9hkQ5PxdTU/plC+YYYTWUdNArI4g6X/Mt3JrnX
+	 PveOUzxucNxcH4OItevtwEHc6QNDzltpUwgDMu8UJbVDvikLD07QbsWaGNqkDt5dU0
+	 WpLlDajS6ccddsQH4zgv6lYAgZHoh6rEJuVw+BkX0v3y5p82dlWVGUFeycCfxKvMK2
+	 FT6PT8rEkIaAk1TVGpHJMaOEAx+orwKKLl/tBwjq0nW+Yv1TD8ykAMuEbBDgIipd4I
+	 8ZMnnyIkQAd89HVQmEBNyBKPPw0mEmxYc/Kn/NAqr+3kk9hwYM2uhSgpeo4JJ/xtxU
+	 NhG2W2UXhjq4g==
+From: netdev-bot+sinfo@kernel.org
+To: Alex Guo <alexguo1023@gmail.com>
+Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH net] net: ethernet: mtk_eth_soc: Free netdevs when
+ mtk_add_mac() fails
+Date: Mon, 07 Dec 2026 15:42:41 +0000
+Message-ID: <179665816101.3307.1413806507894542677@kernel.org>
+In-Reply-To: <179665778498.1183099.8246812044237467973@gmail.com>
+References: <179665778498.1183099.8246812044237467973@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/4] arm64: dts: rockchip: Add Mixtile Blade 3
-To: Shawn Lin <shawn.lin@rock-chips.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- Kevin Zhuang <kevin.zhuang@focalcrest.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>
-References: <20261206-rk3588-mixtile-blade3-v1-0-49e5e73f3968@pardini.net>
- <20261206-rk3588-mixtile-blade3-v1-3-49e5e73f3968@pardini.net>
- <90471fd0-37eb-4d5f-ae81-297077ef5db5@rock-chips.com>
-Content-Language: en-US
-From: Ricardo Pardini <ricardo@pardini.net>
-In-Reply-To: <90471fd0-37eb-4d5f-ae81-297077ef5db5@rock-chips.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_074222_533744_CE83BEB4 
-X-CRM114-Status: GOOD (  17.51  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,73 +73,37 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Shawn, thanks for the review.
+Hi!
 
-On 07/12/2026 10:41, Shawn Lin wrote:
-> 在 2026/12/07 星期一 1:38, Ricardo Pardini via B4 Relay 写道:
->> From: Ricardo Pardini <ricardo@pardini.net>
-> ...
->> +
->> +&sdhci {
->> +    bus-width = <8>;
->> +    no-sd;
->> +    no-sdio;
->> +    non-removable;
->> +    mmc-hs200-1_8v;
-> 
-> This is redundant, as the sdhci driver already reads the supported bus
-> speeds from the capability register, except for HS400.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Indeed; this was meant as a "HS400 doesn't work" marker from a while ago. 
-I forgot about it until your review.
-The vendor kernel (6.1-rkr7.2) works with HS400.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-So I investigated a bit; in the vendor kernel, Yifeng Zhao (in ed08d01ec6a94) 
-changed the RK3588 HS400 TX DLL tap from 0xA to 0x9. 
-That was only a few months before the mainline port, which has 0xA to this day.
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-I've just tested, and on Blade 3, HS400 works fine with 0x9 in mainline.
-Unfortunately, the driver ignores rockchip,txclk-tapnum DT property for HS400.
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-Do you think I should submit a separate mmc series for those (0x9 by default,
-allow for DT override)? I suspect it might help with other boards too, eg,
-Armbian has downgrade-to-HS200 patches for Rock 5B and ITX, and I think
-Sebastian/Collabora has the same (added him to Cc: here).
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-Either way, I'll drop the mmc-hs200-1_8v from v2.
-
-> 
->> +    status = "okay";
->> +};
->> +
->> +&sdmmc {
->> +    broken-cd;
-> 
-> no detect pin?
-> 
-Me and Kevin Zhuang spent some time on it, as I knew you'd ask. 
-I tried to explain it on the cover page:
-
-  The microSD slot uses broken-cd (polling) and no cd-gpios. The
-  socket's card detect is a separate mechanical spring contact, and it's
-  unreliable. The SDMMC_DET_L wiring itself is fine (GPIO0_A4, external
-  100K pull-up, [1] page 24).
-
-Would you rather I added a comment to the DT, or to the DT commit message? 
-
-We've also considered including the cd-gpios + pinctrl _together_ with
-broken-cd, but that seemed strange (and the driver would ignore cd-gpios
-if broken-cd is set).
-
-Thanks again for the review,
-Ricardo
-
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
 
