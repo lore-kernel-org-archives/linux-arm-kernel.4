@@ -2,99 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98EC8606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 21:41:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E194D606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 21:42:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ot7goQr4;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b03NDTJo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R/FndWr5;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pACHQOCG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+Rg7qlg2dZ85UzefSoAHS3I6rvcKaygkk1hiBP8qjZg=; b=ot7goQr4nywe+9/xwA0txVOJwC
-	IUOtiz2O92hbQdOEbAKfbEe3Qjs3vOjxlF2bIBeXNyX1QZeC4ox0ZRlRgcqkwXgxH/POmK7yyuL2M
-	of88YbYYEAQ9znHybdAwtZwMpInuexDnndZd03CldsHLr9wzSZ8qm1PK7GE1gIAZQseSkKJi8tWJp
-	hwNFAF2/RtOjt6FuY3a94PBIORSb/tmuu+A0y8Ke0MQk/1hsxSmgHBw1GGQHQvzyVPFDwDnARZN6e
-	cUnZFmqAVqyg+xSV6ko6w93GVhdO9Wc4dexYFlyXYD4xHNmJTp5Qz4Op3sV8XMj5OsU/bouurULZX
-	YY3vrcZQ==;
+	bh=W9IfXNLB3m+dEFu6ocMZ+yJVRf4y84326QtVhoQ9kOc=; b=R/FndWr5qDU3TJifUPcpTrSFmW
+	ZiShR1Tai45TuE9HcDXrZDRz630aemI9qfCt3xQhJb2crvTOx6JzYmNKbD9a4Eva6yweums3xAiNB
+	LIbTR/qAV1fjtlFXdCVB2rXfBl3PHAx6xdlQNDCiTjKyeBIO8ay5LF0mNPvFFGjFLALJcXzGBF9fY
+	oXhlZAF/NPnLfxdXALnOODtHL+SqhOjAA/tB0265SV1oJzo8hfQXNmpTigQBqECzqPh7YEaNGVVv6
+	ekDoxgPswbn7Wj7Gp6tAiVtOeIFc+z/iV6IJgNF0Tfn3j+vswKvizfuaBKINK30Nf/XQF0UdRYt+m
+	3iy9lzhA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagSV-00000007VB7-08DV;
-	Mon, 07 Dec 2026 21:41:19 +0000
-Received: from mail-dl1-x122f.google.com ([2607:f8b0:4864:20::122f])
+	id 1xagTQ-00000007VSp-2X54;
+	Mon, 07 Dec 2026 21:42:16 +0000
+Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagSR-00000007VAF-09DN
+	id 1xagTN-00000007VQK-1HpQ
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 21:41:18 +0000
-Received: by mail-dl1-x122f.google.com with SMTP id a92af1059eb24-1a3c08d6928so5625273c88.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 13:41:12 -0800 (PST)
+	Mon, 07 Dec 2026 21:42:15 +0000
+Received: by mail-wm1-x329.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so26870015e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 13:42:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796679672; x=1797284472; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+Rg7qlg2dZ85UzefSoAHS3I6rvcKaygkk1hiBP8qjZg=;
-        b=b03NDTJo6Ev9RjI09ItWkJxXlNSgW+Mo4mt9odBMDcUNCq1EDqX1JrEcwgzGhXaBSB
-         wFGVEKBj6C03MkvPxedPtMg8XvRpHAe9ijCbA3njOayD/SBzpcxZW125NvhH+AafHqg2
-         Hgf+PF6uniavm0pARm0iOts1hubOzXcWpm1IsVk8T3AuDD2h5Qgz0rnLPOOkHleEwRb0
-         wnlY58Z4uRhsAVCPEN3YwIIOPWUcfXMDDLygH7L+kLmwpO5NN7x1ChwsDDxBY4/ujyh1
-         ix5TgH8MMgr0cCk0LEnRvW0DPto9J6TLf+7LOw+qH8UIrITLxBFHZFbJMXIm/A2dPB+4
-         YhhA==
+        d=gmail.com; s=20260707; t=1796679730; x=1797284530; darn=lists.infradead.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=W9IfXNLB3m+dEFu6ocMZ+yJVRf4y84326QtVhoQ9kOc=;
+        b=pACHQOCGfoe9BZ9sFo23N4B+JRM0tSUA5EpgjRM6vbYhI7dYZL9zIvzSl/s65A9D9Q
+         md5TEd90tQcMm0AvB0p142A5mixBCnF7cT0EbDqNN7y4N/3bm98V5bcJDEllSxjxPhGq
+         ttw3c0TKAruLuFKktJ+c/yko41wiq0pZ1ITCijdCE1SgUF5vx6S+pPJi2x7v83uwIpBE
+         dOyAjF5ssf6jRLQK0dw5seoEIBGzyRlvZ6k3esbeZZreDlagh92Ps2dhT08j8C94vyGj
+         1Ug5aRgc/PtY9sv48XIezSkfK3KbfgUKP+b5GjGnaeHKqJwRR9Fan0cpBFePCBzlCvE/
+         DHbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796679672; x=1797284472;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+Rg7qlg2dZ85UzefSoAHS3I6rvcKaygkk1hiBP8qjZg=;
-        b=ELKTwQYH+30VXuxYhCuYKJgNnuLtzJNuU509CHEtMUxcy2hP3VM6Y3z9qGBVhjXqKe
-         oM1WA3tOpCs/14fsu+zS2qE7aPis4pR+5obgduKQzU8C0GHnLnsZcUeAGuxqazw+m4Bd
-         jc5sGgEZVPrs3iobdQX63mkxdXHlneTtorgJHz2ESFLHXoaeCA/q/eF7QenmTePWc0lB
-         xNiwaGdlle5W2Ebk3RjYmus+cJvfM7hgB9epIMur2bYU9iEhgQU5n58kWm2aW3cFiSA7
-         XyBNsD76UjmzdQ08dipa7MIXEC2HyvyzqTfRwqddgeKrnx7UMygYZucBWI5wU/p86wcL
-         Q8cw==
-X-Forwarded-Encrypted: i=1; AL+hErEOPTIKnWBLVtFzu8mB7kCKRynohgurWhPc70n1qAo8uRMpBEMWSjok6gq+/3pTZtu9IT+48JjdMX+DKqV70nGx@lists.infradead.org
-X-Gm-Message-State: APuU4Z8RUVcIrI5mFn/bRgKRXLZcfSBohmgRkYo8PqqLQ8CZZxY859dy
-	eE7FcCRrWqcmRAR1sMJowNOsIpw6MSLfkwgITox++UDP8uH5z2+GyT2/
-X-Gm-Gg: AZFdTZdi4Y11+vZCfk/wEWU+bqmcPvmgy+cjSTWrKfkIAhDew/XyN/HN01VIvFSKSbr
-	Y6x/Ior8omfMgwxjRlZkjWjZKh0DZMj1bGRXk4ExZo5DG6/FVm9yoxJOhgcXsAaCus5Ky9I2VGg
-	BiaWPH4eEZcGo3zScAPLeYiRNgQXiBxPBVhlYkoxeWRhgR5EoFwueMGWzdFox40QqJQ3MVsNIF0
-	pr9V8u5GsHboU/ens9tHHXVU9VF/l18N7WVq7G87XP+KMKEy5FztwbMMThT0s6NTSvTogUljP+/
-	q9NE2aWzJG5L3y+xy29vUTPePXTwFxbDE2P/SuKJYTfImejhJTsbhIrqkJa6y2ba+dxNvpWxctI
-	WYMde8Uxpxg1OiLrJa0657V/An9yIgTWD1GjeWFWYtcshCqXkbPe+oGrMImmT3fUjZCU81Ec1ul
-	shldFMbV45jcndcEUIzxvHNRfEo7HVUNL8kd/4XHrEm0+J3cD55EC4suVgnz4F6lhdIVKaq6tzH
-	w/t1so/Fp+GzXV/TpUzafcLTDsq1EONZyqzf4xr/WUNkLQMzI5o0cLqwnuCeddXsRqSS6xj/7TI
-	hQEckdqBwZZyQ65tjutXBkksUhKa91ilELbT06XgWEHKi9Bxu4rj85cBjUcQIQ==
-X-Received: by 2002:a05:701b:2704:b0:151:2e62:fe6d with SMTP id a92af1059eb24-1b5d7125d62mr11916618c88.22.1796679671509;
-        Mon, 07 Dec 2026 13:41:11 -0800 (PST)
-Received: from shaunak ([103.174.30.139])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642de41sm34651803c88.3.2026.12.07.13.41.06
+        d=1e100.net; s=20260707; t=1796679730; x=1797284530;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=W9IfXNLB3m+dEFu6ocMZ+yJVRf4y84326QtVhoQ9kOc=;
+        b=YXlflMRsqmXm22nxkCDs3WMnOqBzjjIMsGhQQPgNcqdIBLpDgQvKVxnP8qR6V+Al/h
+         q4h0h/l4aIPAvfRp1J2jwvEKvHip7XnHnLacDp0q+wLOWlSU5TSBBZPJU1r8n4cf34NC
+         YXke/7c+yQvdIMVN3uThRcvJeVzN/8lPtncq4F+J0hzefxLFdhnlrv68rgjZUWzccMyd
+         u68vZ/eyF8YKnlxe4Zf3ZlZ7iPeYHMKgAR5vzPdykObB8GFAYY+ySTEsyv265yt8Lb8p
+         kR8YwE96dCkn0oiI67269SwLW7GR3peya0IWxZrhrbb+3Mnwm3E2/AunX75x6+zhiJ+6
+         SdOA==
+X-Forwarded-Encrypted: i=1; AL+hErHhh+AxkzKX6IWvQXDTT+PeZo1klx7r6tMetTyNLhJhMnqrWrejPn+rjCAa2K+7Avr2ZrJbTx4gw1lf2CuIhAf+@lists.infradead.org
+X-Gm-Message-State: APuU4Z/Hiwtn0CP2roCswztGt4Vj9d87GiR/yzbA6+gMI7szhzIxqV1Z
+	qS/qiN0aSdXDj6+9544We3kNP61kKxEubIzGQsojKromA3Ld8/WCm+mi
+X-Gm-Gg: AZFdTZca+Hhz48wAf6lh1JQAc7GjGBQegxe8ekzwYXgx1ufbgo24GKDkwdr0re5Fi16
+	oECc8h02QS/UU+56svh1GU4eI0PifriYv2HdSuVo1Xy5PrpgiBe286UeI4KRSdaglvx43IYtvAr
+	UTiK2uUI1z6+1Ljiwd5LhdvoAxvNFqRrA8AIw4EOmJbOMSp9mdwoWg5L4KVQL35E/eeJOku4Z7D
+	owszQWEFcWdTCBI9hmI6DydmIzzRI7maFpnOiC9NlCeCZbQfBhbMrK+Q9Wv17zNoEYQm0E7OPL4
+	zHQ2XmCI/XGazVFjhi9OHGE/Ga7Oj3LRs+wpm/EJ5dUkT0EKULNbE/l0TtvPd2wzd2Ih6MZyOsI
+	MwMTN0AdzTDJlbLR7jo0PDSb9DVP4px7YcjD7WCE2NnTOS26EnxB9cjOPj/VdSs98zTPRYkkZ8v
+	jcxWWrkKCuS+ZUYsjvTMBuv9L+qBaEIUOPheDPmgZ7xZoF1pNirShjjOs0pvxHCGlv6UTwdTFof
+	sTVX7A1mavHfPru8DWS8P7Q1Z2k5OCKxUHstVeTWmIonLQPVZu4qapXbWxFUOFBZJqcXxJMdiIV
+	SjCjlavueFDfbSxsha5aUkMrH0+iJrSY+jKjQj3jM05uLAfElEu0wm+00QI6lnMXzJ0BWqGZ
+X-Received: by 2002:a05:600c:4f84:b0:4bb:6752:8400 with SMTP id 5b1f17b1804b1-4bbeb8d0df0mr247441775e9.17.1796679730368;
+        Mon, 07 Dec 2026 13:42:10 -0800 (PST)
+Received: from [192.168.1.100] ([2a00:1370:81aa:2314:1396:2b87:c9e9:eea6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c3b1easm19507385e9.10.2026.12.07.13.42.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:41:11 -0800 (PST)
-From: Shaunak Datar <shaunakkdatar@gmail.com>
-To: lee@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: nicolas.ferre@microchip.com,
-	alexandre.belloni@bootlin.com,
-	claudiu.beznea@tuxon.dev,
-	devicetree@vger.kernel.org,
-	mfd@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	Shaunak Datar <shaunakkdatar@gmail.com>
-Subject: [PATCH v2] dt-bindings: mfd: atmel,at91sam9260-smc: Convert to DT schema
-Date: Tue,  8 Dec 2026 03:09:50 +0530
-Message-ID: <20261207213950.415419-1-shaunakkdatar@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        Mon, 07 Dec 2026 13:42:09 -0800 (PST)
+From: Alexander Letuchiy <asalde.le1@gmail.com>
+Date: Tue, 08 Dec 2026 00:42:04 +0300
+Subject: [PATCH] clk: mediatek: Fix memory leak in mtk_clk_register_mux()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-clk-mtk-mux-leak-v1-1-9ae8484523f8@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwNz3eScbN3cEiAurdDNSU3M1rVMNDAyMjAwtTA3NVACaisoSk3LrAA
+ bGR0L4ReXJmWlJpeAzFGqrQUAKKOZ3HQAAAA=
+X-Change-ID: 20261207-clk-mtk-mux-leak-9a0220058750
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Laura Nao <laura.nao@collabora.com>, Chen-Yu Tsai <wenst@chromium.org>, 
+ =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>
+Cc: linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_134115_689612_10BD15E5 
-X-CRM114-Status: GOOD (  15.26  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261207_134213_393160_9BAB6CA0 
+X-CRM114-Status: GOOD (  13.86  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -105,167 +109,58 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Convert the Atmel SMC binding to DT schema format.
+When a mux uses the hardware voter ops but the hardware voter regmap is
+missing (e.g. the "mediatek,hardware-voter" phandle is absent from the
+device tree), mtk_clk_register_mux() returns an error without freeing
+the mtk_clk_mux structure allocated earlier.
 
-Changes during conversion:
-- Add the "atmel,at91sam9260-smc" fallback for sam9x60, as used in DTS
-- Add "simple-mfd", interrupts, clocks, #address-cells, #size-cells,
-  ranges and the ecc-engine child node, as used on sama5 SoCs
+Free clk_mux on this error path.
 
-Signed-off-by: Shaunak Datar <shaunakkdatar@gmail.com>
+Fixes: be8999925937 ("clk: mediatek: clk-mux: Add ops for mux gates with HW voter and FENC")
+Cc: stable@vger.kernel.org
 ---
-Changes in v2:
-- Drop the ecc-engine child from the example, its compatible is not yet
-  documented in DT Schema
+The same leak in mtk_clk_register_gate() is already fixed in
+linux-next by commit 187ab4ed5c13 ("clk: mediatek: Fix memory leak in
+mtk_clk_register_gate()"); this is the matching fix for muxes.
 
- .../bindings/mfd/atmel,at91sam9260-smc.yaml   | 99 +++++++++++++++++++
- .../devicetree/bindings/mfd/atmel-smc.txt     | 22 -----
- 2 files changed, 99 insertions(+), 22 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml
- delete mode 100644 Documentation/devicetree/bindings/mfd/atmel-smc.txt
+Build-tested only (arm64, W=1); the error path was not hit at runtime.
+---
+ drivers/clk/mediatek/clk-mux.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml b/Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml
-new file mode 100644
-index 000000000000..d9c6e9a75bd1
---- /dev/null
-+++ b/Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml
-@@ -0,0 +1,99 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/mfd/atmel,at91sam9260-smc.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Microchip AT91 Static Memory Controller (SMC)
-+
-+maintainers:
-+  - Nicolas Ferre <nicolas.ferre@microchip.com>
-+
-+description:
-+  The SMC registers are used to configure Atmel EBI (External Bus Interface)
-+  to interface with standard memory devices (NAND, NOR, SRAM or specialized
-+  devices like FPGAs).
-+
-+properties:
-+  compatible:
-+    oneOf:
-+      - items:
-+          - const: atmel,at91sam9260-smc
-+          - const: syscon
-+      - items:
-+          - enum:
-+              - microchip,sam9x60-smc
-+              - microchip,sam9x7-smc
-+          - const: atmel,at91sam9260-smc
-+          - const: syscon
-+      - items:
-+          - enum:
-+              - atmel,sama5d2-smc
-+              - atmel,sama5d3-smc
-+          - const: syscon
-+          - const: simple-mfd
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  clocks:
-+    maxItems: 1
-+
-+  "#address-cells":
-+    const: 1
-+
-+  "#size-cells":
-+    const: 1
-+
-+  ranges: true
-+
-+patternProperties:
-+  "^ecc-engine@[0-9a-f]+$":
-+    type: object
-+    description: PMECC engine (still a .txt binding, mtd/atmel-nand.txt)
-+    additionalProperties: true
-+
-+required:
-+  - compatible
-+  - reg
-+
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: atmel,at91sam9260-smc
-+    then:
-+      properties:
-+        interrupts: false
-+        clocks: false
-+        "#address-cells": false
-+        "#size-cells": false
-+        ranges: false
-+      patternProperties:
-+        "^ecc-engine@[0-9a-f]+$": false
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+    #include <dt-bindings/clock/at91.h>
-+
-+    smc@ffffc000 {
-+        compatible = "atmel,sama5d3-smc", "syscon", "simple-mfd";
-+        reg = <0xffffc000 0x1000>;
-+        interrupts = <5 IRQ_TYPE_LEVEL_HIGH 6>;
-+        clocks = <&pmc PMC_TYPE_PERIPHERAL 5>;
-+        #address-cells = <1>;
-+        #size-cells = <1>;
-+        ranges;
-+    };
-+  - |
-+    smc@ffffec00 {
-+        compatible = "atmel,at91sam9260-smc", "syscon";
-+        reg = <0xffffec00 0x200>;
-+    };
-diff --git a/Documentation/devicetree/bindings/mfd/atmel-smc.txt b/Documentation/devicetree/bindings/mfd/atmel-smc.txt
-deleted file mode 100644
-index fd62add38a79..000000000000
---- a/Documentation/devicetree/bindings/mfd/atmel-smc.txt
-+++ /dev/null
-@@ -1,22 +0,0 @@
--* Device tree bindings for Atmel SMC (Static Memory Controller)
--
--The SMC registers are used to configure Atmel EBI (External Bus Interface)
--to interface with standard memory devices (NAND, NOR, SRAM or specialized
--devices like FPGAs).
--
--Required properties:
--- compatible:		Should be one of the following
--			"atmel,at91sam9260-smc", "syscon"
--			"atmel,sama5d3-smc", "syscon"
--			"atmel,sama5d2-smc", "syscon"
--			"microchip,sam9x60-smc", "syscon"
--			"microchip,sam9x7-smc", "atmel,at91sam9260-smc", "syscon"
--- reg:			Contains offset/length value of the SMC memory
--			region.
--
--Example:
--
--smc: smc@ffffc000 {
--	compatible = "atmel,sama5d3-smc", "syscon";
--	reg = <0xffffc000 0x1000>;
--};
--- 
-2.53.0
+diff --git a/drivers/clk/mediatek/clk-mux.c b/drivers/clk/mediatek/clk-mux.c
+index 5f4b07e7c757..d4c23a8ec510 100644
+--- a/drivers/clk/mediatek/clk-mux.c
++++ b/drivers/clk/mediatek/clk-mux.c
+@@ -290,10 +290,12 @@ static struct clk_hw *mtk_clk_register_mux(struct device *dev,
+ 	init.parent_names = mux->parent_names;
+ 	init.num_parents = mux->num_parents;
+ 	init.ops = mux->ops;
+-	if (mtk_clk_mux_uses_hwv(init.ops) && !regmap_hwv)
++	if (mtk_clk_mux_uses_hwv(init.ops) && !regmap_hwv) {
++		kfree(clk_mux);
+ 		return dev_err_ptr_probe(
+ 			dev, -ENXIO,
+ 			"regmap not found for hardware voter clocks\n");
++	}
+ 
+ 	clk_mux->regmap = regmap;
+ 	clk_mux->regmap_hwv = regmap_hwv;
+
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261207-clk-mtk-mux-leak-9a0220058750
+
+Best regards,
+--  
+Alexander Letuchiy <asalde.le1@gmail.com>
 
 
