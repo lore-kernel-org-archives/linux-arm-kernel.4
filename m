@@ -2,82 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28BD1606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 09:59:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 938A2606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 10:01:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DhU8gPQA;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=jBnwlkYJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Eka8uCVF;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmOT3dtq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:CC:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hbQzSrR54L8kx3Y3lUb6FFrkzJ87wX8WKQXjziOTvaY=; b=DhU8gPQAh+WzyRbZeS5fnw/4x9
-	zWCN4Stdzvn4vL84dxvAknUmi7oJwjoIEh8Gqz+pTVUdDw+CoG7AwbaXLsUW0tHWmUkXk43gjLy9r
-	Rqg7yXg7m1VtcT/sHlFBnFETnYi3p2qH2mUXHOqrx/2bblLsXpWiMIX+5TvYUGy2c62CPy+dK5x6M
-	UlbeGTHEZRuqkdB/bcYIhgXg7lmhFrY0N3Dt8KthEuZMgdMaU2hFxJOwPaVbzBVLx/QFV5vx1RZ+J
-	KUaZVM9GMhw6aAstViH0SS84Yq1ls8vuRQyCnYFGF2chvB/ggQHf181DxaBnn4LUH+UTe+RRBa6gf
-	3Zq1js2A==;
+	bh=8UlZYzC0OVqowQRWr0TjyHHvT4HrGDLY44Ue0+lMuA8=; b=Eka8uCVFdoUTczC7oYM1K09Oh4
+	Jc4kAcP0hAfQoIiDm2jJ6C+9YX6qYuyuMeUZf7cINORX9fmEMaPfSIH4IK6pYBDQC92o638oJZ0cL
+	I8jinQPj2XMV/fIaiV5gmHpOX9dxjrQrv8PkCRoKQ4OFnLT4ju2ThjO4ZZqiWKA9S3kT3wSeRMeep
+	v9sDwL06gasgdyO677Y4Ytk1m8TWLGT2ZUYUaHIKBNDvAM+OiFUOgwAtl0f13MbvMvLrDxa+ZTB1p
+	eFVZqQJnIP43hnGYytYxR9bSuzipu642ijWafFjTSRISU66dqIR1NPO3BRjIceDz29u39TgffNAHk
+	z3UrBD9A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVVX-00000005AlK-0igf;
-	Mon, 07 Dec 2026 09:59:43 +0000
-Received: from esa.microchip.iphmx.com ([68.232.153.233])
+	id 1xaVWk-00000005Azd-2Ron;
+	Mon, 07 Dec 2026 10:00:58 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVVV-00000005Ako-0Y9h
+	id 1xaVWi-00000005Az3-3mZy
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 09:59:42 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796637581; x=1828173581;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=Ee+nUa9LGmgEgKtuxzI4z4idZY0rjkDe5GOktjg0928=;
-  b=jBnwlkYJv3iMIp+T9DhhkL3oIwR4fZxDp9C6l8yiNxCqHyyRxap/J6t9
-   RKmIcIqh7E5s/EWQCmtdCHII1XelbuoyMzTIjGiQ3Qh/wTbVf1t15DWd9
-   1bQmPmk/4YpUWllsYGMhWuYoHCh8iXIG7Nm1eD9DrVXn0jtrmWi9QHRfC
-   s/p0x6D6ZvEoV+orVSh1l2jlVd1rVZHCtcqcQNgnzMnGok87dcQUZo7zB
-   K4bOevux9+8J08w3BQHpyAm6OHXRCuJuCYrQyWxAl4L4Cijo15QrWdoWn
-   dYM6exyHAsUpjjomHH4IGfaUhUape16v79WxbRPmmyVneRLxvziYNpD7Y
-   A==;
-X-CSE-ConnectionGUID: UczHZ/rDRKG2t0PzhR6FtQ==
-X-CSE-MsgGUID: NhG5Q9XuRqOnIJBH7humxg==
-X-IronPort-AV: E=Sophos;i="6.29,83,1794898800"; 
-   d="scan'208";a="67552496"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 02:59:41 -0700
-Received: from chn-vm-ex03.mchp-main.com (10.10.87.152) by
- chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Mon, 7 Dec 2026 02:59:40 -0700
-Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
- chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Mon, 7 Dec 2026 02:59:38 -0700
-Date: Mon, 7 Dec 2026 10:59:37 +0100
-From: Daniel Machon <daniel.machon@microchip.com>
-To: <netdev-bot+sashiko@kernel.org>
-CC: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
-	<kuba@kernel.org>, <pabeni@redhat.com>, <Steen.Hegelund@microchip.com>,
-	<UNGLinuxDriver@microchip.com>, <netdev@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>
-Subject: Re: [PATCH net-next] net: sparx5/lan969x: ignore attributes of other
- bridges
-Message-ID: <20261207095937.dwrzpopg6b75obpg@DEN-DL-M70577.microsemi.net>
-References: <20261204-sparx5-vlan-filtering-other-bridges-v1-1-b72e9562019f@microchip.com>
- <179647699367.3146.13735320739386424098@kernel.org>
+	Mon, 07 Dec 2026 10:00:57 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 5A05C61F26;
+	Mon,  7 Dec 2026 10:00:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1171B1F0093B;
+	Mon,  7 Dec 2026 10:00:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796637656;
+	bh=8UlZYzC0OVqowQRWr0TjyHHvT4HrGDLY44Ue0+lMuA8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=JmOT3dtqeoyk5sqVyee4PLVD7ZdHeH6+K3qG4MpD+tLHMmDz4mXbQEZcJDzFegsFZ
+	 NSJdlBzKKP9rJpFGh1cCBGmLCCHYRcHHTPS/+dkPPGHV9zIg093aORveDI+dSjpQdM
+	 idXhKGtfxGSvFi0stsHVpx3VJyRip4iTLXmSa/Pi3bC/KvEPpbMrL1le6f8dgZgUnE
+	 UvzV2MYkeQ6Yhfx/rvDPQCKSOXqqic7WKGnm2u5/Tg8HA5O8tnGdTAATGPU6sgzM8a
+	 pPmyAqWBDbt/bJEarK3aUVnfVG5sxzddxhYvNdxcNRo4sxS81sRVWrIGT9ryqCfMCT
+	 9FRgGLnnPYsQA==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xaVWg-000000083kA-0IdW;
+	Mon, 07 Dec 2026 10:00:54 +0000
+Date: Mon, 07 Dec 2026 10:00:53 +0000
+Message-ID: <86h5gpwgtm.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Zenghui Yu <yuzenghui@huawei.com>
+Cc: <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>,
+	<lpieralisi@kernel.org>,
+	<tglx@kernel.org>,
+	<radu@rendec.net>,
+	<wangzhigang17@huawei.com>,
+	Sascha Bischoff <Sascha.Bischoff@arm.com>
+Subject: Re: [PATCH v2] irqchip/gic-v5: Replace the dead linear IST ID cap with a build-time check
+In-Reply-To: <20261207081554.404-1-yuzenghui@huawei.com>
+References: <20261207081554.404-1-yuzenghui@huawei.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179647699367.3146.13735320739386424098@kernel.org>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_015941_187236_F181857E 
-X-CRM114-Status: GOOD (  44.39  )
-X-Spam-Score: -4.7 (----)
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: yuzenghui@huawei.com, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, lpieralisi@kernel.org, tglx@kernel.org, radu@rendec.net, wangzhigang17@huawei.com, Sascha.Bischoff@arm.com
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -88,188 +84,122 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 2
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] net: sparx5: BRIDGE_AGEING_TIME check drops br_init_port()
->   port orig_dev
-> - [Low] The patch fixes a real, user-visible bug that dates back to
->   commit d6fce5141929 ("net: sparx5: add switching support"), but it has…
-> - [Low] The new SWITCHDEV_ATTR_ID_BRIDGE_AGEING_TIME filter in
->   sparx5_port_attr_set() only checks `attr->orig_dev !=…
-> 
-> --
-> 
-> net: sparx5/lan969x: ignore attributes of other bridges
-> 
-> With this patch, sparx5_port_attr_set() applies port attributes only when
-> attr->orig_dev is the port itself. It applies bridge attributes only when
-> they come from the offloaded bridge. Attributes from other bridges, which
-> arrive through a VLAN upper or a bond that is not offloaded, now return
-> -EOPNOTSUPP.
-> 
-> > diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
-> > index 322806fbfe2bb..9e85a746414c4 100644
-> > --- a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
-> > +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
-> > @@ -140,18 +140,39 @@ static int sparx5_port_attr_set(struct net_device *dev, const void *ctx,
-> 
-> [ ... ]
-> 
-> >  	case SWITCHDEV_ATTR_ID_PORT_STP_STATE:
-> > +		/* Ignore it from a bridge port other than the port itself */
-> > +		if (attr->orig_dev != dev)
-> > +			return -EOPNOTSUPP;
-> > +
-> >  		sparx5_attr_stp_state_set(port, attr->u.stp_state);
-> >  		break;
-> 
-> [Severity: Low]
-> Should this have a Fixes: tag?
-> 
-> The commit message describes a user-visible bug. Removing a VLAN upper
-> such as eth0.100 from a foreign bridge runs br_stp_disable_port(). That
-> sends PORT_STP_STATE=DISABLED with orig_dev set to eth0.100.
-> 
-> __switchdev_handle_port_attr_set() then recurses into the lower eth0, and
-> sparx5_attr_stp_state_set() clears eth0's bits in bridge_fwd_mask and
-> bridge_lrn_mask. eth0 then stops forwarding in the offloaded bridge.
-> 
-> The unchecked STP state, bridge flags, ageing time and vlan_filtering
-> cases look unchanged since commit d6fce5141929 ("net: sparx5: add
-> switching support"). PORT_PRE_BRIDGE_FLAGS and PORT_MROUTER were added
-> later and have the same gap.
-> 
-> The note below the --- line says:
-> 
->   This does not fix a regression, so it is targeted at net-next.
-> 
-> Documentation/process/submitting-patches.rst asks for a Fixes: tag
-> whenever a patch fixes a bug in a specific commit, not only for
-> regressions. Without the tag, backport tooling will not pick up the fix.
-> 
-> >  	case SWITCHDEV_ATTR_ID_BRIDGE_AGEING_TIME:
-> > +		/* Ignore it from a bridge the switch does not offload */
-> > +		if (attr->orig_dev != port->sparx5->hw_bridge_dev)
-> > +			return -EOPNOTSUPP;
-> > +
-> >  		sparx5_port_attr_ageing_set(port, attr->u.ageing_time);
-> >  		break;
-> 
-> [Severity: Medium]
-> Does this also drop the ageing time that the bridge sends when a port
-> joins or comes up?
+[+ Sascha]
 
-This one seems real. Let me fix that in v2.
+On Mon, 07 Dec 2026 08:15:54 +0000,
+Zenghui Yu <yuzenghui@huawei.com> wrote:
+> 
+> gicv5_irs_init_ist_linear() has a cap intended to keep the linear IST
+> within the kmalloc() limit. It is broken in two ways:
+> 
+> (a) It adds @istsz instead of subtracting it when computing the ID bits;
+> 
+> (b) and it only updates its local lpi_id_bits, so the caller keeps using
+>     the original, uncapped value when publishing the LPI ID space
+>     (gicv5_init_lpis()).
+> 
+> The branch is dead code, though.
+> 
+> On 1-level-only HW, lpi_id_bits is at most max(LPI_ID_BITS_LINEAR,
+> MIN_LPI_ID_BITS). We currently choose LPI_ID_BITS_LINEAR as 12; and
+> MIN_LPI_ID_BITS is at most 14 as per the architecture. A table with 14 LPI
+> ID bits and 16-byte ISTEs is 256KB, while KMALLOC_MAX_SIZE is 4MB on arm64
+> with 4K pages and larger with 16K/64K pages.
+> 
+> On 2-level-capable HW, a linear table is used only when the whole ID space
+> fits in one L2 table. The table is then at most 64KB, which is far smaller
+> than KMALLOC_MAX_SIZE.
+> 
+> Rather than fixing the dead code, remove the cap and add a build-time
+> assertion: the maximum possible linear table, derived from
+> GICV5_IRS_LINEAR_MAX_ID_BITS and the largest ISTE, must fit in
+> KMALLOC_MAX_SIZE. This catches a future increase of LPI_ID_BITS_LINEAR or a
+> page/MAX_ORDER configuration that would make the table too large.
+> 
+> Signed-off-by: Zenghui Yu <yuzenghui@huawei.com>
+> ---
+> 
+> * From v1 [1]:
+>   - merge the two comment blocks, so 14 is explained where it is introduced
+>     (Lorenzo)
+>   - for 2-level-capable HW: make it explicit that the linear table can not
+>     be bigger than 64KB
+> 
+> [1] https://lore.kernel.org/20261204092042.1457-1-yuzenghui@huawei.com
+> 
+>  drivers/irqchip/irq-gic-v5-irs.c   | 46 ++++++++++++++++--------------
+>  include/linux/irqchip/arm-gic-v5.h |  2 ++
+>  2 files changed, 27 insertions(+), 21 deletions(-)
+> 
+> diff --git a/drivers/irqchip/irq-gic-v5-irs.c b/drivers/irqchip/irq-gic-v5-irs.c
+> index ead76560ea08..4a58e8aada91 100644
+> --- a/drivers/irqchip/irq-gic-v5-irs.c
+> +++ b/drivers/irqchip/irq-gic-v5-irs.c
+> @@ -7,7 +7,6 @@
+>  
+>  #include <linux/acpi.h>
+>  #include <linux/kmemleak.h>
+> -#include <linux/log2.h>
+>  #include <linux/of.h>
+>  #include <linux/of_address.h>
+>  #include <linux/spinlock.h>
+> @@ -16,11 +15,30 @@
+>  #include <linux/irqchip/arm-gic-v5.h>
+>  
+>  /*
+> - * Hardcoded ID_BITS limit for systems supporting only a 1-level IST
+> - * table. Systems supporting only a 1-level IST table aren't expected
+> - * to require more than 2^12 LPIs. Tweak as required.
+> + * Upper bound of LPI ID bits used by a linear IST.
+> + *
+> + * On hardware that only supports a 1-level IST, gicv5_irs_init_ist()
+> + * asks for at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID
+> + * bits. LPI_ID_BITS_LINEAR is the hardcoded LPI_ID_BITS limit for such
+> + * systems, which aren't expected to require more than 2^12 LPIs.
+> + * MIN_LPI_ID_BITS is at most 14 as per the architecture, so currently
+> + * the table is at most 256KB (with 16-byte ISTEs).
+> + *
+> + * LPI_ID_BITS_LINEAR may be raised above 14 as required; the assertion
+> + * below makes sure the maximum possible table fits in one kmalloc()
+> + * chunk.
 
-pw-bot: cr
+I am really ambivalent about this comment. What would be the criterion
+to bump things up? I could see a point in this being driven by the
+page size, but given that we don't make this a configurable item, I'd
+drop the comment altogether.
 
-> 
-> br_init_port() calls __set_ageing_time() with the bridge port, not the
-> bridge:
-> 
-> net/bridge/br_stp_if.c:br_init_port() {
->     ...
-> 	err = __set_ageing_time(p->dev, p->br->ageing_time);
->     ...
-> }
-> 
-> __set_ageing_time() stores that device in attr.orig_dev. br_init_port()
-> runs from new_nbp() in br_add_if() and from br_stp_enable_port(). For a
-> sparx5 port, the attribute therefore arrives with orig_dev == dev, and
-> that never equals hw_bridge_dev. The new check returns -EOPNOTSUPP, and
-> SWITCHDEV_F_SKIP_EOPNOTSUPP hides the failure.
-> 
-> Only br_set_ageing_time() and __br_set_topology_change() send the
-> attribute with br->dev as orig_dev. sparx5_port_bridge_join() does not
-> apply br_get_ageing_time() itself, and sparx5_port_bridge_leave() does
-> not restore the default. After this patch, nothing programs the
-> hardware ageing when a port joins.
-> 
-> Two examples. First, create a bridge with ageing_time 30s and then add
-> the sparx5 ports. The ageing_time change happened before any sparx5 port
-> was a member, so the switch keeps the probe-time value from
-> sparx5_mact_init(). Second, delete a bridge that used a short ageing
-> time and create a new one. The hardware keeps the old value. In both
-> cases the hardware FDB ages differently from the software bridge until
-> userspace sets ageing_time again.
-> 
-> Would it work to also accept orig_dev == dev here, as long as the port
-> is set in bridge_mask? That still ignores the br_init_port() event from
-> a VLAN upper, and the one from a join that sparx5_port_bridge_join()
-> rejected. Another option is for sparx5_port_bridge_join() to apply
-> br_get_ageing_time(bridge) on join, the way
-> dsa_port_switchdev_sync_attrs() does for DSA.
-> 
-> [Severity: Low]
-> Can hw_bridge_dev point at a bridge that is not offloaded when this check
-> runs?
-> 
-> sparx5_port_bridge_join() sets hw_bridge_dev on the first join. Its error
-> path does not reset it:
-> 
-> drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c:sparx5_port_bridge_join() {
->     ...
-> 	first = bitmap_empty(sparx5->bridge_mask, SPX5_PORTS);
-> 	if (first)
-> 		/* First bridged port */
-> 		sparx5->hw_bridge_dev = bridge;
->     ...
-> 	err = switchdev_bridge_port_offload(ndev, ndev, NULL, NULL, NULL,
-> 					    false, extack);
-> 	if (err)
-> 		goto err_switchdev_offload;
->     ...
-> err_switchdev_offload:
-> 	clear_bit(port->portno, sparx5->bridge_mask);
-> 	return err;
-> }
-> 
-> Suppose switchdev_bridge_port_offload() fails on that first join, for
-> example with -EBUSY from nbp_switchdev_hwdom_set(). Then bridge_mask is
-> empty, but hw_bridge_dev still names that bridge.
-> 
-> Next, a sparx5 VLAN upper or a bond with sparx5 members joins the same
-> bridge as a software port, and ageing_time is changed:
-> 
-> br_set_ageing_time()
->   __set_ageing_time(br->dev, t)
->     __switchdev_handle_port_attr_set()
->       sparx5_port_attr_set()
->         sparx5_port_attr_ageing_set()
-> 
-> orig_dev == hw_bridge_dev, so the new check passes. The global hardware
-> ageing is then set from a bridge that the switch does not offload.
-> 
-> The VLAN_FILTERING case below avoids this because it also tests
-> bridge_mask. Would it make sense to add a bridge_mask check here too?
-> Another option is to reset hw_bridge_dev to NULL in the join error path
-> when first is true.
-> 
-> >  	case SWITCHDEV_ATTR_ID_BRIDGE_VLAN_FILTERING:
-> > +		/* Ignore it from a bridge the port is not offloaded in */
-> > +		if (!test_bit(port->portno, port->sparx5->bridge_mask) ||
-> > +		    attr->orig_dev != port->sparx5->hw_bridge_dev)
-> > +			return -EOPNOTSUPP;
-> > +
-> 
-> [ ... ]
-> 
-> -- 
-> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204-sparx5-vlan-filtering-other-bridges-v1-1-b72e9562019f%40microchip.com
+> + *
+> + * On hardware with 2-level IST support, it uses a linear table only
+> + * when the whole ID space fits in one L2 table. The table is then at
+> + * most 64KB, which the assertion below already covers.
+>   */
+>  #define LPI_ID_BITS_LINEAR		12
+> +#define GICV5_IRS_LINEAR_MAX_ID_BITS	\
+> +	((LPI_ID_BITS_LINEAR) > 14 ? (LPI_ID_BITS_LINEAR) : 14)
+
+nit: isn't this MAX(LPI_ID_BITS_LINEAR, 14)?
+
+> +
+> +static_assert(BIT(GICV5_IRS_LINEAR_MAX_ID_BITS + 2 +
+> +		  GICV5_IRS_IST_CFGR_ISTSZ_MAX) <= KMALLOC_MAX_SIZE,
+> +	      "GICv5 linear IST does not fit in KMALLOC_MAX_SIZE");
+
+I think a separate macro turning a GICV5_IRS_IST_CFGR_ISTSZ into a
+number of bits would be nice (every time I read this code I have to
+work out the meaning of the "+ 2"...).
+
+Other than this nitpicking, this look OK to me..
+
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
 
