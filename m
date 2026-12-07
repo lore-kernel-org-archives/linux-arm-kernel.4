@@ -2,78 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E77606A335
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 11:45:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F306B606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 11:45:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v+hqW8IQ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bHLV9uMC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KNB+TFyp;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1m0chtvg;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=bo7bDowy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2mbWLDBfP9GU7YCE81czj0uITcHRCXLtAmMjwj7/u8M=; b=v+hqW8IQv4zxEfGtnHSwRGcEpU
-	l/4G2opfPCuV2g3/BVcsDVBBncGfBo1L8Wxax9hxpNKcXEIHlwCb+VHdNdrFjuy6NT3lm+9pfeZY7
-	uc6+3wOEc1wZFh7Y9gH+UT2rtp8FkdhSFabRcI4SftM3z1GzqUCBqSD7rk5d8OQEL5HeFQ3N1XH9/
-	6hBQO/ORvag8yZs5UgYlMH/U+H1yoWOa5olp9d6pZzaLqj/ZpWNT4+wlKyjnXN2+XNug08l4SwrEV
-	9KKQpDNbGIV90uMbVctoz+r6l7bisKckJ7TftUkkU01TDpZgsEy+aEx8v96cEZJ1bGHohMOGx8abx
-	tx7zTu8w==;
+	bh=hgOWPD1F4S6ar7VoA2f9ybPUzkoH9PB3oCgjHjAEFqM=; b=KNB+TFypqRMnu8/ACLfs2cB9HZ
+	3Z7WsfbWL+P6zoNB3asHMN8KhJ2P7UyCA986edmS3zF8S27uoy+pvfxBiLuxk5rK9kZqz1hEH16KX
+	pANRnzLjUqTQYzg+MqYlMawBL4yvAsz9Zf3OMtWb5qQHnklWa30YVYC/Ihbf3bSgTd8WkJ0vir3s1
+	5LBJrCkyHQGYbzqXfHY/h2CSzFf2drTINvjqZY95Lm1KqqQogbyLfhxk16fImRtk+MHp/Uob4IFSF
+	7Xx3Zh67oYzcknMViOx6GTVwFfuFtTyuFR5N+sLXBPyuhrWOvafymI2lednp+3Rvcmb51x5zqjg4B
+	j7mZxYsQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaX96-00000005PxF-3YdL;
-	Mon, 07 Dec 2026 11:44:40 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xaX9Q-00000005Q3u-4Bzv;
+	Mon, 07 Dec 2026 11:45:01 +0000
+Received: from galois.linutronix.de ([193.142.43.55])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaX96-00000005Px0-0K3v
+	id 1xaX9O-00000005Q1j-0G23
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 11:44:40 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 34E4161FC1;
-	Mon,  7 Dec 2026 11:44:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E12FA1F00936;
-	Mon,  7 Dec 2026 11:44:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643878;
-	bh=2mbWLDBfP9GU7YCE81czj0uITcHRCXLtAmMjwj7/u8M=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=bHLV9uMCnD+21j/BiEPorMXDoZSgywxbVzgGLuoqCbSWI+H++actI6tDs8KsyVfpz
-	 9FpadsaStyFAkAd2PVkxPDjZ8fx7fh7CXMFrZNE18D1CsMzr5MX4ui1x4lP40vQZ7q
-	 XMg6nIMFKr6kE103c4QGNhjgynx+ouxm4PbGbK3cvkRunhdPsPig7udaXEiUJGte5/
-	 uqBLUmpOMRzLzeHcAZgD45Z92t9fP/0o1KMUBUZQCLLbcbj8/4UbVV9YQCUIwzmEc8
-	 HZ8YKCphrE69hC2aRhPiQTcqjftYL777kdOuFz+tYwUZhVB6s/mK9aBHiUH79DV7Af
-	 oUxaddnj4ysgg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xaX92-000000086b6-12CN;
-	Mon, 07 Dec 2026 11:44:36 +0000
-Date: Mon, 07 Dec 2026 11:44:35 +0000
-Message-ID: <86fqw9wc0s.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Dan Carpenter <dan@pereq.eu>
-Cc: kvmarm@lists.linux.dev,	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,	Joey Gouly <joey.gouly@arm.com>,	Suzuki K Poulose
- <suzuki.poulose@arm.com>,	Oliver Upton <oliver.upton@linux.dev>,	Zenghui Yu
- <yuzenghui@huawei.com>,	Karthik Bhargavan <karthik@pereq.eu>,
-	=?UTF-8?B?Q2zDqW1lbnQ=?= Blaudeau <clement@cryspen.com>
-Subject: Re: [PATCH v2 09/16] KVM: arm64: Report faults from S1 walk setup at the expected start level
-In-Reply-To: <awk7z5-ZlzQDqfcz@stanley.mountain>
-References: <20250915114451.660351-1-maz@kernel.org>
-	<20250915114451.660351-10-maz@kernel.org>
-	<awk7z5-ZlzQDqfcz@stanley.mountain>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	Mon, 07 Dec 2026 11:44:59 +0000
+Date: Mon, 7 Dec 2026 12:44:51 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796643893;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hgOWPD1F4S6ar7VoA2f9ybPUzkoH9PB3oCgjHjAEFqM=;
+	b=1m0chtvgCM0cFrKApxgkoUn09/pqV3rVIm9QHsDl9Vwgw/QI60AuooluBRUfOH4tGPySYR
+	aERheRQtLkGwEIgpWga1ILTkHj9BR6A892scqRoRn4pzwHuwNbFsVcQOUs9lo2kroLj9Td
+	FftTsKuGyEmz71jIUZICw82xCvk7T0PFhjwlQ/RL9zbVMeZjYEhMmzPiPIViA+QbcqhY5A
+	hg18Dei4j1SMFR8scshGXERZ3m+FaLmGxHDnevKMeVqTZaiDWdAgwd/LLWwKIGoBz/LKu8
+	UFgHUJtTKDWTbyV/cN0pDT0P5Cg182g1HG2F7oFpHM+RtiWIdR3imyRNI0QJMg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796643893;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hgOWPD1F4S6ar7VoA2f9ybPUzkoH9PB3oCgjHjAEFqM=;
+	b=bo7bDowy7zIZWgBD4F9UgNfkC0L/tdawutPTbH38io50wpLsAHCf7w7pA348JYzVE8jE4l
+	S4BvvBzcFdxL5EBQ==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+Cc: linux-usb@vger.kernel.org, nkapron@google.com,
+	gregkh@linuxfoundation.org, daniel@zonque.org,
+	haojian.zhuang@gmail.com, robert.jarzmik@free.fr,
+	clrkwllms@kernel.org, rostedt@goodmis.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH usb-next v4] usb: gadget: pxa27x_udc: fix request
+ completion locking on PREEMPT_RT
+Message-ID: <20261207114451.qL-sLis6@linutronix.de>
+References: <20261205232247.38270-1-xinsheng.zhu.ny@gmail.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: dan@pereq.eu, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, joey.gouly@arm.com, suzuki.poulose@arm.com, oliver.upton@linux.dev, yuzenghui@huawei.com, karthik@pereq.eu, clement@cryspen.com
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261205232247.38270-1-xinsheng.zhu.ny@gmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261207_034458_248332_C1F3CE71 
+X-CRM114-Status: GOOD (  10.81  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -86,111 +83,44 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
 	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 27 Nov 2026 08:14:07 +0000,
-Dan Carpenter <dan@pereq.eu> wrote:
+On 2026-12-05 18:22:47 [-0500], Xinsheng Zhu wrote:
+> req_done() explicitly disables local interrupts around
+> usb_gadget_giveback_request(). The completion callback may acquire
+> spinlocks, which become sleeping locks on PREEMPT_RT and cannot be
+> acquired with interrupts disabled.
 > 
-> Hi Marc,
+> Use spin_unlock() and spin_lock() around the giveback, following
+> the locking pattern introduced in commit 8d63c83d8eb9
+> ("USB: gadget: dummy-hcd: Fix locking bug in RT-enabled kernels")
+> and commit 09bf21bf5249 ("usbip: Fix locking bug in RT-enabled kernels").
+> This keeps interrupts disabled during the giveback on non-RT kernels
+> without explicitly disabling them on PREEMPT_RT.
 > 
-> On Mon, Sep 15, 2025 at 12:44:44PM +0100, Marc Zyngier wrote:
-> > Translation faults from TTBR must be reported on the start level,
-> > and not level-0. Enforcing this requires moving quite a lot of
-> > code around so that the start level can be computed early enough
-> > that it is usable.
-> > 
+> Require ep->lock to be held when calling req_done(),
+> ep_end_in_req() and ep_end_out_req(). Acquire the lock in the
+> previously unlocked EP0 completion paths to protect both request
+> removal and endpoint statistics updates.
 > 
-> [ snip ]
+> pxa_ep_dequeue() drops ep->lock after finding the request but
+> before removing it from the queue. A concurrent completion may
+> retire and free the request in this window. Keep ep->lock held
+> across the request lookup and removal.
 > 
-> > @@ -351,12 +351,17 @@ static int setup_s1_walk(struct kvm_vcpu *vcpu, struct s1_walk_info *wi,
-> >  
-> >  	return 0;
-> >  
-> > -addrsz:				/* Address Size Fault level 0 */
-> > +addrsz:
-> > +	/*
-> > +	 * Address Size Fault level 0 to indicate it comes from TTBR.
-> > +	 * yes, this is an oddity.
-> > +	 */
-> >  	fail_s1_walk(wr, ESR_ELx_FSC_ADDRSZ_L(0), false);
-> >  	return -EFAULT;
-> >  
-> > -transfault_l0:			/* Translation Fault level 0 */
-> > -	fail_s1_walk(wr, ESR_ELx_FSC_FAULT_L(0), false);
-> > +transfault:
-> > +	/* Translation Fault on start level */
-> > +	fail_s1_walk(wr, ESR_ELx_FSC_FAULT_L(wi->sl), false);
->                                              ^^^^^^
-> Switching this from 0 to wi->sl was obvoiusly done deliberately but Pereq
-> is trying to do formal verification based on reading the ARM docs and
-> matching it with the kernel and the AArch64.AArch64_S1Translate() pseudo
-> code uses a zero here.
+> Remove the now unnecessary pflags parameter from the completion
+> helpers, update their kernel-doc and add lockdep_assert_held()
+> to req_done() to check its locking contract.
 
-One word of advise: you shouldn't blindly trust the pseudocode unless
-it completely aligns with what the text says (it doesn't always).
+Looks reasonable. Was this tested on real hardware?
 
-> 
-> >  	return -EFAULT;
-> >  }
-> 
-> Part of the issue is that wi->sl can be totally bogus.
-> 
->    274          ia_bits = get_ia_size(wi);
->                                       ^^
-> ia_bits is based on wl->txsz
-> 
->    275  
->    276          /* AArch64.S1StartLevel() */
->    277          stride = wi->pgshift - 3;
->    278          wi->sl = 3 - (((ia_bits - 1) - wi->pgshift) / stride);
-> 
-> so wi->sl is based on ->txsx and the "- wi->pgshift" subtract can
-> underflow.  We check txsz if is invalid later "if (wi->txsz > 39)" etc
-> but we still end up using the original "wi->sl" invalid start level.
-> 
-> If we made invalid values of ->txsz use zero that would fix my test
-> cases but it still wouldn't match the doc.
+> Fixes: 5e23e90f3388 ("USB: pxa27x_udc: Fix deadlocks on request queueing")
+> Signed-off-by: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
 
-I really think you are correct here. I just went through all the
-references in the code, and in all cases the reported level is 0.
-This makes me wonder how this is supposed to work with LVA2 and a
-start-level equal to -1, but I can't say I care about LVA in
-general...
+Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
-The hack below should do the trick.
-
-My recollection is that this was introduced as part of the level
-reporting as part of a injecting an SEA on a failed S1PTW. But a
-failure can only happen if at least one memory access was performed,
-and if that's the case, then we've already been past the setup phase
-which doesn't perform any actual walk.
-
-In the end, this patch was complete nonsense, and I should have my
-head checked...
-
-Thanks,
-
-	M.
-
-diff --git a/arch/arm64/kvm/at.c b/arch/arm64/kvm/at.c
-index 30d8f062b2c29..9884c4afa36cb 100644
---- a/arch/arm64/kvm/at.c
-+++ b/arch/arm64/kvm/at.c
-@@ -422,8 +422,8 @@ static int setup_s1_walk(struct kvm_vcpu *vcpu, struct s1_walk_info *wi,
- 	return -EFAULT;
- 
- transfault:
--	/* Translation Fault on start level */
--	fail_s1_walk(wr, ESR_ELx_FSC_FAULT_L(wi->sl), false);
-+	/* Translation Fault on level 0 */
-+	fail_s1_walk(wr, ESR_ELx_FSC_FAULT_L(0), false);
- 	return -EFAULT;
- }
- 
-
--- 
-Without deviation from the norm, progress is not possible.
+Sebastian
 
