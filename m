@@ -2,74 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DF16606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 07:16:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E29F6606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 07:19:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LPStUmgv;
-	dkim=pass (1024-bit key) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SCPrlJYU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=odR0OOMD;
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=WSS2jXKz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
+	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=nbwd4nK70uBfCqKnRyaV96yHGeTfr+yXSuR/g21Kb6s=; b=LPStUmgvxu4lhqtnOXt0gqH545
-	BsE8kgWnPLj1sNRBruB2Ek9oQnEL9ILfzjSEf2EMal1fobGsuHwv8hnlhyH+RsfeaqoFtX3YRtwkB
-	BTCJIi9LVfuAJNXR1nfQvRwVKGaC3jDo52rcj7ZumPR7WkSCizCLUdh9/Ti7uzTdgAsyqIl9aOa1x
-	dtYGIMkPL0jxFN7qeY8F3wobyRw04sPFd0Px8ShuI/A42JpA6TTZEx6IwmTaX+zVc3RECL4acylXD
-	Y+aD9Yg1fX8+kpNhJ11M4Yzvx03THZtxwd4IqrFD/72xmvUuDUODhfscEe/4ayMCvXXemjEdkmEqz
-	tpPiKW5w==;
+	bh=+VZ4QDgDBbelHDcZ0PO02BMGSNX3+w2ZOIWPiP0cj+w=; b=odR0OOMDRXIrzwZmy2ea6JPFYF
+	sUcMJKBwhSvsHtE1sMAVFHORN04byz8BqFdeDgbYhpygDra9PthaffdMFOJUm7HUzGZE2liiOS4kt
+	zojDW8nxQ6APfKj0ci/BG9AcvD1Gh3kRf7S6ZUYGHlu/nT7gB8I0BEZDe4+Z2yDWWpzfqDtRHLvvy
+	d3WrIHovkdDxHqisTi5F0soxZhYJus041hwg2XfQd+YtQLUk/VMHP4GdolS5eZ14yOzl6EmxvxHwR
+	q90acMB/gAsly2kwan8f57DMM4nkBFOIDLxkLUf0CuaAua3zBG8fSWzPzxeKN2xrIaIfxTRhmm+d4
+	unewZBmQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaSxt-00000004kvF-1Bva;
-	Mon, 07 Dec 2026 07:16:49 +0000
-Received: from zg8tmja2lje4os43os4xodqa.icoremail.net ([206.189.79.184])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaSxe-00000004koP-1C8d;
-	Mon, 07 Dec 2026 07:16:45 +0000
+	id 1xaT0q-00000004lUd-39tx;
+	Mon, 07 Dec 2026 07:19:52 +0000
+Received: from pi.codeconstruct.com.au ([203.29.241.158] helo=codeconstruct.com.au)
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xaT0o-00000004lU3-091q
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 07 Dec 2026 07:19:51 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.zgclab.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=nbwd4nK70uBfCqKnRyaV96yHGeTfr+yXSuR/g21Kb6s=; b=SCPrlJYUU1XH1
-	TBkTQYXjvk8OnPaYYtZHkUvTcYIjOFnqa0LOEKV8ypxlDsEYuzB6Luq2iinme2SB
-	R8aVxw+rmLMuSwkGmM8gYQl4bCSztb1OmIstltVRqCICG+zb9c6C/WirJXogMERr
-	G7r0ZAGG3gXTe+pGTW1NSG/qTmuU2g=
-Received: from dwc3_v2_final.eml (unknown [58.206.202.11])
-	by web1 (Coremail) with SMTP id yAQGZQC3Lj88XRZrbVQpAw--.58836S2;
-	Mon, 07 Dec 2026 15:16:12 +0800 (CST)
-From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-usb@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] usb: dwc3: meson: g12a: disable vbus on removal
-Date: Mon, 07 Dec 2026 15:16:05 +0800
-Message-ID: <179662776564.26756.1941470675185888587@mail.zgclab.edu.cn>
+	d=codeconstruct.com.au; s=2022a; t=1796627987;
+	bh=+VZ4QDgDBbelHDcZ0PO02BMGSNX3+w2ZOIWPiP0cj+w=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=WSS2jXKzDLVMlhbgnByLtryRyt9z5ck1iwCePASJsLvjHIyx+OYH5dq/u4c2SbBxX
+	 HEAofEZIJ9o85lezDSCC2VL76DWFNycovae5fMr1ps5v8qEDTyMqiOr+4V/FmWyaP+
+	 sq6BTahe4/z4Hcu93FEeye++hJbaRvVSzcBpgMVsoltakMQHzwMWvuS5l3nJgTkkOv
+	 I/SOpS4bx173kJdPCq0MgxyMlPTYxeMXVkvGLL5WwyxsDdsF8ln1dEtsSgjHGg1DDv
+	 WENOw4siG0ORGhW63W1XYjN5t1pkxjW6yZ5XphTMnREucV0tZ+U3TvflZbM+fRhvUh
+	 6+pYxcpSPwwMg==
+Received: from [192.168.68.117] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id B530660349;
+	Mon,  7 Dec 2026 15:19:46 +0800 (AWST)
+Message-ID: <333503127ea31e23726731aebaf4f06540c835a3.camel@codeconstruct.com.au>
+Subject: Re: [PATCH v10 2/2] ARM: dts: aspeed: Add ASRock Rack B650D4U BMC
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>, joel@jms.id.au
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	ryan_chen@aspeedtech.com, billy_tsai@aspeedtech.com,
+ tan.siewert@9elements.com, 	devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, 	linux-aspeed@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, 	openbmc@lists.ozlabs.org, andrew@lunn.ch
+Date: Mon, 07 Dec 2026 17:49:46 +1030
+In-Reply-To: <20261029231339.9497-3-prasanth.padarthi10@gmail.com>
+References: <20261029231339.9497-1-prasanth.padarthi10@gmail.com>
+	 <20261029231339.9497-3-prasanth.padarthi10@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: yAQGZQC3Lj88XRZrbVQpAw--.58836S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7WFW7CrW3uw43uw18AF45trb_yoW8ZrWkpw
-	4jgrWkKw1kZF92va1DC3WUuFyrtwsxG34kGF97K3WDWw13GF1UJrWxGa45XF1kJrs5twnY
-	yrZ5tw4UuF4DJaDanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBmb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
-	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF
-	1lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwAC
-	I402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_GF4l42
-	xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWU
-	GwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI4
-	8JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4U
-	MIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I
-	8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUgF__UUUUU
-X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAgIOD2sV4tH6AQABs2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_231635_005890_FBAE0CA8 
-X-CRM114-Status: GOOD (  12.19  )
-X-Spam-Score: -3.1 (---)
+X-CRM114-CacheID: sfid-20261206_231950_328673_0D43AB2F 
+X-CRM114-Status: GOOD (  19.17  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,52 +77,258 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dwc3_meson_g12a_probe() enables the vbus regulator, but the remove path
-neither disables it nor runs the suspend callback (pm_runtime_disable()
-and pm_runtime_set_suspended() short-circuit it), so VBUS stays powered
-after the driver is unbound. The probe error path already unwinds the
-regulator, but remove() is the missing counterpart, leaving 5 V on an
-attached device after the glue driver is detached.
+Hi Prasanth,
 
-Only disable vbus when the controller is in host mode, matching
-dwc3_meson_g12a_suspend(): dwc3_meson_g12a_otg_mode_set() already
-disables the regulator when switching to device mode, so an unconditional
-disable would drop the reference count a second time in that case.
+On Fri, 2026-10-30 at 04:43 +0530, Prasanth Kumar Padarthi wrote:
+> Add the device tree for the ASRock Rack B650D4U BMC, based on the
+> ASPEED AST2600 SoC.
+>=20
+> Describe the BMC memory, SPI NOR flash layout, UART5 console, GPIO
+> line names, graphics memory, and the EEPROM on I2C7. Use the EEPROM
+> as the NVMEM provider for the MAC0 address and configure MAC0 with
+> an RTL8211F PHY in RGMII-ID mode.
+>=20
+> Enable both ADC engines with 2.5 V internal references and expose
+> the sixteen channels through an IIO-to-hwmon bridge for board
+> voltage monitoring.
+>=20
+> Retain the SoC's serial4 alias for UART5 and select it as stdout,
+> without adding a second serial alias for the same UART.
 
-Fixes: c99993376f72 ("usb: dwc3: Add Amlogic G12A DWC3 glue")
-Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
----
-Changes in v2:
-- Guard regulator_disable() with priv->otg_phy_mode == PHY_MODE_USB_HOST,
-  matching dwc3_meson_g12a_suspend(), so the remove path does not disable
-  vbus a second time after dwc3_meson_g12a_otg_mode_set() already disabled
-  it when switching to device mode (Sashiko AI review).
+Firstly, apologies for providing this feedback when you're already at
+v10, however:
 
-The unclocked register access in dwc3_meson_g12a_irq_thread() during
-removal that the review also reported is pre-existing and independent of
-this change, so it is left for a separate patch.
+All of what you've written above describes in prose what the patch
+describes in devicetree.
 
- drivers/usb/dwc3/dwc3-meson-g12a.c | 3 +++
- 1 file changed, 3 insertions(+)
+Please rather give an overview of the platform and its use-cases. What
+makes it interesting? What's motivating you to upstream support for it?
+The answers to those questions are much more valuable as they are not
+explained by the devicetree. If there are interesting links to
+marketing material for the platform, then please provide them as Link:
+tags in the trailer.
 
-diff --git a/drivers/usb/dwc3/dwc3-meson-g12a.c b/drivers/usb/dwc3/dwc3-meson-g12a.c
-index ca07e813fd64..1b5bd088427a 100644
---- a/drivers/usb/dwc3/dwc3-meson-g12a.c
-+++ b/drivers/usb/dwc3/dwc3-meson-g12a.c
-@@ -847,6 +847,9 @@ static void dwc3_meson_g12a_remove(struct platform_device *pdev)
- 		phy_exit(priv->phys[i]);
- 	}
+Andrew
 
-+	if (priv->vbus && priv->otg_phy_mode == PHY_MODE_USB_HOST)
-+		regulator_disable(priv->vbus);
-+
- 	pm_runtime_disable(dev);
- 	pm_runtime_put_noidle(dev);
- 	pm_runtime_set_suspended(dev);
-
+>=20
+> Reviewed-by: Andrew Lunn <andrew@lunn.ch> # MAC0 and MDIO nodes only
+> Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+> ---
+> Changes in v10:
+> - Use the inherited serial4/UART5 alias instead of duplicating it as seri=
+al0.
+> - Consolidate root nodes and fix peripheral/ADC property ordering.
+> - Keep ADC settings and MAC0/MDIO semantics unchanged.
+> Changes in v9: enable ADC0/ADC1 and add the ordered IIO-to-hwmon bridge.
+> Earlier history and testing limitations: see the cover letter.
+> Previous series:
+> https://lore.kernel.org/all/20261027034911.99482-1-prasanth.padarthi10@gm=
+ail.com/
+>=20
+> =C2=A0arch/arm/boot/dts/aspeed/Makefile=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 1 +
+> =C2=A0.../dts/aspeed/aspeed-bmc-asrock-b650d4u.dts=C2=A0 | 169 ++++++++++=
+++++++++
+> =C2=A02 files changed, 170 insertions(+)
+> =C2=A0create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d=
+4u.dts
+>=20
+> diff --git a/arch/arm/boot/dts/aspeed/Makefile b/arch/arm/boot/dts/aspeed=
+/Makefile
+> index 6874b621d..fcb94e62c 100644
+> --- a/arch/arm/boot/dts/aspeed/Makefile
+> +++ b/arch/arm/boot/dts/aspeed/Makefile
+> @@ -10,6 +10,7 @@ dtb-$(CONFIG_ARCH_ASPEED) +=3D \
+> =C2=A0	aspeed-bmc-ampere-mtmitchell.dtb \
+> =C2=A0	aspeed-bmc-arm-stardragon4800-rep2.dtb \
+> =C2=A0	aspeed-bmc-asrock-altrad8.dtb \
+> +	aspeed-bmc-asrock-b650d4u.dtb \
+> =C2=A0	aspeed-bmc-asrock-e3c246d4i.dtb \
+> =C2=A0	aspeed-bmc-asrock-e3c256d4i.dtb \
+> =C2=A0	aspeed-bmc-asrock-paul-ipmi-card.dtb \
+> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u.dts b/arc=
+h/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u.dts
+> new file mode 100644
+> index 000000000..522c4d53e
+> --- /dev/null
+> +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u.dts
+> @@ -0,0 +1,169 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/dts-v1/;
+> +
+> +#include "aspeed-g6.dtsi"
+> +
+> +/ {
+> +	compatible =3D "asrock,b650d4u-bmc", "aspeed,ast2600";
+> +	model =3D "ASRock Rack B650D4U BMC";
+> +
+> +	chosen {
+> +		stdout-path =3D "serial4:115200n8";
+> +	};
+> +
+> +	iio-hwmon {
+> +		compatible =3D "iio-hwmon";
+> +		io-channels =3D <&adc0 0>, <&adc0 1>, <&adc0 2>, <&adc0 3>,
+> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 <&adc0 4>, <&adc0 5>, <&adc0 6>, <&adc=
+0 7>,
+> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 <&adc1 0>, <&adc1 1>, <&adc1 2>, <&adc=
+1 3>,
+> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 <&adc1 4>, <&adc1 5>, <&adc1 6>, <&adc=
+1 7>;
+> +	};
+> +
+> +	memory@80000000 {
+> +		device_type =3D "memory";
+> +		reg =3D <0x80000000 0x20000000>;
+> +	};
+> +
+> +	reserved-memory {
+> +		ranges;
+> +		#address-cells =3D <1>;
+> +		#size-cells =3D <1>;
+> +
+> +		gfx_memory: framebuffer {
+> +			compatible =3D "shared-dma-pool";
+> +			alignment =3D <0x01000000>;
+> +			reusable;
+> +			size =3D <0x01000000>;
+> +		};
+> +	};
+> +};
+> +
+> +&adc0 {
+> +	pinctrl-0 =3D <&pinctrl_adc0_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc1_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc2_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc3_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc4_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc5_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc6_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc7_default>;
+> +	pinctrl-names =3D "default";
+> +	aspeed,int-vref-microvolt =3D <2500000>;
+> +
+> +	status =3D "okay";
+> +};
+> +
+> +&adc1 {
+> +	pinctrl-0 =3D <&pinctrl_adc8_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc9_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc10_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc11_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc12_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc13_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc14_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc15_default>;
+> +	pinctrl-names =3D "default";
+> +	aspeed,int-vref-microvolt =3D <2500000>;
+> +
+> +	status =3D "okay";
+> +};
+> +
+> +&fmc {
+> +	status =3D "okay";
+> +
+> +	flash@0 {
+> +		compatible =3D "jedec,spi-nor";
+> +		reg =3D <0>;
+> +		label =3D "bmc";
+> +		spi-max-frequency =3D <50000000>;
+> +		spi-rx-bus-width =3D <4>;
+> +		m25p,fast-read;
+> +
+> +		status =3D "okay";
+> +
+> +#include "openbmc-flash-layout-64.dtsi"
+> +	};
+> +};
+> +
+> +&gfx {
+> +	memory-region =3D <&gfx_memory>;
+> +
+> +	status =3D "okay";
+> +};
+> +
+> +&gpio0 {
+> +	gpio-line-names =3D
+> +		/* A0-A7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* B0-B7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* C0-C7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* D0-D7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* E0-E7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* F0-F7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* G0-G7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* H0-H7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* I0-I7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* J0-J7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* K0-K7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* L0-L7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* M0-M7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* N0-N7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* O0-O7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* P0-P7 */=C2=A0=C2=A0=C2=A0=C2=A0 "button-reset-n", "control-reset-n=
+",
+> +				"button-power-n", "control-power-n",
+> +				"button-nmi-n", "control-nmi-n",
+> +				"", "",
+> +		/* Q0-Q7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* R0-R7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* S0-S7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* T0-T7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* U0-U7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* V0-V7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* W0-W7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* X0-X7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* Y0-Y7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* Z0-Z7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "";
+> +};
+> +
+> +&i2c7 {
+> +	status =3D "okay";
+> +
+> +	eeprom@57 {
+> +		compatible =3D "atmel,24c128";
+> +		reg =3D <0x57>;
+> +		pagesize =3D <16>;
+> +
+> +		nvmem-layout {
+> +			compatible =3D "fixed-layout";
+> +			#address-cells =3D <1>;
+> +			#size-cells =3D <1>;
+> +
+> +			eth0_macaddress: macaddress@3f80 {
+> +				reg =3D <0x3f80 6>;
+> +			};
+> +		};
+> +	};
+> +};
+> +
+> +&mac0 {
+> +	nvmem-cells =3D <&eth0_macaddress>;
+> +	nvmem-cell-names =3D "mac-address";
+> +	phy-handle =3D <&ethphy0>;
+> +	phy-mode =3D "rgmii-id";
+> +	pinctrl-0 =3D <&pinctrl_rgmii1_default>;
+> +	pinctrl-names =3D "default";
+> +
+> +	status =3D "okay";
+> +};
+> +
+> +&mdio0 {
+> +	status =3D "okay";
+> +
+> +	ethphy0: ethernet-phy@0 {
+> +		compatible =3D "ethernet-phy-ieee802.3-c22";
+> +		reg =3D <0>;
+> +	};
+> +};
+> +
+> +&uart5 {
+> +	status =3D "okay";
+> +};
 
