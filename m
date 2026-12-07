@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CADC5606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 19:58:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DB1A606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 19:58:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a1XB6ior;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TxtTUW3Y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kj7OdsZE;
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PfYiJmVN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
@@ -14,48 +14,48 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=CgoyERRD/KDnZYxL/UMIE7rnf7wZDlM95zQl8/TtNm0=; b=a1XB6ioroXR05S5O99XpJJMw/P
-	ZMtZHZpTFRr8br/w5yJU5T2yY3uHiCP0j7pGspZpsaqGOwvqB5UQh9YIibpcrhPIPi2Ck9+kMC5sw
-	amFPfD7yuP4vr4kabi86MVr1i2kEYrAtuVO/Kz6nCCoieAEL9iIQW7efrYCo4v0oN8q7TmvQnCrKj
-	aW0WlWSHrbxqjJtuSnjUa0MTpFlp2Mo8xz9KFwjknI3/2HAueOOi+i66h4k0rjXKgjNRJ4dkBRFOq
-	XciLy3Q7LFgf6S7QgQfzCgtF0Ve81lwDjWt69mLvIP3VWb94qmeZHqcP/BL1NiRNHmERSrAhtHVOn
-	i3UvL4IA==;
+	bh=u3JTn6DFxqiJlz+L214MB5tz7En5+WGOao+JE1FVUDE=; b=kj7OdsZEBMrYGmpP2DMKmktFH/
+	NXLqCI7N7PVnOpzdT/3tFZwn1xnz6vaZFYEhm866TL/Ov13sOXzo7304RPsRAhvGhzhgXfzs9FZrU
+	+1BftZ8Co1s30eed18LHQuHKFJkSavKG68NHtzGFJdBOguGIq16eyGDzRIxDMrgo+gw5VmPsumvd8
+	/jQU2h3T90eva5BNZpBRVrcldpnjqI5Ep6CyisQ+QwL0F+PUIKXGu02PdzKERT7shb3dnrCccDqfc
+	G3T2vyuX7xHBG6QaCwCrjGxvR6hc4vxarMcpnMoOA1wi1qV5+DH3V7BnBvkFmA78v9ZeCoZUvkCa1
+	VHPoHwlw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaeqv-000000078JM-3JIC;
-	Mon, 07 Dec 2026 19:58:25 +0000
-Received: from mail-eastusazlp17011000f.outbound.protection.outlook.com ([2a01:111:f403:c100::f] helo=BL2PR02CU003.outbound.protection.outlook.com)
+	id 1xaer2-000000078L8-3kyr;
+	Mon, 07 Dec 2026 19:58:32 +0000
+Received: from mail-westcentralusazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c112::7] helo=CY3PR05CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaeqs-000000078J1-3jJA
+	id 1xaer0-000000078Js-1b3W
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 19:58:24 +0000
+	Mon, 07 Dec 2026 19:58:31 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PFeAJ3o+Y5OGoPoTGh6P2MPwM85qK+KXpp0l4i/w+3VjYGtMkkQ3RQ3rL1vGExxNb3yrBIQ0R4rf23+EBGEMtjx83U2pBA4mjgiDJqBW4jPGUrg/Gjf8dSNFT8K0VpZ1FQp1rGFdELIUHhYcP1w8d7MN/JZWDu4OpzNRsULUYKO8lMjZe/tz5iBx0PHt5CIfIR7eOr9Hj7fInbWczmx+i81BjleQ98PGoHeV7XMDUfn6mb1+UAw16PCwrsVCy0YZ/iUJJ/gjVTtRENzWB/ZfsRm5p4oF/K9bhQibjW27MPs9dhLpNP/H65R2e9d0Yl9KqqfSgACHhF+Eut2yXONvMw==
+ b=dOb9YF98x4gNDKmDGjUVUv6+9qxgU0TDKfJAX3X+w9MlDzwmT35C2gwcKbRVzGRliBEcf+0PbCwQokaT1exFuW/wfS0PQcSTyTmy15Mpri9KMtifrJ6WbGyaJRbkARygeY2jYOCm1L2oeTCU3q1UEVT/FiTA9PvZuMq4HVYdltdUaG9oWLjKBeXrHM4pPA6biNasQiUuCqMiytSUzvy2+2HOCh6m0CB2KrTwpdfC79mgGLM4zfgda8hdFlBshvvZiMvhEsuUKPh/DxxAUFHrta4zhG3WI4Qfth6shlwdtKpBmkk4CVcuu35lFQkD/QD70+PwHMPkAH+c+0DxF25cOA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=CgoyERRD/KDnZYxL/UMIE7rnf7wZDlM95zQl8/TtNm0=;
- b=sWzsc+pvux1rZpzdDK1bJKrbT6o9Os7ROszFD4LVnVLzKeNp43zFR+z5jYrfPFoE4U4p4pIbhsfEw+d2jqcHWu6rorubipzM6FXhH6iMHpTnrrfhGOmOK51MHGfHLr9n3kg5Nrx64lnNDIbNrzLnlUpTLGCnKiJn+ZSdzihEZXa3u5VtJH8f1G+tWI9lYhWkKua1nxYhHoig79XLCT4xe4z3A9LgUoweU6gTQ5zQI/Cc8O5527N+/zdKdi9k92wBS0M0snKS55ma8Y4miv5t86l2Ew101f294NeBOBjpW9hPzrwGWJ26uNkgRIShWWpPO4vbWHOWZTgqpnYwkte0oA==
+ bh=u3JTn6DFxqiJlz+L214MB5tz7En5+WGOao+JE1FVUDE=;
+ b=S57wQiA858L5dTHkQkauW0czInlQuTpfRsjaRlPFcjgbxwlNtiwK8jF1mDgoIJxKO4XJGD8vuVXLMjOIW8UsjSNCg0L4OjrvPTci9f8MZM5mk6/UswLSpCNALO9AEsVr3ZrPKkw1hU7BLaNZP4hbXCUPRrEDaZdceIzqEepXqPY42w4NnnpxQlhY0/lZSlSAZsGnS5n/8McRifSqXisNnjk6sHGPy9LaW2oK05f9wZAnmrXMbkP5syxQLSAlNfNMiecJudelZ/9Ndp8TSjdw5nXQ8H1M3XiqP5eh88ZTELIv+etoOfzm6dPSoVipZVoDBIN300+fziIJWr4U4ZUjvg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=CgoyERRD/KDnZYxL/UMIE7rnf7wZDlM95zQl8/TtNm0=;
- b=TxtTUW3YmMWDGyCr9LBggXXuARplA6yCFYnZbQVYgWGJUqKDM/CbnCKs3WNTOEomAQ2FDD+zV2wNl7BHuBKUpJ9pVj3VqpkGWGZXut5IWVabpVdUQYimHoyAUfQ6f4voChlPhLCTx7INPpgaTaUxdo3tcUe+VN9KDC0YolnYbeWNzgqhCj0fyac4mYD7tomC13/umnzLcUGm0Rcgek20tgEN2WywlXE6mlcTDxTewTlgWzr4Omrn1KFEXhys103ajgqtiyVyGEO1NjuNYFzCuuKZohXEAG9et4g8pDmI8XdTEn2MA64+jAxkf2j3gEkopuXHiFapU/nD79MyZzHNSg==
+ bh=u3JTn6DFxqiJlz+L214MB5tz7En5+WGOao+JE1FVUDE=;
+ b=PfYiJmVNSB7tI0g+kYMUf7xqZ7PYot957jxd0MNwtBLLKkrK1jH/sw1Z7dFC8/fN1sVIjA67dUZ/5lX0mjmvHPffdXJFLm/3Euzgfdak0xRWNTozJlbON0e8OchGfeEiIGu8yNU7NqEU7xeggN/vekGbffOYt8zU3F0JrUZbZ5bOdLZ/DwZIU3Q/F+i/SpLu1PTTMV7oHqIijcEKM7qcehA2rtri73pb4PF3F5V0HBhxQ14vJJXSIq/YPNk4LR8mqucIumrXOfHcNhkdARb6Rp4Ltgu/pxeWvAI0VCOEP70JuSEmvsiNLPhIHl/tthdiLxHdCouKkhg7fGCSOHNRSQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from CHBPR12MB731189.namprd12.prod.outlook.com
  (2603:10b6:610:33d::12) by SA1PR12MB6677.namprd12.prod.outlook.com
  (2603:10b6:806:250::16) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 19:58:09 +0000
+ 2026 19:58:22 +0000
 Received: from CHBPR12MB731189.namprd12.prod.outlook.com
  ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
  ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 19:58:07 +0000
-Date: Mon, 7 Dec 2026 15:58:06 -0400
+ 19:58:22 +0000
+Date: Mon, 7 Dec 2026 15:58:21 -0400
 From: Jason Gunthorpe <jgg@nvidia.com>
 To: Nicolin Chen <nicolinc@nvidia.com>
 Cc: iommu@lists.linux.dev, "Joerg Roedel (AMD)" <joro@8bytes.org>,
@@ -68,73 +68,72 @@ Cc: iommu@lists.linux.dev, "Joerg Roedel (AMD)" <joro@8bytes.org>,
 	Pranjal Shrivastava <praan@google.com>,
 	Samiullah Khawaja <skhawaja@google.com>,
 	Mostafa Saleh <smostafa@google.com>
-Subject: Re: [PATCH v3 08/13] iommupt/armv8: Implement the iommu specific
- components
-Message-ID: <20261207195806.GA243473@nvidia.com>
+Subject: Re: [PATCH v3 06/13] iommupt/armv8: Add the 64 bit ARMv8 page table
+ format
+Message-ID: <20261207195821.GE17448@nvidia.com>
 References: <0-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
- <8-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
- <axMr20tSwAkfO/8j@nvidia.com>
- <20261207174451.GD17448@nvidia.com>
+ <6-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
+ <axC0v8xs5P4cxh6e@nvidia.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207174451.GD17448@nvidia.com>
-X-ClientProxiedBy: YT4P288CA0090.CANP288.PROD.OUTLOOK.COM
- (2603:10b6:b01:d0::23) To CHBPR12MB731189.namprd12.prod.outlook.com
+In-Reply-To: <axC0v8xs5P4cxh6e@nvidia.com>
+X-ClientProxiedBy: YT4PR01CA0101.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:d7::17) To CHBPR12MB731189.namprd12.prod.outlook.com
  (2603:10b6:610:33d::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|SA1PR12MB6677:EE_
-X-MS-Office365-Filtering-Correlation-Id: b59c8a54-66f1-4bf6-5b41-08df549c69ce
+X-MS-Office365-Filtering-Correlation-Id: 38e82e0c-6944-448a-1957-08df549c729f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|366016|23010399003|7416014|1800799024|11063799006|4143699003|18002099003|22082099003|10067099003|56012099006;
-X-Microsoft-Antispam-Message-Info: Eg7DV1aKGbR8KYoWLZncopNMfwP54B+8jXb6JFNmG5AVFnW6VgqmnCmsd/89qokORTZPBzTrZp3OyTITiGS5gtnQAIzCtgAAfJWqM/fNdgPEA4YXHvSBmZnaTSisF8NdG8DgLK3Xbi1UhNz97wZm/Bcv3Lxv1RSQQ5cILEhDBsv4chtT3iRAuiQMICAqAKlDlL/pBn2y7tiHejXBWI7xIvwc12Q6Pq13YV1eSpYvqmu4Axsr0uqYnhDkNkXtUgmCBPg8cXJWXJQng9txvaQTPjsh13FR07j77QzvA/9MLv9811cPpA4sjHiz1/bb9bovoGMUxGJM/Eg/noaME9bJdztZ07OsMZrlOc3ZL8QIdTvOdZmd3povULMA2armXnobgAQOvRZ76YShU5smelMRk13NCM0Qn0KEQ/4khGg9mlIHO7bMPH5S21Nq4EjlOdKO2i3Jn0+fWy6xOqpVuVEin31KkH6V8NUa1+QN7CarTQNSH/EKofVZ7NoXTWIrkmahZAL82Aw/BkrZY+Li6iozFinr8RklScEE+Wqo32N8xwdnqxLDRqH41LBzt3FN3IgqSqNoMf+upYcUa59ZquOUiLQsGMdEu1SxVxF2/5gXFmHg3BJyQHMhk6Ar8xmWFJ/1fPZb9XX+bSw3zfuaVh01cZouYJPlrChlXHCsLrRF47Q=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(7416014)(1800799024)(11063799006)(4143699003)(18002099003)(22082099003)(10067099003)(56012099006);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|366016|23010399003|7416014|1800799024|11063799006|4143699003|261009223027099003|3023799007|18002099003|22082099003|10067099003|56012099006|261102123227099003|261026121527099003|261026140227099003|261028144727099003|261021123027099003|261021135927099003|261021121427099003|261022113327099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info: l15RKDAkm41at3A1vnpUrFlBeTi3zAszpMd0zphWKbFFIgoAnw56ev090cBYO7T8OSnqZouJseIeXz6wC6iBgXMtJR7v5LaDQVhhwq5w6cRP0OQKlvyTSrQ5pRP3Oi20JSpo7XTsaMlU6MF5vyAB2p1aK5ZERt+uisSIPKTYohoDH/Er2fXAbXnmJX0eNOpSiFFZn1/cLkNgF6cuQoQjYASlArya5T4AksKVSTPq+5w0wWTidhRU5ZZxfjs6PVDDMn+syu/NZam1csfZnnCeLeQpEdNm9aeEO6LYbj0hEKvGDpV9kV3qiSntrCBETqxJKXQSgQkWHCzvlRC55Ky8jLi1JTXnAupJMGehqE2fgxE/ghhX0bJIBpZb0VPpjaIifrGu/5vLlIUup0kfqRKmoFbtZy5sDR5kODIGaCqrSUSz1kxpxRhZR1aU5t4EIRor7VCN+wukzQC+Nk81JcmWuGNmAIUpTPfIToO4N9tnJoKccPd4ICuikjlHhetZd2Z1JHv4fi2o2CldfxNE9JoKQivb2Xpbbl8EE9vrJrzROh07FGnKwhon7PjO6GGOrH5aAExM68R3yZqERYnk8PptyUPoCR9668MABzn9j2jMm0hewjg5D60aCV4e3ZcuAei5ykqfLGehwLiCdymBEQonqnnsXUbOdpT70cSK8MpLs2Y=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(7416014)(1800799024)(11063799006)(4143699003)(261009223027099003)(3023799007)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(261021123027099003)(261021135927099003)(261021121427099003)(261022113327099003)(261022105027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?tc8VqV2Ojn673vo3JWRXw+D87bRGwxcGerPuHFCYz3EPqvPUSfrUWkLqikSf?=
- =?us-ascii?Q?Ukiu6LFicCZnIgY+trZ+sYrpUhvPhi5R9Sb7ojA+9dyZ0plPSJMO8o0IHvH/?=
- =?us-ascii?Q?+QVK91x0OhvaLMQz0IRbbWrYv48JrDuhlekNBm4Q3B1Gtl1LmIWqHxS3iIf+?=
- =?us-ascii?Q?I3thQ+dM8aalLmE3di4JusnTkAfoArQiv89p/FQCGnD/Coj883YYQWkruNGq?=
- =?us-ascii?Q?81kdlJ2I7iwZlVQKeS2ZjO6ri5Am6qHq4TdakqpH2VfYVBcjD7NJmWo0A5Fn?=
- =?us-ascii?Q?5FHSvT6qqnH+r0L8ol46teImQNoMHd5xa58g22I4v3MOBiTuppfVk6Sf2SnX?=
- =?us-ascii?Q?btV2bn3+8VD+DHyyqShEDuqabKTNF61UWYJPowUIIkK4YKR9NZvTM21gjPy2?=
- =?us-ascii?Q?xB5p2sRI6xLBJ/ECgqu1xUlyXF+8/YHXYAnuIfIaH0wmmMzUj0DLlGLUKWrW?=
- =?us-ascii?Q?R4kqVV7DMAHG9gcPjA9dytEobE84IJRDzN2ZEuQAe+I8R5xKHw6qaU1Omriq?=
- =?us-ascii?Q?e8a3ESbuoppBeIqsTyLeUPKEjSjiFuv8gWvB3utvUWjAgafux47QN+RHZk7X?=
- =?us-ascii?Q?3/S0aRtisqQSrCRhj7sr40mVF5Bosk8VvXKHKnEgCHsC9TSYzTIHlIi32Rc0?=
- =?us-ascii?Q?c86wvyN/ZebRHHoRO5KN1VJwIO8ItMGjabIVRwxFgV6qSvbk4koqcXl85TWd?=
- =?us-ascii?Q?xlksk4DBBdMesgL9OhitHEqZXlYKM2GuWkw2qs+jmXXjw9xu05Xx8TO7wnrU?=
- =?us-ascii?Q?7Q2yAAoUdkDwQr14wqMhfLr/k2CV6SIRMGXpxeu6mlJtzuyXRKViy0FcE8N3?=
- =?us-ascii?Q?Q1AdvfPRZ5SNnovfQG7PCvBnh5++tvuQduJ87asATE3WEVkV5EeUpHj8Yalj?=
- =?us-ascii?Q?IfikYwr7AxpsTkBWpD8krvJZnbLNuea6hHczxJmmoWPCeKtCPJb2EGu8o8H+?=
- =?us-ascii?Q?+E6HweMKh44bK2Ziqi2tC1Nm/NVky50deljzQ+zFDDluBFtTzHv+B1q4Fikt?=
- =?us-ascii?Q?jqoLGErra3qqHwTTL7QPQQ+RLIR2tGhFmoZoykp5XvPEsyjze8mj2J54hcFC?=
- =?us-ascii?Q?vjK6GTZCDdehqobwwlbS0oD0VW3BSDqadNOJOoc6cqidoOCBOycy80Jk7VKj?=
- =?us-ascii?Q?YnYWl8kNP0Zh+imtnkgG5SR6IzyUiS5F39Rp5yS5foAmtdAHGnrwP4BeHVeU?=
- =?us-ascii?Q?Wn0T8jl344CVyy/HxJPBatx8WNxNqXU96yNSpdp2g09fPMAGTIY9y9LcpZZs?=
- =?us-ascii?Q?sdCsfydfK1m/SgO0KGl0M3nFDe4P606t2zmPU/J/hYWHCDCeZGQONoXOb/HS?=
- =?us-ascii?Q?H/oFMkn0sy/m301N4THunlDliLocvHJS1U7prrmWStlEROVnm7+SZ2QPapSo?=
- =?us-ascii?Q?M5HeC6OBm1beyxQNTllYvuGo/BHTGW+n7NRiHhgWqvLudrrtcm16XWh3+wuN?=
- =?us-ascii?Q?IBgKKV92D6uRX36FzoJE4sYwml/pLviJbLnRBp6/fUj5EGWuYpfe7vAzTM4L?=
- =?us-ascii?Q?dmdksEY+oottt5wlxBBxfZqe5gSbAQsQI6pd8uYvcswK/MskDWf4NdF92XWD?=
- =?us-ascii?Q?4L0nimFqPP8BId16JbyVGGoS6ZmfJAEHEFAC3CaII5cWWc9ZsMJQ/4WG/y+z?=
- =?us-ascii?Q?fiBb9BnEEyEZhAGMzqqpx03qK1pkqwMUaMCFYLhRLSc+z777gwab5E3mRfnn?=
- =?us-ascii?Q?cJDq3Qtu5cTmKeEguNNjLwRXYBr7Hf8hLAje7GwWPyRwwGtt?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?RCOvBYSxFO6Lh9v8rISZAMfWe81o+LE3OtnIAaPTEa4XU2SwdgiKKlJj8gAK?=
+ =?us-ascii?Q?k3ZF+6k0lySEhwn+a0e2vEyjSDFSX7jCvkmSe15HNoS7ulMYc8/3B33SORim?=
+ =?us-ascii?Q?9/liZOxC7mnfylsGTMzYfTBqb+C6O56XwFLDe1OslmSIXa20/BBOibVaaify?=
+ =?us-ascii?Q?RFmNwsiNKbbef56522bfEv3sp4AStNWBLTNwSoty+cQBNEoE8sau8BegsA8N?=
+ =?us-ascii?Q?8O+bZrNagVy2C71j6rHIIavdbhl5z9e5tW68jmoynbSqcHkhOVjrewNiy/iQ?=
+ =?us-ascii?Q?CNxWdKL5iqOxD1uKBBp5OYUZdDoPMMOt9Wpnw56n45RSqLm4J9dXWRgmthDH?=
+ =?us-ascii?Q?c8z+NmxCz1/T9jlOOXRH+Vc6qjoyAk+J6O6TnxKqufsugmrl0N84YJruG6Ej?=
+ =?us-ascii?Q?AeFlS357RIgaCbh/SgYh6dJrBJuxawyyt8CtcVYDq+aqB/oCo1VonxVKsNr9?=
+ =?us-ascii?Q?iMyLgPym0rIdkQllVkx7BSRRmlx4Pijf7BljJq1MR0cNa/jReYGu5e/Obuhw?=
+ =?us-ascii?Q?hn9K3L0t3jTMlRFgKjtCDZoNNPvXbMXaAObQ4gTstJinAX+F54b3u9jbtOdh?=
+ =?us-ascii?Q?fVBFzWvtP/mSsAxQfEOLOpNu8C0kphp7qF4YOrpNk3zLuWlhpa/pXIHnvd40?=
+ =?us-ascii?Q?DaJpMGAZhWfaLx13PblRolruihSoU+Jfiphkt4PJGW45CFeh6yief1ozh9TL?=
+ =?us-ascii?Q?gtYjiZ7qkUQ0CeJjXEWufDbo2Qw8NebKqTG8uvAnQPlVZ1Af4EFNmtdTYsPG?=
+ =?us-ascii?Q?RJykGYSDMYgLICQkAJj6y4wno+K3zii46r7MgiGUrGOZlogmubd6smh2uwlD?=
+ =?us-ascii?Q?CVXcrJENRAEgXofD57BKGRWB0RWnGeY2BsXfFaryRlkyRsdAZrjlF0KLk/p8?=
+ =?us-ascii?Q?wd0YjWZZKZEfbMc2MuihFeoarwQWWDZsvJgXXhI4lvfbyO1H2uZDucAJtfCs?=
+ =?us-ascii?Q?O7EnbHYDmHa1VbVi1wyfZ3xptI9kvXe/w3/GYtQ4UeDEBSJYXAGe7PTCVq3f?=
+ =?us-ascii?Q?JXpUbAAdeZd1uiMeHuLwehzrWc7vCuNRmRoqhFY+1n9ra67WoqjYJSWy1mZb?=
+ =?us-ascii?Q?49Y4FDLRPcnfSoe2Vc32V4BPgbc0/jqowC+QNlg8aEMezu0OuZ5Ow3E5kvn7?=
+ =?us-ascii?Q?bCeVnxvj5r4nZiguwyO/VFj9U4aNQQIjmnGo0Wi4zLclpsX6+X544vB/r5IQ?=
+ =?us-ascii?Q?kXzL/mNpEw0xEcHSWpfGQjuKDS2uFD0Db0+VxrBqtvHzlVO/3B3B3JCxcrhP?=
+ =?us-ascii?Q?W0QZJv1wF2q5TQKbcwncdfd1Ye3PGnk78lp8KqgEgkWOhDLtZPOofUuxBQwy?=
+ =?us-ascii?Q?NLvfxNKE4ZnSa//DO0aHKZGn2UgdcTDgSvOzrPFEMGD7PT3iDE4ZFzUK10SU?=
+ =?us-ascii?Q?wgjMdypWbcnFLqcQg9ygTd8gTCqSmaU8e6uh+qjWTgXXMlHXo3DQJ8jrqGJL?=
+ =?us-ascii?Q?EM03bFgy2wiz/nicahrSF79Zn7ojG2SmR+OYN23T3gfL2fS4mzx9M23wxiwc?=
+ =?us-ascii?Q?3t3bKtQpWIcY0D5n6sEGcNkQHFqLI1qPkMpQIquey1ygSnc4u1HEVtnfoOHv?=
+ =?us-ascii?Q?nFDEcsXUVrUcv4Bc8kGpbY+TI2jLdkJZ69ifxt0KrD6Z8J89/7RuI8Aw3FN2?=
+ =?us-ascii?Q?L5AyS/J8+sqEcWFVieCptu7ec2zTNkHkG0qd+BW0jVzb5Mtz2nYuQKQgHozs?=
+ =?us-ascii?Q?DVZHBQYeUC+BRKOiDcY+TRUyAgj5AOoKw0K8EZJ/Ooh0Vf+I?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b59c8a54-66f1-4bf6-5b41-08df549c69ce
+X-MS-Exchange-CrossTenant-Network-Message-Id: 38e82e0c-6944-448a-1957-08df549c729f
 X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 19:58:07.8433
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 19:58:22.6163
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: BjzulRhPpLUbQ4or/X4tkQql+ZpfdhAMOW98Y89ODyWCssR0pAKzC+OqRMNqkT4p
+X-MS-Exchange-CrossTenant-UserPrincipalName: SxlCj2FxoW1Ap4EcnGVuWVUAfJLjeq/H56m+oVgqJKOGC8yHjMsvB6vo4mOoba9q
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB6677
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_115822_932510_87345E8B 
-X-CRM114-Status: GOOD (  18.21  )
+X-CRM114-CacheID: sfid-20261207_115830_473569_8CC57189 
+X-CRM114-Status: GOOD (  39.06  )
 X-Spam-Score: -2.4 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -146,83 +145,216 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 01:44:51PM -0400, Jason Gunthorpe wrote:
-> > > +	/*
-> > > +	 * R_SRKBC: For the 4KB granule, an initial lookup level of 3 is
-> > > +	 * only supported if FEAT_TTST is implemented. See Table D8-9 and
-> > > +	 * Table D8-24. FEAT_TTST is not supported.
-> > > +	 */
-> > > +	if (pt_feature(&armv8pt->common, PT_FEAT_ARMV8_S2) &&
-> > > +	    tgsz_lg2 == SZLG2_4K && levels == 1)
-> > > +		return -EINVAL;
-> > > +
-> > > +	/*
-> > > +	 * D8.2.2: Always use the S2 concatenated tables feature (I_TDMHR)
-> > > +	 * to fold a top level of up to 16 tables into the next lower
-> > > +	 * level. Since FEAT_TTST is not supported single level cannot be
-> > > +	 * selected here either. Notice that there are a number of cases
-> > > +	 * in the spec that require concatenated tables (eg R_DXBSH),
-> > > +	 * since this always uses them it is OK. See commit 4dcac8407fe1
-> > > +	 * ("iommu/io-pgtable-arm: Fix stage-2 concatenation with 16K")
-> > > +	 */
-> > > +	if (!pt_feature(&armv8pt->common, PT_FEAT_DYNAMIC_TOP) &&
-> > > +	    pt_feature(&armv8pt->common, PT_FEAT_ARMV8_S2) && levels > 1) {
-> > > +		unsigned int topsz_lg2 =
-> > > +			vasz_lg2 - (tgsz_lg2 + (tgsz_lg2 - ilog2(sizeof(u64))) *
-> > > +						       (levels - 1));
-> > > +		if (topsz_lg2 <= ilog2(16))
-> > > +			levels--;
-> > > +	}
-> > 
-> > Should we move the "levels == 1" test (R_SRKBC) after concatenation?
+On Wed, Dec 02, 2026 at 04:15:59PM -0800, Nicolin Chen wrote:
+> On Sun, Nov 15, 2026 at 07:30:36PM -0400, Jason Gunthorpe wrote:
+> > +++ b/drivers/iommu/generic_pt/fmt/armv8.h
+> > @@ -0,0 +1,485 @@
+> > +/* SPDX-License-Identifier: GPL-2.0-only */
+> > +/*
+> > + * Copyright (c) 2024-2026, NVIDIA CORPORATION & AFFILIATES
+> > + *
+> > + * The page table format described by ARM DDI 0487 L.b, Chapter D8
+> > + * "The AArch64 Virtual Memory System Architecture" (VMSAv8-64).
+> > + * With the right cfg this will also implement the VMSAv8-32 Long
+> > + * Descriptor format.
 > 
-> Yes, very good catch
+> Nit: M.d is the latest version. See if it's worth asking AI to
+> update it and the session numbers in the file.
 
-Ah, not quite exactly it turns out there are some other interacting rules here:
+I wrote this years ago at this point, I will attempt to use AI to
+scrub everything to the latest spec reference.
 
-I ended up with this:
+Actually given how many little mistakes you found I'll have newer
+models scrub it again.. I did this excerise earlier asking it to check
+what I wrote against the actual spec text.
+
+> > +#include <linux/limits.h>
+> > +#include <linux/sizes.h>
+> > +#include <linux/string.h>
+> 
+> It seems that these three headers aren't used.
+> 
+> > +enum {
+> > +	PT_MAX_OUTPUT_ADDRESS_LG2 =
+> > +		(PT_SUPPORTED_FEATURE(PT_FEAT_ARMV8_LPA2) |
+> > +		 PT_SUPPORTED_FEATURE(PT_FEAT_ARMV8_LPA)) ? 52 : 48,
+> > +	/* See armv8pt_iommu_fmt_init() */
+> > +	PT_MAX_VA_ADDRESS_LG2 =
+> > +		(PT_SUPPORTED_FEATURE(PT_FEAT_ARMV8_LPA2) |
+> > +		 PT_SUPPORTED_FEATURE(PT_FEAT_ARMV8_LVA) |
+> > +		 PT_SUPPORTED_FEATURE(PT_FEAT_ARMV8_LPA)) ? 52 : 48,
+> > +
+> > +	/*
+> > +	 * D24.2.195 TTBR_ELx BADDR:
+> > +	 *
+> > +	 * Bits A[(x-1):0] of the stage 1 translation table base address are
+> > +	 * zero. Address bit x is the minimum address bit required to align the
+> > +	 * translation table to the size of the table. x is calculated based on
+> > +	 * LOG2(StartTableSize), as described in VMSAv9-128. The smallest
+> > +	 * permitted value of x is 5.
+> 
+> The spec (M.d) defines 6:
+> "
+>   D24.2.208 TTBR0_EL1, Translation Table Base Register 0 (EL1)
+> 
+>   BADDR[47:1], bits [47:1]
+> 
+>   When TTBR0_EL1.BADDR represents a 52-bit addresses, all of the following apply:
+>    - Bits A[51:48] of the stage 1 translation table base address bits are in register bits[5:2].
+>    - Register bit[1] is RES0.
+>    - The smallest permitted value of x is 6.
+>    - When x>6, register bits[(x-1):6] are RES0.
+> ".
+
+Oh.. I copied the comment from the FEAT_D128 section which is always 5
+bits.
+
+Yes it should be made 6 bits then.
+
+I changed it like this:
 
 	/*
-	 * DDI0487 M.d D8.1.9 R_PLCGL (Table D8-7): without FEAT_TTST the
-	 * maximum permitted TnSZ is 39 for every granule and stage. FEAT_TTST
-	 * is not supported. DDI0487 M.d G5.5.6: VMSAv8-32 has the same 25 bit
-	 * minimum.
-	 */
-	if (vasz_lg2 < 25)
-		return -EINVAL;
-
-	/*
-	 * DDI0487 M.d D8.2.2 R_HRSBS, R_JKZFY: Always use the S2
-	 * concatenated tables feature to fold a top level of up to 16
-	 * entries into up to 16 concatenated tables at the next lookup
-	 * level. Notice that there are a number of cases in the spec that
-	 * require concatenated tables (eg R_DXBSH), since this always uses
-	 * them it is OK. See commit 4dcac8407fe1
-	 * ("iommu/io-pgtable-arm: Fix stage-2 concatenation with 16K")
+	 * There are many rules explained in "D24.2.195 TTBR_ELx BADDR" the
+	 * worst case is we need minimum 64 byte alignment, so just stick with
+	 * that and ignore the cases where only 32 byte alignment is needed.
 	 *
-	 * DDI0487 M.d D8.1.10 R_SRKBC: For the 4KB granule, an initial
-	 * lookup level of 3 is only supported if FEAT_TTST is implemented
-	 * and the PE is executing in AArch64 state. See Table D8-9 and
-	 * D8.2.8.2 R_TJMNP (Table D8-24). So a 4KB ARM level 2 top is never
-	 * folded, the 25 bit minimum above means 4KB always has an ARM
-	 * level 2.
+	 * SMMU S2TTB additionally says: In addition, a 64-byte minimum
+	 * alignment on starting-level translation table addresses is imposed
+	 * when S2TG selects 64KB granules and the effective S2PS value
+	 * indicates 52-bit output. In this case bits [5:0] are treated as zero.
 	 */
-	if (!pt_feature(&armv8pt->common, PT_FEAT_DYNAMIC_TOP) &&
-	    pt_feature(&armv8pt->common, PT_FEAT_ARMV8_S2) && levels > 1) {
-		unsigned int topsz_lg2 =
-			vasz_lg2 - (tgsz_lg2 + (tgsz_lg2 - ilog2(sizeof(u64))) *
-						       (levels - 1));
-		if (topsz_lg2 <= ilog2(16) &&
-		    !(tgsz_lg2 == SZLG2_4K && levels == ARML2 + 1))
-			levels--;
-	}
+	PT_TOP_PHYS_MASK = GENMASK_ULL(51, 6),
 
+> > +/* Common PTE bits */
+> > +enum {
+> > +	ARMV8PT_FMT_VALID = BIT(0),
+> > +	ARMV8PT_FMT_PAGE = BIT(1),
+> > +	ARMV8PT_FMT_TABLE = BIT(1),
+> > +	ARMV8PT_FMT_NS = BIT(5),
+> 
+> NS belongs to S1 only.
+
+Yes, I moved it, and moved this to another patch for aarch32 support
+since we don't use NS right now.
+
+> > +	ARMV8PT_FMT_SH = GENMASK(9, 8),
+> > +	ARMV8PT_FMT_AF = BIT(10),
+> > +
+> > +	/* 64K FEAT_LPA: OA[51:48] in bits[15:12], Figures D8-14/15 */
+> > +	ARMV8PT_FMT_OA52_LPA = GENMASK_ULL(15, 12),
+> > +	/* 4K/16K FEAT_LPA2 (DS=1): OA[51:50] in bits[9:8], Figures D8-14/15 */
+> > +	ARMV8PT_FMT_OA52_LPA2 = GENMASK_ULL(9, 8),
+> > +
+> > +	ARMV8PT_FMT_CONTIG = BIT_ULL(52),
+> > +	ARMV8PT_FMT_UXN = BIT_ULL(53),
+> > +	ARMV8PT_FMT_PXN = BIT_ULL(54),
+> 
+> The bits for UXN and PXN are swapped. And S2 doesn't define them
+> as UXN and PXN but XN[1:0], 
+
+Wow, the compare test passed with this too.
+
+> Perhaps move UXN/PXN to "S1 PTE bits" and add an ARMV8PT_FMT_S2NX
+> to "S2 PTE bits"?
+> 
+> > +	ARMV8PT_FMT_NSTABLE = BIT_ULL(63),
+> 
+> This doesn't seem to be common but S1 only.
+> 
+> Bit-63 NSTABLE is only defined in
+>  Table D8-50 Stage 1 VMSAv8-64 Table descriptor fields
+> 
+> not in
+>  Table D8-51 Stage 2 VMSAv8-64 Table descriptor fields
+>  Table D8-52 Stage 1 VMSAv8-64 Block and Page descriptor fields
+>  Table D8-53 Stage 2 VMSAv8-64 Block and Page descriptor fields
+
+I moved it out of this patch as well
+
+> > +/* Number contiguous entries that ARMV8PT_FMT_CONTIG will join at this level */
+> > +static inline unsigned short
+> > +armv8pt_contig_count_lg2(const struct pt_state *pts)
+> > +{
+> > +	unsigned int tgsz_lg2 = armv8pt_tgsz_lg2(pts);
+> > +
+> > +	if (tgsz_lg2 == SZLG2_4K)
+> > +		return ilog2(16); /* 64KB, 32MB, 16GB, 8TB */
+> > +	else if (tgsz_lg2 == SZLG2_16K && pts->level == ARML2)
+> > +		return ilog2(32); /* 1GB */
+> > +	else if (tgsz_lg2 == SZLG2_16K && pts->level == ARML3)
+> > +		return ilog2(128); /* 2MB */
+> > +	else if (tgsz_lg2 == SZLG2_64K)
+> > +		return ilog2(32); /* 2MB, 16GB, 128TB */
+> > +	return ilog2(1);
+> > +}
+> 
+> In "D8.7.1 The Contiguous bit", I don't see the 8TB and 128TB
+> being listed.
+
+Hmm my notes are this was something FEAT_LPA2 added..
+
+But I can't find it anymore, and I sicced AI on it and it can't find
+anything, so I must have made a mistake trying to read it.
+
+That gives a new top summary table of
+
+ *   generic_pt | ARM | 4K TG          | 16K TG        | 64K TG
+ *   -----------+-----+----------------+---------------+----------------
+ *   0          |   3 | 4KB (64KB)     | 16KB (2MB)    | 64KB (2MB)
+ *   1          |   2 | 2MB (32MB)     | 32MB (1GB)    | 512MB (16GB)
+ *   2          |   1 | 1GB (16GB)     | 64GB       NL2| 4TB        NL1
+ *   3          |   0 | 512GB       NL2| 128TB      NL | -
+ *   4          |  -1 | 256TB       NL | -             | -
+
+> Also, should SZLG2_64K check level == ARML2 or ARML3?
+
+Yes, to align to the revised summary it is:
+
+armv8pt_contig_count_lg2(const struct pt_state *pts)
+{
+	unsigned int tgsz_lg2 = armv8pt_tgsz_lg2(pts);
+
+	/*
+	 * Table D8-104. R_HMQXG: the Contiguous bit is RES0 in the 4K ARM
+	 * level 0, 16K ARM level 1 and 64K ARM level 1 Block descriptors.
+	 */
+	if (tgsz_lg2 == SZLG2_4K && pts->level <= ARML1)
+		return ilog2(16); /* 64KB, 32MB, 16GB */
+	else if (tgsz_lg2 == SZLG2_16K && pts->level == ARML2)
+		return ilog2(32); /* 1GB */
+	else if (tgsz_lg2 == SZLG2_16K && pts->level == ARML3)
+		return ilog2(128); /* 2MB */
+	else if (tgsz_lg2 == SZLG2_64K && pts->level <= ARML2)
+		return ilog2(32); /* 2MB, 16GB */
+	return ilog2(1);
+}
+
+> > +static inline u64 armv8pt_sw_bit(unsigned int bitnr)
+> > +{
+> > +	if (__builtin_constant_p(bitnr) && bitnr > 3)
+> > +		BUILD_BUG();
+> > +
+> > +	/*
+> > +	 * D8.3 Tables D8-50 through D8-53: Bits marked IGNORED in Table
+> > +	 * descriptors and "Reserved for software use" in Block and Page
+> > +	 * descriptors.
+> > +	 *
+> > +	 * Bits [58:56] are safe for all descriptor types at both stage 1
+> > +	 * and stage 2.  Bit [55] is additionally available at stage 1
+> > +	 * (Table D8-52).
+> 
+> Per Table D8-53 Stage 2 VMSAv8-64 Block and Page descriptor fields,
+> bit-58 is only available for stage 2 when VTCR_EL2.AssuredOnly=0.
+
+I'll add a note
+
+Thanks,
 Jason
 
