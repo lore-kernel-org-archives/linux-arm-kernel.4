@@ -2,96 +2,150 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3FB4606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 11:24:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32AD7606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 11:26:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RIPKDt0n;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=at0WMpgy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4rrIHa7Y;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nCia7mIC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:content-type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=r+tx5cNWe3yuG5DoVT8ZPhi5ty+SNZ/kjHZ2RX0Vgm0=; b=RIPKDt0n7v6MQ6NByZK7wSh1m3
-	TJCDA9wrjEowk9ddRqLMMmhjrpG4SAnZuKqxGwwfw7jMxbvXO2cEW21EMqEWgP18NRGvkADS7R2x0
-	sHD2b9CaWj5ZsifKGVDLTGg7tGQ9qs+0irR9QVaVY5d+fGYvDr9ICKgxxmZkb4roOPSfnDlNlu9K1
-	TCyMG+6IstCPu6wJrfqCPbfY6/Zc/HoYWCfegkFwBlZqDvgiBuRH8QhdH9PLIn+fZT+lml4217dA4
-	X38o+afI8Hai4o1pTZGEdSUcsi7v1YX/XFUkcUAOkgSycuELuKUeI+zDcVyjCL5X9Qsl7mI6w75TL
-	xvAH3pXg==;
+	bh=R6jPe6k15MttNSFMV/fFirbS6qJfPd27bF2XJuZRi+U=; b=4rrIHa7Y/CpKEKp5LlpM4ML3De
+	fiQgN+BeVPENcH3wj7m7PSe/QNF87x9IxAOENyyvmH4RfYI09MZPku5lWfFaJ0BLpwIW1wQ8sYBPZ
+	gVYIQaDwssIPdAV2IL3p6EE5Zgc04skO1BAax0jLXq9c0g3AIyD4pcw67KJ3QfzIvIpP3XwQwlJlh
+	zYVIC6twmquoE/bd8eZVnn6UEj9Uq/REujPKIZWtWGoG5WEZY3r9O6vFyyACzXJ3xnot+pck5EVoB
+	Ht2SjYRJ66r76UBLzFSO4SzQI0H15kbNITaZtsqfZEA5Ka8TfAM0shE/un5/xuulUrQmBip+3QKcB
+	zSC4M4yQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaWpd-00000005N51-2O4E;
-	Mon, 07 Dec 2026 11:24:33 +0000
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+	id 1xaWrn-00000005NFq-3WtF;
+	Mon, 07 Dec 2026 11:26:47 +0000
+Received: from mail-westusazlp170100005.outbound.protection.outlook.com ([2a01:111:f403:c001::5] helo=BYAPR05CU005.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaWpa-00000005N4c-2CR3
+	id 1xaWrk-00000005NFR-2cry
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 11:24:32 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796642670;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=r+tx5cNWe3yuG5DoVT8ZPhi5ty+SNZ/kjHZ2RX0Vgm0=;
-	b=at0WMpgyfqUSaqhcIGP2i0rWReBb+rwIgaDzk2RjXFLTAY4Z08Y2Vrz8m6YBtyKHYOXWRN
-	d9C9ioRdm5f/OoGImpwEma81nJfbCsyV4QS57tuDURyjisTuyv2qrMHWm+AOxq1JaGtc0H
-	gSbouMQO94cuoKmW8iJr8qfZAzwJJzo=
-X-MC-Rep: binary re single
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-145-BDZeVBSUODqgAEbXp6EwNA-1; Mon,
- 7 Dec 2026 11:24:26 +0000
-X-MC-Unique: BDZeVBSUODqgAEbXp6EwNA-1
-X-Mimecast-MFC-AGG-ID: BDZeVBSUODqgAEbXp6EwNA_1796642663
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 5C35E180289B;
-	Mon,  7 Dec 2026 11:24:22 +0000 (UTC)
-Received: from pabeni-thinkpadp1gen8.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id E22881955D9B;
-	Mon,  7 Dec 2026 11:24:14 +0000 (UTC)
-From: Paolo Abeni <pabeni@redhat.com>
-To: aiyengar1990@gmail.com
-Cc: maxime.chevallier@bootlin.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	wens@kernel.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com,
-	clabbe.montjoie@gmail.com,
-	netdev@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	nb@tipi-net.de,
-	rmk+kernel@armlinux.org.uk
-Subject: Re: [PATCH net-next v3] net: stmmac: Limit the MTU of normal descriptors to one RX buffer
-Date: Mon,  7 Dec 2026 12:22:25 +0100
-Message-ID: <20261207112226.39835-1-pabeni@redhat.com>
-In-Reply-To: <20261128-sun8i-emac-mtu-limit-v3-1-1ddcb25eba45@gmail.com>
-References: <20261128-sun8i-emac-mtu-limit-v3-1-1ddcb25eba45@gmail.com>
+	Mon, 07 Dec 2026 11:26:46 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=e5dPqIQ1zz/XS0nHqn8OKn1LlyuvvsIh9hccVsuoiOY5XWYz8mxzUS4cS83sHvAw2n68Yzkf0KKUWOwUzyNmwRozKNLH2t8MbY9RH16q3OBIuNOkYjEwza8+nrcPtDUuqBLragIDzWc9oF4bfQ5xtC/gOk6DJyMjHbbLZOIWT3xz8Kho0XotSoJGPojSfuqi2vW4FJGBSwjjDeegRWPRLQZ7x5q1Bc0KOVHp/7gLqMR1KHpfjt9gXdg8L3ndbbNXr7ypLEJugPV/am2ThS/1A/NDEbfEqC8kqGfHBml087DBwstKlFS+xpXOTzlY1Yk0EY6IKO3LrpYs54kIOTJalQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=R6jPe6k15MttNSFMV/fFirbS6qJfPd27bF2XJuZRi+U=;
+ b=adGbeX8FeHAOnDKYZyQt2JvlpfT90IftazQxB0+JkRuqx/dzx11LieHO+n08mwxATSNiP3nLongh7xC2JxYmk75AlStmi8HRW156kWAb4X3jOOxo8qm9kK96sfcTtjBfyy5ZRrCIx+D88P+jZFh22T6fD7u5URJRmHjLjf6t4NpfJ1hTAx1Q+lxVx/AG4C5j+w1EXyWwFiwvVvabLPnjYWwWaRo3q5XUr3ek31QNgpHtKU275xi82omWZ9y1b+VW/ifafW90nWn9Q58sxax5YTHicxHuBu0alSN3kjwfglJlZEoe83q+Wq3NsAvibxIE+HDVslhSCgK2RnD4WuTi9Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=R6jPe6k15MttNSFMV/fFirbS6qJfPd27bF2XJuZRi+U=;
+ b=nCia7mICVgrxj8+QLW8sciAtSilQvGNCJFZcGQQF5Ml0AsP1DWhA4HyLvISFkgQuwIqx0x5TniZW6KdJiNUBvDi3S26O1ayPB3bJ6lP7LFv4TrckdNBiJBsiacSXu3iiwgs55+YEtnOjYk5m6DYnLogR9hvUD+fO++rLKGz6h8E=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY8PR12MB7516.namprd12.prod.outlook.com (2603:10b6:930:94::9)
+ by SN7PR12MB7811.namprd12.prod.outlook.com (2603:10b6:806:34f::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 11:26:33 +0000
+Received: from CY8PR12MB7516.namprd12.prod.outlook.com
+ ([fe80::b6cb:7a8c:fe0f:b9cd]) by CY8PR12MB7516.namprd12.prod.outlook.com
+ ([fe80::b6cb:7a8c:fe0f:b9cd%6]) with mapi id 15.21.0688.011; Mon, 7 Dec 2026
+ 11:26:32 +0000
+Message-ID: <63ce4624-811e-4dee-a405-68c19f0220e1@amd.com>
+Date: Mon, 7 Dec 2026 16:56:23 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 3/3] dmaengine: zynqmp_dma: Add per-channel reset
+ support
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Michal Simek <michal.simek@amd.com>,
+ Michael Tretter <m.tretter@pengutronix.de>,
+ Harini Katakam <harini.katakam@amd.com>,
+ Shyam Pandey <radhey.shyam.pandey@amd.com>,
+ Krzysztof Kozlowski <krzk@kernel.org>, dmaengine@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, git@amd.com
+References: <20261204-v7_reser_series_adma-v8-0-f160586a3b9c@amd.com>
+ <20261204-v7_reser_series_adma-v8-3-f160586a3b9c@amd.com>
+ <axL3gATGwRqWBBHJ@SMW015318>
+Content-Language: en-US
+From: "Golla, Nagendra" <Nagendra.Golla@amd.com>
+In-Reply-To: <axL3gATGwRqWBBHJ@SMW015318>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: PN4P287CA0026.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:c01:26f::10) To CY8PR12MB7516.namprd12.prod.outlook.com
+ (2603:10b6:930:94::9)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-X-Mimecast-MFC-PROC-ID: 3rx2UxTT8ixFbAW6R2o8SCoiroamqE8pqYlw3VyQxZY_1796642663
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY8PR12MB7516:EE_|SN7PR12MB7811:EE_
+X-MS-Office365-Filtering-Correlation-Id: b13b36c7-d782-4ced-d09c-08df5454f21c
+X-LD-Processed: 3dd8961f-e488-4e60-8e11-a82d994e183d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|23010399003|366016|1800799024|11063799006|4143699003|6133799003|261009223027099003|22082099003|18002099003|56012099006|261102123227099003|261021123027099003|261022075727099003|261021121427099003|261022105027099003|261028144727099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: UCPMhYoAHLYIYMV7A6jJ630R5PpcVQM3J6CaOv15BCw1t9mXIDfDdFfcOBJAFfF6c8mheXQvs4tw5ATEIq0T3jq0hX7oLmc7n2cd51hjk9Iya0A7JXjo3Dx4zXXUlVCGB8RZCibvTDXFunLnyOF1M0VjQXZNkJDWRz35uKhtmC4AIQ37a9iMwqiXbPlqpMwmoc85CEDCrn7yr1X6cyqAdwtBdYgwi/PnhA8n9HrZqICjASRjGsCLz5kaLjOBlWAD7szVeJ4YBrcLj/ARF6/T2phTcSKkKLQha2meZdHzonbdJs3GyfAMslWqh8v+dcMAe7HzUQUw4rAP5AxuRRVPa64dj1FnlbO4Q8Hnb6UldQ+BHBmUeGMot7iY8oO5IEvShDwssWoh6JjlfANzWM4VEe1K4xIN1Oa0bl9Fp5IQ2OQsF+dmLuSFx5F4DhYzJ612Aa2eD/GxJGCntTShz+eppEybKB0Ko59uwhS++iWKKHN+OEwXeKI5IQyqVjl6iNAb3nejLuD3XBeN6gb696023zEG8tLIcPcnPKfHqqGpfiDHOlQW2l+2NLjRshzzuqBp78HAMpuiIzrIkBr8dzO9tVlLm1k9o5r6ndpTOn8f0/VL3WBLKVL4IeW5ouSf+sdaS78FZJMaeDzuws2nOIO8WYc6iYqkndMb2TiSym70WZA=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY8PR12MB7516.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(366016)(1800799024)(11063799006)(4143699003)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(261102123227099003)(261021123027099003)(261022075727099003)(261021121427099003)(261022105027099003)(261028144727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?S3B6eVZyd3UwOWNrNU9GaHlYMDNxRS9Ramk5TnlVd3dyZHZWTkhZUTZGbnVK?=
+ =?utf-8?B?S3REWUc5ZUYxdGswREh3YWFKL1RVT3IyT2lRRGNTRHpJYUY1aXJMenBYZVN2?=
+ =?utf-8?B?bnRDdU9tNjdOYWRXQkpscG92cTJzcUxyWWZVaHZjWFpoRzkwQnl3Unh3TU1u?=
+ =?utf-8?B?cEdHWW1kQlZJY3dvcURXNkJFU3RHZmxuUURmb0Z0MUc1SU42RkVRZnAwNlV0?=
+ =?utf-8?B?aHpPU1NxSXhyanpjMmlaYjR6Njk2eitZRWZyNFFEenZCcWtUQU5TYi9IRGI5?=
+ =?utf-8?B?eVg3WndnT0padmwwRE1rYWJVWWlST1Nnamw4ekZkMmJIK0lEVnY3V0xneDE1?=
+ =?utf-8?B?bE8wd0JhWi8yQW10NXcwRWx3cFVaczVoWFJVYTh5cWN3Z1E3RUZ0ay9hQmxw?=
+ =?utf-8?B?Z250Zk82enZ0S2h3Vng4cHVQU3hOQTZOUGNOK1FvRUxCUHdVdFRNbVVnbHc4?=
+ =?utf-8?B?enI0MEk1VXVMYkJIMXh2ZVh0T1F6clBrWGxQY3JHSXl4WWVSeHFERS8rdkxw?=
+ =?utf-8?B?RlQ2dWdFR2w3Umo3TmZoUEdpNFZZdXJZenZCZTZDUEs0NjdIV0Jiemd0S2Fq?=
+ =?utf-8?B?RjVudmNyRWdJZXhhTW1xa2JieXBYcktlY05EK3NhY0h0YkFVcEF1YU0rUGh1?=
+ =?utf-8?B?MU92UDF2Z0RSMWFNUGtiNVpycGhRQnM4bGk0d3l6VXdZbEdrc2ZKRzhmeUt0?=
+ =?utf-8?B?WVR2YUxrTzNzcDlwZS90RDV6Uk8rdUZJUHFVczhYTnYxKzFQd1kwMDZ1MlB4?=
+ =?utf-8?B?RFFYRnhNTXVCNFpRWVBhbXZkNmpqajJIQ3g1TWl0eGY2aUxzakFhZDIzZDFU?=
+ =?utf-8?B?QU5FY0xTb3RrbVFZM2N2Z2cxMjFiU0lSY2Y4QWR3eHg1M3Y4SXlzaDlGc0RR?=
+ =?utf-8?B?OW8yREhaNnBwYWhBNmxpZ25DKy9zTjVKN3B2S0NhOHo5dnFUcXVCZjQyaXA4?=
+ =?utf-8?B?Q0tHajlBQ0JuQ1N5enBzYUgvR1ZYSXIrY2Rtc0xhc2RMeVcvajRuMTkxVUJr?=
+ =?utf-8?B?Z2h4M1hrd2lJMlFwYVMwY09Wb1ZkQVhQRXR6TTdmd0g1NTR4WUFCNFlzR1Jh?=
+ =?utf-8?B?N0dsanJkSE5hUTFuY21XNnordEQyaU9NYWF4enZSVE82b3d0M1pxbnUreFRk?=
+ =?utf-8?B?c0xab05kaW5zSzliMWFxWFhXOHZwdG5XSEpxWnB3M1hSSDVUSWYvUlcxRzhK?=
+ =?utf-8?B?bkxDblh6V056SWpzMGh3WnM2dWV2RGZabk1GWVVoREVNK1N3TE15dGs2UWRj?=
+ =?utf-8?B?S1d0ZkIxUDB6bk9DYVl4RDVaNmtGVVlXQ1JmSjFianlNbjVQc1psNytUajRi?=
+ =?utf-8?B?SEQzTW1LL0xYQVBDenJsczZSYUw4cUdyckJQOEpGYlluaGhRbzNLd3NUTTFQ?=
+ =?utf-8?B?WEJONWNpa3JhMU11ejNmQmUxVXNYMmpIUnJTZzI5cmR4dTJKODZmOENEdjJq?=
+ =?utf-8?B?NHZIMWZGWGNYWEdhaXZFL2hoWS9Fb2NWajBLWG5LcU9DVzU3L2U5bTMvT3Fl?=
+ =?utf-8?B?SGFISCtkTEs2bDc4NjhRQ0Y0Q1NHUWYrVURjLzd5YlVPaG13dTZiSElhVjdo?=
+ =?utf-8?B?VUw5eTJzZG9TRFRqNEJOZWg0VjZDNmkyaWNQaytnK1dHOGRxNUlvSnJMS3U2?=
+ =?utf-8?B?WFpNaHFuTUFTcloyRGlNaW9odi9mSXB3K0ZZY20yNytRaGg5VXVxME1tRUZy?=
+ =?utf-8?B?ajlINno4eFRFY1ZXMXhSQ3lmeHpzTG9BdzJpMXUxQ0JYS3RENlFyenR4R2lG?=
+ =?utf-8?B?cWNSVm4zSGFCYXdVSk83VjJFTkExOFViSkNOSHFTdXBsKy9nZHJmdEQxZVJP?=
+ =?utf-8?B?RHVJbzRpMmp6OVBpTXpDbVlYa1QwVWZlWXhuczROYVM0MDZCUHE4ZWx4UUJj?=
+ =?utf-8?B?c21oai9UZWdZbGdBZnJkRzBFc1VMMzIzRi9ZWXFZbTAwZklzY1JhYXNtZlNO?=
+ =?utf-8?B?RlJNSGpkNUV5c05yMTk1bVdSQUN4RWFvbEozeTFpQS9jVVFoOFZvUWo2TmR6?=
+ =?utf-8?B?b0c3VDg5alhMQ1NLelVHNmRtaXBMR0dlRXdhVVprVWFVanhPTWVWRjg4Zk5k?=
+ =?utf-8?B?OCt1QkFnWEN0QStNQWhVaStFUjllOEpEK0Znc21wZFF4UVdsTkxwN01uMis4?=
+ =?utf-8?B?VTBvYktLdGVsMjdWWVU3RE92Y3p4R1dSekpvTkVQTU0xV29xTFJ4eWpFQkZa?=
+ =?utf-8?B?MmRNcms3QVZnTlBvck5GbDhwbTE2ZmJKeFhHVE5EZmd1bWl4cU5zcTRicSt1?=
+ =?utf-8?B?QVExT3dSZVZCc296TUZaUW94YTJjSmZTVThwVDU4amZxOFVmYldVY0xBYXZl?=
+ =?utf-8?B?d1BqOEFtN28wd3RvNGtqVmlhZm1ZTXd3aVpqdXZkakFnZC8waEtSUT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b13b36c7-d782-4ced-d09c-08df5454f21c
+X-MS-Exchange-CrossTenant-AuthSource: CY8PR12MB7516.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 11:26:32.7150
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Ru4orKo7VE/g8NCVdNaP8TKYIGy7G2Mj2W60jO9xoAjTQ2xVswPlAgFPFNgx2snjz2UKjS08D0WUeIK4XzZZ+Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7811
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_032430_674211_F0D9293A 
-X-CRM114-Status: GOOD (  29.23  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261207_032644_697100_417D22DA 
+X-CRM114-Status: GOOD (  22.34  )
+X-Spam-Score: -2.4 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -102,211 +156,109 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is an AI-generated review of your patch. The human sending this
-email has considered the AI review valid, or at least plausible.
-Full review at: https://netdev-ai.bots.linux.dev/sashiko/
----
---- Patch [1]: [PATCH net-next v3] net: stmmac: Limit the MTU of normal descriptors to one RX buffer ---
-commit fe8b23aaf3c50b0b33015864b6ae5e1e11e7680e
-Author: Arun Iyengar <aiyengar1990@gmail.com>
+Hi Frank,
 
-net: stmmac: Limit the MTU of normal descriptors to one RX buffer
+On 12/4/2026 10:55 PM, Frank Li wrote:
+> On Fri, Dec 04, 2026 at 02:28:20PM +0530, Golla Nagendra wrote:
+>> Versal Gen2 and Versal Net expose a dedicated reset line per ZDMA
+>> channel. Trigger a reset pulse during probe using
+>> device_reset_optional().
+>>
+>> The binding requires resets for Versal Gen2 and Versal Net and forbids
+>> them for the legacy xlnx,zynqmp-dma-1.0 compatible. Since the same probe
+>> path serves all three, use device_reset_optional() to reset the channel
+>> when a reset is described while allowing legacy devices to continue
+>> probing.
+>>
+>> Remove the generic dev_err_probe() from the zynqmp_dma_probe()
+>> channel-probe failure path to avoid duplicate error reporting and to
+>> preserve the original deferred-probe reason set at the actual failure
+>> site in zynqmp_dma_chan_probe().
 
-This patch adds stmmac_ndesc_max_mtu(), and __stmmac_dvr_probe() now uses
-it to cap max_mtu for normal descriptors so that a received frame fits in
-one RX buffer. The limit allows for a 16-byte bus word, NET_IP_ALIGN, the
-two bytes a Type-1 checksum engine appends, two VLAN tags and the FCS.
+Thanks for the review
+> 
+> Use new patch to fix this problem, which is not related with reset.
 
-Link: https://lore.kernel.org/r/E1vLJcL-0000000ExBL-0GFe@rmk-PC.armlinux.org.uk
+Sure, I will split this logging fix from the reset patch and send it as
+a separate patch.
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index ca4c7fb11b73f..bf688ee46c841 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -1568,6 +1568,20 @@ static unsigned int stmmac_rx_offset(struct stmmac_priv *priv)
->  	return NET_SKB_PAD + NET_IP_ALIGN;
->  }
->  
-> +/* A normal descriptor frame must fit one RX buffer. The DMA writes whole bus
-> + * words of up to 16 bytes, from the word that holds the NET_IP_ALIGN offset.
-> + * Type-1 checksum engines append two bytes.
-> + */
+This is a pre-existing issue in this tree. The failure path in
+zynqmp_dma_probe() has had a generic dev_err_probe() call for channel
+probe errors, while devm_request_irq() failure is already reported
+internally through devm_request_result() -> dev_err_probe(). Because of
+that existing combination, deferred-probe reason text can be overwritten.
 
-[Severity: Medium]
-[Finding: main-1-0]
-[Sources: opus-5-5]
+I will update the v9 series in this order:
+   1. dt-binding patches
+   2. pre-existing issue fix
+   3. reset-support patch
 
-This comment states that a normal descriptor frame must fit one RX buffer.
-Is that rule only enforced for the 2047-byte buffer used at max_mtu?
+could you please let me know if you have any concern with this approach.
 
-For MTUs above 1500, stmmac_change_mtu() rebuilds the rings through
-stmmac_setup_dma_desc(). That function sizes the buffer without any of the
-slack added here:
+Thanks,
+Nagendra
 
-drivers/net/ethernet/stmicro/stmmac/stmmac_main.c:stmmac_setup_dma_desc() {
-    ...
-	len = mtu + ETH_HLEN + 2 * VLAN_HLEN + ETH_FCS_LEN;
-    ...
-	if (bfsize < BUF_SIZE_16KiB)
-		bfsize = stmmac_set_bfsize(len);
-    ...
-}
-
-stmmac_set_bfsize() returns DEFAULT_BUFSIZE (1536) whenever len <= 1536.
-Any MTU up to 1510 therefore gets a 1536-byte buffer, and
-ndesc_init_rx_desc() programs RBS1 = min(1536, 2047) = 1536.
-
-Under the same model as stmmac_ndesc_max_mtu(), the usable space in that
-buffer is ALIGN_DOWN(1536, 16) - NET_IP_ALIGN, minus 2 with Type-1 COE:
-
-  arm32:              1534 bytes
-  arm32 with Type-1:  1532 bytes
-  arm64 with Type-1:  1534 bytes
-
-A full-size double-tagged (QinQ) frame is mtu + 26 bytes. It would overflow
-RBS1 at MTU 1509-1510 on arm32 and on arm64 with Type-1. On arm32 with
-Type-1 it would overflow at MTU 1507-1510.
-
-Single-tagged frames still fit. Arm64 with Type-2 COE is not affected.
-
-When a frame overflows, it spills into the next descriptor, and
-ndesc_get_rx_status() discards it:
-
-	if (unlikely(!(rdes0 & RDES0_LAST_DESCRIPTOR))) {
-		x->rx_length++;
-		return discard_frame | rx_not_ls;
-	}
-
-These MTUs are all well below the new max_mtu. Should
-stmmac_setup_dma_desc() add the same NET_IP_ALIGN, bus-word and Type-1
-slack before calling stmmac_set_bfsize() for normal descriptors?
-
-> +static int stmmac_ndesc_max_mtu(struct stmmac_priv *priv)
-> +{
-> +	int len = ALIGN_DOWN(BUF_SIZE_2KiB - 1, 16) - NET_IP_ALIGN;
-
-[Severity: Medium]
-[Finding: main-7-5]
-[Sources: opus-5-5]
-
-This assumes the DMA rounds the receive buffer size down to a 16-byte
-boundary. However, the value actually programmed is still 2047:
-
-drivers/net/ethernet/stmicro/stmmac/norm_desc.c:ndesc_init_rx_desc() {
-    ...
-	bfsize1 = min(bfsize, BUF_SIZE_2KiB - 1);
-	p->des1 |= cpu_to_le32(bfsize1 & RDES1_BUFFER1_SIZE_MASK);
-    ...
-}
-
-The STM32F4 manual, one of those cited in the commit message, gives the DWC
-GMAC descriptor rules. RBS1 must be a multiple of 4, 8 or 16 for a 32, 64
-or 128-bit bus, even when the buffer address is unaligned. Any other value
-gives undefined behaviour.
-
-The commit message also says:
-
-  "the DMA does not always fill the 2047-byte buffer"
-
-So max_mtu is based on how an out-of-spec RBS1 behaved on the tested
-parts. The notes list arm32, Type-1, ring mode and dwmac1000 JE as
-untested. A variant that handles a misaligned RBS1 differently could
-again see frames at max_mtu span two descriptors.
-
-Would programming RBS1 = ALIGN_DOWN(BUF_SIZE_2KiB - 1, 16) = 2032 for
-normal descriptors give the same max_mtu with defined hardware behaviour?
-
-> +
-> +	if (priv->plat->rx_coe == STMMAC_RX_COE_TYPE1)
-> +		len -= 2;
-> +
-> +	return len - ETH_HLEN - 2 * VLAN_HLEN - ETH_FCS_LEN;
-> +}
-> +
-
-[ ... ]
-
-> @@ -8315,6 +8329,8 @@ static int __stmmac_dvr_probe(struct device *device,
->  		ndev->max_mtu = XGMAC_JUMBO_LEN;
->  	else if (priv->plat->enh_desc || priv->synopsys_id >= DWMAC_CORE_4_00)
->  		ndev->max_mtu = JUMBO_LEN;
-> +	else if (priv->hw->desc == &ndesc_ops)
-> +		ndev->max_mtu = stmmac_ndesc_max_mtu(priv);
-
-[Severity: High]
-[Finding: main-3-3]
-[Sources: opus-5-5]
-
-This is a pre-existing issue, but the new limit (2002 to 2006) is still
-above 2000. Can ring mode with normal descriptors still let the DMA write
-through a buffer 2 pointer that was never programmed?
-
-For every MTU from 1511 up to the new max_mtu, dma_buf_sz is BUF_SIZE_2KiB,
-and ndesc_rx_set_on_ring() arms buffer 2:
-
-drivers/net/ethernet/stmicro/stmmac/descs_com.h:ndesc_rx_set_on_ring() {
-    ...
-	if (bfsize >= BUF_SIZE_2KiB) {
-		int bfsize2;
-
-		bfsize2 = min(bfsize - BUF_SIZE_2KiB + 1, BUF_SIZE_2KiB - 1);
-    ...
-}
-
-This gives RBS2 = 1. RDES3 holds the buffer 2 pointer, and it is only
-written for 16 KiB buffers:
-
-drivers/net/ethernet/stmicro/stmmac/ring_mode.c:refill_desc3() {
-    ...
-	if (priv->dma_conf.dma_buf_sz == BUF_SIZE_16KiB)
-		p->des3 = cpu_to_le32(le32_to_cpu(p->des2) + BUF_SIZE_8KiB);
-}
-
-stmmac_init_rx_buffers() has the same check before stmmac_init_desc3(),
-and ndesc_ops has no set_sec_addr. RDES3 therefore holds 0 from the zeroed
-ring. If hwts_rx_en is set without extended descriptors, it instead holds
-the PTP seconds value the hardware wrote there (ndesc_get_timestamp()
-reads seconds from des3).
-
-The measurements in the commit message suggest buffer 2 does get used.
-Ring mode accepts exactly one bus word more than chain mode: on A20,
-2028 + 18 + 2 = 2048 = 2044 + 4, and on g12a, 2030 + 18 = 2048.
-
-On dwmac1000, MTUs from 2001 to max_mtu also set the jumbo enable bit:
-
-drivers/net/ethernet/stmicro/stmmac/dwmac1000_core.c:dwmac1000_core_init() {
-    ...
-	if (mtu > 2000)
-		value |= GMAC_CONTROL_JE;
-    ...
-}
-
-With JE set, frames up to the 10240-byte watchdog limit reach the DMA.
-
-Could any peer on the link then send a frame longer than buffer 1 and make
-the DMA write a bus word to physical address 0, or to an address taken
-from a timestamp?
-
-Before this patch, MTUs up to 3712 used a 4 KiB buffer with RBS2 = 2047 and
-the same unprogrammed RDES3. The exposure is narrower now but not closed.
-The patch notes already list ring-mode RX buffer 2 as an older bug to be
-fixed in a separate patch.
-
-Could normal descriptors leave RBS2 = 0 whenever dma_buf_sz is below
-16 KiB, or point RDES3 at real memory? Capping max_mtu at 2000 so that JE
-stays off would also remove the remote trigger.
-
->  	else
->  		ndev->max_mtu = SKB_MAX_HEAD(NET_SKB_PAD + NET_IP_ALIGN);
->
--- 
-This is an AI-generated review.
+> 
+>>
+>> Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
+>> ---
+>>   drivers/dma/xilinx/zynqmp_dma.c | 10 +++++++---
+>>   1 file changed, 7 insertions(+), 3 deletions(-)
+>>
+>> diff --git a/drivers/dma/xilinx/zynqmp_dma.c b/drivers/dma/xilinx/zynqmp_dma.c
+>> index 3b7dfa53f972..044e853f7724 100644
+>> --- a/drivers/dma/xilinx/zynqmp_dma.c
+>> +++ b/drivers/dma/xilinx/zynqmp_dma.c
+>> @@ -19,6 +19,7 @@
+>>   #include <linux/clk.h>
+>>   #include <linux/io-64-nonatomic-lo-hi.h>
+>>   #include <linux/pm_runtime.h>
+>> +#include <linux/reset.h>
+>>
+>>   #include "../dmaengine.h"
+>>
+>> @@ -930,6 +931,11 @@ static int zynqmp_dma_chan_probe(struct zynqmp_dma_device *zdev,
+>>   	if (IS_ERR(chan->regs))
+>>   		return PTR_ERR(chan->regs);
+>>
+>> +	err = device_reset_optional(&pdev->dev);
+>> +	if (err)
+>> +		return dev_err_probe(&pdev->dev, err,
+>> +					     "failed to reset channel\n");
+> 
+> 
+> 				     align to previous line &
+> 
+> Frank
+> 
+> 
+>> +
+>>   	chan->bus_width = ZYNQMP_DMA_BUS_WIDTH_64;
+>>   	chan->dst_burst_len = ZYNQMP_DMA_MAX_DST_BURST_LEN;
+>>   	chan->src_burst_len = ZYNQMP_DMA_MAX_SRC_BURST_LEN;
+>> @@ -1140,10 +1146,8 @@ static int zynqmp_dma_probe(struct platform_device *pdev)
+>>   	}
+>>
+>>   	ret = zynqmp_dma_chan_probe(zdev, pdev);
+>> -	if (ret) {
+>> -		dev_err_probe(&pdev->dev, ret, "Probing channel failed\n");
+>> +	if (ret)
+>>   		goto free_chan_resources;
+>> -	}
+>>
+>>   	p->dst_addr_widths = BIT(zdev->chan->bus_width / 8);
+>>   	p->src_addr_widths = BIT(zdev->chan->bus_width / 8);
+>>
+>> --
+>> 2.43.7
+>>
 
 
