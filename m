@@ -2,65 +2,145 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F98F606A695
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 09:43:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08452606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 09:46:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E8gqwxhG;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCESU7aE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jTAu41Ic;
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=K5tN4qCn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=aLj5lUi5ocg5hNbhy+ReTN//w7rVCGfQZIZgRGzaFa0=; b=E8gqwxhGY81i1Ac34tx66yxklR
-	G/9QTeF4z1Hm6pBdxZSh/42nHu5xo60Q6YW1vZ7zI+tTE7fchEL564garoPOJOuQ6c2fH9TqFjJ9o
-	J9I0HYxXwx+9rgbv54BFveaYVEgrZqGYlx7vsizOH4oZ/XVQ+0kJaxoNubtf8mQn+2Ae5fQnoKptq
-	ioUE3nTgwHVeB+MzljTVDEfYpvQ0XM/PlKySLueoPLw8utYaSehc/svXFrG9BI6ckTD00Ychm0n+s
-	zV4aoxsDxW31YH4iAiqxVTNds/mQAzUhQbefcktoPiNB2Juc+fGOgARn5R74/sjVpQqiazW4sLMlH
-	x1CV70yw==;
+	bh=90u4KHmq1d3caw1ZMJ04URQU6D25upXw73WBwNQ2JPs=; b=jTAu41Icj5ju85d10gR7yJKjmV
+	pAJQc1ewpVeZoVYouXxCTyM9n78mxSfx6JB4w1wC9WQhBYtFRzY9HfkzcCstDJa+w1fwzA6DADEdo
+	A5JPd+sG94xQ6yGqE06WI5x3peLuEwAwjc2cvxlBYpIrAozhnwzzz9Z09HutctQo799NVEPQ7lKkP
+	9OedBNV87ET4CDXWtnKOELbjPmIrLGgoZ7TWOsEZ3wAbS44C1BvVzS/Wzh7QoK0ASh4gApKIZ/xi0
+	JV2RBHxUfjHmhy7IMizkLEbITvjqULsR3iITXfJyy1Yx4ya8Lh/dKXEdp2itmxugejKNhxUm3Ajh8
+	knoaQ5+Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVG2-0000000585s-2OS8;
-	Mon, 07 Dec 2026 09:43:42 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xaVIS-000000058T6-4BZc;
+	Mon, 07 Dec 2026 09:46:13 +0000
+Received: from mail-northeuropeazon11011030.outbound.protection.outlook.com ([52.101.65.30] helo=DU2PR03CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVG1-0000000585c-0dQq
+	id 1xaVIQ-000000058SQ-1NXK
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 09:43:41 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 4EBF86061F;
-	Mon,  7 Dec 2026 09:43:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 789C31F00A15;
-	Mon,  7 Dec 2026 09:43:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796636620;
-	bh=aLj5lUi5ocg5hNbhy+ReTN//w7rVCGfQZIZgRGzaFa0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LCESU7aEySzlz/EsqnC1PE8Oqzm1KiVkTKNkTLQASM6VQKwLEEW9voYkRUMyRvfgg
-	 VWZ7JvLWzgua5c19nXCJ9QhqUB9TyjH4SDxEj9gfY+GVxiTrWJooAuQjkzeESf6Pec
-	 tSghN5ahyl68OgQN4+bgwS/aVs4Mx2NrJJ1f9AZRH0Zj7NbAZBwFo6aZgShdK5wv2F
-	 aRaoa1zwL8sDNCjLX9kdVYB9O12d+j9X4sbLtN+3wkoAcWsNcjkw/FB3w8V1bMyY1s
-	 PKjF8cZLrHLEh7XDRJb71No3qA1s+BCkpvkJHXhkBwwzbUNJLri345j1WxDvzTWbAB
-	 eKezUDPTzsBJw==
-Date: Mon, 7 Dec 2026 10:43:37 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Karl Mehltretter <kmehltretter@gmail.com>
-Cc: Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
-	Nicolas Ferre <nicolas.ferre@microchip.com>, Alexandre Belloni <alexandre.belloni@bootlin.com>, 
-	linux-pwm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] pwm: atmel: Fix arithmetic overflows for long periods
-Message-ID: <axZ1nSdytIz_DzXC@monoceros>
-References: <20261016161221.16553-1-kmehltretter@gmail.com>
- <20261027022755.52912-1-kmehltretter@gmail.com>
+	Mon, 07 Dec 2026 09:46:11 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wJjHnaSTynQzB4n+nq9xU4Vb8C3LoQdLRDoELDRCA5BgyCVjCtW8RLjBwdvkB3mQpAqhKqg/RCuTQPsFAdi4843kQITwOWtJIuk+PXxomraA277XaLzT2kW7pBkV+JSzw3GBX/lza+KEIpEs2OE3W6vakasgWSuyhv1JDYSwkH0nBieHe1j98NDMZAlNDuZ9EVGM7giQgFZss8wHrA8mzIL+uqz1r7nwgVu5LTScKRamAfEWflAtr1lYsdKDnd0q/zSNdezHQS8LfwtObmcYrJCdEtWB6D5/jkBsrqPhT8ow8mJEwtbZ/qWlhpIrSExxnFyb+/p6sgXgI5c3hSPSDQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=90u4KHmq1d3caw1ZMJ04URQU6D25upXw73WBwNQ2JPs=;
+ b=Z9eoiUFgXVHHYr1Fyva374bPoRfqYiQHdbcplOfgxgZqftZaQeaX2b9XBDq95hzm7as+esbRh5SGCZZvWWbszY9KhiN+oyJhw6I2Co1yWr8uUZ4SLgrIE9KFvxGJvzjlqRFw7aE7LVAKt0ET+aiuEIzuQvj00FEOY/2tc1FfJ4ZQ9QI9CKM8+3Wx6ly1hZiUFFerDoXgb/vvLqm5lUdw8b0Mo2rcslkyNFqgwfB2v7ZaaDwu9zXsA4xBmus6htxH2mKWcvtioTAU9HTSHlDviYJojlHz2znrdkJ6QBVPnZSErdmtHlS0svS9vMQBl6XdCUUuZiAsUbnAbFDjOvIKeg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=90u4KHmq1d3caw1ZMJ04URQU6D25upXw73WBwNQ2JPs=;
+ b=K5tN4qCnxKUo+2Mk+28dQegWKOkFVpg4mbTP5oKA3IXm1kUwr15QVGQEa+Y5fY2Fc8D+vTZkpOeDYnVFS5WC6YdjE0xGap/7PWY/065T/CQxT26tcLeqmYNp9DQ/DXLc7yXq/RgjW93/32ZTfzlZ7r7cfgr0M1Fnsa3Y2fkeXkWioXnZ2aChCGA9yn7waunkMrbvvHJ6eSgubse5D5xJ7nPtof3QgFzwrdXRkPHVUPEjGtcXtvzNDu21odOdJDOGBk7dqcz9pfg1SuTWs/2JF5t+82cy0MNNclwEQnB2id4364PmCXLKvi+zk7QZSKW8wKZHPYi6T82fx4LbQ6dkAA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
+ by DB9PR04MB8432.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
+ 09:46:03 +0000
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::aed9:e8b9:c352:9ba0%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 09:46:03 +0000
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
+To: Richard Zhu <hongxing.zhu@nxp.com>,
+	Lucas Stach <l.stach@pengutronix.de>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Frank Li <Frank.Li@nxp.com>
+Cc: Rob Herring <robh@kernel.org>,
+	Shawn Guo <shawnguo@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	linux-pci@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	LnxRevLi@nxp.com,
+	stable@vger.kernel.org,
+	Stefan Ghetu <stefan.ghetu@nxp.com>
+Subject: [PATCH v2 0/4] imx9x: PCIe EP max link speed fixes
+Date: Mon,  7 Dec 2026 11:45:54 +0200
+Message-ID: <20261207094559.2858121-1-stefan.ghetu@nxp.com>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: FR4P281CA0176.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:b7::7) To AM6PR04MB4472.eurprd04.prod.outlook.com
+ (2603:10a6:20b:23::20)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="4qrjm3evmwouozed"
-Content-Disposition: inline
-In-Reply-To: <20261027022755.52912-1-kmehltretter@gmail.com>
+X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|DB9PR04MB8432:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 376bc1f5-0417-410e-94fe-4f7986a273bc
+request-id: 04797dba-4bfc-4f5b-ab7d-08df5446e86d
+X-MS-Office365-Filtering-Correlation-Id: 04797dba-4bfc-4f5b-ab7d-08df5446e86d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|376014|7416014|23010399003|366016|1800799024|11063799006|261009223027099003|261021123027099003|261021121427099003|3023799007|18002099003|56012099006|261102123227099003|261026121527099003|261022113327099003|261022075727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 9qrn8VU5VPA45K7fceWza9Uve2pVOMlVo8/gQ3qSi1qlk92n1fMI1ZIhGK5slDAxqkwRWWV1B64Vt2Z/5/4JRPJrowD0l0wtSU2fWGNc54neZ3WQwaU19SPa0hci1RVUp0lM3sTVv/VkiGiej7tULnwyYEE5SuAShK3hI42WI8Wnw7lSk3yJka3BtMglhIKQvaLeANIKVkLM5xYEf8CdM/mKzNVs+no1OAGZqgIlgAVSpJj1L98w+lQdRjqFmA+a0+blgzg8OyR49iZkwDWpkYVadTSMKNRLHk9sHj/64tVx40PfZ7C3TKy8IkDdu7f+5hZ6PoLmhvmBjxN98nbmXu2RptmZiWJzTziG1Dt3L2D18VlPViLLjR/Z4BbTYdE4hQLzdd2kvvTz3Xnmliq7ylyZf6rznWhdUoyyyqiHKWoj8MmjM1M4tj/7kjpDxU7pPBm3ELqgcloKFVFzIlUnOqGKPi7pEMyBqKOrgh5StA/pEsQdo7/SC9WuqGm8tkhDO8gpSMFvqWwffa/GAS0FTZPu5tLsZ6f7Ud8UvXeJqRnvCyVRpA5rtwDzgdYuXy3Y90XEnB7n0fZWDflRZ7wif27qM0rHDaN8zYKURKUlkP9xfRmCb7DmEqAwvPuerfkkI5BSWOKRT0sktcR73xviYFo5Iy0ogstyDN8Dj78NzHg=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(7416014)(23010399003)(366016)(1800799024)(11063799006)(261009223027099003)(261021123027099003)(261021121427099003)(3023799007)(18002099003)(56012099006)(261102123227099003)(261026121527099003)(261022113327099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?83hrLvVqyPu5uFO2/A1iqHcYUXgRr4jNmL6S0psPrJr+A2nQve0qu+FE6bjz?=
+ =?us-ascii?Q?P8U5+z5qdcO8Xs2Sy9n9eqi+iUkT6lUbkB+/oYj6Qnw5lnjXS0KTxrFdWCoW?=
+ =?us-ascii?Q?D+pVIq1VeFIZ2KDdFq1yx9q1SoDNCQVWCmAK1eq8uaD01qL0+iUcddwq3RBf?=
+ =?us-ascii?Q?8Hh/9/jTZRucKMptSIn1EWaFJnZa45o/Oac1j9oyzqzKZpFXHkgd2PZiTTcn?=
+ =?us-ascii?Q?3VisEjlQVBvuSDPfOk4WCSvTDW6VoiN6RFQbs9bnmN79rD5nHdUhWyNYFtzR?=
+ =?us-ascii?Q?+eYsfCL3uNW2SmUv58khGWiWCmLGV8DbwwDco/9xaqeo+AgLfb0cijpX16FH?=
+ =?us-ascii?Q?E91uBA8KhG5domfB4xq45+TfVxwHRMXo1YEgtBmE9/QUzlUcP0qwTG0/S7Ac?=
+ =?us-ascii?Q?rlH50uTA8lH+DixkIE8TdwEwTVDXn9t7yGUK+kA1/3Jlf0XtUae6leMKAa+Q?=
+ =?us-ascii?Q?xt9kiTBSXKCzS43FhONH6yMdORqqLB+B2ipHxObURf9q1DYa9lMfLAWokm3c?=
+ =?us-ascii?Q?0cUDK2bKMuW+tlVWdDtffTGeSVL8WGp0wzXpXLibLi3cCCyAN5MSkdyj89tj?=
+ =?us-ascii?Q?GbHfAkXAVCCPbT9hsV0epR4I/YAEvZZoBPGLD1/+LHBe1qsE7tdGiR97DglH?=
+ =?us-ascii?Q?MsPBRKPEyLbUkz9tWCg+xC7HGeEx/Vf0BbxeyjoH5B9F0sbVhGp54lbwS4tz?=
+ =?us-ascii?Q?rISDfxDIK/XvRgZPiETZGVui3d3sSknd3Yef4u5GrZTFKCVC8/oJxLF4D47k?=
+ =?us-ascii?Q?q7gkZLT+E4M18XD8sJjdrrUd7Kki3yXESADNgE/DC+Wyjjy1+/17AMfqMW1P?=
+ =?us-ascii?Q?VbWZqEHa7NONQLvDlUuXzla5oLdAZqzMne42LbIAZwSKGKKbOnKJ3jduyUFl?=
+ =?us-ascii?Q?q97zlkO5ff277hBZqE7Jy6Rl1lowQRKvHtmkXtvd8SFcae23FHZYiiO10uMy?=
+ =?us-ascii?Q?2x2bE28Yl15/guqSGmTVGowvJFA+wmx95lRFWiYIfjFs6kzPbXW973fCg1MY?=
+ =?us-ascii?Q?3a+0Y8do9TwwqTrJ54lYD3aUoXiJuHedQEcnLkLe2bLhRy+eRDrnpmd98rIv?=
+ =?us-ascii?Q?fa6UqhYOAwquHKTapaBJV7A6OCbSj520FOwGV4MRTG35xQVkWZ3gj9mW8OtN?=
+ =?us-ascii?Q?BDeins7aDhqh2PnYQUalkvOzfIYAVtM0zkZd+OkZwCpcbo1z/gWSO9jydzwN?=
+ =?us-ascii?Q?QKirbt1f2bTdg5W1/1Vv10QfojQBEEJ/E4VvnPBConmc3AA0kYMITBOe+rvH?=
+ =?us-ascii?Q?RnyW9SqzSimob2Q3NF6SvSIMioi/B8vkuW0Vfyyk/x7DOFtEqp2++RKFMf6Q?=
+ =?us-ascii?Q?/uE3oOQ0A1Fiz2bedE7hKnmi4ZRH451L3w11sA+yGLhXZf0Vxv0wrLm7AzJX?=
+ =?us-ascii?Q?Pp9thp9R5L1g4Dx6I76kaiJWTtvjwOOdj5CiL5m62zLHAxMlcr+IJHvCPn91?=
+ =?us-ascii?Q?zrdzkS6nmJIdQ9dcrQP8b2RR633F9GXQKr9knK4ZZTYNWIW9Dz78rCRuyNzb?=
+ =?us-ascii?Q?kh2Z5HiHGRzgJY/o6raTv3eJIW0xRmNoKVNu9prsCJDbFcN1FVnCMnHM57Qd?=
+ =?us-ascii?Q?6pA8RkXXBvOHrFEehNSLfKeZLDm+mZgzFf9GundNOxtSiKssAizve9Aylm8V?=
+ =?us-ascii?Q?puAyB+SmJbiT4s3aQkY4lnn7sjGi27m2ZIiR2gIWzBWvPpFNZHtQntymU5/5?=
+ =?us-ascii?Q?WVGGDP/iwqU2K/CWjUMKXEKDIckaQjjN9K0GHzdLdqXHKTKkd6yEZ+/Xd+QC?=
+ =?us-ascii?Q?ufuah+kG3w=3D=3D?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 04797dba-4bfc-4f5b-ab7d-08df5446e86d
+X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 09:46:03.5414
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: xfcEOZVTQocKS51ZK3p3JhKe3uToRl9RMYOho7runSw7V6MVoM4763aFRYNhxJywmcIHQe6XihpMj1Jw5owwsA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB8432
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261207_014610_394151_D453ABA4 
+X-CRM114-Status: GOOD (  10.80  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,237 +151,51 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+The i.MX95, i.MX94 and i.MX943 PCIe endpoint nodes do not set
+fsl,max-link-speed, while the RC nodes of the same controllers set it
+to <3>. The pci-imx6 driver initializes pci->max_link_speed to 1 and
+only overrides it from that property, so dw_pcie_link_set_max_speed()
+programs PCI_EXP_LNKCTL2_TLS and PCI_EXP_LNKCAP_SLS to 2.5 GT/s and
+the endpoint is limited to Gen1.
 
---4qrjm3evmwouozed
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v3] pwm: atmel: Fix arithmetic overflows for long periods
-MIME-Version: 1.0
+Instead of adding fsl,max-link-speed to each
+DT node, this adds a max_link_speed default to struct imx_pcie_drvdata
+and sets it to 3 for the i.MX95 RC and EP variants. i.MX94 and i.MX943
+use the "fsl,imx95-pcie(-ep)" fallback compatible, so all affected EP
+nodes get Gen3 without DT changes. fsl,max-link-speed can still
+override the default.
 
-On Tue, Oct 27, 2026 at 03:27:55AM +0100, Karl Mehltretter wrote:
-> atmel_pwm_calculate_cprd_and_pres() first multiplies the requested
-> period by the clock rate in a u64 and only then divides by
-> NSEC_PER_SEC. The product can overflow even when the quotient and the
-> resulting hardware configuration are representable.
->=20
-> For example, at 12 MHz a 1600 s period has 19.2 billion clock cycles
-> and fits with prescaler 3, but the intermediate product exceeds U64_MAX.
-> It wraps and the driver programs a period of about 62.8 s instead. This
-> remains broken after changing fls() to fls64(). The duty-cycle
-> calculation has the same overflow.
->=20
-> Use mul_u64_u64_div_u64() for both conversions and use fls64() when
-> deriving the prescaler. The multiply/divide result cannot overflow if
-> the clock rate is at most NSEC_PER_SEC, so hold the clock rate exclusive
-> and validate it at probe time.
->=20
-> The reverse conversion in atmel_pwm_get_state() can overflow too: it
-> multiplies CPRD or CDTY by NSEC_PER_SEC and then shifts the u64 by the
-> prescaler. Convert the scaled clock ticks with the overflow-safe,
-> round-up helper instead. Explicitly saturate values that cannot be
-> represented by the u64 nanosecond API, rather than relying on the
-> architecture-specific helper's quotient-overflow behaviour.
+Changes in v2:
+- Set the default max link speed in imx_pcie_drvdata instead of adding
+  fsl,max-link-speed to each EP node (Frank)
+- Add patch 1/4 (PCI: imx6) with the driver default
+- Patches 2/4 to 4/4 (DTS) unchanged from v1
 
-The commit log is too detailed IMHO.=20
-=20
-> Fixes: a9d887dc1c60 ("pwm: Convert period and duty cycle to u64")
-> Cc: stable@vger.kernel.org
-> Reported-by: Uwe Kleine-K=F6nig <ukleinek@kernel.org>
-> Link: https://lore.kernel.org/r/atnHHaOwTkI78_tc@monoceros
-> Suggested-by: Uwe Kleine-K=F6nig <ukleinek@kernel.org>
-> Assisted-by: LLM
-> Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-> ---
-> Changes in v3:
-> - Use mul_u64_u64_div_u64() for the period conversion as suggested by
->   Uwe, and for the analogous duty-cycle conversion.
-> - Fix the corresponding overflow in the get_state() conversion and
->   explicitly saturate results that cannot be represented in nanoseconds.
-> - Hold the clock rate exclusive and validate the rate bound required by
->   the arithmetic.
-> - Rebase onto v7.3-rc7.
->=20
-> Testing:
-> - Built an ARM zImage with clang 22.1.8 and W=3D1.
-> - Passed 14 host boundary tests, 53 oracle-checked SAM9X75 QEMU boots,
->   and all 20 PWM device-model qtests.
-> - Passed 89/89 checks on a physical SAM9X75, including overflow cases.
->   A 69.175-second period measured 69.210 seconds between interrupts; no
->   kernel errors were found.
->=20
->  drivers/pwm/pwm-atmel.c | 46 +++++++++++++++++++++++++++++------------
->  1 file changed, 33 insertions(+), 13 deletions(-)
->=20
-> diff --git a/drivers/pwm/pwm-atmel.c b/drivers/pwm/pwm-atmel.c
-> index 86918523d8..db7a14c66a 100644
-> --- a/drivers/pwm/pwm-atmel.c
-> +++ b/drivers/pwm/pwm-atmel.c
-> @@ -23,6 +23,7 @@
->  #include <linux/delay.h>
->  #include <linux/err.h>
->  #include <linux/io.h>
-> +#include <linux/math64.h>
->  #include <linux/module.h>
->  #include <linux/of.h>
->  #include <linux/platform_device.h>
-> @@ -183,19 +184,18 @@ static int atmel_pwm_calculate_cprd_and_pres(struct=
- pwm_chip *chip,
->  					     unsigned long *cprd, u32 *pres)
->  {
->  	struct atmel_pwm_chip *atmel_pwm =3D to_atmel_pwm_chip(chip);
-> -	unsigned long long cycles =3D state->period;
-> +	unsigned long long cycles;
+Richard Zhu (1):
+  arm64: dts: imx95: Add fsl,max-link-speed to PCIe EP nodes
 
-I suggest to make cycles u64 to match the return value of
-mul_u64_u64_div_u64().
+Stefan Ghetu (3):
+  PCI: imx6: Add default max link speed to i.MX95 driver data
+  arm64: dts: imx94: Add fsl,max-link-speed to PCIe EP node
+  arm64: dts: imx943: Add fsl,max-link-speed to PCIe EP node
 
->  	int shift;
-> =20
->  	/* Calculate the period cycles and prescale value */
-> -	cycles *=3D clkrate;
-> -	do_div(cycles, NSEC_PER_SEC);
-> +	cycles =3D mul_u64_u64_div_u64(state->period, clkrate, NSEC_PER_SEC);
-> =20
->  	/*
->  	 * The register for the period length is cfg.period_bits bits wide.
->  	 * So for each bit the number of clock cycles is wider divide the input
->  	 * clock frequency by two using pres and shift cprd accordingly.
->  	 */
-> -	shift =3D fls(cycles) - atmel_pwm->data->cfg.period_bits;
-> +	shift =3D fls64(cycles) - atmel_pwm->data->cfg.period_bits;
-> =20
->  	if (shift > PWM_MAX_PRES) {
->  		dev_err(pwmchip_parent(chip), "pres exceeds the maximum value\n");
-> @@ -218,12 +218,23 @@ static void atmel_pwm_calculate_cdty(const struct p=
-wm_state *state,
->  {
->  	unsigned long long cycles =3D state->duty_cycle;
-> =20
-> -	cycles *=3D clkrate;
-> -	do_div(cycles, NSEC_PER_SEC);
-> +	cycles =3D mul_u64_u64_div_u64(cycles, clkrate, NSEC_PER_SEC);
->  	cycles >>=3D pres;
+ arch/arm64/boot/dts/freescale/imx94.dtsi  |  1 +
+ arch/arm64/boot/dts/freescale/imx943.dtsi |  1 +
+ arch/arm64/boot/dts/freescale/imx95.dtsi  |  2 ++
+ drivers/pci/controller/dwc/pci-imx6.c     | 10 ++++++++--
+ 4 files changed, 12 insertions(+), 2 deletions(-)
 
-To make this match the calculation above, please make this
 
-	u64 cycles;
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+-- 
+2.53.0
 
-	cycles =3D mul_u64_u64_div_u64(state->duty_cycle, clkrate, NSEC_PER_SEC);
-
-> +
->  	*cdty =3D cprd - cycles;
->  }
-> =20
-> +static u64 atmel_pwm_ticks_to_ns(u64 ticks, unsigned long rate)
-> +{
-> +	u64 max_ticks;
-> +
-> +	max_ticks =3D mul_u64_u64_div_u64(U64_MAX, rate, NSEC_PER_SEC);
-> +	if (ticks > max_ticks)
-> +		return U64_MAX;
-
-I agree to David's feedback here that max_ticks should be calculated
-only once.
-
-> +
-> +	return mul_u64_u64_div_u64_roundup(ticks, NSEC_PER_SEC, rate);
-> +}
-> +
->  static void atmel_pwm_update_cdty(struct pwm_chip *chip, struct pwm_devi=
-ce *pwm,
->  				  unsigned long cdty)
->  {
-> @@ -352,24 +363,22 @@ static int atmel_pwm_get_state(struct pwm_chip *chi=
-p, struct pwm_device *pwm,
->  	if (sr & (1 << pwm->hwpwm)) {
->  		unsigned long rate =3D clk_get_rate(atmel_pwm->clk);
->  		u32 cdty, cprd, pres;
-> -		u64 tmp;
-> +		u64 ticks;
-> =20
->  		pres =3D cmr & PWM_CMR_CPRE_MSK;
-> =20
->  		cprd =3D atmel_pwm_ch_readl(atmel_pwm, pwm->hwpwm,
->  					  atmel_pwm->data->regs.period);
-> -		tmp =3D (u64)cprd * NSEC_PER_SEC;
-> -		tmp <<=3D pres;
-> -		state->period =3D DIV64_U64_ROUND_UP(tmp, rate);
-> +		ticks =3D (u64)cprd << pres;
-> +		state->period =3D atmel_pwm_ticks_to_ns(ticks, rate);
-> =20
->  		/* Wait for an updated duty_cycle queued in hardware */
->  		atmel_pwm_wait_nonpending(atmel_pwm, pwm->hwpwm);
-> =20
->  		cdty =3D atmel_pwm_ch_readl(atmel_pwm, pwm->hwpwm,
->  					  atmel_pwm->data->regs.duty);
-> -		tmp =3D (u64)(cprd - cdty) * NSEC_PER_SEC;
-> -		tmp <<=3D pres;
-> -		state->duty_cycle =3D DIV64_U64_ROUND_UP(tmp, rate);
-> +		ticks =3D (u64)(cprd - cdty) << pres;
-> +		state->duty_cycle =3D atmel_pwm_ticks_to_ns(ticks, rate);
-> =20
->  		state->enabled =3D true;
->  	} else {
-> @@ -487,6 +496,7 @@ static int atmel_pwm_probe(struct platform_device *pd=
-ev)
->  {
->  	struct atmel_pwm_chip *atmel_pwm;
->  	struct pwm_chip *chip;
-> +	unsigned long rate;
->  	int ret;
-> =20
->  	chip =3D devm_pwmchip_alloc(&pdev->dev, 4, sizeof(*atmel_pwm));
-> @@ -507,6 +517,16 @@ static int atmel_pwm_probe(struct platform_device *p=
-dev)
->  		return dev_err_probe(&pdev->dev, PTR_ERR(atmel_pwm->clk),
->  				     "failed to get prepared PWM clock\n");
-> =20
-> +	ret =3D devm_clk_rate_exclusive_get(&pdev->dev, atmel_pwm->clk);
-> +	if (ret)
-> +		return dev_err_probe(&pdev->dev, ret,
-> +				     "failed to get exclusive PWM clock rate\n");
-> +
-> +	rate =3D clk_get_rate(atmel_pwm->clk);
-> +	if (!rate || rate > NSEC_PER_SEC)
-> +		return dev_err_probe(&pdev->dev, -EINVAL,
-> +				     "invalid PWM clock rate %lu Hz\n", rate);
-> +
-
-Store rate in atmel_pwm_chip. This also has the advantage that
-clk_get_rate() currently is the only sleeping function call in .apply()
-(unless I missed something, I only skimmed quickly) allowing to set
-chip->atomic.
-
-Also note that you should call clk_get_rate() only on an enabled clock.
-
-With all these addtions the patch probably needs splitting.
-
-Best regards
-Uwe
-
---4qrjm3evmwouozed
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsWf8YACgkQj4D7WH0S
-/k7VKgf/SIaKhsCb2w8bhh5olzZmEhI/fxlurHTK/yXzkLQQzttFl3i0X6vk+T0j
-wigrfxhnNtedSClPRo50slNjLDvD4cODG7WhzH134hQWh/HtI34X6CM8HK0GYnZr
-vsbloWkDnPDr41zOh6xBQij9wo5rN07BEty5swBpG+DYwpLSmpZD88EgMPDtDsK3
-+PbaKv+nm5jiyw11HwLlS6jNK5K5TMGHqV+Xfz27jTzjTYJqs/Lq8W8jBa9RwVle
-UVWu/BVzeG2cxgEfaVgcGd51ujxI4WXxOTnnI7xWCUTk/SAb+GOGmLR+SdElGD9S
-ioSGQHJZ/vSgl9jD0yXFONoBjRC2zA==
-=sYsP
------END PGP SIGNATURE-----
-
---4qrjm3evmwouozed--
 
