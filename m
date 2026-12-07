@@ -2,85 +2,118 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD6EF606A687
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 18:24:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B761E606A6B8
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 18:26:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A8vJ6DJ+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4MEEAje
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JrPYUxPs;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K8Eyk3es
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1pE5ocm/kcJ233OhdwpsQ+ft+tqNoEB76RGmTolthFI=; b=A8vJ6DJ+pIhUZp
-	vV7NpamltlR16TURd+KRL3CILd13/jULPwboNJ3r3eO40HttHZIW7AV/uh/Glb7lPIqWkVp2em/lo
-	AtU5T28ShMIfUeooSzumXSPGteTYQ3XeXVII9nALtmlJBGrNtTuLrVQ/e1DjpXqUF70b+W6l9d5zH
-	J78zuERl455T9K1Lghxl705OyxnmICh6LhCTE4IT28DurQS/43QEA6gY/LDqMeN7IdfDxKu0QLDPN
-	oPQMYMNHf5iUKnzbH/kdX2BLEJav+JkrrksVqYkp0/Ywy/Z582sr6fpWZ4ny2JOFK63S8eImi6Yr+
-	1N0A0RIotqebnpadkOKg==;
+	List-Owner; bh=kG9UU2qJzV39ggM409zr40OuIDU7fgxO8sjfxbrE4Lk=; b=JrPYUxPs9HA3XY
+	g98CShmLghOb+KnGJb0S05NZNS74/qWjpZ23QZdq+PuYqzmVxWmbJOBJZ9T0GIy5bO0xeXfLzYiXz
+	nuPmagcSS3e8MrMpSD2Wv5Nz5Jymu5ioREZctZVvSpFt2e9wKcUN9wnJVWdHAVRUdZ37jSY0ydW1K
+	2tiSBuaHI+5neaMOuW0tCOFJb0YxhAdmumIdgriVon02D90lXCVbooWHp5dORiM5W0FeprtopO/Yb
+	Z0Iqk7xp+d6/jEbbD1Br/YlHjXsVK+Gcd5jZXMz7hspjA/TyCYeX4yAxI+slOemWYCGmGHudtCu5R
+	HEW9d48wdLqbOg0z8CkA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xadOD-00000006sRF-3nVp;
-	Mon, 07 Dec 2026 18:24:41 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xadPd-00000006spH-0kYj;
+	Mon, 07 Dec 2026 18:26:09 +0000
+Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xadOC-00000006sQq-2iN4;
-	Mon, 07 Dec 2026 18:24:40 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2D7F440903;
-	Mon,  7 Dec 2026 18:24:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 879631F00936;
-	Mon,  7 Dec 2026 18:24:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796667880;
-	bh=1pE5ocm/kcJ233OhdwpsQ+ft+tqNoEB76RGmTolthFI=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=h4MEEAjeUmanmIIin56Jw5QjdGQDQ2G8ATRPp+AuafIrKytlxaXA4y4I5fG/0mefe
-	 vUaimewE2nlCSC8lK3jcef1ZoVSJdYrckD1dM4x6200fKu8z+Yoy9vGGti96sSaxPq
-	 M4stSzw3KtdCj2urUPSGtD2KIeHqn5TsUg5Unn6S83lUqT2XStW3XlYGp1oFRc/H1n
-	 siOAmaGl+uWLGFQpfuaMHw/pNGZV3Vp+22JbOb99gSaVX3MmzrzJTOGaotteR5NPH6
-	 GlV8bIEUD3f3Ui1hWJTZfgGZMVnMsvHGkyTFYNJ12enZs63701cO+4lWV0wNZxXshp
-	 U16el4kta1diA==
-From: Brian Masney <masneyb@kernel.org>
-To: Junhui Liu <junhui.liu@pigmoral.tech>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
- Michal Simek <michal.simek@amd.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Paul Walmsley <pjw@kernel.org>, 
- Samuel Holland <samuel.holland@sifive.com>, 
- Emil Renner Berthing <kernel@esmil.dk>, 
- Hal Feng <hal.feng@starfivetech.com>, Nathan Chancellor <nathan@kernel.org>, 
- Kees Cook <kees@kernel.org>, Ben Cressey <ben@cressey.dev>
-Cc: Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
- linux-riscv@lists.infradead.org, llvm@lists.linux.dev, 
- linux-hardening@vger.kernel.org, Harry Austen <hpausten@protonmail.com>, 
- Changhuang Liang <changhuang.liang@starfivetech.com>, 
- stable@vger.kernel.org, Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
-References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
-Subject: Re: [PATCH 00/11] clk: Set __counted_by counts before filling the
- arrays
-Message-Id: <179666785718.22468.13806506557105409951.b4-ty@b4>
-Date: Mon, 07 Dec 2026 13:24:17 -0500
+	id 1xadPa-00000006snN-2G0Z
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 07 Dec 2026 18:26:07 +0000
+Received: by mail-wr1-x436.google.com with SMTP id ffacd0b85a97d-4c84abcb549so3084112f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 10:26:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796667963; x=1797272763; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kG9UU2qJzV39ggM409zr40OuIDU7fgxO8sjfxbrE4Lk=;
+        b=K8Eyk3eslt4kgJ8ZYv9PB3v+QBoyiw7pmve1v5ji0y+KAS5o4zaakZPye9Oj2OecDG
+         yhk+msotI4SriptQ33FYjQu8GKiDlPKI0sIdWJcyPVmDVi200XQ23BCCw8BlmroUKIq1
+         xEym4gskJyFk4qag31nadHOYoMar4jsjZkMk74E0Z5bpYn/Sw+xeuJmd+gmA95QMarDG
+         zMGQLYYV8CJs7nnupfbHJWn+RWVbN3aVCM24L3yKydnTEm8gVzx86tu74jy4z7WnoNx1
+         Akiwo9AQclQNmTm5R8RWmLY9bLBA1hotKHlvDa7x0uXCwwa7vwBTsavyOV4ZApboAkMv
+         49Kg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796667963; x=1797272763;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kG9UU2qJzV39ggM409zr40OuIDU7fgxO8sjfxbrE4Lk=;
+        b=CxNdXUUdFy85gjXVsho+ldawtvqivB0r3ejp9BbsH25DHHEj7zdxEfCBM2ugTO7B5x
+         BQcZ8Oj1LB3AhGwl1MtONaEwx2nIbkpKLOymDjPOdTUzdSL4ooaMj1DoaJbRWep8FhaR
+         Cmr3I/CFKO2u9XQ1xEPtQNbz0lHw37YWWZfi99pnOzDOTQ9lhlx1h1pIJoSMwGvMKhOA
+         GZEcSSpbtsiJI+iGmqjLvhgl0L/5o95rFukWkEjYpslO7TbxMm4V8giJ+AlzotU+OoV7
+         rI8yQdf6nQX+wVDW99GLXNveL83+YNtAdQBTrdlvP7EEscTkrVhBTjSk4ZZQ7byFDVx0
+         vcjg==
+X-Forwarded-Encrypted: i=1; AL+hErH2QtaOzsacWD1k/jCzCo8EflurXE/1vAY+vcGDFcQj6YFkZpvxzkU8cRgyfQAt6n7qxRuqpROub6f0TvTBNcTM@lists.infradead.org
+X-Gm-Message-State: AB4q+uFXqPUmK2Nn/6BMpFVAG1NJT0rZ6I+d+ILzUhQUlGY4H5/gLVUk
+	gJBD/3RYMkw83zrgHsejv+nnEb/h2ejmMF38LjoXNN6QlblBQCUXGy4U
+X-Gm-Gg: AZFdTZepyR6+nN47CixzriklfGoyx8s8v22t7YAHnUYY2io6eu13/KHf0m7jc2pAkBY
+	sokSwhRatpHwBj/wi5T4fYjDQryf1Tml+waiDw7k/G6A34vlFezZu6E0B9+RJOWw3L2bDuZreqv
+	1G4dUoki94APSuMxcCf67LzJCEKpARBn/6GUPSRQKzK60BE8Rfvj7I3/rfjWVZbagC5gyfCiIyJ
+	cGZTDpR1Zn/jtJRx6HHBzlsoJdnMltW/tOz5UjK1yZPbDVt3VOUD29QgSSIKRXZB8OzB70uDnxM
+	wioQ9nID6w2+XWtVbYIK4g8XS1v1xs8PwDBeNNRK5YcK97apgANXXFNsvZaqwPo3UPbHsOaREeO
+	Z13hmML6wCPT6ol14tE2iPt+NQla7zDo158oG6WvMr65xhRKTY9Btk3jrRseSZAZap6aNqqWyps
+	SoscnH8wN0LlwBxRFhedilSxmTgJliLOeMpL/B4+jrl7H4vL3/WbdJCK95C30HSQp4ZXAUnm9nU
+	iPPsTqk8RZMr1xDPs4KtMVj7jfKLRZaMitF6idx1hZq1wSolW7Fg3hM26fB3HKVvJuWGSXWt7Xs
+	uTjy06oB7Vg94aFCFftHX8PlERoHpj01GD5otUMQqDd/q44xiXND2jiV5Nsq/dItoKlsVsLx51j
+	DZSHl2jQXZ+vX4x0U7Oy3xPQxH2XBXFq3m/wS0C0tlIMJLfxz95dWkcc=
+X-Received: by 2002:a5d:5f93:0:b0:4ab:97ca:c110 with SMTP id ffacd0b85a97d-4d1e9562c24mr24193431f8f.27.1796667962529;
+        Mon, 07 Dec 2026 10:26:02 -0800 (PST)
+Received: from Lord-Beerus.station ([93.146.104.162])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173e9514csm26068527f8f.43.2026.12.07.10.26.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 10:26:02 -0800 (PST)
+From: Stefano Radaelli <stefano.radaelli21@gmail.com>
+X-Google-Original-From: Stefano Radaelli <stefano.r@variscite.com>
+To: Frank Li <Frank.Li@nxp.com>,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Cc: pierluigi.p@variscite.com,
+	Stefano Radaelli <stefano.r@variscite.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Shawn Guo <shawnguo@kernel.org>,
+	Joseph Guo <qijian.guo@nxp.com>,
+	Francesco Dolcini <francesco.dolcini@toradex.com>,
+	Josua Mayer <josua@solid-run.com>,
+	Ernest Van Hoecke <ernest.vanhoecke@toradex.com>,
+	Mehmet Fide <mehmet.fide@screeningeagle.com>,
+	Markus Niebel <Markus.Niebel@ew.tq-group.com>,
+	Hugo Villeneuve <hvilleneuve@dimonoff.com>,
+	Leonardo Costa <leonardo.costa@toradex.com>,
+	Antoine Gouby <antoine.gouby@toradex.com>,
+	Marek Vasut <marex@nabladev.com>,
+	Qiu Guochang <guochang.qiu@cn.bosch.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH v6 01/13] dt-bindings: arm: fsl: Add Variscite i.MX6UL board variants
+Date: Mon,  7 Dec 2026 19:25:44 +0100
+Message-ID: <44d5042ddbb7fe51697c76aa21406d5a4af67309.1796660600.git.stefano.r@variscite.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1796660600.git.stefano.r@variscite.com>
+References: <cover.1796660600.git.stefano.r@variscite.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1900; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=xk3BneG8jBehn2FSQT8DGuNTcW5C2Knknxorv0ye4xc=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFfj4MlmI5HLBx4T6Xypzr9wJ+bnibFvTHoNpxW7l7y
- NoPGVHmHaUsDGJcDLJiiixLco0KIlJX2d67o8kCM4eVCWQIAxenAEzEo47hf+qmT3eW+tjyz7TK
- rLv85YfLzo3LqoxU3x7zOhiq9p/nlQsjw72L1RIODrcsG0V8pu9eOX+XKp/NppIgnpBNl3a/t+s
- vYAMA
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261207_102606_617459_FE8DA498 
+X-CRM114-Status: GOOD (  10.99  )
+X-Spam-Score: -0.8 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,54 +124,95 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Stefano Radaelli <stefano.r@variscite.com>
 
-On Thu, 03 Dec 2026 16:15:38 -0800, Ben Cressey wrote:
-> clk: Set __counted_by counts before filling the arrays
-> 
-> Ten clk drivers access an array annotated with __counted_by while its
-> count is still zero. CONFIG_UBSAN_BOUNDS reports those accesses, and
-> CONFIG_UBSAN_TRAP can stop the boot or the probe on them. In v7.4-rc5,
-> this affects Clang 20 and 21, where CONFIG_CC_HAS_BROKEN_COUNTED_BY_REF
-> keeps the flex allocators from setting the count. Nine of the drivers
-> are also affected in older releases.
-> 
-> [...]
+Document new VAR-SOM-6UL configurations on the already supported
+Concerto carrier while retaining its legacy compatible. Add
+VAR-SOM-6UL variants on Symphony and DART-6UL variants on
+VAR-6ULCustomBoard.
 
-Applied, thanks!
+The new compatibles identify the SoM storage, wireless and audio
+options followed by the carrier, module and SoC compatibles.
 
-[01/11] clk: anlogic: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/030c937f04ae
-[02/11] clk: lmk04832: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/0afa6e042a3d
-[03/11] clk: mmp: audio: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/596dbd3b9aff
-[04/11] clk: sifive: prci: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/03055ff0c726
-[05/11] clk: visconti: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/5dd7c951e1a2
-[06/11] clk: clocking-wizard: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/a771252e184c
-[07/11] clk: clps711x: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/5a066b745ef5
-[08/11] clk: starfive: jh7100: Assign .num_reg before accessing .reg
-        https://git.kernel.org/clk/linux/c/2d0f3d949796
-[09/11] clk: bm1880: Size .hws by the highest clock id
-        https://git.kernel.org/clk/linux/c/04141c525fce
-[10/11] clk: bm1880: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/da3420a12bbb
-[11/11] clk: zynqmp: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/c61eff6c2f1e
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Stefano Radaelli <stefano.r@variscite.com>
+---
+v5->v6:
+ - 
 
-Best regards,
+v4->v5:
+ - Collect Krzysztof Kozlowski's Reviewed-by; no binding changes.
+
+v3->v4:
+ - Split the board binding by SoC, extend the existing VAR-SOM-6UL
+   entry with new Concerto and Symphony variants, and add DART-6UL.
+ - Drop the redundant -board suffix from the new carrier compatibles
+   and use sorted items/enum lists.
+
+ .../devicetree/bindings/arm/fsl.yaml          | 39 ++++++++++++++++++-
+ 1 file changed, 38 insertions(+), 1 deletion(-)
+
+diff --git a/Documentation/devicetree/bindings/arm/fsl.yaml b/Documentation/devicetree/bindings/arm/fsl.yaml
+index 041067c6a0bb..6683116c9402 100644
+--- a/Documentation/devicetree/bindings/arm/fsl.yaml
++++ b/Documentation/devicetree/bindings/arm/fsl.yaml
+@@ -691,9 +691,46 @@ properties:
+           - const: phytec,imx6ul-pcl063   # PHYTEC phyCORE-i.MX 6UL
+           - const: fsl,imx6ul
+ 
++      - description: i.MX6UL Variscite DART-6UL board variants
++        items:
++          - enum:
++              - variscite,dart-6ul-imx6ul-emmc-sd-card-6ulcustomboard
++              - variscite,dart-6ul-imx6ul-emmc-sd-card-wm8731-6ulcustomboard
++              - variscite,dart-6ul-imx6ul-emmc-wifi-brcm-6ulcustomboard
++              - variscite,dart-6ul-imx6ul-emmc-wifi-brcm-wm8731-6ulcustomboard
++              - variscite,dart-6ul-imx6ul-emmc-wifi-iw61x-6ulcustomboard
++              - variscite,dart-6ul-imx6ul-nand-sd-card-6ulcustomboard
++              - variscite,dart-6ul-imx6ul-nand-sd-card-wm8731-6ulcustomboard
++              - variscite,dart-6ul-imx6ul-nand-wifi-brcm-6ulcustomboard
++              - variscite,dart-6ul-imx6ul-nand-wifi-brcm-wm8731-6ulcustomboard
++              - variscite,dart-6ul-imx6ul-nand-wifi-iw61x-6ulcustomboard
++          - const: variscite,dart-6ul-imx6ul
++          - const: fsl,imx6ul
++
+       - description: i.MX6UL Variscite VAR-SOM-6UL Boards
+         items:
+-          - const: variscite,mx6ulconcerto
++          - enum:
++              - variscite,mx6ulconcerto
++              - variscite,var-som-imx6ul-emmc-sd-card-concerto
++              - variscite,var-som-imx6ul-emmc-sd-card-symphony
++              - variscite,var-som-imx6ul-emmc-sd-card-wm8731-concerto
++              - variscite,var-som-imx6ul-emmc-sd-card-wm8731-symphony
++              - variscite,var-som-imx6ul-emmc-wifi-brcm-concerto
++              - variscite,var-som-imx6ul-emmc-wifi-brcm-symphony
++              - variscite,var-som-imx6ul-emmc-wifi-brcm-wm8731-concerto
++              - variscite,var-som-imx6ul-emmc-wifi-brcm-wm8731-symphony
++              - variscite,var-som-imx6ul-emmc-wifi-iw61x-concerto
++              - variscite,var-som-imx6ul-emmc-wifi-iw61x-symphony
++              - variscite,var-som-imx6ul-nand-sd-card-concerto
++              - variscite,var-som-imx6ul-nand-sd-card-symphony
++              - variscite,var-som-imx6ul-nand-sd-card-wm8731-concerto
++              - variscite,var-som-imx6ul-nand-sd-card-wm8731-symphony
++              - variscite,var-som-imx6ul-nand-wifi-brcm-concerto
++              - variscite,var-som-imx6ul-nand-wifi-brcm-symphony
++              - variscite,var-som-imx6ul-nand-wifi-brcm-wm8731-concerto
++              - variscite,var-som-imx6ul-nand-wifi-brcm-wm8731-symphony
++              - variscite,var-som-imx6ul-nand-wifi-iw61x-concerto
++              - variscite,var-som-imx6ul-nand-wifi-iw61x-symphony
+           - const: variscite,var-som-imx6ul
+           - const: fsl,imx6ul
+ 
 -- 
-Brian Masney <masneyb@kernel.org>
+2.47.3
 
 
