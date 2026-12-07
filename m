@@ -2,203 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C800D606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 08:05:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606A8606A321
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 08:16:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P+yniSqX;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gi1Lg8VY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=shjhLcvG;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Hl5jOpws
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ny5keeBbR5XRJCbjEnkZSWkRygnbm9ShD1mkEmUQ4HI=; b=P+yniSqXfRClhLrxQ/S3F3aGXr
-	MkBhsD4ngQsK6LJUwZo9Z1qclLKQ2y/6Woj2cGRYhRGAIDxlbbD0Sp0yp5rL+iF7yLFp7wLZl/tGi
-	HLYfmsqk56P33LmJbbdzRzCTymqkuQMGE9CYMZnuKF+9Ul6i4vXzK7+wHPWGkS+r2dnalWRKj4tEN
-	DMgmZ7xM3AX8HxNIn45rjDVQEzEoJS7zdgVNgPDvlZA+2AWgV3em7fQS/VVbKShuVY3JZIVgfsvad
-	wmfjYh4u4sEC+SJAAJpCXiSKTnkEiobVA70RlQgw0q0xhx1fc76VSJx0dTpE/LDGykaPLQxMzxpCm
-	UyNWDo+Q==;
+	bh=Ln/cojCIWY6S5yz9bAEDwPi8/PquVelalRP2VyimPGs=; b=shjhLcvGi3XgvriXrmP1S5unFR
+	r6itiX4d44/iFvHra2cJuDvzatk3tqmP4plGjILKkU2qDkxZBSy5ocfszEzlGqhL+wfJzga9SaWR4
+	iTnu3OzjlaHDKtw7QDAbnkSDocBCc/B5QiOljdTxUchHaUw8/25xmxqcTawDbCloJV2PiidyY2D+b
+	NHYmmFIWtCiZqtDjQ153oVMUp/O+q5yrboh8N6H/wxMKTmpsoltP4+vdEx+wEtRQ0/TyVDRdsZhDR
+	+6m7CLuql4+gsgbpiYmqeH3Z00U1A4bDGtQZeOTsObaInnBxK+fpvG84Xn475LB2D2vw/RRo7/UW0
+	7PqvCDIw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaTiy-00000004sJS-31ei;
-	Mon, 07 Dec 2026 08:05:28 +0000
-Received: from mgamail.intel.com ([192.198.163.4])
+	id 1xaTtQ-00000004tHS-2axy;
+	Mon, 07 Dec 2026 08:16:16 +0000
+Received: from canpmsgout03.his.huawei.com ([113.46.200.218])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaTiw-00000004sIt-2uBO
+	id 1xaTtM-00000004tGi-1tuO
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 08:05:28 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796630726; x=1828166726;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=ny5keeBbR5XRJCbjEnkZSWkRygnbm9ShD1mkEmUQ4HI=;
-  b=Gi1Lg8VYlAgrSRXmCU8bPXakqD2BJHA91HXj+pz9uysyvwISY4ded69v
-   Yv19ySF4Vt5C0wQ5I+3eI+X0d5pLs/52d4DyIQ+20EiJnNdZTFcatK9u6
-   0E42BwXyETiNqGXKzHtRhs1IcQlwVxPKaMI2GKDDtElVO/6vzvgvwY8Sj
-   AzX9kdT3g7WuSMqV+kMoTujJ6zuRldNsYvlKUeTXZXO9HNai8WiCmEsAy
-   QXVrYWInKyRcoKKm2oH41WrthfXltVqBiqGUegS+odD3iqoN4v7mjS40U
-   z4GIYbcR8Onjd4UlwaoBdPp7ndWs2UidlL25kmnineEg3m1aUneT2T0uU
-   Q==;
-X-CSE-ConnectionGUID: ggODTJUWTWiDh3/UR0Vzyw==
-X-CSE-MsgGUID: R68bBfdfSzaEkj8L0UE+Uw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="283259"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="283259"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 00:05:23 -0800
-X-CSE-ConnectionGUID: ZHokGxYyT4eYrR3vJzhB7w==
-X-CSE-MsgGUID: RnU3lVf7Rt+qzHUnxL+9Sg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14500797"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
-  by orviesa003.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 00:05:22 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+	Mon, 07 Dec 2026 08:16:15 +0000
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=Ln/cojCIWY6S5yz9bAEDwPi8/PquVelalRP2VyimPGs=;
+	b=Hl5jOpwsVB0XTO7j85eCkAI7mMXY/43pBm7DP3kmjJLBbmD578GM0DZUO2wRQBGfXDdI+HRp4
+	DsBCvOyrq1CjrzV9VhvjPC6jKvtdzLGX5mEVGwvRs7f583xcJQ/YFMsqv94cl6MQCxbr9WH0Q9E
+	geWq9LWN9RjcqovtgHjaqDU=
+Received: from mail.maildlp.com (unknown [172.19.163.0])
+	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jjZdS2bgdzpSv2;
+	Mon,  7 Dec 2026 16:14:36 +0800 (CST)
+Received: from whupemo200006.china.huawei.com (unknown [7.152.185.252])
+	by mail.maildlp.com (Postfix) with ESMTPS id F401740537;
+	Mon,  7 Dec 2026 16:15:59 +0800 (CST)
+Received: from DESKTOP-8RFUVS3.china.huawei.com (10.174.178.219) by
+ whupemo200006.china.huawei.com (7.152.185.252) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 00:05:22 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 00:05:22 -0800
-Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.18) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 00:05:21 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Iw4xTa4mtdDJCrqUoSj5HvCyMe3hQp4+94l7UgOcCvJuCyEV0ocgYB2OEwTxaT4RIGsv2naBQ613ju9UpQUzmZ7izPYDcaKhAumzJnhvbJgTLJ9tdX+e1NZHm/C0j1mAKi7m4bCSs+1K0xa/zrycT90fPJLD1kQtpqTvHC1/flb7w+iSDqKXIYwgcPMn/1YuTE2GHpZNF9JY5960+cqvPyQqcxIU3u/YZv5QVkYF9skCQ2aoyhiHuUpjl6GIdvSi6IoG+v8QkGP5JStND5szzOy3MlS/fGgOIlqgGH26Iz2xuhOQlIfMjzRt0mZ9O4pwhutryJZCWzWNqylkuv3qsw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ny5keeBbR5XRJCbjEnkZSWkRygnbm9ShD1mkEmUQ4HI=;
- b=ptUMvc5O6ZNl7MUzsMZDWYOd1I+DomnUx6nUgl7b0ek2eoTdrtQDVUCFDnJ0fk590uWL4ZcpwuDIJvC9vG2qsc6u9gnNRpH0i/c8b+Uvyh5UmsiJpkF7pmJqg1cQPomiImTdVr1F7cBW3C02+dOBXU9ErASE0jJYYPdaeTGG6NMagO8SIA5AU+QDZy89D1+ZCs6+ae1IqOtSbgICQWk4/EXqVJoXLSHF73zFBzxVtBoGLUbiXBhd5+se2Zp9G8hVQyInuoIg1kCLyJTGUoelKUzGQ4++f9RN2z9q85clAZIHyqut+WU/TT/VxLy3KpaBJ0ANO4kUkjjrfvQ3TS1TtA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from CO1PR11MB4835.namprd11.prod.outlook.com (2603:10b6:303:9e::22)
- by BL1PR11MB5255.namprd11.prod.outlook.com (2603:10b6:208:31a::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 08:05:13 +0000
-Received: from CO1PR11MB4835.namprd11.prod.outlook.com
- ([fe80::d051:d948:c209:9225]) by CO1PR11MB4835.namprd11.prod.outlook.com
- ([fe80::d051:d948:c209:9225%6]) with mapi id 15.21.0688.009; Mon, 7 Dec 2026
- 08:05:13 +0000
-From: "Tian, Kevin" <kevin.tian@intel.com>
-To: Aneesh Kumar K.V <aneesh.kumar@kernel.org>, "linux-coco@lists.linux.dev"
-	<linux-coco@lists.linux.dev>
-CC: Alex Williamson <alex@shazbot.org>, Alexey Kardashevskiy <aik@amd.com>,
-	Bjorn Helgaas <bhelgaas@google.com>, Catalin Marinas
-	<catalin.marinas@arm.com>, Jacob Pan <jacob.pan@linux.microsoft.com>, "Jason
- Gunthorpe" <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Jonathan Cameron
-	<jic23@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, Krishna Reddy
-	<vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>, Nicolin Chen
-	<nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>, Samuel Ortiz
-	<sameo@rivosinc.com>, Shameer Kolothum
-	<shameerali.kolothum.thodi@huawei.com>, Steven Price <steven.price@arm.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>, Suzuki K Poulose
-	<suzuki.poulose@arm.com>, Thierry Reding <thierry.reding@kernel.org>, "Vasant
- Hegde" <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>, Xu Yilun
-	<yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>, Herbert Xu
-	<herbert@gondor.apana.org.au>, Jonathan Cameron
-	<jonathan.cameron@huawei.com>, Tom Lendacky <thomas.lendacky@amd.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>, "iommu@lists.linux.dev"
-	<iommu@lists.linux.dev>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-pci@vger.kernel.org"
-	<linux-pci@vger.kernel.org>, "linux-tegra@vger.kernel.org"
-	<linux-tegra@vger.kernel.org>, "patches@lists.linux.dev"
-	<patches@lists.linux.dev>
-Subject: RE: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU backing
- with a tag
-Thread-Topic: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU
- backing with a tag
-Thread-Index: AQHdfLUlCtOGZZzz9EaVDDeUKDc1pbdK4cdAgAGk/QCABJsQQIAAD4sAgAAWQlA=
-Date: Mon, 7 Dec 2026 08:05:13 +0000
-Message-ID: <CO1PR11MB4835213FB8A3A4FE1944ADE38C572@CO1PR11MB4835.namprd11.prod.outlook.com>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-15-aneesh.kumar@kernel.org>
- <CO1PR11MB4835458425AAF082CFFBAFF68C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
- <yq5azeul1pfl.fsf@kernel.org>
- <CO1PR11MB4835E28E0DD69128E26D11BC8C572@CO1PR11MB4835.namprd11.prod.outlook.com>
- <yq5ay0a1bnqd.fsf@kernel.org>
-In-Reply-To: <yq5ay0a1bnqd.fsf@kernel.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CO1PR11MB4835:EE_|BL1PR11MB5255:EE_
-x-ms-office365-filtering-correlation-id: f5540066-d610-44fd-5109-08df5438d230
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|18002099003|22082099003|38070700021|10067099003|56012099006|261028144727099003|261102123227099003|261022105027099003|261022075727099003|261021121427099003|261026121527099003|261026140227099003|261009223027099003|4143699003|11063799006|3023799007;
-x-microsoft-antispam-message-info: 81DIgoxGTkrNo/KvKw9GjJevZSS+oISluXs61IGSVEY2rPqEWdqgFCyVXyU7IsbbNNnWDOO2o0RIAKWlOHEZoJdp2BaVDkrcQCnJZlb7HNk0ZWOqzqrt03qeMbm86HCuFeesiwPs2ppje18Y2cfCq3IL2E9UdYHsTQcwJxaboqedKSq+joEW+mO07kKIXGZ2ZE37yzeeDhlhACML8LwdkOBDrNd6Zm/oXWy54mrfIajTa0iXqxWNBt5Af7LS2hC2k7JJvAkaL5glRKpsDq0MxKoNp+1vSB1eMYRn4jM+QG+2B1lrSZCZj+qyXjlXdpbdPV1cpY2Hf2AjOgJgKVxhn2suQncYQ9jbuP6Gh21/tCB9Q1w7Cfnd0Y0StV9dYeWaHnbSSis7KV3DP2Z7Z8xwOUkY04PM77Cp0O7Ux2rrSixLgJU067dMi3snJiPHwfcUHn+472FWvCtLp7QJyvWgk9+cynqBlbqzHsP/v8JIcKLcc0akvyAaKDs6uDw5TZ8ZwweK/6W+7QzijHi7tv6ZHGO1r/6AHKzJT4aTOQs3RZUEDeOkCQCtk2dle40OOIswxGo/C75MKkSS1bKsvDF5LR0pGOr8JBjS7e7N4mLAl6AGe6MBmZF+SGoc0hHo3K6MN8j0L6HlG3KGfFOnFoMd+/ux7m6Jk4e8u5pKrMBfYWQgpQWmkbQgskJ+Kcss5ERY
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4835.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022105027099003)(261022075727099003)(261021121427099003)(261026121527099003)(261026140227099003)(261009223027099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?VzhOekVoNm5lKy9mNDJaWVBhdks5SGJ5TjdjOWplMVplTGJLSlVlVDN0aHhZ?=
- =?utf-8?B?eXk0dHdLaTRaU0Q1Wmtsd3hsdFIzMms1b1Z3MXlMOUs4bW9qc0dzYmN5SUJB?=
- =?utf-8?B?dUxVL081bHpyMlJOVkdhb2xEcjlXczcyeFUyMSsrMGJCc1ZVb09ucWFqK0RU?=
- =?utf-8?B?d21VTnFKRHNvY3lrYXBVeG1qSVhNZEg5QW1BWS9CcHNkaUVGUERrTTVienJk?=
- =?utf-8?B?WG5zaGVuTTdhWjhuSUtkTEVGTHhPRTNwYW5VQm5XNEozc25YS2N3TUpwdlRQ?=
- =?utf-8?B?SVliOTdUQ3p6dWcvVVNLTm80VnhwVWhaVGR3Y0x3Q2ZxNmRVQTJvZTREVVRV?=
- =?utf-8?B?RzduKzdVU0VVaWhSaEFOSHpKYzNrWTdwWmpEQkxmeWxoOVQxMHY4cWRDeDNR?=
- =?utf-8?B?SlZldXhGYlYvb2U4RE5LdmNmRWlkK0xIb29UZUd2a1RTd0puTnhLZ3BKd0FZ?=
- =?utf-8?B?U0Y3VzJLMlJZQ0RhaGwzUXNFUW9QQnYyT2Y5cGc2dEsxdE9HWnRUYWlBOTNU?=
- =?utf-8?B?ZlNOc2J6YzBONTNTYWw5SjVVbkkxWHJOOGRuUHFEbW5aYk5XTktoZTlQbTRl?=
- =?utf-8?B?UmFkMFZhRm9xNHdzaEZYYmxRbGQvNkd1QmNVSUtldkxSanczbGZ3Z1VySTJD?=
- =?utf-8?B?ZXhlaUF2cXN4cHNSVmRFOUgvMjVZNzJVYUFiZTh2S3I4cVhFVHU3aS9mbW90?=
- =?utf-8?B?eWtxRnVBNXZyOHVGTlR0Qi9kYllQYUJWcVJib2kxVUlqblZPMHl4d0l2bHRQ?=
- =?utf-8?B?eEtNa0RTSVhZSGIzWW1jb0hCRzlJcHRlcG5PaUhkdnZiU3R6RWsyczJhOXlp?=
- =?utf-8?B?b1dOL1MyRVVBWXd4TTYrcDl4TnczejV0SVEvbUNPU1ExLzBkRFNOK3pkYWdz?=
- =?utf-8?B?eStlTWdIV3VwSlJpVE9FVlRHVU1wN2FEc3NrY0VFZ0JkblBreFlmQ3c4NWFy?=
- =?utf-8?B?MGRqRTNiZG4rMmdBOHcrU0YvVndWd1lIeVVuZDFkYmViZWhobGU1NmtYc2ZV?=
- =?utf-8?B?b01rRFpESTN2d0lrQXQ4UGQ3Z0JOOVdmWDNSZ0JpMXREdUJabmhTa2UzcXQz?=
- =?utf-8?B?REV2cUhLY1dOaldEcUE2blRzTDU0eEp3Z0tUL29CeUJKTFpzSE9jQmxDWHo3?=
- =?utf-8?B?YUp4WGVKT01WVmw3eW9qaGFKMVJBdFFXRXh5ZnYxTFNDWkNWTzlSdTgzVDhk?=
- =?utf-8?B?Z2l5VEdqclFQQzFrMFZ0VEZqMkRnZlJNQndQUmROV1RBK0c4S21MR3FRSlhQ?=
- =?utf-8?B?Z1ZJbnd1YVFXSm4zelc4UVZ1NHAxZVhqZEVnOTFWQzRvcTBxbzdqMEZSVlpi?=
- =?utf-8?B?K0JtKzJxcmxRa3BVMnE2WEJQeWhxbFVjMW85eVZrVGZRemJ5OE9UWENRVDhl?=
- =?utf-8?B?TG1WbTVKYmJwRm1RZ21Fc3d2SGRWMGZKU3RkYkg3RHREa05yVHFGL1dUSEZ0?=
- =?utf-8?B?TmR2M1k2ZVR5VndNTXdhNUdWaUdON2E4UDFhTVluKzR4bklPdmNiV0EvRVY1?=
- =?utf-8?B?WklhRUUycVNnRDdXY25hSXNhb0crQ1M4RzZCZ2Y4YUZBSElsNWFrL3BMdUR2?=
- =?utf-8?B?RFdoKzZscjQ1NG9oUFdpbENZU2dMbUZIcE1TeFVPS0NkVTlyQ1V5TEFvN1F4?=
- =?utf-8?B?RE1zMVN6TGk3STAwK0w0aEtPQ3JhVngxcWREWndXUFpDbk1EelJ1RkNybXd1?=
- =?utf-8?B?a1JmMzJxLzYvWVdIa2pJN2MreGIvTzgwUS8wSFRVUmgvSDl3RW9GTGNVREk4?=
- =?utf-8?B?TWF3N2llc3IwZzZrbWQ3Z0hjUmI4b1FURlh0TXBKL2hCeEVpckNoS1VIN0ov?=
- =?utf-8?B?cGpIcUcrcHBFenlobFRESk9nVDNXUE40Z0pzZTFVODAvR1hHNHVLdU1hYUdl?=
- =?utf-8?B?S0Q0OEFFakg1N0U5TlBsYUhxM0xCeUtwMGlrancwSWcrcFZ3UlpiQjN1Z3Bs?=
- =?utf-8?B?aHlabG40SXc4MW9IUG1tVXdTVTFSS1BuakhHcnk3SzdWS1Y3MFRjamYvbkFh?=
- =?utf-8?B?UGVJYzgxdzN3SjlqcXhlaW9TSHlaWFg5SW9JVDZlR1FhbHZmVFB5SUU1ZjJT?=
- =?utf-8?B?ZDdGVXdjMWJUVGJmaFhZYUpJdkJTMnJ3U1RsMjdVY1NhYi9Id0Nkb05PSG5T?=
- =?utf-8?B?YkM5clVyZmFjeW8wdkpTWGpBZnFxOGxsUkdPM1g0TXp5OHI5akJnZnczeUFC?=
- =?utf-8?B?MWplT2hFVGE2Uk9HbytmSllkUUdBRnhsQzB0Ykw1UU5zM3hJUWYrK0VFM3B6?=
- =?utf-8?B?MWpKQU02MWtKUGpvemdzWmNYcUNQTTFyQmxIQlFzcUFZTC9nd0w1L0w1NlZD?=
- =?utf-8?B?dmJxMDhKMGdZQS82ZUJCSHdxUGVRc0xMY0lmeEZkc3NKRjBrSTZ4dz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+ 15.2.2562.56; Mon, 7 Dec 2026 16:15:58 +0800
+From: Zenghui Yu <yuzenghui@huawei.com>
+To: <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+CC: <maz@kernel.org>, <lpieralisi@kernel.org>, <tglx@kernel.org>,
+	<radu@rendec.net>, <wangzhigang17@huawei.com>, Zenghui Yu
+	<yuzenghui@huawei.com>
+Subject: [PATCH v2] irqchip/gic-v5: Replace the dead linear IST ID cap with a build-time check
+Date: Mon, 7 Dec 2026 16:15:54 +0800
+Message-ID: <20261207081554.404-1-yuzenghui@huawei.com>
+X-Mailer: git-send-email 2.23.0.windows.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: F8UUfZBzYRcBgvuRYe57py0XQb/mzU9HUwlpjMRzbuwYx0RYV8kOzs1l4dn9JaHo0utK/Rpl1aZzzXwCwk8NdYaiPKhpUv+icyZvXgs0a3YnsGasYk9emiHWcXPdS3okgHqAqYPLT8jNmshYRoR4PO8vWJROI4XR2wmYq3ibCdr1C/K8fUMBZ01jyrNP98UAJgCihq7tDMzvD1sQzA/plJU6F0dVH0MRNZXwnmwBfNt/NYzHrd8Ykw3W7ROGgkhxfDws2IqKy9q8T4IVSqPxxvDiPhSIcKxLCx4qxrM0pWriWaE6hOCXdEkHds5Npj6+JbVqTrXmfhpzenit6Ii7KA==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4835.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f5540066-d610-44fd-5109-08df5438d230
-X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 08:05:13.0701
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: Z+D87CB2fvrw9dA87kAC1qb+U7jGSVc+4uS4qsxPNHXfhPf2Ptmcg++0MRRVYh9qi7dadOZAO4rufQgZdO+npg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR11MB5255
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ whupemo200006.china.huawei.com (7.152.185.252)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_000526_843586_690177F8 
-X-CRM114-Status: GOOD (  26.92  )
-X-Spam-Score: -2.9 (--)
+X-CRM114-CacheID: sfid-20261207_001613_374402_77D1FD8B 
+X-CRM114-Status: GOOD (  22.94  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -209,105 +75,150 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PiBGcm9tOiBBbmVlc2ggS3VtYXIgSy5WIDxhbmVlc2gua3VtYXJAa2VybmVsLm9yZz4NCj4gU2Vu
-dDogTW9uZGF5LCBEZWNlbWJlciA3LCAyMDI2IDI6MzcgUE0NCj4gDQo+ICJUaWFuLCBLZXZpbiIg
-PGtldmluLnRpYW5AaW50ZWwuY29tPiB3cml0ZXM6DQo+IA0KPiA+PiBGcm9tOiBBbmVlc2ggS3Vt
-YXIgSy5WIDxhbmVlc2gua3VtYXJAa2VybmVsLm9yZz4NCj4gPj4gU2VudDogRnJpZGF5LCBEZWNl
-bWJlciA0LCAyMDI2IDM6MjIgUE0NCj4gPj4NCj4gPj4gIlRpYW4sIEtldmluIiA8a2V2aW4udGlh
-bkBpbnRlbC5jb20+IHdyaXRlczoNCj4gPj4NCj4gPj4gPj4gRnJvbTogQW5lZXNoIEt1bWFyIEsu
-ViAoQXJtKSA8YW5lZXNoLmt1bWFyQGtlcm5lbC5vcmc+DQo+ID4+ID4+IFNlbnQ6IFdlZG5lc2Rh
-eSwgTm92ZW1iZXIgMjUsIDIwMjYgNDoxMSBQTQ0KPiA+PiA+Pg0KPiA+PiA+PiBXaGVuIGFsbG9j
-YXRpbmcgYSB2REVWSUNFIG9yIG5lc3RlZCBIV1BULCBJT01NVUZEIGNoZWNrcyB0aGF0IHRoZQ0K
-PiA+PiA+PiBkZXZpY2UNCj4gPj4gPj4gYW5kIGl0cyB2SU9NTVUgdXNlIHRoZSBzYW1lIHBoeXNp
-Y2FsIElPTU1VLg0KPiA+PiA+Pg0KPiA+PiA+PiBUaGUgbmV4dCBwYXRjaCBhZGRzIHZJT01NVXMg
-aW1wbGVtZW50ZWQgYnkgYSBUU00uIFRoZXNlIHN0b3JlIGENCj4gVFNNDQo+ID4+ID4+IHBvaW50
-ZXIgaW5zdGVhZCBvZiBhIHBoeXNpY2FsIElPTU1VIHBvaW50ZXIsIHNvIHRoZSBzYW1lIGNvbXBh
-cmlzb24NCj4gPj4gPj4gY2Fubm90IGJlIHVzZWQuDQo+ID4+ID4+DQo+ID4+ID4+IEFkZCBhIGJh
-Y2tpbmcgZmllbGQgdG8gaWRlbnRpZnkgdklPTU1VcyB0aGF0IHVzZSBhIHBoeXNpY2FsIElPTU1V
-LA0KPiBhbmQNCj4gPj4gPj4gcGVyZm9ybSB0aGUgY29tcGFyaXNvbiBvbmx5IGZvciB0aG9zZSB2
-SU9NTVVzLiBBbGwgZXhpc3RpbmcNCj4gdklPTU1Vcw0KPiA+PiA+PiBzZWxlY3QgdGhhdCB2YWx1
-ZSwgc28gdGhlaXIgYmVoYXZpb3IgaXMgdW5jaGFuZ2VkLg0KPiA+PiA+Pg0KPiA+PiA+DQo+ID4+
-ID4gc29tZXRoaW5nIGJlaGluZCB0aGlzIG5lZWRzIG1vcmUgY29uc2lkZXJhdGlvbi4NCj4gPj4g
-Pg0KPiA+PiA+IGN1cnJlbnRseSB0aGUgdWFwaSBkZXNjcmlwdGlvbiBpbmNsdWRlcyBiZWxvdyBm
-b3IgdmlvbW11Og0KPiA+PiA+DQo+ID4+ID4gKiBBbGxvY2F0ZSBhIHZpcnR1YWwgSU9NTVUgb2Jq
-ZWN0LCByZXByZXNlbnRpbmcgdGhlIHVuZGVybHlpbmcgcGh5c2ljYWwNCj4gPj4gSU9NTVUncw0K
-PiA+PiA+ICAqIHZpcnR1YWxpemF0aW9uIHN1cHBvcnQgdGhhdCBpcyBhIHNlY3VyaXR5LWlzb2xh
-dGVkIHNsaWNlIG9mIHRoZSByZWFsDQo+IElPTU1VDQo+ID4+IEhXDQo+ID4+ID4NCj4gPj4gPiBp
-dCBpbXBsaWVzIHRoYXQgYWxsIHZkZXZpY2VzIGJlaGluZCBhIHZpb21tdSBtdXN0IGJlbG9uZyB0
-byBhIHNhbWUNCj4gcGh5c2ljYWwNCj4gPj4gPiBpb21tdS4gVGhpcyBpcyB0aGUgcmVhc29uIHdo
-eSB3ZSBoYXZlICJ2aW9tbXUtPmlvbW11X2RldiAhPQ0KPiA+PiBpb21tdV9kZXYgIg0KPiA+PiA+
-IGNoZWNrIHRvZGF5Lg0KPiA+PiA+DQo+ID4+ID4gdGhpcyBwYXRjaCBhbmQgbmV4dCBpbnRlbmQg
-dG8gcHV0IHRoYXQgY29uc3RyYWludCBvbmx5IG9uIHRoZSBsZWdhY3kNCj4gdXNhZ2UsDQo+ID4+
-ID4gcHJvYmFibHkgYmFzZWQgb24gdGhlIG9ic2VydmF0aW9uIHRoYXQgdGhlcmUgaXMgb25seSBv
-bmUgdHNtIGluIGENCj4gcGxhdGZvcm0NCj4gPj4gPiBzbyBvbmUgdHNtIHZpb21tdSBjYW4gc3Vw
-cG9ydCBhbGwga2luZHMgb2YgZGV2aWNlcyBiZWhpbmQgZGlmZmVyZW50DQo+ID4+IHBoeXNpY2Fs
-DQo+ID4+ID4gSU9NTVVzLg0KPiA+PiA+DQo+ID4+ID4gaXQncyBwcm9iYWJseSB0cnVlIGZvciB0
-ZHguIEkgZGlkbid0IHNlZSBhbiBvYnZpb3VzIGdhcCBvbiB0aGF0IGFzc3VtcHRpb24uDQo+ID4+
-ID4NCj4gPj4gPiBidXQgbG9va2luZyBhdCB5b3VyIGNjYSByZXBvLCBjY2FfdmRldmljZV9pbml0
-KCkgaGFzIGFuIGludGVybmFsIGNoZWNrIG9uDQo+ID4+ID4gIiBwYXJhbXMucHNtbXVfcGh5cyAh
-PSBwc21tdS0+cGh5cyAiLiBzbyBpdCBhY3R1YWxseSBoYXMgdGhlIHNhbWUNCj4gPj4gPiBjb25z
-dHJhaW50LCBidXQgeW91IGp1c3QgbW92ZSB0aGUgY2hlY2sgZnJvbSBpb21tdWZkIGNvcmUgdG8g
-dGhlIHRzbQ0KPiA+PiA+IGRyaXZlciB3aGljaCBkb2Vzbid0IHNvdW5kIGNvcnJlY3QuDQo+ID4+
-ID4NCj4gPj4gPiBub3Qgc3VyZSBhYm91dCBBTUQuDQo+ID4+ID4NCj4gPj4gPiBXZSBoYXZlIHR3
-byBvcHRpb25zIGhlcmUuIE9uZSBpcyB0byBpbmhlcml0IHRoZSBjdXJyZW50IHVhcGkgZGVmaW5p
-dGlvbg0KPiA+PiA+IGZvciB0c20gdGhlbiBhYmFuZG9uIHRoaXMgcGF0Y2guIG90aGVyd2lzZSB0
-byBub3QgYnJlYWsgdGhlIGV4aXN0aW5nDQo+IHVhcGkNCj4gPj4gPiB3ZSdkIGJldHRlciBpbnRy
-b2R1Y2UgYSBuZXcgdmlvbW11X2FsbG9jIGZsYWcgdG8gZXhwbGljaXRseSBtYXJrIHRoZQ0KPiA+
-PiA+IHZpb21tdSBhcyBDQyB0eXBlIHdoaWNoIHRoZW4gY2FuIGJlIGRlZmluZWQgd2l0aCBhIGRp
-ZmZlcmVudCBzZW1hbnRpY3MNCj4gPj4gPiBmcm9tIGxlZ2FjeS4NCj4gPj4gPg0KPiA+PiA+IGFu
-IGV4cGxpY2l0IGZsYWcgYWxzbyBjaGFuZ2VzIHRoZSBmYWxsYmFjayBzY2hlbWUgd2hlbiBzZWxl
-Y3RpbmcgdGhlDQo+ID4+ID4gdmlvbW11IHByb3ZpZGVyLCBpLmUuIGNhbGxpbmcgdHNtX2dldF9k
-ZXZpY2UoKSBvbmx5IHdoZW4gdGhlIGZsYWcgaXMgc2V0DQo+ID4+ID4gaW5zdGVhZCBvZiBjYWxs
-aW5nIGl0IGluIGFsbCBjYXNlcy4NCj4gPj4NCj4gPj4gRm9yIFRTTS1iYWNrZWQgdklPTU1Vcywg
-dGhlIGN1cnJlbnQgY29kZSBsZWF2ZXMgZGV2aWNlIGNvbXBhdGliaWxpdHkNCj4gPj4gdmFsaWRh
-dGlvbiB0byB0aGUgVFNNIGJhY2tlbmQgcmF0aGVyIHRoYW4gcmVxdWlyaW5nIGEgcGh5c2ljYWwt
-SU9NTVUNCj4gPj4gYXNzb2NpYXRpb24gaW4gdGhlIElPTU1VRkQgY29yZS4gVGhpcyBmb2xsb3dz
-IHRoZSBlYXJsaWVyIGRpc2N1c3Npb246DQo+ID4+IGh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL2Fs
-bC8yMDI2MDkyNDE5MjA1NC5HQTE2NDY1QHppZXBlLmNhLw0KPiA+Pg0KPiA+PiBUaGUgVFNNIGRy
-aXZlciBpbnZvbHZlcyB0aGUgcGh5c2ljYWwgSU9NTVUgYXMgbmVlZGVkLiBGb3IgZXhhbXBsZSwg
-Q0NBDQo+ID4+IGNoZWNrcyBib3RoIHRoZSBkZXZpY2XigJlzIFRTTSBhc3NvY2lhdGlvbiBhbmQg
-aXRzIHBTTU1VLg0KPiA+Pg0KPiA+PiB3ZSBjb3VsZCBnZW5lcmFsaXplIHRoaXMgYnkgbW92aW5n
-IHRoZSBwaHlzaWNhbC1JT01NVSBhc3NvY2lhdGlvbiBjaGVjaw0KPiA+PiBmcm9tIGlvbW11ZmRf
-dmRldmljZV9hbGxvY19pb2N0bCgpIGludG8gdGhlIGV4aXN0aW5nIGRyaXZlcnPigJkNCj4gPj4g
-dmRldmljZV9pbml0KCkgY2FsbGJhY2tzLiBUaG9zZSBkcml2ZXJzIHdvdWxkIHJldGFpbiB0aGVp
-ciBjdXJyZW50IDE6MQ0KPiA+PiByZXN0cmljdGlvbiwgd2hpbGUgVFNNIGJhY2tlbmRzIHdvdWxk
-IGVuZm9yY2UgdGhlaXIgb3duIGNvbXBhdGliaWxpdHkNCj4gPj4gcmVxdWlyZW1lbnRzLg0KPiA+
-Pg0KPiA+PiBTb21ldGhpbmcgbGlrZQ0KPiA+Pg0KPiA+PiAgc3RhdGljIGludCBhcm1fdnNtbXVf
-dmRldmljZV9pbml0KHN0cnVjdCBpb21tdWZkX3ZkZXZpY2UgKnZkZXYpDQo+ID4+ICB7DQo+ID4+
-ICAJc3RydWN0IGRldmljZSAqZGV2ID0gaW9tbXVmZF92ZGV2aWNlX3RvX2RldmljZSh2ZGV2KTsN
-Cj4gPj4gLQlzdHJ1Y3QgYXJtX3NtbXVfbWFzdGVyICptYXN0ZXIgPSBkZXZfaW9tbXVfcHJpdl9n
-ZXQoZGV2KTsNCj4gPj4gKwlzdHJ1Y3QgYXJtX3NtbXVfbWFzdGVyICptYXN0ZXI7DQo+ID4+ICsJ
-aW50IHJldDsNCj4gPj4gKw0KPiA+PiArCXJldCA9IGlvbW11ZmRfdmRldmljZV92YWxpZGF0ZV9p
-b21tdSh2ZGV2KTsNCj4gPj4gKwlpZiAocmV0KQ0KPiA+PiArCQlyZXR1cm4gcmV0Ow0KPiA+PiAr
-DQo+ID4+ICsJbWFzdGVyID0gZGV2X2lvbW11X3ByaXZfZ2V0KGRldik7DQo+ID4+DQo+ID4+DQo+
-ID4NCj4gPiBHZW5lcmFsaXphdGlvbiBpcyBmb3IgZGVkdXAgaW5zdGVhZCBvZiBhZGRpbmcgZHVw
-bGljYXRpb25zLg0KPiA+DQo+IA0KPiBCeSBnZW5lcmFsaXphdGlvbiwgSSBtZWFudCBoYXZpbmcg
-dmRldmljZV9pbml0KCkgcGVyZm9ybSB0aGUgbmVjZXNzYXJ5DQo+IGRldmljZSBjb21wYXRpYmls
-aXR5IHZhbGlkYXRpb24gZm9yIGVhY2ggYmFja2VuZCwgYXMgdGhlIFRTTSBiYWNrZW5kDQo+IGFs
-cmVhZHkgZG9lcy4NCj4gDQo+ID4NCj4gPiBhcyBjaGF0dGVkIHdpdGggSmFzb24gaXQncyBzaW1w
-bGVyIHRvIGtlZXAgdGhlIDE6MSByZXN0cmljdGlvbiBpbiB0aGUgY29yZSwNCj4gPiBpbmhlcml0
-ZWQgYnkgYWxsIHZpb21tdSBiYWNrZW5kcy4NCj4gPg0KPiANCj4gT0ssIEkgdGhvdWdodCB3ZSB3
-ZXJlIHN0aWxsIGxlYW5pbmcgdG93YXJkIGhhdmluZyBlYWNoIGJhY2tlbmQgdmFsaWRhdGUNCj4g
-ZGV2aWNlIGNvbXBhdGliaWxpdHkuIFRoZSBlYXJsaWVyIHJlcGx5IHN1Z2dlc3RlZCB0aGF0IGFw
-cHJvYWNoLg0KPiANCj4gIg0KPiBJdCBzaG91bGRuJ3QsIGlmIHRoZSB1c2VyIHJlcXVlc3RlcyBh
-IFRTTSBpb21tdSB0eXBlIHRoYXQgc2hvdWxkIGdvDQo+IGRpcmVjdGx5IHRvIHRoZSBUU00gZHJp
-dmVyLCBhbmQgdGhlIFRTTSBkcml2ZXIgc2hvdWxkIGludm9sdmUgaXRzDQo+IHBoeXNpY2FsIGlv
-bW11IGFzIG5lY2Vzc2FyeS4NCj4gIg0KPiANCj4gQ29uY2VwdHVhbGx5LCBhIFRTTS1wcm92aWRl
-ZCB2SU9NTVUgaXMgbWFuYWdlZCBieSB0aGUgVFNNIHJhdGhlciB0aGFuDQo+IHRoZSBob3N0IElP
-TU1VIGRyaXZlci4gV291bGRuJ3QgaXQgdGhlcmVmb3JlIGJlIGNvbmZ1c2luZyBmb3IgdGhlIGhv
-c3QNCj4ga2VybmVsIHRvIHBvcHVsYXRlIHZpb21tdS0+aW9tbXVfZGV2IGZvciBpdD8gRm9yIEND
-QSwgdGhlIFJNTSBtYW5hZ2VzDQo+IHRoZSBwcm90ZWN0ZWQgc3RhdGUsIHdoaWxlIHRoZSBUU00g
-ZHJpdmVyIG9idGFpbnMgdGhlIHBoeXNpY2FsIFNNTVUNCj4gaW5mb3JtYXRpb24gZnJvbSB0aGUg
-aG9zdC4NCj4gDQoNCklNSE8gdGhlIGlvbW11X2RldiBhc3NvY2lhdGlvbiBpcyBmaXhlZCBpbiBo
-YXJkd2FyZSwgbm8gbWF0dGVyIHdoaWNoDQpzb2Z0d2FyZSBjb21wb25lbnQgbWFuYWdlcyB0aGUg
-dklPTU1VLiBJdCdzIHNpbXBsZSB0byBmb2xsb3cgdGhlDQpjdXJyZW50IHVBUEkgZGVmaW5pdGlv
-biB0byBrZWVwIHRoZSAxOjEgcmVzdHJpY3Rpb24gaW4gdGhlIGNvcmUuIFRoZW4gdGhlIHRzbQ0K
-ZHJpdmVyIG1heSBhZGQgbW9yZSByZXN0cmljdGlvbnMgb24gdGhlaXIgb3duLg0K
+gicv5_irs_init_ist_linear() has a cap intended to keep the linear IST
+within the kmalloc() limit. It is broken in two ways:
+
+(a) It adds @istsz instead of subtracting it when computing the ID bits;
+
+(b) and it only updates its local lpi_id_bits, so the caller keeps using
+    the original, uncapped value when publishing the LPI ID space
+    (gicv5_init_lpis()).
+
+The branch is dead code, though.
+
+On 1-level-only HW, lpi_id_bits is at most max(LPI_ID_BITS_LINEAR,
+MIN_LPI_ID_BITS). We currently choose LPI_ID_BITS_LINEAR as 12; and
+MIN_LPI_ID_BITS is at most 14 as per the architecture. A table with 14 LPI
+ID bits and 16-byte ISTEs is 256KB, while KMALLOC_MAX_SIZE is 4MB on arm64
+with 4K pages and larger with 16K/64K pages.
+
+On 2-level-capable HW, a linear table is used only when the whole ID space
+fits in one L2 table. The table is then at most 64KB, which is far smaller
+than KMALLOC_MAX_SIZE.
+
+Rather than fixing the dead code, remove the cap and add a build-time
+assertion: the maximum possible linear table, derived from
+GICV5_IRS_LINEAR_MAX_ID_BITS and the largest ISTE, must fit in
+KMALLOC_MAX_SIZE. This catches a future increase of LPI_ID_BITS_LINEAR or a
+page/MAX_ORDER configuration that would make the table too large.
+
+Signed-off-by: Zenghui Yu <yuzenghui@huawei.com>
+---
+
+* From v1 [1]:
+  - merge the two comment blocks, so 14 is explained where it is introduced
+    (Lorenzo)
+  - for 2-level-capable HW: make it explicit that the linear table can not
+    be bigger than 64KB
+
+[1] https://lore.kernel.org/20261204092042.1457-1-yuzenghui@huawei.com
+
+ drivers/irqchip/irq-gic-v5-irs.c   | 46 ++++++++++++++++--------------
+ include/linux/irqchip/arm-gic-v5.h |  2 ++
+ 2 files changed, 27 insertions(+), 21 deletions(-)
+
+diff --git a/drivers/irqchip/irq-gic-v5-irs.c b/drivers/irqchip/irq-gic-v5-irs.c
+index ead76560ea08..4a58e8aada91 100644
+--- a/drivers/irqchip/irq-gic-v5-irs.c
++++ b/drivers/irqchip/irq-gic-v5-irs.c
+@@ -7,7 +7,6 @@
+ 
+ #include <linux/acpi.h>
+ #include <linux/kmemleak.h>
+-#include <linux/log2.h>
+ #include <linux/of.h>
+ #include <linux/of_address.h>
+ #include <linux/spinlock.h>
+@@ -16,11 +15,30 @@
+ #include <linux/irqchip/arm-gic-v5.h>
+ 
+ /*
+- * Hardcoded ID_BITS limit for systems supporting only a 1-level IST
+- * table. Systems supporting only a 1-level IST table aren't expected
+- * to require more than 2^12 LPIs. Tweak as required.
++ * Upper bound of LPI ID bits used by a linear IST.
++ *
++ * On hardware that only supports a 1-level IST, gicv5_irs_init_ist()
++ * asks for at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID
++ * bits. LPI_ID_BITS_LINEAR is the hardcoded LPI_ID_BITS limit for such
++ * systems, which aren't expected to require more than 2^12 LPIs.
++ * MIN_LPI_ID_BITS is at most 14 as per the architecture, so currently
++ * the table is at most 256KB (with 16-byte ISTEs).
++ *
++ * LPI_ID_BITS_LINEAR may be raised above 14 as required; the assertion
++ * below makes sure the maximum possible table fits in one kmalloc()
++ * chunk.
++ *
++ * On hardware with 2-level IST support, it uses a linear table only
++ * when the whole ID space fits in one L2 table. The table is then at
++ * most 64KB, which the assertion below already covers.
+  */
+ #define LPI_ID_BITS_LINEAR		12
++#define GICV5_IRS_LINEAR_MAX_ID_BITS	\
++	((LPI_ID_BITS_LINEAR) > 14 ? (LPI_ID_BITS_LINEAR) : 14)
++
++static_assert(BIT(GICV5_IRS_LINEAR_MAX_ID_BITS + 2 +
++		  GICV5_IRS_IST_CFGR_ISTSZ_MAX) <= KMALLOC_MAX_SIZE,
++	      "GICv5 linear IST does not fit in KMALLOC_MAX_SIZE");
+ 
+ static DEFINE_PER_CPU_READ_MOSTLY(struct gicv5_irs_chip_data *, per_cpu_irs_data);
+ /* Synchronization requests must not overlap in an IRS Domain. */
+@@ -81,20 +99,6 @@ static int __init gicv5_irs_init_ist_linear(struct gicv5_irs_chip_data *irs_data
+ 	n = max(5, lpi_id_bits + 1 + istsz);
+ 
+ 	l2istsz = BIT(n + 1);
+-	/*
+-	 * Check memory requirements. For a linear IST we cap the
+-	 * number of ID bits to a value that should never exceed
+-	 * kmalloc interface memory allocation limits, so this
+-	 * check is really belt and braces.
+-	 */
+-	if (l2istsz > KMALLOC_MAX_SIZE) {
+-		u8 lpi_id_cap = ilog2(KMALLOC_MAX_SIZE) - 2 + istsz;
+-
+-		pr_warn("Limiting LPI ID bits from %u to %u\n",
+-			lpi_id_bits, lpi_id_cap);
+-		lpi_id_bits = lpi_id_cap;
+-		l2istsz = KMALLOC_MAX_SIZE;
+-	}
+ 
+ 	ist = kzalloc(l2istsz, GFP_KERNEL);
+ 	if (!ist)
+@@ -320,9 +324,9 @@ static int __init gicv5_irs_init_ist(struct gicv5_irs_chip_data *irs_data)
+ 	 * number of IDs.
+ 	 *
+ 	 * For 1-level tables, we should support a number of bits that
+-	 * is >= min_lpi_id_bits but cap it to LPI_ID_BITS_LINEAR lest
+-	 * the level 1-table gets too large and its memory allocation
+-	 * may fail.
++	 * is >= min_lpi_id_bits but default to LPI_ID_BITS_LINEAR to keep
++	 * the table small. The worst case is checked at build time, see
++	 * GICV5_IRS_LINEAR_MAX_ID_BITS.
+ 	 */
+ 	if (two_levels) {
+ 		lpi_id_bits = idr2_id_bits;
+diff --git a/include/linux/irqchip/arm-gic-v5.h b/include/linux/irqchip/arm-gic-v5.h
+index 34e22e7d4a4c..8fa7c06be420 100644
+--- a/include/linux/irqchip/arm-gic-v5.h
++++ b/include/linux/irqchip/arm-gic-v5.h
+@@ -252,6 +252,8 @@
+ #define GICV5_IRS_IST_CFGR_ISTSZ_8	0b01
+ #define GICV5_IRS_IST_CFGR_ISTSZ_16	0b10
+ 
++#define GICV5_IRS_IST_CFGR_ISTSZ_MAX	GICV5_IRS_IST_CFGR_ISTSZ_16
++
+ #define GICV5_IRS_IST_CFGR_L2SZ_4K	0b00
+ #define GICV5_IRS_IST_CFGR_L2SZ_16K	0b01
+ #define GICV5_IRS_IST_CFGR_L2SZ_64K	0b10
+-- 
+2.33.0
+
 
