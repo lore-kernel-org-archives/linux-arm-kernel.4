@@ -2,107 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C97FA606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 17:13:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15DD6606A321
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 17:14:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j7WYxmmw;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qt9wBmoY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0UFQw99R;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=H3O3LXv7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=EslYmH7sA91++LLrvZlhq1nCt3p1L1f+riIa7k1Uzgw=; b=j7WYxmmw8CHUvo
-	3wIpm5jt3d3kNZf1w7Ih64kKaz11ikr8GH4WUn4P8PefxAQUMI+hpu+86OFNdDV/3S/O3OPe9wOyL
-	BYgLhTLMux0cmPA0uY/yT0wKoT24JGJS0cpBBI3+2iXLRlxozx0LcUYX+5ReIA2w2JoM2+3YBMeC5
-	VIdFLfdZxg9Lll7XYb6GN9cMXTb0K+1vCNw7DV+qvMlijqSUqcFPvwmWMPH1Gy6+P+hS9sMFk124I
-	OzBdg/LuNkE6gDdejMs613n1qnMnzff5kdrvkRe/ZD3tvHIEzcFZbBGaaW4PwcKl7ADBerBDH0gLz
-	dPS531Ooif1FD1sjc2qg==;
+	List-Owner; bh=I1orW2wAn4ggT0jOA2F+jMyh5qCFD7MCnVP/DWq+uyU=; b=0UFQw99R97+V5k
+	PP/4cJVkEGrojS0XMoSE3BSFjT+ZBSNJKz7lK7s7p0T2oB5wmEsKsiwHGO1cVC2AlhEv0Kt/7YbIv
+	q0VDzZD+UAgKSuVc3QsqV6X5XJCGMMbAvkHTYGdOsRwt4oKm5YdXCu+DuMaIjJtZTKn413jxqY4+V
+	K4wrCIiUxK+hjxMdjf723kwlczTg3e5+/a0nMWf7v7+0gIoz5fUj4X4y11esxpeXpn1ZchoNDW2QY
+	Kuuy1MFElfKPHQEIPm/QBFLLc8KJt42XqOyPxsrMi3BWlKq4f7WTb3yaEdz8HUDE+pgZiMmXS8iDZ
+	U8fr9Hi8gPVzn+3nes+g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xacHD-00000006e9W-37zY;
-	Mon, 07 Dec 2026 17:13:23 +0000
-Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xacHB-00000006e8p-2nI9
+	id 1xacIS-00000006eL5-0H30;
+	Mon, 07 Dec 2026 17:14:40 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xacIN-00000006eKM-3aeb
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 17:13:22 +0000
-Received: by mail-wm1-x335.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso22783575e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 09:13:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796663598; x=1797268398; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EslYmH7sA91++LLrvZlhq1nCt3p1L1f+riIa7k1Uzgw=;
-        b=Qt9wBmoYjgS6JGYGhL9ZL0fUvIVJfHKORVlbH8N5U3fCT3Xx0WUoumIGm28L/mavcj
-         WvofKoWWh2xM8hvfiJkG6Werpf/LGU7RsOrE9pfLcDwjL4BaVnnvhKi+sar6tFp1ZItJ
-         vH8CMcILlKudprGD8KJNWM+wZpg7j/uRQhmZboZhyFPM07ysh1gmacotXAVyKfqBCWCo
-         W5Ho9EBAQvWsWZW3WGCJp/FICTXqxpCaNwPsDF6iCuxFV0UfOMJMeRY0ZVMY+x1Zbrku
-         F71WndeJppPSnWbYaM+QmSgdqBaAcGyD7OMiNck7EYwudl9vVpdodHwwqHlqxvHTMmWc
-         NrgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796663598; x=1797268398;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EslYmH7sA91++LLrvZlhq1nCt3p1L1f+riIa7k1Uzgw=;
-        b=A1kCcWCOP3njxAfz6Q81rpRl6KLeIf0iyDZaEzREWfG6TFyBGPbdD+K1MozgQE1eC4
-         KzSU9OE+aickD0sFTcRC0Yvcfj9HFa+5EAGZqUVVk152L/bkBtwpF6NIESdQNz++mgqm
-         LyQ80W71Q4xQuqgxXCgYuxRR3IwOlPKK211IQwQYVYLrWoUYGh+OJgxppqrXdygy52rS
-         Y0et6kdLDct5+oKOePfMSGo3fRrw9v+EaNjKsDYGVI9jbepG97o0TUTfjtyvyrM2Z6oH
-         R6ZEk+xakFkqyi6T3b7WSsYsIuX4vCq5biVaQoURVcBw8572mIIlnI8L+ruUMoWDZ9xg
-         hqvA==
-X-Forwarded-Encrypted: i=1; AL+hErF2yCgvXgHOKmrI1vBNh4LcQHcw049mengkj+7Hz0ySOn5S8+Ta965LJUsOol8sILlvto8308mB55Fyh5m/J9dJ@lists.infradead.org
-X-Gm-Message-State: APuU4Z8cIoajMKiFseVdiAZd2zhbPJWEP4s7+5EaFHX8GBZlKQCkhcpf
-	aHQdG4VHosb1xkhfSsOFFiJS5xq/9E0QrK7Tzz+sC9F6QSf+946ASnnW
-X-Gm-Gg: AZFdTZcHcKShfUZXLufywr6qdiZuFVAyZZUxSrPyP7ozlvOertzbtsYxyl6LL2xwoz+
-	yMDz07Q+pmn/BohqSYkmqbQlWM0K9dDnd7GOhw4SQkNFqpdpZfV89QjJljAf/k1clq2NP4A8tpt
-	VV2pNFoYpbwayCPnN34Ya7upxx2vOF0LeB8SZkrv1ugRfgX0Cx15cH0vvmuo9Q6iWoDozKZh3Be
-	ZTD+/StqojbmwN+jBzYLMjrCK+AgJhPUTb9eCuf8bVZrUg3uQUyUyYc0KzaW/vy7ufOcDTgLf63
-	BM/2+6qIv4RgDITH0X7k2Rp0QjnrIqXkRUBcFPpTwAsvIXhSPwF5kGqaGRouZ3zsggjTsv9ieim
-	iAc5PW1RaSUIyNAwaVEP6qNssHFRGANyNfPkGNi6+i4S9zj0VlHv38gCJ+eX4W14OhtTlCLYkHk
-	O2KSN3tb5Sz7PkggP7UoiHAkgIYbO+qhj+XqOX0WSpwovHeNiOfpVGga5Uev0X9Hq7BWHiPftfT
-	P2CRKMIF6hKTPtZagwN1ECuoiAfYXBvXUI3Ryxbh6xL/haMdaFKyhAAcgQAuONReinZgkzVkh/I
-	FdvK8g8kJDBzk1r35oV2zzBYDxqpj1aujj4=
-X-Received: by 2002:a05:600c:8b13:b0:4bb:68b9:f615 with SMTP id 5b1f17b1804b1-4bbeb8c9438mr235120675e9.17.1796663598117;
-        Mon, 07 Dec 2026 09:13:18 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174c08b17sm25048756f8f.54.2026.12.07.09.13.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:13:17 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Frank Li <Frank.Li@oss.nxp.com>
-Cc: Andi Shyti <andi.shyti@kernel.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Stefan Eichenberger <eichest@gmail.com>,
-	Yao Yuan <yao.yuan@freescale.com>,
-	Wolfram Sang <wsa@kernel.org>,
-	linux-i2c@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: Re: [PATCH v2 2/3] i2c: imx: unmap the DMA buffer when a transfer is terminated
-Date: Mon,  7 Dec 2026 18:13:16 +0100
-Message-ID: <20261207171316.3607343-1-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <axbfBYgaTqIhRzrX@SMW015318>
-References: 
+	Mon, 07 Dec 2026 17:14:38 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 898AE1476;
+	Mon,  7 Dec 2026 09:14:31 -0800 (PST)
+Received: from [10.2.212.8] (e134344.arm.com [10.2.212.8])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3DD433F7B4;
+	Mon,  7 Dec 2026 09:14:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796663674; bh=XKztULbklMXiG+dM/4Y559Q1v2mrs5OFpvACbrQ45CI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=H3O3LXv7J3hoUqM3/LxDNfAbPf/2qktqK/rf/Q6lscQ7iQVZwfUR7jArOhyUA1R38
+	 wIxEX46hf/hcNbeQGJcw3UWhkCaVYPomNhGSf9e3NwT6aicK3XZO+uoCMy61Lh287M
+	 LAFaBXrmd1rkgYTMq6C+rshtfcvUnKFcB5WGSXyE=
+Message-ID: <7dab041e-3d9a-4933-a17e-119ab3884236@arm.com>
+Date: Mon, 7 Dec 2026 17:14:30 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC] resctrl: refresh forked task's closid/rmid when it is
+ published
+To: Fenghua Yu <fenghuay@nvidia.com>,
+ Reinette Chatre <reinette.chatre@intel.com>, Tony Luck
+ <tony.luck@intel.com>, James Morse <james.morse@arm.com>,
+ Babu Moger <babu.moger@amd.com>, Drew Fustini <fustini@kernel.org>,
+ Will Deacon <will@kernel.org>, Dave Martin <Dave.Martin@arm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>, Kevin Huang
+ <kevinhuan@nvidia.com>, Shaopeng Tan <tan.shaopeng@fujitsu.com>,
+ Richard Cheng <icheng@nvidia.com>, Matt Ochs <mochs@nvidia.com>
+Cc: linux-kernel@vger.kernel.org, x86@kernel.org,
+ linux-arm-kernel@lists.infradead.org
+References: <20261207165501.38342-1-fenghuay@nvidia.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <20261207165501.38342-1-fenghuay@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_091321_711200_7D913AA1 
-X-CRM114-Status: UNSURE (   9.09  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261207_091436_342152_C2AFD091 
+X-CRM114-Status: GOOD (  27.01  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,24 +77,166 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Frank Li <Frank.Li@oss.nxp.com> writes:
+Hi Fenghua,
 
-> Actaully, your patch have two part, first part add helper i2c_imx_dma_wait()
-> to avoid duplicate code.
->
-> the second part to move dma_unmap_single() to these helper funcition.
->
-> Please use two patch to do that
+On 07/12/2026 16:55, Fenghua Yu wrote:
+> Removing a resctrl control group while its tasks fork can leave a live
+> child carrying the deleted group's CLOSID. Once rmdir succeeds the child
+> cannot be read back (its membership lookup fails with ENOENT), and when
+> a later group reuses that CLOSID the child silently shows up in the new
+> group's tasks file without any task-assignment write.
 
-Will do in v3.
+This sounds familiar. Does this series[1] address the same bug?
 
-Mehmet
+[1] https://lore.kernel.org/lkml/cover.1796411500.git.reinette.chatre@intel.com/
+
+Thanks,
+
+Ben
+
+> 
+> copy_process() calls dup_task_struct() to copy the parent, including its
+> resctrl closid/rmid (PARTID/PMG on arm64), well before the child is made
+> visible under the tasklist_lock write lock. rdt_move_group_tasks() walks
+> the visible tasks under a tasklist_lock read lock, so a child copied
+> before the rmdir scan but published afterwards is missed by the move,
+> and keeps an identifier that rmdir then frees.
+> 
+> Add resctrl_arch_task_fork() and call it right after the write lock is
+> taken, re-copying the parent's current closid/rmid into the child. The
+> resctrl scan and the publishing of the child now exclude each other:
+> either the scan ran first and has already moved the parent, so the child
+> inherits the new group, or the child is published first and the scan
+> sees and moves it.
+> 
+> Signed-off-by: Fenghua Yu <fenghuay@nvidia.com>
+> ---
+>  arch/arm64/include/asm/mpam.h    | 13 +++++++++++++
+>  arch/arm64/include/asm/resctrl.h |  7 +++++++
+>  arch/x86/include/asm/resctrl.h   | 13 +++++++++++++
+>  include/linux/resctrl.h          |  3 +++
+>  kernel/fork.c                    | 11 +++++++++++
+>  5 files changed, 47 insertions(+)
+> 
+> diff --git a/arch/arm64/include/asm/mpam.h b/arch/arm64/include/asm/mpam.h
+> index 70d396e7b6da..e63a450ae7bc 100644
+> --- a/arch/arm64/include/asm/mpam.h
+> +++ b/arch/arm64/include/asm/mpam.h
+> @@ -63,6 +63,19 @@ static inline void mpam_set_task_partid_pmg(struct task_struct *tsk,
+>  	WRITE_ONCE(task_thread_info(tsk)->mpam_partid_pmg, regval);
+>  }
+>  
+> +/*
+> + * dup_task_struct() copies the parent's PARTID/PMG into the child well before
+> + * the child is visible to resctrl's task walks. Called under the tasklist_lock
+> + * write lock that publishes the child, so a concurrent resctrl group move or
+> + * removal has either already updated the parent or will see the child.
+> + */
+> +static inline void mpam_fork_sync(struct task_struct *child,
+> +				  struct task_struct *parent)
+> +{
+> +	WRITE_ONCE(task_thread_info(child)->mpam_partid_pmg,
+> +		   mpam_get_regval(parent));
+> +}
+> +
+>  static inline void mpam_thread_switch(struct task_struct *tsk)
+>  {
+>  	u64 oldregval;
+> diff --git a/arch/arm64/include/asm/resctrl.h b/arch/arm64/include/asm/resctrl.h
+> index b506e95cf6e3..8db103f31030 100644
+> --- a/arch/arm64/include/asm/resctrl.h
+> +++ b/arch/arm64/include/asm/resctrl.h
+> @@ -1,2 +1,9 @@
+>  /* SPDX-License-Identifier: GPL-2.0 */
+>  #include <linux/arm_mpam.h>
+> +
+> +#include <asm/mpam.h>
+> +
+> +static inline void resctrl_arch_task_fork(struct task_struct *child)
+> +{
+> +	mpam_fork_sync(child, current);
+> +}
+> diff --git a/arch/x86/include/asm/resctrl.h b/arch/x86/include/asm/resctrl.h
+> index 8f6edcdcfd87..862f92b0258f 100644
+> --- a/arch/x86/include/asm/resctrl.h
+> +++ b/arch/x86/include/asm/resctrl.h
+> @@ -153,6 +153,18 @@ static inline void resctrl_arch_set_closid_rmid(struct task_struct *tsk,
+>  	WRITE_ONCE(tsk->rmid, rmid);
+>  }
+>  
+> +/*
+> + * dup_task_struct() copies the parent's closid/rmid into the child well before
+> + * the child is visible to resctrl's task walks. Called under the tasklist_lock
+> + * write lock that publishes the child, so a concurrent resctrl group move or
+> + * removal has either already updated the parent or will see the child.
+> + */
+> +static inline void resctrl_arch_task_fork(struct task_struct *child)
+> +{
+> +	resctrl_arch_set_closid_rmid(child, READ_ONCE(current->closid),
+> +				     READ_ONCE(current->rmid));
+> +}
+> +
+>  static inline bool resctrl_arch_match_closid(struct task_struct *tsk, u32 closid)
+>  {
+>  	return READ_ONCE(tsk->closid) == closid;
+> @@ -199,6 +211,7 @@ void resctrl_cpu_detect(struct cpuinfo_x86 *c);
+>  #else
+>  
+>  static inline void resctrl_arch_sched_in(struct task_struct *tsk) {}
+> +static inline void resctrl_arch_task_fork(struct task_struct *child) {}
+>  static inline void resctrl_cpu_detect(struct cpuinfo_x86 *c) {}
+>  
+>  #endif /* CONFIG_X86_CPU_RESCTRL */
+> diff --git a/include/linux/resctrl.h b/include/linux/resctrl.h
+> index 10dfdca7f4bf..811c2aab510c 100644
+> --- a/include/linux/resctrl.h
+> +++ b/include/linux/resctrl.h
+> @@ -10,6 +10,9 @@
+>  
+>  #ifdef CONFIG_ARCH_HAS_CPU_RESCTRL
+>  #include <asm/resctrl.h>
+> +#else
+> +struct task_struct;
+> +static inline void resctrl_arch_task_fork(struct task_struct *child) { }
+>  #endif
+>  
+>  /* CLOSID, RMID value used by the default control group */
+> diff --git a/kernel/fork.c b/kernel/fork.c
+> index 6d7ca36f2611..be4c2d3a46bc 100644
+> --- a/kernel/fork.c
+> +++ b/kernel/fork.c
+> @@ -64,6 +64,7 @@
+>  #include <linux/task_io_accounting_ops.h>
+>  #include <linux/rcupdate.h>
+>  #include <linux/ptrace.h>
+> +#include <linux/resctrl.h>
+>  #include <linux/mount.h>
+>  #include <linux/audit.h>
+>  #include <linux/memcontrol.h>
+> @@ -2466,6 +2467,16 @@ __latent_entropy struct task_struct *copy_process(
+>  	 */
+>  	write_lock_irq(&tasklist_lock);
+>  
+> +	/*
+> +	 * dup_task_struct() copied the parent's resctrl closid/rmid long ago.
+> +	 * resctrl moves tasks between groups (and removes groups) under a
+> +	 * tasklist_lock read lock, but only sees tasks that are already
+> +	 * visible. A group removed after the copy but before this point would
+> +	 * leave the child with a stale, possibly reused, closid. Refresh it
+> +	 * now; once the child is published resctrl will find it itself.
+> +	 */
+> +	resctrl_arch_task_fork(p);
+> +
+>  	/* CLONE_PARENT re-uses the old parent */
+>  	if (clone_flags & (CLONE_PARENT|CLONE_THREAD)) {
+>  		p->real_parent = current->real_parent;
+
 
