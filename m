@@ -2,51 +2,52 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDA17606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 04:21:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9691606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 04:21:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nqOwSDfC;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dG3MLD0A
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MNsHtZah;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hLpvfqLG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
 	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=OR1NBEYY6cNC1UZDT9Y9Dt/mUcscXQRnqn+vb6cqyfs=; b=nqOwSDfCA8qK58
-	Kf/yai6FYJhv1xqkR9sfrn89GaB4l5LsQQfkITg2RHkWBe8YksbQgv3sR8hWT8VP+XujeRiL+HwJo
-	s4f9JAVXKoCxH05nLUro625VtnB+SpR4Kn9AL6O+vWLUMeu+9FRR3Wz+RAl4l4psPKNTeTnq2iePZ
-	yC6cim9vcblfabTn1Hqd42AA1S7w2nYemhgVcR5jjRVjvbGd6HEtYurO6jSCr98OuLIRp2PCxLndN
-	IDG+3LGuLfyttryOq5qFkFPSp+x2csW0KSpXlHu+Y9SP2/SsIMYhkAZ2FBC1G3+ZYIHGLKhyCOQ+D
-	VPVhtF75uGDWDdM68O2g==;
+	List-Owner; bh=aphSL5qMsyuBBob6p9RhG4I8q/OlaBFMWSmzEgFd4Jo=; b=MNsHtZahnQ6Y7z
+	VJYL/T6J4YKp9uWUHZ6yATsQCh/TiWIo3D/RGtPDIGYKzG0uLeLjHvYOK05BheH+IzobS5nWsAF7N
+	JeB39/O1nAI6M3qTyRHackI9bCEMyCIhzkDd39o7tOBkz+IHbqzy9f5l5UO+cd1+7cKkdGFJNNx5M
+	UvmhGzX8hO0PFGyHF/3cHMApXwWvY7D8S3+yv1bGwPoGypSxf1M6v6eCD5Uaxji9LvE/BL8WJV7+D
+	cn4T55UqLeRxh7OIHRAMgVcOPRXcnlzGPhjuawViAUVrOUyAmnAC+Ag/C7S04N+xZhELI7+i5aR3u
+	AEFZMkfjyt2pBX36WjhA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaQEF-00000004a5b-0zKl;
-	Mon, 07 Dec 2026 04:21:31 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xaQEN-00000004a8v-1nUY;
+	Mon, 07 Dec 2026 04:21:40 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaQEE-00000004a56-0FgL;
-	Mon, 07 Dec 2026 04:21:30 +0000
+	id 1xaQEM-00000004a84-0bDU;
+	Mon, 07 Dec 2026 04:21:38 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 267CA6060B;
-	Mon,  7 Dec 2026 04:21:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F18741F0093B;
-	Mon,  7 Dec 2026 04:21:27 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 987E940A49;
+	Mon,  7 Dec 2026 04:21:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DE881F00936;
+	Mon,  7 Dec 2026 04:21:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796617288;
-	bh=OR1NBEYY6cNC1UZDT9Y9Dt/mUcscXQRnqn+vb6cqyfs=;
+	s=k20260515; t=1796617297;
+	bh=aphSL5qMsyuBBob6p9RhG4I8q/OlaBFMWSmzEgFd4Jo=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=dG3MLD0A777JyNQ0J8YY5D68/4YIisIXMVUNYu9mLnkp+occfGjkZs4+uaff1yW7X
-	 fhK8tUWvygGiWeSDsTRORhThI9JMwcgZXswLIqNOoj/j2pvlLMGa3SuoyOs98MZ0KT
-	 YmCOvuM/s1O6BSnLSH3ISh5ryxIL51BdZensuvAbVjPjl7Wy/LHWM9IWQ5q1UAZKwb
-	 BzpmtbnHqHXKJ6T+F2avWNmxuM/wldRBpUNaavKHiJFXhHuk0WTnM8w3GfzdmGa0+U
-	 Dko2s0esvQ8pIbzrj29/jPKcdNZHYZBekDrztEzhbUIHtzuG8PITQv09l4FCFUN4v3
-	 EMoWI0glLed8Q==
+	b=hLpvfqLGAtUSFARhZVKUjx32skoIoD3rXa2jIoTPPbEzNJFdzMSIi7k0Z6q2nTgRC
+	 4V+TJp6llCCx/7QWeI3NxBUC7zoEl3CV+Qpz+F2dfQCLrvKljuhSsawM0OE8R4jv3c
+	 CyZWnpCul2iBOMgp6jKzK6ngyTMfFwlZeCrqMWXhCaRsGYBaJ61mnIIYfIMbJlqa7X
+	 ud8m/IP9fIns9uSP0rYXjUTVbAs66Pv8w8IIe/0noUDV+3IHMpFnjJV0A8877mOI2o
+	 gJVdrVKaY3eG9+pyPTZg8oeyWGKxrnMqcWP8hG3lWSab0ircquW8CocXUXA0W4dNcY
+	 ZXNjjekiRiBNQ==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add Mekotronics
+Subject: Re: [PATCH v3 2/3] dt-bindings: arm: rockchip: Add Mekotronics
+ R58X-Pro
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Ricardo Pardini <ricardo@pardini.net>
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -55,11 +56,11 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
  Sebastian Reichel <sebastian.reichel@collabora.com>, 
  Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261205-rk3588-mekotronics-r58x-pro-v3-1-1cef1cdf1e13@pardini.net>
+In-Reply-To: <20261205-rk3588-mekotronics-r58x-pro-v3-2-1cef1cdf1e13@pardini.net>
 References: <20261205-rk3588-mekotronics-r58x-pro-v3-0-1cef1cdf1e13@pardini.net>
- <20261205-rk3588-mekotronics-r58x-pro-v3-1-1cef1cdf1e13@pardini.net>
-Date: Mon, 07 Dec 2026 05:21:25 +0100
-Message-Id: <179661728526.531324.2417971137323626573.b4-reply@b4>
+ <20261205-rk3588-mekotronics-r58x-pro-v3-2-1cef1cdf1e13@pardini.net>
+Date: Mon, 07 Dec 2026 05:21:33 +0100
+Message-Id: <179661729368.531324.14457542426320875825.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -80,14 +81,13 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 2026-12-05 19:47 +0100, Ricardo Pardini wrote:
-> Mekotronics is a Chinese manufacturer of industrial mini PCs and
-> single board computers based on Rockchip SoCs.
+> Add the compatible for the Mekotronics R58X-Pro, an industrial mini PC
+> based on the Rockchip RK3588 SoC.
 > 
-> Link: https://www.mekotronics.com
 > Signed-off-by: Ricardo Pardini <ricardo@pardini.net>
 > ---
->  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
->  1 file changed, 2 insertions(+)
+>  Documentation/devicetree/bindings/arm/rockchip.yaml | 5 +++++
+>  1 file changed, 5 insertions(+)
 
 Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
