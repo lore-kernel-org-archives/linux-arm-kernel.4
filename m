@@ -2,34 +2,34 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 593BD606A68C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 11:02:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D21E60A262B
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 11:02:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XnLwaPP1;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=BWDCBxcm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HwgNpkEZ;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=fXORJEij
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=FyxaEffqRvS0rLspqOB6l/xmx3Q0hOyEcdR6RI2VRWo=; b=XnLwaPP1MQmhrm
-	Fgp6G5kX8OhL8F/IUIoDlHCeFzsR6FsJFncEWrbKbE00h+geoDbRgC3Kyezok/NN7xfSns+lBVvy7
-	9oI/2kj02ymr/aX/KQlJ6BtPG0wTDQX4U8AOgRxhwKbAVxp3/fT3QJtM3AKLix4W8d/x3vhcPMKIx
-	NHWUPzlU1MrrMv0o1ryl5KRQIhaEU9R5fe7K3VI5T0J7BG3OulF35qL3U1meFLJNw6btoitOYPcsu
-	553XNn6rl3r0e8OMWb1ZLdo7wKF8/7Zv+rnR9BZB5pOS8q0YFkQZPzA39A1R4hKa5K7Mhpp5nVPrz
-	CfhKH52q53W8ppINPYfQ==;
+	List-Owner; bh=GQcHSEGAH+oYjdGaXlzLkzPo+xt/SMiMMhadO3rs+ts=; b=HwgNpkEZNlKq86
+	CggHvbT/stT7KTwOT/7VKVQWF9r8jlJDsnDWRTLpkDK+U+FtsEQzJqiswutG/o7W2axGdegqJSW7Y
+	7L/Oat9n3GtR4q/3eVW9Fr4CkcUzAgpY+bH0AiMS37wh9qH2Ax8ec5xQ7w+Zm4SmhZn49SHanv3oq
+	dt4wOJ5RU1DZ+UiXqPLmr/q5A/D3QfjCD0588ehcszhAW1+C+vEj1S+g9mnWEU0lS3tNuBYWmaa5C
+	PffyLVdw9kjJ/ez5qzy8oQ9bbjgW2SdV7BDfWwswEW3WEjmK1dc2/Rk31aRUdfE7WCPAbppqQ/bJG
+	IFrKNRTQq9hWcDX87YVQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaWTb-00000005Ibc-2rLX;
-	Mon, 07 Dec 2026 11:01:47 +0000
-Received: from mail-m128117.netease.com ([103.209.128.117])
+	id 1xaWTf-00000005Ihh-0dbe;
+	Mon, 07 Dec 2026 11:01:51 +0000
+Received: from mail-m6020.netease.com ([210.79.60.20])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaWTT-00000005ISn-1qLn;
+	id 1xaWTT-00000005ISU-01TL;
 	Mon, 07 Dec 2026 11:01:41 +0000
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7000704bf;
-	Mon, 7 Dec 2026 19:01:35 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70006ecbf;
+	Mon, 7 Dec 2026 19:01:32 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Robert Foss <rfoss@kernel.org>,
@@ -60,28 +60,28 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
 	linux-samsung-soc@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v9 05/21] drm/bridge: analogix_dp: Take a runtime PM reference in bridge detect
-Date: Mon,  7 Dec 2026 19:00:56 +0800
-Message-Id: <20261207110112.2487420-6-damon.ding@rock-chips.com>
+Subject: [PATCH v9 03/21] drm/bridge: analogix_dp: Use bridge->next_bridge instead of plat_data field
+Date: Mon,  7 Dec 2026 19:00:54 +0800
+Message-Id: <20261207110112.2487420-4-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207110112.2487420-1-damon.ding@rock-chips.com>
 References: <20261207110112.2487420-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2502a8b7e03a8kunm797fa635245ee1
+X-HM-Tid: 0aa2502a813903a8kunm797fa635245ecd
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTUMeVkgdSUxDGhpCGE0YHVYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSx1CVh1KHUhMSUxLGE8ZQlYVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=BWDCBxcmaNrOXXaKsSzBDM1AwFOm4kSpadM1ggsZj/0wBMwhswjTJi3Em144SwGcg98upCvn5zr9ysyyML3CQo4yVahvbw8AqD3jd2aOioOsQxxy/chfXDiOZnwQVn9r4kQg3nUvvKqjLh/qNaTyfNkZ6QnpeHlNdf/cEIn6c2A=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=FyxaEffqRvS0rLspqOB6l/xmx3Q0hOyEcdR6RI2VRWo=;
+	b=fXORJEijmA6phs34RooZBQwN7jGCQFkNr+80RHdQEIZMC2lCbHacBpX1tZlApzQEuzFYxhBCuvti0CDnWf3eRB+csSO6RV2lJ8fouM/Xx5bmPDBrC/MJq8nad8m0qKeMqdZIFNM8tnqFxzkzIPg1UpCi/CNx/5fe8w+IJkte9HU=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=GQcHSEGAH+oYjdGaXlzLkzPo+xt/SMiMMhadO3rs+ts=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_030139_758433_93E14A94 
-X-CRM114-Status: GOOD (  11.64  )
+X-CRM114-CacheID: sfid-20261207_030139_325077_EFDDF30B 
+X-CRM114-Status: GOOD (  22.02  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -101,48 +101,235 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The analogix_dp_bridge_detect() calls analogix_dp_detect_hpd(), which
-reads the controller registers and may write them for the force HPD
-fallback. The connector is polled and can be queried by userspace at
-any time, so this runs while the device is runtime suspended when the
-display is disabled.
+The DRM bridge core provides a standard next_bridge field in struct
+drm_bridge for chaining downstream bridges. Use dp->bridge.next_bridge
+consistently inside the analogix_dp driver and drop the separate
+dp->plat_data->next_bridge field.
 
-Take a runtime PM reference around the HPD check, and report the
-connector status as unknown when the device cannot be resumed.
+The next bridge is now resolved in analogix_dp_aux_done_probing(): a
+display mode bridge is created for the legacy display-timings on the
+Exynos platforms, while the remote endpoint bridge (panel or bridge)
+is looked up via of_drm_get_bridge_by_endpoint() otherwise. The
+obtained references are transferred to bridge->next_bridge, which the
+bridge core automatically puts at bridge destroy time.
 
-Fixes: 2b77a2918c5d ("drm: bridge: analogix/dp: move hpd detect to connector detect function")
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>
+Also select DRM_OF_DISPLAY_MODE_BRIDGE for DRM_ANALOGIX_DP and drop
+the now redundant select from the Exynos Kconfig, as the core now
+creates the display mode bridge itself.
+
+Suggested-by: Heiko Stuebner <heiko@sntech.de>
+Link: https://lore.kernel.org/all/5609825.iZASKD2KPV@diego/
+Tested-by: Heiko Stuebner <heiko@sntech.de>
+Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 
 ---
 
-Changes in v7:
-- Add this patch to take a runtime PM reference in
-  analogix_dp_bridge_detect(), as the register accesses behind it may
-  run while the device is runtime suspended.
----
- drivers/gpu/drm/bridge/analogix/analogix_dp_core.c | 5 +++++
- 1 file changed, 5 insertions(+)
+Changes in v4:
+- Add Tested-by tag.
 
+Changes in v5:
+- Move this patch to the front of the patch series, as the
+  following patches rely on the dp->bridge.next_bridge field it
+  introduces.
+- Select DRM_OF_DISPLAY_MODE_BRIDGE for DRM_ANALOGIX_DP and drop the
+  redundant select from the Exynos Kconfig, to fix the undefined
+  reference build error. (kernel test robot)
+- Check the presence of the display-timings node with
+  of_get_child_by_name() instead of of_get_display_timings(), to
+  avoid leaking the allocated display timings. (Sashiko)
+
+Changes in v6:
+- Add Tested-by tag.
+---
+ drivers/gpu/drm/bridge/analogix/Kconfig       |  1 +
+ .../drm/bridge/analogix/analogix_dp_core.c    | 50 +++++++++++--------
+ drivers/gpu/drm/exynos/Kconfig                |  1 -
+ drivers/gpu/drm/exynos/exynos_dp.c            | 15 +-----
+ include/drm/bridge/analogix_dp.h              |  1 -
+ 5 files changed, 30 insertions(+), 38 deletions(-)
+
+diff --git a/drivers/gpu/drm/bridge/analogix/Kconfig b/drivers/gpu/drm/bridge/analogix/Kconfig
+index 5672d83cb4a1..293d7b443163 100644
+--- a/drivers/gpu/drm/bridge/analogix/Kconfig
++++ b/drivers/gpu/drm/bridge/analogix/Kconfig
+@@ -33,6 +33,7 @@ config DRM_ANALOGIX_DP
+ 	depends on DRM
+ 	depends on OF
+ 	select DRM_DISPLAY_DP_AUX_BUS
++	select DRM_OF_DISPLAY_MODE_BRIDGE
+ 
+ config DRM_ANALOGIX_ANX7625
+ 	tristate "Analogix Anx7625 MIPI to DP interface support"
 diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-index 46d4dd9d7cd7..b9f4e5757fc5 100644
+index 50da43d64034..af7fc5afb8ec 100644
 --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
 +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-@@ -908,9 +908,14 @@ analogix_dp_bridge_detect(struct drm_bridge *bridge, struct drm_connector *conne
- 	if (dp->force_connected_mode)
+@@ -21,6 +21,7 @@
+ #include <linux/platform_device.h>
+ 
+ #include <drm/bridge/analogix_dp.h>
++#include <drm/bridge/of-display-mode-bridge.h>
+ #include <drm/display/drm_dp_aux_bus.h>
+ #include <drm/drm_atomic.h>
+ #include <drm/drm_atomic_helper.h>
+@@ -32,6 +33,8 @@
+ #include <drm/drm_print.h>
+ #include <drm/drm_probe_helper.h>
+ 
++#include <video/of_display_timing.h>
++
+ #include "analogix_dp_core.h"
+ #include "analogix_dp_reg.h"
+ 
+@@ -902,7 +905,7 @@ analogix_dp_bridge_detect(struct drm_bridge *bridge, struct drm_connector *conne
+ 	struct analogix_dp_device *dp = to_dp(bridge);
+ 	enum drm_connector_status status = connector_status_disconnected;
+ 
+-	if (dp->plat_data->next_bridge)
++	if (dp->bridge.next_bridge)
  		return connector_status_connected;
  
-+	if (pm_runtime_resume_and_get(dp->dev) < 0)
-+		return connector_status_unknown;
-+
  	if (!analogix_dp_detect_hpd(dp))
- 		status = connector_status_connected;
+@@ -923,8 +926,8 @@ static int analogix_dp_bridge_attach(struct drm_bridge *bridge,
+ 		return -EINVAL;
+ 	}
  
-+	pm_runtime_put_autosuspend(dp->dev);
+-	if (dp->plat_data->next_bridge) {
+-		ret = drm_bridge_attach(dp->encoder, dp->plat_data->next_bridge, bridge,
++	if (dp->bridge.next_bridge) {
++		ret = drm_bridge_attach(dp->encoder, dp->bridge.next_bridge, bridge,
+ 					DRM_BRIDGE_ATTACH_NO_CONNECTOR);
+ 		if (ret) {
+ 			dev_err(dp->dev, "failed to attach following panel or bridge (%d)\n", ret);
+@@ -1636,37 +1639,40 @@ struct drm_dp_aux *analogix_dp_get_aux(struct analogix_dp_device *dp)
+ }
+ EXPORT_SYMBOL_GPL(analogix_dp_get_aux);
+ 
+-static void analogix_dp_put_bridge(void *data)
+-{
+-	drm_bridge_put(data);
+-}
+-
+ static int analogix_dp_aux_done_probing(struct drm_dp_aux *aux)
+ {
+ 	struct analogix_dp_device *dp = to_dp(aux);
+ 	struct analogix_dp_plat_data *plat_data = dp->plat_data;
++	struct drm_bridge *bridge = &dp->bridge, *next_bridge;
++	struct device_node *timings_np;
+ 	int port = plat_data->dev_type == EXYNOS_DP ? 0 : 1;
+-	int ret;
 +
- 	return status;
++	if (plat_data->dev_type == EXYNOS_DP) {
++		timings_np = of_get_child_by_name(dp->dev->of_node, "display-timings");
++		of_node_put(timings_np);
++		if (timings_np) {
++			next_bridge = devm_drm_of_display_mode_bridge(dp->dev,
++								      dp->dev->of_node,
++								      DRM_MODE_CONNECTOR_eDP);
++			if (IS_ERR(next_bridge))
++				return PTR_ERR(next_bridge);
++			bridge->next_bridge = drm_bridge_get(next_bridge);
++
++			return component_add(dp->dev, plat_data->ops);
++		}
++	}
+ 
+ 	/*
+ 	 * If of_drm_get_bridge_by_endpoint() returns -ENODEV, there may be no
+ 	 * valid panel or bridge nodes. The driver should go on for the
+ 	 * driver-free bridge or the DP mode applications.
+ 	 */
+-	plat_data->next_bridge = of_drm_get_bridge_by_endpoint(dp->dev->of_node,
+-							       port, 0);
+-	if (IS_ERR(plat_data->next_bridge)) {
+-		if (PTR_ERR(plat_data->next_bridge) == -ENODEV)
+-			plat_data->next_bridge = NULL;
++	bridge->next_bridge = of_drm_get_bridge_by_endpoint(dp->dev->of_node, port, 0);
++	if (IS_ERR(bridge->next_bridge)) {
++		if (PTR_ERR(bridge->next_bridge) == -ENODEV)
++			bridge->next_bridge = NULL;
+ 		else
+-			return PTR_ERR(plat_data->next_bridge);
+-	}
+-
+-	if (plat_data->next_bridge) {
+-		ret = devm_add_action_or_reset(dp->dev, analogix_dp_put_bridge,
+-					       plat_data->next_bridge);
+-		if (ret)
+-			return ret;
++			return PTR_ERR(bridge->next_bridge);
+ 	}
+ 
+ 	return component_add(dp->dev, plat_data->ops);
+diff --git a/drivers/gpu/drm/exynos/Kconfig b/drivers/gpu/drm/exynos/Kconfig
+index a59131ae122c..d63db6c36eb3 100644
+--- a/drivers/gpu/drm/exynos/Kconfig
++++ b/drivers/gpu/drm/exynos/Kconfig
+@@ -74,7 +74,6 @@ config DRM_EXYNOS_DP
+ 	select DRM_BRIDGE_CONNECTOR
+ 	select DRM_DISPLAY_DP_HELPER
+ 	default DRM_EXYNOS
+-	select DRM_OF_DISPLAY_MODE_BRIDGE
+ 	select DRM_PANEL
+ 	help
+ 	  This enables support for DP device.
+diff --git a/drivers/gpu/drm/exynos/exynos_dp.c b/drivers/gpu/drm/exynos/exynos_dp.c
+index 4db7400c8a23..572e261e09da 100644
+--- a/drivers/gpu/drm/exynos/exynos_dp.c
++++ b/drivers/gpu/drm/exynos/exynos_dp.c
+@@ -14,12 +14,10 @@
+ #include <linux/of_graph.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+-#include <video/of_display_timing.h>
+ #include <video/of_videomode.h>
+ #include <video/videomode.h>
+ 
+ #include <drm/bridge/analogix_dp.h>
+-#include <drm/bridge/of-display-mode-bridge.h>
+ #include <drm/drm_atomic_helper.h>
+ #include <drm/drm_bridge.h>
+ #include <drm/drm_bridge_connector.h>
+@@ -160,14 +158,6 @@ static int exynos_dp_probe(struct platform_device *pdev)
+ 	 */
+ 	platform_set_drvdata(pdev, dp);
+ 
+-	if (of_get_display_timings(dev->of_node)) {
+-		dp->plat_data.next_bridge = devm_drm_of_display_mode_bridge(dp->dev,
+-									dp->dev->of_node,
+-									DRM_MODE_CONNECTOR_eDP);
+-		if (IS_ERR(dp->plat_data.next_bridge))
+-			return PTR_ERR(dp->plat_data.next_bridge);
+-	}
+-
+ 	/* The remote port can be either a panel or a bridge */
+ 	dp->plat_data.dev_type = EXYNOS_DP;
+ 	dp->plat_data.power_on = exynos_dp_poweron;
+@@ -178,10 +168,7 @@ static int exynos_dp_probe(struct platform_device *pdev)
+ 	if (IS_ERR(dp->adp))
+ 		return PTR_ERR(dp->adp);
+ 
+-	if (dp->plat_data.next_bridge)
+-		return component_add(&pdev->dev, &exynos_dp_ops);
+-	else
+-		return analogix_dp_finish_probe(dp->adp);
++	return analogix_dp_finish_probe(dp->adp);
  }
  
+ static void exynos_dp_remove(struct platform_device *pdev)
+diff --git a/include/drm/bridge/analogix_dp.h b/include/drm/bridge/analogix_dp.h
+index e05ff4bd689c..7b5615ae0dc1 100644
+--- a/include/drm/bridge/analogix_dp.h
++++ b/include/drm/bridge/analogix_dp.h
+@@ -37,7 +37,6 @@ static inline bool analogix_dp_is_rockchip(enum analogix_dp_devtype type)
+ 
+ struct analogix_dp_plat_data {
+ 	enum analogix_dp_devtype dev_type;
+-	struct drm_bridge *next_bridge;
+ 	struct drm_encoder *encoder;
+ 	struct drm_connector *connector;
+ 	const struct component_ops *ops;
 -- 
 2.34.1
 
