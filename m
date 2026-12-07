@@ -2,83 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F578606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 07:20:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02C6E606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 07:27:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Uc/nQfpv;
-	dkim=pass (2048-bit key) header.d=mleia.com header.i=@mleia.com header.a=rsa-sha256 header.s=mail header.b=W6WzKs9v;
-	dkim=pass (2048-bit key) header.d=mleia.com header.i=@mleia.com header.a=rsa-sha256 header.s=mail header.b=W6WzKs9v
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0d4uw/ib;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cENLsWRR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4k9jRhjnMcDCzBEyq5e703mYZ5i83KETz6Hu0CilkrU=; b=Uc/nQfpv2MC779
-	8Tod8HjH7fHSg7UPnNJAuHgqwqznsBaEtiNULZOTaKBOdRGK27CZBiOMjqoqFCaXoVg9sDr6aVNEu
-	3d3T6gWtufphbI+nHD6e6IWz4vRyYC4Tkq3lqIVmC4+vBeZyxh7qfW/Hjupvf+bXxmG/KDG51So63
-	vb2HT5VKbs1X100H0WTyjv1EkMc2FqNdPzidwhPrPHbk5rCXP/ZH4qPIUGnWXWy7LIwDy9H80RJIP
-	Sr1quz0i1LVnf1fEpQqECzHAyrZ0gP1v7IdQJxnij9SlpReHa4Gc+M/pFOZqsi21OVofm0rm2nlGi
-	0AWw1ttvNybI0XJNc0JA==;
+	List-Owner; bh=w/70lQ8cfa6y3jaGiQyb4tdOx1ewER4pNNhJWgplRII=; b=0d4uw/ibouRUIc
+	x6uNLd/gec9ZodT4kWiJHK2jVDUKSMgcR5Sfr2cATt9kSHW3aWy4WA0IZcvRR7cSfkNfZfKDMUkHX
+	oDYIJT78iV+3QG2MooN1NFMyXYq6w32dL+4kLedmA7qkZUILvNxb+8X+VcwYH5npunyoTBdOsUZQt
+	Jz6PuwOu4UxwmfP8XMerlCkKL4Z2kzrHqgozzPkY119gjkC8WhBm5ER0Fj9F855PM7oNKVbOmFz8V
+	YSaBrXVRoAVbV5l/c/kBDiKn3ag2jZO1C4mKBdw2ylxLdOim5k0m/o4joj/0g0eRYv+YBnjE3kQ9t
+	ZvpO5GTEFpMADhoHcbcw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaT1i-00000004lcG-4A98;
-	Mon, 07 Dec 2026 07:20:46 +0000
-Received: from mleia.com ([178.79.152.223] helo=mail.mleia.com)
+	id 1xaT88-00000004mFy-0dRP;
+	Mon, 07 Dec 2026 07:27:24 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaT1d-00000004lbZ-2jBu
+	id 1xaT86-00000004mFU-2CqY
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 07:20:45 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mleia.com; s=mail;
-	t=1796628039; bh=yIfJH0FysmLotGE+lRiV9IXmDxIu5/iloOYll/77z2w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=W6WzKs9vMunXWdqWb+HC32VEWwmjjX0u6i9cZg0437RIpU+hRoR5rny1abKAGsOom
-	 iMS0FpsPPOTCF0P2Mc8IoyjpDKdwgBCm7c8XNN5xm7q/iKUj7Vp47oPH3VJkeqXV0t
-	 K3Jc1C3/NVWB+L7Nwi6QKZ6RnRjbOpxpn+syMbRqlc5gp4/XCAAluGiASTdxISZB2a
-	 xL0MrcPXJkQyE6GAFlJw32IITGeQc/6Gk8NvZVnzLF5MahuTigm6qWEFLDOGygzCUz
-	 PFvtSEb2IHiI5glP/+T681f4omIoo5lhVuk+3vTv9L7jnDu6Wd90tjL/2QerWFcvNu
-	 uZ9ObQ6iwXS9A==
-Received: from mail.mleia.com (localhost [127.0.0.1])
-	by mail.mleia.com (Postfix) with ESMTP id CC09541726E;
-	Mon,  7 Dec 2026 07:20:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mleia.com; s=mail;
-	t=1796628039; bh=yIfJH0FysmLotGE+lRiV9IXmDxIu5/iloOYll/77z2w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=W6WzKs9vMunXWdqWb+HC32VEWwmjjX0u6i9cZg0437RIpU+hRoR5rny1abKAGsOom
-	 iMS0FpsPPOTCF0P2Mc8IoyjpDKdwgBCm7c8XNN5xm7q/iKUj7Vp47oPH3VJkeqXV0t
-	 K3Jc1C3/NVWB+L7Nwi6QKZ6RnRjbOpxpn+syMbRqlc5gp4/XCAAluGiASTdxISZB2a
-	 xL0MrcPXJkQyE6GAFlJw32IITGeQc/6Gk8NvZVnzLF5MahuTigm6qWEFLDOGygzCUz
-	 PFvtSEb2IHiI5glP/+T681f4omIoo5lhVuk+3vTv9L7jnDu6Wd90tjL/2QerWFcvNu
-	 uZ9ObQ6iwXS9A==
-Message-ID: <e842369a-4a9e-4586-bb17-2f00a0f96742@mleia.com>
-Date: Mon, 7 Dec 2026 09:20:37 +0200
+	Mon, 07 Dec 2026 07:27:22 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id C9AC4418B9;
+	Mon,  7 Dec 2026 07:27:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08A4A1F0093B;
+	Mon,  7 Dec 2026 07:27:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796628441;
+	bh=w/70lQ8cfa6y3jaGiQyb4tdOx1ewER4pNNhJWgplRII=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=cENLsWRR9GeLBLUQvY7SxCVWaTSk3FqcpCxcl79CLebfwfG+AB3G0EUmcrCf1WuDy
+	 BHD3YrBD/vbZaT1I0Sco0wCNwLm0ACWiD/873YLqMUkk7VLOKDyIB56hABTeELh2GW
+	 54IhQuN59gaXX7E+1GM6MX0mGn9DsInTwjyuqSGlsomOidvspMFu7u84xI48PdrVhK
+	 RyQiXn5yYcdonmOmVqv+Zib0Yle3udgYcJzXVtC559viFH6lLpFLtX7pUcnlZsALZP
+	 thlrSlbf288b8opmNaZ32D8E4lgB9+vn/S05+uFxKoF0mDvmorHsqi6/3GWzTHSkpa
+	 izjSRXsPpAk4w==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] i2c: replace GPLv2 license headers with
- SPDX-License-Identifier
-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>, linux-i2c@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
-Cc: Gregory CLEMENT <gregory.clement@bootlin.com>,
- Andi Shyti <andi.shyti@kernel.org>, Robert Richter <rric@kernel.org>,
- Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>,
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>, George Cherian <gcherian@marvell.com>,
- Peter Rosin <peda@lysator.liu.se>
-References: <20261207032157.15535-1-enelsonmoore@gmail.com>
-From: Vladimir Zapolskiy <vz@mleia.com>
-In-Reply-To: <20261207032157.15535-1-enelsonmoore@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.8.0 (BSD) ) MR-49551924 
-X-CRM114-CacheID: sfid-20261207_072039_854107_DD048081 
-X-CRM114-Status: UNSURE (   6.21  )
-X-CRM114-Notice: Please train this message. 
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_072039_854107_DD048081 
-X-CRM114-Status: UNSURE (   8.46  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Subject: Re: [PATCH v3 2/9] dt-bindings: arm: cpus: add Phytium FTC310 and
+ FTC664
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Harry Bit <idleassetsd@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Arnd Bergmann <arnd@arndb.de>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Linus Walleij <linusw@kernel.org>, Drew Fustini <fustini@kernel.org>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org, 
+ soc@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261204005905.29740-3-idleassetsd@gmail.com>
+References: <20261204005905.29740-1-idleassetsd@gmail.com>
+ <20261204005905.29740-3-idleassetsd@gmail.com>
+Date: Mon, 07 Dec 2026 08:27:18 +0100
+Message-Id: <179662843832.586375.16307107719286957378.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,40 +77,30 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/7/26 05:21, Ethan Nelson-Moore wrote:
-> Many files in drivers/i2c contain GPLv2 boilerplate text in their
-> header comments. Replace this text with SPDX-License-Identifier
-> comments. Also take the opportunity to fix a few formatting issues
-> noticed while reviewing these changes.
+On 2026-12-04 08:58 +0800, Harry Bit wrote:
+> Document the CPU compatible strings for Phytium FTC310 and FTC664 ARMv8
+> cores integrated in PE220x SoCs.
 > 
-> These changes were largely scripted.
+> Based on original work by Chen Baozi <chenbaozi@phytium.com.cn>.
 > 
-> Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+> Signed-off-by: Harry Bit <idleassetsd@gmail.com>
 > ---
->   drivers/i2c/busses/i2c-mv64xxx.c         | 7 +++----
->   drivers/i2c/busses/i2c-octeon-core.c     | 5 +----
->   drivers/i2c/busses/i2c-octeon-platdrv.c  | 5 +----
->   drivers/i2c/busses/i2c-pnx.c             | 6 ++----
+>  Documentation/devicetree/bindings/arm/cpus.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
 
-Acked-by: Vladimir Zapolskiy <vz@mleia.com> # NXP PNX
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
->   drivers/i2c/busses/i2c-sun6i-p2wi.c      | 7 ++-----
->   drivers/i2c/busses/i2c-thunderx-pcidrv.c | 5 +----
->   drivers/i2c/busses/i2c-xlp9xx.c          | 5 +----
->   drivers/i2c/i2c-mux.c                    | 5 +----
->   drivers/i2c/muxes/i2c-mux-pca9541.c      | 5 +----
->   9 files changed, 13 insertions(+), 37 deletions(-)
-> 
+Best regards,
+Krzysztof
 
 -- 
-Best wishes,
-Vladimir
+Krzysztof Kozlowski <krzk@kernel.org>
 
