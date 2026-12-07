@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2358606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 20:17:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63FD6606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 20:20:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o/ucMzAj;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I1BCB0iM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YBE5wna7;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQw5D5Sp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,65 +14,59 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+3j/up2yA+9aPVlHg51/VG0Ih1F6mYtX+jnxmfz+a1M=; b=o/ucMzAjsuMmImeZOAg6udDQK/
-	g33ILy7wcbmY2iGrTqea9MAoVM18M6daHHs8YFUrJzdp4HvYB+lxL1lULo46tvSsglXc4ZMYsF9Xe
-	tz8j5p7nCUB+oW+1zrnPF4jM+0CHIJI5eDJ279nXHp8vlBs/Uvh4Ci7Ejw7pIgNRiYf6WenkCd1xI
-	Fvpc7JbS6cKGEylq/q+OdcfoNi1iy/NfWO1DbJsvZ0zmGUbSnFjKYNSpwy6GK7LlMKtp/nEWmQ/QS
-	+U48zIGElrNoUn+LPz/Pf4Jp+rqYwcdT2bCpo3taaeFJNGA+3qUZCvTcQh3rGT1iNbEigO4k52Bf3
-	ZT+7vYPA==;
+	bh=SHsa9zkYOzUzgEd2tM1KksE/+V8Vmp2UyPxTd5Gc8jE=; b=YBE5wna7fxgKVhTUKLrthCopEV
+	C89G3+N58mqDqj8SSusK14y4e7/z5IbmC5IqM7gXJIoEOfQe82g3tHBGHf1dQIx6o9ikvrJZPn5pg
+	DIhQVENmLxI/iQZ2R81FgjbcplpQrScp6LNsiJW3tAVDzDJgd/FJu8c6r4jAlL7rRmaHNamJd9pGD
+	kimS/YNG9xPxacJsHMnalEsuI4+ogUp355pn7clmP+AFLXg83EZLi4KJBa0Xc+KMdLuh4WGImCa4f
+	rfOAiwfgVEE98YAowvdjIX3UhorXSRbkVhjzDzuQGGcx9oWubLNVA8YGDcgNf3ccOOxmdi+oaAUcx
+	Fy7hIF0A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaf9f-00000007CYl-2jng;
-	Mon, 07 Dec 2026 20:17:47 +0000
+	id 1xafBn-00000007Ctv-0Lhj;
+	Mon, 07 Dec 2026 20:19:59 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaf9e-00000007CYR-14mP
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 20:17:46 +0000
+	id 1xafBl-00000007Ctd-1Z3o;
+	Mon, 07 Dec 2026 20:19:57 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6470F62464;
-	Mon,  7 Dec 2026 20:17:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41DDE1F00936;
-	Mon,  7 Dec 2026 20:17:41 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id CBC4B62445;
+	Mon,  7 Dec 2026 20:19:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D9851F00936;
+	Mon,  7 Dec 2026 20:19:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796674665;
-	bh=+3j/up2yA+9aPVlHg51/VG0Ih1F6mYtX+jnxmfz+a1M=;
+	s=k20260515; t=1796674796;
+	bh=SHsa9zkYOzUzgEd2tM1KksE/+V8Vmp2UyPxTd5Gc8jE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=I1BCB0iM7V+UVutdVZYwiMHr73/E/dwJ57x3R2EnbeUHfjKlmrzwGilvKfFkA5N4K
-	 wgwLgPGhlGpJbVLl4DPP3MeU2XoxX1dXn0dZVLaGj69eZvv7k/AwOTp3JXb0RbkoZ5
-	 yyZzJ4tgylNQvpR9IoFs3hdNQnq+iNYUZP4t+gC1q9YnyK7JTOGsav6gYINFDciuGD
-	 oDz5jXKoI19xVNJc5eNjiLe+aDzjIgnl3RASyWInY/hNuN5ZpBzr4vuC+ZvPP6bmEZ
-	 i7tywmdipd7afZwjx/q+nzfYtW0pRjkcJlasrqnxuuQafeK2RyMLWLX5wxMnMlpOcD
-	 xj/wE3VphnbkA==
-Date: Mon, 7 Dec 2026 20:17:39 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Wadim Mueller <wafgo01@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	William Zhang <william.zhang@broadcom.com>,
-	Anand Gore <anand.gore@broadcom.com>,
-	Kursad Oney <kursad.oney@broadcom.com>,
-	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
-	Linus Walleij <linusw@kernel.org>, Jie Feng <hjf3108@gmail.com>,
-	Rob Herring <robh@kernel.org>,
+	b=gQw5D5SpSK7mi+lfGvwCPUT5xyV45cgMkDbXShGfDlIrG44c9nHXvZqqM4CQW/zRP
+	 64guL+6RQn4TDG8KmBKmRZ7ip00HI5jGy0xaRtNjDX2F3jgONmneHwSrXQujUhlDDF
+	 eZToO00JSN7UulnyPX6PCp/rTXynbeUpy4TvrbckyLayILvUvH9BbVehCmZAWyQaTd
+	 oJTBEFPRsTdXsElbmxpCQGTb7kBJMBo1XLsXDNRd7InwbOmIqsjAh23dL8oY2DJm5Y
+	 eaPOH1rqing+Fj3mMZ6wDgUS0TmdK3dhFdNIAx2WVgKO5laJb+zawUvra60uOp8reT
+	 XzJiYkYhCYyDg==
+Date: Mon, 7 Dec 2026 14:19:54 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Lucas Tanure <tanure@linux.com>
+Cc: Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Vinod Koul <vkoul@kernel.org>, Jerome Brunet <jbrunet@baylibre.com>,
+	Mathias Nyman <mathias.nyman@intel.com>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
-	Ray Jui <ray.jui@broadcom.com>,
-	Scott Branden <scott.branden@broadcom.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
-	mfd@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/4] dt-bindings: mfd: brcm,twd: Add BCM47622
-Message-ID: <20261207-mystified-vagrancy-be5d5e57ec1b@spud>
-References: <20261206193528.136838-1-wafgo01@gmail.com>
- <20261206193528.136838-2-wafgo01@gmail.com>
+	Manivannan Sadhasivam <mani@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	linux-amlogic@lists.infradead.org, linux-usb@vger.kernel.org,
+	linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Subject: Re: [PATCH 1/9] dt-bindings: phy: amlogic,g12a-usb2-phy: add the T7
+ compatible
+Message-ID: <179667479414.3130977.14918247818638496914.robh@kernel.org>
+References: <20261129092810.146043-1-tanure@linux.com>
+ <20261129092810.146043-2-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="gHbOrN9hkmeWqBgZ"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261206193528.136838-2-wafgo01@gmail.com>
+In-Reply-To: <20261129092810.146043-2-tanure@linux.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,62 +85,22 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---gHbOrN9hkmeWqBgZ
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 06, 2026 at 08:35:25PM +0100, Wadim Mueller wrote:
-> BCM47622 has the same timer/watchdog block as BCM4908 but a larger
-> register window (0x100 instead of 0x4c), so it cannot fall back to
-> brcm,bcm4908-twd.
->=20
-> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
+On Sun, 29 Nov 2026 09:28:02 +0000, Lucas Tanure wrote:
+> The Amlogic T7 carries the G12A USB 2 PHY with different tuning values,
+> so it needs its own compatible.
+> 
+> On the T7 each port also has a small block of control registers that
+> take the port out of reset and select host mode. They are per port and
+> sit outside the PHY register range, so the T7 PHY takes them as a second
+> register range.
+> 
+> Signed-off-by: Lucas Tanure <tanure@linux.com>
 > ---
->  Documentation/devicetree/bindings/mfd/brcm,twd.yaml | 4 ++++
->  1 file changed, 4 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/mfd/brcm,twd.yaml b/Docume=
-ntation/devicetree/bindings/mfd/brcm,twd.yaml
-> index e5136a37b0a3..793b1949d41f 100644
-> --- a/Documentation/devicetree/bindings/mfd/brcm,twd.yaml
-> +++ b/Documentation/devicetree/bindings/mfd/brcm,twd.yaml
-> @@ -19,6 +19,7 @@ properties:
->    compatible:
->      items:
->        - enum:
-> +          - brcm,bcm47622-twd
->            - brcm,bcm4908-twd
->            - brcm,bcm7038-twd
->        - const: simple-mfd
-> @@ -35,6 +36,9 @@ properties:
->    "#size-cells":
->      const: 1
-> =20
-> +  reboot:
-> +    $ref: /schemas/power/reset/syscon-reboot.yaml
+>  .../bindings/phy/amlogic,g12a-usb2-phy.yaml   | 53 ++++++++++++++-----
+>  1 file changed, 40 insertions(+), 13 deletions(-)
+> 
 
-If only this device has the reboot, then the schema should conditionally
-only allow it for this device.
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-> +
->  patternProperties:
->    '^timer@[a-f0-9]+$':
->      $ref: /schemas/timer/brcm,bcmbca-timer.yaml
-> --=20
-> 2.56.1
->=20
-
---gHbOrN9hkmeWqBgZ
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcUYwAKCRB4tDGHoIJi
-0tnnAPwKOd4QRBiD9V9pJPScu4rd34fgNezmEM2Msu9oA7OKCQD8DTJ2pQ7jJhnv
-aBCnOsjcw79V3/iW13ILrV2US9m6AAk=
-=Q/V2
------END PGP SIGNATURE-----
-
---gHbOrN9hkmeWqBgZ--
 
