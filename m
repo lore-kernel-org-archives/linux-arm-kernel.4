@@ -2,78 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF21606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 03:05:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7B5C606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 03:05:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vx1Ofkhv;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gs0Q7pyh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=up1NM1Dc;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YNeQspx/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=EGyP78PNeyWcu5AvXazLJ1aWtPyCZ/gGYalOd1lzxzA=; b=Vx1Ofkhvtsnlh7
-	TzQtMPbi9xaCPsK3gGtpNYKQsvb0+xIEilbmqv2E1bjFNJVWUMh/rgfgnJWHUp2fu+nnXb4SuegD0
-	4xMN3IcvmoUNWnb8JDwg+G1OHtIwC5o5YIF1r2V93tY7R9Z4MvgmRqCZW1G3lkb5PXg3BGaZYt3du
-	iE/5ifH+/a4qUdEO083i16BqaNtYVVhPshRcM7R2EVLKjAtDh6XMrbVmwZJUo2hAQ+PMWBdc9Pqfy
-	nvJ0O8Da5Xq7SdVimQJ3HsqnSn9izFqy3gmpm1ET01ZKqa+75oa7BTKoJRoxOHP2aqxlkMlp9Skce
-	M90El5zr3FEjR/3HyRkA==;
+	List-Owner; bh=0Zsrpt5jyZuiMBpqyf78K8OwS48IDr2VEMk10cC28/c=; b=up1NM1DcLh2LmH
+	bJD66J8+FlSu6bkLUHL5AOA17QJ/efWF7yxc7M6xJ+3x2ATY7pCFyKcmXbK6U+HUsYN20h8yEgDlz
+	Q8moiFBIijz/z2naq0X7ZNqNLfs4t8VEp1O52VfHaCQswxgGAd6sUTjhatUpeLhfMn0mlICSYHPpb
+	rTSpOsYkV8cCqqwLo2ihtjw6Ytvq6oCddv/h+hbn83VNT/wA46n1qgVICX2vJwD8jKzi2NkvDVv3P
+	ExckhFfMdOxEzVysER+R6HXx3ho2DUqxFRozDSIizBnMLC0H7o6M0fLGt164eIX04KcIA4bp8VZnn
+	6K+y/0QkzUTMzSseobtQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaP2g-00000004VeB-35zo;
-	Mon, 07 Dec 2026 03:05:30 +0000
-Received: from mail-pf1-x42b.google.com ([2607:f8b0:4864:20::42b])
+	id 1xaP2m-00000004Vig-1bFQ;
+	Mon, 07 Dec 2026 03:05:36 +0000
+Received: from mail-pl1-x632.google.com ([2607:f8b0:4864:20::632])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaP2e-00000004Vc0-0Qoh
+	id 1xaP2k-00000004Vgc-2UEN
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 03:05:29 +0000
-Received: by mail-pf1-x42b.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so1121886b3a.0
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 06 Dec 2026 19:05:27 -0800 (PST)
+	Mon, 07 Dec 2026 03:05:35 +0000
+Received: by mail-pl1-x632.google.com with SMTP id d9443c01a7336-2f041f88577so16206735ad.1
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 06 Dec 2026 19:05:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796612727; x=1797217527; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796612733; x=1797217533; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EGyP78PNeyWcu5AvXazLJ1aWtPyCZ/gGYalOd1lzxzA=;
-        b=gs0Q7pyh1uoo2YGqE592G17QB0VcpRmWivmQFmdmOw2XZifFq3rG6HmMgwvB7cDD70
-         1um9F2BGtiVR7jmxrQQFSXBJuYcTmIuZpIcjqQhQBHb2RMtMqyD6dllwXiPE9i4o88ro
-         TKTa6eDIB0XYzhYLD1X3Jd+w83SD8phQXB2OsjmJHqIdhKssO8NITsDmxMd3km3QsdXP
-         8YfN8xycbj9vGXRySiaqo9iu7ZKozv0oK24Y4nfI49Ds5gH/THVZcYzNS+MEj+ibuS3P
-         y4IVLmq3BIOGl2AtNpYzEtfevMa1Z6ftD4285/q9SXTqSDZqWOFO3mMULpOgoYV2yVyn
-         wkvQ==
+        bh=0Zsrpt5jyZuiMBpqyf78K8OwS48IDr2VEMk10cC28/c=;
+        b=YNeQspx/OiArTZKS2NVJKfS8W/1xUimwJ6Tj4tpFpf82I6i7/CCNSS6/I19TiUew7B
+         HOB9kKVNiwJJ3nQuEoRv9dKVivVflsK1FVNwJpEzI5UG+xRI1uv/SBHCjD0CfoHl0Xo/
+         negQCmzs+uA5XUH8oog7+ZOdBsgtNhj4ZhvibOYty9fgdlQWQHx++FNxKLQezHmSxa1I
+         0M0clBiUUrbMi1gPrpghTQucJfcCLbKYQuL1cOw69FC/ehancTwvt5s8bNdkwTmwtU1C
+         PgsPWW7B4cdkorF6VMAx1O39gH5fHZw3giVmE5uXWULLmnAibI3YuS+QprhF8DQ0LHUC
+         3uVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796612727; x=1797217527;
+        d=1e100.net; s=20260707; t=1796612733; x=1797217533;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EGyP78PNeyWcu5AvXazLJ1aWtPyCZ/gGYalOd1lzxzA=;
-        b=B255mLFdKvSGVMTTkmFn4C7X7l4kjmTzz8FjcGVzWE/0NBCXxQQT8hh5lr/2x1a89P
-         S4hHLmeV7uAOl0bUbJEF/9Qmwp09P1C1CLIzikxwsmny9VBqjbXgPURcvbvM25JfQq2U
-         hjb88FCCTB98O6rN4hhPii1A/A2qEjXw53qhJ0snYDz+bHAgHVgKjbSD9oYnNvCDFbW/
-         LnTfLlBBQlOusqICkd+M0j8lvzA4ZOiqLwr7JqfZVChW0ggdMzXseZ5u09pVNWhUsVrb
-         7YiISRIKdLx68p5yEti4DL2znf1JA1wCj8bhjPxRQMcS57fzuTd8qbT8SfeIyUKmmHXt
-         owAg==
-X-Forwarded-Encrypted: i=1; AL+hErGRdaOYhig/TIN4g0jan9NZS9pfl/TCVw8/Fly+dxTgdhlYE0sBlQsGEKUxoCbSPPSAoFSRd2GueD0PADpmQvjo@lists.infradead.org
-X-Gm-Message-State: APuU4Z+gW2lnRpfUYZ5gb0uLtzgNOolhjfCf7sgHTL/IzC8iNdrtucch
-	PDWvAsxvnH07/nV0Xupq1zn8IEfi83CTO7v7edFCKdAmpmcILWvxXIQU
-X-Gm-Gg: AZFdTZdCKgadB9s2FI5rLuHQtQyS1Ec0ZddoKn0CvunEu2+XqCkkoHAUSdktBn+goxs
-	VV7UR7TZUSid0vuvfg5yshDSyWMeF71Lz3J6PoPDoEHsfRZ0QvBx1JBhSxKWQiGhSssSb2R829f
-	i545/QJYuzgchKyUoWArALWcY6E4zVz8T2ch1hO6N6F+z4nDuJMDh0oC9O6A9UCg6pvmgpYs4zF
-	3avmK6T/n1IU1UXEaTAM05xjpqHecvYl7rUcr0zwy7b4S836447vMmAc7D/Y/JGmA4a+Y+CdUPo
-	WBwrWFFUjAkuMsQ/NwpqOHh8PIJVYPNFX5zXvNU50t3pfBzUXf30KXXzYPZcamri/XVYdd9wKVg
-	h4+AjL2ntpB2HXSScOIf3YvVghyKUoxC6kiOSX8Ro5JebR2+S7QJqSKo5jQ1+X0XVvC8RAXp6NH
-	wWhDAUhFQrgvQP2rKCQc0l+OZm033KLlGojPtEgBeJBomeaPRKAzNC1Z18RlY17wEUGJz8rKQh4
-	HTnN2nnWIbj/uZn8npmqIdwovQ+4xljY7YHU8A96i1a7iuSGVFJiD2Lw1fFFdGWtfQV3dALk2wY
-	2oenMme6ne8KUD/PWqrpSWD+XZLixQs1x3Yrvy0mpR/4edDYy2fG59Vg3Vi8PDm0vL1pgUZ0pBX
-	2iR+lTx0E6XCpNhqHw9mnLFrwZL2wk001S/tZrJrOHua8XAC6yoGhlFfBUGFNOe8osrHHFrPc6D
-	U8klxt7utlWiKfSAriWfA=
-X-Received: by 2002:a05:6a00:418d:b0:8e0:feb:2030 with SMTP id d2e1a72fcca58-8e00feb22d9mr4346820b3a.60.1796612726800;
-        Sun, 06 Dec 2026 19:05:26 -0800 (PST)
-Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.246])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e1e8745081sm590781b3a.33.2026.12.06.19.05.26
+        bh=0Zsrpt5jyZuiMBpqyf78K8OwS48IDr2VEMk10cC28/c=;
+        b=Cp2r8iRFZwdSKc/IMBV//qMXCIMCfVgguAJ9UOznVKrUzkNLQqExaEoxUOuMiIddRG
+         BoLuM+R+FWiGTYskrWqJeoMA7A7o/NWen8dXva3j/6aNrMTXHIiIhBn2eKfkVi4gXtBl
+         AGAdGotbJGH6+FXi21xjgHeZCUJQHo+jo87rwMms7agMLc/fdmm9ROc7/HmCvKuqIYD6
+         S5uubkmRWdRUTUq7CPM3fM27l6mfiYwnlyxx4AQkvRX3WVEpHv1VxVUY6HBIPXuIyy6c
+         /JiLWh6idJSzArFudvRVZkSCoJahpkgu4YPlnqKLY0nhK83NyVQmPyL2HWfqT3Zphf28
+         9BWQ==
+X-Forwarded-Encrypted: i=1; AL+hErGM1KKYqO47KJCQTgCwpLkMrUoUapkUGBUH3BhMHct5A6JUFND090xyzBqna9jwUeKyv6GnfSVEMafX2mV0MQ0b@lists.infradead.org
+X-Gm-Message-State: AB4q+uHZVnumVQP7HEhe4CHCKRN24ZTlU05gjXDAs3nQ+cc0S/S5SjTk
+	ked6v5mbXf24wmixu5kUDFCvgMl4OlwcP/UJ7LorCs6vSKG9AwlxUbgU
+X-Gm-Gg: AZFdTZdSxzampjD8FQ9z9hxMyJ+kD8BFwIoN99AT91YZV/TFENAY8IOeYAehjdXy7/6
+	4Rcv/2SEbINSttmi9Y1xg3QprPVJzrY2xS1XyjCYpOtPDvUXFQxiQ7Uf66c9jy0OKV54T25RU1O
+	427bjI2j6De62wERdjajN3V2H16wnv+UlsFiEOOxInU3o4Ly6s1EysBU+2sLNbx3m2RYgwgYuLc
+	RzczfNUYLPCdUH8nauyiSRp/+VZFMZrmSt+aMrxKABgTsk25BbpgXWE1ACFqmuoAfZ2KgrLdbwW
+	Ukp57sUyV8Fr8WhZVUrGLlLhR/OvtklhYgh8PXY8l10Rmgszz87TPUDzxpVxUzw64QVspBTMI5v
+	gKX2kwRoHAqbLnGJZOtzoWbuYY/ZVIh9j16Pseomo5as1GWi4bGr+sfSMD0D1NI/G1ykvgOjMns
+	czc14EaqbZBnWdJoi4twCJdwQHWnf0qyWnMCqBxmNPRVLeN8QD99uOTBsJs+sSPoI4f9T3fmWuM
+	QBu+Rp2uoZcr4Ne7c5B1qpfIOQ2zhdFthpPEEiN8S2FuG6XUY56AIV7LgnjTh4+pKOe1JKRZ6NP
+	dmLP1uXvUj9FNGM1evpyheOGkiA7DbWb8Ij4QyfINIoUUbOw+k2f0b5TA7tEjov8CtfIGFWFYRf
+	zqghVw3cycrxVdV3yZCed0ZUqYV+7wbbMyKazedQYs0i7g63KTY25WkWrqGrRwd9ORR9ybn8Z7w
+	==
+X-Received: by 2002:a17:902:ce08:b0:2f0:3b78:29fa with SMTP id d9443c01a7336-2f1ba21dabemr81413155ad.50.1796612733005;
+        Sun, 06 Dec 2026 19:05:33 -0800 (PST)
+Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.253])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791c0f1sm41536075ad.30.2026.12.06.19.05.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 19:05:26 -0800 (PST)
+        Sun, 06 Dec 2026 19:05:32 -0800 (PST)
 From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
 To: bpf@vger.kernel.org
 Cc: daniel@iogearbox.net,
@@ -83,9 +83,9 @@ Cc: daniel@iogearbox.net,
 	puranjay@kernel.org,
 	xukuohai@huaweicloud.com,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH bpf-next 5/7] bpf, x86: Combine pairs of insns
-Date: Mon,  7 Dec 2026 03:04:52 +0000
-Message-ID: <20261207030454.1522917-6-alexei.starovoitov@gmail.com>
+Subject: [PATCH bpf-next 6/7] bpf, arm64: Emit short frames for subprogs
+Date: Mon,  7 Dec 2026 03:04:53 +0000
+Message-ID: <20261207030454.1522917-7-alexei.starovoitov@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261207030454.1522917-1-alexei.starovoitov@gmail.com>
 References: <20261207030454.1522917-1-alexei.starovoitov@gmail.com>
@@ -93,8 +93,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_190528_181221_51108CF3 
-X-CRM114-Status: GOOD (  28.32  )
+X-CRM114-CacheID: sfid-20261206_190534_669430_D715BD90 
+X-CRM114-Status: GOOD (  26.61  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -116,447 +116,430 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-BPF has no flags, no three operand add and no per-cpu load, so compilers
-emit two or three BPF insns for what is one insn on x86:
+The prologue of a subprog saves registers with one pre-indexed store per
+pair, and each of them moves sp. It also saves the pointer to the tail
+call counter and the BPF frame pointer, which most subprogs don't need.
 
-  BPF                          old                     new
-  ---------------------------  ----------------------  -------------------
-  w1 &= 4                      andl $4, %edi           andl $4, %edi
-  if r1 == 0 goto L            testq %rdi, %rdi        je L
-                               je L
+For a subprog with aux->direct_calls_only that doesn't reach a tail call
+place the frame record and the registers below the BPF stack. Then the
+first store allocates the whole frame:
 
-  r1 = r2                      movq %rsi, %rdi         leaq 8(%rsi), %rdi
-  r1 += 8                      addq $8, %rdi
+  old: stp x29, x30, [sp, #-0x10]!   new: stp x29, x30, [sp, #-0x30]!
+       mov x29, sp                        mov x29, sp
+       stp x26, x26, [sp, #-0x10]!        stp x19, xzr, [sp, #0x10]
+       stp x19, x25, [sp, #-0x10]!
+       mov x25, sp
+       sub sp, sp, #0x10
 
-  r1 = *(u64 *)(r1 + 0)        movq (%rdi,%r12), %rdi  movl (%rdi,%r12), %edi
-  w1 = w1                      movl %edi, %edi
+Access the BPF stack via sp. Set x25 only when r10 is an operand of
+something other than a load, a store, an atomic or a move.
 
-  r0 = &current_task           movq $addr, %rax        movq %gs:addr, %rax
-  r0 = percpu(r0)              addq %gs:off, %rax
-  r0 = *(u64 *)(r0 + 0)        movq (%rax), %rax
+Subprogs with stack arguments or with private stack keep the old frame.
 
-Look at the previous or the next insn and emit the shorter form. The third
-case is a pointer to arena that is loaded from arena and cast right away.
-The last one is bpf_get_smp_processor_id() and bpf_get_current_task().
+Such a subprog is not a target of indirect calls in the kernel. Emit 0
+instead of the CFI hash. BTI stays, because a far call goes through a
+register.
 
-Insns can be combined only if there is no jump to the second one. Collect
-jump targets in a bitmap before the first pass.
+Add LDP and STP with signed offset to the insn encoder.
 
-Addresses in jited_line_info have to grow, so an insn that can be the only
-one in its line is not removed.
+Nested calls on Neoverse V2, in ns:
 
-A walk over a list in arena takes 1.7 ns per node instead of 2.2 ns on
-Icelake, and bpf_get_smp_processor_id() in a loop 0.37 ns instead of
-0.46 ns. lea alone makes libarena selftests 2.5% smaller,
-test_xdp_noinline 3.0%, profiler2 5.2%.
-
-verifier_jit_inline compares JITed insns. They are different with constant
-blinding, which other tests turn on. Run it serially with bpf_jit_harden=0.
-Skip it without JIT and without SMP.
+  calls    before   after
+      8      11.5     7.2
+     24      34.4    21.5
+     40      57.3    37.3
 
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 ---
- arch/x86/net/bpf_jit_comp.c                   | 202 +++++++++++++++++-
- .../selftests/bpf/prog_tests/verifier.c       |  29 ++-
- .../selftests/bpf/progs/verifier_jit_inline.c |   4 +-
- 3 files changed, 228 insertions(+), 7 deletions(-)
+ arch/arm64/include/asm/insn.h                 |   2 +
+ arch/arm64/lib/insn.c                         |  12 +-
+ arch/arm64/net/bpf_jit.h                      |   3 +
+ arch/arm64/net/bpf_jit_comp.c                 | 189 ++++++++++++++++--
+ .../bpf/progs/verifier_private_stack.c        |   2 +-
+ 5 files changed, 187 insertions(+), 21 deletions(-)
 
-diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
-index 3c492c055f80..bbe9c0b8f751 100644
---- a/arch/x86/net/bpf_jit_comp.c
-+++ b/arch/x86/net/bpf_jit_comp.c
-@@ -128,6 +128,8 @@ static int bpf_size_to_x86_bytes(int bpf_size)
- #define X86_JNE 0x75
- #define X86_JBE 0x76
- #define X86_JA  0x77
-+#define X86_JS  0x78
-+#define X86_JNS 0x79
- #define X86_JL  0x7C
- #define X86_JGE 0x7D
- #define X86_JLE 0x7E
-@@ -302,6 +304,8 @@ struct jit_landing {
+diff --git a/arch/arm64/include/asm/insn.h b/arch/arm64/include/asm/insn.h
+index 55e6de8e7ad4..b14979eea922 100644
+--- a/arch/arm64/include/asm/insn.h
++++ b/arch/arm64/include/asm/insn.h
+@@ -190,6 +190,8 @@ enum aarch64_insn_ldst_type {
+ 	AARCH64_INSN_LDST_STORE_PAIR_PRE_INDEX,
+ 	AARCH64_INSN_LDST_LOAD_PAIR_POST_INDEX,
+ 	AARCH64_INSN_LDST_STORE_PAIR_POST_INDEX,
++	AARCH64_INSN_LDST_LOAD_PAIR_OFFSET,
++	AARCH64_INSN_LDST_STORE_PAIR_OFFSET,
+ 	AARCH64_INSN_LDST_LOAD_ACQ,
+ 	AARCH64_INSN_LDST_LOAD_EX,
+ 	AARCH64_INSN_LDST_LOAD_ACQ_EX,
+diff --git a/arch/arm64/lib/insn.c b/arch/arm64/lib/insn.c
+index e4bc21c0c2cc..09f994bc6676 100644
+--- a/arch/arm64/lib/insn.c
++++ b/arch/arm64/lib/insn.c
+@@ -634,6 +634,12 @@ u32 aarch64_insn_gen_load_store_pair(enum aarch64_insn_register reg1,
+ 	case AARCH64_INSN_LDST_STORE_PAIR_POST_INDEX:
+ 		insn = aarch64_insn_get_stp_post_value();
+ 		break;
++	case AARCH64_INSN_LDST_LOAD_PAIR_OFFSET:
++		insn = aarch64_insn_get_ldp_value();
++		break;
++	case AARCH64_INSN_LDST_STORE_PAIR_OFFSET:
++		insn = aarch64_insn_get_stp_value();
++		break;
+ 	default:
+ 		pr_err("%s: unknown load/store encoding %d\n", __func__, type);
+ 		return AARCH64_BREAK_FAULT;
+@@ -666,9 +672,9 @@ u32 aarch64_insn_gen_load_store_pair(enum aarch64_insn_register reg1,
+ 	 * CONSTRAINED UNPREDICTABLE: LDP with Rt == Rt2, and a base written
+ 	 * back that is Rt or Rt2
+ 	 */
+-	if ((reg1 == reg2 && (type == AARCH64_INSN_LDST_LOAD_PAIR_PRE_INDEX ||
+-			      type == AARCH64_INSN_LDST_LOAD_PAIR_POST_INDEX)) ||
+-	    (base != AARCH64_INSN_REG_SP && (reg1 == base || reg2 == base))) {
++	if ((reg1 == reg2 && aarch64_insn_is_load_pair(insn)) ||
++	    (base != AARCH64_INSN_REG_SP && (reg1 == base || reg2 == base) &&
++	     !aarch64_insn_is_ldp(insn) && !aarch64_insn_is_stp(insn))) {
+ 		pr_err("%s: overlapping registers %d, %d, %d\n", __func__,
+ 		       reg1, reg2, base);
+ 		return AARCH64_BREAK_FAULT;
+diff --git a/arch/arm64/net/bpf_jit.h b/arch/arm64/net/bpf_jit.h
+index 3bc88db350f7..127774a22928 100644
+--- a/arch/arm64/net/bpf_jit.h
++++ b/arch/arm64/net/bpf_jit.h
+@@ -97,6 +97,9 @@
+ #define A64_PUSH(Rt, Rt2, Rn) A64_LS_PAIR(Rt, Rt2, Rn, -16, STORE, PRE_INDEX)
+ /* Rt = Rn[0]; Rt2 = Rn[8]; Rn += 16; */
+ #define A64_POP(Rt, Rt2, Rn)  A64_LS_PAIR(Rt, Rt2, Rn, 16, LOAD, POST_INDEX)
++/* Rn[offset] = Rt; Rn[offset + 8] = Rt2; */
++#define A64_STP(Rt, Rt2, Rn, offset) A64_LS_PAIR(Rt, Rt2, Rn, offset, STORE, OFFSET)
++#define A64_LDP(Rt, Rt2, Rn, offset) A64_LS_PAIR(Rt, Rt2, Rn, offset, LOAD, OFFSET)
  
- struct jit_context {
- 	int cleanup_addr; /* Epilogue code offset */
-+	unsigned long *jmp_target; /* insns that are not only reached from the one in front */
-+	unsigned long *whole_line; /* insns that have all the code of their line info */
- 
- 	/*
- 	 * Program specific offsets of labels in the code; these rely on the
-@@ -1229,7 +1233,7 @@ static void emit_alu_imm(u8 **pprog, u32 op, u32 dst_reg, s32 imm, bool is64)
+ /* Load/store exclusive */
+ #define A64_SIZE(sf) \
+diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
+index 3167c0a2f1d6..286879714b22 100644
+--- a/arch/arm64/net/bpf_jit_comp.c
++++ b/arch/arm64/net/bpf_jit_comp.c
+@@ -95,8 +95,10 @@ struct jit_ctx {
+ 	__le32 *ro_image;
+ 	u32 stack_size;
+ 	u16 stack_arg_size;
++	u32 fp_off; /* BPF_FP - A64_SP */
+ 	u64 user_vm_start;
+ 	u64 arena_vm_start;
++	bool short_frame; /* see build_short_prologue() */
+ 	bool fp_used;
+ 	bool priv_sp_used;
+ 	bool write;
+@@ -505,7 +507,7 @@ static void emit_ldst(const u8 code, const u8 rt, const u8 rn, const s32 off,
+ 			off_adj += ctx->stack_size;
+ 		} else {
+ 			rn_adj = A64_SP;
+-			off_adj += ctx->stack_size + ctx->stack_arg_size;
++			off_adj += ctx->fp_off;
+ 		}
  	}
- 	inc = op == BPF_ADD ? imm == 1 : imm == -1;
- 	maybe_emit_1mod(&prog, dst_reg, is64);
--	/* inc or dec for +-1, the flags are not read across instructions */
-+	/* inc or dec for +-1, CF is not read across instructions */
- 	if ((op == BPF_ADD || op == BPF_SUB) && (imm == 1 || imm == -1))
- 		EMIT2(0xFF, add_1reg(inc ? 0xC0 : 0xC8, dst_reg));
- 	else if (is_imm8(imm))
-@@ -2724,6 +2728,156 @@ static bool leads_to_exit(const struct bpf_prog *prog, int i)
- 	return insn->code == (BPF_JMP | BPF_EXIT) && !insn->src_reg;
+ 
+@@ -515,6 +517,10 @@ static void emit_ldst(const u8 code, const u8 rt, const u8 rn, const s32 off,
+ 	} else if (is_lsu_offset(off_adj)) {
+ 		type = a64_ldst_type(code, A64_LDST_UNSCALED);
+ 		emit(aarch64_insn_gen_load_store_unscaled(rt, rn_adj, off_adj, size, type), ctx);
++	} else if (rn_adj == A64_SP && ctx->short_frame) {
++		type = a64_ldst_type(code, A64_LDST_IMM);
++		emit(A64_ADD_I(1, tmp, A64_SP, off_adj), ctx);
++		emit(aarch64_insn_gen_load_store_imm(rt, tmp, 0, size, type), ctx);
+ 	} else {
+ 		type = a64_ldst_type(code, A64_LDST_REG);
+ 		emit_a64_mov_i(1, tmp, off, ctx);
+@@ -804,6 +810,32 @@ static void prepare_bpf_tail_call_cnt(struct jit_ctx *ctx)
+ 		emit(A64_PUSH(ptr, ptr, A64_SP), ctx);
  }
  
-+static void find_jmp_targets(const struct bpf_verifier_env *env, const struct bpf_prog *prog,
-+			     unsigned long *target)
++static bool insn_is_mov_fp(const struct bpf_insn *insn)
 +{
-+	const struct bpf_insn *insn = prog->insnsi;
++	return insn->code == (BPF_ALU64 | BPF_MOV | BPF_X) && insn->src_reg == BPF_REG_FP &&
++	       !insn->off && !insn->imm;
++}
++
++/* In a short frame A64_SP does for accesses to the stack and for copies of the pointer */
++static bool insn_needs_fp(const struct jit_ctx *ctx, const struct bpf_insn *insn)
++{
++	if (insn->dst_reg != BPF_REG_FP && insn->src_reg != BPF_REG_FP)
++		return false;
++	if (!ctx->short_frame)
++		return true;
++
++	switch (BPF_CLASS(insn->code)) {
++	case BPF_LDX:
++		return BPF_MODE(insn->code) != BPF_MEM && BPF_MODE(insn->code) != BPF_MEMSX;
++	case BPF_ST:
++		return BPF_MODE(insn->code) != BPF_MEM;
++	case BPF_STX:
++		return insn->src_reg == BPF_REG_FP ||
++		       (BPF_MODE(insn->code) != BPF_MEM && BPF_MODE(insn->code) != BPF_ATOMIC);
++	}
++	return !insn_is_mov_fp(insn);
++}
++
+ static void find_used_callee_regs(struct jit_ctx *ctx)
+ {
+ 	int i;
+@@ -824,7 +856,7 @@ static void find_used_callee_regs(struct jit_ctx *ctx)
+ 		if (insn->dst_reg == BPF_REG_9 || insn->src_reg == BPF_REG_9)
+ 			reg_used |= 8;
+ 
+-		if (insn->dst_reg == BPF_REG_FP || insn->src_reg == BPF_REG_FP) {
++		if (insn_needs_fp(ctx, insn)) {
+ 			ctx->fp_used = true;
+ 			reg_used |= 16;
+ 		}
+@@ -927,6 +959,100 @@ static void emit_percpu_ptr(const u8 dst_reg, void __percpu *ptr,
+ /* Tail call offset to jump into */
+ #define PROLOGUE_OFFSET (BTI_INSNS + 2 + PAC_INSNS + 4)
+ 
++/* The most that the first pair of a short frame can take from A64_SP and give back */
++#define SHORT_FRAME_STEP	496
++#define SHORT_FRAME_REGS	(6 * 16)
++
++static void plan_short_frame(struct jit_ctx *ctx)
++{
++	const struct bpf_prog *prog = ctx->prog;
++	const struct bpf_insn *insn;
 +	int i;
 +
-+	for (i = 0; i < prog->len; i++, insn++) {
-+		if (bpf_insn_is_indirect_target(env, prog, i))
-+			__set_bit(i, target);
-+		if ((BPF_CLASS(insn->code) == BPF_JMP || BPF_CLASS(insn->code) == BPF_JMP32) &&
-+		    BPF_OP(insn->code) != BPF_CALL && BPF_OP(insn->code) != BPF_EXIT)
-+			__set_bit(i + 1 + bpf_jmp_offset(insn), target);
-+	}
-+	__set_bit(prog->len, target);
-+}
++	ctx->short_frame = prog->aux->direct_calls_only && !prog->aux->tail_call_reachable &&
++			   !ctx->priv_sp_used && !ctx->stack_arg_size &&
++			   round_up(prog->aux->stack_depth, 16) + SHORT_FRAME_REGS < SZ_4K;
 +
-+/* r1 = r1, r1 = le64 r1, goto +0 */
-+static bool can_have_no_code(const struct bpf_insn *insn)
-+{
-+	return (insn->code == (BPF_ALU64 | BPF_MOV | BPF_X) && insn->dst_reg == insn->src_reg) ||
-+	       insn->code == (BPF_ALU | BPF_END | BPF_FROM_LE) ||
-+	       insn->code == (BPF_JMP | BPF_JA) || insn->code == (BPF_JMP32 | BPF_JA);
-+}
-+
-+/* Addresses in jited_line_info have to grow, so each line needs some code */
-+static void find_whole_lines(const struct bpf_prog *prog, unsigned long *whole)
-+{
-+	const struct bpf_line_info *linfo = prog->aux->linfo;
-+	u32 i, off;
-+
-+	for (i = prog->aux->linfo_idx; i + 1 < prog->aux->nr_linfo; i++) {
-+		off = linfo[i].insn_off - prog->aux->subprog_start;
-+		if (off + 1 >= prog->len)
-+			break;
-+		if (linfo[i + 1].insn_off == linfo[i].insn_off + 1 ||
-+		    can_have_no_code(&prog->insnsi[off + 1]))
-+			__set_bit(off, whole);
++	for (i = 0, insn = prog->insnsi; i < prog->len; i++, insn++) {
++		/* The arguments of the caller are above the frame record */
++		if (insn->src_reg == BPF_REG_PARAMS)
++			ctx->short_frame = false;
 +	}
 +}
 +
-+static bool is_zext(const struct bpf_insn *insn, u32 reg)
++/* The registers of a short frame, from A64_SP up. Returns how many pairs */
++static int short_frame_regs(const struct jit_ctx *ctx, u8 *regs)
 +{
-+	return insn->code == (BPF_ALU | BPF_MOV | BPF_X) && !insn->off &&
-+	       insn->dst_reg == reg && insn->src_reg == reg;
-+}
++	int i, n = 0;
 +
-+/* Does @insn leave the upper half of dst_reg clear? */
-+static bool clears_upper_half(const struct bpf_insn *insn)
-+{
-+	switch (insn->code) {
-+	case BPF_ALU64 | BPF_MOV | BPF_K:
-+	case BPF_ALU64 | BPF_AND | BPF_K:
-+		return insn->imm >= 0;
-+	case BPF_LDX | BPF_PROBE_MEM32 | BPF_B:
-+	case BPF_LDX | BPF_PROBE_MEM32 | BPF_H:
-+	case BPF_LDX | BPF_PROBE_MEM32 | BPF_W:
-+	case BPF_LDX | BPF_MEM | BPF_B:
-+	case BPF_LDX | BPF_MEM | BPF_H:
-+	case BPF_LDX | BPF_MEM | BPF_W:
-+		return insn->src_reg != BPF_REG_PARAMS;
-+	}
-+	if (BPF_CLASS(insn->code) != BPF_ALU)
-+		return false;
-+	switch (BPF_OP(insn->code)) {
-+	case BPF_ADD:
-+	case BPF_SUB:
-+	case BPF_AND:
-+	case BPF_OR:
-+	case BPF_XOR:
-+	case BPF_MOV:
-+		return true;
-+	}
-+	return false;
-+}
-+
-+/* The code of @alu is right in front of @jmp, which compares with 0. Are the flags good for it? */
-+static bool has_set_flags(const struct bpf_insn *alu, const struct bpf_insn *jmp, u32 jmp_op)
-+{
-+	bool same_size = (BPF_CLASS(alu->code) == BPF_ALU64) == (BPF_CLASS(jmp->code) == BPF_JMP);
-+	u8 op = BPF_OP(alu->code);
-+
-+	if ((BPF_CLASS(alu->code) != BPF_ALU && BPF_CLASS(alu->code) != BPF_ALU64) ||
-+	    (op != BPF_ADD && op != BPF_SUB && op != BPF_AND && op != BPF_OR && op != BPF_XOR) ||
-+	    alu->dst_reg != jmp->dst_reg)
-+		return false;
-+	/* movzx, not */
-+	if (BPF_SRC(alu->code) == BPF_K &&
-+	    ((op == BPF_AND && (alu->imm == 0xff || alu->imm == 0xffff)) ||
-+	     (op == BPF_XOR && alu->imm == -1)))
-+		return false;
-+	if (jmp_op == BPF_JEQ || jmp_op == BPF_JNE)
-+		return same_size || clears_upper_half(alu);
-+	return (jmp_op == BPF_JSLT || jmp_op == BPF_JSGE) && same_size;
++	regs[n++] = A64_FP;
++	regs[n++] = A64_LR;
++	for (i = 0; i < ctx->nr_used_callee_reg; i++)
++		regs[n++] = ctx->used_callee_reg[i];
++	if (n % 2)
++		regs[n++] = A64_ZR;
++	return n / 2;
 +}
 +
 +/*
-+ * One x86 insn for @insn and those behind it, when nothing jumps in between.
-+ * Returns how many BPF insns it stands for, or 0.
++ * For a subprog that only calls of its program enter, and that has nothing to
++ * do with tail calls and with arguments on the stack:
++ *
++ *                         high
++ * original A64_SP =>     +-----+ <= (BPF_FP)
++ *                        | ... | BPF prog stack
++ *                        +-----+
++ *                        | ... | callee saved registers
++ *                        +-----+
++ *                        |FP/LR|
++ * A64_SP, A64_FP =>      +-----+
++ *                          low
 + */
-+static int emit_fused(u8 **pprog, const struct bpf_insn *insn, int i, const struct jit_context *ctx)
++static void build_short_prologue(struct jit_ctx *ctx)
 +{
-+	const struct bpf_insn *next = insn + 1;
-+	u32 dst = insn->dst_reg, src = insn->src_reg, index;
-+	u8 *prog = *pprog;
-+	bool is64;
++	u8 regs[SHORT_FRAME_REGS / 8];
++	int i, pairs, step;
 +
-+	if (test_bit(i + 1, ctx->jmp_target) || test_bit(i + 1, ctx->whole_line) ||
-+	    next->dst_reg != dst)
-+		return 0;
++	find_used_callee_regs(ctx);
++	pairs = short_frame_regs(ctx, regs);
++	ctx->fp_off = ctx->stack_size + pairs * 16;
 +
-+	if (IS_ENABLED(CONFIG_SMP) && insn->code == (BPF_ALU64 | BPF_MOV | BPF_K) &&
-+	    insn_is_mov_percpu_addr(next) && next->src_reg == dst &&
-+	    !test_bit(i + 2, ctx->jmp_target) && next[1].dst_reg == dst &&
-+	    next[1].src_reg == dst && !next[1].off &&
-+	    (next[1].code == (BPF_LDX | BPF_MEM | BPF_W) ||
-+	     next[1].code == (BPF_LDX | BPF_MEM | BPF_DW))) {
-+		/* mov dst, gs:[imm] */
-+		EMIT1(0x65);
-+		maybe_emit_mod(&prog, BPF_REG_0, dst, BPF_SIZE(next[1].code) == BPF_DW);
-+		EMIT3_off32(0x8B, add_2reg(0x04, BPF_REG_0, dst), 0x25, insn->imm);
-+		*pprog = prog;
-+		return 3;
++	if (IS_ENABLED(CONFIG_ARM64_PTR_AUTH_KERNEL))
++		emit(A64_PACIASP, ctx);
++
++	step = ctx->fp_off;
++	if (step > SHORT_FRAME_STEP) {
++		emit(A64_SUB_I(1, A64_SP, A64_SP, ctx->stack_size), ctx);
++		step -= ctx->stack_size;
 +	}
++	emit(A64_LS_PAIR(regs[0], regs[1], A64_SP, -step, STORE, PRE_INDEX), ctx);
++	emit(A64_MOV(1, A64_FP, A64_SP), ctx);
++	for (i = 1; i < pairs; i++)
++		emit(A64_STP(regs[2 * i], regs[2 * i + 1], A64_SP, i * 16), ctx);
 +
-+	is64 = BPF_CLASS(next->code) == BPF_ALU64;
-+	if (insn->off || dst == src || BPF_OP(next->code) != BPF_ADD ||
-+	    (!is64 && BPF_CLASS(next->code) != BPF_ALU) ||
-+	    (insn->code != (BPF_ALU64 | BPF_MOV | BPF_X) &&
-+	     (insn->code != (BPF_ALU | BPF_MOV | BPF_X) || is64)))
-+		return 0;
-+
-+	if (BPF_SRC(next->code) == BPF_K) {
-+		/* lea dst, [src + imm] */
-+		maybe_emit_mod(&prog, src, dst, is64);
-+		EMIT1(0x8D);
-+		emit_insn_suffix(&prog, src, dst, next->imm);
-+	} else {
-+		/* lea dst, [src + index] */
-+		index = next->src_reg == dst ? src : next->src_reg;
-+		if (base_needs_disp(src))
-+			swap(src, index);
-+		if (is64 || is_ereg(dst) || is_ereg(src) || is_ereg(index))
-+			EMIT1(add_3mod(is64 ? 0x48 : 0x40, src, dst, index));
-+		EMIT1(0x8D);
-+		emit_insn_suffix_SIB(&prog, src, dst, index, 0, 0);
-+	}
-+	*pprog = prog;
-+	return 2;
++	if (ctx->fp_used)
++		emit(A64_ADD_I(1, bpf2a64[BPF_REG_FP], A64_SP, ctx->fp_off), ctx);
 +}
 +
- /* R11 as a temporary. The JIT fails if insn_preserves_r11() is true for the insn. */
- #define AUX_REG ({ r11_used = true; X86_REG_R11; })
- 
-@@ -2756,6 +2910,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 	bool arena_sp = bpf_prog->aux->arena_stack_size;
- 	/* it has to be saved around calls of helpers and kfuncs */
- 	bool arena_sp_save = arena_sp && calls_clobber_arena_sp(bpf_prog);
-+	const struct bpf_insn *prev = NULL;
- 	s32 arena_sp_off = 0;
- 	/* the bytes emitted after the native call of the last call insn */
- 	u8 after_call[sizeof_field(struct jit_landing, code)], *ret_addr;
-@@ -2912,8 +3067,10 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 		u8 *func;
- 		int nops;
- 		u32 jmp_op = BPF_OP(insn->code);
-+		bool has_flags = false;
- 		u32 fixup_flags;
- 		s32 cmp_imm;
-+		int fused;
- 
- 		if (priv_frame_ptr) {
- 			if (src_reg == BPF_REG_FP)
-@@ -2941,6 +3098,18 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 		fixup_flags = bpf_insn_fault_unwinds(env, bpf_prog, i - 1) ?
- 			      FIXUP_ARENA_UNWINDS : 0;
- 
-+		/* prev is what has run right before insn */
-+		if (test_bit(i - 1, ctx->jmp_target))
-+			prev = NULL;
-+
-+		fused = priv_frame_ptr ? 0 : emit_fused(&prog, insn, i - 1, ctx);
-+		if (fused) {
-+			for (; --fused; insn++)
-+				addrs[i++] = proglen + (prog - temp);
-+			prev = NULL;
-+			goto emitted;
-+		}
-+
- 		switch (insn->code) {
- 			/* ALU */
- 		case BPF_ALU | BPF_ADD | BPF_X:
-@@ -2988,6 +3157,13 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 			}
- 			fallthrough;
- 		case BPF_ALU | BPF_MOV | BPF_X:
-+			if (prev && is_zext(insn, prev->dst_reg) &&
-+			    !test_bit(i - 1, ctx->whole_line) &&
-+			    (clears_upper_half(prev) ||
-+			     prev->code == (BPF_LDX | BPF_PROBE_MEM32 | BPF_DW))) {
-+				prev = NULL;
-+				goto emitted;
-+			}
- 			if (insn->off == 0)
- 				emit_mov_reg(&prog,
- 					     BPF_CLASS(insn->code) == BPF_ALU64,
-@@ -3390,6 +3566,10 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 			if (BPF_CLASS(insn->code) == BPF_LDX) {
- 				if (BPF_MODE(insn->code) == BPF_PROBE_MEM32SX)
- 					emit_ldsx_r12(&prog, BPF_SIZE(insn->code), dst_reg, src_reg, insn->off);
-+				else if (BPF_SIZE(insn->code) == BPF_DW &&
-+					 !test_bit(i, ctx->jmp_target) &&
-+					 is_zext(insn + 1, dst_reg))
-+					emit_ldx_r12(&prog, BPF_W, dst_reg, src_reg, insn->off);
- 				else
- 					emit_ldx_r12(&prog, BPF_SIZE(insn->code), dst_reg, src_reg, insn->off);
- 			} else {
-@@ -4019,6 +4199,11 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 			cmp_imm = imm32;
- 			adjust_cmp_imm(&jmp_op, &cmp_imm);
- 
-+			if (cmp_imm == 0 && prev && has_set_flags(prev, insn, jmp_op)) {
-+				has_flags = true;
-+				goto emit_cond_jmp;
-+			}
-+
- 			/* test dst_reg, dst_reg to save one extra byte */
- 			if (cmp_imm == 0) {
- 				maybe_emit_mod(&prog, dst_reg, dst_reg,
-@@ -4069,11 +4254,11 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 				break;
- 			case BPF_JSLT:
- 				/* Signed '<', LT in x86 */
--				jmp_cond = X86_JL;
-+				jmp_cond = has_flags ? X86_JS : X86_JL;
- 				break;
- 			case BPF_JSGE:
- 				/* Signed '>=', GE in x86 */
--				jmp_cond = X86_JGE;
-+				jmp_cond = has_flags ? X86_JNS : X86_JGE;
- 				break;
- 			case BPF_JSLE:
- 				/* Signed '<=', LE in x86 */
-@@ -4228,7 +4413,8 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 			pr_err("bpf_jit: unknown opcode %02x\n", insn->code);
- 			return -EINVAL;
- 		}
--
-+		prev = insn;
-+emitted:
- 		if (WARN_ON_ONCE(has_may_goto && r11_used &&
- 				 insn_preserves_r11(bpf_prog, insn)))
- 			return -EFAULT;
-@@ -5363,7 +5549,8 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
- 	}
- 
- 	addrs = kvmalloc_objs(*addrs, prog->len + 1);
--	if (!addrs)
-+	ctx.jmp_target = kvzalloc_objs(*ctx.jmp_target, 2 * BITS_TO_LONGS(prog->len + 1));
-+	if (!addrs || !ctx.jmp_target)
- 		goto out_addrs;
- 	for (i = 0; i < prog->len; i++)
- 		ctx.max_landings += bpf_is_pad_goto(&prog->insnsi[i]) ||
-@@ -5373,6 +5560,9 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
- 		if (!ctx.landings)
- 			goto out_addrs;
- 	}
-+	ctx.whole_line = ctx.jmp_target + BITS_TO_LONGS(prog->len + 1);
-+	find_jmp_targets(env, prog, ctx.jmp_target);
-+	find_whole_lines(prog, ctx.whole_line);
- 
- 	/*
- 	 * Before first pass, make a rough estimation of addrs[]
-@@ -5503,6 +5693,7 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
- 		if (image)
- 			bpf_prog_fill_jited_linfo(prog, addrs + 1);
- out_addrs:
-+		kvfree(ctx.jmp_target);
- 		kvfree(addrs);
- 		kvfree(ctx.landings);
- 		if (!image && priv_stack_ptr) {
-@@ -5608,6 +5799,7 @@ void bpf_jit_free(struct bpf_prog *prog)
- 		if (jit_data) {
- 			bpf_jit_binary_pack_finalize(jit_data->header,
- 						     jit_data->rw_header);
-+			kvfree(jit_data->ctx.jmp_target);
- 			kvfree(jit_data->addrs);
- 			kvfree(jit_data->ctx.landings);
- 			kfree(jit_data);
-diff --git a/tools/testing/selftests/bpf/prog_tests/verifier.c b/tools/testing/selftests/bpf/prog_tests/verifier.c
-index f6bc573886b4..c9645cfb5a7f 100644
---- a/tools/testing/selftests/bpf/prog_tests/verifier.c
-+++ b/tools/testing/selftests/bpf/prog_tests/verifier.c
-@@ -1,5 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0-only
- 
-+#include <sys/utsname.h>
- #include <test_progs.h>
- 
- #include "arena_kfunc.skel.h"
-@@ -293,6 +294,33 @@ void test_verifier_int_ptr(void)              { RUN(verifier_int_ptr); }
- void test_verifier_iterating_callbacks(void)  { RUN(verifier_iterating_callbacks); }
- void test_verifier_jeq_infer_not_null(void)   { RUN(verifier_jeq_infer_not_null); }
- void test_verifier_jit_convergence(void)      { RUN(verifier_jit_convergence); }
-+/* Blinding changes the jited insns that the tests compare, and other tests set the sysctl */
-+static void run_not_blinded(const char *skel_name, skel_elf_bytes_fn elf_bytes_factory)
++/* All is as it was at the entry, but for the registers that the caller saves */
++static void leave_short_frame(struct jit_ctx *ctx)
 +{
-+	const char *harden = "/proc/sys/net/core/bpf_jit_harden";
-+	char old[16] = {};
++	u8 regs[SHORT_FRAME_REGS / 8];
++	int i, pairs, step;
 +
-+	if (!is_jit_enabled()) {
-+		test__skip();
-+		return;
-+	}
-+	if (sysctl_set_or_fail(harden, old, "0"))
-+		return;
-+	run_tests_aux(skel_name, elf_bytes_factory, NULL);
-+	sysctl_set_or_fail(harden, NULL, old);
++	pairs = short_frame_regs(ctx, regs);
++	step = ctx->fp_off > SHORT_FRAME_STEP ? pairs * 16 : ctx->fp_off;
++
++	for (i = pairs - 1; i > 0; i--)
++		emit(A64_LDP(regs[2 * i], regs[2 * i + 1], A64_SP, i * 16), ctx);
++	emit(A64_LS_PAIR(regs[0], regs[1], A64_SP, step, LOAD, POST_INDEX), ctx);
++	if (ctx->fp_off > step)
++		emit(A64_ADD_I(1, A64_SP, A64_SP, ctx->fp_off - step), ctx);
++
++	if (IS_ENABLED(CONFIG_ARM64_PTR_AUTH_KERNEL))
++		emit(A64_AUTIASP, ctx);
 +}
 +
-+void serial_test_verifier_jit_inline(void)
-+{
-+	struct utsname uts;
-+
-+	/* no per-cpu variables */
-+	if (!uname(&uts) && !strstr(uts.version, "SMP"))
-+		test__skip();
+ static int build_prologue(struct jit_ctx *ctx, bool ebpf_from_cbpf)
+ {
+ 	const struct bpf_prog *prog = ctx->prog;
+@@ -967,7 +1093,11 @@ static int build_prologue(struct jit_ctx *ctx, bool ebpf_from_cbpf)
+ 	 * (above the saved FP/LR pair pushed in the callee prologue).
+ 	 */
+ 
+-	emit_kcfi(is_main_prog ? cfi_bpf_hash : cfi_bpf_subprog_hash, ctx);
++	/* The kernel has no pointer to it */
++	if (prog->aux->direct_calls_only)
++		emit_kcfi(0, ctx);
 +	else
-+		run_not_blinded("verifier_jit_inline", verifier_jit_inline__elf_bytes);
++		emit_kcfi(is_main_prog ? cfi_bpf_hash : cfi_bpf_subprog_hash, ctx);
+ 	const int idx0 = ctx->idx;
+ 
+ 	/* bpf function may be invoked by 3 instruction types:
+@@ -981,6 +1111,15 @@ static int build_prologue(struct jit_ctx *ctx, bool ebpf_from_cbpf)
+ 	emit(A64_MOV(1, A64_R(9), A64_LR), ctx);
+ 	emit(A64_NOP, ctx);
+ 
++	/* Stack must be multiples of 16B */
++	ctx->stack_size = round_up(prog->aux->stack_depth, 16);
++
++	if (ctx->short_frame) {
++		build_short_prologue(ctx);
++		return 0;
++	}
++	ctx->fp_off = ctx->stack_size + ctx->stack_arg_size;
++
+ 	/* Sign lr */
+ 	if (IS_ENABLED(CONFIG_ARM64_PTR_AUTH_KERNEL))
+ 		emit(A64_PACIASP, ctx);
+@@ -1003,9 +1142,6 @@ static int build_prologue(struct jit_ctx *ctx, bool ebpf_from_cbpf)
+ 	}
+ 	push_callee_regs(ctx);
+ 
+-	/* Stack must be multiples of 16B */
+-	ctx->stack_size = round_up(prog->aux->stack_depth, 16);
+-
+ 	if (ctx->fp_used) {
+ 		if (ctx->priv_sp_used) {
+ 			/* Set up private stack pointer */
+@@ -1118,6 +1254,19 @@ static int emit_bpf_tail_call(struct jit_ctx *ctx)
+ 	return 0;
+ }
+ 
++/* The register that has the address reg + off for an access without an offset */
++static u8 emit_atomic_addr(u8 reg, s32 off, const u8 tmp, struct jit_ctx *ctx)
++{
++	if (reg == bpf2a64[BPF_REG_FP] && !ctx->fp_used) {
++		emit(A64_ADD_I(1, tmp, A64_SP, ctx->fp_off + off), ctx);
++		return tmp;
++	}
++	if (!off)
++		return reg;
++	emit_a64_add_i(1, tmp, reg, tmp, off, ctx);
++	return tmp;
 +}
 +
- void test_verifier_jumps_ahead(void)          { RUN(verifier_jumps_ahead); }
- void test_verifier_kfunc_packet_access(void)  { RUN_TESTS(verifier_kfunc_packet_access); }
- void test_verifier_kfunc_uninit(void)         { RUN_TESTS(verifier_kfunc_uninit); }
-@@ -401,7 +429,6 @@ void test_verifier_lsm(void)                  { RUN(verifier_lsm); }
- void test_verifier_lsm_init_xattr(void)       { RUN(verifier_lsm_init_xattr); }
- void test_irq(void)			      { RUN(irq); }
- void test_verifier_mtu(void)		      { RUN(verifier_mtu); }
--void test_verifier_jit_inline(void)               { RUN(verifier_jit_inline); }
- void test_verifier_ctx_ptr_param(void)       { RUN(verifier_ctx_ptr_param); }
- void test_verifier_zext(void)                 { RUN_TESTS(verifier_zext); }
+ static int emit_atomic_ld_st(const struct bpf_insn *insn, struct jit_ctx *ctx)
+ {
+ 	const s32 imm = insn->imm;
+@@ -1156,9 +1305,8 @@ static int emit_atomic_ld_st(const struct bpf_insn *insn, struct jit_ctx *ctx)
+ 		}
+ 		emit(A64_ADD_UXTW(tmp2, base, reg), ctx);
+ 		reg = tmp2;
+-	} else if (off) {
+-		emit_a64_add_i(1, tmp, reg, tmp, off, ctx);
+-		reg = tmp;
++	} else {
++		reg = emit_atomic_addr(reg, off, tmp, ctx);
+ 	}
  
-diff --git a/tools/testing/selftests/bpf/progs/verifier_jit_inline.c b/tools/testing/selftests/bpf/progs/verifier_jit_inline.c
-index 5b92da2ab75c..eed58e34c255 100644
---- a/tools/testing/selftests/bpf/progs/verifier_jit_inline.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_jit_inline.c
-@@ -7,7 +7,7 @@
- SEC("fentry/bpf_fentry_test1")
- __success __retval(0)
+ 	switch (imm) {
+@@ -1230,9 +1378,8 @@ static int emit_lse_atomic(const struct bpf_insn *insn, struct jit_ctx *ctx)
+ 		}
+ 		emit(A64_ADD_UXTW(tmp3, base, reg), ctx);
+ 		reg = tmp3;
+-	} else if (off) {
+-		emit_a64_add_i(1, tmp, reg, tmp, off, ctx);
+-		reg = tmp;
++	} else {
++		reg = emit_atomic_addr(reg, off, tmp, ctx);
+ 	}
+ 
+ 	switch (insn->imm) {
+@@ -1302,10 +1449,7 @@ static int emit_ll_sc_atomic(const struct bpf_insn *insn, struct jit_ctx *ctx)
+ 		return -EINVAL;
+ 	}
+ 
+-	if (off) {
+-		emit_a64_add_i(1, tmp, reg, tmp, off, ctx);
+-		reg = tmp;
+-	}
++	reg = emit_atomic_addr(reg, off, tmp, ctx);
+ 	/* The load of the old value must not clobber the address */
+ 	if (load_reg >= 0 && bpf2a64[load_reg] == reg) {
+ 		emit(A64_MOV(1, tmp, reg), ctx);
+@@ -1479,6 +1623,12 @@ static void build_epilogue(struct jit_ctx *ctx, bool was_classic, bool unwind)
+ 	const u8 r0 = bpf2a64[BPF_REG_0];
+ 	const u8 ptr = bpf2a64[TCCNT_PTR];
+ 
++	if (ctx->short_frame) {
++		emit(A64_MOV(1, A64_R(0), r0), ctx);
++		leave_short_frame(ctx);
++		goto ret;
++	}
++
+ 	if (ctx->stack_arg_size)
+ 		emit(A64_ADD_I(1, A64_SP, A64_SP, ctx->stack_arg_size), ctx);
+ 
+@@ -1502,7 +1652,7 @@ static void build_epilogue(struct jit_ctx *ctx, bool was_classic, bool unwind)
+ 	/* Authenticate lr */
+ 	if (IS_ENABLED(CONFIG_ARM64_PTR_AUTH_KERNEL))
+ 		emit(A64_AUTIASP, ctx);
+-
++ret:
+ 	/* tmp is the offset of the pad, see emit_unwind_exit() */
+ 	if (unwind)
+ 		emit(A64_ADD(1, A64_LR, A64_LR, tmp), ctx);
+@@ -2220,6 +2370,9 @@ static int build_insn(const struct bpf_verifier_env *env, const struct bpf_insn
+ 				emit(A64_MRS_TPIDR_EL1(tmp), ctx);
+ 			emit(A64_ADD(1, dst, dst, tmp), ctx);
+ 			break;
++		} else if (insn_is_mov_fp(insn) && !ctx->fp_used) {
++			emit(A64_ADD_I(1, dst, A64_SP, ctx->fp_off), ctx);
++			break;
+ 		}
+ 		switch (insn->off) {
+ 		case 0:
+@@ -3076,6 +3229,8 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
+ 	if (priv_stack_ptr)
+ 		ctx.priv_sp_used = true;
+ 
++	plan_short_frame(&ctx);
++
+ 	/* Pass 1: Estimate the maximum image size.
+ 	 *
+ 	 * BPF line info needs ctx->offset[i] to be the offset of
+diff --git a/tools/testing/selftests/bpf/progs/verifier_private_stack.c b/tools/testing/selftests/bpf/progs/verifier_private_stack.c
+index 88525b13a84e..4f9a73711ef8 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_private_stack.c
++++ b/tools/testing/selftests/bpf/progs/verifier_private_stack.c
+@@ -543,7 +543,7 @@ __msg("subprog 3 (subprog2) static {{.*}} stack 0")
  __arch_x86_64
--__jited("	addq	%gs:{{.*}}, %rax")
-+__jited("	movq	%gs:{{.*}}, %rax")
+ __jited("	subq	$0x100, %rsp")
  __arch_arm64
- __jited("	mrs	x8, SP_EL0")
+-__jited("	sub	sp, sp, #0x100")
++__jited("	stp	x29, x30, [sp, #-0x110]!")
  __arch_riscv64
-@@ -23,6 +23,8 @@ int inline_bpf_get_current_task(void)
- 
- SEC("fentry/bpf_fentry_test2")
- __success __retval(0)
-+__arch_x86_64
-+__jited("	movl	%gs:{{.*}}, %eax")
- __arch_loongarch
- __jited("	ld.wu	$a5, $tp, 16")
- int inline_bpf_get_smp_processor_id(void)
+ __jited("	addi	sp, sp, -0x120")
+ __jited("...")
 
