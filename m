@@ -2,93 +2,118 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9001F606A6BD
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 22:11:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 768FF606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 22:13:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vfgnvkRp;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C6baG0jD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rnS8OWYm;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m35mPcm7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
-	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VWazz0tGGXjarvba8sqkC02qPkhvWBQU7f8zXzcNn+g=; b=vfgnvkRpY4yIJvCADVszisnIGD
-	1DaJ5qk1EZRFmDtgKlD1hXHa6C1bCdiczoRHnr4phQJUbx9EEc+gzwCtAJuWfu/9T2IJROquvb/wL
-	QIDUJT730dILoVlCVpoT79dn+S2+6roIka0UpwE8Q+MGE1+NOFdmc5I2W/HNzejCZkpjuk2yIX02Q
-	0YbCpdCH7Mg3nnUizEy8QdJcU4QI2BvITZTkP5bsKGbTjXgpZ/7k9az+Odot/2pyRwMrD/PD0tvMw
-	NA7RQlflBJQ1ZLTg6AGqhb/c6T2Uz5PMBm6kxj+C8Dtv1RKH3EXJuz1YMWDiDk9V03CmuQMfcrbkq
-	6EB57MZA==;
+	bh=STpoKMjhzhzYgop6aNG7DjviOC1XuZs6U6o0cxFkkgY=; b=rnS8OWYmMMTj6skj2GjaZiinE+
+	7BqfCSXJpQXxr+2bt7c4xOXo5dtqC8/5T62rhfpwJ+Xr+E/Igb575WNNYWQfz+zDf8zYArN4tbRfo
+	DH8bcNWP8ywYkSj2MRs+l0jUmd0M1zdLVp9zlnCLdhdck7FJ2Ig5cFekWHVLdkWdvmXWvUny9nnnS
+	dElFSWrWM8X4r39jdY9EVar5pp3rELuUJa6skEevMYHC872Ghfrng4hoMlmTE1wBeZSDr2rnAgrs+
+	1rKydoDitwxdWXRv3RSvDUP07Mnplyc6c8MK7x592wLh0moPCSq+09B/6N6YApDPAZN6BQUoNJg4X
+	MtuO7uUA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagEt-00000007QMc-3uWj;
-	Mon, 07 Dec 2026 21:27:15 +0000
-Received: from mail-dy1-x1345.google.com ([2607:f8b0:4864:20::1345])
+	id 1xagnc-00000007Zwt-493w;
+	Mon, 07 Dec 2026 22:03:08 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagEc-00000007Pvb-3dfy
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 21:27:12 +0000
-Received: by mail-dy1-x1345.google.com with SMTP id 5a478bee46e88-386c3309469so224252eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 13:26:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796678818; x=1797283618; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VWazz0tGGXjarvba8sqkC02qPkhvWBQU7f8zXzcNn+g=;
-        b=C6baG0jD1zjgzs9JcZSD3Xe6aBjyt5jXz62WRQVqpj+ic07F35SZbyWOHfkNYfzB9n
-         kObEvXWtGJu4Rj/AbEdc/MvAV0dxoig/ebpSbwdF9zfACbieiNie0jSJ8lbK8Y9VGHpg
-         yJ8cJPDzcFtmKcDYnKT0kFFyfezNh4GKsi0hIkhlBAJi9HFSpgKc2EpvRDW0na13fxKQ
-         IUe1s2tjf7J8j0DkahsNvEuRe3Atz45C4iYO9BgaOJZpbYPpnhKHvkhBFbPn5subLK5L
-         hnyflczeOQ2kUNiSoKGCS7BHOqnBVd6lPSnaYwMqqRRhoZF/z95gVo9Nqvp8X8ii+0Rb
-         tduQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796678818; x=1797283618;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VWazz0tGGXjarvba8sqkC02qPkhvWBQU7f8zXzcNn+g=;
-        b=Y5weAKkXcoRTG1MrcUbXUBJRGmAyI/Ewd9XACIXFeqLwzx7RXifGpl0+6Y1UHNBYq/
-         cI+uqGLmK8E/F6EWBnoQNdUpjWrx/5+bl8MoS0GEi/9XBSMNEOnQRn6l3Q4QKZj5F5Yt
-         IOYNqjv/b5UDIjyRTy4gfC0EUOr3rOLomwsXy/dTP4Kzu0fePsDcusBEu8cYG2/WPh/8
-         jR/Bq4xQ278LHlCUdsfEfrcHHPv65iI2p1Mso1u2dGygr+4kQYgcsDcQHi2MlPeeGRsJ
-         vvx8oGJDsqd1eBLs8AVU6NUaD2UFDOJJ5Ns/1QBo1RuO5v1uqHDb4Ocv22qIrK8WTF8x
-         4X2Q==
-X-Forwarded-Encrypted: i=1; AL+hErEkXgRHWjEW6Za+YzInUl8O1xyyxrP2aQEzXr+B0o70YjuWm8ZmFZoiHlnuz6EFb882gR2qBiOfzr1XQA+/2DmE@lists.infradead.org
-X-Gm-Message-State: APuU4Z+3pleYikxzwVptYbPoJ2WRzDrDvxuZH6MC1fMXWuWtjsfK9jC9
-	EE9Tf0SomUZlnOnvpvz9eGzIZaApxN4l3uGv6CzahCNFQL3cOVSjGGu7m1riIaY/n9hitgVZIni
-	FPcpT8ujIow==
-X-Received: from dlgj7-n2.prod.google.com ([2002:a05:7023:e47:20b0:1b5:b49b:ce13])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:438d:b0:1b5:c1c7:6a48
- with SMTP id a92af1059eb24-1b5d72399b2mr18509327c88.26.1796678817601; Mon, 07
- Dec 2026 13:26:57 -0800 (PST)
-Date: Mon,  7 Dec 2026 13:26:25 -0800
-In-Reply-To: <20261207212625.1532012-1-irogers@google.com>
+	id 1xagnS-00000007ZqU-37Z7;
+	Mon, 07 Dec 2026 22:02:58 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 4DD04452C1;
+	Mon,  7 Dec 2026 22:02:58 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796680978;
+	b=v+ta3InwU/aIQGm4IAsQKqTFakYoE1+PDDzQZiQXkdIl8RhykhcXHLJasfbgDP+IYgmQ
+	 8uzhSLnSAnA1JXMPGGMAvkTrNlztihiPHb0qNuJ5S83t8yfM7zW5aQIKjz8unK31aAZZi
+	 vahIf3vxBLpV6t+C6nMRYN0Oqb0THlYlaqKhGhSrN+e0axRVENSHnGrvc5TesqoBcJZAp
+	 laxwpGlDlGzOPQWclS22m1IyLA6KPW1yWjxwMFr2gWnFdVaIt0BtIl0gmu+Iz3AHKZLvY
+	 5/ThCaPpuSbgF+Ivh7ljJ8i/cUOotmiVW4grOeBosOV6XsPhD9GlGGJY5krbu40xRuA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796680978;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=STpoKMjhzhzYgop6aNG7DjviOC1XuZs6U6o0cxFkkgY=;
+	b=WwKfo5FtwJ+WQsyxvbr8poDiitXSM/bXEG2KxZiSPIxKdL0Scla9toqxh8g9j1PyVVBV
+	 vo/ayrCknB+veYtLxelwZveYnZIJAMtZ2QN23esmRT/M2bdakCrrkyXqREw1uV8nwOhTC
+	 l+zO6Qt+2SYeNx5C9BrDx8JW7iUFVYs5deup6gFkJaNOZpjjvkNAQ+Rl0TOijGtmMmU+c
+	 paL7Uzc/5k4WHkWXRMN4M71sJpRFk19IqviOOdiPwh0EBZkG3nq9qWTPqqkyOkdKZY8Uo
+	 VWUpYFQphuAF3qJVUyCv/OzAYxPRo7kebh8JNkaFEOo4jpc2FMlBqh4mo/BU3XdIrhQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5D7951F00A12;
+	Mon,  7 Dec 2026 22:02:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796680978;
+	bh=STpoKMjhzhzYgop6aNG7DjviOC1XuZs6U6o0cxFkkgY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=m35mPcm7EN/PwgSuBO8lU4Nd92Zc85LxwNfccOotEheLdBSta99QrST0BmgW694mB
+	 rM96AajrfdYw/Gwu4JytS/enxKb/stzVSi0RVPeiY+0hK36gRE8NxRMfoXUG5a3vNt
+	 qJrMqmjMxsSXpED+B8LBrLdJkFoLErqhM+2yGHZQ4FMQAtPVsIiNKcyd1e8cP3Cyeg
+	 eZP6UTQSTTYHljqR+bpNi/LdbTOeHoFVHbnJAsrFmV8VMRm8aaiR97I9/IR0XdrB9w
+	 i20g4uuZ0D01Vy1r7xqWMh1c4jsegbNictpZpUZn7jITa8dlT9NZOcg1pxm0wT2hQo
+	 XxRRSd6P3xcKg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E00FE50F4F;
+	Mon,  7 Dec 2026 22:02:56 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Mon, 07 Dec 2026 22:02:53 +0000
+Subject: [PATCH net-next v11 3/5] net: phy: stop postponing PHY interrupts
+ when phy_suspend() fails
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261207212625.1532012-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261207212625.1532012-9-irogers@google.com>
-Subject: [RFC PATCH v3 8/8] MAINTAINERS: Add Minimal DWARF CFI stack unwinding entry
-From: Ian Rogers <irogers@google.com>
-To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org, 
-	mingo@redhat.com, tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, 
-	x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com, will@kernel.org, 
-	mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	linux-riscv@lists.infradead.org, shuah@kernel.org, 
-	linux-kselftest@vger.kernel.org, acme@kernel.org, namhyung@kernel.org, 
-	linux-perf-users@vger.kernel.org, jremus@linux.ibm.com, 
-	indu.bhagat@oracle.com, wnliu@google.com, dylanbhatch@google.com, 
-	Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_132658_957304_6382EFCC 
-X-CRM114-Status: UNSURE (   9.97  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -9.5 (---------)
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-b4-phylib-mac-pm-irq-v3-v11-3-599e85d37092@iav.lv>
+References: <20261207-b4-phylib-mac-pm-irq-v3-v11-0-599e85d37092@iav.lv>
+In-Reply-To: <20261207-b4-phylib-mac-pm-irq-v3-v11-0-599e85d37092@iav.lv>
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Lukas Wunner <lukas@wunner.de>, 
+ "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, 
+ Wei Fang <wei.fang@nxp.com>, 
+ =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
+ Paul Barker <paul@pbarker.dev>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Doug Berger <opendmb@gmail.com>, 
+ Thangaraj Samynathan <Thangaraj.S@microchip.com>, 
+ Shenwei Wang <shenwei.wang@nxp.com>, 
+ Haoning Cheng <Haoning.CHENG@cn.bosch.com>, 
+ Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1941; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=27RbVic7wHWhH+MWMSqV9SHL0GzkztgsckQ4vvWb/e4=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNniunxHrs4tKT1kdzzfUC3VtuXqrE47N8/mttzdjtW7r
+ dQUZld2lLIwiHExyIopskw4pHErY8nVv/4e5g9g5rAygQxh4OIUgIsUMDIsa7m6925pk9Hu/uuH
+ g/6ULbbesPq3rMb6xhd3pI8ZrLTbyPC/2GvLai+d1N9Z0W/7V/3XkbZU9zBffuZxcmOwb/GUt1y
+ 8AA==
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -98,59 +123,74 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: iav@iav.lv
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-27.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a MAINTAINERS entry for Minimal DWARF CFI stack unwinding covering
-the core .eh_frame / .eh_frame_hdr bytecode interpreter and KUnit tests,
-the user-space PT_GNU_EH_FRAME VMA unwinder, and the deferred user-space
-CFI kselftest.
+From: Igor Velkov <iav@iav.lv>
 
-Also add arch/*/include/asm/unwind_user*.h to USERSPACE STACK UNWINDING
-so architectural unwind_user headers on x86, arm64, riscv, and future
-ports are routed to the user-space unwinding maintainers.
+When phy_suspend() fails in mdio_bus_phy_suspend(), the PM core does
+not resume the PHY. irq_suspended stays set, the state machine stays
+stopped, and the next PHY interrupt disables its line.
 
-Signed-off-by: Ian Rogers <irogers@google.com>
+Undo the postponing and restart the state machine on failure. Set
+suspended_by_mdio_bus only after phy_suspend() succeeds, so that a
+later resume does not reinitialize a PHY the bus did not suspend. The
+error returns of mdio_bus_phy_resume() keep postponing: the handler
+must not run on a PHY that did not resume.
+
+Found by code inspection and an AI review agent, not reproduced.
+Tested with the series on Helios64 and ODROID-HC4.
+
+Fixes: 1758bde2e4aa ("net: phy: Don't trigger state machine while in suspend")
+Signed-off-by: Igor Velkov <iav@iav.lv>
 ---
- MAINTAINERS | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ drivers/net/phy/phy_device.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 2f49dfb82fa2..d127c53343fc 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -9497,6 +9497,16 @@ Q:	http://patchwork.linuxtv.org/project/linux-media/list/
- F:	drivers/media/usb/dvb-usb-v2/dvb_usb*
- F:	drivers/media/usb/dvb-usb-v2/usb_urb.c
+diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
+index a608910a2eb6..ca9b7bc4e06a 100644
+--- a/drivers/net/phy/phy_device.c
++++ b/drivers/net/phy/phy_device.c
+@@ -368,6 +368,7 @@ static __maybe_unused void mdio_bus_phy_resume_irq(struct phy_device *phydev)
+ static __maybe_unused int mdio_bus_phy_suspend(struct device *dev)
+ {
+ 	struct phy_device *phydev = to_phy_device(dev);
++	int ret;
  
-+DWARF CFI STACK UNWINDING
-+M:	Ian Rogers <irogers@google.com>
-+L:	linux-trace-kernel@vger.kernel.org
-+L:	linux-kernel@vger.kernel.org
-+S:	Maintained
-+F:	include/linux/unwind_dwarf_cfi.h
-+F:	kernel/unwind/dwarf_cfi*.c
-+F:	kernel/unwind/user_cfi.c
-+F:	tools/testing/selftests/perf_events/unwind_user_cfi.c
+ 	if (phydev->mac_managed_pm)
+ 		return 0;
+@@ -385,9 +386,20 @@ static __maybe_unused int mdio_bus_phy_suspend(struct device *dev)
+ 	if (!mdio_bus_phy_may_suspend(phydev))
+ 		return 0;
+ 
++	ret = phy_suspend(phydev);
++	if (ret) {
++		/* The PM core skips the resume callback of a device whose
++		 * suspend callback failed.
++		 */
++		mdio_bus_phy_resume_irq(phydev);
++		if (phy_uses_state_machine(phydev))
++			phy_start_machine(phydev);
++		return ret;
++	}
 +
- DYNAMIC DEBUG
- M:	Jason Baron <jbaron@akamai.com>
- M:	Jim Cromie <jim.cromie@gmail.com>
-@@ -29285,6 +29295,7 @@ USERSPACE STACK UNWINDING
- M:	Josh Poimboeuf <jpoimboe@kernel.org>
- M:	Steven Rostedt <rostedt@goodmis.org>
- S:	Maintained
-+F:	arch/*/include/asm/unwind_user*.h
- F:	include/linux/unwind*.h
- F:	kernel/unwind/
+ 	phydev->suspended_by_mdio_bus = 1;
  
+-	return phy_suspend(phydev);
++	return 0;
+ }
+ 
+ static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
+
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.43.0
+
 
 
