@@ -2,74 +2,131 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CA6C606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 20:02:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C30EA606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 20:04:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hwdzkCpa;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KB8enDQ3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GfBucyRy;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=FRlTm/21
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3cp7DwySiJfI8+MkMvvnnR5jvWsvqCOXVDe161uWTII=; b=hwdzkCpaj6NTA/zoCGWLlBGqxq
-	LWLPlJrsbmAUs1Q47pMPpEcDc3W8MrKwha7AsHi0JXPtz7DGIgQG0KyoyB7WrlPxk1HcgWLt5KkGZ
-	YnTU/PJnXEs5YC0hC2a8oSNQThtCyZjKIat5Len6sbZRWq4KqAt5ka+NyS8KWwLU5b0Cbav+TN9l/
-	1Vta7FzE3ck2w+K0L1nWEYa6GhtgNcEbi/vF2eupsCRwJ0kMoYOJb0IqNnx0+jy6BkR3mwmae8h3n
-	OmnneucqTth5se3bcnG+5UEaKehFrZCe+QgDyoElyGYAGEbt+ZkCp7jHUdLNrp7yebWgfczp0MBW3
-	MdtBE1fg==;
+	bh=J8H0ZhFd5p+i++1E4XFBxMGhgJmzNo30AKaKk+VfmWM=; b=GfBucyRyfbRGCSfyxFOCRq7pa4
+	MjIfW9entuySZGHLma0azciVHsWm9QaDtdK3E9JsgNixaLQnxazUmSbE8dm9qABd3efoxdgOzxIH8
+	j1E8t1YLhDuxOABuUcdN4wWPlt4xT2M1lMv//vnwQtQPQu5oYHvRCBdaZlNBDPLznqOkqUGVv9u/B
+	u0E5rLp2iYkT3cppkfLiKyDcTaYzYXPbhKZiE3DJn0y8GyvoJXwhLNioOHjXhA07Qq+MwFU0FTACY
+	YDfEXG8CbEQeHCQKoTSXpnEb2DmkM4cGYJ0UNS9bQcyIIrUpk8Wqw6rl54YOtBf9Th8vufsFdYjdR
+	OYEm4PwQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaeuw-000000079Az-40DK;
-	Mon, 07 Dec 2026 20:02:34 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xaewU-000000079Nr-0gc7;
+	Mon, 07 Dec 2026 20:04:10 +0000
+Received: from mail-westeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c201::1] helo=AM0PR83CU005.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaeuv-000000079At-2oxO
+	id 1xaewR-000000079NP-3D5D
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 20:02:33 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DD12361187;
-	Mon,  7 Dec 2026 20:02:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DA4A1F00936;
-	Mon,  7 Dec 2026 20:02:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796673752;
-	bh=3cp7DwySiJfI8+MkMvvnnR5jvWsvqCOXVDe161uWTII=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KB8enDQ3JrMOhHFrEQq35889hJLQqnWANjDESJJITmFPrpZDlVrutZAB9AEWenUv4
-	 R6y4uTdjS/uBC+6B+uwpB58mGtvFKfxEspbP8Sje482wn8eWGTgcF6WJFFMoU/oPNq
-	 In5UPDLL1188je8kxxhqGNdEMCZ10DlFIKpSxGUIkZoV4imDLhDUtDKXQVadUdT55R
-	 xa/ISBVvMWb6dhraJwFpOVzRSSWC2pHO82KQuY6RwCk2R+f8BGKWZTt0/Fp4E4Psc0
-	 8jArPUR6MyFHeaY2v5C4u8qyTJzuI8FcRdUYzW979Ceq6zsvsxD4JZ+udhF5Zox2Pq
-	 3wduBlkyz1gMw==
-Date: Mon, 7 Dec 2026 14:02:30 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Lukas Timmermann <foss@timmermann.space>
-Cc: Conor Dooley <conor+dt@kernel.org>,
-	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	linux-kernel@vger.kernel.org,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	linux-samsung-soc@vger.kernel.org,
-	Peter Griffin <peter.griffin@linaro.org>,
-	linux-input@vger.kernel.org
-Subject: Re: [PATCH v2 1/7] dt-bindings: input: touchscreen: samsung,s6sy761:
- Add S6SY791 and reset GPIO
-Message-ID: <179667375043.2980846.2384391093001816765.robh@kernel.org>
-References: <20261128-lat3st-google-raven-touch-upstream-v2-0-1be5c1029087@timmermann.space>
- <20261128-lat3st-google-raven-touch-upstream-v2-1-1be5c1029087@timmermann.space>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+	Mon, 07 Dec 2026 20:04:09 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Mms+/01x2zPHjC9ovbqpCqNsSiFu1u9SvAZ34wHnmYKaIywcjaNCuSXv1zrauGicdz61VPXX+2kxwWKtmJhJeq0P0WVhn3nDXVt+Jmy55F5aRdG82z37k3mmLcrHD5O2buLE/tnrOLO+9OrmKXN5Y7wq1uoFJojQ8gcOOb53bIoYeyBKaxmqFhYufB1KjFcR/ouEvZXx0LYMLGm3mk64WTdcM+1njIWmh56dykbKaB4tHEeMGM2ec1vVeQ8JKQTHorMhvnsNGC/VjmTZvIPIe24WaFynb+WfbMe589v/b0Xe1hvEeA3od8kK6pl2KSq91vCy7zurzqlD1xmUi6ihAw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=J8H0ZhFd5p+i++1E4XFBxMGhgJmzNo30AKaKk+VfmWM=;
+ b=b3tbkt+T6Io+dUEUbJZhRVObH1TdGKJ4sJFU9dc05nhAazmFImy3KIcBo7XYJR393u8C7n4U1lFz2dKahG8Gx3VjMI7j6wMKetKrrIIukZ3DrcHFs+4QtkJjoBQHZXZ6AjgQfJqNf+KMueieqsnoLP+/TJpWkOzd4WVOvPAgEFaQ/kX5KDoZ1WyB6O0B2RvYQbxRY3DOf4Q7t+XxVoqX566VTlHnyiohvkAax3ElFPC2aDttehCOflDd0dHjzAzJDbmMPixKSroLCXHHW7Zq6zWuIbm1tY+M+NC+SPwAvfQbzkAxH/q4EDBTJljv9baLiF28oVwO9dc/aklxNjxD7A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=J8H0ZhFd5p+i++1E4XFBxMGhgJmzNo30AKaKk+VfmWM=;
+ b=FRlTm/21humiCmsL5G5yJuxp6njpVSvIODzezoZQuKhaeLNGKJw7kDwqBaZNhQG+2fcz9kVjAAQ3nowN6ocsJLuNZDLxsMtKlgknDIjmgJa1Uppkpg8x1vO7F4ZXsekOF2or23hcTeyb33FCmvoXETJgrC357+wSJs1Idfql6grWqZ/Uupr+w1pjuvxoEUcqZKYcolkDlULSrvEylZbgW8AXWXrICODYOMGCdB8ld9dMnmeW3q5hYFVsp73UbNglyFrSkaAom1eCVfRVioCUFxFq6Puv/eXRlcbCSxI/LUtYxvzu2oLLQNRdae0pHSaO2fHb87vMjbhpULLyCNLikg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AM9PR04MB8454.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
+ 20:04:03 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 20:04:03 +0000
+Date: Mon, 7 Dec 2026 14:03:54 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Fabio Estevam <festevam@gmail.com>
+Cc: Frank.Li@nxp.com, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, devicetree@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] ARM: dts: imx6qdl-sabrelite: Remove undocumented
+ 'gp-gpios'
+Message-ID: <axcRKv8CICV28Zgz@SMW015318>
+References: <20261207193010.158276-1-festevam@gmail.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261128-lat3st-google-raven-touch-upstream-v2-1-1be5c1029087@timmermann.space>
+In-Reply-To: <20261207193010.158276-1-festevam@gmail.com>
+X-ClientProxiedBy: PH7P222CA0018.NAMP222.PROD.OUTLOOK.COM
+ (2603:10b6:510:33a::12) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM9PR04MB8454:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 917c80e6-ce94-4884-9aee-0c0a1bbada2a
+request-id: f0508307-4eb2-4e73-4e69-08df549d3dbe
+X-MS-Office365-Filtering-Correlation-Id: f0508307-4eb2-4e73-4e69-08df549d3dbe
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|18002099003|22082099003|261028144727099003|10067099003|56012099006|261026121527099003|261026140227099003|261021123027099003|261022075727099003|261022105027099003|261009223027099003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info: 7gqvGe8fgLfYDxvNj3dwh9DgTjCC+jULfVUUxlKvj+vaaS1058t0Zvih6SXJPtTeu40qJuLWtJQfhBi74YKEKzVXjEyVu0vjWKH4pTvu90AAFkIdNsJaMBBhMLyl/MO++Hs+XOCG7le8vyxmjU9SdxNEZ2JzmoNLyoBlfiGgfmTvEL/Go8SojLKxgNr2dOxyLjBv7z74GwQ52/ls8oZRlZz3k+jp2g0XIc3at3fsDxJLs5/adbo78QrnGVSHYmZvZtUteZnNkQV2rC/YvKmY75Dho+EDCITJyfIm+qJZxKQmY5D3qtcjw32Kzvjn1opplSacEiECDDzvwSYXfmixxewhkJ5b8PyWlQCUVPMrjxtbValyDI9rQSLuyWaUMYzii3i2ONsVr+MTu07zrdFkzrvTyIyaHGBhhLrJmqiS0VJ+4lFsab3v3p0aNfnuM4gTNRYnzHBc59tshsjtUsxezSB1dPoxcxRGbVljGsi89e6oXvjWVJTBdX+24HBO5hZzx74w0348ebMQPNHr7NFZMPw8teLVN2U7fFl7tYCvgonMI14vA8eJ9oojZCQSpIbWAjglwcAkh3eLZyx0bcZUssVR1Qoaj4midvSxF2CijHHaVzHehJdbCtsSbZek+b+U2tRFHDueKIAE6sv6TGovHn6RsT+eLV9eFEVHDa3/9h8=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(18002099003)(22082099003)(261028144727099003)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261021123027099003)(261022075727099003)(261022105027099003)(261009223027099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?6VB5Q60ceSyRgDFS1BYrqSLgkh2D6eryOdUtFTk+/G8aDStQp2iihrACdOYl?=
+ =?us-ascii?Q?xWCK8sNYPzsEhIe9nNKlPBAZWQkQEIeID15zpbNr93cWpzgvgGyDDrgbwpzK?=
+ =?us-ascii?Q?X2seRaw7DiQIlLObZGVBHj5ZAzkagwuGFe9FI4R0vBF7QTgNlDPhKcgXXf5w?=
+ =?us-ascii?Q?JijrEuhnwjvRIxxIQ+/dteFmI+HYf/HtTI2BgsQ/mgO4wISB60qEtPQRsl1c?=
+ =?us-ascii?Q?VMK7UFgvZ5LgY4ueKrIcHQPer7CuzKH6gVVF8c3OgZXrwUNFOXK3plQIUksF?=
+ =?us-ascii?Q?Adh5oV1n25WdmZWob66xYtPMpc9bEO7wgiu6urZqpFVB9hOa/YHsYcfIBmBT?=
+ =?us-ascii?Q?2iLVHLJpuH3bfxxxa94xAr5rSTA8Z3XoGaixoKRnxgXYiNHDjayDG1Q2QlvT?=
+ =?us-ascii?Q?NReIsqfwYd3oIGeaMAY+ysSTNvCtNxkUvTzcYzFMT4wJFkggKn9cGeB60vRH?=
+ =?us-ascii?Q?ryGyMoB3Qmw1io0zqk3rYXqeMvw5YAxOSr9m5eqvP4KvUMAklU9QYSquee8G?=
+ =?us-ascii?Q?NNHeplGrPtxUq9cIqQQSx6VWUce7qelAwtrRehZWgaN5lj7sdzL69F/nayQC?=
+ =?us-ascii?Q?e5LVCkUtQR533h2mxcCDDI1iuGdeWxsFGOvx9RFgrRHNtrhxL4VB5qxey5MW?=
+ =?us-ascii?Q?hNso1Co//DolZS/VEb7QfeApQo8suorGjs4LJ53AYg1YGJm/0LYIQg+RquoS?=
+ =?us-ascii?Q?0x1yOy2p3UblaviKE6UMcQ1xGlKaJaMXYibo045ygm2z8AucJ5QR6BD0ZMOo?=
+ =?us-ascii?Q?GmbRQHOw78O9MdTk9sVeNjEvQQfSwPSFyEfFzHxfMajWYRgn+WkgcsGdU4a/?=
+ =?us-ascii?Q?/hHyF/+1rlnU4FFNVGNoFQ7udMUqzEOfnpMvxOvMspHINUj39ZABTzW1yVL/?=
+ =?us-ascii?Q?zb+nsOuGIBlw2DfpmE5duVD9ST9R1zB/vqrKNjLywKblqlNUD3pBVP02Eo9Y?=
+ =?us-ascii?Q?ODMy9w8vy4cdpxn9+cGfYW5r3keKVp6kD52X0At6+vVszdnZKXee3hvtimj4?=
+ =?us-ascii?Q?Vfm53sBB7M1yYpiafl+E94wYLBHS0KUGq0CsHkYGtIzfCrfni1CaXNKWMBTb?=
+ =?us-ascii?Q?3zwEm2OfNO+7+9TpgFQz4IhbCXw1io0bYtbr49pnySnykecxYIuUD/JI/SUu?=
+ =?us-ascii?Q?xxtNkEHAMvFdEnQ+qczf8SfDOxug+75NjbxXWmkUni/OMad1f5lG1Y5dj7SK?=
+ =?us-ascii?Q?gyGyaONCksiDW2BjFjD2GbtB47BtulWk33FJEFrQ66pCmdJL/9uv7Zf32zp6?=
+ =?us-ascii?Q?ZAOLr+E2e36HJOxR2b7XPoLhQK3LuzOwzP2urF2HPW8foEv7Fqe8rL/P4g4i?=
+ =?us-ascii?Q?1+MpjEvSSaOOvbGknQa5ZuZ7XQXMpp0qHBsCeP4veqcJDxlSIIke1EGi1yID?=
+ =?us-ascii?Q?c0XpJg6F4fuosLycayX5RgjUhMHa+2flfomVzfqT0eYSQCq5tg4wqsBcPUSQ?=
+ =?us-ascii?Q?c+oB3OaX9aBhRsvRCS4/DeYdNOyW7dLcaUCE1VNjRLA18yWNDIQ7VTtsaN2X?=
+ =?us-ascii?Q?9d/O/pSixlguzK15QrUG9qqcK63nR+iBi0Vs23XyI7oTuDR3BpL5iTDFFZoS?=
+ =?us-ascii?Q?XsmsKDarjgVGCI3PoSTg5K3qQptlOXjP3pp98f1tia8asPBHBtkvrJRxIESY?=
+ =?us-ascii?Q?OlZEy3MlSaWYm87N4TzNqcdGApsJ83wE9BMBDdFykKnrXgRicIJISlFivdem?=
+ =?us-ascii?Q?VG44PM0TaXp0QaRz0SKomSdO5mZ3vT0PBxoGfexYFpe8vLCS0Z90RDkwC/ME?=
+ =?us-ascii?Q?OHaVqXmAanfffQxUQCs+Nv0dooVvt3zSnE452OBRnqu1awks8tuL?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f0508307-4eb2-4e73-4e69-08df549d3dbe
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 20:04:03.4447
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: XEgvJAV+O+RNodYhhxdYKZyzbbB2bKZZ3n+BEs37DxdpjUXMlqjkPOOhfCkFTp4eJJ53TYbCZV/k/c0iBmP8io/ZskL7dT3bsjXA/a+FwFiT0VF7kmsuZOpFnp8fQyqD
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB8454
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261207_120407_832203_DA029312 
+X-CRM114-Status: GOOD (  16.63  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,31 +137,56 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-On Sat, 28 Nov 2026 14:51:28 +0100, Lukas Timmermann wrote:
-> S6SY791 is the SPI-based counterpart of S6SY761. The register map and
-> commands are identical for the subset the kernel currently implements.
-> Therefore add S6SY791 as a related touch controller.
-> 
-> Optionally, the reset line can be controlled on some boards,
-> such as the Google Pixel 6 Pro (raven).
-> 
-> Also reference spi-peripheral-props for the SPI bus properties.
-> 
-> Signed-off-by: Lukas Timmermann <foss@timmermann.space>
+On Mon, Dec 07, 2026 at 04:30:10PM -0300, Fabio Estevam wrote:
+> The 'gp-gpios' property is not document in ovti,ov5642.yaml.
+>
+> Remove it to avoid the following dt-schema warning:
+>
+> 'gp-gpios' does not match any of the regexes: '^pinctrl-[0-9]+$'
+>
+> Signed-off-by: Fabio Estevam <festevam@gmail.com>
 > ---
->  .../input/touchscreen/samsung,s6sy761.yaml         | 51 +++++++++++++++++++++-
->  1 file changed, 50 insertions(+), 1 deletion(-)
-> 
+>  arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi | 1 -
+>  1 file changed, 1 deletion(-)
+>
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
+> index 308db8af7371..a94428e3c25f 100644
+> --- a/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
+> +++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
+> @@ -366,7 +366,6 @@ ov5642: camera@42 {
+>  		reg = <0x42>;
+>  		reset-gpios = <&gpio1 8 GPIO_ACTIVE_LOW>;
+>  		powerdown-gpios = <&gpio1 6 GPIO_ACTIVE_HIGH>;
+> -		gp-gpios = <&gpio1 16 GPIO_ACTIVE_HIGH>;
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Actaully, I want to remove it long time ago. But I am not sure that
+gpio1 16 control what. GPIO1_16 connect to PIN33 of J5. But I have not
+found camera module's schemetic.
 
+according to datasheet of ov5642
+
+F9 GPIO0 I/O GPIO port 0 / AFC port 0
+F10 GPIO1 I/O GPIO port 1 / AFC port 1
+
+Most likely connect to F9.
+
+So I think it'd better fix binding to allow control F9/F10, even through
+driver have not used yet.
+
+Frank
+
+>  		status = "disabled";
+>
+>  		port {
+> --
+> 2.43.0
+>
+>
 
