@@ -2,126 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1676D606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 18:27:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA319606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 18:28:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dTDmvIme;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=b+1zt9nG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xc8xu9RZ;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NLvQHOGX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
-	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ZEr3Y+dBVJO1xX6M2hvZ6mQ1XzoIJnj3MmmK21yiRIY=; b=dTDmvImeJtWTX6
-	+wYa57QTbm6ejHesjS/c1u3K7moYDU3QMILsJttTD1+IHprAo06tVYQhG2gOvZkCXoPxCb4L3ja3A
-	q8H8fpflHU0IqHH5HY1puOZ80GJkRshrrhUGOvTCDJC/SDrGeMUpCpro1GQGEYfhH/GdP0ImgIHet
-	tbpGD5jWFfVDbN8WlDOxuou5gLGaaHeqQVrHw3vduudXf2y4Sy+2fyiKumiNh3GWxKl2kPkSyyN7c
-	ezsMjq6WtHS19wRv/sOD2nKe2GDsQxrc4PTjKaJvKILqo5Z8xvmwE8cFO7g/gFlhvBZyBqvZ7ji4z
-	TGwHj5NAwEQilvc3qcwQ==;
+	List-Owner; bh=JzcwwnteXtyQ/OBJVEyZD4FIfWLeNGCGyUJobsC9wbI=; b=xc8xu9RZ6MOvjw
+	nRuUlKO2iIxORd71ZQC8TtRXjDeUWvQA8BledEkgGCD40Kj8cP1SD2vsqOYNtSBU7jUVkoR9TQXXt
+	VHFWGT78/YP6Qmy47tvC9Y4HjjcsBRU964Gyw81LClgiP4r8SRhcjeP2gnYtpE//HnJiC+TJh19nv
+	GvTntroS9YagmU8u9IwwzjO/XtVr9qJ7nv0JPHCDZkWxRrXsv3NSIpBGgyHTAH0ElDjUpJY4eyXE5
+	1vUsXjj4gBVBzt4E9jyFuWyt6Yi2QVXdtg9I78Bus5E4dR4W+u2O6u5/d8Lqs6FHWX5sB2cHT7IOD
+	DAi6t+KKDlhuUp57lPQQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xadIF-00000006rbK-1AwC;
-	Mon, 07 Dec 2026 18:18:31 +0000
-Received: from mail-southcentralusazlp170120001.outbound.protection.outlook.com ([2a01:111:f403:c10d::1] helo=SN4PR2101CU001.outbound.protection.outlook.com)
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xadI9-00000006rZQ-3MXj
+	id 1xadRY-00000006uP8-3D9k;
+	Mon, 07 Dec 2026 18:28:08 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xadRT-00000006uMw-3kxW
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 18:18:29 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=y59ibZe0/cohxzS/mAaWWFgzkl6MWMsv283/ykmExT4LgJcxjCzhSyLFnYa0prwkthl60kMpx0pyGl/Zw65tcIlCpRD4Dv9EGRL5JYIPp7d6bHBIIP966iWrCMhcDaib88C42qS7SiEdv0ZEvAT/V087UrQhlBCbg0mVvisR2NsvvmGoQcKHiDZZos76QIjXILEeDoEGXLE4idSRCxk1q01z1DcfKBcOfp9JSB1meF05f3BCnsv5usb0EU2glZyWaaBPRpMsWiiLzRBewdxlsP5qJB2az+RVhPa7Qf1+jWex3gJA1zGkPOwZUD3gXlprQOTpwpbr2ZZEL1NZ214rNA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZEr3Y+dBVJO1xX6M2hvZ6mQ1XzoIJnj3MmmK21yiRIY=;
- b=DKlUR2qhrdsnM35Et59XviTgs+Odr0zvv7OPk7GQQO/utRPyVtUmB9bS7xXohpzE8bfK7F1+dWhGE9bIhTy5/0Y7/nOAS/IxjVSqTeaKUnSOXsZZoup34VOz3OEL8Be2RKAemydqE95cQtz9feAdfd76W0qDPzLkbCEYiOArPEmz28+6Nb9tRH2YpRMGYk4h2dEarTGCbwUjj2ro8XemI9S8excz20/jzKPxFeS6rCmWpyXaWDPNUR3OtWXacGuT09fX66z9UIye7bzzMWO7g9wOm8xFe49TYHIyjuClwCGKYzuV6Gav4otjG757HYVPkO/ZjhpbaXHEPkiLOrytbg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZEr3Y+dBVJO1xX6M2hvZ6mQ1XzoIJnj3MmmK21yiRIY=;
- b=b+1zt9nGmtbmEJfrCmdFjoi2L059Bs32GgEFw4G89ZBZQJL1IOTviEZuCUVh8oUpHefnJvjZ6uFoajiw6K++Jvc6kzC44d+ANoc+Htrm82lVTdPOpE1PotCRMNbXkf0gD7z5iVc9S7DTwneeEKsC+2K26O/rDK2RqyXo6Q4fNC4=
-Received: from MN2PR06CA0025.namprd06.prod.outlook.com (2603:10b6:208:23d::30)
- by DS0PR12MB7605.namprd12.prod.outlook.com (2603:10b6:8:13d::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 18:18:10 +0000
-Received: from BN3PEPF0000B373.namprd21.prod.outlook.com
- (2603:10b6:208:23d:cafe::48) by MN2PR06CA0025.outlook.office365.com
- (2603:10b6:208:23d::30) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 18:18:10 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- BN3PEPF0000B373.mail.protection.outlook.com (10.167.243.170) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.2 via Frontend Transport; Mon, 7 Dec 2026 18:18:09 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 12:18:09 -0600
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 12:18:08 -0600
-Received: from xhdsneeli40.xilinx.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 7 Dec 2026 12:18:04 -0600
-From: Srinivas Neeli <srinivas.neeli@amd.com>
-Date: Mon, 7 Dec 2026 23:47:36 +0530
-Subject: [RFC PATCH net-next 2/4] dt-bindings: net: xlnx,tsn: add TADMA as
- an optional child
+	Mon, 07 Dec 2026 18:28:07 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4BCE21476;
+	Mon,  7 Dec 2026 10:27:58 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6E5F63F632;
+	Mon,  7 Dec 2026 10:27:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796668081; bh=6DGWOAkTpR12favXMdHdBm77R93CQPdW+mUtZrfDEPU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=NLvQHOGXCGRNxhGATb+oAxorJqhTuiL/clqKNLRh1EuR1LKOOw1CEVaJU3NPIcIqQ
+	 WwXpM1EIhprNy6oeWk39b7anBA4G0Pv02neE9WHlLLHyKMLKS89IVwUkHcqV+WoaJn
+	 Xh7CMdhvrkkCVMelmqgak2O8GHrr5KZbT7wLlYIU=
+Message-ID: <c0a7fd51-14e2-44ff-a2b1-64d500a0acc1@arm.com>
+Date: Mon, 7 Dec 2026 18:27:52 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 00/33] iommu: Add iova_to_phys_length() for efficient
+ contiguous range queries
+To: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
+ alikernel-developer@linux.alibaba.com, baolu.lu@linux.intel.com,
+ boris.brezillon@collabora.com, dri-devel@lists.freedesktop.org,
+ dwmw2@infradead.org, iommu@lists.linux.dev, jgg@ziepe.ca, joro@8bytes.org,
+ kevin.tian@intel.com, kvm@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ liviu.dudau@arm.com, maarten.lankhorst@linux.intel.com, mripard@kernel.org,
+ oliver.yang@linux.alibaba.com, robh@kernel.org, shiyu.zsq@linux.alibaba.com,
+ steven.price@arm.com, suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
+ wei.guo.simon@linux.alibaba.com, will@kernel.org, xlpang@linux.alibaba.com
+References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261207-tss_hwonly_vlan_prio_rfc_child-v1-2-a984b1f35bbf@amd.com>
-References: <20261207-tss_hwonly_vlan_prio_rfc_child-v1-0-a984b1f35bbf@amd.com>
-In-Reply-To: <20261207-tss_hwonly_vlan_prio_rfc_child-v1-0-a984b1f35bbf@amd.com>
-To: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
-	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Jamal Hadi Salim
-	<jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, Nagadheeraj Rottela
-	<nagadheeraj.rottela@amd.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "Rob
- Herring" <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, Michal Simek <michal.simek@amd.com>,
-	<neelisrinivas18@gmail.com>
-CC: <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	Srinivas Neeli <srinivas.neeli@amd.com>, <git@amd.com>
-X-Mailer: b4 0.16.0
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF0000B373:EE_|DS0PR12MB7605:EE_
-X-MS-Office365-Filtering-Correlation-Id: cab690e5-619d-4490-3254-08df548e72f1
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|82310400026|7416014|18002099003|22082099003|921020|261028144727099003|56012099006|261026121527099003|261026140227099003|261102123227099003|261021123027099003|261021121427099003|261022075727099003|10067099003|261022105027099003|261009223027099003|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: L197BGHm3jGXWdNsKIcGE26AkWCAnL3L3U615rWs8JS6pToKgkffDv4eEeM1yQd6ZwYz+w8+PM1rPShHLUzCE4uoVa4NacRWIdizXA1o7nTp9vvoF5bc5aPR7rZg138b3aTRBob+RLZQayxDwM3TpfGw7me7dP81FGw5J2812mFVja+GMlH14BFwUETKPjJu7H5FT0P64CfwFRZNc8wmdI5+MW0hU5SZg1A2LgoecuZnDohLn/3smULsn5pQNUsu8MdStovyYxPl7xcRsDJC0WM9KYiMfyu9H0W4hhBF1/Yd4pK3SpFXXeNdEiE4ziO+BLapZi9YYnzd92dR77WM/0lPznMrdkqmLzNpu4Fubgofhq91cCooslhiaT2nj07zw4gCRik5R+UCJv5ReQHmEukTMNiH79H4KoA4W6LFXCSGO/cM7C01wFLceHYdKVEVqpiI8HKvjO3LEyu7ityg7ZOMNe0nmRWZ3SiYFXpXVzb9vG3WrZ2KdsPfrYP78BOQOB9qUqXocb9KdXWJaOLKzOIiDUzcWyoK/3GfS27Ujh0MhsxTfqGJRWHBZKwbVFt9pUfGlS9Z+Wjt2MP62NEbypGOveO+YPgBj3JyCt/8HoqHY3c97hAy0HvYNJ2pe+8Fbd+h6pKUSUIrr9YdQ7a7Yok/i/DJD1145lVQLYhDY9yTvf3e5FynbcV76csHWzLb
-X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(82310400026)(7416014)(18002099003)(22082099003)(921020)(261028144727099003)(56012099006)(261026121527099003)(261026140227099003)(261102123227099003)(261021123027099003)(261021121427099003)(261022075727099003)(10067099003)(261022105027099003)(261009223027099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: M10MdFkBErk0SJOMInIyhHaZGwwbBjV7X2SbYwr3TxkjUDLtNuqUCdvSbWN7WfnrfoaPV+5iwqmcIJwQiLwHs+6pdt6luDEzWfu5ZcYsyzmLZ5C8I406ZYBrfKo/RHygZ3GUunXc9omnhzXkMgCWVZtbWku6bmOt/mDjjjezWVBAFaoy77a1APioWD0LvQVMyMDZNEqYGEhsG0QWoEaBjN2M3aX3VqAFTKUf6MJlDQBc6q+WTTrzzTxfTc3CP8x1A55b36NA7aqHrj5UyxQmFfBYBqR4T9Q+SC6v02at2FwBg4dEguGj1CU70AIfpMBI4R4582Ahzg4vFRcuumaDgds6YfvLrf6Wd/7jVohqihLuCmK0VeScue6pfyJtFKOQawJ3NISkHknRmXbgcjoBCRoAw9F4c15q4P1fFNxC09ZFJ/fZPqTRErlTZaX2C7Ym
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 18:18:09.9980
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: cab690e5-619d-4490-3254-08df548e72f1
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN3PEPF0000B373.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7605
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_101827_063061_8CD8A5EC 
-X-CRM114-Status: GOOD (  19.57  )
-X-Spam-Score: -2.4 (--)
+X-CRM114-CacheID: sfid-20261207_102804_265816_110531D0 
+X-CRM114-Status: GOOD (  25.19  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -132,315 +79,184 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a binding for the Xilinx Time-Aware DMA (TADMA) engine, which
-fetches frames from memory into the TSN endpoint transmit FIFOs on a
-per-stream schedule. Describe its registers, interrupt, clocks and
-synthesized memory capacities in a dedicated schema.
+On 07/12/2026 11:56 am, Guanghui Feng wrote:
+> This series adds a new iommu_domain_ops callback, iova_to_phys_length(),
+> that returns both the physical address and the length of the maximal
+> physically contiguous mapping starting at a given IOVA, bounded by a
+> caller-supplied endpoint. This allows VFIO and iommufd to efficiently
+> traverse large IOVA ranges by actual mapping granularity instead of
+> fixed PAGE_SIZE steps.
+> 
+> The core IOMMU layer accumulates across entries for drivers that only
+> report single-entry lengths, so callers always get the maximal
+> contiguous range from a single call.
 
-Describe the engine as an optional child of the TSN subsystem. The
-subsystem supplies schedule cycle start, schedule change and FIFO
-space signals through the dedicated TADMA interface. Map the child's
-register window through ranges to its assigned AXI base.
+I can't say I'm much of a fan of churning all the drivers with a fiddly 
+interface which only helps one very specific usage, which most of those 
+drivers will never do anyway...
 
-Use xlnx,tadma-output-channel to select a hardware output for each
-TADMA-backed TX queue. Such queues require the subsystem's TADMA
-child. TADMA output numbers are independent of MCDMA channel numbers.
+We already have the pgtable_walk interface in io-pgtable, so why not 
+just generalise that up to the IOMMU API level, and have VFIO accumulate 
+physical ranges with its own callback? Pagetable traversal in general 
+has plenty of potential use-cases - in principle even the exiting 
+read_and_clear_dirty op, except in that case the callback also has to be 
+provided by the pagetable format itself. Plus if you want to make an 
+efficiency argument around reducing the number of IOMMU API calls, then 
+surely having the ability to accumulate multiple physical ranges within 
+a single walk call, without having to restart walking each time, and 
+then make just one combined unmap at the end, is the ultimate?
 
-Signed-off-by: Srinivas Neeli <srinivas.neeli@amd.com>
----
- .../devicetree/bindings/net/xlnx,ta-dma.yaml       |  87 ++++++++++++++++
- .../net/xlnx,tsn-endpoint-ethernet-mac.yaml        | 116 +++++++++++++++++++--
- MAINTAINERS                                        |   1 +
- 3 files changed, 195 insertions(+), 9 deletions(-)
+It would be an op that drivers could optionally implement _instead_ of 
+iova_to_phys (since a generic iova_to_phys implementation based on it 
+would obviously be trivial), so initially you'd only need to bother with 
+the VFIO-relevant drivers, but I could see a complete conversion of all 
+the other "embedded" drivers being of some potential benefit to 
+iommu-dma too.
 
-diff --git a/Documentation/devicetree/bindings/net/xlnx,ta-dma.yaml b/Documentation/devicetree/bindings/net/xlnx,ta-dma.yaml
-new file mode 100644
-index 000000000000..9e67811db0e4
---- /dev/null
-+++ b/Documentation/devicetree/bindings/net/xlnx,ta-dma.yaml
-@@ -0,0 +1,87 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/net/xlnx,ta-dma.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Xilinx TSN endpoint Time-Aware DMA (TADMA) transmit engine
-+
-+maintainers:
-+  - Srinivas Neeli <srinivas.neeli@amd.com>
-+  - Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
-+
-+description: |
-+  The Time-Aware DMA (TADMA) engine is a separately instantiated Xilinx IP
-+  that feeds the transmit path of a Xilinx TSN endpoint. It is connected to
-+  the dedicated TADMA interface of the TSN subsystem, which provides the
-+  schedule cycle start, schedule change and transmit FIFO space signals.
-+  Fetched frames are delivered through hardware queues 0, 1 and 2 into the
-+  endpoint transmit FIFOs.
-+
-+  TADMA fetches frames from memory according to entries programmed in its
-+  Stream Fetch Memory (SFM), supporting per-stream transmit scheduling as
-+  described in IEEE 802.1Q-2022 Annex U.1.3. Each SFM entry references a
-+  stream identifier (SID).
-+
-+  TADMA serves only the TSN endpoint transmit path and provides no DMA
-+  channels to other devices. When present, it is a child of the TSN
-+  subsystem.
-+
-+properties:
-+  compatible:
-+    const: xlnx,ta-dma-1.0
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    items:
-+      - description: Combined frame-fetch, scheduling and DMA error interrupt
-+
-+  interrupt-names:
-+    const: introut
-+
-+  clocks:
-+    items:
-+      - description: DMA clock matching the TSN host TX FIFO clock frequency
-+      - description: 125 MHz clock for internal scheduling timers
-+
-+  clock-names:
-+    items:
-+      - const: dma
-+      - const: rtc
-+
-+  xlnx,num-streams:
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    enum: [8, 16, 32, 64, 128]
-+    description:
-+      Total number of hardware stream identifiers (C_NUM_STREAMS). Each
-+      stream has its own pointer state and ring of Address/Length entries.
-+
-+  xlnx,num-fetch-entries:
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    enum: [8, 16, 32, 64, 128]
-+    description:
-+      Number of schedule entries in each Stream Fetch Memory bank
-+      (C_NUM_FETCH_ENTRIES). Each entry selects a stream identifier and its
-+      fetch parameters. Multiple entries may reference the same stream.
-+
-+  xlnx,num-buffers-per-stream:
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    enum: [8, 16, 32, 64, 128]
-+    description:
-+      Number of Address/Length Memory (ALM) entries per stream
-+      (C_NUM_BUFFERS_PER_STREAM). Each 64-bit entry describes a memory buffer
-+      containing a complete frame or one segment of a frame.
-+
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - clocks
-+  - clock-names
-+  - xlnx,num-streams
-+  - xlnx,num-fetch-entries
-+  - xlnx,num-buffers-per-stream
-+
-+additionalProperties: false
-diff --git a/Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml b/Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml
-index 2fd22bc0d035..920283254e15 100644
---- a/Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml
-+++ b/Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml
-@@ -41,7 +41,10 @@ properties:
-       - const: ref
-       - const: s_axi
- 
--  ranges: true
-+  ranges:
-+    description:
-+      Maps the TSN child register windows into the parent address space.
-+      If a TADMA child is present, include a mapping for its register window.
- 
-   '#address-cells':
-     const: 1
-@@ -66,7 +69,9 @@ patternProperties:
-     unevaluatedProperties: false
-     description:
-       Endpoint MAC sub-node. Provides the host-side data path through the
--      DMA channels described by its dmas / dma-names.
-+      MCDMA channels described by dmas / dma-names. For TADMA-backed transmit
-+      queues, frames are fetched by the TSN subsystem's TADMA child and
-+      delivered through the output selected by xlnx,tadma-output-channel.
-     properties:
-       compatible:
-         const: xlnx,tsn-ep-mac
-@@ -102,11 +107,15 @@ patternProperties:
-           TX queue configuration node that maps IP priority queues to
-           DMA TX channels. The TSN IP supports multiple priority queues for
-           QoS scheduling. Each priority queue must be described exactly
--          once and map to a distinct TX channel listed in dma-names. Two
--          queues must not use the same TX channel. The mapping need not
--          follow the channel numbering. For example, queue0 with
--          xlnx,dma-channel-num set to 5 means priority queue 0 uses tx_chan5
--          for data transfer.
-+          once. A queue served by MCDMA maps to a distinct TX channel listed
-+          in dma-names, and two queues must not use the same TX channel. The
-+          mapping need not follow the channel numbering. For example, queue0
-+          with xlnx,dma-channel-num set to 5 means priority queue 0 uses
-+          tx_chan5 for data transfer.
-+          A TADMA-backed queue selects its hardware output using
-+          xlnx,tadma-output-channel instead and requires an enabled TADMA
-+          child of the TSN subsystem. TADMA output numbers are independent
-+          of MCDMA channel numbers and dma-names.
- 
-         patternProperties:
-           "^queue[0-7]$":
-@@ -118,6 +127,9 @@ patternProperties:
-               xlnx,dma-channel-num property specifies which DMA TX channel
-               (tx_chan0 to tx_chan7) is connected to this queue for
-               transmitting packets.
-+              A TADMA-backed queue uses xlnx,tadma-output-channel instead
-+              of xlnx,dma-channel-num.
-+              Exactly one of these two properties must be present.
-             properties:
-               xlnx,dma-channel-num:
-                 $ref: /schemas/types.yaml#/definitions/uint32
-@@ -127,8 +139,21 @@ patternProperties:
-                 minimum: 0
-                 maximum: 7
- 
--            required:
--              - xlnx,dma-channel-num
-+              xlnx,tadma-output-channel:
-+                $ref: /schemas/types.yaml#/definitions/uint32
-+                description:
-+                  Physical output of the TSN subsystem's TADMA engine.
-+                  Values 0, 1 and 2 select TADMA hardware queues
-+                  0, 1 and 2, respectively. This value is independent of
-+                  Linux TX queue indices, MCDMA channel numbers and TADMA
-+                  stream identifiers.
-+                enum: [0, 1, 2]
-+
-+            oneOf:
-+              - required:
-+                  - xlnx,dma-channel-num
-+              - required:
-+                  - xlnx,tadma-output-channel
- 
-         required:
-           - queue0
-@@ -293,6 +318,13 @@ patternProperties:
- 
-     unevaluatedProperties: false
- 
-+  "^tadma@[0-9a-f]+$":
-+    type: object
-+    $ref: xlnx,ta-dma.yaml#
-+    description:
-+      Optional Time-Aware DMA engine for the endpoint transmit path. Each
-+      TSN subsystem has at most one TADMA engine.
-+
- additionalProperties: false
- 
- required:
-@@ -305,6 +337,20 @@ required:
-   - '#size-cells'
- 
- allOf:
-+  # TADMA output selectors require a TADMA child of the TSN subsystem.
-+  - if:
-+      patternProperties:
-+        "^tadma@[0-9a-f]+$": false
-+    then:
-+      patternProperties:
-+        "^ethernet@[0-9a-f]+$":
-+          properties:
-+            tx-queues-config:
-+              patternProperties:
-+                "^queue[0-7]$":
-+                  properties:
-+                    xlnx,tadma-output-channel: false
-+
-   - if:
-       properties:
-         xlnx,num-priorities:
-@@ -534,3 +580,55 @@ examples:
-             };
-         };
-     };
-+
-+  - |
-+    tsn@80040000 {
-+        compatible = "xlnx,tsn-endpoint-ethernet-mac-3.0";
-+        clocks = <&misc_clk_2>, <&misc_clk_2>, <&misc_clk_1>, <&misc_clk_1>,
-+                 <&misc_clk_3>, <&misc_clk_0>;
-+        clock-names = "gtx", "gtx90", "host_rxfifo", "host_txfifo",
-+                      "ref", "s_axi";
-+        xlnx,num-priorities = <8>;
-+        #address-cells = <1>;
-+        #size-cells = <1>;
-+        ranges = <0x0 0x80040000 0x40000>,
-+                 <0x40000 0x90000000 0x800000>;
-+
-+        ethernet@16000 {
-+            compatible = "xlnx,tsn-ep-mac";
-+            reg = <0x16000 0xa000>;
-+            dmas = <&axi_mcdma_0 0>, <&axi_mcdma_0 1>, <&axi_mcdma_0 2>,
-+                   <&axi_mcdma_0 3>, <&axi_mcdma_0 4>, <&axi_mcdma_0 5>,
-+                   <&axi_mcdma_0 16>, <&axi_mcdma_0 17>, <&axi_mcdma_0 18>,
-+                   <&axi_mcdma_0 19>, <&axi_mcdma_0 20>, <&axi_mcdma_0 21>,
-+                   <&axi_mcdma_0 22>, <&axi_mcdma_0 23>;
-+            dma-names = "tx_chan0", "tx_chan1", "tx_chan2", "tx_chan3",
-+                        "tx_chan4", "tx_chan5",
-+                        "rx_chan0", "rx_chan1", "rx_chan2", "rx_chan3",
-+                        "rx_chan4", "rx_chan5", "rx_chan6", "rx_chan7";
-+
-+            tx-queues-config {
-+                queue0 { xlnx,dma-channel-num = <5>; };
-+                queue1 { xlnx,dma-channel-num = <4>; };
-+                queue2 { xlnx,dma-channel-num = <3>; };
-+                queue3 { xlnx,dma-channel-num = <2>; };
-+                queue4 { xlnx,dma-channel-num = <1>; };
-+                queue5 { xlnx,dma-channel-num = <0>; };
-+                queue6 { xlnx,tadma-output-channel = <0>; };
-+                queue7 { xlnx,tadma-output-channel = <1>; };
-+            };
-+        };
-+
-+        tadma@40000 {
-+            compatible = "xlnx,ta-dma-1.0";
-+            reg = <0x40000 0x800000>;
-+            interrupt-parent = <&intc>;
-+            interrupts = <8 2>;
-+            interrupt-names = "introut";
-+            clocks = <&misc_clk_1>, <&misc_clk_2>;
-+            clock-names = "dma", "rtc";
-+            xlnx,num-streams = <8>;
-+            xlnx,num-fetch-entries = <8>;
-+            xlnx,num-buffers-per-stream = <64>;
-+        };
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index f649391fb0fe..eddb1ff89782 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -30757,6 +30757,7 @@ M:	Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
- M:	Srinivas Neeli <srinivas.neeli@amd.com>
- L:	netdev@vger.kernel.org
- S:	Maintained
-+F:	Documentation/devicetree/bindings/net/xlnx,ta-dma.yaml
- F:	Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml
- F:	drivers/net/dsa/xilinx/
- F:	drivers/net/ethernet/xilinx/tsn/
+Thanks,
+Robin.
 
--- 
-2.43.0
+> Key design decisions per review feedback:
+> - New callback takes an inclusive last_iova endpoint parameter
+> - Errors return PHYS_ADDR_MAX (not 0); iommu_iova_to_phys() wrapper
+>    preserves the legacy 0-on-failure semantic
+> - generic_pt walker stops at physical discontiguity (like unmap)
+> - phys includes intra-granule offset; length measured from iova
+> - iommufd uses batch_add_pfn_num() with u32 segment clamping
+> - cond_resched() in the core accumulation loop
+> - Zero-length from a backend is treated as a driver bug (fail closed)
+> 
+> Patches 01-05: Core API, io-pgtable backends, generic_pt
+> Patches 06-23: Per-driver implementations (18 drivers)
+> Patches 24-28: Caller conversions (vfio, iommufd, selftest, GPU)
+> Patches 29-33: Remove deprecated wrappers and old ops members
+> 
+> Changes from v3:
+> - API now takes last_iova endpoint (per JGG review)
+> - Core accumulates across entries for non-iommupt drivers
+> - generic_pt walk restructured to stop at discontiguity
+> - phys carries intra-granule offset; length accounts for alignment
+> - Added iommu_iova_range_len() helper for safe inclusive range calc
+> - Zero-length backend response fails closed (no PAGE_SIZE fallback)
+> - iommufd reader uses real area endpoint (iopt_area_index_to_iova_last)
+> - iommufd reader normalizes PA by page_offset after translation
+> - VFIO replay paths converted (no more open-coded merge loops)
+> - iopt_get_phys() converted to single-call
+> - arm-smmu hardware path reports SZ_4K remaining (not PAGE_SIZE)
+> - mtk_iommu_v1 checks F_DESC_VALID before PA extraction
+> - KUnit tests added (unaligned/discontig/clamp/unmapped)
+> - IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST config split from IOMMUFD_TEST
+> - generic_pt scan bounded by last_iova (endpoint early-stop)
+> - BCM2712 top-level leaf no longer triggers false assertion
+> - Legacy ops fallback in first commit for bisectability
+> - commit messages updated to match actual implementation
+> 
+> Changes from v2:
+> - generic_pt accumulates contiguous entries (per JGG)
+> - vfio/iommufd split into independent patches
+> - iommufd selftest, io-pgtable selftests, panfrost/panthor added
+> - Old iova_to_phys removal patches appended (29-32)
+> 
+> Changes from v1:
+> - Error return changed from 0 to PHYS_ADDR_MAX
+> - Invalid domain detection via ops (not domain->type)
+> - iommu_iova_to_phys() becomes thin wrapper
+> - generic_pt uses log2_to_int()
+> - One patch per driver
+> 
+> Test results (7.4.0-rc5+, x86_64, Intel VT-d):
+> - KUnit iommufd_iova_to_phys_length: 4/4 pass
+> - iommufd selftest: 246/246 pass (241 pass, 5 skip)
+> - iommufd_fail_nth: 8/8 pass (fault injection active)
+> - dmesg WARNING/BUG from IOMMU: 0
+> - lockdep violations (PROVE_LOCKING=y): 0
+> - checkpatch --strict: 0 errors, 0 warnings
+> 
+> Link: https://lore.kernel.org/all/20260603151804.1963871-1-guanghuifeng@linux.alibaba.com/
+> 
+> Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+> 
+> Guanghui Feng (33):
+>    iommu: introduce iova_to_phys_length in iommu_domain_ops
+>    iommu/io-pgtable-arm: add iova_to_phys_length in io_pgtable_ops
+>    iommu/io-pgtable-arm-v7s: add iova_to_phys_length in io_pgtable_ops
+>    iommu/io-pgtable-dart: add iova_to_phys_length in io_pgtable_ops
+>    iommu/generic_pt: implement iova_to_phys_length
+>    iommu/arm-smmu-v3: implement iova_to_phys_length
+>    iommu/arm-smmu: implement iova_to_phys_length
+>    iommu/qcom_iommu: implement iova_to_phys_length
+>    iommu/apple-dart: implement iova_to_phys_length
+>    iommu/ipmmu-vmsa: implement iova_to_phys_length
+>    iommu/mtk_iommu: implement iova_to_phys_length
+>    iommu/exynos: implement iova_to_phys_length
+>    iommu/fsl_pamu: implement iova_to_phys_length
+>    iommu/msm: implement iova_to_phys_length
+>    iommu/mtk_v1: implement iova_to_phys_length
+>    iommu/omap: implement iova_to_phys_length
+>    iommu/rockchip: implement iova_to_phys_length
+>    iommu/s390: implement iova_to_phys_length
+>    iommu/sprd: implement iova_to_phys_length
+>    iommu/sun50i: implement iova_to_phys_length
+>    iommu/tegra-smmu: implement iova_to_phys_length
+>    iommu/virtio: implement iova_to_phys_length
+>    iommu/vsi-iommu: implement iova_to_phys_length
+>    vfio: use iova_to_phys_length for efficient unmap and replay
+>    iommufd: use iova_to_phys_length for efficient unmap and phys lookup
+>    iommufd/selftest: add kunit tests for iommu_iova_to_phys_length
+>    drm/panfrost: switch to iova_to_phys_length
+>    drm/panthor: switch to iova_to_phys_length
+>    iommu/io-pgtable: selftests switch to iova_to_phys_length
+>    iommu/io-pgtable-arm: remove deprecated iova_to_phys wrapper
+>    iommu/io-pgtable-arm-v7s: remove deprecated iova_to_phys wrapper
+>    iommu/io-pgtable-dart: remove deprecated iova_to_phys wrapper
+>    iommu: remove iova_to_phys from domain_ops and io_pgtable_ops
+> 
+>   drivers/gpu/drm/panfrost/panfrost_mmu.c       |   4 +-
+>   drivers/gpu/drm/panthor/panthor_mmu.c         |   7 +-
+>   drivers/iommu/apple-dart.c                    |  24 +-
+>   drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c   |   9 +-
+>   .../iommu/arm/arm-smmu/arm-smmu-qcom-debug.c  |   4 +-
+>   drivers/iommu/arm/arm-smmu/arm-smmu.c         |  38 ++-
+>   drivers/iommu/arm/arm-smmu/qcom_iommu.c       |  12 +-
+>   drivers/iommu/exynos-iommu.c                  |  27 +-
+>   drivers/iommu/fsl_pamu_domain.c               |  30 ++-
+>   drivers/iommu/generic_pt/iommu_pt.h           | 128 +++++++--
+>   drivers/iommu/io-pgtable-arm-selftests.c      |  22 +-
+>   drivers/iommu/io-pgtable-arm-v7s.c            |  40 ++-
+>   drivers/iommu/io-pgtable-arm.c                |  26 +-
+>   drivers/iommu/io-pgtable-dart.c               |  25 +-
+>   drivers/iommu/iommu.c                         | 128 ++++++++-
+>   drivers/iommu/iommufd/Kconfig                 |  13 +
+>   drivers/iommu/iommufd/io_pagetable.c          |  51 ++--
+>   drivers/iommu/iommufd/pages.c                 | 242 ++++++++++++++----
+>   drivers/iommu/iommufd/selftest.c              | 183 ++++++++++++-
+>   drivers/iommu/ipmmu-vmsa.c                    |  11 +-
+>   drivers/iommu/msm_iommu.c                     |  33 ++-
+>   drivers/iommu/mtk_iommu.c                     |  26 +-
+>   drivers/iommu/mtk_iommu_v1.c                  |  23 +-
+>   drivers/iommu/omap-iommu.c                    |  44 +++-
+>   drivers/iommu/rockchip-iommu.c                |  19 +-
+>   drivers/iommu/s390-iommu.c                    |  31 ++-
+>   drivers/iommu/sprd-iommu.c                    |  27 +-
+>   drivers/iommu/sun50i-iommu.c                  |  26 +-
+>   drivers/iommu/tegra-smmu.c                    |  22 +-
+>   drivers/iommu/virtio-iommu.c                  |  19 +-
+>   drivers/iommu/vsi-iommu.c                     |  26 +-
+>   drivers/vfio/vfio_iommu_type1.c               | 109 +++++---
+>   include/linux/generic_pt/iommu.h              |  13 +-
+>   include/linux/io-pgtable.h                    |  16 +-
+>   include/linux/iommu.h                         |  58 ++++-
+>   35 files changed, 1218 insertions(+), 298 deletions(-)
+> 
+> 
+> base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
 
 
