@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13406606A685
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 17:57:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5433B606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 17:57:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TbSlEdjs;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ZjMFFuL8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SFdWArNY;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=n9S4sY70
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,39 +14,39 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:To:From:Reply-To:Content-Type:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Tb8/j8q/QrZEFM8cvkUXtf7Y3ykPTLl/onEZ1/JGM7s=; b=TbSlEdjsEVDWwq0+m6geRtYdPF
-	JmiT5NFZF9iDZ0czDa3dc58KpGS1RmU/wCYFbVdFGEgOLvMyFD5oCAHmtDgXzu14lCtolmx2jgnPI
-	zRNZUi9+HYv9GJCIcKmtox5H9zWylY0AeI/SgHa2gQzwPeG3wX4H5/O3jDkvLb4bdjPcKRXL80++R
-	uiIJk4ocJrsQ4Rl8U/T2K38zTW3injioFpilIhqKvR24tweMtet4pkyCo2khNvQv4woShXPmdjndb
-	HF91DAVrifrkrPaJkR2p5IuxR532gFZBY/LENVuAfhNICuUD2sdGuq9sROCrR3tw6PggcP1YkcQ29
-	qj37ycdw==;
+	bh=hsv9/Hkwy2wHBD7iqg+tCZItgLrmsUsCsJhxi6KCPqc=; b=SFdWArNY5BRoVLNfO0siXseyjH
+	kh/4peuJoGdZOVzGV7rM8FPgIgS0iLdwWk5XqFQ0leK6sZPDy3B+IAS3bjt3CUFib5hctKoY3t6fq
+	jZIVOYzhpUlGQCwMDsINUjZ0TIIWznUX18TLGCNjWKRWeb0wvxwVdI/0eGL0kSuF/eKTCNZPHOuu1
+	8o3Pn0hw1qyjMyV0koyfMlPbLKEOyQWBTwy3U/Vq0wvHU1QbscEG6K0+p5ziz/QS5Fvcf1IYAqics
+	c2a5SvKWb3xMB+kHaD4KE57zoHuCaHr3G/92hrvLVR8MMvz+ztcxe3WRAAlxGzi7K689lqKmqktE0
+	6skgr4nQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xacxf-00000006ngH-0oAR;
-	Mon, 07 Dec 2026 17:57:15 +0000
+	id 1xacxk-00000006njM-1VHB;
+	Mon, 07 Dec 2026 17:57:20 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xacxb-00000006nfD-1BZv
+	id 1xacxe-00000006nfw-2OQB
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 17:57:13 +0000
+	Mon, 07 Dec 2026 17:57:15 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5C4AA1477;
-	Mon,  7 Dec 2026 09:57:07 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4477A14BF;
+	Mon,  7 Dec 2026 09:57:11 -0800 (PST)
 Received: from e137867.arm.com (unknown [10.57.32.51])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id C08943F7B4;
-	Mon,  7 Dec 2026 09:57:06 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 795743F7B4;
+	Mon,  7 Dec 2026 09:57:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796666230; bh=u+F58p0rCOGhhfJt6K4YiWH3gagOet+9tcd/4JLOTPc=;
+	t=1796666234; bh=+8AJLaN4hEbDHKe7YbM2V5F6ROVxrBzyHA2bJ+nr+8E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=ZjMFFuL8bwxKrW/kHf7foDqnvGE/na8KXwG0X9AuzoGvtj3jxjitnZ+o3/bnRMrt+
-	 09RY+K+AJpCqhvstvC47hvIkdYE2Ct/xF2eGj/DHwtqPxnR6IP6fCjKE7+cRW7eCA5
-	 wxsj4oqn3XzvZqWSX9XTOo2n6UdlTuuNvkj6IV9Y=
+	b=n9S4sY70ubW+h+fEMqBNmULQt23aGyzjSe45MaHBkrEGktNOJbYww1ZicpeFrxeDr
+	 N6Gmxw8J8R5ZPyOsQeBSpJP9E1/6fEKxNT3Vky5aUIchR9YIIyXEUsxTOgp5RKH5SB
+	 LicrzQAKJ6Kkebjh30z1QREh1oaxggbcqFSss8ek=
 From: Ada Couprie Diaz <ada.coupriediaz@arm.com>
 To: linux-arm-kernel@lists.infradead.org,
 	Will Deacon <will@kernel.org>
-Subject: [PATCH v2 1/4] arm64: sysreg: generate TPIDR, SP and DAIF encodings
-Date: Mon,  7 Dec 2026 17:56:48 +0000
-Message-ID: <20261207175651.254449-2-ada.coupriediaz@arm.com>
+Subject: [PATCH v2 2/4] arm64: insn: fix system register inconsistencies
+Date: Mon,  7 Dec 2026 17:56:49 +0000
+Message-ID: <20261207175651.254449-3-ada.coupriediaz@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207175651.254449-1-ada.coupriediaz@arm.com>
 References: <20261207175651.254449-1-ada.coupriediaz@arm.com>
@@ -54,9 +54,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_095711_405178_15AEE1A5 
-X-CRM114-Status: UNSURE (   9.31  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261207_095714_695788_C4D485C0 
+X-CRM114-Status: GOOD (  10.32  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -76,144 +75,79 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Introduce missing SYS_DAIF and SYS_SP_EL0 encodings in preparation
-for a future commit.
-While we are here, replace SYS_SP_EL{1,2} manual encodings with
-automatically generated ones.
+Two registers in `enum aarch64_insn_special_register` are defined
+incorrectly :
+ - SPSR_IRQ is named SPSR_I*N*Q
+ - SP_EL2's encoding is incorrect and does not correspond to any register
 
-As the future commit will make use of SYS_TPIDR_EL{1,2} encodings,
-replace their and related registers manual encodings with
-automatically generated ones as well.
+Fix those issues and re-order the registers by value.
+Update `enum aarch64_insn_system_register` values and order to be in line
+with `enum aarch64_insn_special_register`, so that we can make
+`aarch64_insn_gen_mrs()` use the same mask as
+`aarch64_insn_extract_system_reg()` while we're here.
 
-Clean up manual `SYS_CONTEXTIDR_EL2` definition, as it was already
-generated.
+This does not change the behaviour, as `aarch64_insn_get_mrs_value()`
+already encoded bit 20 being set, even though it is technically part
+of the system register encoding.
 
 Signed-off-by: Ada Couprie Diaz <ada.coupriediaz@arm.com>
 Reviewed-by: Vladimir Murzin <vladimir.murzin@arm.com>
-Reviewed-by: Mark Brown <broonie@kernel.org>
 ---
- arch/arm64/include/asm/sysreg.h |  8 -------
- arch/arm64/tools/sysreg         | 37 +++++++++++++++++++++++++++++++++
- 2 files changed, 37 insertions(+), 8 deletions(-)
+ arch/arm64/include/asm/insn.h | 12 ++++++------
+ arch/arm64/lib/insn.c         |  2 +-
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/arch/arm64/include/asm/sysreg.h b/arch/arm64/include/asm/sysreg.h
-index 42d7415c782b..05e39dd8826d 100644
---- a/arch/arm64/include/asm/sysreg.h
-+++ b/arch/arm64/include/asm/sysreg.h
-@@ -421,10 +421,6 @@
- #define SYS_PMUSERENR_EL0		sys_reg(3, 3, 9, 14, 0)
- #define SYS_PMOVSSET_EL0		sys_reg(3, 3, 9, 14, 3)
+diff --git a/arch/arm64/include/asm/insn.h b/arch/arm64/include/asm/insn.h
+index 1ce75a442638..5ca8e1d4a164 100644
+--- a/arch/arm64/include/asm/insn.h
++++ b/arch/arm64/include/asm/insn.h
+@@ -118,27 +118,27 @@ enum aarch64_insn_special_register {
+ 	AARCH64_INSN_SPCLREG_SP_EL0	= 0xC208,
+ 	AARCH64_INSN_SPCLREG_SPSEL	= 0xC210,
+ 	AARCH64_INSN_SPCLREG_CURRENTEL	= 0xC212,
+-	AARCH64_INSN_SPCLREG_DAIF	= 0xDA11,
+ 	AARCH64_INSN_SPCLREG_NZCV	= 0xDA10,
++	AARCH64_INSN_SPCLREG_DAIF	= 0xDA11,
+ 	AARCH64_INSN_SPCLREG_FPCR	= 0xDA20,
+ 	AARCH64_INSN_SPCLREG_DSPSR_EL0	= 0xDA28,
+ 	AARCH64_INSN_SPCLREG_DLR_EL0	= 0xDA29,
+ 	AARCH64_INSN_SPCLREG_SPSR_EL2	= 0xE200,
+ 	AARCH64_INSN_SPCLREG_ELR_EL2	= 0xE201,
+ 	AARCH64_INSN_SPCLREG_SP_EL1	= 0xE208,
+-	AARCH64_INSN_SPCLREG_SPSR_INQ	= 0xE218,
++	AARCH64_INSN_SPCLREG_SPSR_IRQ	= 0xE218,
+ 	AARCH64_INSN_SPCLREG_SPSR_ABT	= 0xE219,
+ 	AARCH64_INSN_SPCLREG_SPSR_UND	= 0xE21A,
+ 	AARCH64_INSN_SPCLREG_SPSR_FIQ	= 0xE21B,
+ 	AARCH64_INSN_SPCLREG_SPSR_EL3	= 0xF200,
+ 	AARCH64_INSN_SPCLREG_ELR_EL3	= 0xF201,
+-	AARCH64_INSN_SPCLREG_SP_EL2	= 0xF210
++	AARCH64_INSN_SPCLREG_SP_EL2	= 0xF208,
+ };
  
--#define SYS_TPIDR_EL0			sys_reg(3, 3, 13, 0, 2)
--#define SYS_TPIDRRO_EL0			sys_reg(3, 3, 13, 0, 3)
--#define SYS_TPIDR2_EL0			sys_reg(3, 3, 13, 0, 5)
--
- #define SYS_SCXTNUM_EL0			sys_reg(3, 3, 13, 0, 7)
+ enum aarch64_insn_system_register {
+-	AARCH64_INSN_SYSREG_TPIDR_EL1	= 0x4684,
+-	AARCH64_INSN_SYSREG_TPIDR_EL2	= 0x6682,
+-	AARCH64_INSN_SYSREG_SP_EL0	= 0x4208,
++	AARCH64_INSN_SYSREG_SP_EL0	= 0xC208,
++	AARCH64_INSN_SYSREG_TPIDR_EL1	= 0xC684,
++	AARCH64_INSN_SYSREG_TPIDR_EL2	= 0xE682,
+ };
  
- /* Definitions for system register interface to AMU for ARMv8.4 onwards */
-@@ -522,7 +518,6 @@
+ enum aarch64_insn_variant {
+diff --git a/arch/arm64/lib/insn.c b/arch/arm64/lib/insn.c
+index e70ac0238515..65b951e57dab 100644
+--- a/arch/arm64/lib/insn.c
++++ b/arch/arm64/lib/insn.c
+@@ -1624,7 +1624,7 @@ u32 aarch64_insn_gen_mrs(enum aarch64_insn_register result,
+ {
+ 	u32 insn = aarch64_insn_get_mrs_value();
  
- #define SYS_HAFGRTR_EL2			sys_reg(3, 4, 3, 1, 6)
- #define SYS_ELR_EL2			sys_reg(3, 4, 4, 0, 1)
--#define SYS_SP_EL1			sys_reg(3, 4, 4, 1, 0)
- #define SYS_SPSR_irq			sys_reg(3, 4, 4, 3, 0)
- #define SYS_SPSR_abt			sys_reg(3, 4, 4, 3, 1)
- #define SYS_SPSR_und			sys_reg(3, 4, 4, 3, 2)
-@@ -582,8 +577,6 @@
- #define SYS_ICH_LR14_EL2		__SYS__LR8_EL2(6)
- #define SYS_ICH_LR15_EL2		__SYS__LR8_EL2(7)
- 
--#define SYS_CONTEXTIDR_EL2		sys_reg(3, 4, 13, 0, 1)
--#define SYS_TPIDR_EL2			sys_reg(3, 4, 13, 0, 2)
- #define SYS_SCXTNUM_EL2			sys_reg(3, 4, 13, 0, 7)
- 
- #define __AMEV_op2(m)			(m & 0x7)
-@@ -624,7 +617,6 @@
- #define SYS_CNTV_CTL_EL02		sys_reg(3, 5, 14, 3, 1)
- #define SYS_CNTV_CVAL_EL02		sys_reg(3, 5, 14, 3, 2)
- 
--#define SYS_SP_EL2			sys_reg(3, 6,  4, 1, 0)
- 
- /* AT instructions */
- #define AT_Op0 1
-diff --git a/arch/arm64/tools/sysreg b/arch/arm64/tools/sysreg
-index 7ea8c6709254..4cff85019ba2 100644
---- a/arch/arm64/tools/sysreg
-+++ b/arch/arm64/tools/sysreg
-@@ -3001,6 +3001,10 @@ Res0	4:1
- Field	0	PCRSEL
- EndSysreg
- 
-+Sysreg	SP_EL0	3	0	4	1	0
-+Field	63:0	SP
-+EndSysreg
-+
- Sysreg	ALLINT	3	0	4	3	0
- Res0	63:14
- Field	13	ALLINT
-@@ -3854,6 +3858,15 @@ Sysreg	GCSPR_EL0	3	3	2	5	1
- Fields	GCSPR_ELx
- EndSysreg
- 
-+Sysreg	DAIF	3	3	4	2	1
-+Res0	63:10
-+Field	9	D
-+Field	8	A
-+Field	7	I
-+Field	6	F
-+Res0	5:0
-+EndSysreg
-+
- Sysreg	SVCR	3	3	4	2	2
- Res0	63:2
- Field	1	ZA
-@@ -3928,6 +3941,22 @@ UnsignedEnum	2:0	F8S1
- EndEnum
- EndSysreg
- 
-+Sysreg	TPIDR_EL0	3	3	13	0	2
-+Field	63:0	ThreadID
-+EndSysreg
-+
-+Sysreg	TPIDRRO_EL0	3	3	13	0	3
-+Field	63:0	ThreadID
-+EndSysreg
-+
-+Sysreg	TPIDR2_EL0	3	3	13	0	5
-+Field	63:0	ThreadID
-+EndSysreg
-+
-+Sysreg	SP_EL1	3	4	4	1	0
-+Field	63:0	SP
-+EndSysreg
-+
- Sysreg	SCTLR_EL2	3	4	1	0	0
- Field	63	TIDCP
- Field	62	SPINTMASK
-@@ -5468,6 +5497,10 @@ Sysreg	CONTEXTIDR_EL2	3	4	13	0	1
- Fields	CONTEXTIDR_ELx
- EndSysreg
- 
-+Sysreg	TPIDR_EL2	3	4	13	0	2
-+Field	63:0	ThreadID
-+EndSysreg
-+
- Sysreg	CNTPOFF_EL2	3	4	14	0	6
- Field	63:0	PhysicalOffset
- EndSysreg
-@@ -5508,6 +5541,10 @@ Sysreg	CONTEXTIDR_EL12	3	5	13	0	1
- Mapping	CONTEXTIDR_EL1
- EndSysreg
- 
-+Sysreg	SP_EL2	3	6	4	1	0
-+Field	63:0	SP
-+EndSysreg
-+
- SysregFields TTBRx_EL1
- Field	63:48	ASID
- Field	47:1	BADDR
-
-base-commit: 9d3009259f0aa0fe2179f5e09c9c6fc5e4560a0d
+-	insn &= ~GENMASK(19, 0);
++	insn &= ~GENMASK(20, 5);
+ 	insn |= sysreg << 5;
+ 	return aarch64_insn_encode_register(AARCH64_INSN_REGTYPE_RT,
+ 					    insn, result);
 -- 
 2.43.0
 
