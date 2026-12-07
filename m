@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5134606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 13:11:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E3DC606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 13:11:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i796M0jH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BSgaqi/p
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uUAdK2jn;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+dhkuAv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:Content-Type:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Ahhp2Cx3KXfo3sa1uXGBOKUStVpblelH8VJMs9eDzFc=; b=i796M0jHKmfeKZ
-	5X4c1Szff9O9ogAOTyajPcUM5PCOfxFyl/6u8o2v9thIXLukPSzMRgXQLKH/ssci9eyjL+H6+hdDb
-	OrPSdN2h4cKeA3hTvOPrB53xT0Kd2oX/N01z411cXSPczMyUoDrna/3liFAiuOqOKpBO12OYLkvJZ
-	+VG+weeIxYSqlRJkqJhAa7hq1VKkdaay0/D40qHr/qwh+29PWjHX5ukJGpaLUNUaAjvxtWn8/XM+2
-	h+La5/uZ//eHnqPCMGguW1dpmJ7KtuzIy8uYd1axrch0SINuZ+jXZFRnyF3Q78f+IsIef0ZRRDqRJ
-	l9t5ddl6g455TLJat0lg==;
+	List-Owner; bh=TTwXDEl3Y2i5WhdDyiVoQKzo1SYOCK/J8E3GrznBoMk=; b=uUAdK2jnksjNG5
+	m/rd3gvzKIfAdwcgI3dLaNOiX4IbVPJWGmHjAfSDg4UAv7NL4f5oQSkQ/p83dx2Xgm6wZzTyt5yys
+	8lxHhI6uD6H19DVRSZixCZG2VVeXoWkIA/RJ6lGkUm8CGpTyxArKHZaPopWxkvl9XpNwgYeHFl7F1
+	cxSqK2tsBs6Nof3/SlR9bDdSQKt8Q16hrhc7GOhVX8g8yOkDjd5zSILwwQAd6qEsNIQHevr0uUv5w
+	vmx/dl5Ami2EP0r1UxR9h064Z6/Ki+Ccm6s5lHjdM1zAQvD0gakR/AWYp4JMuT3+g3s0nyCIG0rVU
+	raixKcGJlHAr9mdGc8zQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYVG-00000005kqr-0HQF;
-	Mon, 07 Dec 2026 13:11:38 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xaYVK-00000005ku1-0i9F;
+	Mon, 07 Dec 2026 13:11:42 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYVC-00000005koY-2KqS
+	id 1xaYVF-00000005kq2-2Xt9
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 13:11:34 +0000
+	Mon, 07 Dec 2026 13:11:37 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 19FFC412EF;
-	Mon,  7 Dec 2026 13:11:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 666651F00A1F;
-	Mon,  7 Dec 2026 13:11:33 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1227761182;
+	Mon,  7 Dec 2026 13:11:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34BCC1F00A11;
+	Mon,  7 Dec 2026 13:11:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796649094;
-	bh=Ahhp2Cx3KXfo3sa1uXGBOKUStVpblelH8VJMs9eDzFc=;
+	s=k20260515; t=1796649096;
+	bh=TTwXDEl3Y2i5WhdDyiVoQKzo1SYOCK/J8E3GrznBoMk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BSgaqi/pLtJcZ8iONRWgi3grOuiKWHzV+2+X0vhUYLXzqLuMM71f7A1NJWIChumkR
-	 zDI1bw5hvyOsc+pthrclufTm5sLebGzXgQH3o6DHcWO1VaAv8/auIM/FDv98qz2tW7
-	 1xzO3daOA5tAlrTErMrTV0WXPT562jZb0fhLI5Gp22v9iaWB5f024XwWOajq+ELccm
-	 3PkD4wkS+TvKJhGqZ3ROAGhs1tH6KCiJ8ckqc6RHs2Js+c54H+EXNofyV3FZ0zQ03G
-	 2Mhm6ON2Ko+7cjkaS8ENcUJ67Xgn0NxGecEXVBDu1pjHtwUsEBhaNvqwoEmqkHWIjF
-	 WVwKURTDWL5FQ==
+	b=T+dhkuAvLgtnjwZYbTXx7d/HHfHcLRub0jrhr76K9jR8avLMvw3OH+4UQokzv9iaL
+	 HXyfHvD2oeOWSxSIPo4ba/J2kmn+9YnARBE8/uA2Y9y3HBtpoPCBp5kTv6J4EjTdBL
+	 tKJyQ1nawFvImtiq8lcI6FMJxtFgwPFFdrTyCLxcv+t6ZcuscXew5A33jammFi/arW
+	 JNuqrYsOAxKuVO5iJLdp7o7oEfA7ZBiYyL1ygrNXrv7DqBICnzOsq4SepDczsL2qds
+	 PoJgzTz/vZ/gUrMH4w0s9akBbavutvznTVN7cWb2NXdaRmtukS4APmVU/Owgp0ig+1
+	 iq1RPvCvhanlg==
 From: Thierry Reding <thierry.reding@kernel.org>
 To: arm@kernel.org,
 	soc@kernel.org
@@ -50,9 +50,9 @@ Cc: Thierry Reding <thierry.reding@kernel.org>,
 	Jon Hunter <jonathanh@nvidia.com>,
 	linux-tegra@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: [GIT PULL 5/7] ARM: tegra: Device tree changes for v7.5-rc1
-Date: Mon,  7 Dec 2026 14:11:16 +0100
-Message-ID: <20261207131120.1407443-5-thierry.reding@kernel.org>
+Subject: [GIT PULL 6/7] arm64: tegra: Changes for v7.5-rc1
+Date: Mon,  7 Dec 2026 14:11:17 +0100
+Message-ID: <20261207131120.1407443-6-thierry.reding@kernel.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261207131120.1407443-1-thierry.reding@kernel.org>
 References: <20261207131120.1407443-1-thierry.reding@kernel.org>
@@ -88,25 +88,25 @@ The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
 are available in the Git repository at:
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/tegra/linux.git tags/tegra-for-7.5-arm-dt
+  git://git.kernel.org/pub/scm/linux/kernel/git/tegra/linux.git tags/tegra-for-7.5-arm64-dt
 
-for you to fetch changes up to 9815c9492497d24040eee06aad40cc4c10746cd8:
+for you to fetch changes up to db88ac9ed4ef45e35b1868b35ea5faca4a6d073c:
 
-  ARM: tegra: nyan: Enable the 32 kHz clock for the Wi-Fi module (2026-12-07 02:24:30 +0100)
+  arm64: tegra: Enable and mark the Tegra264 GPU PCIe controller as ATS supported (2026-12-07 00:35:48 +0100)
 
 Thanks,
 Thierry
 
 ----------------------------------------------------------------
-ARM: tegra: Device tree changes for v7.5-rc1
+arm64: tegra: Changes for v7.5-rc1
 
-This contains a single fix for Wi-Fi/Bluetooth probing issues on Nyan
-boards.
+Contains two changes that enable the integrated GPU on Tegra264.
 
 ----------------------------------------------------------------
-Volodymyr Chapman (1):
-      ARM: tegra: nyan: Enable the 32 kHz clock for the Wi-Fi module
+Mikko Perttunen (2):
+      arm64: tegra: Add node for the GB10B GPU on Tegra264
+      arm64: tegra: Enable and mark the Tegra264 GPU PCIe controller as ATS supported
 
- arch/arm/boot/dts/nvidia/tegra124-nyan.dtsi | 3 +++
- 1 file changed, 3 insertions(+)
+ arch/arm64/boot/dts/nvidia/tegra264.dtsi | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
