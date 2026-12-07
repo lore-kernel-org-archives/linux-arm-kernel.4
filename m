@@ -2,111 +2,142 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4CB4606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 16:53:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D07606A321
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 16:55:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=igfKRjyu;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aqW5MAoN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m0A7ruUw;
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OkMag5is
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=kf+whrGS1OySNbZlAgVOaeIhy0JSDvx3pu2GOWHyzO0=; b=igfKRjyu6xg/LK
-	8UjUtg8iAY2tKX98VER3Ch3RaNhVEAjene0pKPUp09PPXW8+rGDACnbJwgZGauGQlFsXFg4BNteI9
-	bvp7bK/2kA2jpwzkKsDNJdXlRi8qSGCgBYgmO/nBzdfAXwALortDzYwOXQkrJEICn74ZeNqwFMqdg
-	JVBZ52SgsFYVQ5qLTVljPQbxcoVJySxFb2q6i5VmwpsT3L6XqLNaVfMXxppHEUYJ+Cl3vIFjpx/Ds
-	X4R9xkDHP+wulQI2J8D+6lTI0DzAn/GSa5DrsKr0Eja75f9vsQm2cmT6eykTz3wSCIhokhLHpoLU6
-	66PpW3X2uEMPY4ODF04A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=fpGIo0XpPgDJVBbXADbJ4jn30cYSvFSONkDChvBo+i0=; b=m0A7ruUwU6USvmkYISaT+W/B7T
+	uVlL+3iPdlEJVCTax+1o7kn7UTgeUb0tL8aJmz1e7xr5aaHfA4v+ALP32VH8iYs5VYSJLXwwY+IJQ
+	cp6CbJkVqVzxGalkJjaSP3eGiksjmsU+8jK9jwH35tMZzpKNhRxlIWgroySHuKEBOeMdIYYULuSgt
+	9yhndUEtNUav35ztjK/okpF5ZiIITUYx5SSvwYiSlQKMNJ4NapL78l5BRlV0bY9nSp1/YAgl3dKN0
+	W6R4kvc72maCNCuy4ag9Ed90Z/eHW0o4fSz8qf65hkOrOq8ojVrHSplPc9bwR/5hayeiBec4zcD1r
+	QlS1Cf+A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabxt-00000006XXj-1iyR;
-	Mon, 07 Dec 2026 16:53:25 +0000
-Received: from mail-ed1-x533.google.com ([2a00:1450:4864:20::533])
+	id 1xabzp-00000006YVf-1Ad5;
+	Mon, 07 Dec 2026 16:55:25 +0000
+Received: from mail-eastus2azlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c110::3] helo=BN8PR05CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabxl-00000006XQc-43KT
+	id 1xabzn-00000006YV5-0xpl
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 16:53:19 +0000
-Received: by mail-ed1-x533.google.com with SMTP id 4fb4d7f45d1cf-6b88d143160so3885528a12.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 08:53:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796662395; x=1797267195; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kf+whrGS1OySNbZlAgVOaeIhy0JSDvx3pu2GOWHyzO0=;
-        b=aqW5MAoNi1THQjAwIdUyi0W+YmC5baqlzVa0Z5Jeadqz6UIaE/tb2Sn8NyCPlyEsBM
-         W2eMBcbA8lgG8GsoecTT81zyevndCDsyzoWGy51wi1Qio9Rwv2JOvzHjySRMltBRs+Jm
-         aHD09LJtc8Hvp9YTWnKTAU830WEt4G0GrAZaX00lihpW0aTj7182eHQTTvmkqHKzvFLN
-         iaQTXQfKJ6TmJuLMiYephRD/uc3jPX4IjWkKRlpvkptfOKHAla8xRK8hh3Iba08B6HE6
-         xr/VL5OIDKTZAARGqekw+bjzHRxYwJNVPQqoc6LYYkMoGFTP+WIfZu7SSRV3cyXKd/1j
-         dZCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796662395; x=1797267195;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kf+whrGS1OySNbZlAgVOaeIhy0JSDvx3pu2GOWHyzO0=;
-        b=CtxhN8OG4JVHOZ2JPi3Is3e/wWUeaGQIh8Wh2FNes8g1AvSImVeo/38cCI/cROn3eN
-         Y4oGxZRbtLkazHZWZ/TOVBW3cXaIrXCfki3r0vXZ/87sWab2kE8dz60alj1U3dPMDKfj
-         3pAGyTNN0dSkMKEK2FYJ7R6x1MNWeG/XPXdffbaW7hBwxVaDetB36dXZ1Pfws2gigEFC
-         AwYFcHXfp/UAWuP4hO+8wob111uOEsXxnQc6RjKBJpRRUCZ5TkxZxlBfHHsSJ2vFtlNu
-         61e9rb0q09+mOHjBhzgg4qMAdQhg8TQTwBd9UJ31l/EtQefzRKqVrpAVxAcus/TcJPOz
-         FBkA==
-X-Forwarded-Encrypted: i=1; AL+hErEgjntNxZM7h4L2ib1oKWO4pM1V6h6WlUY4275l7O0eIDqmpEIkU2hZXiWl6nuIzjpUI0bniTJS0dLNBjBfBmc4@lists.infradead.org
-X-Gm-Message-State: AB4q+uEM9tzSOLSuRap13SMxf7s7F0jrjbDJ/Qqlr+o1+KotkGOsuCZE
-	R5io1cOSxdawmRqDh4Kn1doobgcWPDQn9GuasavntKAM12XH6fRNISFPvY5XoJT/XRW5btDTitD
-	+ymilaCfbJQ==
-X-Gm-Gg: AZFdTZdcahYlkj6HdCnxbKI3aLVEppegL8DDujOooKMiQIOHfEdgS8pWyUKC5wm2DZf
-	hI+oX6cSHLqbRfk0nbXMi68wqhssm7LmVlY7MNv600iIe0a6TnlxV0VzZXdPM2dtICXUv5uDeAI
-	l2kQHWWPpr+aFOaB8Yj21WydBqqghx6AjvFWHFwWRBiYQBv6UxWHqX9LP8jhk7fzcL5bW+OJxsX
-	VykGytbirz7jZylVdQ4wwO1ZKbOb2ilWSJ4xZCTdYhHqKqtJzxJ/FY+wW9gg7iBzdzozYPQniNS
-	tvJ4zGSAM/jvFqz3Q8IQU2DCe+cTnHyUU3tvKRITRAWUnvqieTL7/vilD5upR0hUcZ7xQzWTm4z
-	2O6S3J9RPcqXUk4mJVOs1N+HdvxlcPHXV8CpPyZPCYr+Yowxwfvvl1ANbjsfkdx9NV6eXtfVuSm
-	Bw1xON7rcZRpTmfpKP72fK3kDF842oSrwCqfI7CoUWa/ljOn02uzX4bt5S7L4gCdxGkuQQ38EPE
-	oOJLGY12pzDXGuQtvUh6A6O/n5u18TNXt7iOx+06TdRbnK2z2oEBAwTA5Hn0cI0R4b2iQyalGBs
-	N3wEWYuVUdWBLJt62YPrXvFm9JvOYeVHHG9GMAhMQofSN1uJQkCcw12SQU7khxSpEV5T0vg2zX6
-	eKhtqvn9aggVmI12EzQ==
-X-Received: by 2002:a05:6402:364a:b0:6ba:eb4c:487a with SMTP id 4fb4d7f45d1cf-6bcc1644269mr6165959a12.22.1796662395099;
-        Mon, 07 Dec 2026 08:53:15 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbc00ed87sm3419771a12.34.2026.12.07.08.53.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:53:14 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Mon, 07 Dec 2026 16:53:06 +0000
-Subject: [PATCH v3 6/7] thermal/drivers/samsung: acpm-tmu: honour low if
- unpolled
+	Mon, 07 Dec 2026 16:55:24 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hlfmB7HTIW9jxcBOUb8OhA3oeXO6TzgN+wsOL8YwEYilOkz7wwMmp7+N10lsyJ3trvMcgHqILk8fVZ4l8Pgw+WyTz/ZKrfVS4mEn2g/RUO48J4Iiz5QObQv2RKdXoZ1P7Zu/YXAZDgOsSJ+UpScF0bJb+Mt/NslxcvV2OqiG+TrRD4IC0DhrZT/Be00QkWFVzDd1nQzfZ/Mx8QJ+qZlN22qcrXv/c167Xkvigdb2ajmLbeL8BW49jpj/XlHXCPF4OHHkpDqAheEpqWIQcLHs3h6QpX8q3PgY8MBPCXS4DCbzKAWNmHr5AUKLhz+TI1N7r2/eL0GHZS9rDo5i3rXlNA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=fpGIo0XpPgDJVBbXADbJ4jn30cYSvFSONkDChvBo+i0=;
+ b=uiU7MKyhopKeyskZciNaSonW/Xs1TLH0d3EXjgLmd1nNrpozqWW9vZGFOWynsMiZWD67u7aBCjYQA3aVQLPk9CEvJW+CdpSNLFxvsikbr+ATY0M2YVm2sOJ2lllALTj9pqiNNPhTn4QZnVX8BvKtfOg0onueUiSKHwWsoHr6Z1tVJJ7HUV2asTBokflqQBAos5xPvpgQlKiF0AgLFciM82kta1yiSdxG+EtOZWOPsZJEtvscjZ339h6WnMUcjkne63GfF8MkkffxPMYwMezwpvBGpgb0+KVXwydlBENef2X9JDMwaXQcNNOaBNa30+UI5NBEdCnQkRWVWxYWl+qn0w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=fpGIo0XpPgDJVBbXADbJ4jn30cYSvFSONkDChvBo+i0=;
+ b=OkMag5isjQEjtU/ePvKTKHNNe9V28lwzvcAlwv4h6HAGj5t45+heCzaRPVZIQhDs9qbCVGmQpWmKQZy1B0DoSavGV4HhRtNCQp0PQsM/64PUdguULEcKm/7jgnCiiFpfu2GPUjvqflWhl6tKWlrjNYQC4GosQiaWWbNxOHrPqOrFi4reF5XYL5+jUcrgfseFEfbMH93F87KSHUi8lnr2JIo//md/oCO3HQ6ZfxSE8P4uwGOV7OnO0JvqbeGQd1NdShOY4pRX3vyVslCGwqHcZyQ+iJZ1NsRcDU94zrT5BDCkhuWjLzk28aNLBY1Oce+WcLH/oFD5t56uK5UK18zeog==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS4PR12MB033229.namprd12.prod.outlook.com (2603:10b6:8:50c::24)
+ by SJ1PR12MB6074.namprd12.prod.outlook.com (2603:10b6:a03:45f::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 16:55:14 +0000
+Received: from DS4PR12MB033229.namprd12.prod.outlook.com
+ ([fe80::d666:2f16:7d21:b7f0]) by DS4PR12MB033229.namprd12.prod.outlook.com
+ ([fe80::d666:2f16:7d21:b7f0%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 16:55:14 +0000
+From: Fenghua Yu <fenghuay@nvidia.com>
+To: Reinette Chatre <reinette.chatre@intel.com>,
+	Tony Luck <tony.luck@intel.com>,
+	Ben Horgan <ben.horgan@arm.com>,
+	James Morse <james.morse@arm.com>,
+	Babu Moger <babu.moger@amd.com>,
+	Drew Fustini <fustini@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	Dave Martin <Dave.Martin@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Kevin Huang <kevinhuan@nvidia.com>,
+	Shaopeng Tan <tan.shaopeng@fujitsu.com>,
+	Richard Cheng <icheng@nvidia.com>,
+	Matt Ochs <mochs@nvidia.com>
+Cc: linux-kernel@vger.kernel.org,
+	x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Fenghua Yu <fenghuay@nvidia.com>
+Subject: [PATCH RFC] resctrl: refresh forked task's closid/rmid when it is published
+Date: Mon,  7 Dec 2026 08:55:01 -0800
+Message-ID: <20261207165501.38342-1-fenghuay@nvidia.com>
+X-Mailer: git-send-email 2.43.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SJ2PR07CA0007.namprd07.prod.outlook.com
+ (2603:10b6:a03:505::12) To DS4PR12MB033229.namprd12.prod.outlook.com
+ (2603:10b6:8:50c::24)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-b4-acpm-tmu-irq-storm-v3-6-cf7a288d17cb@linaro.org>
-References: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
-In-Reply-To: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
-To: Tudor Ambarus <tudor.ambarus@linaro.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>, 
- linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.14.3
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PR12MB033229:EE_|SJ1PR12MB6074:EE_
+X-MS-Office365-Filtering-Correlation-Id: 97b64b54-54ee-438d-4952-08df5482dd32
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|376014|7416014|366016|23010399003|18002099003|921020|10067099003|261102123227099003|56012099006|261026140227099003|261028144727099003|261022105027099003|261022075727099003|261021123027099003|261009223027099003|261021121427099003|11063799006|5023799004|6133799003;
+X-Microsoft-Antispam-Message-Info: Q7FSTT03Tb81Rjy5er2+oMBMjAqlJ++QecxWUVvFLxPeDX7IP8gZBDTjbRB+ytcp7X4VNZQqTAecChc0EwN7MhtEdXiJn8WFWi1mkuicTUW4usCNHKp3OLoTVtunsSgVZ2sgQQWvPTBdPGOHgGzCMM1Ztv45VonAa5urJDhVqHpqKMiJF63IcGs79cnftLS1QpRfol4EnDUDojz9ND9WwLa/zwQ7eATZDJLrDRppLbazX+fgzu2peu4VAtGLOOyk0u6EJredXmdYjqz0+UGmlK2Xpb3AVFuAfRM2nD4LucKi+7vI/w8K+cZVPwkWNZI0TsmafqIUm0ZBmWwt7HPTOevkCyoAeOl5jL0O918AgRAren7UjB/hLqcBDMX7gRWAlF5gPzLIxbv1r9wacSQBx9m0UrjN5hcRNbCpjNPKSPejaKQOD+GPQY5Nwag5f8Mu3CG9kIeyKbdLaXswEvoZE+yHvdtui8UvyiFC2Zyx7T6fY7jLwLweP2CUll+IbUADXO6Ezur59ovJo/a7K3DKWzONYdZ7Tp9AHfSG1ZCR2Lh1IUB8O7zPR4+GuvlDJNEfd/N8nng7iASjaeNeYn930Zk6keTLJFTfL4qjCnX6rXPqz0KL3LgDpcWIAEplAPnMmXf/+f81vtREoM/QmRGJWTfNNYdifbVmjnhzYP9V75Dv9hPfbUART347ZxX4a+6DzPXgIDUxCudb23DT3va0qw==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR12MB033229.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(366016)(23010399003)(18002099003)(921020)(10067099003)(261102123227099003)(56012099006)(261026140227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021123027099003)(261009223027099003)(261021121427099003)(11063799006)(5023799004)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?jGUZr9HFeYo7+EbRzbpnvdLSJ/+wTJ+y3276yEn4SzSfhPxaXQ8G0ucnhnzY?=
+ =?us-ascii?Q?t9xsn612SYUCF6sAyYfYny4itf0bO9h3RUbDDC4TakllKza2kPFKejxWjxYF?=
+ =?us-ascii?Q?I1PW+T6lkDd6c/oaMC1dHAQmPAxQkqhkAe9GYRWE7Zdh2RsaBo9JtIj0NoaS?=
+ =?us-ascii?Q?Zu1HCoqNZld4/pAYzYmjm4J9LvKtsDFsjV+lIao1Luuh/Fl4qTcFkxN1J+Xx?=
+ =?us-ascii?Q?OiYxAOiKX8a8qhsbcOYI/wC6pDOmIFaDADcgCq65Y9G/AfbCb6Ewhoi1d7nE?=
+ =?us-ascii?Q?aCuKHAOLSV7KTjr43fxYKa1FMtsHjp+kGKMIAI2Rz2COKnyF8nJnD+c/pgSS?=
+ =?us-ascii?Q?cp1EpTozE19Sx+SCfmJN7AcEuc5HBp1o/jGUsrqMAsJ+lVxy2xEkTlrRBN83?=
+ =?us-ascii?Q?p4hk5dQL+2nxIR9H/6wSktZU421Nu7ulKGIyprVr8X2eay3rlDSfAUtegjOL?=
+ =?us-ascii?Q?itTBLK8qNZX0seKYHexLVG/innn06J7JHB99ppN1ufXgS9hsZgJGwYMFWtbK?=
+ =?us-ascii?Q?sz2jkeLuK3EFRZqNA8XmkayJv/Sen5k3af5eB0apUlD9cNL/I0yPj/86Huxn?=
+ =?us-ascii?Q?sK9zngekxTPqpvuFSw1/oSu5wStEHDGvMofnbK4jTzqCxW6WxIkAi7ByM79g?=
+ =?us-ascii?Q?OIG0naXgjEwxv+50XNSymN0BCJpoH/HgGIM15hsXBYWwLaRtkiHK4+VefXS5?=
+ =?us-ascii?Q?pxbGjJWCGAMc5X8ZdtMM6mOyCFEpamtd7BmFLPz8xfhyQUtO+ZqU9xo2Nq3A?=
+ =?us-ascii?Q?g1eE9E9oiZsXLpdNEEj6R61+kd5WXRDmaKHO29s4JfT1QDTeu0IYlSUh1YLk?=
+ =?us-ascii?Q?hzdZ3c3ZYzRyQTMmxgQW43GWMQYK+nr4tp3tA+kGg9LLKJTTWXpFcgFVEcjx?=
+ =?us-ascii?Q?V1/m0YARAAUTFL7onexZnzLaqgAkJ1/PnCG77+y/GIs3kEyflnzy0EXLdQlo?=
+ =?us-ascii?Q?Du/wlNeUOxouLEOKXYu0H2ed0deu8KLvFRsmVbY4kjoUs6IRPyrYOGYi5ske?=
+ =?us-ascii?Q?5mZaMRd00W605vxfcmz3+tyExfCDwTXKP4Av64ObmcXZUNw8urIQjvsVcb8x?=
+ =?us-ascii?Q?tzy6RSnWjaiwfL+TkjRaCep0C3mFXueBC/ubxgRhGPZ6q7YsZ555vgjwE2Lh?=
+ =?us-ascii?Q?XcA+/ZbOsb7DQ6PBnpbrluG8m0EuWQN9id5BdrrP2lhafWpJPdZixjaLHKzI?=
+ =?us-ascii?Q?yuQxfqFuCC6Cp7+l71zpuJSfc4prGQ37Xc5yCTh0xtS/f5K+28hO9AJgaWiV?=
+ =?us-ascii?Q?vMKefNm2VujOxU3AwKSaP+5QPOX9thms83rZ3QuVo6zUSP7nr5wDZTIE9CLe?=
+ =?us-ascii?Q?gew2dqNY29dtpmsO/OpTdkl4Ah1maz4W5/7iN3Wa0jY7NHuApLoivkBSa0v/?=
+ =?us-ascii?Q?YxJagtyjvXrTirzhP6XR9GzmAo7QVEqVte40mZ4IBNy+Yi0JGx1ofb6v0B8u?=
+ =?us-ascii?Q?zPw6AvM0o+d5Ck0pnat+ciuvV772QaBinQ/01DfK+R8x3c7oE/ZbLMw2V9ns?=
+ =?us-ascii?Q?AZzdhemqW1Ygd0AU5S7WGSg/9fbmV/4RSYd/vJIdjNsCjHlu8BDWqziB2Ln4?=
+ =?us-ascii?Q?DzBRzQkvPLUvKVaL0LM5pG8SM4lYAmyPnQn7+fDDHauIKL+DlX4VtB8uEKun?=
+ =?us-ascii?Q?WWwBqVoCPzxpF52LquzoHgEpVpYO/u/3HFuWRKjpNre2w/CZgDGth9fKzo8n?=
+ =?us-ascii?Q?aSDl1bRAXvO+bhyoesU6gjQTfouKq3pBLJxFcx1molo4VTMfkQlGnezVOflN?=
+ =?us-ascii?Q?99JAJVmA9g=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 97b64b54-54ee-438d-4952-08df5482dd32
+X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB033229.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 16:55:14.4929
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: m3AUQ/URgI035NiG9tlq+KHDoGBk3uOKTTPt9Q/CyqnlDeq0T3hjy35KT5UEo/D72Hb3RQTYma2hCzwb/6ww7g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR12MB6074
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_085318_174917_DBF14D7C 
-X-CRM114-Status: GOOD (  34.12  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261207_085523_280062_A292B014 
+X-CRM114-Status: GOOD (  16.71  )
+X-Spam-Score: -2.4 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -125,336 +156,148 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-.set_trips() ignores low, so a zone that is not polled never tells the
-thermal core that it left its trip window at the lower end. With
-polling-delay = <0>, as in gs101-tmu.dtsi, a zone is only polled while
-a passive trip is crossed. A hot trip that is moved below the lowest
-passive trip via sysfs therefore stays crossed after the zone cools
-down.
+Removing a resctrl control group while its tasks fork can leave a live
+child carrying the deleted group's CLOSID. Once rmdir succeeds the child
+cannot be read back (its membership lookup fails with ENOENT), and when
+a later group reuses that CLOSID the child silently shows up in the new
+group's tasks file without any task-assignment write.
 
-FALL[0] cannot simply follow low all the time: every probe of a sensor
-group raises it on its own, while the zone reads as the hottest probe,
-so cooler probes interrupt while the zone is still above low.
+copy_process() calls dup_task_struct() to copy the parent, including its
+resctrl closid/rmid (PARTID/PMG on arm64), well before the child is made
+visible under the tasklist_lock write lock. rdt_move_group_tasks() walks
+the visible tasks under a tasklist_lock read lock, so a child copied
+before the rmdir scan but published afterwards is missed by the move,
+and keeps an identifier that rmdir then frees.
 
-Arm FALL[0] only if low >= 0 and high is at or below the lowest valid
-passive trip. While no passive trip is crossed, the lowest one caps
-high, so this covers every time the zone may not be polled. Keep
-FALL[0] parked otherwise, which leaves the behaviour under load as it
-is. In the interrupt thread, read the zone when FALL[0] is pending,
-and notify the thermal core only if the zone is at or below low or if
-the read fails.
+Add resctrl_arch_task_fork() and call it right after the write lock is
+taken, re-copying the parent's current closid/rmid into the child. The
+resctrl scan and the publishing of the child now exclude each other:
+either the scan ran first and has already moved the parent, so the child
+inherits the new group, or the child is published first and the scan
+sees and moves it.
 
-A falling comparator triggers when a probe drops below the programmed
-value, not when it reaches it (slot 1, steps of up to two codes: 0 of
-84 onto the programmed code, 74 of 74 from it or from above to below
-it). Program floor(low / 1000) + 1 °C therefore, limited to high. The
-firmware subtracts the hysteresis before it limits a threshold to its
-range ((255, 210), (150, 105) and (45, 0) all give the falling code of
-45 °C), so high == INT_MAX needs no special case.
-
-The firmware neither programs nor reports temperatures below 10 °C:
-falling thresholds of 1, 5 and 9 °C gave the same code as 10 °C on each
-probe of the big cluster, 11 and 12 °C higher codes, and with the phone
-in a freezer all three zones read 10 °C for an hour while the probe
-codes kept falling. A lower bound below 10 °C is therefore never
-reached, polled or not.
-
-The core can skip .set_trips() when a trip moves but the window stays
-the same, so reprogram from .set_trip_temp() for passive trips as
-well. A write to a passive trip via sysfs now fails if the firmware
-call fails.
-
-sensor->fall_low is protected by sensor->lock. Move enabled next to
-it, away from the comment about the thermal zone lock, which does not
-protect it.
-
-Pixel 6, hot trip moved below switch-on via sysfs, zone heated above
-the hot trip and left to cool:
-
-- Debug kernel (KASAN, lockdep), big cluster, hot trip at 71 °C,
-  three load pulses: the interrupt thread updated the zone 19 times at
-  61-65 °C (low: 65999) and 19 times at 71-75 °C, never in between,
-  and the window alternated between 65999..88000 and below 71000.
-- Non-debug kernel, earlier version of this patch with counters
-  added: the window was restored in 5 of 5 cool-downs, with the zone
-  reading one degree below FALL[0] each time (big cluster 3 times at
-  44 °C, mid cluster at 45 °C, little cluster at 40 °C), after 5, 4,
-  6, 1 and 7 FALL[0] interrupts that were dropped because the zone was
-  still above low. 8 s of load on the two Cortex-X1 cores with the
-  trips as shipped raised no FALL[0] interrupt under either governor.
-- The same module with FALL[0] left parked, hot trip of the big
-  cluster at 50 °C: the window stayed at 44999..70000 while the zone
-  cooled to 41 °C.
-- Non-debug kernel with CONFIG_THERMAL_NETLINK, user-space thresholds
-  at 42.5 and 45 °C on the big cluster, one Cortex-X1 core busy at
-  984 MHz, so that the zone levelled off at 45-46 °C, below switch-on
-  and not polled: each of 3 cool-downs reported THRESHOLD_DOWN for the
-  42.5 °C threshold. With the driver as of
-  "thermal/drivers/samsung: acpm-tmu: fix IRQ storm", none of 3 did.
-
-While the zone stays above low, a cooler probe that sits at the FALL[0]
-code keeps crossing it. In the threshold test above, this gave 12-16
-TMU interrupts per second while the zone was at 44-46 °C, nearly all
-of them dropped FALL[0] (1079 of 1090 in a run with counters added),
-each costing a temperature read. A polled zone reads its temperature
-100 times per second.
-
-Fixes: 50a2c5d4062a ("thermal/drivers/samsung: Add Exynos ACPM TMU driver GS101")
-Cc: stable@vger.kernel.org
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
+Signed-off-by: Fenghua Yu <fenghuay@nvidia.com>
 ---
- drivers/thermal/samsung/acpm-tmu.c | 127 ++++++++++++++++++++++++++-----------
- 1 file changed, 91 insertions(+), 36 deletions(-)
+ arch/arm64/include/asm/mpam.h    | 13 +++++++++++++
+ arch/arm64/include/asm/resctrl.h |  7 +++++++
+ arch/x86/include/asm/resctrl.h   | 13 +++++++++++++
+ include/linux/resctrl.h          |  3 +++
+ kernel/fork.c                    | 11 +++++++++++
+ 5 files changed, 47 insertions(+)
 
-diff --git a/drivers/thermal/samsung/acpm-tmu.c b/drivers/thermal/samsung/acpm-tmu.c
-index ff7a07dbd58a..6331bec60b43 100644
---- a/drivers/thermal/samsung/acpm-tmu.c
-+++ b/drivers/thermal/samsung/acpm-tmu.c
-@@ -45,6 +45,7 @@
- /* Threshold 7 throttles the CPUs in hardware, regardless of the INTEN mask. */
- #define ACPM_TMU_HW_TRIP_THRESHOLD	7
- #define ACPM_TMU_INTPEND_RISE0		BIT(0)
-+#define ACPM_TMU_INTPEND_FALL0		BIT(16)
- 
- enum {
- 	P0_INTPEND,
-@@ -77,9 +78,11 @@ struct acpm_tmu_sensor {
- 	struct acpm_tmu_priv *priv;
- 	struct mutex lock; /* protects sensor state */
- 	enum thermal_device_mode mode;
--	/* Last requested upper bound, protected by the thermal zone lock */
--	int high;
- 	bool enabled;
-+	int fall_low; /* -INT_MAX while FALL[0] is parked */
-+	/* Last requested window, protected by the thermal zone lock */
-+	int low;
-+	int high;
- };
- 
- struct acpm_tmu_priv {
-@@ -239,7 +242,7 @@ static int acpm_tmu_get_temp(struct thermal_zone_device *tz, int *temp)
- static int acpm_tmu_update_thresholds(struct acpm_tmu_sensor *sensor,
- 				      u8 thresholds[ACPM_TMU_NUM_THRESHOLDS],
- 				      u8 hysteresis[ACPM_TMU_NUM_THRESHOLDS],
--				      u8 inten)
-+				      u8 inten, int fall_low)
- {
- 	struct acpm_tmu_priv *priv = sensor->priv;
- 	struct acpm_handle *handle = priv->handle;
-@@ -267,6 +270,8 @@ static int acpm_tmu_update_thresholds(struct acpm_tmu_sensor *sensor,
- 	if (!ret)
- 		ret = ops->set_interrupt_enable(handle, mbox_chan_id,
- 						acpm_sensor_id, inten);
-+	if (!ret)
-+		sensor->fall_low = fall_low;
- 
- 	if (was_enabled) {
- 		restore_ret = acpm_tmu_op_tz_control(sensor, true);
-@@ -280,21 +285,27 @@ static int acpm_tmu_update_thresholds(struct acpm_tmu_sensor *sensor,
- 	return ret;
- }
- 
--struct acpm_tmu_hot_trip {
-+struct acpm_tmu_trips {
- 	const struct thermal_trip *updated;
--	int temperature;
--	int hysteresis;
-+	int hot_temp;
-+	int hot_hyst;
-+	int passive_temp;
- };
- 
--static int acpm_tmu_get_hot_trip(struct thermal_trip *trip, void *arg)
-+static int acpm_tmu_collect_trips(struct thermal_trip *trip, void *arg)
- {
--	struct acpm_tmu_hot_trip *hot = arg;
-+	struct acpm_tmu_trips *trips = arg;
- 
--	if (trip->type == THERMAL_TRIP_HOT && trip != hot->updated &&
--	    trip->temperature != THERMAL_TEMP_INVALID &&
--	    trip->temperature < hot->temperature) {
--		hot->temperature = trip->temperature;
--		hot->hysteresis = trip->hysteresis;
-+	if (trip == trips->updated || trip->temperature == THERMAL_TEMP_INVALID)
-+		return 0;
-+
-+	if (trip->type == THERMAL_TRIP_HOT &&
-+	    trip->temperature < trips->hot_temp) {
-+		trips->hot_temp = trip->temperature;
-+		trips->hot_hyst = trip->hysteresis;
-+	} else if (trip->type == THERMAL_TRIP_PASSIVE &&
-+		   trip->temperature < trips->passive_temp) {
-+		trips->passive_temp = trip->temperature;
- 	}
- 
- 	return 0;
-@@ -305,27 +316,33 @@ static int acpm_tmu_program_thresholds(struct thermal_zone_device *tz,
- {
- 	struct acpm_tmu_sensor *sensor = thermal_zone_device_priv(tz);
- 	struct device *dev = sensor->priv->dev;
--	struct acpm_tmu_hot_trip hot = { trip, INT_MAX, 0 };
-+	struct acpm_tmu_trips trips = { trip, INT_MAX, 0, INT_MAX };
- 	u8 thresholds[ACPM_TMU_NUM_THRESHOLDS] = {};
- 	u8 hysteresis[ACPM_TMU_NUM_THRESHOLDS] = {};
--	int high = sensor->high;
-+	int low = sensor->low, high = sensor->high;
-+	int fall_low = -INT_MAX;
- 	u8 inten = 0;
- 	int ret;
- 
- 	/* Exclude the trip being updated until the proposed value is considered. */
--	for_each_thermal_trip(tz, acpm_tmu_get_hot_trip, &hot);
--	if (trip && temp != THERMAL_TEMP_INVALID && temp < hot.temperature) {
--		hot.temperature = temp;
--		hot.hysteresis = trip->hysteresis;
-+	for_each_thermal_trip(tz, acpm_tmu_collect_trips, &trips);
-+	if (trip && temp != THERMAL_TEMP_INVALID) {
-+		if (trip->type == THERMAL_TRIP_HOT && temp < trips.hot_temp) {
-+			trips.hot_temp = temp;
-+			trips.hot_hyst = trip->hysteresis;
-+		} else if (trip->type == THERMAL_TRIP_PASSIVE &&
-+			   temp < trips.passive_temp) {
-+			trips.passive_temp = temp;
-+		}
- 	}
- 
--	if (hot.temperature < INT_MAX) {
--		u8 hot_c = clamp_val(hot.temperature / MILLIDEGREE_PER_DEGREE,
-+	if (trips.hot_temp < INT_MAX) {
-+		u8 hot_c = clamp_val(trips.hot_temp / MILLIDEGREE_PER_DEGREE,
- 				     0, U8_MAX);
- 
- 		thresholds[ACPM_TMU_HW_TRIP_THRESHOLD] = hot_c;
- 		hysteresis[ACPM_TMU_HW_TRIP_THRESHOLD] =
--			clamp_val(hot.hysteresis / MILLIDEGREE_PER_DEGREE,
-+			clamp_val(trips.hot_hyst / MILLIDEGREE_PER_DEGREE,
- 				  0, hot_c);
- 	} else {
- 		thresholds[ACPM_TMU_HW_TRIP_THRESHOLD] = U8_MAX;
-@@ -333,17 +350,27 @@ static int acpm_tmu_program_thresholds(struct thermal_zone_device *tz,
- 
- 	/*
- 	 * ACPM enables both RISE[i] and FALL[i] per bit in inten, and probes
--	 * fire independently, so cooler probes would trigger FALL at low while
--	 * the zone is above it. Park FALL[0] at its minimum code with
--	 * hysteresis = high; cooling below low relies on polling.
-+	 * fire independently, so cooler probes trigger FALL at low while the
-+	 * zone is above it. Use FALL[0] while high is at or below the lowest
-+	 * passive trip, which covers all times the zone may not be polled.
-+	 * Otherwise park it at its minimum code with hysteresis = high.
- 	 */
--	if (high < INT_MAX) {
-+	if (low >= 0 && high <= trips.passive_temp)
-+		fall_low = low;
-+
-+	if (high < INT_MAX || fall_low > -INT_MAX) {
- 		u8 high_c = DIV_ROUND_UP(clamp(high, 0,
- 					       U8_MAX * MILLIDEGREE_PER_DEGREE),
- 					 MILLIDEGREE_PER_DEGREE);
-+		u8 fall_c = 0;
-+
-+		/* FALL triggers below its threshold: floor(low / 1000) + 1 C */
-+		if (fall_low > -INT_MAX)
-+			fall_c = min(fall_low / MILLIDEGREE_PER_DEGREE + 1,
-+				     high_c);
- 
- 		thresholds[0] = high_c;
--		hysteresis[0] = high_c;
-+		hysteresis[0] = high_c - fall_c;
- 		inten = BIT(0);
- 	}
- 
-@@ -351,7 +378,8 @@ static int acpm_tmu_program_thresholds(struct thermal_zone_device *tz,
- 	if (ret)
- 		return ret;
- 
--	ret = acpm_tmu_update_thresholds(sensor, thresholds, hysteresis, inten);
-+	ret = acpm_tmu_update_thresholds(sensor, thresholds, hysteresis, inten,
-+					 fall_low);
- 
- 	pm_runtime_put_autosuspend(dev);
- 
-@@ -362,7 +390,8 @@ static int acpm_tmu_set_trips(struct thermal_zone_device *tz, int low, int high)
- {
- 	struct acpm_tmu_sensor *sensor = thermal_zone_device_priv(tz);
- 
--	/* The core remembers high even if programming fails; low relies on polling. */
-+	/* The core remembers this window even if programming fails. */
-+	sensor->low = low;
- 	sensor->high = high;
- 
- 	return acpm_tmu_program_thresholds(tz, NULL, INT_MAX);
-@@ -371,12 +400,13 @@ static int acpm_tmu_set_trips(struct thermal_zone_device *tz, int low, int high)
- static int acpm_tmu_set_trip_temp(struct thermal_zone_device *tz,
- 				  const struct thermal_trip *trip, int temp)
- {
--	if (trip->type != THERMAL_TRIP_HOT)
-+	if (trip->type == THERMAL_TRIP_HOT) {
-+		if (temp != THERMAL_TEMP_INVALID &&
-+		    (temp < 0 || temp > U8_MAX * MILLIDEGREE_PER_DEGREE))
-+			return -EINVAL;
-+	} else if (trip->type != THERMAL_TRIP_PASSIVE) {
- 		return 0;
--
--	if (temp != THERMAL_TEMP_INVALID &&
--	    (temp < 0 || temp > U8_MAX * MILLIDEGREE_PER_DEGREE))
--		return -EINVAL;
-+	}
- 
- 	/*
- 	 * The core can skip .set_trips() when the window is unchanged and has
-@@ -452,6 +482,27 @@ static u32 acpm_tmu_clear_pending_irq(struct acpm_tmu_sensor *sensor)
- 	return pending;
+diff --git a/arch/arm64/include/asm/mpam.h b/arch/arm64/include/asm/mpam.h
+index 70d396e7b6da..e63a450ae7bc 100644
+--- a/arch/arm64/include/asm/mpam.h
++++ b/arch/arm64/include/asm/mpam.h
+@@ -63,6 +63,19 @@ static inline void mpam_set_task_partid_pmg(struct task_struct *tsk,
+ 	WRITE_ONCE(task_thread_info(tsk)->mpam_partid_pmg, regval);
  }
  
 +/*
-+ * Every probe raises FALL[0] on its own, also while the zone, which reads
-+ * as its hottest probe, is still above low.
++ * dup_task_struct() copies the parent's PARTID/PMG into the child well before
++ * the child is visible to resctrl's task walks. Called under the tasklist_lock
++ * write lock that publishes the child, so a concurrent resctrl group move or
++ * removal has either already updated the parent or will see the child.
 + */
-+static bool acpm_tmu_below_low(struct acpm_tmu_sensor *sensor)
++static inline void mpam_fork_sync(struct task_struct *child,
++				  struct task_struct *parent)
 +{
-+	struct acpm_tmu_priv *priv = sensor->priv;
-+	const struct acpm_tmu_ops *ops = &priv->handle->ops->tmu;
-+	int temp = 0, ret;
-+
-+	guard(mutex)(&sensor->lock);
-+
-+	if (sensor->fall_low == -INT_MAX || !sensor->enabled)
-+		return false;
-+
-+	ret = ops->read_temp(priv->handle, priv->mbox_chan_id,
-+			     sensor->group->id, &temp);
-+
-+	return ret || temp * MILLIDEGREE_PER_DEGREE <= sensor->fall_low;
++	WRITE_ONCE(task_thread_info(child)->mpam_partid_pmg,
++		   mpam_get_regval(parent));
 +}
 +
- static irqreturn_t acpm_tmu_thread_fn(int irq, void *id)
+ static inline void mpam_thread_switch(struct task_struct *tsk)
  {
- 	struct acpm_tmu_priv *priv = id;
-@@ -478,8 +529,10 @@ static irqreturn_t acpm_tmu_thread_fn(int irq, void *id)
+ 	u64 oldregval;
+diff --git a/arch/arm64/include/asm/resctrl.h b/arch/arm64/include/asm/resctrl.h
+index b506e95cf6e3..8db103f31030 100644
+--- a/arch/arm64/include/asm/resctrl.h
++++ b/arch/arm64/include/asm/resctrl.h
+@@ -1,2 +1,9 @@
+ /* SPDX-License-Identifier: GPL-2.0 */
+ #include <linux/arm_mpam.h>
++
++#include <asm/mpam.h>
++
++static inline void resctrl_arch_task_fork(struct task_struct *child)
++{
++	mpam_fork_sync(child, current);
++}
+diff --git a/arch/x86/include/asm/resctrl.h b/arch/x86/include/asm/resctrl.h
+index 8f6edcdcfd87..862f92b0258f 100644
+--- a/arch/x86/include/asm/resctrl.h
++++ b/arch/x86/include/asm/resctrl.h
+@@ -153,6 +153,18 @@ static inline void resctrl_arch_set_closid_rmid(struct task_struct *tsk,
+ 	WRITE_ONCE(tsk->rmid, rmid);
+ }
  
- 		handled = true;
++/*
++ * dup_task_struct() copies the parent's closid/rmid into the child well before
++ * the child is visible to resctrl's task walks. Called under the tasklist_lock
++ * write lock that publishes the child, so a concurrent resctrl group move or
++ * removal has either already updated the parent or will see the child.
++ */
++static inline void resctrl_arch_task_fork(struct task_struct *child)
++{
++	resctrl_arch_set_closid_rmid(child, READ_ONCE(current->closid),
++				     READ_ONCE(current->rmid));
++}
++
+ static inline bool resctrl_arch_match_closid(struct task_struct *tsk, u32 closid)
+ {
+ 	return READ_ONCE(tsk->closid) == closid;
+@@ -199,6 +211,7 @@ void resctrl_cpu_detect(struct cpuinfo_x86 *c);
+ #else
  
--		/* Ignore BIT(8) (forced enabled by firmware for slot 7) and parked FALL[0]. */
--		if (pending & ACPM_TMU_INTPEND_RISE0)
-+		/* Ignore BIT(8) (forced enabled by firmware for slot 7). */
-+		if ((pending & ACPM_TMU_INTPEND_RISE0) ||
-+		    ((pending & ACPM_TMU_INTPEND_FALL0) &&
-+		     acpm_tmu_below_low(sensor)))
- 			thermal_zone_device_update(sensor->tzd,
- 						   THERMAL_EVENT_UNSPECIFIED);
- 	}
-@@ -568,6 +621,8 @@ static int acpm_tmu_probe(struct platform_device *pdev)
- 		mutex_init(&sensor->lock);
- 		sensor->group = &data->sensor_groups[i];
- 		sensor->priv = priv;
-+		sensor->fall_low = -INT_MAX;
-+		sensor->low = -INT_MAX;
- 		sensor->high = INT_MAX;
+ static inline void resctrl_arch_sched_in(struct task_struct *tsk) {}
++static inline void resctrl_arch_task_fork(struct task_struct *child) {}
+ static inline void resctrl_cpu_detect(struct cpuinfo_x86 *c) {}
  
- 		tzd = devm_thermal_of_zone_register(dev, i, sensor,
-
+ #endif /* CONFIG_X86_CPU_RESCTRL */
+diff --git a/include/linux/resctrl.h b/include/linux/resctrl.h
+index 10dfdca7f4bf..811c2aab510c 100644
+--- a/include/linux/resctrl.h
++++ b/include/linux/resctrl.h
+@@ -10,6 +10,9 @@
+ 
+ #ifdef CONFIG_ARCH_HAS_CPU_RESCTRL
+ #include <asm/resctrl.h>
++#else
++struct task_struct;
++static inline void resctrl_arch_task_fork(struct task_struct *child) { }
+ #endif
+ 
+ /* CLOSID, RMID value used by the default control group */
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 6d7ca36f2611..be4c2d3a46bc 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -64,6 +64,7 @@
+ #include <linux/task_io_accounting_ops.h>
+ #include <linux/rcupdate.h>
+ #include <linux/ptrace.h>
++#include <linux/resctrl.h>
+ #include <linux/mount.h>
+ #include <linux/audit.h>
+ #include <linux/memcontrol.h>
+@@ -2466,6 +2467,16 @@ __latent_entropy struct task_struct *copy_process(
+ 	 */
+ 	write_lock_irq(&tasklist_lock);
+ 
++	/*
++	 * dup_task_struct() copied the parent's resctrl closid/rmid long ago.
++	 * resctrl moves tasks between groups (and removes groups) under a
++	 * tasklist_lock read lock, but only sees tasks that are already
++	 * visible. A group removed after the copy but before this point would
++	 * leave the child with a stale, possibly reused, closid. Refresh it
++	 * now; once the child is published resctrl will find it itself.
++	 */
++	resctrl_arch_task_fork(p);
++
+ 	/* CLONE_PARENT re-uses the old parent */
+ 	if (clone_flags & (CLONE_PARENT|CLONE_THREAD)) {
+ 		p->real_parent = current->real_parent;
 -- 
-2.56.1.915.g69d5ec7298-goog
+2.43.0
 
 
