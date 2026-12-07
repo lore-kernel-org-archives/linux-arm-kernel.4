@@ -2,86 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB5B5606A6A1
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 11:59:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08350606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 12:00:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dZLEGGsX;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=A85RLAYp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hUsOpsH9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n5qQYCbP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
+	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=IgxHzacdZ23l3JkXLgsiJHMZIoCYeZ8OmIm3fXqQuaw=; b=dZLEGGsX1/2Q1v
-	oWzS0WJCbzToKIGeBF7ABVSnoj92273O/hi7jySUdLcZSPXGVttwK2KM8FRSTWQv3kQzmC6/lElj1
-	7wnOflF+MEiODzn1zsIjOMVJEEYGVnW0dt/oCb+BuUqzF9op6XR6rdZcsfPoVlg/Dxh+VRAB5qaWX
-	eX/G1SL7zbbI9OLKmO5BP+UKw1XJcL1TYW9vFSTi9k60ktWQU0RXQ97CVMZ9RDRUrcQUnwQy8HQVs
-	jpyAK2CePfOs8LnDO+YdbAU/y9gBXNEaGD/9EuOhmr2R2LB1t7SfC1MeafJOMG3dIH54j/DFMpLKj
-	IzoUFG8gslhI7nKYfbGA==;
+	List-Owner; bh=p4dmyV/Ysvbf5O0m2ILH6CqVGAjT+/8WY1veQiGSiyQ=; b=hUsOpsH95wJQCI
+	qPZoOzCevQEg3sYjt0++aydL1Oik4jMvgqkX+UJ73H/X0bVH+cimiq2HfiSmFCkqRCclVMdPa0QyU
+	sgeLPSRVAMNM8R9nXnbks5cha3IDo3d3cctOw75RFKAxkA31xUfe9XkG9aOnGMQSFm8PJaQ9jnYX1
+	Alyx3jWuziLgeFvWj0iYZBeN+pH3l/E4C57lECKEx0uAzosfEkJcJoXLQaabDGWBZAE0uGT48XnHC
+	KAJaTe2RjJRKmwe/7f4oPGrorR3YZ7BO24Fp7tZ5r+LWZmpx+FHDrM5SruSQvWYrALfyLFMUTTAdu
+	jtTWIfv0haFBDWFkf4/w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXMv-00000005TOu-2NvR;
-	Mon, 07 Dec 2026 11:58:57 +0000
-Received: from out30-101.freemail.mail.aliyun.com ([115.124.30.101])
+	id 1xaXO4-00000005UPZ-2CVa;
+	Mon, 07 Dec 2026 12:00:08 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXM9-00000005RmN-1ekR
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 11:58:13 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796644686; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=IgxHzacdZ23l3JkXLgsiJHMZIoCYeZ8OmIm3fXqQuaw=;
-	b=A85RLAYp7XxHvGT4j38O/v7toWHgvoPFfGtkiFkTI5UutpDLXsvqCWjHdgmyo++d+BYdcAjAViJKUTORcs+jG4caylWHVpe5WfJK/F06I6zj/MnO3+10IQRC5ruuTMLN1jZ90nDOBZ/wdTN2TaZCi5UMVfauN7xvBrmiS0g1tNo=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R361e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGVpuMf_1796644681;
-Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGVpuMf_1796644681 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 07 Dec 2026 19:58:02 +0800
-From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-To: guanghuifeng@linux.alibaba.com
-Cc: adrian.larumbe@collabora.com,
-	airlied@gmail.com,
-	alex@shazbot.org,
-	alikernel-developer@linux.alibaba.com,
-	baolu.lu@linux.intel.com,
-	boris.brezillon@collabora.com,
-	dri-devel@lists.freedesktop.org,
-	dwmw2@infradead.org,
-	iommu@lists.linux.dev,
-	jgg@ziepe.ca,
-	joro@8bytes.org,
-	kevin.tian@intel.com,
-	kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	liviu.dudau@arm.com,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	oliver.yang@linux.alibaba.com,
-	robh@kernel.org,
-	robin.murphy@arm.com,
-	shiyu.zsq@linux.alibaba.com,
-	steven.price@arm.com,
-	suravee.suthikulpanit@amd.com,
-	tzimmermann@suse.de,
-	wei.guo.simon@linux.alibaba.com,
-	will@kernel.org,
-	xlpang@linux.alibaba.com
-Subject: [PATCH v4 30/33] iommu/io-pgtable-arm: remove deprecated iova_to_phys wrapper
-Date: Mon,  7 Dec 2026 19:56:48 +0800
-Message-ID: <20261207115651.989223-31-guanghuifeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+	id 1xaXO3-00000005UOz-039m;
+	Mon, 07 Dec 2026 12:00:07 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 2BD4561DE0;
+	Mon,  7 Dec 2026 12:00:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD65F1F0093B;
+	Mon,  7 Dec 2026 12:00:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796644805;
+	bh=p4dmyV/Ysvbf5O0m2ILH6CqVGAjT+/8WY1veQiGSiyQ=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=n5qQYCbPe3NJzyJ2crUcVRZ053jJGKmmCsTA4IKrL8Upul6wj37YeNxmL0Ijs+aI7
+	 K1qa8Ix6I5vgBojlWiB5C6bl0lfDLg4MbDmOgZRyF3MDKytY5ewYs6mRHukTDSDhKQ
+	 VdnA2dthRVN+ltYpClnw+Yhc9YFAgueotuz3bkhE0K2cR3Fu9hgQhuqGDbQMdY6SvI
+	 rTnLvWzuYdGLhDVxt2GpVU5Ixuw1yQTec0LFkFaF/rVw9UK8duvtW5Z/f7V9r7wXam
+	 qgzE72kDneNJAKveJjqdP/z14PU1vJmY9dJhqSV6pW1N9eNkQ85LIST5X+iJF3ByP3
+	 mr3kQ7IpUtQpA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B00DB3808236;
+	Mon,  7 Dec 2026 12:00:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_035809_706540_B282079D 
-X-CRM114-Status: UNSURE (   6.72  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -17.6 (-----------------)
+Subject: Re: [PATCH net] net: ethernet: mtk_eth_soc: reset dma_addr for every
+ RX
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: <179664480440.3607172.4068995503520904431.git-patchwork-notify@kernel.org>
+Date: Mon, 07 Dec 2026 12:00:04 +0000
+References: <patch-d7f0fb2678768cc97f1e9fb7ff0a27b5@loljews.com>
+In-Reply-To: <patch-d7f0fb2678768cc97f1e9fb7ff0a27b5@loljews.com>
+To: Sandeep Haemoon <sandeeph@loljews.com>
+Cc: netdev@vger.kernel.org, nbd@nbd.name, lorenzo@kernel.org,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ daniel@makrotopia.org, eugene@fiftyone-percent.net,
+ linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -92,53 +72,39 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-27.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Remove the iova_to_phys wrapper function and .iova_to_phys assignment
-from ARM LPAE io-pgtable, as all callers now use iova_to_phys_length.
+Hello:
 
-Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
----
- drivers/iommu/io-pgtable-arm.c | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
+This patch was applied to netdev/net.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-diff --git a/drivers/iommu/io-pgtable-arm.c b/drivers/iommu/io-pgtable-arm.c
-index efad2c873644..00b9a6b14eb8 100644
---- a/drivers/iommu/io-pgtable-arm.c
-+++ b/drivers/iommu/io-pgtable-arm.c
-@@ -802,14 +802,6 @@ static phys_addr_t arm_lpae_iova_to_phys_length(struct io_pgtable_ops *ops,
- 	return iopte_to_paddr(d.pte, data) | iova;
- }
- 
--static phys_addr_t arm_lpae_iova_to_phys(struct io_pgtable_ops *ops,
--					 unsigned long iova)
--{
--	phys_addr_t phys = arm_lpae_iova_to_phys_length(ops, iova, iova, NULL);
--
--	return (phys == PHYS_ADDR_MAX) ? 0 : phys;
--}
--
- static int visit_pgtable_walk(struct io_pgtable_walk_data *walk_data, int lvl,
- 			      arm_lpae_iopte *ptep, size_t size)
- {
-@@ -1005,8 +997,7 @@ arm_lpae_alloc_pgtable(struct io_pgtable_cfg *cfg)
- 	data->iop.ops = (struct io_pgtable_ops) {
- 		.map_pages	= arm_lpae_map_pages,
- 		.unmap_pages	= arm_lpae_unmap_pages,
--		.iova_to_phys	= arm_lpae_iova_to_phys,
--		.iova_to_phys_length = arm_lpae_iova_to_phys_length,
-+		.iova_to_phys_length	= arm_lpae_iova_to_phys_length,
- 		.read_and_clear_dirty = arm_lpae_read_and_clear_dirty,
- 		.pgtable_walk	= arm_lpae_pgtable_walk,
- 	};
+On Tue, 01 Dec 2026 01:16:10 +0200 you wrote:
+> mtk_poll_rx() keeps one dma_addr_t across the whole poll loop and only
+> refreshes it when a replacement buffer was mapped for the descriptor
+> being processed.  The paths that jump straight to release_desc (no
+> netdev for the source port, MTK_RESETTING set, or a refill allocation
+> failure) re-arm the descriptor with the buffer it still holds.  The
+> address written back must therefore come from the descriptor's own
+> rxd2, and the release path relies on dma_addr being DMA_MAPPING_ERROR
+> to select those bits.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net] net: ethernet: mtk_eth_soc: reset dma_addr for every RX
+    https://git.kernel.org/netdev/net/c/62a62abea315
+
+You are awesome, thank you!
 -- 
-2.43.7
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
 
