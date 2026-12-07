@@ -2,45 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13801606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E636606A31D
 	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 08:55:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mB+hr3QD;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=L+wvo5ee
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KYxigInj;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FsaLHil7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=jSYbX2125q6Xd9A/UjSDmw8cTqqeK2ZqpfcyVkRFscc=; b=mB+hr3QD72/PrbscxIT2OuaBkg
-	ll6r7/Tu1TiSL64auzZXxSmyu0jgXTLMn6k9m2nIbkmQ1dju37dRlywrxgwcLziAONng8ykeu/poV
-	AhUloUnqfdzmifDUInEgtWneAi8F//e0i/qREpKfpnoCdmjVSBqe/f4PuFEI5j0Zj5AZdBk6FT53o
-	aVu5TIwG9XOriSfn6POadPoAiay0beNBMU/M2gqPb8g2yQtrF0iHrNK50/q6CvUfHCVCINHVtUvzK
-	mMezP/SGazi0ZI6VfNcT6W0cE/5y/UUaQWo7TlKgV0k80w0fcemBcIAitYMKouTNvTUzwKE5cFtx9
-	oD7EL0iQ==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Xs/7cheoHUndEhYYYmAFT6cd+ss7/3GDMjvRXXtxmjM=; b=KYxigInjSRsBk/
+	5Ol1M31HUio/5DcxPSfJ0pgDn+6JYbBaiK88WRwC3Or+8Fjo4FdKlGS8JVWEoHEZB2rAgdemkdgK9
+	J/wa0dLLA8GrP8n9jeJVZSrOikwDrNSZ/Rnyil93wbC8VhnoDo8J4TqkNLNDztVMVOzlJ9Lo9hY6F
+	ZUawGS3by++2Kqs2JKeXAi9/kJMx+GGZSxUpXJqmOqUUCyjs35YoOD3Rev3kLp6OTBgRclSWsK5GU
+	h00Ayos0xR2OsqnS+wTt7RgdC1w2Sb44Wi81yX1INGeG8F/vYq6nqT7fQi6bLwcH3FdprztcMqKRv
+	BW+KeI8/pCa6ukzmLB9g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUV5-000000050Ms-1Tt3;
+	id 1xaUV5-000000050NO-2PXR;
 	Mon, 07 Dec 2026 08:55:11 +0000
-Received: from out-197.mta1.migadu.com ([2001:41d0:203:375::c5] helo=mta1.migadu.com)
+Received: from out-180.mta0.migadu.com ([2001:41d0:1004:224b::b4] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUUt-0000000506x-1Dws
+	id 1xaUUu-0000000508N-2SrN
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 08:55:03 +0000
+	Mon, 07 Dec 2026 08:55:04 +0000
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=gpzRMJdhrVErBOAnykpIMVEqHIuIgG9Imr5ZaCo+SPw=;
+DKIM-Signature: a=rsa-sha256; bh=y2qu9GCsJIrUxdYzqp2sHqrzhWVH8eCKbU9E+0i8U0k=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796633697; v=1; x=1797238497;
- b=L+wvo5eet/91KytoFd1SKDkjJ5VlmzeAgq7ljvhKusyk1AmUjXmKCd9YItWnL+P2x/tjNDKA
- U93jE3BIi899iS+HlFsBa0XMXrawMFSGRuwMiqqskVKKmWwBjDjK4OEepxSe3Iz0WVQyVuPO3QT
- tjl0pWiDk6IlC6aZr8oes0JI=
+ t=1796633698; v=1; x=1797238498;
+ b=FsaLHil7IQIJ2Db8bn/VjMr3ZiuiP5Xvs9OKTuClfBPjtvA3708fCkg+XypkQP5ZcOUK69no
+ latEpHViF7NTHANbjRX4omsNV4ZKaAeHKGaA1j2mZhti+d85dcf4EAUDpn04zhrKNM3WpyXzbgg
+ vKOzcuWj9a21uSaDhJLx/VQ0=
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id ff9e6fe5099c9884;
-	Mon, 07 Dec 2026 08:54:56 +0000
-X-Mizu-Trace-ID: ff9e6fe5099c9884
+Received: by smtp.migadu.com with ESMTPS id 9bc3842a7ec2c5df;
+	Mon, 07 Dec 2026 08:54:58 +0000
+X-Mizu-Trace-ID: 9bc3842a7ec2c5df
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -60,16 +59,18 @@ Cc: Joey Gouly <joey.gouly@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 0/3] KVM: arm64: Honour KVM_VM_TYPE_ARM_IPA_SIZE under pKVM
-Date: Mon,  7 Dec 2026 08:54:53 +0000
-Message-ID: <20261207085456.3756860-1-fuad.tabba@linux.dev>
+Subject: [PATCH v3 2/3] KVM: arm64: Remove map_donated_memory_noclear()
+Date: Mon,  7 Dec 2026 08:54:55 +0000
+Message-ID: <20261207085456.3756860-3-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261207085456.3756860-1-fuad.tabba@linux.dev>
+References: <20261207085456.3756860-1-fuad.tabba@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_005500_267274_BF26A402 
-X-CRM114-Status: GOOD (  10.72  )
+X-CRM114-CacheID: sfid-20261207_005500_828910_25E4698E 
+X-CRM114-Status: GOOD (  10.25  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -81,70 +82,86 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi folks,
+map_donated_memory_noclear() translates and donates the PGD for
+__pkvm_init_vm(), its only caller. Its page-alignment test is covered
+by the PGD alignment check that runs before it.
 
-Changes since v2 [1]:
-  - Dropped the patch aligning the PGD of EL2's selftest VM. (Vincent)
-  - Added patch 2, which removes map_donated_memory_noclear(). (Vincent)
-  - guest_s2_zalloc_pages_exact() returns NULL on a failed allocation,
-    rather than WARN. (Vincent)
-  - Marked EL2's copy of the IPA limit __ro_after_init. (Vincent)
-  - Rebased on 7.4-rc3.
-  - Collected a tag from Vincent. (thanks!)
+Remove it. Translate pgd_hva first, so that the alignment check tests
+the translated pointer rather than cast a __kern one, and donate the
+PGD from __pkvm_init_vm() itself. A failed donation now returns the
+error from __pkvm_host_donate_hyp() rather than -ENOMEM.
 
-pKVM ignores KVM_VM_TYPE_ARM_IPA_SIZE and gives every VM the host's IPA
-limit, so the vgic_init selftest fails on any pKVM host whose limit
-exceeds 40 bits.
+Suggested-by: Vincent Donnefort <vdonnefort@google.com>
+Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+---
+ arch/arm64/kvm/hyp/nvhe/pkvm.c | 25 +++++--------------------
+ 1 file changed, 5 insertions(+), 20 deletions(-)
 
-With patch 3, a VM gets the IPA size its VMM requested, or the default
-40 bits if the VMM didn't request one. An out-of-range size is
-rejected, and so is the default on a host whose limit is below 40 bits,
-as they are without pKVM. kvmtool and QEMU request a size that covers
-their memory map, and crosvm requests the host limit, so their guests'
-memory and devices stay in range.
-
-Patch 1 rejects a PGD donation that isn't aligned to its size, which
-crashes EL2 today. Patch 3 lets the host choose the PGD's size and
-relies on that check.
-
-Tested on QEMU, with a 64K/PA_BITS_48 pKVM host on a 52-bit part, where
-the IPA limit is 52 bits and EL2 sizes a guest's stage 2 at 48. Without
-patch 3, KVM_RUN fails on a 52-bit VM's first access to a memslot above
-2^48. With patch 3 the access succeeds.
-
-On an M4, a protected kvmtool guest boots with the 32 bits it requests.
-
-Based on Linux 7.4-rc3 (aebb727447640).
-
-Cheers,
-/fuad
-
-[1] https://lore.kernel.org/all/20261105075606.367005-1-fuad.tabba@linux.dev/
-
-Fuad Tabba (2):
-  KVM: arm64: Remove map_donated_memory_noclear()
-  KVM: arm64: Honour the requested IPA size under pKVM
-
-Quentin Perret (1):
-  KVM: arm64: Check PGD alignment when creating a pVM
-
- arch/arm64/include/asm/kvm_hyp.h      |  1 +
- arch/arm64/kvm/arm.c                  |  1 +
- arch/arm64/kvm/hyp/nvhe/mem_protect.c |  3 ++
- arch/arm64/kvm/hyp/nvhe/pkvm.c        | 51 ++++++++++++++-------------
- arch/arm64/kvm/mmu.c                  |  4 +--
- 5 files changed, 32 insertions(+), 28 deletions(-)
-
-
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+diff --git a/arch/arm64/kvm/hyp/nvhe/pkvm.c b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+index 03e530e15b4a2..4d2b9b4c678a4 100644
+--- a/arch/arm64/kvm/hyp/nvhe/pkvm.c
++++ b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+@@ -748,20 +748,6 @@ static size_t pkvm_get_hyp_vm_size(unsigned int nr_vcpus)
+ 		size_mul(sizeof(struct pkvm_hyp_vcpu *), nr_vcpus));
+ }
+ 
+-static void *map_donated_memory_noclear(void __kern *host_va, size_t size)
+-{
+-	void *va = kern_hyp_va_host(host_va);
+-
+-	if (!PAGE_ALIGNED(va))
+-		return NULL;
+-
+-	if (__pkvm_host_donate_hyp(hyp_virt_to_pfn(va),
+-				   PAGE_ALIGN(size) >> PAGE_SHIFT))
+-		return NULL;
+-
+-	return va;
+-}
+-
+ static void __unmap_donated_memory(void *va, size_t size)
+ {
+ 	kvm_flush_dcache_to_poc(va, size);
+@@ -903,7 +889,7 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
+ 	size_t vm_size, pgd_size;
+ 	unsigned int nr_vcpus;
+ 	pkvm_handle_t handle;
+-	void *pgd = NULL;
++	void *pgd;
+ 	int ret;
+ 
+ 	ret = hyp_pin_shared_mem(host_kvm, host_kvm + 1);
+@@ -924,7 +910,8 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
+ 
+ 	vm_size = pkvm_get_hyp_vm_size(nr_vcpus);
+ 	pgd_size = kvm_pgtable_stage2_pgd_size(host_mmu.arch.mmu.vtcr);
+-	if (!IS_ALIGNED((unsigned long)pgd_hva, pgd_size)) {
++	pgd = kern_hyp_va_host(pgd_hva);
++	if (!IS_ALIGNED((unsigned long)pgd, pgd_size)) {
+ 		ret = -EINVAL;
+ 		goto err_unpin_kvm;
+ 	}
+@@ -935,10 +922,8 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
+ 		goto err_unpin_kvm;
+ 	}
+ 
+-	ret = -ENOMEM;
+-
+-	pgd = map_donated_memory_noclear(pgd_hva, pgd_size);
+-	if (!pgd)
++	ret = __pkvm_host_donate_hyp(hyp_virt_to_pfn(pgd), pgd_size >> PAGE_SHIFT);
++	if (ret)
+ 		goto err_free_hyp_vm;
+ 
+ 	init_pkvm_hyp_vm(host_kvm, hyp_vm, nr_vcpus, handle);
 -- 
 2.47.3
 
