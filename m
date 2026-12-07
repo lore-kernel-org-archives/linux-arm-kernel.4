@@ -2,159 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02282606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 07:47:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D290D606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 08:01:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=orZZ+Knv;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=VASapRet;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=oWCn6aEl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MN5Av++X;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m5Y+Kwpu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:References:In-Reply-To:Message-Id:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/UELgNCQUn91WWvmIkS9luPNWkAZ2pRYBYr/XoxCkTU=; b=orZZ+Knv+QpKbY
-	4mk2s+6iu+EesflpqjkvUe5xtctPlZ9LkSur2YyrsOVE/0Kw9LKc56cLEEcquAhoqMSZ3H4Kc1CjO
-	VqjhzGnk4bdnqicoOd7JnAfpXeXgNmxlU8fBMo0jNLsKczRPeGAdenqnWHK0rW65YNIZpCdUAczZ+
-	kLcRb3jq+JWQYS6p776dk9ztCIpHISnr8fRiNDRFRc7KhdoPGC0K4C1qZpYHbzylMgIE/1iCIm+8j
-	/abuEUkG7sbsoOpanO5dyagXxmzNhS2q208B7WXmwlOCUQQxGhv0fp4CBl0VPe+mmGAuniPyeEg9N
-	LxxxJlfWnExev/ytmbIA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=bhJlRDHM+PdSR3rULkBq5sjmkbjE+2zSm9dqHqYDrHQ=; b=MN5Av++XlfFq5GETkB//LNxMSo
+	E/2zk3S8e2bkK11yV8ZDva67b+48U4nO1dhnXLNR8CtYplALJmV28ES5pj/HSgm5F3YQUF/A+FgIl
+	307LjYQZ5V1V4ezVUu7dKxE1aqodu8Slloi6brnyUDLXihfcaTwlCSoFRbW4FZRNO8jA3YH3/UvKV
+	VNZ1ZZjifeAWakr+03zGo9qDzgvYni7Veop7pD6TcY/jC0SzPC1Ut5+wi5y862wF8InaTxH3+SnkN
+	JMp62aRjfDciEOdBH/z9xH8hjDwQi6hAGLp2rpPTlHt4LtmVMsq/p41dlnkuxhSdh/eCmAdWM3Z21
+	4RdQUWZg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaTRg-00000004qjm-10iA;
-	Mon, 07 Dec 2026 07:47:36 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xaTen-00000004s2c-0wgS;
+	Mon, 07 Dec 2026 08:01:09 +0000
+Received: from mail-pj1-x1032.google.com ([2607:f8b0:4864:20::1032])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaTRe-00000004qhA-0sKx
-	for linux-arm-kernel@bombadil.infradead.org;
-	Mon, 07 Dec 2026 07:47:34 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=MIME-Version:Content-Type:
-	Content-Transfer-Encoding:References:In-Reply-To:Message-Id:Date:Subject:Cc:
-	To:From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=/UELgNCQUn91WWvmIkS9luPNWkAZ2pRYBYr/XoxCkTU=; b=VASapRet42YOQGMDkxQQnAp6oT
-	lj3hi9rfImw23OnjC8lvU8o62wHqVlZU+v8njkrF7I0B3AKU+9O+emqMcsBTDWhFhqTP5/yuCp+BY
-	JhmKUekYdHFYCzE3WkaiTS5Y/WCULa2TbMIu6jv5dN34rASEFYlvCQYsE99Q7jRonWre4LjXPj7Wf
-	FwKS9dj0WZuXaEXrgJydKh3/NDklXBRQ/RbtYIDsCpyNGNjWL6+9sazyHciF+tCtXmaLs/WqTg2qr
-	0WWuQe5ZVBusV9DvNmTXk824OB/ew1EgbEzkaktd1DkRrEfUkv5T8cdpez81MVw1B2tfXt/rWX605
-	xKZuMuIg==;
-Received: from mail-francecentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20a::7] helo=PA4PR04CU001.outbound.protection.outlook.com)
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaTRX-0000000G8C1-1GJ9
+	id 1xaTek-00000004s28-14Fb
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 07:47:32 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YZie0sAS2Xui1IgjE4yUhml+5aGTQaSMn4Q+V1COAoqVvbA4ZNvB2p67NdMXXWJWQC8IYfUek/K24qtgETi7Ty0iHler45P+VSmeJYF0rIHZhl0nus+NE9yQepCgvF07UHybyoIqDBjhqtNmpIGRpYSE3oouvjuUZnJEEBoyJcpa+a1hcdh1FWBJqbA2oumaupA+ug2nu4B44pjS5li0/xX4Q0sL/suFG6/n48V9QCpGmHVCK8k76nQqTD78rowngc+EnAhhPOCzS1pD38tyM892ZwpJyBUwwaXfs7mEr9vaKQBNNOT6727AbIDAgHu6auxOVTikx6Z887nIHbUruA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/UELgNCQUn91WWvmIkS9luPNWkAZ2pRYBYr/XoxCkTU=;
- b=MjB9rt2gL7WIXkJJLvWRjvTKPes9pzcl+dYPI0ugjp4egUxulltqGqbNKzG28cPkrk/wDEvDw2bxnR0QW/UUb2IOEYOWuDqrSPkk75P6CU1KzJoXT43FJ/qxo+xFEbR9l6CZcttxfdaSJlEA4PFqCMtjPVQo5Iv8CCgxzRwW2sKdqMVFvGEwdrO6LJcoHofRSkSVqAjJCQj2ELEZOHeqXTPnBupcPy7x9j30tTfgPVApefPtT15+/BD6sZ/4iJJ7uwHPEeyLEgI+oQpahiHust9EHMpoF6kkVsB3lJoCEjetURU0T/hFEjAKxzw+1+wzYRriVdlnL+NLqoMKAbaT+w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/UELgNCQUn91WWvmIkS9luPNWkAZ2pRYBYr/XoxCkTU=;
- b=oWCn6aElvcN6ZSTQ4lO8UyIF/eZsnN27oYuvkkbzNhON6rdVW91F9DnZz8T6Vx2qIODRquZ3HGyQ7BsQv3ls6ZCIDMtoplcrZqNYaV84POitZQxWeMUm3PwLat8F8c1PiN9+uSvKtNh2Gm6x8qTla5BlWLO6ZxDe8k1TuoMjW+XKCRybv+s4dZT7MbZtqqdMwI3p+w3VaP6VCYrdTdc+pIdkbNHvTYnJwnxB4lb67UXR3/NWkBALMn/5IlYjzqhlSN/yaf6HPIXqQYjbXl/MXXEmmaeKruUQQWhQ5Hcc6QkfJdExLFTfGXNRoJTcYSBA4kmkW+YN5a7saj75V2JcKA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
- by MI9PR04MB847236.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec
- 2026 07:47:21 +0000
-Received: from VE1PR04MB7216.eurprd04.prod.outlook.com
- ([fe80::a9a5:cf83:dbe8:1f74]) by VE1PR04MB7216.eurprd04.prod.outlook.com
- ([fe80::a9a5:cf83:dbe8:1f74%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 07:47:21 +0000
-From: wei.fang@oss.nxp.com
-To: xiaoning.wang@nxp.com,
-	claudiu.manoil@nxp.com,
-	vladimir.oltean@nxp.com,
-	andrew@lunn.ch,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	chleroy@kernel.org,
-	richardcochran@gmail.com,
-	andrew+netdev@lunn.ch
-Cc: wei.fang@nxp.com,
-	imx@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v2 net-next 14/14] net: enetc: convert the RSST to the generic NTMP entry helpers
-Date: Mon,  7 Dec 2026 15:51:07 +0800
-Message-Id: <20261207075107.1711731-15-wei.fang@oss.nxp.com>
+	Mon, 07 Dec 2026 08:01:07 +0000
+Received: by mail-pj1-x1032.google.com with SMTP id 98e67ed59e1d1-3b0e0e65adbso1384223a91.3
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 00:01:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796630465; x=1797235265; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bhJlRDHM+PdSR3rULkBq5sjmkbjE+2zSm9dqHqYDrHQ=;
+        b=m5Y+KwpuZ0DeqItkFMxy2LLfhj868ris4hh+J5IbxrAJWUoDSXlRkyJwec/XlNrV+w
+         sZ0u8ZiTKaic7PPi/0N6/ss/ol1EqOqHu0T/guZGCVpeMhKHxBXeWxgFkvlsw62JXzIH
+         8yp+f6GYY1vrE9bd2u0S1mcjhyM9CXAnfr+1cxfRrR8d94SiaXG9SqenM0rntDdFR7Zd
+         LYyTJaheDLBoBMLQ+0qN/XdTqiTHwfGs0KuN07nt2BgPafn0EK1laeMOb3vCs/YiaAIQ
+         j2po0otOzqcB/VbOxJ7kwA9ddUoAGPJ8tBNpxLteQOmlW3UvUh0BCT6BZk2cgWvrTmwm
+         Mo1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796630465; x=1797235265;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bhJlRDHM+PdSR3rULkBq5sjmkbjE+2zSm9dqHqYDrHQ=;
+        b=p2Ap+J7C+FST5Q2h6ScJPamF/sPDsVH1CJr+ut4J2OBGlpEyTfMTQxB39D43uhgppI
+         +kGjKg4QUR/oUmtnwEX5iOvtjXxZMlD0UIZf0lmTIk8aB0PKwNlhJ+/UfzKke1cQXHMJ
+         VmjVeDZNJOhpQUpMf2smMBfuH5PxS0iqJKmdJbouTfyqpDfapWjy7a9k/7JUR5wiDktD
+         RvNYz84ZX+f31j8qucyGQk+rZ/HmaNr0qWrHSA33gFOC5IwAKXlRiKDoTGgnrXDKx3OD
+         nL75D5LRvN9X+zvcZ5b0TFlhQfglnxys+DBS+uuqXRXzgA52ls/YY77KE1afOz9BED+0
+         I50Q==
+X-Forwarded-Encrypted: i=1; AL+hErHgjxVs7tcoCpQGvTVX8BxaRo54atJFiOwATdRwBsfoylJM+oevdyuDEz4cmm7H13AXUlkt7wOOI/z9RAsNc5rW@lists.infradead.org
+X-Gm-Message-State: AB4q+uGOZ3VrwYZjxfpuLEjxvfw7HB+F807sfhgBZ7CGNPE5VJQpEcLa
+	syfj9MCFIOC5EaXRmXb8d2O68YWW+UGEog644HDmrZfDldPCAu2SrNJM
+X-Gm-Gg: AZFdTZcl8hfExqfOtjihF46vmU5ua55oOEWiV+/mFIJO4Aao37Jq/9sMv5jqu4ohHRB
+	zgND51TxoN68fSZK/P6hSXVKw/yxwyVH67uhH4bAYc4ZmZn5NOHjlIswOuvjcuG8XOaJdh6nVj6
+	peq+9suKJSEI/Ax/mDAKZlbGx6p+jF0bL85/7yvsEtSQ0N8Cgfor93IXe8Tm3sZJZtRNSgviCps
+	H7NEurYYVuXoxNjYsj7O2MS6NstcO+08kxM4YpzuWlstVibpsrthf7XmIobrB44DbZw6XyiEway
+	UQUndgfJPnS/0K+LNT7jk9FEjILZHs6bFSoiV0+7F505lDcrb0oFHh67IGRi3ZIqgroXUG+0JZ8
+	xuxZwgD8gQcW0tISUVUcWoQ0FNs/K/HcnWZz5dRUL1t1RrKmWU8pfjoJDZTwsNTNf4BTotUbCRf
+	WouuDKhcLjChFHGt+aHqPm2UUsjph7F8F3wkWDTiSPWOe1VZc0cGpaLVCPPfVxDvaSM3DwJkrJh
+	+mbd3ArRD0XUiTFxKBw7qTt1mMliO76EsT7eYLyBiiV6YR3kihAQooJMGuB+c/zDhML4k8b5kD/
+	c3NPidlT4dMYvz+Av6sCo+LdqAsQ
+X-Received: by 2002:a17:90b:390a:b0:3b4:1bf1:9894 with SMTP id 98e67ed59e1d1-3b5e0639662mr8618229a91.33.1796630464744;
+        Mon, 07 Dec 2026 00:01:04 -0800 (PST)
+Received: from server227.. ([39.170.101.209])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8dfb3cc7b48sm3101584b3a.46.2026.12.07.00.01.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 00:01:04 -0800 (PST)
+From: Zxyan Zhu <zxyan0222@gmail.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: netdev@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	Zxyan Zhu <zxyan0222@gmail.com>
+Subject: [PATCH net-next] net: stmmac: enable the XGMAC CSR parity checker
+Date: Mon,  7 Dec 2026 16:00:58 +0800
+Message-Id: <20261207080058.1529334-1-zxyan0222@gmail.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261207075107.1711731-1-wei.fang@oss.nxp.com>
-References: <20261207075107.1711731-1-wei.fang@oss.nxp.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SG2PR02CA0155.apcprd02.prod.outlook.com
- (2603:1096:4:c9::18) To VE1PR04MB7216.eurprd04.prod.outlook.com
- (2603:10a6:800:1b0::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: VE1PR04MB7216:EE_|MI9PR04MB847236:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: f597bd01-5389-4b81-9ba7-69bf034fdae2
-request-id: 7037eb87-2243-4544-bc2c-08df54365360
-X-MS-Office365-Filtering-Correlation-Id: 7037eb87-2243-4544-bc2c-08df54365360
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|7416014|376014|366016|23010399003|1800799024|11063799006|261009223027099003|921020|22082099003|18002099003|261028144727099003|10067099003|56012099006|261102130727099003|261102123227099003|261021123027099003|261021121427099003|261026140227099003|261026121527099003|261022075727099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: vvn6PNR5Y0xWqXUuduuv0zfQomvn0l9Dvx9BUFEgGUvodmQeH/GuWcm/BE55WsQZBz4Nr1TH5piCEQaUFbbYC9Zb2ITq9I1gtdoV+KSrz7KWPAWHWiuOSTX0ITVhS9519g21nI6dMHJSTi3b0SdSsFx6Msyyj4pNQPwsLaefkPjUDFJnTyv1U/fFPDqw5ESE3MJ7lTdDToqwOZqf/jrts9Lne6G7gIhyqad+QQBiZC9bzVBBv4dmcDcKeq4PPLqmXRepS88xaCMedZoKVn3741C56xfpf4bKlJ0FkO/iitBwR3KxYHxObNfmTNAJlVPBKFJ2KvMRjhH0Jh3LfkBxN5eqPHP5lGvyqVVs2YNdhKyAZ+mtQSQoR8TMUqffvju9anAOMO+lkKAZ3A1lpK12Jt6Rz19g8mCiD9ObfH2CMM9b4X5NEbH5cF/IA8gvE5uTNfw0tGsjrZTbOkxu2GZxwug0jNoqKRNxnWFaChQ627ypLtFc+9auZVeR+uRUvmo9U2MbMXmKDVMuuCTAuBaKaXNLRjbvsmLN27E52YXKeUq87RmeUIscRi0djVFFLyhL9kOTke2/86Qo63jCz8wPuP3tvF2JGAWnhPSUu0ZWsLOqcA8rQoYbViRQW0xCnK2V06iWAbUUqN8cdn4kjqNFNTSjsHdLnSf03uts+ySRntQCYZ3CW+UFAn1Adu5qcKUxIBVTypBs2ionm7ki4vqPkg==
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(376014)(366016)(23010399003)(1800799024)(11063799006)(261009223027099003)(921020)(22082099003)(18002099003)(261028144727099003)(10067099003)(56012099006)(261102130727099003)(261102123227099003)(261021123027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261022075727099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?xTGX8dVX89+4CzyTCUN4MGWRtXnUc17NARZ6pOoglcnQplPsGCMw/DkVvzVs?=
- =?us-ascii?Q?OOSycED8LW07o7uYhq/YUqFFfQ9QPor+DG4lrvvbxOIcc/UtAtEeW57rdUTx?=
- =?us-ascii?Q?kZW/qUHag/apVhnEy0UGE+maj66FTTVIwqtmCQD3T7R4DKaVTA4itGU5Hsaj?=
- =?us-ascii?Q?S7xkFEy/ojC62JbnbWTI7dWG+eMga0Y9+OasiE8PH8xZ71x9P9V7niew4aOy?=
- =?us-ascii?Q?3NhtKdBU3I7ZGoCs683a0CQl6ipIfK+a3Q7kjIt01i35YA62oRtcCL0dCIf4?=
- =?us-ascii?Q?pt3B6gOnlpnTj7pyxkUGh47toLnxfkwhO/0AIx4MNbQm+PcwIKlfTOOoxML3?=
- =?us-ascii?Q?mfTACtmHccZU5znc+JhqW1yQNzaD7HJByiE0Bk4hr+RgOoJ2WH1H8xRQnhAe?=
- =?us-ascii?Q?i0hMcH2fJwcZDjq85ozvFv18mgrscrQz16Iiy8mxTy2YHmnTOVgsBXx1nHmC?=
- =?us-ascii?Q?M3WopmxJz4wOmmMTH63K9gsSzLjMj1d1HLb7x3w/iFff0oraSLWAsFPls0VA?=
- =?us-ascii?Q?bwHLKSL+oIUrWI8t03fSNuSgTI3X61+eJJ0WctxU3Hbxh4xRZPMABBBeITRU?=
- =?us-ascii?Q?0KDvZK3PMSLZn6oelNJ8GSXVVGNbgz2l8LWoxhrZBdJjIdwZgPiNn+d0xvMU?=
- =?us-ascii?Q?kEeWUthNAgI8x2g5l6+6KtwSQ6bn47sfyis8NbFnjEdfpR5CvK5OofEvsSe9?=
- =?us-ascii?Q?oAbvdgZMvmFB9YZyFNRjlZ0TAk6uPjLlYZpaZul8N9P15E59XXXKvbwk57CL?=
- =?us-ascii?Q?oAYVMwdvX+PGUoC5ZEbPW/qGh8PWVdztpd8NwaSkODaQaiBboWPDDJHwCu5T?=
- =?us-ascii?Q?EF/uGKoT9Fv0T5+G5L68pxa07828p22jx587R7+mq2e13txD0sA+pxwoKKpl?=
- =?us-ascii?Q?k0XVz/VmLqXOubFiA2uUXDv9FxIpOSrOOVnWPDLLekbaACWEpUNKOVN+iymI?=
- =?us-ascii?Q?eaL7F36JW5DLu0lKCZPj3Uc1a5i9M7ofBjCinrSdGEKrx1c1fKTk/0yZC5yk?=
- =?us-ascii?Q?F4KrFuz1JmhMnv6/F3okiKUv+ZbiEuJSp7tqYaBXcjW0IvQqg7PwOohNqZjQ?=
- =?us-ascii?Q?dLvbPacqg4RoJWsHGbjIeIeu7F3FmZFHR6Cyih0SVGl9Tl0WM61UDOQcZel2?=
- =?us-ascii?Q?AZcOUR08/HdiGFCQF9ZR9kztIu8x9bGcIJvl73sFsx8hmIMIX23wB4xxVsk5?=
- =?us-ascii?Q?XXjDTQMfNpid2Q9SP5h4tPx83Qpq8wAHAv8Oq7iZ0I/hr9WM21Fsur0lTNvQ?=
- =?us-ascii?Q?uuFM9VmpXfw1/7t9fmz8InS8+nUytCRWgsAmXSdGT5sdAnTS0By0XLAWpSrs?=
- =?us-ascii?Q?yprEl6Tkbbyvki2UGNeC/lXKsmHsqhzncZi6gjNvUyas1b12gKgKsyxz40eH?=
- =?us-ascii?Q?d9wE5FDqaoQvAzWr/Cp5U3l2TxFqqLuVjp+1GmziefDdKgPQZFjKWrRu60qe?=
- =?us-ascii?Q?iVU5VdXKegVT9UAs+nlqqw/DQoh96Be84RwfZz0Q52ZOjB1n6mISCGwI0aei?=
- =?us-ascii?Q?/9KjdQ6jFCFf+6k6dGZRc8LmLBL02pPoT2m2rjJKNbY1R71vj5VVSWE5q8he?=
- =?us-ascii?Q?+04hPJUxCvBlIjj9xChvd2D8dQ13pGA5xHPKI/CFs9v816KggFcECzkTg5gN?=
- =?us-ascii?Q?qsBMHFqq6+RMORHK/ZaSjHX8kKirhi8wICoPUwL1zgXLqo3t/3+Ja4pGwaau?=
- =?us-ascii?Q?d3ZZigby2PE4US0Fj8RaZSldEtHOjs1ii4FxgaHCa+rz0Wh1TeWhBp82JKnp?=
- =?us-ascii?Q?AcaLl38SQKuHH8CfiEb5jUhZbXgp2CzHXqQiO6lMZbnN/fvmdG4m?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7037eb87-2243-4544-bc2c-08df54365360
-X-MS-Exchange-CrossTenant-AuthSource: VE1PR04MB7216.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 07:47:21.5093
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FmpKsmj8bPLve7gaDiY/TG/dBgfIpI8mkxGV058v2XY5cqSjK6Cv2V1sIqV3+BoWMTgSNkYNgp8REecblnZ2Y31YiqtpARKpKbsSYlB3ZhsvdSwIQzwd+/+OcbA/bLPs
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI9PR04MB847236
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_074730_919297_5CEF9B09 
-X-CRM114-Status: GOOD (  18.02  )
-X-Spam-Score: 0.9 (/)
+X-CRM114-CacheID: sfid-20261207_000106_320879_A398293A 
+X-CRM114-Status: GOOD (  11.92  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -165,182 +106,65 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Wei Fang <wei.fang@nxp.com>
+DWC_xgmac protects the safety-relevant control registers with parity:
+parity is generated for each write to the protected CSRs and validated
+on application reads and on a periodic safety read.  A mismatch is
+reported through the CPI bit of MAC_DPP_FSM_Interrupt_Status, which
+the driver already logs when it handles MAC safety interrupts.
 
-The RSS table (RSST) still open-codes its own CBDR sequences for the
-update and query operations, duplicating the logic that is now
-provided by the generic ntmp_update_entry_by_id() and
-ntmp_query_entry_by_id() helpers.
+The feature is selected by DWCXG_ASP_ALL, so it is present in every
+ASP configuration that reaches this point (0x1/0x2/0x3); the EASP-only
+configuration (ASP 0x4) has already returned above.
 
-Add a set of table ops for the RSST, moving the packing of the group
-values into the request buffer and the unpacking of the queried
-groups into ntmp_rsst_pack_v0() and ntmp_rsst_unpack_v0(), and
-register them in ntmp_table_ops(). With the ops in place, convert
-ntmp_rsst_update_entry() and ntmp_rsst_query_entry() into thin
-wrappers around the generic helpers.
+Enable the checker by setting CPEN of MAC_SCSR_Control.
 
-Signed-off-by: Wei Fang <wei.fang@nxp.com>
+Tested on XGMAC 3.10 and 3.40 cores.
+
+Signed-off-by: Zxyan Zhu <zxyan0222@gmail.com>
 ---
- drivers/net/ethernet/freescale/enetc/ntmp.c | 112 +++++++++-----------
- 1 file changed, 49 insertions(+), 63 deletions(-)
+ drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h      | 2 ++
+ drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c | 7 ++++++-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/freescale/enetc/ntmp.c b/drivers/net/ethernet/freescale/enetc/ntmp.c
-index 4e3aa41ae826e..5d8ad91782514 100644
---- a/drivers/net/ethernet/freescale/enetc/ntmp.c
-+++ b/drivers/net/ethernet/freescale/enetc/ntmp.c
-@@ -347,6 +347,45 @@ static const struct ntmp_tbl_ops *ntmp_get_maft_ops(u8 version)
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+index 1fd501728b18..db6616222857 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
++++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+@@ -174,6 +174,8 @@
+ #define XGMAC_TMOUTEN			BIT(0)
+ #define XGMAC_MAC_FSM_ACT_TIMER_TMR		GENMASK(9, 0)
+ #define XGMAC_MAC_FSM_ACT_TIMER_NTMRMD		GENMASK(19, 16)
++#define XGMAC_MAC_SCSR_CONTROL		0x00000164
++#define XGMAC_CPEN			BIT(0)
+ #define XGMAC_MDIO_ADDR			0x00000200
+ #define XGMAC_MDIO_DATA			0x00000204
+ #define XGMAC_MDIO_C22P			0x00000220
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+index d5bcbd6dfadf..3aa61e37a9f2 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+@@ -889,7 +889,12 @@ dwxgmac3_safety_feat_config(void __iomem *ioaddr, unsigned int asp,
+ 		writel(value, ioaddr + XGMAC_MAC_FSM_ACT_TIMER);
  	}
- }
  
-+static void ntmp_rsst_pack_v0(const void *entry, void *buf, int access_method)
-+{
-+	struct rsst_req_update *req = buf;
-+	const u32 *table = entry;
+-	/* 5. Enable Data Path Parity Protection */
++	/* 5. Enable CSR Parity Protection */
++	value = readl(ioaddr + XGMAC_MAC_SCSR_CONTROL);
++	value |= XGMAC_CPEN; /* CSR Parity Feature */
++	writel(value, ioaddr + XGMAC_MAC_SCSR_CONTROL);
 +
-+	for (int i = 0; i < RSST_ENTRY_NUM; i++)
-+		req->groups[i] = (u8)(table[i]);
-+}
-+
-+static void ntmp_rsst_unpack_v0(const void *buf, void *entry, bool only_eid)
-+{
-+	const u8 *group = buf;
-+	u32 *table = entry;
-+
-+	group += NTMP_ENTRY_ID_SIZE + RSST_STSE_DATA_SIZE(RSST_ENTRY_NUM);
-+	for (int i = 0; i < RSST_ENTRY_NUM; i++)
-+		table[i] = group[i];
-+}
-+
-+static const struct ntmp_tbl_ops rsst_ops_v0 = {
-+	.req_ua_len = sizeof(struct ntmp_req_by_eid) +
-+		      RSST_CFGE_DATA_SIZE(RSST_ENTRY_NUM),
-+	.resp_query_len = NTMP_ENTRY_ID_SIZE +
-+			  RSST_CFGE_DATA_SIZE(RSST_ENTRY_NUM) +
-+			  RSST_STSE_DATA_SIZE(RSST_ENTRY_NUM),
-+	.pack = ntmp_rsst_pack_v0,
-+	.unpack = ntmp_rsst_unpack_v0,
-+};
-+
-+static const struct ntmp_tbl_ops *ntmp_get_rsst_ops(u8 version)
-+{
-+	switch (version) {
-+	case NTMP_TBL_V(0):
-+		return &rsst_ops_v0;
-+	default:
-+		return NULL;
-+	}
-+}
-+
- static void ntmp_ipft_pack_v0(const void *entry, void *buf, int access_method)
- {
- 	const struct ipft_entry_data *e = entry;
-@@ -670,6 +709,8 @@ static const struct ntmp_tbl_ops *ntmp_table_ops(int tbl_id, u8 version)
- 	switch (tbl_id) {
- 	case NTMP_MAFT_ID:
- 		return ntmp_get_maft_ops(version);
-+	case NTMP_RSST_ID:
-+		return ntmp_get_rsst_ops(version);
- 	case NTMP_IPFT_ID:
- 		return ntmp_get_ipft_ops(version);
- 	case NTMP_FDBT_ID:
-@@ -1003,82 +1044,27 @@ EXPORT_SYMBOL_GPL(ntmp_maft_delete_entry);
- int ntmp_rsst_update_entry(struct ntmp_user *user, const u32 *table,
- 			   int count)
- {
--	struct rsst_req_update *req;
--	struct netc_swcbd swcbd;
--	struct netc_cbdr *cbdr;
--	union netc_cbd cbd;
--	int err, i;
--
- 	if (count != RSST_ENTRY_NUM)
- 		/* HW only takes in a full 64 entry table */
- 		return -EINVAL;
- 
--	swcbd.size = struct_size(req, groups, count);
--	err = ntmp_alloc_data_mem(user->dev, &swcbd, (void **)&req);
--	if (err)
--		return err;
--
--	/* Set the request data buffer */
--	ntmp_fill_crd_eid(&req->rbe, user->tbl_ver[NTMP_RSST_ID], 0,
--			  NTMP_GEN_UA_CFGEU | NTMP_GEN_UA_STSEU, 0);
--	for (i = 0; i < count; i++)
--		req->groups[i] = (u8)(table[i]);
--
--	ntmp_fill_request_hdr(&cbd, swcbd.dma, NTMP_LEN(swcbd.size, 0),
--			      NTMP_RSST_ID, NTMP_CMD_UPDATE, NTMP_AM_ENTRY_ID);
--
--	ntmp_select_and_lock_cbdr(user, &cbdr);
--	err = netc_xmit_ntmp_cmd(cbdr, &cbd, &swcbd);
--	if (err)
--		dev_err(user->dev, "Failed to update RSST entry, err: %pe\n",
--			ERR_PTR(err));
--	ntmp_unlock_cbdr(cbdr);
--
--	return err;
-+	return ntmp_update_entry_by_id(user, NTMP_RSST_ID, 0, (void *)table,
-+				       NTMP_GEN_UA_CFGEU | NTMP_GEN_UA_STSEU,
-+				       0);
- }
- EXPORT_SYMBOL_GPL(ntmp_rsst_update_entry);
- 
- int ntmp_rsst_query_entry(struct ntmp_user *user, u32 *table, int count)
- {
--	struct ntmp_req_by_eid *req;
--	struct netc_swcbd swcbd;
--	struct netc_cbdr *cbdr;
--	union netc_cbd cbd;
--	int err, i;
--	u8 *group;
--
- 	if (count != RSST_ENTRY_NUM)
- 		/* HW only takes in a full 64 entry table */
- 		return -EINVAL;
- 
--	swcbd.size = NTMP_ENTRY_ID_SIZE + RSST_STSE_DATA_SIZE(count) +
--		     RSST_CFGE_DATA_SIZE(count);
--	err = ntmp_alloc_data_mem(user->dev, &swcbd, (void **)&req);
--	if (err)
--		return err;
--
--	/* Set the request data buffer */
--	ntmp_fill_crd_eid(req, user->tbl_ver[NTMP_RSST_ID], 0, 0, 0);
--	ntmp_fill_request_hdr(&cbd, swcbd.dma, NTMP_LEN(sizeof(*req), swcbd.size),
--			      NTMP_RSST_ID, NTMP_CMD_QUERY, NTMP_AM_ENTRY_ID);
--
--	ntmp_select_and_lock_cbdr(user, &cbdr);
--	err = netc_xmit_ntmp_cmd(cbdr, &cbd, &swcbd);
--	if (err) {
--		dev_err(user->dev, "Failed to query RSST entry, err: %pe\n",
--			ERR_PTR(err));
--		goto unlock_cbdr;
--	}
--
--	group = (u8 *)req;
--	group += NTMP_ENTRY_ID_SIZE + RSST_STSE_DATA_SIZE(count);
--	for (i = 0; i < count; i++)
--		table[i] = group[i];
--
--unlock_cbdr:
--	ntmp_unlock_cbdr(cbdr);
--
--	return err;
-+	/* RSS table only supports entry_id 0, so setting compare_eid to
-+	 * true is meaningless, so set it to false.
-+	 */
-+	return ntmp_query_entry_by_id(user, NTMP_RSST_ID, 0, (void *)table,
-+				      0, false);
- }
- EXPORT_SYMBOL_GPL(ntmp_rsst_query_entry);
- 
++	/* 6. Enable Data Path Parity Protection */
+ 	value = readl(ioaddr + XGMAC_MTL_DPP_CONTROL);
+ 	/* already enabled by default, explicit enable it again */
+ 	value &= ~XGMAC_DPP_DISABLE;
 -- 
 2.34.1
 
