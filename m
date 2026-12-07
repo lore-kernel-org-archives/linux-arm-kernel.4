@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF9A4606A338
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 12:35:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30DD7606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 12:35:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GQooPDf8;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AK6WWMF5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MU4oNAWz;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c5mWExVA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,73 +14,73 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=avB5xdV+Ak/xnPbvMrNAcY7TDJF0KGUHYcnzP9vYG/E=; b=GQooPDf8lQBrkTqd8ZsjfomFk5
-	3vK+CY3eLhFU4KIcHrCKIGuymdyX10sB43sp+BRyq/GqbpFh+l/r1vi7otLlCYVeRVnqMEzgpp6//
-	Q8fmMe5AZfeoC4zrgg21muycu/3eaNQCcL3uyCQ6euiUOZoxMIUJMx960/M5rfzO3dZm+NWdl6Z7n
-	BAbv2fUXsl1wTQoVHruKR3bL5DnjIurmrtftvLkkLpCUny9RosedZiHREpJqGo18Vtnqqps1lZNfC
-	J5ByzxCkZuxsLL0bj42BBjKdRrbHw8uJJ7FxMjC4kS9G7w/obNzJ2ro5lJ3pHEMSs7fuTd9AbSj6n
-	JlPWpSdQ==;
+	bh=vZc16wKS7WV5aDm+9dsIG2Ew9ZUUhLQAoGjUw6RpXZ4=; b=MU4oNAWzrJ0LDoHube/ntWkpxC
+	Y+qzr50VmYAp8R2Tb3c07xuRVHkJplafJsWTfTDLmPqtfi+Okcv1vWaupv9NH8/DoCtD2WZWt39sT
+	eoHDWsO/3Spg4bTXM8SNmfvWuOArU1xnvYhipXCV/MkQM6GdZsi2eEWgiWP6vK8iTPduq3iGtc8uA
+	/7d0bc0JXutbf+6mYN2kg2s3j6PYY3ovPCi/wlSB6Ut9dNeQ02TL8QeJvwK8fklG+TyQAJtEnA6Uj
+	UwUUUdu40xk2ZHYA/bjQXnx7RwPdS6Yc0I0qOV0kwsvErZBTpcp1E6Ali/B0e7PzabCxW2UZYtpsN
+	TnampycA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXvv-00000005ddx-33Zp;
-	Mon, 07 Dec 2026 12:35:07 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xaXvw-00000005deL-069C;
+	Mon, 07 Dec 2026 12:35:08 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXvu-00000005dcd-0VOn
+	id 1xaXvu-00000005dcb-0mqw
 	for linux-arm-kernel@lists.infradead.org;
 	Mon, 07 Dec 2026 12:35:06 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A3B0544E22;
+	by tor.source.kernel.org (Postfix) with ESMTP id 6272E62067;
 	Mon,  7 Dec 2026 12:35:05 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796646905;
-	b=jc6ZyrqsUc0tQX5KvJzDHVGCMdc2p/EzS7MVL5KXYE+XSvXtML5Ya9vCt/Ih1V9WI/Fq
-	 f0amaWy62YSE0WIZFeoWTx6xbZEn9FAE3D9Ddvt6PABj100T/95r2l7Wbuj6zqlnbmX5y
-	 VRPE/U7VELE0KCJWVvM8K8P3iQJIemcwsQjUXJy1OYm9z5uIpsOcoTGf9GXL/Zce5NM+E
-	 53UjFj6Ekktqs1Sn+QZtvsyw58zINmZ++/R+8i74XD2ZWn7C/0+4xFem/lNpJJ0CmfWk/
-	 9JoybojDvk74V35UhKVFX/zuYiRl22jmEsvCLdYJRijoK5MlnoBrJ3P3miPB3ViiBHQ==
+	b=yHblmBM+5AsNDrvgx7FPq8k+NZrxIDjwEPzA3bv0AsHWAXf5MQTJHrWTeqkMEv226vfH
+	 8IP9ZPqE8bKvSVtIb/e5fSr1BpV1RNIyLcr/HShiAW0OYnAC9Tp/EHGsrsb6KqvfTtasU
+	 N6OAZ4LOv7gBsms6jHb2QLvafY/L/wBdl6CQSQty2qtEV6HXXbNtkH7eqduZp4rWfd0Ge
+	 O1kixdKJaw7mvZTFKk2i67mLFJiPZysiVrXsckcg0p4tzYiuzXU7Q7cTBzJ2O9eXrIpV7
+	 3jA3KFt7mGEXWym9YahMKSeRNaO/mN/w9pZLov2auwLBlPfUTYmMgkcI/n+8uYvhM0w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796646905;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=avB5xdV+Ak/xnPbvMrNAcY7TDJF0KGUHYcnzP9vYG/E=;
-	b=dDYL1Q2LiX5vaqh7IUXVN3y1vfyB4IRgJ9skYLAvXNZUF0nXlIJ+zQhXD6mI1qA0ya7j
-	 NDzVtmyrxrr2Wju6FjLPJOn5u27nWu9AYU7spFhhSQXXK8bTYZqhp13jIs/mznt/QbvDI
-	 ImEt55lVSscTLr1UWGijhq4/hpsvDD+T7jG+NflzYoQa4mmpPyKrt5+As+dQRerH8tyQm
-	 ZcKc05YVoeKsD6uGnB6e1s2HRFlkx2H6tQBUDX4ADBZFNu1KeUf0xGgtJ0OqI1Kkv6sBY
-	 1WiLnEXBhmEjtyZAnxmn8cv1RU3x6Xy1w4ytHDGYpM4OFdWYIb3ijisUam0Ti6q10kg==
+	bh=vZc16wKS7WV5aDm+9dsIG2Ew9ZUUhLQAoGjUw6RpXZ4=;
+	b=xUM32jTzwig9Rrxf3yHFQxSNm01vX458/IwJ1mUzicb6lfxqKrFifVX6Mw49QAAw6Z55
+	 KqDaC0OSiyK9FYs5780Eoan5NQuB0Qtg9l7qpOX0o6m/4PG8WEafZ1Pl/d+nq4X+UGFgH
+	 3UXZ7+eog0Z7AWg/N0MgUpIqMYjhirxaZqYikh5Zi10iv1AxjhThTk+sZsvDN87LW06RD
+	 VVIhANbCuBrWJ0UZfCKxk75Sd0Q/MmMXB2O7lx6ZkbaYwvnydOsvpgzfOuQ636zjKN9za
+	 XiyzfSRuGh5Lv6sW2mVpXIQcaeJ1746CaFdgIZc1psRMq6UFdXX5wv2yKfZqS0GKssA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5E20F1F0093B;
-	Mon,  7 Dec 2026 12:35:04 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E141D1F00A1F;
+	Mon,  7 Dec 2026 12:35:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796646905;
-	bh=avB5xdV+Ak/xnPbvMrNAcY7TDJF0KGUHYcnzP9vYG/E=;
+	bh=vZc16wKS7WV5aDm+9dsIG2Ew9ZUUhLQAoGjUw6RpXZ4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=AK6WWMF5JwgYK/nqHSxc4kEi87xQe+66Oi6t326E2xGHyemlVjhv8B7NCYi5C3Uip
-	 fQyCvUF1a/ViC5eMStx7OyeNcSxOdNkBclolnSvi/Z507O1oZMyCtf8HS5Sfmv/OtJ
-	 ecCz1Mg/+LVEKIk6yc+3Fn82TAWeo84lcHYcP9rbVud+vuP5ZWPOpI1Xyc42Vs+sC8
-	 esgjr26+duQAt1f+BePkmSnIWoxbUubXPE3Km65z9K1Wu0KlE7OkLnbqifo4Z5yXRA
-	 Xcpa7oRJRdZLBhqmGTzouxHLwzMAs47CwzlFeAzXUfeXnhvenpLyVNW9emj+ihu1TL
-	 UC9rAowMLVcDQ==
+	b=c5mWExVA374viyLLYzFqea5aWsZ4ljTFnEjbVLhWQrWdRLpPCqV0kqBK44Md4s0EJ
+	 mtXqOJF0iro4DRLrw1ttkV5bVy91KkfD1Seyp0VseEaXmIr2ehORy+yHOHLQKuW7Uc
+	 ug1GZ22OXtrzJ/O56jb+1LVfM8DDKkSNecErBimfgbl4S/34wlDW26U12QVbLlfi4n
+	 wrWrvM6bTOelWTfFFQv6UGwWv9uIReKoZ40hQxEMgKwn4Yn9xUHM3M9wJSDOcMROOo
+	 591eQx0tZ2HAWNUAnhUp8g3Jp96KtTiOuanf+IG2qBRab2LwaefFfgTEZRQ19efNnn
+	 ZvOb4NO6m2/SA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C2B1150CCF;
+	by lkml.kernel.org (Postfix) with ESMTP id 6FAE850CC7;
 	Mon,  7 Dec 2026 12:35:00 +0000 (UTC)
 From: Michael Reeves via B4 Relay <devnull+michael.reeves077.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 12:35:01 +0000
-Subject: [PATCH v6 5/8] HID: apple: Add support for DockChannel HID
- keyboards
+Date: Mon, 07 Dec 2026 12:34:59 +0000
+Subject: [PATCH v6 3/8] dt-bindings: input: apple: Add DockChannel HID
+ transport
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-b4-apple-mtp-keyboard-v6-5-5981a5a9700d@gmail.com>
+Message-Id: <20261207-b4-apple-mtp-keyboard-v6-3-5981a5a9700d@gmail.com>
 References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
 In-Reply-To: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
 To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
@@ -94,11 +94,11 @@ Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
  linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-input@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796646898; l=6641;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796646898; l=4146;
  i=michael.reeves077@gmail.com; s=20261107; h=from:subject:message-id;
- bh=GWQx+8/fKV7p2kYbODsbbeSApp23ZmGlWYQRQ6uy4FE=;
- b=xi8G/nVrq7MYSQCxtrXAFV5JhBS7TZ98MnFqjCS5Wv34ROd2adBz+6Y1hr6Svre7b3+GOXZLU
- 56HGTNazv9jBwt3GlI5J/jHw9J+XQ7isERzC65Ubq2O/bTQYn7wj/Ze
+ bh=VyzcIS0RWZQt8Ji32Zn0W2/M6bl2un9nGJAhBf7WpcM=;
+ b=uD/EJ8tbznnB6tcB0B31NKMYcNQxvUvcvBcz7zZJ7Xk/Ypqpob2E41JwRoh1DmkE/tGYxCTS8
+ b6lKgAZmK57AuFU3vvilM7t6CZeXT38dYAaFg3yveB7brkiRGmTQDOx
 X-Developer-Key: i=michael.reeves077@gmail.com; a=ed25519;
  pk=ykwkLcuByJYb/cdLc2UuoYP03pIzwrscEZg30+4tJL8=
 X-Endpoint-Received: by B4 Relay for michael.reeves077@gmail.com/20261107
@@ -126,170 +126,129 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Michael Reeves <michael.reeves077@gmail.com>
 
-DockChannel keyboards are registered as host-bus Apple HID devices
-instead of USB or Bluetooth devices.
+Apple internal keyboards and trackpads behind MTP are exposed through a
+DockChannel HID transport.
 
-Match them in hid-apple and use the modern Magic Keyboard function-key
-table.
+Describe the transport's mailboxes, DART, and input properties, and
+reference the common HID schema for hid-country-code. An optional
+apple,has-stm property indicates shared device identifiers and serial
+numbers are detectable via the attached trackpad hardware.
 
 Reviewed-by: Neal Gompa <neal@gompa.dev>
 Signed-off-by: Michael Reeves <michael.reeves077@gmail.com>
 ---
- drivers/hid/hid-apple.c | 105 +++++++++++++++++++++++++++---------------------
- include/linux/hid.h     |   1 +
- 2 files changed, 60 insertions(+), 46 deletions(-)
+ .../input/apple,t8112-dockchannel-hid.yaml         | 90 ++++++++++++++++++++++
+ MAINTAINERS                                        |  1 +
+ 2 files changed, 91 insertions(+)
 
-diff --git a/drivers/hid/hid-apple.c b/drivers/hid/hid-apple.c
-index a1e4372d904d..a4a635291d11 100644
---- a/drivers/hid/hid-apple.c
-+++ b/drivers/hid/hid-apple.c
-@@ -399,6 +399,12 @@ static bool apple_is_omoton_kb066(struct hid_device *hdev)
- 		strcmp(hdev->name, "Bluetooth Keyboard") == 0;
- }
- 
-+static bool apple_is_dockchannel_keyboard(struct hid_device *hdev)
-+{
-+	return hdev->bus == BUS_HOST &&
-+	       hdev->group == HID_GROUP_APPLE_DOCKCHANNEL;
-+}
+diff --git a/Documentation/devicetree/bindings/input/apple,t8112-dockchannel-hid.yaml b/Documentation/devicetree/bindings/input/apple,t8112-dockchannel-hid.yaml
+new file mode 100644
+index 000000000000..bc8a8d0b8c4f
+--- /dev/null
++++ b/Documentation/devicetree/bindings/input/apple,t8112-dockchannel-hid.yaml
+@@ -0,0 +1,90 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/input/apple,t8112-dockchannel-hid.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- static inline void apple_setup_key_translation(struct input_dev *input,
- 		const struct apple_key_translation *table)
- {
-@@ -486,53 +492,57 @@ static int hidinput_apple_event(struct hid_device *hid, struct input_dev *input,
- 		asc->fn_on = !!value;
- 
- 	if (real_fnmode) {
--		switch (hid->product) {
--		case USB_DEVICE_ID_APPLE_ALU_WIRELESS_ANSI:
--		case USB_DEVICE_ID_APPLE_ALU_WIRELESS_ISO:
--		case USB_DEVICE_ID_APPLE_ALU_WIRELESS_JIS:
--		case USB_DEVICE_ID_APPLE_ALU_WIRELESS_2009_ANSI:
--		case USB_DEVICE_ID_APPLE_ALU_WIRELESS_2009_ISO:
--		case USB_DEVICE_ID_APPLE_ALU_WIRELESS_2009_JIS:
--		case USB_DEVICE_ID_APPLE_ALU_WIRELESS_2011_ANSI:
--		case USB_DEVICE_ID_APPLE_ALU_WIRELESS_2011_ISO:
--		case USB_DEVICE_ID_APPLE_ALU_WIRELESS_2011_JIS:
--			table = magic_keyboard_alu_fn_keys;
--			break;
--		case USB_DEVICE_ID_APPLE_MAGIC_KEYBOARD_2015:
--		case USB_DEVICE_ID_APPLE_MAGIC_KEYBOARD_NUMPAD_2015:
--			table = magic_keyboard_2015_fn_keys;
--			break;
--		case USB_DEVICE_ID_APPLE_MAGIC_KEYBOARD_2021:
--		case USB_DEVICE_ID_APPLE_MAGIC_KEYBOARD_FINGERPRINT_2021:
--		case USB_DEVICE_ID_APPLE_MAGIC_KEYBOARD_NUMPAD_2021:
--		case USB_DEVICE_ID_APPLE_MAGIC_KEYBOARD_2024:
--		case USB_DEVICE_ID_APPLE_MAGIC_KEYBOARD_FINGERPRINT_2024:
--		case USB_DEVICE_ID_APPLE_MAGIC_KEYBOARD_NUMPAD_2024:
-+		if (apple_is_dockchannel_keyboard(hid)) {
- 			table = magic_keyboard_2021_and_2024_fn_keys;
--			break;
--		case USB_DEVICE_ID_APPLE_WELLSPRINGT2_J132:
--		case USB_DEVICE_ID_APPLE_WELLSPRINGT2_J213:
--		case USB_DEVICE_ID_APPLE_WELLSPRINGT2_J680:
--		case USB_DEVICE_ID_APPLE_WELLSPRINGT2_J680_ALT:
--			table = macbookpro_no_esc_fn_keys;
--			break;
--		case USB_DEVICE_ID_APPLE_WELLSPRINGT2_J152F:
--		case USB_DEVICE_ID_APPLE_WELLSPRINGT2_J214K:
--		case USB_DEVICE_ID_APPLE_WELLSPRINGT2_J223:
--			table = macbookpro_dedicated_esc_fn_keys;
--			break;
--		case USB_DEVICE_ID_APPLE_WELLSPRINGT2_J140K:
--		case USB_DEVICE_ID_APPLE_WELLSPRINGT2_J230K:
--			table = apple_fn_keys;
--			break;
--		default:
--			if (hid->product >= USB_DEVICE_ID_APPLE_WELLSPRING4_ANSI &&
--			    hid->product <= USB_DEVICE_ID_APPLE_WELLSPRING4A_JIS)
--				table = macbookair_fn_keys;
--			else if (hid->product < 0x21d || hid->product >= 0x300)
--				table = powerbook_fn_keys;
--			else
-+		} else {
-+			switch (hid->product) {
-+			case USB_DEVICE_ID_APPLE_ALU_WIRELESS_ANSI:
-+			case USB_DEVICE_ID_APPLE_ALU_WIRELESS_ISO:
-+			case USB_DEVICE_ID_APPLE_ALU_WIRELESS_JIS:
-+			case USB_DEVICE_ID_APPLE_ALU_WIRELESS_2009_ANSI:
-+			case USB_DEVICE_ID_APPLE_ALU_WIRELESS_2009_ISO:
-+			case USB_DEVICE_ID_APPLE_ALU_WIRELESS_2009_JIS:
-+			case USB_DEVICE_ID_APPLE_ALU_WIRELESS_2011_ANSI:
-+			case USB_DEVICE_ID_APPLE_ALU_WIRELESS_2011_ISO:
-+			case USB_DEVICE_ID_APPLE_ALU_WIRELESS_2011_JIS:
-+				table = magic_keyboard_alu_fn_keys;
-+				break;
-+			case USB_DEVICE_ID_APPLE_MAGIC_KEYBOARD_2015:
-+			case USB_DEVICE_ID_APPLE_MAGIC_KEYBOARD_NUMPAD_2015:
-+				table = magic_keyboard_2015_fn_keys;
-+				break;
-+			case USB_DEVICE_ID_APPLE_MAGIC_KEYBOARD_2021:
-+			case USB_DEVICE_ID_APPLE_MAGIC_KEYBOARD_FINGERPRINT_2021:
-+			case USB_DEVICE_ID_APPLE_MAGIC_KEYBOARD_NUMPAD_2021:
-+			case USB_DEVICE_ID_APPLE_MAGIC_KEYBOARD_2024:
-+			case USB_DEVICE_ID_APPLE_MAGIC_KEYBOARD_FINGERPRINT_2024:
-+			case USB_DEVICE_ID_APPLE_MAGIC_KEYBOARD_NUMPAD_2024:
-+				table = magic_keyboard_2021_and_2024_fn_keys;
-+				break;
-+			case USB_DEVICE_ID_APPLE_WELLSPRINGT2_J132:
-+			case USB_DEVICE_ID_APPLE_WELLSPRINGT2_J213:
-+			case USB_DEVICE_ID_APPLE_WELLSPRINGT2_J680:
-+			case USB_DEVICE_ID_APPLE_WELLSPRINGT2_J680_ALT:
-+				table = macbookpro_no_esc_fn_keys;
-+				break;
-+			case USB_DEVICE_ID_APPLE_WELLSPRINGT2_J152F:
-+			case USB_DEVICE_ID_APPLE_WELLSPRINGT2_J214K:
-+			case USB_DEVICE_ID_APPLE_WELLSPRINGT2_J223:
-+				table = macbookpro_dedicated_esc_fn_keys;
-+				break;
-+			case USB_DEVICE_ID_APPLE_WELLSPRINGT2_J140K:
-+			case USB_DEVICE_ID_APPLE_WELLSPRINGT2_J230K:
- 				table = apple_fn_keys;
-+				break;
-+			default:
-+				if (hid->product >= USB_DEVICE_ID_APPLE_WELLSPRING4_ANSI &&
-+				    hid->product <= USB_DEVICE_ID_APPLE_WELLSPRING4A_JIS)
-+					table = macbookair_fn_keys;
-+				else if (hid->product < 0x21d || hid->product >= 0x300)
-+					table = powerbook_fn_keys;
-+				else
-+					table = apple_fn_keys;
-+			}
- 		}
- 
- 		trans = apple_find_translation(table, code);
-@@ -772,7 +782,7 @@ static int apple_input_configured(struct hid_device *hdev,
- 	struct apple_sc *asc = hid_get_drvdata(hdev);
- 
- 	if (((asc->quirks & APPLE_HAS_FN) && !asc->fn_found) || apple_is_omoton_kb066(hdev)) {
--		hid_info(hdev, "Fn key not found (Apple Wireless Keyboard clone?), disabling Fn key handling\n");
-+		hid_info(hdev, "Disabling function quirk for device without function key\n");
- 		asc->quirks &= ~APPLE_HAS_FN;
- 	}
- 
-@@ -1251,6 +1261,9 @@ static const struct hid_device_id apple_devices[] = {
- 		.driver_data = APPLE_HAS_FN | APPLE_ISO_TILDE_QUIRK },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_APPLE, USB_DEVICE_ID_APPLE_TOUCHBAR_BACKLIGHT),
- 		.driver_data = APPLE_MAGIC_BACKLIGHT },
-+	{ HID_DEVICE(BUS_HOST, HID_GROUP_APPLE_DOCKCHANNEL,
-+		     HID_ANY_ID, HID_ANY_ID),
-+		.driver_data = APPLE_HAS_FN | APPLE_ISO_TILDE_QUIRK },
- 
- 	{ }
- };
-diff --git a/include/linux/hid.h b/include/linux/hid.h
-index 8d17b741638c..40be5eabf481 100644
---- a/include/linux/hid.h
-+++ b/include/linux/hid.h
-@@ -441,6 +441,7 @@ struct hid_item {
- #define HID_GROUP_STEAM				0x0103
- #define HID_GROUP_LOGITECH_27MHZ_DEVICE		0x0104
- #define HID_GROUP_VIVALDI			0x0105
-+#define HID_GROUP_APPLE_DOCKCHANNEL		0x0106
- 
- /*
-  * HID protocol status
++title: Apple DockChannel HID Transport
++
++maintainers:
++  - Michael Reeves <michael.reeves077@gmail.com>
++
++description:
++  HID transport for keyboard and trackpad devices connected via the
++  DockChannel FIFO mailbox on Apple Silicon SoCs. The endpoint includes a
++  small RTKit coprocessor called MTP which must be booted before the HID
++  transport becomes available.
++
++allOf:
++  - $ref: hid.yaml#
++
++properties:
++  compatible:
++    oneOf:
++      - const: apple,t8112-dockchannel-hid
++      - items:
++          - enum:
++              - apple,t6020-dockchannel-hid
++              - apple,t6030-dockchannel-hid
++              - apple,t6031-dockchannel-hid
++              - apple,t8122-dockchannel-hid
++          - const: apple,t8112-dockchannel-hid
++
++  reg:
++    items:
++      - description: Coprocessor ASC registers
++      - description: Coprocessor SRAM/mailbox registers
++
++  reg-names:
++    items:
++      - const: asc
++      - const: sram
++
++  mboxes:
++    items:
++      - description: ASC mailbox used for RTKit control
++      - description: DockChannel FIFO mailbox used for HID packets
++
++  mbox-names:
++    items:
++      - const: asc
++      - const: dockchannel
++
++  iommus:
++    maxItems: 1
++
++  apple,has-stm:
++    type: boolean
++    description:
++      Specifies that the attached trackpad hardware provides STM device and
++      serial number query endpoints via MTP that must be ready before
++      registering HID devices. STM presence depends on the trackpad hardware
++      rather than the SoC or MTP coprocessor itself.
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - mboxes
++  - mbox-names
++  - iommus
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
++
++        hid@24e400000 {
++            compatible = "apple,t8112-dockchannel-hid";
++            reg = <0x2 0x4e400000 0x0 0x4000>,
++                  <0x2 0x4ec00000 0x0 0x100000>;
++            reg-names = "asc", "sram";
++            mboxes = <&mtp_mbox>, <&mtp_dockchannel>;
++            mbox-names = "asc", "dockchannel";
++            iommus = <&mtp_dart 1>;
++            apple,has-stm;
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 0460fa60b458..cc44fbe5be9e 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -2713,6 +2713,7 @@ F:	Documentation/devicetree/bindings/gpio/apple,smc-gpio.yaml
+ F:	Documentation/devicetree/bindings/gpu/apple,agx.yaml
+ F:	Documentation/devicetree/bindings/hwmon/apple,smc-hwmon.yaml
+ F:	Documentation/devicetree/bindings/i2c/apple,i2c.yaml
++F:	Documentation/devicetree/bindings/input/apple,t8112-dockchannel-hid.yaml
+ F:	Documentation/devicetree/bindings/input/touchscreen/apple,z2-multitouch.yaml
+ F:	Documentation/devicetree/bindings/interrupt-controller/apple,*
+ F:	Documentation/devicetree/bindings/iommu/apple,dart.yaml
 
 -- 
 2.56.0
