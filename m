@@ -2,41 +2,41 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33134606C673
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 11:59:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06F8C606D983
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 11:59:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UZ487M9z;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oeRluTC8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SCFIxbnS;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=dh8t9WPf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=E/Gahve7c5/erO7fFbyMTx1vyj9NIE6638sUsqQgp0E=; b=UZ487M9zzd7+Vb
-	3CoS65rehDRMGoA+FOxaSxwHWDDWrcKog77aETqy+wcNYpup+4oGojPM0NVg9uU2z9/xQl923Ukch
-	MiOA+XQLGhkinflYhk0EabYNSJG3sHXFd0J2B2JAvLv7xxWt4UofAx5VC0KhDAjVSNB56ey65wRRP
-	NZQbQFXLDUNQXEo+iKoSPhmusMlOSHWVJFbEDSwHyOs31sMuDlbdzEjAukTqaHBFsTYRwSyGFtuuh
-	P/EE1qLcHTHr6jU7FSUDBBIHOhB1KhxIqWd3KugQ5CNWbdNSdOASAiMzlNX4oMkZVbiHpU8yiZXx2
-	lpldKcfj64A6a3qcUkaw==;
+	List-Owner; bh=8ftz9AzdNJx5aX7YCS4swwlDDBEwKvdpAE/nCu2k+zA=; b=SCFIxbnS99Dp1P
+	XQjgYW6KO+fDWrkV5VhRgP/xd26QOodNpUmSCGA8kgTpow2tuer0wJlKwGCoD+iD2tY0i7Vc+eRS4
+	J8HsKfK8zdHGZWM8/ivwi8hOu2wjXpcoV4eSMxovkbZ2E6pkz8/eX8umYVUaFbeIvT42Z2huwL3NJ
+	rLmrhaf377zZZtZNMnjiQRxQCDOhDqHjy/9S9zThUO3OZu9m+gP50jts4Wxl06ysaoRYq61a/bUQC
+	4ggWsYlKVqfvk+2Xh747V6LyCvdirMJjyMnrHm0axgGavoaGVmngCS85JOwizy/u9/K/N4nVL+mF0
+	sZMWB1bFTff0IuGPMMLw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXMw-00000005TQn-2PPU;
-	Mon, 07 Dec 2026 11:58:58 +0000
-Received: from out30-98.freemail.mail.aliyun.com ([115.124.30.98])
+	id 1xaXMu-00000005TNR-3Aqw;
+	Mon, 07 Dec 2026 11:58:56 +0000
+Received: from out30-112.freemail.mail.aliyun.com ([115.124.30.112])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXM7-00000005Rj6-0uZI
+	id 1xaXM8-00000005RmM-0vxN
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 11:58:09 +0000
+	Mon, 07 Dec 2026 11:58:11 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796644684; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=E/Gahve7c5/erO7fFbyMTx1vyj9NIE6638sUsqQgp0E=;
-	b=oeRluTC8gCPWV/huooH5hD0z7zNhZ1+fE+FIkiknrsWMUHgA52oobLA2lY8VEbpDC+XCEDi71Uzut7rn3oQxagjkzwGshzsbpR/A7KqjR/pe7iezyyGhSZ9862B9HYHqmo6W6WESJxsv6qv0LSEYF3nbnbv91GNL+wVdlYXtfWA=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R301e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGVpuMK_1796644680;
-Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGVpuMK_1796644680 cluster:ay36)
+	t=1796644686; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=8ftz9AzdNJx5aX7YCS4swwlDDBEwKvdpAE/nCu2k+zA=;
+	b=dh8t9WPfxV7ZycJp4q1cGhyIlcso9FuCaYM1Yf/Fyjebl8BzeW8T4SwHefxRZtnPmi+OFodWVkQuzgjzr2jP9yYCwEIknwjy2d1PwS4rUAPwU4hMrccojHEjeD1yly39fcbWZyDTb8sTv0fWdvdpPasITlZ+WCwi1UeDzxA/4iA=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGVpuNT_1796644682;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGVpuNT_1796644682 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Mon, 07 Dec 2026 19:58:01 +0800
+          Mon, 07 Dec 2026 19:58:03 +0800
 From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 To: guanghuifeng@linux.alibaba.com
 Cc: adrian.larumbe@collabora.com,
@@ -67,9 +67,9 @@ Cc: adrian.larumbe@collabora.com,
 	wei.guo.simon@linux.alibaba.com,
 	will@kernel.org,
 	xlpang@linux.alibaba.com
-Subject: [PATCH v4 29/33] iommu/io-pgtable: selftests switch to iova_to_phys_length
-Date: Mon,  7 Dec 2026 19:56:47 +0800
-Message-ID: <20261207115651.989223-30-guanghuifeng@linux.alibaba.com>
+Subject: [PATCH v4 31/33] iommu/io-pgtable-arm-v7s: remove deprecated iova_to_phys wrapper
+Date: Mon,  7 Dec 2026 19:56:49 +0800
+Message-ID: <20261207115651.989223-32-guanghuifeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
 References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
@@ -78,8 +78,9 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_035807_446892_B64849A5 
-X-CRM114-Status: GOOD (  10.06  )
+X-CRM114-CacheID: sfid-20261207_035808_532321_71435D26 
+X-CRM114-Status: UNSURE (   7.68  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -100,132 +101,43 @@ X-Spam-Status: No, score=-27.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Migrate the io-pgtable selftests to use ops->iova_to_phys_length
-instead of the deprecated ops->iova_to_phys.
-
-Both the LPAE KUnit tests and the ARMv7s boot-time selftests only need
-a single-entry translation, so pass the iova itself as last_iova and
-NULL as mapped_length to skip the length accumulation. The failure
-indication changed from a zero return to PHYS_ADDR_MAX, the sanity
-checks are updated accordingly.
+Remove the iova_to_phys wrapper function and .iova_to_phys assignment
+from ARM v7s io-pgtable, as all callers now use iova_to_phys_length.
 
 Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 ---
- drivers/iommu/io-pgtable-arm-selftests.c | 22 ++++++++++++++++------
- drivers/iommu/io-pgtable-arm-v7s.c       | 17 +++++++++++------
- 2 files changed, 27 insertions(+), 12 deletions(-)
+ drivers/iommu/io-pgtable-arm-v7s.c | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
 
-diff --git a/drivers/iommu/io-pgtable-arm-selftests.c b/drivers/iommu/io-pgtable-arm-selftests.c
-index 334e70350924..ec7d78d40d5c 100644
---- a/drivers/iommu/io-pgtable-arm-selftests.c
-+++ b/drivers/iommu/io-pgtable-arm-selftests.c
-@@ -72,13 +72,18 @@ static int arm_lpae_run_tests(struct kunit *test, struct io_pgtable_cfg *cfg)
- 		 * Initial sanity checks.
- 		 * Empty page tables shouldn't provide any translations.
- 		 */
--		if (ops->iova_to_phys(ops, 42))
-+		if (ops->iova_to_phys_length(ops, 42, 42, NULL) !=
-+		    PHYS_ADDR_MAX)
- 			return __FAIL(test, i);
- 
--		if (ops->iova_to_phys(ops, SZ_1G + 42))
-+		if (ops->iova_to_phys_length(ops, SZ_1G + 42,
-+					     SZ_1G + 42, NULL) !=
-+		    PHYS_ADDR_MAX)
- 			return __FAIL(test, i);
- 
--		if (ops->iova_to_phys(ops, SZ_2G + 42))
-+		if (ops->iova_to_phys_length(ops, SZ_2G + 42,
-+					     SZ_2G + 42, NULL) !=
-+		    PHYS_ADDR_MAX)
- 			return __FAIL(test, i);
- 
- 		/*
-@@ -100,7 +105,9 @@ static int arm_lpae_run_tests(struct kunit *test, struct io_pgtable_cfg *cfg)
- 					    GFP_KERNEL, &mapped))
- 				return __FAIL(test, i);
- 
--			if (ops->iova_to_phys(ops, iova + 42) != (iova + 42))
-+			if (ops->iova_to_phys_length(ops, iova + 42,
-+						     iova + 42,
-+						     NULL) != (iova + 42))
- 				return __FAIL(test, i);
- 
- 			iova += SZ_1G;
-@@ -114,7 +121,8 @@ static int arm_lpae_run_tests(struct kunit *test, struct io_pgtable_cfg *cfg)
- 			if (ops->unmap_pages(ops, iova, size, 1, NULL) != size)
- 				return __FAIL(test, i);
- 
--			if (ops->iova_to_phys(ops, iova + 42))
-+			if (ops->iova_to_phys_length(ops, iova + 42, iova + 42,
-+						     NULL) != PHYS_ADDR_MAX)
- 				return __FAIL(test, i);
- 
- 			/* Remap full block */
-@@ -122,7 +130,9 @@ static int arm_lpae_run_tests(struct kunit *test, struct io_pgtable_cfg *cfg)
- 					   IOMMU_WRITE, GFP_KERNEL, &mapped))
- 				return __FAIL(test, i);
- 
--			if (ops->iova_to_phys(ops, iova + 42) != (iova + 42))
-+			if (ops->iova_to_phys_length(ops, iova + 42,
-+						     iova + 42,
-+						     NULL) != (iova + 42))
- 				return __FAIL(test, i);
- 
- 			iova += SZ_1G;
 diff --git a/drivers/iommu/io-pgtable-arm-v7s.c b/drivers/iommu/io-pgtable-arm-v7s.c
-index 749549fa162b..00f3c8f957ad 100644
+index 00f3c8f957ad..6cd31997ac58 100644
 --- a/drivers/iommu/io-pgtable-arm-v7s.c
 +++ b/drivers/iommu/io-pgtable-arm-v7s.c
-@@ -867,13 +867,15 @@ static int __init arm_v7s_do_selftests(void)
- 	 * Initial sanity checks.
- 	 * Empty page tables shouldn't provide any translations.
- 	 */
--	if (ops->iova_to_phys(ops, 42))
-+	if (ops->iova_to_phys_length(ops, 42, 42, NULL) != PHYS_ADDR_MAX)
- 		return __FAIL(ops);
+@@ -679,14 +679,6 @@ static phys_addr_t arm_v7s_iova_to_phys_length(struct io_pgtable_ops *ops,
+ 	return iopte_to_paddr(pte, lvl, &data->iop.cfg) | (iova & ~mask);
+ }
  
--	if (ops->iova_to_phys(ops, SZ_1G + 42))
-+	if (ops->iova_to_phys_length(ops, SZ_1G + 42, SZ_1G + 42,
-+				     NULL) != PHYS_ADDR_MAX)
- 		return __FAIL(ops);
+-static phys_addr_t arm_v7s_iova_to_phys(struct io_pgtable_ops *ops,
+-					unsigned long iova)
+-{
+-	phys_addr_t phys = arm_v7s_iova_to_phys_length(ops, iova, iova, NULL);
+-
+-	return (phys == PHYS_ADDR_MAX) ? 0 : phys;
+-}
+-
+ static struct io_pgtable *arm_v7s_alloc_pgtable(struct io_pgtable_cfg *cfg,
+ 						void *cookie)
+ {
+@@ -736,8 +728,7 @@ static struct io_pgtable *arm_v7s_alloc_pgtable(struct io_pgtable_cfg *cfg,
+ 	data->iop.ops = (struct io_pgtable_ops) {
+ 		.map_pages	= arm_v7s_map_pages,
+ 		.unmap_pages	= arm_v7s_unmap_pages,
+-		.iova_to_phys	= arm_v7s_iova_to_phys,
+-		.iova_to_phys_length = arm_v7s_iova_to_phys_length,
++		.iova_to_phys_length	= arm_v7s_iova_to_phys_length,
+ 	};
  
--	if (ops->iova_to_phys(ops, SZ_2G + 42))
-+	if (ops->iova_to_phys_length(ops, SZ_2G + 42, SZ_2G + 42,
-+				     NULL) != PHYS_ADDR_MAX)
- 		return __FAIL(ops);
- 
- 	/*
-@@ -894,7 +896,8 @@ static int __init arm_v7s_do_selftests(void)
- 				    &mapped))
- 			return __FAIL(ops);
- 
--		if (ops->iova_to_phys(ops, iova + 42) != (iova + 42))
-+		if (ops->iova_to_phys_length(ops, iova + 42, iova + 42,
-+					     NULL) != (iova + 42))
- 			return __FAIL(ops);
- 
- 		iova += SZ_16M;
-@@ -908,7 +911,8 @@ static int __init arm_v7s_do_selftests(void)
- 		if (ops->unmap_pages(ops, iova, size, 1, NULL) != size)
- 			return __FAIL(ops);
- 
--		if (ops->iova_to_phys(ops, iova + 42))
-+		if (ops->iova_to_phys_length(ops, iova + 42, iova + 42,
-+					     NULL) != PHYS_ADDR_MAX)
- 			return __FAIL(ops);
- 
- 		/* Remap full block */
-@@ -916,7 +920,8 @@ static int __init arm_v7s_do_selftests(void)
- 				   GFP_KERNEL, &mapped))
- 			return __FAIL(ops);
- 
--		if (ops->iova_to_phys(ops, iova + 42) != (iova + 42))
-+		if (ops->iova_to_phys_length(ops, iova + 42, iova + 42,
-+					     NULL) != (iova + 42))
- 			return __FAIL(ops);
- 
- 		iova += SZ_16M;
+ 	/* We have to do this early for __arm_v7s_alloc_table to work... */
 -- 
 2.43.7
 
