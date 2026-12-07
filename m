@@ -2,34 +2,34 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2E60606A324
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 11:02:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74DEF606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 11:02:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XxuiHWQJ;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=P9ZtZ+bZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u/BGnKpI;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=kDJBmOcW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=phcf8fYSjH1q86JncCt43uZFuwI97rYCrLRi4cGb0JI=; b=XxuiHWQJ10sbHR
-	vyS8sfDkWlIuvxCEwXLqS/NjrbyBTq3FZnHsftyPvtbf2y3k0rmTcKRpILNZNzDcWI1uznRRh0+jU
-	La7bVbIlkRDQKcrAhAgjOO92pL8cCErcIFbOi5mAE8uEfzrxZmCJp+yziD/z8rn3SpeZJEHFOwg/s
-	5lZYbeugI/j3Grp95+f1WdZAjlKkqLm1bI2A1yzP9Y09nXUgg5iZt2v0TxoQHxkEMSrScks/Nv1WM
-	zwQrPRm2rQCGLgrVirhf04sTa1MoHgeeLhyUEF98CUJNQDPlbejsWrXbbise5RBnhxtwuZaSb5rnp
-	2ECd4QrSdE6FWqutSooA==;
+	List-Owner; bh=KB2UOnA2/AVxrvyPRngGKJQSFTHCDi7Mco+n8BMKsyE=; b=u/BGnKpITiO8G0
+	ZL5r8qEMW/RpS9OTQBwnkSvjKkz1LtPJp1XG7EzifJmmqmxEm62BQwyLfcQdhQ+Doq279W5AdoZSr
+	LE9Bx6bHOhjqDw9cPkF5p13rGHD7XbaEU8LD2KJ3Jr7SRoHCeCG5g9ctbGKpZmxiFNMAr5aRVFyuD
+	fe3Xt8n/C4+0GuQ7zLYgwSOO6untLksJ41AqEyrnFaxX8MMqEJsFVhi3jfxwFPUT0ru24/r2wAOS5
+	zPw0LBP/ulcVjQZhqum1PNLMqeURvViwINB7fVNWUsUcZB6ZUf9AqER8fAFqYlrtAXGZheqbK0HMp
+	wz+SFk1UKg2btA0eWdwQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaWTk-00000005IrV-2c3B;
-	Mon, 07 Dec 2026 11:01:56 +0000
-Received: from mail-m16023652137.xmail.ntesmail.com ([160.236.52.137])
+	id 1xaWTl-00000005ItA-1Kqy;
+	Mon, 07 Dec 2026 11:01:57 +0000
+Received: from mail-m81193.netease.com ([47.88.81.193])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaWTT-00000005IRv-1dVK;
-	Mon, 07 Dec 2026 11:01:41 +0000
+	id 1xaWTX-00000005IUQ-00e7;
+	Mon, 07 Dec 2026 11:01:45 +0000
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70006ebee;
-	Mon, 7 Dec 2026 19:01:30 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70006eed6;
+	Mon, 7 Dec 2026 19:01:37 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Robert Foss <rfoss@kernel.org>,
@@ -59,30 +59,30 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-samsung-soc@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
-	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v9 01/21] drm/bridge: Select VIDEOMODE_HELPERS for DRM_OF_DISPLAY_MODE_BRIDGE
-Date: Mon,  7 Dec 2026 19:00:52 +0800
-Message-Id: <20261207110112.2487420-2-damon.ding@rock-chips.com>
+	Damon Ding <damon.ding@rock-chips.com>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH v9 07/21] drm/bridge: analogix_dp: Check all negative return values for &analogix_dp_device.irq
+Date: Mon,  7 Dec 2026 19:00:58 +0800
+Message-Id: <20261207110112.2487420-8-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207110112.2487420-1-damon.ding@rock-chips.com>
 References: <20261207110112.2487420-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2502a774003a8kunm797fa635245eb3
+X-HM-Tid: 0aa2502a960803a8kunm797fa635245ef1
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQh8eVktKTksYHkpNTxoZGFYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSx9IVkseTh9JSU5IS0pCQ1YVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=P9ZtZ+bZtDE2EWfEjHGS6WPEMCCMP5sKxgLXAZHZKUBpC5G6HzI22LEwR69GEAAj9/U2Z8CO+84bg2e611nQ13Iq3PNvstXX655MBMU3PS/o12o2PtS3LZ5tzn4oJHnNnQES2l4ZLzxUH/T+JYd6iH5GsgV+TIMJH2G4/Wk/cZk=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=phcf8fYSjH1q86JncCt43uZFuwI97rYCrLRi4cGb0JI=;
+	b=kDJBmOcWNQAZSnUMLuB6Wl/7zOVevYRMQ5AisnyUVVD6Rddd53vAUf45W4gFXMaJDuOjZJpPBLeio00xLtuaRGwmqD3F3inMj/JcHRzLYpvG6t8cJ1DcmQJXQLITsgiyjxYJt/9hbaksOI+LqFzZcxbg/o9BrwNNyVTXRub3eOs=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=KB2UOnA2/AVxrvyPRngGKJQSFTHCDi7Mco+n8BMKsyE=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_030139_759121_0E78A5CE 
-X-CRM114-Status: UNSURE (   7.46  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261207_030143_679694_C6C3C608 
+X-CRM114-Status: GOOD (  13.01  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -102,39 +102,64 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The of-display-mode-bridge driver calls of_get_drm_display_mode(),
-which is provided when VIDEOMODE_HELPERS is selected. So far the
-dependency has been satisfied by the users selecting VIDEOMODE_HELPERS
-themselves (e.g. the Exynos and i.MX DRM drivers), which breaks as soon
-as a user does not, resulting in undefined references to the
-of_get_drm_display_mode() at link time.
+Currently only -ENXIO is checked for dp->irq from gpiod_to_irq(),
+which ignores other possible error codes like -EPROBE_DEFER, -ENOENT.
 
-Select VIDEOMODE_HELPERS from DRM_OF_DISPLAY_MODE_BRIDGE, so that the
-dependency is always satisfied.
+Check for any negative value instead, and propagate the actual error
+code rather than hardcoding -ENODEV.
 
-Fixes: ba2db93cf3d5 ("drm/bridge: Move legacy bridge driver out of imx directory for multi-platform use")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/all/20260804083307.84ECA1F000E9@smtp.kernel.org/
+Tested-by: Heiko Stuebner <heiko@sntech.de>
+Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 
 ---
 
-Changes in v9:
-- Add Fixes tag. (Sashiko)
----
- drivers/gpu/drm/bridge/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+Changes in v4:
+- Add Tested-by tag.
 
-diff --git a/drivers/gpu/drm/bridge/Kconfig b/drivers/gpu/drm/bridge/Kconfig
-index c7da6b02d7b6..f717523014e8 100644
---- a/drivers/gpu/drm/bridge/Kconfig
-+++ b/drivers/gpu/drm/bridge/Kconfig
-@@ -266,6 +266,7 @@ config DRM_NXP_PTN3460
- config DRM_OF_DISPLAY_MODE_BRIDGE
- 	tristate
- 	depends on DRM_BRIDGE && OF
-+	select VIDEOMODE_HELPERS
- 	help
- 	  This is a DRM bridge implementation that uses of_get_drm_display_mode
- 	  to acquire display mode.
+Changes in v5:
+- Change the type of &analogix_dp_device.irq from unsigned int to int
+  to fix the dead dp->irq < 0 check, which broke the probe deferral
+  for the HPD GPIO. (Sashiko)
+
+Changes in v6:
+- Add Tested-by tag.
+---
+ drivers/gpu/drm/bridge/analogix/analogix_dp_core.c | 4 ++--
+ drivers/gpu/drm/bridge/analogix/analogix_dp_core.h | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+index 3ab1cf6b51d1..749d63e55d2a 100644
+--- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
++++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+@@ -1514,9 +1514,9 @@ analogix_dp_probe(struct device *dev, struct analogix_dp_plat_data *plat_data)
+ 		irq_flags = IRQF_NO_AUTOEN;
+ 	}
+ 
+-	if (dp->irq == -ENXIO) {
++	if (dp->irq < 0) {
+ 		dev_err(&pdev->dev, "failed to get irq\n");
+-		return ERR_PTR(-ENODEV);
++		return ERR_PTR(dp->irq);
+ 	}
+ 
+ 	ret = devm_request_threaded_irq(&pdev->dev, dp->irq,
+diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
+index dc189f0b7a19..cc3466304531 100644
+--- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
++++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
+@@ -159,7 +159,7 @@ struct analogix_dp_device {
+ 	struct drm_bridge	bridge;
+ 	struct drm_dp_aux	aux;
+ 	struct clk		*clock;
+-	unsigned int		irq;
++	int			irq;
+ 	void __iomem		*reg_base;
+ 
+ 	struct video_info	video_info;
 -- 
 2.34.1
 
