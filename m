@@ -2,70 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B576B606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 12:16:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6450606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 12:18:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UVVdL9a+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=La3HIL1H
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ozst2iQ/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUhSuf8s
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/dvCu48KQVtpWTdJeOnu8sK000HmpEZLF6I2SXBDbqs=; b=UVVdL9a+/ZvzVwNj2145PxsZVN
-	cdFYMD88Re9m2EJ0jgLNvTPRjW5YJFolBP0sXIUJQv3GNzBKsQghud9Hu27G8yIB43YpVXEZVBaoP
-	GLbbfGff+fY2wqHjXc5k/ohiUSG/NH5XGTyPyGHD6ZyQTgJaIKT8zk8nSTtt4L1C4hYYsAW7vddn4
-	4nRinJkByF+21S3HWzYfZS9D0/wJcTvM4mw/BTs8J2cIYgw89vtXJNuUbqZOT+jZWDHBB6yUcvLbD
-	/iE96kuhDmW3un6f1KcAshB3EyNW7oRSKZFTCFPCix6h19NXV328leQnaAav16en21JuUan1BX1Gc
-	3aQt8ftw==;
+	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=; b=ozst2iQ/fICIPzDnb3YJaRiK5M
+	7eSDYpGiss5b+sK7XmmV9D3FKrx8YTMoXv1fsHGrRPqJrxcrZ90NM+5iDM734UURUY/fiLMs1Lhuh
+	wq04l19/egNnuh5lJ26clKADoIefFIxjTOCgLD6uEAYTf7+5xM/VM0Rjb5wBAkCHmwq/MmE9d1koD
+	62fqcSMwtqAsjrP7dqb57EaetcLbeuHOkJ7N0ieAmpcl/oPX7R+DiWUzjzC9rat2wrbtt5NCBoUKw
+	MM9p9ytbNk6Tf/LT7ckgP+/aVDNgE/RVowK8ALjfBHB2C3B0m5pjFGIJUX3krhG/pK8j/Y9KZ/c+V
+	JemFDV9g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXdR-00000005Z9O-2M4g;
-	Mon, 07 Dec 2026 12:16:01 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xaXfu-00000005ZKm-3gA6;
+	Mon, 07 Dec 2026 12:18:34 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXdQ-00000005Z9G-1nUu
+	id 1xaXfu-00000005ZKV-0ZMS
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 12:16:00 +0000
+	Mon, 07 Dec 2026 12:18:34 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9AF57415FF;
-	Mon,  7 Dec 2026 12:15:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D0A01F00936;
-	Mon,  7 Dec 2026 12:15:57 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8C2C0406D3;
+	Mon,  7 Dec 2026 12:18:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EBC81F00936;
+	Mon,  7 Dec 2026 12:18:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796645759;
-	bh=/dvCu48KQVtpWTdJeOnu8sK000HmpEZLF6I2SXBDbqs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=La3HIL1H3r8R4oMT3AUGX/L+dDCGuoYqCSmNTJOg879au/QBLcDPE6ueBWIHm0oo0
-	 gnmVB12HibV1WiOd3PMJbNIYJfAOG5FHczfY9IsVs5vZcXQaJddzWMhbnqmv2dCkNC
-	 YswfQvNziyTTI0BLYFusQL0/WOmoO6yDMC3bRvloPNll6wueWYBrvIxmEBIbzomu2I
-	 9U6q7QWAkSDucKS0yYJW5lZvFUr+bVcluHczOq2T7OXtGQ2gegx3gKxmBnlklsq4+H
-	 b3UcEepfio+rquGSlJZq95iYuiwsaNXX7dELzPeGh8JjWdEiubweLikh6jYDg3NPaA
-	 neZxI1vtL+Yzw==
-Date: Mon, 7 Dec 2026 12:15:54 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Pablo Mazzini <pmazzini@gmail.com>
-Cc: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Alistair Francis <alistair@alistair23.me>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 2/2] ARM: imx_v6_v7_defconfig: drop the SY7636A MFD
- option
-Message-ID: <1ff26cb3-f0a6-4adc-b7ba-c8cf32c6291c@sirena.org.uk>
-References: <20261129234207.138115-1-pmazzini@gmail.com>
- <20261129234207.138115-3-pmazzini@gmail.com>
- <20261205014712.44844-1-pmazzini@gmail.com>
+	s=k20260515; t=1796645913;
+	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bUhSuf8sLuBL8kxef8s2ahCkauHGi8HpYC/TCBctncPxagLCvcB81z+RV7IDL00ZG
+	 /pMEqSuM4BQZricy3SUXEhh831yRz6nNrXSjCk82/dCkOQAh7+Pu8Y0nf8YBBwZCni
+	 OrUk0XawgLnqVC16RTL3J3M8oUkBJ9WCcTxCpwvvhm8aQwrkP3TAamm9DuAh8Ukt7c
+	 gtzO4/Cxk/Wax/6r9XQIfOLaZLE6c/rWfl3qgqA9tDDy53OVJUteooZt940JZ/QgXP
+	 WvY/P9lWJ81N0J6Zw7Bit8CD/rtsDyom+I/W7PGczlDVdkAyepE55jKlT6rAX04URw
+	 FRpaZUSdHVPOQ==
+From: netdev-bot+sinfo@kernel.org
+To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Cc: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Suraj Jaiswal <quic_jsuraj@quicinc.com>,
+ Serge Semin <fancer.lancer@gmail.com>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
+ Jianrong Wu <jianrong.wu@oss.qualcomm.com>
+Subject: Re: [PATCH net 0/2] net: stmmac: Fix regressions from dedicated
+ safety IRQ support
+Date: Mon, 07 Dec 2026 12:18:31 +0000
+Message-ID: <179664591192.3307.9932457537290365759@kernel.org>
+In-Reply-To: <20261207-safety_fix-v1-0-ff8edc23f44c@oss.qualcomm.com>
+References: <20261207-safety_fix-v1-0-ff8edc23f44c@oss.qualcomm.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="I/kcfhQNf3pAVUoI"
-Content-Disposition: inline
-In-Reply-To: <20261205014712.44844-1-pmazzini@gmail.com>
-X-Cookie: Mother Earth is not flat!
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,34 +88,22 @@ X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi!
 
---I/kcfhQNf3pAVUoI
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-On Sat, Dec 05, 2026 at 01:47:12AM +0000, Pablo Mazzini wrote:
-> On Sun, Nov 29, 2026 at 11:42:07PM +0000, Pablo Mazzini wrote:
-> > The SY7636A is no longer bound through an MFD.
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-> Could you ack this, so Mark can take both patches? 1/2 is acked by
-> Guenter, and both depend on 5f828ac25ef9 in regulator for-7.5.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-defconfig updates generally go through the SoC tree.
-
---I/kcfhQNf3pAVUoI
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsWo3kACgkQJNaLcl1U
-h9CJiQf+MhWoAf4VhSPvE0euFWP4GLfJkEotaF64vTZskNLjvxf1uJvfGRFD8Ob0
-x/ZB3bRNmtfP3dlCGhk+keESA6VIWhKZmr6KwhJydxQajqncj2QT0hIJNNJUMfFe
-OnAMEhwbkcZZDaAkNhETbXTtKgN7t/etmVPnzuRIfNI5ab6bgUVVYekzbGrjOtL7
-ocKcaOshmefebkWI6yiGInxPkGn1nx14Jb1VhMjJPSIzS4cLKS9k64+XWdo+Fiqt
-uVQ7jKlK2ObmnqeWLbFMYK2u8osd2qjgHGc9ZzWtuhjf5Pbztt7RDMkcd0xb5J5N
-r3cttAzRz6WncvJnhRdjX9Xh7S79NQ==
-=iHdR
------END PGP SIGNATURE-----
-
---I/kcfhQNf3pAVUoI--
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
 
