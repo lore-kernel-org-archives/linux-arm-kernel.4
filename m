@@ -2,85 +2,118 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0362D606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 13:16:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91698606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 13:16:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i/nFZ4LJ;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ZuCkQWLG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y2F5Imtr;
+	dkim=pass (2048-bit key, unprotected) header.d=bshg.com header.i=@bshg.com header.a=rsa-sha256 header.s=selector2 header.b=r5cnzNWV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
-	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=GiuIzFIoiX0Ao98o/nqMGZlwPp3/IdIVid8dvXkaB/A=; b=i/nFZ4LJpTeO5d
-	K673q4cTTWxM3HMkmBoLgURN1nYBg3QnifWI8M+CazPFZzrEnIwjnQaSQsk8uIAdqhl8uYbBUlhJb
-	42z4n3RIx1UmnVra0O4wd3fUvRLc9t2XuNBjFWAdz7R08wOdLVb3ySjv7GEOijS1Avo9qtQzTWKNN
-	SeJJW9qapBfA/Cfb4vCn2wWjUfCiVxSHP/FbWob+HUmBU1vrqTzoghw5POvHBPlIehUT+5p6TDDAK
-	S7Ij36RoSg0MspPgqIBZfLi3rze2+3qzHm80shM7d/XfbaZUXBTNVzEv/WvrA0jUA6WCes+XYILAr
-	tfAWusgv99iPC91G4gRA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=jnqcqQwF1cIS4YReUBNKgWSEU0tlhn+y9huun14kDRE=; b=y2F5ImtrG2swB4UnDXHP9uc59b
+	UwFnkU6cKSRIxzXSE+oFIBLLTGISaF6AQIA9fKc0kzxqVEJKTaEuj+fR+9+3CnY+Aw8dwHvjfCxvV
+	5dh3skQMR+fs30sy40zpLNDaBHyxbil+qM6oKLmWpW4xz6IRabjHjTYLBZPP78Abp/KXfOyTzXDL5
+	ClJ16ms2aT1dbu9q+N7SYzp5t1U+KPWrz77xt3MJan+msdbmTRlrBHw8Ope1m/8vNYYuQtH3EuCDF
+	qVQc7g+ObaGERtORcY98TaTSVTsaebFcYjCaVfdHvy1a9fh/ctL8dM7WFEHDMnFXSnvb6h+1ehBqr
+	IhQFDD4Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXoH-00000005bGx-456d;
-	Mon, 07 Dec 2026 12:27:13 +0000
-Received: from esa.microchip.iphmx.com ([68.232.153.233])
+	id 1xaYa5-00000005m6k-1vxp;
+	Mon, 07 Dec 2026 13:16:37 +0000
+Received: from mail-westeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c201::1] helo=AM0PR83CU005.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXoB-00000005bBI-1o8d
+	id 1xaYa2-00000005m5M-282b
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 12:27:10 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796646436; x=1828182436;
-  h=from:date:subject:mime-version:content-transfer-encoding:
-   message-id:references:in-reply-to:to:cc;
-  bh=ANHg1ulJ+cKtxHCFCpF/tK8f7oWX99/bUhGl2OIDVzo=;
-  b=ZuCkQWLGkgfK4my5ySfVfFfX6j8wNgw3hthiFzrcmLNM+OkqQi4bHv5u
-   7Rmzm0akU9bT124Uv1OrPNssPdAADlMCj3HPFEBHuHzLnIMXyEf/bCFCf
-   GiWVb6njr5H5ptzHaKjqxCdGBfXKO8RZnhZis2SKMr2wx+izN5BV8lhY7
-   39Zzmk/Fkhm8o4Vjs22sWLPJjvVGWouE0gB0u/grmGoMUfoTCV/UsLzYz
-   RroeyX4x7RPKnDqflUjEd9e0b014bGQiK0crsI+v1+bb1mkB11x2k8k3A
-   yX72cObt8+j2Ax6A7uFli3L7QlldoSZ4akAIqQetkGChle7sREJv1Uby9
-   g==;
-X-CSE-ConnectionGUID: u6IqONudTkWo46bjjD6LUQ==
-X-CSE-MsgGUID: dvOI0v+ISbebOJ7a+a7NgQ==
-X-IronPort-AV: E=Sophos;i="6.29,83,1794898800"; 
-   d="scan'208";a="67557639"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 07 Dec 2026 05:27:16 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Mon, 7 Dec 2026 05:27:06 -0700
-Received: from [127.0.0.1] (10.10.85.11) by chn-vm-ex04.mchp-main.com
- (10.10.85.152) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Mon, 7 Dec 2026 05:27:04 -0700
-From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-Date: Mon, 7 Dec 2026 13:26:23 +0100
-Subject: [PATCH net-next 8/9] net: sparx5: trap tracked FIB entries to the
- CPU
+	Mon, 07 Dec 2026 13:16:35 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=sZ3pkcxAtchiIzP3xxvuqneq0hxEXQ1/7fyLY2pcH5bnYhkcgRmvngdkIrYH7+JbHHIuf2JjAg3EA9gQMkVxv87nr4NrfpWr3r4V8zkFgufX2/Oj2EHYnZ8n8N1jGt7lXKVJwQ58fjQIENt3bxuAa4k2lI5hl/IXydd2NoZIkDdsYHxMNwPrehIzkBpTALfByGdOzP+HJsudD2nhVSK2MbKySUpX4hpmY9dX0cO1p/rcv0bfXXjOGNJG7l++HJFwFL9JqXtbzaU6tPgiZudgtd5SQOjGh5lzNcuC1rXrpXPKknzznX0DFAH95KSwLFJ7gqZvL/fpS0tk/mFzcdTUew==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=jnqcqQwF1cIS4YReUBNKgWSEU0tlhn+y9huun14kDRE=;
+ b=gwtNTF1QC2KP3dhbRnu7SWAS9ODtoECRt/jSKpCEiTrr78tAngKrV7RcoF6SEUzE/Bs100B5vzY9AG6CKkX8AkfPtRMdXWaVrCRzQE9tsOqzpby7Kbnd7b2VfRGeDU4QgQv8Eq9DQsv5/IGugZ/ix/di86xK+DsK5a28IWPI6vslsMcPhsPIk7oRs19OE0ByDSy/e56n2kCbRdHwa/M9eyA6A2D86HVSqarYfi4YU0PyJEdLUhM6BeHz/dHDdqSF0La6dSXedzv91pdwv6iXMG0Sb+MWOxjJ7CjMbCwI80Bhr+V0S/l2YuD1kxp6CDynpOr3jiomZ6pcOG7dhFZHdw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 139.15.153.205) smtp.rcpttodomain=nxp.com smtp.mailfrom=bshg.com; dmarc=pass
+ (p=reject sp=none pct=100) action=none header.from=bshg.com; dkim=none
+ (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bshg.com; s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=jnqcqQwF1cIS4YReUBNKgWSEU0tlhn+y9huun14kDRE=;
+ b=r5cnzNWV3d1c9v3Ax5SlSgsuF3EZsjvlUJylFYbOYSrBOHNXmuZ+Vrv67PFvESoLYV/0Fy24aPmgL+XQF8Dp5yLlVoxnH2unC5Sv/wGNsHH+Kv4eIcf7S0jBeJvtaSgHiug9hRt4rq5ZHg56qkGKKammzpHx+zMVCPZixnUJtoAVEGXiWA27gZBaOwaolj+1iwqMQcCRIN+5G1YSBQO1DfZZKitr0/+1uAl1cBkQ+DxtleNg1/YgFuA89WoFrSZr/bv9L1yqs4T0A2ECZd6LemIMAz+riFKex7r+ZqJOOGl/SCsoxZTuIm7qZmeeofE9bRkVdxAsbP6HBoCAQfrUhw==
+Received: from AM6P192CA0057.EURP192.PROD.OUTLOOK.COM (2603:10a6:209:8d::21)
+ by AS5PR10MB8080.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:652::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Mon, 7 Dec 2026
+ 13:16:15 +0000
+Received: from AMS1EPF00000099.eurprd02.prod.outlook.com
+ (2603:10a6:209:8d:cafe::6f) by AM6P192CA0057.outlook.office365.com
+ (2603:10a6:209:8d::21) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
+ Dec 2026 13:16:15 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 139.15.153.205) smtp.mailfrom=bshg.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=bshg.com;
+Received-SPF: Pass (protection.outlook.com: domain of bshg.com designates
+ 139.15.153.205 as permitted sender) receiver=protection.outlook.com;
+ client-ip=139.15.153.205; helo=eop.bosch-org.com; pr=C
+Received: from eop.bosch-org.com (139.15.153.205) by
+ AMS1EPF00000099.mail.protection.outlook.com (10.167.242.70) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 13:16:15 +0000
+Received: from RNGMBX3003.de.bosch.com (10.124.11.208) by eop.bosch-org.com
+ (139.15.153.205) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
+ 2026 14:15:56 +0100
+Received: from TRTWCN12235.de.bosch.com (10.44.106.233) by smtp.app.bosch.com
+ (10.124.11.208) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
+ 2026 14:15:55 +0100
+From: Waldemar Rymarkiewicz <external.Waldemar.Rymarkiewicz@bshg.com>
+To: Frank Li <Frank.Li@nxp.com>
+CC: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Shawn Guo <shawnguo@kernel.org>, Waldemar Rymarkiewicz
+	<waldemar.rymarkiewicz@gmail.com>, <devicetree@vger.kernel.org>,
+	<imx@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>
+Subject: Re: [PATCH 2/2] arm64: dts: imx8mn-bsh-smm-s2/pro: keep SDIO Wi-Fi powered during suspend
+Date: Mon, 7 Dec 2026 14:15:15 +0100
+Message-ID: <20261207131515.117875-1-external.Waldemar.Rymarkiewicz@bshg.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <axCbhSlXJ04DENvP@lizhi-Precision-Tower-5810>
+References: <axCbhSlXJ04DENvP@lizhi-Precision-Tower-5810>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207-sparx5-l3-fib-tracking-v1-8-bb83dbbff918@microchip.com>
-References: <20261207-sparx5-l3-fib-tracking-v1-0-bb83dbbff918@microchip.com>
-In-Reply-To: <20261207-sparx5-l3-fib-tracking-v1-0-bb83dbbff918@microchip.com>
-To: Steen Hegelund <Steen.Hegelund@microchip.com>, Daniel Machon
-	<daniel.machon@microchip.com>, <UNGLinuxDriver@microchip.com>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
-CC: <linux-arm-kernel@lists.infradead.org>, <netdev@vger.kernel.org>,
-	=?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-X-Mailer: b4 0.15-dev
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AMS1EPF00000099:EE_|AS5PR10MB8080:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0a4562d9-6996-45a2-7060-08df546445e4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|36860700016|23010399003|1800799024|82310400026|19092799006|10067099003|56012099006|261026121527099003|261022075727099003|18002099003|22082099003|11063799006;
+X-Microsoft-Antispam-Message-Info: jxWSGjlgL+bFm7Cnk/Bo4OdNk3TJXcdR19DtLIoLXnK5QesLwjpPN+kTfE0Sk/+sWisa8egAvUQU6uKfs3OqdTVANNsAVelerB+qTdeGqLqmKmytxQmM5rQvpY1Di78QP45RZvcrixa56rMjiBl+1dkNMfSXg/UTEA4GzFbyGELcLNWCR07FlHLSO2Fs8ccjhV5983+Jt07gHkXB8IfARvrA30BM6iCWK/NDV2Ho/axerSs/4DSquSlPDjJoKyxTei9rNox/S0IFdygEtugmCkMTK8Q+dJ5sYzA6GD2B+MnBI7AP9w+NTV9DwQPQyFeq0qtOdax2gwPwhm4KkKM02v/LFd5Ioa7jtxAjVa2o4edX+au6ClWUklyj7TKKp8ztVhfv8nWSNb28tA1dfEaPIN+/nK35PypKCzAniMGZwnZXFzkbwaY2yRo7kE5G0gBCJ8L1Ozy//YZKTjn460y65czsWBbPAENNlIdXwSBrZwsm0dJQ4ro3BJhZn/8AMwSeqx3dXDwCmC+hlmApWUH4et2KntuyjmUIIo9x7WrX/m6xyrIZKFMLpvrTioK1LzdIKu9JfcJsQwRt5XNnpNxCkrisQG/cYtyc4lnfNmftTd4bfFhHlz8l4z9uW5jtwlZsw6ftkSl9DufJajn0HNWwleMEbZyEaipH72bu56bh5E18H+Mnz9fhB21nFnz/CXEQp3tZ4F0YejSqevIlRp8jPg==
+X-Forefront-Antispam-Report: CIP:139.15.153.205;CTRY:DE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:eop.bosch-org.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(19092799006)(10067099003)(56012099006)(261026121527099003)(261022075727099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: dZDwFRVthwqAqlp0kGM64xwFdISoXi5ecWmlo1d6hXww5CNEkWGb2YG8LRURP+Q05yQIDeHWpSHh8STafbbsTqzDARrgAfo4Tl8XQVcwf935ssQcLRR5IItYS24CAt1Jp6lzVfh5o5BeNhdm1zoW1Pm+sU9ScxuJ7+mDkLq85LAvAnbxflrMHGwRNNNcpp5FMMl4W25wHXOfNjrRNzCm/Db7GBTWexWZJjIpYdKNCuViIM8akybe4KPi6ubvwNaPMbnKGrfdaHJ1n1hwtP4uvtCIFfy4GHVtNfMAPzuNm85v/K3rt0RTBjdXwfesaoV+THcIM5u8/kA6L2HJjy8JEL9XRjuLeMfJW5yliDhQu+axl/lBPhDPAYrSw0wrzymtxauQuI8FpG52hlwKov58oivUyfMNo6NnrQUmy67lu0YpmqcDfM0KccACJ3mpkx13
+X-OriginatorOrg: bshg.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 13:16:15.5229
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0a4562d9-6996-45a2-7060-08df546445e4
+X-MS-Exchange-CrossTenant-Id: 0ae51e19-07c8-4e4b-bb6d-648ee58410f4
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0ae51e19-07c8-4e4b-bb6d-648ee58410f4;Ip=[139.15.153.205];Helo=[eop.bosch-org.com]
+X-MS-Exchange-CrossTenant-AuthSource: AMS1EPF00000099.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS5PR10MB8080
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_042708_355873_21444009 
-X-CRM114-Status: GOOD (  27.16  )
-X-Spam-Score: -4.7 (----)
+X-CRM114-CacheID: sfid-20261207_051634_557367_5DB27647 
+X-CRM114-Status: GOOD (  11.99  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,537 +124,40 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Program an LPM VCAP rule for every tracked FIB entry. The rule is an ARP
-entry action with an all-zero MAC, which the chip treats as a redirect to
-the CPU.
+On Wed, Dec 2, 2026, Frank Li wrote:
+> Does it conflict with previous patch to add cap-power-off-card, which
+> allow power during runtime suspend. You set keep-power-in-suspend to keep
+> power.
 
-Local routes trap so that traffic addressed to the device reaches it
-even when a default route is configured. Prohibit and unreachable routes
-trap so the kernel can answer with the right ICMP error, and blackhole
-routes so the kernel drops the traffic. Unicast routes trap as well:
-forwarding through a nexthop is not offloaded yet, so the kernel
-forwards these frames, and for a directly connected subnet it resolves
-the neighbour on the chip's behalf. An IPv4 route with a DSCP selector
-traps too, since the rule cannot match on DSCP, and so does a route of
-any other type, such as throw, which the kernel resolves through the
-next policy rule.
+Hi Frank,
 
-Every rule is the same trap, so a replaced route keeps the rule it has. A
-route whose rule cannot be installed is no longer tracked, and the kernel
-keeps routing it. It has no rule, so its traffic falls to the covering
-rule. The warning for such a route is rate limited.
+They don't conflict, they cover different things.
 
-IPv6 link-local traffic is trapped with a fe80::/10 rule of its own, so a
-link-local destination is never caught by a covering route that does not
-trap. The rule is installed at router init, before the FIB notifier is
-registered, so routes cannot take its place in the LPM VCAP.
+cap-power-off-card (MMC_CAP_POWER_OFF_CARD) is used by the MMC core
+for runtime PM: the card may be powered off when no function driver
+holds a reference. brcmfmac also uses it as a hint that the board
+can really cut power to the chip, so on system suspend it removes
+the device and re-probes on resume.
 
-A prefix present in both the main and the local table gets a rule for each.
-Both trap, so whichever rule the lookup hits, the frame reaches the CPU.
+keep-power-in-suspend only sets MMC_PM_KEEP_POWER in host->pm_caps,
+i.e. it advertises that the host can keep the card powered across
+system suspend. It doesn't force anything; the SDIO function driver
+has to request it via sdio_set_host_pm_flags() on each suspend.
+brcmfmac does that when WoWLAN is enabled, which requires the host
+to advertise MMC_PM_KEEP_POWER.
 
-Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
----
- .../net/ethernet/microchip/sparx5/sparx5_main.h    |   7 +
- .../net/ethernet/microchip/sparx5/sparx5_router.c  | 306 ++++++++++++++++++++-
- 2 files changed, 303 insertions(+), 10 deletions(-)
+So with both set: without WoWLAN the chip is powered off and
+re-probed, with WoWLAN it stays powered and can wake the system.
 
-diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_main.h b/drivers/net/ethernet/microchip/sparx5/sparx5_main.h
-index 2826202b5c31..46261b8fec88 100644
---- a/drivers/net/ethernet/microchip/sparx5/sparx5_main.h
-+++ b/drivers/net/ethernet/microchip/sparx5/sparx5_main.h
-@@ -580,6 +580,11 @@ void sparx5_rr_legs_reconcile_schedule(struct sparx5 *sparx5);
- void sparx5_rr_bridge_vlan_clear(struct sparx5 *sparx5,
- 				 const struct net_device *bridge, u16 vid);
- 
-+struct sparx5_rr_hw_route {
-+	u32 vrule_id;
-+	bool vrule_id_valid;
-+};
-+
- struct sparx5_router {
- 	struct sparx5 *sparx5;
- 	struct notifier_block fib_nb;
-@@ -589,6 +594,8 @@ struct sparx5_router {
- 	struct notifier_block inet6addr_nb;
- 	struct notifier_block inet6addr_valid_nb;
- 	struct rhashtable fib_ht;
-+	struct sparx5_rr_hw_route link_local; /* Trap all link-local traffic. */
-+	struct net_device *port_dev; /* For VCAP API. */
- 
- 	struct list_head fib_list; /* All fib entries, for teardown */
- 	struct mutex lock; /* Global router lock for all shared data. */
-diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c b/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
-index 2c065e21767d..0e789d85b802 100644
---- a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
-+++ b/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
-@@ -19,6 +19,8 @@
- 
- #include "sparx5_main.h"
- #include "sparx5_port.h"
-+#include "sparx5_vcap_ag_api.h"
-+#include "sparx5_vcap_impl.h"
- 
- /* The main routing objects are
-  *
-@@ -30,9 +32,24 @@
-  *    > ip route add 6.6.0.0/16 nexthop via 1.0.10.10
-  *    creates a fib entry for 6.6.0.0/16. Every route in the main and
-  *    local tables gets a fib entry.
-+ *
-+ * Every fib entry owns one rule in the VCAP LPM, used for UC IPv4 and IPv6
-+ * routing. HW picks the match found at the highest address in the VCAP LPM.
-+ * To ensure the longest prefix match we make sure to order the entries
-+ * according to mask length, with longer masks at higher addresses.
-+ *
-+ * A rule is an ARP entry action. If the DMAC written to HW is all zero, the
-+ * chip will trap the frame, redirecting it to the CPU.
-+ *
-+ * IPv6 link-local traffic is explicitly trapped. Only frames that matched an
-+ * ingress router leg reach the LPM lookup at all, which the leg base MAC
-+ * together with ANA_L3_VLAN_CFG.VLAN_RLEG_ENA and
-+ * ANA_L3_RLEG_CTRL.RLEG_IP6_UC_ENA decide, so link-local traffic switched
-+ * inside a VLAN is not affected.
-  */
- 
- #define SPARX5_RLEG_USE_GLOBAL_BASE_MAC	2
-+#define SPARX5_LINK_LOCAL_PREFIX_LEN	10
- 
- struct sparx5_rr_fib6_entry_info {
- 	struct fib6_info **rt_arr;
-@@ -78,6 +95,24 @@ struct sparx5_iaddr {
- 	enum sparx5_rr_l3_version version;
- };
- 
-+/* Order longer prefixes at high addresses. */
-+static u32 sparx5_rr_lpm_prio(u32 prefix_len)
-+{
-+	return 128 - prefix_len;
-+}
-+
-+static u16 sparx5_rr_lpm_proto(const struct sparx5_iaddr *addr)
-+{
-+	return addr->version == SPARX5_IPV4 ? ETH_P_IP : ETH_P_IPV6;
-+}
-+
-+enum sparx5_rr_fib_type {
-+	SPARX5_RR_FIB_TYPE_TRAP,
-+	SPARX5_RR_FIB_TYPE_UNICAST,
-+	SPARX5_RR_FIB_TYPE_PROHIBIT,
-+	SPARX5_RR_FIB_TYPE_UNREACHABLE,
-+};
-+
- struct sparx5_rr_fib_key {
- 	struct sparx5_iaddr addr;
- 	u32 prefix_len;
-@@ -86,8 +121,10 @@ struct sparx5_rr_fib_key {
- 
- struct sparx5_rr_fib_entry {
- 	struct sparx5_rr_fib_key key;
-+	enum sparx5_rr_fib_type type;
- 	struct rhash_head ht_node; /* Router member */
- 	struct list_head fib_node; /* Router member, all fib entries */
-+	struct sparx5_rr_hw_route hw_route;
- 	struct sparx5_rr_fib_info fi;
- };
- 
-@@ -132,6 +169,19 @@ static int sparx5_rr_fib_info_nhs(struct sparx5_rr_fib_info *fi)
- 	}
- }
- 
-+static u8 sparx5_rr_fib_info_type(struct sparx5_rr_fib_info *fi)
-+{
-+	switch (fi->version) {
-+	case SPARX5_IPV4:
-+		return fi->fen4_info.type;
-+	case SPARX5_IPV6:
-+		return fi->fe6_info.rt_arr[0]->fib6_type;
-+	default:
-+		WARN_ON(1);
-+		return RTN_UNSPEC;
-+	}
-+}
-+
- static u32 sparx5_rr_fib_info_tb_id(struct sparx5_rr_fib_info *fi)
- {
- 	switch (fi->version) {
-@@ -270,6 +320,48 @@ static void sparx5_rr_fib_info_to_fib_key(struct sparx5_rr_fib_info *fi,
- 	}
- }
- 
-+/* Build the little-endian mask a VCAP u128 key expects. Caller must ensure
-+ * 0 <= logmask <= 128.
-+ */
-+static void sparx5_rr_inet6_make_mask_le(int logmask, u8 *mask)
-+{
-+	int byte_prefix = logmask / BITS_PER_BYTE;
-+	const int len = sizeof(struct in6_addr);
-+	int rem = logmask % BITS_PER_BYTE;
-+
-+	memset(mask, 0, len);
-+
-+	for (int i = 0; i < byte_prefix; i++)
-+		mask[len - 1 - i] = 0xff;
-+
-+	if (rem)
-+		mask[len - 1 - byte_prefix] = GENMASK(7, 7 - rem + 1);
-+}
-+
-+static int sparx5_rr_lpm_rule_xip_add(struct vcap_rule *rule,
-+				      struct sparx5_iaddr *addr, u32 prefix_len)
-+{
-+	struct vcap_u128_key addr_key;
-+	u32 mask, iaddr;
-+
-+	switch (addr->version) {
-+	case SPARX5_IPV4:
-+		mask = ntohl(inet_make_mask(prefix_len));
-+		iaddr = ntohl(addr->ipv4);
-+
-+		return vcap_rule_add_key_u32(rule, VCAP_KF_IP4_XIP, iaddr,
-+					     mask);
-+	case SPARX5_IPV6:
-+		sparx5_rr_inet6_make_mask_le(prefix_len, addr_key.mask);
-+		vcap_netbytes_copy(addr_key.value, addr->ipv6.s6_addr, 16);
-+
-+		return vcap_rule_add_key_u128(rule, VCAP_KF_IP6_XIP, &addr_key);
-+	default:
-+		WARN_ON(1);
-+		return -EINVAL;
-+	}
-+}
-+
- static struct sparx5_rr_router_leg *
- sparx5_rr_leg_find_by_dev(struct sparx5 *sparx5, struct net_device *dev)
- {
-@@ -331,6 +423,35 @@ static void sparx5_rr_fib_entry_remove(struct sparx5 *sparx5,
- 			       sparx5_rr_fib_entry_ht_params);
- }
- 
-+static enum sparx5_rr_fib_type sparx5_rr_rtm_type2fib_type(u8 type)
-+{
-+	switch (type) {
-+	case RTN_UNICAST:
-+		return SPARX5_RR_FIB_TYPE_UNICAST;
-+	case RTN_LOCAL:
-+	case RTN_BLACKHOLE:
-+		return SPARX5_RR_FIB_TYPE_TRAP;
-+	case RTN_PROHIBIT:
-+		return SPARX5_RR_FIB_TYPE_PROHIBIT;
-+	case RTN_UNREACHABLE:
-+		return SPARX5_RR_FIB_TYPE_UNREACHABLE;
-+	default:
-+		return SPARX5_RR_FIB_TYPE_TRAP;
-+	}
-+}
-+
-+static enum sparx5_rr_fib_type
-+sparx5_rr_fib_info_fib_type(struct sparx5_rr_fib_info *fi)
-+{
-+	enum sparx5_rr_fib_type type;
-+
-+	type = sparx5_rr_rtm_type2fib_type(sparx5_rr_fib_info_type(fi));
-+	if (fi->version == SPARX5_IPV4 && fi->fen4_info.dscp)
-+		return SPARX5_RR_FIB_TYPE_TRAP;
-+
-+	return type;
-+}
-+
- static void
- sparx5_rr_fib_entry_fib4_info_set(struct sparx5_rr_fib_entry *fib_entry,
- 				  struct fib_entry_notifier_info *fen4_info)
-@@ -402,6 +523,7 @@ sparx5_rr_fib_entry_create(struct sparx5 *sparx5, struct sparx5_rr_fib_key *key,
- 
- 	memcpy(&fib_entry->key, key, sizeof(*key));
- 	sparx5_rr_fib_info_init(&fib_entry->fi, fi->version);
-+	fib_entry->type = sparx5_rr_fib_info_fib_type(fi);
- 
- 	err = sparx5_rr_fib_entry_fib_info_add(fib_entry, fi);
- 	if (err)
-@@ -423,11 +545,110 @@ sparx5_rr_fib_entry_create(struct sparx5 *sparx5, struct sparx5_rr_fib_key *key,
- 	return ERR_PTR(err);
- }
- 
-+static int
-+sparx5_rr_lpm_arp_entry_create(struct sparx5 *sparx5,
-+			       struct sparx5_iaddr *addr,
-+			       u32 prefix_len, unsigned char mac[ETH_ALEN],
-+			       u16 evmid, struct sparx5_rr_hw_route *hw_route)
-+{
-+	struct net_device *pdev = sparx5->router->port_dev;
-+	struct vcap_control *vctrl = sparx5->vcap_ctrl;
-+	u32 priority = sparx5_rr_lpm_prio(prefix_len);
-+	struct vcap_rule *rule;
-+	u32 mac_msb, mac_lsb;
-+	int err;
-+
-+	sparx5_rr_split_mac(mac, 32, &mac_msb, &mac_lsb);
-+
-+	rule = vcap_alloc_rule(vctrl, pdev, VCAP_CID_PREROUTING_L0,
-+			       VCAP_USER_L3, priority, 0);
-+	if (IS_ERR(rule))
-+		return PTR_ERR(rule);
-+
-+	err = sparx5_rr_lpm_rule_xip_add(rule, addr, prefix_len);
-+	if (err)
-+		goto out;
-+	err = vcap_rule_add_key_u32(rule, VCAP_KF_AFFIX, 0, 0);
-+	if (err)
-+		goto out;
-+	err = vcap_rule_add_key_bit(rule, VCAP_KF_DST_FLAG, VCAP_BIT_1);
-+	if (err)
-+		goto out;
-+	err = vcap_rule_add_action_u32(rule, VCAP_AF_MAC_MSB, mac_msb);
-+	if (err)
-+		goto out;
-+	err = vcap_rule_add_action_u32(rule, VCAP_AF_MAC_LSB, mac_lsb);
-+	if (err)
-+		goto out;
-+	err = vcap_rule_add_action_u32(rule, VCAP_AF_ARP_VMID, evmid);
-+	if (err)
-+		goto out;
-+	err = vcap_rule_add_action_bit(rule, VCAP_AF_ARP_ENA, VCAP_BIT_1);
-+	if (err)
-+		goto out;
-+
-+	err = vcap_val_add_rule(rule, sparx5_rr_lpm_proto(addr));
-+	if (!err) {
-+		hw_route->vrule_id = rule->id;
-+		hw_route->vrule_id_valid = true;
-+	}
-+out:
-+	vcap_free_rule(rule);
-+
-+	return err;
-+}
-+
-+/* After the lookup vcap_del_rule() cannot fail, so the caller always
-+ * drops the rule id.
-+ */
-+static void sparx5_rr_lpm_rule_del(struct sparx5 *sparx5, u32 vrule_id,
-+				   const char *what)
-+{
-+	int err;
-+
-+	err = vcap_del_rule(sparx5->vcap_ctrl, sparx5->router->port_dev,
-+			    vrule_id);
-+	if (err)
-+		dev_err(sparx5->dev, "Failed to delete %s LPM rule %u: %pe\n",
-+			what, vrule_id, ERR_PTR(err));
-+}
-+
-+static int sparx5_rr_fib_entry_hw_apply(struct sparx5 *sparx5,
-+					struct sparx5_rr_fib_entry *fib_entry)
-+{
-+	unsigned char mac[ETH_ALEN] __aligned(2);
-+
-+	switch (fib_entry->type) {
-+	/* Ensure kernel can respond with correct ICMP packets. */
-+	case SPARX5_RR_FIB_TYPE_UNREACHABLE:
-+	case SPARX5_RR_FIB_TYPE_PROHIBIT:
-+	/* Trap traffic to the device, even with a default route. */
-+	case SPARX5_RR_FIB_TYPE_TRAP:
-+	/* Forwarding through a nexthop is not offloaded, so unicast
-+	 * routes trap and the kernel forwards them.
-+	 */
-+	case SPARX5_RR_FIB_TYPE_UNICAST:
-+		eth_zero_addr(mac);
-+		return sparx5_rr_lpm_arp_entry_create(sparx5,
-+						      &fib_entry->key.addr,
-+						      fib_entry->key.prefix_len,
-+						      mac, 0,
-+						      &fib_entry->hw_route);
-+	default:
-+		dev_warn(sparx5->dev, "Fib entry offload, unhandled type=%d\n",
-+			 fib_entry->type);
-+		return -EINVAL;
-+	}
-+}
-+
- static void sparx5_rr_fib_entry_destroy(struct sparx5 *sparx5,
- 					struct sparx5_rr_fib_entry *fib_entry)
- {
- 	list_del(&fib_entry->fib_node);
- 	sparx5_rr_fib_entry_remove(sparx5, fib_entry);
-+	if (fib_entry->hw_route.vrule_id_valid)
-+		sparx5_rr_lpm_rule_del(sparx5, fib_entry->hw_route.vrule_id,
-+				       "route");
- 	sparx5_rr_fib_info_put(&fib_entry->fi);
- 	kfree(fib_entry);
- }
-@@ -443,6 +664,8 @@ sparx5_rr_fib_entry_fi_replace(struct sparx5_rr_fib_entry *fib_entry,
- 	sparx5_rr_fib_info_init(fi, fi->version);
- 
- 	sparx5_rr_fib_info_put(&old_fi);
-+
-+	fib_entry->type = sparx5_rr_fib_info_fib_type(&fib_entry->fi);
- }
- 
- static void sparx5_rr_leg_base_mac_set(struct sparx5 *sparx5,
-@@ -560,6 +783,35 @@ static void sparx5_rr_leg_hw_deinit(struct sparx5 *sparx5,
- 		 sparx5, REW_RLEG_CTRL(leg->vmid));
- }
- 
-+static int sparx5_rr_lpm_link_local_create(struct sparx5 *sparx5)
-+{
-+	unsigned char zero_mac[ETH_ALEN];
-+	struct sparx5_iaddr addr = { };
-+
-+	eth_zero_addr(zero_mac);
-+
-+	/* Trap traffic to fe80::/10 */
-+	addr.version = SPARX5_IPV6;
-+	addr.ipv6.in6_u.u6_addr8[0] = 0xfe;
-+	addr.ipv6.in6_u.u6_addr8[1] = 0x80;
-+
-+	return sparx5_rr_lpm_arp_entry_create(sparx5, &addr,
-+					      SPARX5_LINK_LOCAL_PREFIX_LEN,
-+					      zero_mac, 0,
-+					      &sparx5->router->link_local);
-+}
-+
-+static void sparx5_rr_lpm_link_local_destroy(struct sparx5 *sparx5)
-+{
-+	struct sparx5_rr_hw_route *llocal = &sparx5->router->link_local;
-+
-+	if (!llocal->vrule_id_valid)
-+		return;
-+
-+	sparx5_rr_lpm_rule_del(sparx5, llocal->vrule_id, "link-local trap");
-+	llocal->vrule_id_valid = false;
-+}
-+
- static struct sparx5_rr_router_leg *
- __sparx5_rr_leg_alloc(struct sparx5 *sparx5, struct net_device *dev, u16 vmid,
- 		      u16 vid)
-@@ -752,6 +1004,7 @@ static int sparx5_rr_fib_replace(struct sparx5 *sparx5,
- {
- 	struct sparx5_rr_fib_entry *fib_entry;
- 	struct sparx5_rr_fib_key key;
-+	int err;
- 
- 	if (sparx5_rr_fib_info_should_ignore(fi))
- 		return 0;
-@@ -762,15 +1015,22 @@ static int sparx5_rr_fib_replace(struct sparx5 *sparx5,
- 	sparx5_rr_fib_info_to_fib_key(fi, &key);
- 
- 	fib_entry = sparx5_rr_fib_entry_lookup(sparx5, &key);
--	if (!fib_entry) {
--		/* Holds refs to kernel fib_info */
--		fib_entry = sparx5_rr_fib_entry_create(sparx5, &key, fi);
--		return PTR_ERR_OR_ZERO(fib_entry);
-+	if (fib_entry) {
-+		sparx5_rr_fib_entry_fi_replace(fib_entry, fi);
-+		return 0;
- 	}
- 
--	sparx5_rr_fib_entry_fi_replace(fib_entry, fi);
-+	/* Holds refs to kernel fib_info */
-+	fib_entry = sparx5_rr_fib_entry_create(sparx5, &key, fi);
-+	if (IS_ERR(fib_entry))
-+		return PTR_ERR(fib_entry);
- 
--	return 0;
-+	/* The kernel routes whatever the hardware does not hold. */
-+	err = sparx5_rr_fib_entry_hw_apply(sparx5, fib_entry);
-+	if (err)
-+		sparx5_rr_fib_entry_destroy(sparx5, fib_entry);
-+
-+	return err;
- }
- 
- static void sparx5_rr_fib4_event_work(struct work_struct *work)
-@@ -786,8 +1046,9 @@ static void sparx5_rr_fib4_event_work(struct work_struct *work)
- 	case FIB_EVENT_ENTRY_REPLACE:
- 		err = sparx5_rr_fib_replace(sparx5, &fib_work->fi);
- 		if (err)
--			dev_warn(sparx5->dev, "FIB replace failed, ip=%pI4h\n",
--				 &fib_work->fi.fen4_info.dst);
-+			dev_warn_ratelimited(sparx5->dev,
-+					     "FIB replace failed, ip=%pI4h\n",
-+					     &fib_work->fi.fen4_info.dst);
- 
- 		break;
- 	case FIB_EVENT_ENTRY_DEL:
-@@ -917,7 +1178,8 @@ static void sparx5_rr_fib6_event_work(struct work_struct *work)
- 	case FIB_EVENT_ENTRY_REPLACE:
- 		err = sparx5_rr_fib_replace(sparx5, fi);
- 		if (err)
--			dev_warn(sparx5->dev, "FIB 6 replace failed.\n");
-+			dev_warn_ratelimited(sparx5->dev,
-+					     "FIB 6 replace failed.\n");
- 
- 		break;
- 
-@@ -1504,6 +1766,20 @@ int sparx5_rr_router_init(struct sparx5 *sparx5)
- 
- 	sparx5->router = r;
- 
-+	/* The VCAP API needs a port net_device, any port will do. */
-+	for (int i = 0; i < sparx5->data->consts->n_ports; i++) {
-+		if (!sparx5->ports[i])
-+			continue;
-+
-+		r->port_dev = sparx5->ports[i]->ndev;
-+		if (r->port_dev)
-+			break;
-+	}
-+	if (!r->port_dev) {
-+		err = -ENXIO;
-+		goto err_workqueue_destroy;
-+	}
-+
- 	sparx5_rr_port_fwd_update(sparx5);
- 
- 	/* Enable routing and global router options */
-@@ -1530,11 +1806,15 @@ int sparx5_rr_router_init(struct sparx5 *sparx5)
- 		 ANA_ACL_VCAP_S2_MISC_CTRL_ACL_RT_SEL, sparx5,
- 		 ANA_ACL_VCAP_S2_MISC_CTRL);
- 
-+	err = sparx5_rr_lpm_link_local_create(sparx5);
-+	if (err)
-+		goto err_router_hw_deinit;
-+
- 	r->fib_nb.notifier_call = sparx5_rr_fib_event;
- 	err = register_fib_notifier(&init_net, &r->fib_nb,
- 				    sparx5_rr_router_fib_dump_flush, NULL);
- 	if (err)
--		goto err_router_hw_deinit;
-+		goto err_link_local_destroy;
- 
- 	r->inetaddr_nb.notifier_call = sparx5_rr_inetaddr_event;
- 	err = register_inetaddr_notifier(&r->inetaddr_nb);
-@@ -1573,8 +1853,13 @@ int sparx5_rr_router_init(struct sparx5 *sparx5)
- 	unregister_inetaddr_notifier(&r->inetaddr_nb);
- err_unreg_fib_notifier:
- 	unregister_fib_notifier(&init_net, &r->fib_nb);
-+err_link_local_destroy:
-+	flush_workqueue(r->sparx5_router_owq);
-+	sparx5_rr_fib_flush(sparx5);
-+	sparx5_rr_lpm_link_local_destroy(sparx5);
- err_router_hw_deinit:
- 	sparx5_rr_router_hw_deinit(sparx5);
-+err_workqueue_destroy:
- 	destroy_workqueue(r->sparx5_router_owq);
- 	sparx5_rr_fib_flush(sparx5);
- err_fib_ht_destroy:
-@@ -1607,6 +1892,7 @@ void sparx5_rr_router_deinit(struct sparx5 *sparx5)
- 	mutex_lock(&router->lock);
- 	sparx5_rr_fib_flush(sparx5);
- 	sparx5_rr_router_legs_flush(sparx5);
-+	sparx5_rr_lpm_link_local_destroy(sparx5);
- 	sparx5_rr_router_hw_deinit(sparx5);
- 	sparx5->router = NULL;
- 	mutex_unlock(&router->lock);
+The commit message is indeed a bit misleading, I'll reword it in v2.
 
--- 
-2.52.0
-
+Thanks,
+Waldemar
 
