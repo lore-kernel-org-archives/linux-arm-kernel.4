@@ -2,77 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 540FC606A326
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 13:21:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B789E606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 13:23:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IxPj6ZuM;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fvqp3I6e
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0QgzteW8;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3Rrx+D0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:Cc:
-	Subject:To:From:Message-Id:Date:Content-Type:Mime-Version:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=nWNNXnW5W256uj280nQeqvhFQVj0tAAMvygWeQWUBeM=; b=IxPj6ZuMp3kss0UU264y4Lj9/E
-	HnNCsSuxkyXeSGuFKaQw51TjNlNqjh3JTEi45mWGpvK9zXyvHo4H2uWN0qSvDrwrcIjScNsRb7o9h
-	kq+x1n8p37F4LFOHq8iSn8qTo0mIuPlZvDXrZsYRx/BeMqXlIjzt+mDdrqnFmwZTOAZ2IKjwVysAc
-	nC/ls8PUamrORhMdURXBmjw1uDxs7BhrpgFRZKs8I7q4zq05ScwZF5XVQrqNBBVcmm4fE7HJc1UPg
-	oxRSZcJaTbYbTOB57gQltbdEgpakxtphR+Zsi1uwwJCvcUeG9P7Ku7i9Xd/0QO5DG5zqk7ImnsLTS
-	oaQ8nWiA==;
+	bh=rcbGhf7crtX/Howq1rrVgd4yC30bTn4t2dtsyCtPKic=; b=0QgzteW8PnwDSdIszkQsMR0ln3
+	rjGifbCEgrDoz09xb54EAl0OOtJB2UIrhxJw0meSbSO7M0Pw1EMqEw0fn2SLQU5n02r2ciMsKoPMk
+	L+p/7Rp4r/6AII52VikJvOxQ+o8LLTyPBXpDH2PIeZOzU6EqBovEszpa9tLJn3ZvGjeMlpmbPc9ri
+	PvVj0C5HjsjalBMzg4d3ULdDqcZgBe4x+EZlSWKqhwa12+/rrQ3OG3tsorJO3vdWENIO/UrAiSBO2
+	EBrEQZhHHF/U9D4LG4A6cHoyPfifx9J5/d3CFOk7quPqkwHM5jX5RPxCT+9gTCcCZCIfuDJ+2B/OM
+	25aAN5eQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYeu-00000005moT-18cp;
-	Mon, 07 Dec 2026 13:21:36 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xaYgB-00000005n3e-30C9;
+	Mon, 07 Dec 2026 13:22:55 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYes-00000005mnl-0m8A
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 13:21:34 +0000
+	id 1xaYgB-00000005n3S-0TiI;
+	Mon, 07 Dec 2026 13:22:55 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id AD19540B01;
-	Mon,  7 Dec 2026 13:21:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 11A341F00936;
-	Mon,  7 Dec 2026 13:21:32 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 54328620C6;
+	Mon,  7 Dec 2026 13:22:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 888571F0093B;
+	Mon,  7 Dec 2026 13:22:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796649693;
-	bh=nWNNXnW5W256uj280nQeqvhFQVj0tAAMvygWeQWUBeM=;
-	h=Date:From:To:Subject:Cc:References:In-Reply-To;
-	b=Fvqp3I6e/9/4/8Ue2hQ4RPh9MMgiebkGvb/nEj8HcCrRWRUZk88O6MhjjCBCeaO5x
-	 4X5zhBWEmpqum0/fOl+HGjBsjkiqJ+aNI2ZIO1gCdpBPUo8gAPLd8OPrW5MqRpndLL
-	 Q70qA5pdtkXzgK2bvIaZ2P6KGzEDnareVjvZ2J1X0ZqI00pn1XObdFTgaVH9caMQ0r
-	 IuBVp0Diqc3rz4691YmSuJlrYUtlqLWMjInMgzrH6q+WvsuXYeOVayaeCq1yhpiD7M
-	 wSQ1IBKoUv5AksbnffaaYPh0Nfrnk1iG4tdjhvMSxoF3m052rJ0EQZEEnlCyDc438l
-	 SCl4byLAll0lA==
+	s=k20260515; t=1796649774;
+	bh=rcbGhf7crtX/Howq1rrVgd4yC30bTn4t2dtsyCtPKic=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=o3Rrx+D0X93u4cvHcJ+lNulatNUqzGKWOjrs/YcxPaGzvRfwTDAAUJFngZ0zHZIPI
+	 N95TIIIWE1iKUjOl6e1toTct8YBPIxH7HWmIdRGhrCWxc7XRLcBIrjr4s9qsAz2AF8
+	 7b0pjisSQv97LQLuoGazAZk+RJOlZZwxqFAVn3K3MgVgCEMoH9X8CRefbQwOn9T0XV
+	 0BraX4IBtig3dqRRDRfP0jqCFrD75u9ZL5ZyOyi0uusxW6+vcDaR02tOOWuoc3qlnx
+	 AWid2J7OjA4zj3D8tiGUfp8m5BVDU/hCMoVZntF8mn/hprCZ3QvCjl3EQqTyy7GPbP
+	 H0AUB4arNAiaw==
+Date: Mon, 7 Dec 2026 14:22:51 +0100
+From: Lorenzo Bianconi <lorenzo@kernel.org>
+To: Chris Scott <gilroyscott1970@gmail.com>
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, pawlik.dan@gmail.com,
+	zhengping.zhang@airoha.com
+Subject: Re: [PATCH net-next 3/3] net: airoha: npu: use coherent memory for
+ mailbox messages
+Message-ID: <axazK1i6rGKqvSIs@lore-desk>
+References: <20261207120955.88611-1-gilroyscott1970@gmail.com>
+ <20261207120955.88611-4-gilroyscott1970@gmail.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=4c2c6f81493c6e3a65b098ca5dd5ff045cde810a58163eb66333e22aa150;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Mon, 07 Dec 2026 14:21:29 +0100
-Message-Id: <DNEJ5T1O7ZQM.2VXSH46YQ8YCQ@kernel.org>
-From: "Michael Walle" <mwalle@kernel.org>
-To: "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>
-Subject: Re: [RFT PATCH v2 04/14] gpio: rtd1625: create the IRQ domain from
- the gpio-regmap callback
-Cc: "William Breathitt Gray" <wbg@kernel.org>, "Linus Walleij"
- <linusw@kernel.org>, "Bartosz Golaszewski" <brgl@kernel.org>, "Petar
- Stepanovic" <pstepanovic@axiado.com>, "SriNavmani A"
- <srinavmani@axiado.com>, "Prasad Bolisetty" <pbolisetty@axiado.com>,
- "Tzu-Hao Wei" <twei@axiado.com>, "Karthikeyan Mitran" <kmitran@axiado.com>,
- "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>, "Lee Jones"
- <lee@kernel.org>, "Long Zhao" <longzhao@ambarella.com>, "Joseph Telaak"
- <joseph@telaak.dev>, <linux-gpio@vger.kernel.org>,
- <linux-arm-kernel@lists.infradead.org>
-X-Mailer: aerc 0.20.0
-References: <20261127145232.814492-1-mwalle@kernel.org>
- <20261127145232.814492-5-mwalle@kernel.org>
- <awnMYpXTtH7scMet@ashevche-desk.local>
- <DN8ME0YWUW7K.OMN0VMKO6B8M@kernel.org>
- <axFCcOIS02In2zCR@ashevche-desk.local>
- <DNEFSOKH63QT.2VS9DJXMR210X@kernel.org>
- <axaZhpxuiXzOyaOj@ashevche-desk.local>
-In-Reply-To: <axaZhpxuiXzOyaOj@ashevche-desk.local>
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="G6e5JVxcjqrH2MyU"
+Content-Disposition: inline
+In-Reply-To: <20261207120955.88611-4-gilroyscott1970@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,110 +75,236 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---4c2c6f81493c6e3a65b098ca5dd5ff045cde810a58163eb66333e22aa150
+--G6e5JVxcjqrH2MyU
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
 
-On Mon Dec 7, 2026 at 12:33 PM CET, Andy Shevchenko wrote:
-> On Mon, Dec 07, 2026 at 11:43:17AM +0100, Michael Walle wrote:
->> On Thu Dec 3, 2026 at 11:20 AM CET, Andy Shevchenko wrote:
->> > On Mon, Nov 30, 2026 at 03:37:17PM +0100, Michael Walle wrote:
->
-> ...
->
->> >> >> +static void rtd1625_gpio_remove_irq_domain(struct gpio_regmap *gp=
-io_reg)
->> >> >> +{
->> >> >> +	struct rtd1625_gpio *data =3D gpio_regmap_get_drvdata(gpio_reg);
->> >> >> +
->> >> >> +	for (unsigned int i =3D 0; i < RTD1625_MAX_IRQS; i++) {
->> >> >
->> >> >> +		if (data->irqs[i])
->> >> >
->> >> > Do you need this? It seems to me that irq_to_desc() returns NULL
->> >> > and scoped_irqdesc_get_and_buslock() does nothing. Yes, I know
->> >> > it's a tricky code.
->> >>=20
->> >> Maybe, but I couldn't find any code already relying on that. So do
->> >> we really want to do that here?
->> >
->> > Because nobody before really went via the macro jungle to understand
->> > the behaviour? It took me half an hour to hour to get it, actually.
->> >
->> >> Alternatively, we could add num_irqs to struct rtd1625_gpio and just
->> >> end the for loop at that boundary. But I'm not sure that's worth it.
->> >>=20
->> >> I don't care too much. I'm fine either way, but I haven't looked too
->> >> closely if passing 0 as irq is fine.
->> >
->> > This depends on the IRQ =3D=3D 0 valid or invalid. In Linux we conside=
-r IRQ =3D=3D 0
->> > as NOIRQ.  Do we have some specific code that break this?
->>=20
->> It boils down to can irq_to_desc(0) return a non-NULL value, correct?
->
-> Yes. And only weird cases might lead to that.
->
->> I think on arm32 with SPARSE_IRQ enabled, there is an irq #0, see
->> [1].
->>=20
->> We are using irq=3D=3D0 as an indicator to say "this slot is unused" if
->> num_irqs < RTD1625_MAX_IRQS. So if the above is true, we'd actually
->> call the disconnect with a valid irq_desc.
->>=20
->> This being an arm64 driver, it's not affected, but it might be a bad
->> precedent example.
->>=20
->> If you say drop it, I'll drop in v3 :)
->
-> data->irqs[X] either *all* 0 or all non-zero as far as I can read in
-> the code.  So the check, if you still wish to have it can be done only on=
-ce
-> (data->irqs[0] =3D=3D 0, or memchr_inv() against entire array to be sure)=
- and
-> guarantee that this is the case for the optional IRQs.
+> From: Daniel Pawlik <pawlik.dan@gmail.com>
+>=20
+> airoha_npu_send_msg() maps the caller's kzalloc() buffer with
+> DMA_BIDIRECTIONAL. These buffers are small and not cacheline aligned,
+> so on arm64 the mapping bounces through swiotlb. On a 2 GiB EN7581
+> board the default swiotlb pool sits above 0xc0000000 (0xff6cf000 on
+> W1700K), outside the 0x80000000-0xbfffffff window the NPU can address;
+> higher addresses alias the lower 1 GiB. On W1700K + MT7996 this makes
+> WLAN_FUNC_GET_WAIT_NPU_VERSION read back 0.0 and mt76 does not bind
+> NPU offload.
+>=20
+> Allocate one coherent buffer per NPU core at probe and reuse it under
+> the per-core mailbox lock. With the previous patch it comes from the
+> NPU DMA pool, inside the window. airoha_npu_send_msg() is also called
+> from PPE foe_commit under spin_lock_bh(), which rules out a per-message
+> GFP_ATOMIC coherent allocation.
+>=20
+> Add __airoha_npu_send_msg() with an optional reply buffer so only
+> callers that consume the NPU response copy it back: GET callers copy
+> the trailing response payload and airoha_npu_ppe_stats_setup() the
+> whole message. SET-only callers, including the PPE foe_commit hot
+> path, skip the copy.
+>=20
+> The original version of this patch was written with Cursor (composer-2);
+> it was rebased onto net-next and its commit message rewritten with
+> Claude (Anthropic).
+>=20
+> Link: https://lore.kernel.org/r/20260809152813.585797-1-pawlik.dan@gmail.=
+com
+> Link: https://lore.kernel.org/r/atCRsquzA1UxSpCc@mediatek.com
+> Signed-off-by: Daniel Pawlik <pawlik.dan@gmail.com>
+> [chris: airoha_npu_send_msg() no longer copies the reply back;
+>  airoha_npu_ppe_stats_setup() asks for it explicitly]
+> Signed-off-by: Chris Scott <gilroyscott1970@gmail.com>
 
-rtd1625_gpio_get_irqs() either set num_irqs to 2 or 3. So only the
-last slot might be 0, too.
+Hi Daniel and Chris,
 
--michael
+I guess this patch is fine, just a couple of nits inline. Fixing them:
 
-> But maybe we can leave with this mostly redundant check in a loop, it's n=
-ot
-> a hot-path after all.
->
->> [1] https://elixir.bootlin.com/linux/v7.3.4/source/kernel/irq/irqdesc.c#=
-L552
->>=20
->> >> >> +			irq_set_chained_handler_and_data(data->irqs[i], NULL, NULL);
->> >> >> +	}
->> >> >> +
->> >> >> +	for (irq_hw_number_t hwirq =3D 0; hwirq < data->info->num_gpios;=
- hwirq++)
->> >> >> +		irq_dispose_mapping(irq_find_mapping(data->domain, hwirq));
->> >> >> +
->> >> >> +	irq_domain_remove(data->domain);
->> >> >> +}
+Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
 
+> ---
+>  drivers/net/ethernet/airoha/airoha_npu.c  | 70 +++++++++++++++++------
+>  include/linux/soc/airoha/airoha_offload.h |  3 +
+>  2 files changed, 54 insertions(+), 19 deletions(-)
+>=20
+> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ether=
+net/airoha/airoha_npu.c
+> index 00f4e30550..93bd223775 100644
+> --- a/drivers/net/ethernet/airoha/airoha_npu.c
+> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
+> @@ -24,6 +24,12 @@
+>  #define NPU_EN7581_FIRMWARE_RV32_MAX_SIZE	0x200000
+>  #define NPU_EN7581_FIRMWARE_DATA_MAX_SIZE	0x10000
+>  #define NPU_DUMP_SIZE				512
+> +/*
+> + * Mailbox DMA payload size. Covers sizeof(struct ppe_mbox_data) (28) and
+> + * WLAN TLV messages (header + payload); largest in-tree WLAN payload to=
+day
+> + * is 16 bytes (INODE_TXRX_REG_ADDR). Keep headroom for future commands.
+> + */
+> +#define AIROHA_NPU_MBOX_SIZE			256
+> =20
+>  #define REG_NPU_LOCAL_SRAM		0x0
+> =20
+> @@ -161,23 +167,32 @@ struct wlan_mbox_data {
+>  	DECLARE_FLEX_ARRAY(u8, d);
+>  };
+> =20
+> -static int airoha_npu_send_msg(struct airoha_npu *npu, int func_id,
+> -			       void *p, int size)
+> +static int __airoha_npu_send_msg(struct airoha_npu *npu, int func_id,
+> +				 const void *data, int len, void *reply,
+> +				 u16 reply_len)
+>  {
+> -	u16 core =3D 0; /* FIXME */
+> -	u32 val, offset =3D core << 4;
+> -	dma_addr_t dma_addr;
+> +	struct airoha_npu_core *core =3D &npu->cores[0]; /* FIXME: core */
+> +	u32 val, offset =3D 0;
+>  	int ret;
+> =20
+> -	dma_addr =3D dma_map_single(npu->dev, p, size, DMA_BIDIRECTIONAL);
+> -	ret =3D dma_mapping_error(npu->dev, dma_addr);
+> -	if (ret)
+> -		return ret;
+> +	if (len > AIROHA_NPU_MBOX_SIZE)
+> +		return -EINVAL;
+> =20
+> -	spin_lock_bh(&npu->cores[core].lock);
+> +	if (reply && reply_len > len)
+> +		return -EINVAL;
+> +
+> +	/*
+> +	 * The NPU only reaches DRAM at 0x80000000-0xbfffffff; a streaming
+> +	 * mapping of the caller buffer may bounce through swiotlb outside
+> +	 * that window. Use the probe-time coherent buffer, which comes from
+> +	 * the NPU DMA pool when one is declared.
+> +	 */
+> +	spin_lock_bh(&core->lock);
+> =20
+> -	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(0) + offset, dma_addr);
+> -	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(1) + offset, size);
+> +	memcpy(core->buf, data, len);
+> +
+> +	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(0) + offset, core->addr);
+> +	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(1) + offset, len);
+>  	regmap_read(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, &val);
+>  	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, val + 1);
+>  	val =3D FIELD_PREP(MBOX_MSG_FUNC_ID, func_id) | MBOX_MSG_WAIT_RSP;
+> @@ -190,13 +205,21 @@ static int airoha_npu_send_msg(struct airoha_npu *n=
+pu, int func_id,
+>  	if (!ret && FIELD_GET(MBOX_MSG_STATUS, val) !=3D NPU_MBOX_SUCCESS)
+>  		ret =3D -EINVAL;
+> =20
+> -	spin_unlock_bh(&npu->cores[core].lock);
+> +	/* Copy the trailing reply_len bytes of the response. */
+> +	if (!ret && reply)
+> +		memcpy(reply, core->buf + len - reply_len, reply_len);
+> =20
+> -	dma_unmap_single(npu->dev, dma_addr, size, DMA_BIDIRECTIONAL);
+> +	spin_unlock_bh(&core->lock);
+> =20
+>  	return ret;
+>  }
+> =20
+> +static int airoha_npu_send_msg(struct airoha_npu *npu, int func_id,
+> +			       void *data, int len)
+> +{
+> +	return __airoha_npu_send_msg(npu, func_id, data, len, NULL, 0);
+> +}
+> +
+>  static int airoha_npu_load_firmware(struct device *dev, void __iomem *ad=
+dr,
+>  				    const char *fw_name, int fw_max_size)
+>  {
+> @@ -445,8 +468,9 @@ static int airoha_npu_ppe_stats_setup(struct airoha_n=
+pu *npu,
+>  	ppe_data->func_id =3D PPE_FUNC_SET_WAIT_FLOW_STATS_SETUP;
+>  	ppe_data->stats_info.foe_stats_addr =3D foe_stats_addr;
+> =20
+> -	err =3D airoha_npu_send_msg(npu, NPU_FUNC_PPE, ppe_data,
+> -				  sizeof(*ppe_data));
+> +	err =3D __airoha_npu_send_msg(npu, NPU_FUNC_PPE, ppe_data,
+> +				    sizeof(*ppe_data), ppe_data,
+> +				    sizeof(*ppe_data));
 
---4c2c6f81493c6e3a65b098ca5dd5ff045cde810a58163eb66333e22aa150
-Content-Type: application/pgp-signature; name="signature.asc"
+why do you need to use __airoha_npu_send_msg() here? I do not think you are
+waiting for a reply. I think you can just use airoha_npu_send_msg(). Am I
+missiing something?
+
+>  	if (err)
+>  		goto out;
+> =20
+> @@ -500,9 +524,8 @@ static int airoha_npu_wlan_msg_get(struct airoha_npu =
+*npu, int ifindex,
+>  	wlan_data->func_type =3D NPU_OP_GET;
+>  	wlan_data->func_id =3D func_id;
+> =20
+> -	err =3D airoha_npu_send_msg(npu, NPU_FUNC_WIFI, wlan_data, len);
+> -	if (!err)
+> -		memcpy(data, wlan_data->d, data_len);
+> +	err =3D __airoha_npu_send_msg(npu, NPU_FUNC_WIFI, wlan_data, len,
+> +				    data, data_len);
+>  	kfree(wlan_data);
+> =20
+>  	return err;
+> @@ -801,6 +824,15 @@ static int airoha_npu_probe(struct platform_device *=
+pdev)
+>  	if (err)
+>  		return err;
+> =20
+> +	for (i =3D 0; i < ARRAY_SIZE(npu->cores); i++) {
+> +		struct airoha_npu_core *core =3D &npu->cores[i];
+> +
+> +		core->buf =3D dmam_alloc_coherent(dev, AIROHA_NPU_MBOX_SIZE,
+> +						&core->addr, GFP_KERNEL);
+> +		if (!core->buf)
+> +			return -ENOMEM;
+
+can you just move it in the for loop above? Maybe you need to move even
+dma_set_mask_and_coherent() but I guess that's fine.
+
+> +	}
+> +
+>  	err =3D airoha_npu_run_firmware(dev, base, &res);
+>  	if (err)
+>  		return err;
+> diff --git a/include/linux/soc/airoha/airoha_offload.h b/include/linux/so=
+c/airoha/airoha_offload.h
+> index 7589fccfee..16a988ad74 100644
+> --- a/include/linux/soc/airoha/airoha_offload.h
+> +++ b/include/linux/soc/airoha/airoha_offload.h
+> @@ -173,6 +173,9 @@ struct airoha_npu {
+>  		/* protect concurrent npu memory accesses */
+>  		spinlock_t lock;
+>  		struct work_struct wdt_work;
+> +		/* Coherent bounce buffer for mailbox cmd/rsp */
+> +		void *buf;
+> +		dma_addr_t addr;
+>  	} cores[NPU_NUM_CORES];
+> =20
+>  	int irqs[NPU_NUM_IRQ];
+> --=20
+> 2.53.0
+>=20
+
+--G6e5JVxcjqrH2MyU
+Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCaxay2RIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/hD/AGAnQc2rHzTZpS5G2MD0L6mWzH+gOpkvVYk
-+xybpGhRHMQxgNhpWnWzz1ErIDr9hFx1AX9vUCF25WR1V0iO4slWX+Mk/p5q5w+M
-OjTKCrCCg6Nz2LL7q3hvItH1WzSai+0B1Ks=
-=urvl
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxazKwAKCRA6cBh0uS2t
+rECcAQDYMyIRd1PpphGCD3mK31OTOS1x8ZNDWImtE7w2lG2WaQEAhcF1e3FRK8/g
+PHTN8yoB6wOrufGajU4S+fYvYx3rYww=
+=QTN3
 -----END PGP SIGNATURE-----
 
---4c2c6f81493c6e3a65b098ca5dd5ff045cde810a58163eb66333e22aa150--
+--G6e5JVxcjqrH2MyU--
 
