@@ -2,90 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 361D5606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 18:18:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51F11606A68E
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 18:18:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=COabaVR7;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=NQOcjsRB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ywWceRBG;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=XO+4A6tP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
+	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=2mut6ZEpR9VVPMeukDx/BGSjcfb9J9jdwSgung9m9EU=; b=COabaVR7rg9VGTJNAXk75vV3Pl
-	r/Rb2KJMAAkgR68uvUCOEyqs1xdJXTOPBUQvjitanG1bvT+8H8lJNDQN3JKXnJhKwn/oUtwicXly8
-	OLLhpIJV4RduGh//dCoESdpGn/SSaG7S4QqrkXKofO24D9xh5ABLnTXW3JAoQnMSwh+gc0dRjjyfe
-	/4Dyq4ZWz2SbR/6/GtVawDtHbdui+gJa3S0PcMiCq3Q+4Fb+CZ0Lz7Mrjag5HRN2rxajwcn1CFpmF
-	QR7caj7sN8mdg/HjNfn0UTjxkTGUfGx49hIFgczw42rTXOPBfSYAQoYwD8tIHyfn01+C6PJCeJQ8Y
-	xrXB4ulQ==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=fK8dsWjwLfagykXur8NWKpAl3B+Ktt3uUgstnUyIkTI=; b=ywWceRBG9T/z79
+	8DgTVyuhBCSoYv2lOC2Xb/wq9FdLWZHmjNiXibpE2ZHhmDXgD/9WrgXRzwy0DJJANmkexbZr0kaFz
+	F2JMhnckXLOPLTZPsJkF/TN4T4O9FvmrVMh+wabXGHVCiu7N9hN3suzLILIl433p0wwlWsv/lz2ar
+	mEOck8MmrNKx/+ohlC12pr2IQOYyHGkRbKBlBhpam6bm91zl9EhocaOgBlw8hlEULNxyR6YjEQAT9
+	MXblvr1oh3r6ZfE0R6on6MqlL5BfOfl054wfwVkpuYwC2Fr/dvCKOIxowUqRzgB9z3OrokQFdoc3v
+	4Zb5oJYMTbIlgw+5VXoQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xadHu-00000006rTO-3owN;
-	Mon, 07 Dec 2026 18:18:10 +0000
-Received: from mail-westus2azlp170100005.outbound.protection.outlook.com ([2a01:111:f403:c005::5] helo=CO1PR03CU002.outbound.protection.outlook.com)
+	id 1xadIF-00000006rbU-1ckC;
+	Mon, 07 Dec 2026 18:18:31 +0000
+Received: from mail-northcentralusazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c105::7] helo=CH4PR04CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xadHr-00000006rSJ-2Nzt
+	id 1xadI9-00000006rYO-0QvM
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 18:18:09 +0000
+	Mon, 07 Dec 2026 18:18:29 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aIRDnN1Zj80o02gp7TUGOxbGvSoZVSChQnNeLH6KCPrc2qxEcowsTtz4dbiWumx+iUnHPRWw8KBuQhpgJSEw46eJLowgGoLPp4WzyP5GcEFQYfFziyv5wsw8NyXqx1pKSUDDYIwKD070eMneS9q9HMwhZjnhxq08R8mlp2SRFnKEXS+UMr4HzRfWpofaC8e5xkvUdNwigoqnUBR3BEkf2mmM5DuKvGTe8NjAMVPCyeIiLe7WI+jqg9VAb9BA3EJQplxeFF6+5+VOMN6nkORyIUWTf05mtjn1jBpePOWZm0+B9tJme8+jlzhOVO4JTmkzaBNYaG/jffxNirXMzYeVAQ==
+ b=WTRNq2WY7aWy4jX4rFKTQRhwHVmDJdmG9LuSk8FuMD6NR8TEtbK+08H8mFmXrSvKYv3s1JbnrNskjOkzlvljcGnnICb2JMux/roaz5gsTMEsZKSpkf0vpAZTMVkpD6ccuC0Pw9EWBR+jsq258OL890mX5gQe92QHNbBWp7C0xDFgdD30C9tsni2jckabaHiQUNgnJWQyfrSXTjXntNXBOChAO0Pu5+/FzGbe0+jUZvLkzE3/emayr7kCTq76h4P3ANnB15KnmeaQKAgyOcNspGMQSExdyGQdYfN0CQPX/uVCeS5/lJiiigoZNGALbK5ghbgxY0NKqRMmgAUNJwYBJQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2mut6ZEpR9VVPMeukDx/BGSjcfb9J9jdwSgung9m9EU=;
- b=D5slHpivSOnA6Ioku7+ijPHI7frj7WiSecgRYlDJAc100PlhWnom8fTU5osLKpTUxwg8SycgV0+Yk6N8G8bNAZFpQGmLsmKTNNaxR/CTS/zZ13z+NfWhenDRqALbSeYbbi4ehUfYEI00LesrIUHk6CbkaC5qqQPBYC9JfIatEIrBgsyczKnjovAXOYKM8bQqqms4yvYI18pZhjFELyBA94iaktFfNVjM6q52PMp/JxwY5aNC2ibc/muo9Ib67rzg1VpObJk637ttWi/8WknmPSsBe2jxlafdr51jWmBQyIcToMORLbhr8VSa6XkcmSfnGBxZuXKQnd3EyLSM0ybIiA==
+ bh=fK8dsWjwLfagykXur8NWKpAl3B+Ktt3uUgstnUyIkTI=;
+ b=vuZBjdXk77I7G/uwmQKwpi5xZcrurOonlfRzG8n2t3p6Syook0iUQkyTTrzv0OKYmBkrdJldxjl+//xJsShSiwffFgtI3NwA5J4zOrb/oLxEVQ2Aioea/14PPeFpviFyXhVpO8GphYfHMMaDc/CzZOR0n/LJz2yiRtPV0b1xjqX8CCZ866EtrMPo8nPy4in5EecFRrEr893kl8K0E/FMzrxmbCmguG++j7bpHWZ+Hu0ZPx/TrJn5xGHKWCBU7M9cfHqcHl8r81lA85hAdlM0OULbuFPB9JUbrS4LnaHNf74xYVCKJE4Ttfph6638yx3L43c3kdmaCUhOpx4EJ2P7fQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2mut6ZEpR9VVPMeukDx/BGSjcfb9J9jdwSgung9m9EU=;
- b=NQOcjsRBIhwtHqQgfXxL3BTOe5y/HUuWgwEYaG+FSyFj/5AA/TfG8Q63x20fLSTsckXCFpUUcuUY0XGs2/Y+S/xMiAerkQmaaniprn6HuyTqVLJEqbm//qdkmFPHm+N59cxeRS8Znyeh2EAgB+e+XVvEmDvT9LPywtR45DPWcgg=
-Received: from CH8P221CA0031.NAMP221.PROD.OUTLOOK.COM (2603:10b6:610:25c::39)
- by DM6PR12MB4331.namprd12.prod.outlook.com (2603:10b6:5:21a::20) with
+ bh=fK8dsWjwLfagykXur8NWKpAl3B+Ktt3uUgstnUyIkTI=;
+ b=XO+4A6tPsHVl/ezWCVI547BCkXOrUu3KR+iD96Lp/z2d7a4luQsg6pP+gMr22s7LjsKRxl7HfNzyUY9L5H+mJRMm6lSMHH2elPmfe4rEbyvkZKtXd2xrbxDI1TQ1ngbDNvH/taZpvZUDY6Ub3K23rn9YEjw7CVyxUDVFaOO3dpY=
+Received: from CH0P220CA0029.NAMP220.PROD.OUTLOOK.COM (2603:10b6:610:ef::17)
+ by DM3PR12MB9352.namprd12.prod.outlook.com (2603:10b6:0:4a::20) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 18:17:59 +0000
-Received: from BN3PEPF0000B370.namprd21.prod.outlook.com
- (2603:10b6:610:25c:cafe::29) by CH8P221CA0031.outlook.office365.com
- (2603:10b6:610:25c::39) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon, 7
- Dec 2026 18:17:59 +0000
+ 2026 18:18:07 +0000
+Received: from BL2PEPF000352D6.namprd02.prod.outlook.com
+ (2603:10b6:610:ef:cafe::aa) by CH0P220CA0029.outlook.office365.com
+ (2603:10b6:610:ef::17) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.9 via Frontend Transport; Mon, 7
+ Dec 2026 18:18:04 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- BN3PEPF0000B370.mail.protection.outlook.com (10.167.243.167) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ BL2PEPF000352D6.mail.protection.outlook.com (10.167.254.6) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.2 via Frontend Transport; Mon, 7 Dec 2026 18:17:59 +0000
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 18:18:04 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 12:17:58 -0600
+ 2026 12:18:04 -0600
+Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
+ 2026 12:18:03 -0600
 Received: from xhdsneeli40.xilinx.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 7 Dec 2026 12:17:53 -0600
+ Transport; Mon, 7 Dec 2026 12:17:58 -0600
 From: Srinivas Neeli <srinivas.neeli@amd.com>
-Subject: [RFC PATCH net-next 0/4] net/sched: TSN per-stream transmit
- scheduling with act_tss
-Date: Mon, 7 Dec 2026 23:47:34 +0530
-Message-ID: <20261207-tss_hwonly_vlan_prio_rfc_child-v1-0-a984b1f35bbf@amd.com>
+Date: Mon, 7 Dec 2026 23:47:35 +0530
+Subject: [RFC PATCH net-next 1/4] net/sched: add act_tss for TSN per-stream
+ transmit scheduling
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAD/4FmsC/y2P3UrEMBCFX6Xk2kiatukPiygL4qWId7KESTKxk
- TatSbauLPvutuvezRlmznfOmUQMDiPpsjMJuLjoJr+K/C4jugf/idSZVRPOuMg5q2mKUfY/kx9
- +5TKAl3NwkwxWS927wVCLQhiFWGrNyGoyB7TudAV8kLfn/bZ7fXrfv2yDx0Q9nhI5/F/Go/pCn
- Tbe7Tfg93HNlG4GCiJSPY2jS12mm8Ya0TYtILS8qEEwKJuqzYsWuKiUVbUxmqnNasQY4Vqmy3b
- XLnle0BmS7jHKhcs1BQYPA11KymgllOLCspJD+QijuV+ZD+RwufwBWvrUdDABAAA=
-X-Change-ID: 20261207-tss_hwonly_vlan_prio_rfc_child-fe66dbee4cc0
+Message-ID: <20261207-tss_hwonly_vlan_prio_rfc_child-v1-1-a984b1f35bbf@amd.com>
+References: <20261207-tss_hwonly_vlan_prio_rfc_child-v1-0-a984b1f35bbf@amd.com>
+In-Reply-To: <20261207-tss_hwonly_vlan_prio_rfc_child-v1-0-a984b1f35bbf@amd.com>
 To: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
 	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
 	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Jamal Hadi Salim
@@ -100,28 +99,28 @@ CC: <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
 X-Mailer: b4 0.16.0
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF0000B370:EE_|DM6PR12MB4331:EE_
-X-MS-Office365-Filtering-Correlation-Id: 980bd7b2-d8d9-49cb-d216-08df548e6c78
+X-MS-TrafficTypeDiagnostic: BL2PEPF000352D6:EE_|DM3PR12MB9352:EE_
+X-MS-Office365-Filtering-Correlation-Id: ca04d45a-eed0-4217-9aa5-08df548e6fe0
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|82310400026|7416014|18002099003|921020|10067099003|261028144727099003|56012099006|261026121527099003|261102123227099003|261026140227099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003|11063799006|6133799003|13003099007|3023799007;
-X-Microsoft-Antispam-Message-Info: J8lENieyiPpR7jjAd/rpjQzb1nE5xaZTHZzSxs5h4+x7An/uqoBarK9qMf5r6unSKt6VCsNqMfikHqHU0JNZHodIJzPPaoI9xtcqoMIQx6VP6XXEGYs+npNitBvWOkbtVrNIKu0tEsPDAfSKmFs7TRVgefPT1PVyHeAl1185fZGy0W1lLoxbfFsDsuFwmCol28XZmSB4jHQL2xOp2+dpklVKH6qA+LzbbcaBI/8ytqaCWJ/fl4ZwLIbCeppbVOF0GJefWTSU9zs9jsGaJhBOuXJVQkbgKkRX8yOf2Gh05kjyT54EE2eE6qGABN5N796bhZ7x1eJYNQGuIuy/YTISi8k9DscKZdgZfOuxoPbibzat1082IEx9+MzPvWVgJ3F0XNtlvP23D61/IuQrlzlR9lQk1pRUle4DA1JYDT2jc2am58L0nJZrShzjXsTrc7MAZLqbxa+nJt4UFJvhU1VVDSt7wSFZywu+pmZojzYvhI6zaGzMigks97Hy7nJYies7OVQwFV+38aVk9tyk1RCQ4DkglXux8jt/WJeCvWOTK/7Z4/4fd+qGai0Mzu/ir/gDNeJDf0va+OQb6iw7uTgxfNB0vB4rKeboQ651OxMS3a3pKUn+r2L6iC2X8E6sRbGUxFjJqvWNue8+96ZuEob7UTLm+aznfq9Kj+ZDVcVP1pviw2ce4tJpXBQ8tI4MVY94HIAoAp/AEjHSNWHqWDKITw==
-X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(82310400026)(7416014)(18002099003)(921020)(10067099003)(261028144727099003)(56012099006)(261026121527099003)(261102123227099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003)(11063799006)(6133799003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|82310400026|376014|7416014|36860700016|1800799024|11063799006|6133799003|261009223027099003|3023799007|921020|22082099003|18002099003|56012099006|261028144727099003|10067099003|261102123227099003|261022113327099003|261026140227099003|261021121427099003|261026121527099003|261022105027099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info: 0eWBDnsR5IBw3NLzKYpu/JQZa1xY9hupNTjnV1Ln9ae0+SaKl2silw7Q6sTPmZNbOvSjUJjVCRhmDOWWKL99w0RIBYEbuIo8572brTxxNH/RF8jDQZ1yYK7+IvtZ7g0CFx890nbx2YXioVqC4KdMy0a270g1PIKHzdnJlHTsn3oLUPeDvHQvu/nux4areqZu7MlANxgHKHa0obL8x1EN2LCruEP8lAOuplcsUh9MD/cPBJ7Vve9EsmWUdSTcRWku9J4juz6ZKh60f6oH5vU89FvRZKlJyho+Sb2ar3EFHxJZyzjIQbHDhP5YfJtwN1RB9i02kprZrxfHc75egyayOztLbuBnbXlsAe5wKScMVjrQwSo607hf6qSCQTmVuk5AJf86g3VSck29FMHaUHmTJ/qqqCS9wZfYRJbkQyVskebfE5Wi7IOKmXh2clitYqq0Whjxik3LwKFAsflYDDXqNcN7tqI0Ym4t09uh/3Uz/msjgZpzsTiZn66AqpO5MPmArdCkaC1nWQKmnBvzVGK8UxMU/+K/ODsijolfhgsJHHRCGHLvJ1x1K4QpWYiOwMDO1NUnRGAtA9AnYnLqJMnReBrmulAgBA9u8Uz/cLJnxW1IPhTfkRe13L4+Bm+bblTZk5LtHVhpU0YU+hlqJJSPjGidlpJ7MdMWWydDoRcBoEsSrpr5x7VeQTaSRgQ+mFsQ+mk2mKacZqCaQrruMLXrOqQnUA9whtL/ls+wach/SwI3N4bVcQkYEK86InmUukZt
+X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(376014)(7416014)(36860700016)(1800799024)(11063799006)(6133799003)(261009223027099003)(3023799007)(921020)(22082099003)(18002099003)(56012099006)(261028144727099003)(10067099003)(261102123227099003)(261022113327099003)(261026140227099003)(261021121427099003)(261026121527099003)(261022105027099003)(261022075727099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: jZnb2UJCfYPvLb4imtnVRGVrLiyO0lKYg8zLr1ueSnZQb28CgLMsibLuacSxV0hY0dR7R/I/IWSpuFSOiMWAkLYmnbMKfJ6rhpxzUrnGI3459hGRuuAL/TmHQECwkDHYZVzQabx81gjTuj5QDsr/NdpvesN4FavYIRF4MntqGP7x7C/DnQJDcx+in1dMb8pufAZrfHQ7xkb66escHondOCE+6ZSX4mlfYnC8Q2r7H4QRtrBWHAkvbIZsEHeeQlzpdbnALv9wZFZsv7HyitHom257oFT1fC/i1l9hYp8Beyt0lFTU/VCBiuagTmcVcAI+OkQkI3Gj1RN5InWg66GUU12E98202waAD0WiyNZbHfHvPZ4D+Aku7PtDpfoM7R+RtngncYr96dpPLQJKR96efLT+oldGZyvtcWvJSKmBHJfm+nSNoWwR9Za4/MG+mcTL
+X-MS-Exchange-AntiSpam-MessageData-0: TxwhECF5QnSZc+w541JnHqhxNg0cHeWLOjsJrWxx5hv6ePZgferfdqNUhuLVZ3MtJ/kCK1JHTwG6Z5t2PBbegZllBEBquwue/kzco38gd/mPwwMAva9jG7nFvBNmFL3NH5TRB/FhTd7PlAZy5m+1xVdp8fOU0KR+zJ1nfNTlfnF8TeRUsFNz8xur/TsLjQV5sEDXjW0E2jSz9FGqdXHnwlyIz3aCk0/SOAz0YQGdYg8cFiK5CQXotPu9KhODF4W2J6eubR/V0OBdFyc5Ooq+hwllsB6ahwM2oLM3uxO6fmaDK/GkC7C4Opk2SBOhNKt0hNCM795vaT6VPhSYXT39NIiU2b+indX+Didm4CLwMTIQI58K7l9k1r/M7iHimKR+ELG9Nwjyg30E/3vrN6Y33c19AAHqcidVDTD1xCfisDy5otMTF2sSRhZQd91u5Zd0
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 18:17:59.1429
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 18:18:04.8543
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 980bd7b2-d8d9-49cb-d216-08df548e6c78
+X-MS-Exchange-CrossTenant-Network-Message-Id: ca04d45a-eed0-4217-9aa5-08df548e6fe0
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN3PEPF0000B370.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: BL2PEPF000352D6.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4331
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PR12MB9352
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_101807_627885_78A152A1 
-X-CRM114-Status: GOOD (  18.40  )
+X-CRM114-CacheID: sfid-20261207_101825_237856_5E701BE7 
+X-CRM114-Status: GOOD (  24.48  )
 X-Spam-Score: -2.4 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -141,36 +140,69 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This RFC proposes act_tss, a tc action for recurring per-stream
-transmit schedules, and demonstrates how the AMD/Xilinx TSN endpoint's
-Time-Aware DMA (TADMA) engine would consume it. The focus is the TC
-interface and the Device Tree binding. The driver checks the requested
-schedule and prepares it in kernel memory. It does not write the
-schedule to TADMA or use TADMA to transmit frames.
+Some TSN endpoint hardware schedules transmission per stream. Each
+stream is programmed with a period and an offset, and the hardware
+holds the stream's frames and transmits them at that offset in every
+period, without software involvement per frame.
 
-Motivation:
-Some TSN endpoints schedule streams in hardware. Multiple streams can
-share a transmit queue while using different offsets within the same
-cycle. Applications enqueue frames without supplying a launch time for
-each packet. Existing TC offloads do not describe recurring transmit
-schedules per stream.
+The existing TC offloads do not describe recurring per-stream transmit
+schedules.
 
-TC interface:
-The action carries the time-aware Talker parameters in IEEE 802.1Q-2022
-clause 46. Annex U.1.3 describes the per-stream scheduling model. TSS
-(Time-aware Stream Scheduling) is the Linux name for the action.
-FLOW_ACTION_TSS carries Interval (u64 ns), TimeAwareOffset (u32 ns),
-MaxFramesPerInterval (default one), and optional MaxFrameSize. Intervals
-are referenced to the device's PTP epoch, so the action does not take a
-separate base time.
+Add act_tss, a tc action that carries the per-stream transmit schedule
+of a time-aware Talker as defined by the TSN configuration of IEEE
+802.1Q-2022 (clause 46, introduced by 802.1Qcc-2018), and passes it to
+drivers through the new FLOW_ACTION_TSS entry. TSS (Time-aware Stream
+Scheduling) is a name chosen for this action, not an 802.1Q term.
+Annex U.1.3 (informative) describes the per-stream scheduling Talker
+it targets. The classifier match identifies the stream and its traffic
+class, for example the destination MAC address, VLAN ID and VLAN
+priority of the DataFrameSpecification (46.2.3.4).
 
-The classifier identifies the stream. TSS has no software fallback.
-Set skip_sw on the filter so the rule is installed only if a driver
-accepts the offload.
+The action carries the following Talker values:
 
-The following shows the proposed syntax for a 1 ms interval, an offset
-of 875 us, and at most one frame per interval. It assumes endpoint
-queue 7 is backed by TADMA and uses the companion iproute2 support:
+  Interval (46.2.3.5.1): the stream period, mandatory. 802.1Q defines
+  it as a rational number of seconds, the same type it uses for the
+  gate cycle time (8.6.9.4.3), so it is carried as u64 nanoseconds like
+  the act_gate and taprio cycle times.
+
+  TimeAwareOffset (46.2.5.3.5): the transmit offset after the start of
+  each interval, mandatory, u32 nanoseconds as in 802.1Q. It must be
+  smaller than Interval.
+
+  MaxFramesPerInterval (46.2.3.5.2): maximum number of frames
+  transmitted in each interval, starting at TimeAwareOffset. Optional,
+  default one.
+
+  MaxFrameSize (46.2.3.5.3): maximum frame size in bytes excluding
+  media framing overhead. 802.1Q lists it as a required element of the
+  TrafficSpecification, the Talker's promise used to allocate
+  resources (46.2.3.5). The action makes it optional. If it is not
+  given, FLOW_ACTION_TSS reports 0 and drivers use the device MTU.
+  Drivers whose per-interval capacity depends on the frame size use
+  it, together with MaxFramesPerInterval, to validate the schedule.
+
+Intervals are referenced to the PTP time of the device (TAI): they
+start at whole multiples of Interval from the PTP epoch (46.2.3.5.1).
+There is no separate base time. TimeAwareOffset alone sets the phase
+of the stream within the interval.
+
+802.1Q defines MaxFramesPerInterval and MaxFrameSize as uint16. They
+are u32 netlink attributes, and the policy limits them to 1..65535.
+Hardware-specific limits are reported by the driver through extack.
+
+TSS does not implement software timed release. Set skip_sw on the
+filter so it is installed only if a driver accepts the offload.
+
+Replacing an action that is bound to a filter is rejected because the
+new values would not reach the hardware rule. Replace the filter instead.
+
+The UAPI adds TCA_ID_TSS and the TCA_TSS_INTERVAL,
+TCA_TSS_TIME_AWARE_OFFSET, TCA_TSS_MAX_FRAMES and TCA_TSS_MAX_FRAME_SIZE
+attributes.
+
+Example: schedule the stream to 00:0a:35:00:01:01, VLAN 4, PCP 7 with
+a 1 ms interval (1000000 ns) and an 875 us offset (875000 ns), at most
+one frame per interval:
 
   tc qdisc add dev eth0 clsact
   tc filter add dev eth0 egress protocol 802.1Q flower skip_sw \
@@ -178,84 +210,546 @@ queue 7 is backed by TADMA and uses the companion iproute2 support:
       action tss interval 1000000 time_aware_offset 875000 \
           max_frames 1
 
-TADMA binding and driver:
-TADMA has its own AXI register window, but it serves only the TSN
-endpoint transmit path and relies on the subsystem's dedicated
-interface for cycle timing and transmit FIFO flow control. Describe it
-as an optional TSN child and map its independently assigned AXI window
-through a separate ranges entry. In the binding example, tadma@40000
-maps to parent AXI address 0x90000000.
-
-The endpoint looks for an enabled TADMA child only when a TX queue
-selects xlnx,tadma-output-channel. MCDMA-only designs do not need a
-TADMA node.
-
-The TSN wrapper's existing child population creates a platform device
-for the TADMA node, but no separate driver binds to it. The endpoint
-driver manages the engine's resources directly.
-
-The endpoint takes a single TSS action on a chain-zero clsact egress
-flower rule, matching destination MAC, 802.1Q VID and VLAN PCP exactly.
-The PCP selects the endpoint TX queue and the Device Tree maps that
-queue to the TADMA output. The driver checks the supported frame count,
-8 ns timing alignment, a common interval, distinct offsets, and
-capacity. It stages Stream Fetch Memory entries in order of offset.
-This consumer does not use MaxFrameSize in this revision.
-
-TADMA takes its cycle start from the external Qbv schedule. The driver
-does not verify the active Qbv cycle length or phase yet. Even when a
-rule passes all checks, the driver reports "Operation not supported"
-because TADMA activation is not implemented yet. TADMA transmit queues
-stay stopped.
-
-Base:
-This series is based on v4 of the Xilinx TSN endpoint series [1] and
-the DSA patches from v1 of the Xilinx TSN series [2].
-
-I would appreciate feedback on whether act_tss is the right TC interface
-for per-stream transmit scheduling
-
-[1] https://lore.kernel.org/lkml/20261113-patches_v2_external-v4-0-56bb26f042a4@amd.com/
-[2] https://lore.kernel.org/lkml/20260807104431.157230-2-nagadheeraj.rottela@amd.com/
-
 Signed-off-by: Srinivas Neeli <srinivas.neeli@amd.com>
 ---
-Srinivas Neeli (4):
-      net/sched: add act_tss for TSN per-stream transmit scheduling
-      dt-bindings: net: xlnx,tsn: add TADMA as an optional child
-      net: xilinx: tsn: probe the TADMA engine from the endpoint
-      net: xilinx: tsn: add TSS stream configuration handling
+ include/net/flow_offload.h         |   7 +
+ include/net/tc_act/tc_tss.h        |  47 ++++++
+ include/uapi/linux/pkt_cls.h       |   1 +
+ include/uapi/linux/tc_act/tc_tss.h |  47 ++++++
+ net/sched/Kconfig                  |  17 ++
+ net/sched/Makefile                 |   1 +
+ net/sched/act_tss.c                | 338 +++++++++++++++++++++++++++++++++++++
+ 7 files changed, 458 insertions(+)
 
- .../devicetree/bindings/net/xlnx,ta-dma.yaml       |  87 +++
- .../net/xlnx,tsn-endpoint-ethernet-mac.yaml        | 116 +++-
- MAINTAINERS                                        |   1 +
- drivers/net/ethernet/xilinx/tsn/Makefile           |   2 +-
- drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c    | 193 ++++++-
- drivers/net/ethernet/xilinx/tsn/xilinx_tsn_tadma.c | 600 +++++++++++++++++++++
- drivers/net/ethernet/xilinx/tsn/xilinx_tsn_tadma.h | 103 ++++
- include/net/flow_offload.h                         |   7 +
- include/net/tc_act/tc_tss.h                        |  47 ++
- include/uapi/linux/pkt_cls.h                       |   1 +
- include/uapi/linux/tc_act/tc_tss.h                 |  47 ++
- net/sched/Kconfig                                  |  17 +
- net/sched/Makefile                                 |   1 +
- net/sched/act_tss.c                                | 338 ++++++++++++
- 14 files changed, 1543 insertions(+), 17 deletions(-)
----
-base-commit: c88fd6989aea9237a60a4859139a265bfb7ddc0b
-change-id: 20261207-tss_hwonly_vlan_prio_rfc_child-fe66dbee4cc0
-prerequisite-message-id: <20261113-patches_v2_external-v4-0-56bb26f042a4@amd.com>
-prerequisite-patch-id: e3c8ef969ceb84c5fe69acf096480e69887efc3d
-prerequisite-patch-id: 01a9d476732823f8bb0c3b1f2cf2b402233c9339
-prerequisite-patch-id: e242c0de2d6fad97996661a7d830e9a53c659bb9
-prerequisite-patch-id: 8817d9fffbd6cd527fc8c34f88ef61d482eea99a
-prerequisite-patch-id: 19a32e2a45ba8c099494a71aaa5a592a3ac51b3d
-prerequisite-patch-id: c8d3c13aada24ec135dd580de293a624b1ead57f
-prerequisite-patch-id: 34501d08b90e1c2e65c593319ec1a8e795895be2
-prerequisite-patch-id: 54053be3114cfc8b6f3d072d5a5fbbf94f09cb6f
+diff --git a/include/net/flow_offload.h b/include/net/flow_offload.h
+index 70a02ee14308..ebeb937652f4 100644
+--- a/include/net/flow_offload.h
++++ b/include/net/flow_offload.h
+@@ -179,6 +179,7 @@ enum flow_action_id {
+ 	FLOW_ACTION_MPLS_MANGLE,
+ 	FLOW_ACTION_GATE,
+ 	FLOW_ACTION_PPPOE_PUSH,
++	FLOW_ACTION_TSS,
+ 	FLOW_ACTION_JUMP,
+ 	FLOW_ACTION_PIPE,
+ 	FLOW_ACTION_VLAN_PUSH_ETH,
+@@ -329,6 +330,12 @@ struct flow_action_entry {
+ 		struct {				/* FLOW_ACTION_PPPOE_PUSH */
+ 			u16		sid;
+ 		} pppoe;
++		struct {				/* FLOW_ACTION_TSS */
++			u64		interval;          /* ns, 802.1Q Interval */
++			u32		time_aware_offset; /* ns, 802.1Q TimeAwareOffset */
++			u16		max_frames;        /* MaxFramesPerInterval */
++			u16		max_frame_size;    /* bytes, 0 = device MTU */
++		} tss;
+ 	};
+ 	struct flow_action_cookie *user_cookie; /* user defined action cookie */
+ };
+diff --git a/include/net/tc_act/tc_tss.h b/include/net/tc_act/tc_tss.h
+new file mode 100644
+index 000000000000..94131ca248ad
+--- /dev/null
++++ b/include/net/tc_act/tc_tss.h
+@@ -0,0 +1,47 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++/*
++ * Kernel-internal definitions for the Time-aware Stream Scheduling (TSS)
++ * tc action (IEEE 802.1Q-2022 46.2.3.5 and 46.2.5.3.5).
++ */
++
++#ifndef __NET_TC_TSS_H
++#define __NET_TC_TSS_H
++
++#include <net/act_api.h>
++#include <linux/tc_act/tc_tss.h>
++
++struct tcf_tss_params {
++	u64	interval;		/* ns - Interval */
++	u32	time_aware_offset;	/* ns into interval - TimeAwareOffset */
++	u16	max_frames;		/* MaxFramesPerInterval */
++	u16	max_frame_size;		/* bytes, 0 = device MTU - MaxFrameSize */
++};
++
++struct tcf_tss {
++	struct tc_action	common;
++	struct tcf_tss_params	params;
++};
++
++#define to_tss(a) ((struct tcf_tss *)(a))
++
++static inline u64 tcf_tss_interval(const struct tc_action *a)
++{
++	return to_tss(a)->params.interval;
++}
++
++static inline u32 tcf_tss_time_aware_offset(const struct tc_action *a)
++{
++	return to_tss(a)->params.time_aware_offset;
++}
++
++static inline u16 tcf_tss_max_frames(const struct tc_action *a)
++{
++	return to_tss(a)->params.max_frames;
++}
++
++static inline u16 tcf_tss_max_frame_size(const struct tc_action *a)
++{
++	return to_tss(a)->params.max_frame_size;
++}
++
++#endif /* __NET_TC_TSS_H */
+diff --git a/include/uapi/linux/pkt_cls.h b/include/uapi/linux/pkt_cls.h
+index 28d94b11d1aa..4209855b84e3 100644
+--- a/include/uapi/linux/pkt_cls.h
++++ b/include/uapi/linux/pkt_cls.h
+@@ -139,6 +139,7 @@ enum tca_id {
+ 	TCA_ID_MPLS,
+ 	TCA_ID_CT,
+ 	TCA_ID_GATE,
++	TCA_ID_TSS,
+ 	/* other actions go here */
+ 	__TCA_ID_MAX = 255
+ };
+diff --git a/include/uapi/linux/tc_act/tc_tss.h b/include/uapi/linux/tc_act/tc_tss.h
+new file mode 100644
+index 000000000000..b5e3c44c48a5
+--- /dev/null
++++ b/include/uapi/linux/tc_act/tc_tss.h
+@@ -0,0 +1,47 @@
++/* SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note */
++/*
++ * TC action for Time-aware Stream Scheduling (TSS).
++ *
++ * Carries the per-stream values an IEEE 802.1Q-2022 time-aware Talker
++ * applies in its datapath. Interval, MaxFramesPerInterval and MaxFrameSize
++ * come from the Talker TrafficSpecification (46.2.3.5). TimeAwareOffset
++ * comes from the Status InterfaceConfiguration (46.2.5.3.5). Intervals
++ * align to the PTP epoch (46.2.3.5.1). Annex U.1.3 (informative) describes
++ * the per-stream scheduling Talker this action targets.
++ *
++ * The action is hardware only. It must be created with TCA_ACT_FLAGS_SKIP_SW
++ * and used in a classifier with TCA_CLS_FLAGS_SKIP_SW.
++ */
++
++#ifndef __LINUX_TC_TSS_H
++#define __LINUX_TC_TSS_H
++
++#include <linux/pkt_cls.h>
++
++struct tc_tss {
++	tc_gen;
++};
++
++enum {
++	TCA_TSS_UNSPEC,
++	TCA_TSS_TM,			/* struct tcf_t */
++	TCA_TSS_PARAMS,			/* struct tc_tss */
++	TCA_TSS_PAD,
++	TCA_TSS_INTERVAL,		/* u64, ns: Interval */
++	TCA_TSS_TIME_AWARE_OFFSET,	/* u32, ns after interval start:
++					 * TimeAwareOffset
++					 */
++	TCA_TSS_MAX_FRAMES,		/* u32, 1..65535: MaxFramesPerInterval,
++					 * default 1
++					 */
++	TCA_TSS_MAX_FRAME_SIZE,		/* u32, 1..65535 bytes excluding
++					 * preamble, header, VLAN tag, CRC
++					 * and IFG: MaxFrameSize. Optional,
++					 * the device MTU applies when absent
++					 */
++	__TCA_TSS_MAX,
++};
++
++#define TCA_TSS_MAX (__TCA_TSS_MAX - 1)
++
++#endif /* __LINUX_TC_TSS_H */
+diff --git a/net/sched/Kconfig b/net/sched/Kconfig
+index 6ddff028b81a..7706ec7f8a17 100644
+--- a/net/sched/Kconfig
++++ b/net/sched/Kconfig
+@@ -939,6 +939,23 @@ config NET_ACT_GATE
+ 	  To compile this code as a module, choose M here: the
+ 	  module will be called act_gate.
+ 
++config NET_ACT_TSS
++	tristate "Time-aware Stream Scheduling (TSS) tc action"
++	depends on NET_CLS_ACT
++	help
++	  Say Y here to enable the TSS tc action for IEEE 802.1Q-2022
++	  per-stream time-aware TX scheduling. The action carries the Talker
++	  values Interval, TimeAwareOffset, MaxFramesPerInterval and the
++	  optional MaxFrameSize. It is intended for hardware offload on
++	  devices that support per-stream time-triggered TX such as TSN
++	  endpoint hardware. The action is hardware only and has no software
++	  fallback. Set skip_sw on the filter. The TC core passes this flag
++	  to actions created inline with the filter.
++
++	  If unsure, say N.
++	  To compile this code as a module, choose M here: the
++	  module will be called act_tss.
++
+ config NET_IFE_SKBMARK
+ 	tristate "Support to encoding decoding skb mark on IFE action"
+ 	depends on NET_ACT_IFE
+diff --git a/net/sched/Makefile b/net/sched/Makefile
+index 5078ea84e6ad..17da3205018d 100644
+--- a/net/sched/Makefile
++++ b/net/sched/Makefile
+@@ -31,6 +31,7 @@ obj-$(CONFIG_NET_IFE_SKBTCINDEX)	+= act_meta_skbtcindex.o
+ obj-$(CONFIG_NET_ACT_TUNNEL_KEY)+= act_tunnel_key.o
+ obj-$(CONFIG_NET_ACT_CT)	+= act_ct.o
+ obj-$(CONFIG_NET_ACT_GATE)	+= act_gate.o
++obj-$(CONFIG_NET_ACT_TSS)	+= act_tss.o
+ obj-$(CONFIG_NET_SCH_FIFO)	+= sch_fifo.o
+ obj-$(CONFIG_NET_SCH_HTB)	+= sch_htb.o
+ obj-$(CONFIG_NET_SCH_HFSC)	+= sch_hfsc.o
+diff --git a/net/sched/act_tss.c b/net/sched/act_tss.c
+new file mode 100644
+index 000000000000..4afed09f98df
+--- /dev/null
++++ b/net/sched/act_tss.c
+@@ -0,0 +1,338 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * Time-aware Stream Scheduling (TSS) tc action.
++ *
++ * Carries the per-stream values of an IEEE 802.1Q-2022 time-aware Talker:
++ *
++ *   Interval             - stream period in ns (46.2.3.5.1)
++ *   TimeAwareOffset      - TX offset in ns into the interval (46.2.5.3.5)
++ *   MaxFramesPerInterval - maximum frames per interval, default 1 (46.2.3.5.2)
++ *   MaxFrameSize         - optional maximum frame size in bytes, the device
++ *                          MTU when unset (46.2.3.5.3)
++ *
++ * Annex U.1.3 (informative) describes the per-stream scheduling Talker this
++ * action targets. The schedule is implemented only by hardware offload, so
++ * the action is hardware only and must be created with skip_sw, like the
++ * receive side queue_mapping of act_skbedit. A filter carrying it is then
++ * installed only if a driver accepts the offload.
++ */
++
++#include <linux/errno.h>
++#include <linux/init.h>
++#include <linux/kernel.h>
++#include <linux/module.h>
++#include <linux/rtnetlink.h>
++#include <linux/skbuff.h>
++#include <linux/slab.h>
++#include <linux/string.h>
++#include <linux/types.h>
++#include <net/act_api.h>
++#include <net/netlink.h>
++#include <net/pkt_cls.h>
++#include <net/tc_act/tc_tss.h>
++
++static struct tc_action_ops act_tss_ops;
++
++/* 802.1Q defines MaxFramesPerInterval and MaxFrameSize as uint16. */
++static const struct netlink_range_validation tss_u16_range = {
++	.min = 1,
++	.max = U16_MAX,
++};
++
++static const struct nla_policy tss_policy[TCA_TSS_MAX + 1] = {
++	[TCA_TSS_PARAMS]		= NLA_POLICY_EXACT_LEN(sizeof(struct tc_tss)),
++	[TCA_TSS_INTERVAL]		= NLA_POLICY_MIN(NLA_U64, 1),
++	[TCA_TSS_TIME_AWARE_OFFSET]	= { .type = NLA_U32 },
++	[TCA_TSS_MAX_FRAMES]		= NLA_POLICY_FULL_RANGE(NLA_U32, &tss_u16_range),
++	[TCA_TSS_MAX_FRAME_SIZE]	= NLA_POLICY_FULL_RANGE(NLA_U32, &tss_u16_range),
++};
++
++static int tcf_tss_init(struct net *net, struct nlattr *nla,
++			struct nlattr *est, struct tc_action **a,
++			struct tcf_proto *tp, u32 flags,
++			struct netlink_ext_ack *extack)
++{
++	struct tc_action_net *tn = net_generic(net, act_tss_ops.net_id);
++	u16 max_frames = 1, max_frame_size = 0;
++	bool bind = flags & TCA_ACT_FLAGS_BIND;
++	struct nlattr *tb[TCA_TSS_MAX + 1];
++	struct tcf_chain *goto_ch = NULL;
++	struct tcf_tss_params *p;
++	u32 time_aware_offset;
++	struct tcf_tss *tact;
++	struct tc_tss *parm;
++	bool exists = false;
++	int ret = 0, err;
++	u64 interval;
++	u32 index;
++
++	if (!nla) {
++		NL_SET_ERR_MSG_MOD(extack, "TSS action requires attributes");
++		return -EINVAL;
++	}
++
++	/* The TC core passes the filter's skip_sw flag to inline actions. */
++	if (!(flags & TCA_ACT_FLAGS_SKIP_SW)) {
++		NL_SET_ERR_MSG_MOD(extack,
++				   "TSS action is hardware only, use skip_sw");
++		return -EOPNOTSUPP;
++	}
++
++	err = nla_parse_nested(tb, TCA_TSS_MAX, nla, tss_policy, extack);
++	if (err < 0)
++		return err;
++
++	if (!tb[TCA_TSS_PARAMS]) {
++		NL_SET_ERR_MSG_MOD(extack, "Missing TSS params");
++		return -EINVAL;
++	}
++	parm = nla_data(tb[TCA_TSS_PARAMS]);
++	index = parm->index;
++
++	/*
++	 * The action attaches a schedule to the stream and makes no verdict
++	 * on its frames, so pipe is the only meaningful control action.
++	 */
++	if (parm->action != TC_ACT_PIPE) {
++		NL_SET_ERR_MSG_MOD(extack,
++				   "TSS action supports only the pipe control action");
++		return -EOPNOTSUPP;
++	}
++
++	err = tcf_idr_check_alloc(tn, &index, a, bind);
++	if (err < 0)
++		return err;
++	exists = err;
++	if (exists && bind)
++		return ACT_P_BOUND;
++
++	if (!exists) {
++		ret = tcf_idr_create_from_flags(tn, index, est, a,
++						&act_tss_ops, bind, flags);
++		if (ret) {
++			tcf_idr_cleanup(tn, index);
++			return ret;
++		}
++		ret = ACT_P_CREATED;
++	} else if (!(flags & TCA_ACT_FLAGS_REPLACE)) {
++		tcf_idr_release(*a, bind);
++		return -EEXIST;
++	} else if (atomic_read(&(*a)->tcfa_bindcnt) > 0) {
++		/*
++		 * The schedule of a bound action lives in the hardware rule of
++		 * its filter, and a standalone action replace does not reach
++		 * it. Changing it requires replacing the filter.
++		 */
++		NL_SET_ERR_MSG_MOD(extack,
++				   "TSS action is bound to a filter, replace the filter instead");
++		tcf_idr_release(*a, bind);
++		return -EBUSY;
++	}
++
++	err = tcf_action_check_ctrlact(parm->action, tp, &goto_ch, extack);
++	if (err < 0)
++		goto release_idr;
++
++	tact = to_tss(*a);
++
++	/* Validate into locals first so a failed replace leaves params intact. */
++	if (!tb[TCA_TSS_TIME_AWARE_OFFSET]) {
++		NL_SET_ERR_MSG_MOD(extack, "Missing TSS time_aware_offset");
++		err = -EINVAL;
++		goto release_idr;
++	}
++	if (!tb[TCA_TSS_INTERVAL]) {
++		NL_SET_ERR_MSG_MOD(extack, "Missing TSS interval");
++		err = -EINVAL;
++		goto release_idr;
++	}
++	time_aware_offset = nla_get_u32(tb[TCA_TSS_TIME_AWARE_OFFSET]);
++	interval = nla_get_u64(tb[TCA_TSS_INTERVAL]);
++
++	/*
++	 * The policy enforces the 802.1Q uint16 range of MaxFramesPerInterval
++	 * and MaxFrameSize, and a non-zero Interval. Hardware specific limits
++	 * are enforced by the offloading driver on FLOW_ACTION_TSS handling.
++	 */
++	if (tb[TCA_TSS_MAX_FRAMES])
++		max_frames = nla_get_u32(tb[TCA_TSS_MAX_FRAMES]);
++	if (tb[TCA_TSS_MAX_FRAME_SIZE])
++		max_frame_size = nla_get_u32(tb[TCA_TSS_MAX_FRAME_SIZE]);
++
++	if (time_aware_offset >= interval) {
++		NL_SET_ERR_MSG_MOD(extack,
++				   "time_aware_offset must be less than interval");
++		err = -EINVAL;
++		goto release_idr;
++	}
++
++	/* Commit under tcf_lock, consistent with the read side in tcf_tss_dump(). */
++	spin_lock_bh(&tact->tcf_lock);
++	p = &tact->params;
++	p->interval          = interval;
++	p->time_aware_offset = time_aware_offset;
++	p->max_frames        = max_frames;
++	p->max_frame_size    = max_frame_size;
++	goto_ch = tcf_action_set_ctrlact(*a, parm->action, goto_ch);
++	spin_unlock_bh(&tact->tcf_lock);
++
++	if (goto_ch)
++		tcf_chain_put_by_act(goto_ch);
++
++	return ret;
++
++release_idr:
++	if (goto_ch)
++		tcf_chain_put_by_act(goto_ch);
++	tcf_idr_release(*a, bind);
++	return err;
++}
++
++/*
++ * The action is created with skip_sw only, so the software datapath does
++ * not run it (tcf_action_exec() skips skip_sw actions). Keep a minimal
++ * implementation that updates statistics and returns the control action.
++ */
++static int tcf_tss_act(struct sk_buff *skb, const struct tc_action *a,
++		       struct tcf_result *res)
++{
++	struct tcf_tss *tss = to_tss(a);
++	int action = READ_ONCE(tss->tcf_action);
++
++	tcf_lastuse_update(&tss->tcf_tm);
++	tcf_action_update_bstats(&tss->common, skb);
++
++	if (action == TC_ACT_SHOT)
++		tcf_action_inc_drop_qstats(&tss->common);
++
++	return action;
++}
++
++static int tcf_tss_dump(struct sk_buff *skb, struct tc_action *a,
++			int bind, int ref)
++{
++	unsigned char *b = skb_tail_pointer(skb);
++	struct tcf_tss *tact = to_tss(a);
++	struct tcf_tss_params *p = &tact->params;
++	struct tc_tss opt = {
++		.index   = tact->tcf_index,
++		.refcnt  = refcount_read(&tact->tcf_refcnt) - ref,
++		.bindcnt = atomic_read(&tact->tcf_bindcnt) - bind,
++	};
++	struct tcf_t t;
++
++	spin_lock_bh(&tact->tcf_lock);
++	opt.action = tact->tcf_action;
++
++	if (nla_put(skb, TCA_TSS_PARAMS, sizeof(opt), &opt))
++		goto nla_put_failure;
++
++	if (nla_put_u64_64bit(skb, TCA_TSS_INTERVAL, p->interval, TCA_TSS_PAD))
++		goto nla_put_failure;
++
++	if (nla_put_u32(skb, TCA_TSS_TIME_AWARE_OFFSET, p->time_aware_offset))
++		goto nla_put_failure;
++
++	if (nla_put_u32(skb, TCA_TSS_MAX_FRAMES, p->max_frames))
++		goto nla_put_failure;
++
++	if (p->max_frame_size &&
++	    nla_put_u32(skb, TCA_TSS_MAX_FRAME_SIZE, p->max_frame_size))
++		goto nla_put_failure;
++
++	tcf_tm_dump(&t, &tact->tcf_tm);
++	if (nla_put_64bit(skb, TCA_TSS_TM, sizeof(t), &t, TCA_TSS_PAD))
++		goto nla_put_failure;
++
++	spin_unlock_bh(&tact->tcf_lock);
++	return skb->len;
++
++nla_put_failure:
++	spin_unlock_bh(&tact->tcf_lock);
++	nlmsg_trim(skb, b);
++	return -1;
++}
++
++static size_t tcf_tss_get_fill_size(const struct tc_action *act)
++{
++	return nla_total_size(sizeof(struct tc_tss)) +
++	       nla_total_size_64bit(sizeof(u64)) +
++	       3 * nla_total_size(sizeof(u32));
++}
++
++static int tcf_tss_offload_act_setup(struct tc_action *act, void *entry_data,
++				     u32 *index_inc, bool bind,
++				     struct netlink_ext_ack *extack)
++{
++	if (bind) {
++		struct flow_action_entry *entry = entry_data;
++
++		if (act->tcfa_action != TC_ACT_PIPE) {
++			NL_SET_ERR_MSG_MOD(extack,
++					   "TSS offload supports only the pipe control action");
++			return -EOPNOTSUPP;
++		}
++
++		entry->id = FLOW_ACTION_TSS;
++		entry->tss.interval          = tcf_tss_interval(act);
++		entry->tss.time_aware_offset = tcf_tss_time_aware_offset(act);
++		entry->tss.max_frames        = tcf_tss_max_frames(act);
++		entry->tss.max_frame_size    = tcf_tss_max_frame_size(act);
++		*index_inc = 1;
++	} else {
++		struct flow_offload_action *fl_action = entry_data;
++
++		fl_action->id = FLOW_ACTION_TSS;
++	}
++
++	return 0;
++}
++
++static struct tc_action_ops act_tss_ops = {
++	.kind		=	"tss",
++	.id		=	TCA_ID_TSS,
++	.owner		=	THIS_MODULE,
++	.act		=	tcf_tss_act,
++	.dump		=	tcf_tss_dump,
++	.init		=	tcf_tss_init,
++	.get_fill_size	=	tcf_tss_get_fill_size,
++	.offload_act_setup =	tcf_tss_offload_act_setup,
++	.size		=	sizeof(struct tcf_tss),
++};
++MODULE_ALIAS_NET_ACT("tss");
++
++static __net_init int tss_init_net(struct net *net)
++{
++	struct tc_action_net *tn = net_generic(net, act_tss_ops.net_id);
++
++	return tc_action_net_init(net, tn, &act_tss_ops);
++}
++
++static void __net_exit tss_exit_net(struct list_head *net_list)
++{
++	tc_action_net_exit(net_list, act_tss_ops.net_id);
++}
++
++static struct pernet_operations tss_net_ops = {
++	.init      = tss_init_net,
++	.exit_batch = tss_exit_net,
++	.id        = &act_tss_ops.net_id,
++	.size      = sizeof(struct tc_action_net),
++};
++
++static int __init tss_init_module(void)
++{
++	return tcf_register_action(&act_tss_ops, &tss_net_ops);
++}
++
++static void __exit tss_cleanup_module(void)
++{
++	tcf_unregister_action(&act_tss_ops, &tss_net_ops);
++}
++
++module_init(tss_init_module);
++module_exit(tss_cleanup_module);
++
++MODULE_AUTHOR("AMD/Xilinx");
++MODULE_DESCRIPTION("Time-aware Stream Scheduling tc action (IEEE 802.1Q-2022)");
++MODULE_LICENSE("GPL");
 
-Best regards,
---  
-Srinivas Neeli <srinivas.neeli@amd.com>
+-- 
+2.43.0
 
 
