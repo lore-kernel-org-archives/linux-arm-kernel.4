@@ -2,159 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A20606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 14:03:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C216C606A321
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 14:08:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WyZu1/N2;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NttTHDU6;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jl16e6s3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ByGCfFPz;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=RsBwQrow
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=g4yWaryid5MU96LYq8tGmge3KRqffXr6Ay1u1uXCDGQ=; b=WyZu1/N2aqMiaY2Y1dDfGLfbMr
-	c/VgVFmOthdEPJVhShto8Bt15s60SpaNb/ScY6ZGyp7hqWldOrEeSEkLGSTNMnCpPIKDf6wRe7fjY
-	UvwsNqjfK94YDj6/Mg8xA2rHRPdjSHfOF4g4H7sxyQ8jsVhGKEADhZ7AnIF+EDM1ylvSt3fm814cf
-	6KIBLSvPbXTZnHf4bTvLlh8tZCDTrH+Jl8b9IdJLQ9HDkaLC4Fix0BMjYHmxEae4muumki4srPLAb
-	PC0RjuOie99+DxHZXLouRFMNTMPy9JYiYuy17NiG/rUKaJxx4WG/L2aPESkd7naAgQsB/xx9FxMIC
-	P0CEOO5w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=S2N7/zfsMjDNMPHgPOD51ZXVeYL/zO0n739jRTmPcds=; b=ByGCfFPzT1wLAw
+	voLv3g1AF/A1wuFg8S6olztVJ1bdC7lqxBPt4ZZoCl7ndUl8rn+A3DxVnXROWzQchabZ7OqW4Op7N
+	yY+Z1SwwG1Jfr4QbgRcT5ch5YtIfFsvs47MwnFVaOvCwNoFi1C/GmcmqNIFCkAGJO86YGoVUnQRkO
+	a+ztNYw71L2ivMFO6za6s7QKycicT7LpfanTHY6YJZnIZZkRicDRF9VvTbrP/HQzORmb8gy+PLGCY
+	Ja6y0J923YHTqeQ6kx2jlsWo8nZpJtzzKkicSJ+1tENjM1zxY+qf7170p9x2FQyro0zCAn/byy8qn
+	EvKekXppKPNkIQ8vtdPQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaZJj-00000005tep-2yjp;
-	Mon, 07 Dec 2026 14:03:47 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xaZNj-00000005uCJ-1WXG;
+	Mon, 07 Dec 2026 14:07:55 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaZJh-00000005te6-38iW
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 14:03:46 +0000
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7Ari9l3839691
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 7 Dec 2026 14:03:45 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=g4yWaryid5MU96LYq8tGmge3
-	KRqffXr6Ay1u1uXCDGQ=; b=NttTHDU6xN+vaMHbgu1jrn6zg2uK+H+Q5QFSK1Eb
-	wla81sFOYahTWnB3tRYBiGUC62eWuCg6rLKigs4veMDSRhThLoUrn0WJ/r/ClmkL
-	4TdYA2qmPMKgLBuxOMT6CR+XrqNrHYkwRaYI77rgTR9+7iZBWQHxPO7jwH253gxZ
-	JHJBpMJnqb2De5DFkrAUwbx0Is/8VYWsH4sNDMJ/G6rgGG7tXfJck5D6Fel8TliM
-	EuwTmY9LdoqEMfGZS/uLoA4kBdvL06aRNtQEJ3ch/3EDwbT75TksV86wkQ5LtFpa
-	j/on19doY/+ckYrDM0pIxjsax5doJg/CjNHL2eDXIlhyMg==
-Received: from mail-yx1-f72.google.com (mail-yx1-f72.google.com [74.125.224.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jduew8nbd-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 14:03:45 +0000 (GMT)
-Received: by mail-yx1-f72.google.com with SMTP id 956f58d0204a3-67be4f2f42eso5289723d50.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 06:03:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796652224; x=1797257024; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=g4yWaryid5MU96LYq8tGmge3KRqffXr6Ay1u1uXCDGQ=;
-        b=jl16e6s3P5XPf6zwSbaD8okTAT8h/DkwHT8kVm8KUhgBIYLqrDkUE1e+nsE4pl7nG3
-         0T94LXbMhiLF0aHR1hUOlZloJWDGHtkhJxxLEyphY3nRb4hnZqVsi3hIoej1OobcXC3E
-         cVxYIlZUtKxbw7mHDJF88uaFLaN7W4pCIp1BjU6p6xEw2FO9kVnaLu6eEDDzMoWvLuET
-         PSgbMtlpeAGWVSb4J2S01R5N1xTtWeu4cxxDc1VO5vl1+dlRnVrROVkwsVp4a4+A/WiU
-         Eb0m9OgWeyV3xWsIiiRwUNMih4rLloKb9j74PkubX7ON3CNKN0vdqTIlidk1POdC1niR
-         IOsg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796652224; x=1797257024;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=g4yWaryid5MU96LYq8tGmge3KRqffXr6Ay1u1uXCDGQ=;
-        b=i9JLWMZWPERAUn1q23pR/lOh2WzFrtx7sc5iuD8V/NcfodMQlduUENhV1xFpQY8ovp
-         yyxCZQapsseQ51vYlqYCPYdHdbX3IGACICFWN5Mewe/9Vpc/ZKF5Uq2Yyqj2f6mZrtZD
-         5hv9Jr5k5rbhHUnc20QBvB73kxJoSl3UBG2wnTAzpk+RpO2tiCua/H2EFv/BEJMrytFH
-         mSxCvDOevodTAwyRpXLJLWHNRjUhckME6FhwmyUChNALMpOclxvl+1m1XARmC5RTVHrB
-         78/hTdRbAui04OC7gz5F2ZGStXbsWfLDu1qRC0BjKq3AqXGFnahxuSbePTJlWzrSUblU
-         gGtg==
-X-Forwarded-Encrypted: i=1; AL+hErEC33j7nkTIQtmlnGltxalJrJy82d9ftVxCJ+CLh4E+hDWu+3y17wXnLzCwDQ5HvZpPBDEjE9BWEfMs3t22jph8@lists.infradead.org
-X-Gm-Message-State: AB4q+uEo+X1oa2iZMp9vvoCqyIaIO+SNdv8uBjfmyiqeIfXugiGC/nqx
-	hPunbPpvwtcYMlPW7nLV1xXU6GOh7tHx3dyaMumHueUrEqxx0Pm4GXqxuG+F7SGy/vdmK03JUK6
-	aoncHiruoAVBkINGY3oCCrHZQkzdXHRQfwNBxvOc4JQnFMxd6YzZxNa0alTLlLR7MimQA7f7G4A
-	U2/Q==
-X-Gm-Gg: AZFdTZdr655mSIWIKSdjD7FEB3e52f9Cmxi0MaeuHl7WF0M1g6++flVfgv6IGpaI8t2
-	DgVmeUi2tcj8FFaOjhssVSHKpIqzxQDODqBiI0kW5LUHFYmrUlpqmqDfI/xEiP1Wvo/Y/zSeRdZ
-	LLGWUpwzoUzbJbScDcmO9JIpFOr9FyENVflBgE9mhTS87ugI65Nd8zBEMAEwSdjWREdS3JQxUNz
-	vY9NKCbEQqv07sKvIMoZWK/YfGLhANzpVdERwzItBmjH1/rp7PwQZz09BzY+d64sGhp4sF/K5P4
-	k2Bo+dOiMFzxMJjBxmE5I3Rm+A41ceov5rPYIu+NB3nBaPKO0tsI0h8kPoPNnjdwJlJuWmeeVSR
-	bVljGrbweDrVDZXPVdXRb3BIMaDI1EBao5pDV7ZmVVx+ll3mbRDGweyLRJJWZow==
-X-Received: by 2002:a05:690e:4001:b0:67e:5eb:5ce1 with SMTP id 956f58d0204a3-67f72ca462bmr3456450d50.145.1796652223876;
-        Mon, 07 Dec 2026 06:03:43 -0800 (PST)
-X-Received: by 2002:a05:690e:4001:b0:67e:5eb:5ce1 with SMTP id 956f58d0204a3-67f72ca462bmr3456421d50.145.1796652223199;
-        Mon, 07 Dec 2026 06:03:43 -0800 (PST)
-Received: from localhost ([130.25.105.85])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00a2f98sm416747595e9.9.2026.12.07.06.03.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:03:42 -0800 (PST)
-Date: Mon, 7 Dec 2026 15:03:40 +0100
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Cc: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
-        Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Suraj Jaiswal <quic_jsuraj@quicinc.com>,
-        Serge Semin <fancer.lancer@gmail.com>,
-        Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-        Clark Williams <clrkwllms@kernel.org>,
-        Steven Rostedt <rostedt@goodmis.org>,
-        Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org,
-        linux-stm32@st-md-mailman.stormreply.com,
-        linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
-        Jianrong Wu <jianrong.wu@oss.qualcomm.com>
-Subject: Re: [PATCH net 1/2] net: stmmac: dwmac-qcom-ethqos: fix DMA reset
- timeout after safety error
-Message-ID: <axa8vGuT8jK6PY9o@lore-desk>
-References: <20261207-safety_fix-v1-0-ff8edc23f44c@oss.qualcomm.com>
- <20261207-safety_fix-v1-1-ff8edc23f44c@oss.qualcomm.com>
+	id 1xaZNg-00000005uAC-1WE6;
+	Mon, 07 Dec 2026 14:07:53 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796652470;
+	bh=4gtkhPzwBDly1mNhFUBziTyKpcrAlNkz9h6B/EINL7I=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=RsBwQrowNFbXl4OFtHQ19is0bsi+51bf+qy4f/HJfYA4mD0k5dgvvIjMry/238BIe
+	 MNr+IjHmwSEeVWxtYSiBK98+W4n8AyLyroqkoBIjnJGkrYwofYjxjEgUHb04YBF5k3
+	 sXKtwc11zeIRXMmUEv3V2rcCEzqYYtDeoQ8dmdux4ZPLiu8elY2HI7UyrvH2BeuXhI
+	 x+OCVOo8eWt/OrFZny1+sQyJwABMcZcGNO0IqnfMRJsIpoOTfxBI7mQ2Gb3U2RUzfe
+	 DnsNk6P+uLSW8pq++eh4FVwHOGGwPe+0o5Upw0EEb2uob164ugqgG3kYUv9tR59EAu
+	 P8p8Ikmq1RXYw==
+Received: from benjamin-XPS-13-9310 (unknown [100.64.1.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: benjamin.gaignard)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 1044E17E0BDC;
+	Mon, 07 Dec 2026 15:07:50 +0100 (CET)
+From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+To: nicolas.dufresne@collabora.com,
+	p.zabel@pengutronix.de,
+	mchehab@kernel.org,
+	heiko@sntech.de
+Cc: linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	kernel@collabora.com,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>
+Subject: [PATCH v4 1/4] media: verisilicon: Use hantro_decoded_buffer struct to store all buffer addresses
+Date: Mon,  7 Dec 2026 15:07:40 +0100
+Message-ID: <20261207140744.63544-2-benjamin.gaignard@collabora.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261207140744.63544-1-benjamin.gaignard@collabora.com>
+References: <20261207140744.63544-1-benjamin.gaignard@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="65Vi43IGEoZUOZ/x"
-Content-Disposition: inline
-In-Reply-To: <20261207-safety_fix-v1-1-ff8edc23f44c@oss.qualcomm.com>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0NSBTYWx0ZWRfX0QgU1z2OFcXt
- SzBA2L/Okvg1Cmd0kb/3f8nJWEohGlhQDJ3YKbWVlrABNzlQZBUJH27xm9adEu1wtwiWMi8dbQM
- p+qXj46cI9y1Ci4sZGlZkp0IlJlwHrMArMvyEa9IahRLneK8jxws/YdHwEVPYk1no+gTVHw2H0V
- 5bYdifUvFLcpBdxTrYeeKS/NVsydD1fxMXUyWU+f/yg3MwNAd2Eoayn/TW1QM3VesTKB+FLSN6b
- aUVEAGao/ymlSZc2nBD7xoj6mnFFoKkxJDDeYNClhdJydjALlYoVRmXY7RYxBRLpEZB0IKrfCzK
- jr4JsMIxCx/EFgM9i+nlkEnsM339BrkW1sxy2DStEaeVn04XUak1rWhZTt3Nndt5AWTOgfAqLX6
- 0b1/1JTct3kZVOKbTwnZ4qz3OHMJOykIaXitIPRIz59rIFUUtgY+3FbExozAmKXyM71I0T651hJ
- VDqWR+pz9h7x9zRbv0A==
-X-Proofpoint-ORIG-GUID: qYfBXSmA1a3BTDv9Dl2sx2mbbDFMEGRJ
-X-Proofpoint-GUID: qYfBXSmA1a3BTDv9Dl2sx2mbbDFMEGRJ
-X-Authority-Analysis: v=2.4 cv=EYhd0/mC c=1 sm=1 tr=0 ts=6b16bcc1 cx=c_pps
- a=VEzVgl358Dq0xwHDEbsOzA==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
- a=NBAs2Bx4kJm7rhc7XBAA:9 a=CjuIK1q_8ugA:10 a=X3RxwKm03zLQAAoOXFkA:9
- a=uujmmnXaIg8lM0-o0HFK:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0NSBTYWx0ZWRfX61mQIavFvY3L
- VdAABT8+IWzj75oSBIZP0vugMcI0jlbsbU3RxZVPX3lTh9tAUmD5/zfRf3px1gj3pk2WaZ7v1So
- rjN1WfAsr1Gw5uVTRc/C8P0+8uI7nbw=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 priorityscore=1501 adultscore=0 impostorscore=0
- bulkscore=0 phishscore=0 malwarescore=0 clxscore=1015 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070045
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_060345_811977_EE58D8F7 
-X-CRM114-Status: GOOD (  28.87  )
-X-Spam-Score: -1.5 (-)
+X-CRM114-CacheID: sfid-20261207_060752_718415_C4D4EC8E 
+X-CRM114-Status: GOOD (  20.08  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -165,114 +78,496 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---65Vi43IGEoZUOZ/x
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Use hantro_decoded_buffer structure to store all the buffers addresses like
+luma, chroma, motion vectors and reference frame compression.
+This avoid to compute offsets each time a reference frame is used.
+Next it will allow to split motion vector allocation from frame allocation.
 
-> After a functional safety error (TXUES), stmmac_reset_subtask() performs
-> dev_close()/dev_open(). During dev_close(), serdes_powerdown() shuts down
-> the SerDes. When dev_open() calls stmmac_reset() shortly after
-> serdes_powerup(), the external PHY has not yet recovered its CDR lock,
-> so the GMAC4 RX clock domain has no clock and the DMA soft reset hangs.
->=20
-> Register a fix_soc_reset hook that enables SGMII TX-to-RX loopback
-> before each DMA reset, providing an internal clock reference independent
-> of the external PHY. The loopback is cleared by ethqos_fix_mac_speed()
-> on subsequent link-up.
->=20
-> Fixes: 5c2215167d12 ("net: stmmac: Add driver support for common safety I=
-RQ")
-> Co-developed-by: Jianrong Wu <jianrong.wu@oss.qualcomm.com>
-> Signed-off-by: Jianrong Wu <jianrong.wu@oss.qualcomm.com>
-> Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-> ---
->  .../net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c | 21 +++++++++++++++=
-++++++
->  1 file changed, 21 insertions(+)
->=20
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/dr=
-ivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> index d24509a4b4d7..e1c8451d5371 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> @@ -632,6 +632,25 @@ static void ethqos_fix_mac_speed_sgmii(void *bsp_pri=
-v,
->  	ethqos_pcs_set_inband(ethqos, interface =3D=3D PHY_INTERFACE_MODE_SGMII=
-);
->  }
-> =20
-> +/* QCOM GMAC4 DMA soft reset requires an internal clock reference (SGMII
-> + * TX-to-RX loopback) when the external PHY clock is unavailable (e.g. a=
-fter
-> + * a safety error brings the link down). Without this loopback, the DMA
-> + * reset bit never auto-clears and the reset times out.
-> + */
-> +static int qcom_ethqos_dma_reset(struct stmmac_priv *priv)
-> +{
-> +	struct plat_stmmacenet_data *plat =3D priv->plat;
-> +	struct qcom_ethqos *ethqos =3D plat->bsp_priv;
-> +
-> +	qcom_ethqos_set_sgmii_loopback(ethqos, true);
+Signed-off-by: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+---
+ drivers/media/platform/verisilicon/hantro.h   |  4 +-
+ .../media/platform/verisilicon/hantro_drv.c   | 10 ++--
+ .../verisilicon/hantro_g1_mpeg2_dec.c         | 22 ++++---
+ .../platform/verisilicon/hantro_g1_vp8_dec.c  | 34 ++++++-----
+ .../platform/verisilicon/hantro_g2_hevc_dec.c | 58 +++++++++----------
+ .../media/platform/verisilicon/hantro_h264.c  | 13 ++---
+ .../verisilicon/rockchip_vpu2_hw_mpeg2_dec.c  | 22 ++++---
+ .../verisilicon/rockchip_vpu2_hw_vp8_dec.c    | 34 +++++++----
+ 8 files changed, 112 insertions(+), 85 deletions(-)
 
-should we disable sgmii_loopback at the end of this routine?
-qcom_ethqos_set_sgmii_loopback() is disabled just in ethqos_mac_finish_serd=
-es()
-but any failure between fix_soc_reset() and mac_finish() leaves it enabled.
+diff --git a/drivers/media/platform/verisilicon/hantro.h b/drivers/media/platform/verisilicon/hantro.h
+index 08c85053cebe9..fab28f9aff637 100644
+--- a/drivers/media/platform/verisilicon/hantro.h
++++ b/drivers/media/platform/verisilicon/hantro.h
+@@ -331,6 +331,8 @@ struct hantro_decoded_buffer {
+ 	dma_addr_t luma_addr;
+ 	dma_addr_t chroma_addr;
+ 	dma_addr_t mv_addr;
++	dma_addr_t rfc_luma_addr;
++	dma_addr_t rfc_chroma_addr;
+ 	int bit_depth;
+ };
+ 
+@@ -446,7 +448,7 @@ static __always_inline void hantro_reg_write_relaxed(struct hantro_dev *vpu,
+ }
+ 
+ void *hantro_get_ctrl(struct hantro_ctx *ctx, u32 id);
+-dma_addr_t hantro_get_ref(struct hantro_ctx *ctx, u64 ts);
++struct hantro_decoded_buffer *hantro_get_ref(struct hantro_ctx *ctx, u64 ts);
+ 
+ static inline struct vb2_v4l2_buffer *
+ hantro_get_src_buf(struct hantro_ctx *ctx)
+diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
+index 5c962847fdf5e..d6097b7ddd353 100644
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -44,15 +44,15 @@ void *hantro_get_ctrl(struct hantro_ctx *ctx, u32 id)
+ 	return ctrl ? ctrl->p_cur.p : NULL;
+ }
+ 
+-dma_addr_t hantro_get_ref(struct hantro_ctx *ctx, u64 ts)
++struct hantro_decoded_buffer *hantro_get_ref(struct hantro_ctx *ctx, u64 ts)
+ {
+ 	struct vb2_queue *q = v4l2_m2m_get_dst_vq(ctx->fh.m2m_ctx);
+-	struct vb2_buffer *buf;
++	struct vb2_buffer *buf = vb2_find_buffer(q, ts);
+ 
+-	buf = vb2_find_buffer(q, ts);
+ 	if (!buf)
+-		return 0;
+-	return hantro_get_dec_buf_addr(ctx, buf);
++		return NULL;
++
++	return vb2_to_hantro_decoded_buf(buf);
+ }
+ 
+ static const struct v4l2_event hantro_eos_event = {
+diff --git a/drivers/media/platform/verisilicon/hantro_g1_mpeg2_dec.c b/drivers/media/platform/verisilicon/hantro_g1_mpeg2_dec.c
+index 5f1ce21fa6e3c..cddb8dbee1762 100644
+--- a/drivers/media/platform/verisilicon/hantro_g1_mpeg2_dec.c
++++ b/drivers/media/platform/verisilicon/hantro_g1_mpeg2_dec.c
+@@ -96,17 +96,22 @@ hantro_g1_mpeg2_dec_set_buffers(struct hantro_dev *vpu, struct hantro_ctx *ctx,
+ 				const struct v4l2_ctrl_mpeg2_picture *pic)
+ {
+ 	dma_addr_t forward_addr = 0, backward_addr = 0;
+-	dma_addr_t current_addr, addr;
++	struct hantro_decoded_buffer *ref;
++	dma_addr_t addr;
+ 	bool second_field;
+ 
+ 	second_field = hantro_mpeg2_dec_second_field(ctx, pic, src_buf->timestamp);
+ 
+ 	switch (pic->picture_coding_type) {
+ 	case V4L2_MPEG2_PIC_CODING_TYPE_B:
+-		backward_addr = hantro_get_ref(ctx, pic->backward_ref_ts);
++		ref = hantro_get_ref(ctx, pic->backward_ref_ts);
++		if (ref)
++			backward_addr = ref->luma_addr;
+ 		fallthrough;
+ 	case V4L2_MPEG2_PIC_CODING_TYPE_P:
+-		forward_addr = hantro_get_ref(ctx, pic->forward_ref_ts);
++		ref = hantro_get_ref(ctx, pic->forward_ref_ts);
++		if (ref)
++			forward_addr = ref->luma_addr;
+ 	}
+ 
+ 	/* Source bitstream buffer */
+@@ -115,16 +120,17 @@ hantro_g1_mpeg2_dec_set_buffers(struct hantro_dev *vpu, struct hantro_ctx *ctx,
+ 
+ 	/* Destination frame buffer */
+ 	addr = hantro_get_dec_buf_addr(ctx, dst_buf);
+-	current_addr = addr;
++	ref = vb2_to_hantro_decoded_buf(dst_buf);
++	ref->luma_addr = addr;
+ 
+ 	if (pic->picture_structure == V4L2_MPEG2_PIC_BOTTOM_FIELD)
+ 		addr += ALIGN(ctx->dst_fmt.width, 16);
+ 	vdpu_write_relaxed(vpu, addr, G1_REG_DEC_OUT_BASE);
+ 
+ 	if (!forward_addr)
+-		forward_addr = current_addr;
++		forward_addr = ref->luma_addr;
+ 	if (!backward_addr)
+-		backward_addr = current_addr;
++		backward_addr = ref->luma_addr;
+ 
+ 	/* Set forward ref frame (top/bottom field) */
+ 	if (pic->picture_structure == V4L2_MPEG2_PIC_FRAME ||
+@@ -134,9 +140,9 @@ hantro_g1_mpeg2_dec_set_buffers(struct hantro_dev *vpu, struct hantro_ctx *ctx,
+ 		vdpu_write_relaxed(vpu, forward_addr, G1_REG_REFER1_BASE);
+ 	} else if (pic->picture_structure == V4L2_MPEG2_PIC_TOP_FIELD) {
+ 		vdpu_write_relaxed(vpu, forward_addr, G1_REG_REFER0_BASE);
+-		vdpu_write_relaxed(vpu, current_addr, G1_REG_REFER1_BASE);
++		vdpu_write_relaxed(vpu, ref->luma_addr, G1_REG_REFER1_BASE);
+ 	} else if (pic->picture_structure == V4L2_MPEG2_PIC_BOTTOM_FIELD) {
+-		vdpu_write_relaxed(vpu, current_addr, G1_REG_REFER0_BASE);
++		vdpu_write_relaxed(vpu, ref->luma_addr, G1_REG_REFER0_BASE);
+ 		vdpu_write_relaxed(vpu, forward_addr, G1_REG_REFER1_BASE);
+ 	}
+ 
+diff --git a/drivers/media/platform/verisilicon/hantro_g1_vp8_dec.c b/drivers/media/platform/verisilicon/hantro_g1_vp8_dec.c
+index e866ff86019a0..2a33aafde2638 100644
+--- a/drivers/media/platform/verisilicon/hantro_g1_vp8_dec.c
++++ b/drivers/media/platform/verisilicon/hantro_g1_vp8_dec.c
+@@ -371,36 +371,43 @@ static void cfg_ref(struct hantro_ctx *ctx,
+ 		    struct vb2_v4l2_buffer *vb2_dst)
+ {
+ 	struct hantro_dev *vpu = ctx->dev;
+-	dma_addr_t ref;
+-
++	struct hantro_decoded_buffer *ref;
++	dma_addr_t addr;
+ 
+ 	ref = hantro_get_ref(ctx, hdr->last_frame_ts);
+ 	if (!ref) {
+ 		vpu_debug(0, "failed to find last frame ts=%llu\n",
+ 			  hdr->last_frame_ts);
+-		ref = vb2_dma_contig_plane_dma_addr(&vb2_dst->vb2_buf, 0);
++		addr = vb2_dma_contig_plane_dma_addr(&vb2_dst->vb2_buf, 0);
++	} else {
++		addr = ref->luma_addr;
+ 	}
+-	vdpu_write_relaxed(vpu, ref, G1_REG_ADDR_REF(0));
++	vdpu_write_relaxed(vpu, addr, G1_REG_ADDR_REF(0));
+ 
+ 	ref = hantro_get_ref(ctx, hdr->golden_frame_ts);
+ 	if (!ref && hdr->golden_frame_ts)
+ 		vpu_debug(0, "failed to find golden frame ts=%llu\n",
+ 			  hdr->golden_frame_ts);
+ 	if (!ref)
+-		ref = vb2_dma_contig_plane_dma_addr(&vb2_dst->vb2_buf, 0);
++		addr = vb2_dma_contig_plane_dma_addr(&vb2_dst->vb2_buf, 0);
++	else
++		addr = ref->luma_addr;
+ 	if (hdr->flags & V4L2_VP8_FRAME_FLAG_SIGN_BIAS_GOLDEN)
+-		ref |= G1_REG_ADDR_REF_TOPC_E;
+-	vdpu_write_relaxed(vpu, ref, G1_REG_ADDR_REF(4));
++		addr |= G1_REG_ADDR_REF_TOPC_E;
++	vdpu_write_relaxed(vpu, addr, G1_REG_ADDR_REF(4));
+ 
+ 	ref = hantro_get_ref(ctx, hdr->alt_frame_ts);
+ 	if (!ref && hdr->alt_frame_ts)
+ 		vpu_debug(0, "failed to find alt frame ts=%llu\n",
+ 			  hdr->alt_frame_ts);
+ 	if (!ref)
+-		ref = vb2_dma_contig_plane_dma_addr(&vb2_dst->vb2_buf, 0);
++		addr = vb2_dma_contig_plane_dma_addr(&vb2_dst->vb2_buf, 0);
++	else
++		addr = ref->luma_addr;
++
+ 	if (hdr->flags & V4L2_VP8_FRAME_FLAG_SIGN_BIAS_ALT)
+-		ref |= G1_REG_ADDR_REF_TOPC_E;
+-	vdpu_write_relaxed(vpu, ref, G1_REG_ADDR_REF(5));
++		addr |= G1_REG_ADDR_REF_TOPC_E;
++	vdpu_write_relaxed(vpu, addr, G1_REG_ADDR_REF(5));
+ }
+ 
+ static void cfg_buffers(struct hantro_ctx *ctx,
+@@ -409,7 +416,7 @@ static void cfg_buffers(struct hantro_ctx *ctx,
+ {
+ 	const struct v4l2_vp8_segment *seg = &hdr->segment;
+ 	struct hantro_dev *vpu = ctx->dev;
+-	dma_addr_t dst_dma;
++	struct hantro_decoded_buffer *ref;
+ 	u32 reg;
+ 
+ 	/* Set probability table buffer address */
+@@ -425,8 +432,9 @@ static void cfg_buffers(struct hantro_ctx *ctx,
+ 	}
+ 	vdpu_write_relaxed(vpu, reg, G1_REG_FWD_PIC(0));
+ 
+-	dst_dma = hantro_get_dec_buf_addr(ctx, &vb2_dst->vb2_buf);
+-	vdpu_write_relaxed(vpu, dst_dma, G1_REG_ADDR_DST);
++	ref = vb2_to_hantro_decoded_buf(&vb2_dst->vb2_buf);
++	ref->luma_addr = hantro_get_dec_buf_addr(ctx, &vb2_dst->vb2_buf);
++	vdpu_write_relaxed(vpu, ref->luma_addr, G1_REG_ADDR_DST);
+ }
+ 
+ int hantro_g1_vp8_dec_run(struct hantro_ctx *ctx)
+diff --git a/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c b/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c
+index eeea285596dca..295bcee3f5d23 100644
+--- a/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c
++++ b/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c
+@@ -379,11 +379,10 @@ static int set_ref(struct hantro_ctx *ctx)
+ 	const struct v4l2_ctrl_hevc_pps *pps = ctrls->pps;
+ 	const struct v4l2_ctrl_hevc_decode_params *decode_params = ctrls->decode_params;
+ 	const struct v4l2_hevc_dpb_entry *dpb = decode_params->dpb;
+-	dma_addr_t luma_addr, chroma_addr, mv_addr = 0;
+-	dma_addr_t compress_luma_addr, compress_chroma_addr = 0;
++	dma_addr_t luma_addr = 0;
+ 	struct hantro_dev *vpu = ctx->dev;
++	struct hantro_decoded_buffer *dst, *ref;
+ 	struct vb2_v4l2_buffer *vb2_dst;
+-	struct hantro_decoded_buffer *dst;
+ 	size_t cr_offset = hantro_g2_chroma_offset(ctx);
+ 	size_t mv_offset = hantro_g2_motion_vectors_offset(ctx);
+ 	size_t compress_luma_offset = hantro_g2_luma_compress_offset(ctx);
+@@ -452,23 +451,19 @@ static int set_ref(struct hantro_ctx *ctx)
+ 	dpb_longterm_e = 0;
+ 	for (i = 0; i < decode_params->num_active_dpb_entries &&
+ 	     i < (V4L2_HEVC_DPB_ENTRIES_NUM_MAX - 1); i++) {
+-		luma_addr = hantro_get_ref(ctx, dpb[i].timestamp);
+-		if (!luma_addr)
+-			return -ENOMEM;
+ 
+-		chroma_addr = luma_addr + cr_offset;
+-		mv_addr = luma_addr + mv_offset;
+-		compress_luma_addr = luma_addr + compress_luma_offset;
+-		compress_chroma_addr = luma_addr + compress_chroma_offset;
++		ref = hantro_get_ref(ctx, dpb[i].timestamp);
++		if (!ref)
++			return -EINVAL;
+ 
+ 		if (dpb[i].flags & V4L2_HEVC_DPB_ENTRY_LONG_TERM_REFERENCE)
+ 			dpb_longterm_e |= BIT(V4L2_HEVC_DPB_ENTRIES_NUM_MAX - 1 - i);
+ 
+-		hantro_write_addr(vpu, G2_REF_LUMA_ADDR(i), luma_addr);
+-		hantro_write_addr(vpu, G2_REF_CHROMA_ADDR(i), chroma_addr);
+-		hantro_write_addr(vpu, G2_REF_MV_ADDR(i), mv_addr);
+-		hantro_write_addr(vpu, G2_REF_COMP_LUMA_ADDR(i), compress_luma_addr);
+-		hantro_write_addr(vpu, G2_REF_COMP_CHROMA_ADDR(i), compress_chroma_addr);
++		hantro_write_addr(vpu, G2_REF_LUMA_ADDR(i), ref->luma_addr);
++		hantro_write_addr(vpu, G2_REF_CHROMA_ADDR(i), ref->chroma_addr);
++		hantro_write_addr(vpu, G2_REF_MV_ADDR(i), ref->mv_addr);
++		hantro_write_addr(vpu, G2_REF_COMP_LUMA_ADDR(i), ref->rfc_luma_addr);
++		hantro_write_addr(vpu, G2_REF_COMP_CHROMA_ADDR(i), ref->rfc_chroma_addr);
+ 	}
+ 
+ 	vb2_dst = hantro_get_dst_buf(ctx);
+@@ -477,22 +472,23 @@ static int set_ref(struct hantro_ctx *ctx)
+ 	if (!luma_addr)
+ 		return -ENOMEM;
+ 
+-	chroma_addr = luma_addr + cr_offset;
+-	mv_addr = luma_addr + mv_offset;
+-	compress_luma_addr = luma_addr + compress_luma_offset;
+-	compress_chroma_addr = luma_addr + compress_chroma_offset;
+-
+-	hantro_write_addr(vpu, G2_REF_LUMA_ADDR(i), luma_addr);
+-	hantro_write_addr(vpu, G2_REF_CHROMA_ADDR(i), chroma_addr);
+-	hantro_write_addr(vpu, G2_REF_MV_ADDR(i), mv_addr);
+-	hantro_write_addr(vpu, G2_REF_COMP_LUMA_ADDR(i), compress_luma_addr);
+-	hantro_write_addr(vpu, G2_REF_COMP_CHROMA_ADDR(i++), compress_chroma_addr);
+-
+-	hantro_write_addr(vpu, G2_OUT_LUMA_ADDR, luma_addr);
+-	hantro_write_addr(vpu, G2_OUT_CHROMA_ADDR, chroma_addr);
+-	hantro_write_addr(vpu, G2_OUT_MV_ADDR, mv_addr);
+-	hantro_write_addr(vpu, G2_OUT_COMP_LUMA_ADDR, compress_luma_addr);
+-	hantro_write_addr(vpu, G2_OUT_COMP_CHROMA_ADDR, compress_chroma_addr);
++	dst->luma_addr = luma_addr;
++	dst->chroma_addr = luma_addr + cr_offset;
++	dst->mv_addr = luma_addr + mv_offset;
++	dst->rfc_luma_addr = luma_addr + compress_luma_offset;
++	dst->rfc_chroma_addr = luma_addr + compress_chroma_offset;
++
++	hantro_write_addr(vpu, G2_REF_LUMA_ADDR(i), dst->luma_addr);
++	hantro_write_addr(vpu, G2_REF_CHROMA_ADDR(i), dst->chroma_addr);
++	hantro_write_addr(vpu, G2_REF_MV_ADDR(i), dst->mv_addr);
++	hantro_write_addr(vpu, G2_REF_COMP_LUMA_ADDR(i), dst->rfc_luma_addr);
++	hantro_write_addr(vpu, G2_REF_COMP_CHROMA_ADDR(i++), dst->rfc_chroma_addr);
++
++	hantro_write_addr(vpu, G2_OUT_LUMA_ADDR, dst->luma_addr);
++	hantro_write_addr(vpu, G2_OUT_CHROMA_ADDR, dst->chroma_addr);
++	hantro_write_addr(vpu, G2_OUT_MV_ADDR, dst->mv_addr);
++	hantro_write_addr(vpu, G2_OUT_COMP_LUMA_ADDR, dst->rfc_luma_addr);
++	hantro_write_addr(vpu, G2_OUT_COMP_CHROMA_ADDR, dst->rfc_chroma_addr);
+ 
+ 	for (; i < V4L2_HEVC_DPB_ENTRIES_NUM_MAX; i++) {
+ 		hantro_write_addr(vpu, G2_REF_LUMA_ADDR(i), 0);
+diff --git a/drivers/media/platform/verisilicon/hantro_h264.c b/drivers/media/platform/verisilicon/hantro_h264.c
+index 3da3083182fb6..3bb8c8d87e649 100644
+--- a/drivers/media/platform/verisilicon/hantro_h264.c
++++ b/drivers/media/platform/verisilicon/hantro_h264.c
+@@ -357,24 +357,23 @@ dma_addr_t hantro_h264_get_ref_buf(struct hantro_ctx *ctx,
+ 				   unsigned int dpb_idx)
+ {
+ 	struct v4l2_h264_dpb_entry *dpb = ctx->h264_dec.dpb;
+-	dma_addr_t dma_addr = 0;
++	struct hantro_decoded_buffer *ref;
+ 	s32 cur_poc = ctx->h264_dec.cur_poc;
+ 	u32 flags;
+ 
+ 	if (dpb[dpb_idx].flags & V4L2_H264_DPB_ENTRY_FLAG_ACTIVE)
+-		dma_addr = hantro_get_ref(ctx, dpb[dpb_idx].reference_ts);
++		ref = hantro_get_ref(ctx, dpb[dpb_idx].reference_ts);
+ 
+-	if (!dma_addr) {
++	if (!ref) {
+ 		struct vb2_v4l2_buffer *dst_buf;
+-		struct vb2_buffer *buf;
+ 
+ 		/*
+ 		 * If a DPB entry is unused or invalid, address of current
+ 		 * destination buffer is returned.
+ 		 */
+ 		dst_buf = hantro_get_dst_buf(ctx);
+-		buf = &dst_buf->vb2_buf;
+-		dma_addr = hantro_get_dec_buf_addr(ctx, buf);
++		ref = vb2_to_hantro_decoded_buf(&dst_buf->vb2_buf);
++		ref->luma_addr = hantro_get_dec_buf_addr(ctx, &dst_buf->vb2_buf);
+ 	}
+ 
+ 	flags = dpb[dpb_idx].flags & V4L2_H264_DPB_ENTRY_FLAG_FIELD ? 0x2 : 0;
+@@ -382,7 +381,7 @@ dma_addr_t hantro_h264_get_ref_buf(struct hantro_ctx *ctx,
+ 		 abs(dpb[dpb_idx].bottom_field_order_cnt - cur_poc) ?
+ 		 0x1 : 0;
+ 
+-	return dma_addr | flags;
++	return ref->luma_addr | flags;
+ }
+ 
+ u16 hantro_h264_get_ref_nbr(struct hantro_ctx *ctx, unsigned int dpb_idx)
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu2_hw_mpeg2_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu2_hw_mpeg2_dec.c
+index 57907dd5ea9c7..d875d33d15a55 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu2_hw_mpeg2_dec.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu2_hw_mpeg2_dec.c
+@@ -99,17 +99,22 @@ rockchip_vpu2_mpeg2_dec_set_buffers(struct hantro_dev *vpu,
+ 				    const struct v4l2_ctrl_mpeg2_picture *pic)
+ {
+ 	dma_addr_t forward_addr = 0, backward_addr = 0;
+-	dma_addr_t current_addr, addr;
++	struct hantro_decoded_buffer *ref;
++	dma_addr_t addr;
+ 	bool second_field;
+ 
+ 	second_field = hantro_mpeg2_dec_second_field(ctx, pic, src_buf->timestamp);
+ 
+ 	switch (pic->picture_coding_type) {
+ 	case V4L2_MPEG2_PIC_CODING_TYPE_B:
+-		backward_addr = hantro_get_ref(ctx, pic->backward_ref_ts);
++		ref = hantro_get_ref(ctx, pic->backward_ref_ts);
++		if (ref)
++			backward_addr = ref->luma_addr;
+ 		fallthrough;
+ 	case V4L2_MPEG2_PIC_CODING_TYPE_P:
+-		forward_addr = hantro_get_ref(ctx, pic->forward_ref_ts);
++		ref = hantro_get_ref(ctx, pic->forward_ref_ts);
++		if (ref)
++			forward_addr = ref->luma_addr;
+ 	}
+ 
+ 	/* Source bitstream buffer */
+@@ -118,16 +123,17 @@ rockchip_vpu2_mpeg2_dec_set_buffers(struct hantro_dev *vpu,
+ 
+ 	/* Destination frame buffer */
+ 	addr = vb2_dma_contig_plane_dma_addr(dst_buf, 0);
+-	current_addr = addr;
++	ref = vb2_to_hantro_decoded_buf(dst_buf);
++	ref->luma_addr = addr;
+ 
+ 	if (pic->picture_structure == V4L2_MPEG2_PIC_BOTTOM_FIELD)
+ 		addr += ALIGN(ctx->dst_fmt.width, 16);
+ 	vdpu_write_relaxed(vpu, addr, VDPU_REG_DEC_OUT_BASE);
+ 
+ 	if (!forward_addr)
+-		forward_addr = current_addr;
++		forward_addr = ref->luma_addr;
+ 	if (!backward_addr)
+-		backward_addr = current_addr;
++		backward_addr = ref->luma_addr;
+ 
+ 	/* Set forward ref frame (top/bottom field) */
+ 	if (pic->picture_structure == V4L2_MPEG2_PIC_FRAME ||
+@@ -137,9 +143,9 @@ rockchip_vpu2_mpeg2_dec_set_buffers(struct hantro_dev *vpu,
+ 		vdpu_write_relaxed(vpu, forward_addr, VDPU_REG_REFER1_BASE);
+ 	} else if (pic->picture_structure == V4L2_MPEG2_PIC_TOP_FIELD) {
+ 		vdpu_write_relaxed(vpu, forward_addr, VDPU_REG_REFER0_BASE);
+-		vdpu_write_relaxed(vpu, current_addr, VDPU_REG_REFER1_BASE);
++		vdpu_write_relaxed(vpu, ref->luma_addr, VDPU_REG_REFER1_BASE);
+ 	} else if (pic->picture_structure == V4L2_MPEG2_PIC_BOTTOM_FIELD) {
+-		vdpu_write_relaxed(vpu, current_addr, VDPU_REG_REFER0_BASE);
++		vdpu_write_relaxed(vpu, ref->luma_addr, VDPU_REG_REFER0_BASE);
+ 		vdpu_write_relaxed(vpu, forward_addr, VDPU_REG_REFER1_BASE);
+ 	}
+ 
+diff --git a/drivers/media/platform/verisilicon/rockchip_vpu2_hw_vp8_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu2_hw_vp8_dec.c
+index 15f4872dd2bdd..94317c41002b5 100644
+--- a/drivers/media/platform/verisilicon/rockchip_vpu2_hw_vp8_dec.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu2_hw_vp8_dec.c
+@@ -448,35 +448,44 @@ static void cfg_ref(struct hantro_ctx *ctx,
+ 		    struct vb2_v4l2_buffer *vb2_dst)
+ {
+ 	struct hantro_dev *vpu = ctx->dev;
+-	dma_addr_t ref;
++	struct hantro_decoded_buffer *ref;
++	dma_addr_t addr;
+ 
+ 	ref = hantro_get_ref(ctx, hdr->last_frame_ts);
+ 	if (!ref) {
+ 		vpu_debug(0, "failed to find last frame ts=%llu\n",
+ 			  hdr->last_frame_ts);
+-		ref = vb2_dma_contig_plane_dma_addr(&vb2_dst->vb2_buf, 0);
++		addr = vb2_dma_contig_plane_dma_addr(&vb2_dst->vb2_buf, 0);
++	} else {
++		addr = ref->luma_addr;
+ 	}
+-	vdpu_write_relaxed(vpu, ref, VDPU_REG_VP8_ADDR_REF0);
++	vdpu_write_relaxed(vpu, addr, VDPU_REG_VP8_ADDR_REF0);
+ 
+ 	ref = hantro_get_ref(ctx, hdr->golden_frame_ts);
+ 	if (!ref && hdr->golden_frame_ts)
+ 		vpu_debug(0, "failed to find golden frame ts=%llu\n",
+ 			  hdr->golden_frame_ts);
+ 	if (!ref)
+-		ref = vb2_dma_contig_plane_dma_addr(&vb2_dst->vb2_buf, 0);
++		addr = vb2_dma_contig_plane_dma_addr(&vb2_dst->vb2_buf, 0);
++	else
++		addr = ref->luma_addr;
++
+ 	if (hdr->flags & V4L2_VP8_FRAME_FLAG_SIGN_BIAS_GOLDEN)
+-		ref |= VDPU_REG_VP8_GREF_SIGN_BIAS;
+-	vdpu_write_relaxed(vpu, ref, VDPU_REG_VP8_ADDR_REF2_5(2));
++		addr |= VDPU_REG_VP8_GREF_SIGN_BIAS;
++	vdpu_write_relaxed(vpu, addr, VDPU_REG_VP8_ADDR_REF2_5(2));
+ 
+ 	ref = hantro_get_ref(ctx, hdr->alt_frame_ts);
+ 	if (!ref && hdr->alt_frame_ts)
+ 		vpu_debug(0, "failed to find alt frame ts=%llu\n",
+ 			  hdr->alt_frame_ts);
+ 	if (!ref)
+-		ref = vb2_dma_contig_plane_dma_addr(&vb2_dst->vb2_buf, 0);
++		addr = vb2_dma_contig_plane_dma_addr(&vb2_dst->vb2_buf, 0);
++	else
++		addr = ref->luma_addr;
++
+ 	if (hdr->flags & V4L2_VP8_FRAME_FLAG_SIGN_BIAS_ALT)
+-		ref |= VDPU_REG_VP8_AREF_SIGN_BIAS;
+-	vdpu_write_relaxed(vpu, ref, VDPU_REG_VP8_ADDR_REF2_5(3));
++		addr |= VDPU_REG_VP8_AREF_SIGN_BIAS;
++	vdpu_write_relaxed(vpu, addr, VDPU_REG_VP8_ADDR_REF2_5(3));
+ }
+ 
+ static void cfg_buffers(struct hantro_ctx *ctx,
+@@ -485,7 +494,7 @@ static void cfg_buffers(struct hantro_ctx *ctx,
+ {
+ 	const struct v4l2_vp8_segment *seg = &hdr->segment;
+ 	struct hantro_dev *vpu = ctx->dev;
+-	dma_addr_t dst_dma;
++	struct hantro_decoded_buffer *ref;
+ 	u32 reg;
+ 
+ 	/* Set probability table buffer address */
+@@ -502,8 +511,9 @@ static void cfg_buffers(struct hantro_ctx *ctx,
+ 	vdpu_write_relaxed(vpu, reg, VDPU_REG_VP8_SEGMENT_VAL);
+ 
+ 	/* set output frame buffer address */
+-	dst_dma = vb2_dma_contig_plane_dma_addr(&vb2_dst->vb2_buf, 0);
+-	vdpu_write_relaxed(vpu, dst_dma, VDPU_REG_ADDR_DST);
++	ref = vb2_to_hantro_decoded_buf(&vb2_dst->vb2_buf);
++	ref->luma_addr = vb2_dma_contig_plane_dma_addr(&vb2_dst->vb2_buf, 0);
++	vdpu_write_relaxed(vpu, ref->luma_addr, VDPU_REG_ADDR_DST);
+ }
+ 
+ int rockchip_vpu2_vp8_dec_run(struct hantro_ctx *ctx)
+-- 
+2.53.0
 
-> +	ethqos_set_func_clk_en(ethqos);
-> +
-> +	if (priv->hw->dma->reset)
-> +		return priv->hw->dma->reset(priv->ioaddr);
-> +
-> +	return -EINVAL;
-> +}
-> +
->  static int qcom_ethqos_serdes_powerup(struct net_device *ndev, void *pri=
-v)
->  {
->  	struct qcom_ethqos *ethqos =3D priv;
-> @@ -951,6 +970,8 @@ static int qcom_ethqos_probe(struct platform_device *=
-pdev)
->  		plat_dat->serdes_powerup =3D qcom_ethqos_serdes_powerup;
->  		plat_dat->serdes_powerdown  =3D qcom_ethqos_serdes_powerdown;
->  	}
-> +	if (plat_dat->core_type =3D=3D DWMAC_CORE_GMAC4)
-
-I think it is always true, core_type is set to DWMAC_CORE_GMAC4 few lines
-above, right?
-
-Regards,
-Lorenzo
-
-> +		plat_dat->fix_soc_reset =3D qcom_ethqos_dma_reset;
-> =20
->  	/* Enable TSO on queue0 and enable TBS on rest of the queues */
->  	for (i =3D 1; i < plat_dat->tx_queues_to_use; i++)
->=20
-> --=20
-> 2.34.1
->=20
->=20
-
---65Vi43IGEoZUOZ/x
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxa8vAAKCRA6cBh0uS2t
-rJ1PAP48m4524TqK+yYsBmoO9u/GH99IfVfrt+0UmxmJgGj3jwEAjOoSDN0qwvhJ
-JWlRuBmOzmH6u+j4Su0GzM42xI3oNgY=
-=t/Nv
------END PGP SIGNATURE-----
-
---65Vi43IGEoZUOZ/x--
 
