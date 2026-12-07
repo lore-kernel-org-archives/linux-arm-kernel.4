@@ -2,102 +2,154 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C75BA606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 21:05:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0CB8606A338
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 21:06:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ljtHMWCT;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WX6lFeY0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aH3du3mi;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=M6yqq3zo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=IGbgbZXH7uLLK9LonwdqrL6SjElt0BDTlzuaCWZiqTc=; b=ljtHMWCTjXCy+E
-	xs5Yui8bUNOvgyKTxQ0KiT7zcKKw/uJ/MvY+g1g7UNSWEqePipK7CA2e17CiKWKPdzKN5gqZXtAbp
-	2mGxmpPuFS6oQp0i+TN+XCG81zcvauRZYgCCucnHWSuQOip6xcSHAOo3GCYloSC/v7W6/lzUdIIoI
-	NeB0Iwkwpt1n0wQAIaRm4WETutv+qxh+UljBErIx03AwVS8HC10K6RC1/ks4VGqdnQlV3eaOZO/M2
-	aIBVrlMjEB1wugBlO67XxU4E1Q3cnVrB0DL1R9rDm2cwOYT21CfIU3FpENslzrzsBvzo/8sxvIupB
-	f980vsUm1GG9sAAJ0IwA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=m6j2F2d5WSeill9Z2+1VzxRBoACn6j5bCtCOgA8KUJE=; b=aH3du3mi2BKduIj5kAQTZ/pCCH
+	7so7LnrEUZ3N8CI2Nmk3bf/XnNEnT2U5P1H6pfQkijz7BfEMAj9kyk2it+DVwl1Np5vKaN7MZVarF
+	P8J2iJZS7E/LMvTDKmQh4ChMTUnpN6TkCF0JV7LjTyUt3qUn9CTIJcw8YN4DFK/Yxl3L/BI8p1oyd
+	cmZfZIgJl2nPO2TqTDz3Ky49E0QjN2ogHOYL8P93CWCZksTmQDKqd6Y0lGZ0ZHTb8ewScNwTD6RWh
+	NSUbrTPofaWAzhNmqdealJElqhgwgnYycbZk5zUDD8PHr7ECHK0xETt/2QVKCGCpjuk3gzW+74qsb
+	L6x2vrgQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaftr-00000007K8a-14XM;
-	Mon, 07 Dec 2026 21:05:31 +0000
-Received: from mail-pj1-x102a.google.com ([2607:f8b0:4864:20::102a])
+	id 1xafv8-00000007Kka-05Os;
+	Mon, 07 Dec 2026 21:06:50 +0000
+Received: from mail-eastusazlp17011000f.outbound.protection.outlook.com ([2a01:111:f403:c100::f] helo=BL2PR02CU003.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xafsz-00000007Jx5-3lyH
+	id 1xafuw-00000007Kcx-0cLM
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 21:04:46 +0000
-Received: by mail-pj1-x102a.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so1978649a91.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 13:04:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796677472; x=1797282272; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IGbgbZXH7uLLK9LonwdqrL6SjElt0BDTlzuaCWZiqTc=;
-        b=WX6lFeY02nHPKsQUv/PEfEZioaoMVEXgigDjHnGX6rmE/3FxpDcfAWHzz305xs/cRE
-         MdqQBwnGbSey3JLHt2ufTOzeakP2cGFsDaJu0U0UWnW1rwi8T/MWUDSkA9S99U6VNy4y
-         nhzeaBbMgAsWbiBqKi1mYEFpNZOAUZQS2iufXMMcGZW0Sa6VCdJkXvl91VyCQKv9NtAF
-         jLvl7vnS+iYv8hfuqPHzc1gcUA87sIJu+VBrmr5oDO4MeydJTIMbhdhZHoHpz7+KvuVV
-         57KG+hntHOChE7eQbhZLx2/MerPCQW7seL6yHcDv7F6AKxazULTLDU9OYEQUFKxYNAvq
-         MALg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796677472; x=1797282272;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IGbgbZXH7uLLK9LonwdqrL6SjElt0BDTlzuaCWZiqTc=;
-        b=B+/yRyoxFSrKH+rN4RwOUSlXXXWLf+1a5BOleG2f1CLHHhUePv1Imnvc1srejAX6yb
-         7yQsAi5nOVeuCZlepBEQfso7lU0+C0DDAZnO9swX8ZT/gB/B2lqvv0Jr57nSYXdVHRbm
-         U+0ERAggWhO+zyr8OZJp2bnP/2nxKX8kB1TIVQcxn5BekKCrWf3SAJsdAQY2AWi2gZTQ
-         oNu9SSCOAxedx5gW47XQsicJf7PRwNVWFkGRv5MV7wOLOgRB2GcS/ydH02icT0X0txDF
-         YpFtxLEhL51IgLPgJs5pzLL98tuumV5EWJWKX3ZkopzDDUrKrEte+SJGlTATiSpmrUHN
-         bN0g==
-X-Forwarded-Encrypted: i=1; AL+hErF7QOcnb/aaP0Y0eDUCqDfugmmK15PxkR9+UaaYLXIbhU8ZlyJPUb2pzHqZs5AqufK0r2+acrbtHUcqasgIM9IN@lists.infradead.org
-X-Gm-Message-State: AB4q+uG5v1k3rkozykarjIb2yeT6zRBfaqeAHlFk2wNSptR4tu1OTJ/5
-	P3LVEj6gMWULaW8TIrMrLeSlJt8ltVLM96ql05h2nw57lVJgXUNOhArh
-X-Gm-Gg: AZFdTZeX3RUXPMkQewSbx0R7aH+qlD+Oest/M5+0noK9l9GS/qbj5OM+PaGe82d/YAX
-	5lTJNZXv1r7u3ABdEjQbWj2Y/QlDN/tAcm4J82mSJR3FyeBZidwjoNIriikQ/EKuI76nfTEYtbG
-	1IxZ267g2UlO5L8eZOIl6n1ufoRWCM/ljcLwSVLiJ6FBKhCPyIpcoywuCIyy6/RRmar3Zpncdbv
-	0//iEFYCkPgfERvqGwTutXn6OXLunc74k1ssYTLq2aij3jBsGlZsy6WF+282XvvJHwTgalgw71U
-	3ueGtZ0H6cXCqsiWB2rEhSgcm0VCzB6u94hVnSRpMC7C+oeTmbF03YE+/V+OZaOp0xKvJmbWw9B
-	YdMr9Xj5FwJmhJAAau7C9Sx5Ls4Emi44HsS01nrMF5CIxMzrjYraEN/7S2xjKnwfK8HoqTe9PNm
-	fB8mJJPynkKDh+DILgn4eLknBRrvSdtgrF5dPUXclU7m4IYKCb0kiq1cwB8I6Q8Z1ZjlWy555Am
-	Ab/3UBgQnkifelK7VHrlQxkLBdXoCPwL61HEjLIq/NpqSXRwDhikX4GckG2j8M9FQ5ZPDqNm1uD
-	VzzayXU4UdU1j43kmz/Nn8U96onYZSUVMDLAC65FTSzuc/TvrAK9sFAiNTUNjHFjdD/RX+vFuUh
-	QcmhNo0Bk7SYDs3ZqvhW2WgH/P96MHQWZSJBdIxDO+skxim6qKeTBWVTZ3D1EhPXII453NFizrE
-	0Oxw==
-X-Received: by 2002:a17:90b:4e8f:b0:3b5:29e:11a1 with SMTP id 98e67ed59e1d1-3b5e06a6307mr11408664a91.53.1796677472397;
-        Mon, 07 Dec 2026 13:04:32 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f5d9b82sm111111a91.1.2026.12.07.13.04.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:04:31 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>,
-	Hauke Mehrtens <hauke@hauke-m.de>,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <zajec5@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Rosen Penev <rosenp@gmail.com>
-Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org
-Subject: [PATCH v1 1/3] ARM: dts: BCM5301X: drop label = "cpu" from CPU ports
-Date: Mon,  7 Dec 2026 13:04:10 -0800
-Message-ID: <20261207210426.70691-2-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207210426.70691-1-rosenp@gmail.com>
-References: <20261207210426.70691-1-rosenp@gmail.com>
+	Mon, 07 Dec 2026 21:06:48 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JiIBCdBke6UJpHCMgpqrFVwiyAEqGHrsPOcRCrfnhoGHhw8QMm6YtP+pxgsytDbVgb/lmu9YfvgLYqvFyK3KaN2cgeOf8sWmpb5unvFi8ZPhjIX/4/9Xj95ScpzuonA/96Z0I9WNK0ncoa5zyTEie3xXe8+wPZfHgH2jHaCilQVTe/3MxJWj8sZgNbkS4halFt11O/g9M7Qe9d2K5f0mUWxB6ZmXfjh93N4zSeeiLtYdztpEJ50kibmSdwCbOzsAIlwHpAwz03eWmi9bPxAox6TAleio+0r3X/PFVZZOwnGi/wX8F8uTJEANqQQbV/hDpBLFOXCbm+C9ekOplW6gBQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=m6j2F2d5WSeill9Z2+1VzxRBoACn6j5bCtCOgA8KUJE=;
+ b=JU6yf2TIOKJGy6zJ3vCLITYfEcYET8NIdk3WM166w160G/rccl5UGvSGaWDZUi4wmNvsGTSEwIYYLthI70O8DbVrqwz2u01LncebyDIyjOmSfv3lklQDD6/+QT+u+5Bs52pkCtW1Yq/+aeho0ZSTkjuktflQ90UP1i3YYxugrJuwPGFeWjwEV5/GfxNPOqWCfZhc1KSQ9gndDS0ra3nUZ4xdLPovlkJKC8O8C4exrmj8fhAtkf4BqPVQinhM1gJt7FIz4JVsogCuThdUH/wH/pM/UKIsaQG86IEzsHGGrqJWSqf5jC3+PJfV5UisKuHx6Xhg70Rprq6S3CllJ22gpg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=m6j2F2d5WSeill9Z2+1VzxRBoACn6j5bCtCOgA8KUJE=;
+ b=M6yqq3zoWqeihJ1gAZgf4yhy3ZyHl7P5xig6zgUOmeetpqjWHY5ySVkH1PkirN+kXtSHBxNw4mKGskEtmDSM+TOtYhBQ/gg3gQpV+nN9wy1opmg4vqNfnsZM7+jxqz+pN/6kc4VfOjelZnvegSX+aO2JHcH9IJ8qrw+wAsg6vQQ=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from DM4PR12MB5326.namprd12.prod.outlook.com (2603:10b6:5:39a::16)
+ by SA3PR12MB9158.namprd12.prod.outlook.com (2603:10b6:806:380::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 21:06:19 +0000
+Received: from DM4PR12MB5326.namprd12.prod.outlook.com
+ ([fe80::cb64:d14d:7f37:b883]) by DM4PR12MB5326.namprd12.prod.outlook.com
+ ([fe80::cb64:d14d:7f37:b883%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 21:06:16 +0000
+Message-ID: <c06959f7-cb89-41a4-9f90-4c0e64a0539f@amd.com>
+Date: Mon, 7 Dec 2026 15:06:13 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 13/19] x86,fs/resctrl: Add CPU hotplug support for
+ kernel mode
+To: Reinette Chatre <reinette.chatre@intel.com>, tony.luck@intel.com,
+ ben.horgan@arm.com, Dave.Martin@arm.com, james.morse@arm.com, bp@alien8.de
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ x86@kernel.org, fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
+ dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
+ rppt@kernel.org, arnd@arndb.de, kmehltretter@gmail.com,
+ dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
+ jlayton@kernel.org, seanjc@google.com, ewanhai-oc@zhaoxin.com,
+ binbin.wu@linux.intel.com, nikunj@amd.com, ashish.kalra@amd.com,
+ peterz@infradead.org, superm1@kernel.org, thomas.lendacky@amd.com,
+ prathyushi.nangia@amd.com, kim.phillips@amd.com,
+ ricardo.neri-calderon@linux.intel.com, darwi@linutronix.de,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+References: <cover.1794437052.git.babu.moger@amd.com>
+ <a46c34d2cb1cf11daaece5ef49f7e7936082d026.1794437052.git.babu.moger@amd.com>
+ <79684ccf-9b77-4c2c-8f86-0fee306a8745@amd.com>
+ <24dc23f5-7116-4dd8-9761-a8fee40215be@intel.com>
+Content-Language: en-US
+From: Babu Moger <babu.moger@amd.com>
+In-Reply-To: <24dc23f5-7116-4dd8-9761-a8fee40215be@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: CH5P222CA0019.NAMP222.PROD.OUTLOOK.COM
+ (2603:10b6:610:1ee::20) To DM4PR12MB5326.namprd12.prod.outlook.com
+ (2603:10b6:5:39a::16)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM4PR12MB5326:EE_|SA3PR12MB9158:EE_
+X-MS-Office365-Filtering-Correlation-Id: 77611f56-7634-417c-22d0-08df54a5ee61
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|10067099003|260925021311599003|260925021911599003|260925022911599003|56012099006|261022105027099003|261022075727099003|261021121427099003|261009223027099003|261102123227099003|261026121527099003|261026140227099003|261028144727099003|18002099003|22082099003|11063799006|4143699003|5023799004|6133799003;
+X-Microsoft-Antispam-Message-Info: +CnKnbpCBZd+FIS5JmHh9osbi/dDpeD3ntjQVRfWnKDyFvUqef58IPAoxN66QyBX7ve/LyIDNKIRvSgIHPTjrxw5wz7hcpNM6QmahT3yFktEzhq1X2LcJvNx+qUwr5vr9yNfsVKElgut3aKLltkIq01io+40FNTbLBEjg/0/JFvwPmHYMJ4JAkYVOtdNOFkg0jBwhUXYYccBJPWjzaQdzc5fRIiukEGVfkmBPAvPldExAKSg0TMaeh4c4CVpVIHOmTTb6TmanMSNP1YTRTqiPVZF28yN+2QsHd0lUcFOHD9kT4uKeqGC72PvhOPEuEKhKdNNAD+vSM4PligWer1hQ0AgAqpQD3GkNG8uEYpcvvzKgTnoHWa1+F6La9ed6ZmckNRt8Mv9Km/F9nfFXR1iowtXsoltJsHGYbTyIK5SRtfCd033UW0GIgnP36r2sSNaKgJa04kilx7dfcN1t8yq46IDA3mTdWHzMRkEWFtzp5fVappXb/saaA5pksJOHPtfNC00ehHjHAiLEiKMkR0CBAvJ46eME5pjhO4k8TPfW9Eaa135yGRJ+gEd7y91TrcAwK7lXRjLqhioxdYzB9rrFh3+znk4lFSJIwHP8gPXEbQ=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB5326.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(10067099003)(260925021311599003)(260925021911599003)(260925022911599003)(56012099006)(261022105027099003)(261022075727099003)(261021121427099003)(261009223027099003)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(18002099003)(22082099003)(11063799006)(4143699003)(5023799004)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bnhQdFdaUi9iNklYbHEwalU2SVBBVWN0ZWYrZ0hYb1RzUndOSTVwUmRsdDRp?=
+ =?utf-8?B?ZnErMjJMakhkaGRZU2F1WVNHWmsrM3ZGRDJrSGpKVjhtaVB3UTRVTi84MjRk?=
+ =?utf-8?B?Ly9ZaDJ5RHRBMHBSNUhWTlQzZkNMc21qN2tuQkNHQ201WjlndHc0ZGdJUGhF?=
+ =?utf-8?B?RnFaMVJWQ2pRaW80UStqaHNpSk1ZTGdRUjVycThpZTNPSlVCaU95bWI3WUdB?=
+ =?utf-8?B?QWdmZ05SVEt3b2JJTG8zZnlSb2ZocEdMV3djeXozaHlzV2V0V09lV3RzUWlr?=
+ =?utf-8?B?QmZMOU4rT1Y1RHNNQkpTZldXQnZQdS9OM0luQ2NwNUFYVGRkV2MzWWdwV3dE?=
+ =?utf-8?B?WDczckRNSTBsNTUyVVhiQWVqWEszS3VZMnE1T29rYmhnSTVXTGIzbDZRSENv?=
+ =?utf-8?B?Rzc1cnI2U0liTkU3dlZmblZtaWgybTVVazNzYmNmRUdXNUFVV0dtVmp5WEpU?=
+ =?utf-8?B?Y0h3Z3VRcU1EWE50VWxzbzVLZnliYU01RElwVW5acGFBaVl6aDlLb3lzRU5n?=
+ =?utf-8?B?YjFHcUhwQVhVblFyRVE4eEcyMUdvYUhkWG1CR2k5eUJRM0NsUzNTejNqeE9L?=
+ =?utf-8?B?TWlNSjVPSkpRL3B3amg1alJkbkNLTzVkbXMvL0ZqNGRiTzZ2allmVWlTRjBy?=
+ =?utf-8?B?bU50Y1VVM2pJZ3Q3OEpJdXFxQjR3Q2ZFd3hUUGUvSzRNL2xrTzR1WWtXVldr?=
+ =?utf-8?B?V0xIdVUxb0lTOWxqZHVQK3R6TGluSWF5ZE1mVVZWc3RLcWJKSHY1RFQvZFVL?=
+ =?utf-8?B?TnVTaVlUak12VldMMWdNOEFNeDN2MWltemNTRHdRR3BmaDZDSUE1NnBaTjhk?=
+ =?utf-8?B?d1dJaXNXVmFXazUrOUxJemkvMXNaeW9RWU5SdHd1dHQrblBheHRwOUl3OXlO?=
+ =?utf-8?B?NGV0YUpmMkdETStiOThQM05ucUo2azlDSndjSzE4dDU2K3V5R2JSUk1nVWNE?=
+ =?utf-8?B?dWlEQmRORkV3S0NZMjV4bmJpM25jNXhDUytDbm4zZXR4NWF6TzVNb1NyaHFz?=
+ =?utf-8?B?Y3V0bS8yeGR3UGxJenBxVGhwZTdaQzlXbHdjVUVLT3diYUV3d0tXa2N0eEdj?=
+ =?utf-8?B?VnpUUHk2elNqdHplUEkyUy96aGJPOERiVzllL0g4VWx1WVpPbURoQkN2eUFz?=
+ =?utf-8?B?NVZqZGVQTFZvZzIxZDNIRm5mNmZxNzZCbWN4RW1RcDNMQzRNT3F1RUs4eWRy?=
+ =?utf-8?B?aVBaVk0vSlB5NFBTYlhyVG5tQ2w5MjBJVkx6MEJ2TXNkU0IyZFE4Z1k4dDRn?=
+ =?utf-8?B?NEJiTHRVRExrWDdtdWxEOEREaDlqM3M1STd3amUySG91aWNsUFVIZlN0QkNW?=
+ =?utf-8?B?cGxYa3BUTTNKaUZ5MW5xKzB0NlpkMTlnOVNDMUNJZGw5OWJ6NVE2QjVSMXh5?=
+ =?utf-8?B?WW1VeWZwcGZ4cjE1QzlqcGxOb0d0ZGtHbXhrb29vRnE1U2sycXNzRWcwUU03?=
+ =?utf-8?B?WktMT2tkd2VISnR6Q2pWSTRWOHhkZG8xOElmS2xOWTIxY1JGKzNVbTgva2pa?=
+ =?utf-8?B?ZXVlNkxVbk1KNWpwU3ZyR0Vsbk5TK1VXYUxNYjdPb0RTbGxDU3pCdEQxKzIr?=
+ =?utf-8?B?V2l2eXk4bFJxS1NZVEI1QitLb3lCcWFUalBIazB1NytwZXZKVUV3ejFiNHJt?=
+ =?utf-8?B?SjZwTXk2WVlpWUpVYkhydFVGbTF1SDRPYitNbFdOc1NvdWlHWjg3SS81emZ5?=
+ =?utf-8?B?aGpJUDdVNmZLYXY5S2Z0SGJyS1d2blI1OGErK1BvamcyK2YzcldYZzRYYXFz?=
+ =?utf-8?B?bTdvRGx3dUJWZ2tISmkySCtIUWtLUEl6bVByanQ1Snk5QldaOXI5UnJBT3Uw?=
+ =?utf-8?B?dm50YXphZ1Q5R0haRWxtMFFqOGt0eEM4eTRYWXlKUkJpUktWQi9uSkhEY2ti?=
+ =?utf-8?B?Ull6SERnSC9xMmZrZnRZWENlQVdwUnBkTFNEaERkMUFNTGEvdUVydXUzVzVz?=
+ =?utf-8?B?Y3FFM0NMREMxeTRWTHlETlp4aW53TzVzSElsOEpSUWJkVVVKVC9Rd2dScjdw?=
+ =?utf-8?B?ckR3ZXduSkYwVTM3TTE5dndncFY4Qm9GRi9jb1dSZGtlOVdSNzEzTUlUVmlT?=
+ =?utf-8?B?UTFRQjVraVJXZ2pVSXBIcU1MbGtsTjIvLzFqOTAzdGFWRDhFTUxqTEJkTG8w?=
+ =?utf-8?B?YWU5SFkvcVoyZit3RmRTOG15eG5acWRuWW1ZM29CN2p3TUw4WjRZQUFYanFx?=
+ =?utf-8?B?VzViMVNUdDdQRmVoTmV1eklITTRHSFAxZktvMlVyTWNRSnJHbXgyY3Racit4?=
+ =?utf-8?B?dnUyNklncWlHMkREV014NEJuNmt5aXkzaENLZzF1RjdpQzJsNlJqdVBkL3g1?=
+ =?utf-8?Q?eph/tTDy5gzvqeubwr?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 77611f56-7634-417c-22d0-08df54a5ee61
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5326.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 21:06:15.7549
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: WcXkHpSgjIzrvHeRED6m9u6/XEWeXGvgZjJltcnXYcH8Sfl8S7yt1PCASq5iXlyI
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB9158
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_130438_283046_2F0D43C8 
-X-CRM114-Status: GOOD (  11.97  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261207_130638_655671_5FDB4653 
+X-CRM114-Status: GOOD (  37.11  )
+X-Spam-Score: -2.4 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,492 +160,140 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The "cpu" label on DSA CPU ports has no meaning: the DSA core identifies
-the CPU port by its "ethernet" phandle and ignores the label. Remove it
-from all Northstar boards, along with port nodes that only existed to
-set it.
+Hi Reinette,
 
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
----
- .../dts/broadcom/bcm4708-buffalo-wzr-1166dhp-common.dtsi | 3 ---
- .../boot/dts/broadcom/bcm4708-buffalo-wzr-1750dhp.dts    | 3 ---
- arch/arm/boot/dts/broadcom/bcm4708-luxul-xap-1510.dts    | 4 ----
- arch/arm/boot/dts/broadcom/bcm4708-luxul-xwc-1000.dts    | 4 ----
- arch/arm/boot/dts/broadcom/bcm4708-netgear-r6250.dts     | 4 ----
- .../boot/dts/broadcom/bcm47081-buffalo-wzr-600dhp2.dts   | 3 ---
- .../boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts    | 3 ---
- arch/arm/boot/dts/broadcom/bcm47081-luxul-xap-1410.dts   | 4 ----
- arch/arm/boot/dts/broadcom/bcm47081-luxul-xwr-1200.dts   | 4 ----
- .../boot/dts/broadcom/bcm47081-tplink-archer-c5-v2.dts   | 3 ---
- .../boot/dts/broadcom/bcm4709-buffalo-wxr-1900dhp.dts    | 3 ---
- arch/arm/boot/dts/broadcom/bcm4709-linksys-ea9200.dts    | 4 ----
- arch/arm/boot/dts/broadcom/bcm4709-netgear-r8000.dts     | 4 ----
- .../boot/dts/broadcom/bcm4709-tplink-archer-c9-v1.dts    | 4 ----
- arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac3100.dtsi  | 9 ---------
- arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac88u.dts    | 1 -
- arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-885l.dts   | 4 ----
- arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-890l.dts   | 1 -
- arch/arm/boot/dts/broadcom/bcm47094-linksys-panamera.dts | 7 -------
- arch/arm/boot/dts/broadcom/bcm47094-luxul-abr-4500.dts   | 5 -----
- arch/arm/boot/dts/broadcom/bcm47094-luxul-xap-1610.dts   | 4 ----
- arch/arm/boot/dts/broadcom/bcm47094-luxul-xbr-4500.dts   | 5 -----
- arch/arm/boot/dts/broadcom/bcm47094-luxul-xwc-2000.dts   | 4 ----
- arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3100.dts   | 4 ----
- .../arm/boot/dts/broadcom/bcm47094-luxul-xwr-3150-v1.dts | 4 ----
- arch/arm/boot/dts/broadcom/bcm53015-meraki-mr26.dts      | 4 ----
- arch/arm/boot/dts/broadcom/bcm53016-meraki-mr32.dts      | 4 ----
- arch/arm/boot/dts/broadcom/bcm953012er.dts               | 1 -
- 28 files changed, 107 deletions(-)
+On 12/1/26 23:02, Reinette Chatre wrote:
+> Hi Babu,
+> 
+> On 11/16/26 12:08 PM, Babu Moger wrote:
+>> On 11/11/26 16:44, Babu Moger wrote:
+> ...
+>>> diff --git a/arch/x86/kernel/cpu/resctrl/core.c
+>> b/arch/x86/kernel/cpu/resctrl/core.c
+>>> index fc59d66f77de1..33965b760aed0 100644
+>>> --- a/arch/x86/kernel/cpu/resctrl/core.c
+>>> +++ b/arch/x86/kernel/cpu/resctrl/core.c
+>>> @@ -735,6 +735,9 @@ static void clear_closid_rmid(int cpu)
+>>>       state->cur_closid = RESCTRL_RESERVED_CLOSID;
+>>>       state->cur_rmid = RESCTRL_RESERVED_RMID;
+>>>       wrmsrq(MSR_IA32_PQR_ASSOC, val.q);
+>>> +
+>>> +    if (boot_cpu_has(X86_FEATURE_PLZA))
+>>> +        wrmsrq(MSR_IA32_PQR_PLZA_ASSOC, 0);
+>>>   }
+>>
+>> Does zeroing MSR_IA32_PQR_PLZA_ASSOC in clear_closid_rmid() clobber the
+>> domain's active PLZA configuration during CPU hotplug?
+>>
+>> When a CPU goes offline while RESCTRL_GLOBAL_ENABLE_PER_CPU is active,
+>> resctrl_arch_offline_cpu() first runs resctrl_offline_cpu() ->
+>> resctrl_kmode_global_offline_cpu(), which clears plza_en while preserving rmid, rmid_en, closid, and closid_en in MSR_IA32_PQR_PLZA_ASSOC (or leaves the MSR untouched if the CPU was not in kmode_cpu_mask). Immediately afterward, resctrl_arch_offline_cpu() calls clear_closid_rmid() and writes 0 to MSR_IA32_PQR_PLZA_ASSOC:
+>>
+>> arch/x86/kernel/cpu/resctrl/core.c:resctrl_arch_offline_cpu() {
+>>      ...
+>>      resctrl_offline_cpu(cpu);
+>>
+>>      mutex_lock(&domain_list_lock);
+>>      for_each_capable_rdt_resource(r)
+>>          domain_remove_cpu(cpu, r);
+>>      mutex_unlock(&domain_list_lock);
+>>
+>>      clear_closid_rmid(cpu);
+>>      ...
+>> }
+>>
+>> That overwrites the MSR value just programmed by
+>> resctrl_kmode_global_offline_cpu() and zeroes rmid, rmid_en, closid, and
+>> closid_en on the offlined CPU while other CPUs in the same QoS domain
+>> still have the active kernel mode configuration programmed, violating the hardware requirement documented for union msr_pqr_plza_assoc that all fields except plza_en must
+> 
+> I do not believe any implementation can ensure that offline CPUs have the same
+> configuration as online CPUs.
 
-diff --git a/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wzr-1166dhp-common.dtsi b/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wzr-1166dhp-common.dtsi
-index 698685b889e7..6704340a9c84 100644
---- a/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wzr-1166dhp-common.dtsi
-+++ b/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wzr-1166dhp-common.dtsi
-@@ -178,9 +178,6 @@ port@4 {
- 			label = "wan";
- 		};
- 
--		port@5 {
--			label = "cpu";
--		};
- 
- 		port@7 {
- 			status = "disabled";
-diff --git a/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wzr-1750dhp.dts b/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wzr-1750dhp.dts
-index 25a5abb42b67..719631423600 100644
---- a/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wzr-1750dhp.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wzr-1750dhp.dts
-@@ -174,9 +174,6 @@ port@4 {
- 			label = "wan";
- 		};
- 
--		port@5 {
--			label = "cpu";
--		};
- 
- 		port@7 {
- 			status = "disabled";
-diff --git a/arch/arm/boot/dts/broadcom/bcm4708-luxul-xap-1510.dts b/arch/arm/boot/dts/broadcom/bcm4708-luxul-xap-1510.dts
-index 4c3feb950d5e..eeda1a7a3ccb 100644
---- a/arch/arm/boot/dts/broadcom/bcm4708-luxul-xap-1510.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm4708-luxul-xap-1510.dts
-@@ -91,9 +91,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm4708-luxul-xwc-1000.dts b/arch/arm/boot/dts/broadcom/bcm4708-luxul-xwc-1000.dts
-index 9f884f11f8fb..71164f47f354 100644
---- a/arch/arm/boot/dts/broadcom/bcm4708-luxul-xwc-1000.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm4708-luxul-xwc-1000.dts
-@@ -94,9 +94,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6250.dts b/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6250.dts
-index 7bbcb9e735ff..b1196522c6a7 100644
---- a/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6250.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6250.dts
-@@ -142,9 +142,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-600dhp2.dts b/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-600dhp2.dts
-index 6f466a584ee8..c39fd4e9cb4a 100644
---- a/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-600dhp2.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-600dhp2.dts
-@@ -142,9 +142,6 @@ port@4 {
- 			label = "wan";
- 		};
- 
--		port@5 {
--			label = "cpu";
--		};
- 
- 		port@7 {
- 			status = "disabled";
-diff --git a/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts b/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts
-index 1f4b7bb1b29c..ca7d14278340 100644
---- a/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts
-@@ -132,9 +132,6 @@ port@4 {
- 			label = "wan";
- 		};
- 
--		port@5 {
--			label = "cpu";
--		};
- 
- 		port@7 {
- 			status = "disabled";
-diff --git a/arch/arm/boot/dts/broadcom/bcm47081-luxul-xap-1410.dts b/arch/arm/boot/dts/broadcom/bcm47081-luxul-xap-1410.dts
-index 7eda4acc11b3..efe7788c1abd 100644
---- a/arch/arm/boot/dts/broadcom/bcm47081-luxul-xap-1410.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47081-luxul-xap-1410.dts
-@@ -87,9 +87,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm47081-luxul-xwr-1200.dts b/arch/arm/boot/dts/broadcom/bcm47081-luxul-xwr-1200.dts
-index 64f56a320099..717954be8032 100644
---- a/arch/arm/boot/dts/broadcom/bcm47081-luxul-xwr-1200.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47081-luxul-xwr-1200.dts
-@@ -154,9 +154,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm47081-tplink-archer-c5-v2.dts b/arch/arm/boot/dts/broadcom/bcm47081-tplink-archer-c5-v2.dts
-index b06a5935bea9..a4aa7544bf02 100644
---- a/arch/arm/boot/dts/broadcom/bcm47081-tplink-archer-c5-v2.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47081-tplink-archer-c5-v2.dts
-@@ -136,9 +136,6 @@ port@4 {
- 			label = "lan4";
- 		};
- 
--		port@5 {
--			label = "cpu";
--		};
- 
- 		port@7 {
- 			status = "disabled";
-diff --git a/arch/arm/boot/dts/broadcom/bcm4709-buffalo-wxr-1900dhp.dts b/arch/arm/boot/dts/broadcom/bcm4709-buffalo-wxr-1900dhp.dts
-index c72c76015aaa..8a26fb2fa6dc 100644
---- a/arch/arm/boot/dts/broadcom/bcm4709-buffalo-wxr-1900dhp.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm4709-buffalo-wxr-1900dhp.dts
-@@ -155,9 +155,6 @@ port@4 {
- 			label = "wan";
- 		};
- 
--		port@5 {
--			label = "cpu";
--		};
- 
- 		port@7 {
- 			status = "disabled";
-diff --git a/arch/arm/boot/dts/broadcom/bcm4709-linksys-ea9200.dts b/arch/arm/boot/dts/broadcom/bcm4709-linksys-ea9200.dts
-index df926ee77a1c..1fe3de996f40 100644
---- a/arch/arm/boot/dts/broadcom/bcm4709-linksys-ea9200.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm4709-linksys-ea9200.dts
-@@ -203,10 +203,6 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
- 
-diff --git a/arch/arm/boot/dts/broadcom/bcm4709-netgear-r8000.dts b/arch/arm/boot/dts/broadcom/bcm4709-netgear-r8000.dts
-index 3d48b2a6d160..58da050aa20b 100644
---- a/arch/arm/boot/dts/broadcom/bcm4709-netgear-r8000.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm4709-netgear-r8000.dts
-@@ -242,10 +242,6 @@ fixed-link {
- 				full-duplex;
- 			};
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
- 
-diff --git a/arch/arm/boot/dts/broadcom/bcm4709-tplink-archer-c9-v1.dts b/arch/arm/boot/dts/broadcom/bcm4709-tplink-archer-c9-v1.dts
-index 7a9b7895dc05..bedd0b2219d8 100644
---- a/arch/arm/boot/dts/broadcom/bcm4709-tplink-archer-c9-v1.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm4709-tplink-archer-c9-v1.dts
-@@ -145,10 +145,6 @@ port@4 {
- 			label = "lan4";
- 		};
- 
--		port@5 {
--			label = "cpu";
--		};
--
- 		port@7 {
- 			status = "disabled";
- 		};
-diff --git a/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac3100.dtsi b/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac3100.dtsi
-index 2d2e7e581291..0f563a3950d6 100644
---- a/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac3100.dtsi
-+++ b/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac3100.dtsi
-@@ -152,17 +152,8 @@ port@4 {
- 			nvmem-cell-names = "mac-address";
- 		};
- 
--		port@5 {
--			label = "cpu";
--		};
- 
--		port@7 {
--			label = "cpu";
--		};
- 
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
- 
-diff --git a/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac88u.dts b/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac88u.dts
-index a4c8928646d1..284d1807c4d0 100644
---- a/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac88u.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac88u.dts
-@@ -77,7 +77,6 @@ port@3 {
- 
- 			port@6 {
- 				reg = <6>;
--				label = "cpu";
- 				ethernet = <&sw0_p5>;
- 				phy-mode = "rgmii";
- 				tx-internal-delay-ps = <2000>;
-diff --git a/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-885l.dts b/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-885l.dts
-index 7137bf2452a7..d1595dbfa58d 100644
---- a/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-885l.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-885l.dts
-@@ -169,9 +169,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-890l.dts b/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-890l.dts
-index 9029257fe1f2..234fb73f2320 100644
---- a/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-890l.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-890l.dts
-@@ -207,7 +207,6 @@ port@7 {
- 		};
- 
- 		port@8 {
--			label = "cpu";
- 			phy-mode = "rgmii";
- 		};
- 	};
-diff --git a/arch/arm/boot/dts/broadcom/bcm47094-linksys-panamera.dts b/arch/arm/boot/dts/broadcom/bcm47094-linksys-panamera.dts
-index 1fc92eaf74ea..62b7c249f0bf 100644
---- a/arch/arm/boot/dts/broadcom/bcm47094-linksys-panamera.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47094-linksys-panamera.dts
-@@ -184,7 +184,6 @@ sw1_p8: port@8 {
- 						reg = <8>;
- 						ethernet = <&sw0_p0>;
- 						phy-mode = "rgmii";
--						label = "cpu";
- 
- 						fixed-link {
- 							speed = <1000>;
-@@ -240,7 +239,6 @@ port@4 {
- 		};
- 
- 		port@5 {
--			label = "cpu";
- 			status = "disabled";
- 
- 			fixed-link {
-@@ -250,7 +248,6 @@ fixed-link {
- 		};
- 
- 		port@7 {
--			label = "cpu";
- 			status = "disabled";
- 
- 			fixed-link {
-@@ -258,10 +255,6 @@ fixed-link {
- 				full-duplex;
- 			};
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
- 
-diff --git a/arch/arm/boot/dts/broadcom/bcm47094-luxul-abr-4500.dts b/arch/arm/boot/dts/broadcom/bcm47094-luxul-abr-4500.dts
-index 393a3994c3f3..7ceb53582eb2 100644
---- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-abr-4500.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-abr-4500.dts
-@@ -47,7 +47,6 @@ led-usb3 {
- 				<&xhci_port1>;
- 			linux,default-trigger = "usbport";
- 		};
--
- 	};
- 
- 	gpio-keys {
-@@ -113,9 +112,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xap-1610.dts b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xap-1610.dts
-index ff05766d5171..6f9c190bc730 100644
---- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xap-1610.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xap-1610.dts
-@@ -106,9 +106,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xbr-4500.dts b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xbr-4500.dts
-index 947424406bf2..f6b30cfe93fe 100644
---- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xbr-4500.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xbr-4500.dts
-@@ -47,7 +47,6 @@ led-usb3 {
- 				<&xhci_port1>;
- 			linux,default-trigger = "usbport";
- 		};
--
- 	};
- 
- 	gpio-keys {
-@@ -113,9 +112,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwc-2000.dts b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwc-2000.dts
-index 59b6b03d9683..0fc6a46b2bee 100644
---- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwc-2000.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwc-2000.dts
-@@ -81,9 +81,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3100.dts b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3100.dts
-index f7f6d045b5f3..7c9852efe597 100644
---- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3100.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3100.dts
-@@ -153,9 +153,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3150-v1.dts b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3150-v1.dts
-index c83c063270e6..b2d4f9198460 100644
---- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3150-v1.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3150-v1.dts
-@@ -144,9 +144,5 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/broadcom/bcm53015-meraki-mr26.dts b/arch/arm/boot/dts/broadcom/bcm53015-meraki-mr26.dts
-index fba1074b7c9e..ddbaf5b7f362 100644
---- a/arch/arm/boot/dts/broadcom/bcm53015-meraki-mr26.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm53015-meraki-mr26.dts
-@@ -133,10 +133,6 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
- 
-diff --git a/arch/arm/boot/dts/broadcom/bcm53016-meraki-mr32.dts b/arch/arm/boot/dts/broadcom/bcm53016-meraki-mr32.dts
-index 8c1d94a5b546..aa156b3b749b 100644
---- a/arch/arm/boot/dts/broadcom/bcm53016-meraki-mr32.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm53016-meraki-mr32.dts
-@@ -176,10 +176,6 @@ port@5 {
- 		port@7 {
- 			status = "disabled";
- 		};
--
--		port@8 {
--			label = "cpu";
--		};
- 	};
- };
- 
-diff --git a/arch/arm/boot/dts/broadcom/bcm953012er.dts b/arch/arm/boot/dts/broadcom/bcm953012er.dts
-index 9819bc429c76..449d33e2eb82 100644
---- a/arch/arm/boot/dts/broadcom/bcm953012er.dts
-+++ b/arch/arm/boot/dts/broadcom/bcm953012er.dts
-@@ -85,7 +85,6 @@ port@1 {
- 
- 		port@5 {
- 			reg = <5>;
--			label = "cpu";
- 			ethernet = <&gmac0>;
- 		};
- 
--- 
-2.56.1
+Yes. Agreed.
+
+> 
+> be programmed identically across every CPU in a QoS domain. During CPU online, resctrl_arch_online_cpu() likewise calls clear_closid_rmid() after domain_add_cpu() and before resctrl_online_cpu() takes rdtgroup_mutex to program the active configuration.
+>> =======================================================================
+>>
+>> Yes. This is an issue. We cannot write 0 to MSR_IA32_PQR_PLZA_ASSOC in hotplug handler.
+>>
+>> Couple of options:
+>>
+>> 1. Introduce the reboot notifier for resctrl and clear MSR_IA32_PQR_PLZA_ASSOC. Reboot notifier is called during kexec reboot.
+> 
+> Shouldn't new kernel anyway run all the CPU online handlers that should reconfigure the
+> kernel mode?
+> 
+>>
+>> or
+>>
+>> 2. Just clear the PLZA_EN bit in clear_closid_rmid().
+>>     if (boot_cpu_has(X86_FEATURE_PLZA))
+>>         msr_clear_bit(MSR_IA32_PQR_PLZA_ASSOC, PLZA_EN);
+> 
+> This still leaves all the old fields in place, no?
+> 
+> I am considering the following scenario:
+> - User activates global_enable_per_cpu with group A and then switches to inherit_user.
+> - Every online CPU still holds A's CLOSID/RMID in PLZA_ASSOC (plza_en = 0).
+> - Nothing records that system is still configured with A's properties.
+> - A CPU that comes online later gets 0 from clear_closid_rmid(), and resctrl_kmode_global_online_cpu()
+>    returns early because the mode is inactive. That CPU now differs from all the others, permanently.
+> - A can later be removed and its CLOSID/RMID reused, while the PLZA_ASSOC still hold them.
+> 
+> I think a problem is that rdtgroup_kmode_global_deactivate() deactivates the kernel mode
+> using the now-unused resource group's properties as values and then restores the driver
+> state to defaults. After this, what is programmed on hardware and what is stored in resctrl
+> disagrees.
+
+Ack.
+
+> 
+> I believe the rule should be "every online CPU holds the current configuration, and only plza_en
+> differs per CPU". To accomplish this I think the deactivate path needs to change to reset
+> to defaults and to program the defaults to *all* online CPUs, not just those associated with
+> the kernel mode. To accomplish this I think there is a need for a new "reset" helper that
+> can be done without a new arch helper and can look something like:
+> 
+> 
+> 	static void resctrl_reset_kmode_global(const struct cpumask *mask)
+> 	{
+> 		resctrl_arch_configure_kmode_global(mask, RESCTRL_RESERVED_CLOSID, false,
+>                  				    RESCTRL_RESERVED_RMID, false, false);
+> 	}
+> 
+> Above helper can be called on all online CPUs when kernel mode is deactivated, and per-CPU
+> on the CPU going offline.
+
+Yes. That should work.
+
+
+> 
+> The kexec scenarios are not quite clear to me and it will be helpful if the changelog
+> can elaborate what is required here. If, for example, a PLZA enabled kernel boots first
+> and is used, follows by a PLZA disabled kernel, the second kernel will not set
+> RESCTRL_GLOBAL_ENABLE_PER_CPU. In this case there may be a need for the arch driver to
+> do some reset, which is why I *guess* this patch uses boot_cpu_has(). If this is the
+> case there really needs to be more descriptions and comments to explain, perhaps even as
+> a separate commit?
+
+Yes, I will do a separate patch to reset the register. Resetting 
+MSR_AMD64_PQR_PLZA_ASSOC to its default state (all zeros, which is 
+equivalent to resctrl_reset_kmode_global()) should also resolve the 
+issue reported by Sashiko. Thanks for the suggestion,
+
+https://sashiko.dev/#/patchset/cover.1794437052.git.babu.moger%40amd.com?part=13
+
+Thanks
+Babu
 
 
