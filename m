@@ -2,61 +2,56 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98D40606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 10:18:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70580606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 10:18:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FEuNjwNe;
-	dkim=pass (2048-bit key) header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=u9IaUyIu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cPHNVIIm;
+	dkim=pass (2048-bit key) header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=qX1yG0ua
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=297Oh8GpaGps6+HfFMLBGQMInY6MLp8LlKftfU2nf4Y=; b=FEuNjwNey6ifWn
-	4YaIIoWRPHBBGfOsgdcg2/EDUcNfpvOxTx36bdoTif5OY1/Gd7GUszST8+aXF6wI2h6vqmqXutuV9
-	pu91c5ukP9tuN1FuGOVD2OcnjMAGYC1O2KSfn6z6JRAEQYP09O959JAlEtWXWLVxNoyyIzpZnCcB5
-	fviV/h+329JBXRfBr7IcqS9sV/qE3uy3ct73iUrZBLqzDrfB3LurJcSiqXxPLMKFegpuQ5c69BKkT
-	w/6ivBJKRfQLJRJEldZuY37vLdglqNrqHaTPGzKQIgEoViW6eL9cno+OV3rVWV3iiX7WgFu0F+1Ae
-	cT9LPWXn3ZcCtJLzJBsg==;
+	List-Owner; bh=xyu4c8Gpo6/J4E5COmxHBBv+nqZrpmoMl5dMQKcqh5c=; b=cPHNVIImOXhZyc
+	wBTQs4k9T2qkw3eiReFPWI6k85tegBpep2EA/V8DRYrg8AXi7U9DSpru0gexPGl2fY/XMxy7WldWO
+	kw57/n8WHLbSR0hhJX9m3Q1ahPISkqkZ8ZI3uTlDbN1YLjR7Bvy4JkSphXLVjAjoRT/DsgYVNVQWS
+	P0xZkUBtIuhcDPhejdyQpcKu/waTpuw9kaUDQPXrM3mWEvImtlSMBdWzAQ4eqPh0ZVIQw6Ad22vSi
+	DiuS503tA+TV0Mu3J73bR4gsU5Wp1K0g0Vm8JcokgJTKnZCpFPWPf0imlDyfAq7rGgx+/roIsurkn
+	UYkEgrdndYptwCJ/Ofqg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVnb-00000005D8v-17kL;
-	Mon, 07 Dec 2026 10:18:23 +0000
-Received: from mail.thorsis.com ([217.92.40.78])
+	id 1xaVni-00000005DEE-2WLd;
+	Mon, 07 Dec 2026 10:18:30 +0000
+Received: from mail.thorsis.com ([2003:a:e28:26e4::10])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVnV-00000005D67-2xir
+	id 1xaVna-00000005D7w-2KAl
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 10:18:18 +0000
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 978E11497B7B;
-	Mon, 07 Dec 2026 11:18:21 +0100 (CET)
+	Mon, 07 Dec 2026 10:18:23 +0000
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1BE0A1497B7F;
+	Mon, 07 Dec 2026 11:18:25 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=thorsis.com; s=dkim;
-	t=1796638702; h=from:subject:date:message-id:to:cc:mime-version:
+	t=1796638707; h=from:subject:date:message-id:to:cc:mime-version:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=297Oh8GpaGps6+HfFMLBGQMInY6MLp8LlKftfU2nf4Y=;
-	b=u9IaUyIuZDYvrbmWmss1mzdkYmSMW4aolSb1zX2AjgizlGcwvKrRu0qfn5fY4RbSCGnRCs
-	g05pZwoScdo3ifBl+Tv9tGhbUXVUVjZNy5d0K6QIvLRbzDIVRvz2HjKDWAxDLelCuhssNq
-	olqQW4HdROu2R1I9AaNJau+YPxchU03Fmvs3IsFNWbnGneANq5S9gvCcKHZm5O/o3wpwuF
-	90dIRxN9UvhQCsp9MbojAlZyIsWPn0TsP0kA8ITgMF4ErQExOyaIrinoxkpiPqniJyMgAo
-	81weLTOKDYbttMLh5+x3+Bu3AgE3qo49Y1UJi81iNo4Al4fBAixctRDhLyeFQw==
+	bh=xyu4c8Gpo6/J4E5COmxHBBv+nqZrpmoMl5dMQKcqh5c=;
+	b=qX1yG0uaODC6hRIej2W2wt+J8e3GM1RQeN0iWkSK7fEmo/tDsmx+2/exWyJl9QkbniR0+p
+	6VLPo3/PwHCPcZwfrB9nc+4MscJiiGTKgnjM9ubUfHGBjDfOU9V0qPoRus7Kmg22hC+6TO
+	chi7ZS/drtr6UYfwR9DW0o1sfZk3lmZurm15ZWBDpz0wIJx351Ka7NiOAry+X+uD8INZYR
+	jrtmjvpddMBG04zXyRsKMq6Y3ae7FbDX9m7DW2KOUOUfEGHpbpfUdjJ/IvnaJ3LtSQ4KNb
+	jjC5M1kAFyNoR/+g3XnBEuJ3gExXEBhZQjsZBwKF0bOFpaNsyOFeFccd9rspJA==
 From: Alexander Dahl <ada@thorsis.com>
 To: Claudiu Beznea <claudiu.beznea@tuxon.dev>
 Cc: Nicolas Ferre <nicolas.ferre@microchip.com>,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	Ryan Wanner <ryan.wanner@microchip.com>,
-	Claudiu Beznea <claudiu.beznea@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Mihai Sain <mihai.sain@microchip.com>,
-	Durai Manickam KR <durai.manickamkr@microchip.com>,
-	Manikandan Muralidharan <manikandan.m@microchip.com>,
-	linux-clk@vger.kernel.org (open list:COMMON CLK FRAMEWORK),
-	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Microchip (AT91) SoC support),
+	stable@vger.kernel.org,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-arm-kernel@lists.infradead.org (moderated list:MICROCHIP OTPC DRIVER),
 	linux-kernel@vger.kernel.org (open list)
-Subject: [PATCH v5 06/16] clk: at91: Add peripheral clock id for OTPC
-Date: Mon,  7 Dec 2026 10:15:32 +0100
-Message-ID: <20261207091603.37152-7-ada@thorsis.com>
+Subject: [PATCH v5 09/16] nvmem: microchip-otpc: Fix swapped 'sleep' and 'timeout' parameters
+Date: Mon,  7 Dec 2026 10:15:35 +0100
+Message-ID: <20261207091603.37152-10-ada@thorsis.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207091603.37152-1-ada@thorsis.com>
 References: <20261207091603.37152-1-ada@thorsis.com>
@@ -65,8 +60,8 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_021817_914725_6C5F134E 
-X-CRM114-Status: GOOD (  11.82  )
+X-CRM114-CacheID: sfid-20261207_021822_763174_EFC02B34 
+X-CRM114-Status: GOOD (  12.72  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -86,80 +81,49 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the peripheral clock IDs for OTPC.
-This clock is required for proper OTPC operation.
+Makes no sense to have a timeout shorter than the sleep time, it would
+run into timeout right after the first sleep already.
+While at it, use a more specific macro instead of the generic one, which
+does exactly the same, but needs less parameters.
 
-Reviewed-by: Claudiu Beznea <claudiu.beznea@kernel.org>
+Fixes: 98830350d3fc ("nvmem: microchip-otpc: add support")
+Cc: stable@vger.kernel.org
+Reviewed-by: Claudiu Beznea <claudiu.beznea@tuxon.dev>
 Signed-off-by: Alexander Dahl <ada@thorsis.com>
 ---
 
 Notes:
     v5:
-    - Added Reviewed-by (thanks Claudiu)
-    
-    v4:
-    - Reword patch title and message
-    
-    v3:
     - no changes
     
+    v4:
+    - Add Reviewed-by tag (thanks Claudiu)
+    
+    v3:
+    - Reorder tags
+    - Add stable tag
+    
     v2:
-    - new patch in series, was not present in v1
+    - Add Fixes tag
 
- drivers/clk/at91/sam9x60.c  | 1 +
- drivers/clk/at91/sam9x7.c   | 1 +
- drivers/clk/at91/sama7d65.c | 1 +
- drivers/clk/at91/sama7g5.c  | 1 +
- 4 files changed, 4 insertions(+)
+ drivers/nvmem/microchip-otpc.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/clk/at91/sam9x60.c b/drivers/clk/at91/sam9x60.c
-index 4a7ff559522eb..b4cd001782604 100644
---- a/drivers/clk/at91/sam9x60.c
-+++ b/drivers/clk/at91/sam9x60.c
-@@ -146,6 +146,7 @@ static const struct {
- 	{ .n = "isi_clk",    .id = 43, },
- 	{ .n = "pioD_clk",   .id = 44, },
- 	{ .n = "tcb1_clk",   .id = 45, },
-+	{ .n = "otpc_clk",   .id = 46, },
- 	{ .n = "dbgu_clk",   .id = 47, },
- 	/*
- 	 * mpddr_clk feeds DDR controller and is enabled by bootloader thus we
-diff --git a/drivers/clk/at91/sam9x7.c b/drivers/clk/at91/sam9x7.c
-index 194a8e44aa0ec..8edf62fb9f371 100644
---- a/drivers/clk/at91/sam9x7.c
-+++ b/drivers/clk/at91/sam9x7.c
-@@ -407,6 +407,7 @@ static const struct {
- 	{ .n = "isi_clk",	.id = 43, },
- 	{ .n = "pioD_clk",	.id = 44, },
- 	{ .n = "tcb1_clk",	.id = 45, },
-+	{ .n = "otpc_clk",	.id = 46, },
- 	{ .n = "dbgu_clk",	.id = 47, },
- 	{ .n = "pmecc_clk",	.id = 48, },
- 	/*
-diff --git a/drivers/clk/at91/sama7d65.c b/drivers/clk/at91/sama7d65.c
-index d0c0c46677d27..9db13f745633f 100644
---- a/drivers/clk/at91/sama7d65.c
-+++ b/drivers/clk/at91/sama7d65.c
-@@ -643,6 +643,7 @@ static struct {
- 	{ .n = "mcan2_clk",	.p = PCK_PARENT_HW_MCK5, .id = 60, .r = { .max = 200000000, }, },
- 	{ .n = "mcan3_clk",	.p = PCK_PARENT_HW_MCK5, .id = 61, .r = { .max = 200000000, }, },
- 	{ .n = "mcan4_clk",	.p = PCK_PARENT_HW_MCK5, .id = 62, .r = { .max = 200000000, }, },
-+	{ .n = "otpc_clk",	.p = PCK_PARENT_HW_MCK0, .id = 63, },
- 	{ .n = "pdmc0_clk",	.p = PCK_PARENT_HW_MCK9, .id = 64, .r = { .max = 200000000, }, },
- 	{ .n = "pdmc1_clk",	.p = PCK_PARENT_HW_MCK9, .id = 65, .r = { .max = 200000000, }, },
- 	{ .n = "pit64b0_clk",	.p = PCK_PARENT_HW_MCK7, .id = 66, },
-diff --git a/drivers/clk/at91/sama7g5.c b/drivers/clk/at91/sama7g5.c
-index 441139fbaa8da..bface34b44d84 100644
---- a/drivers/clk/at91/sama7g5.c
-+++ b/drivers/clk/at91/sama7g5.c
-@@ -504,6 +504,7 @@ static struct {
- 	{ .n = "mcan3_clk",	.p = PCK_PARENT_HW_MCK1, .id = 64, .r = { .max = 200000000, }, },
- 	{ .n = "mcan4_clk",	.p = PCK_PARENT_HW_MCK1, .id = 65, .r = { .max = 200000000, }, },
- 	{ .n = "mcan5_clk",	.p = PCK_PARENT_HW_MCK1, .id = 66, .r = { .max = 200000000, }, },
-+	{ .n = "otpc_clk",	.p = PCK_PARENT_HW_MCK0, .id = 67, },
- 	{ .n = "pdmc0_clk",	.p = PCK_PARENT_HW_MCK1, .id = 68, .r = { .max = 200000000, }, },
- 	{ .n = "pdmc1_clk",	.p = PCK_PARENT_HW_MCK1, .id = 69, .r = { .max = 200000000, }, },
- 	{ .n = "pit64b0_clk",	.p = PCK_PARENT_HW_MCK1, .id = 70, },
+diff --git a/drivers/nvmem/microchip-otpc.c b/drivers/nvmem/microchip-otpc.c
+index e2851c63cc0b4..bf7e5167152cb 100644
+--- a/drivers/nvmem/microchip-otpc.c
++++ b/drivers/nvmem/microchip-otpc.c
+@@ -85,8 +85,8 @@ static int mchp_otpc_prepare_read(struct mchp_otpc *otpc,
+ 	writel_relaxed(MCHP_OTPC_CR_READ, otpc->base + MCHP_OTPC_CR);
+ 
+ 	/* Wait for packet to be transferred into temporary buffers. */
+-	return read_poll_timeout(readl_relaxed, tmp, !(tmp & MCHP_OTPC_SR_READ),
+-				 10000, 2000, false, otpc->base + MCHP_OTPC_SR);
++	return readl_relaxed_poll_timeout(otpc->base + MCHP_OTPC_SR, tmp,
++					  !(tmp & MCHP_OTPC_SR_READ), 2000, 10000);
+ }
+ 
+ /*
 -- 
 2.47.3
 
