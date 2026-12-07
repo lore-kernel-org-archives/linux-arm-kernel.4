@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19FC6606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 01:36:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C119606A324
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 01:36:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KualcEkJ;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mr1eYiW7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UQ+61Ije;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z86+KIcN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From:Reply-To:
 	Cc:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=KW6WAd+ANQsElm8m8NhJiqG+vnAzqDTWhpz/EBHT6nM=; b=KualcEkJ1h2BYm
-	muoEq3sjZ3Vlnbm03Q8xpVOobqpqrOk6erB2hZDygR+teBFomthdx7e/5S26H+I1mpevPc67C1xrJ
-	A+3/0zRlXiDvwAhNKdtp7SsG0MD6GkMMgSMXIM1wMe/tUNlC9bknnDwLEhmBQBfWssJpvmNFBwKh9
-	hAo+kFNy/yRl+PXz7aTjyg4/NCEBs6BJ4Uy3ADQHxTvfhBpeY7Wlj/8bYnLhKHJzUG9lkMGhOLBZC
-	yIIeCzdrHecjn8+Ud1dokt1zpW17fobCtpVXtlvtnfplCNxTxrvyLgfiFE7M3+mQEBBoCOYz9/uH0
-	5XDQQaZ+nyH2v6hjX89w==;
+	List-Owner; bh=dCZoGaGfsDUMeUwmvNQFdfVN3pkr1/AA/E+xBH4xdME=; b=UQ+61IjebV+pDD
+	ir2/PnmwElKP1PxsHCLBVFxrMM/grwBDQXFTIUf4WW45UN4pmaKMUzcmXheT7bDff4xssXTIEtwGP
+	qJfg3Wy7kx95VaeG6Q5P6Vqa5mvGhw0EsZlt/bdVPwjy+LbcKcDTcZp/nn+yC9a3ACcHJ9DAFJiWa
+	lpBn5i4bx1Hd7nnqsvUDLzGaH2LS9JiKiO3ena1yCaVKHapfR4GQcOcfIGvhKnIXH5CkS5HBd6KHV
+	fGtX0ygZhn44Eca6bRgqvpvJlGPp5tmGHwIWe74P61bMfoMwx/E/qKvpS8ytD3UgPvyxNhvFrU2Kb
+	l2IJt9YV/z/weMQr/R/g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaNeP-00000004L3Z-2OgB;
-	Mon, 07 Dec 2026 01:36:21 +0000
+	id 1xaNeZ-00000004LDE-0DjN;
+	Mon, 07 Dec 2026 01:36:31 +0000
 Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaNeF-00000004Kns-2faQ
+	id 1xaNeJ-00000004KtS-12sN
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 01:36:13 +0000
-Received: by mail-wr1-x42a.google.com with SMTP id ffacd0b85a97d-48e09aa5264so1711531f8f.2
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 06 Dec 2026 17:36:10 -0800 (PST)
+	Mon, 07 Dec 2026 01:36:21 +0000
+Received: by mail-wr1-x42a.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso1139781f8f.2
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 06 Dec 2026 17:36:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796607368; x=1797212168; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796607373; x=1797212173; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=KW6WAd+ANQsElm8m8NhJiqG+vnAzqDTWhpz/EBHT6nM=;
-        b=mr1eYiW776iAOVYuKgVatGvSJ3KVn7A7eaNPC+r72FDFGKT6CfLorfNhW9VghQ07OB
-         7PRtDwJVTgeUqp/SxmM0fVPDk6mxNeWcTA9ZWQDLPOrdAFLAIY7tp26YiL9/LFymC08g
-         HTNKaNcC9twTJFowvWvm3LkB6WPp4EAHUTwE/wMMywycGslg3qnNvs7gs3dBXhEjT645
-         4nAq/XW0G0kcxbkXS0Y/IJftrEDCMDWJwu8VQKD2+w9Y/c28KUMelZM2Y0QfuQ+fOu5f
-         slbCcNOBcKGoPeua7QXI+/5OYwYZoNx9YBsqMSnnEZLe/L1AnqUZFSN6/TW9ehuD6BBD
-         j+sQ==
+        bh=dCZoGaGfsDUMeUwmvNQFdfVN3pkr1/AA/E+xBH4xdME=;
+        b=Z86+KIcNRZQ8ZdbOqBAV05KSAQ9L6tCBOXbTfHDy6w8Yn/plhsLYzKA9OhIi1znNHd
+         IpyPT3PoQQ3qxNWviivVzLPZ7Fx4b0fbRWzcF/B7mhbz7u6+LDFnOvhGnXZjWJyxvIvV
+         XJR+rIcDHGlcHIX2eRKgb34AFZUOr+NpIoma5WqxhdMxNyCHuhfc6OI93ZvLDiutUjUI
+         gyr9tIL0xDMyl3Z5mGH+ZaKagE+1aBbl98cn48uyzb8n0jwN4zzURB+vKk2dVAQ1O2DF
+         KlwP1DacQpPaiIiU1uX39iB6elTSyadd3Y/BNf4rop87cMWeIl/7leiLaLOdEmn327ZV
+         3h7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796607368; x=1797212168;
+        d=1e100.net; s=20260707; t=1796607373; x=1797212173;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=KW6WAd+ANQsElm8m8NhJiqG+vnAzqDTWhpz/EBHT6nM=;
-        b=jtAtyjFHvahGIV8uh2RB4x0/Y+a9M9iD6LO2B0cDWFh20KpExS305pj2R0jPCtXTDN
-         ZEz01tDxdY3zvWDS5dRagltBtlSY5a+WRhr2qFCn/Epm+QePalE3Q3IiYPIW2EvhQtBP
-         oGPhYmbl8p/az8XnX+UNaoz9UNWMXJ8rqe6zsWTnQq2wKFstNo3s7CW+VfjVv0PEupHV
-         +7twHSyErKRl1VhVQF8evLuzmQ5zjeINLxQePcV8DcQadMzrEGvLtVQgcfSmYuJafc/i
-         uWqOK1W9zFdOhwsWK1JByr9Nail6J4xqHwuoTkn7PaEtjKEQhYOYNTL+r1mpsSKgFPH0
-         0Hsw==
-X-Forwarded-Encrypted: i=1; AL+hErFnZc3Kkj55K5CduurJMfrCntjpky0Lp2iDtvyKIEaccC1GultJvKgAif3OPmk++4PrZwvJqzt9/D2dO2UmitLj@lists.infradead.org
-X-Gm-Message-State: AB4q+uECN4tNG1bNL64EA8n8ec2xkpNrK78TTDpuCCu/vT/rZXPWRDHS
-	1SrVieQLpkkoGv7OggcQxDbF3NATSHXgWIR2X0pbCxP6+KvbJ7qVsXzH
-X-Gm-Gg: AZFdTZck4sqNSZcagIiY9LDd04tFjWqEFh+DFQg51MvyNWzeAVvm7A4Rg9iRk4uMXwq
-	Fk0v6/AzPc8hsbCAKwNXCGvi/khXnS/EtuFGPNdsOFUCKaQE1IlSukeoXBgsfzjV+vZPG9AjBcT
-	mrgmwE8QrWT+qUPqdoMigcOcBXMoxhTuEpHcbpSJzuMjh2YQEd6zqyoMNfXwJnDLw7pTPcvo0QH
-	MZGEDHRVOwkiFncS5GCeo0Eqz/F4wsArzGKIAKMhwDe8R945uRKy8VEDH4YUcd5dnkG4HN7hzlG
-	8//i6I+NymQRn0IZggez6ZBCFJrkxIwqr/Ahpk2ERsSDy4WFqFLB1MUxjgzTTlh/t7KrhUKvDVe
-	L7o5umREnK0b/wKGI0/m6VqhpDaHfd8552uMiwITdGxJdYFYHL1MgBdQzrbRZ+9EJLGOC0QYUyM
-	dX/Q/fCkW7S3dRjKIu7npMLcM8iADz5OPropr+YM8eiX82kY2UnGTUZsXb6Pm5hg8Wb4P+jRgco
-	v9DZGbduRF9OCabT2/GXD0avB7bNuLEz3NKZ6uIGog74WrmBce+r89j8udkz1slyzTdm/VHp+s1
-	NpbydLs3t7gI+o1mbEerKNfJe2x/gc1aA/BstHZmB3fk7QxVZNjGVcE0rIqP/pYEi213je0kCZ8
-	VikzNZh30nRP4kj6Nkg==
-X-Received: by 2002:a05:6000:2997:10b0:492:820d:1e with SMTP id ffacd0b85a97d-4d1e9b208d6mr13541974f8f.11.1796607368042;
-        Sun, 06 Dec 2026 17:36:08 -0800 (PST)
+        bh=dCZoGaGfsDUMeUwmvNQFdfVN3pkr1/AA/E+xBH4xdME=;
+        b=oxciXHWHtXnDfK7AjC6q5levrVQ2AG8n8RBVeGTy9KXpGaIuBuGMSGkAlS1oLA4lEX
+         wE20PaQXzpkCLgD39+ro1vBRe5UxjvMJeopyzACBhO67HVi4OGjm/UYQ11SSMSzM9QBl
+         NvmF/TylrNrBP1eoxVyn1p/FXN8c7AofYi8TOQwmyVnKLmjZ7T4ycRQadF852K1JAWCJ
+         jj5qxfnoRZmUPH/t13IFzAfBYnlhpiOKUQGAMz0oDEbKlm1z5Gfxhs6LeBj+M6qkfbjv
+         17xWv/pvTaAImBQewpg97SZSSe463ZuKyfzrNugRIdUtez2WrRTLbuXPXv0Ipp5R2zt/
+         V4Cw==
+X-Forwarded-Encrypted: i=1; AL+hErFkecjxc0A4FH9wY4uBD31hgWbQPYXGyhCAmWBneIOjKs3+4FwlPtjYoJOgZXEOUJfXzjgRYp1cxblW7GVjSIFR@lists.infradead.org
+X-Gm-Message-State: AB4q+uEZe87p8sCPoXjNICiGgqpHcglOb9SW1W2ZzaR8OdlwCrfQSww6
+	lZcLoTLVHxoda+NjCr5G6Pba++fVpwR6y0+v4t1RzBLFSgXoUPJzGLgv
+X-Gm-Gg: AZFdTZeV6abOBpoj1ra3ovz9g61RJ0ZoHpbnnCa1fHB/qRXASE4x/YgSya7O0FiTuT5
+	YXJn4/53PA/qc8AXyAJ5NhQ4tBflx+lV8IOaNiZ6dusiv4EduM44ca/MaueZtMk/sxoTpX9GG56
+	1vaC6u/ym5cAFPT2pIjuiYkyIrebJKtRoJzFRv+MvsxHFeIrSKnrJ8XG5mkCea+ogvWwbetUDjJ
+	rPEHLcWKjfBWhOyPHXAnrx6ABDB7hTUFeCuYd6I8N0c2XgvIyz3XKHPRWVa/bIMyTIliOgb7iKj
+	6Kuqs01ZZLi+Rh3x1iZkvduoazg3iqq/uJUM1x4R+H9dqZuhoi0ndVBpjdmpF9ZIWs6/xGtz8b+
+	Ol7+cFWXUpN8biuhuKNz3K8bF4C7UifTv5sVIihbrd4tk8fsCoo5F7KUylZ8bEmr2AeOKKx47yv
+	V6wrSYr6fcBcVsX2HI1WV2r8IaP1UCdR1JtB88lEyEH4pTrl1RNWIBwPopU49uf9dOo5c4SrDmQ
+	uFSX6EGUW9WOYwYYrAGTPANaM8YHVy0Z70ra9hBUOP3/Qqrxi7aRzQipS81s0ycae4Mf53MH9QO
+	vZoiYOszoPdYDfPR39Ee6dZp/5jnUPTz9vV9vxdOI5OrWvSH+B0AYRNr5a51T+RKWIS68r2Qljz
+	ftKQ5Va4ti4hhwAsSosmllmjaN8AibXwX6Ycd9io=
+X-Received: by 2002:a05:6000:4a08:b0:48e:bf0:30f with SMTP id ffacd0b85a97d-4d1ea1d6039mr17548095f8f.34.1796607372689;
+        Sun, 06 Dec 2026 17:36:12 -0800 (PST)
 Received: from Ansuel-XPS24 (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4d1723b8a92sm20367225f8f.19.2026.12.06.17.36.06
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4d1723b8a92sm20367225f8f.19.2026.12.06.17.36.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 17:36:07 -0800 (PST)
+        Sun, 06 Dec 2026 17:36:12 -0800 (PST)
 From: Christian Marangi <ansuelsmth@gmail.com>
 To: Andrew Lunn <andrew@lunn.ch>,
 	Vladimir Oltean <olteanv@gmail.com>,
@@ -94,9 +94,9 @@ To: Andrew Lunn <andrew@lunn.ch>,
 	netdev@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: [PATCH net-next v7 2/7] net: phy: mediatek: move MTK GE SoC registers define to dedicated header
-Date: Mon,  7 Dec 2026 02:35:30 +0100
-Message-ID: <20261207013537.329845-3-ansuelsmth@gmail.com>
+Subject: [PATCH net-next v7 4/7] net: phy: mediatek: split Airoha code to dedicated source
+Date: Mon,  7 Dec 2026 02:35:32 +0100
+Message-ID: <20261207013537.329845-5-ansuelsmth@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261207013537.329845-1-ansuelsmth@gmail.com>
 References: <20261207013537.329845-1-ansuelsmth@gmail.com>
@@ -104,8 +104,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_173611_984093_AF56D538 
-X-CRM114-Status: GOOD (  12.83  )
+X-CRM114-CacheID: sfid-20261206_173615_671121_68F9B574 
+X-CRM114-Status: GOOD (  29.06  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -121,771 +121,578 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UPPERCASE_50_75,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In preparation for support of special Software Calibration for Airoha
-PHY, move the MTK GE SoC registers define to a dedicated header.
+In preparation for Airoha PHYs software calibration support, split the
+Airoha code to dedicated source following Mediatek naming pattern of
+"ge-soc".
 
-This is to keep cleaner code and permit sharing these define in multiple
-source code.
+This is to tidy things up and not overload the mediatek driver of specific
+Airoha code and ship a bigger PHY kernel module with dead code.
 
-Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+Move the shared LEDs function to mtk-phy-lib to permit the split instead of
+duplicating the code.
+
+Also add myself as MAINTAINER of the now new airoha-ge-soc driver.
+
 Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
 ---
- MAINTAINERS                           |   1 +
- drivers/net/phy/mediatek/mtk-ge-soc.c | 349 +------------------------
- drivers/net/phy/mediatek/mtk-ge-soc.h | 357 ++++++++++++++++++++++++++
- 3 files changed, 359 insertions(+), 348 deletions(-)
- create mode 100644 drivers/net/phy/mediatek/mtk-ge-soc.h
+ MAINTAINERS                              |   8 ++
+ drivers/net/phy/mediatek/Kconfig         |  23 ++-
+ drivers/net/phy/mediatek/Makefile        |   1 +
+ drivers/net/phy/mediatek/airoha-ge-soc.c | 128 +++++++++++++++++
+ drivers/net/phy/mediatek/mtk-ge-soc.c    | 174 -----------------------
+ drivers/net/phy/mediatek/mtk-ge-soc.h    |   6 +-
+ drivers/net/phy/mediatek/mtk-phy-lib.c   |  72 ++++++++++
+ drivers/net/phy/mediatek/mtk.h           |  12 ++
+ 8 files changed, 240 insertions(+), 184 deletions(-)
+ create mode 100644 drivers/net/phy/mediatek/airoha-ge-soc.c
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 9336fa93ce38..2dea008b887f 100644
+index 2dea008b887f..f09e0bb72e2c 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -17053,6 +17053,7 @@ L:	netdev@vger.kernel.org
- S:	Maintained
- F:	drivers/net/phy/mediatek/mtk-2p5ge.c
- F:	drivers/net/phy/mediatek/mtk-ge-soc.c
-+F:	drivers/net/phy/mediatek/mtk-ge-soc.h
- F:	drivers/net/phy/mediatek/mtk-phy-lib.c
- F:	drivers/net/phy/mediatek/mtk-ge.c
- F:	drivers/net/phy/mediatek/mtk.h
+@@ -781,6 +781,14 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/net/airoha,en7581-eth.yaml
+ F:	drivers/net/ethernet/airoha/
+ 
++AIROHA ETHERNET PHY DRIVER
++M:	Christian Marangi <ansuelsmth@gmail.com>
++L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
++L:	linux-mediatek@lists.infradead.org (moderated for non-subscribers)
++L:	netdev@vger.kernel.org
++S:	Maintained
++F:	drivers/net/phy/mediatek/airoha-ge-soc.c
++
+ AIROHA PCIE PHY DRIVER
+ M:	Lorenzo Bianconi <lorenzo@kernel.org>
+ L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
+diff --git a/drivers/net/phy/mediatek/Kconfig b/drivers/net/phy/mediatek/Kconfig
+index 3b9cf82c0cb2..381a2790ddce 100644
+--- a/drivers/net/phy/mediatek/Kconfig
++++ b/drivers/net/phy/mediatek/Kconfig
+@@ -1,4 +1,18 @@
+ # SPDX-License-Identifier: GPL-2.0-only
++config AIROHA_GE_SOC_PHY
++	tristate "Airoha SoC Gigabit Ethernet PHYs"
++	depends on ARM64 || ECONET || COMPILE_TEST
++	depends on ARCH_AIROHA || ECONET || COMPILE_TEST
++	select MTK_NET_PHYLIB
++	select PHY_PACKAGE
++	help
++	  Supports Airoha SoC built-in Gigabit Ethernet PHYs.
++
++	  Include support for built-in Ethernet PHYs which are present in
++	  the AN7581 and AN7583 SoCs and of the EcoNet EN7528 SoC.
++	  These AN7581 and AN7583 SoC PHYs will dynamically calibrate during
++	  startup.
++
+ config MEDIATEK_2P5GE_PHY
+ 	tristate "MediaTek 2.5Gb Ethernet PHYs"
+ 	depends on (ARM64 && ARCH_MEDIATEK) || COMPILE_TEST
+@@ -32,9 +46,8 @@ config MEDIATEK_FE_SOC_PHY
+ 
+ config MEDIATEK_GE_SOC_PHY
+ 	tristate "MediaTek SoC Gigabit Ethernet PHYs"
+-	depends on ARM64 || ECONET || COMPILE_TEST
+-	depends on ARCH_AIROHA || (ARCH_MEDIATEK && NVMEM_MTK_EFUSE) || \
+-		   ECONET || COMPILE_TEST
++	depends on ARM64 || COMPILE_TEST
++	depends on (ARCH_MEDIATEK && NVMEM_MTK_EFUSE) || COMPILE_TEST
+ 	select MTK_NET_PHYLIB
+ 	select PHY_PACKAGE
+ 	help
+@@ -45,9 +58,5 @@ config MEDIATEK_GE_SOC_PHY
+ 	  present in the SoCs efuse and will dynamically calibrate VCM
+ 	  (common-mode voltage) during startup.
+ 
+-	  Also include support for the built-in Gigabit Ethernet PHYs of
+-	  the Airoha AN7581 and AN7583 SoCs and of the EcoNet EN7528 SoC,
+-	  which need no efuse calibration data.
+-
+ config MTK_NET_PHYLIB
+ 	tristate
+diff --git a/drivers/net/phy/mediatek/Makefile b/drivers/net/phy/mediatek/Makefile
+index 6f9cacf7f906..5594057f51d0 100644
+--- a/drivers/net/phy/mediatek/Makefile
++++ b/drivers/net/phy/mediatek/Makefile
+@@ -1,4 +1,5 @@
+ # SPDX-License-Identifier: GPL-2.0
++obj-$(CONFIG_AIROHA_GE_SOC_PHY)		+= airoha-ge-soc.o
+ obj-$(CONFIG_MEDIATEK_2P5GE_PHY)	+= mtk-2p5ge.o
+ obj-$(CONFIG_MEDIATEK_FE_SOC_PHY)	+= mtk-fe-soc.o
+ obj-$(CONFIG_MEDIATEK_GE_PHY)		+= mtk-ge.o
+diff --git a/drivers/net/phy/mediatek/airoha-ge-soc.c b/drivers/net/phy/mediatek/airoha-ge-soc.c
+new file mode 100644
+index 000000000000..21bc9de8352a
+--- /dev/null
++++ b/drivers/net/phy/mediatek/airoha-ge-soc.c
+@@ -0,0 +1,128 @@
++// SPDX-License-Identifier: GPL-2.0+
++#include <linux/pinctrl/consumer.h>
++#include <linux/phy.h>
++
++#include "mtk.h"
++#include "mtk-ge-soc.h"
++
++#define AIROHA_PHY_MAX_LEDS			2
++
++static int an7581_phy_probe(struct phy_device *phydev)
++{
++	struct mtk_socphy_priv *priv;
++	struct pinctrl *pinctrl;
++
++	/* Toggle pinctrl to enable PHY LED */
++	pinctrl = devm_pinctrl_get_select(&phydev->mdio.dev, "gbe-led");
++	if (IS_ERR(pinctrl))
++		dev_err(&phydev->mdio.bus->dev,
++			"Failed to setup PHY LED pinctrl\n");
++
++	priv = devm_kzalloc_obj(&phydev->mdio.dev, *priv);
++	if (!priv)
++		return -ENOMEM;
++
++	phydev->priv = priv;
++
++	return 0;
++}
++
++static int an7581_phy_led_polarity_set(struct phy_device *phydev, int index,
++				       unsigned long modes)
++{
++	u16 val = 0;
++	u32 mode;
++
++	if (index >= AIROHA_PHY_MAX_LEDS)
++		return -EINVAL;
++
++	for_each_set_bit(mode, &modes, __PHY_LED_MODES_NUM) {
++		switch (mode) {
++		case PHY_LED_ACTIVE_LOW:
++			val = MTK_PHY_LED_ON_POLARITY;
++			break;
++		case PHY_LED_ACTIVE_HIGH:
++			break;
++		default:
++			return -EINVAL;
++		}
++	}
++
++	return phy_modify_mmd(phydev, MDIO_MMD_VEND2, index ?
++			      MTK_PHY_LED1_ON_CTRL : MTK_PHY_LED0_ON_CTRL,
++			      MTK_PHY_LED_ON_POLARITY, val);
++}
++
++static int an7583_phy_config_init(struct phy_device *phydev)
++{
++	/* BMCR_PDOWN is enabled by default */
++	return phy_clear_bits(phydev, MII_BMCR, BMCR_PDOWN);
++}
++
++static int en7528_phy_config_init(struct phy_device *phydev)
++{
++	/* The LED controller of the EN7528 powers up with its external
++	 * control disabled, leaving the LED pins dark regardless of what is
++	 * programmed into the LED control registers. Hand the pins over to
++	 * the LED control registers the same way the air_en8811h driver
++	 * does; the mode field of this register is already set out of reset.
++	 */
++	return phy_set_bits_mmd(phydev, MDIO_MMD_VEND2, MTK_PHY_LED_BCR,
++				MTK_PHY_LED_BCR_CLK_EN |
++				MTK_PHY_LED_BCR_EXT_CTRL);
++}
++
++static struct phy_driver mtk_socphy_driver[] = {
++	{
++		PHY_ID_MATCH_EXACT(AIROHA_GPHY_ID_EN7528),
++		.name		= "EcoNet EN7528 PHY",
++		.config_init	= en7528_phy_config_init,
++		.probe		= an7581_phy_probe,
++		.led_blink_set	= mt798x_phy_led_blink_set,
++		.led_brightness_set = mt798x_phy_led_brightness_set,
++		.led_hw_is_supported = mt798x_phy_led_hw_is_supported,
++		.led_hw_control_set = mt798x_phy_led_hw_control_set,
++		.led_hw_control_get = mt798x_phy_led_hw_control_get,
++		.led_polarity_set = an7581_phy_led_polarity_set,
++	},
++	{
++		PHY_ID_MATCH_EXACT(AIROHA_GPHY_ID_AN7581),
++		.name		= "Airoha AN7581 PHY",
++		.config_intr	= genphy_no_config_intr,
++		.handle_interrupt = genphy_handle_interrupt_no_ack,
++		.probe		= an7581_phy_probe,
++		.led_blink_set	= mt798x_phy_led_blink_set,
++		.led_brightness_set = mt798x_phy_led_brightness_set,
++		.led_hw_is_supported = mt798x_phy_led_hw_is_supported,
++		.led_hw_control_set = mt798x_phy_led_hw_control_set,
++		.led_hw_control_get = mt798x_phy_led_hw_control_get,
++		.led_polarity_set = an7581_phy_led_polarity_set,
++	},
++	{
++		PHY_ID_MATCH_EXACT(AIROHA_GPHY_ID_AN7583),
++		.name		= "Airoha AN7583 PHY",
++		.config_init	= an7583_phy_config_init,
++		.probe		= an7581_phy_probe,
++		.led_blink_set	= mt798x_phy_led_blink_set,
++		.led_brightness_set = mt798x_phy_led_brightness_set,
++		.led_hw_is_supported = mt798x_phy_led_hw_is_supported,
++		.led_hw_control_set = mt798x_phy_led_hw_control_set,
++		.led_hw_control_get = mt798x_phy_led_hw_control_get,
++		.led_polarity_set = an7581_phy_led_polarity_set,
++	},
++};
++
++module_phy_driver(mtk_socphy_driver);
++
++static const struct mdio_device_id __maybe_unused airoha_socphy_tbl[] = {
++	{ PHY_ID_MATCH_EXACT(AIROHA_GPHY_ID_EN7528) },
++	{ PHY_ID_MATCH_EXACT(AIROHA_GPHY_ID_AN7581) },
++	{ PHY_ID_MATCH_EXACT(AIROHA_GPHY_ID_AN7583) },
++	{ }
++};
++
++MODULE_DESCRIPTION("Airoha SoC Gigabit Ethernet PHY driver");
++MODULE_AUTHOR("Christian Marangi <ansuelsmth@gmail.com>");
++MODULE_LICENSE("GPL");
++
++MODULE_DEVICE_TABLE(mdio, airoha_socphy_tbl);
 diff --git a/drivers/net/phy/mediatek/mtk-ge-soc.c b/drivers/net/phy/mediatek/mtk-ge-soc.c
-index 9ba2a812c52e..072edc5c4ddb 100644
+index 072edc5c4ddb..47a431873e06 100644
 --- a/drivers/net/phy/mediatek/mtk-ge-soc.c
 +++ b/drivers/net/phy/mediatek/mtk-ge-soc.c
-@@ -11,331 +11,10 @@
- 
- #include "../phylib.h"
+@@ -13,8 +13,6 @@
  #include "mtk.h"
-+#include "mtk-ge-soc.h"
+ #include "mtk-ge-soc.h"
  
- #define MTK_PHY_MAX_LEDS			2
- 
--#define MTK_GPHY_ID_MT7981			0x03a29461
--#define MTK_GPHY_ID_MT7988			0x03a29481
--#define MTK_GPHY_ID_EN7528			0x03a29491
--#define MTK_GPHY_ID_AN7581			0x03a294c1
--#define MTK_GPHY_ID_AN7583			0xc0ff0420
--
--#define MTK_EXT_PAGE_ACCESS			0x1f
--#define MTK_PHY_PAGE_STANDARD			0x0000
--#define MTK_PHY_PAGE_EXTENDED_3			0x0003
--
--#define MTK_PHY_LPI_REG_14			0x14
--#define MTK_PHY_LPI_WAKE_TIMER_1000_MASK	GENMASK(8, 0)
--
--#define MTK_PHY_LPI_REG_1c			0x1c
--#define MTK_PHY_SMI_DET_ON_THRESH_MASK		GENMASK(13, 8)
--
--#define MTK_PHY_PAGE_EXTENDED_2A30		0x2a30
--
--/* Registers on Token Ring debug nodes */
--/* ch_addr = 0x0, node_addr = 0x7, data_addr = 0x15 */
--/* NormMseLoThresh */
--#define NORMAL_MSE_LO_THRESH_MASK		GENMASK(15, 8)
--
--/* ch_addr = 0x0, node_addr = 0xf, data_addr = 0x3c */
--/* RemAckCntLimitCtrl */
--#define REMOTE_ACK_COUNT_LIMIT_CTRL_MASK	GENMASK(2, 1)
--
--/* ch_addr = 0x1, node_addr = 0xd, data_addr = 0x20 */
--/* VcoSlicerThreshBitsHigh */
--#define VCO_SLICER_THRESH_HIGH_MASK		GENMASK(23, 0)
--
--/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x0 */
--/* DfeTailEnableVgaThresh1000 */
--#define DFE_TAIL_EANBLE_VGA_TRHESH_1000		GENMASK(5, 1)
--
--/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x1 */
--/* MrvlTrFix100Kp */
--#define MRVL_TR_FIX_100KP_MASK			GENMASK(22, 20)
--/* MrvlTrFix100Kf */
--#define MRVL_TR_FIX_100KF_MASK			GENMASK(19, 17)
--/* MrvlTrFix1000Kp */
--#define MRVL_TR_FIX_1000KP_MASK			GENMASK(16, 14)
--/* MrvlTrFix1000Kf */
--#define MRVL_TR_FIX_1000KF_MASK			GENMASK(13, 11)
--
--/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x12 */
--/* VgaDecRate */
--#define VGA_DECIMATION_RATE_MASK		GENMASK(8, 5)
--
--/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x17 */
--/* SlvDSPreadyTime */
--#define SLAVE_DSP_READY_TIME_MASK		GENMASK(22, 15)
--/* MasDSPreadyTime */
--#define MASTER_DSP_READY_TIME_MASK		GENMASK(14, 7)
--
--/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x18 */
--/* EnabRandUpdTrig */
--#define ENABLE_RANDOM_UPDOWN_COUNTER_TRIGGER	BIT(8)
--
--/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x20 */
--/* ResetSyncOffset */
--#define RESET_SYNC_OFFSET_MASK			GENMASK(11, 8)
--
--/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x0 */
--/* FfeUpdGainForceVal */
--#define FFE_UPDATE_GAIN_FORCE_VAL_MASK		GENMASK(9, 7)
--/* FfeUpdGainForce */
--#define FFE_UPDATE_GAIN_FORCE			BIT(6)
--
--/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x3 */
--/* TrFreeze */
--#define TR_FREEZE_MASK				GENMASK(11, 0)
--
--/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x6 */
--/* SS: Steady-state, KP: Proportional Gain */
--/* SSTrKp100 */
--#define SS_TR_KP100_MASK			GENMASK(21, 19)
--/* SSTrKf100 */
--#define SS_TR_KF100_MASK			GENMASK(18, 16)
--/* SSTrKp1000Mas */
--#define SS_TR_KP1000_MASTER_MASK		GENMASK(15, 13)
--/* SSTrKf1000Mas */
--#define SS_TR_KF1000_MASTER_MASK		GENMASK(12, 10)
--/* SSTrKp1000Slv */
--#define SS_TR_KP1000_SLAVE_MASK			GENMASK(9, 7)
--/* SSTrKf1000Slv */
--#define SS_TR_KF1000_SLAVE_MASK			GENMASK(6, 4)
--
--/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x8 */
--/* clear this bit if wanna select from AFE */
--/* Regsigdet_sel_1000 */
--#define EEE1000_SELECT_SIGNAL_DETECTION_FROM_DFE	BIT(4)
--
--/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0xd */
--/* RegEEE_st2TrKf1000 */
--#define EEE1000_STAGE2_TR_KF_MASK		GENMASK(13, 11)
--
--/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0xf */
--/* RegEEE_slv_waketr_timer_tar */
--#define SLAVE_WAKETR_TIMER_MASK			GENMASK(20, 11)
--/* RegEEE_slv_remtx_timer_tar */
--#define SLAVE_REMTX_TIMER_MASK			GENMASK(10, 1)
--
--/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x10 */
--/* RegEEE_slv_wake_int_timer_tar */
--#define SLAVE_WAKEINT_TIMER_MASK		GENMASK(10, 1)
--
--/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x14 */
--/* RegEEE_trfreeze_timer2 */
--#define TR_FREEZE_TIMER2_MASK			GENMASK(9, 0)
--
--/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x1c */
--/* RegEEE100Stg1_tar */
--#define EEE100_LPSYNC_STAGE1_UPDATE_TIMER_MASK	GENMASK(8, 0)
--
--/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x25 */
--/* REGEEE_wake_slv_tr_wait_dfesigdet_en */
--#define WAKE_SLAVE_TR_WAIT_DFE_DETECTION_EN	BIT(11)
--
--#define ANALOG_INTERNAL_OPERATION_MAX_US	20
--#define TXRESERVE_MIN				0
--#define TXRESERVE_MAX				7
--
--#define MTK_PHY_ANARG_RG			0x10
--#define   MTK_PHY_TCLKOFFSET_MASK		GENMASK(12, 8)
--
--/* Registers on MDIO_MMD_VEND1 */
--#define MTK_PHY_TXVLD_DA_RG			0x12
--#define   MTK_PHY_DA_TX_I2MPB_A_GBE_MASK	GENMASK(15, 10)
--#define   MTK_PHY_DA_TX_I2MPB_A_TBT_MASK	GENMASK(5, 0)
--
--#define MTK_PHY_TX_I2MPB_TEST_MODE_A2		0x16
--#define   MTK_PHY_DA_TX_I2MPB_A_HBT_MASK	GENMASK(15, 10)
--#define   MTK_PHY_DA_TX_I2MPB_A_TST_MASK	GENMASK(5, 0)
--
--#define MTK_PHY_TX_I2MPB_TEST_MODE_B1		0x17
--#define   MTK_PHY_DA_TX_I2MPB_B_GBE_MASK	GENMASK(13, 8)
--#define   MTK_PHY_DA_TX_I2MPB_B_TBT_MASK	GENMASK(5, 0)
--
--#define MTK_PHY_TX_I2MPB_TEST_MODE_B2		0x18
--#define   MTK_PHY_DA_TX_I2MPB_B_HBT_MASK	GENMASK(13, 8)
--#define   MTK_PHY_DA_TX_I2MPB_B_TST_MASK	GENMASK(5, 0)
--
--#define MTK_PHY_TX_I2MPB_TEST_MODE_C1		0x19
--#define   MTK_PHY_DA_TX_I2MPB_C_GBE_MASK	GENMASK(13, 8)
--#define   MTK_PHY_DA_TX_I2MPB_C_TBT_MASK	GENMASK(5, 0)
--
--#define MTK_PHY_TX_I2MPB_TEST_MODE_C2		0x20
--#define   MTK_PHY_DA_TX_I2MPB_C_HBT_MASK	GENMASK(13, 8)
--#define   MTK_PHY_DA_TX_I2MPB_C_TST_MASK	GENMASK(5, 0)
--
--#define MTK_PHY_TX_I2MPB_TEST_MODE_D1		0x21
--#define   MTK_PHY_DA_TX_I2MPB_D_GBE_MASK	GENMASK(13, 8)
--#define   MTK_PHY_DA_TX_I2MPB_D_TBT_MASK	GENMASK(5, 0)
--
--#define MTK_PHY_TX_I2MPB_TEST_MODE_D2		0x22
--#define   MTK_PHY_DA_TX_I2MPB_D_HBT_MASK	GENMASK(13, 8)
--#define   MTK_PHY_DA_TX_I2MPB_D_TST_MASK	GENMASK(5, 0)
--
--#define MTK_PHY_RXADC_CTRL_RG7			0xc6
--#define   MTK_PHY_DA_AD_BUF_BIAS_LP_MASK	GENMASK(9, 8)
--
--#define MTK_PHY_RXADC_CTRL_RG9			0xc8
--#define   MTK_PHY_DA_RX_PSBN_TBT_MASK		GENMASK(14, 12)
--#define   MTK_PHY_DA_RX_PSBN_HBT_MASK		GENMASK(10, 8)
--#define   MTK_PHY_DA_RX_PSBN_GBE_MASK		GENMASK(6, 4)
--#define   MTK_PHY_DA_RX_PSBN_LP_MASK		GENMASK(2, 0)
--
--#define MTK_PHY_LDO_OUTPUT_V			0xd7
--
--#define MTK_PHY_RG_ANA_CAL_RG0			0xdb
--#define   MTK_PHY_RG_CAL_CKINV			BIT(12)
--#define   MTK_PHY_RG_ANA_CALEN			BIT(8)
--#define   MTK_PHY_RG_ZCALEN_A			BIT(0)
--
--#define MTK_PHY_RG_ANA_CAL_RG1			0xdc
--#define   MTK_PHY_RG_ZCALEN_B			BIT(12)
--#define   MTK_PHY_RG_ZCALEN_C			BIT(8)
--#define   MTK_PHY_RG_ZCALEN_D			BIT(4)
--#define   MTK_PHY_RG_TXVOS_CALEN		BIT(0)
--
--#define MTK_PHY_RG_ANA_CAL_RG5			0xe0
--#define   MTK_PHY_RG_REXT_TRIM_MASK		GENMASK(13, 8)
--
--#define MTK_PHY_RG_TX_FILTER			0xfe
--
--#define MTK_PHY_RG_LPI_PCS_DSP_CTRL_REG120	0x120
--#define   MTK_PHY_LPI_SIG_EN_LO_THRESH1000_MASK	GENMASK(12, 8)
--#define   MTK_PHY_LPI_SIG_EN_HI_THRESH1000_MASK	GENMASK(4, 0)
--
--#define MTK_PHY_RG_LPI_PCS_DSP_CTRL_REG122	0x122
--#define   MTK_PHY_LPI_NORM_MSE_HI_THRESH1000_MASK	GENMASK(7, 0)
--
--#define MTK_PHY_RG_TESTMUX_ADC_CTRL		0x144
--#define   MTK_PHY_RG_TXEN_DIG_MASK		GENMASK(5, 5)
--
--#define MTK_PHY_RG_CR_TX_AMP_OFFSET_A_B		0x172
--#define   MTK_PHY_CR_TX_AMP_OFFSET_A_MASK	GENMASK(13, 8)
--#define   MTK_PHY_CR_TX_AMP_OFFSET_B_MASK	GENMASK(6, 0)
--
--#define MTK_PHY_RG_CR_TX_AMP_OFFSET_C_D		0x173
--#define   MTK_PHY_CR_TX_AMP_OFFSET_C_MASK	GENMASK(13, 8)
--#define   MTK_PHY_CR_TX_AMP_OFFSET_D_MASK	GENMASK(6, 0)
--
--#define MTK_PHY_RG_AD_CAL_COMP			0x17a
--#define   MTK_PHY_AD_CAL_COMP_OUT_MASK		GENMASK(8, 8)
--
--#define MTK_PHY_RG_AD_CAL_CLK			0x17b
--#define   MTK_PHY_DA_CAL_CLK			BIT(0)
--
--#define MTK_PHY_RG_AD_CALIN			0x17c
--#define   MTK_PHY_DA_CALIN_FLAG			BIT(0)
--
--#define MTK_PHY_RG_DASN_DAC_IN0_A		0x17d
--#define   MTK_PHY_DASN_DAC_IN0_A_MASK		GENMASK(9, 0)
--
--#define MTK_PHY_RG_DASN_DAC_IN0_B		0x17e
--#define   MTK_PHY_DASN_DAC_IN0_B_MASK		GENMASK(9, 0)
--
--#define MTK_PHY_RG_DASN_DAC_IN0_C		0x17f
--#define   MTK_PHY_DASN_DAC_IN0_C_MASK		GENMASK(9, 0)
--
--#define MTK_PHY_RG_DASN_DAC_IN0_D		0x180
--#define   MTK_PHY_DASN_DAC_IN0_D_MASK		GENMASK(9, 0)
--
--#define MTK_PHY_RG_DASN_DAC_IN1_A		0x181
--#define   MTK_PHY_DASN_DAC_IN1_A_MASK		GENMASK(9, 0)
--
--#define MTK_PHY_RG_DASN_DAC_IN1_B		0x182
--#define   MTK_PHY_DASN_DAC_IN1_B_MASK		GENMASK(9, 0)
--
--#define MTK_PHY_RG_DASN_DAC_IN1_C		0x183
--#define   MTK_PHY_DASN_DAC_IN1_C_MASK		GENMASK(9, 0)
--
--#define MTK_PHY_RG_DASN_DAC_IN1_D		0x184
--#define   MTK_PHY_DASN_DAC_IN1_D_MASK		GENMASK(9, 0)
--
--#define MTK_PHY_RG_DEV1E_REG19b			0x19b
--#define   MTK_PHY_BYPASS_DSP_LPI_READY		BIT(8)
--
--#define MTK_PHY_RG_LP_IIR2_K1_L			0x22a
--#define MTK_PHY_RG_LP_IIR2_K1_U			0x22b
--#define MTK_PHY_RG_LP_IIR2_K2_L			0x22c
--#define MTK_PHY_RG_LP_IIR2_K2_U			0x22d
--#define MTK_PHY_RG_LP_IIR2_K3_L			0x22e
--#define MTK_PHY_RG_LP_IIR2_K3_U			0x22f
--#define MTK_PHY_RG_LP_IIR2_K4_L			0x230
--#define MTK_PHY_RG_LP_IIR2_K4_U			0x231
--#define MTK_PHY_RG_LP_IIR2_K5_L			0x232
--#define MTK_PHY_RG_LP_IIR2_K5_U			0x233
--
--#define MTK_PHY_RG_DEV1E_REG234			0x234
--#define   MTK_PHY_TR_OPEN_LOOP_EN_MASK		GENMASK(0, 0)
--#define   MTK_PHY_LPF_X_AVERAGE_MASK		GENMASK(7, 4)
--#define   MTK_PHY_TR_LP_IIR_EEE_EN		BIT(12)
--
--#define MTK_PHY_RG_LPF_CNT_VAL			0x235
--
--#define MTK_PHY_RG_DEV1E_REG238			0x238
--#define   MTK_PHY_LPI_SLV_SEND_TX_TIMER_MASK	GENMASK(8, 0)
--#define   MTK_PHY_LPI_SLV_SEND_TX_EN		BIT(12)
--
--#define MTK_PHY_RG_DEV1E_REG239			0x239
--#define   MTK_PHY_LPI_SEND_LOC_TIMER_MASK	GENMASK(8, 0)
--#define   MTK_PHY_LPI_TXPCS_LOC_RCV		BIT(12)
--
--#define MTK_PHY_RG_DEV1E_REG27C			0x27c
--#define   MTK_PHY_VGASTATE_FFE_THR_ST1_MASK	GENMASK(12, 8)
--#define MTK_PHY_RG_DEV1E_REG27D			0x27d
--#define   MTK_PHY_VGASTATE_FFE_THR_ST2_MASK	GENMASK(4, 0)
--
--#define MTK_PHY_RG_DEV1E_REG2C7			0x2c7
--#define   MTK_PHY_MAX_GAIN_MASK			GENMASK(4, 0)
--#define   MTK_PHY_MIN_GAIN_MASK			GENMASK(12, 8)
--
--#define MTK_PHY_RG_DEV1E_REG2D1			0x2d1
--#define   MTK_PHY_VCO_SLICER_THRESH_BITS_HIGH_EEE_MASK	GENMASK(7, 0)
--#define   MTK_PHY_LPI_SKIP_SD_SLV_TR		BIT(8)
--#define   MTK_PHY_LPI_TR_READY			BIT(9)
--#define   MTK_PHY_LPI_VCO_EEE_STG0_EN		BIT(10)
--
--#define MTK_PHY_RG_DEV1E_REG323			0x323
--#define   MTK_PHY_EEE_WAKE_MAS_INT_DC		BIT(0)
--#define   MTK_PHY_EEE_WAKE_SLV_INT_DC		BIT(4)
--
--#define MTK_PHY_RG_DEV1E_REG324			0x324
--#define   MTK_PHY_SMI_DETCNT_MAX_MASK		GENMASK(5, 0)
--#define   MTK_PHY_SMI_DET_MAX_EN		BIT(8)
--
--#define MTK_PHY_RG_DEV1E_REG326			0x326
--#define   MTK_PHY_LPI_MODE_SD_ON		BIT(0)
--#define   MTK_PHY_RESET_RANDUPD_CNT		BIT(1)
--#define   MTK_PHY_TREC_UPDATE_ENAB_CLR		BIT(2)
--#define   MTK_PHY_LPI_QUIT_WAIT_DFE_SIG_DET_OFF	BIT(4)
--#define   MTK_PHY_TR_READY_SKIP_AFE_WAKEUP	BIT(5)
--
--#define MTK_PHY_LDO_PUMP_EN_PAIRAB		0x502
--#define MTK_PHY_LDO_PUMP_EN_PAIRCD		0x503
--
--#define MTK_PHY_DA_TX_R50_PAIR_A		0x53d
--#define MTK_PHY_DA_TX_R50_PAIR_B		0x53e
--#define MTK_PHY_DA_TX_R50_PAIR_C		0x53f
--#define MTK_PHY_DA_TX_R50_PAIR_D		0x540
--
--/* Registers on MDIO_MMD_VEND2 */
--#define MTK_PHY_LED1_DEFAULT_POLARITIES		BIT(1)
--
--/* LED basic control register, part of the same LED block as the LED0/LED1
-- * control registers above. The air_en8811h driver describes the same
-- * register as AIR_PHY_LED_BCR.
-- */
--#define MTK_PHY_LED_BCR				0x21
--#define   MTK_PHY_LED_BCR_CLK_EN		BIT(3)
--#define   MTK_PHY_LED_BCR_EXT_CTRL		BIT(15)
--
--#define MTK_PHY_RG_BG_RASEL			0x115
--#define   MTK_PHY_RG_BG_RASEL_MASK		GENMASK(2, 0)
--
--/* 'boottrap' register reflecting the configuration of the 4 PHY LEDs */
--#define RG_GPIO_MISC_TPBANK0			0x6f0
--#define   RG_GPIO_MISC_TPBANK0_BOOTMODE		GENMASK(11, 8)
+-#define MTK_PHY_MAX_LEDS			2
 -
  /* These macro privides efuse parsing for internal phy. */
  #define EFS_DA_TX_I2MPB_A(x)			(((x) >> 0) & GENMASK(5, 0))
  #define EFS_DA_TX_I2MPB_B(x)			(((x) >> 6) & GENMASK(5, 0))
-@@ -355,32 +34,6 @@
- #define EFS_RG_BG_RASEL(x)			(((x) >> 4) & GENMASK(2, 0))
- #define EFS_RG_REXT_TRIM(x)			(((x) >> 7) & GENMASK(5, 0))
+@@ -877,73 +875,6 @@ static int mt798x_phy_config_init(struct phy_device *phydev)
+ 	return mt798x_phy_calibration(phydev);
+ }
  
--enum {
--	NO_PAIR,
--	PAIR_A,
--	PAIR_B,
--	PAIR_C,
--	PAIR_D,
+-static int mt798x_phy_led_blink_set(struct phy_device *phydev, u8 index,
+-				    unsigned long *delay_on,
+-				    unsigned long *delay_off)
+-{
+-	bool blinking = false;
+-	int err;
+-
+-	err = mtk_phy_led_num_dly_cfg(index, delay_on, delay_off, &blinking);
+-	if (err < 0)
+-		return err;
+-
+-	err = mtk_phy_hw_led_blink_set(phydev, index, blinking);
+-	if (err)
+-		return err;
+-
+-	return mtk_phy_hw_led_on_set(phydev, index, MTK_GPHY_LED_ON_MASK,
+-				     false);
+-}
+-
+-static int mt798x_phy_led_brightness_set(struct phy_device *phydev,
+-					 u8 index, enum led_brightness value)
+-{
+-	int err;
+-
+-	err = mtk_phy_hw_led_blink_set(phydev, index, false);
+-	if (err)
+-		return err;
+-
+-	return mtk_phy_hw_led_on_set(phydev, index, MTK_GPHY_LED_ON_MASK,
+-				     (value != LED_OFF));
+-}
+-
+-static const unsigned long supported_triggers =
+-	BIT(TRIGGER_NETDEV_FULL_DUPLEX) |
+-	BIT(TRIGGER_NETDEV_HALF_DUPLEX) |
+-	BIT(TRIGGER_NETDEV_LINK)        |
+-	BIT(TRIGGER_NETDEV_LINK_10)     |
+-	BIT(TRIGGER_NETDEV_LINK_100)    |
+-	BIT(TRIGGER_NETDEV_LINK_1000)   |
+-	BIT(TRIGGER_NETDEV_RX)          |
+-	BIT(TRIGGER_NETDEV_TX);
+-
+-static int mt798x_phy_led_hw_is_supported(struct phy_device *phydev, u8 index,
+-					  unsigned long rules)
+-{
+-	return mtk_phy_led_hw_is_supported(phydev, index, rules,
+-					   supported_triggers);
+-}
+-
+-static int mt798x_phy_led_hw_control_get(struct phy_device *phydev, u8 index,
+-					 unsigned long *rules)
+-{
+-	return mtk_phy_led_hw_ctrl_get(phydev, index, rules,
+-				       MTK_GPHY_LED_ON_SET,
+-				       MTK_GPHY_LED_RX_BLINK_SET,
+-				       MTK_GPHY_LED_TX_BLINK_SET);
 -};
 -
--enum calibration_mode {
--	EFUSE_K,
--	SW_K
+-static int mt798x_phy_led_hw_control_set(struct phy_device *phydev, u8 index,
+-					 unsigned long rules)
+-{
+-	return mtk_phy_led_hw_ctrl_set(phydev, index, rules,
+-				       MTK_GPHY_LED_ON_SET,
+-				       MTK_GPHY_LED_RX_BLINK_SET,
+-				       MTK_GPHY_LED_TX_BLINK_SET);
 -};
 -
--enum CAL_ITEM {
--	REXT,
--	TX_OFFSET,
--	TX_AMP,
--	TX_R50,
--	TX_VCM
--};
+ static bool mt7988_phy_led_get_polarity(struct phy_device *phydev, int led_num)
+ {
+ 	struct mtk_socphy_shared *priv = phy_package_get_priv(phydev);
+@@ -1079,71 +1010,6 @@ static int mt7981_phy_probe(struct phy_device *phydev)
+ 	return mt798x_phy_calibration(phydev);
+ }
+ 
+-static int an7581_phy_probe(struct phy_device *phydev)
+-{
+-	struct mtk_socphy_priv *priv;
+-	struct pinctrl *pinctrl;
 -
--enum CAL_MODE {
--	EFUSE_M,
--	SW_M
--};
+-	/* Toggle pinctrl to enable PHY LED */
+-	pinctrl = devm_pinctrl_get_select(&phydev->mdio.dev, "gbe-led");
+-	if (IS_ERR(pinctrl))
+-		dev_err(&phydev->mdio.bus->dev,
+-			"Failed to setup PHY LED pinctrl\n");
 -
- struct mtk_socphy_shared {
- 	u32			boottrap;
- 	struct mtk_socphy_priv	priv[4];
+-	priv = devm_kzalloc_obj(&phydev->mdio.dev, *priv);
+-	if (!priv)
+-		return -ENOMEM;
+-
+-	phydev->priv = priv;
+-
+-	return 0;
+-}
+-
+-static int an7581_phy_led_polarity_set(struct phy_device *phydev, int index,
+-				       unsigned long modes)
+-{
+-	u16 val = 0;
+-	u32 mode;
+-
+-	if (index >= MTK_PHY_MAX_LEDS)
+-		return -EINVAL;
+-
+-	for_each_set_bit(mode, &modes, __PHY_LED_MODES_NUM) {
+-		switch (mode) {
+-		case PHY_LED_ACTIVE_LOW:
+-			val = MTK_PHY_LED_ON_POLARITY;
+-			break;
+-		case PHY_LED_ACTIVE_HIGH:
+-			break;
+-		default:
+-			return -EINVAL;
+-		}
+-	}
+-
+-	return phy_modify_mmd(phydev, MDIO_MMD_VEND2, index ?
+-			      MTK_PHY_LED1_ON_CTRL : MTK_PHY_LED0_ON_CTRL,
+-			      MTK_PHY_LED_ON_POLARITY, val);
+-}
+-
+-static int an7583_phy_config_init(struct phy_device *phydev)
+-{
+-	/* BMCR_PDOWN is enabled by default */
+-	return phy_clear_bits(phydev, MII_BMCR, BMCR_PDOWN);
+-}
+-
+-static int en7528_phy_config_init(struct phy_device *phydev)
+-{
+-	/* The LED controller of the EN7528 powers up with its external
+-	 * control disabled, leaving the LED pins dark regardless of what is
+-	 * programmed into the LED control registers. Hand the pins over to
+-	 * the LED control registers the same way the air_en8811h driver
+-	 * does; the mode field of this register is already set out of reset.
+-	 */
+-	return phy_set_bits_mmd(phydev, MDIO_MMD_VEND2, MTK_PHY_LED_BCR,
+-				MTK_PHY_LED_BCR_CLK_EN |
+-				MTK_PHY_LED_BCR_EXT_CTRL);
+-}
+-
+ static struct phy_driver mtk_socphy_driver[] = {
+ 	{
+ 		PHY_ID_MATCH_EXACT(MTK_GPHY_ID_MT7981),
+@@ -1179,43 +1045,6 @@ static struct phy_driver mtk_socphy_driver[] = {
+ 		.led_hw_control_set = mt798x_phy_led_hw_control_set,
+ 		.led_hw_control_get = mt798x_phy_led_hw_control_get,
+ 	},
+-	{
+-		PHY_ID_MATCH_EXACT(MTK_GPHY_ID_EN7528),
+-		.name		= "EcoNet EN7528 PHY",
+-		.config_init	= en7528_phy_config_init,
+-		.probe		= an7581_phy_probe,
+-		.led_blink_set	= mt798x_phy_led_blink_set,
+-		.led_brightness_set = mt798x_phy_led_brightness_set,
+-		.led_hw_is_supported = mt798x_phy_led_hw_is_supported,
+-		.led_hw_control_set = mt798x_phy_led_hw_control_set,
+-		.led_hw_control_get = mt798x_phy_led_hw_control_get,
+-		.led_polarity_set = an7581_phy_led_polarity_set,
+-	},
+-	{
+-		PHY_ID_MATCH_EXACT(MTK_GPHY_ID_AN7581),
+-		.name		= "Airoha AN7581 PHY",
+-		.config_intr	= genphy_no_config_intr,
+-		.handle_interrupt = genphy_handle_interrupt_no_ack,
+-		.probe		= an7581_phy_probe,
+-		.led_blink_set	= mt798x_phy_led_blink_set,
+-		.led_brightness_set = mt798x_phy_led_brightness_set,
+-		.led_hw_is_supported = mt798x_phy_led_hw_is_supported,
+-		.led_hw_control_set = mt798x_phy_led_hw_control_set,
+-		.led_hw_control_get = mt798x_phy_led_hw_control_get,
+-		.led_polarity_set = an7581_phy_led_polarity_set,
+-	},
+-	{
+-		PHY_ID_MATCH_EXACT(MTK_GPHY_ID_AN7583),
+-		.name		= "Airoha AN7583 PHY",
+-		.config_init	= an7583_phy_config_init,
+-		.probe		= an7581_phy_probe,
+-		.led_blink_set	= mt798x_phy_led_blink_set,
+-		.led_brightness_set = mt798x_phy_led_brightness_set,
+-		.led_hw_is_supported = mt798x_phy_led_hw_is_supported,
+-		.led_hw_control_set = mt798x_phy_led_hw_control_set,
+-		.led_hw_control_get = mt798x_phy_led_hw_control_get,
+-		.led_polarity_set = an7581_phy_led_polarity_set,
+-	},
+ };
+ 
+ module_phy_driver(mtk_socphy_driver);
+@@ -1223,9 +1052,6 @@ module_phy_driver(mtk_socphy_driver);
+ static const struct mdio_device_id __maybe_unused mtk_socphy_tbl[] = {
+ 	{ PHY_ID_MATCH_EXACT(MTK_GPHY_ID_MT7981) },
+ 	{ PHY_ID_MATCH_EXACT(MTK_GPHY_ID_MT7988) },
+-	{ PHY_ID_MATCH_EXACT(MTK_GPHY_ID_EN7528) },
+-	{ PHY_ID_MATCH_EXACT(MTK_GPHY_ID_AN7581) },
+-	{ PHY_ID_MATCH_EXACT(MTK_GPHY_ID_AN7583) },
+ 	{ }
+ };
+ 
 diff --git a/drivers/net/phy/mediatek/mtk-ge-soc.h b/drivers/net/phy/mediatek/mtk-ge-soc.h
-new file mode 100644
-index 000000000000..008efd148a2c
---- /dev/null
+index 008efd148a2c..bcc4d0a435ef 100644
+--- a/drivers/net/phy/mediatek/mtk-ge-soc.h
 +++ b/drivers/net/phy/mediatek/mtk-ge-soc.h
-@@ -0,0 +1,357 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+
-+#ifndef _MTK_GE_SOC_H_
-+#define _MTK_GE_SOC_H_
-+
-+#include <linux/bitfield.h>
-+
-+#define MTK_GPHY_ID_MT7981			0x03a29461
-+#define MTK_GPHY_ID_MT7988			0x03a29481
-+#define MTK_GPHY_ID_EN7528			0x03a29491
-+#define MTK_GPHY_ID_AN7581			0x03a294c1
-+#define MTK_GPHY_ID_AN7583			0xc0ff0420
-+
-+#define MTK_EXT_PAGE_ACCESS			0x1f
-+#define MTK_PHY_PAGE_STANDARD			0x0000
-+#define MTK_PHY_PAGE_EXTENDED_3			0x0003
-+
-+#define MTK_PHY_LPI_REG_14			0x14
-+#define MTK_PHY_LPI_WAKE_TIMER_1000_MASK	GENMASK(8, 0)
-+
-+#define MTK_PHY_LPI_REG_1c			0x1c
-+#define MTK_PHY_SMI_DET_ON_THRESH_MASK		GENMASK(13, 8)
-+
-+#define MTK_PHY_PAGE_EXTENDED_2A30		0x2a30
-+
-+/* Registers on Token Ring debug nodes */
-+/* ch_addr = 0x0, node_addr = 0x7, data_addr = 0x15 */
-+/* NormMseLoThresh */
-+#define NORMAL_MSE_LO_THRESH_MASK		GENMASK(15, 8)
-+
-+/* ch_addr = 0x0, node_addr = 0xf, data_addr = 0x3c */
-+/* RemAckCntLimitCtrl */
-+#define REMOTE_ACK_COUNT_LIMIT_CTRL_MASK	GENMASK(2, 1)
-+
-+/* ch_addr = 0x1, node_addr = 0xd, data_addr = 0x20 */
-+/* VcoSlicerThreshBitsHigh */
-+#define VCO_SLICER_THRESH_HIGH_MASK		GENMASK(23, 0)
-+
-+/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x0 */
-+/* DfeTailEnableVgaThresh1000 */
-+#define DFE_TAIL_EANBLE_VGA_TRHESH_1000		GENMASK(5, 1)
-+
-+/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x1 */
-+/* MrvlTrFix100Kp */
-+#define MRVL_TR_FIX_100KP_MASK			GENMASK(22, 20)
-+/* MrvlTrFix100Kf */
-+#define MRVL_TR_FIX_100KF_MASK			GENMASK(19, 17)
-+/* MrvlTrFix1000Kp */
-+#define MRVL_TR_FIX_1000KP_MASK			GENMASK(16, 14)
-+/* MrvlTrFix1000Kf */
-+#define MRVL_TR_FIX_1000KF_MASK			GENMASK(13, 11)
-+
-+/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x12 */
-+/* VgaDecRate */
-+#define VGA_DECIMATION_RATE_MASK		GENMASK(8, 5)
-+
-+/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x17 */
-+/* SlvDSPreadyTime */
-+#define SLAVE_DSP_READY_TIME_MASK		GENMASK(22, 15)
-+/* MasDSPreadyTime */
-+#define MASTER_DSP_READY_TIME_MASK		GENMASK(14, 7)
-+
-+/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x18 */
-+/* EnabRandUpdTrig */
-+#define ENABLE_RANDOM_UPDOWN_COUNTER_TRIGGER	BIT(8)
-+
-+/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x20 */
-+/* ResetSyncOffset */
-+#define RESET_SYNC_OFFSET_MASK			GENMASK(11, 8)
-+
-+/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x0 */
-+/* FfeUpdGainForceVal */
-+#define FFE_UPDATE_GAIN_FORCE_VAL_MASK		GENMASK(9, 7)
-+/* FfeUpdGainForce */
-+#define FFE_UPDATE_GAIN_FORCE			BIT(6)
-+
-+/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x3 */
-+/* TrFreeze */
-+#define TR_FREEZE_MASK				GENMASK(11, 0)
-+
-+/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x6 */
-+/* SS: Steady-state, KP: Proportional Gain */
-+/* SSTrKp100 */
-+#define SS_TR_KP100_MASK			GENMASK(21, 19)
-+/* SSTrKf100 */
-+#define SS_TR_KF100_MASK			GENMASK(18, 16)
-+/* SSTrKp1000Mas */
-+#define SS_TR_KP1000_MASTER_MASK		GENMASK(15, 13)
-+/* SSTrKf1000Mas */
-+#define SS_TR_KF1000_MASTER_MASK		GENMASK(12, 10)
-+/* SSTrKp1000Slv */
-+#define SS_TR_KP1000_SLAVE_MASK			GENMASK(9, 7)
-+/* SSTrKf1000Slv */
-+#define SS_TR_KF1000_SLAVE_MASK			GENMASK(6, 4)
-+
-+/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x8 */
-+/* clear this bit if wanna select from AFE */
-+/* Regsigdet_sel_1000 */
-+#define EEE1000_SELECT_SIGNAL_DETECTION_FROM_DFE	BIT(4)
-+
-+/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0xd */
-+/* RegEEE_st2TrKf1000 */
-+#define EEE1000_STAGE2_TR_KF_MASK		GENMASK(13, 11)
-+
-+/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0xf */
-+/* RegEEE_slv_waketr_timer_tar */
-+#define SLAVE_WAKETR_TIMER_MASK			GENMASK(20, 11)
-+/* RegEEE_slv_remtx_timer_tar */
-+#define SLAVE_REMTX_TIMER_MASK			GENMASK(10, 1)
-+
-+/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x10 */
-+/* RegEEE_slv_wake_int_timer_tar */
-+#define SLAVE_WAKEINT_TIMER_MASK		GENMASK(10, 1)
-+
-+/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x14 */
-+/* RegEEE_trfreeze_timer2 */
-+#define TR_FREEZE_TIMER2_MASK			GENMASK(9, 0)
-+
-+/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x1c */
-+/* RegEEE100Stg1_tar */
-+#define EEE100_LPSYNC_STAGE1_UPDATE_TIMER_MASK	GENMASK(8, 0)
-+
-+/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x25 */
-+/* REGEEE_wake_slv_tr_wait_dfesigdet_en */
-+#define WAKE_SLAVE_TR_WAIT_DFE_DETECTION_EN	BIT(11)
-+
-+#define ANALOG_INTERNAL_OPERATION_MAX_US	20
-+#define TXRESERVE_MIN				0
-+#define TXRESERVE_MAX				7
-+
-+#define MTK_PHY_ANARG_RG			0x10
-+#define   MTK_PHY_TCLKOFFSET_MASK		GENMASK(12, 8)
-+
-+/* Registers on MDIO_MMD_VEND1 */
-+#define MTK_PHY_TXVLD_DA_RG			0x12
-+#define   MTK_PHY_DA_TX_I2MPB_A_GBE_MASK	GENMASK(15, 10)
-+#define   MTK_PHY_DA_TX_I2MPB_A_TBT_MASK	GENMASK(5, 0)
-+
-+#define MTK_PHY_TX_I2MPB_TEST_MODE_A2		0x16
-+#define   MTK_PHY_DA_TX_I2MPB_A_HBT_MASK	GENMASK(15, 10)
-+#define   MTK_PHY_DA_TX_I2MPB_A_TST_MASK	GENMASK(5, 0)
-+
-+#define MTK_PHY_TX_I2MPB_TEST_MODE_B1		0x17
-+#define   MTK_PHY_DA_TX_I2MPB_B_GBE_MASK	GENMASK(13, 8)
-+#define   MTK_PHY_DA_TX_I2MPB_B_TBT_MASK	GENMASK(5, 0)
-+
-+#define MTK_PHY_TX_I2MPB_TEST_MODE_B2		0x18
-+#define   MTK_PHY_DA_TX_I2MPB_B_HBT_MASK	GENMASK(13, 8)
-+#define   MTK_PHY_DA_TX_I2MPB_B_TST_MASK	GENMASK(5, 0)
-+
-+#define MTK_PHY_TX_I2MPB_TEST_MODE_C1		0x19
-+#define   MTK_PHY_DA_TX_I2MPB_C_GBE_MASK	GENMASK(13, 8)
-+#define   MTK_PHY_DA_TX_I2MPB_C_TBT_MASK	GENMASK(5, 0)
-+
-+#define MTK_PHY_TX_I2MPB_TEST_MODE_C2		0x20
-+#define   MTK_PHY_DA_TX_I2MPB_C_HBT_MASK	GENMASK(13, 8)
-+#define   MTK_PHY_DA_TX_I2MPB_C_TST_MASK	GENMASK(5, 0)
-+
-+#define MTK_PHY_TX_I2MPB_TEST_MODE_D1		0x21
-+#define   MTK_PHY_DA_TX_I2MPB_D_GBE_MASK	GENMASK(13, 8)
-+#define   MTK_PHY_DA_TX_I2MPB_D_TBT_MASK	GENMASK(5, 0)
-+
-+#define MTK_PHY_TX_I2MPB_TEST_MODE_D2		0x22
-+#define   MTK_PHY_DA_TX_I2MPB_D_HBT_MASK	GENMASK(13, 8)
-+#define   MTK_PHY_DA_TX_I2MPB_D_TST_MASK	GENMASK(5, 0)
-+
-+#define MTK_PHY_RXADC_CTRL_RG7			0xc6
-+#define   MTK_PHY_DA_AD_BUF_BIAS_LP_MASK	GENMASK(9, 8)
-+
-+#define MTK_PHY_RXADC_CTRL_RG9			0xc8
-+#define   MTK_PHY_DA_RX_PSBN_TBT_MASK		GENMASK(14, 12)
-+#define   MTK_PHY_DA_RX_PSBN_HBT_MASK		GENMASK(10, 8)
-+#define   MTK_PHY_DA_RX_PSBN_GBE_MASK		GENMASK(6, 4)
-+#define   MTK_PHY_DA_RX_PSBN_LP_MASK		GENMASK(2, 0)
-+
-+#define MTK_PHY_LDO_OUTPUT_V			0xd7
-+
-+#define MTK_PHY_RG_ANA_CAL_RG0			0xdb
-+#define   MTK_PHY_RG_CAL_CKINV			BIT(12)
-+#define   MTK_PHY_RG_ANA_CALEN			BIT(8)
-+#define   MTK_PHY_RG_ZCALEN_A			BIT(0)
-+
-+#define MTK_PHY_RG_ANA_CAL_RG1			0xdc
-+#define   MTK_PHY_RG_ZCALEN_B			BIT(12)
-+#define   MTK_PHY_RG_ZCALEN_C			BIT(8)
-+#define   MTK_PHY_RG_ZCALEN_D			BIT(4)
-+#define   MTK_PHY_RG_TXVOS_CALEN		BIT(0)
-+
-+#define MTK_PHY_RG_ANA_CAL_RG5			0xe0
-+#define   MTK_PHY_RG_REXT_TRIM_MASK		GENMASK(13, 8)
-+
-+#define MTK_PHY_RG_TX_FILTER			0xfe
-+
-+#define MTK_PHY_RG_LPI_PCS_DSP_CTRL_REG120	0x120
-+#define   MTK_PHY_LPI_SIG_EN_LO_THRESH1000_MASK	GENMASK(12, 8)
-+#define   MTK_PHY_LPI_SIG_EN_HI_THRESH1000_MASK	GENMASK(4, 0)
-+
-+#define MTK_PHY_RG_LPI_PCS_DSP_CTRL_REG122	0x122
-+#define   MTK_PHY_LPI_NORM_MSE_HI_THRESH1000_MASK	GENMASK(7, 0)
-+
-+#define MTK_PHY_RG_TESTMUX_ADC_CTRL		0x144
-+#define   MTK_PHY_RG_TXEN_DIG_MASK		GENMASK(5, 5)
-+
-+#define MTK_PHY_RG_CR_TX_AMP_OFFSET_A_B		0x172
-+#define   MTK_PHY_CR_TX_AMP_OFFSET_A_MASK	GENMASK(13, 8)
-+#define   MTK_PHY_CR_TX_AMP_OFFSET_B_MASK	GENMASK(6, 0)
-+
-+#define MTK_PHY_RG_CR_TX_AMP_OFFSET_C_D		0x173
-+#define   MTK_PHY_CR_TX_AMP_OFFSET_C_MASK	GENMASK(13, 8)
-+#define   MTK_PHY_CR_TX_AMP_OFFSET_D_MASK	GENMASK(6, 0)
-+
-+#define MTK_PHY_RG_AD_CAL_COMP			0x17a
-+#define   MTK_PHY_AD_CAL_COMP_OUT_MASK		GENMASK(8, 8)
-+
-+#define MTK_PHY_RG_AD_CAL_CLK			0x17b
-+#define   MTK_PHY_DA_CAL_CLK			BIT(0)
-+
-+#define MTK_PHY_RG_AD_CALIN			0x17c
-+#define   MTK_PHY_DA_CALIN_FLAG			BIT(0)
-+
-+#define MTK_PHY_RG_DASN_DAC_IN0_A		0x17d
-+#define   MTK_PHY_DASN_DAC_IN0_A_MASK		GENMASK(9, 0)
-+
-+#define MTK_PHY_RG_DASN_DAC_IN0_B		0x17e
-+#define   MTK_PHY_DASN_DAC_IN0_B_MASK		GENMASK(9, 0)
-+
-+#define MTK_PHY_RG_DASN_DAC_IN0_C		0x17f
-+#define   MTK_PHY_DASN_DAC_IN0_C_MASK		GENMASK(9, 0)
-+
-+#define MTK_PHY_RG_DASN_DAC_IN0_D		0x180
-+#define   MTK_PHY_DASN_DAC_IN0_D_MASK		GENMASK(9, 0)
-+
-+#define MTK_PHY_RG_DASN_DAC_IN1_A		0x181
-+#define   MTK_PHY_DASN_DAC_IN1_A_MASK		GENMASK(9, 0)
-+
-+#define MTK_PHY_RG_DASN_DAC_IN1_B		0x182
-+#define   MTK_PHY_DASN_DAC_IN1_B_MASK		GENMASK(9, 0)
-+
-+#define MTK_PHY_RG_DASN_DAC_IN1_C		0x183
-+#define   MTK_PHY_DASN_DAC_IN1_C_MASK		GENMASK(9, 0)
-+
-+#define MTK_PHY_RG_DASN_DAC_IN1_D		0x184
-+#define   MTK_PHY_DASN_DAC_IN1_D_MASK		GENMASK(9, 0)
-+
-+#define MTK_PHY_RG_DEV1E_REG19b			0x19b
-+#define   MTK_PHY_BYPASS_DSP_LPI_READY		BIT(8)
-+
-+#define MTK_PHY_RG_LP_IIR2_K1_L			0x22a
-+#define MTK_PHY_RG_LP_IIR2_K1_U			0x22b
-+#define MTK_PHY_RG_LP_IIR2_K2_L			0x22c
-+#define MTK_PHY_RG_LP_IIR2_K2_U			0x22d
-+#define MTK_PHY_RG_LP_IIR2_K3_L			0x22e
-+#define MTK_PHY_RG_LP_IIR2_K3_U			0x22f
-+#define MTK_PHY_RG_LP_IIR2_K4_L			0x230
-+#define MTK_PHY_RG_LP_IIR2_K4_U			0x231
-+#define MTK_PHY_RG_LP_IIR2_K5_L			0x232
-+#define MTK_PHY_RG_LP_IIR2_K5_U			0x233
-+
-+#define MTK_PHY_RG_DEV1E_REG234			0x234
-+#define   MTK_PHY_TR_OPEN_LOOP_EN_MASK		GENMASK(0, 0)
-+#define   MTK_PHY_LPF_X_AVERAGE_MASK		GENMASK(7, 4)
-+#define   MTK_PHY_TR_LP_IIR_EEE_EN		BIT(12)
-+
-+#define MTK_PHY_RG_LPF_CNT_VAL			0x235
-+
-+#define MTK_PHY_RG_DEV1E_REG238			0x238
-+#define   MTK_PHY_LPI_SLV_SEND_TX_TIMER_MASK	GENMASK(8, 0)
-+#define   MTK_PHY_LPI_SLV_SEND_TX_EN		BIT(12)
-+
-+#define MTK_PHY_RG_DEV1E_REG239			0x239
-+#define   MTK_PHY_LPI_SEND_LOC_TIMER_MASK	GENMASK(8, 0)
-+#define   MTK_PHY_LPI_TXPCS_LOC_RCV		BIT(12)
-+
-+#define MTK_PHY_RG_DEV1E_REG27C			0x27c
-+#define   MTK_PHY_VGASTATE_FFE_THR_ST1_MASK	GENMASK(12, 8)
-+#define MTK_PHY_RG_DEV1E_REG27D			0x27d
-+#define   MTK_PHY_VGASTATE_FFE_THR_ST2_MASK	GENMASK(4, 0)
-+
-+#define MTK_PHY_RG_DEV1E_REG2C7			0x2c7
-+#define   MTK_PHY_MAX_GAIN_MASK			GENMASK(4, 0)
-+#define   MTK_PHY_MIN_GAIN_MASK			GENMASK(12, 8)
-+
-+#define MTK_PHY_RG_DEV1E_REG2D1			0x2d1
-+#define   MTK_PHY_VCO_SLICER_THRESH_BITS_HIGH_EEE_MASK	GENMASK(7, 0)
-+#define   MTK_PHY_LPI_SKIP_SD_SLV_TR		BIT(8)
-+#define   MTK_PHY_LPI_TR_READY			BIT(9)
-+#define   MTK_PHY_LPI_VCO_EEE_STG0_EN		BIT(10)
-+
-+#define MTK_PHY_RG_DEV1E_REG323			0x323
-+#define   MTK_PHY_EEE_WAKE_MAS_INT_DC		BIT(0)
-+#define   MTK_PHY_EEE_WAKE_SLV_INT_DC		BIT(4)
-+
-+#define MTK_PHY_RG_DEV1E_REG324			0x324
-+#define   MTK_PHY_SMI_DETCNT_MAX_MASK		GENMASK(5, 0)
-+#define   MTK_PHY_SMI_DET_MAX_EN		BIT(8)
-+
-+#define MTK_PHY_RG_DEV1E_REG326			0x326
-+#define   MTK_PHY_LPI_MODE_SD_ON		BIT(0)
-+#define   MTK_PHY_RESET_RANDUPD_CNT		BIT(1)
-+#define   MTK_PHY_TREC_UPDATE_ENAB_CLR		BIT(2)
-+#define   MTK_PHY_LPI_QUIT_WAIT_DFE_SIG_DET_OFF	BIT(4)
-+#define   MTK_PHY_TR_READY_SKIP_AFE_WAKEUP	BIT(5)
-+
-+#define MTK_PHY_LDO_PUMP_EN_PAIRAB		0x502
-+#define MTK_PHY_LDO_PUMP_EN_PAIRCD		0x503
-+
-+#define MTK_PHY_DA_TX_R50_PAIR_A		0x53d
-+#define MTK_PHY_DA_TX_R50_PAIR_B		0x53e
-+#define MTK_PHY_DA_TX_R50_PAIR_C		0x53f
-+#define MTK_PHY_DA_TX_R50_PAIR_D		0x540
-+
-+/* Registers on MDIO_MMD_VEND2 */
-+#define MTK_PHY_LED1_DEFAULT_POLARITIES		BIT(1)
-+
-+/* LED basic control register, part of the same LED block as the LED0/LED1
-+ * control registers above. The air_en8811h driver describes the same
-+ * register as AIR_PHY_LED_BCR.
-+ */
-+#define MTK_PHY_LED_BCR				0x21
-+#define   MTK_PHY_LED_BCR_CLK_EN		BIT(3)
-+#define   MTK_PHY_LED_BCR_EXT_CTRL		BIT(15)
-+
-+#define MTK_PHY_RG_BG_RASEL			0x115
-+#define   MTK_PHY_RG_BG_RASEL_MASK		GENMASK(2, 0)
-+
-+/* 'boottrap' register reflecting the configuration of the 4 PHY LEDs */
-+#define RG_GPIO_MISC_TPBANK0			0x6f0
-+#define   RG_GPIO_MISC_TPBANK0_BOOTMODE		GENMASK(11, 8)
-+
-+enum CAL_ITEM {
-+	REXT,
-+	TX_OFFSET,
-+	TX_AMP,
-+	TX_R50,
-+	TX_VCM,
-+	RX_OFFSET,
+@@ -7,9 +7,9 @@
+ 
+ #define MTK_GPHY_ID_MT7981			0x03a29461
+ #define MTK_GPHY_ID_MT7988			0x03a29481
+-#define MTK_GPHY_ID_EN7528			0x03a29491
+-#define MTK_GPHY_ID_AN7581			0x03a294c1
+-#define MTK_GPHY_ID_AN7583			0xc0ff0420
++#define AIROHA_GPHY_ID_EN7528			0x03a29491
++#define AIROHA_GPHY_ID_AN7581			0x03a294c1
++#define AIROHA_GPHY_ID_AN7583			0xc0ff0420
+ 
+ #define MTK_EXT_PAGE_ACCESS			0x1f
+ #define MTK_PHY_PAGE_STANDARD			0x0000
+diff --git a/drivers/net/phy/mediatek/mtk-phy-lib.c b/drivers/net/phy/mediatek/mtk-phy-lib.c
+index 3e4fb899a85b..dc4abd95d73f 100644
+--- a/drivers/net/phy/mediatek/mtk-phy-lib.c
++++ b/drivers/net/phy/mediatek/mtk-phy-lib.c
+@@ -339,6 +339,78 @@ void mtk_phy_leds_state_init(struct phy_device *phydev)
+ }
+ EXPORT_SYMBOL_GPL(mtk_phy_leds_state_init);
+ 
++int mt798x_phy_led_blink_set(struct phy_device *phydev, u8 index,
++			     unsigned long *delay_on,
++			     unsigned long *delay_off)
++{
++	bool blinking = false;
++	int err;
++
++	err = mtk_phy_led_num_dly_cfg(index, delay_on, delay_off, &blinking);
++	if (err < 0)
++		return err;
++
++	err = mtk_phy_hw_led_blink_set(phydev, index, blinking);
++	if (err)
++		return err;
++
++	return mtk_phy_hw_led_on_set(phydev, index, MTK_GPHY_LED_ON_MASK,
++				     false);
++}
++EXPORT_SYMBOL_GPL(mt798x_phy_led_blink_set);
++
++int mt798x_phy_led_brightness_set(struct phy_device *phydev,
++				  u8 index, enum led_brightness value)
++{
++	int err;
++
++	err = mtk_phy_hw_led_blink_set(phydev, index, false);
++	if (err)
++		return err;
++
++	return mtk_phy_hw_led_on_set(phydev, index, MTK_GPHY_LED_ON_MASK,
++				     (value != LED_OFF));
++}
++EXPORT_SYMBOL_GPL(mt798x_phy_led_brightness_set);
++
++static const unsigned long supported_triggers =
++	BIT(TRIGGER_NETDEV_FULL_DUPLEX) |
++	BIT(TRIGGER_NETDEV_HALF_DUPLEX) |
++	BIT(TRIGGER_NETDEV_LINK)        |
++	BIT(TRIGGER_NETDEV_LINK_10)     |
++	BIT(TRIGGER_NETDEV_LINK_100)    |
++	BIT(TRIGGER_NETDEV_LINK_1000)   |
++	BIT(TRIGGER_NETDEV_RX)          |
++	BIT(TRIGGER_NETDEV_TX);
++
++int mt798x_phy_led_hw_is_supported(struct phy_device *phydev, u8 index,
++				   unsigned long rules)
++{
++	return mtk_phy_led_hw_is_supported(phydev, index, rules,
++					   supported_triggers);
++}
++EXPORT_SYMBOL_GPL(mt798x_phy_led_hw_is_supported);
++
++int mt798x_phy_led_hw_control_get(struct phy_device *phydev, u8 index,
++				  unsigned long *rules)
++{
++	return mtk_phy_led_hw_ctrl_get(phydev, index, rules,
++				       MTK_GPHY_LED_ON_SET,
++				       MTK_GPHY_LED_RX_BLINK_SET,
++				       MTK_GPHY_LED_TX_BLINK_SET);
 +};
++EXPORT_SYMBOL_GPL(mt798x_phy_led_hw_control_get);
 +
-+enum {
-+	NO_PAIR,
-+	PAIR_A,
-+	PAIR_B,
-+	PAIR_C,
-+	PAIR_D,
++int mt798x_phy_led_hw_control_set(struct phy_device *phydev, u8 index,
++				  unsigned long rules)
++{
++	return mtk_phy_led_hw_ctrl_set(phydev, index, rules,
++				       MTK_GPHY_LED_ON_SET,
++				       MTK_GPHY_LED_RX_BLINK_SET,
++				       MTK_GPHY_LED_TX_BLINK_SET);
 +};
++EXPORT_SYMBOL_GPL(mt798x_phy_led_hw_control_set);
 +
-+enum calibration_mode {
-+	EFUSE_K,
-+	SW_K
-+};
+ MODULE_DESCRIPTION("MediaTek Ethernet PHY driver common");
+ MODULE_AUTHOR("Sky Huang <SkyLake.Huang@mediatek.com>");
+ MODULE_AUTHOR("Daniel Golle <daniel@makrotopia.org>");
+diff --git a/drivers/net/phy/mediatek/mtk.h b/drivers/net/phy/mediatek/mtk.h
+index 3565e39b96a8..bc46646a95fd 100644
+--- a/drivers/net/phy/mediatek/mtk.h
++++ b/drivers/net/phy/mediatek/mtk.h
+@@ -103,4 +103,16 @@ int mtk_phy_hw_led_blink_set(struct phy_device *phydev, u8 index,
+ 			     bool blinking);
+ void mtk_phy_leds_state_init(struct phy_device *phydev);
+ 
++int mt798x_phy_led_blink_set(struct phy_device *phydev, u8 index,
++			     unsigned long *delay_on,
++			     unsigned long *delay_off);
++int mt798x_phy_led_brightness_set(struct phy_device *phydev,
++				  u8 index, enum led_brightness value);
++int mt798x_phy_led_hw_is_supported(struct phy_device *phydev, u8 index,
++				   unsigned long rules);
++int mt798x_phy_led_hw_control_get(struct phy_device *phydev, u8 index,
++				  unsigned long *rules);
++int mt798x_phy_led_hw_control_set(struct phy_device *phydev, u8 index,
++				  unsigned long rules);
 +
-+enum CAL_MODE {
-+	EFUSE_M,
-+	SW_M
-+};
-+
-+#endif /* _MTK_GE_SOC_H_ */
+ #endif /* _MTK_EPHY_H_ */
 -- 
 2.55.0
 
