@@ -2,108 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C8E7606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 21:58:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97920606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 21:58:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CxEcUaxa;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwjo6HIv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bzvjWNGh;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IxoKAG53
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=/mpxPWZe7v7P65k879mj/m87X7E/32LRiAlBo/l0QN4=; b=CxEcUaxaHC5ejz8ONoVLPz3VVo
-	8fRCag0kqvFGwVuajA1GobF3NNK2sN3vNtpSk/FK3aTiXEOrSc19q45406k4K3hKB/GMwSauV0yRf
-	zjj0j3c+iv6s7BSnafWBRHZg2c6kHwmG6KdoJqjYXalPbYrhU25jgR2Lr0uTgQDgWYVDPrBVUIQOa
-	ZVlKbUDBxxSByplOO5v3LJBabBOFYqnlKWbTsTKOssDkBnwMDIfriudMn/07LbGiGHzXG9P1/mNyn
-	gFrNsKCA784+jOrPYOJpA2GGNrtHQbeMdY+zsFfpeidG9ms5DgEhXQEztrzBlj2cDRJEDpa0GkkV6
-	cCLkdaPw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=PjgdzdXk2Jjvx0PK+NojWk/2mQtWysJF0hmX9S8KL3k=; b=bzvjWNGhh5usbt
+	fQNGhumIM9Ln5XdOe01bjgZp+HNilCjKytPvHCaJB0U8jq5REfrhB6za8+5MJdQ6la8fSSTJnjzMm
+	Zzxm9LiD27iP58GUbdoKAfg6CQcC+yVTYs8RupR/rt2B/83Ay0MYjEW+5s9f6McooNxOh8Ea+Oggq
+	T1EKoBUQcbVTNyVtVcsaIyowWvpcBoH2wHKHf227B1YW0E1uiqVTY1I956Dm3pvRIxqvPZI7Fa80G
+	AZDxMj3x0fYH8fINoEJhXtKZ+Y/uE2PhRB04csPsZOy3PBKKKaeLKT9bY/AmmOz43m6h7608fHWRN
+	j3vMIrtakbyNeykdWZgg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagie-00000007YMZ-255u;
-	Mon, 07 Dec 2026 21:58:00 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xagjJ-00000007YnJ-2Njt;
+	Mon, 07 Dec 2026 21:58:41 +0000
+Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xagid-00000007YLd-1Qre;
-	Mon, 07 Dec 2026 21:57:59 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B72FF41536;
-	Mon,  7 Dec 2026 21:57:58 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796680678;
-	b=JKdL9+xrKhJiD8CbHAPNAE4+aAyz85m+WHWvdnLJ9mF/pQT5HV97zkB3yc21C2yZlsZB
-	 Rr9V+cWWb2mRkTlgTT+IYbsYBRy6lH+TD/6wbD3I8ol6u3Iia4wNG/RXZefUeOJAD9eqZ
-	 aikXhwqBwnjcHkfr9GasGDI4qDoxqjdosS6zaiwgq1d/FoWgF5FGZD8wdjzBJbIv26CfC
-	 Q1lQ0poBCuem82OiYeK/zqJwqhaTkYD5jGiICo8LLADPw0h8UsNqFv5+xoEM0feVrgTLa
-	 XKxkYq1zSyFlywrhPBh/yv1hxv9pLfZWgYdqZj5YnHoJUjCBjScgpOJ1Mhcz3mUkqjw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796680678;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=/mpxPWZe7v7P65k879mj/m87X7E/32LRiAlBo/l0QN4=;
-	b=LC4rQgDwUKUc5vYX9xvDVHYpDYeSfruzN9tW0j3EJuUg8EoKbLXyXXsp49tYCjam1ck5
-	 y+FnbD9Z0UfRv89YOPHuFzB8fppaLVZsdQdKUHEAHX3kVzK9oM5GhjATMpkrpIxXXvqy6
-	 PGMwdXFQMO1bYfNk/RQ5GxGUVJIzx4w7M0HiRWzkoaY0QomPm55YLIl1ZK+mCasgYuRzr
-	 SdJWXzjtMlj7VpbqtQBP7pYCLbyVazaIvLzIu/dKrDV4bwodxWAd5JNfaEu7orhuTNufO
-	 KvJCQApxjHBFU0Ssxn5CweEGa31dBufm3kBAlqRSsoXF61rrOabRcQOeUGOMB6QUbmg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1E8531F00936;
-	Mon,  7 Dec 2026 21:57:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796680678;
-	bh=/mpxPWZe7v7P65k879mj/m87X7E/32LRiAlBo/l0QN4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=fwjo6HIvRGtLcYxogxoL+ATIyFVQsQY1fadmpqoXR5RVVXLyl+LqmXAF1IjgFYsiE
-	 qPcHZ12wMPRW6SMFZpTVKfMnlvTPhJEkROAtILzI5IAJKiRGFm9qRWQC6Ly2ylP3lo
-	 Lw/rBsvrYL0CnM8mnqrRpllsIr2tGJF+7lEpdKV4TERzL2VUbu0jamI4kiIeZbwVuf
-	 RVOE14/WHLCBSbIVhwTaOd4sVnFqT6QzS1MkwPs/zpo0XpDCN6pL/NVBdSpwAJjYJu
-	 qWu3IbyB6sNUPPvn9kwOeAt//6AsNnSZhS21ugCdmoykLT1m2syvgFMr4Ip2+/PVpB
-	 opO16EBKD43YA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6977850F38;
-	Mon,  7 Dec 2026 21:57:57 +0000 (UTC)
-From: Joachim Eastwood via B4 Relay <devnull+joachim.eastwood.gmail.com@kernel.org>
-Subject: [PATCH v3 0/2] arm64: dts: rockchip: fix hdmi on
- rk3588-h96-max-v58
-Date: Mon, 07 Dec 2026 22:57:14 +0100
-Message-Id: <20261207-dw-hdmi-qp-bridge_attach-v3-0-088dda295def@gmail.com>
+	id 1xagj7-00000007YjK-3IwC
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 07 Dec 2026 21:58:37 +0000
+Received: by mail-wr1-x436.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso2682553f8f.2
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 13:58:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796680708; x=1797285508; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PjgdzdXk2Jjvx0PK+NojWk/2mQtWysJF0hmX9S8KL3k=;
+        b=IxoKAG53wkM9h/QzHo9Qy7vZiVxb9RjHIzBFFcqMyivMRV+t+wN95d5xHzX36Eud92
+         RwEBDhDHG0gbHJL20Six/tHYdDA6pTrbsVETYLySlLhtVEbtC4HhmT7u/eQdSQV2MOQp
+         LvVl94YiM0MxA/SX6IJiZZ5jeK3yet1iLXu0+gc+bYaDetoUbvWN3iGcjCb8Nawczsd0
+         Of5iHnPl9bObteyYvgWGBbd/oFOYpXj0JWKeXT3DcTU+HuP7m9ZGDDiowNV23sTd0Aut
+         lTlHjkee9W0NRrNTiDNWTxS8U3jKD95nUU9hqzdUPQrBcL/EUeszspcUtS1C/CLrqua6
+         tUAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796680708; x=1797285508;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PjgdzdXk2Jjvx0PK+NojWk/2mQtWysJF0hmX9S8KL3k=;
+        b=KByoKbzqw82y6FVo4nHPsFr29vCRYcP3WvAIgynnGXll0n52cJZThhUp08XGlGlr5+
+         gv98C9REhnRfP72ATr2wU7eF0r7NL4U15adcXHyMZr0qmF6+dYsGsEuyp+lKKaYFrIkC
+         jUh2cTn4TtK+1xPk2nqXVPajbqdetwoxcGCkDlrbO3W9V1lwEmw5DKPysBgthv0HDR6y
+         DaTBu+tmQhuGVVHp/L2B8SM2J1nU58KGHFUARbjdgGIiv/gXPIEW1BWgTHQwUBk+wb6m
+         5EsOfOE354xu/taaN9TYk4RJcOdz+LvBs3VVX75iBYjkSWrxe/ILTke+TjdUolMZuAIJ
+         41Dg==
+X-Forwarded-Encrypted: i=1; AL+hErH+FefZ6lC7lkQVX9x8X+BiWTqcKoJSsxQRfTdppYBnj6YsgeuD0ASYzahFQYrNhVVyILaq80LCWlfMOcZnjMES@lists.infradead.org
+X-Gm-Message-State: AB4q+uGimsgnxRcTgfCO8014wYgRikcYp/C+qyiS9UhmfL/tteUl04bN
+	MdrFvKT01WGWawDLEFFyuDVOd2nprv78OBQi2XZFTAmm5fx4VgXYxSKw
+X-Gm-Gg: AZFdTZd/dZXknjIp56NIAhX61O7YwyzdIsRqKqfNSCE2d2ks8Wtco+I5YJB6dTbAr8m
+	NWhQfWFPap2zf3wjXeQCS+oojtLH8g1LiqF/4gATSm6Vo4V/G0iGC38kvQvPhixylLnRTQBkwvJ
+	UxMp37PwqhbKkGZA5R0uO2Ya6C5la88ozdHB9Rt336J/60bSb1sIH1xs4JdQnvwmMinpis5WXpF
+	qJVEmCpu5R+7GPlPoNqmr5ozVCf+dc/CZ7SUeDkbaKmW3q8/7xBKi4iA0ijnZ8TiEPngyTdO8jq
+	YoXz5ZhEpMrbQMQFKs0AR9NzFF25B6EvNkCHcbnKgRbZpLxfTBzPljFoKWks4BmIBM9UWDzMd6D
+	NBXOL7C+nr2tLpkBJ5QJ8QhXhraIDiUe/20Ong1nB5Onjj3vWSNF2GpOKvqIuAZexMd2Y3hoJ+w
+	bwvFi8lBgwOFLcUMK3hy4AAiJ6DNtMvD+Lkv99+2e59yzHJRAjaqgMzFUNHf0oK88UkijAMmYZo
+	ni1vR4MDAKyWbtIb3mG+D+LbYgPVYK+KcSwBVMftuGquk/62bDsxWViawcfRLrKR5VKMTRew9xL
+	h1yCtbLaQIAzMtGFfQjt+Rgm9A==
+X-Received: by 2002:a05:6000:4541:b0:4a6:ad0e:6cd4 with SMTP id ffacd0b85a97d-4d1ec44a416mr16953848f8f.48.1796680707804;
+        Mon, 07 Dec 2026 13:58:27 -0800 (PST)
+Received: from localhost ([2a02:8071:50c4:a7a0:969:aa02:c198:7d11])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174d08d42sm25803014f8f.55.2026.12.07.13.58.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 13:58:27 -0800 (PST)
+From: Wadim Mueller <wafgo01@gmail.com>
+To: Conor Dooley <conor@kernel.org>
+Cc: netdev@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jie Feng <hjf3108@gmail.com>,
+	William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+	Russell King <linux@armlinux.org.uk>,
+	bcm-kernel-feedback-list@broadcom.com,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v2 1/2] dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
+Date: Mon,  7 Dec 2026 22:58:22 +0100
+Message-ID: <20261207215823.61045-1-wafgo01@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261207-sagging-clarify-6be52e1684f7@spud>
+References: <20261206193516.136771-1-wafgo01@gmail.com> <20261206193516.136771-2-wafgo01@gmail.com> <20261207-sagging-clarify-6be52e1684f7@spud>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32Nyw6CMBBFf8V0bU3bQQFX/ocxprQDjJGHLaKG8
- O9SjNGNLk9y7zkD8+gIPdsuBuawJ09NPQEsF8yUui6Qk52YKaE2Uso1tzde2or4peWZI1vgUXe
- dNiXXYNIIdKQNAJvurcOc7rN6f3ixv2YnNF3whUVJvmvcY273MuzemeR3ppdccIRYpEpkJs5hV
- 1SazivTVCxkevURKSH/iNQk0kIYQAUiSZNv0TiOT4BE3j8bAQAA
-X-Change-ID: 20261115-dw-hdmi-qp-bridge_attach-a3c943a4ac33
-To: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Alexey Charkov <alchark@gmail.com>, 
- Viktor Oreshkin <imselfish@stek29.rocks>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, 
- Joachim Eastwood <joachim.eastwood@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796680676; l=1955;
- i=joachim.eastwood@gmail.com; s=20260701; h=from:subject:message-id;
- bh=L/p1sDIsOuTI/+MR82kdteTa2udLkWE2Urfy5SBlmYM=;
- b=M9zB8HIDupZfpmhEchOUXP2byzn8nRaI6dpZgJ7J4J3cdIb7jrTmZqazVe4mhY4Q7Et4MYAQl
- 3ADmXBLI6g5AgDgeUsQgljhaE7mitZbeUs2KbeB15GEj8o4wdX77PIl
-X-Developer-Key: i=joachim.eastwood@gmail.com; a=ed25519;
- pk=ZN/8xWtdYaSd5oEfloYSZ1a+/ri0n0VZqjlEeHlbXFU=
-X-Endpoint-Received: by B4 Relay for joachim.eastwood@gmail.com/20260701
- with auth_id=846
-X-Original-From: Joachim Eastwood <joachim.eastwood@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261207_135829_845131_8146DA33 
+X-CRM114-Status: GOOD (  14.88  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,65 +116,37 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: joachim.eastwood@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This patch series is an attempt to fix the broken HDMI out on the H96
-MAX V58 board. On this board the on-chip DDC controller doesn't manage
-to read the EDID with the default pinctrl settings on scl/sda pins. The
-root cause of this is not known.
+Hi Conor,
 
-It was noted in the original submission of H96 MAX V58 [1] that HDMI was
-untested but was assumed to be working. This is not the case.
+On Mon, Dec 07, 2026 at 08:20:25PM +0000, Conor Dooley wrote:
+> Not too keen on the familial compatible here, without any soc-specific
+> ones because it seems like they have different features depending on
+> device? At least, that's the only logic explanation I can come up with
+> for why the number of interrupts varies.
 
-Patch 1: Enable pull-ups on scl/sda HDMI pins to make EDID read work.
-Patch 2: Enable HDMI sound on the board.
+My wording was bad. BCM47622 is a real SoC, and BCM6755 is a variant of
+it with the same block (the Broadcom SDK builds the RT-AX56U as a 947622
+board). The number of interrupts does not vary, minItems: 2 was only
+because the driver uses two. v3 makes all 6 required.
 
-Tested on both an old Samsung TV and a more recent LG.
+> These descriptions are odd. Why are the inputs to this device named
+> after the output port for the controller? Why are they not named after
+> their functions, like I assume WoL is?
 
-Also note that there is no schematics for H96 MAX V58 so it's not
-possible to see where they screwed up the design. No other board in
-mainline require this type of workaround.
+They have no fixed function. SYSTEMPORT has an internal interrupt router
+and software selects which DMA events go to which INTRL2 output. Only
+WoL is fixed. In v3 I describe them as "interrupt router output N" and
+keep the intrl2-N names. Is this OK for you?
 
-Based on linux-rockchip v7.5-armsoc/dts64 branch.
-
-[1]: https://lore.kernel.org/all/20250108-rk3588-h96-max-v58-v2-0-522301b905d6@gmail.com/
-
-Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
----
-Changes in v3:
-- Drop DRM patches since its possible to use dw-hdmi-qp internal i2c.
-  Thanks to Viktor Oreshkin for figuring out this.
-- Add patch to enable pull-ups on scl/sda.
-- Link to v2: https://patch.msgid.link/20261201-dw-hdmi-qp-bridge_attach-v2-0-a00c3e230898@gmail.com
-
-Changes in v2:
-- Select DRM_DISPLAY_CONNECTOR in Kconfig to prevent a possible eternal
-  probe defer (Sashiko).
-- Rebased on drm misc next
-- Link to v1: https://patch.msgid.link/20261118-dw-hdmi-qp-bridge_attach-v1-0-e370920bc7f3@gmail.com
-
----
-Joachim Eastwood (2):
-      arm64: dts: rockchip: fix hdmi ddc on rk3588-h96-max-v58
-      arm64: dts: rockchip: enable hdmi sound on rk3588-h96-max-v58
-
- arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
----
-base-commit: e42edb4815efdd4bc402d99c409ae494d0f52c53
-change-id: 20261115-dw-hdmi-qp-bridge_attach-a3c943a4ac33
-
-Best regards,
---  
-Joachim Eastwood <joachim.eastwood@gmail.com>
-
-
+Thanks,
+Wadim
 
