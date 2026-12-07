@@ -2,176 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 488B1606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 12:50:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63FC1606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 12:51:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wjqatdxn;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=M02FCqrD;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZTABBCvG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qDSM7MUf;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=atNBbHgL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=VefGtCnqx0d/ZGhlftyzpfRWIbZL8vuODxlCPAUaIuo=; b=wjqatdxnts67ex
-	QkEZeG93QPl5wd5z7z9wMi0eYigAHRQj4DkvZoyplcNWuqvRTY6PD7t5F1sCuwyzzowz9ASa5z1v2
-	wJsiVMM13wluaa897YJtukPVTLXqFNkXyED7/G82Ah4hX4pFq3vxCqrnQ4DFTyd7gkrmoRu4O0ipe
-	o5fPJDaNN78RV/wgc/7DmTpTCOQV/befOKvc17GYwbH4yqZ2Ahe77bozh4fX4TvTlM7Vkt5Lh7ZEO
-	hzYwxXxyKgjNZZlteaI8QUcdAFYgMMO+RqbY0noqfFkxAK5SXVMzMi0vinDdrEBClKqoxonoTbCSZ
-	WXMep6gGHfcHNYvWDaSA==;
+	List-Owner; bh=/3LpeF+8lUQ/W9CJ7wLkr5XlRSGW5/haval7NXNg84c=; b=qDSM7MUfv2O8dL
+	VSlM7bVJsckn3TyqOlurHKP0kcqji+p0hXw89/kId+7DsXzsazDPc5hzmRS9++p1Bi5ZK7rMoQ037
+	+m86LxTSCTA0Iq4GKqs1d+pRXkmVYPOLWAj+5c2nDMsS0kafHCubR3uT+qvgBRrijuglh7ftWICKD
+	i2WFlMIkBzAKhE8zaiLLp5XBpkBNqvTeZGWi04k5cfR4JKMt0eBXgulfopF8LxrhQ7rlmCK5i7UMt
+	mjYT4dmGDaPfltU8mP+BGUYrQSCtL12kBrh0rO67VKKSWZ4asZYo/bCKc09VpiNC8WBsoVf7WuseO
+	USN9MxtenXKJl6S0Z6QA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYAp-00000005gom-18AV;
-	Mon, 07 Dec 2026 12:50:31 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xaYBM-00000005h6Y-1ulW;
+	Mon, 07 Dec 2026 12:51:04 +0000
+Received: from mail-pl1-x62b.google.com ([2607:f8b0:4864:20::62b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYAf-00000005gcL-0oh0
+	id 1xaYBK-00000005h5F-3Lm0
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 12:50:22 +0000
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AjPLD3090600
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 7 Dec 2026 12:50:13 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	VefGtCnqx0d/ZGhlftyzpfRWIbZL8vuODxlCPAUaIuo=; b=M02FCqrDr2n18+z1
-	0mqe4ZkcuovSqMlz9gPxNPoZ0X1sunCCwy6P0opBZEJzx2PCdfHYesC3JiLjz/DT
-	PJSCsYKjqkyByBl6o/5R1TbkR8PofPKjt9PCN1kz6LSO19GfMkGbA0O6EnUemJGU
-	NCRQPRss5ELuxETEqYE9iCDDW2io8nTTpOOHOkt6nrHgcRH+U1yldquLYsiNDXdc
-	ay8Xw3iLjsr8xwU4IUO2UtTCO79wdTwh2Y54C8cawjIbEAvW30SdLxTB98RKGMfZ
-	pvraNZ1thcHMMAnf5fJUEOSHI63zzbh+bHdHnZ1wM6Fn5N63Qy5qwqBVoKgPZ7cR
-	U3fVjg==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jduayggym-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 12:50:13 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55dc507006bso7053441cf.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 04:50:13 -0800 (PST)
+	Mon, 07 Dec 2026 12:51:04 +0000
+Received: by mail-pl1-x62b.google.com with SMTP id d9443c01a7336-2f01f296937so24186135ad.3
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 04:51:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796647813; x=1797252613; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VefGtCnqx0d/ZGhlftyzpfRWIbZL8vuODxlCPAUaIuo=;
-        b=ZTABBCvGMXUwlmQQwrQoyShh8zjL6YvISdhaMjiw66GLEnDif+Ib63Hhnpi392hclI
-         9kLzyP14z5KxsTDXgMAQMl4v60NGJ3RUVyHHNesOaiOxFW2zubqRS2cxuNSiZqOe/qXD
-         Qaw5cjmuGapJWi9TqoIorp217Lq4kE3KVVNUpiL1aCfbwQVJXECkRTbVjpo+G7sShhlz
-         kpK4cEM0I7mL0yCLccHv7JQRlCdtICsb//w5MgxnTe75afQOCxqL/18bEjDaWydEJPOq
-         X+U1Xei+1NfvBPlU2F8EKrjga2VNqX/5XUuA7AxuXvgI7XJSXB+t5yO33MjzatI1++ee
-         r7IA==
+        d=gmail.com; s=20260707; t=1796647860; x=1797252660; darn=lists.infradead.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/3LpeF+8lUQ/W9CJ7wLkr5XlRSGW5/haval7NXNg84c=;
+        b=atNBbHgLji5lbDOYClQIgOxO+avfS1IPKZSv2FVAGsIU6pLz/7GrekOAy7wedWGC0z
+         YUFBUr32FAcx7dvamCcnHPqOPV5q82fcEdOGhKbZbBTu42FQgNwjD9pz6cwdxMQCiBEz
+         x/70wor4SYLW6QQ6DLYoBoDA4R1Fom4gPSVsn+2zO663bqTggDPk/Klk/TZSgGSWSUIU
+         rDI2rIRQa5Qa2qCnYKvDu6hMnvnwjuLi2YFvMaB2pQb9Ly6LQpuJdZ3EKHx85orFAPWe
+         MoyDGZFhzDacpT5yb3lclfhs7NUs1rOsLHnQBmqZg5LxRt9O1ZV23P+NAylLiW5s+muU
+         72sw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796647813; x=1797252613;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VefGtCnqx0d/ZGhlftyzpfRWIbZL8vuODxlCPAUaIuo=;
-        b=uekN70ZEJvaz5RUhU5UXsqTmTJvFoJbs/gn6WSWJTSnzqWuISrwUCjo88cdITxKyhT
-         m3cYOXt9sAclebIyFpKtx7UtU8dHotpGP5xugdJDmNVZrhBZxlQH81hK51KkziYQxgRX
-         Iyk6yCVnVLOZSiniPDjnHdlWzn1nlbapVs/9C7sEoYsM+mgSCCiyfOyh/NJQG8z3Hnfi
-         JxVhHtJ1YKHq5gob1Lby6R+vT8TArPkaQTMsg4cTJbmOSAK3rUatcU841wE0gJnYrVo/
-         dcUu8wwcZfUSDg7ZeOgCBzASN/GJM9XZk+waHbxxC9DxF7x2D1cO4dKo367rF3wf0tr3
-         YbgA==
-X-Forwarded-Encrypted: i=1; AL+hErFyw6g+12DvOvXQq2BBFUaRuFgly7GqWQBhqGxhYeO2iavQIPAQgcQjdQCWrqCDnxQiGMVCYoRRLVwo+LNcplna@lists.infradead.org
-X-Gm-Message-State: APuU4Z/4AKYvy18z811B0kiaS9P3Uh2INIFoLrll0tZ13rK/528gx/MM
-	V+u3rDpUtImpKQ5tddbJpIHpdDLLCsqgrgXw6aKiXB7JUDbx9Z3bK6Hnj/HxFL0+AtfpW9sN21O
-	nEfDQLRfmSMR2Bue/Al+Wyb0RMsAGydqjB9p5FihMEyoY2tzCUSYvALQjsJayY5tJrPGVqCl0G6
-	YXxA==
-X-Gm-Gg: AZFdTZeO8y53tWPmDrLW6LO4VBz4nuKnrnCJNLKPnK6OiDUHn0LwXWBnvlAhBs0xjzA
-	tZSpJxA2+0+eBz+sSlOgftt8dtTRiHGUukJcqpTIpIGU5KYTGYdpfDwR4x3C79CdVMPVnh/U65Q
-	kndkyggyTfc3/sBkCEXIPWPt6SgEqU8tA834dv5tsH9gZGezbZRYmYu5FzuugOeG0VrTBfn6TXy
-	jUyTCnV8oKkRM+AZx0TJSxB8HSpkwdecd7sZIgHdvsaE6zdQzNQKpEQOecRmv3BtQ0T3XZI0nK5
-	XoH6AS906fO2WF12P58BNynGhWANgMlVuCVSbuwJp8EgsgryB6hAUld8Q2v/MTxdKe4a5/e1hOa
-	Qs1P0omvTiNYpYPZnVW4UXwWmqykQfEU06nqZ5vb8GZHjNyFIjCHluQVB0XGzAs3Kv77x3Q==
-X-Received: by 2002:a05:620a:541a:10b0:949:436e:45f1 with SMTP id af79cd13be357-94a8e14639amr1258644485a.0.1796647812659;
-        Mon, 07 Dec 2026 04:50:12 -0800 (PST)
-X-Received: by 2002:a05:620a:541a:10b0:949:436e:45f1 with SMTP id af79cd13be357-94a8e14639amr1258639885a.0.1796647812187;
-        Mon, 07 Dec 2026 04:50:12 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfa2d1asm3052127a12.9.2026.12.07.04.50.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 04:50:11 -0800 (PST)
-Message-ID: <0b9ad0a7-7866-4add-8331-0510ea8f6f7f@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 13:50:06 +0100
+        d=1e100.net; s=20260707; t=1796647860; x=1797252660;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/3LpeF+8lUQ/W9CJ7wLkr5XlRSGW5/haval7NXNg84c=;
+        b=JgOo83oJiGYfbEqQJoL8Feux2SW0TEjf3CPZqZVWUJLUWF4byJv14bL7opokGPdVx/
+         ulPGSqboLcSZewLijb7tkDwTEGLeL42fXlc+fAR5oXOhcvVSbHAkkwQA1peHbSPxNxiK
+         2mG4EksWQIhpAP+dXCe/hVgA5b0WP5d7DQY/08WzA3ELIkMxH5VctNf6O0AMDi9h4TkC
+         d+edimaM49KdZfBd9OMMqRY6p1Epjtx6919rA9z2iX3fehf+DLEUhHgNZ+IZoBwFMXTq
+         CaPmqckvpmiQtUlmoPJnvbXE8MEmEjvvU56p4mOmOeQKd2lSK22mHuCSkimq3rFjZFbD
+         2q5g==
+X-Forwarded-Encrypted: i=1; AL+hErHUB97Ku3z7uwsnl/4fahn3BbcydDl8JRqzO58N+xM1dfcrVC2uqc6whLBnwIk9gsk9UFODp6DL/h9TPGCFBeW6@lists.infradead.org
+X-Gm-Message-State: AB4q+uFKR0korzYkw2GP3DWCPZTXf7DmbT2uq2Rl9CvTjyKyU/RHFjRU
+	fSHxTamXqWYWbAvdM5bPlM0urEhXdrLvkAdUczpF2G0BNwwopo2wZEnH9RyDKFbN
+X-Gm-Gg: AZFdTZfvO7G0jz4W1fA2uEKOyJd/UP0tGHTklJ07hJ6iVJQM+FHR42Fo/PKlyBrRVnS
+	iXnmchm7LeJkINYqmNIsYA8WlhWEJqc0wPuwd9HrAQd1h6xFtScMzV3aiX0zVTqFZ0NbrpZ+lg+
+	NnUcBFKJIlQ0NQfstAfrdu1kKgRMa7uLqv4yhnIOyfg3RcunOgbHsLdesWp91jlvvd6YFyPKk6b
+	uW50k073CksTalNjbRNclq3f/i7a+w2Byv5zffiU4hzADicd3wd9++PCPFktS81AK5MMd7s7A+Y
+	z9V7hoHv8bKwCSZUXBFN68DRJHVnFV4EaOOg42ziineT7pegcmNGiCIPUctDtiDiJaKyZxYtTbR
+	iq/+xTNjWtzJXMwgdRmlOdJm0d7arp6MEa1lja89+BZ9NjUmDig0bs+Pddsp7qNNXlbce5fJg/H
+	nU49S+0QRI9GVpcKF8AenZrmDpBam5lcdQKNB6EsZyGnOiYu3cAf/e06y7SaA/AKNh2OngAJB1Q
+	Ql/hKY5+enFe+3VT01V5GE0TH/BuognIlgWIFSrPMzOP8KV3ASfWf7wm5emxsGmz5v37ueGnJEQ
+	VNITNlPVkbIc5uFKEK/lfec8jJ65xrPXYK73l5dJkWJynIomY7QzFe45cmhVE5oCTpBxqZCRlOd
+	KvefrMP0oQbc=
+X-Received: by 2002:a17:902:dac5:b0:2e9:5772:9ab2 with SMTP id d9443c01a7336-2f1ba1a20e7mr106067975ad.41.1796647860446;
+        Mon, 07 Dec 2026 04:51:00 -0800 (PST)
+Received: from [192.168.67.146] (59-127-145-64.hinet-ip.hinet.net. [59.127.145.64])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784e065sm49748345ad.7.2026.12.07.04.50.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 04:51:00 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v28 07/10] arm64: dts: qcom: Add psci reboot-modes for
- kodiak boards
-To: Shivendra Pratap <shivendra.pratap@oss.qualcomm.com>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        Arnd Bergmann <arnd@arndb.de>, Bjorn Andersson <andersson@kernel.org>,
-        Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
-        Souvik Chakravarty <Souvik.Chakravarty@arm.com>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Matthias Brugger <matthias.bgg@gmail.com>,
-        Mark Rutland <mark.rutland@arm.com>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        John Stultz
- <john.stultz@linaro.org>,
-        Moritz Fischer <moritz.fischer@ettus.com>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Christian Loehle <christian.loehle@arm.com>,
-        Lee Jones <lee@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-        Pavan Kondeti
- <pavan.kondeti@oss.qualcomm.com>,
-        Abel Vesa <abelvesa@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
-        Sudeep Holla
- <sudeep.holla@kernel.org>, Andy Yan <andyshrk@163.com>
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
-        Krzysztof Kozlowski <krzk@kernel.org>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-        Andre Draszik <andre.draszik@linaro.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>,
-        linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, Srinivas Kandagatla <srini@kernel.org>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-References: <20261127-arm-psci-system_reset2-vendor-reboots-v28-0-da05a33b08d8@oss.qualcomm.com>
- <20261127-arm-psci-system_reset2-vendor-reboots-v28-7-da05a33b08d8@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261127-arm-psci-system_reset2-vendor-reboots-v28-7-da05a33b08d8@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0MCBTYWx0ZWRfX0C9OAHFSLq6B
- ALTrNmy16oc5CyPBjkiUIICFP0SqFVI47aYsH6epMtvMPgR2VfEba8MxGl0Llg6pRiqKI7zIotZ
- b/oG66wP9wFQw08BnHj92wU2do7+GCfhlsusB2hXUJViu31RRNl58ZQUkTncrfGq7RGg3IXWKLd
- o0Yzs3sDFVXVDgTGMs4XPRGP8YRBoTLSZLgrFym/8/Z2U1TUh2O3d+TYNS7tuUnTIsGG62i8oil
- ySCfIUywKgVFQBituT1c0ppNul1op+fKC+L7vsOa+bASL91hFNv4mh8oymzpbdr1Wj4s34gvbGh
- gajOIiDwGO2uhrj0s3yk0+JPEb3rrkrq0CXxaG56/e3RCDoy3u60dfbUx8da9e8lmRi4b1cX4On
- 9fIyUnb2bDbj8YNgWuqUqbg5wviDt20wHKJHX1XAdz2lN/krOCzDvabtBieyafvzwGpPAshRuXu
- nYZDl7pUo6sBgZyjMXw==
-X-Proofpoint-GUID: T8kV3SZiEVUfZ_NXTdt2Mk79D7oB4E7p
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0MCBTYWx0ZWRfX/DtBUXC4nzhH
- u+17FBLSL526TCWmvAGPGFqGeMT6jV4cKM5M4vLbVdq/9wXvZE+7A+IPdoxrM3AvnIxGD2/C4A6
- VIAKvkr3HGVWlOVsdO7PsvhnQw53MOw=
-X-Proofpoint-ORIG-GUID: T8kV3SZiEVUfZ_NXTdt2Mk79D7oB4E7p
-X-Authority-Analysis: v=2.4 cv=HtbjiETS c=1 sm=1 tr=0 ts=6b16ab85 cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=4wuITOyn1pdjjq_Hru4A:9 a=QEXdDO2ut3YA:10
- a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015
- phishscore=0 malwarescore=0 suspectscore=0 priorityscore=1501 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070040
+Subject: Re: [PATCH 0/2] wifi: mt76: add some npu missing fixes
+From: Zhi-Jun You <hujy652@gmail.com>
+To: Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>, 
+ Shayne Chen <shayne.chen@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ linux-wireless@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org
+In-Reply-To: <20261122-mt76-npu-fixes-v1-0-8d8876b91970@kernel.org>
+References: <20261122-mt76-npu-fixes-v1-0-8d8876b91970@kernel.org>
+Date: Mon, 07 Dec 2026 20:50:51 +0800
+Message-Id: <179664785155.6852.589775800157553339.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796647859; l=557;
+ i=hujy652@gmail.com; s=20261123; h=from:subject:message-id;
+ bh=A/DcHeO5ULDpPSea5WFu9yWUWuEAn3idBeyLfmaU3QQ=;
+ b=3xLEkJPZhmRHbzF/smB1O43YFKpscJeyUf/lHkiVP6WdkEL7ZTfBiuTdnMSE6ulBnCrIMCrwu
+ GVucB0rmVLaDVKxwIK7BA7viceY2oOSHbtaCH0PLaYNiabTIWweuhc6
+X-Developer-Key: i=hujy652@gmail.com; a=ed25519;
+ pk=MXiVj6rTyQLjK+RN0A0WiriSkqHj/WJPKnbDVaSWdgU=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_045021_371165_EC210BC5 
-X-CRM114-Status: GOOD (  14.84  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261207_045103_000941_64521DBF 
+X-CRM114-Status: UNSURE (   8.27  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -182,31 +114,30 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/27/26 3:27 PM, Shivendra Pratap wrote:
-> Add PSCI SYSTEM_RESET2 reboot-modes for qcm6490-idp and qcs6490-rb3gen2
-> for use by the psci-reboot-mode driver.
-> The following modes are defined:
-> - bootloader: reboot into fastboot mode for fastboot flashing.
-> - edl: reboot into emergency download mode for image loading via
->   the Firehose protocol.
+> Hold queue spinlock during mt76 npu napi callback.
+> Do not run mt76_npu_queue_cleanup() for not allocated queues.
 > 
-> Support for these modes is firmware dependent and not available across
-> all kodiak based boards.
+> ---
+> Lorenzo Bianconi (2):
+>       wifi: mt76: npu: acquire queue lock running npu napi
+>       wifi: mt76: npu: do not run mt76_npu_queue_cleanup() for not allocated queues
 > 
-> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> Signed-off-by: Shivendra Pratap <shivendra.pratap@oss.qualcomm.com>
+>  drivers/net/wireless/mediatek/mt76/npu.c | 45 ++++++++++++++++++++++++--------
+>  1 file changed, 34 insertions(+), 11 deletions(-)
 > ---
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+For the series:
 
-Konrad
+Tested-by: Zhi-Jun You <hujy652@gmail.com>
+
+-- 
+Zhi-Jun You <hujy652@gmail.com>
 
