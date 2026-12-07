@@ -2,92 +2,137 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFDAD606A33E
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 15:34:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DF60606A33B
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 15:36:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=chxHQmae;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vvagyJqV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GPxWdc/R;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=xe3VBfFo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-ID:Date:Cc:To:From:
-	Subject:Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=DSyeJTdaVBM/Up0plg8IXvIkv1Qyf51EP+4fH1tzf5I=; b=chxHQmaehYDU1ycjKPpLSkKMom
-	FuA522uEKxgacB/AwKOXLt8yghX++d9ZafsTbdemrtNpvjhOtF2RHmd9iocGveN/50/vJDXW0TfJF
-	eDoh5NyWb1GOBxRt9HlIxStmX+ZIc12Zg2onIZgcYZkIv2qGyvT3pe5d3wb3JhFW4VbHERDCOVfK5
-	oNG2pHtABmJCWoIT9qdLFmt8Bi/XKslww9q6nlbZ0aPAK518vRTeqiYr8G/RySEG22OAYPSOUwmxS
-	8Wbm3X1lZaWEB7std8I/DUm54udgsK3aRlYyaooqfzd1yCF6gNRxLzWOLQ42YTcmR0GRKJ/KKTS8h
-	poKvR6cw==;
+	bh=o7EE0LDKMCj4ZbMpkqo8OZwgEVBE+DW+/X9KuKG4JAA=; b=GPxWdc/RbjUDIulbOCuuoGpTSG
+	waqIBAVdwzGeoBr0QymEv3mb/5xYAkg2GoFIpn9V2Gp3EI0/12yd9muMHsC/erDNwjgVzETmebORo
+	+bqVkAX7zu5zDTfCkn66uzlybuapsmSd53i6KY6oB5qXrzqGlVzVFANok/+byFdA7lMlTOP4+XHJA
+	W3ZOJ7G5pHIIo1MsfmZ5aDoXAKH6rxnGI1NAE6Ba//iYLGM23cTvKoAevZ75hybLlcIBy+JhMyWww
+	NDc2jofAWtcd2yj5flnNbKtQsuhgoLGOFT7Ml5wiPBGpL8kCI+wr8nJ+hK2b78xsDwtK9Rm1su6kt
+	gjXSnGcg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaaj7-00000006DpP-2AxJ;
-	Mon, 07 Dec 2026 15:34:05 +0000
-Received: from mail-pf1-x42e.google.com ([2607:f8b0:4864:20::42e])
+	id 1xaal3-00000006EBG-0sv6;
+	Mon, 07 Dec 2026 15:36:05 +0000
+Received: from mail-northeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c200::1] helo=DB3PR0202CU003.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaaj4-00000006Dny-3rOz
+	id 1xaakz-00000006EAN-3zvk
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 15:34:04 +0000
-Received: by mail-pf1-x42e.google.com with SMTP id d2e1a72fcca58-8dfd7870927so1129318b3a.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 07:34:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796657642; x=1797262442; darn=lists.infradead.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DSyeJTdaVBM/Up0plg8IXvIkv1Qyf51EP+4fH1tzf5I=;
-        b=vvagyJqV5F3SC3VhP226+xemSk0ufhlxW5t55EYEVHa91o2bDn5b9PjDHPAA9PvB4l
-         7Zrimq9RzDvefgZok8odFg0CK5f4PDQl7lUkUNycqiTOqKO5pHlQ/Fls2euahXdsWodq
-         hhZntDBXM1+GktvsiFnxMatlMoXOCyPdeX79izeCWfPFGMBTW/FipNIG0XiNyQlePYjl
-         pcpli4fw4J5o9FZVkTYORLBXpv3W1IxcO2bV6kvraWn1CDbOwoZQ4GIwHzREVhbSWM83
-         4iXDDWovSwAqcVuRSMQCij0KBe1WcZSRNcdhAOtS12OY/glV9GfYd04A+d6b5tk7xzLm
-         hXtA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796657642; x=1797262442;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DSyeJTdaVBM/Up0plg8IXvIkv1Qyf51EP+4fH1tzf5I=;
-        b=fKve/TnCQdIFZeDjseKCxRqCnppYG1vsoM57EOtSGmg/QhBkuEw/JNM2qZMuvwcgVS
-         VgFuV+uawda1zkyCTtcBnbl1hV3v40GAoC8uo7CXvo1frAFYB7XLzV7PzjTON8hdEIrv
-         gy4KCBlnt4wAf0P8FZlNB0t4zPpl9Sduhhc2l7gB2VoBf9Kb3BHT1HgABkqajMtpDl/q
-         8JPdOY3GzlPGE/6X2pRie4ceoLKg0seX67NMthVQJI7Mf3klaY4b2Hn1EXYsbyZX8NNj
-         Gk6yj3cJFbWDJM7Nop8zFwFvrqBPq1dS3f+gGe6VvbGi9XBNUinLS0k7JuK4aeHDIWkN
-         xdbw==
-X-Forwarded-Encrypted: i=1; AL+hErHVpRaeNQ2oY/faM6xfiqIm24AzVTEqOcil+At5krmor4wKI4/z2uO88d9pdDGsyWFXH3qsH6DQx1+PTXaCN6zV@lists.infradead.org
-X-Gm-Message-State: APuU4Z/qBhY8gRoW9BpeXAx6LpPvWX5em9/Iu5krPGv6ymq6fjcdd2jr
-	UMxsL5vCedje/uTlBqfLhF97tFKpcLDXmf4QeNTSPUH/7lnvQDd3+bTB
-X-Gm-Gg: AZFdTZfV9QxOC3vlQEB09pBOotN4JTHB1vAhT4CSAGZ6Tr9qjTHdHmhWOnYq5YzKmOz
-	mkjcmz41OPLZwsb8qKbf9VJoD2BHKFqmript+6TzK0+q8fpsFN9s1Rc0S6MfECr/AMx+/BVrfgY
-	pHj+1D7+IARHbIn4gTxWQr+4UXaQoKljWTP1xUswwfJNEYobu44BTiEN67B6gD6QNkDka31E9nB
-	MIW9I+nX1RmMHCkU4lzwVDV1R/H9kwpUmnlTMURadNl7ZU4UeSsSrsTgL9KU4hW8DGjpw12Fhwz
-	S/sPtCUCX+FDMZ/u/Fdm51FUlYFF3RcuAXKZgm+3frJsn5MqOh8J77Qdo9W2CvYGhV3WfDMLAAy
-	hUZmHChxyF1khlPrWHhlfhMOLh4cl0FC6qEg53JxgQheWDgAk11HBzstOq90zHEkFgVw58tZq3p
-	7lURQKc7zhjQBwjH78oShtA19UwdDBo7Tf5Y5CbSw/4Go0Pxa+43GYG4kCsKaTI2dflv3W6kAjU
-	NSo/uqJPcubk3JlhA1TPeap6i+9gR6E/hGlYQ4iyJs1t8nYlmM1dUUVPpoZd4IxpxnDhS41Shtg
-	1mv1beyzkgh1FI/GSOAU6o5TQtrHlBn00PyKF1Ut
-X-Received: by 2002:a05:6a00:4fd4:b0:8e2:1e8e:26de with SMTP id d2e1a72fcca58-8e21e8e273dmr2723722b3a.6.1796657641710;
-        Mon, 07 Dec 2026 07:34:01 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de128bf1f0sm6209542b3a.22.2026.12.07.07.33.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:34:01 -0800 (PST)
-Subject: [PATCH net] net: dsa: mt7530: skip multicast entries in
- mt7530_port_fdb_dump()
-From: Alex Guo <alexguo1023@gmail.com>
-To: "Chester A. Unal" <chester.a.unal@arinc9.com>,
- Daniel Golle <daniel@makrotopia.org>, Andrew Lunn <andrew@lunn.ch>,
- Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Date: Mon, 07 Dec 2026 15:33:55 +0000
-Message-ID: <179665763555.1182088.8020433850367911296@gmail.com>
+	Mon, 07 Dec 2026 15:36:03 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Ohojz/VdjqnSLUI/GylBaWy7WPhnfqOtejjvwHOCysT5TS0w6oSU7JGjWEBprlNQBNucJO5pCRtuDQ8svmQzbqepgwoJ0ME0BxVaG/Rp0eWaT5FhpxTQPqhm5XDyCUBr4ROX0sRanj7OMn0kWFdSOB/brUwBk0bis6ajtWfFi5fRFbVeZ1EFk285CFiMxzKKGFd6oeTewbm2UvjCif8kEMZaS3SPRFCz6Q7+3TPI7oA8j4hXRB5SgP5S3d0boB1kNOFJHbQ2c9jF4nb/xpelvoUyHz+CZ8QenjC1rdtpVLSJPljf9jHVsm1/ajb201lGnVcxevDs/cMDdHQypcvAaQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=o7EE0LDKMCj4ZbMpkqo8OZwgEVBE+DW+/X9KuKG4JAA=;
+ b=Z6FvQSTeGbDhjthNky+/S0sfeZmHKp4ijS7m9b2luLQbYlmQ+G10fePL++nWQgITqy4D3R3PdnPdLW+J+G/rDF6HIhp+spTPK2eKYx/Ym6oTtvW6/N0LOBsT8/JkFYEeuRXAbIZQeVT1nen4hut6WjRGnfJuUQMNOIe8hGpfZ1FcuXiYQQoztR5zf5p6YN4Xic2wVyp4QPBqcwlehhY2hcn5byrqS7YUkk0PsXmkXC/dCZ3pyZyZfUsU/8SHYVqWsH5WsQbOivLXT0mx59i9QpkHQbtL25UbefIOzgbL1/vlnJabzxXAAjGpU4poBFXAIIp8fFl54gps1rgpB3CeWA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=o7EE0LDKMCj4ZbMpkqo8OZwgEVBE+DW+/X9KuKG4JAA=;
+ b=xe3VBfFoOXPX9BMuaiEKYJbCjqrnAq7e2JP7Udek810mCLczUvBmJMywi+YC7HfzBaq7HL6KxlhwDFeUnDXQUso8gDb/bqHf94LKkOKPrgZuwyRSybCMeBTiCpZ5h5y+Xpbwu6afE9AC8uBRisrN8FE4gXMEvmxUguOEBpTvBR33/su4j/fSxraVnJDns2pkQwSHi5m/80YYGqL0DeaNGNSvV6UZiDkFm7sML56QK8hhpE8/cW50ByrL2o3Hvv1bDWYksybMbdoYwwNhXjkz7ifN9d+LIMse+cSKVs/1UzA2y9Ip5pyzokGe/zLwo16dl7NXt7hkgmTX6JXZDZM1Hw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AM8PR04MB7252.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
+ 15:35:55 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 15:35:55 +0000
+Date: Mon, 7 Dec 2026 09:35:47 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Roland Hieber <rhi@pengutronix.de>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	devicetree@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org
+Subject: Re: [PATCH 1/2] ARM: dts: imx6qdl-icore: fix 'clocks' /
+ 'clock-names' mismatch
+Message-ID: <axbSU2cqzgITV7PR@SMW015318>
+References: <20261207-dts-imx6qdl-icore-v1-0-60c8aebe9891@pengutronix.de>
+ <20261207-dts-imx6qdl-icore-v1-1-60c8aebe9891@pengutronix.de>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-dts-imx6qdl-icore-v1-1-60c8aebe9891@pengutronix.de>
+X-ClientProxiedBy: CPAP307CA0006.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:3::14) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM8PR04MB7252:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 14b84812-f098-48af-a80c-0e1e3b1803a9
+request-id: 03cab451-a2df-4c55-fbe9-08df5477c881
+X-MS-Office365-Filtering-Correlation-Id: 03cab451-a2df-4c55-fbe9-08df5477c881
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|366016|23010399003|7416014|1800799024|376014|11063799006|4143699003|261009223027099003|18002099003|22082099003|56012099006|10067099003|261102123227099003|261026140227099003|261021121427099003|261021123027099003|261022105027099003|261022075727099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info: a/3WiXv4Z7JTMhtMofnmoAkExxk3uorQNNuVZbve73sDzcDWYE+x68nxISozFyaicdaUMd9hSA+Xlne2Br1tNBPq19fMoRqqv1U1+S4jm5N0Zb4wFFeWJPNfXvyw/dlTKrScRSZX4rcyoMcXKNtwp15LwEL0JRA7SgKCvSuhzeI26NYHYLvjvvqmkr3VUqw2FYB3b9ZXai6oLxgJcg0lMY2NSfrJVoXla6kLyyFxdwfKR8Xqb8dOzSvoXKNulRh5aY400WZ0xb03byIAQcT/VsihNNKXGUDQQ/ov+CnNqAsKqWhneCHPwxJaHkDV9NfebBTZI75bXXhJThF1USAz7TTn4b0JUkz8C9E1fQPcBEmOvr3v3HB9E7liNBzQskKGw1jREowiWupZ7sIBG9DNaQC0ZbtJwg018tF8AUab94gVMlbsxRVtw+XJSM+pTOmkeWyCNLA36c8GYPsEY/jeKFn9QxKwUY7TBsV/nb7AK8zITRCnJx7mpf2C+hTQpZmjELumKPRWoLw+PqSCEHYVgySA1q4Wd/Dztz5XeHS3hSqhbz+iG8niT4obLyB5jsR9bqavD0TqkLMrjnE//vrG0v51coN/NP6ok5Sdws6dHlmD2btBAQlVgKlTOa8S1iDPWmMHg+XJ8PV0foSaTcW5Gi4us1tpBE5E5CKYWFM0j6k=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(7416014)(1800799024)(376014)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261026140227099003)(261021121427099003)(261021123027099003)(261022105027099003)(261022075727099003)(261028144727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?6DpL+ZkCPSl3NjB3CBuXloqCQMehd1szg3Go2O1ORrSSU+zmkqbvDhLni/C0?=
+ =?us-ascii?Q?CGHyfI1uQc3zA7KqRABEzbS7ERn9qDXVcS/np9SSMbINFutlyWmOPn0M9bGP?=
+ =?us-ascii?Q?RmtJImmmg9LeqOaPaT6wWIUBk0sP7UcoRHDvyH7zbNZvo1/rbbfuu/pSrGn/?=
+ =?us-ascii?Q?QYiyvx60wiAzTyr9lLlgAcH6HnUqJa8YJqvuwMIq2mWyyMrVJ7bUYCCtjY0c?=
+ =?us-ascii?Q?gj48zNCD6QqOGbY42iRc5bKmR9hP7zyhKOJEihsuRmEIa/fud7ji49wbXsV4?=
+ =?us-ascii?Q?t1b7KWJegPYUZvZ2TE/GJdmRuM3R7dy6D8QQrNbxAjnD7o/9Yi7n35QrKOGb?=
+ =?us-ascii?Q?VKe+qSY8zBmpSP877x52Zam48Rd6LYs93M2oqX8MBSezmxD0p11KIbnXhg9f?=
+ =?us-ascii?Q?SZQbpvybOwELRSYBpuzgtejSss8jSywrm1TcUBopcI9FCMjdkCujrcp0xzJT?=
+ =?us-ascii?Q?46IoXUhlaF2YL6GnzATLzQUuMCvY5J/wDzgbhrGYOFuE96lO1zbbl4tSQpmW?=
+ =?us-ascii?Q?yRVUvvqOm2VdxV+QXe9RiF0PZAzRPmKDWdsvZJjD+OBJvhEC37+hfcCw+8b4?=
+ =?us-ascii?Q?QQljRVEvEPXeF6VhYoWIfqp7VLddVmfD9r3rQMmQXBAedPMKRHLaC6yDSIQI?=
+ =?us-ascii?Q?4x1+OY3so4j0tueUBiMuhogcRRtOyl6ZVl0UdQkPCJDg9vGk1JLD6xAFtd1u?=
+ =?us-ascii?Q?ZjMcnZ68vTmMSg4EMRY1U8URvvzp0qw9gi7R66FO+bdWfPoaQwfKabVERspF?=
+ =?us-ascii?Q?rUrV9QzV8n8l+KT3jxjBnhyBRLOtVTPZi4z/GmruwzS3md9AzXz0mTxZFVTi?=
+ =?us-ascii?Q?T+a0/MaPURugEEWdNOOEUFmm4xSv+/FwDQvfL5ZaXpViZfiOY6ZjLVNXZu32?=
+ =?us-ascii?Q?/iq8fC/icsx1wf+fxj2CbP28LtIYdbXmVIsioD0275Ui5woSIJmuPZkxUocX?=
+ =?us-ascii?Q?2J9XOkHXdqLEkPDNYQqgat/H9hWVqLGFXHpjVj4twI+G/bVEwUPIJzcQLxsw?=
+ =?us-ascii?Q?H6dhy/+iIbAw/HRCMc1hDQjBgsY7NdfC0y6b9E7NF4upEG194COd52lop4iT?=
+ =?us-ascii?Q?B+lsaJ9P9guwB0dBdljNqYmt0F1pqmpdwEI9nNRK4aJKiG4Ji4SLkqcmZwt4?=
+ =?us-ascii?Q?zp4aA81P5EjuDSTIHhh/caZ794CSwOj8VDfhrWEMOCk2Nws5LT5YhmpuUoiX?=
+ =?us-ascii?Q?B+DBRIoU0bU44kIREnEerOlnfaqLNIS10n3SxdkKAyxvPndYamA1gjc16I7P?=
+ =?us-ascii?Q?mYhYnEjD6/3mZGq/gkwYX4aZZbiKpHKHNAUpJkkbV5kHewS6a2QeCTmnL49v?=
+ =?us-ascii?Q?TWAl92f40w1veUUq7m5JU124Lw9Clf624OuLaUBaOUJCowudvJ2aQlPnvNLX?=
+ =?us-ascii?Q?p85EwDQmJvPIJkm/osiCnXFIh5aKrTH+kP76xO6fJQxE5LZIqLC9Y2YyXQW2?=
+ =?us-ascii?Q?AGBfTmv59GJTtzo7BB1UfA2WI3kv/vjJPCaQPMTY8SsSHuzEXvDgGDAN52Yi?=
+ =?us-ascii?Q?Qc5C0YU7gq4cfeKVscSmrerOPmO/zdoWYajB07IP/EU57oD8EiR0kh2J0l0B?=
+ =?us-ascii?Q?qIAD7m3oDP3w2oEkYOlPBKwVL/yyJjsIN1f2rzFPJQ4izfBnQ5q5yT1NJEHv?=
+ =?us-ascii?Q?/DvXv07PgHQCh07GE77Fe0hy8GeZgG9mhUEZ9WJAR4rZetZGbx4JdIlFCHlD?=
+ =?us-ascii?Q?24J3dGIDqqUmw/qoPcxfRqZqcX6xckT0idv4fQoI86I6HThicfHOqXDCPqU1?=
+ =?us-ascii?Q?iBKqAT5a3W3Ka8tK+XTua2zrQxQU01TIsZO5qu/0aTJc70mwMTiY?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 03cab451-a2df-4c55-fbe9-08df5477c881
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 15:35:55.4334
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: QsKXGmzc8ALONEjuiFECPYzHVKEZnv/oqbmZn0Vr9om1yoT4ByEpP0wm0vMMux7Arxc2cICHY2gV6LEvV+8gH+pBPDoRsXOMd66yQ9MQr/Zv7Z5uYqMXM7IamkInBAR6
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR04MB7252
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_073402_975518_75213C31 
-X-CRM114-Status: GOOD (  12.59  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261207_073602_493243_2EB5AE42 
+X-CRM114-Status: GOOD (  16.91  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -98,64 +143,52 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-mt7530_port_fdb_dump() walks the whole ARL table and reports every
-entry whose port map contains the port. Since MDB support was added,
-mt7530_port_mdb_add() installs multicast groups as static entries in
-the same ARL table, so these groups are also reported through the
-unicast FDB dump.
+On Mon, Dec 07, 2026 at 03:26:51PM +0100, Roland Hieber wrote:
+> Kernel commit f3e7dae323ab ("ARM: dts: imx6qdl: add enet_out clk
+> support") (merged in v5.10-rc1) added the 'ptp' clock as the third item
+> in imx6qdl.dtsi, and thereby moved the 'enet_clk_ref' to the fourth
+> item. Make sure that imx6qdl-icore.dtsi follows suit, using the
+> 'enet-ref' clock as a suitable provider for 'ptp' like in imx6qdl.dtsi,
+> and therefore make sure that the number of 'clocks' items matches the
+> number of 'clock-names' items.
+>
+> Signed-off-by: Roland Hieber <rhi@pengutronix.de>
+> ---
+>  arch/arm/boot/dts/nxp/imx/imx6qdl-icore.dtsi | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+>
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-icore.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-icore.dtsi
+> index 9975b6ee433d1daf4ed24bf2b91f167fbaa398ff..104b4c897c53a0af02bf733605001d883f7fe9cc 100644
+> --- a/arch/arm/boot/dts/nxp/imx/imx6qdl-icore.dtsi
+> +++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-icore.dtsi
+> @@ -150,7 +150,10 @@ &clks {
+>  &fec {
+>  	pinctrl-names = "default";
+>  	pinctrl-0 = <&pinctrl_enet>;
+> -	clocks = <&clks IMX6QDL_CLK_ENET>, <&clks IMX6QDL_CLK_ENET>, <&rmii_clk>;
+> +	clocks = <&clks IMX6QDL_CLK_ENET>,
+> +		<&clks IMX6QDL_CLK_ENET>,
+> +		<&clks IMX6QDL_CLK_ENET_REF>,
+> +		<&rmii_clk>;
 
-This happens whenever a multicast group is offloaded to a port, e.g.
-with "bridge mdb add dev br0 port swp0 grp 239.1.1.1" or by IGMP/MLD
-snooping: the group address then shows up in "bridge fdb show" as a
-static FDB entry of that port.
+Can you add clocks-names here also?  clocks and clock-names should be
+paired eventhough informaiton is duplicated.
 
-Skip multicast addresses in the dump, as done for b53 in commit
-d42bce414d1c ("net: dsa: b53: skip multicast entries for fdb_dump()").
+Frank
 
-Fixes: 5a30833b9a16 ("net: dsa: mt7530: support MDB and bridge flag operations")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
-
-Similar fixes:
-- d42bce414d1c ("net: dsa: b53: skip multicast entries for fdb_dump()"): same
-  subsystem, ARL table shared by FDB and MDB, fixed with
-  is_multicast_ether_addr() in the dump.
-- 02c652f54650 ("net: dsa: sja1105: hide all multicast addresses from
-  "bridge fdb show""): same bug and same fix shape (the seed of this report).
-
-Other DSA drivers have the same pattern (qca8k, ocelot/felix, netc, dpaa2
-switch are separate reports); this patch only touches mt7530.
-
- drivers/net/dsa/mt7530.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
-index d5a199293f78..c89c8e7334ba 100644
---- a/drivers/net/dsa/mt7530.c
-+++ b/drivers/net/dsa/mt7530.c
-@@ -1776,7 +1776,11 @@ mt7530_port_fdb_dump(struct dsa_switch *ds, int port,
- 	do {
- 		if (rsp & ATC_SRCH_HIT) {
- 			mt7530_fdb_read(priv, &_fdb);
--			if (_fdb.port_mask & BIT(port)) {
-+			/* The ARL table is shared by fdb and mdb entries,
-+			 * only report unicast addresses here.
-+			 */
-+			if (_fdb.port_mask & BIT(port) &&
-+			    !is_multicast_ether_addr(_fdb.mac)) {
- 				ret = cb(_fdb.mac, _fdb.vid, _fdb.noarp,
- 					 data);
- 				if (ret < 0)
--- 
-2.43.0
-
+>  	phy-mode = "rmii";
+>  	phy-handle = <&eth_phy>;
+>  	status = "okay";
+>
+> --
+> 2.47.3
+>
+>
 
