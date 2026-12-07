@@ -2,80 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D1DB606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 13:48:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14D9D606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 13:51:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fkmbp6Dr;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XoJt6UyB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rW/rwMdv;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=F8hIRcWa;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=8LXKcXfK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5Pcl4QtCsaUMmF2UR8l+0uESIkvYAnkp7Urvnhk7jLw=; b=fkmbp6Dr7QGBQAylOy3pF8PU1N
-	XaCdBK0pUe6wmSUzv7YRRFCnldHUoKSVpk5so+Jrw8FtX3kQAOuzDpLE2wPNaKq2NQCo90RAcRAVL
-	hzukjeZhK6dyuVcInOU9EI8lpYvGuPBuTK/p1NdYyk5dqrEBtGpOZQaowTPPbvrr7+UNQxngIcNwf
-	kY87cl36tXUoAA/7x9IQWBBVGjS6W3woojHpYfJ8n74+SaTc6MHb0QwXNc5h/fDGscWkASrRnry6O
-	ZHvNCQyEuMesIhyITjhTkC6tAp7ehIPArgsXYh/dBx8Guc8jNR4m6hXRXVA3zG/jos5k2ojqTRVsI
-	Mz2rUQfQ==;
+	bh=bO7AXoORr/Y+JoHkb6+x/wdg8O9TrFnK46IImkvPb0o=; b=rW/rwMdvKkOde9sSuR8bvCg6X/
+	faOmZtqZpn8Gy5d9t1vU3I8JHEr2yXe9ItorWxyDXcV8Fhek6man061bi37fZpOFCP6R8Ro0qoeN5
+	dmIRndbCi2nDxEOFU+ZT/7i4x0fxZRzDHvkOxomzh6XF4k+auG9gx7maKku9i0nbvJy+OK/BYDfl6
+	f3ybGbH3Pycko2Qctkbpxx2/ZI/34Ihr47nuCaHeuwFFm8GwLu0ANVMKXVvZH1NKxOEAET0wjzoiX
+	QMmdhuPFJ/5osiGrn6rRVoBC/izi648KXKZKSwD6un6nv3qanQozjlRUkCWmBZPizjxEr5neRvOSQ
+	neUhLYVA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaZ4r-00000005rK1-2aMt;
-	Mon, 07 Dec 2026 13:48:25 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xaZ7e-00000005rmQ-141S;
+	Mon, 07 Dec 2026 13:51:18 +0000
+Received: from galois.linutronix.de ([2a0a:51c0:0:12e:550::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaZ4q-00000005rJg-0qDN
+	id 1xaZ7a-00000005rly-2Qtf
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 13:48:24 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5B1B462136;
-	Mon,  7 Dec 2026 13:48:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA5C51F00A07;
-	Mon,  7 Dec 2026 13:48:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796651303;
-	bh=5Pcl4QtCsaUMmF2UR8l+0uESIkvYAnkp7Urvnhk7jLw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=XoJt6UyBw/vONSmGauBkLBtQScVggAzBXgUN19B09YoqbZBjr9/IFsqWllV8IGi0b
-	 FQjDYRg0y9Oetjv0aqYgFhYlkmICercZiH5VH8y8mWRLyLwfISOAjgnFBJc4U7HcSG
-	 YvBPNXPpyYpUa5v9I9tjqJZ/Qa2qT4fB0L9TZsb74HU6bsS02crmXf56iXfyt082hQ
-	 ZAcZ2DFu+DbcazLL0C//TuP3zA9JD1usaOiBCT7lHKZ+QnGJmk0lqbfwqIJBpXaBim
-	 f9uYzVO/zcf0KSZWtkPSBsh97BgHcjF1cjqROVjN/aI1gqVldXOe06/RbOuknwf1s5
-	 iGFJd6zI3Moww==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xaZ4m-00000008AlP-1X6F;
-	Mon, 07 Dec 2026 13:48:20 +0000
-Date: Mon, 07 Dec 2026 13:48:19 +0000
-Message-ID: <86ecbtw6ak.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Dan Carpenter <dan@pereq.eu>
-Cc: Oliver Upton <oupton@kernel.org>,	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,	Zenghui Yu
- <yuzenghui@huawei.com>,	Catalin Marinas <catalin.marinas@arm.com>,	Will
- Deacon <will@kernel.org>,	Mark Rutland <mark.rutland@arm.com>,	Karthik
- Bhargavan <karthik@pereq.eu>,	=?UTF-8?B?Q2zDqW1lbnQ=?= Blaudeau
- <clement@cryspen.com>,	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,	stable@vger.kernel.org
-Subject: Re: [PATCH v4 2/5] KVM: arm64: Load no-access permissions when S1PIE or S1POE is hidden
-In-Reply-To: <20261202-nv-tcr2-v4_send-v4-2-6baf9cfdae8e@pereq.eu>
-References: <20261202-nv-tcr2-v4_send-v4-0-6baf9cfdae8e@pereq.eu>
-	<20261202-nv-tcr2-v4_send-v4-2-6baf9cfdae8e@pereq.eu>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	Mon, 07 Dec 2026 13:51:16 +0000
+Date: Mon, 7 Dec 2026 14:51:09 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796651471;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bO7AXoORr/Y+JoHkb6+x/wdg8O9TrFnK46IImkvPb0o=;
+	b=F8hIRcWaDtRzyVraghu+xwkalHmUQAFNRjCSzwT0CLqi8Yz7jgg7GsfEyartyYudmPLHK6
+	QrfXJmm6YpchEEu60z8DZ01Y/JToMONSvwcj0QNashThQCCn9EQiQvI1blQ6ZYQjOTNXkB
+	R27/jIQYQjLLPJ8f631oKIzDBaQ0QiTq4Rrea7ncnUtYhWytzRtIYGUoj6OQF6DgK7Oe7C
+	bVh2E2qzc0ux9gSaOTgSBXBtMmFDalcYafbk6z9vvBfxbv78B4zsSJAzZN4YPfXxid3E79
+	BnfW3WqMouzekpl6plvvFQ64oN+D22RC70egpeTvosmXni2wR1ZZra9sbs5sCg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796651471;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bO7AXoORr/Y+JoHkb6+x/wdg8O9TrFnK46IImkvPb0o=;
+	b=8LXKcXfK9btrJ/LiIcgAMNUDemuG/Auw09Pryk3VMl2FR4xFP2iLGu02JsFA1DuMfagG3I
+	064jGRe+FVWW2SCA==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Greg KH <gregkh@linuxfoundation.org>
+Cc: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>, linux-usb@vger.kernel.org,
+	nkapron@google.com, daniel@zonque.org, haojian.zhuang@gmail.com,
+	robert.jarzmik@free.fr, clrkwllms@kernel.org, rostedt@goodmis.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH usb-next v4] usb: gadget: pxa27x_udc: fix request
+ completion locking on PREEMPT_RT
+Message-ID: <20261207135109.fd2E52qu@linutronix.de>
+References: <20261205232247.38270-1-xinsheng.zhu.ny@gmail.com>
+ <2026120724-appliance-resident-91e6@gregkh>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: dan@pereq.eu, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, karthik@pereq.eu, clement@cryspen.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, stable@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <2026120724-appliance-resident-91e6@gregkh>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261207_055114_760319_0CA318AD 
+X-CRM114-Status: UNSURE (   7.96  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -86,177 +82,25 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 02 Dec 2026 10:08:57 +0000,
-Dan Carpenter <dan@pereq.eu> wrote:
+On 2026-12-07 21:22:04 [+0900], Greg KH wrote:
+> > Fixes: 5e23e90f3388 ("USB: pxa27x_udc: Fix deadlocks on request queueing")
+> > Signed-off-by: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
 > 
-> A VMM can offer FEAT_TCR2 to a guest but hide FEAT_S1PIE or FEAT_S1POE,
-> for example to keep the VM migratable.
+> What about this patch:
+> 	https://lore.kernel.org/r/20261204185128.1688263-1-praneethb2002@gmail.com
 > 
-> But the complication is that the guest can still write to the PIE, POE
-> and E0POE bits in TCR2_EL1, and when those bits are set the CPU uses
-> the permission registers.  So the guest runs with the permissions that
-> another VM left in PIR_EL1, PIRE0_EL1 and POR_EL1, or with the VMM's
-> POR_EL0.  By checking which accesses fault, the guest can work out
-> another VM's permission settings.  This is a kind of small information
-> leak.
-> 
-> Currently, KVM doesn't save or load PIR_EL1, PIRE0_EL1, POR_EL1 and
-> POR_EL0 for a guest where S1PIE or S1POE is hidden.  After this patch,
-> KVM switches these registers whenever the CPU has the feature, even for
-> a guest that doesn't have it: PIR_EL1, PIRE0_EL1 and POR_EL1 when the
-> vcpu is loaded and put, and POR_EL0, which the VMM uses, on every guest
-> entry and exit.  For a guest that doesn't have the feature, KVM loads 0
-> instead of the guest's value.  A permission of 0 allows no access, so if
-> the guest sets PIE, POE or E0POE anyway, the accesses all fault and the
-> information leak is gone.
-> 
-> Fixes: 58627b722ee2 ("KVM: arm64: Make PIR{,E0}_EL1 UNDEF if S1PIE is not advertised to the guest")
-> Fixes: b86c9bea6349 ("KVM: arm64: Save/restore POE registers")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Dan Carpenter <dan@pereq.eu>
-> ---
-> v3: Load no-access permissions instead of trapping TCR_EL1 and TCR2_EL1
->     writes, as Marc suggested.  This also covers nested virtualization, so
->     the follow-up patch for it is gone.
-> ---
->  arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h | 40 ++++++++++++++++++++++--------
->  arch/arm64/kvm/hyp/vhe/sysreg-sr.c         | 15 +++++++----
->  2 files changed, 40 insertions(+), 15 deletions(-)
-> 
-> diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-> index 4a008c8a696b..ca9c2f6ae5da 100644
-> --- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-> +++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-> @@ -17,6 +17,7 @@
->  #include <asm/kvm_mmu.h>
->  
->  static inline bool ctxt_has_s1poe(struct kvm_cpu_context *ctxt);
-> +static inline u64 ctxt_s1poe_val(struct kvm_cpu_context *ctxt, u64 val);
->  static inline bool ctxt_has_accdata(struct kvm_cpu_context *ctxt);
->  
->  static inline struct kvm_vcpu *ctxt_to_vcpu(struct kvm_cpu_context *ctxt)
-> @@ -60,7 +61,7 @@ static inline void __sysreg_save_common_state(struct kvm_cpu_context *ctxt)
->  	*ctxt_mdscr_el1(ctxt)	= read_sysreg(mdscr_el1);
->  
->  	// POR_EL0 can affect uaccess, so must be saved/restored early.
-> -	if (ctxt_has_s1poe(ctxt))
-> +	if (system_supports_poe())
->  		ctxt_sys_reg(ctxt, POR_EL0)	= read_sysreg_s(SYS_POR_EL0);
->  }
->  
-> @@ -117,6 +118,21 @@ static inline bool ctxt_has_s1poe(struct kvm_cpu_context *ctxt)
->  	return kvm_has_s1poe(kern_hyp_va(vcpu->kvm));
->  }
->  
-> +/*
-> + * A guest can turn on TCR2_EL1.PIE, POE or E0POE even when the feature is
-> + * hidden from it.  Give it permissions of 0, which allow no access, instead
-> + * of whatever another context left in the registers.
-> + */
-> +static inline u64 ctxt_s1pie_val(struct kvm_cpu_context *ctxt, u64 val)
-> +{
-> +	return ctxt_is_guest(ctxt) && !ctxt_has_s1pie(ctxt) ? 0 : val;
-> +}
-> +
-> +static inline u64 ctxt_s1poe_val(struct kvm_cpu_context *ctxt, u64 val)
-> +{
-> +	return ctxt_is_guest(ctxt) && !ctxt_has_s1poe(ctxt) ? 0 : val;
-> +}
-> +
+> ?
 
-I'd rather we leverage the concept of effective value for a register.
-It is basically what you have here, only taking a register number
-instead of a raw value. I came up with the following hack, which I'm
-happy to squash into the patch if you're OK with it.
+So it seems that the error case pxa_ep_queue() removes the request
+without any locking. I would suggest to add this _here_ since we get rid
+of that local_irq_save().
 
-Thanks,
-
-	M.
-
-diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-index 2a99b1cec8baf..459f89620863f 100644
---- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-+++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-@@ -114,14 +114,14 @@ static inline bool ctxt_has_s1poe(struct kvm_cpu_context *ctxt)
-  * hidden from it.  Give it permissions of 0, which allow no access, instead
-  * of whatever another context left in the registers.
-  */
--static inline u64 ctxt_s1pie_val(struct kvm_cpu_context *ctxt, u64 val)
-+static inline u64 ctxt_effective_s1pie_reg_val(struct kvm_cpu_context *ctxt, enum vcpu_sysreg reg)
- {
--	return ctxt_is_guest(ctxt) && !ctxt_has_s1pie(ctxt) ? 0 : val;
-+	return ctxt_is_guest(ctxt) && !ctxt_has_s1pie(ctxt) ? 0 : ctxt_sys_reg(ctxt, reg);
- }
- 
--static inline u64 ctxt_s1poe_val(struct kvm_cpu_context *ctxt, u64 val)
-+static inline u64 ctxt_effective_s1poe_reg_val(struct kvm_cpu_context *ctxt, enum vcpu_sysreg reg)
- {
--	return ctxt_is_guest(ctxt) && !ctxt_has_s1poe(ctxt) ? 0 : val;
-+	return ctxt_is_guest(ctxt) && !ctxt_has_s1pie(ctxt) ? 0 : ctxt_sys_reg(ctxt, reg);
- }
- 
- static inline bool ctxt_has_ras(struct kvm_cpu_context *ctxt)
-@@ -218,8 +218,7 @@ static inline void __sysreg_restore_common_state(struct kvm_cpu_context *ctxt)
- 
- 	// POR_EL0 can affect uaccess, so must be saved/restored early.
- 	if (system_supports_poe())
--		write_sysreg_s(ctxt_s1poe_val(ctxt, ctxt_sys_reg(ctxt, POR_EL0)),
--			       SYS_POR_EL0);
-+		write_sysreg_s(ctxt_effective_s1poe_reg_val(ctxt, POR_EL0), SYS_POR_EL0);
- }
- 
- static inline void __sysreg_restore_user_state(struct kvm_cpu_context *ctxt)
-@@ -257,15 +256,12 @@ static inline void __sysreg_restore_el1_state(struct kvm_cpu_context *ctxt,
- 		write_sysreg_el1(ctxt_sys_reg(ctxt, TCR2_EL1),	SYS_TCR2);
- 
- 		if (cpus_have_final_cap(ARM64_HAS_S1PIE)) {
--			write_sysreg_el1(ctxt_s1pie_val(ctxt, ctxt_sys_reg(ctxt, PIR_EL1)),
--					 SYS_PIR);
--			write_sysreg_el1(ctxt_s1pie_val(ctxt, ctxt_sys_reg(ctxt, PIRE0_EL1)),
--					 SYS_PIRE0);
-+			write_sysreg_el1(ctxt_effective_s1pie_reg_val(ctxt, PIR_EL1), SYS_PIR);
-+			write_sysreg_el1(ctxt_effective_s1pie_reg_val(ctxt, PIRE0_EL1), SYS_PIRE0);
- 		}
- 
- 		if (system_supports_poe())
--			write_sysreg_el1(ctxt_s1poe_val(ctxt, ctxt_sys_reg(ctxt, POR_EL1)),
--					 SYS_POR);
-+			write_sysreg_el1(ctxt_effective_s1poe_reg_val(ctxt, POR_EL1), SYS_POR);
- 	}
- 	write_sysreg_el1(ctxt_sys_reg(ctxt, ESR_EL1),	SYS_ESR);
- 	write_sysreg_el1(ctxt_sys_reg(ctxt, AFSR0_EL1),	SYS_AFSR0);
-diff --git a/arch/arm64/kvm/hyp/vhe/sysreg-sr.c b/arch/arm64/kvm/hyp/vhe/sysreg-sr.c
-index b06d85cb085a3..457785d9b53a6 100644
---- a/arch/arm64/kvm/hyp/vhe/sysreg-sr.c
-+++ b/arch/arm64/kvm/hyp/vhe/sysreg-sr.c
-@@ -138,15 +138,12 @@ static void __sysreg_restore_vel2_state(struct kvm_vcpu *vcpu)
- 		write_sysreg_el1(__vcpu_sys_reg(vcpu, TCR2_EL2), SYS_TCR2);
- 
- 		if (cpus_have_final_cap(ARM64_HAS_S1PIE)) {
--			write_sysreg_el1(ctxt_s1pie_val(ctxt, __vcpu_sys_reg(vcpu, PIR_EL2)),
--					 SYS_PIR);
--			write_sysreg_el1(ctxt_s1pie_val(ctxt, __vcpu_sys_reg(vcpu, PIRE0_EL2)),
--					 SYS_PIRE0);
-+			write_sysreg_el1(ctxt_effective_s1pie_reg_val(ctxt, PIR_EL2), SYS_PIR);
-+			write_sysreg_el1(ctxt_effective_s1pie_reg_val(ctxt, PIRE0_EL2), SYS_PIRE0);
- 		}
- 
- 		if (system_supports_poe())
--			write_sysreg_el1(ctxt_s1poe_val(ctxt, __vcpu_sys_reg(vcpu, POR_EL2)),
--					 SYS_POR);
-+			write_sysreg_el1(ctxt_effective_s1poe_reg_val(ctxt, POR_EL2), SYS_POR);
- 	}
- 
- 	write_sysreg_el1(__vcpu_sys_reg(vcpu, ESR_EL2),		SYS_ESR);
-
--- 
-Without deviation from the norm, progress is not possible.
+Sebastian
 
