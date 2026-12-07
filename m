@@ -2,94 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6215606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 16:53:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4CB4606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 16:53:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CRK7je6U;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=TmggERrd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=igfKRjyu;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aqW5MAoN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=ihuSslTlOYG0wgPdhu6hDQksN71ePibb1f9xxdQxM54=; b=CRK7je6U8gKDGo4PTP4w2IynuD
-	nfa6KWHLXiCEoeLBmQfT9EH3r9FUSjtj/WDeAj1hl9DaVMlfoJ/iLHaYphP58kpWnyJSNUdLvXj82
-	FqkIFjHwB0AZW3VABtStp86NPHK/LIz92tdWnGJAMqyQ2ikTYWE8hOXeFIyOy2cQstueu0NG3cst5
-	7YWXqfXXaUKxeMT1Y9xBaw0jCbW1Y3iiPXJ6x/VycAJG3WBEKRC1PwkvQDIfTRwaX2mtvJZkY735F
-	MzN25Zyij7lLacU+hoGzewIZTy81oRQaCb6Mpo9G5InbCERfblEgwqG00G03dX0tD93hth2353fqP
-	YK9pIPGA==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=kf+whrGS1OySNbZlAgVOaeIhy0JSDvx3pu2GOWHyzO0=; b=igfKRjyu6xg/LK
+	8UjUtg8iAY2tKX98VER3Ch3RaNhVEAjene0pKPUp09PPXW8+rGDACnbJwgZGauGQlFsXFg4BNteI9
+	bvp7bK/2kA2jpwzkKsDNJdXlRi8qSGCgBYgmO/nBzdfAXwALortDzYwOXQkrJEICn74ZeNqwFMqdg
+	JVBZ52SgsFYVQ5qLTVljPQbxcoVJySxFb2q6i5VmwpsT3L6XqLNaVfMXxppHEUYJ+Cl3vIFjpx/Ds
+	X4R9xkDHP+wulQI2J8D+6lTI0DzAn/GSa5DrsKr0Eja75f9vsQm2cmT6eykTz3wSCIhokhLHpoLU6
+	66PpW3X2uEMPY4ODF04A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabxk-00000006XR5-2J1K;
-	Mon, 07 Dec 2026 16:53:16 +0000
-Received: from mail-ed1-x531.google.com ([2a00:1450:4864:20::531])
+	id 1xabxt-00000006XXj-1iyR;
+	Mon, 07 Dec 2026 16:53:25 +0000
+Received: from mail-ed1-x533.google.com ([2a00:1450:4864:20::533])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabxe-00000006XNk-0FgW
+	id 1xabxl-00000006XQc-43KT
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 16:53:15 +0000
-Received: by mail-ed1-x531.google.com with SMTP id 4fb4d7f45d1cf-6a642495d81so4840510a12.2
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 08:53:09 -0800 (PST)
+	Mon, 07 Dec 2026 16:53:19 +0000
+Received: by mail-ed1-x533.google.com with SMTP id 4fb4d7f45d1cf-6b88d143160so3885528a12.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 08:53:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796662387; x=1797267187; darn=lists.infradead.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ihuSslTlOYG0wgPdhu6hDQksN71ePibb1f9xxdQxM54=;
-        b=TmggERrdQNgqxhJVIP4YPo3US2VoVCjNOPedSaN2oM1Hj4UAoKYtrtnCmeU5jNjw+x
-         EKq1/sWv5Xe+Acxxz3zXBKcEXaPzWm7ivtMIT83AHyDdppU6m1phgW0U6ipf/WEX8zdW
-         amYvcqgaFJoIRYM4JqmiFtp5PrBUHBC2ZZpF8nkbY+NLPFqBCJOVboKGYcRqtk0uwDbe
-         tXSeN09QiyVgGDjAoskv6r4CqCGboh8Df2RkKSqGED/EmWCuFaVTzzt1u3WFtlXJWaMb
-         JT22OTqgKxNP7al3jGcePJky444uqIMYpB3tKwGNMKcnDbPfulc/NsX5oNnlPxNeQc7t
-         h0tg==
+        d=linaro.org; s=google; t=1796662395; x=1797267195; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kf+whrGS1OySNbZlAgVOaeIhy0JSDvx3pu2GOWHyzO0=;
+        b=aqW5MAoNi1THQjAwIdUyi0W+YmC5baqlzVa0Z5Jeadqz6UIaE/tb2Sn8NyCPlyEsBM
+         W2eMBcbA8lgG8GsoecTT81zyevndCDsyzoWGy51wi1Qio9Rwv2JOvzHjySRMltBRs+Jm
+         aHD09LJtc8Hvp9YTWnKTAU830WEt4G0GrAZaX00lihpW0aTj7182eHQTTvmkqHKzvFLN
+         iaQTXQfKJ6TmJuLMiYephRD/uc3jPX4IjWkKRlpvkptfOKHAla8xRK8hh3Iba08B6HE6
+         xr/VL5OIDKTZAARGqekw+bjzHRxYwJNVPQqoc6LYYkMoGFTP+WIfZu7SSRV3cyXKd/1j
+         dZCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796662387; x=1797267187;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ihuSslTlOYG0wgPdhu6hDQksN71ePibb1f9xxdQxM54=;
-        b=Q1KTbMRPKhiqD7OKxJsGcxQikasSM/DvCTpfRgGmStE17xzU0uExySAFqqDtR43LiM
-         +S+/aqAl+9BBEBzNk5DwuWm0PT2CYpXhvRe2FuVjLvYRhFcMXTiji4X755eY2cgJ9qOw
-         eGgCdYbzwWliukQdolsYjL9r5BKCsg2NdDnr6udDczY4B6KxvwlpEbIEacJp26RqPH2B
-         OiBLfsHkOFNsduXCkaifZGARhbV8wkHInQLQTyNGfo6wVcH602o23EMzasO6GGyhpOJb
-         Y0j3CInMBfG/8zMOsmbfEqMiwTawVz0EZeYgXFxEIloe62iTjzyRcO4qje1ZKFpCKV06
-         arOg==
-X-Forwarded-Encrypted: i=1; AL+hErFURFugZ62rDeMmOKBT4fybj1cY4bgXkvtLU3aeAzIVMiqGApVmu2tKBQwpiCBKJyb3Yzo+819lrqkvD4IvsnN5@lists.infradead.org
-X-Gm-Message-State: AB4q+uHvmoJGSEus/vkU467yIBZcewZvQP3TRWYawAy9QJ6ad2MoZLtM
-	hZdLUkjVxS6MuAzbACb8v81qL2kOtfm9Zl2QVyWL/qUxg4JktVORHEr/e0mbHPGegBM=
-X-Gm-Gg: AZFdTZdl9fB5+Vqxwdg2FGnUnFVhSUqkWE9GR4dyKlbodnFO2WHcP92RxYMOu2ACCJG
-	5ls8ehmg85Z8/txTzY0rNNJYKt6qCqIJfVgf82Z0h0QUTZ0Bu7qiYPNbH9oUKOHJzi3zRZHshY7
-	mPKAA1lI4JUugfhpYmT4xxpLsBjyDoxF5QxwqJQbBM491B52S/RAYW20FusvaNabZfuTCpaze/u
-	UvqQzrrv8aP7kwbrnaJOEjYsiwA7Qd8cIjkOc+9cwKRseAPkWZLFXXzuTleV4bpcaIf7dK0dndS
-	awzoCHvKzbZwIV520r29lfTpOK3bRO4FxAMKX5etGTyF7t1/NMQDE08jYcBpM1K/i24KbbrNJb+
-	cIkID/PXncwiUqgQzFZJZ7iXaXb/TMIQKnS9qRj+F2Ywfzxy9Rif+i2ybv/S5O7oSUJf+TwrBnI
-	X48DJkvhTF9AYbP0j2m0/3yV8aBDuWvPTgtXKkEQuYekLRdY5BIAiKPcfxQ27HT3nBp6q+eqFG7
-	K1DWxKVMphmV+g1dDFOLu8MuxmbRd9WmtzHYc50nwdCA+aLQ9XpES0g0Ck3pefD7imx0z5ziDxx
-	IHg4HOAnc1SZzdtgFUP9Fr7KcF6KF3Ly0Vl6ruT1SiUmhbgOcJ0OUJFUL1Dn2WtlzvNRnLCSCGV
-	OKBuZkUZ2DrtTOPYI6A==
-X-Received: by 2002:a05:6402:1f01:b0:6ba:7bee:e100 with SMTP id 4fb4d7f45d1cf-6bcc1f3094amr6022474a12.36.1796662386911;
-        Mon, 07 Dec 2026 08:53:06 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796662395; x=1797267195;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kf+whrGS1OySNbZlAgVOaeIhy0JSDvx3pu2GOWHyzO0=;
+        b=CtxhN8OG4JVHOZ2JPi3Is3e/wWUeaGQIh8Wh2FNes8g1AvSImVeo/38cCI/cROn3eN
+         Y4oGxZRbtLkazHZWZ/TOVBW3cXaIrXCfki3r0vXZ/87sWab2kE8dz60alj1U3dPMDKfj
+         3pAGyTNN0dSkMKEK2FYJ7R6x1MNWeG/XPXdffbaW7hBwxVaDetB36dXZ1Pfws2gigEFC
+         AwYFcHXfp/UAWuP4hO+8wob111uOEsXxnQc6RjKBJpRRUCZ5TkxZxlBfHHsSJ2vFtlNu
+         61e9rb0q09+mOHjBhzgg4qMAdQhg8TQTwBd9UJ31l/EtQefzRKqVrpAVxAcus/TcJPOz
+         FBkA==
+X-Forwarded-Encrypted: i=1; AL+hErEgjntNxZM7h4L2ib1oKWO4pM1V6h6WlUY4275l7O0eIDqmpEIkU2hZXiWl6nuIzjpUI0bniTJS0dLNBjBfBmc4@lists.infradead.org
+X-Gm-Message-State: AB4q+uEM9tzSOLSuRap13SMxf7s7F0jrjbDJ/Qqlr+o1+KotkGOsuCZE
+	R5io1cOSxdawmRqDh4Kn1doobgcWPDQn9GuasavntKAM12XH6fRNISFPvY5XoJT/XRW5btDTitD
+	+ymilaCfbJQ==
+X-Gm-Gg: AZFdTZdcahYlkj6HdCnxbKI3aLVEppegL8DDujOooKMiQIOHfEdgS8pWyUKC5wm2DZf
+	hI+oX6cSHLqbRfk0nbXMi68wqhssm7LmVlY7MNv600iIe0a6TnlxV0VzZXdPM2dtICXUv5uDeAI
+	l2kQHWWPpr+aFOaB8Yj21WydBqqghx6AjvFWHFwWRBiYQBv6UxWHqX9LP8jhk7fzcL5bW+OJxsX
+	VykGytbirz7jZylVdQ4wwO1ZKbOb2ilWSJ4xZCTdYhHqKqtJzxJ/FY+wW9gg7iBzdzozYPQniNS
+	tvJ4zGSAM/jvFqz3Q8IQU2DCe+cTnHyUU3tvKRITRAWUnvqieTL7/vilD5upR0hUcZ7xQzWTm4z
+	2O6S3J9RPcqXUk4mJVOs1N+HdvxlcPHXV8CpPyZPCYr+Yowxwfvvl1ANbjsfkdx9NV6eXtfVuSm
+	Bw1xON7rcZRpTmfpKP72fK3kDF842oSrwCqfI7CoUWa/ljOn02uzX4bt5S7L4gCdxGkuQQ38EPE
+	oOJLGY12pzDXGuQtvUh6A6O/n5u18TNXt7iOx+06TdRbnK2z2oEBAwTA5Hn0cI0R4b2iQyalGBs
+	N3wEWYuVUdWBLJt62YPrXvFm9JvOYeVHHG9GMAhMQofSN1uJQkCcw12SQU7khxSpEV5T0vg2zX6
+	eKhtqvn9aggVmI12EzQ==
+X-Received: by 2002:a05:6402:364a:b0:6ba:eb4c:487a with SMTP id 4fb4d7f45d1cf-6bcc1644269mr6165959a12.22.1796662395099;
+        Mon, 07 Dec 2026 08:53:15 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbc00ed87sm3419771a12.34.2026.12.07.08.53.04
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbc00ed87sm3419771a12.34.2026.12.07.08.53.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:53:05 -0800 (PST)
+        Mon, 07 Dec 2026 08:53:14 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Subject: [PATCH v3 0/7] thermal/drivers/samsung: acpm-tmu: fix IRQ storm
- and tune GS101 DT
-Date: Mon, 07 Dec 2026 16:53:00 +0000
-Message-Id: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
+Date: Mon, 07 Dec 2026 16:53:06 +0000
+Subject: [PATCH v3 6/7] thermal/drivers/samsung: acpm-tmu: honour low if
+ unpolled
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAGzkFmsC/3XPwW6EIBAG4FcxnIthQETMptn3aHpAGFcSkV1wT
- ZuN7151e2gPe/wnmW/+eZCMyWMmbfEgCReffZy2IN4KYgczXZB6t2XCGa8BuKJdRY29BjqHO/X
- pRvMcU6DOst50nUTRKLLtXhP2/utwPz6fOeHtvvHzc0g6k5HaGIKf20Jp7ZwWtZQCGu56qRRzD
- lUvGqcr2wihXK+k2emAOZujV1ucfmtJUEJLXXLQDUBNgdoh+Tx7M5VjxGHEs0mh3M69k73O4Pf
- a38fXCxx9DokzePHgApRRXksmNCIXTp5HP5kUy5guB7nwv0z1iuEbU0PVo9BQMYv/mHVdfwAZN
- yvzkQEAAA==
-X-Change-ID: 20261127-b4-acpm-tmu-irq-storm-dc0fabb5e387
+Message-Id: <20261207-b4-acpm-tmu-irq-storm-v3-6-cf7a288d17cb@linaro.org>
+References: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
+In-Reply-To: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
 To: Tudor Ambarus <tudor.ambarus@linaro.org>, 
  Krzysztof Kozlowski <krzk@kernel.org>, 
  Peter Griffin <peter.griffin@linaro.org>, 
@@ -108,8 +104,8 @@ Cc: Christian Loehle <christian.loehle@arm.com>,
  stable@vger.kernel.org
 X-Mailer: b4 0.14.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_085310_223621_48E8249C 
-X-CRM114-Status: GOOD (  27.69  )
+X-CRM114-CacheID: sfid-20261207_085318_174917_DBF14D7C 
+X-CRM114-Status: GOOD (  34.12  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -129,251 +125,336 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+.set_trips() ignores low, so a zone that is not polled never tells the
+thermal core that it left its trip window at the lower end. With
+polling-delay = <0>, as in gs101-tmu.dtsi, a zone is only polled while
+a passive trip is crossed. A hot trip that is moved below the lowest
+passive trip via sysfs therefore stays crossed after the zone cools
+down.
 
-Pixel 6 can shut itself down for overheating shortly after boot. A
-debug kernel (KASAN, lockdep; next-20261123 with the prerequisite below
-and unrelated pending fixes) did so in two boots, 67 s and 68 s after
-the kernel started and about 12 s after the login prompt, with no load
-test running:
+FALL[0] cannot simply follow low all the time: every probe of a sensor
+group raises it on its own, while the zone reads as the hottest probe,
+so cooler probes interrupt while the zone is still above low.
 
-    thermal thermal_zone0: cpucl2-thermal: critical temperature reached
-    reboot: HARDWARE PROTECTION shutdown (Temperature too high)
+Arm FALL[0] only if low >= 0 and high is at or below the lowest valid
+passive trip. While no passive trip is crossed, the lowest one caps
+high, so this covers every time the zone may not be polled. Keep
+FALL[0] parked otherwise, which leaves the behaviour under load as it
+is. In the interrupt thread, read the zone when FALL[0] is pending,
+and notify the thermal core only if the zone is at or below low or if
+the read fails.
 
-The critical trips of the GS101 CPU thermal zones sit only 5 K above
-the hot trips, at which the hardware throttles the CPUs. A non-debug
-kernel comes within 3 K of the critical trips: with all eight cores
-loaded under step_wise, the big cluster reaches 101-102 °C within 22 s.
+A falling comparator triggers when a probe drops below the programmed
+value, not when it reaches it (slot 1, steps of up to two codes: 0 of
+84 onto the programmed code, 74 of 74 from it or from above to below
+it). Program floor(low / 1000) + 1 °C therefore, limited to high. The
+firmware subtracts the hysteresis before it limits a threshold to its
+range ((255, 210), (150, 105) and (45, 0) all give the falling code of
+45 °C), so high == INT_MAX needs no special case.
 
-Looking into this showed that the acpm-tmu driver also wakes the
-thermal core in a storm of interrupts whenever a GS101 CPU thermal
-zone is inside its trip window or at its hot trip: on Pixel 6 that is
-up to 330 interrupts per second while power_allocator throttles the
-two Cortex-X1 cores.
+The firmware neither programs nor reports temperatures below 10 °C:
+falling thresholds of 1, 5 and 9 °C gave the same code as 10 °C on each
+probe of the big cluster, 11 and 12 °C higher codes, and with the phone
+in a freezer all three zones read 10 °C for an hour while the probe
+codes kept falling. A lower bound below 10 °C is therefore never
+reached, polled or not.
 
-This series raises the critical trips, stops the storm and adjusts the
-thermal zones in gs101-tmu.dtsi. With it, the big cluster stays at
-91-94 °C under load on both kernels (numbers below).
+The core can skip .set_trips() when a trip moves but the window stays
+the same, so reprogram from .set_trip_temp() for passive trips as
+well. A write to a passive trip via sysfs now fails if the firmware
+call fails.
 
-- Raise the critical trips from 105 °C to 115 °C.
-- Poll the CPU zones every 10 ms while throttling, give them
-  sustainable-power, and align switch-on and little-mitigate with the
-  vendor DT.
-- Add the ACPM TMU set_hysteresis op, which the storm fix needs.
-- Collect the pending bits of all probes of a sensor group and stop
-  the interrupt storm (patches 4-5).
-- Keep the lower bound of the trip window working by interrupt while a
-  zone is not polled (patch 6).
-- Report the trend of a zone relative to its trip, so that step_wise
-  does not depend on the storm (patch 7).
+sensor->fall_low is protected by sensor->lock. Move enabled next to
+it, away from the comment about the thermal zone lock, which does not
+protect it.
 
-Merging across maintainer trees:
-The series is ordered so that patches 1-2 (DT) and patches 3-7
-(firmware + thermal) can be merged in parallel for the same merge
-window:
+Pixel 6, hot trip moved below switch-on via sysfs, zone heated above
+the hot trip and left to cool:
 
-- Patches 1-2 via the Samsung SoC DT tree: no build dependency on
-  patches 3-7; gs101-tmu.dtsi is only in linux-next so far, not
-  v7.4-rc1. Alone, patches 1-2 match or improve on base across all three
-  tables below and saw 35 boot TMU interrupts at 120 s uptime vs 91 at
-  110 s and 113 at 62 s on base. The only trade-off while waiting for
-  patches 3-7 is noisier moderate load in 70-79 °C as switch-on drops
-  to 70 °C: 30 s mid-cluster load peaking at 75 °C saw 91 interrupts and
-  259 ms kworker time vs 26 and 7 ms on base.
-- Patches 3-7 together via the thermal tree, with an Ack on patch 3 from
-  the Samsung/ACPM maintainers or via an immutable branch; patch 5 does
-  not build without patch 3, and without patch 4 it builds but does not
-  stop the storm. Patches 3-6 are therefore all marked for stable.
-  Alone on the unmodified DT, patches 3-7 stop the storm (3 boot
-  interrupts at 105 s uptime, 0 during 30 s mid-cluster load), while
-  power_allocator stays throttled hard until patch 2 lands.
-- Patches 1,3-7 without patch 2: step_wise is no worse than base with
-  the 115 °C critical margin, and power_allocator keeps throttling hard
-  until patch 2 lands.
-- Patch 6 completes patch 5 for zones that are not polled and should
-  be merged with it. It carries the same Fixes: tag, so that stable
-  takes both.
-- Patch 7 (.get_trend()) changes step_wise behaviour and can be taken
-  or discussed separately, as patches 3-6 do not depend on it; without
-  it, step_wise overshoots more once the storm is gone (numbers in
-  patch 7).
+- Debug kernel (KASAN, lockdep), big cluster, hot trip at 71 °C,
+  three load pulses: the interrupt thread updated the zone 19 times at
+  61-65 °C (low: 65999) and 19 times at 71-75 °C, never in between,
+  and the window alternated between 65999..88000 and below 71000.
+- Non-debug kernel, earlier version of this patch with counters
+  added: the window was restored in 5 of 5 cool-downs, with the zone
+  reading one degree below FALL[0] each time (big cluster 3 times at
+  44 °C, mid cluster at 45 °C, little cluster at 40 °C), after 5, 4,
+  6, 1 and 7 FALL[0] interrupts that were dropped because the zone was
+  still above low. 8 s of load on the two Cortex-X1 cores with the
+  trips as shipped raised no FALL[0] interrupt under either governor.
+- The same module with FALL[0] left parked, hot trip of the big
+  cluster at 50 °C: the window stayed at 44999..70000 while the zone
+  cooled to 41 °C.
+- Non-debug kernel with CONFIG_THERMAL_NETLINK, user-space thresholds
+  at 42.5 and 45 °C on the big cluster, one Cortex-X1 core busy at
+  984 MHz, so that the zone levelled off at 45-46 °C, below switch-on
+  and not polled: each of 3 cool-downs reported THRESHOLD_DOWN for the
+  42.5 °C threshold. With the driver as of
+  "thermal/drivers/samsung: acpm-tmu: fix IRQ storm", none of 3 did.
 
-Prerequisites:
-- thermal/drivers/samsung/acpm-tmu: Fix spurious CPU throttling (v3)
-  https://lore.kernel.org/r/20261125173959.2198116-1-christian.loehle@arm.com
-  Patch 5 builds on its slot 7 handling. It is not in next-20261202.
+While the zone stays above low, a cooler probe that sits at the FALL[0]
+code keeps crossing it. In the threshold test above, this gave 12-16
+TMU interrupts per second while the zone was at 44-46 °C, nearly all
+of them dropped FALL[0] (1079 of 1090 in a run with counters added),
+each costing a temperature read. A polled zone reads its temperature
+100 times per second.
 
-This series is based on next-20261202.
-
-Measurements:
-Pixel 6, non-debug kernel. Columns are TMU interrupts, peak temperature
-of the big cluster zone and the throughput of a busy loop on the two
-Cortex-X1 cores in million iterations per second. "base" is
-next-20261123 with the prerequisite applied, as ranges over
-several boots ("patches 1-2" and "patches 3-7" are from a single boot
-each). The tables and the numbers under "Merging" were measured without
-patch 6, which keeps the falling comparator parked in all of these
-runs.
-
-Both Cortex-X1 cores loaded for 8 s:
-
-                 step_wise                   power_allocator
-  base           49-694  99-100 °C 1.02-1.23 0-2650  58-85 °C 0.23-0.72
-  patches 1-2    187-223 99-100 °C 1.14-1.22 125-142 88 °C    1.05
-  patches 3-7    3-5     96-99 °C  1.07-1.18 28      81-83 °C 0.49-0.52
-  patches 1,3-7  2-6     96-99 °C  1.01-1.12 29-30   81-89 °C 0.48-0.52
-  patches 1-7    3-4     93-95 °C  1.08-1.18 4-6     89-91 °C 1.03-1.14
-
-(In one base power_allocator run the big cluster stayed at 500 MHz and
-58 °C for all 8 s, below the 80 °C switch-on trip, with 0 interrupts.)
-
-First 110 s after boot: 91 TMU interrupts on base, 7 with patches
-1,3-7.
-
-All eight cores loaded for 60 s, step_wise:
-
-  base           101-102 °C within 22 s; the test stops the load there
-  patches 1-2    598-793 99 °C      0.84-0.89
-  patches 3-7    8       98 °C      0.81 (run 0); 101-102 °C in 0.9 s*
-  patches 1,3-7  11-75   100-101 °C 0.68-0.74
-  patches 1-7    5       91-93 °C   0.70-0.79
-
-* Two warm back-to-back runs stopped at the 101 °C safety limit (32
-  and 30 interrupts), 3 K below the unpatched 105 °C critical trip.
-
-All eight cores loaded for 60 s, power_allocator:
-
-  base           165**   75 °C    0.46
-  patches 1-2    44      92 °C    0.75
-  patches 3-7    272     82 °C    0.44
-  patches 1,3-7  368     84 °C    0.42
-  patches 1-7    4-5     91-92 °C 0.69-0.77
-
-** Single base run: the big cluster stayed at 984 MHz (<=75 °C, below
-   the 80 °C switch-on trip) for 59.98 s and the mid cluster only hit
-   80 °C for ~6 s before staying at 799 MHz (67-71 °C). On patches 3-7
-   and 1,3-7, the 272 and 368 interrupts are repeated 80 °C crossings
-   without sustainable-power (~4.5-6/s), not a comparator storm.
-
-The vendor kernel polls these zones every 50 ms; 50 ms suffices for
-step_wise, but power_allocator oscillates at 50 ms and 20 ms with its
-default gains (see patch 2 for numbers).
-
-The comparison tables above are from next-20261123, while this series
-is based on next-20261202; the acpm-tmu driver, thermal_core.c, the
-step_wise and power_allocator governors, the ACPM TMU interface and
-gs101-tmu.dtsi are identical in the two. The three driver patches were
-measured one after the other in one boot on next-20261202 (non-debug,
-with patch 1 only in the DT); the before/after numbers are in patches 5
-and 7.
-
-The full v3 series was tested on Pixel 6 (Oriole) on next-20261202 with
-step_wise and power_allocator (8 s dual-X1 and 60 s all-core loads,
-.set_trip_temp(), .change_mode() and hwmon reads):
-- Non-debug kernel: 5 TMU interrupts in the first 120 s after boot;
-  3-5 interrupts per load run, peak big-cluster temperature 91-94 °C
-  (0 hot-trip crossings), 1.13-1.19 M iter/s (step_wise) and
-  1.02-1.03 M iter/s (power_allocator) on dual-X1; 0.81 and 0.76 M
-  iter/s on all-core.
-- Debug kernel with KASAN and lockdep (debug_locks: 1, no reports):
-  4-6 TMU interrupts per load run, peak big-cluster temperature
-  91-93 °C (0 hot-trip crossings). Patch 6 was exercised there with
-  the hot trip moved below switch-on (numbers in patch 6). The debug
-  kernel needs these pending series on top:
-  - usb: typec: tcpm/tcpci_maxim: lockdep, wakeup and vbus regulator
-    fixes (v3)
-    https://lore.kernel.org/r/20261130-max77759-wait-v3-0-1ee9034dd228@linaro.org
-  - phy: samsung-ufs: fix gs101 OOB read and use counted config tables
-    https://lore.kernel.org/r/20261127-gs101-ufs-phy-oob-v1-0-144b0e04c3a8@linaro.org
-  Without them, a lockdep report in tcpci_maxim or a KASAN report in the
-  UFS PHY driver switches lock debugging off during boot. On
-  next-20261123 the debug kernel also needed "pinctrl: samsung: keep bus
-  clock enabled", which is in next-20261202.
-- s2idle, 3 cycles each on the non-debug and the debug kernel (on the
-  non-debug kernel one of them entered with FALL[0] armed): TMU
-  interrupts, trips and user-space thresholds work after resume; no
-  KASAN or lockdep report. User-space thresholds via thermal netlink:
-  numbers in patch 6.
-
-Not tested: suspend to RAM (deep), Pixel 6 Pro (Raven) and a parked
-FALL[0] with probes colder than 10 °C. The firmware neither
-programs nor reports temperatures below 10 °C, so a lower bound below
-10 °C is never reached (see patch 6).
-Known limitation: while a zone sits at its hot trip, the TMU still
-raises about 100 interrupts per second (see patch 5); they no longer
-wake the thermal core.
-
-Cheers
-Andre'
-
+Fixes: 50a2c5d4062a ("thermal/drivers/samsung: Add Exynos ACPM TMU driver GS101")
+Cc: stable@vger.kernel.org
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
-Changes in v3:
-- New patch 6: use FALL[0] for the lower bound of the trip window
-  while no passive trip can be crossed, and tell the thermal core only
-  once the zone itself is at or below it. Without it, a trip that is
-  moved below the lowest passive trip stays crossed after the zone
-  cools down. It also keeps struct acpm_tmu_sensor::enabled away from
-  the comment about the thermal zone lock. Both were reported by the
-  Sashiko AI review.
-- Patch 5: no code change; name what the thermal core misses while a
-  zone is not polled.
-- .get_trend() is patch 7 now, rebased onto patch 6.
-- Patch 6 carries the Fixes: tag of patch 5, so that stable takes both.
-- Patches 3-6: Cc stable, as patch 5 needs patches 3 and 4 (without
-  patch 4 it builds, but every interrupt still wakes the thermal core).
-- Patch 1 and cover letter: start with the thermal shutdown that led
-  to this series.
-- Cover letter: move the merging notes and the prerequisites before
-  the measurements.
-- Link to v2: https://lore.kernel.org/r/20261204-b4-acpm-tmu-irq-storm-v2-0-614fe39140ce@linaro.org
+ drivers/thermal/samsung/acpm-tmu.c | 127 ++++++++++++++++++++++++++-----------
+ 1 file changed, 91 insertions(+), 36 deletions(-)
 
-Changes in v2:
-- Rebase onto next-20261202 and update the prerequisites.
-- Split the driver fix (v1 patch 4) into three: OR the pending bits
-  (patch 4), fix the storm (patch 5), add .get_trend() (now patch 7),
-  with tightened comments and no functional change to the combined
-  code. Each state was measured on its own (before/after numbers now
-  in patches 5 and 7).
-- Patch 5: the TMU raises an interrupt once per threshold crossing of
-  each probe, not for as long as a probe is beyond a threshold; correct
-  the commit message and two comments accordingly.
-- Patch 5: state that the BIT(8) interrupts at the hot trip remain, and
-  that user-space thresholds below the current temperature rely on
-  polling.
-- Patch 2: say that power_allocator recomputes its power budget on
-  every zone update instead of claiming that its control loop runs at
-  the polling period; give the heating rate per sensor reading instead
-  of "within 8 ms".
-- Refer to the other patches of this series by subject instead of by
-  number in commit messages, as the patches go through different trees.
-- Link to v1: https://lore.kernel.org/r/20261201-b4-acpm-tmu-irq-storm-v1-0-265039ee23d5@linaro.org
+diff --git a/drivers/thermal/samsung/acpm-tmu.c b/drivers/thermal/samsung/acpm-tmu.c
+index ff7a07dbd58a..6331bec60b43 100644
+--- a/drivers/thermal/samsung/acpm-tmu.c
++++ b/drivers/thermal/samsung/acpm-tmu.c
+@@ -45,6 +45,7 @@
+ /* Threshold 7 throttles the CPUs in hardware, regardless of the INTEN mask. */
+ #define ACPM_TMU_HW_TRIP_THRESHOLD	7
+ #define ACPM_TMU_INTPEND_RISE0		BIT(0)
++#define ACPM_TMU_INTPEND_FALL0		BIT(16)
+ 
+ enum {
+ 	P0_INTPEND,
+@@ -77,9 +78,11 @@ struct acpm_tmu_sensor {
+ 	struct acpm_tmu_priv *priv;
+ 	struct mutex lock; /* protects sensor state */
+ 	enum thermal_device_mode mode;
+-	/* Last requested upper bound, protected by the thermal zone lock */
+-	int high;
+ 	bool enabled;
++	int fall_low; /* -INT_MAX while FALL[0] is parked */
++	/* Last requested window, protected by the thermal zone lock */
++	int low;
++	int high;
+ };
+ 
+ struct acpm_tmu_priv {
+@@ -239,7 +242,7 @@ static int acpm_tmu_get_temp(struct thermal_zone_device *tz, int *temp)
+ static int acpm_tmu_update_thresholds(struct acpm_tmu_sensor *sensor,
+ 				      u8 thresholds[ACPM_TMU_NUM_THRESHOLDS],
+ 				      u8 hysteresis[ACPM_TMU_NUM_THRESHOLDS],
+-				      u8 inten)
++				      u8 inten, int fall_low)
+ {
+ 	struct acpm_tmu_priv *priv = sensor->priv;
+ 	struct acpm_handle *handle = priv->handle;
+@@ -267,6 +270,8 @@ static int acpm_tmu_update_thresholds(struct acpm_tmu_sensor *sensor,
+ 	if (!ret)
+ 		ret = ops->set_interrupt_enable(handle, mbox_chan_id,
+ 						acpm_sensor_id, inten);
++	if (!ret)
++		sensor->fall_low = fall_low;
+ 
+ 	if (was_enabled) {
+ 		restore_ret = acpm_tmu_op_tz_control(sensor, true);
+@@ -280,21 +285,27 @@ static int acpm_tmu_update_thresholds(struct acpm_tmu_sensor *sensor,
+ 	return ret;
+ }
+ 
+-struct acpm_tmu_hot_trip {
++struct acpm_tmu_trips {
+ 	const struct thermal_trip *updated;
+-	int temperature;
+-	int hysteresis;
++	int hot_temp;
++	int hot_hyst;
++	int passive_temp;
+ };
+ 
+-static int acpm_tmu_get_hot_trip(struct thermal_trip *trip, void *arg)
++static int acpm_tmu_collect_trips(struct thermal_trip *trip, void *arg)
+ {
+-	struct acpm_tmu_hot_trip *hot = arg;
++	struct acpm_tmu_trips *trips = arg;
+ 
+-	if (trip->type == THERMAL_TRIP_HOT && trip != hot->updated &&
+-	    trip->temperature != THERMAL_TEMP_INVALID &&
+-	    trip->temperature < hot->temperature) {
+-		hot->temperature = trip->temperature;
+-		hot->hysteresis = trip->hysteresis;
++	if (trip == trips->updated || trip->temperature == THERMAL_TEMP_INVALID)
++		return 0;
++
++	if (trip->type == THERMAL_TRIP_HOT &&
++	    trip->temperature < trips->hot_temp) {
++		trips->hot_temp = trip->temperature;
++		trips->hot_hyst = trip->hysteresis;
++	} else if (trip->type == THERMAL_TRIP_PASSIVE &&
++		   trip->temperature < trips->passive_temp) {
++		trips->passive_temp = trip->temperature;
+ 	}
+ 
+ 	return 0;
+@@ -305,27 +316,33 @@ static int acpm_tmu_program_thresholds(struct thermal_zone_device *tz,
+ {
+ 	struct acpm_tmu_sensor *sensor = thermal_zone_device_priv(tz);
+ 	struct device *dev = sensor->priv->dev;
+-	struct acpm_tmu_hot_trip hot = { trip, INT_MAX, 0 };
++	struct acpm_tmu_trips trips = { trip, INT_MAX, 0, INT_MAX };
+ 	u8 thresholds[ACPM_TMU_NUM_THRESHOLDS] = {};
+ 	u8 hysteresis[ACPM_TMU_NUM_THRESHOLDS] = {};
+-	int high = sensor->high;
++	int low = sensor->low, high = sensor->high;
++	int fall_low = -INT_MAX;
+ 	u8 inten = 0;
+ 	int ret;
+ 
+ 	/* Exclude the trip being updated until the proposed value is considered. */
+-	for_each_thermal_trip(tz, acpm_tmu_get_hot_trip, &hot);
+-	if (trip && temp != THERMAL_TEMP_INVALID && temp < hot.temperature) {
+-		hot.temperature = temp;
+-		hot.hysteresis = trip->hysteresis;
++	for_each_thermal_trip(tz, acpm_tmu_collect_trips, &trips);
++	if (trip && temp != THERMAL_TEMP_INVALID) {
++		if (trip->type == THERMAL_TRIP_HOT && temp < trips.hot_temp) {
++			trips.hot_temp = temp;
++			trips.hot_hyst = trip->hysteresis;
++		} else if (trip->type == THERMAL_TRIP_PASSIVE &&
++			   temp < trips.passive_temp) {
++			trips.passive_temp = temp;
++		}
+ 	}
+ 
+-	if (hot.temperature < INT_MAX) {
+-		u8 hot_c = clamp_val(hot.temperature / MILLIDEGREE_PER_DEGREE,
++	if (trips.hot_temp < INT_MAX) {
++		u8 hot_c = clamp_val(trips.hot_temp / MILLIDEGREE_PER_DEGREE,
+ 				     0, U8_MAX);
+ 
+ 		thresholds[ACPM_TMU_HW_TRIP_THRESHOLD] = hot_c;
+ 		hysteresis[ACPM_TMU_HW_TRIP_THRESHOLD] =
+-			clamp_val(hot.hysteresis / MILLIDEGREE_PER_DEGREE,
++			clamp_val(trips.hot_hyst / MILLIDEGREE_PER_DEGREE,
+ 				  0, hot_c);
+ 	} else {
+ 		thresholds[ACPM_TMU_HW_TRIP_THRESHOLD] = U8_MAX;
+@@ -333,17 +350,27 @@ static int acpm_tmu_program_thresholds(struct thermal_zone_device *tz,
+ 
+ 	/*
+ 	 * ACPM enables both RISE[i] and FALL[i] per bit in inten, and probes
+-	 * fire independently, so cooler probes would trigger FALL at low while
+-	 * the zone is above it. Park FALL[0] at its minimum code with
+-	 * hysteresis = high; cooling below low relies on polling.
++	 * fire independently, so cooler probes trigger FALL at low while the
++	 * zone is above it. Use FALL[0] while high is at or below the lowest
++	 * passive trip, which covers all times the zone may not be polled.
++	 * Otherwise park it at its minimum code with hysteresis = high.
+ 	 */
+-	if (high < INT_MAX) {
++	if (low >= 0 && high <= trips.passive_temp)
++		fall_low = low;
++
++	if (high < INT_MAX || fall_low > -INT_MAX) {
+ 		u8 high_c = DIV_ROUND_UP(clamp(high, 0,
+ 					       U8_MAX * MILLIDEGREE_PER_DEGREE),
+ 					 MILLIDEGREE_PER_DEGREE);
++		u8 fall_c = 0;
++
++		/* FALL triggers below its threshold: floor(low / 1000) + 1 C */
++		if (fall_low > -INT_MAX)
++			fall_c = min(fall_low / MILLIDEGREE_PER_DEGREE + 1,
++				     high_c);
+ 
+ 		thresholds[0] = high_c;
+-		hysteresis[0] = high_c;
++		hysteresis[0] = high_c - fall_c;
+ 		inten = BIT(0);
+ 	}
+ 
+@@ -351,7 +378,8 @@ static int acpm_tmu_program_thresholds(struct thermal_zone_device *tz,
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = acpm_tmu_update_thresholds(sensor, thresholds, hysteresis, inten);
++	ret = acpm_tmu_update_thresholds(sensor, thresholds, hysteresis, inten,
++					 fall_low);
+ 
+ 	pm_runtime_put_autosuspend(dev);
+ 
+@@ -362,7 +390,8 @@ static int acpm_tmu_set_trips(struct thermal_zone_device *tz, int low, int high)
+ {
+ 	struct acpm_tmu_sensor *sensor = thermal_zone_device_priv(tz);
+ 
+-	/* The core remembers high even if programming fails; low relies on polling. */
++	/* The core remembers this window even if programming fails. */
++	sensor->low = low;
+ 	sensor->high = high;
+ 
+ 	return acpm_tmu_program_thresholds(tz, NULL, INT_MAX);
+@@ -371,12 +400,13 @@ static int acpm_tmu_set_trips(struct thermal_zone_device *tz, int low, int high)
+ static int acpm_tmu_set_trip_temp(struct thermal_zone_device *tz,
+ 				  const struct thermal_trip *trip, int temp)
+ {
+-	if (trip->type != THERMAL_TRIP_HOT)
++	if (trip->type == THERMAL_TRIP_HOT) {
++		if (temp != THERMAL_TEMP_INVALID &&
++		    (temp < 0 || temp > U8_MAX * MILLIDEGREE_PER_DEGREE))
++			return -EINVAL;
++	} else if (trip->type != THERMAL_TRIP_PASSIVE) {
+ 		return 0;
+-
+-	if (temp != THERMAL_TEMP_INVALID &&
+-	    (temp < 0 || temp > U8_MAX * MILLIDEGREE_PER_DEGREE))
+-		return -EINVAL;
++	}
+ 
+ 	/*
+ 	 * The core can skip .set_trips() when the window is unchanged and has
+@@ -452,6 +482,27 @@ static u32 acpm_tmu_clear_pending_irq(struct acpm_tmu_sensor *sensor)
+ 	return pending;
+ }
+ 
++/*
++ * Every probe raises FALL[0] on its own, also while the zone, which reads
++ * as its hottest probe, is still above low.
++ */
++static bool acpm_tmu_below_low(struct acpm_tmu_sensor *sensor)
++{
++	struct acpm_tmu_priv *priv = sensor->priv;
++	const struct acpm_tmu_ops *ops = &priv->handle->ops->tmu;
++	int temp = 0, ret;
++
++	guard(mutex)(&sensor->lock);
++
++	if (sensor->fall_low == -INT_MAX || !sensor->enabled)
++		return false;
++
++	ret = ops->read_temp(priv->handle, priv->mbox_chan_id,
++			     sensor->group->id, &temp);
++
++	return ret || temp * MILLIDEGREE_PER_DEGREE <= sensor->fall_low;
++}
++
+ static irqreturn_t acpm_tmu_thread_fn(int irq, void *id)
+ {
+ 	struct acpm_tmu_priv *priv = id;
+@@ -478,8 +529,10 @@ static irqreturn_t acpm_tmu_thread_fn(int irq, void *id)
+ 
+ 		handled = true;
+ 
+-		/* Ignore BIT(8) (forced enabled by firmware for slot 7) and parked FALL[0]. */
+-		if (pending & ACPM_TMU_INTPEND_RISE0)
++		/* Ignore BIT(8) (forced enabled by firmware for slot 7). */
++		if ((pending & ACPM_TMU_INTPEND_RISE0) ||
++		    ((pending & ACPM_TMU_INTPEND_FALL0) &&
++		     acpm_tmu_below_low(sensor)))
+ 			thermal_zone_device_update(sensor->tzd,
+ 						   THERMAL_EVENT_UNSPECIFIED);
+ 	}
+@@ -568,6 +621,8 @@ static int acpm_tmu_probe(struct platform_device *pdev)
+ 		mutex_init(&sensor->lock);
+ 		sensor->group = &data->sensor_groups[i];
+ 		sensor->priv = priv;
++		sensor->fall_low = -INT_MAX;
++		sensor->low = -INT_MAX;
+ 		sensor->high = INT_MAX;
+ 
+ 		tzd = devm_thermal_of_zone_register(dev, i, sensor,
 
----
-André Draszik (7):
-      arm64: dts: exynos: gs101: raise critical trips
-      arm64: dts: exynos: gs101: tune CPU thermal zones
-      firmware: samsung: acpm: add TMU set_hysteresis op
-      thermal/drivers/samsung: acpm-tmu: OR pending bits
-      thermal/drivers/samsung: acpm-tmu: fix IRQ storm
-      thermal/drivers/samsung: acpm-tmu: honour low if unpolled
-      thermal/drivers/samsung: acpm-tmu: add .get_trend()
-
- arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi   |  23 +--
- drivers/firmware/samsung/exynos-acpm-tmu.c         |  29 ++-
- drivers/firmware/samsung/exynos-acpm-tmu.h         |   3 +
- drivers/firmware/samsung/exynos-acpm.c             |   1 +
- drivers/thermal/samsung/acpm-tmu.c                 | 200 ++++++++++++++++-----
- .../linux/firmware/samsung/exynos-acpm-protocol.h  |   3 +
- 6 files changed, 196 insertions(+), 63 deletions(-)
----
-base-commit: 799dd936553182df5770dde7f38d94c8337df75a
-change-id: 20261127-b4-acpm-tmu-irq-storm-dc0fabb5e387
-prerequisite-message-id: <20261125173959.2198116-1-christian.loehle@arm.com>
-prerequisite-patch-id: e76cca78612886c74f766e2724c499e67208fcae
-
-Best regards,
 -- 
-André Draszik <andre.draszik@linaro.org>
+2.56.1.915.g69d5ec7298-goog
 
 
