@@ -2,92 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0CD9606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 08:55:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA0F3606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 08:59:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FjfH92Xe;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=It7QiJNu;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u5eniWS2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M2DznsbJ;
+	dkim=pass (2048-bit key) header.d=ffroot-co-za.20260707.gappssmtp.com header.i=@ffroot-co-za.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=LcJMfxKs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5jiC9+YKwkSPcBCEyDWh+CKNDqtauw/Hsygq8mpCDBs=; b=FjfH92Xecrt0lS
-	uUy2P3JtpNW2L082Lr28GAPJixut5oniuETUVBsgR11tG4hsEicVIwAiy2Wbiwmdn068XQNuI/qas
-	D9QhKMwwlWe62I/v2rAlY+ChYiBF9MM3dow7PyqUkU1n1+uQlNUpxYwzTYFDIwwEa/L1O5/MXJakf
-	N80lfYNpGpNytQE1ObPQb3IzfjpCC5a3TrMvaAzsAkVba0iFflttlp8gwQEWct4EnGHpCeJZfheZJ
-	z1k7Nmn3CFekPi2r/USDWfc3Au4vy2V3WPpeSKBpyPKfMS7A2oIlW4GSIwPdEoZfyHwhO3y/Y7OwK
-	wspv6JVRLMKNjas5hQeg==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=++rH0/012y6T0UpJ6Adk2jYsjDW3PvB5CxE5lKB0HKE=; b=M2DznsbJyuRH8MyJsqa8kkypuP
+	6lPpyfPxTZlVQUI7IBNdH8UG4rdbIhKwRjCxcd/eNMK3Xv/2h7dmQv23MUsPHqp7QT+LA01PkrXHm
+	EyuhpNyXdFdOWNkwQxWiAVFK9VG4rhVuiquC2GuaXs+3EzE2+mS03+X7mRphBQOF6GZQFaliLxmbH
+	rfdsAjLD75zi6cbGSLwgfRClxdcEpy0r92eQmqjtltaW45Y7ToP8clL4Ewl8kIv+goeaE+J1VGRW5
+	AmmoS5JZZBOElHJB9ZPR5X5OIlBz6ZDwjXYj3H9qAQ0YfBYAMDFnazAoMH1eI3YIWumDl3h7bS8cc
+	7QIDN3oA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUVG-000000050ZX-3ynS;
-	Mon, 07 Dec 2026 08:55:22 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xaUYw-000000051KU-2TSI;
+	Mon, 07 Dec 2026 08:59:10 +0000
+Received: from mail-wr1-x42b.google.com ([2a00:1450:4864:20::42b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUV6-000000050NS-1dhH
-	for linux-arm-kernel@bombadil.infradead.org;
-	Mon, 07 Dec 2026 08:55:12 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=5jiC9+YKwkSPcBCEyDWh+CKNDqtauw/Hsygq8mpCDBs=; b=It7QiJNuuQbMhgJ5486gmJUH12
-	YHOf3HA02+zGisiXr4FE3Ywf/8LTxaZMq75EbH8GLd3Gs0y1QPeIM6cWE/U+p711PbghEP9Yk3xsh
-	LzTnC9FALdINUiwZZUIHQaTGXeRlcuS7d/Fr3w9wQqzYWbsstNRmTdA1ZbWRfVPoA/dkeG9pWxsLp
-	xthAkbuOGi3KgLNTIyBTzj58lNyETZdo48d3S+dr5qUjzjTts31LYfOODkE7HaDEbnw2wd94uLh10
-	3AsCC+5JAmIEy1L58t6VOXBslurwy3jS94bJuqFK2QEI9Q4INbhkq6HDGI/W/GSrv9b+1gkQkGSz0
-	DW1noeWA==;
-Received: from out-188.mta0.migadu.com ([2001:41d0:1004:224b::bc] helo=mta0.migadu.com)
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUV1-0000000GBBY-2AoG
+	id 1xaUYt-000000051Ja-2iFy
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 08:55:10 +0000
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=XRFiOeKdL50bpiNdQ0tI0y9C95NMCFcWq765FW1paN8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796633700; v=1; x=1797238500;
- b=u5eniWS22xHHFE6kBHuMU2agcV+OZ2v1jKK4RDXNGkmlbFZRvAzSiU5jQ3I62bjnJ99PvXht
- CLhPLwEFouwapy5vZI5cryaftCD2rQ3b0xwurMKKSCfHpdgt+YddfgA48r3AlMJENoiwz+5fIaW
- f4egZWVnTmykxIoINsU+Z3kQ=
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 10eadfef76e1b6dd;
-	Mon, 07 Dec 2026 08:54:58 +0000
-X-Mizu-Trace-ID: 10eadfef76e1b6dd
-X-Migadu-Flow: FLOW_OUT
-From: Fuad Tabba <fuad.tabba@linux.dev>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Quentin Perret <qperret@google.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Martijn Bogaard <martijnbogaard@google.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Fuad Tabba <tabba@google.com>,
-	kvmarm@lists.linux.dev,
+	Mon, 07 Dec 2026 08:59:09 +0000
+Received: by mail-wr1-x42b.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so1849178f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 00:59:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ffroot-co-za.20260707.gappssmtp.com; s=20260707; t=1796633945; x=1797238745; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=++rH0/012y6T0UpJ6Adk2jYsjDW3PvB5CxE5lKB0HKE=;
+        b=LcJMfxKsawxTNGDHL8bq+UAUQFOv7tTxOL+F4/xXikvtxBDaICMmXVQg/rmvmB0lI1
+         VP9Rc0xEtGyHPaslC5FwvGa0qUXAkxm8jbqiKsocR/BWSq1aN3aruytO4w213+UQXQBD
+         l5p7uin/ZJZuzfGG2ZeuYob824f1TSFJ05MzzLj20zn/iW+aGWg7zUC4pIzVsujUIYwo
+         BXlk/G7/hdKjdSyvsD1CUF0PzMJ9KJNjjjGb7YosF80A2VJNPUNZR5sJKwGmLNukKHQ2
+         Cc4X50EXNDOoEK3qbU6P7GJikmmFrEfC3W5G/UMHSlNb4beglcEqT3dnY71R9QEQwWww
+         o8Cg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796633945; x=1797238745;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=++rH0/012y6T0UpJ6Adk2jYsjDW3PvB5CxE5lKB0HKE=;
+        b=lqvkW0hZPy7SPgoCtHL2dbRKmouI+/nmyeisnVEnxCx1yEnRfMu0k6wkK6lF+TzIwz
+         vVEztu8zEocHiICukUHysicD33Wnhqi7qh1x8io+9qDXbMSOFwSDq6TlKwrtFzQ+Cipl
+         fChgv9XrMO6U50n7ucXZ+5N/TWE5ADSw2eOyzkLa1BfWUy2dm8Oa4/5t5XeJdv1FTzMM
+         ZWSgqHOBSve91Ptxu/FSMsPQUQnSStZw6vdNTYiixtKbl+Xon1V/M1PyfeBBw2vMvnZW
+         flhF2DpFtuRPC/exYHYQ9ro4fKufhUjZUe6+CSl9beJLVld1EreYAYQJa8W2f2M03SXQ
+         FZSQ==
+X-Forwarded-Encrypted: i=1; AL+hErFvSWAeQo+dmxv3Dt2x9OOVRlNa+Z9KFMVlE4nR5p5Eo4j0PeS6kfz5C7B4Yk02/l39qWNQ3xvC/4+nH9w7zNBf@lists.infradead.org
+X-Gm-Message-State: AB4q+uFgstm1MZIC4CRC8TDtJ4q5zoF7P+Y0UnDdVevRq7BofiLwo7nh
+	x0BbYEEBZa9SnQD3J/UwUOZMCIdoCrxVGSUtum3l5Xgmy8DYXbhy30AcQpF8gxpQR5Q=
+X-Gm-Gg: AZFdTZc9k1cm/Dh3717zh6p5+R+RW1vMgSwhnjEbtZl0zkjypymBjAGY03RE3PIKVQx
+	XR3FP4JbuSRZc79ZLjYwUI+xhhbRhanuliVFEFD/GRABAg2J6dQsMgScFOfq5XLPXfC4/O23mhw
+	83q69xniuuClSDA/uxabMOalURIDn152Mv4zOvij80Tmv12Sp1DFdvAjdvYmp8XpPiCDaqLI4A4
+	9CVDXqzsC1bnl7vAkheeZjb59462Jrbe7bXeeQlALkOTDimYW7nGJmufKpnu1VWQZeeMuZMey/B
+	MufRB/rp9KjLBNQmJP/Phw/pBNtE/MKKzSUaCgrl3Ep2sBBiX03J2LMm5hq+sCVjyQH1R9o6xgJ
+	Alc/sRev61be+7OF8KjdJrmDxK1eDTFVyUShwMAoadqMlKBGt1ucbN8huEVeJqXYYyXdCUnj8hc
+	QEZefT9EbpEDvyghnhqMgQJ3HITd0wAo8I0BGlsiov5748u4y2TMOMO1c/aTJYUKya4XwCmNE7/
+	76nDppTq5C2M5kMHG7YNJx89p6VMv43hSWEhPIjuTvXZladj+iSXp6UT8UzKlXDL3z5rsQ2OPQB
+	Z1zmG8c1Jc9pR0ASn9LSM0qVqBIbld1mS2RdVH6B5PaTQsrScHE/rIH6FB7N
+X-Received: by 2002:a05:6000:2c13:b0:494:bf39:21a5 with SMTP id ffacd0b85a97d-4d1e8611ea0mr18060012f8f.10.1796633944618;
+        Mon, 07 Dec 2026 00:59:04 -0800 (PST)
+Received: from localhost ([102.33.165.38])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174c08b17sm22505161f8f.54.2026.12.07.00.59.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 00:59:04 -0800 (PST)
+From: Andrew Gaylard <ag@ffroot.co.za>
+To: Qin Jian <qinjian@cqplus1.com>,
+	Qin Jian <qinjian@sunmedia.com.cn>,
+	soc@kernel.org
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
 	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 3/3] KVM: arm64: Honour the requested IPA size under pKVM
-Date: Mon,  7 Dec 2026 08:54:56 +0000
-Message-ID: <20261207085456.3756860-4-fuad.tabba@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207085456.3756860-1-fuad.tabba@linux.dev>
-References: <20261207085456.3756860-1-fuad.tabba@linux.dev>
+	devicetree@vger.kernel.org,
+	Andrew Gaylard <ag@ffroot.co.za>
+Subject: [PATCH v6 0/6] ARM: sunplus: add Tibbo LTPP3G2 board support
+Date: Mon,  7 Dec 2026 10:58:42 +0200
+Message-ID: <20261207085848.397481-1-ag@ffroot.co.za>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_085508_868095_DA63F609 
-X-CRM114-Status: GOOD (  16.62  )
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261207_005907_796755_28CB915F 
+X-CRM114-Status: GOOD (  17.49  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -98,144 +104,110 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On a pKVM host, every VM gets the host's IPA limit, whatever size the
-VMM requested with KVM_VM_TYPE_ARM_IPA_SIZE. The vgic_init selftest
-fails where that limit exceeds 40 bits.
+The Tibbo LTPP3G2 is a board based on the Sunplus SP7021 SoC:
+https://tibbo.com/store/tps/ltpp3g2.html
+It is the platform that underpins Tibbo's industrial IoT products.
 
-EL2, however, gives the guest the host stage 2's VTCR, whose IPA size
-can be smaller than the limit. KVM_RUN fails with -ERANGE on a guest
-access beyond that size.
+This series adds board support:
 
-Honour the request in the host, and have EL2 size the guest's stage 2
-from the IPA size the host set for the VM. EL2 rejects a size below 32
-bits or beyond the host's IPA limit, which the host copies to EL2
-before it is deprivileged.
+ - Patch 1: vendor prefix for Tibbo Technology.
+ - Patch 2: document tibbo,ltpp3g2 compatible string in the SP7021
+             board binding.
+ - Patch 3: add device tree nodes for SP7021 peripherals that have
+             drivers (PWM, watchdog, eMMC), plus a label on the
+             gpio-leds node so board DTS files can override it.
+             Also: move memory@0 to the DTSI (512MB is fixed in the
+             SP7021 package), and remove unused board-specific pinmux
+             nodes (emac_pins, sdcard_pins) from the DTSI.
+ - Patch 4: enable SMP via PSCI 0.2 (SMC) on the SP7021.
+ - Patch 5: add the board DTS for the LTPP3G2, covering eMMC, a bit-banged
+             I2C bus, PWM, watchdog, and two GPIO LEDs.
+ - Patch 6: update sp7021_defconfig to enable the drivers used by the
+             LTPP3G2 and correct a few defaults.
 
-Fixes: 60dfe093ec13 ("KVM: arm64: Instantiate guest stage-2 page-tables at EL2")
-Reviewed-by: Vincent Donnefort <vdonnefort@google.com>
-Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
----
- arch/arm64/include/asm/kvm_hyp.h |  1 +
- arch/arm64/kvm/arm.c             |  1 +
- arch/arm64/kvm/hyp/nvhe/pkvm.c   | 20 ++++++++++++++++----
- arch/arm64/kvm/mmu.c             |  4 +---
- 4 files changed, 19 insertions(+), 7 deletions(-)
+All six patches are acked: patches 1 and 2 by Conor Dooley, patches 3
+to 6 by Qin Jian (SP7021 platform maintainer). SoC maintainers, could
+you perhaps take this series through the soc tree?
 
-diff --git a/arch/arm64/include/asm/kvm_hyp.h b/arch/arm64/include/asm/kvm_hyp.h
-index b0e42be3d9eef..8cffdf614af46 100644
---- a/arch/arm64/include/asm/kvm_hyp.h
-+++ b/arch/arm64/include/asm/kvm_hyp.h
-@@ -154,6 +154,7 @@ extern u64 kvm_nvhe_sym(id_aa64smfr0_el1_sys_val);
- 
- extern unsigned long kvm_nvhe_sym(__icache_flags);
- extern unsigned int kvm_nvhe_sym(kvm_arm_vmid_bits);
-+extern u32 kvm_nvhe_sym(kvm_ipa_limit);
- extern enum mitigation_state kvm_nvhe_sym(spectre_v2_state);
- extern enum mitigation_state kvm_nvhe_sym(spectre_v4_state);
- extern enum mitigation_state kvm_nvhe_sym(spectre_bhb_state);
-diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index 157bf4b812020..81262193ffaca 100644
---- a/arch/arm64/kvm/arm.c
-+++ b/arch/arm64/kvm/arm.c
-@@ -2836,6 +2836,7 @@ static void kvm_hyp_init_symbols(void)
- 	kvm_nvhe_sym(id_aa64smfr0_el1_sys_val) = read_sanitised_ftr_reg(SYS_ID_AA64SMFR0_EL1);
- 	kvm_nvhe_sym(__icache_flags) = __icache_flags;
- 	kvm_nvhe_sym(kvm_arm_vmid_bits) = kvm_arm_vmid_bits;
-+	kvm_nvhe_sym(kvm_ipa_limit) = get_kvm_ipa_limit();
- 
- 	kvm_nvhe_sym(spectre_v2_state) = arm64_get_spectre_v2_state();
- 	kvm_nvhe_sym(spectre_v4_state) = arm64_get_spectre_v4_state();
-diff --git a/arch/arm64/kvm/hyp/nvhe/pkvm.c b/arch/arm64/kvm/hyp/nvhe/pkvm.c
-index 4d2b9b4c678a4..49440a7bf34f7 100644
---- a/arch/arm64/kvm/hyp/nvhe/pkvm.c
-+++ b/arch/arm64/kvm/hyp/nvhe/pkvm.c
-@@ -30,6 +30,8 @@ unsigned long __icache_flags;
- /* Used by kvm_get_vttbr(). */
- unsigned int kvm_arm_vmid_bits;
- 
-+u32 __ro_after_init kvm_ipa_limit;
-+
- unsigned int kvm_host_sve_max_vl;
- 
- /*
-@@ -505,7 +507,8 @@ static void unpin_host_vcpus(struct pkvm_hyp_vcpu *hyp_vcpus[],
- }
- 
- static void init_pkvm_hyp_vm(struct kvm *host_kvm, struct pkvm_hyp_vm *hyp_vm,
--			     unsigned int nr_vcpus, pkvm_handle_t handle)
-+			     unsigned int nr_vcpus, pkvm_handle_t handle,
-+			     u64 vtcr)
- {
- 	struct kvm_s2_mmu *mmu = &hyp_vm->kvm.arch.mmu;
- 	int idx = vm_handle_to_idx(handle);
-@@ -525,7 +528,7 @@ static void init_pkvm_hyp_vm(struct kvm *host_kvm, struct pkvm_hyp_vm *hyp_vm,
- 	/* VMID 0 is reserved for the host */
- 	atomic64_set(&mmu->vmid.id, idx + 1);
- 
--	mmu->vtcr = host_mmu.arch.mmu.vtcr;
-+	mmu->vtcr = vtcr;
- 	mmu->arch = &hyp_vm->kvm.arch;
- 	mmu->pgt = &hyp_vm->pgt;
- }
-@@ -890,6 +893,8 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
- 	unsigned int nr_vcpus;
- 	pkvm_handle_t handle;
- 	void *pgd;
-+	u32 phys_shift;
-+	u64 vtcr;
- 	int ret;
- 
- 	ret = hyp_pin_shared_mem(host_kvm, host_kvm + 1);
-@@ -908,8 +913,15 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
- 		goto err_unpin_kvm;
- 	}
- 
-+	phys_shift = VTCR_EL2_IPA(READ_ONCE(host_kvm->arch.mmu.vtcr));
-+	if (phys_shift < ARM64_MIN_PARANGE_BITS || phys_shift > kvm_ipa_limit) {
-+		ret = -EINVAL;
-+		goto err_unpin_kvm;
-+	}
-+
-+	vtcr = kvm_get_vtcr(id_aa64mmfr0_el1_sys_val, id_aa64mmfr1_el1_sys_val, phys_shift);
- 	vm_size = pkvm_get_hyp_vm_size(nr_vcpus);
--	pgd_size = kvm_pgtable_stage2_pgd_size(host_mmu.arch.mmu.vtcr);
-+	pgd_size = kvm_pgtable_stage2_pgd_size(vtcr);
- 	pgd = kern_hyp_va_host(pgd_hva);
- 	if (!IS_ALIGNED((unsigned long)pgd, pgd_size)) {
- 		ret = -EINVAL;
-@@ -926,7 +938,7 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
- 	if (ret)
- 		goto err_free_hyp_vm;
- 
--	init_pkvm_hyp_vm(host_kvm, hyp_vm, nr_vcpus, handle);
-+	init_pkvm_hyp_vm(host_kvm, hyp_vm, nr_vcpus, handle, vtcr);
- 
- 	ret = kvm_guest_prepare_stage2(hyp_vm, pgd);
- 	if (ret)
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index 1db10d8d6db73..861d10983d0d0 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -972,9 +972,7 @@ static int kvm_init_ipa_range(struct kvm_s2_mmu *mmu, unsigned long type)
- 	u32 phys_shift;
- 
- 	phys_shift = KVM_VM_TYPE_ARM_IPA_SIZE(type);
--	if (is_protected_kvm_enabled()) {
--		phys_shift = kvm_ipa_limit;
--	} else if (phys_shift) {
-+	if (phys_shift) {
- 		if (phys_shift > kvm_ipa_limit ||
- 		    phys_shift < ARM64_MIN_PARANGE_BITS)
- 			return -EINVAL;
+Tested on LTPP3G2 hardware on next-20261204.
+
+Changes in v6:
+ - rebase on next-20261204
+ - collect the Acked-by tags from Conor Dooley and Qin Jian
+ - use the usual subject prefixes: "ARM: dts:", "ARM: sunplus:",
+   "ARM: configs:"
+ - patch 6: put sp7021_defconfig in "make savedefconfig" order, and
+   drop CONFIG_ARM_PSCI and CONFIG_NVMEM (both are selected by other
+   options); the resulting .config is unchanged
+
+Changes in v5:
+ - fix a problem reported by sashiko-bot:
+   - update patch 3's commit message to explain the removal of emac_pins
+     and sdcard_pins (unused board-specific nodes not belonging in the
+     SoC DTSI) and the move of emmc_pins to the board DTS
+
+Changes in v4:
+ - fix problems reported by sashiko-bot
+   - fix PSCI method: use smc (confirmed by boot log: "SMC Calling Convention v1.0")
+   - move board-specific mmc0 properties (bus-width, non-removable, etc.)
+     from the SoC DTSI to the LTPP3G2 board DTS
+ - fix similar problems, i.e. nodes that don't belong in the DTSI
+   - move emmc_pins pinmux node from the SoC DTSI to the board DTS
+   - remove unused emac_pins and sdcard_pins from the SoC DTSI
+   - move memory@0 to the SoC DTSI (512MB is fixed in the SP7021 package)
+
+Changes in v3:
+ - fix problems noted by Krzysztof Kozlowski
+   - put the Tibbo vendor prefix in correct alphabetical order
+   - remove bootargs from chosen
+   - name DTS nodes correctly
+ - fix problems reported by sashiko-bot
+   - add tibbo,ltpp3g2 compatible string to sunplus,sp7021.yaml
+   - rename i2c_tps to i2c
+   - rename system-led to led-0
+   - rename sg-led to led-1
+   - add the missing pinmux node: pins_uart3
+   - fix pins_i2ctps: use SPPCTL_PCTL_L_OU1|ODR, not L_OUT|ONV|ODR
+   - fix pins_btuart: remove SPPCTL_PCTL_L_ONV from BT UART RTS
+ - don't disable CONFIG_SMP, instead enable CONFIG_ARM_PSCI
+   and add psci to sunplus-sp7021-achip.dtsi
+ - increase i2c-gpio,delay-us from 1 to 5
+
+Changes in v2:
+ - fix issues spotted by sashiko-bot.
+
+v5: https://lore.kernel.org/all/20260924164922.117236-1-ag@ffroot.co.za/
+
+Andrew Gaylard (6):
+  dt-bindings: vendor-prefixes: Add Tibbo
+  dt-bindings: arm: sunplus: add Tibbo LTPP3G2 board compatible string
+  ARM: dts: sunplus: add PWM, watchdog and MMC nodes to SP7021 DTSI
+  ARM: sunplus: enable SMP via PSCI on SP7021
+  ARM: dts: sunplus: add Tibbo LTPP3G2 board
+  ARM: configs: sp7021: fix defaults and enable existing device drivers
+
+ .../bindings/arm/sunplus,sp7021.yaml          |   2 +
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ MAINTAINERS                                   |   6 +
+ arch/arm/boot/dts/sunplus/Makefile            |   5 +-
+ .../dts/sunplus/sunplus-sp7021-achip.dtsi     |   9 +
+ .../dts/sunplus/sunplus-sp7021-demo-v3.dts    |   4 -
+ .../dts/sunplus/sunplus-sp7021-ltpp3g2.dts    | 193 ++++++++++++++++++
+ arch/arm/boot/dts/sunplus/sunplus-sp7021.dtsi |  74 +++----
+ arch/arm/configs/sp7021_defconfig             |  30 +++
+ 9 files changed, 276 insertions(+), 49 deletions(-)
+ create mode 100644 arch/arm/boot/dts/sunplus/sunplus-sp7021-ltpp3g2.dts
+
+
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
 -- 
-2.47.3
+2.53.0
 
 
