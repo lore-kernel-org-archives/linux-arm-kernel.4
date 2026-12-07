@@ -2,62 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90393606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 12:22:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C643606A33C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 12:26:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Rl5eJYof;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ySUjqOC7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PXyJqRtP;
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Tqd2uPdH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=vfrd/InV3xkZfv7rDPCGUKYrHXTy/4M3foo/RQr4qeQ=; b=Rl5eJYofqBzG9U/4evDUrwbzQv
-	UeKve/d1nQ8lpEX/VDPP8LpCGsLElvoAKPOTZYWnrYcWDvWEngJgiXks6MNNorZKuE6KzRNFu7Jjs
-	5imjvQqAew9eCHXZsi82OOVeh7t1pY3jiAz4BfipactvKCSeK6sEBZkdFFe6jCsQo3DND/B2Gyxz+
-	gWXONiXKMTX6mziptf0GWjatRNpkqZoSp4LeAtap8akU8xcuJvoCe/JsqG0Bs4qPC5ixWNfO3tb2V
-	M4BrItm56dHjzDxJccI5xtinN5NiftxGqQZLmrLUXPKiZ0UuHKIXwdoJQJaXtzZw1C8KtUC0DF/tE
-	8a3TGr9A==;
+	bh=5y5UZdrcf0v2mJutjkRPD7CAd1RTPS3nNZUQ+t9UAGU=; b=PXyJqRtPNLexbIujJKQCbzPKef
+	gxyTt1BXgKhJpJ/XsQgzZrLZa0PceOVa8HtaT4GtkL2KIsfUozmnD0TaGw3o45RQ6EEHPsXFtv0Gc
+	cuavnKCtzVFPE1UjaUbY/OoTqaEbpz+qKP8I6DJbeE07hicWvLC9MUy1vWnJbmVBwm3b+UOlIt/Hk
+	0AO4FVIQuDPyTUZRpvIFJ6PEzsWlGblV946KvP1D0vi+33BEkwcMEeE4BUJUSGgj1nzcDFKAYc6zb
+	qObzcnNMxYE8SGQQEIFcSJSwcrgH9OrTGlfJzRqWhbDhzgnbalneG7r6Horf+frnNW1QjrLun6tDc
+	Td3kwGLg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXjM-00000005aOo-1yFr;
-	Mon, 07 Dec 2026 12:22:08 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xaXnu-00000005ayj-0EKT;
+	Mon, 07 Dec 2026 12:26:50 +0000
+Received: from esa.microchip.iphmx.com ([68.232.153.233])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXjL-00000005aOK-27sa
+	id 1xaXnp-00000005axV-1ocO
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 12:22:07 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id ED795407B9;
-	Mon,  7 Dec 2026 12:22:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B6861F00A12;
-	Mon,  7 Dec 2026 12:22:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796646126;
-	bh=vfrd/InV3xkZfv7rDPCGUKYrHXTy/4M3foo/RQr4qeQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ySUjqOC7wf+PZRZVbwGGWO/Se6m+1WRA9P1wacEItrOpifxXjjS8rgU6rAPUvwCdS
-	 FJI/nhgxolGHCH0/UbPl8Df6TPlvKtTzRgg7D124hzEmjHkGLesuDOPdlf9hKRLvu9
-	 E0H0dERPRI9ra9n4ju+dJcP5FVEzrnExG4hmReF4=
-Date: Mon, 7 Dec 2026 21:22:04 +0900
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
-Cc: linux-usb@vger.kernel.org, nkapron@google.com, daniel@zonque.org,
-	haojian.zhuang@gmail.com, robert.jarzmik@free.fr,
-	bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH usb-next v4] usb: gadget: pxa27x_udc: fix request
- completion locking on PREEMPT_RT
-Message-ID: <2026120724-appliance-resident-91e6@gregkh>
-References: <20261205232247.38270-1-xinsheng.zhu.ny@gmail.com>
+	Mon, 07 Dec 2026 12:26:47 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796646414; x=1828182414;
+  h=from:subject:date:message-id:mime-version:
+   content-transfer-encoding:to:cc;
+  bh=PmyooJwgZZbjvEEX9bcLBlQf3Oy73w3k6zp+d5vc8IY=;
+  b=Tqd2uPdHML9Km5QM5Ij/BUWK437RnXxGhS3wXhv2ABp7vEs+58I0jZ0m
+   SO2R0Gl5M8eQYgplOmJgmjpC1yIs7TFq89aXn8ruQjPhjdmbAYADOLYjp
+   1ackr9Iq+Tdv+9yM7cmI/gZ4q00YK5a7QZJA+Q8ZDNtGkKBqIZRplbXXt
+   rDT3IBFa3py570wW+DlMeX569TyGDAQwZ3HG5fEIUEMBFvzo1RkHPm5IC
+   OKgu9T37NgKpt3JXi5rsCy2/6r5iW25n8FLa73gbsILf93Vz5UWFJclN5
+   w/Y9X68k+0ZFfTzqN7Tr8q8CQzAPdYJro9n+1ww8/hPcQEVQV4mtYs5WO
+   w==;
+X-CSE-ConnectionGUID: b6xQc+51SoqvwguFo84fgg==
+X-CSE-MsgGUID: MB+DP+qqTmmh0mE4kwz89w==
+X-IronPort-AV: E=Sophos;i="6.29,83,1794898800"; 
+   d="scan'208";a="67557609"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 05:26:53 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
+ chn-vm-ex2.mchp-main.com (10.10.87.31) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Mon, 7 Dec 2026 05:26:43 -0700
+Received: from [127.0.0.1] (10.10.85.11) by chn-vm-ex04.mchp-main.com
+ (10.10.85.152) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Mon, 7 Dec 2026 05:26:41 -0700
+From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+Subject: [PATCH net-next 0/9] net: sparx5: track FIB entries and trap them
+ to the CPU
+Date: Mon, 7 Dec 2026 13:26:15 +0100
+Message-ID: <20261207-sparx5-l3-fib-tracking-v1-0-bb83dbbff918@microchip.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205232247.38270-1-xinsheng.zhu.ny@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAOelFmsC/x3MTQqEMAxA4atI1ga0/uB4FZlF1VSDQ5S0DIXi3
+ S0uv8V7CTwpk4exSKD0Z8+nZNRlActuZSPkNRtMZfraVC36y2rs8Neg4xmD2uVg2dDR3A9m/dh
+ 2cJDjS8lxfMcTCAUUigG+9/0AZpfrP3IAAAA=
+To: Steen Hegelund <Steen.Hegelund@microchip.com>, Daniel Machon
+	<daniel.machon@microchip.com>, <UNGLinuxDriver@microchip.com>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
+CC: <linux-arm-kernel@lists.infradead.org>, <netdev@vger.kernel.org>,
+	=?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+X-Mailer: b4 0.15-dev
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261207_042645_702938_24956DA3 
+X-CRM114-Status: GOOD (  13.62  )
+X-Spam-Score: -4.7 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,45 +93,98 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 05, 2026 at 06:22:47PM -0500, Xinsheng Zhu wrote:
-> req_done() explicitly disables local interrupts around
-> usb_gadget_giveback_request(). The completion callback may acquire
-> spinlocks, which become sleeping locks on PREEMPT_RT and cannot be
-> acquired with interrupts disabled.
-> 
-> Use spin_unlock() and spin_lock() around the giveback, following
-> the locking pattern introduced in commit 8d63c83d8eb9
-> ("USB: gadget: dummy-hcd: Fix locking bug in RT-enabled kernels")
-> and commit 09bf21bf5249 ("usbip: Fix locking bug in RT-enabled kernels").
-> This keeps interrupts disabled during the giveback on non-RT kernels
-> without explicitly disabling them on PREEMPT_RT.
-> 
-> Require ep->lock to be held when calling req_done(),
-> ep_end_in_req() and ep_end_out_req(). Acquire the lock in the
-> previously unlocked EP0 completion paths to protect both request
-> removal and endpoint statistics updates.
-> 
-> pxa_ep_dequeue() drops ep->lock after finding the request but
-> before removing it from the queue. A concurrent completion may
-> retire and free the request in this window. Keep ep->lock held
-> across the request lookup and removal.
-> 
-> Remove the now unnecessary pflags parameter from the completion
-> helpers, update their kernel-doc and add lockdep_assert_held()
-> to req_done() to check its locking contract.
-> 
-> Fixes: 5e23e90f3388 ("USB: pxa27x_udc: Fix deadlocks on request queueing")
-> Signed-off-by: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+This is the second series adding L3 unicast routing offload for IPv4 and
+IPv6 to Sparx5 and LAN969x. This series adds the LPM VCAP, tracks every
+route of the main and local tables, and gives each one an LPM rule that
+traps to the CPU. The kernel still routes every frame, but the hardware
+now holds a rule for every prefix it has room for, which the later
+series turn into forwarding rules.
 
-What about this patch:
-	https://lore.kernel.org/r/20261204185128.1688263-1-praneethb2002@gmail.com
+Every route gets a rule of its own because the LPM VCAP is one flat
+table: a prefix without a rule is decided by whichever shorter rule
+covers it. Once rules forward, a route the hardware cannot forward must
+still trap rather than fall to a covering forwarding route. The one
+exception is a route whose rule cannot be installed, for example when
+the LPM VCAP is full. It is reported offload_failed and its traffic
+falls to the covering rule, as with mlxsw.
 
-?
+Patch 1 fixes a latent bug in the VCAP rule move algorithm. LPM is the
+first VCAP with rules of coprime size, and inserting or deleting such
+rules desyncs the hardware and software addresses.
+
+Patch 2 rate limits the error messages of a full VCAP, which with LPM
+any route add can hit.
+
+Patches 3-5 prepare the shared VCAP API. They add the LPM keysets and
+actionsets to the autogenerated model, make actionset decoding aware of
+type_id, which tells apart the two LPM actionsets of equal length, and
+add vcap_val_add_rule() with LPM debugfs output.
+
+Patch 6 adds the LPM VCAP implementation for sparx5 and lan969x.
+
+Patch 7 registers the FIB notifier and tracks IPv4 and IPv6 FIB entries.
+
+Patch 8 programs a trapping LPM rule for every tracked entry, and an
+IPv6 link-local trap.
+
+Patch 9 reports the trap and offload_failed flags of the routes.
+
+The plan for series adding l3 routing offload:
+
+  1: the routing registers and router legs, in net-next [1]
+  2: track FIB entries and trap them to the CPU, with the LPM VCAP
+     (this series)
+  3: main and local table arbitration, FIB rule refusal and neighbour
+     host routes
+  4: forwarding through a single nexthop, ECMP and blackhole routes
+  5: routes through nexthop objects
+
+[1] https://lore.kernel.org/r/20261125-sparx5_l3_routing-v4-0-86a9bac28fcf@microchip.com
+
+Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
+---
+Jens Emil Schulz Østergaard (9):
+      net: microchip: vcap: fix rule move for rules of coprime size
+      net: microchip: vcap: rate limit the messages of a full VCAP
+      net: microchip: vcap: add lpm vcap to autogen vcap api
+      net: microchip: vcap: make vcap actionset decoding type_id aware
+      net: microchip: vcap: add vcap_val_add_rule() and LPM debugfs output
+      net: sparx5: vcap: add lpm vcap implementation
+      net: sparx5: track IPv4 and IPv6 FIB entries
+      net: sparx5: trap tracked FIB entries to the CPU
+      net: sparx5: report the offload state of trapped routes
+
+ .../microchip/sparx5/lan969x/lan969x_vcap_ag_api.c |  373 ++++++-
+ .../microchip/sparx5/lan969x/lan969x_vcap_impl.c   |   12 +
+ .../net/ethernet/microchip/sparx5/sparx5_main.h    |   10 +
+ .../net/ethernet/microchip/sparx5/sparx5_router.c  | 1097 +++++++++++++++++++-
+ .../ethernet/microchip/sparx5/sparx5_tc_flower.c   |    7 +-
+ .../ethernet/microchip/sparx5/sparx5_tc_matchall.c |   18 +
+ .../ethernet/microchip/sparx5/sparx5_vcap_ag_api.c |  373 ++++++-
+ .../ethernet/microchip/sparx5/sparx5_vcap_ag_api.h |    6 +-
+ .../ethernet/microchip/sparx5/sparx5_vcap_impl.c   |   53 +-
+ .../ethernet/microchip/sparx5/sparx5_vcap_impl.h   |    5 +
+ drivers/net/ethernet/microchip/vcap/vcap_ag_api.h  |   94 +-
+ drivers/net/ethernet/microchip/vcap/vcap_api.c     |  211 ++--
+ drivers/net/ethernet/microchip/vcap/vcap_api.h     |    4 +-
+ .../net/ethernet/microchip/vcap/vcap_api_client.h  |    2 +
+ .../net/ethernet/microchip/vcap/vcap_api_debugfs.c |   11 +-
+ .../net/ethernet/microchip/vcap/vcap_api_kunit.c   |   81 +-
+ 16 files changed, 2227 insertions(+), 130 deletions(-)
+---
+base-commit: a16891a6c2f7d76bc491eacfe35e9e6408d7e4b5
+change-id: 20261204-sparx5-l3-fib-tracking-feb682d9a48f
+
+Best regards,
+-- 
+Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
+
 
