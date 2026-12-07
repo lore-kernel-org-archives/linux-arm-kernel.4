@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7A58606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 09:03:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7317F606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 09:04:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B8SbWmiP;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lge7tB9F
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WGqlsgOz;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ebyLDuVZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,68 +14,68 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2311ASTInq8bEFohzeDBad6zT5bjG93DKTVxygnHsyM=; b=B8SbWmiPAd+C33RCbt2VHwfLZa
-	Pm6Mn/RPyLfP1eV4qeSPL9C4P2lHz5v2zA7JftFITRtkRpJ8SKBzrs/L/IykaZyC92sjNb+sQnAZ7
-	SdOLWyBxMz5WXf09L6r5A4fdu5xX2Lgpb/MI1PxZMfkE4wt6a3BAVZsACPM4wlvgz1oPic49LVQ4Q
-	+lSIggjQEbI7A+Sr1QqDGB6M4EO9dPxoeSPQ7tU6VIzrzV1oM4NN1v88H6G3yhUQF7Z57k8F9fzAX
-	qgkMrx06OoMw30tWW4jjNXSb78RgEdk+Vwsp4EybIhpyb9FFkesFb6Vw5JJ7vhw4rwD2QDiHefwLW
-	5XTbES4w==;
+	bh=nZFSKX9FgFTiqDdUkE6K4n/hp4vtYRmLJVzrUPuo07w=; b=WGqlsgOzV997PD/9V978FiHf8N
+	eNS8HAzZF+lKqTVlEIn8swFHIxDXJD6WmLeexkR2Mzt7+wOllAToZm5INvaYRsFRZsapfEJWUTlsP
+	+0nZEw2KR9EjPLD8nlh3LVYu6qmmiG/CDzn2y/TByz88bzttPAHmz0YKhGFQwtvdrbuKxsMbSy8Tb
+	CUuoNPRoEeaWOaFYJTuFY7K6UyObsEV97N/dfxzMPW4AWQ3AWHm0QRIWkHdyUHHgQTAnJSDheySuT
+	fQd+d/duMOcFsrH4ZqM6cpcW6MWMPKomvooSXOooy9/tsORq9u8jszZFgoPr5yjPtUxNI+JHfYefQ
+	rHhHCzoQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUcr-000000052Hq-0ZQl;
-	Mon, 07 Dec 2026 09:03:15 +0000
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
+	id 1xaUdg-000000052Ro-0RMg;
+	Mon, 07 Dec 2026 09:04:04 +0000
+Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUco-000000052Gr-0BFz
+	id 1xaUdd-000000052Qy-2EZH
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 09:03:11 +0000
-Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so25273255e9.2
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 01:03:08 -0800 (PST)
+	Mon, 07 Dec 2026 09:04:02 +0000
+Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so2063846f8f.3
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 01:04:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796634187; x=1797238987; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796634239; x=1797239039; darn=lists.infradead.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=2311ASTInq8bEFohzeDBad6zT5bjG93DKTVxygnHsyM=;
-        b=Lge7tB9F+zRptIjl33t5whXFbpylaUqL+PXEMtUtBn09eFtQv9npqs1Ww/wSt73DwD
-         QwUF/ORwkRfzUGCh0w2PToCbvpA8sZ7Vw8N5scuWsqzrVSmOGCxuU76HQzWFfjqK+VHe
-         gBlesAHm7kcSpn+/+h5JDp7nPcsTL8VLfYkZ8UyqTTlaMgGUiLrUGoWzsWjrDQXWtsU1
-         PSAjKp9lF8yuWZCfp7a0hwGMnWOhRz46mrKr/ISobN3dWlTjUhtVBU5dhMKGBt/KD08a
-         1HDR7+uSgtua/OZh65U17B+Aabgsw3DoHRXFDuod0qRleOLow8y3fStD9qUx34/jldHI
-         MPRA==
+        bh=nZFSKX9FgFTiqDdUkE6K4n/hp4vtYRmLJVzrUPuo07w=;
+        b=ebyLDuVZOg5ZFVr8YpMCvSbxOvd1TS6ekJ8nFKQOiFxBwZImXa4F9TU4oJ5qVI3lIN
+         eYEH/JEmVwVxrck0bXAxZZxqzhc7VpM6NDXX99EigsXC1XiGPmSth6c5THVgKYEZ0Hh5
+         dAZD6W8tfbeFzhEhApaVQ8B0pleXuj9pOZDWkpB3wFvCG9Ei72UyekkAYX4YEhPaKXJS
+         EgxWt8AYgX+LVSXgvS619XS55atF6B8J9xMUtrHCjZz9OSam+8mwi3aBIiLCJdDKZIE7
+         ub0WQBwYr8OKkloa9cnyvHlqcwtRTbY+/G30Lu+6zkZjH+C8gQSP2cQDkOl4vfiTrBiJ
+         pJGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796634187; x=1797238987;
+        d=1e100.net; s=20260707; t=1796634239; x=1797239039;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2311ASTInq8bEFohzeDBad6zT5bjG93DKTVxygnHsyM=;
-        b=R+yRlFP5mlwiDx+ZZkcD+W5F2XBdMl8wPPSPO+Hq/LofrOr+xpnByUZCTxCdtzcSJY
-         +jds0Amj5TcPYC2bNYuUpThYrLoy8MFCGNe1WMpwUR4BbVNz8Jr9AkDMUrCRIebdb0U8
-         YMbQePWXfUAGSBC2EN6HDInakmUkUtV0CF+0JkV3jnR/RBrvasawIsqV7XtdZ8baDT6b
-         tQ29+igM/E7y22hBJ7w2pAUaEQxDx/pDi5qa6VOP+JOr1klb+mmHBSWUvXaC2AZ/qhgm
-         bhUxx+R9N8qm0O93XDrlCzpIOY3GzgRFMdj1mDE44gN6Li9UOxzPRxqhh+n0Cmoqv1qx
-         YCrg==
-X-Forwarded-Encrypted: i=1; AL+hErFu89kcYarydhoc4RSwrlrlAZF1g38o3iFG0MijqHYrp2FObB/U9wSmGnoj9WvMaK+Lr6T8Xrc2oXqP8uhJKE9g@lists.infradead.org
-X-Gm-Message-State: APuU4Z+lAfvKvwOsKro6Keikep9oKxv1ot0c+gGMpQCb1oj5Cmhalbbu
-	45WNN+eE0PmFVRAe7PuvDAXe79BomwZ8LABpOG+jnhs9uqTbGHU/mJo7XgbijCTgdQ==
-X-Gm-Gg: AZFdTZdpuO5TqTLqDMQdj/CQ8a//o7bKCMC38fzlJrjmaPA/Nf0fc1Y5NJO0YCKLc6Z
-	O+4QD+bkAvVSpmAfaiFGc6u2oaPmDZbtnjdd9wIPFVrxf64Oid6mZl2vpr3lyKwJp8EC+fgW9uB
-	ePjJ33mBZ2JcCOSvFQ3cg7bnT8MFSGePtuAI7U95/B0LQCnsUBxgXci0+PTSsdXX0a/WCcQdf9y
-	d8NY8POLpU6xlmAqidKttKeCvo8CDmMuRS6Hgq0Q6L+Z7aJar4YU5WrFJYH/+8Q1bD7cj6Ud93q
-	O7CSYNjx5P1k0/YJNXHlBAWKfw4zXDV2xuXslmTR0i0bdrK2Ww/Ne3BddzdL5YY4H5LZ08yzBTM
-	SqQFb9+GZojAJARURhEUgiU6gpr6db8v7XmIGoqoLg9e0nKba/l7yPh0txEaHq9w+VM/KlJEhuk
-	9vuT/q5nb8VimmfFTM+x9y9+TJP7AxoKxJGUxNA2p7b5fVL8lwGiAbPODZbRU9l5sBp26H//MvX
-	snx++6VIaU4CwbEusVtz6ToAEUT/L1P1/PxnWqnNK8fgv0G78fyfaxIQMkE8mbo5d/pRRP9l9Xo
-	xGLEaXo2XNZYWCCZKFp8fmuFt4GhkOg8A3PjZOGrLoono61JSb5vh4vGBbCAXgkGM6n5HoaOoqm
-	3MLHKS3/tWjg3xZz0vc1W
-X-Received: by 2002:a05:600c:8b48:b0:4a2:a3b:7aa8 with SMTP id 5b1f17b1804b1-4bbeb6eefb8mr215061195e9.3.1796634186690;
-        Mon, 07 Dec 2026 01:03:06 -0800 (PST)
+        bh=nZFSKX9FgFTiqDdUkE6K4n/hp4vtYRmLJVzrUPuo07w=;
+        b=lR/DQK+d3aRHBVFpbQULeUu6v3Vj6SGTNPIby48tP6dEPd0JZ+Qfd4uk7yHMO6LjGq
+         vFrjXTboZ1W9aHcsa3y1YXKVkVHHCttHWhGNl8UQQxwDLaWq5lhU8h5wSSv9VFFtXSg/
+         YjFKhTLGiQG7UvVunSCqxLxBKOag5R9yQZJPnxez2WWc5iQBktiiBgu192a00+0KUqFy
+         hN8JbJKSEtOSG0/Msc1dfBFGhurS/AlGCaz8GkO319y3hDPAL9ZZCGZOFjDCwWMv0MDw
+         T2Ry/tY+6Ggfv2fVYQa87bFjJk7YFrnxhAH5YNhqTC1Q1B7tG+gCpLXd5X/m6lBwuu5g
+         kSPg==
+X-Forwarded-Encrypted: i=1; AL+hErGupIC7Jw9qz1LNcgtYajyONeeBTUQ/f3MlTNB8FGWo6H7L/Lgy3c/wqbypHJednA1P3OHskkKCB5TM2yZpX3xo@lists.infradead.org
+X-Gm-Message-State: AB4q+uHFNyEpgsMe3y0nIkQWK0fRdiDIWUWOKRw3M9dLbMGblkm4Kqip
+	8t/fyRE+T2tTXWu20XEBVGg85VXDi611lzaKdRfrEahLwDrHmjgXk+u8WcrfJBchbA==
+X-Gm-Gg: AZFdTZe2X922ZN6BhkjBoQixJzEBcab5h5qENLP5yCBdEEZZf1UAq4uIRpfNCiPOJjv
+	NWhi5yXrh4xqImMWxh9veatp5I0BqCsvpAdqGMmVYlclEpu2zfa1RstAZgkuPTs1WX2ERmxnlQE
+	iQnxs4dkUAWqgZjNCmzkiX47/Kx4+4TRdmPx79RgQL8lCg5YcWVnXVvWL4QoQRCBNSFNGLgXy6E
+	oQf0Lm2nxooEkg1mi3HZia1O6lE5eJvtywa1TG+itRVSp8RXe2jYWHCBD+sdVC/G7o+rF8kczeW
+	9DLSUQbsMD9Ofi+TNvPcC+NyoT2Dh0l5Y0AvQQjEiCmS60abRZ3UG2WaKQSwMzO+O1LzCXAJnC4
+	CkDmnZr8Ry25fljDzAdvmpSZIscxACbOtZPyf2ZYGgtk/xZzd78JgAAfVQ+GVd3LuFQQmVFyeZt
+	5ESCJYIw1P952ZLBHnQZSjg3YuJzOUYIigBjepKVs1DrA9HbnUFcL2/zjbxiUt5h3JkfLUnwoW2
+	MDyHrPS79knwylSGOiqRSEtmkmhwtT1XVnclXrIrGDI4hFoeZ+z8r1wpncUiofiw8Ak/95vuuDE
+	CctTM+ojpM0gJ5yH3M+fSuWDZFnXRIpT/ZiAcPwP1xQ8zSLwDOd72PJc7SsI3op6eexF0vZXzsD
+	EP4OntjRhLawafCgnaDT4
+X-Received: by 2002:a05:6000:2c13:b0:4a6:4687:233e with SMTP id ffacd0b85a97d-4d1e2b0796emr19665542f8f.7.1796634238232;
+        Mon, 07 Dec 2026 01:03:58 -0800 (PST)
 Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17cd773sm127982035e9.3.2026.12.07.01.03.05
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb63sm23663585f8f.37.2026.12.07.01.03.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 01:03:05 -0800 (PST)
-Date: Mon, 7 Dec 2026 09:03:01 +0000
+        Mon, 07 Dec 2026 01:03:57 -0800 (PST)
+Date: Mon, 7 Dec 2026 09:03:54 +0000
 From: Vincent Donnefort <vdonnefort@google.com>
 To: Fuad Tabba <fuad.tabba@linux.dev>
 Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
@@ -89,19 +89,18 @@ Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
 	Steffen Eiden <seiden@linux.ibm.com>, Fuad Tabba <tabba@google.com>,
 	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
 	kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] KVM: arm64: Check PGD alignment when creating a
- pVM
-Message-ID: <axZ2Rf8pk9ghwNpM@google.com>
+Subject: Re: [PATCH v3 2/3] KVM: arm64: Remove map_donated_memory_noclear()
+Message-ID: <axZ2enDs2RK0VXVy@google.com>
 References: <20261207085456.3756860-1-fuad.tabba@linux.dev>
- <20261207085456.3756860-2-fuad.tabba@linux.dev>
+ <20261207085456.3756860-3-fuad.tabba@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207085456.3756860-2-fuad.tabba@linux.dev>
+In-Reply-To: <20261207085456.3756860-3-fuad.tabba@linux.dev>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_010310_134764_6802EA2E 
-X-CRM114-Status: GOOD (  24.61  )
+X-CRM114-CacheID: sfid-20261207_010401_594993_067C6D1C 
+X-CRM114-Status: GOOD (  19.09  )
 X-Spam-Score: -14.3 (--------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -121,73 +120,79 @@ X-Spam-Status: No, score=-21.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 08:54:54AM +0000, Fuad Tabba wrote:
-> From: Quentin Perret <qperret@google.com>
+On Mon, Dec 07, 2026 at 08:54:55AM +0000, Fuad Tabba wrote:
+> map_donated_memory_noclear() translates and donates the PGD for
+> __pkvm_init_vm(), its only caller. Its page-alignment test is covered
+> by the PGD alignment check that runs before it.
 > 
-> Martijn reported a hypervisor crash when providing pKVM with an
-> undersized PGD allocation. Indeed, although the size of the PGD
-> allocation at EL2 is not under host control, a smaller host-side
-> allocation can lead to providing pKVM with a misaligned PGD, which will
-> cause the guest stage-2 init to fail in a bad way. Specifically,
-> guest_s2_zalloc_pages_exact() expects a successful allocation from
-> hyp_alloc_pages(), which can only happen if the pool has been pre-filled
-> with a physically aligned high-order page.
+> Remove it. Translate pgd_hva first, so that the alignment check tests
+> the translated pointer rather than cast a __kern one, and donate the
+> PGD from __pkvm_init_vm() itself. A failed donation now returns the
+> error from __pkvm_host_donate_hyp() rather than -ENOMEM.
 > 
-> In order to guarantee allocation success in this path, check the
-> host-provided PGD alignment early on.
-> 
-> Fixes: 60dfe093ec13 ("KVM: arm64: Instantiate guest stage-2 page-tables at EL2")
-> Reported-by: Martijn Bogaard <martijnbogaard@google.com>
-> Signed-off-by: Quentin Perret <qperret@google.com>
-> [fuad: Returned -EINVAL, with the check ahead of hyp_alloc(). Cast
->  pgd_hva, updated the comment and the Fixes: target. Made
->  guest_s2_zalloc_pages_exact() return NULL on a failed allocation.]
+> Suggested-by: Vincent Donnefort <vdonnefort@google.com>
 > Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 > ---
->  arch/arm64/kvm/hyp/nvhe/mem_protect.c | 3 +++
->  arch/arm64/kvm/hyp/nvhe/pkvm.c        | 8 ++++++--
->  2 files changed, 9 insertions(+), 2 deletions(-)
+>  arch/arm64/kvm/hyp/nvhe/pkvm.c | 25 +++++--------------------
+>  1 file changed, 5 insertions(+), 20 deletions(-)
 > 
-> diff --git a/arch/arm64/kvm/hyp/nvhe/mem_protect.c b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
-> index d4c332a918035..bdcd0083b9d3c 100644
-> --- a/arch/arm64/kvm/hyp/nvhe/mem_protect.c
-> +++ b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
-> @@ -186,6 +186,9 @@ static void *guest_s2_zalloc_pages_exact(size_t size)
->  {
->  	void *addr = hyp_alloc_pages(&current_vm->pool, get_order(size));
->  
-> +	if (!addr)
-> +		return NULL;
-> +
->  	WARN_ON(size != (PAGE_SIZE << get_order(size)));
->  	hyp_split_page(hyp_virt_to_page(addr));
->  
 > diff --git a/arch/arm64/kvm/hyp/nvhe/pkvm.c b/arch/arm64/kvm/hyp/nvhe/pkvm.c
-> index fc0475f0877d1..03e530e15b4a2 100644
+> index 03e530e15b4a2..4d2b9b4c678a4 100644
 > --- a/arch/arm64/kvm/hyp/nvhe/pkvm.c
 > +++ b/arch/arm64/kvm/hyp/nvhe/pkvm.c
-> @@ -892,8 +892,8 @@ void teardown_selftest_vm(void)
->   *
->   * host_kvm: A pointer to the host's struct kvm.
->   * pgd_hva: The host va of the area being donated for the stage-2 PGD for
-> - *	    the VM. Must be page aligned. Its size is implied by the VM's
-> - *	    VTCR.
-> + *	    the VM. Must be aligned to its size, which is implied by the
-> + *	    VM's VTCR.
->   *
->   * Return 0 success, negative error code on failure.
->   */
-> @@ -924,6 +924,10 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
+> @@ -748,20 +748,6 @@ static size_t pkvm_get_hyp_vm_size(unsigned int nr_vcpus)
+>  		size_mul(sizeof(struct pkvm_hyp_vcpu *), nr_vcpus));
+>  }
+>  
+> -static void *map_donated_memory_noclear(void __kern *host_va, size_t size)
+> -{
+> -	void *va = kern_hyp_va_host(host_va);
+> -
+> -	if (!PAGE_ALIGNED(va))
+> -		return NULL;
+> -
+> -	if (__pkvm_host_donate_hyp(hyp_virt_to_pfn(va),
+> -				   PAGE_ALIGN(size) >> PAGE_SHIFT))
+> -		return NULL;
+> -
+> -	return va;
+> -}
+> -
+>  static void __unmap_donated_memory(void *va, size_t size)
+>  {
+>  	kvm_flush_dcache_to_poc(va, size);
+> @@ -903,7 +889,7 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
+>  	size_t vm_size, pgd_size;
+>  	unsigned int nr_vcpus;
+>  	pkvm_handle_t handle;
+> -	void *pgd = NULL;
+> +	void *pgd;
+>  	int ret;
+>  
+>  	ret = hyp_pin_shared_mem(host_kvm, host_kvm + 1);
+> @@ -924,7 +910,8 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
 >  
 >  	vm_size = pkvm_get_hyp_vm_size(nr_vcpus);
 >  	pgd_size = kvm_pgtable_stage2_pgd_size(host_mmu.arch.mmu.vtcr);
-> +	if (!IS_ALIGNED((unsigned long)pgd_hva, pgd_size)) {
-> +		ret = -EINVAL;
-> +		goto err_unpin_kvm;
-> +	}
+> -	if (!IS_ALIGNED((unsigned long)pgd_hva, pgd_size)) {
+> +	pgd = kern_hyp_va_host(pgd_hva);
+> +	if (!IS_ALIGNED((unsigned long)pgd, pgd_size)) {
+>  		ret = -EINVAL;
+>  		goto err_unpin_kvm;
+>  	}
+> @@ -935,10 +922,8 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
+>  		goto err_unpin_kvm;
+>  	}
 >  
->  	hyp_vm = hyp_alloc(vm_size);
->  	if (!hyp_vm) {
+> -	ret = -ENOMEM;
+> -
+> -	pgd = map_donated_memory_noclear(pgd_hva, pgd_size);
+> -	if (!pgd)
+> +	ret = __pkvm_host_donate_hyp(hyp_virt_to_pfn(pgd), pgd_size >> PAGE_SHIFT);
+> +	if (ret)
+>  		goto err_free_hyp_vm;
+>  
+>  	init_pkvm_hyp_vm(host_kvm, hyp_vm, nr_vcpus, handle);
 > -- 
 > 2.47.3
 > 
