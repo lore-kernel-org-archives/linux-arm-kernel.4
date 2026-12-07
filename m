@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B987606A6AA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C5A5606A33C
 	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 16:11:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bbXjLq2K;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FyPhljSP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Wn/ZL23+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZaHOAN4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zVHh3X6vVkg8dWHK7Uf6p+FI9EY2hozoc6FTTbebrjo=; b=bbXjLq2KBHuXHaVvUdkHPMCPfW
-	kOhkcUrcc+YwKqGWX/yb4iya4SNlFghK0+gswsBEUYK3n09xENgFsW7Gh//8ry+Bs4HKnuZ3XPTsW
-	nye5ai85NIa3HVLFcIYrTNtXPsjnPpj/Dme+RwSKlWtJy2/cbYbaG88bEg2AZ/OfdquU0yoLAzCf9
-	CsQ/vdK3e7uxuP2hoJlti49btRwY+W48c4xLSS4+XTaeNYgoKMSigKbQHqZjy7ea0j/sCoMxIuYRM
-	Cfvfn0QIyPfsPQZckDeMCWSyobAjFdu2bv84Wm0qtaqjBocfv+zD89Ki7aF/qw3U/JUfDddxtW4Ay
-	60edvvww==;
+	bh=rYuCpocPVZR+plIy+D3CycgraGv/uhK9QDBtOcSoB8U=; b=Wn/ZL23+McqyaXLii+PvTCOpmC
+	VE4L/0lv0EpcP7XlL0ZMfnBIm6yIuwCuPdB5CHf6afKTfNrlqRh+E3eJXfssxWOjDRqKA0IRt7DVv
+	Cj4+B38g/5RfJ8HK7d/yUCmn+avRfa8kueL8hYmoWEqoo38GI3YyDp+RmqkMp3lG+/NQ6jmOqdXVY
+	g9OyHAEk7cbWzoUwsS8VRuDU8tQsVsUqnwAgw9QaZb2W7eseIlK/dPW/WjcfQCeos0j3pFK0Vt6Cd
+	GOW5nijjbsrM985USlAyFSI4hle8rNVIyXkNra8V/Osr9WRN3tdfKacDwEnxkavQ6JnHKkCtGVxKt
+	+Y4rnHbg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabIh-00000006MNx-13aU;
-	Mon, 07 Dec 2026 16:10:51 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xabIk-00000006MU0-0lKz;
+	Mon, 07 Dec 2026 16:10:54 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xabIW-00000006MCd-0jIS;
-	Mon, 07 Dec 2026 16:10:40 +0000
+	id 1xabIc-00000006MHr-22U8;
+	Mon, 07 Dec 2026 16:10:46 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 99615621A5;
-	Mon,  7 Dec 2026 16:10:39 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3ECA645538;
+	Mon,  7 Dec 2026 16:10:46 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796659839;
-	b=07e0NhOs3/AOCJxm8kDhh/YT2VTHNEltIEiC4+exvLrQfEBgsM35C0HJWPtD24yKfgHr
-	 a+HQtKYj1t9hQSSQ9hRMbdThCx6228p1o28JL5dkYOCzZPRmhE1SN7pK6xvOnV4z5/ubS
-	 A6wULRIF2FgIiwpNk6U+WxQ41xEuR/Fcbr6RTbHZJEizGuavk9gzegbvmgp3XfnRLUCYi
-	 d2++E3OF9sCdjbeem7HlaPLISfc9Vxf7He2yhHAuFnndTIaIjnzv8OpD1qdYaDAg0Bgfe
-	 mdO800DS5o784Gw1yFm5EIGYXCEhl0CeKNgQfZZFIs0iOtYSJvXP5yzMQ1yPNGpyXrw==
+	t=1796659846;
+	b=rL2VXMCM3I8H8BiNzGCRDtW3RyUL6+nqqdIh18RmMkFWau0WC8Zn8QE+OsVGOq0FtAY1
+	 e0lbvu/N0IQDjZoQhwmLTrJc7apc3Zz0AW3VDzeYaVhE3QEu6izPRC6GUiQAxv5FtJHi+
+	 fkVTLRuj42V+Vi5AGXBMMHj14yVBPOHgQUDYSlIi8TKpNa24M0UK6ALjda0e1ji7gLV9q
+	 YZ8ZGHJw+gKki/qRM3TpFV3iEur4ND2tEVtP5UhG0DHSU7iaZYir1m5i9ZuSE24Z6Fa9T
+	 tW7e8W1zc6N4qDQ0Tyq0dOMGXEPD57QgU8ngoZ3H9Sbg6PmHIunWqIl+46U67YIFWhg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796659839;
+	c=relaxed/relaxed; t=1796659846;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zVHh3X6vVkg8dWHK7Uf6p+FI9EY2hozoc6FTTbebrjo=;
-	b=fcbQ7PoWis3MNIUsLtAgMlLsy4uhwssoQuDFKSiO1riWtA3ZsfP7oH8QvO0ZmzjBOfNs
-	 SpZTo9uWasHI+j/P7IjDjPgDozAeLm+PVSkktJRpPJI4qv9LlbN+WelsMjHVNx5zmcBd/
-	 EYlxvnWhuU1UARfno7MzqplFYW7+pakEA3+AcNuoa14wnO/0wDAwbIgYhDjX+QPNBlSHB
-	 cvidAyLxjj29pQAuDh9DfzZKs2m+IQzh/Flm1Dp2MWoiOUg7zSVU2xs9MAhNwezD6T/Ow
-	 Yzv8bL9P46DLx2IGKl4YZ4M+fBd1s4yxJXUUPZvTD9nsiA/whW5z27Jg3s8tdBMTfvw==
+	bh=rYuCpocPVZR+plIy+D3CycgraGv/uhK9QDBtOcSoB8U=;
+	b=AlNgUpsKkKzQlHmrlJHDwsDrVI2WojRXnRiWlXCMCx4eEfYaPVoye+whLFdb9JQ6HERW
+	 At8ZrT2+BdWIvKzWdfmZ/BjATwOu4X318yqqZKQx8asz2MRL/Rthseu0XhUsak21A0vx3
+	 jkSeLbnTo+/W3ktj2CiMqDl6qUFjKYORT6P84fg++ylu4ncUTziKEum+0C+ZVkjTE0Qja
+	 l4QdFIdQHGHZSKv2h/QLI3l1yHSylUjbeqNBvanLZ//71sVecqJrpj2QXCd8xNX+0h9Ym
+	 IUkU28+E1CuCbvRXnRNyjA5Z6PMqStXZQNTpFDDV37GJrdXCxcztuoXDs+/wW7RdzTw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 19BBA1F00A1C;
-	Mon,  7 Dec 2026 16:10:35 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 704661F01815;
+	Mon,  7 Dec 2026 16:10:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796659839;
-	bh=zVHh3X6vVkg8dWHK7Uf6p+FI9EY2hozoc6FTTbebrjo=;
+	s=k20260515; t=1796659846;
+	bh=rYuCpocPVZR+plIy+D3CycgraGv/uhK9QDBtOcSoB8U=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FyPhljSPoHMNJT8J2AOvAjMSLtCzTdtXHYS3IKEfQieHs2YsVuxXrxAIfZxIi/nV/
-	 62mviMSVC9Oit8DPQPJihtMsApGN13phTyr+PJhSM8MttVsCuDxAp3okKvr/Ty80yb
-	 PzTGHQaCeml7L9H0mqlG5ha2p5VGwYzRHmM9qUgvZTT0z4FJlkczdJJTmHPphcm6+P
-	 3HwDYz9oWOG9hCkbEHT51LJDLmlM9CLMYxaJnbI6C/7TrbNSuMvgyKV0944nERZP7r
-	 Q1a2g96ZXPur7MZ1DSe+z/1Uze+iZt+6+5K+w/G3zoxkSk2WnxD1UrAljQfv05Inoo
-	 lKBIQjkKHfgSg==
+	b=DZaHOAN4ZTHG365pn3tBm76l11/CLoK3sTd66PUygCouZNbKgM31Y5PV8AzlE3Afa
+	 X6LHvcrEHHgrp45ICdyjPGsUrnE/ZVBtHfIyocNbS+NypbBXhOOsSsRiBPajrPCRDx
+	 PTIA6jpoBusGrjHDfwb1X+tGk0O55Wq4P3z+Rh62P/H9aP4IqqlFOlfrUS00PzQ55I
+	 7XXZ7Qxi56hg4YcBD2qz5SbFzE9JDxBiWvV+Cmu8G1xvEu0ibqAG3DDr2dF3b6AudR
+	 PHNF3jpNIj7rmlkjtkH9Z1ZIh4T8RS7AUurBldyBZyp4/NqBr9nqC71vddexrbuH0E
+	 4dsNIkISUTxKA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9BB6750DFD;
-	Mon,  7 Dec 2026 16:10:34 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 15D1450E1D;
+	Mon,  7 Dec 2026 16:10:36 +0000 (UTC)
 From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Tue, 08 Dec 2026 00:09:43 +0800
-Subject: [PATCH v2 04/17] dt-bindings: interrupt-controller: add the
- Allwinner V861 ACLINT MSWI
+Date: Tue, 08 Dec 2026 00:09:51 +0800
+Subject: [PATCH v2 12/17] clk: sunxi-ng: sun6i-rtc: allow another 24 MHz to
+ 32k divider ratio
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-v861-v2-4-5f227d05c20a@iscas.ac.cn>
+Message-Id: <20261208-v861-v2-12-5f227d05c20a@iscas.ac.cn>
 References: <20261208-v861-v2-0-5f227d05c20a@iscas.ac.cn>
 In-Reply-To: <20261208-v861-v2-0-5f227d05c20a@iscas.ac.cn>
 To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
@@ -105,11 +105,11 @@ Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
  linux-sunxi@lists.linux.dev, linux-rtc@vger.kernel.org, 
  Icenowy Zheng <uwu@icenowy.me>, Han Gao <rabenda.cn@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659831; l=1098;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659831; l=1409;
  i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=4Sb1GhCE/u8H/+f0Pd253Gu/WloBXTGRW/4lWwphtVE=;
- b=sfFXAVwPoCa3QyDm1rFJRJLnbYDw5T7zRxEnCI855MlY+BFCTtnFWCrU9DzVuwUKnJggtJ8kG
- 2HZxBuD5XWuAV1dpkF8TMyuNxJ52058B4zwVp/4HET6q7KYdP/xoPRH
+ bh=09P8GBbLR7KA8Vl8ZDRXcefAoK3q6EA6JdRpqEfVioA=;
+ b=9QkoFDLfO7lJY1JhPB7jL0MtUcsdcXk8z4tDcoGqZuKOfJPRVZuti4z32OhMmcRj9cLvHkY8y
+ DCNfvbCfqj7DQvrNn7YOt973GeQS1ghwCHi9+rwDY4d06ljkym+o/Uz
 X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
  pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
 X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
@@ -137,27 +137,42 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Han Gao <gaohan@iscas.ac.cn>
 
-The V861 has the XuanTie C900 CLINT. Describe it as ACLINT devices, as
-on the SG2044. Add the allwinner,sun252i-v861-aclint-mswi compatible with
-thead,c900-aclint-mswi as the fallback. OpenSBI matches the fallback.
+The V861 24 MHz to 32k divider does not divide by 750. It divides by 732
+or 733 and averages 32768 Hz. The V861 only supports a 24 MHz
+oscillator. Unlike the A733, it has no oscillator frequency field.
+
+Allow the match data to set a fixed multiplier and divider.
 
 Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 ---
- .../devicetree/bindings/interrupt-controller/thead,c900-aclint-mswi.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/clk/sunxi-ng/ccu-sun6i-rtc.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/interrupt-controller/thead,c900-aclint-mswi.yaml b/Documentation/devicetree/bindings/interrupt-controller/thead,c900-aclint-mswi.yaml
-index d17f5613612c..fc7fbeebd9c9 100644
---- a/Documentation/devicetree/bindings/interrupt-controller/thead,c900-aclint-mswi.yaml
-+++ b/Documentation/devicetree/bindings/interrupt-controller/thead,c900-aclint-mswi.yaml
-@@ -15,6 +15,7 @@ properties:
-       - const: spacemit,k3-aclint-mswi
-       - items:
-           - enum:
-+              - allwinner,sun252i-v861-aclint-mswi
-               - sophgo,sg2042-aclint-mswi
-               - sophgo,sg2044-aclint-mswi
-           - const: thead,c900-aclint-mswi
+diff --git a/drivers/clk/sunxi-ng/ccu-sun6i-rtc.c b/drivers/clk/sunxi-ng/ccu-sun6i-rtc.c
+index 98ae10307f43..7a46536a19cd 100644
+--- a/drivers/clk/sunxi-ng/ccu-sun6i-rtc.c
++++ b/drivers/clk/sunxi-ng/ccu-sun6i-rtc.c
+@@ -54,6 +54,8 @@ struct sun6i_rtc_match_data {
+ 	bool				have_dcxo_status	: 1;
+ 	bool				have_phy_ref_gates	: 1;
+ 	bool				rtc_32k_single_parent	: 1;
++	unsigned int			osc24M_32k_mult;
++	unsigned int			osc24M_32k_div;
+ 	const struct clk_parent_data	*osc32k_fanout_parents;
+ 	u8				osc32k_fanout_nparents;
+ };
+@@ -436,6 +438,11 @@ int sun6i_rtc_ccu_probe(struct device *dev, void __iomem *reg)
+ 	if (data->rtc_32k_single_parent)
+ 		rtc_32k_init_data.num_parents = 1;
+ 
++	if (data->osc24M_32k_div) {
++		osc24M_32k_div_clk.mult = data->osc24M_32k_mult;
++		osc24M_32k_div_clk.div = data->osc24M_32k_div;
++	}
++
+ 	osc32k_fanout_init_data.parent_data = data->osc32k_fanout_parents;
+ 	osc32k_fanout_init_data.num_parents = data->osc32k_fanout_nparents;
+ 
 
 -- 
 2.55.0
