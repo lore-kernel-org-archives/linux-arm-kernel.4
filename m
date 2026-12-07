@@ -2,106 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 553B9606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 22:40:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D63F606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 22:43:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Li6IpCsj;
-	dkim=pass (2048-bit key) header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=O3qD4+dG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CUWFUJXG;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCRgvtb8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=K0tz9UjTdGpf+/N5C4H9y+EOwEghRy6R4aMJCJYLRy0=; b=Li6IpCsj1gAOSU
-	zI6wBrgIuSeIJa74W2KNboG+B6IF9OdMnxWLZCH6OEe5kJFGQUhrVTwKKniU7vjUpaZS5beSObXDp
-	WbsLb2YBeng5/LgqKmmRI5zBTi+niV1D5iShUdJwZH0Id8QMBvw2OAEPfYsAFO0l2I0fI+sqPpVfe
-	aiocb1ItsSNA3oC70yDiG/mEIpPOTEccbZNYsz+EqdbxA+HlWij+XfQ0g9Wae3x/3heO1tDzbudrr
-	0cRzA3cQAmR7ZIkhCu3DsDtbQoaHibiyu27swGsaVRmsbXNSNHDox9TRZHlQW0s27x4dd7wm9vEX+
-	UVQveRdFUMRqgh50Aixw==;
+	List-Owner; bh=xGntNIHGy/lwDdTOWOGiAxS9FqdkTACUOW1fkAQQ9pM=; b=CUWFUJXGMTei03
+	KyledxcIujvYu/6whVHSCPcWzAlQ3ax826/DhCvpbC6k6QsSRe76aOetWBiZhHouL580ia9db5Szd
+	280+b5GoPdZTtqkPjaJEhbw3RElMmiakIhS3g9QXblOq69QcAabOPCixeZvTrRvXCObf2zI+pUMQX
+	txbhpLTc/HvwXDx6onqYBeq7OHDt3XsXbb/Atirkn2d3f/6n5CBQ/xoTN6m5NIcnBBr6pvWYRa0tN
+	MBKiqaM0xsPYsvx2FbjgX6C4EEzMKZKXB2gKeQTE874SYdTAfV1tidQpPiBGQjhNQxhk/MadCx8yF
+	BjTMOE8aCuZaWoTItx6g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xahNX-00000007fTq-0JmL;
-	Mon, 07 Dec 2026 22:40:15 +0000
-Received: from mail-ed1-x52e.google.com ([2a00:1450:4864:20::52e])
+	id 1xahQE-00000007fl2-2TcV;
+	Mon, 07 Dec 2026 22:43:02 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xahNU-00000007fT5-23OK
+	id 1xahQD-00000007fkw-0Xyk
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 22:40:13 +0000
-Received: by mail-ed1-x52e.google.com with SMTP id 4fb4d7f45d1cf-6ba1e22ff4dso4724479a12.2
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 14:40:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pardini.net; s=google; t=1796683210; x=1797288010; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=K0tz9UjTdGpf+/N5C4H9y+EOwEghRy6R4aMJCJYLRy0=;
-        b=O3qD4+dGI1zOCQAW1C+qvlHf3d3G4UIGdHF8dOmkPNtr3Az63OA6xJ5u3DzPo/r5Pm
-         1kKVwpAAsqcQ4TGZIsD8zZRJglMWR1IJ8gGrL9vkRwuP+NQRkLf+neuU8q3lSXUp3960
-         fAHJLY96qgtLc8AvRy10wXPtQxODLigc+FXPNVW1TOUTQtEhoA7a7/uNOZMz4VAHeVLg
-         ogigAj9w8VZxEPtZ8TMfPGDsq0aPx+So3TuWh7Ny+M84Yb0IkNviwLZ3qR51tYQho3EX
-         MBKY7AIs6MQlLTctvv0U8sVQ9MtDVUutelIr33PF6xSxvkvSkSRi+sLGxg3qHWPt02Gd
-         u9DA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796683210; x=1797288010;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=K0tz9UjTdGpf+/N5C4H9y+EOwEghRy6R4aMJCJYLRy0=;
-        b=I31aBE8mokUL5Y9XpZEHrnBtoff/pXQs2U9jKyDP2WQ5RdnMjANTOSqcz3gsW0Js9g
-         AjtkqMrMWA9zJ4N3+RllBouDy0ycILczWZihp9Lg5zTbZwaRPRrl34dCnLW2T8LNisA3
-         +4oZ7ZUP84kpcKbtGueP6VZFe3J7zfrvp6X1XKTwOHB31zGokfePJflkQKmjuzKvkfSA
-         THV4KOewCcmomhuijwIXvv2qA9ly2eS+oXe0/hnthYTffqvjb5cxZjjv/omv3fnT7m/J
-         1cWoSHxrUky2xi4Lcso5FsuZhJt84DAx3jKat3eypnvOFKBUwrI/wyIIbrUMm2Y8ghCU
-         XIiQ==
-X-Forwarded-Encrypted: i=1; AL+hErEoto2Vio3wK3vmrKYT4vOcCVQkkgslrL8MKiOkEQj4A99PO1Gp8RP0i+SkIwKd0/KOVFrGzomIaW7t3oNChHxr@lists.infradead.org
-X-Gm-Message-State: AB4q+uE1Kz0fI/KX6lDKlZXY1b2FKCel6LujUCnfYwjnV2fobpcBCJIC
-	n83it7F3CKJJ58X5QfUVuvWWoaDhrP0SatJqkTo/c+y1+aPxEeDy3n++x1C8Z5bD+Ah0xb0tmFE
-	JYHNFbQ==
-X-Gm-Gg: AZFdTZchhk8YE+VQFv1mNJ2Xied9YnvaKtNBkzyEsJku7YYBfwq+X9szk0bWtCjTw09
-	uf52Ni117nSDF3k3QoO+bYpnm654d5YXSX01h35xKQGR/6dWdubspGbgN9IXoDtG+9x/0bYEWqn
-	676mK9+SFtheSml6pzix+RVqnKuS/GGj48yXbDqQuxr4xT9k9C+a3mC/wQHlDibg+H2L3nV5aFL
-	ZD6KLDWHl2i1q+eZxXSMdoIfruJvymMSPos/fVsIfXrY/W19uEtl+56h+x2IfK5P0ThntzVreQZ
-	i1Gbw2kHsm+xyi8NGglEK+oAzs0Gwxkhj2WFXbkAeIeosopA85pP2n0UUYfVmZiHOxx6JiJAHQx
-	iCvS0BlYy+jdNHqotPHv5Ifbl23OfeE4qODD5wrBARId2UZMDiICYLKrqnm7ccpvkj+hV/Yo8j6
-	nXY/PljXcigyDNnU5ye40mD0ai6HUC0gcY46tW/9sDi0ZmTiS7WQmR/B723SMdbXidDjFYPGK8p
-	LB2mwa3JH275zrb6FKtv2YdKVE8tX8QPZY0s+4Bix9VRxONuImz0L+lakzG05lX+8bIfF64m9BL
-	l3zeFTLp2gRPWI5bg0bp7XWehtGxUC/9Jwuf1K5wWjnOCT5FEuCE8WU+PvHfsu0fo0pcfuTIkqc
-	GUQ0B6W3YnRGfi/qbDk2cJyVQPhFYWmnQV9zHQQSsM0hOBaSrOVLO6hxtm/AnTA99MKgSBiNn2E
-	3/
-X-Received: by 2002:a05:6402:1941:b0:6ba:7b46:78a7 with SMTP id 4fb4d7f45d1cf-6bcc1d21a26mr6654294a12.35.1796683210100;
-        Mon, 07 Dec 2026 14:40:10 -0800 (PST)
-Received: from ?IPV6:2a02:a466:4d7a:0:414c:d22b:ed46:6cc1? (2a02-a466-4d7a-0-414c-d22b-ed46-6cc1.fixed6.kpn.net. [2a02:a466:4d7a:0:414c:d22b:ed46:6cc1])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfe3e78sm3192963a12.19.2026.12.07.14.40.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 14:40:09 -0800 (PST)
-Message-ID: <7879086d-64e4-4369-b41d-b7666151cc4c@pardini.net>
-Date: Mon, 7 Dec 2026 23:40:08 +0100
+	Mon, 07 Dec 2026 22:43:01 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 6358E60CF6;
+	Mon,  7 Dec 2026 22:43:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A64E21F00936;
+	Mon,  7 Dec 2026 22:42:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796683380;
+	bh=xGntNIHGy/lwDdTOWOGiAxS9FqdkTACUOW1fkAQQ9pM=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=BCRgvtb84IUNsUAqHu5Jq0nkl5jk83QdvOB5OCB0jNGZI/147QMPfx135WFfZNHES
+	 k0bpL9LAjqKs4zwaaMBnr0VLKMUt6mWkGSUwRNag/K5tFRktsFWkhcy/5eYOy928+w
+	 gl6aHdDzFsOxn99xuTtYFTKReumgjH2m4qug3hWbrEQ6yL7/Fg5KVCREzNgWdVp3qm
+	 vuZY9wXF7MexVlmDTsS7XyWbDStCaVHXgpIzi+jKg0a1pydzCAlMHluudwU5wrl4pE
+	 8ntVryPoD9bsAYG91H2xB1mrA4ucFmQL5lKu0Zp3iM4uMMIL/cJk96Ra4VLrKFqsea
+	 s50dCXzE7Tlqg==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/4] arm64: dts: rockchip: Add Mixtile Blade 3
-To: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
- Shawn Lin <shawn.lin@rock-chips.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- Kevin Zhuang <kevin.zhuang@focalcrest.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>
-References: <20261206-rk3588-mixtile-blade3-v1-0-49e5e73f3968@pardini.net>
- <0543a8a1-b303-4268-8545-5fb0494b7f12@pardini.net>
- <8IeTV-QQQyyjx-y6fVOHOA@sntech.de> <vaj6LVKdS1KOGcoThJeXKw@sntech.de>
-Content-Language: en-US
-From: Ricardo Pardini <ricardo@pardini.net>
-In-Reply-To: <vaj6LVKdS1KOGcoThJeXKw@sntech.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_144012_562513_4F8C5711 
-X-CRM114-Status: GOOD (  22.63  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v6 3/6] clk: Add Cortina Systems CS7542 clocks
+From: Brian Masney <masneyb@kernel.org>
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, 
+ Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261129-cs7542-syscon-v6-3-553dc4c01460@gmail.com>
+References: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
+ <20261129-cs7542-syscon-v6-3-553dc4c01460@gmail.com>
+Date: Mon, 07 Dec 2026 17:42:53 -0500
+Message-Id: <179668337328.43109.6911296838204536087.b4-review@b4>
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7021; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=a9ajQGVeAYX5WGTNIGCepgb034njl8eTRX9Ap8/BIDU=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFzfJufnid6Ksl8vXN3D+5zaUvj8yefuaI9YG1qRejm
+ o/2Ll93pKOUhUGMi0FWTJFlSa5RQUTqKtt7dzRZYOawMoEMYeDiFICJ9MxgZJgU35l79IffV2fV
+ KqmCI467nhr72HPt/eUiFc5dtXOeYBcjw/zVFjp3mDf1b/U5xmpau9dT2X9mZtqWC6/0tnkvMvm
+ lxw0A
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,115 +83,240 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 07/12/2026 17:24, Heiko Stübner wrote:
-> Am Montag, 7. Dezember 2026, 17:01:11 Mitteleuropäische Normalzeit schrieb Heiko Stübner:
->> Hi Ricardo,
->>
->> Am Montag, 7. Dezember 2026, 16:42:19 Mitteleuropäische Normalzeit schrieb Ricardo Pardini:
->>> Hi Shawn, thanks for the review.
->>>
->>> On 07/12/2026 10:41, Shawn Lin wrote:
->>>> 在 2026/12/07 星期一 1:38, Ricardo Pardini via B4 Relay 写道:
->>>>> From: Ricardo Pardini <ricardo@pardini.net>
->>>> ...
->>>>> +
->>>>> +&sdhci {
->>>>> +    bus-width = <8>;
->>>>> +    no-sd;
->>>>> +    no-sdio;
->>>>> +    non-removable;
->>>>> +    mmc-hs200-1_8v;
->>>>
->>>> This is redundant, as the sdhci driver already reads the supported bus
->>>> speeds from the capability register, except for HS400.
->>>
->>> Indeed; this was meant as a "HS400 doesn't work" marker from a while ago. 
->>> I forgot about it until your review.
->>> The vendor kernel (6.1-rkr7.2) works with HS400.
->>>
->>> So I investigated a bit; in the vendor kernel, Yifeng Zhao (in ed08d01ec6a94) 
->>> changed the RK3588 HS400 TX DLL tap from 0xA to 0x9. 
->>> That was only a few months before the mainline port, which has 0xA to this day.
->>>
->>> I've just tested, and on Blade 3, HS400 works fine with 0x9 in mainline.
->>> Unfortunately, the driver ignores rockchip,txclk-tapnum DT property for HS400.
->>>
->>> Do you think I should submit a separate mmc series for those (0x9 by default,
->>> allow for DT override)? I suspect it might help with other boards too, eg,
->>> Armbian has downgrade-to-HS200 patches for Rock 5B and ITX, and I think
->>> Sebastian/Collabora has the same (added him to Cc: here).
->>
->> The difficult part is, to not bleed controller internals into the DT.
->> Similar to the gmac's tx_delay+rx_delay values, the "tap" value seems to
->> denote "delay element number"s of some unspecified unit.
->> (and the gmac delays get flak for that exact reason)
->>
->> So for the DT you'd need a value with some sort of unit that you then
->> could convert into that register value. Just having "random" settings
->> of "0xa" or "0x9" in the DT won't fly.
+Hi Fil,
+
+> Register the APB, CPU and AXI clocks from the boot strap and the three
+> PCIe gates through one provider on the global syscon. Timers require
+> the APB rate before platform device registration.
 > 
-> should've read the code before sending ;-) .
-> 
-> So 0xa is DLL_TXCLK_TAPNUM_90_DEGREES, so I guess the unit is rotation
-> degrees ... though finding the degree -> register value might get
-> interesting - i.e. what number of degrees is each value-step.
+> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+> ---
+>  drivers/clk/Kconfig      |   9 +++
+>  drivers/clk/Makefile     |   1 +
+>  drivers/clk/clk-cs7542.c | 161 +++++++++++++++++++++++++++++++++++++++++++++++
+>  3 files changed, 171 insertions(+)
+>
+> diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
+> index 97db129f184e..1922c91e4b3e 100644
+> --- a/drivers/clk/Kconfig
+> +++ b/drivers/clk/Kconfig
+> @@ -58,6 +58,15 @@ config LMK04832
+>  	  Say yes here to build support for Texas Instruments' LMK04832 Ultra
+>  	  Low-Noise JESD204B Compliant Clock Jitter Cleaner With Dual Loop PLLs
+>  
+> +config COMMON_CLK_CS7542
+> +	bool "Cortina Systems CS7542 clocks"
+> +	depends on OF && HAS_IOMEM
 
-Yeah, I had a bad feeling when I saw that 90_DEGREES, as it reminded me
-of a clock phase issue [1] we had with Amlogic many years ago,
-unresolved to this day; we carry Vyacheslav's series in Armbian to get
-many boards actually working.
+Which platform is this on? Is there an existing corresponding ARCH_XXX
+defined? Please please add COMPILE_TEST like so:
 
-Either way I dug in, assisted by Claude Opus 5.5, which I prodded this
-way and that until it convinced me. Here's what we found; take with a
-grain of salt, as I'm not qualified on my own. Hopefully Shawn and folks
-at Rockchip can confirm.
+    depends on <ARCH_XXX> || COMPILE_TEST
 
-Going by the TRM (RK3588 TRM V1.0 Part 2, pages 696-700, mostly 697),
-EMMC_DLL_TXCLK.TX_TAP_NUM says "Every clock is divided into 32 taps
-equably. The selected tap number is TX_TAP_NUM+1". So each tap is
-360/32 = 11.25 degrees, and 0xa selects tap 11, which I first read as
-11 * 11.25 = 123.75 degrees.
+Also I see APPLE_NCO below, so this doesn't appear to be sorted.
 
-But by reading back EMMC_DLL_STATUS1 (the delay element count actually
-in use) on my Blade 3 in HS400, I can see that tap k sits at (k-1)/32
-of a cycle: tap 1 is the undelayed clock, tap 32 is at 31/32. So the
-register value N simply means N/32 of a cycle. The DLL locks at 43
-elements per half cycle, so 86 per cycle, and:
+> +	select MFD_SYSCON
+> +	help
+> +	  Read the boot straps to provide the APB, CPU and AXI clocks.
+> +	  Also provide the three PCIe clock gates. The APB clock is needed
+> +	  by the timers before platform devices probe.
+> +
+>  config COMMON_CLK_APPLE_NCO
+>  	tristate "Clock driver for Apple SoC NCOs"
+>  	depends on ARCH_APPLE || COMPILE_TEST
+> diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
+> index 99377a13ebc5..06bc2589338b 100644
+> --- a/drivers/clk/Makefile
+> +++ b/drivers/clk/Makefile
+> @@ -63,6 +63,7 @@ obj-$(CONFIG_ARCH_AXXIA)		+= clk-axm5516.o
+>  obj-$(CONFIG_COMMON_CLK_BD718XX)	+= clk-bd718x7.o
+>  obj-$(CONFIG_COMMON_CLK_BM1880)		+= clk-bm1880.o
+>  obj-$(CONFIG_COMMON_CLK_CDCE706)	+= clk-cdce706.o
+> +obj-$(CONFIG_COMMON_CLK_CS7542)		+= clk-cs7542.o
 
-  TXCLK  0x9 -> 24 elements (86 * 9/32 = 24.2; (N+1)/32 would be 27)
-  CMDOUT 0x8 -> 22 elements (86 * 8/32 = 21.5; (N+1)/32 would be 24)
-  STRBIN 0x4 -> 11 elements (86 * 4/32 = 10.75; (N+1)/32 would be 13)
+Please keep the list sorted.
 
-That also matches the TRM's own formula on page 700 ("delay element
-number equals to tap value * tap number", with the tap number taken
-straight from XX_TAP_NUM), once the /32 it leaves out is added.
+>  obj-$(CONFIG_COMMON_CLK_CDCE925)	+= clk-cdce925.o
+>  obj-$(CONFIG_ARCH_CLPS711X)		+= clk-clps711x.o
+>  obj-$(CONFIG_COMMON_CLK_CS2000_CP)	+= clk-cs2000-cp.o
+> diff --git a/drivers/clk/clk-cs7542.c b/drivers/clk/clk-cs7542.c
+> new file mode 100644
+> index 000000000000..643bfaf8456f
+> --- /dev/null
+> +++ b/drivers/clk/clk-cs7542.c
+> @@ -0,0 +1,161 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/* Cortina Systems CS7542 global clocks. */
+> +
+> +#include <linux/bitfield.h>
+> +#include <linux/clk-provider.h>
+> +#include <linux/err.h>
+> +#include <linux/init.h>
+> +#include <linux/mfd/syscon.h>
+> +#include <linux/of.h>
+> +#include <linux/printk.h>
+> +#include <linux/regmap.h>
+> +#include <linux/slab.h>
+> +
+> +#include <dt-bindings/clock/cortina,cs7542-clock.h>
+> +
+> +#define CS7542_GLOBAL_STRAP	0x0c
+> +#define CS7542_STRAP_SPEED	GENMASK(3, 1)
+> +#define CS7542_NUM_FIXED_CLKS	3
+> +#define CS7542_NUM_CLKS		6
+> +
+> +/* Rates from the GPL vendor kernel's get_platform_clk(). */
+> +static const unsigned long cs7542_rates[][CS7542_NUM_FIXED_CLKS] = {
+> +	/* APB, CPU, AXI */
+> +	{ 100000000, 400000000, 133333333 },
+> +	{ 100000000, 600000000, 150000000 },
+> +	{ 100000000, 700000000, 140000000 },
+> +	{ 100000000, 800000000, 160000000 },
+> +	{ 100000000, 900000000, 150000000 },
+> +	{ 150000000, 750000000, 150000000 },
+> +	{ 170000000, 850000000, 141666667 },
+> +};
 
-If I'm correct, DLL_TXCLK_TAPNUM_90_DEGREES (0xa) really means 112.5
-degrees, and (I guess!) only has that name due to a confusion with
-DLL_CMDOUT_TAPNUM_90_DEGREES (0x8), where that really is 90 degrees.
+Please model these clocks as an actual tree, rather than having a
+hardcoded rate table. More on this below.
 
-On Blade 3, TX taps 0x0..0x9 (0..101.25 degrees) write fine in HS400,
-0xa..0xc (112.5..135 degrees) all fail on writes. Mainline U-Boot
-already uses 0x9 for RK3588 (a3cab289f6f, Jonas, 2023), as does the
-vendor kernel since 2022.
+> +
+> +static const char * const cs7542_clock_names[] = {
+> +	[CS7542_CLK_APB] = "cs7542-apb",
+> +	[CS7542_CLK_CPU] = "cs7542-cpu",
+> +	[CS7542_CLK_AXI] = "cs7542-axi",
+> +	[CS7542_CLK_PCIE0] = "cs7542-pcie0",
+> +	[CS7542_CLK_PCIE1] = "cs7542-pcie1",
+> +	[CS7542_CLK_PCIE2] = "cs7542-pcie2",
+> +};
+> +
+> +#define CS7542_PORTS	3
+> +#define GLOBAL_CONFIG	0x10
 
-Either way, if a DT knob is needed at all (e.g. if we want to keep 0xa
-for the known-to-work boards, while allowing 0x9 for the affected
-boards), the mmc core already has a generic one in degrees:
-clk-phase-mmc-hs400 = <in out> (mmc-controller-common.yaml), which
-sdhci-of-arasan converts the same way (degrees * taps / 360). Here that
-would be N = degrees * 32 / 360.
+Prefix with CS7542_
 
-Regards,
-Ricardo
+> +
+> +struct cs7542_gate {
+> +	struct clk_hw hw;
+> +	struct regmap *map;
+> +	u32 mask;
+> +};
+> +
+> +struct cs7542_clocks {
+> +	struct cs7542_gate gates[CS7542_PORTS];
+> +	struct clk_hw_onecell_data *clks;
+> +};
+> +
+> +static int cs7542_gate_prepare(struct clk_hw *hw)
+> +{
+> +	struct cs7542_gate *gate = container_of(hw, struct cs7542_gate, hw);
+> +
+> +	return regmap_update_bits(gate->map, GLOBAL_CONFIG, gate->mask, gate->mask);
+> +}
+> +
+> +static void cs7542_gate_unprepare(struct clk_hw *hw)
+> +{
+> +	struct cs7542_gate *gate = container_of(hw, struct cs7542_gate, hw);
+> +
+> +	regmap_update_bits(gate->map, GLOBAL_CONFIG, gate->mask, 0);
+> +}
+> +
+> +static int cs7542_gate_is_prepared(struct clk_hw *hw)
+> +{
+> +	struct cs7542_gate *gate = container_of(hw, struct cs7542_gate, hw);
+> +
+> +	return regmap_test_bits(gate->map, GLOBAL_CONFIG, gate->mask) > 0;
+> +}
+> +
+> +static const struct clk_ops cs7542_gate_ops = {
+> +	.prepare = cs7542_gate_prepare,
+> +	.unprepare = cs7542_gate_unprepare,
+> +	.is_prepared = cs7542_gate_is_prepared,
 
-[1] https://lore.kernel.org/all/20221110150035.2824580-1-adeep@lexina.in/
+Since this is MMIO-based, you should use enable instead of prepare.
+
+> +};
+> +
+> +static void __init cs7542_clk_init(struct device_node *np)
+> +{
+> +	struct cs7542_clocks *ctl;
+> +	struct regmap *map;
+> +	unsigned int strap, speed;
+> +	int i, j, ret;
+
+Reverse Christmas tree.
+
+> +
+> +	map = syscon_node_to_regmap(np);
+> +	if (IS_ERR(map)) {
+> +		pr_err("%pOF: cannot get global regmap: %ld\n", np, PTR_ERR(map));
+> +		return;
+> +	}
+> +
+> +	ret = regmap_read(map, CS7542_GLOBAL_STRAP, &strap);
+> +	if (ret) {
+> +		pr_err("%pOF: cannot read clock strap: %d\n", np, ret);
+> +		return;
+> +	}
+> +
+> +	speed = FIELD_GET(CS7542_STRAP_SPEED, strap);
+> +	if (speed >= ARRAY_SIZE(cs7542_rates)) {
+> +		pr_err("%pOF: unsupported clock strap %u\n", np, speed);
+> +		return;
+> +	}
+> +
+> +	ctl = kzalloc(sizeof(*ctl), GFP_KERNEL);
+> +	if (!ctl)
+> +		return;
+> +	ctl->clks = kzalloc_flex(*ctl->clks, hws, CS7542_NUM_CLKS);
+> +	if (!ctl->clks) {
+> +		kfree(ctl);
+> +		return;
+> +	}
+> +	ctl->clks->num = CS7542_NUM_CLKS;
+> +
+> +	for (i = 0; i < CS7542_NUM_FIXED_CLKS; i++) {
+> +		ctl->clks->hws[i] = clk_hw_register_fixed_rate(NULL,
+> +							       cs7542_clock_names[i], NULL,
+> +							       0, cs7542_rates[speed][i]);
+> +		if (IS_ERR(ctl->clks->hws[i])) {
+> +			ret = PTR_ERR(ctl->clks->hws[i]);
+> +			goto err_unregister_fixed;
+> +		}
+> +	}
+> +
+> +	for (j = 0; j < CS7542_PORTS; j++) {
+> +		struct cs7542_gate *gate = &ctl->gates[j];
+> +		struct clk_init_data init = {
+> +			.name = cs7542_clock_names[CS7542_CLK_PCIE0 + j],
+> +			.ops = &cs7542_gate_ops,
+
+Where's the parents?
+
+> +		};
+> +
+> +		/* Gate-only controls: no source frequency is assumed. */
+
+Because there is no parent.
+
+> +		gate->map = map;
+> +		gate->mask = BIT(10 + 2 * j);
+> +		gate->hw.init = &init;
+> +		ret = clk_hw_register(NULL, &gate->hw);
+
+Only register the system timer from __init, and do the rest from a
+platform device.
+
+Brian
+
+-- 
+Brian Masney <masneyb@kernel.org>
 
