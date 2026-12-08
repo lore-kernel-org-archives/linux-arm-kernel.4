@@ -2,59 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43505606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 15:33:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 659DB606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 15:33:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DTbv8kcR;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTOLJWhx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZQWPxhMS;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UzoEcbHI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=7EiUVqTiyd0T47ElFal3AreKqQAE+JhVmyARd75QIbg=; b=DTbv8kcRkEqdG0
-	k6O+9FNVWXhYFcjVxrcRY5USsmWXuWZdCOIWYJx7+gUmQ0hdYhrdRJFbDMusq+PfA397jQ7vAES+1
-	E5agpPso71qd6IO+IYzFQEqV01oZ8SQkikS2gggoZ3SS3zQf3oLoNvLsoLqN+CDF83lw7wF6ChfyA
-	MhUxNqqsfFD/GfS0brsVdSy7DxHCKtfMv2ZqD6rcKjzLgLy/B1avcgLh18Gbq9LnqHZDagDzARUpV
-	SceyHuojdBUsgnZpHrItDeUB7wJBmEbbPZGHW/VmmTVMoJuAtDTAonlc9obpWWd9ZRI/VD6XogUSG
-	z+yYgQwbNjbXqHqH4XqA==;
+	List-Owner; bh=q7yxy1g8e7MahWf5vIRpO9QYc+Y7z+b5R5M+/hXgT5M=; b=ZQWPxhMS9Lfqhq
+	LEKFX1/BswglMrzxQyt3bfpp9eo7eUxovZcPNCrgsQkQhvxG5/95JclSp4NYCWgNGuo6XbgCtXc0X
+	a6uD5IEYsWy4oPNbeHVZjwCwZZC3yEcK54jkbQdJDtevHycmhqgcxVmRdMwOq13yDQsltcq+nTz5M
+	lrsWWQtguDnkL1xIRPr00eAEdbB1rectf/AljiorI2VbUkepkDfBXcVLSjXHFIMrWVrFDjP8HKc5i
+	yvBpbaWPH/VclDvETWp2+hKQvVvCKOJzVT824E0J7vTW2PqFgdhNOLjejFzxsu4oUy87xGL60rER9
+	wW9oFNtGtnX3LQNhmCpw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaxBr-00000009QYX-33Z5;
-	Tue, 08 Dec 2026 15:33:15 +0000
+	id 1xaxCC-00000009Qkq-3fFH;
+	Tue, 08 Dec 2026 15:33:40 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaxBl-00000009QX1-2cp0
+	id 1xaxC7-00000009Qh9-42dl
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 15:33:13 +0000
+	Tue, 08 Dec 2026 15:33:34 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 640F5432F6;
-	Tue,  8 Dec 2026 15:33:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E18D81F00936;
-	Tue,  8 Dec 2026 15:33:07 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B602540508;
+	Tue,  8 Dec 2026 15:33:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBF751F00A06;
+	Tue,  8 Dec 2026 15:33:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743989;
-	bh=7EiUVqTiyd0T47ElFal3AreKqQAE+JhVmyARd75QIbg=;
+	s=k20260515; t=1796744011;
+	bh=q7yxy1g8e7MahWf5vIRpO9QYc+Y7z+b5R5M+/hXgT5M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TTOLJWhxcLHdihQ7S9dZCB0BOMEevVMTYSim0pEp28kiB8560PLzdzDEtwND/5gvY
-	 AbV+NpvFnOsCqGfBmL4rGVPXttkhKvLs2mtwQ10hC5YOwgOpe87wHXTfFIrhUYNQIh
-	 is54ryzKvvW2GzdrJ7WUE57krOUXTMvuQIZgRFmvmynRiyU4/FMFN1Tq18+FUlwjys
-	 idC3uY0+QETAnIU42KSZAgSbM3MTze9uGbD6GZHFb+XyaixOPrVlosaTlGyAg/LMER
-	 uXhrpOmcmCNwjZoUT8vW2mXupLHC1ZuogVT7W3/6Q6l9ukmb9HAQLR32lKaaQu4kw+
-	 NYl2h82cRxUuQ==
+	b=UzoEcbHITKOo1VaxfSCGyjhcQZRuSYWo/QWDdT0qUxia0C0bbhtcxcmnVmtR4IvK/
+	 qiHikpbhZLJgoxbaeLxKTQJ9OeyPBz0vd1uGRy3XFtcXcwWEZLnQfw3vcDMWM5RiIF
+	 /WCUMLrQaZgbgBPU20pNEusyDOeVFmeiSZwbDZyXUt5kreatHzSg+VVHK/2XFLGJI7
+	 sdBX4WwBhEV0/oQAtYy6M8uL4f7tcqvVF5f7jQ+y5l+BlGDm0JEoDvSLLcDmDL+Ogv
+	 jgnxXVzvySSZ6YWZpamgIm798RkhasxI+z2/RWBX3Lw+LO422+DJi17bVnOP090h0w
+	 U6P/lspxVH4TA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Jacky Huang <ychuang3@nuvoton.com>,
-	Shan-Chun Hung <schung@nuvoton.com>,
+	Antonio Borneo <antonio.borneo@foss.st.com>,
 	Linus Walleij <linusw@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-gpio@vger.kernel.org
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	linux-gpio@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 07/11] pinctrl: nuvoton: ma35: Avoid double free of shared pin configs
-Date: Tue,  8 Dec 2026 15:30:21 +0000
-Message-ID: <20261208153145.1241156-8-lee@kernel.org>
+	stable@vger.kernel.org,
+	Ju Nan <junan76@163.com>
+Subject: [PATCH v2 10/11] pinctrl: stm32: Protect irqmux restore with irqmux_lock and hwspinlock during resume
+Date: Tue,  8 Dec 2026 15:30:24 +0000
+Message-ID: <20261208153145.1241156-11-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261208153145.1241156-1-lee@kernel.org>
 References: <20261208153145.1241156-1-lee@kernel.org>
@@ -79,90 +82,71 @@ X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ma35_pinctrl_parse_groups() allocates a single configs array via
-pinconf_generic_parse_dt_config() and assigns the same pointer to every
-pin in the group.  ma35_pinctrl_dt_node_to_map_func() then copies that
-shared pointer into every PIN_MAP_TYPE_CONFIGS_PIN map entry.  Because
-ma35_pctrl_ops uses pinconf_generic_dt_free_map(), tearing down the
-pinctrl mapping frees the same configs pointer once per pin, causing an
-immediate double free and leaving dangling pointers in the group data
-for subsequent mappings.  The configs array is also leaked on error
-paths in ma35_pinctrl_parse_groups().
+stm32_pinctrl_restore_gpio_regs() writes the shared EXTI irqmux
+register via regmap_field_write(pctl->irqmux[offset], ...) without
+holding pctl->irqmux_lock or pctl->hwlock.  Because the SYSCFG/EXTI
+irqmux register is shared with a remote coprocessor and updated by
+stm32_gpio_domain_alloc() under pctl->irqmux_lock and
+hwspin_lock_timeout_in_atomic(), an unlocked read-modify-write during
+resume can race with the coprocessor (or a concurrent IRQ domain
+allocation) and corrupt unrelated mux entries.
 
-Manage the lifetime of the shared configs array with a devm action
-registered right after pinconf_generic_parse_dt_config(), and use a
-dedicated dt_free_map callback that frees only the map array.
+Take pctl->irqmux_lock and pctl->hwlock with
+hwspin_lock_timeout_in_atomic() around the irqmux regmap_field_write(),
+matching stm32_gpio_domain_alloc().  Taking pctl->irqmux_lock together
+with hwspin_lock_timeout_in_atomic() is necessary because
+stm32_gpio_domain_alloc() bypasses hwlock->lock while sharing the same
+STM32_MUTEX_COREID across Linux CPUs, and avoids premature jiffies
+timeouts with a 1 ms deadline.
 
-Fixes: f805e356313b ("pinctrl: nuvoton: Add ma35d1 pinctrl and GPIO driver")
-Closes: https://sashiko.dev/#/bug/linux-ec1cf664-4937-4cb3-831c-e2c7838a1aae
+Fixes: e2f3cf18c3e2 ("pinctrl: stm32: add suspend/resume management")
+Closes: https://sashiko.dev/#/bug/linux-c12c09d6-52b8-43f1-a6e1-2d235bf42d4c
 Cc: stable@vger.kernel.org
+Reviewed-by: Antonio Borneo <antonio.borneo@foss.st.com>
+Reviewed-by: Ju Nan <junan76@163.com>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v1 => v2:
- - Rebase onto next-20261207 (no functional change)
+ - Retain pctl->irqmux_lock with hwspin_lock_timeout_in_atomic() and document why it is required (stm32_gpio_domain_alloc() uses _in_atomic() with shared STM32_MUTEX_COREID and avoids 1 ms jiffies-deadline timeouts)
+ - Collect Reviewed-by tags from Antonio Borneo and Ju Nan
 
- drivers/pinctrl/nuvoton/pinctrl-ma35.c | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ drivers/pinctrl/stm32/pinctrl-stm32.c | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/pinctrl/nuvoton/pinctrl-ma35.c b/drivers/pinctrl/nuvoton/pinctrl-ma35.c
-index c20350bc1cdb..b9b34b8b84c6 100644
---- a/drivers/pinctrl/nuvoton/pinctrl-ma35.c
-+++ b/drivers/pinctrl/nuvoton/pinctrl-ma35.c
-@@ -17,6 +17,7 @@
- #include <linux/platform_device.h>
- #include <linux/property.h>
- #include <linux/regmap.h>
-+#include <linux/slab.h>
+diff --git a/drivers/pinctrl/stm32/pinctrl-stm32.c b/drivers/pinctrl/stm32/pinctrl-stm32.c
+index 01c8a646d9a0..897da5fafaf4 100644
+--- a/drivers/pinctrl/stm32/pinctrl-stm32.c
++++ b/drivers/pinctrl/stm32/pinctrl-stm32.c
+@@ -2094,9 +2094,27 @@ static int __maybe_unused stm32_pinctrl_restore_gpio_regs(
+ 			return ret;
+ 	}
  
- #include <linux/pinctrl/pinconf.h>
- #include <linux/pinctrl/pinctrl.h>
-@@ -236,12 +237,18 @@ static int ma35_pinctrl_dt_node_to_map_func(struct pinctrl_dev *pctldev,
+-	if (pin_is_irq)
++	if (pin_is_irq) {
++		unsigned long flags;
++
++		spin_lock_irqsave(&pctl->irqmux_lock, flags);
++		if (pctl->hwlock) {
++			ret = hwspin_lock_timeout_in_atomic(pctl->hwlock,
++							    HWSPNLCK_TIMEOUT_MS);
++			if (ret) {
++				dev_err(pctl->dev, "Can't get hwspinlock\n");
++				spin_unlock_irqrestore(&pctl->irqmux_lock, flags);
++				return ret;
++			}
++		}
++
+ 		regmap_field_write(pctl->irqmux[offset], bank->bank_ioport_nr);
+ 
++		if (pctl->hwlock)
++			hwspin_unlock_in_atomic(pctl->hwlock);
++		spin_unlock_irqrestore(&pctl->irqmux_lock, flags);
++	}
++
  	return 0;
  }
  
-+static void ma35_dt_free_map(struct pinctrl_dev *pctldev,
-+			     struct pinctrl_map *map, unsigned int num_maps)
-+{
-+	kfree(map);
-+}
-+
- static const struct pinctrl_ops ma35_pctrl_ops = {
- 	.get_groups_count = ma35_get_groups_count,
- 	.get_group_name = ma35_get_group_name,
- 	.get_group_pins = ma35_get_group_pins,
- 	.dt_node_to_map = ma35_pinctrl_dt_node_to_map_func,
--	.dt_free_map = pinconf_generic_dt_free_map,
-+	.dt_free_map = ma35_dt_free_map,
- };
- 
- static int ma35_pinmux_get_func_count(struct pinctrl_dev *pctldev)
-@@ -1028,6 +1035,11 @@ static const struct pinconf_ops ma35_pinconf_ops = {
- 	.is_generic = true,
- };
- 
-+static void ma35_free_configs(void *data)
-+{
-+	kfree(data);
-+}
-+
- static int ma35_pinctrl_parse_groups(struct fwnode_handle *fwnode, struct group_desc *grp,
- 				     struct ma35_pinctrl *npctl, u32 index)
- {
-@@ -1043,6 +1055,13 @@ static int ma35_pinctrl_parse_groups(struct fwnode_handle *fwnode, struct group_
- 	if (ret)
- 		return ret;
- 
-+	if (configs) {
-+		ret = devm_add_action_or_reset(npctl->dev, ma35_free_configs,
-+					       configs);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	count = fwnode_property_count_u32(fwnode, "nuvoton,pins");
- 	if (!count || count % 3)
- 		return -EINVAL;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
