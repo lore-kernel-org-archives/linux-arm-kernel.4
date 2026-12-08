@@ -2,68 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A546606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 00:20:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33C0E606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 00:22:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q1zi1zbW;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNMNimaw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MuSRgV3h;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opRdnHEB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=zoQxGy2wa4/zcRX88wUHop5jZ6XJx2ZtfqJ7CFZw32c=; b=Q1zi1zbWI6ionW
-	oM1H+Uryic04ufK6alN/1xxJ/XQMMkL3gXYJuLqT9rllw3drwxLF3IT2Qc4Gl0VcQFe45jl7IX4U8
-	VYFO7yqUTCVxHCsFnLohUvr8SLdk7tro+JRhrztg7R5TRbZr5VMyk6ic902VVQhbbN7zdt5KellR0
-	pmMWiUrs3LlP3yMIOrkxcVLgS22XgXTusXP29qYnI2dl5M39UCeik7+LfCvRTa0SbxsD2XuDJTYj6
-	jAhj2rJoWY+8WLlQFk0QAL8uhUdlFNXg3r7WA+328MKN0jz2V9vvVxLZM0uKbyPDc8HdqML9aMMAB
-	NhGj6NBYtlpuBRa1xvgA==;
+	List-Owner; bh=dsHK1hLr4UpHW7NHc1xgq5S/IzzWmdh4lIDd2Hg9BVw=; b=MuSRgV3hk/OrrM
+	YyliJS1zrEIHXQQYbZgUmV/Q9vJXCXoueAxtN7Wj3ivlnBzB51B70Sg6inJIi7BbdY0UOMkxnb3M8
+	FYZsBI5/cj0oebbRFrYq9I3oKjD7o0JfP2/OZMtJwYxoijk1TTrQpASrBMX7Aeq8O80MImKlmDhRE
+	u7X/WbMxqOvLu7+ESnXLGQU/xRhkWajwLeAuhqL00/nwxiJSyEz61JqLot2KYnHNgty4jQY1BDxou
+	Z+Vcc3gCCFSoRDc5qUrZ/P+k12J+VuD0bG2SZc6WD+F1RctYTfJ8dSYSDvyYH12TG5tDF9QSjAKTy
+	DDp8Qb/gaDqN9q/w3ZJA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaiwN-00000007oHD-0Pfd;
-	Tue, 08 Dec 2026 00:20:19 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xaiyE-00000007oO6-1GRO;
+	Tue, 08 Dec 2026 00:22:14 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaiwL-00000007oH5-1u5a
+	id 1xaiyD-00000007oNj-1FLC
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 00:20:17 +0000
+	Tue, 08 Dec 2026 00:22:13 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7D44A61403
-	for <linux-arm-kernel@lists.infradead.org>; Tue,  8 Dec 2026 00:20:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 372401F0092B
-	for <linux-arm-kernel@lists.infradead.org>; Tue,  8 Dec 2026 00:20:16 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BE3D644665
+	for <linux-arm-kernel@lists.infradead.org>; Tue,  8 Dec 2026 00:22:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CEA61F00A07
+	for <linux-arm-kernel@lists.infradead.org>; Tue,  8 Dec 2026 00:22:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796689216;
-	bh=zoQxGy2wa4/zcRX88wUHop5jZ6XJx2ZtfqJ7CFZw32c=;
+	s=k20260515; t=1796689332;
+	bh=dsHK1hLr4UpHW7NHc1xgq5S/IzzWmdh4lIDd2Hg9BVw=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=mNMNimaw6EX6qO7IAetbNRRr1XFURN/Th3Cbz2K4GtycMxX+QV5K1LmPC+Us2VgY3
-	 jMxzDaSxlsNlKtYCaeiwviwX7miuzMNST1XPf6j6hWxkQzLZiH7ImV6kQZh29d3kNE
-	 +zibTzqJqbeHebO5tQQKGKLLybJHudD7nw11jAJeQV150Bj0ObimAuCLU+bj7kBMCg
-	 ObP4yFLGfP0JfEXIwuaqBmWGy3Jrf4/LO3vHoS1w88uDoHb8zSofceQzVicoheExT1
-	 ntiq5YsvYigXyrsf92qBZzbQfuRlmM+lWihOxsTVHcdH9KUUTB8/im0Ew6MLadpeDt
-	 v776iIUD7BYAw==
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3b03b9054c2so419031fa.3
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 16:20:16 -0800 (PST)
-X-Gm-Message-State: AB4q+uGwErTo0eETUskFs6mTd8wgiNawLHvkf1XANHJqEvTTHNTZJzst
-	qJOwgLiKNVIEGC4sxI9Yk+crUpy+ex5QtmdZGvc0xmnzXzdeRBJlq/Yt11vZGLNMeP2UxCT/hTW
-	JoBziQsGUxCg3gkJAsYplGFHrDpK8ahM=
-X-Received: by 2002:a05:651c:a14e:b0:3af:acfe:6ca6 with SMTP id
- 38308e7fff4ca-3b0044ab3a6mr27776321fa.23.1796689215000; Mon, 07 Dec 2026
- 16:20:15 -0800 (PST)
+	b=opRdnHEBr2+xGr3I4Hiw21FhII3nrgWCZkJetGNjB3NFReUQmYrsD8NJ+KUQiL1xd
+	 IqRmK7DskLCzfo05t2F6teLbkZzgK7nxwewSxrePFR6CnEOUx7jiYLm5dSx4pfjg21
+	 UFli/yhI3dRvWmSQUEqvaLDMyJp1BNxBtYy0pZg0LT6outlgxjlkAYtDY1bzr2JLOK
+	 tiKjz6RjrTmBdkOnzHI19Zh4MRBjhxSAnVCth7OzUc2ovTXLJpyAbCLUPjmqEyDcxe
+	 6wpRLKzkCOb+MwPBZNOF/tyE2NqdEcZsGgtZRKryOjEEjHtWvxwbltyxo8KM23LMG2
+	 wkZPZOECNhpgw==
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c39d7480d3so1269877e87.2
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 16:22:12 -0800 (PST)
+X-Gm-Message-State: AB4q+uFy7OAlgnCyImCDdRgDFPTnGwH7MCOe638yIYEIYgR11pwwww6o
+	kme6ZBt8Mrl1/EJNwCOc7yxAhaz8sb1hOM2lPlNvrBWi2csDUYuPp8UQKNY8hlmGCIunu6xklmd
+	hF/ThQK2iySJZeoM7D1M5hgwxxve1kGg=
+X-Received: by 2002:a05:6512:6384:b0:5c3:97bf:f3b8 with SMTP id
+ 2adb3069b0e04-5c397bff57emr1323099e87.47.1796689331421; Mon, 07 Dec 2026
+ 16:22:11 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261104-dma40-fixes-v1-1-48c5180f5210@kernel.org>
-In-Reply-To: <20261104-dma40-fixes-v1-1-48c5180f5210@kernel.org>
+References: <20261123-ux500-dma40-powerdomain-v3-1-823bd3879d2c@kernel.org>
+In-Reply-To: <20261123-ux500-dma40-powerdomain-v3-1-823bd3879d2c@kernel.org>
 From: Linus Walleij <linusw@kernel.org>
-Date: Tue, 8 Dec 2026 01:20:02 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmuWeOp3mBGtbJsXpiD8cMgBSw6fVzuhF7-KVs-D8Gf6g@mail.gmail.com>
-X-Gm-Features: Aa3M54pnzpzLMg_94FrKELyZCtFTDlzztlYjQ5G3NK65hCBmzxHGp6l8PbPH-K0
-Message-ID: <CAD++jLmuWeOp3mBGtbJsXpiD8cMgBSw6fVzuhF7-KVs-D8Gf6g@mail.gmail.com>
-Subject: Re: [PATCH] dmaengine: ste_dma40: Keep prepared descriptors across termination
+Date: Tue, 8 Dec 2026 01:21:59 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkPQotzvBkEgGxVBqr+teffF0ZA+ugcugSuFAQSEK-LxQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pugRaMy8HPGko9kYGJTX5Ga0PaD6D6bLHO4jfedcwRhRbqLcrHJtCTWMk
+Message-ID: <CAD++jLkPQotzvBkEgGxVBqr+teffF0ZA+ugcugSuFAQSEK-LxQ@mail.gmail.com>
+Subject: Re: [PATCH v3] dmaengine: ste_dma40: Use power domain for LCLA SRAM
 To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>
 Cc: linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org, 
-	Ulf Hansson <ulfh@kernel.org>
+	linux-kernel@vger.kernel.org, Ulf Hansson <ulfh@kernel.org>, linux-pm@vger.kernel.org, 
+	Frank Li <Frank.li@oss.nxp.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -85,33 +86,39 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Vinod,
 
-On Wed, Nov 4, 2026 at 10:28=E2=80=AFPM Linus Walleij <linusw@kernel.org> w=
+On Mon, Nov 23, 2026 at 1:02=E2=80=AFAM Linus Walleij <linusw@kernel.org> w=
 rote:
 
-> MMCI can prepare the next request while the current DMA transfer is
-> running. If the current request fails, its error handler terminates the
-> channel before the next descriptor has been submitted.
+> Replace the LCLA ESRAM regulator with runtime PM of the SRAM device
+> owning the ESRAM34 power domain.
 >
-> d40_term_all() frees that descriptor from prepare_queue, although MMCI
-> still holds its pointer. Submitting it later accesses freed memory in
-> d40_tx_submit(). A reported crash writes to 0x104 through a list pointer
-> containing LIST_POISON1, which is consistent with this sequence.
+> Use the existing LCLA SRAM phandle instead of the never-set
+> use_esram_lcla flag and the obsolete named memory resource.
+> The bool indicating if we use LCLA SRAM seems pointless, let's just
+> check if it's NULL or not. Simpler.
 >
-> Termination only cancels transfers that have been submitted. Leave
-> prepared descriptors on prepare_queue so the client can still submit
-> them, and release any remaining prepared descriptors when the channel
-> resources are freed. Keep tracking them so abandoned descriptors are
-> reclaimed at channel teardown.
+> The old use_esram_lcla path was not used by any device tree, so removing
+> it does not break compatibility with existing DTBs.
 >
-> Fixes: 82babbb361f2 ("dmaengine/ste_dma40: fix memory leak due to prepare=
-d descriptors")
+> Acquire the SRAM runtime PM reference when allocating a DMA channel,
+> before taking its spinlock, and release it when the channel is freed.
+> Descriptor preparation can run under a client's spinlock, so it cannot
+> synchronously resume the SRAM.
+>
+> Acquiring a handle to the SRAM can fail and then we defer probe.
+>
+> Since we can defer probe(), probe() and friends can't be tagged as
+> __init anymore, and it's better like this anyway.
+>
+> Keep a stateless device link for system-sleep ordering without adding
+> a runtime PM dependency to the IRQ-safe DMA controller.
+>
+> Suggested-by: Frank Li <Frank.li@oss.nxp.com>
 > Signed-off-by: Linus Walleij <linusw@kernel.org>
 
-Could you apply this patch?
+Could you apply this patch for v7.5?
 
-It's not necessary to put into fixes at this point, it should just
-go in before the other patch I have floating,
-"[PATCH v3] dmaengine: ste_dma40: Use power domain for LCLA SRAM"
+All runtime prerequisites are merged in other trees.
 
 Yours,
 Linus Walleij
