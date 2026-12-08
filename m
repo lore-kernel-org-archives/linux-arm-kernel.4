@@ -2,110 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BF42606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 10:00:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A08BB606A33B
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 10:01:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ehVjx0XB;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=V7vfmqeP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HWo3FqeD;
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=Mhzm5bPF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/DGA3uq9SCoDVG2fvdx5kjUvvSPfYho88FfxrZyReWY=; b=ehVjx0XB2qDSWs
-	e71bsY2+i7C1MnRm8G7OGsyisfjDTCrrx5coQpJtKFpQe/Thy1ptGOPzEC+Q9SpZ3Q4mR5Y2Vi4yg
-	X+6FPimTMAU1Fx6RGct5noScSPbdDpYLuabnCYo2sFyz4ZGMb4lDQxFTFwOfzgz6nVQqn6VLA2KD0
-	Z/B/qGkyJ4FmpJeBSGpUL5SlROhxzMDtv60KGSIV5j/XfH/jqRjCsdu1vXpfeYRqSQeMNY/bQ0dTH
-	VY75Y5gMIQFzYVJ7Mbw3vJVvwRF6oopg9MqvEGEu7J02P+iZKrvSoFLpFq1VSyS33IDZaYtXkDUfB
-	qNESSse5ASUZ7ZLVuHkw==;
+	List-Owner; bh=NOYicY5EM8Qig5HCutwyCuW/fA/emXoNeIhb0NmC2TE=; b=HWo3FqeDOQDqNA
+	4ENev/me0Xdaif4vqX8Hx4Ry8vAitwxjBdU02q+XS60OuwCnAb/nwznIfQcpWE2xX/VidPbJR97lp
+	ahSAIuyZdyzXwn/mnKDncwo2XQBGjZA3E4h1isQVqp5CURs91pfj+k2hFvL/ZLjw88ES1p9Iqnenp
+	dKLzKoOxfwZsEuldgBcb5eZFcULS+qNS1KhdNhoFMYHEwR61lhBwfCHUgFFJ8NaZ7N8CbuQ4zoQzf
+	Vv77OunRESno+W3LI1aj3i4yKA8EYVfNWlPS19SsJA7MWr8XctED7rBo15njee890oB5ht+VwgFGg
+	bpQ/j1PQO01eKQ1SF/Ng==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xas01-00000008hXy-1NDW;
-	Tue, 08 Dec 2026 10:00:41 +0000
-Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
+	id 1xas0V-00000008hhO-1uRy;
+	Tue, 08 Dec 2026 10:01:11 +0000
+Received: from smtp.cixtech.com ([140.207.15.114])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xarzv-00000008hVD-1xHi
+	id 1xas0S-00000008hfU-3LCY
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 10:00:39 +0000
-Received: by mail-wm1-x331.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so4429675e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 02:00:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1796724033; x=1797328833; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/DGA3uq9SCoDVG2fvdx5kjUvvSPfYho88FfxrZyReWY=;
-        b=V7vfmqeP+e6hnSxnYCPFheRZx08GD+h/KF9/6ntp+xF6RhEEZ/dcciw4ZMSFToeI0j
-         QKNa6cytlwadhsXbEqlpsEnucQPqa2pXJjbTcGdEb+atc+6MWXRVmnSU3GFH8Ai+v88X
-         vdRQPsQ1VCjFHkZrM1/VVUkMhwRJ8xxATrnqo=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796724033; x=1797328833;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/DGA3uq9SCoDVG2fvdx5kjUvvSPfYho88FfxrZyReWY=;
-        b=ffBGrlps2f9lmP0WtFxsQPuN++UJBhByH7tr7v6Wf7WiRZQh9KEz59UEZJW1YZ/QBA
-         yyLdQjInagF092bUstnzngchy6Z0zKCUbFiVisBbfRxONgtyfIZl/Z0RqICXZEIiDgYg
-         ssVqpgaWKb7hyFk+CMW8lvVSGUS1IStXFga1YDA1OOCgHaNgYmxeebozR5Wi1mJeNk5/
-         AT9SGtKG+JJfZXYvJ6sd4fHPP/5rryIHdYuP6ERabvA42+tboQGicJ7c9SrnfD2GmshT
-         cjRx30416baV0PhK+DeAs+G11WOUKiNuibgWBgdgIP7ff27rgFud0colbrt81uVbrY1F
-         UAsQ==
-X-Forwarded-Encrypted: i=1; AL+hErH9b7/DOylekLCOp7qSeDltCYNrUdAzVZ7bA3I1nBuIwRKCE8zdHK2R0f35J4+j6/Pp5zkrr8TbD4JjU84FrjD3@lists.infradead.org
-X-Gm-Message-State: APuU4Z/6lWY7MREuxlrKwnkt8EsRAXOIxgBd+HLZhhHgAGN0RnpOMttR
-	FzVE6c3ZeU6BEUA8jXFfUFG5CuuBfnU1gykQCxVpr2OOYRav9WTzlThc7enllfhjP/0=
-X-Gm-Gg: AZFdTZdFl/ZifHJXr6iWpZSIrqmJovWNsoKV5lFbKh7kzr2yOrI6fK3A/H8ol/0U1gV
-	cJwqSWJRqEsY4YZeFtezZ+wraPZQAoKRLt5rC3LtND5rZCVhY3Nu5rGD1nEKaDm9dIIL6XdYytK
-	xbtOe9ulZ6Gx4FHWtK7Wv19U2zfhXI+uew6gK9sbcC7vu/DP5dAgtQGmZWPcqLu1wmNFxFRI+bS
-	jvlT+ylVwAQG/nWpze0syoI449q9h7VVubINSokwhXHtUau7QS9ZNaHuRc8Let9h9DBnR549dW6
-	qDbIJNQaTej9+kfI0Oy445LtvglfhtnwyY6nlzHCRogvafiBOPK8iKjHvVB5vFpscPFLcTuYBlJ
-	TkkC2I28771vNLc4YTGEn11TVWOxSriMClE5B0MLjsyP34GYCFdNNWVibJemxalndg0x2R3J2TJ
-	LVTSh1o2ifFUPtJNOAZSMDrTLfmPSVMM24Ri/deKMyN30Axj8/6h48krmPhHYwz14+Klwx3VUMD
-	GUot9puAeZw9F1sQiaa2G+8xO1XeMQeAjyh+SVUVv3fCTrKJUKpJ2cFDU2F4oeNfEWMFpfZW7V4
-	OMnhU6tkKC8cqmpDI6qfkK01eL9F2Pab80eVUjNq35Qu/z0qeN/zZDkAGHnNpIZJEjvhsmreIFW
-	4/OOzSVnviNi/WMblikCGQE2CJitrwftqqF0wD210vPWaCWru923+RXgWaGo3MezCWOAj2ieQmg
-	F2dPo+GaDzFY99pmp4rAirp390z8mYcrvH
-X-Received: by 2002:a05:600c:6298:b0:4a2:191f:7cbd with SMTP id 5b1f17b1804b1-4bbeb8776a6mr257133235e9.11.1796724032228;
-        Tue, 08 Dec 2026 02:00:32 -0800 (PST)
-Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-14-29-58.business.telecomitalia.it. [79.14.29.58])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c30215sm65668905e9.6.2026.12.08.02.00.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 02:00:31 -0800 (PST)
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-To: Marek Vasut <marex@nabladev.com>
-Cc: Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	linux-phy@lists.infradead.org,
-	Pankaj Dev <pankaj.dev@st.com>,
-	Rahul Kumar <rahul.kumar05@st.com>,
-	Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
-	Christian Bruel <christian.bruel@foss.st.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Patrice Chotard <patrice.chotard@foss.st.com>,
-	Rob Herring <robh@kernel.org>,
-	Rosen Penev <rosenp@gmail.com>,
-	Vinod Koul <vkoul@kernel.org>,
+	Tue, 08 Dec 2026 10:01:10 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
+	s=smtp-int; t=1796724161;
+	bh=NOYicY5EM8Qig5HCutwyCuW/fA/emXoNeIhb0NmC2TE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=Mhzm5bPFEmZBHsTC7n4MbU0qj8STbd/t/yyPKfV1PzqKaHfqpW4TX441wN7yJnnY5
+	 6mzUHYwrPWWtGbjGj1/0pp4Ny8o48fbZSWSU+s086InDMgUz54bIk7VfpI+tObWLvO
+	 wyFOGzbnmW4xQbq5yOCG3/ruOMlsgiybiqmq0WSWxtOcPbEWhrHHg1NZ0GiojuCCNY
+	 ctAISjF4tJdY9XqS0J4JJdBBZsmdXWN9qTD6OsurXcEFTHwlTdVPPJO4kmQKdUB2xB
+	 +seZjtcvfrdllb1dgmwQzXeS07E6M05Hatsu27GwrlLpgDbVQ9kCgq/2Zg5LcJUw87
+	 hi7T5afCSIdVQ==
+From: Cunyuan Liu <cunyuan.liu@cixtech.com>
+To: boris.brezillon@collabora.com,
+	steven.price@arm.com,
+	liviu.dudau@arm.com,
+	will@kernel.org,
+	robin.murphy@arm.com,
+	joro@8bytes.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	gary.yang@cixtech.com,
+	fugang.duan@cixtech.com,
+	daniel.almeida@collabora.com,
+	aliceryhl@google.com,
+	p.zabel@pengutronix.de,
+	daniel@fooishbar.org
+Cc: akash.goel@arm.com,
+	karunika.choo@arm.com,
+	lukas.zapolskas@arm.com,
+	chris.diamand@arm.com,
+	dri-devel@lists.freedesktop.org,
+	iommu@lists.linux.dev,
 	devicetree@vger.kernel.org,
-	kernel@dh-electronics.com,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com
-Subject: Re: [PATCH v5 2/2] phy: stm32: Add support for ST STM32MP25 USB2-FEMTO PHY
-Date: Tue,  8 Dec 2026 10:59:18 +0100
-Message-ID: <20261208095959.2627931-1-dario.binacchi@amarulasolutions.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20260902141312.649406-2-marex@nabladev.com>
-References: <20260902141312.649406-2-marex@nabladev.com>
+	rust-for-linux@vger.kernel.org,
+	cix-kernel-upstream@cixtech.com,
+	robin.wang@cixtech.com,
+	cunyuan.liu@cixtech.com
+Subject: [PATCH v4 5/6] drm/panthor: Add CIX Sky1 compatible
+Date: Tue,  8 Dec 2026 17:58:57 +0800
+Message-ID: <20261208095858.1370000-3-cunyuan.liu@cixtech.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
+References: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_020038_070094_1C11E698 
-X-CRM114-Status: UNSURE (   7.30  )
+X-CRM114-CacheID: sfid-20261208_020109_007011_0F51DD57 
+X-CRM114-Status: UNSURE (   9.41  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -118,23 +91,54 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Tested on the STM32MP257F-EV1: USB host through usb2_phy1, EHCI and
-the onboard hub.
+Add a match entry and SoC data for the Mali GPU on CIX Sky1 using the
+cix,sky1-mali compatible string.
 
-Tested-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Set devfreq_disabled because Sky1 SCMI firmware performance levels also
+encode shader-core counts and are not mapped to Panthor OPPs yet.
 
-Marek, patchwork (linux-phy) marks this series as "Changes
-Requested" and the only review in the thread is the Sashiko one.
-I can test a v6 on the EV1 if that helps.
+Set imported_bo_no_sysc because devices on the Sky1 MMHUB bus cannot
+access the system-level cache, so imported dma-buf buffers must bypass
+the system-level cache while keeping GPU L2 caching.
 
-Thanks and regards,
-Dario
+Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
+---
+ drivers/gpu/drm/panthor/panthor_drv.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
+index 94320799d5d7..64ce795af6ab 100644
+--- a/drivers/gpu/drm/panthor/panthor_drv.c
++++ b/drivers/gpu/drm/panthor/panthor_drv.c
+@@ -1877,6 +1877,11 @@ static struct attribute *panthor_attrs[] = {
+ 
+ ATTRIBUTE_GROUPS(panthor);
+ 
++static const struct panthor_soc_data soc_data_cix_sky1 = {
++	.devfreq_disabled = true,
++	.imported_bo_no_sysc = true,
++};
++
+ static const struct panthor_soc_data soc_data_mediatek_mt8196 = {
+ 	.asn_hash_enable = true,
+ 	.asn_hash = { 0xb, 0xe, 0x0, },
+@@ -1887,6 +1892,7 @@ static const struct panthor_soc_data soc_data_gen5_am = {
+ };
+ 
+ static const struct of_device_id dt_match[] = {
++	{ .compatible = "cix,sky1-mali", .data = &soc_data_cix_sky1, },
+ 	{ .compatible = "mediatek,mt8196-mali", .data = &soc_data_mediatek_mt8196, },
+ 	{ .compatible = "rockchip,rk3588-mali" },
+ 	{ .compatible = "arm,mali-valhall-csf" },
+-- 
+2.53.0
+
 
