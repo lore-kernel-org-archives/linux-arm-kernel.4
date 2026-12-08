@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 317F2606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 21:23:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9AF6606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 21:23:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JuZ5OfkT;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cW2p8VYe
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B+MLd3Oa;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9cMtXV2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=A/rtSsYysUJ3+4gIFGmBvAiPnThOCQKWoZiCBaMqZL0=; b=JuZ5OfkTyZ5HjS
-	9huR5VisaaHKG36yZNaaATYrWIzPG5buTMsvyomVxak8YS6EVLGpUTj0In8XpNRAFCiYg3z13HKO2
-	GDX3vYa8+V/DryM+gw1zPp2RQ1lodaRnfD4pmzbvIC3VcgX5rdzNS68SnSPCMk7GibshXdhFMNZ2s
-	j73k/HExRlDvhEI84e/PWvr4wgRgAQ16otOjc9xTffjkTG0fKSL/+DHtrXS6k8Jw+0kn7WErXAN72
-	Z0ZjX4cDM+zaNyK0u3kHi3i5gZnlSZdI1/DF7nj/WkVaCmt0rI47KDyug0wHJB04yJev/8ghlby2z
-	Q8sppjMyhCSDITvuCDjA==;
+	List-Owner; bh=QQ4mmJPkvwGwNEXnb1tmkv1ueSMw8Aj3pdVHPTaVx8w=; b=B+MLd3OaXne5eU
+	o79dYQb1+NGlb9n0Kyid1ZX4mvemQuucC+qsqw5r3BCJx5p3+J+V52FgoQybxMe6agDdNeWT9ogUe
+	xnc2c91oO2A5mNJD8UtFnpFB0AulmIKgHEtoT26RdzgWwxNhyzh+mPoibw3jE4Vs0YJMgxyORWU0T
+	GkI9HKySH5QVyn6LAN5YJ8McIQXFC/eIc6zNaMB+qqmwlsCFX7E/fSb7JVq3BW+85aDl0Rk4vi52q
+	5bV5UCkWOAkgYQc1BzlgkTPlRZlW59MBJ6vc6t8ZBqpzghzEYLeggDNBff0Ei8mHIPJgEZKS0Y3uM
+	XwnkfDLPo5lVF1+0Mu+w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb2em-0000000APCH-1fHd;
-	Tue, 08 Dec 2026 21:23:28 +0000
+	id 1xb2eo-0000000APE1-09o8;
+	Tue, 08 Dec 2026 21:23:30 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb2eS-0000000AP2i-2Iet
+	id 1xb2eX-0000000AP3x-1kOk
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 21:23:08 +0000
+	Tue, 08 Dec 2026 21:23:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A924F62775;
-	Tue,  8 Dec 2026 21:23:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E22561F00A11;
-	Tue,  8 Dec 2026 21:23:05 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D8BAE62754;
+	Tue,  8 Dec 2026 21:23:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A1DD1F0092B;
+	Tue,  8 Dec 2026 21:23:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796764987;
-	bh=A/rtSsYysUJ3+4gIFGmBvAiPnThOCQKWoZiCBaMqZL0=;
+	s=k20260515; t=1796764992;
+	bh=QQ4mmJPkvwGwNEXnb1tmkv1ueSMw8Aj3pdVHPTaVx8w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cW2p8VYej5CIYeuAS7RBoIBiOJvpNd3YqCL9rQSAwFpRdY5Vz/bmeHsT1siP+DqKe
-	 mVE6CLhHpDCdqA/S/Qg445KAvWaWonsvSRw0ZjEgSYs0Hgs8iulTzVCFWLXumdMuLQ
-	 NY+ElZaTV8oGYLtQ/B46BbzH0tAqRjrVRZwH8y8lnyyhCXZReSOrD8l3CP8+g8U1W8
-	 7x1UJgLb4UtxA5f/V+9gABVbI4qPX4kU0b7L6XRGjQJ7cSrsZwGHtwvG4gEEsK3L9z
-	 ulyV6VejkiYAzb/w4ALMyIcd9JRkFQPiUD3qweuDePJJDFJwR/pNznMR/bB36F+DYR
-	 8hNBwJROkMDWw==
+	b=E9cMtXV2NecygcYlozSmBTIRFJLVt7D0A5/E1lIv0KQnntcRZRzOrqloqLU1SL4tx
+	 UG4fYwLOK0RtF/hUBRIBdX/3W9DI6Py1aRyCDNEAc82Ic0EBCrZJ40DmCflfQlXR6y
+	 7nHBjhIkE/crgJ/zBPNpiZkBfHTMm9G24SalZ0OUq7bsKmrrf1QFm4z03hlv1Rv7Cy
+	 1ibD1U5ZuS8XKTYTYaJEfvf4LBJPsj2TS6zLNXW2ca8XKjsw3gol/hYKyh2i4e4Hk7
+	 GbIr68Cm9M1u+h8KsrSJbNnPlLFqim2LgNJWTMgsu/r7AF2NkXHswZc2CVQqIHydj3
+	 99zYonYNzYajQ==
 From: Song Liu <song@kernel.org>
 To: linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
@@ -58,11 +58,10 @@ Cc: rostedt@goodmis.org,
 	Song Liu <song@kernel.org>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	Marc Zyngier <maz@kernel.org>
-Subject: [PATCH v4 27/31] arm64: Make helpers called from noinstr code __always_inline
-Date: Tue,  8 Dec 2026 13:20:19 -0800
-Message-ID: <20261208212023.2149318-28-song@kernel.org>
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v4 28/31] arm64: Make the stack unwinder helpers __always_inline
+Date: Tue,  8 Dec 2026 13:20:20 -0800
+Message-ID: <20261208212023.2149318-29-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
 References: <20261208212023.2149318-1-song@kernel.org>
@@ -87,185 +86,179 @@ X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some arm64 noinstr code calls plain inline helpers at points where
-tracing is not safe:
+Commit 0fbcd8abf337 ("arm64: Prohibit instrumentation on
+arch_stack_walk()") made arch_stack_walk() noinstr, and made the inline
+functions it calls __always_inline, so that it cannot be instrumented:
+lockdep calls it through return_address(), and a kprobe on it crashed
+the kernel. The helpers in <asm/stacktrace.h> and
+<asm/stacktrace/common.h>, such as stackinfo_get_irq(), on_task_stack()
+and unwind_consume_stack(), are still plain inline functions. With
+clang, an arm64 defconfig build has out-of-line copies of several of
+them, called from arch_stack_walk(), arch_stack_walk_reliable() and
+arch_bpf_stack_walk(). The copies are untraced only because inline
+implies notrace.
 
- - el0_ia(), el0_pc(), el0_breakpt() and el0_softstp() call
-   is_ttbr0_addr(), which reads TCR_EL1 with read_tcr() to compute
-   TASK_SIZE, and arm64_apply_bp_hardening(), which reads the per-CPU
-   offset with __kern_my_cpu_offset(). el0_pc() also calls
-   instruction_pointer(). This runs before arm64_enter_from_user_mode(),
-   while RCU is not watching.
-
- - __sdei_handler() calls system_uses_hw_pan(), cpu_has_pan(),
-   arm64_kernel_unmapped_at_el0() and __kern_my_cpu_offset() before
-   irqentry_nmi_enter(). el1h_64_error_handler() calls
-   local_daif_restore() before irqentry_nmi_enter(), and with
-   CONFIG_ARM64_DEBUG_PRIORITY_MASKING, local_daif_restore() calls
-   system_has_prio_mask_debugging().
-
- - The context tracking code, irqentry_nmi_enter() and
-   irqentry_nmi_exit() use __kern_my_cpu_offset() for per-CPU accesses
-   while RCU is not watching, and the noinstr sched_clock() read
-   functions raw_counter_get_cntpct_stable() and
-   raw_counter_get_cntvct_stable() use it too.
-
- - The alternative callback kvm_patch_ich_vtr_el2() calls
-   is_hyp_mode_available(), which calls is_pkvm_initialized().
-
- - With CONFIG_ARM64_PSEUDO_NMI, cpu_do_idle() saves the priority mask
-   with gic_read_pmr() while RCU is not watching.
-
- - cpu_idle_poll() calls cpu_relax() between ct_cpuidle_enter() and
-   ct_cpuidle_exit(), while RCU is not watching. The other function it
-   calls there, tick_check_broadcast_expired(), is noinstr.
-
-With clang, an arm64 defconfig build has out-of-line copies of these
-helpers, called from the functions above, because clang does not inline
-a plain inline function without __no_profile into a noinstr or
-__cpuidle caller. The copies are untraced only because inline implies
-notrace.
-
-Make them __always_inline, which implies notrace. This also keeps their
-code in the noinstr and __cpuidle callers, outside the reach of kprobes
-and of the sanitizers, as on x86. __kern_my_cpu_offset() is already
-__always_inline after an earlier patch in this series. No functional
-change.
+Make these helpers __always_inline, which implies notrace, as the
+helpers in stacktrace.c already are. Do the same for
+unwind_find_stack(), a plain static function in the same header: if
+the compiler emits it out of line, it is traceable even today.
 
 Cc: Catalin Marinas <catalin.marinas@arm.com>
 Cc: Will Deacon <will@kernel.org>
 Cc: linux-arm-kernel@lists.infradead.org
-Cc: Marc Zyngier <maz@kernel.org>
 Assisted-by: Claude:claude-opus-5
 Signed-off-by: Song Liu <song@kernel.org>
 ---
- arch/arm64/include/asm/arch_gicv3.h     | 2 +-
- arch/arm64/include/asm/cpufeature.h     | 6 +++---
- arch/arm64/include/asm/memory.h         | 2 +-
- arch/arm64/include/asm/mmu.h            | 2 +-
- arch/arm64/include/asm/ptrace.h         | 2 +-
- arch/arm64/include/asm/vdso/processor.h | 2 +-
- arch/arm64/include/asm/virt.h           | 4 ++--
- 7 files changed, 10 insertions(+), 10 deletions(-)
+ arch/arm64/include/asm/stacktrace.h        | 18 ++++++++--------
+ arch/arm64/include/asm/stacktrace/common.h | 24 +++++++++++-----------
+ 2 files changed, 21 insertions(+), 21 deletions(-)
 
-diff --git a/arch/arm64/include/asm/arch_gicv3.h b/arch/arm64/include/asm/arch_gicv3.h
-index 3dcb7b8309d9..adeb32c1510a 100644
---- a/arch/arm64/include/asm/arch_gicv3.h
-+++ b/arch/arm64/include/asm/arch_gicv3.h
-@@ -125,7 +125,7 @@ static inline void gic_write_bpr1(u32 val)
- 	write_sysreg_s(val, SYS_ICC_BPR1_EL1);
- }
+diff --git a/arch/arm64/include/asm/stacktrace.h b/arch/arm64/include/asm/stacktrace.h
+index 6d3280932bf5..571192b02b38 100644
+--- a/arch/arm64/include/asm/stacktrace.h
++++ b/arch/arm64/include/asm/stacktrace.h
+@@ -22,7 +22,7 @@ extern void dump_backtrace(struct pt_regs *regs, struct task_struct *tsk,
  
--static inline u32 gic_read_pmr(void)
-+static __always_inline u32 gic_read_pmr(void)
+ DECLARE_PER_CPU(unsigned long *, irq_stack_ptr);
+ 
+-static inline struct stack_info stackinfo_get_irq(void)
++static __always_inline struct stack_info stackinfo_get_irq(void)
  {
- 	return read_sysreg_s(SYS_ICC_PMR_EL1);
- }
-diff --git a/arch/arm64/include/asm/cpufeature.h b/arch/arm64/include/asm/cpufeature.h
-index 7d7b8eb7f72f..20c240fa0970 100644
---- a/arch/arm64/include/asm/cpufeature.h
-+++ b/arch/arm64/include/asm/cpufeature.h
-@@ -774,7 +774,7 @@ static __always_inline bool system_supports_fpsimd(void)
- 	return alternative_has_cap_likely(ARM64_HAS_FPSIMD);
+ 	unsigned long low = (unsigned long)raw_cpu_read(irq_stack_ptr);
+ 	unsigned long high = low + IRQ_STACK_SIZE;
+@@ -33,13 +33,13 @@ static inline struct stack_info stackinfo_get_irq(void)
+ 	};
  }
  
--static inline bool system_uses_hw_pan(void)
-+static __always_inline bool system_uses_hw_pan(void)
+-static inline bool on_irq_stack(unsigned long sp, unsigned long size)
++static __always_inline bool on_irq_stack(unsigned long sp, unsigned long size)
  {
- 	return alternative_has_cap_unlikely(ARM64_HAS_PAN);
- }
-@@ -845,7 +845,7 @@ static inline bool system_supports_mte(void)
- 	return alternative_has_cap_unlikely(ARM64_MTE);
+ 	struct stack_info info = stackinfo_get_irq();
+ 	return stackinfo_on_stack(&info, sp, size);
  }
  
--static inline bool system_has_prio_mask_debugging(void)
-+static __always_inline bool system_has_prio_mask_debugging(void)
+-static inline struct stack_info stackinfo_get_task(const struct task_struct *tsk)
++static __always_inline struct stack_info stackinfo_get_task(const struct task_struct *tsk)
  {
- 	return IS_ENABLED(CONFIG_ARM64_DEBUG_PRIORITY_MASKING) &&
- 	       system_uses_irq_prio_masking();
-@@ -955,7 +955,7 @@ static inline bool cpu_has_hw_af(void)
- 						ID_AA64MMFR1_EL1_HAFDBS_SHIFT);
+ 	unsigned long low = (unsigned long)task_stack_page(tsk);
+ 	unsigned long high = low + THREAD_SIZE;
+@@ -50,8 +50,8 @@ static inline struct stack_info stackinfo_get_task(const struct task_struct *tsk
+ 	};
  }
  
--static inline bool cpu_has_pan(void)
-+static __always_inline bool cpu_has_pan(void)
+-static inline bool on_task_stack(const struct task_struct *tsk,
+-				 unsigned long sp, unsigned long size)
++static __always_inline bool on_task_stack(const struct task_struct *tsk,
++					  unsigned long sp, unsigned long size)
  {
- 	u64 mmfr1 = read_cpuid(ID_AA64MMFR1_EL1);
- 	return cpuid_feature_extract_unsigned_field(mmfr1,
-diff --git a/arch/arm64/include/asm/memory.h b/arch/arm64/include/asm/memory.h
-index a2b7a33966ff..dfed753bb195 100644
---- a/arch/arm64/include/asm/memory.h
-+++ b/arch/arm64/include/asm/memory.h
-@@ -223,7 +223,7 @@
- #include <asm/sections.h>
- #include <asm/sysreg.h>
+ 	struct stack_info info = stackinfo_get_task(tsk);
+ 	return stackinfo_on_stack(&info, sp, size);
+@@ -61,7 +61,7 @@ static inline bool on_task_stack(const struct task_struct *tsk,
  
--static inline u64 __pure read_tcr(void)
-+static __always_inline u64 __pure read_tcr(void)
+ DECLARE_PER_CPU(unsigned long [OVERFLOW_STACK_SIZE/sizeof(long)], overflow_stack);
+ 
+-static inline struct stack_info stackinfo_get_overflow(void)
++static __always_inline struct stack_info stackinfo_get_overflow(void)
  {
- 	u64  tcr;
+ 	unsigned long low = (unsigned long)raw_cpu_ptr(overflow_stack);
+ 	unsigned long high = low + OVERFLOW_STACK_SIZE;
+@@ -76,7 +76,7 @@ static inline struct stack_info stackinfo_get_overflow(void)
+ DECLARE_PER_CPU(unsigned long *, sdei_stack_normal_ptr);
+ DECLARE_PER_CPU(unsigned long *, sdei_stack_critical_ptr);
  
-diff --git a/arch/arm64/include/asm/mmu.h b/arch/arm64/include/asm/mmu.h
-index 5e1211c540ab..406e4faaf370 100644
---- a/arch/arm64/include/asm/mmu.h
-+++ b/arch/arm64/include/asm/mmu.h
-@@ -55,7 +55,7 @@ typedef struct {
+-static inline struct stack_info stackinfo_get_sdei_normal(void)
++static __always_inline struct stack_info stackinfo_get_sdei_normal(void)
+ {
+ 	unsigned long low = (unsigned long)raw_cpu_read(sdei_stack_normal_ptr);
+ 	unsigned long high = low + SDEI_STACK_SIZE;
+@@ -87,7 +87,7 @@ static inline struct stack_info stackinfo_get_sdei_normal(void)
+ 	};
+ }
+ 
+-static inline struct stack_info stackinfo_get_sdei_critical(void)
++static __always_inline struct stack_info stackinfo_get_sdei_critical(void)
+ {
+ 	unsigned long low = (unsigned long)raw_cpu_read(sdei_stack_critical_ptr);
+ 	unsigned long high = low + SDEI_STACK_SIZE;
+@@ -105,7 +105,7 @@ static inline struct stack_info stackinfo_get_sdei_critical(void)
+ #ifdef CONFIG_EFI
+ extern u64 *efi_rt_stack_top;
+ 
+-static inline struct stack_info stackinfo_get_efi(void)
++static __always_inline struct stack_info stackinfo_get_efi(void)
+ {
+ 	unsigned long high = (u64)efi_rt_stack_top;
+ 	unsigned long low = high - THREAD_SIZE;
+diff --git a/arch/arm64/include/asm/stacktrace/common.h b/arch/arm64/include/asm/stacktrace/common.h
+index 821a8fdd31af..80a614db9263 100644
+--- a/arch/arm64/include/asm/stacktrace/common.h
++++ b/arch/arm64/include/asm/stacktrace/common.h
+@@ -35,7 +35,7 @@ struct unwind_state {
+ 	int nr_stacks;
+ };
+ 
+-static inline struct stack_info stackinfo_get_unknown(void)
++static __always_inline struct stack_info stackinfo_get_unknown(void)
+ {
+ 	return (struct stack_info) {
+ 		.low = 0,
+@@ -43,8 +43,8 @@ static inline struct stack_info stackinfo_get_unknown(void)
+ 	};
+ }
+ 
+-static inline bool stackinfo_on_stack(const struct stack_info *info,
+-				      unsigned long sp, unsigned long size)
++static __always_inline bool stackinfo_on_stack(const struct stack_info *info,
++					       unsigned long sp, unsigned long size)
+ {
+ 	if (!info->low)
+ 		return false;
+@@ -55,7 +55,7 @@ static inline bool stackinfo_on_stack(const struct stack_info *info,
+ 	return true;
+ }
+ 
+-static inline void unwind_init_common(struct unwind_state *state)
++static __always_inline void unwind_init_common(struct unwind_state *state)
+ {
+ 	state->stack = stackinfo_get_unknown();
+ }
+@@ -70,9 +70,9 @@ static inline void unwind_init_common(struct unwind_state *state)
+  *
+  * Return: a pointer to the relevant stack_info if found; NULL otherwise.
   */
- #define ASID(mm)	(atomic64_read(&(mm)->context.id) & 0xffff)
- 
--static inline bool arm64_kernel_unmapped_at_el0(void)
-+static __always_inline bool arm64_kernel_unmapped_at_el0(void)
+-static struct stack_info *unwind_find_stack(struct unwind_state *state,
+-					    unsigned long sp,
+-					    unsigned long size)
++static __always_inline struct stack_info *unwind_find_stack(struct unwind_state *state,
++							    unsigned long sp,
++							    unsigned long size)
  {
- 	return alternative_has_cap_unlikely(ARM64_UNMAP_KERNEL_AT_EL0);
- }
-diff --git a/arch/arm64/include/asm/ptrace.h b/arch/arm64/include/asm/ptrace.h
-index ad0ad30b36cd..7e054b410824 100644
---- a/arch/arm64/include/asm/ptrace.h
-+++ b/arch/arm64/include/asm/ptrace.h
-@@ -360,7 +360,7 @@ static inline unsigned long regs_get_kernel_argument(struct pt_regs *regs,
- struct task_struct;
- int valid_user_regs(struct user_pt_regs *regs, struct task_struct *task);
+ 	struct stack_info *info = &state->stack;
  
--static inline unsigned long instruction_pointer(struct pt_regs *regs)
-+static __always_inline unsigned long instruction_pointer(struct pt_regs *regs)
+@@ -99,10 +99,10 @@ static struct stack_info *unwind_find_stack(struct unwind_state *state,
+  *
+  * Return: 0 upon success, an error code otherwise.
+  */
+-static inline void unwind_consume_stack(struct unwind_state *state,
+-					struct stack_info *info,
+-					unsigned long sp,
+-					unsigned long size)
++static __always_inline void unwind_consume_stack(struct unwind_state *state,
++						 struct stack_info *info,
++						 unsigned long sp,
++						 unsigned long size)
  {
- 	return regs->pc;
- }
-diff --git a/arch/arm64/include/asm/vdso/processor.h b/arch/arm64/include/asm/vdso/processor.h
-index 7abb0cc81cd6..2bda37668570 100644
---- a/arch/arm64/include/asm/vdso/processor.h
-+++ b/arch/arm64/include/asm/vdso/processor.h
-@@ -7,7 +7,7 @@
+ 	struct stack_info tmp;
  
- #ifndef __ASSEMBLER__
- 
--static inline void cpu_relax(void)
-+static __always_inline void cpu_relax(void)
+@@ -142,7 +142,7 @@ static inline void unwind_consume_stack(struct unwind_state *state,
+  *
+  * Return: 0 upon success, an error code otherwise.
+  */
+-static inline int
++static __always_inline int
+ unwind_next_frame_record(struct unwind_state *state)
  {
- 	asm volatile("yield" ::: "memory");
- }
-diff --git a/arch/arm64/include/asm/virt.h b/arch/arm64/include/asm/virt.h
-index a5bde8cc5df5..65b3d63f5fd6 100644
---- a/arch/arm64/include/asm/virt.h
-+++ b/arch/arm64/include/asm/virt.h
-@@ -88,7 +88,7 @@ bool is_kvm_arm_initialised(void);
- 
- DECLARE_STATIC_KEY_FALSE(kvm_protected_mode_initialized);
- 
--static inline bool is_pkvm_initialized(void)
-+static __always_inline bool is_pkvm_initialized(void)
- {
- 	return IS_ENABLED(CONFIG_KVM) &&
- 	       static_branch_likely(&kvm_protected_mode_initialized);
-@@ -104,7 +104,7 @@ static inline bool pkvm_force_reclaim_guest_page(phys_addr_t phys)
- #endif
- 
- /* Reports the availability of HYP mode */
--static inline bool is_hyp_mode_available(void)
-+static __always_inline bool is_hyp_mode_available(void)
- {
- 	/*
- 	 * If KVM protected mode is initialized, all CPUs must have been booted
+ 	struct stack_info *info;
 -- 
 2.53.1-Meta
 
