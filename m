@@ -2,86 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24971606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 13:35:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53BDF606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 13:35:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xgsILoVM;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=TqFqB2ey
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uPCW7/Ft;
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=CQI2bIZq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=t6XMgxwOYLVvoDxxNvSq0zNpxhPrIZJsGfYUjrYAMLY=; b=xgsILoVMV+Y3RS
-	SjI1o/QN9+GsTvPkPb2oGdbn63/nAtAnkjjcq0kun2ddlFLWYyqMYhtmwv35lX257rkJJ4A8LEh6n
-	BNrTMnCdaHB7jcRvNJ4suU9EE4gI2W7IVms9P7qL5GsbEKdqLqeoqFyCbbUfZbmYgSzkYCf6+SVii
-	TguMHFikJBO5rrSA6npPq8pkZmms0z74k7OW37yQcFg8LakZZkDzhCGtstfnTSIgIHvwrxTOvjK/Q
-	L84jQB+FLFOFgoPMj23qSI35MIBLyfJCwWXfU/gOHGaYzQuVfciV3B7/59Etg0ppBH0pHi+KHyP3c
-	STe438mRxsuwJzhH8g8A==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=WR2ylRBYhwth8LAPdW0gx0H+PtUq8Ah2n8TQQ0DshM8=; b=uPCW7/FtPAW2aetLd0Y9SZ7+7F
+	B7JbVKmlfJEHAepDnV/tOj4l0uY46NgEvBbJejq4dfou6rt/0T9TcM8YA6B3KfJh/FcISC/9s7HN/
+	gS0of17DWzyCkafyv2PDEJZ9vGk5anGEoQcnKceMWgUKmG64Uj23cjKQMzpORHag7FuoEoY9QAaX6
+	vntpTSdfAEH+AOt0Xk5/BqmQ1EyyIJwrPsT6N8evDk025NaN7xj6gRmdlAYRexmEMBallrmQTvYPB
+	Li+qf1Jv00WLe7E0afVM7fw8v6IsddXZxiZBH3YgulxtMq8S8JpbJeI24gJIxfI4Qx6wl5bn9ZtLh
+	joRhIRpg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xavLR-000000095do-3CoU;
+	id 1xavLR-000000095eA-3prz;
 	Tue, 08 Dec 2026 13:35:01 +0000
 Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xavLP-000000095be-0UZF
+	id 1xavLO-000000095bb-3k10
 	for linux-arm-kernel@lists.infradead.org;
 	Tue, 08 Dec 2026 13:35:00 +0000
 Received: from drehscheibe.grey.stw.pengutronix.de (drehscheibe.grey.stw.pengutronix.de [IPv6:2a0a:edc0:0:c01:1d::a2])
 	(Authenticated sender: relay-from-drehscheibe.grey.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 2ACB4205C6D;
-	Tue, 08 Dec 2026 14:34:56 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 82AB12008E8;
+	Tue, 08 Dec 2026 14:34:55 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796736896;
+	s=20260414; t=1796736895;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=t6XMgxwOYLVvoDxxNvSq0zNpxhPrIZJsGfYUjrYAMLY=;
-	b=TqFqB2eyTWzKXaobjnje7ZxgTDz7nrOjMLLTH00edQJXfUQkt48FjNZXKhsc9966S+XfJe
-	tyOP6UsgWSJJIm7PAzImRp20cFe5wOVgQcxTQbQHsVdTEG9bMbeyD8uMjmjA0W/JI+0ExL
-	cR+QAWZYMVFGLn3eZOXAZxoOr7Nj/dJpCWWktsV7FW4ufkwcIKK06pXpJ9vADnsXTuZw0h
-	wfhibze7W7YI/XSMDhf3cMCySXiVH70wwdJU+nzFWfGXUrSlsbl/zk0Pl0aw8GBov/NZcx
-	MExpYJYaXjPcHwnGvtIb67Lfc78l5dYWONwFvNoiWg3xHKWPEIRyUVA8/epSrQ==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=WR2ylRBYhwth8LAPdW0gx0H+PtUq8Ah2n8TQQ0DshM8=;
+	b=CQI2bIZqAezcRtRYlQVTVa38doCYs0Y5NIfbsw7PAt/Tp8JhAw35H5+XupXOqKb4G8+rMS
+	v8tNsYgvOi3UIDMhj1fSULpcuolR/ji40tsgeUFbrAgji84iNGbBqPEV8PqlWff4naOrhZ
+	zNt3os4KDgRVIXkdml7p1hZzItCHE4eSYYt9S9WtAiyHvzkw5b7AJVM5WKmUA4tpKbXPcZ
+	NOKvZ8q7cvBSjygrYJZycGq1vHG1TLlfM6zBNms8/3Pfsn+TqoaZ9ygJ9NayWnYp9wKqQH
+	lkgXbD7/LWfDuN1+QasZVf9qUgAcGwRQN+rVe+iORWvhRch8vtUlolpco6bbQA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796736896;
+	s=20260414; t=1796736895;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=t6XMgxwOYLVvoDxxNvSq0zNpxhPrIZJsGfYUjrYAMLY=;
-	b=XUVQX2EnEnc6827FV3IrOr3MpIL5iRQ+cmDGvR7vwgz8Jht10NiIAWq01lGCE4Y6Hv7bwe
-	VErdhWymXaSNB0ZHY7a+ckbdX4VbQlLkky5DQQsJ0lir9FR+4aKeiwBn37fHOkNtEQhmjC
-	0qUT040iXw+MAcxmOiQaQSin/CF4PVz9WFeoKuD4wri0/Tx/CxIkfjKWykLKVup7tYi27a
-	4uRiIXcDmuVZfYQuFJfx8jno0CzVLIHYddFDom9ahTjwxMXaUnz2M/D+B2jq8NcCnNDtvN
-	buTfnSnoM5N6qU3xTW0M/I7ka0Xx3SZGs2DPlT8zdGGMkmI/BixWLWROgQiuUQ==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=WR2ylRBYhwth8LAPdW0gx0H+PtUq8Ah2n8TQQ0DshM8=;
+	b=SYIjHgt3u6lQnfXnULn3nS5TlPXu/QNnpyJfD9A2tHVueqym21A9ueco+lgIp/R4SQ0Pr8
+	efLfGv4wMz2JG4SWgjd/KDZf7exCQ1qbQ4KxCHe9XwORZKG2DoNLjggpj/sTL5GaiRpfXV
+	99yEaMEbnEpoo9C9jiBjg/m4j4tHajljtyBy9cm4wMDA5Uc3v15TAM8iBxDR3fNNO0BDK7
+	QtkiXmzJwaiEksIPwmvxw5e+mkLaKk07kKS9kRQk35xI6as9cDC/hJnY0B7+9/MgcWaqDk
+	EJBI7o76YjPPnRlwrl/MBAIZkIGx10pupg/KVl17SNPnN4VLR1/KsFIrhoEb5Q==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=relay-from-drehscheibe.grey.stw.pengutronix.de smtp.mailfrom=f.diener@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796736896; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796736895; a=rsa-sha256;
 	cv=none;
-	b=dO5uOmFsP6TSTCCxMohziTYPCiUv67rrXOvXgeFaHqF56nSVdt+PCT9XEq7QMzL4h0pnHn
-	5sOS4FcdHKj5W3627Kjlt/sSi9Dy5knPlEm+V+GHbE3jG/0ZK/89zZM7gvDhBjoaeiFkNv
-	IOYBWQ9JdyAYyKItKEDKqBOxpw1VJnCz2wKApbqw/o8DvQF6AHo2F0g8+zshPp/C4U+nlY
-	l7DTvpE7vKph2T/eaPijWd0N//HcM92971pilEq98rOrKsD7lf/uXBUOt7W/tcXxGmuJk0
-	gsBgQuEvM5gVSeC/oKMsyS6bZC7Y17T/qz2JMpenFdhdw/4W84trLZw5dfuQwQ==
+	b=J/bU22lTRX+dB5FKziux7sGli4mPW2qFa4thwRDFNh0LiGkQsyX2SMJ00ywYp4hnANGvSk
+	QfPGySIGU8JxeEsiIaNsJtXVQJpD74ujp871L2PZ5OBq1+tMdpq5iU+wndyUCPCeIb0C7+
+	FU+2FTIYY8Q+U1SKMDoqbEmPi40aLQo5nPWGjKxJymvdJBaXCclI47pLSZqq3WS/8pFVcy
+	GTfonl1/k+QEnw8z5AvkEw8cS1TYzKETqvtXcI3f0r79BKyqf8Ijaz8NR69oIwFMTKyNF7
+	C10VeTR4kQKQMxFSArLajkrVQjJ/uSHhDCigkXgbqqMLlq/Sqx6dWPs+XpwQSg==
 Received: from ptz.office.stw.pengutronix.de ([2a0a:edc0:0:900:1d::77] helo=[127.0.0.2])
 	by drehscheibe.grey.stw.pengutronix.de with esmtp (Exim 4.96)
 	(envelope-from <f.diener@pengutronix.de>)
-	id 1xavLM-003QPd-0H;
-	Tue, 08 Dec 2026 14:34:56 +0100
+	id 1xavLL-003QPd-1Q;
+	Tue, 08 Dec 2026 14:34:55 +0100
 From: Freimut Diener <f.diener@pengutronix.de>
-Date: Tue, 08 Dec 2026 14:34:39 +0100
-Subject: [PATCH v3 2/3] arm64: dts: freescale: imx93-11x11-frdm: restrict
- USDHC3 to SDIO
+Subject: [PATCH v3 0/3] arm64: dts: freescale: Fix i.MX93 FRDM hardware
+ descriptions
+Date: Tue, 08 Dec 2026 14:34:37 +0100
+Message-Id: <20261208-imx93-frdm-fixes-v3-0-5e42fe477166@pengutronix.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-imx93-frdm-fixes-v3-2-5e42fe477166@pengutronix.de>
-References: <20261208-imx93-frdm-fixes-v3-0-5e42fe477166@pengutronix.de>
-In-Reply-To: <20261208-imx93-frdm-fixes-v3-0-5e42fe477166@pengutronix.de>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23NQQ6CMBAF0KuQrq1pixRw5T2MC+hMoSYU0gLBE
+ O5uiy5MZPkz899fiUdn0JNrshKHs/GmtyGkp4SotrINUgMhE8GE5JwzarqlTKl20FFtFvQ0k7q
+ ADDVTUpJQGxzuh9C6Pz7ZT/UT1Rid+NEaP/butW/OPP59eXHAz5wymhcAKEQVtvA2oG2m0fXWL
+ GdAEjdm8aukB4oICkCZq1yr6lLzP2XbtjcrxQDgDQEAAA==
+X-Change-ID: 20261110-imx93-frdm-fixes-56f8d5ef0c66
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
  Sascha Hauer <s.hauer@pengutronix.de>, 
@@ -90,12 +92,12 @@ To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Francesco Valla <francesco@valla.it>
 Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, 
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- kernel@pengutronix.de, Freimut Diener <f.diener@pengutronix.de>
+ kernel@pengutronix.de, Freimut Diener <f.diener@pengutronix.de>, 
+ Marco Felsch <m.felsch@pengutronix.de>
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_053459_311509_A2D0FD69 
-X-CRM114-Status: UNSURE (   9.28  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261208_053459_091423_3DAA6D3B 
+X-CRM114-Status: GOOD (  10.54  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -115,35 +117,58 @@ X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-USDHC3 is connected to the onboard Wi-Fi module by default and can
-alternatively be routed to the M.2 Key E connector. Both interfaces
-provide a 4-bit SDIO connection.
+This series fixes and completes several hardware descriptions for the
+NXP FRDM-i.MX93 board and the common i.MX91/i.MX93 device tree.
 
-Add no-sd and no-mmc to skip unnecessary card detection and avoid
-the HS400 warning from mmc_validate_host_caps():
+The changes enable the PMIC's I2C level shifter, describe the USB2 VBUS
+supply, and restrict USDHC3 probing to SDIO devices.
 
-     sdhci-esdhc-imx 428b0000.mmc: drop HS400 support since no 8-bit bus
+The changes have been tested on an NXP FRDM-i.MX93 board.
 
 Signed-off-by: Freimut Diener <f.diener@pengutronix.de>
 ---
- arch/arm64/boot/dts/freescale/imx93-11x11-frdm.dts | 2 ++
- 1 file changed, 2 insertions(+)
+Changes in v3:
+- Add Fixes: tag to the commit enabling I2C level shifter.
+- Drop the patch describing PCAL6524 supply as fixed regulator.
+- Drop the patch adding the EL2 virtual timer interrupt in favor of
+  https://lore.kernel.org/all/20260523140242.586031-10-maz@kernel.org/
+- Link to v2: https://patch.msgid.link/20261123-imx93-frdm-fixes-v2-0-dd97c7fca4b1@pengutronix.de
 
-diff --git a/arch/arm64/boot/dts/freescale/imx93-11x11-frdm.dts b/arch/arm64/boot/dts/freescale/imx93-11x11-frdm.dts
-index 6e8351d120160..40997115e4a26 100644
---- a/arch/arm64/boot/dts/freescale/imx93-11x11-frdm.dts
-+++ b/arch/arm64/boot/dts/freescale/imx93-11x11-frdm.dts
-@@ -73,6 +73,8 @@ &usdhc3 {
- 	keep-power-in-suspend;
- 	mmc-pwrseq = <&usdhc3_pwrseq>;
- 	non-removable;
-+	no-mmc;
-+	no-sd;
- 	pinctrl-0 = <&pinctrl_usdhc3>;
- 	pinctrl-1 = <&pinctrl_usdhc3_100mhz>;
- 	pinctrl-2 = <&pinctrl_usdhc3_200mhz>;
+Changes in v2:
+- Keep USDHC3 at 4-bit bus width and restrict probing to SDIO.
+- Move the I2C level shifter configuration to the common DTSI.
+- Address review feedback.
+- Link to v1: https://patch.msgid.link/20261120-imx93-frdm-fixes-v1-0-78dde22a56fe@pengutronix.de
 
--- 
-2.56.1
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Frank Li <Frank.Li@nxp.com>
+To: Sascha Hauer <s.hauer@pengutronix.de>
+To: Pengutronix Kernel Team <kernel@pengutronix.de>
+To: Fabio Estevam <festevam@gmail.com>
+To: Shawn Guo <shawnguo@kernel.org>
+To: Francesco Valla <francesco@valla.it>
+Cc: devicetree@vger.kernel.org
+Cc: imx@lists.linux.dev
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+
+---
+Freimut Diener (3):
+      arm64: dts: freescale: imx93-11x11-frdm-common: Enable I2C level shifter
+      arm64: dts: freescale: imx93-11x11-frdm: restrict USDHC3 to SDIO
+      arm64: dts: freescale: imx93-11x11-frdm-common: Describe USB2 VBUS supply
+
+ arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi | 13 +++++++++++++
+ arch/arm64/boot/dts/freescale/imx93-11x11-frdm.dts         |  2 ++
+ 2 files changed, 15 insertions(+)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261110-imx93-frdm-fixes-56f8d5ef0c66
+
+Best regards,
+--  
+Freimut Diener <f.diener@pengutronix.de>
 
 
