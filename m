@@ -2,84 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B807E606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 18:44:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31863606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 18:54:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rrLuTdBn;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HONh+8m4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MuPIBaDs;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bcmb8SXR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=HqFD/oYwT39CgkFTi/7EX6EI/HRzntoN62+B9cXB/pI=; b=rrLuTdBnU++uk/
-	JjOfwJ2fa3DwoJPSggD4OJSQ1yB6XedEkcG9GqpYQ8kpPAW/g9Vdkqz4oBu398oP3ByhK8PiSx/Yf
-	cHyv19pmq1J8YCzn8wMZKpPL+1bVsFjRx52eghNNTQXAD7l2zgo7HAnVRvH6zl0WhY7tmq45OrNPI
-	oAEa4QUQw7eEv/P5/zyCpiEexuuF9FsOV8SpisRZ4kP6rJO7W+kIzeiblBn/Q70FWrZV8uQX1yre+
-	+mdJgz4CZaiq4yVUAHm8ryDEMGW9Nv7YPrXn5tcJCRbTLuSrvtSgT/1dTTa4qulvwP7n4r9+RxIOa
-	MYIccxaV88OZJi9x3F3A==;
+	List-Owner; bh=CZWga6Bp7gUi6VMUhnVvUB/gMwnnJ9A49xq/+oUJmB0=; b=MuPIBaDseMraWn
+	15YIGrsoAhKM4odA0A8A0xJNCMDSTV1byi5Xc++X9y/ucnUMB2nLt8zjnF4GKK7g0PjS9uxbTmbjR
+	4HXF+x+aIo+iJG0OrO5OQ66bWFXFLJLB46CvTnJAOCEeSvdfHhObThCvGJYbEwGX8/ElJioN6Tefa
+	7HJlD6CXcuQiMtKnOyaJ/r14v0Cs2hUHPdmP72Q2QrpjtV2YDWyfd88b8ksu1ZUviniknjrsxUKTd
+	bFggJtr8iI/mOF46JGxCi096p1Zx/IN16jKFGimiLsi6rnPGXVIghbNNOtAjnK1IWdbTDtkKXrD67
+	NXZ+ljWGsSdAfpJ2BGdw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb0Ar-0000000A1C3-1cGW;
-	Tue, 08 Dec 2026 18:44:25 +0000
-Received: from mgamail.intel.com ([192.198.163.16])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb0Am-0000000A194-3CFm
+	id 1xb0KW-0000000A2fC-1Swh;
+	Tue, 08 Dec 2026 18:54:24 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xb0KT-0000000A2eo-2dnh
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 18:44:21 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796755460; x=1828291460;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=HqFD/oYwT39CgkFTi/7EX6EI/HRzntoN62+B9cXB/pI=;
-  b=HONh+8m4gMyEooQImtb/s5HXBmSFgBWcTOwYRFk+6eCNxIuikH2hPVAf
-   7nZFF0vXr/Hjz5X+odUFpcHT2pKh9UweCO3H4QAgmibsJ9ilKJgcogDQJ
-   lwZOlV5oOevuXmY7R8U9DQWEQW1v/TaeD2RbT1r4GcPf6eVeSvXWlaPTG
-   AOPzCcS4ezxMazvKpTxaovSvb2YDAT0rBKlvk66pml30Awb0hS+Ctal7p
-   BtZmnpKuAdgFn07I5lb2xhPUIo94+dlzZxXr1HaQysslCHZFRMg91bkso
-   lp1Nzu/zYvZSBvoxq42uDu9J/q3y29sG2+CKajHgEhg2pUIxFIYTHGr5G
-   Q==;
-X-CSE-ConnectionGUID: OjIaQZXuQGSIVnELdcV6NA==
-X-CSE-MsgGUID: ljkq/RzsQ/a0aTCHpws4NQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5719852"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5719852"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 10:44:17 -0800
-X-CSE-ConnectionGUID: QHd57iajTGmQogvH/9CErw==
-X-CSE-MsgGUID: H5xkGOs6QqqoHaFEcERVBQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15000541"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa006.jf.intel.com with ESMTP; 08 Dec 2026 10:44:15 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1003)
-	id 98AA49E; Tue, 08 Dec 2026 19:44:13 +0100 (CET)
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Cc: Bartosz Golaszewski <brgl@kernel.org>,
-	Jacky Huang <ychuang3@nuvoton.com>,
-	Shan-Chun Hung <schung@nuvoton.com>
-Subject: [PATCH v2 3/4] pinctrl: ma35: Replace open coded fwnode_is_gpiochip()
-Date: Tue,  8 Dec 2026 19:35:12 +0100
-Message-ID: <20261208184412.470788-4-andriy.shevchenko@linux.intel.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261208184412.470788-1-andriy.shevchenko@linux.intel.com>
-References: <20261208184412.470788-1-andriy.shevchenko@linux.intel.com>
+	Tue, 08 Dec 2026 18:54:23 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6FF7A1476;
+	Tue,  8 Dec 2026 10:54:14 -0800 (PST)
+Received: from [10.57.91.164] (unknown [10.57.91.164])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E3EFE3F86F;
+	Tue,  8 Dec 2026 10:54:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796756057; bh=k7N8hIuJN/wudwpJYYdPvl9OsYwPT43vezZRRyEntxM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=bcmb8SXRzLsClm8fT7XgaifwsXHor0/G74uYqoU1r4T+8dK5eQdOUbttPY9LlQx7Y
+	 d62bUMLsxO8ugcc16iQmOu3QoElmpnV3f2swf0vB37Z8k52o4oo4sE4qp2LkqDPpN2
+	 bkgqcbMgTdHfRAZPbblSomPV4TqsVbJ+1fvU8I8s=
+Message-ID: <cf60d065-df45-423a-84aa-f765e10c0a4f@arm.com>
+Date: Tue, 8 Dec 2026 18:54:07 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 00/33] iommu: Add iova_to_phys_length() for efficient
+ contiguous range queries
+To: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Guanghui Feng <guanghuifeng@linux.alibaba.com>,
+ adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
+ alikernel-developer@linux.alibaba.com, baolu.lu@linux.intel.com,
+ boris.brezillon@collabora.com, dri-devel@lists.freedesktop.org,
+ dwmw2@infradead.org, iommu@lists.linux.dev, joro@8bytes.org,
+ kevin.tian@intel.com, kvm@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ liviu.dudau@arm.com, maarten.lankhorst@linux.intel.com, mripard@kernel.org,
+ oliver.yang@linux.alibaba.com, robh@kernel.org, shiyu.zsq@linux.alibaba.com,
+ steven.price@arm.com, suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
+ wei.guo.simon@linux.alibaba.com, will@kernel.org, xlpang@linux.alibaba.com,
+ Mostafa Saleh <smostafa@google.com>
+References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+ <c0a7fd51-14e2-44ff-a2b1-64d500a0acc1@arm.com>
+ <20261208000127.GQ1074888@ziepe.ca>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261208000127.GQ1074888@ziepe.ca>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_104420_833142_379687CA 
-X-CRM114-Status: GOOD (  10.76  )
-X-Spam-Score: -5.0 (-----)
+X-CRM114-CacheID: sfid-20261208_105421_840887_42CAAE39 
+X-CRM114-Status: GOOD (  34.06  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -90,45 +83,102 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since GPIOLIB provides a helper, no need to open code it, hence
-replace that piece by fwnode_is_gpiochip().
+On 2026-12-08 12:01 am, Jason Gunthorpe wrote:
+> On Mon, Dec 07, 2026 at 06:27:52PM +0000, Robin Murphy wrote:
+>> On 07/12/2026 11:56 am, Guanghui Feng wrote:
+>>> This series adds a new iommu_domain_ops callback, iova_to_phys_length(),
+>>> that returns both the physical address and the length of the maximal
+>>> physically contiguous mapping starting at a given IOVA, bounded by a
+>>> caller-supplied endpoint. This allows VFIO and iommufd to efficiently
+>>> traverse large IOVA ranges by actual mapping granularity instead of
+>>> fixed PAGE_SIZE steps.
+>>>
+>>> The core IOMMU layer accumulates across entries for drivers that only
+>>> report single-entry lengths, so callers always get the maximal
+>>> contiguous range from a single call.
+>>
+>> I can't say I'm much of a fan of churning all the drivers with a fiddly
+>> interface which only helps one very specific usage, which most of those
+>> drivers will never do anyway...
+> 
+> IIRC the DMA API had one of these loops too, so I think is it more
+> broad that just vfio.
 
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
----
- drivers/pinctrl/nuvoton/pinctrl-ma35.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Oh, right, in the new unlink stuff. But that's slightly different as it 
+can't do arbitrary accumulation - SWIOTLB slots backing one granule may 
+happen to be physically adjacent to other slots or unrelated memory 
+backing an adjacent granule.
 
-diff --git a/drivers/pinctrl/nuvoton/pinctrl-ma35.c b/drivers/pinctrl/nuvoton/pinctrl-ma35.c
-index c20350bc1cdb..7fcdb54baaee 100644
---- a/drivers/pinctrl/nuvoton/pinctrl-ma35.c
-+++ b/drivers/pinctrl/nuvoton/pinctrl-ma35.c
-@@ -1130,7 +1130,7 @@ static int ma35_pinctrl_probe_dt(struct platform_device *pdev, struct ma35_pinct
- 	int ret;
- 
- 	device_for_each_child_node(dev, child) {
--		if (fwnode_property_present(child, "gpio-controller"))
-+		if (fwnode_is_gpiochip(child))
- 			continue;
- 
- 		npctl->nfunctions++;
-@@ -1151,7 +1151,7 @@ static int ma35_pinctrl_probe_dt(struct platform_device *pdev, struct ma35_pinct
- 		return -ENOMEM;
- 
- 	device_for_each_child_node(dev, child) {
--		if (fwnode_property_present(child, "gpio-controller"))
-+		if (fwnode_is_gpiochip(child))
- 			continue;
- 
- 		ret = ma35_pinctrl_parse_functions(child, npctl, idx++);
--- 
-2.50.1
+>> We already have the pgtable_walk interface in io-pgtable, so why not just
+>> generalise that up to the IOMMU API level, and have VFIO accumulate physical
+>> ranges with its own callback?
+> 
+> I wanted to do this additionally.
+> 
+>> reducing the number of IOMMU API calls, then surely having the ability to
+>> accumulate multiple physical ranges within a single walk call, without
+>> having to restart walking each time, and then make just one combined unmap
+>> at the end, is the ultimate?
+> 
+> It is, but it is more tricky since you have to journal the ranges and
+> then be able to restart your walk. Or maybe unmap can be done inside
+> the walk without disturbing it, or something.
+> 
+> Not sure how much benefit it brings, many vfio cases are large page
+> and just being able to read the large page alone is already a huge
+> optimization.
+> 
+> Even if we had a walker I'd still want to offer a better interface for
+> getting back the iova with a size since that seems to be a common ask
+> and is easy to use.
+
+Sure, we don't necessarily have to expose a public API for arbitrary 
+walks right away, but since the ideal interfaces for "what size/level is 
+this IOVA mapped as?" vs. "tell me the total physically-contiguous 
+output range starting from this IOVA" are already slightly different, 
+I'd still rather have just the one low-level walk interface between the 
+IOMMU core and drivers.
+
+>> obviously be trivial), so initially you'd only need to bother with the
+>> VFIO-relevant drivers, but I could see a complete conversion of all the
+>> other "embedded" drivers being of some potential benefit to iommu-dma too.
+> 
+> You see a use case there for walking?
+
+It's small, but in iommu_dma_sync_single_*() and iommu_dma_unmap() it 
+would be neat to be able to stuff the non-coherent/SWIOTLB flow inside a 
+conditional pagetable walk, to streamline the current iova_to_phys() 
+clunkiness.
+
+There's a further idea I had in mind but didn't mention, but chatting 
+with Mostafa earlier apparently he's been thinking about too, is that 
+for iommu_dma_unmap() and probably various other "do the thing for every 
+PA we want to unmap" cases we'd rather not have an extra walk at all, if 
+only we could give this same "walk" callback to iommu_unmap() itself, to 
+call for each PTE as it's removed. Plus that starts to look quite 
+attractive for all those partial-unmap-failure handling cases to be able 
+to inherently know that they have definitely done the thing for whatever 
+was unmapped, and not done it for what wasn't...
+
+Thanks,
+Robin.
+
+> That said, I'm also not keen on seeing all the drivers converted like
+> this. It is interesting to look at, and maybe fine, but we should
+> start out smaller by adding the new API and then implementing in on
+> top of the existing ops, and then optimizing it, possibly only in
+> iommupt..
+> 
+> Then if we add the walk op the call just becomes implemented that way.
+> 
+> Jason
 
 
