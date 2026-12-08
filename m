@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12875606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 23:07:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B21A3606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 23:07:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dxdqgMYh;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=G0jCk0Uu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OWFk9aPa;
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=i9gYoAvK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,52 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=grjZgE7BonBXeYyMG+P84KYhOveUqx/QuLksuGed0mE=; b=dxdqgMYhHenrI5rv9bpUlcfLQk
-	OBKPUNLOrQn3vRvwU22iSYxU+RpZxGUG7UaSRUY+MckGeAdfclov3OoRafXoB5QrHT60CfOKMYIJz
-	MxNPkuphZ0MIHITe6j79BfwBeGxftfp/Gk0GV1M+64gQTX6JXbnSw0xj9yrbuhpQgODfOGtytF0jM
-	35d+4jynq8LWkIZadZRqwJrvhZmE2gr90bUcs4NDpOCar598JDZGKrSfrxZY9583FA/dGnXFOuXPr
-	LoN62osIztYqN8rgumxqPMd0LXDYrT7b5OzK6psT4kZ3HlDDLwVjC0MOqLCIvsTbSMkB4zpaGovZ7
-	5ivaTPTQ==;
+	bh=P2FpFL+742i/tkvb8G96IA8U2UcOzdUcvgeh8Hl4XoM=; b=OWFk9aPayOD5OH5vaeuE6uXnB+
+	hlAyA0CYIOSwKiPtdVR48VN1I4ZFG6OhX5exGmoKlzvaLBTitek9zzInbG+zyuCH5umBj3R1VFWuy
+	vzfvLrcfGUvWsHQQOvAkAXcTFtcORNo/7/0ZaAhNuh3mBHxEJH0BNACwANTub+B3tPHWGMdI4KKmR
+	9ug5NGxvHVZnKyK9Y1jT/ngT6Ngew6fi0EeTJiccplthOoWoTslGUtPa4/roswbmNE6MV9GcuFPtk
+	rRiHETs5QTOLXw2XyHurOTbdCn7ZdbsrVmXdF9R0VUjykgZvQH7drY44jBsPVPqOVgJd7pfs7to1o
+	p6EmaA0A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb4Gz-0000000AYAp-0RA6;
-	Tue, 08 Dec 2026 23:07:01 +0000
+	id 1xb4HD-0000000AYFP-0QEJ;
+	Tue, 08 Dec 2026 23:07:15 +0000
 Received: from pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com ([52.12.53.23])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb4Gm-0000000AY75-2QOR
+	id 1xb4Gp-0000000AY7x-0hoa
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 23:06:59 +0000
+	Tue, 08 Dec 2026 23:07:02 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1796771208; x=1828307208;
+  t=1796771211; x=1828307211;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=grjZgE7BonBXeYyMG+P84KYhOveUqx/QuLksuGed0mE=;
-  b=G0jCk0UumQmLUGnDNGx9J5FqkuBpMXNl+n/j9OOzquND+N/7m1z6NPuv
-   fpB6VlyGc5Sg5qBZXzOYBWqLX+qgUsDCWBekkgwBTfTNkSyIPvj/OxMm3
-   N6ZN7qOMNm4xjeMzkkGO8578u0aphn2zwvNWmJ2SAv6LZRc/eh2n5ou8/
-   M6zQn5lav4mZqNvfJNty/xRTykTtJ6IYIlQKjteOlnVReu8qGadktPZMd
-   3+Q7Vb6eqPgyNsxRGq5WA8vX1EOMLztGCFUlOJLR4037ekPa9/8Fwfw69
-   hm/HjJQRHTWW1mM1nMaUU8nGs/P8I4s2iwq5MBljPDn7eaxGS66BtrVQ1
+  bh=P2FpFL+742i/tkvb8G96IA8U2UcOzdUcvgeh8Hl4XoM=;
+  b=i9gYoAvKeclAekIZpf85Y/rtZO1EVvyaElWZNjdEdaWSXiyRPa9a8G98
+   +JoPTS7BJinxftWNspK4zJCpQqiqMf/QcSlBGs7gZp18EkhTQVmW40IXR
+   7aofXkrz45oI2c5jy83nSPK+OlmIxi5MH91DmjMbWLEdeKJWro8J06H18
+   7mQk6aILjy9/hI8OnMVb0TYCNVxsn8MSljC0v+1BdhbrV7nWGXgm2jbGN
+   2+eEgcqenQi0JMqsmBXRFanJRCVGiHn6UTxKy12ft68vTzlhWYayibRkk
+   eTK1lv/HbcTsnWkiRsKfP6itXOow6QeWDRHA5KnvBaQVctKDDSKDpD5wf
    A==;
-X-CSE-ConnectionGUID: BAyUmO8WS1WxbDyF/5XzYQ==
-X-CSE-MsgGUID: VdOeZ/R3TlSYhT/CvIRnZA==
+X-CSE-ConnectionGUID: iWrt50EuT8+BO0RpDJAHjg==
+X-CSE-MsgGUID: V61wF9C8SmK2vtiSBbW8xA==
 X-IronPort-AV: E=Sophos;i="6.29,85,1794873600"; 
-   d="scan'208";a="36199020"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 23:06:46 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:7752]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.26.220:2525] with esmtp (Farcaster)
- id c53a768f-470a-429c-87c3-d396886e871b; Tue, 8 Dec 2026 23:06:45 +0000 (UTC)
-X-Farcaster-Flow-ID: c53a768f-470a-429c-87c3-d396886e871b
+   d="scan'208";a="36199042"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 23:06:50 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:18508]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.61.172:2525] with esmtp (Farcaster)
+ id cfd0d51c-a901-4ac6-9c90-60c032e73b4e; Tue, 8 Dec 2026 23:06:50 +0000 (UTC)
+X-Farcaster-Flow-ID: cfd0d51c-a901-4ac6-9c90-60c032e73b4e
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 8 Dec 2026 23:06:45 +0000
+ Tue, 8 Dec 2026 23:06:50 +0000
 Received: from u34cccd802f2d52.amazon.com (10.106.179.6) by
  EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 8 Dec 2026 23:06:43 +0000
+ Tue, 8 Dec 2026 23:06:48 +0000
 From: Haris Okanovic <harisokn@amazon.com>
 To: Robin Murphy <robin.murphy@arm.com>, Will Deacon <will@kernel.org>, "Mark
  Rutland" <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, "Ingo
@@ -70,9 +70,9 @@ CC: Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa
 	<adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>,
 	<linux-arm-kernel@lists.infradead.org>, <linux-perf-users@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>, <harisokn@amazon.com>
-Subject: [PATCH v3 2/3] perf/core: Allow userspace to select a device PMU's CPU
-Date: Tue, 8 Dec 2026 17:06:14 -0600
-Message-ID: <20261208230615.2475762-3-harisokn@amazon.com>
+Subject: [PATCH v3 3/3] perf/arm-cmn: Convert to PERF_PMU_SCOPE_DEVICE
+Date: Tue, 8 Dec 2026 17:06:15 -0600
+Message-ID: <20261208230615.2475762-4-harisokn@amazon.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261208230615.2475762-1-harisokn@amazon.com>
 References: <20261208230615.2475762-1-harisokn@amazon.com>
@@ -83,8 +83,8 @@ Content-Type: text/plain
 X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_150648_693795_BC83CD01 
-X-CRM114-Status: GOOD (  21.91  )
+X-CRM114-CacheID: sfid-20261208_150659_038932_D759D8C5 
+X-CRM114-Status: GOOD (  23.07  )
 X-Spam-Score: -11.9 (-----------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -104,112 +104,246 @@ X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-perf core picks the CPU a "device" PMU (PERF_PMU_SCOPE_DEVICE) is
-counted on when the PMU registers, and perf_try_init_event() then binds
-every event to it. That choice is only revisited on CPU hotplug and
-there is no way for users to set it explicitly, so in practice the PMU
-stays wherever it was first placed.
+Set pmu::scope to PERF_PMU_SCOPE_DEVICE and remove the driver-tracked cpu,
+hotplug hooks, and the 'cpumask' attribute, since perf core does this
+for device scope PMUs.
 
-All of the PMU's recurring work therefore lands on one CPU. This is
-problematic on systems which reserve particular CPUs for latency
-sensitive work or confine background activity to a chosen set of
-housekeeping CPUs.
+Define a filter_allowed_cpus() callback to keep preference for CPUs local
+to the interconnect's NUMA node, and a migrate_cpu() callback to update
+DTC interrupt affinity on migration.
 
-Make the 'cpumask' attribute writable for device scope, allowing users
-to rebind PMU devices outside of hotplug by writing an arbitrary CPU
-set. The same migration rules apply: user chosen CPU sets must contain
-an online CPU that's accepted by the PMU driver's filter. Writes fail
-with -ENODEV when none of the given CPUs satisfy these constraints.
-
-The attribute expresses a preference rather than a guarantee. Hotplug
-may still move the PMU, e.g. when the user chosen CPU is offlined.
+migrate_cpu() also waits for any handler still running on the CPU being
+left, since DTC registers and counters are serialized by only being
+touched from pmu::cpu with interrupts off. perf core calls it with the
+events stopped, so the wait covers the window where the interrupt and
+the counters would otherwise be on different CPUs.
 
 Signed-off-by: Haris Okanovic <harisokn@amazon.com>
 ---
- kernel/events/core.c | 63 +++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 60 insertions(+), 3 deletions(-)
+ drivers/perf/arm-cmn.c | 106 ++++++++++-------------------------------
+ 1 file changed, 24 insertions(+), 82 deletions(-)
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 872833dde6374..ac45cc22bb350 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -12982,7 +12982,57 @@ static ssize_t cpumask_show(struct device *dev, struct device_attribute *attr,
+diff --git a/drivers/perf/arm-cmn.c b/drivers/perf/arm-cmn.c
+index 68a096c1fe6b0..5f27fe03c25a8 100644
+--- a/drivers/perf/arm-cmn.c
++++ b/drivers/perf/arm-cmn.c
+@@ -388,17 +388,12 @@ struct arm_cmn {
+ 	struct arm_cmn_dtc *dtc;
+ 	unsigned int num_dtcs;
+ 
+-	int cpu;
+-	struct hlist_node cpuhp_node;
+-
+ 	struct pmu pmu;
+ 	struct dentry *debug;
+ };
+ 
+ #define to_cmn(p)	container_of(p, struct arm_cmn, pmu)
+ 
+-static int arm_cmn_hp_state;
+-
+ struct arm_cmn_nodeid {
+ 	u8 port;
+ 	u8 dev;
+@@ -1511,17 +1506,6 @@ static const struct attribute_group arm_cmn_format_attrs_group = {
+ 	.attrs = arm_cmn_format_attrs,
+ };
+ 
+-static ssize_t arm_cmn_cpumask_show(struct device *dev,
+-				    struct device_attribute *attr, char *buf)
+-{
+-	struct arm_cmn *cmn = to_cmn(dev_get_drvdata(dev));
+-
+-	return sysfs_emit(buf, "%*pbl\n", cpumask_pr_args(cpumask_of(cmn->cpu)));
+-}
+-
+-static struct device_attribute arm_cmn_cpumask_attr =
+-		__ATTR(cpumask, 0444, arm_cmn_cpumask_show, NULL);
+-
+ static ssize_t arm_cmn_identifier_show(struct device *dev,
+ 				       struct device_attribute *attr, char *buf)
+ {
+@@ -1534,7 +1518,6 @@ static struct device_attribute arm_cmn_identifier_attr =
+ 		__ATTR(identifier, 0444, arm_cmn_identifier_show, NULL);
+ 
+ static struct attribute *arm_cmn_other_attrs[] = {
+-	&arm_cmn_cpumask_attr.attr,
+ 	&arm_cmn_identifier_attr.attr,
+ 	NULL,
+ };
+@@ -1981,11 +1964,7 @@ static int arm_cmn_event_init(struct perf_event *event)
+ 	if (event->attr.type != event->pmu->type)
+ 		return -ENOENT;
+ 
+-	if (is_sampling_event(event) || event->attach_state & PERF_ATTACH_TASK)
+-		return -EINVAL;
+-
+-	event->cpu = cmn->cpu;
+-	if (event->cpu < 0)
++	if (is_sampling_event(event))
+ 		return -EINVAL;
+ 
+ 	type = CMN_EVENT_TYPE(event);
+@@ -2243,48 +2222,28 @@ static int arm_cmn_commit_txn(struct pmu *pmu)
  	return 0;
  }
  
--static DEVICE_ATTR_RO(cpumask);
-+/*
-+ * Move a device PMU to one of the CPUs written here. The PMU gets the final
-+ * say: the write fails if it cannot be counted on any of them.
-+ */
-+static ssize_t cpumask_store(struct device *dev, struct device_attribute *attr,
-+			     const char *buf, size_t count)
-+{
-+	struct pmu *pmu = dev_get_drvdata(dev);
-+	cpumask_var_t requested;
-+	ssize_t ret;
-+
-+	if (pmu->scope != PERF_PMU_SCOPE_DEVICE)
-+		return -EOPNOTSUPP;
-+
-+	if (!zalloc_cpumask_var(&requested, GFP_KERNEL))
-+		return -ENOMEM;
-+
-+	ret = cpulist_parse(buf, requested);
-+	if (ret)
-+		goto out;
-+
-+	/*
-+	 * Try to acquire pmus_lock to avoid deadlock. This write holds
-+	 * the attribute's kernfs active reference while perf_pmu_register()
-+	 * holds pmus_lock across pmu_dev_alloc().
-+	 */
-+	if (!mutex_trylock(&pmus_lock)) {
-+		ret = -EAGAIN;
-+		goto out;
-+	}
-+
-+	/*
-+	 * The PMU may have been unregistered, or have failed to register,
-+	 * since this attribute was opened.
-+	 */
-+	if (idr_find(&pmu_idr, pmu->type) != pmu)
-+		ret = -ENODEV;
-+	else
-+		ret = perf_pmu_set_cpu(pmu, requested);
-+
-+	mutex_unlock(&pmus_lock);
-+
-+	if (!ret)
-+		ret = count;
-+out:
-+	free_cpumask_var(requested);
-+
-+	return ret;
-+}
-+
-+static DEVICE_ATTR_RW(cpumask);
+-static void arm_cmn_migrate(struct arm_cmn *cmn, unsigned int cpu)
++static int arm_cmn_filter_allowed_cpus(struct pmu *pmu, struct cpumask *allowed_cpus)
+ {
+-	unsigned int i;
+-
+-	perf_pmu_migrate_context(&cmn->pmu, cmn->cpu, cpu);
+-	for (i = 0; i < cmn->num_dtcs; i++)
+-		irq_set_affinity(cmn->dtc[i].irq, cpumask_of(cpu));
+-	cmn->cpu = cpu;
+-}
++	struct arm_cmn *cmn = to_cmn(pmu);
++	int node = dev_to_node(cmn->dev);
  
- static struct attribute *pmu_dev_attrs[] = {
- 	&dev_attr_type.attr,
-@@ -13001,8 +13051,15 @@ static umode_t pmu_dev_is_visible(struct kobject *kobj, struct attribute *a, int
- 		return 0;
+-static int arm_cmn_pmu_online_cpu(unsigned int cpu, struct hlist_node *cpuhp_node)
+-{
+-	struct arm_cmn *cmn;
+-	int node;
++	/* Any CPU can drive the CMN, but prefer local ones */
++	if (node != NUMA_NO_NODE &&
++	    cpumask_intersects(allowed_cpus, cpumask_of_node(node)))
++		cpumask_and(allowed_cpus, allowed_cpus, cpumask_of_node(node));
  
- 	/* cpumask */
--	if (n == 3 && pmu->scope == PERF_PMU_SCOPE_NONE)
--		return 0;
-+	if (n == 3) {
-+		/* Writable; the core picks the CPU. See cpumask_store(). */
-+		if (pmu->scope == PERF_PMU_SCOPE_DEVICE)
-+			return a->mode;
-+		if (pmu->scope == PERF_PMU_SCOPE_NONE)
-+			return 0;
-+		/* A scope cpumask follows the CPU topology; read-only. */
-+		return 0444;
-+	}
- 
- 	return a->mode;
+-	cmn = hlist_entry_safe(cpuhp_node, struct arm_cmn, cpuhp_node);
+-	node = dev_to_node(cmn->dev);
+-	if (cpu_to_node(cmn->cpu) != node && cpu_to_node(cpu) == node)
+-		arm_cmn_migrate(cmn, cpu);
+-	return 0;
++	return cpumask_empty(allowed_cpus) ? -ENODEV : 0;
  }
+ 
+-static int arm_cmn_pmu_offline_cpu(unsigned int cpu, struct hlist_node *cpuhp_node)
++static void arm_cmn_migrate_cpu(struct pmu *pmu, unsigned int cpu)
+ {
+-	struct arm_cmn *cmn;
+-	unsigned int target;
+-	int node;
+-
+-	cmn = hlist_entry_safe(cpuhp_node, struct arm_cmn, cpuhp_node);
+-	if (cpu != cmn->cpu)
+-		return 0;
+-
+-	node = dev_to_node(cmn->dev);
+-
+-	target = cpumask_any_and_but(cpumask_of_node(node), cpu_online_mask, cpu);
+-	if (target >= nr_cpu_ids)
+-		target = cpumask_any_but(cpu_online_mask, cpu);
+-
+-	if (target < nr_cpu_ids)
+-		arm_cmn_migrate(cmn, target);
++	struct arm_cmn *cmn = to_cmn(pmu);
++	unsigned int i;
+ 
+-	return 0;
++	for (i = 0; i < cmn->num_dtcs; i++) {
++		WARN_ON_ONCE(irq_set_affinity(cmn->dtc[i].irq, cpumask_of(cpu)));
++		synchronize_irq(cmn->dtc[i].irq);
++	}
+ }
+ 
+ static irqreturn_t arm_cmn_handle_irq(int irq, void *dev_id)
+@@ -2341,10 +2300,6 @@ static int arm_cmn_init_irqs(struct arm_cmn *cmn)
+ 				       dev_name(cmn->dev), &cmn->dtc[i]);
+ 		if (err)
+ 			return err;
+-
+-		err = irq_set_affinity(irq, cpumask_of(cmn->cpu));
+-		if (err)
+-			return err;
+ 	next:
+ 		; /* isn't C great? */
+ 	}
+@@ -2842,7 +2797,6 @@ static int arm_cmn_probe(struct platform_device *pdev)
+ 
+ 	cmn->dev = &pdev->dev;
+ 	cmn->part = (unsigned long)device_get_match_data(cmn->dev);
+-	cmn->cpu = cpumask_local_spread(0, dev_to_node(cmn->dev));
+ 	platform_set_drvdata(pdev, cmn);
+ 
+ 	cfg = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+@@ -2876,6 +2830,7 @@ static int arm_cmn_probe(struct platform_device *pdev)
+ 		.attr_groups = arm_cmn_attr_groups,
+ 		.capabilities = PERF_PMU_CAP_NO_EXCLUDE,
+ 		.task_ctx_nr = perf_invalid_context,
++		.scope = PERF_PMU_SCOPE_DEVICE,
+ 		.pmu_enable = arm_cmn_pmu_enable,
+ 		.pmu_disable = arm_cmn_pmu_disable,
+ 		.event_init = arm_cmn_event_init,
+@@ -2887,6 +2842,8 @@ static int arm_cmn_probe(struct platform_device *pdev)
+ 		.start_txn = arm_cmn_start_txn,
+ 		.commit_txn = arm_cmn_commit_txn,
+ 		.cancel_txn = arm_cmn_end_txn,
++		.filter_allowed_cpus = arm_cmn_filter_allowed_cpus,
++		.migrate_cpu = arm_cmn_migrate_cpu,
+ 	};
+ 
+ 	this_id = atomic_fetch_inc(&id);
+@@ -2894,17 +2851,13 @@ static int arm_cmn_probe(struct platform_device *pdev)
+ 	if (!name)
+ 		return -ENOMEM;
+ 
+-	err = cpuhp_state_add_instance(arm_cmn_hp_state, &cmn->cpuhp_node);
++	err = perf_pmu_register(&cmn->pmu, name, -1);
+ 	if (err)
+ 		return err;
+ 
+-	err = perf_pmu_register(&cmn->pmu, name, -1);
+-	if (err)
+-		cpuhp_state_remove_instance_nocalls(arm_cmn_hp_state, &cmn->cpuhp_node);
+-	else
+-		arm_cmn_debugfs_init(cmn, this_id);
++	arm_cmn_debugfs_init(cmn, this_id);
+ 
+-	return err;
++	return 0;
+ }
+ 
+ static void arm_cmn_remove(struct platform_device *pdev)
+@@ -2914,7 +2867,6 @@ static void arm_cmn_remove(struct platform_device *pdev)
+ 	writel_relaxed(0, cmn->dtc[0].base + CMN_DT_DTC_CTL);
+ 
+ 	perf_pmu_unregister(&cmn->pmu);
+-	cpuhp_state_remove_instance_nocalls(arm_cmn_hp_state, &cmn->cpuhp_node);
+ 	debugfs_remove(cmn->debug);
+ }
+ 
+@@ -2957,28 +2909,18 @@ static int __init arm_cmn_init(void)
+ {
+ 	int ret;
+ 
+-	ret = cpuhp_setup_state_multi(CPUHP_AP_ONLINE_DYN,
+-				      "perf/arm/cmn:online",
+-				      arm_cmn_pmu_online_cpu,
+-				      arm_cmn_pmu_offline_cpu);
+-	if (ret < 0)
+-		return ret;
+-
+-	arm_cmn_hp_state = ret;
+ 	arm_cmn_debugfs = debugfs_create_dir("arm-cmn", NULL);
+ 
+ 	ret = platform_driver_register(&arm_cmn_driver);
+-	if (ret) {
+-		cpuhp_remove_multi_state(arm_cmn_hp_state);
++	if (ret)
+ 		debugfs_remove(arm_cmn_debugfs);
+-	}
++
+ 	return ret;
+ }
+ 
+ static void __exit arm_cmn_exit(void)
+ {
+ 	platform_driver_unregister(&arm_cmn_driver);
+-	cpuhp_remove_multi_state(arm_cmn_hp_state);
+ 	debugfs_remove(arm_cmn_debugfs);
+ }
+ 
 -- 
 Haris Okanovic
 AWS Graviton
