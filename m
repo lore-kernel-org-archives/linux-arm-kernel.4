@@ -2,78 +2,56 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9631606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 10:30:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD9A9606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 10:34:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g3jZyoQD;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gAI7EtEj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PSP2woBE;
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=pbR8FzoK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5eGeK0pscdOJAJZg5b6LqdSwwJcMOdTJR76PAkXsdUk=; b=g3jZyoQDQttLz4WFr0s2lxIk75
-	Utif/gfOl3yRY22E49cIxr8ApCgbeH4TAqL5QRwMvOVnY29qSQfKSGftjZf39WXb78wLBjxn4W6mH
-	v3JyRscgVm1MTnM2uaJdLfDm40BJb++oPkY4VHzz24MumEQdMYXyy+SZA0Yb9u0AlsbudWZjP7L/Z
-	S+RQO5nmyLmFpgQIALHjJIbIgH19cdo7clZ+88SkzMf0pXFOTAjd4nCYcYpu3nBHjC7S6f6NPrLgd
-	qhD0TLRqGGKQa4pSWYCHmPIuxzsG1A7a9Cykvx6HmbegoyMfSpWRW8fji4wrLbPTTRQCBK7KF+H1T
-	gADu/sGQ==;
+	bh=fSxSYjR0G01ozYyzumOK7qg797d3+vVOKOrDbaxM2pU=; b=PSP2woBECtznqTvND/K2iOX4li
+	g3z5b3qOj0qbhmPTiVwJOyOiGtn20rGdmvjZqjjuRAx8Yi4wybQQUdAb+H4bDfP5evcLOmz4rxVAo
+	UbNh5YUFpfZneqZ8oewg+Yu+6f95xpf811boUKixn+kxJ0pspDXeD5b+G+JrDyeCczaWr/FK0dWrZ
+	qFAgcl/sMa/jKbcfwacSARWypWuqc8Tif5iWFlRmqg01em6/n4xCCmk3JlUxJ3A655kAsEt3vAZQy
+	NaUe60ImeHRgue7lma/KOb8zmJ3GCHisnvPnkizKPOhI1j9lYWnOajd5780CD1xx09CDOVG9PECiq
+	E/avAxJw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xasSY-00000008lP3-2X0u;
-	Tue, 08 Dec 2026 10:30:10 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xasWT-00000008ltA-1TFW;
+	Tue, 08 Dec 2026 10:34:13 +0000
+Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xasSW-00000008lO4-1UyR
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 10:30:08 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BF1DD44DAD
-	for <linux-arm-kernel@lists.infradead.org>; Tue,  8 Dec 2026 10:30:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5F361F00A07
-	for <linux-arm-kernel@lists.infradead.org>; Tue,  8 Dec 2026 10:30:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796725807;
-	bh=5eGeK0pscdOJAJZg5b6LqdSwwJcMOdTJR76PAkXsdUk=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=gAI7EtEj/JkUfwJXi827IPloBA9ILCKXYImfR8TybauzzucC7MW5SnR8bORYihsyt
-	 z3hPETkvj3kEMhNGOdfCaAkeJuCidxKEmiybBDsptL1Eh/yLfJiiRjWg71DVZlRnU7
-	 AyXKDGms7Ecl21+CJOY9iOQ2vrnU8Z83/gMjymxFnksSAhmzCHYLnXanStXeuDFNXw
-	 e8vvYIRSlb+DbVjKS6NqnE8vcIHsUippyx4WBj/qprPryMX3lnhiY9w6+zC6nAOjqe
-	 PoGKvDl/r8jI+KJ8X/IVdYDAqMzWbS63amjcts/s2Vi5HNQ+KL9poh8DN2WwIz7SFl
-	 Z3tNw/5PgRwOw==
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3ae5ab4fcdcso36258021fa.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 02:30:07 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH2C6SODCVpifxMQUUi66AFaZRo2wIY24vdrz/UI++egG0101Zfs68NfGPozBVB5KiU91r+ZKSdv98xP/Xl1vVl@lists.infradead.org
-X-Gm-Message-State: AB4q+uGPaMK5fGHOf7hRvI3Okh8djKgFMVPGwMZsK8i0D1hmz83nQ2Ai
-	LmuBxt9g9EaEMnMnLM17CrLUfKSBnI3QK/cSrpPWvwSwv2MDgIzHkeSdf5xNY89juEqO8B9+oK8
-	nkWKr9+LSWfZdAKH6kCoxqKupMrmX6ec=
-X-Received: by 2002:a2e:bea8:0:b0:3b0:1749:a499 with SMTP id
- 38308e7fff4ca-3b0367da4b3mr6610511fa.11.1796725805944; Tue, 08 Dec 2026
- 02:30:05 -0800 (PST)
+	id 1xasWP-00000008lsR-3tfY;
+	Tue, 08 Dec 2026 10:34:11 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:In-Reply-To:References;
+	bh=fSxSYjR0G01ozYyzumOK7qg797d3+vVOKOrDbaxM2pU=; b=pbR8FzoKUFaojrXZ218lqPGUzm
+	wbSmXbANdCd0ynng9pWDXj6D9aPVzT3VrS+oxXQuFDm2Ht//zd+JAeHOF3b7Cxm3KkiZs5Ok7Vkhe
+	LRvAl98IBRCPyTmor0Gd523kazMXR1ICdBiR1yMrVYotQ1hGihK0JH9MUJs+jF8VfPOqfPT/wSZaV
+	R+/E6QJXmDkIa6ISaQJeSvS6lCZv97F4LvrWf1sz0nItKHkY87ELPzfFX6p2R9FeUkyllvaWZH/ga
+	Jn11i+ulD5JepdNlI7Tu3Fub4vSv4ksodFEvXhlSIuDLpKZhw4jJY5lQIHZ9SVyHHGE9DbHH/tqJC
+	snAEN38Q==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: arm@kernel.org
+Cc: soc@kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
+Subject: [GIT PULL] Rockchip dts64 changes for 7.5 #2
+Date: Tue, 08 Dec 2026 11:34:06 +0100
+Message-ID: <xsEQq-QpSdeml0THAvavCQ@sntech.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261207-submit-stmmac-rx-checksum-capability-v1-v6-1-92458d03b9c9@gmail.com>
-In-Reply-To: <20261207-submit-stmmac-rx-checksum-capability-v1-v6-1-92458d03b9c9@gmail.com>
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Tue, 8 Dec 2026 19:30:00 +0900
-X-Gmail-Original-Message-ID: <CAGb2v65LCHjEvjw1DUmhzf7kR+YgcG1T=bNtqxtAvDFf=1N-OA@mail.gmail.com>
-X-Gm-Features: Aa3M54osHJwoHFEnN6tcYs06ieSzX59coxbhS5pZi0IcHCB5ZlaRtbs08UtGJT4
-Message-ID: <CAGb2v65LCHjEvjw1DUmhzf7kR+YgcG1T=bNtqxtAvDFf=1N-OA@mail.gmail.com>
-Subject: Re: [PATCH net v6] net: stmmac: preserve RX checksum capability when
- offload is disabled
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: netdev@vger.kernel.org, Maxime Chevallier <maxime.chevallier@bootlin.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Giuseppe CAVALLARO <peppe.cavallaro@st.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261208_023410_292116_B9CB0F8D 
+X-CRM114-Status: GOOD (  13.91  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,47 +61,156 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: wens@kernel.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-21.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 8, 2026 at 4:35=E2=80=AFAM James Hilliard <james.hilliard1@gmai=
-l.com> wrote:
->
-> The GMAC, GMAC4 and XGMAC rx_ipc callbacks return whether checksum offloa=
-d
-> is enabled after programming the requested state. A zero return is
-> therefore expected when hw->rx_csum is zero.
->
-> stmmac_hw_setup() treats every zero return as a lack of hardware support
-> and clears plat->rx_coe. Disabling RX checksum offload with ethtool and
-> then reopening the interface loses the saved capability. Subsequent
-> attempts to enable offload are rejected by stmmac_fix_features(), which
-> uses plat->rx_coe to filter NETIF_F_RXCSUM.
->
-> Only clear the capability if offload was requested but could not be
-> enabled. Keep calling rx_ipc when offload is disabled so that the hardwar=
-e
-> is still programmed with the requested state.
->
-> Found while investigating RX checksum offload behavior on H616. Maxime
-> Chevallier reproduced the capability loss on AgileX5, CycloneV and
-> STM32MP1 and verified that this change fixes it.
->
-> Fixes: d2afb5bdffde3 ("stmmac: fix the rx csum feature")
-> Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-> Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Hi soc maintainers,
 
-Reviewed-by: Chen-Yu Tsai <wens@kernel.org>
-Tested-by: Chen-Yu Tsai <wens@kernel.org> # RK3328 and RK3399
+please find below a 2nd part of Rockchip dt changes for arm64
+for the next merge window.
 
-Test was done by a coding agent, disabling rx-checksumming via ethtool,
-changing MTU (1500 -> 2000 -> 1500), and verifying rx-checksumming can
-be re-enabled afterward.
+
+Please pull.
+
+Thanks
+Heiko
+
+
+The following changes since commit 30eb5fd93649928b9e4149d24fa182c8521fdc20:
+
+  arm64: dts: rockchip: Enable all CPU OPPs on Kobol Helios64 (2026-11-13 2=
+1:35:29 +0100)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/mmind/linux-rockchip.git =
+tags/v7.5-rockchip-dts64-2
+
+for you to fetch changes up to e42edb4815efdd4bc402d99c409ae494d0f52c53:
+
+  arm64: dts: rockchip: Add rk356x eDP controller and phy nodes (2026-12-04=
+ 14:45:29 +0100)
+
+=2D---------------------------------------------------------------
+New boards: Forlinx OK3568-C on Forlinx FET3568-C SoM, FriendlyElec
+NanoPi NEO3 Plus, Axelera Embedded 111c
+
+New peripherals: RK3566/RK3568 eDP, DFI (DDR load monitoring) on RK3576
+
+And of course a number of board-specific bits and pieces.
+
+=2D---------------------------------------------------------------
+Alexey Charkov (4):
+      arm64: dts: rockchip: Describe the Type-C port on RK3576 EVB1
+      arm64: dts: rockchip: Describe NanoPi M5 Ethernet PHYs by their ID
+      arm64: dts: rockchip: Drop NanoPi M5 PHY reference clocks
+      arm64: dts: rockchip: Enable ALDPS on NanoPi M5 Ethernet PHYs
+
+Chris Morgan (2):
+      arm64: dts: rockchip: Add cpu-idle-states for RK356x
+      arm64: dts: rockchip: describe PCIe RTL8111 ethernet on Indiedroid No=
+va
+
+Coia Prant (5):
+      arm64: dts: rockchip: fix GMAC clock parents on 9Tripod X3568 v4
+      arm64: dts: rockchip: fix GMAC clock parents on Graperain G3568 v2
+      arm64: dts: rockchip: fix GMAC clock setup on BPI-R2 Pro
+      arm64: dts: rockchip: fix GMAC clock parent on Photonicat
+      arm64: dts: rockchip: fix modem power supply topology on Photonicat
+
+Damon Ding (1):
+      arm64: dts: rockchip: Add rk356x eDP controller and phy nodes
+
+Dmitry Yashin (4):
+      dt-bindings: arm: rockchip: add Forlinx FET3568-C
+      arm64: dts: rockchip: add Forlinx FET3568-C
+      arm64: dts: rockchip: add Forlinx OK3568-C
+      arm64: dts: rockchip: add FIT-PCIE-SATA overlay
+
+Heiko Stuebner (1):
+      Merge branch 'v7.5-shared/clkids' into v7.5-armsoc/dts64
+
+Igor Velkov (2):
+      arm64: dts: rockchip: Name the GPIO lines on Kobol Helios64
+      arm64: dts: rockchip: Enable SD UHS-I modes on ROCK Pi 4
+
+Jan Sch=C3=A4r (1):
+      arm64: dts: rockchip: Enable HDMI RX for Orange Pi 5 Ultra
+
+Jonas Karlman (2):
+      dt-bindings: arm: rockchip: Add FriendlyElec NanoPi NEO3 Plus
+      arm64: dts: rockchip: Add FriendlyElec NanoPi NEO3 Plus board
+
+Krzysztof Kozlowski (1):
+      arm64: dts: rockchip: Correct double space in rk3576-anbernic-rg
+
+Leonard Lausen (1):
+      arm64: dts: rockchip: Fix GPU domain supply on NanoPi M5
+
+Midgy BALON (1):
+      arm64: dts: rockchip: describe the Ethernet PHY LEDs on rk3568-rock-3b
+
+Nicolas Frattaroli (4):
+      dt-bindings: clock: rk3588: add PCLK_DDR_MON_CH clocks
+      dt-bindings: clock: rk3576: add more DFI clocks
+      arm64: dts: rockchip: add dfi clocks on RK3588
+      arm64: dts: rockchip: add DFI node to RK3576
+
+Patrick Barsanti (3):
+      dt-bindings: vendor-prefixes: Add Axelera AI
+      dt-bindings: arm: rockchip: Add Axelera Embedded 111c
+      arm64: dts: rockchip: Add Axelera Embedded 111c
+
+Pufan Jin (2):
+      arm64: dts: rockchip: add USB-C PD support to LubanCat 4
+      arm64: dts: rockchip: add USB-C DP altmode support to LubanCat 4
+
+Tim Surber (1):
+      arm64: dts: rockchip: Fix HDMI RX 5V detection pin on CM3588 NAS
+
+ .../devicetree/bindings/arm/rockchip.yaml          |  13 +
+ .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
+ arch/arm64/boot/dts/rockchip/Makefile              |   8 +
+ .../boot/dts/rockchip/rk3399-kobol-helios64.dts    |  74 ++
+ arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4.dtsi |   7 +-
+ .../boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts  |  96 +++
+ .../boot/dts/rockchip/rk3568-9tripod-x3568-v4.dts  |   4 +-
+ arch/arm64/boot/dts/rockchip/rk3568-bpi-r2-pro.dts |   4 +-
+ arch/arm64/boot/dts/rockchip/rk3568-fet3568-c.dtsi | 332 +++++++++
+ .../dts/rockchip/rk3568-graperain-g3568-v2.dts     |   4 +-
+ .../rockchip/rk3568-ok3568-c-fit-pcie-sata.dtso    |  16 +
+ arch/arm64/boot/dts/rockchip/rk3568-ok3568-c.dts   | 566 ++++++++++++++
+ arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts |   4 +-
+ arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts    |  34 +
+ arch/arm64/boot/dts/rockchip/rk356x-base.dtsi      |  61 ++
+ .../dts/rockchip/rk3576-anbernic-rg-vita-pro.dts   |   2 +-
+ arch/arm64/boot/dts/rockchip/rk3576-evb1-v10.dts   | 150 +++-
+ arch/arm64/boot/dts/rockchip/rk3576-nanopi-m5.dts  |  16 +-
+ arch/arm64/boot/dts/rockchip/rk3576.dtsi           |  13 +-
+ .../dts/rockchip/rk3588-axelera-embedded-111c.dts  | 810 +++++++++++++++++=
+++++
+ arch/arm64/boot/dts/rockchip/rk3588-base.dtsi      |   4 +
+ .../rockchip/rk3588-friendlyelec-cm3588-nas.dts    |   4 +-
+ .../boot/dts/rockchip/rk3588-orangepi-5-ultra.dts  |  17 +
+ .../boot/dts/rockchip/rk3588s-indiedroid-nova.dts  |  15 +
+ .../arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts | 172 ++++-
+ include/dt-bindings/clock/rockchip,rk3576-cru.h    |   6 +
+ include/dt-bindings/clock/rockchip,rk3588-cru.h    |   4 +
+ 27 files changed, 2416 insertions(+), 22 deletions(-)
+ create mode 100644 arch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts
+ create mode 100644 arch/arm64/boot/dts/rockchip/rk3568-fet3568-c.dtsi
+ create mode 100644 arch/arm64/boot/dts/rockchip/rk3568-ok3568-c-fit-pcie-s=
+ata.dtso
+ create mode 100644 arch/arm64/boot/dts/rockchip/rk3568-ok3568-c.dts
+ create mode 100644 arch/arm64/boot/dts/rockchip/rk3588-axelera-embedded-11=
+1c.dts
+
+
+
 
