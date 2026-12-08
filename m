@@ -2,76 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 487AC606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 13:27:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C89A606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 13:28:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cDIkWdog;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ODy3HyeM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dPiz9bnS;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mApV0AMc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:MIME-Version:Date:Message-ID:From:References:CC:To:
-	Subject:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=dL9q3HaziSe9FbHQps8HA9s4YJWqcqPmIwrRWy4UF08=; b=cDIkWdogDBWydc
-	p0L+SYRBWMrY0cd9BWsjD6NIVbsBL4pttApKgYBJ8ywZSuXDIp/8ZtUJ33WfFSh6VtW88iYWKk8pj
-	4wcNGe5CCVwsPRcZGFtz8+l02reEZjeNSUuh9d8gUSkoIPzim0inHEQN6vs6b1t2LxTIYRb2JYw8S
-	3yZiFxTLB7B/MweLVvt97MmVBqRKQFJYzqpMa5yUrOYVS3H/SIwLU4bFs/kkCc2KDrThmI3A3UemH
-	QKOl22L4YpfIRuI5xWQ4yuW7ARwOA95n0BOydTypy1BehFFIj2Rsyxvh47GuX7R4umLtDAx2i8hI0
-	47VY28JoEPD02iLuGLvQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=95k2Iy13yoDS+kywNlvIjNWyQBsXVtjAHDEMSkqvDoU=; b=dPiz9bnSfJRiwJC3xVZ8k8f8Uc
+	Xai+U/zeBQhHM19Tz9/ppIv9CKrUo3yTZnJvv9JRDNSWJviPbhnpD5RpBa4fXmbu9us8fIZcewsVR
+	EZMdkYU/RG/lvLe+K9+N3zlku74lBbDhkBNuvDHPnQt1m+O849YPkSBgMwa/yd02s7ELijpVo3wzt
+	hR2PK9Fo9TO8EqHC62EW9XegxUY/b+wZ2nziuFLxfnMq6i93G1BIkh4ajZ13q/1blRZ/z+ZuTo6Zz
+	nHqPPtIHaJDGwk1gFcy0HqhYayP3+YcFJdmYh9pyjVXO06tlsXMmb3NFzYP6hKbKRmGUYCoO6unDV
+	uQy8U1eQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xavDZ-000000094b3-1727;
-	Tue, 08 Dec 2026 13:26:56 +0000
-Received: from canpmsgout06.his.huawei.com ([113.46.200.221])
+	id 1xavEd-000000094oS-2uJo;
+	Tue, 08 Dec 2026 13:27:59 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xavDP-000000094Vy-00Wl
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 13:26:51 +0000
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=dL9q3HaziSe9FbHQps8HA9s4YJWqcqPmIwrRWy4UF08=;
-	b=ODy3HyeMejr9cTs/bqJrU6rkrdLHLcZjUd6SbhK60V5NMixCxX3WwmIMMXbI359/J22RU0YeM
-	/QqgwxwA5lxFBwQbXVD55skqrPEu8Zy89MBe2ap4hxYIL8tafz4ny9mrhQdYzWt+cDWOnpEa1cj
-	iPwN1/BqkEN/zxb00MCUelc=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
-	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jkKTH2LsrzRhTn;
-	Tue,  8 Dec 2026 21:25:07 +0800 (CST)
-Received: from whupemo200006.china.huawei.com (unknown [7.152.185.252])
-	by mail.maildlp.com (Postfix) with ESMTPS id BC1AD2017D;
-	Tue,  8 Dec 2026 21:26:35 +0800 (CST)
-Received: from [10.174.178.219] (10.174.178.219) by
- whupemo200006.china.huawei.com (7.152.185.252) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 8 Dec 2026 21:26:34 +0800
-Subject: Re: [PATCH v3 2/2] irqchip/gic-v5: Replace the dead linear IST ID cap
- with a build-time check
-To: <linux-arm-kernel@lists.infradead.org>, <kvmarm@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>
-CC: <maz@kernel.org>, <lpieralisi@kernel.org>, <tglx@kernel.org>,
-	<radu@rendec.net>, <sascha.bischoff@arm.com>, <oupton@kernel.org>,
-	<fuad.tabba@linux.dev>, <joey.gouly@arm.com>, <seiden@linux.ibm.com>,
-	<suzuki.poulose@arm.com>, <wangzhigang17@huawei.com>
-References: <20261208130904.643-1-yuzenghui@huawei.com>
- <20261208130904.643-3-yuzenghui@huawei.com>
-From: Zenghui Yu <yuzenghui@huawei.com>
-Message-ID: <cad2ab15-8059-41ef-8b4e-6f5ebb0f143c@huawei.com>
-Date: Tue, 8 Dec 2026 21:26:33 +0800
-User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:68.0) Gecko/20100101
- Thunderbird/68.12.1
+	id 1xavEb-000000094nZ-1qwm;
+	Tue, 08 Dec 2026 13:27:57 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 72AF96020A;
+	Tue,  8 Dec 2026 13:27:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 547181F0092B;
+	Tue,  8 Dec 2026 13:27:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796736476;
+	bh=95k2Iy13yoDS+kywNlvIjNWyQBsXVtjAHDEMSkqvDoU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=mApV0AMcfLFGhQBjBuceOK19Ms6tvFgBUu/RaqiUpFLKYBfI8V/8bd+Rxdv2YT/gP
+	 vDaDtUuC4uxDZr+SxAnunzZFl3aZ6i4A8VR7mkZxbuM+SXjJLLLaUY1fg6SinS0Efn
+	 RbJAQrM88f1Xs27yA2Pldlfxuu8zf9Xt4Hc9HBi1zjjR6Oyp9ULgCgP8rhcBj0QC5q
+	 5HvZFLvlK22QC5k66v3vOVVjvViVA6CHyXkuGL0SV031npso0IefPqwVq/F1PBZSia
+	 ecgbN0nM7hDdyvus+QCstsz/ITqqdgfZH0VouL2q+gvggQV6DlcSAC2AEGF77IX7p9
+	 p33gdenRRDVJw==
+From: netdev-bot+sinfo@kernel.org
+To: Zhi-Jun You <hujy652@gmail.com>
+Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Sujuan Chen <sujuan.chen@mediatek.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, Sashiko <sashiko-bot@kernel.org>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH net v3] net: ethernet: mtk_wed: fix double free with
+ mtk_wed_free_rx_buffer
+Date: Tue, 08 Dec 2026 13:27:54 +0000
+Message-ID: <179673647489.3307.14211419385270325265@kernel.org>
+In-Reply-To: <20261208-doublefree-v3-1-fff4c061f74f@gmail.com>
+References: <20261208-doublefree-v3-1-fff4c061f74f@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20261208130904.643-3-yuzenghui@huawei.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- whupemo200006.china.huawei.com (7.152.185.252)
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_052648_329151_B7EB9272 
-X-CRM114-Status: GOOD (  10.37  )
-X-Spam-Score: -3.8 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,27 +75,33 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	NICE_REPLY_A,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026/12/8 21:09, Zenghui Yu wrote:
-> @@ -317,9 +313,9 @@ static int __init gicv5_irs_init_ist(struct gicv5_irs_chip_data *irs_data)
->  	 * number of IDs.
->  	 *
->  	 * For 1-level tables, we should support a number of bits that
-> -	 * is >= min_lpi_id_bits but cap it to LPI_ID_BITS_LINEAR lest
-> -	 * the level 1-table gets too large and its memory allocation
-> -	 * may fail.
-> +	 * is >= min_lpi_id_bits but default to LPI_ID_BITS_LINEAR to keep
-> +	 * the table small. The worst case is checked at build time, see
-> +	 * GICV5_IRS_LINEAR_MAX_ID_BITS.
+Hi!
 
-s/GICV5_IRS_LINEAR_MAX_ID_BITS/GICV5_LINEAR_IST_ID_BITS_MAX/
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-My hands clearly need a fixup...
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
+
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
 
