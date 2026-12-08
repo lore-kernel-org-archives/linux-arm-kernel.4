@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2423606A338
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 16:30:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 878AA606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 16:31:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=17/IefjV;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=b8etDvqX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0XMjFg+H;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KdvwzDjp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,84 +14,84 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	From:MIME-Version:Date:Message-ID:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SYUzFSQski828FNustkrDB6qGfqwB792NERMtLs/0nc=; b=17/IefjVjNWCs2VmfRvlmpw8RX
-	Ma5khLKxnVSj0UpAXUE8BVYv6cdvOvqvrshEBkZhQCAeLOnwDFCF0qlVRJslAlwmV1wU864Vqvs9X
-	YRopWNgykt4gd7Hs6fT1PRnKUNdEqGoWhqHPUB9pEMXHKNuAAaPD1EjyfNlbiScne8PDR7MBBXMic
-	HJlgV39HqbsA3DeoYAdMYCjRVo59OaT5kxYRz8Vwh5uwQj/XjF8kdFbm3qZKxNtPXN+gS2jLGqRPp
-	qX7o8GuwehoXwmaqKrTB0vmSTh4AuMontZjJSXquHNC3Gu/6SRQVW36T8rwmmVtuA36A31wtL5wQ/
-	6Aj20olg==;
+	bh=fT47az1QJD2yzg2HVZ5JWjZHRjY90ccwJcpIWPy2ZYY=; b=0XMjFg+HT9SVUM1+UG4m1gYJtz
+	qoIwTIJSpp+42SJhO77X32gky31MIIpIlRUw7s/45ew8fFOdCyRtDHf6L7RgtugYa74djMQuF2rn9
+	+r7tmII3q+EkGm6To8Abz0vLDYLwXMr8WNo+xxm9PuLpkx/VPYee4g+/LpmMRGtZUMXrbm/rrXLep
+	h3VKv0WBT0k2/UgJJTipXCk7wuYKTgIU9mXvTLc2rKWD4mgqlUwXXE5gmKGbjyqhxKW//ay2v7v21
+	sJIib4TS/VZdf8fzIt/oFNJ7rsIX3yIauCzRziJcgxpddkH6QWEQwrQpOg31qpaBL69EQb0J/GRqx
+	Dg4+yCvw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xay5G-00000009bsN-2ZVy;
-	Tue, 08 Dec 2026 16:30:30 +0000
-Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
+	id 1xay5j-00000009c29-14Vn;
+	Tue, 08 Dec 2026 16:30:59 +0000
+Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xay5B-00000009bqn-2wOF
+	id 1xay5g-00000009c09-18VR
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 16:30:27 +0000
-Received: by mail-wm1-x335.google.com with SMTP id 5b1f17b1804b1-4bc0b273d2dso5050135e9.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 08:30:24 -0800 (PST)
+	Tue, 08 Dec 2026 16:30:57 +0000
+Received: by mail-wr1-x433.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso35496f8f.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 08:30:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796747422; x=1797352222; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1796747453; x=1797352253; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SYUzFSQski828FNustkrDB6qGfqwB792NERMtLs/0nc=;
-        b=b8etDvqXU07rSX2AYLrrK5dDDynvAeofCkclEUYu4E2tUYSs/CUhbkxZNgRXBVK9GS
-         EfWldVVYGRIaJR+uhPPB8xiSX/stdSk22tBNGm/eWpUmRO5B4qtQ/gbBbmAJUnMcs8YM
-         LsJLggqeDCK97nCzD3rqpi1epP4pBIOYbOmz4XucrWknXWMufYXcTa7iewvQPYYA7pMk
-         vSmVTSkPhTg21kum+IFaDa5Elz6Mdg3jLbfkNd7r0djsiB2RW0HYkDfMhHZEUCpeigkQ
-         M6ZAnLHI1DplP9q/yq2ofkNMmKBw7cnEMBZSR6XFFUQfcdDxNPYlyk0HwEl+HwAwgAUZ
-         wT9A==
+        bh=fT47az1QJD2yzg2HVZ5JWjZHRjY90ccwJcpIWPy2ZYY=;
+        b=KdvwzDjpMvibymeID+2ApwI+TvDDbVuRWL1k5eZbi28Z9RVvriRM2pDcHeJbN1v8e1
+         Z++XeoPFQZSlgzegBTZA6c5QBZp2kTsZeX7oT4ZZWC/7mUAL1weN5yS3/m4KxVCThy2X
+         L0LW4pVJJ6wHBNRSX7IJ3FW4YL0PPUFRpxKru8sjwB00yBSC0Y5G9HW0y7pHC6tfqjrw
+         1sKnAS2kRVZ9FvPRM/GOf21PR+K1KJZNmmGfX+LIoGi9E0Yz6EbvWy1NO/Qs77+6bgND
+         LdFvZah/8lgFX+H8jEC5JztiXrKgB6hmmig7k1JyFvIHwAXHw1GfEhaKNk//wMD+oFWA
+         aOyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747422; x=1797352222;
+        d=1e100.net; s=20260707; t=1796747453; x=1797352253;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SYUzFSQski828FNustkrDB6qGfqwB792NERMtLs/0nc=;
-        b=nTvMCrV//Y0JA6kkno1zcQFZx1uXbmPF4K5eTn3Tb37pxhKt6suo7GIpJsRV5faL3S
-         qTIYAf8kqURDlYVrN1RctgCplaCaPa8yLQvTj59Hf2VXtpGRYEtRaAA+D5V1s/dYmR14
-         BvUbAHUxTIctEy1Tzor3nOWXN1rsgfaSuKdBkYYyP35sLaOymyH0vhxETsQ4lTmt2B5P
-         81C98/cpaMHhe1+reK2eV9uke99vR6tjkGt4eBVT3HHAUIbFNm/tEMVHoftNdAd4HdNU
-         97K1QUyt8wEnS/c3TSOEVQylUrR0302MwMhvIcb5r0wzSBZ6zko6xygMtfXwb+T/mV5G
-         bjkw==
-X-Forwarded-Encrypted: i=1; AL+hErGP4w9CbrVig3cRullWfIMTOqw7bmF2GQshGqjU1yqh/6Y4G5LsHZdGUY4A/j9jVgDBJ7v9imrQMzvdMNqTBy9M@lists.infradead.org
-X-Gm-Message-State: APuU4Z/kmcz5gz96QFxCHk56TSJH7t9xiS4/20dBY7Co1Nbfnwriz+3B
-	BZQZt5DMJsmnpsJDbg0SNZl66mRSjVgdaIPzAoTzaAjPgQvssNw/y3CF9ssn1BmnIBs=
-X-Gm-Gg: AZFdTZd2RdLrwXFWvCJZn//BqD1ncZpN8rE8bQKPPTOFdYT4Xl7L7JiVjGKbXbM1h2x
-	kfD4FCTvhQMug1WcOUpGQzP9hgFnJLAwYVRkeNpRyoLftqUHEvIa4pZCc6XjhZnjf9/MaYZ0rQM
-	C/D9OvImektULzhaRUw3/Wj+zXkYnIz1JqENKfXN8SIEZjSKTwrm44Tst9PcUbzSnpnYvCXt7iz
-	1QJuuuIOkbrCCTa21qy3+JNr/tbbKzZQtBCdNLOruHFEXJCTsR2wmAMyOwXnjWKSMTIk4JMDAmr
-	SZOerDKqtG9AEGx4oDp+yEPfie5Jy3c7BfuhTXXsr2aL6Mt3DRSeueV6pjUDF7uNJB2xaIisHHQ
-	wYA2iPETFh9kOfJbitPPByVjP2YQhWWFwlRdnrs/QYcLzr7nXJkZg95uSY5dvjFm3R9wUyDbQZG
-	VzS59TOehzKZaF48vrGn1VuduwXvMPBVGpcQf43Gnqb4UXOEBztNZqjJEMBE4yr+zfm9fB26g/z
-	x7W5PWqnRajf2EKpi0fUBR5s51YT1JM5JD6dKLfdm6cQwLQzopIkT2nC7/S13jb82A3OxoeS0VK
-	53trz6CWQlnS5ZcY6sX2RlkuhlvHKOSHIR44pDqSRXex77YobWuxaFid6n0qiTQ47lootuLjYna
-	+bd+wlYeD
-X-Received: by 2002:a05:600d:82e1:b0:4bb:6a5a:7824 with SMTP id 5b1f17b1804b1-4bbeb8eece0mr307303495e9.30.1796747408638;
-        Tue, 08 Dec 2026 08:30:08 -0800 (PST)
+        bh=fT47az1QJD2yzg2HVZ5JWjZHRjY90ccwJcpIWPy2ZYY=;
+        b=H0ezflmIJ9j6Ewh+SUyBGW/Njp80PnliyVTHmF2QFRgqgH6i/fSJehX36KG5UOYXM5
+         dYbx7BDkwlEmCcbhx4PGy2RS6w+V3yCzPEwuOJrujP7mHaecjHF6LRm19z7w0+/MeAwD
+         JULMd8yOhRzghW326ykuTdIeJKsKs/4rhlXJch+3YwYN+Wahc6YZGdwN8qL7NEc79mzB
+         0X0KxiVdcw4VyAK5JhvyUxAKeJ3DFXBpVXUMaKtcVG8GzSGpbO2DPiF8e5nHf+qHB6GS
+         R8bnqBVm7R9ar/hdKYH37t9k97yV/eLXtNwbhvO5n0/MlHQYBHHSlSk8tBWmJ5Ac++it
+         7amw==
+X-Forwarded-Encrypted: i=1; AL+hErHNTxIQC88w6Vj1JpfdXP5j1Mm4cgZZ81603GdtPVhk1oNich01HUqSyoutOWRvC49+FBIbpvKmRzvEVVx9WdeY@lists.infradead.org
+X-Gm-Message-State: APuU4Z8OVLlinRtl+MQYqP4l1mpBoJ6Cg6vkOyu0nVtN/khxWJ12IT2L
+	rtmk1EDEtCDZEHRWxcg5639WqwvxLv4UleAnX4VyWe94VOzLuXKyxQFpWFiZ0NnoJZk=
+X-Gm-Gg: AZFdTZf8wA7OM8hVCzMyFKUgqzSqtgFZoxN8HuHFG/52dVDjBSBNBt5QxpkgnkqFWeC
+	KHQeEk35M1OoYdgHDpPlNu1p/kkTNhne7OJyxNGClYqaf0h/LRZYFdYN+v8b9qeOnpg0vMiMeuv
+	TJl+1QL/cltstyRt/oQ/aHWFcsRa4nM+WGlqjppOSniuZ2UW7zIhUeFNWrjnkowFu1foIognBaX
+	QS6PLrMDtrPKf109Qqc6/Dmz/OAzn0MeL/2JlD93soiInvJggPZjOwPI31YYyCXBwWWw9N+l6H9
+	GZy54RIudhKlAiirXbDdaI0OdkzyIAUoQYm/Wr61wkT/z8MJY55wI6XDA2Qvyd+ugjT5QU+Ex6q
+	k0KRlglfQBAGcuEtG9j2UN2WV7j8696gKW4kgJWSjIhjdpAoGGyHHdL/Y55/TlGfunX9Aj2Oxfj
+	ogHI/Mc9VbErFnFPB4JLxuh7poY3GxTkeDIDygmbbnsiizSZ/Artc60pcUjwXFgChJm7bY9h2l3
+	1QD4cbZkQ59c+pWrxkUV2mmEF8zkFJpPhLmXu0k7rvJg+S8RTUMvIlz9r1RcZB0mdZGqStGdG4I
+	chzAk8Zf+HZxpzKEMHFOsdElv8Jslwv68CXMSc60CLU5GiYlD6m/GMjvjJs2mS/StyL5t3Z0P47
+	DfIEaJcsL
+X-Received: by 2002:a05:600c:4fc3:b0:4bb:52d8:73ef with SMTP id 5b1f17b1804b1-4bbeb913aadmr309385285e9.34.1796747453121;
+        Tue, 08 Dec 2026 08:30:53 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:9658:bcbe:d2cc:2ab5? ([2a01:e0a:106d:1080:9658:bcbe:d2cc:2ab5])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06bd2e70sm82405665e9.8.2026.12.08.08.30.08
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298ad703sm32205f8f.47.2026.12.08.08.30.52
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 08:30:08 -0800 (PST)
-Message-ID: <5cdd814f-27d9-4429-8b7e-f022d232a199@linaro.org>
-Date: Tue, 8 Dec 2026 17:30:07 +0100
+        Tue, 08 Dec 2026 08:30:52 -0800 (PST)
+Message-ID: <312fc06f-8019-4161-976f-c26d552a4a08@linaro.org>
+Date: Tue, 8 Dec 2026 17:30:51 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH] arm64: dts: amlogic: meson-g12b-odroid-n2: use FAST_READ
- for the SPI NOR
-To: iav@iav.lv, Kevin Hilman <khilman@baylibre.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>,
+Subject: Re: [PATCH] drm/meson: constrain the DW-HDMI regmap range
+To: Zinan Zhou <zinan@mieulab.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
  Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261207-b4-n2-spi-nor-fast-read-v1-1-43ca235e658c@iav.lv>
+ dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20260718090710.70534-1-zinan@mieulab.com>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -118,12 +118,12 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <20261207-b4-n2-spi-nor-fast-read-v1-1-43ca235e658c@iav.lv>
+In-Reply-To: <20260718090710.70534-1-zinan@mieulab.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_083025_778793_D84817DC 
-X-CRM114-Status: GOOD (  16.28  )
+X-CRM114-CacheID: sfid-20261208_083056_344058_AF8CC6B1 
+X-CRM114-Status: GOOD (  17.18  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -144,45 +144,48 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/7/26 19:04, Igor Velkov via B4 Relay wrote:
-> From: Igor Velkov <iav@iav.lv>
+On 7/18/26 11:07, Zinan Zhou wrote:
+> The DesignWare HDMI regmap declares 0x10000 as its inclusive maximum
+> register. A regmap traversal can consequently read one byte past the
+> directly mapped G12A 64 KiB resource. It also treats the Meson TOP window
+> from offset 0x8000 as DWC registers. On the older indirect interface, the
+> address is truncated to 16 bits and aliases register zero.
 > 
-> The MX25U6435F is rated for 104 MHz with FAST_READ (0Bh) but 50 MHz
-> with READ (03h). The node asks for 104 MHz without m25p,fast-read, so
-> the SPI NOR core reads with 03h above its rating: on ODROID-N2+ at
-> 111 MHz, 36 of 50 4 KiB blocks read back wrong.
+> Limit the regmap to 0x7e12, the last register defined by the supported
+> Synopsys HDMI controller. This also keeps register iteration below the
+> Meson TOP register window at offset 0x8000.
 > 
-> Set m25p,fast-read. 0Bh read 200 of 200 blocks correctly at both
-> 111 MHz and 74 MHz, the rate spifc picks once its divider rounds up.
-> 
-> Fixes: a084eaf3096c ("arm64: dts: meson-g12b-odroid-n2: add SPIFC controller node")
-> Signed-off-by: Igor Velkov <iav@iav.lv>
+> Fixes: 3f68be7d8e96 ("drm/meson: Add support for HDMI encoder and DW-HDMI bridge + PHY")
+> Assisted-by: Codex:gpt-5.6-sol
+> Signed-off-by: Zinan Zhou <zinan@mieulab.com>
 > ---
-> Tested with an overlay enabling spifc (eMMC at 4 bits, SW1 at SPI).
-> Divider fix: e547ac8cabe6, spi for-7.5. 03h at 74 MHz also passed but
-> exceeds its 50 MHz rating.
-> ---
->   arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi | 1 +
->   1 file changed, 1 insertion(+)
+>   drivers/gpu/drm/meson/meson_dw_hdmi.c | 4 +++-
+>   1 file changed, 3 insertions(+), 1 deletion(-)
 > 
-> diff --git a/arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi b/arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi
-> index edb7ed6b0ec0..ada12e5ae0c3 100644
-> --- a/arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi
-> +++ b/arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi
-> @@ -300,6 +300,7 @@ mx25u64: flash@0 {
->   		compatible = "mxicy,mx25u6435f", "jedec,spi-nor";
->   		reg = <0>;
->   		spi-max-frequency = <104000000>;
-> +		m25p,fast-read;
->   	};
+> diff --git a/drivers/gpu/drm/meson/meson_dw_hdmi.c b/drivers/gpu/drm/meson/meson_dw_hdmi.c
+> index fef1702acb14..1004108fb7ca 100644
+> --- a/drivers/gpu/drm/meson/meson_dw_hdmi.c
+> +++ b/drivers/gpu/drm/meson/meson_dw_hdmi.c
+> @@ -100,6 +100,8 @@
+>   #define HDMITX_DWC_ADDR_REG	0x10
+>   #define HDMITX_DWC_DATA_REG	0x14
+>   #define HDMITX_DWC_CTRL_REG	0x18
+> +/* Last DWC register; direct layouts place the TOP block at offset 0x8000. */
+> +#define HDMITX_DWC_MAX_REGISTER	0x7e12
+>   
+>   /* HHI Registers */
+>   #define HHI_MEM_PD_REG0		0x100 /* 0x40 */
+> @@ -564,7 +566,7 @@ static const struct regmap_config meson_dw_hdmi_regmap_config = {
+>   	.val_bits = 8,
+>   	.reg_read = meson_dw_hdmi_reg_read,
+>   	.reg_write = meson_dw_hdmi_reg_write,
+> -	.max_register = 0x10000,
+> +	.max_register = HDMITX_DWC_MAX_REGISTER,
+>   	.fast_io = true,
 >   };
 >   
 > 
-> ---
-> base-commit: 49db8ad2807a09ca535c26eaac1b4dfe13b8db9f
-> change-id: 20261207-b4-n2-spi-nor-fast-read-946abf21a9c3
-> 
-> Best regards,
+> base-commit: b0a652436b892eb9a036a031b33099dca036faaa
 
 Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 
