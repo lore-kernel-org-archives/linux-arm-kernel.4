@@ -2,68 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D77BA606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 10:54:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D6C606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 10:58:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yQRiq/Wi;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Yenv0iou
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t4+c/2yX;
+	dkim=pass (2048-bit key) header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=YMj1EMmi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Cgvh1cTTiLzW7HpNBkaJBRU7BU20Eerq/kFLGCKWmzA=; b=yQRiq/WiLQeOhlleybr6U+tmim
-	eFjnM3ApEcRpXV12gh/llaGd6yqjI3MXSsyA5CLKePhqnZSjMDGjkOaayfDGMUrT4XRFIvqzhcyut
-	xQlN6wffVqBKmsEIIvZkmL4CIuXnvBidzhKAn5MLkxL1vppmUGeirO4u9beoEYgorJgfsmoEjVlZH
-	33FH264Nm/aP6TjorqLcRNcaRaM1pmNWiZO9QwIwRCyT+YfOtbkeyWaWKuxXpaRaYpqpNEOYB0L4Z
-	nqOeZpdVXtHD1j+2w54+B4yp8G1m7d7YjQkl/gQ+lX3wXh5POEju9/oBxR5mUX2xz04m+E/dtNwfs
-	B02mwnwA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Otnk3rcarjVBO8g0x5NhSyWZhvZ/5Q8Ne7vOCNlGtbs=; b=t4+c/2yXRB12yB
+	4d16HqsxmpaJdcWQ/w1s5sdxFNm1vdcmUv6ppQmijRSQkK2fpfvQi/AwrxWlBiTQZmgL1bJsrB6Ze
+	CPK2So5C6nYvc0zce8JeZsbXCPKkPcr5Ov4uutbkM9lWS/sgQKt4aVGs7C1LILLH+Q7/ahhMKV4Ew
+	rQ3Xf/uOcK2kRjqHHgA5N0h6DovvRjUSDE2kPzMNbw1rkVFB6E4WNjygtIsoB6mSRIpFIdstONfBA
+	n7CIMxcILTABveZPa70qraC1nvJCsLRxwFaOrA1IJ5nA8AU5PFh9qX4/+CbA2ur2f+NCMtaHk3qqs
+	es9ZrJhQukKoq1T/Ts5A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaspq-00000008osi-2ISO;
-	Tue, 08 Dec 2026 10:54:14 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaspm-00000008os1-2XNe
+	id 1xastq-00000008pBO-0D0C;
+	Tue, 08 Dec 2026 10:58:22 +0000
+Received: from mx5.mail-out.lima-city.de ([91.216.248.207])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xastm-00000008pAN-3d7R
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 10:54:12 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9D5121476;
-	Tue,  8 Dec 2026 02:54:04 -0800 (PST)
-Received: from thinkpad-e142931.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3C8343F86F;
-	Tue,  8 Dec 2026 02:54:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796727247; bh=Qlh6n3koUQKl0HjHV5VE7JcNSbNSRsvseKnQGOdPynY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Yenv0iouXJ9DO5PTQJ1nBFBWtvJvNuXl9CePco6OSiaVLIor4POrgFYyWM4OY0Uf0
-	 HjO1QYJ98i4VvXBgOJcAAWhgp75PDPagJaa6cmr4BHeluqDfrfVJz5iJ8AlITVl/tH
-	 KGJkIaUXhrOL4cQo+/jIIClRGqNXi1DhavowWFXE=
-Date: Tue, 8 Dec 2026 10:53:55 +0000
-From: Wei-Lin Chang <weilin.chang@arm.com>
-To: Colton Lewis <coltonlewis@google.com>, Marc Zyngier <maz@kernel.org>, 
-	Oliver Upton <oupton@kernel.org>
-Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
-	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, kvmarm@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] KVM: arm64: nv: Remove unmapped guest stage-2
- mapping entries
-Message-ID: <bbkmswyluqtjcnmxgozbrmkz2f74vpxymfs52ouemncdgag2mo@hrehcmfew2l4>
-References: <20261202001335.2306714-1-coltonlewis@google.com>
- <20261202001335.2306714-2-coltonlewis@google.com>
+	Tue, 08 Dec 2026 10:58:20 +0000
+From: Andre Eikmeyer <dev@deq.rocks>
+X-Lima-ML-UUID: a0149817-e9fc-4212-9e7d-1ac21d1f81b9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=deq.rocks;
+	s=securedbylima-20251205; t=1796727494;
+	bh=Otnk3rcarjVBO8g0x5NhSyWZhvZ/5Q8Ne7vOCNlGtbs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=YMj1EMmi1uKOvWee31F32r4ejZF4WkrfLeiCePhibL9KfwEVqyAb3KYJiTv+Eg1I1
+	 4DTqJaqctHxtVWHwSu575/uWnwsCnFmGMbowWAW7JoHUSNWk91KUUtaQuZHnu5ipJH
+	 7MzXQiUsg+zSN25njIe64e+M0Ai1Y0c28B8sQWFHaWKGbbVasFKG6QyW8hfbJFLW36
+	 pNLdw5IVDAUo+hFY6ltzul/4TaPApmmOITFdMyNVX1uyX94veE+NBQjkrZBCckKzdI
+	 lGQNpvIRB1YKC17ONkZKaheXKyrXE23RtIAw3DftS9gzKhEThl1bYBcYqFujFaCSeC
+	 4OaEsui5aAzYg==
+To: Raymond Berger <ray.berger@archive.org>
+Cc: Sven Peter <sven@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 3/3] Bluetooth: hci_bcm4377: keep ASPM off only while the firmware boots
+Date: Tue,  8 Dec 2026 11:58:11 +0100
+Message-ID: <20261208105811.129342-1-dev@deq.rocks>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130032506.27039-1-ray.berger@archive.org>
+References: <20261127132501.262651-1-dev@deq.rocks> <20261127132501.262651-4-dev@deq.rocks> <20261130032506.27039-1-ray.berger@archive.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202001335.2306714-2-coltonlewis@google.com>
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_025410_805876_BC39F055 
-X-CRM114-Status: GOOD (  27.93  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261208_025819_048742_58DA864A 
+X-CRM114-Status: UNSURE (   7.85  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,114 +74,34 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 12:13:34AM +0000, Colton Lewis wrote:
-> kvm_pgtable_stage2_unmap_tracked() can be called with a size smaller than
-> a tracked block mapping (for example, from a TLBI RIPAS2E1IS range or a
-> TLBI IPAS2E1IS with a 4kB TTL hint on a 2MB block).
-> kvm_pgtable_stage2_unmap() clears the entire block in the shadow stage-2
-> page table, but kvm_remove_guest_s2_mappings() only removes tracking
-> entries fully enclosed by the unmap range, leaving a stale
-> kvm_guest_s2_mapping entry behind in guest_s2_mappings.
-> 
-> Partially overlapping entries cannot be removed unconditionally, because
-> the tracked range may instead contain smaller page mappings in a child
-> table (such as under dirty logging) that remain valid outside the
-> unmapped range.
-> 
-> On a partial overlap, look up nested_start in the shadow page table with
-> kvm_pgtable_get_leaf() and remove the tracking entry when no valid PTE or
-> child table remains at its tracked granule size (!kvm_pte_valid(pte) &&
-> kvm_granule_size(level) >= map_size). Since kvm_pgtable_stage2_unmap()
-> has already unlinked any empty child tables, a single lookup at
-> nested_start is enough to tell whether the entire tracked range is empty.
-> 
-> Fixes: 5491980c1a41 ("KVM: arm64: nv: Track guest stage-2 mapping removal")
-> Signed-off-by: Colton Lewis <coltonlewis@google.com>
-> ---
->  arch/arm64/kvm/nested.c | 37 ++++++++++++++++++++++++++++++++-----
->  1 file changed, 32 insertions(+), 5 deletions(-)
-> 
-> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> index 78d5b18dbd2d6..3dcf2ea54873e 100644
-> --- a/arch/arm64/kvm/nested.c
-> +++ b/arch/arm64/kvm/nested.c
-> @@ -928,6 +928,27 @@ void kvm_record_guest_s2_mapping(struct kvm_s2_mmu *mmu, gpa_t canonical_ipa,
->  	interval_tree_insert(&mapping->canonical, &kvm->arch.mmu.guest_s2_mappings);
->  }
->  
-> +/*
-> + * Each tracked range [nested_start, nested_start + map_size - 1] is aligned
-> + * to one host stage-2 granule. After kvm_pgtable_stage2_unmap() unlinks any
-> + * empty child tables, an invalid leaf at or above that granule level means
-> + * neither a block mapping nor a child table remains in the tracked range.
-> + */
-> +static bool guest_s2_mapping_unmapped(struct kvm_s2_mmu *mmu,
-> +				      gpa_t nested_start, size_t map_size)
-> +{
-> +	kvm_pte_t pte;
-> +	s8 level;
-> +
-> +	if (!mmu->pgt)
-> +		return true;
-> +
-> +	if (kvm_pgtable_get_leaf(mmu->pgt, nested_start, &pte, &level, 0))
-> +		return false;
-> +
-> +	return !kvm_pte_valid(pte) && kvm_granule_size(level) >= map_size;
+Hi Raymond,
 
-Nice, I did not recognize we can check the level returned from the walk
-while considering this method.
+thanks for testing and for the review.
 
-> +}
-> +
->  void kvm_remove_guest_s2_mappings(struct kvm_s2_mmu *mmu, gpa_t nipa,
->  				  size_t size)
->  {
-> @@ -944,18 +965,24 @@ void kvm_remove_guest_s2_mappings(struct kvm_s2_mmu *mmu, gpa_t nipa,
->  
->  	node = interval_tree_iter_first(&mmu->guest_s2_mappings, nipa, nipa_end);
->  	while (node) {
-> -		unsigned long nested_start;
-> +		unsigned long nested_start, nested_end;
-> +		size_t map_size;
->  
->  		next = interval_tree_iter_next(node, nipa, nipa_end);
->  		mapping = container_of(node, struct kvm_guest_s2_mapping,
->  				       nested);
->  		/*
-> -		 * Tracking must be conservative on removal, only remove
-> -		 * mappings that are within the unmap range.
-> +		 * Remove the tracking entry if it is fully enclosed by the
-> +		 * unmap range, or if a partial unmap left no shadow mappings
-> +		 * anywhere in its tracked range.
->  		 */
->  		nested_start = s2_mapping_to_nested_start(mapping);
-> -		if (nipa <= nested_start && nipa_end >= mapping->nested.last) {
-> -			interval_tree_remove(&mapping->nested, &mmu->guest_s2_mappings);
-> +		nested_end = mapping->nested.last;
-> +		map_size = nested_end - nested_start + 1;
-> +		if ((nipa <= nested_start && nipa_end >= nested_end) ||
-> +		    guest_s2_mapping_unmapped(mmu, nested_start, map_size)) {
-> +			interval_tree_remove(&mapping->nested,
-> +					     &mmu->guest_s2_mappings);
->  			interval_tree_remove(&mapping->canonical,
->  					     &kvm->arch.mmu.guest_s2_mappings);
->  			kfree(mapping);
-> -- 
-> 2.56.1.911.g883d8bcb20-goog
-> 
+On the ASPM error paths: you are right. Every error return between
+bcm4377_disable_aspm() and bcm4377_restore_aspm() leaves ASPM off, and
+the next probe saves the cleared value. v4 will restore the saved value
+on those paths.
 
-Reviewed-by: Wei-Lin Chang <weilin.chang@arm.com>
+On PC8: we are using more patches, Thunderbolt RTD3 and PSR among
+them, to reach PC10. This patch only removes the PC3 limit.
+
+On the -110 probes: we do not see them in the T2 Linux community, and
+this series was written on a MacBookAir9,1. Which distribution and
+kernel are you running? Is the 7.2.15 from your 2/3 reply a
+distribution kernel, and does it carry patches on top? 7.2.15 is
+fairly old by now, stable is at 7.3.8. Could you retest on a current
+kernel?
+
+On the rtcwake resume: rtcwake does not work on T2 Macs.
 
 Thanks,
-Wei-Lin Chang
-
+Andre
 
