@@ -2,69 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34432606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 00:50:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 324D8606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 00:52:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2zwjGbRA;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Cy0LeQgM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qwlgNDgb;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zs/72Vuu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:To:Subject:Cc:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=vbxoSb2y/VSZEnfKRDJoM5h9pQU43K0x+a/Ebtn/i3A=; b=2zwjGbRAOufx1z
-	81WmdOf1UzVJP0Zxph/SFx1CLbyRG4nCW8ehc3J47cITufyCbEeDeIck7RjV63jBe3NhA1PFo2MKn
-	qCbaxTnv50kHi42gl39+xuLvfP4x8u0B20bQc9DJcisCjWX1j9gp7cqgub9jhkPLO/ajiV0+ZakEL
-	Sl6/GMe2QaIJp7gtKjDkJn7VdzYQNOkJ2kr9MTx1nRufPMJKOl4H/jwvczbMG2K+BLs+p68cTzrYr
-	SQyKFVUX99yYynla0CXPqbtgW08EJtVWhOKDe8bCzoWIviyeyaRmPrs8BNtY+nUr9eKx3tHx+9C1l
-	ZCUupBdo5D8/GIJiyrXA==;
+	List-Owner; bh=wwEsgke7vZiXqiVe4BLn0G02JpStVeEMMD3uX1D3XcE=; b=qwlgNDgbRfygX1
+	P4D5KtATHiQBRGJFCngkNE0wLxbWhMor+r9ev9szTDZ33Vy3NRB8dyK9lrB3kpCJA773mDAhUlxRC
+	75XdI2jAYk5Oqy+6jrKROnJerFdgbCW3GbyDPQEjsrSEowstjuD8UpFHJraPg4LHa8Boru1hEF5MB
+	mJyW6eVGwpbLrwV402DDvrMgR+Br9LrowO4rbVudKX0jwM3xfEDMgHZFu+8OTPbXHdeJB48Zmj0yN
+	r62WVv3OSeMaajdCrJ7SAQ4C3tTbpO/FcZyTyFSeACUe2graxkGQYHHDc5B3lq+T/iml7yQ/eJj3j
+	5apXT52rLogdBVPKIBTg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xajPW-00000007sG4-1yhJ;
-	Tue, 08 Dec 2026 00:50:26 +0000
-Received: from mail-m81136.netease.com ([47.88.81.136])
+	id 1xajRF-00000007sRy-2vzh;
+	Tue, 08 Dec 2026 00:52:15 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xajPP-00000007sFT-2y4R;
-	Tue, 08 Dec 2026 00:50:23 +0000
-Received: from [172.16.12.48] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7010d416e;
-	Tue, 8 Dec 2026 08:50:13 +0800 (GMT+08:00)
-Message-ID: <c94f689d-64ec-4d01-964d-ec30f883d819@rock-chips.com>
-Date: Tue, 8 Dec 2026 08:50:10 +0800
+	id 1xajRD-00000007sRU-2u2Y;
+	Tue, 08 Dec 2026 00:52:11 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id BC2D7600AD;
+	Tue,  8 Dec 2026 00:52:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 083921F0092B;
+	Tue,  8 Dec 2026 00:52:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796691130;
+	bh=wwEsgke7vZiXqiVe4BLn0G02JpStVeEMMD3uX1D3XcE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Zs/72Vuu3Y9bxhFHziv/O6wzOKTInDHYXLppQa23oxUTUCOaUWIAl8WpLSDOvGJ90
+	 HGOWDhrYFhpeNmDNPtwfiIuK95YVQmQciYTjR+Y5Sb3D0tlUc2F7+0nH3mqKBTniSY
+	 AEhnWp0b0YIq6Y2b/baTIlZert9dGJ+TdDXX0vJ5wdOYnxJS6PTN4nciq881ORyp1H
+	 wnHs3KF2YvPdhaO5G8PdJ+KMbwmTYI7yNVHimjgej/juQK56+ubf9pctEOw1fIVEIR
+	 rQtHevR5cCnmNDL2eIzn0clx6gQd23sgzXr/nV3wDGMHLKpgyegBsTJWIjnjsH1W9s
+	 QawTnSiTV95og==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: song@kernel.org
+Cc: Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
+Date: Tue, 08 Dec 2026 09:52:02 +0900
+Message-ID: <undine-1796691122241716059-d89128f96377d57d@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <CAPhsuW4C2LuYhgx49xxc8simnX9tU8H_khE8c77rjEDQ5KEP0w@mail.gmail.com>
+References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local> <20261202121150.15e37fc8@gandalf.local.home> <undine-1796261589185057774-8ff3144da289638c@undined.local> <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com> <undine-1796351292985256604-4bff1b4983af2813@undined.local> <CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com> <undine-1796398914565982910-3410a3bada702b0f@undined.local> <CAPhsuW6HLXijy2kkfmVeQwzfJ8KLc9h+VJ=TnqgEndMHiUmEQg@mail.gmail.com> <20261207150759.0c42485d@gandalf.local.home> <CAPhsuW4C2LuYhgx49xxc8simnX9tU8H_khE8c77rjEDQ5KEP0w@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, devicetree@vger.kernel.org,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- Kevin Zhuang <kevin.zhuang@focalcrest.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Subject: Re: [PATCH 3/4] arm64: dts: rockchip: Add Mixtile Blade 3
-To: Ricardo Pardini <ricardo@pardini.net>, Heiko Stuebner <heiko@sntech.de>
-References: <20261206-rk3588-mixtile-blade3-v1-0-49e5e73f3968@pardini.net>
- <20261206-rk3588-mixtile-blade3-v1-3-49e5e73f3968@pardini.net>
- <90471fd0-37eb-4d5f-ae81-297077ef5db5@rock-chips.com>
- <0543a8a1-b303-4268-8545-5fb0494b7f12@pardini.net>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <0543a8a1-b303-4268-8545-5fb0494b7f12@pardini.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25321306b03a4kunm3f983aff5c9dc
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTktDVhgdT0hOS0lOTRhIH1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
-	5LVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=Cy0LeQgMraOjn7DtleqiYKMFLD8QcOvO5Zg/0PTo2h8mPTYtv9cv7bHzjrzHHB6EqUhxMQ5TQMudAusutqy7qXjKo7CfmqDypod74TsruYpF4wI988gn2iJghFaP+XqAQAOL44Ig7EycszjHLd7j0f1C/4TWqePQITlDLCuRUHs=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=vbxoSb2y/VSZEnfKRDJoM5h9pQU43K0x+a/Ebtn/i3A=;
-	h=date:mime-version:subject:message-id:from;
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_165020_622325_64EEE7ED 
-X-CRM114-Status: GOOD (  24.65  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,91 +65,58 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Song,
 
+On Mon, 7 Dec 2026 14:56:45 -0800
+Song Liu <song@kernel.org> wrote:
 
-在 2026/12/07 星期一 23:42, Ricardo Pardini 写道:
-> Hi Shawn, thanks for the review.
+> > You shouldn't need to look at the kernel/trace directory, as that's
+> > something that shouldn't be bothered with it.
 > 
-> On 07/12/2026 10:41, Shawn Lin wrote:
->> 在 2026/12/07 星期一 1:38, Ricardo Pardini via B4 Relay 写道:
->>> From: Ricardo Pardini <ricardo@pardini.net>
->> ...
->>> +
->>> +&sdhci {
->>> +    bus-width = <8>;
->>> +    no-sd;
->>> +    no-sdio;
->>> +    non-removable;
->>> +    mmc-hs200-1_8v;
->>
->> This is redundant, as the sdhci driver already reads the supported bus
->> speeds from the capability register, except for HS400.
-> 
-> Indeed; this was meant as a "HS400 doesn't work" marker from a while ago.
-> I forgot about it until your review.
-> The vendor kernel (6.1-rkr7.2) works with HS400.
-> 
-> So I investigated a bit; in the vendor kernel, Yifeng Zhao (in ed08d01ec6a94)
-> changed the RK3588 HS400 TX DLL tap from 0xA to 0x9.
-> That was only a few months before the mainline port, which has 0xA to this day.
-> 
-> I've just tested, and on Blade 3, HS400 works fine with 0x9 in mainline.
-> Unfortunately, the driver ignores rockchip,txclk-tapnum DT property for HS400.
-> 
-> Do you think I should submit a separate mmc series for those (0x9 by default,
-> allow for DT override)? I suspect it might help with other boards too, eg,
-> Armbian has downgrade-to-HS200 patches for Rock 5B and ITX, and I think
-> Sebastian/Collabora has the same (added him to Cc: here).
-> 
+> To confirm, we mostly need to look at ftrace.h and trace functions in
+> arch/*. Is this correct?
 
-I think the upstream sdhci-of-dwmshc driver for Rockchip part
-is missing quite a lot of SI configuatation which is Soc
-related instead of the boards. IMO, no DT for them is needed currently
-but it's worth porting struct rk_timing_priv support to upstream[1]
-for each pdata of Soc.
+Not only ftrace.h and arch/* trace functions: we also need to cover the
+inline helpers in non-tracing headers that are called from notrace code
+or before ftrace's recursion protection is acquired.
 
-[1] 
-https://github.com/rockchip-linux/kernel/blob/develop-6.12/drivers/mmc/host/sdhci-of-dwcmshc.c#L223
+For example:
+- tracing_gen_ctx() / tracing_gen_ctx_flags() (used before
+  preempt_disable_notrace() and recursion checks) call
+  arch_local_save_flags() and arch_irqs_disabled_flags() in
+  arch/*/include/asm/irqflags.h.
+- trace_test_and_set_recursion() uses current / current_thread_info()
+  before setting current->trace_recursion.
+- is_kernel_text() (called via core_kernel_text() in MIPS
+  prepare_ftrace_return()) calls in_gate_area_no_mm().
 
-> Either way, I'll drop the mmc-hs200-1_8v from v2.
+> > Well, notrace shouldn't need to be part of __always_inline as an inlined
+> > function is never traced ;-)
 > 
->>
->>> +    status = "okay";
->>> +};
->>> +
->>> +&sdmmc {
->>> +    broken-cd;
->>
->> no detect pin?
->>
-> Me and Kevin Zhuang spent some time on it, as I knew you'd ask.
-> I tried to explain it on the cover page:
+> It appears to me that __always_inline doesn't guarantee there is no
+> out-of-line version of the function. There are multiple reasons for this:
+> 1. An __always_inline function can be called via a function pointer, for
+>    example, tcp6_gro_receive.
+> 2. An __always_inline function defined in .c file can be called from another
+>    file, for example, current_obj_cgroup.
 > 
->    The microSD slot uses broken-cd (polling) and no cd-gpios. The
->    socket's card detect is a separate mechanical spring contact, and it's
->    unreliable. The SDMMC_DET_L wiring itself is fine (GPIO0_A4, external
->    100K pull-up, [1] page 24).
-> 
-> Would you rather I added a comment to the DT, or to the DT commit message?
-> 
+> Therefore, I think we still need notrace in __always_inline. 22/22 of v2 here
+> actually includes this change. WDYT?
 
-No need for that now, I was just curious about it.
+Agreed. If that happens, keeping notrace on __always_inline preserves the
+existing guarantee that those helpers stay untraced.
 
-> We've also considered including the cd-gpios + pinctrl _together_ with
-> broken-cd, but that seemed strange (and the driver would ignore cd-gpios
-> if broken-cd is set).
-> 
-> Thanks again for the review,
-> Ricardo
-> 
-> 
+Thank you,
+
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
+
 
 
