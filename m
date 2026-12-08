@@ -2,135 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA75E606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 13:42:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47048606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 13:43:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t7+6oFVV;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=MU/cEXnC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zUSSF2c3;
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=a6Cmv1sM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=84j+MjYFhlNdbDpa6glWDuYcI02t7FugZhjqtDRad/M=; b=t7+6oFVV/1CyN8ht+4SM/91ikE
-	Td/2+3cm6wG1JSv4ePzVtIcc0ucfIF5X+cgzLxE04SoKWzBn7wtyo8xAc6QmsKMcrI6ygkRzeW6FZ
-	votoFshaju15M7lldaWh3knj9PvGgUrwJmrjVOIYQXEgEzaRhS1rB7Tob0qEpw1A9RUDx+0BcA5pr
-	cx6zLTmllSsTDj3obI8Up78Z6kJ+VskzSLc0A1XHFkUh4vHYQTTkzpfFoZLKhptsrlHooWNR796BA
-	MGTdBCBMjvrgmGc+KOZamHg7eEl6vgFtrthE1QfxxNS/HR8ChctZ83Vo7qakvG/qUu1c3bq7x7aQd
-	0K+9HlOg==;
+	bh=IysL/O4PGyT+OWN7jtBcGsdM1MhTo0NVu9IPog10p9A=; b=zUSSF2c3fXBttz2qeCXyQAn/7v
+	24mXv60mCe50MAuPIDu2po5mJFTXR8vB8hguDOpE8/BVEwMv6vul51fj9ILCm3WaRFlmT7iD0yeS2
+	9qNBYFMg3hhdnv9HR+MlbctKgY3KxgkwMBsaBwFjarxd+rZ2v1mc+uGdHB9MdnaLzE1fJW9lJGrin
+	bUP9qAmQ+0Ue79H+EhRGM3Sp8vnF1AHDDI/UWdTjzxTPg6pTb5dtUgGIWN4Mgpj9B5Lpg340qOGjA
+	Yd/LzWmO2fCt842Fhm6xDeHqU1tlrZqdhBhP2poD0KluEHA82uCgj3Ed6eVbi1Ay5lzKqAl0SCLQf
+	I6j9JLCA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xavSD-000000096Vx-19dn;
-	Tue, 08 Dec 2026 13:42:01 +0000
-Received: from mail-francecentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20a::7] helo=PA4PR04CU001.outbound.protection.outlook.com)
+	id 1xavT0-000000096i1-30Ai;
+	Tue, 08 Dec 2026 13:42:50 +0000
+Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xavSA-000000096UI-49Au
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 13:42:00 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SRJiTA5duIcJJ3k/ISDxRMNefBTmlKI7OGLNWZ07FliFoJKaGHxRLBEFFpGPxOz1NPlqk/av6/1MwrPzKEK0y1SO9yuTJkWHt5NCRdQpFhZxJ9wIXsvMvS+SF7oePV4W959Ln7TmaxZmNrOnitogL9U/Rj9Caf2Hm2yjfViU9DxhHXgK/45SCxtrUIqL0AXZ2QRC5j3jiCnfEzdYx1O1a67LEzJ1aTB1WeLiKiUzQ/p6a6ZsffGB1oFsgozMa8tVNmvuNXgz9Qbvm7EBZeZOoYvyvrMlGluzDEE2OydYhwZPmkKHZ11/T4eOWfg/PbtzyLhzoEC2tIVFk/f2AbOkDQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=84j+MjYFhlNdbDpa6glWDuYcI02t7FugZhjqtDRad/M=;
- b=pXu2uz6FD2Jev135sEtTzuYsZ5Vhmb/F987vNBp/tjP1C/ft131M80VXKlP7soRjpeiQpV5F+1lw5BG4sB6AjEK+yPq0Ox+pcvW9nfxmhEN8V4lCGw5ZDxkeQrEIr9rwCr+hLVUi1oGzumT7zmQXGVVtJdXGaYm/XQjkjpQMaiEidS2ZjK0b+B0zZ/YsoRz+e81EXdtn3aoQ/E5a3kFdoO/ypPqJM7bU3TJSWxyLvsW1D2MYAT3Nckj7+vFrsW5u7kH0MgYwWM0g9n2LuSSk/7wSpTPoH/e5kikbiztq+/sNIqTVmPV2i+tbrSTcEk70mwR5+qiXfW0pYQwUsm7kAw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=84j+MjYFhlNdbDpa6glWDuYcI02t7FugZhjqtDRad/M=;
- b=MU/cEXnCGKhz44rg64g5Dp1wPvfxeYgNmsV3YWVlx9pZGO5rv6qFFOfJfTfak9YYeZtBXOp2SFKKBtFOWzXfAfV3dQ16xp1K/gMM1hqGA/Hcp/9Mhah9cIVIa0EjCANy/MhzswnRSw1bo4yJbk7At1w2MjhYUIutmms2aL9ui70u51kMECDhdpPh+EIjPchV2xL4pbKmM2parI7qIuSJzZ/Eb04+r/Y9q4jeVmU0t0EhD6suJX+A5yS5tKgBt/Hcv5OiGzvH2tfMscJ1JpqxRO8OaglrKUWd1/IR16yR5K6w6k6W/lm0L0S/JDZi6wvrcW+2peyXpG5c/6Sr8XsvfA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from AM7PR04MB6902.eurprd04.prod.outlook.com (2603:10a6:20b:107::20)
- by PA1PR04MB10263.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec
- 2026 13:41:50 +0000
-Received: from AM7PR04MB6902.eurprd04.prod.outlook.com
- ([fe80::6d09:9d2a:f8c2:25e6]) by AM7PR04MB6902.eurprd04.prod.outlook.com
- ([fe80::6d09:9d2a:f8c2:25e6%4]) with mapi id 15.21.0709.005; Tue, 8 Dec 2026
- 13:41:49 +0000
-Date: Tue, 8 Dec 2026 15:41:46 +0200
-From: Vladimir Oltean <vladimir.oltean@nxp.com>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: Anthony Pighin <anthony.pighin@nokia.com>, 
-	Madalin Bucur <madalin.bucur@nxp.com>, Claudiu Manoil <claudiu.manoil@nxp.com>, 
-	Camelia Alexandra Groza <camelia.groza@nxp.com>, "linuxppc-dev@lists.ozlabs.org" <linuxppc-dev@lists.ozlabs.org>, 
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "stable@vger.kernel.org" <stable@vger.kernel.org>, 
-	lkml <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before
- enabling QMan and BMan
-Message-ID: <axfUutZFkegEAACs@lxl00025.wbi.nxp.com>
-References: <20261203160158.766599-1-anthony.pighin@nokia.com>
- <AM0PR04MB119140B526AAAD4A5DC387C19EC4B2@AM0PR04MB11914.eurprd04.prod.outlook.com>
- <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
- <1e16caf1-c4ee-4af5-bcf6-5faacd987703@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1e16caf1-c4ee-4af5-bcf6-5faacd987703@kernel.org>
-X-ClientProxiedBy: AS4P195CA0033.EURP195.PROD.OUTLOOK.COM
- (2603:10a6:20b:65a::20) To AM7PR04MB6902.eurprd04.prod.outlook.com
- (2603:10a6:20b:107::20)
+	id 1xavSt-000000096fd-3iIN;
+	Tue, 08 Dec 2026 13:42:49 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=IysL/O4PGyT+OWN7jtBcGsdM1MhTo0NVu9IPog10p9A=; b=a6Cmv1sMHcrQKYJVtS4BgGTxsr
+	PfIIFyXwWly4jIpF+D1fDb77bBFGQDeR4VsL/86cdhO148sNjehYtcAlVOkH4V+o/J1Xa9svjJ9Fe
+	BI3qaZF6E33DLyrFEpJ4Ug6inbdYjRNlsF/kL2thajHbuvwCKJQbbJlmdGWOUnuQECFYoILG9rH0D
+	5cxwAA+fU8AJzcFeoj+7zLQXGtEZXwMmaECDB9owmAopYXHXeTQKaff8et7Jm8UMh5GzPInt8DmLa
+	0uF18QPvZFz+tG69cbt4LbhJDu2LB9q2tyhQOiDKdKvv3dWoSTvpVmjvg25BMf4tWW2WGOUzVM3El
+	imkT/I0g==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: linux-sound@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, Jaroslav Kysela <perex@perex.cz>,
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Takashi Iwai <tiwai@suse.com>, Markus Elfring <Markus.Elfring@web.de>
+Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Christophe Jaillet <christophe.jaillet@wanadoo.fr>,
+ Florian Fainelli <f.fainelli@gmail.com>, Frank Li <Frank.Li@kernel.org>,
+ Michal Simek <michal.simek@amd.com>
+Subject: Re: [PATCH] ASoC: rockchip: pdm: Use devm_clk_get_enabled() in
+ rockchip_pdm_probe()
+Date: Tue, 08 Dec 2026 14:42:39 +0100
+Message-ID: <vqW7ETBQSkOyGBkikYpOuQ@sntech.de>
+In-Reply-To: <01ed94d3-18c9-4c31-bbef-f97b1ae35ced@web.de>
+References: <01ed94d3-18c9-4c31-bbef-f97b1ae35ced@web.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM7PR04MB6902:EE_|PA1PR04MB10263:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 53727ec5-ceca-4ecd-90d8-a3b138c971b3
-request-id: b21ebc64-5b4c-4a46-aab7-08df553102a3
-X-MS-Office365-Filtering-Correlation-Id: b21ebc64-5b4c-4a46-aab7-08df553102a3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|19092799006|10067099003|261022105027099003|56012099006|261102123227099003|261026140227099003|261026121527099003|261022075727099003|261028144727099003|261021135927099003|261021121427099003|22082099003|18002099003|4143699003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: doDXxaUxyAYtKcxWitLsy63BKpanG0BSNQFdEIk75zOijKa8q1qJ6k49W0u4xlt7ayjWs4yBRoWwX4krduhjgr2EcBuVWLQcy53iWo8M/Z63gpV2PjRqljT4Dm4ZxGPXGKvcXNKZeeKvK/0I9G8kbBAgBH95IgMYnvwfJSIScWEoWFsGiuc06C0pw16sMe7OJmEzZmZguJPPahNYl1ysMZSpINU6hPTATn3oGQjZeD/vZ3gPZfYnOYdXM9kpoUIRUgmmigmaz/dt8F2EbVx3T1vvN7Y4Qh4EsNXNNGl1/GIPgNFlGVxNscGyGsdTpDmnvatM/+ocD83EBVs68Zv1OnE9FtQXIBys1U2kPQetNlOpfHV+Bu5A3yAfRYvESvHioZN+BKPY2dQ5lKlxV37/Ab4CmdAo+SerKZcs8PGzZUDvYSK5SLdC9LgjcSTdtZU4uSw1Euc/UIADq4FKy01aUMUItVkq33NZmgBtQR1fOFa4mFokPo+kMotB+0Wiyl0v13nPq7kAmGC5HiuDs9MDWZJM4ji+W5uIEdrr+67b/MGh/TAdcbJOyugIlYvMShazgaSsfvT7Ns9rmhygiECM45BwZKUedSk3onisUYzOygRQrta1p9ADNP26JPLDlV4ZTKqNe6FpTefUiu2E22wF20mCFIPb8lINx4B96lUEPRQ=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(19092799006)(10067099003)(261022105027099003)(56012099006)(261102123227099003)(261026140227099003)(261026121527099003)(261022075727099003)(261028144727099003)(261021135927099003)(261021121427099003)(22082099003)(18002099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?5iUPSOqhKvlsz7rD+3zAxk40BIGELVfCkk+6MS/KQ6ATHswJA6aHojU7vdNI?=
- =?us-ascii?Q?QV5sCBBCLSixTeTqzsT6UGuN74iPDN4Z/pwtj0cr7kUzVzUFud5Tjy5YLP85?=
- =?us-ascii?Q?NaPEHiMN8+NYoJAVkKt3Rl/G6j3hgkzNXbh5qLEaRsSJ0w2AyeFS5v6IwLug?=
- =?us-ascii?Q?pEiUtb9ugnaZulY653kZLeHFLmtMoUqZ40Y1DONeJxy6qX2NN9Qq6zvwyI7/?=
- =?us-ascii?Q?K0WgAwHZw0WZfm2BpfiDCAWWe0EpHzYPVbHAmx+IQ2L3/KhDjdGkNVFP+g+F?=
- =?us-ascii?Q?aiitSMF4tAZgUd99gg8AVZRbMQbumObJEn9I+IXDCkkB4eqfhT4co0HXqLHI?=
- =?us-ascii?Q?/OzykwNH5a2xuUheKwmIM1wfxsDK3KMiAGG4e0JHvjyFkNFkjUi8V/VkfLsV?=
- =?us-ascii?Q?nl+fypZxQT6LqNdNV0RDobRDrt4GIT28p/E6iyvOlWMgbQi5ZCeaS/rmZp+v?=
- =?us-ascii?Q?7/SEQ4qla0kCDq83E8aqagPtfxYPrPwjN4U5XbKCL5VzRh4ZA3Ysvz2bcfBY?=
- =?us-ascii?Q?yj2jKdpN/SxHcztjXUsaDipAaIUZ2bMA7mv8rfhm4txbDcrrJphFIPBinbWv?=
- =?us-ascii?Q?izO5z4zswaLdxjedno7RHK1bvKaMtogUnPDd3V2OLfLaIC78HFvIi7KlukmD?=
- =?us-ascii?Q?Wz6SQ7WvDrHECC1J/n00w+kU1nCHBE0ShK4l14axMfXtw4WJjoHXz10P6ATn?=
- =?us-ascii?Q?guRYM4e9bW0MwOfiDlN8JUqTThZJpwNSaufyFHWtMwVruIzV1xCDl+hczhbc?=
- =?us-ascii?Q?duEp+rl7Q/VALoCP61RBrUt3D1cS8l6RYI3IlUSe/nnTKAP6VWb2cBjedh39?=
- =?us-ascii?Q?CyJ2K9EAJlg7LMCNwPiz5jHUIwODYxkxKgBIjaU0uBAWdIuWuv1yeHxrsvAJ?=
- =?us-ascii?Q?6g5RJ0q1a+r0BNt2YVFd6RGVP+62a/OMVVJijIIacW2pkDmBhAnsKAzh7dut?=
- =?us-ascii?Q?agMIroqgFfWY9cVFgwtOPgaXJP1EVw1OayMnDIC/Yv7AQQb4WtSvUNpD2niS?=
- =?us-ascii?Q?Q1uqEGpzk/V8QEJob/b3wPomHB/ttQCiBNpM797wkUNldkR2POhXo/DiX/T1?=
- =?us-ascii?Q?3CJaQ31whjIq+05ekvePnpv3VvRRB++Ak4Oz0FZ/+sMIoJm/LVSoWuiiTxsG?=
- =?us-ascii?Q?q6TSi+ZyGeB4ezvq+Z3pzJPAX/Svx9xwFt79p7BbOslEwbDIul/w6qK96khl?=
- =?us-ascii?Q?6uxcXIuavl0vgXaGQBUAzUgNFS7QEuJ82ljLqkxv7CBC1wTmWEtvVcCn0EMS?=
- =?us-ascii?Q?Own1zGiRkcCV3oN/KD1SCtF9DYZJQ74fU+++kLHtk2KL3CMV8F3UU+nYtUkq?=
- =?us-ascii?Q?yN9XqE7DL8K2iSRndSkESAzTqOgQ+rDguHEODuwqs/Veqe9aWIyorL/+RAnn?=
- =?us-ascii?Q?X1s74IYlm2pdbOrgEvahbFBIofK/lmSBvUHoe1B5eJAmrsIY97nRsdyXGvyo?=
- =?us-ascii?Q?lBBVvSa4Iw+dBehRyqTnWNxF2J2TgImxFFzvVofxgZZDhiPSxmQ8wHnkvYxb?=
- =?us-ascii?Q?IDXx8gkLZ99+nBf9GlAGUd/4/ierNTo9VMh8c62pVkOBBMUUCZQQda4Z7mrL?=
- =?us-ascii?Q?4n+0pJhqJFhpcJNNcaUxfYcyj3rndOVswcmPgFtYDwInK36pdg0uY3gCgb4w?=
- =?us-ascii?Q?xscCyFJQDh2+thtg99cRp4w9HcTFBjmOGL0MCu2GDiKGGvezCZKU2tokfgui?=
- =?us-ascii?Q?q4vavuqW1sVt3aZcKld29FGNYGi8UwRQdUUXK4d727HXPcqdGcGlJNf/hQPh?=
- =?us-ascii?Q?Zz4+ngOrJw=3D=3D?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b21ebc64-5b4c-4a46-aab7-08df553102a3
-X-MS-Exchange-CrossTenant-AuthSource: AM7PR04MB6902.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 13:41:49.8396
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ngqNSzio/DkNIDyLHqhWKDe4mLbAezxzLWyVH+87Yqy9GVJs/5jLqww6xAeuwzAR8DXIpWFL9e/7fwIWrS4J8g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB10263
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_054159_056437_AE8492F6 
-X-CRM114-Status: GOOD (  20.46  )
-X-Spam-Score: -1.1 (-)
+X-CRM114-CacheID: sfid-20261208_054247_755062_63E4E6DE 
+X-CRM114-Status: UNSURE (   8.37  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -141,81 +72,35 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 08:14:07PM +0100, Christophe Leroy (CS GROUP) wrote:
-> > > > +/*
-> > > > + * QMan and BMan access their private memory without snooping the CPU
-> > > > + * caches, so no line of it may be held in a cache once the hardware is
-> > > > + * given the region.
-> > > > + */
-> > > > +static inline void dpaa_flush_private_mem(void *ptr, size_t size)
-> > > > +{
-> > > > +#if defined(CONFIG_PPC)
-> > > > +     flush_dcache_range((unsigned long)ptr, (unsigned long)ptr + size);
-> > > > +#elif defined(CONFIG_ARM64)
-> > > > +     dcache_clean_inval_poc((unsigned long)ptr, (unsigned long)ptr +
-> > 
-> > Technically here, dcache_clean_poc() is sufficient, correct? Cache flush
-> > is what we need, not necessarily invalidate (there are no subsequent reads).
-> > 
-> > Note that we already have this distinction in the existing dpaa_flush()
-> > and dpaa_invalidate() macros. These are only implemented for PPC, however.
-> > I am not requesting you to reuse these macros on arm64, because that
-> > would create a larger change than the minimal fix for the issue.
-> > But once cache maintenance operations are also implemented on arm64,
-> > dpaa_flush_private_mem() should be replaced by dpaa_flush(), not by
-> > dpaa_invalidate(). And while on PPC they map to the same primitives
-> > (hence the latter being mapped to the former), on arm64 they don't.
-> 
-> On powerpc, shouldn't dpaa_invalidate() call invalidate_dcache_range()
-> instead ?
-> 
-> Christophe
->
+Am Sonntag, 22. November 2026, 14:48:47 Mitteleurop=C3=A4ische Normalzeit s=
+chrieb Markus Elfring:
+> From: Markus Elfring <elfring@users.sourceforge.net>
+> Date: Sun, 22 Nov 2026 14:36:46 +0100
+>=20
+> * Use a devm_clk_get_enabled() call once more instead of keeping duplicate
+>   source code.
+>=20
+> * Omit a clk_disable_unprepare() call on an error handling path
+>   and in the implementation of the function =E2=80=9Crockchip_pdm_remove=
+=E2=80=9D.
+>=20
+> This issue was detected by using the Coccinelle software.
+>=20
+> Signed-off-by: Markus Elfring <elfring@users.sourceforge.net>
 
-Good question. You've made me open some PowerPC manuals and look this up :-/
+Reviewed-by: Heiko Stuebner <heiko@sntech.de>
 
-On PPC we have:
+but needs a respin to account for
+https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git/commit/?h=
+=3Dfor-next&id=3D0b520393790001a1cc82afd2c7e904ec74e46e77
 
-Instruction  Function                   write dirty line to mem?                              invalidate line from cache?    supervisor privileged?
-dcbf         flush_dcache_range()       y                                                     y                              n
-dcbi         invalidate_dcache_range()  only if Memory Coherence Required (WIMGE = 0bx01xx)   y                              y
-dcbst        clean_dcache_range()       y                                                     implementation-defined         n
 
-On e500v2, e500mc, e5500 and e6500, dcbst is implemented identically to dcbf.
-
-On arm64 (A53, A72), we have:
-
-instruction    function                   write dirty line to mem?             invalidate line from cache?    supervisor privileged?
-dc ivac        dcache_inval_poc()         just surrounding areas of range      y                              y (EL1)
-dc cvac        dcache_clean_poc()         y                                    n                              n if SCTLR_EL1.UCI=1
-dc civac       dcache_clean_inval_poc()   y                                    y                              n if SCTLR_EL1.UCI=1
-
-The dpaa_invalidate() and dpaa_flush() helpers are there to help us
-annotate what kind of data cache maintenance operation is conceptually
-required (without a clear 1:1 mapping to assembly). In particular, we
-perform dpaa_invalidate() on those structures where HW is a producer
-and SW is a consumer, and dpaa_flush() where SW is a producer and HW a
-consumer:
-
-                 CPU core
-            read  ^    | write
-                  |    v
-                  Cache
- dpaa_invalidate()^    | dpaa_flush()
-                  |    v
-        QMan/BMan software portal
-
-Note that the lines dpaa_invalidate() touches should by construction
-never be dirty.
-
-In practice, on ppc, flush_dcache_range() maps to dcbf which already
-both flushes and invalidates, so it achieves both dpaa_invalidate() and
-dpaa_flush() behaviours simultaneously. So there's no correctness issue.
 
