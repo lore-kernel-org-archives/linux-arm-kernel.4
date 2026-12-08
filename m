@@ -2,68 +2,145 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D265606A33A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 11:16:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F354A606A338
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 11:26:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vvvOOuBE;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=LrQ8NdQb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pzeFblHM;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bmM7mvoE;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cHNpV1Fq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=o3UXCprvWP9krweOwDPPdhZopFCl1yxMy44m/uICofE=; b=vvvOOuBEhDHhPBM5RfJUEKe8Jt
-	vcfFaJY43MLAFz5I9kfDN4eE00Kde0CKfmeWbbDOoAp5xBKd6zpu3svAKzqYKhcOerecsrVxL9mhh
-	Jtd/ujzedPlat43s+8JAXeF5ZfetsYLCfkzTbmLHHM+/4GLNH31IseoGUt5nzlIdzKeI2CKB/5XXt
-	Y27SIn/G907qYWD+/uf3qF/gscaHCoXhlDe5gVXoPgqg1C+bBOfg3VNnHoyaSINtEzM0imIBFfiCZ
-	x5HoCH6hEnrpUnI/OzlDutJR17ia+ztaAkVIq7WyLbvA6qd0AcjPVu2jIHdB8cRrx7WYd6JQc3yTo
-	vgPbr8MQ==;
+	bh=k113fL22EqaBT0fOmoVBNIjul10ZB8WV5dyRgltnRv4=; b=pzeFblHMEdNQw5fWAT2qUw/F6m
+	ACH11QqArIzIulEWdQwwygmQ9D/uPjJjOHrxrx5oku86oRpzRvtsCguTCIZEGv7so9MZCWoV/87Rp
+	ekUgQPLM2taPxfI8XF1igPYOnheKoOVHn1Go2divIrrwC56gYat0ETrMUi0EJSfHIPGH3eKlYNiyV
+	ivlIGBLPGqeRghBqOKq3mKr6fSeOUkBb+SItLtmEVrZ84N5Vlmw/JHmB41tkWMQGmH9B9s/6OEk9g
+	HwfOcCTKb7GAOXpwfrcbqJ8KMhNAngBnenwltPk454BZVLCQjLiSU8mDMgBDidDqEucfpCM+l8p1x
+	LdDNvmBg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xatBc-00000008qhf-2lII;
-	Tue, 08 Dec 2026 11:16:44 +0000
-Received: from mail-m49198.qiye.163.com ([45.254.49.198])
+	id 1xatKz-00000008rAN-1gVv;
+	Tue, 08 Dec 2026 11:26:25 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xatBZ-00000008qhJ-2qnp
+	id 1xatKw-00000008r9p-2mcc
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 11:16:43 +0000
-Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 702864751;
-	Tue, 8 Dec 2026 19:16:37 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: s.nawrocki@samsung.com,
-	mchehab@kernel.org
-Cc: krzk@kernel.org,
-	peter.griffin@linaro.org,
-	alim.akhtar@samsung.com,
-	sakari.ailus@linux.intel.com,
-	linux-media@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org
-Subject: [PATCH] media: exynos4-is: Get camera clocks before populating child devices
-Date: Tue,  8 Dec 2026 19:16:36 +0800
-Message-Id: <20261208111636.2420985-1-202300460064@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	Tue, 08 Dec 2026 11:26:24 +0000
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8BQ9WF565344
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 8 Dec 2026 11:26:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=k113fL22EqaBT0fOmoVBNIju
+	l10ZB8WV5dyRgltnRv4=; b=bmM7mvoEgRib/KPB9Vkm9So3/X8gizqB/G8KHRqm
+	eJE5XSCuigGSl8Zsvfc/aCGsmFoOW3obb9RvpY9a3j4Si1LisBAxiKoko+ChajAl
+	hmJuxsyTot6zbLOsa1I+Ko93+NqlpTYdugwFVrC5sxhrwNeK5L7ZiIgnq/DlSdmh
+	RmH7MuCtk5GOR2bNV4ZSm7//r3Nw1VlWgf2cJLzjmGrRV+WfNtCOnGgM/IhS6JqQ
+	t8l9uQPu+GIngAJ+oRQK+geaquvVVU6RRsTk2I1ub77xXWRsQ2VckTqygTRFLzKB
+	W9qJhieZq2hEmg6ejx5SRiRCQNQTHGFmwzF7QQXYs3bOSg==
+Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee890n9d-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 11:26:21 +0000 (GMT)
+Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7cc3a482af7so3354588137.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 03:26:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796729181; x=1797333981; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=k113fL22EqaBT0fOmoVBNIjul10ZB8WV5dyRgltnRv4=;
+        b=cHNpV1FqbazrSukuo+6mQ7knOSzxLcrHYclUlN8yxakOYAtbe/ZAgSbT5qPguN0SKc
+         TofUPUSHelLH/Pthqc1FLpGJvbq6YJzJakw/rqaMR+XSss5yXIbWsEOPwZZc3Ta3OYEb
+         9o0rEuMIBUQOMJw9bNM2IQjKKhsx3s00JN6bdXwYzqJwOOyFM1rVSJnUkdsi+ngwnD1O
+         F3bg5nYAqc8N+KKXC/32CRGodVLCNTQ/NY1Vvp+y3bxPN/T7OYb8tB5U9XTePXa6AJtr
+         437a0svCuK0f7lqc13xIA2WRxBeMOS0D+iJANzf/eAgCoPKm8n2gQGaILnI2Dh+dmjTa
+         dnkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796729181; x=1797333981;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=k113fL22EqaBT0fOmoVBNIjul10ZB8WV5dyRgltnRv4=;
+        b=buqXPOzorb1iNR9NVoAswLiX2RJ84gnP5euQHHOEw5Z7wPSOE/O4KuRiRPLK/j0OLI
+         52RtWKvBgk2sYSfi+1rZmMrZiEIShh4krjsq2G1vUjqOShndZv1zCwSj6XjjbQ90H/Cb
+         ygtH7EkOfJ2gtyKYEAuaEOhc9kYA5vrVGs/8PrhBo/pgYuozSMyvQ+IaQC6Y72KCd3VK
+         EjYbbzfzP6iw1UYkhg7KcJKTSClD9jCe5c5AU7iOTbV1LKJwb1OjPH+XQtGh4CQJBjYY
+         bvbCSp3u1x+ZfUc6zOCS5g0GBe5ZZN5egIUSEhv4eNbZ0U9tcJs3XGtdk3PkGDZ2WcQv
+         9RxQ==
+X-Forwarded-Encrypted: i=1; AL+hErEDuOReBKCJzAbP7YtX9pxVtOqq4MX2KdSiXUDFokB/C6YPWtIypKEkLsKUuhHFF7HfBfFPBpSe0O1M8dG+PmjE@lists.infradead.org
+X-Gm-Message-State: AB4q+uFynYlB20isJHj18NO3jUotW7Y0eG3MRkNsCcSVpyeRtafswonB
+	+rCdHauHuwSIZAne7ES9d6bWTz4fXUaGh7qG68IZNHOh5ia2B88WjZONjg1bfD85/SdsdleA9yN
+	VAkqydIdjA05wsiNBVmDkYjOKrjmaaYVUfiM0KfZEmPoKxI19fcsOZVZWe7MJSxqTAXT9wSz7JT
+	CgmQ==
+X-Gm-Gg: AZFdTZeUbi7uQTrFCemQlgLTW68eGTRipn/PLI6rHXeoW3iFGwRcBf4np04+4Y9zJ83
+	O69PCTFfsgA8pHnfT7Xsz0zrk4zQLbneA7PxxzyLLEFyXO5SloDxicckcEJLuP8ah0jvBHJsJZ3
+	8UEMEdwTPY0yy8OosrLmIu8KCKM288c9PvStmgADjDvZ24X2uzBosQMUj2M3FV1/1grjUq4d9RS
+	9Cz/IA+9cTMUYjvWn0qnQnkzdis1kiraxCpU8P/Sk85p9ye7ccuywCuA48NXxmguKf2+SoUma5V
+	gUHcIOX5Pq8u3XqGcC55QrD9R+8pMO1pkd7KMryT30q+ML4nHKCCMZbXEDkB8GHWjMPuk7XmG45
+	urAN1IdbwZG9aHE+BZV5hbgScjIg1j+idJNiYYH8aG3Ho5rbhJ6cxtoFi1O6/Tw==
+X-Received: by 2002:a67:ee4e:0:b0:7db:e29:cec4 with SMTP id ada2fe7eead31-7db0e29d5a1mr5339752137.12.1796729180747;
+        Tue, 08 Dec 2026 03:26:20 -0800 (PST)
+X-Received: by 2002:a67:ee4e:0:b0:7db:e29:cec4 with SMTP id ada2fe7eead31-7db0e29d5a1mr5339726137.12.1796729180046;
+        Tue, 08 Dec 2026 03:26:20 -0800 (PST)
+Received: from oss.qualcomm.com ([82.77.161.26])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174ef2372sm31742835f8f.59.2026.12.08.03.26.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 03:26:19 -0800 (PST)
+Date: Tue, 8 Dec 2026 13:26:18 +0200
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+To: Yiwei Lin <s921975628@gmail.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+        Sascha Hauer <s.hauer@pengutronix.de>,
+        Pengutronix Kernel Team <kernel@pengutronix.de>,
+        Fabio Estevam <festevam@gmail.com>, linux-pm@vger.kernel.org,
+        imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] pmdomain: imx: imx8m-blk-ctrl: Fix runtime PM usage
+ counter leak
+Message-ID: <vxp53xc3ic6qlpf3juanrm4cq2wznzs77jcuebiu4i3txakv3g@q4fyj3efy7wv>
+References: <20261207171927.59379-1-s921975628@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2555eab8c03a2kunm5835a67c12ce17
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGkpDVkJLSx8ZT01ITh5OSFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=LrQ8NdQbW2CelrtqpVpiH838JS+C4euKYfaSBN0ovRtn/Pki1YKb4A/5ec9/de6cRQP9K2NQkoCtQQMVFsmeVMC4965MF+M5d/MVqGEaQRGxZlq0gKCnIWes8U2CWYbUN6Ah/FKp75f8RoPPpzUnYnV2/LjAPxXmJEqHlEon+HY=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=o3UXCprvWP9krweOwDPPdhZopFCl1yxMy44m/uICofE=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207171927.59379-1-s921975628@gmail.com>
+X-Proofpoint-GUID: 5u0UHJm_JxPj32hbKVHXEynnl9w3zRC4
+X-Proofpoint-ORIG-GUID: 5u0UHJm_JxPj32hbKVHXEynnl9w3zRC4
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzOCBTYWx0ZWRfX2YcKT6NdPRNW
+ m4gfEvQ/L2klhvQeB26EdgLN+X069kTN3ug3lJwn34Qz0DrWjZ96I4BMbtwwO03lgpF46XVjc/w
+ lTxg0344drjnxUasCzHkxYW7nbGtEM/PemoGdmls9YJ2vd6HFGT97gT9aTufBdKZuUrwHZ8+dSZ
+ cd8GhKqr5zLPkh3iw9Gc4KsYddLEpuq4G5xnekr5hAlmPhdP5ounpk2cRnUIt4TG0lzTugdExgV
+ gc8PucDJlFAuIryFX/o+36Uhd95ozd+z3NGzZQGmx4wRAjW644R9FUqr4WLHHXRLMJKlfZHLp1r
+ NHTYLGgvwP5ofSak+UKUpaHt8z3Kb9Xf3o5kQLxdBstq6W/aAkS1tE/HFnMO8lLUdHHoGz2IsLq
+ 5fVsqP13HQUAKm3UO1qCeFgdZG2imG0iph2kaxKpzCddatIYIVNpHUolSNSnkn/LSmLlLJbf5cX
+ SIhBDSZNfeU25jVOn6w==
+X-Authority-Analysis: v=2.4 cv=KIvPn1Fo c=1 sm=1 tr=0 ts=6b17e95d cx=c_pps
+ a=P2rfLEam3zuxRRdjJWA2cw==:117 a=SpMlU7X97J/MInrigadoqw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=-Av990TKnvS0KlA1dWQA:9 a=CjuIK1q_8ugA:10
+ a=ODZdjJIeia2B_SHc_B0f:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzOCBTYWx0ZWRfX+blDESQ1qqdM
+ jfYwLB3QdqjURTwsn7gWMFT+ZOA9DLRh8C+uxp8t0/A8plzvlDbX8SgogKRGi7Q1mYTJeTg5rbN
+ OAeW/U8OZ+Yqv+P3Vd5x9QhwGaLqna4=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_01,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 adultscore=0 bulkscore=0 suspectscore=0 spamscore=0
+ lowpriorityscore=0 malwarescore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612080038
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_031642_181598_805FBC7B 
-X-CRM114-Status: UNSURE (   9.54  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261208_032622_886204_FF2236B4 
+X-CRM114-Status: GOOD (  10.67  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,56 +151,19 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FROM_LOCAL_DIGITS,
-	FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-fimc_md_probe() creates the camera platform devices before looking up
-the camera clocks. If the clock lookup fails, probe returns with the
-children still registered.
+On 26-12-08 01:19:26, Yiwei Lin wrote:
+> pm_runtime_get_sync() increments the usage counter even when it fails,
+> and the error path here does not drop it. Use pm_runtime_resume_and_get()
+> instead, which leaves the counter unchanged on failure.
+> 
+> Signed-off-by: Yiwei Lin <s921975628@gmail.com>
 
-Populate the children after acquiring the clocks, just before
-registering their media entities. The clocks come from the SoC clock
-controller and can be acquired before the camera children exist.
-
-This issue was found by our static analysis tool under development.
-
-Fixes: 7d3b26da468d ("media: samsung: exynos4-is: drop simple-bus from compatibles")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
----
- drivers/media/platform/samsung/exynos4-is/media-dev.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/media/platform/samsung/exynos4-is/media-dev.c b/drivers/media/platform/samsung/exynos4-is/media-dev.c
-index bc7087eb761a..729aba168b5a 100644
---- a/drivers/media/platform/samsung/exynos4-is/media-dev.c
-+++ b/drivers/media/platform/samsung/exynos4-is/media-dev.c
-@@ -1430,10 +1430,6 @@ static int fimc_md_probe(struct platform_device *pdev)
- 	if (!fmd)
- 		return -ENOMEM;
- 
--	ret = of_platform_populate(dev->of_node, NULL, NULL, dev);
--	if (ret < 0)
--		return -ENOMEM;
--
- 	spin_lock_init(&fmd->slock);
- 	INIT_LIST_HEAD(&fmd->pipelines);
- 	fmd->pdev = pdev;
-@@ -1471,6 +1467,10 @@ static int fimc_md_probe(struct platform_device *pdev)
- 
- 	v4l2_async_nf_init(&fmd->subdev_notifier, &fmd->v4l2_dev);
- 
-+	ret = of_platform_populate(dev->of_node, NULL, NULL, dev);
-+	if (ret < 0)
-+		goto err_clk;
-+
- 	ret = fimc_md_register_platform_entities(fmd, dev->of_node);
- 	if (ret)
- 		goto err_clk;
-
-base-commit: e7aa57247700733e52a8e2e4dee6a52c2a76de02
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
 
