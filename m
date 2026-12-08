@@ -2,73 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C856E606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 08:46:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B538606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 08:55:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GBsAD5EF;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eVVGEvoN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DRA3XP7L;
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=l6xDgNbC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=PPpmaDFfcUh2+HlrARq35jaC4r/IdORcVEy7KziGolg=; b=GBsAD5EFWisKwJ
-	vKa6PsQlEBVvTvOf9ANsi6omPE3rT2O0dxZIi34M/fBmgHXcT1oPQW3bH8PJWFEQFEbGU21cPZ3iG
-	xsQoXY9zQWw2J9stCpAZ571PKnUF9nK6W6KxYASxWYpK0V6QoIJUb6cG3fvJeRwN0BuVarMfI/LKc
-	VLtJjcQcRzi1J8wzxk+NTvRWqJts/dqMfGp/NWq8PiyFfbsgc4UpcuZxqVKQOVNqylnS8dVAqvR+x
-	vrgCMqKTykwHiIjTuhlXPkTswz5sA5xKNVq2aDdNxdDt3TRa+/bMomOaK6ZUoJwBuMRgj2YwcqqTr
-	7Ewde5lkfJstIFmueMyA==;
+	List-Owner; bh=TEDABAXsb3MpQYsgw1N3Ett33CSXYR/ESrt7NvjWA1w=; b=DRA3XP7L3G/YEi
+	WSPkjpqDGk3SO3JqYyOtwTh8b5EyJJfcJLNMS52H9A6GIkBGlF3fIhx3KT4P0bjcmGQpZTcKzIqDJ
+	gPzObak/n9z+V8jQrK7gMo0caxEnvHWGZr19HAhtIjpqMjbVuw5JXjXxUTvfSOV2arqGauON6Mjb+
+	2+CpNOTeMkWRtr5VnmeGqHrdWYvuINRlhfSAxHrzjKqixZ3dOgu4pokcyaF1E4wPPRRxTE/g3Z5CQ
+	brRVciPtYqzYBDE4NIt6Pey3S9o2fiiSLlt/l7jHyyULjX+L257L1GF87hIWBX+By1IqC8WOyXzNP
+	M/fLhHPa6pQccfbQ621A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaqqZ-00000008Y8F-1hYg;
-	Tue, 08 Dec 2026 08:46:51 +0000
-Received: from out-54.mta0.migadu.com ([2001:41d0:1004:224b::36] helo=mta0.migadu.com)
+	id 1xaqz5-00000008YxK-0KA1;
+	Tue, 08 Dec 2026 08:55:39 +0000
+Received: from mail-yx1-xb135.google.com ([2607:f8b0:4864:20::b135])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaqqF-00000008Y2R-3Swn
+	id 1xaqz1-00000008Yv7-08FC
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 08:46:36 +0000
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=k14QExqC0QH6QkXHM1MLEeIARGhlNtWM5ID+3eQ6kJQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796719589; v=1; x=1797324389;
- b=eVVGEvoNyhNSZqMlcqw/NP5z38Dn4PAxnqkfzOrjHC8KxITdP9jxfOvCUnuLnPgtQXVOXzkX
- 3ExtCYQ/xsdAiOoBVW4KStaOL2D248GulqKXYaicyLb65mpHI4ltS3hEbL2jLEzczOgEePt3j+m
- sCAHh9WWdPPt9LQG8K5g7Pls=
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 466a2e45614013ad;
-	Tue, 08 Dec 2026 08:46:29 +0000
-X-Mizu-Trace-ID: 466a2e45614013ad
-X-Migadu-Flow: FLOW_OUT
-From: Fuad Tabba <fuad.tabba@linux.dev>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Fuad Tabba <tabba@google.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 4/4] KVM: arm64: Use the VM's ID_AA64PFR0_EL1 to check if AArch32 is allowed
-Date: Tue,  8 Dec 2026 08:46:18 +0000
-Message-ID: <20261208084618.2006915-5-fuad.tabba@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261208084618.2006915-1-fuad.tabba@linux.dev>
-References: <20261208084618.2006915-1-fuad.tabba@linux.dev>
+	Tue, 08 Dec 2026 08:55:36 +0000
+Received: by mail-yx1-xb135.google.com with SMTP id 956f58d0204a3-67db5e13b0cso4131724d50.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 00:55:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796720131; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ntY8C50nR777+8jyFI1RKJ2gN2Reo8m/7OLQAZals40nyuxIZkV9rE/r0xkq3ZD1+n
+         tRx9+17/q05p1ojpL1TJHJQnf/Qn9yE6jLOYfByG4A3UIOY9p07ZhyBk8bJRtvzjOHnw
+         iuVFj3VVm5KVdY+q07Un8QbFPk+wFTGgGxpB+YoYzUdfnlVyTeR6AByTuHijhOPHp4a9
+         HJ6ICYpzO3rCxl2R+T4SwLb//F3kB74s8GCBPfbasqYANKR43i/W6hw0dqW7NTxrlCc1
+         Z6JSWCSSY0jt6LAnOO9ed47iV5Zm8sQSKDqdGtuybeZZ8PIiAfWB1jlfnv83R24dLklP
+         Oqdg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=TEDABAXsb3MpQYsgw1N3Ett33CSXYR/ESrt7NvjWA1w=;
+        fh=b5Xgc9qoKIxVMpMZiA/sW8P8ZD4QpTdkqSTFcnpr1wo=;
+        b=sPqXXyL2kmtCdlMH1rRuXOimnNiTIE4cMg0tx+NGQEW5qteQQ1dDDOCEB0jy6ZiZdC
+         s6x7y1PF1Umb/LZ5nAzWe1teO9EswkjApY491+IW2FqXzfzXlmv0tHU+/it22vVOjdTT
+         6JCacZAckwRArAWUt3yF81hBEoOEQsErpAfS+4v+rZldgjVIWRBvZfJgEqW2bYyZSJsm
+         U5AOgQ05fduZzzDbUhvy6M4nixize7drSpevkCEtUr1uYYG2Rsr0pivuRTv9rMI12Lbp
+         x94Lhg4+Ewl08/G0FFk8XXpRNrSeJY7pIvzV6h7ZkHL21ffcP70BJXsu6fsJpb/CC+Qs
+         jJDQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796720131; x=1797324931; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TEDABAXsb3MpQYsgw1N3Ett33CSXYR/ESrt7NvjWA1w=;
+        b=l6xDgNbCkRJUA3Q0OzFNUntAfqKjZF0X1HWfn5gZTHzbJEy6hhf9Fb7wUgbPDZtEwb
+         98NXqKnE3wew9Cy/1LLh0gXhm3CRCsqsM5c8Ck8ye7sK4ODNJguRZJqDjJJaADQpk2b2
+         1V1s8ZxSUjg041+ACukgLI6yEpslEDGKzCLWU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796720131; x=1797324931;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TEDABAXsb3MpQYsgw1N3Ett33CSXYR/ESrt7NvjWA1w=;
+        b=SxNmlm/P9KZzjwWL9GhkZGrg4XkLqu7LE/TfqDl0GjcBijiSVEIqeHSUhIYUMO2+Tb
+         5d8eNOpwMwx6B+gSE6BPWk/E3Zj3gmNytG1uSea/SDbRJd3ic2hYI+EDjwrMtemzs7iT
+         V2Cvx4GJrLmkflFLQ3kCWcMUSZYf5dtdPGlHci2qtWtQzBPAjj8VRuC1l/MNOaEtbvl0
+         5oXm6DtkGLfWaD0Dcgzt8GI7AjUae93xhfBVCzRJ/fh1nQZTaU/c7yfb6CJSXAhrNs6e
+         e+yYq/00q/Tpym5cwE5KTMH6QTKabtssUPeMhTnQ6kdN3YoG/VNy+DLVBEqyYS4mLxW2
+         RMwA==
+X-Forwarded-Encrypted: i=1; AL+hErGbtNwFhtL7U/ZYJLvwXjgCXPEKdXF2OZr/TFSvvQo3x3x2rcn6a/DviSYFpbdtv47YPMtAOH/Oazvqe8VuSf5f@lists.infradead.org
+X-Gm-Message-State: AB4q+uG0CB88B/UPJ7jiXNVV3jWDu593GmwoBV6WpE5KAJ/ztJuf6OH4
+	FfOYbUHPwajKXdF2ZZqM4lR9lOtzR9YWkU4++kH2kGsENaXYHtqOPxxCod2WNGbZcvP37XjTOz/
+	1bT9uBZmsLRTiZTZgeanX7xgd2zV+2Dxu/jUzN8Kb
+X-Gm-Gg: AZFdTZcAA7znYc2KHDGm7tfLEKtSM9y9dw4r5KHVZAqYQFr7B91pgHa8qdMZDzq0SHE
+	xqqrF5ccHMhOGvpqTiiTJ4rTzt1dbVE0wZvX+5D5kI5lOiwckuKoBdmJHTVT8UiQKD9kT8DVL8L
+	6I1M3Sl99odiHbpLpPahaIER2kKaehovgb/rly+os6CqYuVV9w5KME97j8CcTIBuvAy9yx6t5uO
+	hVkD26V/Bj9Zirtcibv/ZojBDPKpuLPby9xIQqehU1Q5XD70eONUvF6wfsDC1RR7jgGhGwNcwr8
+	0hCIGJ+W/aJ3V0qlQ0m1LY3NsDuvEt+HLd/l7QphYKvX8Cd4IBIT8ksuEDYg1yGa8hi2kD8S0co
+	78MSwC5JA6HZqNYFyXji5ZUlvO5BsjQaGr+IJvQ==
+X-Received: by 2002:a05:690e:144b:b0:67d:bbf9:11d6 with SMTP id
+ 956f58d0204a3-67f7241ca97mr5192095d50.60.1796720130851; Tue, 08 Dec 2026
+ 00:55:30 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261123072951.2239442-1-wenst@chromium.org>
+In-Reply-To: <20261123072951.2239442-1-wenst@chromium.org>
+From: Chen-Yu Tsai <wenst@chromium.org>
+Date: Tue, 8 Dec 2026 17:55:20 +0900
+X-Gm-Features: Aa3M54q_QuGNNzVMpoYRvTGb9DEhXBc5Wj1TVmmU2aZUdQrj-wdIJMQE3jVoJpk
+Message-ID: <CAGXv+5H+RP6Q5p_e_eReLnqE54m_e0Zsw0sG5OrP7=YqRvp6=A@mail.gmail.com>
+Subject: Re: [PATCH RESEND] drm/exynos/gem: Drop extra "0x" prefix in front of
+ "%pad" format
+To: Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
+	Kyungmin Park <kyungmin.park@samsung.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
+	linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, Peter Griffin <peter.griffin@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_004633_588848_AEC314C4 
-X-CRM114-Status: GOOD (  17.09  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261208_005535_135025_5F65AA8E 
+X-CRM114-Status: GOOD (  15.88  )
+X-Spam-Score: -2.9 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,74 +118,51 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the host catches a guest in AArch32, it kills the VM only if the
-VM has NV, or on an asymmetric 32-bit system. A protected guest isn't
-allowed AArch32 either, but the host doesn't kill its VM. EL2 fails the
-run, and the next KVM_RUN runs the guest again.
+Inki,
 
-Replace the NV test with a test of the VM's ID_AA64PFR0_EL1, which
-doesn't have AArch32 at EL0 for a VM with NV or for a protected VM. If
-a VMM removes AArch32 from the register, its VM is now also killed when
-the guest runs AArch32 code at EL0.
+Ping?
 
-EL2 clears VCPU_INITIALIZED on its copy of the vCPU when it fails the
-run, but never reads the flag. Remove the clear.
-
-Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
----
- arch/arm64/kvm/arm.c             |  2 +-
- arch/arm64/kvm/hyp/nvhe/switch.c | 11 +++--------
- 2 files changed, 4 insertions(+), 9 deletions(-)
-
-diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index 3121434684d07..1cde977074fc3 100644
---- a/arch/arm64/kvm/arm.c
-+++ b/arch/arm64/kvm/arm.c
-@@ -1325,7 +1325,7 @@ static bool vcpu_mode_is_bad_32bit(struct kvm_vcpu *vcpu)
- 	if (likely(!vcpu_mode_is_32bit(vcpu)))
- 		return false;
- 
--	if (vcpu_has_nv(vcpu))
-+	if (!kvm_has_feat(vcpu->kvm, ID_AA64PFR0_EL1, EL0, AARCH32))
- 		return true;
- 
- 	return !kvm_supports_32bit_el0();
-diff --git a/arch/arm64/kvm/hyp/nvhe/switch.c b/arch/arm64/kvm/hyp/nvhe/switch.c
-index 89fb9dd351ad5..7c11e9efb4bed 100644
---- a/arch/arm64/kvm/hyp/nvhe/switch.c
-+++ b/arch/arm64/kvm/hyp/nvhe/switch.c
-@@ -255,19 +255,14 @@ static inline bool fixup_guest_exit(struct kvm_vcpu *vcpu, u64 *exit_code)
- 	 * AArch32.  The ARMv8 architecture does not give the hypervisor a
- 	 * mechanism to prevent a guest from dropping to AArch32 EL0 if
- 	 * implemented by the CPU. If the hypervisor spots a guest in such a
--	 * state ensure it is handled, and don't trust the host to spot or fix
--	 * it.  The check below is based on the one in
--	 * kvm_arch_vcpu_ioctl_run().
-+	 * state ensure it's handled, and don't trust the host to spot it.
-+	 * The check below is based on the one in kvm_arch_vcpu_ioctl_run().
- 	 */
- 	if (unlikely(vcpu_is_protected(vcpu) && vcpu_mode_is_32bit(vcpu))) {
- 		/*
- 		 * As we have caught the guest red-handed, decide that it isn't
--		 * fit for purpose anymore by making the vcpu invalid. The VMM
--		 * can try and fix it by re-initializing the vcpu with
--		 * KVM_ARM_VCPU_INIT, however, this is likely not possible for
--		 * protected VMs.
-+		 * fit for purpose anymore.
- 		 */
--		vcpu_clear_flag(vcpu, VCPU_INITIALIZED);
- 		*exit_code &= BIT(ARM_EXIT_WITH_SERROR_BIT);
- 		*exit_code |= ARM_EXCEPTION_IL;
- 	}
--- 
-2.47.3
-
+On Mon, Nov 23, 2026 at 4:29=E2=80=AFPM Chen-Yu Tsai <wenst@chromium.org> w=
+rote:
+>
+> The recent size_t format string fix for exynos DRM driver left the "0x"
+> prefix in front of "%pad" format around. Since the pointer format output
+> already provides "0x" prefix, this ends up adding an extra prefix.
+>
+> Drop the redundant "0x" prefix".
+>
+> Fixes: 3470274dca48 ("drm/exynos: fix size_t format string")
+> Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
+> Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
+> ---
+>  drivers/gpu/drm/exynos/exynos_drm_gem.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/drivers/gpu/drm/exynos/exynos_drm_gem.c b/drivers/gpu/drm/ex=
+ynos/exynos_drm_gem.c
+> index 0208c9259572..acb8def747de 100644
+> --- a/drivers/gpu/drm/exynos/exynos_drm_gem.c
+> +++ b/drivers/gpu/drm/exynos/exynos_drm_gem.c
+> @@ -80,7 +80,7 @@ static void exynos_drm_free_buf(struct exynos_drm_gem *=
+exynos_gem)
+>                 return;
+>         }
+>
+> -       DRM_DEV_DEBUG_KMS(dev->dev, "dma_addr(0x%pad), size(0x%zx)\n",
+> +       DRM_DEV_DEBUG_KMS(dev->dev, "dma_addr(%pad), size(0x%zx)\n",
+>                           &exynos_gem->dma_addr, exynos_gem->base.size);
+>
+>         dma_free_attrs(drm_dev_dma_dev(dev), exynos_gem->base.size, exyno=
+s_gem->cookie,
+> --
+> 2.56.1.831.g720f3f5937-goog
+>
 
