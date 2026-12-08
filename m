@@ -2,65 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7590606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 19:17:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37869606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 19:20:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=r2PTPVOx;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ld9IVzOj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J5kta9jQ;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WnoW05ka
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=r6x2Ol+kfCLGitWJR8eN8+k3T20yrasWJ90lGGiS16U=; b=r2PTPVOxgHxeUW
-	eXEX7ghLomgQflm/IDiTNTIbxEV5mYdICiaids4+DezU8J0H9iOi4E0UnP1tns0WjsAa9br3/icYv
-	ObLqyms6YYUWiCYR8IQ7S7mv4vBjzJBBU7HmLDRoVnthEm5FQ75lQltHpXUyA42FGvj1mbP6DsBY6
-	a2LqnRRkksZyUM1kzVbCNODtX79HMgzUw4RnyMGLKxlIQSB48JwJxyaUapZ0Xmi82hD/VYmeXfZYV
-	1Kx77Y7WM00MXnGTnbkHm5TJjOIgJ5SBHwWMozMuvK1274vpk5hSDSBPiMvQtrw6e2v/XjxMwlBz9
-	vFdKX0DxIa3o7rWwxvJw==;
+	List-Owner; bh=CHOavRBWqMv4XgetpcRnWlEI+Z0ulPhNZuTzM6BHF3U=; b=J5kta9jQqfk9CC
+	aHEC9aPINVBa8LHR545hMfRqCgUHBHh0adus+gBlPmLu68qFAVimBG8U8jgUPIFPCMbN3efyph4BX
+	e1UDKJE+kvTbvkp/2wSOw++5dqrFsScLKjOMtYbdetMNRooHF1EZev0Pf041yaHvmCuACvbmU2V6k
+	+vwFZoJ08qkUL2UKEY2QwZWbZUdvBfEIqmVGwV1ofgFKINIJ/r9+K3NpyFbNLYXiLK5gXzUGNqchn
+	5xYnyZxkRtyGqXDXA3Lr6R9TkdO+ajDnaOBHjtQAYLrdUjU/nWevSQXeWRfmSFyHrc5uS2OrvX6lV
+	t1SmO7ttI7qVDKUuUA7A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb0gb-0000000A76E-1k3g;
-	Tue, 08 Dec 2026 19:17:13 +0000
+	id 1xb0k3-0000000A7G7-3z4P;
+	Tue, 08 Dec 2026 19:20:47 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb0gZ-0000000A75k-0WYl
+	id 1xb0k2-0000000A7Fi-07A8
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 19:17:12 +0000
+	Tue, 08 Dec 2026 19:20:47 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 696ED1476;
-	Tue,  8 Dec 2026 11:17:05 -0800 (PST)
-Received: from [10.211.55.3] (unknown [10.57.91.218])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C03823F632;
-	Tue,  8 Dec 2026 11:17:06 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 44E4C1476;
+	Tue,  8 Dec 2026 11:20:42 -0800 (PST)
+Received: from [10.57.32.231] (unknown [10.57.32.231])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D16FB3F632;
+	Tue,  8 Dec 2026 11:20:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796757428; bh=OIdlUaIJXDtNs1MvfiwL6SIh3sF+GjuO1APK28EwGZM=;
+	t=1796757645; bh=Q7rsy71rFSosHaEj/o9bYJ1DJ+UekfwCKuwgg4IwYw8=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Ld9IVzOj/2u/tSF2ba4XbRDDNQ2EvMqCHyK+N05F2mTxpGbTE+V/lin8ZH66mxrw7
-	 VlVpn5sLz3XlqaFHEH7c4A/TM67H+91cXJFfyVzYeoXhN5Y9nKJOhIToJ3zZjhAfkC
-	 1dqXRRQE7bty+8y/9qfExN6tEOhM9rLMcUb8tif0=
-Message-ID: <1e8be796-6648-4e57-aab3-79f8bb680ad3@arm.com>
-Date: Tue, 8 Dec 2026 19:17:05 +0000
+	b=WnoW05kak/Y2G1FJWe5irxURkIaNAHHEMVlgNcRrIXRtcF5H30BrNGi7E7i1BIC6E
+	 eW450A2xO7J2Sjey4kPyHFFxvKyMmVXWugv8GYNDOWK2T3SKuU4c8B3mfaLDBa9hsI
+	 1WF6sArVq+Xl2Uc9zOMzeRg1a9VUFn8dmKmOcbfA=
+Message-ID: <d299db24-c140-45e8-b712-700be8ef2324@arm.com>
+Date: Tue, 8 Dec 2026 19:20:41 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Thunderbird Daily
-Subject: Re: [PATCH] arm_mpam: make the mon_sel_lock guard return -EIO
-To: Reinette Chatre <reinette.chatre@intel.com>,
- Ping Li <leeonion.muyu@gmail.com>, james.morse@arm.com
-Cc: sashal@kernel.org, andre.przywara@arm.com, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, fenghuay@nvidia.com
-References: <20261022062335.758832-1-leeonion.muyu@gmail.com>
- <2f70c83c-b009-4c55-a021-c0a31ef02057@arm.com>
- <d9f19728-ead1-4fb0-bfab-4c775c2c5409@intel.com>
-Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <d9f19728-ead1-4fb0-bfab-4c775c2c5409@intel.com>
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v19 4/8] qcom-tgu: Add signal priority support
+Content-Language: en-GB
+To: Songwei Chai <songwei.chai@oss.qualcomm.com>, andersson@kernel.org,
+ alexander.shishkin@linux.intel.com, mike.leach@linaro.org,
+ konrad.dybcio@oss.qualcomm.com, james.clark@arm.com, krzk+dt@kernel.org,
+ conor+dt@kernel.org
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-arm-msm@vger.kernel.org, coresight@lists.linaro.org,
+ devicetree@vger.kernel.org, gregkh@linuxfoundation.org,
+ songchai@qti.qualcomm.com, Jie Gan <jie.gan@oss.qualcomm.com>
+References: <20261117073305.3854951-1-songwei.chai@oss.qualcomm.com>
+ <20261117073305.3854951-5-songwei.chai@oss.qualcomm.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <20261117073305.3854951-5-songwei.chai@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_111711_237213_1EB77C26 
-X-CRM114-Status: GOOD (  20.87  )
+X-CRM114-CacheID: sfid-20261208_112046_151075_BC933523 
+X-CRM114-Status: GOOD (  14.61  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -72,68 +75,80 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Reinette,
-
-Thanks for taking a look. Apologies for adding the extra resctrl context so late.
-
-On 08/12/2026 17:45, Reinette Chatre wrote:
-> Hi Ben,
+On 17/11/2026 07:33, Songwei Chai wrote:
+> Like circuit of a Logic analyzer, in TGU, the requirement could be
+> configured in each step and the trigger will be created once the
+> requirements are met. Add priority functionality here to sort the
+> signals into different priorities. The signal which is wanted could
+> be configured in each step's priority node, the larger number means
+> the higher priority and the signal with higher priority will be sensed
+> more preferentially.
 > 
-> On 12/8/26 8:52 AM, Ben Horgan wrote:
->> Hi Ping,
->>
->> On 22/10/2026 07:23, Ping Li wrote:
->>> The mon_sel_lock guard class reports -EBUSY when the lock cannot be
->>> taken, but every other failure path of mpam_mon_sel_lock() returns
->>> -EIO.
->>>
->>> Encode the error with ERR_PTR(-EIO) in the guard class, so that
->>> ACQUIRE_ERR() reports -EIO as well.
->>>
->>> Suggested-by: Ben Horgan <ben.horgan@arm.com>
->>> Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
->>
->> I've passed this patch on to the arm64 maintainers and asked them to pick it up. [1] I've reworded
->> the commit message to include a possible user visible effect where resctrl treats unknown errors as
->> success on monitor read.
+> Reviewed-by: Jie Gan <jie.gan@oss.qualcomm.com>
+> Signed-off-by: Songwei Chai <songwei.chai@oss.qualcomm.com>
+> ---
+>   .../ABI/testing/sysfs-bus-amba-devices-tgu    |   7 +
+>   drivers/hwtracing/qcom/tgu.c                  | 211 ++++++++++++++++++
+>   drivers/hwtracing/qcom/tgu.h                  |  79 +++++++
+>   3 files changed, 297 insertions(+)
 > 
-> EBUSY sounds like a temporary failure. rdtgroup_mondata_show() translates EIO as
-> "Error" that indicates a permanent failure while it translates EINVAL to "Unavailable"
-> that indicates something that can recover. 
+> diff --git a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+> index 798a0e51e27a..3be0b912c937 100644
+> --- a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+> +++ b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+> @@ -7,3 +7,10 @@ Description:
+>   		Accepts only one of the 2 values -  0 or 1.
+>   		0 : disable TGU.
+>   		1 : enable TGU.
 
-The mon_sel_lock can only fail to be taken if the MPAM-Fb interface is being used and the call is in a non-preemptible
-context. This should never happen in the existing code but the error is returned to be defensive against the callers
-being changed or a new interface to MPAM being added. There was previously some consideration of using a perf interface
-which would likely fail the check.
+...
 
-Given this do you still think a error other than -EIO should be returned for mon_sel_lock failure? If this is thought of
-as being called from an invalid context then -EINVAL makes sense but if its thought of as broken code maybe -EIO is ok.
+>   
+> +#define tgu_dataset_rw(name, step_index, priority, reg_num)              \
+> +	(&((struct tgu_attribute[]){ {                                   \
+> +		__ATTR(name, 0644, tgu_dataset_show, tgu_dataset_store), \
+> +		step_index,                                              \
+> +		priority,                                                \
+> +		reg_num,                                                 \
+> +	} })[0].attr.attr)
+> +
+> +#define STEP_PRIORITY(step_index, reg_num, priority)              \
+> +	tgu_dataset_rw(reg##reg_num, step_index, priority, reg_num)
+> +
+> +#define STEP_PRIORITY_LIST(step_index, priority) \
+ > +	{STEP_PRIORITY(step_index, 0, priority), \
 
-What do you think? If you want to go with -EIO but if you want to go with another error code or think this needs more
-discussion then I'll ask Will to drop this patch for the moment.
+nit:
+
+	(struct attribute*[]) {				\
+	 STEP_PRIORITY(step_index, 0, priority), 	\
+
+> +	 STEP_PRIORITY(step_index, 1, priority),  \
+> +	 STEP_PRIORITY(step_index, 2, priority),	 \
+
+...
+
+> +	 NULL                   \
+> +	}
+> +
+> +#define PRIORITY_ATTRIBUTE_GROUP_INIT(step, priority)\
+> +	(&(const struct attribute_group){\
+> +		.attrs = (struct attribute*[])STEP_PRIORITY_LIST(step, priority),\
+
+and:
+		.attrs = STEP_PRIORITY_LIST(step, priority),	\
 
 
-If EBUSY indeed implies a recoverable, as in
-> "try again", scenario, then EINVAL may be a better match? Alternatively, rdtgroup_mondata_show()
-> could handle EBUSY just like it handles EINVAL today, by translating it to "Unavailable".
+With those addressed
 
-Is there a reason that resctrl treats unknown error codes on monitor reads the same way as success? Would you consider
-letting unknown error codes just return 'Error'?
-
-Thanks,
-
-Ben>
->>
->> [1] https://lore.kernel.org/linux-arm-kernel/20261208163130.1840164-1-ben.horgan@arm.com/
-> 
-> Reinette
+Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 
 
