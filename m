@@ -2,56 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD9A9606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 10:34:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF82606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 10:38:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PSP2woBE;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=pbR8FzoK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KBNu3LXs;
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=GhK/WwDs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=fSxSYjR0G01ozYyzumOK7qg797d3+vVOKOrDbaxM2pU=; b=PSP2woBECtznqTvND/K2iOX4li
-	g3z5b3qOj0qbhmPTiVwJOyOiGtn20rGdmvjZqjjuRAx8Yi4wybQQUdAb+H4bDfP5evcLOmz4rxVAo
-	UbNh5YUFpfZneqZ8oewg+Yu+6f95xpf811boUKixn+kxJ0pspDXeD5b+G+JrDyeCczaWr/FK0dWrZ
-	qFAgcl/sMa/jKbcfwacSARWypWuqc8Tif5iWFlRmqg01em6/n4xCCmk3JlUxJ3A655kAsEt3vAZQy
-	NaUe60ImeHRgue7lma/KOb8zmJ3GCHisnvPnkizKPOhI1j9lYWnOajd5780CD1xx09CDOVG9PECiq
-	E/avAxJw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:Content-Type:
+	Content-Transfer-Encoding:In-Reply-To:From:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=AceylFuez4B18TmA4TJdSO7wETP+3M3tDbuVx5euHbU=; b=KBNu3LXspV6jSf
+	9JwPcWLhZR2pTa4TppNnvDR2YaStAZsLZChEQt3/+imGlBSWGzAYVzjxuKgTGEy/dQo0+NGs+LvjD
+	exWZvBUH36e6jBg26jEI4js+zeU6laGP7RT2FbWo84HBXdqqgBs9zMFhvTSPADhqrUDgVQd1/zyQ3
+	MVoJb9NmRfsJPJ4lZp7DmVm3q1YgMs9vNNgUD/KTU8XZBW2ccUuxAskkup49tW7GzVfWtGWnvH4KS
+	SOqgeXrtB/+dPCOT/ZQvJOn6JF3axEcB9OYjK1GArhUDzpJa4dRS0cw8LugJ8Gb0bYGThN4RM1DEU
+	Ws/GoR4qn/ftknIpNNhg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xasWT-00000008ltA-1TFW;
-	Tue, 08 Dec 2026 10:34:13 +0000
-Received: from gloria.sntech.de ([185.11.138.130])
+	id 1xasaO-00000008mFU-16Fh;
+	Tue, 08 Dec 2026 10:38:16 +0000
+Received: from mailout2.w1.samsung.com ([210.118.77.12])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xasWP-00000008lsR-3tfY;
-	Tue, 08 Dec 2026 10:34:11 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:In-Reply-To:References;
-	bh=fSxSYjR0G01ozYyzumOK7qg797d3+vVOKOrDbaxM2pU=; b=pbR8FzoKUFaojrXZ218lqPGUzm
-	wbSmXbANdCd0ynng9pWDXj6D9aPVzT3VrS+oxXQuFDm2Ht//zd+JAeHOF3b7Cxm3KkiZs5Ok7Vkhe
-	LRvAl98IBRCPyTmor0Gd523kazMXR1ICdBiR1yMrVYotQ1hGihK0JH9MUJs+jF8VfPOqfPT/wSZaV
-	R+/E6QJXmDkIa6ISaQJeSvS6lCZv97F4LvrWf1sz0nItKHkY87ELPzfFX6p2R9FeUkyllvaWZH/ga
-	Jn11i+ulD5JepdNlI7Tu3Fub4vSv4ksodFEvXhlSIuDLpKZhw4jJY5lQIHZ9SVyHHGE9DbHH/tqJC
-	snAEN38Q==;
-From: Heiko Stuebner <heiko@sntech.de>
-To: arm@kernel.org
-Cc: soc@kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org
-Subject: [GIT PULL] Rockchip dts64 changes for 7.5 #2
-Date: Tue, 08 Dec 2026 11:34:06 +0100
-Message-ID: <xsEQq-QpSdeml0THAvavCQ@sntech.de>
+	id 1xasaG-00000008mEK-3WeF;
+	Tue, 08 Dec 2026 10:38:10 +0000
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261208103805euoutp024986b5e94e9f5a7bfc8f0c0a73956ef7~vQQl3wKZe2534025340euoutp02S;
+	Tue,  8 Dec 2026 10:38:05 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261208103805euoutp024986b5e94e9f5a7bfc8f0c0a73956ef7~vQQl3wKZe2534025340euoutp02S
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796726285;
+	bh=AceylFuez4B18TmA4TJdSO7wETP+3M3tDbuVx5euHbU=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=GhK/WwDs7KLC51wDe6mtDNcNxAHnlvBadzAc43PNIEHMkzs36SRn2ZbS1lYM/MTpa
+	 SwiZExndDVCgpkSn+jdOmMAH7AtTM65LpdyeSj104Tcu5mS/FgAEM8fZzQsQuIhlec
+	 GKkkQAGAJmTvsgBTKEU9uNAfqky8IJjZlCkAddVQ=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261208103804eucas1p1fc011014526369da246585c4adb8b522~vQQlhefIK2523425234eucas1p1-;
+	Tue,  8 Dec 2026 10:38:04 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261208103803eusmtip236c0da9d43ae7d910faa4e726168d50e~vQQjz8SJ82613026130eusmtip2c;
+	Tue,  8 Dec 2026 10:38:02 +0000 (GMT)
+Message-ID: <397762e6-7cb9-4aa7-bc7b-62274c757376@samsung.com>
+Date: Tue, 8 Dec 2026 11:38:02 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH v11 7/8] of: reserved_mem: mark /reserved-memory entries
+ with MEMBLOCK_NODUMP
+To: Wandun <chenwandun1@gmail.com>, robh@kernel.org
+Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
+	chenhuacai@kernel.org, kernel@xen0n.name, tglx@kernel.org, mingo@redhat.com,
+	bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
+	saravanak@kernel.org, akpm@linux-foundation.org, pasha.tatashin@soleen.com,
+	pratyush@kernel.org, ruirui.yang@linux.dev, robin.murphy@arm.com,
+	ruanjinjie@huawei.com, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, devicetree@vger.kernel.org,
+	kexec@lists.infradead.org, linux-mm@kvack.org, iommu@lists.linux.dev,
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+	baoquan.he@linux.dev, rppt@kernel.org
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <06f1d27a-3565-4a23-8178-febb0ad7ae98@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-CMS-MailID: 20261208103804eucas1p1fc011014526369da246585c4adb8b522
+X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261208025933eucas1p1bb64459bc4f28e1d4ab21279f6c40ab0
+X-EPHeader: CA
+X-CMS-RootMailID: 20261208025933eucas1p1bb64459bc4f28e1d4ab21279f6c40ab0
+References: <20261208024932.2843062-1-chenwandun1@gmail.com>
+	<20261208024932.2843062-8-chenwandun1@gmail.com>
+	<CGME20261208025933eucas1p1bb64459bc4f28e1d4ab21279f6c40ab0@eucas1p1.samsung.com>
+	<06f1d27a-3565-4a23-8178-febb0ad7ae98@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_023410_292116_B9CB0F8D 
-X-CRM114-Status: GOOD (  13.91  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261208_023809_176485_AF527E94 
+X-CRM114-Status: GOOD (  11.53  )
+X-Spam-Score: -3.5 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -62,155 +93,49 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi soc maintainers,
+On 08.12.2026 03:59, Wandun wrote:
+> On 12/8/26 10:49, Wandun Chen wrote:
+>> From: Wandun Chen <chenwandun@lixiang.com>
+>>
+>> Mark non-dumpable reserved-memory regions with MEMBLOCK_NODUMP so
+>> kdump can omit them from the vmcore.
+>>
+>> The marking is guarded by CONFIG_CRASH_DUMP and either CONFIG_KEXEC_FILE
+>> or CONFIG_CRASH_HOTPLUG, so kernels that do not build or update crash
+>> ELF headers do not pay the cost of splitting memblock.memory entries
+>> at NODUMP boundaries.
+>>
+>> Mark the regions from an early initcall, after iomem resource
+>> registration, KASAN initialization, and arm64 pKVM setup have
+>> completed. This addresses the boot-time issues reported in [1].
+>>
+>> The main reason to use early_initcall() instead of any other initcalls
+>> is that some drivers' initcalls (e.g. virtio_mem's) can trigger updates
+>> to memblock.memory that may race with fdt_mark_reserve_mem_nodump(),
+>> which does not take a lock. Therefore, run fdt_mark_reserve_mem_nodump()
+>> as early as possible in the initcall sequence.
+> Hi Rob, Marek,
+>
+> This patch was reworked since the version you reviewed: the marking
+> now runs from an early_initcall instead of unflatten_device_tree().
+> I dropped your Reviewed-by and Acked-by accordingly, could you take
+> another look when you get a chance?
 
-please find below a 2nd part of Rockchip dt changes for arm64
-for the next merge window.
+It's fine from of_reserved_mem perspective.
 
+Acked-by: Marek Szyprowski <m.szyprowski@samsung.com>
 
-Please pull.
-
-Thanks
-Heiko
-
-
-The following changes since commit 30eb5fd93649928b9e4149d24fa182c8521fdc20:
-
-  arm64: dts: rockchip: Enable all CPU OPPs on Kobol Helios64 (2026-11-13 2=
-1:35:29 +0100)
-
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/mmind/linux-rockchip.git =
-tags/v7.5-rockchip-dts64-2
-
-for you to fetch changes up to e42edb4815efdd4bc402d99c409ae494d0f52c53:
-
-  arm64: dts: rockchip: Add rk356x eDP controller and phy nodes (2026-12-04=
- 14:45:29 +0100)
-
-=2D---------------------------------------------------------------
-New boards: Forlinx OK3568-C on Forlinx FET3568-C SoM, FriendlyElec
-NanoPi NEO3 Plus, Axelera Embedded 111c
-
-New peripherals: RK3566/RK3568 eDP, DFI (DDR load monitoring) on RK3576
-
-And of course a number of board-specific bits and pieces.
-
-=2D---------------------------------------------------------------
-Alexey Charkov (4):
-      arm64: dts: rockchip: Describe the Type-C port on RK3576 EVB1
-      arm64: dts: rockchip: Describe NanoPi M5 Ethernet PHYs by their ID
-      arm64: dts: rockchip: Drop NanoPi M5 PHY reference clocks
-      arm64: dts: rockchip: Enable ALDPS on NanoPi M5 Ethernet PHYs
-
-Chris Morgan (2):
-      arm64: dts: rockchip: Add cpu-idle-states for RK356x
-      arm64: dts: rockchip: describe PCIe RTL8111 ethernet on Indiedroid No=
-va
-
-Coia Prant (5):
-      arm64: dts: rockchip: fix GMAC clock parents on 9Tripod X3568 v4
-      arm64: dts: rockchip: fix GMAC clock parents on Graperain G3568 v2
-      arm64: dts: rockchip: fix GMAC clock setup on BPI-R2 Pro
-      arm64: dts: rockchip: fix GMAC clock parent on Photonicat
-      arm64: dts: rockchip: fix modem power supply topology on Photonicat
-
-Damon Ding (1):
-      arm64: dts: rockchip: Add rk356x eDP controller and phy nodes
-
-Dmitry Yashin (4):
-      dt-bindings: arm: rockchip: add Forlinx FET3568-C
-      arm64: dts: rockchip: add Forlinx FET3568-C
-      arm64: dts: rockchip: add Forlinx OK3568-C
-      arm64: dts: rockchip: add FIT-PCIE-SATA overlay
-
-Heiko Stuebner (1):
-      Merge branch 'v7.5-shared/clkids' into v7.5-armsoc/dts64
-
-Igor Velkov (2):
-      arm64: dts: rockchip: Name the GPIO lines on Kobol Helios64
-      arm64: dts: rockchip: Enable SD UHS-I modes on ROCK Pi 4
-
-Jan Sch=C3=A4r (1):
-      arm64: dts: rockchip: Enable HDMI RX for Orange Pi 5 Ultra
-
-Jonas Karlman (2):
-      dt-bindings: arm: rockchip: Add FriendlyElec NanoPi NEO3 Plus
-      arm64: dts: rockchip: Add FriendlyElec NanoPi NEO3 Plus board
-
-Krzysztof Kozlowski (1):
-      arm64: dts: rockchip: Correct double space in rk3576-anbernic-rg
-
-Leonard Lausen (1):
-      arm64: dts: rockchip: Fix GPU domain supply on NanoPi M5
-
-Midgy BALON (1):
-      arm64: dts: rockchip: describe the Ethernet PHY LEDs on rk3568-rock-3b
-
-Nicolas Frattaroli (4):
-      dt-bindings: clock: rk3588: add PCLK_DDR_MON_CH clocks
-      dt-bindings: clock: rk3576: add more DFI clocks
-      arm64: dts: rockchip: add dfi clocks on RK3588
-      arm64: dts: rockchip: add DFI node to RK3576
-
-Patrick Barsanti (3):
-      dt-bindings: vendor-prefixes: Add Axelera AI
-      dt-bindings: arm: rockchip: Add Axelera Embedded 111c
-      arm64: dts: rockchip: Add Axelera Embedded 111c
-
-Pufan Jin (2):
-      arm64: dts: rockchip: add USB-C PD support to LubanCat 4
-      arm64: dts: rockchip: add USB-C DP altmode support to LubanCat 4
-
-Tim Surber (1):
-      arm64: dts: rockchip: Fix HDMI RX 5V detection pin on CM3588 NAS
-
- .../devicetree/bindings/arm/rockchip.yaml          |  13 +
- .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
- arch/arm64/boot/dts/rockchip/Makefile              |   8 +
- .../boot/dts/rockchip/rk3399-kobol-helios64.dts    |  74 ++
- arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4.dtsi |   7 +-
- .../boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts  |  96 +++
- .../boot/dts/rockchip/rk3568-9tripod-x3568-v4.dts  |   4 +-
- arch/arm64/boot/dts/rockchip/rk3568-bpi-r2-pro.dts |   4 +-
- arch/arm64/boot/dts/rockchip/rk3568-fet3568-c.dtsi | 332 +++++++++
- .../dts/rockchip/rk3568-graperain-g3568-v2.dts     |   4 +-
- .../rockchip/rk3568-ok3568-c-fit-pcie-sata.dtso    |  16 +
- arch/arm64/boot/dts/rockchip/rk3568-ok3568-c.dts   | 566 ++++++++++++++
- arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts |   4 +-
- arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts    |  34 +
- arch/arm64/boot/dts/rockchip/rk356x-base.dtsi      |  61 ++
- .../dts/rockchip/rk3576-anbernic-rg-vita-pro.dts   |   2 +-
- arch/arm64/boot/dts/rockchip/rk3576-evb1-v10.dts   | 150 +++-
- arch/arm64/boot/dts/rockchip/rk3576-nanopi-m5.dts  |  16 +-
- arch/arm64/boot/dts/rockchip/rk3576.dtsi           |  13 +-
- .../dts/rockchip/rk3588-axelera-embedded-111c.dts  | 810 +++++++++++++++++=
-++++
- arch/arm64/boot/dts/rockchip/rk3588-base.dtsi      |   4 +
- .../rockchip/rk3588-friendlyelec-cm3588-nas.dts    |   4 +-
- .../boot/dts/rockchip/rk3588-orangepi-5-ultra.dts  |  17 +
- .../boot/dts/rockchip/rk3588s-indiedroid-nova.dts  |  15 +
- .../arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts | 172 ++++-
- include/dt-bindings/clock/rockchip,rk3576-cru.h    |   6 +
- include/dt-bindings/clock/rockchip,rk3588-cru.h    |   4 +
- 27 files changed, 2416 insertions(+), 22 deletions(-)
- create mode 100644 arch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts
- create mode 100644 arch/arm64/boot/dts/rockchip/rk3568-fet3568-c.dtsi
- create mode 100644 arch/arm64/boot/dts/rockchip/rk3568-ok3568-c-fit-pcie-s=
-ata.dtso
- create mode 100644 arch/arm64/boot/dts/rockchip/rk3568-ok3568-c.dts
- create mode 100644 arch/arm64/boot/dts/rockchip/rk3588-axelera-embedded-11=
-1c.dts
-
-
+Best regards
+-- 
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
 
