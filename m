@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE5D1606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 13:52:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 756A2606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 13:52:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=se2ASVVU;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ll/0cplE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rPW6GrWY;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q2LwNJcZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From:Reply-To:
 	Cc:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=claaAG3/qXAvQidBhXpGlDYiiSxyGzYAoE9VNMc6rjw=; b=se2ASVVU2JbowS
-	p3Nz7Y/icoieinbwL3MIyL4AilWhBEyR9/64bF8MP2pjnhuFNj8V94WFB6wkuSUzSAEPb3GfEUeLW
-	JY9+5zeRf0dsE/CjIFpg1QjPAH1ox6s5PqiQLq65tlavGXJEHV1N/H0+Nz/snS5hMAr7C1kO9If83
-	1JFH57dqD/ErYQ04mUj8KuWiZ73IUygCPn7YbKEIhOKfB4bSUFWSk/Yb4pzK+dzAi1HcLsXm6lqsO
-	bwcY1AkPwEeU7LSLCRicC5mEp8mGcP0tabmT2bp2ShiG9PzP1C8jGwE0n6J+w1iR6AMxzOsf1/D7k
-	C26c84epLKp/YhHTxRuw==;
+	List-Owner; bh=ULK0lMQ43xaYlaAdyYmGpfUpJGS/RjZJT5iA5OhwS8M=; b=rPW6GrWYbu4JQ5
+	vJlxVuCLitZhnNR2k0/OOG+MpdMBnN9abqS4ggtf8yicqptBPNYWd/3dVwtqcO58chdepcZNd+1MM
+	91T2MmRWJRP7tR4/SyvpPF+V3UW54E6k94B+V63JayGA1dKN2NWW1J6IZkw0ZtGx4wmsflZ0h83/t
+	o5V8z8dugmh1VhzAXs96y+Q3ScALYlJ+dg5qaefuHhdE9CwTRulqhu3uZnWDpSvSWsLS2bymMoGp+
+	asqrl/PWxb8dHk5Hh8fUmshI0C4wwel7S0mqE68pbhBFz32ISGY1zairyp+7GcUzixCn32ccDylt/
+	YFWmU7bQis87MLpGv/vg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xavbe-000000098Dy-1TiU;
+	id 1xavbe-000000098Dd-0KYH;
 	Tue, 08 Dec 2026 13:51:46 +0000
-Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
+Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xavZq-000000097Qb-0zct
+	id 1xavZn-000000097ML-0lzr
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 13:49:58 +0000
-Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so44592565e9.2
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 05:49:53 -0800 (PST)
+	Tue, 08 Dec 2026 13:49:57 +0000
+Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso52762075e9.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 05:49:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796737792; x=1797342592; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796737787; x=1797342587; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=claaAG3/qXAvQidBhXpGlDYiiSxyGzYAoE9VNMc6rjw=;
-        b=ll/0cplE0iPuQmmNpP9wB6mq+Vl6GLXRpHq8ERY4nuXxAebUNZgXL6HhhV6XPWFrPe
-         eBcAaGkCqWizrkgqixlO6l1sRIQxrcbmSj4AxVE4nV3QRY9FrGpEJPn8cUkgKTAMkMgo
-         nikOVzSefpHQl2v6tWCBTx1gAV7vH1lI6/bAxY2AZilA07qkLDvp1ssFUA1UzUkGvQU7
-         W8oXAafGl22DSUggph79lPTIJqaOoQQFUcWwmr98eLEDfp51CNvPF6JjzFPTxoydF4IZ
-         h0Y+laOU9qJ7myi1PYh9D3h/Jz0Oir2pLY3F0zNBMWERvFCCdEzbiQj4w08Z5P5+odo/
-         P7ag==
+        bh=ULK0lMQ43xaYlaAdyYmGpfUpJGS/RjZJT5iA5OhwS8M=;
+        b=q2LwNJcZu/rzNhtF4PyezfkDdq2VvbK5Ka7UNhGPcjOVSQxFdVWU77LFhVF025UePw
+         iz4/epKxj9mejGElIWM5HymKAEuNj3hdoOX9nwGWuXfr7lhY1nYjD04pspQdsHQpC2at
+         MJIEHQQeyhGGStFGTe5B3KQuYrxBPUc8O/r3YOlFL+w+CGoNso8+i3m/Sn+9sRP496MA
+         lU5ec9RFRxR0acozA2MXC5cWKTxO7l/fqGpT8GCBv76vauzRLBoCe23VwnA4JL+iYq2b
+         2XGWlgz59oLNFVMf3aIe3x3nJqT7sCxCwqEL/QQBUU/tvUwXxEKfDHELi0QSrxUaWVDf
+         tJQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796737792; x=1797342592;
+        d=1e100.net; s=20260707; t=1796737787; x=1797342587;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=claaAG3/qXAvQidBhXpGlDYiiSxyGzYAoE9VNMc6rjw=;
-        b=PPHt1eicAv4eM6AsBP82DQaX1f5bDouWvZyXDSFPxJOhXdk/2OCVFxFlPhu+/q1++6
-         n/WhsAkiVAtyMJqjNhmhiFPDmOclj0icVDJK9NIdwiTaJv/wdgbNS4WBTQjgcrHSyXgH
-         bRXkJ1uQTv0LjTYGzsL5B9e4rRiOK8ByYqkI/KQppzRKuOkM/DjshxvihvP05OnFf76V
-         GrK6l5N5MaTC1l50CSn8GHN0MzXBZSs6LFG+eUss7diLnLAgvJftaNS/cm2fFJi/KSZ8
-         1SM/eWw4uKVdEjLWutRhWlSek1wmJMILvN7S+0sgZv5fRA7+uyVpVqRAPO1A0QBQ8RWg
-         amgA==
-X-Forwarded-Encrypted: i=1; AL+hErHL/rh6sYU2WTLxD1T2q5++BFeQhi64/r1uuuHlTpMXOavsJAuzSNVqiwNa4d22DvFdVBi5TZcNGinbCUhulkMR@lists.infradead.org
-X-Gm-Message-State: APuU4Z+O2usQnVTcAAjV0loQfhY4ekDUlO3MRB1JovJS02jIdmtQ2fiN
-	l64IAxOcimjKNvOMoYzLjSJwJhSCZsWs/SkRJwmarX+IopDJbfOVcHzb
-X-Gm-Gg: AZFdTZcnmjVRIzlurcaqx0iT5m2OCu0V4INIDnndHBmLB36ftbnqGap5pS6VYE8yeD8
-	AHDm0SQYS8kUMfeiLaprpQSLNV3nOb99NeVNgyRC9rrm9pM8togJCX4Bxst7L16kzYvynWoXI73
-	dy4zwnoooPMXCW7HAk7SR4molieK85XeOeE3j7/oQREAcqGjXXibh4daWVUFvf5hyt6sQbqDWx4
-	s4jFytwMnYxmTRvbFhWzIa1Z6RwqdiIpddMRY9A56EiMjNV+o6eCny+m5kdbetX+jiqFySmgADf
-	UDDk4Ep4HONtm3BnUQAdC343fDQCCftJLTafILoMOx1A7eD5cpL6VWeoMaY+ltBWt+FzUE6+e/8
-	e/4TndZA0FEVYWLHKJMIzo5pnJ1fd2ugvIGZHTVxzqxF8BhTQ3tLli1RE/WL3EjkWHO7AjMbVos
-	ns+wKaObuxzxLhbeAhXHLfgABopAJZDzM1X00RenY4+RQdvLQjzPbJFM77AbVHB1Ip7FMKQ9XS/
-	WkkRoYkvvRaFnM763NlNur1xBQ+wEof1xnO4aMq1mPbfltv0X9L0CEiDdJCEIbsPVbSPGvH3Yms
-	ACcBNGrbRkSwDle9tjsviFGuaO2jsrx1duPw/Pbk+0KbPOi+UdcbWh9UjmdZ2cN3w6z9RQCKTzV
-	fZ/tCclA0HF9jVTfcZg==
-X-Received: by 2002:a05:600c:848d:b0:4bb:694e:496c with SMTP id 5b1f17b1804b1-4bbeb8ae760mr259866225e9.22.1796737792555;
-        Tue, 08 Dec 2026 05:49:52 -0800 (PST)
+        bh=ULK0lMQ43xaYlaAdyYmGpfUpJGS/RjZJT5iA5OhwS8M=;
+        b=r2VnuQv2p7703y6oAf/IoUpoqflf9QIrShdQoutlq+pJAj4WfHLZSIV+08Hyet2T6C
+         Nhtcx8urC+pPRqXphbyUCvddX9BQcSABDB0DAfEH34rLtAwzoSf0SemFSiJHH+IidEh7
+         KLX3g5yTt7S7L873WHQM9Z6aBCe58JBUl1QFPug8zRcKBv6GVYE3Ob7T65wpxDj79P+L
+         69NEnq68unNvaDr0P3++A1DGg3bKVGIoNwHY/WtLOVjqxNG17wQ2RkzgONcWhDeyTfqw
+         jCEa24YCSStZsmB+T2orWMR3FB0TqlCRiDNREWPDDArlmB3FiooDgWvaOaeS1joXRX/C
+         cuLg==
+X-Forwarded-Encrypted: i=1; AL+hErG6a1aAcJ1p4G9OgErdPsWpB5xUbRSPzuGlEEv0db5VFAK5BI0YuqT4TJIo38FA+/3PQ1fcjKGOxWQ+pgas89bW@lists.infradead.org
+X-Gm-Message-State: APuU4Z+/MVcgdea488EVkHFXeWjxFH8CMa5jYFchlHPO+lpfkwWCPuqY
+	LNPEfg/5duVuXSzUsuHl7D43y1Jt6V4MdC/Zhpztvj4vLXUwdlu+TK+D
+X-Gm-Gg: AZFdTZfOSoFKMynql64ldN+vsM9uAkX1evGaF2jTNeOYdwsNdnm15+Iuvdb6h/Vu0Mo
+	26Fi3PIaCU2zdSUiE1Xf3Vy16mtkMk+neq6dFxy+Z7Y+GJeC5zTC6ImHJWex5Z8HI41ZfhPs+Fl
+	/nhZ+SySQHCCC8wAd0O4YDVPDPYGsZQ+s7sX+3RTQxaO87yecx8z3RvN7fWshf0RbhqyMVjGpXw
+	MACbQrWb+cYY79JKXlElPpg37XwHyqPXEE3JtBoRqehOHPfWkP5Tvi5W+FUmQYlXMZpl8ftwPal
+	BtWRz1GW62MtlwcCuhCZLTWv+cCSQah8TvqaW3sMh62ga3lvt7UCbO8+N8L0j50ES9XQjeUjt0U
+	Zi6ONC5cOoX8JGEOscfOSTYiHpQ1kNUaT8g0obX8cJYER4b0omt126eGHeY4ireknduiSV/xRY7
+	aHHHwvkA6A6byvHaFb0MikIMdJukE9rmAFhwAthp2PSKYKKfg1HH9adh6N9wq4jPvhEVVhK63W5
+	tDYMaJNvAJN9II+o4zXnV/89npE8dWmlahR5S7bOKlyv8i2BfYk81pzyy9DJzGXPZeACcy9Kj0r
+	1pz6d4NOxHVFOMDYbyiIZIZ31fA5CW8z9tXnysmYnIcB0rloyQrYXocrvrcfj/XH1Rywrp9tHTO
+	3/Vh22m6OIfkQACQ69Q==
+X-Received: by 2002:a05:600c:c16a:b0:4b1:4017:c4f4 with SMTP id 5b1f17b1804b1-4bbeb89cc31mr254811555e9.20.1796737787159;
+        Tue, 08 Dec 2026 05:49:47 -0800 (PST)
 Received: from Ansuel-XPS24 (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bc078c209asm65540335e9.1.2026.12.08.05.49.50
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bc078c209asm65540335e9.1.2026.12.08.05.49.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 05:49:52 -0800 (PST)
+        Tue, 08 Dec 2026 05:49:46 -0800 (PST)
 From: Christian Marangi <ansuelsmth@gmail.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -105,9 +105,9 @@ To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org,
 	llvm@lists.linux.dev
-Subject: [PATCH net-next v24 11/15] MAINTAINERS: add myself as PCS subsystem maintainer
-Date: Tue,  8 Dec 2026 14:49:05 +0100
-Message-ID: <20261208134922.236684-12-ansuelsmth@gmail.com>
+Subject: [PATCH net-next v24 08/15] net: phylink: support PCS provider release
+Date: Tue,  8 Dec 2026 14:49:02 +0100
+Message-ID: <20261208134922.236684-9-ansuelsmth@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261208134922.236684-1-ansuelsmth@gmail.com>
 References: <20261208134922.236684-1-ansuelsmth@gmail.com>
@@ -115,8 +115,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_054954_394844_A3D0C5E5 
-X-CRM114-Status: GOOD (  10.56  )
+X-CRM114-CacheID: sfid-20261208_054952_609300_A6547640 
+X-CRM114-Status: GOOD (  31.11  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -132,38 +132,998 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-List all the files of the Ethernet PCS subsystem and add myself as
-maintainer.
+Add support for release of fwnode PCS from a PCS provider. Use a global
+blocking notifier chain and subscribe each phylink instance that uses
+internal PCS handling before populating its PCS list.
+
+The PCS notifier emits FWNODE_PCS_PROVIDER_DEL after the provider is
+removed from the global provider list. Phylink detaches the provider's PCS
+synchronously and may call their operations during detach. Call
+fwnode_pcs_del_provider() with RTNL unlocked and keep the PCS and its
+hardware resources available until it returns.
+
+Phylink uses fwnode_pcs_matches_provider() to check whether any PCS in its
+list belongs to the provider being released. If so, refresh the PCS list
+through fill_available_pcs() and detach PCS that are no longer available.
+If the refresh fails, remove the provider's PCS directly. Track additions
+and removals separately and wait for an RCU grace period after clearing
+the removed PCS pointers to phylink.
+
+When the list changes, rebuild supported_interfaces and recalculate the
+link capabilities. Defer these updates until initialization finishes if the
+notification arrives during phylink_create().
+
+For optical SFPs, rebuild the usable interfaces from the module's
+original interface mask and retain its EEPROM limits when recalculating
+in-band capabilities. Clear stale supported modes and advertising if no
+modes remain usable. If the current interface becomes unavailable,
+retain supported modes for alternate interfaces. During major
+configuration, check that the selected interface is usable and that
+the selected PCS supports the requested in-band autonegotiation mode.
+
+If the active PCS is removed, bring the link down if needed, stop in-band
+polling, disable the PCS as needed and clear the active PCS pointer. Set
+force_major_config when phylink is enabled so resolve can reconfigure the
+link even if the interface mode is unchanged or the PHY link is down in
+in-band mode. If an SFP link lost its PCS while the signal was down, force
+reconfiguration when the signal returns.
+
+Finally, trigger phylink resolve for an enabled instance after updating the
+PCS list and capabilities.
+
+Serialize PCS list updates and teardown with provider notifications
+using pcs_list_mutex. Reuse the existing PCS ownership and state locking.
+
+Unregister the notifier during phylink teardown and on creation failure.
 
 Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
 ---
- MAINTAINERS | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/net/pcs/pcs.c            |  31 ++
+ drivers/net/phy/phylink.c        | 519 +++++++++++++++++++++++++------
+ include/linux/pcs/pcs-provider.h |  12 +
+ include/linux/pcs/pcs.h          |  67 ++++
+ 4 files changed, 540 insertions(+), 89 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index bfa5a7248973..a642823993c3 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -10036,6 +10036,15 @@ F:	include/uapi/linux/if_bridge.h
- F:	include/linux/netfilter_bridge/
- F:	net/bridge/
+diff --git a/drivers/net/pcs/pcs.c b/drivers/net/pcs/pcs.c
+index a0b3681db54b..f04888432a42 100644
+--- a/drivers/net/pcs/pcs.c
++++ b/drivers/net/pcs/pcs.c
+@@ -23,6 +23,19 @@ struct fwnode_pcs_provider {
  
-+ETHERNET PCS SUBSYSTEM
-+M:	Christian Marangi <ansuelsmth@gmail.com>
-+L:	netdev@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/networking/pcs.rst
-+F:	drivers/net/pcs/pcs.c
-+F:	include/linux/pcs/pcs-provider.h
-+F:	include/linux/pcs/pcs.h
+ static LIST_HEAD(fwnode_pcs_providers);
+ static DEFINE_MUTEX(fwnode_pcs_mutex);
++static BLOCKING_NOTIFIER_HEAD(fwnode_pcs_notify_list);
 +
- ETHERNET PHY LIBRARY
- M:	Andrew Lunn <andrew@lunn.ch>
- M:	Heiner Kallweit <hkallweit1@gmail.com>
++int register_fwnode_pcs_notifier(struct notifier_block *nb)
++{
++	return blocking_notifier_chain_register(&fwnode_pcs_notify_list, nb);
++}
++EXPORT_SYMBOL_GPL(register_fwnode_pcs_notifier);
++
++int unregister_fwnode_pcs_notifier(struct notifier_block *nb)
++{
++	return blocking_notifier_chain_unregister(&fwnode_pcs_notify_list, nb);
++}
++EXPORT_SYMBOL_GPL(unregister_fwnode_pcs_notifier);
+ 
+ struct phylink_pcs *fwnode_pcs_simple_xlate(struct fwnode_reference_args *pcsspec,
+ 					    void *data)
+@@ -91,6 +104,11 @@ void fwnode_pcs_del_provider(struct fwnode_pcs_provider *pp)
+ 
+ 	mutex_unlock(&fwnode_pcs_mutex);
+ 
++	/* Signal phylink to release any PCS from this provider */
++	blocking_notifier_call_chain(&fwnode_pcs_notify_list,
++				     FWNODE_PCS_PROVIDER_DEL,
++				     pp);
++
+ 	fwnode_pcs_free_provider(pp);
+ }
+ EXPORT_SYMBOL_GPL(fwnode_pcs_del_provider);
+@@ -220,6 +238,19 @@ struct phylink_pcs *fwnode_pcs_get(const struct fwnode_handle *fwnode, unsigned
+ }
+ EXPORT_SYMBOL_GPL(fwnode_pcs_get);
+ 
++bool fwnode_pcs_matches_provider(struct fwnode_pcs_provider *provider,
++				 const struct phylink_pcs *pcs)
++{
++	bool matches;
++
++	mutex_lock(&fwnode_pcs_mutex);
++	matches = pcs->provider == provider;
++	mutex_unlock(&fwnode_pcs_mutex);
++
++	return matches;
++}
++EXPORT_SYMBOL_GPL(fwnode_pcs_matches_provider);
++
+ unsigned int fwnode_phylink_pcs_count(struct fwnode_handle *fwnode)
+ {
+ 	struct fwnode_reference_args out_args;
+diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
+index 654775e5843b..d25bf602dcc2 100644
+--- a/drivers/net/phy/phylink.c
++++ b/drivers/net/phy/phylink.c
+@@ -11,8 +11,10 @@
+ #include <linux/gpio/consumer.h>
+ #include <linux/lockdep.h>
+ #include <linux/netdevice.h>
++#include <linux/notifier.h>
+ #include <linux/of.h>
+ #include <linux/of_mdio.h>
++#include <linux/pcs/pcs.h>
+ #include <linux/phy.h>
+ #include <linux/phy_fixed.h>
+ #include <linux/phy_link_topology.h>
+@@ -41,6 +43,9 @@ enum {
+ 	PCS_STATE_DOWN = 0,
+ 	PCS_STATE_STARTING,
+ 	PCS_STATE_STARTED,
++	PCS_STATE_DETACHING,
++	PCS_STATE_INITIALIZING,
++	PCS_STATE_INIT_PENDING,
+ };
+ 
+ /**
+@@ -72,6 +77,7 @@ struct phylink {
+ 
+ 	/* List of available PCS */
+ 	struct list_head pcs_list;
++	struct notifier_block fwnode_pcs_nb;
+ 
+ 	/*
+ 	 * What interface are supported by the current link.
+@@ -87,6 +93,8 @@ struct phylink {
+ 	struct timer_list link_poll;
+ 
+ 	struct mutex state_mutex;
++	/* Serialize PCS list updates with provider notifications */
++	struct mutex pcs_list_mutex;
+ 	/* Serialize updates to pl->phydev with phylink_resolve() */
+ 	struct mutex phydev_mutex;
+ 	struct phylink_link_state phy_state;
+@@ -1068,11 +1076,12 @@ static int phylink_update_capabilities(struct phylink *pl,
+ 	}
+ 
+ 	/*
+-	 * Revalidate SFP modes before generic in-band capabilities, so module
+-	 * EEPROM limits are retained for in-band SFP configurations.
++	 * Revalidate SFP modes against the current MAC and PCS interfaces
++	 * before generic in-band capabilities to preserve the module's
++	 * EEPROM limits. Keep the module's original interface mask so a
++	 * later PCS addition can make an interface usable again.
+ 	 */
+-	if (pl->sfp_bus && state.interface != PHY_INTERFACE_MODE_NA &&
+-	    !phy_interface_empty(pl->sfp_module_interfaces)) {
++	if (pl->sfp_bus && !phy_interface_empty(pl->sfp_module_interfaces)) {
+ 		__ETHTOOL_DECLARE_LINK_MODE_MASK(active_supported);
+ 
+ 		phy_interface_and(pl->sfp_interfaces, pl->sfp_module_interfaces,
+@@ -1081,18 +1090,31 @@ static int phylink_update_capabilities(struct phylink *pl,
+ 		linkmode_copy(state.advertising, pl->sfp_support);
+ 		ret = __phylink_validate_mask(pl, NULL, supported, &state,
+ 					      pl->sfp_interfaces);
+-		if (ret)
++		if (ret) {
++			/* No SFP modes remain usable with the current interfaces */
++			phy_interface_zero(pl->sfp_interfaces);
+ 			goto clear;
+-
+-		phylink_sfp_update_capabilities(pl->sfp_interfaces, supported,
+-						&state, state.interface);
++		}
+ 
+ 		/*
+ 		 * Keep alternate modes available for interface selection, but
+ 		 * only advertise modes that the current interface can use.
+ 		 */
+-		linkmode_copy(active_supported, pl->sfp_support);
+-		ret = __phylink_validate(pl, active_supported, &state);
++		if (test_bit(state.interface, pl->sfp_interfaces)) {
++			linkmode_copy(active_supported, pl->sfp_support);
++			ret = __phylink_validate(pl, active_supported, &state);
++			if (ret)
++				__clear_bit(state.interface, pl->sfp_interfaces);
++		} else {
++			ret = -ENODEV;
++		}
++		if (ret) {
++			linkmode_copy(pl->supported, supported);
++			goto clear_advertising;
++		}
++
++		phylink_sfp_update_capabilities(pl->sfp_interfaces, supported,
++						&state, state.interface);
+ 		goto apply;
+ 	}
+ 
+@@ -1119,8 +1141,9 @@ static int phylink_update_capabilities(struct phylink *pl,
+ 	return 0;
+ 
+ clear:
+-	/* Keep user restrictions so they can be reapplied on recovery. */
+ 	linkmode_zero(pl->supported);
++clear_advertising:
++	/* Keep user restrictions so they can be reapplied on recovery. */
+ 	linkmode_zero(pl->advertising);
+ 	linkmode_zero(config->advertising);
+ 	return ret;
+@@ -1288,6 +1311,24 @@ static unsigned int phylink_pcs_inband_caps(struct phylink_pcs *pcs,
+ 	return 0;
+ }
+ 
++static bool phylink_inband_autoneg_valid(unsigned int caps,
++					 const unsigned long *adv)
++{
++	unsigned int mode;
++
++	/* If the PCS doesn't implement inband support, be permissive */
++	if (!caps)
++		return true;
++
++	if (linkmode_test_bit(ETHTOOL_LINK_MODE_Autoneg_BIT, adv))
++		mode = LINK_INBAND_ENABLE;
++	else
++		mode = LINK_INBAND_DISABLE;
++
++	/* Check whether the PCS implements the required mode */
++	return caps & mode;
++}
++
+ static void phylink_pcs_pre_config(struct phylink_pcs *pcs,
+ 				   phy_interface_t interface)
+ {
+@@ -1625,6 +1666,19 @@ static void phylink_major_config(struct phylink *pl, bool restart,
+ 		return;
+ 	}
+ 
++	/* A replacement PCS may require a different autonegotiation mode */
++	if (!pl->phydev && !phy_interface_empty(pl->sfp_module_interfaces)) {
++		unsigned int caps = phylink_pcs_inband_caps(pcs, state->interface);
++
++		if (!test_bit(state->interface, pl->sfp_interfaces) ||
++		    !phylink_inband_autoneg_valid(caps, state->advertising)) {
++			phylink_err(pl, "incompatible SFP configuration for %s\n",
++				    phy_modes(state->interface));
++			pl->major_config_failed = true;
++			return;
++		}
++	}
++
+ 	pcs_changed = pl->pcs != pcs;
+ 
+ 	phylink_pcs_neg_mode(pl, pcs, state->interface, state->advertising);
+@@ -2021,6 +2075,12 @@ static void phylink_resolve(struct work_struct *w)
+ 		link_state.link = false;
+ 	} else if (pl->link_failed) {
+ 		link_state = pl->link_config;
++		/* A forced reconfiguration must use the current PHY interface
++		 * even while the PHY link is down.
++		 */
++		if (pl->force_major_config && phy &&
++		    pl->act_link_an_mode == MLO_AN_PHY)
++			link_state.interface = pl->phy_state.interface;
+ 		link_state.link = false;
+ 		retrigger = true;
+ 	} else if (pl->act_link_an_mode == MLO_AN_FIXED) {
+@@ -2154,6 +2214,18 @@ static void phylink_fixed_poll(struct timer_list *t)
+ 
+ static const struct sfp_upstream_ops sfp_phylink_ops;
+ 
++static void phylink_update_sfp_cage_port(struct phylink *pl,
++					 struct phy_port *port)
++{
++	ASSERT_RTNL();
++	lockdep_assert_held(&pl->state_mutex);
++
++	phy_interface_and(port->interfaces, pl->supported_interfaces,
++			  phylink_sfp_interfaces);
++	linkmode_zero(port->supported);
++	phy_port_update_supported(port);
++}
++
+ static int phylink_create_sfp_cage_port(struct phylink *pl)
+ {
+ 	struct phy_port *port;
+@@ -2170,39 +2242,36 @@ static int phylink_create_sfp_cage_port(struct phylink *pl)
+ 	port->is_mii = true;
+ 	port->active = true;
+ 
+-	phy_interface_and(port->interfaces, pl->supported_interfaces,
+-			  phylink_sfp_interfaces);
+-	phy_port_update_supported(port);
+-
+ 	rtnl_lock();
++	mutex_lock(&pl->state_mutex);
++	phylink_update_sfp_cage_port(pl, port);
++	mutex_unlock(&pl->state_mutex);
+ 	ret = phy_link_topo_add_port(pl->netdev, port);
++	pl->sfp_cage_port = !ret ? port : NULL;
+ 	rtnl_unlock();
+ 	if (ret)
+ 		goto out_destroy_port;
+ 
+-	pl->sfp_cage_port = port;
+-
+ 	return 0;
+ 
+ out_destroy_port:
+ 	phy_port_destroy(port);
+-	pl->sfp_cage_port = NULL;
+ 	return ret;
+ }
+ 
+ static void phylink_destroy_sfp_cage_port(struct phylink *pl)
+ {
+-	if (pl->netdev && pl->sfp_cage_port) {
+-		/* The port may still be accessed under RTNL */
+-		rtnl_lock();
+-		phy_link_topo_del_port(pl->netdev, pl->sfp_cage_port);
+-		rtnl_unlock();
+-	}
++	struct phy_port *port = pl->sfp_cage_port;
+ 
+-	if (pl->sfp_cage_port)
+-		phy_port_destroy(pl->sfp_cage_port);
++	if (!port)
++		return;
+ 
++	rtnl_lock();
++	phy_link_topo_del_port(pl->netdev, port);
+ 	pl->sfp_cage_port = NULL;
++	rtnl_unlock();
++
++	phy_port_destroy(port);
+ }
+ 
+ static int phylink_register_sfp(struct phylink *pl,
+@@ -2305,32 +2374,6 @@ static bool phylink_add_pcs(struct phylink *pl, struct phylink_pcs *pcs)
+ 	return added;
+ }
+ 
+-static int phylink_fill_available_pcs(struct phylink *pl,
+-				      struct phylink_config *config)
+-{
+-	struct phylink_pcs **pcss;
+-	int i, ret;
+-
+-	if (!config->num_possible_pcs)
+-		return 0;
+-
+-	pcss = kzalloc_objs(*pcss, config->num_possible_pcs);
+-	if (!pcss)
+-		return -ENOMEM;
+-
+-	ret = config->fill_available_pcs(config, pcss, config->num_possible_pcs);
+-	if (ret < 0)
+-		goto out;
+-
+-	for (i = 0; i < config->num_possible_pcs; i++)
+-		phylink_add_pcs(pl, pcss[i]);
+-
+-out:
+-	kfree(pcss);
+-
+-	return ret;
+-}
+-
+ /**
+  * phylink_update_pause_state() - Update the phylink pause frame configuration
+  * @pl: a pointer to a &struct phylink instance
+@@ -2480,6 +2523,42 @@ void phylink_update_mac_pause_capabilities(struct phylink *pl, unsigned long mac
+ }
+ EXPORT_SYMBOL_GPL(phylink_update_mac_pause_capabilities);
+ 
++static void phylink_del_pcs(struct phylink *pl, struct phylink_pcs *pcs)
++{
++	ASSERT_RTNL();
++
++	lockdep_assert_held(&pl->state_mutex);
++
++	/*
++	 * Check if we are removing the PCS currently
++	 * in use by this phylink instance. If this is the case,
++	 * tear down the link, force phylink resolve to reconfigure the
++	 * interface mode, disable the current PCS and set the
++	 * phylink PCS to NULL.
++	 */
++	if (pl->pcs == pcs) {
++		if (pl->old_link_state) {
++			phylink_link_down(pl);
++			pl->old_link_state = false;
++		}
++		if (pl->cfg_link_an_mode == MLO_AN_INBAND)
++			timer_delete_sync(&pl->link_poll);
++
++		if (pl->pcs_state != PCS_STATE_DOWN)
++			phylink_pcs_disable(pl->pcs);
++
++		if (!pl->phylink_disable_state)
++			pl->force_major_config = true;
++
++		WRITE_ONCE(pl->pcs, NULL);
++	}
++
++	mutex_lock(&phylink_pcs_ownership_mutex);
++	rcu_assign_pointer(pcs->phylink, NULL);
++	list_del(&pcs->list);
++	mutex_unlock(&phylink_pcs_ownership_mutex);
++}
++
+ static void phylink_parse_supported_interfaces(struct phylink *pl)
+ {
+ 	struct phylink_pcs *pcs;
+@@ -2511,14 +2590,247 @@ static void phylink_parse_supported_interfaces(struct phylink *pl)
+ 				 pl->supported_interfaces,
+ 				 pcs_interfaces);
+ 	}
++
++	if (pl->sfp_cage_port)
++		phylink_update_sfp_cage_port(pl, pl->sfp_cage_port);
++}
++
++static bool phylink_pcs_changed(struct phylink *pl)
++{
++	lockdep_assert_held(&pl->state_mutex);
++
++	phylink_parse_supported_interfaces(pl);
++
++	/* Defer link mode updates until creation finishes */
++	if (pl->pcs_state == PCS_STATE_INITIALIZING ||
++	    pl->pcs_state == PCS_STATE_INIT_PENDING) {
++		pl->pcs_state = PCS_STATE_INIT_PENDING;
++		return false;
++	}
++
++	/* Skip forcing a major config if we are disabled */
++	if (!test_bit(PHYLINK_DISABLE_STOPPED, &pl->phylink_disable_state) &&
++	    (pl->force_major_config || pl->major_config_failed)) {
++		pl->force_major_config = true;
++		pl->link_failed = true;
++	}
++
++	return true;
++}
++
++static int phylink_update_pcs(struct phylink *pl, bool rescan)
++{
++	struct phylink_config *config = pl->config;
++	struct phy_device *phydev = NULL;
++	struct phylink_pcs *pcs, *tmp;
++	struct phylink_pcs **pcss;
++	unsigned int num_pcs, i;
++	bool removed = false;
++	bool added = false;
++	int ret;
++
++	lockdep_assert_held(&pl->pcs_list_mutex);
++
++	num_pcs = config->num_possible_pcs;
++	pcss = kzalloc_objs(*pcss, num_pcs);
++	if (!pcss)
++		return -ENOMEM;
++
++	ret = config->fill_available_pcs(config, pcss, num_pcs);
++	if (ret < 0) {
++		kfree(pcss);
++		return ret;
++	}
++
++	if (rescan) {
++		rtnl_lock();
++		mutex_lock(&pl->phydev_mutex);
++		phydev = pl->phydev;
++		if (phydev)
++			mutex_lock(&phydev->lock);
++	}
++	mutex_lock(&pl->state_mutex);
++
++	/* Detach unavailable PCS and clear retained PCS from the array */
++	list_for_each_entry_safe(pcs, tmp, &pl->pcs_list, list) {
++		bool keep = false;
++
++		for (i = 0; i < num_pcs; i++) {
++			if (pcss[i] != pcs)
++				continue;
++
++			pcss[i] = NULL;
++			keep = true;
++		}
++		if (keep)
++			continue;
++
++		phylink_del_pcs(pl, pcs);
++		removed = true;
++	}
++
++	/* Wait for readers that obtained phylink through a removed PCS */
++	if (removed)
++		synchronize_rcu();
++
++	/* Attach the remaining PCS to this instance */
++	for (i = 0; i < num_pcs; i++)
++		if (phylink_add_pcs(pl, pcss[i]))
++			added = true;
++
++	if (rescan)
++		ret = (added || removed) && phylink_pcs_changed(pl);
++	else
++		phylink_parse_supported_interfaces(pl);
++
++	if (!rescan || ret)
++		phylink_update_capabilities(pl, &pl->link_config);
++
++	mutex_unlock(&pl->state_mutex);
++	if (rescan) {
++		if (phydev)
++			mutex_unlock(&phydev->lock);
++		mutex_unlock(&pl->phydev_mutex);
++		rtnl_unlock();
++	}
++
++	kfree(pcss);
++
++	return ret;
++}
++
++static bool phylink_has_provider_pcs(struct phylink *pl,
++				     struct fwnode_pcs_provider *provider)
++{
++	struct phylink_pcs *pcs;
++
++	lockdep_assert_held(&pl->state_mutex);
++
++	list_for_each_entry(pcs, &pl->pcs_list, list)
++		if (fwnode_pcs_matches_provider(provider, pcs))
++			return true;
++
++	return false;
++}
++
++/* Only used when refreshing the PCS list fails during provider removal */
++static bool phylink_remove_provider_pcs(struct phylink *pl,
++					struct fwnode_pcs_provider *provider)
++{
++	struct phylink_pcs *pcs, *tmp;
++	struct phy_device *phydev;
++	bool removed = false;
++	bool resolve = false;
++
++	lockdep_assert_held(&pl->pcs_list_mutex);
++
++	rtnl_lock();
++	mutex_lock(&pl->phydev_mutex);
++	phydev = pl->phydev;
++	if (phydev)
++		mutex_lock(&phydev->lock);
++	mutex_lock(&pl->state_mutex);
++
++	list_for_each_entry_safe(pcs, tmp, &pl->pcs_list, list) {
++		if (!fwnode_pcs_matches_provider(provider, pcs))
++			continue;
++
++		phylink_del_pcs(pl, pcs);
++		removed = true;
++	}
++	if (removed) {
++		synchronize_rcu();
++		resolve = phylink_pcs_changed(pl);
++	}
++	if (resolve)
++		phylink_update_capabilities(pl, &pl->link_config);
++
++	mutex_unlock(&pl->state_mutex);
++	if (phydev)
++		mutex_unlock(&phydev->lock);
++	mutex_unlock(&pl->phydev_mutex);
++	rtnl_unlock();
++
++	return resolve;
++}
++
++static int pcs_provider_notify(struct notifier_block *self,
++			       unsigned long val, void *data)
++{
++	struct phylink *pl = container_of(self, struct phylink, fwnode_pcs_nb);
++	struct fwnode_pcs_provider *provider = data;
++	bool resolve;
++	bool skip;
++	int ret;
++
++	if (val != FWNODE_PCS_PROVIDER_DEL)
++		return NOTIFY_DONE;
++
++	mutex_lock(&pl->pcs_list_mutex);
++	mutex_lock(&pl->state_mutex);
++	skip = pl->pcs_state == PCS_STATE_DETACHING ||
++		 !phylink_has_provider_pcs(pl, provider);
++	mutex_unlock(&pl->state_mutex);
++
++	if (skip) {
++		mutex_unlock(&pl->pcs_list_mutex);
++		return NOTIFY_DONE;
++	}
++
++	ret = phylink_update_pcs(pl, true);
++	resolve = ret > 0;
++	if (ret < 0) {
++		phylink_warn(pl, "failed to refresh available PCS: %pe\n",
++			     ERR_PTR(ret));
++		/*
++		 * Handle case where a PCS refresh failed and we still have to make
++		 * sure to remove any PCS provided by the provider that is getting
++		 * removed. Signal to user and forcefully remove them.
++		 */
++		resolve = phylink_remove_provider_pcs(pl, provider);
++	}
++	mutex_unlock(&pl->pcs_list_mutex);
++
++	if (resolve)
++		phylink_run_resolve(pl);
++
++	return ret > 0 ? NOTIFY_OK : NOTIFY_DONE;
++}
++
++static void phylink_pcs_finish_init(struct phylink *pl)
++{
++	struct phy_device *phy;
++
++	/* SFP module callbacks can run once the upstream is registered */
++	if (pl->sfp_bus)
++		rtnl_lock();
++	mutex_lock(&pl->phydev_mutex);
++	phy = pl->phydev;
++	if (phy)
++		mutex_lock(&phy->lock);
++	mutex_lock(&pl->state_mutex);
++
++	if (pl->pcs_state == PCS_STATE_INIT_PENDING)
++		phylink_update_capabilities(pl, &pl->link_config);
++	pl->pcs_state = PCS_STATE_DOWN;
++
++	mutex_unlock(&pl->state_mutex);
++	if (phy)
++		mutex_unlock(&phy->lock);
++	mutex_unlock(&pl->phydev_mutex);
++	if (pl->sfp_bus)
++		rtnl_unlock();
+ }
+ 
+ static void phylink_detach_pcss(struct phylink *pl)
+ {
+ 	struct phylink_pcs *pcs, *tmp;
+ 
++	mutex_lock(&pl->pcs_list_mutex);
+ 	mutex_lock(&pl->state_mutex);
+ 
++	pl->pcs_state = PCS_STATE_DETACHING;
++
+ 	mutex_lock(&phylink_pcs_ownership_mutex);
+ 	/* Remove every PCS from phylink PCS list */
+ 	list_for_each_entry_safe(pcs, tmp, &pl->pcs_list, list) {
+@@ -2540,6 +2852,11 @@ static void phylink_detach_pcss(struct phylink *pl)
+ 	synchronize_rcu();
+ 
+ 	mutex_unlock(&pl->state_mutex);
++	mutex_unlock(&pl->pcs_list_mutex);
++
++	/* Unregister notifier for late PCS attach */
++	if (pl->fwnode_pcs_nb.notifier_call)
++		unregister_fwnode_pcs_notifier(&pl->fwnode_pcs_nb);
+ }
+ 
+ /**
+@@ -2594,6 +2911,7 @@ struct phylink *phylink_create(struct phylink_config *config,
+ 		return ERR_PTR(-ENOMEM);
+ 
+ 	mutex_init(&pl->phydev_mutex);
++	mutex_init(&pl->pcs_list_mutex);
+ 	mutex_init(&pl->state_mutex);
+ 	INIT_WORK(&pl->resolve, phylink_resolve);
+ 	INIT_LIST_HEAD(&pl->pcs_list);
+@@ -2634,19 +2952,30 @@ struct phylink *phylink_create(struct phylink_config *config,
+ 	__set_bit(PHYLINK_DISABLE_STOPPED, &pl->phylink_disable_state);
+ 	timer_setup(&pl->link_poll, phylink_fixed_poll, 0);
+ 
+-	/* Fill the PCS list with available PCS from phylink config */
+-	ret = phylink_fill_available_pcs(pl, config);
+-	if (ret < 0)
+-		goto free_pl;
+-
+-	mutex_lock(&pl->state_mutex);
+-	phylink_parse_supported_interfaces(pl);
+-	phylink_update_capabilities(pl, &pl->link_config);
+-	mutex_unlock(&pl->state_mutex);
++	if (has_pcs_interfaces) {
++		/* Register the notifier before filling the PCS list */
++		pl->pcs_state = PCS_STATE_INITIALIZING;
++		pl->fwnode_pcs_nb.notifier_call = pcs_provider_notify;
++		register_fwnode_pcs_notifier(&pl->fwnode_pcs_nb);
++
++		mutex_lock(&pl->pcs_list_mutex);
++		ret = phylink_update_pcs(pl, false);
++		mutex_unlock(&pl->pcs_list_mutex);
++		if (ret < 0) {
++			phylink_err(pl, "failed to populate initial PCS list: %pe\n",
++				    ERR_PTR(ret));
++			goto unregister_pcs_notify;
++		}
++	} else {
++		mutex_lock(&pl->state_mutex);
++		phylink_parse_supported_interfaces(pl);
++		phylink_update_capabilities(pl, &pl->link_config);
++		mutex_unlock(&pl->state_mutex);
++	}
+ 
+ 	ret = phylink_parse_mode(pl, fwnode);
+ 	if (ret < 0)
+-		goto unlink_pcs_list;
++		goto unregister_pcs_notify;
+ 
+ 	if (pl->cfg_link_an_mode == MLO_AN_FIXED) {
+ 		ret = phylink_parse_fixedlink(pl, fwnode);
+@@ -2660,13 +2989,18 @@ struct phylink *phylink_create(struct phylink_config *config,
+ 	if (ret < 0)
+ 		goto release_link_gpio;
+ 
++	if (pl->fwnode_pcs_nb.notifier_call)
++		phylink_pcs_finish_init(pl);
++
+ 	return pl;
+ 
+ release_link_gpio:
+ 	if (pl->link_gpio)
+ 		gpiod_put(pl->link_gpio);
+-unlink_pcs_list:
++unregister_pcs_notify:
+ 	phylink_detach_pcss(pl);
++	/* previous PCS notifier might have queued a resolve, cancel it */
++	cancel_work_sync(&pl->resolve);
+ free_pl:
+ 	kfree(pl);
+ 	return ERR_PTR(ret);
+@@ -2690,6 +3024,7 @@ void phylink_destroy(struct phylink *pl)
+ 		gpiod_put(pl->link_gpio);
+ 
+ 	phylink_detach_pcss(pl);
++
+ 	cancel_work_sync(&pl->resolve);
+ 
+ 	kfree(pl);
+@@ -3620,20 +3955,8 @@ static bool phylink_validate_pcs_inband_autoneg(struct phylink *pl,
+ 						phy_interface_t interface,
+ 						unsigned long *adv)
+ {
+-	unsigned int inband = phylink_inband_caps(pl, interface);
+-	unsigned int mask;
+-
+-	/* If the PCS doesn't implement inband support, be permissive. */
+-	if (!inband)
+-		return true;
+-
+-	if (linkmode_test_bit(ETHTOOL_LINK_MODE_Autoneg_BIT, adv))
+-		mask = LINK_INBAND_ENABLE;
+-	else
+-		mask = LINK_INBAND_DISABLE;
+-
+-	/* Check whether the PCS implements the required mode */
+-	return !!(inband & mask);
++	return phylink_inband_autoneg_valid(phylink_inband_caps(pl, interface),
++					   adv);
+ }
+ 
+ /**
+@@ -3646,6 +3969,7 @@ int phylink_ethtool_ksettings_set(struct phylink *pl,
+ {
+ 	__ETHTOOL_DECLARE_LINK_MODE_MASK(requested_advertising);
+ 	__ETHTOOL_DECLARE_LINK_MODE_MASK(support);
++	bool interface_changed, resolve = false;
+ 	const struct link_capabilities *c;
+ 	struct phylink_link_state config;
+ 
+@@ -3789,17 +4113,8 @@ int phylink_ethtool_ksettings_set(struct phylink *pl,
+ 	pl->link_config.speed = config.speed;
+ 	pl->link_config.duplex = config.duplex;
+ 
+-	if (pl->link_config.interface != config.interface) {
+-		/* The interface changed, e.g. 1000base-X <-> 2500base-X */
+-		/* We need to force the link down, then change the interface */
+-		if (pl->old_link_state) {
+-			phylink_link_down(pl);
+-			pl->old_link_state = false;
+-		}
+-		if (!test_bit(PHYLINK_DISABLE_STOPPED,
+-			      &pl->phylink_disable_state))
+-			phylink_major_config(pl, false, &config);
+-
++	interface_changed = pl->link_config.interface != config.interface;
++	if (interface_changed) {
+ 		if (pl->sfp_bus) {
+ 			struct phylink_link_state state = config;
+ 
+@@ -3812,7 +4127,19 @@ int phylink_ethtool_ksettings_set(struct phylink *pl,
+ 		}
+ 
+ 		pl->link_config.interface = config.interface;
++	}
++
++	if (interface_changed || pl->major_config_failed || pl->force_major_config) {
++		if (pl->old_link_state) {
++			phylink_link_down(pl);
++			pl->old_link_state = false;
++		}
+ 		linkmode_copy(pl->link_config.advertising, config.advertising);
++		if (!test_bit(PHYLINK_DISABLE_STOPPED, &pl->phylink_disable_state)) {
++			pl->force_major_config = true;
++			pl->link_failed = true;
++			resolve = true;
++		}
+ 	} else if (!linkmode_equal(pl->link_config.advertising,
+ 				   config.advertising)) {
+ 		linkmode_copy(pl->link_config.advertising, config.advertising);
+@@ -3820,6 +4147,9 @@ int phylink_ethtool_ksettings_set(struct phylink *pl,
+ 	}
+ 	mutex_unlock(&pl->state_mutex);
+ 
++	if (resolve)
++		phylink_resolve(&pl->resolve);
++
+ 	return 0;
+ }
+ EXPORT_SYMBOL_GPL(phylink_ethtool_ksettings_set);
+@@ -4656,7 +4986,18 @@ static void phylink_sfp_link_up(void *upstream)
+ 
+ 	ASSERT_RTNL();
+ 
+-	phylink_enable_and_run_resolve(pl, PHYLINK_DISABLE_LINK);
++	mutex_lock(&pl->state_mutex);
++	/* The PCS may have been removed while the signal was lost */
++	if (pl->phylink_disable_state == BIT(PHYLINK_DISABLE_LINK) &&
++	    !pl->pcs && test_bit(pl->link_config.interface,
++				 pl->config->pcs_interfaces)) {
++		pl->force_major_config = true;
++		pl->link_failed = true;
++	}
++	clear_bit(PHYLINK_DISABLE_LINK, &pl->phylink_disable_state);
++	mutex_unlock(&pl->state_mutex);
++
++	phylink_run_resolve(pl);
+ }
+ 
+ static int phylink_sfp_connect_phy(void *upstream, struct phy_device *phy)
+diff --git a/include/linux/pcs/pcs-provider.h b/include/linux/pcs/pcs-provider.h
+index 0cd587209260..368c8bb1fd1a 100644
+--- a/include/linux/pcs/pcs-provider.h
++++ b/include/linux/pcs/pcs-provider.h
+@@ -47,6 +47,12 @@ fwnode_pcs_add_provider(struct fwnode_handle *fwnode,
+ /**
+  * fwnode_pcs_del_provider - Removes a PCS provider
+  * @pp: PCS provider returned by fwnode_pcs_add_provider()
++ *
++ * Phylink detaches the provider's PCS instances synchronously and may call
++ * their operations during detach. Keep the PCS instances and the resources
++ * needed to access their hardware available until this function returns.
++ *
++ * Call without holding RTNL.
+  */
+ void fwnode_pcs_del_provider(struct fwnode_pcs_provider *pp);
+ 
+@@ -64,6 +70,12 @@ void fwnode_pcs_del_provider(struct fwnode_pcs_provider *pp);
+  * On driver detach, release function is invoked on the devres data,
+  * then, devres data is freed.
+  *
++ * Register the provider after acquiring all resources its PCS operations
++ * need, so devres unregisters it before releasing those resources. Devres
++ * cleanup runs after the driver's remove callback. If remove needs to make
++ * the PCS hardware inaccessible, use fwnode_pcs_add_provider() and call
++ * fwnode_pcs_del_provider() before shutting down the hardware.
++ *
+  * Returns: A pointer to the registered PCS provider on success, or
+  * an ERR_PTR() encoded error code on failure.
+  */
+diff --git a/include/linux/pcs/pcs.h b/include/linux/pcs/pcs.h
+index b3bb158002d5..e7d1fcd65357 100644
+--- a/include/linux/pcs/pcs.h
++++ b/include/linux/pcs/pcs.h
+@@ -4,7 +4,42 @@
+ 
+ #include <linux/phylink.h>
+ 
++enum fwnode_pcs_notify_event {
++	FWNODE_PCS_PROVIDER_DEL,
++};
++
++struct fwnode_pcs_provider;
++
+ #if IS_ENABLED(CONFIG_FWNODE_PCS)
++/**
++ * register_fwnode_pcs_notifier - Register a notifier block for fwnode
++ *				  PCS events
++ * @nb: pointer to the notifier block
++ *
++ * Registers a notifier block to the fwnode_pcs_notify_list blocking
++ * notifier chain. This allows phylink instance to subscribe for
++ * PCS provider events.
++ *
++ * Call without holding RTNL.
++ *
++ * Returns: 0 or a negative error.
++ */
++int register_fwnode_pcs_notifier(struct notifier_block *nb);
++
++/**
++ * unregister_fwnode_pcs_notifier - Unregister a notifier block for fwnode
++ *				    PCS events
++ * @nb: pointer to the notifier block
++ *
++ * Unregisters a notifier block to the fwnode_pcs_notify_list blocking
++ * notifier chain.
++ *
++ * Call without holding RTNL.
++ *
++ * Returns: 0 or a negative error.
++ */
++int unregister_fwnode_pcs_notifier(struct notifier_block *nb);
++
+ /**
+  * fwnode_pcs_get - Retrieves a PCS from a firmware node
+  * @fwnode: firmware node
+@@ -20,6 +55,22 @@
+ struct phylink_pcs *fwnode_pcs_get(const struct fwnode_handle *fwnode,
+ 				   unsigned int index);
+ 
++/**
++ * fwnode_pcs_matches_provider() - Check whether a PCS belongs to a provider
++ * @provider: PCS provider to check
++ * @pcs: PCS to check
++ *
++ * Check the provider recorded when the PCS was first looked up.
++ *
++ * This function is intended to be used when handling provider removal
++ * notifications, where the provider is already known and its PCS need to be
++ * identified among the PCS associated with a phylink instance.
++ *
++ * Returns: true if pcs belongs to provider, false otherwise.
++ */
++bool fwnode_pcs_matches_provider(struct fwnode_pcs_provider *provider,
++				 const struct phylink_pcs *pcs);
++
+ /**
+  * fwnode_phylink_pcs_count - Count PCS entries described in firmware node
+  * @fwnode: firmware node
+@@ -52,12 +103,28 @@ int fwnode_phylink_pcs_parse(struct fwnode_handle *fwnode,
+ 			     struct phylink_pcs **available_pcs,
+ 			     unsigned int num_pcs);
+ #else
++static inline int register_fwnode_pcs_notifier(struct notifier_block *nb)
++{
++	return -EOPNOTSUPP;
++}
++
++static inline int unregister_fwnode_pcs_notifier(struct notifier_block *nb)
++{
++	return -EOPNOTSUPP;
++}
++
+ static inline struct phylink_pcs *fwnode_pcs_get(const struct fwnode_handle *fwnode,
+ 						 unsigned int index)
+ {
+ 	return ERR_PTR(-ENOENT);
+ }
+ 
++static inline bool fwnode_pcs_matches_provider(struct fwnode_pcs_provider *provider,
++					       const struct phylink_pcs *pcs)
++{
++	return false;
++}
++
+ static inline unsigned int fwnode_phylink_pcs_count(struct fwnode_handle *fwnode)
+ {
+ 	return 0;
 -- 
 2.55.0
 
