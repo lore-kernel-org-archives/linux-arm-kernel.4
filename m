@@ -2,145 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74356606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 09:57:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E1D606A688
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 09:59:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Kq0pXu4R;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HjSajMQ7;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MPDFELxb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sqEQ5A15;
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=ecSKOWTP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=GgIPP2S/f/P/23SqQAJPaZqeskadyoJHXdIW/6CK4zM=; b=Kq0pXu4RxB9wAt
-	Iy3z6L4Ud97fwOSAI07UAwz47fKZPvIvrlKUxPrQ2663JwqveOBgKIQXAV58RKw7LaWHqE2tef5YP
-	My/i9lY+6Z2lggklDykf4PQIGUu9vynzQ96Yt02IGahTjDOfitUp/mg/4yeZsKsU40V2MKGTxgwAC
-	7tm7RftqumQmXWttiDu59Ac4VmVqMyy+ZhY1OIjgeyDI/1oE1XtP/hD5PV91lj8TIKlABRlGL540L
-	7wDHWXFz48I7tM4NwQfzSwjfcymaMMIvQJb/pB2L8+jppHmcN0K7hIqeebgQ+/Qr+V919Cvm8zKwS
-	r1J4J8TYsnuJRPBe73KQ==;
+	List-Owner; bh=C3olSTk4p7/iFn9gnCpeBck6LseRtNuK4P/2/Rg0bIE=; b=sqEQ5A15KoAuRP
+	bd64tmeNsx7jOrR52L7MgzLboSEJwUnUKPdI9nSvBOjh1RGB63qFKXv9ISBUEX+02AYU9GVOFV9F7
+	3qGShgyxMutc9oWDir4IbDR9S/5DJ9fgkhTwJqoi4ZYJf3N2O35cLHwsPdiKnbAivk9Kg+rdr2mio
+	LixDX5f+RiVXDT1WqZRFp0lwPWBauA1OYieK90d6esa6N6udO5XOxWfsPgS3Oq1S3LRnzOONP9HsY
+	XO7sgISPSpA4G+2Z6cx1EphSLEl5kxBOY6z8VPVpNx5nkK5VWlP7Jpcfgb8Y28rlGZKj3l+zMKCDS
+	NdQweXiCWaDaJNdLOimw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xarxD-00000008gss-3yQH;
-	Tue, 08 Dec 2026 09:57:48 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xaryq-00000008hGH-3YiQ;
+	Tue, 08 Dec 2026 09:59:28 +0000
+Received: from smtp.cixtech.com ([140.207.15.114])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xarx5-00000008gqd-37i1
+	id 1xaryj-00000008hDF-2DCH
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 09:57:47 +0000
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B85urHw956307
-	for <linux-arm-kernel@lists.infradead.org>; Tue, 8 Dec 2026 09:57:36 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	GgIPP2S/f/P/23SqQAJPaZqeskadyoJHXdIW/6CK4zM=; b=HjSajMQ7WcilPJpv
-	W6i0cilquZI41bFVLJWNkHOsppwttiEYl2fPcg2Vvb3pqVMtsY4AYo+9CXUSZ1Bj
-	dl11FI8dwtLu5iVkPrt2maLMtdwkbs3417wEjMxa5yZfOeY9DSbRueblo5Eu3GDz
-	egO0t6KOYbq8+2Z4NnTEOkiOiPv3KsAnJGsUG8jKC9Emv54QG1H3ix9Ghons5A4q
-	1IrT+aXlVedrSlGsyKSsBeJrzG8851t3i6pxE2mY9ZsiT0F2pmuKEINEMnzi4bPO
-	mxpj/h1GvwaSENcwM5gAh1aF0yk5yawcCwKLn0MnQJXbt6QGvRsRuV7FurY9JhnC
-	Mk10MA==
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je4hctjr6-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 09:57:36 +0000 (GMT)
-Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-92134f1eb00so60133426d6.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 01:57:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796723856; x=1797328656; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GgIPP2S/f/P/23SqQAJPaZqeskadyoJHXdIW/6CK4zM=;
-        b=MPDFELxbraEozy1o1X1ysGc/f1iQNjLhpR9ifo2vUHKUhge6/HV4LqH7GGUfFq/Onv
-         1Y3Kw1RFFh2y6dFPkqKYSQCl8mJ7s51jQRcsZfppsG0ZNb2TakfJraxUz7b9qBsLgNjt
-         ZZGZQ1eyDOGCNJOLXluy1CjL7hqZecxJYnkwIgG9Z+Oy32CltA+qtSP3auUbdN9hgHjw
-         yMve4wk4OkM+3grg0ITQ4JkIe76Xv9aP17KODuyqtC3lv1UyxweeknLPVl9IMUl3vTwh
-         7+TTlsZsMDOD8fTyEArtp42pPMXnjiPJ9ul2nPQeFGyj9qfj3i+bpvhsT99M79aE9Cb7
-         dx0Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796723856; x=1797328656;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GgIPP2S/f/P/23SqQAJPaZqeskadyoJHXdIW/6CK4zM=;
-        b=VvVdxUETM2oSdRnY3Pccz5o4GI//VE8MlB+6GHg9lggc/J60URu9VBI8qn6t5btIYZ
-         67Y7wTNU7JOPq7jwQRTWMVegI8P0E1G8q59vaeKxJP1ZKVsFp9TXDNkyel7r2+ZyCgYJ
-         mCVd/8sGQTkXZOdFBo0QBoCpHq7CeHmiA6IPXujfnkyvU7GtqmIiePtmgIkucE8qt12w
-         EtUUa9ZERW3amzIgN1VPUMCr+OVU6AURY6wy2DkGidM6w/k1OIOsqizU7A5qrMMSd2uI
-         DF0NB4TuVOaFDzgl37sYGzBhDtG6Ii6FGx/nMn4CzkbKwZbBpIbfeluenzJbUZi+zmHM
-         okrw==
-X-Forwarded-Encrypted: i=1; AL+hErE0brCK9WbsyvEaX85Efbd7XIXi07dV8SSUD8j3Ia8Qt7bLzf/B6GgpxYUHhWrO5Hla3GzeV4OlemCQyW5F+h8t@lists.infradead.org
-X-Gm-Message-State: APuU4Z+/N6zcFh+WPZl/EJA4Ygna32k/WRYshZbOdpbhGfRnWymBxZRM
-	cVVe58P/BMqqbu36aXobIx8EHdeDD91Pi+AcJMmgKaQR9BE1CELur69n8H3q7ateSycNm4rxuju
-	ifqph5C2/cSbhxCbzbfgu5F4wDmjsSqsRrlUtRj0paEwKo5P3u37rqn9riY9nAzZmniPQuvV1JX
-	+o7Q==
-X-Gm-Gg: AZFdTZc1xPQTLd5Im58S6CqxKAADSUxyZxow/IsjGbVPfXgAGhWVfKVi+OCAWd5tDs3
-	RMrafQv8e5qQV1Dweiij5Mq/5Ipe+ihv8/HqLzYRv77ZmSrvzOzA9BiHkyrtvhebI+kVxMQbrYE
-	3qNNoEtufFvd6JhaMAtt0VmNtk3GXRqIXKe2ArTqpgd/YdOe79EwMFXHN7hdrv6JBGXWj2pAo3H
-	dCjiPzNpKyiZjqmmZmv/OPT+yROizXqOzKX0FMyIFYxJfFn5JBX4ZZC0WRl5JKrPi2Eg5a1Gs6s
-	cu4XBr2fMVt0ooQ9bYfaJ/Sk8TUBcix3FNOLUWXujFjbk7VNrxelAcFhOgrVmlEkyC6WRP9Wa1g
-	9+HSF04glADMu2Fizw7MXImBBBuyo2YtHYqdoBidRR2sK0MevqIbtiIBguhiXe7RypLq75zV6wv
-	BmN0ezG32jP55viuoGlzdAviyNBVuAebiTArGu9NWVRAMWRaYJoUl8j4kOgWHuqw==
-X-Received: by 2002:a05:620a:4142:b0:949:3c50:135 with SMTP id af79cd13be357-94a82de02bamr2038657285a.38.1796723855974;
-        Tue, 08 Dec 2026 01:57:35 -0800 (PST)
-X-Received: by 2002:a05:620a:4142:b0:949:3c50:135 with SMTP id af79cd13be357-94a82de02bamr2038655085a.38.1796723855441;
-        Tue, 08 Dec 2026 01:57:35 -0800 (PST)
-Received: from brgl-qcom.home (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c30220sm59745255e9.7.2026.12.08.01.57.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 01:57:34 -0800 (PST)
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-To: linusw@kernel.org, brgl@kernel.org, frank.li@nxp.com,
-        s.hauer@pengutronix.de, Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        kernel@pengutronix.de, festevam@gmail.com, shawn.guo@linaro.org,
-        grant.likely@secretlab.ca, arnd@arndb.de, linux-gpio@vger.kernel.org,
-        imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] gpio: mxs: Fix potential stale handler on probe failure
-Date: Tue,  8 Dec 2026 10:57:32 +0100
-Message-ID: <179672384954.39517.14462992817116405907.b4-ty@oss.qualcomm.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261202125246.182994-1-202300460064@mail.sdu.edu.cn>
-References: <20261202125246.182994-1-202300460064@mail.sdu.edu.cn>
+	Tue, 08 Dec 2026 09:59:26 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
+	s=smtp-int; t=1796724059;
+	bh=C3olSTk4p7/iFn9gnCpeBck6LseRtNuK4P/2/Rg0bIE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=ecSKOWTPOG9JRbl6xj8PaoLfd0VYUg7e2HV4sfcaA08sP5bV86Qs5RffzBEa+z57O
+	 xwLjYR6pkxoYUAw7ohZYprPXE1R57Ah+dul9W380y6bxuA9ieUHaRzXvuIc81QMaAa
+	 msDp/LiFaJbmTr/DSOcGsTwKsSbaEATjjOxFNZK5dg2mYNjiNgMJbV/t6EGA1o23wY
+	 vPIKlrO5NzvwZ7QFBrGG0M36S83VRS3chJp35oY4fwQVF9/ARydjXNaBIvLRkYeJWI
+	 gsX0CkTm7svQapYWvf8TmqjX/ixGHLrZy+VarUicE8AR2J5UMOxGPpx8MRq9SxgEX2
+	 c3bVHV/PciEuQ==
+From: Cunyuan Liu <cunyuan.liu@cixtech.com>
+To: boris.brezillon@collabora.com,
+	steven.price@arm.com,
+	liviu.dudau@arm.com,
+	will@kernel.org,
+	robin.murphy@arm.com,
+	joro@8bytes.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	gary.yang@cixtech.com,
+	fugang.duan@cixtech.com,
+	daniel.almeida@collabora.com,
+	aliceryhl@google.com,
+	p.zabel@pengutronix.de,
+	daniel@fooishbar.org
+Cc: akash.goel@arm.com,
+	karunika.choo@arm.com,
+	lukas.zapolskas@arm.com,
+	chris.diamand@arm.com,
+	dri-devel@lists.freedesktop.org,
+	iommu@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	cix-kernel-upstream@cixtech.com,
+	robin.wang@cixtech.com,
+	cunyuan.liu@cixtech.com
+Subject: [PATCH v4 3/6] drm/panthor: Support disabling system cache for imported BOs
+Date: Tue,  8 Dec 2026 17:58:55 +0800
+Message-ID: <20261208095858.1370000-1-cunyuan.liu@cixtech.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
+References: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=VeFir1p9 c=1 sm=1 tr=0 ts=6b17d490 cx=c_pps
- a=wEM5vcRIz55oU/E2lInRtA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=Q15vCLe9Tbv3K0dFg_EA:9 a=QEXdDO2ut3YA:10
- a=OIgjcC2v60KrkQgK7BGD:22
-X-Proofpoint-ORIG-GUID: pRhWNOrcJkqHYgqKfql0_MUQQH5t7pQb
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMiBTYWx0ZWRfX263+IbO/XKSD
- tq+MutjQEYndBa8QWmnDt2RtrwnXqx/8uE4uewpCs8hzacCY+b9WCt20fJ2UAiO/X+TkN62TIg5
- YRy+5/Dm3zTY3grhPocxusw48B+rDa2Fz6uOOEQmN73CHg9sgTIzsWLHfpNrzveGEcM4TL5J1B5
- p3PBKB22wm8xy7qhun5QavZOzUGR/jClGfB59O4mbw7bsuUkPRqYjKpV5fc0hTynFxFY7Bp8kUt
- HyDTSW0M57/tYZ+Q2SCO+t1pJUrpSc/ObovrYV32J/rWWH7hkAmU7OWwyOPEp2tarzyGphmgWIL
- XU8/apAhbJPws/DXIjWa16YWhIYZHH8VM9boxM9/DO5PoWvJlzQPd4jXn+U281cVa4HkOXHK2J3
- KQ1t79CuXSHuH08qVvvy2Xx1gwsZQuFbGZV1SrRpXXqxCIOLXD1qhy25WV8H/3bdsl5gt7+WXhL
- lxIK8lY4aVFX/IH1ktA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMiBTYWx0ZWRfXzvHZYQwRCKVQ
- 97iwh+hvYE3HCuU4cNc9BZ3a0qj0z03BUFUNNj5Qo5JHRjbOfuRShRNUmfmXhP8pkAhn0RIsGWd
- aPP7tKWhJEdqpWAz3sMoIPwkZPbqGxs=
-X-Proofpoint-GUID: pRhWNOrcJkqHYgqKfql0_MUQQH5t7pQb
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 impostorscore=0 suspectscore=0 malwarescore=0
- clxscore=1015 adultscore=0 lowpriorityscore=0 priorityscore=1501 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080032
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_015739_981209_A473BD91 
-X-CRM114-Status: GOOD (  10.37  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261208_015922_237804_589CDDF0 
+X-CRM114-Status: GOOD (  19.66  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -151,31 +90,206 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On some SoCs, the display controller or other devices cannot access the
+system-level cache (SLC). When the GPU maps dma-buf buffers imported
+from these devices, GPU accesses must not allocate into the SLC, while
+still using the GPU L2 cache.
 
-On Wed, 02 Dec 2026 20:52:46 +0800, Tian Xuechen wrote:
-> The chained handler is installed before GPIO initialization and
-> registration can fail. Those failures release the port without clearing
-> the handler, leaving its handler data pointing to freed memory.
-> 
-> Install the handler after the last fallible initialization step.
-> 
-> 
-> [...]
+Add an imported_bo_no_sysc flag to struct panthor_soc_data.
+SYSC_PBHA_OVERRIDE is available from GPU architecture 11.0.3 onwards;
+since this implementation configures SYSC_PBHA_OVERRIDE3 before L2
+power-on in panthor_gpu_l2_power_on(), it currently supports
+architecture 11.0.3 to 13.x. Configure PBHA value 15 to use the
+NEVER_ALLOC policy for both reads and writes. PBHA is a 4-bit field
+where 0 is the default value, so using 15 keeps normal mappings at 0
+and leaves lower values unused.
 
-Applied, thanks!
+Enable IO_PGTABLE_QUIRK_ARM_PBHA for user VMs (excluding the firmware
+MCU VM) and set PBHA=15 in the PTEs of imported GEM buffers
+(drm_gem_is_imported()). Normal GPU buffers keep PBHA=0 and continue to
+use the SLC. This only applies to dma-buf buffers imported into
+Panthor, not buffers allocated by Panthor and exported to other
+devices.
 
-[1/1] gpio: mxs: Fix potential stale handler on probe failure
-      https://git.kernel.org/brgl/c/a128cbe5598c25039597e476aca8d35b067c6601
+Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
+---
+ drivers/gpu/drm/panthor/panthor_device.h   |  6 ++++
+ drivers/gpu/drm/panthor/panthor_gpu.c      | 17 +++++++++++
+ drivers/gpu/drm/panthor/panthor_gpu_regs.h | 14 +++++++++
+ drivers/gpu/drm/panthor/panthor_hw.h       | 33 ++++++++++++++++++++++
+ drivers/gpu/drm/panthor/panthor_mmu.c      |  7 +++++
+ 5 files changed, 77 insertions(+)
 
-Best regards,
+diff --git a/drivers/gpu/drm/panthor/panthor_device.h b/drivers/gpu/drm/panthor/panthor_device.h
+index 562606be9093..9070adc75346 100644
+--- a/drivers/gpu/drm/panthor/panthor_device.h
++++ b/drivers/gpu/drm/panthor/panthor_device.h
+@@ -50,6 +50,12 @@ struct panthor_soc_data {
+ 
+ 	/** @devfreq_disabled: True if devfreq is handled external to Panthor */
+ 	bool devfreq_disabled;
++
++	/**
++	 * @imported_bo_no_sysc: True if imported dma-bufs must bypass the
++	 * system-level cache via PBHA override while keeping GPU L2 caching.
++	 */
++	bool imported_bo_no_sysc;
+ };
+ 
+ /**
+diff --git a/drivers/gpu/drm/panthor/panthor_gpu.c b/drivers/gpu/drm/panthor/panthor_gpu.c
+index 2e1b00e86cde..b7300b1dcb8f 100644
+--- a/drivers/gpu/drm/panthor/panthor_gpu.c
++++ b/drivers/gpu/drm/panthor/panthor_gpu.c
+@@ -64,6 +64,22 @@ static void panthor_gpu_coherency_set(struct panthor_device *ptdev)
+ 		  ptdev->gpu_info.selected_coherency);
+ }
+ 
++static void panthor_gpu_sysc_pbha_override_set(struct panthor_device *ptdev)
++{
++	u32 reg = GPU_SYSC_PBHA_OVERRIDE(PANTHOR_PBHA_NO_SYSC / 4);
++	u32 val;
++
++	if (!panthor_hw_imported_bo_no_sysc(ptdev))
++		return;
++
++	val = gpu_read(ptdev->gpu->iomem, reg);
++	val &= ~GPU_SYSC_PBHA_OVERRIDE_MASK(PANTHOR_PBHA_NO_SYSC);
++	val |= GPU_SYSC_PBHA_OVERRIDE_POLICY(PANTHOR_PBHA_NO_SYSC,
++					     GPU_SYSC_ALLOC_NEVER_ALLOC,
++					     GPU_SYSC_ALLOC_NEVER_ALLOC);
++	gpu_write(ptdev->gpu->iomem, reg, val);
++}
++
+ static void panthor_gpu_l2_config_set(struct panthor_device *ptdev)
+ {
+ 	struct panthor_gpu *gpu = ptdev->gpu;
+@@ -320,6 +336,7 @@ int panthor_gpu_l2_power_on(struct panthor_device *ptdev)
+ 	/* Set the desired coherency mode and L2 config before the power up of L2 */
+ 	panthor_gpu_coherency_set(ptdev);
+ 	panthor_gpu_l2_config_set(ptdev);
++	panthor_gpu_sysc_pbha_override_set(ptdev);
+ 
+ 	return panthor_gpu_power_on(ptdev, L2, 1, 20000);
+ }
+diff --git a/drivers/gpu/drm/panthor/panthor_gpu_regs.h b/drivers/gpu/drm/panthor/panthor_gpu_regs.h
+index 60819c4ace42..463d10642b93 100644
+--- a/drivers/gpu/drm/panthor/panthor_gpu_regs.h
++++ b/drivers/gpu/drm/panthor/panthor_gpu_regs.h
+@@ -4,6 +4,9 @@
+ #ifndef __PANTHOR_GPU_REGS_H__
+ #define __PANTHOR_GPU_REGS_H__
+ 
++#include <linux/bitfield.h>
++#include <linux/bits.h>
++
+ #define GPU_ID						0x0
+ #define   GPU_ARCH_MAJOR(x)				((x) >> 28)
+ #define   GPU_ARCH_MINOR(x)				(((x) & GENMASK(27, 24)) >> 24)
+@@ -115,4 +118,15 @@
+ #define   GPU_COHERENCY_ACE				1
+ #define   GPU_COHERENCY_NONE				31
+ 
++#define GPU_SYSC_PBHA_OVERRIDE(n)			(0x320 + ((n) * 4))
++#define   GPU_SYSC_PBHA_OVERRIDE_READ_POLICY		GENMASK(3, 0)
++#define   GPU_SYSC_PBHA_OVERRIDE_WRITE_POLICY		GENMASK(7, 4)
++#define   GPU_SYSC_PBHA_OVERRIDE_MASK(id) \
++	(GENMASK(7, 0) << (((id) % 4) * BITS_PER_BYTE))
++#define   GPU_SYSC_PBHA_OVERRIDE_POLICY(id, read, write) \
++	((FIELD_PREP(GPU_SYSC_PBHA_OVERRIDE_READ_POLICY, (read)) | \
++	  FIELD_PREP(GPU_SYSC_PBHA_OVERRIDE_WRITE_POLICY, (write))) << \
++	 (((id) % 4) * BITS_PER_BYTE))
++#define   GPU_SYSC_ALLOC_NEVER_ALLOC			2
++
+ #endif /* __PANTHOR_GPU_REGS_H__ */
+diff --git a/drivers/gpu/drm/panthor/panthor_hw.h b/drivers/gpu/drm/panthor/panthor_hw.h
+index 8d61a1099aa5..6b3227ea8e06 100644
+--- a/drivers/gpu/drm/panthor/panthor_hw.h
++++ b/drivers/gpu/drm/panthor/panthor_hw.h
+@@ -4,9 +4,13 @@
+ #ifndef __PANTHOR_HW_H__
+ #define __PANTHOR_HW_H__
+ 
++#include <drm/drm_print.h>
++
+ #include "panthor_device.h"
+ #include "panthor_gpu_regs.h"
+ 
++#define PANTHOR_PBHA_NO_SYSC				15
++
+ /**
+  * struct panthor_hw_ops - HW operations that are specific to a GPU
+  */
+@@ -105,6 +109,35 @@ static inline bool panthor_hw_is_devfreq_disabled(struct panthor_device *ptdev)
+ 	return data->devfreq_disabled;
+ }
+ 
++static inline bool panthor_hw_has_sysc_pbha(struct panthor_device *ptdev)
++{
++	const struct panthor_gpu_id *gpu_id = &ptdev->gpu_id;
++
++	/*
++	 * SYSC_PBHA_OVERRIDE is available from arch 11.0.3 onwards, and is
++	 * currently only programmed by panthor_gpu_l2_power_on() (arch < 14).
++	 */
++	return (gpu_id->arch_major >= 12 && gpu_id->arch_major < 14) ||
++	       (gpu_id->arch_major == 11 &&
++		(gpu_id->arch_minor > 0 || gpu_id->arch_rev >= 3));
++}
++
++static inline bool panthor_hw_imported_bo_no_sysc(struct panthor_device *ptdev)
++{
++	const struct panthor_soc_data *data = ptdev->soc_data;
++
++	if (!data || !data->imported_bo_no_sysc)
++		return false;
++
++	if (!panthor_hw_has_sysc_pbha(ptdev)) {
++		drm_err_once(&ptdev->base,
++			     "imported_bo_no_sysc is only supported on GPU architecture 11.0.3 to 13.x\n");
++		return false;
++	}
++
++	return true;
++}
++
+ static inline bool panthor_hw_has_gpu_discover(struct panthor_device *ptdev)
+ {
+ 	return ptdev->gpu_id.arch_major >= 15;
+diff --git a/drivers/gpu/drm/panthor/panthor_mmu.c b/drivers/gpu/drm/panthor/panthor_mmu.c
+index 718160c0779a..f1aafda024d9 100644
+--- a/drivers/gpu/drm/panthor/panthor_mmu.c
++++ b/drivers/gpu/drm/panthor/panthor_mmu.c
+@@ -2256,6 +2256,10 @@ panthor_vm_exec_map_op(struct panthor_vm *vm, u32 flags,
+ 	struct panthor_gem_object *bo = to_panthor_bo(op->gem.obj);
+ 	int prot = flags_to_prot(flags);
+ 
++	if (!vm->for_mcu && panthor_hw_imported_bo_no_sysc(vm->ptdev) &&
++	    drm_gem_is_imported(&bo->base))
++		prot |= IO_PGTABLE_ARM_PBHA(PANTHOR_PBHA_NO_SYSC);
++
+ 	if (flags & DRM_PANTHOR_VM_BIND_OP_MAP_SPARSE)
+ 		return panthor_vm_map_sparse(vm, op->va.addr, prot,
+ 					     bo->dmap.sgt, op->va.range);
+@@ -2919,6 +2923,9 @@ panthor_vm_create(struct panthor_device *ptdev, bool for_mcu,
+ 		.free		= free_pt,
+ 	};
+ 
++	if (!for_mcu && panthor_hw_imported_bo_no_sysc(ptdev))
++		pgtbl_cfg.quirks |= IO_PGTABLE_QUIRK_ARM_PBHA;
++
+ 	vm->pgtbl_ops = alloc_io_pgtable_ops(ARM_64_LPAE_S1, &pgtbl_cfg, vm);
+ 	if (!vm->pgtbl_ops) {
+ 		ret = -EINVAL;
 -- 
-Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+2.53.0
+
 
