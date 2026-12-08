@@ -2,111 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE241606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 16:14:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E440E606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 16:16:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PXdiBj2c;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNBp7lIT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1M6qE8OF;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gIcPt0DO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=tRpypDGKPBjPPjiafAyQuTy8XpoylLhb6/Wk3DW2S30=; b=PXdiBj2cap9BL0/wBRrtdcK0Gc
-	jwaKlOLQPbbUX1hTOPHGAn4b9hr59sIwoP4F4EOtj9Cj2Hyn6GdS9yPcwtykqUVKOhfFQtwrxfwTm
-	PJF1IIUzMDsdymIHgW2fmhB6WM83SbkAbRsqfJLSmtFYcL9mgkwlsFcnuiUYfunPkzVXqXU7MMWsF
-	dggXaIWPGclsTMDGN0/dxq+KhiLJiKjeJxJzU0YnPy93T7os9X0Jt4LULZy7vGPzhMasO4+1X8C/V
-	PVJ/6//psFYKN1pnTb+cIA/BgBw7zalI/y423FATUQ5MRgzcLm50s+LMbVZ/0oozU0BpW8AWeX9po
-	adTHEb7w==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=pdBPxwxLgy1sPHUdnzSQ8eA4EzJinIfbMojSltIADGo=; b=1M6qE8OF6JBIbu
+	bPb4UcXdeAKJVxEfgQuP/pSK3MOiwqnBtJyDlvVMVkMNikPfJwoghYT+DTboxndZrouyELeo+pdrT
+	QmB72lgQLEg+2duaFXpcvfQyP5z76sxxQD04/G2Vbq34uI/iL0XLSLDLMS8RK8xUA1ORehnuUvjVD
+	U6p7dM20Uve+I8xBxKoKkYPEZnU0S0FdynXDzG3YCCopA4pbUX8XvlYkvnOTNo+1eL34hUdeeRhVo
+	xCPoFi/LMXdC6zEi2DfL3B2XMlxG09LqAG6epKHBJY0BM1CqIPOk0lrOSMZcAC1lMiK2/Vwi9h0aw
+	XMgLlJIErHg32it/Cczw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaxOe-00000009TLk-2sqz;
-	Tue, 08 Dec 2026 15:46:28 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xaxrS-00000009YxD-23a5;
+	Tue, 08 Dec 2026 16:16:14 +0000
+Received: from mail-yw1-x112e.google.com ([2607:f8b0:4864:20::112e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaxOc-00000009TKb-1p1K;
-	Tue, 08 Dec 2026 15:46:27 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AA43462693;
-	Tue,  8 Dec 2026 15:46:25 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796744785;
-	b=yPGV/+8H932Q29Zq32rOy8vXlyWjBMjAIsKWYpgxoCVirQoWq3daefhlJgjFNrD8+6Mq
-	 mW49+kPITErz3LC0dM9OKXHQd6qhzsXdqb54/AlHb9oBvoY1bLsfkARrwaLoQmWxGvVPE
-	 M8qGqMV/G2UgcCkwJfCJY1ybALzqinhGir/H+aRg46KW2oOvlcm7XDQszP5p7rk7He3J9
-	 DNeWBwQL7BvCW2L4vSQRawb/6IFya8+fb189ZeM0KccC9yJjPwvV4X65GkHr1LEDzC1WY
-	 FncHUaZfIbeo8U4Qv0MtrNj3Y+QoPZyBbd1XRaR72f8ehdwcpdegG1rpMYk8rvUkBPQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796744785;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tRpypDGKPBjPPjiafAyQuTy8XpoylLhb6/Wk3DW2S30=;
-	b=T7niri3kecQRhNJ+53MKjbxjHQne+M3u9Oq/PnvCvcW4yEC7EeBva/xovDVWMpCectqp
-	 3G1Z03aeNhKxiXScxfithrpaBM5QwlZbb0SoBOA8yy5nsDKB1VgNjDyz21Zk1slI2B9op
-	 S9/BzC8DpvETq8FiXoxKss7CEQB5TtMUoMmHOYVv5lFW/Y7kr2pDqo/UKfOfm9LkXmM/1
-	 NsmwleRG25zWr2DOjAOEixutO1h0yAE/hL+yzhvX1lQ7zjyuZxIezSSWG7lj//La+Efob
-	 SMi5pVBxSBR0tvwjdN/rs8E1m+le65iLaXXfCokUJzr8nadR0dYh5pl4EgwV5Y2BtWQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7EBB11F00A07;
-	Tue,  8 Dec 2026 15:46:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796744785;
-	bh=tRpypDGKPBjPPjiafAyQuTy8XpoylLhb6/Wk3DW2S30=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=mNBp7lIT/g+Xz4DfK9tW4KZdOyxQkRQlI/G851B3wEOJl0TKIqTv+RBr8HGKZV46N
-	 MKkpBBdb4wW+WxsUt6k8GdKUQKzxFRUnryvvrZ4se658VQ+9llN9FpGRPq+5gFfeBB
-	 uxwHdF5g0MACONa2Mp1g1+wwuxmmblMJqmN1nvJswfSJW27GGSNoFN9cdjOXqSsWl9
-	 OV2dmzzXo/GV5ajeIWDxNEIG06u42Wv5YV8vFhF+mgP9pFsC9uc4+wbGW9xnXiJ9bC
-	 vYH05iKAS6k4JVKeTqW6Siz1YXw9W8LdSpPH36yHrK2oEAHMFJiPsjZx5k1a//S8An
-	 SbuomRkoWoCEA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0C666513D9;
-	Tue,  8 Dec 2026 15:46:24 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 15:46:09 +0000
-Subject: [PATCH RFC net-next 3/3] net: ethernet: mtk_eth_soc: expose the
- MT7620 CPU GDM1 counters
+	id 1xaxrO-00000009Yve-2WWI
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 08 Dec 2026 16:16:13 +0000
+Received: by mail-yw1-x112e.google.com with SMTP id 00721157ae682-8b4d07494b0so11221167b3.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 08:16:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796746569; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EFp3C+Y80hNjBaG+jAaAHANWQt2ervdV8Ek1SJeVY3g/ddA7iV05eGA/U7MtwVDSbQ
+         vCj1rj7+oFGNMQKRxKXPqiZ83xSyuOPKCRQS1SEEmNOi+8jDD2T/XNH4/hD9jA/Q7k92
+         CNlzgGa/iVFXJLgPtK+hQzvXu8adimR2E2aFgkRY1IGnO6Cs8LtJ5WtZeLVf80ngdyTe
+         BKRywWH2wzoBHBm3eHxXkjHQOPN8oFQU/X4KWFCxBZ06lkPYKgD0n+IgzlE/iBlA33Eo
+         RWFH8Ly1MEKVz4qHJ2COOHDRdwq03v7IWXXmyNVnTSRAN00z7CHWEgonEftQBPe8F8QS
+         vxkQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=pdBPxwxLgy1sPHUdnzSQ8eA4EzJinIfbMojSltIADGo=;
+        fh=M6QNhPmDvCaUBNjlL6DvYd+Q5Af2unSKkOAs0Cwu9ak=;
+        b=dgM1dsm2hZMFG1N2fnvaTMCaxQCbu2Yw6GnB/x+CKORx3NjKBsBPjnZtLGE9Um506y
+         rmC2giDaUmu7Bi2wNNbKMxDmhkaLXmNFWWwzWPJEQ0TtpBqeFSgf96J2VglQqrjwJj72
+         JjCH4VLy8iHVQreCc/fNzoTGDss6+d696M3IIWQI7TtmJn7lb7md35ADl6w4nGBFiDob
+         Feih3WbWcrcZnPz7IhOp4trzZVzZDz7MX27NwKoXV8D625KcoZX1QYHK5W4QppnAtPOU
+         BfTUScgc3aJMKAkPb5qWp03aEwN17WlgK92k4iwDb+0Zv2ClYHIpNxMq0jtiCe90ihWb
+         Q7sQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796746569; x=1797351369; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pdBPxwxLgy1sPHUdnzSQ8eA4EzJinIfbMojSltIADGo=;
+        b=gIcPt0DO+GitfnNkqrJn9qJsHicDk4mIwes1JrnNkFLplsgh/CpoYaZVEpmxI2nWyR
+         fAS4SeRf8Sf/Ud3m1hjlm56RoDeJkU2tyyXIRsia22HoirtLlX0gGgO2MTw2tGWXnikO
+         ER3vnOzxS2ZomQzeND+aihZ/0Wsb84ChJaq81GOHnX3Ox85Iyp37v29XEJlEuFCxAGrS
+         BS24EFbYm46FZ72CKrcasPJbaSewhkZrFolvSwqk6MbCRGshfQQ4Gv9OdwrdlA2Qok94
+         DLd2YIernc+U3eUdQ8x0/jSRqBBPp7pdvsd4NEcqa7c8nz9H9ErbsUUD8nDPIQ0pUAYw
+         bSRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796746569; x=1797351369;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pdBPxwxLgy1sPHUdnzSQ8eA4EzJinIfbMojSltIADGo=;
+        b=0A809KPWc2+YZgk6AtZJQ6dbulO5O71hSrNPO+FARhj3Jviw4QkNCYGakiDgPn4w1g
+         82mbqiTWtFofsNDW8isc5lX1GNWBs2BrSVUBpJo0997xHf6bYXddxcsiFiaWVEKwoKCz
+         LRAB40DdqUXdKx6uLyr6iynHFnehDHXU9g2y6VV0ZZH5wxjg+RcsK9AgN+JQLrgR+zLn
+         GjE/WpjUqJiBKFBpEKBQB0LT+zD4f+3i9IUz05GOiH9xTlA+dvtYAF7n9VBSaH14wJpC
+         uhB3yegvm+OlOFYvwDaimyCPSyzWqU1acXXS5K/rEwGvNpMEEd6StVsYzDVtQXFFB7yc
+         azhw==
+X-Forwarded-Encrypted: i=1; AL+hErGkWchVaH+isl5YTiFOdmg1sjNQzOe85yBRxn5IdRaglBpbo9t1bwto3L+rzRHvxh4wrqmGTDXY97/qCo3UtkSl@lists.infradead.org
+X-Gm-Message-State: AB4q+uHmrsObfEs4bvJxXponiKdrBv/uf2oZPBoA5ZIcgSyIDRURNGU5
+	p8sn1BPDpr8kxFBoZW6i+y7EpE4C7bm9CiYxRS3vHw/qlNZEAuq5L4MZt6VjgDdiv5QFcuL1FST
+	E1PKiCJGBVObT8Vg1ypwH5TSFgTB0atE=
+X-Gm-Gg: AZFdTZelpgfQMh4fjyUyrFT3Pf6/W4axmWAMNffpwjVYXHU7APCyoyQvLJW+LGpAEhf
+	1EPcaDqSupsctkK9FtgGa5Rsnb2rQnhTtMqhLC1A8iNU1l3i03x8tQFZ3sTWphn9xEYfcIlD/3e
+	9Ej+J5oNeaHfbW1qFhhT4c1rTjJXFZJ+03sTkFMg6Nou/LUeg22Tuo7/f98QMBB6d160s9+LDis
+	m8HPYKF37ZIpfzE3V/GCYSHyoVvZyX2g+wvL+smguf/WN2zlmFjTz1JmExAmNKb47TkoZwL3zV9
+	ucEFHplZh8oFvqxwEVV8Mqlc8t47rzAdxbgNrKjzoBrl/ttwXWFrHqsKBd2lOO+E+ENsEBvQsNM
+	uxkgeewz8ac/WbWFnqoHRL6HN/TcxqNUk8W5+d0C//7ZENiYPL8pifOlY/6sIf2fRcaaXoMhuHY
+	F0C3G3Cm2jcrVPpDh6uFF2ctdsAnVyLuFam/La4Im2R5qT6UvvTuGf2sFB
+X-Received: by 2002:a05:690c:6606:b0:8b3:b01:74c3 with SMTP id
+ 00721157ae682-8b724e85348mr15554027b3.23.1796746569001; Tue, 08 Dec 2026
+ 08:16:09 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-mt7620-ethernet-rfc-20261208-v1-3-44b4251d6e6d@gmail.com>
-References: <20261208-mt7620-ethernet-rfc-20261208-v1-0-44b4251d6e6d@gmail.com>
-In-Reply-To: <20261208-mt7620-ethernet-rfc-20261208-v1-0-44b4251d6e6d@gmail.com>
-To: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Russell King <linux@armlinux.org.uk>
-Cc: devicetree@vger.kernel.org, Ho Jie Feng <hjf3108@gmail.com>, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796744782; l=8506;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=UVlFF4rMFRoL3bDKCdqy9mF6Yh/z3kA5ZuKIvNHpuwg=;
- b=LxmqLck7C/K6mI10MQ8mMpxIilUB0RucnB3DQ2YbJrvF2JIeA6BRrxqlra2aIHUm4YKanTh98
- eHOAbJ/025QAayhm8ay26KvFeIKX4POXxD+wbHnqmS7DIxcFulVQ+fk
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Content-Transfer-Encoding: 7bit
+References: <20261208114537.148960-1-dev@deq.rocks>
+In-Reply-To: <20261208114537.148960-1-dev@deq.rocks>
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Date: Tue, 8 Dec 2026 11:15:56 -0500
+X-Gm-Features: Aa3M54qVgaP7F-kRKH7mq2703WFfacQm9_zct4LgRrkOeq_3XxhwKG8s3oPv0KY
+Message-ID: <CABBYNZKeaFbpbnMER7DhwRLEk3sAJ-7bME86JHPhtuZrEh19eQ@mail.gmail.com>
+Subject: Re: [PATCH v4 0/3] Bluetooth: hci_bcm4377: resume after ACPI S3 and ASPM
+To: Andre Eikmeyer <dev@deq.rocks>
+Cc: sven@kernel.org, marcel@holtmann.org, j@jannau.net, neal@gompa.dev, 
+	asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Raymond Berger <ray.berger@archive.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261208_081610_700930_5BB7A901 
+X-CRM114-Status: GOOD (  23.56  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,248 +119,78 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: dormancygrace@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+Hi Andre,
 
-The MT7620 conduit only reports software interface counters. Its CPU
-GDM1 MIB uses different offsets from NETSYS, so the generic hardware
-statistics path would read unrelated registers, and the switch port MIB
-does not account for frames the frame engine drops for checksum or
-length errors.
+On Tue, Dec 8, 2026 at 6:45=E2=80=AFAM Andre Eikmeyer <dev@deq.rocks> wrote=
+:
+>
+> After ACPI S3 the Bluetooth function of the BCM4377 comes back without
+> its firmware. Patch 2 probes it again after such a resume.
+>
+> When the previous controller is still being released, the re-probe
+> registers the new one under another index, which runs into the probe
+> return check fixed in patch 1. Patch 1 is a fix on its own and goes
+> first.
+>
+> Because of a hardware erratum the driver keeps ASPM disabled on the
+> whole link to the Wi-Fi and Bluetooth chip for as long as it is bound,
+> which holds the CPU package at PC3. Patch 3 disables ASPM only while
+> the firmware boots and restores it once the firmware runs, also after
+> the re-probe from patch 2.
+>
+> The Wi-Fi function of the same chip needs the same after S3 and goes to
+> linux-wireless in "wifi: brcmfmac: pcie: S3 suspend and resume on the
+> T2 Mac chips".
+>
+> Tested on MacBookAir9,1 and MacBookPro15,4.
+>
+> Changes in v4:
+> - Rebase on bluetooth-next
+> - Patch 3: restore ASPM when the probe fails before the firmware runs,
+>   keep Sven's Acked-by, the change only touches the error path
+> - Patch 3: the commit message says only that the package no longer
+>   stops at PC3
+> - Add Raymond's Tested-by
+>
+> Changes in v3:
+> - Rebase on bluetooth-next
+> - Patch 1: shorter subject, add Sven's Reviewed-by from v1
+> - Patch 3: add Sven's Acked-by
+>
+> Changes in v2:
+> - Add patch 3, keep ASPM off only while the firmware boots
+> - Patches 1 and 2 are unchanged
+>
+> v3: https://lore.kernel.org/all/20261127132501.262651-1-dev@deq.rocks/
+> v2: https://lore.kernel.org/all/20261111120248.21062-1-dev@deq.rocks/
+> v1: https://lore.kernel.org/all/20261107154839.89941-1-dev@deq.rocks/
+>
+> Andre Eikmeyer (3):
+>   Bluetooth: hci_bcm4377: check hci_register_dev() for a negative return
+>   Bluetooth: hci_bcm4377: probe again after a resume through firmware
+>   Bluetooth: hci_bcm4377: keep ASPM off only while the firmware boots
+>
+>  drivers/bluetooth/hci_bcm4377.c | 103 ++++++++++++++++++++++++++++----
+>  1 file changed, 92 insertions(+), 11 deletions(-)
+>
+>
+> base-commit: 37d36a7c7d904fe7f4151c575ddebe2111a7cad1
+> --
+> 2.56.1
 
-Add the twelve CPU GDM1 counters to ethtool: bytes, packets, TX skips
-and collisions, RX overflow, FCS, length and checksum errors, and flow
-control frames. The rtnetlink counters stay in software.
+Sashiko flagged several problems with this set:
 
-The registers are 32 bits wide and clear on read. Accumulate them in
-the existing 64-bit statistics under the statistics lock, poll them
-once per second while the conduit is open, and serialise ethtool reads
-with that worker. Cancel the worker before DMA is shut down, drain the
-counters on close and before a forced frame engine reset, and return
-the cached totals while the interface is down or resetting.
+https://sashiko.dev/#/patchset/20261208114537.148960-1-dev%40deq.rocks
 
-Link: https://w.electrodragon.com/w/images/5/51/MT7620_ProgrammingGuide_20121101.pdf
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 99 +++++++++++++++++++++++++----
- drivers/net/ethernet/mediatek/mtk_eth_soc.h |  1 +
- 2 files changed, 86 insertions(+), 14 deletions(-)
-
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index ffbd75244710..8fee03b6ca53 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -267,6 +267,28 @@ static const struct mtk_ethtool_stats {
- 	MTK_ETHTOOL_XDP_STAT(tx_xdp_xmit_errors),
- };
- 
-+#define MT7620_MIB_STAT(x, reg) \
-+	{ #x, offsetof(struct mtk_hw_stats, x) / sizeof(u64), reg }
-+
-+static const struct {
-+	char str[ETH_GSTRING_LEN];
-+	u16 offset;
-+	u16 reg;
-+} mt7620_mib[] = {
-+	MT7620_MIB_STAT(tx_bytes, 0x00),
-+	MT7620_MIB_STAT(tx_packets, 0x04),
-+	MT7620_MIB_STAT(tx_skip, 0x08),
-+	MT7620_MIB_STAT(tx_collisions, 0x0c),
-+	MT7620_MIB_STAT(rx_bytes, 0x20),
-+	MT7620_MIB_STAT(rx_packets, 0x24),
-+	MT7620_MIB_STAT(rx_overflow, 0x28),
-+	MT7620_MIB_STAT(rx_fcs_errors, 0x2c),
-+	MT7620_MIB_STAT(rx_short_errors, 0x30),
-+	MT7620_MIB_STAT(rx_long_errors, 0x34),
-+	MT7620_MIB_STAT(rx_checksum_errors, 0x38),
-+	MT7620_MIB_STAT(rx_flow_control_packets, 0x3c),
-+};
-+
- static const char * const mtk_clks_source_name[] = {
- 	"ethif",
- 	"sgmiitop",
-@@ -1187,15 +1209,18 @@ void mtk_stats_update_mac(struct mtk_mac *mac)
- 	struct mtk_hw_stats *hw_stats = mac->hw_stats;
- 	struct mtk_eth *eth = mac->hw;
- 
--	/* MT7620 uses a different MIB layout. The conduit keeps software
--	 * netdev counters.
--	 */
--	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
--		return;
--
- 	u64_stats_update_begin(&hw_stats->syncp);
- 
--	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-+		u64 *data = (u64 *)hw_stats;
-+		int i;
-+
-+		/* CPU GDM1 counters clear on read, unlike the switch port MIB. */
-+		for (i = 0; i < ARRAY_SIZE(mt7620_mib); i++)
-+			data[mt7620_mib[i].offset] +=
-+				mtk_r32(eth, eth->soc->reg_map->gdm1_cnt +
-+					mt7620_mib[i].reg);
-+	} else if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
- 		hw_stats->tx_packets += mtk_r32(mac->hw, MT7628_SDM_TPCNT);
- 		hw_stats->tx_bytes += mtk_r32(mac->hw, MT7628_SDM_TBCNT);
- 		hw_stats->rx_packets += mtk_r32(mac->hw, MT7628_SDM_RPCNT);
-@@ -1270,6 +1295,24 @@ static void mtk_stats_update(struct mtk_eth *eth)
- 	}
- }
- 
-+static void mt7620_stats_read(struct mtk_eth *eth)
-+{
-+	struct mtk_hw_stats *stats = eth->mac[0]->hw_stats;
-+
-+	spin_lock_bh(&stats->stats_lock);
-+	mtk_stats_update_mac(eth->mac[0]);
-+	spin_unlock_bh(&stats->stats_lock);
-+}
-+
-+static void mt7620_stats_poll(struct work_struct *work)
-+{
-+	struct mtk_eth *eth = container_of(work, struct mtk_eth,
-+					 mt7620_stats_work.work);
-+
-+	mt7620_stats_read(eth);
-+	schedule_delayed_work(&eth->mt7620_stats_work, HZ);
-+}
-+
- static void mtk_get_stats64(struct net_device *dev,
- 			    struct rtnl_link_stats64 *storage)
- {
-@@ -3812,8 +3855,12 @@ static int mtk_open(struct net_device *dev)
- 	phylink_start(mac->phylink);
- 	netif_tx_start_all_queues(dev);
- 
--	if (mtk_is_netsys_v2_or_greater(eth) ||
--	    MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-+		schedule_delayed_work(&eth->mt7620_stats_work, HZ);
-+		return 0;
-+	}
-+
-+	if (mtk_is_netsys_v2_or_greater(eth))
- 		return 0;
- 
- 	if (mtk_uses_dsa(dev) && !eth->prog) {
-@@ -3868,6 +3915,7 @@ static void mtk_stop_dma(struct mtk_eth *eth, u32 glo_cfg)
- 		break;
- 	}
- 	if (i == 10 && MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-+		mt7620_stats_read(eth);
- 		reset_control_assert(eth->rst_fe);
- 		usleep_range(60, 120);
- 		reset_control_deassert(eth->rst_fe);
-@@ -3892,6 +3940,9 @@ static int mtk_stop(struct net_device *dev)
- 	if (!refcount_dec_and_test(&eth->dma_refcnt))
- 		return 0;
- 
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+		cancel_delayed_work_sync(&eth->mt7620_stats_work);
-+
- 	for (i = 0; i < MTK_MAX_DEVS; i++)
- 		mtk_gdm_config(eth, i, MTK_GDMA_DROP_ALL);
- 
-@@ -3907,6 +3958,9 @@ static int mtk_stop(struct net_device *dev)
- 		mtk_stop_dma(eth, eth->soc->reg_map->qdma.glo_cfg);
- 	mtk_stop_dma(eth, eth->soc->reg_map->pdma.glo_cfg);
- 
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+		mt7620_stats_read(eth);
-+
- 	mtk_dma_free(eth);
- 
- 	for (i = 0; i < ARRAY_SIZE(eth->ppe); i++)
-@@ -4754,7 +4808,7 @@ static void mtk_get_drvinfo(struct net_device *dev,
- 	strscpy(info->driver, mac->hw->dev->driver->name, sizeof(info->driver));
- 	strscpy(info->bus_info, dev_name(mac->hw->dev), sizeof(info->bus_info));
- 	info->n_stats = MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620) ?
--			0 : ARRAY_SIZE(mtk_ethtool_stats);
-+			ARRAY_SIZE(mt7620_mib) : ARRAY_SIZE(mtk_ethtool_stats);
- }
- 
- static u32 mtk_get_msglevel(struct net_device *dev)
-@@ -4789,8 +4843,12 @@ static void mtk_get_strings(struct net_device *dev, u32 stringset, u8 *data)
- 	struct mtk_mac *mac = netdev_priv(dev);
- 	int i;
- 
--	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
-+	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620)) {
-+		if (stringset == ETH_SS_STATS)
-+			for (i = 0; i < ARRAY_SIZE(mt7620_mib); i++)
-+				ethtool_puts(&data, mt7620_mib[i].str);
- 		return;
-+	}
- 
- 	switch (stringset) {
- 	case ETH_SS_STATS: {
-@@ -4810,7 +4868,8 @@ static int mtk_get_sset_count(struct net_device *dev, int sset)
- 	struct mtk_mac *mac = netdev_priv(dev);
- 
- 	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
--		return sset == ETH_SS_STATS ? 0 : -EOPNOTSUPP;
-+		return sset == ETH_SS_STATS ? ARRAY_SIZE(mt7620_mib) :
-+					     -EOPNOTSUPP;
- 
- 	switch (sset) {
- 	case ETH_SS_STATS: {
-@@ -4850,9 +4909,20 @@ static void mtk_get_ethtool_stats(struct net_device *dev,
- 	unsigned int start;
- 	int i;
- 
--	/* MT7620 has no NETSYS MIB block; rtnetlink uses software counters. */
--	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
-+	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620)) {
-+		if (netif_running(dev) && netif_device_present(dev) &&
-+		    !test_bit(MTK_RESETTING, &mac->hw->state))
-+			mt7620_stats_read(mac->hw);
-+
-+		data_src = (u64 *)hwstats;
-+		do {
-+			start = u64_stats_fetch_begin(&hwstats->syncp);
-+			for (i = 0; i < ARRAY_SIZE(mt7620_mib); i++)
-+				data[i] = data_src[mt7620_mib[i].offset];
-+		} while (u64_stats_fetch_retry(&hwstats->syncp, start));
-+
- 		return;
-+	}
- 
- 	if (unlikely(test_bit(MTK_RESETTING, &mac->hw->state)))
- 		return;
-@@ -5371,6 +5441,7 @@ static int mtk_probe(struct platform_device *pdev)
- 	eth->rx_dim.mode = DIM_CQ_PERIOD_MODE_START_FROM_EQE;
- 	INIT_WORK(&eth->rx_dim.work, mtk_dim_rx);
- 	INIT_DELAYED_WORK(&eth->reset.monitor_work, mtk_hw_reset_monitor_work);
-+	INIT_DELAYED_WORK(&eth->mt7620_stats_work, mt7620_stats_poll);
- 
- 	eth->tx_dim.mode = DIM_CQ_PERIOD_MODE_START_FROM_EQE;
- 	INIT_WORK(&eth->tx_dim.work, mtk_dim_tx);
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.h b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-index 45f4b4ed877e..d33fd82cb704 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-@@ -1355,6 +1355,7 @@ struct mtk_eth {
- 	struct rhashtable		flow_table;
- 
- 	struct bpf_prog			__rcu *prog;
-+	struct delayed_work		mt7620_stats_work;
- 
- 	struct {
- 		struct delayed_work monitor_work;
-
--- 
-2.53.0
-
-
+--=20
+Luiz Augusto von Dentz
 
