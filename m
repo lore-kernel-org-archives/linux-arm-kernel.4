@@ -2,52 +2,52 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE3A0606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 02:43:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00431606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 02:43:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0+mxE+vt;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+X/MAie
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YMlTVLNa;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z2cisb9b
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
 	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=FNV/WNM/zSL3Gs/6pzilu/aI1E4btmgfj4Xf3Mt1g6A=; b=0+mxE+vtTTgTrN
-	Yuie/Xr2ZaOpcH7RfIgYdvPCFunVtLFgLksEDV0eSC+GrmJiOX7EvdajEQVGnyL7jV4hLgaXsKuFm
-	Xx00wJFtgN3xfx2cpG5KUmaR+8SUVN+n2Jv0mRg7v9AoYCyAOAEtO1gIEv8fEKxH7xBL/T+5+rM/5
-	HVtTxBnwFPk7Sjk8I52NFprWnbDyYbSyjwa7Cd4NBSDjmGnjxDbdnIN/au06225O5j0c1ZIEMQSVF
-	O7+kMrEjNH6N1GFOOSuU/pRDoEUGOT4k7sg1P1E8syxM79hwJlLoJmRo24LccKbcFpsL+Grvs0Q2s
-	j2qgUqnzetsE5LSCBjtw==;
+	List-Owner; bh=2xYgwrNtLcW/Kaw+84iF0rPDOxmaAxKmjTltL25mD8c=; b=YMlTVLNaLQbDJj
+	zQQo6bHydtChFZJwkrO0UAh75tWOTepXGUvao9EF+JfbAgcVxoZ7XVFOWoDOg0o5F/4JHP8l1EBle
+	wOr05etAoHqLGzcZ6UbWxlHHeatM5ppDIJe4SLA265xiTdKhvw6JqzS7It3V/KAC+E4BCBEkjkBKh
+	Z36aTDFsJa6QKAwIxAikD0mwHo2ovHtI1sKmgwxUdnjOnAJuvC+7FSSoK6L1b2SptRg9EeXS90D/P
+	71YdOlotARETga4VX70gi3JwpT/uX/soeq6J0rqzhlwe5gfBT61mCtIwAsZysa2PqLyQcsR2zD5eR
+	PMnw7YIfSbqvcdskbUhQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xalBA-00000007zzT-3TsV;
-	Tue, 08 Dec 2026 02:43:44 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xalBF-0000000801U-0J7g;
+	Tue, 08 Dec 2026 02:43:49 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xalB9-00000007zz9-2QTG;
-	Tue, 08 Dec 2026 02:43:43 +0000
+	id 1xalBB-00000007zzY-32oe;
+	Tue, 08 Dec 2026 02:43:45 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B0A71601B7;
+	by tor.source.kernel.org (Postfix) with ESMTP id BF6AB623D4;
+	Tue,  8 Dec 2026 02:43:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9B8D1F00A11;
 	Tue,  8 Dec 2026 02:43:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96B391F00936;
-	Tue,  8 Dec 2026 02:43:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796697822;
-	bh=FNV/WNM/zSL3Gs/6pzilu/aI1E4btmgfj4Xf3Mt1g6A=;
+	s=k20260515; t=1796697824;
+	bh=2xYgwrNtLcW/Kaw+84iF0rPDOxmaAxKmjTltL25mD8c=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Z+X/MAieYrEFJxOLclY+uisx6UuHPYvYx2Z/bbEB8N9Mvl9/pE5p7wFYRzD6YWkkM
-	 RGaaCQxRnLI+Rs+0CjBEK5i4LhJ7oUg7I1vEmIse8Y62jMwzRl015bHfpZ8w2Bt5/L
-	 K1DZpafhGRRfkvWYw3jdEjJ0fP2vFWdePrgdvdJL9xZCHPI70HP+l+IHvv1sTx9/u6
-	 3WuitNf1kafPNXd9Gke0CTUxu//e/wfiPbhU1T6jerD4xpCcSZ7qvNgVsC2pQfwXHZ
-	 MlE9QsNkGgvrZ8OYf9Tmg0/O9w8wkxVy2JoOoMrl0pRUfbOehsf3ab4PFXD2OzGqK2
-	 hTTndc4XH/wKA==
+	b=Z2cisb9bifobkSd1UgeyJPkkK/mFZaqjOSiqhOBjHieyvF0Mn8NzqRD8E7zPwc6eE
+	 K0cBoEufprFrlpgao8EQTMS0N7Xj/aAFvgexGfj3atOnB6uy7QTCv1OuHEgoEYdJ9r
+	 TiWPjR6uKh3IR7PC0jdpZ3THXS6UqSZWHSqqGqsjWw5uh+KAYNXrZK3yT1j7kXVpyp
+	 bUQqoa7fYVHFDqDVqSGGxZXKyFQJUfxnp3Kx/UceY9W9aPz/MZbvmndKf0oxDSCwXS
+	 DU5Yhg7XFcpCKC2A94Q6zCukW2FZwiEJw2us67Lpy2GD9uF0YFa16aPOTd2OqXdHJx
+	 WneI+WkBVi7EQ==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v17 3/9] clk: realtek: Add support for phase locked
- loops (PLLs)
+Subject: Re: [PATCH v17 6/9] clk: realtek: Add support for MMC-tuned PLL
+ clocks
 From: Brian Masney <masneyb@kernel.org>
 To: Yu-Chun Lin <eleanor.lin@realtek.com>
 Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
@@ -58,19 +58,19 @@ Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com,
  linux-realtek-soc@lists.infradead.org, james.tai@realtek.com, 
  cy.huang@realtek.com, stanley_chang@realtek.com, 
  Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261124023558.4088635-4-eleanor.lin@realtek.com>
+In-Reply-To: <20261124023558.4088635-7-eleanor.lin@realtek.com>
 References: <20261124023558.4088635-1-eleanor.lin@realtek.com>
- <20261124023558.4088635-4-eleanor.lin@realtek.com>
+ <20261124023558.4088635-7-eleanor.lin@realtek.com>
 Date: Mon, 07 Dec 2026 21:43:28 -0500
-Message-Id: <179669780802.76296.2831176455316824454.b4-review@b4>
+Message-Id: <179669780803.76296.4172928887148208379.b4-review@b4>
 X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4388; i=masneyb@kernel.org;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=915; i=masneyb@kernel.org;
  s=20250903; h=from:subject:message-id;
- bh=qvyARLgZO8FPuncu1SHy+6B2DCgwO2cQu++tuyGbA8Q=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLF8y6mfBV1rAjw+nz3SPP5syKhS7oNbdbo7pjHWV+Vf
- UejVvlNRykLgxgXg6yYIsuSXKOCiNRVtvfuaLLAzGFlAhnCwMUpABNRtWdkuKnoGp879+LJJw3b
- zCdJh5zJW+y9Q1JlllyS1tK0jAWHjBgZXsSt3rl/quOMGB27KwtOH+KT5hDWSZ4xf7Khc/tjTcN
- pPAA=
+ bh=uYNnLseQAYOwQTxlLE8641nPg5k0oiciLrODBl6kvlg=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLF864wXXJ1O+FrZb2X7XF3vE+29N+r3FW/jbKO3jo3+
+ fzbpWtlOkpZGMS4GGTFFFmW5BoVRKSusr13R5MFZg4rE8gQBi5OAZgIvyQjw++qrbxzrv8x3ff1
+ bKLRiW08yzxusc7vP3U+bt6tjan3IvYx/A9dVbts9etP3JcPhk6022O5x3xSoKB3lbmR0y7nsqT
+ Ht1gA
 X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
  fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -91,135 +91,31 @@ X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Provide a full set of PLL operations for programmable PLLs and a read-only
-> variant for fixed or hardware-managed PLLs.
+Hi Yu-Chun,
+
+> Add clk_pll_mmc_ops for enable/disable, rate control, and status operations
+> on MMC PLL clocks.
+> 
+> Also add clk_pll_mmc_phase_ops to support phase get/set operations.
 > 
 > Signed-off-by: Cheng-Yu Lee <cylee12@realtek.com>
+> Co-developed-by: Jyan Chou <jyanchou@realtek.com>
+> Signed-off-by: Jyan Chou <jyanchou@realtek.com>
 > Co-developed-by: Yu-Chun Lin <eleanor.lin@realtek.com>
 > Signed-off-by: Yu-Chun Lin <eleanor.lin@realtek.com>
 > ---
-> Changes in v17:
-> - Move the power-on sequence from '.enable()' to '.prepare()', and use
-> 'regmap_read_poll_timeout()' instead of the atomic variant: 'wait_freq_ready()'
-> can take up to 500 us, which is too long to busy-wait in atomic context.
-> - Drop the spinlock now that '.prepare()', '.unprepare()' and '.set_rate()'
-> are all serialized by 'prepare_lock'.
-> - Turn 'ftbl_find_closest_by_rate()' into a macro so that tables other than
-> 'struct rtk_freq_table' can use it.
-> ---
->  drivers/clk/realtek/Makefile         |   2 +
->  drivers/clk/realtek/clk-regmap-pll.c | 177 +++++++++++++++++++++++++++
->  drivers/clk/realtek/clk-regmap-pll.h |  44 +++++++
->  drivers/clk/realtek/freq_table.c     |  38 ++++++
->  drivers/clk/realtek/freq_table.h     |  45 +++++++
->  5 files changed, 306 insertions(+)
->  create mode 100644 drivers/clk/realtek/clk-regmap-pll.c
->  create mode 100644 drivers/clk/realtek/clk-regmap-pll.h
->  create mode 100644 drivers/clk/realtek/freq_table.c
->  create mode 100644 drivers/clk/realtek/freq_table.h
->
-> diff --git a/drivers/clk/realtek/Makefile b/drivers/clk/realtek/Makefile
-> index 13000ed4ba11..6fbe6e07b760 100644
-> --- a/drivers/clk/realtek/Makefile
-> +++ b/drivers/clk/realtek/Makefile
-> @@ -2,3 +2,5 @@
->  obj-$(CONFIG_RTK_CLK_COMMON) += clk-rtk.o
+> diff --git a/drivers/clk/realtek/freq_table.c b/drivers/clk/realtek/freq_table.c
+> index 3446657a437b..bf3d46df20c8 100644
+> --- a/drivers/clk/realtek/freq_table.c
+> +++ b/drivers/clk/realtek/freq_table.c
+> @@ -1,5 +1,6 @@
+>  // SPDX-License-Identifier: GPL-2.0-only
 >  
->  clk-rtk-y += clk-rtk-common.o
-> +clk-rtk-y += clk-regmap-pll.o
-> +clk-rtk-y += freq_table.o
-> diff --git a/drivers/clk/realtek/clk-regmap-pll.c b/drivers/clk/realtek/clk-regmap-pll.c
-> new file mode 100644
-> index 000000000000..cc356b679c40
-> --- /dev/null
-> +++ b/drivers/clk/realtek/clk-regmap-pll.c
-> @@ -0,0 +1,177 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Copyright (C) 2024-2026 Realtek Semiconductor Corporation
-> + * Author: Cheng-Yu Lee <cylee12@realtek.com>
-> + */
-> +
-> +#include <linux/export.h>
-> +#include <linux/regmap.h>
-> +#include "clk-regmap-pll.h"
-> +
-> +#define TIMEOUT 500
-> +
-> +static inline struct rtk_clk_regmap_pll *to_rtk_clk_regmap_pll(struct clk_hw *hw)
-> +{
-> +	struct rtk_clk_regmap *clkr = to_rtk_clk_regmap(hw);
-> +
-> +	return container_of(clkr, struct rtk_clk_regmap_pll, clkr);
-> +}
-> +
-> +static int wait_freq_ready(struct rtk_clk_regmap_pll *clkp)
-> +{
-> +	u32 pollval;
-> +
-> +	/*
-> +	 * Optional register: return success if not provided.
-> +	 */
-> +	if (!clkp->freq_ready_reg)
-> +		return 0;
-> +
-> +	return regmap_read_poll_timeout(clkp->clkr.regmap, clkp->freq_ready_reg, pollval,
-> +		(pollval & clkp->freq_ready_mask) == clkp->freq_ready_val, 1, TIMEOUT);
+> +#include <linux/limits.h>
+>  #include <linux/types.h>
+>  #include "freq_table.h"
 
-Do you know how long on average it takes for this to become ready?
-Timeout is 500 usec, and waking up every 1 usec seems a bit agressive.
-Would 10 usec for the sleep work?
-
-> +}
-> +
-> +static bool is_power_on(struct rtk_clk_regmap_pll *clkp)
-> +{
-> +	u32 val;
-> +
-> +	/*
-> +	 * If the PLL does not provide a power register, it is considered
-> +	 * to be always powered.
-> +	 */
-> +	if (!clkp->power_reg)
-> +		return true;
-> +
-> +	if (regmap_read(clkp->clkr.regmap, clkp->power_reg, &val))
-> +		return false;
-> +
-> +	return (val & clkp->power_mask) == clkp->power_val_on;
-> +}
-> +
-> +static int rtk_clk_regmap_pll_is_prepared(struct clk_hw *hw)
-> +{
-> +	struct rtk_clk_regmap_pll *clkp = to_rtk_clk_regmap_pll(hw);
-> +
-> +	return is_power_on(clkp);
-> +}
-> +
-> +static int rtk_clk_regmap_pll_prepare(struct clk_hw *hw)
-> +{
-> +	struct rtk_clk_regmap_pll *clkp = to_rtk_clk_regmap_pll(hw);
-> +	int ret;
-> +
-> +	if (!clkp->seq_power_on)
-> +		return 0;
-> +
-> +	if (is_power_on(clkp))
-> +		return 0;
-> +
-> +	ret = regmap_multi_reg_write(clkp->clkr.regmap, clkp->seq_power_on,
-> +				     clkp->num_seq_power_on);
-
-On a later patch, I mention the 200 usec sleep while holding a spinlock.
-You should be able to move that here outside the regmap.
-
-> +	if (ret)
-> +		return ret;
-> +
-> +	return wait_freq_ready(clkp);
-
-If this times out, then the PLL stays powered on. Should the off power
-sequence be ran?
+This can be dropped.
 
 Brian
 
