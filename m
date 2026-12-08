@@ -2,85 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 733C6606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 20:22:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B64B0606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 20:22:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rBb6A3qW;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kgVVg56a
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kPUiKaIL;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8y7fxzV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:
 	References:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:
 	Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=C6XemyFXh6LXroWzH31OcV3VquQzn9Lzcpy6Yz1pejU=; b=rBb6A3qWFarSBV
-	BxVEbgDZBPNZ+DA9nWZi8WAlZVCOFmha8eKD7+JPdo1o6k4aQF4GMb88y43mnQ5yLgOxW6NU2ajx4
-	wdXqGuX/TNanXlnr8kwFBQSaLwGWbN5ox3H39Mf4cYlCEdqQy/DUIhEhVAcp0r2vgPuFhqs5V6zYw
-	/a5G2AS6pMTYSUKmRHgvgTc4UQh0cysMe39ur6WNR1q33sHL2GVksu+QG0hOXCxbZVBluMGFlx5g2
-	0ez8uGl/4zj40pSV7uhbbPG8JIHkfBQ7AbKbfHge2sF4wb+H/KI0RIQZcsNfWF+EVtZjNEvc+dWmQ
-	P1rqtRzwzsbuzOpS0DZQ==;
+	List-Owner; bh=wG5bvlwEkG6g9TYXFHc+UAhknXHq9bMx1otR3ymdUv4=; b=kPUiKaILxvcvLz
+	SfAhK/0RQX3MfqZjK+Uvoagcy5h6VG4Ovk+n2WI0a2D6bOJIIsmmapTzqia9KWpbhZY2FM//1fukT
+	FBlmyAlFk6f85rGFj6mApUwAAXT0SY/O4gzfepW8pA+i+lg9TKzFlsbbbWu30p0ToQmN+pghl3aBs
+	9RhAImdyhsISklbPxn/U5e7De9ebcVoiVRGEjXs9SlBjTOG3bG2vcu99uFdjDpCMpR0vsx9lNNEUF
+	JtggSimrR03Q/EzDpXDs4XkuGVEiuwlg6sdzdjAL5oQjsmVnn/4lnJLYZhGkz+x1753oWgsT3+QtX
+	bzzEp2UL4hOo82uLZZVQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb1i5-0000000AFSx-082F;
+	id 1xb1i5-0000000AFTK-1SSX;
 	Tue, 08 Dec 2026 20:22:49 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb1hz-0000000AFRW-1kuF
+	id 1xb1hz-0000000AFRc-433c
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 20:22:43 +0000
+	Tue, 08 Dec 2026 20:22:44 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B1F65457DB;
-	Tue,  8 Dec 2026 20:22:42 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1138F60D89;
+	Tue,  8 Dec 2026 20:22:43 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796761362;
-	b=D+o0stXB1kbfevQqDUO8yUHWQN0SF9aVniS0XN9+KmJjjhPR6nJuzKdKaFmAQHSHNKRr
-	 tw7T1/AUPs9OC9CZ2YsIqbmOOTegaOMvK1Z4AYEfR2haiK5IEJgFXvK+s4wmY+bCM5ztF
-	 9zdm8cuwS5NJwOpNin21q8H8SVrHWksxy+2UDqEtYo3wBp3Z7cn+YWGWTj9gj6CifzEb2
-	 LJtH31vPHLTBfIOlLCaE8kjXG7EAm43K+zBHX17Rno7aS5p00vNyCbGFNMHo2NTBImUuW
-	 Wg08MpyDY4zwrai2yoTR4luLZtLfHIYNJqOOBtq2/zJYYraceYYPY9baPTfb4Ng6RbQ==
+	b=218GTFLTKWeUsI3fgnuO/0YJKdFsoeu/XNdQsUZBW2YkNzYlhnfn9j+ZLPa2SH7O+EE3
+	 TNPOXa1DQEHJuhZHIz/ayIZW3ej5VFbNItXWkIDVteOzMxFhJ0bxybzFmVdPh9b9ER4DU
+	 s/+CSjiV5gV9IsEOQkxIqVnFfDC6hUUwJGNF4j3O857XdoF+0jQfGQRQ8PEAaXPBLSiJB
+	 RTmiFGxmpV7ARhg46IBTIFoLJlnjw7T6149qwrY20oXSQ4IJIKmg4T9JhBaOpycvx92A7
+	 X9tmxw4eJc+tzyfTrq0aJyrfHzhRpS3naO4NwEDB/SY+6P1VIL3eLTRpBj4v7NogbAQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796761362;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=C6XemyFXh6LXroWzH31OcV3VquQzn9Lzcpy6Yz1pejU=;
-	b=nYfm6zT9MlqQcEfO1pIA1aD7Rl4pD+L+h3Bnm3ki9PmbK+7mfKE4F7AmUkLMziyzc6Qf
-	 LU1v0kUSu46FcOe1AbusY6VNwO8uUWX0t6f/1ca49i3eoBLrn/hUKIFNLy3CAhVBPARYR
-	 FiNjYsp1uCKdyNlQnVQ9bOcaOctxM8EyRdmf7ro1SJW3LsZ4s1uYoRxjNX0ZS9gXSDiLk
-	 OwyPwfvwIHn5JC1ZYljVetvnPrzYarkbKBj2vjC4seG2frpZslSnvv4qbgO2vaudX4JKV
-	 9ogvY5AGE7FnpiXApFr/UDCx92b+YNCSCuuOO+wBynVzEGFAIumBH8BSCqFHgGy/zbA==
+	bh=wG5bvlwEkG6g9TYXFHc+UAhknXHq9bMx1otR3ymdUv4=;
+	b=03XMegJRI9hIZNg1//lGAwxYX/ErIFjZj4Nuc9GTBJxz/uPXxVIjsq4IBz3u1BYuUTL8
+	 vuGXXhsbhX5mUT/DhgU0fiAKaABBZ4UU26PPL4uD+nV2wiJ5h6sy3WbOTzQDi8N4ECi2d
+	 n6TDjFKnzHpfFiB+2leHla/JnlemSsHdLJwO8hnyOhQCeNpiT1Lg4SmoBpeOj1avFRTBV
+	 UiyLhKKE728SwayF1QG8/Zoo1m8KFXpARaHXDIVOsIykQwfohhZSI8E8WA8SItVOVKZSS
+	 wS+Il8Eu6KiA0yTmPcNwhb6AFxOcipTdgkPiCxJo/szs9M1J1dKlvrs0vS/6di50C3A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1192E1F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id 3F7701F00A04;
 	Tue,  8 Dec 2026 20:22:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796761362;
-	bh=C6XemyFXh6LXroWzH31OcV3VquQzn9Lzcpy6Yz1pejU=;
+	bh=wG5bvlwEkG6g9TYXFHc+UAhknXHq9bMx1otR3ymdUv4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kgVVg56af3NYrd+9JkwveuZrmttAzW6RkWxSp5/YMrEspmRsl5/8e2roItDnQGB8X
-	 b3z3ZHYoNIUTAgnsrQLmNpFkC5qv3NFVpE2t8AXy5kF3BTUBSqEqDqcGMCe62gf6YV
-	 +duh2+/Dtvg4qyBS44+q6/3TEnQtGXrW69SGnySzcl3qHuU57Yn9NoZlD5K7SITcSa
-	 h06+rC1+2FUX/doIC9lcwzFxGZDgZIMNgXMG+3ec1eBWRBw3IOfebgTb36d/xT7BRo
-	 0j8iaafP5B6ozssqooDeSp3wjRld2rMFxR74kwzjmb5bv01LZLij4y+8zCzLwUJv9m
-	 ce8/w/NBNgWyw==
+	b=K8y7fxzVHCcXu4kdbM6wKb6wqsvW2r5xn96pAyf1vS1UIfDmjfGoQPIMYAKxdYJXO
+	 YtdRvh+IH1Kpq2rEuiEpteZvnrc4G2zdQ0xBqkui3Nv3aekdALKA9U8EJGBlB6Gnyv
+	 juToL3Ds0tzuAHOS0S6O60xN3vrRQq83/KlVvHnIJSa9eTJXTNt/Fck9nN9PfJi1aO
+	 aZ671mNoikAZ8qjuUZ7FiXWpj9WX6wi+lrACRZ19bShf3AGbHOEJH6bIrlBPR6TW/8
+	 TX2pt+PQUnQZNlT23H5Iq4TcxQMEE27+DyPpPEPi4CL10r3MVgJMwr7kt9gPYQ6MfV
+	 j3op4y6dDMNdg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 99FEA51547;
+	by lkml.kernel.org (Postfix) with ESMTP id C668051543;
 	Tue,  8 Dec 2026 20:22:41 +0000 (UTC)
 From: James Buck via B4 Relay <devnull+jbuck2005.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 15:22:40 -0500
-Subject: [PATCH 1/2] firmware: arm_scmi: sensors: Report a missing
- SENSOR_CONFIG_SET
+Date: Tue, 08 Dec 2026 15:22:41 -0500
+Subject: [PATCH 2/2] hwmon: (scmi) Keep sensors the platform cannot
+ configure
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-scmi-cfg-v1-1-05705bc92b5b@gmail.com>
+Message-Id: <20261208-scmi-cfg-v1-2-05705bc92b5b@gmail.com>
 References: <20261208-scmi-cfg-v1-0-05705bc92b5b@gmail.com>
 In-Reply-To: <20261208-scmi-cfg-v1-0-05705bc92b5b@gmail.com>
 To: Sudeep Holla <sudeep.holla@kernel.org>, 
@@ -88,13 +88,14 @@ To: Sudeep Holla <sudeep.holla@kernel.org>,
  Guenter Roeck <linux@roeck-us.net>
 Cc: arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-hwmon@vger.kernel.or, linux-kernel@vger.kernel.orgg, 
- James Buck <jbuck2005+linux@gmail.com>, stable@vger.kernel.org
+ James Buck <jbuck2005+linux@gmail.com>, 
+ Marek Vasut <marek.vasut@mailbox.org>, stable@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761360; l=3023;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761360; l=1954;
  i=jbuck2005@gmail.com; s=20261208; h=from:subject:message-id;
- bh=KIXRPVgcJovmS0Qnhl9cgwA3AyGVJYZDoqJ7Y8BHZJQ=;
- b=PNSAFS1W1E2qupWeMwuYyFYf1P5/gtjaOVQAc6DkFRx+kqTxgLcKEpgm7eFjoGcgsjLH4YPK+
- QpS48QhXc19B+oe7ckSDR4iohOr6XbQuTJQfLifnITgGMspzApq5F0W
+ bh=aZcFKkElt+sFzbigFyTRwo3ZkiF+i0FWE1U0hppUZRY=;
+ b=f3/GrvdN/XIvxa+qM3tfpUvdofyGafLLLXS5SCCmRLkcFHLZI4Avt/Y8UMsUF8ZZi79/rhHlx
+ XPRChyZdzvvBddqc5xwGCu3hZxShzfXeItiRn9EzbBnYZqPwhKVg8Ag
 X-Developer-Key: i=jbuck2005@gmail.com; a=ed25519;
  pk=LmNzr/W1tT/QVymgnQF1QVNS3MKhPSgg38UOQ0gYYGw=
 X-Endpoint-Received: by B4 Relay for jbuck2005@gmail.com/20261208 with
@@ -121,80 +122,50 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: James Buck <jbuck2005+linux@gmail.com>
 
-SENSOR_CONFIG_SET was added in version 2.0 of the SCMI sensor
-protocol. Platforms that implement an older version of the protocol,
-or leave the command out, still get the request from
-scmi_sensor_config_set() and fail it with whatever error their
-firmware picks. Callers cannot tell that apart from a real failure to
-configure a sensor.
+Since commit 72804d1631b3 ("hwmon: (scmi) Enable sensors to assure they
+can be read") the driver enables every sensor with SENSOR_CONFIG_SET
+and leaves out the ones where that fails. Since commit 68af85b730f9
+("hwmon: (scmi) Configure sensors before exposing channels") that
+covers the hwmon channels too, not only the thermal zones.
 
-That matters since scmi-hwmon started to enable every sensor with
-SENSOR_CONFIG_SET at probe and to drop the ones where that fails: on
-such a platform it now drops all of them.
+Platforms that do not implement SENSOR_CONFIG_SET fail the request for
+every sensor, so they lose all of their hwmon channels and thermal
+zones, although the sensors read fine. The CIX Sky1 firmware on my
+Orange Pi 6 is one of them: every sensor logs "Error enabling sensor
+... err=-2" and no scmi_sensors channel or thermal zone is left.
 
-Ask the platform once, with PROTOCOL_MESSAGE_ATTRIBUTES, whether it
-implements SENSOR_CONFIG_SET, and return -EOPNOTSUPP from
-scmi_sensor_config_set() without sending anything when it does not.
+The SCMI sensor protocol now reports a missing SENSOR_CONFIG_SET as
+-EOPNOTSUPP. Keep the sensor in that case: the agent cannot change its
+state, so it stays as the platform set it up, as it did before the
+driver started to enable sensors.
 
 Fixes: 72804d1631b3 ("hwmon: (scmi) Enable sensors to assure they can be read")
+Cc: Marek Vasut <marek.vasut@mailbox.org>
 Cc: stable@vger.kernel.org
 Signed-off-by: James Buck <jbuck2005+linux@gmail.com>
 ---
- drivers/firmware/arm_scmi/sensors.c | 12 ++++++++++++
- include/linux/scmi_protocol.h       |  3 ++-
- 2 files changed, 14 insertions(+), 1 deletion(-)
+ drivers/hwmon/scmi-hwmon.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/firmware/arm_scmi/sensors.c b/drivers/firmware/arm_scmi/sensors.c
-index 8cc78393c..6ff377e35 100644
---- a/drivers/firmware/arm_scmi/sensors.c
-+++ b/drivers/firmware/arm_scmi/sensors.c
-@@ -216,6 +216,7 @@ struct scmi_sensor_update_notify_payld {
- struct sensors_info {
- 	bool notify_trip_point_cmd;
- 	bool notify_continuos_update_cmd;
-+	bool config_set_cmd;
- 	int num_sensors;
- 	int max_requests;
- 	u64 reg_addr;
-@@ -809,6 +810,9 @@ static int scmi_sensor_config_set(const struct scmi_protocol_handle *ph,
- 	if (sensor_id >= si->num_sensors)
- 		return -EINVAL;
- 
-+	if (!si->config_set_cmd)
-+		return -EOPNOTSUPP;
-+
- 	ret = ph->xops->xfer_get_init(ph, SENSOR_CONFIG_SET,
- 				      sizeof(*msg), 0, &t);
- 	if (ret)
-@@ -1164,6 +1168,14 @@ static int scmi_sensors_protocol_init(const struct scmi_protocol_handle *ph)
- 	ret = scmi_sensor_attributes_get(ph, sinfo);
- 	if (ret)
- 		return ret;
-+
-+	/*
-+	 * SENSOR_CONFIG_SET only exists from version 2.0 of the protocol,
-+	 * so ask the platform whether it implements it.
-+	 */
-+	sinfo->config_set_cmd =
-+		!ph->hops->protocol_msg_check(ph, SENSOR_CONFIG_SET, NULL);
-+
- 	sinfo->sensors = devm_kzalloc_objs(ph->dev, *sinfo->sensors,
- 					   sinfo->num_sensors);
- 	if (!sinfo->sensors)
-diff --git a/include/linux/scmi_protocol.h b/include/linux/scmi_protocol.h
-index 3f7cc35eb..c64803863 100644
---- a/include/linux/scmi_protocol.h
-+++ b/include/linux/scmi_protocol.h
-@@ -510,7 +510,8 @@ enum scmi_sensor_class {
-  *			     supports it and if the @reading array size of
-  *			     @count entry equals the sensor num_axis
-  * @config_get: Get sensor current configuration
-- * @config_set: Set sensor current configuration
-+ * @config_set: Set sensor current configuration; returns -EOPNOTSUPP if the
-+ *		platform does not implement SENSOR_CONFIG_SET
-  */
- struct scmi_sensor_proto_ops {
- 	int (*count_get)(const struct scmi_protocol_handle *ph);
+diff --git a/drivers/hwmon/scmi-hwmon.c b/drivers/hwmon/scmi-hwmon.c
+index 91a63e92c..9762b296e 100644
+--- a/drivers/hwmon/scmi-hwmon.c
++++ b/drivers/hwmon/scmi-hwmon.c
+@@ -325,8 +325,13 @@ static int scmi_hwmon_probe(struct scmi_device *sdev)
+ 		case ENERGY:
+ 			type = scmi_types[sensor->type];
+ 			idx = --nr_count[type];
++			/*
++			 * Without SENSOR_CONFIG_SET the agent cannot change
++			 * the state of a sensor: keep it as the platform set
++			 * it up.
++			 */
+ 			ret = sensor_ops->config_set(ph, sensor->id, sensor_config);
+-			if (ret) {
++			if (ret && ret != -EOPNOTSUPP) {
+ 				dev_err(dev, "Error enabling sensor %s. err=%d\n",
+ 					sensor->name, ret);
+ 				continue;
 
 -- 
 2.53.0
