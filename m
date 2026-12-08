@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 933F1606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 20:02:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51E6C606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 20:03:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3q+T3PJa;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=LuETllGn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kp/3Bnp9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JzD2x3ly
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,78 +14,64 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=d3R1q61A2EHxzSRwoMxKL95ilC2yKGH3Ya8qDW409HM=; b=3q+T3PJaBJpb8YfgHtS2EEk/vp
-	ZsViRmbx2DUw5OVYTiPA3sNih9h4AYEz9LIbjygKBkBbEKnJVzk6bvYsfXvZ/fdH3tFip4e4/FBoa
-	GoXjMkt8CWFeGLsw+MbNvS/R4RzRckSRo4f3b/ldAh9dwql4uYL8WAcEsZxarIxjRkDPKALg5RuyU
-	T4KM5J19LE5HouIFAnDixuepDlNRtrybAfY2VB1d2VJ0wUwo9CKJqwoo9TkhjKQSvp97gMj6wPUpb
-	KZrXdEoIL3rCyGedT1AjIpxmuOSfJcTZOu8A6/hW9nur6WACiQzdubnBBwALOw/1o/YSdXapU2Yyc
-	ZVjl/Cfg==;
+	bh=PpjHeTy+oIq6ufTwcZxFMsucLNjlVurvphi/s9/plME=; b=kp/3Bnp9Crbv3zcyhxfX6KK10r
+	WMLZP3bfgjtJCXVQaD5l7OvpvELPrhRwI+hg7K4xCNV9r2GmJKomnNoN13PetVoCH+c/zWqBrD3m0
+	s9pWOII7qNBEFSdhIcAYHzlAH5z5vRoD3IYswYDpQcLd3E/V8Y7HSosZsrlRF++QSXG6iK4PWpUTT
+	+68bc8n+HnelyYDz9y206jt/5zkiQ8deUex1uQs7ZuCiklgmw8CplvHAJXOvIMy2Z1j1kDIoOY9gF
+	rGnctudNrXJWxrIKM/NbXMeu+UewruTind3FagFZdcvPcXroUpL3oWIxiCLsFK1IYeNZyQDXbRhpb
+	egt8+IzQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb1Ns-0000000ADN4-1kYt;
-	Tue, 08 Dec 2026 20:01:56 +0000
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+	id 1xb1PK-0000000ADaB-33Db;
+	Tue, 08 Dec 2026 20:03:26 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb1Nm-0000000ADMD-1q3B;
-	Tue, 08 Dec 2026 20:01:52 +0000
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 2170920151D;
-	Tue, 08 Dec 2026 21:01:44 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796760104;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=d3R1q61A2EHxzSRwoMxKL95ilC2yKGH3Ya8qDW409HM=;
-	b=LuETllGnyO6LiaoCal46V6iQr054XFMZgKDraPPQE32f0M05lUtVkW4B6zwkL3H+Q5o0kW
-	QHfQco4G/mazwJNu5BpAwjVDB4Lv103z95pHgQfkQRfzwCV3vsTNAnSRMPWRBImimPxiA6
-	bIi0uhbFjrJ6pAJhZmWd+lKVDMJYUJXW5kXuOVwijy3gl1YRyFJPjder7RVPcaY9Mnq86p
-	ORuXxdGdIH/kN1ot1xX9hZyZ2NZIafmie1ZJihQqYIw6iD6m7mwk4v3fUZN5YqQfhFhvcm
-	vc1yuagDE65QrgKJ0t3n6+gMURdq7FETsS7ARMZFgB92BvfmN9gRdauOoPyOAg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796760104;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=d3R1q61A2EHxzSRwoMxKL95ilC2yKGH3Ya8qDW409HM=;
-	b=a42j7NG0THfo3tTOB+iKMmZXWY6VzLU/un+YevH+C8TJiFfwo59jwq0EJXrzxjh642yQqb
-	BFxCPPlfZzW1x9n91MX64yieJEQr3hLTVcWhTKU+c7C1z0HetTBoxiTZZIexTIUNkQf6+8
-	/hseOw7g1u+x63FNOQByCIfOVH1X5oUFPQ1+n4wdx7dZ2EzM42NChA9y/4JBkUz8xePTNe
-	nxCArRNQXv4FM5sV+3BSzCGujxFnVrzY4VfrR95MUTKVngCj2gzjbQbuD7uSACQM2Fn61b
-	pDx5zquglYiFNfMZiSTTFSub/nrscueSG2Lum54ZSkQ8eY0vw6FBoximFCOM4A==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796760104; a=rsa-sha256;
-	cv=none;
-	b=NTMB4VYPYqlRNyoJCnlrwdFMIONa3GVoq7UfjwqKBmOUOl1H2mK4kKenEHBIih5iqmosDq
-	NQBBX2bYO2/P+2bwuspfMRTi0lY5ZjMnOI5Zi2mYMT1F2pB+YFIUAhUL1Uoqn0HkB6u1ew
-	15HeqWtzE4vcj0L5TNMT0aEDIQ1PJWwfZeS38ol55FOM7mdo/KTkkPVfdNu0IUHwnwsOng
-	XukNY4QSJuLlzKWx1+m51eZEKl/RrQynL7k8ys399QkYWnSbG7WLPNztGJTTFj2pmfZwYt
-	DWAMzfEI/4HoAyptg+WfWS+RRe6PvwLYPAF8jZ4k7/TH5EoqeB99tUxfUUnl8Q==
-Date: Tue, 8 Dec 2026 21:01:43 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: zelong dong <zelong.dong@amlogic.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Vincent Mailhol <mailhol@kernel.org>, linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, linux-can@vger.kernel.org
-Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-Message-ID: <20261208-masterful-juicy-roadrunner-d840ae-mkl@pengutronix.de>
-References: <20261208064513.857997-1-zelong.dong@amlogic.com>
- <20261208064513.857997-3-zelong.dong@amlogic.com>
+	id 1xb1PJ-0000000ADa3-2dXS
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 08 Dec 2026 20:03:25 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id B994C6023A;
+	Tue,  8 Dec 2026 20:03:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDC1B1F0092B;
+	Tue,  8 Dec 2026 20:03:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796760204;
+	bh=PpjHeTy+oIq6ufTwcZxFMsucLNjlVurvphi/s9/plME=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JzD2x3lykekk5mL76pz/tkKSh9AV1pVb0flr+UtvbALCu/U+Lu+gDXjtYs/Nebka/
+	 NnJDY1jcXzIDMjxKTe7MMwcZr5xJ3ICdI1q/WrYfC6AbclJFzGB9Miec1lJiuMIWHU
+	 j4FkTEmMxRfCEkwrtikg2uQ4coDCCXZSkge72ZXHUhf8CduHDtLVKM0GG+cF9yix6b
+	 oB+qIPznB/CxqOiDI0ikEy2OKH4zpLrREZLFLpXQ35RLaz8/3+EfLQzWIQ57CvWk3G
+	 y4I41gLfH/dgYnSr+fr3HUuHOPG4yjFnUb4U2TqgWPE/f9bFJDNFvzHo0aujFL+rc3
+	 tq76IQBxsr/wg==
+Date: Tue, 8 Dec 2026 20:03:19 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Olivier MOYSAN <olivier.moysan@foss.st.com>
+Cc: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Amelie Delaunay <amelie.delaunay@foss.st.com>,
+	phucduc.bui@gmail.com, olivier moysan <olivier.moysan@st.com>,
+	linux-sound@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] ASoC: stm32: spdifrx: Stop control DMA before disabling
+ kclk
+Message-ID: <3bbef3e8-2392-4361-9371-b5a2a4f1f68f@sirena.org.uk>
+References: <20261208-upstream_spdifrx_patches-v2-0-a99668ea19f8@foss.st.com>
+ <3fd398db-43bb-4c58-b760-e557023e7963@sirena.org.uk>
+ <0e94dc87-b177-4237-954d-12c9ad09cbd8@foss.st.com>
+ <e15118c0-a231-44f2-839c-d2ece7504d35@sirena.org.uk>
+ <daa7f93f-9ad2-4677-ad8e-0b48b2fbe7cd@foss.st.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="dzquguix6uluqlyu"
+	protocol="application/pgp-signature"; boundary="ajuJgorzrKGiKULO"
 Content-Disposition: inline
-In-Reply-To: <20261208064513.857997-3-zelong.dong@amlogic.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_120150_795026_2950BFCB 
-X-CRM114-Status: GOOD (  36.65  )
-X-Spam-Score: -2.1 (--)
+In-Reply-To: <daa7f93f-9ad2-4677-ad8e-0b48b2fbe7cd@foss.st.com>
+X-Cookie: Vax Vobiscum
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -96,320 +82,42 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
---dzquguix6uluqlyu
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
+--ajuJgorzrKGiKULO
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-MIME-Version: 1.0
 
-On 08.12.2026 14:45:12, zelong dong wrote:
-> From: Zelong Dong <zelong.dong@amlogic.com>
->
-> Add a devtype for the FlexCAN controller found on the Amlogic A9 SoC.
-> The controller has an additional top-level register block used to
-> enable the timestamp with an external tick and to configure the glitch
-> filter; program it once during probe.
->
-> A "core" clock is required in addition to "ipg" and "per". The
-> transceiver PHY is optional on this SoC, so treat -ENODEV returned by
-> devm_phy_optional_get() as "no PHY" instead of failing the probe.
+On Tue, Dec 08, 2026 at 06:44:15PM +0100, Olivier MOYSAN wrote:
+> The control capture path can start DMA before kclk is enabled and
+> release kclk before the transfer has stopped. Sashiko flagged the
+> teardown ordering.
 
-It devm_phy_optional_get() doesn't return -ENODEV. Please remove that
-change.
+Please don't send new patches in reply to old patches or serieses, this
+makes it harder for both people and tools to understand what is going
+on - it can bury things in mailboxes and make it difficult to keep track
+of what current patches are, both for the new patches and the old ones.
 
-> Signed-off-by: Zelong Dong <zelong.dong@amlogic.com>
-> ---
->  drivers/net/can/flexcan/flexcan-core.c | 81 ++++++++++++++++++++++++--
->  drivers/net/can/flexcan/flexcan.h      |  2 +
->  2 files changed, 79 insertions(+), 4 deletions(-)
->
-> diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/fle=
-xcan/flexcan-core.c
-> index e9b822678213..ec910f75ed05 100644
-> --- a/drivers/net/can/flexcan/flexcan-core.c
-> +++ b/drivers/net/can/flexcan/flexcan-core.c
-> @@ -205,6 +205,13 @@
->  #define FLEXCAN_MB_CNT_LENGTH(x)	(((x) & 0xf) << 16)
->  #define FLEXCAN_MB_CNT_TIMESTAMP(x)	((x) & 0xffff)
->
-> +#define FLEXCAN_TOP_CTRL_GLITCH_FILTER_SEL	GENMASK(19, 17)
-> +#define FLEXCAN_TOP_CTRL_GLITCH_FILTER_EN	BIT(16)
-> +
-> +#define FLEXCAN_TOP_TS_EN		BIT(18)
-> +#define FLEXCAN_TOP_TS_EXT_TICK_EN	BIT(17)
-> +#define FLEXCAN_TOP_TS_TICK_VAL		GENMASK(16, 0)
-> +
->  #define FLEXCAN_TIMEOUT_US		(250)
->
->  /* Structure of the message buffer */
-> @@ -291,7 +298,16 @@ struct flexcan_regs {
->  	);
->  };
->
-> +/* Structure of top level registers */
-> +struct flexcan_top_regs {
-> +	u32 ver;		/* 0x00 */
-> +	u32 ctrl;		/* 0x04 */
-> +	u32 dma;		/* 0x08 */
-> +	u32 ts;			/* 0x0c */
-> +};
-> +
->  static_assert(sizeof(struct flexcan_regs) =3D=3D  0x4 * 18 + 0xfb8);
-> +static_assert(sizeof(struct flexcan_top_regs) =3D=3D  0x10);
->
->  static const struct flexcan_devtype_data fsl_mcf5441x_devtype_data =3D {
->  	.quirks =3D FLEXCAN_QUIRK_BROKEN_PERR_STATE |
-> @@ -397,6 +413,15 @@ static const struct flexcan_devtype_data nxp_s32g2_d=
-evtype_data =3D {
->  		FLEXCAN_QUIRK_SECONDARY_MB_IRQ,
->  };
->
-> +static const struct flexcan_devtype_data amlogic_a9_devtype_data =3D {
-> +	.quirks =3D FLEXCAN_QUIRK_DISABLE_RXFG | FLEXCAN_QUIRK_ENABLE_EACEN_RRS=
- |
-> +		FLEXCAN_QUIRK_DISABLE_MECR | FLEXCAN_QUIRK_USE_RX_MAILBOX |
-> +		FLEXCAN_QUIRK_BROKEN_PERR_STATE |
-> +		FLEXCAN_QUIRK_SUPPORT_FD | FLEXCAN_QUIRK_SUPPORT_ECC |
-> +		FLEXCAN_QUIRK_SUPPORT_RX_MAILBOX |
-> +		FLEXCAN_QUIRK_SUPPORT_RX_MAILBOX_RTR,
-> +};
-> +
->  static const struct can_bittiming_const flexcan_bittiming_const =3D {
->  	.name =3D DRV_NAME,
->  	.tseg1_min =3D 4,
-> @@ -622,18 +647,30 @@ static int flexcan_clks_enable(const struct flexcan=
-_priv *priv)
->  {
->  	int err =3D 0;
->
-> +	if (priv->clk_core) {
-> +		err =3D clk_prepare_enable(priv->clk_core);
-> +		if (err)
-> +			return err;
-> +	}
-> +
->  	if (priv->clk_ipg) {
->  		err =3D clk_prepare_enable(priv->clk_ipg);
->  		if (err)
-> -			return err;
-> +			goto err_disable_core;
->  	}
->
->  	if (priv->clk_per) {
->  		err =3D clk_prepare_enable(priv->clk_per);
->  		if (err)
-> -			clk_disable_unprepare(priv->clk_ipg);
-> +			goto err_disable_ipg;
->  	}
->
-> +	return 0;
-> +
-> +err_disable_ipg:
-> +	clk_disable_unprepare(priv->clk_ipg);
-> +err_disable_core:
-> +	clk_disable_unprepare(priv->clk_core);
->  	return err;
->  }
->
-> @@ -641,6 +678,7 @@ static void flexcan_clks_disable(const struct flexcan=
-_priv *priv)
->  {
->  	clk_disable_unprepare(priv->clk_per);
->  	clk_disable_unprepare(priv->clk_ipg);
-> +	clk_disable_unprepare(priv->clk_core);
->  }
->
->  static inline int flexcan_transceiver_enable(const struct flexcan_priv *=
-priv)
-> @@ -1354,6 +1392,22 @@ static void flexcan_set_bittiming(struct net_devic=
-e *dev)
->  		return flexcan_set_bittiming_ctrl(dev);
->  }
->
-> +static void flexcan_top_level_init(struct flexcan_priv *priv)
-> +{
-> +	u32 reg;
-> +	struct flexcan_top_regs __iomem *top_regs =3D priv->top_regs;
-> +
-> +	reg =3D FLEXCAN_TOP_TS_EN | FLEXCAN_TOP_TS_EXT_TICK_EN |
-> +	      FIELD_PREP(FLEXCAN_TOP_TS_TICK_VAL, 10);
-> +	priv->write(reg, &top_regs->ts);
-> +
-> +	reg =3D priv->read(&top_regs->ctrl);
-> +	reg &=3D ~FIELD_PREP(FLEXCAN_TOP_CTRL_GLITCH_FILTER_SEL, 0x7);
-> +	reg |=3D FLEXCAN_TOP_CTRL_GLITCH_FILTER_EN |
-> +	       FIELD_PREP(FLEXCAN_TOP_CTRL_GLITCH_FILTER_SEL, 2);
-                                                              ^
-Please define a constant for the "2"
-
-can you use FIELD_MODIFY()?
-
-> +	priv->write(reg, &top_regs->ctrl);
-> +}
-> +
->  static void flexcan_ram_init(struct net_device *dev)
->  {
->  	struct flexcan_priv *priv =3D netdev_priv(dev);
-> @@ -1879,6 +1933,9 @@ static int register_flexcandev(struct net_device *d=
-ev)
->  	if (err)
->  		return err;
->
-> +	if (priv->top_regs)
-> +		flexcan_top_level_init(priv);
-> +
->  	/* select "bus clock", chip must be disabled */
->  	err =3D flexcan_chip_disable(priv);
->  	if (err)
-> @@ -2070,6 +2127,7 @@ static const struct of_device_id flexcan_of_match[]=
- =3D {
->  	{ .compatible =3D "fsl,ls1021ar2-flexcan", .data =3D &fsl_ls1021a_r2_de=
-vtype_data, },
->  	{ .compatible =3D "fsl,lx2160ar1-flexcan", .data =3D &fsl_lx2160a_r1_de=
-vtype_data, },
->  	{ .compatible =3D "nxp,s32g2-flexcan", .data =3D &nxp_s32g2_devtype_dat=
-a, },
-> +	{ .compatible =3D "amlogic,a9-flexcan", .data =3D &amlogic_a9_devtype_d=
-ata, },
-
-try to keep the list sorted, add at the beginning.
-
->  	{ /* sentinel */ }
->  };
->  MODULE_DEVICE_TABLE(of, flexcan_of_match);
-> @@ -2090,8 +2148,9 @@ static int flexcan_probe(struct platform_device *pd=
-ev)
->  	struct flexcan_priv *priv;
->  	struct regulator *reg_xceiver;
->  	struct phy *transceiver;
-> -	struct clk *clk_ipg =3D NULL, *clk_per =3D NULL;
-> +	struct clk *clk_ipg =3D NULL, *clk_per =3D NULL, *clk_core =3D NULL;
->  	struct flexcan_regs __iomem *regs;
-> +	struct flexcan_top_regs __iomem *top_regs;
->  	struct flexcan_platform_data *pdata;
->  	int err, irq;
->  	u8 clk_src =3D 1;
-> @@ -2106,7 +2165,9 @@ static int flexcan_probe(struct platform_device *pd=
-ev)
->  		return PTR_ERR(reg_xceiver);
->
->  	transceiver =3D devm_phy_optional_get(&pdev->dev, NULL);
-> -	if (IS_ERR(transceiver))
-> +	if (PTR_ERR(transceiver) =3D=3D -ENODEV)
-> +		transceiver =3D NULL;
-> +	else if (IS_ERR(transceiver))
-
-Don't do this.
-
->  		return dev_err_probe(&pdev->dev, PTR_ERR(transceiver),
->  				     "failed to get phy\n");
->
-> @@ -2124,6 +2185,10 @@ static int flexcan_probe(struct platform_device *p=
-dev)
->  	}
->
->  	if (!clock_freq) {
-> +		clk_core =3D devm_clk_get(&pdev->dev, "core");
-> +		if (IS_ERR(clk_core))
-> +			clk_core =3D NULL;
-> +
-
-use devm_clk_get_optional()
-
->  		clk_ipg =3D devm_clk_get(&pdev->dev, "ipg");
->  		if (IS_ERR(clk_ipg)) {
->  			dev_err(&pdev->dev, "no ipg clock defined\n");
-> @@ -2145,6 +2210,12 @@ static int flexcan_probe(struct platform_device *p=
-dev)
->  	regs =3D devm_platform_ioremap_resource(pdev, 0);
->  	if (IS_ERR(regs))
->  		return PTR_ERR(regs);
-> +	top_regs =3D devm_platform_ioremap_resource(pdev, 1);
-
-Add a quirk to indicate that you need the top registers. Use
-devm_platform_ioremap_resource_byname(), adjust the bindings dts, too.
-
-Is there a more descriptive name than top available from the data sheet?
-
-
-> +	if (IS_ERR(top_regs)) {
-> +		if (PTR_ERR(top_regs) !=3D -EINVAL)
-> +			return PTR_ERR(top_regs);
-> +		top_regs =3D NULL;
-
-use dev_err_probe()
-
-> +	}
->
->  	devtype_data =3D device_get_match_data(&pdev->dev);
->  	if (!devtype_data)
-> @@ -2212,8 +2283,10 @@ static int flexcan_probe(struct platform_device *p=
-dev)
->  		CAN_CTRLMODE_LISTENONLY	| CAN_CTRLMODE_3_SAMPLES |
->  		CAN_CTRLMODE_BERR_REPORTING;
->  	priv->regs =3D regs;
-> +	priv->top_regs =3D top_regs;
->  	priv->clk_ipg =3D clk_ipg;
->  	priv->clk_per =3D clk_per;
-> +	priv->clk_core =3D clk_core;
->  	priv->clk_src =3D clk_src;
->  	priv->reg_xceiver =3D reg_xceiver;
->  	priv->transceiver =3D transceiver;
-> diff --git a/drivers/net/can/flexcan/flexcan.h b/drivers/net/can/flexcan/=
-flexcan.h
-> index 16692a2502eb..d49661143c8e 100644
-> --- a/drivers/net/can/flexcan/flexcan.h
-> +++ b/drivers/net/can/flexcan/flexcan.h
-> @@ -91,6 +91,7 @@ struct flexcan_priv {
->  	struct device *dev;
->
->  	struct flexcan_regs __iomem *regs;
-> +	struct flexcan_top_regs __iomem *top_regs;
->  	struct flexcan_mb __iomem *tx_mb;
->  	struct flexcan_mb __iomem *tx_mb_reserved;
->  	u8 tx_mb_idx;
-> @@ -105,6 +106,7 @@ struct flexcan_priv {
->
->  	struct clk *clk_ipg;
->  	struct clk *clk_per;
-> +	struct clk *clk_core;
->  	struct flexcan_devtype_data devtype_data;
->  	struct regulator *reg_xceiver;
->  	struct phy *transceiver;
-> --
-> 2.47.1
->
->
-
-regards,
-Marc
-
---
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---dzquguix6uluqlyu
+--ajuJgorzrKGiKULO
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxhiJQAKCRDMOmT6rpmt
-0oEWAPwOXQAzquj/IRQoQ/iDsxx0K7Rbj0Ni9lDPJVepoYlpKQEAqWIqMfX8HiMk
-eMM3HYX7pklBN1zYfvduV+u7/6V3tAQ=
-=uR36
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsYYoYACgkQJNaLcl1U
+h9CXTAf9HmP1yzOF7HiNj9banni2dzgFX5J23K4/Hj/AvPUMRgdcmLfN6e0Z8Cj4
+ZB/fwY1F62NKznxhm5gPrVM3gSjsb62lSSmMcjuqVihYwOQvOENWMiElmmTeSPRu
+vsXMa0klhQxB4VThgS1G+cVHPZo5waK1tKF2ZigSKKj1m7V9CR9H01bImG7tikQH
+M5lbz4uB+cgT1YuSO22HO/htZT8X0QkP3WuyZS6gwY6vlY23Zg4yGgjbbW0Q0awF
+z9W39t9sTxEgQrhLUmi3rLjf3PvXQ7kFx8qUCbYgOQxGkWmRIExkPW/pSXp4XknG
+9jYjoNUz5IEceZKmdbelf43CCMufow==
+=DHkF
 -----END PGP SIGNATURE-----
 
---dzquguix6uluqlyu--
+--ajuJgorzrKGiKULO--
 
