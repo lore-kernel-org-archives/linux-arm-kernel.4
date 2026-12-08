@@ -2,80 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4D10606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 11:56:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD91B606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 11:57:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x8JhEvlc;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQPYCxmj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SyanKZ9V;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jm/o2MYL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=F01vv9uiGEc52Cl3p6m+Qr/UzI+uAIbQkcenRsCBk+Q=; b=x8JhEvlcet+TTRu/EDUkbv5C89
-	1hYLJd50ReLmK9Md+UztWGkmD/WJ2a4Dhnu78OPMBfle936WyOIzWYVHupZUvpONF1CsZEl0lIdNy
-	TMzvY1arMVQA2RvkyPBS5PgvNwI7P3JGVNNgK8PFUdht/M6vZ+r0aFkaj5KrCfREe5Sfo70vw2J7u
-	+hMjTp0SI/R11xXIbwFVG67eNq91seA8U86d5Vqkj0SPPvt/ZLmTUWJI0CYNhXGPs9CX1ZR09Xc4T
-	Bs4Cym5eegkoLGm8vZdNjUwNiZeiEGCwK3y7teQQiNK1tWvbAwMBVARyf+Y0p7f0hunfQvMBVcH5G
-	XbBdXdLQ==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=IVtZclwtR0YbjXnV/aoTuqY12oO/zebvh34y0n39uiM=; b=SyanKZ9VmQJ0x7
+	PvQjxKHDJz7IJtgYApEJes0opLR4uGy2Q3+ebzXnbF/HVs7iZrc1vhABNovbAaiQGTrrWtJiHxxWS
+	ZendOenuQypd7zQAddWhY+/zrjHTmspsNydSTVfJh27pPziYaYYvoLCAAzzPxfTm0iGfH8y/Ww2yF
+	WGcdplSFURzN4m2OD2N7Rbo5w5ismJnyu2XjxBAZe2Eeedfcfi4BC5lyiGDOnbtEsEmXuVT+vr0DQ
+	hM8Ye2fXCTbH4YG2WOlBoIQRQEhB75RJwiY+63PrHPtrZ3mr+SksB6uaBH3RgUtYNmKzfRfpCRYQG
+	AYVoQljVj/49vtx3yiLw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xatoP-00000008trA-1otP;
-	Tue, 08 Dec 2026 11:56:49 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xatp5-00000008u32-3rSF;
+	Tue, 08 Dec 2026 11:57:31 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xatoO-00000008tqn-0oXv;
-	Tue, 08 Dec 2026 11:56:48 +0000
+	id 1xatp4-00000008u2a-1CUx;
+	Tue, 08 Dec 2026 11:57:30 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9A30C40830;
-	Tue,  8 Dec 2026 11:56:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B78521F00A04;
-	Tue,  8 Dec 2026 11:56:43 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 995FD42495;
+	Tue,  8 Dec 2026 11:57:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E2B11F00A04;
+	Tue,  8 Dec 2026 11:57:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796731007;
-	bh=F01vv9uiGEc52Cl3p6m+Qr/UzI+uAIbQkcenRsCBk+Q=;
-	h=From:To:Cc:Subject:Date;
-	b=RQPYCxmjtt71rRVf6zFECn5IodUTCo6UNlCU5z/Z+WBztbJOzhbIW7Sxs2I00/AvP
-	 QwoVg39gGtI65/3SuHc0Kx4GgCnWkExoHjujXhWxD/LZChgCZZ6tVZeo/hZkyibBHN
-	 +fcTl7E3B3B0n9nDmT1bXc6JYib3Nz+kQB85jqS6zcURjcXmTL3D97+Z5UypfE1vsm
-	 PMphs8VCpcpeIEHLp/VTsTHSij/YL2hpjPOSWoK3YjYIyUiwpqpDvcU7s3GqWdcxYf
-	 o4bdc3K3OUF0b8Q9UnXiHV6DDQFcbYAn39/Ukb9ufJbEGE1AubCTXYLcQQUHghdOLC
-	 CXNWJf8IHKjug==
+	s=k20260515; t=1796731049;
+	bh=IVtZclwtR0YbjXnV/aoTuqY12oO/zebvh34y0n39uiM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Jm/o2MYLHSs8pZElOGYCS3blq0ACwHrrkk+9Liu1Rj+mYIIK6SJiwArnGoPw07K5H
+	 W5TmPA/WtpF03TfaBm1HpwEwa6QAPHhIYjLIlgfBtkWeQrOQzWmHVlgJyMpwh5TMWk
+	 ex7UFl5ngc1FL44CiU2aHVr5cSDaYrcubSkpfhIYYFhUjB7GUUfYg2PsFK/khe2nM3
+	 K9z5NB13wXPq7ILRVhHDGjxjG1y0EtdqTevhGPzvxLRgJGwI7bD8FDw71QlaMCxNeN
+	 C8NVdC38Jj/UqW9h4g1/NfLXkmxDYvykZ6H6DwPmWDE17XBc+HZCivXS0v2IIrGrU1
+	 LhFc/pzumXy5g==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Sean Wang <sean.wang@mediatek.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
 	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Cc: "Pawel Zalewski (The Capable Hub)" <pzalewski@thegoodpenguin.co.uk>,
-	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
-	Alexander Aring <alex.aring@gmail.com>,
-	Arnaud Bonnet <abo@medichon.fr>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
 	Chris Lu <chris.lu@mediatek.com>,
-	Glenn Ruben Bakke <glennrubenbakke@nordicsemi.no>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	Ho-Jeong An <tedd.an@intel.com>,
-	Jukka Rissanen <jukka.rissanen@linux.intel.com>,
-	Kiran K <kiran.k@intel.com>,
-	linux-arm-msm@vger.kernel.org,
+	Arnaud Bonnet <abo@medichon.fr>,
 	linux-bluetooth@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Ohad Ben-Cohen <ohad@bencohen.org>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Venkata Lakshmi Narayana Gubba <gubbaven@codeaurora.org>
-Subject: [PATCH v2 0/8] Bluetooth: Fix 8 critical and high bugs across 6lowpan and HCI drivers
-Date: Tue,  8 Dec 2026 11:55:51 +0000
-Message-ID: <20261208115641.3436920-1-lee@kernel.org>
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 6/8] Bluetooth: btmtkuart: Cache event code before hci_recv_frame()
+Date: Tue,  8 Dec 2026 11:55:57 +0000
+Message-ID: <20261208115641.3436920-7-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261208115641.3436920-1-lee@kernel.org>
+References: <20261208115641.3436920-1-lee@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -87,65 +75,54 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-These issues were reported by Sashiko.
+btmtkuart_recv_event() dereferences hdr->evt (pointing into skb->data)
+after passing skb to hci_recv_frame().  Once queued to the HCI core,
+skb can be consumed and freed immediately on another CPU, resulting in a
+use-after-free.
+
+Save hdr->evt in a local variable before calling hci_recv_frame().
+
+Fixes: 7237c4c9ec92 ("Bluetooth: mediatek: Add protocol support for MediaTek serial devices")
+Closes: https://sashiko.dev/#/bug/linux-4e83c7db-4df9-4f07-bb5d-ef11814dd8f4
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
 v1 => v2:
- - Rebase onto latest next-20261207 (including bluetooth-next)
- - Drop v1 patches 3 and 4 (superseded by commits ebdf7346596b and b8897792d795)
- - Update disconnect_devices() to set entry->closing and cancel notify_peers work
- - Collect Reviewed-by tag from Hans de Goede
+ - Rebase onto next-20261207 (no functional change)
 
-Cc: "Pawel Zalewski (The Capable Hub)" <pzalewski@thegoodpenguin.co.uk>
-Cc: Abhishek Pandit-Subedi <abhishekpandit@chromium.org>
-Cc: Alexander Aring <alex.aring@gmail.com>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Arnaud Bonnet <abo@medichon.fr>
-Cc: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
-Cc: Chris Lu <chris.lu@mediatek.com>
-Cc: Glenn Ruben Bakke <glennrubenbakke@nordicsemi.no>
-Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Cc: Ho-Jeong An <tedd.an@intel.com>
-Cc: Jukka Rissanen <jukka.rissanen@linux.intel.com>
-Cc: Kiran K <kiran.k@intel.com>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-bluetooth@vger.kernel.org
-Cc: linux-mediatek@lists.infradead.org
-Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Marcel Holtmann <marcel@holtmann.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>
-Cc: Ohad Ben-Cohen <ohad@bencohen.org>
-Cc: Sean Wang <sean.wang@mediatek.com>
-Cc: Venkata Lakshmi Narayana Gubba <gubbaven@codeaurora.org>
+ drivers/bluetooth/btmtkuart.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Lee Jones (8):
-  Bluetooth: 6lowpan: Ensure dispatch byte is linear in recv_pkt()
-  Bluetooth: 6lowpan: Validate IPv6 header length in setup_header()
-  Bluetooth: 6lowpan: Unlink devices without allocation in
-    disconnect_devices()
-  Bluetooth: btintel_pcie: Validate cr_tia in TX and RX MSI-X handlers
-  Bluetooth: btintel_pcie: Guard against NULL hdev in GP0 handler
-  Bluetooth: btmtkuart: Cache event code before hci_recv_frame()
-  Bluetooth: hci_bcm: Avoid dereferencing freed device in
-    bcm_device_exists()
-  Bluetooth: hci_qca: Cancel memdump work items in qca_close()
-
- drivers/bluetooth/btintel_pcie.c | 39 +++++++++++++++--------
- drivers/bluetooth/btmtkuart.c    |  3 +-
- drivers/bluetooth/hci_bcm.c      | 22 +++++++------
- drivers/bluetooth/hci_qca.c      |  2 ++
- net/bluetooth/6lowpan.c          | 54 +++++++++++++++-----------------
- 5 files changed, 68 insertions(+), 52 deletions(-)
-
+diff --git a/drivers/bluetooth/btmtkuart.c b/drivers/bluetooth/btmtkuart.c
+index e1f6b5f42f0f..85c142748663 100644
+--- a/drivers/bluetooth/btmtkuart.c
++++ b/drivers/bluetooth/btmtkuart.c
+@@ -211,6 +211,7 @@ static int btmtkuart_recv_event(struct hci_dev *hdev, struct sk_buff *skb)
+ {
+ 	struct btmtkuart_dev *bdev = hci_get_drvdata(hdev);
+ 	struct hci_event_hdr *hdr = (void *)skb->data;
++	u8 evt = hdr->evt;
+ 	int err;
+ 
+ 	/* When someone waits for the WMT event, the skb is being cloned
+@@ -228,7 +229,7 @@ static int btmtkuart_recv_event(struct hci_dev *hdev, struct sk_buff *skb)
+ 	if (err < 0)
+ 		goto err_free_skb;
+ 
+-	if (hdr->evt == HCI_EV_WMT) {
++	if (evt == HCI_EV_WMT) {
+ 		test_and_clear_wake_up_bit(BTMTKUART_TX_WAIT_VND_EVT,
+ 				       &bdev->tx_state);
+ 	}
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
