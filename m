@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48C89606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 21:27:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D97B9606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 21:27:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JSRqcR2b;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XEI+lncy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ouSec/ta;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMhu0mTI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Xfn+PWC+KRcPDJAoUiLLplRiNFGqHVM6EudUzYIBfG4=; b=JSRqcR2bMBJgy6THhdylSJA1nO
-	1ABRgS6GkGvQHLU3jTlleNJS1WlDYOo73Gl/FY6hprC83e2tbYYX/AIbKAzmmdLwAoUpaRR5+34OY
-	uAdNWxOFX0B1w/F/BQN1pqWxGXpoIVXTAL1g9tSIaLsA8Sy+wru1NJHpogyvqkWU2GavvuH704CjE
-	Jp6ZJQBpgPoQ/+IDp+2OdLdVYneCT12YjvcFza5VP0sMRDzZQpb+P9Nqc6G4JP2OkQabf9XDWvs/1
-	2zapUZuASiNMmJji9SfHaiZ0IfPP+XodJhlIPAcfAMqOXQNoSw2sMqztM9RQzo6BnfFSR6fLuP2QI
-	QlM117eA==;
+	bh=1mvoKRXy5LMrjLQXXhB53JGouSKP8p/DWLTmgO2c+Qw=; b=ouSec/taneXRjaNi4G5JPqq/rl
+	oFUYYPY6Z1OGs96KyJzl+JRyBFV0NEGKB1YHvo1IRAOMwjvjfdZ0++43FmJSv/xzA361fea2GqsI2
+	OcR52B1X1zaEPFYn+HtClEn5IWcHXVgwKOaz2m4bPl+eNlBU3CWI12Q3sidYok4tEXuA08xQhwr3T
+	OXAlekrzssxVcXfXELVYPromAUmlpeYYMaf+LR6HXzCNt4jmurS2DOVcVizOiu+JCnDTPHEm6CHkj
+	Gpg5oT2jZd8UQVkwQRP+WASkDjk19rv2APE3StRiPNXNrM/E3E85uyuAk+xSpex6icJJKg1KfVfMK
+	Kv50ttuw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb2if-0000000APuO-0TXO;
-	Tue, 08 Dec 2026 21:27:31 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xb2iv-0000000APvi-3Z7z;
+	Tue, 08 Dec 2026 21:27:45 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb2iZ-0000000APuA-40qL
+	id 1xb2im-0000000APvJ-3xbJ
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 21:27:26 +0000
+	Tue, 08 Dec 2026 21:27:44 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 59AB444D48;
-	Tue,  8 Dec 2026 21:27:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1DBE1F0092B;
-	Tue,  8 Dec 2026 21:27:22 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 639A460108;
+	Tue,  8 Dec 2026 21:27:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC2071F00936;
+	Tue,  8 Dec 2026 21:27:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796765243;
-	bh=Xfn+PWC+KRcPDJAoUiLLplRiNFGqHVM6EudUzYIBfG4=;
+	s=k20260515; t=1796765256;
+	bh=1mvoKRXy5LMrjLQXXhB53JGouSKP8p/DWLTmgO2c+Qw=;
 	h=From:To:Cc:Subject:Date;
-	b=XEI+lncys7LL5iWPcY4QWtmaGlSXHO4wjFEKT5vtYqQ5Y9Y4o53UYd4XVzDHpDg8H
-	 4pETyf389JAOgSpt7TuE3F7vqff4upZd5ld4i0jNZ3yv3v1elmu0biXAGY2EG3W8Mg
-	 WHcrOzoSquuwvvOv+e0pNBdUvPzdaniEjHZ2DPPvoCtfQxAyPhrsSOyj1xITe4N5OM
-	 nekoTU0UWceDCqIfSbG3+4GrZokHoAk2Q8vauoHJVma1HT5C4AbvQycKvPRzVRI0WL
-	 W/6jt7YR/MIbYrSZUhpKEhjWIra9wk4gnpm9LY58dQ1W1pXRv4erBio5Nz+vvs/yYJ
-	 bPJ08qcbC1yXw==
+	b=ZMhu0mTIRo7ttHBwoL233wUtG5z6u9Vi9S5e2rzb+SReQ45ZQUtclTo5xb84128P8
+	 EtLoo2uIZCSDuLarTD5riEooQ/poT8gElj+c5vW1z0nUP4x/tWScKPcWwCewWpmJqW
+	 hxMwm+j9+E4eLRvzm3H0UL9PesWAg/lzq1GlpMs9B89Lzn2LFF7lJs6E7kYfmHimvK
+	 sYBBzXmMlhZVW0lMuw/deHO1ycRSW5iOQIegQ2sOrn7ofzYbE4HOcQ1wh9RTVcaJnC
+	 WD5vRay5kL0p/hlKOI0zSk+YNHjl8KfE9CJgS4jWhoLKmm/1xNM9SUGTX7cOoKlAs9
+	 hadqCc+EZUzeA==
 From: "Rob Herring (Arm)" <robh@kernel.org>
 To: Conor Dooley <conor@kernel.org>,
 	Nicolas Ferre <nicolas.ferre@microchip.com>,
@@ -54,9 +54,9 @@ To: Conor Dooley <conor@kernel.org>,
 	UNGLinuxDriver@microchip.com
 Cc: linux-arm-kernel@lists.infradead.org,
 	devicetree@vger.kernel.org
-Subject: [PATCH] arm64: dts: microchip: sparx5: Fix spi-mux mux control
-Date: Tue,  8 Dec 2026 15:27:14 -0600
-Message-ID: <20261208212715.2577794-1-robh@kernel.org>
+Subject: [PATCH] arm64: dts: microchip: sparx5: Drop SPI "reg-shift"
+Date: Tue,  8 Dec 2026 15:27:26 -0600
+Message-ID: <20261208212726.2578180-1-robh@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -79,27 +79,27 @@ X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The "mux" provider for spi-mux mux-controls has 0 arg cells, so drop the
-erroneous 0 cell.
+Remove "reg-shift" from the Sparx5 DesignWare SPI controller node. The
+controller uses reg-io-width and num-cs, but reg-shift is not part
+of the binding.
 
 Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
 ---
- arch/arm64/boot/dts/microchip/sparx5_pcb125.dts | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/arm64/boot/dts/microchip/sparx5.dtsi | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/arch/arm64/boot/dts/microchip/sparx5_pcb125.dts b/arch/arm64/boot/dts/microchip/sparx5_pcb125.dts
-index dbf8c1d48a02..7919b41b020a 100644
---- a/arch/arm64/boot/dts/microchip/sparx5_pcb125.dts
-+++ b/arch/arm64/boot/dts/microchip/sparx5_pcb125.dts
-@@ -55,7 +55,7 @@ flash@9 {
- 	};
- 	spi@1 {
- 		compatible = "spi-mux";
--		mux-controls = <&mux 0>;
-+		mux-controls = <&mux>;
- 		#address-cells = <1>;
- 		#size-cells = <0>;
- 		reg = <1>; /* CS1 */
+diff --git a/arch/arm64/boot/dts/microchip/sparx5.dtsi b/arch/arm64/boot/dts/microchip/sparx5.dtsi
+index fd3311b22ebc..f4c4a6c13dcb 100644
+--- a/arch/arm64/boot/dts/microchip/sparx5.dtsi
++++ b/arch/arm64/boot/dts/microchip/sparx5.dtsi
+@@ -178,7 +178,6 @@ spi0: spi@600104000 {
+ 			reg = <0x6 0x00104000 0x40>;
+ 			num-cs = <16>;
+ 			reg-io-width = <4>;
+-			reg-shift = <2>;
+ 			clocks = <&ahb_clk>;
+ 			interrupts = <GIC_SPI 13 IRQ_TYPE_LEVEL_HIGH>;
+ 			status = "disabled";
 -- 
 2.53.0
 
