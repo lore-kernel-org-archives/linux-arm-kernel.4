@@ -2,115 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBAB1606A33B
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 01:18:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61C96606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 01:23:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Lvmz6qTO;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GsSdIGuQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=10JF90k+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YIVBO0+j
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=NeuorQILAVPgosWQU6W+4T3J4ODsxNw/f+pM7mT+z2s=; b=Lvmz6qTO+Jb2+5cFI2OHlerM+5
-	SO+1koLMaERMAPETD23OvWkWoluiQmg4qu340sx0K2eZRfjbM7ceU4vDpRtCT/pcaSeRgB8VzVEcT
-	XCJ446JxTFIfuhsVBrnSI+wMZtlcd/O6srv9ZoQkxXl7DmenU98DhTB2WljCfGo+51/LmbLCNMN98
-	9kRGlvETiPe1tgkZnpKE99ykS9/81KOnfhDJ+GWAMKhDwlyP11hRccLVBD33ybNtZpGZZlrVMIjb8
-	WJR+NAcHrFtCi0UNFo8O7DYWGZlJQzwVEP3ebhBjOF8a0RvjLnbJ5DIEeOYvy6pHPfvhPH+UxT+Om
-	2v9E6sGg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=vwmmzn+23KtQgdekzNiMdU9TduZaL8WaRkV/Bi29Zno=; b=10JF90k+O8QKd4
+	CLSfxE3LiMInI4T2Yt6GO1KE1ZFoL5yZ01+d0FwBNH5dMUlnShX730FJnlsY1UuR63cC8i1MfaBy5
+	yDydEuwJ8SPw5ee5ustZVsZqQY9BuLZdBmajdcfPoG+xbn0T1V371wLuXDlC067rNYpyqQKS9iYI/
+	t51T5CNhUCbhxWNWugJGbAtQwyFThV5TSuSrrA2+YJijZ++R6syI6B8eXaPKX9J1ZiTU5BBi3Mkve
+	sCzrvzeYYLjP2/OHt1hr1pYr2Z0UY0m5N7mi/0PhHY642FVjvm04wePl5gCo1tIL+szib1T9kEcR7
+	Qv14L7GZCjb29n8q0ddA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xajqK-00000007uEA-36DK;
-	Tue, 08 Dec 2026 01:18:08 +0000
-Received: from mail-yw1-x1136.google.com ([2607:f8b0:4864:20::1136])
+	id 1xajvT-00000007uXH-1uhZ;
+	Tue, 08 Dec 2026 01:23:27 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xajqI-00000007uDg-0kT6
+	id 1xajvS-00000007uWv-1xNc
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 01:18:07 +0000
-Received: by mail-yw1-x1136.google.com with SMTP id 00721157ae682-8b4f4095a7aso31243547b3.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 17:18:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796692683; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Nm/kwohlhy/O23xGmy3Wr7ybchHjuLh4PpkjIau4hGwLExPXMmuw6WNO1oYtnngO9t
-         UaX2adiXWM/+D0QOIRmeeUsC/age4xjwUx44HsVrvYro2Cb9zZTsotubCJsxExmX5YUl
-         U+u0+XFrfXEyiTFZwHTxX/3gM34dGjKCG5fmHCIKxDJquAfiSNvrIXp+VbfWL9FeSOnQ
-         yhgkOprHaoeywRG8pcFf+oGq0UE7DEGuxXWe+BsKIt6eIvSnQxEZ9Ml1B/9bKac0ATlV
-         2c3KaDqDdJxgH5rEiPXxR9Mt6iTTeeFdbQyVxh0OMFRKwce95eBYZiFDfXLzdsgtHrLQ
-         9ScA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=NeuorQILAVPgosWQU6W+4T3J4ODsxNw/f+pM7mT+z2s=;
-        fh=wGRyvchH04+b2n4rL90Re1ahptsuQLWilAj3tE6ztYk=;
-        b=PwN84pMNL1pcolHakEzttgbeb9ALgbVrs+Hc1mafOzvLWXF6nMMknHW3dPXfKz9GKj
-         AQlPYuEMXcxtwcFyNgViXwZKqheUbQr60LCe79mtzh6upPtRSkAfIZabxVPJTJgEojSC
-         OC3eSYGWpE5wyJnso7B2/yTU6IKYtZqBbJXBF7+utbjbJsOTkdv/hG6lLuEGayX5LeFP
-         hTzUe6qdIiY9XbzPLpOq8J17mmshWWlCU4yGKssbQE8mIx64lC7wWtTKKzyKTR43cb4i
-         KTz1Fw23R61n9oDr0TPGCiT87I7nBI0RWWdgrVWAIBVt+KpHUfikX5Ul6f2txabQqQUv
-         Y/1w==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796692683; x=1797297483; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NeuorQILAVPgosWQU6W+4T3J4ODsxNw/f+pM7mT+z2s=;
-        b=GsSdIGuQQ9iLAaJMKVBRUd8V9CnZZY47+4CHBoFRSNwQ5d4tzpWkLESb1r4wQ58QUF
-         dCk6zKxxacGvmLNcfYmoZbGUHjx8ixB5ZSct6R7D5OJN1JcUrCujeQBU+XyF09I/nNIM
-         DC417Z257MQnZ3p/TIA4rIlMVWJaZxNrNKwmX/sdSZkL5fYCgUasTP3k9MeSh6TyomX9
-         DtrE6c/CHr/CqKkO3Htg4fiPtb9LGk7jAH7eWNfQPmI14+Mv9WRPoDMxwPl1PhD6uVu3
-         AceVkcB/RJE4DA9MauW5FykDlKrTHlJ80F1rrZk6hyThZVfv/VvWc20S67tj03L6ub0+
-         Y4bQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796692683; x=1797297483;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=NeuorQILAVPgosWQU6W+4T3J4ODsxNw/f+pM7mT+z2s=;
-        b=kAKBV8XsKao5HTmv5ZZBR/rsyzYm9TNtr+wvWqxs9LXG5muzojYoMRbq98rsa8dncd
-         cNMqf3Le6FivrGB+O7UaGsulzZiZejdQ/8pSTgyMSnsLxj8/FL1mJfllyuYoLUXNsdsT
-         O4N/dOtAIxovbQQjM4Zeh/6Ame783fkBjogJ9VvdZJl14mXakbPlitCMfO3sAewQy1sp
-         RmqFhxN0cTrgDnyaKXmmBhDRf3eQLA7SxHq3ED5+bRbViqD/jbs7esgMOjuuPY5wBYW9
-         wi2hPO7U4oL2HLbb2yu2Dhu2L3b5Sn2pJefrtfFXli9/B+bhsqaE1Ak9XoZTo/9bhmq0
-         jIPQ==
-X-Forwarded-Encrypted: i=1; AL+hErHUpbsGduZLvEFXBVvw6g8zyW1Hwvj4TXfc1+cnF/I3LUFVgLLNoDnroXeogljvydAgUHob3DgHqO+MKLYXCOkU@lists.infradead.org
-X-Gm-Message-State: AB4q+uFmiAC6d8vQuK/SP/CszkxRnzMwh5debon1LjJX5feNbxnahEdN
-	M0wIT7fPjL3BDIYM5CjlBClKV+LF3IYMQI2cSZFGECFgsEuQAgdcfBeML3LQgqnzgZ/aHtgBORV
-	EVrhaWKDvCbLWc0HBHowB3dVepzgDxhmhB3YQ
-X-Gm-Gg: AZFdTZee4YdXDMlb8WIECXCJqIGNoUcDgU+HV+EiCLzkZ9b3B68bLyScbd68xJIBc85
-	7i9WcmdcS8WPjuXTbAhW2UwyIoBh6UQDmrcE/l26xRCtvdqiQbOth9bqM67tU3vHdU4Fc/NtHht
-	p2swiCAodEMRsnI3qwaoNQ7RrcN26qXz571s4ohJKn6iIKmNEYj+419vpMrjS/lcQeucJGrMAXS
-	BtX58F0jdoCPTVwsFoxBb2ZKg/Y6MpZ23nVkGW6cv70xEdw5E4frYTrZNg5ADRzlSxE0Qn4Ah8+
-	7gL5Rkr7PcreLqx6czv8ldjQx33jJwHZ/9L913Dy+TsLkcoCn9XWQflbqjGD1hKNz/gGequoOD4
-	bdIfet1RNUFUbQWZkBTrNfJt0/MgAx370DfDW35s=
-X-Received: by 2002:a05:690c:6383:b0:8b4:c9b1:ba6b with SMTP id
- 00721157ae682-8b660d4a910mr57487027b3.23.1796692683531; Mon, 07 Dec 2026
- 17:18:03 -0800 (PST)
+	Tue, 08 Dec 2026 01:23:26 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id D30A9415AA;
+	Tue,  8 Dec 2026 01:23:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB9B91F00936;
+	Tue,  8 Dec 2026 01:23:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796693005;
+	bh=vwmmzn+23KtQgdekzNiMdU9TduZaL8WaRkV/Bi29Zno=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=YIVBO0+j4wio7Zw/d+84zo7e2muq77oB3f722Cb9m6NGm6oJ3JSTTxYtsoY7nP24o
+	 Xh40C2GYAOIIEAm7rcLgM/1YXWWy/ilqO2QPOCKMl6LH5nAIPizM0YTzjSsj7+IYgc
+	 gir7cWJxN8ZVTJWMuppLomWQwR7dLf1dUaNWKmA6JdSdivVmjD5QMGn1f5vCxyL5Kl
+	 tDjWoKwCvGCXQKD2c2vculted1iezFCaFf5f3dsTaiuXPK0j3T1543p0DynYDQXnTp
+	 MX6OQPRuYy9C+oVV4lLEPzyo9CBmNyroFHWDt6+aztkKogzmud9l5dBv86vQJjE1tV
+	 74Hgjp2N/AGjA==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261029231339.9497-1-prasanth.padarthi10@gmail.com>
- <20261029231339.9497-3-prasanth.padarthi10@gmail.com> <333503127ea31e23726731aebaf4f06540c835a3.camel@codeconstruct.com.au>
-In-Reply-To: <333503127ea31e23726731aebaf4f06540c835a3.camel@codeconstruct.com.au>
-From: Prasanth <prasanth.padarthi10@gmail.com>
-Date: Tue, 8 Dec 2026 06:47:52 +0530
-X-Gm-Features: Aa3M54qujuW_liqPN9XFEt2evc1lbuJIFrR7ANW0LNCrUweTxMkBVP_berQZOYI
-Message-ID: <CAMFFDGjtaDjE2bTMBomcbAue_djGg9RKDz2T1BDqW47CiVh8YQ@mail.gmail.com>
-Subject: Re: [PATCH v10 2/2] ARM: dts: aspeed: Add ASRock Rack B650D4U BMC
-To: Andrew Jeffery <andrew@codeconstruct.com.au>
-Cc: joel@jms.id.au, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	ryan_chen@aspeedtech.com, billy_tsai@aspeedtech.com, 
-	tan.siewert@9elements.com, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org, 
-	linux-kernel@vger.kernel.org, openbmc@lists.ozlabs.org, andrew@lunn.ch
-Content-Type: text/plain; charset="UTF-8"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_171806_250960_B20FBB65 
-X-CRM114-Status: UNSURE (   7.10  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4 09/13] clk: berlin: add Synaptics clock controller
+ helpers
+From: Brian Masney <masneyb@kernel.org>
+To: Jisheng Zhang <jszhang@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, 
+ Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Lee Jones <lee@kernel.org>, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
+ linux-gpio@vger.kernel.org, mfd@lists.linux.dev, 
+ Richard GENOUD <richard.genoud@posteo.net>, 
+ Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261204140732.31223-10-jszhang@kernel.org>
+References: <20261204140732.31223-1-jszhang@kernel.org>
+ <20261204140732.31223-10-jszhang@kernel.org>
+Date: Mon, 07 Dec 2026 20:23:13 -0500
+Message-Id: <179669299379.98726.13325389883623259631.b4-review@b4>
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1693; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=tGUMvlJ7o8ERros/jOLa2yojGhz3H13otVU+y3WY7/k=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFY5hSr0j8zmT6ZucYPqk9ZP7CCF+T5ht20ssP55jJp
+ k5bKlLeUcrCIMbFICumyLIk16ggInWV7b07miwwc1iZQIYwcHEKwETOmTD8T72ewmcXvtel6GqV
+ VXHDsnv2VwMvBHsoeK+3XPQt8oyOIiPDrRd/Gb//Vl8d8Ne/a19UduDEaVM5Nnsvbjt/k9Hijfg
+ zXgA=
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,21 +89,66 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Andrew,
+Hi Jisheng,
 
-Thanks for the review, and no need to apologise. You're right that the
-cover letter and the patch 2/2 commit message describe the devicetree
-in prose. For v11 I'll lead with the platform overview, the use cases,
-and what's motivating the upstream work, and keep the technical
-description short. I'll add any public product links as Link: tags.
+> Add the configurable divider and gate clock implementation shared by
+> Synaptics system controllers. Provide the MCU system manager helper for
+> registering its fixed clocks, gates and peripheral dividers.
+> 
+> Keep clock resources managed by the MFD clock device and obtain the
+> register range and provider node from its parent.
+> 
+> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+> ---
+> +struct clk_hw *sl_clk_register(struct device *dev, void __iomem *reg,
+> +			       const char *name, const char * const *parent_names,
+> +			       unsigned int num_parents, unsigned long flags,
+> +			       spinlock_t *lock)
+> +{
+> +	struct clk_init_data init = {};
+> +	struct sl_clk *clk;
+> +	unsigned int i;
+> +	int ret;
+> +
+> +	if (!dev || !reg || !name || !parent_names || !num_parents ||
+> +	    num_parents > SL_MAX_PARENTS || !lock)
+> +		return ERR_PTR(-EINVAL);
+> +
+> +	for (i = 0; i < num_parents; i++)
+> +		if (!parent_names[i])
+> +			return ERR_PTR(-EINVAL);
+> +
+> +	clk = devm_kzalloc(dev, sizeof(*clk), GFP_KERNEL);
+> +	if (!clk)
+> +		return ERR_PTR(-ENOMEM);
+> +
+> +	clk->dev = dev;
+> +	clk->reg = reg;
+> +	clk->lock = lock;
+> +
+> +	init.name = name;
+> +	init.ops = &sl_clk_ops;
+> +	init.parent_names = parent_names;
 
-Best regards,
-Prasanth
+Use parent_data instead of parent_names.
+
+I see that Sashiko gave quite a bit of feedback about this driver and
+the bit that I glanced at looks legit, so I'm not going to look further
+at this driver. If you use a LLM, you can have it use the clk.md file
+that I have at [1] to help you further.
+
+[1] https://github.com/masoncl/review-prompts/pull/123
+
+Brian
+
+-- 
+Brian Masney <masneyb@kernel.org>
 
