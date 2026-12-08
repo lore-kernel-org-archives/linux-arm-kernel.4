@@ -2,79 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1027F606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 09:14:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50EF4606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 09:16:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aasln14w;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=folker-schwesinger.de header.i=@folker-schwesinger.de header.a=rsa-sha256 header.s=default2212 header.b=DH5fpMNj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lC4SwubR;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cxAo4l8H
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:
-	Subject:To:From:Cc:Message-Id:Date:Content-Type:Content-Transfer-Encoding:
-	Mime-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=avtgY+s/pUSGAgM3h+Jv7vucCVpoOEHdJn0L4FRRm7g=; b=aasln14wJWY/zb
-	1iltz/qnoKlYuhxg3awANwvRZSjQ9cktoOyVNEe9YxTGS1tP0bIKu7Z9sRboF6m812D8BACziTCS2
-	Ovtm/mn3UJcA3F4aJORC4GVc+VnwQSuzuNm3CbwFu7RzKVT1lRK6c0moSge8qNqN+ElXMLdj6WM++
-	UaaNfo2vuHWJHlZsoeCjWHFujwynygzOjy4R5F1SAhRd7fp8L6VItLaohlLG47nOFjsrksBcqxlh4
-	E3v2/ZwOt9UUWXZIc579tWdbS38epHiQTdvFUKb2l73egGY0Id0KgjfJy8hgg+m2IN3MoKTfbRB7y
-	FTKmWTFWvKkYSWnwgrgg==;
+	List-Owner; bh=K1GTf89SoXJI176CMLaf9poxypeHVHadnp6xR4dK/1s=; b=lC4SwubRreF6NA
+	ZMo7zLCEfD9sngSv9T94OxGFWqUv8dXvBjfTq0V+81SOEjLC7hj/RtmpqO88cRHHzW0kurN5L9mGB
+	1kMyOVQ2s1VkQFuFZMwTlGWj4T1EpHYWA3/Q6iMD8QerUA07rHwrSqDYsLL5XXLpxZVkEue6/Fu81
+	GdIlrPYPh1DrlcgpBqZg9SE8KUjw21jYzsb3c8q/wlfcd8YKjv0md2LZh4LlQ7TlEb9ENK6hnHJn+
+	HfqYSF5vBwqcNEbW5JX8LyrRhWNL78BuGtIElH8drgrwqp+9jO6ciunLGpORtXaIpbCUEdzQ31csx
+	RJUGt8b2zmZiMMstD2ig==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xarGk-00000008aWc-3kEN;
-	Tue, 08 Dec 2026 09:13:54 +0000
-Received: from www522.your-server.de ([195.201.215.122])
+	id 1xarIj-00000008atP-403r;
+	Tue, 08 Dec 2026 09:15:57 +0000
+Received: from mail-dy1-x1334.google.com ([2607:f8b0:4864:20::1334])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xarGh-00000008aVi-07ld
+	id 1xarIe-00000008asH-2e7g
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 09:13:52 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=folker-schwesinger.de; s=default2212; h=In-Reply-To:References:Subject:To:
-	From:Cc:Message-Id:Date:Content-Type:Content-Transfer-Encoding:Mime-Version:
-	Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
-	bh=avtgY+s/pUSGAgM3h+Jv7vucCVpoOEHdJn0L4FRRm7g=; b=DH5fpMNjA0dxhUnVYgoENOxeM/
-	QU8ikITBvorayRzFgbd3FWy4Fv4mRj9TTy5UFALiAKtCGcLGq3EqKWymD+gGeV9fZQd8S0sY1P6OL
-	CrT5T7hMIeyHOC7d08UpEJw/msvvrVUzrqcb7hIMB1kBBmx4RPWxrgOI26NAOGSbJUOuzfq0wWDt/
-	sptWau2aor270Dj6YufbFtlCxkhvGK4OgaHuGLZDH3PKMmVC5yTQx5nL4qqQccF2nxREoNdiegriw
-	/v3j3WRHp5bf3+wka02OLLTlmIhqukRnxt37jLp7Ma/6MyaQ8m9rt0V2XroxCBFGGIbh3A3MoBqKq
-	FFrS2snw==;
-Received: from sslproxy08.your-server.de ([78.47.166.52])
-	by www522.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <dev@folker-schwesinger.de>)
-	id 1xarGY-000P1e-1Q;
-	Tue, 08 Dec 2026 10:13:42 +0100
-Received: from localhost ([127.0.0.1])
-	by sslproxy08.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <dev@folker-schwesinger.de>)
-	id 1xarGX-0005Ie-2Y;
-	Tue, 08 Dec 2026 10:13:41 +0100
+	Tue, 08 Dec 2026 09:15:56 +0000
+Received: by mail-dy1-x1334.google.com with SMTP id 5a478bee46e88-38692f62b22so8944034eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 01:15:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796721352; x=1797326152; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=K1GTf89SoXJI176CMLaf9poxypeHVHadnp6xR4dK/1s=;
+        b=cxAo4l8Hlra10Wxdu0wYjxmSxttslgZxPnCk3RSCU2aORZYzqi9Zz4dDGUwW1IAsfH
+         bolvTw89paGt0DiBqX7QhiNq7Luw8CBQ5HO37FULBJwNQbUSshJYOl2vHjtYLMzV9pCl
+         5KYvgnabt1EsRoiLpQct/TYYwKL7tSU+4SnRlsjIS0JiGAVZcCjl1ea6Rbz+hawmNv8s
+         1a6N+Syny0FsgupPrFlQ3aw/gVTah+hly4SXjNnZmeISLn/M11g07h/F8G6mvATinu3w
+         3PGZnVSNKMfdFzMrGWPQS7gw81hGkw2BWLYOCA626wiYdagAqpTZfQJweNFLYz3/GWWp
+         /F9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796721352; x=1797326152;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=K1GTf89SoXJI176CMLaf9poxypeHVHadnp6xR4dK/1s=;
+        b=RtW/rD6EOfUzzxs2HPJVfUROx5f27XDE/wpppKa1k+7UVs6hOML+yDYW+ZKXpMPMuA
+         /zZeeYt7PICFy3plB+iPw9HsG1b+6li4ZIPWO/4Tl+HisSipXqEgdyfuLVJeLfwsBOda
+         faRnUd6QzlRiM20FMkkKJcCQFJQyDH0wRtRiYvQu1kJu1ww/OS7H0XvdYyQQL7+uefee
+         jILUC1qST+txVfiBLFLTlNRipKl79MKPjlB3exy9lK5Lp/fgDu2caAD1K0+/uC1UlhQQ
+         fEaFWBMCY6iBhaHGf7/4JxJrlljjNVJm+K7/JJAKFBFjgF/xhllIlMvREz6P6fdVHeH6
+         maEA==
+X-Forwarded-Encrypted: i=1; AL+hErFp8hdp3kDk86jyMJSHt9u/wMtk5UhNrFoPE2oL4rusXRNvkEiJ9qGqh8T55SJtrpc7NeKd9g5/bRjxAv6MhPa5@lists.infradead.org
+X-Gm-Message-State: AB4q+uGoaZLdftocYYxOVODC2wOOCV+Il3z8Bo5hs/KFiTYZnOP2M6b2
+	Uy3cvYtkBLTC7yIOIolQH7EjjLC/XMjEe4O7CJNVMheCToHV/V/8mx0=
+X-Gm-Gg: AZFdTZcQfBPkTEyo8KJxokVt8VA39E/pJfs16/8OIRuXotuIeTyG6oI6kEC+hqinMJb
+	FigwSgzMkmj1f7NEixJZ9pTpKa5qLr56PsJnlEWoBMrQn3EEAnjjvE6x51qEWcUSjUNe/TBEvO6
+	0AeYoTh3jD4ksgnqSTOIQc6D9eavJsFA+/DUXXeoyRNVLDRJH0xSsQgFb0RidMK5gPPK6catV0R
+	AGPFVARASGGIq3b7vpdmweoz5Htj9pCKjVkc2ntZgC0Jm9WMUoAuWEn5ypZfVWDJ1/TSAGY1XzT
+	tD+dtNqB8GNl0ufvJtnjpAG7tJzmgx2ZSgYo4SDFKAhz0QE61K26Bbadehgwr3COHtlKSJhmfqe
+	9JV+/rC3Ny1MrzjYfxW9WQfoiK48RXu/vujF3QhcyjoIGavy8ZCrnspLcV7OKin697PsEPoC8pA
+	fFqLFjOPGjbCwCNgWfap7iJNcc4wCz67UF7IFZWO1xMk4E2LKtW296+jZ0BSVQNT8DQGSoaCPqS
+	lj7m/ACWuDXwUwFzS7D8tBqmgDJQhBoaH3tL8xxEf5mPOMybgAWrISnFkToD5hve+tacrH/phPt
+	DENU6IeSY2qRdMrPgTPnsl5lnTxItVJRGvL+OM7lEkxaHn69F957WH7RARoiRCedIRGzH3vB6cn
+	jFkfFQEwh42k=
+X-Received: by 2002:a05:7300:430b:b0:384:988d:6ec2 with SMTP id 5a478bee46e88-387521f68dfmr21539392eec.33.1796721351362;
+        Tue, 08 Dec 2026 01:15:51 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([106.221.69.127])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387522491dasm54172712eec.28.2026.12.08.01.15.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 01:15:50 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: jic23@kernel.org
+Cc: andy@kernel.org,
+	antoniu.miclaus@analog.com,
+	asahi@lists.linux.dev,
+	atharvatiwarilinuxdev@gmail.com,
+	bp@alien8.de,
+	brgl@kernel.org,
+	dave.hansen@linux.intel.com,
+	dlechner@baylibre.com,
+	j@jannau.net,
+	lenb@kernel.org,
+	linusw@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux@roeck-us.net,
+	mfd@lists.linux.dev,
+	neal@gompa.dev,
+	nuno.sa@analog.com,
+	pv4k@odayny.com,
+	rafael@kernel.org,
+	sven@kernel.org,
+	x86@kernel.org
+Subject: Re: [PATCH 05/14] iio/accel: add driver for apple SMS
+Date: Tue,  8 Dec 2026 04:15:38 -0500
+Message-ID: <20261208091538.5389-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261206230741.12ba0f93@jic23-hlaptop>
+References: <20261206230741.12ba0f93@jic23-hlaptop>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 09:13:41 +0000
-Message-Id: <DNF8IMC381EI.2ARU9JI83MZIE@folker-schwesinger.de>
-Cc: "Frank Li" <Frank.Li@kernel.org>, "Michal Simek" <michal.simek@amd.com>,
- "Suraj Gupta" <suraj.gupta2@amd.com>, "Radhey Shyam Pandey"
- <radhey.shyam.pandey@amd.com>, "Alex Bereza" <alex@bereza.email>, "Tomi
- Valkeinen" <tomi.valkeinen@ideasonboard.com>,
- <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-From: "Folker Schwesinger" <dev@folker-schwesinger.de>
-To: <kernel@nullptr.com>, "Vinod Koul" <vkoul@kernel.org>,
- <dmaengine@vger.kernel.org>
-Subject: Re: [PATCH v2 0/3] dmaengine: xilinx_dma: Fix AXI DMA descriptor
- ring ordering
-X-Mailer: aerc 0.22.0-47-g11dda97675fe
-References: <20261115-xilinx-dma-work-v2-0-681ed00c15a1@nullptr.com>
-In-Reply-To: <20261115-xilinx-dma-work-v2-0-681ed00c15a1@nullptr.com>
-X-Virus-Scanned: Clear (ClamAV 1.4.7/28205/Tue Dec  8 07:27:31 2026)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_011351_363496_835ADB6A 
-X-CRM114-Status: UNSURE (   9.50  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261208_011554_547693_01DA6DB9 
+X-CRM114-Status: GOOD (  19.12  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -86,57 +123,49 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jeff,
+> Orientation is a less obvious fit.
+       case SMC_INT_SMS_ORIENTATION:
+               code = IIO_MOD_EVENT_CODE(IIO_ACCEL, 0, IIO_MOD_X_OR_Y_OR_Z,
+                                         IIO_EV_TYPE_CHANGE, IIO_EV_DIR_NONE);
+               break;
 
-On Mon Nov 16, 2026 at 4:43 AM CET, Jeff C. Jensen via B4 Relay wrote:
-> No client in these tests uses the dma_vec path, and the vendor kernel
-> lacks 607869003479, so the dma_vec path and the transfer chaining that
-> commit adds are build-tested only with these changes.
+> Normally that's just a course threshold on a specific accelerometer axis and
+> so has a clean mapping.  Might as simple as whatever axis is normally down when
+> laptop is on the desk has a reduction in magnitude to the point that some other
+> axis must be 'more down'.
+> 
+> Do we have any info on what triggers it in this case?  A bit of experimentation
+> on moving the laptop through various orientation changes might allow it
+> to be figured out and perhaps we can map it to something simpler!
+> 
+> A directionless change event on 'something' is rather non obvious.
+> 
+> There are a few events that are really non obvious mappings due to complex
+> maths (double tap for example) for those we have no way to describe them
+> generically.
+> 
+> Here if we were to have an ORIENTATION event, it could mean radically different
+> things on different devices, hence we need a more precise definition if possible.
+> 
+> Jonathan
 
-I tested the series on two different Zynq-7000 boards, each with a
-different AXIDMA configuration (see below) with an IIO DMABUF client,
-going through xilinx_dma_prep_peripheral_dma_vec() with transfer
-chaining, covering the S2MM path.
-My tests did not find any regression: every test passed with and without
-the series, with the same results (data integrity, transfer
-performance).
+I did not get any orientation interrupt at all, i am just as clueless as you are.
+It might be that the interrupt is only available on even older macs, But I can't really
+confirm, As I have no way to know.
+On macOS Any SMS interrupt just notifies the AHCI driver and prints the interrupt's name as debug info
 
-Kernel:
+I have tried:
+	- Setting the mac upside down
+	- Setting the mac sideways
+	- Dropping it (Created a lot of DROP interrupts and a SHOCK interrupt)
 
-Linux 7.3.6 plus our board support and IIO driver, with no changes to
-drivers/dma/, drivers/dma-buf/ or the IIO buffer code. It already
-contains cee9c863ee68, 7ed1e3070c9b, 38433a6fdfb7, 607869003479 and
-aa99c4d1d63b, and its xilinx_dma.c differs from v7.4-rc1 only by
-5f677afc9567 ("Extend metadata handling for AXI DMA and MCDMA").
-
-Boards / AXIDMA setup:
-
-Each board uses a single AXIDMA S2MM channel in scatter-gather mode.
-
-a) Zynq-7010, 32-bit DMA data width, sg-length-width 26
-b) Zynq-7020, 128-bit DMA data width, sg-length-width 23
-
-Client:
-
-The client uses an IIO dmaengine buffer with up to 4 in-flight DMABUFs
-from the linux,cma dma-heap. The CMA heap maps each DMABUF as one sg
-entry, so every transfer is a single dma_vec entry that the driver
-splits into segments.
-
-My tests did not cover the slave_sg_path, the system heap (several
-dma_vec entries per transfer), MM2S and cyclic transfers. Even though
-patches 1 and 2 were applied, the client does not exercise the code
-paths these patches touch. So sending only a Tested-by for patch 3 in
-reply to it.
-
-Thanks,
-Folker
-
+If you have any other idea's i can test that aswell.
 
