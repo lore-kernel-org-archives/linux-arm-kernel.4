@@ -2,80 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD8F4606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 14:29:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0DA4606A687
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 14:30:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RadSmTH+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LE0FfSjI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AOBOpf4l;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4udapGN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
+	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5097Wj2bmvCTmWaf0BEiAcCoBvIBgiKg29iNvvsMNW8=; b=RadSmTH+MTz80G
-	Xh/1GBgxiEYNEBA+npPL3SG0ppnbpMm/zMYW18dhuT9tDccgUYilBS4x/c9S+fyazGjm1QgS2+PJB
-	OmzZmr/rGPh0DMeCqKG7QjXZEmAfyh1rUJ5yV2KdNSLJv7jOHY3C75Yq77SJfSwiNRdmPIx2VorS1
-	DfSmoPHQGVGHxnDb+US9jzzofu+SjMBgDPQfU/C6Zyqb7ux5t5he5qwwri/o5f/sMfkuSvPsFEueg
-	lxGbH7fZf2bWSrFEDc95by1r6V9i/y0SphcInbLcyf+qfnMrvcw/9K6W4H+exvmLVTsy6SmYfav/p
-	rja7Qk598Igk1nkHDxJw==;
+	List-Owner; bh=ghQBOffrBFHVlQ9bGBDKu/+J7L9fIr8E0NMR9v+uz1w=; b=AOBOpf4l/amKvK
+	SVq/OxrIiI5l+S4lwLyVQD7X3nUtTEFWQ8UKKTyOx1dlNa5fbFhaFrp3ltv9mMsqFbXPGTSVqHXM9
+	EvzVrSGuevXjSspMju5UiaKUyfTOilWnPxp8VYXzRV/bYJKyM+Vy3t8nu6lpqEYLFFrze6Iggq3SY
+	8e3mNXbghkDDLvFzfIdIWX0BUPhvTKmNtpF07gQmoBOjF/alb0K+pcUqOPv4iBcPrSPapl7g8jOny
+	6t9CfI1HoABJit1P46lSgybDKrQivUCHvwAD7Z1n+rb7UTzCS8n/botNJv2mSRVe8OJxHk6PaebQH
+	Gz+RQCSZDbNggKsNNU4w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawCF-00000009EWH-3I6N;
-	Tue, 08 Dec 2026 14:29:35 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xawCs-00000009Eda-07jc;
+	Tue, 08 Dec 2026 14:30:14 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawC8-00000009EUu-06a5
+	id 1xawCn-00000009Ecn-3AvQ
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 14:29:28 +0000
+	Tue, 08 Dec 2026 14:30:12 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3291C42A2F;
-	Tue,  8 Dec 2026 14:29:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13DF71F0092B;
-	Tue,  8 Dec 2026 14:29:27 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3961F621B2;
+	Tue,  8 Dec 2026 14:30:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD73F1F00936;
+	Tue,  8 Dec 2026 14:30:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796740167;
-	bh=5097Wj2bmvCTmWaf0BEiAcCoBvIBgiKg29iNvvsMNW8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LE0FfSjIYKuB8eQENMfcuHXHO/mLlh3TFERbP9lEVz2oX0yI8oCBvfFhKxCy/pxES
-	 gZG+vP/fhIEObTso6joDYlAHi9x+gEWSTWuVcd8DjeB2wqMCARMn3a8tVPKo1T2VSY
-	 QReVA1o6YAiP9haA7N642dpfUNmXmgihjEbWXXsb8ctgX0AGO1HXEXtSK7776DvwBD
-	 Mps044ditoorVHgefh+68Qhv/odkk56OxTjiCLWXeV/Rq6HPxGB0hg07Hr6e2drI2q
-	 mQliEy0vbr92CtxN8Z9w62IhdZoSiFM/MlWbIGxdUtkkRzg1kVp+htoCcRDC4447Fj
-	 fAcsyF6iZM2rQ==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xawC5-00000008g0T-0osI;
-	Tue, 08 Dec 2026 14:29:25 +0000
-From: Marc Zyngier <maz@kernel.org>
-To: Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Kajetan Puchalski <kajetan.puchalski@arm.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev
-Subject: Re: [PATCH] KVM: arm64: Mark HACR_EL2 as non-VNCR
-Date: Tue,  8 Dec 2026 14:29:21 +0000
-Message-ID: <179674015578.1783272.15962633624785701686.b4-ty@b4>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261208141227.696880-2-kajetan.puchalski@arm.com>
-References: <20261208141227.696880-2-kajetan.puchalski@arm.com>
+	s=k20260515; t=1796740206;
+	bh=ghQBOffrBFHVlQ9bGBDKu/+J7L9fIr8E0NMR9v+uz1w=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=j4udapGNzjjwpaXej+eDTgu+d89qYAUsTJkhxerFAGZppKLwvnVMVMbJzU5r9XYiM
+	 oye4y2ev4fBoiOwZdu3u1VhKElIH1QZcqlgjrV+caobRIEbExqeF3p0W8RU1hxd01u
+	 zlij5eU4cjZo9185cO/XXAvf4hsmO+BM/qIIvaGY7a7/R8ohjTulWdZD1qWaXDW8Jm
+	 1PGCJelxUxUMW6NmfQazjVIf4Sb2xlEWpzRdpGdgrht5xofwa0+MLVmpicj1X2os9t
+	 aLI9051qht/w5qytLrbRT02vDR1YvOcmz6IUlUZ0/1FUYkX2YUj8zTk/Ps7r1pM5MC
+	 oyLmYtrI0d7Fg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BD53808236;
+	Tue,  8 Dec 2026 14:30:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, kajetan.puchalski@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+Subject: Re: [PATCH net-next v3 0/3] net: ethernet: ti: am65-cpts: add
+ PTP_SYS_OFFSET_PRECISE support
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: <179674020565.747855.16280789310441125624.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 14:30:05 +0000
+References: <cover.1796179313.git.jjc@jclark.com>
+In-Reply-To: <cover.1796179313.git.jjc@jclark.com>
+To: James Clark <jjc@jclark.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, richardcochran@gmail.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, s-vadapalli@ti.com,
+ rogerq@kernel.org, bigeasy@linutronix.de, martin.kaistra@linutronix.de,
+ vadim.fedorenko@linux.dev, r-sharma3@ti.com, robertcnelson@gmail.com,
+ horms@kernel.org, nm@ti.com, vigneshr@ti.com, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -86,33 +76,40 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 08 Dec 2026 14:12:27 +0000, Kajetan Puchalski wrote:
-> HACR_EL2 is marked as a VNCR register, despite it not having a VNCR slot
-> and already having a non-VNCR storage slot allocated to it.
-> This results in the "bad_vncr_trap" path being hit on access.
-> 
-> Fix the register classification by marking it as access_rw.
-> 
+Hello:
+
+This series was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
+
+On Wed,  2 Dec 2026 09:42:55 +0700 you wrote:
+> This series adds PTP_SYS_OFFSET_PRECISE to the CPTS driver for TI K3
+> SoCs. This brings a similar hardware-supported level of precision to the
+> transfer of time from the PHC to the system clock as already exists for
+> the transfer of time into the PHC, whether over the network using
+> hardware timestamping of packets, or from a GNSS receiver using hardware
+> timestamping of its PPS signal.
 > 
 > [...]
 
-Applied to fixes, thanks!
+Here is the summary with links:
+  - [net-next,v3,1/3] dt-bindings: net: ti,k3-am654-cpts: add ti,gtc-push
+    https://git.kernel.org/netdev/net-next/c/9b7b0530b03b
+  - [net-next,v3,2/3] net: ethernet: ti: am65-cpts: wait after each event FIFO pop
+    https://git.kernel.org/netdev/net-next/c/c2a95c9fdb1f
+  - [net-next,v3,3/3] net: ethernet: ti: am65-cpts: implement PTP_SYS_OFFSET_PRECISE
+    https://git.kernel.org/netdev/net-next/c/e4af0e7b20a5
 
-[1/1] KVM: arm64: Mark HACR_EL2 as non-VNCR
-      commit: c7491363a8affd7bcf7db963b14e4f040f8e1511
-
-Cheers,
-
-	M.
+You are awesome, thank you!
 -- 
-Without deviation from the norm, progress is not possible.
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
 
