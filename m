@@ -2,74 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53CA7606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 20:28:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4227606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 20:33:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wZnJtmwj;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OabQ7BVf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=csZRDmoT;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RnJKa9wt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xgxl88Jtz8knEl88KMFZuBKgYvmMnJBjXOjmoA5Kq30=; b=wZnJtmwjRKP6s9dA0Oht4Hhf02
-	YYCQtZjJUtTM8TomwWgLz/ShGKEeGzKAZJfQbg4YhsPhTAL3+0paSZHtLlABtt1KTLDS/B9r+DZqq
-	s68cjn79vPlend8WUn3slXhfA9CPXijP7r+BRbP1kZDesWGRzDVQHCGN93MwfWHvxYDTryWFEncHR
-	/ivDy+EHhsUqUz6QnWoBy9z8IOKnysbZaMy/oDfYKvayXyKLp5ruI6agmBMjoGTbNxFKC9ussJ1zF
-	SIUGtvz0r4j0BYbR10unev6fpompcJlpx7dVJakVSKEDowsyM1wqJBDTWLcCnLKZvtTqDoY8+TS5s
-	ka7Ra3Cg==;
+	bh=tk+mql93vo09YO4OPgovgkYpG0tje8/E0nsFaArsjMY=; b=csZRDmoTFB9jmC9hhA9mD1AwlY
+	OyxWfYmuj3nDPWVNoci+Z+AkEMh7vypP313yNcOAMX7TAbwbMsZVhWW3ZbzCuz22EIrIfN/q4mCyt
+	Awx1e6bEZVHgP9CSK1c7SR4kr/W5ogujt8Yb91KoUt8WusW6150Fm1ZCNM663JL1cVkN3ETsb7LqJ
+	6+ZlLQv3I0zbihqXUsKFbXdTEqMr4+d1CJkQfNquZ8YRebJms/PCftbe/IEEJkhIIo3fDtHaYjUGe
+	cYA0cJ6pJVl+8/WAUqWxSmBZ2AiloIyvc5A2QipwsdQ08oU+NOtoeZ1yVLzIzBeQ3DXU+h0LNSHwN
+	TEH/kalg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb1na-0000000AGZC-3K6Z;
-	Tue, 08 Dec 2026 20:28:38 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xb1sJ-0000000AGwH-1bx4;
+	Tue, 08 Dec 2026 20:33:25 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb1nZ-0000000AGYZ-2fwg
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 20:28:29 +0000
+	id 1xb1sE-0000000AGw0-39hc;
+	Tue, 08 Dec 2026 20:33:18 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id F2268435C9;
-	Tue,  8 Dec 2026 20:28:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEAED1F0092B;
-	Tue,  8 Dec 2026 20:28:25 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2D32A417C8;
+	Tue,  8 Dec 2026 20:33:18 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796761998;
+	b=eFFVPBtreyPm3RQRxjMkgLj5BoA/LrV/gUGeNtsOzKFuIX7lluvNQPrCXbTMiXrIR0Dm
+	 Dp6Hy90AW0LHy3H49eO1TJDs0cqF3kxulpji0AucFc1kPwWokGmSDHVa3gC+JtH/kW24a
+	 1AMXR9LcL/1T2foLAn1DDvnFsAeIKz+tsXxsouWTxAaIp70rrmB4ZHSbuybfSyAG/GH5u
+	 3hDBfKEC6XlFD2NiFggCvEqxv/dunV54wJTi5KG+z6Dl+pfyr3P6QiSJBLYzkcEzcOBPd
+	 XmL7tVEASCpBOe7kIEHfEZmpGTPqEjFhQNjqW4HEWGE2hVaLA3DtsRn0QE53IMOg/wQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796761998;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=tk+mql93vo09YO4OPgovgkYpG0tje8/E0nsFaArsjMY=;
+	b=Ls7350Cq4PO7u2CwPQHuo7homHkk7vbU/6VPO1967Bpr6X8tJI54YI1JwWjQP0H6s5Lj
+	 951qiUx/gPoQoWvluCRPMqUnJ6apgvlQWDTYIRBFJzF9+IHPcbGu2gIOR8PyLTDpsH9tq
+	 6mDK+wPrCWkwrm2XkKY3KQKNiUcbFLiuu5mRlU4zVblyXT8zQb1T52Gybdr/q3GX5/IS9
+	 UiRTQK2m2sHHg+qx5DW13bX0GWV3M8M+v9ZIr5rbCZajKTyxi8vzmFDodwhMiHJGPlNWd
+	 wlWyZOfyCSAjle9VNdL8bzDGnCL8XdtfZEJAZactpW633liZgSk2rIcs+ZtdHcHbtcw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 45F081F00A04;
+	Tue,  8 Dec 2026 20:33:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796761708;
-	bh=xgxl88Jtz8knEl88KMFZuBKgYvmMnJBjXOjmoA5Kq30=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OabQ7BVfrtaXZTiICtpa7gdUUvtUL4uNIS0NSImXlGAKUQoiZb8d6opIwmuHaAAmW
-	 CPgPLb3CKbmInro74GGtzmxRg/Op0gD8mRQLJM0QIbldWTIhboGfUfdijtx2hkFPtf
-	 N2cppCKaur0kxhnVh94GHHDrIItzaGqB+L0yZQear/b47EcXftz3TcvfzxUD419vRK
-	 xsd36s8iwVzokhZFLBFRXKcSQqAsCcLjlRpSFe+uQV2kNCmX46YDJWJKqII43bZato
-	 OtUq7WCUMPbfCED2mvc/FWWJStiuPWCE4xmyEV1d///HeTrVt25EC81rcDJtw9Cvfr
-	 69V/XHpDyePRA==
-Date: Tue, 8 Dec 2026 20:28:23 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Michael Reeves <michael.reeves077@gmail.com>
-Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>, Jassi Brar <jassisinghbrar@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>, asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-input@vger.kernel.org
-Subject: Re: [PATCH v6 3/8] dt-bindings: input: apple: Add DockChannel HID
- transport
-Message-ID: <20261208-endorse-bazooka-046a83f79a0b@spud>
-References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
- <20261207-b4-apple-mtp-keyboard-v6-3-5981a5a9700d@gmail.com>
- <20261207-untrimmed-justice-525cc8fe8bed@spud>
- <CANpmGNsQdrXprW226x5-kJAuZV-GwvrCaeuZD2fy1ZCB5LdXmg@mail.gmail.com>
+	s=k20260515; t=1796761998;
+	bh=tk+mql93vo09YO4OPgovgkYpG0tje8/E0nsFaArsjMY=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=RnJKa9wtdOzrC1/42o+0MPAhDqOug5ni9b8yG+6zBX+x/4RhdDqUDP+HlyQFKFzWE
+	 nfbDGbAgxUCj3RrfvQpY84INHkIremodx5/Wl3LzlBrMzTS/cyXKXb95GkOPTHab0q
+	 fI8/cOxt/IB2Ku4BvG5Ijce06Gwg3l2tD/yGILlnKlkBGUN4sx1UGcxjgMhf9H6qrJ
+	 7xj8B8sIl4GUfJtkYoelwtqwSnmbEIz3Uue1OqUWzcaUOHjgGf3/4MFV0aRl0g+nE7
+	 IFzJxFJyHUiW0pTxNWm/MPpHXu014M8Te9cTEsoSI7icVxyCYxGXgti5Orom6WZrfL
+	 7ZhoGzJEsXdIg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B8A3451554;
+	Tue,  8 Dec 2026 20:33:16 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Date: Tue, 08 Dec 2026 20:33:14 +0000
+Subject: [PATCH RFC] soc: mediatek: add MT7620 SoC information
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="A/tCulgK5j80ZAq0"
-Content-Disposition: inline
-In-Reply-To: <CANpmGNsQdrXprW226x5-kJAuZV-GwvrCaeuZD2fy1ZCB5LdXmg@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-mt7620-socinfo-rfc-20261208-v1-1-e33dc826f895@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/z2OQQrCMBBFr1Jm7WA6YK1uBQ/gVlykycREMClJr
+ ELp3W1a6PL/+bw3IySOjhOcqxEiDy654OdQ7ypQVvono9NzBhLU1CRafOdjQwJTUM6bgNEo3G7
+ 6II2QRK0+McyEPrJxv4V+h9v1Ao+1TJ/uxSoXbpl1MjF2UXplS7Ua9pwtR895UQyE5Tv+bjKYp
+ j+shcgrvQAAAA==
+X-Change-ID: 20261208-mt7620-socinfo-rfc-20261208-d5af0a228d9e
+To: John Crispin <john@phrozen.org>, 
+ Sergio Paracuellos <sergio.paracuellos@gmail.com>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Gleb Pesin <dormancygrace@gmail.com>, Lee Jones <lee@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761996; l=7574;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=kyUizjP1ofq00LEzoXhR3WzJ+0MwP94LSQrpwmy6YEM=;
+ b=/fljnRpAX1y4J70IKXjBmwYcV64KqBBWA2toIUfitMmIL6VcULXGOBB80IOYBapWQdRD8otH3
+ 7stvuPFcg+fD7uhF0IDW4qtAovG+epUCHOLcXcAe5LAB7EN74LzJiRd
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,72 +113,239 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: dormancygrace@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-24.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---A/tCulgK5j80ZAq0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-On Tue, Dec 08, 2026 at 06:40:45PM +1100, Michael Reeves wrote:
-> Hi Conor,
->=20
-> On Tue, Dec 8, 2026 at 6:35=E2=80=AFAM Conor Dooley <conor@kernel.org> wr=
-ote:
-> > I'm curious here, where is the actual variance seen here?
-> > e.g. what causes a, for example, t8122-dockchannel-hid to see both trac=
-kpads
-> > with STM and without? Different SKUs of the laptop?
->=20
-> Yes, it depends on the laptop model/SKU. Specifically, whether the SKU
-> has a haptic touch trackpad (exposes STM and found in MacBook Air,
-> MacBook Pro) or traditional trackpad (does not expose STM and found in
-> MacBook Neo).
->=20
-> So, the SoC alone (i.e. t8122) isn't enough to tell, because it is a
-> device external to the SoC and Apple could pair any SoC with any
-> trackpad depending on what they want to do.
->=20
-> Their current lineup pairs less performant SoCs with the "cheap"
-> (non-STM) trackpad and more performant SoCs with the haptic (STM)
-> trackpad for business reasons, but this is just a heuristic and not
-> reliable enough, as a discussed by me with Krzysztof [1] and Yureka
-> with Rob [2].
+MT7620 peripheral drivers need the package (MT7620A in BGA, MT7620N in
+DRQFN) and the silicon revision to select hardware settings: the
+embedded PHYs are tuned per package, and the frame engine supports TX
+offloads only from ECO 5 on. Having each driver read the system
+controller through its own phandle is not a good abstraction.
 
-Yeah, I figured it was going to be something like that.
+Register that identity on the SoC bus from drivers/soc/mediatek, keeping
+the "Ralink" family and the mt7620a/mt7620n IDs the architecture code
+already reports, and expose the revision as decimal "version.eco" for
+soc_device_match() users.
 
-This patch seems fine, but I would like the country code default moved
-in here I think.
+The clock and reset driver owns the system controller platform device,
+so this is a built-in initcall that shares the existing syscon regmap
+instead of a competing platform driver. It runs at subsys level so the
+information is there before device drivers probe.
 
-Cheers,
-Conor.
+Select the provider with SOC_MT7620 and skip the architecture's own
+registration for MT7620A/N only; MT7628/MT7688 keep it. Document the
+revision format and add the file to the Ralink entry in MAINTAINERS.
 
->=20
-> [1] https://lore.kernel.org/all/CANpmGNufv4_PM=3D1D1E-KRNQOuCPj8k+sGUJ1Y2=
-HkkAtoSuL0Ow@mail.gmail.com/
-> [2] https://lore.kernel.org/asahi/20260925-apple-mtp-keyboard-final-v4-0-=
-304c267518f4@gmail.com/T/#mc53edc016ef1484c18e217b941b927bbf86f2cea
->=20
-> Thanks,
-> Michael
->=20
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+---
+The MT7620 embedded PHY driver uses soc_device_match() to select
+package-specific tuning. The Ethernet driver and switch RFCs can be
+reviewed separately. The link below identifies the tested provider
+on top of the Ethernet RFC v2.
 
---A/tCulgK5j80ZAq0
-Content-Type: application/pgp-signature; name=signature.asc
+On a WE826-T2 the SoC bus reported soc_id mt7620a and revision 2.6.
+The architecture also identified MT7620A version 2 ECO 6.
 
------BEGIN PGP SIGNATURE-----
+OpenAI Codex assisted with the driver integration and verification.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxhoZwAKCRB4tDGHoIJi
-0iDwAQDwdtyX5Q2FQaEsvM5/Fzv9nB3B/4g04Qw9uQQYDCAmxQD/dHL9Ya9V60Nv
-yYm0yZp1AvsblcjcBv5x8OZmXc41/g8=
-=r4iH
------END PGP SIGNATURE-----
+Link: https://github.com/dormancygrace/net-next/commit/0a85062dcca731a2dbf5ce2e5e8452cce152f3ae
+---
+ Documentation/ABI/testing/sysfs-devices-soc |  3 ++
+ MAINTAINERS                                 |  1 +
+ arch/mips/ralink/Kconfig                    |  1 +
+ arch/mips/ralink/mt7620.c                   |  4 ++
+ drivers/soc/mediatek/Kconfig                | 11 ++++
+ drivers/soc/mediatek/Makefile               |  1 +
+ drivers/soc/mediatek/mt7620-socinfo.c       | 79 +++++++++++++++++++++++++++++
+ 7 files changed, 100 insertions(+)
 
---A/tCulgK5j80ZAq0--
+diff --git a/Documentation/ABI/testing/sysfs-devices-soc b/Documentation/ABI/testing/sysfs-devices-soc
+index cb6776a4afe0..a527eba73506 100644
+--- a/Documentation/ABI/testing/sysfs-devices-soc
++++ b/Documentation/ABI/testing/sysfs-devices-soc
+@@ -77,6 +77,9 @@ Description:
+ 		Read-only attribute supported by most SoCs. Contains the SoC's
+ 		manufacturing revision number.
+ 
++		On MediaTek MT7620, the format is "version.eco", with both
++		fields in decimal (for example, "2.6" for version 2, ECO 6).
++
+ What:		/sys/devices/socX/process
+ Date:		January 2012
+ contact:	Lee Jones <lee@kernel.org>
+diff --git a/MAINTAINERS b/MAINTAINERS
+index bfa5a7248973..b6331b007ae7 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -23415,6 +23415,7 @@ M:	Sergio Paracuellos <sergio.paracuellos@gmail.com>
+ L:	linux-mips@vger.kernel.org
+ S:	Maintained
+ F:	arch/mips/ralink
++F:	drivers/soc/mediatek/mt7620-socinfo.c
+ 
+ RALINK MT7621 MIPS ARCHITECTURE
+ M:	Chester A. Unal <chester.a.unal@arinc9.com>
+diff --git a/arch/mips/ralink/Kconfig b/arch/mips/ralink/Kconfig
+index 910d059ec70b..8d7b3d40d3c1 100644
+--- a/arch/mips/ralink/Kconfig
++++ b/arch/mips/ralink/Kconfig
+@@ -37,6 +37,7 @@ choice
+ 		bool "MT7620/8"
+ 		select CPU_MIPSR2_IRQ_VI
+ 		select HAVE_PCI
++		select MT7620_SOCINFO
+ 		select SOC_BUS
+ 
+ 	config SOC_MT7621
+diff --git a/arch/mips/ralink/mt7620.c b/arch/mips/ralink/mt7620.c
+index c5f1ebce006f..9fe987dec4c8 100644
+--- a/arch/mips/ralink/mt7620.c
++++ b/arch/mips/ralink/mt7620.c
+@@ -198,6 +198,10 @@ static int __init mt7620_soc_dev_init(void)
+ 	struct soc_device *soc_dev;
+ 	struct soc_device_attribute *soc_dev_attr;
+ 
++	/* MT7620A/N identification is registered by mt7620-socinfo. */
++	if (!is_mt76x8())
++		return 0;
++
+ 	soc_dev_attr = kzalloc_obj(*soc_dev_attr);
+ 	if (!soc_dev_attr)
+ 		return -ENOMEM;
+diff --git a/drivers/soc/mediatek/Kconfig b/drivers/soc/mediatek/Kconfig
+index d7293977f06e..699c6127d5da 100644
+--- a/drivers/soc/mediatek/Kconfig
++++ b/drivers/soc/mediatek/Kconfig
+@@ -2,6 +2,17 @@
+ #
+ # MediaTek SoC drivers
+ #
++config MT7620_SOCINFO
++	bool "MediaTek MT7620 SoC information" if COMPILE_TEST
++	depends on OF && HAS_IOMEM
++	select MFD_SYSCON
++	select SOC_BUS
++	help
++	  Register the MT7620 model and silicon revision on the SoC bus.
++	  Drivers can use soc_device_match() to select package-specific
++	  settings and revision-dependent features. This is built in so
++	  the information is available before device drivers are probed.
++
+ menu "MediaTek SoC drivers"
+ 	depends on ARCH_MEDIATEK || COMPILE_TEST
+ 
+diff --git a/drivers/soc/mediatek/Makefile b/drivers/soc/mediatek/Makefile
+index 0665573e3c4b..e7aed673d88f 100644
+--- a/drivers/soc/mediatek/Makefile
++++ b/drivers/soc/mediatek/Makefile
+@@ -8,4 +8,5 @@ obj-$(CONFIG_MTK_REGULATOR_COUPLER) += mtk-regulator-coupler.o
+ obj-$(CONFIG_MTK_MMSYS) += mtk-mmsys.o
+ obj-$(CONFIG_MTK_MMSYS) += mtk-mutex.o
+ obj-$(CONFIG_MTK_SVS) += mtk-svs.o
++obj-$(CONFIG_MT7620_SOCINFO) += mt7620-socinfo.o
+ obj-$(CONFIG_MTK_SOCINFO) += mtk-socinfo.o
+diff --git a/drivers/soc/mediatek/mt7620-socinfo.c b/drivers/soc/mediatek/mt7620-socinfo.c
+new file mode 100644
+index 000000000000..5b32273ba8c0
+--- /dev/null
++++ b/drivers/soc/mediatek/mt7620-socinfo.c
+@@ -0,0 +1,79 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* MediaTek MT7620 SoC identification. */
++
++#define pr_fmt(fmt) "mt7620-socinfo: " fmt
++
++#include <linux/bitfield.h>
++#include <linux/init.h>
++#include <linux/mfd/syscon.h>
++#include <linux/of.h>
++#include <linux/printk.h>
++#include <linux/regmap.h>
++#include <linux/slab.h>
++#include <linux/sys_soc.h>
++
++#define MT7620_CHIP_REV		0x0c
++#define MT7620_CHIP_REV_PKG	BIT(16)
++#define MT7620_CHIP_REV_VER	GENMASK(11, 8)
++#define MT7620_CHIP_REV_ECO	GENMASK(3, 0)
++
++static int __init mt7620_socinfo_init(void)
++{
++	struct soc_device_attribute *attr;
++	struct soc_device *soc_dev;
++	struct device_node *np;
++	struct regmap *sysc;
++	u32 rev;
++	int ret;
++
++	np = of_find_compatible_node(NULL, NULL, "ralink,mt7620-sysc");
++	if (!np)
++		return 0;
++
++	/* The clock/reset driver owns the syscon platform device. */
++	sysc = syscon_node_to_regmap(np);
++	of_node_put(np);
++	if (IS_ERR(sysc)) {
++		ret = PTR_ERR(sysc);
++		goto err;
++	}
++
++	ret = regmap_read(sysc, MT7620_CHIP_REV, &rev);
++	if (ret)
++		goto err;
++
++	attr = kzalloc_obj(*attr);
++	if (!attr) {
++		ret = -ENOMEM;
++		goto err;
++	}
++
++	attr->family = "Ralink";
++	attr->soc_id = rev & MT7620_CHIP_REV_PKG ? "mt7620a" : "mt7620n";
++	/* Decimal silicon version and ECO, as in the early boot banner. */
++	attr->revision = kasprintf(GFP_KERNEL, "%lu.%lu",
++				   FIELD_GET(MT7620_CHIP_REV_VER, rev),
++				   FIELD_GET(MT7620_CHIP_REV_ECO, rev));
++	if (!attr->revision) {
++		ret = -ENOMEM;
++		goto free_attr;
++	}
++
++	soc_dev = soc_device_register(attr);
++	if (IS_ERR(soc_dev)) {
++		ret = PTR_ERR(soc_dev);
++		kfree(attr->revision);
++		goto free_attr;
++	}
++
++	return 0;
++
++free_attr:
++	kfree(attr);
++err:
++	pr_err("failed to register SoC information: %d\n", ret);
++	return ret;
++}
++
++/* Supply identity before device_initcall consumers, including built-in PHYs. */
++subsys_initcall(mt7620_socinfo_init);
+
+---
+base-commit: 6a17acad11a468989c28ac09c0fcf9c39ee50827
+change-id: 20261208-mt7620-socinfo-rfc-20261208-d5af0a228d9e
+
+Best regards,
+--  
+Gleb Pesin <dormancygrace@gmail.com>
+
+
 
