@@ -2,127 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11D73606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C699606A330
 	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 17:00:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yEs0GpSA;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=HSydIBN7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=p19/9Oal;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iAMUtBn1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
+	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=66JVRKAXLEkzwd9BB7eDkQyybmxkbMpvymc+vtsntsQ=; b=yEs0GpSAyecYCz
-	xjlqw7PeF0/3Hbsu8yUlebHv/6LiIWONMD43rRc63a0FrhJkEwn2xjAoMA5eet2hA+jMnXXpJsAZL
-	3/16yY9IVs+EeZumQQahgq+MWeV9QN6Mof2AbV61hcmrNG19/5gd2ZEmzX5TyqZlImdXvhCUlobkW
-	RuqTDlqbnlxBMicpPxLt4+B7KW+oSHXBustU1vu4VEQ+4A9mQCaIJk4Bxgo+DNatXvOf3i+TYG6eO
-	6L7032rtRO7moFCCdjt4g9G8Kq8IaiLiyT9kH5OVf/VgyXhIXBYlkRKnSu824X7E3M/OCcdjuqNRJ
-	OT+jwSfvDyxDox2hfB3A==;
+	List-Owner; bh=MPixeY1SEMqgi5FE8yxKCKAxE2tyW0yoBPgRxgkGMiM=; b=p19/9OalI/mneR
+	JRlo82xai7qvqYQDNQ70uhQu4pTbSHWp4EYAMzXdxT0j6CmePDhgaD+Mx9ZJXxaZ+S6hpntSmhVlk
+	hzSSiwYOc+AL7PeWnLG8AK3sJo0XvUpqCLRcTHyhSX0pulXbANgt2DldH78RxD9YksEvZlZfWdG2z
+	SQ+JwZ1wnUKsdMojTmS0bEa5CEEFnvPtmJLfCGkAZ4oGlCiELjwS6w4Q3YnD8HEJqdK4rwkt7e5Yj
+	UMuOgG5+SUjNkE6z6AOpPhuMQGJU6UtBeqcNwJxOyW8Wlylrrra2ih0u2bvgHaBHGfNEGHeZr7Tcf
+	sXSweNb87aWeWT4bcHQg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xayYC-00000009kZR-49ih;
-	Tue, 08 Dec 2026 17:00:26 +0000
-Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
+	id 1xayYG-00000009kdB-30wz;
+	Tue, 08 Dec 2026 17:00:28 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xayXu-00000009kDp-1OHI
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 17:00:07 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nDEdjlKsocmRvTcZuEE4JHnRUaqTw5wGVj8N3klt8Ar2zVbwUxUZ6pFx+dmHHXcRS2RqGq77qJDhJt5KgD4DMHy1RBbCZAJs3mvNVw+uwWP8ARnvAzKGF6RmfpaUqobbLtYLzXfSOw3HYPaLfYKfneCnboSE2qmREaI19Y0YymFCn2rTDVEuCRwG3D8CtK9nRkbTgm2l/+eq1Lmepf6wwIetnuDjbY8lM9sO3hsRkEuBIWfEE+tNCN9uQ20G8UCYLVOSFDgQHgmbc+9cALeeUCe5k1z4NZzXsyoEEuCJi6iGFAJI4JHwdQs6VrXfLatWBCAFcsdrVGc3cLPgo8KM8Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=66JVRKAXLEkzwd9BB7eDkQyybmxkbMpvymc+vtsntsQ=;
- b=xj0hgmplQQLq2jbCSqGkO/4k/P3FSvTh5zed2TbHX+F31jdWndE80gXOaJtLrBzNShp3UG0sFR4GP0rmZHXWsjdHCDyG+nuY3TRN1IskRebNWqfOP0J8zgzvjxKCL1MY0A2aXsP51ZLMfVrfZx6zpP+VVxwFGBHu6TCUXav6XYto4+xyvnrQO3MsOvQXtPGsMc0J7WX/WVj2wIq+GAFBkDpbWRXHh4kHcat0uuoZjiQXLBYewCRKH7+UZpyiPj1vwxvBiYLfDRJRShAhavLQcTn2Q3sQ2AEMFCBHQz4oR49ZeEGXxHEc2JKqu1PLSjdpBwdw7PTVWni6osRWso46jw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=66JVRKAXLEkzwd9BB7eDkQyybmxkbMpvymc+vtsntsQ=;
- b=HSydIBN7spqG78KoyJb0/z36U99sGpI2syo0gAySg3LslvAIDGyRfy1R5jO7o7SiW39aJpar6LSbgZuXA2poygSET2LNMqxfg94N6ov2uneCcMSVzfEplAJfaAhvdNOnN4Qpy8O4onj9Fs8kmS41pidogQfP4NnGMpKt63j1fguiMc23R9emX4ZzpR0ItnunRKYuiNcN77bcS91X8sQomYrG/MBDyFF6oB+i2EC5yfvEXof7GOj/MtV4yxQKeeSoaqr7YAkpnLdLyKI1mItPJSaf1HOBSnG5MvFPzF5WNBYT5Ukx5YHM5zGvH7Nt3VmeEuSs4Q+gjV88lesOx6Aucg==
-Received: from OS6P279CA0063.NORP279.PROD.OUTLOOK.COM (2603:10a6:e10:3f::18)
- by PAVPR10MB7377.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:102:31c::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
- 16:59:53 +0000
-Received: from CPH1EPF0000051E.eurprd04.prod.outlook.com
- (2603:10a6:e10:3f:cafe::61) by OS6P279CA0063.outlook.office365.com
- (2603:10a6:e10:3f::18) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
- Dec 2026 16:59:53 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- CPH1EPF0000051E.mail.protection.outlook.com (10.167.241.233) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 16:59:52 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 8 Dec
- 2026 18:01:13 +0100
-Received: from [10.48.87.127] (10.48.87.127) by STKDAG1NODE2.st.com
- (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 8 Dec
- 2026 17:59:49 +0100
-Message-ID: <366d3049-248d-4f3c-bcfd-ca66cf8a69d2@foss.st.com>
-Date: Tue, 8 Dec 2026 17:59:48 +0100
+	id 1xayY0-00000009kMP-06in;
+	Tue, 08 Dec 2026 17:00:12 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id C203C41AD2;
+	Tue,  8 Dec 2026 17:00:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A13501F00A07;
+	Tue,  8 Dec 2026 17:00:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796749211;
+	bh=MPixeY1SEMqgi5FE8yxKCKAxE2tyW0yoBPgRxgkGMiM=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=iAMUtBn1Msmapwmc4rUtjnMbkVqzB2rd9myIVtzZv8hG9mVWLSpbqtUAPI3IG2GV3
+	 1f9LDD6G6umvByJMMhUDOpiiklkLILL7FJjOT7J8dS8JLhljl/scrnxySiA7dizE0p
+	 VXv3n/HwhtnqucKvwgfD+U1LeZQA5bNVnzCvyCB8dXXJBUK7Uxbt/i9c4gX3WuSi+S
+	 yRnU5gNa910GlIpdmjuCATVHaOm7DWgSr+HsWh0DxqZdqqPfMogztebzyKW479qo/H
+	 xmFMadJaVjXxeH2Dqx73d1U+WWAYiRO62f7fsHD8EjRGyssVFpdl1R7qD7miYNEJj4
+	 ZsUzZFrFdxSSw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96AAE3808236;
+	Tue,  8 Dec 2026 17:00:11 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [Linux-stm32] [PATCH] dt-bindings: hwlock: st, stm32-hwspinlock:
- add mailbox cells and interrupt
-To: "Rob Herring (Arm)" <robh@kernel.org>, Gerard Marull-Paretas
-	<gerard@teslabs.com>
-CC: <devicetree@vger.kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Maxime
- Coquelin" <mcoquelin.stm32@gmail.com>, Bjorn Andersson
-	<andersson@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>,
-	<linux-remoteproc@vger.kernel.org>, Fabien Dessenne
-	<fabien.dessenne@foss.st.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>
-References: <20261125135231.98914-1-gerard@teslabs.com>
- <179666299634.1007109.8835763286712470402.robh@kernel.org>
-Content-Language: en-US
-From: Arnaud POULIQUEN <arnaud.pouliquen@foss.st.com>
-In-Reply-To: <179666299634.1007109.8835763286712470402.robh@kernel.org>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CPH1EPF0000051E:EE_|PAVPR10MB7377:EE_
-X-MS-Office365-Filtering-Correlation-Id: 34e025b5-2212-4c75-2a0f-08df554cadb2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|7416014|376014|1800799024|82310400026|23010399003|10067099003|261028144727099003|261022105027099003|56012099006|261026140227099003|261021121427099003|261009223027099003|261026121527099003|261102123227099003|22082099003|18002099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: H1UwkUbcRI1OmBbV3FmVZu6N2dGsH5Kr6JSHMPxWq87Jpt6b2kqSR6lPp9aWlwpxTkPP6Ln/wwBQ9SxOH3qBvH2Aqt0tW6klxnFEuhT8gOGL9HyoxWRCdfolyFtzk1QWzRB3sIcXyaI6ct6YQDv7UifJ+RsPfCMoLlT/l76uMu9SU6TfdrLf0OH080VF6bcipygbPDSNgGZHTu83RR5vtLrXvmAij4heIxP+l3THKTHKlM6EERcuHL/0XI6ax/hUi4EB4K/MyOUSSp5J0hry65d0Xs8Fk+AzOSDcYq7xLaFivo/9idCTanStAcytcYaFmdIYbL5LcwxUOHHwmdknsDkJBLmnTFt2Cvf/IdzpTMYc5QoSSFfz/W0fq6nWR4riVZcXyNhIJqsZ+MqbD/MW5gk6QcVoQrA+dXA+lFPUNrdNVcGnI3WYkNuegjAzcbjOoKRZ3mhEeGwEiMOHAQLbxqAmd8y9noqVV6cntXotCkcDr9/3Z5uow1yBF8BPKaw3imGvBVqGAVBmVphruW70TbqucPFHYHxZmVJNyEudkmencxcR73GPyWNGqUGNYYEqFwc0zFk2K91oMACz9ymzFiDcutyeOR8ebAZAV3y82PcHP+L7kxSe3I5Djb6f0V8kg+D2n1tYq3XxRadyyghx0A==
-X-Forefront-Antispam-Report: CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(7416014)(376014)(1800799024)(82310400026)(23010399003)(10067099003)(261028144727099003)(261022105027099003)(56012099006)(261026140227099003)(261021121427099003)(261009223027099003)(261026121527099003)(261102123227099003)(22082099003)(18002099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: D2KjEJG+/kXC0sbAeF1dPIvsD4aNCy1o0smKJ2jab+j+aasEGMsRsJcNVRwtjTbHQemnh+vQPZWJjk/dvhM2GnN4jx1ps0bSzgoRqFqDY0xpFiJq5nXzfLXJW0N/bi7qA42V/r96/JmEH2AGXgy8uCTp1derTRlGLx3DQjJjWq9O9YNdSEkdrWsHKWVQCltibL6MgMqC9eOcSf6nyuC/c/wmDPhiT/XwGMWCB+UVfIdRuxMVzT874t3ZSlJeYhxzDwqXS8sWOYNLYwKLTbB+EgZyoAnV/tBSdrZkU1vTM6Ln2pJ1wmqJJYTFHcTCym2yvr3VjP7/QhLrOGlE4GkqAEp5/zaKgur649GP+47cKWKCqBXLliybyQiyX9mOX2Ue6W5Nry4+rFh/qm3GuxdNPQiHab+nl+ExVf9dhSTce8IOGXUa1MwpLZgOkvKR7RGI
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 16:59:52.8922
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 34e025b5-2212-4c75-2a0f-08df554cadb2
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource: CPH1EPF0000051E.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAVPR10MB7377
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_090006_433046_9D023EBE 
-X-CRM114-Status: GOOD (  13.45  )
-X-Spam-Score: -2.1 (--)
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v2 0/8] Bluetooth: Fix 8 critical and high bugs across
+ 6lowpan
+ and HCI drivers
+From: patchwork-bot+bluetooth@kernel.org
+Message-Id: <179674921015.1324336.17741084905133939596.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 17:00:10 +0000
+References: <20261208115641.3436920-1-lee@kernel.org>
+In-Reply-To: <20261208115641.3436920-1-lee@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, pzalewski@thegoodpenguin.co.uk,
+ abhishekpandit@chromium.org, alex.aring@gmail.com, abo@medichon.fr,
+ brgl@kernel.org, chandrashekar.devegowda@intel.com, chris.lu@mediatek.com,
+ glennrubenbakke@nordicsemi.no, johannes.goede@oss.qualcomm.com,
+ tedd.an@intel.com, jukka.rissanen@linux.intel.com, kiran.k@intel.com,
+ linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+ luiz.dentz@gmail.com, marcel@holtmann.org, ohad@bencohen.org,
+ sean.wang@mediatek.com, gubbaven@codeaurora.org
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -133,58 +78,52 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+Hello:
 
-On 12/7/26 18:03, Rob Herring (Arm) wrote:
+This series was applied to bluetooth/bluetooth-next.git (master)
+by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
+
+On Tue,  8 Dec 2026 11:55:51 +0000 you wrote:
+> These issues were reported by Sashiko.
 > 
-> On Wed, 25 Nov 2026 14:52:31 +0100, Gerard Marull-Paretas wrote:
->> Besides locking, releasing a hardware semaphore raises the interrupt of
->> each core that enabled it for that semaphore. On multi-core parts
->> without an IPCC, such as the STM32H745/H747/H755/H757 (Cortex-M7 and
->> Cortex-M4), this is how the cores signal each other, each semaphore
->> serving as a doorbell.
->>
->> Allow '#mbox-cells', its cell being the semaphore, and the interrupt of
->> the semaphores. Each core has an interrupt of its own (HSEM1 for the
->> Cortex-M7, HSEM2 for the Cortex-M4 on STM32H747), so a description
->> gives the one of the CPU it is for.
->>
->> PebbleOS, whose STM32H747 port uses the semaphores as doorbells between
->> its two cores, describes and uses these.
->>
->> Signed-off-by: Gerard Marull-Paretas <gerard@teslabs.com>
->> ---
->>   .../bindings/hwlock/st,stm32-hwspinlock.yaml       | 14 ++++++++++++++
->>   1 file changed, 14 insertions(+)
->>
+> v1 => v2:
+>  - Rebase onto latest next-20261207 (including bluetooth-next)
+>  - Drop v1 patches 3 and 4 (superseded by commits ebdf7346596b and b8897792d795)
+>  - Update disconnect_devices() to set entry->closing and cancel notify_peers work
+>  - Collect Reviewed-by tag from Hans de Goede
 > 
-> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+> [...]
 
-This binding seems to be for Zephyr, which uses the HSEM peripheral as
-a mailbox on the STM32H7 series.
+Here is the summary with links:
+  - [v2,1/8] Bluetooth: 6lowpan: Ensure dispatch byte is linear in recv_pkt()
+    https://git.kernel.org/bluetooth/bluetooth-next/c/8f4202b321b0
+  - [v2,2/8] Bluetooth: 6lowpan: Validate IPv6 header length in setup_header()
+    https://git.kernel.org/bluetooth/bluetooth-next/c/6e4c660e797f
+  - [v2,3/8] Bluetooth: 6lowpan: Unlink devices without allocation in disconnect_devices()
+    (no matching commit)
+  - [v2,4/8] Bluetooth: btintel_pcie: Validate cr_tia in TX and RX MSI-X handlers
+    https://git.kernel.org/bluetooth/bluetooth-next/c/f74e13288321
+  - [v2,5/8] Bluetooth: btintel_pcie: Guard against NULL hdev in GP0 handler
+    https://git.kernel.org/bluetooth/bluetooth-next/c/82cff482ab11
+  - [v2,6/8] Bluetooth: btmtkuart: Cache event code before hci_recv_frame()
+    https://git.kernel.org/bluetooth/bluetooth-next/c/418b134d3f6f
+  - [v2,7/8] Bluetooth: hci_bcm: Avoid dereferencing freed device in bcm_device_exists()
+    https://git.kernel.org/bluetooth/bluetooth-next/c/b0e9b26838bf
+  - [v2,8/8] Bluetooth: hci_qca: Cancel memdump work items in qca_close()
+    https://git.kernel.org/bluetooth/bluetooth-next/c/560aa6a0ab9d
 
-The HSEM Linux driver defined in drivers/hwspinlock/stm32_hwspinlock.c
-does not implement the mailbox support.
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-In consequence, do these mailbox bindings make sense here?
-
-Or, perhaps I missed something?
-
-Regards,
-Arnaud
-
-> 
-> _______________________________________________
-> Linux-stm32 mailing list
-> Linux-stm32@st-md-mailman.stormreply.com
-> https://st-md-mailman.stormreply.com/mailman/listinfo/linux-stm32
 
 
