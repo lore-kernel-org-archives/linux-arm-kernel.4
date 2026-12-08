@@ -2,76 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB230606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 15:25:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1FA1606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 15:26:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HFtVhXyt;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gq49V+wX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J0mac06K;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=e1FeXWGC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=qurPK4UPbOlBcn94gKK699Lqr/JSl0piigSqK99AyVo=; b=HFtVhXytWl66fX
-	jFPXUHkgSmgW+VrRn0EjGAA6SY/l5eSc3UF4F8PBYcFlTUwfJIiQikkfYpuu7OuA+WEPdvy82wY3i
-	LWeimVIYMjEXTfIO7B5vExVSqn8fQGyB93J98jWsdbgnc8pdSio903B1yTqTn3k5K4eiAO9MCAjo6
-	dt0W6JTJQNwK9ykEkt/kz8JFgBZnhy1bU+6VFtdK0wxAkCFmWnypLqT5DOmSnSH9lcmqzjYkrnA+j
-	dwM5tcrEc6kcMQs0OmWcVr6hkIIKjKbVCbtqQBWUC0cj2WjS985Vv1zLz541HFjxmji/DDpOxobQ9
-	S7Z72+lXIcVHclvA6RVQ==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=cuh9lfYhQTX173QnJCeg1gJf1p8kSJXwaq//efn1+bg=; b=J0mac06KuvPGMEJryxCsaS0k8x
+	BJWXtxibS6zr70H0v/nu5WeuLGBddZBLVieG8CIOIBMUxEfvFSiqkYiKjQaYdP756YM/wF5Js6D7z
+	VCMDirlK5s1grUOe+UVQI3E2ytBquPZdoyFaLvYodeFr/elygIK9/hj52JWtXeSvRXcrB4OkT2eci
+	IAeCLI00//JGu06+Ck4wujlOcKFugFi9Y5XJjTfhxde9hg/FilKYi6PtGH6ZKTh06AhlxV0mBTSh0
+	F6Z/IFBBV2twSVZSUPrP3z2hSpUyXZk/4UmKaFwGN5xnRDPCwwzWhntCz6bbCmqJOTvjPGwKsVn05
+	d0qdAhbA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xax4D-00000009OjT-3EvY;
-	Tue, 08 Dec 2026 15:25:21 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xax4C-00000009Oid-1zkL
+	id 1xax4q-00000009OuE-03z4;
+	Tue, 08 Dec 2026 15:26:00 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xax4Z-00000009Or9-0kiH
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 15:25:20 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B5E2262661;
-	Tue,  8 Dec 2026 15:25:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4413C1F0092B;
-	Tue,  8 Dec 2026 15:25:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743519;
-	bh=qurPK4UPbOlBcn94gKK699Lqr/JSl0piigSqK99AyVo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Gq49V+wXHUOUGu/ASowpDVD1qz9smyShShkeoTyZxsS+TZqKXrPunKRolhkQo8HvW
-	 95CGpxYIVkdhPaIewDXcjlhL4P0aK9rk0sJmE7s+CqVBLZTuHl1GH9unTbixVXXbpv
-	 argp6k4mmBM6WFy4XIiCWLju3wnDPdKT85Eh+lx7I/3ncHkCJCWwNMZD/32CvWk2Ie
-	 3ndd4h7x14LTbI+DVt3ZDgrbgaghTVcAY4VvQwXFBcuH+mBPkB9j/dnr2Lp7SOQqaQ
-	 nJWaVsiEpQLdNkAT2mjZh17sOlALUL2rTks2GbaSelbGLVnQ5Q5d93TTR1vNcV3Tut
-	 qkKpRlIfxqj2g==
-Message-ID: <396d1016-0367-402d-bfc3-c8e6a6dbbf88@kernel.org>
-Date: Tue, 8 Dec 2026 16:25:15 +0100
+	Tue, 08 Dec 2026 15:25:45 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6DE601476;
+	Tue,  8 Dec 2026 07:25:39 -0800 (PST)
+Received: from gentoo-vm (kajpuc01-mac-mini.manchester.arm.com [10.33.9.44])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 933C23F632;
+	Tue,  8 Dec 2026 07:25:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796743542; bh=yiGvN7Ls3CqIGD0csEmGnYZuhCuacBcXaX/fvtSNwDg=;
+	h=From:To:Cc:Subject:Date:From;
+	b=e1FeXWGClWe8JC+TPbUZrls6HKLdcp6rrxksUym5q+gm94wzVaaSccwjLqqUpYgbF
+	 BPb5AJ1bdc7naEVloRu5X3e8yby1DphYX2rXNbTyzaZBDGlRyba/dc2sTUQLTyPyrM
+	 8Klr+aZfSCIc+JiOif5E0VzfEQSttOfrWe0ixGXs=
+From: Kajetan Puchalski <kajetan.puchalski@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>
+Cc: Kajetan Puchalski <kajetan.puchalski@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev
+Subject: [PATCH] KVM: arm64: Fix transfault level in setup_s1_walk()
+Date: Tue,  8 Dec 2026 15:25:21 +0000
+Message-ID: <20261208152521.703937-2-kajetan.puchalski@arm.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before enabling
- QMan and BMan
-To: Vladimir Oltean <vladimir.oltean@nxp.com>
-Cc: Anthony Pighin <anthony.pighin@nokia.com>,
- Madalin Bucur <madalin.bucur@nxp.com>,
- Claudiu Manoil <claudiu.manoil@nxp.com>,
- Camelia Alexandra Groza <camelia.groza@nxp.com>,
- "linuxppc-dev@lists.ozlabs.org" <linuxppc-dev@lists.ozlabs.org>,
- "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>,
- lkml <linux-kernel@vger.kernel.org>
-References: <20261203160158.766599-1-anthony.pighin@nokia.com>
- <AM0PR04MB119140B526AAAD4A5DC387C19EC4B2@AM0PR04MB11914.eurprd04.prod.outlook.com>
- <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
- <1e16caf1-c4ee-4af5-bcf6-5faacd987703@kernel.org>
- <axfUutZFkegEAACs@lxl00025.wbi.nxp.com>
- <abb8117d-a482-41f5-83a4-a2b54f1fd771@kernel.org>
- <axgbZ89BgK-8HrC5@lxl00025.wbi.nxp.com>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <axgbZ89BgK-8HrC5@lxl00025.wbi.nxp.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261208_072543_699639_41F2923D 
+X-CRM114-Status: GOOD (  10.31  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,51 +76,46 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+All 6 conditions in setup_s1_walk() which result in a goto transfault
+should, according to their referenced Arm ARM rules, be generating a
+level 0 Translation fault as opposed to a Translation fault at the
+configured starting level.
 
+This is in contrast to the transfault label in walk_s1, which should be
+generating a Translation fault at the current level.
 
-Le 08/12/2026 à 16:12, Vladimir Oltean a écrit :
-> On Tue, Dec 08, 2026 at 03:59:08PM +0100, Christophe Leroy (CS GROUP) wrote:
->> By the way, looking at all the discussion around this patch I understand
->> that it shall not be applied as is to soc/fsl tree, right ?
-> 
-> Yeah, the patch is wrong and should not be applied.
-> 
->> Summary I get from b4 adds a Signed-off-by yourself which I think is
->> unrelated,
-> 
-> Yeah, this is because I pasted my own patch inline and b4 picked it up.
-> I've been told not to do that before and attach them instead, but here I
-> did it anyway because I was sure you wouldn't need to run 'b4' on it :)
-> 
->> and I also noted you rejected the Tested-by: from Anthony, which
->> is also weird.
-> 
-> Yeah. In context, Anthony's Tested-by could have been understood as
-> "I have a bug, and your patch fixes it", which is not proven to be true
-> and will take a long time to tell.
-> 
-> Given the time frame given by Anthony to reproduce the original problem,
-> what I can do is resubmit the bug fix anyway, without any claims that it
-> fixes his original problem (just the problem that's written on the tin)
-> and time will tell whether the two problems are one and the same.
-> Anthony can resend his Tested-by tag on the change for what it is. OK?
-> 
-> Then there's the other issue I was working on due to which Madalin CCed
-> me - QMan PFDR corruption - which is in the same state: I found a bug
-> which fits the symptoms, but testing hasn't fully confirmed that with it
-> applied, QMan PFDR corruption stops. I'll also bundle that up and wait
-> for time to tell, OK?
+Fix the transfault label to generate level 0 faults accordingly.
 
-Sure OK for both, for second one let me know if you think it is mature 
-enough for v7.5 or if you want it in linux-next for v7.6
+Fixes: dabf9f73fed8 ("KVM: arm64: Report faults from S1 walk setup at the expected start level")
+Signed-off-by: Kajetan Puchalski <kajetan.puchalski@arm.com>
+---
+ arch/arm64/kvm/at.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Christophe
+diff --git a/arch/arm64/kvm/at.c b/arch/arm64/kvm/at.c
+index 30d8f062b2c2..b4da308ff532 100644
+--- a/arch/arm64/kvm/at.c
++++ b/arch/arm64/kvm/at.c
+@@ -422,8 +422,8 @@ static int setup_s1_walk(struct kvm_vcpu *vcpu, struct s1_walk_info *wi,
+ 	return -EFAULT;
+ 
+ transfault:
+-	/* Translation Fault on start level */
+-	fail_s1_walk(wr, ESR_ELx_FSC_FAULT_L(wi->sl), false);
++	/* R_YXNYW, R_SXWGM, R_VZZSZ: Translation fault at level 0. */
++	fail_s1_walk(wr, ESR_ELx_FSC_FAULT_L(0), false);
+ 	return -EFAULT;
+ }
+ 
+-- 
+2.56.1
+
 
