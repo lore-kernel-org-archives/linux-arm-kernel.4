@@ -2,89 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53471606A686
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 14:02:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BFED606A6AC
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 14:06:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t+V1mTZk;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZwk0HZu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NHEQg+uS;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=clNKgZJi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ImMVecBOBwh55IEaEvJ+6deAl5WMu7uUTbkcFh97X3I=; b=t+V1mTZkofmLmhDo6Tu4rI49Be
-	kLblti51bO97XErS5Pyb1XQJlsNtX78IAuWM1C54lbC3NmkN7wSr/CbdvJPsLwgsZilejH8q2W/gq
-	WBvY21GfM6lQO4Elp5oVGYD5XexArY8ay2NyipCfHN4K0HyA08MY77mgKV0LsXOaJfX5ol70Ja/90
-	P3+F31SHW56OIoGNC2Mn+jXfnq7MichHjk+2Zh1UUNtHxauTQcalVGTsQJhYjkjKQUbHlW4LtQwz0
-	0ZyvOljBGBOt29zyxgNYmyQqgkVrQDqG3y31rgZdBf6GLtcSWVK+vuJvglGOLuWazZvItgrQl/Kpi
-	SJO8aY6w==;
+	bh=y2yJ9Mh6uVHjt1GlvzzVI+TCt01vNHJNw3QpV8R5+NQ=; b=NHEQg+uSlv54Uezql16Tc/RReM
+	LtiHzr+LId4lIqbt4LSWuPkXRgR2QSllca3q94eTcBajac6dexLj8qQsugKIx2xdjVxs2f4+pwHQB
+	ldjnx8ncMNVERMzlg9UUfzINXDdXVxsUwRjkC/EQcTDRIPJdZykj689R7mRy6pTqY9dTF6cCltTsx
+	JuaWSj1vveMXy2zVinHl1clxDYN2GqsIT2laWL/RgkBnGgtl1pkMYyNv3smDoQZDblqyx6oo6EO3w
+	ukSt/dSlEPvDbo+vYwJ0C/f9iZW1La/wdgLInX6U/6IjYSeLbeCAlmlRultmIcmurlZ2jh+DQzmn8
+	w8S017zQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xavmE-00000009Ack-1VBz;
-	Tue, 08 Dec 2026 14:02:42 +0000
+	id 1xavpt-00000009B0b-30rl;
+	Tue, 08 Dec 2026 14:06:29 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xavmD-00000009AcZ-333D
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 14:02:41 +0000
+	id 1xavps-00000009B0L-2no9;
+	Tue, 08 Dec 2026 14:06:28 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 28F08400FE;
-	Tue,  8 Dec 2026 14:02:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1F721F0092B;
-	Tue,  8 Dec 2026 14:02:40 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6BD31436FE;
+	Tue,  8 Dec 2026 14:06:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11A711F0092B;
+	Tue,  8 Dec 2026 14:06:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796738561;
-	bh=ImMVecBOBwh55IEaEvJ+6deAl5WMu7uUTbkcFh97X3I=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=oZwk0HZuf2L+NM3HeCXV3hyDoA3Q8JBUoagiv045L6krgECwfaMmgvpGyeP+och77
-	 1iOKFvUzY/9E4L3uMhBM8pqWPiqcOMgOq4ghvSz6Klf7Rt2/XOE9Al53gmvgnZqhpt
-	 PnWIoHyYiyEJjc2kya2kcZ6gAo6KUjUC1sTKOre0kvu0RiZbQnIbVGOXPmCjktQgU/
-	 HuIapM8MGfFUsWrRyxwgeXP+BSDOeESzors35K+hiFjHcTlQszF9SbMWtsO9wme5Qn
-	 vG3nW7gclx7mp+F/MtqouQmfAWhTKriCwEfkpNUa+mzElfg924ZeKmaIYaSHFbIebE
-	 CjbOcoLXGLMjg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xavmA-00000008fDS-23cF;
-	Tue, 08 Dec 2026 14:02:38 +0000
-Date: Tue, 08 Dec 2026 14:02:37 +0000
-Message-ID: <868q1zx43m.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: xuheng@cs.columbia.edu
-Cc: Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Eric Auger <eric.auger@redhat.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] KVM: arm64: selftests: Test non-default binary points in vgic_irq
-In-Reply-To: <20261206-vgic-v3-active-priority-v2-2-5319af0896d2@cs.columbia.edu>
-References: <20261206-vgic-v3-active-priority-v2-0-5319af0896d2@cs.columbia.edu>
-	<20261206-vgic-v3-active-priority-v2-2-5319af0896d2@cs.columbia.edu>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1796738788;
+	bh=y2yJ9Mh6uVHjt1GlvzzVI+TCt01vNHJNw3QpV8R5+NQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=clNKgZJiL9Jb2uZpYcFaJjNPyehmh9qGNncD4IxUyiOom6e+dEwY9iHV2EDIafXux
+	 WhZk+L0Lw0AJuaorQFqVjfLBRrjCyH+ZvbtuXzcXFAH/oLOLdfizFBK3OfQb3b+UQa
+	 C5mA6mRod1dRYZNLH299fAN9RfhDSFEeRP72lmUP8vEAycrKmLn9f97eXfHnPYOj0q
+	 er8zGFlvLoXXV+5dMor4EUkV+ipE1Bkb6oi7gqJm7TvcgYyLasEPeP85vAOWggQnvk
+	 71Eraq3YcVc5lle84RNVAJprN/gReHqkwMOQFLKLR2Nw0QTP4G1HLOs2wktkZ/uMWQ
+	 QSXMmYW3fRUMw==
+Date: Tue, 8 Dec 2026 14:06:20 +0000
+From: Lee Jones <lee@kernel.org>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Abhishek Sahu <absahu@codeaurora.org>,
+	Andy Gross <agross@codeaurora.org>,
+	Archit Taneja <architt@codeaurora.org>,
+	Artem Bityutskiy <artem.bityutskiy@linux.intel.com>,
+	Bastian Hecht <hechtb@googlemail.com>,
+	Boris Brezillon <bbrezillon@kernel.org>,
+	Brian Norris <computersforpeace@gmail.com>,
+	David Woodhouse <David.Woodhouse@intel.com>,
+	Gabor Juhos <j4g8y7@gmail.com>,
+	Guennadi Liakhovetski <g.liakhovetski@gmx.de>,
+	Harvey Hunt <harveyhuntnexus@gmail.com>,
+	Hui-Ping Chen <hpchen0nvt@gmail.com>,
+	Kees Cook <kees+treewide@kernel.org>, linux-arm-msm@vger.kernel.org,
+	linux-mips@vger.kernel.org, linux-mtd@lists.infradead.org,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Md Sadre Alam <quic_mdalam@quicinc.com>,
+	Paul Cercueil <paul@crapouillou.net>,
+	Richard Weinberger <richard@nod.at>,
+	Stephen Boyd <sboyd@codeaurora.org>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Vipin Kumar <vipin.kumar@st.com>, Viresh Kumar <vireshk@kernel.org>
+Subject: Re: [PATCH 00/10] mtd: nand: Fix 10 critical and high bugs across
+ NAND drivers
+Message-ID: <20261208140620.GW12361@kernel.org>
+References: <20261207133948.3527519-1-lee@kernel.org>
+ <87se086p5y.fsf@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: xuheng@cs.columbia.edu, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, eric.auger@redhat.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <87se086p5y.fsf@bootlin.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,193 +89,34 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 06 Dec 2026 21:23:51 +0000,
-Xuheng Li via B4 Relay <devnull+xuheng.cs.columbia.edu@kernel.org> wrote:
+On Tue, 08 Dec 2026, Miquel Raynal wrote:
+
+> Hi Lee,
 > 
-> From: Xuheng Li <xuheng@cs.columbia.edu>
+> On 07/12/2026 at 13:38:53 GMT, Lee Jones <lee@kernel.org> wrote:
 > 
-> vgic_irq only runs with the guest's BPR at its reset value.
+> > These issues were reported by Sashiko.
+> >
+> > This series addresses ten critical and high issues across Ingenic,
+> > Qualcomm, QPIC, Renesas FLCTL, FSMC, and Nuvoton MA35D1 NAND drivers,
+> > grouped by driver.  The fixes cover ECC register offsets, return codes,
+> > and buffer bounds, raw read and bad-block error handling, command
+> > descriptor validation, DMA completion and unmap paths, and per-chip
+> > subpage buffer allocation.
 > 
-> Add a test that takes three SGIs at priorities 0x78, 0x70 and 0x40,
-> first with ICC_BPR1_EL1 = 7, where none of them can preempt another,
-> then with ICC_BPR1_EL1 = 4, where only 0x40 can preempt the other two.
-> After each acknowledge and EOI, check ICC_AP1R0_EL1, ICC_RPR_EL1 and the
-> active state.
-> 
-> This mostly matters when KVM emulates the GIC CPU interface (on
-> ThunderX, on Apple M1/M2, or with kvm-arm.vgic_v3_group1_trap=1), where
-> the previous patch fixes these values. QEMU's GICv3 model has the same
-> bug (since v2.9, still in v10.2), so under QEMU the test also fails
-> without the trap.
+> Thanks for addressing those. I believe patches 2, 4, 5, 7, 8 are fine
+> (at least), there is a bit of rework required on the others so I'll let
+> you set up a v2 for that.
 
-Has this been reported? Given that QEMU is a rather important part of
-the ecosystem, it'd be good to make sure it gets fixed...
-
-> 
-> Signed-off-by: Xuheng Li <xuheng@cs.columbia.edu>
-> ---
->  tools/testing/selftests/kvm/arm64/vgic_irq.c | 89 ++++++++++++++++++++++++++++
->  1 file changed, 89 insertions(+)
-> 
-> diff --git a/tools/testing/selftests/kvm/arm64/vgic_irq.c b/tools/testing/selftests/kvm/arm64/vgic_irq.c
-> index 3cb85932ee85..2bcb7b5c2164 100644
-> --- a/tools/testing/selftests/kvm/arm64/vgic_irq.c
-> +++ b/tools/testing/selftests/kvm/arm64/vgic_irq.c
-> @@ -488,6 +488,93 @@ static void test_restore_active(struct test_args *args, struct kvm_inject_desc *
->  		guest_restore_active(args, MIN_SPI, 31, f->cmd);
->  }
->  
-> +static u64 gic_read_rpr(void)
-> +{
-> +	return read_sysreg_s(SYS_ICC_RPR_EL1);
-> +}
-> +
-> +static void gic_write_bpr1(u64 val)
-> +{
-> +	write_sysreg_s(val, SYS_ICC_BPR1_EL1);
-> +	isb();
-> +}
-> +
-> +static void bpr_ack(u32 intid, u64 ap1r0, u64 rpr)
-> +{
-> +	GUEST_ASSERT_EQ(wait_for_and_activate_irq(), intid);
-> +	GUEST_ASSERT_EQ(gic_read_ap1r0(), ap1r0);
-
-Yes, but no:
-
-Random seed: 0x7750383e
-nr-irqs=64 level-sensitive=0 eoi-split=0
-
-==== Test Assertion Failure ====
-  arm64/vgic_irq.c:505: gic_read_ap1r0() == ap1r0
-  pid=24964 tid=24964 errno=4 - Interrupted system call
-     1	0x00000000004047af: test_vgic at vgic_irq.c:885
-     2	0x00000000004024eb: main at vgic_irq.c:1162
-     3	0x0000ff0de004225b: ?? ??:0
-     4	0x0000ff0de004233b: ?? ??:0
-     5	0x00000000004026ef: _start at ??:?
-  0x0 != 0x100 (gic_read_ap1r0() != ap1r0)
-
-You're missing a rather fundamental trick about reads from registers
-modified by an indirect write. They require a CSE to guarantee that
-the indirect write coming from the activation is effective. Otherwise,
-the read can be freely speculated, or not be visible. This is what
-happens on this test box.
-
-This does the trick:
-
-diff --git a/tools/testing/selftests/kvm/arm64/vgic_irq.c b/tools/testing/selftests/kvm/arm64/vgic_irq.c
-index 2bcb7b5c21640..c5cb59a70d729 100644
---- a/tools/testing/selftests/kvm/arm64/vgic_irq.c
-+++ b/tools/testing/selftests/kvm/arm64/vgic_irq.c
-@@ -502,6 +502,7 @@ static void gic_write_bpr1(u64 val)
- static void bpr_ack(u32 intid, u64 ap1r0, u64 rpr)
- {
- 	GUEST_ASSERT_EQ(wait_for_and_activate_irq(), intid);
-+	isb();
- 	GUEST_ASSERT_EQ(gic_read_ap1r0(), ap1r0);
- 	GUEST_ASSERT_EQ(gic_read_rpr(), rpr);
- }
-
-
-> +	GUEST_ASSERT_EQ(gic_read_rpr(), rpr);
-> +}
-> +
-> +static void bpr_eoi(struct test_args *args, u32 intid, u64 ap1r0, u64 rpr)
-> +{
-> +	gic_set_eoi(intid);
-> +	if (args->eoi_split)
-> +		gic_set_dir(intid);
-> +
-> +	GUEST_ASSERT(!gic_irq_get_active(intid));
-> +	GUEST_ASSERT_EQ(gic_read_ap1r0(), ap1r0);
-> +	GUEST_ASSERT_EQ(gic_read_rpr(), rpr);
-
-This one is fine as both EOI and DIR have an ISB.
-
-> +}
-> +
-> +/*
-> + * Test acknowledge, EOI and preemption with non-default binary points.
-> + * Acknowledging an interrupt of priority p always sets bit (p >> n) of the
-> + * active priority registers, where n is the minimal BPR1, whatever the
-> + * current BPR. The BPR only decides which interrupts can preempt.
-> + */
-> +static void test_bpr(struct test_args *args)
-> +{
-> +	const u32 low = 1, mid = 2, high = 3;	/* SGIs */
-> +	const u64 idle = 0xff;			/* RPR with nothing active */
-> +	u64 bpr1 = read_sysreg_s(SYS_ICC_BPR1_EL1);
-> +	u64 n;
-> +
-> +	/* Writing 0 sets BPR1 to its minimum. */
-> +	gic_write_bpr1(0);
-
-But you're not setting BPR0, so the notion of minimum is pretty
-relative (it is at least BPR0+1).
-
-> +	n = read_sysreg_s(SYS_ICC_BPR1_EL1);
-> +	if (n < 2) {
-> +		/* 0x78 >> n would be outside ICC_AP1R0_EL1. */
-> +		gic_write_bpr1(bpr1);
-> +		return;
-
-I'm not sure what this checks for. In any case, abandoning the test
-with no indication of what is happening feels odd.
-
-> +	}
-> +
-> +	gic_set_priority(low, 0x78);
-> +	gic_set_priority(mid, 0x70);
-> +	gic_set_priority(high, 0x40);
-> +
-> +	local_irq_disable();
-> +
-> +	/* BPR1 = 7: all three have group priority 0x00, none preempts. */
-> +	gic_write_bpr1(7);
-> +	gic_irq_set_pending(low);
-> +	bpr_ack(low, BIT(0x78 >> n), 0x78);
-> +	gic_irq_set_pending(high);
-> +	GUEST_ASSERT_IAR_EMPTY();
-> +	bpr_eoi(args, low, 0, idle);
-> +	bpr_ack(high, BIT(0x40 >> n), 0x40);
-> +	bpr_eoi(args, high, 0, idle);
-> +
-> +	/* BPR1 = 4: group priorities 0x70, 0x70 and 0x40, only high preempts. */
-> +	gic_write_bpr1(4);
-> +	gic_irq_set_pending(low);
-> +	bpr_ack(low, BIT(0x78 >> n), 0x78);
-> +	gic_irq_set_pending(mid);
-> +	GUEST_ASSERT_IAR_EMPTY();
-> +	gic_irq_set_pending(high);
-> +	bpr_ack(high, BIT(0x78 >> n) | BIT(0x40 >> n), 0x40);
-> +	bpr_eoi(args, high, BIT(0x78 >> n), 0x78);
-> +	GUEST_ASSERT_IAR_EMPTY();
-> +	bpr_eoi(args, low, 0, idle);
-> +	bpr_ack(mid, BIT(0x70 >> n), 0x70);
-> +	bpr_eoi(args, mid, 0, idle);
-> +
-> +	gic_write_bpr1(bpr1);
-> +	local_irq_enable();
-> +
-> +	reset_priorities(args);
-
-The elephant in the room is what happens for potential implementation
-that have more than 5 bits of priority (which I think is what sashiko
-is moaning about).
-
-Thanks,
-
-	M.
+Would you like me to submit the whole set again, or just the reworked ones?
 
 -- 
-Without deviation from the norm, progress is not possible.
+Lee Jones
 
