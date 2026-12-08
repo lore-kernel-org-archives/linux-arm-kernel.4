@@ -2,137 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B073E606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 20:19:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C46E9606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 20:22:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SCzSMyYA;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=FC5/nlpx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Idss94ol;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i7fcJE/J
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=RqF3kQwVHZhBD34x9gsI7NXFq64Z5m2k1yH6Jd4dYCM=; b=SCzSMyYA2aqMWJ
-	jX9NIoXg0yFFpCTKQgYNM4rfJHxwmLlLRQ22X1mSBTbOxdn46I7a2xILvhtSAkDciANcXKOUOGvEJ
-	03C4oQ4bHDFXYgV/Fn3TPThpXxeO7V6QnhBWv1aaSEn+gHDx1G4q4aQQ1eCC1f8JPsrTW33mbsSGD
-	zW48bY0v70bs9SEhY+Ql+1AXDdGyErVeBaf41pNDi1vKImBSEPgphlIGFsxBvTvkDG01SKJbLQHK8
-	BV6LeAipazzE8R0NSWdRadOOTuf1gKrCspk+EQA1bbHzRwz6hOFhIy78h848A1j39TB+XYIsUmBGr
-	wd+NfWfT+osn7CK/G9hQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=DE10ytacMweHyzx5qmLIVHUEo3p/Uo2zfEiwsd8oLRM=; b=Idss94olN+OttZIaM0LvJ+vAVL
+	9iAuAQKo7Bh3SlnRfXtM/u4z85vvmnhdXwfzC54XQJ94V4ZgyqPjT1kSFkS8fAim3Zmojbd7KfDUu
+	eMrfopGYoiLxasp5cnaN58UA16kF8t8r/F+1vd0v7w/TGlZLJ9hdoeQzey0qDcbxSZnFt3K+5u+WL
+	sV8w1S2y4PHbg3oHIYnAOd2+fuYax9waUe11EjaZXmMB6hWWU4/RrVGHGhMDKOwCIYZ9p/qyGpLY8
+	plGs9PrWc5dNCxcCTXt9x7Rcg591tXarMfwjCRODQDNbe8USKZEZchKnvvzwd6lJtcGThxPSkGZXM
+	0oqx5VDw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb1eJ-0000000AF3q-2JvC;
-	Tue, 08 Dec 2026 20:18:55 +0000
-Received: from mail-westeuropeazlp170130006.outbound.protection.outlook.com ([2a01:111:f403:c201::6] helo=AM0PR02CU008.outbound.protection.outlook.com)
+	id 1xb1i0-0000000AFRp-16yh;
+	Tue, 08 Dec 2026 20:22:44 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb1ds-0000000AF2A-2UhE
+	id 1xb1hy-0000000AFRS-3uZK
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 20:18:44 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=JEHgSr5geFxUXnzi2++neLdlp3/9WsxeE6Cgetp9zUZcccea+Q/Ae3xchgyR+FU+qAMskO1cuLMGLSWZbe4KYlqrv3ohH5taqkLhj8v74toAO/64VojG3cj76Qy3591/HJbZzQ+pZQTLjJOwvQOH+r24VKJy3km90x3Gi+fgqOi84jVe9U2j+lX4+F2NnlXMso4GWt/Q2YrjXerFMrJn8Lg0XLYmhVWmVsE0yXsa9lGh8Uw2kS7eaehs/H/CMV9rLdKTc80roYL4Evn5Gd+2ddeTMTC6HXyeM2Ki0kCMGbi9y3Uf46zolRvJhG84hD8mvoVx5wv6Q72mcADssMxVIg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RqF3kQwVHZhBD34x9gsI7NXFq64Z5m2k1yH6Jd4dYCM=;
- b=vOGRuN3NBdveoTa5kmIw2211mL0mUYQQmF6tm+AM/r/P0wSAKb3iyt5MnVOPGMwsUFqtmXiJ7HhLtJPakt8ifVqmg8aOLeEltSq/GnGJc0HcvSi8Sz1tEmDS2BMbIUPp2108Bdp+AfpumEmh1OZzS/1WClEIfKTeKv60sum2hnSrs4i2sGAX25NvTdjBuOGRpUpJ8M2SR2pyfen813CqX9e8yicq9Utm6YG0RO+Nn6lGaf11XJoPu3NyT3/VhXnGtmSZYgpUFu8xfnBvt/iFeXinDqU5CElge7yqxaoRQBsv8Yedkdt6ySZz4WRIxfOcU4sXuG9nnWJdwsJSnQHQxA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RqF3kQwVHZhBD34x9gsI7NXFq64Z5m2k1yH6Jd4dYCM=;
- b=FC5/nlpxYddCREgb/hy25bkzn8RZ/x4OxYgLDNP/1nzX8xkR/KrYa0HKpiKwGKrwEiI8V9ygR+Rn5XGORNgjXxg1bYVD0jJtKYH+WIRThEIOjOnOxRqwB7ZLNJw7cY6ECbkDb26j5pEUrSIJrYdZTqLTJ9CFAliQTFuZlCdZ7imyHn8BGH0QiGMMr26TD23881xsP6PRyqhT0eC4Twd413dH91bNIDbN7DC4XV5w2AhG8qzoc1iF0M6OwUOqJUut2OTAuydoGxGNmj8VaZ78hhIWTkXDQbyZrILvWDP5L1anjalqrOCjF1vedUXGEPlFF2XnV80X8RZPporPKpC2jA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from AM0PR04MB6900.eurprd04.prod.outlook.com (2603:10a6:208:17d::10)
- by AMBPR04MB245885.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec
- 2026 20:18:24 +0000
-Received: from AM0PR04MB6900.eurprd04.prod.outlook.com
- ([fe80::7fda:8431:ca1b:b023]) by AM0PR04MB6900.eurprd04.prod.outlook.com
- ([fe80::7fda:8431:ca1b:b023%4]) with mapi id 15.21.0709.005; Tue, 8 Dec 2026
- 20:18:24 +0000
-From: Vladimir Oltean <vladimir.oltean@nxp.com>
-To: linuxppc-dev@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: Scott Wood <oss@buserror.net>,
-	Claudiu Manoil <claudiu.manoil@nxp.com>,
-	Madalin Bucur <madalin.bucur@nxp.com>,
-	Anthony Pighin <anthony.pighin@nokia.com>,
-	imx@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] soc: fsl: qbman: fix race between finding and filling an RCR entry
-Date: Tue,  8 Dec 2026 22:18:02 +0200
-Message-ID: <20261208201803.645869-2-vladimir.oltean@nxp.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208201803.645869-1-vladimir.oltean@nxp.com>
-References: <20261208201803.645869-1-vladimir.oltean@nxp.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: AS4P189CA0038.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:20b:5dd::10) To AM0PR04MB6900.eurprd04.prod.outlook.com
- (2603:10a6:208:17d::10)
+	Tue, 08 Dec 2026 20:22:42 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 51C7E40106;
+	Tue,  8 Dec 2026 20:22:42 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796761362;
+	b=1ieSEhAcES5Lr755mZXf35f57f5IuyiSlqrDpq3flX8nZqgPVqhOL7HzhqlGGlUZD6Vq
+	 2/sGmY/4LVN2tk1NBOmtGTlI6vwOEcAN+4+0tkH0AbFQoF15knUKWN2XjJlXWPY9Slvlo
+	 3D7QRYAVCIO54J9IDwhrOjR1Gywa+S8WhpZp6VeQpX1ksTSlih0gZKUurn0ye8ry40T8T
+	 5Rc+ONgZKeixkqVYQytyMRyLYLdYdY7eEd8MULlLB5q5dMRCVDZCxidUQn4II6St4IR5U
+	 3X7P65M9XfYwxHwt9NAkWByGPfjNiU8ZNx6jy0HWA4jnx92W6o9GZJCXq1RGRaYSj0A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796761362;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=DE10ytacMweHyzx5qmLIVHUEo3p/Uo2zfEiwsd8oLRM=;
+	b=dWSbLxbazQ5EwfDkQh1gPaeN/NOv5RpWe3OA62G4uNus5mf0/PZKys8veveykrsdoBZe
+	 dy8YDed6rze/l25FeqNwOuY1Nv0j+FV9KhjPWb1eW3oIsKh8lDl+bZmPCA0hU+81Fbvt1
+	 Z2O8U9tJq5EM/CehzFe/6kjL//KaKGj/VsLNEs/9JYPLnx3D6NdTZS/ukB9p1EaT2FI+7
+	 4MGX5ZfGxrVCNr/YfzPb7WNYmmqlbsraN0oEeoAgKwVH35JLqa3F3DW1DDZ7RtMVgpHh4
+	 +Tq7F3j4qpvp0XIatUovcW4GObnwd5FODO5vlA6+oxaHuGSQ0h2VPvfIpedoJbJki8A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id AF0ED1F0092B;
+	Tue,  8 Dec 2026 20:22:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796761362;
+	bh=DE10ytacMweHyzx5qmLIVHUEo3p/Uo2zfEiwsd8oLRM=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=i7fcJE/JRtPBYqbhhRecErz2c1n8LnvQ+MC2IXBN22bMgU334CCy6r+eDOCF8yEOt
+	 ZLGd3n2jEpUGaM+2ibz3R2qKNS1yVlT2HPSFnKTkYKxh6aoiWBsFiqxKTHCrFwQL49
+	 UXn1Zl23M0VNQNeqwRqScPbPV4DO7ivHtJYmrECwxkF+31ZRbmvyMVLx1irDPXLUqR
+	 OBzM6ihafbiHzI6ecNctDj5eCrTHCBHOPdkbeO3y0No14HuDc9IHIgKCJYmaOfCfRP
+	 NqEsfqABXy6f+aVn4WBkK3+Md+8wy0Q2q+viuB0YDavvyJphRcB4y11aeJSibhH1zZ
+	 Kij/G/L59ul/A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 410A051533;
+	Tue,  8 Dec 2026 20:22:41 +0000 (UTC)
+From: James Buck via B4 Relay <devnull+jbuck2005.gmail.com@kernel.org>
+Subject: [PATCH 0/2] hwmon: (scmi) Keep sensors on platforms without
+ SENSOR_CONFIG_SET
+Date: Tue, 08 Dec 2026 15:22:39 -0500
+Message-Id: <20261208-scmi-cfg-v1-0-05705bc92b5b@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM0PR04MB6900:EE_|AMBPR04MB245885:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 7cb3dc21-6e9f-4b2c-84a1-d30b2e60c667
-request-id: be3761c0-8072-400c-1b0e-08df55686947
-X-MS-Office365-Filtering-Correlation-Id: be3761c0-8072-400c-1b0e-08df55686947
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|10070799003|1800799024|23010399003|366016|376014|11063799006|6133799003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026140227099003|261021123027099003|261021121427099003|261022105027099003|261026121527099003|261022075727099003|261009223027099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info: pnfnhhwGaO4IsWETpgJp9eyXFVQAdUQPGhnw+Is0LHM837G9lF4WXM/lJxVH8BglFvrBD7CVwKcDkc+u+Eu54DWaaH82tVyJVlR8eIPEwPITKmqJXhq0cZeHLVe7eQP9F7gKwVb5zE9kNu2ZhsV0gk5jXv0+gzfnxG+usNGzoxOjCfcTcH2kN4NQBO7BkQq0mXctyXbwtkSnHyr3Lq2/d+HvaHT1xuSpbu8Dc4y2lZLAn29s+wJ7Zmy06ih4xok/mVfUF1fCGowCbIgdSU/KO/D6qtPK/0261MnH53jlgiS869TfwaJCiF0e3MIvyvW39jftlicmKzPiGRmjA+iwXoIXcpZ+xy7NMdCKV94idbX5FIMGfi//s04ffVnavy7JlA8d6Ao6J3KGLJjvqmqgWe9SyzY3S52KwKkBR4w6n0ysdpalqMIgB/kWjp99AmGXBXxU1qIyvMpLg1eZvVAIQuVTrfBVBJ7cAVCrSfRePqhjTGwWdigXCnFE8I9oLDchdTt4wL3HXAc99Kbl3rOje1EZOCkG/wgly9mquDqKOXbGT2ZhtFUmWoqx89rzwi2MocL42DAypuEA6P0QvqmHX8WiB5Qrt/Hq75aU8Dd2NkCryNI/r3jljeTWQPffOFlj1xbGvXPk9mIgM585OnCKREqO0m1GHw7QMqAaJX952tI=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(10070799003)(1800799024)(23010399003)(366016)(376014)(11063799006)(6133799003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261026121527099003)(261022075727099003)(261009223027099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?HCx9JDtRFykHVAxGnQyaHET3IK44wF2ummar0TIBXQGbxG9eqkat4lseR2n0?=
- =?us-ascii?Q?285ZY0GTrYJNUKEHce718XsB1duom51tvQXZ1Sa3eGYAhwJzoxy7Y/NhHSdi?=
- =?us-ascii?Q?oUDoRmiwuJygn4Ud8+XHqfqKFGRX3xzKatfCY+LCSxotvOfgn9QwU/Z4I+aO?=
- =?us-ascii?Q?dolPVN8ggsLXemEnoSjEQKGrWIKHC+F2DXceN6IvjK2IvbkbiiKjhCKzMrjz?=
- =?us-ascii?Q?PFcGq7ov9K4z4KhkU2JBECbjB9+CIrs0LAs9odvN5IrbdqG+wYfgDAB1pysn?=
- =?us-ascii?Q?SwvewtNFc58HbQJwBk7H7rTj23vId4F/VB0fUHNMpmCbjc7UeSxabOiNrzej?=
- =?us-ascii?Q?8uCPVJ075E8cfYxZ1yCZ52zFVSN6Zdl8H2Be7HWvnSSVtYKqUu7K9Tyztgza?=
- =?us-ascii?Q?VNCFj5q3n5bcHn1T4Ae9j6rqRP3EdCuHJfBjzGHKgprc8MWLL+2BWjWHKFwd?=
- =?us-ascii?Q?OlrVPmyCCP2a6nsWCe6cAfQ1fGewhQtnLq7ICvgL5US0YWsgd1zshf4ivfxl?=
- =?us-ascii?Q?dMlHAHpyvdOiL3RxnRLfDACWZuVfIAkEtf2wSGtxGGwSohH3PJ3+AB2BuSP7?=
- =?us-ascii?Q?O2gKNJg02sH64hna5RP+nqDkb7HnhuWpCfakj/cNG20/74r85k50ttChE/pb?=
- =?us-ascii?Q?AW+UYn+Oc4FIzHvPjBgVIdrlM3AGuc7VLgVqP1RdZp7nU46d30p3eeehdYtt?=
- =?us-ascii?Q?x9tOaHdXQ/Q73Hf27VUq2Odb+p2aVQZ20r4hJIWhlpE1z8eE2z1Y0TcmaE/x?=
- =?us-ascii?Q?xowW7FBZAP16NYwEUJ0AcHuV2gU8K3DDRSWq9FY4BX0HI3dYOfx1ozzM/lxB?=
- =?us-ascii?Q?tFz3f9HH65h5Q0pxZX1a7x5vRo2nbMVhKTReAXFMK8B78xC/BG6OWRUv8U96?=
- =?us-ascii?Q?LyoBUQWCt0fNTUoSL1GEbLd5Fy2yk1Ad3M9LF9Y4df5UoD7x/LUqX9KBaP1j?=
- =?us-ascii?Q?MTZxMgu2h8X9YpEoekrScraU9svPQRqHVPKrQCLfvHyrFI1AhsRmjbUya4Fg?=
- =?us-ascii?Q?kfOw0y19VoU0kSq+TGGfO2gBTU99Jjt1UfnLNgeKJKY7Ptjp1NGdiD+V3Rv0?=
- =?us-ascii?Q?KQPdA6yJvbcGtt0rONk5bW/putGZ5LetrPR9yEAVW8Zo3FJWBlQnpYCbYy5f?=
- =?us-ascii?Q?Q2BpDmJleVKM9/g25jtaY+/+BI9uj9J0bShaNvyq5S2BwKQXSJwInz1alaI2?=
- =?us-ascii?Q?baR5MDfURb7uCRT8PJ8iC7TMAG7aDxZqAf56mVPY0cowMBmHsJlJ90QQpSVs?=
- =?us-ascii?Q?2j0LuITh9XPLu14YQRH83dwcB1RQXsz4KhGvYkwDe7gpKr7KMTmK5MKcATyb?=
- =?us-ascii?Q?7myT51YOmnqz7XqyDrKzKRihiub3CPwO0W0riNWoX1kVFNlseDAjEGzpIUB5?=
- =?us-ascii?Q?tBECr0x30nNjEh2vz+3qBlw7n/onnyzovs4dEcN5OT0yP0UbeMFzyUJceUvj?=
- =?us-ascii?Q?eDTkZ7jKh/CAAhZKDGJBaCInt7/9yNqLTW9FUd/3BLpd4amhiOuLOHTGLMeQ?=
- =?us-ascii?Q?iuWiotvL9FzL2I+rDI9hEm8UtHJzLoqcCl//TMdHxKHljomM62neELaDEzs8?=
- =?us-ascii?Q?TAXDMyeXIeajo5K7+Yr1PFPVnu9w4Oc1sSh0gvzIdVDEy+T8JHF2uBy9Qhtu?=
- =?us-ascii?Q?wfhvSsNMEdrLx6/pqTEfZKc3CB1AkCWuMDzm1NVv6LHwJHAJkbLgfNJIg4WF?=
- =?us-ascii?Q?boHoPak5lXR+d/hAUPGJ2N3c+w6c3Z9TuLxGQoUkL8U2hvDQAUGKrJRzzKqj?=
- =?us-ascii?Q?br47gsLWH80xZZWR01cbMI3FhpsUY9Sf1jL6YaH75+GoV0Zoc8t6jfwzRIHA?=
-X-MS-Exchange-AntiSpam-MessageData-1: hMxZHctWSgyNOQ==
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: be3761c0-8072-400c-1b0e-08df55686947
-X-MS-Exchange-CrossTenant-AuthSource: AM0PR04MB6900.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 20:18:24.2724
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: tmB5sweFZ8BgzipoLRTR+AebdxYxiqDp262mGr/kDx6Ot/uI9yRtF1drvXTPd4GSSG8lwoi6YL7oT9EYjnPGfQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB245885
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_121843_715673_6FD720BD 
-X-CRM114-Status: GOOD (  24.43  )
-X-Spam-Score: -1.1 (-)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwML3eLk3Ezd5LR03bTEpBSLJKNEw9RESyWg8oKi1LTMCrBR0bG1tQB
+ 3SIZ0WgAAAA==
+X-Change-ID: 20261208-scmi-cfg-fabd8b2a1ea9
+To: Sudeep Holla <sudeep.holla@kernel.org>, 
+ Cristian Marussi <cristian.marussi@arm.com>, 
+ Guenter Roeck <linux@roeck-us.net>
+Cc: arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-hwmon@vger.kernel.or, linux-kernel@vger.kernel.orgg, 
+ James Buck <jbuck2005+linux@gmail.com>, stable@vger.kernel.org, 
+ Marek Vasut <marek.vasut@mailbox.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761360; l=1939;
+ i=jbuck2005@gmail.com; s=20261208; h=from:subject:message-id;
+ bh=wibCjZKFlSy67kQYJXa/JtbhzsXx+2C6dDfZBWXm+bg=;
+ b=jBQhqJcQqe1nybww8Pwp1FfZv1I/XNOqGRGkKa9D4BqGHWqlHCk53FNECkBp5280Rs1dWXqoT
+ apsGIpyKGPQA8vNSRx8IMuK2ctOEux9WvmGOKzaz6CES4V/GLIMo3oj
+X-Developer-Key: i=jbuck2005@gmail.com; a=ed25519;
+ pk=LmNzr/W1tT/QVymgnQF1QVNS3MKhPSgg38UOQ0gYYGw=
+X-Endpoint-Received: by B4 Relay for jbuck2005@gmail.com/20261208 with
+ auth_id=1805
+X-Original-From: James Buck <jbuck2005@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -142,131 +113,61 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: jbuck2005@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Software interacts with the BMan through a thing called Software Portal
-(struct bm_portal). There are enough such portals that the driver keeps one
-affine to each CPU, and the locking scheme is such that get_affine_portal()
-calls get_cpu_var() (this disables task preemption and thus migration) and
-local_irq_save() avoids hardirq/softirq context from trying to acquire
-the same portal. The created context ensures nobody else may
-concurrently interact with the portal as long as they keep using the
-same affine scheme.
+Since v7.4-rc3 (and 7.3.7 in stable), scmi-hwmon enables every sensor
+with SENSOR_CONFIG_SET before it exposes the channel, and leaves the
+sensor out when that fails. Platforms whose firmware does not
+implement SENSOR_CONFIG_SET (it only exists from version 2.0 of the
+sensor protocol) fail it for every sensor, so they lose all of their
+SCMI hwmon channels and thermal zones. The thermal zones have been
+lost since 72804d1631b3 ("hwmon: (scmi) Enable sensors to assure they
+can be read"); 68af85b730f9 extended that to the hwmon channels.
 
-One of the things that the BMan software portal contains is the Release
-Command Ring (RCR) with 8 entries, used by bman_release(). Software is
-the producer and BMan the consumer, so bman_release() has logic to wait
-for rcr->available to be updated, indicating that the ring may hold the
-new RCR entry. If the RCR is not available, bman_release() relinquishes
-the software portal before retrying. If available, bm_rcr_start() gives
-the RCR entry that is available for writing.
+The CIX Sky1 firmware on my Orange Pi 6 is such a platform.
 
-The problem is that bman_release() relinquishes the software portal even if
-an RCR entry is available, to quickly re-enter another atomic section which
-actually performs the RCR write outside the "do {} while (--timeout)" loop.
+Patch 1 makes the sensor protocol ask the platform once, with
+PROTOCOL_MESSAGE_ATTRIBUTES, whether SENSOR_CONFIG_SET is there, and
+return -EOPNOTSUPP instead of sending it when it is not. Patch 2 keeps
+the sensor in scmi-hwmon in that case.
 
-In the window between the first and the second atomic sections, another
-bman_release() call on the same software portal can run concurrently (the
-calling context may be from the task that runs dpaa_eth_probe() -> ... ->
-dpaa_bp_seed(), so both preemptible and interruptible). This second
-bman_release() will find the same RCR entry "r" to be available, as
-returned by bm_rcr_start().
+Patch 2 needs patch 1, so it may be simplest to take both through one
+tree.
 
-The preempt/interrupt train could continue, but let's assume the second
-bman_release() call, which interrupted the first, manages to enter the
-second critical section, populate and commit the RCR entry.
-bm_rcr_pvb_commit() increments rcr->cursor by calling rcr_inc().
+Tested on an Orange Pi 6 (CIX Sky1, sensor protocol 1.0) with 7.3.8:
+all 20 SCMI sensors and 13 thermal zones are registered and follow the
+load.
 
-Execution resumes in the first bman_release() context, and this still
-has a hold on the 'r' local variable (representing an RCR entry already
-committed). What's really problematic is that bm_rcr_pvb_commit() does
-not take this 'r' local variable, but it re-reads rcr->cursor, which was
-already advanced earlier by rcr_inc()!!
+Based on v7.4-rc6, as fixes for the current cycle; both patches also
+apply to hwmon-next. On Sudeep's for-next/arm_fw/updates, where SCMI
+moves to drivers/firmware/arm/scmi/, patch 1 conflicts in one context
+line only (devm_kcalloc() vs devm_kzalloc_objs()). I can send a version
+on that branch if that is preferred.
 
-So an RCR entry that nobody wrote anything valid to got committed to BMan.
-
-Not to mention that by writing to 'r', the interrupted bman_release()
-zeroes the verb byte (including the valid bit) of an entry that was
-already committed, so if BMan hasn't consumed it yet, it no longer looks
-produced and the portal may stall.
-
-If the race condition happens quickly after boot (like, during the first 8
-dpaa_bp_add_8_bufs() calls), the rcr->cursor committed by the preempted
-bman_release() call will be undefined (probably all zeroes, so this will
-release 8 buffers with address zero to BMan pool 0; but can also contain
-stale entries from a previous boot). These will come back to the FMan
-which will DMA received frames on the interface that uses BPID 0 to this
-physical address and will then hand over the invalid buffer addresses
-into receive FDs, crashing rx_default_dqrr().
-
-If the race happens later than that, the stale contents of rcr->cursor,
-from 8 bman_release() calls ago, will be recommitted to BMan, resulting
-in even more hard-to-debug chaos. The same buffer will be present twice
-in BMan, so depending on timing of received traffic, it might happen that
-FMan acquires the second buffer (to put data in it) while its first
-reference was already freed by the network stack, or still in use.
-
-Not to mention that in the second atomic section, the rcr->available
-indication from the first section is meaningless now, so bman_release()
-may end up overflowing the ring.
-
-Then there's the angle that instead of nested bman_release() calls,
-simple thread migration is a problem of its own, because one
-bman_release() call ends up working on two portals. The second section
-fills the RCR entry at the index taken from the old portal, but commits
-whatever entry the new CPU's portal cursor points to. That entry was
-never zeroed or filled by this call.
-
-The fix seems to be rather simple: if bm_rcr_start() gave us a valid RCR
-entry, keep a tight grip onto the atomic context until we commit it to
-hardware. No two-step process. The vaguely-similar-in-principle
-qman_enqueue() does the same thing when "eq" is non-NULL.
-
-The issue was found through static code analysis, although the
-underlying problem is grave and hard-to-debug enough to warrant treating
-it as a 'stable' candidate, plus the risk of regressions is low.
-
-Fixes: 1f9c0a77278b ("soc/fsl: Introduce DPAA 1.x BMan device driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Vladimir Oltean <vladimir.oltean@nxp.com>
 ---
- drivers/soc/fsl/qbman/bman.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+James Buck (2):
+      firmware: arm_scmi: sensors: Report a missing SENSOR_CONFIG_SET
+      hwmon: (scmi) Keep sensors the platform cannot configure
 
-diff --git a/drivers/soc/fsl/qbman/bman.c b/drivers/soc/fsl/qbman/bman.c
-index f22eff294122..d929c2ce8a5e 100644
---- a/drivers/soc/fsl/qbman/bman.c
-+++ b/drivers/soc/fsl/qbman/bman.c
-@@ -752,19 +752,17 @@ int bman_release(struct bman_pool *pool, const struct bm_buffer *bufs, u8 num)
- 		if (avail < 2)
- 			update_rcr_ci(p, avail);
- 		r = bm_rcr_start(&p->p);
--		local_irq_restore(irqflags);
--		put_affine_portal();
- 		if (likely(r))
- 			break;
- 
-+		local_irq_restore(irqflags);
-+		put_affine_portal();
- 		udelay(1);
- 	} while (--timeout);
- 
- 	if (unlikely(!timeout))
- 		return -ETIMEDOUT;
- 
--	p = get_affine_portal();
--	local_irq_save(irqflags);
- 	/*
- 	 * we can copy all but the first entry, as this can trigger badness
- 	 * with the valid-bit
+ drivers/firmware/arm_scmi/sensors.c | 12 ++++++++++++
+ drivers/hwmon/scmi-hwmon.c          |  7 ++++++-
+ include/linux/scmi_protocol.h       |  3 ++-
+ 3 files changed, 20 insertions(+), 2 deletions(-)
+---
+base-commit: a881f0a88e12fc971c84ea699875540ecc3681e0
+change-id: 20261208-scmi-cfg-fabd8b2a1ea9
+
+Best regards,
 -- 
-2.53.0
+James Buck <jbuck2005@gmail.com>
+
 
 
