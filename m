@@ -2,69 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA534606A680
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 05:07:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C9F7606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 05:18:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K3ilc/xx;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Rsej35AX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IGAMOgG+;
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=aj3Ozjob
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
+	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gJZP14Vh4BkaeUWKLSyeOG18seoZPNtnjSCCXnHIO4E=; b=K3ilc/xxET7LcSJnuCSpqRVWU8
-	AgoscZfMqvC8sICZfTkyO+gXohMfv7xZn6gULlV0pLB4CqG4Y86G8v4pYbcgQjWWHjBZ0BOO4Df3Z
-	FDAxxaUh673NGIiIfyauQQVekllOJfEuEnsGxeQCmHGol79N7s6i2AOsQA3TLXhBVbBP/vfUbZNJo
-	XmNEmvijm+dw51ZHie0lgT9Q6z86JlkJ90LjVVu/1hrwvVLyJPLjqq3d/GiyFY4/s6e1E97x4/9Zh
-	bOz4Z8X897rqTle5xn0Szazvl9QeoEC8FQ4T6VDlU47XpZwssoNuNsodpr5w3Z1rKS7mfdBOoWhTB
-	NkvB4czg==;
+	bh=acERryGSmH29/PHd6UEZahEVcy8/vbzzHIANY/j3lo8=; b=IGAMOgG+yf5rO8YCIPy2tZAqoV
+	sZ55PNaBbicxUyUPPY4C7b48NbQi9lCfoBCg7zpIF0F2SnKPWYzZW69zA/9Tqk1CktC4tdBqYjsDP
+	eC0Qq6njCCMTZvQwmJpXUZQ5jx0mxeNGLjj+Nr5K7IIXm31K+8VJLOuA4uRL8s4ZM/Kis0ugNxdHK
+	x1Zokxu3fJ5iSk5uk1IIOC8Wr2eH7EwngN3MZ2pp2e7ijfjI+ZNEbMzrpFhDoNaMyr0Es41KhS9Rr
+	fXMJYjjSIsnei4bQ0wiFxShCpmE6JvtBoQqA3DtdPc6EbWzQCKopfeVTxSoiAu0ZjloFfMANzR6Bi
+	Gm0l2uqQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xanQD-00000008D2x-31n1;
-	Tue, 08 Dec 2026 05:07:25 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xanQB-00000008D2c-0K5H
+	id 1xanaZ-00000008DSc-1KhC;
+	Tue, 08 Dec 2026 05:18:07 +0000
+Received: from pi.codeconstruct.com.au ([203.29.241.158] helo=codeconstruct.com.au)
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xanaV-00000008DSF-1fy4
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 05:07:24 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2930C1476;
-	Mon,  7 Dec 2026 21:07:17 -0800 (PST)
-Received: from localhost (a085714.arm.com [10.164.19.28])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2D20E3F7B4;
-	Mon,  7 Dec 2026 21:07:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796706439; bh=xDVT6H90lUM2X6Q/rBLkonG7iOPqmcSDdZUVzzcQpDs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Rsej35AXLSL+6eF98j/a7goB9cQ7Aq2kP0eGmrTGnV6T1BLhOX6y6JuCmBVKkKfZY
-	 dlTcfAcvieuR9qa4UlmgW0C4Yph7YIFru/naCsHk3T38zKOH/AgAr0f0DPluRnALPR
-	 UAkvcsZ9Z8X3m9/Nt9ucZqk9qC4bFM716mcOIwAQ=
-Date: Tue, 8 Dec 2026 10:37:16 +0530
-From: Anshuman Khandual <anshuman.khandual@arm.com>
-To: Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Ard Biesheuvel <ardb@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>, 
-	Kevin Brodsky <kevin.brodsky@arm.com>, Vladimir Murzin <vladimir.murzin@arm.com>, 
-	Carl Worth <carl@os.amperecomputing.com>, Linu Cherian <linu.cherian@arm.com>, 
-	Yeoreum Yun <yeoreum.yun@arm.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Fuad Tabba <tabba@google.com>
-Subject: Re: [PATCH 2/2] arm64: mm: Convert the temporary KPTI pgd address
- for TTBR1_EL1
-Message-ID: <wimyq52syc52syzvbj3fzwy4fbrhief7xmkpvziv7pjxkdhkx5@szujdgjjhe3w>
-References: <20261203132517.428942-1-fuad.tabba@linux.dev>
- <20261203132517.428942-3-fuad.tabba@linux.dev>
+	Tue, 08 Dec 2026 05:18:05 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1796707073;
+	bh=acERryGSmH29/PHd6UEZahEVcy8/vbzzHIANY/j3lo8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=aj3OzjobkdcvlkYpvVFlDfmAcxr73V1kTAhja++ifgI8iUMvhTtr3NZmsxCMZ7s3o
+	 sqbuXPOwZ7+Q4DI57EPAzIQy5Wq9Axwo5gpQbbSirhMx5TUxiTtBTsF8oDXwmaGtsL
+	 QIV6OxD/cVoploydpLwk6GVFWp6JNeCVqS1xDTyCf4Bc88tX9Q1LozBzSyMZVsVZO+
+	 keiW12sNWJ827oQSMAT0ov+1uxeFRqTZ3OyYJaOyR5czkKeuivhH5i0hJOFRjnUxoC
+	 i5c0NwnjoY3uEzmTOEJLlrtVtULs6jGair6BEnrJe/8RdL6GtDs93CEwqIffVzW66i
+	 CjtJLs7h2TltQ==
+Received: from [192.168.68.117] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 46F096150A;
+	Tue,  8 Dec 2026 13:17:51 +0800 (AWST)
+Message-ID: <a9dd980f76b8993ec94248d53c8357085f33187f.camel@codeconstruct.com.au>
+Subject: Re: [PATCH v10 00/16] ARM: dts: aspeed: anacapa: restructure
+ devicetree for development-phase
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: Colin Huang <u8813345@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski
+	 <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Joel Stanley
+	 <joel@jms.id.au>, Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai
+	 <billy_tsai@aspeedtech.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
+	colin.huang2@amd.com, Carl Lee <carl.lee@amd.com>, Rex Fu
+ <rex.fu.amd@gmail.com>,  Andy Chung <Andy.Chung@amd.com>, Peter Shen
+ <peter.shen@amd.com>
+Date: Tue, 08 Dec 2026 15:47:49 +1030
+In-Reply-To: <20261029-anacapa-devlop-phase-devicetree-v10-0-26ee3cf9d9d0@gmail.com>
+References: <20261029-anacapa-devlop-phase-devicetree-v10-0-26ee3cf9d9d0@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203132517.428942-3-fuad.tabba@linux.dev>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_210723_178628_A99E6480 
-X-CRM114-Status: GOOD (  17.97  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261207_211803_853321_8D713B25 
+X-CRM114-Status: GOOD (  25.86  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,46 +81,200 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 01:25:17PM +0000, Fuad Tabba wrote:
-> Since commit 47546a1912fc4 ("arm64: mm: install KPTI nG mappings with
-> MMU enabled"), idmap_kpti_install_ng_mappings() writes the address of
-> the temporary pgd to TTBR1_EL1 without the phys_to_ttbr conversion. For
-> a pgd above 2^48 with CONFIG_ARM64_PA_BITS_52, the CPU walks from the
-> wrong table and the boot hangs.
-> 
-> The kernel image is kept below 2^48, but this pgd comes from the page
-> allocator. Systems aren't known to have RAM that high.
-> 
-> Use load_ttbr1, which does the conversion.
-> 
-> Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
-> ---
->  arch/arm64/mm/proc.S | 4 +---
->  1 file changed, 1 insertion(+), 3 deletions(-)
-> 
-> diff --git a/arch/arm64/mm/proc.S b/arch/arm64/mm/proc.S
-> index e122622838ff3..5b95489152a78 100644
-> --- a/arch/arm64/mm/proc.S
-> +++ b/arch/arm64/mm/proc.S
-> @@ -313,9 +313,7 @@ SYM_TYPED_FUNC_START(idmap_kpti_install_ng_mappings)
->  
->  	/* Switch to the temporary page tables on this CPU only */
->  	__idmap_cpu_set_reserved_ttbr1 x8, x9
-> -	offset_ttbr1 temp_pgd_phys, x8
-> -	msr	ttbr1_el1, temp_pgd_phys
-> -	isb
-> +	load_ttbr1 temp_pgd_phys, x8, x9
->  
->  	mov	temp_pte, x5
->  	mov_q	pte_flags, KPTI_NG_PTE_FLAGS
-> -- 
-> 2.47.3
-> 
+Hi Colin,
 
-Reviewed-by: Anshuman Khandual <anshuman.khandual@arm.com>
+I realise I've been a bit absent in recent times with respect to kernel
+patch review. Apologies for that.
+
+On Thu, 2026-10-29 at 21:38 +0800, Colin Huang wrote:
+> This series refactors the Anacapa BMC devicetree layout to better support
+> development-phase hardware revisions (EVT1/EVT2/DVT) while keeping a plat=
+form
+> entrypoint.
+>=20
+> Signed-off-by: Colin Huang <u8813345@gmail.com>
+> ---
+> Changes in v10:
+> - Fix [Medium] dts: aspeed: anacapa: missing SGPIO line rename for EVT1
+> - Rename FM_CPU0_PWRGD to host0-ready
+> - Link to v9: https://lore.kernel.org/r/20260930-anacapa-devlop-phase-dev=
+icetree-v9-0-f08aa0d7182d@gmail.com
+>=20
+> Changes in v9:
+> - Add four new DTS updates for Anacapa platform:
+> =C2=A0 * Add E1.S FRU EEPROM definitions.
+> =C2=A0 * Add NCT7363 fan controller nodes.
+> =C2=A0 * Remove conflicting LTC4287 power monitor nodes.
+> =C2=A0 * Update EDSFF power status signal names from PG to FLT.
+> - Link to v8: https://lore.kernel.org/r/20260902-anacapa-devlop-phase-dev=
+icetree-v8-0-69c8eb2a7cda@gmail.com
+>=20
+> Changes in v8:
+> - Fix [Critical] The board compatible string was silently changed from "f=
+acebook,anacapa-bmc" to "facebook,anacapa"
+> =C2=A0 , breaking dt-bindings and backward compatibility.
+> - Fix [Low] The /dts-v1/ directive is improperly placed inside a .dtsi in=
+clude file instead of the top-level .dts file.
+> =C2=A0 Move "/dts-v1/" into aspeed-bmc-facebook-anacapa.dts
+> - Link to v7: https://lore.kernel.org/r/20260901-anacapa-devlop-phase-dev=
+icetree-v7-0-0bd71d2e0105@gmail.com
+>=20
+> Changes in v7:
+> - Fix [Critical] Devicetree ABI breakage due to removal of generic compat=
+ible string
+> =C2=A0 keep to use compatible string "facebook,anacapa-bmc".
+> - Fix [Low] Redundant redefinition of inherited properties in the `evt2.d=
+ts` file.
+> - Fix [Low] Included devicetrees use `.dts` extension instead of `.dtsi`
+> =C2=A0 aspeed-bmc-facebook-anacapa-evt1.dts -> aspeed-bmc-facebook-anacap=
+a-evt1.dtsi
+> =C2=A0 aspeed-bmc-facebook-anacapa-evt2.dts -> aspeed-bmc-facebook-anacap=
+a-evt2.dtsi
+> =C2=A0 aspeed-bmc-facebook-anacapa-dvt.dts -> aspeed-bmc-facebook-anacapa=
+-dvt.dtsi
+
+This seems to be an unfortunate result of my absence. This change is
+not what I was asking for. Each of evt1, evt2 and dvt should be
+buildable devicetrees in their own right - each should have a
+corresponding dtb entry in the Makefile as a build target, and the
+source files should have a .dts extension. If there are common elements
+across the design revisions then those may be extracted to a file with
+a .dtsi extension, but it just depends on which structure is most
+helpful. The sashiko feedback of changing the extension was unhelpful,
+though this may have been a result of the structure not reflecting that
+they are all meant to be buildable artefacts to begin with.
+
+Please ask questions if you're still unclear on what we're trying to
+achieve here.
+
+> - Link to v6: https://lore.kernel.org/r/20260825-anacapa-devlop-phase-dev=
+icetree-v6-0-9059a2a279ce@gmail.com
+>=20
+> Changes in v6:
+> - Fold the following fixes into this series:=20
+> =C2=A0=C2=A0 - Remove redundant vhub pinctrl-names
+> =C2=A0=C2=A0 - Use default SPI2 memory mapping
+> =C2=A0=C2=A0 - Fix dt-check-style strict violations
+> - Move p3v3_bmc_aux node from evt1.dts to evt2.dts for dt-check-style
+> - Fix the patch author information
+> - Link to v5: https://lore.kernel.org/r/20260813-anacapa-devlop-phase-dev=
+icetree-v5-0-c7058f63dc67@gmail.com
+>=20
+> Changes in v5:
+> - Remove redundant vhub pinctrl-names
+> - Use default SPI2 memory mapping
+> - Fix dt-check-style strict violations
+> - Add Acked-by from Conor Dooley
+> - Sort compatible strings in alphabetical order
+> - More commit message for ARM: dts: aspeed: anacapa: Add EVT1 devicetree =
+and point wrapper to it.
+> - Update commit message to describe both LPDB and RPDB GPIO expanders=C2=
+=A0=20
+> - Link to v4: https://lore.kernel.org/r/20260805-anacapa-devlop-phase-dev=
+icetree-v4-0-5d67e0efa6c5@gmail.com
+>=20
+> Changes in v4:
+> - Capitalize the first word of the short description.
+> - Rework the Anacapa development-phase devicetree hierarchy.
+> - Ensure that anacapa-evt1 generates an identical devicetree to the exist=
+ing aspeed-bmc-facebook-anacapa.dts.
+> - Add SPI flash VCC supply.
+> - Simplify leakage GPIO line names.
+> - Add LPDB fuse monitor GPIO expander.
+> - Link to v3: https://lore.kernel.org/r/20260602-anacapa-devlop-phase-dev=
+icetree-v3-0-7c93c5df8d9b@gmail.com
+>=20
+> Changes in v3:
+> - Restructure the EVT2 devicetree to inherit from the EVT1 devicetree, ma=
+king it incremental rather than standalone.
+> - Add the DVT devicetree, inheriting from the EVT2 devicetree.
+> - Enable MCTP and FRU support for the NIC.
+> - Align PDB fan GPIO numbering.
+> - Add an EEPROM device node for the NFC adaptor board.
+> - Add an additional EEPROM device node for the SCM.
+> - Add shunt resistor values for HSC monitors
+> - Link to v2: https://lore.kernel.org/r/20260409-anacapa-devlop-phase-dev=
+icetree-v2-0-68f328671653@gmail.com
+>=20
+> Changes in v2:
+> - Fix dtbs_check fail.
+> =C2=A0 Validated by following command:
+> =C2=A0=C2=A0=C2=A0 make dt_binding_check DT_SCHEMA_FILES=3Darm/aspeed/asp=
+eed.yaml
+> =C2=A0=C2=A0=C2=A0 make CHECK_DTBS=3Dy DT_SCHEMA_FILES=3Darm/aspeed/aspee=
+d.yaml aspeed/aspeed-bmc-facebook-anacapa.dtb
+> =C2=A0=C2=A0=C2=A0 make CHECK_DTBS=3Dy DT_SCHEMA_FILES=3Darm/aspeed/aspee=
+d.yaml aspeed/aspeed-bmc-facebook-anacapa-evt1.dtb
+> =C2=A0=C2=A0=C2=A0 make CHECK_DTBS=3Dy DT_SCHEMA_FILES=3Darm/aspeed/aspee=
+d.yaml aspeed/aspeed-bmc-facebook-anacapa-evt2.dtb
+> - Link to v1: https://lore.kernel.org/r/20260407-anacapa-devlop-phase-dev=
+icetree-v1-0-97b96367cac3@gmail.com
+>=20
+> ---
+> Andy Chung (1):
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ARM: dts: aspeed: anacapa: Enable MCTP and=
+ FRU for NIC
+>=20
+> Carl Lee (3):
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ARM: dts: aspeed: anacapa: Add eeprom devi=
+ce node for NFC adaptor board
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ARM: dts: aspeed: anacapa: Add NCT7363 fan=
+ controllers
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ARM: dts: aspeed: anacapa: Remove LTC4287 =
+power monitors
+>=20
+> Colin Huang (6):
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ARM: dts: aspeed: anacapa: Add EVT1 device=
+tree and point wrapper to it
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ARM: dts: aspeed: anacapa: Add EVT2 device=
+tree inheriting EVT1
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ARM: dts: aspeed: anacapa: Add DVT devicet=
+ree inheriting EVT2
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ARM: dts: aspeed: anacapa: Add additional =
+EEPROM node for SCM
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ARM: dts: aspeed: anacapa: Add E1.S FRU EE=
+PROMs
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ARM: dts: aspeed: anacapa: Rename FM_CPU0_=
+PWRGD to host0-ready
+>=20
+> Peter Shen (1):
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ARM: dts: aspeed: anacapa: evt2: Add shunt=
+ resistor values for HSC monitors
+>=20
+> Rex Fu (5):
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ARM: dts: aspeed: anacapa: Align PDB fan G=
+PIO numbering
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ARM: dts: aspeed: anacapa: Add LPDB fuse m=
+onitor GPIO expander
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ARM: dts: aspeed: anacapa: Simplify leakag=
+e GPIO line names
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ARM: dts: aspeed: anacapa: Add SPI flash V=
+CC supply
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ARM: dts: aspeed: anacapa: Update EDSFF po=
+wer status signals
+>=20
+> =C2=A0.../aspeed/aspeed-bmc-facebook-anacapa-dvt.dtsi=C2=A0=C2=A0=C2=A0 |=
+=C2=A0 259 +++++
+> =C2=A0.../aspeed/aspeed-bmc-facebook-anacapa-evt1.dtsi=C2=A0=C2=A0 | 1165=
+ ++++++++++++++++++++
+> =C2=A0.../aspeed/aspeed-bmc-facebook-anacapa-evt2.dtsi=C2=A0=C2=A0 |=C2=
+=A0 467 ++++++++
+
+See the discussion above.
+
+Andrew
+
+> =C2=A0.../dts/aspeed/aspeed-bmc-facebook-anacapa.dts=C2=A0=C2=A0=C2=A0=C2=
+=A0 | 1077 +-----------------
+> =C2=A04 files changed, 1892 insertions(+), 1076 deletions(-)
+> ---
+> base-commit: ba3f2c447203166c640e40dc8e9b4b91fc613aa5
+> change-id: 20260407-anacapa-devlop-phase-devicetree-4101d3f312c0
+>=20
+> Best regards,
 
