@@ -2,68 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC2A3606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 11:12:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8266F606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 11:12:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bf3g6MTO;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BNLLdh+j
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PUDXHar8;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C+HNsUFy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3f9JsFPi1kIZCH51AJZKKzE9H29QEEzapUgh9n74LBQ=; b=bf3g6MTOwCOZGR4VBC0ysFTSLy
-	4RQ4dvrMJFRBhzrqqVVxH0ZQeI9PBgnDuXzSuCTVrmwrTHBy2QzA9Dc6kawT4H1un4r9cThL5tq/k
-	uffKNoD+BUukGcOzFHqm2kQQF9931qESH03bLRBN0ZuarFroN7m1MsIbthmOTXFOaIDB11P/nIhsU
-	X79wLK9UlxvWdT+H2d2NE9St+yo5qaauFFvjlV8E3ogeNvFLJh8bvF06iBfwC4t4BBHBg2u/MFF63
-	VWWKflHj0D1dUz3tnFeDEdDANITXIek76ToloqJcjeW3IwM9+0GZCK8WFlon6uZVzqynfqrun3mYg
-	qbdGkH3Q==;
+	bh=CkjZPWw+mlvJ5WT58bR2x4qJjNMUv5iOdpEPvHHjDIM=; b=PUDXHar8tlt8TAWp+kSbGMudnC
+	O8oTIQsawMOn0fqBQjRjvZQmaxhaZQUVInfMG0Dx5bAEiM/C9bCrdootx3v9KAge4KS66JMmzV2Dm
+	veCOeZZPzHB9XqvDVruFv4cT3TA80J8rlSlNDFj/vMrhlyKtICHo8aPF5I4k77UkyIO/8WlfH1N8i
+	pJimxstZvmxkGqM0RdqA4JcNo9g3bJrvOd+IRwc4Kw1SamVyCXoSsxbwaRYlofFOgNsvGtaTdyA8m
+	gusPipfZqlYDvlnMHwk17goDPkMyEB0GDpP/XCDsbQ5MDFaMGBvDfGOk7/OgcoZEQu5uRDHIt+gFb
+	kESyLbZg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xat7N-00000008qDx-1c43;
-	Tue, 08 Dec 2026 11:12:21 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xat7I-00000008qDb-2897
+	id 1xat7c-00000008qGN-2AZV;
+	Tue, 08 Dec 2026 11:12:36 +0000
+Received: from mail-dy1-x132c.google.com ([2607:f8b0:4864:20::132c])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xat7a-00000008qFW-2riD
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 11:12:20 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 870B41476;
-	Tue,  8 Dec 2026 03:12:12 -0800 (PST)
-Received: from thinkpad-e142931.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E56713F86F;
-	Tue,  8 Dec 2026 03:12:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796728335; bh=yueSlrOQcwJYDQm9qE/a9EEnsVHCAWy/vttdjvIDZf8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=BNLLdh+jVmxxNZzILAXBl2VEv+isxhwlf8T37mRxpD3rLhKMLxSmDFLjtyL2A7iCw
-	 +Y4gvxrmfdC8lWVlu2s+INYN59pXy5en3mkjUbWdn5wS8VcyvuNOs4i89OoStl+rpU
-	 ZHMkEyOUonJ5iUbuE4/nDLV0QfoUX7Z7fqHrk/wM=
-Date: Tue, 8 Dec 2026 11:12:04 +0000
-From: Wei-Lin Chang <weilin.chang@arm.com>
-To: Colton Lewis <coltonlewis@google.com>, Marc Zyngier <maz@kernel.org>, 
-	Oliver Upton <oupton@kernel.org>
-Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
-	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, kvmarm@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] KVM: arm64: nv: Avoid duplicate guest stage-2
- mapping entries
-Message-ID: <mfvprh56loblfqsot66kotvzndefpgrmk2cothbqzy7h464u4o@ogfvewmkuh4j>
-References: <20261202001335.2306714-1-coltonlewis@google.com>
- <20261202001335.2306714-3-coltonlewis@google.com>
+	Tue, 08 Dec 2026 11:12:35 +0000
+Received: by mail-dy1-x132c.google.com with SMTP id 5a478bee46e88-387609bc451so709366eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 03:12:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796728354; x=1797333154; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CkjZPWw+mlvJ5WT58bR2x4qJjNMUv5iOdpEPvHHjDIM=;
+        b=C+HNsUFyzMhIJAR0w6J9Id4WGpK6rPavL7MH9Nspf1YYh3mmM1yS0BfWzoejDZ65EU
+         MMjg3BZ+pCwXVGQlCt6K4l14BqxcgRHImiEDidtn5L8LSjCNCkdW/6cY9w25DoPUyChv
+         +ydXwdHeFDxwblekzCwOf5jCX1i3CBDJt5efV0SIATXiL81CEerEGo6A9+zO+8/1qDs5
+         Qy/5VecnNRe6zFFbUe+W0eQ450KZ2cwnN5XHe+pcnsBnvNZliGLO9vGLrGijo41fcwHM
+         ugSSdHM7zPTmuWspzujcHbZopSP8Q2c3sp1Yqsea60WxjyZrD0eVJjmqpXENcvqrcQLE
+         tTgw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796728354; x=1797333154;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CkjZPWw+mlvJ5WT58bR2x4qJjNMUv5iOdpEPvHHjDIM=;
+        b=B2l3KJJt7ysxKY5id8UiuXbeLsgJyn/1h5G3UwqbIS+wRp4c5aEh8aXMYu4cnZa672
+         MmuW/jLng0pNAlg2azLoVa4usAhmvWshlSXB8sKgRU4BQYNHtPL71QqhMihK6ge4wb44
+         SJ+Fey8mwyvoPHw27OHAIjCSa5SZi9H1n2Rq18xbgLPt6yM78lcQU9AHtXpUtDzoUUQ9
+         b/KPjp3G9GfjZgvYrl4T4WFMQo8mAnUc8iEu0ntj4fykbVgIoi9F+gIuicjP42MtJvuB
+         uviCXNSe9oDKLmecRAaeQIleigUC98DpEwbOMpX3R10OEreZx6zDGLiEhSpPu7/nh/R7
+         TUDg==
+X-Forwarded-Encrypted: i=1; AL+hErHwaq+BdEwlURMNQJHDICGgqXwRKeEEQqHqgAAysd4AxGkRncqDQFw06MJod3EpPPGj1jx7ds96PWYfqTr/z0xz@lists.infradead.org
+X-Gm-Message-State: AB4q+uHFJvGQPnslmH/bMgYbtdMALwve/XLhEB/r3FQFq4ynvEGjCHXO
+	n4PbSUrkbYkRvjfopwfNLhUow2jNZ2qWTvplEZBoYAeLSI+ZZV1/977a
+X-Gm-Gg: AZFdTZdDk3uZyQNwyIdQ79QIoQqseSKdNM12Rg8Zdja8o/1+5bzaP2orqHZ7oZZ/FXy
+	LsTgCvftOqF0AtN6r6NIh5OcqpLkSqp6kFtJzR0gwkpAc6XyKXiMa599ZkbLvaxmMDSnTJe8Q6/
+	2LXOtBMuhNZuMOvMIW9OO4VZ4RPEk1xGRwprOf63Ub55uHh+sZVglW+P48vnLkKyN7ULsJyniv6
+	u1xeFaMC8A1kpdhZKRY5Yh40elZ0J5ev9jcNUgIT4oBFxj3qmFvu9xCcAugbuNaC9hpHJgVZXdq
+	Mr7QjmrU+PhnZ4k0IjhBsyKSMYW9r+/kEaaCZNDcK2LSm0kjYkaE1K0UFxeZV8xB6aIwD7/sRfJ
+	O6DddYncl2JKGDU6QT45U0GHLklJnRxfViu8EBwvI+vAkU+ATkJJIxoZtg/PHr440tMz5DZXCaE
+	D8RIFTfavyc3KRilHI8GvVN6KnDf85R+G73ltIozPuXeObwxmrVG5tccZiLaszYFcadW4pw4ZEA
+	B+fb8oH87McIYBftL45JZoIa6nB5kqGNLSe0pJQvJCPFfYWcQ6dYi3ncj2xeIiE9NCEHXUysvVL
+	zIhCkrsLVSiTG1E25Onyn9tiAsiTcsSXwNkBs2KHBqnkxrBVtBj9z1kmkGFBPEkpQJ/MjQqN3Yj
+	iEXGKrsTflTYbDNxiydamA7I2b0l15HWrrawnScDFVK08
+X-Received: by 2002:a05:7301:7509:b0:386:ebd4:c0e4 with SMTP id 5a478bee46e88-389abfe45cemr2409826eec.16.1796728353579;
+        Tue, 08 Dec 2026 03:12:33 -0800 (PST)
+Received: from fabio-X870-EAGLE-WIFI7.tail2bb604.ts.net ([2804:1b3:a800:6177:222d:bdaf:9fa3:36fe])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm59450984eec.0.2026.12.08.03.12.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 03:12:33 -0800 (PST)
+From: Fabio Estevam <festevam@gmail.com>
+To: Frank.Li@nxp.com
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	bisson.gary@gmail.com,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	Fabio Estevam <festevam@gmail.com>
+Subject: [PATCH v2] ARM: dts: imx6qdl-sabrelite: Remove undocumented 'gp-gpios'
+Date: Tue,  8 Dec 2026 08:12:24 -0300
+Message-ID: <20261208111224.7630-1-festevam@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202001335.2306714-3-coltonlewis@google.com>
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_031219_365897_019346B4 
-X-CRM114-Status: GOOD (  19.87  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261208_031234_726410_A7C80ABB 
+X-CRM114-Status: GOOD (  10.68  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,92 +104,45 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 12:13:35AM +0000, Colton Lewis wrote:
-> kvm_record_guest_s2_mapping() unconditionally inserts a new entry into
-> both guest_s2_mappings interval trees. Parallel stage-2 faults on the
-> same IPA or retries after -EAGAIN can therefore insert identical
-> entries for the same nested and canonical IPA range.
-> 
-> Check mmu->guest_s2_mappings under guest_s2_tracking_lock before
-> inserting, and free the new entry if an identical one is already
-> present.
-> 
-> Signed-off-by: Colton Lewis <coltonlewis@google.com>
-> ---
->  arch/arm64/kvm/nested.c | 29 +++++++++++++++++++++++++++++
->  1 file changed, 29 insertions(+)
-> 
-> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> index 3dcf2ea54873e..fafa7f5738776 100644
-> --- a/arch/arm64/kvm/nested.c
-> +++ b/arch/arm64/kvm/nested.c
-> @@ -904,6 +904,30 @@ static unsigned long s2_mapping_to_nested_start(struct kvm_guest_s2_mapping *map
->  	return mapping->nested.start & ~S2_MMU_IDX_MASK;
->  }
->  
-> +static bool guest_s2_mapping_exists(struct kvm_s2_mmu *mmu,
-> +				    struct kvm_guest_s2_mapping *mapping)
-> +{
-> +	struct interval_tree_node *node;
-> +
+The 'gp-gpios' property is not document in ovti,ov5642.yaml.
 
-A local AI review spotted we can query just the starting point to avoid
-ranges that have a different start. So:
+As clarified by Gary Bisson, GPIO1_IO16 is connected via pin 33 of
+the J5 connector to pin 1 of the KLT JAL-OV5642 V2.0 camera module,
+which is the strobe signal.
 
-> +	for (node = interval_tree_iter_first(&mmu->guest_s2_mappings,
-> +					     mapping->nested.start,
-> +					     mapping->nested.last);
+Neither the driver nor the firmware supports the strobe signal.
 
-					     mapping->nested.start here
+Remove it to avoid the following dt-schema warning:
 
-> +	     node;
-> +	     node = interval_tree_iter_next(node, mapping->nested.start,
-> +					    mapping->nested.last)) {
+'gp-gpios' does not match any of the regexes: '^pinctrl-[0-9]+$'
 
-					    mapping->nested.start here
+Signed-off-by: Fabio Estevam <festevam@gmail.com>
+Acked-by: Gary Bisson <bisson.gary@gmail.com>
+---
+ arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi | 1 -
+ 1 file changed, 1 deletion(-)
 
-I think it is correct.
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
+index 308db8af7371..a94428e3c25f 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-sabrelite.dtsi
+@@ -366,7 +366,6 @@ ov5642: camera@42 {
+ 		reg = <0x42>;
+ 		reset-gpios = <&gpio1 8 GPIO_ACTIVE_LOW>;
+ 		powerdown-gpios = <&gpio1 6 GPIO_ACTIVE_HIGH>;
+-		gp-gpios = <&gpio1 16 GPIO_ACTIVE_HIGH>;
+ 		status = "disabled";
+ 
+ 		port {
+-- 
+2.43.0
 
-Thanks,
-Wei-Lin Chang
-
-> +		struct kvm_guest_s2_mapping *curr;
-> +
-> +		curr = container_of(node, struct kvm_guest_s2_mapping, nested);
-> +		if (curr->nested.start == mapping->nested.start &&
-> +		    curr->nested.last == mapping->nested.last &&
-> +		    curr->canonical.start == mapping->canonical.start &&
-> +		    curr->canonical.last == mapping->canonical.last)
-> +			return true;
-> +	}
-> +
-> +	return false;
-> +}
-> +
->  void kvm_record_guest_s2_mapping(struct kvm_s2_mmu *mmu, gpa_t canonical_ipa,
->  				 gpa_t nested_ipa, size_t map_size,
->  				 struct kvm_guest_s2_mapping *mapping)
-> @@ -924,6 +948,11 @@ void kvm_record_guest_s2_mapping(struct kvm_s2_mmu *mmu, gpa_t canonical_ipa,
->  	tag_s2_mapping_mmu(mapping, mmu);
->  
->  	guard(spinlock)(&kvm->arch.guest_s2_tracking_lock);
-> +	if (guest_s2_mapping_exists(mmu, mapping)) {
-> +		kfree(mapping);
-> +		return;
-> +	}
-> +
->  	interval_tree_insert(&mapping->nested, &mmu->guest_s2_mappings);
->  	interval_tree_insert(&mapping->canonical, &kvm->arch.mmu.guest_s2_mappings);
->  }
-> -- 
-> 2.56.1.911.g883d8bcb20-goog
-> 
 
