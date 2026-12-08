@@ -2,118 +2,160 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 075F3606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 17:42:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0E45606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 17:43:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rsZz8kz/;
-	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=Me2Sd5jo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CKpnsP/f;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JIwJJOTq;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LCsI2Flv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ovWTXAHErPMJnGZuJi7uVkYpzI9/gDHWAn4NwusFNOc=; b=rsZz8kz/cbcnZB
-	71FiJCRdZ+s91PzTVf6VuYxD7Ib/E8G6m4qPdoo6hdfVOoz02fJu1VwVhivu30y1z5u84S4fLGRG8
-	YKQhKarYG/AYIAJCrkUpuj3UEIhOCSUnRcNC9sbmz5rdFwbXlhwYDDkSARimolA/ZG7m+qk67RhQ0
-	xD2kDTxnuk11CQuOvL53KQpRbYtesJM4nAamgbI9Al2zrYWqFcUgjtTVHPXohGTdoQ9Xs1bZQTSIv
-	/p2Gq3q8cmAjlFtfezrQgzO1k8yRC8rcwBtXWVLlCVZf1bkxgNxp94WhRpkhdSmslxKIDQZmAWbUD
-	wY6no+9232OKhvDiilAw==;
+	List-Owner; bh=/BUupk/8+zwa/EiPZeY01pIbbq3++0wj5vJV5Op9fGg=; b=CKpnsP/f1Jlq/B
+	skamq65C0yBOIKFajrZaiz5o90DDYgLKP2bdxs3A5hjUbbWBD4Hq5A/FYbDNGt4He1tJ9w2dEN2tt
+	qUuJZj+BIfkbkkwEvQFQVmE6BAN8Tqud0T7loMRqZX+KH6oFlkXz2KYrGslqQ+fxAqYBrEviBeFny
+	4juB/Er+MEaImmydYZhvENtFM/PkvGdT5cRJWEAMyMQZrxvesytJcJd1yvSnziuTh+6BKTBFRROZ9
+	MEdiD9qzI1ZzbW1TMsVM2+Ej4vQqJ7ZmbH2yP/h/iYqmK3F/UCHP1dF7RkAnkTGejDlHhO0zMQH5r
+	nP9+W8CVzB+z0+0NNeUg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xazCx-00000009rPc-3X7T;
-	Tue, 08 Dec 2026 17:42:31 +0000
-Received: from mout.gmx.net ([212.227.15.15])
+	id 1xazED-00000009rgp-3UE5;
+	Tue, 08 Dec 2026 17:43:50 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xazCu-00000009rOg-2vtb
+	id 1xazDq-00000009raV-30wh
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 17:42:30 +0000
-DKIM2-Signature: i=1; m=1; t=1796751744;
- mf=PHdhaHJlbnN0QGdteC5uZXQ+;
- rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
- d=gmx.net;
- s=s31663417:rsa-sha256:RFrXNlYCajAl0Itg7KIOKUy31rBx
-   R397dS1JrfhchFb9Xel0XbqCV3VavkIFNEfMv8aeZ/JFVHGE959u3sD/5Y1SGrynBtVbvxaJFO0
-   itj24PLV5UN6V2ztkP2vP7Fmhd3yF02T+6Z7xBOhUXcF0o8Z7NElv2eXmatd98HET4f7ioMSIAA
-   Bjo99XSvQBnsuiCK03gssET09OndrMfGsRa0DoYK+S8BC25VdAmTAYRrgAnxMm/y41llFaN+YbZ
-   0dZa3q9+0IsXzTfIwMhiEHROHClRy3AI0X3xb0KwZVlSNyRNow2Cw5yAABxJuUnrs0RHbEstpNu
-   sbDx/mhAI5KnXg==;
-Message-Instance: m=1;
- h=sha256:
-   JkTC+WwGgpLlFmHZ8zllA2m9Nky7gDNOPjhmkHIAwSU=:
-   ovWTXAHErPMJnGZuJi7uVkYpzI9/gDHWAn4NwusFNOc=,
-  sha512:
-   1gzvF5XVLeeMQV03PP8D8zFsiqI4IlhVUgPmAmQUtehaMZXwICNl1UCTIHg7KOKEUCHE7PvVQTySuw1hCjVBog==:
-   tev+Asi9xrEP7X1ayraU8p0B6dJCO1lOcKWBpW735ftNImWwTRmTob7cGc0Q1XSwsMHIEh9Dg960t7r9iIyabg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
-	s=s31663417; t=1796751710; x=1797356510; i=wahrenst@gmx.net;
-	bh=ovWTXAHErPMJnGZuJi7uVkYpzI9/gDHWAn4NwusFNOc=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=Me2Sd5jo5sJcvA/ie6IXfrzQ5pBkEBh51hBkOq2DpLy7h4lVq0B1eefQGAq+zVXn
-	 kmkXqh7nXZdKJ22vOgHu1UUjD7U9Ftru2iQLasG0uHPIoT7wC0vka4MGQl4dOb4cI
-	 dpdLiP/Vli2tKneVWeNIQQObHpm05EgOqz6hDrebPY2QVh/hs9UPq3EKDqUhBuL24
-	 WCMACeFb1T7WvI6UvIW5WqsHFj+B1MyXIgmoyysT+MrN0zUC6BZczM/jjHMqzm8LT
-	 1EfJJnLFGLZG3sXC7p8h5JFWWjy+C5GAZ+XfqVIqSR24u2xg9tRpHoP2MEEYkDmiS
-	 +yBhpglGIEu+MlinLA==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1M2f5Z-1xaj0j230J-009Ow0; Tue, 08
- Dec 2026 18:41:50 +0100
-Message-ID: <6adde11d-1521-4733-9a7d-90a187fe8fe7@gmx.net>
-Date: Tue, 8 Dec 2026 18:41:48 +0100
+	Tue, 08 Dec 2026 17:43:42 +0000
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8HM3I02997799
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 8 Dec 2026 17:43:25 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	/BUupk/8+zwa/EiPZeY01pIbbq3++0wj5vJV5Op9fGg=; b=JIwJJOTqh8F6Zz/V
+	kGpiGoW28vyIoYRKEZmd7iAvXOo5esVvWn3nRb12xNTMyqBX30QVmzeqI4skpGoJ
+	JmT4SmF9/bg7TS+UghzJtwXd3C5OR1g8EWim0mA0k5tgN5pxq7+3D20tUSdaw3lL
+	21vQUFCbswXm6JFLE3xedXibTL6PrqqDBELwEPQ8bi+9qum9T37BG/MLZCbM5NND
+	IB3DcBqkrZqhWegrYiHRnxZL3b9Oz1F28uROX0uP/6+J6g5BrfW03q5LZwbdsfAf
+	ti2B3XV4PVf8aUsri4CYCzvGZjnnvOz1T4f5Frf8nITtVwq9hQAD/S/8TkAfwSeW
+	Md+0tQ==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee3et7uj-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 17:43:25 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b60de2726bso70642a91.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 09:43:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796751804; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TvbuWn+0Vf9dpHGGAeCkASQ+Y1KjnnV+xiMornEsTRT1j/hb8wRlIwNWIPujr1Bz29
+         dFTRDE8t1jRf1h/whlJtBbl2tnDmJoWDAPthZlJiqaXAR0Y7iuvyinjRtoNTivOmFEiZ
+         Aw4chV7MeHsGEwSzg3yw+zRJd/1KuB+ZgD8jRrHbuciF+efKmvIbyqIJEydcacwldLBV
+         kOWf/ViSdPTpbOAP7D0EaOrqaoGYBYmlP6yMZz+VyFKwUdh57jXQG9fbSF8hoWlfHzfu
+         zOYU2MsQeZcwsfVvXIVtB4aBkYQUr1Os9icWVf2tvjWl6TooErHPOAqZCu8dDicwv3fL
+         zdFw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=/BUupk/8+zwa/EiPZeY01pIbbq3++0wj5vJV5Op9fGg=;
+        fh=HcC/gvP3L0Ai7Pj5sUHGjEussLru+3DRllqm+NSOI68=;
+        b=kwsPgKVeccEbs3tjIQYwg0rkitCZU3uZUnP+PX5hcpLIYfWb+1gkfOH/aXFBt+liJb
+         YDgsktOJPieqIFS/TgMMlTZb9VKVeJqs5XcYNECHX1v1us6dyYJiNg54UMp+0oO+L+qs
+         jJro0t/1j7FpdNQdqxf0TBb2ZaAC8wkBfKDohz1y27TrlTef7NRsXVuUKFHdBz1/GEVV
+         2RFhKL88834gTZ+doqd0FKhLAKFPcbMTfjQUQjg6TX7VkM2y+OssSO0BDOVbXhIba7Cj
+         mUgU+eeMHcSb52YlF5HUmkibHtanDpOQ5LBlY+eiLknmBUyzYG77dl7a11PKy86n7vnJ
+         8UdQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796751804; x=1797356604; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/BUupk/8+zwa/EiPZeY01pIbbq3++0wj5vJV5Op9fGg=;
+        b=LCsI2FlvETUaSx3wKG0TuVUcyBsB94ljrsw+9kzPAoE6N3VlwLIikOW6XwiFH2LEdR
+         tnIx7NXMUdYrTw/Ug/p9Pxo3yA6BY+c71qW04yH+mzkee/a0FH6aKkGIS6MwfY49KWov
+         eN5e/4FGoRYAEDNJE0/Fgb8O9VjeBYNjy8xIMQQdB3gRzy/HjhLUJMXebsU3w9EJp2s+
+         9z2ckexJh+jb2IvQbUySrSUOurXKIMtOJoNAbka2ttBjoINj3kDB7D4qKSYniG6TGBcK
+         rx9WRY1UB7vlrewr9IgcMUGy1Sg8ABcwI/jRmKoMdhaDccAyLfpreFCD9tAuLYpxav2T
+         0WMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796751804; x=1797356604;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/BUupk/8+zwa/EiPZeY01pIbbq3++0wj5vJV5Op9fGg=;
+        b=BVmDXJ3O9OXGwTWgiq/kIESts7k551f162IbB0wsbzqy+DSIFXdBlveo27J3ebNR6e
+         ExpGinSz7Rgj42InhlR08BwgLil7zgpDUO5gTKwHcXY9oMJNAiTW34rf/WfrD49GfXPr
+         JzQxV4/8Oe7goePCNlsYq4zQJmiZ4L7xU/ljyK228XuvIndvIAJSIWH9wmcLVLG0WZUt
+         S2lr4hokEV9PtOENTlZugnkaZTXigp4sJKFeEuApb6rs/Vm0z+XADdNL0H30jRDkV19N
+         SWsobejgGRHo6vKkWkVOK+NXjfojFBtGAOL0kkjgNNvlODo5M5si2yFfbUomjmqCHTDu
+         JB5A==
+X-Forwarded-Encrypted: i=1; AL+hErGKeXarnUEXm9zpxNLbxXu5oOuztq8zDUDnBs7Od2aHQh3SD0WUGm63+QTlorev+5C5WvlR578I230MaRmrPuyk@lists.infradead.org
+X-Gm-Message-State: AB4q+uHVHXif6FjUWY1WVpUTlGmehdXhZtsd4zx8zObLKsg1QuP6z7L6
+	Wf/cmto0EcVPKsw0Sv3ocH7IFuTbiID6041tnEfdYgN0WiYA6GlZ/zpW52v9dWUOsnccD3jChky
+	rGdIJNUSpQaHIeVNRQe/hGeVNbKZnGmxAh8ttahh+ua0UjtpQBNMrNxusSdLH6zHGKjGxltp9Rj
+	NpfqdPMikv9ABOQtOuxEl0XSjo1z5uSezM+8cR4br9ITwVjC/aTVQZ
+X-Gm-Gg: AZFdTZeT7kGckikkoFb4p1ilEwY3vaAbuQxDYdB3PJ26kDnvb3iWbkuBiKdZlulg54a
+	KIJ+URs3C4iBv3FTV8RJPIel5AoUqf1nnXZ/8zjT4YQgQ/ew2rC+PmEICiZDt4Vkgky9+Z136Z+
+	rKf6r4BwXKrcvAFvCUWfuV3ELzexX/82n5XacIsHZpIbbtb7c44qfO2U6GSw==
+X-Received: by 2002:a17:90b:448c:b0:3b1:96fe:f5d2 with SMTP id 98e67ed59e1d1-3b86f527300mr299731a91.65.1796751804124;
+        Tue, 08 Dec 2026 09:43:24 -0800 (PST)
+X-Received: by 2002:a17:90b:448c:b0:3b1:96fe:f5d2 with SMTP id
+ 98e67ed59e1d1-3b86f527300mr299695a91.65.1796751803529; Tue, 08 Dec 2026
+ 09:43:23 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/4] ARM: dts: broadcom: bcm2711: Add DMA to spi0
-To: Florian Fainelli <florian.fainelli@broadcom.com>,
- =?UTF-8?B?S3J5xaF0b2YgxIxlcm7DvQ==?= <cleverline1mc@gmail.com>,
- Andrea della Porta <andrea.porta@suse.com>
-Cc: Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Ray Jui <ray.jui@broadcom.com>,
- Scott Branden <scott.branden@broadcom.com>,
- Kanak Shilledar <kanakshilledar111@protonmail.com>,
- Florian Fanelli <f.fainelli@gmail.com>,
- Conor Dooley <conor.dooley@microchip.com>, linux-spi@vger.kernel.org,
- devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, Miroslav Ondra <ondra@faster.cz>,
- =?UTF-8?B?TWF0b3XFoSBIw71ibA==?= <hyblmatous@gmail.com>
-References: <20261127-bcm2835-spi-dma-v1-0-8b134991ba2e@gmail.com>
- <20261127-bcm2835-spi-dma-v1-2-8b134991ba2e@gmail.com>
- <bb3deda6-372b-47d5-a43e-da3fc71bcdb4@gmx.net> <axbID6J0CGYS3urz@apocalypse>
- <30618e5c-4f6e-4f0e-a68a-46a4d786fad0@gmx.net>
- <8433c9b8-2631-40e4-8184-8dd3cdaa48f1@gmail.com>
- <1df0a0c8-4495-4b99-a699-7d4d31c25195@broadcom.com>
-Content-Language: en-US
-From: Stefan Wahren <wahrenst@gmx.net>
-Autocrypt: addr=wahrenst@gmx.net; keydata=
- xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
- IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
- NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
- JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
- TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
- f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
- V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
- aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
-In-Reply-To: <1df0a0c8-4495-4b99-a699-7d4d31c25195@broadcom.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+References: <20261203165132.455351-1-ulf.hansson@oss.qualcomm.com> <CACRMN=dfhsRqcyxgpHNr6ftS_-qRjE2=hWg0LU1AhotAUnktXg@mail.gmail.com>
+In-Reply-To: <CACRMN=dfhsRqcyxgpHNr6ftS_-qRjE2=hWg0LU1AhotAUnktXg@mail.gmail.com>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Tue, 8 Dec 2026 18:43:12 +0100
+X-Gm-Features: Aa3M54oJ0wMzpA-B0hYC5WgDTxtnTmaHx_-ZNgCr4r6u-TLGS7a7W5dW15LN4eE
+Message-ID: <CAPx+jO_ktCEunQsBNjMxEm17Up+upt983Fi-rgn+xQDL4afkag@mail.gmail.com>
+Subject: Re: [PATCH v2] driver core: Fix potential use-after-free for devs in
+ deferred_sync list
+To: Saravana Kannan <saravanak@kernel.org>
+Cc: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+        "Rafael J . Wysocki" <rafael@kernel.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:zp6Lzy5HVWEJEm9b9442DicE0LvpjJAlsx+3+2a4KNaWZdkD0ZC
- eidl7eIEgxwdxedS1fEW0SiTLbevZn8fYt2z4nuxC4fw24AOHcP4hZ1RYdiorixHRsn+HQB
- fbR7O4gAzKYe7G430bPAhcWu9c7imIDvXTEp62fG2VdzVY07dPK7m9RVFlj7yUD4Y0c2zj6
- KCIaQv+SwPazN/Y+Rz7lA==
-UI-OutboundReport: notjunk:1;M01:P0:uDv3vwXZORs=;DcCshu5SULs2Jhus3FMzKMjDLrI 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
+X-Proofpoint-GUID: 7hKUv2kvTprlwrNPxgbK-Q6ukaShcvKD
+X-Authority-Analysis: v=2.4 cv=QaTzLcbv c=1 sm=1 tr=0 ts=6b1841bd cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=ZpdpYltYx_vBUK5n70dp:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
+ a=fU2uJDA1RCCsL1ONBLcA:9 a=QEXdDO2ut3YA:10 a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA2MyBTYWx0ZWRfX/0hQ8phI+y7/
+ gLwSQcUmkSlR6Lx2Mnp5x/T93d+ogS8VxwuPQtcd270uJLRnlqbnAfyV/SxT6Xy2o6kNmhDjNkQ
+ GhdxL6Bbcu4uAO3jwulVRAimdW53w8s=
+X-Proofpoint-ORIG-GUID: 7hKUv2kvTprlwrNPxgbK-Q6ukaShcvKD
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA2MyBTYWx0ZWRfX6IGICbHyd0RI
+ CRkA1I1qdPlVOZUZjKo+pYMdVx4i7FC8Z3agDNdQAELJMruPVdKt7bvgOLhlgmO1yhyaZJ185U2
+ egQsWZ9R/gziCml0qJ1uWxVesf8cOdGR3daYHxDBWcjYnGtGOdAkpWSU1BxqmRKFg83+jOnv2xD
+ RNbWQSYsbUd0HMfT9ddFwL6VYUH1tBTvfq8lB3l+hFhNmul5xW17ph5fJYRiKbEugJkqTvL70dA
+ /yJZZNwNMR8WNMApoBZ0r1T269wOkeUDdQensrIgjr6w5yCAd2xOoBgsuxpxKXdpJmie4ujBbFK
+ D6GIC6VzWFMC4e+lWWxqlARaHtCbiruUVE/dEycAZ/hKWfAdpCDsunOSziMI5UDW3liFHwTTRQ7
+ e+9ZSQUuW/l802ThOijYSwhVrN3V9/Y+ycc4S3lRmrWPRDN6dX4hRDzHRn3fszevc32mVUc8KBD
+ JLng65bxnQcnHMoRAow==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_02,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 phishscore=0 bulkscore=0 suspectscore=0
+ priorityscore=1501 adultscore=0 clxscore=1015 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080063
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_094229_097032_3A09BFD1 
-X-CRM114-Status: GOOD (  18.82  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261208_094340_773734_7A2A5942 
+X-CRM114-Status: GOOD (  39.94  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,104 +166,227 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
-
-Am 08.12.26 um 18:13 schrieb Florian Fainelli:
-> On 12/7/26 23:55, Kry=C5=A1tof =C4=8Cern=C3=BD wrote:
->> Hi,
->>
->> Dne 07.12.2026 v 15:55 Stefan Wahren napsal(a):
->>> Am 07.12.26 um 15:51 schrieb Andrea della Porta:
->>>> Hi Kry=C5=A1tof, Stefan,
->>>>
->>>> On 20:43 Sun 29 Nov=C2=A0=C2=A0=C2=A0=C2=A0 , Stefan Wahren wrote:
->>>>> Am 27.11.26 um 16:21 schrieb Kry=C5=A1tof =C4=8Cern=C3=BD via B4 Rel=
-ay:
->>>>>> From: Kry=C5=A1tof =C4=8Cern=C3=BD <cleverline1mc@gmail.com>
->>>>>>
->>>>>> On BCM2835/6/7, spi0 gets its DMA channels from bcm2835-common.dtsi=
-,
->>>>>> where commit 3ce82be9ae3d ("ARM: dts: bcm283x: Move BCM2835/6/7=20
->>>>>> specific
->>>>>> to bcm2835-common.dtsi") moved them together with the DMA=20
->>>>>> controller.
->>>>>> Commit 7dbe8c62ceeb ("ARM: dts: Add minimal Raspberry Pi 4 support"=
-)
->>>>>> then added the BCM2711 DMA controller without any of its users,=20
->>>>>> so on
->>>>>> BCM2711 spi0 falls back to PIO and logs an error:
->>>>>>
->>>>>> =C2=A0=C2=A0=C2=A0 spi-bcm2835 fe204000.spi: error -ENODEV: no tx-d=
-ma=20
->>>>>> configuration found - not using dma mode
->>>>>>
->>>>>> The BCM2711 has the same legacy DMA engine and DREQ numbers, and th=
-e
->>>>>> /soc dma-ranges already limit spi0 to the lower 1 GiB that the=20
->>>>>> engine
->>>>>> can address. Add the same dmas as on BCM2835/6/7.
->>>>> Andrea della Porta is working on 40 bit DMA support [1], so I=20
->>>>> doubt this
->>>>> paragraph is correct from hardware perspective.
->>>> I think this is correct, we have two buses on BCM2711. SPI is on=20
->>>> the legacy
->>>> bus (/soc) where you can only use legacy DMA. Other high speed=20
->>>> peripherals
->>>> are on AXI4 bus (/scb) and can therefore uses DMA40.
->>>> Since this patch is only concerned with the SPI, everything is fine.
->>>>
->>>>>> On a Raspberry Pi 4 B, 64 KiB transfers at 31.25 MHz go from 26.8=
-=20
->>>>>> Mbit/s
->>>>>> with 11% of CPU0 left in PIO mode to 32.5 Mbit/s with CPU0 nearly=
-=20
->>>>>> idle.
->>>>>>
->>>>>> Fixes: 7dbe8c62ceeb ("ARM: dts: Add minimal Raspberry Pi 4 support"=
-)
->>>>> I don't think this is a bugfix.
->>>>>
->>>>> Full DMA support wasn't intended by this commit:
->>>>> "This adds minimal support for the new Raspberry Pi 4 without the=20
->>>>> fancy
->>>>> stuff like GENET, PCIe, xHCI, 40 bit DMA and V3D." [2]
->>>> Agreed, fixes tag shoudl be dropped, this patch is just addressing=20
->>>> a performance
->>>> bottleneck, not a functional one.
->>>>
->>>>> In general I think this change okay, even there is no 40 bit DMA=20
->>>>> support in
->>>>> Mainline yet.
->>>> Correct, this patch has nothing to do with DMA40, so:
->>>>
->>>> Acked-by: Andrea della Porta <andrea.porta@suse.com>
->>> Thanks for clarification, I agree with Andrea. Sorry I was confused=20
->>> by "BCM2711 has the same legacy DMA engine and DREQ numbers ..."
->>>
->>> Best regards
->>
->> Thanks both of you for the feedback. Unfortunately, I did not manage=20
->> to send a new version before Florian merged it into their tree.
->>
->> Is there anything I can do now or just keep it as is?
+On Fri, Dec 4, 2026 at 8:46=E2=80=AFAM Saravana Kannan <saravanak@kernel.or=
+g> wrote:
 >
-> You can send me an incremental patch and let me know whether you want=20
-> me to squash, fixup or replace the commit. Please try to do that in a=20
-> day or so since I need to submit the pull request very soon.
-I'm fine with current state with of the devicetree/next branch since the=
-=20
-fixes tag has been dropped for this patch.
-
-Thanks
+> On Thu, Dec 3, 2026 at 8:51=E2=80=AFAM Ulf Hansson <ulf.hansson@oss.qualc=
+omm.com> wrote:
+> >
+> > In case sync_state has been temporarily paused, a supplier device may b=
+e put
+> > on the deferred_sync list to be handled when sync_state is resumed. The
+> > device could be removed before that happens, which would lead to a
+> > use-after-free.
+> >
+> > Fix this by holding a reference to the device while it's on deferred_sy=
+nc
+> > list. Let's drop the reference when it's removed from the list in
+> > device_links_supplier_sync_state_resume() or from
+> > device_links_driver_cleanup().
+> >
+> > Now as dev->links.defer_sync is shared between deferred_sync and the
+> > transient lists used to call sync_state, the two cases can't easily be
+> > distinguished when deciding who owns the reference for the device. Let'=
+s
+> > therefore add a separate list node, links.sync_list, for the transient
+> > lists, so each node and its reference have a single owner.
+> >
+> > Note that, the put_device() calls are done outside device_links_lock to
+> > prevent a potential deadlock, in case it triggers the release path to r=
+un
+> > for the device.
+> >
+> > Fixes: fc5a251d0fd7 ("driver core: Add sync_state driver/bus callback")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+> > ---
+> >
+> > Changes in v2:
+> >         - Move the calls to put_device() outside of device_links_lock. =
+Sashiko.
 >
-> Thanks!
+> Can't we just delete the device from the deferred_sync list in
+> device_del()? Wouldn't that be a much simpler change?
+>
+> -Saravana
 
+Thanks for the suggestion, let me have another closer look in this
+regard to see if I can simplify things.
+
+I think there are some related problems with the transient sync_list
+as well, but in those cases I am more concerned about leaking device
+references instead of use-after-free.
+
+Kind regards
+Uffe
+
+>
+> >
+> > ---
+> >  drivers/base/core.c    | 44 ++++++++++++++++++++++++++++--------------
+> >  include/linux/device.h |  2 ++
+> >  2 files changed, 31 insertions(+), 15 deletions(-)
+> >
+> > diff --git a/drivers/base/core.c b/drivers/base/core.c
+> > index 44f79f427b6b..1c394714d6b1 100644
+> > --- a/drivers/base/core.c
+> > +++ b/drivers/base/core.c
+> > @@ -1219,11 +1219,11 @@ static void __device_links_queue_sync_state(str=
+uct device *dev,
+> >          */
+> >         dev_set_state_synced(dev);
+> >
+> > -       if (WARN_ON(!list_empty(&dev->links.defer_sync)))
+> > +       if (WARN_ON(!list_empty(&dev->links.sync_list)))
+> >                 return;
+> >
+> >         get_device(dev);
+> > -       list_add_tail(&dev->links.defer_sync, list);
+> > +       list_add_tail(&dev->links.sync_list, list);
+> >  }
+> >
+> >  /**
+> > @@ -1241,8 +1241,8 @@ static void device_links_flush_sync_list(struct l=
+ist_head *list,
+> >  {
+> >         struct device *dev, *tmp;
+> >
+> > -       list_for_each_entry_safe(dev, tmp, list, links.defer_sync) {
+> > -               list_del_init(&dev->links.defer_sync);
+> > +       list_for_each_entry_safe(dev, tmp, list, links.sync_list) {
+> > +               list_del_init(&dev->links.sync_list);
+> >
+> >                 if (dev !=3D dont_lock_dev)
+> >                         device_lock(dev);
+> > @@ -1265,7 +1265,7 @@ void device_links_supplier_sync_state_pause(void)
+> >
+> >  void device_links_supplier_sync_state_resume(void)
+> >  {
+> > -       struct device *dev, *tmp;
+> > +       struct device *dev;
+> >         LIST_HEAD(sync_list);
+> >
+> >         device_links_write_lock();
+> > @@ -1274,16 +1274,20 @@ void device_links_supplier_sync_state_resume(vo=
+id)
+> >                 goto out;
+> >         }
+> >         defer_sync_state_count--;
+> > -       if (defer_sync_state_count)
+> > -               goto out;
+> >
+> > -       list_for_each_entry_safe(dev, tmp, &deferred_sync, links.defer_=
+sync) {
+> > -               /*
+> > -                * Delete from deferred_sync list before queuing it to
+> > -                * sync_list because defer_sync is used for both lists.
+> > -                */
+> > +        /* Stop if sync_state got paused while unlocked. */
+> > +       while (!defer_sync_state_count) {
+> > +               dev =3D list_first_entry_or_null(&deferred_sync, struct=
+ device,
+> > +                                              links.defer_sync);
+> > +               if (!dev)
+> > +                       break;
+> > +
+> >                 list_del_init(&dev->links.defer_sync);
+> >                 __device_links_queue_sync_state(dev, &sync_list);
+> > +
+> > +               device_links_write_unlock();
+> > +               put_device(dev);
+> > +               device_links_write_lock();
+> >         }
+> >  out:
+> >         device_links_write_unlock();
+> > @@ -1300,8 +1304,10 @@ late_initcall(sync_state_resume_initcall);
+> >
+> >  static void __device_links_supplier_defer_sync(struct device *sup)
+> >  {
+> > -       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(su=
+p))
+> > +       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(su=
+p)) {
+> > +               get_device(sup);
+> >                 list_add_tail(&sup->links.defer_sync, &deferred_sync);
+> > +       }
+> >  }
+> >
+> >  static void device_link_drop_managed(struct device_link *link)
+> > @@ -1565,6 +1571,7 @@ void device_links_no_driver(struct device *dev)
+> >  void device_links_driver_cleanup(struct device *dev)
+> >  {
+> >         struct device_link *link, *ln;
+> > +       bool put =3D false;
+> >
+> >         device_links_write_lock();
+> >
+> > @@ -1587,10 +1594,16 @@ void device_links_driver_cleanup(struct device =
+*dev)
+> >                 WRITE_ONCE(link->status, DL_STATE_DORMANT);
+> >         }
+> >
+> > -       list_del_init(&dev->links.defer_sync);
+> > +       if (!list_empty(&dev->links.defer_sync)) {
+> > +               list_del_init(&dev->links.defer_sync);
+> > +               put =3D true;
+> > +       }
+> >         __device_links_no_driver(dev);
+> >
+> >         device_links_write_unlock();
+> > +
+> > +       if (put)
+> > +               put_device(dev);
+> >  }
+> >
+> >  /**
+> > @@ -1867,7 +1880,7 @@ static int fw_devlink_dev_sync_state(struct devic=
+e *dev, void *data)
+> >         dev_warn(sup, "Timed out. Forcing sync_state()\n");
+> >         dev_set_state_synced(sup);
+> >         get_device(sup);
+> > -       list_add_tail(&sup->links.defer_sync, data);
+> > +       list_add_tail(&sup->links.sync_list, data);
+> >
+> >         return 0;
+> >  }
+> > @@ -3249,6 +3262,7 @@ void device_initialize(struct device *dev)
+> >         INIT_LIST_HEAD(&dev->links.consumers);
+> >         INIT_LIST_HEAD(&dev->links.suppliers);
+> >         INIT_LIST_HEAD(&dev->links.defer_sync);
+> > +       INIT_LIST_HEAD(&dev->links.sync_list);
+> >         dev->links.status =3D DL_DEV_NO_DRIVER;
+> >         dev_assign_dma_coherent(dev, dma_default_coherent);
+> >         swiotlb_dev_init(dev);
+> > diff --git a/include/linux/device.h b/include/linux/device.h
+> > index 6b082c638d45..ba6879502b60 100644
+> > --- a/include/linux/device.h
+> > +++ b/include/linux/device.h
+> > @@ -485,12 +485,14 @@ enum device_removable {
+> >   * @suppliers: List of links to supplier devices.
+> >   * @consumers: List of links to consumer devices.
+> >   * @defer_sync: Hook to global list of devices that have deferred sync=
+_state.
+> > + * @sync_list: Hook to a transient list of devices queued for sync_sta=
+te.
+> >   * @status: Driver status information.
+> >   */
+> >  struct dev_links_info {
+> >         struct list_head suppliers;
+> >         struct list_head consumers;
+> >         struct list_head defer_sync;
+> > +       struct list_head sync_list;
+> >         enum dl_dev_state status;
+> >  };
+> >
+> > --
+> > 2.43.0
+> >
 
