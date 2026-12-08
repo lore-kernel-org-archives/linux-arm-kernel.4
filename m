@@ -2,119 +2,146 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA439606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 07:00:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F76C606A68A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 07:03:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YG4Vs/0y;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=YDIfBBEI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TOFA5WY3;
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=Ku9BePEE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=KYqgK6SZTz+Pe6w4d2zfw/Ox1mrO2pRrt+uveydmrLs=; b=YG4Vs/0yzv1oW1
-	Bk3kyRBWoP8blu8BpxONQcaX5UZzBRfzV8H7EColeslOaEBg1df8PQc/W9fegGGjyq/iTkBRk4wBK
-	c0WNoaZo0HUS3SKVekNeFz2d2dRXy5qJLTFYite1Po++3D6zNDCBCC+mlSUF4sM0gkSZe1y5hPApa
-	g6nGJam9X0L8an/CD4ZYh9wup4DyoarNCab6RAyxZV9ORinq+1N9B8hhXjRE3ZZIaIQcwdIvGSBgF
-	29SvAE0nK6HdEIOiQcDD4mILZOTrz+XDNGcQiMnsL9QV/JFfZ5NXD02HadqF11cm4G2BqCWV2mPvV
-	ceV7ooRfQXe/d+1fMWtQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=6eq9qXW/ny363+1PbHpNJOKpSck2odQNcy0pzGD86yU=; b=TOFA5WY3yapFzSTnattMYKbSFy
+	PPO8y6rxhMSeL9ZtU/aWdr+MKpXwWyNno5dT0iiANPP4SIazDnr6xhmTiIUwA0w+rS2TqnZ6PZD3m
+	6dOKWva1/mWl8X59ekqm71qeDv3gvYNu2EySpNuuOPbvBRJVubz7bccwZVllB2dF4ReSFuQEwl2Xg
+	N1eWNbUPyL2GMU9QOJHjaNLbtKR0u3KEtOzWcgHmf4/kNsHkeTk2/Zwm+WDEQFwlWA5wEjlQOT3q1
+	y4xcQloPDzqLLVy/pEP7pS+opMhEd5WOs5vemMpbmWYs47ffTULl+ztlkehfY3eX1jkS/6tJEBf/b
+	ghImuxcw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xapBu-00000008MKv-2IZ5;
-	Tue, 08 Dec 2026 07:00:46 +0000
-Received: from mail-qt1-x863.google.com ([2607:f8b0:4864:20::863])
+	id 1xapEH-00000008Md5-0RLn;
+	Tue, 08 Dec 2026 07:03:13 +0000
+Received: from mail-japaneastazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c405::7] helo=TYDPR03CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xapBj-00000008MHz-1h21
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 07:00:37 +0000
-Received: by mail-qt1-x863.google.com with SMTP id d75a77b69052e-5365f9a04c5so55789281cf.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 23:00:34 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796713234; x=1797318034;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KYqgK6SZTz+Pe6w4d2zfw/Ox1mrO2pRrt+uveydmrLs=;
-        b=H4s5WjDTEGhBXTpJ+fzC868mnS+kD3H3fsUMciew1EePdoq6CgeCboZn6feDSyF+2w
-         Ux1FmYm03V7v8NzeYUtyt5fP4WDjMaeqkefEYvpnXJoB/uipnXQakGQOksdp1A5fFQNK
-         VwCAE6cU7hi5tWqAeXVVca0apO5JbfwUWr77Kt86VQndQSBkv1+Je3AdIsHsReS39wDD
-         dYJokXYyiGohuPpxr9BjwM3CvgqaJ2hda27M2mIPTFBtZ52U5Yf3wlu47HkBiB8G782q
-         d0N8OJgVNQ+KoTEZqyFDStvtgeuLN2R2XULw55w+nqX/kicqfAgvN3bJLxA55mEPFrvB
-         g6cA==
-X-Forwarded-Encrypted: i=1; AL+hErFhJ5jNXQakuealjzyX/mPrZqO9nOwzmnS8IwnmAgBWJwtMcN+PD22pj81UwHOnOKr1uazZ3SJmU79lPdvsg6yx@lists.infradead.org
-X-Gm-Message-State: APuU4Z9d1xfndB4DxW4DummgKtWHr0jr3U9LxnKe7nRByfEzUOsw48X/
-	c2Ya7+EE6rUcvSyxhG3GPAmTPhvA7p3KX0VHxgJ659qOQRasiLj0OWDdyxE1qo39g/L0SGOr5mB
-	uP8TnZ2wy7PeNm5uZbTOHo/Dy52KNbIC8cMRA0UvuPS3uCOS742QwSeMqVOAr+DtQgYpMu76uE9
-	8dNDebMmgfPeT0UjHg6qJbmy4a6ws5MTN6vX9eJjhEY+FUkmogcyYiuumbhyqujFrXe9ogFstIr
-	pz5rJgCqRbuBjDXKzz/LFHJ64EzcyIzWW4vQCE=
-X-Gm-Gg: AZFdTZdU4NSHJZc/l4Y9ykSfgFFw58DsShApmWEgE/5dqsYeeFBFQUUoG9rbJpCKX/v
-	YMezfaMnWOO1BKg68qfVMEzCD6t371NxvIVWjKQ0PG+lEnjMUjFiRiXvvADHvgYSoDmIrSLytXp
-	m96w6APZfb6Zi2waJVjVGXu+oKZ2YQOt3vfwF+m4FblrONpYHfVLbmel0G31JzxMtPEESVFBDSn
-	Ek2AtqDDatv5av0w356hmD9mT/xeipZ3vslOXMBzX7y1410f/Amv/pb5EL08iKD9oGH53SoRT9r
-	mZJaUJUhVje2pxg0e1yXxXcaSgAv7XeRp849wZYF580XU20xPpwkc025QdKCoPsQK80ZmX+Gh47
-	bHeMy9A8DPv2wxgLVgE/ApwOG+GGPzLeavY90QH/dBS/FBYkKStj3WC9Kqtj+zRBDUrVKSS4BIq
-	az66uz9HtWqo7VakNgbxuMedg+V8YYFuXxjMsUpR2XSoc8
-X-Received: by 2002:a05:622a:c06:b0:55d:2ac6:29ab with SMTP id d75a77b69052e-55e38d7febcmr185279011cf.54.1796713233636;
-        Mon, 07 Dec 2026 23:00:33 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
-        by smtp-relay.gmail.com with ESMTPS id d75a77b69052e-55e3645e5besm877811cf.7.2026.12.07.23.00.32
-        for <linux-arm-kernel@lists.infradead.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 07 Dec 2026 23:00:33 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9308eafb465so970360185a.2
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 07 Dec 2026 23:00:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796713231; x=1797318031; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KYqgK6SZTz+Pe6w4d2zfw/Ox1mrO2pRrt+uveydmrLs=;
-        b=YDIfBBEIo/o44kCOA0Uwx9a9tTdTCFOzWe9Ud6xT9LvxPZIpwsXjx64Y/1XDuEDlZw
-         15L2c3+BF9QzMRG2opWaq54z6MddH3N5dWBH+Yalq4FLEdj/DfCVgAYs+rQoi40N5YwE
-         VljoDz07ROw0gdtSxR9X8P3szwlwwgSSd9Avk=
-X-Forwarded-Encrypted: i=1; AL+hErGTooQAsEAmvV87+G4Bz7GFBPp/LxXcOp0iwqEIHS7zdY9hf3VeXDSQIw71AsuFIQwvk2I0uFD5krSMNdtnzvGb@lists.infradead.org
-X-Received: by 2002:a05:620a:2610:b0:949:402b:f1b3 with SMTP id af79cd13be357-94a82f18f2amr1827188785a.70.1796713231370;
-        Mon, 07 Dec 2026 23:00:31 -0800 (PST)
-X-Received: by 2002:a05:620a:2610:b0:949:402b:f1b3 with SMTP id af79cd13be357-94a82f18f2amr1827182385a.70.1796713230734;
-        Mon, 07 Dec 2026 23:00:30 -0800 (PST)
-Received: from vmware (c-73-71-201-56.hsd1.ca.comcast.net. [73.71.201.56])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04e24efsm108428446d6.6.2026.12.07.23.00.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 23:00:29 -0800 (PST)
-From: Jerrin Shaji George <jerrin.shaji-george@broadcom.com>
-To: gregkh@linuxfoundation.org,
-	arnd@arndb.de,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>
-Cc: Cyprien Laplace <cyprien.laplace@broadcom.com>,
-	Keerthana K <keerthana.kalyanasundaram@broadcom.com>,
-	Jerrin Shaji George <jerrin.shaji-george@broadcom.com>,
-	Ajay Kaher <ajay.kaher@broadcom.com>,
-	Alexey Makhalov <alexey.makhalov@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	linux-kernel@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v2 1/2] arm64: Add VMware hypervisor detection and I/O port helpers
-Date: Tue,  8 Dec 2026 07:00:12 +0000
-Message-ID: <20261208070013.24933-2-jerrin.shaji-george@broadcom.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208070013.24933-1-jerrin.shaji-george@broadcom.com>
-References: <20261208070013.24933-1-jerrin.shaji-george@broadcom.com>
+	id 1xapEC-00000008Mbv-1w7Y;
+	Tue, 08 Dec 2026 07:03:11 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=G4UsAs8IxAdzrLHjC7LfmfuOMFCGa6Z6RMrMsCnakZOSgvM6vY0wgP15stqajN7oYeF52yI71/t/BbAtVNP4Z+Byc6qsuBoCv1G6HViF1///7SFTWTvy0AG8QGdEs50/T7XcZVQCYJX7qp1X6jLvWU7+TucDaz5OabDEySwAbhHSizZ5rDX2D7p3FgFLpzMrx2ng2aVkH6YmZSz53X9qcUdcinuNVGFIO5WxgDmvJyWEfer9nN8oOZAqhmAU3bd2GBD6oXZPc5Ul7mco1e5ILu5DQaVeQ7p5cOYHgfECXQAx6YT8tFH8Kh5jlLRAi4HSSggRozKzz87/c2vB2z44qw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6eq9qXW/ny363+1PbHpNJOKpSck2odQNcy0pzGD86yU=;
+ b=OiRN54b+4kXZ6gOlq+0+eVvktxprm6AclW3MdRfpBmIXJ1GzoF4vGZtgb77ND+rpcTM06hxfbzwAhKZ3NeozeNlvqfjNztNj6SHgwSKW0v4uswfj9QFZATYkSPnHNV4Kmkcc/4bfnFiRl0ou2slyryT9fRq74RuhobIL24XvHiO7J277B3uak23/ETMLVNbdTo2gfLBHBC9K/BdYCKA7/xChFzWb3iH5TdliXOdnIS3+TDo4enpMAJQyXB6T8xkU4sOS2dg5OL38bDm812YHr49w1CW/KqsDmIVmc+DNy9m+lcTFNYpLphXEAbwaKnwm6BBerdOs2DoRG8pS7qo8bQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6eq9qXW/ny363+1PbHpNJOKpSck2odQNcy0pzGD86yU=;
+ b=Ku9BePEEajFqa/cMWR/2xI28Rt5MUZkqz58dNcfWDXPJTYptE98MzVfvUSu0W8EE0istTDQ4oLTnR+vfxlQwFFeW7ZGTIvJNfMVaJ7rC3tSz6cXCFNOC6WduoondBSXwPBL7ufT/6nTY3mdbUXuMG3zdn/WNV7rIO8HVM7WhBUchn98LmVg0wekjwKfeC+37vHhsSq3PqZWc757E2upmyBM8bdiSftQFMd9jRdNWrznZq/4x6+CaJmIFl2ztGpZMkLPk8uVhXeo4d8E/TJcgIZQPVeC5A23JR9dif/wTJ4kCZyqwAbjY/drZzl8dsW83Lnzc7OxrAcxF+y2zAxabHQ==
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
+ by SG2PR03MB7278.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
+ 07:02:58 +0000
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506%3]) with mapi id 15.21.0662.012; Tue, 8 Dec 2026
+ 07:02:58 +0000
+Message-ID: <4959a6de-69c8-46d3-b040-e86f1e035298@amlogic.com>
+Date: Tue, 8 Dec 2026 15:02:55 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC RFT v3 07/13] clk: meson: gxbb: Model the PLL
+ pre-divider as a divider clock
+To: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Carlo Caione <ccaione@baylibre.com>,
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org
+References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
+ <20261201-meson_refactor_n-v3-7-f85a4460fd80@amlogic.com>
+ <179631186464.3767986.16469582315273042322.b4-review@b4>
+From: Jian Hu <jian.hu@amlogic.com>
+In-Reply-To: <179631186464.3767986.16469582315273042322.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SI1PR02CA0046.apcprd02.prod.outlook.com
+ (2603:1096:4:1f5::14) To KL1PR03MB7149.apcprd03.prod.outlook.com
+ (2603:1096:820:ca::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|SG2PR03MB7278:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 0f6e101f-5825-4dae-b908-e8552aed97b4
+request-id: 8c73fa02-eb81-423d-299b-08df54f94a70
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|7416014|376014|366016|22082099003|18002099003|10067099003|261028144727099003|56012099006|261026121527099003|261021121427099003|261026140227099003|261102123227099003|261022105027099003|261022075727099003|261021123027099003|261009223027099003|4143699003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info: 4bS8NcR4bhW497vzzUXEut+u9IHb+iLxT7iV8dgnkCsfWe5F2O7uAJI1nW+bS0mS2A0v6Ni+nXOe5pooDwoP0z4zClcFnp9f9esQmBS/FCBRW/vr2nQZSQp8r95UyZdb8weVmgnraODQFb21lYnzfAWFMgQNUYh42aRiDhIgL4qA6K3LSW/wuCTfO9NaQOR1I1r3jc+nvxKFbR8iyC0PeA+xLmpzlfA6GLfD2sEh4Fn8KOhw96nItwZVUp+Eze6ieetOqx4PxVPEH0YlMuZGmQ+9OwD61RJXnRIZMaYUBf1hI765FGvNDjfhs/rbPnw0F7l94gWRvYlGPtxrUF1eFJYtB1IW0r0Wo3n36vBVdYiJV/3DhOWvq8HRn/NCn8e6fmUtWEIepUM0/JZRP90CIGU943Q2AI0iKUVTQI8oYHyfnRhW2HoYdPjC3Z+mfnx0Eflps0RsilzUZnSC6GC5qe/1GjNvpAUgAGs1Jz2h9LLYS9SObcj7Yulfs2KjTSI5ZiwwghWUQ+z7UKxlgknNnuLLyHSjRG8nCLj8Hoq7nQ+YXKon5IhPxRS2jdxoo7gUhfCDG/3xrPezDppJGDHsTfOdmPA13E0WXs/mUvoIGIpqf0fQ0BDc8UalUbGFwvmMxtZK6R+mRrmGplSxKz+adhbGqpE5X9ln+XnkjofHFUU=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(366016)(22082099003)(18002099003)(10067099003)(261028144727099003)(56012099006)(261026121527099003)(261021121427099003)(261026140227099003)(261102123227099003)(261022105027099003)(261022075727099003)(261021123027099003)(261009223027099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bVhXM3ZZTGU5TWw3ZlY5RUhIUjZSTTRNZGpKaFlEMm9VT3lYcDN2NndBSW8x?=
+ =?utf-8?B?Y0t0VUhhTTRDREpvVHROTFRndkEyT1krcERoMXI1YkNNWGRDQmJzY25DYW4r?=
+ =?utf-8?B?dWhFdEQ4dlFpT3dVcStVMEpBWWNZRmJlTGltYURCTXR6UjhDUks5WERyNzJq?=
+ =?utf-8?B?aTdqYTZXeG0rTE9iem5UQ2txdExiUWQzOVNPTGxTWVdKbG1VNTlPMm1jcjE2?=
+ =?utf-8?B?VVA3OFc3S2lQdG9EeE56dklYaDhVK3FmNG5GWjNkdVhSOFF4YzYzZHJjZ3lO?=
+ =?utf-8?B?a2pqbjhpYzlVUnZWbDNzNEhpaTNzOFltSWVFa04rczlzdkNqT2NmTEJWRFpF?=
+ =?utf-8?B?ZEJmUEFMMlhjRWlmdzJqZjM5QldxZnJHTlo5Tkc3MWhGMFE2SGcycitQOERQ?=
+ =?utf-8?B?ZTdKMG1WdGtXRzVDVEpYNCt5MTRKNmw0U1JwRUtXOTNvWVFOdkFKMkpEQlUv?=
+ =?utf-8?B?WHBZK2ZtaDRpcURMakkzS2tXQmJreTZZM3hZS3BhaElOYWtDRzhidmEwc3Uz?=
+ =?utf-8?B?L1BmYkI3VG43NWVGbzZnK1VrdHpteFp2em5sWkZQRDk4a2w1NEdXamM4blk5?=
+ =?utf-8?B?UnBhUDdhZXlPRjhyRkJ2NG1sY1V3UURWcUE5UHYxeVBDVXErWGVnUTlmVXpj?=
+ =?utf-8?B?SjJ0a01oN1NwV1N6VEpTU0E4ZERHeXBhSW5FdXNpbGxSdk9NNEgwN2w5ZDN5?=
+ =?utf-8?B?VndtOTNoOERmTEZtenY0NnRVSFRCVWZKQ1NGdzF2SUFCOGk0QllrcmMrNGdC?=
+ =?utf-8?B?c2EvVU1aK3RTQ25PY0VJU3M2ZkgvcWVnS08zQ2NaL2pVUmROOXpnSk5zc2Z1?=
+ =?utf-8?B?Y0w2aDJjSitTdzVaNjhRU1hwTlJlckFQTjRmU2ZnYitCaGJ1dDlTeFR2Z2ly?=
+ =?utf-8?B?TmthL3huc0xtYVhWK3g4L1l5bFRCeDZjMXdBWGI3Y1ZvR3RPVTJBeDdoNHov?=
+ =?utf-8?B?cmV5R3kwSUdEcTNZQmZKcUVLRUpuVHpHWWpjK3k3RDBydXR6QjIwZnBBYVFD?=
+ =?utf-8?B?Uk1JTnZ5YWU5Lzg4T0YwSW5pUkYrdDNpcWpjZFVpVjNlTFZTKzBxZXZTWGpC?=
+ =?utf-8?B?cXJGeEZ4NzY1NGM3SlRvTGlwTWZSRFFPaTBTUElkUWlLdU4wZC9ObVZtWk1z?=
+ =?utf-8?B?YVYzZWRINFZaR0grY2p5Y0FtL3dJV2pIMHNpa1FSaUNlNlcvY0hsZmhuRVp3?=
+ =?utf-8?B?QVh6MFNIOWJuMzI3cXE3SWMzU2pXbld6a1orbnlnRzEzc2MzUGZtRlFZR2h3?=
+ =?utf-8?B?VkovWkc3ZGQzZFMrR1J4c1ByWFJCZUp1R3JYUFhWdjhBN3NDSlBnNUIzeURx?=
+ =?utf-8?B?cU1DL0orM2N0T3IwT1RoWVA3NUVkc0NJMTN0aXhXWGpGd0k5b3FnQWtkL3JN?=
+ =?utf-8?B?S3JPNE5ZZmJtYTVwb3ZobklvQStsenlEWEJwWTV0Y1dlS3luNlpISEVXc1lZ?=
+ =?utf-8?B?aVB6ek1SalpxS2FWekNYNll2MFV3TVVYMWJ2TEh6Mk9CRVhtd05VaHBKWmhB?=
+ =?utf-8?B?K1R4MkE0cTBLaWlNd00wbEZJQUJSUUpHZDZpVzB6TEhMSHQ1bUk1QmIrNUlQ?=
+ =?utf-8?B?Rm5oY2VMYzNqVkpHa3UwVW1hakdPSkh2UE9PUGlyUEs0WGExcnQ5UzMxQlZR?=
+ =?utf-8?B?SEg3NVRvWXhGT3llcUxYR2RKSC95WXltTm1YZUppMnN3NytxV0wzTm1HTWZH?=
+ =?utf-8?B?SjdzMUhybEJwaDl2QURVMEVuRmJJZGRTWGdwcE5Mc2crMFpEWVJ1SnNEd3Qz?=
+ =?utf-8?B?WkZBL2EwcGhCR3VLUGlqZ0g5K0VqWmxrQ0JqWWhWeHBDa2I3U0JsRHhSbVVr?=
+ =?utf-8?B?UnNMZG45OXZEVlVaT1cvMEkvS3hRMFRTSWg2MVVJU1ArakN3aW5YdFhuRWk1?=
+ =?utf-8?B?Q0ZVZ3V1WC96bGJudHNKRG5idnc1M0xHM2VpN0MwTjBGMmROcVh3aW1nRG80?=
+ =?utf-8?B?QTZ6eUpqcFN4MU1rSzdRNlFGQ0wxZGc2bHJnTmtQUitKQkdsSmJ3d3dZOW9T?=
+ =?utf-8?B?UlRHMFF5RmhudUVtTERKdzRmM01Va2V5UEtZVjhZSjhSbndCRGUyQ3Z1UC9S?=
+ =?utf-8?B?RnpoMGtoOVZRVWZHNXA4NHFScFpySkYvMGFQUGdZMmVhOStic29tQWwwMjlv?=
+ =?utf-8?B?V3VoakFldWRZbmtYUVVUN0VET2R4c3FTT0dnSFQyb2NxSmU3Z05BaitlMTds?=
+ =?utf-8?B?d3lQYmJ3Z3A5Z1lLVk9oRDZydXdWZ1pBYXNWQnBuVEtUcjdVWVdtYnVPYnky?=
+ =?utf-8?B?MWRGNlZaZzRjWFZlajRkZ2s2dzB6b0FQU0NucGVJNUJOMTJHRDB4VnVmcVk0?=
+ =?utf-8?B?VXlQTzVhZm1IUnBlTXhyMHh2MzIvUm9BS3dUTUJFNWxvUU9scnBiUT09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8c73fa02-eb81-423d-299b-08df54f94a70
+X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 07:02:58.4127
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: wC+30Pk+SlcR6LU+Pp3Zeb0DOkzEO2/Vou36E4ms+wjGhbImUbykNVFpct/QPmFwHh/F1ECpjkRDz0Lg2jVOWw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SG2PR03MB7278
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_230035_706772_005F1E36 
-X-CRM114-Status: GOOD (  20.51  )
-X-Spam-Score: -2.4 (--)
+X-CRM114-CacheID: sfid-20261207_230308_515015_A20A91EB 
+X-CRM114-Status: GOOD (  12.71  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -125,145 +152,66 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-24.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VMware's hypervisor lets arm64 guests use x86 I/O port interfaces by
-executing HVC #0x86. The guest places the x86 registers AX through BP
-in x0-x6 and describes the instruction to emulate in w7. This is not
-an SMCCC call: SMCCC uses HVC #0, and the hypervisor handles the two
-separately.
 
-Add arch/arm64/include/asm/vmware.h with:
+On 12/3/2026 11:31 PM, Jerome Brunet wrote:
+>> The pre-divider is currently described by a dedicated n parameter,
+>> although it is a plain divider between the input clock and the DCO.
+>>
+>> Model it as a regular divider clock and make it the parent of the DCO.
+>>
+>> The GP0 PLL table lists contiguous multipliers, describe it with a
+>> pll_mult_range instead of a table.
+>>
+>> Signed-off-by: Jian Hu <jian.hu@amlogic.com>
+>> ---
+>>   drivers/clk/meson/gxbb.c | 260 ++++++++++++++++++++++++++++-------------------
+>>   1 file changed, 158 insertions(+), 102 deletions(-)
+>>
+>> diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
+>> index 2d5128c0bf9e..b7350788b73e 100644
+>> --- a/drivers/clk/meson/gxbb.c
+>> +++ b/drivers/clk/meson/gxbb.c
+>> @@ -115,6 +115,29 @@
+>>   #define HHI_BT656_CLK_CNTL           0x3d4
+>>   #define HHI_SAR_CLK_CNTL             0x3d8
+>>
+>> +static struct clk_regmap gxbb_fixed_prediv = {
+>> +     .data = &(struct clk_regmap_div_data){
+>> +             .offset = HHI_MPLL_CNTL,
+>> +             .shift  = 9,
+>> +             .width  = 5,
+>> +             /*
+>> +              * CLK_DIVIDER_ONE_BASED: the register value is the divisor
+>> +              * itself, so a value of 3 gives a divisor of 3.
+>> +              * The hardware design sets the division factor of this prescaler
+>> +              * to 3 to produce a 2G output.
+>> +              */
+> Again paraphrasing doc.
 
- - the definitions needed to build the w7 value,
- - vmware_x86_inl(), which asks the hypervisor to emulate a 32-bit IN
-   with the port number in DX,
- - vmware_hypervisor_detected(), which checks the ACPI FADT Hypervisor
-   Vendor Identity field (ACPI 6.0+). VMware's arm64 firmware sets it
-   to "VMware", the same way arm64 Hyper-V identifies itself.
 
-These will be used by the VMware balloon driver.
+Ok, I will remove the first half of the sentence and update the comment to
 
-Based on the VMware Photon OS arm64 patches by Cyprien Laplace and
-Keerthana K.
 
-Link: https://github.com/vmware/photon/blob/5.0/SPECS/92/linux/aarch64/0004-arm64-kmsg-dumper-for-VMware-hypervisor.patch
-Co-developed-by: Keerthana K <keerthana.kalyanasundaram@broadcom.com>
-Signed-off-by: Keerthana K <keerthana.kalyanasundaram@broadcom.com>
-Signed-off-by: Jerrin Shaji George <jerrin.shaji-george@broadcom.com>
----
- MAINTAINERS                     |  1 +
- arch/arm64/include/asm/vmware.h | 82 +++++++++++++++++++++++++++++++++
- 2 files changed, 83 insertions(+)
- create mode 100644 arch/arm64/include/asm/vmware.h
+         /*
+          * The GXBB and GXL fixed PLLs share this clock, but the
+          * pre-divider is fixed differently on each SoC:
+          *  - GXBB: divide by 4, 6 MHz input, 2.55 GHz output
+          *  - GXL:  divide by 3, 8 MHz input, 2 GHz output
+          */
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 44540a1eb2b8..055ac1a3229d 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -29966,6 +29966,7 @@ L:	virtualization@lists.linux.dev
- L:	x86@kernel.org
- S:	Supported
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git x86/vmware
-+F:	arch/arm64/include/asm/vmware.h
- F:	arch/x86/include/asm/vmware.h
- F:	arch/x86/kernel/cpu/vmware.c
- 
-diff --git a/arch/arm64/include/asm/vmware.h b/arch/arm64/include/asm/vmware.h
-new file mode 100644
-index 000000000000..202f822c1b4a
---- /dev/null
-+++ b/arch/arm64/include/asm/vmware.h
-@@ -0,0 +1,82 @@
-+/* SPDX-License-Identifier: GPL-2.0 OR MIT */
-+/*
-+ * Copyright (C) 2021, VMware, Inc.
-+ */
-+#ifndef _ASM_ARM64_VMWARE_H
-+#define _ASM_ARM64_VMWARE_H
-+
-+#include <linux/acpi.h>
-+#include <linux/bits.h>
-+#include <linux/string.h>
-+#include <linux/types.h>
-+
-+/*
-+ * VMware virtualizes x86 I/O port instructions on arm64 using HVC #0x86.
-+ * Registers x0 through x6 correspond to x86 AX, BX, CX, DX, SI, DI and BP.
-+ * Register w7 describes the I/O instruction to emulate.
-+ */
-+#define X86_IO_MAGIC		0x86
-+
-+/* Transfer size in w7[1:0]: 0 = byte, 1 = word, 2 = doubleword. */
-+#define X86_IO_W7_SIZE_SHIFT	0
-+
-+/* Read from the port (IN), rather than write to it (OUT). */
-+#define X86_IO_W7_DIR		BIT(2)
-+
-+/* Use the port number in DX (w3), rather than an immediate port number. */
-+#define X86_IO_W7_WITH		BIT(3)
-+
-+/* x86 general purpose registers passed to and returned by the hypervisor. */
-+struct vmware_x86_regs {
-+	u64 ax, bx, cx, dx, si, di, bp;
-+};
-+
-+/*
-+ * Ask the hypervisor to emulate "inl (%dx), %eax". The port number is in
-+ * regs->dx. All registers are passed in and updated with the values
-+ * returned by the hypervisor.
-+ */
-+static inline void vmware_x86_inl(struct vmware_x86_regs *regs)
-+{
-+	register u64 x0 asm("x0") = regs->ax;
-+	register u64 x1 asm("x1") = regs->bx;
-+	register u64 x2 asm("x2") = regs->cx;
-+	register u64 x3 asm("x3") = regs->dx;
-+	register u64 x4 asm("x4") = regs->si;
-+	register u64 x5 asm("x5") = regs->di;
-+	register u64 x6 asm("x6") = regs->bp;
-+	register u32 w7 asm("w7") = X86_IO_W7_WITH | X86_IO_W7_DIR |
-+				  (2 << X86_IO_W7_SIZE_SHIFT);
-+
-+	asm volatile ("hvc %[magic]"
-+		: "+r" (x0), "+r" (x1), "+r" (x2), "+r" (x3),
-+		  "+r" (x4), "+r" (x5), "+r" (x6)
-+		: "r" (w7), [magic] "i" (X86_IO_MAGIC)
-+		: "cc", "memory");
-+
-+	regs->ax = x0;
-+	regs->bx = x1;
-+	regs->cx = x2;
-+	regs->dx = x3;
-+	regs->si = x4;
-+	regs->di = x5;
-+	regs->bp = x6;
-+}
-+
-+/*
-+ * VMware's arm64 firmware identifies the hypervisor in the ACPI FADT
-+ * Hypervisor Vendor Identity field (ACPI 6.0+) as "VMware".
-+ */
-+static inline bool vmware_hypervisor_detected(void)
-+{
-+#ifdef CONFIG_ACPI
-+	if (acpi_disabled || acpi_gbl_FADT.header.revision < 6)
-+		return false;
-+
-+	return !strncmp((char *)&acpi_gbl_FADT.hypervisor_id, "VMware", 8);
-+#else
-+	return false;
-+#endif
-+}
-+
-+#endif /* _ASM_ARM64_VMWARE_H */
--- 
-2.52.0
+> --
+> Jerome
+
+--
+
+Jian
 
 
