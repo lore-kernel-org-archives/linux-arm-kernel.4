@@ -2,142 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86521606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 16:48:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED563606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 16:49:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uhj7aRx9;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ws0Jelzk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=voyVzcg4;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=S/xXr+IA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=8ra4+zon1DDU7B29u1UVUaVOrL8hjbHcuzyysnU4iT0=; b=uhj7aRx96NucbHpx0oZ2esiNQn
-	wa/gQ0G3yQpJekZbgdOYy/FKDEDLEOdNxplsaIKMw8rKNjGgHz9/onttHqQhw6Qjr76ZA8MwupoqI
-	sZQr8dCqM3f12u1fpofLl5/JM28yM6+lAqDiDQyDONes/UvESWCecJSbsyYV7+EMF4To1ivuwa9jk
-	kjzUtncHuc/phvnRINSljxTu0gPn8NWSprLIKBPrDdYZo33MD7GFTIM7er68llUxHjxqTTRE7Fxz3
-	XBg5YubEXogSspOF/5zfSlgIL7OdxsZZMN8Hs5yl/OuD1v6MHCIlCH7QMeNo+boTGame9U2Go0QAf
-	uR+cT6eA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From
+	:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=MjcAEnSVQJ2BcsBsyddHMqOhmMNwSObfx0jShSDkNDI=; b=voyVzcg4MTuwYL
+	KCdHrI8+j2Kq69gsdzXI+738q8DGel6FdXWMh/OgNHdQ69wiq5Q2+hi/bEhBj30fqCbjlQCyWz3Om
+	eQCKf7oWabWUYJM31T+kBnY4xkctaBZwAzqFydiCb46s73cZydziRQxSUuIEIuIECoDgnZqWpxbBl
+	/vp2UiSh2SM0vkRlUqZLhejJ6516aJflvUpMZPjEpys7U7JVhvyNgYb4cQ22CC7nyNKc2sFxvRNUe
+	/npJfxcYDqvrAwjH2hDhB6vyEocSVUmFxioIDXaKLIGWTwqAtCSlE2YK11PqIqu+8vTZr17tR51yh
+	tkJk35FIxqhd+OK9Ee6Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xayMl-00000009hMI-1alP;
-	Tue, 08 Dec 2026 16:48:35 +0000
-Received: from mail-westeuropeazon11010042.outbound.protection.outlook.com ([52.101.69.42] helo=AM0PR83CU005.outbound.protection.outlook.com)
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xayMZ-00000009hIF-2mvc
+	id 1xayNB-00000009hTR-34Ux;
+	Tue, 08 Dec 2026 16:49:01 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xayN9-00000009hSU-3NY7
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 16:48:33 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YL8ky7UbpdQ5SmjGzpyrxNd5+faQcdEruEmdypjakk4GO59oPtHX+TDZD0DmMSU6ywu2Pc9psrgAkVE6Bd0egMxjeMGfe4ph/UH58+5wXr/PqOW4o44IQSBBScaFRqHzUsTl8cQVLVu6Zn7KzIpJI+eBDWPx6psvYb+8eNAM1WU+D3idt8plpCCIGpas/b//ItnBix6RnNKwR40T9KnLrYouQW5rMYNkARTZO1nyW/Dw/hyNrCqmcHa9zTAnbRI5JHT1dnVe58/ntQbyNpCMaQJvxOcnN9AcffRMFOidSseSGvhb0hozX4cmUzDiDXbNnfM62Fzsq6dzS4qcQUUliw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8ra4+zon1DDU7B29u1UVUaVOrL8hjbHcuzyysnU4iT0=;
- b=QYygP4QH/gs9hljvuFW0IFlL0ppOoZK1jImfPfJP4Ge02631lRRxM+Pw/ZE8B9EamfLgGcMuRw9g/yED12kTNX3D/SyoQUUg1kejo+teRdRxmgu7DXZrbjJzyzFjV9iZa08wpRxFvb9rUl7pppl3XZve34UFTiUa3WzrSfYejuzTZbvilDSZzSQy7j4+WkjkPhyMdaKW5ZBVD5hWuIi+K4D47UalhCLDFG+MDxfSaEIKOMJOoQwfIqoFgvvFjEsY2kZ6nvxwIxC1NiC50LnkUrXT/rfMD1qk2xfOuhyxtOeIGG89jivh8We1RoDjEFZi9WHWnjP0uxqjBM7b4rsN5w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8ra4+zon1DDU7B29u1UVUaVOrL8hjbHcuzyysnU4iT0=;
- b=ws0Jelzkwh2VihFkh73Ud0gaVQJeXLW8bivePTfNx1p4p+xnLory4h7wOcHrLpVcLEhA32ABpvJLhp6xOD1jf06IKJisJP3d8xtetNvVFuV6SUuzK6ifNQvP9PW6WtEmGW/caRoPO3n6jVZbMptsbmiQ02VKt7Ku5TCuHG0Zp68D00TPdOqc3sIYq25Yf8HZGLkRnt8KejLiKQxkMEd9PQAKcYiEfEOfgsYCSs8tc3ueCe9Nw8+NIkS+d9r62zY1hu3GqfclG7KoYBayPjM3PiFzf2X+eV5Gl+BAaX5Tq7qCn+6HVxB1QlVcVCW0EU081O0HrTOIqoPwqhcCJh5E1w==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by DBAPR04MB7413.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
- 16:48:19 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 16:48:18 +0000
-Date: Tue, 8 Dec 2026 10:48:06 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Nas Chung <nas.chung@chipsnmedia.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>, linux-media@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	Fabio Estevam <festevam@gmail.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Ming Qian <ming.qian@oss.nxp.com>,
-	Marek Vasut <marek.vasut@mailbox.org>,
-	Jackson Lee <jackson.lee@chipsnmedia.com>,
-	lafley.kim@chipsnmedia.com
-Subject: Re: [PATCH v9 10/11] arm64: dts: imx95: Add video codec node
-Message-ID: <axg0xqk8Tkt_v9gu@SMW015318>
-References: <cover.1796632836.git.nas.chung@chipsnmedia.com>
- <de4ae69d795ebae649254e9778b52ed3860b358c.1796632836.git.nas.chung@chipsnmedia.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <de4ae69d795ebae649254e9778b52ed3860b358c.1796632836.git.nas.chung@chipsnmedia.com>
-X-ClientProxiedBy: PH8P222CA0006.NAMP222.PROD.OUTLOOK.COM
- (2603:10b6:510:2d7::22) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	Tue, 08 Dec 2026 16:49:01 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0734A1476;
+	Tue,  8 Dec 2026 08:48:56 -0800 (PST)
+Received: from [10.2.212.8] (e134344.arm.com [10.2.212.8])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7D3D43F86F;
+	Tue,  8 Dec 2026 08:48:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796748538; bh=UhUOmLtK/FC/0VfABTL1N8ZBFt06019rTGQU7IQed6s=;
+	h=Date:Subject:To:References:From:In-Reply-To:From;
+	b=S/xXr+IA67EV24OLJrZFh6lpLQBVuD00zsWPT5p2ZMXp3OKjyL9gTVgHQq7zgyL1R
+	 PcopyxaHtN0XuyjUx6aVsnWZPc5P4NLaWboV9ELATTn90iqVB7bPHPEOdVjm9TXvNl
+	 1jiNnfjCpAObUab70sPXvxWCFAJPjo1Kj4GEARJY=
+Message-ID: <b1caa332-958c-421d-8512-ade8a7698f8d@arm.com>
+Date: Tue, 8 Dec 2026 16:48:56 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DBAPR04MB7413:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 825f5f18-d712-4203-967c-4fbedb028df6
-request-id: 25093573-b883-4a1b-eba1-08df554b0fd9
-X-MS-Office365-Filtering-Correlation-Id: 25093573-b883-4a1b-eba1-08df554b0fd9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|19092799006|376014|7416014|23010399003|18002099003|22082099003|261102123227099003|10067099003|56012099006|261026140227099003|261022105027099003|261026121527099003|261028144727099003|261009223027099003|261021121427099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info: 9rjyhASuPkJDMfz5OzZrwdcdxmk4ETwungwryP+6RQjQbY+NhGDuE5dAz4VjyiFyo2ORJqHb2N92vTL6oj5xmFWZgX8X+ZKYFRD2atu0l5RwlaUIVZXsMnjyy8xvVPIGEVev9wU4YFhpcAzn/AVpdXMu8romx0mg766RbtYOSlh+GOQ5nFutLtopLfSIBk+Wf+1SUb/ylyCoYLdNYjiQgmbz36ilub3ScFy44us6iTXFSKjnXVBex71r5AiT4MFX0SNjScA/IIpGjdMwgDK5C1nCI+3UOxeXwLL5F0r9k2uDWzAnvN8OeyKgE2elRTRa3eX+3PowFP3GUQmSGmUiJYLS+K9MRy24YfjhNOegHgIMnxc9ogtjJjoACyXZ8Nb7ExNbmT4nX+rGG3OSms5PXI19y+kRg7vj34523zPj9BxLVOqZhNF7Mg/Sp2m0Y4Q9RAlT4zWQMoi6KVR5r+Z08qWA+OdIAFM84FCCv/uLmNOfCsWPjlvcAqStr2DdAZX1RWUy3jdcEd/JyJqrZQyCSUDzYrMGDbCX/FFyGDbpHhK//08dL0lIERMkTNMfHinbBRSbAMafHKR/1nAp49H7LRmvZ1YKnSRPd7qANNleF4exd28XjDnyxVCBRugZO5TLX19OpsOozah6M3AvntbksfsYEYTZ66aON4EAib62cFQ=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(19092799006)(376014)(7416014)(23010399003)(18002099003)(22082099003)(261102123227099003)(10067099003)(56012099006)(261026140227099003)(261022105027099003)(261026121527099003)(261028144727099003)(261009223027099003)(261021121427099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?5qW9H+5jFsA0LHOpA2MeaU+fhizDWZIiYWcmBu63KEv4+pZGsIMMS3PfnFh0?=
- =?us-ascii?Q?E3twqIWev6t8Dvaav+7aFQEEjRRgrK/C9nMK9b7fkDnPkVkoRqt3Rn9wvCr4?=
- =?us-ascii?Q?g5Ee4vP1VVEPQKky4m4LAA2KIII3HNhU5FroJxFDtgVR+SwpJI43ken9CR4k?=
- =?us-ascii?Q?cLfN8CIgZS9vNQ1ezSwCyACsi8D7PLI4HQ3Q+ruy7h4ofqIlYKNWhgP8HlHb?=
- =?us-ascii?Q?nYTCX8uT8UY6997gyJKtnQapyoJKG7NIHSJo+N2MjGfc4gjDMJSDFBe81wjJ?=
- =?us-ascii?Q?8IMIdlM4ymEuc8Ae+I66Txouby/x9pSqSxOyF4DE5uKJCpobmjJGl+l9gqB/?=
- =?us-ascii?Q?YVeBcFsdyx4b0dnEj3Di9GvrUinEd1EqCVJSRpI+xIUvqxaQaw+CTLu1IMzH?=
- =?us-ascii?Q?xkahAW2nB/LFuCTF2WCe6qnTvqF4pwAeWCmG99YTWoAJkVojRV1AZTzfGyVI?=
- =?us-ascii?Q?Vn2Zo1dELyraveUZs1FkiNkBm2bnz0JRB1GaUPu4XLSLtwJLQDH1vkxoODqz?=
- =?us-ascii?Q?OeuN1uczEMDPWQ7jgHOp0HywFZ6YJO6Rwara+Ar6shaA7pFg9Ok7Zk3OSLhW?=
- =?us-ascii?Q?ic7ipkkkKn9vMkunzu/lcqt4wF97dwNG2IlVCzv9Q4kQATCow6VF2Yg0t7/F?=
- =?us-ascii?Q?bxww5CO9YZXXT9s3c7uZ6AR2dVtYcHbHPvJakwNsNRjac8bot7H22fw1Jkdl?=
- =?us-ascii?Q?W6xZcw2Bi7lFcc3sYI4tMAonTrCJi1zYIDlzxeJiDIVA2rk1tOZLZ3BkhnJJ?=
- =?us-ascii?Q?yenS5KiDvIOCiJvgJdLjQJ08nmwLEH59FLCR59eT/X2PFQxVOig+PUVHvrAW?=
- =?us-ascii?Q?b9/8312i+fhlso4juxQDFx10sdzMT+Bgs/qrHvrWgnVFngP2mH3ZKZjj59HR?=
- =?us-ascii?Q?W2Iu5f0QHK/jWnRZ7aR/Eu12B/rKqidWaezyzprnI5wRRtHPHI4zSIW8twhP?=
- =?us-ascii?Q?iJeuNen8onkDe0M1xujnQknEPxxY1n9r5sX6O7eCdX3tiDbrnQk/7I6lKPJA?=
- =?us-ascii?Q?IisWgsYdTRphSJrkS2ICU4yRo0vCmIiIwTdEozQ45dtcUv2n2BN637eCI9oe?=
- =?us-ascii?Q?J0KIg2W2kjeIDzaT4Ios9uHvMEbtvFJMw7+1lUlV+8CwPRcOVlVU7NUZxqW0?=
- =?us-ascii?Q?QnlxJZVv2djLUjb3PLNisstnq3D2fjRAXkjsdbOkuy7kgBsUs8uMjASUI04C?=
- =?us-ascii?Q?79/nCyKEodTpvfDFuPquSQo15yy6m354IidugeMpEJRekLSJgcuWAdKB+sEw?=
- =?us-ascii?Q?Q7BAg0OzO5wu34sBxCMMo0jVARIgSPR+oFjlCjTdMmrERlUEax00UK22rCVs?=
- =?us-ascii?Q?xYxgnaRocUnpIM0ePa2kpp3Peh0teqAIZUGqlYeTAxZigLwAXu3SNU/dEzlr?=
- =?us-ascii?Q?uDDdsEuf1bMUcaqH0UGQ1bFXS+NxLODQb5fFRF4p8oA/fo6Ir/ga+26ARtAH?=
- =?us-ascii?Q?DfFGtRVeKmX1dM42mnRkGqrk6LhiROw9nI4lngdLDdmVGVovmpYzMDL1ol7E?=
- =?us-ascii?Q?p6gSH3aYJQsQPdWS8d6KuTHSEK0Nqay2qyuAXG6N6NrWNw9+2bmgut7bSdMT?=
- =?us-ascii?Q?YlxoANzN9DMY78wlwTygrt6GBALnl7ArlrPoAVeNxIbyaYBMgZjgq6VwnJbU?=
- =?us-ascii?Q?ob7G5tvvHl4HdtvIBoVfe4PFOakMDNgPCrRzL9176bfEJYmZ+442v5Ze00Rh?=
- =?us-ascii?Q?P58rxPASnBU6VVz6ppAwmLtonGuGWotizC9fF1dzha57d1VZVXcLIBTAoZVh?=
- =?us-ascii?Q?yA3eNnYhSVED3iD5k/m0rlbvOJgveu+V8wUlE6fPUs+b+E5iv3Zd?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 25093573-b883-4a1b-eba1-08df554b0fd9
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 16:48:18.8963
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: rd84cb0Oe/bfu0IbZoOt0/fIlLHD+PTUjSRsElaW5FpLfdvl7ThJ4Bzd2HEjwFIJeBT40hloE02a70K82eVH8Kvc0n66oe4+krjYPFc5T+iWntlPdrTwU8m1r1b98I4L
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBAPR04MB7413
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] arm_mpam: resctrl: Use the domain's counter ID
+To: Jinjie Ruan <ruanjinjie@huawei.com>, james.morse@arm.com,
+ reinette.chatre@intel.com, fenghuay@nvidia.com, jic23@kernel.org,
+ will@kernel.org, tan.shaopeng@jp.fujitsu.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261124074552.1701376-1-ruanjinjie@huawei.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <20261124074552.1701376-1-ruanjinjie@huawei.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_084827_698985_D15A7791 
-X-CRM114-Status: GOOD (  12.83  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261208_084859_925159_7983F799 
+X-CRM114-Status: GOOD (  17.45  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -148,77 +70,71 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 09:43:22AM +0900, Nas Chung wrote:
-> Add the Chips&Media Wave633 video codec node. It has a control region
-> and four interface regions, each with its own interrupt. Keep it
-> disabled; boards enable it and provide the reserved memory for the
-> firmware code.
->
-> Signed-off-by: Nas Chung <nas.chung@chipsnmedia.com>
-> ---
+Hi Jinjie,
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+On 24/11/2026 07:45, Jinjie Ruan wrote:
+> resctrl assigns MBM counters per domain: mbm_L3_assignments takes a
+> domain ID, a group can have a counter in one domain and none in
+> another, and resctrl_arch_cntr_read() and resctrl_arch_reset_cntr()
+> are given the counter to use.
+> 
+> The driver ignores that counter and looks the monitor up in
+> mbwu_idx_to_mon[], indexed by CLOSID and RMID.
+> resctrl_arch_config_cntr() fills that array without looking at the
+> domain, so each group has one monitor for the whole resource.
+> Whichever assignment is written last selects the monitor the group
+> reads in every domain.
+> 
+> For example, with the counter ID each group uses for mbm_total_bytes
+> on each domain and "_" for none:
+> 
+>                                 domain 0         domain 1
+>   mount, mkdir g1               default=0 g1=1   default=0 g1=1
+>   unassign both on domain 1     default=0 g1=1   default=_ g1=_
+>   assign g1 on domain 1         default=0 g1=1   default=_ g1=0
+> 
+> g1 is assigned the lowest free counter on domain 1, counter 0. That
+> assignment is the last one written for g1, so it selects the monitor
+> g1 reads in every domain. On domain 0, g1 uses counter 1, but reads
+> the monitor of counter 0:
+> 
+>                       counter whose monitor is read on domain 0
+>                       default      g1
+>   expected            0            1
+>   actual              0            0
+> 
+> That is the default group's monitor.
+> 
+> Translate the counter ID with assigned_counters[], which maps a counter
+> ID to a monitor of the class and is valid in every domain.
+> 
+> mbwu_idx_to_mon[] is left alone: resctrl_arch_config_cntr() still fills
+> it, but the read and reset paths no longer consult it, and a future
+> default mbm_assign_mode may use the array, so removing it can be
+> considered separately. Unassigning a counter now resets its monitor,
+> where before the lookup made the reset a no-op; the monitor is reset
+> again when the counter is next assigned.
+> 
+> Fixes: a5ff6ef2d73e ("arm_mpam: resctrl: Add resctrl_arch_cntr_read() & resctrl_arch_reset_cntr()")
+> Suggested-by: Ben Horgan <ben.horgan@arm.com>
+> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> Cc: <stable@vger.kernel.org>
 
->  arch/arm64/boot/dts/freescale/imx95.dtsi | 37 ++++++++++++++++++++++++
->  1 file changed, 37 insertions(+)
->
-> diff --git a/arch/arm64/boot/dts/freescale/imx95.dtsi b/arch/arm64/boot/dts/freescale/imx95.dtsi
-> index d20c2498b9aa..b6323e527ab7 100644
-> --- a/arch/arm64/boot/dts/freescale/imx95.dtsi
-> +++ b/arch/arm64/boot/dts/freescale/imx95.dtsi
-> @@ -2139,6 +2139,43 @@ vpu_blk_ctrl: clock-controller@4c410000 {
->  			assigned-clock-rates = <133333333>, <667000000>, <500000000>;
->  		};
->
-> +		vpu: video-codec@4c4c0000 {
-> +			compatible = "nxp,imx95-vpu";
-> +			reg = <0x0 0x4c4c0000 0x0 0x10000>;
-> +			clocks = <&scmi_clk IMX95_CLK_VPU>,
-> +				 <&vpu_blk_ctrl IMX95_CLK_VPUBLK_WAVE>;
-> +			clock-names = "core", "vpublk";
-> +			power-domains = <&scmi_devpd IMX95_PD_VPU>,
-> +					<&scmi_perf IMX95_PERF_VPU>;
-> +			power-domain-names = "vpu", "perf";
-> +			sram = <&sram1>;
-> +			#cooling-cells = <2>;
-> +			#address-cells = <2>;
-> +			#size-cells = <2>;
-> +			ranges;
-> +			status = "disabled";
-> +
-> +			interface@4c480000 {
-> +				reg = <0x0 0x4c480000 0x0 0x10000>;
-> +				interrupts = <GIC_SPI 299 IRQ_TYPE_LEVEL_HIGH>;
-> +			};
-> +
-> +			interface@4c490000 {
-> +				reg = <0x0 0x4c490000 0x0 0x10000>;
-> +				interrupts = <GIC_SPI 300 IRQ_TYPE_LEVEL_HIGH>;
-> +			};
-> +
-> +			interface@4c4a0000 {
-> +				reg = <0x0 0x4c4a0000 0x0 0x10000>;
-> +				interrupts = <GIC_SPI 301 IRQ_TYPE_LEVEL_HIGH>;
-> +			};
-> +
-> +			interface@4c4b0000 {
-> +				reg = <0x0 0x4c4b0000 0x0 0x10000>;
-> +				interrupts = <GIC_SPI 302 IRQ_TYPE_LEVEL_HIGH>;
-> +			};
-> +		};
-> +
->  		jpegdec: jpegdec@4c500000 {
->  			compatible = "nxp,imx95-jpgdec", "nxp,imx8qxp-jpgdec";
->  			reg = <0x0 0x4C500000 0x0 0x00050000>;
-> --
-> 2.53.0
->
->
+I've passed this patch on to the arm64 maintainers and asked them to pick it up. [1] I've reworded
+the commit message to include the user visible effect and changed the subject to
+"Choose the mbm monitor index using the cntr_id from resctrl"
+
+[1] https://lore.kernel.org/linux-arm-kernel/20261208163130.1840164-1-ben.horgan@arm.com/
+
+Thanks,
+
+Ben
 
