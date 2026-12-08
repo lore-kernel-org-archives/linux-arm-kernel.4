@@ -2,74 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A19606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 12:29:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2900606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 12:29:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RkbidwDm;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=oSdaoKyF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k3TD/+B3;
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=cxW0bNFl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:To:Cc:Date:Message-Id:
+	Subject:Mime-Version:Content-Transfer-Encoding:Content-Type:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=D/OIIo3BaPIveSXW2tR8aHxy7cUk1oQfUCQBtr+lwFs=; b=RkbidwDm857MaJP1DP7hFZmVZv
-	easSEZrlp5Fg/hTk/BL5T1QhqwqVCdxdQcNmOdyhp4S+E/P6FHEt8pfQwzuz7gcLXvc2mDpHaJFQT
-	LdWq780PzQNXFEKUsfHvnFIeJV4WHIpW/L84fe3XSfVzAoGRWrgdQizd8e8js3JbMWZetuYCIcBZR
-	Nqz9zFjIYUmboVmrMswo0TDy7yjt9AXFnlaKz+C3gAcV9Spcr9kCUYhULtBA5pQhpDvpWNC4oPJLc
-	26CoVRFhGCfKyOQuLV/GCH2TeMWeTueUHD91/8edUltere+7X8y7JWJonJggNUV+y/tjYtFQ4XMj9
-	SmYgRFKw==;
+	bh=4eB3or8b46SSDSVqpM6l5RptBzzQkNvXoTGq2UT47Mk=; b=k3TD/+B3YItdEV9p5vrE15kihr
+	V67VpBVV2KDwSeoptQTk89gcPt98BtFrd3EuWxex5NjMMLPrf4M6orhweSZEAhZrVOBz+fLtuskJn
+	jsUoKkgYhOSz7XzrMOjShLCqqxE8yf58cq4gjf0xfVp58tNwzhPpNBHYEkxWQ1QsKkL4ecLwj7fDU
+	YVJBgP48+p0NdbvlatpNCgc0lwAGQeCwITvChkaYjPaJOdYOlr8u5JJZhMPmRiDUBAmhvtCuojTd2
+	MaSx9kSdvNRqvukn655BHO5MluVYE+ycFp6xpTkSdo6MTySyJT+j1uDo+e1esuUR81k0yfZYV23no
+	1TqjZAtw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xauJY-00000008xDm-2pyo;
-	Tue, 08 Dec 2026 12:29:00 +0000
-Received: from gloria.sntech.de ([185.11.138.130])
+	id 1xauJw-00000008xME-2uhF;
+	Tue, 08 Dec 2026 12:29:24 +0000
+Received: from mail-m155101.qiye.163.com ([101.71.155.101])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xauJJ-00000008x71-35Hq;
-	Tue, 08 Dec 2026 12:28:49 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=D/OIIo3BaPIveSXW2tR8aHxy7cUk1oQfUCQBtr+lwFs=; b=oSdaoKyFgx/YWi8cEdNa6ZabBK
-	jJenU7R7cM8W7c0tbqJyPJ6w0Y4F9DkySGIzHgf5sXBB/mWFAkqHPuQIhuziuhiZJR5hkkb3tATUO
-	jJSo+Rut/zQot/gjOefvgO2BhExeayrHvPv3ayzcEgL+xABIyyueGyAwH9S8tjKHuDwhPyYAxoEuy
-	JQrYJRfNkKdKw4Jt2/yesXqOfgu7baJcP3RjU9k5lyl8ENA54OJaiLud32FaDaGHXQ6lNThP3G9KO
-	IenhmnYnHpVMzY3Gn8e5pmUjwHYt1+7HIuVVzE5+xA4nZYli5iTR7a7nHC11MTqD07v4OOErzOtAm
-	e8GqHG5A==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Conor Dooley <conor@kernel.org>, Damon Ding <damon.ding@rock-chips.com>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
- Uwe =?UTF-8?B?S2xlaW5lLUvDtm5pZw==?= <ukleinek@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, William Breathitt Gray <wbg@kernel.org>,
- Lee Jones <lee@kernel.org>, Amin Gattout <amin.gattout@gmail.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Michael Riesch <michael.riesch@collabora.com>,
- Alexey Charkov <alchark@flipper.net>,
- Detlev Casanova <detlev.casanova@collabora.com>,
- Shawn Lin <shawn.lin@rock-chips.com>,
- Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
- linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- mfd@lists.linux.dev
-Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
- rockchip,rk3576-pwm
-Date: Tue, 08 Dec 2026 13:28:28 +0100
-Message-ID: <Ts7gRT1FR8WjMu8wwO-syA@sntech.de>
-In-Reply-To: <575c8c31-c2ef-495e-bf1f-eee11fbc3b19@rock-chips.com>
-References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
- <20261207-reenter-headwear-dfdcc44f6ab3@spud>
- <575c8c31-c2ef-495e-bf1f-eee11fbc3b19@rock-chips.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+	id 1xauJp-00000008xIH-3WPu;
+	Tue, 08 Dec 2026 12:29:23 +0000
+Received: from smtpclient.apple (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 702a07a31;
+	Tue, 8 Dec 2026 20:29:13 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+X-Archived-By: <archiver.kernel.org>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] media: mediatek: jpeg: set drvdata before
+ video_register_device()
+Message-Id: <EDB16F7B-DEBB-4AD1-B960-F93E369B4388@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 20:29:03 +0800
+Cc: Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+To: Bin Liu <bin.liu@mediatek.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ linux-media@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa255a1256003a1kunm75e8e7f7164c6c
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZH01JVk0fSR9ISUhKTEpOQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=cxW0bNFlUVTKrHk9iUlPMcI5PzJPz7nYTBUOBZq2drc2zquDnUGGvDPO77W9701COoU8NxZAHGZ3WDUIzWE8qFfgUkabrh+sthrHIunsylfSKq46zpEszYv9m+koK5uBVG3w2tw7ovC+hc671JbmNBQ2gst1bWzj7Jrt3RWflnQ=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=4eB3or8b46SSDSVqpM6l5RptBzzQkNvXoTGq2UT47Mk=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_042847_403906_C086F9D7 
-X-CRM114-Status: GOOD (  41.40  )
+X-CRM114-CacheID: sfid-20261208_042918_159085_5062CFCB 
+X-CRM114-Status: GOOD (  15.00  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -84,185 +78,105 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Am Dienstag, 8. Dezember 2026, 07:54:37 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Damon Ding:
-> Hi Conor,
->=20
-> On 12/8/2026 3:48 AM, Conor Dooley wrote:
-> > On Mon, Dec 07, 2026 at 08:30:22PM +0800, Damon Ding wrote:
-> >> From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-> >>
-> >> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
-> >> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
-> >> several new features, and consequently differs in its bindings.
-> >>
-> >> Instead of expanding the ever-growing rockchip-pwm binding that already
-> >> has an if-condition, add an entirely new binding to handle this.
-> >>
-> >> The PWMv4 hardware is a multi-function block: PWM generation, capture
-> >> and other functions share the same register range, clocks and
-> >> interrupt. Model the shared resources in the controller node and
-> >> describe the individual functions as child nodes, whose drivers live in
-> >> their respective subsystems. Only one function may be enabled per
-> >> channel at a time, so the function is selected statically by enabling
-> >> the matching child node.
-> >>
-> >> The controller can use the "pwm", "osc" or "rc" clock as its working
-> >> clock. And the interrupt is used to signal events of the individual
-> >> functions, such as the end of a capture.
-> >>
-> >> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-> >> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
-> >>
-> >> ---
-> >>
-> >> Changes in v6:
-> >> - Model the PWMv4 block as a multi-function controller node with
-> >>    function child nodes instead of a single PWM controller node.
-> >> - Add child bindings for the PWM generation and capture functions.
-> >> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
-> >>    "ROCKCHIP PWM".
-> >> - Describe the clocks as controller working clocks, and select the
-> >>    source statically via "rockchip,clk-src".
-> >> - Drop the Reviewed-by tags, as the binding was substantially reworked.
-> >> ---
-> >>   .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 140 ++++++++++++++++=
-++
-> >>   MAINTAINERS                                   |  13 ++
-> >>   2 files changed, 153 insertions(+)
-> >>   create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk=
-3576-pwm.yaml
-> >>
-> >> diff --git a/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm=
-=2Eyaml b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
-> >> new file mode 100644
-> >> index 000000000000..b9ab894c9485
-> >> --- /dev/null
-> >> +++ b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
-> >> @@ -0,0 +1,140 @@
-> >> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> >> +%YAML 1.2
-> >> +---
-> >> +$id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml#
-> >> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> >> +
-> >> +title: Rockchip PWMv4 controller
-> >> +
-> >> +maintainers:
-> >> +  - Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-> >> +  - Damon Ding <damon.ding@rock-chips.com>
-> >> +
-> >> +description: |
-> >> +  The Rockchip PWMv4 controller is a multi-function hardware block fo=
-und on
-> >> +  several Rockchip SoCs, such as the RK3576. It supports generating P=
-WM
-> >> +  signals, capturing PWM signals and several other functions that sha=
-re the
-> >> +  same register range, clocks and interrupt.
-> >=20
-> >> +  The node describes the shared resources of a single channel. The in=
-dividual
-> >> +  functions are described by child nodes, whose drivers live in their
-> >> +  respective subsystems. Only one function may be enabled per channel=
- at a
-> >=20
-> > Driver subsystems have nothing to do with a binding.
-> >=20
->=20
-> Got it. The binding should describe the hardware instead.
->=20
-> Will drop the driver-related comments in v7.
->=20
-> >> +  time, as they share the mode bits in the control register; the func=
-tion is
-> >> +  selected statically by enabling the matching child node.
-> >> +
-> >> +  The controller can use the "pwm", "osc" or "rc" clock as its workin=
-g clock.
-> >> +  And the interrupt is used to signal events of the individual functi=
-ons, such
-> >> +  as the end of a capture.
-> >> +
-> >> +properties:
-> >> +  compatible:
-> >> +    const: rockchip,rk3576-pwm
-> >> +
-> >> +  reg:
-> >> +    maxItems: 1
-> >> +
-> >> +  clocks:
-> >> +    items:
-> >> +      - description: Working clock of the controller, from a configur=
-able PLL.
-> >> +      - description: APB bus clock used for register accesses.
-> >> +      - description: 24 MHz crystal oscillator clock, fixed alternati=
-ve source.
-> >> +      - description: 400 kHz RC oscillator clock, fixed alternative s=
-ource.
-> >> +
-> >> +  clock-names:
-> >> +    items:
-> >> +      - const: pwm
-> >> +      - const: pclk
-> >> +      - const: osc
-> >> +      - const: rc
-> >> +
-> >> +  rockchip,clk-src:
-> >> +    description: |
-> >> +      Select the clock source of the PWM controller. The "pwm" clock =
-comes
-> >> +      from the CRU, "osc" is the 24 MHz oscillator, and "rc" is the i=
-nternal
-> >> +      RC oscillator.
-> >> +    $ref: /schemas/types.yaml#/definitions/string
-> >> +    enum: [pwm, osc, rc]
-> >> +    default: pwm
-> >=20
-> > Why is this a fixed property of the hardware?
-> >=20
-> > Should this not be a runtime decision, selecting that which best matches
-> > the current request?
-> >=20
->=20
-> The clock source is fixed at board design time rather than chosen at
-> runtime. The CRU clock provides the highest precision, while OSC and RC
-> keep the PWM running in deeper suspend states. The required sleep level
-> of the PWM consumer is therefore decided when the board is designed. For
-> example, a breathing LED may use RC to stay active in deep suspend,
-> while a regulator may use OSC to work in shallow suspend.
->=20
-> I also considered keeping the CRU clock at runtime and switching to
-> OSC/RC on suspend, but PWM is commonly used for regulators and LEDs, and
-> switching the clock source would break the continuous PWM output. That
-> makes a runtime switch undesirable.
+mtk_jpeg_probe() registers the video device before it stores the driver
+data: video_register_device() is at
+drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c:1374 and
+video_set_drvdata() at :1380 (master 292ac9b693fa).
 
-Hmm, the firefly-rk3576-pc is the only schematics I have for a rk3576,
-so this might be inaccurate. But I'm wondering where the board-level
-design choice for the clock source should be visible.
+Once video_register_device() has returned, the new /dev/videoN node can
+be opened and mtk_jpeg_open() runs with video_drvdata(file) still NULL
+(:1149).  It allocates the per-open context (:1154) and then calls
+mutex_lock_interruptible(&jpeg->lock) (:1158); struct mutex lock is the
+first member of struct mtk_jpeg_dev
+(drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.h:217), so with jpeg
+NULL the mutex pointer itself is NULL and __mutex_lock() faults while
+reading the mutex.
 
-I do understand that a pwm driving a regulator should not change it's
-clock-rate/-parent while running, but where does that affect you while
-the pwm _is_ running?
+Trace from a v7.3 KASAN test kernel with an unmodified mtk_jpeg module
+built from the same source.  The open() came from a second CPU while the
+probe thread was held for 3 s right after __video_register_device() by a
+kretprobe test module:
 
-As far as I know both the regulator and pwm frameworks go to great
-lengths to not touch running settings when creating regulator instances?
+ BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
+ Read of size 8 at addr 0000000000000058 by task cat/92
+ CPU: 1 UID: 0 PID: 92 Comm: cat Tainted: G           O        7.3.0 #1 =
+PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  __mutex_lock+0x109/0x1500
+  mtk_jpeg_open+0x78/0x5e0 [mtk_jpeg]
+  v4l2_open+0x11a/0x250
+  chrdev_open+0x159/0x370
+  do_dentry_open+0x253/0x850
+  vfs_open+0x5a/0x1b0
+  path_openat+0x96d/0xe40
+  do_file_open+0x17c/0x2a0
+  do_sys_openat2+0xbe/0x160
+  __x64_sys_openat+0xd0/0x140
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000058
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
-So the only thing touching the clock-rate is rockchip_pwm_v4_write_wf()
-the pwm write waveform callback, and this should be called just when new
-pwm settings are written anyway?
+0x58 is where the lock->magic !=3D lock check in __mutex_lock() reads =
+the
+mutex (kernel/locking/mutex.c:625 of the test kernel).  Without the
+mutex debug options that check compiles out and the same call faults on
+the first read of the mutex, lock->owner at offset 0 in the trylock path
+(:111); either way the opening task is killed by the Oops.
 
-Am I missing something?
+Store the driver data before the video device is registered, so that an
+open() always finds a set up mtk_jpeg_dev.  video_set_drvdata() only
+needs jpeg and jpeg->vdev, both set up earlier in the probe, so moving
+it above video_register_device() changes nothing else.  If the
+registration fails, the error path at
+drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c:1390 releases the
+vdev together with the driver data, so no additional teardown is needed.
 
+Fixes: b2f0d2724ba4 ("[media] vcodec: mediatek: Add Mediatek JPEG =
+Decoder Driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/media/platform/mediate...g/mtk_jpeg_core.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Heiko
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+mtk_jpeg module built from an unmodified v7.3 source: an open() of
+/dev/video0 from a second CPU while the probe thread was held for 3 s
+right after __video_register_device() by a kretprobe test module
+produced the report above in 3/3 runs.  With this patch applied the same
+test gave no KASAN report or Oops in 1/1 run, and the device registered
+normally once the probe continued.  checkpatch --strict is clean.  The
+probe order is the same on master 292ac9b693fa, where the patch applies.
 
+A reproducer is available privately on request.
 
-
+diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c =
+b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
+index d147ec483081..b37ade38e66a 100644
+--- a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
++++ b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
+@@ -1371,13 +1371,14 @@ static int mtk_jpeg_probe(struct platform_device
+ 	jpeg->vdev->device_caps =3D V4L2_CAP_STREAMING |
+ 				  V4L2_CAP_VIDEO_M2M_MPLANE;
+=20
++	video_set_drvdata(jpeg->vdev, jpeg);
++
+ 	ret =3D video_register_device(jpeg->vdev, VFL_TYPE_VIDEO, -1);
+ 	if (ret) {
+ 		v4l2_err(&jpeg->v4l2_dev, "Failed to register video =
+device\n");
+ 		goto err_vfd_jpeg_register;
+ 	}
+=20
+-	video_set_drvdata(jpeg->vdev, jpeg);
+ 	v4l2_info(&jpeg->v4l2_dev,
+ 		  "%s device registered as /dev/video%d (%d,%d)\n",
+ 		  jpeg->variant->dev_name, jpeg->vdev->num,
 
 
