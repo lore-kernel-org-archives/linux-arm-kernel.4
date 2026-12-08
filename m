@@ -2,106 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED80B606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 19:50:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2145606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 19:50:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZLo+2XRO;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=CQts7th1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k0tFFiAp;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IpV1hwlE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=khfclrnM+TE5vPENkmg5Yy7jRzY0uQKF+bwYKCepu/s=; b=ZLo+2XROCMDz67pmF6Rw/Y3koJ
-	BhfE+4HzFoClwNM243QYWFP/cvg/Ks/twroHiekaTPObR5gnnuX4mC8yjmmiFoOF/HhIdnjClMlJ6
-	sC1jHp6wyclhQR55B9SS1bKBd6xNcQ/r2ihUxm1ldz26WFuXshJSmwMAV1dEPT15jGEDSz7WQsh5P
-	6MgSBOWa3udPTmIYSrNG6Hwf8XnyUuMO/36XsDYHvO7q1ARPF0ORnNeHzN+ouGE7QSC4ZT8uLl46K
-	XiOZoPZY33h/bEm9SKBXzTFI1J5NQGjP6Yuxh5ku/pNdOid2KQ2D+GtwI2gOCd05YzPGlX7mf6o8G
-	ok0l/YsQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=3GowKUhbTCB65+Ge0slowmOKx7kaONCDyb5SqPFmViE=; b=k0tFFiApBP42Zq
+	qIVMsD4NKGC+moYPXb52W0fbK6L0kO7Aw21qTmRJcloF4HpsldjNd4Ig8fU+XlaURdwJdvwq6RthN
+	QPkAp19Q+t3jdwF0KImXrUcEVxaopAl6/I1wt4UWLzrxdJj04saqyNqRHIbGAdg/v3WH/uuV3QRY1
+	4nD64B52P8xn6Pr2kwjD+DcuyY7JKeN/V52TWNSp1B1VhVZ+jL3pcCgYheHCnIX9M1/g3pIRnJ/QU
+	GgoC1/CHmxdX3UrLayvZLDz2imC3htKU1mpd+dY5PIt6lu17msqn0Er8kJvbexkZE3KW3nHs6yedJ
+	e4NycIsfeCZDK3ywQJSg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb1CW-0000000ABxO-2a13;
-	Tue, 08 Dec 2026 19:50:14 +0000
-Received: from mail-qk1-x729.google.com ([2607:f8b0:4864:20::729])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb1CT-0000000ABwm-1Rzm
+	id 1xb1Cx-0000000AC1e-39A4;
+	Tue, 08 Dec 2026 19:50:44 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xb1Cl-0000000AC02-3G8Q
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 19:50:10 +0000
-Received: by mail-qk1-x729.google.com with SMTP id af79cd13be357-93f22a8515eso17462685a.2
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 11:50:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796759408; x=1797364208; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=khfclrnM+TE5vPENkmg5Yy7jRzY0uQKF+bwYKCepu/s=;
-        b=CQts7th1y9BFuWdN2nkdZ6ViWxHuhqnr0+zyX8HnvasmU68TLjPZCLmScnEORqHKor
-         zwevvfk1B8YY2dKtbLeJ4n0SfZ6tZYIczxwNsbZWyjpoZvf2Z3eh86IUg2k6HwxdlSCf
-         ejEgfpBmWqMLfMpUToNN7V3FbsUFVPkU9nlgygH2kprKRk701sUcAfqlD7J7D8/n1GLY
-         /yhSLLClpcQepJwT7M22ZTW0Rtc9DlYO97iBaYiDecFlUWgb//gn0BzUbjHC+HruI2r5
-         k4PjEiAm8F8fiScZn8hJ7Kq0n7zSFCV2HxAzHpHwMwlUxoY9nKddHmNC1Jdtwuayrk/w
-         TL0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796759408; x=1797364208;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=khfclrnM+TE5vPENkmg5Yy7jRzY0uQKF+bwYKCepu/s=;
-        b=IyIahM9mIcsC//bFS79no1ErEdNtQhzHGXyd7zZFNHS8mCi4oNbKCS42zZAovlA+zq
-         3FjWJpFKS2SbtweipO1aJ7xFx+f+lLgcnkz+eSIf09uScPyQrKzcOlYyLsX5aMOPY6vv
-         eEyRk6HGJiwSXuQ/l2ZW/uxDc/M4L4aFKmhklfrGsjcgok44zjo2YGyYyCDoSc9kxbXp
-         Z8rmUc0XKzj+IDFywNbE4A4EeBem3IqgYvnVVV56IOkcGY8EPQyn8EMe2YincyUVzuc2
-         pIDsTQFws+ij+QMbuVaLnh+/yU5MdNdifWa8o6p0X/F2blxYeXbol1NC7p1v6HZIYIOx
-         Aa8A==
-X-Forwarded-Encrypted: i=1; AL+hErEcjfjYCdfRYtqBeRz5niH+X3J45yGvInN6NNymY5XrxKCf9IifN5wwzNvJFicG73F8BG3HHx0FVPi4gtHQz0WH@lists.infradead.org
-X-Gm-Message-State: APuU4Z85CzuV8yRntkra64Qg9n5YyNMcN04Pfc7XmB4ljnqjT461a1Cy
-	59Hjm0nx57M69cXt4S+P2gWEHVhEk0VjZW6aIS5Wco/NkA8x6jJXvYnXOVnlqZjZhks=
-X-Gm-Gg: AZFdTZfItseojJQpc6el29AnjU9h5n0ibnxaMtmljMEDr3x8bfKeTmCJv//qD1JXXcy
-	4+oeRzDXtji2kMSyElPsDVg+vgjSBun74Ld4Tdv1l0+tk264O/nG23/0aRlosIGR+P/SaAPqmAo
-	RqTzUFEffXeMA6X7Xp4Zgt16aeyJeiUPaI4+mBjKMqr7gPwlgwKAkRJUE7pAaCNaW1k8hFBBOWC
-	a6HNlhHHR+fC8m7oVQj0BTPQNtzqrp6nxalJBClDXur5XOtpmTv/CIWBO0mb4m8jvSXhx6f1Rjx
-	UDlIhdQbxw27Mr5CDNwKr9p4X0MgGpfChlFXwfT/4IhiQou4tFYK0kQw71yg06Gc9a0/PTM86JC
-	83B2DW3Ed6yFECvDvqULw6lRaSiL/nWjRIFcvoRvEFHvy5/ZQSEV/JOT04jQolWUEkgr6L42FXX
-	RzmHm7Afntq0nKSXi4dPOLB+IDT8yb13fQPTZSseEfMbNKQUq91j9Zckf5qHJKeWGsacBb6z8EE
-	BpTm8xyxZjH8BhSoqmSVHqqin2Ux6zhQioEpYxXoWkaHadKKF6zhVEKvHDGu69bwsUAHj6SBuYU
-	JI1AB9yzkYM4fU5v6YI8CYhlwQVrZWJWkWipEbngJkG6y+Sr+FnHmscKvqEiPWN9rgCRjgy4eEw
-	0k1vyEs97
-X-Received: by 2002:a05:620a:410f:b0:949:77c5:a57f with SMTP id af79cd13be357-94ac2f55bdcmr108144785a.47.1796759407999;
-        Tue, 08 Dec 2026 11:50:07 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac43fcfd3sm4184985a.10.2026.12.08.11.50.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:50:07 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xb1CQ-00000004g4A-3Et1;
-	Tue, 08 Dec 2026 15:50:06 -0400
-Date: Tue, 8 Dec 2026 15:50:06 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Mostafa Saleh <smostafa@google.com>
-Cc: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>, iommu@lists.linux.dev,
-	linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	Prakash Gupta <prakash.gupta@oss.qualcomm.com>, praan@google.com
-Subject: Re: [PATCH RFC] iommu/arm-smmu: allow per-impl capability override
- and prot masking
-Message-ID: <20261208195006.GA1074888@ziepe.ca>
-References: <20261201-vfio_non_coherent-v1-1-0e6f78e111bb@oss.qualcomm.com>
- <axhZfqgvg8D2Enkn@google.com>
+	Tue, 08 Dec 2026 19:50:33 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 77FFD1477;
+	Tue,  8 Dec 2026 11:50:23 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.91.218])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0F7513F632;
+	Tue,  8 Dec 2026 11:50:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796759426; bh=TUuvcOtGXp+kIo936VTMZF7qSLqlQf3EPqHlNf4WAXQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=IpV1hwlEshN7M28AW9bOkNbaz11g7Mm6gPaQ7me+xn0iN9XcuUBBsAwqz+WCiQa1Q
+	 q27HtRBoqOl91ViaTWzImvnkCa8bGySieAzN7p6v9+wow3yZCBtekkU3WCcMdx+Ayt
+	 Fi7PwppKZVZIJiBBjglhoyv2QPXkPn+2al5h/QKc=
+Message-ID: <6b2bbbbc-2421-44a9-8dec-e47e04ad40f2@arm.com>
+Date: Tue, 8 Dec 2026 19:50:12 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axhZfqgvg8D2Enkn@google.com>
+User-Agent: Thunderbird Daily
+Subject: Re: [PATCH 09/10] arm_mpam: make the mon_sel_lock guard return -EIO
+To: will@kernel.org
+Cc: james.morse@arm.com, reinette.chatre@intel.com, fenghuay@nvidia.com,
+ tan.shaopeng@jp.fujitsu.com, jic23@kernel.org, gshan@redhat.com,
+ andre.przywara@arm.com, srivathsa.rao@oss.qualcomm.com,
+ catalin.marinas@arm.com, linux-arm-kernel@lists.infradead.org,
+ Ping Li <leeonion.muyu@gmail.com>
+References: <20261208163130.1840164-1-ben.horgan@arm.com>
+ <20261208163130.1840164-10-ben.horgan@arm.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <20261208163130.1840164-10-ben.horgan@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_115009_426007_E50FB010 
-X-CRM114-Status: GOOD (  19.90  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261208_115032_088709_B4880628 
+X-CRM114-Status: GOOD (  20.20  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,52 +73,63 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 07:24:46PM +0000, Mostafa Saleh wrote:
+Hi Will,
 
-> I have been looking into non-coherent device assignment with
-> VFIO-platform, and AFAIU, we need 2 things:
-> 1) VFIO/IOMMUFD DMA ioctls to handle this case:
->    There was a proposal on the list to do this [1] which basically
->    does CMOs before/after DMA_MAP/UNMAP ioctls.
+On 08/12/2026 16:31, Ben Horgan wrote:
+> From: Ping Li <leeonion.muyu@gmail.com>
+> 
+> The mon_sel_lock guard class reports -EBUSY when the lock cannot be taken,
+> but every other failure path of mpam_mon_sel_lock() returns -EIO. If a
+> monitor read returns an error that rdtgroup_mondata_show() doesn't know
+> about then it treats the same as success. When -EBUSY is reported then
+> a count of 0 is passed to the user rather without any error notice or other
+> indication of failure.
+> 
+> Encode the error with ERR_PTR(-EIO) in the guard class, so that
+> ACQUIRE_ERR() reports -EIO as well. It is not expected that the lock will
+> fail to be taken but this aids in consistency and robustness.
+> 
+> Suggested-by: Ben Horgan <ben.horgan@arm.com>
+> Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
+> Fixes: 0db1715e4c9c ("arm_mpam: propagate MSC access errors for hw_probe functions")
+> [Horgan: Update commit message to mention resctrl effect. Add fixes tag]
+> Link: https://patch.msgid.link/20261022062335.758832-1-leeonion.muyu@gmail.com
 
-Yeah, the issue is the CMOs. You can't allow any unflushed memory to
-leak back into the kernel, that could be a security problem.
+If it's not too late please could you drop this patch. Reinette has raised a valid concern
+about which error code should be used. Although, this just makes the error code consistent and the error should never
+happen it makes sense to only make the fix once.
 
-You can't let the DMA read an unsynchronized memory, that could be a
-different security problem.
+Sorry about this,
 
-It is not useful to map/unmap after every DMA either..
+Ben
 
-So you need the CMOs at least at map/unmap, maybe more, and you need
-new API to manually do the CMOs.
+> Signed-off-by: Ben Horgan <ben.horgan@arm.com>
+> ---
+>  drivers/resctrl/mpam_internal.h | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
+> index 1f86cc158100..2f6dfb9d3906 100644
+> --- a/drivers/resctrl/mpam_internal.h
+> +++ b/drivers/resctrl/mpam_internal.h
+> @@ -204,8 +204,8 @@ static inline int mpam_mon_sel_lock_init(struct device *dev,
+>  }
+>  
+>  DEFINE_CLASS(mon_sel_lock, struct mpam_msc *,
+> -	     if (_T) mpam_mon_sel_unlock(_T),
+> -	     mpam_mon_sel_lock(msc) ? msc : NULL, struct mpam_msc *msc);
+> +	     if (_T && !IS_ERR(_T)) mpam_mon_sel_unlock(_T),
+> +	     mpam_mon_sel_lock(msc) ? msc : ERR_PTR(-EIO), struct mpam_msc *msc);
+>  DEFINE_CLASS_IS_COND_GUARD(mon_sel_lock);
+>  
+>  /* Bits for mpam features bitmaps */
 
-And we don't have any obvious way for VFIO to do that since it can't
-run through the DMA API..
-
-> 2) KVM hypervisor support:
->    Series [1] had patches for x86, for arm64 it should be much easier
->    as the hypervisor already does the required CMOs when FWB is not
->    used as the guest CPU can map memory as NC anyway, so you'd need a
->    change to disable FWB in that guest, based on
->    kvm_arch_register_noncoherent_dma() for example, or fully disable
->    FWB from the host [2].
-
-You have to run without FWB at a minimum..
- 
-> >  drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 16 ++++++++++++++++
-> >  drivers/iommu/arm/arm-smmu/arm-smmu.c      | 18 +++++++++++++++++-
-> >  drivers/iommu/arm/arm-smmu/arm-smmu.h      | 24 ++++++++++++++++++++++++
-> >  3 files changed, 57 insertions(+), 1 deletion(-)
-
-Show how VFIO will work and manage the CMOs, the driver side is
-not the hard part.
-
-Jason
 
