@@ -2,74 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D598606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 13:09:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4296F606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 13:09:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1H8EtA9m;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=XZN4NXfN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EymjX5/P;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=d20+Sqij
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=BOYSCPimiC0LrpQ4vGN+1QJ2iqYRP0jcm/eutzsTFBg=; b=1H8EtA9mkY4fAttOLbX/LHqKPn
-	y11jc8fhWmMrbINjGuuzdaUl7LG4dN/2652E3GvpsMOyYzXlBcZXg3D/aeW0NMuxVcE+qwcjVRWBw
-	dDMbzOb7eBoef86xu9LCOsAKKvY5uOvTW4fh9kHVPmtAcNdtHePD2bETqeMoPyziu/qWbDWVEoITJ
-	Zp2+z5LG1XyDW0CYejPRywo3+RVVWhdaR4aszuu73PGMDgI+2BQwrlJ+5T5BNWtzxsylJen1jP2mi
-	kJTlaqcVvEk190euBL2+Is7Jzxit3MUWBowcOr6J2YaOVTF+6laltstjnG3rGM+ruYU4UrVu6BJLq
-	vxK+5hcQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=gUj8vBJPiC06lSGhAkS8HnVsbuY33z5uLh7Rbb8wZ6s=; b=EymjX5/PE83bsM
+	ixT7Cj6FSiL/nmO0UwNLUM5nfchX6qRH/Qu1Bx7rclV+HWSDuEJXRVRHO4sJ25dmSIHFo4amtr+2x
+	LnWq8XrYT17AccBIs7edVrcS7D6B74yo4SCjxCeOPnF+AV4A2Ty8wwfBK18UOISm6G6bfs8mH2jOP
+	69hJ8V2NZm1jrZisxIyuywTY3DWm92F3Smwk8BQSh6TqqgvrOFWSLMUg9IeGFUy3q8atAykP6IEj9
+	UE1pEwUndfswFENo02CsWPJjjaqwaKtaqwfKSoAXijLU8AADr28sNl7Fs1hZ1WN5HYzr1a2aFQmsX
+	8oWnHyoYsvvZgp5ggSMg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xauww-000000093IV-11Et;
+	id 1xauww-000000093Ik-2Fld;
 	Tue, 08 Dec 2026 13:09:42 +0000
-Received: from canpmsgout05.his.huawei.com ([113.46.200.220])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xauwo-0000000939E-1INd
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xauws-000000093Gj-37Km
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 13:09:36 +0000
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=BOYSCPimiC0LrpQ4vGN+1QJ2iqYRP0jcm/eutzsTFBg=;
-	b=XZN4NXfNQNz7SEjTAFAEmZTMbjstS8YAfxWNTONpP/45MQRK4vndaFY2AN3mJpdMaapVPzdwd
-	OKiZO+lor4V7drU0ef46SxU4evWBw2XI04zsa7cXRiEHF9Q6/EKT/VJvF2KS4k6v8kQFGl51dOS
-	fjNZa7ThRPFZyI+c8vxeOYA=
-Received: from mail.maildlp.com (unknown [172.19.163.0])
-	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jkK6D0QRgz12LD2;
-	Tue,  8 Dec 2026 21:08:36 +0800 (CST)
-Received: from whupemo200006.china.huawei.com (unknown [7.152.185.252])
-	by mail.maildlp.com (Postfix) with ESMTPS id 8BF0640561;
-	Tue,  8 Dec 2026 21:09:16 +0800 (CST)
-Received: from DESKTOP-8RFUVS3.china.huawei.com (10.174.178.219) by
- whupemo200006.china.huawei.com (7.152.185.252) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 8 Dec 2026 21:09:14 +0800
-From: Zenghui Yu <yuzenghui@huawei.com>
-To: <linux-arm-kernel@lists.infradead.org>, <kvmarm@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>
-CC: <maz@kernel.org>, <lpieralisi@kernel.org>, <tglx@kernel.org>,
-	<radu@rendec.net>, <sascha.bischoff@arm.com>, <oupton@kernel.org>,
-	<fuad.tabba@linux.dev>, <joey.gouly@arm.com>, <seiden@linux.ibm.com>,
-	<suzuki.poulose@arm.com>, <wangzhigang17@huawei.com>, Zenghui Yu
-	<yuzenghui@huawei.com>
-Subject: [PATCH v3 2/2] irqchip/gic-v5: Replace the dead linear IST ID cap with a build-time check
-Date: Tue, 8 Dec 2026 21:09:04 +0800
-Message-ID: <20261208130904.643-3-yuzenghui@huawei.com>
-X-Mailer: git-send-email 2.23.0.windows.1
-In-Reply-To: <20261208130904.643-1-yuzenghui@huawei.com>
-References: <20261208130904.643-1-yuzenghui@huawei.com>
+	Tue, 08 Dec 2026 13:09:40 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 773D31476;
+	Tue,  8 Dec 2026 05:09:34 -0800 (PST)
+Received: from [10.57.33.222] (unknown [10.57.33.222])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0F2D03F632;
+	Tue,  8 Dec 2026 05:09:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796735377; bh=/Lo8X/rq8xxb6ctGSXo8mer9jT7vRHaswwwbTgoIEdc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=d20+SqijClinZ2pMVCGX1v1D0G+e52tTfrndesQndfiw+kezRrKc3AQTRtqi6tjmD
+	 nQ00X7xQ4SC+hu2u+36wD1uJxFfKIr8LOqb1a9L+h0oRNP8n/Z1oPqeuoBzdHfPQBT
+	 F7U/ezCOcY2wtZZC/ISG2l1/ZQhBJYo5WN3EwXQw=
+Message-ID: <9103ff7f-41f9-463b-a235-64f8721ebf26@arm.com>
+Date: Tue, 8 Dec 2026 13:09:31 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/8] Enhance TLP packet decoder with field-level
+ parsing and versioning
+Content-Language: en-GB
+To: Sizhe Liu <liusizhe5@huawei.com>
+Cc: rostedt@goodmis.org, mhiramat@kernel.org, mathieu.desnoyers@efficios.com,
+ corbet@lwn.net, skhan@linuxfoundation.org, bhelgaas@google.com,
+ yangyccccc@gmail.com, jic23@kernel.org, john.g.garry@oracle.com,
+ will@kernel.org, james.clark@linaro.org, mike.leach@arm.com,
+ leo.yan@linux.dev, peterz@infradead.org, mingo@redhat.com,
+ namhyung@kernel.org, mark.rutland@arm.com,
+ alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com,
+ adrian.hunter@intel.com, wangyushan12@huawei.com, wuzongyu1@huawei.com,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-doc@vger.kernel.org, linuxarm@huawei.com, prime.zeng@hisilicon.com,
+ Arnaldo Carvalho de Melo <acme@kernel.org>
+References: <20260908140509.2485649-1-liusizhe5@huawei.com>
+ <aqB37YCMUYKodo3N@x2> <4019452b-b25f-4c17-bc5c-570a28782bf1@huawei.com>
+ <8b654253-c79d-46cf-9f80-220d36ec3226@arm.com>
+ <ca0fb25c-4942-4bda-99af-a052b83ea667@huawei.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <ca0fb25c-4942-4bda-99af-a052b83ea667@huawei.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- whupemo200006.china.huawei.com (7.152.185.252)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_050934_771368_775BD2FF 
-X-CRM114-Status: GOOD (  21.34  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261208_050938_952606_0BEE1116 
+X-CRM114-Status: GOOD (  26.41  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,132 +83,200 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-gicv5_irs_init_ist_linear() has a cap intended to keep the linear IST
-within the kmalloc() limit. It is broken in two ways:
+On 05/12/2026 07:36, Sizhe Liu wrote:
+> On 2026/12/1 0:03, Suzuki K Poulose wrote:
+>> Hi Sizhe,
+>>
+>> On 11/09/2026 07:41, Sizhe Liu wrote:
+>>> On 2026/9/9 5:02, Arnaldo Carvalho de Melo wrote:
+>>>> On Tue, Sep 08, 2026 at 10:05:01PM +0800, Sizhe Liu wrote:
+>>>>> The original hisi-ptt-decoder only prints raw hex values with
+>>>>> generic field names for DW0/DW1/DW2/DW3, without classifying TLP
+>>>>> types or decoding DW0/DW1/DW2/DW3 fields according to the hardware-
+>>>>> defined packet format.
+>>>>>
+>>>>> This series enhances the HiSilicon PTT (PCIe Trace and Tuning) packet
+>>>>> decoder in perf tool to provide detailed field-level parsing of TLP
+>>>>> headers based on message type, and adds a versioning mechanism for
+>>>>> backward compatibility both in hisi_ptt driver and perf tool.
+>>>>
+>>>> Series is sashiko clean by now, has a Reviewed-by, but it touches both
+>>>> kernel and tools, I wouldn't have a problem if it was processed by 
+>>>> whoever
+>>>> maintains the kernel part.
+>>>>
+>>>> - Arnaldo
+>>>>
+>>>
+>>> Hi Suzuki,
+>>>
+>>> The series is now Sashiko-clean and has Reviewed-by tags. It touches 
+>>> both
+>>> driver and tools. Arnaldo is fine with the tools part. Would you mind
+>>> reviewing the driver part and picking it up through your tree if it 
+>>> looks good?
+>>>
+>>> If there are any changes needed, please let me know.
+>>>
+>>> Link: https://lore.kernel.org/all/20260908140509.2485649-1- 
+>>> liusizhe5@huawei.com/
+>>
+>> I ran AI review and it came up with the following. Now, I am not an
+>> expert on the topic, so take it with a pinch of salt. Please could
+>> you take a look ?
+>>
+>> For patch "perf hisi-ptt: Add field-level parsing for header DW0/DW1/ 
+>> DW2/DW3"
+>>
+>>
+>> Under the documented TLP layout, MRd requests with TH=1 carry a 
+>> steering tag in DW1’s low byte. Both new printers interpret this as 
+>> byte enables. A synthetic request with DW1=0x123456a5 produces:
+>>
+>>       Tag<7:0> 56 Last DW BE a First DW BE 5
+>>
+>>       It should report ST<7:0> a5. I reproduced this with both trace 
+>> formats. Related cases include MWr with TPH, where the tag field 
+>> carries ST, and AtomicOp requests, whose byte-enable fields are 
+>> reserved when TH is clear. The decoder needs to retain TH
+>>       and select the appropriate interpretation. See PCIe 6.0, 
+>> §2.2.7.1 (https://courses.cs.washington.edu/courses/cse470/26sp/ 
+>> readings/PCI%20Express%20Base%20Specification%20Revision%206.0.pdf)
+>>
+> That's right, in non-flit mode, the mapping of ST[7:0] is different
+> for Memory Requests. Per PCIe r7.0 sec 2.2.7.1.1 fig 2-43 and fig 2-44,
+> The Steering Tag (ST[7:0]) reuses the Byte6 (Tag[7:0]) position
+> in Memory Write Request Header; The ST[7:0] reuses the Byte7
+> (Last DW BE & First DW BE) position in Memory Read, DMWr, and AtomicOP
+> Request Headers.
+> 
+> I think it's ok for this patch series, because there is a more general
+> representation of Memory Request Headers, per PCIe r7.0 sec 2.2.7.1 fig 
+> 2-36
+> and fig 2-37.
 
-(a) It adds @istsz instead of subtracting it when computing the ID bits;
 
-(b) and it only updates its local lpi_id_bits, so the caller keeps using
-    the original, uncapped value when publishing the LPI ID space
-    (gicv5_init_lpis()).
+For the record, the agent generated this patch as a fix. Do you think
+this is reasonable ?
 
-The branch is dead code, though.
 
-On 1-level-only HW, lpi_id_bits is at most max(LPI_ID_BITS_LINEAR,
-MIN_LPI_ID_BITS). We currently choose LPI_ID_BITS_LINEAR as 12; and
-MIN_LPI_ID_BITS is at most 14 as per the architecture. A table with 14 LPI
-ID bits and 16-byte ISTEs is 256KB, while KMALLOC_MAX_SIZE is 4MB on arm64
-with 4K pages and larger with 16K/64K pages.
 
-On 2-level-capable HW, a linear table is used only when the whole ID space
-fits in one L2 table. The table is then at most 64KB, which is far smaller
-than KMALLOC_MAX_SIZE.
 
-Rather than fixing the dead code, remove the cap and add a build-time
-assertion: the maximum possible linear table, derived from
-GICV5_LINEAR_IST_ID_BITS_MAX and the largest ISTE, must fit in
-KMALLOC_MAX_SIZE. This catches a future increase of LPI_ID_BITS_LINEAR or a
-page/MAX_ORDER configuration that would make the table too large.
 
-Signed-off-by: Zenghui Yu <yuzenghui@huawei.com>
----
- drivers/irqchip/irq-gic-v5-irs.c   | 38 +++++++++++++-----------------
- include/linux/irqchip/arm-gic-v5.h |  1 +
- 2 files changed, 18 insertions(+), 21 deletions(-)
+diff --git a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c 
+b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
+index 62b98d98b2e9..f65ae1df1884 100644
+--- a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
++++ b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
+@@ -169,6 +169,8 @@ static void hisi_ptt_parse_pkt_info(struct 
+hisi_ptt_pkt_buf *pkt_buf,
+  		FIELD_GET(HISI_PTT_HEAD0_8DW_TYPE, dw);
 
-diff --git a/drivers/irqchip/irq-gic-v5-irs.c b/drivers/irqchip/irq-gic-v5-irs.c
-index 9d60f474aa4f..dec5a9abc5ad 100644
---- a/drivers/irqchip/irq-gic-v5-irs.c
-+++ b/drivers/irqchip/irq-gic-v5-irs.c
-@@ -7,7 +7,6 @@
- 
- #include <linux/acpi.h>
- #include <linux/kmemleak.h>
--#include <linux/log2.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
- 
-@@ -15,11 +14,22 @@
- #include <linux/irqchip/arm-gic-v5.h>
- 
- /*
-- * Hardcoded ID_BITS limit for systems supporting only a 1-level IST
-- * table. Systems supporting only a 1-level IST table aren't expected
-- * to require more than 2^12 LPIs. Tweak as required.
-+ * On hardware that only supports a 1-level IST, gicv5_irs_init_ist() asks for
-+ * at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID bits.
-+ * LPI_ID_BITS_LINEAR is the hardcoded LPI_ID_BITS limit for such systems, which
-+ * aren't expected to require more than 2^12 LPIs. MIN_LPI_ID_BITS is at most 14
-+ * as per the architecture, so currently the table is at most 256KB (with
-+ * 16-byte ISTEs).
-+ *
-+ * On hardware with 2-level IST support, it uses a linear table only when the
-+ * whole ID space fits in one L2 table. The table is then at most 64KB.
-  */
- #define LPI_ID_BITS_LINEAR		12
-+#define GICV5_LINEAR_IST_ID_BITS_MAX	MAX(LPI_ID_BITS_LINEAR, 14)
+  	pkt_buf->pkt_msg_type = hisi_ptt_parse_pkt_msg_type(format, type);
++	pkt_buf->th = dw & (pkt_buf->pkt_type == HISI_PTT_4DW_PKT ?
++			   HISI_PTT_HEAD0_4DW_TH : HISI_PTT_HEAD0_8DW_TH);
+  	pkt_buf->proto_len = hisi_ptt_parse_pkt_header_proto_len(format);
+  }
+
+@@ -269,28 +271,32 @@ static void hisi_ptt_print_head0(struct 
+hisi_ptt_pkt_buf *pkt_buf)
+  	pkt_buf->pos += HISI_PTT_FIELD_LENGTH;
+  }
+
+-static void hisi_ptt_print_head1_ar64_fields(uint32_t dw)
++static void hisi_ptt_print_head1_addr_fields(struct hisi_ptt_pkt_buf 
+*pkt_buf,
++					  uint32_t dw)
+  {
++	enum hisi_ptt_pkt_msg_type type = pkt_buf->pkt_msg_type;
++	const char *tag_desc = pkt_buf->th && type == HISI_PTT_PKT_TYPE_MWR ?
++			       "ST<7:0>" : "Tag<7:0>";
 +
-+static_assert(GICV5_LINEAR_IST_SIZE(GICV5_LINEAR_IST_ID_BITS_MAX,
-+				    GICV5_IRS_IST_CFGR_ISTSZ_MAX) <= KMALLOC_MAX_SIZE,
-+	      "GICv5 linear IST does not fit in KMALLOC_MAX_SIZE");
- 
- static DEFINE_PER_CPU_READ_MOSTLY(struct gicv5_irs_chip_data *, per_cpu_irs_data);
- static LIST_HEAD(irs_nodes);
-@@ -78,20 +88,6 @@ static int __init gicv5_irs_init_ist_linear(struct gicv5_irs_chip_data *irs_data
- 	n = max(5, lpi_id_bits + 1 + istsz);
- 
- 	l2istsz = BIT(n + 1);
--	/*
--	 * Check memory requirements. For a linear IST we cap the
--	 * number of ID bits to a value that should never exceed
--	 * kmalloc interface memory allocation limits, so this
--	 * check is really belt and braces.
--	 */
--	if (l2istsz > KMALLOC_MAX_SIZE) {
--		u8 lpi_id_cap = ilog2(KMALLOC_MAX_SIZE) - 2 + istsz;
--
--		pr_warn("Limiting LPI ID bits from %u to %u\n",
--			lpi_id_bits, lpi_id_cap);
--		lpi_id_bits = lpi_id_cap;
--		l2istsz = KMALLOC_MAX_SIZE;
--	}
- 
- 	ist = kzalloc(l2istsz, GFP_KERNEL);
- 	if (!ist)
-@@ -317,9 +313,9 @@ static int __init gicv5_irs_init_ist(struct gicv5_irs_chip_data *irs_data)
- 	 * number of IDs.
- 	 *
- 	 * For 1-level tables, we should support a number of bits that
--	 * is >= min_lpi_id_bits but cap it to LPI_ID_BITS_LINEAR lest
--	 * the level 1-table gets too large and its memory allocation
--	 * may fail.
-+	 * is >= min_lpi_id_bits but default to LPI_ID_BITS_LINEAR to keep
-+	 * the table small. The worst case is checked at build time, see
-+	 * GICV5_IRS_LINEAR_MAX_ID_BITS.
- 	 */
- 	if (two_levels) {
- 		lpi_id_bits = idr2_id_bits;
-diff --git a/include/linux/irqchip/arm-gic-v5.h b/include/linux/irqchip/arm-gic-v5.h
-index 3489e285c90f..d35eb4d89fd9 100644
---- a/include/linux/irqchip/arm-gic-v5.h
-+++ b/include/linux/irqchip/arm-gic-v5.h
-@@ -251,6 +251,7 @@
- #define GICV5_IRS_IST_CFGR_ISTSZ_4	0b00
- #define GICV5_IRS_IST_CFGR_ISTSZ_8	0b01
- #define GICV5_IRS_IST_CFGR_ISTSZ_16	0b10
-+#define GICV5_IRS_IST_CFGR_ISTSZ_MAX	GICV5_IRS_IST_CFGR_ISTSZ_16
- 
- #define GICV5_ISTE_SIZE(istsz)		BIT((istsz) + 2)
- #define GICV5_LINEAR_IST_SIZE(id_bits, istsz)	\
--- 
-2.33.0
+  	color_fprintf(stdout, PERF_COLOR_BLUE,
+-		      "  %s %x %s %x %s %x %s %x\n",
++		      "  %s %x %s %x",
+  		      "Requester ID", FIELD_GET(HISI_PTT_HEAD1_AR64_REQ_ID, dw),
+-		      "Tag<7:0>", FIELD_GET(HISI_PTT_HEAD1_AR64_TAG_7_0, dw),
+-		      "Last DW BE",
+-		      FIELD_GET(HISI_PTT_HEAD1_AR64_LAST_DW_BE, dw),
+-		      "First DW BE",
+-		      FIELD_GET(HISI_PTT_HEAD1_AR64_FIRST_DW_BE, dw));
+-}
++		      tag_desc, FIELD_GET(HISI_PTT_HEAD1_AR64_TAG_7_0, dw));
 
+-static void hisi_ptt_print_head1_ar32_fields(uint32_t dw)
+-{
+-	color_fprintf(stdout, PERF_COLOR_BLUE,
+-		      "  %s %x %s %x %s %x %s %x\n",
+-		      "Requester ID", FIELD_GET(HISI_PTT_HEAD1_AR32_REQ_ID, dw),
+-		      "Tag<7:0>", FIELD_GET(HISI_PTT_HEAD1_AR32_TAG_7_0, dw),
+-		      "Last DW BE",
+-		      FIELD_GET(HISI_PTT_HEAD1_AR32_LAST_DW_BE, dw),
+-		      "First DW BE",
+-		      FIELD_GET(HISI_PTT_HEAD1_AR32_FIRST_DW_BE, dw));
++	if (pkt_buf->th && (type == HISI_PTT_PKT_TYPE_MRD ||
++			   type == HISI_PTT_PKT_TYPE_DMWR ||
++			   type == HISI_PTT_PKT_TYPE_ATOM)) {
++		color_fprintf(stdout, PERF_COLOR_BLUE, " ST<7:0> %x\n",
++			      FIELD_GET(HISI_PTT_HEAD1_AR_ST_7_0, dw));
++	} else if (type == HISI_PTT_PKT_TYPE_ATOM) {
++		color_fprintf(stdout, PERF_COLOR_BLUE, " Reserved %x\n",
++			      FIELD_GET(HISI_PTT_HEAD1_AR_ST_7_0, dw));
++	} else {
++		color_fprintf(stdout, PERF_COLOR_BLUE,
++			      " Last DW BE %x First DW BE %x\n",
++			      FIELD_GET(HISI_PTT_HEAD1_AR64_LAST_DW_BE, dw),
++			      FIELD_GET(HISI_PTT_HEAD1_AR64_FIRST_DW_BE, dw));
++	}
+  }
+
+  static void hisi_ptt_print_head1_cfg_fields(uint32_t dw)
+@@ -333,10 +339,7 @@ static void hisi_ptt_print_head1_fields_v1(struct 
+hisi_ptt_pkt_buf *pkt_buf,
+  	case HISI_PTT_PKT_TYPE_DMWR:
+  	case HISI_PTT_PKT_TYPE_ATOM:
+  	case HISI_PTT_PKT_TYPE_IO:
+-		if (pkt_buf->proto_len == HISI_PTT_4DW_HEADER_PROTO_LEN)
+-			hisi_ptt_print_head1_ar64_fields(dw);
+-		else
+-			hisi_ptt_print_head1_ar32_fields(dw);
++		hisi_ptt_print_head1_addr_fields(pkt_buf, dw);
+  		break;
+  	case HISI_PTT_PKT_TYPE_CFG:
+  		hisi_ptt_print_head1_cfg_fields(dw);
+diff --git a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h 
+b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h
+index f17ee6b549ca..5a67975300b8 100644
+--- a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h
++++ b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h
+@@ -76,6 +76,7 @@
+  #define HISI_PTT_HEAD1_AR64_TAG_7_0		GENMASK_U32(15, 8)
+  #define HISI_PTT_HEAD1_AR64_LAST_DW_BE		GENMASK_U32(7, 4)
+  #define HISI_PTT_HEAD1_AR64_FIRST_DW_BE		GENMASK_U32(3, 0)
++#define HISI_PTT_HEAD1_AR_ST_7_0			GENMASK_U32(7, 0)
+  #define HISI_PTT_HEAD2_AR64_RSV2		BIT_U32(31)
+  #define HISI_PTT_HEAD2_AR64_REQ_SEG		GENMASK_U32(30, 23)
+  #define HISI_PTT_HEAD2_AR64_RSV1		BIT_U32(22)
+@@ -239,6 +240,7 @@ struct hisi_ptt_pkt_buf {
+  	size_t len;
+  	enum hisi_ptt_pkt_type pkt_type;
+  	enum hisi_ptt_pkt_msg_type pkt_msg_type;
++	bool th;
+  	size_t proto_len;
+  	size_t pattern;
+  };
+
+---
+
+
+Cheers
+Suzuki
 
