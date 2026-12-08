@@ -2,108 +2,143 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF1BC606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 15:41:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 634E9606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 15:43:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4yRCW7ld;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MmRj4gTM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2lp5c6U+;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=wELw00iY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
-	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/kD5ISNQKG5lJRFW6suyuroKbEXxaKY6g/48mR/33MA=; b=4yRCW7ldZPd8CIgj7+AUqojpTN
-	S8L8159CAH5ZG/FltKGWIRHCC8gAC6MRcGubb4mOloBd+9BjTB6KvNX+qsR3NWOP2h6oVUm5crISR
-	PuYhvjhfLOXFiKo5FcrBh+COmQK8JANyut+zzZylCkPCmv4jDr0rQeJ61Ov6DGYbUxEGtpwE2z3+X
-	ym4IU20ZQIBsv5bBh8iHsPYtsBkaPMP2bzcOVytxZzm53+E1Kh/XIdMlWzZllRou4zF7ITNLpzZzA
-	C5OTIdNdFCiSzHJMJueGzj9O8n1tI5rGvXLFJcrPSDMWyedb40VqMtG6eJYuqrdTL2piaG3E1zREN
-	E4sbLDbg==;
+	bh=drUL+TMhzN1V7dPfTVb3xXz69wHCbyCqbE/6tqNGi+Q=; b=2lp5c6U+iVKTI1GsdjIDGHbFKN
+	7gEkFskzsJf6UO3VHgRXRurUnUQhdeBN4TE/n3PWFyP67ZtcklMFfA775pe4sgvTIyJvSMPL/4Ido
+	31IyBMqVnWewp+IS2Wr+Za/kKMwkMOG3UN6EcZZbnTzzmw9yC8YxO4L9FqT19ant2z1s7Rr8U3DVP
+	/UUJmnM0otCoh2Qk1Fr8kNNyNgMF8wJxMv3CXCaUfGkrI6IBmGrZehCy7pPakBEQ3WzAQlFbuxSc7
+	rqokFAqjDFNfcgL+Rlk7008TiWuKugGyw10qELCSoEUy4gvS1Woh+N00pIAWOvoKZuEfTpGNKvp/S
+	SfWI9ajg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaxK8-00000009SZi-2ae4;
-	Tue, 08 Dec 2026 15:41:48 +0000
-Received: from mail-wm1-x334.google.com ([2a00:1450:4864:20::334])
+	id 1xaxLI-00000009SoN-3KZJ;
+	Tue, 08 Dec 2026 15:43:00 +0000
+Received: from mail-norwayeastazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20f::7] helo=OSPPR02CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaxK6-00000009SYp-1XK4
+	id 1xaxLE-00000009SmU-471G
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 15:41:47 +0000
-Received: by mail-wm1-x334.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso39748325e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 07:41:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796744504; x=1797349304; darn=lists.infradead.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=/kD5ISNQKG5lJRFW6suyuroKbEXxaKY6g/48mR/33MA=;
-        b=MmRj4gTMXmlF7u6UfUxg/3LxmpkletMzGmdrFNAhvDpoK+qGbvEkiY4OGkEc6w8iUC
-         keeLuN/7mUgo0CvO3FL9jBX+BwrsMvtqONsXtpjYbA712wP1KjyWLg39Xwl1jDpQZ7OZ
-         HDxDTfOF3XVFappGCAVtPIbb8JnuBjGCMdFqDXIg1s1oJhpOZBVQ3vaPI9FFh5hhIVkm
-         vx1rlwhzvvvWBRfhC6LANPfRky55fTnZkBCOx0DU1OK+DaXu9YXXnlGlgkcSuxT+4PqM
-         KnxdSpEvtO7IwBH1HO44INjESo5438wduyHf4zZvtc1JPE0Cngo3IJ7VO3nnSsqVcNok
-         jlkA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796744504; x=1797349304;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/kD5ISNQKG5lJRFW6suyuroKbEXxaKY6g/48mR/33MA=;
-        b=cTNFncPHJxZkS3lv9Y6F4BwdeB0ljtx4IZ3zWgB+IGaH+C2ju5dQ479YsiPAYZcM1N
-         UZCD2OwzfKnTwZ55Ry8UDifr6DORNZvqCqzdPncjfSe0T3nmboK32HpsBHfyyCCKVsTt
-         U4dIvncvDL5D0hAKR3SIQtpOQU4WYMRT0aGO3NJaGmR12XdpRn7aMcCNUWAyl4FyvCcZ
-         zeeNcPc2FAeXh1neNQuHb1XfGBcIWdTQDvYdW9UHQ0Qq8u5+kbaOonA2XWMI738ykdN0
-         q2dwXT31XVpZuHWPdgBUYRfAcl/LtGKdRS6Bq2km3kXNa2j35OkYgPuTumzL6M3+PWZ/
-         fdAA==
-X-Forwarded-Encrypted: i=1; AL+hErFYZfV9wsZivFWD+WYApDlEyvQUfnydUYVdHv/dXgjRYaLWA1oUi5JHQ2zAMLlIfIKe6ozCEEWR9EemC2EqN74+@lists.infradead.org
-X-Gm-Message-State: APuU4Z8PLKRPW6tr2wLbv/+OtY1bSu8plLJsL8IlT3hG++Hhqm6Ih7vd
-	PKZ+RoV2WP8+YRLq5GsycMLU61gElNQ/bmTQFparJMKfJRaUeyo1qwcYYvDaUVby2Bs=
-X-Gm-Gg: AZFdTZcALADYjq1YHjHoL6wIB46ayEUxvpWxMLAz+cOY3zYpUhwH8c0n2HZwdbCxQot
-	eu/ab5sDrUWO7QUyu8nV1E4TSPpA+LECuSNnS2p4xbRJpPDm97J1EeSI/1cFTMTN+raIhd4mXpI
-	c5p23gAQ2jA+WShF9oqp9o8BR7BGkWb7iQH0rsDBmFGGoDi7D5l0JKJ/2lPTdj28pmu/umXTfnp
-	dalWXxw7XIlFJWzP2v+6PNHcy6rOvav6Ft+1FbvU2+vHYInXyYRT1G1OG+Ry+wD1WAlAPBsPF3O
-	uCZSs+eEJjckBCIcPQChyKxf9q7hQvBJQJejIUhjbK5BCF/4u4/lH2DsTiBpuy0bRdadPvVzvRD
-	n25nSuo5c8wOXtxw0SKeWewwnVmfoKx+UYI5ucC0qE0UImsVge0UH8lHZerhyGGXXXAEeLfigg/
-	j3DQDg+v+geTmHrWuIBMVvYRzebQHFVOYxcdKistaDp0ehAytiYFVgG7Fi0P68R10v3LmeC1fJg
-	WqNp2X11OZdFKfRdWFAT9hFTDj+2HukE1JOFEhTtkST+cqwmyUybWIHH6//rPr+9x1sgnXUMBJ4
-	ipMRGt+7b7b78XNB3g8a7i4sq8Nl4Gfv+uo=
-X-Received: by 2002:a05:600c:3104:b0:4bb:7e4e:de53 with SMTP id 5b1f17b1804b1-4bbeb8c8fcamr310064285e9.12.1796744504379;
-        Tue, 08 Dec 2026 07:41:44 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c12652sm83922165e9.5.2026.12.08.07.41.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 07:41:44 -0800 (PST)
-Message-ID: <3b188c335f8bfbd68d6861de0d661a72bf001876.camel@linaro.org>
-Subject: Re: [PATCH v3 7/7] thermal/drivers/samsung: acpm-tmu: add
- .get_trend()
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: Alexey Klimov <alexey.klimov@linaro.org>, Tudor Ambarus	
- <tudor.ambarus@linaro.org>, Krzysztof Kozlowski <krzk@kernel.org>, Peter
- Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
- Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, "Rafael J. Wysocki"
- <rafael@kernel.org>, Daniel Lezcano	 <daniel.lezcano@kernel.org>, Zhang Rui
- <rui.zhang@intel.com>, Lukasz Luba	 <lukasz.luba@arm.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>, 
-	linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Date: Tue, 08 Dec 2026 15:42:09 +0000
-In-Reply-To: <DNEPBYTHMCUT.1MHINXXD4EL0M@linaro.org>
-References: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
-	 <20261207-b4-acpm-tmu-irq-storm-v3-7-cf7a288d17cb@linaro.org>
-	 <DNEPBYTHMCUT.1MHINXXD4EL0M@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9+build1 
+	Tue, 08 Dec 2026 15:42:58 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LnhDIu91cdEWjpnRZ5/fZQOJLuHGYqw256kw0ZnASuWvJCooD0PIJb6kdKwEHrpE13RigDFus2CZTyAB8muQnpwHfax/ZQREWjlmB/p9qZAN9lFe5jGUu8JAcevB6nZqOU6hUgcb1NoCvTaqm9SIwRsPjTFRtC0DqgwCvO/bKdYZLDZxYxo/I0+xhZ1nsK2Fnn5N18/U68zT7z4bVc+Vq5BdNVvDzjra8GPheucDXXU8Qlv2qZ0NNB0tKhgG/Hmiv/4F+nC/UATEVGnOyGEJr+uzI6uPvbhQIY71Xr6CqPi/wnci1eZwo/bDUHvAtxNsuEj16iOFay7Hacx6o0Ww4g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=drUL+TMhzN1V7dPfTVb3xXz69wHCbyCqbE/6tqNGi+Q=;
+ b=wtOHhQ3uyph+8bCTiXE+9Rb/+1RQ6vl43Y+LUlS5K3EZd7/gcp0adlcXBhI+oE/yDoyDvxQC2REex4Kc5rHSAEUMeL4qi6iqM0ixIOxVLHNTEHIL7frqZZzB383vflRAH1j7N9PtLD1jgUWYYAdD8PNsHsT+8FsxIOyoFuTyKG1TPf7+sF9MkJYS2o2fpuBvJDzYW0hAlKbfk5eBGyQHDHFXCL4dKdnaKpFRvSx5h9tNO8T6X6AyTOn9K3MkGkxGTx39CIpVl/R1wanTaN2iwnp2CkWjXngdzhNthRDaa7qA06SmNZX93fJ/EjLeXpQGIbIPivBQz5edpfuuQGvv4w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=drUL+TMhzN1V7dPfTVb3xXz69wHCbyCqbE/6tqNGi+Q=;
+ b=wELw00iYWs4SNB1i1yHnL9c5Z6fX4gvAZkQXxeu+3MUIoU6jIVmBdXXWxiTugywW2fY9Q4SDzih7u+k+q7kKHB3+3gxk0ZxdXTLsdos3D+JMGL19G4DKeIeGVL2O62v1K5WZ4wtQ3H/TzsGL7n07AMdo3LF450vE6Yd6d319LB0US5AtoEHNTpIIyWtmftsNuPoj8+I/2uaAz5kzVjh36zsRw853WGbMnjwfpbYXolGMrIL8On5Ghz3+jKkfleI2HMir1JUkfU3ZdsMx6wjdyR0dMI7efgS5EGqM8K69Y9fJ68ilx3QabvrHcL9QFHSQj61DsKjqMtd2FF303W79rg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by GVSPR04MB157375.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec
+ 2026 15:42:50 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 15:42:49 +0000
+Date: Tue, 8 Dec 2026 09:42:39 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Nas Chung <nas.chung@chipsnmedia.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>, linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	Fabio Estevam <festevam@gmail.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Ming Qian <ming.qian@oss.nxp.com>,
+	Marek Vasut <marek.vasut@mailbox.org>,
+	Jackson Lee <jackson.lee@chipsnmedia.com>,
+	lafley.kim@chipsnmedia.com
+Subject: Re: [PATCH v9 02/11] media: chips-media: wave6: Add Wave6 control
+ driver
+Message-ID: <axglb7rsk_dUmnvl@SMW015318>
+References: <cover.1796632836.git.nas.chung@chipsnmedia.com>
+ <17d114b1eaaec96dd2fbd95941f9bce9ca4d9c06.1796632836.git.nas.chung@chipsnmedia.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <17d114b1eaaec96dd2fbd95941f9bce9ca4d9c06.1796632836.git.nas.chung@chipsnmedia.com>
+X-ClientProxiedBy: CPBP307CA0004.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:1::13) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GVSPR04MB157375:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 1312ea0f-e198-4b18-ba2e-e9a9aca43936
+request-id: ac5dceec-f8a3-4d75-06ff-08df5541e9f8
+X-MS-Office365-Filtering-Correlation-Id: ac5dceec-f8a3-4d75-06ff-08df5541e9f8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|7416014|376014|1800799024|366016|23010399003|4143699003|11063799006|18002099003|22082099003|261022105027099003|10067099003|56012099006|261028144727099003|261026140227099003|261021121427099003|261102123227099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: FUYrj6b2ovArA0IIN/MVdaytNFXbSYfB7QvZbqM8yoopzR0itj5m/l6d1E8IY/V2HIW7qkk5GxfbeYQF4ErggX3hXPcosyDudH0MgUlpEUAhTLsfV23CXuTWU794PspnNHLzpmKw9uf/WjI1eE2kd5k2CqSgA0Qfy/F3Gf7hnX/fLsZVCH1FDacEv3HTVpQeU0cNz6d4AvRU1qcxFrdJqudoIvIdB1O+VyUVNcG7IjEj4CDdDyOpWFvJJXnvQFIjRuALDEzvbPKJx0PFiHZUfbBhdZyttQm3Sr49MQSoQMaxDez609xhm19OnCH5FKenW0+Qbv7JL6Hy1UWS13EWi/ExcyWLlpLCVwC8nqmYElvpZHeabDoFowb2Vj97bStv9wuZ9cwWbxuPMcGaF9RSKr9gcfijFhX00gZDaQk2UNuO3EjL04ZKyfJSk3KYTKvrT4Mts7pXjI3ZnOWy7YBNUJnVF7MjFi9YgA3t8kFR8EBpePN8BlIffkHH8jdHbnJlipcx161AGiHXy2YNM+C2O5f1ZlmFb9mzTrSuPf02E4ltQrpnjWwMSiSdlKkVuuXMIY/1Y+EbkmggRnrY4ecJgkXQt1qFSEqLxC5CrzpKiXbGP/4z4oEcCY4lPKVBV/PDiTHY6tyF4xHqCFqfLM41WybqJc1W8krhQJkrCIXby38=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(376014)(1800799024)(366016)(23010399003)(4143699003)(11063799006)(18002099003)(22082099003)(261022105027099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261021121427099003)(261102123227099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ycGGCxtCbTf/xIyKt88Uau97pvwLRN6RDM3rcj0FsYwjbLS+sAYf/2gSNsoi?=
+ =?us-ascii?Q?j+JZkYJYHdP+uyU66YZs48gxz38+2xW1gWV3TsS4tjbV7kp4uevb/Ol5l33/?=
+ =?us-ascii?Q?xAgAO5z7zk8/3eEjkqr0ihf7FR1nU91rO/FprSL5NXixldRNX2fdYDIIfNmA?=
+ =?us-ascii?Q?a8+3+CDHcu+ePKITT7CtAK09vdu5tN3O5l/sJHiwDpWo/CjAwZzKawbt2Na8?=
+ =?us-ascii?Q?zS+2RFMUg+4a0hb9dzJrBANru1ruf6nV2zdOJT+H1Vydny4QS0kE+S9nN/1V?=
+ =?us-ascii?Q?9gWutlhUMrNhg8ZyilItY3P3UoQ67nqIK9IhrQSHzKga00+cRf0T576hxLG5?=
+ =?us-ascii?Q?Vl/tt5H3VjghdgVb6sgV+bLs4HusrytqV7x0mNrrAOmjT8RVBREk3DQBrgWy?=
+ =?us-ascii?Q?u73lQt09iQH3vkjKkSBVM0/X/c9xqx0qtq+OIlLr4Uil4pAAd40q+fZhDbsu?=
+ =?us-ascii?Q?2uNXz7q75B61FdT/PhFRpYSLDmMitvAAgtb894SXVvAW+8D3wXlcYu2wMSYm?=
+ =?us-ascii?Q?n6ZiBqlnpkvQwbkes832p/OQuy3uz8+r6b2P03UdBlk6qsbk5xmrVk/tlpZO?=
+ =?us-ascii?Q?s2I6K4faOjVoABBb482xlqw4mUgxQvzTh/Htp+skrczVvWc6XfrTevPwhZT8?=
+ =?us-ascii?Q?VZGWusO9WHSMg6YRPoZYW6fS9Gxvx/n6qU5C2uwv2Be/Qp0InbjcAcWWqNMP?=
+ =?us-ascii?Q?GxD/nf68DRpJ8v8N6ZUgKsM2zozo9YFp3yYG6a4DbbeSfB/8Jf7Zp0jXpDYg?=
+ =?us-ascii?Q?GSlZ/mtDWARpCX20MwFzZUDvYf+QE378OmvVNXJ9Xo3uXm3cA+4zFG3zc6qr?=
+ =?us-ascii?Q?iR7sLxGpvs6ynWONsWsY0+UvaxuC0Z2dpRlOS4GxI0Io9sI8PvY/4NpZeDS2?=
+ =?us-ascii?Q?wo5A/VtrNDmZRJuxjoWQASguyYIinYOnFR2iduPUgsTb5ZPQSBptLnBFHzAF?=
+ =?us-ascii?Q?5YB4BP0ZntckyaWy9TKglKKP/IP3Rh5avgeCDwwRb0gSMgvxehKQ2/tCdnLS?=
+ =?us-ascii?Q?84Kbo0xiCwlZLBxXwKYUAgSsnrNU4M9UHA3KUT2cfrO0NLcxM3nTKwxZZVjl?=
+ =?us-ascii?Q?jcq6hQE1U0fC4ILdapWoMf+J+rtDUCuhJYPXTUe85yTTPnGxvtte/svx3yIJ?=
+ =?us-ascii?Q?BYxRRv/1hPxgbJJyhz8UwB+5UbPMd4pDYs2gB/8ni+oQpKuD5C97BPp/pIEN?=
+ =?us-ascii?Q?C0OJDObesPmbD4DYqpMt7jlXzl+zks7+aNUGi1ClBzbepB6uoMwfkzt2VkGX?=
+ =?us-ascii?Q?2ha0OVjA/wU8KS76gf0pmkWq5KHQmAuZiVuaIlMB621MDbVQdHJJ3//OBx+0?=
+ =?us-ascii?Q?ajv+adsBVe+qwG60PcJJo7QspicEMDaK6LiktpF6C+zll9tj6Ypwo8QrNl+l?=
+ =?us-ascii?Q?f7ML5LuQtJvPKqtgXL87utpreaODICCcus+qn7tD2hn7SC0jcz17mLKm+02N?=
+ =?us-ascii?Q?aNAHjNVyY+DRjd5MpW58LmfqodoS77IfCnDpjm1wAWtGy70i4FvdwkaFG8dj?=
+ =?us-ascii?Q?Sz+hiEQ39TCJQ2jNWH78qZznbuQSElUdF93SlV6joK8Hq6AqyxRDnKbvDDCT?=
+ =?us-ascii?Q?w17lMMwrA+N/TGs82V5fFymU9nzzW9sQufF34rzh4j09SxG2/LBt8oGvxzIP?=
+ =?us-ascii?Q?w+HhH5BqRx3yC+xRR3rhbrTkEqC5sWtMveTo4Lfsg/iX0aB8F9jv6wlyOkUo?=
+ =?us-ascii?Q?ZVLqiDUml47t2oVLzhwtR7MIqYgeM3iobkS2+rq+HNBtYTmVFCvqrwzLYKsO?=
+ =?us-ascii?Q?OYGrik/K65H6FrSyfVOPrMbFJEjoh+a1UpzpM3eMKA9HHenu1gqx?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ac5dceec-f8a3-4d75-06ff-08df5541e9f8
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 15:42:49.8602
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: jSo5ziuqDjdD1X4QfasiEURgeXh7mPv1/lIFmbCH1wS3LjuDpwt1oPr6Ej8MAKCUyCkWrMNWyIqe9JL3q4zQ8vsYcufqHL/KU/xsPV96QRzIF5Q3s4oKol87+vcJch1k
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVSPR04MB157375
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_074146_447296_7A51AB18 
-X-CRM114-Status: GOOD (  23.63  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261208_074257_362145_973F186E 
+X-CRM114-Status: GOOD (  14.23  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,122 +149,82 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Alexey,
+On Tue, Dec 08, 2026 at 09:43:14AM +0900, Nas Chung wrote:
+> Add the control driver for the Chips&Media Wave6 video codec IP.
+>
+> The hardware contains one control register region and four interface
+> register regions for a shared video processing engine.
+>
+> This driver handles the control region and manages shared resources such
+> as firmware loading, firmware memory allocation, and coordination required
+> by the interface register regions.
+>
+> It also instantiates and coordinates with the `wave6-core` child devices
+> for firmware and power state management.
+>
+> Tested-by: Ming Qian <ming.qian@oss.nxp.com>
+> Tested-by: Marek Vasut <marek.vasut@mailbox.org>
+> Signed-off-by: Nas Chung <nas.chung@chipsnmedia.com>
+> ---
+...
+> +
+> +static int wave6_vpu_probe(struct platform_device *pdev)
+> +{
+> +	const struct wave6_vpu_resource *res;
+> +	struct wave6_vpu_device *vpu;
+> +	struct resource mem;
+> +	int ret;
+> +
+> +	dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
+> +
+> +	res = device_get_match_data(&pdev->dev);
+> +	if (!res)
+> +		return -ENODEV;
+> +
+> +	vpu = devm_kzalloc(&pdev->dev, sizeof(*vpu), GFP_KERNEL);
 
-On Mon, 2026-12-07 at 18:11 +0000, Alexey Klimov wrote:
-> On Mon Dec 7, 2026 at 4:53 PM GMT, Andr=C3=A9 Draszik wrote:
->=20
-> So, the advantage of adding this implementation of ->get_trend() is
-> the lower temperatures, lesser number of irqs while maintaining the
-> same or better throughput (except for power_allocator case),
-> right?
+Nit: now have devm_kzalloc_obj()
 
-Yes, exactly.
+> +	if (!vpu)
+> +		return -ENOMEM;
+> +
+> +	ret = devm_mutex_init(&pdev->dev, &vpu->lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	atomic_set(&vpu->core_count, 0);
+> +	dev_set_drvdata(&pdev->dev, vpu);
+> +	vpu->dev = &pdev->dev;
+> +	vpu->res = res;
+> +	vpu->reg_base = devm_platform_ioremap_resource(pdev, 0);
+> +	if (IS_ERR(vpu->reg_base))
+> +		return PTR_ERR(vpu->reg_base);
+> +
+...
+> +
+> +static int wave6_vpu_runtime_resume(struct device *dev)
+> +{
+> +	struct wave6_vpu_device *vpu = dev_get_drvdata(dev);
+> +
+> +	return clk_bulk_prepare_enable(vpu->num_clks, vpu->clks);
+> +}
+> +
+> +static const struct dev_pm_ops wave6_vpu_pm_ops = {
+> +	RUNTIME_PM_OPS(wave6_vpu_runtime_suspend,
+> +		       wave6_vpu_runtime_resume, NULL)
+> +	SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend,
+> +			    pm_runtime_force_resume)
+> +};
 
-> This should be added to commit description clearly.
 
-Agree.
+Use DEFINE_RUNTIME_DEV_PM_OPS()
 
-For power_allocator specifically, it does not call get_tz_trend() at
-all (drivers/thermal/gov_step_wise.c is the only caller in the kernel),
-so the 0.50-0.51 vs 0.46-0.49 M iter/s difference is just run-to-run
-variance on the un-tuned 250 ms DT. I will state the benefits and that
-point more explicitly in the v4 commit message (and move this patch
-ahead of "fix IRQ storm" with Cc: stable so neither bisection nor
-stable sees the step_wise regression).
-
-> 1. Why THERMAL_TREND_STABLE is not used? Is it because you want to push
-> the temp down below trip temperature explicitly?
-
-That was an oversight. Looking at the logs, I can see that without
-THERMAL_TREND_STABLE, step_wise can never hold an intermediate cooling
-state right at the trip temperature and steps cur_state by +/-1 on every
-poll. In the v3 KASAN+lockdep trace with polling-delay-passive =3D <10>:
-
-  load / zone          cdev_update / updates
-  dual-X1 8 s, cl2     483 / 495 (98%)
-  all-core 60 s, cl2   3414 / 3417 (99.9%)
-  all-core 60 s, cl1   25 / 3438
-
-(In the corresponding non-debug 60 s all-core run, 22 of 57 hot samples
-read exactly 90 =C2=B0C.)
-
-In v4, acpm_tmu_get_trend() will return THERMAL_TREND_STABLE when
-sensor->temp =3D=3D trip->temperature (and RAISING if >, and DROPPING if <)=
-.
-
-> 2. Example. If in physical reality the previous temperature is 82 C
-> (let's say two second ago), the sensor->temp read one second ago contains
-> 81 C and trip temperature is 80 C, then this func will write
-> THERMAL_TREND_RAISING, however in reality it very much could be
-> THERMAL_TREND_DROPPING.
-> Why THERMAL_TREND_RAISING is used for such case?
-
-Because of what step_wise does with the trend in
-gov_step_wise.c:get_target_state() while a trip is active
-(throttle =3D=3D true):
-
-- THERMAL_TREND_RAISING  -> cur_state + 1 (more throttling)
-- THERMAL_TREND_STABLE   -> keep cur_state unchanged
-- THERMAL_TREND_DROPPING -> cur_state - 1 (less throttling)
-
-In your example (82 -> 81 =C2=B0C, trip at 80 =C2=B0C), reporting DROPPING =
-tells
-step_wise to reduce cooling even though the zone is still above the
-trip.
-
-On GS101 cluster temperatures jump by 15 K or more between reads,
-and hardware throttling at the 100 =C2=B0C hot trip temporarily dips
-the reading by a few degrees (say 102 -> 101 =C2=B0C). With the core's
-default two-sample delta, every small dip above the 90 =C2=B0C passive trip
-triggers cur_state - 1 and raises the CPU frequency again, and a flat
-reading (e.g. 99 -> 99 =C2=B0C) holds the current state unchanged instead o=
-f
-bringing the temperature back down.
-
-Comparing sensor->temp against trip->temperature steers the zone toward
-the trip setpoint instead: raise cooling while above it, hold when equal
-(in v4), and step down when inside the hysteresis band below it. This is
-similar to ACPI thermal's .get_trend() with tc1=3D0, tc2>0 in
-drivers/acpi/thermal.c and downstream gs_tmu_v2.c's gs_get_trend() when
-its vendor PI controller is off.
-
-> 3. FWIW, if you have base addr of TMU block, you can try to find register=
-s,
-> if they are present, for direct reads, that track so-called PAST
-> temperatures. Their names might be P(0~15)_PAST_TEMP0_1 and so on.
-> You can get up to 15 previous temperatures. I am afraid that some dancing
-> with calibration and trim data might be needed to get meaningful data out
-> of that.
->=20
-> Is it worth to use them for getting the trend?
-> Or maybe ACPM has a call for this?
-
-There is no ACPM IPC call for a trend or temperature history.
-
-The downstream exynos_acpm_tmu.h protocol defines INIT, READ_TEMP,
-AP_SUSPEND, CP_CALL, AP_RESUME, THRESHOLD, INTEN, TMU_CONTROL,
-IRQ_CLEAR, EMUL_TEMP, HYSTERESIS, REG_READ and REG_WRITE.
-
-The PAST_TEMP1_0..15_14 registers exist in the downstream gs_tmu.h
-header, but gs_tmu_v2.c never reads them for temperature or trend (the
-only two references are offset bounds checks in its debug register
-read/write module parameters).
-
-As you say, using raw PAST_TEMP codes would also need per-probe
-calibration/trim conversion from firmware. More importantly, even an
-accurate multi-sample slope has the same control issue under step_wise
-as the two-sample delta above: once the zone is hovering or dipping
-while still above the trip temperature, a derivative-based trend tells
-step_wise to hold or unthrottle too early.
-
-Cheers,
-Andr=C3=A9
+Frank
 
