@@ -2,69 +2,132 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86A3E606A697
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 14:54:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 427E7606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 14:56:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rAlIiiFH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYWzTCCt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=epIFXJ7H;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Axg342fH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=QOBnQ7YD3WsMveWwGaWTFZewcRCg7LHrBUPbbKItjXM=; b=rAlIiiFHjicpWC
-	NAo76Gotp/Ij8DyRHjYhMtFLZkGKunT3vb/vZnYsykPXmcpuoMvR6lhAa9zy4BVcS9yCU5NOJ1mQU
-	fpKd8IfQNJUrJbt+P8EnJcTB/tjFxglDXcK+k8VP4Rb9CJQzumnguCyP7N/A8efsXrzu3/FVlidmK
-	UmN80+CKySeY6uw7871PD1TXs7Kp3jAWqmSMkvlLlATvLVcFebGkdGNKCICrm+8GW4hZUyYIMq9hY
-	2cDbBaaR/R+lOnCHVUYLhWEipP/dd+qxfBGIxTuPkUW7CWAa4AoMPiP/7QlKVvrvp1AbTUG5Gx/JZ
-	FceL9hwTYXDDd9FRZDBw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=U8aYzGvtr7VjnATznqH9sHA8Uhy28Apqjbvwp4iwOjI=; b=epIFXJ7HZwvkP2zk9nSF3JU7sV
+	pMqKlXBwHXaOJd7DOE1Hgd8mDp0IzMgp1kNZ6G7VZBpGDU29TedTUmZ/Df9fsXRpUGS6DWe/mQwwb
+	aBhMRFZDl723Mz+2F+w3L1hRRL4gvX+4aq+oiKmp7/4dlRmkpa2fqlOxi15i96quw3bO6DUbIAaJo
+	j8pHGJ7X80WZ76+XVyJFpMpyAqOcVYv65n1nxh8RNl2ch5g3LFuCtz0pICAMFId5crQ95h5qbn87W
+	lPZ5TOfCNW7unFmFE8cmSWRPEzuHn9EqlW8329/kReEYtZKkK7yPDyfJHNMUl6p1OKVi6iuqmonV9
+	KcWCXzug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawZk-00000009IZg-0G9Y;
-	Tue, 08 Dec 2026 14:54:12 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xawbu-00000009Izs-3ZtX;
+	Tue, 08 Dec 2026 14:56:07 +0000
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawZf-00000009IYM-1rcu
+	id 1xawbe-00000009IwW-3Hhc
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 14:53:47 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DCE016260C;
-	Tue,  8 Dec 2026 14:53:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 512141F00936;
-	Tue,  8 Dec 2026 14:53:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741626;
-	bh=QOBnQ7YD3WsMveWwGaWTFZewcRCg7LHrBUPbbKItjXM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FYWzTCCtc3Q3uprFgmQkZrEsr7lBYoPDhFBMpb0AgtCi3T2AB20fpEU0eLQPF8NbS
-	 /kUUApLohUsXOXLQg7oUHkxUHPWf6O4O57J+mpKo3Kov1IfWahcm5kSNavBBDNMvQD
-	 rJRSd9z/Eep0R9zJGyKWmylVLO+3/e77m6TfOegkmjsLd+C3BJqj0ILWB2nngUneGI
-	 VhuumAearMMaankLxWL5pOHUOIgPfxtHZoQ7N2KBAw44kRQLKe/SfNn/wkytVOd5ho
-	 bA74nkXzyQwch0UakPe8V/PYgbk1+fwrUAw6FNYe9y+RKwfDAR2jGt8+Y/EpSzFtC4
-	 jsPnR1DtIXhnw==
-From: Chen-Yu Tsai <wens@kernel.org>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Chen-Yu Tsai <wens@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Arun Iyengar <aiyengar1990@gmail.com>,
-	James Hilliard <james.hilliard1@gmail.com>,
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Subject: [PATCH net 1/2] net: stmmac: align BUF_SIZE_2KiB to 16 bytes within 11-bit descriptor field
-Date: Tue,  8 Dec 2026 22:53:33 +0800
-Message-ID: <20261208145335.2357050-2-wens@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208145335.2357050-1-wens@kernel.org>
-References: <20261208145335.2357050-1-wens@kernel.org>
+	Tue, 08 Dec 2026 14:55:52 +0000
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CUFvU996656;
+	Tue, 8 Dec 2026 14:55:14 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=U8aYzGvtr7VjnATznqH9sHA8Uhy28A
+	pqjbvwp4iwOjI=; b=Axg342fHeJQiFw7VaGyT82MNUx0gChWfLy2hRhNJlzL4r/
+	hfKuWAn8EfqAsa6HmrHSc7KsLEe9Rcegqjwt6Cwhb3SEsWatve6rFIOpCiyc/QxA
+	LzQc+eXNH/PNXV1mFhq3vUFTGcsXSbyD3C0tpnEAePbmXMIIP4XkpGrV8vj0l0Dw
+	bMIs4qoHg8FpgUBvSnLF6jMtyA0zCp9qyZ835Hxrz2bDd91Fi4GsbuAX1FXxpbIw
+	wTjOW+9LoBgMS6kRNYfd9jaGH8ORe+T6jMIQ9cidViwXLV5Ka8bF/gaUtwyMXyZj
+	C5LN/KV9LLhxdctO7zWRBSstILoU8SmHwavkdGag==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca436pne-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 14:55:14 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8EnRFP1512429;
+	Tue, 8 Dec 2026 14:55:13 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jee2817k2-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 14:55:13 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8EtC7F3736204
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 8 Dec 2026 14:55:12 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8931D5805F;
+	Tue,  8 Dec 2026 14:55:12 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 98B9C5805C;
+	Tue,  8 Dec 2026 14:55:06 +0000 (GMT)
+Received: from osiris (unknown [9.68.29.29])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
+	Tue,  8 Dec 2026 14:55:06 +0000 (GMT)
+Date: Tue, 8 Dec 2026 15:54:53 +0100
+From: Steffen Eiden <seiden@linux.ibm.com>
+To: Marc Zyngier <maz@kernel.org>
+Cc: Dan Carpenter <dan@pereq.eu>, Oliver Upton <oupton@kernel.org>,
+        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        Marcelo Tosatti <mtosatti@redhat.com>,
+        Rusty Russell <rusty@rustcorp.com.au>,
+        James Morse <james.morse@arm.com>, Eric Auger <eric.auger@redhat.com>,
+        Sebastian Ott <sebott@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+        Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>,
+        Karthik Bhargavan <karthik@pereq.eu>,
+        =?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
+        linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-kselftest@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v4 3/9] KVM: arm64: Reset SP_EL1, ELR_EL1 and SPSR_EL1
+ when resetting a vcpu
+Message-ID: <20261208145453.298949-A-seiden@linux.ibm.com>
+References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
+ <20261204-double_exception_v4-v4-3-523921511673@pereq.eu>
+ <86mrqiwryq.wl-maz@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <86mrqiwryq.wl-maz@kernel.org>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1MCBTYWx0ZWRfX6wXVYoyYD2Zu
+ 2rY1nUNGTo6nlvgqqJ7Io6fCNCXYKw0eQ/r0OlW8/SkpzcNYBOKsrjut0+Kip9nsoNRd5dlIFjb
+ ZyEsGG3KkHIklEtNQJ+I5GQMy8xvHapVGH4g1NP3pUr7wNPHbIZBP7k5Eezo5e+L1Ng4Bc4Ow0Z
+ T7+bjT0cJ/qgRWYQ1nJpBQe0OlzFUK5d6kFaIgYu/QnXwOE25ePJmipICbUddF5ZSIBgrtE3Sxg
+ ndzGQWBTDJ5lTTO3NUxn6hcwottvY2n0iwHNBkMmvQ69G9e+k+vqDnDfUSEFrTFU9yc5uEfXL9N
+ Y74V7EQfRlA27IwVifeHE+Y+Ywp6A9EGguXqZvgH9vD2fnw+UnAeXthjApGaxiX+vUswm5gZAPv
+ Pf6F1ywUvGTRXgt1P2EcTKO6t7nGbNRhHlSi9996D9WLMahnjFTToCiZfG9L6pPTMwL0l3U4oHZ
+ GW7Y5cqDHUuh4JPmG9w==
+X-Proofpoint-GUID: Z8sdqLkGECtW40m0gSTvlVV5tuaEsHX4
+X-Proofpoint-ORIG-GUID: uNnZpdR5mZ1bWaQYmBMp1zwuC7iDkGeG
+X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b181a52 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=9T-HPDOZAAAA:8 a=wM18ePvb0p9YPsoSFzIA:9 a=CjuIK1q_8ugA:10
+ a=PONNgiUjRR_v8ZwuZ4b9:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1MCBTYWx0ZWRfXzcmU1D7vNICP
+ 74IhwiwmufmsB3OcgCNqgb1mpDRpkar7zrueWDH88ZP14CXIpw1eybb0VRKMD1vq+z9RSOEvlrr
+ KNpmwXQCmyKzimXRCPiLwEm6S/Q0E58=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
+ clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080050
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261208_065550_915101_CB3B766E 
+X-CRM114-Status: GOOD (  33.98  )
+X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,138 +138,88 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Normal descriptors use an 11-bit buffer size field (RDES1/TDES1 bits
-10:0, maximum 2047), and the DWMAC documentation [1] requires RX buffer
-sizes to be a multiple of the DMA bus width (4, 8, or 16 bytes for 32-,
-64-, or 128-bit buses); otherwise hardware behavior is undefined.
+On Sun, Dec 06, 2026 at 11:47:57AM +0000, Marc Zyngier wrote:
+> On Fri, 04 Dec 2026 08:48:07 +0000,
+> Dan Carpenter <dan@pereq.eu> wrote:
+> > 
+> > Resetting a vcpu keeps the old values of SP_EL1, ELR_EL1 and SPSR_EL1.
+> > Commit e47c2055c68e ("KVM: arm64: Make struct kvm_regs userspace-only")
+> > changed the reset to only clear the general purpose registers, SP, PC
+> > and PSTATE, and later commits moved these three registers to the system
+> > register array without a reset value.  Commit 85d703746154 ("KVM: arm64:
+> > Fully zero the vcpu state on reset") fixed the FP registers and the
+> > 32-bit SPSRs the same commit missed, but not these three.
+> > 
+> > The impact is that the guest that boots next can read the previous
+> > kernel's stack pointer and exception return address.  KVM_GET_ONE_REG
+> > also returns the old values to userspace, and a rebooted VM doesn't
+> > start in the same state as a new one.
+> > 
+> > Zero them in kvm_reset_vcpu_core(), which pkvm_reset_vcpu() also uses
+> > when a protected vcpu is turned on with PSCI CPU_ON.
+> > 
+> > Fixes: e47c2055c68e ("KVM: arm64: Make struct kvm_regs userspace-only")
+> > Fixes: 9d4ec80be2eb ("KVM: arm64: Handle PSCI calls for protected VMs at EL2")
+> > Cc: stable@vger.kernel.org
+> > Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
+> > Signed-off-by: Dan Carpenter <dan@pereq.eu>
+> > ---
+> > v4: Drop the "NULL on s390" comment (Steffen Eiden)
+> > v3: Suzuki K Poulose pointed out this should be done in
+> >     kvm_reset_vcpu_core() instead of kvm_reset_vcpu().
+> > v2: new patch
+> > ---
+> >  arch/arm64/include/asm/kvm_emulate.h | 7 +++++++
+> >  1 file changed, 7 insertions(+)
+> > 
+> > diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
+> > index 2d7c82cfb8a4..b66689818515 100644
+> > --- a/arch/arm64/include/asm/kvm_emulate.h
+> > +++ b/arch/arm64/include/asm/kvm_emulate.h
+> > @@ -777,6 +777,8 @@ static inline void kvm_reset_fpsimd(struct kvm_vcpu *vcpu)
+> >  /* Reset a vcpu's core registers. */
+> >  static inline void kvm_reset_vcpu_core(struct kvm_vcpu *vcpu)
+> >  {
+> > +	u64 *elr_el1 = __ctxt_sys_reg(&vcpu->arch.ctxt, ELR_EL1);
+> > +	u64 *spsr_el1 = __ctxt_sys_reg(&vcpu->arch.ctxt, SPSR_EL1);
+> >  	u32 pstate;
+> >  
+> >  	if (vcpu_el1_is_32bit(vcpu))
+> > @@ -790,6 +792,11 @@ static inline void kvm_reset_vcpu_core(struct kvm_vcpu *vcpu)
+> >  	memset(vcpu_gp_regs(vcpu), 0, sizeof(vcpu_gp_regs(vcpu)));
+> >  	*vcpu_pc(vcpu) = 0;
+> >  	*vcpu_sp_el0(vcpu) = 0;
+> > +	*vcpu_sp_el1(vcpu) = 0;
+> > +	if (elr_el1)
+> > +		*elr_el1 = 0;
+> > +	if (spsr_el1)
+> > +		*spsr_el1 = 0;
+> 
+> I don't think we should be concerned with checking for NULL at all.
+> ELR_EL1 and SPSR_EL1 must exist, always, and if that is an issue for
+> S390, that's where it needs to be fixed.
+> 
+> I'll drop that when applying the fixes.
+>
 
-Because stmmac_set_bfsize() is shared across all cores (including 64-
-and 128-bit AXI GMAC4 and XGMAC cores where the low bits of
-DMA_CH_RX_CONTROL.RBSZ are hardwired to 0), BUF_SIZE_2KiB must be
-16-byte aligned just like DEFAULT_BUFSIZE (1536), BUF_SIZE_4KiB (4096),
-and BUF_SIZE_16KiB (16368).
+If you apply these fixes for 7.4 please be so kind, also pick
+https://lore.kernel.org/all/20261207-ctxt_fix-v1-1-4d72aad0c127@linux.ibm.com
+which is the mitigation on the s390 side for the unconditional
+dereference.
 
-Previously, BUF_SIZE_8KiB was reduced from 8192 to 8188 (13-bit field,
-4-byte aligned) in commit 8137b6ef0ce4 ("net: stmmac: Fix RX packet size
-> 8191") along with dropping the - 1 workarounds for enhanced
-descriptors, and BUF_SIZE_16KiB was reduced from 16384 to 16368 (14-bit
-field, 16-byte aligned) in commit 8605131747e7 ("net: stmmac: 16KB
-buffer must be 16 byte aligned"). However, BUF_SIZE_2KiB is still
-defined as 2048. As a result:
+If this fix is queued for 7.5 no mitigation for s390 is required and we
+can ignore Andreas' fix-up as the sysreg series adds the proper
+implementation for __ctxt_sys_reg anyways.
 
-- chain_mode.c and ring_mode.c set bmax = BUF_SIZE_2KiB (2048) for
-  normal descriptors, which overflows the 11-bit TDES1_BUFFER1_SIZE_MASK
-  to 0 in norm_set_tx_desc_len_on_chain().
-- ndesc_init_rx_desc() and ndesc_rx_set_on_ring() work around the
-  overflow with BUF_SIZE_2KiB - 1 (2047), producing an unaligned RX
-  buffer size (and a 1-byte buffer2 when bfsize == BUF_SIZE_2KiB).
-- norm_set_tx_desc_len_on_ring() likewise caps buffer1 at
-  BUF_SIZE_2KiB - 1 (2047).
+Thank you.
 
-As Arun Iyengar measured on an Allwinner H616 (Orange Pi Zero2) [2],
-even with 2047 programmed into a normal RX descriptor, the RX DMA only
-fills 2044 bytes per buffer: a 2044-byte frame (including FCS) is
-received in a single descriptor, while a 2045-byte frame spills into a
-second descriptor.
-
-Change BUF_SIZE_2KiB from 2048 to 2032 (2048 - 16) so it fits in the
-11-bit normal descriptor size field and satisfies 4-, 8-, and 16-byte
-bus width alignment across all cores, matching BUF_SIZE_16KiB, and drop
-the now-unnecessary - 1 workarounds in ndesc_init_rx_desc(),
-ndesc_rx_set_on_ring(), and norm_set_tx_desc_len_on_ring().
-
-This patch was inspired by Arun Iyengar's recent patches. The author
-found the referenced manuals and reviewed the bus width alignment
-requirement; the patch and commit message were drafted with Antigravity
-(AI coding assistant) under the author's direction and review,
-compile-tested with W=1 C=1 on arm and arm64, and hardware-tested on
-Allwinner H616 (Orange Pi Zero 2, chain mode) and Rockchip RK3328
-(ROC-RK3328-CC, ring mode).
-
-[1] STMicroelectronics STM32F4 Reference Manual (RM0090 Rev 22),
-    section 33.6.8 "Rx DMA configuration" (RDES1 RBS1/RBS2);
-    Intel Arria 10 Hard Processor System Technical Reference Manual
-    (683711, 2023.07.23), section 18.5.3.2.2, Table 192 (RDES1):
-    https://docs.altera.com/r/docs/683711/22.3/intel-arria-10-hard-processor-system-technical-reference-manual/mac
-[2] Arun Iyengar, "[PATCH net-next v2 2/2] net: stmmac: dwmac-sun8i":
-    https://lore.kernel.org/r/20261112-sun8i-emac-jumbo-v2-2-aca0cf23cf17@gmail.com
-
-Fixes: 286a83721720 ("stmmac: add CHAINED descriptor mode support (V4)")
-Fixes: 583e63614149 ("net: stmmac: use correct DMA buffer size in the RX descriptor")
-Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
----
- drivers/net/ethernet/stmicro/stmmac/common.h    |  2 +-
- drivers/net/ethernet/stmicro/stmmac/descs_com.h | 10 ++++++----
- drivers/net/ethernet/stmicro/stmmac/norm_desc.c |  2 +-
- 3 files changed, 8 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
-index 17cc0dc7e79d..947eac0170aa 100644
---- a/drivers/net/ethernet/stmicro/stmmac/common.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/common.h
-@@ -535,7 +535,7 @@ struct dma_features {
- #define BUF_SIZE_16KiB 16368
- #define BUF_SIZE_8KiB 8188
- #define BUF_SIZE_4KiB 4096
--#define BUF_SIZE_2KiB 2048
-+#define BUF_SIZE_2KiB 2032
- 
- /* Power Down and WOL */
- #define PMT_NOT_SUPPORTED 0
-diff --git a/drivers/net/ethernet/stmicro/stmmac/descs_com.h b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
-index 9d1a94a4fa49..2aca5d6af109 100644
---- a/drivers/net/ethernet/stmicro/stmmac/descs_com.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
-@@ -57,10 +57,10 @@ static inline void enh_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
- /* Normal descriptors */
- static inline void ndesc_rx_set_on_ring(struct dma_desc *p, int end, int bfsize)
- {
--	if (bfsize >= BUF_SIZE_2KiB) {
-+	if (bfsize > BUF_SIZE_2KiB) {
- 		int bfsize2;
- 
--		bfsize2 = min(bfsize - BUF_SIZE_2KiB + 1, BUF_SIZE_2KiB - 1);
-+		bfsize2 = min(bfsize - BUF_SIZE_2KiB, BUF_SIZE_2KiB);
- 		p->des1 |= cpu_to_le32(FIELD_PREP(RDES1_BUFFER2_SIZE_MASK,
- 						  bfsize2));
- 	}
-@@ -77,10 +77,12 @@ static inline void ndesc_end_tx_desc_on_ring(struct dma_desc *p, int end)
- 		p->des1 &= cpu_to_le32(~TDES1_END_RING);
- }
- 
--/* The maximum buffer 1 size is 2KiB - 1, limited by the mask width */
-+/* The maximum buffer 1 size is BUF_SIZE_2KiB, limited by the mask and
-+ * bus width alignment.
-+ */
- static inline void norm_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
- {
--	unsigned int buffer1_max_length = BUF_SIZE_2KiB - 1;
-+	unsigned int buffer1_max_length = BUF_SIZE_2KiB;
- 
- 	if (unlikely(len > buffer1_max_length)) {
- 		p->des1 |= cpu_to_le32(FIELD_PREP(TDES1_BUFFER2_SIZE_MASK,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/norm_desc.c b/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
-index d19bf7ca4db3..624290cafa68 100644
---- a/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
-@@ -115,7 +115,7 @@ static void ndesc_init_rx_desc(struct dma_desc *p, int disable_rx_ic,
- 
- 	p->des0 |= cpu_to_le32(RDES0_OWN);
- 
--	bfsize1 = min(bfsize, BUF_SIZE_2KiB - 1);
-+	bfsize1 = min(bfsize, BUF_SIZE_2KiB);
- 	p->des1 |= cpu_to_le32(bfsize1 & RDES1_BUFFER1_SIZE_MASK);
- 
- 	if (descriptor_mode == STMMAC_CHAIN_MODE)
--- 
-2.53.0
+	Steffen.
 
 
