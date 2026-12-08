@@ -2,105 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B64B0606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 20:22:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C85606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 20:25:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kPUiKaIL;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8y7fxzV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WXwOuIQD;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ziiv82GI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:
-	References:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=wG5bvlwEkG6g9TYXFHc+UAhknXHq9bMx1otR3ymdUv4=; b=kPUiKaILxvcvLz
-	SfAhK/0RQX3MfqZjK+Uvoagcy5h6VG4Ovk+n2WI0a2D6bOJIIsmmapTzqia9KWpbhZY2FM//1fukT
-	FBlmyAlFk6f85rGFj6mApUwAAXT0SY/O4gzfepW8pA+i+lg9TKzFlsbbbWu30p0ToQmN+pghl3aBs
-	9RhAImdyhsISklbPxn/U5e7De9ebcVoiVRGEjXs9SlBjTOG3bG2vcu99uFdjDpCMpR0vsx9lNNEUF
-	JtggSimrR03Q/EzDpXDs4XkuGVEiuwlg6sdzdjAL5oQjsmVnn/4lnJLYZhGkz+x1753oWgsT3+QtX
-	bzzEp2UL4hOo82uLZZVQ==;
+	List-Owner; bh=58nNd21tudChxwn2VU1oVdMjKIwhNg+1rSk8d9w6QrE=; b=WXwOuIQDwjYlwJ
+	dFU0c21Wq67pGycn/ZS8fZc8JSHfuGnIBw1g6ke1p5TQVLneHLM9AUYMKJF2K2ROmTl5zF8gBDTr6
+	z9fzn+t84NHKteHJW6tUl8M5+MsUQDqKJ3zmGS/xNxl0m/3eMT3bV8TMmsUoKvkFVqkXBq5DjaXEg
+	x/yh4BZRJ/sNwf++vOh66BxGLEB9PyfKfDA1/wH1QaioHKgGS7NLFVZiOikIkrPClK/kbGyTcWMPE
+	d23Il3Fp/5DvlRY5ZZWObWdVZNiYEvUVLL/08EpEqCSPQqtCRGxzrGsvyZgLW0A4tWtFF5E9MY9eY
+	6hVMnxHS/qqUoRPGIiVQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb1i5-0000000AFTK-1SSX;
-	Tue, 08 Dec 2026 20:22:49 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xb1kj-0000000AFwc-3TFh;
+	Tue, 08 Dec 2026 20:25:33 +0000
+Received: from mail-yw1-x1136.google.com ([2607:f8b0:4864:20::1136])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb1hz-0000000AFRc-433c
+	id 1xb1kf-0000000AFv6-2jvV
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 20:22:44 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1138F60D89;
-	Tue,  8 Dec 2026 20:22:43 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796761362;
-	b=218GTFLTKWeUsI3fgnuO/0YJKdFsoeu/XNdQsUZBW2YkNzYlhnfn9j+ZLPa2SH7O+EE3
-	 TNPOXa1DQEHJuhZHIz/ayIZW3ej5VFbNItXWkIDVteOzMxFhJ0bxybzFmVdPh9b9ER4DU
-	 s/+CSjiV5gV9IsEOQkxIqVnFfDC6hUUwJGNF4j3O857XdoF+0jQfGQRQ8PEAaXPBLSiJB
-	 RTmiFGxmpV7ARhg46IBTIFoLJlnjw7T6149qwrY20oXSQ4IJIKmg4T9JhBaOpycvx92A7
-	 X9tmxw4eJc+tzyfTrq0aJyrfHzhRpS3naO4NwEDB/SY+6P1VIL3eLTRpBj4v7NogbAQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796761362;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=wG5bvlwEkG6g9TYXFHc+UAhknXHq9bMx1otR3ymdUv4=;
-	b=03XMegJRI9hIZNg1//lGAwxYX/ErIFjZj4Nuc9GTBJxz/uPXxVIjsq4IBz3u1BYuUTL8
-	 vuGXXhsbhX5mUT/DhgU0fiAKaABBZ4UU26PPL4uD+nV2wiJ5h6sy3WbOTzQDi8N4ECi2d
-	 n6TDjFKnzHpfFiB+2leHla/JnlemSsHdLJwO8hnyOhQCeNpiT1Lg4SmoBpeOj1avFRTBV
-	 UiyLhKKE728SwayF1QG8/Zoo1m8KFXpARaHXDIVOsIykQwfohhZSI8E8WA8SItVOVKZSS
-	 wS+Il8Eu6KiA0yTmPcNwhb6AFxOcipTdgkPiCxJo/szs9M1J1dKlvrs0vS/6di50C3A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3F7701F00A04;
-	Tue,  8 Dec 2026 20:22:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796761362;
-	bh=wG5bvlwEkG6g9TYXFHc+UAhknXHq9bMx1otR3ymdUv4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=K8y7fxzVHCcXu4kdbM6wKb6wqsvW2r5xn96pAyf1vS1UIfDmjfGoQPIMYAKxdYJXO
-	 YtdRvh+IH1Kpq2rEuiEpteZvnrc4G2zdQ0xBqkui3Nv3aekdALKA9U8EJGBlB6Gnyv
-	 juToL3Ds0tzuAHOS0S6O60xN3vrRQq83/KlVvHnIJSa9eTJXTNt/Fck9nN9PfJi1aO
-	 aZ671mNoikAZ8qjuUZ7FiXWpj9WX6wi+lrACRZ19bShf3AGbHOEJH6bIrlBPR6TW/8
-	 TX2pt+PQUnQZNlT23H5Iq4TcxQMEE27+DyPpPEPi4CL10r3MVgJMwr7kt9gPYQ6MfV
-	 j3op4y6dDMNdg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C668051543;
-	Tue,  8 Dec 2026 20:22:41 +0000 (UTC)
-From: James Buck via B4 Relay <devnull+jbuck2005.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 15:22:41 -0500
-Subject: [PATCH 2/2] hwmon: (scmi) Keep sensors the platform cannot
- configure
+	Tue, 08 Dec 2026 20:25:32 +0000
+Received: by mail-yw1-x1136.google.com with SMTP id 00721157ae682-8b4d26094beso2716187b3.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 12:25:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796761528; cv=none;
+        d=google.com; s=arc-20260327;
+        b=m58T8EZpv51m9WDdf9WU7F9Rzxkq/VJ20U28GLLp2Wxv6Nd/MlsctMHgcmhUhUrKGP
+         lmnVQZKcjRujxCY0wHBa9oOfssp+2cGUxRihvEOBA6QUnMmwRdQrb0YKhAUl3LpXwsDR
+         4XfePpC/Z29B+UZE9VAYFMdZGLN9VYCapAq53qMkN3EqK/ei08RO4NrPVzctf7X63GO2
+         cai/qkU344YQsptxKi15wSUSmGDt48X2bEPl8KqNhCYH8mVZGz8RCaBRIolRe2XFEmHE
+         YTBr8hlX6rnMDWrf/XH7QmI7y6b0ygjssOmo7tY9YmH6BGxiPoQQSro3wNYvsX/ouuN7
+         PTdg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=58nNd21tudChxwn2VU1oVdMjKIwhNg+1rSk8d9w6QrE=;
+        fh=GLOuGYxdvhRQwOEfhXMYL/ng0y5XYGEaMe9bpcETvy8=;
+        b=k0b0zOjhBERh5HChbhph04EdjiT/DD9XHMBt3/tJPPuvqRnBY/2EBEolT4N8fXl4Tv
+         L6XxnMAIEXLNZEywldwjRH4tjmRTn/HqxzNGsYWnzH7DDPtKBhrYa1XTDesaw/3dKdtA
+         EPPmQMvAnFmjolN8OrJ83TkHUJP+gDwD/a+TI+L9zdoii5qCdDRl8ROGB7Ufq0dVsXqf
+         2ljeHq3pzwHsoxIqMIbIuRMKu83nUIk+e0ZNM+JzhIO6hYzeIg9FoUHe6vxylT9fOqL/
+         OEGmtp1PEW2XTGdOMzpCtxA7Y4nluzmU7Ub4pIIDyabn2MXLWpjPQPv0iyYFnmGBbSAJ
+         yEqg==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796761528; x=1797366328; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=58nNd21tudChxwn2VU1oVdMjKIwhNg+1rSk8d9w6QrE=;
+        b=Ziiv82GIdKRANOrLW/5ZNVj7csgxnoOMSJC2TJ8ng2q4ZpE7TkDE2i2gkLz/gHW9wa
+         0XvgFBAq37caOvbw84mTkP4zqWrHd6aTw5Pf3ZQwVW1YZlSaDRk0c/lTQda5u2g1uoRy
+         kkVw64JZPIrCZC+aLh+VUC19TJugGSPSpp4q6cypdqg8RsVjoLqlPunpVpucEvkFYRjg
+         QSwQgHeNb/L72y991UAfB1ukQJOvArp24sl0ITS/j5lmWtaEG96oCWf2MN5fqzo7qshO
+         C+NYo7i76rd2eGczQyJFlh7EcRZ4qaoitYBEyKlfoil69b9FNprxwYsj8jiwq0AMSDz7
+         nUVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796761528; x=1797366328;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=58nNd21tudChxwn2VU1oVdMjKIwhNg+1rSk8d9w6QrE=;
+        b=RQIT5gYhq59fU9N6YSic/rUmy9bFTigW6SEIew35MRQ2i6TNVDp+CBF9rDJdDlDy0r
+         +tuTUzeTCuixXHjmC+DJp1hds2qRL6C+n7NB1dLJsaXfDysWEbjaMrqbLDNoG/wCVurr
+         BFIxm3tOLHcYPZZ9Viobutm2441Kq4cpDCczg3LJGC70ABWygjx+Glt7e3xg3U/tZvx4
+         3Z52zn9wYszm1FTSK6Wxhvu1yUCvZZKzWP9A9zzPsIkdSN9l5aBjBBafXH2zdHbd3Mt1
+         AuWnaH8uVmq1/HtSF2jqzLAiQhIOatiM+pUO55YrHYWKEi/u/wB/gBNqh6+Qo/TjiwvC
+         7Ang==
+X-Forwarded-Encrypted: i=1; AL+hErGx0oxdCuv6dmtHQliwUUpGoqqK9y+vWkqKop62CbAecjTNYNkb8+YmuZH96ysexDQeTydTb7F8skDHT9nHS48F@lists.infradead.org
+X-Gm-Message-State: AB4q+uHhfAnfcRmop3qfIhAltQ5PjES8mW/5FmiKTYodvsgUCFKppvQ8
+	8+LybYTb7lOUWbX8Mda89ronwkHC3ayTnlC+KclLwN0tQxCMfVzFu9m8tJN9dpiwz4+965XsGue
+	MpxcG9ISil8IXCx7ZKa/IRO+WHX41FB1xfrJ3uoI=
+X-Gm-Gg: AZFdTZfI2DrnkoQXppMnEwHahI6d8tdRwepnn8JPJVCsBpfuc7FlYm1ese4NqxxA4Hs
+	Mt2k2r5tsTM50g290YPgGEofpn2w0yq9pGGH5acMKpOVWN5PS0Ew19Wvm70Ar6GtuV1kz0QRc03
+	tzk43ys+hitkB/nVwLmf8c/fg7nAncoAkSsS8SdXFbYjPm0KTyZCe/0C7tbHewT2PODZnS6M87Y
+	vKov1HPsg7R0Zwox+WGjuY9e0ulDfucEO+sZ1cyZPbcbHk7M9MjXzMFkomlMBZGIlxOJu/83X2K
+	E1oAWvBJWaV5af4Bnlut4Vx/KueCEy0BnNFo8bL1mBQW9v3vDnlz/nbiKqjB3eHzB5qKR7hAONo
+	ADY2lIhAhPbNRcOwZ1tN/FDYws8EhBPvBloKIESTf3PXy5LsRgQiZ8TtwNJWt1MiIiHETcKGoMA
+	LOtudn3p3TgWWttJdwzjhR2tvNy4cjgvnmPaqOf43Y3QTS49J/bYQHRYfm
+X-Received: by 2002:a05:690c:6e87:b0:8b4:cba5:fd6d with SMTP id
+ 00721157ae682-8b735b9f8efmr1735337b3.66.1796761528100; Tue, 08 Dec 2026
+ 12:25:28 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-scmi-cfg-v1-2-05705bc92b5b@gmail.com>
-References: <20261208-scmi-cfg-v1-0-05705bc92b5b@gmail.com>
-In-Reply-To: <20261208-scmi-cfg-v1-0-05705bc92b5b@gmail.com>
-To: Sudeep Holla <sudeep.holla@kernel.org>, 
- Cristian Marussi <cristian.marussi@arm.com>, 
- Guenter Roeck <linux@roeck-us.net>
-Cc: arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-hwmon@vger.kernel.or, linux-kernel@vger.kernel.orgg, 
- James Buck <jbuck2005+linux@gmail.com>, 
- Marek Vasut <marek.vasut@mailbox.org>, stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761360; l=1954;
- i=jbuck2005@gmail.com; s=20261208; h=from:subject:message-id;
- bh=aZcFKkElt+sFzbigFyTRwo3ZkiF+i0FWE1U0hppUZRY=;
- b=f3/GrvdN/XIvxa+qM3tfpUvdofyGafLLLXS5SCCmRLkcFHLZI4Avt/Y8UMsUF8ZZi79/rhHlx
- XPRChyZdzvvBddqc5xwGCu3hZxShzfXeItiRn9EzbBnYZqPwhKVg8Ag
-X-Developer-Key: i=jbuck2005@gmail.com; a=ed25519;
- pk=LmNzr/W1tT/QVymgnQF1QVNS3MKhPSgg38UOQ0gYYGw=
-X-Endpoint-Received: by B4 Relay for jbuck2005@gmail.com/20261208 with
- auth_id=1805
-X-Original-From: James Buck <jbuck2005@gmail.com>
+References: <20261208114537.148960-1-dev@deq.rocks> <CABBYNZKeaFbpbnMER7DhwRLEk3sAJ-7bME86JHPhtuZrEh19eQ@mail.gmail.com>
+ <AD0424DA-599B-4B64-9A8E-058CB009E37B@deq.rocks> <CABBYNZK_8iKesVQ5ZdxYigOKVLiL2yaRq2GeOL+P0n1vwka=kQ@mail.gmail.com>
+ <20261208210552.5c93cb2e@kait2en-mbp15-1>
+In-Reply-To: <20261208210552.5c93cb2e@kait2en-mbp15-1>
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Date: Tue, 8 Dec 2026 15:25:15 -0500
+X-Gm-Features: Aa3M54oq3ttWCWqQtLvyXpY2YMY-Sgx4SagtO2_vhUkYZExtuxAioRUZeD3FZIA
+Message-ID: <CABBYNZLg0WUGeZ_XRqq5pMWRZ-JRQ10wx9+NY8J+VrN6yan=JQ@mail.gmail.com>
+Subject: Re: [PATCH v4 0/3] Bluetooth: hci_bcm4377: resume after ACPI S3 and ASPM
+To: =?UTF-8?Q?Andr=C3=A9_Eikmeyer?= <dev@deq.rocks>
+Cc: sven@kernel.org, marcel@holtmann.org, j@jannau.net, neal@gompa.dev, 
+	asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Raymond Berger <ray.berger@archive.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261208_122529_697122_8715FD91 
+X-CRM114-Status: GOOD (  17.93  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,65 +121,46 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: jbuck2005@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: James Buck <jbuck2005+linux@gmail.com>
+Hi Andr=C3=A9,
 
-Since commit 72804d1631b3 ("hwmon: (scmi) Enable sensors to assure they
-can be read") the driver enables every sensor with SENSOR_CONFIG_SET
-and leaves out the ones where that fails. Since commit 68af85b730f9
-("hwmon: (scmi) Configure sensors before exposing channels") that
-covers the hwmon channels too, not only the thermal zones.
+On Tue, Dec 8, 2026 at 3:05=E2=80=AFPM Andr=C3=A9 Eikmeyer <dev@deq.rocks> =
+wrote:
+>
+> On Tue, 8 Dec 2026 11:39:34 -0500
+> Luiz Augusto von Dentz <luiz.dentz@gmail.com> wrote:
+>
+> > Also, typically I only agree
+> > to ignore low-severity issues; you must try to clear everything else
+> > with Sashiko.
+>
+> I understand and respect your opinion on this. But at this point I am
+> out, because that would add around 200-250 lines of code and comments
+> for actually rather simple fixes. V4 only exists because Raymond's
+> clanker found something that doesnt happen on my 9,1 but on his 9,1 for
+> reasons unknown (Omarchy/modified kernel?). Now Sachiko found something
+> in this possibly unneccessary fix and we are already at v4. I feel a bit
+> like a ping-pong ball between AIs. What they say may all be correct,
+> but it isn't the fun it should be. I mean Linus could be my younger
+> brother.
+> Oh well...I will leave this to others and touch grass instead.
 
-Platforms that do not implement SENSOR_CONFIG_SET fail the request for
-every sensor, so they lose all of their hwmon channels and thermal
-zones, although the sensors read fine. The CIX Sky1 firmware on my
-Orange Pi 6 is one of them: every sensor logs "Error enabling sensor
-... err=-2" and no scmi_sensors channel or thermal zone is left.
+Well if those 200-250 lines would prevent another vulnerability report
+I would take it. And yes, I totally agree it is no longer 'fun' to
+submit contributions and deal with a ton of corner cases that only
+occur on a full moon of a Friday the 13th, but that is the world we
+live in. Don't get me started on having rounds over rounds of review
+to get through even simple fixes and I have to read all of them, but
+in my experience 90+% is accurate so I can't let it pass as if it
+never happened.
 
-The SCMI sensor protocol now reports a missing SENSOR_CONFIG_SET as
--EOPNOTSUPP. Keep the sensor in that case: the agent cannot change its
-state, so it stays as the platform set it up, as it did before the
-driver started to enable sensors.
-
-Fixes: 72804d1631b3 ("hwmon: (scmi) Enable sensors to assure they can be read")
-Cc: Marek Vasut <marek.vasut@mailbox.org>
-Cc: stable@vger.kernel.org
-Signed-off-by: James Buck <jbuck2005+linux@gmail.com>
----
- drivers/hwmon/scmi-hwmon.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/hwmon/scmi-hwmon.c b/drivers/hwmon/scmi-hwmon.c
-index 91a63e92c..9762b296e 100644
---- a/drivers/hwmon/scmi-hwmon.c
-+++ b/drivers/hwmon/scmi-hwmon.c
-@@ -325,8 +325,13 @@ static int scmi_hwmon_probe(struct scmi_device *sdev)
- 		case ENERGY:
- 			type = scmi_types[sensor->type];
- 			idx = --nr_count[type];
-+			/*
-+			 * Without SENSOR_CONFIG_SET the agent cannot change
-+			 * the state of a sensor: keep it as the platform set
-+			 * it up.
-+			 */
- 			ret = sensor_ops->config_set(ph, sensor->id, sensor_config);
--			if (ret) {
-+			if (ret && ret != -EOPNOTSUPP) {
- 				dev_err(dev, "Error enabling sensor %s. err=%d\n",
- 					sensor->name, ret);
- 				continue;
-
--- 
-2.53.0
-
-
+--=20
+Luiz Augusto von Dentz
 
