@@ -2,64 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E5BD606A688
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 21:09:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B547606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 21:09:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e9s1KoCw;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=IQxHaKYH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rYaMhr7z;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=eJTSfPCd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=30/E63dJG6vUt/FwkEfIirqrFaanqfgOsbyRT1l6lDQ=; b=e9s1KoCweozmCCliQQjnqevUEE
-	DluSPzBaCQZM1qE5IJnseGopSCM/zJZhTX98MDosRrxnxXzG8tzJkhtKHM5K2h13xZUoOFX27rYKf
-	ECkdPErqAarYfwseiGtKPbQKs0n3JI2wWqd1b37eZ3r+dcowrH/o5c0k3+oq80Z7XC2uFgee+Stq/
-	GS1/Cmv3PSzTNlB2NDi0hlksF1BuhuA4f1HasIhWYgh01jkr+RtXEIVORW5LsgAZKeqPQGXP7BRHL
-	V9/nngehLJ5vY5PVpINFc0xOpk9W3prl3SttHd6JlHqlls7e1hzSvwHhemClCsKa9xpRY/6s+IrD9
-	k1ZjsHvw==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=6TexNp2ZDl+3hX+Vq6c0lera+2kj3Ba5hH/oMxLRynY=; b=rYaMhr7z895iN0
+	ioz0XzjbCzeFswNLd5bU2Q3bqK7YzMoMQrUcX6dB2zkFqphXPIlSO0At3HZp0xEQLeTEp46jYS2b9
+	OS2rKp8cJa2rtnMBLaRWw0HbyLq/jxZ4UFPJ8146xYmoG1ZZc1fJYBWQxx66CsF71wUjdDRylUkn3
+	FLUoItMGnm5vwb7/cCenvYN7+kl79y4h/n5f+VdlSdvEdOqvPUxgQhH+kkyKga71lSUU7iYbKydMA
+	UdgSu+NAZ7XM4iTHo7agV/nFWBPylD7aCQGGqX2xwTnPfWdqIQuT2iVwmQRteKwMsgWvxO55ulntI
+	LVQ2P8TtFT7ZdkekdVJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb2Qt-0000000ALyc-1RA4;
-	Tue, 08 Dec 2026 21:09:07 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xb2R0-0000000AM35-3Vpi;
+	Tue, 08 Dec 2026 21:09:14 +0000
+Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb2Qh-0000000ALwh-3pra;
-	Tue, 08 Dec 2026 21:08:58 +0000
+	id 1xb2Qr-0000000ALxh-1Ht9;
+	Tue, 08 Dec 2026 21:09:08 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796764133;
-	bh=P+fi2SzJIUVoDQJBfkNs5DSl23m+n8IaWwNA05bBfWo=;
-	h=From:Subject:Date:To:Cc:From;
-	b=IQxHaKYHceWmrsukpbged0WNE3XhxOgYmQZxzxfjhYHgahaY0qvNGmvvId+zOwFOR
-	 LOV+tRdNnQ/IKNkcMuSlKWvuU5qg15mcHpNLj/8OKsClSzEkyVcvw5KQ2e2bcTbNGN
-	 3jTdpJkuYJ8GUnf55gTgESP4myAtcQ5JSP7j5w+3aMz8CdRbvwr2Mk8p6vWo4T4iPu
-	 GjFTPXmHVyVBkCX9T7SK8Y1NbQ2vqS251qvw3xzKQ3JBdd1rvKso9zrARLK1kgDcTK
-	 IsQQrr2qyN+6PLYt4wrFOGJE19yoQainSHULiV0Gc+6gPaCaveXFnkUh8mpZCc0HEb
-	 Vj8hA0ROS8jJA==
+	s=mail; t=1796764143;
+	bh=Ojr4CPkhMmvonRIHNhgph/1SQ75Ajo/2PT1nLoJMfng=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=eJTSfPCdTaaahoHSOQb/E/8kCebAJ1dvPhi+9O8mBfysOmOdWpQPBv4bpZcEAY1lf
+	 vP2XuSth5+GDLVl8vSJbS707hf/9EaEh6NOWVlmSz2dx0ZFt+rZhX70qno0BissFRk
+	 VWYTdA1JWC4xBB4QctOcvPhTBxnK4DJLyTs4m+9MTczjJFzCMiCMHcXy0h4MoFyiBI
+	 BbhogC1R9b9v84hWvMZXDZZ2CgfLw6ZdFgDhqGfGFSBh5tJFvctVEduvyS3GWq1BIY
+	 wGmBFOh9b0YMPUZluKGf9Tg0qSBAYnHK7IUUlb0+5fcvN/p+/wVU8AHVRMpBlsdZYy
+	 mkruTmDqi6zlw==
 Received: from [192.168.0.15] (unknown [100.64.0.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: detlev)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id DA1CA17E03C7;
-	Tue, 08 Dec 2026 22:08:51 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 6088617E03C7;
+	Tue, 08 Dec 2026 22:09:01 +0100 (CET)
 From: Detlev Casanova <detlev.casanova@collabora.com>
-Subject: [PATCH v5 0/8] v4l2: Add tracing for stateless codecs
-Date: Tue, 08 Dec 2026 16:08:32 -0500
-Message-Id: <20261208-v4l2-add-ftrace-v5-0-4ae586a6635a@collabora.com>
+Date: Tue, 08 Dec 2026 16:08:36 -0500
+Subject: [PATCH v5 4/8] media: Add missing types to v4l2_ctrl_ptr
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23QwU7EIBAG4FdpOIuBgULbk+9hPAwwuJhuu9Juo
- 9nsu0u3Ro3d4yTDN/z/hU2UE02sqy4s05KmNA5lqB8q5g84vBJPocwMBBhhRMMX3QPHEHicM3r
- iSN6QjUag8ay8OmWK6eMmPr9s83R2b+TnlVk3Dmmax/x5O7nAuvetS7HTF+CCt7Y2FKIF9PLJj
- 32Pbsz46McjWy8s6seQEuq9oYohgwxON8oChXuG/mvYvaGLAVqqRttWCIj/jesWNdP7uXQ4b/l
- /K+yqOxFDGuLIsYDREzoFbbeYtSGHE/HCHtPcVUJYC+AakDJap3QMEaSTZLD1CnRrjVKE0JY/X
- L8ALqVSQs8BAAA=
-X-Change-ID: 20260608-v4l2-add-ftrace-aec6e7f60a6c
+Message-Id: <20261208-v4l2-add-ftrace-v5-4-4ae586a6635a@collabora.com>
+References: <20261208-v4l2-add-ftrace-v5-0-4ae586a6635a@collabora.com>
+In-Reply-To: <20261208-v4l2-add-ftrace-v5-0-4ae586a6635a@collabora.com>
 To: Daniel Almeida <daniel.almeida@collabora.com>, 
  Mauro Carvalho Chehab <mchehab@kernel.org>, 
  Steven Rostedt <rostedt@goodmis.org>, 
@@ -74,8 +68,9 @@ Cc: Detlev Casanova <detlev.casanova@collabora.com>, kernel@collabora.com,
  linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_130856_346993_A0F6C22C 
-X-CRM114-Status: GOOD (  19.16  )
+X-CRM114-CacheID: sfid-20261208_130907_130209_0E276D99 
+X-CRM114-Status: UNSURE (   8.39  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -95,157 +90,41 @@ X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi !
+The v4l2_ctrl_ptr union contains pointers for all control types, but
+v4l2_ctrl_hevc_decode_params and v4l2_ctrl_hevc_scaling_matrix are missing.
 
-This patchset aims to improve codec event tracing in v4l2.
+Add them.
 
-The traces added in visl by Daniel Almeida are moved to the global trace
-events.
-They are adapted to trace each field separately and not just the
-whole struct so that userspace can filter on different fields and
-libraries like libtracefs and libtraceevent can be used to list the
-fields instead of parsing the trace printk's.
-
-The trace event templates are also reworked to avoid long lines, but
-quoted string splits are kept as they don't cut words.
-
-A client_id field is also added to each trace event, helping userspace
-track different decoding sessions (contexts). It matches the
-v4l2-client-id value exposed in the fdinfo of the corresponding file
-descriptor.
-
-This series is based on the v4l2 fdinfo series [2], which provides the
-client_id.
-
-Also for better tracking, stream on and stream off events are added as
-well as HW run and HW done events to track decoder core usage.
-
-The main focus is to be able to generate perfetto traces to show VPU usage,
-a perfetto producer using this can be found at [1].
-Other controls can be traced later as well, this patch set only focuses on
-mem2mem type drivers.
-
-checkpatch.pl --strict reports alignment issues in the trace headers,
-they are intentional. No other warnings should be reported.
-
-[1]:
-https://gitlab.collabora.com/detlev/v4l2-perfetto.git
-[2]:
-https://lore.kernel.org/all/20261208-v4l2-add-fdinfo-v6-0-f73e7cd756ba@collabora.com/
-
+Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
 Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
 ---
-Changes in v5:
-- Base the series on the v4l2 fdinfo series [2]
-- Drop "media: Add tgid and fd fields in v4l2_fh struct"
-- Replace tgid/fd with the v4l2_fh client_id in all trace events, matching
-  v4l2-client-id in fdinfo
-- Rename the v4l2_fh_class event class to v4l2_client_class
-- Trace all controls of a cluster, not only the master
-- Only trace active H.264 reference list entries (by slice type), valid
-  H.264 DPB entries and active HEVC DPB entries
-- Add the entry index to the HEVC DPB entry trace
-- Add missing AV1 frame fields (frame_type, interpolation_filter, tx_mode,
-  global_motion, segmentation feature_data)
-- Add missing HEVC decode params num_delta_pocs_of_ref_rps_idx field
-- Fix missing flags, field types and print formats in control traces
-- hantro: Use the cycle count from the fdinfo metrics series instead of
-  reading it in the driver
-- hantro: Trace hw_done on VP9 prepare errors to keep run/done paired
-- Document that hw_cycles is 0 when the driver cannot provide it
-- Document client_id in visl.rst
-- Reword commit messages and fix typos
-- Link to v4: https://patch.msgid.link/20261127-v4l2-add-ftrace-v4-0-24138479002f@collabora.com
+ include/media/v4l2-ctrls.h | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Changes in v4:
-- Update visl doc with new trace names
-- hantro: Move hw_cycles in vpu to avoid ctx race in irq with watchdog
-- hantro: trace run before starting watchdog and done after canceling watchdog
-- Trace controls from p_new instead of p_cur
-- Trace controls if there was no errors
-- Add missing EXT_SPS_LT and EXT_SPS_ST tracing
-- Allow fd to be 0
-- Also report queue type in run trace
-- Move v4l2_ctrl_vp9_frame tracepoint symbol to the VP9 code block
-- Use s32 instead of u32 for file descriptors
-- Fix a HEVC flag print in trace
-- Link to v3: https://patch.msgid.link/20261125-v4l2-add-ftrace-v3-0-1d1db48372ed@collabora.com
+diff --git a/include/media/v4l2-ctrls.h b/include/media/v4l2-ctrls.h
+index cec9217d97ac..6e363262c868 100644
+--- a/include/media/v4l2-ctrls.h
++++ b/include/media/v4l2-ctrls.h
+@@ -49,6 +49,8 @@ struct video_device;
+  * @p_hevc_sps:			Pointer to an HEVC sequence parameter set structure.
+  * @p_hevc_pps:			Pointer to an HEVC picture parameter set structure.
+  * @p_hevc_slice_params:	Pointer to an HEVC slice parameters structure.
++ * @p_hevc_decode_params:	Pointer to an HEVC decode parameters structure.
++ * @p_hevc_scaling_matrix:	Pointer to an HEVC scaling matrix structure.
+  * @p_hdr10_cll:		Pointer to an HDR10 Content Light Level structure.
+  * @p_hdr10_mastering:		Pointer to an HDR10 Mastering Display structure.
+  * @p_area:			Pointer to an area.
+@@ -81,6 +83,8 @@ union v4l2_ctrl_ptr {
+ 	struct v4l2_ctrl_hevc_sps *p_hevc_sps;
+ 	struct v4l2_ctrl_hevc_pps *p_hevc_pps;
+ 	struct v4l2_ctrl_hevc_slice_params *p_hevc_slice_params;
++	struct v4l2_ctrl_hevc_decode_params *p_hevc_decode_params;
++	struct v4l2_ctrl_hevc_scaling_matrix *p_hevc_scaling_matrix;
+ 	struct v4l2_ctrl_vp9_compressed_hdr *p_vp9_compressed_hdr_probs;
+ 	struct v4l2_ctrl_vp9_frame *p_vp9_frame;
+ 	struct v4l2_ctrl_hdr10_cll_info *p_hdr10_cll;
 
-Changes in v3:
-- Rebased on master
-- Fixed sps_st field size in traces
-- Fixed checkpatch issues (except parenthesis alignment in trace headers)
-- Link to v2: https://patch.msgid.link/20260610-v4l2-add-ftrace-v2-0-9756edf72ac1@collabora.com
-
-Changes in v2:
-- Don't modify the printk format
-- Trace all fields of the structs instead of the whole struct as a buffer
-- Remove fdinfo patches (they will come in another patch set)
-- Fix long lines
-- Rename v4l2_requests.h trace header to v4l2_controls.h
-- Add basic documentation
-
-To: Daniel Almeida <daniel.almeida@collabora.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>
-To: Masami Hiramatsu <mhiramat@kernel.org>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: Benjamin Gaignard <benjamin.gaignard@collabora.com>
-To: Philipp Zabel <p.zabel@pengutronix.de>
-To: Heiko Stuebner <heiko@sntech.de>
-Cc: kernel@collabora.com
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-media@vger.kernel.org
-Cc: linux-trace-kernel@vger.kernel.org
-Cc: linux-rockchip@lists.infradead.org
-Cc: linux-arm-kernel@lists.infradead.org
-
----
-Detlev Casanova (8):
-      media: Move visl traces to v4l2-core
-      media: Map each struct field to its own trace field
-      media: Add client id to the v4l2_controls trace fields
-      media: Add missing types to v4l2_ctrl_ptr
-      media: v4l2-ctrls: Trace stateless controls when they are set
-      media: Add stream on/off traces and run them in the ioctl
-      media: Add HW run/done trace events
-      media: hantro: Add v4l2_hw run/done traces
-
- Documentation/admin-guide/media/visl.rst           |   28 +-
- drivers/media/platform/verisilicon/hantro_drv.c    |    8 +
- .../media/platform/verisilicon/hantro_g2_vp9_dec.c |    4 +
- drivers/media/test-drivers/visl/Makefile           |    2 +-
- drivers/media/test-drivers/visl/visl-dec.c         |   76 -
- drivers/media/test-drivers/visl/visl-trace-av1.h   |  314 ---
- drivers/media/test-drivers/visl/visl-trace-fwht.h  |   66 -
- drivers/media/test-drivers/visl/visl-trace-h264.h  |  349 ---
- drivers/media/test-drivers/visl/visl-trace-hevc.h  |  464 ----
- drivers/media/test-drivers/visl/visl-trace-mpeg2.h |   99 -
- .../media/test-drivers/visl/visl-trace-points.c    |   11 -
- drivers/media/test-drivers/visl/visl-trace-vp8.h   |  156 --
- drivers/media/test-drivers/visl/visl-trace-vp9.h   |  292 ---
- drivers/media/v4l2-core/v4l2-ctrls-api.c           |   15 +
- drivers/media/v4l2-core/v4l2-ctrls-core.c          |  143 ++
- drivers/media/v4l2-core/v4l2-ioctl.c               |   22 +-
- drivers/media/v4l2-core/v4l2-trace.c               |   50 +
- include/media/v4l2-ctrls.h                         |   19 +
- include/trace/events/v4l2.h                        |   83 +
- include/trace/events/v4l2_controls.h               | 2708 ++++++++++++++++++++
- 20 files changed, 3069 insertions(+), 1840 deletions(-)
----
-base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
-change-id: 20260608-v4l2-add-ftrace-aec6e7f60a6c
-prerequisite-change-id: 20260610-v4l2-add-fdinfo-a790fceab329:v6
-prerequisite-patch-id: 67cc947b66df690df25d2d46632f221c26c5cbc7
-prerequisite-patch-id: 936e19d965caf476d82f90b230f9a7be5a7056bf
-prerequisite-patch-id: 087431e5b4edafc657446a5104c99eccc2641e94
-prerequisite-patch-id: 15fe104c6da3e977496e8c160d033f92bc44a8f1
-prerequisite-patch-id: 4e26c408287d32dff9a88d3d1a8ad77143949c9a
-prerequisite-patch-id: b04912566b050f39e0e08ca643726a502839ca9d
-
-Best regards,
---  
-Detlev Casanova <detlev.casanova@collabora.com>
+-- 
+2.56.1
 
 
