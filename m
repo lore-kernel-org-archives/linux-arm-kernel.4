@@ -2,39 +2,39 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E888606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 16:20:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B1EA606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 16:20:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OqIdY1M7;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=jN2Vk9Q+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R5phrjBX;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=BwSFFrhw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
 	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1sCaiQvzQ2jK+1T020pOLjlZ8w1Bdw75MVaXKqmENfM=; b=OqIdY1M7wvzO8K
-	QIW+whooNgQKsaVpJOTkJZbRH8K+sFKZtYRKD2oZyK8C0EhBpOXb2gEj6sT1bVwZjvJsgzNH/BbfJ
-	MucRFbOwdH2NdevUcwtGF64tNEKDaqrX7gJwTcypOa207EuomexQl7ZXYs6j/ErCpxnSEumC2YJxb
-	xuujHq/rIVhvJR/v/2VHgXZw7Ohhb+Q/T5zCAJVj1hHf/Lp+De/AF1vmL49wzQf6J37MZSj+t8Fxk
-	36RLfuO0CsJ5aMqgNarJa0pCEbhT0Nny1G0OG1ZDPF2erofzvLLS/bKgYVs5vNAAPQCFPW73oslp1
-	Z4yGQG8nQWULbJsozqLw==;
+	List-Owner; bh=FjOse753/6fNFX9vH0S/brHyz0NBi/NtFqMYFR8iFAE=; b=R5phrjBXhvfcN2
+	Oi2RXXEhN2sC93ge7GmWZp1uUMmRAGqG4t5RwRqiTC7ljhwitFe9VE10WXt24aPDPu82tugkzugTZ
+	AoAxILhgqBAzFFgrjMB3iPjXb0z8SzV5IWwhbTAIK2YYhTTKazjbnqgx/6SVW2MXvfimDDcdU9iOh
+	WCUtxuoOzAJZbZ6ywWnYxHkvLNSli314InZRif3oH38KtBEowoS7Vs+SUenUEV/+Yss1GWSjse+oT
+	LzDgshIeJthi9nKy1Kad1ntVGJ5AqllGKY8Or17hRGr/gD+NjRUD+BAigeLhMy1ewQGaXzivUsiQO
+	dBWHNtEqlRmlbmEOqakw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaxvJ-00000009ZaK-2nhh;
+	id 1xaxvJ-00000009ZaA-2LjB;
 	Tue, 08 Dec 2026 16:20:13 +0000
-Received: from mail-norwayeastazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20f::7] helo=OSPPR02CU001.outbound.protection.outlook.com)
+Received: from mail-northeuropeazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c200::5] helo=DUZPR83CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaxv9-00000009ZW2-2W3m
+	id 1xaxvB-00000009ZW7-07lY
 	for linux-arm-kernel@lists.infradead.org;
 	Tue, 08 Dec 2026 16:20:06 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bH4PvvkBbhfXlYJA3LIL6D/bDqORvyWGmxDdqJEQwD3RcZZSwfMMwpe3wj+/nR2mM00bF2+Oa28pm1Jke6KGsOOHkEUyf0fJCaaeRzHcIhw8/XMxDKeBr2ry4rQBhaKl/raMQIjDMm0Jbfk/V8zL2w3yavD+NarAuFbxbjZXBohtwklqqCZBSBiuf3TaFvW2yXM3iv5j/812FpbiH0uILERctbBY/Dy0i2AHjhCGGKKpvZOI7IdaSgXoeHEAROaHG02X+iBLbFWThlMzI86wM71UzvAN4DROg6t0QFD9fsXn28ORUHq9d+DJty3cBN8qGGkf8o21R7ys5LKTOmlfhA==
+ b=M+6s9/V1hw4I9jISQhOlZw4BCPLSjhAv+qbsSj2Zmj9T31CYi0JhF+39n58XPvSHTx2Ave4lfxMd0UETX1uXZesIzfT6FSPiCiKGakvDw3VixNFHeSrkmynSwo1P++u7HR55YZvMbkZzybKjTefvNcS9e2c0dIluGV9Fg0+mM4GCE1zT+1ViqV3jD7Xg9AxdshVoa/muf1dV5e6mYjAusAcump81OW4trSjv0eTacbTmke3tOlmgjqecBw2Xxs0qxcLp+vqH6Apy6lqUVqTljzj2qhrppyybZgolZW8cpbxoszXIGKtce+7t2woqBmFfPzg5H4Zr2Xex34mgHCVhJg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1sCaiQvzQ2jK+1T020pOLjlZ8w1Bdw75MVaXKqmENfM=;
- b=WM9Yu0PNvx7DZJyef7WhqcFChv4UWWAPY2b5+HakSU6yU5buR0Xl9Y0uhXJynKyfvI+DWrvBEFYLEI/R0+MTromcRmB8LZMRZ9X+KQZc6zp4H6Gc9hzx8ACx07ldYg3HaOxnE7vlWCLvNappAMGPiWdNksTNQcsW8CG9+MkPu19t2kv7po8aYk/X6tgXh2MMf7gS/CXvrluwEBrXMWj865O0YVoPDXGsRaIlJZYKs14DCIgbxWQLGKgazPcIbhtV/x8FKF/Sgn049fsTO2s0CIjmWRXt7cgNCE50asXcLGiQGweXHD8spX7jzEHEU6Lipvd/uYFjmS2mOIJwlHtp5A==
+ bh=FjOse753/6fNFX9vH0S/brHyz0NBi/NtFqMYFR8iFAE=;
+ b=KkqmeisM4HhjlmN1yOQdphYQN9XKwrHeAPrqxebrEK4YYkmHg4cbRCiVFgk76IC9JAgEQ4p5OAH4j6bRopy9HVWTs8K6lJy2J338QoBFtaY6Wy6/ewN/WZ57vojtdAqVAXtwKlgDF8bhBnSvYnxRdw1zsGuhv9mWuOrWqzKMqCNBy3HuLzmdp837J27WqcEOSGIJA7Ac3CCKQRantJgqxf/Vwt+ZAzrTbCzmo17ZfYPOo4K0L8AMd9awo3Zivn9duCJHaDfCtYekH2gcXtPoO3CE9Nu8KGPB5b7s4kpO/3VmF9/OWv5xcot/s5mYDUFAEI126JBZ6ufpeY/paZxR6A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
  164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
  dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
@@ -42,18 +42,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1sCaiQvzQ2jK+1T020pOLjlZ8w1Bdw75MVaXKqmENfM=;
- b=jN2Vk9Q+nhiiPnKd9rKs5T0LsoiBZ2GboyXyo+CYHTqsCNgEE49iQYqC+lQM8bTfwkWv9PIbL3xsIHbEN4Bac0xLMJuWguWLBtT8OWc6pwDVOgKJn7zsUnQSCu3q9tzR6l11Iw5bfFRgWXIkfFmmHtGYQb3RFfuVPy+3g7HuycqL/W3ZayPls59n4oiUHnG87c1tmRw+TWcmsSNZ1WRHCeae8DtqFXu2ugYEmG5emksgH5IgD6QO4a3acarriVHKErkUsU6fuVIWxRbtjaPOesqC+ehi4Gg/tx+XxtozfSKpLhY/GYaKRAufdrfUEJk6fd6L53yyLbpysVOVRqUvDg==
-Received: from AS9PR04CA0168.eurprd04.prod.outlook.com (2603:10a6:20b:530::13)
- by PAVPR10MB7540.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:102:2f7::17) with
+ bh=FjOse753/6fNFX9vH0S/brHyz0NBi/NtFqMYFR8iFAE=;
+ b=BwSFFrhwquB56m0RJbXf3NmpfriTWX6IWua6mPvo8sOguAFu/4QK83HO/ttjOxmJTBNJYAvA0K2oW7uRsuF02wgsbmvG+ppro7csET9LOGWazDyZJ9qB68EsTdASRyriZklvu7bu+iRbW+y4nxbKJKI205jnNfiCVAvOpLaSE8XkUI5bqtb6Q6MmZtHg/Cb1fPMFEkUOVygz2dnKY+oS5xEh5NJ76VKPetIDLZTfJwWAXX3Wg8K0ryGqXX1UPzKt5DiCvW2IuRC9y9uSC/eWVDOTyX73j4FIMTiMYLce//119j3pjytBSw8xmvPLLNE00H6PviGKZFTnirEDAU8gNA==
+Received: from AS4P195CA0026.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:5d6::12)
+ by GV1PR10MB8371.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:1cd::16) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
- 16:19:58 +0000
-Received: from AM2PEPF00070CF8.eurprd02.prod.outlook.com
- (2603:10a6:20b:530:cafe::97) by AS9PR04CA0168.outlook.office365.com
- (2603:10a6:20b:530::13) with Microsoft SMTP Server (version=TLS1_3,
+ 16:19:57 +0000
+Received: from AM2PEPF00070CF7.eurprd02.prod.outlook.com
+ (2603:10a6:20b:5d6:cafe::2c) by AS4P195CA0026.outlook.office365.com
+ (2603:10a6:20b:5d6::12) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
- Dec 2026 16:19:58 +0000
+ Dec 2026 16:19:57 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
  is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
  header.d=none;dmarc=fail action=none header.from=foss.st.com;
@@ -61,26 +61,26 @@ Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
  designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
  client-ip=164.130.1.59; helo=smtpO365.st.com;
 Received: from smtpO365.st.com (164.130.1.59) by
- AM2PEPF00070CF8.mail.protection.outlook.com (10.167.242.10) with Microsoft
+ AM2PEPF00070CF7.mail.protection.outlook.com (10.167.242.9) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 16:19:57 +0000
+ 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 16:19:56 +0000
 Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
  (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 8 Dec
- 2026 17:21:07 +0100
+ 2026 17:21:06 +0100
 Received: from localhost (10.48.87.222) by STKDAG1NODE2.st.com (10.75.128.133)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 8 Dec
- 2026 17:19:57 +0100
+ 2026 17:19:55 +0100
 From: Amelie Delaunay <amelie.delaunay@foss.st.com>
-Date: Tue, 8 Dec 2026 17:19:42 +0100
-Subject: [PATCH v3 4/4] dmaengine: stm32-dma3: replace hardcoded LLI size
- with aligned descriptor size
+Date: Tue, 8 Dec 2026 17:19:40 +0100
+Subject: [PATCH v3 2/4] dmaengine: stm32-dma3: set LL base address when
+ transfer starts
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261208-dma3-fixes-v3-4-72c3911f23a4@foss.st.com>
+Message-ID: <20261208-dma3-fixes-v3-2-72c3911f23a4@foss.st.com>
 References: <20261208-dma3-fixes-v3-0-72c3911f23a4@foss.st.com>
 In-Reply-To: <20261208-dma3-fixes-v3-0-72c3911f23a4@foss.st.com>
 To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, "Maxime
@@ -89,34 +89,34 @@ To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, "Maxime
 	<amelie.delaunay@foss.st.com>
 CC: <dmaengine@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
 	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	"Frank Li" <Frank.Li@nxp.com>
+	<stable@vger.kernel.org>, Frank Li <Frank.Li@nxp.com>
 X-Mailer: b4 0.16.0
 X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
  (10.75.128.133)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AM2PEPF00070CF8:EE_|PAVPR10MB7540:EE_
-X-MS-Office365-Filtering-Correlation-Id: e91065bc-9544-47ed-f58f-08df55471a31
+X-MS-TrafficTypeDiagnostic: AM2PEPF00070CF7:EE_|GV1PR10MB8371:EE_
+X-MS-Office365-Filtering-Correlation-Id: bfff6e6b-907a-420b-7916-08df55471970
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|82310400026|376014|1800799024|36860700016|11063799006|22082099003|18002099003|261102123227099003|56012099006|10067099003|261021123027099003|261021121427099003|261022075727099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: Ze4dSIg6cLVpSI5hUbUg3ok8Vl+fMyYUjWnHFkUOuhvZl6TKML1zPXGWCICnEmZuf5MFBwCQvouLRZJS7bgGYXn/OwJk7YcUDOYtXCCIDFVf1z13irsnJaQOJo9R2NrLpoVHT139Pp9r4vfiOp/TERTY4JJql/l7okPJfHpUj6WCseNqqymJ9nM6lfn3okg1deRYEIaTQBZsPwAMbiNniO3pjPw1qB/HW9RaPyVhEJJimVjHApdquNf05jc7geL5Nu4CHFq/Q3FIuwxyZYXDu41TiVV6Zb1HjUwzLKuZwKwchSBd9siIj6x7rht4lC7kw0wYmCTex/iSVIC+4kZamXBpXjWKFzAMtyIg0IREm0SRFQn6wv3FSGQG4rpn/jH3K5fG+RNKjF3MLfHZdzmkQ5RErozyptqjLEFTnjTEpIdazjJ1RS8mx1UAKhYyuR6BcEwACA5TsrnyzR+++m+rwv4p5UCxyTAv/34atEP4bq5K0hFbk7CEKSCDYsRoCYDvHYdQxHQoexFBdoT1XsBvJ5ICGsxbj7DpUVUd2A3OF9EG3bW8eIYqwd/LeIfiWRf6Q5XkmifxwuJgOflsOYWw4RsCTC/qtXw5G/r/yAeSt2o31UPQMt1S8+MKIpO9DmncdHLhxIt1DIf+1ecMjpJqBWGs5+M8HfE3eRCQ8EpVzEeU42Ex05ryXMu0bqyhRum9DiOr8hfXvX6w2/t+pNfIrA==
-X-Forefront-Antispam-Report: CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(376014)(1800799024)(36860700016)(11063799006)(22082099003)(18002099003)(261102123227099003)(56012099006)(10067099003)(261021123027099003)(261021121427099003)(261022075727099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|82310400026|1800799024|376014|36860700016|5023799004|11063799006|6133799003|261009223027099003|18002099003|22082099003|261022075727099003|56012099006|10067099003|261102123227099003|261021123027099003|261021121427099003|261022105027099003|261026140227099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info: 5yGaMTY0chFFGyTYSJA5uHug0SC6Kyqb4QAREXXqndTcsBJHmkYf4dxm6yCtZDOY1VqzjMZFMXTAhwhOqx1DxDgXp6yQHlXwPPNYnDGWqmveFa2Rs3yxGN13Gyxy6QBfBdGDAaYxqyOrG+cazt5RM9lexvmK6l7VTmJykrZgqDuk+zQ+SvUvoRKXa+M+Oh3Kq+I+or+STRFOfsCn31JvhAAWNkQ6dVVrnX+i0QGBgcUK2qwe1EVrPV9CHDBWpOapwojB+nCz13SpxONuD3UiCqv/oDj9MnFzT5wfZxIPAlM4KrWvpBl7fsS/cSUr1+J5RmTR3j+PTp+IteDuICyYHgBSnYIO3jz0xcbZVSOtE5xwgzbRFG7mH5NeTm17PTYR3tufZJiT1sLM1OETn5AX30Vt8a81w6yL4e9gD073h7lDPRuI2Zu7Jfs1KddGqttPiC574N8zbO5hcXidoOc3pLqzGW9w/T6mr733so0Tcru6m4tXYfUx1uwzDyiBGim7ntaVMlHj2zbIwptBEducnBMEs+7Vi4BraiOZTGZ9pqyXvdFIhfFR7LzSk2oZjVi+kw+rsJFBTa3GO4itX2GoTQU6uQb0e9MkBTuVdkzoILGG+lXZ8z0HGDH3eoVeR3SiJq4YVGeEmdNG2vcTl/ycasiRdPYRXklwKAYH80hGMiZgCY3fGG4/nyd0/9Rk1TfTAwJMOwl/z3Kd9/qYBnT6tw==
+X-Forefront-Antispam-Report: CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(1800799024)(376014)(36860700016)(5023799004)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(261022075727099003)(56012099006)(10067099003)(261102123227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261026140227099003)(261028144727099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: awa1L6OCYlkOyO8916dSdtsY1SQTprc05FcsQu/0BGM++4KtidFT/4yOhYWdbVvoKw2mnSEGupDbYyfXnW2Il24PPuaSZXHNxfBAqJ0CwG1ADibx0jZa9LMjedOpI82Yvw1iHM717/d27kUwKlGKiIxniViGZIb21nOJM8LwL0ykguotluW5JjPXIRHHszgf6lCX7c7nxEU6wjYF2LaFCi1t7GaUwDUJrzqitK5FH61zX2DfhriWfocD8UWBbL4uM/F4Z5di2xZ+1z39fkFOGjC3slvDLCObo/F0IV3Gcce1yh38MCJgDJv8nkEL2kiAmDJYmffiAvAaZw2nf3bP2qiNY3moaoQsLkhCjce13UH4pXWp/GWDQOdzLhszEg8txNjqaCmCXseN29nj/TuoC6yKHTZhni+tBqSw3wI5+EeLWHBx3mFwNFV7a/kcWUIT
+X-MS-Exchange-AntiSpam-MessageData-0: xVEYAGq9nzIZIXrnN1gT71RqOfxJDnpeEqGMNZTTtIWoPDVsFF7Lj/bZCYUK2K4gT2vXDPGgjWNeyK4SfT9c6vVUIkhDxRhQwyebETf76FcsGxYu723OuGGm3qFDstuUXrIBhXYuklMfWwi2KGJmF9a4wIdGNA5equmhkHhRifIsrdLMBYkINbmaEpa8JSWkWuHdKRtQ2saN5DqtOwTEjbUTLUbi/D6jn2qUiedXj0BiigWSrVZRvzUJFywiqhcuNUnCoF3STKbtNKWxLv+B1vD/9i1TaPDs1BH+8qUTgRTU4jZdOvbJGw3GMYZYYoi7XiAw1Lw1PnJQOHtpV/bAiUej6jjiMH4ASGtEzhJxAznF8ZCEohVK/ZuYabkrHNcbP7ynYhBz7CcmqWGfK0yLx4rK/uW9NGOUqZa6DjMlaADrvBqaotpF12HRdHvTleVe
 X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 16:19:57.9665
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 16:19:56.6867
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: e91065bc-9544-47ed-f58f-08df55471a31
+X-MS-Exchange-CrossTenant-Network-Message-Id: bfff6e6b-907a-420b-7916-08df55471970
 X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource: AM2PEPF00070CF8.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: AM2PEPF00070CF7.eurprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAVPR10MB7540
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR10MB8371
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_082003_708390_BA56EA1B 
-X-CRM114-Status: GOOD (  14.76  )
+X-CRM114-CacheID: sfid-20261208_082005_120959_C589594C 
+X-CRM114-Status: GOOD (  11.38  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -136,65 +136,64 @@ X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The DMA3 driver currently hardcodes a 32-byte descriptor size when
-computing the maximum linked-list size and validating the number of
-descriptors to allocate.
+Linked-list (LL) is allocated in stm32_dma3_chan_desc_alloc(). The LL is
+then used when starting the transfer in stm32_dma3_chan_start(). Nothing
+prevents a user from preparing another transfer before starting the
+previous one. If, for the same channel, another kind of transfer is
+prepared (using dmaengine_prep_xxx API), the LL base address may change.
+This address could be overwritten in the CxLBAR register if the channel is
+disabled, or the CxLBAR might not be updated if the channel is enabled,
+leading to a mismatch between the transfer being started and the LL pointed
+to by CxLBAR register.
 
-Compute the descriptor size from the aligned size of
-struct stm32_dma3_hwdesc, introduce a dedicated STM32_DMA3_MAX_DESC_COUNT
-macro, and use it both for the segment size limit (STM32_DMA3_MAX_SEG_SIZE)
-and for the descriptor count check (in stm32_dma3_chan_desc_alloc()).
+To avoid this, write the LL base address in CxLBAR when starting the
+transfer instead of when the linked-list is allocated.
 
-This also corrects the maximum descriptor count: CLLR_LA holds the offset
-to the next descriptor, so for a descriptor size of N bytes the last
-valid descriptor is at offset (count - 1) * N, and the maximum number of
-descriptors is (CLLR_LA / N) + 1.
-
+Fixes: f561ec8b2b33 ("dmaengine: Add STM32 DMA3 support")
+Cc: stable@vger.kernel.org
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Amelie Delaunay <amelie.delaunay@foss.st.com>
 ---
- drivers/dma/stm32/stm32-dma3.c | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+Changes in v2:
+- emtpy line added between parapragh following Frank Li's review
+---
+ drivers/dma/stm32/stm32-dma3.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/dma/stm32/stm32-dma3.c b/drivers/dma/stm32/stm32-dma3.c
-index afd6b61cbecd..0ee467d8cedd 100644
+index 25c1f6bcca5d..f7e3ad61c823 100644
 --- a/drivers/dma/stm32/stm32-dma3.c
 +++ b/drivers/dma/stm32/stm32-dma3.c
-@@ -251,12 +251,14 @@ struct stm32_dma3_hwdesc {
- } __packed __aligned(32);
+@@ -396,7 +396,6 @@ static void stm32_dma3_chan_dump_hwdesc(struct stm32_dma3_chan *chan,
  
- /*
-- * CLLR_LA / sizeof(struct stm32_dma3_hwdesc) represents the number of hdwdesc that can be addressed
-- * by the pointer to the next linked-list data structure. The __aligned forces the 32-byte
-- * alignment. So use hardcoded 32. Multiplied by the max block size of each item, it represents
-- * the sg size limitation.
-+ * (CLLR_LA / STM32_DMA3_DESC_SIZE) + 1 represents the number of hwdesc that can be addressed
-+ * by the pointer to the next linked-list data structure.
-+ * Multiplied by the max block size of each item, it represents the sg size limitation.
-  */
--#define STM32_DMA3_MAX_SEG_SIZE		((CLLR_LA / 32) * STM32_DMA3_MAX_BLOCK_SIZE)
-+#define STM32_DMA3_DESC_SIZE		ALIGN(sizeof(struct stm32_dma3_hwdesc), \
-+					      __alignof__(struct stm32_dma3_hwdesc))
-+#define STM32_DMA3_MAX_DESC_COUNT	((CLLR_LA / STM32_DMA3_DESC_SIZE) + 1)
-+#define STM32_DMA3_MAX_SEG_SIZE		(STM32_DMA3_MAX_DESC_COUNT * STM32_DMA3_MAX_BLOCK_SIZE)
+ static struct stm32_dma3_swdesc *stm32_dma3_chan_desc_alloc(struct stm32_dma3_chan *chan, u32 count)
+ {
+-	struct stm32_dma3_ddata *ddata = to_stm32_dma3_ddata(chan);
+ 	struct stm32_dma3_swdesc *swdesc;
+ 	int i;
  
- /*
-  * Linked-list items
-@@ -401,11 +403,10 @@ static struct stm32_dma3_swdesc *stm32_dma3_chan_desc_alloc(struct stm32_dma3_ch
- 	dma_addr_t base_addr = 0;
- 
- 	/*
--	 * If the memory to be allocated for the number of hwdesc (6 u32 members but 32-bytes
--	 * aligned) is greater than the maximum address of CLLR_LA, then the last items can't be
--	 * addressed, so abort the allocation.
-+	 * If the memory to be allocated for the number of hwdesc is greater than the maximum
-+	 * addressable by CLLR_LA, then the last items can't be addressed, so abort the allocation.
- 	 */
--	if ((count * 32) > CLLR_LA) {
-+	if (count > STM32_DMA3_MAX_DESC_COUNT) {
- 		dev_err(vchan_chan_dev(&chan->vchan), "Transfer is too big (> %luB)\n", STM32_DMA3_MAX_SEG_SIZE);
- 		return NULL;
+@@ -423,10 +422,6 @@ static struct stm32_dma3_swdesc *stm32_dma3_chan_desc_alloc(struct stm32_dma3_ch
  	}
+ 	swdesc->ccr = 0;
+ 
+-	/* Set LL base address */
+-	writel_relaxed(swdesc->lli[0].hwdesc_addr & CLBAR_LBA,
+-		       ddata->base + STM32_DMA3_CLBAR(chan->id));
+-
+ 	/* Set LL allocated port */
+ 	swdesc->ccr &= ~CCR_LAP;
+ 
+@@ -790,6 +785,10 @@ static void stm32_dma3_chan_start(struct stm32_dma3_chan *chan)
+ 	writel_relaxed(hwdesc->cdar, ddata->base + STM32_DMA3_CDAR(id));
+ 	writel_relaxed(hwdesc->cllr, ddata->base + STM32_DMA3_CLLR(id));
+ 
++	/* Set LL base address */
++	writel_relaxed(chan->swdesc->lli[0].hwdesc_addr & CLBAR_LBA,
++		       ddata->base + STM32_DMA3_CLBAR(chan->id));
++
+ 	/* Clear any pending interrupts */
+ 	csr = readl_relaxed(ddata->base + STM32_DMA3_CSR(id));
+ 	if (csr & CSR_ALL_F)
 
 -- 
 2.43.0
