@@ -2,65 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C97BE606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 11:52:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4D10606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 11:56:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=40A1131P;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NfBzsfPt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x8JhEvlc;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQPYCxmj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=tS1CFGaq7SakJFqF5Qy+ul1IREmKCuSz0M8ImuuAuR8=; b=40A1131PUq9L8Glh5e52pZmk9E
-	h5NBanf6Fp8stQjbOdtPEjFVUF8jQdv5EXpxTKbcuAqvR5LXnkXueYxY5V6OyBo8Cs5f+DbaYsBuw
-	CgNCdOVR/QRQgvLq7mZqbjkk2XcgbMQG5UzsTCpz02wBYr+B0OwKv1pJ3eWLXy1taj5c8X7a3zXdh
-	badqLsQUJ1/SqfV+YiVxB2N5XxGO7IFtbdVPj4eHeegq983XDlZSKTYiH5yRwgWezYFn0MGQ+sRWU
-	FtMnXKk6vpoQiZN+yFGxksAOjhHuYsULc0hGt/Lbo9trE5k8Vn4FRoMyhjNs2kqrKvwQtIqHbtvvQ
-	nVOQ5D7g==;
+	bh=F01vv9uiGEc52Cl3p6m+Qr/UzI+uAIbQkcenRsCBk+Q=; b=x8JhEvlcet+TTRu/EDUkbv5C89
+	1hYLJd50ReLmK9Md+UztWGkmD/WJ2a4Dhnu78OPMBfle936WyOIzWYVHupZUvpONF1CsZEl0lIdNy
+	TMzvY1arMVQA2RvkyPBS5PgvNwI7P3JGVNNgK8PFUdht/M6vZ+r0aFkaj5KrCfREe5Sfo70vw2J7u
+	+hMjTp0SI/R11xXIbwFVG67eNq91seA8U86d5Vqkj0SPPvt/ZLmTUWJI0CYNhXGPs9CX1ZR09Xc4T
+	Bs4Cym5eegkoLGm8vZdNjUwNiZeiEGCwK3y7teQQiNK1tWvbAwMBVARyf+Y0p7f0hunfQvMBVcH5G
+	XbBdXdLQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xatjn-00000008tfR-2kVF;
-	Tue, 08 Dec 2026 11:52:03 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xatjl-00000008teb-2BD9
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 11:52:03 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 84CFD1476;
-	Tue,  8 Dec 2026 03:51:55 -0800 (PST)
-Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CA54E3F86F;
-	Tue,  8 Dec 2026 03:51:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796730718; bh=+fXIjYEwz+wTpxfCfJjZ53kIMgkd4YoiMuQ7SM1FzVk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=NfBzsfPtRpJF+M+ye9ZkWb9dG9Kxf7XoYCPYwqf1+HVoc7nSySH0fR2TiMKRXnQt6
-	 +L3R5P57ljstmTJitAGNNqpeBabrnJa1UZ2gLzcvsyPjOCSoQH1HU2rZg6iK4VxHUc
-	 oiduF03SOe2V3Y4wCnUpu3WjU6WdBZuP22Ej45vc=
-Date: Tue, 8 Dec 2026 11:51:49 +0000
-From: Cristian Marussi <cristian.marussi@arm.com>
-To: Nicolas Belin <nbelin@baylibre.com>
-Cc: Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	Jonathan Cameron <jic23@kernel.org>, arm-scmi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, clegoffic@baylibre.com
-Subject: Re: [PATCH] firmware: arm: scmi: Mark the mailbox P2A channel free
- at setup
-Message-ID: <axfvVUdsGCdCSnA-@pluto>
-References: <20261208-nbelin-scmi-p2a-free-v1-1-030e1cbdf4de@baylibre.com>
+	id 1xatoP-00000008trA-1otP;
+	Tue, 08 Dec 2026 11:56:49 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xatoO-00000008tqn-0oXv;
+	Tue, 08 Dec 2026 11:56:48 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 9A30C40830;
+	Tue,  8 Dec 2026 11:56:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B78521F00A04;
+	Tue,  8 Dec 2026 11:56:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796731007;
+	bh=F01vv9uiGEc52Cl3p6m+Qr/UzI+uAIbQkcenRsCBk+Q=;
+	h=From:To:Cc:Subject:Date;
+	b=RQPYCxmjtt71rRVf6zFECn5IodUTCo6UNlCU5z/Z+WBztbJOzhbIW7Sxs2I00/AvP
+	 QwoVg39gGtI65/3SuHc0Kx4GgCnWkExoHjujXhWxD/LZChgCZZ6tVZeo/hZkyibBHN
+	 +fcTl7E3B3B0n9nDmT1bXc6JYib3Nz+kQB85jqS6zcURjcXmTL3D97+Z5UypfE1vsm
+	 PMphs8VCpcpeIEHLp/VTsTHSij/YL2hpjPOSWoK3YjYIyUiwpqpDvcU7s3GqWdcxYf
+	 o4bdc3K3OUF0b8Q9UnXiHV6DDQFcbYAn39/Ukb9ufJbEGE1AubCTXYLcQQUHghdOLC
+	 CXNWJf8IHKjug==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Cc: "Pawel Zalewski (The Capable Hub)" <pzalewski@thegoodpenguin.co.uk>,
+	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
+	Alexander Aring <alex.aring@gmail.com>,
+	Arnaud Bonnet <abo@medichon.fr>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
+	Chris Lu <chris.lu@mediatek.com>,
+	Glenn Ruben Bakke <glennrubenbakke@nordicsemi.no>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Ho-Jeong An <tedd.an@intel.com>,
+	Jukka Rissanen <jukka.rissanen@linux.intel.com>,
+	Kiran K <kiran.k@intel.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Ohad Ben-Cohen <ohad@bencohen.org>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Venkata Lakshmi Narayana Gubba <gubbaven@codeaurora.org>
+Subject: [PATCH v2 0/8] Bluetooth: Fix 8 critical and high bugs across 6lowpan and HCI drivers
+Date: Tue,  8 Dec 2026 11:55:51 +0000
+Message-ID: <20261208115641.3436920-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-nbelin-scmi-p2a-free-v1-1-030e1cbdf4de@baylibre.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_035201_635463_AAA734CC 
-X-CRM114-Status: GOOD (  31.28  )
-X-Spam-Score: -4.4 (----)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,100 +87,66 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 11:42:06AM +0100, Nicolas Belin wrote:
-> The platform only writes to a free P2A (platform to agent) channel, and
-> the agent frees it after reading each message. Nothing sets a channel's
-> initial state, so it can start busy, for instance when its memory is
-> left uninitialised. Such a channel is never freed, so every message
-> sent on it is dropped.
+These issues were reported by Sashiko.
 
-Hi Nicolas,
+v1 => v2:
+ - Rebase onto latest next-20261207 (including bluetooth-next)
+ - Drop v1 patches 3 and 4 (superseded by commits ebdf7346596b and b8897792d795)
+ - Update disconnect_devices() to set entry->closing and cancel notify_peers work
+ - Collect Reviewed-by tag from Hans de Goede
 
-Correct, but the SCMI Platform server, which would have been up an running
-before the Linux Agent, and which DOES own the P2A channel initially, should
-have initialized that bits to zero right ? since the platform is definitely
-the initial P2A owner at the end of boot.
+Cc: "Pawel Zalewski (The Capable Hub)" <pzalewski@thegoodpenguin.co.uk>
+Cc: Abhishek Pandit-Subedi <abhishekpandit@chromium.org>
+Cc: Alexander Aring <alex.aring@gmail.com>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Arnaud Bonnet <abo@medichon.fr>
+Cc: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
+Cc: Chris Lu <chris.lu@mediatek.com>
+Cc: Glenn Ruben Bakke <glennrubenbakke@nordicsemi.no>
+Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Cc: Ho-Jeong An <tedd.an@intel.com>
+Cc: Jukka Rissanen <jukka.rissanen@linux.intel.com>
+Cc: Kiran K <kiran.k@intel.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-bluetooth@vger.kernel.org
+Cc: linux-mediatek@lists.infradead.org
+Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Marcel Holtmann <marcel@holtmann.org>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>
+Cc: Ohad Ben-Cohen <ohad@bencohen.org>
+Cc: Sean Wang <sean.wang@mediatek.com>
+Cc: Venkata Lakshmi Narayana Gubba <gubbaven@codeaurora.org>
 
-Moreover the P2A channel is unidirectional so the channel busy bit could
-only have been set previously by the platform, thing that is not possible
-if the platform has just boooted, so it SHOULD be safe for the platform to
-just zero initialize that bit on start...
+Lee Jones (8):
+  Bluetooth: 6lowpan: Ensure dispatch byte is linear in recv_pkt()
+  Bluetooth: 6lowpan: Validate IPv6 header length in setup_header()
+  Bluetooth: 6lowpan: Unlink devices without allocation in
+    disconnect_devices()
+  Bluetooth: btintel_pcie: Validate cr_tia in TX and RX MSI-X handlers
+  Bluetooth: btintel_pcie: Guard against NULL hdev in GP0 handler
+  Bluetooth: btmtkuart: Cache event code before hci_recv_frame()
+  Bluetooth: hci_bcm: Avoid dereferencing freed device in
+    bcm_device_exists()
+  Bluetooth: hci_qca: Cancel memdump work items in qca_close()
 
-Having said that, this is clearly the best way for the Agent to setup
-things properly workarounding FW BUGS...
+ drivers/bluetooth/btintel_pcie.c | 39 +++++++++++++++--------
+ drivers/bluetooth/btmtkuart.c    |  3 +-
+ drivers/bluetooth/hci_bcm.c      | 22 +++++++------
+ drivers/bluetooth/hci_qca.c      |  2 ++
+ net/bluetooth/6lowpan.c          | 54 +++++++++++++++-----------------
+ 5 files changed, 68 insertions(+), 52 deletions(-)
 
-BUT...
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-... what if there was really an initial Notification sent by the
-platform BEFORE the Linux Agent booted and that notification is now
-pending in the P2A buffers ?
-
-This patch solves the issue on a non-INITIALIZED channel with spurious
-bits BUT kills any early pending notification delivery, or am I missing
-something ?
-
-> The agent owns the P2A channel while it is busy, so free it at setup,
-> before its mailbox is requested.
-> 
-> Fixes: 4d09852b6f01 ("firmware: arm_scmi: Add support for notifications message processing")
-> Signed-off-by: Nicolas Belin <nbelin@baylibre.com>
-> ---
->  drivers/firmware/arm/scmi/transports/mailbox.c | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/drivers/firmware/arm/scmi/transports/mailbox.c b/drivers/firmware/arm/scmi/transports/mailbox.c
-> index b12bd07c2867..2c2c904236e0 100644
-> --- a/drivers/firmware/arm/scmi/transports/mailbox.c
-> +++ b/drivers/firmware/arm/scmi/transports/mailbox.c
-> @@ -212,6 +212,9 @@ static int mailbox_chan_setup(struct scmi_chan_info *cinfo, struct device *dev,
->  		return ret;
->  	}
->  
-> +	if (!tx)
-> +		core->shmem->clear_channel(smbox->shmem);
-> +
-
-Indeed, here you are clearing that bit even BEFORE requesting the channel
-so before any possible P2A Notification related IRQ is served (in the hyp it
-was a real pending Notification)...
-
-...but in turn this opens a can of worms I think because the SCMI core
-initializes all the available channels BEFORE allocating the pool of free
-xfers...so any such early pending notification would be lost anyway O_o
-(in that case a clear channel is issued from the core before bailing out)
-
-And having a look at that logic, it seems apparrent that indeed the
-channels needs to be created BEFORE scmi_xfer_info_init() is called to
-allocate xfers (like it is now) BUT at the same time those channels
-should NOT be activated until after xfers are allocated...logic that is
-currently not existent...
-
-So, on one side your patch kills a possible early pending notification
-while trying to fix a FW BUG where the platform did not properly clear
-those bits, while on the other side we would fail to process such first
-early initialization anyway. (but clearing the channel)
-
-Am I overthinking ? :P
-
-Last but not least, this patch workarounds the problem at the transport
-layer in the mailbox transport driver, while this bug would affect any
-SHMEM based transport, so if we decide to proceed on this path and have
-the agent clearing those bits at channel setup time while ignoring any
-possible killing of real early notifs, I'd say that would be better to
-for this clear-ops to be done at least somewhere in the core, after
-channels_setup is performed for all transport, by using scmi_clear_channel()
-
-...and I would also throw a nice FW_BUG printout whenever that bit is
-found set on agent initialization before clearing it...
-
-Thanks,
-Cristian
 
