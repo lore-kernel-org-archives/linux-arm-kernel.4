@@ -2,75 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB43B606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 14:57:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE3E60A3827
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 14:58:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HNgRNjoj;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qvKW26Vd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eNha3SxA;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bJEHSff/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:References:In-Reply-To:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=NSGq3O1mbD7/UXuD0AS/yMYcPOqe4l8ul9QTppGEbA4=; b=HNgRNjojreMAX1
-	8R9ugP35m+VnQXgsWPJ+5nhEBkTsSZKhPhiGFqVa/k631Vx9HoIhAgtDFF6dGbkZbOByQeDiYpQpI
-	ZZDN4C4Cq8r9ijzI3s9i67xgqe17pMSbz3LYjCOyPQxX4TRpdalBsL/d3/FmwDU5gkn76SJDTx+Af
-	8TZVrLgotF4m+fmsvqzT9STutv0CfEWXWzPM/3hiNlQnB5VLcPNPAIJvlo/T5QXVMXwdTKQ0OqATI
-	HH9knVDsRqDIOXn2fOLF9ALf9zJFL8hIIllRyu+GrNl14La3oK7GvJr5fGtXskzp8tpwVMOcSev5P
-	9gZSidAZeOYB0Ip214rA==;
+	Content-Type:Cc:To:From:Subject:Message-ID:References:Mime-Version:
+	In-Reply-To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=dZmnfinyQUFKUNkPFREiU600gtd5czXifo3jX1lTBLw=; b=eNha3SxAEojJZX+FHDOpxd80Cc
+	Mll5HMsKEl6qpnM1DIYbeCZJoMl8NtT765XgjpjspTQSWqqtHX+oicRmyUieJZAQqeh+Qm4MjmZ7I
+	9BJrfdGesmrq23Gmjf+Oobv1TQYkksyO+W3TOjyVI+Xrta4BKvocwKA20AskUu1EbtNmzxc7DQlDS
+	KPlSb7QAiinpsHWP+NHyx63cneOnmNc8RjmbJZxpzPWn837lDIX/sfSHRPB2l7AV7gQXRM2dxCIh1
+	k69SxYXnOovUweBlY7Qr1xHDy8ZQFc6hd6Xu7o/TYeMxM2Cw6EtIxwM9pH1Ifzn53B69RslZm0ug2
+	mWg208hA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawcj-00000009J8U-45Dc;
-	Tue, 08 Dec 2026 14:57:09 +0000
-Received: from smtpout-03.galae.net ([185.246.85.4])
+	id 1xawdZ-00000009JIs-2L1h;
+	Tue, 08 Dec 2026 14:57:49 +0000
+Received: from mail-ej1-x646.google.com ([2a00:1450:4864:20::646])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawcS-00000009J30-0VwA
+	id 1xawdX-00000009JGx-2IIu
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 14:56:55 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id ECF144E41866;
-	Tue,  8 Dec 2026 14:56:23 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id BFEC460259;
-	Tue,  8 Dec 2026 14:56:23 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B1E2311EA0861;
-	Tue, 08 Dec 2026 15:56:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796741783; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=NSGq3O1mbD7/UXuD0AS/yMYcPOqe4l8ul9QTppGEbA4=;
-	b=qvKW26VdkLqY4bnDkmy9hGjapF0piwjICuiUiE98QZ3tcwPSOH9x04wRapw6aJN0G47VvE
-	zx7f9Pfoqd/IN+C/R7TKtzuwnrgFdct+7dU7axZXTCZTFtEuAM89ybqZQhAxGOYpbOr+lw
-	mm3IeYJ0f1aEgIjsnCSBn3cMVthvgR9gFGei1f/rNaL2BgYoXeil4Z3S6Izet2/REqtf2y
-	BporGfPfHzjxyZwPeifWqRo5Yh5WPbzI7AjnZZvFZZJ5Lw66mLFH2Skq60jKMUMeYd81zs
-	RJBEYO00NGO37gisgxUxd+Wfw3jXMQeJvqBtRYz45dN4wE7LIj81jvcbSR/nsQ==
-From: Gregory CLEMENT <gregory.clement@bootlin.com>
-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>, Kees Cook
- <kees+treewide@kernel.org>, linux-arm-kernel@lists.infradead.org,
- linux-gpio@vger.kernel.org, linux-arm-kernel@axis.com,
- linux-omap@vger.kernel.org
-Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>, Andrew Lunn
- <andrew@lunn.ch>, Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
- Linus Walleij <linusw@kernel.org>, Jesper Nilsson
- <jesper.nilsson@axis.com>, Lars Persson <lars.persson@axis.com>, Vladimir
- Zapolskiy <vz@mleia.com>, Tony Lindgren <tony@atomide.com>, Haojian Zhuang
- <haojian.zhuang@linaro.org>
-Subject: Re: [PATCH] pinctrl: replace remaining GPLv2 license headers with
- SPDX-License-Identifier
-In-Reply-To: <20261206214944.225180-1-enelsonmoore@gmail.com>
-References: <20261206214944.225180-1-enelsonmoore@gmail.com>
-Date: Tue, 08 Dec 2026 15:56:17 +0100
-Message-ID: <87tskn3jou.fsf@BLaptop.bootlin.com>
+	Tue, 08 Dec 2026 14:57:49 +0000
+Received: by mail-ej1-x646.google.com with SMTP id a640c23a62f3a-c557d82fab2so65116966b.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 06:57:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796741865; x=1797346665; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=dZmnfinyQUFKUNkPFREiU600gtd5czXifo3jX1lTBLw=;
+        b=bJEHSff/4HHQPQe4SYL+J2inZZuTVtKnHqIcwik1FcUbYMRbJicskx1CyVxbnfhVVw
+         Aep9rH76kHV8YF6cX3ptVXbpq9FMJmY5D95Wdozh2kQ33awMlU0rRYUSKf1q+qjUqHFv
+         bnpcTKDfBluLEzWWqzmNABqvDnVmXUMtysDyKpw1eJrcyBkJcHewlBPC4VouHwuzDpSy
+         kLIs9zlEwV/c2iIwOTLBccXXe1/2y7BnekjiZTCK95eG1+syA2f81LwmggOLSTAAnFo7
+         qBLNxBVG+6r9cIe5iNMk4yL371PF3O0qM5ReRB1MkMcmt3ZAf2PDnsqGbvPExwaZaYJ6
+         jzlg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796741865; x=1797346665;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dZmnfinyQUFKUNkPFREiU600gtd5czXifo3jX1lTBLw=;
+        b=H0gjUROfzntgcF3aOiPGahJ7yGT86Row86xhrJ0vLGTo8pIfddbgrN6F1++M6kJAVr
+         EzUJEKjyhyNcVEGsHzFmPiQqC60YJ4OIvkw+0QPprL7GXNy16+XjLs/hKwBZDh8owft8
+         ZT1UbmZ9ONNq9LS0MGKrqjug2QoUvUsEEOuhkkghArbGDMcn3lPKQW0oE7dYTvo8bzNP
+         4cqHPivHRz71d6tGieqhVT4EuQcKowNTi7s/pqPC+UMNAyjCZkSBzR2PG0hwkJOcpn16
+         WTGR9pG0DoqxBzypg/D+r76RCT8bfKhDKcNJOr3RRwfqcpxnhcaVV36QWbiyZqxYOjR+
+         V8Yg==
+X-Forwarded-Encrypted: i=1; AL+hErEfv0Tp2a9uvbh60qud0NBoHKYBP7nthPABFayFSdyBEu9RGVveUtXDVqRb81af4XSqccvgM72yfdfBpuMwpQ8y@lists.infradead.org
+X-Gm-Message-State: APuU4Z9LSJTBgPZBWa9WkAp11xV1SNz9iOLxoapPyS3Kfg9ddnEJmRfB
+	NGFKRczTPHs+emW9mj3hEkvW7lbSufV1LBB8qql42HFp3EHqzt8eIzRwSgRtYJCcwaCpdITCWOP
+	nVw==
+X-Received: from ejuu26.prod.google.com ([2002:a17:907:c6da:b0:c3f:c35a:7704])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:906:d54a:b0:c51:45a:1a5a
+ with SMTP id a640c23a62f3a-c5576228ab1mr230878966b.0.1796741864998; Tue, 08
+ Dec 2026 06:57:44 -0800 (PST)
+Date: Tue, 08 Dec 2026 15:56:47 +0100
+In-Reply-To: <20261208-mte-better-tco-v1-0-58c53f87610a@google.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+References: <20261208-mte-better-tco-v1-0-58c53f87610a@google.com>
+X-Mailer: b4 0.14.3
+Message-ID: <20261208-mte-better-tco-v1-1-58c53f87610a@google.com>
+Subject: [PATCH 1/8] arm64: Clear PSTATE.TCO when enabling user MTE
+From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>
+Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, 
+	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>, Peter Collingbourne <peter@pcc.me.uk>
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_065640_315307_43B24610 
-X-CRM114-Status: GOOD (  14.65  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261208_065747_597822_64BAC712 
+X-CRM114-Status: UNSURE (   9.58  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,143 +95,50 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-27.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Ethan Nelson-Moore <enelsonmoore@gmail.com> writes:
+On kernel entry from EL0 with HW KASAN inactive and user MTE disabled or
+in async mode, mte_disable_tco_entry() leaves PSTATE.TCO set to avoid an
+expensive write, as it assumes that EL1 tag checks are not needed.
 
-> A few remaining pinctrl drivers contain GPLv2 boilerplate text in
-> their header comments. Replace this text with SPDX-License-Identifier
-> comments.
->
-> These changes were largely scripted.
->
-> Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-> ---
->  drivers/pinctrl/mvebu/pinctrl-armada-37xx.c | 5 +----
+However, if the thread is in the process of enabling sync or asymm MTE,
+set_mte_ctrl() updates SCTLR_EL1.TCF0 without clearing PSTATE.TCO! As a
+result, kernel uaccesses miss tag faults until the next context switch
+or another syscall i.e. the only potential missed tag accesses after the
+prctl() is a signal frame write.
 
-For this driver:
-Acked-by: Gregory CLEMENT <gregory.clement@bootlin.com>
+Clear TCO in set_mte_ctrl() immediately after setting the task's SCTLR.
 
-Thanks,
+Cc: Peter Collingbourne <peter@pcc.me.uk>
+Fixes: 38ddf7dafaea ("arm64: mte: avoid clearing PSTATE.TCO on entry unless=
+ necessary")
+Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
+---
+ arch/arm64/kernel/mte.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Gregory
-
-
-
->  drivers/pinctrl/pinctrl-artpec6.c           | 5 +----
->  drivers/pinctrl/pinctrl-lpc18xx.c           | 5 +----
->  drivers/pinctrl/pinctrl-single.c            | 5 +----
->  drivers/pinctrl/ti/pinctrl-ti-iodelay.c     | 5 +----
->  5 files changed, 5 insertions(+), 20 deletions(-)
->
-> diff --git a/drivers/pinctrl/mvebu/pinctrl-armada-37xx.c b/drivers/pinctr=
-l/mvebu/pinctrl-armada-37xx.c
-> index 074b2c626f6f..95550361cfe8 100644
-> --- a/drivers/pinctrl/mvebu/pinctrl-armada-37xx.c
-> +++ b/drivers/pinctrl/mvebu/pinctrl-armada-37xx.c
-> @@ -1,13 +1,10 @@
-> +// SPDX-License-Identifier: GPL-2.0+
->  /*
->   * Marvell 37xx SoC pinctrl driver
->   *
->   * Copyright (C) 2017 Marvell
->   *
->   * Gregory CLEMENT <gregory.clement@free-electrons.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2 or later. This program is licensed "as is"
-> - * without any warranty of any kind, whether express or implied.
->   */
->=20=20
->  #include <linux/gpio/driver.h>
-> diff --git a/drivers/pinctrl/pinctrl-artpec6.c b/drivers/pinctrl/pinctrl-=
-artpec6.c
-> index 8c06dc73bd4f..10533340f136 100644
-> --- a/drivers/pinctrl/pinctrl-artpec6.c
-> +++ b/drivers/pinctrl/pinctrl-artpec6.c
-> @@ -1,11 +1,8 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
->  /*
->   * Driver for the Axis ARTPEC-6 pin controller
->   *
->   * Author: Chris Paterson <chris.paterson@linux.pieboy.co.uk>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2. This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
->   */
->=20=20
->  #include <linux/device.h>
-> diff --git a/drivers/pinctrl/pinctrl-lpc18xx.c b/drivers/pinctrl/pinctrl-=
-lpc18xx.c
-> index b154cd22aaef..cc5a031eeaac 100644
-> --- a/drivers/pinctrl/pinctrl-lpc18xx.c
-> +++ b/drivers/pinctrl/pinctrl-lpc18xx.c
-> @@ -1,11 +1,8 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
->  /*
->   * Pinctrl driver for NXP LPC18xx/LPC43xx System Control Unit (SCU)
->   *
->   * Copyright (C) 2015 Joachim Eastwood <manabian@gmail.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2. This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
->   */
->=20=20
->  #include <linux/bitops.h>
-> diff --git a/drivers/pinctrl/pinctrl-single.c b/drivers/pinctrl/pinctrl-s=
-ingle.c
-> index 10f52a7a52c1..338e33da88ce 100644
-> --- a/drivers/pinctrl/pinctrl-single.c
-> +++ b/drivers/pinctrl/pinctrl-single.c
-> @@ -1,12 +1,9 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
->  /*
->   * Generic device tree based pinctrl driver for one register per pin
->   * type pinmux controllers
->   *
->   * Copyright (C) 2012 Texas Instruments, Inc.
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2. This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
->   */
->=20=20
->  #include <linux/init.h>
-> diff --git a/drivers/pinctrl/ti/pinctrl-ti-iodelay.c b/drivers/pinctrl/ti=
-/pinctrl-ti-iodelay.c
-> index 28c893bcad2b..40991a946be6 100644
-> --- a/drivers/pinctrl/ti/pinctrl-ti-iodelay.c
-> +++ b/drivers/pinctrl/ti/pinctrl-ti-iodelay.c
-> @@ -1,12 +1,9 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
->  /*
->   * Support for configuration of IO Delay module found on Texas Instrumen=
-ts SoCs
->   * such as DRA7
->   *
->   * Copyright (C) 2015-2017 Texas Instruments Incorporated - https://www.=
-ti.com/
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2. This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
->   */
->=20=20
->  #include <linux/err.h>
-> --=20
-> 2.43.0
->
+diff --git a/arch/arm64/kernel/mte.c b/arch/arm64/kernel/mte.c
+index 850bcee21e77..a089676e6280 100644
+--- a/arch/arm64/kernel/mte.c
++++ b/arch/arm64/kernel/mte.c
+@@ -414,6 +414,7 @@ long set_mte_ctrl(struct task_struct *task, unsigned lo=
+ng arg)
+ 		mte_update_sctlr_user(task);
+ 		mte_update_gcr_excl(task);
+ 		update_sctlr_el1(task->thread.sctlr_user);
++		mte_disable_tco_entry(task);
+ 		preempt_enable();
+ 	}
+=20
 
 --=20
-Gr=C3=A9gory CLEMENT, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+2.56.1.987.g2ec0ab4260-goog
+
 
