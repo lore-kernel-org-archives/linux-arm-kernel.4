@@ -2,88 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC14606A690
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 14:58:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EE73606A686
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 14:58:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J/7s//Ap;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZEQRWS2u
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Uja9j6QT;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UBlqu11O
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:From:Subject:Message-ID:Mime-Version:Date:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Type:Cc:To:From:Subject:Message-ID:References:Mime-Version:
+	In-Reply-To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=XVSUUJxBlA8dKyOeAxInVEGg9k2JQG1WRF9t6adbNWM=; b=J/7s//ApEGgnsWdsAIzzkJXGEz
-	+TW7qZPtod9irpLsUgo0QdzyD03iQ+gKG4IKpH7K/E84ZCyNZAtl2Ponbq8ed7gu3IocXlsce8ZR5
-	NpLG7cNtqTFLcNA0KeLKGuDKSIV3D9fOY9gjHh8HEu47P8buk+09NsrpzNbAUw5W4Ay1gbUxQoR0i
-	RapogtmrVJoyWUk3LAwfS00Sox4JNizKYeSermUKPA+Bp295LlA8NvmEK/JclNla6uli1COJkmNJH
-	gVh+Qoqhqr28MRSvAYMZ85lI18GvA7EUS5TC8y6S5w9ntkE4z9YpvXSMOio6okTozWa1cj7l9dieD
-	Eqy5eFeg==;
+	bh=EVeynIFdhlo5b0re/2CZ/Zoo67FnaTeL91/uUr5Lanc=; b=Uja9j6QTHH8yzHjiF4ljDnigVD
+	CwGlPjCGU0l5F0nZ5bWkZS9ZmcWwTe8Z7Ry1VLSa65K/V1Nv/p0yWxC8R3zFHJ1svtCQuxMr0gDCT
+	Qh/HyeRzeWKRHFV6TgegiDHaf5qEZyaNX0dYq56JCCDgYMjUVYjij8a7JasiKK/avng7rxPvBtUmV
+	i9Nn+m4lYSUYDV7HskxbifuVHsAPjNn0e59XMqUcB77ISW5bmRz5XpTtpWcUVuOo5/PSpcyXZqYMn
+	XLlYa0+tBcLyvcPTxNfW/6n+CfRopgqiUvTtzgEyWCeGb4gJESJrlyohkmZH/WrpsSShvyaho7Jbi
+	uOPzeG4g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawdn-00000009JP2-0dVz;
+	id 1xawdn-00000009JPK-1M4V;
 	Tue, 08 Dec 2026 14:58:03 +0000
-Received: from mail-ej1-x646.google.com ([2a00:1450:4864:20::646])
+Received: from mail-wm1-x346.google.com ([2a00:1450:4864:20::346])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawdY-00000009JG4-2dp9
+	id 1xawdZ-00000009JH2-0zQF
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 14:57:51 +0000
-Received: by mail-ej1-x646.google.com with SMTP id a640c23a62f3a-c558b99e743so35778566b.2
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 06:57:46 -0800 (PST)
+	Tue, 08 Dec 2026 14:57:52 +0000
+Received: by mail-wm1-x346.google.com with SMTP id 5b1f17b1804b1-4a359c7f47bso38535455e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 06:57:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796741864; x=1797346664; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796741866; x=1797346666; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=XVSUUJxBlA8dKyOeAxInVEGg9k2JQG1WRF9t6adbNWM=;
-        b=ZEQRWS2uWxBq4kzHlZpwLrTHv5f+3LOYUhJ/m8BWwj2Oos9CsGEhuft02N35zeFGcm
-         YkkDPWGa1fh8CD2kCPT0epili7gdDtRKA/kTHCgtcw06YZLnAU3cYduXe0n/bVuepyz1
-         AZ5uwtvhA3c0eZAJxvhM/hP9prRL6UiMdpNqPvYfVzALuUjZb8xEURqA1sPuPDSG344b
-         yZJhpG6osHdVlwQpVWgQtUqZR92wNvGURPiRCPIdYfnCwh7wNOtzjedvLxHEheJ+GhDE
-         XIskhP/7kxJSCQw5h32dXXxyzXE/0RRfiGmxhguF6OsYMX4YFCGcJvX63l4aa8NnN+p/
-         AlSQ==
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EVeynIFdhlo5b0re/2CZ/Zoo67FnaTeL91/uUr5Lanc=;
+        b=UBlqu11Otkn30KK/vERXSfWxtiBNY45RyQnyezgMljLxVzYwt5o9mkZEfj4m65BiYv
+         /DTOnUpuMkaPtKh9IiniV/hc66QbjPZj8JWpfhyITcvdf6UlT1pM4d3ucY2U0qglGNY7
+         gzJkgsAQe9a3zJRQuruO2JZb9KgKxO1ncTWsU4hoiGuGLNLVFRmSioDwWFP75xsaImvv
+         pRaOJmrbzAcvIuUHmrNRe371i4cioj8/B+CN2E5NSr5sHC1orgENnMj/1bzOvK0dOgJI
+         uPl5SjX5hWLb9bwlCHu3kPDkz/FJSXxO8OkdPSA7+g/dm0mwPbfosreJXIT43DdCln21
+         Ollw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796741864; x=1797346664;
+        d=1e100.net; s=20260707; t=1796741866; x=1797346666;
         h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=XVSUUJxBlA8dKyOeAxInVEGg9k2JQG1WRF9t6adbNWM=;
-        b=y1c/yD6dDvt7viTqNrUiOi/Ilne118uTNVND+4rda7HlWgPzI0aI4+q3cA4lmxssBG
-         VkWVflkslQHnnZsXjm4vtUwqUx0UFT2DgTKNs875gs25/2WTs7n2OOq2J2ufAZIVLaFY
-         miYpX856ty1qu6RwUGYecPu9x7G8trva+N49/D5sWVvRmhLpTpkElrJAi0tTH9W5xW4f
-         +duDVpAMZVIofMtnR1SyIujnvUH1mwdi5wJ6ekHqp+JQUS0u/bMeV1g72F/zy2oGdZZw
-         yhogkDw/KimbyZWv4FO4Ycv1Y5xVFSPW7XU2456L9iPL8Uc/NUsDG5edK0JSfS1Cq+sD
-         ayYQ==
-X-Forwarded-Encrypted: i=1; AL+hErFkyL3SFKRx+yX4Z4Vut+qK+XzFDijyAX0IlY6WxD/6DnMfI9+ySR74lnsFouGqKYcv8kqM31CgPmBQZQTj2MXX@lists.infradead.org
-X-Gm-Message-State: APuU4Z8T9SwGiE2dh93HgdTngZSXs8KohJdxz9iHeL/QviWqVfZrC69U
-	K5WuLhqnehK7d7YNisgYvplQphdbH7QzlDSMEVrTP5kBpBailO3OQo7wpaywH9a72OWeMcKzhEG
-	WdA==
-X-Received: from ejdf27.prod.google.com ([2002:a17:906:85b:b0:c50:adbc:15ed])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:3ea1:b0:c52:3373:80bb
- with SMTP id a640c23a62f3a-c5261a3b450mr905691566b.6.1796741863884; Tue, 08
- Dec 2026 06:57:43 -0800 (PST)
-Date: Tue, 08 Dec 2026 15:56:46 +0100
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EVeynIFdhlo5b0re/2CZ/Zoo67FnaTeL91/uUr5Lanc=;
+        b=XnX0v7L06b6rflJCTMSIZZWRqtcWJXjoo+FrvE4ENZUdJq+uQ6tqg46Np0pYvSnKRq
+         phtbitcJ8FepbWhsEcsP1YAF9U67Tmz8rUM60GtN6yYeV0LpHKV6qwZ9oAUEKs8XXbJZ
+         6rg9JvtyTtuo0fS3KfQMsGIcBMQaB4q1ohvjmDOwoLQDhBganiU3cSHulhJBiATIYamc
+         echgCDNLy4Vb3TSaArG24B64rl/PpSPaQtJFQQcNIeLZtEJsDl32XAzGesKuASKmVl0G
+         MOMGS3OaB60wARAMi/DapAKIPV7hog5Xr/vbxi6vVurZCM3PNwM/bVIi0ciZVZaQ/hkg
+         tvEw==
+X-Forwarded-Encrypted: i=1; AL+hErFihmVSRwyjkgAyWNRMmJAqs11Q6myKoAfZWuLk5ViI2k2UWXKQySckgeAEZ36Ja6WopmWQOxRR/Ocu9ydNCFo9@lists.infradead.org
+X-Gm-Message-State: APuU4Z/mzQgsivLAzlVS+e9XKSAXKw5qKlokMHEu/xhYQCmU2tGP8fgP
+	K65BUDu7grXMDZeBOUhyAcA6uN2JIQadqIpoHexo3BBlYCCwKDu2z85tBhMfgie1dBKT+Vlgh2e
+	HHA==
+X-Received: from wmjl3.prod.google.com ([2002:a7b:c343:0:b0:4bb:76bb:3497])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a05:600c:3113:b0:4bb:6f41:39be
+ with SMTP id 5b1f17b1804b1-4bbeb8b1578mr307792875e9.15.1796741866438; Tue, 08
+ Dec 2026 06:57:46 -0800 (PST)
+Date: Tue, 08 Dec 2026 15:56:48 +0100
+In-Reply-To: <20261208-mte-better-tco-v1-0-58c53f87610a@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAK4aGGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwMT3dySVN2k1JKS1CLdkuR8XVNDQ/PEpETztEQLEyWgpoKi1LTMCrC B0bEQflFqYSnQ3BKoYG0tAAw83+91AAAA
-X-Change-Id: 20261204-mte-better-tco-5117aba7fa84
+References: <20261208-mte-better-tco-v1-0-58c53f87610a@google.com>
 X-Mailer: b4 0.14.3
-Message-ID: <20261208-mte-better-tco-v1-0-58c53f87610a@google.com>
-Subject: [PATCH 0/8] arm64: Optimize PSTATE.TCO-guarded sections
+Message-ID: <20261208-mte-better-tco-v1-2-58c53f87610a@google.com>
+Subject: [PATCH 2/8] arm64: Skip TCO toggle on uaccess with EL1 MTE off
 From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
 To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
 	Mark Rutland <mark.rutland@arm.com>
 Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>, linux-arm-kernel@lists.infradead.org, 
 	linux-kernel@vger.kernel.org, 
-	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>, Peter Collingbourne <peter@pcc.me.uk>
+	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_065748_716768_C9527D21 
-X-CRM114-Status: UNSURE (   9.23  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261208_065749_300297_5D0B9271 
+X-CRM114-Status: GOOD (  16.37  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -103,64 +102,108 @@ X-Spam-Status: No, score=-27.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series is a collection of changes around PSTATE.TCO, aimed to
-increase the runtime performance, simplify generated code, and improve
-readability and maintainability of the MTE support & KASAN integration.
+PSTATE.TCO toggling can be expensive but uaccess_*_privileged() (used in
+futex(), for example) were doing it unconditionally when built with
+KASAN_HW_TAGS and running on MTE-capable CPUs. This was unnecessary when
+'kasan=3Doff', adding overhead despite the care taken to keep TCO set in
+mte_disable_tco_entry().
 
-It is extracted from my previous series [1], which I'll abandon in its
-current state. There are a few more changes (patches 4-5) and [6] was
-split up to simplify the review process:
+Instead, only toggle TCO if EL1 accesses risk triggering tag faults.
 
-- patch 1 (based on [2]) properly unmasks TCO on user MTE toggle
-- patch 2 ([3]) only toggles TCO during uaccess if needed
-- patch 3 ([4]) only clears TCO based on a KASAN state invariant
-- patch 4 is a pure refactor, simplifying the nofault macros before 5-6
-- patch 5 moves legitimate kernel accesses out of nofault TCO sections
-- patch 6 ([5]) further simplifies and hardens the nofault TCO sections
-- patch 7 ([6]) introduces set_pstate_tco()
-- patch 8 ([6]) uses the new macro to simplify the KASAN TCO integration
+Name the new helpers by following the example of __uaccess_*_hw_pan().
+Specifically, this favors a simpler terminology ("re-enabling MTE")
+over confusing double-negations ("disabling the override").
 
-[1]: https://lore.kernel.org/all/20261107-mte-kasan-split-v1-0-d84ea5f30f94=
-@google.com
-[2]: https://lore.kernel.org/all/20261107-mte-kasan-split-v1-1-d84ea5f30f94=
-@google.com
-[3]: https://lore.kernel.org/all/20261107-mte-kasan-split-v1-4-d84ea5f30f94=
-@google.com
-[4]: https://lore.kernel.org/all/20261107-mte-kasan-split-v1-7-d84ea5f30f94=
-@google.com
-[5]: https://lore.kernel.org/all/20261107-mte-kasan-split-v1-5-d84ea5f30f94=
-@google.com
-[6]: https://lore.kernel.org/all/20261107-mte-kasan-split-v1-13-d84ea5f30f9=
-4@google.com
+Relocate the comment explaining the use of TCO during privileged uaccess
+out of the KASAN header and next to the code it documents.
 
 Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 ---
-Pierre-Cl=C3=A9ment Tosi (8):
-      arm64: Clear PSTATE.TCO when enabling user MTE
-      arm64: Skip TCO toggle on uaccess with EL1 MTE off
-      arm64: Skip redundant TCO clear post-kernel entry
-      arm64: Flatten __{get,put}_kernel_nofault()
-      arm64: Limit nofault TCO section to single access
-      arm64: Check MTE state only once in nofault access
-      arm64: Introduce set_pstate_tco() helper macro
-      arm64: Move arch_suppress_tag_checks*() to kasan.h
+ arch/arm64/include/asm/mte-kasan.h | 17 -----------------
+ arch/arm64/include/asm/uaccess.h   | 21 +++++++++++++++++++--
+ 2 files changed, 19 insertions(+), 19 deletions(-)
 
- arch/arm64/include/asm/kasan.h          | 15 ++++++
- arch/arm64/include/asm/memory.h         |  2 -
- arch/arm64/include/asm/mte-kasan.h      | 64 ----------------------
- arch/arm64/include/asm/mte.h            |  2 +-
- arch/arm64/include/asm/sysreg.h         |  2 +
- arch/arm64/include/asm/uaccess.h        | 94 ++++++++++++++++++++++-------=
-----
- arch/arm64/include/asm/word-at-a-time.h | 24 +++++++--
- arch/arm64/kernel/mte.c                 |  6 ++-
- 8 files changed, 104 insertions(+), 105 deletions(-)
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261204-mte-better-tco-5117aba7fa84
+diff --git a/arch/arm64/include/asm/mte-kasan.h b/arch/arm64/include/asm/mt=
+e-kasan.h
+index de910f1c19e1..5b834dfb7588 100644
+--- a/arch/arm64/include/asm/mte-kasan.h
++++ b/arch/arm64/include/asm/mte-kasan.h
+@@ -34,23 +34,6 @@ static inline bool system_uses_mte_async_or_asymm_mode(v=
+oid)
+=20
+ #ifdef CONFIG_ARM64_MTE
+=20
+-/*
+- * The Tag Check Flag (TCF) mode for MTE is per EL, hence TCF0
+- * affects EL0 and TCF affects EL1 irrespective of which TTBR is
+- * used.
+- * The kernel accesses TTBR0 usually with LDTR/STTR instructions
+- * when UAO is available, so these would act as EL0 accesses using
+- * TCF0.
+- * However futex.h code uses exclusives which would be executed as
+- * EL1, this can potentially cause a tag check fault even if the
+- * user disables TCF0.
+- *
+- * To address the problem we set the PSTATE.TCO bit in uaccess_enable()
+- * and reset it in uaccess_disable().
+- *
+- * The Tag check override (TCO) bit disables temporarily the tag checking
+- * preventing the issue.
+- */
+ static inline void mte_disable_tco(void)
+ {
+ 	if (!IS_ENABLED(CONFIG_KASAN_HW_TAGS))
+diff --git a/arch/arm64/include/asm/uaccess.h b/arch/arm64/include/asm/uacc=
+ess.h
+index 9f5bd9c69c24..fbd848955fb3 100644
+--- a/arch/arm64/include/asm/uaccess.h
++++ b/arch/arm64/include/asm/uaccess.h
+@@ -16,6 +16,7 @@
+  */
+ #include <linux/bitops.h>
+ #include <linux/kasan-checks.h>
++#include <linux/kasan-enabled.h>
+ #include <linux/string.h>
+=20
+ #include <asm/asm-extable.h>
+@@ -132,9 +133,25 @@ static inline void __uaccess_enable_hw_pan(void)
+ 	asm(ALTERNATIVE("nop", SET_PSTATE_PAN(1), ARM64_HAS_PAN));
+ }
+=20
++static inline void __uaccess_disable_mte(void)
++{
++	/*
++	 * Privileged uaccess uses TCF so a bad user address tag could trigger a
++	 * kernel MTE fault. LDTR/STTR don't have this risk as they use TCF0.
++	 */
++	if (kasan_hw_tags_enabled())
++		asm volatile(SET_PSTATE_TCO(1) ::: "memory");
++}
++
++static inline void __uaccess_enable_mte(void)
++{
++	if (kasan_hw_tags_enabled())
++		asm volatile(SET_PSTATE_TCO(0) ::: "memory");
++}
++
+ static inline void uaccess_disable_privileged(void)
+ {
+-	mte_disable_tco();
++	__uaccess_enable_mte();
+=20
+ 	if (uaccess_ttbr0_disable())
+ 		return;
+@@ -144,7 +161,7 @@ static inline void uaccess_disable_privileged(void)
+=20
+ static inline void uaccess_enable_privileged(void)
+ {
+-	mte_enable_tco();
++	__uaccess_disable_mte();
+=20
+ 	if (uaccess_ttbr0_enable())
+ 		return;
 
-Best regards,
 --=20
-Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+2.56.1.987.g2ec0ab4260-goog
 
 
