@@ -2,72 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79079606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 08:15:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BB80606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 08:16:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WMgSf4g9;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=gK2kGbad
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lpKIOJLo;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=jrCuwwco
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=FMsTkUs8/NjgWwCRsfCrpDClHnctz/5val3FBQLhlEo=; b=WMgSf4g9SdXzSN7Fc+5rFlYc33
-	9Q02t6Fpdg2bCo2IsPiF3AYCNwHcGIfw+vJnmhmGzFZq6gnqktHKfo5+SieykrVdbVzT31tysNax8
-	UYGCj5yqwhMX56K6bcp9q6UIeGY3pR7I/7CEpp3sREJcwYgXAL9ldD03R3lC8H6ug/lLpVQ/F7hFu
-	xUD4a+R73TTtaIpcx9VHGUkxQWmnBYnNt3rzDWN/lxK/v/S3o1N5ok8nbwhYv/11Aq1pe5NkCXNgg
-	uiXANcWdbG+EPddg5rQej30WbDIfkfBOPvdc4fxBv5VjpwWJ0Rx/m20Z7JvUwRix3fxZS57E1Syjh
-	/yvs+gMQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=W56Re8tyBGBJKkCXKvNv+zr/OeGoctP6yBDiAaWlZjw=; b=lpKIOJLo262ARz
+	O+mFjUX4ZxBHG5KhzR88AKE948RkHCgANn6i0ssANxGA5Zc6EtdVdeUqJUlvgi/GdZKYcurs+2dMG
+	WQAa7QS03+eZ9usfo6NYCSDD5cMsKiLP7nFzrfAgYfnG2CHHSpO4KwhX4lJn2/WtL6onPM5MjhIya
+	wy9hffTSzqW45zGPHSUdGR8knY64z1/HnnpaunCNECPgkmEMI0MMyXsfdQ+6gpHFKM0BXl/FxT1nZ
+	lEY9gL817WpCVbJTxPDvPAkdqk5g/xAvmIgyhguNsN1cbjGtjx3HvUFgqEYSdV5LBQNP4ShyacSFC
+	LNtwQV3dKKGF/TkI6RRw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaqM7-00000008Sf6-0ZHA;
-	Tue, 08 Dec 2026 08:15:23 +0000
-Received: from canpmsgout09.his.huawei.com ([113.46.200.224])
+	id 1xaqMi-00000008Sph-1gfx;
+	Tue, 08 Dec 2026 08:16:00 +0000
+Received: from cp2.siel.si ([46.19.12.180])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaqLu-00000008SZ0-0H04
+	id 1xaqMY-00000008SZ2-3zox
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 08:15:13 +0000
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=FMsTkUs8/NjgWwCRsfCrpDClHnctz/5val3FBQLhlEo=;
-	b=gK2kGbad4S+oP/YxRb8cGN9yT+sZiT9n4MaUNFLbvbq8RdpOI1ToQHCC+aGWm8nhVVbk1PsqA
-	GkMXi9jVGr6r4p+jO4i2h/3vvA/m6QVKCRIh2teqSZN+MM9kP/KTK6Pj7Yi0urE3Sv2rC+lbubf
-	lmcgli0exeYvoL7bvCFdtVI=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
-	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jkBYg3FG8z1cySw;
-	Tue,  8 Dec 2026 16:13:27 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 36F4440563;
-	Tue,  8 Dec 2026 16:15:01 +0800 (CST)
-Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
- 2026 16:15:00 +0800
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-To: <james.morse@arm.com>, <ben.horgan@arm.com>, <reinette.chatre@intel.com>,
-	<fenghuay@nvidia.com>, <jic23@kernel.org>, <tan.shaopeng@jp.fujitsu.com>,
-	<zengheng4@huawei.com>, <gshan@redhat.com>,
-	<linux-arm-kernel@lists.infradead.org>
-CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v5 RESEND 3/3] arm_mpam: resctrl: Limit num_rmids to the CLOSIDs in use
-Date: Tue, 8 Dec 2026 16:15:06 +0800
-Message-ID: <20261208081506.3995558-4-ruanjinjie@huawei.com>
+	Tue, 08 Dec 2026 08:15:56 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=norik.com;
+	s=default; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
+	Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=W56Re8tyBGBJKkCXKvNv+zr/OeGoctP6yBDiAaWlZjw=; b=jrCuwwcobp3IjFn6RSYq3Q7qSx
+	D6Tnsm3Ad2hlVy4Vn6nfJR5E5WgUSnitUyQQwjs5k1yKnRNeh8SwG2uWy9B1kQNjPdi7E8VT/Xnun
+	ZFtGgirZYyVkDNvFGENNH5ej1qy/AaxDz9EMoQRCSYBIxgQBS8HGVLAaeCVLJaZ51c5VvBw6a1/Mp
+	dys3vB4vDbYtqhRsi6QWWcSD+1O0qf+PNPs1TbO7m12Dcs9x2PpZlDWYi6UAX/sBlk8ls9OXbhztS
+	+HfsY66NzBjluPKMpFt8Wx9HBV2nN2hkA+rYEYRyNo1wPYYj+2cBN6lHMsI5ttml1QRUqhKSdVany
+	D69DpbcA==;
+Received: from 89-212-21-243.static.t-2.net ([89.212.21.243]:37664 helo=and-HP-Z4..)
+	by cp2.siel.si with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <andrej.picej@norik.com>)
+	id 1xaq1X-0000000GtRY-23Ov;
+	Tue, 08 Dec 2026 08:54:05 +0100
+From: Andrej Picej <andrej.picej@norik.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Jessica Zhang <jesszhan0024@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	kernel@pengutronix.de,
+	Fabio Estevam <festevam@gmail.com>,
+	Nathan Morrisson <nmorrisson@phytec.com>,
+	Yannic Moog <y.moog@phytec.de>,
+	Yashwanth Varakala <y.varakala@phytec.de>,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	upstream@lists.phytec.de,
+	Andrej Picej <andrej.picej@norik.com>
+Subject: [PATCH 1/3] drm/panel: simple: Use datasheet timings for POWERTIP PH128800T006-ZHC01
+Date: Tue,  8 Dec 2026 08:53:39 +0100
+Message-Id: <20261208075341.1718159-2-andrej.picej@norik.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261208081506.3995558-1-ruanjinjie@huawei.com>
-References: <20261208081506.3995558-1-ruanjinjie@huawei.com>
+In-Reply-To: <20261208075341.1718159-1-andrej.picej@norik.com>
+References: <20261208075341.1718159-1-andrej.picej@norik.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- kwepemk200008.china.huawei.com (7.202.194.74)
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - cp2.siel.si
+X-AntiAbuse: Original Domain - lists.infradead.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - norik.com
+X-Get-Message-Sender-Via: cp2.siel.si: authenticated_id: andrej.picej@norik.com
+X-Authenticated-Sender: cp2.siel.si: andrej.picej@norik.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_001510_855905_D12D572E 
-X-CRM114-Status: GOOD (  18.65  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261208_001551_479290_8AD36CC1 
+X-CRM114-Status: UNSURE (   7.88  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,122 +105,72 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On MPAM an RMID is a PMG within a PARTID, so resctrl can only allocate
-the PMGs of the CLOSIDs it uses. info/L3_MON/num_rmids is instead set
-to the whole PARTID and PMG space when the monitors are initialised,
-and halved when CDP is enabled. It reports more RMIDs than resctrl can
-allocate in two cases:
+The PH128800T006-ZHC01 mode runs at 66.5 MHz with 1368x824 total, which
+is below the minimum values of the panel datasheet [1] (Ed.003):
+70.0/72.4/76.6 MHz pixel clock, 1410/1440/1470 horizontal and
+828/838/868 vertical total.
 
-- With CDP each CLOSID takes two PARTIDs, and resctrl halves the
-  CLOSID count rounding down, while MPAM halves the whole RMID space.
-  With 5 PARTIDs and 2 PMGs resctrl has 2 CLOSIDs and 4 RMIDs, but
-  num_rmids reads 5. The count is too high whenever the number of
-  PARTIDs is odd and there is more than one PMG.
+Describe the panel with a display_timing using the datasheet values. The
+datasheet gives only the totals, so the porch and sync lengths are the
+ones of the EDT ETML1010G3DRA, which has the same totals. With a
+display_timing, panel-simple also accepts a panel-timing node in the
+device tree.
 
-- On a monitor-only system there are no control groups and resctrl
-  only uses the default CLOSID, but num_rmids still covers every
-  PARTID. With 5 PARTIDs and 2 PMGs it reads 10 while only 2 RMIDs
-  can be allocated.
+[1] https://www.tme.eu/Document/cc3eeaa0c96a5ed98ea714eb7a1bab84/PH128800T006-ZHC01+%281%29.pdf
 
-RMID allocation is limited to the CLOSIDs in use, so only the value
-reported to userspace is too high. Creating as many monitor groups as
-num_rmids allows fails with -ENOSPC before that number is reached.
-
-Count the CLOSIDs resctrl uses instead: every resource has
-mpam_partid_max + 1 CLOSIDs, halved and rounded down while CDP is
-enabled, and a system with no resource that can allocate uses only the
-default CLOSID. Report (pmg_max + 1) RMIDs for each of those CLOSIDs.
-Count at monitor initialisation and from resctrl_arch_set_cdp_enabled(),
-which resctrl calls whenever a mount or unmount enables or disables
-CDP.
-
-Fixes: 264c285999fc ("arm_mpam: resctrl: Add monitor initialisation and domain boilerplate")
-Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Reviewed-by: Gavin Shan <gshan@redhat.com>
-Cc: <stable@vger.kernel.org> # 7.1+
-Cc: James Morse <james.morse@arm.com>
-Cc: Ben Horgan <ben.horgan@arm.com>
-Cc: Reinette Chatre <reinette.chatre@intel.com>
-Cc: Fenghua Yu <fenghuay@nvidia.com>
+Signed-off-by: Andrej Picej <andrej.picej@norik.com>
 ---
-v4:
-- Simplify the fix with mpam_partid_max, cdp_enabled
-  and resctrl_arch_alloc_capable() as Ben suggested.
-v3:
-- Drop resctrl_arch_set_mon_rmid_count() and count the CLOSIDs in the
-  MPAM driver instead, as Ben suggested.
-- v2: https://lore.kernel.org/all/20261105123304.2281987-1-ruanjinjie@huawei.com/
-v2:
-- Also fix num_rmids on monitor-only systems, as Ben suggested.
-- Retitle from "arm_mpam: Round the CDP RMID count down to whole CLOSIDs".
-- v1: https://lore.kernel.org/all/20261104101622.563280-1-ruanjinjie@huawei.com/
----
- drivers/resctrl/mpam_resctrl.c | 30 +++++++++++++++++-------------
- 1 file changed, 17 insertions(+), 13 deletions(-)
+ drivers/gpu/drm/panel/panel-simple.c | 27 ++++++++++++++-------------
+ 1 file changed, 14 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-index 24d5b2fa4bca..8e9d5c68c2c1 100644
---- a/drivers/resctrl/mpam_resctrl.c
-+++ b/drivers/resctrl/mpam_resctrl.c
-@@ -191,6 +191,21 @@ static void mpam_resctrl_monitor_sync_abmc_vals(struct rdt_resource *l3)
- 	 */
- }
+diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-simple.c
+index a944c34642dc..3447c63f54c5 100644
+--- a/drivers/gpu/drm/panel/panel-simple.c
++++ b/drivers/gpu/drm/panel/panel-simple.c
+@@ -4189,22 +4189,23 @@ static const struct panel_desc powertip_ph128800t004_zza01 = {
+ 	.connector_type = DRM_MODE_CONNECTOR_LVDS,
+ };
  
-+/* The RMID count follows the CLOSIDs resctrl uses. */
-+static void mpam_resctrl_set_num_rmid(void)
-+{
-+	struct rdt_resource *l3 = &mpam_resctrl_controls[RDT_RESOURCE_L3].resctrl_res;
-+	u32 num_closid = 1;
-+
-+	if (resctrl_arch_alloc_capable()) {
-+		num_closid = mpam_partid_max + 1;
-+		if (cdp_enabled)
-+			num_closid /= 2;
-+	}
-+
-+	l3->mon.num_rmid = (mpam_pmg_max + 1) * num_closid;
-+}
-+
- int resctrl_arch_set_cdp_enabled(enum resctrl_res_level rid, bool enable)
- {
- 	u32 partid_i = RESCTRL_RESERVED_CLOSID, partid_d = RESCTRL_RESERVED_CLOSID;
-@@ -223,10 +238,7 @@ int resctrl_arch_set_cdp_enabled(enum resctrl_res_level rid, bool enable)
- 	cdp_enabled = enable;
- 	mpam_resctrl_controls[rid].cdp_enabled = enable;
+-static const struct drm_display_mode powertip_ph128800t006_zhc01_mode = {
+-	.clock = 66500,
+-	.hdisplay = 1280,
+-	.hsync_start = 1280 + 12,
+-	.hsync_end = 1280 + 12 + 20,
+-	.htotal = 1280 + 12 + 20 + 56,
+-	.vdisplay = 800,
+-	.vsync_start = 800 + 1,
+-	.vsync_end = 800 + 1 + 3,
+-	.vtotal = 800 + 1 + 3 + 20,
+-	.flags = DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC,
++static const struct display_timing powertip_ph128800t006_zhc01_timing = {
++	.pixelclock = { 70000000, 72400000, 76600000 },
++	.hactive = { 1280, 1280, 1280 },
++	.hfront_porch = { 42, 72, 102 },
++	.hback_porch = { 86, 86, 86 },
++	.hsync_len = { 2, 2, 2 },
++	.vactive = { 800, 800, 800 },
++	.vfront_porch = { 5, 15, 45 },
++	.vback_porch = { 21, 21, 21 },
++	.vsync_len = { 2, 2, 2 },
++	.flags = DISPLAY_FLAGS_HSYNC_HIGH | DISPLAY_FLAGS_VSYNC_HIGH |
++		 DISPLAY_FLAGS_DE_HIGH,
+ };
  
--	if (enable)
--		l3->mon.num_rmid = resctrl_arch_system_num_rmid_idx() / 2;
--	else
--		l3->mon.num_rmid = resctrl_arch_system_num_rmid_idx();
-+	mpam_resctrl_set_num_rmid();
- 
- 	/* The mbw_max feature can't hide cdp as it's a per-partid maximum. */
- 	if (cdp_enabled && !mpam_resctrl_controls[RDT_RESOURCE_MBA].cdp_enabled)
-@@ -1347,15 +1359,7 @@ static int mpam_resctrl_monitor_init(struct mpam_resctrl_mon *mon,
- 	l3->name = "L3";
- 	l3->mon_scope = RESCTRL_L3_CACHE;
- 
--	/*
--	 * num-rmid is the upper bound for the number of monitoring groups that
--	 * can exist simultaneously, including the default monitoring group for
--	 * each control group. Hence, advertise the whole rmid_idx space even
--	 * though each control group has its own pmg/rmid space. Unfortunately,
--	 * this does mean userspace needs to know the architecture to correctly
--	 * interpret this value.
--	 */
--	l3->mon.num_rmid = resctrl_arch_system_num_rmid_idx();
-+	mpam_resctrl_set_num_rmid();
- 
- 	if (type == QOS_L3_MBM_TOTAL_EVENT_ID) {
- 		int err;
+ static const struct panel_desc powertip_ph128800t006_zhc01 = {
+-	.modes = &powertip_ph128800t006_zhc01_mode,
+-	.num_modes = 1,
++	.timings = &powertip_ph128800t006_zhc01_timing,
++	.num_timings = 1,
+ 	.bpc = 8,
+ 	.size = {
+ 		.width = 216,
 -- 
 2.34.1
 
