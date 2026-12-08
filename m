@@ -2,106 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65872606A339
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 14:40:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D99F1606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 14:41:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dLSfH9h6;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UsvVJ3c9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4hM7AW5D;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Xx5nyOkQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:
-	From:Subject:Cc:Message-Id:Date:Content-Type:Content-Transfer-Encoding:
-	Mime-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=uJbAuAU2q5gE3IyNvCwdjdxC2m5tvA0UOT3VKa7vGpk=; b=dLSfH9h6kRU1UW
-	wshyViA3N5nf5P07KpvYl0l09sjXJ27uTIA4LG6h2UUM+dcPStuRaOZ5gWnEcku1LF4S9s5kOIu1O
-	T0FeiGS7+fHxR2Pg28E6kebKaHPBXNVYKXNN9t04RPcujIY7ecQzDxh1WrxbWRP6FjE7r5Dcy+lAY
-	mfaoOrc7emUjikxtnQUqNer9G5lTqv58rdGPcqxv+h/utId6T4pOW30GgsJGaGtk1b8evQOGgC6E6
-	xq4+yWXlkSJ/BTOtA86cmrzMy6u++ibt0NRhl88H/hbTc0cp4ixm7Klv41puIOYXrGBAi0vg8ozMv
-	/dLOyYMVeOGXcXyPyGSw==;
+	List-Owner; bh=tEx1L2g5A3EO2QOVNay05lG1+ysLia3z5ml12i25Nwc=; b=4hM7AW5DlYv4DJ
+	HV1mIkTiMMWlx9n/Qcw9jirX2beQH/IzWkx7xF2d4aXTP1rrBW4+VqijHBygHQaugJvbT0YEfG8uw
+	AWpbBk24r1U/Pu9xfQFBd3GQCBgpy8fqT9XioUwRHbhLwiQMsOREsN6DbEeKYzWN/k+wnqu9cMAnx
+	jsxvaxhXWQdLfBkCHM6o78cxXW5vpjx6z/yF/5jSoempVwZRNoWFv5asSzBXBY6acrCeBLazVYRes
+	jUhLbb0EHeopczoB2YEZD0IXw/yIaaO8lN2O8H+MS1ubNBlZXErkzfOMtMHFtsfOHC2nE4RPXKCoX
+	UIW8yOge6bsjBYf6E6eA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawMh-00000009G5V-1Zyb;
-	Tue, 08 Dec 2026 14:40:23 +0000
-Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
+	id 1xawN3-00000009GBK-299h;
+	Tue, 08 Dec 2026 14:40:45 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawMX-00000009G4N-2ep3
+	id 1xawMs-00000009G6o-042E
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 14:40:15 +0000
-Received: by mail-wr1-x42a.google.com with SMTP id ffacd0b85a97d-4aa5833c263so3338614f8f.2
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 06:40:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796740810; x=1797345610; darn=lists.infradead.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=uJbAuAU2q5gE3IyNvCwdjdxC2m5tvA0UOT3VKa7vGpk=;
-        b=UsvVJ3c9Cbn/Wg9+Yc0Bwfv6rvuS2IHhXYUueTiUknO0dSsvLN9NLb4Innz1pCcL73
-         DQsvP1j2mU86PNyf8H4UyHMoWZP11eHI/1eQ/yxF8MSEN4cs76BFNB5Es0PPnQn1uyZH
-         AavK2VgtgKYz/ic5HAMrLurIucEfk7rAAlQqGD+r9+Mml12gvQkpDFoiiNTF8VJAEY+l
-         jWvdUUgBuN1Lk4dqaPaUN40oEgyWYr2+tqDNPB8/HEkM7mXyrW3PI7p+09xxnQ+g6yaX
-         HaW3ov3lt6TuEFK/fqo7GY4q4m9Y8yQWroDNmrTy8iEiljAP5j9jY6hi6Zg7IDGZuxT1
-         8fvg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796740810; x=1797345610;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uJbAuAU2q5gE3IyNvCwdjdxC2m5tvA0UOT3VKa7vGpk=;
-        b=qngZqJynY3FVwIgBcK0aI+0dSEF/LmKJ2kPvLN2DFYY9HegrueNp/4YkThv1Dcyjmf
-         NgzHlA3Cqw4/z1rq6RuiKFBKhyfstEyboIH+1Q31xrNK2xhLlHlMR8TTmm1gH02f3YVG
-         U1C8I9+xoYySj2vgH6ZwkEuf+ZidM+9O4xvF5GjqeE8q9hGU6jobns9bb/gZlbIsCpaR
-         o721prYLlNMA37cYb/U+O4fWWLQg7w2wvsraZyBdXUmsQO9Akoeeubb61ts2zRDC+5aI
-         wKdqW0KKv2l2dOswAJVybOem03pmPFksBGKXr610fpNSySmwRCE4/HouJQCkbUaTq7o5
-         n48Q==
-X-Forwarded-Encrypted: i=1; AL+hErHhRzj5WRtigBC6dbxX6oAVRBGseW0Pi3O4SDUspQLFbwXngze13RBmqKbyiU9IFkd0LGFJVlhowyjEfdsnt1Bc@lists.infradead.org
-X-Gm-Message-State: AB4q+uEVISoW32rNnx/SDIPiE5uQXTXz4epuEXG3Fbz6gspMdlojcAjq
-	i4kY7XCMAzRVD6srg4Z3+aCX+FOafYVhYmAAuEhZj9ehKZEATlA/8x1h/TSsWyk+cTg=
-X-Gm-Gg: AZFdTZdreIBqnxkW2Oo+iRS0AldL9imRZQ/67SHWV1NO4YSqdRgRo2n7fgOYO1lcj90
-	SDO2+4H3pCfGLDgU3IIPHZR39aFuwAnxkiuKbbLgni+dX6XHjeGvX2F2CZiZgNcAeWtpzwWIOqA
-	q3xFgv5yCa8mrXLr7dezwMuJQtPiUvex6IC4bOCk9HSBu4jAGExO4+alx3bGKfS7f5xjulHF0yN
-	ZNjQj2E8nH+echp7JaTKCYfbw+unjgtVHXWkAJh5xC6F2QR77TO4D7tiuH/jcl+k5V7BtAPgRoY
-	aeL9dr/buRTBD0bCrbhBb0r5v40lxMOJPXZf1/aHYizclZlEy+OZThihL1dXFYY0tXJGzXSJ7Fw
-	jYkKuAWXAZblpdh9huHDVoh+0H8Ga9aVVOe5DLRgCE6yUeKkjEIcgCBN1jXqDA57GZmGwqmVmwl
-	vWCO15ExKtTAF56Id9FPVOEMJv+hsNk+gGK0Y/e5aLKqZz6VHQOZFK2H+wWgupTsR2lp9w3CMcW
-	VHQ7tNThIXKCkPq14qvshjEW1c6KnSmSnJWpIws3vWqSgwzZ/LkRZe5DclGUv40YH9Ai4MdZ2KO
-	Lvqya/cfEuzvBGLg6Gh72hTe4lJHattje2fnq5/0QoOFQNGU8mfZhfWYw5d14vKpPKWNYwwARKN
-	jUZwF8g0xPwQGWsSMlTO9CkzIWJuOecN2dslWYigUWQYar5BPYWeszpUgrAF2yEwwhnvEyKTROP
-	LqKytc
-X-Received: by 2002:a05:6000:2b94:b0:4a6:a704:4b72 with SMTP id ffacd0b85a97d-4d1eb03039emr17267495f8f.35.1796740809578;
-        Tue, 08 Dec 2026 06:40:09 -0800 (PST)
-Received: from localhost (cmbg-19-b2-v4wan-170160-cust746.vm17.cable.virginm.net. [94.175.82.235])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435e11fsm32681115f8f.51.2026.12.08.06.40.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 06:40:09 -0800 (PST)
+	Tue, 08 Dec 2026 14:40:43 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 9ED1E1A1918;
+	Tue,  8 Dec 2026 14:40:25 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 655A960259;
+	Tue,  8 Dec 2026 14:40:25 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A2B1511EA1618;
+	Tue, 08 Dec 2026 15:40:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796740823; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=tEx1L2g5A3EO2QOVNay05lG1+ysLia3z5ml12i25Nwc=;
+	b=Xx5nyOkQ45VQeuVEgKjwtbbpq5yrGEY7Su75oEYknp/FRjz7HGVDji8pyDsh40cH/ADVDN
+	eF+C7NINZS+g9He7wAM/vr1OOqItaF+E6ZO1c4IffpAGthMWWqkPzYMHU89yjxs/+zVQ32
+	3/2YYiS2LY4OV3Fk2Bh0v4zuiyT55T/P1ImX5cqaJfE03qMgkYTXEprBBdgce9pZdokaDt
+	iL/1JnMnzzMKaxK1EPYVOEAJs8mVLyTKkfwY8n3yUjWdwtr+HJF96POekkg3MNYgwzomP5
+	jRrhhl2fTFeFg9YIfpn/4NOiYSAdw1DQnpD2IuA2kzMNz1YrQFlTOggXDCidQQ==
+Message-ID: <3f4048a6-6a54-4f97-be54-2b7e225cc9ec@bootlin.com>
+Date: Tue, 8 Dec 2026 15:40:08 +0100
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 06/12] net: phy: phy_mux: Support SFP cage ports
+To: =?UTF-8?Q?Nicol=C3=B2_Veronese?= <nicveronese@gmail.com>
+Cc: davem@davemloft.net, Andrew Lunn <andrew+netdev@lunn.ch>,
+ Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+ Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>,
+ Russell King <linux@armlinux.org.uk>, =?UTF-8?Q?Marek_Beh=C3=BAn?=
+ <kabel@kernel.org>, Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+ Gregory Clement <gregory.clement@bootlin.com>,
+ Heiner Kallweit <hkallweit1@gmail.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org,
+ Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>,
+ Christophe Leroy <christophe.leroy@csgroup.eu>,
+ Herve Codina <herve.codina@bootlin.com>,
+ Florian Fainelli <f.fainelli@gmail.com>,
+ Vladimir Oltean <vladimir.oltean@nxp.com>,
+ =?UTF-8?Q?K=C3=B6ry_Maincent?= <kory.maincent@bootlin.com>,
+ Oleksij Rempel <o.rempel@pengutronix.de>, Simon Horman <horms@kernel.org>,
+ marcin.s.wojtas@gmail.com, Daniel Golle <daniel@makrotopia.org>,
+ Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
+ Frank Wunderlich <frank.wunderlich@linux.dev>,
+ Pietro Ameruoso <p.ameruoso@live.it>, Aleksei Sviridkin <f@lex.la>
+References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
+ <20261204110622.1106492-7-maxime.chevallier@bootlin.com>
+ <CAC8rN+ApTHr4wGCVZy1i4xxtk_FrKuyV_9VSO7qbrEVOa6yt3A@mail.gmail.com>
+Content-Language: en-US
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+In-Reply-To: <CAC8rN+ApTHr4wGCVZy1i4xxtk_FrKuyV_9VSO7qbrEVOa6yt3A@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 14:40:08 +0000
-Message-Id: <DNFFGKACNXMY.1WNINM6YF719M@linaro.org>
-Cc: "Tudor Ambarus" <tudor.ambarus@linaro.org>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Krzysztof Kozlowski" <krzk@kernel.org>,
- "Alim Akhtar" <alim.akhtar@samsung.com>, "Peter Griffin"
- <peter.griffin@linaro.org>, "Sylwester Nawrocki" <s.nawrocki@samsung.com>,
- "Chanwoo Choi" <cw00.choi@samsung.com>, "Stephen Boyd" <sboyd@kernel.org>,
- "Brian Masney" <bmasney+clk@redhat.com>, "Jerome Brunet"
- <jbrunet+clk@baylibre.com>, <linux-samsung-soc@vger.kernel.org>,
- <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>
-Subject: Re: [PATCH v3 1/2] dt-bindings: firmware: google,gs101-acpm-ipc:
- document Exynos850 compatible
-From: "Alexey Klimov" <alexey.klimov@linaro.org>
-To: "Sam Protsenko" <semen.protsenko@linaro.org>, "Sam Protsenko"
- <joe.skb7@gmail.com>
-X-Mailer: aerc 0.21.0
-References: <20260929-exynos850-acpm-firmware-support-v3-0-473a69fc8a3d@linaro.org> <20260929-exynos850-acpm-firmware-support-v3-1-473a69fc8a3d@linaro.org> <CAPLW+4m57BbhsuVaJb382af6b9Ek-raHoftEO9m8z62Z=DEzkQ@mail.gmail.com> <CAPLW+4=gpnHSSdZ1SWaYz4L_U12vo-OTwUvEYCt=SOSexJw+Gg@mail.gmail.com>
-In-Reply-To: <CAPLW+4=gpnHSSdZ1SWaYz4L_U12vo-OTwUvEYCt=SOSexJw+Gg@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_064013_911286_06F7AEA3 
-X-CRM114-Status: GOOD (  22.61  )
+X-CRM114-CacheID: sfid-20261208_064035_173078_1D09B704 
+X-CRM114-Status: GOOD (  23.54  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,76 +96,101 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-(adding Sam <joe.skb7@gmail.com> to c/c)
+Hi,
 
-On Wed Oct 7, 2026 at 1:27 AM BST, Sam Protsenko wrote:
-> On Tue, Oct 6, 2026 at 6:47=E2=80=AFPM Sam Protsenko <semen.protsenko@lin=
-aro.org> wrote:
->>
->> On Mon, Sep 28, 2026 at 9:11=E2=80=AFPM Alexey Klimov <alexey.klimov@lin=
-aro.org> wrote:
->> >
->> > The Exynos850 SoC incorporates an APM co-processor. Communication with=
- this
->> > hardware block is done using the ACPM protocol, which handles IPC mess=
-ages
->> > for clocks, power, thermal management and PMIC control. In this
->> > architecture, the ACPM firmware running on the APM acts as the central
->> > supervisor or arbiter for shared system resources, handling requests f=
-rom
->> > clients or agents such as an OSPM. In this design, the OSPM is one of
->> > several clients or agents communicating with APM.
->> >
->> > Dedicated compatible string is required for the Exynos850 because
->> > its firmware utilizes a different initialisation data base offset
->> > (0x7000) compared to the existing GS101 implementation (0xa000).
->> >
->> > Additionally, the ACPM firmware implementation on Exynos850 does not c=
-over
->> > all clock management operations (such as clock rate reads over ACPM IP=
-C).
->> > To allow the OSPM to resolve rates for these ACPM clock IDs or sometim=
-es
->> > called domains, add 'clocks' and 'clock-names' properties to reference=
- the
->> > underlying physical clocks.
->> >
->> > Add the "samsung,exynos850-acpm-ipc" compatible string, binding define=
-s for
->> > Exynos850 ACPM clock IDs, clock property constraints, and disallow GS1=
-01-
->> > specific PMIC child nodes for Exynos850.
->> >
->> > Signed-off-by: Alexey Klimov <alexey.klimov@linaro.org>
->> > ---
->>
->> Reviewed-by: Sam Protsenko <semen.protsenko@linaro.org>
->>
-> By the way, we discussed earlier the reason for ACPM clocks:
->
->     "PMIC might be controlled by different masters (cores), e.g. when
-> Linux is asleep and doesn't control PMIC via CPU, audio co-processor
-> can still be up playing audio, thus it needs to control PMIC via ACPM,
-> which in turn means some clocks have to be controlled over ACPM, so
-> that power supervisor (APM) can decide how to handle/arbiter those
-> requests from different IP-cores."
->
-> FWIW, I think it may be valuable to have this explanation added either
-> in the bindings doc or in the commit message. Otherwise one might
-> question why this whole ACPM thing is needed at all, as we already can
-> control those clocks via the regular clock driver. It's just a
-> thought, and can be done in a separate patch later.
+On 12/8/26 15:06, Nicolò Veronese wrote:
+> Hi Maxime,
+> 
+> Thanks for the series. I have a design question on this patch.
+> 
+>> +static struct phy_mux_port *phy_mux_choose_port(struct phy_mux *mux)
+>> +{
+>> + struct phy_mux_port *port;
+>> + unsigned long id;
+>> +
+>> + xa_for_each(&mux->ports, id, port)
+>> + if (port->has_precedence && port->available)
+>> + return port;
+>> +
+>> + xa_for_each(&mux->ports, id, port)
+>> + if (port->available)
+>> + return port;
+>> +
+>> + return NULL;
+>> +}
+> 
+> I understand that the userspace API and active port selection will come
+> in a later series, and I'm not asking for them here. My concern is that
+> phy_mux_choose_port() and the workqueue state machine put the selection
+> policy in the core now, and that policy is specific to the hardware-
+> switched case. Software-controlled muxes will need different policies, so
+> hardcoding this logic and planning to correct it later seems like the
+> wrong direction. Changing the core's structure later would be harder than
+> settling the structure now.
+> 
+> The example below is only meant to show the structure: the core keeps the
+> port list, availability and activation, and each mux driver provides its
+> policy and private state through a void *drvdata pointer. The
+> hardware-switched mii-mux-auto driver would be the first user, and the
+> later active-mux series would fill in the optional callbacks.
+> 
+> Here's a rough sketch of the interface, signatures only:
+> 
+> struct phy_mux_driver_ops {
+> /* Called under RTNL when availability or mux state changes. */
+> void (*update)(void *drvdata);
+> 
+> /* Optional: called before the netdev is attached. */
+> int (*prepare_attach)(void *drvdata);
+> 
+> /* Optional, for active muxes: userspace asks for a port.
+> * Return 0 to accept, or a negative error (e.g. -EOPNOTSUPP). */
+> int (*request_port)(void *drvdata, struct phy_mux_port *port);
+> 
+> /* Optional, for active muxes: report whether the driver can
+> * switch to this port. */
+> bool (*can_select)(void *drvdata, struct phy_mux_port *port);
+> };
+> 
+> struct phy_mux *phy_mux_register(struct device *dev, int max_n_ports,
+> const struct phy_mux_driver_ops *ops,
+> void *drvdata);
+> int phy_mux_activate(struct phy_mux *mux, struct phy_mux_port *port);
+> struct net_device *phy_mux_netdev(struct phy_mux *mux);
+> 
+> Would this structure fit your plans for the complex port MUX work? If you'd
+> prefer to keep the current structure, I'd be happy to understand why.
 
-Thanks. Yes, totally agree that it is worth mentioning.
-I'll update it then.
+This is more or less what I have in mind for the rest. The choose port
+is really for hard muxes, and will be replaced with a real iteration
+and more callbacks afterwards.
 
-Best regards,
-Alexey
+I didn't want to add unused ops at first.
+
+The mux ops I'm planning are :
+
+struct phy_mux_parent_ops {                                              
+        void (*attach)(struct phy_mux *mux, void *priv);                 
+        int (*select)(struct phy_mux *mux, struct phy_mux_port *port,    
+                      void *priv);                                       
+        void (*deselect)(struct phy_mux *mux, struct phy_mux_port *port, 
+                         void *priv);                                    
+        void (*detach)(struct phy_mux *mux, void *priv);                 
+};                                                                       
+
+The ports report their state to the mux core, which can then select/deselect.
+
+it made no sense wiring that into this V1 though
+
+Thanks a lot for taking a deep look,
+
+Maxime
 
