@@ -2,142 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB2FB606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 13:19:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C53C1606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 13:26:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TyMypRV7;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fyswO3n9;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RvbDFlc0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UmhfJo8S;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SxcLzQeV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kyY+eElvm32QA8bBHsBYi3c/ViAqnkBzco8IBzrwOHg=; b=TyMypRV71DQzOrI+0O/ZVJqgqI
-	bSgpAlSBthvYRYPh12uS5hM1jU4gHpYNUTOYvyL1ARdK6syCk3RFhnqhZ6wXW4Vri7tfnBKVatb3j
-	M4EusOBXOkTPmA4Hg/tiqGmwF/K6tvCeDwdHIoe3Vnrsyb+cVbPT1BtQf7l8EUaTKEDTzP1WI68KY
-	ld868SnM1qDhtb3E1Se64oW4BK20WBWKlOA7HoWW8Z5Zi9r0LdXQFGN4FNqR2bO2SlHvP1BlR3Y1q
-	SVB300oWSUDPd7X2NkiGuIHYo53f1f6IiyUAMvcjLQEeF51JZhYsmatXNIrcfkfROSXi0GkJKdIxa
-	afWncJfA==;
+	bh=TiXKBKuGq2wI0WeFxTjLwnMOQsGTaBgPRtivoKULlE0=; b=UmhfJo8SNY5xVBmxv9GLJ9KPTl
+	4X/gHTZticUWyKlwyqbZ2Vb2r/B+WdjwGF7ufUTEq2m6gD0dlePnTy+AToJXYyYaxlumVBOf5yNIV
+	QKbbX0xYbzGK4YXi+R83QHfe+vLixB8tKnSOX/4F3+jq7ai1jyn+ETquSEk2heBMCaHRhjnG9pGRE
+	Rx0MzSWyN1p0vGxC49huo8d9WVyEG1tg8ccRw15CRlpaM1gAfgXxN1pAKF/7Erld+J6j5fPxIuVPs
+	3AIwFsMA/DY74r4wh2kloD2SiIE7AJpw7n5nt7eLFTgYZ6aLckLWBnlMXXXIg4AvbYv/bX/ZhZ3rR
+	ZL2/729Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xav5o-0000000940l-36Eh;
-	Tue, 08 Dec 2026 13:18:53 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xavCo-000000094Rj-47Hu;
+	Tue, 08 Dec 2026 13:26:07 +0000
+Received: from mail-pf1-x432.google.com ([2607:f8b0:4864:20::432])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xav5k-0000000940N-2Kw5
+	id 1xavCP-000000094OA-35L5
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 13:18:50 +0000
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8DAv1A795825
-	for <linux-arm-kernel@lists.infradead.org>; Tue, 8 Dec 2026 13:18:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=kyY+eElvm32QA8bBHsBYi3c/ViAqnkBzco8
-	IBzrwOHg=; b=fyswO3n9Y7D7GoG8bUby/6KDpYeMhHmJ7jzX5jYvvPN6TxdB2Mz
-	0UeRLaq45clz97qaCTVFf3YeDPCNdEGuP28nIVjn2czhn1uMvT9c2soF9g5fyW7X
-	XcNchtfM2WtjBGdnxFZ9XieklcKkGYmuPKY8dFFaIKJPT8cJaslJ1aigtRMZwPlZ
-	YGtAweB7QdUmatsLr2XuQ5p7Lf/sWhpXElJvHsXX5ZhVkajUSIfeH3wqPPSEkDnG
-	Ag/cT3KbEhRjuO/6qCBViykB1Acis+2P6YksV2Pp9gs7/VqrBD5OJyey5Q8JC+Pz
-	+efMF6AnN7xEYQ6h8hZzO/as0ULMceSmufw==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee89117e-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 13:18:47 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94a7d3639e1so751170585a.2
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 05:18:47 -0800 (PST)
+	Tue, 08 Dec 2026 13:26:01 +0000
+Received: by mail-pf1-x432.google.com with SMTP id d2e1a72fcca58-8c20d68c83fso490644b3a.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 05:25:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796735925; x=1797340725; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kyY+eElvm32QA8bBHsBYi3c/ViAqnkBzco8IBzrwOHg=;
-        b=RvbDFlc07kSnhlYwrS4G5zm5s409OC7v32QS7Io3mzPOi4EnMMahuNP7negwHTB97A
-         g0AO8+mMGJDHtKFgFuv5TOrIzlgD68chtOxqnq0eYk6Fta4TQ9pD7Y4lF2FRaCPs9LsM
-         8eQo9TIogPkxKIkW4yjr9YmE3a1Sh4qWahDhXc+zPj4HyCfGDo/K2C816yhQaTBWBt8l
-         JBQXA+ZOWMGjWoMXfkusMwozNpcgSneuBbG7q4ic1bdo0KvVZPJx8HWx5h/467k5DFQY
-         FMVFtgKnKpsd7evE9+KDADSupk2wCJxqq9G547IfWZnjlrYPmPUwSr/ZqBBxFe3VCoc7
-         KcIg==
+        d=gmail.com; s=20260707; t=1796736334; x=1797341134; darn=lists.infradead.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=TiXKBKuGq2wI0WeFxTjLwnMOQsGTaBgPRtivoKULlE0=;
+        b=SxcLzQeVvC+BVHnjYu27WSZTJOo3KvlKAo+taUxdJcNYaAnsQOoXRlBHzUecST6uV+
+         aUenKp5HbC4boLTh9ml3RN1N0oqlF0aeW05uUa/c62lZO8IVQC1LCQkTZw1eQ8I/U8UR
+         OYRTHVuwaJDt5Uqo0gdu4puO35a4puBvq1yBCK4aVsLxGmplEjfim1i2vqXFGyVV5W+W
+         AKQdKF64uIpd+LZ+f3+rwD96igq6j2ZbFEP4C8zu/AIXSstul9rHexQvn9Z3ke+6S5wy
+         uK8A18do78rxY7oLIGZ8HyIEbA4DDZ4AdkIqiB6PzMII0oV2Ttdkg9tevTrRDXwcrQco
+         5vBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796735925; x=1797340725;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kyY+eElvm32QA8bBHsBYi3c/ViAqnkBzco8IBzrwOHg=;
-        b=EZEYyIl8JCysEXcuDwAX6uyeCliEsNTQApGIY2ZlpFtrv9Eod/Vl5dGkvkuhqGYfVA
-         QIM3TlBdFIXkeYR2Q5ssHtJ6Jkw1+qCmMN/qFNVo2o9giwQxqYdRdxx1+vv2h97yosUs
-         R5QArdgsbqrfNY1QNL9EgAX0DtmNu6ao/wVsxeVxPHrC/kRsII0gzZMC9e/x7dA9YRl4
-         7tgvNRnk7JhSXZPtznyvsahEb8L+7TKvUJvm8+U+Ia3Ufm7RIH6rKRWigCbp0ruXGIbd
-         V0H3jGcfN5ZKmcjK9O7bO8TvsR99cOcatvbXkinl+RpksqkOgKQeFpzDyJ52+w/QrP+C
-         tIeg==
-X-Forwarded-Encrypted: i=1; AL+hErG5wRR8oO1Yy3Bg+EyNlHux2Sv6LE0pmzPJz6Np0StPCmAx7vtA/CYuRa13lQR0B3k9+gQ5m6N842MRXK9mVN/w@lists.infradead.org
-X-Gm-Message-State: APuU4Z/svALtK5sRTXfwnOK4rAXOCNMwu8xQUHT+ikrYhzAQivWmT/zZ
-	tssIN/17/zHyWbPUTkcUR+cGBD5g7xziVRd7EPyv7lgIo1mZ6z6uwK4HxLPMzM2hdDvVQQ5m+Ge
-	IPeNDnNAmVS1Mh4O69wmzbdryJmPRQjrJLyMRD8ffzm744YxNOOz7dhDm0SFEKTtuKoGpKbD8tJ
-	3MjA==
-X-Gm-Gg: AZFdTZeUR3i/ZBn31Mbc/WD6kM2WSQrZyznCw0yIbCyDpUZACjVXgQxN2fge8OxYyIE
-	YLj4rfMzwO/RB+8uQPzDzYVkE09bBFvYeW38dc3729vQrueWYW+G9Fuf5SSjVepobrZ6u0bGFMW
-	tDfQ76W4l9bviZwUcfNeqruIVUSmDOJYG/DdnPrHRowpCUys7SI8FGX/ChEvvvNEpfsBCssilX0
-	OqXNbMYvirVPaxqfD4lMC5YS5zAvxFJYA5mbn0Ri4vcE5stQJL5B9F5L/MgFbfybSIIIfGU6PZx
-	c7hn85OMP8i7VnkMHUe35zBKcCjmRgrwBlBmp527srpCEl7SUGUyUpUZAXNFYiTlJhE68Ihppv2
-	lnE7fQWTEIjEgz0qPVPGbAdDIyuad5sW7YvO6vwDbg9JoUqlhpAl9CsP3rP5cIEjAta20aIZH+O
-	euP3PXdAqXfS2PG7UH+JDs7rkZSHAfGBY=
-X-Received: by 2002:a05:620a:2702:b0:93b:e5e9:23d9 with SMTP id af79cd13be357-94a827d7dabmr2055747185a.23.1796735925553;
-        Tue, 08 Dec 2026 05:18:45 -0800 (PST)
-X-Received: by 2002:a05:620a:2702:b0:93b:e5e9:23d9 with SMTP id af79cd13be357-94a827d7dabmr2055742185a.23.1796735924992;
-        Tue, 08 Dec 2026 05:18:44 -0800 (PST)
-Received: from uffe-tuxpro14.. (h-178-174-189-39.A498.priv.bahnhof.se. [178.174.189.39])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037728e0sm42154681fa.7.2026.12.08.05.18.43
+        d=1e100.net; s=20260707; t=1796736334; x=1797341134;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=TiXKBKuGq2wI0WeFxTjLwnMOQsGTaBgPRtivoKULlE0=;
+        b=HuW7TssfjP9oZSlW/9/RzDfRgbCoRNWx/Mro4z4lJSM9h96GAWRGWddZNojlEpqtR1
+         fTWCu2FaH6SlO5nncb3L0aBxObcG0VhrOj/1tBH1Rb73Br12e/k0eDFLyf12XC95c6BE
+         JIUa/PtkKz0NQtKBTjadSSy+3AkdLve5dlqMYEOPcwozzz8SQbrhoKNWEzR3zGVj19VE
+         xMvSdZ2DSF8uRxGeBtc19isSaT9OfVTsEI2SpjJVf+YBPxyD0mvYTRozVDYXp1a3aeZZ
+         UCitDR3S/ff+tyOmYZKKNu59tpVyQ60k6NmnTbG0wIMur3Qf07byDMzSWMtgb2WCvf8n
+         L9Wg==
+X-Forwarded-Encrypted: i=1; AL+hErH5zo4ITenRjABtJMKY56fjMCz44NMtPkQG51LY1mtnvWmtXBXVaBoNaBblc/RJQ4jqFEmPo7vZstlErTMbiiVH@lists.infradead.org
+X-Gm-Message-State: AB4q+uEFW2xMOYIQPe8anginirAi8RfxE7Qg6U1THAoP/kkYuNxv2tG+
+	fNNpuTgf77lsW4hzNx0nOPa7/vrz7wN1gJME+VRVBRb/cfdbGKmD7gLl
+X-Gm-Gg: AZFdTZd88Et1qjw81Z1M/PrFW+YkZRrLAzTkDmXpp1fhNTekrXemIBg/idlwo1aTwkv
+	la60Bj/OJ1940oFARExhU8gmAduuJuwBEAxBrv0tf90YZIpuheWlEuDBeXbLP4BW0XJs/iA5CNY
+	6ieW0ARNl7IJt6X2OpFZ6O2fUmKUu/MEghsCJscR8YwGtRPhxfC7j+//u2ZziE8ojrRIGSdWOda
+	ft4uBU8tvCIE8PTV5mv6esdA+6z1PtkO1y2Tzb+fvBWNDxMXtc2ccSlBq6mnId3L0I70Xv1IlXR
+	dFXaDmceMxF0RQTeT2kl8ChfgTJoOpUejgYaWC+sB26IaS3wzzmicRLuIwwVmx84mL5DiC6Wohz
+	JpX9CWL2QaUpgpdx9WXuTkrWEZSogqhZZdEO7rsQHekWH4gysP6c2Qfzw41sHPbMMAKGGgdSKmr
+	NwJkrIjtyhrSDatNNWGCSInXVbm/UEz+n+Q1xmlmL4w8yfyRXbhHOMG+iA6s12RZX63VmbBANyI
+	mvWEANd2GIY9fS/mofh/xtMSSLQrzruhvbNnIsYJbdOtaJ5LNsJR4L1mNkv6Po/MbTGQIosCO7U
+	dDDGf6GFGge5YW9PodZxon2wsRfqPXbVefmSZ0eVsmvwK68oUb1Bbi55o+W2ujsG4w==
+X-Received: by 2002:a17:90b:2b8b:b0:3b5:32db:11f with SMTP id 98e67ed59e1d1-3b84bd48f5bmr1680573a91.18.1796736333715;
+        Tue, 08 Dec 2026 05:25:33 -0800 (PST)
+Received: from [192.168.67.146] (59-127-145-64.hinet-ip.hinet.net. [59.127.145.64])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd1d740sm4360349a91.6.2026.12.08.05.25.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 05:18:44 -0800 (PST)
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-To: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-        Saravana Kannan <saravanak@kernel.org>,
-        "Rafael J . Wysocki" <rafael@kernel.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        driver-core@lists.linux.dev
-Cc: Geert Uytterhoeven <geert@kernel.org>,
-        Ulf Hansson <ulf.hansson@oss.qualcomm.com>, linux-pm@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] driver core: fw_devlink: Print supplier's fwnode for a pending sync_state
-Date: Tue,  8 Dec 2026 14:18:28 +0100
-Message-ID: <20261208131828.68566-1-ulf.hansson@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+        Tue, 08 Dec 2026 05:25:33 -0800 (PST)
+From: Zhi-Jun You <hujy652@gmail.com>
+Date: Tue, 08 Dec 2026 21:25:21 +0800
+Subject: [PATCH net v3] net: ethernet: mtk_wed: fix double free with
+ mtk_wed_free_rx_buffer
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: Sz9fjNMWkDiG_iDIiZd8EVaKCwmk9IRI
-X-Proofpoint-ORIG-GUID: Sz9fjNMWkDiG_iDIiZd8EVaKCwmk9IRI
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA0NSBTYWx0ZWRfX1AjZiTz+tEP7
- 2fFlK+Ki+L2qJrS0rvXsESOKhIeT3sdCJQXxiDigVZWbSoWBxgUsaEEfAfVjvCaW4GkUPI2nksm
- 0LZHdNr6bocOWZvIzsx1P3LU0TsdERiVu7Mpg7+U0p7ywAVKiPPToNFFlvSBJPG6Vhz+F38ZQbp
- Jmvw6cPrPiVZhVuqfroFJ3cZbanbZD34qnbJqzMItxv5zXXC1ryosfJP7/Im18xh8FPhypKYk2l
- tVUqp+ToNAIgmYIMT+5W4sswOsfZQ4yK+bSUdb71BJhT1oVh22iNGdUsvWFL16p3j6ZQgP8QxoH
- dzm8otR0SGcACL4huq5Bz/NlyLItZ4GZRY8bfDp/8w8L+h+h/qz9nJe8EUmEXa5og3hMt5i+Bp+
- usxXM/NaddeNlUb1Yjy6BskOmU73w8PyQJYjQD7baq23INVMtPcpYH5DNbTrbuXObZ0KAHh0l4s
- KR9JkVJVv2skp5T/kxg==
-X-Authority-Analysis: v=2.4 cv=KIvPn1Fo c=1 sm=1 tr=0 ts=6b1803b7 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=h7aNHqOhPKB91FvYUefsSA==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=BbXBxWs0C9zC-EYhXv4A:9 a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA0NSBTYWx0ZWRfX2lrUtsnuXpsR
- 6SIyBS7uctbSEJ5lp1yK+vLCuzSBhi8UvGkyFZHBVMglnjsfG7soQbA3hGvNmQuviFdfeb3jHZe
- 0opr9yEZNy0abeQa1ghRntkWf0oAmdg=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 adultscore=0 bulkscore=0 suspectscore=0 spamscore=0
- lowpriorityscore=0 malwarescore=0 phishscore=0 clxscore=1015
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612080045
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-doublefree-v3-1-fff4c061f74f@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WPyw7CIBBFf6VhLQaGPqIr/8O4oDC0GFsMtETT9
+ N8t6KJbl3cy58ydhQT0FgM5FwvxGG2wbtyCOBRE9XLskFq9ZQIMas55RbWb2wcaj0hVKWSNTDF
+ ensgGPD0a+8qyKxlxIrfvMMztHdWUNGnNeDfQqfcod2ZW/sw0qyOnnKKRFQioGwbm0g3SPo7KD
+ UnR2zA5/86tI8/3/takchF2LDT75yJsqGKq1kJL0VawR9d1/QCU8xsnOgEAAA==
+X-Change-ID: 20261115-doublefree-c43a6e0c0149
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Sujuan Chen <sujuan.chen@mediatek.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
+ Zhi-Jun You <hujy652@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796736332; l=3071;
+ i=hujy652@gmail.com; s=20261123; h=from:subject:message-id;
+ bh=ouoP6ToQhjrpzUUo8p6yeolkwf5YRwDNO0kzN6u6+hg=;
+ b=rg5OmfLXdkGB2ZbXPKOOLE9CdNT/I60ptt7iERY5K3g4vZprXiMVKuMFkNsSeIksvRw88BL7U
+ ZIAd3oZMwcGBNvGUVWg7sRIkJb1tDA7eXOfSkMXGC0vj3/lQYirOQM1
+X-Developer-Key: i=hujy652@gmail.com; a=ed25519;
+ pk=MXiVj6rTyQLjK+RN0A0WiriSkqHj/WJPKnbDVaSWdgU=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_051849_217632_E7968276 
-X-CRM114-Status: GOOD (  17.10  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261208_052554_586372_A94C992E 
+X-CRM114-Status: GOOD (  13.30  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -148,65 +120,103 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The message that is printed when a supplier is waiting for a pending
-consumer may in some cases be misleading. More precisely, when a supplier
-represents multiple providers that share the same OF node, one expects that
-it's the provider's device name that is printed, rather than the supplier's
-device name.
+mtk_wed_free_rx_buffer and mtk_wed_hwrro_free_buffer leave
+rx_buf_ring.desc, hw_rro.desc and hw_rro.pages set.
 
-Unfortunately fixing this accordingly isn't straightforward, as we don't
-know the provider's device at this point. Instead, let's improve the
-situation by printing the supplier's fwnode, this should at least avoid the
-confusion.
+On v3 hardware, this would lead to double free because
+mtk_wed_hwrro_free_buffer is called twice and the NULL checks are
+bypassed.
 
-Reviewed-by: Saravana Kannan <saravanak@kernel.org>
-Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+On v2 hardware, a failed mt7915_dma_start follow by unbind would also
+lead to double free.
+
+Fix this by cleaning up dangling pointer of rx_buf_ring.desc, hw_rro.pages
+and hw_rro.desc.
+Also remove the duplicated mtk_wed_hwrro_free_buffer call.
+
+Fixes: b08134c6e109 ("net: ethernet: mtk_wed: add mtk_wed_rx_reset routine")
+Fixes: 1543b8ff02f0 ("net: ethernet: mtk_wed: add wed 3.0 reset support")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/map/216156
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhi-Jun You <hujy652@gmail.com>
 ---
-
+Changes in v3:
+- Update commit message
+- Add anoter fix tag
+- Link to v2: https://patch.msgid.link/20261127-doublefree-v2-1-c0c6d3da3b52@gmail.com
+---
 Changes in v2:
-	- Moved to fwnode instead. - Saravana.
-	- Updated commit message and added Saravana's reviewed-by.
+- set dev->rx_buf_ring.desc, dev->hw_rro.pages and dev->hw_rro.desc
+  to NULL after freeing
+- update commit message
+- link to v1: https://patch.msgid.link/20261104-double-free-v1-1-efa52326702f@gmail.com
 
-Geert, I didn't pick up your tested-by as the patch is now using fwnode instead
-of the the OF node. If possible, please re-test.
+To: Felix Fietkau <nbd@nbd.name>
+To: Lorenzo Bianconi <lorenzo@kernel.org>
+To: Andrew Lunn <andrew+netdev@lunn.ch>
+To: "David S. Miller" <davem@davemloft.net>
+To: Eric Dumazet <edumazet@kernel.org>
+To: Jakub Kicinski <kuba@kernel.org>
+To: Paolo Abeni <pabeni@redhat.com>
+To: Matthias Brugger <matthias.bgg@gmail.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+To: Sujuan Chen <sujuan.chen@mediatek.com>
+Cc: netdev@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-mediatek@lists.infradead.org
+---
+ drivers/net/ethernet/mediatek/mtk_wed.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Kind regards
-Uffe
+diff --git a/drivers/net/ethernet/mediatek/mtk_wed.c b/drivers/net/ethernet/mediatek/mtk_wed.c
+index 0bae25247798..0f215dd3d2d4 100644
+--- a/drivers/net/ethernet/mediatek/mtk_wed.c
++++ b/drivers/net/ethernet/mediatek/mtk_wed.c
+@@ -880,9 +880,11 @@ mtk_wed_hwrro_free_buffer(struct mtk_wed_device *dev)
+ 
+ 	dma_free_coherent(dev->hw->dev, dev->hw_rro.size * sizeof(*desc),
+ 			  desc, dev->hw_rro.desc_phys);
++	dev->hw_rro.desc = NULL;
+ 
+ free_pagelist:
+ 	kfree(page_list);
++	dev->hw_rro.pages = NULL;
+ }
+ 
+ static void
+@@ -896,6 +898,7 @@ mtk_wed_free_rx_buffer(struct mtk_wed_device *dev)
+ 	dev->wlan.release_rx_buf(dev);
+ 	dma_free_coherent(dev->hw->dev, dev->rx_buf_ring.size * sizeof(*desc),
+ 			  desc, dev->rx_buf_ring.desc_phys);
++	dev->rx_buf_ring.desc = NULL;
+ 
+ 	mtk_wed_hwrro_free_buffer(dev);
+ }
+@@ -1722,7 +1725,6 @@ mtk_wed_rx_reset(struct mtk_wed_device *dev)
+ 				   false);
+ 	}
+ 	mtk_wed_free_rx_buffer(dev);
+-	mtk_wed_hwrro_free_buffer(dev);
+ 
+ 	return 0;
+ }
 
 ---
- drivers/base/core.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+base-commit: 06fe740f7becfac128bb83c66326184e2c5ffa93
+change-id: 20261115-doublefree-c43a6e0c0149
 
-diff --git a/drivers/base/core.c b/drivers/base/core.c
-index 44f79f427b6b..9ac1f18c6b2e 100644
---- a/drivers/base/core.c
-+++ b/drivers/base/core.c
-@@ -1856,8 +1856,12 @@ static int fw_devlink_dev_sync_state(struct device *dev, void *data)
- 		return 0;
- 
- 	if (fw_devlink_sync_state == FW_DEVLINK_SYNC_STATE_STRICT) {
--		dev_info(sup, "sync_state() pending due to %s\n",
--			 dev_name(link->consumer));
-+		if (sup->fwnode)
-+			pr_info("%pfwP: sync_state() pending due to %s\n",
-+				sup->fwnode, dev_name(link->consumer));
-+		else
-+			dev_info(sup, "sync_state() pending due to %s\n",
-+				 dev_name(link->consumer));
- 		return 0;
- 	}
- 
-
-base-commit: a171744d9ee20093c44ba17fbf1928bc8bb427c3
--- 
-2.43.0
+Best regards,
+--  
+Zhi-Jun You <hujy652@gmail.com>
 
 
