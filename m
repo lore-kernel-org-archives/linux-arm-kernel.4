@@ -2,108 +2,125 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4227606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 20:33:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA25606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 20:37:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=csZRDmoT;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RnJKa9wt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NVamhsvH;
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DiCXWIvJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=tk+mql93vo09YO4OPgovgkYpG0tje8/E0nsFaArsjMY=; b=csZRDmoTFB9jmC9hhA9mD1AwlY
-	OyxWfYmuj3nDPWVNoci+Z+AkEMh7vypP313yNcOAMX7TAbwbMsZVhWW3ZbzCuz22EIrIfN/q4mCyt
-	Awx1e6bEZVHgP9CSK1c7SR4kr/W5ogujt8Yb91KoUt8WusW6150Fm1ZCNM663JL1cVkN3ETsb7LqJ
-	6+ZlLQv3I0zbihqXUsKFbXdTEqMr4+d1CJkQfNquZ8YRebJms/PCftbe/IEEJkhIIo3fDtHaYjUGe
-	cYA0cJ6pJVl+8/WAUqWxSmBZ2AiloIyvc5A2QipwsdQ08oU+NOtoeZ1yVLzIzBeQ3DXU+h0LNSHwN
-	TEH/kalg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=8e6MOJDi1f3vlGJ2pDdEMD/9eHnC7qmWjxjBYF7DPrg=; b=NVamhsvHXOwV51
+	UJHaXEGTuSfbLsmNaFVnX034A3rdbUGq8SuNN7Q7Kg3Yh9veXjUMZjSak8eIvq5ixneWR3DvGoDyo
+	bFPJh+ba6+c5yxNm7GfHLsFraMuAuC6Mo9lJpcgKyR7C1fO7HxYO1fqzGvTZwLjeegDBStb5Du3P1
+	CBoCDsDZYWJT3QtaBUjxyKsE/ZwDycBtBkJXa5xrrikmDqV4LWzDGat6txAftEnDrlwxTuCVr3z0Y
+	niFHErP3S1LJ7jIjYPG1voZs78w7d8NcCC0dA3PGQSHR90lwQKtlZomROjwRWPIrC7+9A+l/je3RV
+	QDPMLOhi9+0sqt2b/uug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb1sJ-0000000AGwH-1bx4;
-	Tue, 08 Dec 2026 20:33:25 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xb1wD-0000000AHJn-03bV;
+	Tue, 08 Dec 2026 20:37:25 +0000
+Received: from mail-westus2azlp170100005.outbound.protection.outlook.com ([2a01:111:f403:c005::5] helo=CO1PR03CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb1sE-0000000AGw0-39hc;
-	Tue, 08 Dec 2026 20:33:18 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2D32A417C8;
-	Tue,  8 Dec 2026 20:33:18 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796761998;
-	b=eFFVPBtreyPm3RQRxjMkgLj5BoA/LrV/gUGeNtsOzKFuIX7lluvNQPrCXbTMiXrIR0Dm
-	 Dp6Hy90AW0LHy3H49eO1TJDs0cqF3kxulpji0AucFc1kPwWokGmSDHVa3gC+JtH/kW24a
-	 1AMXR9LcL/1T2foLAn1DDvnFsAeIKz+tsXxsouWTxAaIp70rrmB4ZHSbuybfSyAG/GH5u
-	 3hDBfKEC6XlFD2NiFggCvEqxv/dunV54wJTi5KG+z6Dl+pfyr3P6QiSJBLYzkcEzcOBPd
-	 XmL7tVEASCpBOe7kIEHfEZmpGTPqEjFhQNjqW4HEWGE2hVaLA3DtsRn0QE53IMOg/wQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796761998;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tk+mql93vo09YO4OPgovgkYpG0tje8/E0nsFaArsjMY=;
-	b=Ls7350Cq4PO7u2CwPQHuo7homHkk7vbU/6VPO1967Bpr6X8tJI54YI1JwWjQP0H6s5Lj
-	 951qiUx/gPoQoWvluCRPMqUnJ6apgvlQWDTYIRBFJzF9+IHPcbGu2gIOR8PyLTDpsH9tq
-	 6mDK+wPrCWkwrm2XkKY3KQKNiUcbFLiuu5mRlU4zVblyXT8zQb1T52Gybdr/q3GX5/IS9
-	 UiRTQK2m2sHHg+qx5DW13bX0GWV3M8M+v9ZIr5rbCZajKTyxi8vzmFDodwhMiHJGPlNWd
-	 wlWyZOfyCSAjle9VNdL8bzDGnCL8XdtfZEJAZactpW633liZgSk2rIcs+ZtdHcHbtcw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 45F081F00A04;
-	Tue,  8 Dec 2026 20:33:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796761998;
-	bh=tk+mql93vo09YO4OPgovgkYpG0tje8/E0nsFaArsjMY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=RnJKa9wtdOzrC1/42o+0MPAhDqOug5ni9b8yG+6zBX+x/4RhdDqUDP+HlyQFKFzWE
-	 nfbDGbAgxUCj3RrfvQpY84INHkIremodx5/Wl3LzlBrMzTS/cyXKXb95GkOPTHab0q
-	 fI8/cOxt/IB2Ku4BvG5Ijce06Gwg3l2tD/yGILlnKlkBGUN4sx1UGcxjgMhf9H6qrJ
-	 7xj8B8sIl4GUfJtkYoelwtqwSnmbEIz3Uue1OqUWzcaUOHjgGf3/4MFV0aRl0g+nE7
-	 IFzJxFJyHUiW0pTxNWm/MPpHXu014M8Te9cTEsoSI7icVxyCYxGXgti5Orom6WZrfL
-	 7ZhoGzJEsXdIg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B8A3451554;
-	Tue,  8 Dec 2026 20:33:16 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 20:33:14 +0000
-Subject: [PATCH RFC] soc: mediatek: add MT7620 SoC information
+	id 1xb1w7-0000000AHJO-3A1g
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 08 Dec 2026 20:37:24 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=WPRhoyvAUOehWmntyuko9y81DY1c7MYz9FSnF/vNowcXzcUkViZVwteZao12JLxgOO5ALwaQHTYdWK0Fg6byjc/6WydrRdZeih6gOxz/OVfsmFXsftGWqA4X8hcJl8cR6balz07x1AR+1pEknlL0AEfDCdhMxYKY9G+StAEB4uQEiLcAz5PlWS3hWY01FrQ8bUNigBXFerztp6uedDxh3QHNl8AQ5XyNaXAVD/ZPec/ScyLfZog6v/1sphyQhKnKXGYgILo6dz1ko94XDU6hUsfNhH3/NX0wlqR2Qi6l/EoORszLD2VL8nsO6pkhq8RfLUfjOWy4/tJatyZQDhL1Ow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8e6MOJDi1f3vlGJ2pDdEMD/9eHnC7qmWjxjBYF7DPrg=;
+ b=Pb3/waD+sWwfX3SkevGpqgrpu+7ifOVXrmS/eOmukvN6RE2DqL9C9UpBCYbmSkkMTYt8axRJ4R+br2LnX8/XsXAEnEYQ6EczqBMnWB2kmMxgmD771aI96XCapD/NownBdohR2LidBD6ozYgJcwGQvfHSEfJlRzYWW0reouLDH2bbKFmQiUG24Elb4xsfOJi+3kezVjOm2xtFxXW5cPz/qfZ+7DGGzOw3BI2F8uX0FYICYwa+kR1lDjNcyLHrA6s73PyPVrQJDqrjcHxHD6r5mj5Y1htBvspigIBY/QB1wL361CNLUk7WUGscdSlKFItRpEwcgfjYX1mHvyW3IP3nuw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=arm.com smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=8e6MOJDi1f3vlGJ2pDdEMD/9eHnC7qmWjxjBYF7DPrg=;
+ b=DiCXWIvJMQspgjp36eAe9mzvsZ5DVn4R/bbu/tJ89hbdmA6Jfts6Hoe1pInY9fLq0K+OmA3NzNT5nTSjIa+udXLpQWiz9KGIC9lo+DZZ1oi0PjTA2c28tsvybUe/a61PCkxf+6ogTirrybfgyPDcb50Av86eOckwZ/gbki6NT0WcIYQicYmz6LRgGxs/kytSZnzq5r+JgeKgrcB44YiiLG2Y/1mbOji63Ebr+JN13mWqIxpqaSqKPqlU7wRAfpoQiP7uLUbyNcy/q0jZZCfDrIFlg/nK+hDk9SkJGpJe6TYSPRGN7aRrXM0qfQvfogxLwNXD36xEoSAMLUTKOlsu+g==
+Received: from BN9PR03CA0990.namprd03.prod.outlook.com (2603:10b6:408:109::35)
+ by PH0PR12MB8100.namprd12.prod.outlook.com (2603:10b6:510:29b::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
+ 20:37:02 +0000
+Received: from BN5PEPF0004698B.namprd02.prod.outlook.com
+ (2603:10b6:408:109::4) by BN9PR03CA0990.outlook.office365.com
+ (2603:10b6:408:109::35) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Tue, 8
+ Dec 2026 20:37:02 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ BN5PEPF0004698B.mail.protection.outlook.com (10.167.245.40) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 20:37:02 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
+ 2026 12:36:34 -0800
+Received: from [10.221.144.112] (10.126.231.37) by rnnvmail201.nvidia.com
+ (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
+ 2026 12:36:31 -0800
+Message-ID: <8512f8d0-244a-4e5c-a435-f869b2e99611@nvidia.com>
+Date: Tue, 8 Dec 2026 21:36:25 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-mt7620-socinfo-rfc-20261208-v1-1-e33dc826f895@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/z2OQQrCMBBFr1Jm7WA6YK1uBQ/gVlykycREMClJr
- ELp3W1a6PL/+bw3IySOjhOcqxEiDy654OdQ7ypQVvono9NzBhLU1CRafOdjQwJTUM6bgNEo3G7
- 6II2QRK0+McyEPrJxv4V+h9v1Ao+1TJ/uxSoXbpl1MjF2UXplS7Ua9pwtR895UQyE5Tv+bjKYp
- j+shcgrvQAAAA==
-X-Change-ID: 20261208-mt7620-socinfo-rfc-20261208-d5af0a228d9e
-To: John Crispin <john@phrozen.org>, 
- Sergio Paracuellos <sergio.paracuellos@gmail.com>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Gleb Pesin <dormancygrace@gmail.com>, Lee Jones <lee@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761996; l=7574;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=kyUizjP1ofq00LEzoXhR3WzJ+0MwP94LSQrpwmy6YEM=;
- b=/fljnRpAX1y4J70IKXjBmwYcV64KqBBWA2toIUfitMmIL6VcULXGOBB80IOYBapWQdRD8otH3
- 7stvuPFcg+fD7uhF0IDW4qtAovG+epUCHOLcXcAe5LAB7EN74LzJiRd
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 5/8] firmware: smccc: lfa: Add auto_activate sysfs file
+To: Andre Przywara <andre.przywara@arm.com>, Vedashree Vidwans
+	<vvidwans@nvidia.com>
+CC: Mark Rutland <mark.rutland@arm.com>, Lorenzo Pieralisi
+	<lpieralisi@kernel.org>, Sudeep Holla <sudeep.holla@kernel.org>, Salman Nabi
+	<salman.nabi@arm.com>, Trilok Soni <trilokkumar.soni@oss.qualcomm.com>,
+	<vsethi@nvidia.com>, Varun Wadekar <vwadekar@nvidia.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+References: <20260706134455.132091-1-andre.przywara@arm.com>
+ <20260706134455.132091-6-andre.przywara@arm.com>
+ <20260710140856.3323523-1-nirmoyd@nvidia.com>
+ <e73be601-5026-4ab9-a38d-3269db2dd679@arm.com>
+Content-Language: en-US
+From: Nirmoy Das <nirmoyd@nvidia.com>
+In-Reply-To: <e73be601-5026-4ab9-a38d-3269db2dd679@arm.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: rnnvmail201.nvidia.com (10.129.68.8) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN5PEPF0004698B:EE_|PH0PR12MB8100:EE_
+X-MS-Office365-Filtering-Correlation-Id: 86a84e9b-72bf-4aa0-1f9c-08df556b03c1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|30052699003|82310400026|23010399003|36860700016|376014|1800799024|11063799006|56012099006|4143699003|5023799004|6133799003|22082099003|18002099003|10067099003|261026121527099003|261026140227099003|261102123227099003|261022115727099003|261022075727099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info: gj5LFB4XvtEaaCcn+zXbaAKUjp5BlbJOZtKppDrHxwbSXcNWJdTu6EcRDtZYZTOrQGIMaOn+3dMNylGfiwxJmuAQnlqBBqjs5QBodU2apS3HPxZR3A2XdkzjndJQf5NMnwqeU6gDq3p6UFul8J3R/H5ZvzJ0vzHH5KPbVEpmwfsYGHp2V0I7wLYCaUp+EBtn3w2iES7BmAzqeznV1b2oDA/qVwjE54HHb1A7w7PlKTojxyNJPz7s2yW+z1+1artZ+1KrqlJE5A6AY1s08cP9815sD1l1qsYRe2QNaSk+tVWwXK3FJ4RCsXcyedCvEpmtnkZYLySeHXyV7tEY1zg0AOH+wee6PR7Wtxs7XbtNs/dsreuvJhc1FJ/1GXkFWads3i1qhxQ2rN/a+yUwvUs7SGBe6nduhE4mb0e1a+R/cL1UNIfnwzkqCasDMgeoA2QNZWhASs2wqlba3AI8fodCNOyTYKtw/gWpqEXnYsN+744fVa/og39XFzmnwod/uqh2JEUzrJqbFaNUHvcRi7RCCwhA6QRwbz89h3NmWF0CjJJtnwrcfvQoJZwtoCAsxTNKRu3bkRbQN4Exq87CCbRvM5eDqsxtBdyj7q9LIM2jkQ8Zsw4/HUM5czbnUwjkhEX8D4mZyDCftWXq2Ea1w8Ft6IPKsiivt0YwVlqWBMEVt7wWtq5VXxS2rjHySNuRPIuzM89/y3q23UV45mw8NOuHyA==
+X-Forefront-Antispam-Report: CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(30052699003)(82310400026)(23010399003)(36860700016)(376014)(1800799024)(11063799006)(56012099006)(4143699003)(5023799004)(6133799003)(22082099003)(18002099003)(10067099003)(261026121527099003)(261026140227099003)(261102123227099003)(261022115727099003)(261022075727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261028144727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: 6LtRAU9Q78MSuBPsedVbZQEU6WV18Wm1AGUZpGAf+aJ98dxpFo3AcMzmdEHyTqXZdYkStbAaVaqNB0PMfURvLJUnuhvl28TXQX6OWL504IcG37UARaIMsMgt3grOn/JSH0p1DPrqOgo/ZPA2Zb2vj6ghoGl/TwQvhmOtyRkNHq0p0+fdgCkGyLjGDi6THpdc4Yqd+mBuYAQjEZEQ1/FZPuqRdGn6OBRnXgju0w5WITmSE6qTqwzQau/z6qLKIEeCMdZCIeqZXjncrQ+eO6h0H9Z3HJ65phB5lE/N+EETNKshtrw+i3hoqstqBAUI2TClgw7VSpC7ktEIjOWDU2NHoQd6mpCb7lVtfVZHA2kOJs2ALIALCd9zQJMsP+FDrGTMxc5iuAZu4CQc0Eshd7pQ58nEwJsqKL7HZJfF+eHA/UxuFFDQrg9/um82wKiFs/q5
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 20:37:02.0949
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 86a84e9b-72bf-4aa0-1f9c-08df556b03c1
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource: BN5PEPF0004698B.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB8100
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261208_123719_854092_5A3C84B1 
+X-CRM114-Status: GOOD (  35.64  )
+X-Spam-Score: -2.9 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,239 +130,237 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: dormancygrace@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-24.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Gleb Pesin <dormancygrace@gmail.com>
 
-MT7620 peripheral drivers need the package (MT7620A in BGA, MT7620N in
-DRQFN) and the silicon revision to select hardware settings: the
-embedded PHYs are tuned per package, and the frame engine supports TX
-offloads only from ECO 5 on. Having each driver read the system
-controller through its own phandle is not a good abstraction.
 
-Register that identity on the SoC bus from drivers/soc/mediatek, keeping
-the "Ralink" family and the mt7620a/mt7620n IDs the architecture code
-already reports, and expose the revision as decimal "version.eco" for
-soc_device_match() users.
+On 08.12.26 17:44, Andre Przywara wrote:
+> Hi Nirmoy,
+> 
+> On 7/10/26 16:07, Nirmoy Das wrote:
+>> On Mon, 6 Jul 2026 15:44:45 +0200, Andre Przywara wrote:
+>>
+>> Hi Andre,
+>>
+>>> The Arm LFA spec places control over the actual activation process in
+>>> the hands of the non-secure host OS. An platform initiated interrupt or
+>>> notification signals the availability of an updateable firmware image,
+>>> but does not necessarily need to trigger it automatically.
+>>>
+>>> Add a sysfs control file that guards such automatic activation. If an
+>>> administrator wants to allow automatic platform initiated updates, they
+>>> can activate that by echoing a "1" into the auto_activate file in the
+>>> respective sysfs directory. Any incoming notification would then result
+>>> in the activation triggered.
+>>>
+>>> Signed-off-by: Andre Przywara <andre.przywara@arm.com>
+>>> ---
+>>>   drivers/firmware/smccc/lfa_fw.c | 34 ++++++++++++++++++++++++++++++---
+>>>   1 file changed, 31 insertions(+), 3 deletions(-)
+>>>
+>>> diff --git a/drivers/firmware/smccc/lfa_fw.c b/drivers/firmware/ 
+>>> smccc/lfa_fw.c
+>>> index 5b7f9b07f6c8..ce4f966db475 100644
+>>> --- a/drivers/firmware/smccc/lfa_fw.c
+>>> +++ b/drivers/firmware/smccc/lfa_fw.c
+>>> @@ -89,6 +89,7 @@ enum image_attr_names {
+>>>       LFA_ATTR_FORCE_CPU_RENDEZVOUS,
+>>>       LFA_ATTR_ACTIVATE,
+>>>       LFA_ATTR_CANCEL,
+>>> +    LFA_ATTR_AUTO_ACTIVATE,
+>>>       LFA_ATTR_NR_IMAGES
+>>>   };
+>>> @@ -103,6 +104,7 @@ struct fw_image {
+>>>       bool may_reset_cpu;
+>>>       bool cpu_rendezvous;
+>>>       bool cpu_rendezvous_forced;
+>>> +    bool auto_activate;
+>>>       struct kobj_attribute image_attrs[LFA_ATTR_NR_IMAGES];
+>>>   };
+>>> @@ -550,6 +552,28 @@ static ssize_t cancel_store(struct kobject 
+>>> *kobj, struct kobj_attribute *attr,
+>>>       return count;
+>>>   }
+>>> +static ssize_t auto_activate_store(struct kobject *kobj,
+>>> +                   struct kobj_attribute *attr,
+>>> +                   const char *buf, size_t count)
+>>> +{
+>>> +    struct fw_image *image = kobj_to_fw_image(kobj);
+>>> +    int ret;
+>>> +
+>>> +    ret = kstrtobool(buf, &image->auto_activate);
+>>> +    if (ret)
+>>> +        return ret;
+>>> +
+>>> +    return count;
+>>> +}
+>>> +
+>>> +static ssize_t auto_activate_show(struct kobject *kobj,
+>>> +                  struct kobj_attribute *attr, char *buf)
+>>> +{
+>>> +    struct fw_image *image = kobj_to_fw_image(kobj);
+>>> +
+>>> +    return sysfs_emit(buf, "%d\n", image->auto_activate);
+>>> +}
+>>> +
+>>>   static struct kobj_attribute image_attrs_group[LFA_ATTR_NR_IMAGES] = {
+>>>       [LFA_ATTR_NAME]            = __ATTR_RO(name),
+>>>       [LFA_ATTR_CURRENT_VERSION]    = __ATTR_RO(current_version),
+>>> @@ -560,7 +584,8 @@ static struct kobj_attribute 
+>>> image_attrs_group[LFA_ATTR_NR_IMAGES] = {
+>>>       [LFA_ATTR_CPU_RENDEZVOUS]    = __ATTR_RO(cpu_rendezvous),
+>>>       [LFA_ATTR_FORCE_CPU_RENDEZVOUS]    = 
+>>> __ATTR_RW(force_cpu_rendezvous),
+>>>       [LFA_ATTR_ACTIVATE]        = __ATTR_WO(activate),
+>>> -    [LFA_ATTR_CANCEL]        = __ATTR_WO(cancel)
+>>> +    [LFA_ATTR_CANCEL]        = __ATTR_WO(cancel),
+>>> +    [LFA_ATTR_AUTO_ACTIVATE]    = __ATTR_RW(auto_activate),
+>>>   };
+>>>   static void init_image_default_attrs(void)
+>>> @@ -631,6 +656,7 @@ static int update_fw_image_node(char *fw_uuid, 
+>>> int seq_id,
+>>>       image->kobj.kset = lfa_kset;
+>>>       image->image_name = image_name;
+>>>       image->cpu_rendezvous_forced = true;
+>>> +    image->auto_activate = false;
+>>
+>> Following up on our v2 discussion about the udev anchor after the
+>> SMCCC bus rework: I got a chance to try v3 on a real machine, and
+>> like the faux device in v2, the SMCCC bus device also works as the
+>> udev anchor:
+> 
+> Thanks for staying on this and keeping this up-to-date! Wading through 
+> the Sashiko review comments, there are quite some about concurrency 
+> issues, in particular between the interrupt/notification based path on 
+> one side, and the sysfs based path on the other.
+> So I was wondering if we could get rid of the in-kernel auto-activation 
+> code altogether, by moving this to userland, using udev.
+> So in the notification/IRQ handler we would just issue a KOBJ_CHANGE 
+> uevent, and then return, to leave it up to the userland script to start 
+> the activation.
+> 
+>  What was your approach, exactly?
 
-The clock and reset driver owns the system controller platform device,
-so this is a built-in initcall that shares the existing syscon regmap
-instead of a competing platform driver. It runs at subsys level so the
-information is there before device drivers probe.
+I kept the activation in the kernel, as in your series, and only used
+udev to set auto_activate. A rule on bind|change of the arm-smccc-lfa
+device wrote 1 to every auto_activate file, and a KOBJ_CHANGE after the
+inventory refresh re-armed newly added components.
 
-Select the provider with SOC_MT7620 and skip the architecture's own
-registration for MT7620A/N only; MT7628/MT7688 keep it. Document the
-revision format and add the file to the Ralink entry in MAINTAINERS.
 
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
-The MT7620 embedded PHY driver uses soc_device_match() to select
-package-specific tuning. The Ethernet driver and switch RFCs can be
-reviewed separately. The link below identifies the tested provider
-on top of the Ethernet RFC v2.
+ > Does that make sense? Do you see any problems with that?
 
-On a WE826-T2 the SoC bus reported soc_id mt7620a and revision 2.6.
-The architecture also identified MT7620A version 2 ECO 6.
+I think moving it to userspace should work. One thing to note: a write
+to activate does not return until PRIME and ACTIVATE have finished,
+and udev RUN is meant for short tasks, so I think the udev rule should
+only start a systemd service that does the activation.
 
-OpenAI Codex assisted with the driver integration and verification.
 
-Link: https://github.com/dormancygrace/net-next/commit/0a85062dcca731a2dbf5ce2e5e8452cce152f3ae
----
- Documentation/ABI/testing/sysfs-devices-soc |  3 ++
- MAINTAINERS                                 |  1 +
- arch/mips/ralink/Kconfig                    |  1 +
- arch/mips/ralink/mt7620.c                   |  4 ++
- drivers/soc/mediatek/Kconfig                | 11 ++++
- drivers/soc/mediatek/Makefile               |  1 +
- drivers/soc/mediatek/mt7620-socinfo.c       | 79 +++++++++++++++++++++++++++++
- 7 files changed, 100 insertions(+)
+Ideally I’d prefer a global auto_activate flag under /sys/firmware/lfa, 
+defaulting to 0. When enabled, a notification would refresh the 
+inventory and activate all eligible pending components, including newly 
+discovered ones. At 0, per-UUID opt-in would still work.
 
-diff --git a/Documentation/ABI/testing/sysfs-devices-soc b/Documentation/ABI/testing/sysfs-devices-soc
-index cb6776a4afe0..a527eba73506 100644
---- a/Documentation/ABI/testing/sysfs-devices-soc
-+++ b/Documentation/ABI/testing/sysfs-devices-soc
-@@ -77,6 +77,9 @@ Description:
- 		Read-only attribute supported by most SoCs. Contains the SoC's
- 		manufacturing revision number.
- 
-+		On MediaTek MT7620, the format is "version.eco", with both
-+		fields in decimal (for example, "2.6" for version 2, ECO 6).
-+
- What:		/sys/devices/socX/process
- Date:		January 2012
- contact:	Lee Jones <lee@kernel.org>
-diff --git a/MAINTAINERS b/MAINTAINERS
-index bfa5a7248973..b6331b007ae7 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -23415,6 +23415,7 @@ M:	Sergio Paracuellos <sergio.paracuellos@gmail.com>
- L:	linux-mips@vger.kernel.org
- S:	Maintained
- F:	arch/mips/ralink
-+F:	drivers/soc/mediatek/mt7620-socinfo.c
- 
- RALINK MT7621 MIPS ARCHITECTURE
- M:	Chester A. Unal <chester.a.unal@arinc9.com>
-diff --git a/arch/mips/ralink/Kconfig b/arch/mips/ralink/Kconfig
-index 910d059ec70b..8d7b3d40d3c1 100644
---- a/arch/mips/ralink/Kconfig
-+++ b/arch/mips/ralink/Kconfig
-@@ -37,6 +37,7 @@ choice
- 		bool "MT7620/8"
- 		select CPU_MIPSR2_IRQ_VI
- 		select HAVE_PCI
-+		select MT7620_SOCINFO
- 		select SOC_BUS
- 
- 	config SOC_MT7621
-diff --git a/arch/mips/ralink/mt7620.c b/arch/mips/ralink/mt7620.c
-index c5f1ebce006f..9fe987dec4c8 100644
---- a/arch/mips/ralink/mt7620.c
-+++ b/arch/mips/ralink/mt7620.c
-@@ -198,6 +198,10 @@ static int __init mt7620_soc_dev_init(void)
- 	struct soc_device *soc_dev;
- 	struct soc_device_attribute *soc_dev_attr;
- 
-+	/* MT7620A/N identification is registered by mt7620-socinfo. */
-+	if (!is_mt76x8())
-+		return 0;
-+
- 	soc_dev_attr = kzalloc_obj(*soc_dev_attr);
- 	if (!soc_dev_attr)
- 		return -ENOMEM;
-diff --git a/drivers/soc/mediatek/Kconfig b/drivers/soc/mediatek/Kconfig
-index d7293977f06e..699c6127d5da 100644
---- a/drivers/soc/mediatek/Kconfig
-+++ b/drivers/soc/mediatek/Kconfig
-@@ -2,6 +2,17 @@
- #
- # MediaTek SoC drivers
- #
-+config MT7620_SOCINFO
-+	bool "MediaTek MT7620 SoC information" if COMPILE_TEST
-+	depends on OF && HAS_IOMEM
-+	select MFD_SYSCON
-+	select SOC_BUS
-+	help
-+	  Register the MT7620 model and silicon revision on the SoC bus.
-+	  Drivers can use soc_device_match() to select package-specific
-+	  settings and revision-dependent features. This is built in so
-+	  the information is available before device drivers are probed.
-+
- menu "MediaTek SoC drivers"
- 	depends on ARCH_MEDIATEK || COMPILE_TEST
- 
-diff --git a/drivers/soc/mediatek/Makefile b/drivers/soc/mediatek/Makefile
-index 0665573e3c4b..e7aed673d88f 100644
---- a/drivers/soc/mediatek/Makefile
-+++ b/drivers/soc/mediatek/Makefile
-@@ -8,4 +8,5 @@ obj-$(CONFIG_MTK_REGULATOR_COUPLER) += mtk-regulator-coupler.o
- obj-$(CONFIG_MTK_MMSYS) += mtk-mmsys.o
- obj-$(CONFIG_MTK_MMSYS) += mtk-mutex.o
- obj-$(CONFIG_MTK_SVS) += mtk-svs.o
-+obj-$(CONFIG_MT7620_SOCINFO) += mt7620-socinfo.o
- obj-$(CONFIG_MTK_SOCINFO) += mtk-socinfo.o
-diff --git a/drivers/soc/mediatek/mt7620-socinfo.c b/drivers/soc/mediatek/mt7620-socinfo.c
-new file mode 100644
-index 000000000000..5b32273ba8c0
---- /dev/null
-+++ b/drivers/soc/mediatek/mt7620-socinfo.c
-@@ -0,0 +1,79 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/* MediaTek MT7620 SoC identification. */
-+
-+#define pr_fmt(fmt) "mt7620-socinfo: " fmt
-+
-+#include <linux/bitfield.h>
-+#include <linux/init.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/of.h>
-+#include <linux/printk.h>
-+#include <linux/regmap.h>
-+#include <linux/slab.h>
-+#include <linux/sys_soc.h>
-+
-+#define MT7620_CHIP_REV		0x0c
-+#define MT7620_CHIP_REV_PKG	BIT(16)
-+#define MT7620_CHIP_REV_VER	GENMASK(11, 8)
-+#define MT7620_CHIP_REV_ECO	GENMASK(3, 0)
-+
-+static int __init mt7620_socinfo_init(void)
-+{
-+	struct soc_device_attribute *attr;
-+	struct soc_device *soc_dev;
-+	struct device_node *np;
-+	struct regmap *sysc;
-+	u32 rev;
-+	int ret;
-+
-+	np = of_find_compatible_node(NULL, NULL, "ralink,mt7620-sysc");
-+	if (!np)
-+		return 0;
-+
-+	/* The clock/reset driver owns the syscon platform device. */
-+	sysc = syscon_node_to_regmap(np);
-+	of_node_put(np);
-+	if (IS_ERR(sysc)) {
-+		ret = PTR_ERR(sysc);
-+		goto err;
-+	}
-+
-+	ret = regmap_read(sysc, MT7620_CHIP_REV, &rev);
-+	if (ret)
-+		goto err;
-+
-+	attr = kzalloc_obj(*attr);
-+	if (!attr) {
-+		ret = -ENOMEM;
-+		goto err;
-+	}
-+
-+	attr->family = "Ralink";
-+	attr->soc_id = rev & MT7620_CHIP_REV_PKG ? "mt7620a" : "mt7620n";
-+	/* Decimal silicon version and ECO, as in the early boot banner. */
-+	attr->revision = kasprintf(GFP_KERNEL, "%lu.%lu",
-+				   FIELD_GET(MT7620_CHIP_REV_VER, rev),
-+				   FIELD_GET(MT7620_CHIP_REV_ECO, rev));
-+	if (!attr->revision) {
-+		ret = -ENOMEM;
-+		goto free_attr;
-+	}
-+
-+	soc_dev = soc_device_register(attr);
-+	if (IS_ERR(soc_dev)) {
-+		ret = PTR_ERR(soc_dev);
-+		kfree(attr->revision);
-+		goto free_attr;
-+	}
-+
-+	return 0;
-+
-+free_attr:
-+	kfree(attr);
-+err:
-+	pr_err("failed to register SoC information: %d\n", ret);
-+	return ret;
-+}
-+
-+/* Supply identity before device_initcall consumers, including built-in PHYs. */
-+subsys_initcall(mt7620_socinfo_init);
+Andre, Veda, what do you think?
 
----
-base-commit: 6a17acad11a468989c28ac09c0fcf9c39ee50827
-change-id: 20261208-mt7620-socinfo-rfc-20261208-d5af0a228d9e
+Regards,
+Nirmoy
 
-Best regards,
---  
-Gleb Pesin <dormancygrace@gmail.com>
-
+> 
+> Cheers,
+> Andre
+> 
+>>    ACTION=="bind|change", SUBSYSTEM=="arm_smccc", KERNEL=="arm-smccc- 
+>> lfa-*", \
+>>            RUN+="/usr/local/sbin/lfa-auto-activate"
+>>
+>> Matching on "bind" instead of "add" worked better when I tried it,
+>> bind fires only after probe so /sys/firmware/lfa is already
+>> populated.
+>>
+>> What is still missing is a notification when the image inventory
+>> changes at runtime. I tried the KOBJ_CHANGE approach from our v2
+>> discussion on top of v3, emitting from the SMCCC bus device after
+>> the image tree is refreshed, and it works: the same rule re-arms
+>> auto_activate when the event fires. What do you think about adding
+>> such a notification? I can send a patch on top once this series has
+>> landed, together with an example udev rule. This is what I tested:
+>>
+>> --- a/drivers/firmware/smccc/lfa_fw.c
+>> +++ b/drivers/firmware/smccc/lfa_fw.c
+>> @@ -142,6 +142,7 @@
+>>   };
+>>   static struct kset *lfa_kset;
+>> +static struct arm_smccc_device *lfa_sdev;
+>>   static struct workqueue_struct *fw_images_update_wq;
+>>   static struct work_struct fw_images_update_work;
+>>   static struct attribute *image_default_attrs[LFA_ATTR_NR_IMAGES + 1];
+>> @@ -229,6 +230,19 @@
+>>           delete_fw_image_node(image);
+>>       }
+>> +
+>> +    /*
+>> +     * Notify user space only after the firmware image tree has been
+>> +     * fully reconciled, so that consumers reading /sys/firmware/lfa/
+>> +     * see a settled inventory.
+>> +     */
+>> +    if (lfa_sdev) {
+>> +        int ret = kobject_uevent(&lfa_sdev->dev.kobj, KOBJ_CHANGE);
+>> +
+>> +        if (ret)
+>> +            pr_warn("failed to send inventory change uevent: %d\n",
+>> +                ret);
+>> +    }
+>>   }
+>>   static void set_image_flags(struct fw_image *image, int seq_id,
+>> @@ -925,6 +939,8 @@
+>>       }
+>>       INIT_WORK(&fw_images_update_work, remove_invalid_fw_images);
+>> +    lfa_sdev = sdev;
+>> +
+>>       init_image_default_attrs();
+>>       lfa_kset = kset_create_and_add("lfa", NULL, firmware_kobj);
+>>       if (!lfa_kset) {
+>> @@ -966,6 +982,7 @@
+>>       flush_workqueue(fw_images_update_wq);
+>>       destroy_workqueue(fw_images_update_wq);
+>>       clean_fw_images_tree();
+>> +    lfa_sdev = NULL;
+>>       kset_unregister(lfa_kset);
+>>   }
+>>
+>>>       set_image_flags(image, seq_id, image_flags, reg_current_ver,
+>>>               reg_pending_ver);
+>>>       if (kobject_init_and_add(&image->kobj, &image_ktype, NULL,
+>>> @@ -700,7 +726,8 @@ static int update_fw_images_tree(void)
+>>>   /*
+>>>    * Go through all FW images in a loop and trigger activation
+>>> - * of all activatible and pending images.
+>>> + * of all activatible and pending images, but only if automatic
+>>> + * activation for that image is allowed.
+>>>    * We have to restart enumeration after every triggered activation,
+>>>    * since the firmware images might have changed during the activation.
+>>>    */
+>>> @@ -719,7 +746,8 @@ static int activate_pending_image(void)
+>>>               continue; /* Invalid FW component */
+>>>           update_fw_image_pending(image);
+>>> -        if (image->activation_capable && image->activation_pending) {
+>>> +        if (image->activation_capable && image->activation_pending &&
+>>> +            image->auto_activate) {
+>>>               found_pending = true;
+>>>               break;
+>>>           }
+>>> -- 
+>>> 2.43.0
+>>
+>> Regards,
+>> Nirmoy
+> 
 
 
