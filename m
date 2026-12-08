@@ -2,108 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94883606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 16:06:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE241606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 16:14:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oJJ19HtJ;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=e2aVs46S
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PXdiBj2c;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNBp7lIT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+OGzRhKDmZgUEY0voiBxcLn1mOuGqfVcJeowqb14w7I=; b=oJJ19HtJtSSkro
-	KPAzprw3K8rNJLLBjQXwKUf4BUTErOKKx6BY8PWxTzohIM5B6TksvMBNiGSVt6hHzftywur3kRLcg
-	aYn+AckaCyfKRMjg9dFe+UzBGz3PqvsFhkIB4yPVILOn9D2WrwfOIuGdaiNrFJpwQxXkK75mrmJKL
-	/u8NJ6Z7aHpg9zwvf1kYsLTtAqkW/UCK0LeP8ZTz88Svp8jEZHMy8wPHxJ8RyZ7gmvifrLqQJ3x2C
-	YdtZ8WEocObHjmdU9YXZ4trWrUK/MzMcqJeNJrDbZIz5TlGG8EhniIAK1rW1CsSorMqemixt3KZkN
-	2TltPl7RKztLADW75OGA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=tRpypDGKPBjPPjiafAyQuTy8XpoylLhb6/Wk3DW2S30=; b=PXdiBj2cap9BL0/wBRrtdcK0Gc
+	jwaKlOLQPbbUX1hTOPHGAn4b9hr59sIwoP4F4EOtj9Cj2Hyn6GdS9yPcwtykqUVKOhfFQtwrxfwTm
+	PJF1IIUzMDsdymIHgW2fmhB6WM83SbkAbRsqfJLSmtFYcL9mgkwlsFcnuiUYfunPkzVXqXU7MMWsF
+	dggXaIWPGclsTMDGN0/dxq+KhiLJiKjeJxJzU0YnPy93T7os9X0Jt4LULZy7vGPzhMasO4+1X8C/V
+	PVJ/6//psFYKN1pnTb+cIA/BgBw7zalI/y423FATUQ5MRgzcLm50s+LMbVZ/0oozU0BpW8AWeX9po
+	adTHEb7w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaxhV-00000009XPr-1aDX;
-	Tue, 08 Dec 2026 16:05:57 +0000
-Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
+	id 1xaxOe-00000009TLk-2sqz;
+	Tue, 08 Dec 2026 15:46:28 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaxhR-00000009XOr-2kCg
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 16:05:55 +0000
-Received: by mail-wm1-x335.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso54966385e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 08:05:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796745949; x=1797350749; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+OGzRhKDmZgUEY0voiBxcLn1mOuGqfVcJeowqb14w7I=;
-        b=e2aVs46SD90AvA4kepQBHj4HT2O2AoVxs++pDtWo/lp2NhuXceetAgF7gcPKHkPSUM
-         ZuMiVgCMCiOWonQjk9JaAhzSdyxsOTK6NhnmpDUYe7LFQyOplfyw0uvfOCBE42q996lB
-         ArCUqI4iYmScbxtBCoHCkuRgbbTQOlxqJjFxdEz835W/XcBjO+P1DcSUUK8ZrRpvXNSf
-         MLcQ/pIOROYsTl6rOscB/LKJAslMd+kLFx4XwQU/fVJCvazlEwqDy6fwHT9YH9c77Cut
-         63MMQMRtT4j6YYBtvXfIBuuScD0qY5wu+Mz8iDgr0P4maFj9U1Fem2LM3SEzIuMlaLpt
-         +bIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796745949; x=1797350749;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+OGzRhKDmZgUEY0voiBxcLn1mOuGqfVcJeowqb14w7I=;
-        b=tYiHeRt4P5Z2l+QBf4FcO9EUxaL6cqXLj3umlDNON33nWHzmuAT2iD9B6OMfjHdqTX
-         IU92Rpb577PAs5i0XfOijVmCpeSY2uNoe0br04QyAI27sF6LssibgGwY+w6FQD2xg+jl
-         /uRUm9lNPR+Z2axPKfCtFZGaXZUwjbWPHO+A6c9e0hMWmoJITW3ESM1gAPUnQ6jRrCbf
-         rtMNBzTukZ+6y36fEGcjwqwAYAJw3NnAxgPQbP1pqjdFstx+1y6C6TGXhzk+2vD5j3cg
-         YTN6zAU0EA0khpPTv5vR19KA+xL6m2eF3Y+aHJ3taJWy3Mi3uken1DodF7LFsNvcWjP6
-         CKQw==
-X-Forwarded-Encrypted: i=1; AL+hErE7bJthXguq4qF0v43+PlwnJNG6w0Gul3o5m9gBUhYV5hOmOZyxJ5vsKe10UM9MB5kwY0fYnhxwboMvXOT4Mhtp@lists.infradead.org
-X-Gm-Message-State: APuU4Z+H54LJhZ6OAGNZuTNWg8ghzMeh/5fQi9RjiRvG/IX4IK7Nm1wP
-	AdCpxaCBd5p2O3DWjWtVlVo9fqnD9ZMxM/huPYahrO7zh4+CKbqYAEpEwr00922sTlk=
-X-Gm-Gg: AZFdTZct36kPNzJ/P4EKoy1WgNV6TgO1Ns4n6c1q0Iun6lBNAbwQOwAc33KwOMyeBlB
-	vCrZVtUbp1wV+KKagbzzKpDPW29pmqCHR79zcmZ+hiK5nZxi3XU1PTvjZ6LWHgKjWiaOotBgcsn
-	J0iZdUsfmjc5yXbAHpRVy45grcjR5d5kSp09Cc5icnA2u6yeXhxDWkkOsawd8F46LZbQyFbCHsW
-	hECDZ1HKMsyq753KYFTA02NdZ+N5XEEjykLXp1PvNN+HHtaqUaAcNyPK3TQ6KlsWhAzmBvbueTW
-	H3e6CPpSCl80gRDQQlG68KboZbRigJImsIV78rs7InWutBetzeT/llIAno9U1cC0m7BmQxkGmQX
-	Um8kFJCTS0MLqG7Jdn+C37xYYSVcnSCM5LK6sy5jsYqPQpqBjSR7rN2ew+4Q9qqTqYOk6dPbvau
-	iZwI5qDM+8kaN/lkK97nIUqMN+fWygZF0LumM2gMyz0rNz3tUZmsqYaLC31Q4dERB+10lee23v/
-	geJvm2tenrXdrGXrQKeYbgRJOmdsHRJLjWXkXpdgHcT+NQG1gZm5Z4KYm/pq/eD/WAcbutKjwhc
-	LRHscVt35NQZtrK7p7Zc+mFtErsBDbhkPvZn
-X-Received: by 2002:a05:600c:4f84:b0:4a7:9006:b176 with SMTP id 5b1f17b1804b1-4bbeb84cd78mr285443565e9.7.1796745948811;
-        Tue, 08 Dec 2026 08:05:48 -0800 (PST)
-Received: from [10.11.12.111] ([79.115.63.240])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c5206bsm82717095e9.13.2026.12.08.08.05.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 08:05:48 -0800 (PST)
-Message-ID: <14ece239-497a-49ce-8d95-d789432aa142@linaro.org>
-Date: Tue, 8 Dec 2026 18:05:44 +0200
+	id 1xaxOc-00000009TKb-1p1K;
+	Tue, 08 Dec 2026 15:46:27 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id AA43462693;
+	Tue,  8 Dec 2026 15:46:25 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796744785;
+	b=yPGV/+8H932Q29Zq32rOy8vXlyWjBMjAIsKWYpgxoCVirQoWq3daefhlJgjFNrD8+6Mq
+	 mW49+kPITErz3LC0dM9OKXHQd6qhzsXdqb54/AlHb9oBvoY1bLsfkARrwaLoQmWxGvVPE
+	 M8qGqMV/G2UgcCkwJfCJY1ybALzqinhGir/H+aRg46KW2oOvlcm7XDQszP5p7rk7He3J9
+	 DNeWBwQL7BvCW2L4vSQRawb/6IFya8+fb189ZeM0KccC9yJjPwvV4X65GkHr1LEDzC1WY
+	 FncHUaZfIbeo8U4Qv0MtrNj3Y+QoPZyBbd1XRaR72f8ehdwcpdegG1rpMYk8rvUkBPQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796744785;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=tRpypDGKPBjPPjiafAyQuTy8XpoylLhb6/Wk3DW2S30=;
+	b=T7niri3kecQRhNJ+53MKjbxjHQne+M3u9Oq/PnvCvcW4yEC7EeBva/xovDVWMpCectqp
+	 3G1Z03aeNhKxiXScxfithrpaBM5QwlZbb0SoBOA8yy5nsDKB1VgNjDyz21Zk1slI2B9op
+	 S9/BzC8DpvETq8FiXoxKss7CEQB5TtMUoMmHOYVv5lFW/Y7kr2pDqo/UKfOfm9LkXmM/1
+	 NsmwleRG25zWr2DOjAOEixutO1h0yAE/hL+yzhvX1lQ7zjyuZxIezSSWG7lj//La+Efob
+	 SMi5pVBxSBR0tvwjdN/rs8E1m+le65iLaXXfCokUJzr8nadR0dYh5pl4EgwV5Y2BtWQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7EBB11F00A07;
+	Tue,  8 Dec 2026 15:46:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796744785;
+	bh=tRpypDGKPBjPPjiafAyQuTy8XpoylLhb6/Wk3DW2S30=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=mNBp7lIT/g+Xz4DfK9tW4KZdOyxQkRQlI/G851B3wEOJl0TKIqTv+RBr8HGKZV46N
+	 MKkpBBdb4wW+WxsUt6k8GdKUQKzxFRUnryvvrZ4se658VQ+9llN9FpGRPq+5gFfeBB
+	 uxwHdF5g0MACONa2Mp1g1+wwuxmmblMJqmN1nvJswfSJW27GGSNoFN9cdjOXqSsWl9
+	 OV2dmzzXo/GV5ajeIWDxNEIG06u42Wv5YV8vFhF+mgP9pFsC9uc4+wbGW9xnXiJ9bC
+	 vYH05iKAS6k4JVKeTqW6Siz1YXw9W8LdSpPH36yHrK2oEAHMFJiPsjZx5k1a//S8An
+	 SbuomRkoWoCEA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0C666513D9;
+	Tue,  8 Dec 2026 15:46:24 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Date: Tue, 08 Dec 2026 15:46:09 +0000
+Subject: [PATCH RFC net-next 3/3] net: ethernet: mtk_eth_soc: expose the
+ MT7620 CPU GDM1 counters
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 3/4] dt-bindings: mailbox: goog-mba: Add goog-mba
- mailbox bindings
-To: Douglas Anderson <dianders@chromium.org>,
- Jassi Brar <jassisinghbrar@gmail.com>
-Cc: Lucas Wei <lucaswei@google.com>, Joonwon Kang <joonwonkang@google.com>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Subhash Jadavani <sjadavani@google.com>,
- Peter Griffin <peter.griffin@linaro.org>,
- =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
- Brian Norris <briannorris@chromium.org>, Conor Dooley <conor+dt@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
- Juan Yescas <jyescas@google.com>
-References: <20261207221902.1761867-1-dianders@chromium.org>
- <20261207141749.v3.3.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
-Content-Language: en-US
-From: Tudor Ambarus <tudor.ambarus@linaro.org>
-In-Reply-To: <20261207141749.v3.3.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-mt7620-ethernet-rfc-20261208-v1-3-44b4251d6e6d@gmail.com>
+References: <20261208-mt7620-ethernet-rfc-20261208-v1-0-44b4251d6e6d@gmail.com>
+In-Reply-To: <20261208-mt7620-ethernet-rfc-20261208-v1-0-44b4251d6e6d@gmail.com>
+To: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Russell King <linux@armlinux.org.uk>
+Cc: devicetree@vger.kernel.org, Ho Jie Feng <hjf3108@gmail.com>, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796744782; l=8506;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=UVlFF4rMFRoL3bDKCdqy9mF6Yh/z3kA5ZuKIvNHpuwg=;
+ b=LxmqLck7C/K6mI10MQ8mMpxIilUB0RucnB3DQ2YbJrvF2JIeA6BRrxqlra2aIHUm4YKanTh98
+ eHOAbJ/025QAayhm8ay26KvFeIKX4POXxD+wbHnqmS7DIxcFulVQ+fk
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
 Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_080553_850125_30326EEE 
-X-CRM114-Status: GOOD (  20.80  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,187 +116,248 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: dormancygrace@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi, Douglas,
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-> +  The "host" of an MBA instance has full access to everything in the MBA
-> +  instance. It can access its own private set of "host" MBA registers, the
-> +  "global" MBA registers, and all of the "client" MBA registers.
+The MT7620 conduit only reports software interface counters. Its CPU
+GDM1 MIB uses different offsets from NETSYS, so the generic hardware
+statistics path would read unrelated registers, and the switch port MIB
+does not account for frames the frame engine drops for checksum or
+length errors.
 
-would it worth to specify that the global registers are read only?
+Add the twelve CPU GDM1 counters to ethtool: bytes, packets, TX skips
+and collisions, RX overflow, FCS, length and checksum errors, and flow
+control frames. The rtnetlink counters stay in software.
 
-cut
-> +
-> +properties:
-> +  compatible:
-> +    const: google,lga-mailbox-array
-> +
-> +  reg:
-> +    items:
-> +      - description: Host registers (not accessible to client)
+The registers are 32 bits wide and clear on read. Accumulate them in
+the existing 64-bit statistics under the statistics lock, poll them
+once per second while the conduit is open, and serialise ethtool reads
+with that worker. Cancel the worker before DMA is shut down, drain the
+counters on close and before a forced frame engine reset, and return
+the cached totals while the interface is down or resetting.
 
-why an AP-inaccessible host region is described?
+Link: https://w.electrodragon.com/w/images/5/51/MT7620_ProgrammingGuide_20121101.pdf
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+---
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 99 +++++++++++++++++++++++++----
+ drivers/net/ethernet/mediatek/mtk_eth_soc.h |  1 +
+ 2 files changed, 86 insertions(+), 14 deletions(-)
 
-> +      - description: Global registers
+diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+index ffbd75244710..8fee03b6ca53 100644
+--- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
++++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+@@ -267,6 +267,28 @@ static const struct mtk_ethtool_stats {
+ 	MTK_ETHTOOL_XDP_STAT(tx_xdp_xmit_errors),
+ };
+ 
++#define MT7620_MIB_STAT(x, reg) \
++	{ #x, offsetof(struct mtk_hw_stats, x) / sizeof(u64), reg }
++
++static const struct {
++	char str[ETH_GSTRING_LEN];
++	u16 offset;
++	u16 reg;
++} mt7620_mib[] = {
++	MT7620_MIB_STAT(tx_bytes, 0x00),
++	MT7620_MIB_STAT(tx_packets, 0x04),
++	MT7620_MIB_STAT(tx_skip, 0x08),
++	MT7620_MIB_STAT(tx_collisions, 0x0c),
++	MT7620_MIB_STAT(rx_bytes, 0x20),
++	MT7620_MIB_STAT(rx_packets, 0x24),
++	MT7620_MIB_STAT(rx_overflow, 0x28),
++	MT7620_MIB_STAT(rx_fcs_errors, 0x2c),
++	MT7620_MIB_STAT(rx_short_errors, 0x30),
++	MT7620_MIB_STAT(rx_long_errors, 0x34),
++	MT7620_MIB_STAT(rx_checksum_errors, 0x38),
++	MT7620_MIB_STAT(rx_flow_control_packets, 0x3c),
++};
++
+ static const char * const mtk_clks_source_name[] = {
+ 	"ethif",
+ 	"sgmiitop",
+@@ -1187,15 +1209,18 @@ void mtk_stats_update_mac(struct mtk_mac *mac)
+ 	struct mtk_hw_stats *hw_stats = mac->hw_stats;
+ 	struct mtk_eth *eth = mac->hw;
+ 
+-	/* MT7620 uses a different MIB layout. The conduit keeps software
+-	 * netdev counters.
+-	 */
+-	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
+-		return;
+-
+ 	u64_stats_update_begin(&hw_stats->syncp);
+ 
+-	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
++	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
++		u64 *data = (u64 *)hw_stats;
++		int i;
++
++		/* CPU GDM1 counters clear on read, unlike the switch port MIB. */
++		for (i = 0; i < ARRAY_SIZE(mt7620_mib); i++)
++			data[mt7620_mib[i].offset] +=
++				mtk_r32(eth, eth->soc->reg_map->gdm1_cnt +
++					mt7620_mib[i].reg);
++	} else if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
+ 		hw_stats->tx_packets += mtk_r32(mac->hw, MT7628_SDM_TPCNT);
+ 		hw_stats->tx_bytes += mtk_r32(mac->hw, MT7628_SDM_TBCNT);
+ 		hw_stats->rx_packets += mtk_r32(mac->hw, MT7628_SDM_RPCNT);
+@@ -1270,6 +1295,24 @@ static void mtk_stats_update(struct mtk_eth *eth)
+ 	}
+ }
+ 
++static void mt7620_stats_read(struct mtk_eth *eth)
++{
++	struct mtk_hw_stats *stats = eth->mac[0]->hw_stats;
++
++	spin_lock_bh(&stats->stats_lock);
++	mtk_stats_update_mac(eth->mac[0]);
++	spin_unlock_bh(&stats->stats_lock);
++}
++
++static void mt7620_stats_poll(struct work_struct *work)
++{
++	struct mtk_eth *eth = container_of(work, struct mtk_eth,
++					 mt7620_stats_work.work);
++
++	mt7620_stats_read(eth);
++	schedule_delayed_work(&eth->mt7620_stats_work, HZ);
++}
++
+ static void mtk_get_stats64(struct net_device *dev,
+ 			    struct rtnl_link_stats64 *storage)
+ {
+@@ -3812,8 +3855,12 @@ static int mtk_open(struct net_device *dev)
+ 	phylink_start(mac->phylink);
+ 	netif_tx_start_all_queues(dev);
+ 
+-	if (mtk_is_netsys_v2_or_greater(eth) ||
+-	    MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
++	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
++		schedule_delayed_work(&eth->mt7620_stats_work, HZ);
++		return 0;
++	}
++
++	if (mtk_is_netsys_v2_or_greater(eth))
+ 		return 0;
+ 
+ 	if (mtk_uses_dsa(dev) && !eth->prog) {
+@@ -3868,6 +3915,7 @@ static void mtk_stop_dma(struct mtk_eth *eth, u32 glo_cfg)
+ 		break;
+ 	}
+ 	if (i == 10 && MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
++		mt7620_stats_read(eth);
+ 		reset_control_assert(eth->rst_fe);
+ 		usleep_range(60, 120);
+ 		reset_control_deassert(eth->rst_fe);
+@@ -3892,6 +3940,9 @@ static int mtk_stop(struct net_device *dev)
+ 	if (!refcount_dec_and_test(&eth->dma_refcnt))
+ 		return 0;
+ 
++	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
++		cancel_delayed_work_sync(&eth->mt7620_stats_work);
++
+ 	for (i = 0; i < MTK_MAX_DEVS; i++)
+ 		mtk_gdm_config(eth, i, MTK_GDMA_DROP_ALL);
+ 
+@@ -3907,6 +3958,9 @@ static int mtk_stop(struct net_device *dev)
+ 		mtk_stop_dma(eth, eth->soc->reg_map->qdma.glo_cfg);
+ 	mtk_stop_dma(eth, eth->soc->reg_map->pdma.glo_cfg);
+ 
++	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
++		mt7620_stats_read(eth);
++
+ 	mtk_dma_free(eth);
+ 
+ 	for (i = 0; i < ARRAY_SIZE(eth->ppe); i++)
+@@ -4754,7 +4808,7 @@ static void mtk_get_drvinfo(struct net_device *dev,
+ 	strscpy(info->driver, mac->hw->dev->driver->name, sizeof(info->driver));
+ 	strscpy(info->bus_info, dev_name(mac->hw->dev), sizeof(info->bus_info));
+ 	info->n_stats = MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620) ?
+-			0 : ARRAY_SIZE(mtk_ethtool_stats);
++			ARRAY_SIZE(mt7620_mib) : ARRAY_SIZE(mtk_ethtool_stats);
+ }
+ 
+ static u32 mtk_get_msglevel(struct net_device *dev)
+@@ -4789,8 +4843,12 @@ static void mtk_get_strings(struct net_device *dev, u32 stringset, u8 *data)
+ 	struct mtk_mac *mac = netdev_priv(dev);
+ 	int i;
+ 
+-	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
++	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620)) {
++		if (stringset == ETH_SS_STATS)
++			for (i = 0; i < ARRAY_SIZE(mt7620_mib); i++)
++				ethtool_puts(&data, mt7620_mib[i].str);
+ 		return;
++	}
+ 
+ 	switch (stringset) {
+ 	case ETH_SS_STATS: {
+@@ -4810,7 +4868,8 @@ static int mtk_get_sset_count(struct net_device *dev, int sset)
+ 	struct mtk_mac *mac = netdev_priv(dev);
+ 
+ 	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
+-		return sset == ETH_SS_STATS ? 0 : -EOPNOTSUPP;
++		return sset == ETH_SS_STATS ? ARRAY_SIZE(mt7620_mib) :
++					     -EOPNOTSUPP;
+ 
+ 	switch (sset) {
+ 	case ETH_SS_STATS: {
+@@ -4850,9 +4909,20 @@ static void mtk_get_ethtool_stats(struct net_device *dev,
+ 	unsigned int start;
+ 	int i;
+ 
+-	/* MT7620 has no NETSYS MIB block; rtnetlink uses software counters. */
+-	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
++	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620)) {
++		if (netif_running(dev) && netif_device_present(dev) &&
++		    !test_bit(MTK_RESETTING, &mac->hw->state))
++			mt7620_stats_read(mac->hw);
++
++		data_src = (u64 *)hwstats;
++		do {
++			start = u64_stats_fetch_begin(&hwstats->syncp);
++			for (i = 0; i < ARRAY_SIZE(mt7620_mib); i++)
++				data[i] = data_src[mt7620_mib[i].offset];
++		} while (u64_stats_fetch_retry(&hwstats->syncp, start));
++
+ 		return;
++	}
+ 
+ 	if (unlikely(test_bit(MTK_RESETTING, &mac->hw->state)))
+ 		return;
+@@ -5371,6 +5441,7 @@ static int mtk_probe(struct platform_device *pdev)
+ 	eth->rx_dim.mode = DIM_CQ_PERIOD_MODE_START_FROM_EQE;
+ 	INIT_WORK(&eth->rx_dim.work, mtk_dim_rx);
+ 	INIT_DELAYED_WORK(&eth->reset.monitor_work, mtk_hw_reset_monitor_work);
++	INIT_DELAYED_WORK(&eth->mt7620_stats_work, mt7620_stats_poll);
+ 
+ 	eth->tx_dim.mode = DIM_CQ_PERIOD_MODE_START_FROM_EQE;
+ 	INIT_WORK(&eth->tx_dim.work, mtk_dim_tx);
+diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.h b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
+index 45f4b4ed877e..d33fd82cb704 100644
+--- a/drivers/net/ethernet/mediatek/mtk_eth_soc.h
++++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
+@@ -1355,6 +1355,7 @@ struct mtk_eth {
+ 	struct rhashtable		flow_table;
+ 
+ 	struct bpf_prog			__rcu *prog;
++	struct delayed_work		mt7620_stats_work;
+ 
+ 	struct {
+ 		struct delayed_work monitor_work;
 
-if both items stay, maybe add reg-names too?
+-- 
+2.53.0
 
-> +
-> +  ranges: true
-
-ranges: true allows any number of entries. A maxItems: 1 would document the
-single client region
-
-> +
-> +  "#address-cells":
-> +    const: 1
-> +
-> +  "#size-cells":
-> +    const: 1
-> +
-> +patternProperties:
-> +  "^mailbox@[0-9a-f]+$":
-> +    type: object
-> +    description:
-> +      Each sub-node is a single-channel mailbox in the array. Mailboxes in
-> +      the array are spaced 0x1000 bytes apart starting at offset 0x0 of the
-> +      client register region mapped by `ranges`, so a mailbox at offset
-> +      `index * 0x1000` corresponds to entry `index` in the global registers.
-> +
-> +    properties:
-> +      reg:
-> +        maxItems: 1
-> +        description:
-> +          Offset and size of this mailbox's client register window within
-> +          the region mapped by `ranges`. Must be a 0x1000-byte aligned
-
-can we make the dt schema check this constraint?
-
-> +          offset matching the mailbox's index in the array.
-> +
-> +      interrupts:
-> +        maxItems: 1
-> +
-> +      "#mbox-cells":
-> +        const: 0
-> +
-> +      google,rx-payload-words:
-> +        $ref: /schemas/types.yaml#/definitions/uint32
-> +        maximum: 256
-> +        default: 0
-> +        description:
-> +          The number of 32-bit words in each mailbox message from the remote
-> +          processor. May be 0 for doorbell-only. If not specified this is
-> +          assumed to be 0.
-
-("If not specified this is assumed to be 0"); default: 0 already says that
-
-> +
-> +      google,tx-payload-words:
-> +        $ref: /schemas/types.yaml#/definitions/uint32
-> +        minimum: 1
-> +        maximum: 256
-> +        description:
-> +          For queue-mode only, the number of 32-bit words in each message we
-> +          send to the remote processor. This is only for queue mode where we
-> +          need to divide up the message buffer into chunks.
-> +
-> +      google,mba-queue-mode:
-
-so google,tx-payload-word implies google,mba-queue-mode but
-google,rx-payload-word doesn't.
-
-Would it be cleared to encode the convention directly, e.g.
-google,tx-queue-payload-words,
-google,rx-queue-payload-words,
-google,rx-payload-words
-
-Or maybe have a single convention property, e.g.
-google,mailbox-mode = "rx", "tx", "half-duplex", "rx-queue", "tx-queue",
-and google,payload-words.
-
-cut
-
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/interrupt-controller/irq.h>
-> +
-> +    soc {
-> +        #address-cells = <2>;
-> +        #size-cells = <2>;
-> +
-> +        mailbox-array@5240000 {
-
-mailbox-array isn't a generic node name. Shall we use mailbox?
-
-
-> +            compatible = "google,lga-mailbox-array";
-> +            reg = <0x0 0x05240000 0x0 0x00010000>,
-> +                  <0x0 0x05250000 0x0 0x00010000>;
-> +            ranges = <0x0 0x0 0x05260000 0x00020000>;
-
-if host, global and client regions are always contiguous within
-an instance, we could have a single reg covering the whole block.
-Is the layout fixed?
-
-> +
-> +            #address-cells = <1>;
-> +            #size-cells = <1>;
-> +
-> +            mailbox@0 {
-> +                reg = <0x0000 0x1000>;
-> +                interrupts = <GIC_SPI 250 IRQ_TYPE_LEVEL_HIGH 0>;
-> +
-> +                #mbox-cells = <0>;
-> +
-> +                google,tx-payload-words = <4>;
-> +                google,mba-queue-mode;
-> +            };
-> +
-> +            mailbox@1000 {
-> +                reg = <0x1000 0x1000>;
-> +                interrupts = <GIC_SPI 251 IRQ_TYPE_LEVEL_HIGH 0>;
-> +
-> +                #mbox-cells = <0>;
-> +
-> +                google,rx-payload-words = <4>;
-> +                google,mba-queue-mode;
-> +            };
-> +
-> +            /*
-> +             * Mailboxes at 0x2000 and 0x3000 are allocated to another
-> +             * processor, so they are omitted here.
-> +             */
-> +
-> +            mailbox@4000 {
-> +                reg = <0x4000 0x1000>;
-> +                interrupts = <GIC_SPI 254 IRQ_TYPE_LEVEL_HIGH 0>;
-> +
-> +                #mbox-cells = <0>;
-> +
-> +                google,rx-payload-words = <8>;
-> +            };
-> +
-> +            mailbox@5000 {
-> +                reg = <0x5000 0x1000>;
-> +                interrupts = <GIC_SPI 255 IRQ_TYPE_LEVEL_HIGH 0>;
-> +
-> +                #mbox-cells = <0>;
-
-direction isn't described for non-queue mailboxes. This could be
-doorbell-only, variable size TX or half duplex.
-google,mailbox-mode and google,payload-words would work here too.
-
-Cheers,
-ta
 
 
