@@ -2,89 +2,122 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6033F606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83BE3606A33A
 	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 14:37:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FLq+QS6p;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDF9hqGb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E/8AqZfH;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H1c5yn9L
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=SokaykeNd2q0FwcfC3iKGW+VuksJhpC7+c6+v2ly65c=; b=FLq+QS6pL9W65U65LnJ059wUso
-	oGm2SP41xXs9LJ0OSxw4JHhRt3Mbp3IQwujrf1m2hENJtd2q9yGX0dncha3mQsbDD+GUt1IDnCTd9
-	Y9fdQ6y6r3J0NeQuWC/W75hiiW9urPLeYZGgRZfNISNH0X3hI2vTbng/INwXQPrfM6tW9ECe4DNlo
-	RCuomV5O+u0OKd2mfnRDksRSZUmkyi9W5tuIMebJz9Cr3aIYS6sbJmJyTcU8PVdXppG6hKGV6gFo8
-	ELNlXu9QTwaPczmC+eE6tQOk20MJF432aOFFM+LHZLyALyvvYP1bDz3BGJ6T2kAy1tOfvK6N4XWHw
-	J7z2OT5Q==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From:Reply-To:
+	Cc:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=huYIbwRt6miYAmkVbDkmptNK/ZRARjEdFU5+OSiRrTM=; b=E/8AqZfHhfkwwF
+	aqwS8Vwh7E+LxfEwryM/SSqBhhT3JbPsoQDhRi4/ytizfiw3LKUe9DrEVpMKX7ABLzwAXXsJFm9SN
+	IrBmQnRDDcRmnbyn7NpHW1sNIhHnPGdPATOj+zgxng5z6dl8qvJlcmeMGmWv0hYlQI5Duot3r1Nxy
+	mBMajntc0Pe4sQmFgO96Obpw0sqZC30Hn940bLNETfD3LHIeEK2LMYC9qmlFX71VevhGN1DEhnXME
+	0ecdKerJRumWeCA5nLamddeAycM4fgBmbnEcdN+Jsydl6Dcc2QupOUDjrYCjPXipyoGmXchMkPdEg
+	P5dpVHtevDUCRFOjwhgg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawK4-00000009Fbh-2tkG;
-	Tue, 08 Dec 2026 14:37:40 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xavZl-000000097NH-15dU;
+	Tue, 08 Dec 2026 13:49:49 +0000
+Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawK1-00000009FbN-1lH6;
-	Tue, 08 Dec 2026 14:37:39 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D5B3443480;
-	Tue,  8 Dec 2026 14:37:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9A141F0092B;
-	Tue,  8 Dec 2026 14:37:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796740656;
-	bh=SokaykeNd2q0FwcfC3iKGW+VuksJhpC7+c6+v2ly65c=;
-	h=From:To:Cc:Subject:Date;
-	b=kDF9hqGbsPoYW63+Mdj7pAFspC7TC3kimyeJpAkE75JIQsf0AdbarBYxmf4+ZCrcH
-	 ObXTtHPsflbw5j7CO/XVAc9DhCm/yBLT7Gcpz8LgdDBvybEMTtXKMzEtREVJi5oGdG
-	 sPt7H+TktQSPe53XuaFrZYYtuieH2gxLyYskFxCoLXpwqM+05WLS3TqPP+lj2n31Kb
-	 59uZaVUbhZpSKNnXKl+9Hwx6Ms3mHeg0j+N29yIw8NY7tZ1WlOkmDuQPc1AfTgHc3M
-	 fH/8HLCl7pvC8v58dCVBVnCE5ZvC8CA1WmJVvtxf+70FhNvV4gL1hXKQVMgHIozA8V
-	 cy5B+n6+AbrlQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Heiko Stuebner <heiko@sntech.de>,
+	id 1xavZZ-000000097E7-2XLk
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 08 Dec 2026 13:49:40 +0000
+Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so28618635e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 05:49:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796737776; x=1797342576; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=huYIbwRt6miYAmkVbDkmptNK/ZRARjEdFU5+OSiRrTM=;
+        b=H1c5yn9L+ER0cmxD6UnMtz1CtBIKffkyzxIZuviOeG67TcosxdXzesRi8KVtWhWZfk
+         rUK+mXluFB3KFfZfQdBsIyAg3ELFkBrpND6Vfg2jfk8gmWdR4yE/VjcvIGwx2VfYigYM
+         BJM5GmPqU9Lyxa3BsRC3NLfdH5xBkSXdjYgnpHq7kOiDqyOQS8Z+UiCjEZ8+IJgcuylR
+         b7sWej+jkxUysUKw6fhT3dwkREFhNXZykbCYJr15VoeiuIxWrf91leX4MQlr2p+gmHfF
+         mj8yZ6vWzo5F73ew+HzIpORh9MPOsSDAwYSQb6MYKlW0GNIJZz5jZMFoYjo+2BbKas54
+         rfpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796737776; x=1797342576;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=huYIbwRt6miYAmkVbDkmptNK/ZRARjEdFU5+OSiRrTM=;
+        b=QCeJXYRrICz/NKsOMO741bI5s7WnLSjg9BtaMsbtq3Jn7KrxzW9Z8/feD8XbNpnFAD
+         VVrsgjNvy0fpfxUaAlzhR2tv94iOPTM3T4c0rMntRiDk5VP8NZ6UCH6ISZpGzX0k3MzY
+         yFq6kpUMPQ2w+Dndw0mqKoKY9gmkPwnuy4L2lCWIecNjUsIa/altaQnUjtzuaVPb01o2
+         bdRA309TZq9/GMeCf57Zkh1NUkAJJJMt3YJ2oRFKuE/Z7alu5pmnSiWyt48peSbPLSge
+         msLB9lIywkTz865qvWAwoBYTwsYbyE96S/MTtNrIRbzQTj9iTk5GxUzVrf4yGBFFCsM9
+         CBBQ==
+X-Forwarded-Encrypted: i=1; AL+hErHdWkAiQ6WXaDJkX+xqeA3ngIN1RSu5YjSjSsKAVZqxAHscFm+XIGIINGuUafR/M1jXjjfe5Odj/3+9Q7PFNyTD@lists.infradead.org
+X-Gm-Message-State: APuU4Z/xpcLOmbjzHW7oX6K/6mODEh51BygCKmuJeNMKFNSDDkh5QIqH
+	3RodSRVoZ61jL/yVt/29Gf1Mh5wT+upwKkKtlNhu7/VjQKUif2hf+Mhc
+X-Gm-Gg: AZFdTZcPJ3F4yX4hgHzwQdcPAGCyhjTnAL6gNUOvUEwW6DBQLUgdZZZEeOApz6Uta68
+	OzRvxoG3TrFp7uTuYAt26OZtpsxwXMiH7HciPYLMtsJW4zxTLuVJfPwkdw16CHSMMaRstGDkahM
+	OYTI+GxyixE44voUCmgiPhH2UleS6zQVNb7hutcrLrRMs5S/N9yZ9wWB3o32YdLvhnAElKHDLr7
+	JAliEb2Ow76j/merJlsD/cYx7FKl3hkDdW7iuhS8ekVMwwR8qVnEp9tmiZHhW8/wgi/i9OPC/uk
+	JV3AZKx52hQde7ZR2F6SW8O3KR3tp9bKVK4In17ncpVrULgHyLkc1+RNAMfPQKfIfutv3fCUHEo
+	N5YWBMJBtRZsOvBxq1g6avmJ57ujZFNCbWik3dx3wUuMiBobk8FQlDXssKaRJPPBGM9cydfJC1W
+	n/QMVnz27F0rm1FC3rCqXbR1X3Ii6yXUEMIr7JNw574Gd5A8ghHx/UhfU//I6mbT7TECAtZBR/p
+	WY0UT4TeZfC0ETTVoK/5DDGezvyXETBrmH90ERMX7x6+43OZW/G/33q6bm3j+FV2xhicMagsOcF
+	CtmqrYiZMO755EsoTvgcKgFWrGW5kWsRzhRHc1U/AsW/bqztLJB8y1gLqUJ/zZQu4tbmvLvl+sB
+	ZSm8Tz8ghBo1rGoOfZw==
+X-Received: by 2002:a05:600c:3548:b0:4bc:696:ee71 with SMTP id 5b1f17b1804b1-4bc0696ef39mr67346235e9.23.1796737775809;
+        Tue, 08 Dec 2026 05:49:35 -0800 (PST)
+Received: from Ansuel-XPS24 (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bc078c209asm65540335e9.1.2026.12.08.05.49.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 05:49:35 -0800 (PST)
+From: Christian Marangi <ansuelsmth@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	"Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	"Software, Inc" <source@mvista.com>,
-	Alex Marginean <alexandru.marginean@nxp.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Asmaa Mnebhi <asmaa@nvidia.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Breathitt Gray <vilhelm.gray@gmail.com>,
-	Grygorii Strashko <grygorii.strashko@ti.com>,
-	Jan Kotas <jank@cadence.com>,
-	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
-	Jason Cooper <jason@lakedaemon.net>,
-	Jianqun Xu <jay.xu@rock-chips.com>,
-	Keerthy <j-keerthy@ti.com>,
-	Laurentiu Tudor <Laurentiu.Tudor@nxp.com>,
-	Linus Walleij <linusw@kernel.org>,
-	linux-acpi@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	Mary Strodl <mstrodl@csh.rit.edu>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Michael Walle <michael@walle.cc>,
-	Mika Westerberg <westeri@kernel.org>,
-	Peter Korsgaard <jacmet@sunsite.dk>,
-	Rosen Penev <rosenp@gmail.com>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Song Hui <hui.song_1@nxp.com>,
-	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
-	William Breathitt Gray <wbg@kernel.org>
-Subject: [PATCH v2 0/9] gpio: Fix 9 critical and high bugs across GPIO drivers and gpiolib
-Date: Tue,  8 Dec 2026 14:36:20 +0000
-Message-ID: <20261208143729.732005-1-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+	linux-mediatek@lists.infradead.org,
+	llvm@lists.linux.dev
+Subject: [PATCH net-next v24 02/15] net: phylink: keep and use MAC supported_interfaces in phylink struct
+Date: Tue,  8 Dec 2026 14:48:56 +0100
+Message-ID: <20261208134922.236684-3-ansuelsmth@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261208134922.236684-1-ansuelsmth@gmail.com>
+References: <20261208134922.236684-1-ansuelsmth@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261208_054939_343011_7A94BCC5 
+X-CRM114-Status: GOOD (  18.77  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,84 +128,126 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-These issues were reported by Sashiko.
+Add in phylink struct a copy of supported_interfaces from phylink_config
+and make use of that instead of relying on phylink_config value.
 
-v1 => v2:
- - Rebase onto next-20261207
- - Drop gpio-regmap patch (duplicate of Michael Walle's earlier submission)
- - Rewrite gpiolib: acpi fix using scoped_guard(srcu, &gpio_devices_srcu) and __free(gpio_device_put) per Andy Shevchenko
- - Rework gpio: mvebu chained IRQ teardown and drop Stable tag per Andrew Lunn
- - Rework gpio: mpc8xxx to mask GPIO_IMR and guard mpc8xxx_irq_unmask() before free_irq()
- - Collect Acked-by tag from William Breathitt Gray
+This in preparation for support of PCS handling internally to phylink
+where a PCS can be removed or added after the phylink is created and we
+need both a reference of the supported_interfaces value from
+phylink_config and an internal value that can be updated with the new
+PCS info.
 
-Cc: "Software, Inc" <source@mvista.com>
-Cc: Alex Marginean <alexandru.marginean@nxp.com>
-Cc: Andrew Lunn <andrew@lunn.ch>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Asmaa Mnebhi <asmaa@nvidia.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Breathitt Gray <vilhelm.gray@gmail.com>
-Cc: Grygorii Strashko <grygorii.strashko@ti.com>
-Cc: Heiko Stuebner <heiko@sntech.de>
-Cc: Jan Kotas <jank@cadence.com>
-Cc: Janusz Krzysztofik <jmkrzyszt@gmail.com>
-Cc: Jason Cooper <jason@lakedaemon.net>
-Cc: Jianqun Xu <jay.xu@rock-chips.com>
-Cc: Keerthy <j-keerthy@ti.com>
-Cc: Laurentiu Tudor <Laurentiu.Tudor@nxp.com>
-Cc: Linus Walleij <linusw@kernel.org>
-Cc: linux-acpi@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-gpio@vger.kernel.org
-Cc: linux-rockchip@lists.infradead.org
-Cc: Mary Strodl <mstrodl@csh.rit.edu>
-Cc: Mathias Nyman <mathias.nyman@linux.intel.com>
-Cc: Michael Walle <michael@walle.cc>
-Cc: Mika Westerberg <westeri@kernel.org>
-Cc: Peter Korsgaard <jacmet@sunsite.dk>
-Cc: Rosen Penev <rosenp@gmail.com>
-Cc: Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
-Cc: Song Hui <hui.song_1@nxp.com>
-Cc: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
-Cc: William Breathitt Gray <wbg@kernel.org>
+Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+---
+ drivers/net/phy/phylink.c | 25 +++++++++++++++++--------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
-Lee Jones (9):
-  gpio: davinci: Validate ngpio against MAX_REGS_BANKS in
-    davinci_gpio_probe()
-  gpiolib: acpi: Hold gpio_device reference in
-    acpi_dev_gpio_irq_wake_get_by()
-  gpio: mvebu: Clear and synchronise chained IRQ handlers on unbind
-  gpio: rockchip: Unregister gpiochip on pin-range lookup errors
-  gpiolib: Avoid undersized array bitmap in set fastpath
-  gpio: mlxbf2: Embed context save registers to prevent suspend NULL
-    dereference
-  gpio: mpc8xxx: Drop stale remove callback and mask IRQs before
-    free_irq()
-  gpio: mpsse: Allocate DMA-safe buffer in mpsse_write()
-  gpio: pcie-idio-24: Fix COS_ENABLE_RISING bit definition
-
- drivers/gpio/gpio-davinci.c      |   6 +-
- drivers/gpio/gpio-mlxbf2.c       |  14 ++--
- drivers/gpio/gpio-mpc8xxx.c      |  54 ++++++++++------
- drivers/gpio/gpio-mpsse.c        |  12 ++--
- drivers/gpio/gpio-mvebu.c        | 108 ++++++++++++++++++++-----------
- drivers/gpio/gpio-pcie-idio-24.c |   2 +-
- drivers/gpio/gpio-rockchip.c     |  12 ++--
- drivers/gpio/gpiolib-acpi-core.c |  15 +++--
- drivers/gpio/gpiolib.c           |   5 +-
- drivers/gpio/gpiolib.h           |   2 +
- 10 files changed, 147 insertions(+), 83 deletions(-)
-
+diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
+index b2cef28367b1..213e925d41df 100644
+--- a/drivers/net/phy/phylink.c
++++ b/drivers/net/phy/phylink.c
+@@ -63,6 +63,12 @@ struct phylink {
+ 	/* The link configuration settings */
+ 	struct phylink_link_state link_config;
+ 
++	/*
++	 * What interface are supported by the current link.
++	 * Can change on removal or addition of new PCS.
++	 */
++	DECLARE_PHY_INTERFACE_MASK(supported_interfaces);
++
+ 	/* The current settings */
+ 	phy_interface_t cur_interface;
+ 
+@@ -633,7 +639,7 @@ static int phylink_validate_mask(struct phylink *pl, struct phy_device *phy,
+ static int phylink_validate(struct phylink *pl, unsigned long *supported,
+ 			    struct phylink_link_state *state)
+ {
+-	const unsigned long *interfaces = pl->config->supported_interfaces;
++	const unsigned long *interfaces = pl->supported_interfaces;
+ 
+ 	if (state->interface == PHY_INTERFACE_MODE_NA)
+ 		return phylink_validate_mask(pl, NULL, supported, state,
+@@ -1808,7 +1814,7 @@ static int phylink_create_sfp_cage_port(struct phylink *pl)
+ 	port->is_mii = true;
+ 	port->active = true;
+ 
+-	phy_interface_and(port->interfaces, pl->config->supported_interfaces,
++	phy_interface_and(port->interfaces, pl->supported_interfaces,
+ 			  phylink_sfp_interfaces);
+ 	phy_port_update_supported(port);
+ 
+@@ -2111,6 +2117,9 @@ struct phylink *phylink_create(struct phylink_config *config,
+ 	__set_bit(PHYLINK_DISABLE_STOPPED, &pl->phylink_disable_state);
+ 	timer_setup(&pl->link_poll, phylink_fixed_poll, 0);
+ 
++	phy_interface_copy(pl->supported_interfaces,
++			   pl->config->supported_interfaces);
++
+ 	linkmode_fill(pl->supported);
+ 	linkmode_copy(pl->link_config.advertising, pl->supported);
+ 	phylink_validate(pl, pl->supported, &pl->link_config);
+@@ -2243,7 +2252,7 @@ static int phylink_validate_phy(struct phylink *pl, struct phy_device *phy,
+ 		 * those which the host supports.
+ 		 */
+ 		phy_interface_and(interfaces, phy->possible_interfaces,
+-				  pl->config->supported_interfaces);
++				  pl->supported_interfaces);
+ 
+ 		if (phy_interface_empty(interfaces)) {
+ 			phylink_err(pl, "PHY has no common interfaces\n");
+@@ -3067,12 +3076,12 @@ static phy_interface_t phylink_sfp_select_interface(struct phylink *pl,
+ 		return interface;
+ 	}
+ 
+-	if (!test_bit(interface, pl->config->supported_interfaces)) {
++	if (!test_bit(interface, pl->supported_interfaces)) {
+ 		phylink_err(pl,
+ 			    "selection of interface failed, SFP selected %s (%u) but MAC supports %*pbl\n",
+ 			    phy_modes(interface), interface,
+ 			    (int)PHY_INTERFACE_MODE_MAX,
+-			    pl->config->supported_interfaces);
++			    pl->supported_interfaces);
+ 		return PHY_INTERFACE_MODE_NA;
+ 	}
+ 
+@@ -3951,14 +3960,14 @@ static int phylink_sfp_config_optical(struct phylink *pl)
+ 
+ 	phylink_dbg(pl, "optical SFP: interfaces=[mac=%*pbl, sfp=%*pbl]\n",
+ 		    (int)PHY_INTERFACE_MODE_MAX,
+-		    pl->config->supported_interfaces,
++		    pl->supported_interfaces,
+ 		    (int)PHY_INTERFACE_MODE_MAX,
+ 		    pl->sfp_interfaces);
+ 
+ 	/* Find the union of the supported interfaces by the PCS/MAC and
+ 	 * the SFP module.
+ 	 */
+-	phy_interface_and(pl->sfp_interfaces, pl->config->supported_interfaces,
++	phy_interface_and(pl->sfp_interfaces, pl->supported_interfaces,
+ 			  pl->sfp_interfaces);
+ 	if (phy_interface_empty(pl->sfp_interfaces)) {
+ 		phylink_err(pl, "unsupported SFP module: no common interface modes\n");
+@@ -4196,7 +4205,7 @@ static int phylink_sfp_connect_phy(void *upstream, struct phy_device *phy)
+ 
+ 	/* Set the PHY's host supported interfaces */
+ 	phy_interface_and(phy->host_interfaces, phylink_sfp_interfaces,
+-			  pl->config->supported_interfaces);
++			  pl->supported_interfaces);
+ 
+ 	phy_set_upstream_port(phy, pl->sfp_cage_port);
+ 
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.55.0
 
 
