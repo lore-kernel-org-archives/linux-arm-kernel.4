@@ -2,138 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 499B4606A6B6
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 14:58:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1354606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 14:58:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kTCwu9NV;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=GZ36AXae
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H2p+hRLF;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SnCXRQSc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:From:Subject:Message-ID:References:Mime-Version:
+	In-Reply-To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rKEydtGSrkZ6WWz87J9ErHpXyzpaFxB+mV/BqPiEp5U=; b=kTCwu9NV/t464bJOh6FXzKfQPA
-	KOZUmx2/eqmwJutKzHBme5M8FSjv3kmI9XMF3Fp/BWXWEg4GbDtiU0hrOIqB++kwT4JhOCRveHFot
-	A/WsbhI7sFbZ43AQgZd/KjKukm97098QV2N+hhSVRR8r3iFt77eVtp7fsWjS2PpsHkLR82IqAGcQo
-	rm+NnwB6vBtnIpBXZzSYAQVCQoU8v4E+L9FSUV7UolFLyYZ4MB9eJ4gBXSM8F6/F1xyclGVQJjCPE
-	h19V1GTTCL0APaK1xSdXr3ZXHkdaLS8kYThRhhYIpEESrKe0+pYlb/ujKSggDwwFFwMuyQPHo21Gd
-	MykyUg5Q==;
+	bh=4hk6N2lX8gV2+a55LDiz94YXnoEEMecL5hd+JoQvqVU=; b=H2p+hRLFXD2zAUiTxTlcx2/Hsn
+	20z9UPGVviQYhUaIsPgJdHZ+kb54hgm8iKnOQeOJF2wjMFSP+qyAujBzMMM7lrgK/4dbdjT3mSZna
+	q7RjcrXbgt2Lv55OLglXaahiatTTmq1wcPu9aYx7mm2LX+t+UVq0JduXknyTOBDAW9C3gqq/8Cf0m
+	P5OjSWgOUdtCWc3H8T0hjeY2nfwsr6nXWpBEUWClKqdB4/sKfq3VtMK47Tb7LQnhdZjAxNIrQBlYr
+	5DLvTjG6GUH2/Z56npd4ekawhtsVQT986QlRXi8NnzvYjmFfyQwMij+fD2WBGP6qTqNxuDG6go2ex
+	Q6Fjab0Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawe5-00000009JZm-2sGP;
-	Tue, 08 Dec 2026 14:58:21 +0000
-Received: from mail-swedencentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c202::7] helo=GVXPR05CU001.outbound.protection.outlook.com)
+	id 1xawe6-00000009JaO-0RaY;
+	Tue, 08 Dec 2026 14:58:22 +0000
+Received: from mail-ej1-x645.google.com ([2a00:1450:4864:20::645])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawdk-00000009JM3-2gcz
+	id 1xawdg-00000009JKK-0ine
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 14:58:04 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ysEEe0rhMycqXLCg2uNRKM3/Xtqkx69w0jja0tZzn2WX5Tl97NQ8Mp7TT0nWcRL1KCTZGJVGUO+2jEMuHwTDIv6gQbLGuG0TE/ijYg4STbWEg2AzBdDevujeN+77+eWDGZkl00yfoLuiKycJf246lbuiuJbXpfSTatNxR2zrz7sW05qwFWUI3fvxjNaY32ZPza8mtCprhkDapnO/8eTQaw/dTqtkOC58MVNxBJ9uAbYvnXgdrGhW7kq0vUbIwapxNbVtPl1vzqfi6xaacdQ06/DePgU+kOYWMex+xoHN3p3vAzXT+dThj9ACp2dD4waB5Ldc6E/AJ8vqogrMeN9+aw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rKEydtGSrkZ6WWz87J9ErHpXyzpaFxB+mV/BqPiEp5U=;
- b=T7Br3AfOWBYUQ7QHmbkYjMvHeQMgwusjltHcNPrhLslcOroeKwLI+gOJTrHVhjjkFineQ26CLH/WCDDX4mqSiibW7OHl2iXM1w5yMKKDX4G8Q+JoH5TgSQLUJ1SntOLXGJt5YHOXM43SYP+5GRbDOGjt1DGAW8o6ToNGDtE/4y9AgmFGzhmzhO7ww7sPAfjs8l1QaTJjJHNh70A0YI8R1n+iTS3jJHSnuWpk/EIzx8ABPYPV/4fYGDuyb9H16evA5SnlCLo/ia9FAfZexBLDHIIbvYPMrheQlWT7T9/+a0rRuMy8KqIjj/5vpbrSSJnzZp8ZT4YXI2pYiLgo5rrq2A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rKEydtGSrkZ6WWz87J9ErHpXyzpaFxB+mV/BqPiEp5U=;
- b=GZ36AXaeZ1Vk2jeNHQ/Ad/NlDpnHPkZZwFQ3EPpAPwqH1HWjtmvd4XW/7vdRnM+nsy74DmOjr1M12a8Ttq5MATnBuynfSnSB5zWx/NadPlUW0dLiX9EKLufUe+ij4qSmpmAeqyTtAqTvKox5iA3rCYmbzgT7Px54KmpEbSXLwmWicYitZGgJkUrZVsa9jOWjtinS7wxTG8xy+8NodyE5vgDpP1lr7+tgvtw/aWhuUM2qSyfm5GC2H1PRiaz1yc3WfuyJwpTcDf99qb2aitwhVZM8s9jp3rNWtwbzhuF8TyTKx+5sqgyzyYV58r+fdC10lwLHjc6peNW0oYaCEoWd8g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by MA9PR04MB186684.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec
- 2026 14:57:54 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 14:57:53 +0000
-Date: Tue, 8 Dec 2026 08:57:43 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Lee Jones <lee@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Peng Fan <peng.fan@nxp.com>,
-	Pengfei Li <pengfei.li_1@nxp.com>, linux-pm@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 7/7] thermal/drivers/imx91: Return -EAGAIN when
- disabled and hold runtime PM in imx91_tmu_get_temp()
-Message-ID: <axga55mUg5MA566Q@SMW015318>
-References: <20261208134006.225299-1-lee@kernel.org>
- <20261208134006.225299-8-lee@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208134006.225299-8-lee@kernel.org>
-X-ClientProxiedBy: PH7P220CA0037.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:510:32b::18) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	Tue, 08 Dec 2026 14:58:05 +0000
+Received: by mail-ej1-x645.google.com with SMTP id a640c23a62f3a-c542cf1dd12so315358866b.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 06:57:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796741871; x=1797346671; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=4hk6N2lX8gV2+a55LDiz94YXnoEEMecL5hd+JoQvqVU=;
+        b=SnCXRQSc4Dr96AHqi4kQ+iutnnvx8FUcil2lwvAMxCKxG1Eby9l9SkLvlOkcOySirJ
+         CrVwJ2HTczYeongKKbAZS6WTkiBr8btLou1kGutjTpuxK3zpgN5ii1vqsXhC8ILNUFt2
+         pYkjNCcY7Hq+Efda5fKvbr6in7Suo3rQg2RPnjUWI5PCow7vfnQ86900oVN9IAOu7lY/
+         UiD29rEpfZTXwuOcAVAZNNT1N9jQPBIHCRi9v2TjCjt6cSeEnn3chMosL4RYjWoX4llK
+         YjkLLXjwNuNjGalLYKfOGgYHSjn4MnA+6Fhz6+F7SV1suQZZiRMyoSDmkNDeWk34ZSEJ
+         kbsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796741871; x=1797346671;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4hk6N2lX8gV2+a55LDiz94YXnoEEMecL5hd+JoQvqVU=;
+        b=Mc6zzyPbwSkbRBj0EF+c3BhCfJQw+U9IGOgPDOWY6+K4InKycRNs+PL0OvXb+JRuc9
+         GZSh6cI5/mQeuUy371ysnBQZNRcWI6fdkNl7JZ2M4lZVPYNtJN3+Q0B733JI0Jkp+9Mb
+         NP9AH+tXFEstwF5PAgtYAJnzRacfYTZj85LgIYrDPMHb1DUelwpL7IcpIWzdyBd4mAZ8
+         VIIVTtKElBmhVbtlShRg4SHuCQ5BFfLIrdYflFZjRJ4wgx+kjf34ed7yMB10ZlIL1djt
+         aKPucQ6ZInVlo8QheIzg0mjuaPvCFkhmoyHGgDUWTPBVNxqTiqdeed0WUbPTitpF/9Po
+         CdLQ==
+X-Forwarded-Encrypted: i=1; AL+hErGiHFOZSsKJb3bMD24O3Vg9xBfZIVn0pq0B4w4iiBYdstsaTN55kWmLsZT3f6TKNeK5CpRsKEBy+G7sH4a0PNzf@lists.infradead.org
+X-Gm-Message-State: APuU4Z8L4XnH2dVI1ip9zvpmPCjkxwHopdZvGfG6mRDU/Z8KjB2oOYMz
+	JWg7qx7EH+Q5r5gujIey7YStWpxlSG8oiEwS+OoFrYRjiGozku2T+mucbrbMXAMsNnVqLSihTKV
+	czg==
+X-Received: from ejbgx21.prod.google.com ([2002:a17:906:f1d5:b0:c52:6baa:3945])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:906:9c8a:b0:c40:b59:f
+ with SMTP id a640c23a62f3a-c5262542f24mr897973066b.47.1796741871360; Tue, 08
+ Dec 2026 06:57:51 -0800 (PST)
+Date: Tue, 08 Dec 2026 15:56:52 +0100
+In-Reply-To: <20261208-mte-better-tco-v1-0-58c53f87610a@google.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|MA9PR04MB186684:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 65e40f44-f813-4da1-86c4-25e44d96d20d
-request-id: 3f973217-fe50-4cf4-d120-08df553ba305
-X-MS-Office365-Filtering-Correlation-Id: 3f973217-fe50-4cf4-d120-08df553ba305
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|19092799006|22082099003|18002099003|261022105027099003|10067099003|56012099006|261026140227099003|261028144727099003|261102123227099003|261021121427099003|261009223027099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: aC8ETKxBW5D1uxZUMmL/Zruatq9rKOLkCPF7s5x8Usjhsq2JXgt78ddEDKlogHn3MwVw720UXTG+/K17fgfmZcMqV2rkZc5/Ji83UalOoUvAGol+kKPAV4jNHgmLU9IB2M8xCOKZazftHC2wpdwEKa/NoQqcYJ8BU//cVLSH0wdJj6+ujorWzdMVgPEOkSr8zCBzgze8W5CALTLPBghS+oY38ALZ6wGZ38mN/ee6SpYpMOA2s5zkBHVUFCxK9Kjd13ZGSP1cgbF7t4gHAa885BXQI3DJy1sYM/Z3w1jgE52OfXHiqXI0AN1FmL3L2qgy6N8hHElPxOrClMAb2m67Iqh9+NLsCXDI+Jj5mWtavqLEPRK+P/ctNL24GBix+abidU5M/jq+QbhDHkdbspRpZFWDDPPQs6Iz58ZIZONxmomkfz7Ihm8v/h0huJB/y/yrlOf/xFDSvSRq/kn4cg4n/9RD0eR5G6MthlYeQjeMXGoD+QjKsbIrQv5rB9sxWZKpFr9ZaqlnYKFr0k6MqNV9LuWT6mD59eDDT7ynOjdAUvcw4Wvv/hJHoegPP25Dg/UhIQoLDW9vDOfkg2TbUYthkETTYS6JWQhzKTyuN+ShB2U=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(19092799006)(22082099003)(18002099003)(261022105027099003)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261102123227099003)(261021121427099003)(261009223027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?BV+nDTpIHijB9tVjRFujDhI2k6vJBsDoiHb5gWxsU7MitbjRVTdENDBd+BEf?=
- =?us-ascii?Q?dc+JBSP0VFnvnGFTS7fOYgKysPsXAcfQTyfe10E3vDk1V7cyjTlyPR9IbBTq?=
- =?us-ascii?Q?TPwoM1BBm5tsmULf4I4QHZuuWx4RLfqTiZ+0USooecSsmLL4xEkq5fTb6FHy?=
- =?us-ascii?Q?DAmFhJPdgemwq6oiu6eoQCIsO+ykh0EEV1T+KtvKQ26bDp/XePfIjoIQw6BQ?=
- =?us-ascii?Q?RY6ZuWORa9H0v+KvJNxB10fj2Y+5KIYhNx54IREGTvtkunizqIj+5yOAaZpd?=
- =?us-ascii?Q?bDGGRFr5Q5LCgKviK7lhkOph+qJ6m2sfAHfyhEVK+boJ9hjHjUHpsLiQX3Zq?=
- =?us-ascii?Q?oZ3BZ/whiwwXDMMuXdbwaLPfFdxSPI5wT0r+lsQnoWA11k5VqvtjgWJxwpYW?=
- =?us-ascii?Q?HAXMoRuiWe3odnG2HckatyH73nByIjH06yLyD2igNJOelAHG3I9riX6WJKzV?=
- =?us-ascii?Q?hzSUWrVNjK3wsck0xslPmJtWDKEph38w074K6L8rkM9JcgMz31kV993C52GU?=
- =?us-ascii?Q?b7FNd/7RGD/M70Baj35ijvmvj77asfFM4tIgfoVhzc5aS8yJwdZxC2ShCUhh?=
- =?us-ascii?Q?MHo8rdamyEE0mlhcbjsCPrIkitJbdei89U2n0oAtV7GUCDarZuZmlk1n6j2U?=
- =?us-ascii?Q?lw06tt3RCwwb5B/Q6HYE2qzyYJ7KjWSfj9YG4XhsixcDLQfxSvTazzbeRDPT?=
- =?us-ascii?Q?1D8Y/Ystzff/jywNt76EmVXDbe8prHJsWN0/i/uUF2jAGEwvS5DckHwqVkjB?=
- =?us-ascii?Q?K9co90gs05xPUWXMTBCfVL2j75EHNUW4ePImogMCiLZni0Hw/4Y8TrgC5MjI?=
- =?us-ascii?Q?3eJ5DLi8sH0LeAfGQ+JTAcDoCkqtpKJ/UqTUxOqxzS7t8QDrC0Y8czQ9eno4?=
- =?us-ascii?Q?HGan6q+JKlj3yyl2P6UL3dT41KwC3k9Qv46OKMhLGRg7s32cbhcfXR6ltAwR?=
- =?us-ascii?Q?dJandLKzDRbeUU6n+tIAQqBjfUkeLIyQoNpyOBw1ln6UpLSP/yJTw/kK3MjN?=
- =?us-ascii?Q?5Fx/ewItlAktIzjZeP9KQ4vbowZhYFEFSMvE4Ct0VDGf0kSxiHUjeOVq9fEl?=
- =?us-ascii?Q?pNZIWGQsn7Wn7Kn5tR2p1y7X1sU7j24UtEkBRusPNO6GwSt9ewc114nmd5Ap?=
- =?us-ascii?Q?9FJGDIl9J6xojyhcwOBivjJCBB/9PMeurdrX4tdok6LrugcgHUrTioNCRDTg?=
- =?us-ascii?Q?tNahodwJrdQfe01Xh5rzFiTgmOV2pj7xTvEKKUqqPXsPo1+Ovt7DXfEYBGa9?=
- =?us-ascii?Q?oUYHKMfw31JTceQcm8B+kg3j4O/l9c5c+BpDlGAI0ke2neDtUZUIvlEKdyeu?=
- =?us-ascii?Q?XLF6S39pt5GVVJPNUJ1N0yLAxxp5F5Q9Vx6RD8OOj8R2BE+FhK2jDPd9KXmA?=
- =?us-ascii?Q?6KDbvfVDYUdllUThm3jUfyZp3yOnqh8VBtQkWU3U5hJMDQJmw3O00PV3UxqV?=
- =?us-ascii?Q?AVciV8f5eVdQAotxSmszUhSFv9ocYRpTU5OkRbec0n+QVGQswsjHzgmEOGz2?=
- =?us-ascii?Q?iTnEdDh5I49fqWe+g9+1ANsviTUrFgRjD3T53MfGWOqYxhi9i/rVtnkRjC/O?=
- =?us-ascii?Q?cHTz+AoFoDBGSlstkPABCyKJbwCpbEGf3VO61v93w8xlaK5wp6jzLnhFM4sA?=
- =?us-ascii?Q?AZYNf8PCv7BDkadtt2arCe2MekUk8lWyvPjTJTiCm/2RgzXWzf13P8gjRS06?=
- =?us-ascii?Q?yhFoSIrWBn94fUxMLAZ5MntrATlDhlyE0uk6RjBqICc8X+V0f0WoAcPA00xk?=
- =?us-ascii?Q?fKSDuK7d1tJIyyOzM+CWgLt+ObIlnpRM504LmkvPYp6sJp/9idKa?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3f973217-fe50-4cf4-d120-08df553ba305
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 14:57:53.8767
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: vXlchPRcu8LbCXXV/Fqhdcf9l9Bk2qnRY13R3/Ky08rnRDhlr3jfO/nXR2z2rE+CzFqF0RWIkjWm8BQs5jNTs2pCToYWN322NnqCq52uuY5xsfCN8BPob0z+5SJlCQmb
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MA9PR04MB186684
+Mime-Version: 1.0
+References: <20261208-mte-better-tco-v1-0-58c53f87610a@google.com>
+X-Mailer: b4 0.14.3
+Message-ID: <20261208-mte-better-tco-v1-6-58c53f87610a@google.com>
+Subject: [PATCH 6/8] arm64: Check MTE state only once in nofault access
+From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>
+Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, 
+	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_065801_850536_40BEB4C8 
-X-CRM114-Status: GOOD (  20.77  )
-X-Spam-Score: -1.0 (-)
+X-CRM114-CacheID: sfid-20261208_065801_732503_A8C40557 
+X-CRM114-Status: GOOD (  20.36  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -144,95 +94,231 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-27.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 01:39:08PM +0000, Lee Jones wrote:
-> When the thermal zone is disabled via imx91_tmu_change_mode(), the TMU
-> stops measurements and drops its runtime PM reference, gating the clock.
-> A subsequent imx91_tmu_get_temp() call from sysfs or hwmon then reads
-> IMX91_TMU_DATA0 while unclocked, causing a bus fault, or returns stale
-> data if the device is resumed without active measurements.
->
-> Track the active thermal zone mode in struct imx91_tmu, return -EAGAIN
-> from imx91_tmu_get_temp() when the zone is not enabled, and acquire a
-> runtime PM reference across the IMX91_TMU_DATA0 read.
->
-> Fixes: c411d8bf0699 ("thermal/drivers/imx91: Add support for i.MX91 thermal monitoring unit")
-> Closes: https://sashiko.dev/#/bug/linux-366503cb-0dfd-43b0-9c97-f75af5382e66
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->
-> v1 => v2:
->  - Track tmu->mode and return -EAGAIN from imx91_tmu_get_temp() when the thermal zone is disabled
->
->  drivers/thermal/imx91_thermal.c | 14 ++++++++++++++
->  1 file changed, 14 insertions(+)
->
-> diff --git a/drivers/thermal/imx91_thermal.c b/drivers/thermal/imx91_thermal.c
-> index 081e9f812886..872955198f07 100644
-> --- a/drivers/thermal/imx91_thermal.c
-> +++ b/drivers/thermal/imx91_thermal.c
-> @@ -78,6 +78,7 @@ struct imx91_tmu {
->  	struct clk *clk;
->  	struct device *dev;
->  	struct thermal_zone_device *tzd;
-> +	enum thermal_device_mode mode;
->  };
->
->  static void imx91_tmu_start(struct imx91_tmu *tmu, bool start)
-> @@ -110,11 +111,21 @@ static int imx91_tmu_get_temp(struct thermal_zone_device *tz, int *temp)
->  {
->  	struct imx91_tmu *tmu = thermal_zone_device_priv(tz);
->  	s16 data;
-> +	int ret;
-> +
-> +	if (tmu->mode != THERMAL_DEVICE_ENABLED)
-> +		return -EAGAIN;
-> +
-> +	ret = pm_runtime_resume_and_get(tmu->dev);
-> +	if (ret < 0)
-> +		return ret;
+Only check system_uses_mte_async_or_asymm_mode() once per use of the
+__{get,put}_kernel_nofault() macros: if true, unconditionally set TCO
+without any superfluous ALTERNATIVE(ARM64_MTE).
 
-Check enable should be enough.  when mode is enabled, runtime pm already
-get.
+This shrinks the generated code, simplifies the macro, and improves code
+correctness (no theoretical race between completion of the macro and
+updates to the static branches) and readability.
 
-Frank
+Mark the MSR as clobbering "memory" so that the compiler does not
+reorder it with the potentially-faulting access or the surrounding
+regular kernel accesses.
 
->
->  	/* DATA0 is 16bit signed number */
->  	data = readw_relaxed(tmu->base + IMX91_TMU_DATA0);
->  	*temp = imx91_tmu_to_mcelsius(data);
->
-> +	pm_runtime_put(tmu->dev);
-> +
->  	return 0;
->  }
->
-> @@ -222,6 +233,8 @@ static int imx91_tmu_change_mode(struct thermal_zone_device *tz, enum thermal_de
->  		pm_runtime_put(tmu->dev);
->  	}
->
-> +	tmu->mode = mode;
-> +
->  	return 0;
->  }
->
-> @@ -244,6 +257,7 @@ static int imx91_tmu_probe(struct platform_device *pdev)
->  		return -ENOMEM;
->
->  	tmu->dev = dev;
-> +	tmu->mode = THERMAL_DEVICE_DISABLED;
->
->  	tmu->base = devm_platform_ioremap_resource(pdev, 0);
->  	if (IS_ERR(tmu->base))
-> --
-> 2.56.1.987.g2ec0ab4260-goog
->
->
+Adapt load_unaligned_zeropad() in the same way.
+
+Drop the now-unused __mte_{enable,disable}_tco_async() helpers.
+
+Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+---
+ arch/arm64/include/asm/mte-kasan.h      | 25 ----------------
+ arch/arm64/include/asm/uaccess.h        | 52 +++++++++++++++++++++--------=
+----
+ arch/arm64/include/asm/word-at-a-time.h | 24 +++++++++++----
+ 3 files changed, 53 insertions(+), 48 deletions(-)
+
+diff --git a/arch/arm64/include/asm/mte-kasan.h b/arch/arm64/include/asm/mt=
+e-kasan.h
+index 5b834dfb7588..5a10ec2ac6f9 100644
+--- a/arch/arm64/include/asm/mte-kasan.h
++++ b/arch/arm64/include/asm/mte-kasan.h
+@@ -48,23 +48,6 @@ static inline void mte_enable_tco(void)
+ 	asm volatile(ALTERNATIVE("nop", SET_PSTATE_TCO(1), ARM64_MTE));
+ }
+=20
+-/*
+- * These functions disable tag checking only if in MTE async mode
+- * since the sync mode generates exceptions synchronously and the
+- * nofault or load_unaligned_zeropad can handle them.
+- */
+-static inline void __mte_disable_tco_async(void)
+-{
+-	if (system_uses_mte_async_or_asymm_mode())
+-		mte_disable_tco();
+-}
+-
+-static inline void __mte_enable_tco_async(void)
+-{
+-	if (system_uses_mte_async_or_asymm_mode())
+-		mte_enable_tco();
+-}
+-
+ /*
+  * These functions are meant to be only used from KASAN runtime through
+  * the arch_*() interface defined in asm/memory.h.
+@@ -197,14 +180,6 @@ static inline void mte_enable_tco(void)
+ {
+ }
+=20
+-static inline void __mte_disable_tco_async(void)
+-{
+-}
+-
+-static inline void __mte_enable_tco_async(void)
+-{
+-}
+-
+ static inline u8 mte_get_ptr_tag(void *ptr)
+ {
+ 	return 0xFF;
+diff --git a/arch/arm64/include/asm/uaccess.h b/arch/arm64/include/asm/uacc=
+ess.h
+index ab76e3f89be1..7f1ac7280c8d 100644
+--- a/arch/arm64/include/asm/uaccess.h
++++ b/arch/arm64/include/asm/uaccess.h
+@@ -287,24 +287,32 @@ do {									\
+ #define get_user	__get_user
+=20
+ /*
+- * We must not call into the scheduler between __mte_enable_tco_async() an=
+d
+- * __mte_disable_tco_async(). As `dst` and `src` may contain blocking
+- * functions, we must evaluate these outside of the critical section.
++ * We must not call into the scheduler between setting and clearing TCO.
++ * As `dst` and `src` may contain blocking functions, we must evaluate
++ * these outside of the critical section.
+  */
+ #define __get_kernel_nofault(dst, src, type, err_label)			\
+ do {									\
+-	__label__ __gkn_label;						\
++	__label__ __gkn_label, __gkn_label_tco;				\
+ 	__typeof__(dst) __gkn_dst =3D (dst);				\
+ 	__typeof__(src) __gkn_src =3D (src);				\
+ 	type __gkn_val;							\
+-	__mte_enable_tco_async();					\
+-	__raw_get_mem("ldr", __gkn_val,					\
+-		      (__force type *)(__gkn_src), __gkn_label, K);	\
+-	__mte_disable_tco_async();					\
++	if (system_uses_mte_async_or_asymm_mode()) {			\
++		asm volatile(SET_PSTATE_TCO(1) ::: "memory");		\
++		__raw_get_mem("ldr", __gkn_val,				\
++			      (__force type *)(__gkn_src),		\
++			      __gkn_label_tco, K);			\
++		asm volatile(SET_PSTATE_TCO(0) ::: "memory");		\
++	} else {							\
++		__raw_get_mem("ldr", __gkn_val,				\
++			      (__force type *)(__gkn_src),		\
++			      __gkn_label, K);				\
++	}								\
+ 	*((type *)(__gkn_dst)) =3D __gkn_val;				\
+ 	break;								\
++__gkn_label_tco:							\
++	asm volatile(SET_PSTATE_TCO(0) ::: "memory");			\
+ __gkn_label:								\
+-	__mte_disable_tco_async();					\
+ 	goto err_label;							\
+ } while (0)
+=20
+@@ -383,23 +391,31 @@ do {									\
+ #define put_user	__put_user
+=20
+ /*
+- * We must not call into the scheduler between __mte_enable_tco_async() an=
+d
+- * __mte_disable_tco_async(). As `dst` and `src` may contain blocking
+- * functions, we must evaluate these outside of the critical section.
++ * We must not call into the scheduler between setting and clearing TCO.
++ * As `dst` and `src` may contain blocking functions, we must evaluate
++ * these outside of the critical section.
+  */
+ #define __put_kernel_nofault(dst, src, type, err_label)			\
+ do {									\
+-	__label__ __pkn_err;						\
++	__label__ __pkn_err, __pkn_err_tco;				\
+ 	__typeof__(dst) __pkn_dst =3D (dst);				\
+ 	__typeof__(src) __pkn_src =3D (src);				\
+ 	type __pkn_val =3D *((type *)(__pkn_src));			\
+-	__mte_enable_tco_async();					\
+-	__raw_put_mem("str",  __pkn_val,				\
+-		      (__force type *)(__pkn_dst), __pkn_err, K);	\
+-	__mte_disable_tco_async();					\
++	if (system_uses_mte_async_or_asymm_mode()) {			\
++		asm volatile(SET_PSTATE_TCO(1) ::: "memory");		\
++		__raw_put_mem("str", __pkn_val,				\
++			      (__force type *)(__pkn_dst),		\
++			      __pkn_err_tco, K);			\
++		asm volatile(SET_PSTATE_TCO(0) ::: "memory");		\
++	} else {							\
++		__raw_put_mem("str", __pkn_val,				\
++			      (__force type *)(__pkn_dst),		\
++			      __pkn_err, K);				\
++	}								\
+ 	break;								\
++__pkn_err_tco:								\
++	asm volatile(SET_PSTATE_TCO(0) ::: "memory");			\
+ __pkn_err:								\
+-	__mte_disable_tco_async();					\
+ 	goto err_label;							\
+ } while(0)
+=20
+diff --git a/arch/arm64/include/asm/word-at-a-time.h b/arch/arm64/include/a=
+sm/word-at-a-time.h
+index d7a3b69dc8c6..be51e81e1f9d 100644
+--- a/arch/arm64/include/asm/word-at-a-time.h
++++ b/arch/arm64/include/asm/word-at-a-time.h
+@@ -10,6 +10,9 @@
+ #include <linux/bitops.h>
+ #include <linux/wordpart.h>
+=20
++#include <asm/mte-kasan.h>
++#include <asm/sysreg.h>
++
+ struct word_at_a_time {
+ 	const unsigned long one_bits, high_bits;
+ };
+@@ -41,12 +44,10 @@ static inline unsigned long zero_bytemask(unsigned long=
+ bits)
+  * and the next page not being mapped, take the exception and
+  * return zeroes in the non-existing part.
+  */
+-static inline unsigned long load_unaligned_zeropad(const void *addr)
++static __always_inline unsigned long __load_unaligned_zeropad(const void *=
+addr)
+ {
+ 	unsigned long ret;
+=20
+-	__mte_enable_tco_async();
+-
+ 	/* Load word from unaligned pointer addr */
+ 	asm(
+ 	"1:	ldr	%0, %2\n"
+@@ -55,9 +56,22 @@ static inline unsigned long load_unaligned_zeropad(const=
+ void *addr)
+ 	: "=3D&r" (ret)
+ 	: "r" (addr), "Q" (*(unsigned long *)addr));
+=20
+-	__mte_disable_tco_async();
+-
+ 	return ret;
+ }
+=20
++static inline unsigned long load_unaligned_zeropad(const void *addr)
++{
++	unsigned long ret;
++
++	/* We handle synchronous exceptions so only use TCO in non-sync MTE. */
++	if (system_uses_mte_async_or_asymm_mode()) {
++		asm volatile(SET_PSTATE_TCO(1) ::: "memory");
++		ret =3D __load_unaligned_zeropad(addr);
++		asm volatile(SET_PSTATE_TCO(0) ::: "memory");
++		return ret;
++	}
++
++	return __load_unaligned_zeropad(addr);
++}
++
+ #endif /* __ASM_WORD_AT_A_TIME_H */
+
+--=20
+2.56.1.987.g2ec0ab4260-goog
+
 
