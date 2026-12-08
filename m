@@ -2,45 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50EE3606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5213B606A32D
 	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 08:46:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3HHn7qvv;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JcNFqzcX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pIRalEvS;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mSU5xody
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=ezKcVJPJgxKTVnBuphpjFzt5CyO9PQC2BY3PXoLAUZg=; b=3HHn7qvvGWdQQbChnb6ZBdMpH/
-	GSmEYc5fyhbq19g2yRqM4pZmBIbkW5oIfhRV4CyAftdMWoRYivjCPnIPTbGp/CAwJUMyAN2mV4xzt
-	Ky8EyknOPZhISA1fcCbYyu2BPOXRuuQni3mZsINeKfZMG99cRAl+jxIbqhWCbGSM4gFz4uGIxadi0
-	L8QqivOHpBdIcUzpiIOgcpAOnbFqFRU5eECI3vFyiwY0zYq6zvUArg+sb5fBB3jMMVabhoUOmsTIF
-	109aG26sKOT17M6fnswtv02yyqHwpEQkl7jSplWXuaoaCrJ3ABrDwjrmEzF54g9H8+vL3XWGCjkJ6
-	m2kkeL7A==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=xfswpfc8GImxniwLGZzVaNTaU5kGkoB+/S9pfXvPiSg=; b=pIRalEvSvlDmWp
+	hXKRmVy3MqognlDG/mUyODcsyGaPFm55CCtBNZzgFIpc9oXHKERu48g1fiiyh/9uNcvw2bUSi4D81
+	1JbMhAt1yI/sWJfWUy6hqfLqsDDwJXxHhZCF/fMwLqPAgtGwrAIP4jlrLxDbepPrADwyPGqRRCqco
+	KMoL/D5V/gznyQ+s6JqTZDEhlhAA6GQi14gp6ApW087yAnVPCvzNGZEVdK79Sex1uwkTc1oWBZybN
+	z1YP96TU5I+YvMUMgzOzV+OVU3HaD1KHu/DeO6cfRH4enFyyn6fogn3j3PULz1PGzPs+0/6+D7dba
+	ykXLAuNeRB6/XnYwTBfQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaqqK-00000008Y4L-35KM;
+	id 1xaqqK-00000008Y4C-2hug;
 	Tue, 08 Dec 2026 08:46:36 +0000
-Received: from out-34.mta0.migadu.com ([2001:41d0:1004:224b::22] helo=mta0.migadu.com)
+Received: from out-49.mta0.migadu.com ([2001:41d0:1004:224b::31] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaqqA-00000008Y2G-4Bay
+	id 1xaqqF-00000008Y2M-0Nqz
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 08:46:35 +0000
+	Tue, 08 Dec 2026 08:46:34 +0000
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=EJnlU54/mGcNDqTnW96hOz863RihLxfHoTROmhUCRyc=;
+DKIM-Signature: a=rsa-sha256; bh=OY9ztjk7SczBV8lzJ558a0n4tvurDtXRtyQVZzzUq7M=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796719583; v=1; x=1797324383;
- b=JcNFqzcX9Xjol/ravxc5sU60+aXMynl6g4oilmO98PgWPzB+V0FlmQphi8FnAf2AD6KAMazt
- 7DWER2pZNO7zLBs7gWNpWHYwrqvtFyG0QIXZeCcAMvc7D6x+idyHiWRGTSEe56He+mozN1WtaU/
- BxhVK94+hC4OROBDRsgAWm0c=
+ t=1796719589; v=1; x=1797324389;
+ b=mSU5xodyFtQRDzK7fysNNCH6FXfj5bO6LTmrZc7sdZrcuZAA2VTKy1RFb2Tci4INs8egLFkg
+ FAMZtG+YHkty/vx9ZULSu07jBImdmMUBpZfBY+UzTJMuW5crD48VqJHwHTdvr+851wysAFxjs2D
+ KbDxrl0K4nqhmZWCK768pzXY=
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 98389048b1aec167;
-	Tue, 08 Dec 2026 08:46:22 +0000
-X-Mizu-Trace-ID: 98389048b1aec167
+Received: by smtp.migadu.com with ESMTPS id 6c7b2b39b9c77f7f;
+	Tue, 08 Dec 2026 08:46:29 +0000
+X-Mizu-Trace-ID: 6c7b2b39b9c77f7f
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -57,16 +56,18 @@ Cc: Joey Gouly <joey.gouly@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
 	kvmarm@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/4] KVM: arm64: Fixes for a vCPU caught in a disallowed AArch32 mode
-Date: Tue,  8 Dec 2026 08:46:14 +0000
-Message-ID: <20261208084618.2006915-1-fuad.tabba@linux.dev>
+Subject: [PATCH v2 3/4] KVM: arm64: Update the host's copy of a protected vCPU's mode on every exit
+Date: Tue,  8 Dec 2026 08:46:17 +0000
+Message-ID: <20261208084618.2006915-4-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261208084618.2006915-1-fuad.tabba@linux.dev>
+References: <20261208084618.2006915-1-fuad.tabba@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_004633_584765_ADE7500C 
-X-CRM114-Status: GOOD (  10.42  )
+X-CRM114-CacheID: sfid-20261208_004633_593556_248975E2 
+X-CRM114-Status: GOOD (  13.68  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -78,60 +79,84 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi folks,
+The host's copy of a protected vCPU's PSTATE holds only the mode bits,
+with SErrors masked, but EL2 updates it only on WFx, system register
+and data abort exits, and leaves out PSR_MODE32_BIT. After any other
+exit the host reads an older mode, or what the VMM wrote before the
+vCPU first ran. These exits include the one that EL2 forces when it
+finds the guest in AArch32, after which the host tests the mode for
+AArch32.
 
-Changes since v1 [1]:
-  - Kill the VM if a guest enters AArch32 when it isn't allowed. (Marc)
-  - New patches to kill a protected VM in that case as well.
+Update the copy on every exit, and include PSR_MODE32_BIT.
 
-If a guest enters AArch32 when it isn't allowed, KVM lets the VMM
-initialize the vCPU again. With NV, that can free the VNCR page that
-the virtual timer still reads. This series kills the VM instead.
+Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+---
+ arch/arm64/kvm/hyp/nvhe/hyp-main.c | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
 
-The series kills a protected VM in that case as well, which KVM doesn't
-do today. For that, the host tests the VM's ID_AA64PFR0_EL1 for AArch32
-at EL0. This also kills a non-protected VM if its VMM removed AArch32
-from the register and the guest runs AArch32 code at EL0 anyway. Let me
-know if you'd rather keep that guest running.
-
-Tested on QEMU. When a protected guest drops to AArch32 EL0, KVM_RUN
-fails once with -EINVAL, and with -EIO from then on. Under KASAN with
-NV, v1's reproducer gets -EIO from the second KVM_ARM_VCPU_INIT and
-KASAN doesn't report anything, also with only the first patch applied.
-
-Based on Linux 7.4-rc3 (aebb727447640).
-
-Cheers,
-/fuad
-
-[1] https://lore.kernel.org/all/20261130144438.3176276-1-fuad.tabba@linux.dev/
-
-Fuad Tabba (4):
-  KVM: arm64: Kill the VM if a guest enters AArch32 when it isn't
-    allowed
-  KVM: arm64: Remove AArch32 from the host's view of protected VMs
-  KVM: arm64: Update the host's copy of a protected vCPU's mode on every
-    exit
-  KVM: arm64: Use the VM's ID_AA64PFR0_EL1 to check if AArch32 is
-    allowed
-
- Documentation/arch/arm64/asymmetric-32bit.rst |  4 ++--
- arch/arm64/kvm/arm.c                          |  8 +++-----
- arch/arm64/kvm/hyp/nvhe/hyp-main.c            | 16 ++--------------
- arch/arm64/kvm/hyp/nvhe/switch.c              | 11 +++--------
- arch/arm64/kvm/sys_regs.c                     | 11 +++++++++++
- 5 files changed, 21 insertions(+), 29 deletions(-)
-
-
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+diff --git a/arch/arm64/kvm/hyp/nvhe/hyp-main.c b/arch/arm64/kvm/hyp/nvhe/hyp-main.c
+index 179d7c8277b88..e082aace630cc 100644
+--- a/arch/arm64/kvm/hyp/nvhe/hyp-main.c
++++ b/arch/arm64/kvm/hyp/nvhe/hyp-main.c
+@@ -347,15 +347,7 @@ static u64 pvm_host_esr(u64 esr)
+  */
+ static unsigned long pvm_host_pstate(unsigned long pstate)
+ {
+-	return (pstate & PSR_MODE_MASK) | PSR_A_BIT;
+-}
+-
+-static void handle_pvm_exit_wfx(struct pkvm_hyp_vcpu *hyp_vcpu)
+-{
+-	struct kvm_vcpu *host_vcpu = hyp_vcpu->host_vcpu;
+-	struct kvm_vcpu *vcpu = &hyp_vcpu->vcpu;
+-
+-	*vcpu_cpsr(host_vcpu) = pvm_host_pstate(*vcpu_cpsr(vcpu));
++	return (pstate & (PSR_MODE_MASK | PSR_MODE32_BIT)) | PSR_A_BIT;
+ }
+ 
+ static void handle_pvm_exit_sys64(struct pkvm_hyp_vcpu *hyp_vcpu)
+@@ -364,9 +356,6 @@ static void handle_pvm_exit_sys64(struct pkvm_hyp_vcpu *hyp_vcpu)
+ 	struct kvm_vcpu *vcpu = &hyp_vcpu->vcpu;
+ 	u64 esr = kvm_vcpu_get_esr(vcpu);
+ 
+-	/* The mode is required for the host to emulate some sysregs */
+-	*vcpu_cpsr(host_vcpu) = pvm_host_pstate(*vcpu_cpsr(vcpu));
+-
+ 	/* r0 as transfer register between the guest and the host. */
+ 	if (pvm_sys64_is_write(esr)) {
+ 		int rt = kvm_vcpu_sys_get_rt(vcpu);
+@@ -407,7 +396,6 @@ static void handle_pvm_exit_dabt(struct pkvm_hyp_vcpu *hyp_vcpu)
+ 		vcpu_set_reg(host_vcpu, 0, rt_val);
+ 	}
+ 
+-	*vcpu_cpsr(host_vcpu) = pvm_host_pstate(*vcpu_cpsr(vcpu));
+ 	host_vcpu->arch.fault.far_el2 = vcpu->arch.fault.far_el2 & GENMASK(11, 0);
+ 	host_vcpu->arch.fault.hpfar_el2 = vcpu->arch.fault.hpfar_el2;
+ 	sctlr = __vcpu_sys_reg(vcpu, SCTLR_EL1) & (SCTLR_ELx_EE | SCTLR_EL1_E0E);
+@@ -466,7 +454,6 @@ static const hyp_entry_exit_handler_fn entry_hyp_pvm_handlers[] = {
+ 
+ static const hyp_entry_exit_handler_fn exit_hyp_pvm_handlers[] = {
+ 	[0 ... ESR_ELx_EC_MAX]		= NULL,
+-	[ESR_ELx_EC_WFx]		= handle_pvm_exit_wfx,
+ 	[ESR_ELx_EC_SYS64]		= handle_pvm_exit_sys64,
+ 	[ESR_ELx_EC_IABT_LOW]		= handle_pvm_exit_iabt,
+ 	[ESR_ELx_EC_DABT_LOW]		= handle_pvm_exit_dabt,
+@@ -773,6 +760,7 @@ static void sync_hyp_vcpu(struct pkvm_hyp_vcpu *hyp_vcpu, u32 exit_reason)
+ 			.esr_el2 = pvm_host_esr(hyp_vcpu->vcpu.arch.fault.esr_el2),
+ 			.disr_el1 = hyp_vcpu->vcpu.arch.fault.disr_el1,
+ 		};
++		*vcpu_cpsr(host_vcpu) = pvm_host_pstate(*vcpu_cpsr(&hyp_vcpu->vcpu));
+ 	} else {
+ 		/* Non-protected: the host gets the full fault. */
+ 		host_vcpu->arch.fault = hyp_vcpu->vcpu.arch.fault;
 -- 
 2.47.3
 
