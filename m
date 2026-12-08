@@ -2,87 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD61606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 08:14:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B05A2606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 08:15:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=216u8vID;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N89ZVzOK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F8OksLGQ;
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=28Rt6GAk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FgzHBr3CGXXFunONAlX2LZdZqiq8H016daPE9+2AD3Y=; b=216u8vID8pE1MGcbunTv+PNdV9
-	5+hCKZ36i9lspSCbHAt+2IAaqMCxjgsG3nm3+ee7kh0PS46Ky0wIemd9wFE4LwN2sFH0OSnd+1J+z
-	6Ww5Cuxkwvb5l78Nv5Mpkm8FzR6wgum9oGpIWTbu8FYh+cYg9O9PM4dxRak7wucRgPkc86Ia5cXac
-	kY+e4xP0pcYAQuAIHwt36CQVNjAbDrYRQMwKCUISAtocgLANq1wg5ALAjrP4rNeAgk8su3olrNMsE
-	bX06WR2aNragiDjvTWVpjsNfHPlfPcCJNHzXG0GbwSuCTOs4lmjd5TEOSSxMOTALBXbcHX4jfZYzf
-	vhbsI2tw==;
+	bh=QiuPe0+jEp50wytqFLpkQ1Wzvo7NVBA7XAODDEXBsDE=; b=F8OksLGQ0UJ9FzS11ZmgYOI9gl
+	XtmLAeNZvfcq/c8U8131ahwpB4/OidX1E2NzX70z5vSJZZ/tEwKLNIY9pXxoYJnuvYVCUTsS+HJ8e
+	X3so5Pw+pBtP83IAqX39MD16+b+3YYRPslxl/LD1Zr3YWXBRgoXtORLOJdsFqojVAMz+Gv97lgFKT
+	gPDeFKMih3dEByQeVoPgyLpu//Wy1gjJol7yfqOZH9bIwJ/FFbI33uK5RYCgQTIrcpvA+mIprbekw
+	c30nLHR4IyMAN3D73zDOoYeOUi6o9HZpUq6AMAffuRPmXE+E592Ngvlx2hf/+HCDMuI48BD1fpSIQ
+	gaH1eqsw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaqKi-00000008SMM-3RmU;
-	Tue, 08 Dec 2026 08:13:56 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xaqLx-00000008Sbs-2EOX;
+	Tue, 08 Dec 2026 08:15:13 +0000
+Received: from canpmsgout12.his.huawei.com ([113.46.200.227])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaqKh-00000008SMG-3gyW
+	id 1xaqLs-00000008SZ6-3Km4
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 08:13:55 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 67E9343C3F;
-	Tue,  8 Dec 2026 08:13:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48CA61F0092B;
-	Tue,  8 Dec 2026 08:13:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796717635;
-	bh=FgzHBr3CGXXFunONAlX2LZdZqiq8H016daPE9+2AD3Y=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=N89ZVzOKpXGuDO6rCktmULaRFgOEPDH2fLD4qtOMhD4ENwgfSAEU08q6WSR/tKUOQ
-	 4ahLA8cIjmcg6ivDf61AoLD3dqLSur3dGNg4Yq1xG6e4hDR34mp7Ga5rl4PUsRSlTu
-	 fp//EFqueTxyztepVV72GCnyx+KDw3cF1VAEnmtg5QrLoD/CO7aiXmNr/DrN0PH2o7
-	 qoQkS3QE20Vb/TD2+GTvPGmF7g9gFEjKZeiZ/QdM+4Qn6urpXRKxI2xoCsvzzken6E
-	 2Qsv/TDJbUhZl0rVJM2Imh330HdX7vbkBktRQf0FLiSBor82ZqTHoKw7e4nX+0OGLu
-	 ZQh/pSQZF5sWA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xaqKe-00000008Y31-3vEP;
-	Tue, 08 Dec 2026 08:13:53 +0000
-Date: Tue, 08 Dec 2026 08:13:52 +0000
-Message-ID: <86bj6ww5of.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Minhang Zhang <sesame_h@qq.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Christoffer Dall <christoffer.dall@linaro.org>,
-	James Morse <james.morse@arm.com>,
-	Ben Horgan <ben.horgan@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	Minhang Zhang <zhangminhang@kylinos.cn>
-Subject: Re: [PATCH v2 0/3] KVM: arm64: Fix RAS trapping, DISR state and MTE_frac validation
-In-Reply-To: <tencent_1EE9D143682071CF561664BC2FB95E0DFA08@qq.com>
-References: <CA+EHjTxa8D_iBj1+zPdkUgMioKTdnmoVis8bzrf6_kP=Y+xjiw@mail.gmail.com>
-	<tencent_1EE9D143682071CF561664BC2FB95E0DFA08@qq.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	Tue, 08 Dec 2026 08:15:11 +0000
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=QiuPe0+jEp50wytqFLpkQ1Wzvo7NVBA7XAODDEXBsDE=;
+	b=28Rt6GAk4IyD3cylVzcG7+uq3i4cGGJ12NwCVOQy/hZJVAl46+vSYjechT+1tSTD7j4/T8R8t
+	/vFDRDWbDvyptp8awmnGFruxfQJDpoLqz1w4cL/C7vbRBBoRO9+SWi7rBUZct7KjGB02YeD86WO
+	IJdgNo5ha0WFlwWb48r5lPw=
+Received: from mail.maildlp.com (unknown [172.19.163.214])
+	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jkBZf3wYKznTvf;
+	Tue,  8 Dec 2026 16:14:18 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 12B3C4056C;
+	Tue,  8 Dec 2026 16:15:00 +0800 (CST)
+Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
+ 2026 16:14:59 +0800
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+To: <james.morse@arm.com>, <ben.horgan@arm.com>, <reinette.chatre@intel.com>,
+	<fenghuay@nvidia.com>, <jic23@kernel.org>, <tan.shaopeng@jp.fujitsu.com>,
+	<zengheng4@huawei.com>, <gshan@redhat.com>,
+	<linux-arm-kernel@lists.infradead.org>
+CC: <ruanjinjie@huawei.com>
+Subject: [PATCH v5 RESEND 0/3] arm_mpam: resctrl: Fix several CDP bugs
+Date: Tue, 8 Dec 2026 16:15:03 +0800
+Message-ID: <20261208081506.3995558-1-ruanjinjie@huawei.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: sesame_h@qq.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, christoffer.dall@linaro.org, james.morse@arm.com, ben.horgan@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, zhangminhang@kylinos.cn
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261208_001509_505452_F0507B50 
+X-CRM114-Status: UNSURE (   6.86  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,47 +77,41 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 08 Dec 2026 01:09:01 +0000,
-Minhang Zhang <sesame_h@qq.com> wrote:
-> 
-> From: Minhang Zhang <zhangminhang@kylinos.cn>
-> 
-> This series fixes RAS trapping, virtual deferred SError state switching,
-> and MTE_frac validation in arm64 KVM.
+Fix several mpam CDP bugs found by testing and AI review.
 
-FWIW:
+Changes in v5 resend:
+- Remove Cc stable for cdp only patch. (Ben)
+- v5: https://lore.kernel.org/all/20261118113532.638039-1-ruanjinjie@huawei.com/
 
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/process/maintainer-kvm-arm64.rst?id=292ac9b693fa0ccb541abb54c60a8507507ce364#n75
+Changes in v5:
+- Add Reviewed-by.
+- Rmove alloc_capable check when switch cdp.
+- Remove the unnecessary stable version.
+- Simplfify the commit message.
+- v4: https://lore.kernel.org/all/?q=arm_mpam%3A+resctrl%3A+Fix+several+CDP+bugs
 
-Please fix your email setup, preferably using 'git send-email" rather
-than gmail, as there is no usable threading in this series:
+Changes in v4:
+- Only enable CDP on a resource that supports it (Ben)
+- Limit num_rmids to the CLOSIDs in use with a simplified fix (Ben)
+- v3: https://lore.kernel.org/all/20261106081923.2333070-1-ruanjinjie@huawei.com/
 
- From: Minhang Zhang <sesame_h@qq.com>
- Subject: [PATCH v2 0/3] KVM: arm64: Fix RAS trapping, DISR state and MTE_frac validation
- Message-ID: <tencent_1EE9D143682071CF561664BC2FB95E0DFA08@qq.com>
- References: <CA+EHjTxa8D_iBj1+zPdkUgMioKTdnmoVis8bzrf6_kP=Y+xjiw@mail.gmail.com>
+Jinjie Ruan (3):
+  arm_mpam: resctrl: Leave CDP off when there are too few PARTIDs
+  arm_mpam: resctrl: Only enable CDP on a resource that supports it
+  arm_mpam: resctrl: Limit num_rmids to the CLOSIDs in use
 
- From: Minhang Zhang <sesame_h@qq.com>
- Subject: [PATCH v2 1/3] KVM: arm64: Trap RAS error records whenever the host has RAS
- Message-ID: <tencent_04B8CFA4167BBC14B9730D44E96743202008@qq.com>
- References: <CA+EHjTxa8D_iBj1+zPdkUgMioKTdnmoVis8bzrf6_kP=Y+xjiw@mail.gmail.com>
-
-If your email infrastructure doesn't allow you do to the right thing,
-please switch to b4:
-
-https://b4.docs.kernel.org/en/latest/contributor/send.html
-
-Thanks,
-
-	M.
+ drivers/resctrl/mpam_resctrl.c | 39 ++++++++++++++++++++--------------
+ 1 file changed, 23 insertions(+), 16 deletions(-)
 
 -- 
-Without deviation from the norm, progress is not possible.
+2.34.1
+
 
