@@ -2,111 +2,141 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF2FE606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 15:48:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D702606A68D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 16:03:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WYqErULS;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzFrU0PB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oPyc0dfD;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=YKeZv5vl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=h0BxDeQCHAm5Ml8B6pOWNWdlbiZUxjJC0LTsQ4le+1A=; b=WYqErULS+hPgCUwfayg2wETDS0
-	Fz681qfEqN4S+do5L4tEzJ0VqyajxaXNQ1jvq65lh8lhK41+5+OzXW6LRvwYz2w1QGaJBNQhdNJdp
-	rUGSFYTtld+o4ll4sIU3laMFiUIgngoPUKyo+Wh3QlVkxkEfjWZgBJNiSJcixinH9hujRtdW57+/p
-	WqOqvVkg6nvagKWCl+AOGR/NbomCBASv9OdC7MtD+HNdmJ/CoaTFtGZnjJ3WJ/Ktdn1RwYJcgnejC
-	ffv1qEDdVGTWHo2TUgTgQprZcYxdzcMM1JzNkk00wM2iACAp+IkO26CR9rwO45loJlOc/CcOM4hYG
-	GKOoE6dQ==;
+	bh=Cj4Qipwdvz6aGwNXi3ENxRsleqIsoSjkwSQrtsvUgvk=; b=oPyc0dfDk9zgFqs/oM2ZVY9Tyr
+	TpyT5rkWZKWutUGiL7QCWK++j2ucd8cBZagIDD1I3kcJ2e52niAuKY124lRJTRoZ8KLGOfnKMDuZ4
+	SAcy4fsOrKMfB3jEl1AQ6SbvbvS52wXNi+BAdNaJuYsPoAJKsO36YkdyywcLX6CJq0MHH6h4FuefG
+	7e14zmIVWq7runCXuVJJPUMK6CtWN0SOJHMerDfVBeyfVRweJnmsT5/+VcTI6MdpBMUW3N0m9oNUX
+	sMJmuGs/f5eNzLwgCdTHGzSr4bjkZRlD+6PuP1VjSdavIt+Hpk3BMHhHWY3w9zIn/TecDhhH5C3pa
+	QJla9cPQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaxQ8-00000009UVY-0kQd;
-	Tue, 08 Dec 2026 15:48:00 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xaxed-00000009X1e-2m6M;
+	Tue, 08 Dec 2026 16:03:01 +0000
+Received: from mail-swedencentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c202::7] helo=GVXPR05CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaxQ4-00000009UQh-10vq;
-	Tue, 08 Dec 2026 15:47:58 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 005E041985;
-	Tue,  8 Dec 2026 15:47:56 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796744875;
-	b=ZtGkzDN5Ls+8Or2Eo4g4c0OsYFnmquM1JpVWVO7g3EiPpc6oNpSVlRSxRs9YceFF1R2x
-	 BOmvvoQrPDwpznLLKzJ/pa1nQqOnXA5kwRMzVbH/63C4jPdP6az4YIk573xHy8SsQSdLS
-	 XxWrLiFR4bseIcy7r/nRT4q+vMBzYAbeHGbWzL8+fw06hwPfb7w+/3Xj+SJXgeXwBtQt1
-	 dd1bxFX8X0yoBT9pP0C6Jg2XslGjGJJ9Dakl0wxprfkKVfFZIlXBa1FZyXeckuQ9bbTsJ
-	 P3B289hhWNeRq+2v+75dHC6ElzRewMDvAFBeX5NvCUMGGr22emwt16UvDuXQ6Yh4qeQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796744875;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=h0BxDeQCHAm5Ml8B6pOWNWdlbiZUxjJC0LTsQ4le+1A=;
-	b=XjTzQUO3+YxA2iHawWtVmMKn9luyTAzm+lkb5l/qkmz6KP3lX6pVIEyAZJdnGXY5RYrw
-	 No2a7LNwJvpTeMNDJMatum2aeBbkN2GnHrUwdEJnbrjZpjfOkH4XHj5mwYyfmuXBPtvuI
-	 DfLpfH/z8OrDMCmHT0ceHcR7RZMwR2LpttYhaoI4fz9bGRfKTMy7lFYAdoU+XQZgcqqfK
-	 9m9Lxqifd53n9rLnFJKEg3NC4b06NZyQx5nu/USnP91AKhTlaHxdREvpQLOezhXfMhTPp
-	 dtkvy8gaeyKzy8MX2N1lN+ltOBJlqdadGX1oD4EJ6KlZUp8mbQM96qwsADCjYpUWP+A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 385F41F0092B;
-	Tue,  8 Dec 2026 15:47:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796744875;
-	bh=h0BxDeQCHAm5Ml8B6pOWNWdlbiZUxjJC0LTsQ4le+1A=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=kzFrU0PBAx4GqMnpY4Ip+Qh4BdMMkSP0icJI6QV6bCoUYlBG9WvPAxUgb3f90Q8F+
-	 Tjusu7tT9g41UGnrmKGElyiV9WGygRcXxu0TCjThhWMeRVvkW7aq9puVUdkrpXH4Jg
-	 f2Pi5mmuipS/PNgjYs5y+Q6zTbOTq0HNBMc2Of9Lo6t/GYYgsdDeZLOQdMwv5qif+p
-	 qKmCA1DMpgZr+gZk9daZzQ1IFGyeqz34rawlyVZRh3X10Gx2IpanrMXZdVC7rJHL0V
-	 b9g+5bIlO4IvdYbVdTpI49Mfrj9OlZ7gtOk2Utyn0zXd2p4b4E+FBIm9T6UFh8zV2a
-	 xt6XITSqDRtJA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C0871513BF;
-	Tue,  8 Dec 2026 15:47:54 +0000 (UTC)
-From: Ricardo Pardini via B4 Relay <devnull+ricardo.pardini.net@kernel.org>
-Subject: [PATCH v2 0/4] arm64: dts: rockchip: Add Mixtile Blade 3
-Date: Tue, 08 Dec 2026 16:47:49 +0100
-Message-Id: <20261208-rk3588-mixtile-blade3-v2-0-be24817106e1@pardini.net>
+	id 1xaxeZ-00000009X1E-0pK4
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 08 Dec 2026 16:02:57 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=epzeRAT2RHA86HbVJPqGw33AgAuxqzxncO4q5ygkOs/yadMtDGDxZ7GwkDz4FpK4Eokf4FwOM72cqKwsIrXzY4ujICGfbMINhmuIzXMPet8gZGUQu7cVfOtfchB2iCs9rVmasXKku+nDxYgyiPK5fZhBSP3ITX+IZ0r5t3auX9KUv20dZKhT1gvCO6CZVhcXKaTLvYDZUwDuAI0fGOPjsL8bHLORhW48S6NXacCJiEK2OVanoJs2kulrhtlZwaRHR4yzr8k98IhSs9cZbP8vWmZBR5vosGJmfF/eb22UCh4saj2U4vjeSRpBNNb2Y6xOBAvy0bpGzAjFJ1/NjOqakg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Cj4Qipwdvz6aGwNXi3ENxRsleqIsoSjkwSQrtsvUgvk=;
+ b=FuJujOpBxBA87+YkG8LOFHtW8HoBu1PUNVclszwdkF5BUkoyvVmiH3bordsXIRPFvJjSsI1TiQ43d27GJpSnAnfcJzkat4QkRuMe7utQ5lYRh724KQZ/J64A/xzkQ3X9tizCFNp0A/6tKjBlP1TOyLKeI3hIchXceKixQhiAm0+7nJ8EJMeFAQ4rTTDsdCKZ8vS5ojpPEVoeXUp32fewfu2dam0Ifcrbnp8vyM9ndL6c93oVmv8+Eu0pKYpfvqzsZXJ/wdu4f84kmfd8SqG4MrKsWQF5Q7KD8JLPT4kOIMRMVNQQ0vRumKi22vBygMoXOR7pBPA5yL9Vv3dCvsuNrw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Cj4Qipwdvz6aGwNXi3ENxRsleqIsoSjkwSQrtsvUgvk=;
+ b=YKeZv5vlS5p+9fE0hICu/eJQvVncVMwE0L7VTaEMUXcodSQWrCqmwzd3QRpyty+bUDiKrBQGEc1hWnPVWmMilYUbEuo+eHkLRY7Fi6YMmHB+0SSPG0o+1bfDShUijYZTFm2y7txFtUyoHlXtG/pHWcBWKXmc2Q5CZFgzHhrAvyhIrQ8pxnGrY8KMd8/+CSK510nBV9kr5+kW/CDq6CpQg3iwdipxDpSDEb3MUu2giXYlcOQOrlUa2zOCZ7KpZtdplHsVs7fXc7vn5+j85OhV66YPxpEFFlfP/CnpMDCPpajpazP6p+fwrArqtczYGNd4sQX0xpi8fyx1KGJTMxo6IA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PAWPR04MB10008.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec
+ 2026 16:02:46 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 16:02:45 +0000
+Date: Tue, 8 Dec 2026 10:02:35 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Nas Chung <nas.chung@chipsnmedia.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>, linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	Fabio Estevam <festevam@gmail.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Ming Qian <ming.qian@oss.nxp.com>,
+	Marek Vasut <marek.vasut@mailbox.org>,
+	Jackson Lee <jackson.lee@chipsnmedia.com>,
+	lafley.kim@chipsnmedia.com
+Subject: Re: [PATCH v9 03/11] media: chips-media: wave6: Add Wave6 core driver
+Message-ID: <axgqGxHgdHtqtTYW@SMW015318>
+References: <cover.1796632836.git.nas.chung@chipsnmedia.com>
+ <444b6643ebb9e086be6a0d78ee3f22e614363aa5.1796632836.git.nas.chung@chipsnmedia.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <444b6643ebb9e086be6a0d78ee3f22e614363aa5.1796632836.git.nas.chung@chipsnmedia.com>
+X-ClientProxiedBy: CPBP307CA0010.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:1::9)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAKUmGGsC/3WNyw6CMBBFf4V0bU0fgIMr/8OwoGWQUSykrQRD+
- Hd5rF2e5N5zZhbQEwZ2TWbmcaRAvVtBnRJm28o9kFO9MlNC5VIq4P6lMwD+pilSh9x0VY2aQyp
- Aa9sYMJat38FjQ9PuvZcHh495oo2bbFu0FGLvv3t4lNvuaCiR/2mMkgueFpjhRTe6yOE2VL4mR
- 2eHkZXLsvwAguE1Fc4AAAA=
-X-Change-ID: 20261128-rk3588-mixtile-blade3-840833cfb8bc
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- Ricardo Pardini <ricardo@pardini.net>, 
- Kevin Zhuang <kevin.zhuang@focalcrest.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4163;
- i=ricardo@pardini.net; h=from:subject:message-id;
- bh=YvHp3zlZs64jpADez99fPoBk9wvkBfOrPsofPXfCIak=;
- b=owEBbQGS/pANAwAKATteP+Oex+3pAcsmYgBrGCan3UzcPjytt5rBd7aWJY25PyxU/XMyYeC5+
- dY2B1er4y+JATMEAAEKAB0WIQSsGCMM9q/qytxIiJM7Xj/jnsft6QUCaxgmpwAKCRA7Xj/jnsft
- 6W5DCACsfZ7s37Xr+j0EBdcJhSdgpWrIBecnezIH4C3Ey6WMKRR7QYSMqY9og4tEGBPhBWpVuPi
- piS9mEwODrBQSAjBRu+yLaXPZrf0k9E6TNt6z1Oax8I/RludPFlLTzS29E9GxBKQordcmNqcpPI
- tAKr1D7z8vfWuo9ARIHAR6ynil7Qw+B3asfaYGv4DoCBXHx+iU/mWUrGOVJv7wGXd1FEByiIA9J
- vW/RGI4kAULrVsktNTwrwyJUpdFbm2oefSdWjDrSqt4YPuZ9YH9qI8qxb76zM42qZpsZxWYrydi
- l1LgxNfLn/zbp9cFM3tPplF0V9ysqdz3mhT2lrIGhWcuRrrf
-X-Developer-Key: i=ricardo@pardini.net; a=openpgp;
- fpr=AC18230CF6AFEACADC4888933B5E3FE39EC7EDE9
-X-Endpoint-Received: by B4 Relay for ricardo@pardini.net/default with
- auth_id=588
-X-Original-From: Ricardo Pardini <ricardo@pardini.net>
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PAWPR04MB10008:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: a4b24521-d397-4f50-be2e-a8d9f9e77b4c
+request-id: a7ccfecd-7888-4dce-9f5f-08df5544b291
+X-MS-Office365-Filtering-Correlation-Id: a7ccfecd-7888-4dce-9f5f-08df5544b291
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|19092799006|376014|7416014|18002099003|22082099003|261028144727099003|56012099006|261021135927099003|261026140227099003|261022105027099003|10067099003|261009223027099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info: z8i89WPKwRYYU2+HN2bcog3p/KE6oIqRerDLmDPyhP0e49cOykl5gGUWDO+IEJDmJsAkDawU2bQTJ+sDXMKBP8a1z5NAJb2OA4+xMvTqF1o3X3136SnoQoO8+6ok2dZFVlcii5IZJBf8SDrZ+fc67Lj8HSehvnLFVHbgPYBZO5WWagqvO/eqydBalM9s1vAGLDq+CmTFzNAwhiW6BQ8bjGp5JjMs1GjAJOZ+01fDBJKT62B/nbSKkhUrn99mVCB5YvVJXLiSOo4me/pmYI21kVIyiOSDSO52rugCkgUK/sRaqftDl6bGiEQqxn3rmlNDfBchHe2Oj63kB8V9Aw/UBhnAZrQqbdlWW7IMaRYG4jeESZ2jVDlcEhoxHCwv565NEJFotSUQZD+l1epmOXnDIO0xx+E94ILSqywBWJlQZGvgbb3gbXeSFd+fTuhVvJnVyQ2NFQ95VoMHR0XM3fQrP6fDzC42F8EVHx8QpL4CXfOid4EYR/Tp0pFuFcFPaiTJrsv0m/sCUOuc1VTULz9gg3Kd0rSnIAy5BW/+jgr6O8xW8Dpshype5x+0iRMAqngMhvjYujDaE7YSoKriaTOzKwahSeHMoKvlTxLhLPbR6F56D6X1WFwkuN1oYJVrPLEoH50gCfpbIPgRTYVBqYV/AbgqITZwngN6ZG2Yq+Vn78c=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(19092799006)(376014)(7416014)(18002099003)(22082099003)(261028144727099003)(56012099006)(261021135927099003)(261026140227099003)(261022105027099003)(10067099003)(261009223027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?fUYX5Uf53Wkv3tlM4mKITt7iBeBx82+9/CN1rwM5QoFivEcJdkNNlqOKcU/X?=
+ =?us-ascii?Q?k2EaMmMYsaNvpwD7Gx2Esm8izJE6R9tWZ/Lt9/RMPky5vlpxdn5vJhhQIlvn?=
+ =?us-ascii?Q?ce8PbivduEPkk4Oe4G8NxbEtK2XL0BQ/L6VzlmLCSG9FjCe94CSn3z4NOym+?=
+ =?us-ascii?Q?D9rJ4W176lalr38hbLDZgmO8JPkBcGXVSi03UuDST147by8Mxz4kcClODnH1?=
+ =?us-ascii?Q?NNFOykSE0I6YInDm8ioeljRJXJ53KmsT3IRgEdGTU+/qa+xSY5q+dVgR/VMB?=
+ =?us-ascii?Q?ZTgn73UsGWaui65LiLb43QFJvcczuY93eM4sbFyObbZOf2ZY01l2FV+wTubu?=
+ =?us-ascii?Q?VCRL9+KkYaqhPxJfvl48dBdLmUAossX1aLiSde/ylSRCnByE+eDRB1AhRnFY?=
+ =?us-ascii?Q?NJgNHUVTDFD6PmEzoodBiglm7LJ3bVCyM+gW+FtazHwrV7q6mnDkdJNtdx0M?=
+ =?us-ascii?Q?oIfFiiBvaDJyoHz4iMi5ecD94Jr74g32l2VmANgGF/M5Qnm8xmd3tC0whxyx?=
+ =?us-ascii?Q?dcrWF+gcIINbyqwfDyYPe3JnHviNAA3AShk39Lr6DBUh7ujDDw7hqmBVk99W?=
+ =?us-ascii?Q?fJ/KUNvai7T7TRR4T52Tfth9Le6ifj2FSmqvsweE0EQ109y0wRFaVyPSYdez?=
+ =?us-ascii?Q?JERKUoHmiC5pEcV39HrZ1mVaum0OXM2Kt0PPu7e4WmDWyhr6c8XFlFZOc+Z8?=
+ =?us-ascii?Q?JENIy3xrzvVdSHWMDXZuW08lcjfIt8RU0IxpHKOYQrH7jqWERUMyMxTjAukw?=
+ =?us-ascii?Q?VaqlCqqnejRMjJ+Y7Rb8VyeoHoniyw/BpSYgjSUlF920e2bj49+9YxD1of0p?=
+ =?us-ascii?Q?uQQT0BW/9fZhIjt8S2Fh9DLYPXXoaDtKI5iRVtB+WZIJAACH0DbXBTPspV2N?=
+ =?us-ascii?Q?EXdUji8D8qOBDp5gi4uhlKvcBo2XYELLSF7MGN1NFViUUx+TWXqdK0Gb2mTx?=
+ =?us-ascii?Q?LzaWoMtYyDN/xZLC4eqmiQQVhnLFTpRpi13fyf1TRLFRGfhLSmFO2bgojoTZ?=
+ =?us-ascii?Q?BvOiie0hQsdCbCtbn1BbCs86yBZYnyrgoJVomg0a6szYdAX1PryvT2JKAK4I?=
+ =?us-ascii?Q?PcoqvaFNWLHsvjEmuOczGddL8P7EMl2pv81PSSMfb+fyalB/gLtb2vLs8c8K?=
+ =?us-ascii?Q?/7SCElM9eEmwEql/nD+as4VgxDmobd2dVpV50WFXvRbVUR5+QHrkoWflgQnk?=
+ =?us-ascii?Q?pUYBXynOIlPTARzk9JKcll1RK65dwUg+2NCp0TM6aY9JLlzPgje/Lw+t/g/F?=
+ =?us-ascii?Q?3FAdJV+EqZSJyhggGwjQVbh9doKHnROe17ZcB7qnLX266rtRyA3EcvXuU0xc?=
+ =?us-ascii?Q?oM7V/4y/uwIOyZt8FT+JlY9oSd0HpCKyP9cARhfceM1ID2DFiiP11yX2Ymnz?=
+ =?us-ascii?Q?B3FgRgX+RdcGJ+Kyn4YQ2cNzf7E0ffoxg7LNFM5MXp23O/zKSm8P6x/+JaK3?=
+ =?us-ascii?Q?HIYX1rH+mWv60d13OgczX6DPR6ZpnJAJn9JTIISj+ClMhDoiD1Jzg2T3CH2C?=
+ =?us-ascii?Q?FNTV8qAZ/diiIh2f5dV0/UzFPR/P5Jbk+jsO0qm3OE+929rUAoV6wzlfk7Rq?=
+ =?us-ascii?Q?PyxbyTpLjm/s1FaDiCAEXqVAIknzfN5O1C0iXQkqCjm1x618ODSgXszZvlDa?=
+ =?us-ascii?Q?B06pIcP7zEbXyB9oTqa5eID4athoH/Vh4thEvCrDhIvp1New0kkqDAKR43yV?=
+ =?us-ascii?Q?cBeyq65eGYX0zjBmNMNOfkDIl4WthQ7/FEl5Vu1f9bSxogRe58BUT7Ar3TXL?=
+ =?us-ascii?Q?1dtISIzcnvYOno0n0rMJK1xOpKUaq+PPSWdFqDX25Et7wY4hATi6?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a7ccfecd-7888-4dce-9f5f-08df5544b291
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 16:02:45.4201
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 22LJpsQKNBM39ahHFse2a+8eTOo4DDNgd5iR9UTpLSUFhEwODapQnTm0pR+13TDrqJ9g+SdV9u9ctdA37kePQ3wNg30EI7KrRuEDlLhM/mebIWf/5tgPaoLilY/Z5CvL
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR04MB10008
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261208_080256_258025_691BFBCD 
+X-CRM114-Status: GOOD (  17.68  )
+X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,100 +146,155 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: ricardo@pardini.net
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds support for the Mixtile Blade 3, a single board
-computer based on the Rockchip RK3588. It's notable as it has
-two FUSB302, and a U.2 edge connector that, with a breakout board,
-allows for PCIe endpoint mode.
+On Tue, Dec 08, 2026 at 09:43:15AM +0900, Nas Chung wrote:
+> Add the core driver for the Chips&Media Wave6 video codec IP.
+>
+> The hardware contains one control register region and four interface
+> register regions for a shared video processing engine. The core driver
+> handles the interface register regions, each with its own MMIO range
+> and interrupt, while relying on the control driver for firmware loading
+> and shared resource management.
+>
+> It configures the V4L2 mem2mem devices and communicates with the Wave6
+> hardware to perform video processing tasks.
+>
+> Tested-by: Ming Qian <ming.qian@oss.nxp.com>
+> Tested-by: Marek Vasut <marek.vasut@mailbox.org>
+> Signed-off-by: Nas Chung <nas.chung@chipsnmedia.com>
+> ---
+...
+> +
+> +static int wave6_vpu_core_probe(struct platform_device *pdev)
+> +{
+> +	const struct wave6_vpu_resource *res;
+> +	struct vpu_core_device *core;
+> +	int ret;
+> +
+> +	res = dev_get_platdata(&pdev->dev);
+> +	if (!res)
+> +		return -ENODEV;
+> +
+> +	dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
+> +
+> +	core = devm_kzalloc(&pdev->dev, sizeof(*core), GFP_KERNEL);
+> +	if (!core)
+> +		return -ENOMEM;
+> +
+> +	ret = devm_mutex_init(&pdev->dev, &core->dev_lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_mutex_init(&pdev->dev, &core->hw_lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	spin_lock_init(&core->inst_lock);
+> +	INIT_LIST_HEAD(&core->instances);
+> +	dev_set_drvdata(&pdev->dev, core);
+> +	core->dev = &pdev->dev;
+> +	core->res = res;
+> +
+> +	core->vpu = dev_get_drvdata(pdev->dev.parent);
 
-The DT was Co-developed-by Kevin Zhuang (Focalcrest/Mixtile) and was
-checked against the public schematic [1].
+It is not good to get direct get parent's drvdata. Can you put vpu info
+into wave6_vpu_resource, so only one interface wave6_vpu_resource() between
+parent and children devices.
 
-dt-check-style --mode=strict is clean except where the existing
-rockchip DTs differ (pinctrl-names first, no blank line before status,
-RK860x and RK806 regulator ordering).
+> +
+> +	core->reg_base = devm_platform_ioremap_resource(pdev, 0);
+> +	if (IS_ERR(core->reg_base))
+> +		return PTR_ERR(core->reg_base);
+> +
+> +	ret = kfifo_init(&core->irq_fifo, core->irq_buffer,
+> +			 sizeof(core->irq_buffer));
+> +	if (ret)
+> +		return ret;
+> +
+> +	core->irq = platform_get_irq(pdev, 0);
+> +	if (core->irq < 0)
+> +		return core->irq;
+> +
+> +	ret = devm_request_threaded_irq(&pdev->dev, core->irq,
+> +					wave6_vpu_core_irq,
+> +					wave6_vpu_core_irq_thread,
+> +					0, "vpu_irq", core);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = v4l2_device_register(&pdev->dev, &core->v4l2_dev);
+> +	if (ret) {
+> +		dev_err(&pdev->dev, "failed to register v4l2_dev: %d\n", ret);
+> +		return ret;
+> +	}
+> +
+> +	ret = devm_add_action_or_reset(&pdev->dev, wave6_vpu_core_unregister_v4l2_dev, core);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = wave6_vpu_init_m2m_dev(core);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_add_action_or_reset(&pdev->dev, wave6_vpu_core_release_m2m_dev, core);
+> +	if (ret)
+> +		return ret;
+> +
+> +	core->temp_vbuf.size = ALIGN(W6_TEMPBUF_SIZE, 4096);
+> +	ret = wave6_vdi_alloc_dma(core->dev, &core->temp_vbuf);
+> +	if (ret) {
+> +		dev_err(&pdev->dev, "failed to allocate temp_vbuf: %d\n", ret);
+> +		return ret;
+> +	}
+> +
+> +	ret = devm_add_action_or_reset(&pdev->dev, wave6_vpu_core_free_temp_vbuf, core);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_pm_runtime_enable(&pdev->dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return 0;
+> +}
+> +
+> +static int wave6_vpu_core_runtime_suspend(struct device *dev)
+> +{
+> +	struct vpu_core_device *core = dev_get_drvdata(dev);
+> +
+> +	if (WARN_ON(!core))
+> +		return -ENODEV;
+> +
+> +	if (core->vpu_held) {
 
-The two RTL8125B NICs sit behind an ASM1182e PCIe switch on pcie2x1l0.
-The switch ports and the NICs are described as done in [2].
+why not check active_count? so needn't vpu_held
 
-vcc3v3_minipcie is always-on and boot-on, as a mini-PCIe Wi-Fi card
-(AX200) fails to link without it; mSATA (sata2) needs it too.
+> +		wave6_vpu_put(core->vpu, core->reg_base);
+> +		core->vpu_held = false;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
 
-The microSD slot uses broken-cd (polling) and no cd-gpios. The
-socket's card detect is a separate mechanical spring contact, and it's
-unreliable. The SDMMC_DET_L wiring itself is fine (GPIO0_A4, external
-100K pull-up, [1] page 24).
+...
+> +	W_AVC_ENC	= 0x03,
+> +	STD_UNKNOWN	= 0xFF
+> +};
+> +
+> +#define FW_VERSION_MAJOR_MASK	0xFF000000
+> +#define FW_VERSION_MINOR_MASK	0x00FF0000
+> +#define FW_VERSION_REL_MASK	0x0000FFFF
 
-USB-C1 is the board's power input (USB PD; 12V can also come in
-through the U.2 connector), so it is sink only. USB-C0 is dual role.
-Both ports have DP alt mode: dp0 goes to USB-C0 through usbdp_phy0 and
-dp1 to USB-C1 through usbdp_phy1, with the same graph as in [3]. With
-Sebastian Reichel's pending DWC3 glue [4], USBDP [5] and dw-dp [6]
-series, an Apple USB-C to HDMI adapter on USB-C0 gives 1080p60 in both
-orientations, with USB 3.0 on the adapter working too. A USB-C dock
-with PD pass-through on USB-C1 powers the board and gives 1080p60 and
-USB 3.0.
+use GEN_MASK
 
-Tested on the board with v7.4-rc5: it boots from NVMe (on a U.2 to M.2
-adapter) and eMMC, and both 2.5GbE ports, USB 3.0 and DP alt mode on
-both Type-C ports, HDMI output with audio, the fan, the GPU (Panfrost)
-and the NPU (Mesa Teflon) work.
-
-Patch 4 adds an overlay for a board-to-board PCIe link through the U.2
-breakout board, with one board in endpoint mode (tested Gen3 x2 with
-pci-epf-test). It sets vpcie3v3-supply on pcie-ep, which the endpoint
-binding accepts since Rob's [7], so the series is now based on
-linux-next (next-20261207).
-
-Cleanups, ordering and naming were done with Claude's help, based on
-review feedback on recent series.
-
-[1] https://damwold5pt25n.cloudfront.net/blade3/file/Schematic_Blade_3_v1.2.0.pdf
-[2] https://lore.kernel.org/all/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-0-91f1efefba0b@pardini.net/
-[3] https://lore.kernel.org/all/20261126-rockchip-usb-c-dp-altmode-v1-0-7991eb5bb426@collabora.com/
-[4] https://lore.kernel.org/all/20261114-b4-rockchip-dwc3-rockchip-glue-v19-0-b79fb5f4b42a@collabora.com/
-[5] https://lore.kernel.org/all/20261119-b4-rockchip-usbdp-cleanup-part3-v18-0-fb325e336494@collabora.com/
-[6] https://lore.kernel.org/all/20261114-synopsys-dw-dp-improvements-v12-0-d42d3dc5bdd4@collabora.com/
-[7] https://lore.kernel.org/all/20261109184948.477095-1-robh@kernel.org/
-
----
-Changes in v2:
-- Patch 3: drop mmc-hs200-1_8v from &sdhci, it is redundant (Shawn Lin)
-- Patch 3: start the pcie2x1l0 root port's bus-range at its secondary
-  bus, 0x21 (Sashiko)
-- Rebase onto next-20261207, which has the endpoint binding fix [7], so
-  CHECK_DTBS is clean for the overlay too
-- Link to v1: https://patch.msgid.link/20261206-rk3588-mixtile-blade3-v1-0-49e5e73f3968@pardini.net
-
----
-Ricardo Pardini (4):
-      dt-bindings: vendor-prefixes: Add Mixtile
-      dt-bindings: arm: rockchip: Add Mixtile Blade 3
-      arm64: dts: rockchip: Add Mixtile Blade 3
-      arm64: dts: rockchip: Add Mixtile Blade 3 U.2 PCIe endpoint overlay
-
- .../devicetree/bindings/arm/rockchip.yaml          |    5 +
- .../devicetree/bindings/vendor-prefixes.yaml       |    2 +
- arch/arm64/boot/dts/rockchip/Makefile              |    6 +
- .../rockchip/rk3588-mixtile-blade3-u2-pcie-ep.dtso |   56 +
- .../boot/dts/rockchip/rk3588-mixtile-blade3.dts    | 1318 ++++++++++++++++++++
- 5 files changed, 1387 insertions(+)
----
-base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
-change-id: 20261128-rk3588-mixtile-blade3-840833cfb8bc
-
-Best regards,
---  
-Ricardo Pardini <ricardo@pardini.net>
-
+Frank
 
 
