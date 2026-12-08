@@ -2,56 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4286C606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E623F606A33B
 	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 19:32:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cIOwVCvf;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=gbXCbVwb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=puOdhW2c;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=DiI9QxPG;
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=FSE3TEU+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=acAs9/SQ1Yv5CmVC3Wx8W3hZfk9+iiiVIVdL5p8xhkY=; b=cIOwVCvfdHjtB/
-	gxV9RfMgglMGxOU0DM/uHoREKQz4dIEUlTR8rBNiryhQx6Xy5NZa3KBJu50L2xoJ5WrolqfGKDsaT
-	u0AZcduj8DKqnS0N0RIp5Y877d3r2tTWhG9dH2iq6SQMKoUNhEOOSoC1cx7mILA+EK2SsDZJdy5uL
-	wuR+p9crRbjOEKQImu4XyvOTAs37tq4SBu4ZuiZVEZ9VbMoY0LN/NOIXY/9oUUutLRoa+V3MydOzT
-	Af56GDPjp403FydqHx98EElLhW6MVyCCFeZpEMDP8xQw5Av45/eID/Gy5kbEF/N8PfINBiWK6eZzZ
-	LS6IjiQmrav7gtOAhILw==;
+	List-Owner; bh=+Jq2A0NnQEwVE/jTfpO1M0vsCQtPBhWy3vC8T9/2poE=; b=puOdhW2caF/auI
+	6xAjnuKsmtfV0l4pB/aoORe50b3PZh0MOdNQg3RwH1seudgrhWESAslKF5z4yatc0By97LO6dYGon
+	S0aCn5qsW1aJA2UMPmsBm5B589JoxIWE6z8QDhPGml8mHKqlm+L7r52eDgObKC5T20P3UdzPJTA9n
+	4LOp9J0FgiVAsc5pTMLY5zYb4kzuhAF+4sbGBx/KpcXRWsAK0SaSh5rFbwthuCI5D+sEGih5Hof4S
+	Pyni2bxtBnzpLm/pdUvX7pvT9K6l1kso9HYnDS2jBTDmNmkOWRQp1zBIWVKusvg4aiqBOOY1qk8kQ
+	tX5k92PyG5BjuFe3Z/ag==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb0vM-0000000A9BI-25iQ;
-	Tue, 08 Dec 2026 19:32:28 +0000
-Received: from fanzine2.igalia.com ([213.97.179.56])
+	id 1xb0vO-0000000A9Eu-33zR;
+	Tue, 08 Dec 2026 19:32:30 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb0v1-0000000A8z4-0ckt
+	id 1xb0vD-0000000A95x-1xQq
+	for linux-arm-kernel@bombadil.infradead.org;
+	Tue, 08 Dec 2026 19:32:19 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
+	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Sender:Reply-To:Content-ID:Content-Description;
+	bh=+Jq2A0NnQEwVE/jTfpO1M0vsCQtPBhWy3vC8T9/2poE=; b=DiI9QxPGGl6wPNBlzLfF2BEhZR
+	tDh1dhC0iAyE2q0Zrd5E3iSe0jqc5k90WWH/8cgJLnmQoYzvXuC+ngg5+dQtQHLeHdrqd1lbSVqTw
+	ZqdOx8/RofR19WmZ1oECiSP+5T+0o6qSAYFq9KetxLXWA8TpYLSxFTI5qehoqy1qg+r5xbfMAwnVi
+	/4B8BzvcLyKQFkdXwh35DHRcxw04qiCEkFbg64V8eWBU9d1sOhPnmzf+ufxF4UVD8uBY4A6phLPOc
+	m5YoguxLeZ6v5ih00VbiASj0jfEjmkS7Aa2z/dqifu22uXKK2FGzgE0YQRfzsnIj7TQD4sfWnfOKc
+	3wA8IXxg==;
+Received: from fanzine2.igalia.com ([213.97.179.56])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xb0vA-000000007y9-0okf
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 19:32:12 +0000
+	Tue, 08 Dec 2026 19:32:18 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
 	MIME-Version:Subject:Date:From:From:Reply-To;
-	bh=acAs9/SQ1Yv5CmVC3Wx8W3hZfk9+iiiVIVdL5p8xhkY=; t=1796758327; x=2112118327; 
-	b=gbXCbVwboc5qS0dFuP8XOFkXqSKZYQ5S36pF1KxUlLFiBhQLtm5SXhpBsgD7I7yRLeg3MMLgQcy
-	DNUo3cSkMns272n5ePwtAm32Wh+mH8gRXxN1bXo6EYuQfZsKrbiDsmSbUJ8FoGb8gfrWecUZv/7kC
-	RdOxSMrZCMt0xOxI6e16jL+bJq+4mLwG8djmmpzBhs+o8CYFbJ9jMaFXGx1n6KtM+GWyA+Br5EAB6
-	prIVpbA3zaOv57T0IQjM3FstpLvFTq8PusOK4X5GSlP/URo983BvlCbshOryiMJhqIBNEtVUdOEsW
-	KoKXP9SOz9m4WI56CO8UVgs9C8lRoru9mljw==;
+	bh=+Jq2A0NnQEwVE/jTfpO1M0vsCQtPBhWy3vC8T9/2poE=; t=1796758335; x=2112118335; 
+	b=FSE3TEU+r/7yv9wNxkU5VJXaKqrB9j8fRwMFqf/gieKXN6ZU+soDqkJXfWBjr2jt1oiiwQayCV3
+	y6EubBUaCJLOZh0M1EFaGGO6/Jbo2NZLF5i1MnLYxQkPJjd64ln+cqAlS6/Q7DuMsJmwuLbzHf3xt
+	R160ZR4ODia70WOSz4L4d8v1n4AkEqmKZ1VOUArNZvf6eccrQE7x9wBRSu55WN8ZLcyYxw2ntdX3p
+	XqZl/waU5MZS4h2cz2TmXT87quOHWcGn3xAMaZ/mqb9gDVZO92rStMujPqiME8IZ5i86Z7vNVUZt/
+	l61vEd2kmJLuMweHVdvMzJxfdpoGR0QtFWBg==;
 Received: from [191.19.134.178] (helo=[192.168.15.100])
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
 	(envelope-from <andrealmeid@igalia.com>)
-	id 1xb0uw-00000003cRA-0MZW;
-	Tue, 08 Dec 2026 20:32:02 +0100
+	id 1xb0v5-00000003cRA-0Ovz;
+	Tue, 08 Dec 2026 20:32:11 +0100
 From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-Date: Tue, 08 Dec 2026 16:31:33 -0300
-Subject: [PATCH v11 09/16] syscalls: Add an option for offsetting the
- common table
+Date: Tue, 08 Dec 2026 16:31:35 -0300
+Subject: [PATCH v11 11/16] alpha: Use the common syscall table
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261208-tonyk-syscall_table-v11-9-6785839ca190@igalia.com>
+Message-Id: <20261208-tonyk-syscall_table-v11-11-6785839ca190@igalia.com>
 References: <20261208-tonyk-syscall_table-v11-0-6785839ca190@igalia.com>
 In-Reply-To: <20261208-tonyk-syscall_table-v11-0-6785839ca190@igalia.com>
 To: Masami Hiramatsu <mhiramat@kernel.org>, Arnd Bergmanon <arnd@arndb.de>
@@ -67,9 +82,10 @@ Cc: Christian Brauner <brauner@kernel.org>, linux-kernel@vger.kernel.org,
  =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_113211_167659_7D60C4D4 
-X-CRM114-Status: GOOD (  12.03  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261208_193216_655720_8C7E371F 
+X-CRM114-Status: UNSURE (   8.73  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -88,166 +104,118 @@ X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-To better support architectures that doesn't share the same syscall
-numbers, but have them in the same sequence, add an new option to offset
-the common syscall table numbers by a value. This make it possible to reuse
-the common syscall table for alpha.
+Remove some of the duplicated code by using the common syscall number
+table.
 
+Tested-by: Magnus Lindholm <linmag7@gmail.com>
 Signed-off-by: André Almeida <andrealmeid@igalia.com>
 ---
-Changes on v10:
- - Now, the result of the offset for the header is #define syscall (110 + <nr>)
----
- scripts/syscallhdr.sh | 26 ++++++++++++++++++--------
- scripts/syscalltbl.sh | 20 +++++++++++++++-----
- 2 files changed, 33 insertions(+), 13 deletions(-)
+ arch/alpha/kernel/syscalls/Makefile    | 14 +++++++---
+ arch/alpha/kernel/syscalls/syscall.tbl | 49 ----------------------------------
+ arch/alpha/kernel/systbls.S            |  1 +
+ 3 files changed, 11 insertions(+), 53 deletions(-)
 
-diff --git a/scripts/syscallhdr.sh b/scripts/syscallhdr.sh
-index 8f7dfcf19a4c..f2d670f45ec8 100755
---- a/scripts/syscallhdr.sh
-+++ b/scripts/syscallhdr.sh
-@@ -16,17 +16,18 @@
- set -e
+diff --git a/arch/alpha/kernel/syscalls/Makefile b/arch/alpha/kernel/syscalls/Makefile
+index b265e4bc16c2..d12454986a0b 100644
+--- a/arch/alpha/kernel/syscalls/Makefile
++++ b/arch/alpha/kernel/syscalls/Makefile
+@@ -7,17 +7,23 @@ $(shell mkdir -p $(uapi) $(kapi))
+ syscall := $(src)/syscall.tbl
+ syshdr := $(srctree)/scripts/syscallhdr.sh
+ systbl := $(srctree)/scripts/syscalltbl.sh
++systbl_common := $(srctree)/scripts/syscall_common.tbl
++abis := common,clone3
  
- usage() {
--	echo >&2 "usage: $0 [--abis ABIS] [--emit-nr] [--offset OFFSET] [--prefix PREFIX] [--common-tbl PATH] INFILE OUTFILE" >&2
-+	echo >&2 "usage: $0 [--abis ABIS] [--emit-nr] [--offset OFFSET] [--prefix PREFIX] [--common-tbl PATH] [--common-offset NR] INFILE OUTFILE" >&2
- 	echo >&2
- 	echo >&2 "  INFILE    input syscall table"
- 	echo >&2 "  OUTFILE   output header file"
- 	echo >&2
- 	echo >&2 "options:"
--	echo >&2 "  --abis ABIS        ABI(s) to handle (By default, all lines are handled)"
--	echo >&2 "  --emit-nr          Emit the macro of the number of syscalls (__NR_syscalls)"
--	echo >&2 "  --offset OFFSET    The offset of syscall numbers"
--	echo >&2 "  --prefix PREFIX    The prefix to the macro like __NR_<PREFIX><NAME>"
--	echo >&2 "  --common-tbl PATH  Use the common number table"
-+	echo >&2 "  --abis ABIS             ABI(s) to handle (By default, all lines are handled)"
-+	echo >&2 "  --emit-nr               Emit the macro of the number of syscalls (__NR_syscalls)"
-+	echo >&2 "  --offset OFFSET         The offset of syscall numbers"
-+	echo >&2 "  --prefix PREFIX         The prefix to the macro like __NR_<PREFIX><NAME>"
-+	echo >&2 "  --common-tbl PATH       Use the common number table"
-+	echo >&2 "  --common-offset NR      Add an offset for the numbers of the common table"
- 	exit 1
- }
+ quiet_cmd_syshdr = SYSHDR  $@
+-      cmd_syshdr = $(CONFIG_SHELL) $(syshdr) --emit-nr $< $@
++      cmd_syshdr = $(CONFIG_SHELL) $(syshdr) --emit-nr \
++		   --common-tbl $(systbl_common) --common-offset 110 \
++		   --abis $(abis) $< $@
  
-@@ -34,6 +35,7 @@ usage() {
- abis=
- emit_nr=
- offset=
-+common_offset=
- prefix=
- common_tbl=
- common_tbl_path=
-@@ -57,6 +59,9 @@ do
- 		common_tbl=1
- 		common_tbl_path=$2
- 		shift 2;;
-+	--common-offset)
-+		common_offset=$2
-+		shift 2;;
- 	-*)
- 		echo "$1: unknown option" >&2
- 		usage;;
-@@ -98,14 +103,19 @@ emit_end_guard() {
- }
+ quiet_cmd_systbl = SYSTBL  $@
+-      cmd_systbl = $(CONFIG_SHELL) $(systbl) $< $@
++      cmd_systbl = $(CONFIG_SHELL) $(systbl) \
++		   --common-tbl $(systbl_common) --common-offset 110 \
++		   --abis $(abis) $< $@
  
- max=0
--# gen_hdr(infile)
-+# gen_hdr(infile, offset_nr)
- gen_hdr() {
- 	input=$1
- 	tmpfile=$(mktemp)
-+	offset_nr=$2
+-$(uapi)/unistd_32.h: $(syscall) $(syshdr) FORCE
++$(uapi)/unistd_32.h: $(syscall) $(systbl_common) $(syshdr) FORCE
+ 	$(call if_changed,syshdr)
  
- 	grep -E "^[0-9A-Fa-fXx]+[[:space:]]+$abis" "$input" > $tmpfile
- 	while read nr abi name native compat; do
+-$(kapi)/syscall_table.h: $(syscall) $(systbl) FORCE
++$(kapi)/syscall_table.h: $(syscall) $(systbl_common) $(systbl) FORCE
+ 	$(call if_changed,systbl)
  
-+		if [ -n "$offset_nr" ]; then
-+			nr="($nr + $offset_nr)"
-+		fi
-+
- 		max=$nr
+ uapisyshdr-y		+= unistd_32.h
+diff --git a/arch/alpha/kernel/syscalls/syscall.tbl b/arch/alpha/kernel/syscalls/syscall.tbl
+index d57c423026c3..c032fe7c87f0 100644
+--- a/arch/alpha/kernel/syscalls/syscall.tbl
++++ b/arch/alpha/kernel/syscalls/syscall.tbl
+@@ -463,52 +463,3 @@
+ 532	common	getppid				sys_getppid
+ # all other architectures have common numbers for new syscall, alpha
+ # is the exception.
+-534	common	pidfd_send_signal		sys_pidfd_send_signal
+-535	common	io_uring_setup			sys_io_uring_setup
+-536	common	io_uring_enter			sys_io_uring_enter
+-537	common	io_uring_register		sys_io_uring_register
+-538	common	open_tree			sys_open_tree
+-539	common	move_mount			sys_move_mount
+-540	common	fsopen				sys_fsopen
+-541	common	fsconfig			sys_fsconfig
+-542	common	fsmount				sys_fsmount
+-543	common	fspick				sys_fspick
+-544	common	pidfd_open			sys_pidfd_open
+-545	common	clone3				sys_clone3
+-546	common	close_range			sys_close_range
+-547	common	openat2				sys_openat2
+-548	common	pidfd_getfd			sys_pidfd_getfd
+-549	common	faccessat2			sys_faccessat2
+-550	common	process_madvise			sys_process_madvise
+-551	common	epoll_pwait2			sys_epoll_pwait2
+-552	common	mount_setattr			sys_mount_setattr
+-553	common	quotactl_fd			sys_quotactl_fd
+-554	common	landlock_create_ruleset		sys_landlock_create_ruleset
+-555	common	landlock_add_rule		sys_landlock_add_rule
+-556	common	landlock_restrict_self		sys_landlock_restrict_self
+-# 557 reserved for memfd_secret
+-558	common	process_mrelease		sys_process_mrelease
+-559	common  futex_waitv                     sys_futex_waitv
+-560	common	set_mempolicy_home_node		sys_set_mempolicy_home_node
+-561	common	cachestat			sys_cachestat
+-562	common	fchmodat2			sys_fchmodat2
+-563	common	map_shadow_stack		sys_map_shadow_stack
+-564	common	futex_wake			sys_futex_wake
+-565	common	futex_wait			sys_futex_wait
+-566	common	futex_requeue			sys_futex_requeue
+-567	common	statmount			sys_statmount
+-568	common	listmount			sys_listmount
+-569	common	lsm_get_self_attr		sys_lsm_get_self_attr
+-570	common	lsm_set_self_attr		sys_lsm_set_self_attr
+-571	common	lsm_list_modules		sys_lsm_list_modules
+-572	common  mseal				sys_mseal
+-573	common	setxattrat			sys_setxattrat
+-574	common	getxattrat			sys_getxattrat
+-575	common	listxattrat			sys_listxattrat
+-576	common	removexattrat			sys_removexattrat
+-577	common	open_tree_attr			sys_open_tree_attr
+-578	common	file_getattr			sys_file_getattr
+-579	common	file_setattr			sys_file_setattr
+-580	common	listns				sys_listns
+-581	common	rseq_slice_yield		sys_rseq_slice_yield
+-582	common	fchroot				sys_fchroot
+diff --git a/arch/alpha/kernel/systbls.S b/arch/alpha/kernel/systbls.S
+index 68f3e4f329eb..9a67d29f7818 100644
+--- a/arch/alpha/kernel/systbls.S
++++ b/arch/alpha/kernel/systbls.S
+@@ -7,6 +7,7 @@
  
- 		if [ -n "$offset" ]; then
-@@ -123,7 +133,7 @@ emit_start_guard > $outfile
- gen_hdr $infile >> $outfile
+ #include <asm/unistd.h>
  
- if [ -n "$common_tbl" ]; then
--	gen_hdr $common_tbl_path  >> "$outfile"
-+	gen_hdr $common_tbl_path $common_offset >> "$outfile"
- fi
- 
- if [ -n "$emit_nr" ]; then
-diff --git a/scripts/syscalltbl.sh b/scripts/syscalltbl.sh
-index 70da0039ab22..1e9cac32c02d 100755
---- a/scripts/syscalltbl.sh
-+++ b/scripts/syscalltbl.sh
-@@ -16,14 +16,15 @@
- set -e
- 
- usage() {
--	echo >&2 "usage: $0 [--abis ABIS] [--common-tbl PATH] INFILE OUTFILE" >&2
-+	echo >&2 "usage: $0 [--abis ABIS] [--common-tbl PATH] [--common-offset NR] INFILE OUTFILE" >&2
- 	echo >&2
- 	echo >&2 "  INFILE    input syscall table"
- 	echo >&2 "  OUTFILE   output header file"
- 	echo >&2
- 	echo >&2 "options:"
--	echo >&2 "  --abis ABIS        ABI(s) to handle (By default, all lines are handled)"
--	echo >&2 "  --common-tbl PATH  Use the common syscall number table"
-+	echo >&2 "  --abis ABIS             ABI(s) to handle (By default, all lines are handled)"
-+	echo >&2 "  --common-tbl PATH       Use the common syscall number table"
-+	echo >&2 "  --common-offset OFFSET  Add an offset for the numbers of the common table"
- 	exit 1
- }
- 
-@@ -31,6 +32,7 @@ usage() {
- abis=
- common_tbl=
- common_tbl_path=
-+common_offset=
- 
- while [ $# -gt 0 ]
- do
-@@ -42,6 +44,9 @@ do
- 		common_tbl=1
- 		common_tbl_path=$2
- 		shift 2;;
-+	--common-offset)
-+		common_offset=$2
-+		shift 2;;
- 	-*)
- 		echo "$1: unknown option" >&2
- 		usage;;
-@@ -59,14 +64,19 @@ outfile="$2"
- 
- nxt=0
- 
--# gen_tbl(infile)
-+# gen_tbl(infile, offset_nr)
- gen_tbl() {
- 	input=$1
- 	tmpfile=$(mktemp)
-+	offset_nr=$2
- 
- 	grep -E "^[0-9A-Fa-fXx]+[[:space:]]+$abis" "$input" > $tmpfile
- 	while read nr abi name native compat noreturn; do
- 
-+                if [ -n "$offset_nr" ]; then
-+                        nr=$((nr + offset_nr))
-+                fi
-+
- 		if [ $nxt -gt $nr ]; then
- 			echo "error: $input: syscall table is not sorted or duplicates the same syscall number" >&2
- 			exit 1
-@@ -108,5 +118,5 @@ gen_tbl() {
- gen_tbl $infile  > "$outfile"
- 
- if [ -n "$common_tbl" ]; then
--	gen_tbl $common_tbl_path >> "$outfile"
-+	gen_tbl $common_tbl_path $common_offset >> "$outfile"
- fi
++#define __SYSCALL_WITH_COMPAT(nr, native, compat)        __SYSCALL(nr, native)
+ #define __SYSCALL(nr, entry) .quad entry
+ 	.data
+ 	.align 3
 
 -- 
 2.56.1
