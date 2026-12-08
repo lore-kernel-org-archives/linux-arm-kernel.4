@@ -2,74 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E9AA606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 15:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F074D606A69E
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 15:02:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cZXIlg9i;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDmZjWKX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qgErauKd;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TDMFkfBk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=vEeIuG/OP9MY6HlGaa0gjwi0RTcPQT67RjgihrlvWjM=; b=cZXIlg9ivy5s2e
-	hBC1ZWk5E1LxQuDxZcN2VwgAHHKFOr/hrMZ6Cwfcr6X1FuPnsjqUWDJ3rHoMS7AShadvrYxku5uzn
-	cpZFvn0OrHvyVbOP8bpjJx6tF4dZvYq9/uhkgAif360KkJmh8qq9uJjABJPDTs3ms9CP3uE0Dn55S
-	GZz091JzuDgdLkdI/cQhGmMf6NwMUvC4MpxvqqTzkwT5/IlAku8voygxtAfjfOuJcxsiDstKLEHEg
-	YuduAejHgNce/o24/WAvl3CYLj8Peh0qAvDNjQiibqIKD0IbinReaJCxT4RRUAI3dZrgMxrl9fDl3
-	uH3ao9n/o1mKIWldHu0A==;
+	Content-Type:Cc:To:From:Subject:Message-ID:Mime-Version:Date:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=pzaAEYTp8MnPOMoFkrO5sthLDeSCv5WNSsxD9QnZxHk=; b=qgErauKdsfArgCxVf8jswlrITf
+	EJlWNkN3kxiS4/3U/cZgbkVkwCoP2LdT+EA/CqbYQpgNVud2IbfhkgOSVE0rzPr+uf5uqENCJd5gt
+	17r7NCR1Lgm7RVY1gdVz2WYoshsAu3i6gpz0RxWtB36O1YkK8tN/Oz+KC78nAEpGAkiSUbg+/YCPK
+	NuF2+sFvvDerJyh2KpZ+83tRzbsK3fzvjVwa0Cpa4mXvxAdbIIJu8k1RKLZYZ79jaMJveYgjVD4Ib
+	jMsrVZJnq7lexfdjTunVwWN2kVPFCiusxHwlnndxjlAFalPWWcbVmMQfzKy9V+PKuTvQJ9A2Ws0HA
+	nnKD3pyw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawfP-00000009KFc-40i0;
-	Tue, 08 Dec 2026 14:59:43 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xawhr-00000009Kfd-21es;
+	Tue, 08 Dec 2026 15:02:15 +0000
+Received: from mail-wm1-x346.google.com ([2a00:1450:4864:20::346])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawev-00000009K4I-2MEM
+	id 1xawgz-00000009KY1-2bIR
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 14:59:24 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 07B0B4006B;
-	Tue,  8 Dec 2026 14:59:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADBDC1F00A04;
-	Tue,  8 Dec 2026 14:59:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741952;
-	bh=vEeIuG/OP9MY6HlGaa0gjwi0RTcPQT67RjgihrlvWjM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=MDmZjWKXkzvy2f2PA/klNyze2T/s1urFpcc9bs+KZBtuMniZMp4a7ejOCAotuhWx1
-	 k9ysnfHTXME+/a2POPNaUXO/NFOSNJRJLsS1wGu8ngy+d79RRj6qA7nUTxQAs7YBLu
-	 wglVsqYRbRbYjwhQ0BO/IoS/ItGYfpdJUSNrq+TN2/un873VtUriJ9nBIUN+TvfTlT
-	 m8EhoUPHA6Qm3SkiXxWKDFL3tOUtLJL0VE5ZWhyHexrRsSoAGBTyB2gcFBfz6xjo9d
-	 fzEcdo8FHgNGBMqx43+/OFPtAgGI5+wKXJyYWFAOUNgbDHduyr7aIeakTKENJYeQPZ
-	 GX3k8i70XA7vg==
-Message-ID: <abb8117d-a482-41f5-83a4-a2b54f1fd771@kernel.org>
-Date: Tue, 8 Dec 2026 15:59:08 +0100
+	Tue, 08 Dec 2026 15:01:23 +0000
+Received: by mail-wm1-x346.google.com with SMTP id 5b1f17b1804b1-4994d67d0e3so35905085e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 07:01:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796742061; x=1797346861; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=pzaAEYTp8MnPOMoFkrO5sthLDeSCv5WNSsxD9QnZxHk=;
+        b=TDMFkfBkFVLpBstUTwaZw+ioloa0pc3KuibWGRUh7uzu/jRgj20zpHjrU58CSZWJ/g
+         7t2XBWSd8jLgHBr8KwGvWNkMkKj7b/FDvGwp9Ops6IOwn5d93fBY0t9bCFT+kt5gvwvx
+         eJbd/jwJnmy0T7tcrgtDmt/KekakVaR7zPtGjznfHcQZIDq1X9RyggVOZgctrLvYeNvZ
+         qXoeS52l8ARQGP8+Z80pszfVvlSqqvxoLQUj7cIPIej/mnh7U5etdurSGwgVV6aCoc1W
+         mz69jbDkHMBXRV7u5LJ4loaJEOUvGjX20aAbOQKrCEniGPcKqqXRFMTHmuiRGK0C11W2
+         OxHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796742061; x=1797346861;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pzaAEYTp8MnPOMoFkrO5sthLDeSCv5WNSsxD9QnZxHk=;
+        b=sMeICtlnoz6JTYs/wgue98HuB3eQdbOKO54eZJfG1Ew/7uHRaCVypzy5D+5FUX1fZF
+         ctu9iDBvUQeVXAX0R/vhLX2dqI1msTTVz43Z604IZLPuJMXZ9mKaJn0A+dEeEPNNtzL+
+         7/maHJlogqSGSrMeiKAya+hE9dHSqqqO8QRnu7KpKWNBAoiAcPyLsFbQyL0lgM0atOp1
+         e2aF1zzPBANB4BjD9zLI3ukVuVE3xwwX8ZM/cOhH9T/ZrXlrxWJ540sPyjfMiSfK5SQD
+         9z888BeXuOUlbhMt1YjtWhjlqr0/pvrE6kYYDN1j02vOtRa2enLyQSNTvD4mvtzavi1a
+         deoA==
+X-Gm-Message-State: APuU4Z8aV3xE/RmGuY1XKcsKvRBIfpxHNSC64FVZIwO2v3ttvIoZu6vw
+	cM3sS9B1OZwtvgCyrZwt1bYhmr8S/kBqnamoj5DQOYlAp75dQmLfuBBCWyALt7bcy0EvxOyXldz
+	2/Q==
+X-Received: from wrnv6.prod.google.com ([2002:adf:ebc6:0:b0:4d0:dad8:47f6])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a05:600d:650f:20b0:4bb:f744:73d5
+ with SMTP id 5b1f17b1804b1-4bbf74473d9mr118010645e9.18.1796742060562; Tue, 08
+ Dec 2026 07:01:00 -0800 (PST)
+Date: Tue, 08 Dec 2026 16:00:50 +0100
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before enabling
- QMan and BMan
-To: Vladimir Oltean <vladimir.oltean@nxp.com>
-Cc: Anthony Pighin <anthony.pighin@nokia.com>,
- Madalin Bucur <madalin.bucur@nxp.com>,
- Claudiu Manoil <claudiu.manoil@nxp.com>,
- Camelia Alexandra Groza <camelia.groza@nxp.com>,
- "linuxppc-dev@lists.ozlabs.org" <linuxppc-dev@lists.ozlabs.org>,
- "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>,
- lkml <linux-kernel@vger.kernel.org>
-References: <20261203160158.766599-1-anthony.pighin@nokia.com>
- <AM0PR04MB119140B526AAAD4A5DC387C19EC4B2@AM0PR04MB11914.eurprd04.prod.outlook.com>
- <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
- <1e16caf1-c4ee-4af5-bcf6-5faacd987703@kernel.org>
- <axfUutZFkegEAACs@lxl00025.wbi.nxp.com>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <axfUutZFkegEAACs@lxl00025.wbi.nxp.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIAKIbGGsC/x3MPQqAMAxA4atIZgP2RwevIg61STWLSitSlN7d4
+ vgN772QOAonGJsXIt+S5NgrVNuA39y+MgpVg+70oHRnkfwjhEtCzs5fyL01TGSsCg5qdEYOkv/ hNJfyAR/rU1tgAAAA
+X-Change-Id: 20261204-dczid-bs-exact-e543edd341fa
+X-Mailer: b4 0.14.3
+Message-ID: <20261208-dczid-bs-exact-v1-1-3bca846f12e2@google.com>
+Subject: [PATCH] arm64: cpufeature: Mark DCZID_EL0.BS as FTR_EXACT
+From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>
+Cc: linux-arm-kernel@lists.infradead.org, 
+	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261208_070121_798484_4F9F26F1 
+X-CRM114-Status: GOOD (  12.32  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,126 +92,58 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-27.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Vladimir,
+As DC ZVA/G(Z)VA and STZGM write to naturally aligned (4 << BS)-byte
+blocks, if software running on heterogeneous systems were to use the
+sanitized value of this field on the CPUs with larger BS, it would
+inadvertently write outside of its intended region, potentially causing
+corruption or unexpected faults.
 
-Le 08/12/2026 à 14:41, Vladimir Oltean a écrit :
-> On Thu, Dec 03, 2026 at 08:14:07PM +0100, Christophe Leroy (CS GROUP) wrote:
->>>>> +/*
->>>>> + * QMan and BMan access their private memory without snooping the CPU
->>>>> + * caches, so no line of it may be held in a cache once the hardware is
->>>>> + * given the region.
->>>>> + */
->>>>> +static inline void dpaa_flush_private_mem(void *ptr, size_t size)
->>>>> +{
->>>>> +#if defined(CONFIG_PPC)
->>>>> +     flush_dcache_range((unsigned long)ptr, (unsigned long)ptr + size);
->>>>> +#elif defined(CONFIG_ARM64)
->>>>> +     dcache_clean_inval_poc((unsigned long)ptr, (unsigned long)ptr +
->>>
->>> Technically here, dcache_clean_poc() is sufficient, correct? Cache flush
->>> is what we need, not necessarily invalidate (there are no subsequent reads).
->>>
->>> Note that we already have this distinction in the existing dpaa_flush()
->>> and dpaa_invalidate() macros. These are only implemented for PPC, however.
->>> I am not requesting you to reuse these macros on arm64, because that
->>> would create a larger change than the minimal fix for the issue.
->>> But once cache maintenance operations are also implemented on arm64,
->>> dpaa_flush_private_mem() should be replaced by dpaa_flush(), not by
->>> dpaa_invalidate(). And while on PPC they map to the same primitives
->>> (hence the latter being mapped to the former), on arm64 they don't.
->>
->> On powerpc, shouldn't dpaa_invalidate() call invalidate_dcache_range()
->> instead ?
->>
->> Christophe
->>
-> 
-> Good question. You've made me open some PowerPC manuals and look this up :-/
-> 
-> On PPC we have:
-> 
-> Instruction  Function                   write dirty line to mem?                              invalidate line from cache?    supervisor privileged?
-> dcbf         flush_dcache_range()       y                                                     y                              n
-> dcbi         invalidate_dcache_range()  only if Memory Coherence Required (WIMGE = 0bx01xx)   y                              y
-> dcbst        clean_dcache_range()       y                                                     implementation-defined         n
-> 
-> On e500v2, e500mc, e5500 and e6500, dcbst is implemented identically to dcbf.
-> 
-> On arm64 (A53, A72), we have:
-> 
-> instruction    function                   write dirty line to mem?             invalidate line from cache?    supervisor privileged?
-> dc ivac        dcache_inval_poc()         just surrounding areas of range      y                              y (EL1)
-> dc cvac        dcache_clean_poc()         y                                    n                              n if SCTLR_EL1.UCI=1
-> dc civac       dcache_clean_inval_poc()   y                                    y                              n if SCTLR_EL1.UCI=1
-> 
-> The dpaa_invalidate() and dpaa_flush() helpers are there to help us
-> annotate what kind of data cache maintenance operation is conceptually
-> required (without a clear 1:1 mapping to assembly). In particular, we
-> perform dpaa_invalidate() on those structures where HW is a producer
-> and SW is a consumer, and dpaa_flush() where SW is a producer and HW a
-> consumer:
-> 
->                   CPU core
->              read  ^    | write
->                    |    v
->                    Cache
->   dpaa_invalidate()^    | dpaa_flush()
->                    |    v
->          QMan/BMan software portal
-> 
-> Note that the lines dpaa_invalidate() touches should by construction
-> never be dirty.
-> 
-> In practice, on ppc, flush_dcache_range() maps to dcbf which already
-> both flushes and invalidates, so it achieves both dpaa_invalidate() and
-> dpaa_flush() behaviours simultaneously. So there's no correctness issue.
+Similarly, FTR_HIGHER_SAFE would cause software to skip over blocks on
+cores with smaller BS, an equally incorrect behavior.
 
+Therefore, mark the field FTR_EXACT. Note that nothing uses the
+sanitized version yet so this is neither a behavior change nor a fix.
 
-Thanks for the explanation.
+Since the value DCZID_EL0.BS=3D0 is valid, use an architecturally reserved
+value (0xf) as 'safe_val', for callers to check against.
 
-By the way, looking at all the discussion around this patch I understand 
-that it shall not be applied as is to soc/fsl tree, right ?
-
-Summary I get from b4 adds a Signed-off-by yourself which I think is 
-unrelated, and I also noted you rejected the Tested-by: from Anthony, 
-which is also weird.
-
-$ b4 shazam -l 20261203160158.766599-1-anthony.pighin@nokia.com
-Grabbing thread from 
-lore.kernel.org/all/20261203160158.766599-1-anthony.pighin@nokia.com/t.mbox.gz
-Checking for newer revisions
-Grabbing search results from lore.kernel.org
-Analyzing 15 messages in the thread
-Looking for additional code-review trailers on lore.kernel.org
-Analyzing 0 code-review messages
-Checking attestation on all messages, may take a moment...
+Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 ---
-   ✓ [PATCH] soc: fsl: qbman: flush the private memory before enabling 
-QMan and BMan
-     + Tested-by: Anthony Pighin <anthony.pighin@nokia.com> (✓ 
-DKIM/nokia.com)
-     + Fixes: 1f9c0a77278b ("soc/fsl: Introduce DPAA 1.x BMan device 
-driver") (✓ DKIM/nxp.com)
-     + Signed-off-by: Vladimir Oltean <vladimir.oltean@nxp.com> (✓ 
-DKIM/nxp.com)
-     + Link: 
-https://lore.kernel.org/r/20261203160158.766599-1-anthony.pighin@nokia.com
-   ---
-   ✓ Signed: DKIM/nokia.com
+ arch/arm64/kernel/cpufeature.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.=
+c
+index 866385b490eb..240d4b595fc6 100644
+--- a/arch/arm64/kernel/cpufeature.c
++++ b/arch/arm64/kernel/cpufeature.c
+@@ -612,7 +612,7 @@ static const struct arm64_ftr_bits ftr_mvfr2[] =3D {
+=20
+ static const struct arm64_ftr_bits ftr_dczid[] =3D {
+ 	ARM64_FTR_BITS(FTR_VISIBLE, FTR_STRICT, FTR_EXACT, DCZID_EL0_DZP_SHIFT, 1=
+, 1),
+-	ARM64_FTR_BITS(FTR_VISIBLE, FTR_STRICT, FTR_LOWER_SAFE, DCZID_EL0_BS_SHIF=
+T, 4, 0),
++	ARM64_FTR_BITS(FTR_VISIBLE, FTR_STRICT, FTR_EXACT, DCZID_EL0_BS_SHIFT, 4,=
+ DCZID_EL0_BS_MASK),
+ 	ARM64_FTR_END,
+ };
+=20
+
 ---
-Total patches: 1
----
-  Base: base-commit 0df89587a56e0f0392a9d5380334fb87ec4f2690 not known, 
-ignoring
-Application de  soc: fsl: qbman: flush the private memory before 
-enabling QMan and BMan
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261204-dczid-bs-exact-e543edd341fa
+
+Best regards,
+--=20
+Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 
 
