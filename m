@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54C00606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 16:32:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39448606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 16:32:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tTuyU3Wi;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QNMPe7gD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZKsKwahq;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=gJ9DkAN1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=e4MTEZ7NXUPBUkdMEISWYNJpbzkxOvNESAaE2jdt0qI=; b=tTuyU3WiebQ2FG
-	BUil0timoFYGgIWYMYplMhxp/MAjiypp52CNP1NYoClqluvHqZ/eSWSBjbRq+QIosfolgJctIpoGf
-	D7T4EcgmP3h7ncGljp/MSMlMrGpGHC/GBpTPHSYvWSYXBnbsa94u8mkKQ3BTL7E7bq7PhYc1pBP8I
-	Q18m2HOFz6RzdlysVGs+YDWrLgOsY8pE6OgFqUlHH89CP7sbncDwjwFI4qzFf4u+6RpwNi98YDQqi
-	ZtEelLbVlIMK2Xs36F+vnpGoSIJy91JgpN9VUaGIcOCFerrnh1AC+Gb9pKPePiqbWLCfZsGi8nI+Y
-	zh1gWFJuTLrsE1kppaIw==;
+	List-Owner; bh=RsxmjjI+/31UdVk7JF07tPhT6DzFfajzfH7DADkWkts=; b=ZKsKwahqlnqq8P
+	bEixB3/OToJkg/QmSckLWh75tMwbrucTd6ONPKUfzHuBspCdVkoK5KuvX++iYWUBdmUHftA5l65Pp
+	qrUSUiOzN54OkTRfZIfM1M9XPHQyELMktIre1q0XJjqzhx8v7g81c4q5+grKjZ4+8vDlzQ/2o8sWD
+	NCGTymH2l+LWXCe3Ouu0FVfvzjh9HcAM2EgK5kcEyPaS7sNEi3eEtEeJ2H3IPinul5opR1aBSoRW3
+	be+GtbS38d0QrSNg1qhe3lZidWVArNA+h6Zgd28Q5d7PwZfEVLLN+wlwNQSY3+FgvvUC83BElNRJh
+	B1tsut0lRFWwMRzn7wcg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xay6V-00000009cMm-05rW;
-	Tue, 08 Dec 2026 16:31:47 +0000
+	id 1xay74-00000009cZL-18mZ;
+	Tue, 08 Dec 2026 16:32:22 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xay6R-00000009cKk-3hMC
+	id 1xay6c-00000009cOZ-0eJX
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 16:31:45 +0000
+	Tue, 08 Dec 2026 16:32:07 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 225AE1476;
-	Tue,  8 Dec 2026 08:31:40 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 66AA6165C;
+	Tue,  8 Dec 2026 08:31:50 -0800 (PST)
 Received: from e134344.cambridge.arm.com (e134344.arm.com [10.2.212.8])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 2993F3F86F;
-	Tue,  8 Dec 2026 08:31:41 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 710BF3F86F;
+	Tue,  8 Dec 2026 08:31:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796747502; bh=rtnnaA9Y8v6JQFJOOEvi+ipDBYvt7ZIE5Q47SG7fT7I=;
+	t=1796747513; bh=2WlXwg1jCM60o18TkUdllX/ccMDdmMwjt5fxowiySKY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=QNMPe7gDFrmg3kl+0vgPBzYXyaObcLRlvud4FGuitfB6z0/8T1SZfB4BdOENc3xjC
-	 m4QHBYNrnH1cR/cWP5QoohOREmX6KEGNSqtVvOE78rXuE4ota0I9n1l1RkhF0yvyQV
-	 QkcJjOMYZDIo8fUly9jtybVfMQIlHDDX1lVXKB0s=
+	b=gJ9DkAN1jShGYsDfMyJYqzRPlDqLBAMeOEz/xd616mXOSQ5XsnbzNh36y7BO4GGPm
+	 WMz+7aD81dYO3gpN3jVMskOU3DjOUX7I9BLGgrcm90NdOxjOlXXjm8of0f91n6I/7v
+	 0UaVfFcyeTlszlp1mc8UkxqmSQz6Fhpyz2gJ7vfc=
 From: Ben Horgan <ben.horgan@arm.com>
 To: will@kernel.org
 Cc: james.morse@arm.com,
@@ -53,10 +53,10 @@ Cc: james.morse@arm.com,
 	srivathsa.rao@oss.qualcomm.com,
 	catalin.marinas@arm.com,
 	linux-arm-kernel@lists.infradead.org,
-	Sang-Hoon Choi <csh0052@gmail.com>
-Subject: [PATCH 01/10] arm_mpam: resctrl: return monitor allocation errors as error pointers
-Date: Tue,  8 Dec 2026 16:31:21 +0000
-Message-ID: <20261208163130.1840164-2-ben.horgan@arm.com>
+	Jinjie Ruan <ruanjinjie@huawei.com>
+Subject: [PATCH 06/10] arm_mpam: resctrl: Only enable CDP on a resource that supports it
+Date: Tue,  8 Dec 2026 16:31:26 +0000
+Message-ID: <20261208163130.1840164-7-ben.horgan@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208163130.1840164-1-ben.horgan@arm.com>
 References: <20261208163130.1840164-1-ben.horgan@arm.com>
@@ -64,8 +64,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_083143_964110_16A8F420 
-X-CRM114-Status: GOOD (  10.70  )
+X-CRM114-CacheID: sfid-20261208_083205_826693_20B41968 
+X-CRM114-Status: GOOD (  11.31  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -85,52 +85,50 @@ X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Sang-Hoon Choi <csh0052@gmail.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
 
-resctrl_arch_mon_ctx_alloc() stores the result of monitor allocation in an
-allocated int. If monitor allocation fails, it still returns that pointer.
-Callers check IS_ERR(), so they treat the failed allocation as a valid
-monitor context and pass the error value on as a monitor index.
+resctrl_arch_set_cdp_enabled() allows enabling CDP on a cache level that
+has no MPAM cache controls (e.g. mounting with -o cdpl2 when only L3 is
+alloc_capable). This turns on system-wide CDP emulation in which each
+CLOSID maps to two PARTIDs. However, closid_init() does not reduce the
+number of CLOSIDs as the schemata are only created for alloc_capable
+resources.
 
-Return errors as error pointers and use the cleanup helper, __free(), to
-ensure ret is not leaked on error.
+Consequently, resctrl allows control groups to be created whose CLOSIDs map
+to PARTIDs larger than the platform maximum. Accessing these out-of-range
+PARTIDs can lead to MSMONCFG_ID_RANGE error interrupts and cause MPAM to be
+disabled.
 
-Fixes: 2a3c79c61539 ("arm_mpam: resctrl: Allow resctrl to allocate monitors")
-Signed-off-by: Sang-Hoon Choi <csh0052@gmail.com>
-[Horgan: Switch to use cleanup handlers and polish commit message]
-Link: https://patch.msgid.link/179075213853.3.16001626385793291460.idr-bug-33@gmail.com
+Reject enabling CDP if the resource is not cdp_capable, matching
+x86. alloc_capable isn't checked directly as resctrl_arch_set_cdp_enabled()
+may change it. Only the enable path is checked since unmount disables CDP
+on both cache levels.
+
+Fixes: 6789fb99282c ("arm_mpam: resctrl: Add CDP emulation")
+Link: https://sashiko.dev/#/bug/linux-05c19551-0bba-4a06-aa2c-3c90fab5853d
+Suggested-by: Ben Horgan <ben.horgan@arm.com>
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+[Horgan: Reword commit message for clarity]
+Link: https://patch.msgid.link/20261208081506.3995558-3-ruanjinjie@huawei.com
 Signed-off-by: Ben Horgan <ben.horgan@arm.com>
 ---
- drivers/resctrl/mpam_resctrl.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/resctrl/mpam_resctrl.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-index 5468367776e2..ca9e2e5e15b0 100644
+index f467231eb697..a6dd7e4e02bf 100644
 --- a/drivers/resctrl/mpam_resctrl.c
 +++ b/drivers/resctrl/mpam_resctrl.c
-@@ -403,9 +403,8 @@ void *resctrl_arch_mon_ctx_alloc(struct rdt_resource *r,
- 				 enum resctrl_event_id evtid)
- {
- 	DEFINE_WAIT(wait);
--	int *ret;
+@@ -213,6 +213,9 @@ int resctrl_arch_set_cdp_enabled(enum resctrl_res_level rid, bool enable)
+ 	if (enable && mpam_partid_max < 1)
+ 		return -EINVAL;
  
--	ret = kmalloc_obj(*ret);
-+	int *ret __free(kfree) = kmalloc_obj(*ret);
- 	if (!ret)
- 		return ERR_PTR(-ENOMEM);
- 
-@@ -418,7 +417,10 @@ void *resctrl_arch_mon_ctx_alloc(struct rdt_resource *r,
- 	} while (*ret == -ENOSPC && !signal_pending(current));
- 	finish_wait(&resctrl_mon_ctx_waiters, &wait);
- 
--	return ret;
-+	if (*ret < 0)
-+		return ERR_PTR(*ret);
++	if (enable && !mpam_resctrl_controls[rid].resctrl_res.cdp_capable)
++		return -EINVAL;
 +
-+	return_ptr(ret);
- }
- 
- static void resctrl_arch_mon_ctx_free_no_wait(enum resctrl_event_id evtid,
+ 	/*
+ 	 * resctrl_arch_set_cdp_enabled() is only called with enable set to
+ 	 * false on error and unmount.
 -- 
 2.43.0
 
