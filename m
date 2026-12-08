@@ -2,74 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2B3B606A33E
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 02:40:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE3A0606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 02:43:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M4Rt5vG8;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=MCyMQvPR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0+mxE+vt;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+X/MAie
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=RQcERpqVDt4XiWg/+bo+v5uc5LQMIpK0hJxxBWqcl/g=; b=M4Rt5vG8Q9xQkk
-	a4iNs3kUkCLND5Yqfl3ewj+lXES+Mca0XPXrZw7BgG8iaboOB1AgBFhttBFKo7YhfrfZWjxZuhIIV
-	Jc+jSdEkBreHI896EbMB4NVag/+RW3SH8i2jt5+Gykl7ppUpBulHTl0AxKKtxFdHk9pnGED2MOwrf
-	Dkyy2APgakpkoQKflkuKk9vCPucpifqCqFs8VTJhG+MEb0NQUUbVRb3YAoaSsDnWbJCYYnCJdgyLr
-	TiUFCqQVmlqnDOOrW6kXVZ1cvvFxar3HSUqW4h8UrkYbhmVjHXmXHtyBkwfoVdNu68LlGhaFD8fnV
-	NY9doVVKJGLMvmX6p3Fw==;
+	List-Owner; bh=FNV/WNM/zSL3Gs/6pzilu/aI1E4btmgfj4Xf3Mt1g6A=; b=0+mxE+vtTTgTrN
+	Yuie/Xr2ZaOpcH7RfIgYdvPCFunVtLFgLksEDV0eSC+GrmJiOX7EvdajEQVGnyL7jV4hLgaXsKuFm
+	Xx00wJFtgN3xfx2cpG5KUmaR+8SUVN+n2Jv0mRg7v9AoYCyAOAEtO1gIEv8fEKxH7xBL/T+5+rM/5
+	HVtTxBnwFPk7Sjk8I52NFprWnbDyYbSyjwa7Cd4NBSDjmGnjxDbdnIN/au06225O5j0c1ZIEMQSVF
+	O7+kMrEjNH6N1GFOOSuU/pRDoEUGOT4k7sg1P1E8syxM79hwJlLoJmRo24LccKbcFpsL+Grvs0Q2s
+	j2qgUqnzetsE5LSCBjtw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xal86-00000007znp-14RZ;
-	Tue, 08 Dec 2026 02:40:34 +0000
-Received: from mail-m12847.netease.com ([103.209.128.47])
+	id 1xalBA-00000007zzT-3TsV;
+	Tue, 08 Dec 2026 02:43:44 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xal82-00000007znF-27Li;
-	Tue, 08 Dec 2026 02:40:33 +0000
-Received: from [127.0.0.1] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70151bd16;
-	Tue, 8 Dec 2026 10:40:20 +0800 (GMT+08:00)
-Message-ID: <44c477b2-e311-4522-ad44-370e8b1b0dbf@rock-chips.com>
-Date: Tue, 8 Dec 2026 10:40:18 +0800
+	id 1xalB9-00000007zz9-2QTG;
+	Tue, 08 Dec 2026 02:43:43 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id B0A71601B7;
+	Tue,  8 Dec 2026 02:43:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96B391F00936;
+	Tue,  8 Dec 2026 02:43:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796697822;
+	bh=FNV/WNM/zSL3Gs/6pzilu/aI1E4btmgfj4Xf3Mt1g6A=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=Z+X/MAieYrEFJxOLclY+uisx6UuHPYvYx2Z/bbEB8N9Mvl9/pE5p7wFYRzD6YWkkM
+	 RGaaCQxRnLI+Rs+0CjBEK5i4LhJ7oUg7I1vEmIse8Y62jMwzRl015bHfpZ8w2Bt5/L
+	 K1DZpafhGRRfkvWYw3jdEjJ0fP2vFWdePrgdvdJL9xZCHPI70HP+l+IHvv1sTx9/u6
+	 3WuitNf1kafPNXd9Gke0CTUxu//e/wfiPbhU1T6jerD4xpCcSZ7qvNgVsC2pQfwXHZ
+	 MlE9QsNkGgvrZ8OYf9Tmg0/O9w8wkxVy2JoOoMrl0pRUfbOehsf3ab4PFXD2OzGqK2
+	 hTTndc4XH/wKA==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] drm/rockchip: vop: Add support for RK3308
-To: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
-Cc: Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>,
- Andy Yan <andyshrk@163.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Damon Ding <damon.ding@rock-chips.com>,
- Yuanpai Zhang <ssp97@sakurapi.org>,
- dri-devel <dri-devel@lists.freedesktop.org>,
- devicetree <devicetree@vger.kernel.org>,
- linux-rockchip <linux-rockchip@lists.infradead.org>,
- linux-arm-kernel <linux-arm-kernel@lists.infradead.org>,
- linux-kernel <linux-kernel@vger.kernel.org>
-References: <20261206-b4-rk3308-vop-v1-0-f686c327e0e7@sakurapi.org>
- <20261206-b4-rk3308-vop-v1-2-f686c327e0e7@sakurapi.org>
- <a37e8663-da4f-46f3-83d7-7845bb13a9ec@rock-chips.com>
- <1a2507ef625.222204e0226351.605676303231942560@sakurapi.org>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <1a2507ef625.222204e0226351.605676303231942560@sakurapi.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa25386000903a7kunm56f2afbc5782e1
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHUgZVkhMQk4eTxkYGhgZQlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
-	5LVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=MCyMQvPRemR24LE8wtrfeEmgbFXI/S9JoJdVtXSyMarf50nCItvUhbhEudA1uymfWVR+CSu9Cc6Sqplews4qNBdyyxSt2GGraEjfD0nNTnnvynrlNgdj5xDA5ULm0/t4K6e1WjYO5pyYCpUoyUp04oMqJhNtpwqFNodp1ZyCF9I=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=RQcERpqVDt4XiWg/+bo+v5uc5LQMIpK0hJxxBWqcl/g=;
-	h=date:mime-version:subject:message-id:from;
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_184031_647537_0562F98B 
-X-CRM114-Status: GOOD (  25.55  )
-X-Spam-Score: -2.1 (--)
+Subject: Re: [PATCH v17 3/9] clk: realtek: Add support for phase locked
+ loops (PLLs)
+From: Brian Masney <masneyb@kernel.org>
+To: Yu-Chun Lin <eleanor.lin@realtek.com>
+Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+ cylee12@realtek.com, afaerber@suse.com, jyanchou@realtek.com, 
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-realtek-soc@lists.infradead.org, james.tai@realtek.com, 
+ cy.huang@realtek.com, stanley_chang@realtek.com, 
+ Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261124023558.4088635-4-eleanor.lin@realtek.com>
+References: <20261124023558.4088635-1-eleanor.lin@realtek.com>
+ <20261124023558.4088635-4-eleanor.lin@realtek.com>
+Date: Mon, 07 Dec 2026 21:43:28 -0500
+Message-Id: <179669780802.76296.2831176455316824454.b4-review@b4>
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4388; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=qvyARLgZO8FPuncu1SHy+6B2DCgwO2cQu++tuyGbA8Q=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLF8y6mfBV1rAjw+nz3SPP5syKhS7oNbdbo7pjHWV+Vf
+ UejVvlNRykLgxgXg6yYIsuSXKOCiNRVtvfuaLLAzGFlAhnCwMUpABNRtWdkuKnoGp879+LJJw3b
+ zCdJh5zJW+y9Q1JlllyS1tK0jAWHjBgZXsSt3rl/quOMGB27KwtOH+KT5hDWSZ4xf7Khc/tjTcN
+ pPAA=
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,137 +83,146 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-22.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+> Provide a full set of PLL operations for programmable PLLs and a read-only
+> variant for fixed or hardware-managed PLLs.
+> 
+> Signed-off-by: Cheng-Yu Lee <cylee12@realtek.com>
+> Co-developed-by: Yu-Chun Lin <eleanor.lin@realtek.com>
+> Signed-off-by: Yu-Chun Lin <eleanor.lin@realtek.com>
+> ---
+> Changes in v17:
+> - Move the power-on sequence from '.enable()' to '.prepare()', and use
+> 'regmap_read_poll_timeout()' instead of the atomic variant: 'wait_freq_ready()'
+> can take up to 500 us, which is too long to busy-wait in atomic context.
+> - Drop the spinlock now that '.prepare()', '.unprepare()' and '.set_rate()'
+> are all serialized by 'prepare_lock'.
+> - Turn 'ftbl_find_closest_by_rate()' into a macro so that tables other than
+> 'struct rtk_freq_table' can use it.
+> ---
+>  drivers/clk/realtek/Makefile         |   2 +
+>  drivers/clk/realtek/clk-regmap-pll.c | 177 +++++++++++++++++++++++++++
+>  drivers/clk/realtek/clk-regmap-pll.h |  44 +++++++
+>  drivers/clk/realtek/freq_table.c     |  38 ++++++
+>  drivers/clk/realtek/freq_table.h     |  45 +++++++
+>  5 files changed, 306 insertions(+)
+>  create mode 100644 drivers/clk/realtek/clk-regmap-pll.c
+>  create mode 100644 drivers/clk/realtek/clk-regmap-pll.h
+>  create mode 100644 drivers/clk/realtek/freq_table.c
+>  create mode 100644 drivers/clk/realtek/freq_table.h
+>
+> diff --git a/drivers/clk/realtek/Makefile b/drivers/clk/realtek/Makefile
+> index 13000ed4ba11..6fbe6e07b760 100644
+> --- a/drivers/clk/realtek/Makefile
+> +++ b/drivers/clk/realtek/Makefile
+> @@ -2,3 +2,5 @@
+>  obj-$(CONFIG_RTK_CLK_COMMON) += clk-rtk.o
+>  
+>  clk-rtk-y += clk-rtk-common.o
+> +clk-rtk-y += clk-regmap-pll.o
+> +clk-rtk-y += freq_table.o
+> diff --git a/drivers/clk/realtek/clk-regmap-pll.c b/drivers/clk/realtek/clk-regmap-pll.c
+> new file mode 100644
+> index 000000000000..cc356b679c40
+> --- /dev/null
+> +++ b/drivers/clk/realtek/clk-regmap-pll.c
+> @@ -0,0 +1,177 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Copyright (C) 2024-2026 Realtek Semiconductor Corporation
+> + * Author: Cheng-Yu Lee <cylee12@realtek.com>
+> + */
+> +
+> +#include <linux/export.h>
+> +#include <linux/regmap.h>
+> +#include "clk-regmap-pll.h"
+> +
+> +#define TIMEOUT 500
+> +
+> +static inline struct rtk_clk_regmap_pll *to_rtk_clk_regmap_pll(struct clk_hw *hw)
+> +{
+> +	struct rtk_clk_regmap *clkr = to_rtk_clk_regmap(hw);
+> +
+> +	return container_of(clkr, struct rtk_clk_regmap_pll, clkr);
+> +}
+> +
+> +static int wait_freq_ready(struct rtk_clk_regmap_pll *clkp)
+> +{
+> +	u32 pollval;
+> +
+> +	/*
+> +	 * Optional register: return success if not provided.
+> +	 */
+> +	if (!clkp->freq_ready_reg)
+> +		return 0;
+> +
+> +	return regmap_read_poll_timeout(clkp->clkr.regmap, clkp->freq_ready_reg, pollval,
+> +		(pollval & clkp->freq_ready_mask) == clkp->freq_ready_val, 1, TIMEOUT);
 
-On 12/7/2026 8:33 PM, Chiyuki Akatsuki wrote:
-> Hi Chaoyi,
-> 
-> Thanks for the review.
-> 
-> 1280x800 is came from the VOP chapter in the RK3308 TRM-Part2 (Revision 1.1, Aug. 2018),
-> although other sections of the datasheet/TRM mention 1080p.
-> 
-> Since there seems to be an inconsistency in the documentation,
-> could you confirm whether the RK3308 VOP hardware actually supports up to 1920x1080?
-> 
-> If 1920x1080 is the actual the limit, I will update to 1920x1080 in v2.
-> 
+Do you know how long on average it takes for this to become ready?
+Timeout is 500 usec, and waking up every 1 usec seems a bit agressive.
+Would 10 usec for the sleep work?
 
-It seems there are two chip variants: RK3308/RK3308B
+> +}
+> +
+> +static bool is_power_on(struct rtk_clk_regmap_pll *clkp)
+> +{
+> +	u32 val;
+> +
+> +	/*
+> +	 * If the PLL does not provide a power register, it is considered
+> +	 * to be always powered.
+> +	 */
+> +	if (!clkp->power_reg)
+> +		return true;
+> +
+> +	if (regmap_read(clkp->clkr.regmap, clkp->power_reg, &val))
+> +		return false;
+> +
+> +	return (val & clkp->power_mask) == clkp->power_val_on;
+> +}
+> +
+> +static int rtk_clk_regmap_pll_is_prepared(struct clk_hw *hw)
+> +{
+> +	struct rtk_clk_regmap_pll *clkp = to_rtk_clk_regmap_pll(hw);
+> +
+> +	return is_power_on(clkp);
+> +}
+> +
+> +static int rtk_clk_regmap_pll_prepare(struct clk_hw *hw)
+> +{
+> +	struct rtk_clk_regmap_pll *clkp = to_rtk_clk_regmap_pll(hw);
+> +	int ret;
+> +
+> +	if (!clkp->seq_power_on)
+> +		return 0;
+> +
+> +	if (is_power_on(clkp))
+> +		return 0;
+> +
+> +	ret = regmap_multi_reg_write(clkp->clkr.regmap, clkp->seq_power_on,
+> +				     clkp->num_seq_power_on);
 
-The two seem to differ in terms of maximum resolution, but
-unfortunately I can no longer find the records.
+On a later patch, I mention the 200 usec sleep while holding a spinlock.
+You should be able to move that here outside the regmap.
 
-Since 1080P has been used in downstream kernels for a long time,
-I think it should be fine to use it.
+> +	if (ret)
+> +		return ret;
+> +
+> +	return wait_freq_ready(clkp);
 
-https://github.com/rockchip-linux/kernel/blob/develop-6.12/drivers/gpu/drm/rockchip/rockchip_vop_reg.c#L1807
+If this times out, then the PLL stays powered on. Should the off power
+sequence be ran?
 
-> Best regards,
-> Chiyuki
-> 
-> 
-> From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-> To: <thesnowfield@sakurapi.org>
-> Cc: "Sandy Huang"<hjc@rock-chips.com>, "Heiko Stuebner"<heiko@sntech.de>, "Andy Yan"<andyshrk@163.com>, "Rob Herring"<robh@kernel.org>, "Krzysztof Kozlowski"<krzk+dt@kernel.org>, "Conor Dooley"<conor+dt@kernel.org>, "Damon Ding"<damon.ding@rock-chips.com>, "Yuanpai Zhang"<ssp97@sakurapi.org>, <dri-devel@lists.freedesktop.org>, <devicetree@vger.kernel.org>, <linux-rockchip@lists.infradead.org>, <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-> Date: Mon, 07 Dec 2026 10:12:05 +0800
-> Subject: Re: [PATCH 2/3] drm/rockchip: vop: Add support for RK3308
-> 
->  > Hi, 
->  >  
->  > On 12/6/2026 7:17 PM, Chiyuki Akatsuki via B4 Relay wrote: 
->  > > From: Chiyuki Akatsuki <thesnowfield@sakurapi.org> 
->  > > 
->  > > Add VOP support for the Rockchip RK3308 SoC: 
->  > > - Internal RGB LCDC output interface. 
->  > > - WIN0 (primary, with scaling) and WIN1 (cursor) planes. 
->  > > - Max output resolution of 1280x800. 
->  >  
->  > Why? I think the maximum resolution should be 1920x1080. 
->  >  
->  > > 
->  > > Co-developed-by: Yuanpai Zhang <ssp97@sakurapi.org> 
->  > > Signed-off-by: Yuanpai Zhang <ssp97@sakurapi.org> 
->  > > Signed-off-by: Chiyuki Akatsuki <thesnowfield@sakurapi.org> 
->  > > --- 
->  > >  drivers/gpu/drm/rockchip/rockchip_vop_reg.c | 40 +++++++++++++++++++++++++++++ 
->  > >  1 file changed, 40 insertions(+) 
->  > > 
->  > > diff --git a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c 
->  > > index 72301e0a3..ebafdae4d 100644 
->  > > --- a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c 
->  > > +++ b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c 
->  > > @@ -1234,6 +1234,44 @@ static const struct vop_data rk3506_vop = { 
->  > >      .max_output = { 1280, 1280 }, 
->  > >  }; 
->  > > 
->  > > +static const struct vop_output rk3308_output = { 
->  > > +    .rgb_en = VOP_REG(PX30_DSP_CTRL0, 0x1, 0), 
->  > > +    .rgb_dclk_pol = VOP_REG(PX30_DSP_CTRL0, 0x1, 1), 
->  > > +    .rgb_pin_pol = VOP_REG(PX30_DSP_CTRL0, 0x7, 2), 
->  > > +}; 
->  > > + 
->  > > +static const struct vop_common rk3308_common = { 
->  > > +    .standby = VOP_REG_SYNC(PX30_SYS_CTRL2, 0x1, 1), 
->  > > +    .cfg_done = VOP_REG_SYNC(PX30_REG_CFG_DONE, 0x1, 0), 
->  > > +    .dsp_blank = VOP_REG(PX30_DSP_CTRL2, 0x1, 14), 
->  > > +    .dither_down_en = VOP_REG(PX30_DSP_CTRL2, 0x1, 8), 
->  > > +    .dither_down_sel = VOP_REG(PX30_DSP_CTRL2, 0x1, 7), 
->  > > +    .dither_down_mode = VOP_REG(PX30_DSP_CTRL2, 0x1, 6), 
->  > > +    .dither_up = VOP_REG(PX30_DSP_CTRL2, 0x1, 2), 
->  > > +    .dsp_lut_en = VOP_REG(PX30_DSP_CTRL2, 0x1, 5), 
->  > > +    .gate_en = VOP_REG(PX30_SYS_CTRL2, 0x1, 0), 
->  > > +    .out_mode = VOP_REG(PX30_DSP_CTRL2, 0xf, 16), 
->  > > +}; 
->  > > + 
->  > > +static const struct vop_win_data rk3308_vop_win_data[] = { 
->  > > +    { .base = 0x00, .phy = &px30_win0_data, 
->  > > +      .type = DRM_PLANE_TYPE_PRIMARY }, 
->  > > +    { .base = 0x00, .phy = &px30_win1_data, 
->  > > +      .type = DRM_PLANE_TYPE_CURSOR }, 
->  > > +}; 
->  > > + 
->  > > +static const struct vop_data rk3308_vop = { 
->  > > +    .version = VOP_VERSION(2, 7), 
->  > > +    .feature = VOP_FEATURE_INTERNAL_RGB, 
->  > > +    .intr = &px30_intr, 
->  > > +    .common = &rk3308_common, 
->  > > +    .modeset = &px30_modeset, 
->  > > +    .output = &rk3308_output, 
->  > > +    .win = rk3308_vop_win_data, 
->  > > +    .win_size = ARRAY_SIZE(rk3308_vop_win_data), 
->  > > +    .max_output = { 1280, 800 }, 
->  > > +}; 
->  > > + 
->  > >  static const struct vop_common rv1126_common = { 
->  > >      .standby = VOP_REG_SYNC(PX30_SYS_CTRL2, 0x1, 1), 
->  > >      .out_mode = VOP_REG(PX30_DSP_CTRL2, 0xf, 16), 
->  > > @@ -1302,6 +1340,8 @@ static const struct of_device_id vop_driver_dt_match[] = { 
->  > >        .data = &rk3188_vop }, 
->  > >      { .compatible = "rockchip,rk3288-vop", 
->  > >        .data = &rk3288_vop }, 
->  > > +    { .compatible = "rockchip,rk3308-vop", 
->  > > +      .data = &rk3308_vop }, 
->  > >      { .compatible = "rockchip,rk3368-vop", 
->  > >        .data = &rk3368_vop }, 
->  > >      { .compatible = "rockchip,rk3366-vop", 
->  > > 
->  >  
->  > -- 
->  > Best, 
->  > Chaoyi 
->  >  
->  > 
+Brian
 
 -- 
-Best, 
-Chaoyi
+Brian Masney <masneyb@kernel.org>
 
