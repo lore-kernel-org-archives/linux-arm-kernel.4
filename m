@@ -2,82 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A65C606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 14:24:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79712606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 14:27:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eYdJPNUN;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Km5ZfEzt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kiH4eAL6;
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=zIElpwkz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=SjW23HTjaETJ0ChUGoy3jkuOx8gFbdQVfOSWdpY9qFg=; b=eYdJPNUNlnolt2TRwlj2szAoct
-	eBHxFkVNp6/arfmqNvAzlDeG2t2GwvrSqBZzW5UBid1Aoz5LJ6wmEFImM0gcEpGTmmHuGCiNPmOfW
-	U2H4wDJD6FPPudk91XHeo76xXArrQ82zP2wn2IhvXrpF4Bt3BS5JwUq5bLwzpg7XNQJ5+tSy+KTQY
-	4U3MbOuU+iYWSzRLjVKIGxG2pxqA7h9DVjSWZxcrC8eZaAZsSzLJIzsVgpf+AfRx4vjH82PJSDmLM
-	zh+hZXlmDuTqpn5+GNHzUhwUoQ92/RccL6CxWniufdI8T2eJV85GZZtG/6BQQyyIQsP9tikZyjd30
-	TMM7jkig==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=ziuoMgc/ey1ywwvVpWNiw5KiP0jnbcZyfomPc/+SfgU=; b=kiH4eAL6xJyuI8
+	mT+m2ml/khj8nCZuqmjjrBQVu9pbaxyPOwc2WduMcgoX6gIl8hXl2iIdLg63yCOJiFHD/TEA1x9BH
+	j3HDBxW1fPoi91qmBETZM96LLqQwKDoiDtDxm07vdy1sjd8du9GVwWtqWELcAvIWiC0Y13S8nJdBH
+	C131TvCf7Slb43WP9yDVBWLp2BV9mkitb6bF0iZG/gK9SjJVS/OM1uQ0R195GTtO8rx3LkFdKQWte
+	WrFrJ4qdJ1BWBlpTEqWzeqwfx50pqR6xksP83Hn1nv/Yb6ECIj1KDQ+FEGGvS3RSD9V571gWR9hzM
+	V8qNJ6uGQ1yea9zgzqkg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaw7D-00000009Dnj-04FG;
-	Tue, 08 Dec 2026 14:24:23 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xawAK-00000009E68-1umW;
+	Tue, 08 Dec 2026 14:27:40 +0000
+Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaw7B-00000009Dn4-2D1f
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 14:24:22 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 01E1D40E91;
-	Tue,  8 Dec 2026 14:24:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D716C1F00A04;
-	Tue,  8 Dec 2026 14:24:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796739860;
-	bh=SjW23HTjaETJ0ChUGoy3jkuOx8gFbdQVfOSWdpY9qFg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Km5ZfEztlMqo90kjjS2ixRK26e1QmhGIXRu0AK/QdCKc54F14mcRXiW/dYyWAX4D0
-	 688AchHPH19tmX6WjKK2a8Ecl2lgrtR9tOasLUzWwe3NlIuIbR8tW/+DDZ2dARUPFR
-	 W1Ulo7kRn7vuoJn3XqY6hx+QwilqaM1fMGs9i6TFMwC3eUQoZPDOMXGHFgB42j3e6o
-	 MDO6q6vz7v+HoqlvdQrdaVImt2prGLaT4nmvvkYykeApdeacbU6qCtVIb1KaZ5LwTs
-	 xy9wwHLudk0nnaRYAefKXvH3rW8B6PRqRsTdM8yRrruOZN3BFNkv703vU03tPdff8P
-	 lup6tLDNESg+g==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xaw78-00000008fry-0wpG;
-	Tue, 08 Dec 2026 14:24:18 +0000
-Date: Tue, 08 Dec 2026 14:24:17 +0000
-Message-ID: <867bhjx33i.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Kajetan Puchalski <kajetan.puchalski@arm.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
+	id 1xawAH-00000009E4x-3pT2;
+	Tue, 08 Dec 2026 14:27:35 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=ziuoMgc/ey1ywwvVpWNiw5KiP0jnbcZyfomPc/+SfgU=; b=zIElpwkzdu2O9Ndu68HDbZkk+f
+	99SYuMY8W/YM7VR5MaqiMtrXF9hJMHz6uRVOAy1BNMdf3Znv48QQOY4F9e75GDziXXatBgdcxWL0v
+	umL48V7j4cc/3U4y/pBTLVQ8cDlsuIFysiCRhFdFO4rYdi2DspowPVXqQ+X2IsiEsawryfEK6lAnZ
+	RoKech2aLrYlbOGLC5482SEGNmFYG2mYW0tzbNO0SXU7lNQx8JP+3W/94Dhv9kCpJ0P+aiwW0P4me
+	qlkJjfzYDjX0dL/9e/B/EvzW4YKke/t62QDaHlULiCwaLnNbMSaMZxyq3pEy47RzYOJS+uXHP1Zf9
+	O5jFGB8g==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Diederik de Haas <diederik@cknow-tech.com>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev
-Subject: Re: [PATCH] KVM: arm64: Mark HACR_EL2 as non-VNCR
-In-Reply-To: <20261208141227.696880-2-kajetan.puchalski@arm.com>
-References: <20261208141227.696880-2-kajetan.puchalski@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RESEND 0/3] Add support for FriendlyElec NanoPC-T6 Plus
+Date: Tue,  8 Dec 2026 15:27:17 +0100
+Message-ID: <179674003495.2345310.9202137807295153802.b4-ty@b4>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261104110640.1132917-1-diederik@cknow-tech.com>
+References: <20261104110640.1132917-1-diederik@cknow-tech.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: kajetan.puchalski@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261208_062733_956766_DF1590CE 
+X-CRM114-Status: GOOD (  11.39  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -88,54 +70,37 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 08 Dec 2026 14:12:27 +0000,
-Kajetan Puchalski <kajetan.puchalski@arm.com> wrote:
+
+On Wed, 04 Nov 2026 12:05:03 +0100, Diederik de Haas wrote:
+> This serie adds support for the newest member in the NanoPC-T6 series,
+> the NanoPC-T6 Plus:
+> https://wiki.friendlyelec.com/wiki/index.php/NanoPC-T6_Plus
 > 
-> HACR_EL2 is marked as a VNCR register, despite it not having a VNCR slot
-> and already having a non-VNCR storage slot allocated to it.
-> This results in the "bad_vncr_trap" path being hit on access.
+> The main differences between the NanoPC-T6 Plus and the NanoPC-T6 LTS are:
+> - use of LPDDR5 RAM
+> - addition of an M.2 B-key connector for a 4G LTE module and a companion
+>   NanoSIM card slot.
+> - different audio codec (Everest ES8389)
 > 
-> Fix the register classification by marking it as access_rw.
-> 
-> Fixes: 9b9cce60be85 ("KVM: arm64: nv: Add EL2_REG_VNCR()/EL2_REG_REDIR() sysreg helpers")
-> Signed-off-by: Kajetan Puchalski <kajetan.puchalski@arm.com>
-> ---
->  arch/arm64/kvm/sys_regs.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-> index 5555e17a7710..b1736b56ef38 100644
-> --- a/arch/arm64/kvm/sys_regs.c
-> +++ b/arch/arm64/kvm/sys_regs.c
-> @@ -3860,7 +3860,7 @@ static const struct sys_reg_desc sys_reg_descs[] = {
->  	EL2_REG_VNCR_FILT(HFGRTR_EL2, fgt_visibility),
->  	EL2_REG_VNCR_FILT(HFGWTR_EL2, fgt_visibility),
->  	EL2_REG_VNCR(HFGITR_EL2, reset_val, 0),
-> -	EL2_REG_VNCR(HACR_EL2, reset_val, 0),
-> +	EL2_REG(HACR_EL2, access_rw, reset_val, 0),
->  
->  	EL2_REG_FILTERED(ZCR_EL2, access_zcr_el2, reset_val, 0,
->  			 sve_el2_visibility),
+> [...]
 
-Err. Nice one. This definitely wants a:
+Applied, thanks!
 
-Cc: stable@vger.kernel.org
+[1/3] dt-bindings: arm: rockchip: Add FriendlyElec NanoPC-T6 Plus
+      commit: 63fff27f6d0b37b09ccb8e081f1800e6ade95b15
+[2/3] arm64: dts: rockchip: Move sound cards to board files for NanoPC-T6
+      commit: c95d6b7b0ce910073433dc6b80f672593ef55364
+[3/3] arm64: dts: rockchip: Add support for FriendlyElec NanoPC-T6 Plus
+      commit: bd0f93580d52299aea79df31ecafd4e5b2f8e79b
 
-It'd be interesting to expand the get-reg-list test to at least
-perform an access to the listed registers, which would find those.
-
-Thanks,
-
-	M.
-
+Best regards,
 -- 
-Without deviation from the norm, progress is not possible.
+Heiko Stuebner <heiko@sntech.de>
 
