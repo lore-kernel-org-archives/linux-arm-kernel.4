@@ -2,68 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42892606A33A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 14:50:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88F16606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 14:54:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g1zqhgi8;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=fiwfzs6b
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0Z+A4yeN;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YPQwnj1X
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:To:Cc:Date:Message-Id:
-	Subject:Mime-Version:Content-Transfer-Encoding:Content-Type:From:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MDQYuynpsJ21LDd0fhZg1c+n6OjICEuoFUPsaUHH2QA=; b=g1zqhgi8alcPMx0RvSRvIEMhul
-	juAuJD3M6S+Qrfp3NpRGX/3uJp5frhQ05Igh2Yff2jRi5QNCFFg/sDmDq+ydxpvmydKVp0XIb8G4Z
-	3uWxTSC4x/aUcjW2FADwySN2mKUP9t6q1BQ7VjHmljhiDLaQG24kCUo6dnxBlpvyKlCGTAurmrrhI
-	38JsjqN0ZD8BURuspe/Dn3ZcTRxbG+bkG/6xwhNv0QAjlmy6f2j0fyP2Icp24021rZHoP9M3z5EU9
-	8aRzN/+t62IioixbHGycDYw1GhoQ17/ipAQk2k+tVg1df3pK6wI7X5Mw84128pdGJy1Nk+YVWoetC
-	AAmGZRRQ==;
+	bh=N+LYF0LGU0t9lzkrg+K00c/Fv4ow2+UOf5BWF7fKKiA=; b=0Z+A4yeNu0gYT7S8m1K1yDqdzG
+	H3vTvTSjaHrgSamA+DlV0dXdSarzcwWEHpFyqL3QOtJ4+eyB8e6FU77H36hGv+/VBQWUOAV5lmJrd
+	i2sjbe+0YL3lrX8F4YAMp0fEt/x3oITXaBAH2vdkiP1MGGw4OxB+IpS5S3N/EosR2Fnz8M+Lg9qm5
+	kvUH4+v0x5eGk3/jmZxG2BIQysaJdwccbrdAv2qvlw6erFkPhyJpG06kZ8Q/s9y1HcmThNyAsETX5
+	aitz/5QEmatgm3qgjKCT+AJDla6b6elb9SjKuFuV47fwjhmrbehD9KfgTfvLlpxP2QbIFyoLlZAzH
+	ZK/XlbHg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawVp-00000009I1j-03l8;
-	Tue, 08 Dec 2026 14:49:49 +0000
-Received: from mail-m49198.qiye.163.com ([45.254.49.198])
+	id 1xawZf-00000009IYN-2AZz;
+	Tue, 08 Dec 2026 14:53:47 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawVi-00000009I0e-0YDN
+	id 1xawZd-00000009IX4-063F
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 14:49:44 +0000
-Received: from smtpclient.apple (unknown [124.126.141.224])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 702cc0be1;
-	Tue, 8 Dec 2026 22:49:37 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	Tue, 08 Dec 2026 14:53:45 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 312606262D;
+	Tue,  8 Dec 2026 14:53:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BAB41F00A1A;
+	Tue,  8 Dec 2026 14:53:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796741623;
+	bh=N+LYF0LGU0t9lzkrg+K00c/Fv4ow2+UOf5BWF7fKKiA=;
+	h=From:To:Cc:Subject:Date;
+	b=YPQwnj1XPN36ZaxRf50pRZ8YmKe0uoANn4GGi4GF4+mhepZDt8a6W/hO1R+1RaWqv
+	 TjCmoq4vzAPV2KVBIisG5CrNfahEAdcIKvcT6sKtKTyUQu8rUARLj4TzBYcMW5cbK6
+	 S4o+Itvz4azB3mx+r3Y/cqCbS8bB7Z8t2cWafiM393fd8z1OgW7EUIvVOswKMjFovo
+	 NPOc9c/m6zX/oyVmnX1gfm+2mNt174gHR7ur2h5C7HpqpgCiZvl5RIp+/S9PtAwzDP
+	 eGqcTpEz3xJ/btDMYUPlpKdOUd0vkfpby8IWTFtwKBLOxZIy9P1zfUHNOl9zl/m+DL
+	 +UUhTlX3dx+oA==
+From: Chen-Yu Tsai <wens@kernel.org>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Chen-Yu Tsai <wens@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Arun Iyengar <aiyengar1990@gmail.com>,
+	James Hilliard <james.hilliard1@gmail.com>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Subject: [PATCH net 0/2] net: stmmac: Align DMA buffer sizes to 16 bytes
+Date: Tue,  8 Dec 2026 22:53:32 +0800
+Message-ID: <20261208145335.2357050-1-wens@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] media: s5p-jpeg: set drvdata before video_register_device()
-Message-Id: <7FA5F8F7-BF7B-4ABF-8449-3AE0C63CFED5@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 22:49:27 +0800
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
- linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-To: Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>,
- Jacek Anaszewski <jacek.anaszewski@gmail.com>,
- Sylwester Nawrocki <s.nawrocki@samsung.com>,
- linux-media@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa25621adc403a1kunm487d85c44c9a
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHU8eVk8eGUgYGklISEpIS1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSU9VSklNVUpPSlVJSU9ZV1kWGg8SFR0UWUFZS1VLVUtVS1
-	kG
-DKIM-Signature: a=rsa-sha256;
-	b=fiwfzs6bOHIYLe/sNAbTHTT2LeJVIN3sbpR5NCYzxgeSXAdSJ9GxFA73BomR85emXzS7tca8fBzVR9olzZwM2uFwBWnKjUo2R0GelVGK1jW9uqNAyEFrn/kfWYQTVWsxm2JgH3zon3UE7ODly03pi8xxDOHf2fykXvJA8MVTU8M=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=MDQYuynpsJ21LDd0fhZg1c+n6OjICEuoFUPsaUHH2QA=;
-	h=date:mime-version:subject:message-id:from;
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_064942_443711_88FD0E6E 
-X-CRM114-Status: GOOD (  19.20  )
-X-Spam-Score: -2.1 (--)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,144 +74,130 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-s5p_jpeg_probe() registers two video devices before it stores the driver
-data: video_register_device() is called for the encoder at
-drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c:2924 and for the
-decoder at :2954, while the matching video_set_drvdata() calls are at
-:2931 and :2961 (master 292ac9b693fa).
+Hi,
 
-Once the encoder registration has returned, /dev/video0 can be opened
-and s5p_jpeg_open()
-(drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c:948) runs with
-video_drvdata(file) still NULL (:950).  It allocates the per-open
-context (:956) and the first dereference is
-mutex_lock_interruptible(&jpeg->lock) (:960), which takes the lock
-address from the NULL pointer.  The same window exists between the
-decoder registration and its video_set_drvdata() (:2954, :2961).
+As previously mentioned in my reply [1] to Arun's patches, I thought
+that the buffer sizes used for normal descriptors in the stmmac driver
+should be fixed.
 
-Trace from a v7.3 KASAN test kernel with an unmodified s5p_jpeg module.
-The open() came from a second CPU while the probe thread was held for 3
-s right after __video_register_device() by a kretprobe test module:
+Arun observed that the DMA engine on dwmac-sun8i hardware only works for
+multiples of 4 bytes. That aligns with what I found in various documents
+stating that the buffer size should be aligned to the DMA bus width.
+Since the DMA bus width is not detectable at runtime, just go with the
+largest known bus width at 16 bytes.
 
- BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
- Read of size 8 at addr 0000000000000058 by task cat/84
- CPU: 1 UID: 0 PID: 84 Comm: cat Tainted: G           O        7.3.0 #1 =
-PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  __mutex_lock+0x109/0x1500
-  s5p_jpeg_open+0x78/0x590 [s5p_jpeg]
-  v4l2_open+0x11a/0x250
-  chrdev_open+0x159/0x370
-  do_dentry_open+0x253/0x850
-  vfs_open+0x5a/0x1b0
-  path_openat+0x96d/0xe40
-  do_file_open+0x17c/0x2a0
-  do_sys_openat2+0xbe/0x160
-  __x64_sys_openat+0xd0/0x140
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000058
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+Patch 1 aligns BUF_SIZE_2KiB to the largest 16-byte aligned size below
+2047, or what the 11-bit size field can represent (2032). Some code
+around dealing with 2048 vs 2047 is also removed, as neither value is
+correct. After the patch, 2K buffer size values strictly use BUF_SIZE_2KiB,
+which also eliminates the unaligned RBS1=2047 programming and the 1-byte
+RBS2 spill into an unprogrammed RDES3 in ring mode (recently flagged in
+review of Arun's v3 patch [2]).
 
-The lock is jpeg->lock, the mutex mutex_init() sets up in
-s5p_jpeg_probe()
-(drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c:2857) that both
-vfd_encoder->lock and vfd_decoder->lock point at (:2919, :2949).  It is
-the first member of struct s5p_jpeg
-(drivers/media/platform/samsung/s5p-jpeg/jpeg-core.h:111-112), so with
-jpeg NULL the mutex pointer itself is 0 and what gets locked is the zero
-page, memory that was never initialized as a mutex.  On the test kernel
-CONFIG_DEBUG_MUTEXES makes __mutex_lock() first read lock->magic
-(kernel/locking/mutex.c:625), 0x58 bytes into struct mutex: 0x0 + 0x58 =3D=
+Patch 2 does the same for BUF_SIZE_8KiB, except here only the macro value
+needs to be changed.
 
-0x58, the faulting address.  Without CONFIG_DEBUG_MUTEXES the check is
-not compiled in (kernel/locking/mutex.c:43) and the same call faults on
-lock->owner at 0x0; either way the opening task is killed by the NULL
-pointer dereference.
+The patches were tested on Allwinner H616 (dwmac-sun8i, chain mode, 4 KiB
+TX / 16 KiB RX FIFO) and Rockchip RK3328 (dwmac-rk / DWMAC1000 v3.50a,
+ring mode, 2 KiB TX / 4 KiB RX FIFO), checking the allocated DMA descriptor
+sizes in debugfs for different MTU values. This part was done by hand.
+My coding agent did the same checks on Allwinner H6/H618 and Rockchip
+RK3399 devices.
 
-Store the driver data before each of the two video devices is
-registered, so that an open() always finds the set up s5p_jpeg.  The
-patch has four hunks because the driver has two publish points: the
-first two hunks move video_set_drvdata(jpeg->vfd_encoder, jpeg) from
-after the encoder's video_register_device()
-(drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c:2931) to before it
-(:2924), the last two do the same for the decoder (:2961 to before
-:2954).  Both moved statements only depend on jpeg (:2849) and on the
-already allocated and checked vfd_encoder (:2907) or vfd_decoder
-(:2937).  No error-path changes are needed: a registration failure still
-releases the corresponding video device (:2927, :2957).
+These two patches are the standalone fixes prerequisite to proper jumbo
+frame support for normal- and enhanced-descriptor cores on net-next.
 
-Fixes: bb677f3ac434 ("[media] Exynos4 JPEG codec v4l2 driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/media/platform/samsung...-jpeg/jpeg-core.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-CONFIG_VIDEO_SAMSUNG_S5P_JPEG=3Dm enabled and the s5p_jpeg module built
-from unmodified v7.3 source: an open() of /dev/video0 from a second CPU
-while the probe thread was held for 3 s right after
-__video_register_device() by a kretprobe test module produced the report
-above in 3/3 runs.  With this patch applied the same test gave no KASAN
-report or Oops in 2/2 runs and both video devices registered normally
-once the probe continued.  checkpatch --strict is clean; the probe order
-is the same on master 292ac9b693fa, where the patch applies.
+Further plans:
 
-A reproducer is available privately on request.
+Rather than capping normal-descriptor MTU to a single RX buffer, the
+follow-up series adds full multi-descriptor RX reassembly and unified
+multi-descriptor TX buffer splitting in stmmac_xmit(), allows MTUs
+larger than small (2-4 KiB) per-queue FIFOs up to JUMBO_LEN (9000) via
+per-packet software TX checksum fallback (keeping TX in
+store-and-forward mode) and RX cut-through fallback, and enables jumbo
+frames on dwmac-sun8i. That series is being prepared for net-next
+separately (and will be rebased on top of Lorenzo's XDP RX multi-buff
+rework once it lands), alongside a couple of smaller standalone fixes
+(updating dev->mtu before reopening on live MTU changes, guarding
+against FCS underflow in stmmac_rx_zc(), and fixing dwmac-sun8i DMA
+threshold / TX underflow handling).
 
-diff --git a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c =
-b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-index fdc9d7e0be66..31a37b3a586c 100644
---- a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-+++ b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-@@ -2920,6 +2920,7 @@ static int s5p_jpeg_probe(struct platform_device =
-*pdev)
- 	jpeg->vfd_encoder->v4l2_dev	=3D &jpeg->v4l2_dev;
- 	jpeg->vfd_encoder->vfl_dir	=3D VFL_DIR_M2M;
- 	jpeg->vfd_encoder->device_caps	=3D V4L2_CAP_STREAMING | =
-V4L2_CAP_VIDEO_M2M;
-+	video_set_drvdata(jpeg->vfd_encoder, jpeg);
-=20
- 	ret =3D video_register_device(jpeg->vfd_encoder, VFL_TYPE_VIDEO, =
--1);
- 	if (ret) {
-@@ -2928,7 +2929,6 @@ static int s5p_jpeg_probe(struct platform_device =
-*pdev)
- 		goto m2m_init_rollback;
- 	}
-=20
--	video_set_drvdata(jpeg->vfd_encoder, jpeg);
- 	v4l2_info(&jpeg->v4l2_dev,
- 		  "encoder device registered as /dev/video%d\n",
- 		  jpeg->vfd_encoder->num);
-@@ -2950,6 +2950,7 @@ static int s5p_jpeg_probe(struct platform_device =
-*pdev)
- 	jpeg->vfd_decoder->v4l2_dev	=3D &jpeg->v4l2_dev;
- 	jpeg->vfd_decoder->vfl_dir	=3D VFL_DIR_M2M;
- 	jpeg->vfd_decoder->device_caps	=3D V4L2_CAP_STREAMING | =
-V4L2_CAP_VIDEO_M2M;
-+	video_set_drvdata(jpeg->vfd_decoder, jpeg);
-=20
- 	ret =3D video_register_device(jpeg->vfd_decoder, VFL_TYPE_VIDEO, =
--1);
- 	if (ret) {
-@@ -2958,7 +2959,6 @@ static int s5p_jpeg_probe(struct platform_device =
-*pdev)
- 		goto enc_vdev_register_rollback;
- 	}
-=20
--	video_set_drvdata(jpeg->vfd_decoder, jpeg);
- 	v4l2_info(&jpeg->v4l2_dev,
- 		  "decoder device registered as /dev/video%d\n",
- 		  jpeg->vfd_decoder->num);
+Along with the follow-up multi-descriptor RX/TX and FIFO fallback
+patches, jumbo frames were verified up to 5-descriptor MTU 9000 frames
+(including 1-4 byte FCS straddles): on Rockchip RK3328 (ROC-RK3328-CC
+<-> ROCK Pi E) across 36-size IPv4 UDP sweeps (up to 9014-byte Ethernet
+frames), SHA-256-verified bidirectional IPv4/IPv6 TCP streams (with TX
+COE both on and off), and 802.1Q VLAN-100 tagged jumbo frames (up to
+9018 bytes); on Rockchip RK3399 (ROC-RK3399-PC) against Allwinner H6
+(PINE H64) across 36-size IPv4 UDP sweeps and 64 MiB bidirectional IPv4
+TCP streams (up to 9014-byte Ethernet frames); and in earlier Allwinner
+H616 (Orange Pi Zero 2, up to 4088-byte wire) and H618 (Orange Pi Zero
+3, up to 2028-byte switch limit) tests, with zero RX/TX descriptor
+errors or underflows. This part was done by the agent. The test also
+hit some odd failure on the H6 and H618, which the agent identified as
+TX COE desynchronizing, similar to what the .bugged_jumbo flag mitigates.
+
+I believe this work overlaps or supersedes what Arun and James have been
+working on, and also has context overlap with some other patches on the
+list, so I want to discuss how to move forward:
+
+- Lorenzo Bianconi's "reject XDP TX frames exceeding descriptor limits"
+  [3]: direct context overlap in common.h right below BUF_SIZE_2KiB, and
+  stmmac_xdp_max_buf_len() uses BUF_SIZE_2KiB - 1 (which would become
+  unaligned 2031 after Patch 1).
+- Arun Iyengar's normal-descriptor MTU cap [4] and TX length drop [5]
+  patches: overlapped/superseded by this series and the follow-up
+  multi-descriptor RX/TX work.
+- James Hilliard's "preserve RX checksum capability when offload is
+  disabled" [6]: fixes the same rx_coe bug needed by the follow-up RX
+  cut-through work (we can build on his patch).
+- James Hilliard's dwmac-sun8i rx-all series [7] and Lorenzo's XDP RX
+  multi-buff series [8]: context overlap with the follow-up dwmac-sun8i
+  and stmmac_rx()/stmmac_rx_zc() patches.
+
+A couple of my boards went unreachable while running the tests, due to
+bugs in earlier revisions, or the H6 hardware issue. And I need to
+rework my home lab network and remove the router switch sitting in the
+center of my network topology that doesn't support jumbo frames. So this
+follow-up work might not make it before the merge window.
+
+
+Please have a look.
+
+
+Thanks
+ChenYu
+
+[1] https://lore.kernel.org/r/CAGb2v664HN=K_rmHo6c8vUruiO=oSx_xyP6+R=W4=mayxGfNCw@mail.gmail.com
+[2] https://lore.kernel.org/r/20261207112226.39835-1-pabeni@redhat.com
+[3] https://lore.kernel.org/r/20261207-stmmac_xdp_tx_unmap_fix-v1-1-061724dd4624@oss.qualcomm.com
+[4] https://lore.kernel.org/r/20261128-sun8i-emac-mtu-limit-v3-1-1ddcb25eba45@gmail.com
+[5] https://lore.kernel.org/r/20261128-stmmac-ndesc-tx-len-v1-1-69f737224dc0@gmail.com
+[6] https://lore.kernel.org/r/20261207-submit-stmmac-rx-checksum-capability-v1-v6-1-92458d03b9c9@gmail.com
+[7] https://lore.kernel.org/r/20261207-submit-sun8i-rxall-v1-v5-0-218cf8d99913@gmail.com
+[8] https://lore.kernel.org/r/20261204-stmmac-rx-mb-v14-0-5506796fd39e@oss.qualcomm.com
+
+Chen-Yu Tsai (2):
+  net: stmmac: align BUF_SIZE_2KiB to 16 bytes within 11-bit descriptor
+    field
+  net: stmmac: align BUF_SIZE_8KiB to 16 bytes within 13-bit descriptor
+    field
+
+ drivers/net/ethernet/stmicro/stmmac/common.h    |  4 ++--
+ drivers/net/ethernet/stmicro/stmmac/descs_com.h | 10 ++++++----
+ drivers/net/ethernet/stmicro/stmmac/norm_desc.c |  2 +-
+ 3 files changed, 9 insertions(+), 7 deletions(-)
+
+-- 
+2.53.0
 
 
