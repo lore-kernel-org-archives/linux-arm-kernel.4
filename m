@@ -2,83 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 795BC606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 09:17:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B25606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 09:21:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CgIIPo/P;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=WA2X/vep
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Oq7z+j6G;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Asx1oVtO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:
-	From:Subject:Cc:Message-Id:Date:Content-Type:Content-Transfer-Encoding:
-	Mime-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=FT7ZxcNc97m65n0NbgmavCeZqDfxwI5y4+LHBQmV+i0=; b=CgIIPo/PdLMC2B
-	yL/MyYqrVFNsTWhVt/S5E05MG1iM3XZbcgOZ2NlOcHGEAq0cPiHUhsKcs0B05DwTxoeQsoRfiJ437
-	p67K0hA5Md7gK/O7ffpK+Sqq+/NWGtL1tkIHLa3+fNTLZRH9kSExrgRoUS3v+m+9a3UDNloHYvkci
-	dYbX+/0ItzidHAlBLc/bbnnkuvG1id/ew2NElcXXvp+qP0H2QoyZyx9iVexYxhL7HDepyvA8C96cN
-	QGPa2Lw8AImO57xFiRe6EIf21S9FMjNglUYQ+cfmggbYnycDPL3cj6wLseM7DlZ9KDTYtc1rcOUuF
-	6/sxB9g+G7KSuOH6X8Jw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=dtPWnfgmgPIVuUGvYuvcdXClQK6dZBtHklQtOVLO1LE=; b=Oq7z+j6GYLOrYsLSE+YQC4QADX
+	L0FL3he2cREcwLXIxdep77Px08h2lwauds7fa2/oYwU0KFPZBTLymcDcCPHsHjuUW9HrL+HAPN/ll
+	9EEHklMEkaBwzu7mLlsXO9/OyVAPnVOGyOnSn8HgfSfbiUbjxOA9gIBOvrCQBFNqKRfXqGDnZbn/Y
+	Tk/8s+CVHqvp5rm5ut+ZIGle+aYMZGowsxUM3PFiTE8BIQ+50txOZkDsps9ivxOErkFA4csBjXVNs
+	evLcqFDPoTT6w4GZoemjpXmzcfXD7+2HMGarqmW7SUw/XI2kIS4xOWLQEzxEHfZFuZ7rRRbppmLkc
+	cjKnn+LA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xarJx-00000008b5c-3Pw5;
-	Tue, 08 Dec 2026 09:17:13 +0000
-Received: from sender5-op-o15.zoho.com ([165.173.182.15])
+	id 1xarO3-00000008bbR-3K8R;
+	Tue, 08 Dec 2026 09:21:27 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xarJu-00000008b3n-2S9u;
-	Tue, 08 Dec 2026 09:17:12 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1796721385; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=afwuDPXC1nIBepN08H5ip7TFRfdDVz53eLqoAnZZyJN78D1znpMRRIxF3+2ZSU9nMot8GD1GHUzqAE/A5KwxVmArWXTMrtczmWBtO8IQrclRuG8TqhR9DHZ9Rv9qbP8bs9HF7JUaFa5zAxOcQSQubD+VziaBefSX8GbAK1QWcGY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796721385; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=FT7ZxcNc97m65n0NbgmavCeZqDfxwI5y4+LHBQmV+i0=; 
-	b=jxKFwF/oDoXPJCV0QlgZttpBL2i5QfSnqzWPEnUT496KydPKzWfKY69giCxhWMhqpgl9ANdJ9D2yDWoKrGuWMak0k4OGprd1dPH+X2nqMc7C5JPfPZHdvARzjf7arXYH0qhwzeqaixzcFr5ipI5rCOzJEIZYSyyQqMIumUOrbG8=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=pigmoral.tech;
-	spf=pass  smtp.mailfrom=junhui.liu@pigmoral.tech;
-	dmarc=pass header.from=<junhui.liu@pigmoral.tech>
-DKIM-Signature: a=rsa-sha256; b=WA2X/vepaejfiMvrppxFi9fJIuEV1saD+kAObRcw88dSiAwAMCrKm1alp6McQ4U5QZ9QA8OscqAmvirw5rSgFhvQEnHlC4fwnpkk+5EFqe0ReEyt1c+bC8XBQf107gK1epmIcqMNXGUWXn211mfptbUDIIwMyJiLmlSFZnChClI=; c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1; bh=FT7ZxcNc97m65n0NbgmavCeZqDfxwI5y4+LHBQmV+i0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796721382159618.4521390737586;
-	Tue, 8 Dec 2026 01:16:22 -0800 (PST)
+	id 1xarO0-00000008bb2-1m16
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 08 Dec 2026 09:21:26 +0000
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B861NfY956433;
+	Tue, 8 Dec 2026 09:21:17 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=dtPWnfgmgPIVuUGvYuvcdXCl
+	QK6dZBtHklQtOVLO1LE=; b=Asx1oVtOt36Z3awANcMctmykENCnULubvcMNL1k4
+	17THCxiafQT2AxmRr30tCEB8gOEspp7B39uvYrB/jOErqm6w69FQtpK4eeHuptQ9
+	qZumBBtWmgGoq86mkE9CA3efAYh/DHd+qWoGhSUFeqAI3ytNqOAPReb9OH7Meg8G
+	9f6lYLvxVJgqYjrIiYvPfiD6vzF1Sb8nHvtaSNTZgLNvEspYDzEsPvVF4JDtQZ0G
+	3tVFawt8lF+fGe0E7HpRSpUsxc4vzMNmxqriocwUcDh4+GujTl2KTWJ3JLOLHz1M
+	PtFWWPc6Z5YQq3hn5JrCCKV/oFtwizai/2UmVur2nUl09Q==
+Received: from apblrppmta02.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je4hctejq-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 09:21:16 +0000 (GMT)
+Received: from pps.filterd (apblrppmta02.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B89JNWl2487673;
+	Tue, 8 Dec 2026 09:21:12 GMT
+Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-bibekkum-hyd.qualcomm.com [10.147.243.199])
+	by APBLRPPMTA02.qualcomm.com (PPS) with ESMTPS id 6B89LCix2489880
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 09:21:12 +0000 (GMT)
+Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4253010)
+	id 69DE4607; Tue,  8 Dec 2026 14:51:12 +0530 (+0530)
+Date: Tue, 8 Dec 2026 14:51:12 +0530
+From: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+To: Robin Murphy <robin.murphy@arm.com>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>, iommu@lists.linux.dev,
+        linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        Prakash Gupta <prakash.gupta@oss.qualcomm.com>
+Subject: Re: [PATCH RFC] iommu/arm-smmu: allow per-impl capability override
+ and prot masking
+Message-ID: <20261208092112.e6pfenbo5lrjrt5a@hu-bibekkum-hyd.qualcomm.com>
+References: <20261201-vfio_non_coherent-v1-1-0e6f78e111bb@oss.qualcomm.com>
+ <cc994cf3-0b04-4a4d-8160-c5a823edafff@arm.com>
+ <20261207134057.yngkc63jhirbg5zn@hu-bibekkum-hyd.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 17:15:47 +0800
-Message-Id: <DNF8K80AESL0.2NJQNOIOZ9NYL@pigmoral.tech>
-Cc: <linux-riscv@lists.infradead.org>, <linux-kernel@vger.kernel.org>, "Paul
- Walmsley" <paul.walmsley@sifive.com>, "Palmer Dabbelt" <palmer@sifive.com>,
- "Conor Dooley" <conor@kernel.org>, <devicetree@vger.kernel.org>,
- <linux-csky@vger.kernel.org>, <linux-clk@vger.kernel.org>,
- <linux-arm-kernel@lists.infradead.org>, <linux-sunxi@lists.linux.dev>,
- <linux-rtc@vger.kernel.org>, "Icenowy Zheng" <uwu@icenowy.me>, "Han Gao"
- <rabenda.cn@gmail.com>
-Subject: Re: [PATCH v2 07/17] dt-bindings: clock: sunxi-ng: document the
- Allwinner V861 CCUs
-From: "Junhui Liu" <junhui.liu@pigmoral.tech>
-To: <gaohan@iscas.ac.cn>, "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt"
- <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre
- Ghiti" <alex@ghiti.fr>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Guo
- Ren" <guoren@kernel.org>, "Thomas Gleixner" <tglx@kernel.org>, "Radu
- Rendec" <radu@rendec.net>, "Samuel Holland" <samuel.holland@sifive.com>,
- "Daniel Lezcano" <daniel.lezcano@kernel.org>, "Inochi Amaoto"
- <inochiama@outlook.com>, "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney"
- <bmasney+clk@redhat.com>, "Jerome Brunet" <jbrunet+clk@baylibre.com>,
- "Chen-Yu Tsai" <wens@kernel.org>, "Jernej Skrabec"
- <jernej.skrabec@gmail.com>, "Samuel Holland" <samuel@sholland.org>,
- "Philipp Zabel" <p.zabel@pengutronix.de>, "Alexandre Belloni"
- <alexandre.belloni@bootlin.com>, "Maxime Ripard" <mripard@kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261208-v861-v2-0-5f227d05c20a@iscas.ac.cn>
- <20261208-v861-v2-7-5f227d05c20a@iscas.ac.cn>
-In-Reply-To: <20261208-v861-v2-7-5f227d05c20a@iscas.ac.cn>
-X-ZohoMailClient: External
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <20261207134057.yngkc63jhirbg5zn@hu-bibekkum-hyd.qualcomm.com>
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Authority-Analysis: v=2.4 cv=VeFir1p9 c=1 sm=1 tr=0 ts=6b17cc0c cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=NEAV23lmAAAA:8
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=8rWy6zfcAAAA:8 a=1G_XWcGQBfzE_8WM3KMA:9
+ a=CjuIK1q_8ugA:10 a=YjdVzJdQTyZRADMV7wFX:22
+X-Proofpoint-ORIG-GUID: OBwAglvu98gTfHXk0IUx1ENuEM4-ACqd
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX4QMv98cFATdZ
+ iMZU+7+m7mdX90o8n9ZmAT/SXViHqSFg8uw/pICFweWIPqMzG4Ryi5KM+fbz38HnBgJFhxQNMXO
+ 5LLX+lL4vPRIDYz4THgoQdg89oVMb2YBZAB6F+0PJoW3QlaznOM+BRdd4DdzJQkhKYJJDtX1gcr
+ diV+S+JM4CjiZG2GRvXA7FeO2AtAdrxNV77sbSNGr8vkI+5eNE4U4IlcAQ+L7l5kaEVigEXJLAK
+ dGgyEUlQPDi059eKDq0Uys2xsQpOX2vzFza1LraI923TWGOz2lud9WKjOfFrhkLpfsN+6VqJbmm
+ iN8gDzy8wl3Asfm6os+22dFOXjUUyvSb8VosMTPxqpZx+9H7pWVYBdykIJUkwJHWnvwhVHpY2hZ
+ WD5Grjp5HJTFZ0FtlQvWzg4Egl7KFDr7KfW8Q5fMUvR4eTohQm/qy5U2SBU4HTFkgDuUdzjJ2JV
+ U0EL92jTqkSzaBRQSQA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX8TD3KGY+cR4K
+ GbT0wvL1KEI5Uk0Df1b/+WbS46bc3hIbbNuVns7V91zBYs927/mtMnyqplrr6klKMLQQshXtCLT
+ uwyL0kHLjhBghTDh0O/B7DUXTNtFV3s=
+X-Proofpoint-GUID: OBwAglvu98gTfHXk0IUx1ENuEM4-ACqd
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 bulkscore=0 impostorscore=0 suspectscore=0 malwarescore=0
+ clxscore=1015 adultscore=0 lowpriorityscore=0 priorityscore=1501 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080030
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_011711_136021_F8946C60 
-X-CRM114-Status: GOOD (  15.29  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261208_012124_612494_8DCBE826 
+X-CRM114-Status: GOOD (  25.97  )
+X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,376 +116,402 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNWANTED_LANGUAGE_BODY autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Han,
-
-On Tue Dec 8, 2026 at 12:09 AM CST, Han Gao via B4 Relay wrote:
-> From: Han Gao <gaohan@iscas.ac.cn>
+On Dec 07, Bibek Kumar Patro wrote:
+>On Dec 01, Robin Murphy wrote:
+>>On 2026-12-01 3:56 pm, Bibek Kumar Patro wrote:
+>>>An SMMU can expose non-coherent translation interfaces while cache
+>>>coherency is managed outside the IOMMU driver. Such instances do not set
+>>>ARM_SMMU_FEAT_COHERENT_WALK, causing arm_smmu_capable() to reject
+>>>IOMMU_CAP_CACHE_COHERENCY and preventing VFIO and iommufd binding.
+>>>
+>>>iommufd also sets IOMMU_CACHE for its mappings. On a non-coherent
+>>>interconnect, io-pgtable translates this into Normal WB-RA-WA,
+>>>Inner-Shareable attributes that request snoops the interconnect cannot
+>>>provide.
+>>>
+>>>Add implementation hooks for overriding capability queries and masking
+>>>unsupported protection flags. Apply the protection mask only when
+>>>ARM_SMMU_FEAT_COHERENT_WALK is absent, preserving the existing behavior
+>>>for coherent instances.
+>>
+>>Heck no. If you want an unsafe VFIO mode that allows userspace to 
+>>abuse a lack of coherency to leak stale kernel data from 
+>>newly-allocated pages, propose a VFIO interface for that. Do not 
+>>hack individual IOMMU drivers to just lie and claim somethning is 
+>>safe that isn't.
+>>
 >
-> The V861 has a main CCU and a PRCM CCU. Add the binding and the clock
-> and reset indices for both.
+>Agree though, this is a hack which is to start a discussion.
+>Instead of lying about the device coherency, maybe
+>we can a introduce a new IOMMU_CAP_NONCOHERENT_USER_MANAGED
+>capability along with a vfio ioclt VFIO_DEVICE_FEATURE_DMA_COHERENCY_OVERRIDE
+>so to let userspace manage coherency.
 >
-> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
-> ---
->  .../bindings/clock/allwinner,sun252i-v861-ccu.yaml |  87 ++++++++++++++
->  include/dt-bindings/clock/sun252i-v861-ccu.h       | 127 +++++++++++++++=
-++++++
->  include/dt-bindings/clock/sun252i-v861-r-ccu.h     |  14 +++
->  include/dt-bindings/reset/sun252i-v861-ccu.h       |  55 +++++++++
->  include/dt-bindings/reset/sun252i-v861-r-ccu.h     |  12 ++
-
-I suggest renaming these header files to "allwinner,sun252i-v861-ccu.h"
-and "allwinner,sun252i-v861-r-ccu.h" to match their compatible strings.
-
-This keeps consistency with the recently introduced A733 CCU bindings [1]
-and other modern DT bindings.
-
-[1] https://lore.kernel.org/linux-sunxi/20261112-a733-clk-v7-1-db7c5451ffa2=
-@pigmoral.tech/
-
-Best regards,
-Junhui Liu
-
->  5 files changed, 295 insertions(+)
+>And for the leak stale kernel data concern,  
+>arch_sync_dma_for_device() should be called for each pages as it's 
+>mapped,
+>where coherency is managed through userspace
+>(indicated through hwpt->user_managed_coherent, set whenever
+>IOMMU_CAP_NONCOHERENT_USER_MANAGED apability is used)
 >
-> diff --git a/Documentation/devicetree/bindings/clock/allwinner,sun252i-v8=
-61-ccu.yaml b/Documentation/devicetree/bindings/clock/allwinner,sun252i-v86=
-1-ccu.yaml
-> new file mode 100644
-> index 000000000000..d7df95c8541a
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/allwinner,sun252i-v861-ccu.=
-yaml
-> @@ -0,0 +1,87 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/clock/allwinner,sun252i-v861-ccu.yaml=
-#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Allwinner V861 Clock Control Unit
-> +
-> +maintainers:
-> +  - Han Gao <gaohan@iscas.ac.cn>
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - allwinner,sun252i-v861-ccu
-> +      - allwinner,sun252i-v861-r-ccu
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    minItems: 3
-> +    items:
-> +      - description: High Frequency Oscillator (usually at 24MHz)
-> +      - description: Low Frequency Oscillator (usually at 32kHz)
-> +      - description: Internal Oscillator
-> +      - description: Peripherals PLL (200 MHz output)
-> +
-> +  clock-names:
-> +    minItems: 3
-> +    items:
-> +      - const: hosc
-> +      - const: losc
-> +      - const: iosc
-> +      - const: pll-periph
-> +
-> +  "#clock-cells":
-> +    const: 1
-> +
-> +  "#reset-cells":
-> +    const: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - clock-names
-> +  - "#clock-cells"
-> +  - "#reset-cells"
-> +
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          const: allwinner,sun252i-v861-ccu
-> +    then:
-> +      properties:
-> +        clocks:
-> +          maxItems: 3
-> +        clock-names:
-> +          maxItems: 3
-> +
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          const: allwinner,sun252i-v861-r-ccu
-> +    then:
-> +      properties:
-> +        clocks:
-> +          minItems: 4
-> +        clock-names:
-> +          minItems: 4
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    clock-controller@2001000 {
-> +        compatible =3D "allwinner,sun252i-v861-ccu";
-> +        reg =3D <0x02001000 0x1000>;
-> +        clocks =3D <&osc24M>, <&rtc 0>, <&rtc 2>;
-> +        clock-names =3D "hosc", "losc", "iosc";
-> +        #clock-cells =3D <1>;
-> +        #reset-cells =3D <1>;
-> +    };
-> +
-> +...
-> diff --git a/include/dt-bindings/clock/sun252i-v861-ccu.h b/include/dt-bi=
-ndings/clock/sun252i-v861-ccu.h
-> new file mode 100644
-> index 000000000000..1123b894a493
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/sun252i-v861-ccu.h
-> @@ -0,0 +1,127 @@
-> +/* SPDX-License-Identifier: (GPL-2.0-only OR MIT) */
-> +/*
-> + * Copyright (c) 2026 Han Gao <gaohan@iscas.ac.cn>
-> + */
-> +
-> +#ifndef _DT_BINDINGS_CLK_SUN252I_V861_CCU_H_
-> +#define _DT_BINDINGS_CLK_SUN252I_V861_CCU_H_
-> +
-> +#define CLK_PLL_DDR		0
-> +#define CLK_PLL_PERIPH0_4X	1
-> +#define CLK_PLL_PERIPH0_2X	2
-> +#define CLK_PLL_PERIPH0_800M	3
-> +#define CLK_PLL_PERIPH0_480M	4
-> +#define CLK_PLL_PERIPH0_600M	5
-> +#define CLK_PLL_PERIPH0_400M	6
-> +#define CLK_PLL_PERIPH0_300M	7
-> +#define CLK_PLL_PERIPH0_200M	8
-> +#define CLK_PLL_PERIPH0_160M	9
-> +#define CLK_PLL_PERIPH0_150M	10
-> +#define CLK_PLL_VIDEO_8X	11
-> +#define CLK_PLL_VIDEO_4X	12
-> +#define CLK_PLL_VIDEO_2X	13
-> +#define CLK_PLL_VIDEO_1X	14
-> +#define CLK_PLL_CSI_8X		15
-> +#define CLK_PLL_CSI_4X		16
-> +#define CLK_PLL_CSI_2X		17
-> +#define CLK_PLL_CSI_1X		18
-> +#define CLK_PLL_AUDIO		19
-> +#define CLK_PLL_AUDIO_DIV2	20
-> +#define CLK_PLL_AUDIO_DIV3	21
-> +#define CLK_PLL_AUDIO_DIV5	22
-> +#define CLK_PLL_AUDIO_4X	23
-> +#define CLK_PLL_AUDIO_1X	24
-> +#define CLK_PLL_NPU_8X		25
-> +#define CLK_PLL_NPU_4X		26
-> +#define CLK_PLL_NPU_2X		27
-> +#define CLK_PLL_NPU_1X		28
-> +#define CLK_AHB			29
-> +#define CLK_APB0		30
-> +#define CLK_APB1		31
-> +#define CLK_APB_UART		32
-> +#define CLK_DE			33
-> +#define CLK_BUS_DE		34
-> +#define CLK_G2D			35
-> +#define CLK_BUS_G2D		36
-> +#define CLK_CE			37
-> +#define CLK_BUS_CE		38
-> +#define CLK_BUS_CE_SYS		39
-> +#define CLK_VE			40
-> +#define CLK_BUS_VE		41
-> +#define CLK_NPU			42
-> +#define CLK_BUS_NPU		43
-> +#define CLK_BUS_SGDMA		44
-> +#define CLK_BUS_NDMA		45
-> +#define CLK_BUS_MSGBOX0		46
-> +#define CLK_BUS_MSGBOX1		47
-> +#define CLK_BUS_SPINLOCK	48
-> +#define CLK_BUS_HSTIMER		49
-> +#define CLK_AVS			50
-> +#define CLK_BUS_TIMER		51
-> +#define CLK_BUS_DBG		52
-> +#define CLK_BUS_PWM		53
-> +#define CLK_DRAM		54
-> +#define CLK_MBUS		55
-> +#define CLK_MBUS_DMA		56
-> +#define CLK_MBUS_VE		57
-> +#define CLK_MBUS_CE		58
-> +#define CLK_MBUS_CSI		59
-> +#define CLK_MBUS_ISP		60
-> +#define CLK_MBUS_G2D		61
-> +#define CLK_BUS_DRAM		62
-> +#define CLK_MMC0		63
-> +#define CLK_MMC1		64
-> +#define CLK_MMC2		65
-> +#define CLK_BUS_MMC0		66
-> +#define CLK_BUS_MMC1		67
-> +#define CLK_BUS_MMC2		68
-> +#define CLK_PSRAM		69
-> +#define CLK_BUS_PSRAM		70
-> +#define CLK_BUS_UART0		71
-> +#define CLK_BUS_UART1		72
-> +#define CLK_BUS_UART2		73
-> +#define CLK_BUS_UART3		74
-> +#define CLK_BUS_I2C0		75
-> +#define CLK_BUS_I2C1		76
-> +#define CLK_BUS_I2C2		77
-> +#define CLK_BUS_I2C3		78
-> +#define CLK_SPI0		79
-> +#define CLK_SPI1		80
-> +#define CLK_SPI2		81
-> +#define CLK_SPIF		82
-> +#define CLK_BUS_SPI0		83
-> +#define CLK_BUS_SPI1		84
-> +#define CLK_BUS_SPI2		85
-> +#define CLK_BUS_SPIF		86
-> +#define CLK_GMAC_25M		87
-> +#define CLK_BUS_GMAC		88
-> +#define CLK_BUS_GPADC		89
-> +#define CLK_BUS_THS		90
-> +#define CLK_I2S0		91
-> +#define CLK_BUS_I2S0		92
-> +#define CLK_AUDIO_CODEC_DAC	93
-> +#define CLK_AUDIO_CODEC_ADC	94
-> +#define CLK_BUS_AUDIO_CODEC	95
-> +#define CLK_USB_OHCI0		96
-> +#define CLK_BUS_OHCI0		97
-> +#define CLK_BUS_EHCI0		98
-> +#define CLK_BUS_OTG		99
-> +#define CLK_BUS_DPSS_TOP	100
-> +#define CLK_TCON_LCD		101
-> +#define CLK_BUS_TCON_LCD	102
-> +#define CLK_CSI			103
-> +#define CLK_CSI_MCLK0		104
-> +#define CLK_CSI_MCLK1		105
-> +#define CLK_CSI_MCLK2		106
-> +#define CLK_BUS_CSI		107
-> +#define CLK_FANOUT_24M		108
-> +#define CLK_FANOUT_12M		109
-> +#define CLK_FANOUT_16M		110
-> +#define CLK_FANOUT_25M		111
-> +#define CLK_FANOUT_27M		112
-> +#define CLK_FANOUT_PCLK		113
-> +#define CLK_FANOUT0		114
-> +#define CLK_FANOUT1		115
-> +#define CLK_FANOUT2		116
-> +
-> +#endif /* _DT_BINDINGS_CLK_SUN252I_V861_CCU_H_ */
-> diff --git a/include/dt-bindings/clock/sun252i-v861-r-ccu.h b/include/dt-=
-bindings/clock/sun252i-v861-r-ccu.h
-> new file mode 100644
-> index 000000000000..41eaf8aab2c0
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/sun252i-v861-r-ccu.h
-> @@ -0,0 +1,14 @@
-> +/* SPDX-License-Identifier: (GPL-2.0-only OR MIT) */
-> +/*
-> + * Copyright (c) 2026 Han Gao <gaohan@iscas.ac.cn>
-> + */
-> +
-> +#ifndef _DT_BINDINGS_CLK_SUN252I_V861_R_CCU_H_
-> +#define _DT_BINDINGS_CLK_SUN252I_V861_R_CCU_H_
-> +
-> +#define CLK_R_AHB		0
-> +#define CLK_R_APB0		1
-> +#define CLK_BUS_R_PPU		2
-> +#define CLK_BUS_R_RTC		3
-> +
-> +#endif /* _DT_BINDINGS_CLK_SUN252I_V861_R_CCU_H_ */
-> diff --git a/include/dt-bindings/reset/sun252i-v861-ccu.h b/include/dt-bi=
-ndings/reset/sun252i-v861-ccu.h
-> new file mode 100644
-> index 000000000000..4e0245c6c99a
-> --- /dev/null
-> +++ b/include/dt-bindings/reset/sun252i-v861-ccu.h
-> @@ -0,0 +1,55 @@
-> +/* SPDX-License-Identifier: (GPL-2.0-only OR MIT) */
-> +/*
-> + * Copyright (c) 2026 Han Gao <gaohan@iscas.ac.cn>
-> + */
-> +
-> +#ifndef _DT_BINDINGS_RST_SUN252I_V861_CCU_H_
-> +#define _DT_BINDINGS_RST_SUN252I_V861_CCU_H_
-> +
-> +#define RST_MBUS		0
-> +#define RST_BUS_DE		1
-> +#define RST_BUS_G2D		2
-> +#define RST_BUS_CE		3
-> +#define RST_BUS_CE_SYS		4
-> +#define RST_BUS_VE		5
-> +#define RST_BUS_NPU		6
-> +#define RST_BUS_SGDMA		7
-> +#define RST_BUS_NDMA		8
-> +#define RST_BUS_MSGBOX0		9
-> +#define RST_BUS_MSGBOX1		10
-> +#define RST_BUS_SPINLOCK	11
-> +#define RST_BUS_HSTIMER		12
-> +#define RST_BUS_TIMER		13
-> +#define RST_BUS_DBG		14
-> +#define RST_BUS_PWM		15
-> +#define RST_BUS_DRAM		16
-> +#define RST_BUS_MMC0		17
-> +#define RST_BUS_MMC1		18
-> +#define RST_BUS_MMC2		19
-> +#define RST_BUS_PSRAM		20
-> +#define RST_BUS_UART0		21
-> +#define RST_BUS_UART1		22
-> +#define RST_BUS_UART2		23
-> +#define RST_BUS_UART3		24
-> +#define RST_BUS_I2C0		25
-> +#define RST_BUS_I2C1		26
-> +#define RST_BUS_I2C2		27
-> +#define RST_BUS_I2C3		28
-> +#define RST_BUS_SPI0		29
-> +#define RST_BUS_SPI1		30
-> +#define RST_BUS_SPI2		31
-> +#define RST_BUS_SPIF		32
-> +#define RST_BUS_GMAC		33
-> +#define RST_BUS_GPADC		34
-> +#define RST_BUS_THS		35
-> +#define RST_BUS_I2S0		36
-> +#define RST_BUS_AUDIO_CODEC	37
-> +#define RST_USB_PHY0		38
-> +#define RST_BUS_OHCI0		39
-> +#define RST_BUS_EHCI0		40
-> +#define RST_BUS_OTG		41
-> +#define RST_BUS_DPSS_TOP	42
-> +#define RST_BUS_TCON_LCD	43
-> +#define RST_BUS_CSI		44
-> +
-> +#endif /* _DT_BINDINGS_RST_SUN252I_V861_CCU_H_ */
-> diff --git a/include/dt-bindings/reset/sun252i-v861-r-ccu.h b/include/dt-=
-bindings/reset/sun252i-v861-r-ccu.h
-> new file mode 100644
-> index 000000000000..ed0f3063df49
-> --- /dev/null
-> +++ b/include/dt-bindings/reset/sun252i-v861-r-ccu.h
-> @@ -0,0 +1,12 @@
-> +/* SPDX-License-Identifier: (GPL-2.0-only OR MIT) */
-> +/*
-> + * Copyright (c) 2026 Han Gao <gaohan@iscas.ac.cn>
-> + */
-> +
-> +#ifndef _DT_BINDINGS_RST_SUN252I_V861_R_CCU_H_
-> +#define _DT_BINDINGS_RST_SUN252I_V861_R_CCU_H_
-> +
-> +#define RST_BUS_R_PPU		0
-> +#define RST_BUS_R_RTC		1
-> +
-> +#endif /* _DT_BINDINGS_RST_SUN252I_V861_R_CCU_H_ */
+>something along similar lines...
+>
+>--- a/include/linux/iommu.h
+>+++ b/include/linux/iommu.h
+>@@ enum iommu_cap {
+>        IOMMU_CAP_PCI_ATS_SUPPORTED,
+>+       /* let userspace opt to manage coherency */
+>+       IOMMU_CAP_NONCOHERENT_USER_MANAGED,
+> };
+>
+>--- a/include/uapi/linux/vfio.h
+>+++ b/include/uapi/linux/vfio.h
+>@@
+>+/* to be used with VFIO_DEVICE_FEATURE_SET. to revoke close the device fd */
+>+#define VFIO_DEVICE_FEATURE_DMA_COHERENCY_OVERRIDE 16
+>
+>--- a/drivers/iommu/iommufd/device.c
+>+++ b/drivers/iommu/iommufd/device.c
+>@@ iommufd_bind_iommu(struct iommufd_device *idev,
+>+                             bool user_managed_coherency)
+> {
+>-       if (!device_iommu_capable(dev, IOMMU_CAP_CACHE_COHERENCY))
+>-               return -EINVAL;
+>+       if (!device_iommu_capable(dev, IOMMU_CAP_CACHE_COHERENCY)) {
+>+               if (!user_managed_coherency ||
+>+                   !device_iommu_capable(dev, IOMMU_CAP_NONCOHERENT_USER_MANAGED))
+>+                       return -EINVAL;
+>+               idev->user_managed_coherency = true;
+>+       }
+>
+>--- a/drivers/iommu/iommufd/hw_pagetable.c
+>+++ b/drivers/iommu/iommufd/hw_pagetable.c
+>@@ iommufd_hwpt_paging_alloc()
+>        hwpt->pasid_compat = flags & IOMMU_HWPT_ALLOC_PASID;
+>+       hwpt->user_managed_coherency = idev->user_managed_coherency;
+>
+>--- a/drivers/iommu/iommufd/pages.c
+>+++ b/drivers/iommu/iommufd/pages.c
+>@@ batch_to_domain()
+>+               if (batch->kind != BATCH_MMIO && domain->iommufd_hwpt &&
+>+                   domain->iommufd_hwpt->user_managed_coherency) {
+>+                       arch_sync_dma_for_device(cur_phys, next_iova - iova,
+>+                                                DMA_BIDIRECTIONAL);
+>+                       arch_sync_dma_flush();
+>+               }
+>                if (disable_large_pages)
+>                        rc = batch_iommu_map_small(domain, iova, cur_phys, ...
+>
+>there may be other iommu_map() sites in iommufd that would need the 
+>same treatment though.
+>
+>Is this interface similar to what you had in mind?
+>lmk your thoughts.
+>
+>Thanks & regards,
+>Bibek
+>
+>>Thanks,
+>>Robin.
+>>
+>>>Wire the hooks into qcom_smmu_500_impl and mask IOMMU_CACHE for
+>>>non-coherent instances. Export arm_smmu_capable() for use as the default
+>>>fallback.
+>>>
+>>>Signed-off-by: Prakash Gupta <prakash.gupta@oss.qualcomm.com>
+>>>Signed-off-by: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+
+SOB order is correct (since prakash.gupta@oss.qualcomm.com is author)
+but currently author is incorrectly marked as bibek.patro@oss.qualcomm.com.
+I missed updating the patch author when preparing the series with b4
+tree as I noticed now.
+
+I'll correct it in the next revision.
+
+>>>---
+>>>On QCOM devices that are not DMA-coherent: the interconnect between
+>>>the device and memory does not keep CPU caches and device-visible memory
+>>>consistent. Such a device can still support valid IOMMU translation
+>>>and isolation, but the current VFIO/iommufd capability check requires
+>>>IOMMU_CAP_CACHE_COHERENCY, which these devices cannot report, so they
+>>>fail to bind. This is not specific to any one userspace framework;
+>>>any userspace driver capable of performing the required cache
+>>>maintenance faces the same restriction.
+>>>
+>>>                  USERSPACE  (setup, one-time)
+>>>    +---------------------------------------------------+
+>>>    |              Userspace device driver              |
+>>>    +---------------------------------------------------+
+>>>        Discover / request              Request DMA
+>>>        non-coherent mode                mapping
+>>>             |                              |
+>>>             +--------------+   +-----------+
+>>>                            |   |
+>>>                   ioctl(VFIO / iommufd)
+>>>  -------------------------|----- USER / KERNEL --------
+>>>                            v
+>>>      +-------------------------------------------------+
+>>>      | VFIO / iommufd device binding                   |
+>>>      |  - authorize userspace-managed coherency (*)    |
+>>>      |  - pin pages, build DMA mapping                 |
+>>>      +-------------------------------------------------+
+>>>                            |
+>>>                 Programs translation and
+>>>                 access permissions
+>>>                            v
+>>>                      +--------------+
+>>>                      |     SMMU     |
+>>>                      |  IOVA -> PA  |
+>>>                      +--------------+
+>>>
+>>>      (*) Only required when the device is not DMA-coherent;
+>>>          coherent devices bind without this step.
+>>>
+>>>              USERSPACE  (steady state, per operation)
+>>>    +---------------------------------------------------+
+>>>    |              Userspace device driver              |
+>>>    +---------------------------------------------------+
+>>>        CPU load/store +              (DMA proceeds using
+>>>        DC CVAC / DC CIVAC             the mapping built
+>>>        - no further ioctl             above)
+>>>             |                              |
+>>>             v                              v
+>>>      +----------------+          +----------------------+
+>>>      |  CPU / CPU     |          |  Device -> SMMU ->   |
+>>>      |  cache         |          |  memory (translated  |
+>>>      |                |          |  DMA access)         |
+>>>      +-------+--------+          +----------+-----------+
+>>>              |                              |
+>>>              +---------------+--------------+
+>>>                              |
+>>>                              v
+>>>                  +-------------------------+
+>>>                  |  Memory / interconnect  |
+>>>                  +-------------------------+
+>>>
+>>>Where coherency needs to be applied:
+>>>
+>>> - Before the device reads CPU-written data (including descriptor
+>>>   fields), the CPU must clean those cache lines, ordered ahead of
+>>>   publishing ownership (e.g. before a doorbell write).
+>>> - Before the CPU reads device-written data or status/descriptor
+>>>   updates, it must invalidate its stale cache lines over that
+>>>   region.
+>>> - Cache-line-shared objects cannot be blindly cleaned or
+>>>   invalidated while a neighbor on the same line is device-owned.
+>>>
+>>>How coherent DMA handles this inherently:
+>>>
+>>>A DMA-coherent device sits on an interconnect that snoops CPU caches,
+>>>so hardware keeps the CPU-cache and device-visible views consistent
+>>>without software cache maintenance. "dma-coherent" in firmware
+>>>describes this hardware property; it does not create it, and
+>>>declaring it on hardware that lacks it suppresses required
+>>>maintenance and causes stale reads. Coherent DMA still needs memory
+>>>barriers around ownership handoff - only the cache clean/invalidate
+>>>step becomes unnecessary.
+>>>
+>>>IOMMU_CACHE is a separate, page-table-level attribute: it tells the
+>>>IOMMU what memory type and shareability to encode in a mapping, not
+>>>whether the device's DMA is cache-coherent. It must not be set on an
+>>>interconnect that cannot honor those attributes, regardless of
+>>>whether the device is DMA-coherent.
+>>>
+>>>Existing alternatives fall short of a native, isolated userspace
+>>>driver:
+>>>
+>>> - AF_XDP: DMA sync stays in the kernel driver path; no native
+>>>   userspace driver with direct device access.
+>>> - Generic UIO: MMIO/interrupt access only, no VFIO/iommufd-style
+>>>   IOVA mapping and isolation ABI.
+>>> - VFIO no-IOMMU and out-of-tree non-cacheable remapping both drop
+>>>   IOMMU isolation or rely on an unsuitable production ABI:
+>>>   (https://github.com/nxp-qoriq/dpdk-extras/tree/main/linux/kpage_ncache)
+>>>
+>>>VFIO/iommufd is not merely a conduit to the SMMU. It is the only
+>>>kernel mechanism giving userspace an isolated, pinned DMA mapping,
+>>>it owns the IOMMU_CAP_CACHE_COHERENCY check that blocks binding
+>>>today, and it sets the IOMMU page-table memory-type attributes for
+>>>the mapping - a kernel-only operation independent of what userspace
+>>>later does for its own cache lines. Any per-device opt-in
+>>>authorization has to live in VFIO/iommufd's binding lifecycle for
+>>>the same reason: it is the only place that decides whether the
+>>>device is exposed to userspace at all.
+>>>
+>>>This proposal -
+>>>1. Keeps IOMMU page-table-walk coherency kernel-owned, unrelated to
+>>>   device DMA coherency.
+>>>2. Targets the VFIO/iommufd binding check, which requires
+>>>   cache-coherent DMA operation even for a device that supports valid
+>>>   translated, isolated DMA. Removing the check alone is insufficient,
+>>>   since the kernel must still mask mapping attributes (such as
+>>>   IOMMU_CACHE) that the interconnect cannot honor.
+>>>3. Needs a handshake so the kernel confirms and authorizes userspace
+>>>   coherency handling per device, instead of silently assuming
+>>>   coherence.
+>>>
+>>>The attached patch implements only the SMMU side of point 2 above:
+>>>the capability override and IOMMU_CACHE masking. It does not
+>>>implement the opt-in handshake of point 3, or any userspace-side
+>>>cache maintenance (the CPU/cache path shown above) - that remains the
+>>>userspace driver's responsibility once authorized, as illustrated
+>>>by the examples below. This RFC is asking for direction on that
+>>>handshake before it is written.
+>>>
+>>>We are seeking feedback on an explicit, per-device opt-in model:
+>>>1. No change for devices/drivers using coherent DMA.
+>>>2. VFIO/iommufd exposes whether a device needs userspace-managed
+>>>   coherency.
+>>>3. Userspace explicitly requests and is authorized for that mode
+>>>   before binding.
+>>>4. Without authorization, today's behavior and failure mode are
+>>>   unchanged.
+>>>5. Once authorized, the userspace driver owns all DMA-buffer and
+>>>   descriptor cache maintenance for that device.
+>>>
+>>>Two examples of the userspace-side mechanism (neither implements
+>>>this opt-in contract, and this RFC is not DPDK-specific):
+>>> - DPDK stmmac PMD, ARM64 DC CVAC/DC CIVAC at ownership transitions,
+>>>   under review:
+>>>   https://lore.kernel.org/all/20261114145539.2470711-1-pkiran@qti.qualcomm.com/
+>>> - enetfec (DPDK + UIO) cache maintenance:
+>>>   https://mails.dpdk.org/archives/dev/2025-October/325443.html
+>>>
+>>>To conclude, the intended outcome is not a general coherency bypass.
+>>>It is a narrowly scoped, explicit, per-device contract that preserves
+>>>IOMMU translation and isolation while allowing an authorized userspace
+>>>driver to manage DMA-buffer coherency on hardware that cannot provide
+>>>coherent DMA transactions.
+>>>---
+>>> drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 16 ++++++++++++++++
+>>> drivers/iommu/arm/arm-smmu/arm-smmu.c      | 18 +++++++++++++++++-
+>>> drivers/iommu/arm/arm-smmu/arm-smmu.h      | 24 ++++++++++++++++++++++++
+>>> 3 files changed, 57 insertions(+), 1 deletion(-)
+>>>
+>>>diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+>>>index 795e8ec7e8fa..264f554ea7d3 100644
+>>>--- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+>>>+++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+>>>@@ -608,6 +608,20 @@ static int qcom_sdm845_smmu500_reset(struct arm_smmu_device *smmu)
+>>> 	return ret;
+>>> }
+>>>+static bool qcom_smmu_500_capable(struct device *dev, enum iommu_cap cap)
+>>>+{
+>>>+	struct arm_smmu_master_cfg *cfg = dev_iommu_priv_get(dev);
+>>>+
+>>>+	switch (cap) {
+>>>+	case IOMMU_CAP_CACHE_COHERENCY:
+>>>+		if (!(cfg->smmu->features & ARM_SMMU_FEAT_COHERENT_WALK))
+>>>+			return true;
+>>>+		fallthrough;
+>>>+	default:
+>>>+		return arm_smmu_capable_default(dev, cap);
+>>>+	}
+>>>+}
+>>>+
+>>> static const struct arm_smmu_impl qcom_smmu_v2_impl = {
+>>> 	.init_context = qcom_smmu_init_context,
+>>> 	.cfg_probe = qcom_smmu_cfg_probe,
+>>>@@ -623,6 +637,8 @@ static const struct arm_smmu_impl qcom_smmu_500_impl = {
+>>> 	.reset = arm_mmu500_reset,
+>>> 	.write_s2cr = qcom_smmu_write_s2cr,
+>>> 	.tlb_sync = qcom_smmu_tlb_sync,
+>>>+	.capable = qcom_smmu_500_capable,
+>>>+	.prot_mask = IOMMU_CACHE,
+>>> #ifdef CONFIG_ARM_SMMU_QCOM_DEBUG
+>>> 	.context_fault = qcom_smmu_context_fault,
+>>> 	.context_fault_needs_threaded_irq = true,
+>>>diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.c b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+>>>index 798ab2ed5369..324a9e729112 100644
+>>>--- a/drivers/iommu/arm/arm-smmu/arm-smmu.c
+>>>+++ b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+>>>@@ -1271,6 +1271,11 @@ static int arm_smmu_map_pages(struct iommu_domain *domain, unsigned long iova,
+>>> 	if (!ops)
+>>> 		return -ENODEV;
+>>>+	/* Non-coherent walkers cannot safely use cacheable page-table attributes. */
+>>>+	if (smmu->impl && smmu->impl->prot_mask &&
+>>>+	    !(smmu->features & ARM_SMMU_FEAT_COHERENT_WALK))
+>>>+		prot &= ~smmu->impl->prot_mask;
+>>>+
+>>> 	arm_smmu_rpm_get(smmu);
+>>> 	ret = ops->map_pages(ops, iova, paddr, pgsize, pgcount, prot, gfp, mapped);
+>>> 	arm_smmu_rpm_put(smmu);
+>>>@@ -1394,7 +1399,7 @@ static phys_addr_t arm_smmu_iova_to_phys(struct iommu_domain *domain,
+>>> 	return ops->iova_to_phys(ops, iova);
+>>> }
+>>>-static bool arm_smmu_capable(struct device *dev, enum iommu_cap cap)
+>>>+bool arm_smmu_capable_default(struct device *dev, enum iommu_cap cap)
+>>> {
+>>> 	struct arm_smmu_master_cfg *cfg = dev_iommu_priv_get(dev);
+>>>@@ -1416,6 +1421,17 @@ static bool arm_smmu_capable(struct device *dev, enum iommu_cap cap)
+>>> 	}
+>>> }
+>>>+bool arm_smmu_capable(struct device *dev, enum iommu_cap cap)
+>>>+{
+>>>+	struct arm_smmu_master_cfg *cfg = dev_iommu_priv_get(dev);
+>>>+
+>>>+	if (cfg->smmu->impl && cfg->smmu->impl->capable)
+>>>+		return cfg->smmu->impl->capable(dev, cap);
+>>>+
+>>>+	return arm_smmu_capable_default(dev, cap);
+>>>+}
+>>>+EXPORT_SYMBOL_GPL(arm_smmu_capable);
+>>>+
+>>> static
+>>> struct arm_smmu_device *arm_smmu_get_by_fwnode(struct fwnode_handle *fwnode)
+>>> {
+>>>diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.h b/drivers/iommu/arm/arm-smmu/arm-smmu.h
+>>>index 26d2e33cd328..edeb08fb33cf 100644
+>>>--- a/drivers/iommu/arm/arm-smmu/arm-smmu.h
+>>>+++ b/drivers/iommu/arm/arm-smmu/arm-smmu.h
+>>>@@ -455,8 +455,32 @@ struct arm_smmu_impl {
+>>> 	void (*write_s2cr)(struct arm_smmu_device *smmu, int idx);
+>>> 	void (*write_sctlr)(struct arm_smmu_device *smmu, int idx, u32 reg);
+>>> 	void (*probe_finalize)(struct arm_smmu_device *smmu, struct device *dev);
+>>>+	/**
+>>>+	 * @capable: Per-implementation override for iommu_cap queries.
+>>>+	 *
+>>>+	 * When set, arm_smmu_capable() calls this hook instead of the
+>>>+	 * default COHERENT_WALK / DEV_DMA_COHERENT feature check. The
+>>>+	 * hook receives the full arm_smmu_master_cfg so it can inspect
+>>>+	 * smmu->features (e.g. ARM_SMMU_FEAT_COHERENT_WALK) to decide
+>>>+	 * whether to override or delegate back to arm_smmu_capable().
+>>>+	 */
+>>>+	bool (*capable)(struct device *dev, enum iommu_cap cap);
+>>>+	/**
+>>>+	 * @prot_mask: IOMMU_* protection bits to clear in
+>>>+	 * arm_smmu_map_pages() before the flags reach io-pgtable.
+>>>+	 *
+>>>+	 * Applied only when ARM_SMMU_FEAT_COHERENT_WALK is absent on the
+>>>+	 * SMMU instance, so coherent platforms that share the same impl
+>>>+	 * are not affected. Non-coherent instances set IOMMU_CACHE here
+>>>+	 * to prevent arm_lpae_prot_to_pte() from selecting WB+IS
+>>>+	 * attributes on an interconnect that cannot honour them.
+>>>+	 */
+>>>+	int prot_mask;
+>>> };
+>>>+bool arm_smmu_capable(struct device *dev, enum iommu_cap cap);
+>>>+bool arm_smmu_capable_default(struct device *dev, enum iommu_cap cap);
+>>>+
+>>> #define INVALID_SMENDX			-1
+>>> #define cfg_smendx(cfg, fw, i) \
+>>> 	(i >= fw->num_ids ? INVALID_SMENDX : cfg->smendx[i])
+>>>
+>>>---
+>>>base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+>>>change-id: 20261201-vfio_non_coherent-7ad5a9908d1e
+>>>
+>>>Best regards,
+>>>--
+>>>Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+>>>
+>>
 
