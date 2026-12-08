@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0317C606A68A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 02:19:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A07E9606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 02:19:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RcnmR+EH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVwwyVxf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ED1//BED;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OSlacIXp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,73 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=oZhl8XY44DSYiVxQ2SnlPGTWoBanodLo6jGa/NNVs8M=; b=RcnmR+EH9B/LXQETmsPb/tBybx
-	AghG7P0H+blIfIOXNbzvnWm7u0fpgtvNrQwf9UUhhoCey8Q2Wu+Q8XVv+ggBiF0GInMPI0jBtLP6z
-	WXRuvkV8QYHaNv13yMgNZ6s5ChOxLVlyGIkcUAbyv8v/VKeBj4J96VJteHG5XH8AZARw4oiYj3w81
-	E6nUyqXZgXznmC2HATPh5aDcp08iZWY0+n9ktaDmG/6UZyqe0O3rZQWDXfTElxuqq9jkcqiXA3QeT
-	fyzbyTL8W8+s1IjfH9iuKQGOX32X/9/2A0pqcytc86QDL+Zo5xcBS4NHBmfFVs+Fc45qEVMe8aZkW
-	H4Lpyfew==;
+	bh=D4yGG364elfKTy+9qsNC72MOTfyUWMwlMKIWsVuwOcY=; b=ED1//BEDcY8iR5oorqoWMURh5v
+	761o4O4zT/OEblvXR4fFfhRZnM0foRtyAEQl8QYR/6siR7KH+bxwiK5jgxNdNUwALiA+2Ro5n1fbc
+	xZN4+aW6kez36ELufkPt8M9sPal0w5HWvgFjU3byv29oUfyBgviA30jVC5kixyVeNJLdn6/O5RFpO
+	8LIhWe39vRJE4Gh36FaERScfX7Bb5B35jRhyB0/+EoO3p9ST5MpWJ/QzUCz3aDgZuUkWUFdopQuds
+	whETmloTF+DSyZKeW47oB8QVA8+IPtioaRosz7udnSjORUbC7SCU+0HK4fC1PZsGJUMkD1sRXEotd
+	G+wgI1aQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaknt-00000007xp5-0fsf;
+	id 1xaknt-00000007xpj-2Lrp;
 	Tue, 08 Dec 2026 02:19:41 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaknr-00000007xob-0Mem
+	id 1xaknr-00000007xof-2cUv
 	for linux-arm-kernel@lists.infradead.org;
 	Tue, 08 Dec 2026 02:19:39 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 567C64356B;
-	Tue,  8 Dec 2026 02:19:38 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1AEF543450;
+	Tue,  8 Dec 2026 02:19:39 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796696378;
-	b=wtN75U9o3HvXiwIiHOy0vnqBof301rHLZr8LOxCFkmPavIbkoZDCaZDy/zLO69x9+nFI
-	 TE0WqHgE4JLYcy23KKnBn8e+xxMeEaGEJC9Z9jJzlBUJktSWOl9Y4uI3Da2JauG2owS2z
-	 bbXZzEOXwwSog+sUT4w9bLMazOF6hEWgZbqigh2g5h+pMR9PEXsYQ8Ta/oXhknYmc/gwf
-	 bPjOLJS7FyDjkH0j6qVp3322LXqDxn/547ruRhri5xZyCT/+i7QAFROTzJinwN0Q4mPNc
-	 DFon2viWXQzw/u2VvjVXqUAniHH04EB6NFpeCZMV3HUbHcLUsw0CoxIn2Dd3kL50xYA==
+	t=1796696379;
+	b=nAiHy0F5MbdBOhs3EAeGJ2LEMY3JfmM2YMlE1LRaSpTdxDrEGYn8JPmthThKJxuhdQaj
+	 yH72/ZLJ5LYmQMF8sKlZmomhSpakn3L7O5G96Kda9KMwZFt8X9rL92W+iAa5d8msp9/E6
+	 HPdGQa8F83csDSymEqWf21aFMpi9nz7J2ZJYQIqclzHwSJrkMUrIJNIUobsMWBwJO86Yi
+	 6BuSOKYJrAl9fcJt2wiNJSEH+sOELLyLiGUDkZaH4P6ULDmoWmPmmFdhf31STH0TpcME9
+	 q4bcJDhFkP2+SKPRNJwsAUVenvZp3BEg5oBa44tUd2Eic9xBl2U4FVjudm+q4wPdvQg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796696378;
+	c=relaxed/relaxed; t=1796696379;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oZhl8XY44DSYiVxQ2SnlPGTWoBanodLo6jGa/NNVs8M=;
-	b=Ky+GSRmwOAD3Pyj+oi3c2RfLfjKWygzgjiP9Weg5Dq8iUc+ZwiXlNxUhuIZ0dffJMYha
-	 wpUPx1LPthdtEjYTQlVUPvQ69z6xfLSsZ5KFC7vtx6g108CnkuY72zpV53RzEUqkEoG7T
-	 +PmNjeR6ekmW7eVt/fgDDUzjt06A7KuUWS9k9SdATWjCNhMiGIdvr6UDAWDEvm0v4pmFO
-	 7iZ0R9FIF6YV0qh7iphaqWstH8NOEzq/ulU5ZE5M/YKZyTKcjkn4d1nxbWFw7VKrQe4I1
-	 mvOwxOxZNKmr2b7bYVTl7sv5syG40a68dGaJEUMGzxGG22luXdWeICfsnqkgAHMHUrw==
+	bh=D4yGG364elfKTy+9qsNC72MOTfyUWMwlMKIWsVuwOcY=;
+	b=SxOzlVLUzq5YUQw6f7+lis7BmawDIfaw9RMUZVjXyRDi/2eEIfSuSeJuvL3pmXDMcj97
+	 yYdyVshy3mVy4HY19Wpk0JfgBI+6UYHnOQJGzhCyFEPwAec/h9ldLa3TV4F3soyvXsnpE
+	 /D1FilIRAz02nthfEKDTPiddAt0mewQRo4MaAc9i80w254YVJM34tZXrDTGRrUhjZFu//
+	 mYJynGVICGu5GfyxYIVuWu+zZ18jyEsrwm7kV4orxDQ6QwEzpch7LLA/544Io8Qk3gARf
+	 YBfThUGGnaJd9gzd+GNB2prLlIJJi36RA07Jr7laKv4nTi0Jkh76YMHPu3tKIegaqtQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 926761F00A04;
+	by smtp.kernel.org (Postfix) with ESMTPS id EEB401F00A07;
 	Tue,  8 Dec 2026 02:19:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796696378;
-	bh=oZhl8XY44DSYiVxQ2SnlPGTWoBanodLo6jGa/NNVs8M=;
+	bh=D4yGG364elfKTy+9qsNC72MOTfyUWMwlMKIWsVuwOcY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=VVwwyVxfw0xj5V1TlV7Pqf7Zi+y2hyCTeZ57btmQ68Qmin51sYJvbS6kh+NijlPh2
-	 H9L6brFpJ2dVBXz+MQtQyyEtDgjnCmJQtyE+jhOuNADLH1Cv5eGz3OAaHQlIfIyGKw
-	 u9K/zEqf1iw9VWN3ty9GINGnJ6QRC2+gT4fGiG81+6lVNR01XCco6gS2kzOU/wu9Qt
-	 n2ZnHmIrsUdzqFQasJhBVXAkt9QVfXjjodXdLzXQGnMtpiIgd+WMsT9Djc74S88v4g
-	 LyyuzYEKj5NOV7SKgNYrACcSiVvPL47DSYbLqqNGtzro9igx5U7adzqOK2nMX/zygT
-	 Mm1XhJwqNl4Gw==
+	b=OSlacIXpaNtSxGSa72g7zM37qe0SSp7tn81h8IKWvXuJDc4l9upVSdURxYJwyiS1S
+	 VYL4fXEHJKjzQcNY9NqW6nIGo2rn4YN4k+GQAZn4RP1fbuTSX+gZJ4mB5xjl0L0cFn
+	 2IQ8m3Afq89MrDSII3IPIZrVbJPui8N7NOuIT5wkL+9BAJ21F9+1qEulaBx+wbg7ni
+	 vupxHgtbD8hWD1yks30EQDTWIifz+xil0MxSi42sLRMRGndyh6bWDtMlv/NaWVLRJt
+	 48Mw+VnO/HnJWrPUekm76Dspi4G39biekPbnqkddRRxEIo6S81XD7dJg972y4Q3KYL
+	 GEKT4PC1rahsQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1EFEC510BB;
+	by lkml.kernel.org (Postfix) with ESMTP id 7AB71510BF;
 	Tue,  8 Dec 2026 02:19:37 +0000 (UTC)
 From: Rajan Yadav via B4 Relay <devnull+rajanyadav0307.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 20:19:36 -0600
-Subject: [PATCH v3 1/4] dt-bindings: vendor-prefixes: Add KickPi
+Date: Mon, 07 Dec 2026 20:19:38 -0600
+Subject: [PATCH v3 3/4] arm64: dts: allwinner: a100: Add I2C3 pins on
+ PH12/PH13
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-k5c-dt-v1-v3-1-e133fc771748@gmail.com>
+Message-Id: <20261207-k5c-dt-v1-v3-3-e133fc771748@gmail.com>
 References: <20261207-k5c-dt-v1-v3-0-e133fc771748@gmail.com>
 In-Reply-To: <20261207-k5c-dt-v1-v3-0-e133fc771748@gmail.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -92,11 +93,11 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  Paul Kocialkowski <paulk@sys-base.io>, 
  Rajan Yadav <rajanyadav0307@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796696376; l=1366;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796696376; l=1346;
  i=rajanyadav0307@gmail.com; s=20261103; h=from:subject:message-id;
- bh=CCvlFMWtK4eB9/beyRJrMWd3DGFPFfUh1eDaYoyRres=;
- b=tdZWOk+3BzZqxFDk0txiGZLTPcVcWRPNsumhIaRBZ20w/ykzIojR0tGX5sYpaLm7vuQsoKL5g
- to0m1AVeqzfAP1qV4ZdxccBDsuwd+uGNkB5hlBCZxMo+aFro3Em7DKi
+ bh=9BXrjqfrfff9F1Px569KaCSMgIZrH64PZ7wwpIZcxgQ=;
+ b=4OpwWYJ350pL56nLTyy6u242k+6Zdg7DmmchV7fDAqtmSJ3x1SJN5aqmOJ8JHVVJIW9fTm01x
+ 1+7z5y3xVpDBlsjxUrBK4gMKxzWkBxpoxQz8GsS9+RbLbNTKgPDBJzB
 X-Developer-Key: i=rajanyadav0307@gmail.com; a=ed25519;
  pk=4ZPeiP5qrv2b44q/Obxi2koUS70Q6npbttJnpUoTlgg=
 X-Endpoint-Received: by B4 Relay for rajanyadav0307@gmail.com/20261103 with
@@ -124,42 +125,44 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Rajan Yadav <rajanyadav0307@gmail.com>
 
-KickPi K5C with Allwinner A133 SoC is made by
-Shenzhen Kickpi Digital Technology Co., Ltd.
-Add a vendor prefix for them.
+Add pin setting for I2C3 on PH12 & PH13.
+The KickPi K5C's RTC (Real Time Clock) is wired to PH12 & PH13.
+"/omit-if-no-ref/" keeps the setting only in boards that use it.
 
-Link: https://www.kickpi.com/
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Andre Przywara <andre.przywara@arm.com>
 Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
 ---
 Changes in v2:
-- rebased on next-20261127
-- moved AI note from commit message below "---" line
-- the trademark sentence dropped
-- the subject shortened
+- rebased on next-20261127; no code changes
+- moved AI note below "---" line
+- added Andre's Reviewed-by
 
-Anthropic's Claude Code (Opus 5.5) added the 2 YAML lines in v1.
-For v2 it rebased the patch onto next-20261127 and ran checkpatch,
-dt_binding_check and dtbs_check.
+Anthropic's Claude Code (Opus 5.5) added the 6 lines in v1.
+For v2 it rebased the patch onto next-20261127;
+ran dtbs_check, a W=1 build and checkpatch.
 I reviewed the code line by line, ensuring correctness and purpose
 of change.
 ---
- Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index 5471a06f93f1..a67f9c1c8967 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -919,6 +919,8 @@ patternProperties:
-     description: Keymile GmbH
-   "^khadas,.*":
-     description: Khadas
-+  "^kickpi,.*":
-+    description: Shenzhen Kickpi Digital Technology Co., Ltd.
-   "^kiebackpeter,.*":
-     description: Kieback & Peter GmbH
-   "^kinetic,.*":
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi
+index ba6020989ce9..8ce214db1e5f 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi
+@@ -210,6 +210,12 @@ pio: pinctrl@300b000 {
+ 			interrupt-controller;
+ 			#interrupt-cells = <3>;
+ 
++			/omit-if-no-ref/
++			i2c3_ph_pins: i2c3-ph-pins {
++				pins = "PH12", "PH13";
++				function = "i2c3";
++			};
++
+ 			mmc0_pins: mmc0-pins {
+ 				pins = "PF0", "PF1", "PF2", "PF3",
+ 				       "PF4", "PF5";
 
 -- 
 2.34.1
