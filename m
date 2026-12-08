@@ -2,70 +2,140 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1FA1606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 15:26:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36DC8606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 15:27:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J0mac06K;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=e1FeXWGC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2tfllchr;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=nlTSiHTI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=cuh9lfYhQTX173QnJCeg1gJf1p8kSJXwaq//efn1+bg=; b=J0mac06KuvPGMEJryxCsaS0k8x
-	BJWXtxibS6zr70H0v/nu5WeuLGBddZBLVieG8CIOIBMUxEfvFSiqkYiKjQaYdP756YM/wF5Js6D7z
-	VCMDirlK5s1grUOe+UVQI3E2ytBquPZdoyFaLvYodeFr/elygIK9/hj52JWtXeSvRXcrB4OkT2eci
-	IAeCLI00//JGu06+Ck4wujlOcKFugFi9Y5XJjTfhxde9hg/FilKYi6PtGH6ZKTh06AhlxV0mBTSh0
-	F6Z/IFBBV2twSVZSUPrP3z2hSpUyXZk/4UmKaFwGN5xnRDPCwwzWhntCz6bbCmqJOTvjPGwKsVn05
-	d0qdAhbA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:References:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=ZohO9YykI180kbN9ocki3jRRs2sLcIaatUooYdANiIQ=; b=2tfllchrD8VH24
+	ph9KF1Rp4KESCvyqOjEDGmsCHUcQxtkt58JLYxqyQGEKttanP43Exvd6jUIhDq8o4D+wmkK2MjvHX
+	hcGTEC2+V7qcoVhaJoCPaczuOgxVT9WHxsEZ9D8RfhqTrWdoXAg3MzDI/ZhEAYs+RkXX1NgidBkoh
+	q58r2FTRBOpLcrT0N5qFG3lNpBRRJNZ892Syj1761jpe7+N7SokB5w6LY0KKOZ0f+ZtFmt7w/1tfl
+	LZbYxhQ467bavNcABXKyAiv9+F+nZyYAYZeTF4oEmzL9+bRdtPyCn7iIA0hAoieCCkSYHCYwQBjl5
+	26Q3u2t3LTsUEcu8An9A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xax4q-00000009OuE-03z4;
-	Tue, 08 Dec 2026 15:26:00 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xax4Z-00000009Or9-0kiH
+	id 1xax5f-00000009P9B-118Q;
+	Tue, 08 Dec 2026 15:26:51 +0000
+Received: from mail-northeuropeazon11010010.outbound.protection.outlook.com ([52.101.84.10] helo=DB3PR0202CU003.outbound.protection.outlook.com)
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xax5b-00000009P7h-2LAa
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 15:25:45 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6DE601476;
-	Tue,  8 Dec 2026 07:25:39 -0800 (PST)
-Received: from gentoo-vm (kajpuc01-mac-mini.manchester.arm.com [10.33.9.44])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 933C23F632;
-	Tue,  8 Dec 2026 07:25:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796743542; bh=yiGvN7Ls3CqIGD0csEmGnYZuhCuacBcXaX/fvtSNwDg=;
-	h=From:To:Cc:Subject:Date:From;
-	b=e1FeXWGClWe8JC+TPbUZrls6HKLdcp6rrxksUym5q+gm94wzVaaSccwjLqqUpYgbF
-	 BPb5AJ1bdc7naEVloRu5X3e8yby1DphYX2rXNbTyzaZBDGlRyba/dc2sTUQLTyPyrM
-	 8Klr+aZfSCIc+JiOif5E0VzfEQSttOfrWe0ixGXs=
-From: Kajetan Puchalski <kajetan.puchalski@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>
-Cc: Kajetan Puchalski <kajetan.puchalski@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev
-Subject: [PATCH] KVM: arm64: Fix transfault level in setup_s1_walk()
-Date: Tue,  8 Dec 2026 15:25:21 +0000
-Message-ID: <20261208152521.703937-2-kajetan.puchalski@arm.com>
-X-Mailer: git-send-email 2.56.1
+	Tue, 08 Dec 2026 15:26:49 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Ya1L+2n3BF3HqSbjlcEVC/6vfJeiPQMRFppgDCRU5Rbmaqsz3HMEKnbN146lgB709Rjv/2L7JvbnT7azDKR9XtBhhhclJ0/C4QwxqqaSFfbZLHy1Fhq1VZcF0O6ZGIEBceOxNouEwGswhJvFXZPE9oxluWTQT6ho4Za0VUQjxfY7V5c3NPu8A5XSFVar+nMiALSzLUYIDnF/6cI7NQtmH5Z9Sv7+51z16Xa0kYhPqUEE7TnIhFWUvNgQT0zLrIxkVsb15ZhMKOwlgIH/cSDniiodAnm+Er7N52+m3YaejLNna6jQeQSy/gp5Tn+cPh/FrtN8n/bx7bPTKegvHpkULw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=q1f/xpizz6NQdFMawNsnWOKziaXdiJU51UtjUyd3WcA=;
+ b=XyY2aJVqm6CoqoKs2z23DAzkqdRnJsjXxrEREcLQrOgnFgzik3wkbuipZVPl8bsLgr32kz/4SBu3GQjHYp6OepLTlIMH1/YVTXds9UseINgEDI0eF25P1cBl4e4I4aWnzMzBz7qz+59fnSf22mYeTJfh2NEHVKI6ObBNpDTNOtP5GbyTaqbniByPIno8PTKw5DXsWXYjpqSTkXEyGG4DsXyauPUnJ5aFTvCmdTpLw/5OHNgeKSOIAPctlZo4Nu5naI0bektVn42rty8PTqQ+C8qA8Jo4JKv78Ofpn0a1XJLXWhLEsHKs+9bsIZHGEJdNweNPuior6grhqYX3Falujw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=q1f/xpizz6NQdFMawNsnWOKziaXdiJU51UtjUyd3WcA=;
+ b=nlTSiHTIW5j3lDMMF8h3+2KEpgiDu3JPYkflZGOawRJeSWdVC/6NazVoKs9Y7RBViHJw/zvG1Q9ql9/3GaqwWNB+jqY6XIQW8Af7ocSnZLx9eyE5tVCR0izrbZ9jIk7QClJM7uwQKKDIWaMxk3n23sbgVq+FNfyxImsHcnHIKrxMDED9vfaFkNZKRs2lY+etSNz05Ff0rVZEGVGoRdgBj1zotOt6pcCSoNi52vTwBhv8vEVFgmtYn1nLQoBsH6P0pU8Q3hT/HWxT6RHNRy/O+9Uk4a1faPbbhOiHtP6DiGGDrIFPNrxJl4Rjh9BJu07D6t+SnodBHEp12x1U/B32Ow==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from AM7PR04MB6902.eurprd04.prod.outlook.com (2603:10a6:20b:107::20)
+ by AMBPR04MB12285.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec
+ 2026 15:26:42 +0000
+Received: from AM7PR04MB6902.eurprd04.prod.outlook.com
+ ([fe80::6d09:9d2a:f8c2:25e6]) by AM7PR04MB6902.eurprd04.prod.outlook.com
+ ([fe80::6d09:9d2a:f8c2:25e6%4]) with mapi id 15.21.0709.005; Tue, 8 Dec 2026
+ 15:26:42 +0000
+Date: Tue, 8 Dec 2026 17:26:39 +0200
+From: Vladimir Oltean <vladimir.oltean@nxp.com>
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: Anthony Pighin <anthony.pighin@nokia.com>, 
+	Madalin Bucur <madalin.bucur@nxp.com>, Claudiu Manoil <claudiu.manoil@nxp.com>, 
+	Camelia Alexandra Groza <camelia.groza@nxp.com>, "linuxppc-dev@lists.ozlabs.org" <linuxppc-dev@lists.ozlabs.org>, 
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "stable@vger.kernel.org" <stable@vger.kernel.org>, 
+	lkml <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before
+ enabling QMan and BMan
+Message-ID: <axghkGCbqRfhIBko@lxl00025.wbi.nxp.com>
+References: <20261203160158.766599-1-anthony.pighin@nokia.com>
+ <AM0PR04MB119140B526AAAD4A5DC387C19EC4B2@AM0PR04MB11914.eurprd04.prod.outlook.com>
+ <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
+ <1e16caf1-c4ee-4af5-bcf6-5faacd987703@kernel.org>
+ <axfUutZFkegEAACs@lxl00025.wbi.nxp.com>
+ <abb8117d-a482-41f5-83a4-a2b54f1fd771@kernel.org>
+ <axgbZ89BgK-8HrC5@lxl00025.wbi.nxp.com>
+ <396d1016-0367-402d-bfc3-c8e6a6dbbf88@kernel.org>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <396d1016-0367-402d-bfc3-c8e6a6dbbf88@kernel.org>
+X-ClientProxiedBy: AS4PR09CA0008.eurprd09.prod.outlook.com
+ (2603:10a6:20b:5e0::18) To AM7PR04MB6902.eurprd04.prod.outlook.com
+ (2603:10a6:20b:107::20)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: AM7PR04MB6902:EE_|AMBPR04MB12285:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: b2bb3850-4e9c-4ac3-9211-632a5fe02f0d
+request-id: 43712a6e-3b48-46c1-7e13-08df553fa962
+X-MS-Office365-Filtering-Correlation-Id: 43712a6e-3b48-46c1-7e13-08df553fa962
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|19092799006|376014|23010399003|18002099003|22082099003|56012099006|10067099003|261102123227099003|261026140227099003|261026121527099003|261022075727099003|261028144727099003|261022105027099003|261022113327099003|261021121427099003|4143699003|5023799004|11063799006;
+X-Microsoft-Antispam-Message-Info: NyeSgfgw0Y0QwZoT87nah7ZCjs9YCPIHN1j2RPs4z3o9fMkbBpzelLLsHROmzaHDOmqlpDbJ6dw05wZnNp0PL3po7djCiKlkTkifgQYAt0EeqVl7/5Eg6nV/OheON8jjKMe6KKAYYuBRQ5nc5YNhwwF6D5OrJb4TGsgxvvfsxGldNpLIhCECm8EO1vbllJbS8IO3qXNGLjLwBxr2qhyeN4Jq3V63T/tvn6QcQPFCfEMD6CvbOb0koFVnN94CpLZV0E/x+EKXWcvnpamg5s9OPyhImxMmtaVQaco2F7Kg84Mw2FI/dK0TPuMES/UfMpsVYsmJtFFNC+pUuzx52UrBSfisYEnhFI7itgieM16JisEwhcwS7euNe0ez2izyx8+gs52jl95ObIESGTriy0GbyZu1BDyzV4yha+d7ug9ZCjJJOBz7r7upvlhEPKgzgI4xdAaMWg+Kd485XXiFHb6siZVgopkqY448QfD8ryhlYkwjiPfFwB1EuUHgwrl9pOBAuSJsRSXGU+w5judGABLbYMI+AodRhsLhuIN8AQJSlb6Z6dCgvqdGh28ae5n8273RrvC+MkF84lL/D+qydlS4N4L2BZHuVUBfuwng+QLToOhbLPI8z0Of30kghdnI8gmU35ZCFxkfYDT9uA3WDd6dPCILeSGuJyea6mNqM/4aKDA=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(19092799006)(376014)(23010399003)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261026140227099003)(261026121527099003)(261022075727099003)(261028144727099003)(261022105027099003)(261022113327099003)(261021121427099003)(4143699003)(5023799004)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?X05sNrBoyWkDyczyNkjf9ZNEzufzqW61tNhLxv15+Vo0j25yyJFf9suBBd?=
+ =?iso-8859-1?Q?WgTCXRnu87K62MoXPiKDIAZypd957BLdpBA/LZc1ZpDmphTZOqOjwnbggz?=
+ =?iso-8859-1?Q?ZQQB3l5nAWG+1989v4vz2gfbvbzGmONj5z8S52NdCSrOTQpS+jRc4SnH0h?=
+ =?iso-8859-1?Q?9yeCku1cVVyAa048lRzgVW3ejVqunj855tZ/KalTWrSqODHOS4CJLTg0I4?=
+ =?iso-8859-1?Q?L8LaIM1sdvh39IUQ54fdKbnbsJzsDW1bIYBsARmWmQTKcselYxaxaJ8J3u?=
+ =?iso-8859-1?Q?dOs9P3ee53/P232HMpDH2hTSw4GsoN0taIAVCRt6EbS5nzO7ikjAQ3nDVd?=
+ =?iso-8859-1?Q?UQOnpovOuJ3tJSesOrJ+gZgeEWUr+kSQ+IdOZnVQzdcYUuHDIDFt0Nb2ps?=
+ =?iso-8859-1?Q?WE38arbLEoOIlswTK9yF9ompiiem80+SMWb5pd8Oqw6y8wcX1uberCP+hs?=
+ =?iso-8859-1?Q?lrCbI1yWJbpyzLxhAMcBv87MUuGOTpyyYONQI3cDuruAHmF5fEDsX37QaB?=
+ =?iso-8859-1?Q?gYEj/DtLhT8beyn7o/tIg4BsxipKOE88vjP+X+bVM3F80u4QqUXKvArNkk?=
+ =?iso-8859-1?Q?Lrpq6a6uU7IKXbpj8amSmlQ4PXcI7V4lvOx3OvU1XQCOfdVKg4WG7SIKK2?=
+ =?iso-8859-1?Q?qsNwO0nSKEqJ334pyvqcjRPPy3ks/ByMdgxxt6AWzbPKAunMn/5WZFYmct?=
+ =?iso-8859-1?Q?EYT91rE0wQDTIo9UBNL94TjRkAFhrlZYmuAgYm+q8kMOaDmHb+nqO3GBdb?=
+ =?iso-8859-1?Q?TmskcNnoWRho1/DmuEiAuheQoBFiidX6rOb/Rrx996MTTq8XyAOvYOPCu3?=
+ =?iso-8859-1?Q?eRRqeWq2yO6MY51QXAmS3azc9OmiUbXasJl1N4+BU3touh15cb1FyaAe6f?=
+ =?iso-8859-1?Q?XqnnRO3QOC9gIDOtrgXtoMTJrUNB4VvByZRnrFA8rWpVqH20zUA2aoNIgX?=
+ =?iso-8859-1?Q?luQmTTe1RvQpe2Joz1J1Rwvmt9pn24rAoRiAIDIgqNK0trJzKFMGwXGPnS?=
+ =?iso-8859-1?Q?HY8zsviZlxYPDadacd41j1CGrSCkBcaIlssbso1w2dPPXVAPS/phX3bjse?=
+ =?iso-8859-1?Q?bQ0YRHVgcqtPTAjOWVhqEBAcb04yp50EBp66AWbVZaI6BraMbZOJ9i5ZUn?=
+ =?iso-8859-1?Q?SFFlCrKa0fFGQUZY5GewhLr8ypaoz1TnNuFARN6MVj/n/yrnZBJjfnARQe?=
+ =?iso-8859-1?Q?/G3WIvTPuh5+LhPV6CmJ52MGk9jp+UL0Civ+VUQ8eAhkPrhxBRqgGXksDi?=
+ =?iso-8859-1?Q?xfFglRD6+2xl+/jZ/0wjLVJE5oQWqv1GcH2WbSYJI37kobi5G48xrdr0wU?=
+ =?iso-8859-1?Q?N/Je4PGaF++kDSQb9ni6rIWLYoECb96Z4jp5fthbmaY6dY78FgPrJXRaYl?=
+ =?iso-8859-1?Q?eXU8KyQTOqq+AEBsO96/zmUvO4p+eyRG3KM+kk0eiVsFKxSU9LAw4tw8zl?=
+ =?iso-8859-1?Q?/9/9Snn+KsCxaRp1WjTXsldrjPKIDmbMAZAqoinKWHKbTi0WcRvBHNGkgz?=
+ =?iso-8859-1?Q?Ne6ssMiq2Wf61vyLP6NJJVReizC2aMco+sqM2h3CFgVKyhttUFlkDDGiVY?=
+ =?iso-8859-1?Q?z08CSDdYe6HJv8J6c+q401SA79IuhP5fbAEzC0YI9C62bJzR3aFjGfVccj?=
+ =?iso-8859-1?Q?FvjiSDXwI59Ysudm0XEnjQ5Ak3L6QOtorq6IEYOxPGxNkKOs3zYVnE8EhX?=
+ =?iso-8859-1?Q?26o99gsb7hhjPl4Tk9JjzQAd84v+asu1TkxnNcbd1HUHCqz1XE0wRkfKbP?=
+ =?iso-8859-1?Q?ok2ICNj7vI4TWuVKKSXlIJqGEujhZPdchJIg21fQzWuyi5ckCtruyRglMi?=
+ =?iso-8859-1?Q?fE5CrLoq2w=3D=3D?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 43712a6e-3b48-46c1-7e13-08df553fa962
+X-MS-Exchange-CrossTenant-AuthSource: AM7PR04MB6902.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 15:26:42.3941
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5zb120KAW2U+84MOT9YAG7a4ZskHyQhj5Hpm3ypXwVmKrmrF8OXx6H6y4ZbdX+6VBGYpZle617leazo+vSlPdg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB12285
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_072543_699639_41F2923D 
-X-CRM114-Status: GOOD (  10.31  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261208_072648_895021_2A0F89FE 
+X-CRM114-Status: GOOD (  27.88  )
+X-Spam-Score: -1.7 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,46 +146,54 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-All 6 conditions in setup_s1_walk() which result in a goto transfault
-should, according to their referenced Arm ARM rules, be generating a
-level 0 Translation fault as opposed to a Translation fault at the
-configured starting level.
+On Tue, Dec 08, 2026 at 04:25:15PM +0100, Christophe Leroy (CS GROUP) wrote:
+> 
+> 
+> Le 08/12/2026 à 16:12, Vladimir Oltean a écrit :
+> > On Tue, Dec 08, 2026 at 03:59:08PM +0100, Christophe Leroy (CS GROUP) wrote:
+> > > By the way, looking at all the discussion around this patch I understand
+> > > that it shall not be applied as is to soc/fsl tree, right ?
+> > 
+> > Yeah, the patch is wrong and should not be applied.
+> > 
+> > > Summary I get from b4 adds a Signed-off-by yourself which I think is
+> > > unrelated,
+> > 
+> > Yeah, this is because I pasted my own patch inline and b4 picked it up.
+> > I've been told not to do that before and attach them instead, but here I
+> > did it anyway because I was sure you wouldn't need to run 'b4' on it :)
+> > 
+> > > and I also noted you rejected the Tested-by: from Anthony, which
+> > > is also weird.
+> > 
+> > Yeah. In context, Anthony's Tested-by could have been understood as
+> > "I have a bug, and your patch fixes it", which is not proven to be true
+> > and will take a long time to tell.
+> > 
+> > Given the time frame given by Anthony to reproduce the original problem,
+> > what I can do is resubmit the bug fix anyway, without any claims that it
+> > fixes his original problem (just the problem that's written on the tin)
+> > and time will tell whether the two problems are one and the same.
+> > Anthony can resend his Tested-by tag on the change for what it is. OK?
+> > 
+> > Then there's the other issue I was working on due to which Madalin CCed
+> > me - QMan PFDR corruption - which is in the same state: I found a bug
+> > which fits the symptoms, but testing hasn't fully confirmed that with it
+> > applied, QMan PFDR corruption stops. I'll also bundle that up and wait
+> > for time to tell, OK?
+> 
+> Sure OK for both, for second one let me know if you think it is mature
+> enough for v7.5 or if you want it in linux-next for v7.6
+> 
+> Christophe
 
-This is in contrast to the transfault label in walk_s1, which should be
-generating a Translation fault at the current level.
-
-Fix the transfault label to generate level 0 faults accordingly.
-
-Fixes: dabf9f73fed8 ("KVM: arm64: Report faults from S1 walk setup at the expected start level")
-Signed-off-by: Kajetan Puchalski <kajetan.puchalski@arm.com>
----
- arch/arm64/kvm/at.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/arch/arm64/kvm/at.c b/arch/arm64/kvm/at.c
-index 30d8f062b2c2..b4da308ff532 100644
---- a/arch/arm64/kvm/at.c
-+++ b/arch/arm64/kvm/at.c
-@@ -422,8 +422,8 @@ static int setup_s1_walk(struct kvm_vcpu *vcpu, struct s1_walk_info *wi,
- 	return -EFAULT;
- 
- transfault:
--	/* Translation Fault on start level */
--	fail_s1_walk(wr, ESR_ELx_FSC_FAULT_L(wi->sl), false);
-+	/* R_YXNYW, R_SXWGM, R_VZZSZ: Translation fault at level 0. */
-+	fail_s1_walk(wr, ESR_ELx_FSC_FAULT_L(0), false);
- 	return -EFAULT;
- }
- 
--- 
-2.56.1
-
+Regression risk is low. Worst case is it doesn't fix the problem. I'm
+preparing the changes as we speak.
 
