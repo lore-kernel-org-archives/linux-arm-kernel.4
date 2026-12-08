@@ -2,101 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B60E606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 19:25:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4D31606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 19:25:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Qs6jxVft;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DIuRXyVK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cECkCm0h;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=umCD/8wj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=aRhqnJHOY7LklEhsgJcWPOkbm9HlGXoMDpuchjT6F4w=; b=Qs6jxVftty6Kof8zXQZmQIaIro
-	Lun06eK4m+Q3hhGJQ5gOEaAqkcpfBp8j7eE3R3xFYJ9wQbHLYxfPx5PmdWWMBa9zzyGmacsSX46TT
-	qHGcsmjWBtZoTFitvsLGbsgMEmimgkzm9j6KOzMcxsoWqf6bdxBUjxFqmwu998CP2Bjj9vD6HX4IV
-	+xITfxSkl/lNVthcwI3eowHivUKdfNDpgUL7vtKULmLzE62a0gC637FKYjLed0QX1UB6XfbgL59LP
-	l7eM2n9aqa1qOLQaVVGtuCncsnwlysaqUVsUDIXZcRdeBM8I4T9ZcitDC3VLuHUllNzaggn3HkZDL
-	l/ohlKeg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=YV5aDFklOk2Of8v3CJ/Y5+KGkX+EPhXhnjxP/5ArhQA=; b=cECkCm0hCDyZ6i
+	NRKOs1GmThlNbQtUZd1njVpck+1vJNmtQZpHzFUDmYTZTW0kn5Ce6Le7C/+SARGErj6+eO64hCBB4
+	PZ+d4KgVBHskLigr0L6t3x+1/MHBYseLYX/h/aWTpMfZFvGcZeUDO285KIlMD/YaO2zwvcbcySelP
+	N6rSCInT61HGFlhX0/z5qbt1qUiJ0nAKpW+ZzCdQRr2ZU1gUhvh+NhQ1KRU9x8dg41CRNt6/Fr8t+
+	QEV44u8fIBfKkZ9IJn07C3BkRkq0MzHbELu/LtoiV9/EuI0rHVi0HtSeYwGO/H2O+jprbOWA1hKOn
+	Kxc23D4o+QZ+1PYZ/4ZQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb0o7-0000000A7b0-2N6Q;
-	Tue, 08 Dec 2026 19:24:59 +0000
-Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb0o3-0000000A7aB-2wpn
+	id 1xb0oe-0000000A7gi-2vG9;
+	Tue, 08 Dec 2026 19:25:32 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xb0oU-0000000A7fX-3VtX
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 19:24:57 +0000
-Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4bb6860f867so6995e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 11:24:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796757892; x=1797362692; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aRhqnJHOY7LklEhsgJcWPOkbm9HlGXoMDpuchjT6F4w=;
-        b=DIuRXyVKiNUx2NiYIUz8JHITHZnN1jJ360TM/FdXddfxjPN+vUZ60eRbR0mJMdTEF7
-         YOmQ2Rmg5sfIWFia2nyvNVFCjnzcFfkRCT2fDqKjRogPlZ7X21G/pWvIheGGJKUsw7DV
-         WETMH8V3BjTV2rkAS24mS7KjvA0qEhDpY7UJSWt07R2BItxBcpaGmyIY6PHAJHX/7Ghx
-         2IhpQHvo2G+rRuqNrICYHDjZTYJOtj0EyzR2N6PvXFNb2zxgfkFebW7FnR3+CVVUOZyN
-         /63Fz2BMp8IgrSQurlBWSva+NLpQ6E/DJ19vXfjaa0YG0aQ1TSToTk5+dRkBHzQqCEIS
-         G8iQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796757892; x=1797362692;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aRhqnJHOY7LklEhsgJcWPOkbm9HlGXoMDpuchjT6F4w=;
-        b=nKND5lquxxN82hayFWzgl2NJdZImmKQAoO2wGiilEInLck1Y1gElJiyCMbh7Iq3pAz
-         YcCMc0RF+NbOHxmN3tJGuuEx/4t+CcntJqdc3y1rJ93M2azyx7PAEN7jhrVhbZ7V8iJI
-         /6bZx5yk625isdfQNBEjBIM0okpkzhBHQTdRM2wlQwJJzTx6qF4QKgAtPVifEpgj1+AQ
-         P03XdsWI7MOOcF7b79tOfyVKIlRsH83jyX/eh9x5p6xyHFBNcgRPLqhanWAIqgnECfkN
-         M0m6OhleEIkeNrYyW1meWo+qgFmZRuIqMiHKVVzJq9sbj2ca13QjvsL4zfQ8FAN0OQAe
-         HLfg==
-X-Forwarded-Encrypted: i=1; AL+hErHa6cKWnLz94/k7BoqFhPZPdePTRzCduDvENxhYPStYo3xcGRonQNtZyGeWgVIaJTd+JgccXc6uAZ5D1xpkBozJ@lists.infradead.org
-X-Gm-Message-State: APuU4Z879OlUQo32UtZtrpPeyzaBeS08PpE5Qfo9VoocF7Tubi/8VQdg
-	7LmHLowtjAq4F2QqK8DHB/dnXr2q0z9R5sp1/fxj400l+jiiF6NxNJVMD+Y7dNzdqg==
-X-Gm-Gg: AZFdTZdIg2HqgOXld66jLO9+z94ZUgkM9UOPdLlCubs74NCeg9Te12TeoqDWlask/Bc
-	iOTl09u255LfjDISt6898XWRzSPA3hxElj5k0kS0VMyZaqnDCDmb+Gt+TCS6J3VOCX5qTANdItJ
-	B1b1DabhFr76SMPVilMVZuWBUkcGmKaM1S0ybVbTwcIvUsB5yOq8mjYpzCj7VO6szwBHf8PYXS8
-	ulZd5/MNu97B8rqY5iox4qCCUXbbBRxmJCcj2E+9HIoaLBUFdu/458PVmMg/NHwmXR7e+dKLEpX
-	kr7mNVVDnCIb4oybJ/PsPR4nETRAFAl6n4ztEfS8XqgbYwKZg0MQEL3f3Mwu0F9S8xNP/yLWWnJ
-	M3p9F7sixku6m4aMGWrVMLmY3mM6/7IDuh4fMI/hQIJ8OUc9F0LejY8sy2qbtmx1ZIIOqwtExtB
-	lVTRZXt9hPUENjGH8mKqhgEZi4TlWprhpbzgjsxoQINmykBSuyEKecC+PHPCMlk5dlsyUh4xB6M
-	ZwFkkDRhCJHNDqMS2Ftfe7+O/QVon1aYJvK6WmJ11HV9QHTU4d3l2ZoV52OVYyYQNPqXZqcftyL
-	Oezk9/GrYhnIuHeWt39Gbjy/db/c8Lk4+DDwKbwuVMPa6hOj+bU8+DM1iMJGIRUn7Oc9oNtNLvE
-	Mwl+aQx/wKgtzlCI=
-X-Received: by 2002:a7b:c7c6:0:b0:4bb:eada:44cd with SMTP id 5b1f17b1804b1-4bc0eef593dmr27225e9.20.1796757891280;
-        Tue, 08 Dec 2026 11:24:51 -0800 (PST)
-Received: from google.com (160.193.189.35.bc.googleusercontent.com. [35.189.193.160])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca73ffsm1025743f8f.7.2026.12.08.11.24.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:24:49 -0800 (PST)
-Date: Tue, 8 Dec 2026 19:24:46 +0000
-From: Mostafa Saleh <smostafa@google.com>
-To: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>, iommu@lists.linux.dev,
-	linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	Prakash Gupta <prakash.gupta@oss.qualcomm.com>, praan@google.com,
-	jgg@ziepe.ca
-Subject: Re: [PATCH RFC] iommu/arm-smmu: allow per-impl capability override
- and prot masking
-Message-ID: <axhZfqgvg8D2Enkn@google.com>
-References: <20261201-vfio_non_coherent-v1-1-0e6f78e111bb@oss.qualcomm.com>
+	Tue, 08 Dec 2026 19:25:31 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 318C51476;
+	Tue,  8 Dec 2026 11:25:19 -0800 (PST)
+Received: from [10.57.32.231] (unknown [10.57.32.231])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C4FFC3F632;
+	Tue,  8 Dec 2026 11:25:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796757921; bh=jOiCLXtkE6ZdTHZs6MN8W9QiPXPq8nrRaU2L7WdD5og=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=umCD/8wjLTabHkvesDZvPrXE7QeYGAQAOzFAs856njeEWZD4hPnzv1MzYDwJ+4WdM
+	 b/olh/4ro33s4fygm2kGnrbDB541AAbA6YvyUJdq0udzekB4oRnh/Eg9rESB5lFNm0
+	 wKOBLnBIYJ4qH9O3757spfMID97hAaXXyw8Uaym0=
+Message-ID: <bf30e896-6d80-41c6-b5f5-94a6437ee60e@arm.com>
+Date: Tue, 8 Dec 2026 19:25:17 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201-vfio_non_coherent-v1-1-0e6f78e111bb@oss.qualcomm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v19 5/8] qcom-tgu: Add TGU decode support
+Content-Language: en-GB
+To: Songwei Chai <songwei.chai@oss.qualcomm.com>, andersson@kernel.org,
+ alexander.shishkin@linux.intel.com, mike.leach@linaro.org,
+ konrad.dybcio@oss.qualcomm.com, james.clark@arm.com, krzk+dt@kernel.org,
+ conor+dt@kernel.org
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-arm-msm@vger.kernel.org, coresight@lists.linaro.org,
+ devicetree@vger.kernel.org, gregkh@linuxfoundation.org,
+ songchai@qti.qualcomm.com, Jie Gan <jie.gan@oss.qualcomm.com>
+References: <20261117073305.3854951-1-songwei.chai@oss.qualcomm.com>
+ <20261117073305.3854951-6-songwei.chai@oss.qualcomm.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <20261117073305.3854951-6-songwei.chai@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_112455_992284_FC91F42E 
-X-CRM114-Status: GOOD (  52.58  )
-X-Spam-Score: -14.3 (--------------)
+X-CRM114-CacheID: sfid-20261208_112530_050182_61F06CFC 
+X-CRM114-Status: GOOD (  27.06  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,353 +75,327 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-26.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FSL_HELO_FAKE,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 09:26:33PM +0530, Bibek Kumar Patro wrote:
-> An SMMU can expose non-coherent translation interfaces while cache
-> coherency is managed outside the IOMMU driver. Such instances do not set
-> ARM_SMMU_FEAT_COHERENT_WALK, causing arm_smmu_capable() to reject
-> IOMMU_CAP_CACHE_COHERENCY and preventing VFIO and iommufd binding.
+On 17/11/2026 07:33, Songwei Chai wrote:
+> Decoding is when all the potential pieces for creating a trigger
+> are brought together for a given step. Example - there may be a
+> counter keeping track of some occurrences and a priority-group that
+> is being used to detect a pattern on the sense inputs. These 2
+> inputs to condition_decode must be programmed, for a given step,
+> to establish the condition for the trigger, or movement to another
+> steps.
 > 
-> iommufd also sets IOMMU_CACHE for its mappings. On a non-coherent
-> interconnect, io-pgtable translates this into Normal WB-RA-WA,
-> Inner-Shareable attributes that request snoops the interconnect cannot
-> provide.
-> 
-> Add implementation hooks for overriding capability queries and masking
-> unsupported protection flags. Apply the protection mask only when
-> ARM_SMMU_FEAT_COHERENT_WALK is absent, preserving the existing behavior
-> for coherent instances.
-> 
-> Wire the hooks into qcom_smmu_500_impl and mask IOMMU_CACHE for
-> non-coherent instances. Export arm_smmu_capable() for use as the default
-> fallback.
-> 
-> Signed-off-by: Prakash Gupta <prakash.gupta@oss.qualcomm.com>
-> Signed-off-by: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+> Reviewed-by: Jie Gan <jie.gan@oss.qualcomm.com>
+> Signed-off-by: Songwei Chai <songwei.chai@oss.qualcomm.com>
 > ---
-> On QCOM devices that are not DMA-coherent: the interconnect between 
-> the device and memory does not keep CPU caches and device-visible memory
-> consistent. Such a device can still support valid IOMMU translation
-> and isolation, but the current VFIO/iommufd capability check requires
-> IOMMU_CAP_CACHE_COHERENCY, which these devices cannot report, so they
-> fail to bind. This is not specific to any one userspace framework;
-> any userspace driver capable of performing the required cache
-> maintenance faces the same restriction.
+>   .../ABI/testing/sysfs-bus-amba-devices-tgu    |   7 +
+>   drivers/hwtracing/qcom/tgu.c                  | 191 +++++++++++++++---
+>   drivers/hwtracing/qcom/tgu.h                  |  39 +++-
+>   3 files changed, 211 insertions(+), 26 deletions(-)
 > 
->                   USERSPACE  (setup, one-time)
->     +---------------------------------------------------+
->     |              Userspace device driver              |
->     +---------------------------------------------------+
->         Discover / request              Request DMA
->         non-coherent mode                mapping
->              |                              |
->              +--------------+   +-----------+
->                             |   |
->                    ioctl(VFIO / iommufd)
->   -------------------------|----- USER / KERNEL --------
->                             v
->       +-------------------------------------------------+
->       | VFIO / iommufd device binding                   |
->       |  - authorize userspace-managed coherency (*)    |
->       |  - pin pages, build DMA mapping                 |
->       +-------------------------------------------------+
->                             |
->                  Programs translation and
->                  access permissions
->                             v
->                       +--------------+
->                       |     SMMU     |
->                       |  IOVA -> PA  |
->                       +--------------+
-> 
->       (*) Only required when the device is not DMA-coherent;
->           coherent devices bind without this step.
-> 
->               USERSPACE  (steady state, per operation)
->     +---------------------------------------------------+
->     |              Userspace device driver              |
->     +---------------------------------------------------+
->         CPU load/store +              (DMA proceeds using
->         DC CVAC / DC CIVAC             the mapping built
->         - no further ioctl             above)
->              |                              |
->              v                              v
->       +----------------+          +----------------------+
->       |  CPU / CPU     |          |  Device -> SMMU ->   |
->       |  cache         |          |  memory (translated  |
->       |                |          |  DMA access)         |
->       +-------+--------+          +----------+-----------+
->               |                              |
->               +---------------+--------------+
->                               |
->                               v
->                   +-------------------------+
->                   |  Memory / interconnect  |
->                   +-------------------------+
-> 
-> Where coherency needs to be applied:
-> 
->  - Before the device reads CPU-written data (including descriptor
->    fields), the CPU must clean those cache lines, ordered ahead of
->    publishing ownership (e.g. before a doorbell write).
->  - Before the CPU reads device-written data or status/descriptor
->    updates, it must invalidate its stale cache lines over that
->    region.
->  - Cache-line-shared objects cannot be blindly cleaned or
->    invalidated while a neighbor on the same line is device-owned.
-> 
-> How coherent DMA handles this inherently:
-> 
-> A DMA-coherent device sits on an interconnect that snoops CPU caches,
-> so hardware keeps the CPU-cache and device-visible views consistent
-> without software cache maintenance. "dma-coherent" in firmware
-> describes this hardware property; it does not create it, and
-> declaring it on hardware that lacks it suppresses required
-> maintenance and causes stale reads. Coherent DMA still needs memory
-> barriers around ownership handoff - only the cache clean/invalidate
-> step becomes unnecessary.
-> 
-> IOMMU_CACHE is a separate, page-table-level attribute: it tells the
-> IOMMU what memory type and shareability to encode in a mapping, not
-> whether the device's DMA is cache-coherent. It must not be set on an
-> interconnect that cannot honor those attributes, regardless of
-> whether the device is DMA-coherent.
-> 
-> Existing alternatives fall short of a native, isolated userspace
-> driver:
-> 
->  - AF_XDP: DMA sync stays in the kernel driver path; no native
->    userspace driver with direct device access.
->  - Generic UIO: MMIO/interrupt access only, no VFIO/iommufd-style
->    IOVA mapping and isolation ABI.
->  - VFIO no-IOMMU and out-of-tree non-cacheable remapping both drop
->    IOMMU isolation or rely on an unsuitable production ABI:
->    (https://github.com/nxp-qoriq/dpdk-extras/tree/main/linux/kpage_ncache)
-> 
-> VFIO/iommufd is not merely a conduit to the SMMU. It is the only
-> kernel mechanism giving userspace an isolated, pinned DMA mapping,
-> it owns the IOMMU_CAP_CACHE_COHERENCY check that blocks binding
-> today, and it sets the IOMMU page-table memory-type attributes for
-> the mapping - a kernel-only operation independent of what userspace
-> later does for its own cache lines. Any per-device opt-in
-> authorization has to live in VFIO/iommufd's binding lifecycle for
-> the same reason: it is the only place that decides whether the
-> device is exposed to userspace at all.
-> 
-> This proposal -
-> 1. Keeps IOMMU page-table-walk coherency kernel-owned, unrelated to
->    device DMA coherency.
-> 2. Targets the VFIO/iommufd binding check, which requires
->    cache-coherent DMA operation even for a device that supports valid
->    translated, isolated DMA. Removing the check alone is insufficient,
->    since the kernel must still mask mapping attributes (such as
->    IOMMU_CACHE) that the interconnect cannot honor.
-> 3. Needs a handshake so the kernel confirms and authorizes userspace
->    coherency handling per device, instead of silently assuming
->    coherence.
-> 
-> The attached patch implements only the SMMU side of point 2 above:
-> the capability override and IOMMU_CACHE masking. It does not
-> implement the opt-in handshake of point 3, or any userspace-side
-> cache maintenance (the CPU/cache path shown above) - that remains the
-> userspace driver's responsibility once authorized, as illustrated
-> by the examples below. This RFC is asking for direction on that
-> handshake before it is written.
-> 
-> We are seeking feedback on an explicit, per-device opt-in model:
-> 1. No change for devices/drivers using coherent DMA.
-> 2. VFIO/iommufd exposes whether a device needs userspace-managed
->    coherency.
-> 3. Userspace explicitly requests and is authorized for that mode
->    before binding.
-> 4. Without authorization, today's behavior and failure mode are
->    unchanged.
-> 5. Once authorized, the userspace driver owns all DMA-buffer and
->    descriptor cache maintenance for that device.
-
-I have been looking into non-coherent device assignment with
-VFIO-platform, and AFAIU, we need 2 things:
-1) VFIO/IOMMUFD DMA ioctls to handle this case:
-   There was a proposal on the list to do this [1] which basically
-   does CMOs before/after DMA_MAP/UNMAP ioctls.
-
-2) KVM hypervisor support:
-   Series [1] had patches for x86, for arm64 it should be much easier
-   as the hypervisor already does the required CMOs when FWB is not
-   used as the guest CPU can map memory as NC anyway, so you'd need a
-   change to disable FWB in that guest, based on
-   kvm_arch_register_noncoherent_dma() for example, or fully disable
-   FWB from the host [2].
-
-   In Android I have a change to disable FWB for a VM with any device
-   assigned [3], it's not ideal, but actually discovering if a device
-   can issue non-coherent DMA or not is complicated, I had this
-   discussion before with Jason [4].
-
-
-So the direction forward, I'd suggest to be out of IOMMU drivers as
-much as possible, and by making sure that the memory view is
-consistent between all the parties, based on the changes above.
-I'd guess this can be enabled initially for arm64 as it doesn't
-require heavy changes in the hypervisor side.
-
-[1] https://lore.kernel.org/all/20240507061802.20184-1-yan.y.zhao@intel.com/
-[2] https://lore.kernel.org/all/20261023205610.1044532-20-oupton@kernel.org/
-[3] https://android.googlesource.com/kernel/common/+/refs/heads/android17-6.18/arch/arm64/kvm/hyp/nvhe/pkvm.c#1017
-[4] https://lore.kernel.org/all/20240820202138.GH3773488@nvidia.com/
-
-Thanks,
-Mostafa
-
-> 
-> Two examples of the userspace-side mechanism (neither implements
-> this opt-in contract, and this RFC is not DPDK-specific):
->  - DPDK stmmac PMD, ARM64 DC CVAC/DC CIVAC at ownership transitions,
->    under review:
->    https://lore.kernel.org/all/20261114145539.2470711-1-pkiran@qti.qualcomm.com/
->  - enetfec (DPDK + UIO) cache maintenance:
->    https://mails.dpdk.org/archives/dev/2025-October/325443.html
-> 
-> To conclude, the intended outcome is not a general coherency bypass.
-> It is a narrowly scoped, explicit, per-device contract that preserves
-> IOMMU translation and isolation while allowing an authorized userspace
-> driver to manage DMA-buffer coherency on hardware that cannot provide
-> coherent DMA transactions.
-> ---
->  drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 16 ++++++++++++++++
->  drivers/iommu/arm/arm-smmu/arm-smmu.c      | 18 +++++++++++++++++-
->  drivers/iommu/arm/arm-smmu/arm-smmu.h      | 24 ++++++++++++++++++++++++
->  3 files changed, 57 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
-> index 795e8ec7e8fa..264f554ea7d3 100644
-> --- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
-> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
-> @@ -608,6 +608,20 @@ static int qcom_sdm845_smmu500_reset(struct arm_smmu_device *smmu)
->  	return ret;
->  }
->  
-> +static bool qcom_smmu_500_capable(struct device *dev, enum iommu_cap cap)
-> +{
-> +	struct arm_smmu_master_cfg *cfg = dev_iommu_priv_get(dev);
+> diff --git a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+> index 3be0b912c937..c7e6f13da83d 100644
+> --- a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+> +++ b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+> @@ -14,3 +14,10 @@ KernelVersion:	7.5
+>   Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
+>   Description:
+>   		(RW) Set/Get the sensed signal with specific step and priority for TGU.
 > +
-> +	switch (cap) {
-> +	case IOMMU_CAP_CACHE_COHERENCY:
-> +		if (!(cfg->smmu->features & ARM_SMMU_FEAT_COHERENT_WALK))
-> +			return true;
-> +		fallthrough;
+> +What:		/sys/bus/amba/devices/<tgu-name>/step[0:7]_condition_decode/reg[0:3]
+> +Date:		November 2026
+> +KernelVersion:	7.5
+> +Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
+> +Description:
+> +		(RW) Set/Get the decode mode with specific step for TGU.
+> diff --git a/drivers/hwtracing/qcom/tgu.c b/drivers/hwtracing/qcom/tgu.c
+> index c876b98e43e2..5562b3d83ff9 100644
+> --- a/drivers/hwtracing/qcom/tgu.c
+> +++ b/drivers/hwtracing/qcom/tgu.c
+> @@ -18,8 +18,8 @@
+>   
+>   struct tgu_attribute {
+>   	struct device_attribute attr;
+> +	enum operation_index operation_index;
+>   	u8 step_index;
+> -	u8 priority;
+>   	u8 reg_num;
+>   };
+>   
+> @@ -27,11 +27,26 @@ struct tgu_attribute {
+>    * drvdata->priority is a flat [priority][step][reg] array.
+>    */
+>   static int calculate_array_location(struct tgu_drvdata *drvdata,
+> -				    int step_index, int priority,
+> +				    int step_index, int operation_index,
+>   				    int reg_index)
+>   {
+> -	return priority * (drvdata->num_step) * (drvdata->num_prio_regs) +
+> -		step_index * (drvdata->num_prio_regs) + reg_index;
+> +	switch (operation_index) {
+> +	case TGU_PRIORITY0:
+> +	case TGU_PRIORITY1:
+> +	case TGU_PRIORITY2:
+> +	case TGU_PRIORITY3:
+> +		return operation_index * (drvdata->num_step) *
+> +			(drvdata->num_prio_regs) +
+> +			step_index * (drvdata->num_prio_regs) + reg_index;
+> +	case TGU_CONDITION_DECODE:
+> +		return step_index * (drvdata->num_condition_decode) +
+> +			reg_index;
 > +	default:
-> +		return arm_smmu_capable_default(dev, cap);
+> +		break;
 > +	}
-> +}
 > +
->  static const struct arm_smmu_impl qcom_smmu_v2_impl = {
->  	.init_context = qcom_smmu_init_context,
->  	.cfg_probe = qcom_smmu_cfg_probe,
-> @@ -623,6 +637,8 @@ static const struct arm_smmu_impl qcom_smmu_500_impl = {
->  	.reset = arm_mmu500_reset,
->  	.write_s2cr = qcom_smmu_write_s2cr,
->  	.tlb_sync = qcom_smmu_tlb_sync,
-> +	.capable = qcom_smmu_500_capable,
-> +	.prot_mask = IOMMU_CACHE,
->  #ifdef CONFIG_ARM_SMMU_QCOM_DEBUG
->  	.context_fault = qcom_smmu_context_fault,
->  	.context_fault_needs_threaded_irq = true,
-> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.c b/drivers/iommu/arm/arm-smmu/arm-smmu.c
-> index 798ab2ed5369..324a9e729112 100644
-> --- a/drivers/iommu/arm/arm-smmu/arm-smmu.c
-> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu.c
-> @@ -1271,6 +1271,11 @@ static int arm_smmu_map_pages(struct iommu_domain *domain, unsigned long iova,
->  	if (!ops)
->  		return -ENODEV;
->  
-> +	/* Non-coherent walkers cannot safely use cacheable page-table attributes. */
-> +	if (smmu->impl && smmu->impl->prot_mask &&
-> +	    !(smmu->features & ARM_SMMU_FEAT_COHERENT_WALK))
-> +		prot &= ~smmu->impl->prot_mask;
+> +	dev_err(drvdata->dev, "calculate array location - Fail\n");
+> +	return -EINVAL;
+>   }
+>   
+>   static ssize_t tgu_dataset_show(struct device *dev,
+> @@ -43,8 +58,10 @@ static ssize_t tgu_dataset_show(struct device *dev,
+>   	int index;
+>   
+>   	index = calculate_array_location(drvdata, tgu_attr->step_index,
+> -					 tgu_attr->priority,
+> -					 tgu_attr->reg_num);
+> +			tgu_attr->operation_index, tgu_attr->reg_num);
 > +
->  	arm_smmu_rpm_get(smmu);
->  	ret = ops->map_pages(ops, iova, paddr, pgsize, pgcount, prot, gfp, mapped);
->  	arm_smmu_rpm_put(smmu);
-> @@ -1394,7 +1399,7 @@ static phys_addr_t arm_smmu_iova_to_phys(struct iommu_domain *domain,
->  	return ops->iova_to_phys(ops, iova);
->  }
->  
-> -static bool arm_smmu_capable(struct device *dev, enum iommu_cap cap)
-> +bool arm_smmu_capable_default(struct device *dev, enum iommu_cap cap)
->  {
->  	struct arm_smmu_master_cfg *cfg = dev_iommu_priv_get(dev);
->  
-> @@ -1416,6 +1421,17 @@ static bool arm_smmu_capable(struct device *dev, enum iommu_cap cap)
->  	}
->  }
->  
-> +bool arm_smmu_capable(struct device *dev, enum iommu_cap cap)
-> +{
-> +	struct arm_smmu_master_cfg *cfg = dev_iommu_priv_get(dev);
+> +	if (index == -EINVAL)
+> +		return index;
+>   
+>   	/*
+>   	 * Serialise against tgu_dataset_store() and tgu_enable(), which read
+> @@ -53,7 +70,20 @@ static ssize_t tgu_dataset_show(struct device *dev,
+>   	 */
+>   	guard(mutex)(&drvdata->lock);
+>   
+> -	return sysfs_emit(buf, "0x%x\n", drvdata->priority[index]);
+> +	switch (tgu_attr->operation_index) {
+> +	case TGU_PRIORITY0:
+> +	case TGU_PRIORITY1:
+> +	case TGU_PRIORITY2:
+> +	case TGU_PRIORITY3:
+> +		return sysfs_emit(buf, "0x%x\n",
+> +				drvdata->priority[index]);
+> +	case TGU_CONDITION_DECODE:
+> +		return sysfs_emit(buf, "0x%x\n",
+> +				drvdata->condition_decode[index]);
+> +	default:
+> +		break;
+> +	}
+> +	return -EINVAL;
+>   }
+>   
+>   static ssize_t tgu_dataset_store(struct device *dev,
+> @@ -73,12 +103,30 @@ static ssize_t tgu_dataset_store(struct device *dev,
+>   
+>   	guard(mutex)(&tgu_drvdata->lock);
+>   	index = calculate_array_location(tgu_drvdata, tgu_attr->step_index,
+> -					 tgu_attr->priority,
+> +					 tgu_attr->operation_index,
+>   					 tgu_attr->reg_num);
+>   
+> -	tgu_drvdata->priority[index] = val;
+> +	if (index == -EINVAL)
+> +		return index;
 > +
-> +	if (cfg->smmu->impl && cfg->smmu->impl->capable)
-> +		return cfg->smmu->impl->capable(dev, cap);
+> +	switch (tgu_attr->operation_index) {
+> +	case TGU_PRIORITY0:
+> +	case TGU_PRIORITY1:
+> +	case TGU_PRIORITY2:
+> +	case TGU_PRIORITY3:
+> +		tgu_drvdata->priority[index] = val;
+> +		ret = size;
+> +		break;
+> +	case TGU_CONDITION_DECODE:
+> +		tgu_drvdata->condition_decode[index] = val;
+> +		ret = size;
+> +		break;
+> +	default:
+> +		ret = -EINVAL;
+> +		break;
+> +	}
+>   
+> -	return size;
+> +	return ret;
+>   }
+>   
+>   static umode_t tgu_node_visible(struct kobject *kobject,
+> @@ -95,15 +143,32 @@ static umode_t tgu_node_visible(struct kobject *kobject,
+>   	if (tgu_attr->step_index >= drvdata->num_step)
+>   		return SYSFS_GROUP_INVISIBLE;
+>   
+> -	if (tgu_attr->reg_num >= drvdata->num_prio_regs)
+> -		return 0;
+> +	switch (tgu_attr->operation_index) {
+> +	case TGU_PRIORITY0:
+> +	case TGU_PRIORITY1:
+> +	case TGU_PRIORITY2:
+> +	case TGU_PRIORITY3:
+> +		if (!drvdata->num_prio_regs)
+> +			return SYSFS_GROUP_INVISIBLE;
+> +		if (tgu_attr->reg_num < drvdata->num_prio_regs)
+> +			return attr->mode;
+> +		break;
+> +	case TGU_CONDITION_DECODE:
+> +		if (!drvdata->num_condition_decode)
+> +			return SYSFS_GROUP_INVISIBLE;
+> +		if (tgu_attr->reg_num < drvdata->num_condition_decode)
+> +			return attr->mode;
+> +		break;
+> +	default:
+> +		break;
+> +	}
+>   
+> -	return attr->mode;
+> +	return 0;
+>   }
+>   
+> -static void tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
+> +static ssize_t tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
+>   {
+> -	int i, j, k, index;
+> +	int i, j, k, index = 0;
+>   
+>   	CS_UNLOCK(drvdata->base);
+>   	for (i = 0; i < drvdata->num_step; i++) {
+> @@ -111,6 +176,8 @@ static void tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
+>   			for (k = 0; k < drvdata->num_prio_regs; k++) {
+>   				index = calculate_array_location(
+>   							drvdata, i, j, k);
+> +				if (index == -EINVAL)
+> +					goto exit;
+>   
+>   				writel(drvdata->priority[index],
+>   					drvdata->base +
+> @@ -118,14 +185,28 @@ static void tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
+>   			}
+>   		}
+>   	}
 > +
-> +	return arm_smmu_capable_default(dev, cap);
-> +}
-> +EXPORT_SYMBOL_GPL(arm_smmu_capable);
+> +	for (i = 0; i < drvdata->num_step; i++) {
+> +		for (j = 0; j < drvdata->num_condition_decode; j++) {
+> +			index = calculate_array_location(drvdata, i,
+> +						TGU_CONDITION_DECODE, j);
+> +			if (index == -EINVAL)
+> +				goto exit;
 > +
->  static
->  struct arm_smmu_device *arm_smmu_get_by_fwnode(struct fwnode_handle *fwnode)
->  {
-> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.h b/drivers/iommu/arm/arm-smmu/arm-smmu.h
-> index 26d2e33cd328..edeb08fb33cf 100644
-> --- a/drivers/iommu/arm/arm-smmu/arm-smmu.h
-> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu.h
-> @@ -455,8 +455,32 @@ struct arm_smmu_impl {
->  	void (*write_s2cr)(struct arm_smmu_device *smmu, int idx);
->  	void (*write_sctlr)(struct arm_smmu_device *smmu, int idx, u32 reg);
->  	void (*probe_finalize)(struct arm_smmu_device *smmu, struct device *dev);
-> +	/**
-> +	 * @capable: Per-implementation override for iommu_cap queries.
-> +	 *
-> +	 * When set, arm_smmu_capable() calls this hook instead of the
-> +	 * default COHERENT_WALK / DEV_DMA_COHERENT feature check. The
-> +	 * hook receives the full arm_smmu_master_cfg so it can inspect
-> +	 * smmu->features (e.g. ARM_SMMU_FEAT_COHERENT_WALK) to decide
-> +	 * whether to override or delegate back to arm_smmu_capable().
-> +	 */
-> +	bool (*capable)(struct device *dev, enum iommu_cap cap);
-> +	/**
-> +	 * @prot_mask: IOMMU_* protection bits to clear in
-> +	 * arm_smmu_map_pages() before the flags reach io-pgtable.
-> +	 *
-> +	 * Applied only when ARM_SMMU_FEAT_COHERENT_WALK is absent on the
-> +	 * SMMU instance, so coherent platforms that share the same impl
-> +	 * are not affected. Non-coherent instances set IOMMU_CACHE here
-> +	 * to prevent arm_lpae_prot_to_pte() from selecting WB+IS
-> +	 * attributes on an interconnect that cannot honour them.
-> +	 */
-> +	int prot_mask;
->  };
->  
-> +bool arm_smmu_capable(struct device *dev, enum iommu_cap cap);
-> +bool arm_smmu_capable_default(struct device *dev, enum iommu_cap cap);
+> +			writel(drvdata->condition_decode[index],
+> +				drvdata->base + CONDITION_DECODE_OFFSET(i, j));
+> +		}
+> +	}
+>   	/* Enable TGU to program the triggers */
+>   	writel(1, drvdata->base + TGU_CONTROL);
+> +exit:
+>   	CS_LOCK(drvdata->base);
+> +	return index >= 0 ? 0 : -EINVAL;
+>   }
+>   
+>   static void tgu_set_dev_caps(struct tgu_drvdata *drvdata)
+>   {
+> -	int num_sense_input, num_prio_regs, num_step;
+> +	int num_sense_input, num_prio_regs, num_step, num_condition_decode;
+>   	u32 devid;
+>   
+>   	devid = readl(drvdata->base + CORESIGHT_DEVID);
+> @@ -153,12 +234,28 @@ static void tgu_set_dev_caps(struct tgu_drvdata *drvdata)
+>   		num_step = TGU_MAX_STEPS;
+>   	}
+>   	drvdata->num_step = num_step;
 > +
->  #define INVALID_SMENDX			-1
->  #define cfg_smendx(cfg, fw, i) \
->  	(i >= fw->num_ids ? INVALID_SMENDX : cfg->smendx[i])
-> 
-> ---
-> base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
-> change-id: 20261201-vfio_non_coherent-7ad5a9908d1e
-> 
-> Best regards,
-> --  
-> Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
-> 
+> +	num_condition_decode = TGU_DEVID_CONDITIONS(devid);
+> +
+> +	if (num_condition_decode > TGU_MAX_CONDITION_DECODE) {
+> +		dev_warn(drvdata->dev,
+> +			"DEVID reports %d condition decode regs, clamping to %d\n",
+> +			num_condition_decode, TGU_MAX_CONDITION_DECODE);
+> +		num_condition_decode = TGU_MAX_CONDITION_DECODE;
+> +	}
+> +	drvdata->num_condition_decode = num_condition_decode;
+>   }
+>   
+> -static void tgu_enable(struct tgu_drvdata *drvdata)
+> +static int tgu_enable(struct tgu_drvdata *drvdata)
+>   {
+> -	tgu_write_all_hw_regs(drvdata);
+> +	int ret;
+> +
+> +	ret = tgu_write_all_hw_regs(drvdata);
+> +	if (ret)
+> +		return ret;
+> +
+>   	drvdata->enabled = true;
+> +	return 0;
+>   }
+>   
+>   static void tgu_disable(struct tgu_drvdata *drvdata)
+> @@ -212,7 +309,11 @@ static ssize_t tgu_enable_store(struct device *dev,
+>   		if (ret)
+>   			return ret;
+>   
+> -		tgu_enable(drvdata);
+> +		ret = tgu_enable(drvdata);
+> +		if (ret) {
+> +			pm_runtime_put(dev);
+> +			return ret;
+> +		}
+>   	} else {
+>   		if (!drvdata->enabled)
+>   			return -EINVAL;
+> @@ -234,12 +335,13 @@ static const struct attribute_group tgu_common_grp = {
+>   	.attrs = tgu_common_attrs,
+>   };
+>   
+> -#define tgu_dataset_rw(name, step_index, priority, reg_num)              \
+> -	(&((struct tgu_attribute[]){ {                                   \
+> -		__ATTR(name, 0644, tgu_dataset_show, tgu_dataset_store), \
+> -		step_index,                                              \
+> -		priority,                                                \
+> -		reg_num,                                                 \
+> +#define tgu_dataset_rw(name, step_idx, operation, reg_idx)                   \
+> +	(&((struct tgu_attribute[]){ {                                      \
+> +		.attr = __ATTR(name, 0644, tgu_dataset_show,                \
+> +				tgu_dataset_store),                         \
+> +		.operation_index = operation,                               \
+> +		.step_index = step_idx,                                    \
+> +		.reg_num = reg_idx,                                         \
+>   	} })[0].attr.attr)
+>   
+>   #define STEP_PRIORITY(step_index, reg_num, priority)              \
+> @@ -280,6 +382,24 @@ static const struct attribute_group tgu_common_grp = {
+>   		.name = "step" #step "_priority" #priority \
+>   	})
+>   
+> +#define STEP_DECODE(step_index, reg_num) \
+> +	tgu_dataset_rw(reg##reg_num, step_index, TGU_CONDITION_DECODE, reg_num)
+> +
+> +#define STEP_DECODE_LIST(step_index) \
+> +	{STEP_DECODE(step_index, 0), \
+
+Similar comment as the STEP_PRIORITY_LIST
+
+> +	 STEP_DECODE(step_index, 1), \
+> +	 STEP_DECODE(step_index, 2), \
+> +	 STEP_DECODE(step_index, 3), \
+> +	 NULL                        \
+> +	}
+> +
+> +#define CONDITION_DECODE_ATTRIBUTE_GROUP_INIT(step)\
+> +	(&(const struct attribute_group){\
+> +		.attrs = (struct attribute*[])STEP_DECODE_LIST(step),\
+
+Same comment  as the STEP_PRIORITY_LIST
+
+
+With that:
+
+Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+
 
