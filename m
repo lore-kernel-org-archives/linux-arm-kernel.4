@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E845D606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 16:53:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B651606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 16:53:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FnfSpw/F;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ExmG0AaL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HLshojaJ;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Pjk2q1X4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=o64KnvodOpK5AYVD946wIRQKz2hahqLdLGmhRmmfBH8=; b=FnfSpw/FCOSlE9
-	oaV6KySd0Mt2Fgn2lgF7aPg1NEmnWq3tbRQpI60/KydNAcfOcSPTj7ZdAi+SSzOxWfvFT1/HRaFOJ
-	RFUrmqoEKTFDzwWxjd7PZNL0pJ7aUwM7lqWDY8QSWk5At0VZcqMNs3Fk86WGAKEH2GmiX8Z10FGW6
-	Y/mI1eOGV8W/X4YZHM8AGP9ctmxietXT2eltzKHJkL60n+lSHGLxWgjBkCBx1QDQ9PSYseR3cicWj
-	RgpF9sY2BeD8+nEOBkAw4dXF9cqLZk9JY0SIhBCQKtdbNvCyyK/SNvz/7xKmZvruE/iH9noFIefrQ
-	7ZGI/kJvyKrCpgpNhT+A==;
+	List-Owner; bh=CQcZW5BHoCa8c3vcJKY1RUYPfAdjAwFsABVoTu9FSmY=; b=HLshojaJjKRykT
+	zIRWAZRrCgltLh0cMgP9teTLypw5N6qJ8rES3b9ggON0UNRWudGvWcUqVgS8160f+ov2aej5kB+U8
+	AYg9wIfBfmlNmX5p6CQCaMhrsS97tmWJzmfPvPPTzNpOKG66A2tA0csocoZHq6/Yj4HI0qPIIaOTF
+	DzP4nLRCGjSBRCqi2oRgCwgFy4PsVdBBHF6CTuTt2x7N+LbfeSWwgex/+3P5b7OwfV0rpNmJC9mMz
+	nVGMRmRA6R+7nOjWwZhxWqTvKyu8+nUifOO9pTI2GuEvTv6sC+kdbmR8E/mv47yoC9kS/WU6sev/w
+	S3F6Z+52xaLy64UpHWYQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xayR2-00000009iIF-2WPU;
-	Tue, 08 Dec 2026 16:53:00 +0000
+	id 1xayR2-00000009iIp-44E7;
+	Tue, 08 Dec 2026 16:53:01 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xayQf-00000009i7h-3v7k
+	id 1xayQj-00000009iAi-0WLe
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 16:52:40 +0000
+	Tue, 08 Dec 2026 16:52:50 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F125C1477;
-	Tue,  8 Dec 2026 08:52:32 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D8D201477;
+	Tue,  8 Dec 2026 08:52:37 -0800 (PST)
 Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9D49E3F86F;
-	Tue,  8 Dec 2026 08:52:33 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 81F263F86F;
+	Tue,  8 Dec 2026 08:52:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796748755; bh=7NQBipGrD3e+xLqlp016hOq2vofuIaYF9XieEAHnS3g=;
+	t=1796748760; bh=slrkU/Jv4lNsYtaoa4RVo4LqdCA7DlH6qrOwEqa+D38=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=ExmG0AaL96hrLokinF6UvXVw9JqH22Pf+JbtLxo71ndc8ZDGFR32EW2egvEuEk8/a
-	 kPNTRmTJ0YiQxPwYgbS654Wxs44ng3Ve8bVwBTmIjPWlVtBhFTs8YDpS4bGcN5MSNX
-	 dALl3bK8hgddIyyLlrTh6fDOicUrejUUezTeJvJs=
+	b=Pjk2q1X4357vJFb4Ib8FitZCUyiXS78JrO7tIQoIf6fZVR0M8Om+g3bWQprr1dmVG
+	 JLKpG/s6e5HlhAuYk2+0Wf7jb2Ab+gP4lpivih9AImdUS6LWohfDV3PhaQsevpgetj
+	 D9vBK4/0nz8bxZ2WJfkU9fZ2MQF/GbzDy/5Q0He8=
 From: Leonardo Bras <leo.bras@arm.com>
 To: Marc Zyngier <maz@kernel.org>,
 	Oliver Upton <oupton@kernel.org>,
@@ -55,20 +55,20 @@ To: Marc Zyngier <maz@kernel.org>,
 	Xuheng Li <xuheng@cs.columbia.edu>
 Cc: linux-arm-kernel@lists.infradead.org,
 	kvmarm@lists.linux.dev
-Subject: [PATCH v5 1/3] KVM: arm64: Avoid re-testing walk_continue
-Date: Tue,  8 Dec 2026 16:50:43 +0000
-Message-ID: <20261208165047.3499840-3-leo.bras@arm.com>
+Subject: [PATCH v5 3/3] KVM: arm64: Make stage2_split_walker() skip unnecessary walks
+Date: Tue,  8 Dec 2026 16:50:45 +0000
+Message-ID: <20261208165047.3499840-5-leo.bras@arm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261208165047.3499840-2-leo.bras@arm.com>
 References: <20261208165047.3499840-2-leo.bras@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1652; i=leo.bras@arm.com; h=from:subject; bh=7NQBipGrD3e+xLqlp016hOq2vofuIaYF9XieEAHnS3g=; b=owGbwMvMwCX2pizjszvTwvWMp9WSGLIlTJO/X9mn1/s8K41XQ0YgV0BmermOxtbU1dt+WLwTv iXVae/fUcrCIMbFICumyCL7aP4qnu9TMo5c+bEAZg4rE8gQBi5OAZhIxASGv2JHK14VvBQQ+S69 +uqZHTcOrPvsUxdycO8yL64Ij7LJzcsY/uf5SmRxrmm593/SGumspbOWBjyx2P/Btkrz4SyuHi2 /y/wA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1281; i=leo.bras@arm.com; h=from:subject; bh=slrkU/Jv4lNsYtaoa4RVo4LqdCA7DlH6qrOwEqa+D38=; b=owGbwMvMwCX2pizjszvTwvWMp9WSGLIlTFNsHVyuXOeN3TzldliF5k/ju70ajvorLriKq5yqO X2gXliho5SFQYyLQVZMkUX20fxVPN+nZBy58mMBzBxWJpAhDFycAjARqWyGf1pm+5v2zNc6WFjT XpT6QWujhPZL4RDv3vJprlEz3+1eb87IsGjzUYPumIK6D0znb0sv1kgXfJURGM9V3cO04NvRfQn yTAA=
 X-Developer-Key: i=leo.bras@arm.com; a=openpgp; fpr=36E6C95AE0F111CC5B6F4D2E688C33F8A0C5B0C5
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_085238_034499_9919F9FC 
-X-CRM114-Status: GOOD (  11.49  )
+X-CRM114-CacheID: sfid-20261208_085246_240988_94B07689 
+X-CRM114-Status: GOOD (  11.14  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -88,51 +88,37 @@ X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-__kvm_pgtable_visit() performs a bunch of calls to
-kvm_pgtable_walk_continue() to find out whether the walk can continue
-further, and if not, 'goto out', which retests the possibility of
-continuing the walk before exiting.
+Currently, when splitting, all the child nodes will be walked, with the
+walker just returning earlier if there is nothing to do. This means all
+pagetable entries in the splitting range get a callback from the walker
+function, even if it was an KVM_PGTABLE_LAST_LEVEL entry.
 
-Given that it's testing the same ret variable again, there is no reason
-the result of kvm_pgtable_walk_continue() would have changed since the
-previous check. So turn this goto into an early return, simplifying the
-code and paving the way for further rework.
+Optimize splitting by skipping all KVM_PGTABLE_LAST_LEVEL entries, as they
+are already the smallest block size and can't be split any further.
 
-Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 Signed-off-by: Leonardo Bras <leo.bras@arm.com>
 ---
- arch/arm64/kvm/hyp/pgtable.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ arch/arm64/kvm/hyp/pgtable.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
-index 94a59f29a20a..b3150e3f1122 100644
+index f87006eb903f..bd59445f782f 100644
 --- a/arch/arm64/kvm/hyp/pgtable.c
 +++ b/arch/arm64/kvm/hyp/pgtable.c
-@@ -189,22 +189,22 @@ static inline int __kvm_pgtable_visit(struct kvm_pgtable_walk_data *data,
- 		ctx.old = READ_ONCE(*ptep);
- 		table = kvm_pte_table(ctx.old, level);
- 	}
+@@ -1583,11 +1583,12 @@ static int stage2_split_walker(const struct kvm_pgtable_visit_ctx *ctx,
+ int kvm_pgtable_stage2_split(struct kvm_pgtable *pgt, u64 addr, u64 size,
+ 			     struct kvm_mmu_memory_cache *mc)
+ {
+ 	struct kvm_pgtable_walker walker = {
+ 		.cb	= stage2_split_walker,
+-		.flags	= KVM_PGTABLE_WALK_LEAF,
++		.flags	= KVM_PGTABLE_WALK_LEAF |
++			  FIELD_PREP(KVM_PGTABLE_WALK_SKIP_LAST_LEVELS, 1),
+ 		.arg	= mc,
+ 	};
+ 	int ret;
  
- 	if (!kvm_pgtable_walk_continue(data->walker, ret))
--		goto out;
-+		return ret;
- 
- 	if (!table) {
- 		data->addr = ALIGN_DOWN(data->addr, kvm_granule_size(level));
- 		data->addr += kvm_granule_size(level);
- 		goto out;
- 	}
- 
- 	childp = (kvm_pteref_t)kvm_pte_follow(ctx.old, mm_ops);
- 	ret = __kvm_pgtable_walk(data, mm_ops, childp, level + 1);
- 	if (!kvm_pgtable_walk_continue(data->walker, ret))
--		goto out;
-+		return ret;
- 
- 	if (ctx.flags & KVM_PGTABLE_WALK_TABLE_POST)
- 		ret = kvm_pgtable_visitor_cb(data, &ctx, KVM_PGTABLE_WALK_TABLE_POST);
- 
- out:
+ 	ret = kvm_pgtable_walk(pgt, addr, size, &walker);
 -- 
 2.56.1
 
