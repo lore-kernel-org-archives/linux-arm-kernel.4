@@ -2,185 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56DA4606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 04:37:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A18BC606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 04:39:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qSL8QB4p;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=AbNc4OZG;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=HmFn0BYz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=olBa6Qqp;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NHmOCE7t
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:To:Subject:CC:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=R+uHhLRy0XUhTTI8DWjs00+OifUex0PpSn7wnKXNYcY=; b=qSL8QB4p8r+nbk
-	TNkdJOYV77LWkIlocqdGji8SSO3gdTi93dAM83mvUOr2apvPUicuz3aVDi4H1qI+xk6asYmNTujYF
-	/n6Ws93A0k2/Q1bcMB14/hAXzXTLQjbeFHxUDCEjfaBlLYpMS6t5iLGk54y3cZvBmB1ECv9v9S/2N
-	14+7231RhSbTKT4DM0OXIOZ5YWC4qLHXklUoSkupnnmrF8OuMXMRhPzFM0fZb5VGmHmrZ7fUs5kM9
-	LcA5sU1YrJbwCdpASLL7atHYl1TkMDZCYYAgZ/B0T7w+EDTRgh2QXT2r/3Qdwj8hPnnYrzTba6JiO
-	IQKC6Gaoq+bXZUfTa6IA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=qddq0QNhK6MPuJLx0XmBPb5Yt76MK3X0+RdKlZBc1Qw=; b=olBa6QqprYr4rZqyZU4lHfLQwo
+	fpVn6n7z8zt1HvbMyBfDohCdIgBZkVrKVWUFuiyVn+20M2tkKfSL70VPil4erLzPvk2GW/PHb5UXy
+	mS7IQ3QIA1Brn8QTXD+Q5XsG4bZZnnKLCdX2oNaHwXAH1XPI4vcBP140TzlA3blPRnep4s7CWrVeg
+	h+3gG6WkPAsiLO3m06Zrsg7B15sjx4SPBafJ5uUHC8GaY9FkzJMfox0q4HpGxTJNgbVRLUMRl/Axx
+	viRMAlI7E9ZP3Kh3AAWVmtOYtOPC2gVebx/JteCr0f0OmGofplyOmpb2SvoG8/o54sdMjuTBfd+Bg
+	lTRf6QRg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xamxY-00000008Au4-3Qaw;
-	Tue, 08 Dec 2026 04:37:48 +0000
-Received: from mx0a-0002e601.pphosted.com ([148.163.150.75])
+	id 1xamyh-00000008BDE-1F0A;
+	Tue, 08 Dec 2026 04:38:59 +0000
+Received: from mgamail.intel.com ([198.175.65.12])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xamxV-00000008Asz-3U2Z
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 04:37:47 +0000
-Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
-	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B81b3s2604719;
-	Mon, 7 Dec 2026 22:37:32 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=R+uHhLRy0XUhTTI8DWjs00+OifUex0PpSn7wnKXNY
-	cY=; b=AbNc4OZG7ByfTQmRUTTgm5xHLNofN5rZxV4E4fJURFBPSL+oSABYAAqmy
-	LntCWvm8UKhQc5HuHW1qYVBxBBgYqMNIOpWALg/L3hNoxZ5USSbrEbCTpkpI9C45
-	s/xH4AC8zNgQYz3BAlq6J/cb3rpx+s32PkN9LS4vIppo3bhpEVW5WcI+Mq/zYHXK
-	AKG8mmuJHS+a9ZFjydgEp/OrNrWsvI/dcf6GGpCnCnUH6jMXTdhfehaU/2jGu5zr
-	i38fufOt3aLicS5/fNQArMLxNiQAo5Us9ILfoHUlAdLLXyiSawGMhU0e8QTTsS3Q
-	Gtvx/htABS5kw4QgEukPe0Gj0+r/A==
-Received: from mw6pr02cu001.outbound.protection.outlook.com (mail-westus2azon11012048.outbound.protection.outlook.com [52.101.48.48])
-	by m0384305.ppops.net (PPS) with ESMTPS id 4je8cw8qmx-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 22:37:32 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=h4du7vy1xbd3cjncwmnpFQoUdNuWEfB26C7xNdcfyM4me6bW4nVkXLnjFIfv8Nkq1LPjqpVJtknKWAxSNFsECVM3kXh3Ci7lyGqALfp0vLDM3YSEE7a0U4KsXgi5qUJ/Yj7rOmU7X18eff/xh/EKz6qyxQtCDd4F2adufTW2qlegkU/FVE2kpScPg3q8dOeLNREEEzq+QQKXF5sTCXACK3weCC9K3kVW6bd5uMbyOD1EHSUpkV0UPvqQSKS8v+gGlxGY4RymoReqUqzSBY5TO6YesszQ6t+UIqYAD42hAA467hlSQAZSqkuSLb/dbJrCVp7hVs38/z76xr96rbNetA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=R+uHhLRy0XUhTTI8DWjs00+OifUex0PpSn7wnKXNYcY=;
- b=TUu6LbIj/dYgGXZVbJDO7tHxgJu3nK70DL/3Uq3lQ22BI6mEyIKzBbvVvvg1gd4wDSzj0O+CI/7Eglxc7WGIsa/agu6LCMuzCJTUUI5/VHRW+Dcvv1ej1CCbq+rG4ekwdvxOPLrSf35ABdB7SwINsDb90D8acE8FyIi4L51ZiDFX/+ACjYJf1UhbT7suHFe23qrru7ZbJW/hbJMk7N4n82udroXY5/B04mEXc4pZIpErgAy81G7EMGvsPWQKSHyTei4kQ4fGit3YWcprz5oufDbExD5JpiLM4zuO4CDZxaTDqZAHbQTtvYLiHTqh16QsnMZthOQarfQuBptFOocSYg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.21.195) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=ti.com;
- dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
- dkim=none (message not signed); arc=none (0)
+	id 1xamye-00000008BBx-0fWH;
+	Tue, 08 Dec 2026 04:38:58 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=R+uHhLRy0XUhTTI8DWjs00+OifUex0PpSn7wnKXNYcY=;
- b=HmFn0BYz8ojKykhXeT93GfW2dwRuDT7T5kgCBu7Y5z5VnAEY8peF0sRbhgkgP0yiUlC+sx6UmIszSjYzGCw9Q0mKTyEky2E/HthQc5qpSJpljZJQS2u4D0QiSSoXd3YSASYOOPmcxurB4T6fhLmE7325vLiQq+W/UxVN/Q30/Xs=
-Received: from DM6PR12CA0026.namprd12.prod.outlook.com (2603:10b6:5:1c0::47)
- by DS0PR10MB7091.namprd10.prod.outlook.com (2603:10b6:8:14d::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 04:37:27 +0000
-Received: from DS4PEPF000001C2.namprd21.prod.outlook.com
- (2603:10b6:5:1c0:cafe::a) by DM6PR12CA0026.outlook.office365.com
- (2603:10b6:5:1c0::47) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Tue, 8
- Dec 2026 04:37:27 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.21.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.21.195 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.21.195; helo=flwvzet201.ext.ti.com; pr=C
-Received: from flwvzet201.ext.ti.com (198.47.21.195) by
- DS4PEPF000001C2.mail.protection.outlook.com (10.167.23.168) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.0 via Frontend Transport; Tue, 8 Dec 2026 04:37:26 +0000
-Received: from DFLE205.ent.ti.com (10.64.6.63) by flwvzet201.ext.ti.com
- (10.248.192.32) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 7 Dec
- 2026 22:36:44 -0600
-Received: from DFLE206.ent.ti.com (10.64.6.64) by DFLE205.ent.ti.com
- (10.64.6.63) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 7 Dec
- 2026 22:36:44 -0600
-Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE206.ent.ti.com
- (10.64.6.64) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Mon, 7 Dec 2026 22:36:44 -0600
-Received: from [10.24.68.238] (uhda0492258.dhcp.ti.com [10.24.68.238])
-	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B84aeVn371679;
-	Mon, 7 Dec 2026 22:36:40 -0600
-Message-ID: <21303524-6682-4ebb-962e-7c058e918727@ti.com>
-Date: Tue, 8 Dec 2026 10:06:39 +0530
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796704736; x=1828240736;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=qddq0QNhK6MPuJLx0XmBPb5Yt76MK3X0+RdKlZBc1Qw=;
+  b=NHmOCE7ty7Tnd1YWu4DV6GJmV0O295EfNCUJWZcjNby04l98hh3A96UZ
+   ueI9T1kFPbqhJt8p6CILni9wik6M3Aa6JcvXaVRS8hPswv69ZIjIR0owV
+   Ck8nm4X/RE1BeXA9yNmYlZxcXz2AJr2p8NlQG1B3JgBBhkLSfo5W9nPTy
+   7FzC6H7gtSxHp2vLYOPM+Osd8vPJx8urZHNn5cjN+rZYcocTkkuQJeQhn
+   fl/6mOpPg5gInmL7+VQVAEagF7uAbTTLee05ZVouZ6B652JWAe2qbZjFK
+   vchqFxwoJe6WqFEaFaoGjnm3KJ+cht+ge22WrPlBx53sZpKugRin893GD
+   w==;
+X-CSE-ConnectionGUID: 8xYfCOR8RR6c4fqOd2HE9w==
+X-CSE-MsgGUID: u3C4SKxkRXGAoJ1gal2l4Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5559626"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5559626"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 20:38:55 -0800
+X-CSE-ConnectionGUID: XZB9vlxUS1ixt08OsrF2bw==
+X-CSE-MsgGUID: Cx5UoxXmSRuJ8N/2vNKzhw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="14681782"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa004.jf.intel.com with ESMTP; 07 Dec 2026 20:38:50 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xamyT-00000001r89-2F3n;
+	Tue, 08 Dec 2026 04:38:45 +0000
+Date: Tue, 8 Dec 2026 12:38:05 +0800
+From: kernel test robot <lkp@intel.com>
+To: Nikita Zhandarovich <n.zhandarovich@fintech.ru>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Damon Ding <damon.ding@rock-chips.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Sandy Huang <hjc@rock-chips.com>,
+	Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>, Alexandre Marquet <tb@a-marquet.fr>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+	lvc-project@linuxtesting.org,
+	Nikita Zhandarovich <n.zhandarovich@fintech.ru>
+Subject: Re: [PATCH v3 3/4] drm/bridge: analogix_dp: Make the platform
+ power_off callback return void
+Message-ID: <20261208123022.zmLnogDs-lkp@intel.com>
+References: <20261207154227.574409-4-n.zhandarovich@fintech.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-CC: <mchehab@kernel.org>, <jai.luthra@linux.dev>,
-        <detlev.casanova@collabora.com>, <hverkuil+cisco@kernel.org>,
-        <sakari.ailus@linux.intel.com>, <richard.leitner@linux.dev>,
-        <jackson.lee@chipsnmedia.com>, <linux-media@vger.kernel.org>,
-        <linux-arm-kernel@lists.infradead.org>, <devarsht@ti.com>,
-        <vigneshr@ti.com>, <srk@ti.com>, <s-vadapalli@ti.com>
-Subject: Re: [PATCH 1/3] media: v4l2: Add V4L2_EVENT_BUF_PROGRESS to report
- progress of capture
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-References: <20261129132825.4031308-1-s-vadapalli@ti.com>
- <20261129132825.4031308-2-s-vadapalli@ti.com>
- <a531bccd7b36304f150d3c25cfc6f4fa74f2ccd9.camel@collabora.com>
- <265be1d1-317c-4831-b5c5-d59ffdd5630f@ti.com>
- <e09d4f47a10f9e94b9d01b4afad5336dd57e6316.camel@collabora.com>
- <d075c74a-a16e-4eac-8079-a9ffbfb7e613@ti.com>
- <b9c3da26f4875cb7c06a0ba31f56b8099cf654b3.camel@collabora.com>
- <af06ce60-e260-424f-b1b3-ead92210d2a6@ti.com>
- <ba9211c3-3e7f-4d24-b058-fc7a856e65d0@ti.com>
- <12e6ef742b2095192e53340d7c3d378af196e31b.camel@collabora.com>
-Content-Language: en-US
-From: Siddharth Vadapalli <s-vadapalli@ti.com>
-In-Reply-To: <12e6ef742b2095192e53340d7c3d378af196e31b.camel@collabora.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PEPF000001C2:EE_|DS0PR10MB7091:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3ec682bc-a407-4a51-45a6-08df54e4f5e4
-X-LD-Processed: e5b49634-450b-4709-8abb-1e2b19b982b7,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|23010399003|1800799024|36860700016|376014|7416014|5023799004|4143699003|22082099003|18002099003|56012099006|10067099003|261021121427099003|261022105027099003|261102123227099003|261028144727099003|261022075727099003|261021135927099003|261026140227099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info: PWV5053xErjdpIqBHe2/gEiZiCcMrGOCkD69xLntc1KL51qykSe/65laBb+xXP5CwlIoPf4u/8zUIYFP0815M6e1siZqnfOhIB1AxlmsyIH++oEvfVzgTecuP0FncQT1UA9gAwX26WE18J1szB3JRky7frXbUZlHnefUenz/F4NO5CPW+CtAF/fS14OL4sGnSEP3Y9NcKjYao9kceXg699Jx/Grx6F5BpVMpEWEgJYddVCkSjtM6l5PEvaPgOT7J47aUuBhh2OUR/arnZNrMC8GxNDagArszu392hNLrcroR0n8/OJFavhaHQ1MLR7zG1U7W3CYdCo4t547T77tRmZJ3FAfeIVDtgZ7nkMzrCbG5onwoBeFe96AqfD2phE18t44JAjyMcGgo3zyCDFqMRbAXaOxn02dYD8JefmCIbzlA+SyKSRKauGbXGVFWdD7Yc72VsXppzZjkWQVU03I3uBxufQtKDc7j0p3Us0AH9fn7cmcHgZAyLzyQZIx3yWyI45pZ6OCAPA3VgzRGNSmrUJhLRMo+MZZZuWrBG7XkYQsWhRMM6C2mNefi3gxqLfbPnGmwoThNAw7BBgypVxwG+KB9EIbHp4+9BkcbjwdjrsrwGwN0IdtYB4S1y/MvNPIw2/SXvi04THABs/lqpJFAiwGPuyW20D+J6GM9Jt/h1oeUJ5VrNXKd3EaUr6BFJt7OL0EXAke8rpjWRw8cw9pwzA==
-X-Forefront-Antispam-Report: CIP:198.47.21.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet201.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(1800799024)(36860700016)(376014)(7416014)(5023799004)(4143699003)(22082099003)(18002099003)(56012099006)(10067099003)(261021121427099003)(261022105027099003)(261102123227099003)(261028144727099003)(261022075727099003)(261021135927099003)(261026140227099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: DYpHc5Ra0snNMknH/d/6Nj/LH11PDjwVISlKDxmceORISHC+oy+UHC1ETPiv0PYhQ1GDggHdhCIocFh2SKBNjZE7hJuXLBMmxKi5woz6+++Yb0ySTaNzEPZeTJ7uiEMgu6KQbAiIZzOUiiGyefUy+eFFAykGTPwE8qsbP896RFvh2QokyUSCo6tespELWkBOk05q99b1Zg8qGpLung33VEkGnp4OXYvMsnEPkNy7Zb/r9nvJ3meQRUSjYStEmQeKXd7/ETIqmSIP308hE435+igz9LWIhKkmzJPL/8q/kmmSWmXitjsSI04SJF7PpyR9LDEWQZr3h6hSORrKBfQzMsjHORhVbTxurFTNo4GjrG/WweceLc4xjDLsHo/AuCweUS9n80xyzm7woubcu1QfCJB3ZMcGNUTPnuEVqdAnv7SMhNtd6Z5K27NwDtmPybMj
-X-Exchange-RoutingPolicyChecked: mrwTm/rFDmLwbtngJDa1QMZ2K4ogKehIzekUEaOFnrFr9LnZqIY8wLF23HiRuay20t6MLG9+Wml/uI+N9lLIaSxWtL/cXcSC/PSYHgZoR+ep5x+XjXGgNb7OtiM6VUt5ftcf2tTCLLEXY0g70WEIrrTzs5uISWq54mMle8dyJhAHEKANB+tPMpMDGr+ZufskUjprDET3ywmiGvr6voPBvM/rwCh0sNyiz6JqvcAxjBFc20IBiYsHB0xAJ03ztfbKTlGD0w2ZOvMgVMwFNLQBjwvd1N7BxusWPdVzhpmjLlL7yURvyLg8sD75+7NTIYVRb950UPVXzhp/07FQJmUwIA==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 04:37:26.3594
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3ec682bc-a407-4a51-45a6-08df54e4f5e4
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.195];Helo=[flwvzet201.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource: DS4PEPF000001C2.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR10MB7091
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAxOCBTYWx0ZWRfX5bVvZKBA2W0V
- p4Sa3ihqo16U1lM5MeUXhjYID8Xbdq9ul2bq3/pnh2Z99nnSajQ9u1GpRIz8f1fnz+Rj8MsY5Sb
- 2h9HKzx1JqXetaHYntz0XV6eXzHydc4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAxOCBTYWx0ZWRfX6F0uPe+I7McD
- 74bWi4EWE4GYpfQzIQ6Yhyht+Blbu3IIv1HcNjn9luY5M07lSMhpQhpZACMJrumw98991kMFkee
- jEVAVbytRCm0wzqWKvTCtBBzi5D8Ceh/kUDMabSTE9e/u6sEQB6CX7vgJWH8MOVO2OMwBDjfSXy
- iM0aakAsFdSyAZLCPx5JmKWifj+9vi3Pp6lx4DXWhUpjHHFM9L2vaZywdqO579kuKRvCo8lTHoD
- O+tVQoXuMasYD23TIzUuJE7NSkhVhcmi3iOB2WPv70lJkXn0O+keIbGahM117vKhM0qvCmsn0Ej
- dPbT9DL1/reLm2xpfkLJxk1idhwsqyIRVXC9F9XD/KSFvM6cDsxBEEetZNEM0BSla1MbuXe0WlG
- cMCe818mFwrj3m3kk6KXVTt6bV8yVJWifuwgzkij0IUPFhvGrEbDMyXmZDX19+MBMZwILO4ehah
- lQ3V1bElwF5noA+IIvw==
-X-Proofpoint-ORIG-GUID: Sg8oGcQ9GZ2B8eal9Q_W8fxFFT2Le6bw
-X-Authority-Analysis: v=2.4 cv=AZIkjHXG c=1 sm=1 tr=0 ts=6b17898c cx=c_pps
- a=51LUNg6eRAGyxmNGkw1ZTQ==:117 a=tJyPKKxUohctrY4NYmUjkA==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
- a=taLDd7a_hP9WKsMzeGRc:22 a=aF4si6kJlLOP5dtIObQA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: Sg8oGcQ9GZ2B8eal9Q_W8fxFFT2Le6bw
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 priorityscore=1501 impostorscore=0 spamscore=0
- lowpriorityscore=0 adultscore=0 suspectscore=0 bulkscore=0 malwarescore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612080018
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207154227.574409-4-n.zhandarovich@fintech.ru>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_203746_094764_DED978FF 
-X-CRM114-Status: GOOD (  21.53  )
-X-Spam-Score: -2.4 (--)
+X-CRM114-CacheID: sfid-20261207_203856_275118_6528FCB3 
+X-CRM114-Status: GOOD (  13.39  )
+X-Spam-Score: -4.6 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -191,73 +108,91 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello Nicolas,
+Hi Nikita,
 
-On 12/7/26 7:28 PM, Nicolas Dufresne wrote:
-> Hi Siddharth,
-> 
-> Le lundi 07 décembre 2026 à 18:27 +0530, Siddharth Vadapalli a écrit :
->>> I will spend time thinking about this approach and its suitability to the
->>> use-case being targeted. I shall get back once I have an implementation in
->>> mind. Thank you once again for your feedback.
->>
->> Is it acceptable to have a new IOCTL that allows userspace applications to
->> query the 'progress' of a capture? The driver shall still continue
->> servicing DMA interrupts for full-frame completions as it already does, but
->> it shall additionally allow userspace applications to check 'how much' of
->> the current buffer has been filled. With this, we no longer have a hrtimer
->> overhead and leave it to the applications as to how frequently they wish to
->> query and process the completed sub-frames. Please let me know your
->> thoughts on this approach.
-> 
-> In your feedback, you mention the kernel uses timer. Application have
-> access to the same level of accuracy when using RT thread. So having the
-> kernel do timer, and then the application poll on a counter driven by a
-> timer seems inefficient when the application can just use timers directly.
-> 
-> Perhaps you want to extend a bit what this new design involves under the
-> hood?
+kernel test robot noticed the following build errors:
 
-Yes, to clarify the new approach being proposed above no longer has 
-hrtimers in the driver/kernel. Only the application shall use timers. I 
-shall describe the new approach with an example below:
+[auto build test ERROR on linus/master]
+[also build test ERROR on v7.4-rc6]
+[cannot apply to drm-misc/drm-misc-next drm/drm-next next-20261204]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Assuming a 1280x720 resolution with 2 bytes per pixel at 30 FPS, the 
-kernel/driver receives DMA Completion interrupts per-frame as it already 
-does without this series. However, the kernel/driver is enhanced to support 
-an IOCTL that lets an application find out the current status of DMA 
-transfer progress.
+url:    https://github.com/intel-lab-lkp/linux/commits/Nikita-Zhandarovich/drm-bridge-analogix_dp-Check-runtime-resume-before-accessing-hardware/20261207-184221
+base:   linus/master
+patch link:    https://lore.kernel.org/r/20261207154227.574409-4-n.zhandarovich%40fintech.ru
+patch subject: [PATCH v3 3/4] drm/bridge: analogix_dp: Make the platform power_off callback return void
+config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261208/20261208123022.zmLnogDs-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project d9876a4f7139a46cf97b38fb5550bb78c5e82633)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208123022.zmLnogDs-lkp@intel.com/reproduce)
 
-If the application wishes to support sub-frames with each sub-frame being 
-10 lines for example, the application does the following:
-1. Each sub-frame is 10 lines i.e. 1280 * 10 * 2 bytes = 25,600 bytes
-2. At 30 FPS i.e. every 33 milliseconds we expect the entire frame to be 
-ready, so assuming a linear fill-rate, every 33/72 milliseconds we expect 
-one sub-frame to be ready.
-3. Application shall use the first full-frame received from the 
-kernel/driver/v4l2 event queue to start a timer that calculates 33/72 
-milliseconds ~ 460 microseconds
-4. Every 460 microseconds, the application uses the IOCTL to check the 
-number of bytes that have been transferred by the DMA until now for the 
-specified frame (index / sequence).
-5. The driver's IOCTL implementation shall use the dmaengine_tx_status() 
-API to get the 'residue' from the 'struct dma_tx_state' structure filled in 
-by the dmaengine_tx_status() API.
-6. If the 'residue' number of bytes indicate that the next sub-frame is 
-ready, the application consumes the data and starts processing that sub-frame.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261208123022.zmLnogDs-lkp@intel.com/
 
-Since this approach doesn't force a timer in the kernel/driver and leaves 
-it to the application as to how frequently it wishes to query the status.
+All errors (new ones prefixed by >>):
 
-Kindly let me know if you have further questions regarding this approach.
+>> drivers/gpu/drm/exynos/exynos_dp.c:174:26: error: incompatible function pointer types assigning to 'void (*)(struct analogix_dp_plat_data *)' from 'int (struct analogix_dp_plat_data *)' [-Wincompatible-function-pointer-types]
+     174 |         dp->plat_data.power_off = exynos_dp_poweroff;
+         |                                 ^ ~~~~~~~~~~~~~~~~~~
+   1 error generated.
 
-Regards,
-Siddharth.
+
+vim +174 drivers/gpu/drm/exynos/exynos_dp.c
+
+f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  145  
+f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  146  static int exynos_dp_probe(struct platform_device *pdev)
+f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  147  {
+5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  148  	struct device *dev = &pdev->dev;
+5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  149  	struct exynos_dp_device *dp;
+df5225bc9a87f15 drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-29  150  
+4dd10fbbeb9c337 drivers/gpu/drm/exynos/exynos_dp.c      Kees Cook                2026-10-28  151  	dp = devm_kzalloc_obj(&pdev->dev, struct exynos_dp_device);
+5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  152  	if (!dp)
+5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  153  		return -ENOMEM;
+5f1dcd8b7ec8189 drivers/gpu/drm/exynos/exynos_dp_core.c Ajay Kumar               2014-07-31  154  
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  155  	dp->dev = dev;
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  156  	/*
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  157  	 * We just use the drvdata until driver run into component
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  158  	 * add function, and then we would set drvdata to null, so
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  159  	 * that analogix dp driver would take charge of the drvdata.
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  160  	 */
+1df6e5fb79f6141 drivers/gpu/drm/exynos/exynos_dp_core.c Andrzej Hajda            2014-11-17  161  	platform_set_drvdata(pdev, dp);
+1df6e5fb79f6141 drivers/gpu/drm/exynos/exynos_dp_core.c Andrzej Hajda            2014-11-17  162  
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  163  	if (of_get_display_timings(dev->of_node)) {
+1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  164  		dp->plat_data.next_bridge = devm_drm_of_display_mode_bridge(dp->dev,
+1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  165  									dp->dev->of_node,
+1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  166  									DRM_MODE_CONNECTOR_eDP);
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  167  		if (IS_ERR(dp->plat_data.next_bridge))
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  168  			return PTR_ERR(dp->plat_data.next_bridge);
+1b7cee81d8147d3 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-09  169  	}
+ebc9446135671b8 drivers/gpu/drm/exynos/exynos_dp.c      Rob Herring              2017-03-29  170  
+37e110625eeeaba drivers/gpu/drm/exynos/exynos_dp_core.c Javier Martinez Canillas 2016-01-29  171  	/* The remote port can be either a panel or a bridge */
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  172  	dp->plat_data.dev_type = EXYNOS_DP;
+6d4618ad04e1a14 drivers/gpu/drm/exynos/exynos_dp.c      Lucas Stach              2024-06-19  173  	dp->plat_data.power_on = exynos_dp_poweron;
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10 @174  	dp->plat_data.power_off = exynos_dp_poweroff;
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  175  	dp->plat_data.ops = &exynos_dp_ops;
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  176  
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  177  	dp->adp = analogix_dp_probe(dev, &dp->plat_data);
+90780f2c3d30187 drivers/gpu/drm/exynos/exynos_dp.c      Luca Ceresoli            2026-09-16  178  	if (IS_ERR(dp->adp))
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  179  		return PTR_ERR(dp->adp);
+152cce0006abf7e drivers/gpu/drm/exynos/exynos_dp.c      Marek Szyprowski         2020-03-10  180  
+90780f2c3d30187 drivers/gpu/drm/exynos/exynos_dp.c      Luca Ceresoli            2026-09-16  181  	if (dp->plat_data.next_bridge)
+3424e3a4f844c0a drivers/gpu/drm/exynos/exynos_dp_core.c Yakir Yang               2016-03-29  182  		return component_add(&pdev->dev, &exynos_dp_ops);
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  183  	else
+02b8a4f240abdc4 drivers/gpu/drm/exynos/exynos_dp.c      Damon Ding               2026-04-13  184  		return analogix_dp_finish_probe(dp->adp);
+f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  185  }
+f37cd5e8098441a drivers/gpu/drm/exynos/exynos_dp_core.c Inki Dae                 2014-05-09  186  
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
