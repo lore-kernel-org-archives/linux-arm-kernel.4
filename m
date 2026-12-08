@@ -2,70 +2,122 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4176A606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 13:48:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04C8C606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 13:50:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Euz3WQzR;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Pj9U/wsJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EJj5geep;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kb+FOqNJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From:Reply-To:
+	Cc:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=CNFXrTtV6SzvuW96iam21UIWviWRkGKN+pg4eIUnWfg=; b=Euz3WQzREAsFIV
-	W9hFNFRC1jOE/41v/QQSF433VUe3XCI49Ug8XAUTkkMKVwElWDlzeuwcqkc5UidUmYGox5b+InVdT
-	s3I+NX2Ykr+1XhPC8SxgL1S6sN7Or2M6A7kXvzOeg/PckeklLucCCvwbCauU21qJ069WXgq1fA3f9
-	X3Ft6j4q2sY/nRoYFfwe2DojHdZuQ/OjnBI2kaDDdmzSn2yKSLG3Sm1D93bcvidA23+feJ/jvaqHI
-	YOaqQKYkg5CK2lc8ZLpyuaYyuI8qsQnF3tLmPXhBMEBwsfnXMpP1M2ZWpuRTqioTb2sNbFRl8wgWg
-	Ez4tpmk7MT8a/TjT71Qg==;
+	List-Owner; bh=OT8NWjvJD2urVPQ0sfvWXYh0LwdDggkcfamQENOPH4E=; b=EJj5geepCR0mr7
+	wGLFkdAv4sUUG9+nAf5HdoopR/x5fPAajawlN2GDM2wKhWwHQ58Yu6njZA5Xvu1vzWX1Tb+W/6BYo
+	pr4RjHVOBPm6HqPUeXppjwnlL2+Tr0/H0ZoZtpqruy9ydNylxelmdUBNbwu67jRL6rpyjTuoXGGCf
+	vSSHK2x1B1nbPJEEBU6hFQRqKUdMG+TmF4T+RqrMXP9ujjBfW8H15gXl9yuL9WvAHputXGSIlyTs6
+	XT85fO8+DgHFnIT2C2iCoVcoaBGhvLlbaqShMfZKtgSBMOFDLO+XseYXpUcjm86WLC8HDvXtoczFZ
+	mckzn3alAwxZX/ZTZApg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xavYc-0000000974j-23Cl;
-	Tue, 08 Dec 2026 13:48:38 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xavYU-0000000973n-2PJt
+	id 1xava2-000000097h9-05xR;
+	Tue, 08 Dec 2026 13:50:12 +0000
+Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xavZg-000000097Ht-3JFY
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 13:48:36 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D44D11476;
-	Tue,  8 Dec 2026 05:48:26 -0800 (PST)
-Received: from [10.57.91.164] (unknown [10.57.91.164])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 11D473F632;
-	Tue,  8 Dec 2026 05:48:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796737709; bh=vVhVLaFhsiXMbYJabD1AQ3dhpG6RJPtriHCtpY86dW8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Pj9U/wsJtt7BsfLzTTTmNumxjh6CRjuxGWEPA34ONwbA8nf268XHPQAq6hB//T6JO
-	 8eMTWKG/16qkSTBVK1UlUjAYhWzvDa4J2wehCilu7a0dWNcPhQWsU41PfYKy6UVRQi
-	 5Ew289f8G2MdPwN65zWWlrmSqkbXpDD88c+wZ9SY=
-Message-ID: <24a7e7da-314d-422b-b3c7-05c4306c7fdd@arm.com>
-Date: Tue, 8 Dec 2026 13:48:24 +0000
+	Tue, 08 Dec 2026 13:49:48 +0000
+Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so46918615e9.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 05:49:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796737782; x=1797342582; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=OT8NWjvJD2urVPQ0sfvWXYh0LwdDggkcfamQENOPH4E=;
+        b=kb+FOqNJYNQdysmoGEHEf/zXjEWznOicnzLxx7fXc2qhZNCEuBFMjvXK1nRTmVl0NJ
+         x+lVkr4ucV5TTJ4lrjnm5WTnaMI9bP/GFjlJ6gjmqX0W9ClzbmXjewlp5qAmvLdJygFq
+         FCInv+I9w6ymqw3aWNT26XKxD7pm2VeHUCr2RSe4tiAO3uamyNCB2A9bbk1lnL1iJR9A
+         fKCr4bQ390phDiO6rRymyJZP5ofVq9R6pGPsXhtkn5qJau1+iAP7fuygv4mPgW5b0LXf
+         0RvTpcbrHrUhlKtWSHZ/xDJ9Zo5M+maq/y6k029o0WTp3WBl58fRSdeHXz3FeCBGiC8k
+         Eipw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796737782; x=1797342582;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=OT8NWjvJD2urVPQ0sfvWXYh0LwdDggkcfamQENOPH4E=;
+        b=Uy74lRtB9UWwFTf+oN/EVMDrotBKul9lb7jIyV+qfKzhXMa3nOQLJ7I0StGJ13xkNO
+         +ShTfEa5N60H6law3APByaCXWHnJUW8duAYxM2MaxOf9yK+KAx0kFcgLwUgvQiquUvUU
+         esKZxVabGIgCj15P8wQ0LB7uXE+yIG80DaX/Iy4BljskXpq0yLsHmVl7zAthLUiZlUya
+         mdkaRSZalL+rD9WKR9UvGPgYMENU5VBeISQNbkbfA/F3106pir2L2b8BYlGXZe4zTrUr
+         JkJggdK4Ofi7+8D2SWIdNQ6PSL5V94NEKGqNw3A3R6OwRthk+1LOImQqGe1ky8KfoCUt
+         b2LQ==
+X-Forwarded-Encrypted: i=1; AL+hErFCz6nX6LTlnkZjtdd25kgp6IlOM7oVg8Oo2TOIl5K2t5dvU7kgIqKsQGk55KwAbErXvMjsIIvk/LkYcAfqm60q@lists.infradead.org
+X-Gm-Message-State: APuU4Z9GVkVPDs/JUUGkdl22CJx14sZyUEZLfNXOz2oHjMpjPUJK4bJG
+	vth0RSmL/ILUS502RHylG5BrOENNxUhjC6XJ/QvJgEUbmeXGnLuv2k08
+X-Gm-Gg: AZFdTZdADf9uebzvSyBmAi/60zkaXeFHjhMGoLc4xYhccUlaBJTzFpd8DZ4z37/uyjP
+	yXhQ1/F7AdxgCb5wv83yfcE7FMcmlw/Kd+bqd8PYVSfPF0aGZ6VwmwC3riFJtXa87QtSiGhuDI8
+	kcF0Rb4YjOoSoOaesjr6nschgRBO8delGxensOMi3dbcaNbhk96X93tKkV9QosFNuHPGVfxKEtM
+	hohmL1MQ8IntejqY8CAZorXHSxTqDZJOcqi37PElLrzALO2KkDDHQlEaMEz+QVXcB0p3QOPqu/5
+	/hwF8l1/dVlVSLb6gPeLGir3rJu1fX71VzBkWqLDPxsZ5VySRoI1MTo5N6siRIdp9N6nk0olNk2
+	t3QLICu+5y0cHeguaR8B8VFrG3mlH8/Mg2VmLvTVWWMQLoAP2GgoT7Js2th5+SxGnTzOxVh7GEt
+	0ur9KHJS1/F9vbfRkGQsdlgBE7OeTFDokNqvYuHo6LViMK0GUv9gLUt0GXEsg9V48hxHNFtrCJJ
+	I3zLD33KCl2+f5AjhFP2RKrXoYNHfXbMQ+C/jatlrwgY4LKiv6jjKts3jGzSMLd3hmDzTyu3yhi
+	AsgER803AQkcBVw3Rg0Y9WNCVbVBAmHH130idAckcHD1maJsFx/BzgDbY6XAxbsLm73WpGYts1D
+	PZPyyp/EzoJucJSjDrg==
+X-Received: by 2002:a05:600c:3144:b0:4bb:5c92:ce22 with SMTP id 5b1f17b1804b1-4bbeb84ccdbmr287559955e9.8.1796737781656;
+        Tue, 08 Dec 2026 05:49:41 -0800 (PST)
+Received: from Ansuel-XPS24 (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bc078c209asm65540335e9.1.2026.12.08.05.49.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 05:49:41 -0800 (PST)
+From: Christian Marangi <ansuelsmth@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	"Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	llvm@lists.linux.dev
+Subject: [PATCH net-next v24 05/15] net: phylink: make phylink_validate state locked
+Date: Tue,  8 Dec 2026 14:48:59 +0100
+Message-ID: <20261208134922.236684-6-ansuelsmth@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261208134922.236684-1-ansuelsmth@gmail.com>
+References: <20261208134922.236684-1-ansuelsmth@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC] iommu/arm-smmu: allow per-impl capability override
- and prot masking
-To: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>,
- "Joerg Roedel (AMD)" <joro@8bytes.org>, iommu@lists.linux.dev,
- linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Prakash Gupta <prakash.gupta@oss.qualcomm.com>,
- Mostafa Saleh <smostafa@google.com>
-References: <20261201-vfio_non_coherent-v1-1-0e6f78e111bb@oss.qualcomm.com>
- <cc994cf3-0b04-4a4d-8160-c5a823edafff@arm.com>
- <20261207134057.yngkc63jhirbg5zn@hu-bibekkum-hyd.qualcomm.com>
- <20261208092112.e6pfenbo5lrjrt5a@hu-bibekkum-hyd.qualcomm.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261208092112.e6pfenbo5lrjrt5a@hu-bibekkum-hyd.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_054830_885204_C29F7C84 
-X-CRM114-Status: GOOD (  33.23  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261208_054945_219161_0085E36A 
+X-CRM114-Status: GOOD (  29.99  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,454 +128,483 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-22.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-08 9:21 am, Bibek Kumar Patro wrote:
-> On Dec 07, Bibek Kumar Patro wrote:
->> On Dec 01, Robin Murphy wrote:
->>> On 2026-12-01 3:56 pm, Bibek Kumar Patro wrote:
->>>> An SMMU can expose non-coherent translation interfaces while cache
->>>> coherency is managed outside the IOMMU driver. Such instances do not 
->>>> set
->>>> ARM_SMMU_FEAT_COHERENT_WALK, causing arm_smmu_capable() to reject
->>>> IOMMU_CAP_CACHE_COHERENCY and preventing VFIO and iommufd binding.
->>>>
->>>> iommufd also sets IOMMU_CACHE for its mappings. On a non-coherent
->>>> interconnect, io-pgtable translates this into Normal WB-RA-WA,
->>>> Inner-Shareable attributes that request snoops the interconnect cannot
->>>> provide.
->>>>
->>>> Add implementation hooks for overriding capability queries and masking
->>>> unsupported protection flags. Apply the protection mask only when
->>>> ARM_SMMU_FEAT_COHERENT_WALK is absent, preserving the existing behavior
->>>> for coherent instances.
->>>
->>> Heck no. If you want an unsafe VFIO mode that allows userspace to 
->>> abuse a lack of coherency to leak stale kernel data from newly- 
->>> allocated pages, propose a VFIO interface for that. Do not hack 
->>> individual IOMMU drivers to just lie and claim somethning is safe 
->>> that isn't.
->>>
->>
->> Agree though, this is a hack which is to start a discussion.
->> Instead of lying about the device coherency, maybe
->> we can a introduce a new IOMMU_CAP_NONCOHERENT_USER_MANAGED
->> capability along with a vfio ioclt 
->> VFIO_DEVICE_FEATURE_DMA_COHERENCY_OVERRIDE
->> so to let userspace manage coherency.
+In preparation for support for PCS release and late attach, rework the
+phylink validation functions to run under the state mutex.
 
-Yes, this is for sure less impactful than noiommu, closer to 
-unsafe_interrupts, but it must be an application-level opt-in since it 
-requires specific application awareness - just permitting non-coherent 
-devices to be assigned to existing VIFO applications where they cannot 
-function correctly is nothing but a recipe for confusion and unnecessary 
-bug reports.
+The PCS notifier can recalculate supported interfaces and capabilities
+while phylink_create() or interface mode validation is running. Validation
+can then see inconsistent state.
 
->> And for the leak stale kernel data concern, arch_sync_dma_for_device() 
->> should be called for each pages as it's mapped,
->> where coherency is managed through userspace
->> (indicated through hwpt->user_managed_coherent, set whenever
->> IOMMU_CAP_NONCOHERENT_USER_MANAGED apability is used)
+To handle this, make phylink_validate() and phylink_validate_mask() take
+the phylink state mutex. Add __phylink_validate() and
+__phylink_validate_mask() for callers that already hold the mutex, and add
+lockdep assertions to the inner validation functions.
 
-I guess conceptually it's like KVM without S2FWB, but with the benefit 
-of being bounded by VFIO_MAP_DMA calls giving us exactly what memory to 
-clean and when. However conversely since it's just regular userspace 
-without such firm boundaries as VM exit/entry, we probably need to be 
-very clear about what the ABI is for if such VFIO-mapped memory is 
-subsequently written "out-of-band" by syscalls/signal handlers/etc., 
-since if we end up having to do kernel-side cache maintenance anywhere 
-_other_ than VFIO_MAP_DMA in order to preserve userspace's expectations, 
-then that might get very invasive indeed.
+Update phylink_update_mac_pause_capabilities() to use __phylink_validate()
+since it already holds the state mutex.
 
->> something along similar lines...
->>
->> --- a/include/linux/iommu.h
->> +++ b/include/linux/iommu.h
->> @@ enum iommu_cap {
->>        IOMMU_CAP_PCI_ATS_SUPPORTED,
->> +       /* let userspace opt to manage coherency */
->> +       IOMMU_CAP_NONCOHERENT_USER_MANAGED,
->> };
->>
->> --- a/include/uapi/linux/vfio.h
->> +++ b/include/uapi/linux/vfio.h
->> @@
->> +/* to be used with VFIO_DEVICE_FEATURE_SET. to revoke close the 
->> device fd */
->> +#define VFIO_DEVICE_FEATURE_DMA_COHERENCY_OVERRIDE 16
->>
->> --- a/drivers/iommu/iommufd/device.c
->> +++ b/drivers/iommu/iommufd/device.c
->> @@ iommufd_bind_iommu(struct iommufd_device *idev,
->> +                             bool user_managed_coherency)
->> {
->> -       if (!device_iommu_capable(dev, IOMMU_CAP_CACHE_COHERENCY))
->> -               return -EINVAL;
->> +       if (!device_iommu_capable(dev, IOMMU_CAP_CACHE_COHERENCY)) {
->> +               if (!user_managed_coherency ||
->> +                   !device_iommu_capable(dev, 
->> IOMMU_CAP_NONCOHERENT_USER_MANAGED))
->> +                       return -EINVAL;
->> +               idev->user_managed_coherency = true;
->> +       }
->>
->> --- a/drivers/iommu/iommufd/hw_pagetable.c
->> +++ b/drivers/iommu/iommufd/hw_pagetable.c
->> @@ iommufd_hwpt_paging_alloc()
->>        hwpt->pasid_compat = flags & IOMMU_HWPT_ALLOC_PASID;
->> +       hwpt->user_managed_coherency = idev->user_managed_coherency;
->>
->> --- a/drivers/iommu/iommufd/pages.c
->> +++ b/drivers/iommu/iommufd/pages.c
->> @@ batch_to_domain()
->> +               if (batch->kind != BATCH_MMIO && domain->iommufd_hwpt &&
->> +                   domain->iommufd_hwpt->user_managed_coherency) {
->> +                       arch_sync_dma_for_device(cur_phys, next_iova - 
->> iova,
->> +                                                DMA_BIDIRECTIONAL);
->> +                       arch_sync_dma_flush();
->> +               }
->>                if (disable_large_pages)
->>                        rc = batch_iommu_map_small(domain, iova, 
->> cur_phys, ...
->>
->> there may be other iommu_map() sites in iommufd that would need the 
->> same treatment though.
->>
->> Is this interface similar to what you had in mind?
->> lmk your thoughts.
->>
->> Thanks & regards,
->> Bibek
->>
->>> Thanks,
->>> Robin.
->>>
->>>> Wire the hooks into qcom_smmu_500_impl and mask IOMMU_CACHE for
->>>> non-coherent instances. Export arm_smmu_capable() for use as the 
->>>> default
->>>> fallback.
->>>>
->>>> Signed-off-by: Prakash Gupta <prakash.gupta@oss.qualcomm.com>
->>>> Signed-off-by: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
-> 
-> SOB order is correct (since prakash.gupta@oss.qualcomm.com is author)
-> but currently author is incorrectly marked as bibek.patro@oss.qualcomm.com.
-> I missed updating the patch author when preparing the series with b4
-> tree as I noticed now.
-> 
-> I'll correct it in the next revision.
+Take the state mutex when querying PCS in-band capabilities and when
+applying the initial major configuration.
 
-Erm, I rather hope you do not send another version of anything which 
-could still be considered _this_ patch, unless you want another NAK... 
-But indeed if you are co-authoring (or just co-submitting), please do 
-take care to get the tags straight on your brand new and entirely 
-different VFIO patch ;)
+When validating an attached PHY, take the PHY mutex before the state
+mutex and call __phylink_validate_phy(). Add __phy_get_rate_matching()
+in phy-internal.h for callers that already hold the PHY mutex.
+phy_get_rate_matching() takes that mutex before calling the same helper.
 
-Thanks,
-Robin.
+Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+---
+ drivers/net/phy/phy-internal.h |  22 +++
+ drivers/net/phy/phy.c          |  11 +-
+ drivers/net/phy/phylink.c      | 238 ++++++++++++++++++++-------------
+ 3 files changed, 175 insertions(+), 96 deletions(-)
+ create mode 100644 drivers/net/phy/phy-internal.h
 
->>>> ---
->>>> On QCOM devices that are not DMA-coherent: the interconnect between
->>>> the device and memory does not keep CPU caches and device-visible 
->>>> memory
->>>> consistent. Such a device can still support valid IOMMU translation
->>>> and isolation, but the current VFIO/iommufd capability check requires
->>>> IOMMU_CAP_CACHE_COHERENCY, which these devices cannot report, so they
->>>> fail to bind. This is not specific to any one userspace framework;
->>>> any userspace driver capable of performing the required cache
->>>> maintenance faces the same restriction.
->>>>
->>>>                  USERSPACE  (setup, one-time)
->>>>    +---------------------------------------------------+
->>>>    |              Userspace device driver              |
->>>>    +---------------------------------------------------+
->>>>        Discover / request              Request DMA
->>>>        non-coherent mode                mapping
->>>>             |                              |
->>>>             +--------------+   +-----------+
->>>>                            |   |
->>>>                   ioctl(VFIO / iommufd)
->>>>  -------------------------|----- USER / KERNEL --------
->>>>                            v
->>>>      +-------------------------------------------------+
->>>>      | VFIO / iommufd device binding                   |
->>>>      |  - authorize userspace-managed coherency (*)    |
->>>>      |  - pin pages, build DMA mapping                 |
->>>>      +-------------------------------------------------+
->>>>                            |
->>>>                 Programs translation and
->>>>                 access permissions
->>>>                            v
->>>>                      +--------------+
->>>>                      |     SMMU     |
->>>>                      |  IOVA -> PA  |
->>>>                      +--------------+
->>>>
->>>>      (*) Only required when the device is not DMA-coherent;
->>>>          coherent devices bind without this step.
->>>>
->>>>              USERSPACE  (steady state, per operation)
->>>>    +---------------------------------------------------+
->>>>    |              Userspace device driver              |
->>>>    +---------------------------------------------------+
->>>>        CPU load/store +              (DMA proceeds using
->>>>        DC CVAC / DC CIVAC             the mapping built
->>>>        - no further ioctl             above)
->>>>             |                              |
->>>>             v                              v
->>>>      +----------------+          +----------------------+
->>>>      |  CPU / CPU     |          |  Device -> SMMU ->   |
->>>>      |  cache         |          |  memory (translated  |
->>>>      |                |          |  DMA access)         |
->>>>      +-------+--------+          +----------+-----------+
->>>>              |                              |
->>>>              +---------------+--------------+
->>>>                              |
->>>>                              v
->>>>                  +-------------------------+
->>>>                  |  Memory / interconnect  |
->>>>                  +-------------------------+
->>>>
->>>> Where coherency needs to be applied:
->>>>
->>>> - Before the device reads CPU-written data (including descriptor
->>>>   fields), the CPU must clean those cache lines, ordered ahead of
->>>>   publishing ownership (e.g. before a doorbell write).
->>>> - Before the CPU reads device-written data or status/descriptor
->>>>   updates, it must invalidate its stale cache lines over that
->>>>   region.
->>>> - Cache-line-shared objects cannot be blindly cleaned or
->>>>   invalidated while a neighbor on the same line is device-owned.
->>>>
->>>> How coherent DMA handles this inherently:
->>>>
->>>> A DMA-coherent device sits on an interconnect that snoops CPU caches,
->>>> so hardware keeps the CPU-cache and device-visible views consistent
->>>> without software cache maintenance. "dma-coherent" in firmware
->>>> describes this hardware property; it does not create it, and
->>>> declaring it on hardware that lacks it suppresses required
->>>> maintenance and causes stale reads. Coherent DMA still needs memory
->>>> barriers around ownership handoff - only the cache clean/invalidate
->>>> step becomes unnecessary.
->>>>
->>>> IOMMU_CACHE is a separate, page-table-level attribute: it tells the
->>>> IOMMU what memory type and shareability to encode in a mapping, not
->>>> whether the device's DMA is cache-coherent. It must not be set on an
->>>> interconnect that cannot honor those attributes, regardless of
->>>> whether the device is DMA-coherent.
->>>>
->>>> Existing alternatives fall short of a native, isolated userspace
->>>> driver:
->>>>
->>>> - AF_XDP: DMA sync stays in the kernel driver path; no native
->>>>   userspace driver with direct device access.
->>>> - Generic UIO: MMIO/interrupt access only, no VFIO/iommufd-style
->>>>   IOVA mapping and isolation ABI.
->>>> - VFIO no-IOMMU and out-of-tree non-cacheable remapping both drop
->>>>   IOMMU isolation or rely on an unsuitable production ABI:
->>>>   (https://github.com/nxp-qoriq/dpdk-extras/tree/main/linux/ 
->>>> kpage_ncache)
->>>>
->>>> VFIO/iommufd is not merely a conduit to the SMMU. It is the only
->>>> kernel mechanism giving userspace an isolated, pinned DMA mapping,
->>>> it owns the IOMMU_CAP_CACHE_COHERENCY check that blocks binding
->>>> today, and it sets the IOMMU page-table memory-type attributes for
->>>> the mapping - a kernel-only operation independent of what userspace
->>>> later does for its own cache lines. Any per-device opt-in
->>>> authorization has to live in VFIO/iommufd's binding lifecycle for
->>>> the same reason: it is the only place that decides whether the
->>>> device is exposed to userspace at all.
->>>>
->>>> This proposal -
->>>> 1. Keeps IOMMU page-table-walk coherency kernel-owned, unrelated to
->>>>   device DMA coherency.
->>>> 2. Targets the VFIO/iommufd binding check, which requires
->>>>   cache-coherent DMA operation even for a device that supports valid
->>>>   translated, isolated DMA. Removing the check alone is insufficient,
->>>>   since the kernel must still mask mapping attributes (such as
->>>>   IOMMU_CACHE) that the interconnect cannot honor.
->>>> 3. Needs a handshake so the kernel confirms and authorizes userspace
->>>>   coherency handling per device, instead of silently assuming
->>>>   coherence.
->>>>
->>>> The attached patch implements only the SMMU side of point 2 above:
->>>> the capability override and IOMMU_CACHE masking. It does not
->>>> implement the opt-in handshake of point 3, or any userspace-side
->>>> cache maintenance (the CPU/cache path shown above) - that remains the
->>>> userspace driver's responsibility once authorized, as illustrated
->>>> by the examples below. This RFC is asking for direction on that
->>>> handshake before it is written.
->>>>
->>>> We are seeking feedback on an explicit, per-device opt-in model:
->>>> 1. No change for devices/drivers using coherent DMA.
->>>> 2. VFIO/iommufd exposes whether a device needs userspace-managed
->>>>   coherency.
->>>> 3. Userspace explicitly requests and is authorized for that mode
->>>>   before binding.
->>>> 4. Without authorization, today's behavior and failure mode are
->>>>   unchanged.
->>>> 5. Once authorized, the userspace driver owns all DMA-buffer and
->>>>   descriptor cache maintenance for that device.
->>>>
->>>> Two examples of the userspace-side mechanism (neither implements
->>>> this opt-in contract, and this RFC is not DPDK-specific):
->>>> - DPDK stmmac PMD, ARM64 DC CVAC/DC CIVAC at ownership transitions,
->>>>   under review:
->>>>   https://lore.kernel.org/all/20261114145539.2470711-1- 
->>>> pkiran@qti.qualcomm.com/
->>>> - enetfec (DPDK + UIO) cache maintenance:
->>>>   https://mails.dpdk.org/archives/dev/2025-October/325443.html
->>>>
->>>> To conclude, the intended outcome is not a general coherency bypass.
->>>> It is a narrowly scoped, explicit, per-device contract that preserves
->>>> IOMMU translation and isolation while allowing an authorized userspace
->>>> driver to manage DMA-buffer coherency on hardware that cannot provide
->>>> coherent DMA transactions.
->>>> ---
->>>> drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 16 ++++++++++++++++
->>>> drivers/iommu/arm/arm-smmu/arm-smmu.c      | 18 +++++++++++++++++-
->>>> drivers/iommu/arm/arm-smmu/arm-smmu.h      | 24 ++++++++++++++++++++ 
->>>> ++++
->>>> 3 files changed, 57 insertions(+), 1 deletion(-)
->>>>
->>>> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/ 
->>>> iommu/arm/arm-smmu/arm-smmu-qcom.c
->>>> index 795e8ec7e8fa..264f554ea7d3 100644
->>>> --- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
->>>> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
->>>> @@ -608,6 +608,20 @@ static int qcom_sdm845_smmu500_reset(struct 
->>>> arm_smmu_device *smmu)
->>>>     return ret;
->>>> }
->>>> +static bool qcom_smmu_500_capable(struct device *dev, enum 
->>>> iommu_cap cap)
->>>> +{
->>>> +    struct arm_smmu_master_cfg *cfg = dev_iommu_priv_get(dev);
->>>> +
->>>> +    switch (cap) {
->>>> +    case IOMMU_CAP_CACHE_COHERENCY:
->>>> +        if (!(cfg->smmu->features & ARM_SMMU_FEAT_COHERENT_WALK))
->>>> +            return true;
->>>> +        fallthrough;
->>>> +    default:
->>>> +        return arm_smmu_capable_default(dev, cap);
->>>> +    }
->>>> +}
->>>> +
->>>> static const struct arm_smmu_impl qcom_smmu_v2_impl = {
->>>>     .init_context = qcom_smmu_init_context,
->>>>     .cfg_probe = qcom_smmu_cfg_probe,
->>>> @@ -623,6 +637,8 @@ static const struct arm_smmu_impl 
->>>> qcom_smmu_500_impl = {
->>>>     .reset = arm_mmu500_reset,
->>>>     .write_s2cr = qcom_smmu_write_s2cr,
->>>>     .tlb_sync = qcom_smmu_tlb_sync,
->>>> +    .capable = qcom_smmu_500_capable,
->>>> +    .prot_mask = IOMMU_CACHE,
->>>> #ifdef CONFIG_ARM_SMMU_QCOM_DEBUG
->>>>     .context_fault = qcom_smmu_context_fault,
->>>>     .context_fault_needs_threaded_irq = true,
->>>> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.c b/drivers/iommu/ 
->>>> arm/arm-smmu/arm-smmu.c
->>>> index 798ab2ed5369..324a9e729112 100644
->>>> --- a/drivers/iommu/arm/arm-smmu/arm-smmu.c
->>>> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu.c
->>>> @@ -1271,6 +1271,11 @@ static int arm_smmu_map_pages(struct 
->>>> iommu_domain *domain, unsigned long iova,
->>>>     if (!ops)
->>>>         return -ENODEV;
->>>> +    /* Non-coherent walkers cannot safely use cacheable page-table 
->>>> attributes. */
->>>> +    if (smmu->impl && smmu->impl->prot_mask &&
->>>> +        !(smmu->features & ARM_SMMU_FEAT_COHERENT_WALK))
->>>> +        prot &= ~smmu->impl->prot_mask;
->>>> +
->>>>     arm_smmu_rpm_get(smmu);
->>>>     ret = ops->map_pages(ops, iova, paddr, pgsize, pgcount, prot, 
->>>> gfp, mapped);
->>>>     arm_smmu_rpm_put(smmu);
->>>> @@ -1394,7 +1399,7 @@ static phys_addr_t 
->>>> arm_smmu_iova_to_phys(struct iommu_domain *domain,
->>>>     return ops->iova_to_phys(ops, iova);
->>>> }
->>>> -static bool arm_smmu_capable(struct device *dev, enum iommu_cap cap)
->>>> +bool arm_smmu_capable_default(struct device *dev, enum iommu_cap cap)
->>>> {
->>>>     struct arm_smmu_master_cfg *cfg = dev_iommu_priv_get(dev);
->>>> @@ -1416,6 +1421,17 @@ static bool arm_smmu_capable(struct device 
->>>> *dev, enum iommu_cap cap)
->>>>     }
->>>> }
->>>> +bool arm_smmu_capable(struct device *dev, enum iommu_cap cap)
->>>> +{
->>>> +    struct arm_smmu_master_cfg *cfg = dev_iommu_priv_get(dev);
->>>> +
->>>> +    if (cfg->smmu->impl && cfg->smmu->impl->capable)
->>>> +        return cfg->smmu->impl->capable(dev, cap);
->>>> +
->>>> +    return arm_smmu_capable_default(dev, cap);
->>>> +}
->>>> +EXPORT_SYMBOL_GPL(arm_smmu_capable);
->>>> +
->>>> static
->>>> struct arm_smmu_device *arm_smmu_get_by_fwnode(struct fwnode_handle 
->>>> *fwnode)
->>>> {
->>>> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.h b/drivers/iommu/ 
->>>> arm/arm-smmu/arm-smmu.h
->>>> index 26d2e33cd328..edeb08fb33cf 100644
->>>> --- a/drivers/iommu/arm/arm-smmu/arm-smmu.h
->>>> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu.h
->>>> @@ -455,8 +455,32 @@ struct arm_smmu_impl {
->>>>     void (*write_s2cr)(struct arm_smmu_device *smmu, int idx);
->>>>     void (*write_sctlr)(struct arm_smmu_device *smmu, int idx, u32 
->>>> reg);
->>>>     void (*probe_finalize)(struct arm_smmu_device *smmu, struct 
->>>> device *dev);
->>>> +    /**
->>>> +     * @capable: Per-implementation override for iommu_cap queries.
->>>> +     *
->>>> +     * When set, arm_smmu_capable() calls this hook instead of the
->>>> +     * default COHERENT_WALK / DEV_DMA_COHERENT feature check. The
->>>> +     * hook receives the full arm_smmu_master_cfg so it can inspect
->>>> +     * smmu->features (e.g. ARM_SMMU_FEAT_COHERENT_WALK) to decide
->>>> +     * whether to override or delegate back to arm_smmu_capable().
->>>> +     */
->>>> +    bool (*capable)(struct device *dev, enum iommu_cap cap);
->>>> +    /**
->>>> +     * @prot_mask: IOMMU_* protection bits to clear in
->>>> +     * arm_smmu_map_pages() before the flags reach io-pgtable.
->>>> +     *
->>>> +     * Applied only when ARM_SMMU_FEAT_COHERENT_WALK is absent on the
->>>> +     * SMMU instance, so coherent platforms that share the same impl
->>>> +     * are not affected. Non-coherent instances set IOMMU_CACHE here
->>>> +     * to prevent arm_lpae_prot_to_pte() from selecting WB+IS
->>>> +     * attributes on an interconnect that cannot honour them.
->>>> +     */
->>>> +    int prot_mask;
->>>> };
->>>> +bool arm_smmu_capable(struct device *dev, enum iommu_cap cap);
->>>> +bool arm_smmu_capable_default(struct device *dev, enum iommu_cap cap);
->>>> +
->>>> #define INVALID_SMENDX            -1
->>>> #define cfg_smendx(cfg, fw, i) \
->>>>     (i >= fw->num_ids ? INVALID_SMENDX : cfg->smendx[i])
->>>>
->>>> ---
->>>> base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
->>>> change-id: 20261201-vfio_non_coherent-7ad5a9908d1e
->>>>
->>>> Best regards,
->>>> -- 
->>>> Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
->>>>
->>>
+diff --git a/drivers/net/phy/phy-internal.h b/drivers/net/phy/phy-internal.h
+new file mode 100644
+index 000000000000..56d87495e1f0
+--- /dev/null
++++ b/drivers/net/phy/phy-internal.h
+@@ -0,0 +1,22 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++
++#ifndef __PHY_INTERNAL_H
++#define __PHY_INTERNAL_H
++
++#include <linux/lockdep.h>
++#include <linux/phy.h>
++
++static inline int __phy_get_rate_matching(struct phy_device *phydev,
++					  phy_interface_t iface)
++{
++	int ret = RATE_MATCH_NONE;
++
++	lockdep_assert_held(&phydev->lock);
++
++	if (phydev->drv->get_rate_matching)
++		return phydev->drv->get_rate_matching(phydev, iface);
++
++	return ret;
++}
++
++#endif /* __PHY_INTERNAL_H */
+diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
+index 079c53516f42..a6d6a7c1a96d 100644
+--- a/drivers/net/phy/phy.c
++++ b/drivers/net/phy/phy.c
+@@ -38,6 +38,7 @@
+ 
+ #include "phylib-internal.h"
+ #include "phy-caps.h"
++#include "phy-internal.h"
+ 
+ #define PHY_STATE_TIME	HZ
+ 
+@@ -146,13 +147,11 @@ EXPORT_SYMBOL(phy_print_status);
+ int phy_get_rate_matching(struct phy_device *phydev,
+ 			  phy_interface_t iface)
+ {
+-	int ret = RATE_MATCH_NONE;
++	int ret;
+ 
+-	if (phydev->drv->get_rate_matching) {
+-		mutex_lock(&phydev->lock);
+-		ret = phydev->drv->get_rate_matching(phydev, iface);
+-		mutex_unlock(&phydev->lock);
+-	}
++	mutex_lock(&phydev->lock);
++	ret = __phy_get_rate_matching(phydev, iface);
++	mutex_unlock(&phydev->lock);
+ 
+ 	return ret;
+ }
+diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
+index 67795ce4eb74..6369f898696f 100644
+--- a/drivers/net/phy/phylink.c
++++ b/drivers/net/phy/phylink.c
+@@ -9,6 +9,7 @@
+ #include <linux/ethtool.h>
+ #include <linux/export.h>
+ #include <linux/gpio/consumer.h>
++#include <linux/lockdep.h>
+ #include <linux/netdevice.h>
+ #include <linux/of.h>
+ #include <linux/of_mdio.h>
+@@ -24,6 +25,7 @@
+ #include <linux/workqueue.h>
+ 
+ #include "phy-caps.h"
++#include "phy-internal.h"
+ #include "sfp.h"
+ #include "swphy.h"
+ 
+@@ -578,6 +580,8 @@ static int phylink_validate_mac_and_pcs(struct phylink *pl,
+ 	struct phylink_pcs *pcs;
+ 	int ret;
+ 
++	lockdep_assert_held(&pl->state_mutex);
++
+ 	pcs = phylink_select_pcs(pl, state->interface);
+ 	if (IS_ERR(pcs))
+ 		return PTR_ERR(pcs);
+@@ -638,13 +642,15 @@ static void phylink_validate_one(struct phylink *pl, struct phy_device *phy,
+ 	__ETHTOOL_DECLARE_LINK_MODE_MASK(tmp_supported);
+ 	struct phylink_link_state tmp_state;
+ 
++	lockdep_assert_held(&pl->state_mutex);
++
+ 	linkmode_copy(tmp_supported, supported);
+ 
+ 	tmp_state = *state;
+ 	tmp_state.interface = interface;
+ 
+ 	if (phy)
+-		tmp_state.rate_matching = phy_get_rate_matching(phy, interface);
++		tmp_state.rate_matching = __phy_get_rate_matching(phy, interface);
+ 
+ 	if (!phylink_validate_mac_and_pcs(pl, tmp_supported, &tmp_state)) {
+ 		phylink_dbg(pl, " interface %u (%s) rate match %s supports %*pbl\n",
+@@ -658,15 +664,17 @@ static void phylink_validate_one(struct phylink *pl, struct phy_device *phy,
+ 	}
+ }
+ 
+-static int phylink_validate_mask(struct phylink *pl, struct phy_device *phy,
+-				 unsigned long *supported,
+-				 struct phylink_link_state *state,
+-				 const unsigned long *interfaces)
++static int __phylink_validate_mask(struct phylink *pl, struct phy_device *phy,
++				   unsigned long *supported,
++				   struct phylink_link_state *state,
++				   const unsigned long *interfaces)
+ {
+ 	__ETHTOOL_DECLARE_LINK_MODE_MASK(all_adv) = { 0, };
+ 	__ETHTOOL_DECLARE_LINK_MODE_MASK(all_s) = { 0, };
+ 	int interface;
+ 
++	lockdep_assert_held(&pl->state_mutex);
++
+ 	for_each_set_bit(interface, interfaces, PHY_INTERFACE_MODE_MAX)
+ 		phylink_validate_one(pl, phy, supported, state, interface,
+ 				     all_s, all_adv);
+@@ -677,14 +685,30 @@ static int phylink_validate_mask(struct phylink *pl, struct phy_device *phy,
+ 	return phylink_is_empty_linkmode(supported) ? -EINVAL : 0;
+ }
+ 
+-static int phylink_validate(struct phylink *pl, unsigned long *supported,
+-			    struct phylink_link_state *state)
++static int phylink_validate_mask(struct phylink *pl,
++				 unsigned long *supported,
++				 struct phylink_link_state *state,
++				 const unsigned long *interfaces)
++{
++	int ret;
++
++	mutex_lock(&pl->state_mutex);
++	ret = __phylink_validate_mask(pl, NULL, supported, state, interfaces);
++	mutex_unlock(&pl->state_mutex);
++
++	return ret;
++}
++
++static int __phylink_validate(struct phylink *pl, unsigned long *supported,
++			      struct phylink_link_state *state)
+ {
+ 	const unsigned long *interfaces = pl->supported_interfaces;
+ 
++	lockdep_assert_held(&pl->state_mutex);
++
+ 	if (state->interface == PHY_INTERFACE_MODE_NA)
+-		return phylink_validate_mask(pl, NULL, supported, state,
+-					     interfaces);
++		return __phylink_validate_mask(pl, NULL, supported, state,
++					       interfaces);
+ 
+ 	if (!test_bit(state->interface, interfaces))
+ 		return -EINVAL;
+@@ -692,6 +716,96 @@ static int phylink_validate(struct phylink *pl, unsigned long *supported,
+ 	return phylink_validate_mac_and_pcs(pl, supported, state);
+ }
+ 
++static int phylink_validate(struct phylink *pl, unsigned long *supported,
++			    struct phylink_link_state *state)
++{
++	int ret;
++
++	mutex_lock(&pl->state_mutex);
++	ret = __phylink_validate(pl, supported, state);
++	mutex_unlock(&pl->state_mutex);
++
++	return ret;
++}
++
++static int __phylink_validate_phy(struct phylink *pl, struct phy_device *phy,
++				  unsigned long *supported,
++				  struct phylink_link_state *state)
++{
++	DECLARE_PHY_INTERFACE_MASK(interfaces);
++
++	/*
++	 * If the PHY provides a bitmap of the interfaces it will be using
++	 * depending on the negotiated media speeds, use this to validate
++	 * which ethtool link modes can be used.
++	 */
++	if (!phy_interface_empty(phy->possible_interfaces)) {
++		/*
++		 * We only care about the union of the PHY's interfaces and
++		 * those which the host supports.
++		 */
++		phy_interface_and(interfaces, phy->possible_interfaces,
++				  pl->supported_interfaces);
++
++		if (phy_interface_empty(interfaces)) {
++			phylink_err(pl, "PHY has no common interfaces\n");
++			return -EINVAL;
++		}
++
++		if (phy_on_sfp(phy)) {
++			/*
++			 * If the PHY is on a SFP, limit the interfaces to
++			 * those that can be used with a SFP module.
++			 */
++			phy_interface_and(interfaces, interfaces,
++					  phylink_sfp_interfaces);
++
++			if (phy_interface_empty(interfaces)) {
++				phylink_err(pl, "SFP PHY's possible interfaces becomes empty\n");
++				return -EINVAL;
++			}
++		}
++
++		phylink_dbg(pl, "PHY %s uses interfaces %*pbl, validating %*pbl\n",
++			    phydev_name(phy),
++			    (int)PHY_INTERFACE_MODE_MAX,
++			    phy->possible_interfaces,
++			    (int)PHY_INTERFACE_MODE_MAX, interfaces);
++
++		return __phylink_validate_mask(pl, phy, supported, state,
++					      interfaces);
++	}
++
++	phylink_dbg(pl, "PHY %s doesn't supply possible interfaces\n",
++		    phydev_name(phy));
++
++	/*
++	 * Check whether we would use rate matching for the proposed interface
++	 * mode.
++	 */
++	state->rate_matching = __phy_get_rate_matching(phy, state->interface);
++
++	/*
++	 * Clause 45 PHYs may switch their Serdes lane between, e.g. 10GBASE-R,
++	 * 5GBASE-R, 2500BASE-X and SGMII if they are not using rate matching.
++	 * For some interface modes (e.g. RXAUI, XAUI and USXGMII) switching
++	 * their Serdes is either unnecessary or not reasonable.
++	 *
++	 * For these which switch interface modes, we really need to know which
++	 * interface modes the PHY supports to properly work out which ethtool
++	 * linkmodes can be supported. For now, as a work-around, we validate
++	 * against all interface modes, which may lead to more ethtool link
++	 * modes being advertised than are actually supported.
++	 */
++	if (phy->is_c45 && state->rate_matching == RATE_MATCH_NONE &&
++	    state->interface != PHY_INTERFACE_MODE_RXAUI &&
++	    state->interface != PHY_INTERFACE_MODE_XAUI &&
++	    state->interface != PHY_INTERFACE_MODE_USXGMII)
++		state->interface = PHY_INTERFACE_MODE_NA;
++
++	return __phylink_validate(pl, supported, state);
++}
++
+ static void phylink_fill_fixedlink_supported(unsigned long *supported)
+ {
+ 	linkmode_set_bit(ETHTOOL_LINK_MODE_Pause_BIT, supported);
+@@ -1009,12 +1123,20 @@ static unsigned int phylink_inband_caps(struct phylink *pl,
+ 					 phy_interface_t interface)
+ {
+ 	struct phylink_pcs *pcs;
++	int ret = 0;
++
++	mutex_lock(&pl->state_mutex);
+ 
+ 	pcs = phylink_select_pcs(pl, interface);
+ 	if (IS_ERR_OR_NULL(pcs))
+-		return 0;
++		goto exit;
++
++	ret = phylink_pcs_inband_caps(pcs, interface);
+ 
+-	return phylink_pcs_inband_caps(pcs, interface);
++exit:
++	mutex_unlock(&pl->state_mutex);
++
++	return ret;
+ }
+ 
+ static void phylink_pcs_poll_stop(struct phylink *pl)
+@@ -1525,7 +1647,9 @@ static void phylink_mac_initial_config(struct phylink *pl, bool force_restart)
+ 	phylink_apply_manual_flow(pl, &link_state);
+ 	if (phy)
+ 		mutex_lock(&phy->lock);
++	mutex_lock(&pl->state_mutex);
+ 	phylink_major_config(pl, force_restart, &link_state);
++	mutex_unlock(&pl->state_mutex);
+ 	if (phy)
+ 		mutex_unlock(&phy->lock);
+ }
+@@ -2111,7 +2235,7 @@ void phylink_update_mac_pause_capabilities(struct phylink *pl, unsigned long mac
+ 	else if (pl->sfp_bus)
+ 		linkmode_and(pl->supported, pl->supported, pl->sfp_support);
+ 
+-	phylink_validate(pl, pl->supported, config);
++	__phylink_validate(pl, pl->supported, config);
+ 
+ 	pause_state = config->pause;
+ 
+@@ -2132,6 +2256,8 @@ static void phylink_parse_supported_interfaces(struct phylink *pl)
+ {
+ 	struct phylink_pcs *pcs;
+ 
++	lockdep_assert_held(&pl->state_mutex);
++
+ 	/*
+ 	 * A mode supported by the MAC may still require a PCS. Start with
+ 	 * the modes that can operate without a dedicated PCS.
+@@ -2285,11 +2411,12 @@ struct phylink *phylink_create(struct phylink_config *config,
+ 	if (ret < 0)
+ 		goto free_pl;
+ 
++	mutex_lock(&pl->state_mutex);
+ 	phylink_parse_supported_interfaces(pl);
+-
+ 	linkmode_fill(pl->supported);
+ 	linkmode_copy(pl->link_config.advertising, pl->supported);
+-	phylink_validate(pl, pl->supported, &pl->link_config);
++	__phylink_validate(pl, pl->supported, &pl->link_config);
++	mutex_unlock(&pl->state_mutex);
+ 
+ 	ret = phylink_parse_mode(pl, fwnode);
+ 	if (ret < 0)
+@@ -2398,84 +2525,11 @@ static void phylink_phy_change(struct phy_device *phydev, bool up)
+ 		    phydev->enable_tx_lpi ? "" : "no");
+ }
+ 
+-static int phylink_validate_phy(struct phylink *pl, struct phy_device *phy,
+-				unsigned long *supported,
+-				struct phylink_link_state *state)
+-{
+-	DECLARE_PHY_INTERFACE_MASK(interfaces);
+-
+-	/* If the PHY provides a bitmap of the interfaces it will be using
+-	 * depending on the negotiated media speeds, use this to validate
+-	 * which ethtool link modes can be used.
+-	 */
+-	if (!phy_interface_empty(phy->possible_interfaces)) {
+-		/* We only care about the union of the PHY's interfaces and
+-		 * those which the host supports.
+-		 */
+-		phy_interface_and(interfaces, phy->possible_interfaces,
+-				  pl->supported_interfaces);
+-
+-		if (phy_interface_empty(interfaces)) {
+-			phylink_err(pl, "PHY has no common interfaces\n");
+-			return -EINVAL;
+-		}
+-
+-		if (phy_on_sfp(phy)) {
+-			/* If the PHY is on a SFP, limit the interfaces to
+-			 * those that can be used with a SFP module.
+-			 */
+-			phy_interface_and(interfaces, interfaces,
+-					  phylink_sfp_interfaces);
+-
+-			if (phy_interface_empty(interfaces)) {
+-				phylink_err(pl, "SFP PHY's possible interfaces becomes empty\n");
+-				return -EINVAL;
+-			}
+-		}
+-
+-		phylink_dbg(pl, "PHY %s uses interfaces %*pbl, validating %*pbl\n",
+-			    phydev_name(phy),
+-			    (int)PHY_INTERFACE_MODE_MAX,
+-			    phy->possible_interfaces,
+-			    (int)PHY_INTERFACE_MODE_MAX, interfaces);
+-
+-		return phylink_validate_mask(pl, phy, supported, state,
+-					     interfaces);
+-	}
+-
+-	phylink_dbg(pl, "PHY %s doesn't supply possible interfaces\n",
+-		    phydev_name(phy));
+-
+-	/* Check whether we would use rate matching for the proposed interface
+-	 * mode.
+-	 */
+-	state->rate_matching = phy_get_rate_matching(phy, state->interface);
+-
+-	/* Clause 45 PHYs may switch their Serdes lane between, e.g. 10GBASE-R,
+-	 * 5GBASE-R, 2500BASE-X and SGMII if they are not using rate matching.
+-	 * For some interface modes (e.g. RXAUI, XAUI and USXGMII) switching
+-	 * their Serdes is either unnecessary or not reasonable.
+-	 *
+-	 * For these which switch interface modes, we really need to know which
+-	 * interface modes the PHY supports to properly work out which ethtool
+-	 * linkmodes can be supported. For now, as a work-around, we validate
+-	 * against all interface modes, which may lead to more ethtool link
+-	 * modes being advertised than are actually supported.
+-	 */
+-	if (phy->is_c45 && state->rate_matching == RATE_MATCH_NONE &&
+-	    state->interface != PHY_INTERFACE_MODE_RXAUI &&
+-	    state->interface != PHY_INTERFACE_MODE_XAUI &&
+-	    state->interface != PHY_INTERFACE_MODE_USXGMII)
+-		state->interface = PHY_INTERFACE_MODE_NA;
+-
+-	return phylink_validate(pl, supported, state);
+-}
+-
+ static int phylink_bringup_phy(struct phylink *pl, struct phy_device *phy,
+ 			       phy_interface_t interface)
+ {
+-	struct phylink_link_state config;
+ 	__ETHTOOL_DECLARE_LINK_MODE_MASK(supported);
++	struct phylink_link_state config;
+ 	char *irq_str;
+ 	int ret;
+ 
+@@ -2488,12 +2542,16 @@ static int phylink_bringup_phy(struct phylink *pl, struct phy_device *phy,
+ 	 */
+ 	phy_support_asym_pause(phy);
+ 
++	mutex_lock(&phy->lock);
++	mutex_lock(&pl->state_mutex);
+ 	memset(&config, 0, sizeof(config));
+ 	linkmode_copy(supported, phy->supported);
+ 	linkmode_copy(config.advertising, phy->advertising);
+ 	config.interface = interface;
+ 
+-	ret = phylink_validate_phy(pl, phy, supported, &config);
++	ret = __phylink_validate_phy(pl, phy, supported, &config);
++	mutex_unlock(&pl->state_mutex);
++	mutex_unlock(&phy->lock);
+ 	if (ret) {
+ 		phylink_warn(pl, "validation of %s with support %*pb and advertisement %*pb failed: %pe\n",
+ 			     phy_modes(config.interface),
+@@ -4145,7 +4203,7 @@ static int phylink_sfp_config_optical(struct phylink *pl)
+ 	/* For all the interfaces that are supported, reduce the sfp_support
+ 	 * mask to only those link modes that can be supported.
+ 	 */
+-	ret = phylink_validate_mask(pl, NULL, pl->sfp_support, &config,
++	ret = phylink_validate_mask(pl, pl->sfp_support, &config,
+ 				    pl->sfp_interfaces);
+ 	if (ret) {
+ 		phylink_err(pl, "unsupported SFP module: validation with support %*pb failed\n",
+-- 
+2.55.0
 
 
