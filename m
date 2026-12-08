@@ -2,123 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34CEE606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 19:47:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED80B606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 19:50:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ixIo5O21;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yHgZpdAV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZLo+2XRO;
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=CQts7th1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:References:In-Reply-To:MIME-Version:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Gln42LV6UFfiMn5F9PPoPxdL9ykz9AyIavTgho4t5oc=; b=ixIo5O21woYRxm9jn3iXoOulOA
-	6dCrTpqm7dvFg14zOV4KKaulNXMIJ8uu96gTFFCkUuApIZdiZGdXbZX6qHa7TdnVv8JFOiLPfsQyx
-	Mpi7aF05/tl27fEuARNeg/8yCUFjzl5ayR8Qeo7DUxKpBvphb1enaKojPfV/D/Pno9xt3NB5JjIAl
-	D+9uTyvZoeirv32lJd7qf6c20WSPtnZbqbIW7gZP+8gsDMp4FQBQ9UnJSvrDenR7H4AHB8wC+i312
-	ATuNwUKlvLjgKUV+f7S7eK1KQstx5m6ox62hhgVwXCeHY35Yw00zGU3HFhZHxY7IgjNKOIC28jcrl
-	ZRBKcNxA==;
+	bh=khfclrnM+TE5vPENkmg5Yy7jRzY0uQKF+bwYKCepu/s=; b=ZLo+2XROCMDz67pmF6Rw/Y3koJ
+	BhfE+4HzFoClwNM243QYWFP/cvg/Ks/twroHiekaTPObR5gnnuX4mC8yjmmiFoOF/HhIdnjClMlJ6
+	sC1jHp6wyclhQR55B9SS1bKBd6xNcQ/r2ihUxm1ldz26WFuXshJSmwMAV1dEPT15jGEDSz7WQsh5P
+	6MgSBOWa3udPTmIYSrNG6Hwf8XnyUuMO/36XsDYHvO7q1ARPF0ORnNeHzN+ouGE7QSC4ZT8uLl46K
+	XiOZoPZY33h/bEm9SKBXzTFI1J5NQGjP6Yuxh5ku/pNdOid2KQ2D+GtwI2gOCd05YzPGlX7mf6o8G
+	ok0l/YsQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb19R-0000000ABha-3D2T;
-	Tue, 08 Dec 2026 19:47:01 +0000
-Received: from mail-yw1-x1133.google.com ([2607:f8b0:4864:20::1133])
+	id 1xb1CW-0000000ABxO-2a13;
+	Tue, 08 Dec 2026 19:50:14 +0000
+Received: from mail-qk1-x729.google.com ([2607:f8b0:4864:20::729])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb19P-0000000ABgf-2Xcv
+	id 1xb1CT-0000000ABwm-1Rzm
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 19:47:01 +0000
-Received: by mail-yw1-x1133.google.com with SMTP id 00721157ae682-8b595601695so2587617b3.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 11:46:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796759218; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SVkon3YGWqThqIGtweECc+LONtJeOF0kTbfwk/RxK4uYUhSVqrIsjBOPwa3i0t99Ys
-         fuj+mZYUR+yxjzvmwI6a0VxokKQbXRLtcGjXEzSYYp0PhNYRMGg+zXa8g6q5hvklbYR7
-         L8GfIlDdy6PQzWtxzMrWc/kbFmV0H1MUg8i0YMKL+mV40W97dU8XSTANNCl/mk6rRsTp
-         rOWXbPP6Qa98y0kzAO7UEBZ8ybMv/kwh685WUyFbnC6x6+N50E35E90jjJfHPiGlRlxU
-         QgHHpRJFz1FmR8K22j1cr9fwCxiWsT33sZHcQpmmNXpTCkulj5UrY7s24l5nNqIpVqiu
-         DSPQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=Gln42LV6UFfiMn5F9PPoPxdL9ykz9AyIavTgho4t5oc=;
-        fh=TXX9YGwFE8aZep1Vjuh5txIMOrTAL+1foEXjWq7swik=;
-        b=RCCTTiRm2Cv0G6Vo/es3gClJmMuI63B7YM7PUtjYB+Ts6ny1HY3sLgip11mCO2CDjL
-         Xt8mLYM3bHlgC7jIoK4YBSEhWHNIYrZU28/MnG6UXDyYd+hz+q/dlWP+dXM2M5o+TucZ
-         GjK3SaGh+VSA3V324ipc+17jL6cJ9sAumG1I+G7ssYOJslifYo+LXWMHbGuUgq3MTavf
-         KYNsgfiv+dw3VcpIiHRbk4+7ftQ2N94PPVIdwr56v/S0rbqmJqF8QGuDJeoxn2kEnH0S
-         pH9n+zwam3vetS2c4ZLXQRhfEAI47dgEHxSRj7Sz/Ppb+ulAVHueNCvUwfscFTVUUsPw
-         Y3Kg==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	Tue, 08 Dec 2026 19:50:10 +0000
+Received: by mail-qk1-x729.google.com with SMTP id af79cd13be357-93f22a8515eso17462685a.2
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 11:50:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796759218; x=1797364018; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Gln42LV6UFfiMn5F9PPoPxdL9ykz9AyIavTgho4t5oc=;
-        b=yHgZpdAVWEKMu+mNJ64hnyeSNt05eZc2//2Dy48euKtJjJiEjKtNl2SO4tNWjlRhKR
-         spQ2TXJncKhTjZZ07NL3Z/geY/cCyMNSlMW411+7xOFjbtPktIb5OKo00951V3kfuULt
-         gPj+TMLqBK1H+uPv0lkMeR9jnviutNUry7pqlow8AT+ZPP4lPhrW6hYNOx8Gk6JA5mWf
-         G8MgLh0ts3U2OCFNpZH/ctNdbheN5amu4UCYO0jCjPx6hAeZPg7P/xjDk42tjoskW6P8
-         2RfXVsRCWMusJQg0JGo+K2YGCjjaLUW61fHgIn81fGttCxPCPwIZn1NE8hvuy5JweaSd
-         ZhvA==
+        d=ziepe.ca; s=google; t=1796759408; x=1797364208; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=khfclrnM+TE5vPENkmg5Yy7jRzY0uQKF+bwYKCepu/s=;
+        b=CQts7th1y9BFuWdN2nkdZ6ViWxHuhqnr0+zyX8HnvasmU68TLjPZCLmScnEORqHKor
+         zwevvfk1B8YY2dKtbLeJ4n0SfZ6tZYIczxwNsbZWyjpoZvf2Z3eh86IUg2k6HwxdlSCf
+         ejEgfpBmWqMLfMpUToNN7V3FbsUFVPkU9nlgygH2kprKRk701sUcAfqlD7J7D8/n1GLY
+         /yhSLLClpcQepJwT7M22ZTW0Rtc9DlYO97iBaYiDecFlUWgb//gn0BzUbjHC+HruI2r5
+         k4PjEiAm8F8fiScZn8hJ7Kq0n7zSFCV2HxAzHpHwMwlUxoY9nKddHmNC1Jdtwuayrk/w
+         TL0A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796759218; x=1797364018;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Gln42LV6UFfiMn5F9PPoPxdL9ykz9AyIavTgho4t5oc=;
-        b=AIs5+PAddCoyyNnK1rhTc9rGPj4pC6xnPXfXTzrUG4nTd2CLD0Znz0P/YJbR/p8gXi
-         4RXDVsoDvII6ZzjTHsa5MpbVjRHGXulLYqy/sGK9vLXuu21U2FCNnWfslkcyQMeNexp4
-         QGNBXAz4ZHcPAiQFvoYs8XIw8PJQtIqEDlvj/Q+iVVqmrcz6ODNVzXmPfQzgiuRdDz34
-         s4KtfeBrwhU+P33Cvp/xiqgTMIT23oQCrRyus1gmCr5RnNOvMymjzCHDrUcBf9QthHks
-         O22Ai7k4hABfNrsTb7evW4tSJW+SINH8vIRs0TsB3t9874RbNaxvBcsaozeK57pu/CVO
-         AqWQ==
-X-Forwarded-Encrypted: i=1; AL+hErF3bW9ek0NI4cLk0nvFTZCtUlFxgiTV2Ou+pmm0F+NhAf8p1CJfJj0yr1ErfhWw8nR5o85lhuLKe/fW7Bbi1wzG@lists.infradead.org
-X-Gm-Message-State: AB4q+uFNOWI6naharSHS008ITHyPq/LMWteDy9aRk0rqPKmtt1Uk+W+i
-	d7V1RuvhvbCQ+DUxfFOXK1UPPLVLpAtzR3+16nPAOFJrd7FjlRbX5YDm2hNofbVr+4fvoqmdWxD
-	T+otdfTZYz18tm1PZ6dumFUJEH7hxmvs=
-X-Gm-Gg: AZFdTZfip9qUP1B02QDq/avcDBkfRNQjNxLoJ3HILEaZH9uRaeN90glmsdmTKXV8RPK
-	PbjhJS40I/WOa+nXE7Y1mjrawrtFSOzuugOigckK696pQ+7e3CGnT/w0Wt2wVbnWsRPhj7qi61/
-	BWtqQuokA19e9qLoSXOYjQBSMUXaGzx2VWTJUnBVfkM7EVEpl/qwlyqhLCabby0zkWIr7djoI76
-	luSvBmbVl7/G1vNsesVLPnOv7Zp7UdWqQBop/4Irqm571vqJ6GlnDfT4WfiKlCWXraXoyUOfDQB
-	rfiu/iRhkVvlOcwIMRWmsLlOfYMbIGh5YfxUsj3Hmc1j3XEinIygsQXVUFxzwiAJxEIFUDGhfZb
-	dTZsctMlzya0zF8nXxTTjTHD5cnQgEcKulzNANujsGPptt+1BnpJAzb0zp+hZFmpXYZNk2bqmjS
-	eCCkzUpqSEJZVApTTavL4fkrlZsOjXxqtEkIPEsiRG/ZxQOihG0dHHKWECd3jTsx9cQtEBdeTTr
-	xVvua6sMQ9Z5HcQOcYL7Jm0TA3pcGcBpdMIfQHyDw==
-X-Received: by 2002:a05:690e:43c3:b0:67d:f3eb:9e80 with SMTP id
- 956f58d0204a3-6802db2bdc3mr25212d50.61.1796759217631; Tue, 08 Dec 2026
- 11:46:57 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 8 Dec 2026 11:46:57 -0800
+        d=1e100.net; s=20260707; t=1796759408; x=1797364208;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=khfclrnM+TE5vPENkmg5Yy7jRzY0uQKF+bwYKCepu/s=;
+        b=IyIahM9mIcsC//bFS79no1ErEdNtQhzHGXyd7zZFNHS8mCi4oNbKCS42zZAovlA+zq
+         3FjWJpFKS2SbtweipO1aJ7xFx+f+lLgcnkz+eSIf09uScPyQrKzcOlYyLsX5aMOPY6vv
+         eEyRk6HGJiwSXuQ/l2ZW/uxDc/M4L4aFKmhklfrGsjcgok44zjo2YGyYyCDoSc9kxbXp
+         Z8rmUc0XKzj+IDFywNbE4A4EeBem3IqgYvnVVV56IOkcGY8EPQyn8EMe2YincyUVzuc2
+         pIDsTQFws+ij+QMbuVaLnh+/yU5MdNdifWa8o6p0X/F2blxYeXbol1NC7p1v6HZIYIOx
+         Aa8A==
+X-Forwarded-Encrypted: i=1; AL+hErEcjfjYCdfRYtqBeRz5niH+X3J45yGvInN6NNymY5XrxKCf9IifN5wwzNvJFicG73F8BG3HHx0FVPi4gtHQz0WH@lists.infradead.org
+X-Gm-Message-State: APuU4Z85CzuV8yRntkra64Qg9n5YyNMcN04Pfc7XmB4ljnqjT461a1Cy
+	59Hjm0nx57M69cXt4S+P2gWEHVhEk0VjZW6aIS5Wco/NkA8x6jJXvYnXOVnlqZjZhks=
+X-Gm-Gg: AZFdTZfItseojJQpc6el29AnjU9h5n0ibnxaMtmljMEDr3x8bfKeTmCJv//qD1JXXcy
+	4+oeRzDXtji2kMSyElPsDVg+vgjSBun74Ld4Tdv1l0+tk264O/nG23/0aRlosIGR+P/SaAPqmAo
+	RqTzUFEffXeMA6X7Xp4Zgt16aeyJeiUPaI4+mBjKMqr7gPwlgwKAkRJUE7pAaCNaW1k8hFBBOWC
+	a6HNlhHHR+fC8m7oVQj0BTPQNtzqrp6nxalJBClDXur5XOtpmTv/CIWBO0mb4m8jvSXhx6f1Rjx
+	UDlIhdQbxw27Mr5CDNwKr9p4X0MgGpfChlFXwfT/4IhiQou4tFYK0kQw71yg06Gc9a0/PTM86JC
+	83B2DW3Ed6yFECvDvqULw6lRaSiL/nWjRIFcvoRvEFHvy5/ZQSEV/JOT04jQolWUEkgr6L42FXX
+	RzmHm7Afntq0nKSXi4dPOLB+IDT8yb13fQPTZSseEfMbNKQUq91j9Zckf5qHJKeWGsacBb6z8EE
+	BpTm8xyxZjH8BhSoqmSVHqqin2Ux6zhQioEpYxXoWkaHadKKF6zhVEKvHDGu69bwsUAHj6SBuYU
+	JI1AB9yzkYM4fU5v6YI8CYhlwQVrZWJWkWipEbngJkG6y+Sr+FnHmscKvqEiPWN9rgCRjgy4eEw
+	0k1vyEs97
+X-Received: by 2002:a05:620a:410f:b0:949:77c5:a57f with SMTP id af79cd13be357-94ac2f55bdcmr108144785a.47.1796759407999;
+        Tue, 08 Dec 2026 11:50:07 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac43fcfd3sm4184985a.10.2026.12.08.11.50.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 11:50:07 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xb1CQ-00000004g4A-3Et1;
+	Tue, 08 Dec 2026 15:50:06 -0400
+Date: Tue, 8 Dec 2026 15:50:06 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Mostafa Saleh <smostafa@google.com>
+Cc: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>, iommu@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Prakash Gupta <prakash.gupta@oss.qualcomm.com>, praan@google.com
+Subject: Re: [PATCH RFC] iommu/arm-smmu: allow per-impl capability override
+ and prot masking
+Message-ID: <20261208195006.GA1074888@ziepe.ca>
+References: <20261201-vfio_non_coherent-v1-1-0e6f78e111bb@oss.qualcomm.com>
+ <axhZfqgvg8D2Enkn@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20261208-ankle-evacuate-9c03c9379d2b@spud>
-References: <20261208-mt7620-ethernet-rfc-20261208-v1-0-44b4251d6e6d@gmail.com>
- <20261208-mt7620-ethernet-rfc-20261208-v1-1-44b4251d6e6d@gmail.com> <20261208-ankle-evacuate-9c03c9379d2b@spud>
-From: Gleb Pesin <dormancygrace@gmail.com>
-Date: Tue, 8 Dec 2026 11:46:57 -0800
-X-Gm-Features: Aa3M54rXTZ4x39eZdnc3I-n9RgwerwdRf9O3mGSb1mriM7CFplr8M8jvKeL5yXM
-Message-ID: <CAKb52UTgQhgqJ1zNHT4=oib-rX_rxsT2-pBNfRS4WJ-WLxx5Uw@mail.gmail.com>
-Subject: Re: [PATCH RFC net-next 1/3] dt-bindings: net: mediatek,net: add the
- MT7620 frame engine
-To: Conor Dooley <conor@kernel.org>
-Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Russell King <linux@armlinux.org.uk>, 
-	devicetree@vger.kernel.org, Ho Jie Feng <hjf3108@gmail.com>, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axhZfqgvg8D2Enkn@google.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_114659_657207_EAA2997A 
-X-CRM114-Status: GOOD (  19.19  )
+X-CRM114-CacheID: sfid-20261208_115009_426007_E50FB010 
+X-CRM114-Status: GOOD (  19.90  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -130,148 +112,52 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Conor,
+On Tue, Dec 08, 2026 at 07:24:46PM +0000, Mostafa Saleh wrote:
 
-Thanks for the review. I'll use maxItems: 1 for the MT7620 reset-names
-constraint in v2. The common list already requires "fe" in that position.
+> I have been looking into non-coherent device assignment with
+> VFIO-platform, and AFAIU, we need 2 things:
+> 1) VFIO/IOMMUFD DMA ioctls to handle this case:
+>    There was a proposal on the list to do this [1] which basically
+>    does CMOs before/after DMA_MAP/UNMAP ioctls.
 
-Gleb
+Yeah, the issue is the CMOs. You can't allow any unflushed memory to
+leak back into the kernel, that could be a security problem.
 
+You can't let the DMA read an unsynchronized memory, that could be a
+different security problem.
 
-On Tue, 08 Dec 2026 19:00:13 +0000, Conor Dooley <conor@kernel.org> wrote:
-> On Tue, Dec 08, 2026 at 03:46:07PM +0000, Gleb Pesin via B4 Relay wrote:
-> > From: Gleb Pesin <dormancygrace@gmail.com>
-> >
-> > The MT7620A/N frame engine has a single internal MAC in front of the
-> > integrated switch, one FE clock, one FE reset and one interrupt. It has
-> > no ethsys syscon, and its MDIO bus belongs to the switch.
-> >
-> > Add the compatible and describe these resources. The single clock and
-> > the single reset are allowed for MT7620 only. The constraints for the
-> > other compatibles are unchanged, and they still require
-> > mediatek,ethsys.
-> >
-> > Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
-> > ---
-> >  .../devicetree/bindings/net/mediatek,net.yaml      | 49 ++++++++++++++++++++--
-> >  1 file changed, 46 insertions(+), 3 deletions(-)
-> >
-> > diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> > index 6bbd83c6aaf7..ef8e98f3e914 100644
-> > --- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> > +++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> > @@ -19,6 +19,7 @@ properties:
-> >      enum:
-> >        - mediatek,mt2701-eth
-> >        - mediatek,mt7623-eth
-> > +      - mediatek,mt7620-eth
-> >        - mediatek,mt7621-eth
-> >        - mediatek,mt7622-eth
-> >        - mediatek,mt7629-eth
-> > @@ -31,11 +32,11 @@ properties:
-> >      maxItems: 1
-> >
-> >    clocks:
-> > -    minItems: 2
-> > +    minItems: 1
-> >      maxItems: 24
-> >
-> >    clock-names:
-> > -    minItems: 2
-> > +    minItems: 1
-> >      maxItems: 24
-> >
-> >    interrupts:
-> > @@ -58,9 +59,11 @@ properties:
-> >      maxItems: 1
-> >
-> >    resets:
-> > +    minItems: 1
-> >      maxItems: 3
-> >
-> >    reset-names:
-> > +    minItems: 1
-> >      items:
-> >        - const: fe
-> >        - const: gmac
-> > @@ -137,6 +140,47 @@ properties:
-> >
-> >  allOf:
-> >    - $ref: ethernet-controller.yaml#
-> > +  - if:
-> > +      properties:
-> > +        compatible:
-> > +          const: mediatek,mt7620-eth
-> > +    then:
-> > +      properties:
-> > +        clocks:
-> > +          maxItems: 1
-> > +        clock-names:
-> > +          items:
-> > +            - const: fe
-> > +        resets:
-> > +          maxItems: 1
->
->
-> > +        reset-names:
-> > +          items:
-> > +            - const: fe
->
-> Instead just set maxItems: 1 here, since the first entry is "fe".
-> Looks okay otherwise.
->
-> pw-bot: changes-requested
->
-> Thanks,
-> Conor.
->
-> > +        interrupts:
-> > +          maxItems: 1
-> > +        mediatek,ethsys: false
-> > +        mediatek,wed: false
-> > +        mediatek,wed-pcie: false
-> > +        mdio-bus: false
-> > +        sram: false
-> > +        mac@1: false
-> > +        mac@2: false
-> > +      required:
-> > +        - resets
-> > +        - reset-names
-> > +        - mac@0
-> > +    else:
-> > +      properties:
-> > +        clocks:
-> > +          minItems: 2
-> > +        clock-names:
-> > +          minItems: 2
-> > +        resets:
-> > +          minItems: 3
-> > +        reset-names:
-> > +          minItems: 3
-> > +      required:
-> > +        - mediatek,ethsys
-> >    - if:
-> >        properties:
-> >          compatible:
-> > @@ -473,7 +517,6 @@ required:
-> >    - interrupts
-> >    - clocks
-> >    - clock-names
-> > -  - mediatek,ethsys
-> >
-> >  unevaluatedProperties: false
-> >
-> >
-> > --
-> > 2.53.0
-> >
-> >
+It is not useful to map/unmap after every DMA either..
+
+So you need the CMOs at least at map/unmap, maybe more, and you need
+new API to manually do the CMOs.
+
+And we don't have any obvious way for VFIO to do that since it can't
+run through the DMA API..
+
+> 2) KVM hypervisor support:
+>    Series [1] had patches for x86, for arm64 it should be much easier
+>    as the hypervisor already does the required CMOs when FWB is not
+>    used as the guest CPU can map memory as NC anyway, so you'd need a
+>    change to disable FWB in that guest, based on
+>    kvm_arch_register_noncoherent_dma() for example, or fully disable
+>    FWB from the host [2].
+
+You have to run without FWB at a minimum..
+ 
+> >  drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 16 ++++++++++++++++
+> >  drivers/iommu/arm/arm-smmu/arm-smmu.c      | 18 +++++++++++++++++-
+> >  drivers/iommu/arm/arm-smmu/arm-smmu.h      | 24 ++++++++++++++++++++++++
+> >  3 files changed, 57 insertions(+), 1 deletion(-)
+
+Show how VFIO will work and manage the CMOs, the driver side is
+not the hard part.
+
+Jason
 
