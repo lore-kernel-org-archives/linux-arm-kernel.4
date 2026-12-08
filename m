@@ -2,68 +2,146 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ABE2606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 10:05:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5497C606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 10:08:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E0rptHtJ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbvaI32J
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u4NAlVia;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OeDLodfq;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=G2/am6Lq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JzSjFw0/E3rljhu37+HtKOBtcGlPJ8DlSzOE0DReWws=; b=E0rptHtJdpC0n6gh+9aQgoSrBC
-	lzkURY0q3NbmhZBCk2JIsZknUlRp1GVQ0Kx26vjms7pxx1WrfT6/zMInZH0m9jib7kc/w4Y+Nnd5/
-	wO7TkhOJ4nnCHLyzmVfdEu5UQ1JehsJN2XQ4reYn3dDzrmcd/5UXTJXuxH4SOF+WgMakF13nYlQ19
-	0U7J+1On7DCSs8gOfE3aWLMU6NMPjo0Oldk7waT/GdG6YMHhYHw96+4JPI92/kL4nj82P3Tw7YXaG
-	ah7j04zci5nlTVhWI5pkGaK0E77poYQq9k7jHNygVzkoEDkUoneT1jXXg6b4GlZTmsGm2uCHzx19E
-	jobYhwqQ==;
+	bh=r3JubxeowtTmrUpmmRh5EMKB8NutrLQPzocyYhIx0m8=; b=u4NAlViaJgabkfuC4XZ6UUEQaL
+	f3Xc7k9OqayVbfsrLMq77Gj+RWEDIoSPhFz7hTt9MiNIELyyEo2c3KC8dv47kXaeiRQadf7dsrl8F
+	0pHoypMB7bv4StuTvjIooyiSG+E9/Z3lDdXYXD2o8tJd1PyqMiDLUHj7My/wdc8UjX5+M6pH9RjHT
+	bWRqQfbkmaeJA0hJ0/ZvERXpqX+TWgRV1x93NSrmgCvYIFn7Obn02MgjK1DfbVS7wFKGI4vQJJvTN
+	vJg6paUy7TRnbMa9ms9RWtgIJ7glpp7ke77HCOrklC1zJdgxcqxYBYyr26CRvTLTkJbiNHxiZmiYt
+	OpCgrUtA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xas4f-00000008iTf-0Do6;
-	Tue, 08 Dec 2026 10:05:29 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xas7c-00000008ivp-1vnp;
+	Tue, 08 Dec 2026 10:08:32 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xas4d-00000008iTR-313c
+	id 1xas7Z-00000008iuM-26Fh
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 10:05:27 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4BAEC418F0;
-	Tue,  8 Dec 2026 10:05:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFDE51F0092B;
-	Tue,  8 Dec 2026 10:05:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796724327;
-	bh=JzSjFw0/E3rljhu37+HtKOBtcGlPJ8DlSzOE0DReWws=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gbvaI32JDg8j+LeQP2IUYozBwMMuWz141ntnMtGWSKKset1P10jtzsLr83QqjpT9F
-	 QJIo9BRlG9SagzSIioRFdj7peFb/YSYq69+i5Arc+bF5YwOWSthwcAeFeZayYVoOE6
-	 8ns6YY4FzFlXP257HMT2r0n4XRy8euOZFTpDJe/TNqzDrtVwJdMjkuNb3Xa9TbyztF
-	 OweWxwqdKGQwPM00X1d7QnAM9+1gEpsdgZdXQ/IC7LAXie/HNyc/3sgka9prIKyYTU
-	 vY3+gRwdo9lIv4L9h2CjEY9ZKM2S9tixFX4gSmNoCwNsy83UsJmrm4Ar1wHhfXlHyp
-	 hTEBxrUhig2yg==
-Date: Tue, 8 Dec 2026 10:05:23 +0000
-From: Sudeep Holla <sudeep.holla@kernel.org>
-To: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
-Cc: Marc Zyngier <maz@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 0/5] firmware/irqchip: Add FF-A DT interrupt support for
- donated NS SGIs
-Message-ID: <20261208-tested-amorphous-lemur-bbef60@sudeepholla>
-References: <20260412-b4-ffa_ns_sgi_gicv3-v1-0-af61243eb405@kernel.org>
- <86cxzr1coz.wl-maz@kernel.org>
- <fee6a6d9-1d28-4531-ab1a-94a95ac8b065@oss.qualcomm.com>
- <20261208-premium-faithful-dog-13ecbb@sudeepholla>
+	Tue, 08 Dec 2026 10:08:31 +0000
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88R4eD2100533
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 8 Dec 2026 10:08:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=r3JubxeowtTmrUpmmRh5EMKB
+	8NutrLQPzocyYhIx0m8=; b=OeDLodfq9Na1DDZhlDurM0fIVISHZJZJgxgknm1B
+	BhJItAJWmqCLjmJP26AWX0T71ptB0DgbT23GxiHz2khNuXp58bF5fdn5By5yPsXv
+	jmXIJErAxZqd/DqwH5/gVqhGsArSEKnauc2TrX8Sk7b6aLeWBR9ITOSQqzz1rfd1
+	I24okgQ2kB6HYO4qf5ie7GJi51bb0Z4kD4Me38oU1Xh1UgV7aAzNc8LiksyxPIqI
+	cgpsLpZ4XvpRHertuY5bvrHjiNA+FsuPQH/kcWbsUo7VJeF1eID8aDU++LT+cl2X
+	f+yus8XcicNiD77MMFVt/aL6O3NOVg7/R4Vno35KQq3m7Q==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeed4gcbt-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 10:08:28 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94a75bc3ba8so687147985a.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 02:08:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796724508; x=1797329308; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=r3JubxeowtTmrUpmmRh5EMKB8NutrLQPzocyYhIx0m8=;
+        b=G2/am6LqtYjyA7tq/3JauKCQ5BWdSbUeHXnIY59su+dvOtB9tfv8OOB7x5ZwI3Wcgh
+         XUfYg5S4en0FwBaoNBk0sPq/VjkPVPqMT9mlZej7WWN+BP0BcFX2EyIegiQe/FQRDPOh
+         CuT1WGf3KvUNrQSoJCQnkUNqmIE6BfoSrnL1/oXGMenUfcKA5NYgIU0mrpMUy5Ev2kIN
+         mHCxk0+481SIvqoDAPbtc6ZvXqcfwhc/bZig4MDf6FzGQ44XSlBZDmbIVkzAr+cvILaF
+         zdu+acAkat9PINQzrBodajQFH0idG9Gz4J/eKVBTKMPzqW+H9NXHPIavDUJhnaQPOARc
+         iqIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796724508; x=1797329308;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=r3JubxeowtTmrUpmmRh5EMKB8NutrLQPzocyYhIx0m8=;
+        b=MPrEikIfTIPvo42o0V4PFBrONTSU4VpmsH3Ts35hQM1smundj6ipFMrOpP7v6aRmMs
+         QTZ1XB52WFrkxSRdAjDewtfu/0fmuTFxTQPDxO99CelikaapylRH1iC0YJH7nZEz9WKZ
+         JwhbHJFzonDZPdJM8v18YksSmyCoPjMKOIcAlbu0uch3CryJVnF5riDl+JSFWPyOOccU
+         TPYSnqVpQklsusjRd06WPNy05uRXyICjBtyoCCR4rB26ZC7pgnjB2HFUotNMKN8kFxLw
+         J4JKBKMIEFJImPS7cSvLk7xBw57FKVOZHxzOmTm8kkZjc9MCn1mxwTu+zgnDoxOlEqJA
+         cYhg==
+X-Forwarded-Encrypted: i=1; AL+hErG0NoNieSkQubQFaSBoG4dg8W5YsdQpcICnOGpsk8/SqyaUtSBcbNDO9cQ9M+sWK4WD5ZNI9RJgFiz/8+/361ZQ@lists.infradead.org
+X-Gm-Message-State: APuU4Z++gEd841IOTVhd9rucN2STV8Ze1vPbEo66J0dOhgfzqPTIdG8m
+	me+JDyJbd8pYjABR9jLVVa5EjN010qrr2iZm6Zku8QYy0qRJ2o01sfXD2jHAvYXolzODeY3IQTu
+	hScdokoDgPMsC5XBnfP8SK0iCcuRJMscZSJXHqk3lOrcVDj51Mh7jtq0CHg2ukTpIZq3fW/A64S
+	QOtw==
+X-Gm-Gg: AZFdTZd7gFipvSPUw2FWThCNQ+9wD84vtaS5w35TeVUfoyTpqj2FKy222gc5dHx6u8k
+	rOEViJDs6G0baO5GjIGw/uS2FYjnjhSMEWQzFNtRABMI8KOztpHWvVDfCaAQkVW2QwpO7FEzmGe
+	eW6tHrbA0h4D7Qvo8IqMcG1zEvS5HCDSuylTCu0iC/1lhyukBY7pBJ7Z8dvRRd9L38b6Ek3J4a5
+	BUYrxie0rGYTQiSuTgodSLupoa3Dr2x+v0acW+AJdXI3KtuN0bV9OOCfavklU+v+Dby2aPs767E
+	Rsop3RcStpT2Sg2ARdm/LYbl7jJA6S4cJ6IZ1fHo5kTJAJT2phP7gR3xnD2K/39RFVkrjr1FpwJ
+	qZs5KT81zkBdTU64DbRZkgNFcF39oyezAn1JDj/2Ddxs+f+1yEqrnCRfuiJo5
+X-Received: by 2002:a05:620a:29cb:b0:949:6ece:8aff with SMTP id af79cd13be357-94a82cd2ec7mr1994861785a.55.1796724507427;
+        Tue, 08 Dec 2026 02:08:27 -0800 (PST)
+X-Received: by 2002:a05:620a:29cb:b0:949:6ece:8aff with SMTP id af79cd13be357-94a82cd2ec7mr1994858685a.55.1796724506799;
+        Tue, 08 Dec 2026 02:08:26 -0800 (PST)
+Received: from oss.qualcomm.com ([82.77.161.26])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc078a155csm37057415e9.0.2026.12.08.02.08.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 02:08:26 -0800 (PST)
+Date: Tue, 8 Dec 2026 12:08:24 +0200
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+To: Haipeng Lin <jimmie.lin@gmail.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Matthias Brugger <matthias.bgg@gmail.com>,
+        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+        =?utf-8?B?TsOtY29sYXMgRi4gUi4gQS4=?= Prado <nfraprado@collabora.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH] spmi: mtk-pmif: Fix SID bank calculation in RCS
+ interrupt handler
+Message-ID: <o3ta237lvm5vcvid655qjmgbwod3w5yqyd53xrb4qhtjv4beei@hnk6hmd6z7px>
+References: <20261208-up-spmi-mtk-pmif-rcs-bank-v1-1-0ff46b780a18@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261208-premium-faithful-dog-13ecbb@sudeepholla>
+In-Reply-To: <20261208-up-spmi-mtk-pmif-rcs-bank-v1-1-0ff46b780a18@gmail.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMiBTYWx0ZWRfX+K3v3E2+epCf
+ Vy/dmxwCphI+00BxHjsQsxVgFCkmuJps6y/jb+YFf6x6mN3fAAvyvTQjzBmpgBglp6fkR8aNkoC
+ 579DN1aTFK0PLJqydrcVCEllgy82wps=
+X-Proofpoint-ORIG-GUID: Dg8OJCRBq4ZEkSvXdnvvNlbypvsZDFEw
+X-Authority-Analysis: v=2.4 cv=e7yT2qp/ c=1 sm=1 tr=0 ts=6b17d71c cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=SpMlU7X97J/MInrigadoqw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=N0kxO0_B7cy9Ro93dEsA:9 a=CjuIK1q_8ugA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-GUID: Dg8OJCRBq4ZEkSvXdnvvNlbypvsZDFEw
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMiBTYWx0ZWRfX1PvBV8JngobR
+ 6NzJdxyEQb4lZiIIx+AmNwzbByNLGEElbyuhgw//SukyK3DKlEi42J9kgday4IS3YMr2yh9zNrl
+ ts1POXq+z+/DXpNIUcYOTYkr6rJpwCu9gcmwgs5aPRPKIFqTLlIoS12SZ+jSGs6QGLdENBB1B7q
+ iAJNOd/DRZLAG9fEw3SD7OjJv0hSgqfkUNI9q9t/kZSoqfxwRmY9WtrhOCSk0Qw2sGITZOJwXF1
+ EYnag4f95g/m1+FTKqmmMZqfmeRATLGtt+v0DkRNcfaihxv1D206jG2doDSiete1A4yGTazI9kZ
+ gsAicZ66BZU/iS/Petw3viNvG0tpSFUgj1K+acgUVQn57uzSsrKaTvmv1N4G4rZ+WQvDWQAyvw9
+ G+isNyhdsdSjBAYpPeyrWFNMLT6wzStAPkDtRsUekc8LS8eHYXEzYKsjOGmEMhh3UlKT/fkb1Pu
+ iGssVaoAR9FqVNolrxA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 malwarescore=0 phishscore=0 impostorscore=0
+ suspectscore=0 lowpriorityscore=0 clxscore=1015 bulkscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080032
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261208_020829_551110_A7D962B7 
+X-CRM114-Status: GOOD (  13.69  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,82 +152,27 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 09:53:38AM +0000, Sudeep Holla wrote:
-> On Tue, Dec 08, 2026 at 02:02:19AM +0530, Kuldeep Singh wrote:
-> > On 22-04-2026 16:31, Marc Zyngier wrote:
-> > > On Sun, 12 Apr 2026 18:04:36 +0100,
-> > > Sudeep Holla <sudeep.holla@kernel.org> wrote:
-> > >>
-> > >> Hi all,
-> > >>
-> > >> This series wires FF-A notification interrupts up through DT using the
-> > >> standard interrupts property on the arm,ffa node and adds the
-> > >> required GICv3 and binding support for secure-donated non-secure SGIs.
-> > >>
-> > >> This has been long pending after the discussions here[1][2]. I have been
-> > >> waiting for some ACPI story to shape up for almost an year now, but no
-> > >> progress there. So posting this for now to start discussion on the approach
-> > >> taken here instead of waiting for another year to sort out ACPI 😉.
-> > >>
-> > >> It:
-> > >>
-> > >> - documents secure-donated NS SGIs in the GIC DT binding
-> > >> - teaches the GICv3 driver to accept and map those SGIs
-> > >> - adds a DT binding for the arm,ffa firmware node
-> > >> - updates the FF-A driver to use the arm,ffa node interrupt instead of
-> > >>   synthesizing its own GIC mapping
-> > >> - adds an FVP DT node using SGI 8 as the FF-A notification interrupt
-> > >>
-> > >> The FF-A DT lookup expects a single interrupt entry, verifies that it is
-> > >> a per-CPU interrupt via the reported affinity mask, and cross-checks the
-> > >> resolved Linux IRQ hwirq against the interrupt ID returned by
-> > >> FFA_FEATURES.
-> > 
-> > I would like to reinitiate this discussion on supporting FFA
-> > notification atleast on the Qualcomm platforms where this feature is
-> > prerequisite for multiple upcoming features like qcomtee doorbell etc.
-> > 
-> > > 
-> > > I haven't looked at this in any detail, but these are the additional
-> > > issues someone needs to address:
-> > > 
-> > > - The GIC(v3) is dead, long live the GIC(v5)! SGIs don't exist in the
-> > >   brave new world, so FFA needs to find new ways to signal interrupts.
-> > 
-> > There are atleast few Qualcomm platforms which are implementing GIC v3.
-> > 
-> > > 
-> > > - FFA doesn't necessarily live in secure world, and could be
-> > >   implemented by a hypervisor. In the context of a single security
-> > >   domain machine (that's what a VM is), the guest *owns* all SGIs. So
-> > >   there is absolutely nothing to donate, and this doesn't work. FFA
-> > >   also needs fixing here.
-> > > 
-> > > - All of the above should work with the other firmware description
-> > >   (Avoid Critical Periodic Interrupts). But maybe FFA is not a thing
-> > >   on these machines? If not, it should be made explicit.
-> > > 
-> > > Overall, it only indicates that FFA should behave as a device, and
-> > > use interrupts that are valid for a device.
-> > Any recommendation to proceed?
-> > I am willing to pursue this effort further.
-> > 
+On 26-12-08 01:16:18, Haipeng Lin wrote:
+> Each SPMI_SLV_x_y_EINT register holds four 8-bit slave status fields.
+> The clearing mask and mtk_spmi_rcs_irq_eoi() use an 8-bit stride but
+> mtk_spmi_handle_chained_irq() divides the first set bit's position by 7
+> instead of 8.
 > 
-> I did post GICv3 DT part[1] and ACPI needs to be addressed as well which is
-> in progress.
+> Divide by 8 so the calculated SID matches the status field and each
+> iteration clears the selected bit.
 > 
+> Fixes: ab1b3469fc28 ("spmi: mtk-pmif: Implement Request Capable Slave (RCS) interrupt")
+> Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
 
-Sorry, my bad I pointed back to the same thread, I assumed it was much older
-thread.
+Looks simple enough to me, so:
 
--- 
-Regards,
-Sudeep
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
 
