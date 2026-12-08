@@ -2,153 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C85B606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 08:12:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD61606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 08:14:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WtouHGUZ;
-	dkim=pass (2048-bit key, unprotected) header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=g64fgznr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=216u8vID;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N89ZVzOK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=IrdH+Tax+bnXGEO63h5WnlVsZgW+fFZ2MuIYwVyDeIw=; b=WtouHGUZnVLzBa0Z7mJQmv5ZZi
-	RZcVX5r/dOUvI1VuuAuc83w+ubnPZWLTFhi6UrAdKWpbP6wohp5LcTGnICqAPKkTCX4xknjWVhmkH
-	KLcsqfY+rG60jEU7tPrjOXeIOEKJzF3Pw2EFSOtkYZg5MsoUDhX5M6S2Imbm3e8rGrrKPD2Hn22jB
-	wYJ3edOUHvtzhWslfbdZOYTgbDim9KEWFuQTYE7Ivm1PAC1RfTzc0HsQJUzUObQpH+dLMWiGEvm12
-	LJfaRnVxfB40ARRF0CTJg2+WiCawQtULwGKhwgUQ3H639/WhKYOhbaJmrZyJzF0Ww8hd4U+N0P57N
-	qs2nhg+g==;
+	bh=FgzHBr3CGXXFunONAlX2LZdZqiq8H016daPE9+2AD3Y=; b=216u8vID8pE1MGcbunTv+PNdV9
+	5+hCKZ36i9lspSCbHAt+2IAaqMCxjgsG3nm3+ee7kh0PS46Ky0wIemd9wFE4LwN2sFH0OSnd+1J+z
+	6Ww5Cuxkwvb5l78Nv5Mpkm8FzR6wgum9oGpIWTbu8FYh+cYg9O9PM4dxRak7wucRgPkc86Ia5cXac
+	kY+e4xP0pcYAQuAIHwt36CQVNjAbDrYRQMwKCUISAtocgLANq1wg5ALAjrP4rNeAgk8su3olrNMsE
+	bX06WR2aNragiDjvTWVpjsNfHPlfPcCJNHzXG0GbwSuCTOs4lmjd5TEOSSxMOTALBXbcHX4jfZYzf
+	vhbsI2tw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaqJ7-00000008SDF-1i5f;
-	Tue, 08 Dec 2026 08:12:17 +0000
-Received: from mail-koreacentralazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c40f::1] helo=SLXP216CU001.outbound.protection.outlook.com)
+	id 1xaqKi-00000008SMM-3RmU;
+	Tue, 08 Dec 2026 08:13:56 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaqJ2-00000008SCi-1fSP;
-	Tue, 08 Dec 2026 08:12:14 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KHPyqEN7GZeGBflNvxWqUrFRuE+sp24fykkijuFvC4oY0f3T0I7/aGWQFDqx8qUTP3JkzIo0kB46XVqbMSdvzxF2qFBUVZrCqexKV8IiUxDvHw+1l/Z43b8eXt27Oa53KbAj3muxz2tyzNX5PHovzPLC9f0ltimeWXP9KH2sFBrVNXoxUF80e4BRNC2wGCMVJGcQW9xk1R8T19bu0wCIICNd9G9PL3dKtZKblXvPLXciNzrQHXs4jqHRoVWl1IdVRdtAoNzeR6G1/5v70tJhwJiCrpa9+BaYAQMpuGudZEmxzxD8Efa9FXoJxX0T1FqzWYIrg/508mNG/E/4CmkJwA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IrdH+Tax+bnXGEO63h5WnlVsZgW+fFZ2MuIYwVyDeIw=;
- b=JDi3jbr2r9LjiZ/ZjXq0yXX0XTNjoOZ4hgBBRWrfKgcAKG42ILq209h0QG69umzyMR934SHR+h43N47xIHRKKKfdlo5np5QUdj0p++yNstSWEMg17P7fv6H5nyHLNWpU9BVrH1z/qRjYv0J9DRcP6fCqvOf717taYIYyciQNddMGessX8T+fh0to5Wm4h0bbSx+ACX/siaju8vqeHlN5rOvMF36v3T13Ccj202wYw48AnVSpN+QKwY99NpZRilxbJhI/DwLHlN4rAhEuNzidp94m1Pjdrc2YADUNcf6N/scWldWjrgreZpAItlzyfgHf1DQxgMcoMtp5LRmMpATD6w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=chipsnmedia.com; dmarc=pass action=none
- header.from=chipsnmedia.com; dkim=pass header.d=chipsnmedia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chipsnmedia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=IrdH+Tax+bnXGEO63h5WnlVsZgW+fFZ2MuIYwVyDeIw=;
- b=g64fgznrRYG0aoqHoz9P9NdNFPZnH7kAeLjhXTpoB5hbZThEabrrGNoBIu1AleZvM0BQV0jh4gAsQC30KtO5DEKYcKTWZ+xmjbb5a6tSOz6DjO7xtR4QSiCguIbSIl51uxbqkeq97NHk3Un7f+Nr+/Ifw794YGFvy3w+HwV+ljgiQE482ZAIEFuVxj3ZmkArcUG+mWyJDgKq57y/kdnkMQCb9cJWaI8Qz9bav5fK3KvT/gmM8MDHgGHJ+JbTGeSoaPfRjzHHNFoiJ6SaYGWcXWX0Rgr27KUhPhJX4hJLHjo1JCqU6AdV14yprKNCptbUZutXnR8FdoH9dF1DEdyriw==
-Received: from SL2P216MB2441.KORP216.PROD.OUTLOOK.COM (2603:1096:101:1b9::8)
- by SL2P216MB2868.KORP216.PROD.OUTLOOK.COM (2603:1096:101:287::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 08:12:02 +0000
-Received: from SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
- ([fe80::f234:3bc6:9197:8232]) by SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
- ([fe80::f234:3bc6:9197:8232%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 08:12:00 +0000
-From: Nas Chung <nas.chung@chipsnmedia.com>
-To: Detlev Casanova <detlev.casanova@collabora.com>
-CC: "linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"linux-rockchip@lists.infradead.org" <linux-rockchip@lists.infradead.org>,
-	"kernel@collabora.com" <kernel@collabora.com>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, Christopher Healy
-	<healych@amazon.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Nicolas
- Dufresne <nicolas.dufresne@collabora.com>, Benjamin Gaignard
-	<benjamin.gaignard@collabora.com>, Philipp Zabel <p.zabel@pengutronix.de>,
-	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, Heiko Stuebner
-	<heiko@sntech.de>
-Subject: RE: [PATCH v5 2/6] docs: media: add documentation for V4L2 driver
- usage metrics
-Thread-Topic: [PATCH v5 2/6] docs: media: add documentation for V4L2 driver
- usage metrics
-Thread-Index: AQHdhmD6f5fO5jVMZ0CNGOxd1Ap13bdSs7Wg
-Date: Tue, 8 Dec 2026 08:12:00 +0000
-Message-ID: <SL2P216MB24416FE1D8812D989B5D7870FB562@SL2P216MB2441.KORP216.PROD.OUTLOOK.COM>
-References: <20261207-v4l2-add-fdinfo-v5-0-635dab3d0e5b@collabora.com>
- <20261207-v4l2-add-fdinfo-v5-2-635dab3d0e5b@collabora.com>
-In-Reply-To: <20261207-v4l2-add-fdinfo-v5-2-635dab3d0e5b@collabora.com>
-Accept-Language: en-US, ko-KR
-Content-Language: ko-KR
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=chipsnmedia.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SL2P216MB2441:EE_|SL2P216MB2868:EE_
-x-ms-office365-filtering-correlation-id: 71b14569-5629-4fbc-c963-08df5502ef49
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|366016|376014|7416014|23010399003|22082099003|18002099003|38070700021|10067099003|261102123227099003|56012099006|261022075727099003|261022105027099003|261026140227099003|261026121527099003|261028144727099003|261021123027099003|261021121427099003|261021135927099003|4143699003;
-x-microsoft-antispam-message-info: EdCsW4FtfM1/QZ6itRmfUcSIcQHgRZIWZyLZOt0SjucyKTCk2dCJtcE8KPe5G+OnnJ5pHL7S9FgvjwPa6nAe+2tmfNnTfK3miT4fZUn/35zi6k0bKA5tAGxrXvlUeW7Y8wuYJoaOQII2AQ8bmpLot759zZ+wZiCsR1We1p1fuaBWFHGxdj02UfubLEK/pGG4wNq/o2V61qZg5hpMzdvCRwJuJfw5A4mymTsuDVLbAuLJRKiBuC+FdzXK3N54UMUYzB4NVcLYBPMBgKCRrQpSynutYy0Uqzz0qCCgi+ev3ThFludGNMljQ6mL1amRs98+6VgddTF+2Z4U4iY1LsC3XZg+r2xXTWPa/UU8kv5XIlg9h9Wc2knSIEf++lQ275l2373J861qvNUFewdd36zhdDxunOsYHeYe36bv/9d/lQF2rg6GgQWhn3kYBT8BBOTnnLxCwO2APXa0VimvJ2wken21/RiSGMbkTTqQCR13hxSaTUebYMUlUoHxNZqyLH+oIE2UMZEH2DGF0Q2SxBxNPgDWzip5OGAsDAohubGe2veD0zzRlfzHejjKRWTzRNDhpxZ7Wr90eIPAXqkjrOAcZatvr1ASmKcHbip8pa3yVcGyM5qRd2elkvqCyZCpDitgV1m2r+jljNPuiDcj0pYU1nR3PlThNDDhOp/OsOYCyHrevcRc51OwMIqDuwH+NqPjxc2+dB531751bQz6UxB6yAAG6nc3PrKsXFKDcj4a5Bk=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:ko;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SL2P216MB2441.KORP216.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(23010399003)(22082099003)(18002099003)(38070700021)(10067099003)(261102123227099003)(56012099006)(261022075727099003)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261021123027099003)(261021121427099003)(261021135927099003)(4143699003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?TFRYdWNBVlBFOXp3bkpMa3RFZUlvbjdNZnJqbmU4R0VxSDhxSjdtZ0NQOVBS?=
- =?utf-8?B?aERHdnlBQmM5OFRLaUpiY3l5YlpGdWlRTmtqSDBBQ2hGOStuSEtyY1ExelFH?=
- =?utf-8?B?L1lyZUN4QkFjaDA3eU9DdnJkWUhDTDRLRG45SU1KaWk0aW10bXMzUzhBcHRJ?=
- =?utf-8?B?TVFqTG9uTWZZQVNib0dxWFN0cU1OSnFtR3ZhUEFIdnZmTkova1ZmdDh4MmI1?=
- =?utf-8?B?SnNXcFJwMU4wbmZJci9oanNzSVdjeS91dk90SUlML2RHMEZ2a2JJbStJd09u?=
- =?utf-8?B?VFZZNTdPVk8yNWcwb2RBZDU3aStFdUJTby9RbTMxMU1neXBuOG5jL01Rc3A1?=
- =?utf-8?B?MGRaSzZtc2E4MUFPUkhGVVNCSTVWVmZoUXF0R256Y28wUlRvNmR1WWw5eGND?=
- =?utf-8?B?ZVpMM1g3RDBtK0x2OU9VSVNNR0RrQXhiS2t0aEl1QTk5OWlLQWNCKzU5dklQ?=
- =?utf-8?B?SENBQllhWkNSSnRzN2tDQXJidzYyRE5qTUFPblcvRXpodXFDWHFjMHlGajVX?=
- =?utf-8?B?cTgzbCtPeHlRR0RCTUx1MjJORHd6Mkl6MnZQWVl6OVVLU3YyZnYrbkxYT084?=
- =?utf-8?B?SERKVFBlMVpkWm0xWGxCMUNsTDBXMzNKaHV0TW03ak43aWdNeENuL0wycjFm?=
- =?utf-8?B?L3BwYlBDU200eHY0cys2bnJobldFa3lLVFE0dWsxNXF0L2tOUU5Jc2RvdHE4?=
- =?utf-8?B?LzlQOWtRWGdFODkxSExTMlVXMTB6Ry9CRzZKQ21VZ3QrUDRYQkJEOWRIdEVu?=
- =?utf-8?B?cHJUMFhqUlRFZDhXSWZKdGZjSi9hNDVtSGFMNXhnUVRSdFlPQnpSZDkrL2hS?=
- =?utf-8?B?T0lGeS9hRDJDc1VoUEh0ZmJpV2E3Q05MOFRJMnc0bUhxOGM4blNPQlVLczUz?=
- =?utf-8?B?RnJtZEN3WG03eXR5TWxJcjN4WHJoeXFEZ0dHV0FWL2J4dFRuUGhLeXdEU3U4?=
- =?utf-8?B?bFM1TXhSRU9vN04yVE9wekVlMU5tSXluVjlqRXhiK3A3Nk9zc2s2QmVyN1Ns?=
- =?utf-8?B?Rm50bW1DSnl2Z3NPRXdJTmRzN3F3L1JmODRNK2RjaWxKLzBjMU0wMStWWjdY?=
- =?utf-8?B?bkxyUjJubFpzWjBUbGg1WUhTVEhRRjh1bmIvbTFqcVRQdktLVlBTcm90Wis0?=
- =?utf-8?B?L2xKTklOSWFSdU54ZE1ISUVEU2xoOGNLS013S1dvN1cwSCtrek1lS0wwUnpj?=
- =?utf-8?B?WkRxSjRNWURWcGtsSGpLN1NjbmJDVk9wVW5wOE4vVE81ZURqTy9iVkdRNTdx?=
- =?utf-8?B?bUZiNFBSRHlOVDVMaTkydk9RR0ZIdEdEVmc5RzFvVkpXYUdxVm8ybDE1ajho?=
- =?utf-8?B?QVZzdVd5b1ZjdG5iY0FNLzFZSnBlMldBcCtIbUR5TzFEOUlpTzQ2dnhPL1RK?=
- =?utf-8?B?K1FibE1rdkZwNUhBc2hEOHE0UVVLMlZGQUd1YjFmQUNKaSs0WFFoaWFPNHdR?=
- =?utf-8?B?bVl3WVRNR0xma0hWdEJHTmQwRmRXeXlHNGpKcnRzVGd3WHdFbzc5cWl2Q05M?=
- =?utf-8?B?VGpLdVNmWjBiV2xzNlAvSm1SZHVCMjExMnV2ckFtTnZKSFpaR29DQVQ5N2lz?=
- =?utf-8?B?Mjd6WWFqTVVlWEtSYmtwUlRvWXhOOGlmNkJTZGZEQlRMVFV1QXZvZEpLbTls?=
- =?utf-8?B?YTJ6Y0U1ajRDek5OeSt1S2lvQWJTWUdiY1NSbDhjakd0eEs4aHp1T0FSTDN0?=
- =?utf-8?B?azhMYXZBdm1vOGtkSDFOc0EzbnhYbTdQRGJPTTNpZUllZXl3VUdlOThmUFh2?=
- =?utf-8?B?TlQ3czQxWGRPbHFQZ2NYYXFKOWppTXJXV2U5b3BMVDFQb2p1UUJZdGVEOEhC?=
- =?utf-8?B?VHdsUjZ3cXZLNXJnbFh3bDAxV2ErR1IrL2xXMFFDYVVUL2NSaVQwTmN6Z0lZ?=
- =?utf-8?B?YzNaQW9LWmlOeUU4bURxbXlMem1HVFFKaGdYM0QxNm1NazFsT0JBbE1kOW83?=
- =?utf-8?B?dUoveThQVmVUWjZUUE0vY25jdEZhRmpIeUpZR1lUS1dFM1B4YWpueXdmVXBT?=
- =?utf-8?B?Nkx2cU5MTkhaNXlvMXZ5dVBZbHNuZnpaaGEzUm9LOWRadFJvZEFvMjZDK21i?=
- =?utf-8?B?UHcrQlBpOFB3ckR1Uk1jTWYwNytNd1JMMTJzaCtjUGhnN09RcFBKNWp3STc1?=
- =?utf-8?B?bEczdGFGK3NZZW5NRk13MkFEdjZ1SDNTbi8zb0RKcFNEeUtLcXUzek5yMTFV?=
- =?utf-8?B?cHJBK2loc3FEM040UWtiMVhlTHpnT3p5b0hES3c1UGNycyt3akZEa1VWNC9p?=
- =?utf-8?B?RjlPYnFPc0lXT0lFN3JzQmRrM3RQbE1nY0tJWXY5TjBGZDNLSUFhWFhEWHJZ?=
- =?utf-8?B?ZklZTUJ2SkhLZkgva21ZampJRjlsR3JTc2hZNWlHMHJIZWpoTzNrUT09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	id 1xaqKh-00000008SMG-3gyW
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 08 Dec 2026 08:13:55 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 67E9343C3F;
+	Tue,  8 Dec 2026 08:13:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48CA61F0092B;
+	Tue,  8 Dec 2026 08:13:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796717635;
+	bh=FgzHBr3CGXXFunONAlX2LZdZqiq8H016daPE9+2AD3Y=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=N89ZVzOKpXGuDO6rCktmULaRFgOEPDH2fLD4qtOMhD4ENwgfSAEU08q6WSR/tKUOQ
+	 4ahLA8cIjmcg6ivDf61AoLD3dqLSur3dGNg4Yq1xG6e4hDR34mp7Ga5rl4PUsRSlTu
+	 fp//EFqueTxyztepVV72GCnyx+KDw3cF1VAEnmtg5QrLoD/CO7aiXmNr/DrN0PH2o7
+	 qoQkS3QE20Vb/TD2+GTvPGmF7g9gFEjKZeiZ/QdM+4Qn6urpXRKxI2xoCsvzzken6E
+	 2Qsv/TDJbUhZl0rVJM2Imh330HdX7vbkBktRQf0FLiSBor82ZqTHoKw7e4nX+0OGLu
+	 ZQh/pSQZF5sWA==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xaqKe-00000008Y31-3vEP;
+	Tue, 08 Dec 2026 08:13:53 +0000
+Date: Tue, 08 Dec 2026 08:13:52 +0000
+Message-ID: <86bj6ww5of.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Minhang Zhang <sesame_h@qq.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Christoffer Dall <christoffer.dall@linaro.org>,
+	James Morse <james.morse@arm.com>,
+	Ben Horgan <ben.horgan@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	Minhang Zhang <zhangminhang@kylinos.cn>
+Subject: Re: [PATCH v2 0/3] KVM: arm64: Fix RAS trapping, DISR state and MTE_frac validation
+In-Reply-To: <tencent_1EE9D143682071CF561664BC2FB95E0DFA08@qq.com>
+References: <CA+EHjTxa8D_iBj1+zPdkUgMioKTdnmoVis8bzrf6_kP=Y+xjiw@mail.gmail.com>
+	<tencent_1EE9D143682071CF561664BC2FB95E0DFA08@qq.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-OriginatorOrg: chipsnmedia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SL2P216MB2441.KORP216.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 71b14569-5629-4fbc-c963-08df5502ef49
-X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 08:12:00.2156
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 4d70c8e9-142b-4389-b7f2-fa8a3c68c467
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: GYHLh18ip2T6XgIyq04YKeb5dQR3TCjhT2Dc5xCo7Vc/HgYEboXoQqfd3LJpIkJpo8Fluq8vaRMk37xo8SCjFUyFysuwGs5ZZYAlDO9m19I=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SL2P216MB2868
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_001212_751898_82AF32E3 
-X-CRM114-Status: UNSURE (   6.36  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.1 (-)
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: sesame_h@qq.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, christoffer.dall@linaro.org, james.morse@arm.com, ben.horgan@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, zhangminhang@kylinos.cn
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -159,39 +93,47 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGksIERldGxldi4NCg0KPi0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQo+RnJvbTogRGV0bGV2
-IENhc2Fub3ZhIDxkZXRsZXYuY2FzYW5vdmFAY29sbGFib3JhLmNvbT4NCj5TZW50OiBUdWVzZGF5
-LCBEZWNlbWJlciA4LCAyMDI2IDEyOjM4IEFNDQo+VG86IE1hdXJvIENhcnZhbGhvIENoZWhhYiA8
-bWNoZWhhYkBrZXJuZWwub3JnPjsgTmljb2xhcyBEdWZyZXNuZQ0KPjxuaWNvbGFzLmR1ZnJlc25l
-QGNvbGxhYm9yYS5jb20+OyBCZW5qYW1pbiBHYWlnbmFyZA0KPjxiZW5qYW1pbi5nYWlnbmFyZEBj
-b2xsYWJvcmEuY29tPjsgUGhpbGlwcCBaYWJlbCA8cC56YWJlbEBwZW5ndXRyb25peC5kZT47DQo+
-RXplcXVpZWwgR2FyY2lhIDxlemVxdWllbEB2YW5ndWFyZGlhc3VyLmNvbS5hcj47IEhlaWtvIFN0
-dWVibmVyDQo+PGhlaWtvQHNudGVjaC5kZT4NCj5DYzogbGludXgtbWVkaWFAdmdlci5rZXJuZWwu
-b3JnOyBsaW51eC1rZXJuZWxAdmdlci5rZXJuZWwub3JnOyBsaW51eC0NCj5yb2NrY2hpcEBsaXN0
-cy5pbmZyYWRlYWQub3JnOyBrZXJuZWxAY29sbGFib3JhLmNvbTsgRGV0bGV2IENhc2Fub3ZhDQo+
-PGRldGxldi5jYXNhbm92YUBjb2xsYWJvcmEuY29tPjsgbGludXgtYXJtLWtlcm5lbEBsaXN0cy5p
-bmZyYWRlYWQub3JnOw0KPkNocmlzdG9waGVyIEhlYWx5IDxoZWFseWNoQGFtYXpvbi5jb20+DQo+
-U3ViamVjdDogW1BBVENIIHY1IDIvNl0gZG9jczogbWVkaWE6IGFkZCBkb2N1bWVudGF0aW9uIGZv
-ciBWNEwyIGRyaXZlcg0KPnVzYWdlIG1ldHJpY3MNCj4NCg0KLi4uDQoNCj4rRmlsZSBmb3JtYXQg
-c3BlY2lmaWNhdGlvbg0KPis9PT09PT09PT09PT09PT09PT09PT09PT09DQo+Kw0KPistIEZpbGUg
-c2hhbGwgY29udGFpbiBvbmUga2V5IHZhbHVlIHBhaXIgcGVyIG9uZSBsaW5lIG9mIHRleHQuDQo+
-Ky0gQ29sb24gY2hhcmFjdGVyIChgYDpgYCkgbXVzdCBiZSB1c2VkIHRvIGRlbGltaXQga2V5cyBh
-bmQgdmFsdWVzLg0KPistIEFsbCBzdGFuZGFyZGlzZWQga2V5cyBzaGFsbCBiZSBwcmVmaXhlZCB3
-aXRoIGBgdjRsMi1gYC4NCj4rLSBEcml2ZXItc3BlY2lmaWMga2V5cyBzaGFsbCBiZSBwcmVmaXhl
-ZCB3aXRoIGBgZHJpdmVyX25hbWUtYGAuDQo+Kw0KPitBbGwgY291bnRlciB2YWx1ZXMgcmVwb3J0
-ZWQgdGhyb3VnaCB0aGlzIGludGVyZmFjZSBhcmUgY3VtdWxhdGl2ZSBzaW5jZQ0KPnRoZQ0KPitm
-aWxlIGRlc2NyaXB0b3Igd2FzIGNyZWF0ZWQsIGFuZCBhcmUgc3RyaWN0bHkgbW9ub3RvbmljYWxs
-eSBpbmNyZWFzaW5nLg0KDQpJdCBpcyBub3QgY2xlYXIgd2hpY2gga2V5cyAiY291bnRlciB2YWx1
-ZXMiIHJlZmVycyB0by4gSG93IGFib3V0DQphZGRpbmcgdGhpcyB0byBlYWNoIG9mIHRoZSB1c2Fn
-ZS10aW1lIGFuZCB1c2FnZS1jeWNsZXMgZGVzY3JpcHRpb25zDQpiZWxvdyBpbnN0ZWFkID8gQWxz
-bywgZHJpdmVyLXNwZWNpZmljIGtleXMgbWF5IHJlcG9ydCBjb3VudHMgdGhhdCBhcmUNCm1lYW5p
-bmdmdWwgcGVyIHN0cmVhbSBzZXF1ZW5jZSBhbmQgYXJlIHJlc2V0IHdoZW4gYSBuZXcgc2VxdWVu
-Y2UNCnN0YXJ0cy4NCg0KVGhhbmtzLA0KTmFzDQoNCg==
+On Tue, 08 Dec 2026 01:09:01 +0000,
+Minhang Zhang <sesame_h@qq.com> wrote:
+> 
+> From: Minhang Zhang <zhangminhang@kylinos.cn>
+> 
+> This series fixes RAS trapping, virtual deferred SError state switching,
+> and MTE_frac validation in arm64 KVM.
+
+FWIW:
+
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/process/maintainer-kvm-arm64.rst?id=292ac9b693fa0ccb541abb54c60a8507507ce364#n75
+
+Please fix your email setup, preferably using 'git send-email" rather
+than gmail, as there is no usable threading in this series:
+
+ From: Minhang Zhang <sesame_h@qq.com>
+ Subject: [PATCH v2 0/3] KVM: arm64: Fix RAS trapping, DISR state and MTE_frac validation
+ Message-ID: <tencent_1EE9D143682071CF561664BC2FB95E0DFA08@qq.com>
+ References: <CA+EHjTxa8D_iBj1+zPdkUgMioKTdnmoVis8bzrf6_kP=Y+xjiw@mail.gmail.com>
+
+ From: Minhang Zhang <sesame_h@qq.com>
+ Subject: [PATCH v2 1/3] KVM: arm64: Trap RAS error records whenever the host has RAS
+ Message-ID: <tencent_04B8CFA4167BBC14B9730D44E96743202008@qq.com>
+ References: <CA+EHjTxa8D_iBj1+zPdkUgMioKTdnmoVis8bzrf6_kP=Y+xjiw@mail.gmail.com>
+
+If your email infrastructure doesn't allow you do to the right thing,
+please switch to b4:
+
+https://b4.docs.kernel.org/en/latest/contributor/send.html
+
+Thanks,
+
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
 
