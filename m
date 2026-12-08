@@ -2,75 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 985FC606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 11:50:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4467E606A33A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 11:51:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Rsf4Ms7A;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JoalfXji
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oF5pzjJN;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCgX8wai
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
-	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Bj2jpyg+RBBo8qzPG3yvuQVfHtbw5G4Jqn7q8jY8FoM=; b=Rsf4Ms7A8RkNLok/pkcfdzJiTK
-	9FZv79yTYm0ArNz4LTV3t4cc0quJ7G8rEMg1WtAT88P4YgoaiUMNiKy78WxM40Uep7HXcwAt45jzE
-	Ohx/WSJZG/rO4Mbj/7VEfM/NvIPPTl+Px4IMfwqniPRkWZAlCKszem/QyOCKvoyHp05TD6zMNxC7N
-	EdTEjoe6A9T10a/5uVheLGNJQ1GTl9kcWyf5w38IRyK4hLln4fg094qkug0oIESl2SvPU3cQ/UQ8n
-	ltYwqes75n3UyOEgSmFK38jvkUZ03RMdD8HuDsGn0f4Lw8nCwba4Ee7F/SfKa2CnIfs4v5sNSdEJs
-	8HR7xXdA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=/u+QthG/fWHOwPkbzF0YdICcd0ljgA+ZWUuPwW+1bHc=; b=oF5pzjJNFWFI4/
+	U12pbZ0+OkJIcZhaGNX2ppJJNGrY8AlqtlYHGQSdB4jlZ2re5l4HYAZD+xu7RLwPlmAO4XF9DJyDQ
+	8NO+Sab2rd1QXp2jJ0VYVUTpH65BcQLFSLoa/hn6PIUIoOcd27okVduSZst41FHADrM+dfCnLmp6e
+	3AwfWUfYMmJfI3QyRLRLsUiqJxChltEmX7jUEPU5IrLpR3unGiKMDm5c1RHAu4R6jKFUN3TGg7mGE
+	KFSo7Fb2EJynBF7D9UyN7XXLJMz3iZJRN+ABEy8W0kCpGyk6EtiMqHfm9BpavRt2RtR0H5UQGuF8W
+	WqpcrgQTEzH/9cnpe8tQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbGBP-0000000BuV9-0MBW;
-	Wed, 09 Dec 2026 11:50:03 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xbGCu-0000000Busq-3c8V;
+	Wed, 09 Dec 2026 11:51:36 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbGAc-0000000BuQw-0MK5
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 11:49:59 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id B10631A19D1;
-	Wed,  9 Dec 2026 11:49:10 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 85976601DE;
-	Wed,  9 Dec 2026 11:49:10 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AB20911ED0027;
-	Wed, 09 Dec 2026 12:49:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796816945; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Bj2jpyg+RBBo8qzPG3yvuQVfHtbw5G4Jqn7q8jY8FoM=;
-	b=JoalfXjiwqQUfsrmTYynNeNwz0JT0g1xR4QMAORLw1zMF/IqYetCu1w1Nv+Y4gjfIQs0dO
-	Zg/4qFZyVNk1n+6Ah66nLLw1ipZmrgU/T6/Yl3BKDu3RdfFmOSiZJBdOXz7UIGQ2+HNwdS
-	bSzaPTIxw2DoReJ94JkLeFCxFjipea3g17ZPXja8jQ9qH+PdSDf9czbv8fceQV56o7t/9L
-	xbTkJ2haGCp7jwxXfXKEVCX3BF114J6j8laDo7f5xgqZsmZD7JfBzY5C9u0jmVXoUOtfpS
-	uIuupfjJhjwH1JjfL4POugW0atBLuZBilOs3qj0S7Id8mMT/j4LI1Zx/hscD+g==
-Message-ID: <9174f8ce8cdc222b0c6a665cffedaae7a8e56886.camel@bootlin.com>
-Subject: Re: [PATCH v6 1/2] dt-bindings: mailbox: add Marvell MHU
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Thomas Petazzoni	 <thomas.petazzoni@bootlin.com>,
- Sunil Kovvuri Goutham <sgoutham@marvell.com>, 	devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, 	gregory.clement@bootlin.com,
- maxime.chevallier@bootlin.com, 	thomas.richard@bootlin.com, George Cherian
- <gcherian@marvell.com>, Sujeet Baranwal <sbaranwal@marvell.com>
-Date: Wed, 09 Dec 2026 12:48:58 +0100
-In-Reply-To: <20261207-flawless-maize-koala-ed92b7@quoll>
-References: <20261203161314.150563-1-paul.cercueil@bootlin.com>
-	 <20261207-flawless-maize-koala-ed92b7@quoll>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	id 1xbGCs-0000000Bus3-3s9i;
+	Wed, 09 Dec 2026 11:51:35 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 067E161231;
+	Wed,  9 Dec 2026 11:51:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8625E1F0092B;
+	Wed,  9 Dec 2026 11:51:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796817093;
+	bh=/u+QthG/fWHOwPkbzF0YdICcd0ljgA+ZWUuPwW+1bHc=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=MCgX8waiQM2Jkglsy8/wNAToRqSBJIOhy4WSEajaoJePLoRIGAA7+Aj/ntVn+o21I
+	 yTg5B8qVucmI9NyWgYEbs+v89NO1/oTSJij4otU29/dShExfbm4IFJAmIK//u22Hmq
+	 zgaPdV2ovcW0LiZ7MTvRFZahTjtaNWmPC9SxiTVAv+3ulK2B3sr/eEjOaa+79K+4Ox
+	 fOboBir4X+bAWqMe1M+QL2K0YDcmEGyWXdUjkuzN7+GUIRJjaUr2WYmOlrRinmwK43
+	 bjE+ymMIfKHoOzJB1MQMcG+YhSKoS3UO4kKx35utEM5GZuXEence3qeMncCN44KYs1
+	 X/z06wk0Fi6wQ==
+From: Mark Brown <broonie@kernel.org>
+To: Yuwei Chen <2522445001@qq.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Garlic Tseng <garlic.tseng@mediatek.com>, linux-sound@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, stable@vger.kernel.org
+In-Reply-To: <tencent_55867AD52D9B24FAAC80724D9756142A8506@qq.com>
+References: <tencent_55867AD52D9B24FAAC80724D9756142A8506@qq.com>
+Subject: Re: [PATCH] ASoC: mediatek: mt2701-cs42448: fix device node leak
+ in probe
+Message-Id: <179675261367.6344.5167220191796210821.b4-ty@b4>
+Date: Tue, 08 Dec 2026 17:56:53 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_034933_717787_366447CC 
-X-CRM114-Status: GOOD (  12.67  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1138; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=y+9PQ/+b13Tw1RNQpoJSd8D5y9zwKNwJa75m1gwCCno=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlHQ7Wnj3S8zhLUn/5kXTtdwt4t6eWGIiebvln8aWLf
+ Y2649ktHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjIITdGhumvG9/7lkzVzWgx
+ j9TqzWia9igxbvX5Igl9hvk3CmZdL2FkeJTv+kxB8PYLrntJuXImwTtrt7zy45jTMWHNmh0/2F8
+ w8AMA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,53 +79,43 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
+	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Krzysztof,
+On Mon, 30 Nov 2026 14:30:45 +0800, Yuwei Chen wrote:
+> ASoC: mediatek: mt2701-cs42448: fix device node leak in probe
 
-Le lundi 07 d=C3=A9cembre 2026 =C3=A0 04:48 +0100, Krzysztof Kozlowski a =
-=C3=A9crit=C2=A0:
-> On Thu, Dec 03, 2026 at 05:13:13PM +0100, Paul Cercueil wrote:
-> > From: George Cherian <gcherian@marvell.com>
-> >=20
-> > Marvell Message Handling Unit is a mailbox controller present in
-> > Marvell OcteonTx and OcteonTX2 SoC family.
-> >=20
-> > Signed-off-by: George Cherian <gcherian@marvell.com>
-> > Co-developed-by: Sujeet Baranwal <sbaranwal@marvell.com>
-> > Signed-off-by: Sujeet Baranwal <sbaranwal@marvell.com>
-> > Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
-> > ---
-> >=20
-> > v6: Make OcteonTX2/CN10K fall back to OcteonTX
-> >=20
->=20
-> Binding looks fine in general, however Sashiko has valid comments.
+Applied to
 
-Sashiko complains (among other things) that I don't have the device_type =
-=3D "pci"
-property. If I add it, then I also need to add a compatible string based on=
- the
-PCI vendor/product ID, or the dtbs/binding check will fail.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-In that case should I use the PCI ID compatible string as the base string l=
-ike
-this?
+Thanks!
 
-properties:
-  compatible:
-    items:
-      - enum:
-          - marvell,octeontx-mhu
-          - marvell,octeontx2-mhu
-          - marvell,cn10-mhu
-      - const: pci177d,a067
+[1/1] ASoC: mediatek: mt2701-cs42448: fix device node leak in probe
+      https://git.kernel.org/broonie/sound/c/2595e92913b0
 
-Cheers,
--Paul
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
 
