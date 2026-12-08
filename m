@@ -2,67 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95AE4606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 10:16:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF1CA606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 10:17:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bH3qmDPX;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=9YIEYkm4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kyiMBdig;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=z8Ht4Rvj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:Message-ID:Date:References:In-Reply-To:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=PWjm1aTaZy+ryK4x2cwRQ7SWrBU7ECUvhbCprTXAEGs=; b=bH3qmDPX3w7x8A
-	c+VSBODvWh18mN3M6UsgfBl7Hv6KkYuIwQxqpQFQ68OdLb7lX5NG7ABn5FV0669OYE7kaHlnew4Yj
-	Sb7VdOf6pelXk7d87x3+LE5+kPHBkAgHy84T9Kz3CrpqmxlYE9Zix6gPInIeHX6KV39hCdDqL8RYa
-	pdG7LEdpEQOtfsn3wKGDx3uaaPDG9uIJ4y2KQRwyaauvM4GC8aJSP9Ujw6VQPvZGDFyjen1Q2jWe5
-	mtC2o4rtE7D5IIZe4ZCIXDDMNZyt2fNONO0ZPNjsTrJipljBfs5Ln39VR96lNKFNIVWBDSesLZIe0
-	UzNBpPse6d44YlRcEh8g==;
+	List-Owner; bh=dYS0NBTdG3v8kM1eDOaRfLVwtJJySUCnOKE1ia/YmSw=; b=kyiMBdigAQIKr0
+	lT4SNqdWLsJo+sZCApc6bkwFyBqT+sVhkHeeQs+X2Qs5ntsi9RpWEmNtlCRaT1RYEA3DbhanNMFwU
+	oiOBpx6KrwJuNvlY4xa0VDO0W7WOhmuVPsDP6+8b3sOVyzRspKjmhrnBeQbeUUz6b1eZgOP1wKT3x
+	InhyhOgWgGpuRSPnIjTSAXs3jKTBH/pV78Sz0E7YnUfKKedXyEjEo/1gZFGcpXtedx4G/voOkXVVe
+	zGw5tYQBZ/VD2mZKB3J0PzMhHOswptXkLo0/10yHFJIizGd99rjrmw/64SglJW9ft+tyXaYFqO03b
+	uSxTIlbeAVIxS5S9RAXg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xasFL-00000008k1n-22sG;
-	Tue, 08 Dec 2026 10:16:34 +0000
-Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
+	id 1xasFy-00000008kAA-3Usd;
+	Tue, 08 Dec 2026 10:17:10 +0000
+Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xasFG-00000008k0K-2Mpq
+	id 1xasFo-00000008k70-116w
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 10:16:30 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=PWjm1aTaZy+ryK4x2cwRQ7SWrBU7ECUvhbCprTXAEGs=; t=1796724986; x=1797934586; 
-	b=9YIEYkm4/S/Wa3562NjIqBiUxOYHlnf/oKuNRjSrfJuDAiSbc5sCZmt9gfv2DxW19RoW//bJXur
-	hwx9SdLCmk8zz4wrGJdI3iAsZa+yJ/iidDzMH8xUK1VaNvwzv7e6fYVPdlcyxcg2dQVO7Kk1Oiccf
-	Tc62FmIZWl1rTBS7FZ3wxbHyv2+mfHU2X25lmj8yatDjLAblRW9afAYWY3GB73nyarnIdHS3WGmxt
-	3ARo6LEledvbHD1e0tY2DF0p3dzxPh6Pup8c0kaOFS2mm4BLjn9QbXbvoBXfRuBVg6irP7IAL2ZFl
-	seDcd+VCCBpr/n4/4HdtC7mz4nuyNAO/wnUw==;
-Date: Tue, 8 Dec 2026 11:15:58 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Russell King <linux@armlinux.org.uk>, Frank Li <Frank.Li@nxp.com>,
- Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team
- <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-arm-kernel@lists.infradead.org,
- imx@lists.linux.dev, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux@yoavmoshe.com
-Subject: Re: [PATCH v2 2/3] timer-imx-gpt: Allow 32K clock to be used as a
- clock source
-Message-ID: <20261208111558.76b93876@kemnade.info>
-In-Reply-To: <awhkwx0O9MPwJxdt@SMW015318>
-References: <20261126-imx6-idlestop-v2-0-c6987e7a392f@kemnade.info>
-	<20261126-imx6-idlestop-v2-2-c6987e7a392f@kemnade.info>
-	<awhkwx0O9MPwJxdt@SMW015318>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	Tue, 08 Dec 2026 10:17:09 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id D23E9C08C93;
+	Tue,  8 Dec 2026 10:17:10 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 4513660259;
+	Tue,  8 Dec 2026 10:16:57 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3F01A11EA0BDD;
+	Tue, 08 Dec 2026 11:16:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796725016; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=dYS0NBTdG3v8kM1eDOaRfLVwtJJySUCnOKE1ia/YmSw=;
+	b=z8Ht4RvjLfT6LaV9CgzKlGjNfJAlNz5kjeanoFiDsGJjYQ/azU4IrXSRRV9ffq/ZhAn2tI
+	WgjmQvkaTNF1E7JJfII2ym+9Fq0YxhTzDm/+TBxMWJjhKobhZgt+lxB6BEwJzsPAq/z37c
+	2DG75YJSahEAaOM6oDPYASuuKAXthQGgd1FZqbEWtw7njC7iOREDF3oriiYSsFcT8h+fZK
+	giMfKytfARhPO4w1J275PInNxXrhiTuVcCEK4JNAwyKU7tNVk5UBzA7+sdwjufdOF2beah
+	76fDFwJFY6176tjCWH+v33ZMw0Tw8IEa6bxGFbMmPcYFVq0iwEV82AV40QYeYg==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
+ <vigneshr@ti.com>,  Jacky Huang <ychuang3@nuvoton.com>,  Shan-Chun Hung
+ <schung@nuvoton.com>,  Kees Cook <kees+treewide@kernel.org>,  Hui-Ping
+ Chen <hpchen0nvt@gmail.com>,  linux-mtd@lists.infradead.org,
+  linux-arm-kernel@lists.infradead.org,  linux-kernel@vger.kernel.org,
+  stable@vger.kernel.org
+Subject: Re: [PATCH 10/10] mtd: rawnand: nuvoton: Store subpage buffer per
+ NAND chip
+In-Reply-To: <20261207133948.3527519-11-lee@kernel.org> (Lee Jones's message
+	of "Mon, 7 Dec 2026 13:39:03 +0000")
+References: <20261207133948.3527519-1-lee@kernel.org>
+	<20261207133948.3527519-11-lee@kernel.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Tue, 08 Dec 2026 11:16:51 +0100
+Message-ID: <87a4mg84bw.fsf@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_021628_772182_D70605D6 
-X-CRM114-Status: GOOD (  18.25  )
+X-CRM114-CacheID: sfid-20261208_021704_610964_BB767C82 
+X-CRM114-Status: GOOD (  11.15  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -74,64 +81,37 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 26 Nov 2026 10:56:35 -0600
-Frank Li <Frank.li@oss.nxp.com> wrote:
+Hi Lee,
 
-> On Thu, Nov 26, 2026 at 12:00:55PM +0100, Andreas Kemnade wrote:
-> > To avoid depending on PLL infrastructure for timekeeping, prepare for
-> > using the 32K clock by configuring the clock source accordingly.
-> >
-> > Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
-> > ---
-> >  drivers/clocksource/timer-imx-gpt.c | 17 ++++++++++++-----
-> >  1 file changed, 12 insertions(+), 5 deletions(-)
-> >
-> > diff --git a/drivers/clocksource/timer-imx-gpt.c b/drivers/clocksource/timer-imx-gpt.c
-> > index 8335bd7f8c6ce..85fd36fe1c760 100644
-> > --- a/drivers/clocksource/timer-imx-gpt.c
-> > +++ b/drivers/clocksource/timer-imx-gpt.c
-> > @@ -50,8 +50,10 @@ enum imx_gpt_type {
-> >
-> >  /* MX31, MX35, MX25, MX5, MX6 */
-> >  #define V2_TCTL_WAITEN		(1 << 3) /* Wait enable mode */
-> > +#define V2_TCTL_STOPEN		(1 << 5) /* Stop enable mode */
-> >  #define V2_TCTL_CLK_IPG		(1 << 6)
-> >  #define V2_TCTL_CLK_PER		(2 << 6)
-> > +#define V2_TCTL_CLK_32K		(4 << 6)
-> >  #define V2_TCTL_CLK_OSC_DIV8	(5 << 6)
-> >  #define V2_TCTL_FRR		(1 << 9)
-> >  #define V2_TCTL_24MEN		(1 << 10)
-> > @@ -271,6 +273,7 @@ static irqreturn_t mxc_timer_interrupt(int irq, void *dev_id)
-> >  static int __init mxc_clockevent_init(struct imx_timer *imxtm)
-> >  {
-> >  	struct clock_event_device *ced = &imxtm->ced;
-> > +	unsigned long rate = clk_get_rate(imxtm->clk_per);
-> >
-> >  	ced->name = "mxc_timer1";
-> >  	ced->features = CLOCK_EVT_FEAT_ONESHOT | CLOCK_EVT_FEAT_DYNIRQ;
-> > @@ -281,8 +284,7 @@ static int __init mxc_clockevent_init(struct imx_timer *imxtm)
-> >  	ced->rating = 200;
-> >  	ced->cpumask = cpumask_of(0);
-> >  	ced->irq = imxtm->irq;
-> > -	clockevents_config_and_register(ced, clk_get_rate(imxtm->clk_per),
-> > -					0xff, 0xfffffffe);
-> > +	clockevents_config_and_register(ced, rate, rate == 32768 ? 3 : 0xff, 0xfffffffe);  
-> 
-> Check 32768 is not good enough, in case board use 32000 osc. Add optional
-> clock osc? Or check clk_per is NULL?  OSC clk should always existing.
-> 
-set GPT_CR to 0x768. led triggered by timer stops blinking upon
-entering that new deep idle. I will first send a verison using both 32000
-and 1<<15. Probably this DIV8 thing here also needs some brush.
+On 07/12/2026 at 13:39:03 GMT, Lee Jones <lee@kernel.org> wrote:
 
-Regards,
-Andreas
+> ma35_nand_hwecc_init() allocates a page buffer sized for each chip's
+> mtd->writesize and stores it in the single controller-wide nand->buffer
+> pointer.  When multiple chips with different page sizes are attached,
+> the later allocation overwrites nand->buffer, causing subpage writes on
+> a larger-page chip to overflow the smaller buffer.
+>
+> Move the buffer pointer from struct ma35_nand_info to struct
+> ma35_nand_chip so each attached chip owns its own writesize buffer.
+>
+> Fixes: 5abb5d414d55 ("mtd: rawnand: nuvoton: add new driver for the Nuvot=
+on MA35 SoC")
+> Closes: https://sashiko.dev/#/bug/linux-b893bc37-348b-47ad-9a7e-400a372c6=
+968
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+
+May I suggest keeping a single driver buffer (because only one can be
+used at a time) and reallocating it during ->attach() if the chip
+geometry is bigger? This would save a few kiB of RAM.
+
+Thanks,
+Miqu=C3=A8l
 
