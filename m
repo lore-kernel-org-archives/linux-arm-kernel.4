@@ -2,107 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6627960A2616
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 15:34:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6626F606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 15:36:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ebU0mZjs;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Zq+oMJcB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aR+ivb0N;
+	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=m5ut0YnS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
-	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/FFvcbrrNwFDplEoDpS8z7Aiq5ExO7OPIDP01VMz+Sw=; b=ebU0mZjsk6ZjOQl3vHqLMpyNDP
-	BrHgcGXtAEstSi/OInJdmHSs5ofElGrSCYOuEjg5dj4VPOgSCy0hgctgUCddwzw9vUuE2CRzNBbWu
-	djvfMx/KknfugShBZJVCRvkb4WFcMxQixQ0S0KQP3BxxkwfvicBvUYx8SScTbUWS0Ht27+rhoY85c
-	1FwZimgPMUBYgh+cbjKBNNojD41Lzs37Xtn/G5KFXqkwDULzXLVvDeHzMl+TmHPYc33IZMeN9YNT1
-	pO5ic0S4S163OWqs92VaH0GhSPXUWN7y8LUg9G1oKwgjY+yBzz0cmrNXg4Q+BLxhJ6XAae5phHUiJ
-	Ub1W2J8A==;
+	bh=xNcpJNHLNNlB3lou7HZd1w5d3Ui27qyqCh4xI/jn56M=; b=aR+ivb0N0XmMMSUPczR74iSk9O
+	eLIdOeDqC6Dg3+VBqS5XXprui7Mph7+oZi1/wq+fxBXukz+3BIuxVXH0Q7t4al3PkaMKjyLrxbmXg
+	dmSLhiAUCB5ZsGrMCGhiOo1vLe02QvhJwv7AZPLl/A/mGl9BXTBJSrdIgx7ABa8PdX7VMrs8LSJid
+	io4C4u500FcDeEcA8LsnZQQ/hQci4afj0mtytfnnGqDHo4IULqvZRofjHIYqGcjcdn0gYWzfnud9o
+	DrvhiFpA/CJALgqApyuKsKIH/iOZhSvzF31/JYqOBxWR8S/LisF2PJ7w04XATrGAVsITHlBwIa97j
+	oy3os/rQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaxCx-00000009R0e-1uGA;
-	Tue, 08 Dec 2026 15:34:24 +0000
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
+	id 1xaxEt-00000009RPl-11PM;
+	Tue, 08 Dec 2026 15:36:23 +0000
+Received: from mail-pi2-x08.google.com ([2607:f8b0:4864:3a::8])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaxCq-00000009QzD-0e3M
+	id 1xaxEp-00000009ROc-2Qhz
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 15:34:21 +0000
-Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso54430865e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 07:34:15 -0800 (PST)
+	Tue, 08 Dec 2026 15:36:21 +0000
+Received: by mail-pi2-x08.google.com with SMTP id 41be03b00d2f7-ce15b1436b3so200248a12.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 07:36:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796744054; x=1797348854; darn=lists.infradead.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=/FFvcbrrNwFDplEoDpS8z7Aiq5ExO7OPIDP01VMz+Sw=;
-        b=Zq+oMJcBIrzCcilp1Bx0v3DFAXqUe/DNnv6Gl0YqMQnD3FyxvCbg02tZlUWGhx4htI
-         flPrEK5FE4Ii8oMmHiSvfd8LjRHqJV2Ij86vhxDfZo2V/fDCLZl+0tySguSelfUv9MJ/
-         tReJlrYf8G9zKFT6ID/Q0W+a69gQDKPnjZf3yogjJXsOPCL1D6eK+2hFCGWlLk1b+phq
-         DsDEbIPMvFUEQFflYPUHDjZakKTkCrnmv8mU7bLGOHcqQ6hdRJFuuqFc2acneJk+eWHY
-         wgijQsCcglC6dFisbHOU/ZaY0LaXs8zkyxgElgpTxQGz1qsr8KLpVpZofXoC9mEfnuyH
-         TXLA==
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796744178; x=1797348978; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xNcpJNHLNNlB3lou7HZd1w5d3Ui27qyqCh4xI/jn56M=;
+        b=m5ut0YnSdso7KNfG3EkUyXFeZJfNRszobWPp80xZAIiWCSMAr0FG+9JThSA9aPOKq3
+         +rfyL6Xi4fnpWcOZKZxNKzfay6ALi1NXcbZKgOdRJgeBXx5tmgQvhXmI4OiBR4/446Wr
+         8L8UadBbOAQ1n8h2BH4asAy8YrZN284gCY/Is9WKbsPKKMaMa0mVMn9DL5OuoEuGcaN4
+         3Xia66UgeVlNdSZjQUj4N4MPM0zipG/xEkUBtEtstbcNAECtdL3ovdeNvZwjIREORdOW
+         AC8IMakQprMcAIxr9p/3Big3jZG+ep14D1y0glYLiCQL3QjLpMkjBIoVgWd94s1J0rUe
+         BHAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796744054; x=1797348854;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/FFvcbrrNwFDplEoDpS8z7Aiq5ExO7OPIDP01VMz+Sw=;
-        b=EYgX9daNLhhtEtXg49a6U6PelyWXol5nQpvl8aA3rrKpk1puOl7w9o4rMrGl1495hk
-         kfohl9PP+gUDvZXnqTNFWvGLDD98JGJK8HkUXoidme5SoJ4N3CRDcoYlNRqFpnQgkpfR
-         ABhPhhB0OoW60l17BXv7ZMtoW2Yy86JGU09/fwO1kVCYyUXNe41k/CRmQqiwkRIKHL04
-         qZgilPFaGFqAaPWhS7/N6Ir7OBM1yGDdKVrJ1MCCOkAX0yoBMzClVPbxWIvrVPqKHlRb
-         t0Tc0O5TRlW8yudu0hen9J3Cz4OQzti10FpSiVn8LAdx4ZzBe2pN3e5JjIIynBAzbSPP
-         xaJA==
-X-Forwarded-Encrypted: i=1; AL+hErGgv41oFkyw+za+CIZ8OTT51GOQnZimHT9ewC/5zzDj42qpsCNNqFaQjELk5wFG/WxsJakIJon+Lmk0xe92/qva@lists.infradead.org
-X-Gm-Message-State: APuU4Z9QSujMJfX1IczaW0+pVzeaY4pJDxBZwPQfI9WLWQX01cQFxAZw
-	WrTrSl59IQPWUQA13pNCsPyF8VbeUgjAAHaCZMZRLKUWCQ6/nMqVn5xEy0HTSa7LlvA=
-X-Gm-Gg: AZFdTZe3bRpeLHY37Uw4emqZiUdklrGbhzzFIkvzkR98G2oleKLzCv3MjRx7QM9wyme
-	SbY5JDOzOfGxw6HroC+lIyHZMf/Gbpr4VNZhqKizqqJT32mMk7L/mETcH88kz+RLJlQgLiTDGwJ
-	9s4/qbYXdqlyEqYXiQ6DsSj2aEyEUw/lgK0ZZMMiVSPwEjXLdYECExayokpDF9LyPxP0+b6X7GZ
-	sY/xgs9FANw9huM4ms5UKCwYuGNejDqV/Bpkr1hZfGcHVGU+aOcftBgiJZRKuNTL0aBFfa0E2hS
-	wv1LB6n8zNtelUZIy8yBJYi/rz5cHmPQeAWMdjXrvn5yug9u6If/4HaFQopMsNMj3gD2mcSEPwQ
-	OrXpGyBCaRvLx4zSMdQ7RvXvr3taedEHVwHEpcR6INg1swGHifyUPYkoMg9EMXrk//L1BMVHu7c
-	NBLn8rv63hdZZCxRFAVL3WLv9KvuCiCO+o72frEXmA5X5rA1A7hz0VwzHhu9JdnRLHNPoLPOKGQ
-	i4pTfmelnInVDVzZWrpQbOxBMlHyucx2jZCeSKrTtScqcuIHg09Zk+xiV9vVySv5gqsZL1Wruq3
-	Lzb4NWNg1g/ZZu7X1cCdN803Wt2LsiYpV6osy9uzZbZ+R6NW2+OvpXY=
-X-Received: by 2002:a05:600c:4f0f:b0:4bc:dc5:2d53 with SMTP id 5b1f17b1804b1-4bc0dc52dabmr18964355e9.13.1796744054211;
-        Tue, 08 Dec 2026 07:34:14 -0800 (PST)
-Received: from draszik.lan ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06ba19desm66819485e9.3.2026.12.08.07.34.12
+        d=1e100.net; s=20260707; t=1796744178; x=1797348978;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xNcpJNHLNNlB3lou7HZd1w5d3Ui27qyqCh4xI/jn56M=;
+        b=ILIIlRiE2gx3sps0RHtC2Um7OJ0voQ9NfIKVFX/r+Tous/aq8Mxs3GZCAmYzRHpIrp
+         FZLEhNovUwb+YQxDQs1TWj88ILF3xxhj4Pj8LUTsW2xaN4O5Ss+VHj93uPjLp+BVvH9f
+         5KdLa+NvcOXVbmGVYr8M+HOY8Q7zG34XIIo6oh5I9NRFfWXumqHmiqD9DUTvxjyilAid
+         G1L/ZZJ15pNvf8VQbpnuICcoBYPCNonta8f5Ur3zBjgkBri52RWDV5FAV7lI8g07C/F7
+         41AC0PvGF9x9mjdfm2XzrnEQdU77YBwZhYD/nKtIIcNW4FvEhy3BRR9frmG4HwYKQL8f
+         MMaA==
+X-Forwarded-Encrypted: i=1; AL+hErH4AeSMANYLo78kgEM1CJJap31O/l15gUzFzChxvoaYFep8Kl2x9YArB8Bz3Sy0n8QKZ8k/nc5p9yLx89n939nD@lists.infradead.org
+X-Gm-Message-State: APuU4Z9Zi/L7OELBttPT8AoyGJkwT8m7qg2TfkPyF8CFuF9mXjSpFf9x
+	tQ939NHCLZyqREkdmpc9ls5EpxsA7GwwkuPaiT6LhHW2GEI9TJTZufma3ItGcUTBuw==
+X-Gm-Gg: AZFdTZc3TLkKenROq26lKKQZnFZx4bigXOdIzATGUPf7IwpqKbs+wBQbSmumb5PPLaq
+	/W33XgneDaMKpU48FLE+yXSBCu2FEtmOkHGqUmyPK+AbINsntkJQdqdJHA/5QDlbWdgncrfVd4P
+	dQmOT6XAoHv5wgIsDpmDMMEbynVuQXe8fXJQZ+PVAXhhOrsAlC7A1hNXXEz8OyluDn/xMP8vI7S
+	mrPYmhV2F6v4WyWSH1avFZ0+iVr7BkeoGmPpM2EpPQ3EY0vGAwcY3XnpWaUhxKe9FkWIb3SCq01
+	XitBPFzwmiEFnObuRElqRAXDtC3fZMINguWZaayvkLpI7KPUwmMow9X6vCEZA/hhBd3ekGIdprD
+	tzXbv/mDA//TQHjYpYKvafRgLf5pCQPriM6fzH2St0P4/w6urM80mFm7YVTxP9iS9Aet4tC9Qh9
+	t5Vak5xShY2RIU2ZdE3MMusqTF1AAgqMAnBkRpR7PchE2yQ9LgVJwkaM21PNWDEx4O3jhRyhl3w
+	GNYEWw3QEamCrtI5bUliUyrYGD5fRIMiqDMbhWy4E5sG4gIENLP097hg647xp/2XrRdDh+TkkRa
+	gVV8AEOtUuRnOKHzvjfwH2J7+Irgd9q+JS1PRf4yK7NZbDUqPoZQ2EhBso4YWSTuFirXTTK8vBs
+	qra/0lRpEKN4pk/5W+Es=
+X-Received: by 2002:a05:6a00:e15:b0:8a3:23c1:c0e3 with SMTP id d2e1a72fcca58-8de2f38d09dmr12286049b3a.59.1796744178081;
+        Tue, 08 Dec 2026 07:36:18 -0800 (PST)
+Received: from cantal.lan ([58.136.231.126])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e00458ce9esm5393874b3a.56.2026.12.08.07.36.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 07:34:13 -0800 (PST)
-Message-ID: <757e94397b394e69b12c3e541fa9e3d47dcbe427.camel@linaro.org>
-Subject: Re: [PATCH v3 5/7] thermal/drivers/samsung: acpm-tmu: fix IRQ storm
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: Alexey Klimov <alexey.klimov@linaro.org>, Tudor Ambarus	
- <tudor.ambarus@linaro.org>, Krzysztof Kozlowski <krzk@kernel.org>, Peter
- Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
- Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, "Rafael J. Wysocki"
- <rafael@kernel.org>, Daniel Lezcano	 <daniel.lezcano@kernel.org>, Zhang Rui
- <rui.zhang@intel.com>, Lukasz Luba	 <lukasz.luba@arm.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>, 
-	linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Tue, 08 Dec 2026 15:34:38 +0000
-In-Reply-To: <DNEQHF7AJ4YJ.33UJRY0P7MJON@linaro.org>
-References: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
-	 <20261207-b4-acpm-tmu-irq-storm-v3-5-cf7a288d17cb@linaro.org>
-	 <DNEQHF7AJ4YJ.33UJRY0P7MJON@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9+build1 
+        Tue, 08 Dec 2026 07:36:17 -0800 (PST)
+From: James Clark <jjc@jclark.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Richard Cochran <richardcochran@gmail.com>
+Cc: Zxyan Zhu <zxyan0222@gmail.com>,
+	Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>,
+	Rohan G Thomas <rohan.g.thomas@altera.com>,
+	netdev@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH net-next 0/3] net: stmmac: xgmac: deliver external timestamp events
+Date: Tue,  8 Dec 2026 22:36:09 +0700
+Message-ID: <cover.1796744156.git.jjc@jclark.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_073416_407319_CD481FD5 
-X-CRM114-Status: GOOD (  23.09  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261208_073619_975661_9F7CCD81 
+X-CRM114-Status: GOOD (  14.68  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,149 +110,76 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Alexey,
+On an XGMAC core, external timestamp events are not delivered after
+being enabled with the PTP_EXTTS_REQUEST ioctl. There are two causes.
+The interrupt handler reads the timestamp status register at the GMAC4
+address, and the timestamp interrupt is never enabled. Patch 1 fixes
+the first, and patch 3 fixes the second.
 
-Thanks for the review!
+But a local Sashiko review of the fix for the second revealed a further
+problem, which was confirmed by testing. With patches 1 and 3 alone,
+with ptp4l transmitting and an external timestamping channel enabled,
+the XGMAC timestamp interrupt fired continuously, a CPU stalled for
+about 20 seconds, and the TX watchdog reset the adapter. This is
+because a TX timestamp waiting in the MAC holds the interrupt asserted
+until it is read. So patch 2 makes the interrupt handler collect TX
+timestamps and hold them for the TX path.
 
-On Mon, 2026-12-07 at 19:05 +0000, Alexey Klimov wrote:
-> On Mon Dec 7, 2026 at 4:53 PM GMT, Andr=C3=A9 Draszik wrote:
->=20
+This is joint work with Zxyan Zhu. This patch fixes the critical bugs
+that completely prevent external timestamping from working on XGMAC; it
+replaces patch 3/3 of his v10 series:
 
-> > 2. All three GS101 CPU sensor groups consist of several probes (5, 2
-> >    and 2). In 3315 logged ACPM_TMU_READ_TEMP replies,
->
-> >    the firmware always returned the maximum across the group's probes,
->
-> How did you find this information? Is it from ACPM spec?
-> Just wondering.
+https://lore.kernel.org/netdev/20261109134506.2794160-1-zxyan0222@gmail.com/
 
-I observed by dumping the raw 16-byte ACPM_TMU_READ_TEMP replies
-on Pixel 6, not from a spec.
+The other two patches in his v10 series fix other less critical bugs,
+and these patches will be sent separately. In this series, patch 1 is
+based on patch 1/2 in his v4 series; patch 2 is new; and patch 3 is
+similar to part of his v10 3/3.
 
-In struct acpm_tmu_rx (drivers/firmware/samsung/exynos-acpm-tmu.c),
-byte 7 (rx.temp) is the reported zone temperature in =C2=B0C and
-rx.data[0..6] (starting at byte 9) carry the individual probe
-temperatures in =C2=B0C (as printed by the downstream driver's debug
-trace in exynos_acpm_tmu_set_read_temp()).
+Tested by Zxyan Zhu on a non-Agilex DWXGMAC2 board. Tested by me on a
+Terasic DE25-Nano; this board needs an FPGA design that connects a
+header pin to the EMAC's auxiliary snapshot trigger input, and a patch
+that makes dwmac-socfpga take that input from the FPGA instead of from
+an HPS pin:
 
-Across 3315 unique replies logged on Pixel 6, the probes differed in
-3220 of them and rx.temp matched max(rx.data[0..n-1]) in all 3315
-(for example, on the 5-probe big cluster: rx.temp=3D76 with
-rx.data[0..4]=3D[60, 70, 71, 74, 76]).
+https://lore.kernel.org/netdev/cover.1796460469.git.jjc@jclark.com/
 
-I will clarify this in the commit message for v4.
+A suitable FPGA design is at:
 
-> > Both Cortex-X1 cores loaded for 8 s:
-> >=20
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 step_wise=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 power_allocator
-> > =C2=A0 before=C2=A0 22-37=C2=A0 99-100 =C2=B0C=C2=A0 1.14-1.18=C2=A0 31=
-2-1471 83-84 =C2=B0C 0.51-0.69
-> > =C2=A0 after=C2=A0=C2=A0 85-232 101-102 =C2=B0C 0.87-1.10=C2=A0 28=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 82-83 =C2=B0C 0.50-0.51
->=20
-> This is confusing. The first column should show number of IRQs and commit
-> title says "fix IRQ storm". The "after" line shows higher number of IRQs,
-> so does it make situation worse than "IRQ storm"?
->=20
-> Apart from that, it seems that "after" line has higher or the same
-> temperatures and worse throughput. The 0.87 vs 1.18 and for
-> the power_allocator it is 0.50 vs 0.69 -- quite huge loss of
-> throughput.
-> Therefore, the patch more bad things rather that "good" things?
-> At least all of that is confusing, please clarify. Maybe there is some
-> unclear trade-off somewhere.
+https://github.com/jclark/de25-nano-debian
 
-Right, looking at that table in isolation is confusing, and for v4 I've
-swapped the order of the two driver patches. Both governors behave
-differently here:
+I used an LLM coding assistant to help prepare these patches.
 
-- power_allocator: this patch stops the storm, dropping IRQs from
-  312-1471 down to 28 in 8 s (IRQ-thread CPU time 112-695 ms -> 16 ms,
-  kworker CPU time 82-304 ms -> 42-43 ms).
+James Clark (2):
+  net: stmmac: xgmac: collect TX timestamps in the timestamp interrupt
+    handler
+  net: stmmac: xgmac: enable the timestamp interrupt for external
+    timestamps
 
-  These intermediate runs are on the un-tuned DT (250 ms polling, no
-  sustainable-power), so power_allocator throttles the big cluster hard
-  (851-984 MHz) whenever the zone crosses the 80 =C2=B0C switch-on trip.
-  The 0.69 M iter/s "before" outlier happened because the 1471 falling
-  interrupts kept unthrottling cpucl2 back to 2802 MHz immediately
-  between 250 ms poll ticks (2.78 s at 2802 MHz in the 1471-IRQ run,
-  1.37 s in the 312-IRQ run, vs 0.44-0.55 s once parked). With patch 2
-  adding sustainable-power and 10 ms polling, power_allocator settles at
-  4-6 IRQs and 1.03-1.14 M iter/s.
+Zxyan Zhu (1):
+  net: stmmac: xgmac: read the timestamp status register at the XGMAC
+    address
 
-- step_wise: as Sashiko also pointed out, applying this patch *without*
-  "add .get_trend()" genuinely regresses step_wise. With 250 ms polling
-  and the default two-sample trend, stopping the sub-poll IRQ chatter
-  removes the extra samples step_wise was accidentally relying on, so it
-  overshoots into the 100 =C2=B0C slot-7 hot trip. There, the hardware-forc=
-ed
-  BIT(8) interrupts fire (85-232 in 8 s) and hardware throttling cuts
-  throughput from 1.14-1.18 to 0.87-1.10 M iter/s.
+ drivers/net/ethernet/stmicro/stmmac/common.h  |  10 ++
+ .../ethernet/stmicro/stmmac/dwxgmac2_core.c   | 111 +++++++++++++++++-
+ drivers/net/ethernet/stmicro/stmmac/hwif.c    |   6 +-
+ drivers/net/ethernet/stmicro/stmmac/hwif.h    |   5 +-
+ .../ethernet/stmicro/stmmac/stmmac_hwtstamp.c |  12 ++
+ .../net/ethernet/stmicro/stmmac/stmmac_main.c |   4 +-
+ .../net/ethernet/stmicro/stmmac/stmmac_ptp.c  |  11 +-
+ .../net/ethernet/stmicro/stmmac/stmmac_ptp.h  |   2 +
+ 8 files changed, 148 insertions(+), 13 deletions(-)
 
-Putting the v3 split measurements (patches 4, 5 and 7 from the same
-250 ms boot) alongside the v3 cover letter's "patches 1-7" row shows
-the full picture (columns are TMU interrupts, peak big-cluster
-temperature and busy-loop throughput in M iter/s):
 
-Both Cortex-X1 cores loaded for 8 s:
+base-commit: 05827910a89999b962ed9ac21026b881b3f11c24
+-- 
+2.56.1
 
-                step_wise                    power_allocator
-  patch 4       22-37  99-100 =C2=B0C  1.14-1.18  312-1471 83-84 =C2=B0C 0.=
-51-0.69
-  + patch 5     85-232 101-102 =C2=B0C 0.87-1.10  28       82-83 =C2=B0C 0.=
-50-0.51
-  + patch 7     4-6    98-100 =C2=B0C  1.03-1.06  28       83-85 =C2=B0C 0.=
-46-0.49
-  patches 1-7*  3-4    93-95 =C2=B0C   1.08-1.18  4-6      89-91 =C2=B0C 1.=
-03-1.14
-
-All eight cores loaded for 60 s, step_wise:
-
-  patch 4       (not collected in that run; see baseline aborts below)
-  + patch 5     3700-4450 104-105 =C2=B0C 0.64-0.66
-  + patch 7     9-95      100-101 =C2=B0C 0.72-0.77
-  patches 1-7*  5         91-93 =C2=B0C   0.70-0.79
-
-* Ranges from the v3 cover letter tables (next-20261123, 10 ms polling
-  and sustainable-power). On next-20261202 the full v3 series gave:
-  - dual-X1 8 s: 3 / 93-94 =C2=B0C / 1.13-1.19 (step_wise) and
-                 4-5 / 91 =C2=B0C / 1.02-1.03 (power_allocator)
-  - all-core 60 s: 5 / 92 =C2=B0C / 0.81 (step_wise) and
-                   5 / 91 =C2=B0C / 0.76 (power_allocator)
-
-In v4 I will reorder "thermal/drivers/samsung: acpm-tmu: add
-.get_trend()" before "fix IRQ storm" and mark it Cc: stable as well,
-so neither bisection nor a stable backport hits that step_wise
-regression, and refresh the single-boot before/after tables in the new
-patch order.
-
-> > All eight cores loaded for 60 s under step_wise,
-> > after: 3700-4450 interrupts, 104-105 =C2=B0C, 0.64-0.66 M iter/s.
->=20
-> And "before"?
-
-In the earlier baseline boots on the stock 105 =C2=B0C critical trip the
-tests can not run to completion because of overheating / emergency
-reboot. To avoid that, they abort at 101-102 =C2=B0C (after ~20 seconds
-at most):
-
-  boot 1  3372  101 =C2=B0C  0.82  (21.5 s)
-          69    101 =C2=B0C  0.94  (0.32 s warm retry)
-  boot 2  2030  101 =C2=B0C  0.87  (14.0 s)
-          147   102 =C2=B0C  0.87  (0.55 s warm retry)
-
-I will collect the full 60 s "before" cell on the 115 =C2=B0C critical trip
-for v4 and include it alongside the reordered patch tables.
-
-Best regards,
-Andr=C3=A9
 
