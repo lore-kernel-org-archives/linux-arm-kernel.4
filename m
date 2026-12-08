@@ -2,69 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9AF6606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 21:23:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48C89606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 21:27:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B+MLd3Oa;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9cMtXV2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JSRqcR2b;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XEI+lncy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=QQ4mmJPkvwGwNEXnb1tmkv1ueSMw8Aj3pdVHPTaVx8w=; b=B+MLd3OaXne5eU
-	o79dYQb1+NGlb9n0Kyid1ZX4mvemQuucC+qsqw5r3BCJx5p3+J+V52FgoQybxMe6agDdNeWT9ogUe
-	xnc2c91oO2A5mNJD8UtFnpFB0AulmIKgHEtoT26RdzgWwxNhyzh+mPoibw3jE4Vs0YJMgxyORWU0T
-	GkI9HKySH5QVyn6LAN5YJ8McIQXFC/eIc6zNaMB+qqmwlsCFX7E/fSb7JVq3BW+85aDl0Rk4vi52q
-	5bV5UCkWOAkgYQc1BzlgkTPlRZlW59MBJ6vc6t8ZBqpzghzEYLeggDNBff0Ei8mHIPJgEZKS0Y3uM
-	XwnkfDLPo5lVF1+0Mu+w==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Xfn+PWC+KRcPDJAoUiLLplRiNFGqHVM6EudUzYIBfG4=; b=JSRqcR2bMBJgy6THhdylSJA1nO
+	1ABRgS6GkGvQHLU3jTlleNJS1WlDYOo73Gl/FY6hprC83e2tbYYX/AIbKAzmmdLwAoUpaRR5+34OY
+	uAdNWxOFX0B1w/F/BQN1pqWxGXpoIVXTAL1g9tSIaLsA8Sy+wru1NJHpogyvqkWU2GavvuH704CjE
+	Jp6ZJQBpgPoQ/+IDp+2OdLdVYneCT12YjvcFza5VP0sMRDzZQpb+P9Nqc6G4JP2OkQabf9XDWvs/1
+	2zapUZuASiNMmJji9SfHaiZ0IfPP+XodJhlIPAcfAMqOXQNoSw2sMqztM9RQzo6BnfFSR6fLuP2QI
+	QlM117eA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb2eo-0000000APE1-09o8;
-	Tue, 08 Dec 2026 21:23:30 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xb2if-0000000APuO-0TXO;
+	Tue, 08 Dec 2026 21:27:31 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb2eX-0000000AP3x-1kOk
+	id 1xb2iZ-0000000APuA-40qL
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 21:23:16 +0000
+	Tue, 08 Dec 2026 21:27:26 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D8BAE62754;
-	Tue,  8 Dec 2026 21:23:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A1DD1F0092B;
-	Tue,  8 Dec 2026 21:23:11 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 59AB444D48;
+	Tue,  8 Dec 2026 21:27:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1DBE1F0092B;
+	Tue,  8 Dec 2026 21:27:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796764992;
-	bh=QQ4mmJPkvwGwNEXnb1tmkv1ueSMw8Aj3pdVHPTaVx8w=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E9cMtXV2NecygcYlozSmBTIRFJLVt7D0A5/E1lIv0KQnntcRZRzOrqloqLU1SL4tx
-	 UG4fYwLOK0RtF/hUBRIBdX/3W9DI6Py1aRyCDNEAc82Ic0EBCrZJ40DmCflfQlXR6y
-	 7nHBjhIkE/crgJ/zBPNpiZkBfHTMm9G24SalZ0OUq7bsKmrrf1QFm4z03hlv1Rv7Cy
-	 1ibD1U5ZuS8XKTYTYaJEfvf4LBJPsj2TS6zLNXW2ca8XKjsw3gol/hYKyh2i4e4Hk7
-	 GbIr68Cm9M1u+h8KsrSJbNnPlLFqim2LgNJWTMgsu/r7AF2NkXHswZc2CVQqIHydj3
-	 99zYonYNzYajQ==
-From: Song Liu <song@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	live-patching@vger.kernel.org
-Cc: rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mark.rutland@arm.com,
-	peterz@infradead.org,
-	ojeda@kernel.org,
-	david.laight.linux@gmail.com,
-	kernel-team@meta.com,
-	Song Liu <song@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v4 28/31] arm64: Make the stack unwinder helpers __always_inline
-Date: Tue,  8 Dec 2026 13:20:20 -0800
-Message-ID: <20261208212023.2149318-29-song@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
-References: <20261208212023.2149318-1-song@kernel.org>
+	s=k20260515; t=1796765243;
+	bh=Xfn+PWC+KRcPDJAoUiLLplRiNFGqHVM6EudUzYIBfG4=;
+	h=From:To:Cc:Subject:Date;
+	b=XEI+lncys7LL5iWPcY4QWtmaGlSXHO4wjFEKT5vtYqQ5Y9Y4o53UYd4XVzDHpDg8H
+	 4pETyf389JAOgSpt7TuE3F7vqff4upZd5ld4i0jNZ3yv3v1elmu0biXAGY2EG3W8Mg
+	 WHcrOzoSquuwvvOv+e0pNBdUvPzdaniEjHZ2DPPvoCtfQxAyPhrsSOyj1xITe4N5OM
+	 nekoTU0UWceDCqIfSbG3+4GrZokHoAk2Q8vauoHJVma1HT5C4AbvQycKvPRzVRI0WL
+	 W/6jt7YR/MIbYrSZUhpKEhjWIra9wk4gnpm9LY58dQ1W1pXRv4erBio5Nz+vvs/yYJ
+	 bPJ08qcbC1yXw==
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Conor Dooley <conor@kernel.org>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Steen Hegelund <Steen.Hegelund@microchip.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	UNGLinuxDriver@microchip.com
+Cc: linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org
+Subject: [PATCH] arm64: dts: microchip: sparx5: Fix spi-mux mux control
+Date: Tue,  8 Dec 2026 15:27:14 -0600
+Message-ID: <20261208212715.2577794-1-robh@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -86,180 +79,28 @@ X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 0fbcd8abf337 ("arm64: Prohibit instrumentation on
-arch_stack_walk()") made arch_stack_walk() noinstr, and made the inline
-functions it calls __always_inline, so that it cannot be instrumented:
-lockdep calls it through return_address(), and a kprobe on it crashed
-the kernel. The helpers in <asm/stacktrace.h> and
-<asm/stacktrace/common.h>, such as stackinfo_get_irq(), on_task_stack()
-and unwind_consume_stack(), are still plain inline functions. With
-clang, an arm64 defconfig build has out-of-line copies of several of
-them, called from arch_stack_walk(), arch_stack_walk_reliable() and
-arch_bpf_stack_walk(). The copies are untraced only because inline
-implies notrace.
+The "mux" provider for spi-mux mux-controls has 0 arg cells, so drop the
+erroneous 0 cell.
 
-Make these helpers __always_inline, which implies notrace, as the
-helpers in stacktrace.c already are. Do the same for
-unwind_find_stack(), a plain static function in the same header: if
-the compiler emits it out of line, it is traceable even today.
-
-Cc: Catalin Marinas <catalin.marinas@arm.com>
-Cc: Will Deacon <will@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Song Liu <song@kernel.org>
+Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
 ---
- arch/arm64/include/asm/stacktrace.h        | 18 ++++++++--------
- arch/arm64/include/asm/stacktrace/common.h | 24 +++++++++++-----------
- 2 files changed, 21 insertions(+), 21 deletions(-)
+ arch/arm64/boot/dts/microchip/sparx5_pcb125.dts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/arm64/include/asm/stacktrace.h b/arch/arm64/include/asm/stacktrace.h
-index 6d3280932bf5..571192b02b38 100644
---- a/arch/arm64/include/asm/stacktrace.h
-+++ b/arch/arm64/include/asm/stacktrace.h
-@@ -22,7 +22,7 @@ extern void dump_backtrace(struct pt_regs *regs, struct task_struct *tsk,
- 
- DECLARE_PER_CPU(unsigned long *, irq_stack_ptr);
- 
--static inline struct stack_info stackinfo_get_irq(void)
-+static __always_inline struct stack_info stackinfo_get_irq(void)
- {
- 	unsigned long low = (unsigned long)raw_cpu_read(irq_stack_ptr);
- 	unsigned long high = low + IRQ_STACK_SIZE;
-@@ -33,13 +33,13 @@ static inline struct stack_info stackinfo_get_irq(void)
+diff --git a/arch/arm64/boot/dts/microchip/sparx5_pcb125.dts b/arch/arm64/boot/dts/microchip/sparx5_pcb125.dts
+index dbf8c1d48a02..7919b41b020a 100644
+--- a/arch/arm64/boot/dts/microchip/sparx5_pcb125.dts
++++ b/arch/arm64/boot/dts/microchip/sparx5_pcb125.dts
+@@ -55,7 +55,7 @@ flash@9 {
  	};
- }
- 
--static inline bool on_irq_stack(unsigned long sp, unsigned long size)
-+static __always_inline bool on_irq_stack(unsigned long sp, unsigned long size)
- {
- 	struct stack_info info = stackinfo_get_irq();
- 	return stackinfo_on_stack(&info, sp, size);
- }
- 
--static inline struct stack_info stackinfo_get_task(const struct task_struct *tsk)
-+static __always_inline struct stack_info stackinfo_get_task(const struct task_struct *tsk)
- {
- 	unsigned long low = (unsigned long)task_stack_page(tsk);
- 	unsigned long high = low + THREAD_SIZE;
-@@ -50,8 +50,8 @@ static inline struct stack_info stackinfo_get_task(const struct task_struct *tsk
- 	};
- }
- 
--static inline bool on_task_stack(const struct task_struct *tsk,
--				 unsigned long sp, unsigned long size)
-+static __always_inline bool on_task_stack(const struct task_struct *tsk,
-+					  unsigned long sp, unsigned long size)
- {
- 	struct stack_info info = stackinfo_get_task(tsk);
- 	return stackinfo_on_stack(&info, sp, size);
-@@ -61,7 +61,7 @@ static inline bool on_task_stack(const struct task_struct *tsk,
- 
- DECLARE_PER_CPU(unsigned long [OVERFLOW_STACK_SIZE/sizeof(long)], overflow_stack);
- 
--static inline struct stack_info stackinfo_get_overflow(void)
-+static __always_inline struct stack_info stackinfo_get_overflow(void)
- {
- 	unsigned long low = (unsigned long)raw_cpu_ptr(overflow_stack);
- 	unsigned long high = low + OVERFLOW_STACK_SIZE;
-@@ -76,7 +76,7 @@ static inline struct stack_info stackinfo_get_overflow(void)
- DECLARE_PER_CPU(unsigned long *, sdei_stack_normal_ptr);
- DECLARE_PER_CPU(unsigned long *, sdei_stack_critical_ptr);
- 
--static inline struct stack_info stackinfo_get_sdei_normal(void)
-+static __always_inline struct stack_info stackinfo_get_sdei_normal(void)
- {
- 	unsigned long low = (unsigned long)raw_cpu_read(sdei_stack_normal_ptr);
- 	unsigned long high = low + SDEI_STACK_SIZE;
-@@ -87,7 +87,7 @@ static inline struct stack_info stackinfo_get_sdei_normal(void)
- 	};
- }
- 
--static inline struct stack_info stackinfo_get_sdei_critical(void)
-+static __always_inline struct stack_info stackinfo_get_sdei_critical(void)
- {
- 	unsigned long low = (unsigned long)raw_cpu_read(sdei_stack_critical_ptr);
- 	unsigned long high = low + SDEI_STACK_SIZE;
-@@ -105,7 +105,7 @@ static inline struct stack_info stackinfo_get_sdei_critical(void)
- #ifdef CONFIG_EFI
- extern u64 *efi_rt_stack_top;
- 
--static inline struct stack_info stackinfo_get_efi(void)
-+static __always_inline struct stack_info stackinfo_get_efi(void)
- {
- 	unsigned long high = (u64)efi_rt_stack_top;
- 	unsigned long low = high - THREAD_SIZE;
-diff --git a/arch/arm64/include/asm/stacktrace/common.h b/arch/arm64/include/asm/stacktrace/common.h
-index 821a8fdd31af..80a614db9263 100644
---- a/arch/arm64/include/asm/stacktrace/common.h
-+++ b/arch/arm64/include/asm/stacktrace/common.h
-@@ -35,7 +35,7 @@ struct unwind_state {
- 	int nr_stacks;
- };
- 
--static inline struct stack_info stackinfo_get_unknown(void)
-+static __always_inline struct stack_info stackinfo_get_unknown(void)
- {
- 	return (struct stack_info) {
- 		.low = 0,
-@@ -43,8 +43,8 @@ static inline struct stack_info stackinfo_get_unknown(void)
- 	};
- }
- 
--static inline bool stackinfo_on_stack(const struct stack_info *info,
--				      unsigned long sp, unsigned long size)
-+static __always_inline bool stackinfo_on_stack(const struct stack_info *info,
-+					       unsigned long sp, unsigned long size)
- {
- 	if (!info->low)
- 		return false;
-@@ -55,7 +55,7 @@ static inline bool stackinfo_on_stack(const struct stack_info *info,
- 	return true;
- }
- 
--static inline void unwind_init_common(struct unwind_state *state)
-+static __always_inline void unwind_init_common(struct unwind_state *state)
- {
- 	state->stack = stackinfo_get_unknown();
- }
-@@ -70,9 +70,9 @@ static inline void unwind_init_common(struct unwind_state *state)
-  *
-  * Return: a pointer to the relevant stack_info if found; NULL otherwise.
-  */
--static struct stack_info *unwind_find_stack(struct unwind_state *state,
--					    unsigned long sp,
--					    unsigned long size)
-+static __always_inline struct stack_info *unwind_find_stack(struct unwind_state *state,
-+							    unsigned long sp,
-+							    unsigned long size)
- {
- 	struct stack_info *info = &state->stack;
- 
-@@ -99,10 +99,10 @@ static struct stack_info *unwind_find_stack(struct unwind_state *state,
-  *
-  * Return: 0 upon success, an error code otherwise.
-  */
--static inline void unwind_consume_stack(struct unwind_state *state,
--					struct stack_info *info,
--					unsigned long sp,
--					unsigned long size)
-+static __always_inline void unwind_consume_stack(struct unwind_state *state,
-+						 struct stack_info *info,
-+						 unsigned long sp,
-+						 unsigned long size)
- {
- 	struct stack_info tmp;
- 
-@@ -142,7 +142,7 @@ static inline void unwind_consume_stack(struct unwind_state *state,
-  *
-  * Return: 0 upon success, an error code otherwise.
-  */
--static inline int
-+static __always_inline int
- unwind_next_frame_record(struct unwind_state *state)
- {
- 	struct stack_info *info;
+ 	spi@1 {
+ 		compatible = "spi-mux";
+-		mux-controls = <&mux 0>;
++		mux-controls = <&mux>;
+ 		#address-cells = <1>;
+ 		#size-cells = <0>;
+ 		reg = <1>; /* CS1 */
 -- 
-2.53.1-Meta
+2.53.0
 
 
