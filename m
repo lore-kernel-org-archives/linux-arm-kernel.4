@@ -2,65 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 995A8606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 23:46:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D222E606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 23:57:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a+7PEnoh;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9JgAOhg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g5WzO5Pt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Mk4O3uRVgek4LENBSroBahNTQws81lgoUowHMIkBjes=; b=a+7PEnohn4q8oBB7qU5MX65TJo
-	3MUsXRpdaEUEtf+jDQD4jW4V2w9d5Kz33fYn+DTMlYuaN6Y+qn6n6P8AJOoOLdBRBVrapYODx/rZ/
-	zPpx1c86As7PSPvGbV3y+7enq8Z5Rn2YedVq5+E5IGFBtcUtqSrQQuQHy5tJvqlfhctd7tni4i9Vj
-	iDxMd3eR5cugKZnfcAT6NZCaWpCbgCt5TQk7PhEdxT8qN+vvyeYfXY7d/uzR03F0NrmnEJ110WPO3
-	fRCS/gGY4PjRWOHgI2dG7mRabAmVJIKjN23nD6Bq3MGw8cL8ynAFDKbuVieRr8bTCAxH8tByDHdAI
-	EcesnLhA==;
+	bh=9X2ILfMobda+m6BYEe+5FhzakSDbXm5Q/ntKQBhrh1Y=; b=g5WzO5PtFqetXXlXE55KLuLp3c
+	/C+rCSMfTl8Oh9jlApjwmAG5HxVhuq7HgGL3ehKiNtO6g4y6yTOtb/VxGWjzIFUziqSjIwKcpzUQa
+	AsNDmsb6E0r0vyildb8/4xtaTOOdJLdhwIRQ0hVjK5ALPxT32bjlmezcjxPpROgOjGLF/vENsYbZV
+	1e5T+NAVXueFrjGtql+uF1cSznjHwGUptUbKE5Pub+2952TC/6immLa6dmaWEX9t/2qDBdeP/SSRQ
+	y9JGTM1c5jozky1TY1r2HmhfBYmM/9v00Oq0xgMpBiGvoQUcOSSBZ+7h0LgON9JbiNEUBlXIVo+c3
+	SoCNDbSA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb4sf-0000000AarZ-2qmS;
-	Tue, 08 Dec 2026 23:45:57 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xb540-0000000AbHO-2kor;
+	Tue, 08 Dec 2026 23:57:40 +0000
+Received: from pidgin.makrotopia.org ([2a07:2ec0:3002::65])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb4sf-0000000AarP-0vmX
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 23:45:57 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 00CC84077A;
-	Tue,  8 Dec 2026 23:45:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AB4C1F0092B;
-	Tue,  8 Dec 2026 23:45:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796773556;
-	bh=Mk4O3uRVgek4LENBSroBahNTQws81lgoUowHMIkBjes=;
-	h=From:To:Cc:Subject:Date;
-	b=m9JgAOhggwdFe0xIa+p4ODSDMo6/qnSIg5c0jIT0xxOWtXr2BsPMQ/XENlKUzq/T2
-	 AByiGhqkTY1J+4Ra3pIx655xVLo9HfFe8NmL/zTAh11jm4S6J7HIY6UENE8KcIOOSQ
-	 nSDFBZ5/AYA1JaiuRFRBKVPijZga0bDif/i4LTev0OF/Jf/O/pIg6uXH6xhwkBrSzO
-	 K+NLFhxtrv/kn2AlOJAG5B7n+JlKxDF/IFWlg5xiPHGQKOJoxShAWfxFqASDxrunfn
-	 rlBc0+yGJaNaGt4muePMz0yFyhJAcM14ax/+89gMqJRvC1BqceszOw/1EQqPuqT4Ti
-	 SW3dmpbf+/g2g==
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Conor Dooley <conor@kernel.org>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	id 1xb53x-0000000AbGn-1r4A;
+	Tue, 08 Dec 2026 23:57:38 +0000
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xb3Si-000000004S1-2HTI;
+	Tue, 08 Dec 2026 23:57:20 +0000
+Date: Tue, 8 Dec 2026 23:57:16 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: dormancygrace@gmail.com
+Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Qingfang Deng <dqfext@gmail.com>,
+	SkyLake Huang <SkyLake.Huang@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	"Chester A. Unal" <chester.a.unal@arinc9.com>,
+	Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Steen Hegelund <Steen.Hegelund@microchip.com>,
-	Daniel Machon <daniel.machon@microchip.com>,
-	UNGLinuxDriver@microchip.com
-Cc: linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org
-Subject: [PATCH] arm64: dts: microchip: sparx5: Correct switch "reg-names" entry "devices"
-Date: Tue,  8 Dec 2026 17:45:49 -0600
-Message-ID: <20261208234549.2804894-1-robh@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	Conor Dooley <conor+dt@kernel.org>,
+	=?utf-8?B?QXLEsW7DpyDDnE5BTA==?= <arinc.unal@arinc9.com>,
+	Landen Chao <Landen.Chao@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH RFC net-next 1/8] net: phy: add a driver for the MT7620
+ embedded PHYs
+Message-ID: <axiZXDT3muhpVkrU@makrotopia.org>
+References: <20261208-mt7620-dsa-rfc-draft-20261208-v1-0-e0ae0c27901b@gmail.com>
+ <20261208-mt7620-dsa-rfc-draft-20261208-v1-1-e0ae0c27901b@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-mt7620-dsa-rfc-draft-20261208-v1-1-e0ae0c27901b@gmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261208_155737_507617_83256BE4 
+X-CRM114-Status: GOOD (  30.66  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,36 +84,140 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The 2nd "reg-names" entry should be "devices", not "dev". The driver
-doesn't use the names.
+Hi,
 
-Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
----
- arch/arm64/boot/dts/microchip/sparx5.dtsi | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+see my comments inline below:
 
-diff --git a/arch/arm64/boot/dts/microchip/sparx5.dtsi b/arch/arm64/boot/dts/microchip/sparx5.dtsi
-index 53e8d226af6a..0b8b574d0b61 100644
---- a/arch/arm64/boot/dts/microchip/sparx5.dtsi
-+++ b/arch/arm64/boot/dts/microchip/sparx5.dtsi
-@@ -471,7 +471,7 @@ switch: switch@600000000 {
- 			reg = <0x6 0 0x401000>,
- 			      <0x6 0x10004000 0x7fc000>,
- 			      <0x6 0x11010000 0xaf0000>;
--			reg-names = "cpu", "dev", "gcb";
-+			reg-names = "cpu", "devices", "gcb";
- 			interrupt-names = "xtr", "fdma", "ptp";
- 			interrupts = <GIC_SPI 30 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 25 IRQ_TYPE_LEVEL_HIGH>,
--- 
-2.53.0
+On Tue, Dec 08, 2026 at 08:33:26PM +0000, Gleb Pesin via B4 Relay wrote:
+> From: Gleb Pesin <dormancygrace@gmail.com>
+> 
+> The five Fast Ethernet PHYs embedded in MT7620 need a set of analog
+> tuning values that depends on the SoC package, written partly to global
+> registers behind PHY address 1 and partly to each PHY.
+> 
+> Add a PHY driver for them. PHY package state makes sure the global
+> registers are written once; the sequence holds the MDIO bus lock across
+> page selection, restores the page on errors, and is only marked done
+> when every write succeeded so that a failed attempt can be retried. The
+> per-port part uses the phylib paged accessors. The package is taken
+> from the SoC information.
+> 
+> The tuning values come from the Ralink initialisation sequence used by
+> OpenWrt's gsw_mt7620.c (John Crispin, Felix Fietkau and Michael Lee).
+> 
+> The ID matches the PHYs observed on an MT7620A ECO 6; other revisions
+> have not been verified.
+> 
+> Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+> ---
+>  MAINTAINERS                   |   1 +
+>  drivers/net/phy/Kconfig       |  10 +++
+>  drivers/net/phy/Makefile      |   1 +
+>  drivers/net/phy/mt7620-ephy.c | 175 ++++++++++++++++++++++++++++++++++++++++++
+>  4 files changed, 187 insertions(+)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index b6331b007ae7..be89e141c5c8 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -17057,6 +17057,7 @@ F:	drivers/net/phy/mediatek/mtk-ge-soc.c
+>  F:	drivers/net/phy/mediatek/mtk-phy-lib.c
+>  F:	drivers/net/phy/mediatek/mtk-ge.c
+>  F:	drivers/net/phy/mediatek/mtk.h
+> +F:	drivers/net/phy/mt7620-ephy.c
+
+The driver should be in drivers/net/phy/mediatek/
+
+> diff --git a/drivers/net/phy/mt7620-ephy.c b/drivers/net/phy/mt7620-ephy.c
+> new file mode 100644
+> index 000000000000..a07d1b47bfda
+> --- /dev/null
+> +++ b/drivers/net/phy/mt7620-ephy.c
+> @@ -0,0 +1,175 @@
+> [...]
+> +struct mt7620_ephy_shared {
+> +	bool bga;
+> +	bool initialized;
+
+Drop `initialized` and use `phy_package_init_once()` instead.
+
+> +static int mt7620_ephy_config_init(struct phy_device *phydev)
+> +{
+> +	static const u16 local[] = { 0x1111, 0x1010, 0x1515, 0x0f0f, 0x1313 };
+> +	struct mt7620_ephy_shared *shared = phy_package_get_priv(phydev);
+> +	int ret = 0;
+> +
+> +	/* Retry failed initialization; do not retune the other active PHYs
+> +	 * when one port is reattached or resumes from power down.
+> +	 */
+> +	phy_package_lock(phydev);
+> +	if (!shared->initialized) {
+> +		ret = mt7620_ephy_init_shared(phydev);
+> +		if (!ret)
+> +			shared->initialized = true;
+> +	}
+> +	phy_package_unlock(phydev);
+
+Should be done with phy_package_init_once(phydev). Did you actually see
+the shared init failing, ie. are you sure the retry is actually needed?
+
+
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = phy_write_paged(phydev, 0x8000, 30, 0xa000);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return phy_write_paged(phydev, 0xa000, 16, local[phydev->mdio.addr]);
+> +}
+> +
+> +static const bool mt7620_ephy_bga = true;
+> +static const bool mt7620_ephy_qfn;
+
+Remove those two.
+
+> +
+> +static const struct soc_device_attribute mt7620_ephy_soc_match[] = {
+> +	{ .family = "Ralink", .soc_id = "mt7620a", .data = &mt7620_ephy_bga },
+> +	{ .family = "Ralink", .soc_id = "mt7620n", .data = &mt7620_ephy_qfn },
+
+Keep it Simple:
+	{ .family = "Ralink", .soc_id = "mt7620a", .data = (void *)1UL },
+	{ .family = "Ralink", .soc_id = "mt7620n" },
+
+> +{ }
+> +};
+> +
+> +static int mt7620_ephy_probe(struct phy_device *phydev)
+> +{
+> +	const struct soc_device_attribute *soc;
+> +	struct mt7620_ephy_shared *shared;
+> +	int ret;
+> +
+> +	/* The integrated MDIO bus uses the hardware's base address zero. */
+> +	if (phydev->mdio.addr >= MT7620_PHY_COUNT)
+> +		return -EINVAL;
+> +
+> +	soc = soc_device_match(mt7620_ephy_soc_match);
+> +	if (!soc)
+> +		return dev_err_probe(&phydev->mdio.dev, -ENODEV,
+> +				     "MT7620 SoC identification unavailable\n");
+> +
+> +	ret = devm_phy_package_join(&phydev->mdio.dev, phydev, 0,
+> +				    sizeof(*shared));
+> +	if (ret)
+> +		return ret;
+> +
+> +	shared = phy_package_get_priv(phydev);
+> +	phy_package_lock(phydev);
+> +	shared->bga = *(const bool *)soc->data;
 
 
