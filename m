@@ -2,68 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C86E3606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 12:32:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 230A0606A68D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 12:35:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=By4bdn1e;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=OC8CrYgI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZUbJDMDZ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=CTeWd48u
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:To:Cc:Date:Message-Id:
-	Subject:Mime-Version:Content-Transfer-Encoding:Content-Type:From:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RZ1/2IH8e4VmPnIAOWe5e50jfHjEdGKj2Tu6ovSfFSc=; b=By4bdn1ekB2xW3vGOiDj/vcvAi
-	1qP7isopWKE2I0IRJItg7kQx9enJa047L20R/St9EbLf4sGnfqMe5rR+W3B9d26g7XqDMI03hFmRv
-	5rAe7b5DEuOWiH56y8DTYq7xX73WEMgiiUHMjP6BgSBuVmf/w9pvJaFBoTqBMm5EvVuqvnWUTL6rR
-	DKqY6eMHJuq1duhSDhb2aXOypHn0PwZeiuxQwE1A584luSAjg3qZ2Kj+/uvMfof9f9rZBTucWobM0
-	vXRDfAG+Gkqf/t7lY7CdGjNQawY7GbSEt3UlvAxp6XFcn0bsSMGfFraj6NOOpbyVhOVSO1Ea6imrZ
-	NhNE+WEA==;
+	bh=d6Rhtw/S6ea/xRx3zJ/1+HhUf2RH/MfsH6hDmpDoBO8=; b=ZUbJDMDZ4tGZRrUpTagvIXIlb7
+	sDDNU/CyUlY2lXeAS1ypvPDNhzThsju4OGhnfDBqyzhxzWTgE8s8RSgaxL6P3yoyP6/MhNViLDLv9
+	Wv50+jiihwtuU2vNv0RGA8qUkrbOlJn1ht192amMCVRUf/EbVU5IjguZap4hUqsEF12mHmpp2xhcq
+	+2yxst2sm5HZ18Sl888U3dpkNFkeiV/sfKJt1soeG2yf8STeBYQTJ9tG2hYWzju3EhyWJL9jESPd5
+	9cw/D+22ULm8YrD+ntPHrJTaYhb3hsNIApVz6fqGaCy9u2nXlUW4MFzLvZMb9ejrslCOCya4cEMjM
+	345Eb5sg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xauMo-00000008xpk-2Lso;
-	Tue, 08 Dec 2026 12:32:22 +0000
-Received: from mail-m49197.qiye.163.com ([45.254.49.197])
+	id 1xauPy-00000008yMa-0WoP;
+	Tue, 08 Dec 2026 12:35:38 +0000
+Received: from cp2.siel.si ([46.19.12.180])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xauMl-00000008xo7-2vQl
+	id 1xauPu-00000008yMA-23Hn
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 12:32:21 +0000
-Received: from smtpclient.apple (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 702a1a6ad;
-	Tue, 8 Dec 2026 20:32:14 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	Tue, 08 Dec 2026 12:35:36 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=norik.com;
+	s=default; h=Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:
+	Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=d6Rhtw/S6ea/xRx3zJ/1+HhUf2RH/MfsH6hDmpDoBO8=; b=CTeWd48unuwigeuh7I8YLfi8vM
+	LF+7X2ymQxVIiSXVQGfMieiqPyVNsMOe4ZCpoKPNJVdmfokaGw2fCnaNAunIuMkEZjI+PD3yO6XHi
+	qeRZbWdugJ9f6TgA0GEM8FCD51L0FAUpa7hJndyEa/2eaZvzqJ89JUsM3hbwbtwnan6nOg9WutALJ
+	iI6CG3h4FWk46s6gdWhpl+6nidOOLGm87wJRRsseKzAMopVwv5d2LpI+MOTlczGYnTuq8VIba2VR/
+	t086J8FgUvUJ+SPuC4vXiP06srknj3HVd4dea3Ja665zNRQqjOmqdiHYuA99obybmUKYGmSonnWLX
+	2mkoNJ9Q==;
+Received: from 89-212-21-243.static.t-2.net ([89.212.21.243]:46796 helo=and-HP-Z4..)
+	by cp2.siel.si with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <andrej.picej@norik.com>)
+	id 1xauPs-0000000H8YP-3x3F;
+	Tue, 08 Dec 2026 13:35:30 +0100
+From: Andrej Picej <andrej.picej@norik.com>
+To: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: kernel@pengutronix.de,
+	Fabio Estevam <festevam@gmail.com>,
+	Teresa Remmet <t.remmet@phytec.de>,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	upstream@lists.phytec.de,
+	Andrej Picej <andrej.picej@norik.com>
+Subject: [PATCH v2] arm64: dts: imx8mm-phyboard-polis-rdk: Keep WLAN powered in suspend
+Date: Tue,  8 Dec 2026 13:35:14 +0100
+Message-Id: <20261208123514.1960035-1-andrej.picej@norik.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] media: stm32: dma2d: set drvdata before
- video_register_device()
-Message-Id: <3C4009AA-18F2-4662-A137-90DAA92A2FCA@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 20:32:04 +0800
-Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
- linux-media@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa255a3e6c303a1kunmbeb81758164f13
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDThpLVkpPHU4fH0lOSEIdSFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=OC8CrYgILY+r+GB5BMf3HZ7T/V5KeROf4AXCmQjkdxLJkCPC6zi/LIz2GHsSot3XkQq0ppB4LqW5ukArZwPq2L6nyG34uds2E86qgszXQ+7LeHxZ5Zeh+GRmAMXfVSt0QBGz3HgjKO7Rkp3+qWKUDfqHUs/GMtdsxKPfjkGmfsw=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=RZ1/2IH8e4VmPnIAOWe5e50jfHjEdGKj2Tu6ovSfFSc=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - cp2.siel.si
+X-AntiAbuse: Original Domain - lists.infradead.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - norik.com
+X-Get-Message-Sender-Via: cp2.siel.si: authenticated_id: andrej.picej@norik.com
+X-Authenticated-Sender: cp2.siel.si: andrej.picej@norik.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_043220_569089_44120857 
-X-CRM114-Status: GOOD (  14.13  )
+X-CRM114-CacheID: sfid-20261208_043535_018923_B7206EDA 
+X-CRM114-Status: UNSURE (   5.41  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -75,106 +94,58 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dma2d_probe() registers the video device before it stores the driver
-data and before it sets dev->vfd: video_register_device() is at
-drivers/media/platform/st/stm32/dma2d/dma2d.c:666, video_set_drvdata()
-at :672 and dev->vfd =3D vfd at :673 (master 292ac9b693fa).
+Without cap-power-off-card, brcmfmac keeps the WLAN card powered during
+suspend and requests MMC_PM_KEEP_POWER. usdhc1 does not advertise it, so
+mmc_sdio_suspend() warns and the card stops responding (-110).
 
-Once video_register_device() has returned, /dev/video0 can be opened and
-dma2d_open() runs with video_drvdata(file) still NULL (dma2d.c:279).  It
-then evaluates &dev->mutex for mutex_lock_interruptible() (:293).  The
-lock is the dev->mutex that the probe initialised earlier (dma2d.c:609),
-but the open never reaches it: with dev =3D=3D NULL the address is
-offsetof(struct dma2d_dev, mutex) past NULL.
+Add keep-power-in-suspend to usdhc1. As the card stays powered, also keep
+NVCC_SD1, the I/O supply of the usdhc1 pins and WL_REG_ON, on in suspend.
 
-Trace from a v7.3 KASAN test kernel with an unmodified stm32_dma2d
-module.  The open() came from a second CPU while the probe thread was
-held for 3 s right after __video_register_device() by a kretprobe test
-module:
-
- BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
- Read of size 8 at addr 0000000000000120 by task cat/89
- CPU: 1 UID: 0 PID: 89 Comm: cat Tainted: G           O        7.3.0 #1 =
-PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  __mutex_lock+0x109/0x1500
-  dma2d_open+0x23f/0x380 [stm32_dma2d]
-  v4l2_open+0x11a/0x250
-  chrdev_open+0x159/0x370
-  do_dentry_open+0x253/0x850
-  vfs_open+0x5a/0x1b0
-  path_openat+0x96d/0xe40
-  do_file_open+0x17c/0x2a0
-  do_sys_openat2+0xbe/0x160
-  __x64_sys_openat+0xd0/0x140
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000120
- Oops: 0000 [#1] SMP KASAN NOPTI
-
-0x120 is 0xc8 past NULL, the offset of the mutex in struct dma2d_dev,
-plus 0x58, the offset of the mutex's magic field that __mutex_lock()
-checks first.  On a kernel without these debug options the same open()
-still dereferences the NULL-derived lock address in
-mutex_lock_interruptible() and the opening task is killed by an Oops.
-
-Store the driver data before the video device is registered, so that an
-open() always finds a set up dma2d_dev.  dev->vfd moves with it; it is
-only read by dma2d_remove(), which the driver core calls only after a
-successful probe, so the failure path of video_register_device() needs
-no change.
-
-Fixes: 002e8f0d5927 ("media: stm32-dma2d: STM32 DMA2D driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Andrej Picej <andrej.picej@norik.com>
 ---
- drivers/media/platform/st/stm32/dma2d/dma2d.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Changes in v2:
+- Also keep NVCC_SD1 (reg_nvcc_sd1) on in suspend, it supplies the usdhc1
+  pins and WL_REG_ON of the powered card (Sashiko review)
+- Link to v1: https://lore.kernel.org/all/20261203130049.2041041-1-andrej.picej@norik.com/
+---
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-stm32_dma2d module built from an unmodified v7.3 source: an open() of
-/dev/video0 from a second CPU while the probe thread was held for 3 s
-right after __video_register_device() by a kretprobe test module
-produced the report above in 3/3 runs.  With this patch applied the same
-test gave no KASAN report or Oops in 1/1 run, and the device registered
-normally once the probe continued.  The module builds with this patch
-and checkpatch --strict is clean.  The probe order is the same on master
-292ac9b693fa, where the patch applies.
+ .../boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts      | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-A reproducer is available privately on request.
-
-diff --git a/drivers/media/platform/st/stm32/dma2d/dma2d.c =
-b/drivers/media/platform/st/stm32/dma2d/dma2d.c
-index a3ad19256859..e5d562d45a31 100644
---- a/drivers/media/platform/st/stm32/dma2d/dma2d.c
-+++ b/drivers/media/platform/st/stm32/dma2d/dma2d.c
-@@ -663,14 +663,15 @@ static int dma2d_probe(struct platform_device =
-*pdev)
- 		goto rel_vdev;
- 	}
-=20
-+	video_set_drvdata(vfd, dev);
-+	dev->vfd =3D vfd;
+diff --git a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
+index 6043e7d16306..c010585862a7 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
++++ b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
+@@ -218,6 +218,13 @@ &pcie_phy {
+ 	status = "okay";
+ };
+ 
++&reg_nvcc_sd1 {
++	regulator-state-mem {
++		/delete-property/ regulator-off-in-suspend;
++		regulator-on-in-suspend;
++	};
++};
 +
- 	ret =3D video_register_device(vfd, VFL_TYPE_VIDEO, 0);
- 	if (ret) {
- 		v4l2_err(&dev->v4l2_dev, "Failed to register video =
-device\n");
- 		goto free_m2m;
- 	}
-=20
--	video_set_drvdata(vfd, dev);
--	dev->vfd =3D vfd;
- 	v4l2_info(&dev->v4l2_dev, "device registered as /dev/video%d\n",
- 		  vfd->num);
- 	return 0;
+ /* RTC */
+ &rv3028 {
+ 	interrupt-parent = <&gpio1>;
+@@ -304,6 +311,7 @@ &usdhc1 {
+ 	assigned-clocks = <&clk IMX8MM_CLK_USDHC1>;
+ 	assigned-clock-rates = <200000000>;
+ 	bus-width = <4>;
++	keep-power-in-suspend;
+ 	mmc-pwrseq = <&usdhc1_pwrseq>;
+ 	non-removable;
+ 	no-1-8-v;
+-- 
+2.34.1
 
 
