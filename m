@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9AA1606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAF04606A334
 	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 16:33:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FBSNJ70r;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=g8VepeE9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3Q0/ZGjs;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=gPQH41z3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=v9UzmsfJ+jeANT1KhzZSZwfNLiiz9aw8mGe3O2JMAdQ=; b=FBSNJ70r/qXwpH
-	kjjGe4kXwEFzJsBNDs9/OWMoQU9QSNwm04F7IUjKzGsjG9+vUVK89xk2+G6rYhzrlGHWe8rveYEud
-	TiZXUDEM5OJ+izgGdznWex5IeFycCYvLJdtw95rhchoXsNuOcnPWvdiQQeKLOxoJy/CRuZZOK1ltS
-	KBiH0c7dphOGURsscwDcrrg+FREgZ/0VHhaRutIJjeGSp7r+lVO1VH/fLW70pWXBQjW/2SUea5J2U
-	acEKeK4ZCx+kdKau5WP6b+awTnD3XCSaalH4MhV2VIxYgwVwRP9BxKCg/IbY3iDlV0nyp9SMtdzOH
-	izZ1w0aweX8nse75sGAA==;
+	List-Owner; bh=YBWrDzGdMHUJEEuehX2bCGcnL2CmsHxDmMPQFSW0WOo=; b=3Q0/ZGjse5QEe6
+	zqwiJikpZDpXfc+drWvfcYEVl1nyD/nv0yfp7s+h/cJGqXn2IB0OmzNUsAma2X0lEHkyi15MZB+qv
+	wAa12189Ai0CsyRF3pSZn7lGhTKHXugzD/baVS+lT8VFeaAjZWz737YQEUGmVTq18pTdIshuTaZE3
+	UZzFju941yQ1BC1mtW5uSS7p90OKGNLnDy+Emi9GNuymslX4UyfNOIyIRIGJnmJHMHfGeUC9uD00N
+	KhICRkyuWnANHXpBiXw9dz6x2fMPZYFcLoHzyhIRi2UZ/ygzy5DFcfipYc7bAvNTjLiZUpOy1KDuk
+	+GUBnbbbioS7sCg9yiCA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xay7g-00000009cyS-3PKC;
-	Tue, 08 Dec 2026 16:33:00 +0000
+	id 1xay7h-00000009cyv-0aQi;
+	Tue, 08 Dec 2026 16:33:01 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xay6o-00000009cSK-3QR4
+	id 1xay6q-00000009cTw-13e1
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 16:32:23 +0000
+	Tue, 08 Dec 2026 16:32:30 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 89C281691;
-	Tue,  8 Dec 2026 08:31:56 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8BE301692;
+	Tue,  8 Dec 2026 08:31:58 -0800 (PST)
 Received: from e134344.cambridge.arm.com (e134344.arm.com [10.2.212.8])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 93DC73F86F;
-	Tue,  8 Dec 2026 08:31:57 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 95C3E3F86F;
+	Tue,  8 Dec 2026 08:31:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796747519; bh=UL/9jVrjxgPKmqMmU61GJ+mzgXMsAHnvdKIfGchpJ3c=;
+	t=1796747521; bh=RNfpuP77I4c07eGSqAkGB7o85hz06PCLmPT6yj3SJPs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=g8VepeE9llcrOrheab0Q+3nsR4W7LCBrA0A+HDSSAoQRWRDaBu93NeHaltX2uAAKN
-	 rB8VVnMzFBc1BiQ6mcl/KA2LaasK6nxWUFRkSvIWs50oW6CsNlz3qSUaBxtzGJK50/
-	 LIYcIXLfKn6Li7zgpxKZXJCqIxDptW6DYYmuY0QQ=
+	b=gPQH41z3s0+Sg5Y4P/921QXtwE7FkHmua7F7Z1AtXAOBFbGlAPwclzqOt3F8zDqrw
+	 b6yfbwRDMimA0mwnMXn27uK0gcRNgVpEz1tSU8TWD3cbS8kP+5R8UjaKDXAmKXVFLP
+	 ni+qDGfcth7JO26nXfvJiKE2Ln8sreM5v06I8eXs=
 From: Ben Horgan <ben.horgan@arm.com>
 To: will@kernel.org
 Cc: james.morse@arm.com,
@@ -54,9 +54,9 @@ Cc: james.morse@arm.com,
 	catalin.marinas@arm.com,
 	linux-arm-kernel@lists.infradead.org,
 	Ping Li <leeonion.muyu@gmail.com>
-Subject: [PATCH 09/10] arm_mpam: make the mon_sel_lock guard return -EIO
-Date: Tue,  8 Dec 2026 16:31:29 +0000
-Message-ID: <20261208163130.1840164-10-ben.horgan@arm.com>
+Subject: [PATCH 10/10] arm_mpam: Use an atomic counter to schedule mpam_enable_once()
+Date: Tue,  8 Dec 2026 16:31:30 +0000
+Message-ID: <20261208163130.1840164-11-ben.horgan@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208163130.1840164-1-ben.horgan@arm.com>
 References: <20261208163130.1840164-1-ben.horgan@arm.com>
@@ -64,8 +64,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_083206_936072_042710AE 
-X-CRM114-Status: GOOD (  12.07  )
+X-CRM114-CacheID: sfid-20261208_083208_399410_BAF1AE0A 
+X-CRM114-Status: GOOD (  16.40  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -87,42 +87,173 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ping Li <leeonion.muyu@gmail.com>
 
-The mon_sel_lock guard class reports -EBUSY when the lock cannot be taken,
-but every other failure path of mpam_mon_sel_lock() returns -EIO. If a
-monitor read returns an error that rdtgroup_mondata_show() doesn't know
-about then it treats the same as success. When -EBUSY is reported then
-a count of 0 is passed to the user rather without any error notice or other
-indication of failure.
+mpam_discovery_cpu_online() scheduled mpam_enable() after each MSC
+probe, and mpam_enable() walked the whole MSC list taking each probe
+lock in turn to check if all the MSCs had been probed.
 
-Encode the error with ERR_PTR(-EIO) in the guard class, so that
-ACQUIRE_ERR() reports -EIO as well. It is not expected that the lock will
-fail to be taken but this aids in consistency and robustness.
+Count the MSCs that have had their hardware probed with
+mpam_num_msc_probed, and schedule mpam_enable_once() directly when the
+count reaches fw_num_msc, the number of MSCs reported by firmware.
+MSCs that were already probed no longer cause work to be scheduled.
 
+Reviewed-by: Ben Horgan <ben.horgan@arm.com>
 Suggested-by: Ben Horgan <ben.horgan@arm.com>
 Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
-Fixes: 0db1715e4c9c ("arm_mpam: propagate MSC access errors for hw_probe functions")
-[Horgan: Update commit message to mention resctrl effect. Add fixes tag]
 Link: https://patch.msgid.link/20261022062335.758832-1-leeonion.muyu@gmail.com
 Signed-off-by: Ben Horgan <ben.horgan@arm.com>
 ---
- drivers/resctrl/mpam_internal.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/resctrl/mpam_devices.c  | 71 +++++++++++----------------------
+ drivers/resctrl/mpam_internal.h |  2 -
+ 2 files changed, 23 insertions(+), 50 deletions(-)
 
-diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
-index 1f86cc158100..2f6dfb9d3906 100644
---- a/drivers/resctrl/mpam_internal.h
-+++ b/drivers/resctrl/mpam_internal.h
-@@ -204,8 +204,8 @@ static inline int mpam_mon_sel_lock_init(struct device *dev,
+diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
+index dc1a503a6010..02ae535be692 100644
+--- a/drivers/resctrl/mpam_devices.c
++++ b/drivers/resctrl/mpam_devices.c
+@@ -136,12 +136,20 @@ static int mpam_pcc_chan_put(struct mpam_pcc_chan *pcc_chan)
+ 	return -ENOENT;
  }
  
- DEFINE_CLASS(mon_sel_lock, struct mpam_msc *,
--	     if (_T) mpam_mon_sel_unlock(_T),
--	     mpam_mon_sel_lock(msc) ? msc : NULL, struct mpam_msc *msc);
-+	     if (_T && !IS_ERR(_T)) mpam_mon_sel_unlock(_T),
-+	     mpam_mon_sel_lock(msc) ? msc : ERR_PTR(-EIO), struct mpam_msc *msc);
- DEFINE_CLASS_IS_COND_GUARD(mon_sel_lock);
++/* Number of MSCs reported by firmware */
++static int fw_num_msc;
++
+ /*
+  * Number of MSCs that have been probed. Once all MSCs have been probed MPAM
+  * can be enabled.
+  */
+ static atomic_t mpam_num_msc;
  
- /* Bits for mpam features bitmaps */
++/* Number of MSCs that have had their hardware probed */
++static atomic_t mpam_num_msc_probed;
++
++static void mpam_enable_once(struct work_struct *work);
++
+ static int mpam_cpuhp_state;
+ static DEFINE_MUTEX(mpam_cpuhp_state_lock);
+ 
+@@ -159,7 +167,7 @@ static DEFINE_SPINLOCK(partid_max_lock);
+  * scheduled via this work_struct. If access to an MSC depends on a CPU that
+  * was not brought online at boot, this can happen surprisingly late.
+  */
+-static DECLARE_WORK(mpam_enable_work, &mpam_enable);
++static DECLARE_WORK(mpam_enable_work, &mpam_enable_once);
+ 
+ /*
+  * All mpam error interrupts indicate a software bug. On receipt, disable the
+@@ -2255,9 +2263,8 @@ static int mpam_cpu_online(unsigned int cpu)
+ /* Before mpam is enabled, try to probe new MSC */
+ static int mpam_discovery_cpu_online(unsigned int cpu)
+ {
+-	int err = 0;
++	int err;
+ 	struct mpam_msc *msc;
+-	bool new_device_probed = false;
+ 
+ 	if (mpam_is_enabled())
+ 		return 0;
+@@ -2268,24 +2275,22 @@ static int mpam_discovery_cpu_online(unsigned int cpu)
+ 		if (!cpumask_test_cpu(cpu, &msc->accessibility))
+ 			continue;
+ 
+-		mutex_lock(&msc->probe_lock);
+-		if (!msc->probed)
+-			err = mpam_msc_hw_probe(msc);
+-		mutex_unlock(&msc->probe_lock);
++		guard(mutex)(&msc->probe_lock);
++		if (msc->probed)
++			continue;
+ 
+-		if (err)
+-			break;
+-		new_device_probed = true;
+-	}
++		err = mpam_msc_hw_probe(msc);
++		if (err) {
++			mpam_disable_reason = "error during probing";
++			schedule_work(&mpam_broken_work);
++			return err;
++		}
+ 
+-	if (new_device_probed && !err)
+-		schedule_work(&mpam_enable_work);
+-	if (err) {
+-		mpam_disable_reason = "error during probing";
+-		schedule_work(&mpam_broken_work);
++		if (atomic_add_return(1, &mpam_num_msc_probed) == fw_num_msc)
++			schedule_work(&mpam_enable_work);
+ 	}
+ 
+-	return err;
++	return 0;
+ }
+ 
+ static int mpam_cpu_offline(unsigned int cpu)
+@@ -2545,8 +2550,6 @@ static struct mpam_msc *do_mpam_msc_drv_probe(struct platform_device *pdev)
+ 	return msc;
+ }
+ 
+-static int fw_num_msc;
+-
+ static int mpam_msc_drv_probe(struct platform_device *pdev)
+ {
+ 	int err;
+@@ -3188,7 +3191,7 @@ static int mpam_allocate_config(void)
+ 	return 0;
+ }
+ 
+-static void mpam_enable_once(void)
++static void mpam_enable_once(struct work_struct *work)
+ {
+ 	int err;
+ 
+@@ -3359,34 +3362,6 @@ void mpam_disable(struct work_struct *ignored)
+ 		pr_err_once("MPAM disabled due to %s\n", mpam_disable_reason);
+ }
+ 
+-/*
+- * Enable mpam once all devices have been probed.
+- * Scheduled by mpam_discovery_cpu_online() once all devices have been created.
+- * Also scheduled when new devices are probed when new CPUs come online.
+- */
+-void mpam_enable(struct work_struct *work)
+-{
+-	static atomic_t once;
+-	struct mpam_msc *msc;
+-	bool all_devices_probed = true;
+-
+-	/* Have we probed all the hw devices? */
+-	guard(srcu)(&mpam_srcu);
+-	list_for_each_entry_srcu(msc, &mpam_all_msc, all_msc_list,
+-				 srcu_read_lock_held(&mpam_srcu)) {
+-		mutex_lock(&msc->probe_lock);
+-		if (!msc->probed)
+-			all_devices_probed = false;
+-		mutex_unlock(&msc->probe_lock);
+-
+-		if (!all_devices_probed)
+-			break;
+-	}
+-
+-	if (all_devices_probed && !atomic_fetch_inc(&once))
+-		mpam_enable_once();
+-}
+-
+ #define maybe_update_config(cfg, feature, newcfg, member, changes) do { \
+ 	if (mpam_has_feature(feature, newcfg) &&			\
+ 	    (newcfg)->member != (cfg)->member) {			\
+diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
+index 2f6dfb9d3906..313cee4c22f3 100644
+--- a/drivers/resctrl/mpam_internal.h
++++ b/drivers/resctrl/mpam_internal.h
+@@ -502,8 +502,6 @@ extern struct list_head mpam_classes;
+ extern u16 mpam_partid_max;
+ extern u8 mpam_pmg_max;
+ 
+-/* Scheduled work callback to enable mpam once all MSC have been probed */
+-void mpam_enable(struct work_struct *work);
+ void mpam_disable(struct work_struct *work);
+ 
+ /* helper function to call from outside mpam_devices.c */
 -- 
 2.43.0
 
