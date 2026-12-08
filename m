@@ -2,114 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68A0F606A680
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 15:47:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A113E606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 15:47:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kR3AzPwD;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=vxpg9aMt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m+KRxt8K;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fE0aK4lC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TAUGxe4S+9vOCO3VWbjPi5I9C9B3wfQVWC4ctXQyzVU=; b=kR3AzPwDk34aUllybodmEcE/qh
-	BjvCrGVINeXQmCs6Tv33KgcwOGisKmi97lzMfajb9KnZGeNNCH0oSgxezrEXH13vBfCFbhmzPxt8Y
-	yfHeT32n5HnoubaT/2h1PA60ht00jlUTdkLoHhzwg573v9jMN17yEjEd7exyY011K7ZxM7lAGeUqy
-	pk+H33YukhR+lXhQEleKUt1VNx80QliptBAqOnkjbp6qHNiEWvc5gxyMYKmdu7T6LzEx0fsqhkcpr
-	aSdmlW+rO+r+6KUdJ/w6J/oKqjdr/mYIW2FAWejV7R30lfz5IpMr7yhwDtZoiUy2Q4FkzYKOz1OK4
-	y58Cr+ww==;
+	bh=Wuc2DHtCCiDC83Rq33R95MN8nV8RRNijm2wCpvl0dPA=; b=m+KRxt8KZSK2yp5k7G3Ld83wZJ
+	7FUVWXwzB17oMCiY+6XYKrWJvzgxM+35KumzEupALCzFXMAf88haAMdeVQRFaLOY4XGjtJtG0xXBJ
+	UQ9JgJomezn4wtnN85SrHgzNVRncxHVbTuBCyM0jzTJ86NG0Vg5R9CSbcGTB0S2lvvwgYG/x+RGLC
+	iPbbY05rWbiS1ipixhINwWC49+KIev0mxu+V397Z7vfXA2ezaCvPRDeo5j1ME6G+JcGsVnHqeqVbs
+	hS5/6LgjCQpQexoTtS3OszqrokkfJmVz410ePVg4XmH56IFHgQQV6VxJMt6I+wXOLQezRtpG+hsLi
+	yE35qdzA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaxP3-00000009TeK-1zIu;
-	Tue, 08 Dec 2026 15:46:53 +0000
-Received: from omta34.uswest2.a.cloudfilter.net ([35.89.44.33])
+	id 1xaxPB-00000009TkO-2tu6;
+	Tue, 08 Dec 2026 15:47:01 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaxOm-00000009TPq-0PGY
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 15:46:37 +0000
-Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
-	by cmsmtp with ESMTPS
-	id asvWxcki4AR1iaxOlxcoU3; Tue, 08 Dec 2026 15:46:35 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id axOkx7zX2ZHbuaxOlxJWE1; Tue, 08 Dec 2026 15:46:35 +0000
-X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b18265b
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=sfOm8-O8AAAA:8
- a=VwQbUJbxAAAA:8 a=pYUB3rPNxVkG2UVf4jEA:9 a=CjuIK1q_8ugA:10
- a=TvTJqdcANYtsRzA46cdi:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=TAUGxe4S+9vOCO3VWbjPi5I9C9B3wfQVWC4ctXQyzVU=; b=vxpg9aMtSYXoNz/zIFXX/qFpEF
-	PRbGCgApk1hcPkaWQi++1CJPPagsw3YNaWLtMFhP0HjfzkgewARR2ITv1LpFWDhLFt95S8ikXM9qH
-	oL7YvVyCCQQzXD3jh+jOy4GTND2lFlF/Veps/N2QXGz0p4+QjLaOGbirKKbc9FOtXEeyUSHEHli9d
-	ajL5F4Ufwzg4q/FczimTCJF1bday52mM1p372W6Mu/NxQn7s84Ou/gEoQXWcAvgmDvJv10/8HSGO1
-	m5FhxxHvQljnuJcfg2Fo1EfF+xZLYDVaVgiYJarIaQwXaG6a/UHAYHSzhebP9m6aX2gTqrGS9vVYz
-	bkiKWL7Q==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:38690 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xaxOh-000000005BQ-11Vq;
-	Tue, 08 Dec 2026 21:16:31 +0530
-Date: Tue, 8 Dec 2026 07:46:30 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-serial@vger.kernel.org,
-	linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH 3/8] dt-bindings: watchdog: mediatek,mtk-wdt: add mt6768
-Message-ID: <e7b251bc-dd3f-4902-9026-04192e7e10ee@roeck-us.net>
-References: <20261126-6768-init-v1-0-abc364a2447e@protonmail.com>
- <20261126-6768-init-v1-3-abc364a2447e@protonmail.com>
+	id 1xaxOy-00000009TZo-408a;
+	Tue, 08 Dec 2026 15:46:49 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 61EB06191A;
+	Tue,  8 Dec 2026 15:46:48 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796744808;
+	b=V+wONql0+NUmJZYrrTWhj+iAA0mjFhJ/FaWHU4US6I1FK1r7f6jxekm1Z6U/oTi+w+ae
+	 Q3yO/PhGBtD3i1kfYoZBehG5Oz+NPHSyUPuC3aM9O1n3mGG+BJDm0Hp9OY15cS0xE/OMT
+	 k4k1ora2zTaZwoXqxHWikmw4gbkshRust2ytUxik0tFa0xUxEyOteM910x2TZinF4KIHM
+	 P6wLr70vg9yfejpOrNUsGvntlkuq1qM6GF1CArALCxIskcZ4bk+V6IUOwJaiZ8yP3we3f
+	 HDtTwO4x3mZv8Ql8Ilyh2Zm6glTLlaKC6oQQvUG6skWsMM6DjeCaFT44DlDMauBhRzA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796744808;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Wuc2DHtCCiDC83Rq33R95MN8nV8RRNijm2wCpvl0dPA=;
+	b=YXqKWa8hQD/Gy27snLJrknqpwIUSbVbdWivuhMeHLbVx4eu87cVT3hvWelOYcM1OiJnZ
+	 0+iYxAziOenIbhu+a5f2GOrv/DdGwTTRcAsAlnm9nCkkO7CoIS3XZCIP+SIEyCnYX76nx
+	 Li37pJl5DSV1DbIwh8aEtMgs8wLWIv22VA/J+nC88s5FozstL7/aTVM5xCsCcwXDwR5Qn
+	 vJ2SROvTnsntZzbYzZ69FJ68NmGZNa+r8y+F3cNq0sVNrq8ORmulkjsJ6EE4h6WjKlhMm
+	 yDTHoHwRRjLp8Yue+osTvGC1/EIU2BYZxfnb98Fd4Yk5V75S386k778T5odJ5c1JPQg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4BEB51F00936;
+	Tue,  8 Dec 2026 15:46:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796744808;
+	bh=Wuc2DHtCCiDC83Rq33R95MN8nV8RRNijm2wCpvl0dPA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=fE0aK4lCbzJcvp3HurPbr26ptq6hIkr+MSd5VWWyL000cYUoZL0gWxpj2jSO/EAaI
+	 8CCEKt6vDI9Bz/Kwy+hEYI/EiN6VMu8CE+lnbEAcmltjSWdY6u+c1eN54LlxWhqB2a
+	 z3TFviugHaNSKIgAK7hsRIxPbrE8JrSAAIDthHZ5iSTwFJ/y1ClA5mpytJ0iMdoQlV
+	 Zi+ydX/NI1M3Z6Zb+LNdrgkX6v6319bqAyPssDlywsZfFcDVP8mBrAqbO0g5+JOVzN
+	 lL5hV6tfVrtKVkH0HTrxb7ak8yCedpTbAIaRuwMX5AmEC97TRFH317I4EfL9KdgziX
+	 X7Aac5QWPthLQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D44DF513E1;
+	Tue,  8 Dec 2026 15:46:46 +0000 (UTC)
+From: Ricardo Pardini via B4 Relay <devnull+ricardo.pardini.net@kernel.org>
+Date: Tue, 08 Dec 2026 16:46:16 +0100
+Subject: [PATCH v4 1/3] dt-bindings: vendor-prefixes: Add Mekotronics
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126-6768-init-v1-3-abc364a2447e@protonmail.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.infradead.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xaxOh-000000005BQ-11Vq
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:38690
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 70
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfIyZKRdw/4wtxDfl/aBN3b++nXMzRNmxsilp1HKexL95W0PunAvSS7DVkQnotRn/IL7BxQ5nSZQUd3YRJWGef7X+0vUht2eG5FgV2N+e4z3Ag2bVSK6V
- G8AbCGjuedm2fmgbNIcIPz5g8tpVJs+7GCgGoRvFCUpQSmrnUwUz/RUNqvRfsYOwGjNFOOfOSxt1RN+/+iIAukmRh0kjqOR76dHMuBlh54vkc/G0/oAa9xtG
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_074636_218579_80E2ECB6 
-X-CRM114-Status: UNSURE (   5.04  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -0.1 (/)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-rk3588-mekotronics-r58x-pro-v4-1-47ef3654f8be@pardini.net>
+References: <20261208-rk3588-mekotronics-r58x-pro-v4-0-47ef3654f8be@pardini.net>
+In-Reply-To: <20261208-rk3588-mekotronics-r58x-pro-v4-0-47ef3654f8be@pardini.net>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ Sebastian Reichel <sebastian.reichel@collabora.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Ricardo Pardini <ricardo@pardini.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=963; i=ricardo@pardini.net;
+ h=from:subject:message-id;
+ bh=BU/2I7a37Kfne+jc/o8TrLFkXgedxj9FJnYFYAeR890=;
+ b=owEBbQGS/pANAwAKATteP+Oex+3pAcsmYgBrGCZkX7X5jEIZho+UEjNx4s2o3AHXKhFCzJ/9X
+ bsW/73a8jGJATMEAAEKAB0WIQSsGCMM9q/qytxIiJM7Xj/jnsft6QUCaxgmZAAKCRA7Xj/jnsft
+ 6eatB/9EpZJ4ByGTYcIFnIxyhKT+BN8t5IZ5sZ5FhO/qhLmIB8BYde/fLhQwmI/6ZDTH3UueGAS
+ E+TIeWwdqxI7mvyyBVrZ2CyvIWa4uRvwJoGBhGlaSCUj0oJo/8OXV8jmmyXjqT+1LcEV4ijT/vY
+ 5oNjAeerLEYdFwL1an6MoCSOwhjN+aLtlF39vlB7fNOEJmNUeDmhRRZWPt7K12ku5Yl6GGG1DIn
+ 0T+LNhpo+FmqNvbPp/yxhB7x1651goqOHrY4rj27GpxaDqHNC3DeaYoIaF3v/jL8AKm2Kd6XLe7
+ J/ARx1AR6HYUha2mMxNo1whjBLbuAOERvADElCpVYaIrUhM8
+X-Developer-Key: i=ricardo@pardini.net; a=openpgp;
+ fpr=AC18230CF6AFEACADC4888933B5E3FE39EC7EDE9
+X-Endpoint-Received: by B4 Relay for ricardo@pardini.net/default with
+ auth_id=588
+X-Original-From: Ricardo Pardini <ricardo@pardini.net>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -119,25 +114,44 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: ricardo@pardini.net
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 26, 2026 at 02:39:56PM +0200, Roman Vivchar wrote:
-> From: Roman Vivchar <rva333@protonmail.com>
-> 
-> Add a compatible string for the MT6768 watchdog and a binding header
-> with its reset IDs.
-> 
-> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
-> Acked-by: Rob Herring (Arm) <robh@kernel.org>
+From: Ricardo Pardini <ricardo@pardini.net>
 
-Applied.
+Mekotronics is a Chinese manufacturer of industrial mini PCs and
+single board computers based on Rockchip SoCs.
 
-Thanks,
-Guenter
+Link: https://www.mekotronics.com
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Ricardo Pardini <ricardo@pardini.net>
+---
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 5471a06f93f1..ddf06858856d 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -1067,6 +1067,8 @@ patternProperties:
+     description: Medion AG
+   "^megachips,.*":
+     description: MegaChips
++  "^mekotronics,.*":
++    description: Mekotronics Co., Ltd.
+   "^mele,.*":
+     description: Shenzhen MeLE Digital Technology Ltd.
+   "^melexis,.*":
+
+-- 
+2.47.3
+
+
 
