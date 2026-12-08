@@ -2,179 +2,117 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3471606A698
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 17:46:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 309E7606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 17:48:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tJWUVbV0;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eedS1g2T
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0KXVXORX;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EEDy0xDM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:CC:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ge8j2VM+BIjTjkgu+Z3f23YtduD/NY4SdF7s81ff7/4=; b=tJWUVbV0FIaqgDKH4rtQzQgrXW
-	19+qpopFSSZqd5xM0ymP8wIxosfkLqF7+g/jzrim7pJWB0btoe0ekAhI4hpRouzOKvfSGIim2Da8s
-	IFZDdGj0REObNs/0Y1zgrwYS+RMlK9zwgd3Cnz6jHR6kzNM4EIOOmdOlQ1EdGsRqtYrPeVZ5wun0i
-	eDumUDsXtzNO3Mf/eVuXxXMrc26oCFWVqfot3mOhYBJcQrsMWc5XJJvVfVqpez0+9GhCemYlcHt6n
-	gN7+26PpyTPndbZordZTclzg8av5hS+T6xq2pP2MyDhlgPlmz1YxRSTuKBeCC1V9Wi1eZramyf0ZT
-	THxWPmuQ==;
+	bh=Iyb1yCCXoNWzwopeqUCtWDmRJNo6vpZErakVCqwx62I=; b=0KXVXORX6ffPCpVpaaR6jpyVfA
+	Tv9157pGPWA10ivJ7RhxZ4AEo/UDBwXzwiy1gbEq4PB/d1yBHeZUvG5F5JhdN9+l7rdnxQJmjrE04
+	VoxZV8lj9ITjHE62QbH/OpyGkuEUoEhyzcY32cx0OVmYuoMEX7lfZ6c3MTqxyGNpfuubphcpO7vBu
+	SzJOrlNqB78GBcsZC5xcHA4YXrZEcWTTJpTIRKbtDI2djLkBHBxYlaQJ9vbP8ODZAwhHYzSWf8iAx
+	KLeyjrMYBgf6o7Cdi0KozNCpf2umIYYOuqSWkA3mf5GT+Wh3p1LIPezunJB6MAhGrpl2/oiTEWsdI
+	9RzHzBhA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xazGW-00000009sBx-2ZbQ;
-	Tue, 08 Dec 2026 17:46:12 +0000
-Received: from mgamail.intel.com ([198.175.65.10])
+	id 1xazIP-00000009srz-1c3l;
+	Tue, 08 Dec 2026 17:48:09 +0000
+Received: from mail-oa1-x2e.google.com ([2001:4860:4864:20::2e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xazGU-00000009sBG-2iJx
+	id 1xazIM-00000009sqT-0xP7
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 17:46:12 +0000
+	Tue, 08 Dec 2026 17:48:07 +0000
+Received: by mail-oa1-x2e.google.com with SMTP id 586e51a60fabf-4adae3eb4d3so23544fac.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 09:48:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796752085; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gAIIKojq9z+XzYwyly7/xsqIEwK+ImPhjEmovcvcbvMdfsqnFKkV3EV5GWRNhKYzbD
+         yzH0aO2foE97vI/JUmJ7EXFjdtilxA1Br4qVGSqwZC7A0JFNebc4BAjNjzCOVcSKUHT/
+         FerFvD/P91V3yJKYFgc/SyV1FzwXXEBku+ZTIX+2B+v0GcYPdjefPKWIaftZj5cPAZhs
+         NIDs9Mw7/F+ARKEjXNt/zkf8Ek+lwvgtqj7t/C9PuBwCcH+HwplUhkwwrreJF8xGCkbd
+         GEAydgKZ54EwLt7gqgHM0qrtAgRzq5gflCtYcn/KAr3+eF1virthjXWuLhvvnSCwPjJ+
+         TJWw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Iyb1yCCXoNWzwopeqUCtWDmRJNo6vpZErakVCqwx62I=;
+        fh=r7dBVJJXjLBqih7n52n0tUbKjeDBAMwaWRsjLWNPucA=;
+        b=BLFzehrkf1o+iQnqu0GYqwTd+qnmJ9F90azPmPG1vRnuWEjmG/POtSt9SsOmEaL7R7
+         uKnP/CQdf/2N0omPiVIqNg83Vecvt2Czlgd0HppjTJmF63LtWZ/P1d4E8X53rtcK+ZcP
+         RL/rBYp5MWFSFPI6Autu+It0Eo+5IjAme4Qq/2ckmPHTumdaBzk+xLysVesk8Js2mYWZ
+         0RiBk73tnitPU+NcYxrSX2H4J6tVfQsUE5dIy4VPbHzisVs2y/mUdpOEDYJFogxdQTZp
+         t4yo6czMx8ZeogbzfvGUE3TxaO/deCTx9t2KspCac/nUnTmt7WwZi/tltUXR2k90ynhO
+         rbmg==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796751971; x=1828287971;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=ge8j2VM+BIjTjkgu+Z3f23YtduD/NY4SdF7s81ff7/4=;
-  b=eedS1g2T3wMkW6lRzYvYaGmyMSm0VCQ5VQ19iRKzJlCBZ95ncO/QaOjB
-   gHqYcRx1SH2w5bSC/QcPiKQWD0CoqwU2nbs5cUIsjPHuNlAp559SoHGNJ
-   hwaPrc+PZ0susdUrI1U2atUYJRKDfxHsqK5PNgx6dGG4vxAvaBrWD14Hx
-   JgH5HxhkG3A+u7fochfkU1ogvCXjFYxUP7MTFzgE3iR2649xM92MQDzN5
-   WsffNHLKEnDoGH5bV7sVPTRckX4EcgDRPTjgobfjjZG80WgG7+mE/F0oH
-   Kq1aKLeaI8NoZ1kQNd3nFuBXRN+Iu4EogkX2hV48F6EL0/1UW3sgdnJ6K
-   Q==;
-X-CSE-ConnectionGUID: qz4EnYKRTsCo5wtDGO/SQw==
-X-CSE-MsgGUID: DhDALwmhSRGWKE1dLliBHw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5645787"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5645787"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 09:46:10 -0800
-X-CSE-ConnectionGUID: gq+1IuTkSnm7Al09v5wsgg==
-X-CSE-MsgGUID: U79o3GQBRX2knOgcj2TYkQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15246825"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 09:46:10 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 09:46:08 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 09:46:08 -0800
-Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.40) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 09:46:08 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Xvy+TAf/eyZKWUIKvJTRedHsaRk+RqSA0D0CpMyY1NerzGoPrjOgr/6S2AMkWu/MfpZjtBxNhcWAx0BW92wont6o2fyQHV2gu+ly6/uaFLmM2bAUVnlaXkrgEJUB0EBJXcE8YZQq06Al0fyK0Zxvc7MH8CixRV1VkU8ps4U5xa73oVJ6ET56dirFi4f9LVsrCY5RcPGdyWqPbepPyltRKhlz8tfef4dcRDPeF+31yFXgRMzJkgn6N/aozcxRnMuaffIF8VIFoqMWhCX4VSNh+3dw3MPvBgGZeGNxnovbAT+AFD4sd6WWmc2VAzwt8BXfHxpkSITcEvZO+50ZdMy2oA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ge8j2VM+BIjTjkgu+Z3f23YtduD/NY4SdF7s81ff7/4=;
- b=D6VvPYMr6ggNYWZe7L6lvARfoSw8A6s2AELWKym+OJUbTiaZ6OUZGGQ7ptCTuTKMuIV8WvD8nS3wPGjjwjgZ1ImGOK/toSsG2f6gd62tPK4hbtrLK9xVeSpJKR22XbD/MqiV1lLcgbpGvThuG/TmW6jz8GYvsJfCSjzOlpbVQS/pFz6w+Xf95cm0uC10NM7JZX/8p5hvAa59EhAwhq8k+u7MxJgZs+RCw2teEAlvDroyke2jT+ccW7sl5KVNLYYnL2FUKDnCkIQXPa7ybNPZEcijLKlW61/al+ubFxrBQtBmTsQuGfoKyqSW/Uf93G6Hbw6BtI2NNGD8ZJbAQN9GOw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com (2603:10b6:a03:540::20)
- by DS4PR11MB456666.namprd11.prod.outlook.com (2603:10b6:8:508::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 17:46:01 +0000
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc]) by SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc%7]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 17:46:01 +0000
-Message-ID: <d9f19728-ead1-4fb0-bfab-4c775c2c5409@intel.com>
-Date: Tue, 8 Dec 2026 09:45:58 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm_mpam: make the mon_sel_lock guard return -EIO
-To: Ben Horgan <ben.horgan@arm.com>, Ping Li <leeonion.muyu@gmail.com>,
-	<james.morse@arm.com>
-CC: <sashal@kernel.org>, <andre.przywara@arm.com>,
-	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<fenghuay@nvidia.com>
-References: <20261022062335.758832-1-leeonion.muyu@gmail.com>
- <2f70c83c-b009-4c55-a021-c0a31ef02057@arm.com>
-Content-Language: en-US
-From: Reinette Chatre <reinette.chatre@intel.com>
-In-Reply-To: <2f70c83c-b009-4c55-a021-c0a31ef02057@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MW4PR04CA0386.namprd04.prod.outlook.com
- (2603:10b6:303:81::31) To SJ2PR11MB8370.namprd11.prod.outlook.com
- (2603:10b6:a03:540::20)
+        d=gmail.com; s=20260707; t=1796752085; x=1797356885; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Iyb1yCCXoNWzwopeqUCtWDmRJNo6vpZErakVCqwx62I=;
+        b=EEDy0xDMMakcmsXAPowkXYlisRSh8ReZl5EeGC6Sz7CL/shqbZYfZOH/VPCaAvQlud
+         M4B29HVZtCcfhlNizHiwsbPt8AgwKpzg9dRwMip4AygPgFF/v8QEWb4axveFb/Taow2E
+         Z5x0aYBftptGl73SKAlLtyh3qmVxMIzig0LYrBuL5Bl++Xjz4DBiv8qLNXJCoeOD803e
+         uUK/b5zImaegtJMlJo5uYY0ID5nobPrQxmY67gho7q3/hiMpeNZ2/Jnh/A6K7TCeVswI
+         utyOn9p5q9uGvZjraM+CP0cNl5madyRNgHN3EUrENGArfdRoE+D/sA2K7i7lteMnzPej
+         zEaw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796752085; x=1797356885;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Iyb1yCCXoNWzwopeqUCtWDmRJNo6vpZErakVCqwx62I=;
+        b=A1d/SWyn/NwAVS1hd7qn5XYzAknkYEKAHOiUeSJSBvGZ9IEJFUu4/VQth61fKt3CjH
+         5A3oRPFG3FQdfbZ3xKS7a47JaLycxYB5b8ohVFHNMWN6FGYDg9ON891o42fHjz2ph9Hc
+         CzEsdsSw5vEiQU34tKw9EE8ca8W0HnTJh9T9Rqw5tynwtzeMOH5pAkOF4FH+RJjcyrSh
+         8Q1gqOuIxOiTT1tka52f5ifzU0asMZ46PQJ+K2zrN8BiwX7HmyFnpHqT8+2Z9pNps+g0
+         iqeCtlRvCEVdoq1Lv2rdqlM/gbEtoo2Y7UKVfolTDQMAC3n9F9CmgZTLjiUy7XOiFwm7
+         /+LQ==
+X-Forwarded-Encrypted: i=1; AL+hErEr6sUvZk8m7TiZGFblzGMXpXbzppDULK2OcSFrz5kKmj3LoeQnW08PkuyzQsGuRoAsHKwFzEoC8XQ60sG+p6vv@lists.infradead.org
+X-Gm-Message-State: AB4q+uEVcuuM9wu7ptbTVYn8O1ZJVwFFiBd9lrQwiE/KGYmBmNOGkHyn
+	BEA8iiggX7Dg1Id5E605lhTZmdel74XxpVzItvTR/UnARNTNBmMmlHLI//8aVa/NwtQxx/CK90I
+	4TUeENXLyAAPnpgGFmY7lWky8P46dk1E=
+X-Gm-Gg: AZFdTZfgqyNSwtsWbLFl8iFJOni+8CsMcmP+eTCoexsWvsoFghFPNepxQEUuKMy/PR8
+	DBCgP5u64biQ6Fjmi7KC9+rtZkEZskvLhySrovFrgxjvrMWklo1TEOrOXHE9FOrZCWZTQExZiir
+	u3Yop4Z8Rlqf+sZBEZxPH4+ptgcERthcjhQrfiM7BOpsbpvmC39VNP7Lu6H6LMkfOaDJFufV8NQ
+	mu0L5ebV9S8kv9FKMX0WLfmJcJ9YwWIFRS9tEPaE20piG6gL6lWMs8lkyrPo8aPj7F8ekvIGv90
+	wWQqrDlFM0vl8n7ZB9rShjT+fLwyl4H67zGdflvuNVX6JbDRIfcUbIu3QI7hSVjpjn3oopuPhBc
+	IR5X2Psg9zyqxQxHl9LtvaTVkSxTmF8kc6VWD75m/czx+3EunNe0Qc6ErguFZNWPp7KoB6sye/H
+	nKTHgXPaqGqt5+6SGHdEDpRmdc9n9yiYdZ5tFJ87M5JkduCPU4oynPO4JaPy1jXeg=
+X-Received: by 2002:a05:6870:9d0b:b0:475:e066:7714 with SMTP id
+ 586e51a60fabf-4e3d680b49bmr12367818fac.27.1796752082852; Tue, 08 Dec 2026
+ 09:48:02 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR11MB8370:EE_|DS4PR11MB456666:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4ae1bb86-8a71-4bd2-f398-08df55531f6e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|11063799006|4143699003|261021121427099003|261009223027099003|22082099003|18002099003|261102123227099003|56012099006|261026140227099003|261022105027099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: N9LawcQ64PlJJ04jXSw1i5KiGDEuZP3ppACCCtGgEgsMFQKVQc2Me7KsO6EuLslLcTmtXhXWYaV4kPDId/nsP1c1DLgMlcStTkx5MF8IJ0G+z7g9ELtN0bJBAWFm1ax1drqTENgms2ou0LaEQYZq9yn9+fWhlCpUpHFVexIvq9PHf92q8GHmmM5TbAYtjJV+9u6ZUSJ2vHhohieOGC2gOiwhnZvQFBHYogbS7cqyWStR5PaFs6DH1djGSwlR+eUVdooO09QKliyjFf/zOmYkBzewML8HlcDELdmOVPoilggYhQShnW2VeJcFCDPfjlJdjQCcThPmgYvFT+EgDzTbX0kV+JwDI8nK6Ds12w91oWdQfWYLCTNNnsXAEYrYmtuVcT9yQP0SpYtfoi+zE29f4d5GfP1aweoEPQSYGTLMavp8Acn6QT2Ua0m4BuTTjq4mOdUum5U9z+3k4lD6T+lw2s9cKaPLvKF1n692kMQ6HKcoluAUQIu1X8h1WhJJwQc4U4GDjQKv/AmDnlMujS6bDeXr44yBintsvp9sYOLtYidV4T772RSnV+DiCtNLcUYEx+dLj48Dx62sRpTT/FEURASLKcHInlfXg7FzKpTxEQHLhtRAfMcUcDuQTW+WIRrN
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8370.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(11063799006)(4143699003)(261021121427099003)(261009223027099003)(22082099003)(18002099003)(261102123227099003)(56012099006)(261026140227099003)(261022105027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?aXlHenJxWmZvUDlHRHo5OUxxTFdPckNvaUt2T0o3TEZHcDRCNWRvSU44aUJ4?=
- =?utf-8?B?Zk8xTHVNOVpObG5vUDZENmpneGhyckYvVnNRVEVtYUNEdWFGTURUR3hpa20v?=
- =?utf-8?B?bHV0T0V4VDZESC9EYlpNWGZ2YzlsNnBMQTNTMEVzQzBuRTdLVERoUXN2OVhL?=
- =?utf-8?B?aVFmTjFqYnFGZ3MrdHVmMjBzMmsvVlNLMFM0MUJGdVZYKytXTzRSZHBLRHhr?=
- =?utf-8?B?bDJVZjhCZU9tN01paWpVRmM3cng2MmoyTFlQS3ROMXdPNFcxdGJKYmo5dC94?=
- =?utf-8?B?RFdOQ0RwblNlR1RNdjFiK1FkL0RDYm15eURlMnlxTjdacHZONFF3L0I4ai9M?=
- =?utf-8?B?MmlubTdLaUlwTUZoQlJKYm5XUXJMQmFyVmpqR09DbWpITmRtWmNzK1lUZnF1?=
- =?utf-8?B?MHVQQkJRRXVIQnhjd1V5K3Ezd1EwNmdDRDBkTi81VUVma2hqV2RNZTVuM0sr?=
- =?utf-8?B?Uk9uTGxIL3R5Z2s2Y2tJODB6QllUbWpXTkZkcXhacHJHRmh6UEQ2MzErR2pS?=
- =?utf-8?B?SDRjUm9zb3V3dUhUbm9WNkZvZm5XSFhOb2wwSkhRRVlKZFVyZ0FFM25VUHJL?=
- =?utf-8?B?cjRsR2FpRWgzRmZlZFoxRkJDZzM2cnhSeG5HSTVma2VWZXdCSjVaYmRxbWN1?=
- =?utf-8?B?K2ZvL1lhZkRwQ2dKN3FTZFkvY3VoOHdKVnA1NHBaSGRiMExYMGJjSVFPRWF5?=
- =?utf-8?B?R1VPL250Q2NmMzFlb2xza01IRkpoNlE3ZEkxVzNJVHdGcWVleU9iWmxrbTE5?=
- =?utf-8?B?RmVyZTR0VjRnalZ3cVpmaGxwS3U4MHlmYURjVWsvbE4vRWd3ekw3bWFrV1VG?=
- =?utf-8?B?WHFwRmVOVWljczh1YUdUK04rL1dZZWVNcmlGT0J2cFkyaUcvY0p5U2hLQ1g3?=
- =?utf-8?B?b0duZ2FxUkJWQm1qdVcxNjRlcXlzcHVhS2tzN01TQXVYNFBXQTluNTQzb0I5?=
- =?utf-8?B?eGVWNWlrTzdJQjI3RnVGZ1E2T0pZcmU3eWlOSzE3T0kzd2sza3Y4bmR2dVVr?=
- =?utf-8?B?YVNXZHFYR3lFRmlqU280WVBkL24wWHIxTWl3YWY0cXZLeWpsWlh5SW0wMStN?=
- =?utf-8?B?aWFIb2djeTBXS1JKU0h2cTU4YzBLSG4vckoyWTB4d2ZDZm5zWFpYOXJ2cmly?=
- =?utf-8?B?QjRQd1VBa0tNamJKMmtKWTNPTGxhanN0N3FVS21OQ3FlR0tBS2JmdzBqQVpK?=
- =?utf-8?B?eGNpay9ZeFNIMlFYL09IdHhqSUphT1FoZVRvZFpVdEM0MzA5SW4wNXcxaTFo?=
- =?utf-8?B?UHM1WEhlaGlyZ3hOVzJGaHRUbWtoTjBocGV6WVExZ3FBN3IxenVhejFiMHNO?=
- =?utf-8?B?eTJBOGxrNmFNTnY3ZDlZdk02a1cvNTFPUjhlZmc3aE9pbVZhZzQ3cmdQVHND?=
- =?utf-8?B?MkhQVzc4a09ZR2tHenpOTzRSdXoxY3UxVWhwekR1dkEvVk5Lb1UvaUlPV1B5?=
- =?utf-8?B?djF0b0NqRy80OFk1M3ZnQlhtdTlaZzN6VVJFZ0U0ZFBwTS9kN1RGcVYreWxv?=
- =?utf-8?B?NHg5bFBZYzdBRytFS2RFWno1SGZiYTBQQWFBd2JRVVc5UUppVkFDTlI0YXVV?=
- =?utf-8?B?TWcyZkRQdVIwVDFmRjNrQWkvdGpyZGY2dHpVMkZ3cTkyNHl0eSs3QmJBMTdu?=
- =?utf-8?B?ZldIcHQ1bkRMQVBtOFRPSVpLSU8wTG9xU3E5U3RIQUYyUWZkTFBjSmViaE94?=
- =?utf-8?B?NGpxelBKV1NJQ2VETDJRRlBaK0VrcTZ0TXdTYTE1MUl4M24yMi9sakgwMEVu?=
- =?utf-8?B?OUxZaDRqSHgzQnJRN3BPeUhQT2xTREp5RTQxMGFCdHZsVlMxV3ZhanpmczlJ?=
- =?utf-8?B?dDIzTmJjZDlhNFhLeFhYYjlFbUg5cDRHN2VabFFhRTI0RlMweDRuTGc2K1dw?=
- =?utf-8?B?SzA5TysxTmQ1WnJ6b2tCTndUVjdYb1RXQTdjRHhnSFJMcXNyNHk2akhxbjRP?=
- =?utf-8?B?ekl3UCs3Ui90TFMzNzUzY0N4eFNhRmpodWd3VDFBTzB0S0RNMnhXTytUQVVV?=
- =?utf-8?B?VGFHMGZQOCtWRXhEUlN4MklaWE5wYWViTVN0ZjBvZU5HSFI1NWY1U1ZTZGtw?=
- =?utf-8?B?cW5oL21xeElFNDRXWExHbW9EbW9iNDNhaG1DdFd1NVlYU2gvT2tHWVNlalFq?=
- =?utf-8?B?R3d4SXAwOXdsWWYzVUVva2NsSXV1a3pxTHVwT1F4Z2d6VzZScUlySVB4dk9u?=
- =?utf-8?B?TGtCTUZSa0RpTy9XbkJVMmIxREt1YStWd0JzY3JybVhuTTZvbmdGTW5nRXFG?=
- =?utf-8?B?cTVQZjRScEhNb0JyRU5qMmo4L2hoQjBwSGxhZUp4UDZzd1hCTzNtazhnblhs?=
- =?utf-8?B?TTh4YmE4aEJyK0xHOGFobkpaSnJtZUVERnBicWJlSStSRkZOZWNvRXpHZEpH?=
- =?utf-8?Q?OAeMe1B2zvpIhBlQ=3D?=
-X-Exchange-RoutingPolicyChecked: EvFmWGKFHD/tlkqs3xPhIqd9wiY2EFDHzcdfg6YqRxVSVwUaZk3ndYqqcK6CL6O3JjzPZiYlagUJlEaZ5pJXEkTM3ERRgnuT9Kj3Tbd1PIet4vyFFbmPargho6s8kEULlRm1Tu2VTUEe/0cV8MHgKdADmslw/x6Ml1kSYMIFdSm4t28QxLpxNza2FgwDTEPKUrgpTUJzQVSPiLuO31oWXzu5lm6Zl6dgexe2cHFgpAnGdoBUI649RsmMksu6gOcok11/E6NKbxEOLi7x1viIKow1ZXWJVLDfS1jWzgfcO5fLItHoyr31hlrsvvr/S5ldvb22GzlfnMdaoNcxxmMaxA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4ae1bb86-8a71-4bd2-f398-08df55531f6e
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8370.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 17:46:00.9974
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: aIlZUTx1JszEzI8hHuR8r56sXzwecsHGMu0j0VFzU6QxuwF+upyDYrw9bvs8M7FdFpXoI4qgjENMbr6tABjmMPC61Zb6KnkqavZP9kblRrI=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR11MB456666
-X-OriginatorOrg: intel.com
+References: <20261208-mt7620-pdma-net-20261208-v1-0-870182e54926@gmail.com> <20261208-mt7620-pdma-net-20261208-v1-1-870182e54926@gmail.com>
+In-Reply-To: <20261208-mt7620-pdma-net-20261208-v1-1-870182e54926@gmail.com>
+From: Jie Feng <hjf3108@gmail.com>
+Date: Tue, 8 Dec 2026 09:47:25 -0800
+X-Gm-Features: Aa3M54rR7XHlzgcRzekkVoepJYEjIH42XY-_rqeRugcGNjNiE84KrzRBEUH_3AI
+Message-ID: <CABOQOSWABs1RykARmxByBGkdZHnq-YwS+N8YEyCKLZ7VNxBaXA@mail.gmail.com>
+Subject: Re: [PATCH net 1/2] net: ethernet: mtk_eth_soc: fix PDMA TX buffer ownership
+To: dormancygrace@gmail.com
+Cc: netdev@vger.kernel.org, Felix Fietkau <nbd@nbd.name>, 
+	Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Stefan Roese <sr@denx.de>, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_094610_743147_46278837 
-X-CRM114-Status: GOOD (  11.80  )
-X-Spam-Score: -5.2 (-----)
+X-CRM114-CacheID: sfid-20261208_094806_286685_17D3A8DE 
+X-CRM114-Status: GOOD (  30.84  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -185,42 +123,141 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ben,
-
-On 12/8/26 8:52 AM, Ben Horgan wrote:
-> Hi Ping,
-> 
-> On 22/10/2026 07:23, Ping Li wrote:
->> The mon_sel_lock guard class reports -EBUSY when the lock cannot be
->> taken, but every other failure path of mpam_mon_sel_lock() returns
->> -EIO.
->>
->> Encode the error with ERR_PTR(-EIO) in the guard class, so that
->> ACQUIRE_ERR() reports -EIO as well.
->>
->> Suggested-by: Ben Horgan <ben.horgan@arm.com>
->> Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
-> 
-> I've passed this patch on to the arm64 maintainers and asked them to pick it up. [1] I've reworded
-> the commit message to include a possible user visible effect where resctrl treats unknown errors as
-> success on monitor read.
-
-EBUSY sounds like a temporary failure. rdtgroup_mondata_show() translates EIO as
-"Error" that indicates a permanent failure while it translates EINVAL to "Unavailable"
-that indicates something that can recover. If EBUSY indeed implies a recoverable, as in
-"try again", scenario, then EINVAL may be a better match? Alternatively, rdtgroup_mondata_show()
-could handle EBUSY just like it handles EINVAL today, by translating it to "Unavailable".
-
-> 
-> [1] https://lore.kernel.org/linux-arm-kernel/20261208163130.1840164-1-ben.horgan@arm.com/
-
-Reinette
+On Tue, 8 Dec 2026 at 09:46, Gleb Pesin via B4 Relay
+<devnull+dormancygrace.gmail.com@kernel.org> wrote:
+>
+> From: Gleb Pesin <dormancygrace@gmail.com>
+>
+> PDMA packs two DMA buffers into each descriptor and completes
+> descriptors one at a time. mtk_tx_map() stores the skb in the tx_buf of
+> the first descriptor, so mtk_poll_tx_pdma() frees a multi-descriptor skb
+> as soon as its first descriptor completes, while later descriptors still
+> point at its fragments.
+>
+> Keep the skb on the last descriptor of the frame instead. QDMA keeps
+> its current placement.
+>
+> The same function has three related problems on the PDMA path:
+>
+> - The descriptor slot is chosen from the fragment index, so a fragment
+>   that is split because it exceeds the maximum buffer length reuses a
+>   slot that is already populated. Alternate on the number of mapped
+>   segments instead.
+>
+> - The error unwind stops at the descriptor that was about to be used.
+>   When that descriptor is the ring tail it has not been mapped, and
+>   when the failing segment shares the previous descriptor, that
+>   descriptor is skipped. Track the last descriptor that was actually
+>   mapped and unwind through it.
+>
+> - The linear head is mapped with dma_map_single() but unmapped with
+>   dma_unmap_page(). Use the matching call; fragments keep the page API.
+>
+> These were found by code inspection while preparing MT7620 support,
+> which uses the same PDMA path with scatter-gather. They have not been
+> reproduced on MT7628/MT7688 hardware.
+>
+> Fixes: 296c9120752b ("net: ethernet: mediatek: Add MT7628/88 SoC support")
+> Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+> ---
+>  drivers/net/ethernet/mediatek/mtk_eth_soc.c | 30 ++++++++++++++++++++++-------
+>  1 file changed, 23 insertions(+), 7 deletions(-)
+>
+> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> index 6c8b039fad41..afc92e39c5fa 100644
+> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> @@ -1422,10 +1422,16 @@ static void mtk_tx_unmap(struct mtk_eth *eth, struct mtk_tx_buf *tx_buf,
+>                 }
+>         } else {
+>                 if (dma_unmap_len(tx_buf, dma_len0)) {
+> -                       dma_unmap_page(eth->dma_dev,
+> -                                      dma_unmap_addr(tx_buf, dma_addr0),
+> -                                      dma_unmap_len(tx_buf, dma_len0),
+> -                                      DMA_TO_DEVICE);
+> +                       if (tx_buf->flags & MTK_TX_FLAGS_SINGLE0)
+> +                               dma_unmap_single(eth->dma_dev,
+> +                                                dma_unmap_addr(tx_buf, dma_addr0),
+> +                                                dma_unmap_len(tx_buf, dma_len0),
+> +                                                DMA_TO_DEVICE);
+> +                       else
+> +                               dma_unmap_page(eth->dma_dev,
+> +                                              dma_unmap_addr(tx_buf, dma_addr0),
+> +                                              dma_unmap_len(tx_buf, dma_len0),
+> +                                              DMA_TO_DEVICE);
+>                 }
+>
+>                 if (dma_unmap_len(tx_buf, dma_len1)) {
+> @@ -1597,7 +1603,7 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
+>         struct mtk_mac *mac = netdev_priv(dev);
+>         struct mtk_eth *eth = mac->hw;
+>         const struct mtk_soc_data *soc = eth->soc;
+> -       struct mtk_tx_dma *itxd, *txd;
+> +       struct mtk_tx_dma *itxd, *txd, *last_mapped;
+>         struct mtk_tx_dma *itxd_pdma, *txd_pdma;
+>         struct mtk_tx_buf *itx_buf, *tx_buf;
+>         int i, n_desc = 1;
+> @@ -1626,6 +1632,7 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
+>                      k++);
+>
+>         /* TX SG offload */
+> +       last_mapped = itxd;
+>         txd = itxd;
+>         txd_pdma = qdma_to_pdma(ring, txd);
+>
+> @@ -1638,7 +1645,7 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
+>                         bool new_desc = true;
+>
+>                         if (MTK_HAS_CAPS(soc->caps, MTK_QDMA) ||
+> -                           (i & 0x1)) {
+> +                           !(k & 0x1)) {
+>                                 txd = mtk_qdma_phys_to_virt(ring, txd->txd2);
+>                                 txd_pdma = qdma_to_pdma(ring, txd);
+>                                 if (txd == ring->last_free)
+> @@ -1673,12 +1680,19 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
+>
+>                         setup_tx_buf(eth, tx_buf, txd_pdma, txd_info.addr,
+>                                      txd_info.size, k++);
+> +                       last_mapped = txd;
+>
+>                         frag_size -= txd_info.size;
+>                         offset += txd_info.size;
+>                 }
+>         }
+>
+> +       /* PDMA completes descriptors individually. Keep the skb until all
+> +        * of its mapped fragments have been consumed.
+> +        */
+> +       if (!MTK_HAS_CAPS(soc->caps, MTK_QDMA))
+> +               itx_buf = mtk_desc_to_tx_buf(ring, txd, soc->tx.desc_size);
+> +
+>         /* store skb to cleanup */
+>         itx_buf->type = MTK_TYPE_SKB;
+>         itx_buf->data = skb;
+> @@ -1725,9 +1739,11 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
+>                 if (!MTK_HAS_CAPS(soc->caps, MTK_QDMA))
+>                         itxd_pdma->txd2 = TX_DMA_DESP2_DEF;
+>
+> +               if (itxd == last_mapped)
+> +                       break;
+>                 itxd = mtk_qdma_phys_to_virt(ring, itxd->txd2);
+>                 itxd_pdma = qdma_to_pdma(ring, itxd);
+> -       } while (itxd != txd);
+> +       } while (true);
+>
+>         return -ENOMEM;
+>  }
+Reviewed-by: Ho Jie Feng <hjf3108@gmail.com>
+> --
+> 2.53.0
+>
+>
 
