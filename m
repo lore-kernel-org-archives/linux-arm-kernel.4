@@ -2,71 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 401D5606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B073E606A32D
 	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 20:19:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BFzokgAA;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Gk0FCsKx;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=dO227l7Y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SCzSMyYA;
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=FC5/nlpx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
 	Content-Transfer-Encoding:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=lxP49hBDUdHtBfhGKHTLI3KPf4VtKN2rZxkHMkdesPo=; b=BFzokgAAvILo9K
-	KPOMXq7+VZVhDzGdRrFyu+2ibsdXbSxjMiNdHMySllaoe2x4pcmpjQ9Cu6c+fQNESG3y8n0wCi6EN
-	XhFnIeb582REtRxecTIB/ZKlHOrhGRI+27lUOOpUpj26z1+NCF+fzs+BUHxFoDP1cSOyCgcWYjnLV
-	dvO6bZmXJdIpOJ0+3LjKLuniGAgebnmwuQnQofKUqil5Pvv+SopZ+LnP/BDTGuiX0HhWcac8P4AFC
-	tTFO0TfjBoSAlQgtV8SpdFA44ajRyu0gcA0XULuVQFNYBt5DE3CTDttuoWNMBpE6IUl3PmRGMpdUO
-	J1WXvJbh+BF+JSzTjnDg==;
+	List-Owner; bh=RqF3kQwVHZhBD34x9gsI7NXFq64Z5m2k1yH6Jd4dYCM=; b=SCzSMyYA2aqMWJ
+	jX9NIoXg0yFFpCTKQgYNM4rfJHxwmLlLRQ22X1mSBTbOxdn46I7a2xILvhtSAkDciANcXKOUOGvEJ
+	03C4oQ4bHDFXYgV/Fn3TPThpXxeO7V6QnhBWv1aaSEn+gHDx1G4q4aQQ1eCC1f8JPsrTW33mbsSGD
+	zW48bY0v70bs9SEhY+Ql+1AXDdGyErVeBaf41pNDi1vKImBSEPgphlIGFsxBvTvkDG01SKJbLQHK8
+	BV6LeAipazzE8R0NSWdRadOOTuf1gKrCspk+EQA1bbHzRwz6hOFhIy78h848A1j39TB+XYIsUmBGr
+	wd+NfWfT+osn7CK/G9hQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb1eF-0000000AF3X-1Dvw;
+	id 1xb1eJ-0000000AF3q-2JvC;
 	Tue, 08 Dec 2026 20:18:55 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+Received: from mail-westeuropeazlp170130006.outbound.protection.outlook.com ([2a01:111:f403:c201::6] helo=AM0PR02CU008.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb1dy-0000000AF2N-3WvV
-	for linux-arm-kernel@bombadil.infradead.org;
-	Tue, 08 Dec 2026 20:18:46 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=MIME-Version:Content-Type:
-	Content-Transfer-Encoding:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=lxP49hBDUdHtBfhGKHTLI3KPf4VtKN2rZxkHMkdesPo=; b=Gk0FCsKx+fTuSYM6kWQF9JziXR
-	yaiuihYx9BhVluNk6E5iO9+b2C+Uq9ymzug8DbWyir0HbwGVokYmznm5tahTNUDdObP/ilm6s3r0K
-	VpdtnKdwKmp/AqXhcJEh9vZTPbdYlu9lZ2saScwHiyOrsS5Lx5VfU7MuXk0ZmyWZ0YR7CankblQHx
-	uNEiYcfnchQGacy0xaujTLRdS/sGNdCu8TwD5E/GkxOP2SrNrVymZii9yhAyzYGBZ0sR2cy100wXz
-	BboVQ1a4vuPtN/MxrRyxmRnwu+rdgRRJZD4f4bps9VVncmUW+A7kOFYo4+U79DJqMQX3h7k2AyJDo
-	Eb7EewxQ==;
-Received: from mail-westeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c201::1] helo=AM0PR83CU005.outbound.protection.outlook.com)
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb1dv-000000009PW-1QX2
+	id 1xb1ds-0000000AF2A-2UhE
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 20:18:33 +0000
+	Tue, 08 Dec 2026 20:18:44 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uu2dYQ+Sdw8n75ZSz0zybIe431z0rQ/CGY4LDwfNNUL9Mlk4aztjit95z+ckJYO4NM+ze20NsdiVcqp9qeeRL5pKnXX67pj0Q7uNtk1lYuwyZGR7ElCdahbm/DdX/0GUWVqPjK4tIMqG774a08R8sOnt4AY/9i7KzxnA19eeevS7QE0wctHJ92Ufcbp/6Wz1xOjrNp9jMU1qKSdl9GIp9qvGpI8lEKqagxniAQaHk7CTqiKFT23YHWjSWxxxxSyogXGfVGZJXLqiNH2Y8lLaXMd7iYvufmTn1/Fa5k3/Sw/Le+H4Nh2e4uMBxT5BMY4uB/V1wFhM/T5BI6777mpJbg==
+ b=JEHgSr5geFxUXnzi2++neLdlp3/9WsxeE6Cgetp9zUZcccea+Q/Ae3xchgyR+FU+qAMskO1cuLMGLSWZbe4KYlqrv3ohH5taqkLhj8v74toAO/64VojG3cj76Qy3591/HJbZzQ+pZQTLjJOwvQOH+r24VKJy3km90x3Gi+fgqOi84jVe9U2j+lX4+F2NnlXMso4GWt/Q2YrjXerFMrJn8Lg0XLYmhVWmVsE0yXsa9lGh8Uw2kS7eaehs/H/CMV9rLdKTc80roYL4Evn5Gd+2ddeTMTC6HXyeM2Ki0kCMGbi9y3Uf46zolRvJhG84hD8mvoVx5wv6Q72mcADssMxVIg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lxP49hBDUdHtBfhGKHTLI3KPf4VtKN2rZxkHMkdesPo=;
- b=DqFMtdeBUzlLpbfPQzMlUAsM89ulVZXL4ZuUnDmcVRzP5B6T0xgPL9IHt5zdVNl2hjHAHLRWHVgrr4Tlddmt4yyRZtH9AJjkgkOgmDfIYCG1MnUEJ+UgyT3oNZAEcuHOAT3W3vJSVefckh1kKoSgFYKDD97C8ihYoz8TphGLWS5hD6bKyFen1gvoJRKEUzu+6Pj8Lhd9j+UFKOV8DbnJ1faLWPBcnVWuJQ9a9o8KFCPPjjgoUGrWUfBlsTPMAOB7YwsOKybzJar88EN9v1TF5/o/oJpvCcOXhMrt7skJi7a2tVFMcyHurpsa3VUTKF1TZ6fmcfgHZHXB17VuqDl/Iw==
+ bh=RqF3kQwVHZhBD34x9gsI7NXFq64Z5m2k1yH6Jd4dYCM=;
+ b=vOGRuN3NBdveoTa5kmIw2211mL0mUYQQmF6tm+AM/r/P0wSAKb3iyt5MnVOPGMwsUFqtmXiJ7HhLtJPakt8ifVqmg8aOLeEltSq/GnGJc0HcvSi8Sz1tEmDS2BMbIUPp2108Bdp+AfpumEmh1OZzS/1WClEIfKTeKv60sum2hnSrs4i2sGAX25NvTdjBuOGRpUpJ8M2SR2pyfen813CqX9e8yicq9Utm6YG0RO+Nn6lGaf11XJoPu3NyT3/VhXnGtmSZYgpUFu8xfnBvt/iFeXinDqU5CElge7yqxaoRQBsv8Yedkdt6ySZz4WRIxfOcU4sXuG9nnWJdwsJSnQHQxA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
  header.d=nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lxP49hBDUdHtBfhGKHTLI3KPf4VtKN2rZxkHMkdesPo=;
- b=dO227l7YbGKo8nhWamRqDhnjQjA6UrosPRJjmNd0hEJN0eto4n+S83qng4dyaEwIiEtbX4LUtN7Dy4yc6wOs0p0RXdSqZIDIM6QrErlPLu7A+zpVoef4M+D8ZQ0GDXM6Xi9GZQhmTQWm8PSysM2QMKMAixHrOv5kj+2ozhpgWCu0wHvryVBNZzwD5fq+O+7ewtIZUBYzuOIu8E8d+8qePOK401Q4GBplpjcS0dc+9IC9TIk8gbeYNlhtqfkLdw7Cl/oFJYoldFZH66wC3iSzTfmmW30zm/jUzskIgL53CRPS76wNgj9yB+i7/ydGXtfPS7qMiz2o7AWGeIf9ZBI4fg==
+ bh=RqF3kQwVHZhBD34x9gsI7NXFq64Z5m2k1yH6Jd4dYCM=;
+ b=FC5/nlpxYddCREgb/hy25bkzn8RZ/x4OxYgLDNP/1nzX8xkR/KrYa0HKpiKwGKrwEiI8V9ygR+Rn5XGORNgjXxg1bYVD0jJtKYH+WIRThEIOjOnOxRqwB7ZLNJw7cY6ECbkDb26j5pEUrSIJrYdZTqLTJ9CFAliQTFuZlCdZ7imyHn8BGH0QiGMMr26TD23881xsP6PRyqhT0eC4Twd413dH91bNIDbN7DC4XV5w2AhG8qzoc1iF0M6OwUOqJUut2OTAuydoGxGNmj8VaZ78hhIWTkXDQbyZrILvWDP5L1anjalqrOCjF1vedUXGEPlFF2XnV80X8RZPporPKpC2jA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nxp.com;
 Received: from AM0PR04MB6900.eurprd04.prod.outlook.com (2603:10a6:208:17d::10)
- by VI1PR04MB9955.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
- 20:18:26 +0000
+ by AMBPR04MB245885.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec
+ 2026 20:18:24 +0000
 Received: from AM0PR04MB6900.eurprd04.prod.outlook.com
  ([fe80::7fda:8431:ca1b:b023]) by AM0PR04MB6900.eurprd04.prod.outlook.com
  ([fe80::7fda:8431:ca1b:b023%4]) with mapi id 15.21.0709.005; Tue, 8 Dec 2026
- 20:18:26 +0000
+ 20:18:24 +0000
 From: Vladimir Oltean <vladimir.oltean@nxp.com>
 To: linuxppc-dev@lists.ozlabs.org,
 	linux-arm-kernel@lists.infradead.org,
@@ -79,76 +63,76 @@ Cc: Scott Wood <oss@buserror.net>,
 	linux-kernel@vger.kernel.org,
 	netdev@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 2/2] soc: fsl: qbman: flush qm_set_memory() on Arm64 as well
-Date: Tue,  8 Dec 2026 22:18:03 +0200
-Message-ID: <20261208201803.645869-3-vladimir.oltean@nxp.com>
+Subject: [PATCH 1/2] soc: fsl: qbman: fix race between finding and filling an RCR entry
+Date: Tue,  8 Dec 2026 22:18:02 +0200
+Message-ID: <20261208201803.645869-2-vladimir.oltean@nxp.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208201803.645869-1-vladimir.oltean@nxp.com>
 References: <20261208201803.645869-1-vladimir.oltean@nxp.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: AM0P309CA0010.EURP309.PROD.OUTLOOK.COM
- (2603:10a6:20b:28f::17) To AM0PR04MB6900.eurprd04.prod.outlook.com
+X-ClientProxiedBy: AS4P189CA0038.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:20b:5dd::10) To AM0PR04MB6900.eurprd04.prod.outlook.com
  (2603:10a6:208:17d::10)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM0PR04MB6900:EE_|VI1PR04MB9955:EE_
+X-MS-TrafficTypeDiagnostic: AM0PR04MB6900:EE_|AMBPR04MB245885:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: a17b46d8-dc62-4f7f-91aa-2822189e8d42
-request-id: c209f0dc-00ff-4abc-79a1-08df55686a55
-X-MS-Office365-Filtering-Correlation-Id: c209f0dc-00ff-4abc-79a1-08df55686a55
+client-request-id: 7cb3dc21-6e9f-4b2c-84a1-d30b2e60c667
+request-id: be3761c0-8072-400c-1b0e-08df55686947
+X-MS-Office365-Filtering-Correlation-Id: be3761c0-8072-400c-1b0e-08df55686947
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|10070799003|19092799006|376014|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261022105027099003|261022075727099003|261021121427099003|261102123227099003|261009223027099003|6133799003|11063799006|5023799004|3023799007;
-X-Microsoft-Antispam-Message-Info: vVRT8cq74h6YwVPtdIwEenmpS74lT/VqMYBMOxX0g8W/MkYvJX/Ex2/cenkBPJa46Y9GCsh9Bsq78JiE9bkyh6t3xUbrIRXEf1qNYJyizcZF1U8aV2jld6ZRH5iNNmC4ehh+qglcmcpvZntr8dfxCMvEb4HzW6GoWAXSGaoP0L15bRlZ0PUcota6O7X8+WfvJgmvzh/N6oQub5gMK6Ad1Bv4McLH2XSBKJHfdHA4jd8Vad+efpNYK79U29Rgd4PkZrA6vWo68qaCHgFGhMRWx6Z3WEAYBDseClyAGGLZoFTuyaSg8umn3Ox0vn2p81KLrQ/filu9mdYnMPeGGW8XEzc3+ZFpBOfW7J0Hk5vO4HyvN/yQLAmvsjKLLdVNWDXA3BoLU74gFDPAokRB3/7N6kmW6IK6TsFP9kmQcZYfuMKyitriBUG0hjq0TJYYM4vxWc4e/lTfkjNuuHaFrdTKiChjgZv391OqodjvbPtgRpUKS00rmYLu5g4D4tyvy8QF+r1pDUa0pMCLUZq46Q/7Q7zRriwSwcI600YXb/5j+HM37aMCo3R83961munRqa/R8eExVN0P/Fhm7eJGIGQVqDftG3v3BjysV9KJXx78n+1GJUbUa7iD4vZ018KLXIbwgHI6u2oMR6gZJUOubN0KPe9ns3OnesJZxu3+xibdlsE=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(19092799006)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261022105027099003)(261022075727099003)(261021121427099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(5023799004)(3023799007);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|10070799003|1800799024|23010399003|366016|376014|11063799006|6133799003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026140227099003|261021123027099003|261021121427099003|261022105027099003|261026121527099003|261022075727099003|261009223027099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info: pnfnhhwGaO4IsWETpgJp9eyXFVQAdUQPGhnw+Is0LHM837G9lF4WXM/lJxVH8BglFvrBD7CVwKcDkc+u+Eu54DWaaH82tVyJVlR8eIPEwPITKmqJXhq0cZeHLVe7eQP9F7gKwVb5zE9kNu2ZhsV0gk5jXv0+gzfnxG+usNGzoxOjCfcTcH2kN4NQBO7BkQq0mXctyXbwtkSnHyr3Lq2/d+HvaHT1xuSpbu8Dc4y2lZLAn29s+wJ7Zmy06ih4xok/mVfUF1fCGowCbIgdSU/KO/D6qtPK/0261MnH53jlgiS869TfwaJCiF0e3MIvyvW39jftlicmKzPiGRmjA+iwXoIXcpZ+xy7NMdCKV94idbX5FIMGfi//s04ffVnavy7JlA8d6Ao6J3KGLJjvqmqgWe9SyzY3S52KwKkBR4w6n0ysdpalqMIgB/kWjp99AmGXBXxU1qIyvMpLg1eZvVAIQuVTrfBVBJ7cAVCrSfRePqhjTGwWdigXCnFE8I9oLDchdTt4wL3HXAc99Kbl3rOje1EZOCkG/wgly9mquDqKOXbGT2ZhtFUmWoqx89rzwi2MocL42DAypuEA6P0QvqmHX8WiB5Qrt/Hq75aU8Dd2NkCryNI/r3jljeTWQPffOFlj1xbGvXPk9mIgM585OnCKREqO0m1GHw7QMqAaJX952tI=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(10070799003)(1800799024)(23010399003)(366016)(376014)(11063799006)(6133799003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261026121527099003)(261022075727099003)(261009223027099003)(261102123227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Zj/B3LOo4mWbrEypCBAA0nHnAX3LgJLB6XpA2KQV5soX9ZeId6LRGiTRLZQt?=
- =?us-ascii?Q?95g+YHWyWJ1dY70vtl4L+v1uC2cUtLLc1o9H4YOzBQkA6I4aF1m/aq5a2U03?=
- =?us-ascii?Q?vUNqIA4ufnXvrMG4hCUR1xTJ4jyiUF1ae1O6O3FfweerTMg7N3AD59daZMBB?=
- =?us-ascii?Q?Cp7F88D6WY0wcxyhet+mrjLcktP7JEBJ+75bU2+MmS2x7mFwFUcgcSnOLve2?=
- =?us-ascii?Q?493YNCVYc7FuSoNzyxbMyDRjMtflkQjOXFKwBT4FnWJ7cUlFiOUpClWQ8gjP?=
- =?us-ascii?Q?Taa3SMlzBrk59SIF9VhfMQ2+yUTlY3Vg+zKnrO5/+yw7YakJgd1/+Iz1UlT/?=
- =?us-ascii?Q?nUmTOfUzbIXmNzuObyMqwq8ei/hSVJhHyYDdA/nrjU+aQbsgWqb6TykjOdR/?=
- =?us-ascii?Q?Bx/yDlaQtvKKCDJz1+wCgxmgpSeyTE32SQN7aIRVzqlBSS49W9NCBXbVmHtn?=
- =?us-ascii?Q?oztD3fy5KjRBr89i630b5hLYEDZVjomWAzlS3zeAnoPfO8CIX8I/kTrUOZpN?=
- =?us-ascii?Q?tfZQ/GkZqqiF3B5yq2FdUZOtP2DR4mk0EfO+CPUXd6DMxQHa5i2c60S+nr/Y?=
- =?us-ascii?Q?QeIhKp0R42TE4kiZfDGop8EsRDbXjR6KrFRiktq9sAGik+db7dKq4THQhodr?=
- =?us-ascii?Q?AKtoEIe0CgdR0IVjo03XbvIYvWgzjNRy0y1t0D6k5EDovvS3Ymv1QxOt1OZX?=
- =?us-ascii?Q?I8uIyCAT8383oXHEOTc0Gc4uZC466iiVa29nmvOvbQt1baw5ayzMS0ypWo+a?=
- =?us-ascii?Q?+7lDYsIz8JwN+yW8zuA1gOoEjnFFX5tuQOkHdx6U+Hgi6vJzM9+BinVziyNr?=
- =?us-ascii?Q?OPzODym9nch9pDgTCs1frMum0JnVtvJyjb7vmwBVWV6C67fX8QWKbwP712r3?=
- =?us-ascii?Q?aPWGqaz7U6eQ8LAOwsTX/iGvsV2PvKAPBzhLE33g43QGh0JVYhyRKe5thUpx?=
- =?us-ascii?Q?WRzvB5w1FopBdsrRAkUNIy+7YDPynml6m886DxfuoYpnxn7dw+rqNEIwYAV8?=
- =?us-ascii?Q?6g99dWwFJ0yNQEMnQVs6DretMpWZ+GhK+FcAsZYSm1p8OJXVdM34mj9mb/uY?=
- =?us-ascii?Q?+aAdJJOAJDh3V/uxCAZJTP2SqPEpCJfJf5J0MJacaijxPMWPdxUhoR9ipgU7?=
- =?us-ascii?Q?ECefH6lHRd0aADkX2xljuxfRPpXIiPtN028491OuuH3y096SOS5e0ivWfRxv?=
- =?us-ascii?Q?rTabyo+nwo1CJN8zM6xGyD6K+Ga1+GloxSkfolNuMOJahq+dtjxI0g6/pxPd?=
- =?us-ascii?Q?AiU4fM2CplZtfJw3hAbfWpeR1yfNqn0sgXUK0T63Tz/c+Cbkc2HosCe7yGey?=
- =?us-ascii?Q?SxJCtYBcFAiiUn03RbhVDCwGu8NXdJbvpTaGMUSyWkKQJgchG3vzEF3a0krz?=
- =?us-ascii?Q?dsaotz1AJTGlEzxrNUGpLUI8xvG+GFxf5jCpsmx5O/LmFY7Y5EPLhekuMP2c?=
- =?us-ascii?Q?PC/JdYH3gVBKiSNpJpnr2S7Km6kmDCq34CVwX8SILXka4WryuJRqi1DtBXuR?=
- =?us-ascii?Q?4ZNjPxkAoI7bG+jv2CQT6OBMftF4L4UHeE7K1HXJg/AYcRra8YLd8A8m3fqv?=
- =?us-ascii?Q?9IZTMHjgC6VemEVUxQJRWB/7dxksS4ASlUvafNmPQ2+z7yuhGRmglhLOIALQ?=
- =?us-ascii?Q?xTniHR/zWLrlnGylEPhm2PH/FlRB0WuWekqpFs9hV5tDj3VFZIcU1qW1aP1t?=
- =?us-ascii?Q?1/wT/rDzVzUl5cAUd849ja70WDCxmUY7aUvMwYq/pIycJCtY86Sq4Jk6ilGu?=
- =?us-ascii?Q?S2LXquh/rj4ZiJT1iLUjx+YBoerH9S+fTAmzsC69/5TO/NN39LRgZ47Dg8MO?=
-X-MS-Exchange-AntiSpam-MessageData-1: BE6dyBzBwelPaQ==
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?HCx9JDtRFykHVAxGnQyaHET3IK44wF2ummar0TIBXQGbxG9eqkat4lseR2n0?=
+ =?us-ascii?Q?285ZY0GTrYJNUKEHce718XsB1duom51tvQXZ1Sa3eGYAhwJzoxy7Y/NhHSdi?=
+ =?us-ascii?Q?oUDoRmiwuJygn4Ud8+XHqfqKFGRX3xzKatfCY+LCSxotvOfgn9QwU/Z4I+aO?=
+ =?us-ascii?Q?dolPVN8ggsLXemEnoSjEQKGrWIKHC+F2DXceN6IvjK2IvbkbiiKjhCKzMrjz?=
+ =?us-ascii?Q?PFcGq7ov9K4z4KhkU2JBECbjB9+CIrs0LAs9odvN5IrbdqG+wYfgDAB1pysn?=
+ =?us-ascii?Q?SwvewtNFc58HbQJwBk7H7rTj23vId4F/VB0fUHNMpmCbjc7UeSxabOiNrzej?=
+ =?us-ascii?Q?8uCPVJ075E8cfYxZ1yCZ52zFVSN6Zdl8H2Be7HWvnSSVtYKqUu7K9Tyztgza?=
+ =?us-ascii?Q?VNCFj5q3n5bcHn1T4Ae9j6rqRP3EdCuHJfBjzGHKgprc8MWLL+2BWjWHKFwd?=
+ =?us-ascii?Q?OlrVPmyCCP2a6nsWCe6cAfQ1fGewhQtnLq7ICvgL5US0YWsgd1zshf4ivfxl?=
+ =?us-ascii?Q?dMlHAHpyvdOiL3RxnRLfDACWZuVfIAkEtf2wSGtxGGwSohH3PJ3+AB2BuSP7?=
+ =?us-ascii?Q?O2gKNJg02sH64hna5RP+nqDkb7HnhuWpCfakj/cNG20/74r85k50ttChE/pb?=
+ =?us-ascii?Q?AW+UYn+Oc4FIzHvPjBgVIdrlM3AGuc7VLgVqP1RdZp7nU46d30p3eeehdYtt?=
+ =?us-ascii?Q?x9tOaHdXQ/Q73Hf27VUq2Odb+p2aVQZ20r4hJIWhlpE1z8eE2z1Y0TcmaE/x?=
+ =?us-ascii?Q?xowW7FBZAP16NYwEUJ0AcHuV2gU8K3DDRSWq9FY4BX0HI3dYOfx1ozzM/lxB?=
+ =?us-ascii?Q?tFz3f9HH65h5Q0pxZX1a7x5vRo2nbMVhKTReAXFMK8B78xC/BG6OWRUv8U96?=
+ =?us-ascii?Q?LyoBUQWCt0fNTUoSL1GEbLd5Fy2yk1Ad3M9LF9Y4df5UoD7x/LUqX9KBaP1j?=
+ =?us-ascii?Q?MTZxMgu2h8X9YpEoekrScraU9svPQRqHVPKrQCLfvHyrFI1AhsRmjbUya4Fg?=
+ =?us-ascii?Q?kfOw0y19VoU0kSq+TGGfO2gBTU99Jjt1UfnLNgeKJKY7Ptjp1NGdiD+V3Rv0?=
+ =?us-ascii?Q?KQPdA6yJvbcGtt0rONk5bW/putGZ5LetrPR9yEAVW8Zo3FJWBlQnpYCbYy5f?=
+ =?us-ascii?Q?Q2BpDmJleVKM9/g25jtaY+/+BI9uj9J0bShaNvyq5S2BwKQXSJwInz1alaI2?=
+ =?us-ascii?Q?baR5MDfURb7uCRT8PJ8iC7TMAG7aDxZqAf56mVPY0cowMBmHsJlJ90QQpSVs?=
+ =?us-ascii?Q?2j0LuITh9XPLu14YQRH83dwcB1RQXsz4KhGvYkwDe7gpKr7KMTmK5MKcATyb?=
+ =?us-ascii?Q?7myT51YOmnqz7XqyDrKzKRihiub3CPwO0W0riNWoX1kVFNlseDAjEGzpIUB5?=
+ =?us-ascii?Q?tBECr0x30nNjEh2vz+3qBlw7n/onnyzovs4dEcN5OT0yP0UbeMFzyUJceUvj?=
+ =?us-ascii?Q?eDTkZ7jKh/CAAhZKDGJBaCInt7/9yNqLTW9FUd/3BLpd4amhiOuLOHTGLMeQ?=
+ =?us-ascii?Q?iuWiotvL9FzL2I+rDI9hEm8UtHJzLoqcCl//TMdHxKHljomM62neELaDEzs8?=
+ =?us-ascii?Q?TAXDMyeXIeajo5K7+Yr1PFPVnu9w4Oc1sSh0gvzIdVDEy+T8JHF2uBy9Qhtu?=
+ =?us-ascii?Q?wfhvSsNMEdrLx6/pqTEfZKc3CB1AkCWuMDzm1NVv6LHwJHAJkbLgfNJIg4WF?=
+ =?us-ascii?Q?boHoPak5lXR+d/hAUPGJ2N3c+w6c3Z9TuLxGQoUkL8U2hvDQAUGKrJRzzKqj?=
+ =?us-ascii?Q?br47gsLWH80xZZWR01cbMI3FhpsUY9Sf1jL6YaH75+GoV0Zoc8t6jfwzRIHA?=
+X-MS-Exchange-AntiSpam-MessageData-1: hMxZHctWSgyNOQ==
 X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c209f0dc-00ff-4abc-79a1-08df55686a55
+X-MS-Exchange-CrossTenant-Network-Message-Id: be3761c0-8072-400c-1b0e-08df55686947
 X-MS-Exchange-CrossTenant-AuthSource: AM0PR04MB6900.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 20:18:25.9800
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 20:18:24.2724
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: hpcfQU57Oo8sLGOZzZPekrq/Od1sw6MzCNni/JH/YXRo/dEThVF9Y+puVcVSBZFF6wxE5ydE6uuSVRDqT1WPlA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB9955
+X-MS-Exchange-CrossTenant-UserPrincipalName: tmB5sweFZ8BgzipoLRTR+AebdxYxiqDp262mGr/kDx6Ot/uI9yRtF1drvXTPd4GSSG8lwoi6YL7oT9EYjnPGfQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB245885
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_201831_728205_8875E2F8 
-X-CRM114-Status: GOOD (  24.85  )
-X-Spam-Score: 0.8 (/)
+X-CRM114-CacheID: sfid-20261208_121843_715673_6FD720BD 
+X-CRM114-Status: GOOD (  24.43  )
+X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -167,120 +151,121 @@ X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The QMan FQD and PFDR are regions of DRAM reserved-memory that the driver
-hands out to the hardware at probe time, in qman_init_ccsr().
+Software interacts with the BMan through a thing called Software Portal
+(struct bm_portal). There are enough such portals that the driver keeps one
+affine to each CPU, and the locking scheme is such that get_affine_portal()
+calls get_cpu_var() (this disables task preemption and thus migration) and
+local_irq_save() avoids hardirq/softirq context from trying to acquire
+the same portal. The created context ensures nobody else may
+concurrently interact with the portal as long as they keep using the
+same affine scheme.
 
-FQD needs to be zero-initialized, which the driver achieves with a
-memset(), because, as the DPAARM explains:
+One of the things that the BMan software portal contains is the Release
+Command Ring (RCR) with 8 entries, used by bman_release(). Software is
+the producer and BMan the consumer, so bman_release() has logic to wait
+for rcr->available to be updated, indicating that the ring may hold the
+new RCR entry. If the RCR is not available, bman_release() relinquishes
+the software portal before retrying. If available, bm_rcr_start() gives
+the RCR entry that is available for writing.
 
-| The correct operation of [ the Initialize Frame Queues ] command
-| relies on software clearing the FQD memory area before first use, such
-| that QMan will find all FQD to be in the Out Of Service state (State
-| field = 0 in the FQD) the first time an Initialize FQ command is
-| executed on each FQ.
+The problem is that bman_release() relinquishes the software portal even if
+an RCR entry is available, to quickly re-enter another atomic section which
+actually performs the RCR write outside the "do {} while (--timeout)" loop.
 
-The PFDR region does not need to be zero-initialized, but the driver
-does it anyway - qm_set_memory() is designed as common code.
+In the window between the first and the second atomic sections, another
+bman_release() call on the same software portal can run concurrently (the
+calling context may be from the task that runs dpaa_eth_probe() -> ... ->
+dpaa_bp_seed(), so both preemptible and interruptible). This second
+bman_release() will find the same RCR entry "r" to be available, as
+returned by bm_rcr_start().
 
-Because qm_set_memory() creates a mapping with MEMREMAP_WB, this is
-cacheable, so the cache needs to be flushed before handing out the
-memory to QMan.
+The preempt/interrupt train could continue, but let's assume the second
+bman_release() call, which interrupted the first, manages to enter the
+second critical section, populate and commit the RCR entry.
+bm_rcr_pvb_commit() increments rcr->cursor by calling rcr_inc().
 
-This code exists for PowerPC, but the original code assumed that the
-cache flush is somehow part of memunmap()'s contract. It isn't, and on
-Arm64 (LS1043A, LS1046A) it is simply missing.
+Execution resumes in the first bman_release() context, and this still
+has a hold on the 'r' local variable (representing an RCR entry already
+committed). What's really problematic is that bm_rcr_pvb_commit() does
+not take this 'r' local variable, but it re-reads rcr->cursor, which was
+already advanced earlier by rcr_inc()!!
 
-There are two kinds of consequences if the data produced by the two
-memset() calls gets cast out of the data cache with a delay.
+So an RCR entry that nobody wrote anything valid to got committed to BMan.
 
-First, the FQD memset() can be cast out after qman_init_fq(). Say the
-memory already contained zeroes (so qman_init_fq() succeeds) and QMan
-manages to move the FQ state from Out Of Service to Parked. But then the
-cache lines covering the FQD get cast out, and this overwrites all FQD
-fields again with zeroes (STATE becomes Out Of Service again,
-unbeknownst to software; as well as all FQ attributes). The list of
-possible symptoms is so long that it's difficult to even enumerate.
+Not to mention that by writing to 'r', the interrupted bman_release()
+zeroes the verb byte (including the valid bit) of an entry that was
+already committed, so if BMan hasn't consumed it yet, it no longer looks
+produced and the portal may stall.
 
-Second, the PFDR memset() may end up being cast out after the
-qm_init_pfdr() call (or even indefinitely later). Here, QMan builds the
-free pool, i.e. it chains all PFDR entries in a linked list. When the
-cache gets flushed, that linked list gets corrupted, and it will contain
-an invalid next PFDR element of 0. That will silently hang all QMan
-enqueues and dequeues whenever it will reach that PFDR entry, with no
-other way to see it except dumping PFDR_FP_TAIL and PFDR_FP_HEAD.
+If the race condition happens quickly after boot (like, during the first 8
+dpaa_bp_add_8_bufs() calls), the rcr->cursor committed by the preempted
+bman_release() call will be undefined (probably all zeroes, so this will
+release 8 buffers with address zero to BMan pool 0; but can also contain
+stale entries from a previous boot). These will come back to the FMan
+which will DMA received frames on the interface that uses BPID 0 to this
+physical address and will then hand over the invalid buffer addresses
+into receive FDs, crashing rx_default_dqrr().
 
-The memset() was not always there, it was added during kexec
-preparation, in an unrelated change. Originally, the code was using
-dma_alloc_coherent() to get zero-initialized memory.
+If the race happens later than that, the stale contents of rcr->cursor,
+from 8 bman_release() calls ago, will be recommitted to BMan, resulting
+in even more hard-to-debug chaos. The same buffer will be present twice
+in BMan, so depending on timing of received traffic, it might happen that
+FMan acquires the second buffer (to put data in it) while its first
+reference was already freed by the network stack, or still in use.
 
-The minimal fix is to add a cache flush operation on Arm64 as well.
-Removing the unnecessary memset() for PFDR wouldn't fix the FQD;
-whereas changing the mapping to bypass the cache would unnecessarily
-alter PowerPC behaviour as well.
+Not to mention that in the second atomic section, the rcr->available
+indication from the first section is meaningless now, so bman_release()
+may end up overflowing the ring.
 
-Although the dpaa_flush() helper exists, it is intended for interacting
-with the QMan and BMan cache-enabled region of the software portals, and
-I will not use it. Because QBMAN_MEMREMAP_ATTR has different values for
-PowerPC and Arm64 (cache-enabled area is mapped as cacheable on PowerPC
-and non-cacheable on Arm64), the cache maintenance operations dpaa_flush()
-and dpaa_invalidate() are not implemented on Arm64. Using dpaa_flush()
-would mean implementing that operation, and it will have a functional
-impact for the software portal interaction too.
+Then there's the angle that instead of nested bman_release() calls,
+simple thread migration is a problem of its own, because one
+bman_release() call ends up working on two portals. The second section
+fills the RCR entry at the index taken from the old portal, but commits
+whatever entry the new CPU's portal cursor points to. That entry was
+never zeroed or filled by this call.
 
-The simplest primitive that flushes dirty cache lines on Arm64 is
-'dc cvac', or dcache_clean_poc(). The instruction behind the PowerPC
-primitive flush_dcache_range(), 'dcbf', does also invalidate the line
-from cache, but strictly speaking, invalidating is unnecessary.
+The fix seems to be rather simple: if bm_rcr_start() gave us a valid RCR
+entry, keep a tight grip onto the atomic context until we commit it to
+hardware. No two-step process. The vaguely-similar-in-principle
+qman_enqueue() does the same thing when "eq" is non-NULL.
 
 The issue was found through static code analysis, although the
 underlying problem is grave and hard-to-debug enough to warrant treating
 it as a 'stable' candidate, plus the risk of regressions is low.
 
-Fixes: 97777078d695 ("soc/fsl/qbman: Rework QBMan private memory setup")
+Fixes: 1f9c0a77278b ("soc/fsl: Introduce DPAA 1.x BMan device driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Vladimir Oltean <vladimir.oltean@nxp.com>
 ---
- drivers/soc/fsl/qbman/qman_ccsr.c | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ drivers/soc/fsl/qbman/bman.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/soc/fsl/qbman/qman_ccsr.c b/drivers/soc/fsl/qbman/qman_ccsr.c
-index aa5348f4902f..f220c3d7a491 100644
---- a/drivers/soc/fsl/qbman/qman_ccsr.c
-+++ b/drivers/soc/fsl/qbman/qman_ccsr.c
-@@ -340,6 +340,15 @@ static void qm_get_version(u16 *id, u8 *major, u8 *minor)
- 	*minor = v & 0xff;
- }
+diff --git a/drivers/soc/fsl/qbman/bman.c b/drivers/soc/fsl/qbman/bman.c
+index f22eff294122..d929c2ce8a5e 100644
+--- a/drivers/soc/fsl/qbman/bman.c
++++ b/drivers/soc/fsl/qbman/bman.c
+@@ -752,19 +752,17 @@ int bman_release(struct bman_pool *pool, const struct bm_buffer *bufs, u8 num)
+ 		if (avail < 2)
+ 			update_rcr_ci(p, avail);
+ 		r = bm_rcr_start(&p->p);
+-		local_irq_restore(irqflags);
+-		put_affine_portal();
+ 		if (likely(r))
+ 			break;
  
-+static void qm_flush_dcache(unsigned long start, unsigned long end)
-+{
-+#ifdef CONFIG_PPC
-+	flush_dcache_range(start, end);
-+#elif defined(CONFIG_ARM64)
-+	dcache_clean_poc(start, end);
-+#endif
-+}
-+
- #define PFDR_AR_EN		BIT(31)
- static int qm_set_memory(enum qm_memory memory, u64 ba, u32 size)
- {
-@@ -376,14 +385,11 @@ static int qm_set_memory(enum qm_memory memory, u64 ba, u32 size)
- 	}
- 	memset(ptr, 0, size);
++		local_irq_restore(irqflags);
++		put_affine_portal();
+ 		udelay(1);
+ 	} while (--timeout);
  
--#ifdef CONFIG_PPC
+ 	if (unlikely(!timeout))
+ 		return -ETIMEDOUT;
+ 
+-	p = get_affine_portal();
+-	local_irq_save(irqflags);
  	/*
--	 * PPC doesn't appear to flush the cache on memunmap() but the
--	 * cache must be flushed since QMan does non coherent accesses
--	 * to this memory
-+	 * The cache must be flushed since QMan does non coherent accesses to
-+	 * this memory
- 	 */
--	flush_dcache_range((unsigned long) ptr, (unsigned long) ptr+size);
--#endif
-+	qm_flush_dcache((unsigned long)ptr, (unsigned long)ptr + size);
- 	memunmap(ptr);
- 
- 	qm_ccsr_out(offset, upper_32_bits(ba));
+ 	 * we can copy all but the first entry, as this can trigger badness
+ 	 * with the valid-bit
 -- 
 2.53.0
 
