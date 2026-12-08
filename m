@@ -2,83 +2,128 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11A9B606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 08:00:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 576F4606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 08:09:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AUUQyIAA;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elLg5RtX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2fXLHfR9;
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=G4ZSKjBE;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=aHFcEYtG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=mXanOJ4nHVb170tP1A6nyU1AGLZfbBvwcOKUREq/kk0=; b=AUUQyIAAS6dyAqX4Ro+rMhk6Vy
-	rFci2U91h8/4rRdiL6roDNwOYt3+VptUp0Du9uYvpGURt9dfaFkJ+7EY3hfDpWxKUAqVxTfYW3Zrt
-	oiSvW+xRPGKbFQk0Iy9o5P4oT8fscHayO/ICz88uMkdm1IMCjBRA0dkswFdanRFMSrp4HIQj+7Xl9
-	XmQIHIXNyqQTBHHu2xAJ7bSLNLOK1B8wnq4vTncrCAmAYw2TmGkTsz0uG8x/7lImTdcYfXFfZ2Hpt
-	ywN+6glQugUY8RQHOL7pRpSbiN5ofosh3konBvaM8/8VI3eY6o2TRR9VIxqc9Bm313oKvoSHgsWNI
-	6fnBaKog==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=+MXjfHjTevP67XkEvhcasx3PegmajmX5kyc8h+2iUIw=; b=2fXLHfR9jfj1g5
+	XTw5KiJyHs2zSJOefxuyqkXlkfWVir4maLGPLZCO8wpL8LyEw+WFZ3Xq9a8PNpZrrpEt7gUC0M59P
+	6J3e0X7HYrIJC/lFRq/XVdY1RAVF7W7jSkcEzNS/ZgYpWQbWPSxMJnD5+6fDVzXmGhYpXICFE9fN9
+	r9HBnywQ3EHKaDvRBhnmosoA1xFZPBOoWSZQJCkOEejg07Wrl3F7g7mNLKp/5z3zQvgcdkpsd+A5c
+	5zw2ViPxKA8S6p5RMjLo4HV6wKKhtxso8/0TJ9Uk/OQtSbnsx2g/sLzyvvC6Eud4jWgd1iMXfpBvb
+	oVZE0UALBhF98o7/BIFg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaq7J-00000008Rcv-0Au2;
-	Tue, 08 Dec 2026 08:00:05 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xaqGL-00000008S64-3xKt;
+	Tue, 08 Dec 2026 08:09:25 +0000
+Received: from fhigh-a8-smtp.messagingengine.com ([103.168.172.159])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaq7I-00000008RcY-0gNc;
-	Tue, 08 Dec 2026 08:00:04 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 06AA861537;
-	Tue,  8 Dec 2026 08:00:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 354591F0092B;
-	Tue,  8 Dec 2026 07:59:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796716802;
-	bh=mXanOJ4nHVb170tP1A6nyU1AGLZfbBvwcOKUREq/kk0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=elLg5RtXTKYP1hSjQaiJLMcME686xEzeIAsH60oopPQQpSyWBa1YMlYVq17ZuawaZ
-	 RNvIg58DQg8PldvLsj4YkqG0Un+OH+1taAlqJSQICTwNsJmIEeZLt7AOA8qAjO8yEp
-	 FlK77ytCyNYn9ybyHtjliOD//ABIrbD8HVqzC47KxSQ4nq9tMeCS1Ghhr+AYuaH3If
-	 NnWjLp7yeKsT9GqblLg5T8uiPt2dSo2V+5qUncAZC1wQawOvnfvbHpmuTZqZs+FCeN
-	 eTlx42ccYBODVSY8KXNokpYDlVaS3ksu2cIKpJSU95eOOM5Ng8bv9HpG0amXL6A4MQ
-	 0RkgN8Ach3d+Q==
-Date: Tue, 8 Dec 2026 07:59:55 +0000
-From: Lee Jones <lee@kernel.org>
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	"Pawel Zalewski (The Capable Hub)" <pzalewski@thegoodpenguin.co.uk>,
-	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
-	Alexander Aring <alex.aring@gmail.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
-	Chris Lu <chris.lu@mediatek.com>,
-	Glenn Ruben Bakke <glennrubenbakke@nordicsemi.no>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	Ho-Jeong An <tedd.an@intel.com>,
-	Johan Hedberg <johan.hedberg@intel.com>,
-	Jukka Rissanen <jukka.rissanen@linux.intel.com>,
-	Kiran K <kiran.k@intel.com>, linux-arm-msm@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Ohad Ben-Cohen <ohad@bencohen.org>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Venkata Lakshmi Narayana Gubba <gubbaven@codeaurora.org>
-Subject: Re: [PATCH 00/10] Bluetooth: Fix 10 critical and high bugs across
- 6lowpan and HCI drivers
-Message-ID: <20261208075955.GG12361@kernel.org>
-References: <20261207154915.2417-1-lee@kernel.org>
- <CABBYNZ+oU7_pDC5d+U67jmZTk3KHp0Rmc=+Mo6dxX62hAZsn5Q@mail.gmail.com>
- <CABBYNZLwvtPf=7wWiUq0Uf6NoRHejduumMcQ+bjrtQAOSu-mwg@mail.gmail.com>
+	id 1xaqGG-00000008S5K-2ioe
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 08 Dec 2026 08:09:22 +0000
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id E489814000F1
+	for <linux-arm-kernel@lists.infradead.org>; Tue,  8 Dec 2026 03:09:15 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Tue, 08 Dec 2026 03:09:16 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796717350;
+	 x=1796803750; bh=+MXjfHjTevP67XkEvhcasx3PegmajmX5kyc8h+2iUIw=; b=
+	G4ZSKjBELVJPKRFT7Qbti0oKSDzCkUiAe/c6BfnjZkCY0feinfX8KhhSyDSajRvM
+	DsgGPPVqaOPgrxPSRXVD+NQihrlVqdu/frDWiaQ0Zy8RD7UuASM2YYl4XbZ2UjCT
+	ebE2mWT2h7CiowVgDeXPVbeFOcP3Ur2W40kD7lmLjaxlyXQGgkBD5Xdhjz6q692V
+	FQT5hVTuE6ZL61XDIrK6mbSUmX/683vTakK6+JRqIpQogK5tnz2GGLxfn1TuSbmY
+	N7L/lGlU9sFxIQr7d6wccjz+0AzQEeTVkOZDxej6RgXuVXiDT1kuaeTLauGHpgKl
+	FlN+6bNUROQmR8u4oXhzag==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796717350; x=
+	1796803750; bh=+MXjfHjTevP67XkEvhcasx3PegmajmX5kyc8h+2iUIw=; b=a
+	HFcEYtG6Q+VKzP/UDJ+bZSgQT6rCr3LU8sWy2c5dqmu9gL92PwoltQGNQrtxVaH2
+	/J9g16vou8LsZO2DqA6aAu2wrzIzG2ypVtAOmoHapx64DhyuK54ZC9Nkqd6oruIu
+	+oXaGFOP6OCh1k9cD2ZpJ9ntS+5CqdJCb+usfCW0wVNKPAWK3vit3ITzvoE1rdKW
+	sRNRI5qUy++VayEbg1pa8gOU/54SLAy0YfkvFPr/Be+U7IPiPsJgdqIin1ZIwnX+
+	EW4wvlGwARqTNR0CCAdGEX5RI73hKWTTMxHJQ2YVjJeIRsPIi+aRpx0NQGVCRBgQ
+	NWIWXJkq/fuENHoBkcVoA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796717350; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
+	s=fm3:rsa-sha256:lcfK2w/U/QN3HIhlZlmWalcyuQcaRN8+syoYpg7ddy2seXu
+	MDNDjMkUWJZ6aj2MwnRJKW1kOnJHIBCOiPYPJ6dZa5oR9NRDr4XaX0qRH7TrPvLc
+	mEXY989513SoU2jp7SiNNqH0M1DNwPOMlIU4HCYRFHh1JPZbLOEIVxHK07PD1TuO
+	BjN15995hDdiYOorMeuI2fjAmk4B5KQ6iB4rqC+Yi8vYMfq3m7UaLASjHwnz/TYm
+	3HkLBenfPj021Y+cHSH6BovabVTDzzTNcHc+tCYH5/A3oGEHq2Rxwq8JDHb3eou6
+	AOBXW5l0vJbG/C2UYgnPrOeZaUAV5t6VVri9Y2g==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:GEQBFrIAMlQxhmcgQMkYYp492q8taL6iTjfwpAz8RFo=:Sj0nMshg6n9Sn53f4qRx/BfZS0uFAt9KZTHk7YLieFE=;
+X-ME-Sender: <xms:IbsXa8x4pxWgU9deZ7sPrn64B64Uv1uKMS9hLypwscWtlXIbhSBXCg>
+    <xme:IbsXa7GKdM5VZ_lSX6T-qyn0mwE9cVKTGbchGLUvTAH7-tEu34DahRBUEH-HqPfC-
+    G_ir1zmyCC4psB58-NrGv9Ant5FJJxOBXEoNT6GN6ZynvkhwU2AugML>
+X-ME-Proxy-Cause: dmFkZTFm+qZkoujYaEVBKd0I8OmFf3d/go7KI+tRsi9xCTZpULhltAxLnIMn89oAm4u+nN
+    xABbWgRDvEmls7QJKp4bXB3n5vr6q4507eGYaJUQG/IG3BQV+mqTRJv+K7vY9zO2oCl0FV
+    KN2v5MR7PZBcoFVlgVoB751jnGgMbb0LXdy31GK/vzs4RXvetALyrngo8Fjbc3D2wJOgOD
+    ilWO4oAhyP3kUcpfuXJx6+3WqtB4pjBZvhR/A08HcEP0rebIDovBGI1w5jUyt6BgIbGF+p
+    gTtjLa1OGE2NJ72h/oEcrmAWHtl7ZNvjL0nl5UABkd0A0xqp/Osv6AhjIZPVyV/Ti+zVdl
+    nqDbwKTcRt4h3abugTS0bqV21pNZ+vT2fHyIGcBjvLXm5RZ5Fzc8BT6eNIrIvd58WUjJq1
+    2bVwc3+ZaV5quvj3BKIrCrfqK8W4NZKV9mle2Mtxsu2TQlvlZLZWUPhuMcUIoY0azMvs2K
+    Ea6kkh7BF7WWabjbyJwzvUoKtPvkrJ44vcW9XBSUYrdL+N2AsxfBylLD6pBL1h6mBVpelB
+    sse077smfC7N2vNE9gtD9rGMmU/b1X06kCrpcsnH7qIg3/wB6L4qNdCXawETUdf9JyMSw6
+    SQ2OKHDytPkeIbkzgl/3XlI6DW43DvkhCeZnCcT0n1RMxlemrnYbjtdq4diw
+X-ME-Proxy: <xmx:I7sXa3DFk0VG2mqxKt6ht4Xg7GbR9_XkzZBOQaHilO9bfMPuZDqeGA>
+    <xmx:JLsXa54wbsc_bfuV3UX00ce8qxpYsI4SAEfqEpqFI41J5Cx7rg731g>
+    <xmx:JLsXa3A4_AGT8whdvjZnDdFt8yaAegoqjXT6r5nFYRn_6psBfilG8A>
+    <xmx:JLsXa368jSGlHWZAy02NwikSqg9Utgw35-nNi1_eng-U2-VVeTZx7g>
+    <xmx:JrsXaxl60SgAw163IcJHyU2EAmMU3GhQTgpmkW_IgyFaUSGj9xWIyQQr>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 95DFD32A0099; Tue,  8 Dec 2026 03:09:05 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CABBYNZLwvtPf=7wWiUq0Uf6NoRHejduumMcQ+bjrtQAOSu-mwg@mail.gmail.com>
+X-ThreadId: AANdbBZs5zA-
+Date: Tue, 08 Dec 2026 09:08:35 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Jerrin Shaji George" <jerrin.shaji-george@broadcom.com>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>
+Cc: "Cyprien Laplace" <cyprien.laplace@broadcom.com>,
+ "Keerthana K" <keerthana.kalyanasundaram@broadcom.com>,
+ "Ajay Kaher" <ajay.kaher@broadcom.com>,
+ "Alexey Makhalov" <alexey.makhalov@broadcom.com>,
+ "Broadcom internal kernel review list" <bcm-kernel-feedback-list@broadcom.com>,
+ "Mark Rutland" <mark.rutland@arm.com>, linux-kernel@vger.kernel.org,
+ virtualization@lists.linux.dev, x86@kernel.org,
+ linux-arm-kernel@lists.infradead.org
+Message-Id: <43522704-a79e-42f4-a77f-f018bdbd8152@app.fastmail.com>
+In-Reply-To: <20261208070013.24933-1-jerrin.shaji-george@broadcom.com>
+References: <20261208070013.24933-1-jerrin.shaji-george@broadcom.com>
+Subject: Re: [PATCH v2 0/2] vmw_balloon: Add arm64 support
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261208_000921_201854_0EF5FF4A 
+X-CRM114-Status: GOOD (  25.16  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,88 +134,59 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 07 Dec 2026, Luiz Augusto von Dentz wrote:
+On Tue, Dec 8, 2026, at 08:00, Jerrin Shaji George wrote:
+> Notes on the design:
+>
+>  - Detection: VMware's arm64 firmware does not describe a balloon
+>    device in ACPI, but it identifies the hypervisor in the ACPI 6.0
+>    FADT Hypervisor Vendor Identity field as "VMware", the same way
+>    arm64 Hyper-V does. vmware_hypervisor_detected() checks that field,
+>    and the driver returns -ENODEV unless it reports a VMware guest.
+>    The hypervisor does not implement the SMCCC vendor hypervisor UID
+>    call, so arm_smccc_hypervisor_has_uuid() cannot be used. If a future
+>    version adds it, vmware_hypervisor_detected() can check it as well,
+>    as Hyper-V does.
 
-> Hi Lee,
-> 
-> On Mon, Dec 7, 2026 at 3:24 PM Luiz Augusto von Dentz
-> <luiz.dentz@gmail.com> wrote:
-> >
-> > Hi Lee.
-> >
-> > On Mon, Dec 7, 2026 at 10:49 AM Lee Jones <lee@kernel.org> wrote:
-> > >
-> > > These issues were reported by Sashiko.
-> > >
-> > > This series addresses ten critical and high issues across Bluetooth
-> > > 6LoWPAN, btintel_pcie, btmtkuart, hci_bcm, and hci_qca, grouped by
-> > > driver.  The fixes cover skb header linearity checks, 6LoWPAN module
-> > > reference and device teardown serialisation, Intel PCIe ring index and
-> > > NULL hdev validation, MediaTek skb use-after-free, Broadcom device
-> > > lookup safety, and Qualcomm memdump work cancellation.
-> > >
-> > > Cc: "Pawel Zalewski (The Capable Hub)" <pzalewski@thegoodpenguin.co.uk>
-> > > Cc: Abhishek Pandit-Subedi <abhishekpandit@chromium.org>
-> > > Cc: Alexander Aring <alex.aring@gmail.com>
-> > > Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-> > > Cc: Bartosz Golaszewski <brgl@kernel.org>
-> > > Cc: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
-> > > Cc: Chris Lu <chris.lu@mediatek.com>
-> > > Cc: Glenn Ruben Bakke <glennrubenbakke@nordicsemi.no>
-> > > Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>
-> > > Cc: Ho-Jeong An <tedd.an@intel.com>
-> > > Cc: Johan Hedberg <johan.hedberg@intel.com>
-> > > Cc: Jukka Rissanen <jukka.rissanen@linux.intel.com>
-> > > Cc: Kiran K <kiran.k@intel.com>
-> > > Cc: linux-arm-kernel@lists.infradead.org
-> > > Cc: linux-arm-msm@vger.kernel.org
-> > > Cc: linux-bluetooth@vger.kernel.org
-> > > Cc: linux-mediatek@lists.infradead.org
-> > > Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-> > > Cc: Marcel Holtmann <marcel@holtmann.org>
-> > > Cc: Matthias Brugger <matthias.bgg@gmail.com>
-> > > Cc: Ohad Ben-Cohen <ohad@bencohen.org>
-> > > Cc: Sean Wang <sean.wang@mediatek.com>
-> > > Cc: Venkata Lakshmi Narayana Gubba <gubbaven@codeaurora.org>
-> > >
-> > > Lee Jones (10):
-> > >   Bluetooth: 6lowpan: Ensure dispatch byte is linear in recv_pkt()
-> > >   Bluetooth: 6lowpan: Validate IPv6 header length in setup_header()
-> > >   Bluetooth: 6lowpan: Acquire module reference before setup_netdev()
-> > >   Bluetooth: 6lowpan: Serialise device teardown with peer insertion
-> > >   Bluetooth: 6lowpan: Unlink devices without allocation in
-> > >     disconnect_devices()
-> > >   Bluetooth: btintel_pcie: Validate cr_tia in TX and RX MSI-X handlers
-> > >   Bluetooth: btintel_pcie: Guard against NULL hdev in GP0 handler
-> > >   Bluetooth: btmtkuart: Cache event code before hci_recv_frame()
-> > >   Bluetooth: hci_bcm: Avoid dereferencing freed device in
-> > >     bcm_device_exists()
-> > >   Bluetooth: hci_qca: Cancel memdump work items in qca_close()
-> > >
-> > >  drivers/bluetooth/btintel_pcie.c |  39 ++++++---
-> > >  drivers/bluetooth/btmtkuart.c    |   3 +-
-> > >  drivers/bluetooth/hci_bcm.c      |  22 +++--
-> > >  drivers/bluetooth/hci_qca.c      |   2 +
-> > >  net/bluetooth/6lowpan.c          | 140 +++++++++++++++++--------------
-> > >  5 files changed, 120 insertions(+), 86 deletions(-)
-> > >
-> > > --
-> > > 2.56.1.915.g69d5ec7298-goog
-> >
-> > Sashiko flagged 2 problem with this set:
-> 
-> https://sashiko.dev/#/patchset/20261207154915.2417-1-lee%40kernel.org
+I think this is currently a show-stopper. As far as I can tell,
+the vmware on arm64 is only a technology preview, so I would hope
+that they eventually come up with a proper interface for this.
 
-Thanks for the heads-up.  I'll look into those very soon and get v2 out.
+The current host side makes it impossible to detect which interface is
+actually present. What I would suggest is to wait for a standard
+interface to show up first and make that work, and then we can
+add support for the technology preview with a check on the host
+version, to make sure the guest does not crash after the hack
+has been removed from the host.
 
--- 
-Lee Jones
+>  - The balloon protocol works in 4 KiB pages (each batch entry is a
+>    4 KiB-aligned address with status in the low 12 bits), so on arm64
+>    the driver depends on ARM64_4K_PAGES.
+
+I still don't understand this part. Why can't the driver just work
+on 4k units regardless of the page size if that is what the host
+interface requires?
+
+>  - On x86 the driver keeps its existing "inl" sequence, moved into
+>    __vmballoon_call() next to the arm64 variant. The x86 behavior is
+>    unchanged.
+
+If I understand this right, the x86 host version has a PCIe device with
+an IORESOURCE_IO BAR for the register interface. Have you checked if that
+device is visible on arm64 as well? The legacy PCIe I/O port handling
+is a bit fragile, so maybe there is just a bug in the PCIe hostbridge
+driver that fails to map the legacy port range correctly.
+
+If that works, the driver can skip the nonstandard HVC port hack.
+If HVC #86 is the only way to access IORESOURCE_IO on this PCIe
+host bridge rather than the usual MMIO window, it would need to
+be addressed in the hostbridge driver.
+
+     Arnd
 
