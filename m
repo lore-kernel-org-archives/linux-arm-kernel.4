@@ -2,70 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0DA4606A687
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 14:30:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89A19606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 14:31:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AOBOpf4l;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4udapGN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nkheVGaI;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Psge682e
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
-	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ghQBOffrBFHVlQ9bGBDKu/+J7L9fIr8E0NMR9v+uz1w=; b=AOBOpf4l/amKvK
-	SVq/OxrIiI5l+S4lwLyVQD7X3nUtTEFWQ8UKKTyOx1dlNa5fbFhaFrp3ltv9mMsqFbXPGTSVqHXM9
-	EvzVrSGuevXjSspMju5UiaKUyfTOilWnPxp8VYXzRV/bYJKyM+Vy3t8nu6lpqEYLFFrze6Iggq3SY
-	8e3mNXbghkDDLvFzfIdIWX0BUPhvTKmNtpF07gQmoBOjF/alb0K+pcUqOPv4iBcPrSPapl7g8jOny
-	6t9CfI1HoABJit1P46lSgybDKrQivUCHvwAD7Z1n+rb7UTzCS8n/botNJv2mSRVe8OJxHk6PaebQH
-	Gz+RQCSZDbNggKsNNU4w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=vLeI72XQ8sYXVFmVcOLm+Cgi/xqhDLtCRzNYVPnjTXk=; b=nkheVGaIXRZo7LlG/EUCcqbNC+
+	E3dS/QoXDVpzvXJqDBahwUguB9YKlkWp4GykZUh/ZruelLc9IbzdmCio70UqwI3oaFEr5tDFEiM5s
+	Ip0X/D7wlFF1wQh/c1i4LLy0DKfW9W//AbBfVMWSEQD583uQ+gOeX/BD5w3n1/uqYA58gbpn4tSVY
+	DrId0ChLOMfsnXfBQK5k/EG59NrSNMPh/PYwzqzXZc6xcogSktUdKyqZDfUVFOuMhM0C9A+QO53H4
+	8s0ErLPHm0mYaK0v1TJkXu5+V3Cjoqxozx9HSusHjimTH0q3Z6Lp6srd+IvwaZ7mUJc65loqJbjPs
+	RZgRLFWQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawCs-00000009Eda-07jc;
-	Tue, 08 Dec 2026 14:30:14 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xawDj-00000009ElK-0s0N;
+	Tue, 08 Dec 2026 14:31:07 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xawCn-00000009Ecn-3AvQ
+	id 1xawCw-00000009EfS-3pqi
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 14:30:12 +0000
+	Tue, 08 Dec 2026 14:30:18 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3961F621B2;
-	Tue,  8 Dec 2026 14:30:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD73F1F00936;
-	Tue,  8 Dec 2026 14:30:06 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A84B4419C6;
+	Tue,  8 Dec 2026 14:30:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D6071F0092B;
+	Tue,  8 Dec 2026 14:30:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796740206;
-	bh=ghQBOffrBFHVlQ9bGBDKu/+J7L9fIr8E0NMR9v+uz1w=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=j4udapGNzjjwpaXej+eDTgu+d89qYAUsTJkhxerFAGZppKLwvnVMVMbJzU5r9XYiM
-	 oye4y2ev4fBoiOwZdu3u1VhKElIH1QZcqlgjrV+caobRIEbExqeF3p0W8RU1hxd01u
-	 zlij5eU4cjZo9185cO/XXAvf4hsmO+BM/qIIvaGY7a7/R8ohjTulWdZD1qWaXDW8Jm
-	 1PGCJelxUxUMW6NmfQazjVIf4Sb2xlEWpzRdpGdgrht5xofwa0+MLVmpicj1X2os9t
-	 aLI9051qht/w5qytLrbRT02vDR1YvOcmz6IUlUZ0/1FUYkX2YUj8zTk/Ps7r1pM5MC
-	 oyLmYtrI0d7Fg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BD53808236;
-	Tue,  8 Dec 2026 14:30:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796740218;
+	bh=vLeI72XQ8sYXVFmVcOLm+Cgi/xqhDLtCRzNYVPnjTXk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Psge682eEhnetzuA49j8yHtYA1Tuvde7hpf0go/sGUiIv0EwgK3TfDUeAUHEB689o
+	 tnVzACXAE4IWG1dybcpwYd3i3RmlgnTM5mT2YHJIyz+46tw+AqMi00K36IaybO/ErM
+	 DMGTDacwA7tiEh+jmAtm2Eupmj1UmtqTG3LEIFWxnPOxifjpGafYCt5e4M5gKOpJ69
+	 lmdVsEpWK0cFWjo0JpuK/KIK8mEK4DgCrPY+LL7IKKuBMRe4Pv+FOflaLumYxF9ZCE
+	 OR6yE+GT8Bg3zVkmAnw/a6oELDvihunMhApK+L4L8kt2E+dl/D+hfyStWW19azfi1g
+	 RbnE9goR/glLw==
+Date: Tue, 8 Dec 2026 08:30:16 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Jie Gan <jie.gan@oss.qualcomm.com>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, coresight@lists.linaro.org,
+	devicetree@vger.kernel.org, James Clark <james.clark@linaro.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Conor Dooley <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+	Tingwei Zhang <tingwei.zhang@oss.qualcomm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Leo Yan <leo.yan@arm.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-msm@vger.kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Mike Leach <mike.leach@arm.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 7/8] dt-bindings: arm: qcom: add QECP owned CoreSight
+ TMC
+Message-ID: <179674021625.45141.12642530091376464588.robh@kernel.org>
+References: <20261130-introduce-qcom-qecp-feature-v2-0-dff9ae87327b@oss.qualcomm.com>
+ <20261130-introduce-qcom-qecp-feature-v2-7-dff9ae87327b@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v3 0/3] net: ethernet: ti: am65-cpts: add
- PTP_SYS_OFFSET_PRECISE support
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: <179674020565.747855.16280789310441125624.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 14:30:05 +0000
-References: <cover.1796179313.git.jjc@jclark.com>
-In-Reply-To: <cover.1796179313.git.jjc@jclark.com>
-To: James Clark <jjc@jclark.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, richardcochran@gmail.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, s-vadapalli@ti.com,
- rogerq@kernel.org, bigeasy@linutronix.de, martin.kaistra@linutronix.de,
- vadim.fedorenko@linux.dev, r-sharma3@ti.com, robertcnelson@gmail.com,
- horms@kernel.org, nm@ti.com, vigneshr@ti.com, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-introduce-qcom-qecp-feature-v2-7-dff9ae87327b@oss.qualcomm.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,40 +81,37 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello:
 
-This series was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
-
-On Wed,  2 Dec 2026 09:42:55 +0700 you wrote:
-> This series adds PTP_SYS_OFFSET_PRECISE to the CPTS driver for TI K3
-> SoCs. This brings a similar hardware-supported level of precision to the
-> transfer of time from the PHC to the system clock as already exists for
-> the transfer of time into the PHC, whether over the network using
-> hardware timestamping of packets, or from a GNSS receiver using hardware
-> timestamping of its PPS signal.
+On Mon, 30 Nov 2026 15:11:35 +0800, Jie Gan wrote:
+> On the Qualcomm Hawi and Maili SoCs, a CoreSight TMC is owned by the
+> Qualcomm Embedded Co-Processor (QECP). Its registers are only accessible
+> from the QECP, which configures, enables and disables the TMC on request
+> of the operating system. For a TMC configured as an ETR, the trace
+> buffer is provided by the operating system.
 > 
-> [...]
+> Add a binding for this TMC. The register region is described as for any
+> other TMC, even though it is only accessible from the QECP, whose
+> firmware identifies the TMC by its base address. The firmware service
+> used to control the TMC is fixed for each SoC, so it is implied by the
+> SoC specific compatible rather than described in the devicetree.
+> 
+> The Maili TMC is compatible with the Hawi one and uses the Hawi
+> compatible as fallback.
+> 
+> Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
+> ---
+>  .../bindings/arm/qcom,coresight-qecp-tmc.yaml      | 83 ++++++++++++++++++++++
+>  1 file changed, 83 insertions(+)
+> 
 
-Here is the summary with links:
-  - [net-next,v3,1/3] dt-bindings: net: ti,k3-am654-cpts: add ti,gtc-push
-    https://git.kernel.org/netdev/net-next/c/9b7b0530b03b
-  - [net-next,v3,2/3] net: ethernet: ti: am65-cpts: wait after each event FIFO pop
-    https://git.kernel.org/netdev/net-next/c/c2a95c9fdb1f
-  - [net-next,v3,3/3] net: ethernet: ti: am65-cpts: implement PTP_SYS_OFFSET_PRECISE
-    https://git.kernel.org/netdev/net-next/c/e4af0e7b20a5
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
 
