@@ -2,102 +2,145 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45DF7606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 09:54:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74356606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 09:57:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZgA1fJ03;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C7XeoNGA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Kq0pXu4R;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HjSajMQ7;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MPDFELxb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/TSZrfQ0/mUswZ8jWA4I6OJvE1wxxYw6DbfL044V6eQ=; b=ZgA1fJ03or0UvX
-	1izIVjzX4CywsInm7+k+IJsaXOygqBYR7SIjsXvXOoMCgmbKmSJVQyVngNEL3hJTaChbo8IT7kVv2
-	svVkxtiaRruE8vt7unHWSrcaBoGTRkz9Xa1IEqIMXbC68HmR3uVbKDHce510EOoMiLL6ksrt1ThF0
-	37w+cKBvDRs0yhAHSbV4LPF85xbztcwUcoNN4rrSuo3KvNC/Ule8s7yP+sPiwnqgaOZllkC7w/ZKo
-	ycF6TyADlrdD5wc0M0f9PjeQ3AypBavXx2VPc/vThPDmYfUPcznERA+cGbUUcuX25qb0r/GKPbyf9
-	rltAS4gJwIzoMZwr2Rdw==;
+	List-Owner; bh=GgIPP2S/f/P/23SqQAJPaZqeskadyoJHXdIW/6CK4zM=; b=Kq0pXu4RxB9wAt
+	Iy3z6L4Ud97fwOSAI07UAwz47fKZPvIvrlKUxPrQ2663JwqveOBgKIQXAV58RKw7LaWHqE2tef5YP
+	My/i9lY+6Z2lggklDykf4PQIGUu9vynzQ96Yt02IGahTjDOfitUp/mg/4yeZsKsU40V2MKGTxgwAC
+	7tm7RftqumQmXWttiDu59Ac4VmVqMyy+ZhY1OIjgeyDI/1oE1XtP/hD5PV91lj8TIKlABRlGL540L
+	7wDHWXFz48I7tM4NwQfzSwjfcymaMMIvQJb/pB2L8+jppHmcN0K7hIqeebgQ+/Qr+V919Cvm8zKwS
+	r1J4J8TYsnuJRPBe73KQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xartj-00000008gBa-0roC;
-	Tue, 08 Dec 2026 09:54:11 +0000
-Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
+	id 1xarxD-00000008gss-3yQH;
+	Tue, 08 Dec 2026 09:57:48 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xartd-00000008g2c-1Ya1
+	id 1xarx5-00000008gqd-37i1
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 08 Dec 2026 09:54:07 +0000
-Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso38261245e9.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 01:54:04 -0800 (PST)
+	Tue, 08 Dec 2026 09:57:47 +0000
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B85urHw956307
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 8 Dec 2026 09:57:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	GgIPP2S/f/P/23SqQAJPaZqeskadyoJHXdIW/6CK4zM=; b=HjSajMQ7WcilPJpv
+	W6i0cilquZI41bFVLJWNkHOsppwttiEYl2fPcg2Vvb3pqVMtsY4AYo+9CXUSZ1Bj
+	dl11FI8dwtLu5iVkPrt2maLMtdwkbs3417wEjMxa5yZfOeY9DSbRueblo5Eu3GDz
+	egO0t6KOYbq8+2Z4NnTEOkiOiPv3KsAnJGsUG8jKC9Emv54QG1H3ix9Ghons5A4q
+	1IrT+aXlVedrSlGsyKSsBeJrzG8851t3i6pxE2mY9ZsiT0F2pmuKEINEMnzi4bPO
+	mxpj/h1GvwaSENcwM5gAh1aF0yk5yawcCwKLn0MnQJXbt6QGvRsRuV7FurY9JhnC
+	Mk10MA==
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je4hctjr6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 09:57:36 +0000 (GMT)
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-92134f1eb00so60133426d6.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 01:57:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796723642; x=1797328442; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/TSZrfQ0/mUswZ8jWA4I6OJvE1wxxYw6DbfL044V6eQ=;
-        b=C7XeoNGAFyF05WknwkLI6mk1tnVo6mPqpa4HUxjG2lITKL3+2KPko87IBqsfjWsAk3
-         b3cRlT7+9qlY4TCt3Z+/0kAoAnx3FKZFoamfRFYuSITC08wkMuiCHwZoR27kBYN1TeVs
-         4iRJFokhyNfPPfylFlKr5Uk9ANeAX+uyYft9FenIqUsLzU4QM7gvJWLTAuBPDWcQiUtx
-         Jz0U1JBwc676LvM/LIBBSnWcaaitNV9a7ghuZ6FpW7BBiBY2roG8QE+OBoVGzeTjpFCh
-         tnMwDJGeNckOAKgOF+aoPpuTEjo7HNLf/KJc20YRJpqzt4oGnwKZL35Xo+j7Hl2eaMJc
-         0fiQ==
+        d=oss.qualcomm.com; s=google; t=1796723856; x=1797328656; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GgIPP2S/f/P/23SqQAJPaZqeskadyoJHXdIW/6CK4zM=;
+        b=MPDFELxbraEozy1o1X1ysGc/f1iQNjLhpR9ifo2vUHKUhge6/HV4LqH7GGUfFq/Onv
+         1Y3Kw1RFFh2y6dFPkqKYSQCl8mJ7s51jQRcsZfppsG0ZNb2TakfJraxUz7b9qBsLgNjt
+         ZZGZQ1eyDOGCNJOLXluy1CjL7hqZecxJYnkwIgG9Z+Oy32CltA+qtSP3auUbdN9hgHjw
+         yMve4wk4OkM+3grg0ITQ4JkIe76Xv9aP17KODuyqtC3lv1UyxweeknLPVl9IMUl3vTwh
+         7+TTlsZsMDOD8fTyEArtp42pPMXnjiPJ9ul2nPQeFGyj9qfj3i+bpvhsT99M79aE9Cb7
+         dx0Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796723642; x=1797328442;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/TSZrfQ0/mUswZ8jWA4I6OJvE1wxxYw6DbfL044V6eQ=;
-        b=q3QD9fLpH1YSmGlVv3wxobDw1WKi6s3no2mPDqkBAWfUdFcLJIyg3Zbsc7AW4QHbVh
-         Lc8luUr+qjrPFIaGtJufsKd4+YBqwXQ5/H+qilAkfMvjohRTFGSnDfPbqfVvS2AKM/33
-         BssMQVg0P5gAAFRA9NW+lp9Uy/retKxSd7z8H6KvAGeQjwlyvsM5Ylgcd2UQxNBNBIoU
-         8ziJ80RFzHReaOc9BUzxQzQpZgE0CEvI0CBYOu7oCfjmlhB6/lxk5jk9d1j0j2k404Yi
-         W2qpZtJCI/rIYnW1CWnrCI4YLXLQQ2nD271N0d+ePtKS2yHg66rukekoEogHnLYOzyQ3
-         +8aw==
-X-Forwarded-Encrypted: i=1; AL+hErHUeagGUaKQCp99pUXEYifagqH7kJ0DoQchpApFrklQ/wRFmGHJcHWLbS5n7sN/qMtKi2qWa270yLeHct5WmPa8@lists.infradead.org
-X-Gm-Message-State: APuU4Z/6cJZeNdUP2ZKzlN2NVbXPanQCukpzRi190dUG2sWHsihmE+Nu
-	a+XV1LoJ3UYwbyvQel16JW29EyhN0euVmZl2QL4kxQnGVyscJjqisDk=
-X-Gm-Gg: AZFdTZcpS8B9avyObWr/k3AZHrwPnZv73IHZ7H2JyJJqLLpZomzvS4ywyBXyAxdGQCD
-	q5h9kd7edPNEzI9WpVqJ8XdcMRwrJr1BQ/BA/qA6pyNSFYG7BLw7Cb6OnOZDDy5avt+yA3PZWF4
-	t02aNZqBlUb8g8oQ9XBGzhKeaeNE2l3V4A2tUWhGArAa/arvcA7a0KKKz7gCrD281jSQa+Ug3yE
-	deOdrJlhxQR81ffIEOzB8yvCl24QrNuaCmNC0iGXOFWq3+A8r8Pt7oRbcIStgssRBGKErJFsNCa
-	pJpWOGa4UdIxOh6xHImica8RBY+la//AF7hSUinAVD+K15xM2HYBsavM+N65zKmFz2wv+pbYa2O
-	mVSvN+I+5TfARjzxdpvS8iwZ54VGKGLwWXEYBERw1kH6iQEZiSLZHIIN1ha5xnLU//U+GT3JwE9
-	5A1jhZm3vB+fhxAia7CVrwQgVVRMLQ3/7SDndXYbpiv0A+Z47KruXmTeY3wrS2tOaqiVO+bxBwi
-	SWybSyG6ByU/3Kc/mtiGF+9hx0u/i2EwlGTAdF31hfsRWNp+03XY6bjWuFrZ3waWC4EWiZnlfI5
-	rdYoOiRfAJ4gQFjaDUywI4A34hMes+mItv+ZbqAZCAIHIWlhqcqqpVs61Lge3wa6fuSmzZ2ikJ2
-	5Jm/2WHMoTx0bVNhGcdRErv8xOAz/RUeHlpt1UA==
-X-Received: by 2002:a05:600c:3b24:b0:4bb:685e:cc41 with SMTP id 5b1f17b1804b1-4bbeb879732mr288675855e9.8.1796723641830;
-        Tue, 08 Dec 2026 01:54:01 -0800 (PST)
-Received: from localhost.localdomain ([151.43.59.236])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06be8ae7sm57290255e9.9.2026.12.08.01.54.00
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 08 Dec 2026 01:54:01 -0800 (PST)
-From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-To: Jonas Karlman <jonas@kwiboo.se>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
-	Heiko Stuebner <heiko@sntech.de>,
-	linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 3/3] media: rkvdec: suspend the device in remove when a usage count is held
-Date: Tue,  8 Dec 2026 10:53:40 +0100
-Message-ID: <20261208095342.67877-4-pavone.lawyer@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208095342.67877-1-pavone.lawyer@gmail.com>
-References: <20261208095342.67877-1-pavone.lawyer@gmail.com>
+        d=1e100.net; s=20260707; t=1796723856; x=1797328656;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GgIPP2S/f/P/23SqQAJPaZqeskadyoJHXdIW/6CK4zM=;
+        b=VvVdxUETM2oSdRnY3Pccz5o4GI//VE8MlB+6GHg9lggc/J60URu9VBI8qn6t5btIYZ
+         67Y7wTNU7JOPq7jwQRTWMVegI8P0E1G8q59vaeKxJP1ZKVsFp9TXDNkyel7r2+ZyCgYJ
+         mCVd/8sGQTkXZOdFBo0QBoCpHq7CeHmiA6IPXujfnkyvU7GtqmIiePtmgIkucE8qt12w
+         EtUUa9ZERW3amzIgN1VPUMCr+OVU6AURY6wy2DkGidM6w/k1OIOsqizU7A5qrMMSd2uI
+         DF0NB4TuVOaFDzgl37sYGzBhDtG6Ii6FGx/nMn4CzkbKwZbBpIbfeluenzJbUZi+zmHM
+         okrw==
+X-Forwarded-Encrypted: i=1; AL+hErE0brCK9WbsyvEaX85Efbd7XIXi07dV8SSUD8j3Ia8Qt7bLzf/B6GgpxYUHhWrO5Hla3GzeV4OlemCQyW5F+h8t@lists.infradead.org
+X-Gm-Message-State: APuU4Z+/N6zcFh+WPZl/EJA4Ygna32k/WRYshZbOdpbhGfRnWymBxZRM
+	cVVe58P/BMqqbu36aXobIx8EHdeDD91Pi+AcJMmgKaQR9BE1CELur69n8H3q7ateSycNm4rxuju
+	ifqph5C2/cSbhxCbzbfgu5F4wDmjsSqsRrlUtRj0paEwKo5P3u37rqn9riY9nAzZmniPQuvV1JX
+	+o7Q==
+X-Gm-Gg: AZFdTZc1xPQTLd5Im58S6CqxKAADSUxyZxow/IsjGbVPfXgAGhWVfKVi+OCAWd5tDs3
+	RMrafQv8e5qQV1Dweiij5Mq/5Ipe+ihv8/HqLzYRv77ZmSrvzOzA9BiHkyrtvhebI+kVxMQbrYE
+	3qNNoEtufFvd6JhaMAtt0VmNtk3GXRqIXKe2ArTqpgd/YdOe79EwMFXHN7hdrv6JBGXWj2pAo3H
+	dCjiPzNpKyiZjqmmZmv/OPT+yROizXqOzKX0FMyIFYxJfFn5JBX4ZZC0WRl5JKrPi2Eg5a1Gs6s
+	cu4XBr2fMVt0ooQ9bYfaJ/Sk8TUBcix3FNOLUWXujFjbk7VNrxelAcFhOgrVmlEkyC6WRP9Wa1g
+	9+HSF04glADMu2Fizw7MXImBBBuyo2YtHYqdoBidRR2sK0MevqIbtiIBguhiXe7RypLq75zV6wv
+	BmN0ezG32jP55viuoGlzdAviyNBVuAebiTArGu9NWVRAMWRaYJoUl8j4kOgWHuqw==
+X-Received: by 2002:a05:620a:4142:b0:949:3c50:135 with SMTP id af79cd13be357-94a82de02bamr2038657285a.38.1796723855974;
+        Tue, 08 Dec 2026 01:57:35 -0800 (PST)
+X-Received: by 2002:a05:620a:4142:b0:949:3c50:135 with SMTP id af79cd13be357-94a82de02bamr2038655085a.38.1796723855441;
+        Tue, 08 Dec 2026 01:57:35 -0800 (PST)
+Received: from brgl-qcom.home (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c30220sm59745255e9.7.2026.12.08.01.57.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 01:57:34 -0800 (PST)
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+To: linusw@kernel.org, brgl@kernel.org, frank.li@nxp.com,
+        s.hauer@pengutronix.de, Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        kernel@pengutronix.de, festevam@gmail.com, shawn.guo@linaro.org,
+        grant.likely@secretlab.ca, arnd@arndb.de, linux-gpio@vger.kernel.org,
+        imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] gpio: mxs: Fix potential stale handler on probe failure
+Date: Tue,  8 Dec 2026 10:57:32 +0100
+Message-ID: <179672384954.39517.14462992817116405907.b4-ty@oss.qualcomm.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261202125246.182994-1-202300460064@mail.sdu.edu.cn>
+References: <20261202125246.182994-1-202300460064@mail.sdu.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=VeFir1p9 c=1 sm=1 tr=0 ts=6b17d490 cx=c_pps
+ a=wEM5vcRIz55oU/E2lInRtA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=Q15vCLe9Tbv3K0dFg_EA:9 a=QEXdDO2ut3YA:10
+ a=OIgjcC2v60KrkQgK7BGD:22
+X-Proofpoint-ORIG-GUID: pRhWNOrcJkqHYgqKfql0_MUQQH5t7pQb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMiBTYWx0ZWRfX263+IbO/XKSD
+ tq+MutjQEYndBa8QWmnDt2RtrwnXqx/8uE4uewpCs8hzacCY+b9WCt20fJ2UAiO/X+TkN62TIg5
+ YRy+5/Dm3zTY3grhPocxusw48B+rDa2Fz6uOOEQmN73CHg9sgTIzsWLHfpNrzveGEcM4TL5J1B5
+ p3PBKB22wm8xy7qhun5QavZOzUGR/jClGfB59O4mbw7bsuUkPRqYjKpV5fc0hTynFxFY7Bp8kUt
+ HyDTSW0M57/tYZ+Q2SCO+t1pJUrpSc/ObovrYV32J/rWWH7hkAmU7OWwyOPEp2tarzyGphmgWIL
+ XU8/apAhbJPws/DXIjWa16YWhIYZHH8VM9boxM9/DO5PoWvJlzQPd4jXn+U281cVa4HkOXHK2J3
+ KQ1t79CuXSHuH08qVvvy2Xx1gwsZQuFbGZV1SrRpXXqxCIOLXD1qhy25WV8H/3bdsl5gt7+WXhL
+ lxIK8lY4aVFX/IH1ktA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMiBTYWx0ZWRfXzvHZYQwRCKVQ
+ 97iwh+hvYE3HCuU4cNc9BZ3a0qj0z03BUFUNNj5Qo5JHRjbOfuRShRNUmfmXhP8pkAhn0RIsGWd
+ aPP7tKWhJEdqpWAz3sMoIPwkZPbqGxs=
+X-Proofpoint-GUID: pRhWNOrcJkqHYgqKfql0_MUQQH5t7pQb
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 bulkscore=0 impostorscore=0 suspectscore=0 malwarescore=0
+ clxscore=1015 adultscore=0 lowpriorityscore=0 priorityscore=1501 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080032
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_015405_475728_491210D4 
-X-CRM114-Status: GOOD (  17.56  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261208_015739_981209_A473BD91 
+X-CRM114-Status: GOOD (  10.37  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,53 +151,31 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-rkvdec_remove() counts on pm_runtime_dont_use_autosuspend() to suspend
-the device before runtime PM is disabled. That works only when the
-usage count is zero. If something still holds a count, for example
-power/control set to "on", the device stays active, the driver core
-marks it suspended without calling the callback, and the clocks
-enabled in rkvdec_runtime_resume() are never disabled. Each unbind in
-that state leaves the enable count of each clock one higher.
 
-Use pm_runtime_force_suspend() instead of pm_runtime_disable(). It
-disables runtime PM and runs the suspend callback if the device is
-still active. remove() has already waited for the running job at this
-point, and a job drops its usage count before it is marked finished,
-so the count overridden here is not one held by a job.
+On Wed, 02 Dec 2026 20:52:46 +0800, Tian Xuechen wrote:
+> The chained handler is installed before GPIO initialization and
+> registration can fail. Those failures release the port without clearing
+> the handler, leaving its handler data pointing to freed memory.
+> 
+> Install the handler after the last fallible initialization step.
+> 
+> 
+> [...]
 
-The probe error path is left as it is. It has an older bug: when
-media_device_register() fails after adding the media devnode, which
-resumes the device, the suspend callback can run after
-v4l2_device_unregister() has cleared the driver data.
+Applied, thanks!
 
-Fixes: cd33c830448b ("media: rkvdec: Add the rkvdec driver")
-Signed-off-by: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
----
- drivers/media/platform/rockchip/rkvdec/rkvdec.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+[1/1] gpio: mxs: Fix potential stale handler on probe failure
+      https://git.kernel.org/brgl/c/a128cbe5598c25039597e476aca8d35b067c6601
 
-diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.c b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-index 81686fe322cc7..9b22dc6a808a3 100644
---- a/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-+++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-@@ -1921,7 +1921,7 @@ static void rkvdec_remove(struct platform_device *pdev)
- 	if (rkvdec->empty_domain)
- 		iommu_domain_free(rkvdec->empty_domain);
- 
--	pm_runtime_disable(&pdev->dev);
-+	pm_runtime_force_suspend(&pdev->dev);
- 	rkvdec_v4l2_release(rkvdec);
- }
- 
+Best regards,
 -- 
-2.54.0
-
+Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
