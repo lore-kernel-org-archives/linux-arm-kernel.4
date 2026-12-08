@@ -2,73 +2,172 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65DDA606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A95A606A334
 	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 16:52:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Sb+lgD0v;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=le/46DQf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vyLXanyf;
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=JGS2wYFL;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=o3E+wgwr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Z0TmscMZAkk4OmDexP6iWLTfcEDbVbDAncE0/DIeL8g=; b=Sb+lgD0vVciV8d5O0cN3p18rnY
-	67j2RxWYZlzSo5Tagoxqqk2YqBdrgMGZQpdK89PioAkalrmh9Xxgvr2YDpIebSX5iuSoV6vp/Y/X+
-	sQKK3WbQlN08NshZ+vXrdd3402L/s2StrjOUGjIbRR8kWifVoaTQQ5wtbiNKF6MwFkJGEBPCbynML
-	cuV9/kL3r74eUjGzA8iEn1AGr9wxc2cW89DVAJy4gTiqLcJHQaj3IS328Xbh1wguMhsdinrS4ifFc
-	PofOEKVoCK8izYbWiUdspeXHb2Ez9fiFW9BSeCxGYzjl9Ee9OTuxXSYhjkpRc46uTbLI69OcPO5e1
-	LO94OISg==;
+	Content-Type:MIME-Version:Date:Message-ID:Subject:References:In-Reply-To:CC:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=+WGS/qUy7WQHxf+MLf98D8q0ttp8P1dKv0zQavjtGRA=; b=vyLXanyfPL6H0T
+	FpXPKnFgJ7l+HO7hSj5l2ZMfr/R2K0rMKXzt8iS1XCl6bOX6gzn8Xc658Jjwys+wI5YNIXRamqY0I
+	/TszaFkOgsnuhpYlQmPrumvleXJr1MOyMeB/M8nfaWm078vbOamJIbEZHcWrKge1RKIoI51546QdB
+	ommxB1vCm8UOw/rrZ671LRiJuHy8O3uqxvDoQd89Kx/1VtssGZwUXhuYJ4HyIKrFqYcfy0eVDRPXH
+	PdAWzqNGoUiVQ0San2nPhY0Ogw+1WZtxltX3qoKMN0BbMbkOders0RGZNgia+fJ3TXvkNdSFFSlXn
+	b8ULB4uNG+eOC7GpYGnA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xayQi-00000009i9t-1aDf;
+	id 1xayQi-00000009iA4-1yoJ;
 	Tue, 08 Dec 2026 16:52:40 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xayQe-00000009i7J-3vTT
+Received: from mx0a-0002e601.pphosted.com ([148.163.150.75])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xayQf-00000009i7m-0Rds
 	for linux-arm-kernel@lists.infradead.org;
 	Tue, 08 Dec 2026 16:52:39 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 858991476;
-	Tue,  8 Dec 2026 08:52:30 -0800 (PST)
-Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 304FC3F86F;
-	Tue,  8 Dec 2026 08:52:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796748753; bh=cbJ8vMqFMG086D+xMSgoeqSBG16sxCdRU1Y3Atwdy8g=;
-	h=From:To:Cc:Subject:Date:From;
-	b=le/46DQf5Q9I4GrYJRqgmdF5hv5txCt5bLNtrgrlY/lp0lnZx8YMOBzj+rwwt0vfR
-	 z8r/yAYnCcyDr0+DAZpoRRt7b+ELMxWQrv44XG40QOgjexr+zKYiclX0RN57/1RUi2
-	 6vXvJXKCclOGRTqzctx16blTlKh2O4Mon7dA5994=
-From: Leonardo Bras <leo.bras@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Leonardo Bras <leo.bras@arm.com>,
-	Xuheng Li <xuheng@cs.columbia.edu>
-Cc: linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev
-Subject: [PATCH v5 0/3] Optimize S2 hugepage splitting, introduce skip-level flags
-Date: Tue,  8 Dec 2026 16:50:42 +0000
-Message-ID: <20261208165047.3499840-2-leo.bras@arm.com>
-X-Mailer: git-send-email 2.56.1
+Received: from pps.filterd (m0380145.ppops.net [127.0.0.1])
+	by m0380145.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B8FjopL3205930;
+	Tue, 8 Dec 2026 10:52:35 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=+WGS/qUy7WQHxf+MLf98D8q0ttp8P1dKv0zQavjtG
+	RA=; b=JGS2wYFL5QkOk1E0bOB03NXTfPHKskjflkCW+RygshCbhVUI67i9Rk5k5
+	jRfhDQbuM6GGVw01vby2pMLz7Er0f6hiI+33eQQd42e7xGktTJYzfZd4dmMPHMmK
+	0mssA3I+0kAlGX5nYYaInSv+XiRgCYW144idSN+aCtWVre81c7//nqvQ8f2HHvtG
+	cRIvxHx+GhBgwWCMXOW9Z2pX8c0zg37gpHpshU6KLszjp9bXCx3H9E2/1c0nq0LW
+	69KrPn0KEC8PixBv/4XHXy47Q0W/0Ti6Pyhwyz6czSHVdtVelF2CSEsxxUV6NJtg
+	cx1KXr5kjRO3WZsX8l9PR6ZvnrzSQ==
+Received: from sa9pr02cu001.outbound.protection.outlook.com (mail-southcentralusazon11013048.outbound.protection.outlook.com [40.93.196.48])
+	by m0380145.ppops.net (PPS) with ESMTPS id 4je8awc6yt-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 10:52:34 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wI7QBxhiangN5yHSLVYV7lX5NUxmnvPKTgREFxs2elSmYEVwXJVCsfqNGuvqZ6w+waVtSd6wf+dp4MaL9cDca4E3QM6o8T5y96HFgFSoZiNcVPU95HO85F4OvOMHk6RtgxUkLcVSK2XrsFfzFbSOc5pkQTjtsl0XOEPEfgUVtFdfmeRCxeSY3ALDU0uAfy2wgGFuQEDQxDWIQKZmjtkjigDYCuv+pauRz8LzZeZVZRX1H9w+3fHmon2exRUGs/BwJ3r/0Aemcfua+VaEzQRRAsmKYh4v5hwQIwMTrZofkMD64/Y7pkeOHdZkWTKSNwts2P2Xf5t1FQW8TOl4ty9dGg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=+WGS/qUy7WQHxf+MLf98D8q0ttp8P1dKv0zQavjtGRA=;
+ b=xgov9wC2NeFMpFlqpx4Ghn5G4lU33OXvbJ0hYsgz7L9JfScil3Oh/WQorMkn5jzOalX3MSAxyt9UalBMF1+Q+qwmN89+wfoqKClpjWzHhqwFKtDyB+oBMyd5qmF4d9faAX93z8RLOxDzu160JpczB/KWlrlxaHjmC49VimaCdYVcdVKl3iAcMQYjrzZRm/eHpFmOcgaPvW1xMRHxNe9F3HRsciKYkPjuv+mNxS2aI6Lat6xM7GnIl69FkN0zgWTF/2uwZVSp+YFR23Ydt2UwSwlMkcFALlIoH/gqvlC8W9hJBXmd2O6Y39xzlezXJk7XR5ygoUHN+P8X/TCekdLeuw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 198.47.23.195) smtp.rcpttodomain=kernel.org smtp.mailfrom=ti.com; dmarc=pass
+ (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
+ (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=+WGS/qUy7WQHxf+MLf98D8q0ttp8P1dKv0zQavjtGRA=;
+ b=o3E+wgwrWJ5Ajlj99iNIGFN2SYHd2MqBNiyn8aMBLiEsgs314rAsKS9D7+w0KGNhQsRJu0oSBIRU3GDHfroeB0J4sGCh8kLV+SW819yXQJEbGYDQOWLAQt4pm5msDhyhcP4T4j105BsWvvzrSGmb1dTatfgAy/clmQFrueqFD0c=
+Received: from CH2PR11CA0025.namprd11.prod.outlook.com (2603:10b6:610:54::35)
+ by LV8PR10MB7968.namprd10.prod.outlook.com (2603:10b6:408:200::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 16:52:29 +0000
+Received: from MN1PEPF000793FF.namprd05.prod.outlook.com
+ (2603:10b6:610:54:cafe::11) by CH2PR11CA0025.outlook.office365.com
+ (2603:10b6:610:54::35) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
+ Dec 2026 16:52:29 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 198.47.23.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
+ 198.47.23.195 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.23.195; helo=lewvzet201.ext.ti.com; pr=C
+Received: from lewvzet201.ext.ti.com (198.47.23.195) by
+ MN1PEPF000793FF.mail.protection.outlook.com (10.167.249.201) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 16:52:29 +0000
+Received: from DLEE208.ent.ti.com (157.170.170.97) by lewvzet201.ext.ti.com
+ (10.4.14.104) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
+ 2026 10:51:49 -0600
+Received: from DLEE214.ent.ti.com (157.170.170.117) by DLEE208.ent.ti.com
+ (157.170.170.97) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
+ 2026 10:51:49 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DLEE214.ent.ti.com
+ (157.170.170.117) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Tue, 8 Dec 2026 10:51:49 -0600
+Received: from [127.0.1.1] (uda0132425.dhcp.ti.com [10.24.50.130])
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B8Gpjpf1518791;
+	Tue, 8 Dec 2026 10:51:46 -0600
+From: Vignesh Raghavendra <vigneshr@ti.com>
+To: <nm@ti.com>, <kristo@kernel.org>, <robh@kernel.org>, <krzk+dt@kernel.org>,
+        <conor+dt@kernel.org>, <w.egorov@phytec.de>, John Ma <jma@phytec.com>
+CC: <linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <upstream@lists.phytec.de>,
+        "Krzysztof
+ Kozlowski" <krzysztof.kozlowski@oss.qualcomm.com>
+In-Reply-To: <20261027193901.3538135-1-jma@phytec.com>
+References: <20261027193901.3538135-1-jma@phytec.com>
+Subject: Re: [PATCH v4 1/2] dt-bindings: arm: ti: Add bindings for PHYTEC
+ AM62Px based hardware
+Message-ID: <179674858219.717138.10730703623030780247.b4-ty@b4>
+Date: Tue, 8 Dec 2026 22:19:42 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4756; i=leo.bras@arm.com; h=from:subject; bh=cbJ8vMqFMG086D+xMSgoeqSBG16sxCdRU1Y3Atwdy8g=; b=kA0DAAoW7HZo80cCoa8ByyZiAGsYNVujvmf/4yTNAcauUZlb+jLo9VMQl2sgvudB3n2DvsJSe Yh1BAAWCgAdFiEEHeKfqgz3lGjE1Pig7HZo80cCoa8FAmsYNVsACgkQ7HZo80cCoa+3BAD/c1Kk M0sbEMIDNHmYd+oGCUgnnAHa9C6Lz3fUE+V/1EUA/RrHZr41lpyCmGZyQRO+Z/PFbnJGZ6ZILUG 4Lkl1e4EL
-X-Developer-Key: i=leo.bras@arm.com; a=openpgp; fpr=36E6C95AE0F111CC5B6F4D2E688C33F8A0C5B0C5
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16-dev
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MN1PEPF000793FF:EE_|LV8PR10MB7968:EE_
+X-MS-Office365-Filtering-Correlation-Id: 17cd35a8-bfa8-4719-2d80-08df554ba55b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|1800799024|23010399003|376014|7416014|82310400026|22082099003|18002099003|10067099003|56012099006|261026121527099003|261028144727099003|261022075727099003|261022105027099003|261026140227099003|261009223027099003|13003099007;
+X-Microsoft-Antispam-Message-Info: cns/TCt76EGUuBKq4wfgWoV7D3TbBWWTYO7en1e4xq3xIGznQzcz/KVXcw0INvAS7KRG6P/zPI7OFWgpnLqaZnidBlXPVF5mvBLfCeVwq7YoOCuaJfpxfkPdT550Ga0n2QE48DKkW9MlHkgtzg/Vk/PIodO/cnegjNcys/1hQuHm5xKf5Z0pk9LIABbIz0trzOObEHve+gnPPMCTRm6zNnp13hHcAILqe8+jl6oqtdLIA+L+yINassU8Kqoj9SiKafe599er3zm2l0M1nmQdwiKbRc7fN72b+iMHDr7DcF7InCEEsGZoPodqvug5qtRJpkjmPRX+PEC6l1mzi8jLkiAncIsJhPY2J5tFircmAzJxPlQtdk9DWdaIWtzz4exKUOoxyT95hsyJ5CK+UxoLWVsiDu1I8cZ9yuEUmieYNutaqZwD79U4MaJk2qgxIBB+hOlwWs577zGxgfLZRuvJ9tZUfds39A1kqXDWxzWmNYmOWvMMQ9dhelP+5m6/9d6B9ow7pVNgfppcF8cUb3q0x//lY7YITpYQEE02EPBPGG05zUuJKih+4KpFaLMDN5SPuDN0NUdoX6+vZ7vlDJl8jeId0beVqxePqXgiBWaj3YwHmXmocKhUscJMcN3A2EUf0q75g/9ItYWGnYlDGxMnAMaBsZBAxP8fKbCNr6wbcoM=
+X-Forefront-Antispam-Report: CIP:198.47.23.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet201.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(376014)(7416014)(82310400026)(22082099003)(18002099003)(10067099003)(56012099006)(261026121527099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026140227099003)(261009223027099003)(13003099007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: qmkOiqvQf7XRBPxBSlpLlNSbEZdD2GWmRvtcG9edV09r/7NC226+UTBGotg+WTYfAkQL4TijTclwygc3zi6bmGJXMDNPe8WrF3/cHLr8IKc8yWpc7eCtzxR1nF2NAxXiFV/E9pVi6MhMltGwSFQtxNXsr6uchOYckKLDppqL0YMvdIDEunwg3MpyZ9H0d5kCVaP6qfZr+nsK6zJiiJpmMjp7HMlxPZxQSzi9oMVhc3U2uqmP2Idfo10x2Dy0e+DN0hh8NQki5faBgB43+STNPE05BN4XwKzRIJYsolrGfmZ0si1VXkyRxLaX9wnmX/8y1HFD2xmy8IeAEUiX+f6xx+8PqMeYgkSDDv6Uhjo3OKHtxyqTikKgo+VPRhJJH/o1vIKSorW6L71I2hc+hoAyZIhzqYCFvCpVPDJJmDngty+049YMdz42Frvyrk6VgeOn
+X-Exchange-RoutingPolicyChecked: Q11uPKV8PBLbRprps+RQlcbh+IGzbjxflXK4o8Cgt11JzsEP2XeYxuvNbkqV2I8AQmBt4NjFV5tef3KwD7OyQANHpr/n8pxeqeYjrFzppG18CW+Dt0x1XvrWuG2a9INVt0R8a1ej4toUS3+S7QAgIdTcjCm0JuyJsdfzH3vIFtlZfrkBb9AgOHPlxcEkt9MYvQAdlQ7jrZ9wGLfeRule/v8MQSyySodFwp4TpeBTbbhQdooy1cwBWhUCrwfuVCXMpTwyBvyLT0Xrtlkibb7D1u5LO8pHJfdE0qvKoh7RgfeYtxSEWkovZ1z2/CEMxloxLwrv/Csr7d3+3Uk3XrsXdw==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 16:52:29.3863
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 17cd35a8-bfa8-4719-2d80-08df554ba55b
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.195];Helo=[lewvzet201.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource: MN1PEPF000793FF.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR10MB7968
+X-Proofpoint-GUID: hxonWJgKupqQQJGWcSoNk741KQTvGtvV
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA2MCBTYWx0ZWRfX9n1c0y0a23ju
+ 4dSZDzBpBm+TQ5iQhYorgQdC0GlyxYTxQVF0H0HDk1sTacw5wEoZqZd56iN2c1+2APhi5gKWnmH
+ ETa/infGzLNHZP8xHNGjexqUEb+lrD/cdAD3yAhEyPiSp2//WfNf4GU2u+k2x8652jcgF4F4mKl
+ 3EO/L4+ptUo+wJFlneGwhwtf/IBMC7zx9j+TRBgzLvRPHHtGlc2BaJ5uW4k9tAwKGrv+75QWjO/
+ cD/Zn5rSsDEnXWdL5ah+MazLyyEKdmbqpnM5zsp2x6+zHnSYSE9Gr6Rs7DXMpXNJ4BBTNEEiS39
+ eFih22YVfKusRq9VoWE3q9MKnQ/H6fZcc0c7ZBKpYn1aUs2p1i7JRCBa9f+HkUqL6lCe5P0Ht37
+ CK9pVp3xxOlZ9j5PyIkpG0kPxY8g2evR8m0UDjxA2U2++VzzhK0WDEqMdkDEmGWNbkRY2HGygCE
+ wk+wGUu1q6onwj9NDcA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA2MCBTYWx0ZWRfX3ZZ83tlJbbJF
+ tePc0iChAb/h1DB00XhU+5nq1r2UHeRITQzYjCBeaI4R7Ft6f2TiZWy9ohzP9/pnm7pTAOFkFZB
+ WEhMHpWAD95QXosufjMVbW3egsaX+BM=
+X-Authority-Analysis: v=2.4 cv=NIBAaE6g c=1 sm=1 tr=0 ts=6b1835d2 cx=c_pps
+ a=BzYQZFXHgS3DonsPiq/7CA==:117 a=f+v6EHfkeJbVwR46tk4DMg==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=Z8NIEmU8O1QQgoT56wFK:22 a=gO1vWkAQAl3rybz1DQOp:22 a=VwQbUJbxAAAA:8
+ a=o1kACPpZKAZCWsj7fAYA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: hxonWJgKupqQQJGWcSoNk741KQTvGtvV
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_01,2026-12-08_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 spamscore=0 priorityscore=1501 lowpriorityscore=0 bulkscore=0
+ suspectscore=0 impostorscore=0 malwarescore=0 phishscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080060
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_085237_765504_051BA4D9 
-X-CRM114-Status: GOOD (  14.32  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261208_085237_773129_2560D540 
+X-CRM114-Status: GOOD (  11.61  )
+X-Spam-Score: -2.9 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,134 +178,45 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-While playing with dirty-bit tracking, I decided to take a look on how page
-splitting works. Found out all entries are walked, even though we don't need
-to walk the level-3 entries, as they don't need to be split. 
+Hi John Ma,
 
-This patches' idea is to introduce new walking flags to skip pagetable
-levels 0-3.
+On Tue, 27 Oct 2026 12:39:00 -0700, John Ma wrote:
+> dt-bindings: arm: ti: Add bindings for PHYTEC AM62Px based hardware
 
-Optimization measured on two scenarios involving eager-splitting on a
-VM with 32 memslot of 2GB (total 64GB), and vcpu per slot:
-- Scenario 1: No manual protect, whole memslot split at dirty-track enable
-  (KVM_SET_USER_MEMORY_REGION2 ioctl with KVM_MEM_LOG_DIRTY_PAGES)
-  - Split happens only once, whole region
-  - Evalutes improved batch performance of splitting
-- Scenario 2: Manual protect, split happens during every dirty-bit clean
-  (KVM_CLEAR_DIRTY_LOG ioctl), average for 2 iterations.
-  - Split called multiple times, for smaller 64-page sections.
-  - Evaluate improved performance for multiple calls
+I have applied the following to branch ti-k3-dts-next on [1].
+Thank you!
 
-Scenario 1, improvement on dirty-track enable ioctl for the memslot:
-- Memory was already split (4k pages):  -45.24% runtime
-- THP backed memory:                    -27.80% runtime
-- 64x1GB hugetlb memory:                -29.17% runtime
+[1/2] dt-bindings: arm: ti: Add bindings for PHYTEC AM62Px based hardware
+      commit: 84fb99ce9e5f29ac8ffba9ab03cbb49a7c8e2b0f
+[2/2] arm64: dts: ti: Add support for the phyCORE-AM62Px
+      commit: c1279c58fd6755905654416874bb246f6a247fad
 
-Scenario 2, improvement on dirty-log clean ioctl for the memslot:
-- Memory was already split (4k pages):  -42.39% runtime
-- THP backed memory:                    -28.77% runtime
-- 64x1GB hugetlb memory:                -28.79% runtime
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent up the chain during
+the next merge window (or sooner if it is a relevant bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-For collecting above numbers, the following script was ran in both vanilla
-and patched kernels, with kernel parameter 'default_hugepagesz=1G', on an
-TX2 with 128GB RAM.
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
---- dirty_test.sh
-#!/bin/bash
-filename=$(uname -r |cut -d'-' -f 4-)
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
-run_test(){
-  base_test="./dirty_log_perf_test -b 2G -v 32 -m 6 -m 8"
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
-  # Manual cleaning disable
-  ${base_test} -g
-  ${base_test} -g -s anonymous_thp
-  echo 64 > /proc/sys/vm/nr_hugepages  
-  ${base_test} -g -s shared_hugetlb
-  echo 0 > /proc/sys/vm/nr_hugepages
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/ti/linux.git
+--
+Vignesh
 
-  # Manual cleaning enable
-  ${base_test}
-  ${base_test} -s anonymous_thp
-  echo 64 > /proc/sys/vm/nr_hugepages  
-  ${base_test} -s shared_hugetlb
-  echo 0 > /proc/sys/vm/nr_hugepages
-}
-
-run_test 2>&1 | tee ${filename}
----
-
-Above dirty_log_perf_test command is the standard kvm selftest found in the
-kernel tree. It tested the following guest modes:
-Testing guest mode: PA-bits:40,  VA-bits:48,  4K pages
-Testing guest mode: PA-bits:40,  VA-bits:48, 64K pages
-(Modes with PA-bits:36 were discarted in this version, given the amount
-of RAM being used for testing, and the similarity of previous results)
-
-Performance numbers from above modes were used to calculate average showed
-in the optimization improvements.
-
-Changes since v4:
-- Added Suzuki's R-b
-- Receive as parameter the number of last-levels to skip (Oliver)
-- Instead of using a bit for each skippable level, use a 3-bit field with
-  enconded uint of last levels to skip (Oliver)
-- Rebased on top of v7.4-rc6
-v4 Link: https://lore.kernel.org/all/20261106161240.1345126-1-leo.bras@arm.com/
-
-Changes since v3:
-- Check if root level should be skipped,
-- Improve commit messages (Marc)
-- Improve skip_level documentation (Marc & Wei Lin)
-- Improved skip_level code (Marc)
-- Dropped skip_children explanation in the cover letter (Dev)
-- Rebased on top of v7.3-rc5
-v3 Link: https://lore.kernel.org/all/20260708134101.2514759-1-leo.bras@arm.com/
-
-Changes since v2:
-- Rebased on top of v7.2-rc1
-- Improved testing, added more memory, re-tested
-  - Now: 32 vcpus @ total of 64G
-  - Before: 1cpu @ 16G
-v2 Link: https://lore.kernel.org/all/20260618131447.764085-1-leo.bras@arm.com/
-
-Changes since v1:
-- Fixed inverted flag verification priority (Sashiko)
-- Fixed incorrectly skipping POST call if level was skipped (Sashiko), and to that
-- New pre-patch that changes goto-out -> return to avoid re-testing walk_continue 
-v1 Link: https://lore.kernel.org/lkml/20260610202112.2695205-2-leo.bras@arm.com/
-
-Changes since RFC:
-- Changed approach from return value to walk flags (Will Deacon)
-- Discarted skip_child approach (Oliver Upton)
-- Measured in real hardware, and from userspace perspective (Marc Zyngier)
-- Better explanation of what and how numbers were collected
-RFC Link: https://lore.kernel.org/all/20260515195904.2466381-1-leo.bras@arm.com/
-
-Thanks!
-Leo
-
-
-Leonardo Bras (3):
-  KVM: arm64: Avoid re-testing walk_continue
-  KVM: arm64: Add support skipping last levels on a table walk
-  KVM: arm64: Make stage2_split_walker() skip unnecessary walks
-
- arch/arm64/include/asm/kvm_pgtable.h |  3 +++
- arch/arm64/kvm/hyp/pgtable.c         | 28 +++++++++++++++++++++-------
- 2 files changed, 24 insertions(+), 7 deletions(-)
-
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
--- 
-2.56.1
 
 
