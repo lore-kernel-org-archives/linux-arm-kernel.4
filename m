@@ -2,66 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47048606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 13:43:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4176A606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  8 Dec 2026 13:48:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zUSSF2c3;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=a6Cmv1sM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Euz3WQzR;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Pj9U/wsJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=IysL/O4PGyT+OWN7jtBcGsdM1MhTo0NVu9IPog10p9A=; b=zUSSF2c3fXBttz2qeCXyQAn/7v
-	24mXv60mCe50MAuPIDu2po5mJFTXR8vB8hguDOpE8/BVEwMv6vul51fj9ILCm3WaRFlmT7iD0yeS2
-	9qNBYFMg3hhdnv9HR+MlbctKgY3KxgkwMBsaBwFjarxd+rZ2v1mc+uGdHB9MdnaLzE1fJW9lJGrin
-	bUP9qAmQ+0Ue79H+EhRGM3Sp8vnF1AHDDI/UWdTjzxTPg6pTb5dtUgGIWN4Mgpj9B5Lpg340qOGjA
-	Yd/LzWmO2fCt842Fhm6xDeHqU1tlrZqdhBhP2poD0KluEHA82uCgj3Ed6eVbi1Ay5lzKqAl0SCLQf
-	I6j9JLCA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=CNFXrTtV6SzvuW96iam21UIWviWRkGKN+pg4eIUnWfg=; b=Euz3WQzREAsFIV
+	W9hFNFRC1jOE/41v/QQSF433VUe3XCI49Ug8XAUTkkMKVwElWDlzeuwcqkc5UidUmYGox5b+InVdT
+	s3I+NX2Ykr+1XhPC8SxgL1S6sN7Or2M6A7kXvzOeg/PckeklLucCCvwbCauU21qJ069WXgq1fA3f9
+	X3Ft6j4q2sY/nRoYFfwe2DojHdZuQ/OjnBI2kaDDdmzSn2yKSLG3Sm1D93bcvidA23+feJ/jvaqHI
+	YOaqQKYkg5CK2lc8ZLpyuaYyuI8qsQnF3tLmPXhBMEBwsfnXMpP1M2ZWpuRTqioTb2sNbFRl8wgWg
+	Ez4tpmk7MT8a/TjT71Qg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xavT0-000000096i1-30Ai;
-	Tue, 08 Dec 2026 13:42:50 +0000
-Received: from gloria.sntech.de ([185.11.138.130])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xavSt-000000096fd-3iIN;
-	Tue, 08 Dec 2026 13:42:49 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=IysL/O4PGyT+OWN7jtBcGsdM1MhTo0NVu9IPog10p9A=; b=a6Cmv1sMHcrQKYJVtS4BgGTxsr
-	PfIIFyXwWly4jIpF+D1fDb77bBFGQDeR4VsL/86cdhO148sNjehYtcAlVOkH4V+o/J1Xa9svjJ9Fe
-	BI3qaZF6E33DLyrFEpJ4Ug6inbdYjRNlsF/kL2thajHbuvwCKJQbbJlmdGWOUnuQECFYoILG9rH0D
-	5cxwAA+fU8AJzcFeoj+7zLQXGtEZXwMmaECDB9owmAopYXHXeTQKaff8et7Jm8UMh5GzPInt8DmLa
-	0uF18QPvZFz+tG69cbt4LbhJDu2LB9q2tyhQOiDKdKvv3dWoSTvpVmjvg25BMf4tWW2WGOUzVM3El
-	imkT/I0g==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: linux-sound@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, Jaroslav Kysela <perex@perex.cz>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Takashi Iwai <tiwai@suse.com>, Markus Elfring <Markus.Elfring@web.de>
-Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Christophe Jaillet <christophe.jaillet@wanadoo.fr>,
- Florian Fainelli <f.fainelli@gmail.com>, Frank Li <Frank.Li@kernel.org>,
- Michal Simek <michal.simek@amd.com>
-Subject: Re: [PATCH] ASoC: rockchip: pdm: Use devm_clk_get_enabled() in
- rockchip_pdm_probe()
-Date: Tue, 08 Dec 2026 14:42:39 +0100
-Message-ID: <vqW7ETBQSkOyGBkikYpOuQ@sntech.de>
-In-Reply-To: <01ed94d3-18c9-4c31-bbef-f97b1ae35ced@web.de>
-References: <01ed94d3-18c9-4c31-bbef-f97b1ae35ced@web.de>
+	id 1xavYc-0000000974j-23Cl;
+	Tue, 08 Dec 2026 13:48:38 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xavYU-0000000973n-2PJt
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 08 Dec 2026 13:48:36 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D44D11476;
+	Tue,  8 Dec 2026 05:48:26 -0800 (PST)
+Received: from [10.57.91.164] (unknown [10.57.91.164])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 11D473F632;
+	Tue,  8 Dec 2026 05:48:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796737709; bh=vVhVLaFhsiXMbYJabD1AQ3dhpG6RJPtriHCtpY86dW8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Pj9U/wsJtt7BsfLzTTTmNumxjh6CRjuxGWEPA34ONwbA8nf268XHPQAq6hB//T6JO
+	 8eMTWKG/16qkSTBVK1UlUjAYhWzvDa4J2wehCilu7a0dWNcPhQWsU41PfYKy6UVRQi
+	 5Ew289f8G2MdPwN65zWWlrmSqkbXpDD88c+wZ9SY=
+Message-ID: <24a7e7da-314d-422b-b3c7-05c4306c7fdd@arm.com>
+Date: Tue, 8 Dec 2026 13:48:24 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC] iommu/arm-smmu: allow per-impl capability override
+ and prot masking
+To: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>,
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, iommu@lists.linux.dev,
+ linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Prakash Gupta <prakash.gupta@oss.qualcomm.com>,
+ Mostafa Saleh <smostafa@google.com>
+References: <20261201-vfio_non_coherent-v1-1-0e6f78e111bb@oss.qualcomm.com>
+ <cc994cf3-0b04-4a4d-8160-c5a823edafff@arm.com>
+ <20261207134057.yngkc63jhirbg5zn@hu-bibekkum-hyd.qualcomm.com>
+ <20261208092112.e6pfenbo5lrjrt5a@hu-bibekkum-hyd.qualcomm.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261208092112.e6pfenbo5lrjrt5a@hu-bibekkum-hyd.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_054247_755062_63E4E6DE 
-X-CRM114-Status: UNSURE (   8.37  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261208_054830_885204_C29F7C84 
+X-CRM114-Status: GOOD (  33.23  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,35 +76,454 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-22.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Am Sonntag, 22. November 2026, 14:48:47 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Markus Elfring:
-> From: Markus Elfring <elfring@users.sourceforge.net>
-> Date: Sun, 22 Nov 2026 14:36:46 +0100
->=20
-> * Use a devm_clk_get_enabled() call once more instead of keeping duplicate
->   source code.
->=20
-> * Omit a clk_disable_unprepare() call on an error handling path
->   and in the implementation of the function =E2=80=9Crockchip_pdm_remove=
-=E2=80=9D.
->=20
-> This issue was detected by using the Coccinelle software.
->=20
-> Signed-off-by: Markus Elfring <elfring@users.sourceforge.net>
+On 2026-12-08 9:21 am, Bibek Kumar Patro wrote:
+> On Dec 07, Bibek Kumar Patro wrote:
+>> On Dec 01, Robin Murphy wrote:
+>>> On 2026-12-01 3:56 pm, Bibek Kumar Patro wrote:
+>>>> An SMMU can expose non-coherent translation interfaces while cache
+>>>> coherency is managed outside the IOMMU driver. Such instances do not 
+>>>> set
+>>>> ARM_SMMU_FEAT_COHERENT_WALK, causing arm_smmu_capable() to reject
+>>>> IOMMU_CAP_CACHE_COHERENCY and preventing VFIO and iommufd binding.
+>>>>
+>>>> iommufd also sets IOMMU_CACHE for its mappings. On a non-coherent
+>>>> interconnect, io-pgtable translates this into Normal WB-RA-WA,
+>>>> Inner-Shareable attributes that request snoops the interconnect cannot
+>>>> provide.
+>>>>
+>>>> Add implementation hooks for overriding capability queries and masking
+>>>> unsupported protection flags. Apply the protection mask only when
+>>>> ARM_SMMU_FEAT_COHERENT_WALK is absent, preserving the existing behavior
+>>>> for coherent instances.
+>>>
+>>> Heck no. If you want an unsafe VFIO mode that allows userspace to 
+>>> abuse a lack of coherency to leak stale kernel data from newly- 
+>>> allocated pages, propose a VFIO interface for that. Do not hack 
+>>> individual IOMMU drivers to just lie and claim somethning is safe 
+>>> that isn't.
+>>>
+>>
+>> Agree though, this is a hack which is to start a discussion.
+>> Instead of lying about the device coherency, maybe
+>> we can a introduce a new IOMMU_CAP_NONCOHERENT_USER_MANAGED
+>> capability along with a vfio ioclt 
+>> VFIO_DEVICE_FEATURE_DMA_COHERENCY_OVERRIDE
+>> so to let userspace manage coherency.
 
-Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+Yes, this is for sure less impactful than noiommu, closer to 
+unsafe_interrupts, but it must be an application-level opt-in since it 
+requires specific application awareness - just permitting non-coherent 
+devices to be assigned to existing VIFO applications where they cannot 
+function correctly is nothing but a recipe for confusion and unnecessary 
+bug reports.
 
-but needs a respin to account for
-https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git/commit/?h=
-=3Dfor-next&id=3D0b520393790001a1cc82afd2c7e904ec74e46e77
+>> And for the leak stale kernel data concern, arch_sync_dma_for_device() 
+>> should be called for each pages as it's mapped,
+>> where coherency is managed through userspace
+>> (indicated through hwpt->user_managed_coherent, set whenever
+>> IOMMU_CAP_NONCOHERENT_USER_MANAGED apability is used)
 
+I guess conceptually it's like KVM without S2FWB, but with the benefit 
+of being bounded by VFIO_MAP_DMA calls giving us exactly what memory to 
+clean and when. However conversely since it's just regular userspace 
+without such firm boundaries as VM exit/entry, we probably need to be 
+very clear about what the ABI is for if such VFIO-mapped memory is 
+subsequently written "out-of-band" by syscalls/signal handlers/etc., 
+since if we end up having to do kernel-side cache maintenance anywhere 
+_other_ than VFIO_MAP_DMA in order to preserve userspace's expectations, 
+then that might get very invasive indeed.
+
+>> something along similar lines...
+>>
+>> --- a/include/linux/iommu.h
+>> +++ b/include/linux/iommu.h
+>> @@ enum iommu_cap {
+>>        IOMMU_CAP_PCI_ATS_SUPPORTED,
+>> +       /* let userspace opt to manage coherency */
+>> +       IOMMU_CAP_NONCOHERENT_USER_MANAGED,
+>> };
+>>
+>> --- a/include/uapi/linux/vfio.h
+>> +++ b/include/uapi/linux/vfio.h
+>> @@
+>> +/* to be used with VFIO_DEVICE_FEATURE_SET. to revoke close the 
+>> device fd */
+>> +#define VFIO_DEVICE_FEATURE_DMA_COHERENCY_OVERRIDE 16
+>>
+>> --- a/drivers/iommu/iommufd/device.c
+>> +++ b/drivers/iommu/iommufd/device.c
+>> @@ iommufd_bind_iommu(struct iommufd_device *idev,
+>> +                             bool user_managed_coherency)
+>> {
+>> -       if (!device_iommu_capable(dev, IOMMU_CAP_CACHE_COHERENCY))
+>> -               return -EINVAL;
+>> +       if (!device_iommu_capable(dev, IOMMU_CAP_CACHE_COHERENCY)) {
+>> +               if (!user_managed_coherency ||
+>> +                   !device_iommu_capable(dev, 
+>> IOMMU_CAP_NONCOHERENT_USER_MANAGED))
+>> +                       return -EINVAL;
+>> +               idev->user_managed_coherency = true;
+>> +       }
+>>
+>> --- a/drivers/iommu/iommufd/hw_pagetable.c
+>> +++ b/drivers/iommu/iommufd/hw_pagetable.c
+>> @@ iommufd_hwpt_paging_alloc()
+>>        hwpt->pasid_compat = flags & IOMMU_HWPT_ALLOC_PASID;
+>> +       hwpt->user_managed_coherency = idev->user_managed_coherency;
+>>
+>> --- a/drivers/iommu/iommufd/pages.c
+>> +++ b/drivers/iommu/iommufd/pages.c
+>> @@ batch_to_domain()
+>> +               if (batch->kind != BATCH_MMIO && domain->iommufd_hwpt &&
+>> +                   domain->iommufd_hwpt->user_managed_coherency) {
+>> +                       arch_sync_dma_for_device(cur_phys, next_iova - 
+>> iova,
+>> +                                                DMA_BIDIRECTIONAL);
+>> +                       arch_sync_dma_flush();
+>> +               }
+>>                if (disable_large_pages)
+>>                        rc = batch_iommu_map_small(domain, iova, 
+>> cur_phys, ...
+>>
+>> there may be other iommu_map() sites in iommufd that would need the 
+>> same treatment though.
+>>
+>> Is this interface similar to what you had in mind?
+>> lmk your thoughts.
+>>
+>> Thanks & regards,
+>> Bibek
+>>
+>>> Thanks,
+>>> Robin.
+>>>
+>>>> Wire the hooks into qcom_smmu_500_impl and mask IOMMU_CACHE for
+>>>> non-coherent instances. Export arm_smmu_capable() for use as the 
+>>>> default
+>>>> fallback.
+>>>>
+>>>> Signed-off-by: Prakash Gupta <prakash.gupta@oss.qualcomm.com>
+>>>> Signed-off-by: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+> 
+> SOB order is correct (since prakash.gupta@oss.qualcomm.com is author)
+> but currently author is incorrectly marked as bibek.patro@oss.qualcomm.com.
+> I missed updating the patch author when preparing the series with b4
+> tree as I noticed now.
+> 
+> I'll correct it in the next revision.
+
+Erm, I rather hope you do not send another version of anything which 
+could still be considered _this_ patch, unless you want another NAK... 
+But indeed if you are co-authoring (or just co-submitting), please do 
+take care to get the tags straight on your brand new and entirely 
+different VFIO patch ;)
+
+Thanks,
+Robin.
+
+>>>> ---
+>>>> On QCOM devices that are not DMA-coherent: the interconnect between
+>>>> the device and memory does not keep CPU caches and device-visible 
+>>>> memory
+>>>> consistent. Such a device can still support valid IOMMU translation
+>>>> and isolation, but the current VFIO/iommufd capability check requires
+>>>> IOMMU_CAP_CACHE_COHERENCY, which these devices cannot report, so they
+>>>> fail to bind. This is not specific to any one userspace framework;
+>>>> any userspace driver capable of performing the required cache
+>>>> maintenance faces the same restriction.
+>>>>
+>>>>                  USERSPACE  (setup, one-time)
+>>>>    +---------------------------------------------------+
+>>>>    |              Userspace device driver              |
+>>>>    +---------------------------------------------------+
+>>>>        Discover / request              Request DMA
+>>>>        non-coherent mode                mapping
+>>>>             |                              |
+>>>>             +--------------+   +-----------+
+>>>>                            |   |
+>>>>                   ioctl(VFIO / iommufd)
+>>>>  -------------------------|----- USER / KERNEL --------
+>>>>                            v
+>>>>      +-------------------------------------------------+
+>>>>      | VFIO / iommufd device binding                   |
+>>>>      |  - authorize userspace-managed coherency (*)    |
+>>>>      |  - pin pages, build DMA mapping                 |
+>>>>      +-------------------------------------------------+
+>>>>                            |
+>>>>                 Programs translation and
+>>>>                 access permissions
+>>>>                            v
+>>>>                      +--------------+
+>>>>                      |     SMMU     |
+>>>>                      |  IOVA -> PA  |
+>>>>                      +--------------+
+>>>>
+>>>>      (*) Only required when the device is not DMA-coherent;
+>>>>          coherent devices bind without this step.
+>>>>
+>>>>              USERSPACE  (steady state, per operation)
+>>>>    +---------------------------------------------------+
+>>>>    |              Userspace device driver              |
+>>>>    +---------------------------------------------------+
+>>>>        CPU load/store +              (DMA proceeds using
+>>>>        DC CVAC / DC CIVAC             the mapping built
+>>>>        - no further ioctl             above)
+>>>>             |                              |
+>>>>             v                              v
+>>>>      +----------------+          +----------------------+
+>>>>      |  CPU / CPU     |          |  Device -> SMMU ->   |
+>>>>      |  cache         |          |  memory (translated  |
+>>>>      |                |          |  DMA access)         |
+>>>>      +-------+--------+          +----------+-----------+
+>>>>              |                              |
+>>>>              +---------------+--------------+
+>>>>                              |
+>>>>                              v
+>>>>                  +-------------------------+
+>>>>                  |  Memory / interconnect  |
+>>>>                  +-------------------------+
+>>>>
+>>>> Where coherency needs to be applied:
+>>>>
+>>>> - Before the device reads CPU-written data (including descriptor
+>>>>   fields), the CPU must clean those cache lines, ordered ahead of
+>>>>   publishing ownership (e.g. before a doorbell write).
+>>>> - Before the CPU reads device-written data or status/descriptor
+>>>>   updates, it must invalidate its stale cache lines over that
+>>>>   region.
+>>>> - Cache-line-shared objects cannot be blindly cleaned or
+>>>>   invalidated while a neighbor on the same line is device-owned.
+>>>>
+>>>> How coherent DMA handles this inherently:
+>>>>
+>>>> A DMA-coherent device sits on an interconnect that snoops CPU caches,
+>>>> so hardware keeps the CPU-cache and device-visible views consistent
+>>>> without software cache maintenance. "dma-coherent" in firmware
+>>>> describes this hardware property; it does not create it, and
+>>>> declaring it on hardware that lacks it suppresses required
+>>>> maintenance and causes stale reads. Coherent DMA still needs memory
+>>>> barriers around ownership handoff - only the cache clean/invalidate
+>>>> step becomes unnecessary.
+>>>>
+>>>> IOMMU_CACHE is a separate, page-table-level attribute: it tells the
+>>>> IOMMU what memory type and shareability to encode in a mapping, not
+>>>> whether the device's DMA is cache-coherent. It must not be set on an
+>>>> interconnect that cannot honor those attributes, regardless of
+>>>> whether the device is DMA-coherent.
+>>>>
+>>>> Existing alternatives fall short of a native, isolated userspace
+>>>> driver:
+>>>>
+>>>> - AF_XDP: DMA sync stays in the kernel driver path; no native
+>>>>   userspace driver with direct device access.
+>>>> - Generic UIO: MMIO/interrupt access only, no VFIO/iommufd-style
+>>>>   IOVA mapping and isolation ABI.
+>>>> - VFIO no-IOMMU and out-of-tree non-cacheable remapping both drop
+>>>>   IOMMU isolation or rely on an unsuitable production ABI:
+>>>>   (https://github.com/nxp-qoriq/dpdk-extras/tree/main/linux/ 
+>>>> kpage_ncache)
+>>>>
+>>>> VFIO/iommufd is not merely a conduit to the SMMU. It is the only
+>>>> kernel mechanism giving userspace an isolated, pinned DMA mapping,
+>>>> it owns the IOMMU_CAP_CACHE_COHERENCY check that blocks binding
+>>>> today, and it sets the IOMMU page-table memory-type attributes for
+>>>> the mapping - a kernel-only operation independent of what userspace
+>>>> later does for its own cache lines. Any per-device opt-in
+>>>> authorization has to live in VFIO/iommufd's binding lifecycle for
+>>>> the same reason: it is the only place that decides whether the
+>>>> device is exposed to userspace at all.
+>>>>
+>>>> This proposal -
+>>>> 1. Keeps IOMMU page-table-walk coherency kernel-owned, unrelated to
+>>>>   device DMA coherency.
+>>>> 2. Targets the VFIO/iommufd binding check, which requires
+>>>>   cache-coherent DMA operation even for a device that supports valid
+>>>>   translated, isolated DMA. Removing the check alone is insufficient,
+>>>>   since the kernel must still mask mapping attributes (such as
+>>>>   IOMMU_CACHE) that the interconnect cannot honor.
+>>>> 3. Needs a handshake so the kernel confirms and authorizes userspace
+>>>>   coherency handling per device, instead of silently assuming
+>>>>   coherence.
+>>>>
+>>>> The attached patch implements only the SMMU side of point 2 above:
+>>>> the capability override and IOMMU_CACHE masking. It does not
+>>>> implement the opt-in handshake of point 3, or any userspace-side
+>>>> cache maintenance (the CPU/cache path shown above) - that remains the
+>>>> userspace driver's responsibility once authorized, as illustrated
+>>>> by the examples below. This RFC is asking for direction on that
+>>>> handshake before it is written.
+>>>>
+>>>> We are seeking feedback on an explicit, per-device opt-in model:
+>>>> 1. No change for devices/drivers using coherent DMA.
+>>>> 2. VFIO/iommufd exposes whether a device needs userspace-managed
+>>>>   coherency.
+>>>> 3. Userspace explicitly requests and is authorized for that mode
+>>>>   before binding.
+>>>> 4. Without authorization, today's behavior and failure mode are
+>>>>   unchanged.
+>>>> 5. Once authorized, the userspace driver owns all DMA-buffer and
+>>>>   descriptor cache maintenance for that device.
+>>>>
+>>>> Two examples of the userspace-side mechanism (neither implements
+>>>> this opt-in contract, and this RFC is not DPDK-specific):
+>>>> - DPDK stmmac PMD, ARM64 DC CVAC/DC CIVAC at ownership transitions,
+>>>>   under review:
+>>>>   https://lore.kernel.org/all/20261114145539.2470711-1- 
+>>>> pkiran@qti.qualcomm.com/
+>>>> - enetfec (DPDK + UIO) cache maintenance:
+>>>>   https://mails.dpdk.org/archives/dev/2025-October/325443.html
+>>>>
+>>>> To conclude, the intended outcome is not a general coherency bypass.
+>>>> It is a narrowly scoped, explicit, per-device contract that preserves
+>>>> IOMMU translation and isolation while allowing an authorized userspace
+>>>> driver to manage DMA-buffer coherency on hardware that cannot provide
+>>>> coherent DMA transactions.
+>>>> ---
+>>>> drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 16 ++++++++++++++++
+>>>> drivers/iommu/arm/arm-smmu/arm-smmu.c      | 18 +++++++++++++++++-
+>>>> drivers/iommu/arm/arm-smmu/arm-smmu.h      | 24 ++++++++++++++++++++ 
+>>>> ++++
+>>>> 3 files changed, 57 insertions(+), 1 deletion(-)
+>>>>
+>>>> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/ 
+>>>> iommu/arm/arm-smmu/arm-smmu-qcom.c
+>>>> index 795e8ec7e8fa..264f554ea7d3 100644
+>>>> --- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+>>>> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+>>>> @@ -608,6 +608,20 @@ static int qcom_sdm845_smmu500_reset(struct 
+>>>> arm_smmu_device *smmu)
+>>>>     return ret;
+>>>> }
+>>>> +static bool qcom_smmu_500_capable(struct device *dev, enum 
+>>>> iommu_cap cap)
+>>>> +{
+>>>> +    struct arm_smmu_master_cfg *cfg = dev_iommu_priv_get(dev);
+>>>> +
+>>>> +    switch (cap) {
+>>>> +    case IOMMU_CAP_CACHE_COHERENCY:
+>>>> +        if (!(cfg->smmu->features & ARM_SMMU_FEAT_COHERENT_WALK))
+>>>> +            return true;
+>>>> +        fallthrough;
+>>>> +    default:
+>>>> +        return arm_smmu_capable_default(dev, cap);
+>>>> +    }
+>>>> +}
+>>>> +
+>>>> static const struct arm_smmu_impl qcom_smmu_v2_impl = {
+>>>>     .init_context = qcom_smmu_init_context,
+>>>>     .cfg_probe = qcom_smmu_cfg_probe,
+>>>> @@ -623,6 +637,8 @@ static const struct arm_smmu_impl 
+>>>> qcom_smmu_500_impl = {
+>>>>     .reset = arm_mmu500_reset,
+>>>>     .write_s2cr = qcom_smmu_write_s2cr,
+>>>>     .tlb_sync = qcom_smmu_tlb_sync,
+>>>> +    .capable = qcom_smmu_500_capable,
+>>>> +    .prot_mask = IOMMU_CACHE,
+>>>> #ifdef CONFIG_ARM_SMMU_QCOM_DEBUG
+>>>>     .context_fault = qcom_smmu_context_fault,
+>>>>     .context_fault_needs_threaded_irq = true,
+>>>> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.c b/drivers/iommu/ 
+>>>> arm/arm-smmu/arm-smmu.c
+>>>> index 798ab2ed5369..324a9e729112 100644
+>>>> --- a/drivers/iommu/arm/arm-smmu/arm-smmu.c
+>>>> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+>>>> @@ -1271,6 +1271,11 @@ static int arm_smmu_map_pages(struct 
+>>>> iommu_domain *domain, unsigned long iova,
+>>>>     if (!ops)
+>>>>         return -ENODEV;
+>>>> +    /* Non-coherent walkers cannot safely use cacheable page-table 
+>>>> attributes. */
+>>>> +    if (smmu->impl && smmu->impl->prot_mask &&
+>>>> +        !(smmu->features & ARM_SMMU_FEAT_COHERENT_WALK))
+>>>> +        prot &= ~smmu->impl->prot_mask;
+>>>> +
+>>>>     arm_smmu_rpm_get(smmu);
+>>>>     ret = ops->map_pages(ops, iova, paddr, pgsize, pgcount, prot, 
+>>>> gfp, mapped);
+>>>>     arm_smmu_rpm_put(smmu);
+>>>> @@ -1394,7 +1399,7 @@ static phys_addr_t 
+>>>> arm_smmu_iova_to_phys(struct iommu_domain *domain,
+>>>>     return ops->iova_to_phys(ops, iova);
+>>>> }
+>>>> -static bool arm_smmu_capable(struct device *dev, enum iommu_cap cap)
+>>>> +bool arm_smmu_capable_default(struct device *dev, enum iommu_cap cap)
+>>>> {
+>>>>     struct arm_smmu_master_cfg *cfg = dev_iommu_priv_get(dev);
+>>>> @@ -1416,6 +1421,17 @@ static bool arm_smmu_capable(struct device 
+>>>> *dev, enum iommu_cap cap)
+>>>>     }
+>>>> }
+>>>> +bool arm_smmu_capable(struct device *dev, enum iommu_cap cap)
+>>>> +{
+>>>> +    struct arm_smmu_master_cfg *cfg = dev_iommu_priv_get(dev);
+>>>> +
+>>>> +    if (cfg->smmu->impl && cfg->smmu->impl->capable)
+>>>> +        return cfg->smmu->impl->capable(dev, cap);
+>>>> +
+>>>> +    return arm_smmu_capable_default(dev, cap);
+>>>> +}
+>>>> +EXPORT_SYMBOL_GPL(arm_smmu_capable);
+>>>> +
+>>>> static
+>>>> struct arm_smmu_device *arm_smmu_get_by_fwnode(struct fwnode_handle 
+>>>> *fwnode)
+>>>> {
+>>>> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.h b/drivers/iommu/ 
+>>>> arm/arm-smmu/arm-smmu.h
+>>>> index 26d2e33cd328..edeb08fb33cf 100644
+>>>> --- a/drivers/iommu/arm/arm-smmu/arm-smmu.h
+>>>> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu.h
+>>>> @@ -455,8 +455,32 @@ struct arm_smmu_impl {
+>>>>     void (*write_s2cr)(struct arm_smmu_device *smmu, int idx);
+>>>>     void (*write_sctlr)(struct arm_smmu_device *smmu, int idx, u32 
+>>>> reg);
+>>>>     void (*probe_finalize)(struct arm_smmu_device *smmu, struct 
+>>>> device *dev);
+>>>> +    /**
+>>>> +     * @capable: Per-implementation override for iommu_cap queries.
+>>>> +     *
+>>>> +     * When set, arm_smmu_capable() calls this hook instead of the
+>>>> +     * default COHERENT_WALK / DEV_DMA_COHERENT feature check. The
+>>>> +     * hook receives the full arm_smmu_master_cfg so it can inspect
+>>>> +     * smmu->features (e.g. ARM_SMMU_FEAT_COHERENT_WALK) to decide
+>>>> +     * whether to override or delegate back to arm_smmu_capable().
+>>>> +     */
+>>>> +    bool (*capable)(struct device *dev, enum iommu_cap cap);
+>>>> +    /**
+>>>> +     * @prot_mask: IOMMU_* protection bits to clear in
+>>>> +     * arm_smmu_map_pages() before the flags reach io-pgtable.
+>>>> +     *
+>>>> +     * Applied only when ARM_SMMU_FEAT_COHERENT_WALK is absent on the
+>>>> +     * SMMU instance, so coherent platforms that share the same impl
+>>>> +     * are not affected. Non-coherent instances set IOMMU_CACHE here
+>>>> +     * to prevent arm_lpae_prot_to_pte() from selecting WB+IS
+>>>> +     * attributes on an interconnect that cannot honour them.
+>>>> +     */
+>>>> +    int prot_mask;
+>>>> };
+>>>> +bool arm_smmu_capable(struct device *dev, enum iommu_cap cap);
+>>>> +bool arm_smmu_capable_default(struct device *dev, enum iommu_cap cap);
+>>>> +
+>>>> #define INVALID_SMENDX            -1
+>>>> #define cfg_smendx(cfg, fw, i) \
+>>>>     (i >= fw->num_ids ? INVALID_SMENDX : cfg->smendx[i])
+>>>>
+>>>> ---
+>>>> base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+>>>> change-id: 20261201-vfio_non_coherent-7ad5a9908d1e
+>>>>
+>>>> Best regards,
+>>>> -- 
+>>>> Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+>>>>
+>>>
 
 
