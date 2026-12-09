@@ -2,77 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BF28606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA16606A33B
 	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 14:24:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J8ZJpcUR;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Y8v8BhTO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PDI2sGuV;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=jVz9hSb5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:In-Reply-To:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:References:Cc:To:From:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=YJeX8FqTnAPUZxWIjPVYPlzcc//IlmivnMFseV24JPY=; b=J8ZJpcURDyqJCj
-	i02cWuQyBGANbYi8yT+DDC5oH4i0JOqPh/laZ++7Fd9i62a7sttCmm+yvhPtQqhwLawbjUWNsM7bl
-	90zB9tpvSvriTBL4LCzq+rlYU2THGfFymjJ2WKF3Ro+oZZ6AkfFrXXQeETISCz22zCa9oYVMukXhX
-	G/hjCEzf7MzYXEkVbptS9S1RuQniS8/h8+m4lNAG5SZtYIWGSFf8070y2ae6sXXlOK9DU+WISDGNt
-	SGJR0sE5Q+OXkUPY+RtgtPd1MFBZeEVGwxGs+NmqExxc3P6S2aMCnzatA88a880Vcjs0j/KZzaymx
-	FBVkJwdZ/SF5EdieDnJQ==;
+	List-Owner; bh=XiyGgubzqCkZCZ4PcmFInKln8H6UpcXeFeq+pNAhreg=; b=PDI2sGuVMoswP1
+	huqRRFBbT6f+3a4gSmZSE7gRAKAn4qQMaE+n4mcnmj9LZ4sGCd5jGhozWoCINORMZQ1GRe2RLPQF4
+	0z2A8r00/pq9wfB1kF2FgrwpAYCgmaPYE9JoiXT6dP3PmvPkBSlv3MgalZzAX2ohovNeE/vYGcMWN
+	QNyv+XGxpg9xfSfS/vjGfxjfkm9PIVMONHnwdqvPzUvepbac4UMjmdyt6SxgQUUC4azvAXZtKRyP5
+	N+8Ai1q5PkQwEW8omMShi/UZjlRBmLlWiPCS4Ewn+Xn6xLqU0Wv1Ul7EQfqdnitEELF2YkGMyqW6Q
+	/Gc1oifSwWzO4SOWobhw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIaY-0000000CGNV-1hVR;
+	id 1xbIaY-0000000CGNh-2dKl;
 	Wed, 09 Dec 2026 14:24:10 +0000
-Received: from mailout2.w1.samsung.com ([210.118.77.12])
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIaG-0000000CG9D-2LmE
+	id 1xbIaM-0000000CGCp-1QCA
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 14:23:57 +0000
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261209142349euoutp0226e258ad86332e1190c91f1884e819b0~vm_9yojAf2191821918euoutp02H
-	for <linux-arm-kernel@lists.infradead.org>; Wed,  9 Dec 2026 14:23:49 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261209142349euoutp0226e258ad86332e1190c91f1884e819b0~vm_9yojAf2191821918euoutp02H
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796826229;
-	bh=YJeX8FqTnAPUZxWIjPVYPlzcc//IlmivnMFseV24JPY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Y8v8BhTOmrlvJjLcl4uSIU5c/ojwBVL+/RS4zevnhzMmB1vcZg5njzs8wuxQUBeC1
-	 XIXTsWSXX3sJiP36bnjqNMod7a2OMaSugT6TDfhsykL9bdfyIwFRpAFQDsx1TM4Iel
-	 cgDzXCOoCCN78OY9QDqNw8onlk6ERsjc2g3jtghQ=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261209142348eucas1p2571690ab78ae698f9c816ff89d74593f~vm_9j6QSk1175611756eucas1p2h;
-	Wed,  9 Dec 2026 14:23:48 +0000 (GMT)
-Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261209142348eusmtip2ecad965d9fba0286cfcfdf76b1ab4fc6~vm_9Ka1gn1071610716eusmtip2z;
-	Wed,  9 Dec 2026 14:23:48 +0000 (GMT)
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-To: linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Krzysztof Kozlowski
-	<krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar
-	<alim.akhtar@samsung.com>, Russell King <linux@armlinux.org.uk>
-Subject: [PATCH 2/5] ARM: exynos: Don't instrument the CPU hotplug code
-Date: Wed,  9 Dec 2026 15:23:08 +0100
-Message-ID: <20261209142316.2669067-3-m.szyprowski@samsung.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261209142316.2669067-1-m.szyprowski@samsung.com>
+	Wed, 09 Dec 2026 14:23:59 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796826238;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=XiyGgubzqCkZCZ4PcmFInKln8H6UpcXeFeq+pNAhreg=;
+	b=jVz9hSb5TPyI+/HmG3/C0oFSt9byKLaJoPRyXvV2UwqSFC1kkLQTjFEEHGpovTmqMGbDil
+	bzJQSyXEpH9E/qM5WTgfYb+Chd1ItlSv7Eto4kGF0OE6mFAn6VLwG+P6ZlrdltfUm3X0Sv
+	vMj1hdWE2WOguWIkeeyuGWKv1ot3fPQ=
+X-MC-Rep: binary re single
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-115-ANChVz_2M9un7OJ8fhUMdg-1; Wed, 9 Dec 2026 14:23:56 +0000
+X-MC-Unique: ANChVz_2M9un7OJ8fhUMdg-1
+X-Mimecast-MFC-AGG-ID: ANChVz_2M9un7OJ8fhUMdg_1796826235
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a009f82bedso8643595e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 06:23:55 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796826235; x=1797431035;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XiyGgubzqCkZCZ4PcmFInKln8H6UpcXeFeq+pNAhreg=;
+        b=Q0h+WuVFZvdpf8jA47vnZdvVMsyYAhOoCmsXpzDKPnuwN/FKV/A/pEwAuQxLNS6kn1
+         2xfoHYWlbMqG2fcMuzb5kcxJr+y9NpBqsYwU0MqYpvHe8WW3dTQbT8vay/IAdyIJvURA
+         IBEvclCop61hpuHbubkEQExIafC+gkHp3Sjj8ATgwW59TXsT7bXLDn70MZHN0oOrAoKn
+         Z0FTd8tNHOrmr6uVfV6fJmHyvobopsZ79EFTXx+mxzjD38bXUjJRikEGMqgQrVN/EPQb
+         9vQf8EaSqqlE4zuITr6JCXJS2YeCxELManS76vEPrI/5ErdblAxghhcGZ8npJtzxu3H8
+         +uQQ==
+X-Forwarded-Encrypted: i=1; AL+hErErUHQY0p+a/3pm+G0lkSE4M0l8ReVNzn878TZ7CXnQkztcpidOM3iDGGnvgdhtjtPPAiDj8fvpIksW3bhLdPbB@lists.infradead.org
+X-Gm-Message-State: APuU4Z8D02GzF/cN7G4YSqFTctRGGgGVeA98gRMeYCaWPERyYUFtIWmE
+	9s2iNoKON2YqptBULT1p6MCCy0F7phodJ+NeLH5KGloT9VLOQn2OJG0hY7yCIu2GmtkRRUdTrMS
+	RJUwxhv9dKVn/8NR4DgQuERNzfMokVJpmyXK6fSA9yzbm2ZvJZjtc1zOXWWt8pKWPq61EMsyaww
+	o4
+X-Gm-Gg: AZFdTZelRy6pMT95osP/44K9KSMYtWDvQiXYEgXkd04jlUplh31aAGD3zpxD92BDRy7
+	asr5mmq27NtcPzDzgBml/hdEtBbgpmcFVE1PXyIPj0gj8QMm9s05WKcz/OvKAToj8xQsAJzyFe+
+	252v9QNPuBhrH7TlKeLDOAqfLav2YM4PYZMWtk5J/HIs4es7Wm94O+FvMz2r6LbvKUF1nlqpGKg
+	vHICrVShRiMwyehaLmPKHkpBr8RydSxaRxallk+bKR/nQ4kngUBvOhpy44EBsDvJaYwit6AoEpm
+	RgzMPK29H/hlCKhK6i6mAlH8IvyEuPyhlcZBchMnaEURfomIJw7iDlIjyNNxBCKOtcx1AHdbD3l
+	6iHHVtin2xO3LjonaT4oDx0c+qpg4ING9/5sZw/ahA5Xpb6GFnSQE/2VuXe2LFf5pbNVV3MTOYs
+	5Gh4YjvG5iW1bg/R3ZWB4bsEvgaRN+BnYIaPSK93+2NO4=
+X-Received: by 2002:a05:600c:8719:b0:4a3:59c9:a744 with SMTP id 5b1f17b1804b1-4bc0ed3bc1fmr60729155e9.7.1796826234897;
+        Wed, 09 Dec 2026 06:23:54 -0800 (PST)
+X-Received: by 2002:a05:600c:8719:b0:4a3:59c9:a744 with SMTP id 5b1f17b1804b1-4bc0ed3bc1fmr60728675e9.7.1796826234475;
+        Wed, 09 Dec 2026 06:23:54 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0edc1e66sm29097895e9.1.2026.12.09.06.23.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 06:23:54 -0800 (PST)
+Message-ID: <2cfb1cef-8e78-4147-8fea-6618a4eb758b@redhat.com>
+Date: Wed, 9 Dec 2026 15:23:52 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v3] net: sparx5/lan969x: remove MDB entries on last
+ bridge leave
+From: Paolo Abeni <pabeni@redhat.com>
+To: Daniel Machon <daniel.machon@microchip.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>,
+ Steen Hegelund <Steen.Hegelund@microchip.com>, UNGLinuxDriver@microchip.com,
+ Casper Andersson <casper.casan@gmail.com>
+Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Haoxiang Li <haoxiang_li2024@163.com>
+References: <20261203-sparx5-mdb-bridge-leave-v3-1-835c752ef628@microchip.com>
+ <9e9fb1b2-0b0b-4c06-93ab-5acc2a26dbfa@redhat.com>
+In-Reply-To: <9e9fb1b2-0b0b-4c06-93ab-5acc2a26dbfa@redhat.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 9UxPhLMCpfQWLIG6Q34HN5J57dfNHdop09je6EL92lI_1796826235
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261209142348eucas1p2571690ab78ae698f9c816ff89d74593f
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261209142348eucas1p2571690ab78ae698f9c816ff89d74593f
-X-EPHeader: CA
-X-CMS-RootMailID: 20261209142348eucas1p2571690ab78ae698f9c816ff89d74593f
-References: <20261209142316.2669067-1-m.szyprowski@samsung.com>
-	<CGME20261209142348eucas1p2571690ab78ae698f9c816ff89d74593f@eucas1p2.samsung.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_062352_881869_E1B2B777 
-X-CRM114-Status: GOOD (  14.86  )
-X-Spam-Score: -3.6 (---)
+X-CRM114-CacheID: sfid-20261209_062358_539291_34D774CF 
+X-CRM114-Status: GOOD (  16.19  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,59 +119,62 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-exynos_cpu_die() runs with the data cache disabled and the SMP coherency
-switched off, so it must not do any memory access, which is not intended
-there, between v7_exit_coherency_flush() and the moment the data cache is
-enabled again. The compiler instrumentation is free to add such accesses
-to any function: with CONFIG_KCOV_INSTRUMENT_ALL calls to
-__sanitizer_cov_trace_pc() are emitted in the basic blocks of the
-function and of the helpers it calls, with CONFIG_GCOV_PROFILE_ALL the
-profile counters are updated there using exclusive load/stores and with
-CONFIG_FUNCTION_TRACER calls to mcount are added to the called functions.
-Such accesses bypass the caches and the dirty lines which might still be
-held there, so they can read stale data, get lost or even hang on the
-exclusive access.
+On 12/9/26 15:22, Paolo Abeni wrote:
+> On 12/3/26 15:11, Daniel Machon wrote:
+>> sparx5_port_bridge_leave() clears hw_bridge_dev when the last port
+>> leaves the bridge. The bridge deletes the permanent MDB entries of a
+>> port only after the port has left it, in br_multicast_del_port(), and
+>> the deletes reach the driver from the switchdev deferred work.
+>>
+>> Before this patch, sparx5_handle_port_mdb_del() then calls
+>> br_vlan_enabled() on the NULL hw_bridge_dev, so deleting a bridge with a
+>> permanent MDB entry on one of its ports crashes the kernel:
+>>
+>>   Unable to handle kernel NULL pointer dereference at virtual address 0000000000000c10
+>>   Workqueue: events switchdev_deferred_process_work
+>>   pc : br_vlan_enabled+0x0/0xc
+>>
+>> Remove all MDB entries when the last port leaves the bridge, before
+>> hw_bridge_dev is cleared, and ignore MDB adds and deletes while no
+>> bridge is offloaded. Disable the CPU copy of a host group before its
+>> PGID is freed, as sparx5_pgid_alloc_mcast() does not reset it for the
+>> next group.
+>>
+>> The flush also removes the host groups, which the bridge keeps. Have the
+>> bridge replay its MDB when a port joins, so they are offloaded again,
+>> and ignore replayed objects of other ports. Flush again if the first
+>> port fails to join, as the bridge does not undo a partial replay. As
+>> the replay calls the blocking notifier block directly, set it up before
+>> a port can join.
+>>
+>> Found by an internal test. Reproduced on a lan9698 EV board by deleting
+>> a bridge with a permanent group on a single port:
+>>
+>>    ip link add br0 type bridge
+>>    ip link set <port> master br0
+>>    ip link set br0 up
+>>    ip link set <port> up
+>>    bridge mdb add dev br0 port <port> grp 239.1.1.1 permanent
+>>    ip link del br0
+>>
+>> Fixes: 3bacfccdcb2d ("net: sparx5: Add mdb handlers")
+>> Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
+>> ---
+>> This is fine to take through net-next instead, if preferred.
+> 
+> It's preferred :) Reason for such choice: broken from day-1, very
+> late in the cycle, reasonably rare corner-case, relatively invasive
+> patch.
+... with one caveat: does not apply cleanly: please rebase and repost
+(for net-next)
 
-Marking the individual functions as noinstr is not enough, because the
-code also uses a number of static inline helpers (like the MMIO
-accessors), which get instrumented too and are not inlined into
-non-instrumentable functions in such builds. Fix this by disabling the
-instrumentation for the whole platsmp.o instead.
-
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
----
- arch/arm/mach-exynos/Makefile | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/arch/arm/mach-exynos/Makefile b/arch/arm/mach-exynos/Makefile
-index 33de1cac9ef5..4d5cbb1d62a6 100644
---- a/arch/arm/mach-exynos/Makefile
-+++ b/arch/arm/mach-exynos/Makefile
-@@ -21,5 +21,15 @@ CFLAGS_REMOVE_pm.o		= $(CC_FLAGS_FTRACE)
- 
- obj-$(CONFIG_SMP)		+= platsmp.o headsmp.o
- 
-+# exynos_cpu_die() runs with the data cache and coherency disabled, so it
-+# must not be instrumented, as that might access memory (including by using
-+# exclusive load/stores).
-+KCOV_INSTRUMENT_platsmp.o	:= n
-+GCOV_PROFILE_platsmp.o		:= n
-+KASAN_SANITIZE_platsmp.o	:= n
-+KCSAN_SANITIZE_platsmp.o	:= n
-+UBSAN_SANITIZE_platsmp.o	:= n
-+CFLAGS_REMOVE_platsmp.o		= $(CC_FLAGS_FTRACE)
-+
- obj-$(CONFIG_EXYNOS_MCPM)	+= mcpm-exynos.o
- CFLAGS_mcpm-exynos.o		+= -march=armv7-a
--- 
-2.43.0
-
+/P
 
