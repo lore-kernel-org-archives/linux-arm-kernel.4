@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FF47606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 19:19:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 277BA606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 19:19:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Qas0GI7m;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fyEgPvG3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Jt9bRRJm;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W3OSgqRz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,66 +14,66 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Subject:Date:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=nIS88yMwq84lmVeYl0IV5Mw1i3ZdT37r0Z41ISNsGQE=; b=Qas0GI7mDSj4A3gT0dkSOKpkEp
-	V6bgqC9qPQTNSaiOeNTXDqJOFICzqN0zv32aVQaF9AxClLmKPKve154ayN8ROreVh+P2fu4acblEz
-	BCupeL6RuF9TK1GZ2RH83HaROHpHME1a7cpp0GM0JEWbIoTVNgBLyohM7LdZs1YYpMU6JL9BKCMRE
-	o0QbOJchNg264UGbedK4zwuIw3ZSg7Or18zYlLSagC7CjjFKhTwRPB1Y6hpt67eucybmq/vMECEfa
-	7QOXYOO7IUhLy2ht0b1Nusg1sm/FQAMl5Qu6k9IBrVh2hZi6acQ439PGK4GrwtVVULToTnetzQI7p
-	xAWmFIUA==;
+	bh=1oXn6COoLlHWLymYC1QK2KVkGCupQSh8eKbI72fqZ58=; b=Jt9bRRJmXGbh6UlIo+qW+jgjmP
+	8VvFrqruU3Ax/2VkpGHsz5TWtB8k8iivV6JR4VJ4/t4Ojysq9Rhzyv9gBLzEGQ4+lNr2QCrAwugVi
+	Riyj9SUx+hJWE54i2+c9nCzcPL+uhpTK98v03o+zHMlWTWmsmsf+aCNo/W7BBmPIpdUiwpEnuq1i6
+	lIidLDR6/ua1RgngrSxgeyiKIIvEPWdiU9Zqbb2J7BtynzFIR8aRq5zbUMdLAno4M/ripcBnkl6W2
+	+mVwODbXMXY7FQp8BheyW3gPD1SIDpbTYfX/cM5+ZJY5kZT6+05ocu8Ze7tWGSwzcbfsngEOPzRTT
+	r7aeklgw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbNBm-0000000D3ki-2rE1;
-	Wed, 09 Dec 2026 19:18:54 +0000
-Received: from mail-lf1-x131.google.com ([2a00:1450:4864:20::131])
+	id 1xbNBx-0000000D3wl-05X4;
+	Wed, 09 Dec 2026 19:19:05 +0000
+Received: from mail-lf1-x134.google.com ([2a00:1450:4864:20::134])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbNBi-0000000D3fX-2AvB
+	id 1xbNBl-0000000D3hd-1II5
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 19:18:52 +0000
-Received: by mail-lf1-x131.google.com with SMTP id 2adb3069b0e04-5c3a2d841d2so1326852e87.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 11:18:50 -0800 (PST)
+	Wed, 09 Dec 2026 19:18:54 +0000
+Received: by mail-lf1-x134.google.com with SMTP id 2adb3069b0e04-5c3a8c2268eso1149760e87.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 11:18:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796843929; x=1797448729; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796843931; x=1797448731; darn=lists.infradead.org;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:subject:date:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=nIS88yMwq84lmVeYl0IV5Mw1i3ZdT37r0Z41ISNsGQE=;
-        b=fyEgPvG3dkrqx3jKEMafPrJuAcMXvqcQSrju68YMPCflx0iWOtu37bA+Qqe4QyWMDB
-         jhvC8aqOCPmla7/9Wy51jrfWchk5jyR+Eua6slEyxsBaBi93PO29EGWeACvCnFBRTerI
-         UkXi9xNwzicwqdLcE229VveCz9dwuIfHLxyCy+ZHDMiVkq6zrsP/TeRg8uMupGKwh7ob
-         kEGEFgXd+mNyy/3u2bsSVz0V3Cj0q5KpiVLWSJZPmUw6IAs591vVZrEh4E4Kp0XbCVA0
-         KF1Sa8BO46yfhwfRWOvqpZQyZn/hwg50cWdbp9JndCcocyJG48Hy5QgnKXxDhFcLyakd
-         WbZw==
+        bh=1oXn6COoLlHWLymYC1QK2KVkGCupQSh8eKbI72fqZ58=;
+        b=W3OSgqRzDnpSXth1iNrAqz39jvyu6VDg95ATkdLPCnE7IolfptjSde5xLouINwOLPG
+         bUjEkyVQ2iuB77Sa5l6S2XDVqcntTCUW+s5wV5BKmoMldvvEaJTywxHUDXyIxbdyS5Z6
+         jULyuXN5FOCQj99td86bgnVw0wdw+cjQptbwoasVRxE3gkJQHyt6xGmW+mfC9ME97RYE
+         QIHlK6T6LWd3UeyFFYlyN3L9ybqA/toT83t86zCmB0CzdJ1RMtODJjE2tPpuOry3Uumc
+         w1UHbqflB0mVj09pWtx1yeBm1zfQU4le0xRl5zQaJMiD39MgWmBeY/1sE/FBGbEUiGN8
+         kWWA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796843929; x=1797448729;
+        d=1e100.net; s=20260707; t=1796843931; x=1797448731;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:subject:date:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nIS88yMwq84lmVeYl0IV5Mw1i3ZdT37r0Z41ISNsGQE=;
-        b=pAFAlC9BZ5jfC4VWJ7Q8k6OB8Jx9L/la3p+eCNLzqPWH6OsWuhcFn5GgO+8C+UHQWG
-         1fc3pAPEtQkTZ4TwbnjqvGQ+dY1+V41ox0xO0FNCUdGvWTj/P5vQlZc30F2W11I7UN45
-         PZ2solTIvPb/wRYw9LpG0vSdJPJ6PiGMQw0bVgFa7c7nsTePxFDgCUShDPUi68PGg0ML
-         y9rP7P5JFbYDuVtGLihK21BYcakBRU3p23cWWEJT8mkeij2+zqtO9Ai4EUmfroT3KkuC
-         bJ2PI8GvT/wWnxAd4IwaehNIpZ0J7JYxwL7jnD3xQle2wz9BCDpWWWp6sia1wt3Rbb3o
-         RYIA==
-X-Forwarded-Encrypted: i=1; AL+hErGRNIYK40jo6EHZaBKHckdByI7jHuCoVqz+jnXPkAcGkELA2Rocb2lrNHsIDyv2TFiSgRQKVSRSALT7Ce8MfFhG@lists.infradead.org
-X-Gm-Message-State: AB4q+uEKyTOU/7JgT4YD++cn5HqDRZYyeqSw7T3+QhduIjxWDwqVftCG
-	U8IoVS1n6xnZHLf4ya0BTC8PkgtyNkXkuKwGcK1vu3RJu+EluyXo7yeE
-X-Gm-Gg: AZFdTZed0cZIqa3X/vlAqu6hhXLoUz7KP2RGjn1CtwgyhUyWo61eo6pS0xIuqZAWku0
-	H2Yb6ijdLYXt3GTJho3Gpm5FT+37IykKWe1zmrSvpRY3qin3WN6JFr5pM3IPg1rmDuwdXdD771J
-	zLqxEOMD13Gcsg0dYVxcCm6LQGhGHpCm0kNWTK9fTXyL+U+d5++Mzf4URgm2FYC4NUMEB6jtysF
-	qvrF/zDnd5VU0vjGrDs2DtGXcxjPNrm3xIHW33efiWqP10EyDCqv15CgpJe3IYyQs0oy9neJMYr
-	T1Zu9jJqUzdVdyDvvtHAjw1Ji/a+FTlydRw4upe6TuFx1k/3WQvEA8GBCG9A6rLhbDP0CwbE2Q2
-	obrH/8aeagXvg6Kyn9IUg3j2SCkYFrIqM+iW6yesvJg3W/gjOQ0SPZ0goWjR37WTDBQFQkclxgd
-	m8PJSyCGSvz/Iag8sbbTjpf0G30w2Z1fhK/lMlQWJoJUqOBOKqUvaWFXY0Nb846gx4fKZzlq/Dl
-	tVRMG7PJuBule3LUgJmC9hOd5qpEnuGx3AYqvrVFQITPnZqdvDO2PdRRXS7OISPsew6iT2kAQor
-	rrQtuGySjh0Me1u5Q5EWbB7ODAHAHGb0Hdzwy3aZXca7n3ZIsRuebQM=
-X-Received: by 2002:a05:6512:128a:b0:5bf:cfc4:19ea with SMTP id 2adb3069b0e04-5c3b4b71affmr884745e87.41.1796843928543;
-        Wed, 09 Dec 2026 11:18:48 -0800 (PST)
+        bh=1oXn6COoLlHWLymYC1QK2KVkGCupQSh8eKbI72fqZ58=;
+        b=uJnENFFGwRx2AaJ9KR9gAincQkkOhi5Qm2KDdtKArjL5InIt41SKnJQY9/H0xICQT6
+         xPulj/2IM65MNJfsTy1mRX8lz+iXlX8nPROOFr+yIagOyj+M1IQHn5RBTrCy88RzFnwu
+         WBQX4CtPL+NwEFrShMiePc9bjdVJfHyozoSEn5dHxK+yCMs+ocfq6hOLbQViiHEfBBeO
+         ZVXkIUJF4Hu2EWf1qNsDMjFJRZ/yElVSa+EE1NWDmwziC0rAoVfx34vQDb/ujpffBBWo
+         xdsODg3kWMKy1gI/ImHN4pvFqJcKH8MDwB6d19Gv4EbKydKJoMI7X+wsexZEBciM//hm
+         G/FA==
+X-Forwarded-Encrypted: i=1; AL+hErFVHaoKuZfj8rOXTa5mlRQZvGSvFVajrxopt+ewcMXR2CvNOj99f/sP3WM15dtfLmo7ZFkgaNKNn9DWL2d2d6P8@lists.infradead.org
+X-Gm-Message-State: AB4q+uFdK3eo2ImSN1JgOUVZQcSNbJl5T6O7qu5xtmx/ek4tEQHugQf4
+	LSXSnJEaF1NFXWScMqJJPmgHhFm40SF5YxCAhUJZcnOVP3Uo66VeNHAN
+X-Gm-Gg: AZFdTZdSD1DGbB8X47S/2qYbKnIANaov2WYjm7foiVlDVuusCEE5lfX2PC5JWn0soBo
+	DjkjTSpL5PVSCrw8inZDA6XoXUuwg0wQUw2eie9SIs9Ri2mFwLXfeBkNiSGdDzfZHqIQk0e7xa4
+	nT1nX45VWo0REVWOt68pw+cJpLhqRJzNPxJT7Cd3I5s+b0bnxBt038ahuZt4MyFFUah3Lk5qEZr
+	lqJMElHhcSFWpQKM3SjZzKAdxLN7VepCUMWjuYVqFa6H9JfOY0PTaF7wgd9/stF8ADKzxKkABLA
+	vFIcYaSUM8WfLxOypOg5Jw92TN5rHZoeI5aNktbCG6JgBfbJ9bWJH6A6X0p+tQnUYD8LhjDKuqC
+	slxGA8iVxQL38UycZUxo79sUk9p6GnggED78rQHEofiFmWuOKwo0CDjijcdbClWcwdwHL8UQCPa
+	1K2JSTBqPFfJu9U5Rc+ye9W1rFV4BQU7kiNEUeptFmBMozunC9eF1nwgLPoPk2jvzmOMcYOY9rx
+	M8+5f94xQseaahRh91RszD7L0ae0BV9/f7HbQ6Cb3yCWYplRZbTcwp9PVD7EFv8nZQ0aHMO3Qzu
+	zf9GjGHhMM2zV+XOmAb+wDaVn5XUjM7G7usOSUmDszzephLFoE4H0F8=
+X-Received: by 2002:a05:6512:3502:b0:5c1:56a1:9549 with SMTP id 2adb3069b0e04-5c3b4b2c956mr878204e87.11.1796843930996;
+        Wed, 09 Dec 2026 11:18:50 -0800 (PST)
 Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b45e04a1sm721203e87.48.2026.12.09.11.18.46
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b45c30f0sm741581e87.46.2026.12.09.11.18.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:18:48 -0800 (PST)
+        Wed, 09 Dec 2026 11:18:50 -0800 (PST)
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 To: Arnd Bergmann <arnd@arndb.de>, Linus Walleij <linusw@kernel.org>,
  Krzysztof Kozlowski <krzk@kernel.org>
@@ -90,8 +90,9 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Fil Dunsky <filipp.dunsky@gmail.com>,
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Date: Wed, 09 Dec 2026 22:16:10 +0300
-Subject: [PATCH v10 07/10] tty: serial: Add Cortina UART driver
-Message-ID: <20261209-cs75xx-platform-v10-7-157c730d7a41@gmail.com>
+Subject: [PATCH v10 08/10] ARM: dts: cortina: Add CS7542 SoC and Securifi
+ Almond+ board
+Message-ID: <20261209-cs75xx-platform-v10-8-157c730d7a41@gmail.com>
 In-Reply-To: <20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com>
 References: <20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com>
 Content-Type: text/plain; charset="utf-8"
@@ -99,8 +100,8 @@ Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_111850_767922_899763F6 
-X-CRM114-Status: GOOD (  33.01  )
+X-CRM114-CacheID: sfid-20261209_111853_391848_E5815CEF 
+X-CRM114-Status: GOOD (  19.44  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -120,702 +121,238 @@ X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a driver for the UART found in Cortina SoCs, starting with the
-Cortina Systems CS75xx (Goldengate G2) family such as the CS7542. The
-block has transmit and receive FIFOs with full/empty status, a 24-bit
-baud rate divider clocked from the peripheral (APB) clock, a receive
-sampling point register and one interrupt line per port with per-cause
-enable and write-one-to-clear status registers.
+Add a minimal description of the Cortina Systems CS7542 SoC: the two
+Cortex-A9 cores, SCU, GIC, global timer, private timer and watchdog,
+PL310 L2 cache controller and the four on-chip UARTs.
 
-The same block, with an additional flow control register and a few more
-interrupt causes, is used in the Cortina Access CAxxxx SoCs, which were
-briefly supported by commit b61c8bf4694b ("tty: serial: Add UART driver
-for Cortina-Access platform") before it was removed again. The driver
-is therefore named after the vendor rather than one SoC, so that those
-parts can be added with their own compatible strings.
+The peripheral clock (APB) runs at 100, 150 or 170 MHz depending on the
+boot strap pins. Until there is a driver for the global control block
+that reads the straps, model it as a fixed clock whose rate is provided
+by the board.
 
-The driver is a rewrite of the vendor driver shipped with the Linux
-2.6.36 and 4.9 based vendor kernels, using the current serial core API
-(uart_port_tx(), port lock helpers) and devm resource management. It
-supports the system console and earlycon. Hardware flow control is not
-supported, and neither is SysRq: the UART does not report a break
-condition.
+The Securifi Almond+ is a touchscreen Wi-Fi router with 512 MiB of DDR3,
+512 MiB of NAND flash, a QCA8337 switch, QCA9880 and AR9580 Wi-Fi and an
+ASM1042 USB 3.0 controller behind the SoC PCIe root ports. For now,
+describe the memory and the console UART, and reserve the top 64 MiB
+of RAM which the vendor firmware hands to the packet engine queue
+manager.
 
-The ports are named ttyCS so that the driver can coexist with the 8250
-driver in multiplatform kernels, where the 8250 core registers ttyS0
-and up even without any 8250 hardware, and PORT_GENERIC is used rather
-than allocating a new port type.
-
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- drivers/tty/serial/Kconfig        |  24 ++
- drivers/tty/serial/Makefile       |   1 +
- drivers/tty/serial/cortina-uart.c | 611 ++++++++++++++++++++++++++++++
- 3 files changed, 636 insertions(+)
- create mode 100644 drivers/tty/serial/cortina-uart.c
+ arch/arm/boot/dts/Makefile                    |   1 +
+ arch/arm/boot/dts/cortina/Makefile            |   3 +
+ .../cortina/cs7542-securifi-almondplus.dts    |  46 +++++++
+ arch/arm/boot/dts/cortina/cs7542.dtsi         | 127 ++++++++++++++++++
+ 4 files changed, 177 insertions(+)
+ create mode 100644 arch/arm/boot/dts/cortina/Makefile
+ create mode 100644 arch/arm/boot/dts/cortina/cs7542-securifi-almondplus.dts
+ create mode 100644 arch/arm/boot/dts/cortina/cs7542.dtsi
 
-diff --git a/drivers/tty/serial/Kconfig b/drivers/tty/serial/Kconfig
-index 3864cef711a6..4ad28ce07707 100644
---- a/drivers/tty/serial/Kconfig
-+++ b/drivers/tty/serial/Kconfig
-@@ -1359,6 +1359,30 @@ config SERIAL_CONEXANT_DIGICOLOR_CONSOLE
- 	  If you have enabled the USART serial port on Conexant Digicolor
- 	  SoCs, you can make it the console by answering Y to this option.
- 
-+config SERIAL_CORTINA
-+	tristate "Cortina UART support"
-+	depends on ARCH_CORTINA_ACCESS || COMPILE_TEST
-+	depends on OF
-+	select SERIAL_CORE
-+	help
-+	  Support for the on-chip UART of Cortina Systems CS75xx
-+	  (Goldengate G2) SoCs such as the CS7542. Cortina Access SoCs use
-+	  the same UART. The ports are named ttyCS0 to ttyCS3.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called cortina-uart.
-+
-+config SERIAL_CORTINA_CONSOLE
-+	bool "Console on Cortina UART"
-+	depends on SERIAL_CORTINA=y
-+	select SERIAL_CORE_CONSOLE
-+	select SERIAL_EARLYCON
-+	help
-+	  Say Y here to use a Cortina UART as the system
-+	  console. This also enables the early console, which can be
-+	  selected with "earlycon" on the kernel command line when the
-+	  device tree chosen node has a stdout-path pointing at the UART.
-+
- config SERIAL_ST_ASC
- 	tristate "ST ASC serial port support"
- 	select SERIAL_CORE
-diff --git a/drivers/tty/serial/Makefile b/drivers/tty/serial/Makefile
-index d63b126f40ca..9a354ad8fdf7 100644
---- a/drivers/tty/serial/Makefile
-+++ b/drivers/tty/serial/Makefile
-@@ -36,6 +36,7 @@ obj-$(CONFIG_SERIAL_BCM63XX)		+= bcm63xx_uart.o
- obj-$(CONFIG_SERIAL_CLPS711X)		+= clps711x.o
- obj-$(CONFIG_SERIAL_CPM)		+= cpm_uart.o
- obj-$(CONFIG_SERIAL_CONEXANT_DIGICOLOR)	+= digicolor-usart.o
-+obj-$(CONFIG_SERIAL_CORTINA)		+= cortina-uart.o
- obj-$(CONFIG_SERIAL_DZ)			+= dz.o
- obj-$(CONFIG_SERIAL_FSL_LINFLEXUART)	+= fsl_linflexuart.o
- obj-$(CONFIG_SERIAL_FSL_LPUART)		+= fsl_lpuart.o
-diff --git a/drivers/tty/serial/cortina-uart.c b/drivers/tty/serial/cortina-uart.c
+diff --git a/arch/arm/boot/dts/Makefile b/arch/arm/boot/dts/Makefile
+index 28fba538d552..cf4433001dda 100644
+--- a/arch/arm/boot/dts/Makefile
++++ b/arch/arm/boot/dts/Makefile
+@@ -12,6 +12,7 @@ subdir-y += broadcom
+ subdir-y += calxeda
+ subdir-y += cirrus
+ subdir-y += cnxt
++subdir-y += cortina
+ subdir-y += gemini
+ subdir-y += hisilicon
+ subdir-y += hpe
+diff --git a/arch/arm/boot/dts/cortina/Makefile b/arch/arm/boot/dts/cortina/Makefile
 new file mode 100644
-index 000000000000..17666e3b61d8
+index 000000000000..93be6c9aedfb
 --- /dev/null
-+++ b/drivers/tty/serial/cortina-uart.c
-@@ -0,0 +1,611 @@
-+// SPDX-License-Identifier: GPL-2.0
++++ b/arch/arm/boot/dts/cortina/Makefile
+@@ -0,0 +1,3 @@
++# SPDX-License-Identifier: GPL-2.0
++dtb-$(CONFIG_ARCH_CORTINA_ACCESS) += \
++	cs7542-securifi-almondplus.dtb
+diff --git a/arch/arm/boot/dts/cortina/cs7542-securifi-almondplus.dts b/arch/arm/boot/dts/cortina/cs7542-securifi-almondplus.dts
+new file mode 100644
+index 000000000000..e3152fd1dbf4
+--- /dev/null
++++ b/arch/arm/boot/dts/cortina/cs7542-securifi-almondplus.dts
+@@ -0,0 +1,46 @@
++// SPDX-License-Identifier: (GPL-2.0-or-later OR MIT)
 +/*
-+ * UART driver for Cortina SoCs (Cortina Systems CS75xx "Goldengate G2")
-+ *
-+ * Copyright (C) 2026 Fil Dunsky <filipp.dunsky@gmail.com>
-+ *
-+ * Based on serial_cortina.c from the Cortina Systems vendor kernel.
++ * Device Tree Source for the Securifi Almond+ router
 + */
 +
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
-+#include <linux/clk.h>
-+#include <linux/console.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/serial.h>
-+#include <linux/serial_core.h>
-+#include <linux/tty.h>
-+#include <linux/tty_flip.h>
++/dts-v1/;
 +
-+#define CORTINA_UART_CFG			0x00
-+#define   CORTINA_UART_CFG_BAUD		GENMASK(31, 8)
-+#define   CORTINA_UART_CFG_EN		BIT(7)
-+#define   CORTINA_UART_CFG_RX_EN		BIT(6)
-+#define   CORTINA_UART_CFG_TX_EN		BIT(5)
-+#define   CORTINA_UART_CFG_PARITY_EN	BIT(4)
-+#define   CORTINA_UART_CFG_PARITY_EVEN	BIT(3)
-+#define   CORTINA_UART_CFG_STOP_2BIT	BIT(2)
-+#define   CORTINA_UART_CFG_CHAR		GENMASK(1, 0)
-+#define CORTINA_UART_RX_SAMPLE		0x08
-+#define CORTINA_UART_TXDAT		0x10
-+#define CORTINA_UART_RXDAT		0x14
-+#define   CORTINA_UART_RXDAT_VALID	BIT(8)
-+#define   CORTINA_UART_RXDAT_DATA	GENMASK(7, 0)
-+#define CORTINA_UART_INFO		0x18
-+#define   CORTINA_UART_INFO_TX_EMPTY	BIT(3)
-+#define   CORTINA_UART_INFO_TX_FULL	BIT(2)
-+#define   CORTINA_UART_INFO_RX_EMPTY	BIT(1)
-+#define CORTINA_UART_IE			0x1c
-+#define CORTINA_UART_INT			0x24
++#include "cs7542.dtsi"
 +
-+/* Interrupt bits, shared by the IE and INT registers */
-+#define CORTINA_UART_IRQ_RX_NONEMPTY	BIT(6)
-+#define CORTINA_UART_IRQ_TX_EMPTY	BIT(5)
-+#define CORTINA_UART_IRQ_RX_OVERRUN	BIT(3)
-+#define CORTINA_UART_IRQ_RX_PARITY	BIT(2)
-+#define CORTINA_UART_IRQ_RX_STOP		BIT(1)
-+#define CORTINA_UART_IRQ_ALL		GENMASK(6, 0)
-+#define CORTINA_UART_IRQ_RX_ERR		(CORTINA_UART_IRQ_RX_PARITY | \
-+					 CORTINA_UART_IRQ_RX_STOP)
++/ {
++	model = "Securifi Almond+";
++	compatible = "securifi,almondplus", "cortina,cs7542";
 +
-+#define CORTINA_UART_DIV_MIN		16
-+#define CORTINA_UART_DIV_MAX		FIELD_MAX(CORTINA_UART_CFG_BAUD)
++	aliases {
++		serial0 = &uart0;
++	};
 +
-+#define CORTINA_UART_NR_PORTS		4
-+#define CORTINA_UART_FIFO_SIZE		16
-+#define CORTINA_UART_POLL_TIMEOUT_US	10000
-+#define CORTINA_UART_RX_BUDGET		256
++	chosen {
++		stdout-path = "serial0:115200n8";
++	};
 +
-+struct cortina_uart_port {
-+	struct uart_port port;
-+	struct clk *clk;
++	memory@0 {
++		device_type = "memory";
++		reg = <0x00000000 0x20000000>;
++	};
++
++	reserved-memory {
++		ranges;
++		#address-cells = <1>;
++		#size-cells = <1>;
++
++		/* Reserved for the packet engine queue manager */
++		qm-buffer@1c000000 {
++			reg = <0x1c000000 0x4000000>;
++			no-map;
++		};
++	};
 +};
 +
-+static struct cortina_uart_port *cortina_uart_ports[CORTINA_UART_NR_PORTS];
-+static DEFINE_MUTEX(cortina_uart_ports_lock);
++&apb_clk {
++	clock-frequency = <150000000>;
++};
 +
-+static void cortina_uart_ie_update(struct uart_port *port, u32 clear, u32 set)
-+{
-+	u32 ie = readl(port->membase + CORTINA_UART_IE);
-+
-+	writel((ie & ~clear) | set, port->membase + CORTINA_UART_IE);
-+}
-+
-+static void __maybe_unused cortina_uart_putchar(struct uart_port *port,
-+						unsigned char ch)
-+{
-+	u64 timeout_us;
-+	u32 info;
-+
-+	/* Wait for one character to leave the FIFO, which is slow at low rates */
-+	timeout_us = max_t(u64, CORTINA_UART_POLL_TIMEOUT_US,
-+			   div_u64((u64)port->frame_time * 2, NSEC_PER_USEC));
-+	if (readl_poll_timeout_atomic(port->membase + CORTINA_UART_INFO, info,
-+				      !(info & CORTINA_UART_INFO_TX_FULL), 1,
-+				      timeout_us))
-+		return;
-+
-+	writel(ch, port->membase + CORTINA_UART_TXDAT);
-+}
-+
-+static unsigned int cortina_uart_tx_empty(struct uart_port *port)
-+{
-+	u32 info = readl(port->membase + CORTINA_UART_INFO);
-+
-+	return (info & CORTINA_UART_INFO_TX_EMPTY) ? TIOCSER_TEMT : 0;
-+}
-+
++&uart0 {
++	status = "okay";
++};
+diff --git a/arch/arm/boot/dts/cortina/cs7542.dtsi b/arch/arm/boot/dts/cortina/cs7542.dtsi
+new file mode 100644
+index 000000000000..29b0b7da8667
+--- /dev/null
++++ b/arch/arm/boot/dts/cortina/cs7542.dtsi
+@@ -0,0 +1,127 @@
++// SPDX-License-Identifier: (GPL-2.0-or-later OR MIT)
 +/*
-+ * There are no modem control lines, but serial_core calls ->set_mctrl()
-+ * unconditionally.
++ * Device Tree Source for the Cortina Systems CS7542 SoC
 + */
-+static void cortina_uart_set_mctrl(struct uart_port *port, unsigned int mctrl)
-+{
-+}
 +
-+static unsigned int cortina_uart_get_mctrl(struct uart_port *port)
-+{
-+	return TIOCM_CTS | TIOCM_DSR | TIOCM_CAR;
-+}
++#include <dt-bindings/interrupt-controller/arm-gic.h>
 +
-+static void cortina_uart_stop_tx(struct uart_port *port)
-+{
-+	cortina_uart_ie_update(port, CORTINA_UART_IRQ_TX_EMPTY, 0);
-+}
++/ {
++	#address-cells = <1>;
++	#size-cells = <1>;
++	interrupt-parent = <&gic>;
 +
-+static void cortina_uart_tx_chars(struct uart_port *port)
-+{
-+	u8 ch;
++	/* Rate is selected by the boot strap pins, set by the board */
++	apb_clk: clock-apb {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-output-names = "apb";
++	};
 +
-+	uart_port_tx(port, ch,
-+		     !(readl(port->membase + CORTINA_UART_INFO) &
-+		       CORTINA_UART_INFO_TX_FULL),
-+		     writel(ch, port->membase + CORTINA_UART_TXDAT));
-+}
++	cpus {
++		#address-cells = <1>;
++		#size-cells = <0>;
 +
-+static void cortina_uart_start_tx(struct uart_port *port)
-+{
-+	/*
-+	 * The TX empty interrupt only fires when the FIFO drains, so prime
-+	 * the FIFO here. Drop a stale TX empty event first: it would fire
-+	 * at once while the FIFO is being filled.
-+	 */
-+	writel(CORTINA_UART_IRQ_TX_EMPTY, port->membase + CORTINA_UART_INT);
-+	cortina_uart_ie_update(port, 0, CORTINA_UART_IRQ_TX_EMPTY);
-+	cortina_uart_tx_chars(port);
-+}
++		cpu@0 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a9";
++			reg = <0>;
++			next-level-cache = <&l2>;
++		};
 +
-+static void cortina_uart_stop_rx(struct uart_port *port)
-+{
-+	cortina_uart_ie_update(port, CORTINA_UART_IRQ_RX_NONEMPTY, 0);
-+}
++		cpu@1 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a9";
++			reg = <1>;
++			enable-method = "cortina,cs7542-smp";
++			cpu-release-addr = <0 0xf00000b8>;
++			next-level-cache = <&l2>;
++		};
++	};
 +
-+static void cortina_uart_rx_chars(struct uart_port *port, u32 status)
-+{
-+	struct tty_port *tport = &port->state->port;
-+	unsigned int budget = CORTINA_UART_RX_BUDGET;
-+	u32 data, err;
++	soc {
++		compatible = "simple-bus";
++		ranges;
++		#address-cells = <1>;
++		#size-cells = <1>;
 +
-+	if (status & CORTINA_UART_IRQ_RX_OVERRUN)
-+		port->icount.overrun++;
-+	if (status & CORTINA_UART_IRQ_RX_PARITY)
-+		port->icount.parity++;
-+	if (status & CORTINA_UART_IRQ_RX_STOP)
-+		port->icount.frame++;
++		uart0: serial@f0070110 {
++			compatible = "cortina,cs7542-uart";
++			reg = <0xf0070110 0x30>;
++			interrupts = <GIC_SPI 6 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&apb_clk>;
 +
-+	/*
-+	 * The parity and framing error status is only latched in the interrupt
-+	 * register, not per character, so charge it to the first character
-+	 * read in this pass.
-+	 */
-+	err = status & port->read_status_mask & CORTINA_UART_IRQ_RX_ERR;
++			status = "disabled";
++		};
 +
-+	while (budget-- && !(readl(port->membase + CORTINA_UART_INFO) &
-+			     CORTINA_UART_INFO_RX_EMPTY)) {
-+		u8 ch, flag = TTY_NORMAL;
-+		u32 ch_err = err;
++		uart1: serial@f0070140 {
++			compatible = "cortina,cs7542-uart";
++			reg = <0xf0070140 0x30>;
++			interrupts = <GIC_SPI 7 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&apb_clk>;
 +
-+		data = readl(port->membase + CORTINA_UART_RXDAT);
-+		if (!(data & CORTINA_UART_RXDAT_VALID))
-+			continue;
++			status = "disabled";
++		};
 +
-+		port->icount.rx++;
-+		ch = FIELD_GET(CORTINA_UART_RXDAT_DATA, data);
-+		err = 0;
++		uart2: serial@f0070170 {
++			compatible = "cortina,cs7542-uart";
++			reg = <0xf0070170 0x30>;
++			interrupts = <GIC_SPI 8 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&apb_clk>;
 +
-+		if (ch_err & CORTINA_UART_IRQ_RX_PARITY)
-+			flag = TTY_PARITY;
-+		else if (ch_err & CORTINA_UART_IRQ_RX_STOP)
-+			flag = TTY_FRAME;
++			status = "disabled";
++		};
 +
-+		uart_insert_char(port, ch_err | CORTINA_UART_RXDAT_VALID, 0,
-+				 ch, flag);
-+	}
++		uart3: serial@f00701a0 {
++			compatible = "cortina,cs7542-uart";
++			reg = <0xf00701a0 0x30>;
++			interrupts = <GIC_SPI 9 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&apb_clk>;
 +
-+	/* The characters left in the FIFO were received before the lost ones */
-+	if (status & CORTINA_UART_IRQ_RX_OVERRUN)
-+		uart_insert_char(port, CORTINA_UART_IRQ_RX_OVERRUN, 0, 0,
-+				 TTY_OVERRUN);
++			status = "disabled";
++		};
 +
-+	tty_flip_buffer_push(tport);
-+}
++		l2: cache-controller@f5010000 {
++			compatible = "arm,pl310-cache";
++			reg = <0xf5010000 0x1000>;
++			cache-unified;
++			cache-level = <2>;
++			arm,shared-override;
++			arm,tag-latency = <1 1 1>;
++			arm,data-latency = <1 1 2>;
++		};
 +
-+static irqreturn_t cortina_uart_isr(int irq, void *dev_id)
-+{
-+	struct uart_port *port = dev_id;
-+	u32 status, pending;
++		scu@f8000000 {
++			compatible = "arm,cortex-a9-scu";
++			reg = <0xf8000000 0x100>;
++		};
 +
-+	guard(uart_port_lock_irqsave)(port);
++		timer@f8000200 {
++			compatible = "arm,cortex-a9-global-timer";
++			reg = <0xf8000200 0x20>;
++			interrupts = <GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(2) | IRQ_TYPE_EDGE_RISING)>;
++			clocks = <&apb_clk>;
++		};
 +
-+	status = readl(port->membase + CORTINA_UART_INT);
-+	pending = status & readl(port->membase + CORTINA_UART_IE);
-+	if (!pending)
-+		return IRQ_NONE;
++		timer@f8000600 {
++			compatible = "arm,cortex-a9-twd-timer";
++			reg = <0xf8000600 0x20>;
++			interrupts = <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(2) | IRQ_TYPE_EDGE_RISING)>;
++			clocks = <&apb_clk>;
++		};
 +
-+	/*
-+	 * The RX error bits are not enabled as interrupts. Leave them latched
-+	 * until the characters they belong to are read.
-+	 */
-+	if (pending & CORTINA_UART_IRQ_RX_NONEMPTY)
-+		pending |= status & (CORTINA_UART_IRQ_RX_OVERRUN |
-+				     CORTINA_UART_IRQ_RX_ERR);
-+	writel(pending, port->membase + CORTINA_UART_INT);
++		watchdog@f8000620 {
++			compatible = "arm,cortex-a9-twd-wdt";
++			reg = <0xf8000620 0x20>;
++			interrupts = <GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(2) | IRQ_TYPE_EDGE_RISING)>;
++			clocks = <&apb_clk>;
++		};
 +
-+	if (pending & CORTINA_UART_IRQ_RX_NONEMPTY)
-+		cortina_uart_rx_chars(port, status);
-+	if (pending & CORTINA_UART_IRQ_TX_EMPTY)
-+		cortina_uart_tx_chars(port);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static void cortina_uart_rx_flush(struct uart_port *port)
-+{
-+	unsigned int n = CORTINA_UART_RX_BUDGET;
-+
-+	while (n-- && !(readl(port->membase + CORTINA_UART_INFO) &
-+			CORTINA_UART_INFO_RX_EMPTY))
-+		readl(port->membase + CORTINA_UART_RXDAT);
-+}
-+
-+static int cortina_uart_startup(struct uart_port *port)
-+{
-+	u32 cfg;
-+	int ret;
-+
-+	scoped_guard(uart_port_lock_irqsave, port) {
-+		writel(0, port->membase + CORTINA_UART_IE);
-+		writel(CORTINA_UART_IRQ_ALL, port->membase + CORTINA_UART_INT);
-+	}
-+
-+	ret = request_irq(port->irq, cortina_uart_isr, 0, dev_name(port->dev),
-+			  port);
-+	if (ret)
-+		return ret;
-+
-+	guard(uart_port_lock_irqsave)(port);
-+
-+	cfg = readl(port->membase + CORTINA_UART_CFG);
-+	cfg |= CORTINA_UART_CFG_EN | CORTINA_UART_CFG_RX_EN | CORTINA_UART_CFG_TX_EN;
-+	writel(cfg, port->membase + CORTINA_UART_CFG);
-+
-+	/* Drop whatever was received while the port was closed */
-+	cortina_uart_rx_flush(port);
-+	writel(CORTINA_UART_IRQ_ALL, port->membase + CORTINA_UART_INT);
-+
-+	writel(CORTINA_UART_IRQ_RX_NONEMPTY, port->membase + CORTINA_UART_IE);
-+
-+	return 0;
-+}
-+
-+static void cortina_uart_shutdown(struct uart_port *port)
-+{
-+	scoped_guard(uart_port_lock_irqsave, port) {
-+		writel(0, port->membase + CORTINA_UART_IE);
-+		/* The console only needs the transmitter */
-+		writel(readl(port->membase + CORTINA_UART_CFG) &
-+		       ~CORTINA_UART_CFG_RX_EN,
-+		       port->membase + CORTINA_UART_CFG);
-+	}
-+
-+	free_irq(port->irq, port);
-+}
-+
-+static void cortina_uart_set_termios(struct uart_port *port,
-+				     struct ktermios *termios,
-+				     const struct ktermios *old)
-+{
-+	unsigned int baud, div;
-+	u32 cfg;
-+
-+	/* No hardware flow control or mark/space parity support */
-+	termios->c_cflag &= ~(CRTSCTS | CMSPAR);
-+
-+	baud = uart_get_baud_rate(port, termios, old,
-+				  DIV_ROUND_UP(port->uartclk, CORTINA_UART_DIV_MAX),
-+				  port->uartclk / CORTINA_UART_DIV_MIN);
-+	div = DIV_ROUND_CLOSEST(port->uartclk, baud);
-+
-+	cfg = FIELD_PREP(CORTINA_UART_CFG_BAUD, div) | CORTINA_UART_CFG_EN |
-+	      CORTINA_UART_CFG_RX_EN | CORTINA_UART_CFG_TX_EN;
-+	cfg |= FIELD_PREP(CORTINA_UART_CFG_CHAR,
-+			  tty_get_char_size(termios->c_cflag) - 5);
-+	if (termios->c_cflag & CSTOPB)
-+		cfg |= CORTINA_UART_CFG_STOP_2BIT;
-+	if (termios->c_cflag & PARENB) {
-+		cfg |= CORTINA_UART_CFG_PARITY_EN;
-+		if (!(termios->c_cflag & PARODD))
-+			cfg |= CORTINA_UART_CFG_PARITY_EVEN;
-+	}
-+
-+	guard(uart_port_lock_irqsave)(port);
-+
-+	port->read_status_mask = CORTINA_UART_IRQ_RX_OVERRUN;
-+	if (termios->c_iflag & INPCK)
-+		port->read_status_mask |= CORTINA_UART_IRQ_RX_ERR;
-+
-+	port->ignore_status_mask = 0;
-+	if (termios->c_iflag & IGNPAR)
-+		port->ignore_status_mask |= CORTINA_UART_IRQ_RX_ERR;
-+	/* Without CREAD everything received is dropped, overruns included */
-+	if (!(termios->c_cflag & CREAD))
-+		port->ignore_status_mask |= CORTINA_UART_RXDAT_VALID |
-+					    CORTINA_UART_IRQ_RX_OVERRUN;
-+
-+	uart_update_timeout(port, termios->c_cflag, baud);
-+
-+	writel(cfg, port->membase + CORTINA_UART_CFG);
-+	/* Sample the received bits in the middle of the bit time */
-+	writel(div / 2, port->membase + CORTINA_UART_RX_SAMPLE);
-+
-+	if (tty_termios_baud_rate(termios))
-+		tty_termios_encode_baud_rate(termios, baud, baud);
-+}
-+
-+static const char *cortina_uart_type(struct uart_port *port)
-+{
-+	return port->type == PORT_GENERIC ? "CORTINA" : NULL;
-+}
-+
-+static void cortina_uart_config_port(struct uart_port *port, int flags)
-+{
-+	if (flags & UART_CONFIG_TYPE)
-+		port->type = PORT_GENERIC;
-+}
-+
-+static int cortina_uart_verify_port(struct uart_port *port,
-+				    struct serial_struct *serinfo)
-+{
-+	if (serinfo->type != PORT_UNKNOWN && serinfo->type != PORT_GENERIC)
-+		return -EINVAL;
-+	if (serinfo->irq != port->irq)
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+#ifdef CONFIG_CONSOLE_POLL
-+static int cortina_uart_poll_get_char(struct uart_port *port)
-+{
-+	u32 data;
-+
-+	if (readl(port->membase + CORTINA_UART_INFO) & CORTINA_UART_INFO_RX_EMPTY)
-+		return NO_POLL_CHAR;
-+
-+	data = readl(port->membase + CORTINA_UART_RXDAT);
-+	if (!(data & CORTINA_UART_RXDAT_VALID))
-+		return NO_POLL_CHAR;
-+
-+	return FIELD_GET(CORTINA_UART_RXDAT_DATA, data);
-+}
-+
-+static void cortina_uart_poll_put_char(struct uart_port *port, unsigned char c)
-+{
-+	cortina_uart_putchar(port, c);
-+}
-+#endif
-+
-+static const struct uart_ops cortina_uart_ops = {
-+	.tx_empty	= cortina_uart_tx_empty,
-+	.set_mctrl	= cortina_uart_set_mctrl,
-+	.get_mctrl	= cortina_uart_get_mctrl,
-+	.stop_tx	= cortina_uart_stop_tx,
-+	.start_tx	= cortina_uart_start_tx,
-+	.stop_rx	= cortina_uart_stop_rx,
-+	.startup	= cortina_uart_startup,
-+	.shutdown	= cortina_uart_shutdown,
-+	.set_termios	= cortina_uart_set_termios,
-+	.type		= cortina_uart_type,
-+	.config_port	= cortina_uart_config_port,
-+	.verify_port	= cortina_uart_verify_port,
-+#ifdef CONFIG_CONSOLE_POLL
-+	.poll_get_char	= cortina_uart_poll_get_char,
-+	.poll_put_char	= cortina_uart_poll_put_char,
-+#endif
++		gic: interrupt-controller@f8001000 {
++			compatible = "arm,cortex-a9-gic";
++			reg = <0xf8001000 0x1000>,
++			      <0xf8000100 0x100>;
++			#interrupt-cells = <3>;
++			interrupt-controller;
++		};
++	};
 +};
-+
-+#ifdef CONFIG_SERIAL_CORTINA_CONSOLE
-+static void cortina_uart_console_write(struct console *co, const char *s,
-+				       unsigned int count)
-+{
-+	struct cortina_uart_port *up = cortina_uart_ports[co->index];
-+	struct uart_port *port;
-+	unsigned long flags;
-+	bool locked = true;
-+	u64 timeout_us;
-+	u32 ie, info;
-+
-+	if (!up)
-+		return;
-+	port = &up->port;
-+
-+	if (oops_in_progress)
-+		locked = uart_port_trylock_irqsave(port, &flags);
-+	else
-+		uart_port_lock_irqsave(port, &flags);
-+
-+	ie = readl(port->membase + CORTINA_UART_IE);
-+	writel(ie & ~CORTINA_UART_IRQ_TX_EMPTY, port->membase + CORTINA_UART_IE);
-+
-+	uart_console_write(port, s, count, cortina_uart_putchar);
-+
-+	/* Wait for the whole FIFO to drain, which is slow at low rates */
-+	timeout_us = max_t(u64, CORTINA_UART_POLL_TIMEOUT_US,
-+			   div_u64((u64)port->frame_time * (port->fifosize + 1),
-+				   NSEC_PER_USEC));
-+	readl_poll_timeout_atomic(port->membase + CORTINA_UART_INFO, info,
-+				  info & CORTINA_UART_INFO_TX_EMPTY, 1, timeout_us);
-+	writel(ie, port->membase + CORTINA_UART_IE);
-+
-+	if (locked)
-+		uart_port_unlock_irqrestore(port, flags);
-+}
-+
-+static int cortina_uart_console_setup(struct console *co, char *options)
-+{
-+	struct cortina_uart_port *up;
-+	int baud = 115200;
-+	int bits = 8;
-+	int parity = 'n';
-+	int flow = 'n';
-+
-+	if (co->index < 0 || co->index >= CORTINA_UART_NR_PORTS)
-+		return -ENODEV;
-+
-+	up = cortina_uart_ports[co->index];
-+	if (!up)
-+		return -ENODEV;
-+
-+	if (options)
-+		uart_parse_options(options, &baud, &parity, &bits, &flow);
-+
-+	return uart_set_options(&up->port, co, baud, parity, bits, flow);
-+}
-+
-+static struct uart_driver cortina_uart_driver;
-+
-+static struct console cortina_uart_console = {
-+	.name	= "ttyCS",
-+	.write	= cortina_uart_console_write,
-+	.device	= uart_console_device,
-+	.setup	= cortina_uart_console_setup,
-+	.flags	= CON_PRINTBUFFER,
-+	.index	= -1,
-+	.data	= &cortina_uart_driver,
-+};
-+
-+static void cortina_uart_earlycon_write(struct console *co, const char *s,
-+					unsigned int count)
-+{
-+	struct earlycon_device *dev = co->data;
-+
-+	uart_console_write(&dev->port, s, count, cortina_uart_putchar);
-+}
-+
-+static int __init cortina_uart_earlycon_setup(struct earlycon_device *dev,
-+					      const char *options)
-+{
-+	if (!dev->port.membase)
-+		return -ENODEV;
-+
-+	dev->con->write = cortina_uart_earlycon_write;
-+
-+	return 0;
-+}
-+
-+OF_EARLYCON_DECLARE(cortina, "cortina,cs7542-uart", cortina_uart_earlycon_setup);
-+
-+#define CORTINA_UART_CONSOLE	(&cortina_uart_console)
-+#else
-+#define CORTINA_UART_CONSOLE	NULL
-+#endif
-+
-+static struct uart_driver cortina_uart_driver = {
-+	.owner		= THIS_MODULE,
-+	.driver_name	= "cortina-uart",
-+	.dev_name	= "ttyCS",
-+	.nr		= CORTINA_UART_NR_PORTS,
-+	.cons		= CORTINA_UART_CONSOLE,
-+};
-+
-+static int cortina_uart_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct cortina_uart_port *up;
-+	struct uart_port *port;
-+	struct resource *res;
-+	int id, ret;
-+
-+	up = devm_kzalloc(dev, sizeof(*up), GFP_KERNEL);
-+	if (!up)
-+		return -ENOMEM;
-+
-+	port = &up->port;
-+
-+	port->membase = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
-+	if (IS_ERR(port->membase))
-+		return PTR_ERR(port->membase);
-+
-+	ret = platform_get_irq(pdev, 0);
-+	if (ret < 0)
-+		return ret;
-+	port->irq = ret;
-+
-+	up->clk = devm_clk_get_enabled(dev, NULL);
-+	if (IS_ERR(up->clk))
-+		return dev_err_probe(dev, PTR_ERR(up->clk), "failed to get clock\n");
-+
-+	port->uartclk = clk_get_rate(up->clk);
-+	if (port->uartclk < CORTINA_UART_DIV_MIN * 9600)
-+		return dev_err_probe(dev, -EINVAL, "clock rate %u Hz is too low\n",
-+				     port->uartclk);
-+
-+	port->dev = dev;
-+	port->mapbase = res->start;
-+	port->mapsize = resource_size(res);
-+	port->iotype = UPIO_MEM32;
-+	port->ops = &cortina_uart_ops;
-+	port->fifosize = CORTINA_UART_FIFO_SIZE;
-+	port->flags = UPF_BOOT_AUTOCONF;
-+
-+	platform_set_drvdata(pdev, up);
-+
-+	guard(mutex)(&cortina_uart_ports_lock);
-+
-+	id = of_alias_get_id(dev->of_node, "serial");
-+	if (id < 0) {
-+		for (id = 0; id < CORTINA_UART_NR_PORTS; id++)
-+			if (!cortina_uart_ports[id])
-+				break;
-+	}
-+	if (id >= CORTINA_UART_NR_PORTS)
-+		return dev_err_probe(dev, -EINVAL, "invalid port index %d\n", id);
-+	if (cortina_uart_ports[id])
-+		return dev_err_probe(dev, -EBUSY, "port %d already in use\n", id);
-+
-+	port->line = id;
-+	cortina_uart_ports[id] = up;
-+
-+	ret = uart_add_one_port(&cortina_uart_driver, port);
-+	if (ret)
-+		cortina_uart_ports[id] = NULL;
-+
-+	return ret;
-+}
-+
-+static void cortina_uart_remove(struct platform_device *pdev)
-+{
-+	struct cortina_uart_port *up = platform_get_drvdata(pdev);
-+
-+	uart_remove_one_port(&cortina_uart_driver, &up->port);
-+
-+	guard(mutex)(&cortina_uart_ports_lock);
-+	cortina_uart_ports[up->port.line] = NULL;
-+}
-+
-+static const struct of_device_id cortina_uart_of_match[] = {
-+	{ .compatible = "cortina,cs7542-uart" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, cortina_uart_of_match);
-+
-+static struct platform_driver cortina_uart_platform_driver = {
-+	.probe	= cortina_uart_probe,
-+	.remove	= cortina_uart_remove,
-+	.driver	= {
-+		.name		= "cortina-uart",
-+		.of_match_table	= cortina_uart_of_match,
-+	},
-+};
-+
-+static int __init cortina_uart_init(void)
-+{
-+	int ret;
-+
-+	ret = uart_register_driver(&cortina_uart_driver);
-+	if (ret)
-+		return ret;
-+
-+	ret = platform_driver_register(&cortina_uart_platform_driver);
-+	if (ret)
-+		uart_unregister_driver(&cortina_uart_driver);
-+
-+	return ret;
-+}
-+module_init(cortina_uart_init);
-+
-+static void __exit cortina_uart_exit(void)
-+{
-+	platform_driver_unregister(&cortina_uart_platform_driver);
-+	uart_unregister_driver(&cortina_uart_driver);
-+}
-+module_exit(cortina_uart_exit);
-+
-+MODULE_DESCRIPTION("Cortina UART driver");
-+MODULE_LICENSE("GPL");
 
