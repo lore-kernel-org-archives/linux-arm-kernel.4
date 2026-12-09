@@ -2,95 +2,120 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 253DD606A6A4
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 12:49:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD699606A68D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 12:50:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E66+3laR;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uUuAemFc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R3cN5aqX;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gn2IQxgH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=yrLlzHI+ASVP17CLl6W3Pwr1k6EsX4DXMZTBYCXeLMc=; b=E66+3laRq5JG1dQr+xuStAvQE1
-	UDydQRdk/97f/D9imvAJLLt14XzXep+LeDWDKDPu2+u93Z3Yku0Y9+GciZH8hCPmGDdKvIzOJwxqY
-	ks8A5nTZuw9lPSgHqJ3ytHxVdsWuXDa/wgdfNlZyRdPiT/cJ8l84DmtPHQ9c+HZGTGLY78bol2+eQ
-	ZQIyefP6osyAm8h/jFn5zr4i41zAVoBvuemb/+9XyaQ7Z68cMICTINskLqDOKX0l6+8FvycKzOh07
-	RNIFlXa2PseLZMcBC1b+awlBF9LK8nRWNj0cpdFKqc2E7DsPvfydYbqahBHdoLt46aR3xOfrhV2YN
-	hAw/e32w==;
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=; b=R3cN5aqXFBRiLE
+	WWLZybUqhFkZ/iUi1UKViSBUcNmDPmI2HGk4Zd4qctZ6g8vl28m9t9k4uoJ62+c/ykKnrs5MuCMlG
+	wEI3kiJBNNcQ2gBiUUakJbnayo7nM2dLRFpGdelPYDTQtSdoMbpK9x2/vQY/Y3srVAwMWtrxQJbrE
+	uwgfyTLoHwAJwGFTsVAZsknxrl5ygyRyM1J7R6fFotKUcF7AdQQKVO3Z/9wAchI61feZwskY1Bchv
+	5jHHVBNGIu6oXt+t/3mpend/YHIRM3KsdEUR5EhcNv9xFiOFpiGGQ5xaxEssJm+PvdJFRq9pXbs3s
+	VNzjcMiSZ+ikfg+EtTiQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbH7H-0000000C2qf-0ieQ;
-	Wed, 09 Dec 2026 12:49:51 +0000
-Received: from mail-pj1-x1034.google.com ([2607:f8b0:4864:20::1034])
+	id 1xbH7u-0000000C2z5-1Wla;
+	Wed, 09 Dec 2026 12:50:30 +0000
+Received: from mail-yw1-x1136.google.com ([2607:f8b0:4864:20::1136])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbH7E-0000000C2q5-3rZy
+	id 1xbH7q-0000000C2xS-3Qxu
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 12:49:50 +0000
-Received: by mail-pj1-x1034.google.com with SMTP id 98e67ed59e1d1-3b4a93d0814so472803a91.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 04:49:48 -0800 (PST)
+	Wed, 09 Dec 2026 12:50:28 +0000
+Received: by mail-yw1-x1136.google.com with SMTP id 00721157ae682-8b4d5e645d1so6239567b3.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 04:50:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796820625; cv=none;
+        d=google.com; s=arc-20260327;
+        b=r5Emq043HCynrVSDrC0NBWJAjq2RCzsP3SX9u+wx8IU9pMABW3RDHLx0BF4ZsQsETN
+         V/9EM4sIq/XZq8RdwizvgM3tgrjDOQLU5YoJVxub585yEgAhdcn8ZcLvsvE3FpRZjfJG
+         u1M/RM+C1InLbXGHXEj2+pjruXihBZqj7q/UDf8bna4m3CFAI6o1BUHX/EUxBrpzPLjd
+         nqLdDxB2fxy2yAZWdInOGHFBvujzC8U3LhiO6ZEeA6MXAr4S3ezZ1NfuwPP5rumS+Jea
+         0D9VpEC/3JA56rMtlSX2JHmJTyzGcm/NUlubHLmy+HQsM5NvI4/BJUaaICynPtcsvzwK
+         7C4g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
+        fh=814iu184XjGh5M3hJwvHnvEPXi/FzidJ1wnVA0zQXCs=;
+        b=S1Xn65F2AmxzkNzM9ifwE2sMW27O3gm7SpibdHx8mACdppUpgCa4cPBSOWDTcQPksA
+         2YMYEzlncSo+1f64pKcw1T3JjRlZYqAjTv3kHdGc+EUmMavRW1bldh9Gccqmp3dZJLDk
+         d+YW3Os9RE3Mp42vULHypZjod/+CuHWHWsjyIcxC8ID5Xf9XwwWARUNl+MrRb5+aRLos
+         4BzeBUMZUvHhK6XqQUQeQXWhtbJ1TZu7F/on7atymQjXn8ByUNTxDUbGXGEsRcxZ1Wd8
+         AKXevVxRj+EORye6r66TJX6sWpl+DjSr9idyS3MgYjX0DkkSMGazLCO/xFWUNIT6PgLS
+         +sWQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796820588; x=1797425388; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yrLlzHI+ASVP17CLl6W3Pwr1k6EsX4DXMZTBYCXeLMc=;
-        b=uUuAemFcO6VYmOFTJxihTKF5S3X/HYEblhsinXbt7AXhEOibeHfbV/tGTmYfA/H1GO
-         awXyyxFkFiLKccUHlVKQlD7yNlInHRSiqgnzswl9l9ZUd86/Adx7XSV+aJRtZ9scJpLH
-         l1jo6ePjo/HY7G9pAdE91jdfjPA/UqOXQehnKVdQ54Dg+I7nqvVO8IamcbqRnbaLyIsM
-         /FfK3ltyNMytb1mlxFEk6RWwtR/Gz/4KPOMg5fzpA0odCippDe/pMfeDYWgVNOWRRxC2
-         NgnI7kwwaMSN/3/x3A0wE9b+Qo5l05iT5+lb+vWytdgjDK9rY9W9U/k1+Uab/tWcohMc
-         ocbA==
+        d=gmail.com; s=20260707; t=1796820625; x=1797425425; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
+        b=gn2IQxgHwzitR9kln/unGMzoFQ1uPu4IASDBOjXSgoozv0kwxVJRrVd9hpiKDj4HPq
+         n1DGgAF5pQC4xcSD/Z4U21TEhb+qtAW80khUMJ0bRTazBkOtAM5t46gYiMFtDy5CUhun
+         +KaQeI2YsI5qbqV16Sewub2HwWFilUxcXeJP2bkkFkQYXqSGnSIZZTSrZBEyqOlUuYRO
+         6zWdjuh7i3g/mr14+UiL3YRrTzwFq/hpKPYuRehJoT0FnpB8PxpWnActB+MaPXNeV25L
+         QNUcfr74CNcLKH2z59p4EAZNwWDeZt8t3Y/NdUsDyvq5gVDUu+Xw1bmhEwoMMqT40DnT
+         Oe1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796820588; x=1797425388;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yrLlzHI+ASVP17CLl6W3Pwr1k6EsX4DXMZTBYCXeLMc=;
-        b=Vo0sypKma2tpQQB9JVKZCd2StIwzF7KQuFzg9cdx3g6DBIQZArhkINOvxL7P1Kx44P
-         niiO81tvsSqgsy+2xs5ReU84jZ4D3NEZxZfkke/PO41PANO7dywDoqerVT/Bpizocx+u
-         RDDc4fziirD5Q/lgRlH8P4ls2gLe24AvWoD7vBxEnjZvubulXw4nmvDhWnwcYUpNMYTq
-         Xx2kbF6Kh8kpoxMlJh/XBUC+uqo2C0+HUWvKkYOJGdvXGcE1QicWmVVkTlOcV0oL7omG
-         Go7cGHJxq534s0WQp0bQ6slAv2usyR8wefUMZWrF88/8epueRPNG+RcdGVDRfkWOV49W
-         Ckrg==
-X-Forwarded-Encrypted: i=1; AL+hErERCyfRThpquy10+Ay5ptEi2AjKTXVW5JS+JMTVOSEr6olT7PlN2ejc+dMvov8+RyXHbti6wZI27kcWvZ726MKk@lists.infradead.org
-X-Gm-Message-State: AB4q+uEUf+CMe6iL9VpkuEqo9fCvWcyIxnPnWYPcYVQBoncF6LFo8uDh
-	F9E50D5kQuhVKrL4U9rv/yz8yyVmfSImpwH97ekvitUZPmwzyXJRMOCu
-X-Gm-Gg: AZFdTZchSWeKvyMU+AnttsxQJL64J+3okCrZMenmdiEY960J96aeWc+uWctKcQ3Ljnt
-	j8VlQH08bRYV9Q21T4l1szvoStCyHkb5QhOELkzHMNThYJMS2rzWb8FljxjpN3VKE5FmUcJ0HIl
-	Syfom8TINxAhDH8O+pN4XrXkjj2okkjiPHJuKpjKTGtTzs0HH6QhFSze088MPqFnFXNx9fNn0nS
-	bVaCng6iSPuX2KxTiHSi5EwEt+byZ3QHXSbZjaYcPQxHiU5uoWfkkNpIdddjdYzRi5clDJ1EDhq
-	K2VoLP1AM5vIUvmJ/0BHxy4UX2giVbRGkyutqIxP5PMt6GkI6igIuGIjM2z/CUeVFQrSvXA7seP
-	VTlQlhZUR2XPR7Yh1Lz8u1EhPp/EMMCdp2QYk2fnS8rZmRbzNxEVcGGiPy9+YuZhxikPJv4yBPw
-	J3Aoozy33RTcHL/OyPvD1lNqdxi/hpqbi7serrh2e0vSdqAqcEBEvfB11Y4kM9SElkt2AOj4tKh
-	Kag0VV/fVMXySDosZCS59K3ljvWzaAxP+pe9/BeoUUnTZYKjp+PAoSCwkgfuFlJvAakdrACMq7e
-	TTBipfFGnL/GMdxcumtNQ3tKr6AtYwK5+g==
-X-Received: by 2002:a17:90b:57eb:b0:3b4:f23:43f8 with SMTP id 98e67ed59e1d1-3b86f39b84bmr2961160a91.20.1796820587854;
-        Wed, 09 Dec 2026 04:49:47 -0800 (PST)
-Received: from server225.. ([39.170.101.209])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b87314b0adsm1380954a91.2.2026.12.09.04.49.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 04:49:47 -0800 (PST)
-From: Ping Li <leeonion.muyu@gmail.com>
-To: james.morse@arm.com,
-	ben.horgan@arm.com
-Cc: reinette.chatre@intel.com,
-	fenghuay@nvidia.com,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Ping Li <leeonion.muyu@gmail.com>
-Subject: [PATCH v2] arm_mpam: make the mon_sel_lock guard return -EIO
-Date: Wed,  9 Dec 2026 20:49:43 +0800
-Message-Id: <20261209124943.2539948-1-leeonion.muyu@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        d=1e100.net; s=20260707; t=1796820625; x=1797425425;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
+        b=U/uxE54LlqGzTj+UyI2lZEnAlOXCvCyK+PpKUEM1mvRyfsfoKjCW7WUsrB9mVyhin6
+         0RxAEPa4sN8UAlIzmUIXAy+lZ0Qii0+XOkKPmgH2Rav56NjtaCeYBwaXNghGUoMrB56X
+         vV61P9Cfj3GcV0gsqthkTjPXvs+QaivJTEe7E78PxsQcZVRU4S5hszHRWmsdt/C9K0v+
+         R4OqiuYxuK3qciAbw9ja2fjfuvHJ01VPzVhUms0LZkmYBLU79Ek6gwzG9oDcfz/LTKqs
+         /wJBAFuuhYB+dHNukofKBFpw4Po89ZdzauQBiUqtTjRDJAv9nMqpyV4QXK8jBgZyhZT9
+         Fr6A==
+X-Forwarded-Encrypted: i=1; AL+hErHbgitoqjC35Ce2vlOEsZNaypXwuxUPO6UCojaV2kQp1FOPyDDXsBSL3Hs3HGRksHUQg6cGWn2uC9f1583S+Co2@lists.infradead.org
+X-Gm-Message-State: APuU4Z/LlNvRiidj5q2wWrUVmku6WcDi9bsxcUA3VGGfUpnSO7Qp3Xm4
+	0eQzyF1L2aZrR4/DE2pvRIOmdAN8sJWpcugJdbTFL65eWXrrHHe4PLAP6ZCALxmdINbeveiZ8a1
+	XH9g3dZBkRdHWEOplRHJpSz+Grf1WdFc=
+X-Gm-Gg: AZFdTZdRKAxLn/HrIV+lHM1/7Kpf55IBXVOSvrPTjcH0L8YuiLKhDoCToM4Wdb6GQyk
+	em3gtfW5x9Roc3DbBvZeIOLu9BBfodsVhNIhklcnFuTEdJkdohhzePASSlo7PTqvCAonyBFpJhK
+	GjYc1hR0zhMwLAuXDP9GxsNAxvcdSyGA9kTRMx1XtwIkRkqkebUjgFJmo+vG/IMX5iGGvfkw1aB
+	RiBPZmUAWhsJQhZ/TVboYulN7kQh0mVkLS5IcE7LT3NVIVRUs76jA/TftwJPieoIl2z8KUo3Hry
+	hhPUelFp4WEykLFGM5pw2CxyGnrNV4C7V/DijO02Ek1NNmnKrKHJ1j1MZE48xuQ9Awknl+L47Ov
+	0fOvM4SQTaGMijrvj6XnUSwcknCmZ7it/5jLF89OC5j8pf5d1xpqVlktg9oXBqz1mDiYDRwOPbW
+	XtzAhEoXq9A/YuATfNAPxrycOm17OV3YdQTW1rCjyXDJsa7jCNzWrKMECNvczS1l66jJKwFRVz+
+	X0ZVpTS3brMTk8=
+X-Received: by 2002:a05:690c:c50d:b0:8a9:e801:231c with SMTP id
+ 00721157ae682-8b735a55821mr8169117b3.20.1796820625450; Wed, 09 Dec 2026
+ 04:50:25 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
+ <20261207-b4-apple-mtp-keyboard-v6-3-5981a5a9700d@gmail.com>
+ <20261207-untrimmed-justice-525cc8fe8bed@spud> <CANpmGNsQdrXprW226x5-kJAuZV-GwvrCaeuZD2fy1ZCB5LdXmg@mail.gmail.com>
+ <20261208-endorse-bazooka-046a83f79a0b@spud>
+In-Reply-To: <20261208-endorse-bazooka-046a83f79a0b@spud>
+From: Michael Reeves <michael.reeves077@gmail.com>
+Date: Wed, 9 Dec 2026 23:50:14 +1100
+X-Gm-Features: Aa3M54qm0yJiOdqSzbxrd4o7rZZ5MSXn1k442XBuY6On01KjREOYhSP34dLKQ_0
+Message-ID: <CANpmGNtb9ycM3v+K2-ZYQCw04bB0VUrcSbJX0TnryypQ5ovAZw@mail.gmail.com>
+Subject: Re: [PATCH v6 3/8] dt-bindings: input: apple: Add DockChannel HID transport
+To: Conor Dooley <conor@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>
+Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>, 
+	Jassi Brar <jassisinghbrar@gmail.com>, Conor Dooley <conor+dt@kernel.org>, 
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jiri Kosina <jikos@kernel.org>, 
+	Benjamin Tissoires <bentiss@kernel.org>, asahi@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-input@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_044948_961193_BE67229B 
-X-CRM114-Status: GOOD (  12.47  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261209_045026_867077_FA47FF44 
+X-CRM114-Status: GOOD (  14.12  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -101,53 +126,40 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The mon_sel_lock guard class reports -EBUSY when the lock cannot be taken,
-but every other failure path of mpam_mon_sel_lock() returns -EIO.
+Hi Conor, Krzysztof and Rob,
 
-Encode the error with ERR_PTR(-EIO) in the guard class, so that
-ACQUIRE_ERR() reports -EIO as well. The cleanup must not unlock an error
-pointer, so it now uses IS_ERR_OR_NULL().
+On Wed, Dec 9, 2026 at 7:28=E2=80=AFAM Conor Dooley <conor@kernel.org> wrot=
+e:
+> > Their current lineup pairs less performant SoCs with the "cheap"
+> > (non-STM) trackpad and more performant SoCs with the haptic (STM)
+> > trackpad for business reasons, but this is just a heuristic and not
+> > reliable enough, as a discussed by me with Krzysztof [1] and Yureka
+> > with Rob [2].
+>
+> Yeah, I figured it was going to be something like that.
+>
+> This patch seems fine, but I would like the country code default moved
+> in here I think.
 
-Suggested-by: Ben Horgan <ben.horgan@arm.com>
-Suggested-by: Reinette Chatre <reinette.chatre@intel.com>
-Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
----
+In v5 and all previous versions, it used to be in here. It was then
+moved because a "HID country code" could apply to any device, not just
+this.
 
-Changes in v2:
-- Use !IS_ERR_OR_NULL() in the cleanup condition (suggested by Reinette
-  Chatre).
-- Drop the Fixes tag and the resctrl user-visible effect from the commit
-  message: the ACQUIRE() sites do not return to resctrl, so this is an
-  internal consistency change.
- drivers/resctrl/mpam_internal.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As I noted in my reply on Patch 1 [1], Rob and Krzysztof previously
+indicated to me that the country code may be better suited to a
+generic schema.  Could you please discuss amongst yourselves and let
+me know which is preferred for v7?
 
-diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
-index 1f86cc158100..b31a5b26e483 100644
---- a/drivers/resctrl/mpam_internal.h
-+++ b/drivers/resctrl/mpam_internal.h
-@@ -204,8 +204,8 @@ static inline int mpam_mon_sel_lock_init(struct device *dev,
- }
- 
- DEFINE_CLASS(mon_sel_lock, struct mpam_msc *,
--	     if (_T) mpam_mon_sel_unlock(_T),
--	     mpam_mon_sel_lock(msc) ? msc : NULL, struct mpam_msc *msc);
-+	     if (!IS_ERR_OR_NULL(_T)) mpam_mon_sel_unlock(_T),
-+	     mpam_mon_sel_lock(msc) ? msc : ERR_PTR(-EIO), struct mpam_msc *msc);
- DEFINE_CLASS_IS_COND_GUARD(mon_sel_lock);
- 
- /* Bits for mpam features bitmaps */
+[1] https://lore.kernel.org/asahi/20261207-b4-apple-mtp-keyboard-v6-0-5981a=
+5a9700d@gmail.com/T/#mb42ee4fc79beaa9aa176248407d4418929212402
 
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
--- 
-2.34.1
-
+Thanks,
+Michael
 
