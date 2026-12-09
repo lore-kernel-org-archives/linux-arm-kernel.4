@@ -2,67 +2,115 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A704D606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 14:14:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DE76606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 14:15:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0KtCq61G;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=FgTXSAtG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4xH3kN2l;
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=gPAmLsN0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=vt1tRs1P2SDaOLxF+PtXWY4BWOl0dg6wxSYC2wFYirA=; b=0KtCq61GwojthetF85L4mpc966
-	pl4OE10RuDh1Xgtj291HwQ/R7e8dwvbnw3Ks1ZKvt5X8T7X93OYe9oviwf5JTFBNJbfL7DbAYHgOH
-	8jo3iJ53bfs0hIduzpM1ohDQ5FwVQ9PUnb/FO3OW67Dgys4WnqLEoum3xjwurdnLCTl1KxEu96349
-	22xj90qUSjyLXErx0oiWGXInlnWoYCvh9pniXBE6h96XA9mB2FkByeyQ5PoNWTZ3VZbKVJfgprkGp
-	9ItlN22/WBaVF7XcHR11iXoxplHyy7pTYhgZL/Bh34ZnDHZ0RoVw1uZ6CRGEyjX2HIs6RxUFZKVRK
-	4HNc1Jeg==;
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=kJ8+UjIh3VsPDTLnD/h/S6sCdM2mn2f7xnc/HJHCnNs=; b=4xH3kN2lC7FPS6
+	Hlc1aXUdmdDXIAAGIaca+2JIgmnAjbaE7rWQ0pqwGyrGEPWfUbU8xNJZF7x2+sKr7vYxAsIwIyKbm
+	5Oa/dxwpciwoNylvvlzN5stU1mZkI9i/l2IKotxz8YTj6D4/AZGJxG0BNvfeOYrZtsaKt+t3q9AAD
+	i4+fLB4MLAMmLHUqM+gG0P2aGfTPZx25namzLAuUt/X3VObzV0sxetnMYjSjO+altzRDlKxM63jJF
+	ms0wTYGnEEADPm2Y+nB1vxWa01Gbc4MBCO6xToJql9n65KxCJiGEp+wKXoO5FQuZWhQBVBN2YZPas
+	IfClSG+CXT9MOGOuqxQg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIQs-0000000CDvy-0BDs;
-	Wed, 09 Dec 2026 14:14:10 +0000
-Received: from mail-m49198.qiye.163.com ([45.254.49.198])
+	id 1xbIRp-0000000CE3j-15Pn;
+	Wed, 09 Dec 2026 14:15:09 +0000
+Received: from mail-ej1-x633.google.com ([2a00:1450:4864:20::633])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIQn-0000000CDvc-1WC6
+	id 1xbIRm-0000000CE2o-2XJV
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 14:14:08 +0000
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70528c357;
-	Wed, 9 Dec 2026 22:13:54 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: vigneshr@ti.com
-Cc: lpieralisi@kernel.org,
-	kwilczynski@kernel.org,
-	mani@kernel.org,
-	robh@kernel.org,
-	bhelgaas@google.com,
-	linux-pci@vger.kernel.org,
-	s-vadapalli@ti.com,
-	linux-omap@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v2] PCI: dra7xx: Remove the IRQ domain with the root port
-Date: Wed,  9 Dec 2026 22:13:53 +0800
-Message-ID: <20261209141353.53963-1-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	Wed, 09 Dec 2026 14:15:07 +0000
+Received: by mail-ej1-x633.google.com with SMTP id a640c23a62f3a-c554563b826so201383966b.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 06:15:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796825703; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jPElu9ZyzwljXxw79omOI/5ZHn38y35+rWB9lCtjfxMBUGLdrME1x6upJwIUTlZA+7
+         dr0snN/Tsx33Rd5dmcgmbZP4mA2TdPhjdjLvstM6MIo377aKWdQtXoLiBIai04FWSh15
+         3+n8tvA4VWly9I21dmfDc/JGK2B/vhIgBn5eQf3wJLQkpv+CroUlMGw79brlkC3YE/EG
+         uhuqwMLoEoFEy+X5RjSNJnwBI/tQUbxc/rIXiJFvNpRpvlo53g4ln8MAtVvKO3oAeW/o
+         /xfi3dBQRFo9JBVcHMrq66dHSc5fJwTYt8JWFDh7Lb21IC9LPz9wXjqerVFjhMWMILhN
+         MjZA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=kJ8+UjIh3VsPDTLnD/h/S6sCdM2mn2f7xnc/HJHCnNs=;
+        fh=Fxnb5q3f/GQPZTdOtnvFXTXhZ9KjkoUZBU5vhROPw0c=;
+        b=r9t039zJQ3hHNxRckoNGwrLkzqGDl5nmf23ZXYZgQjbIFl9DKoEqAcErngYvCzHTao
+         8aownbkwvafUBd5IJp1s8gHI4QUjPjNq0s9ptwiFrmhVmCG2gP5NpSFVkqEQlddKEnBr
+         +oEPvcdCj8MoGephp8KUPPABwQPmPeKIK7kalB3JLH3u5P88yT+9zTTl5BuvdmlLFKwO
+         Nm8SANLNMOeVT2wpDzWYipmgxbnY+MbDIBscC8Aozyrlv2pZbtXuzxaAYf5NCWKrUnKc
+         C6ggiDdfTUn1F49l/mr1+5WcQ8ICARSzfoR4vTCVCRsrKEeFmkaAJbYIDAqosFGWzecL
+         pjSA==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=flipper.net; s=google; t=1796825703; x=1797430503; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kJ8+UjIh3VsPDTLnD/h/S6sCdM2mn2f7xnc/HJHCnNs=;
+        b=gPAmLsN0/2szFI5Bju0IwWuhig6PJ5iLebSGuCYs9nCwYaWc6eIhou4z46U8xLXnjI
+         b6tmxTFDHgyt6r5RFSS3Gbd0ZWzOsF71EYsYGz4S5XW3xOo31utsyvBTKzlhId6MIi5a
+         Yag7s1JsFZB8AV0ERlJt/ppemM5vyuVPFIfdOkXb+3+6BbK+AIE4lHjytiyeXeZ9jt46
+         dt5fx0P5YsQXiZVuBDIXSSOrNv5HbHPcPWszcfrgDtThnoLN9O4ALTOSv3n1ic+aB32P
+         jjqCiwuQwOYBeR2xSPAjjS3Gpyldnc0+TVzKlBSagel0UnRBFW3BmBnDTMBxH+/N7Fht
+         eaQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796825703; x=1797430503;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kJ8+UjIh3VsPDTLnD/h/S6sCdM2mn2f7xnc/HJHCnNs=;
+        b=dxkP3abHcQF2+kXJjcrbzH/xfzG5/p4Jg4BgSZwPJEwFkvVMzV1M8+KR2ODq+y7zkl
+         hXIK5y9pXDUAgKGb8sIAhJIOfJxB4yadEddcqC0f7WVpTz7dIt2Nn+VN7Z+NrRupZ3rE
+         kU8aUpurezK000Bdj0NZJdlM2ykA922/Ak3Zt2UU4TbTn7xUbiJH6xpL4lJ00CNCVD+4
+         0m1GZV35H+0WXs1B8DISy4gUBP59QNrJ9alX6vOqUJeXFcRKlfKKlHsP7Pb4m1sBTgTH
+         sySYnnt+rd1gp8GGFwEHNqU0DEZyP+zxZKFPv3pYB1OSM3FeJZbG905oXhyv1ZalFRuw
+         5Mqw==
+X-Forwarded-Encrypted: i=1; AL+hErEItX/3az4tFlEZwgHEseRKKZqUCtg5EUbl0UpeinB96AjYTXPokIl8AVEgANltFW8wkS0efmnLLkSIxFe6EYpO@lists.infradead.org
+X-Gm-Message-State: APuU4Z8Gb6Ytej0xuB0jeWJhgawsKx18kwoNml+vEiqx4hyp2NNgFv5B
+	lG8uENbOOkCS1R7ne6ITIaU4t0KArsb8oCDPKpJFxGX5DMFDV86tR7pyWV3AtLVZGtdyJuy1EB8
+	pNGo+koJgmfR1PsFnBZPbWB7MqyoEbpIsviX18DYidou14kZO6NW3Guc=
+X-Gm-Gg: AZFdTZdeIjsWiDmBptC9Kwdg6jK3yEsJxRKVoZOtgd3L2jMw6lG24dyQGv2pWyjiwAk
+	+N7qsWfkbDQCDMa96YJfKxP1PnLv37P8h8h3sIv002HUqApPOsgtyaOWnF751tIkt6TVm9ZkJJP
+	LvDzC5PeG+0kq/f665puzCGCQGVmev5Bjtwi4LfXIggtXQsMNmO25reo2ZB7eOiVZe9rXOUdUSB
+	ErreNqAbRxUfrLmxbXww6r75RWxJf+EewaFweVNhRJOXm1Wy2xhU4HgmiOu2RIsQiDGhytceQc4
+	tLDCyWG7Wx5buB6asmyL54rrNGvZmimBdt0sXfiIdGK4mkBV2AupcFKstwEgHrdBKS/eCrxWLFy
+	T+weswrW6L9kpM15l4plcm2L1Z+5v6Q0AL05puoMzBlGEAqiWcwPnnAjmuRxUPz2mf0PGMw==
+X-Received: by 2002:a17:906:261a:b0:c4c:9abd:7373 with SMTP id
+ a640c23a62f3a-c55770c5d8bmr300556166b.33.1796825702988; Wed, 09 Dec 2026
+ 06:15:02 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25b2757c203a1kunm511d6ace4df96
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSRlIVksdTUJIT0pPTEJDH1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=FgTXSAtGoR7YuzMMpNZBg/mePM0tYyuYVTmzp0O/yjhn2SXwi0fl++f1LQqsjYYVDGXdDQ6Dr7sKjLOG8hhyAqX5B0HWgLaox8EprF6Rw2T/UaOxn5U22XPhHaaFoqfpHrafH0gWZKAgUCKlM7dBWPe4XYY/aqHezrSVabJwvxo=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=vt1tRs1P2SDaOLxF+PtXWY4BWOl0dg6wxSYC2wFYirA=;
-	h=date:mime-version:subject:message-id:from;
+References: <20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f@flipper.net> <75099c13-4118-49e6-9c60-c6142e0148fa@bootlin.com>
+In-Reply-To: <75099c13-4118-49e6-9c60-c6142e0148fa@bootlin.com>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Wed, 9 Dec 2026 18:14:51 +0400
+X-Gm-Features: Aa3M54of9sFUxbX1vFMv5s3G_yQtKJwhxCryslZI2wdLY9RW5jTFjwEwmXApaSs
+Message-ID: <CAKTNdwF7QKfU34QmBvm9Yendab9U0eoetqfO2KbhX9Uh7op3hA@mail.gmail.com>
+Subject: Re: [PATCH net] net: stmmac: dwmac-rk: Stop the DMA on shutdown
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: Heiko Stuebner <heiko@sntech.de>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Roger Chen <roger.chen@rock-chips.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, netdev@vger.kernel.org, 
+	linux-stm32@st-md-mailman.stormreply.com, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_061406_277281_46CC7EED 
-X-CRM114-Status: GOOD (  20.45  )
+X-CRM114-CacheID: sfid-20261209_061506_686358_4B75C07E 
+X-CRM114-Status: GOOD (  19.79  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -74,188 +122,47 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Failed probe and driver removal can leave the chained handler and
-INTx domain pointing to freed controller data. Install the handler
-after creating the domain in the host init callback. Remove the
-handler, mappings and domain in the matching deinit callback.
+Hi Maxime,
 
-Tear down the controller on removal before powering off the PHYs.
-In endpoint mode, stop the link and notify the endpoint functions
-before deinitializing the controller.
+On Wed, Dec 9, 2026 at 5:52=E2=80=AFPM Maxime Chevallier
+<maxime.chevallier@bootlin.com> wrote:
+>
+> Hi Alexey,
+>
+> On 12/9/26 12:07, Alexey Charkov wrote:
+> > Close a running interface on shutdown, so that the GMAC stops its
+> > receive DMA before kexec hands its memory to the next kernel. Do it in
+> > the glue driver, as it lacks a .shutdown callback and nothing else on
+> > the platform bus stops the controller: received frames otherwise keep
+> > landing in buffers the old kernel had posted, until the next kernel
+> > probes the GMAC and resets it.
+> >
+> > Don't rely on userspace taking the interface down first, as kexec-tools
+> > does by default but not with --no-ifdown, nor an initramfs loader that
+> > issues the kexec syscalls itself: on an RK3576 board with the link up
+> > and LAN traffic flowing, the next kernel then fails to unpack its
+> > initramfs ("ZSTD-compressed data is corrupt") or oopses later, with
+> > frames sent after the handover found in its memory.
+>
+> I'm wondering if we should generalize that for other platform glues
+> in stmmac, this is generic enough to consider putting that into
+> stmmac_platform.c. Let's leave the other bus types alone, dwmac-motorcomm
+> does its own thing for example, but it's on PCI.
+>
+> sun8i has a shutdown, it would call the new helper + do its own shutdown
+> thing.
+>
+> Can you implement it that way ?
 
-This issue was found by our static analysis tool under development.
+Sure, let me give it a shot. I can only test the Rockchip part though :)
 
-Fixes: 47ff3de911a7 ("PCI: dra7xx: Add TI DRA7xx PCIe driver")
-Fixes: 9a5595ab21a9 ("PCI: dwc: pci-dra7xx: Fix MSI IRQ handling")
-Fixes: 3b868d150efd ("PCI: dra7xx: Make it a kernel module")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
-Changes in v2:
-  - Stop the endpoint link and notify endpoint functions before teardown.
-  - Add Fixes tags for the chained handler and module support.
-
- drivers/pci/controller/dwc/pci-dra7xx.c | 65 +++++++++++++++++--------
- 1 file changed, 44 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/pci/controller/dwc/pci-dra7xx.c b/drivers/pci/controller/dwc/pci-dra7xx.c
-index 1d8eeb013769..383cf122cf99 100644
---- a/drivers/pci/controller/dwc/pci-dra7xx.c
-+++ b/drivers/pci/controller/dwc/pci-dra7xx.c
-@@ -91,6 +91,7 @@ struct dra7xx_pcie {
- 	struct phy		**phy;
- 	struct irq_domain	*irq_domain;
- 	struct clk              *clk;
-+	int			main_irq;
- };
- 
- struct dra7xx_pcie_of_data {
-@@ -176,16 +177,6 @@ static void dra7xx_pcie_enable_interrupts(struct dra7xx_pcie *dra7xx)
- 	dra7xx_pcie_enable_msi_interrupts(dra7xx);
- }
- 
--static int dra7xx_pcie_host_init(struct dw_pcie_rp *pp)
--{
--	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
--	struct dra7xx_pcie *dra7xx = to_dra7xx_pcie(pci);
--
--	dra7xx_pcie_enable_interrupts(dra7xx);
--
--	return 0;
--}
--
- static int dra7xx_pcie_intx_map(struct irq_domain *domain, unsigned int irq,
- 				irq_hw_number_t hwirq)
- {
-@@ -342,7 +333,7 @@ static irqreturn_t dra7xx_pcie_irq_handler(int irq, void *arg)
- 	return IRQ_HANDLED;
- }
- 
--static int dra7xx_pcie_init_irq_domain(struct dw_pcie_rp *pp)
-+static int dra7xx_pcie_host_init(struct dw_pcie_rp *pp)
- {
- 	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
- 	struct device *dev = pci->dev;
-@@ -355,8 +346,6 @@ static int dra7xx_pcie_init_irq_domain(struct dw_pcie_rp *pp)
- 		return -ENODEV;
- 	}
- 
--	irq_set_chained_handler_and_data(pp->irq, dra7xx_pcie_msi_irq_handler,
--					 pp);
- 	dra7xx->irq_domain = irq_domain_create_linear(of_fwnode_handle(pcie_intc_node),
- 						      PCI_NUM_INTX, &intx_domain_ops, pp);
- 	of_node_put(pcie_intc_node);
-@@ -365,11 +354,25 @@ static int dra7xx_pcie_init_irq_domain(struct dw_pcie_rp *pp)
- 		return -ENODEV;
- 	}
- 
-+	irq_set_chained_handler_and_data(pp->irq, dra7xx_pcie_msi_irq_handler, pp);
-+	dra7xx_pcie_enable_interrupts(dra7xx);
- 	return 0;
- }
- 
-+static void dra7xx_pcie_host_deinit(struct dw_pcie_rp *pp)
-+{
-+	struct dra7xx_pcie *dra7xx = to_dra7xx_pcie(to_dw_pcie_from_pp(pp));
-+	unsigned int i;
-+
-+	irq_set_chained_handler_and_data(pp->irq, NULL, NULL);
-+	for (i = 0; i < PCI_NUM_INTX; i++)
-+		irq_dispose_mapping(irq_find_mapping(dra7xx->irq_domain, i));
-+	irq_domain_remove(dra7xx->irq_domain);
-+}
-+
- static const struct dw_pcie_host_ops dra7xx_pcie_host_ops = {
- 	.init = dra7xx_pcie_host_init,
-+	.deinit = dra7xx_pcie_host_deinit,
- };
- 
- static int dra7xx_pcie_ep_init(struct dw_pcie_ep *ep)
-@@ -490,10 +493,6 @@ static int dra7xx_add_pcie_port(struct dra7xx_pcie *dra7xx,
- 	/* MSI IRQ is muxed */
- 	pp->msi_irq[0] = -ENODEV;
- 
--	ret = dra7xx_pcie_init_irq_domain(pp);
--	if (ret < 0)
--		return ret;
--
- 	pci->dbi_base = devm_platform_ioremap_resource_byname(pdev, "rc_dbics");
- 	if (IS_ERR(pci->dbi_base))
- 		return PTR_ERR(pci->dbi_base);
-@@ -671,6 +670,19 @@ static int dra7xx_pcie_configure_two_lane(struct device *dev,
- 	return 0;
- }
- 
-+static void dra7xx_pcie_deinit(struct dra7xx_pcie *dra7xx)
-+{
-+	struct dw_pcie *pci = dra7xx->pci;
-+
-+	if (pci->mode == DW_PCIE_RC_TYPE) {
-+		dw_pcie_host_deinit(&pci->pp);
-+	} else {
-+		dw_pcie_stop_link(pci);
-+		pci_epc_deinit_notify(pci->ep.epc);
-+		dw_pcie_ep_deinit(&pci->ep);
-+	}
-+}
-+
- static int dra7xx_pcie_probe(struct platform_device *pdev)
- {
- 	u32 reg;
-@@ -814,6 +826,7 @@ static int dra7xx_pcie_probe(struct platform_device *pdev)
- 		dev_err(dev, "INVALID device type %d\n", mode);
- 	}
- 	dra7xx->pci->mode = mode;
-+	dra7xx->main_irq = irq;
- 
- 	ret = devm_request_threaded_irq(dev, irq, NULL, dra7xx_pcie_irq_handler,
- 					IRQF_SHARED | IRQF_ONESHOT,
-@@ -826,10 +839,7 @@ static int dra7xx_pcie_probe(struct platform_device *pdev)
- 	return 0;
- 
- err_deinit:
--	if (dra7xx->pci->mode == DW_PCIE_RC_TYPE)
--		dw_pcie_host_deinit(&dra7xx->pci->pp);
--	else
--		dw_pcie_ep_deinit(&dra7xx->pci->ep);
-+	dra7xx_pcie_deinit(dra7xx);
- 
- err_gpio:
- err_get_sync:
-@@ -840,6 +850,18 @@ static int dra7xx_pcie_probe(struct platform_device *pdev)
- 	return ret;
- }
- 
-+static void dra7xx_pcie_remove(struct platform_device *pdev)
-+{
-+	struct dra7xx_pcie *dra7xx = platform_get_drvdata(pdev);
-+	struct device *dev = &pdev->dev;
-+
-+	devm_free_irq(dev, dra7xx->main_irq, dra7xx);
-+	dra7xx_pcie_deinit(dra7xx);
-+	pm_runtime_put_sync(dev);
-+	pm_runtime_disable(dev);
-+	dra7xx_pcie_disable_phy(dra7xx);
-+}
-+
- static int dra7xx_pcie_suspend(struct device *dev)
- {
- 	struct dra7xx_pcie *dra7xx = dev_get_drvdata(dev);
-@@ -923,6 +945,7 @@ static const struct dev_pm_ops dra7xx_pcie_pm_ops = {
- 
- static struct platform_driver dra7xx_pcie_driver = {
- 	.probe = dra7xx_pcie_probe,
-+	.remove = dra7xx_pcie_remove,
- 	.driver = {
- 		.name	= "dra7-pcie",
- 		.of_match_table = of_dra7xx_pcie_match,
-
-base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+Best regards,
+Alexey
 
