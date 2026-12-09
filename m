@@ -2,89 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 608E8606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 06:03:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31AA606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 06:07:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MeZWNR7D;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fDwdfXdr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=5Gd/BeIf;
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=OdWpYAH3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
+	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cY/evqMf9U7gDOXtmfx49m9A8OCS3bxISqbnScarhaQ=; b=MeZWNR7DWqBk8HX+m0c3k7GGsK
-	icDvlWYWuziZR94rxZTuo70TfsQYwgiS5D5koWozKHLowH/gmf170BkW6YWxXd6oniGrHkiTjsOiA
-	EjcqlpRiAhgRNwKfD7j12XmnGJqQFWSyV3S8ZWAyVlmplNGFCK3z7hYHBNZdbW1fnetsFvKwW5wMb
-	nyoZoUZigge2Q+KJR9uAG2E5fzsVkw6m31VxkvbXYu9nlj3/FzfvMg7c7gaCAcTZ9PhHro9guPRu2
-	b6QlbfFsALaofZubQUyPxOVEn6NJXPT0dhY8qtKn3ENllP+Wjw9FgA/7Ssy5CLl5aHrwTvrNIv/2I
-	sdiwMW2w==;
+	bh=rlSAQRF1I9iyRwAtQxaEP+xiRj9gFZXv/aDmQfa3uDY=; b=5Gd/BeIfsbosHkr401oNqtDtWz
+	dyWETkL2l10z6ipXnAMUUd/ttCfTyqDz24zEhl1H2TcGPFatraUSEmTSq0qe0B2vfMbj2gg+L3gAv
+	zjH/YaETKoqzbElVNlu2R9ME7KqXBd17fWjs3TxCl1OjMk0cDs/9Jfvz3NedR0MHrfG21bDZKOUGz
+	crTyZ8ZyDpHSeE/3OeAN1Hv9XE2mNlEUSOooHpSaUoKrqUoeTwKb3Px/kIwrgJ+XSAFTvvc1UtqLz
+	VxLJudN0KsGoSlkGg0Zl1HaTt51HJNzxiu2DEa4WLcEWBrXkISmZ1dU7QKpkV+XsV5njmghg0D0Zj
+	DS0wnvnQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbAmK-0000000AvE3-32v0;
-	Wed, 09 Dec 2026 06:03:48 +0000
-Received: from mgamail.intel.com ([198.175.65.11])
+	id 1xbAq4-0000000AvR7-1kOx;
+	Wed, 09 Dec 2026 06:07:40 +0000
+Received: from pi.codeconstruct.com.au ([203.29.241.158] helo=codeconstruct.com.au)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbAmI-0000000AvDf-1KwP;
-	Wed, 09 Dec 2026 06:03:47 +0000
+	id 1xbApo-0000000AvPi-3rgE
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 09 Dec 2026 06:07:39 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796796227; x=1828332227;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=cY/evqMf9U7gDOXtmfx49m9A8OCS3bxISqbnScarhaQ=;
-  b=fDwdfXdr7gZRoMA3GSshMGXdxZ/RBu/V6ssRpEAEQwh/WCQgW4CYD8R2
-   OU83ObDluV5kmykjmLIdzVq2mWNvwUdVpgG5dYyEZyDKys2Bq4qzwFAtC
-   jK5cAPdIrlCP9Rvz2yhLaedLK+wVEK5T63TkDoeP0H1hM5x0cYg9jddSF
-   Db5/ZeifKhRxGpserSK0Yk2ithhb9UT0iXv6/5GeX2BcFN6lYbuTqJBvU
-   Zpf64VsOPAIqZe8r9asCOw4TtKivVJrMF/BI2Ma7YNFbCABNBEVbxpV7f
-   ZgMLtt/7PJ0DVTmZm8duiFDhyu9Z+M/fE67pygMH2pDownCZ2cpiwjcSv
-   A==;
-X-CSE-ConnectionGUID: MelUcU6qTSaTazrBW496hA==
-X-CSE-MsgGUID: MtqF+PSeR4yuQejSENOQpQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5663249"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5663249"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 22:03:46 -0800
-X-CSE-ConnectionGUID: WAAMz7LnRBG/g7U1yXxiYQ==
-X-CSE-MsgGUID: 4lFLkoxLQrqwcnDt1f53aA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15781631"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa010.fm.intel.com with ESMTP; 08 Dec 2026 22:03:42 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 476B599; Wed, 09 Dec 2026 07:03:41 +0100 (CET)
-Date: Wed, 9 Dec 2026 07:03:41 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Chunfeng Yun <chunfeng.yun@mediatek.com>
-Cc: Mika Westerberg <westeri@kernel.org>,
-	Andreas Noever <andreas.noever@gmail.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Sven Peter <sven@kernel.org>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH v4 04/14] thunderbolt: Encapsulate router device type
- checks in switch.c
-Message-ID: <20261209060341.GA210128@black.igk.intel.com>
-References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
- <20261205083342.4009278-5-chunfeng.yun@mediatek.com>
+	d=codeconstruct.com.au; s=2022a; t=1796796434;
+	bh=rlSAQRF1I9iyRwAtQxaEP+xiRj9gFZXv/aDmQfa3uDY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=OdWpYAH3WEGaMoMvG9cwQ1PoBrma5ob+YWrndJDqANeJgh3j+00+HGeGbta8Zp92T
+	 /HUSr7yZfVR11dQSvOiWdZlkbBM3QXcMY9qBMfgDD1kaStMGbOo5Xf+foCleHd/Uqo
+	 kz3zQRPQCTzOAPAIk3V6o4yEv/HbEkblTjvzY8xMlaQsIkGESAVowQhGd+gdobHSSq
+	 ox6R4nzBJhhcUge95frzOR4vlWEAvzmW6s70KPMk6EfouORJ3EEe8nHynW8dxiror2
+	 Qy1zMXj5gPfQBjnZl8Wsg0z4IsYKGZvoHutjDqfuEMOHx/iwXLzm573IV8xpPYUnLe
+	 6tYeuBV7feDoA==
+Received: from [192.168.68.117] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id B9F876151A;
+	Wed,  9 Dec 2026 14:07:13 +0800 (AWST)
+Message-ID: <9fe2ff47493be9b2f15f3d9f1bd8e6afb116d58e.camel@codeconstruct.com.au>
+Subject: Re: [PATCH v3 0/4] ARM: dts: aspeed: bletchley: Cleanups and second
+ source devices
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: Cosmo Chou <chou.cosmo@gmail.com>, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, joel@jms.id.au
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
+	cosmo.chou@quantatw.com
+Date: Wed, 09 Dec 2026 16:37:12 +1030
+In-Reply-To: <20260930111813.52396-1-chou.cosmo@gmail.com>
+References: <20260930111813.52396-1-chou.cosmo@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261205083342.4009278-5-chunfeng.yun@mediatek.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_220346_428657_E7949048 
-X-CRM114-Status: GOOD (  28.60  )
-X-Spam-Score: -5.0 (-----)
+X-CRM114-CacheID: sfid-20261208_220725_164923_9E6497F9 
+X-CRM114-Status: UNSURE (   8.53  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,174 +74,43 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+On Wed, 2026-09-30 at 19:18 +0800, Cosmo Chou wrote:
+> This series resolves dt-check-style warnings, sorts I2C nodes,
+> and adds second-source RTC/LED support for the Bletchley.
+>=20
+> Changes in v3:
+> - memory@80000000: keep "device_type" first, per dts-coding-style.rst.
+> - Link to v2: https://lore.kernel.org/all/20260729114312.3947300-1-chou.c=
+osmo@gmail.com/
+>=20
+> Changes in v2:
+> - Added patches to sort I2C nodes and fix DTS coding style issues.
+> - Carried over the second-source RTC and LED patches from v1.
+> - Link to v1: https://lore.kernel.org/all/20260714120816.1504058-1-chou.c=
+osmo@gmail.com/
+>=20
+> Cosmo Chou (4):
+> =C2=A0 ARM: dts: aspeed: bletchley: Sort i2c device nodes by address
+> =C2=A0 ARM: dts: aspeed: bletchley: Fix style warnings
+> =C2=A0 ARM: dts: aspeed: bletchley: Add second source PCA9532 LED control=
+lers
+> =C2=A0 ARM: dts: aspeed: bletchley: Add second source ISL1208 RTC
+>=20
+> =C2=A0.../aspeed/aspeed-bmc-facebook-bletchley.dts=C2=A0 | 1315 +++++++++=
+++------
+> =C2=A01 file changed, 902 insertions(+), 413 deletions(-)
 
-On Sat, Dec 05, 2026 at 04:33:29PM +0800, Chunfeng Yun wrote:
-> Currently, tb_is_switch() and tb_to_switch() are inline functions in
-> tb.h that directly inspect dev->type == &tb_switch_type. In addition,
-> pci.c has an open-coded child router lookup in
-> icl_nhi_is_device_connected() that calls tb_is_switch().
-> 
-> This directly exposes the internal struct device_type tb_switch_type to
-> outside files. In preparation for modularizing PCIe NHI and ICM support
-> into a separate module, this would require exporting the internal
-> tb_switch_type structure to avoid modpost undefined symbol errors.
-> 
-> Encapsulate router type inspection entirely within switch.c:
-> - Move tb_to_switch() out-of-line into switch.c.
-> - Move the child router check from pci.c to switch.c as
->   tb_switch_has_children().
-> 
-> Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
+I've applied these after resolving some minor conflicts from other patches.
 
-This is great stuff. Few minor comments below.
+Please check.
 
-> ---
-> new patch
-> ---
->  drivers/thunderbolt/pci.c    | 17 +----------------
->  drivers/thunderbolt/switch.c | 33 +++++++++++++++++++++++++++++++++
->  drivers/thunderbolt/tb.h     |  9 ++-------
->  3 files changed, 36 insertions(+), 23 deletions(-)
-> 
-> diff --git a/drivers/thunderbolt/pci.c b/drivers/thunderbolt/pci.c
-> index 11543bcb5634..c1f9ed93c364 100644
-> --- a/drivers/thunderbolt/pci.c
-> +++ b/drivers/thunderbolt/pci.c
-> @@ -324,21 +324,6 @@ static const struct tb_nhi_ops pci_nhi_default_ops = {
->  
->  #define ICL_LC_MAILBOX_TIMEOUT	500 /* ms */
->  
-> -static int check_for_device(struct device *dev, void *data)
-> -{
-> -	return tb_is_switch(dev);
-> -}
-> -
-> -static bool icl_nhi_is_device_connected(struct tb_nhi *nhi)
-> -{
-> -	struct tb *tb = dev_get_drvdata(nhi->dev);
-> -	int ret;
-> -
-> -	ret = device_for_each_child(&tb->root_switch->dev, NULL,
-> -				    check_for_device);
-> -	return ret > 0;
-> -}
-> -
->  static int icl_nhi_force_power(struct tb_nhi *nhi, bool power)
->  {
->  	struct pci_dev *pdev = to_pci_dev(nhi->dev);
-> @@ -435,7 +420,7 @@ static int icl_nhi_suspend(struct tb_nhi *nhi)
->  	struct tb *tb = dev_get_drvdata(nhi->dev);
->  	int ret;
->  
-> -	if (icl_nhi_is_device_connected(nhi))
-> +	if (tb_switch_has_children(tb->root_switch))
->  		return 0;
->  
->  	if (tb_switch_is_icm(tb->root_switch)) {
-> diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
-> index d22d8db8f890..0388c20c574a 100644
-> --- a/drivers/thunderbolt/switch.c
-> +++ b/drivers/thunderbolt/switch.c
-> @@ -2397,6 +2397,20 @@ const struct device_type tb_switch_type = {
->  	.pm = &tb_switch_pm_ops,
->  };
->  
-> +/**
-> + * tb_to_switch() - Return a router pointer from a device
-> + * @dev: Device to check
-> + *
-> + * Return: Pointer to &struct tb_switch if @dev is a router, %NULL otherwise.
-> + */
-> +struct tb_switch *tb_to_switch(const struct device *dev)
-
-This should be without const because we return non-const pointer.
-
-> +{
-> +	if (tb_is_switch(dev))
-> +		return container_of(dev, struct tb_switch, dev);
-> +
-
-Drop the empty line as it was originally.
-
-> +	return NULL;
-> +}
-> +
->  static int tb_switch_get_generation(struct tb_switch *sw)
->  {
->  	if (tb_switch_is_usb4(sw))
-> @@ -3904,6 +3918,25 @@ struct tb_port *tb_switch_find_port(struct tb_switch *sw,
->  	return NULL;
->  }
->  
-> +static int check_for_device(struct device *dev, void *data)
-> +{
-> +	return tb_is_switch(dev);
-
-Should we also count for XDomains, does that matter?
-
-> +}
-> +
-> +/**
-> + * tb_switch_has_children() - Check if router has any child routers connected
-> + * @sw: Router to check
-> + *
-> + * Return: %true if there is at least one child router connected to @sw.
-> + */
-> +bool tb_switch_has_children(struct tb_switch *sw)
-> +{
-> +	int ret;
-> +
-> +	ret = device_for_each_child(&sw->dev, NULL, check_for_device);
-> +	return ret > 0;
-
-You can get rid of ret:
-
-	return device_for_each_child(&sw->dev, NULL, check_for_device) > 0;
-
-> +}
-> +
->  /*
->   * Can be used for read/write a specified PCIe bridge for any Thunderbolt 3
->   * device. For now used only for Titan Ridge.
-> diff --git a/drivers/thunderbolt/tb.h b/drivers/thunderbolt/tb.h
-> index e86845762e22..9158b8f3580f 100644
-> --- a/drivers/thunderbolt/tb.h
-> +++ b/drivers/thunderbolt/tb.h
-> @@ -862,10 +862,12 @@ int tb_switch_wait_for_bit(struct tb_switch *sw, u32 offset, u32 bit,
->  void tb_sw_set_unplugged(struct tb_switch *sw);
->  struct tb_port *tb_switch_find_port(struct tb_switch *sw,
->  				    enum tb_port_type type);
-> +bool tb_switch_has_children(struct tb_switch *sw);
->  struct tb_switch *tb_switch_find_by_link_depth(struct tb *tb, u8 link,
->  					       u8 depth);
->  struct tb_switch *tb_switch_find_by_uuid(struct tb *tb, const uuid_t *uuid);
->  struct tb_switch *tb_switch_find_by_route(struct tb *tb, u64 route);
-> +struct tb_switch *tb_to_switch(const struct device *dev);
->  
->  /**
->   * tb_switch_for_each_port() - Iterate over each switch port
-> @@ -895,13 +897,6 @@ static inline bool tb_is_switch(const struct device *dev)
->  	return dev->type == &tb_switch_type;
->  }
->  
-> -static inline struct tb_switch *tb_to_switch(const struct device *dev)
-> -{
-> -	if (tb_is_switch(dev))
-> -		return container_of(dev, struct tb_switch, dev);
-> -	return NULL;
-> -}
-> -
->  static inline struct tb_switch *tb_switch_parent(struct tb_switch *sw)
->  {
->  	return tb_to_switch(sw->dev.parent);
-> -- 
-> 2.45.2
+Andrew
 
