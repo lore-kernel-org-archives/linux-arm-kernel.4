@@ -2,81 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2052606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 15:30:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBE92606A33E
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 15:31:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rgSZVbtW;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=CK6/C7Lg;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Pul+z9Yg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1eZKqL4J;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dCOdHzkw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Z/9fJUsF13lN4dYVHBPEha2o6YyA9PJSr3g3SaWI5+g=; b=rgSZVbtWbTdUJ11UQhdh1+5lEF
-	RgQOvNBMxdNcmCoPq1rH2GlZqipoCyw3JFvaumCjP9MI0KCIdAqjjQ8Bidx1fHcy42fEO0yVlHmDT
-	o4lDqi+tH9Pfovcwx1iXkiTMn0IR/19Cp/if8vFjpWM0h8kFZQ88k+OQ6t+KDhxJeznOUtzxTYKmR
-	FhxSsVymrwIR8nNfFoxRG8ODE2948e48uRqQ/0yJI5lTRgf3p52Jp7qw8xrWZ10XH7bzWf2zv7FQx
-	vktPSvKFG8YxbkOB8LSAEejs1vTjXg6Fsxe38180IfvYxU2Q3pLM7zb3IyMZ4ZZOzoZ5CcXFEmLpb
-	UPErxmiw==;
+	bh=bhMrGuHHN9OwpqIr8fwfn4sLOZlJD5pcXSu9tv86rug=; b=1eZKqL4JpcVE+3g22b7+27WyJB
+	Gh2ncZ5skYSwnul57WQeZtJq+on9CdX+5l52DYsignrPHDcnELDE+zDTxZnacBaK290XqKDuOn+ky
+	d8Rve9pJalY99pHXhNQKqhk8NbLDH+jlxIlpkZoV2fFmnt8KRRk7kOK4mESwgHQSwZpfrfRBBWv8+
+	L/HB2jh2Q/Pg05zokq7kLqmcjwUnjrNPLoyCjI1Pig1y0doUPmHAKx2ux/lbrYLZ5+0chNtVhm/Vp
+	JN7YOhQN1aU4ZXPFOpmXYEDPiO2AktY57eCrC9xgpvApF965rFZZpkZ+GjQbG6ZMq4+WnBCO+WQCS
+	YEgD7y0A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbJck-0000000CRfG-3z4S;
-	Wed, 09 Dec 2026 15:30:30 +0000
-Received: from galois.linutronix.de ([2a0a:51c0:0:12e:550::1])
+	id 1xbJdo-0000000CRt9-2GMI;
+	Wed, 09 Dec 2026 15:31:36 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbJci-0000000CReb-03lr
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 15:30:29 +0000
-Date: Wed, 9 Dec 2026 16:30:22 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796830224;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Z/9fJUsF13lN4dYVHBPEha2o6YyA9PJSr3g3SaWI5+g=;
-	b=CK6/C7LgQLLO9yckZq0wOdF8BxIzlAUlshNIss2qeBQrNtS7uQQ1W1jei2ftwWeieLWmCS
-	dx+nq5fS6vZngpfQLTK8eheoYHPKvi4T92zZMtD7sxPaDCwQbQfPHccxa7ty3jlaRcuOkV
-	8+E1nSGyYFfRDsYjh1G92iJBz6sbd/TXRNCm5UqS+yihtnbHQCk40A4uz3Nowb3kvH7zKe
-	QnIXv5BysORUeVh4Kx18ZlLPPnDgOh1SA41dFtM+7WqjoYD+KI6XJzPFKiUKDsNIQtWoHz
-	mMSrUkh+NhtkJXdQxOC47F4bwsmBXlUlgpLabMLRHs1gMJoVlPOu+MO67HIi/Q==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796830224;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Z/9fJUsF13lN4dYVHBPEha2o6YyA9PJSr3g3SaWI5+g=;
-	b=Pul+z9YgmN4USWeJuNi7aXelCWQW+k/jaKhW02eUGk+Zcy/kkUGGHgEPgnEhWHaG2f86TR
-	mneGw+yBZ5Q8bRBw==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Lee Jones <lee@kernel.org>, mfd@lists.linux.dev,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Denis Carikli <denis@eukrea.com>,
-	Markus Schneider-Pargmann <msp@baylibre.com>,
-	Juergen Borleis <jbe@pengutronix.de>, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
-Subject: Re: [PATCH] mfd: fsl-imx25-tsadc: use raw spinlock for regmap
-Message-ID: <20261209153022.aPLWU5wN@linutronix.de>
-References: <20261209114750.283399-1-shanshanzhang711@gmail.com>
+	id 1xbJdm-0000000CRrx-3io1;
+	Wed, 09 Dec 2026 15:31:34 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 783324569D;
+	Wed,  9 Dec 2026 15:31:34 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796830294;
+	b=haVguqxTULnd61R2WSrX5iDSwIEioqM4N+NdZ5iCdQS2XkrC1T2vq1TFUSGuGqYGEnTt
+	 GYShaTnnpld4hCz82LnbZn2CfRTeuyCKzU/NXUh+sVhfiuwuYdwb2N4rvoX8DLOyLlQIS
+	 wQ7drxBzTMtjMUcMVupeyhDr2wZvs8EFLS3sgtz1l+ruYqD2dE3Bp+gXLTK991ZlvwpPk
+	 j+7JMeLR0sp/kg4iuymlE6RH4YRT/RjsmO+0U1vvv0KMbdzsuZROBfCQxI10fzUAHko/i
+	 jZ2HK7bnAQQaCx7f6cRv10P7+fozTdNeaGCNDXRj7R/ZN2lJmWS6c4jza7wpTb981/Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796830294;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bhMrGuHHN9OwpqIr8fwfn4sLOZlJD5pcXSu9tv86rug=;
+	b=kjb/CS9KSu+cnnUeb26WFk7JKbuHg0Fo3kzx1S3DdqqR/ltUabTF9AtEu9gk/NJ1eNGd
+	 QqMNV7Dr+wcZGPr4bN1AgOS0FLkgix/rfAslJWKZIM+GyVE1wYWUgYzidq9k5KJZJlDjO
+	 ZzgNBqUMc59tOWL3RkoX9G73hJqKDETGWjF6qUf+oqDjR9/zdL8ZSJcUg8LX61OZKpeR3
+	 COqZyb7rUtvqskHEa+CsD/XLY1aPB/JuxhA9XzU7uXXjodgl+7tRyZIEXbVGGDr1Oluus
+	 3I4i70SZN480jKwZYAKgXe/Kwa/FtcIVtXR5iBK0r7Omwb5t8asyeCMOuMsEdQlAz0Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A9ABC1F00A2B;
+	Wed,  9 Dec 2026 15:31:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796830294;
+	bh=bhMrGuHHN9OwpqIr8fwfn4sLOZlJD5pcXSu9tv86rug=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=dCOdHzkwKSgQRvkHEZzE1ivxC5E68a0mmEU5tiZWQuWaFn6tghrBQL1/SrE/HkbCz
+	 /n2e3HmcCy3GKkTwLZM5MOzIQ81gpgq3CIahkKPjthl+DLNyQ0nyXdCb4hsdvxMU9Y
+	 xQd7vNLW0gB3Dr03nrkOykNu77TfUPbdBTWtXeM/xt2rNukQb/5y9ZE0idoUmFx3Am
+	 yZPhb4v9IpL5FkOKLDA+KWQwmX4DJmRl8krofRDzYlpwAd3WFXEzAL9HoGTTicyHHF
+	 qQW7LpD73oHYgtyAf4oH4SKFE12jE4Gd1kXuYIW2RCbT+Ou1EHVk2vtdz+Hzddd8e/
+	 Op2xCSFWsUnCw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 35FE651A02;
+	Wed,  9 Dec 2026 15:31:33 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Date: Wed, 09 Dec 2026 15:31:31 +0000
+Subject: [PATCH net v2 2/3] net: ethernet: mtk_eth_soc: do not unmap
+ completed PDMA TX buffers twice
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261209114750.283399-1-shanshanzhang711@gmail.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_073028_191193_5DD4712B 
-X-CRM114-Status: UNSURE (   6.95  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -4.4 (----)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-mt7620-pdma-net-20261208-v2-2-be0ed4f7627d@gmail.com>
+References: <20261209-mt7620-pdma-net-20261208-v2-0-be0ed4f7627d@gmail.com>
+In-Reply-To: <20261209-mt7620-pdma-net-20261208-v2-0-be0ed4f7627d@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Stefan Roese <sr@denx.de>, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Ho Jie Feng <hjf3108@gmail.com>, Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796830291; l=1734;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=XSt9rtMOijMW/KNgqOfuYpUci/3bTEv/GkDlGoJWR+E=;
+ b=ecg+xClxJzFrN7NvbFGkR+Ys2DMmel/sn8i9RQBuoGEwQlcsYIRQps02GzUOUcG4RO2LZo5RA
+ 8xTRXt/X3ogBmh3KpiVq2ufryNQhE3Hsn0XosOPNJr1wq/s+IIp5ZnI
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -86,32 +113,62 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: dormancygrace@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-09 19:47:50 [+0800], ShanShanZhang wrote:
-> mx25_tsadc_irq_handler() is installed as a chained interrupt handler
-> with irq_set_chained_handler_and_data(). Chained handlers run in
-> hardirq context. The handler reads interrupt status through regmap.
-> 
-> The driver uses MMIO regmap, whose bus is marked fast_io. Regmap
-> implements fast_io with spinlock_t by default. On PREEMPT_RT,
-> spinlock_t is sleeping, so regmap_read() can sleep in this atomic
-> context.
-> 
-> Set .use_raw_spinlock so regmap uses a raw spinlock. The protected
-> accesses are MMIO register reads and are atomic-safe. Behavior is
-> unchanged without PREEMPT_RT.
-> 
-> Fixes: e2fccf5c1515 ("mfd: fsl-imx25-tsadc: Register touchscreen ADC driver")
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+On PDMA, mtk_tx_unmap() decides what to unmap from the lengths stored
+in the tx_buf, but only clears the flags and the data pointer when it
+is done. A buffer that has been completed by mtk_poll_tx_pdma() keeps
+its stale address and length until the slot is reused.
 
-Sebastian
+mtk_tx_clean() walks the whole ring when the interface is closed or
+the hardware is reset, and unmaps every such buffer a second time.
+
+Clear the lengths once the buffers have been unmapped.
+
+The lengths only exist with CONFIG_NEED_DMA_MAP_STATE, so this is
+limited to configurations that keep DMA unmap state. Found by code
+inspection; not reproduced on hardware.
+
+Fixes: 296c9120752b ("net: ethernet: mediatek: Add MT7628/88 SoC support")
+Reviewed-by: Ho Jie Feng <hjf3108@gmail.com>
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+---
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+index b857bc437a06..3a8a2bfd3552 100644
+--- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
++++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+@@ -1432,6 +1432,7 @@ static void mtk_tx_unmap(struct mtk_eth *eth, struct mtk_tx_buf *tx_buf,
+ 			else
+ 				dma_unmap_page(eth->dma_dev, addr, len,
+ 					       DMA_TO_DEVICE);
++			dma_unmap_len_set(tx_buf, dma_len0, 0);
+ 		}
+ 
+ 		if (dma_unmap_len(tx_buf, dma_len1)) {
+@@ -1439,6 +1440,7 @@ static void mtk_tx_unmap(struct mtk_eth *eth, struct mtk_tx_buf *tx_buf,
+ 				       dma_unmap_addr(tx_buf, dma_addr1),
+ 				       dma_unmap_len(tx_buf, dma_len1),
+ 				       DMA_TO_DEVICE);
++			dma_unmap_len_set(tx_buf, dma_len1, 0);
+ 		}
+ 	}
+ 
+
+-- 
+2.53.0
+
+
 
