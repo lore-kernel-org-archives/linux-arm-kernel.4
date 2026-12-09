@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746F1606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 07:38:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D7FF606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 07:38:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0y23fn5E;
-	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=DhvJd2fF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nNlOIqF3;
+	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=LAK1jiem
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Cc:To:
@@ -14,51 +14,51 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Subject:Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YeHXp6C1Mh1aUtoseP9/LNsPbofai88f1pR2aNpm9DE=; b=0y23fn5EVQAwWdI0QwOU7QhEhs
-	XtMrr46nt+JvcLNr96oPdvIpZsWcIiR8ZHKDqd2/JMQ7lYo0SUFyCf33HCskoWdTgppRXcegyMa44
-	YD6izWrgqBJyBaS/ilmtrYBqFAagTWaVQim/o4R863xRikSxRVMGb/3/3ibbIADZCwfu1WXqN4b4w
-	bWNQgPc6s4Y0LxNt/vnWim0nR579p+8vYAaVYufzzYN+0eiyPKAf5cYeDKVr0ycOr8dc5TJ/Wjmea
-	DSHULzimE5H5+Li6la4T49riYmlYJBtPw6KS9mUlkhXVAC3X9xBzQhTfubijDyomqssNEVRIA3ATz
-	JFSy/mrA==;
+	bh=tHOf3MYMMsJGjzIO9LEya5VAZHOZbWqlRnJ9FszXpAo=; b=nNlOIqF36HA7aPz8VDPBqrmCsG
+	4RuMMPZhQQvRXJ6CZEXEuzxKmohVBLCWGt51K2qwQdo6hiQ1Ivknjco13Tuypfi0hCIay3g5a2Wol
+	7Af6e4L0TNWnSoTgeYD7UbwSVi4L5Yzv9/6tm8EAkxDidthWum9X2S6aX940RmKGARAG/X9xfcfB9
+	Lg4Ywb+1cyfvACrOtfbZqX3KPhzLHbkNGbcgHoHnSEB/YR1VPAboK3haSulBIluzIXTrJllEA/ZoD
+	oYvTQs4ESuciJp4R2rsDHcEw4kV33q/toJri1wJgYU1q2+fBFfGnZyW1F6XBTNFXDKwzkjVv6UNnO
+	j/Y3aNzA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbCFB-0000000B6aw-07X3;
-	Wed, 09 Dec 2026 07:37:41 +0000
-Received: from mail-swedencentralazon11013032.outbound.protection.outlook.com ([52.101.83.32] helo=GVXPR05CU001.outbound.protection.outlook.com)
+	id 1xbCFA-0000000B6Zx-2LpQ;
+	Wed, 09 Dec 2026 07:37:40 +0000
+Received: from mail-swedencentralazon11013020.outbound.protection.outlook.com ([52.101.83.20] helo=GVXPR05CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbCCB-0000000B5SF-0OrK
+	id 1xbCCA-0000000B5TU-3Nry
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 07:34:39 +0000
+	Wed, 09 Dec 2026 07:34:38 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hbYlQ5VZAdQcqd9WSRbuDmlutdacBLB0Mp4BEjC+kq5XnI5Eueq9Yj2t3uaGR2mKEUT3rbKCoWoXmIXtOFWW2eeei6392kwN1Wes/T6l5CKjlp1F4S9uMmiM33ENKn5AGR3yEZt5hv1zyRgqs9Qb52I4Gg0jMXR4nIkftLwAaUhbZGrQEUJ4VoMAuISUtPCVO4DrI3FHGn0qVkmA+8ktIJpnsoZMOlt1BW2NgMKhLIrRxn2a7Eka7hqN8XiK1K0QgIkkoFCna+inODon3qzMac9cNpIE/sbcpTUbbPB7cYOtcC/hNAiqMY7bNKHNs/w46mceZTLe4EHeYWB5R3aGzA==
+ b=EGURzFLANbzV0JcrEIai0KrjuHEf4DGIEil3MVWnR1fB5oZLrL42dOvc//eOrWq19a8LcH8RuuYgfOjtsJ3HMDwyv6jPmVMAkA583jqpKfQ/CbyY9/wWV0XrrIqk0dUexDB6jCb0i5GlBbQR0znhE9lYOkW8Y2O6iQtPNT1ZN2FshYZIMmT7tZCuGUFQ7XXc7Q1T7ps9FPaOQB5PNxy5qu/+XSpO06VEc4va7TZfkXI0t1MPUdhIXiwzXLGFTGkBzD11Pem5c4XoMWWj0wID6ClTwDah9zM9gJgFuX5Aps5qCilKrAfnP5/X2cWPImIyYyBvw9mbfL8pO6EqSStswQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YeHXp6C1Mh1aUtoseP9/LNsPbofai88f1pR2aNpm9DE=;
- b=psBEjEPbHxk4SdIA6gAXQu4GwBH1gS5NgCYpYzLcY7+t4AsEd1TUbY4HgqMfig2VulppgDM0Dk16IZkDmdTvdHjpqWbL4BScHqMYjhR/IuwCNtpuKc9UIxQCzOmJIXGfCMsslkmO40bMS/DwkmNlGjo6cfcwGeB45iKBqbPq0pBWu8wX0dnVDBQhgl9P+ft+5WozCXAuSH6XBbfMhlLlEL4IZFpz8QXfhj4HV91PUqdZhYmR+swo6Kz6LU+eRz16HlEzLGNVhu9q760FgyB/5SahaOu6Pi8HpG6ohwuK/aoOHDhuDo6nGtS7PLj/McRH/upVauWZ55K1+kWe8oV4kg==
+ bh=tHOf3MYMMsJGjzIO9LEya5VAZHOZbWqlRnJ9FszXpAo=;
+ b=P4k/XdH6fXDxmQAgttp7+0qCDy2N/UGjw++obrW9RW0DAkBK0SPDkZH/OaropKYXAN8FdKyCq+A1DH8dZOKefRL+BRhAWVxQ3SzqwpWOZnJ1/Lpzi/ROqDh/p3gr+4Mq83OY6IgJ9T+qAr58hqnF+fB2bJnryL7m05nVVjtIv5EqrNf/NI6xLQuLUaIztZtWBkrjupKzSVCtqukWcmloMcFld+frDQb7JjOfB9nvzyKRJQJVF/JDvkHGSb1hn6aGYRWXPri77QCKJFKnsDcqUCAE8tLg/uM9fZT5ZWcgbLBqv0unLheexGiUdZNstySv17hI1+I60zF3Xd8WlsrvoQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=axis.com; dmarc=pass action=none header.from=axis.com;
  dkim=pass header.d=axis.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=YeHXp6C1Mh1aUtoseP9/LNsPbofai88f1pR2aNpm9DE=;
- b=DhvJd2fFKAXAVdpV0zHHvzvoeuVpeWOdFOHMOyFD8GOCrTGCWoqNM0X3IQXxuUVqYxNfs/5af2ptzOhhHUHVbGiscUhGc6zqnzhz1gDwlx6f3f8P5Ud2DYZnXEBF+X2SxZ/hNMuQp+MYJG0w32XAgg4TeSlFxMFjcfVi1eR2xnA=
+ bh=tHOf3MYMMsJGjzIO9LEya5VAZHOZbWqlRnJ9FszXpAo=;
+ b=LAK1jiemfE/tKRGtaO1/qeuTlyxbcI0fbpqebyqFUiq/4XD5ky/gEGWFARTdekvbPEZxTc0zsJVJL8TO8hGUU8t3sI6b0fqPykCqpdvno6oKafVD/yS28pzVm2rLbciQAuymsL+t346OZrA6uJIj+7jF/40n/tWdm+fV46PzCgc=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=axis.com;
 Received: from PR3PR02MB6107.eurprd02.prod.outlook.com (2603:10a6:102:69::13)
- by DU4PR02MB11454.eurprd02.prod.outlook.com with HTTP via P2P; Wed, 9 Dec
- 2026 07:34:28 +0000
+ by OSMPR02MB11193.eurprd02.prod.outlook.com with HTTP via P2P; Wed, 9 Dec
+ 2026 07:34:29 +0000
 Received: from PR3PR02MB6107.eurprd02.prod.outlook.com
  ([fe80::d5ff:af3e:123b:3865]) by PR3PR02MB6107.eurprd02.prod.outlook.com
  ([fe80::d5ff:af3e:123b:3865%2]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 07:34:27 +0000
+ 07:34:29 +0000
 From: Henrik Grimler <henrik.grimler@axis.com>
-Date: Wed, 09 Dec 2026 08:33:10 +0100
-Subject: [PATCH v2 07/22] ARM: dts: samsung: exynos3250-pinctrl: sort all
- nodes alphabetically
+Date: Wed, 09 Dec 2026 08:33:11 +0100
+Subject: [PATCH v2 08/22] ARM: dts: samsung: exynos3250-rinato: add
+ newlines where applicable
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-exynos-arm-cleanup2-v2-7-7c2183eddaed@grimler.se>
+Message-Id: <20261209-exynos-arm-cleanup2-v2-8-7c2183eddaed@grimler.se>
 References: <20261209-exynos-arm-cleanup2-v2-0-7c2183eddaed@grimler.se>
 In-Reply-To: <20261209-exynos-arm-cleanup2-v2-0-7c2183eddaed@grimler.se>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -70,86 +70,86 @@ Cc: kernel@axis.com, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Henrik Grimler <henrik.grimler@axis.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=13546; i=henrik@grimler.se;
- h=from:subject:message-id; bh=DhNljPr4K7BaSmSl5RRzBUMIacBwZuwo2AoEZ6Gq0GU=;
- b=owEBbQGS/pANAwAKAbAHbkkLcWFrAcsmYgBrGQRajQLWSsGxy7THxMDbKOJ22vahNLflvINFa
- zk55i0jvLiJATMEAAEKAB0WIQQsfymul4kfZBmp4s2wB25JC3FhawUCaxkEWgAKCRCwB25JC3Fh
- a2TEB/4uGtWGgnVPczwhKhZhcxHmWA9Fzi5nMulUczXm4/2lbBm+tZCunDsngTmqbdk3rfWpRdu
- 7Hc1tBuiqu0W/zlwh9F0ZJ6xtiFHROVpp3BE5AKYtkmJ71G8lP5yT2bXV+9akJ6V8q+AMmlXUYP
- +ILb9ttnOSGfg3I0AqcriIGggl2zDG5eYHUq8AF80FOX/A+fxUUz7LdMv4zk3Jn3A4vKUoA4/ff
- zi2KJbxnmDseeBhBrx66RpJ17pYUZ/5WfyuJrtvTaZRiX6hgJut744xtwDuaLOmXsvh3WHJnidE
- owfG5gbXkX6dvxyNVxVg8k16a+9vbLePjLiCsXzmji9wrh6+
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4187; i=henrik@grimler.se;
+ h=from:subject:message-id; bh=1qxkRFsDdH8JXFKMIhAaAk8R7+9rV3sfn/6NEYOcGC4=;
+ b=owGbwMvMwMW4gT3Pk7swMZvxtFoSQ7YkS4wZb4e1Vd//64p3jv7/uGnGsyvHfGNLq6+znWzct
+ 8Z63pajnYzGLAyMXAyyYoosOvWa66Z3yqdIrnx0FmYQKxPIFAYuTgGYyN/LHAzLSz+9e5F+y4Bv
+ 0ye/0MqDXPsP+3q/+O86vVf5pXi5dk3C9xvW/EcZpC5vSznQebnOPnl5HzOD4yWLV0tPfvgi23c
+ /ObCwW7M+oMD3T/DFac7CqpYe5vUMJ+fflStzi7hSlrrsdJmZjvPqQAVPxhuSHx32aof+XRVnnL
+ o4+tjyW2mr2ZYtksjZZCNrdG+ylsziZ4a7InRmSmUmfY+6pWk8/3l7TmiTn5v1+nxFS997fa050
+ vvjnSNrpfobQheqHGl4yKCs/ezY0jr9A/ZSgs9W87nYWW47xp7wKOmzpn2QhM4sIdFPT65VLNF8
+ Oe/yDwnd4yK//wc6XghQDHX8GbM7nk+VL5lF+mXIPuM0AA==
 X-Developer-Key: i=henrik@grimler.se; a=openpgp;
  fpr=2C7F29AE97891F6419A9E2CDB0076E490B71616B
-X-ClientProxiedBy: MM0P280CA0052.SWEP280.PROD.OUTLOOK.COM
- (2603:10a6:190:b::33) To PR3PR02MB6107.eurprd02.prod.outlook.com
+X-ClientProxiedBy: MM0P280CA0039.SWEP280.PROD.OUTLOOK.COM
+ (2603:10a6:190:b::31) To PR3PR02MB6107.eurprd02.prod.outlook.com
  (2603:10a6:102:69::13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PR3PR02MB6107:EE_|DU4PR02MB11454:EE_
+X-MS-TrafficTypeDiagnostic: PR3PR02MB6107:EE_|OSMPR02MB11193:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: a88a0815-4853-44f1-9a4b-eb45a5c5ef44
-request-id: ea6f3063-fb80-4c88-7ec8-08df55c6daf3
-X-MS-Office365-Filtering-Correlation-Id: ea6f3063-fb80-4c88-7ec8-08df55c6daf3
+client-request-id: a55a0540-578e-457c-a1c8-0a5555aa523a
+request-id: d4bf432e-e965-441b-17b3-08df55c6dbc4
+X-MS-Office365-Filtering-Correlation-Id: d4bf432e-e965-441b-17b3-08df55c6dbc4
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|376014|7416014|23010399003|18002099003|22082099003|10067099003|261009223027099003|261021123027099003|261021121427099003|11063799006|56012099006|261102123227099003;
-X-Microsoft-Antispam-Message-Info: 1xyoTdtbgQgK9WMZZhD16UlbIVuZJGytoONIGo1f15uJ8YhYc71gFJhemTWkj0kv7+dPurgP9v+3O268hpr/yqiBz33qsijZOFY4Sq2sl7I8tZMyqHbyrZNlE4OG7UvLh7YTBp1RBhCBfEciLKWrX09KWJ2lgpu75mceSISSjnLsJelq6sLQV3udAVQzBv15EeqUYPWytGaUW2TXZIyBORh+8v2/Ds8s+acPabroXxWZwrw4SdFLm0bbDF4/QzuVV9cIUpbX/ehR82RgdIgFFXaPTSEHGmORIcSbwJO0G45pXTwL3b4RdBSF5PjptClzrtal1nRii3U9/gTHy6IYwc7lNp6WDKiMqSRepjFrBvX8iZIi8y617ussAtpFtX+RonNoXcUslO62u5IjqoFn8dWi0L/2jT+y4vPogfJLfMHAblmx3qlZD8QgwSiRWilRBd66sMpjDNto5ikzMUCbsu/B+X0Tq2JCXSc/wWYBJTOVqmLbOehfa98HYLfzcJAy1HPbmKbxPxuyaE+bNbNgnYIyW4M6oszKqEfzNPWP15lztJOr8cTg++fo7VuXnG/CVRVuKsrQDhGMzfwxsCI34MUMHEZYXduMo0I9E4NIqIeeSCDNQ/2KgkXaYQFtqSvRFH+bip2rG+o+OZcvyWCg0Cg42HiywJuxHbQX7uzvqTc=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:vi;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(23010399003)(18002099003)(22082099003)(10067099003)(261009223027099003)(261021123027099003)(261021121427099003)(11063799006)(56012099006)(261102123227099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|376014|7416014|366016|261026121527099003|261021121427099003|261021123027099003|261102123227099003|11063799006|56012099006|10067099003|22082099003|261009223027099003|18002099003;
+X-Microsoft-Antispam-Message-Info: l6nKRisV7KtjXquOpFjXZkMpe046rKNOIoYRHQy8CNJwyoLMQQSUAZvy8Gx4kj6nt2fsGUXCHG/eu1wrfZJZyroS/4OkdsHcXF40isvRguZ+EqenLu5YHoId5FhJxoU1cd+qwcEOTh+kYfDwKKaZbP9kBnagy2oVbUZpC5JBv2St20CaEdc8iygvpfhfECLXEwE8E/WM6lXdmqAaWkdAAMJEVnMyuzg4zXBH3lD6xnMlc/0698C54BkgFWRIoRX17A9qwzquVep1aGcyeFW1PRWSVY/jLtTkL0rq8ZZOYxrb9+CHtRaNkvFIMmySHOHqpUnFKIRZ5X7HvKJRrPg74/z2WNLqEiXCpI/E+SIj52IOmyAmswslMpJrXsnQp16wCvo80vJeeIFw7H9sD1ZEmJpIaimfoMtDjwa1zqtxhRCqiqOpb7gOGAnci7+FSKQEz92G1PYeZEFZYcNd90yuf5B859PDobAcD1FXYB75OdcoXgKjZ1Pexq40/U0TQxewUTx/RyeFtuvV8GDIROg4k0khABhqwwkhHjZPKLzWOaPWYswXDOuYS4Lg+cKANAZWmPCZV4AluarZe6rBl7JhvLHiJsM4qXNgDzbKqMLmL/+OtMYs8cZRQh7qFBCM8sQlaAlTFn/FuFuDq7PjXtwzw5E54m71cSQ4WkxDDh1Ey8g=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(7416014)(366016)(261026121527099003)(261021121427099003)(261021123027099003)(261102123227099003)(11063799006)(56012099006)(10067099003)(22082099003)(261009223027099003)(18002099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?N1hUMjJ6SWduMmN2TlUxTkZBWEtqdFdPN2NEemJaRUxKNkpscElGTTcxTTJ1?=
- =?utf-8?B?aXJzT1hRaGVvZTIvQkg0bm5QbDQyRTRnRXQ0RS9zOEYydEd6MXlORU5kU1RO?=
- =?utf-8?B?cjcwUm1MRUI0OWl4Ti9UM09BVUpIZEpUU1hINVpjWUZ4U2VPYVJ0WksyNkRG?=
- =?utf-8?B?bWU1WFFVTUdacnlsYnY4RWxlMmRTS1M1YWVuV2E5MjBjZXZMMVlmOXA3bk5t?=
- =?utf-8?B?ankvUEJtOUpVbTg4a1J1bWU3WkZtT1ZmNE14cURsTVRIcjcxVmZ0MGgrY1Rp?=
- =?utf-8?B?aWc0a0tqK0xQUlA2UFZBOGp3bHZJZi9MYlZEd1VFc3BlNWx6WFlJdmkvczJN?=
- =?utf-8?B?ZlJnZWp3UXd1MGNrUDYyWWxNY3ZMNVdmUVhnSW5JaXdJWi9taEJRWWduZ1BT?=
- =?utf-8?B?VlVobStZTzRJRFd1SXRxdDdDNU5ZTjUxVzFKTWxpbUdTWE80M2ViNG9aUHo0?=
- =?utf-8?B?ZDByYVhheFl3a2MrYks4ekgxczBvbmVsVVU2ZjRrcGh6ZDJPZVdPOURSM2Ev?=
- =?utf-8?B?L0NETmpvY3ZhV2dxY0hiN2ZyYlI2c0hUYm5TVzE2UVJkTFY0R1hMNWw0Nlo4?=
- =?utf-8?B?U2JyRnlOUFNYRFY2TUdqb2RjME5WVll1MlQ1WDJvNjZBWnZ5ZDBXVHViZGxu?=
- =?utf-8?B?dWJ4OEJSZjFkVllhaENZUUM5QUZYOHdLeFJXblQ2aWFrNCt1NURsQlMzZVNZ?=
- =?utf-8?B?TGVLb25Kdm1wZ0h5RWpVTHdPTS8xcy9oZk96dVVPS2hUQXR5ZVRSekRiRExO?=
- =?utf-8?B?KzBlSDZWTGhEZmcrWFF6cUMvTW11Z0lsVWV3T1RYaDlHeDhDaTdRb3hEZTlp?=
- =?utf-8?B?RlZaNHd4M0I5QW5QVERIcG9yTFNYaWxVYWtrVHRqV2JxUzA1dS9RNWpic1F4?=
- =?utf-8?B?TWUybm96eTJ1dTExV0JGcEYrclI0dHJIN3RBTjhSS3VFWHlCQ1kxV1lGQVln?=
- =?utf-8?B?TnAwekwxUSttOXR6bmZsYjBaVFBPQUZMWHdyZHRkL3NLS1lUbld4bCswTXZl?=
- =?utf-8?B?WEhhd1Vicm12cWhaa1d3eGZFWVJnclpjZ2c3Qlk3cEI5RmFHMWQrWTRPZmYz?=
- =?utf-8?B?WUNnMHcyU2ljZUFWUE13SUtrVCt6aGxFRHNOMzJCK0FBbm9vVHpRQTRkSnFC?=
- =?utf-8?B?VU1xMTdwVTJDcE9neGc5OXFXdElaTlZBcGFVbi9Nd21seUt1cVFLZjdKTlJR?=
- =?utf-8?B?SDdmcENzazQzTDdOaEtnZldCNHVRYUo1QUNLeVFzdU1xRjMxZHEybnI4b1RR?=
- =?utf-8?B?UlR5ditabTRia0J6Rll2Nlg3bXZSdnVoMVlkNk9UWVM0eGNmSGFLUlYvRkJG?=
- =?utf-8?B?Z21GSXJuL1dLaGdNY24xUGlSc2xnVVd5UlNKQVBzUjZPUDluQ0t2NzFBY1o2?=
- =?utf-8?B?bnVVZFhudTVLVW1rUzFIVlJwVlFQd0tacUN1Sk90RG50dXdSSW9BQlRBTW15?=
- =?utf-8?B?Z0dSbTZHWGovN0EvdHRyUmw0OWFsZ05GVzlYQ0R6Q0VXVnZmT09VSEVxc3Ra?=
- =?utf-8?B?NXo1VlFRWTdYQ0FLcDZ1TW80YURIcUZoVFcyY1V0THpjbHR3YlpIUVltUk1Z?=
- =?utf-8?B?S0R5eUpTK1BBRkk5d2pCZHdHMFRKMWVvcmkyTHFNQWx6YllpZkN3K1BmZnly?=
- =?utf-8?B?QTFidHFPRlZlbE9MZGVPQWcwc1U4eGMrMVpmSHdMR2NOcmhDVW10NElmUExJ?=
- =?utf-8?B?cFlldTlaL0Z3TEQ3YXdzWGcvcTlCL3ZSdjUvWkN2YU55TVNEaEJnTXFVTmR3?=
- =?utf-8?B?Z3RyYkxNVjBCK3JxcVNVbGhWQXN1enVVWmFUVVNGSmNQR2YzdHlWaDJVSEZ5?=
- =?utf-8?B?Ym1RTnZOUDFXdlhUcTZFRWFYVDBGeWx0Q0tVUXpDL1c0SlJmM0ExUmhjWHNp?=
- =?utf-8?B?UFlQZUZVTE5SRndzdDBVeW9CcG5HbG5OVVF0ZWVxNnliTk94VjRDdXJ0Z25n?=
- =?utf-8?B?VTBNSWpCaDJqUnlLWWxHNlRPQVpiNExWNExpMUVoaDAvNDc3T2dMMEk5RjRU?=
- =?utf-8?B?TmlwclRVTkNXbmt2RG12aXpQVWhBN1RGN1UzSEh1bk11UTJxUEhtVUcwcVhy?=
- =?utf-8?B?QzZpL1p5SzRGdFArZXhRTUVPWXpMSUcwek9KWXdrZ2V6VDdCRTBTNE03OVhR?=
- =?utf-8?B?ZkcweEVIR3g2ZkFOTE55TlNKM1MxOEZiTENOVStWWTlNY09iSHpHYTBEOHVa?=
- =?utf-8?B?MWV3cmdBdWFkWm8zdG90S2h6MDNucnlpWlBmZkRwZlRNZGZIaVE5aDBESEw5?=
- =?utf-8?B?SDV1RVo0cEpabGNtL0VVNVl6NDVlQUJTVUIvUmc5VG9OSmRvaFpyVEcxc05G?=
- =?utf-8?B?SVQwc0RtaFd0WXlFSW9wajh4dVRUcE96TW5kQlI5eXJhWTNwdWlXdz09?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?UFZpNmg4WDVyYm9MbWZ5WWFCUWtxWVRJK0pFbU5UOHFuTDJDNHE2cnplVTJm?=
+ =?utf-8?B?RnpnTXkrRzdVTVBPUjlKQVpjU05CUElOcytndEM1a3VXUlpSTER4VERWSmNm?=
+ =?utf-8?B?K0MyR0NlZ29heS8ydndKK21uV2pGSUFiaGlZYXNhUkdNTVF4ZFVuZkw5VVFP?=
+ =?utf-8?B?TWZIOUtON3E4Y3JYTlpwc3ErWStoTlFYMFdyUHQ0dGY0ZnpTQ2dLdzFQTTdt?=
+ =?utf-8?B?dVNHMmp3ajJsNkhJamFSbjVwc3llRXoxTlpYQmg3bllna0F6MWcyYS9tQzJC?=
+ =?utf-8?B?SFhiR2VKUzFSK1FPZThNT2JxV1Rha3dsOGJubXRncVV1Nm1Iem1PN2hteDg1?=
+ =?utf-8?B?NFdqWUVwTUJzM1A0cjBzL2VoTUd4cm03TXJXZDJvOGo2ZTk4Sk5RUlRNeWxX?=
+ =?utf-8?B?U2NtR3NHZ3RKRk1ZZ001d21CMHBlS3drK3VBSDMvU0xiaStqdkxIWktwdExl?=
+ =?utf-8?B?L3VuTHZEUnNkSW5ZdVY0YllMYzBBSmtZRHZ3YTFxamRiN0FEUlo1NVpzUGVO?=
+ =?utf-8?B?NkdPeXhFLzV3ODlwcGZpcHRYa3pLcVduV0Z1WlZubWNtcnlOVmFyb0kvQk9J?=
+ =?utf-8?B?WVhyTU1DNi82ZGtjRE5IWWhaaGZta0l0UWpuWVhqQkF3eWd5cU5QamZQTVBl?=
+ =?utf-8?B?cENsdzU0QnViMW5XcGk4N1NaQVpqYVVBY3JjdDRPb0w0QmFyWmxkdXFmNGdO?=
+ =?utf-8?B?ZGk0Ly9rWVpoa0dMRnh2ejBaejRJbUorVDZyV2xmQ2Z1WW1FczNBZEQyNVly?=
+ =?utf-8?B?Qml3Wm8zaVZwNG5RbG5HUUJXdVJVbmViTmpBNm5HdWU3alYvcGxuZFNVSzl6?=
+ =?utf-8?B?Q1htRmVEOVRhcVdiS1hnamd1TnppSXBieUR1OTlBVXZzRFRMc3BaT0RmNUpL?=
+ =?utf-8?B?N0lIa2JWRWFrUkh6cTMremxUNmJ2Z29JYlRUbDB5MVdBeXo4ZVc4U1NyTWtS?=
+ =?utf-8?B?NlR1Wno0MmtYU1J4UDQ3MTRSY1dvSzZnZEhBdFlkbk8xc0cwd244T3l6eE00?=
+ =?utf-8?B?M1lBSDJGTXRCQll2Y1JFT0ZJYVQ2M0R3TDdQZlhWWE1zdEszNmdoNFVPSWV2?=
+ =?utf-8?B?M1BoTWlwa3hiVVVPdFJhSGYyYnIxQnlxTjR2T1RKYnZKQVRUMHhXUFpIMW50?=
+ =?utf-8?B?U293VUhJM3FxNzZGdkxCS0s5TkMwVUVkYURVZnBFRjMvRlprT1ZwVzIzRzRo?=
+ =?utf-8?B?TkV1MEUwclNjdSsyYW93N3ZITm1DV0R0VWRLVU5WYXhWMDh4YzJVM1VMNmF2?=
+ =?utf-8?B?RG4yQU1YVVJEQjZRZ05YelRycEowdE9DdjJJQ1BDTUxWVVhSdkM5YVZpbmFL?=
+ =?utf-8?B?dVFVQ2UzWFlnczFpZ3B0Mk4wQnhjSGNXTFBFUTlubXlqVHFKbFNDVkd4TVFs?=
+ =?utf-8?B?SXlHT3BORVFkTk41REcwRnVDOWFwdGJ0bjBFZGtaaTJWTmRSdzlvUDNsR0Jl?=
+ =?utf-8?B?OUtTQkVlN2J6NkZ3V1BVVFpGMmhjV0lXaVlMdEVLOG8rZ2E5NlgyaWxDOHVs?=
+ =?utf-8?B?MGR5TXRoUHBlZlVxVlR3Z0UrZFh6NWlob2VCVlNYMHR0MS90dC9nRmdBMWJy?=
+ =?utf-8?B?NFdXZU1rQmNleVl5ek5TL1ZUVDBaanBjRUZUZDl3S3NrOUl4aGtqSVhTdGp0?=
+ =?utf-8?B?c1FubUZKN3ZuaUNWNnVkOFdZUHJnMmoyZzdtOW0zYStlUjcwZVJEcko5TUcv?=
+ =?utf-8?B?SlFCNFpkOXMvQjBYdjBSeEVIRDZrQlpEVGlsRlVSWHdlbnhLa2IzRUExOWxF?=
+ =?utf-8?B?MEpkTEF2b2NwWGJFTlY5TmNGODlaL2N0MmxwOGMyWkludzJrMnFrVFhHd2xH?=
+ =?utf-8?B?aW84cWhUVzlEaFY3cHZtUXozai8xa001M1JIV1hmS2F0R2c1UmlScjlIbVJK?=
+ =?utf-8?B?dld2dzRXbjNVVVRvdzVIVEhzbTdBWnRkWEczNlFqS0Rlbk9IdDhPVTRsSnBl?=
+ =?utf-8?B?d0lIWTBQVlNwUk1MTm9TZ2tyM0ViTjB3a3NMdjRhNjg1aE5UMldteXlxako5?=
+ =?utf-8?B?V3RmdDlkRzErdFdnVThSNVV2ajFGenFRTkxyWHlPVUhQbnBWSG9uSlhkUUx2?=
+ =?utf-8?B?WVJYRkZTemU0M2lKYUE4bnJXV2oyeWVLQUNJS3prN1BJM3dnVGNOc2ZDUUJY?=
+ =?utf-8?B?Mm9hbUJWRU9xM01EdTZ4eEdvdUVXZTROdkF0S3FuaWZYeHBSS2ZSeTZKUWk3?=
+ =?utf-8?B?dGhleEhkbm1VTVRPdzZWMDFNajZKZkdROXY4QUdSblJuazlTWllOSnBSb1pE?=
+ =?utf-8?B?YjJXOEk1R1ZJbTc1Nkgra2lzcWZFWTFRMCtlcldLNHQ1aDQwQWVUQkFsRlNR?=
+ =?utf-8?B?MWUrTnpIZzBqbGJpNFI5bmU3bTQwYkt6Tk8vNHd4eS8wYkxManlBdz09?=
 X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ea6f3063-fb80-4c88-7ec8-08df55c6daf3
+X-MS-Exchange-CrossTenant-Network-Message-Id: d4bf432e-e965-441b-17b3-08df55c6dbc4
 X-MS-Exchange-CrossTenant-AuthSource: PR3PR02MB6107.eurprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 07:34:27.8131
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 07:34:29.1900
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Dh9RGVgh+V1agW5XN8R0YD0gKfMDpCc/LhcX5Dv9isUTGjfG9cFXnw4aSIyoYnuA95R8IdgW2uUoDYMbB5p1oA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR02MB11454
+X-MS-Exchange-CrossTenant-UserPrincipalName: xhiUgrJICehozQTfpkLTHjwHo+1M408cXFGIhCg2bFaEfOlXcnWOXYabjPISCjqYIzQUzEXBCqj2EiCEKu9oJw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSMPR02MB11193
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_233435_324603_516865DE 
-X-CRM114-Status: UNSURE (   8.62  )
+X-CRM114-CacheID: sfid-20261208_233434_870283_BF8E157A 
+X-CRM114-Status: UNSURE (   9.29  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -170,427 +170,206 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-To make the dtsi easier to follow. Fixes warnings from dt-check-style
-when run in strict mode like:
+And move the status property last of the properties in nodes, to make
+the nodes easier to follow. Fixes warnings from dt-check-style in
+strict mode like:
 
-  samsung/exynos3250-pinctrl.dtsi:235: [child-name-order] child node 'i2c1-bus-pins' out of name order
-  samsung/exynos3250-pinctrl.dtsi:395: [child-name-order] child node 'sd0-cd-pins' out of name order
+  samsung/exynos3250-rinato.dts:131: [required-blank-lines] child node must be preceded by a blank line
+  samsung/exynos3250-rinato.dts:143: [required-blank-lines] "status" must be preceded by a blank line
 
 Signed-off-by: Henrik Grimler <henrik.grimler@axis.com>
 ---
- arch/arm/boot/dts/samsung/exynos3250-pinctrl.dtsi | 268 +++++++++++-----------
- 1 file changed, 134 insertions(+), 134 deletions(-)
+ arch/arm/boot/dts/samsung/exynos3250-rinato.dts | 30 ++++++++++++++++++++-----
+ 1 file changed, 25 insertions(+), 5 deletions(-)
 
-diff --git a/arch/arm/boot/dts/samsung/exynos3250-pinctrl.dtsi b/arch/arm/boot/dts/samsung/exynos3250-pinctrl.dtsi
-index 3786e0b60afd..1e5517125d02 100644
---- a/arch/arm/boot/dts/samsung/exynos3250-pinctrl.dtsi
-+++ b/arch/arm/boot/dts/samsung/exynos3250-pinctrl.dtsi
-@@ -83,31 +83,17 @@ gpd1: gpd1-gpio-bank {
- 		#interrupt-cells = <2>;
- 	};
+diff --git a/arch/arm/boot/dts/samsung/exynos3250-rinato.dts b/arch/arm/boot/dts/samsung/exynos3250-rinato.dts
+index fa983b732898..a4983961f6ad 100644
+--- a/arch/arm/boot/dts/samsung/exynos3250-rinato.dts
++++ b/arch/arm/boot/dts/samsung/exynos3250-rinato.dts
+@@ -78,6 +78,7 @@ extcon {
  
--	uart0_data: uart0-data-pins {
--		samsung,pins = "gpa0-0", "gpa0-1";
--		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
--		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
--		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
--	};
--
--	uart0_fctl: uart0-fctl-pins {
--		samsung,pins = "gpa0-2", "gpa0-3";
--		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
--		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
--		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
--	};
--
--	uart1_data: uart1-data-pins {
--		samsung,pins = "gpa0-4", "gpa0-5";
-+	i2c0_bus: i2c0-bus-pins {
-+		samsung,pins = "gpd1-0", "gpd1-1";
- 		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
--		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
-+		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
- 	};
- 
--	uart1_fctl: uart1-fctl-pins {
--		samsung,pins = "gpa0-6", "gpa0-7";
-+	i2c1_bus: i2c1-bus-pins {
-+		samsung,pins = "gpd1-2", "gpd1-3";
- 		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
--		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
-+		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
- 	};
- 
-@@ -118,13 +104,6 @@ i2c2_bus: i2c2-bus-pins {
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
- 	};
- 
--	uart2_data: uart2-data-pins {
--		samsung,pins = "gpa1-0", "gpa1-1";
--		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
--		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
--		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
--	};
--
- 	i2c3_bus: i2c3-bus-pins {
- 		samsung,pins = "gpa1-2", "gpa1-3";
- 		samsung,pin-function = <EXYNOS_PIN_FUNC_3>;
-@@ -132,29 +111,29 @@ i2c3_bus: i2c3-bus-pins {
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
- 	};
- 
--	spi0_bus: spi0-bus-pins {
--		samsung,pins = "gpb-0", "gpb-2", "gpb-3";
--		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
-+	i2c4_bus: i2c4-bus-pins {
-+		samsung,pins = "gpb-0", "gpb-1";
-+		samsung,pin-function = <EXYNOS_PIN_FUNC_3>;
- 		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
- 	};
- 
--	i2c4_bus: i2c4-bus-pins {
--		samsung,pins = "gpb-0", "gpb-1";
-+	i2c5_bus: i2c5-bus-pins {
-+		samsung,pins = "gpb-2", "gpb-3";
- 		samsung,pin-function = <EXYNOS_PIN_FUNC_3>;
- 		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
- 	};
- 
--	spi1_bus: spi1-bus-pins {
--		samsung,pins = "gpb-4", "gpb-6", "gpb-7";
--		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
-+	i2c6_bus: i2c6-bus-pins {
-+		samsung,pins = "gpc1-3", "gpc1-4";
-+		samsung,pin-function = <EXYNOS_PIN_FUNC_4>;
- 		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
- 	};
- 
--	i2c5_bus: i2c5-bus-pins {
--		samsung,pins = "gpb-2", "gpb-3";
-+	i2c7_bus: i2c7-bus-pins {
-+		samsung,pins = "gpd0-2", "gpd0-3";
- 		samsung,pin-function = <EXYNOS_PIN_FUNC_3>;
- 		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
-@@ -168,18 +147,18 @@ i2s2_bus: i2s2-bus-pins {
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
- 	};
- 
--	pcm2_bus: pcm2-bus-pins {
--		samsung,pins = "gpc1-0", "gpc1-1", "gpc1-2", "gpc1-3",
--			       "gpc1-4";
-+	mipi0_clk: mipi0-clk-pins {
-+		samsung,pins = "gpd1-0", "gpd1-1";
- 		samsung,pin-function = <EXYNOS_PIN_FUNC_3>;
- 		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
- 	};
- 
--	i2c6_bus: i2c6-bus-pins {
--		samsung,pins = "gpc1-3", "gpc1-4";
--		samsung,pin-function = <EXYNOS_PIN_FUNC_4>;
--		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
-+	pcm2_bus: pcm2-bus-pins {
-+		samsung,pins = "gpc1-0", "gpc1-1", "gpc1-2", "gpc1-3",
-+			       "gpc1-4";
-+		samsung,pin-function = <EXYNOS_PIN_FUNC_3>;
-+		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
- 	};
- 
-@@ -197,13 +176,6 @@ pwm1_out: pwm1-out-pins {
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
- 	};
- 
--	i2c7_bus: i2c7-bus-pins {
--		samsung,pins = "gpd0-2", "gpd0-3";
--		samsung,pin-function = <EXYNOS_PIN_FUNC_3>;
--		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
--		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
--	};
--
- 	pwm2_out: pwm2-out-pins {
- 		samsung,pins = "gpd0-2";
- 		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
-@@ -218,29 +190,101 @@ pwm3_out: pwm3-out-pins {
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
- 	};
- 
--	i2c0_bus: i2c0-bus-pins {
--		samsung,pins = "gpd1-0", "gpd1-1";
-+	spi0_bus: spi0-bus-pins {
-+		samsung,pins = "gpb-0", "gpb-2", "gpb-3";
- 		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
- 		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
- 	};
- 
--	mipi0_clk: mipi0-clk-pins {
--		samsung,pins = "gpd1-0", "gpd1-1";
--		samsung,pin-function = <EXYNOS_PIN_FUNC_3>;
-+	spi1_bus: spi1-bus-pins {
-+		samsung,pins = "gpb-4", "gpb-6", "gpb-7";
-+		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
-+		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
-+		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
-+	};
+ 			regulators {
+ 				compatible = "maxim,max77836-regulator";
 +
-+	uart0_data: uart0-data-pins {
-+		samsung,pins = "gpa0-0", "gpa0-1";
-+		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
- 		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
- 	};
+ 				safeout_reg: SAFEOUT {
+ 					regulator-name = "SAFEOUT";
+ 				};
+@@ -128,6 +129,7 @@ map0 {
+ 					cooling-device = <&cpu0 5 5>,
+ 							 <&cpu1 5 5>;
+ 				};
++
+ 				map1 {
+ 					/* Corresponds to 200MHz */
+ 					cooling-device = <&cpu0 8 8>,
+@@ -140,10 +142,11 @@ map1 {
  
--	i2c1_bus: i2c1-bus-pins {
--		samsung,pins = "gpd1-2", "gpd1-3";
-+	uart0_fctl: uart0-fctl-pins {
-+		samsung,pins = "gpa0-2", "gpa0-3";
- 		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
--		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
-+		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
-+		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
-+	};
+ &adc {
+ 	vdd-supply = <&ldo3_reg>;
+-	status = "okay";
+ 	assigned-clocks = <&cmu CLK_SCLK_TSADC>;
+ 	assigned-clock-rates = <6000000>;
+ 
++	status = "okay";
 +
-+	uart1_data: uart1-data-pins {
-+		samsung,pins = "gpa0-4", "gpa0-5";
-+		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
-+		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
-+		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
-+	};
+ 	thermistor-ap {
+ 		compatible = "murata,ncp15wb473";
+ 		pullup-uv = <1800000>;
+@@ -164,47 +167,56 @@ thermistor-battery {
+ &bus_dmc {
+ 	devfreq-events = <&ppmu_dmc0_3>, <&ppmu_dmc1_3>;
+ 	vdd-supply = <&buck1_reg>;
 +
-+	uart1_fctl: uart1-fctl-pins {
-+		samsung,pins = "gpa0-6", "gpa0-7";
-+		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
-+		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
-+		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
-+	};
-+
-+	uart2_data: uart2-data-pins {
-+		samsung,pins = "gpa1-0", "gpa1-1";
-+		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
-+		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
- 	};
+ 	status = "okay";
  };
  
- &pinctrl_1 {
-+	cam_port_b_clk_active: cam-port-b-clk-active-pins {
-+		samsung,pins = "gpm2-2";
-+		samsung,pin-function = <EXYNOS_PIN_FUNC_3>;
-+		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
-+		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV4>;
-+	};
+ &bus_leftbus {
+ 	devfreq-events = <&ppmu_leftbus_3>, <&ppmu_rightbus_3>;
+ 	vdd-supply = <&buck3_reg>;
 +
-+	cam_port_b_clk_idle: cam-port-b-clk-idle-pins {
-+		samsung,pins = "gpm2-2";
-+		samsung,pin-function = <EXYNOS_PIN_FUNC_INPUT>;
-+		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
-+		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
-+	};
-+
-+	cam_port_b_io: cam-port-b-io-pins {
-+		samsung,pins = "gpm0-0", "gpm0-1", "gpm0-2", "gpm0-3",
-+			       "gpm0-4", "gpm0-5", "gpm0-6", "gpm0-7",
-+			       "gpm1-0", "gpm1-1", "gpm2-0", "gpm2-1";
-+		samsung,pin-function = <EXYNOS_PIN_FUNC_3>;
-+		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
-+		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
-+	};
-+
-+	fimc_is_i2c0: fimc-is-i2c0-pins {
-+		samsung,pins = "gpm4-0", "gpm4-1";
-+		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
-+		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
-+		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
-+	};
-+
-+	fimc_is_i2c1: fimc-is-i2c1-pins {
-+		samsung,pins = "gpm4-2", "gpm4-3";
-+		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
-+		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
-+		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
-+	};
-+
-+	fimc_is_uart: fimc-is-uart-pins {
-+		samsung,pins = "gpm3-5", "gpm3-7";
-+		samsung,pin-function = <EXYNOS_PIN_FUNC_3>;
-+		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
-+		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
-+	};
-+
- 	gpe0: gpe0-gpio-bank {
- 		gpio-controller;
- 		#gpio-cells = <2>;
-@@ -378,34 +422,6 @@ gpx3: gpx3-gpio-bank {
- 		#interrupt-cells = <2>;
- 	};
- 
--	sd0_clk: sd0-clk-pins {
--		samsung,pins = "gpk0-0";
--		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
--		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
--		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV4>;
--	};
--
--	sd0_cmd: sd0-cmd-pins {
--		samsung,pins = "gpk0-1";
--		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
--		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
--		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV4>;
--	};
--
--	sd0_cd: sd0-cd-pins {
--		samsung,pins = "gpk0-2";
--		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
--		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
--		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV4>;
--	};
--
--	sd0_rdqs: sd0-rdqs-pins {
--		samsung,pins = "gpk0-7";
--		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
--		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
--		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV4>;
--	};
--
- 	sd0_bus1: sd0-bus-width1-pins {
- 		samsung,pins = "gpk0-3";
- 		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
-@@ -427,24 +443,31 @@ sd0_bus8: sd0-bus-width8-pins {
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV4>;
- 	};
- 
--	sd1_clk: sd1-clk-pins {
--		samsung,pins = "gpk1-0";
-+	sd0_cd: sd0-cd-pins {
-+		samsung,pins = "gpk0-2";
-+		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
-+		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
-+		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV4>;
-+	};
-+
-+	sd0_clk: sd0-clk-pins {
-+		samsung,pins = "gpk0-0";
- 		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
- 		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV4>;
- 	};
- 
--	sd1_cmd: sd1-cmd-pins {
--		samsung,pins = "gpk1-1";
-+	sd0_cmd: sd0-cmd-pins {
-+		samsung,pins = "gpk0-1";
- 		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
- 		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV4>;
- 	};
- 
--	sd1_cd: sd1-cd-pins {
--		samsung,pins = "gpk1-2";
-+	sd0_rdqs: sd0-rdqs-pins {
-+		samsung,pins = "gpk0-7";
- 		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
--		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
-+		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV4>;
- 	};
- 
-@@ -462,24 +485,24 @@ sd1_bus4: sd1-bus-width4-pins {
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV4>;
- 	};
- 
--	sd2_clk: sd2-clk-pins {
--		samsung,pins = "gpk2-0";
-+	sd1_cd: sd1-cd-pins {
-+		samsung,pins = "gpk1-2";
- 		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
--		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
-+		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV4>;
- 	};
- 
--	sd2_cmd: sd2-cmd-pins {
--		samsung,pins = "gpk2-1";
-+	sd1_clk: sd1-clk-pins {
-+		samsung,pins = "gpk1-0";
- 		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
- 		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV4>;
- 	};
- 
--	sd2_cd: sd2-cd-pins {
--		samsung,pins = "gpk2-2";
-+	sd1_cmd: sd1-cmd-pins {
-+		samsung,pins = "gpk1-1";
- 		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
--		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
-+		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV4>;
- 	};
- 
-@@ -497,47 +520,24 @@ sd2_bus4: sd2-bus-width4-pins {
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV4>;
- 	};
- 
--	cam_port_b_io: cam-port-b-io-pins {
--		samsung,pins = "gpm0-0", "gpm0-1", "gpm0-2", "gpm0-3",
--			       "gpm0-4", "gpm0-5", "gpm0-6", "gpm0-7",
--			       "gpm1-0", "gpm1-1", "gpm2-0", "gpm2-1";
--		samsung,pin-function = <EXYNOS_PIN_FUNC_3>;
-+	sd2_cd: sd2-cd-pins {
-+		samsung,pins = "gpk2-2";
-+		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
- 		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
--		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
--	};
--
--	cam_port_b_clk_active: cam-port-b-clk-active-pins {
--		samsung,pins = "gpm2-2";
--		samsung,pin-function = <EXYNOS_PIN_FUNC_3>;
--		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV4>;
- 	};
- 
--	cam_port_b_clk_idle: cam-port-b-clk-idle-pins {
--		samsung,pins = "gpm2-2";
--		samsung,pin-function = <EXYNOS_PIN_FUNC_INPUT>;
--		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
--		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
--	};
--
--	fimc_is_i2c0: fimc-is-i2c0-pins {
--		samsung,pins = "gpm4-0", "gpm4-1";
-+	sd2_clk: sd2-clk-pins {
-+		samsung,pins = "gpk2-0";
- 		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
- 		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
--		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
-+		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV4>;
- 	};
- 
--	fimc_is_i2c1: fimc-is-i2c1-pins {
--		samsung,pins = "gpm4-2", "gpm4-3";
-+	sd2_cmd: sd2-cmd-pins {
-+		samsung,pins = "gpk2-1";
- 		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
- 		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
--		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
--	};
--
--	fimc_is_uart: fimc-is-uart-pins {
--		samsung,pins = "gpm3-5", "gpm3-7";
--		samsung,pin-function = <EXYNOS_PIN_FUNC_3>;
--		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
--		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
-+		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV4>;
- 	};
+ 	status = "okay";
  };
+ 
+ &bus_rightbus {
+ 	devfreq = <&bus_leftbus>;
++
+ 	status = "okay";
+ };
+ 
+ &bus_lcd0 {
+ 	devfreq = <&bus_leftbus>;
++
+ 	status = "okay";
+ };
+ 
+ &bus_fsys {
+ 	devfreq = <&bus_leftbus>;
++
+ 	status = "okay";
+ };
+ 
+ &bus_mcuisp {
+ 	devfreq = <&bus_leftbus>;
++
+ 	status = "okay";
+ };
+ 
+ &bus_isp {
+ 	devfreq = <&bus_leftbus>;
++
+ 	status = "okay";
+ };
+ 
+ &bus_peril {
+ 	devfreq = <&bus_leftbus>;
++
+ 	status = "okay";
+ };
+ 
+ &bus_mfc {
+ 	devfreq = <&bus_leftbus>;
++
+ 	status = "okay";
+ };
+ 
+@@ -217,14 +229,16 @@ &cpu0 {
+ };
+ 
+ &exynos_usbphy {
+-	status = "okay";
+ 	vbus-supply = <&safeout_reg>;
++
++	status = "okay";
+ };
+ 
+ &hsotg {
+ 	vusb_d-supply = <&ldo15_reg>;
+ 	vusb_a-supply = <&ldo12_reg>;
+ 	dr_mode = "peripheral";
++
+ 	status = "okay";
+ };
+ 
+@@ -234,6 +248,7 @@ &dsi_0 {
+ 	samsung,burst-clock-frequency = <250000000>;
+ 	samsung,esc-clock-frequency = <20000000>;
+ 	samsung,pll-clock-frequency = <24000000>;
++
+ 	status = "okay";
+ 
+ 	panel@0 {
+@@ -259,6 +274,7 @@ i80-if-timings {
+ 
+ &gpu {
+ 	mali-supply = <&buck3_reg>;
++
+ 	status = "okay";
+ };
+ 
+@@ -266,6 +282,7 @@ &i2c_0 {
+ 	samsung,i2c-sda-delay = <100>;
+ 	samsung,i2c-slave-addr = <0x10>;
+ 	samsung,i2c-max-bus-freq = <100000>;
++
+ 	status = "okay";
+ 
+ 	pmic@66 {
+@@ -595,6 +612,7 @@ &i2c_1 {
+ 	samsung,i2c-sda-delay = <100>;
+ 	samsung,i2c-slave-addr = <0x10>;
+ 	samsung,i2c-max-bus-freq = <400000>;
++
+ 	status = "okay";
+ 
+ 	fuelgauge@36 {
+@@ -629,15 +647,13 @@ &mshc_0 {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&sd0_cmd &sd0_bus1 &sd0_bus4 &sd0_bus8>;
+ 	bus-width = <8>;
++
+ 	status = "okay";
+ };
+ 
+ &mshc_1 {
+-	status = "okay";
+-
+ 	#address-cells = <1>;
+ 	#size-cells = <0>;
+-
+ 	non-removable;
+ 	cap-sd-highspeed;
+ 	cap-sdio-irq;
+@@ -650,6 +666,7 @@ &mshc_1 {
+ 	bus-width = <4>;
+ 
+ 	mmc-pwrseq = <&wlan_pwrseq>;
++	status = "okay";
+ 
+ 	brcmf: wifi@1 {
+ 		compatible = "brcm,bcm4334-fmac", "brcm,bcm4329-fmac";
+@@ -664,6 +681,7 @@ brcmf: wifi@1 {
+ &serial_0 {
+ 	assigned-clocks = <&cmu CLK_SCLK_UART0>;
+ 	assigned-clock-rates = <100000000>;
++
+ 	status = "okay";
+ 
+ 	bluetooth {
+@@ -682,12 +700,14 @@ &serial_1 {
+ 
+ &tmu {
+ 	vtmu-supply = <&ldo7_reg>;
++
+ 	status = "okay";
+ };
+ 
+ &rtc {
+ 	clocks = <&cmu CLK_RTC>, <&s2mps14_osc S2MPS11_CLK_AP>;
+ 	clock-names = "rtc", "rtc_src";
++
+ 	status = "okay";
+ };
+ 
 
 -- 
 2.43.0
