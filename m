@@ -2,111 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A0FC606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 18:38:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DF89606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 18:41:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cI1Ce5uG;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=ToyabfE+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u7nXwfaK;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tl4WFICN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ZyHQg4zNhOepJ3yqqXIcqLXl/dWkCBgQL49t3k3bBPs=; b=cI1Ce5uGoEbYQZ
-	6nfMT9xbwMI6SUwP8Jn8Ur1HgEJ5IrImXwg7btdbjbjdRkBN2sxvfb7Ezx2feXGsDGwXSYmpJ0J9V
-	9btPVHEQiCRAZ0rgtXu+dH7LfL0BPA+Ni5sYkfnWfj+8AFPWq5iceUaDJRPxFbtSNWHD4eO26321Q
-	4Z/ZC3q8QlmQJC5G8gEtkDYST3XDP29Ml6GGqoLNzsBwABRJRmNU33OkRYQh3mDfGvbHV55BNZ+I1
-	ySHTOGPG08VVDiMxrSqYSsWl+0RjgVCSJN9Rd6i5jBktHS6/oCO4Iv+6iv5DgD9xCCLXD7zeayxGp
-	nqoB+15iKxIbuiWVWIfA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=2bzdRrTiEEW1jAdPvkD1FPTGMDzXzF7PxBIC0WCwTpY=; b=u7nXwfaKsUhW94M9gwtNgnALi+
+	11ocIRjTZPmvmFrwsVIEsURrf3844a+OlrZe4PmaTttw9ZkG8QkUBrvUe2QKXrimhgdG75AlANn3g
+	1Tx8PFkBn0NGEEwm0g3X6/TdALW8QalChYWUd7S1Cw4J/CkRZOhtlR7IF1uvTzEh/yLN6sAGU+Z6l
+	ePJblE9Zfu1n12Yei9/tHxEU7hZaL34chTKIMNtzYx3CbUDgbqEBH3qgNdWn34F9DnQdhoiiDpIUM
+	1H784xxvRL2N8KWu56G7qd+4ZOwBlzkiXVA1m+YISNCRZuxSAJ9dIu27IAKz0uDFME0XBMmphgIuV
+	8ZSRtlEg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbMY8-0000000Cz5S-1lh2;
-	Wed, 09 Dec 2026 18:37:56 +0000
-Received: from mail-ej1-x630.google.com ([2a00:1450:4864:20::630])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbMY5-0000000Cz4H-0ui3
+	id 1xbMbp-0000000Czby-01hP;
+	Wed, 09 Dec 2026 18:41:45 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbMbk-0000000CzbS-1ZQY
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 18:37:54 +0000
-Received: by mail-ej1-x630.google.com with SMTP id a640c23a62f3a-c52640e8b95so241828566b.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 10:37:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796841471; x=1797446271; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZyHQg4zNhOepJ3yqqXIcqLXl/dWkCBgQL49t3k3bBPs=;
-        b=ToyabfE+4o1dLiUeoJb+rKcTLw+TTAyYGQu1wVrukv6uenVwIWkPXBFgX0S7A9Jkke
-         KMOSpPb93hlJWHlVhP481PM5awcOei/mxXPt5z5+XIJDY+PCApBWPBr9N87rT6f4v73L
-         me6umpnGzH0SwELmMLdaaaz+HEG16V/BXlaSg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796841471; x=1797446271;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZyHQg4zNhOepJ3yqqXIcqLXl/dWkCBgQL49t3k3bBPs=;
-        b=NxllkF/5XolQXCMZPH/vSYGSi8vBN8ZcQ1l4RDTUMk7s/47Pk3U+fBeYM6/8RyxAXy
-         TXsNgRRjkiuVcRxLNWAyMyoEC2DxCdHS85yE+UUH1FeE85HH6Onm8hh5KvQkUaf5clo0
-         gQcQPvdzhGU7bFH1cRxCQTAdww+DLVGO1AnL1lXrbWgTYyoId25HXoU86kM5k5+3OJID
-         YZirxu06rR3AXiaZI1faAW5Y4RZ8ahTgzQsTnu+4UqZcBD/tXo6SBuxpm1eICnwsvJHd
-         i9VzYDeRCziNvGs+i4Dv03y39quIyDukQ/gjt4JxfSxfbbPH8q1cSH/Cjdloxcg/BeTd
-         qHYg==
-X-Forwarded-Encrypted: i=1; AL+hErEE18jegouGudMoLMDtL9Nk/GSQ9iZsg3WKcd2vJBxduUiqIA4a6rmIbJp5FJ8S0Z/lTwveL/hmPRLQpAPrJ5ch@lists.infradead.org
-X-Gm-Message-State: AB4q+uF6fDU5dJGQgOFnqx/j1/HnogoZQPpGdijRSHgnG3DatLuSW7fH
-	dxNydvATbSOgMDmDHfq8LgUK3x7V8FXUOw6RX/0yfcdXjidUKA80fT0d4+FjPpuA89DFvQGPSl5
-	Nqc9OBkgd
-X-Gm-Gg: AZFdTZcIYhDOrUXrmmPBNsxLfZOzgYZN/xYx4NmDZngT3jqJle4U4TFtpCNzuUycVv3
-	s5Og4tAbdmgArhwgGySqKbgvHkWbnobe+Um6cbc/jgSdRQC4n6uBLVLYJl0UtVvRSGuNEv5+sHL
-	sSOXFrJoS+fmtZ9OYTPatzzvNe7FbaHGc6cPj0+N3NR/X1vXkSE5ArjnGAutf5CbQJZspMNcXcJ
-	NJvuYs63zZ3WehaKP/zSOjDFczTk0IRUW7iXGwyF4dEfm9JloCG3xJfM+aVojEW04hxBO9uAm0g
-	yHrlVIMg5WKEDY2iBfcy7hnVufHib3UiLtj94lsP9gaUcNBiM246FhywATH7mbBxZ6U6GkDHs6y
-	AlVY9nZu6mJOJ0lVNjNscMBkD0uvSkM1PtXcp1Bp4XJp9uj+oZ4dGd1f5nJYaGF9lEkYrmaXwlp
-	+s7VyviMY9XrRbGhLDqZ0mpbG4GWSJpTNR8FutT8C14gS+uTDus7gLX+lU8pzwTZSMtGSY8h3ib
-	sd1L6XYQAoFtlJTZJc7715xKspJoKrXwbqp+k41Vnjv4WlnHxfInEOgludREKzcZd/WWuaA9cWk
-	B0mhMb9FvGvwHY955hrDqUtt9PCYMgEAyvvY9Rs7naBRduJYPnb629mF4QYZWTT17XjK
-X-Received: by 2002:a17:907:96a1:b0:c55:5eb6:7ee8 with SMTP id a640c23a62f3a-c55962a08e9mr316295366b.42.1796841470720;
-        Wed, 09 Dec 2026 10:37:50 -0800 (PST)
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com. [209.85.221.44])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c98e83sm100987166b.81.2026.12.09.10.37.48
-        for <linux-arm-kernel@lists.infradead.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 10:37:50 -0800 (PST)
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48e09aa5264so812562f8f.2
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 10:37:48 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFHP/Ez8b7nqqD/s5dkZd7B5WP7xwaXaprjJn08PwqMLaoFvGlrI8nO+v9+0mf6xk3wwjYb1gRExelFR5oWWyea@lists.infradead.org
-X-Received: by 2002:a05:6000:29d9:b0:487:b50:101c with SMTP id
- ffacd0b85a97d-4e040259e0dmr5289829f8f.5.1796841467707; Wed, 09 Dec 2026
- 10:37:47 -0800 (PST)
+	Wed, 09 Dec 2026 18:41:42 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EF2861476;
+	Wed,  9 Dec 2026 10:41:35 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id F190C3F871;
+	Wed,  9 Dec 2026 10:41:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796841698; bh=N6H5rLjMW9OoQlGOMGG1KOfI2R0eyxbw+myl/zMy5pQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=tl4WFICNWcq9r4L6oaF/3/C/eaDLXu7mGD7WHjAkKDRr9lEkBIb11GD14ZUCcRSzl
+	 IhYZke4h6dp79dt1ct48KjtcAjz3N1ylA9G5CelQyGPN+SDsahGpgSPynGP6n97+OE
+	 uFT0mF1bKXk6HPmYWAdS2CaRiFvK+xOt8v8iq1KU=
+Date: Wed, 9 Dec 2026 18:41:34 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Fuad Tabba <fuad.tabba@linux.dev>, Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	linux-arm-kernel@lists.infradead.org, llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, Fuad Tabba <tabba@google.com>
+Subject: Re: [PATCH] arm64: barrier: Hide the ternary nospec helpers from the
+ compat vDSO
+Message-ID: <axmg3oYcGYkp9Z0w@arm.com>
+References: <20261209092740.1055831-1-fuad.tabba@linux.dev>
+ <CAHk-=wgcro99UyPOiYs3dkjUW_iuUm51o3=-9pc=131dBDojQQ@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261207221902.1761867-1-dianders@chromium.org>
- <20261207141749.v3.3.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
- <14ece239-497a-49ce-8d95-d789432aa142@linaro.org> <CAD=FV=UNvwncoGxBEAk4SXw7oFhDSOCGV0UvbVihZd4e1EH7RQ@mail.gmail.com>
- <cdf3ffa9-7981-4286-bb5f-78914bdca1ef@linaro.org>
-In-Reply-To: <cdf3ffa9-7981-4286-bb5f-78914bdca1ef@linaro.org>
-From: Doug Anderson <dianders@chromium.org>
-Date: Wed, 9 Dec 2026 10:37:36 -0800
-X-Gmail-Original-Message-ID: <CAD=FV=WJ2u4TAqfSbEMeAWXZ85W3h3iqpw1ztn+d8cJVVN8k0w@mail.gmail.com>
-X-Gm-Features: Aa3M54r4XwUYSo7zcH_F9eUjrrHhL6iI4J0m-OJ2qN3bkLIhesvRX7W_gHkpEaQ
-Message-ID: <CAD=FV=WJ2u4TAqfSbEMeAWXZ85W3h3iqpw1ztn+d8cJVVN8k0w@mail.gmail.com>
-Subject: Re: [PATCH v3 3/4] dt-bindings: mailbox: goog-mba: Add goog-mba
- mailbox bindings
-To: Tudor Ambarus <tudor.ambarus@linaro.org>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Lucas Wei <lucaswei@google.com>, 
-	Joonwon Kang <joonwonkang@google.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
-	Subhash Jadavani <sjadavani@google.com>, Peter Griffin <peter.griffin@linaro.org>, 
-	=?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
-	Brian Norris <briannorris@chromium.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-samsung-soc@vger.kernel.org, Juan Yescas <jyescas@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAHk-=wgcro99UyPOiYs3dkjUW_iuUm51o3=-9pc=131dBDojQQ@mail.gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_103753_317945_0CD454F0 
-X-CRM114-Status: GOOD (  21.27  )
-X-Spam-Score: -2.9 (--)
+X-CRM114-CacheID: sfid-20261209_104140_793993_5207B4E7 
+X-CRM114-Status: GOOD (  26.91  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,56 +76,141 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Tudor,
-
-On Wed, Dec 9, 2026 at 3:45=E2=80=AFAM Tudor Ambarus <tudor.ambarus@linaro.=
-org> wrote:
->
-> >>> +  The "host" of an MBA instance has full access to everything in the=
- MBA
-> >>> +  instance. It can access its own private set of "host" MBA register=
-s, the
-> >>> +  "global" MBA registers, and all of the "client" MBA registers.
-> >>
-> >> would it worth to specify that the global registers are read only?
+On Wed, Dec 09, 2026 at 09:00:04AM -0800, Linus Torvalds wrote:
+> On Wed, 9 Dec 2026 at 01:27, Fuad Tabba <fuad.tabba@linux.dev> wrote:
 > >
-> > Yes, clarifying that makes sense. In hardware, almost all of the global
-> > registers are read-only identification and configuration registers
-> > (version, mailbox count, per-mailbox buffer sizes, etc.); there is a
->
-> Can configuration like google,{tx, rx}-queue-payload-words and
-> google,rx-payload-words be discovered by querying the global registers?
+> > Commit 41503c80bfc1 ("arm64/nospec: implement __ternary_nospec() and
+> > __ternary_nospec_eq()") added two inline asm helpers to asm/barrier.h
+> > that take operands with the "rZ" constraint. The compat vDSO includes
+> > that header and is built as AArch32 code, for which clang rejects the
+> > constraint:
+> 
+> Oh, interesting. I just copied the array_index_mask_nospec() case, but
+> obviously with the zero register case.
 
-Unfortunately, no. They are a property of the remote firmware. The
-global registers give us the total amount of memory present but the
-protocol agreed upon by the remote firmware and the local processor
-decide how that total memory space is divided up into messages.
+We got lucky I guess with this function as it didn't reach gas in the
+compat vDSO build.
 
+> So I get the feeling that pretty much *everything* in that header
+> should be protected by that
+> 
+>   #ifdef __aarch64__
+> 
+> Or maybe this should all be written as macros? I do note that almost
+> everything else in that file is macros, but the new __ternary_nospec
+> stuff copied the array_index_mask_nospec() case which isn't...
+> 
+> IOW, I'd like this to be a bit more consistent and logical - because
+> the bug happened simply due to copying existing practice.
 
-> >>> +        mailbox-array@5240000 {
-> >>
-> >> mailbox-array isn't a generic node name. Shall we use mailbox?
-> >
-> > I guess? I don't feel super strongly about it, but to me it feels
-> > weird to call this a "mailbox" since it isn't a mailbox itself.
-> > It's just the overall container of a bunch of mailboxes.
-> >
-> > Do any DT maintainer folks have any opinion here? I guess if I
-> > don't hear anything I'll change this to mailbox@ as suggested.
-> >
->
-> yeah, I'd keep mailbox and mention in the commit message that the
-> parent isn't itself a mailbox provider.
+Not a strong preference but I think a guard would be easier, covering
+array_index_mask_nospec(). Even if we turn those into macros, they don't
+make sense for arm32 vDSO.
 
-Sure, I'll change it to this unless a DT maintainer pipes up and overrides.
+There was a time when we had vdso/compat_barrier.h. It's still around
+but I don't think it has any effect as we ended up including
+asm/barrier.h directly and its macros get expanded before the compat
+one.
 
+I think we should limit how much we include in the vdso, or at least the
+compat one. Something like below (claude helped crafting it and
+testing). Not a fan of the guard in asm/barrier.h but we could introduce
+a generic vdso/barrier.h and include that instead of asm/barrier.h in
+the vdso code. Anyway, the quick hack, without dedicated vdso/barrier.h:
 
--Doug
+-------------8<-------------------------
+diff --git a/arch/arm64/include/asm/barrier.h b/arch/arm64/include/asm/barrier.h
+index a81bcdcf12bf..052ee1b35263 100644
+--- a/arch/arm64/include/asm/barrier.h
++++ b/arch/arm64/include/asm/barrier.h
+@@ -9,6 +9,14 @@
+ 
+ #ifndef __ASSEMBLER__
+ 
++#ifndef __aarch64__
++/*
++ * The compat vDSO is built as AArch32 code and includes this header via
++ * vdso/helpers.h. Only give it the AArch32 barriers.
++ */
++#include <asm/vdso/compat_barrier.h>
++#else /* __aarch64__ */
++
+ #include <linux/kasan-checks.h>
+ 
+ #include <asm/alternative-macros.h>
+@@ -255,6 +263,8 @@ do {									\
+ 	(typeof(*ptr))VAL;						\
+ })
+ 
++#endif /* __aarch64__ */
++
+ #include <asm-generic/barrier.h>
+ 
+ #endif	/* __ASSEMBLER__ */
+diff --git a/arch/arm64/include/asm/vdso/compat_barrier.h b/arch/arm64/include/asm/vdso/compat_barrier.h
+index d7ebe7ceefa0..eb8d001f4261 100644
+--- a/arch/arm64/include/asm/vdso/compat_barrier.h
++++ b/arch/arm64/include/asm/vdso/compat_barrier.h
+@@ -7,29 +7,19 @@
+ 
+ #ifndef __ASSEMBLER__
+ /*
+- * Warning: This code is meant to be used from the compat vDSO only.
++ * Warning: This code is meant to be used from the compat vDSO only, via
++ * asm/barrier.h.
+  */
+-#ifdef __arch64__
++#ifdef __aarch64__
+ #error This header is meant to be used with from the compat vDSO only
+ #endif
+ 
+-#ifdef dmb
+-#undef dmb
+-#endif
++#define isb()		asm volatile("isb" : : : "memory")
++#define dmb(opt)	asm volatile("dmb " #opt : : : "memory")
+ 
+-#define dmb(option) __asm__ __volatile__ ("dmb " #option : : : "memory")
+-
+-#define aarch32_smp_mb()	dmb(ish)
+-#define aarch32_smp_rmb()	dmb(ishld)
+-#define aarch32_smp_wmb()	dmb(ishst)
+-
+-#undef smp_mb
+-#undef smp_rmb
+-#undef smp_wmb
+-
+-#define smp_mb()	aarch32_smp_mb()
+-#define smp_rmb()	aarch32_smp_rmb()
+-#define smp_wmb()	aarch32_smp_wmb()
++#define __smp_mb()	dmb(ish)
++#define __smp_rmb()	dmb(ishld)
++#define __smp_wmb()	dmb(ishst)
+ 
+ #endif /* !__ASSEMBLER__ */
+ 
+diff --git a/arch/arm64/include/asm/vdso/compat_gettimeofday.h b/arch/arm64/include/asm/vdso/compat_gettimeofday.h
+index a03e34b572f1..9ff3f4e074ae 100644
+--- a/arch/arm64/include/asm/vdso/compat_gettimeofday.h
++++ b/arch/arm64/include/asm/vdso/compat_gettimeofday.h
+@@ -14,8 +14,6 @@
+ #include <asm/unistd_compat_32.h>
+ #include <asm/errno.h>
+ 
+-#include <asm/vdso/compat_barrier.h>
+-
+ #define VDSO_HAS_CLOCK_GETRES		1
+ 
+ #define BUILD_VDSO32			1
+-------------8<-------------------------
+
+-- 
+Catalin
 
