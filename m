@@ -2,79 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E50E606A335
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 20:59:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B98D0606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 21:05:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nPi1AsC+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQeexX6W
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WmykhIVQ;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qNCtrHRU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=3c5pTjAClfsoeBzEGQW/TR08Yc8vtjg9AYXbCzXH80U=; b=nPi1AsC+TVdePy
-	3iNP8J1ja2U5iSx+boGp2pWymc/kKeIWLb06R5CYNN2Q2bJRNMkERuoikPOkCCUShN8LrST18tbmD
-	B1SSRhx4afC9SXrQ0O9P8wyQb6+DjAc8PvEmsRz1GCi5pNjTfT2sbDY2SPCjy5BbUWwhm6kNNcEFB
-	1LHokqON4Oot3NJt4Pb4vQKO+UPboLYDmAA8lkF6y0DevruKT3Qga1Oi0GV5Qe9XoOVLLY4FXD2UY
-	cAocQQaS6oWz7w0tBQGK9tJv+w/9KqTLaXBOTkRon6bHOg3RO0ekro1ihMBD2FYS+w5RCDE8/cVqU
-	k7mI+B41O75SJeKqxqWQ==;
+	List-Owner; bh=f60nKPQA0eUYJe6ckGc9yR7FBEjTLviBNTol7UbHd7U=; b=WmykhIVQX/H//S
+	iOl+8Yu1VADV3u3qJ8erV0Tam82WpBp9HTG1yiZecLNqSVqMszpduAWKYhngW8YuMTGTZmkYm4yCS
+	rJrodjNH0RpmCp666ao2l+WjBJjltHXMFih3E4tyghr4LGxyHRxCo0jFu+ivNyQ+qJROej13QdYzQ
+	cmI1+M6HcWeULgSr7ssYNWG0smYsDn4jmegFOTmDBvMh9CO+JaMevz1rRvsnI5Up3X+vnyoevsUlA
+	YUw9F8QAKUd8f67qFq/0y+SGZ9DtZFSYaJQQdRoZ3NHXEiMHecrpRhbk4kictSs7zF3QXRB9dv/VW
+	4+oeLdlPgwwBDp9p06/Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbOko-0000000DJH2-0OcN;
-	Wed, 09 Dec 2026 20:59:10 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbOqh-0000000DJb5-0jUT;
+	Wed, 09 Dec 2026 21:05:15 +0000
+Received: from mail-dy2-x00.google.com ([2607:f8b0:4864:36::])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbOkm-0000000DJGY-4BFx;
-	Wed, 09 Dec 2026 20:59:09 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DF9B160F99;
-	Wed,  9 Dec 2026 20:59:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90E581F0092B;
-	Wed,  9 Dec 2026 20:59:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796849947;
-	bh=3c5pTjAClfsoeBzEGQW/TR08Yc8vtjg9AYXbCzXH80U=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=DQeexX6WtVm2cct9rdC3lZouNrbaWYMNSWNVPZyPRjk/jsHVqJxxBZ25/Cw4xklce
-	 5Uy3xgeqR+a8Oi5y24SX2nmJmQxgU4Pkxj6UD3j+ORdbmtCrEb9M8LmROeiC1rCt+u
-	 +sdKChEFfcAPOZ4z/R1F1qIz9pBPBf1aZY0n1kzp27KrVaqbUh63kqY7SFaadLdWoX
-	 p0fvHZrfmKvtNFK1vu/sbaChF9RIsA/RFIGxi87jBCHTAUj5o6Q/toAh2iRzw1VLbG
-	 2wf64mobJzy+bPMp6gX580eFeGkWMTf9NMCAbAiS465p9sBiooHqIoQolmIrRFnx31
-	 6V1jU5wOrArzA==
-From: Mark Brown <broonie@kernel.org>
-To: linux-sound@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Jaroslav Kysela <perex@perex.cz>, Liam Girdwood <lgirdwood@gmail.com>, 
- Sugar Zhang <sugar.zhang@rock-chips.com>, Takashi Iwai <tiwai@suse.com>, 
- Markus Elfring <Markus.Elfring@web.de>
-Cc: sashiko-reviews@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>, 
- kernel-janitors@vger.kernel.org, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>, 
- Christophe Jaillet <christophe.jaillet@wanadoo.fr>, 
- Florian Fainelli <f.fainelli@gmail.com>, Frank Li <Frank.Li@kernel.org>, 
- Michal Simek <michal.simek@amd.com>
-In-Reply-To: <920dbb55-2d41-4e12-b5a5-da3bef89020e@web.de>
-References: <920dbb55-2d41-4e12-b5a5-da3bef89020e@web.de>
-Subject: Re: [PATCH v3] ASoC: rockchip: pdm: Use devm_clk_get_enabled() in
- rockchip_pdm_probe()
-Message-Id: <179683884670.65207.9312921433740578437.b4-ty@b4>
-Date: Wed, 09 Dec 2026 17:54:06 +0000
+	id 1xbOqe-0000000DJaY-35f8
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 09 Dec 2026 21:05:13 +0000
+Received: by mail-dy2-x00.google.com with SMTP id 5a478bee46e88-327b1d5824fso749334eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 13:05:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796850309; x=1797455109; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=f60nKPQA0eUYJe6ckGc9yR7FBEjTLviBNTol7UbHd7U=;
+        b=qNCtrHRUSjCiR+FJAWzZsv6Gp1qiBexx4SqeLMyjB2n80v8ydEy+/vIyJti1BWqJnH
+         c2Gfthh9xv58YEmpt8CAXCAqdVjbmO6eYRcrjTKb1DI4uq6NY7kKlEqi3rP5FAEVYIRh
+         e5h1b7h48qTgWAfRo5Q71bDEdlRYw1J5URAYaMgWRgikn13hJ+ql3HFsnYPEjcsJUpE0
+         +hrKCN5r7QHg1ooCX+MmzjrqzQyLS7VlsD38yCpvo7utNi9cI3vjKIlkjHBLtQDn3v0E
+         he9vk2krD4PdU4eMo72Y+vF6MXWEKRA8ROyeFIg9ysbZBMJdKokRiIAqBlcSt2K0ApJb
+         XDRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796850309; x=1797455109;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=f60nKPQA0eUYJe6ckGc9yR7FBEjTLviBNTol7UbHd7U=;
+        b=KQYhFfkr6wwEM92RPIvzuuhKNTFfC3qQGZBityDZk9mZpiqYLdmqQuROz6Gazlbg+H
+         huPBHNmKsdiG+Rzc5PmP8E/XfgGFHTSxAPDmxN3XkgFRE0QoftTG5jHPYMxTPPsQaNQR
+         jVCCBskH8IWx9Zj2FsFDDJ0In5pyJor/ivzuPSAPyACPceFSBZwVbMtpJw8nPK/2rbdu
+         U3q/VbEKu/08e1W+LjPSqHAVVBW0sOgEZO+cxyfMZrJjERk365jyMWC5Z/zpOoXo4bj4
+         aYjZSFOtfdvPWYEzJCuFS9uKZGO65gYHkikvi9vqlPmLw0bMeRHt+XPjj8Ea0qfPMeFu
+         cnZQ==
+X-Forwarded-Encrypted: i=1; AL+hErHElgenXFH8270ycyOCtCKqjqbzuh/8Q4BksUiBoJJ+/0cqBGk497j03vznLkkiJGXiW5JPzX+JrE6WYDAsgLoR@lists.infradead.org
+X-Gm-Message-State: AB4q+uEe3SAqQOkFOP+WXB+/M8oocleUwrmRaICSDkr4NEkeXJ0XDFx7
+	UcRgTHEBr41J7dQ6TUi39ypFAHWkUrlfkIA6MPbdwNXlZvZQsej225E8cPdIo5jkpTY=
+X-Gm-Gg: AZFdTZcf5YL7s/TihPxfcqRD7sv926GVF2Evg+2VUya+8l+VxLSmZX08UKWpd0CIl8G
+	G4CURjt01Ul34MWdVTIfXkUXwOdtA2EFm0c6EWdbXI7eF8gxJRLOG8r1DZMz24TFFob7JNu/1Kr
+	2PtcrJL+hIN+hqOxcx7SG93N+t6+mImZUmBweMLRXWJDuKZ2rz2tJc8ttIcEv9IYFwQSOk1liS9
+	Rql7FjQXxessd0UudUzb3u0RqBHmAZ2eM791QnNU9NibcPNfL03J9f7KO058WkgGUSTwLi2SWnJ
+	tAzybh3i/vrDiOOn/aY7ZSilBGGvE2hNmYD06I6ttLRaGVn4/meOMz8PNq/OZddf1fatffg5tfr
+	du5FLNe/hdkYtKGeSMWnxoL6+sz8DsU+oHLaJW64vM9smjueP1R+LM4c1/y9FBm3ThpCSfb4xG2
+	cRz5Ve/w3zQ8VcGXyaQdhuXFEbD1HwxICG7Zl9nm4/9a+Qy8Q8R2ii4elkEd51uq8OEAzyZhCdA
+	v6ja6G8AhWHVcuEn35DkNXargIG9njFABwgCsZrtV5Wy4aXD9lfIgfyvrp2is/U0X4WnjZoV0fO
+	jW5Z7nC3RwbOYYF0k7fg51zWMd+vVtmXSK+xoXNjVuUH6hoLYtBUVOUXuEy7R5VWsYscNfAVna0
+	LjSXe/1h3Il6CoNBkEsYQeDvs3hVxHzX0VjYcKJ3k1RST4mFDKRTHA+LkNxjDl4Urpj9UoPaZjS
+	EBIt8sSpM6TA==
+X-Received: by 2002:a05:693c:87da:20b0:386:c850:1f25 with SMTP id 5a478bee46e88-389bc522ed0mr3894410eec.21.1796850309391;
+        Wed, 09 Dec 2026 13:05:09 -0800 (PST)
+Received: from [192.168.1.16] (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becab538sm11630136eec.1.2026.12.09.13.05.08
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 13:05:09 -0800 (PST)
+Message-ID: <913e4546-2d70-41f8-8e05-1a68d74abbe8@gmail.com>
+Date: Wed, 9 Dec 2026 13:05:07 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [GIT PULL] soc: deprecated platform removal for 7.5
+To: Arnd Bergmann <arnd@arndb.de>, soc@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Russell King <rmk+kernel@armlinux.org.uk>, Vladimir Zapolskiy
+ <vz@mleia.com>, Aaro Koskinen <aaro.koskinen@iki.fi>,
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
+ Andrew Lunn <andrew@lunn.ch>,
+ Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+ Gregory Clement <gregory.clement@bootlin.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, Frank Li
+ <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+ Daniel Mack <daniel@zonque.org>, Haojian Zhuang <haojian.zhuang@gmail.com>,
+ Robert Jarzmik <robert.jarzmik@free.fr>
+References: <7d052ff3-6d0a-47ff-a1cb-b7864ad2c248@app.fastmail.com>
+ <6e65b544-ac64-42b4-a204-8bb2ea0008a7@gmail.com>
+ <bc0047b7-b1ea-47a0-b73c-2e7302952189@gmail.com>
+ <d071a834-353b-4552-bbeb-19bf4ffae3d1@app.fastmail.com>
+Content-Language: en-US
+From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+In-Reply-To: <d071a834-353b-4552-bbeb-19bf4ffae3d1@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1162; i=broonie@kernel.org;
- h=from:subject:message-id; bh=QJNLP0Ck1qtVw5YX3HSQmCaNNc01L6sHq5LS6COnq1A=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlD4r5TW8O6xf3/f7z9ckr9yev1uO9l/bwWNG/ri1/b
- V23X5ZR6ihlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBEUpoZ/kd0TutfZ+C6QOK3
- taaEerL5qTyBCb7xxhdYr0nFNL5q2sfIcI1voo7XwVmaMhvf3i//29cx+ff+xI1y8zuVXriXu9r
- c5QAA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_130512_813173_4F509685 
+X-CRM114-Status: GOOD (  30.14  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,43 +119,75 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DATE_IN_PAST_03_06,
-	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-4.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 09 Dec 2026 12:23:30 +0100, Markus Elfring wrote:
-> ASoC: rockchip: pdm: Use devm_clk_get_enabled() in rockchip_pdm_probe()
+Hi, Arnd,
 
-Applied to
+On 12/9/26 06:28, Arnd Bergmann wrote:
+> I moved the riscpc patches to the end of my series when you sent your
+> patches originally, with the plan to upstream the other patches first
+> before restarting the discussion on riscpc.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+That makes sense. Thanks for explaining.
 
-Thanks!
+> I personally don't think there is any point in keeping riscpc alive
+> when gcc-8 drops out of the list of supported toolchains even if
+> you have a patched gcc-16, as those patches are unlikely to get
+> upstreamed. The lack of atomic stores to 16-bit integers breaks
+> assumptions that both kernel and userspace depend on these days,
+> which is also the main reason we don't support Alpha EV5 or
+> earlier any more.
+> 
+> Paul McKenney was particularly keen on phasing out riscpc from
+> the kernel in order to get to a more consistent memory model that
+> applies to all CPUs and have the ability to rely on 16-bit atomic
+> stores in architecture-independent code. The SCSI maintainers
+> in turn want to drop the acorn specific drivers because these
+> keep getting in the way of treewide cleanups.
 
-[1/1] ASoC: rockchip: pdm: Use devm_clk_get_enabled() in rockchip_pdm_probe()
-      https://git.kernel.org/broonie/sound/c/9997ab0cb9fa
+That is a very good point. I was just thinking of this issue in terms of 
+missing instructions, but I just realized that code could get preempted 
+in the middle of the replacement instruction sequence. I'm not sure how 
+I didn't think of that before.
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+I was not aware that the Acorn SCSI drivers were making cleanups harder. 
+Thanks for letting me know.
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+> I was also hoping we could remove riscpc along with sa1100 and
+> footbridge because that frees up a number of features that are
+> only used by either the CPU or the platforms (OABI, nwfpe, ISA
+> DMA, Acorn SCSI/network drivers -- the total is 30k lines of code).
+> If you actually use yours, I'm happy to wait with sending
+> my removal patches until the next gcc update forces it out.
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+Neither I nor, AFAIK, Karl Mehltretter (who wrote the Risc PC emulator 
+capable of running Linux, using an LLM) own a Risc PC. Risc PC hardware 
+is vanishingly rare, and when it is available, it is very expensive. I 
+was doing this for the historical significance/coolness factor.
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+I was planning to ask people to test on real hardware before merging 
+more significant changes. (There is an active Acorn forum where I could 
+have done so.)
 
-Thanks,
-Mark
+Given the fact that the lack of ldrh/strh likely causes things to be 
+broken in subtle ways, that none of this has been tested on physical 
+hardware, and the associated baggage such as OABI and SCSI drivers, I 
+say it should all just be removed as soon as possible, preferably at the 
+same time as Footbridge.
 
+Sorry for the noise caused by this pipe-dream retrocomputing project.
+
+(Side note: there is a third-party CPU card called the Kinetic which has 
+its own bus and memory and is therefore not subject to this issue, but 
+it is even rarer than stock Risc PCs. Linux also does not currently work 
+on it because it does not know that the card's memory can't be used for 
+DMA, and the fact that no one has fixed this in the entire history of 
+ARM Linux indicates that there are very few users of Kinetic cards.)
+Ethan
 
