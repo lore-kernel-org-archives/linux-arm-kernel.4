@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B1F1606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DE6B606A680
 	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 08:25:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O4afaVqp;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aeD77rZr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0Y9A+oJd;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=biq6mxja
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=OxBXTR9l1gj4d6Vdmt+h81jK/XnADvbxZwUyX5pTIjU=; b=O4afaVqpTuhzc8ijCaJDLlu82k
-	8YUpjyl/tq5D9O9yXbPYjIN2y8UVYDJ3s/O0H0ZK1KTOi9nKNFBa8Nmy0uBLCIHimn2OkEUJUJCoG
-	g31NNJFI7OlQDK08wYVfCvkl828GXLNANcOz48nnn/HyrmatajTlvyhx5ROprV5FNFcvvgMXtj14V
-	ie2WiGyYpZDhZGjPERmKU3qjhZ49hlKsC4RLjRULBZ6AWtnQrO9+JS5SnXfWaKGtNUHJ6io564wP1
-	MdDPqh8vOAnE0QGF4SQHZX1dqlxcXWQ35ahJS8jqRlbxoObzTmEefxlnN0re92n/WcbferiAL/4Nb
-	KybrFv0A==;
+	bh=gIMkxMO3QmYGdh0Pg+Il1paCx0EFsLmCtA0xbIyNY5M=; b=0Y9A+oJd0Wk+kWaMmMnXefAYNe
+	oV6hwY3QrXiLZ353fnWrmxCSrJcLKtd+aRG+pNRLWDv9Yx+6c1kK8O4iNye37PB3IHl1EVSlNi9BB
+	jFntAcTX1QbBLcRshSdEDoyaxIdw0x0cYWGVW2QTRVRfM45Ma9Yseml0qtYxCRSUINp1QoKhnop9S
+	82TfF0O0GC7o+JhfpKL/xCGnkClc7p0icDFuPPJyG7a7/hq7Kakgid+61adEYLDQKR03WVpSnl8Cy
+	FY7ouOXz8g0OjJMQJ6ZJsEFbxPwhTNhdEu8tKtKjyQ1eo5QbKdJC7PZ91KE+UYLB+FIEo5couptc7
+	R5KZM+rg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbCyr-0000000BEFt-1ark;
+	id 1xbCyq-0000000BEFM-1Yp3;
 	Wed, 09 Dec 2026 08:24:53 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbCy7-0000000BDzG-27rH;
-	Wed, 09 Dec 2026 08:24:09 +0000
+	id 1xbCxN-0000000BDjS-0LFX;
+	Wed, 09 Dec 2026 08:23:39 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EDF0862065;
-	Wed,  9 Dec 2026 08:24:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A45741F00A04;
-	Wed,  9 Dec 2026 08:24:05 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6D9FE618E1;
+	Wed,  9 Dec 2026 08:23:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18AE81F0092B;
+	Wed,  9 Dec 2026 08:23:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796804646;
-	bh=OxBXTR9l1gj4d6Vdmt+h81jK/XnADvbxZwUyX5pTIjU=;
+	s=k20260515; t=1796804600;
+	bh=gIMkxMO3QmYGdh0Pg+Il1paCx0EFsLmCtA0xbIyNY5M=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=aeD77rZrVI4lNMLRuchajo/PxzY/M0V9d+gJ/uMdVBczwIA5YBDysGtn+7eD/QSXa
-	 TH0cfCYjaxw5M7WAN99m/FttTCZFya4n9lO90nv7I/e3gc8XZfUM9GztTiwQEJ517X
-	 LH7RpZ1Kw/4NTxLx50zam9dWZQrpHDIKVc5K/Sue554oXaj/RUaFfeK33PPUfmeh3e
-	 dnby6k8Dgwrok5YZft8i+2u6i9N/PolQr7KDfUdL9pG1lA1vZfNyi5m1S6zdPWlzcm
-	 yy8RZvFF+XSxMX/bcSV9gchTrFWwmHjq1SIw/QRAg4yTV2+Z6bU+GaNUPIfUB622tv
-	 zrSq0ONbL27tA==
-Date: Wed, 9 Dec 2026 01:24:04 -0700 (MST)
+	b=biq6mxjaK7XAiaUrcuwUKSG8DltRx5hv1iHqH7bOpSahh8Dg54ZLm72OGM6N7Uia1
+	 eTNCyoZqz7dD+kph3MMYgrPEyw9Po82GjfSq2nKEZBRxCah1isxo4lhGE5MkYnrJII
+	 vEpDDfKz4LRRHR6iRJRH5Gfoya69NX5ZyLsM1hxGR0FeWRl9I6ZFsZbv2Tcc7lKWEX
+	 8yLb0L2z44j1tHt4UL7u/gP4ifhrIcJLGRAC1+gynwY9PIgorHrL4gt33zYFZIprfz
+	 C5TNuCzaD+OQHKPKwa2D0tNkYZr5/X4ha2PxqEF9DJ1XXy68SQnaQbQ7SXWQP9bosz
+	 5p3keHmmUmHyA==
+Date: Wed, 9 Dec 2026 01:23:15 -0700 (MST)
 From: Paul Walmsley <pjw@kernel.org>
 To: Atish Patra <atish.patra@linux.dev>
 cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -55,11 +55,10 @@ cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>,
     linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
     Conor Dooley <conor@kernel.org>, linux-kernel@vger.kernel.org, 
     linux-perf-users@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v9 19/20] tools/perf: Support event code for arch standard
- events
-In-Reply-To: <20260807-counter_delegation-v9-19-58658104e487@meta.com>
-Message-ID: <8cf2b647-b57a-60fd-c0c6-7fcccc3bcc60@kernel.org>
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-19-58658104e487@meta.com>
+Subject: Re: [PATCH v9 18/20] RISC-V: perf: Add Qemu virt machine events
+In-Reply-To: <20260807-counter_delegation-v9-18-58658104e487@meta.com>
+Message-ID: <538e0bc4-bbc2-c419-4845-66820c05bb00@kernel.org>
+References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-18-58658104e487@meta.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
@@ -73,10 +72,11 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
@@ -84,13 +84,20 @@ On Fri, 7 Aug 2026, Atish Patra wrote:
 
 > From: Atish Patra <atishp@rivosinc.com>
 > 
-> RISC-V relies on the event encoding from the json file. That includes
-> arch standard events. If event code is present, event is already updated
-> with correct encoding. No need to update it again which results in losing
-> the event encoding.
+> Qemu virt machine supports a very minimal set of legacy perf events.
+> Add them to the vendor table so that users can use them when
+> counter delegation is enabled.
+> 
+> Qemu is identified by its marchid. Older Qemu reports all-zero
+> mvendorid/marchid/mimpid, while newer Qemu reports the marchid 0x2a (42)
+> allocated to it in the RISC-V ISA manual [1]. Register the events for
+> both ids so they are available across Qemu versions.
+> 
+> [1] https://github.com/riscv/riscv-isa-manual/blob/main/marchid.md
 > 
 > Signed-off-by: Atish Patra <atishp@rivosinc.com>
-> Reviewed-by: Ian Rogers <irogers@google.com>
+> Reviewed-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
+> Tested-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
 
 Thanks, queued for v7.5.
 
