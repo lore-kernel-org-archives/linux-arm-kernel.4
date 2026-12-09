@@ -2,62 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 458C3606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 13:12:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D6D3606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 13:20:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kEK7AlT7;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=jZjvne3z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CTQ9ERyC;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=N/0kYucy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
-	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0dekCYcmVB4L7eXlVgoajUgZs6rl2YgNEshdb6CbHOU=; b=kEK7AlT7e9wSC9
-	TSUcByuRv8FcmQUBDt0D7bwLwczR8JSqbq/haG7E/OQixxn+IwOdWRMkM6HEGvxHfn0w+eYOybj2a
-	hF94+MrAP1dnESIuEkqwLvOsUn2tvJ1o4n8xqudQHWFy6lSquZpNC63KuzC9R/ok+eKS/1lCLVRxH
-	K7LSXzhCqP8e+dKGHlq9UVnzhFFeTYZGJ0oEvIP8KovjydVp4pEqXq5Wbes1ttVeMmc9j6Yvc8nql
-	QEnvhrsgT9WYSVoABG3g2wftw+ST4w/u/u2+df+j/WchX2v0Zv2ORKoOSpzzu9RqpRor/4md0HrlM
-	Dnuxi+Tdo0n2a9/UJN1Q==;
+	List-Owner; bh=6jPMmG3RCQ5XP+74VWlEpX+tuaG67C5qk0qDVIlTfYE=; b=CTQ9ERyC4khHWs
+	VWFmf+NXN4Oua6tNoTDvHHiX/a2M3KeuprzT3j/AgoUcdrDtfA2H6NsHW9nS/S/4HchR3sYalp+vN
+	hZ7+Hq5fOqZxrSJdEckkYXKR0Hwgr014eCI8uFneBKCsLqQKZEjDC9RIYzj6bo/7Kq3aL/3AZ70yA
+	T6U0kIY7657eLL5I6njixZeV6rgG2TWZnK78UCxntQiFoJKzeQp0Sw9XMCSFt7SyZo8mdOFrLXQa4
+	GE7xyG8MkKv3MUn5VV1iQ6FJ8+w83rBTYQOjl03luS10LhuyB5BZtMlkPBLBvMetb2oAXV1PVgFQ4
+	00/0m6naMKKiqcf4i/eQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbHTU-0000000C5tp-3hFW;
-	Wed, 09 Dec 2026 13:12:48 +0000
-Received: from mail-106118.protonmail.ch ([79.135.106.118])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbHTQ-0000000C5sj-2eas
+	id 1xbHaO-0000000C6Hg-1QK8;
+	Wed, 09 Dec 2026 13:19:56 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbHaK-0000000C6HD-2IT3
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 13:12:46 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796821959; x=1797081159;
-	bh=0dekCYcmVB4L7eXlVgoajUgZs6rl2YgNEshdb6CbHOU=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=jZjvne3zIRhqSBv1EsziglkjbiI7Y2QM6notN2PsbHUOQCVHiQZYjHUBFPE3O/VWM
-	 Hk2AIKJKKh9ofajMNtDbXhWJqqePdbmxIWvZyR9Qh2XHpxbdV3Ti/nrtYKHKgXDEY8
-	 ErncU2tZpNhOeg72tae4psAcavTGY3uWuQMQgJpjWfELS1HaYZBpJls2AOILT6ESI8
-	 ikTEIxLFQ9/KpR0UeTzo2rWmQWGnt9QBP4mTrcgcerdmnWFtHWoUiXtILsiHkr2ooO
-	 byAY+Y28rson5WWegDLvdJrLl0tJWDCx1b8/KOYbDQIqLaQrVgzsOsC6A2BpOetvu1
-	 yCcAnsEHFbsjg==
-Date: Wed, 09 Dec 2026 13:12:35 +0000
-To: Alexander Letuchiy <asalde.le1@gmail.com>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, Matthias Brugger <matthias.bgg@gmail.com>, Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev, devicetree@vger.kernel.org
-Subject: Re: [PATCH 06/19] clk: mediatek: Add MT6895 topckgen clock support
-Message-ID: <TcXydNskgLTHSg_s1LIe78tB_3JPNeyYOABzwlMuredpg7vsKnZoqctairBglM8L6JJ-dDgHoFO78GlIAILPjqBG3DjTEN2Ps4fdCGY7ras=@protonmail.com>
-In-Reply-To: <20261207-clk-mt6895-v1-6-50b3bea13c96@gmail.com>
-References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com> <20261207-clk-mt6895-v1-6-50b3bea13c96@gmail.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: d6a061971519b90b12326c558a0f7ef2bc960d0b
+	Wed, 09 Dec 2026 13:19:54 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2C86E1476;
+	Wed,  9 Dec 2026 05:19:48 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.80.61])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 514E43F632;
+	Wed,  9 Dec 2026 05:19:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796822390; bh=J1MH+hQhCNM5s8vF1QgKH9dTbBsZg6Rb2Dm4baJ8XBs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=N/0kYucy1PjEBGZoN5sSTzlWke9Uteqmm8veZ59sK1Mm1o7ZHdxzIpvZ73d+vjL/H
+	 WFh+YKDZZ1/Un8AttmRM4BvcAoxVqb92klFBbigCKsDpNSTZl3KX66pw4cXMhGith9
+	 vBS87GFy76lDPsdValxGpH3lNdxzY9ovtbueYnrk=
+Message-ID: <3f773a40-6915-4868-97a0-eeb47feaa86b@arm.com>
+Date: Wed, 9 Dec 2026 13:19:47 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Thunderbird Daily
+Subject: Re: [PATCH v2] arm_mpam: make the mon_sel_lock guard return -EIO
+To: Ping Li <leeonion.muyu@gmail.com>, james.morse@arm.com
+Cc: reinette.chatre@intel.com, fenghuay@nvidia.com,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+References: <20261209124943.2539948-1-leeonion.muyu@gmail.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <20261209124943.2539948-1-leeonion.muyu@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_051244_843358_EE85BAB3 
-X-CRM114-Status: GOOD (  19.71  )
-X-Spam-Score: -2.5 (--)
+X-CRM114-CacheID: sfid-20261209_051953_075820_89933221 
+X-CRM114-Status: GOOD (  17.54  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,108 +69,64 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Hi Ping,
 
-On Monday, December 7th, 2026 at 6:56 PM, Alexander Letuchiy <asalde.le1@gm=
-ail.com> wrote:
+On 09/12/2026 12:49, Ping Li wrote:
+> The mon_sel_lock guard class reports -EBUSY when the lock cannot be taken,
+> but every other failure path of mpam_mon_sel_lock() returns -EIO.
+> 
+> Encode the error with ERR_PTR(-EIO) in the guard class, so that
+> ACQUIRE_ERR() reports -EIO as well. The cleanup must not unlock an error
+> pointer, so it now uses IS_ERR_OR_NULL().
+> 
+> Suggested-by: Ben Horgan <ben.horgan@arm.com>
+> Suggested-by: Reinette Chatre <reinette.chatre@intel.com>
 
-> Add the driver for the MT6895 topckgen muxes, dividers and audio
-> clocks. The gates of the multimedia muxes disp0/1, mdp0/1, mminfra,
-> img1, ipe, cam and ccusys are voted through the hardware voter.
->=20
-> The voter registers polled after a vote are named DONE, as in the
-> vendor clkchk-mt6895.c and on MT8196. The vendor clock driver calls
-> them STA, which on MT6895 is the name of the busy registers.
->=20
-> The vendor kernel for MT6895 does not describe the UART mux in
-> CLK_CFG_7, so its UART gates have a dangling parent. Describe it as the
-> vendor driver for the closely related MT6983 does: a 1-bit field at
-> bit 8, gate bit 15 and update bit 29, with tck_26m_mx9_ck and
-> univpll_d6_d8 as parents. On MT6895 the preloader selects the second
-> input, and the frequency meter reads 52 MHz there, which matches
-> univpll_d6_d8.
+You don't need a Suggested-by tag just for Reinette's review comment.
 
-Is tck_26m_mx9_ck a true clock or downstream leftover which can be
-replaced with clk26m?
+> Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
 
-> mfg_ref_sel and mfgsc_ref_sel are only the reference/bypass parents of
-> the GPU muxes, used while the GPU PLLs relock. Don't let them propagate
-> rate requests, or GPU DVFS could retune MAINPLL through mainpll_d5_d2,
-> as fixed for MT8189 in commit 838ddf25b4f1 ("clk: mediatek: mt8189:
-> Don't let the GPU reference mux retune MAINPLL").
->=20
-> The EMI muxes emi_n_sel and emi_s_sel have a fourth input, EMIPLL,
-> which the vendor driver does not list; the vendor driver for MT6855
-> does. The bootloader selects it, and the frequency meter reads the same
-> 200 MHz on both muxes and on EMIPLL. EMIPLL itself is not described:
-> it clocks the DRAM and is powered by the SPM and the DRAM firmware, not
-> through its software power bits, so the PLL ops would either take it
-> over at registration or turn it off as unused. The two muxes are
-> therefore orphans.
->=20
-> Signed-off-by: Alexander Letuchiy <asalde.le1@gmail.com>
+Reviewed-by: Ben Horgan <ben.horgan@arm.com>
+
+Thanks for fixing up my mess.
+
+Ben
+
 > ---
+> 
+> Changes in v2:
+> - Use !IS_ERR_OR_NULL() in the cleanup condition (suggested by Reinette
+>   Chatre).
+> - Drop the Fixes tag and the resctrl user-visible effect from the commit
+>   message: the ACQUIRE() sites do not return to resctrl, so this is an
+>   internal consistency change.
+>  drivers/resctrl/mpam_internal.h | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
+> index 1f86cc158100..b31a5b26e483 100644
+> --- a/drivers/resctrl/mpam_internal.h
+> +++ b/drivers/resctrl/mpam_internal.h
+> @@ -204,8 +204,8 @@ static inline int mpam_mon_sel_lock_init(struct device *dev,
+>  }
+>  
+>  DEFINE_CLASS(mon_sel_lock, struct mpam_msc *,
+> -	     if (_T) mpam_mon_sel_unlock(_T),
+> -	     mpam_mon_sel_lock(msc) ? msc : NULL, struct mpam_msc *msc);
+> +	     if (!IS_ERR_OR_NULL(_T)) mpam_mon_sel_unlock(_T),
+> +	     mpam_mon_sel_lock(msc) ? msc : ERR_PTR(-EIO), struct mpam_msc *msc);
+>  DEFINE_CLASS_IS_COND_GUARD(mon_sel_lock);
+>  
+>  /* Bits for mpam features bitmaps */
+> 
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 
-...
-
-> +=09FACTOR(CLK_TOP_MMPLL_D6, "mmpll_d6", "mmpll", 1, 6),
-> +=09FACTOR(CLK_TOP_MMPLL_D6_D2, "mmpll_d6_d2", "mmpll", 1, 12),
-> +=09FACTOR(CLK_TOP_MMPLL_D7, "mmpll_d7", "mmpll", 1, 7),
-> +=09FACTOR(CLK_TOP_MMPLL_D9, "mmpll_d9", "mmpll", 1, 9),
-> +=09FACTOR(CLK_TOP_TVDPLL_D2, "tvdpll_d2", "tvdpll", 1, 2),
-> +=09FACTOR(CLK_TOP_TVDPLL_D4, "tvdpll_d4", "tvdpll", 1, 4),
-> +=09FACTOR(CLK_TOP_TVDPLL_D8, "tvdpll_d8", "tvdpll", 1, 8),
-> +=09FACTOR(CLK_TOP_TVDPLL_D16, "tvdpll_d16", "tvdpll", 1, 16),
-> +=09FACTOR(CLK_TOP_MSDCPLL_D2, "msdcpll_d2", "msdcpll", 1, 2),
-> +=09FACTOR(CLK_TOP_TCK_26M_MX9, "tck_26m_mx9_ck", "clk26m", 1, 1),
-> +=09FACTOR(CLK_TOP_OSC_D2, "osc_d2", "ulposc", 1, 2),
-
-Where is ulposc provided?
-
-> +=09FACTOR(CLK_TOP_OSC_D4, "osc_d4", "ulposc", 1, 4),
-> +=09FACTOR(CLK_TOP_OSC_D7, "osc_d7", "ulposc", 1, 7),
-> +=09FACTOR(CLK_TOP_OSC_D8, "osc_d8", "ulposc", 1, 8),
-> +=09FACTOR(CLK_TOP_OSC_D16, "osc_d16", "ulposc", 1, 16),
-> +=09FACTOR(CLK_TOP_OSC_D10, "osc_d10", "ulposc", 1, 10),
-> +};
-> +
-
-...
-
-> +static const char * const seninf1_parents[] =3D {
-> +=09"tck_26m_mx9_ck",
-> +=09"osc_d2",
-> +=09"univpll_d6_d2",
-> +=09"mainpll_d4_d2",
-> +=09"univpll_d4_d2",
-> +=09"univpll_d7",
-> +=09"mmpll_d6",
-> +=09"univpll_d5"
-> +};
-> +
-> +static const char * const seninf2_parents[] =3D {
-> +=09"tck_26m_mx9_ck",
-> +=09"osc_d2",
-> +=09"univpll_d6_d2",
-> +=09"mainpll_d4_d2",
-> +=09"univpll_d4_d2",
-> +=09"univpll_d7",
-> +=09"mmpll_d6",
-> +=09"univpll_d5"
-> +};
-
-These look identical. Rename array to something like seninf_parents and
-simply use it for seninf1 and seninf2 (and other clocks too, where
-applicable).
-
-Best regards,
-Roman
 
