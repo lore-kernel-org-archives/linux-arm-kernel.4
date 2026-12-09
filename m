@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C23F606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 11:14:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCA14606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 11:14:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wrYXMzib;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qsk+HdlC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bvHD9tA7;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZsIBx2E9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,83 +14,64 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9NGPKXxUvhfKlPVBZi7wyRvoPR9nhTSKJi1xu9i7M1w=; b=wrYXMzib0xAkBwHRf3ilvIDUEN
-	KHxx0tma+tGgIDBMOqe8Maxhp+zW/tmy3OghXrJa2z0tJhPUhvMpOivwcdcsEbm7cv6EZJQj7uRHe
-	ofYZD16UHnyfWBBfaFxJRxAnVW+8PNRo7iuqxh0zh9gJYllEGJ92QwE8bIsyAaJsLDjABxo0hW94e
-	aRsMz+OXZ43Ok3sQw1TucDbObUCtCDAQYaJN3yjme1ThpSkNl/6htXrbavBbm6Y4kOksngen0txoT
-	gJNBGmhidIYyvPrxlLH6Q5yljJcEo6xPu7q8T/r4epl0kKzuiE8yphCwf3tqYZW4/fVZwiy4jIdoz
-	Hmf7bNfA==;
+	bh=urLkU2rxd7+KmDL56yZxXmtg45aN80dUTqIlLoZm5YY=; b=bvHD9tA7zdzmduKVhCt1vVJ1wY
+	9tDgCUpFGzGPyPBL1ofZNFJlBAqL5Bt3GSFZKUlxWnQ9ft6lkOdYH2BuQN2oE1V9tYkFolZr1R7on
+	/Fn5fIjNGTgNG4bR2CLFv+luC7QnZ1+dmH0Mqc3slxFCKNSsm5LrTpo/jD39CSMfFh4BLVBCwiGKF
+	y5xyaPlDjZplHjsXzn8XapE8gx/8v3SmZOwdFMe6rp23Pq2rdb/fyCS1xIeVdsyCz3x69FSt5BKlt
+	1Ns0AL05vWB/8DCiGux5CfCcTh4FMZGeJy4aYj/saamG4tXLp0VZSzSIIsc5KYtnGAglyoB1to6Sh
+	IzhsURVw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbFco-0000000Bk4V-0S7H;
-	Wed, 09 Dec 2026 11:14:18 +0000
-Received: from mgamail.intel.com ([192.198.163.14])
+	id 1xbFd3-0000000Bk9C-11eJ;
+	Wed, 09 Dec 2026 11:14:33 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbFck-0000000Bk3C-3UHN
+	id 1xbFcu-0000000Bk6T-3FO6
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 11:14:17 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796814854; x=1828350854;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=9NGPKXxUvhfKlPVBZi7wyRvoPR9nhTSKJi1xu9i7M1w=;
-  b=Qsk+HdlC8fsL0X3T/jVg3KEl5A/GxFAE7TV6syjD6WzbmzZNIPKoYYrZ
-   Z/5ur+vaXokfBXjhn9ByXqP8WK0tYl2+QAmAa1zDkc2hjO2/kSoAANpOu
-   ttqTSsOJ8RRejQzgAJUgIgktgwgHW3K8NYRf2g9hEpqjb7COpRsPs8/Yr
-   Xj3FOvyw4vIxIj87KBy1hURbEixnEl6xk4z0WSGqhF1ZqfCF01I/MubYO
-   Gt5YqHmfwJcGU6fo4E4OhQLxszK9RWI8JGtiRp3niIKuIxQzcJ1zSGbv/
-   vdweATbVdvXWr3SQu/pVuuSHdJVZq6Ip3ObVfr/XKXoAOzhRC9Q1p//s7
-   A==;
-X-CSE-ConnectionGUID: +Y7ICMK/RN2lUUj5B1H0Qw==
-X-CSE-MsgGUID: gZyAh/s9RrG41CK4PkSQGw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5764195"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5764195"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:14:14 -0800
-X-CSE-ConnectionGUID: ZkcTvK4wRI2HP0754PpM8w==
-X-CSE-MsgGUID: B40GhPLJRNeES6DKDlBy9g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15843647"
-Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.67])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:14:10 -0800
-Date: Wed, 9 Dec 2026 13:14:07 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Lorenzo Pieralisi <lpieralisi@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Hanjun Guo <guohanjun@huawei.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, Leo Yan <leo.yan@arm.com>,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev
-Subject: Re: [PATCH RFC v2 5/9] clocksource/drivers/arm_arch_timer_mmio:
- Implement arch mem timer deferred probe
-Message-ID: <axk3_9xffzGkqBn_@ashevche-desk.local>
-References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
- <20261130-acpi-static-table-irq-probe-defer-v2-5-7e854fe7aecd@kernel.org>
- <axMDsQTXprYMTO7e@ashevche-desk.local>
- <axkeKlWUmWW3LOeC@red-moon>
+	Wed, 09 Dec 2026 11:14:24 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 2D7AD44295;
+	Wed,  9 Dec 2026 11:14:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 441071F0092B;
+	Wed,  9 Dec 2026 11:14:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796814864;
+	bh=urLkU2rxd7+KmDL56yZxXmtg45aN80dUTqIlLoZm5YY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZsIBx2E9rSiHt1nNPHImT+IgIGOnZqBDFzPH1lYJz2io4TlvJnQyBawoNcIZx3SP6
+	 +lE0iuuSTq6KQR0Op0RKAn1d4eFAUMPqsBi294eY6DWFyYrwDJyIvA1kJ2qV2NVk/E
+	 4UJT70f9LHh3Ii0KK1z+vT3FOIyQVeU6FOsqFQIpFfGcvbRsLKIKMea6hiLeB+7w1H
+	 D/2wdMM6asvjzdoqOWPLovab/2yNNjjINYUi6L4Rn2sWiD0NY/N2NhA7m8pi8yy4/Y
+	 4cj8K24ltHCFasJigQn41GpxDhXlXNk9JgGWKqiSwZBBwHErYzYuzQuQT5AWqvCFSR
+	 k2jTM6keLRP+w==
+Date: Wed, 9 Dec 2026 12:14:14 +0100
+From: Marek =?utf-8?B?QmVow7pu?= <kabel@kernel.org>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: davem@davemloft.net, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>, 
+	Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>, 
+	Russell King <linux@armlinux.org.uk>, Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, 
+	Gregory Clement <gregory.clement@bootlin.com>, Heiner Kallweit <hkallweit1@gmail.com>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Christophe Leroy <christophe.leroy@csgroup.eu>, Herve Codina <herve.codina@bootlin.com>, 
+	Florian Fainelli <f.fainelli@gmail.com>, Vladimir Oltean <vladimir.oltean@nxp.com>, 
+	=?utf-8?B?S8O2cnk=?= Maincent <kory.maincent@bootlin.com>, Oleksij Rempel <o.rempel@pengutronix.de>, 
+	=?utf-8?Q?Nicol=C3=B2?= Veronese <nicveronese@gmail.com>, Simon Horman <horms@kernel.org>, marcin.s.wojtas@gmail.com, 
+	Daniel Golle <daniel@makrotopia.org>, Dimitri Fedrau <dimitri.fedrau@liebherr.com>, 
+	Frank Wunderlich <frank.wunderlich@linux.dev>, Pietro Ameruoso <p.ameruoso@live.it>, 
+	Aleksei Sviridkin <f@lex.la>
+Subject: Re: [PATCH net-next 12/12] ARM: dts: turris-omnia: Describe the WAN
+ port multiplexer
+Message-ID: <axk2gdWw1w_WudUN@solitude>
+References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
+ <20261204110622.1106492-13-maxime.chevallier@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axkeKlWUmWW3LOeC@red-moon>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_031415_540396_866A0E7B 
-X-CRM114-Status: GOOD (  19.29  )
-X-Spam-Score: -5.0 (-----)
+In-Reply-To: <20261204110622.1106492-13-maxime.chevallier@bootlin.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -101,58 +82,46 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 10:23:54AM +0100, Lorenzo Pieralisi wrote:
-> On Fri, Dec 04, 2026 at 08:17:21PM +0200, Andy Shevchenko wrote:
-> > On Mon, Nov 30, 2026 at 09:54:37AM +0100, Lorenzo Pieralisi wrote:
+Hi Maxime, thank you! This looks very good. One question below.
+
+On Fri, Dec 04, 2026 at 12:06:21PM +0100, Maxime Chevallier wrote:
 
 ...
 
-> > > +#ifdef CONFIG_ACPI
-> > > +static int arch_timer_mmio_map_gsi(struct platform_device *pdev, u32 gsi,
-> > > +				   u32 flags, int *irq)
-> > > +{
-> > > +	int trigger, polarity, ret;
-> > > +
-> > > +	if (!gsi || *irq)
-> > > +		return 0;
-> > > +
-> > > +	trigger = (flags & ACPI_GTDT_INTERRUPT_MODE) ? ACPI_EDGE_SENSITIVE
-> > > +						     : ACPI_LEVEL_SENSITIVE;
-> > > +	polarity = (flags & ACPI_GTDT_INTERRUPT_POLARITY) ? ACPI_ACTIVE_LOW
-> > > +							  : ACPI_ACTIVE_HIGH;
-> > > +
-> > > +	ret = acpi_register_gsi(&pdev->dev, gsi, trigger, polarity);
-> > > +	if (ret < 0)
-> > > +		return ret;
-> > > +
-> > > +	*irq = ret;
-> > > +
-> > > +	return 0;
-> > > +}
-> > 
-> > This is almost a dup of map_gt_gsi(). Can you deduplicate?
-> 
-> Do you mean make it global ? I can do that though it will require a
-> !CONFIG_ACPI stub as well - not sure it will clean things up much.
+> +	wan_mux: mii-mux {
+> +		compatible = "mii-mux-auto";
+> +		#address-cells = <1>;
+> +		#size-cells = <0>;
+> +
+> +		port@0 {
+> +			reg = <0>;
+> +			sfp = <&sfp>;
+> +			takes-precedence;
+> +		};
 
-Yes, make it available for your code and the existing users.
+SFP port takes precedence unconditionally on Omnia revisions < 32.
+On 32+, it takes precedence by default, but this behavior can be
+changed. I am thinking what would be the most practical solution here
+after PHY mux supports changing the port from userspace:
 
-> First I'd like to know whether I should move the MMIO timer to the
-> fwnode approach, which would remove the need for this GSI mapping
-> completely in this compilation unit.
+- keep the `takes-precedence` property in the device-tree, and on boards
+  revision 32+:
+  - remove the property
+  - add descriptions to the GPIO pins that configure the precedence
 
-Okay, but if you still need it, make sure it's only a single implementation.
+- add custom `mii-mux-turris-omnia` driver that takes care of the
+  revision on Turris Omnia
 
--- 
-With Best Regards,
-Andy Shevchenko
+What are your thought about this?
 
+Thank you again for working on this!
 
+Marek
 
