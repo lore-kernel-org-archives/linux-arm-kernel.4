@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51848606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 06:31:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB014606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 06:31:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D1pDoUon;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuVPq0Us
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O1sw9DBM;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZAlSPPIW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=x5YwNgddURCa60u6WnKh6DaFgzcBMtDCkMTo9y7dYns=; b=D1pDoUonUPPw4VPEwYIt0QnpDV
-	3EMSWF9cE6zfkh/FySxQ1zCVghAvHnHHSU4UEHYzz9cIE5ezaOC2EeAyDMaMI5fultCpxcPxqaHlC
-	pkU6CBD+G/DDSBX7pNppUqZQ5Ql0TINyuKRGTQhhD375wU+jqsJfmRII+S7v3l54Zis9RzCbrDjCG
-	tq5Lcp8/uEIe3U+Rq9GbqsEw2MPqgpjnRlsb/SPfo4Q8ucdDYgtDsn3uBlyzL2Z9jmZzgw2qeqIiW
-	v0/eNZC9hoPNhIFzuTRWTvYtgIXiUKdGWfmon16PqXBKk72IJ8BzsJNnhEjZ34J2+x7mvhgTdeIXL
-	aXsbm3Vw==;
+	bh=ADYJG5mjHdyxAzJ4u00VSIuAvrDtqi2ZfhM3Si9jL0k=; b=O1sw9DBMBUNAPaXnwdg2l8A6yY
+	FlGbm624wBPS8WZvmG5qNqSNayk8xehz6a+PSrXck+GiXyt4UwJp3lNkNBMYqlKwcc5GoPtCXfs1H
+	+hKa22HFU0apozsy33xUp+/YQm3Eh2yq1hoaPuT2bGZsnx/iH8SjyCX3wmVSzi8Y6xbs39I0xawDS
+	Dhfuw3NPoHM22GrbyQMrSF+3n5wFv9qPFQEfwiyE29YT6NfXC1wbQCkUsyygVW4ZwoCcrJMhjRs5O
+	vejOu9aqzrmMz+wE5z5podNLM0PqwZhdmX+x3b1j1bFjKlzpG4jhncHh6VOYXbRrJ2qE6NMBqGrpG
+	hWvHzYVw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbBCz-0000000Axyz-4446;
-	Wed, 09 Dec 2026 06:31:24 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbBCz-0000000AxyQ-2x8W;
+	Wed, 09 Dec 2026 06:31:21 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbBCv-0000000Axx3-2I3X;
+	id 1xbBCv-0000000Axx1-1Kw7;
 	Wed, 09 Dec 2026 06:31:17 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B95A061D89;
+	by sea.source.kernel.org (Postfix) with ESMTP id BC26045428;
 	Wed,  9 Dec 2026 06:31:16 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796797876;
-	b=FtyjzZy/GEIZ1TwIErPYsQJ8jzP3bwmVLx4wX47XYOeV5TiSHaKYeYLTvUMH5fBvZcGv
-	 DRWDYRX5LQNntvD3i1BokoDzJKrqjWVZ4XDnQ7TNc8TkSOgtg23HCVpK6/Z97/v/VCtEN
-	 kLuXD90R/JT0AafXbqvgQ8lpJ1tkOZS3bW688opUMRnqf+YndqKAs/8w7YyoUYi+15iBn
-	 0U0/vQ6BUPrTqAbdJ4MwpsJYx/YJrW0fCSeDOdagn/brYzz79GZdstHa52SHt+44KJ4B5
-	 97KmsyL+nU9MtsgEEiUFyMdgt7KVH128IeN+sQX/H7a7l/5d1qN3Gdwkfxj+Ilif0MA==
+	b=NdforsjZIbGp5gOx5yFdDq0w0v87lFyk9ObSWdjrr8pn7nP7GODWeivmaAikxHSSY4xR
+	 vTFhXeDbJklxb5fWmScgrzd+aAS1umu/gdcFzb9UJnx1+FQGip5Befe8PdkxHrOchnzGV
+	 1Eq43W8UoZovlw8p6Iuf3RBEnC2ZvX18AYeMgkLmwEWwRAQPnLCbyC/wvmZrg0IsDRNs+
+	 CE9r1BP5Vb7VPFTuk5CeyjV7vu2Gz0aY8Bc/TtfI635NH1VY2sVudpIz9Tm3JjRd4QRDn
+	 LsqBf6hBJpk/NxD6j1c7fPSZ+Y6Lu0Q276AJ1+whF3FijpRsiXqiuQQ7T4Ai+k7NHpw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796797876;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=x5YwNgddURCa60u6WnKh6DaFgzcBMtDCkMTo9y7dYns=;
-	b=3G8IOsdpiUczq0zRlc/ucJ8QmpQn1FrfQEscc8H5Dd9Sn1N6GSUKy1yj6rEgLszTiqtj
-	 qTmp4RpPrKXNb5F5lOSd5EUq6YCY3NpEYR3p9GqTtkQTvz6rDXji0OMQC/0ijXj3PgV33
-	 msqZzeQP4YeGducgcbf1vlNU7YNHlGFbKQtesafXoZlwDNU3gOOvWTfNdWrDNFy64ptf9
-	 9vVWWX760leg+u9+FtWF52ArlTcd+0JXBiKzaJltXJg9pTR/G43LMq2POPziU4lR9pOOE
-	 bHf9xSJYE0n68OldXEEOEyLMXcurXn97SNGwczYm4a8Qe3QbjOyWdgQpWn+3BrL2OWg==
+	bh=ADYJG5mjHdyxAzJ4u00VSIuAvrDtqi2ZfhM3Si9jL0k=;
+	b=EEOUNhIgl0Ehswat98zVbnqfeLV+EAcppy6W5B356sgYe440v8xZuya9Wd4+CIaxmmjI
+	 j/qkt+3jSf3QA6gGAYF4YoNwmZQyw0zvUwOzNJ0Z0m5zxKXIsnuCvK5cQawedBUQsUSXi
+	 rLDMFDXJuVn+4HwU3tud9W4bK+OLI+Pp0v3amLcLqVABj7IjoYNueqqs69O05Gcp7MqjS
+	 G4LbOIVzbCRteb0NxyFN1HOiKR7SAKRe7G0EGIUt3sDBtiPzpUq+0SG6U5kIaLIGxpjsR
+	 0DI2QsMsf2Ii7SKE2tdQY3NZ9CKNXQv5KSKExP1u9Tq3j7olCPtzvYyiokID3neWkvQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E08A41F00A11;
-	Wed,  9 Dec 2026 06:31:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1C2A51F00A10;
+	Wed,  9 Dec 2026 06:31:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796797876;
-	bh=x5YwNgddURCa60u6WnKh6DaFgzcBMtDCkMTo9y7dYns=;
+	bh=ADYJG5mjHdyxAzJ4u00VSIuAvrDtqi2ZfhM3Si9jL0k=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WuVPq0UskElVHr2bBil9QgO3HSDhx9A0a04dbHqsHWfgeCfJ4WGQscRqeUuAT/wdP
-	 skQJTdt1TRqCcmnrqg+FL90nyJx2uR3AsjfesR5oMujN9bLVNbneQY9uoOqK170fzY
-	 KTVnmO6jN61GuguCR1i0cGpozNALtjZ+nVXPOft3gnUxLacNxx5pxupEpi+NTDmBV/
-	 dAwyzCa7S1iQD1tqm3CY8l2F0nfREAPWcL1a+Os5j2fvZ8HzQLTNiuCCUmpLgSd18f
-	 IOKupB23Y5c5i+92alWUf2yUEeVV8OOiT5rD1e6uO/65VOXFpynAetBsnedeOdZiHZ
-	 2wodZpQCn/qNQ==
+	b=ZAlSPPIWvUiyJLbkcSO4JgoWFj4x5HX4F/QCli8+9DnIGt/vzWMjL3aoX1Ub00HDc
+	 ejnUOx2oBXo03J+Gl3f4W+ISuB8Gc44DnlSmm+8ZiysaSLjHm6O9wM/SJB8+5+ygrh
+	 xE8adSxV0OuIr229aUPdFhNEeI3qIbB1CzZklfTC1jBH5Ce6SUK1u+FQDPRKyd10PQ
+	 +azTmNkfbIcuADw7bJAdg2P0Rw3MbW6fxgNyNjyefkjzONeD3mlsyMN722XhO2uXns
+	 s4Lq5cQ69hTXOev6n9RD3ZOT7Wg9wR89l0/u7J6h3duuvZz8V23SK5VlzHYpJFfaXO
+	 0AfU0mZeI2V0Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6E2235175F;
+	by lkml.kernel.org (Postfix) with ESMTP id 9DF4151766;
 	Wed,  9 Dec 2026 06:31:15 +0000 (UTC)
 From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
-Date: Wed, 09 Dec 2026 06:30:52 +0000
-Subject: [PATCH v3 1/3] dt-bindings: thermal: amlogic: Add compatible
- string for C3
+Date: Wed, 09 Dec 2026 06:30:53 +0000
+Subject: [PATCH v3 2/3] thermal: amlogic: Support C3 thermal controller
+ driver
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-c3-thermal-v3-1-cbf64958257c@amlogic.com>
+Message-Id: <20261209-c3-thermal-v3-2-cbf64958257c@amlogic.com>
 References: <20261209-c3-thermal-v3-0-cbf64958257c@amlogic.com>
 In-Reply-To: <20261209-c3-thermal-v3-0-cbf64958257c@amlogic.com>
 To: Guillaume La Roque <glaroque@baylibre.com>, 
@@ -98,11 +98,11 @@ Cc: linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org,
  Xianwei Zhao <xianwei.zhao@amlogic.com>, 
  Liming Xue <liming.xue@amlogic.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796797873; l=913;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796797873; l=1574;
  i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
- bh=J/w87uliXI0xyAfTUiq1B1N9YGVHIvcgLGXxO9PbVK0=;
- b=J+Izl9XSV8nNyrQDjvDekj4nqbJ4K4ik4NwErtJg/1NnwFfUIk5pJGdrgoTyZCuPtt0TWv3FV
- dBFLDXM+fIzAzlhl99019pxfbMcTBTgO6viGlpoXHfJ3qfMGzQ/j2c6
+ bh=jvNzJ5dY9+0SO9+ih+uLyBkUQQKXlz08i/5HFaNNCrg=;
+ b=cWyBtMLao9cmhGm8esizCR+o56EVpDWRDQdkbwi1XFfFynXiyWL1awqc6LrEtTOFCk9kRxFmM
+ XG+PVGTmY1GDsCWPa2L3gnfQz00413OFe7LQmtLarwbGBUgeDdcSWrX
 X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
  pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
 X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
@@ -130,29 +130,47 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Xianwei Zhao <xianwei.zhao@amlogic.com>
 
-Add the compatible properties for Amlogic C3 SoC family.
-C3 family supports only one thermal node - CPU thermal
-sensor.
+Add the thermal controller driver for the C3 SoC family.
+
+The main difference compared to other Amlogic chips lies in the
+offset of the sec_ao base (referred to as u_efuse_off), which is
+handled differently. Everything else remains consistent.
 
 Signed-off-by: Liming Xue <liming.xue@amlogic.com>
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
 ---
- Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/thermal/amlogic_thermal.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
-index e72cb39ac635..ec9fc0399d4c 100644
---- a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
-+++ b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
-@@ -24,6 +24,7 @@ properties:
-       - enum:
-           - amlogic,a1-cpu-thermal
-           - amlogic,t7-thermal
-+          - amlogic,c3-cpu-thermal
+diff --git a/drivers/thermal/amlogic_thermal.c b/drivers/thermal/amlogic_thermal.c
+index 60728de6968a..a01ad3c54be0 100644
+--- a/drivers/thermal/amlogic_thermal.c
++++ b/drivers/thermal/amlogic_thermal.c
+@@ -279,6 +279,12 @@ static const struct amlogic_thermal_data amlogic_thermal_t7_param = {
+ 	.regmap_config		= &amlogic_thermal_regmap_config_g12a,
+ };
  
-   reg:
-     maxItems: 1
++static const struct amlogic_thermal_data amlogic_thermal_c3_cpu_param = {
++	.u_efuse_off = 0x108,
++	.calibration_parameters = &amlogic_thermal_g12a,
++	.regmap_config = &amlogic_thermal_regmap_config_g12a,
++};
++
+ static const struct of_device_id of_amlogic_thermal_match[] = {
+ 	{
+ 		.compatible = "amlogic,g12a-ddr-thermal",
+@@ -296,6 +302,10 @@ static const struct of_device_id of_amlogic_thermal_match[] = {
+ 		.compatible = "amlogic,t7-thermal",
+ 		.data = &amlogic_thermal_t7_param,
+ 	},
++	{
++		.compatible = "amlogic,c3-cpu-thermal",
++		.data = &amlogic_thermal_c3_cpu_param,
++	},
+ 	{ /* sentinel */ }
+ };
+ MODULE_DEVICE_TABLE(of, of_amlogic_thermal_match);
 
 -- 
 2.52.0
