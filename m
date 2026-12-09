@@ -2,75 +2,153 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0C6E606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 18:51:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4F6E606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 19:11:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z/BmjOuI;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AusGgCNW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T8fMqTQz;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jyyPfeex;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cPsTO2gU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
-	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:References:Cc:To:From:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=uWmW+a2qFltHf+pxdTwdOQciG/+vkkJHkq4+3b2HZq0=; b=z/BmjOuIpNp4E9
-	VG4xBI3atGuZuKRIB2/uLNdOZjzCL1i12LQUf49izBT1LfKtw3hlP/g2/pKuONF0YTMYv26f7oNP9
-	v3jXOci84rlvHwmAKTZrj0Gm5AxnNVHxMlmaH+TXgCeHlZaBrKBoh9xrik8dNlGKvsFviAqz0c03z
-	eLR6/11O/3hqKfVnK0bsJTzX2RilEWxRBJ9ZXAKi9GdwjpG14jTFQ7uqrVQI/ER24AcKhtesQDuL0
-	xS+s1sJrjmbqClu2EyZBvgrVAh88ocyFwxUZS2p+dxNPkXroYNtnKWD99m6g5EdLhzLrRKZ+OkuMO
-	/VPIX1xQ7A5iN5cFQ/nw==;
+	List-Owner; bh=DKQ5+9hnnsoPej6oz0LhKVDyGYf9scAHRWsYwsYORCY=; b=T8fMqTQzGsil2D
+	L9LXxU68uWgs5pwKbzfk0VbDOcfX/KjlSGsura52fP+xTdT5sdVi8ylZ67chI/Ew3HH691U425gJo
+	C5kQq2MJIk+TwpzrMHlDna1lwRaLkENSqK6n+jFruVanzbTKQiXT0ZE9QYgCVI7yvfpSLmSMH355g
+	pDRr4vCpQQb+KcAcPI3q4I9+k1Z74Dsfa7gaixm7YOAKEAlQrSTdhwNnZ71wLrJ1uoa0hLj283CE6
+	FKmw7msIlrliz3QNaixtfJURnhAQca/bRA5nIP1KN2i7fdIZB7oDw39TFiiKPRnwdvBZy8r/0oamT
+	swv0qG5ltt8VrGKMbgrQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbMlH-0000000D1U9-23lQ;
-	Wed, 09 Dec 2026 18:51:31 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbN4v-0000000D36M-1TPf;
+	Wed, 09 Dec 2026 19:11:49 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbMlD-0000000D1SU-0Ymq
+	id 1xbN4s-0000000D360-0gJx
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 18:51:27 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AF4F5448B3;
-	Wed,  9 Dec 2026 18:51:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A68F1F0092B;
-	Wed,  9 Dec 2026 18:51:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796842286;
-	bh=uWmW+a2qFltHf+pxdTwdOQciG/+vkkJHkq4+3b2HZq0=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=AusGgCNWnLnGl+RLn4cjmWKRNhznG9hYPRpDkFD9wafMXGFhqZSBaeaoREItY6R9J
-	 Y0Jzx7OsKL+d0XZ4SyBCSHN/DZEtarAHnvIDaUB/Bego/2xP4x5+ZsgSVNwlVXH2x9
-	 Jp2vx02lS4WV0R4g2Y+QHp2orwXQVwKSz2DBQsL8Ff3gXnjtZc5MkIKnOoJTG71xT2
-	 YhLpfI8W4wXLnSz/2VRDu9zwm1OtWemRpUDDjZ3zhup2FLkFAwzO9teH3Cg9Bo+m2d
-	 U2ag9C+9WNXu6wpKIs1wWWTd/7uy8b5JwWKSiK/XxoGHXNDot5AQATAMXzVvPz+uoT
-	 86hNSPKnQq5Pg==
+	Wed, 09 Dec 2026 19:11:47 +0000
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9FspIq3042978
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 9 Dec 2026 19:11:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	DKQ5+9hnnsoPej6oz0LhKVDyGYf9scAHRWsYwsYORCY=; b=jyyPfeexAdulC2FF
+	t+UArB/OYYFHUfQwdIDxE3pI+xZbVx8G2j0Kh621yb4U98sfOknJC68zqS4um5RF
+	KE5zNMbG36PG1cbhbgqHOPQuP5WNy5pakNHml2/u7kfVjJMVel6WVZ6AosaL1BvS
+	CkjJJD0c8F98mLhCQ2Y3NaN+cHkjFTq8lV8Bd0un5IGQleNw1R8uBfiWlZl97nN1
+	pSN77G3aqDS+BL2tO3FW7swHgQaeu4XfWHx6fchl8EAQ8tvYPl3dYhHXLJ0vTGro
+	4W5bkU7p2Vvpv/lmwgsC/yTXXOlnQxPCo165WPJkfgnXSimGgDFJ5NmVEdW9hedg
+	ECx3sg==
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf2amk3yh-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 19:11:44 +0000 (GMT)
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5d5ebd4f4so2894689c88.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 11:11:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796843504; x=1797448304; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DKQ5+9hnnsoPej6oz0LhKVDyGYf9scAHRWsYwsYORCY=;
+        b=cPsTO2gURwg/pDgTG+KSDNRdlDLSrGJK8zgSy16Oi3L3Gcn1Ol9/xn9OeRZP9Cbp3T
+         5MKTIvaTCrw6vkYOcvW5idUHgYhsfL8Hz4+f5g33qAxGC0ZkYAfxzRFIO8Lu3xuRzHeU
+         AXbbXGmKyzJs/yYU/h0lndzCF7EtzK2JwEa9iubKH8ShsnDauo2u7TrdMfdZHuUN0whx
+         WQIoGKGaK4yRz53/SUbh0jZiJQbYYfKiFycqb3X6En9sBPuU2mPaXd5yZPcEk34SWYMr
+         zfnsmbc4TIdW9SYltlSFPWbjvjEvW9/jEAelkjff/pgF0TdEkLhk3MzAki6Mo2DIpnVj
+         k8TA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796843504; x=1797448304;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DKQ5+9hnnsoPej6oz0LhKVDyGYf9scAHRWsYwsYORCY=;
+        b=qrvdpmcD2ryDi1c+JbJ8DVXd6OpabnNj0nQFD6BJb9DFUUssXiVKwqmEFdbTRYoU+t
+         3gvESPbqYTXlg/Z8rXDS1MXGsoiLIepSAOcPNwgJYzhXPkI+lzZ7FdlXmuXxtV5gTURu
+         uEtpqAkq6eOUXnqPOFLlMXiJoZmvrGKAdLupzHs0CPJdvuzNL0fYjmwCs8u6aQukmQIg
+         969GrwqAj83JQKtJJSOMlNmk6ZlaUvz6w9A7+ZnpqU3F/VUH0Ez8Uwo7Zz+zv+5Nvjz8
+         7Zj1UVxSb7z5iO3WGgu5HOz8NdU9cETAU06FKDg1p0/cJ9tyN/5wadmKKHmg7vIpZadJ
+         l//w==
+X-Forwarded-Encrypted: i=1; AL+hErF5vdHo34R+R8ZUrsK80NEXcWTTXoNe/x0tyynlpLPPI14sVBH3ep8LqEwZfDyrZyPBoezKf6GSGj6GCA+bntau@lists.infradead.org
+X-Gm-Message-State: APuU4Z80v1cFjR5fkGEoMS501es9fr7msHNuK7cAeDe/7pHE8wy0OhNq
+	KjrYQ+rou01sssE7wxGbOiKIwXKHNpNG2sm3OXtEp+SaXaEsX4dNgRYP6LEN5PWPoDWdD/FN1m9
+	SzlvteM6dGPule3ppV/r+XfKsmPMuKJ7HQxt0OF6I5x2YcocDhsgjOTs9TtO7IS/6NQBUjG0qL6
+	EY1Q==
+X-Gm-Gg: AZFdTZeQFgKeaypEwuQHPYXKgGLL/VMOeLBxqyxMHVVTs1htxVdczdVqYCBjbkivchf
+	kB0u+1CYMTEb9cpKrR7yDnlx0fgVuDEPqB1pcRKbZyF/vkyzmZCE5PZJv+prw6Kzalsb/ewXTa4
+	aMb3SAPp7EGnfi0vyvPD4MlttqzqA0HRgXB69Hqb0fITArUe9lsJJAg6+bmCNUdRfKGjPODDFjA
+	R7wqChOUSiRrGDt/ZLMCnXNi8U/K6KWK+W8WAC7NJGDhmHxxHCB5gyHELiF9CK29HQCVUftOmK5
+	9xI8ax7i0C+yT8uXqwJ13cf25+OOSzMmCxxSXcVaisOZ/EDCLeofeqWq3X5u20CD8JG0xBjWL9W
+	giVNP9EXLfH8ovAt+wUtJuKPy48xBaZRQmTxPWtiqVJXAodDxyZQA+pZL591s5SRzOodwIeORXT
+	2ipITT0+qigcs=
+X-Received: by 2002:a05:7022:b1e2:10b0:141:5281:8a41 with SMTP id a92af1059eb24-1b5fe8139c4mr2724953c88.9.1796843503812;
+        Wed, 09 Dec 2026 11:11:43 -0800 (PST)
+X-Received: by 2002:a05:7022:b1e2:10b0:141:5281:8a41 with SMTP id a92af1059eb24-1b5fe8139c4mr2724911c88.9.1796843503142;
+        Wed, 09 Dec 2026 11:11:43 -0800 (PST)
+Received: from [192.168.1.148] ([68.248.129.193])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe6a2b5bsm9689780c88.12.2026.12.09.11.11.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 11:11:42 -0800 (PST)
+Message-ID: <340705ac-78c0-45f8-9aed-515bb0eddd86@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 11:11:41 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 4/6] clk: ux500: Move PRCMU clock register handling out
- of MFD
-From: Brian Masney <masneyb@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Ulf Hansson <ulfh@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Lee Jones <lee@kernel.org>, 
- linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- mfd@lists.linux.dev, Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261128-ux500-prcmu-clock-move-v1-4-77c49daad1d2@kernel.org>
-References: <20261128-ux500-prcmu-clock-move-v1-0-77c49daad1d2@kernel.org>
- <20261128-ux500-prcmu-clock-move-v1-4-77c49daad1d2@kernel.org>
-Date: Wed, 09 Dec 2026 13:51:08 -0500
-Message-Id: <179684226809.342551.4713543391908047546.b4-review@b4>
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=13640; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=u64hizsDi5NKnPCV9kwePEJm088rp2GFVArCEfHCkLA=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLIlFytvE46rnHxN3fXStBmuc/jm2h/TLPRQfLmHL7Ih8
- 4HLk5tPO0pZGMS4GGTFFFmW5BoVRKSusr13R5MFZg4rE8gQBi5OAZjIbguG/ynKa9UN7Yrdn02K
- 368/b8fceRZbWsPjtBZ2h5yafpzz4x+G/z48MlyiDy7eNbeVbt21SUqSJ6bc79WP8j4phgi/gx5
- mTAA=
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: stmmac: xgmac: fix RX split header length on
+ multi-descriptor frames
+From: Sagar Cheluvegowda <sagar.cheluvegowda@oss.qualcomm.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+        mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+        Jose.Abreu@synopsys.com, netdev@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, lorenzo.bianconi@oss.qualcomm.com,
+        hongmei.xu@oss.qualcomm.com, abhishek.chauhan@oss.qualcomm.com,
+        sarosh.hasan@oss.qualcomm.com
+References: <20261125192531.1940982-1-sagar.cheluvegowda@oss.qualcomm.com>
+ <179572118090.3135.17761933543011019663@kernel.org>
+ <918490e9-21cb-4ca1-88cc-f9e1507d920c@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <918490e9-21cb-4ca1-88cc-f9e1507d920c@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: V-DBb_rpv5_RvarcHIeRuj3JVzTDY4EN
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3MiBTYWx0ZWRfXy/9KV6RTPj29
+ dRdUfI8AsEiPENz9q09SCfNJX/ro6QMdZsBqRLEvvotNUI5pRFMhzfga5K0BEuGiSmVzNCAdEKW
+ GmLVkvS306vrtPuUG36v4RscBOG2oBDA06bhHc68n2Oizc4q2NEu5QFYqnqm3juIx2B/3qRFhA4
+ 0mMYn5T3lDepaw9QynFD5QWWaM6u6fLzMhTaqKETXTiJk4VS5MEZB2GyWASNURFfPFUsO8oj8II
+ g4KIA/ytIrVPBwE7mJlmeO/FaqwuST7NIKt1QfMu68D4NTg15Hcv7pFGhAcStygNsT51w85Mxmx
+ 7w8+7W6sRxAj8+tTxPHTR1CQfO28SSuv4QlkJuAft6MUaM4ZBGMkpNYHfacaVi7xRH0zG0fXH4B
+ OvRD2p0oZPTpGOyS13WcgjS7npWigo8CFWlmYa8bu5DzV2RqvvwG9U9t8P786YaJl1tDF1x8yCK
+ EBJhvT+iy5OWgYRejvQ==
+X-Authority-Analysis: v=2.4 cv=QYTzLcbv c=1 sm=1 tr=0 ts=6b19a7f0 cx=c_pps
+ a=kVLUcbK0zfr7ocalXnG1qA==:117 a=djYDpCgIitZxdph7ACYjJA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=JL5vLYDMviJG9gMARocA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=vr4QvYf-bLy2KjpDp97w:22
+X-Proofpoint-GUID: V-DBb_rpv5_RvarcHIeRuj3JVzTDY4EN
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3MiBTYWx0ZWRfX5Y3WhynV3DG/
+ DK2SQSVEdI75b/K6nsfONmn5UHVzY3eMd2swD1l78ZeFIhaJAKTRJWaHN9M1/TCqfzK16Ze6tYA
+ NjCb660m7ezO6f2BqzryNxQCpRtiYKU=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 impostorscore=0 spamscore=0 clxscore=1015
+ priorityscore=1501 bulkscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090072
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_111146_212565_F2F99286 
+X-CRM114-Status: GOOD (  24.44  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,490 +159,60 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Linus,
+|On 11/30/2026 12:33 PM, Sagar Cheluvegowda wrote:|
 
-> Keep the PRCMU mapping and the SYSCLK and SoC PLL mailbox commands
-> in MFD. Move the gate, timer, PLL rate, DSI and divider handling into
-> the clock driver and use the existing offset-based MMIO accessors.
-> 
-> Preserve the clock management spinlock and the hardware semaphore
-> around shared clock register updates. Leave rate calculation and
-> clock IDs unchanged.
-> 
-> Signed-off-by: Linus Walleij <linusw@kernel.org>
-> ---
-> +static int request_clock(u8 clock, bool enable)
-> +{
-> +	u32 val;
-> +	unsigned long flags;
-> +
-> +	spin_lock_irqsave(&clk_mgt_lock, flags);
-> +
-> +	/* Grab the HW semaphore. */
-> +	while ((db8500_prcmu_read(PRCM_SEM) & PRCM_SEM_PRCM_SEM) != 0)
-> +		cpu_relax();
+>> A stale read-format des2 is a page-aligned DMA address, so it gives HL=0.
+>> That leaves the question of what the hardware writes to HL for frames it
+>> does not split. Does the databook guarantee that HL is either zero or
+>> accurate in that case?
+>>
+>>>  		*len = le32_to_cpu(p->des2) & XGMAC_RDES2_HL;
+>>>  }
+> Yes. The databook description of the RDES2 HL field says: "This field
+> contains the length of the header of the packet split by the MAC [...]
+> If header length is zero, it implies that the MAC did not identify and
+> split the header and both Buffer 1 and Buffer 2 are used for storing
+> the packet". So HL is only non-zero for a packet the MAC actually split,
+> and then it is the length of the header written to buffer 1.
+> For the two examples:
+> - Non-IP packets are not split with the L3/L4 split mode used today
+>   (table "Header Payload Split Support Depending on the Packet Type":
+>   "The DMA does not split the header and payload").
+> - For headers larger than the buffer, the SPH bit description in
+>   DMA_CH(#i)_Control says: "If the header length exceeds the receive
+>   buffer size, the DMA does not split the header and payload".
+> In both cases HL is 0 and buffer 1 is counted as dma_buf_sz, as before.
+> Commit 96147375d49f added the L34T check because on a single-descriptor
+> non-IP frame RDES2[1:0] holds the AVTDP/AVTCP bits and not HL[1:0]. This
+> patch keeps that check for FD=1/LD=1. For FD=1/LD=0, the "Header Length
+> Availability in RDES2" table says HL is in RDES2[9:0], and L34T is not
+> valid on that descriptor, so it can't be used as the condition there.
+>
+>> [Severity: High]
+>>
+>> This is a pre-existing issue, but is this des2 read ordered against the
+>> OWN check in stmmac_rx()?
+>>
+> This is pre-existing and independent of this patch, which does not
+> change the descriptor read ordering.
+>
 
-Could this use read_poll_timeout_atomic() instead?
+Hi,
 
-> +
-> +	val = db8500_prcmu_read(clk_mgt[clock].offset);
-> +	if (enable) {
-> +		val |= (PRCM_CLK_MGT_CLKEN | clk_mgt[clock].pllsw);
-> +	} else {
-> +		clk_mgt[clock].pllsw = (val & PRCM_CLK_MGT_CLKPLLSW_MASK);
-> +		val &= ~(PRCM_CLK_MGT_CLKEN | PRCM_CLK_MGT_CLKPLLSW_MASK);
-> +	}
-> +	db8500_prcmu_write(clk_mgt[clock].offset, val);
-> +
-> +	/* Release the HW semaphore. */
-> +	db8500_prcmu_write(PRCM_SEM, 0);
-> +
-> +	spin_unlock_irqrestore(&clk_mgt_lock, flags);
-> +
-> +	return 0;
-> +}
-> +
-> +static int request_sga_clock(u8 clock, bool enable)
-> +{
-> +	u32 val;
-> +	int ret;
-> +
-> +	if (enable) {
-> +		val = db8500_prcmu_read(PRCM_CGATING_BYPASS);
-> +		db8500_prcmu_write(PRCM_CGATING_BYPASS, val | PRCM_CGATING_BYPASS_ICN2);
-> +	}
-> +
-> +	ret = request_clock(clock, enable);
-> +
-> +	if (!ret && !enable) {
-> +		val = db8500_prcmu_read(PRCM_CGATING_BYPASS);
-> +		db8500_prcmu_write(PRCM_CGATING_BYPASS, val & ~PRCM_CGATING_BYPASS_ICN2);
-> +	}
-> +
-> +	return ret;
-> +}
-> +
-> +static inline bool plldsi_locked(void)
-> +{
-> +	return (db8500_prcmu_read(PRCM_PLLDSI_LOCKP) &
-> +		(PRCM_PLLDSI_LOCKP_PRCM_PLLDSI_LOCKP10 |
-> +		 PRCM_PLLDSI_LOCKP_PRCM_PLLDSI_LOCKP3)) ==
-> +		(PRCM_PLLDSI_LOCKP_PRCM_PLLDSI_LOCKP10 |
-> +		 PRCM_PLLDSI_LOCKP_PRCM_PLLDSI_LOCKP3);
-> +}
-> +
-> +static int request_plldsi(bool enable)
-> +{
-> +	u32 clamp = PRCM_MMIP_LS_CLAMP_DSIPLL_CLAMP |
-> +		    PRCM_MMIP_LS_CLAMP_DSIPLL_CLAMPI;
-> +	int r = 0;
-> +	u32 val;
-> +
-> +	db8500_prcmu_write(enable ? PRCM_MMIP_LS_CLAMP_CLR :
-> +			   PRCM_MMIP_LS_CLAMP_SET, clamp);
-> +
-> +	val = db8500_prcmu_read(PRCM_PLLDSI_ENABLE);
-> +	if (enable)
-> +		val |= PRCM_PLLDSI_ENABLE_PRCM_PLLDSI_ENABLE;
-> +	else
-> +		val &= ~PRCM_PLLDSI_ENABLE_PRCM_PLLDSI_ENABLE;
-> +	db8500_prcmu_write(PRCM_PLLDSI_ENABLE, val);
-> +
-> +	if (enable) {
-> +		unsigned int i;
-> +		bool locked = plldsi_locked();
-> +
-> +		for (i = 10; !locked && (i > 0); --i) {
-> +			udelay(100);
-> +			locked = plldsi_locked();
-> +		}
-> +		if (locked) {
-> +			db8500_prcmu_write(PRCM_APE_RESETN_SET,
-> +					   PRCM_APE_RESETN_DSIPLL_RESETN);
-> +		} else {
-> +			db8500_prcmu_write(PRCM_MMIP_LS_CLAMP_SET, clamp);
-> +			val &= ~PRCM_PLLDSI_ENABLE_PRCM_PLLDSI_ENABLE;
-> +			db8500_prcmu_write(PRCM_PLLDSI_ENABLE, val);
-> +			r = -EAGAIN;
-> +		}
-> +	} else {
-> +		db8500_prcmu_write(PRCM_APE_RESETN_CLR,
-> +				   PRCM_APE_RESETN_DSIPLL_RESETN);
-> +	}
-> +	return r;
-> +}
-> +
-> +static int request_dsiclk(u8 n, bool enable)
-> +{
-> +	u32 val;
-> +
-> +	val = db8500_prcmu_read(PRCM_DSI_PLLOUT_SEL);
-> +	val &= ~dsiclk[n].divsel_mask;
-> +	val |= ((enable ? dsiclk[n].divsel : PRCM_DSI_PLLOUT_SEL_OFF) <<
-> +		dsiclk[n].divsel_shift);
-> +	db8500_prcmu_write(PRCM_DSI_PLLOUT_SEL, val);
-> +	return 0;
-> +}
-> +
-> +static int request_dsiescclk(u8 n, bool enable)
-> +{
-> +	u32 val;
-> +
-> +	val = db8500_prcmu_read(PRCM_DSITVCLK_DIV);
-> +	enable ? (val |= dsiescclk[n].en) : (val &= ~dsiescclk[n].en);
-> +	db8500_prcmu_write(PRCM_DSITVCLK_DIV, val);
-> +	return 0;
-> +}
-> +
-> +int ux500_prcmu_clk_request(u8 clock, bool enable)
-> +{
-> +	if (clock == PRCMU_SGACLK)
-> +		return request_sga_clock(clock, enable);
-> +	else if (clock < PRCMU_NUM_REG_CLOCKS)
-> +		return request_clock(clock, enable);
-> +	else if (clock == PRCMU_TIMCLK)
-> +		return request_timclk(enable);
-> +	else if ((clock == PRCMU_DSI0CLK) || (clock == PRCMU_DSI1CLK))
-> +		return request_dsiclk((clock - PRCMU_DSI0CLK), enable);
-> +	else if (clock >= PRCMU_DSI0ESCCLK && clock <= PRCMU_DSI2ESCCLK)
-> +		return request_dsiescclk((clock - PRCMU_DSI0ESCCLK), enable);
-> +	else if (clock == PRCMU_PLLDSI)
-> +		return request_plldsi(enable);
-> +	else if (clock == PRCMU_SYSCLK)
-> +		return db8500_prcmu_request_sysclk(enable);
-> +	else if ((clock == PRCMU_PLLSOC0) || (clock == PRCMU_PLLSOC1))
-> +		return db8500_prcmu_request_pll(clock, enable);
-> +	else
-> +		return -EINVAL;
-> +}
+I replied to the AI review above on Nov 30. The first point is
+answered from the databook, and the second one is pre-existing and
+independent of this fix. Is anything else needed from my side for
+this to be applied to net?
 
-It'd be nice to split this dispatcher function up, and get rid of it so
-the caller just calls the type it needs. But this may be a larger
-refactor, so this is fine to leave as is for an in tree move.
+Thanks,
+Sagar
 
-> +
-> +static unsigned long pll_rate(unsigned int reg, unsigned long src_rate,
-> +			      int branch)
-> +{
-> +	u64 rate;
-> +	u32 val;
-> +	u32 d;
-> +	u32 div = 1;
-> +
-> +	val = db8500_prcmu_read(reg);
-> +
-> +	rate = src_rate;
-> +	rate *= ((val & PRCM_PLL_FREQ_D_MASK) >> PRCM_PLL_FREQ_D_SHIFT);
-> +
-> +	d = ((val & PRCM_PLL_FREQ_N_MASK) >> PRCM_PLL_FREQ_N_SHIFT);
-> +	if (d > 1)
-> +		div *= d;
-> +
-> +	d = ((val & PRCM_PLL_FREQ_R_MASK) >> PRCM_PLL_FREQ_R_SHIFT);
-> +	if (d > 1)
-> +		div *= d;
-> +
-> +	if (val & PRCM_PLL_FREQ_SELDIV2)
-> +		div *= 2;
-> +
-> +	if ((branch == PLL_FIX) || ((branch == PLL_DIV) &&
-> +		(val & PRCM_PLL_FREQ_DIV2EN) &&
-> +		((reg == PRCM_PLLSOC0_FREQ) ||
-> +		 (reg == PRCM_PLLARM_FREQ) ||
-> +		 (reg == PRCM_PLLDDR_FREQ))))
-> +		div *= 2;
-> +
-> +	(void)do_div(rate, div);
-> +
-> +	return (unsigned long)rate;
-> +}
-> +
-> +#define ROOT_CLOCK_RATE 38400000
-> +
-> +static unsigned long clock_rate(u8 clock)
-> +{
-> +	u32 val;
-> +	u32 pllsw;
-> +	unsigned long rate = ROOT_CLOCK_RATE;
-> +
-> +	val = db8500_prcmu_read(clk_mgt[clock].offset);
-> +
-> +	if (val & PRCM_CLK_MGT_CLK38) {
-> +		if (clk_mgt[clock].clk38div && (val & PRCM_CLK_MGT_CLK38DIV))
-> +			rate /= 2;
-> +		return rate;
-> +	}
-> +
-> +	val |= clk_mgt[clock].pllsw;
-> +	pllsw = (val & PRCM_CLK_MGT_CLKPLLSW_MASK);
-> +
-> +	if (pllsw == PRCM_CLK_MGT_CLKPLLSW_SOC0)
-> +		rate = pll_rate(PRCM_PLLSOC0_FREQ, rate, clk_mgt[clock].branch);
-> +	else if (pllsw == PRCM_CLK_MGT_CLKPLLSW_SOC1)
-> +		rate = pll_rate(PRCM_PLLSOC1_FREQ, rate, clk_mgt[clock].branch);
-> +	else if (pllsw == PRCM_CLK_MGT_CLKPLLSW_DDR)
-> +		rate = pll_rate(PRCM_PLLDDR_FREQ, rate, clk_mgt[clock].branch);
-> +	else
-> +		return 0;
-> +
-> +	if ((clock == PRCMU_SGACLK) &&
-> +		(val & PRCM_SGACLK_MGT_SGACLKDIV_BY_2_5_EN)) {
-> +		u64 r = (rate * 10);
-> +
-> +		(void)do_div(r, 25);
-> +		return (unsigned long)r;
-> +	}
-> +	val &= PRCM_CLK_MGT_CLKPLLDIV_MASK;
-> +	if (val)
-> +		return rate / val;
-> +	else
-> +		return 0;
-> +}
-> +
-> +static unsigned long armss_rate(void)
-> +{
-> +	u32 r;
-> +	unsigned long rate;
-> +
-> +	r = db8500_prcmu_read(PRCM_ARM_CHGCLKREQ);
-> +
-> +	if (r & PRCM_ARM_CHGCLKREQ_PRCM_ARM_CHGCLKREQ) {
-> +		/* External ARMCLKFIX clock */
-> +
-> +		rate = pll_rate(PRCM_PLLDDR_FREQ, ROOT_CLOCK_RATE, PLL_FIX);
-> +
-> +		/* Check PRCM_ARM_CHGCLKREQ divider */
-> +		if (!(r & PRCM_ARM_CHGCLKREQ_PRCM_ARM_DIVSEL))
-> +			rate /= 2;
-> +
-> +		/* Check PRCM_ARMCLKFIX_MGT divider */
-> +		r = db8500_prcmu_read(PRCM_ARMCLKFIX_MGT);
-> +		r &= PRCM_CLK_MGT_CLKPLLDIV_MASK;
-> +		rate /= r;
-> +
-> +	} else {/* ARM PLL */
-> +		rate = pll_rate(PRCM_PLLARM_FREQ, ROOT_CLOCK_RATE, PLL_DIV);
-> +	}
-> +
-> +	return rate;
-> +}
-> +
-> +static unsigned long dsiclk_rate(u8 n)
-> +{
-> +	u32 divsel;
-> +	u32 div = 1;
-> +
-> +	divsel = db8500_prcmu_read(PRCM_DSI_PLLOUT_SEL);
-> +	divsel = ((divsel & dsiclk[n].divsel_mask) >> dsiclk[n].divsel_shift);
-> +
-> +	if (divsel == PRCM_DSI_PLLOUT_SEL_OFF)
-> +		divsel = dsiclk[n].divsel;
-> +	else
-> +		dsiclk[n].divsel = divsel;
-> +
-> +	switch (divsel) {
-> +	case PRCM_DSI_PLLOUT_SEL_PHI_4:
-> +		div *= 2;
-> +		fallthrough;
-> +	case PRCM_DSI_PLLOUT_SEL_PHI_2:
-> +		div *= 2;
-> +		fallthrough;
-> +	case PRCM_DSI_PLLOUT_SEL_PHI:
-> +		return pll_rate(PRCM_PLLDSI_FREQ, clock_rate(PRCMU_HDMICLK),
-> +			PLL_RAW) / div;
-> +	default:
-> +		return 0;
-> +	}
-> +}
-> +
-> +static unsigned long dsiescclk_rate(u8 n)
-> +{
-> +	u32 div;
-> +
-> +	div = db8500_prcmu_read(PRCM_DSITVCLK_DIV);
-> +	div = ((div & dsiescclk[n].div_mask) >> (dsiescclk[n].div_shift));
-> +	return clock_rate(PRCMU_TVCLK) / max_t(u32, div, 1);
-> +}
-> +
-> +unsigned long ux500_prcmu_clk_rate(u8 clock)
-> +{
-> +	if (clock < PRCMU_NUM_REG_CLOCKS)
-> +		return clock_rate(clock);
-> +	else if (clock == PRCMU_TIMCLK)
-> +		return prcmu_is_ulppll_disabled() ?
-> +			32768 : ROOT_CLOCK_RATE / 16;
-> +	else if (clock == PRCMU_SYSCLK)
-> +		return ROOT_CLOCK_RATE;
-> +	else if (clock == PRCMU_PLLSOC0)
-> +		return pll_rate(PRCM_PLLSOC0_FREQ, ROOT_CLOCK_RATE, PLL_RAW);
-> +	else if (clock == PRCMU_PLLSOC1)
-> +		return pll_rate(PRCM_PLLSOC1_FREQ, ROOT_CLOCK_RATE, PLL_RAW);
-> +	else if (clock == PRCMU_ARMSS)
-> +		return armss_rate();
-> +	else if (clock == PRCMU_PLLDDR)
-> +		return pll_rate(PRCM_PLLDDR_FREQ, ROOT_CLOCK_RATE, PLL_RAW);
-> +	else if (clock == PRCMU_PLLDSI)
-> +		return pll_rate(PRCM_PLLDSI_FREQ, clock_rate(PRCMU_HDMICLK),
-> +			PLL_RAW);
-> +	else if ((clock == PRCMU_DSI0CLK) || (clock == PRCMU_DSI1CLK))
-> +		return dsiclk_rate(clock - PRCMU_DSI0CLK);
-> +	else if (clock >= PRCMU_DSI0ESCCLK && clock <= PRCMU_DSI2ESCCLK)
-> +		return dsiescclk_rate(clock - PRCMU_DSI0ESCCLK);
-> +	else
-> +		return 0;
-> +}
-> +
-> +static unsigned long clock_source_rate(u32 clk_mgt_val, int branch)
-> +{
-> +	if (clk_mgt_val & PRCM_CLK_MGT_CLK38)
-> +		return ROOT_CLOCK_RATE;
-> +	clk_mgt_val &= PRCM_CLK_MGT_CLKPLLSW_MASK;
-> +	if (clk_mgt_val == PRCM_CLK_MGT_CLKPLLSW_SOC0)
-> +		return pll_rate(PRCM_PLLSOC0_FREQ, ROOT_CLOCK_RATE, branch);
-> +	else if (clk_mgt_val == PRCM_CLK_MGT_CLKPLLSW_SOC1)
-> +		return pll_rate(PRCM_PLLSOC1_FREQ, ROOT_CLOCK_RATE, branch);
-> +	else if (clk_mgt_val == PRCM_CLK_MGT_CLKPLLSW_DDR)
-> +		return pll_rate(PRCM_PLLDDR_FREQ, ROOT_CLOCK_RATE, branch);
-> +	else
-> +		return 0;
-> +}
-> +
-> +static u32 clock_divider(unsigned long src_rate, unsigned long rate)
-> +{
-> +	u32 div;
-> +
-> +	div = (src_rate / rate);
-> +	if (div == 0)
-> +		return 1;
-> +	if (rate < (src_rate / div))
-> +		div++;
-> +	return div;
-> +}
-> +
-> +static long round_clock_rate(u8 clock, unsigned long rate)
-> +{
-> +	u32 val;
-> +	u32 div;
-> +	unsigned long src_rate;
-> +	long rounded_rate;
-> +
-> +	val = db8500_prcmu_read(clk_mgt[clock].offset);
-> +	src_rate = clock_source_rate((val | clk_mgt[clock].pllsw),
-> +		clk_mgt[clock].branch);
-> +	div = clock_divider(src_rate, rate);
-> +	if (val & PRCM_CLK_MGT_CLK38) {
-> +		if (clk_mgt[clock].clk38div) {
-> +			if (div > 2)
-> +				div = 2;
-> +		} else {
-> +			div = 1;
-> +		}
-> +	} else if ((clock == PRCMU_SGACLK) && (div == 3)) {
-> +		u64 r = (src_rate * 10);
-> +
-> +		(void)do_div(r, 25);
-> +		if (r <= rate)
-> +			return (unsigned long)r;
-> +	}
-> +	rounded_rate = (src_rate / min_t(u32, div, 31));
-> +
-> +	return rounded_rate;
-> +}
-> +
-> +#define MIN_PLL_VCO_RATE 600000000ULL
-> +#define MAX_PLL_VCO_RATE 1680640000ULL
-> +
-> +static long round_plldsi_rate(unsigned long rate)
-> +{
-> +	long rounded_rate = 0;
-> +	unsigned long src_rate;
-> +	unsigned long rem;
-> +	u32 r;
-> +
-> +	src_rate = clock_rate(PRCMU_HDMICLK);
-> +	rem = rate;
-> +
-> +	for (r = 7; (rem > 0) && (r > 0); r--) {
-> +		u64 d;
-> +
-> +		d = (r * rate);
-> +		(void)do_div(d, src_rate);
-> +		if (d < 6)
-> +			d = 6;
-> +		else if (d > 255)
-> +			d = 255;
-> +		d *= src_rate;
-> +		if (((2 * d) < (r * MIN_PLL_VCO_RATE)) ||
-> +			((r * MAX_PLL_VCO_RATE) < (2 * d)))
-> +			continue;
-> +		(void)do_div(d, r);
-> +		if (rate < d) {
-> +			if (rounded_rate == 0)
-> +				rounded_rate = (long)d;
-> +			break;
-> +		}
-> +		if ((rate - d) < rem) {
-> +			rem = (rate - d);
-> +			rounded_rate = (long)d;
-> +		}
-> +	}
-> +	return rounded_rate;
-> +}
-> +
-> +static long round_dsiclk_rate(unsigned long rate)
-> +{
-> +	u32 div;
-> +	unsigned long src_rate;
-> +	long rounded_rate;
-> +
-> +	src_rate = pll_rate(PRCM_PLLDSI_FREQ, clock_rate(PRCMU_HDMICLK),
-> +		PLL_RAW);
-> +	div = clock_divider(src_rate, rate);
-> +	rounded_rate = (src_rate / ((div > 2) ? 4 : div));
-> +
-> +	return rounded_rate;
-> +}
-> +
-> +static long round_dsiescclk_rate(unsigned long rate)
-> +{
-> +	u32 div;
-> +	unsigned long src_rate;
-> +	long rounded_rate;
-> +
-> +	src_rate = clock_rate(PRCMU_TVCLK);
-> +	div = clock_divider(src_rate, rate);
-> +	rounded_rate = (src_rate / min_t(u32, div, 255));
-> +
-> +	return rounded_rate;
-> +}
-> +
-> +long ux500_prcmu_clk_round_rate(u8 clock, unsigned long rate)
-> +{
-> +	if (clock < PRCMU_NUM_REG_CLOCKS)
-> +		return round_clock_rate(clock, rate);
-> +	else if (clock == PRCMU_PLLDSI)
-> +		return round_plldsi_rate(rate);
-> +	else if ((clock == PRCMU_DSI0CLK) || (clock == PRCMU_DSI1CLK))
-> +		return round_dsiclk_rate(rate);
-> +	else if (clock >= PRCMU_DSI0ESCCLK && clock <= PRCMU_DSI2ESCCLK)
-> +		return round_dsiescclk_rate(rate);
-> +	else
-> +		return (long)ux500_prcmu_clk_rate(clock);
-> +}
-
-It'd be nice to eventually get rid of this dispatcher function as well,
-however not required now for an in tree move.
-
-Brian
-
--- 
-Brian Masney <masneyb@kernel.org>
 
