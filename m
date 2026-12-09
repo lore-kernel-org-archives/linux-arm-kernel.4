@@ -2,58 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2CE7606A688
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 17:34:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1557D606A33E
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 17:34:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sSzn03pD;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJjAlSqb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Zu3CCx+2;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7LMS5Eo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Age4nQoxUEIyyVN75VHw9RdRznUoFfSLiqby24vDUDs=; b=sSzn03pDrwziG/
-	5NC+1LitrBAuMFMeHuqBKKSSTyCWETqxQAmypH3z38kwVPr/rTdBS0npPyQDFtiSdsfU8XnxaK9Ht
-	EsJUPsutwkfwzvakuwDilMSHyzSvMFRrooFP/hrFk5/f5A4VBM4gsWLLJ0AKr+AvBAGGZHf+hy6pW
-	mPtW/Y7N+dOYhIDxSZaHN2Bl5BXKWYqUEGBm+LBs/ewMi+kxj1tJ4sehuGsMn0VNMXT6df5Khvwwx
-	0GTYDoY20vS0yYbOL4gT8Bh7NEkODsPKPSXACVjcDG5NkTJ277S+yqw6mP5qYaOer+dkgacQN+51u
-	K2PBOoLtmIfAxOOn1OBA==;
+	List-Owner; bh=rDgLjd6BWCayp8xeDrsTcVNqTGE/+37hgtifXd5ofyw=; b=Zu3CCx+2F4yWjw
+	Of7Rj+Pg3EDgPvTnZiFpPLEwFtp441Rw2xMGeAK6nA4TXIcrUdY6/iMvoR0WX0rB8YIgAZbjHwjHW
+	1E6I/tNfhZ1SJuAMtRmNH5mxf87CFF2kZtobERsv0qAY61JB9iyoQ8RPOvCxd50Fcit76NwUBKCS3
+	wwkAFZNRaoFIGNiOoGcSFzZA4sdphiaRsB/SKkDMoBhggw+mtrlVDCCmLUGgyiQiW7LDTq7OeImwy
+	MkWNBl9kGwpKroMXBN308tP9JDhR4f6o2dJxpxUImQnS4X/ruchhqYkgWDhJimTkorZcwWbJR0bOf
+	LiBW/rziSp4OXKILGHmQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbLYA-0000000CrVN-48Ol;
-	Wed, 09 Dec 2026 17:33:54 +0000
+	id 1xbLYO-0000000CreH-0qAc;
+	Wed, 09 Dec 2026 17:34:08 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbLY9-0000000CrUS-2pww;
-	Wed, 09 Dec 2026 17:33:53 +0000
+	id 1xbLYK-0000000Crc6-1xom;
+	Wed, 09 Dec 2026 17:34:04 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6EC7542AD4;
-	Wed,  9 Dec 2026 17:33:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 787061F00936;
-	Wed,  9 Dec 2026 17:33:49 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3C9454008C;
+	Wed,  9 Dec 2026 17:34:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AAA31F00A04;
+	Wed,  9 Dec 2026 17:33:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796837633;
-	bh=Age4nQoxUEIyyVN75VHw9RdRznUoFfSLiqby24vDUDs=;
+	s=k20260515; t=1796837644;
+	bh=rDgLjd6BWCayp8xeDrsTcVNqTGE/+37hgtifXd5ofyw=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=oJjAlSqb9go4h6PTSKcNVzf8/M0/xpprEA0CSt5QdfyEbBVBLJhBfSWjF+zsMBRNv
-	 dY5Y9VxbjKZuTgsrP2rewNfbFXnN6Icq7BqgNh0teDM6s7gu2qNiez+tm6p4kglPPs
-	 AHu2XcvwunlDm1VrNLSPw0HAJ/jc+cINMNm9jm/G7yyl3GLpmxrtI3kwbOa771R3hk
-	 9sKQt8esC3fM8ZSH44AucZCgR3QzXPPK24mYwh1kUG3uhN13dSbEfJH/gER5lphT9h
-	 Z0hpVC4Kk/53W4b0eJtnzegYfQ5IGejHxCLp7CfJOeLTqOx8GQT/W6ANTM2aE3Ksyo
-	 t9d0ONo+OAEoA==
+	b=Q7LMS5Eo0u06WMkkkG+VHAIirO/T462BSUH/ui9CL5gfqXmu3QZaVcTDMHeYe/xx9
+	 oVi5m4gJkrq7QCZ8wQSYIs0Tbwos8Cq8d9XbYZpV8JgJqlBuEGabpftq6ipnuKeqoN
+	 dZKnhtGIotdKGEff4wqx+Az7PlXYTp8PcA2iF8jSazRhCP5kQwhBDQASnXNx4XFQJt
+	 4JoCkAWom8nKlQig2esg2PrP/7U16KsusPiXql7/RHBxHC7qOSB5hHP7T56ZOlbRGE
+	 PBmJFP9JGiWXsidr0RIfPWSGmh3q0LN92KLLSzS3B3Ok+o6H91z9xlrrwcRRKpLZIr
+	 lHVcTF8Ug6XYQ==
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: lpieralisi@kernel.org, kwilczynski@kernel.org, bhelgaas@google.com, 
- heiko@sntech.de, Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: robh@kernel.org, maz@kernel.org, pgwipeout@gmail.com, 
- linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org
-In-Reply-To: <20261201-52610d65e6-pci-rockchip@mail.sdu.edu.cn>
-References: <20261201-52610d65e6-pci-rockchip@mail.sdu.edu.cn>
-Subject: Re: [PATCH] PCI: rockchip-dw: Fix potential stale INTx handler on
- probe failure
-Message-Id: <179683762895.688010.15361759140694055216.b4-ty@b4>
-Date: Wed, 09 Dec 2026 23:03:48 +0530
+To: Sergio Paracuellos <sergio.paracuellos@gmail.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Yige Jiang <yigejiang86@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ stable@vger.kernel.org
+In-Reply-To: <179630907465.68028.13430770028885227002.mt7621-v2@gmail.com>
+References: <179630907465.68028.13430770028885227002.mt7621-v2@gmail.com>
+Subject: Re: [PATCH v2] PCI: mt7621: Release port reset controls on host
+ registration failure
+Message-Id: <179683763905.688077.195214579613918021.b4-ty@b4>
+Date: Wed, 09 Dec 2026 23:03:59 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -72,25 +78,28 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Tue, 01 Dec 2026 20:29:50 +0800, Guangshuo Li wrote:
-> If host initialization fails, probe cleanup releases the Rockchip
-> controller but leaves the chained INTx handler and its domain
-> registered. Both retain pointers to the freed controller.
+On Thu, 03 Dec 2026 22:51:20 +0800, Yige Jiang wrote:
+> mt7621_pcie_parse_port() takes an exclusive reset control for each
+> root port. If pci_host_probe() fails, mt7621_pcie_probe() returns the
+> error from mt7621_pcie_register_host() without releasing the reset
+> controls for the ports on pcie->ports. A subsequent probe can then
+> fail to acquire those controls.
 > 
-> Clear the chained handler and remove the unused domain before returning
-> the host initialization error.
+> Use the existing remove_resets path on host registration failure to
+> release the controls and return the original error.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] PCI: rockchip-dw: Fix potential stale INTx handler on probe failure
-      commit: cc744aa829fa97cd9c698caf7cc6e327a7b14de9
+[1/1] PCI: mt7621: Release port reset controls on host registration failure
+      commit: 2f8af638116192b9f5f0924f6ff472036195ddfb
 
 Best regards,
 -- 
