@@ -2,70 +2,134 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA135606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 14:30:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8B65606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 14:31:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HE5pvX8y;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=asxQqudd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uMvo/tl1;
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=CY6+pOpO;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SBTPMXUF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:References:Cc:To:From:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=yD6IEa17kUU+UaCu7tq5Pq1OhAGqj/Ab9+MEPgW6SqQ=; b=HE5pvX8y1neTmh
-	rX9h8RsqTKsr06dkL04tT8TDOP0h23RsBtX25VUsEx8Z/7XlTIWBuLe2TdkPQa0NqmXVGTHi03U8a
-	sn41p03LE0IOqKRTGzt7CFMhmVgQcPeqV0CMRirCpMxa75CTZa88gtPnXbjok8d/zrImT3mg7arC4
-	R1PRKJ55Xzw+lbbBgxYB5KCkHFc3CBqZmtPUwB034XANpnw05xHtRgspvptPP637Ruqxp0j3B9zt+
-	ijbgi2w6Cvh9DFY1WfACOIdo1+S1MG3UzyGiAwabk1YENy68pOtwpX3hlidrGcK7nNiZbx7zuUz0l
-	ISUmz8iO8VrPjBwjtROQ==;
+	List-Owner; bh=lklEos6QYzM0STNG8o6ZOflSTnZNH7sq0wN6acG44eY=; b=uMvo/tl1Wnog1E
+	32oWc5XFlVzI0h7naKd76mbL5r5g2ZqI8Nd0hdxlj2AD0U/rQ85j9wYoQFbuXhjpXcQj/ujpEqWvm
+	3rfihkT5Umjz+t4aNzx7ECgCWfQQMQkUiyuW4uzJoxGh1tM5Majt02m8NsDJQzerL7CR32KTwC3ec
+	maPV3AFem2q7rBnyXoxIqMdMJCfHmSjfUXoImT7lh9Btah4KHQwVzCMmT8eQuHClYqPF+x6ilkglV
+	wKzFJGW6TGOyxbUK//XTG04NspYITwcLX0w2uolC0k/5MT4brDSQ9/peKz1mNADUa2gxhCVpzokvw
+	r+yUrpI9wcVI5p6SAo9Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIgA-0000000CHKg-41RG;
-	Wed, 09 Dec 2026 14:29:58 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIg7-0000000CHKC-3YOl
+	id 1xbIi1-0000000CHbe-10be;
+	Wed, 09 Dec 2026 14:31:53 +0000
+Received: from fout-b4-smtp.messagingengine.com ([202.12.124.147])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbIhx-0000000CHat-3YqW
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 14:29:57 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C8B5B1476;
-	Wed,  9 Dec 2026 06:29:51 -0800 (PST)
-Received: from [192.168.178.23] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8E4A43F7B4;
-	Wed,  9 Dec 2026 06:29:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796826594; bh=yEQh/M3PPjBOHaNG/GZg3c3jC9Y3gpp0BrYCmy5mqSA=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To:From;
-	b=asxQquddx3UjrPaSL9DGr6x9WAKcvXiDdPc2m4W1ADN0CrylBmHsxuo9Kz8DL+SYd
-	 q3lVR8cSgX9L3qyk8uaWo3Bs+cBFlW5D7AIaMs4BqxaEhuRlgAvxtYAe0Ram9LXuM+
-	 w3XxRCgb+9WcXzbLVo2UI36vakC5lCSFjjZhEu3c=
-Message-ID: <e8eb351f-00ab-4525-91c1-311d77edb776@arm.com>
-Date: Wed, 9 Dec 2026 15:29:51 +0100
+	Wed, 09 Dec 2026 14:31:51 +0000
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.stl.internal (Postfix) with ESMTP id B79171D0023D
+	for <linux-arm-kernel@lists.infradead.org>; Wed,  9 Dec 2026 09:31:45 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Wed, 09 Dec 2026 09:31:45 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796826696;
+	 x=1796913096; bh=lklEos6QYzM0STNG8o6ZOflSTnZNH7sq0wN6acG44eY=; b=
+	CY6+pOpOY3+Zp67UCoiGOxVQ0Px+KkJDVFJ6zgfOa5+GNkdqFpRGQftrN+e+2c1s
+	ywjese+4jayF7Zw6o3I0JDvtibxvkSJjdisB68JLagh26AxhuC4qEskNqBNNGgeF
+	/bgQ29ndBiO9m4AvCCIt/Mtmj9lmbfrySTKjc2MB6cLAvxCQmw47ezRcyWj4wkvx
+	z+AiwV6LXwcZ3AOvib2g7wrns+vUIHogAZUko2Ook5EJLXyipmZOON5G8epQAuKE
+	hCTMCQnIIaS35vWfbEjJGwEdGUmnsS+ntIC+FTzlAUe+0f75nOuHPyfbn52vQYJP
+	20DWXAEWqXf8pXAv6Ll4WQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796826696; x=
+	1796913096; bh=lklEos6QYzM0STNG8o6ZOflSTnZNH7sq0wN6acG44eY=; b=S
+	BTPMXUFZ2b3r1PycdkwqRa1NNfIZyxz1Cys5PsCLv/87et51xFfk0NBOnwn8VHnQ
+	vFT3jYn9wD5lb4+koKxITw9/b6EFGdbqk8pgfX9tHVboznpHCnJB/h2+WkDcHRf9
+	ALgR1IL5Em2+aFNU1vJVcic+5ZpM0/Lp8PC30QxCioAAQzKorJhX87NtmIyFdGdw
+	ATE35sE8V4xQ4rbnmz8QTr4Wu5IvQZ41TBC0DUYHGCzS1o/ixI6hYzgiQHttdyrk
+	5+yiliWedDkcAHCtfD7EU5usiM7vnYD/Ln5iziNfsFWnrciB5TlP5Ye69zPz30E1
+	dURg8S/RWPL8/+X9izgKA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796826696; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
+	s=fm3:rsa-sha256:r0M2sNMMVjMiCPzrJS8lBa31o6dRyAvCQfdj0Hr83xhKFn2
+	QkO/yn1od3nROenait55qLsi2yOs4Np5oZkjt0BghucjUdMobPmGJj3Pw5AOgSmu
+	dxwYzZTk4TzFPoLCPBz+vBswgzrCRORENm5NYAWpZqtAVO5SrJZhN9wGRTkXHelv
+	b6LWbj4+od59+uTt3X8IXFdOP1QtJhs6PEV7+mdzmdc8gY2yUaqzwAdqdL2xT9of
+	e/A9NbY+RKljoKhyFE8bhA5WhkkwlS4s+lhbmVc3ChPNVv2YDA9hSys+3nWaLK7y
+	+nhtZzjQP/q1w3r0BqaGzmBHUFvIpcZyJhdKOcg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:Cq8PWWRGj9k8x5OdxW6Lyu0/TnLHIDrGpkjTcRWhCVY=:Rx8im1J/t4G6A4uTvTU8QQd8bD8FQx/fNHWl7MyIBJU=;
+X-ME-Sender: <xms:PWYZa7l7CkoUzBMB-4XscUsTlXjCQMtcODuR1RHRqzlgPlqseERwhA>
+    <xme:PWYZa5q3uUmqfgVJ1FSuKxNVOgY_1vQIKuAui_xi7QJ8JEQygEM9EXtmJ3dJwrek7
+    xuv10E9oORR28SEP78oA06_4TU237mSn2P5qJThUqRWOWVgFize47SQ>
+X-ME-Proxy-Cause: dmFkZTGK6jW91jPWwyUS8Kinb1FAGeAraZprUcd5ZOr8k1SdvT4YoZu6DVOBKN71k+zE8q
+    w4O+YHspWAK+HMqrd3ywdqHPd2tRUfCIImrfJouNo66mUV/OzghfWvrjbeSors/KZuSy7t
+    InPjGYrUWvLgEGIb0oLlRadMRSlPkf/B5GBleWegt2KZImJDHnQLrBAkqd9VU4hk2yIPRb
+    h0sTQepoxgh0MA9NhvG2a358rKN9jQsaaQo9GFukrK8ct24K/g8h2qkT/g/wEBEtsTNnMZ
+    34CDWkk+DkTl9RXBGKrSjUJJiGSGb6Fz5SAv2CumLcX//58HQexGDxeVnPrR2ApGA9nTSR
+    Brdn39Z3bgAPiC+Yg4zoTqGGM1P4f0vyBWOO2SWq/yg2KLbwbD1Hr836OlipzjKqdlX6Br
+    RKVF0yNexVe+i08GspJIg5q15OAQkj9r0tQa/acghfjdUClmm8y8F8QsiAYrnUkTP3ZiQV
+    VvxUPYSKm5PPFkP9ZovnoeqL6ClmGq4dR7okonxyZAfbdh/dL5djFWC3xi4BZ9NvfbaRpo
+    OLWCt09A4Oh3KAqmn4c+o1aFmhq17jSMn/aXxRvsMVrCq0MM0EPUlhLWHEgXjuLYpfmLsU
+    8LPYTIDLZRWwPFOzebFnFXyOHnT/cCBwMY9lfFPLTkv4TyD4idZl4ISiGlbw
+X-ME-Proxy: <xmx:QWYZa1VYOOmlpiXPN46KeoWvbQWK0M157TOK-BDsn0a4VNSO7vhTxg>
+    <xmx:QWYZawGicbvadyt1H3Vea_cXLvAsWdHDo5bUrat6d76Tjm6pVvokGQ>
+    <xmx:QWYZa-V9AGSujX-XoTTMvs1pTYUPfn1dpXNUXcQof2ZFeQMZ75kk_A>
+    <xmx:QWYZa7Af2sUSeBC8zx2bNAN-D27iCWypC1kdNZW0H_qAK0R8SykmGA>
+    <xmx:SGYZawCmZzTMxcGEfeetXV8Sy_U8PAUbCdb2yBzFnSN0fZ8-4TP7rXYo>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 9A23932A009C; Wed,  9 Dec 2026 09:31:25 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/3] pinctrl: sunxi: dt: number the IRQ banks from the
- first one that has IRQs
-From: Andre Przywara <andre.przywara@arm.com>
-To: Pablo Mazzini <pmazzini@gmail.com>
-Cc: Norman Herms <dockseed@proton.me>, Alastair D'Silva
- <alastair@d-silva.org>, linux-arm-kernel@lists.infradead.org,
- linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-sunxi@lists.linux.dev, Linus Walleij <linusw@kernel.org>,
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>
-References: <20261203024338.13729-1-pmazzini@gmail.com>
- <20261203024338.13729-2-pmazzini@gmail.com>
- <95d61030-bf40-4508-9836-946333f08211@arm.com>
-Content-Language: en-GB
-In-Reply-To: <95d61030-bf40-4508-9836-946333f08211@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-ThreadId: Ai0TAaHjllh7
+Date: Wed, 09 Dec 2026 15:28:53 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Ethan Nelson-Moore" <enelsonmoore@gmail.com>, soc@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ "Russell King" <rmk+kernel@armlinux.org.uk>,
+ "Vladimir Zapolskiy" <vz@mleia.com>, "Aaro Koskinen" <aaro.koskinen@iki.fi>,
+ "Andreas Kemnade" <andreas@kemnade.info>,
+ "Kevin Hilman" <khilman@baylibre.com>, "Roger Quadros" <rogerq@kernel.org>,
+ "Tony Lindgren" <tony@atomide.com>, "Andrew Lunn" <andrew@lunn.ch>,
+ "Sebastian Hesselbarth" <sebastian.hesselbarth@gmail.com>,
+ "Gregory Clement" <gregory.clement@bootlin.com>,
+ "Maxime Coquelin" <mcoquelin.stm32@gmail.com>,
+ "Alexandre Torgue" <alexandre.torgue@foss.st.com>,
+ "Frank Li" <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>,
+ "Daniel Mack" <daniel@zonque.org>,
+ "Haojian Zhuang" <haojian.zhuang@gmail.com>,
+ "Robert Jarzmik" <robert.jarzmik@free.fr>
+Message-Id: <d071a834-353b-4552-bbeb-19bf4ffae3d1@app.fastmail.com>
+In-Reply-To: <bc0047b7-b1ea-47a0-b73c-2e7302952189@gmail.com>
+References: <7d052ff3-6d0a-47ff-a1cb-b7864ad2c248@app.fastmail.com>
+ <6e65b544-ac64-42b4-a204-8bb2ea0008a7@gmail.com>
+ <bc0047b7-b1ea-47a0-b73c-2e7302952189@gmail.com>
+Subject: Re: [GIT PULL] soc: deprecated platform removal for 7.5
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_062956_053828_904C1E19 
-X-CRM114-Status: GOOD (  28.29  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261209_063150_274966_27AFA62C 
+X-CRM114-Status: GOOD (  24.86  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,150 +140,65 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-23.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Pablo,
+On Sun, Dec 6, 2026, at 01:04, Ethan Nelson-Moore wrote:
+> On 12/5/26 15:48, Ethan Nelson-Moore wrote:
+>>> Link: [2] https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git/ 
+>>> log/?h=board-remove-7.4
+>
+> I noticed that this patch set removes mach-rpc and the Risc PC drivers. 
+> I submitted patches to the ARM patch tracker several months ago to start 
+> cleaning up mach-rpc and removing special cases for it, but I have not 
+> received any acknowledgement of them, and they are all still listed as 
+> incoming. They can be seen at [1].
+>
+> I also have other related patches that I have not yet submitted because 
+> I don't want to submit even more patches until the ones I have already 
+> submitted are handled. Crucially, they include a change to detect GCC 
+> support for -march=armv3m instead of checking the GCC version, which is 
+> necessary to build the kernel with my lightly patched version of GCC 16 
+> which restores ARMv3M support [2].
 
-On 12/3/26 16:23, Andre Przywara wrote:
-> Hi Pablo,
-> 
-> many thanks for the quick turnaround!
-> 
-> On 12/3/26 03:43, Pablo Mazzini wrote:
->> prepare_function_table() starts counting the IRQ banks at bank 0, so
->> on SoCs without PortA the first IRQ bank gets number 1. On the A523
->> and A733 this numbers PB to PK as 1 to 10, and PK is written past the
->> end of irq_array. Start counting at -1 instead, so that the IRQ banks
->> match the interrupts in the DT.
->>
->> irq_bank_map then maps them to the hardware, and both SoCs need one
->> for different reasons. The A523 does not implement PortA, but has IRQ
->> registers for it, which its map skips. The A733 uses the NCAT3 layout,
->> where the IRQ registers are part of the GPIO bank registers, so its
->> map gives the GPIO bank. Apply the map to that layout too, which so
->> far ignored it.
->>
->> Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
->> Tested-by: Norman Herms <dockseed@proton.me> # Radxa Cubie A7S (A733)
->> Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
->> Tested-by: Alastair D'Silva <alastair@d-silva.org> # OrangePi 4 Pro
-> 
-> So this looks good to me now, thanks for the changes!
+Hi Ethan,
 
-can you please repost this series, now based on LinusW's pinctrl/for-next:
-https://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl.git/log/?h=for-next
+I moved the riscpc patches to the end of my series when you sent your
+patches originally, with the plan to upstream the other patches first
+before restarting the discussion on riscpc.
 
-And also please add a fixes tag for this patch, and the tags I provided.
+I personally don't think there is any point in keeping riscpc alive
+when gcc-8 drops out of the list of supported toolchains even if
+you have a patched gcc-16, as those patches are unlikely to get
+upstreamed. The lack of atomic stores to 16-bit integers breaks
+assumptions that both kernel and userspace depend on these days,
+which is also the main reason we don't support Alpha EV5 or
+earlier any more.
 
-Thanks,
-Andre
+Paul McKenney was particularly keen on phasing out riscpc from
+the kernel in order to get to a more consistent memory model that
+applies to all CPUs and have the ability to rely on 16-bit atomic
+stores in architecture-independent code. The SCSI maintainers
+in turn want to drop the acorn specific drivers because these
+keep getting in the way of treewide cleanups.
 
-> I tested this on A523 and A733, where the GPIO IRQs are wrong without 
-> this patch (assuming the original/new A523 DT), and are working with 
-> this change: verified in /proc/interrupts while pushing the buttons. I 
-> also tested on H616, without regressions - as expected the H616 and 
-> others are unaffected by this change.
-> 
-> Reviewed-by: Andre Przywara <andre.przywara@arm.com>
-> Tested-by: Andre Przywara <andre.przywara@arm.com>
-> 
-> LinusW: this is good to go into v7.4 fixes as well, though it conflicts 
-> with the other fixes. The resolution is simple, but please just let us 
-> know how you want to handle this.
-> 
-> Cheers,
-> Andre
-> 
->> ---
->>   drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c | 6 +++++-
->>   drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c | 6 +++++-
->>   drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c    | 4 ++--
->>   drivers/pinctrl/sunxi/pinctrl-sunxi.h       | 7 ++++---
->>   4 files changed, 16 insertions(+), 7 deletions(-)
->>
->> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c b/drivers/ 
->> pinctrl/sunxi/pinctrl-sun55i-a523.c
->> index 001bd42afa3e..9ebe0136d736 100644
->> --- a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
->> +++ b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
->> @@ -17,7 +17,11 @@ static const u8 
->> a523_nr_bank_pins[SUNXI_PINCTRL_MAX_BANKS] =
->>   /*      PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
->>       {  0, 15, 17, 24, 16,  7, 15, 20, 17, 28, 24 };
->> -static const unsigned int a523_irq_bank_map[] = { 0, 1, 2, 3, 4, 5, 
->> 6, 7, 8, 9 };
->> +/*
->> + * The A523 does not implement PortA, but has IRQ registers for it, so
->> + * the map has to skip them.
->> + */
->> +static const unsigned int a523_irq_bank_map[] = { 1, 2, 3, 4, 5, 6, 
->> 7, 8, 9, 10 };
->>   static const u8 a523_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
->>   /*      PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
->> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c b/drivers/ 
->> pinctrl/sunxi/pinctrl-sun60i-a733.c
->> index 456d9170c2a2..1540a8420e13 100644
->> --- a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
->> +++ b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
->> @@ -21,8 +21,12 @@ static const u8 
->> a733_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
->>   /*      PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
->>       {  0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14};
->> +/* Maps from the interrupts in the DT to the GPIO banks. */
->> +static const unsigned int a733_irq_bank_map[] = { 1, 2, 3, 4, 5, 6, 
->> 7, 8, 9, 10 };
->> +
->>   static struct sunxi_pinctrl_desc a733_pinctrl_data = {
->> -    .irq_banks = 10,
->> +    .irq_banks = ARRAY_SIZE(a733_irq_bank_map),
->> +    .irq_bank_map = a733_irq_bank_map,
->>       .io_bias_cfg_variant = BIAS_VOLTAGE_PIO_POW_MODE_SEL,
->>   };
->> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c b/drivers/ 
->> pinctrl/sunxi/pinctrl-sunxi-dt.c
->> index aeaf5534cf80..ea90eb28d9e7 100644
->> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
->> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
->> @@ -208,8 +208,8 @@ static int prepare_function_table(struct device 
->> *dev, struct device_node *pnode,
->>        * Assign the function's memory and fill in GPIOs, IRQ and a 
->> sentinel.
->>        * The extra functions will be filled in later.
->>        */
->> -    irq_bank = 0;
->> -    last_bank = 0;
->> +    irq_bank = -1;
->> +    last_bank = -1;
->>       for (i = 0; i < npins; i++) {
->>           struct sunxi_desc_pin *pin = &pins[i];
->>           int bank = (pin->pin.number - pin_base) / PINS_PER_BANK;
->> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.h b/drivers/pinctrl/ 
->> sunxi/pinctrl-sunxi.h
->> index 7c2f29e75519..09ebf67767c0 100644
->> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.h
->> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
->> @@ -257,12 +257,13 @@ static inline u32 sunxi_irq_hw_bank_num(const 
->> struct sunxi_pinctrl_desc *desc,
->>   static inline u32 sunxi_irq_base_reg(const struct sunxi_pinctrl 
->> *pctl, u16 bank)
->>   {
->> +    u32 hw_bank = sunxi_irq_hw_bank_num(pctl->desc, bank);
->> +
->>       if (pctl->flags & SUNXI_PINCTRL_NCAT3_REG_LAYOUT)
->> -        return pctl->bank_offset + bank * pctl->bank_mem_size +
->> +        return pctl->bank_offset + hw_bank * pctl->bank_mem_size +
->>                  A733_IRQ_REGS_OFFSET;
->> -    return IRQ_REGS_OFFSET +
->> -           sunxi_irq_hw_bank_num(pctl->desc, bank) * IRQ_MEM_SIZE;
->> +    return IRQ_REGS_OFFSET + hw_bank * IRQ_MEM_SIZE;
->>   }
->>   static inline u32 sunxi_irq_cfg_reg(const struct sunxi_pinctrl *pctl,
-> 
+I was also hoping we could remove riscpc along with sa1100 and
+footbridge because that frees up a number of features that are
+only used by either the CPU or the platforms (OABI, nwfpe, ISA
+DMA, Acorn SCSI/network drivers -- the total is 30k lines of code).
+If you actually use yours, I'm happy to wait with sending
+my removal patches until the next gcc update forces it out.
 
+Maciej Rozycki maintains a couple of out-of-tree patches [1]
+for kernel and toolchain to kind-of make it work anyway on pre-BWX
+Alphas, and you can probably use that approach to give your
+riscpc a few more years after it is gone from the kernel.
+
+      Arnd
+
+[1] https://alphalinux.org/wiki/documentation:porting:byte_word_access
 
