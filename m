@@ -2,62 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A42606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 15:21:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E223D606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 15:21:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NIH1HaOB;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIKPFXHD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Kj0ZxXWC;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WCiaMz7B
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=D9ns97f/54C0Q5cBY+je0MRg/1ykD+szOA4MDbo1U+s=; b=NIH1HaOBRRFB3i
-	VtaH5YttApEHoP9S2wYUcUOeuqf5FePfyrJ8AomUyRuY3qkVVvZX9Gwd1YuthNeu8G9GQuFT2lXKg
-	7LVkbGK2YtrXQEKAlTqhi61Uqyb72XeeaEkaHhoLbqF3P+QJpzw+bnYzCNsm7HNBuwSbfwhgDhsMZ
-	JT0QcYbLrm88AxML8RI1jvoi6xELYb2QfBmwD4zn2coVjbJ6CiwgchGw0cMMz3ygaL1PPzGUQoIaD
-	wVlX9fChM7X5um2/N9mIb/4S/i8UbkZRnLGGIFkCdzG+svD943LumGIz/EZku8vH4gL2SyWtc02Jj
-	0tTi3xGTCCE7TpFfAOCA==;
+	List-Owner; bh=36YZDjCuPK0xKu2zNacq3psdAX13aHbWbSn3DZ5nlwM=; b=Kj0ZxXWCgPxy+m
+	5u+8BfSPQ62mu9SnPFqD1WeFde5VvHAxiORMZpnjAIKMBtx4feLSZ+HuG1KZfnVyKKEaMN5gxVSP4
+	BWA4TA8Eh+QXxAwoGUvx9FEEeFU2MWDdl42gzuqwJnpKdNsDICGU+IRfI6iNTPGLVQAsAAX1hbtEI
+	CLZEu+cv+pajfzagO1ypuHENWra8CUJaTVhWvrEiCAbsAiRk3ZOINgyDe8m92ulWgzsm9owV60F9r
+	Spy/8PeW+w1F6BZeZgCsjfCugLAbApJ21MZlnqxPFHVpB3rXaZ1/wqc7HF/2z9eXtHCFqSvMaMlbu
+	rFrutC0SF15RGEOi3KUw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbJTj-0000000CPuA-3GaF;
-	Wed, 09 Dec 2026 15:21:11 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbJTv-0000000CPz0-0KAM;
+	Wed, 09 Dec 2026 15:21:23 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbJTi-0000000CPtt-2B3h
+	id 1xbJTt-0000000CPyi-3Lx2
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 15:21:10 +0000
+	Wed, 09 Dec 2026 15:21:21 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id F1C0F62570;
-	Wed,  9 Dec 2026 15:21:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 644C31F00936;
-	Wed,  9 Dec 2026 15:21:06 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D3D6862528;
+	Wed,  9 Dec 2026 15:21:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48AEE1F0092B;
+	Wed,  9 Dec 2026 15:21:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796829669;
-	bh=D9ns97f/54C0Q5cBY+je0MRg/1ykD+szOA4MDbo1U+s=;
+	s=k20260515; t=1796829680;
+	bh=36YZDjCuPK0xKu2zNacq3psdAX13aHbWbSn3DZ5nlwM=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=aIKPFXHDkXJJtUS//cGaUKSMfm9aCfAtRLuuB+MWjvPrT6OdlyDGVZzmjo6xnzs1l
-	 aregvNKVpCksaRB93iNV+Kdf5puz9LRmqw37lk3z1gfE/GVLH8ThyUEmeHkl6gP2CC
-	 UyhFGWluygfcrwZatfGotvyEEV2H8LKBuXUX7RTHLhyibevt20JhS8TCmEKGmtrdqj
-	 NaKXZ8dWlnK412imPUD4z5DRW23u5EBwgylgpu5gDDMKyz+4hztGLnWpvsiiu9zjvh
-	 7PXiywcYC2gmSKolxyEjLBXUNWWrqh2i1Hp3OmjsZ8e4/DpNm+rQaP6YKRI4YMMCs3
-	 Bd+g9RgNlffqA==
+	b=WCiaMz7BfYJ/Lxos9hq2nKR6Xz5z5h2YLUzl33PlfRBc6sIXRLx1nckGZHIcK6eoV
+	 hDfjic8+DiVLgozI4KGiQbEMb4ZTTIpXgFfkajFbId+rDncMDEFBIhu7uP+oXj3Yix
+	 3HMFtwbLcrBPmJcO3bNIn49OGRWpnz5+1OQtQ1fQ5XkmpfDH2GJ82vpYTnN97ykYeh
+	 Z6R5or/tmgKkXOzNTnLMXiPv2xTaNVgbZ9yHQK91atwpYM9fvcZASXiM3CPuLH4fik
+	 RWBE4JBXEw8RKiwXQN6yzw51me/gPlVM7sWmBdVp7DeWrQyQZyN1r9YLrcBSFfEDpj
+	 zLsUP3aXeuC6w==
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: Hou Zhiqiang <Zhiqiang.Hou@nxp.com>, 
+To: Richard Zhu <hongxing.zhu@nxp.com>, 
+ Lucas Stach <l.stach@pengutronix.de>, 
  Lorenzo Pieralisi <lpieralisi@kernel.org>, 
  =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Vishal Satle <vishalsatleit24@gmail.com>
-Cc: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
- Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
- linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261118093731.43980-1-vishalsatleit24@gmail.com>
-References: <20261118093731.43980-1-vishalsatleit24@gmail.com>
-Subject: Re: [PATCH v2] PCI: mobiveil: Drop unnecessary msi-parent check in
- ls_g4_pcie_probe()
-Message-Id: <179682966598.650958.6171457858259303540.b4-ty@b4>
-Date: Wed, 09 Dec 2026 20:51:05 +0530
+ Bjorn Helgaas <bhelgaas@google.com>, Stefan Ghetu <stefan.ghetu@nxp.com>
+Cc: Rob Herring <robh@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, linux-pci@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261123124110.563397-1-stefan.ghetu@nxp.com>
+References: <20261123124110.563397-1-stefan.ghetu@nxp.com>
+Subject: Re: [PATCH] PCI: imx6: Use dev_err_probe() when parsing Root Port
+ nodes
+Message-Id: <179682967483.651011.10934402957737964715.b4-ty@b4>
+Date: Wed, 09 Dec 2026 20:51:14 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -81,22 +84,19 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Wed, 18 Nov 2026 15:07:31 +0530, Vishal Satle wrote:
-> ls_g4_pcie_probe() calls of_parse_phandle(np, "msi-parent", 0) solely as
-> a boolean existence check without releasing the returned device_node via
-> of_node_put(), leaking a reference count on probe.
+On Mon, 23 Nov 2026 14:41:10 +0200, Stefan Ghetu wrote:
+> pci_host_common_parse_ports() returns -EPROBE_DEFER when the PERST#
+> GPIO of a Root Port node is provided by a GPIO controller that has not
+> probed yet, e.g. an I2C GPIO expander. imx_pcie_host_init() logs this
+> at error level on every probe attempt:
 > 
-> Instead of keeping the check with of_node_put(), drop the check
-> altogether. The driver does not use the phandle directly (the irqchip
-> layer handles it), other PCI controller drivers do not enforce this
-> check, and without "msi-parent" INTx still works even though MSIs will
-> not, so probing does not need to fail.
+>   imx6q-pcie 4c300000.pcie: Failed to parse Root Port nodes: -517
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] PCI: mobiveil: Drop unnecessary msi-parent check in ls_g4_pcie_probe()
+[1/1] PCI: imx6: Use dev_err_probe() when parsing Root Port nodes
       (no commit info)
 
 Best regards,
