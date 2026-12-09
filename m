@@ -2,116 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DE76606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 14:15:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E0D2606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 14:16:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4xH3kN2l;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=gPAmLsN0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Pz2oKsKv;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWjZB7gy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=kJ8+UjIh3VsPDTLnD/h/S6sCdM2mn2f7xnc/HJHCnNs=; b=4xH3kN2lC7FPS6
-	Hlc1aXUdmdDXIAAGIaca+2JIgmnAjbaE7rWQ0pqwGyrGEPWfUbU8xNJZF7x2+sKr7vYxAsIwIyKbm
-	5Oa/dxwpciwoNylvvlzN5stU1mZkI9i/l2IKotxz8YTj6D4/AZGJxG0BNvfeOYrZtsaKt+t3q9AAD
-	i4+fLB4MLAMmLHUqM+gG0P2aGfTPZx25namzLAuUt/X3VObzV0sxetnMYjSjO+altzRDlKxM63jJF
-	ms0wTYGnEEADPm2Y+nB1vxWa01Gbc4MBCO6xToJql9n65KxCJiGEp+wKXoO5FQuZWhQBVBN2YZPas
-	IfClSG+CXT9MOGOuqxQg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=wb12n7l6qbZYAPzqMatynFEpyM2fq24GfinECZG0FSE=; b=Pz2oKsKvC2CPABFUbk453Q2wSP
+	dEf0SPv4Pdd6DSwUct38sbRVsN7pVpx4beljCUfRRo9wl5mZItSwUwrTi5TTPDLbjBezmLcLozpGq
+	pOATuKl1eKl3dicboXzZ8yP5gpW9HvV8g1NZxbO5Zmh0D4sITQAmgtH6ONbV3MJtevEKKpkWxI+HK
+	WA5QqebEXuqxXJCowFrXUqz6+GsJpuDnNhXidTrz96xo24BbSbthPcHsZXWNTb/ax/+QGpU80TUnj
+	i3Q2ZWO19ZbuCYa5svBEK6Q5OiZRfEVsXOL0XQvINocLi0jd2YHybO4Tg/1VdXpxSLGcKy2zmQNAD
+	Ya70UsEw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIRp-0000000CE3j-15Pn;
-	Wed, 09 Dec 2026 14:15:09 +0000
-Received: from mail-ej1-x633.google.com ([2a00:1450:4864:20::633])
+	id 1xbISY-0000000CEAq-2OQe;
+	Wed, 09 Dec 2026 14:15:54 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIRm-0000000CE2o-2XJV
+	id 1xbISX-0000000CEAX-01JB
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 14:15:07 +0000
-Received: by mail-ej1-x633.google.com with SMTP id a640c23a62f3a-c554563b826so201383966b.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 06:15:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796825703; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jPElu9ZyzwljXxw79omOI/5ZHn38y35+rWB9lCtjfxMBUGLdrME1x6upJwIUTlZA+7
-         dr0snN/Tsx33Rd5dmcgmbZP4mA2TdPhjdjLvstM6MIo377aKWdQtXoLiBIai04FWSh15
-         3+n8tvA4VWly9I21dmfDc/JGK2B/vhIgBn5eQf3wJLQkpv+CroUlMGw79brlkC3YE/EG
-         uhuqwMLoEoFEy+X5RjSNJnwBI/tQUbxc/rIXiJFvNpRpvlo53g4ln8MAtVvKO3oAeW/o
-         /xfi3dBQRFo9JBVcHMrq66dHSc5fJwTYt8JWFDh7Lb21IC9LPz9wXjqerVFjhMWMILhN
-         MjZA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=kJ8+UjIh3VsPDTLnD/h/S6sCdM2mn2f7xnc/HJHCnNs=;
-        fh=Fxnb5q3f/GQPZTdOtnvFXTXhZ9KjkoUZBU5vhROPw0c=;
-        b=r9t039zJQ3hHNxRckoNGwrLkzqGDl5nmf23ZXYZgQjbIFl9DKoEqAcErngYvCzHTao
-         8aownbkwvafUBd5IJp1s8gHI4QUjPjNq0s9ptwiFrmhVmCG2gP5NpSFVkqEQlddKEnBr
-         +oEPvcdCj8MoGephp8KUPPABwQPmPeKIK7kalB3JLH3u5P88yT+9zTTl5BuvdmlLFKwO
-         Nm8SANLNMOeVT2wpDzWYipmgxbnY+MbDIBscC8Aozyrlv2pZbtXuzxaAYf5NCWKrUnKc
-         C6ggiDdfTUn1F49l/mr1+5WcQ8ICARSzfoR4vTCVCRsrKEeFmkaAJbYIDAqosFGWzecL
-         pjSA==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796825703; x=1797430503; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kJ8+UjIh3VsPDTLnD/h/S6sCdM2mn2f7xnc/HJHCnNs=;
-        b=gPAmLsN0/2szFI5Bju0IwWuhig6PJ5iLebSGuCYs9nCwYaWc6eIhou4z46U8xLXnjI
-         b6tmxTFDHgyt6r5RFSS3Gbd0ZWzOsF71EYsYGz4S5XW3xOo31utsyvBTKzlhId6MIi5a
-         Yag7s1JsFZB8AV0ERlJt/ppemM5vyuVPFIfdOkXb+3+6BbK+AIE4lHjytiyeXeZ9jt46
-         dt5fx0P5YsQXiZVuBDIXSSOrNv5HbHPcPWszcfrgDtThnoLN9O4ALTOSv3n1ic+aB32P
-         jjqCiwuQwOYBeR2xSPAjjS3Gpyldnc0+TVzKlBSagel0UnRBFW3BmBnDTMBxH+/N7Fht
-         eaQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796825703; x=1797430503;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kJ8+UjIh3VsPDTLnD/h/S6sCdM2mn2f7xnc/HJHCnNs=;
-        b=dxkP3abHcQF2+kXJjcrbzH/xfzG5/p4Jg4BgSZwPJEwFkvVMzV1M8+KR2ODq+y7zkl
-         hXIK5y9pXDUAgKGb8sIAhJIOfJxB4yadEddcqC0f7WVpTz7dIt2Nn+VN7Z+NrRupZ3rE
-         kU8aUpurezK000Bdj0NZJdlM2ykA922/Ak3Zt2UU4TbTn7xUbiJH6xpL4lJ00CNCVD+4
-         0m1GZV35H+0WXs1B8DISy4gUBP59QNrJ9alX6vOqUJeXFcRKlfKKlHsP7Pb4m1sBTgTH
-         sySYnnt+rd1gp8GGFwEHNqU0DEZyP+zxZKFPv3pYB1OSM3FeJZbG905oXhyv1ZalFRuw
-         5Mqw==
-X-Forwarded-Encrypted: i=1; AL+hErEItX/3az4tFlEZwgHEseRKKZqUCtg5EUbl0UpeinB96AjYTXPokIl8AVEgANltFW8wkS0efmnLLkSIxFe6EYpO@lists.infradead.org
-X-Gm-Message-State: APuU4Z8Gb6Ytej0xuB0jeWJhgawsKx18kwoNml+vEiqx4hyp2NNgFv5B
-	lG8uENbOOkCS1R7ne6ITIaU4t0KArsb8oCDPKpJFxGX5DMFDV86tR7pyWV3AtLVZGtdyJuy1EB8
-	pNGo+koJgmfR1PsFnBZPbWB7MqyoEbpIsviX18DYidou14kZO6NW3Guc=
-X-Gm-Gg: AZFdTZdeIjsWiDmBptC9Kwdg6jK3yEsJxRKVoZOtgd3L2jMw6lG24dyQGv2pWyjiwAk
-	+N7qsWfkbDQCDMa96YJfKxP1PnLv37P8h8h3sIv002HUqApPOsgtyaOWnF751tIkt6TVm9ZkJJP
-	LvDzC5PeG+0kq/f665puzCGCQGVmev5Bjtwi4LfXIggtXQsMNmO25reo2ZB7eOiVZe9rXOUdUSB
-	ErreNqAbRxUfrLmxbXww6r75RWxJf+EewaFweVNhRJOXm1Wy2xhU4HgmiOu2RIsQiDGhytceQc4
-	tLDCyWG7Wx5buB6asmyL54rrNGvZmimBdt0sXfiIdGK4mkBV2AupcFKstwEgHrdBKS/eCrxWLFy
-	T+weswrW6L9kpM15l4plcm2L1Z+5v6Q0AL05puoMzBlGEAqiWcwPnnAjmuRxUPz2mf0PGMw==
-X-Received: by 2002:a17:906:261a:b0:c4c:9abd:7373 with SMTP id
- a640c23a62f3a-c55770c5d8bmr300556166b.33.1796825702988; Wed, 09 Dec 2026
- 06:15:02 -0800 (PST)
+	Wed, 09 Dec 2026 14:15:53 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 15A5861CED;
+	Wed,  9 Dec 2026 14:15:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DE8A61F0092B;
+	Wed,  9 Dec 2026 14:15:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796825751;
+	bh=wb12n7l6qbZYAPzqMatynFEpyM2fq24GfinECZG0FSE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iWjZB7gyHi2Ax+F0f7ZHZxKpA7c6mtIWaYfoaryCtsEVuIJ6cUtsrAwT/YtkXS3z/
+	 kfKNXRWu4s71JGHVNPEl+xH7hF/CyeVVEffIKBrusTjPP4oBlU3tdAuyOQ/DyPwNda
+	 biTe2WIaNWJ3gQr/Zgbt1/xaAZ/l3oVoxfUe8Z4uWXHxhPrKGYJUP8Ojm2AFle9yat
+	 0IkDLZ6Thxg7OKrwOW7iVsZM6KHoY2nP9Ci1My/F/XXSvc0MYZZWlgBRuJR/cq7o2V
+	 IS36PexMw3bPGCktS+FTRyNiuKkDdFldL2eeVgjQeI+dfOs4NY93K5QpuX6Ji5s0Ev
+	 hD7pQGx+P87iA==
+Date: Wed, 9 Dec 2026 15:15:48 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Thorsten Leemhuis <regressions@leemhuis.info>
+Cc: Arnd Bergmann <arnd@arndb.de>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, James Clark <jjc@jclark.com>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>, Mark Rutland <mark.rutland@arm.com>, 
+	Matthias Kaehlcke <mka@chromium.org>, Robert Nelson <robertcnelson@gmail.com>, soc@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	regressions@lists.linux.dev
+Subject: Re: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64
+ platforms"
+Message-ID: <pfnvfic3dxtcldlfmlmiatnutnmwcx2ghydbyxsdrfuiwqokb6@dmcssndl4qau>
+References: <20261202103853.3885406-1-jjc@jclark.com>
+ <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
+ <axFXhmo9SIPVT_F0@arm.com>
+ <20261209080241.628879-1-jjc@jclark.com>
+ <2d4fdbbe-39dd-4a4d-b19a-08b6d8ece81a@leemhuis.info>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f@flipper.net> <75099c13-4118-49e6-9c60-c6142e0148fa@bootlin.com>
-In-Reply-To: <75099c13-4118-49e6-9c60-c6142e0148fa@bootlin.com>
-From: Alexey Charkov <alchark@flipper.net>
-Date: Wed, 9 Dec 2026 18:14:51 +0400
-X-Gm-Features: Aa3M54of9sFUxbX1vFMv5s3G_yQtKJwhxCryslZI2wdLY9RW5jTFjwEwmXApaSs
-Message-ID: <CAKTNdwF7QKfU34QmBvm9Yendab9U0eoetqfO2KbhX9Uh7op3hA@mail.gmail.com>
-Subject: Re: [PATCH net] net: stmmac: dwmac-rk: Stop the DMA on shutdown
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: Heiko Stuebner <heiko@sntech.de>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Roger Chen <roger.chen@rock-chips.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, netdev@vger.kernel.org, 
-	linux-stm32@st-md-mailman.stormreply.com, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_061506_686358_4B75C07E 
-X-CRM114-Status: GOOD (  19.79  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2d4fdbbe-39dd-4a4d-b19a-08b6d8ece81a@leemhuis.info>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -129,40 +84,63 @@ X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Maxime,
+On Wed, Dec 09, 2026 at 10:10:35AM +0100, Thorsten Leemhuis wrote:
+> On 12/9/26 09:02, James Clark wrote:
+> > On Thu, Dec 03, 2026 at 11:50:30AM +0000, Catalin Marinas wrote:
+> >> I agree. Before this commit, HAVE_SHARED_GPIOS was already selected by
+> >> ARCH_QCOM and ARCH_APPLE, both enabled in the arm64 defconfig (and
+> >> likely in most distro kernels). So I'd expect the BeagleY-AI to hit the
+> >> same problem with a 7.3 defconfig kernel.
+> > 
+> > That is true of defconfig, but not of kernels built without ARCH_QCOM
+> > and ARCH_APPLE: a 7.3 kernel built without them boots fine on the
+> > BeagleY-AI, and a 7.4 one does not. For those kernels this is a
+> > regression in 7.4.
+> > 
+> > Where the onboard_usb_dev fix [1] stands: Alan acked 1/2 and was OK
+> > with the basic approach; 2/2 does what Johan suggested, dropping
+> > generic_subclass so that the driver's probe can defer before the
+> > device is configured; Sashiko found no issues; I have been running it
+> > for several weeks; and it is in BeagleBoard's 7.4 kernels. But 2/2 has
+> > not been reviewed by a USB developer, and USB is not my area of
+> > expertise.
+> > 
+> > Bartosz and Catalin would rather not revert, Arnd has not commented,
+> > and Greg offered, as a fallback, to take the onboard_usb_dev fix for
+> > -final. But nothing is queued yet, neither the revert nor the fix.
+> > Thorsten, could you help get a decision?
+> 
+> Please go with the revert at the start of the thread. This afaics is the
+> safest option at this point of the cycle. And I might be mistaken, but
+> I'm pretty sure that it is what Linus would prefer (among other from
+> what is quoted in [1]). And he will be unhappy with all of us if we do
+> not fix this for -rc7 given that we are way past the target time-frame
+> to fix regressions he mentioned on [1].
+> 
+> [1]
+> https://www.kernel.org/doc/html/latest/process/handling-regressions.html#on-how-quickly-regressions-should-be-fixed
+> 
+> Direct links:
+> https://lore.kernel.org/all/CAHk-=wheQNiW_WtHGO7bKkT7Uib-p+ai2JP9M+z+FYcZ6CAxYA@mail.gmail.com/
+> https://lore.kernel.org/all/CAHk-%3Dwi86AosXs66-yi54%2BmpQjPu0upxB8ZAfG%2BLsMyJmcuMSA@mail.gmail.com/
+> 
+> And sure, the real problem is in another subsystem. But the developers
+> there didn't get around yet to review and merge the fix -- an applying
+> it now is likely more dangerous then this revert (or is there a bigger
+> risk?), which just brings us to the established base (which Linus
+> usually prefers afaics[2]).
+> 
+> [2]
+> https://www.kernel.org/doc/html/latest/process/handling-regressions.html#on-back-and-forth
+> 
+> Ciao, Thorsten
+> 
+> > [1] https://lore.kernel.org/all/cover.1794018128.git.jjc@jclark.com/
 
-On Wed, Dec 9, 2026 at 5:52=E2=80=AFPM Maxime Chevallier
-<maxime.chevallier@bootlin.com> wrote:
->
-> Hi Alexey,
->
-> On 12/9/26 12:07, Alexey Charkov wrote:
-> > Close a running interface on shutdown, so that the GMAC stops its
-> > receive DMA before kexec hands its memory to the next kernel. Do it in
-> > the glue driver, as it lacks a .shutdown callback and nothing else on
-> > the platform bus stops the controller: received frames otherwise keep
-> > landing in buffers the old kernel had posted, until the next kernel
-> > probes the GMAC and resets it.
-> >
-> > Don't rely on userspace taking the interface down first, as kexec-tools
-> > does by default but not with --no-ifdown, nor an initramfs loader that
-> > issues the kexec syscalls itself: on an RK3576 board with the link up
-> > and LAN traffic flowing, the next kernel then fails to unpack its
-> > initramfs ("ZSTD-compressed data is corrupt") or oopses later, with
-> > frames sent after the handover found in its memory.
->
-> I'm wondering if we should generalize that for other platform glues
-> in stmmac, this is generic enough to consider putting that into
-> stmmac_platform.c. Let's leave the other bus types alone, dwmac-motorcomm
-> does its own thing for example, but it's on PCI.
->
-> sun8i has a shutdown, it would call the new helper + do its own shutdown
-> thing.
->
-> Can you implement it that way ?
+If a revert is what happens: can I ask whomever will take care of
+getting the actual fix upstream to Cc me on any discussions and
+preferably include a patch re-reverting the defconfig change in their
+series?
 
-Sure, let me give it a shot. I can only test the Rockchip part though :)
-
-Best regards,
-Alexey
+Bart
 
