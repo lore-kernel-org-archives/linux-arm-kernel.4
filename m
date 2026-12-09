@@ -2,95 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338D1606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 09:31:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF126606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 09:32:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OsnQZIRo;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=NBFZf1YO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l/+tvLXn;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3tm8zKr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ykz7t/9cRHyuRyLxYoliIsrxq4uui0cLYCHMRtWcNhM=; b=OsnQZIRooSpCabAPzKuMKWhXie
-	clGk37tqXfDEAUCwNpbMxDAOQM87c5C660fub3P0RVS13MM6k/rt6FMKylw4myx8tLb7mTAow58bD
-	aYdLP3eNJHTLyg59Z/Lk8DmaR9PJGX7X1ETjLljVeHsAfvp25+aSuVdVL2OEBJCuNKnTmxN3KkSCs
-	Zqs1YK1yMXYdNajP3cugjpSvz3fYFMKFDHU0lEjmW9wRdLIu9Yu5J63ipToexEXMzWwJU5Iajjhte
-	lRN5xssF2fdildvErZIBfZg33TE3dyEMEV575AAw6XvgCSCpD7H23eWkEAZbjWj8ZV12+KL75LfXG
-	7TQP+fXg==;
+	bh=yVvfKqzZhCeprqwIYOy1yNGDLVjTe+jn39xr1qvbGTU=; b=l/+tvLXnWF7zsXfgCN3SOm5PWM
+	367tEfXFCbfhnaF/a1iYz9ip6SrkmBdHSp04NkLzivC3dhEdbZWooMDcc/xaT6ZVZyVgSvF79F728
+	1Uaw7V3j/1FJMqMz7MHSDG7zQTq5qoSnXNrrZgLQBmIGzTeBwy3eE6V59VTkFPoS2LDvyUfo6C+fI
+	MvwmqTUB1bcfTqE+wk4ZaKVhoIjdzNEpzMKmWwHA9K/cKjjc/NV2e65ixuxsa58jUbxcaet/r8Kpq
+	zSVbeqWn1nOGoA7j8MXT2q+A3dcaR/HnTLNBosLOzOJ8l9sACiOfTN5+P6X5BrvtjHiQA/yiuy/7t
+	2cpiON8g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbE0B-0000000BOMk-1X59;
-	Wed, 09 Dec 2026 09:30:19 +0000
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+	id 1xbE1A-0000000BObw-22oS;
+	Wed, 09 Dec 2026 09:32:14 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbDzc-0000000BOEy-3mBC
+	id 1xbE0o-0000000BOUV-3lzY
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 09:30:17 +0000
-Received: from localhost (unknown [IPv6:2a0a:edc0:0:701:f9a:93b4:6dbd:54b1])
-	(Authenticated sender: fdi@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 97C7020025B;
-	Wed, 09 Dec 2026 10:29:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796808582;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ykz7t/9cRHyuRyLxYoliIsrxq4uui0cLYCHMRtWcNhM=;
-	b=NBFZf1YOdy2xgFRdQSJ+lJ3CFkCYca1/emE90mQwJn57IPGEtfB7ZjMvZXpE2wAmokQAgp
-	Ja1p49NPAUatBOl250ZUKy2rrnqL9d+4bBLOXH3EdYiTHaOcr0Bh3coJ/jgj8UvQ8piEWS
-	6BboQepCZDaPENsiJkcbVXPpRDl6BnIweU1rhNIQfjzsKoJOdp8WlDzhMjgJrVlGpFq3VQ
-	cIg2t3VF3l3Q8lQ9WOw0DC5awTpJjd+w+epmVG2UUEVVpxgs6VmZcv3HRAPPEZmwJR1qwD
-	6wsradW9RZLBDbw+4bObBigVqSoq3FFikTki+71XsgkrZl/CWIxWq6uigvG2dQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796808582;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ykz7t/9cRHyuRyLxYoliIsrxq4uui0cLYCHMRtWcNhM=;
-	b=Q2MVPgRZTKviYs0PlKB/EpiF0hRLdOrPGjBjKpat3J1tsyf7/3c2+RPABRD09IvERT2Syf
-	noMNYeL7PXo/vUMIrP/vFq9RWOes6chk+Qc3hqEOZNrJ6MYGLANRJsIROfOL5d5+KV7Ctf
-	mcB6Xs1TMzDU4CbLsI992lSAsZRQsDHk/NxFRZ5V8dKYthfGQ4jTG+pDuoBD+VTTPR7qb0
-	5P4bXGpirGa9WkF3nVn8UEhAeAuXlAMiBvbmVvpZfhe4oyJFs0gpoJ6qxXTmZnA0qlBTfS
-	pXfbPxdFprnnIY9NhhekK/vLfE7MJ2dmJ0YiCCJP56I729NKpOje4NAG2QemXA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=fdi@pengutronix.de smtp.mailfrom=f.diener@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796808582; a=rsa-sha256;
-	cv=none;
-	b=La/zADmcXZWy2fkD0DMUDeEhr3b2u38eP27ryHuECOaPecjkIwyl/SNg7CRFLvL7vbzQiz
-	GZ3oLIDTpAZOj23hTf4Z7VVBbFDBXCQnKlJVoyfuVOwEBcgFSBe7ImKTWBmUjU/5wiDtTQ
-	obf927NLt0AIC289QlDHKKTBzhquMZPMAQYoxqPhsk6W7lbK0kyD5NKxLAFXvmfzNJyWsw
-	eJQFxCOkom/+x6SwzzK4eiPgg2m/qj4/vdj67D0FYrqYWdUhWT7l3bz9e7qGftgkyyTQWu
-	q3A+n1SylHca1OZjpxjUX1XwA5BIDtg7AZTKozNeIwCgA4Wul4/yg/l31WEQfQ==
-From: Freimut Diener <f.diener@pengutronix.de>
-To: Francesco Valla <francesco@valla.it>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, Sascha
- Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team
- <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, Shawn Guo
- <shawnguo@kernel.org>, Francesco Valla <francesco@valla.it>,
- devicetree@vger.kernel.org, imx@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Marco
- Felsch <m.felsch@pengutronix.de>
-Subject: Re: [PATCH v3 1/3] arm64: dts: freescale: imx93-11x11-frdm-common:
- Enable I2C level shifter
-In-Reply-To: <179675526494.223001.11882690463236409236.b4-review@b4>
-References: <20261208-imx93-frdm-fixes-v3-0-5e42fe477166@pengutronix.de>
- <20261208-imx93-frdm-fixes-v3-1-5e42fe477166@pengutronix.de>
- <179675526494.223001.11882690463236409236.b4-review@b4>
-Date: Wed, 09 Dec 2026 10:29:42 +0100
-Message-ID: <877bhipzsp.fsf@theta.mail-host-address-is-not-set>
+	Wed, 09 Dec 2026 09:31:14 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 5CD0E41907;
+	Wed,  9 Dec 2026 09:30:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9A4D1F0092B;
+	Wed,  9 Dec 2026 09:30:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796808658;
+	bh=yVvfKqzZhCeprqwIYOy1yNGDLVjTe+jn39xr1qvbGTU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=e3tm8zKr2+7K8icuEwswSXevvc/0k7FEO5Nw8xKm6/YTl/VbqDfzLjB1ev26YAbvd
+	 61j/GWykmAOWjstJRBO2ziu25qKPZZ7ByaUUnWi2IHILA0YA3SJ4FIHqLFviLgesIR
+	 xv3ngtcns6HcRuIGzkneLFybS/4Qdek0p4Aw2V4qSysgqm7Gh8xAy3EyHyEmoE9nS7
+	 bXKxA3OIa1uq3D4+65ErqXBwnjTkdp3ondP1rTnASJr2xgnkMsv//NY2YY3VIXTwUU
+	 fkuTSsZxIDeFWNh+lYJ6SGoXvXRJK671OQCD2QGky86Cn7Q/AktOXyVMTscXMKPiDK
+	 OR73RwV6NksEQ==
+Date: Wed, 9 Dec 2026 10:30:51 +0100
+From: Lorenzo Pieralisi <lpieralisi@kernel.org>
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Leo Yan <leo.yan@arm.com>, linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	driver-core@lists.linux.dev
+Subject: Re: [PATCH RFC v2 2/9] ACPI: Introduce IRQ methods for static fwnodes
+Message-ID: <axkfy5OjP6DDFbtp@red-moon>
+References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
+ <20261130-acpi-static-table-irq-probe-defer-v2-2-7e854fe7aecd@kernel.org>
+ <CAJZ5v0j1CumCEoMUFzo6YJA2R_fO1TRxRg2d==JmYY7z9fBafA@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_013015_097931_AE33035B 
-X-CRM114-Status: UNSURE (   8.34  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAJZ5v0j1CumCEoMUFzo6YJA2R_fO1TRxRg2d==JmYY7z9fBafA@mail.gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -101,32 +83,124 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Francesco Valla <francesco@valla.it> writes:
+On Fri, Dec 04, 2026 at 07:35:34PM +0100, Rafael J. Wysocki (Intel) wrote:
+> On Mon, Nov 30, 2026 at 9:55 AM Lorenzo Pieralisi <lpieralisi@kernel.org> wrote:
+> >
+> > To describe and map GSIs for firmware nodes created out of ACPI static
+> > table entries in a uniform way later than at static tables parsing time,
+> > it is required to store GSI data (number, trigger/polarity and name) in
+> > the ACPI static fwnode for late retrieval.
+> >
+> > Define an ACPI static fwnode structure and add to it data that can store
+> > GSI number/flag/names to describe GSIs and their trigger mode/polarity,
+> > and implement irq_get()/property_read_string_array() callbacks for static
+> > fwnodes so that core code can retrieve and map IRQs for ACPI static fwnodes
+> > in standard manner.
+> >
+> > Signed-off-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
+> > ---
+> > Cc: Bartosz Golaszewski <brgl@kernel.org>
+> > Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+> > Cc: "Rafael J. Wysocki" <rafael@kernel.org>
+> > ---
+> >  drivers/acpi/property.c | 41 ++++++++++++++++++++++++++++-
+> >  include/linux/acpi.h    | 68 +++++++++++++++++++++++++++++++++++++++++++------
+> >  2 files changed, 100 insertions(+), 9 deletions(-)
+> >
+> > diff --git a/drivers/acpi/property.c b/drivers/acpi/property.c
+> > index 8ee5a1f0eb48..4df29c725e44 100644
+> > --- a/drivers/acpi/property.c
+> > +++ b/drivers/acpi/property.c
+> > @@ -1766,7 +1766,46 @@ static int acpi_fwnode_irq_get(const struct fwnode_handle *fwnode,
+> >
+> >  DECLARE_ACPI_FWNODE_OPS(acpi_device_fwnode_ops);
+> >  DECLARE_ACPI_FWNODE_OPS(acpi_data_fwnode_ops);
+> > -const struct fwnode_operations acpi_static_fwnode_ops;
+> > +
+> > +static int acpi_static_fwnode_read_string_array(const struct fwnode_handle *fwnode,
+> > +                                               const char *propname,
+> > +                                               const char **val, size_t nval)
+> > +{
+> > +       const struct acpi_static_fwnode *node = container_of(fwnode,
+> > +                                               struct acpi_static_fwnode, fwnode);
+> > +       unsigned int i;
+> > +
+> > +       if (strcmp(propname, "interrupt-names") || !node->irq_count || !node->irqs[0].name)
+> > +               return -EINVAL;
+> > +
+> > +       if (!val)
+> > +               return node->irq_count;
+> > +
+> > +       nval = min_t(size_t, nval, node->irq_count);
+> > +
+> > +       for (i = 0; i < nval; i++)
+> > +               val[i] = node->irqs[i].name;
+> > +
+> > +       return nval;
+> > +}
+> > +
+> > +int acpi_static_fwnode_irq_get(const struct fwnode_handle *fwnode, unsigned int index)
+> > +{
+> > +       const struct acpi_static_fwnode *node = container_of(fwnode,
+> > +                                               struct acpi_static_fwnode, fwnode);
+> > +       const struct acpi_static_irq *irq;
+> > +
+> > +       if (index >= node->irq_count)
+> > +               return -ENXIO;
+> > +
+> > +       irq = &node->irqs[index];
+> > +       return acpi_register_gsi(NULL, irq->gsi, irq->trigger, irq->polarity);
+> > +}
+> > +
+> > +const struct fwnode_operations acpi_static_fwnode_ops = {
+> > +       .property_read_string_array = acpi_static_fwnode_read_string_array,
+> > +       .irq_get = acpi_static_fwnode_irq_get,
+> > +};
+> >
+> >  bool is_acpi_device_node(const struct fwnode_handle *fwnode)
+> >  {
+> > diff --git a/include/linux/acpi.h b/include/linux/acpi.h
+> > index 9d3f039ebd94..8a4d218841c2 100644
+> > --- a/include/linux/acpi.h
+> > +++ b/include/linux/acpi.h
+> > @@ -64,17 +64,58 @@ static inline acpi_handle acpi_device_handle(struct acpi_device *adev)
+> >  #define ACPI_HANDLE_FWNODE(fwnode)     \
+> >                                 acpi_device_handle(to_acpi_device_node(fwnode))
+> >
+> > -static inline struct fwnode_handle *acpi_alloc_fwnode_static(void)
+> > -{
+> > -       struct fwnode_handle *fwnode;
+> >
+> > -       fwnode = kzalloc_obj(struct fwnode_handle);
+> > -       if (!fwnode)
+> > +struct acpi_static_irq {
+> > +       u32 gsi;
+> > +       u8 trigger;
+> > +       u8 polarity;
+> > +       const char *name;
+> > +};
+> > +
+> > +struct acpi_static_fwnode {
+> > +       struct fwnode_handle fwnode;
+> > +       unsigned int irq_count;
+> > +       unsigned int nr_irqs;
+> 
+> Or irqs_size.
+> 
+> > +       struct acpi_static_irq irqs[];
+> 
+> And is a __counted_by annotation missing?
 
->> Without the PMIC's I2C level translator enabled, probing the GPIO
->> expander fails with input/output error:
->> 
->>        pca953x 0-0020: failed writing register: -5
->>        pca953x 0-0020: probe with driver pca953x failed with error -5
->>
->
-> I assume you are booting using Barebox? I did not see this with U-Boot,
-> but there the board setup code manually enables the level shifter.
+Yep, I will fix it.
 
-Yes, indeed, I encountered this when booting from unpatched barebox.
-
-While including this in the respective barebox devicetree makes the
-error go away, I did not submit a separate patch to barebox, as this
-change will arrive there through the linux devicetree sync once this is
-merged.
-
-Best,
-Freimut
+Thanks,
+Lorenzo
 
