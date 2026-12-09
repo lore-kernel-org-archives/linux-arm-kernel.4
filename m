@@ -2,198 +2,155 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55DB7606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 05:22:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C02F3606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 05:41:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jn6wBuXv;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YDmGduoc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OkOU11PJ;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HAOsiRmB;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bFLXt/mR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9gqVTfcKtjdLlU8OPEqpcp809BG7rGMn7eJxIi7PQIc=; b=jn6wBuXvnpc4rQ0UbDRtrKqPOM
-	Dkss4tP2Q4s6slc3R7o+w+Wxz0u5yi47L+3qemuavV4+QiF9hyrVZW2fG1RbNE8Nwwmk5TAbO4AgX
-	JQTBY+FazG/yPRv7n/+EIOggZJu1bFgiERru2zBgajnQmiGawKYFuEAZDCn7Fyr77ALkFJbjW7ti6
-	PMcpIRwm0j08B+SBT1TlZnZpPup37cKvzsBypH/CnkWXbiMUfUy8ZVehzmSfpf8S9g677oFLtIQkB
-	ZlsAQ6w3OqpxUhoTEx+/MEHc+B80IyBzBqXIczsHjFNNMx0bNmfMQQBqMfNoP9EnY95Nic5e0ODr0
-	x3/S7A4A==;
+	bh=YBLGndzo57qYJscORFjKwZ5glXDtVsLtGKe+D348diI=; b=OkOU11PJGeci5S63tglxiFZNsO
+	05I1sOAr7IOFLZFFKzyo6eg4kEM7lztVIvUOkOA+bkt5AMr2SBiQeAmS5YgYANCGP1y1LmA1KnEF7
+	Zqh8hA2mUSWOxu+c67KZJiBEVWoXtv2IITAofihjb+4wX4k4muTHiAC8mwzxV02zO3tVvK3KRYd0j
+	aPu91mTNDowOtfbHIpH9LP/m2WB+ITrhyG70Y1uQ9Ue+u84AguOLy7F2ClEd0c5+7j1smN7ASd/n3
+	h1U0bHHmRQMkFEc+s90TtQMJE0MwbbIkcdZsbC+/nKJqXVvfoappKcIdMstbiOqzzhZdPlnfAKZsW
+	mzgW7ayQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbA84-0000000AsjC-1rtk;
-	Wed, 09 Dec 2026 05:22:12 +0000
-Received: from mgamail.intel.com ([192.198.163.12])
+	id 1xbAQi-0000000Atn6-1qdW;
+	Wed, 09 Dec 2026 05:41:28 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbA7F-0000000AscQ-1mfU
+	id 1xbAQf-0000000AtmB-3uXK
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 05:21:33 +0000
+	Wed, 09 Dec 2026 05:41:27 +0000
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B94PUqB025612
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 9 Dec 2026 05:41:22 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=YBLGndzo57qYJscORFjKwZ5g
+	lXDtVsLtGKe+D348diI=; b=HAOsiRmBCynMT7DgfPj2QuP1UOV4St4Nt0i6fnYo
+	HVM/IYsYat0FWEa57gLbXZ9hE9m16+SnKFWfUkRsI1wlFDtrcak6siY10Fh35CEJ
+	6G6LD/LeZrBEF8qZNw/a6Bw1gkiQHWMnDBnDg/VfoFJ6zHg+AF9soOi/HrU5B6Z0
+	C+q4fPqgjrRJ5LLyjUWDFRNNEanwDwXRoFWiy4bYZmFdcbTOtIOGs3C9i5bAFp11
+	R0BO62QYTIXrsuSj9UR7VMrMuY/UNR9AA3UIPR55mTaazcyAcBHdGcPgfoT/zpnv
+	U4yIKvCwvnt1VKYigoz/z9u058oKGOE7ait+HjrkuZ9wSg==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerer9uh6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 05:41:21 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b4748e93b0so102555a91.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 21:41:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796793683; x=1828329683;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=9gqVTfcKtjdLlU8OPEqpcp809BG7rGMn7eJxIi7PQIc=;
-  b=YDmGduocd+vMkL44Qutip9CYkjFW87e2p/+bSgaNjge0pZgCOHBPYuiG
-   n/c7WhfGqmOLUTFPgJg0NiP4zdSDyknbWlAbUx6YQ/Jmn7U3OO4zZ6Zui
-   phdfM9Tct6TLo+vKp/cFLMLZycviFqPSPO5gqIyQgCkKNNobiMThde+tR
-   1j7ZwwsHBSrDHP3OAmTRS5FOWpPwD+vLnpcqeq0vS9GmD2Loe29adWnMC
-   vqmeSbdYBaudX66HEeDPuJtDkTyrxBS8IerDdwX1TGBXoCBcL9m8Wt1F4
-   GxtArkFGCvVjMGf/gdcyjMrVujaLpWD4ZPezRu0JCMYmvwGPgAHUclcwr
-   g==;
-X-CSE-ConnectionGUID: OA2JF2DzRECrpvj40BPmzQ==
-X-CSE-MsgGUID: BauQxkqIQSyTOUIOfjwq5w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5654302"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5654302"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 21:21:19 -0800
-X-CSE-ConnectionGUID: dhG50AwwTOWddHLGKcuEmw==
-X-CSE-MsgGUID: fp3XG5O+Sd61VJA9QwpwHw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15292030"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa008.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 21:21:17 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 21:21:16 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 21:21:16 -0800
-Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.35) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 21:21:17 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Jmk+goPyFTQqnFcZPmUk2cIJCuylyxj3Vzdih1KHUb0BWJMDss+6qKYwAxXOt/F80D6G+6KMxMCEkPicBeZVdYy125n2g21Ip6HsmeVf9e2EB+1A2yJtzQkHniL9VPSc+OXU7GxRps+sGhks5sKvNWysyK+nhBNARhaKX7dCcfIrhn1eFjzBgOYk6smEgYDpKMjF2ryq29De9HjdhSMIX8Vblih7EITl5B484mFFMtqy9J5LZnIpeyQTz9jHcKT8NttrSqRui85KX4bQuBtbsTFQuOBkBhjnH61eg0Hnb7ktR38ZeQ8+PWZLHx35jbkIv+FpUAk344E2XsFzCJD+fg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9gqVTfcKtjdLlU8OPEqpcp809BG7rGMn7eJxIi7PQIc=;
- b=bK0C5t6POyYWYNMdX9wIJECX9YByjzsUGz9zDtXn1u3k6h0WQ+MARjFWQLJWRMGyu2l9HJh1I6ZPRt+BoDLswyLb+BCFgPiffrA5mk2WC6apUdnm7w0XV1WW8w2LqUGA+8L6yTVkw92GcOpMYWDleXRlI5ox/oiiLv5ZzKqoBw5/p0/qKspM94SBLXqUJp1rD+8l1V0Kej8gyu33v3OBxFz5Lp7ddYcslddyGPUu0seXOueCPWOoe8p+1nb2S7Ckedo6c94bAijLxk7ilOeDYYS+ccUlKS44/4PYe9rs3QJQaAzE8n7bHlMPaGco9lpPimYjDHSXy6SeURWnOFUTaQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from CO1PR11MB4835.namprd11.prod.outlook.com (2603:10b6:303:9e::22)
- by DS7PR11MB6064.namprd11.prod.outlook.com (2603:10b6:8:77::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 05:21:12 +0000
-Received: from CO1PR11MB4835.namprd11.prod.outlook.com
- ([fe80::d051:d948:c209:9225]) by CO1PR11MB4835.namprd11.prod.outlook.com
- ([fe80::d051:d948:c209:9225%6]) with mapi id 15.21.0688.009; Wed, 9 Dec 2026
- 05:21:12 +0000
-From: "Tian, Kevin" <kevin.tian@intel.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>
-CC: Aneesh Kumar K.V <aneesh.kumar@kernel.org>, "linux-coco@lists.linux.dev"
-	<linux-coco@lists.linux.dev>, Alex Williamson <alex@shazbot.org>, "Alexey
- Kardashevskiy" <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>, "Catalin
- Marinas" <catalin.marinas@arm.com>, Jacob Pan
-	<jacob.pan@linux.microsoft.com>, Joerg Roedel <joro@8bytes.org>, "Jonathan
- Cameron" <jic23@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, "Krishna
- Reddy" <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>, Nicolin Chen
-	<nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>, Samuel Ortiz
-	<sameo@rivosinc.com>, Shameer Kolothum
-	<shameerali.kolothum.thodi@huawei.com>, Steven Price <steven.price@arm.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>, Suzuki K Poulose
-	<suzuki.poulose@arm.com>, Thierry Reding <thierry.reding@kernel.org>, "Vasant
- Hegde" <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>, Xu Yilun
-	<yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>, Herbert Xu
-	<herbert@gondor.apana.org.au>, Jonathan Cameron
-	<jonathan.cameron@huawei.com>, Tom Lendacky <thomas.lendacky@amd.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>, "iommu@lists.linux.dev"
-	<iommu@lists.linux.dev>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-pci@vger.kernel.org"
-	<linux-pci@vger.kernel.org>, "linux-tegra@vger.kernel.org"
-	<linux-tegra@vger.kernel.org>, "patches@lists.linux.dev"
-	<patches@lists.linux.dev>, Lu Baolu <baolu.lu@linux.intel.com>
-Subject: RE: [PATCH v10 08/18] iommufd: Add a vDEVICE operation ioctl
- framework
-Thread-Topic: [PATCH v10 08/18] iommufd: Add a vDEVICE operation ioctl
- framework
-Thread-Index: AQHdfLThHjZTsJyR4EO3e7zffgWnzrdK3QAQgAAm8ICAAAH2IIAAf7qAgAC1RDCAAP+TAIAD6vdQgAFBSICAAdbjEA==
-Date: Wed, 9 Dec 2026 05:21:12 +0000
-Message-ID: <CO1PR11MB483522F605052D97829C26E98C552@CO1PR11MB4835.namprd11.prod.outlook.com>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-9-aneesh.kumar@kernel.org>
- <SA2PR11MB4844600B28BE9E496F1AE3038C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
- <yq5a1p7y4w3k.fsf@kernel.org>
- <CO1PR11MB48352BF9E5D80789C08B345F8C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
- <20261203160113.GF1074888@ziepe.ca>
- <CO1PR11MB483538DA67A1F219CE2024508C4A2@CO1PR11MB4835.namprd11.prod.outlook.com>
- <20261204180444.GK1074888@ziepe.ca>
- <CO1PR11MB4835DF264E9146331CC14A738C572@CO1PR11MB4835.namprd11.prod.outlook.com>
- <20261208010423.GS1074888@ziepe.ca>
-In-Reply-To: <20261208010423.GS1074888@ziepe.ca>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CO1PR11MB4835:EE_|DS7PR11MB6064:EE_
-x-ms-office365-filtering-correlation-id: b02734f2-bc28-4ca6-d58a-08df55b43d9f
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|4143699003|11063799006|5023799004|6133799003|261021121427099003|3023799007|18002099003|22082099003|56012099006|261102123227099003|261026140227099003|261026121527099003|261022105027099003|261022115727099003|261028144727099003|10067099003|38070700021;
-x-microsoft-antispam-message-info: cTapMWucDkiI+sakqxtqiTxUCnCUuRURTTBeiJ6t1zgWHfq+WEdaBZDJpzBw7fSUykhqM/0gtnb4WWDaSrIEPxk5MFVfwlsIvHN/2rlscj/SwGaP5RG0NSFkVXcbY8QvU9wet1atmLpog7OeoJcfJm714dmPp16P8gym1IP0CPQyYVJn2o4f4kVz6ObwkLzQvw3VXrWky8pSa/wUkdfWAEktjMREssaZ6vjGj78zhEefXpdOmAg2Fj70o2lSnOhoZF27jWRK9K8J+PQiioNW4O73l25gpIvqrBeQb8rZelbfyisgtWaK14zz9dDQd8ICvPRX0bUJjxloM+KydiD99dLzRFo4w4u/UnxcwKu0gb8O9Z/4eVKEt0NBGMTcCHOJdRRSQCEhpEur0D9tGIJnoHTrWwHniCR9bLTRlutlHG6TDCy3F5ZyzqSnAUgvSuxDTbX/poPit6+eKgcQo54nbxKM5enCnX4VQxmu3+sc9FWJvV8kDk4D4/ker+IfOe/fL50z3vRA+GAzlVBQXiy3QRCmleF/3wVbIZb/7DJo3SZ1r2ys6glS0p8RCVzIEmHQIHHAdZkomM+hrJkvCv62vQJSt2jlmSyszQpVGvmXEDR7q3noi4kPeDDSUXsTqvisMSN8A3+zYXt6pWSUcrFC8NqnlWoACPy3kFI0bw4mmpPLrFRK/UAEpJ+6ZXhTPS4FbRJNm5kpJ45fQecJoQZF1jdOD67BSjqYgjnnAkxZVMQ=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4835.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(4143699003)(11063799006)(5023799004)(6133799003)(261021121427099003)(3023799007)(18002099003)(22082099003)(56012099006)(261102123227099003)(261026140227099003)(261026121527099003)(261022105027099003)(261022115727099003)(261028144727099003)(10067099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?SyAgcg/8TzqG2ZGEQb1MDLHD6htCirM50EP2XAHLAUcxY6WZh2vw9reXpKr9?=
- =?us-ascii?Q?581kS/h+G1GgMuFOB/nqzwVIjr200wvAxdyo+qvIE1TpezTO7u8HrQ0s2zAu?=
- =?us-ascii?Q?hMTI0ZAcF2IesCTBYQ7tF0lLDjjffpFNHMuESmTfP7Lc5K8Ej3CLR5aFuNg0?=
- =?us-ascii?Q?QnMVA97FPZYmnoGu4ul1+uqYvLo7KaU3ALYdiAnjjhxVJtK+E3QdZ4WsRZpl?=
- =?us-ascii?Q?Imn8H8xyE2eTT73AB5dA2nKq62cWiU0/73qqP/GepjiJJ+A3L0OI9yyWf/eV?=
- =?us-ascii?Q?2iirPfaePd9P9lUfNjwzgiPuw5yMq7eVu4viEu3iawm1gpkFzd/Sj/aUOJAp?=
- =?us-ascii?Q?eUvUSZovw4LX33Fkd7k3owH7S3JQXypFeQEftZFkeri0w7qE4c2N4NFeNF8R?=
- =?us-ascii?Q?CmVuVzx/j9X4tVLNt8Oc9AJj3mlJ3MxaQuoJi1D+07MUDx0WyLJ2JGAJIBY+?=
- =?us-ascii?Q?iNV4JsMgGszw36zpsFpmnMu/JVwl4+NAA6hKcDEoabQPO4XZnnwLNnkTC7fn?=
- =?us-ascii?Q?WyQGuPfBk3BPQfXCzpq4er70bsmiFz8AX1vmhWllFRkcK7HSoZuqgLBYo9dB?=
- =?us-ascii?Q?dN39I+SJYjb3RK6nz8oQnsZ2v4KgUr38IYIW24TzbcodXlRkuoiunE87fs+P?=
- =?us-ascii?Q?QHh77HOdAnXM/G4q2QnxNfOSg43Mt6HzfsuxNUQngibIGFtFK3XDyp1EZOX9?=
- =?us-ascii?Q?QtJW1K1lHz0tb3jsu2HXxYDnrd24OuW71x7tL3KUne6r5C6zlS1qwE/mEvzL?=
- =?us-ascii?Q?Bu8BXMZla8o3+CXcOGuSsG+l94pquxL+HhzJLoO4+Wn4bxpi4g6RShwDN7fo?=
- =?us-ascii?Q?5bRcMCbn5sKC5MeVkJZtfIpQnmF9lfpuhEsT5zDRJS+6Uvrz0U8sPi1NaTdY?=
- =?us-ascii?Q?jgfsO6XuUw/SV7wdeVW9G4mI7lr3ONSM3zUewU6twOLNsucPBWbpfejh8+e7?=
- =?us-ascii?Q?M6JNsV5+OyHzM/q/Jhk68OaFuGrn9ue7BFkCReZ3WbUFWGMk7QOIaWlOBf44?=
- =?us-ascii?Q?7X4eSRz1TPMvq72sIJ6qjQ5UpLY6aoLloG/MFmHaJJ/uMA16bAkb+Z5fiXpx?=
- =?us-ascii?Q?HN+WulZ5xnL9g8bGWGxQehHruLCR/UwoN4OTbu+B5aeUuy8fkStvbfIxvk+a?=
- =?us-ascii?Q?CQN8uqdogN7ZBaxNMeRyMMezUUDOljK8ZHc0/nf1/76x7BdmXXK9wIOIGqhV?=
- =?us-ascii?Q?iyavTGXTPXzOmsCWL8d+ffE9E5KmlJcbKLi++wBF4KdkDeKUKUEBzT+pdrlJ?=
- =?us-ascii?Q?LGY81fmIi6K1vEsZUUx4HAQnWZ8HdhlqL+xeQeGOuPRmdwg8K0Kjzi1DmBno?=
- =?us-ascii?Q?y4da2m46EISNF+3trJ+mqs88uJgHi91eVo3nqlv7Jk7qNW3zgJ92YczIPWLj?=
- =?us-ascii?Q?Q5QR2W0Cg5287e8hD4wzMee9IY85TMAsC4eSY0ANbyJ/l7X3HKhsoCGzTVzE?=
- =?us-ascii?Q?EKFhbxegUSaTQb49BR93X6bRdUpfVDDmPLwREr0kNUqQtCI/3HwxbD5KXOd8?=
- =?us-ascii?Q?UePyaKmR+qEoDQdbHBMmEnL5tklnyq0eQppXTvDV6AYG3E78TXgzRl4pNOZr?=
- =?us-ascii?Q?SySmKzneVX61pChr8s+ZWzoH9zGUWVAgsBkZ6eGpZT8va+V221l3EaQktnWZ?=
- =?us-ascii?Q?J2mQWg9vAmrRVDYJynbIN6LHndc8zN76CjLbHAcrmwMtTIBpoAnPCFhEWveb?=
- =?us-ascii?Q?wYjMav985RhupjNqqs8vUS8avP4xSve8QsfnJ1X/JbUmjJnaBACQAnEVw33G?=
- =?us-ascii?Q?sxakwkLQnA=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+        d=oss.qualcomm.com; s=google; t=1796794881; x=1797399681; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YBLGndzo57qYJscORFjKwZ5glXDtVsLtGKe+D348diI=;
+        b=bFLXt/mRmqh5h1O5RdAVYBliR0LSE+4e97qKUfHd/EUYzkjhXeR65m5V7gREkowQmH
+         kFAhMhm4ygDq9D2IE/X+eEDgEMe+VYDpc1cRtPNVZ7lDQgMsibBVaXmw2kh5u1xkfg7O
+         AyfgLyFocp6tiT34P6YQZ1ZMHaf0dZ3nwSAOX7h3mKWXY564kKklwkCBPmCpjD0bg9tl
+         BrCSTbB6fBNL9OQmvvCWdwlbo00zlcuRsQFZ6bAeZiclFVgWRqPllrUUs8B7VQpsPaKX
+         7tfr6rYa2IpdVYOQYYkcefgCEn5sreIHsnJhcNCM0Krv+BXPdnHxb+AyG/FXUQ6+4Pvs
+         KsPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796794881; x=1797399681;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YBLGndzo57qYJscORFjKwZ5glXDtVsLtGKe+D348diI=;
+        b=KpGiCPmFNioB/rjthpoLrbSi5lph29Bo3VSN1JAZ4HKMiaOLV9ea0XBYvHT+FaibWG
+         ybcC+8bAwI/NWORoqD32mv8NYmRhqxWBDl372XMlsagoN0WuBZTn1PMolsoqyiuPPYvd
+         tcyLBZtcMaae8beOsnBXopZWSTtbLdfy6tfKe+1x5yfQ+jZK6Vk1jjyV3Jbnd3ykNIAt
+         /5YQX64MOHqwnNw/Qj6ovjdGIwhI1YpXyueKRrsIR3skC3eo4BXk+Ke6CkZN0/PbAyo9
+         RaA2SbVCE4r0tUZwhrbXWtWcjpJJYTJc1qcHS7KJGL9mFZTp2IiqS+2xZDq4dRIr9ukk
+         4t8w==
+X-Forwarded-Encrypted: i=1; AL+hErFBIThua5hOeBGzIuZ6FvnWGp/uO7Ndatc/X6nbcV6S7DtHo1osnRBBuJycAhVUluHOCAX77hi6Ddt4Op97TAoK@lists.infradead.org
+X-Gm-Message-State: AB4q+uHjyw5+XHMe7Yr2D/y5Vs4BRj2cU6E83Mq07hVdVlnHTlmlCnG2
+	vtnRoSnTRhVKL4B3MbqxI+GrwXD75dvKg49m69pOHx8y8dtsz25aHA8OH4wVALMlrB6HU80T2Z1
+	+RomboEZwZA93bzw7DPGU6C2huMI9CmJ5x7IH2WH35EZN/RHI9kKfc18o2jTwBMqZS4q3uAGPcV
+	wjIg==
+X-Gm-Gg: AZFdTZetdk7rcUAlSs6Z2IxDiu5nE5OZvw4R+ud/11xYBNiknw4IGCfgmIgyglZ7buK
+	KtPG3hcgPaqTgtDIRJX9H9LSts0ZkHglQQY2biA0VMSKD6UNvK/lQuYcC0L2CbesPn2pUu/VINZ
+	hU2QUej8i1Kf/BKJqwWHiaLa/v3rNWrs4pAjTLetSTeZzgjopDt5OkFrU23X7Ra/eEPor6EC2+8
+	T4UGYNeV9RRaEW2U/hwAbgWHb+mswf9ACohWc6j4J8dFQcfXMpGS4bXZcl7zT0cqQGJ/zt7Bbar
+	zpUa9EzEAQE8yil6KycmEGKfOxIav9ZavCk2/sATWz7qb6aUT05KG18IaKvFSMe2qv9Qav7oqPY
+	2HBh2LSPo4Ka+uGn7xY6jqL3aNiiZvMpijZsLervP+Tq77cukrzNksCMYaM24eCvpmcx0M7ZSZ4
+	362wKjYb8PPGCR4VoJLKpOM6BwS9K/F3tqmCXk5e8jCZZd7a5T6JGem7AoQVSl24HPWHclI1Jzn
+	5R9/mDstc7Tn4pd60beBYTkVRQ=
+X-Received: by 2002:a17:90b:3bcc:b0:3b0:9984:18c6 with SMTP id 98e67ed59e1d1-3b8708bf19emr3128288a91.3.1796794881104;
+        Tue, 08 Dec 2026 21:41:21 -0800 (PST)
+X-Received: by 2002:a17:90b:3bcc:b0:3b0:9984:18c6 with SMTP id 98e67ed59e1d1-3b8708bf19emr3128262a91.3.1796794880684;
+        Tue, 08 Dec 2026 21:41:20 -0800 (PST)
+Received: from hu-vishsain-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b884b0c9fesm435792a91.4.2026.12.08.21.41.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 21:41:20 -0800 (PST)
+Date: Wed, 9 Dec 2026 11:11:12 +0530
+From: Vishnu Saini <vishnu.saini@oss.qualcomm.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+        Pavel Machek <pavel@kernel.org>,
+        Griffin Kroah-Hartman <griffin@kroah.com>,
+        Florian Fainelli <florian.fainelli@broadcom.com>,
+        Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-leds@vger.kernel.org,
+        linux-rpi-kernel@lists.infradead.org,
+        linux-arm-kernel@lists.infradead.org, venkata.valluru@oss.qualcomm.com,
+        Jessica Zhang <jesszhan0024@gmail.com>
+Subject: Re: [PATCH 0/7] arm64: dts: qcom: eliza-evk: Add display support
+Message-ID: <axjp+ISCgtXipvKk@hu-vishsain-blr.qualcomm.com>
+References: <20261127-eliza_disp_all-v1-0-a18be7f65fd4@oss.qualcomm.com>
+ <aa5d1ce8-9078-4a71-9cc5-e73a2d81d15b@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: iJVtSGQ+5sICtt2thZ/5yaRqlAQcVG0I9sBLayBWn9FC5h7xzufluzzKL7UCJw/hMlxLFdJaJt8mIMGSmal7CLOTOzdqdRQcNP1FE5rWuYmiU7si33VapXbY5U+mXxgqWKz7WkzKfRXfyHXI1zGCyY6nOZxVNlZaFKzFffP3jNoQ+Eu8qB2AaQ+EIonyGUZN1k4PipZb6ffO6KYQ7qiqosELQH9zNIlgvN2Gvgm7Wwrs7Y2HMn0AOvsChtLQ/JkD1n5TDWzGu0zce9ZEqJaI/qRuWEsjsFQcI5EZnLkObUFOkoEVx+/1wN5NNa4eTdiqz9YqV8srJWDsGyJkmy21lQ==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4835.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b02734f2-bc28-4ca6-d58a-08df55b43d9f
-X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 05:21:12.6153
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: h1O9O4w5GaOeA/prYHdYW8vu6YLLGsNoSFIqgxgAVjx6tZau2UjLG5zbOiQ9lG8N61Ecw8SD9x3iLCEmbdQGZw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR11MB6064
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aa5d1ce8-9078-4a71-9cc5-e73a2d81d15b@kernel.org>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAxOSBTYWx0ZWRfXzA4fREIl9jUu
+ yILahXHzqopqPHjbxHNgtniR28QAdWsxcitkq0OAZUWOKruZ1FJESiRFpq4dup1A751PSUK7H8h
+ fL3BQNicTKwCZDu/JZQEpyD1iVCLpj134SQtNrmCtY7piTYAYOSWdkUmYQUcXI4FMk74/uOj5sW
+ UfbbffFoti68plA1oApPviMd4I3h4CwVBT68ESpEG24N7UcW4W3M5MQj3L8YXky+iAHTVcbb1FL
+ xvHT7/m0EXu7fFz4/7chcoguMhrxZEEXnxx8bJwuelBI2G+TzZx3gOGVHn9kl9z4HDgguzmgCIE
+ 2NOKw/mt3V6zdklDUCXowmzTf3Q5MLJWps7A8auTiLCIF5Q+ilQRcYhOxjsMKJlRbsJPfULcZAA
+ WnJXzmKLXZ1+TsT9jr1Ld37tIWUPBI7+RiWs/qz1rHHc5OoCaoqoKXe/LfGxKY2iefk79kLsgo9
+ G1Zd9YUDjUW7PjX7t0Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAxOSBTYWx0ZWRfX/ZURiF6zzlJY
+ eV3jmH7j9SeE63IILjJurTczreNXynJLOn+yS/7g3/YVW1PdIVnqD8t1irs9azxzdkV9BkhS+Cv
+ R9QwA8a8rSosliZajwYamdhe1NbMH6M=
+X-Proofpoint-ORIG-GUID: wjwq1xI-xLWmIzdByWk5l8gIW054X7Qd
+X-Authority-Analysis: v=2.4 cv=Nt1E4MdJ c=1 sm=1 tr=0 ts=6b18ea01 cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=NEAV23lmAAAA:8 a=cSziVDP4AAAA:20 a=iE-JTsYvWRF6eiq5fEkA:9 a=CjuIK1q_8ugA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22 a=bA3UWDv6hWIuX7UZL3qL:22
+X-Proofpoint-GUID: wjwq1xI-xLWmIzdByWk5l8gIW054X7Qd
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 priorityscore=1501 malwarescore=0 phishscore=0 adultscore=0
+ spamscore=0 clxscore=1015 bulkscore=0 suspectscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090019
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_212132_173154_CD726415 
-X-CRM114-Status: GOOD (  37.23  )
-X-Spam-Score: -5.2 (-----)
+X-CRM114-CacheID: sfid-20261208_214125_979401_2E1F2A9D 
+X-CRM114-Status: GOOD (  20.71  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -204,148 +161,40 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> From: Jason Gunthorpe <jgg@ziepe.ca>
-> Sent: Tuesday, December 8, 2026 9:04 AM
->=20
-> On Mon, Dec 07, 2026 at 07:03:41AM +0000, Tian, Kevin wrote:
-> > > From: Jason Gunthorpe <jgg@ziepe.ca>
-> > > Sent: Saturday, December 5, 2026 2:05 AM
-> > >
-> > > On Fri, Dec 04, 2026 at 03:24:55AM +0000, Tian, Kevin wrote:
-> > >
-> > > > I didn't follow the attestation part closely, so may need more
-> background
-> > > > to better understand the open here. I vaguely remember you gave an
-> idea
-> > > > about returning a ctlv fd in vdev creation, but not sure whether yo=
-u
-> already
-> > > > covered all your thoughts there.
-> > >
-> > > Yeah, that's a bit separate
-> > >
-> > > But you can imagine the system as a tunnel,
-> > >  1) The host gets an attestation FD it reports SPDM information and
-> > >     the host accepts it
-> > >  2) The VMM gets an attestation FD and it gives the same SPDM
-> > >     information and maybe a bit more, scoped to the VDEVICE, not the
-> > >     physical device. So collection actions on this FD (only) cause
-> > >     guest visible changes.
-> >
-> > so this is expected to be collected only when the vdevice is unlocked?
->=20
-> I don't think it matters, guest can do collections whenever it likes
-> after it starts.
->=20
-> > >  3) The guest guest an attestaion FD, and it shows the same
-> > >     information as #1, in the same way
-> >
-> > I guess the info is closer to #2 instead of #1, as the guest must know
-> > vdevice-scoped info e.g. the tdi report while #1 is purely spdm...
->=20
-> Yes, the TDI report would also be present.  In theory the host could
-> see the tdi report too, just nobody will implement that and it seems
-> useless. The extra things on the #2 FD should not be presented to
-> guest userspace, which is why I pointed to #1.
+On Sat, Dec 05, 2026 at 04:16:56PM +0100, Krzysztof Kozlowski wrote:
+> On 27/11/2026 09:49, Vishnu Saini wrote:
+> > Qualcomm Eliza EVK is using Lyra carrier card which supports multiple
+> > display configurations through the DSI0 interface. The DSI0 signals can
+> > be routed either to the DSI0 B2B connector or to the DSI0 22-pin
+> > connector, selected by the SW3.5 hardware switch.
+> > 
+> > This series enables HDMI output on the base Eliza EVK DT using the
+> > LT9611UXD DSI-to-HDMI bridge on the DSI0 B2B connector. It also adds
+> > overlays for the DLC0697 DSI panel and AUO G133HAN01 LVDS daughter cards
+> > on the DSI0 B2B connector, and for Raspberry Pi 7-inch and Waveshare
+> > 8-inch DSI touch panels on the DSI0 22-pin connector.
+> > 
+> > The HDMI, DLC0697 and LVDS DSI0 B2B connector paths expect SW3.5 to be
+> > off. The Raspberry Pi and Waveshare DSI0 22-pin connector paths expect
+> > SW3.5 to be on.
+> 
+> For more ~three  months this is in HWE branch, yet you just took pieces
+> of it without any coordination.
+> 
+> https://github.com/qualcomm-linux/kernel-topics/tree/early/hwe/eliza
 
-I need more study on this part.
-
->=20
-> > > The attestation FD is reflecting standards based stuff, so it turns
-> > > out all the vendors have or can align to it, in all three
-> > > presentations.
-> > >
-> > > Then there are four attestation ops:
-> > >               Physical                  Guest
-> > >  prepare      VERSION .. GET_DIGESTS    TDISP LOCKED
-> > >  start        KEY_EXCHANGE .. FINISH    no change
-> >
-> > 'no change' implies  no-op?
->=20
-> yes
->=20
-> > >  get evidence GET_MEASUREMENTS          GET_MEASUREMENTS
-> > >      	      				TDISP INTERFACE_REPORT
-> > >  accept       Load IDE Keys             TDISP RUN
-> > >
-> > > and the device trust sequence:
-> > >  trust=3Dfull
-> > >  bind         pIOMMU to DMA             DMA_ENABLE
-> > >                                         vIOMMU to DMA
-> >
-> > why is DMA_ENABLE not required on physical when transiting trust
-> > from none to full?
->=20
-> There is no such thing as DMA_ENABLE on physical. DMA_ENABLE is the
-> command to the secure monitor to permit T=3D1 DMA.
->=20
-> physical uses the pIOMMU driver to enforce this.
-
-In the end the secure firmware still uses pIOMMU to permit T=3D1 DMA,
-but I see your point on this.
-
->=20
-> > btw how does mmio accept fit in above sequence? I can't tell
-> > whether it's relevant to attestation/trust or free to be done at
-> > any proper point in tsm driver.
->=20
-> I don't know we had that settled, Ankit had some sketches.. AT some
-> point along this path we have to validate that the guest understanding
-> of the device matches the trusted understanding and check the
-> interface report.
->=20
-> That can be done wherever it is convenient after we do accept.
-
-make sense.
-
->=20
-> > > I don't know how the VMM will relay the TDISP locked/run ops right
-> > > now, but the guest/host side seems to be working out.
-> >
-> > seems relay is all via vendor specific protocol right now, though a new
-> > discussion just arose on whether to standardize it in another thread.
->=20
-> Yeah, but it seems like AMD has a "forward encrypted RPC" as their
-> primary protocol, so it is different..
->=20
-> > > This is also convient because the session binding from LOCKED -> RUN,
-> > > that proves nothing unlocked it, is contained entirely with a single
-> > > FD under a single cookie, which seems much more robust than what we
-> > > had with sysfs..
-> > >
-> >
-> > btw there is one open (not sure whether it's discussed somewhere). Do
-> you
-> > expect this LOCKED state recorded in struct pci_dev so other drivers (p=
-ci
-> core,
-> > vfio-pci, etc.) can block certain operations which may change the locke=
-d
-> > device state as defined by tdisp while a device is LOCKED.
->=20
-> I was not expecting to have to do this? If guest userspace does it
-> wrong they get to be sad.. The driver trust level is the tool to keep
-> the device isolated.
->=20
-> I know the host has to do things like revoke the MMIO, but what else?
->=20
-> If the host is buggy and plonks something then falls out of LOCKED/RUN
-> then host is buggy.. AFAIK nothing happens autonomously so the VMM
-> would have done it?
->=20
-
-oh this is about the host side. I wonder whether host pci core etc. should
-be aware of the LOCKED state to prevent inadvertent (not buggy) changes
-to any locked state as such attempt will move the device to ERROR. there
-are so many locked PCI config fields which may be touched in various
-places. I'm not sure it's reliable to rely on the admin to remember not
-doing any operation involving those paths. Having the core to reject
-such attempts would be more failsafe.
+early/hwe/eliza branch was not showing to me until i see this link.
+But now i checked, the implementation is not same as what i did
+https://github.com/qualcomm-linux/kernel-topics/blob/early/hwe/eliza/arch/arm64/boot/dts/qcom/eliza-evk.dtsi
+it is LT9611UXC, what i enabled is LT9611UXD.
+ 
+> Best regards,
+> Krzysztof
 
