@@ -2,123 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9F47606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 03:58:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 457E6606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 04:03:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uUbJW9fW;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=LhjQTsA1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2k06jOuI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=S7rlwbcAHgEcQ7iy+WcSfvo5dskJLjwOEbPgQcT+Jq8=; b=uUbJW9fWu3BsQ8
-	VnbbNRZBWnTsFTHRQhdPxDyFuNd+dXPmNO8ogpotVnFn3UGNaa2l5J3adxpbRKpLYPHEqILbIhWe/
-	Nrbks+XUlxfXHlIoK1t5jCUzHu9buIniWkn55pExiTyQcQPthoygaxuvudQ2iSiUl09We6UcOhPrM
-	rtM2L5X86a/coOfZhHNET05MxE4CChXH+jPSDU/hfuo7tlJUn2HbWqy3nUzl80DtuQLjOCwcy+Epw
-	Nl1JZ3GrjTfmaVVaJq0ZkZc8ezihoEh6CyRYc10wDK5K9TPvTAnr7ov2TPohdWNSXAsSlvQpjopjL
-	CzoVFV5wa12lT6XNnUHw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=46dlLtL7dGtVGCFycjcY3BZ+QtrUJMa46nKD5e8FBEo=; b=2k06jOuIHJkpGwb7qxEzo0X/fc
+	rk2TL8Gf6fx2aHRs2eTkNyNIV1Z1oTLLn+FwtB4fuRaSBC5FxcZ8QdgJGaiKcELELX1a0kpCfxLuv
+	/zeKkVz/4OD8Wk+LPP4+ZqNSDwOqWeYK1rHhz0Re1idcVGSYzG3OfqrWADiHQoAeTwIGWeucdsA3A
+	cCNuQEUoziyZc2fP6x5voq9CwPvHo4WWnTmey0nPgIVdRsCW5KG3LmWVhBWFZam+6CtjmWL/SJJb0
+	B/vhKawv/MJR32QQcmWmr7bCZ7580UM229qrugd8+XwrLgTF/cS6Xiw7KOfl8aeQoxribS4Ppuikm
+	qtxe1V+A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb8p9-0000000AoKu-1HBW;
-	Wed, 09 Dec 2026 03:58:35 +0000
-Received: from mail-oo1-xc34.google.com ([2607:f8b0:4864:20::c34])
+	id 1xb8uD-0000000Aogs-07ze;
+	Wed, 09 Dec 2026 04:03:49 +0000
+Received: from mail.aspeedtech.com ([211.20.114.72] helo=twmbx01.aspeedtech.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb8p5-0000000AoK5-1bvi
+	id 1xb8u8-0000000Aofy-1b1V
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 03:58:34 +0000
-Received: by mail-oo1-xc34.google.com with SMTP id 006d021491bc7-71ad5f20016so286411eaf.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 19:58:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796788706; cv=none;
-        d=google.com; s=arc-20260327;
-        b=iQoGsg1J4YmfnNGrS4RDru0Se5TyUMZX0lkQumbArpo+wqE7D9sEvHWF4qbhRr4+/F
-         42AaLQMrsryi4BjVfrOimncH7kF75E9au7eGdEqSUowwyIC+gmZQvRqTXe9fxsgFiz6P
-         EdyQ1bfNVDfVltR3SAhu0JrjDzhCSqG1FK5udSEHw6sZN1L8fTFVmnK/JMOtR/rOmqXn
-         cjDGDWnZUleJo9mogFSpxDcIc5YBsGs2VpxBBn4kOxSvbeQMaDRNbS8JJ7HmvOn5cX04
-         VtAc1zbtW7lqwuVgU7okOohNJ99tUaUvToSWgGa2fGV+uNDevvtlRj066wox15rxXXGl
-         f3cg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=S7rlwbcAHgEcQ7iy+WcSfvo5dskJLjwOEbPgQcT+Jq8=;
-        fh=nlDW/6ZDi0lTGjigbQVzyiOdcp6YIBRVmP4ZI05ZVbk=;
-        b=mzVFCB9YNmzJWT29M8ox5nesEvPMZFayjKFNtqAqZBnGRJrDJw6Uzr+mGhqWv4eO9E
-         YWjdHgIcr28bA6UKkCvdaZqtGeRdXX8ksRQDylrzfAN1ePjIrVq3QebYaea83pujvh2o
-         nPw3GZ/vCJKWG9PiZjoLZX/6ngVeemhQtvAE8I22VWG/Ex7d6LTblnBtrrp6UVtIOgzo
-         KwkaQ8v3BWvWnWH7AVLogDvc9Juw1+4UVGTbnXgZixG5TQSmSWDoh7YrwE2GNphmA660
-         JdsDTx82Prap81iwCDMEK7SQ00JiB+sFNP210AUxnprM5qHCd4Gn0eWRO1APvEXGEtoa
-         cWmQ==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796788706; x=1797393506; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=S7rlwbcAHgEcQ7iy+WcSfvo5dskJLjwOEbPgQcT+Jq8=;
-        b=LhjQTsA1Ge2Z9GCerCrJUNe2vY3LmPHrlInEGBpB/9NTRyWqxbCAhR4WOm82usq3w+
-         YMPfgd6f/9Ge15vhXsZweuGhRGtUPKpl/IyYYbL7oQHy9FmsQzsbPBg04RRfgFVxKnDy
-         2FvbPBMYbQgUA1UmNaZwZ6yrLdXiO0xICj1vN0CQxFJwBgr9cORe1DWDT1yhj301REHr
-         VAiYY+3Q05+J5PkqyzRNvmGOkqzIKpBlfehTqCaTAA9053tINSMvuzxOHfumKPWnzIya
-         PJHEeQgGcFC6Zixz/ZJpGjBhryZ79wUtMr9+gHhC24pnXzF1ek8efxjuWoMHvaCw518s
-         CNqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796788706; x=1797393506;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=S7rlwbcAHgEcQ7iy+WcSfvo5dskJLjwOEbPgQcT+Jq8=;
-        b=yZ13mQ8Jgpz7nUnCP2sOPDdUhYa4OERhEIz/xPdpt7Ye6EQEuKg226gZmJBi4Z2goC
-         Np3YOfU1r2Bkzw+LQkhj43p4FkpmRpWVmPF4Bo8RfLlcrpPeC1px5Qj5dvxezGrwhgT/
-         c0geaFHcUuh3odkWum+Bw5Q3Rr9KsBx9Y2CiLmLcqIBCW4gFqzGD/EEiq2mEfHWbTg1F
-         /jgwUWXTklQbNUo2+65nC3A1XHP4HGpEBoIFcryJ0a73f3laWeTXszwnO0aYQo5LAqfb
-         5YW0qZvCktweGrl2IBXpFv5JdV+2T7GmypQBic6TXC4qHD04sBFWgfSg+Q2/HRPGgDic
-         lSXg==
-X-Forwarded-Encrypted: i=1; AL+hErGFoSjqbu16D1eLikDbv2Na32QWf/qIakHlGJEWR2EzbdAOhAS4hHsT9T2B3uvmiUF/wZJaD4gQVcpXYvBrBG3u@lists.infradead.org
-X-Gm-Message-State: APuU4Z9jQGLmLBB4I46+cYlW5RR64njAGt4GISlrsmzZ48nWEYfL/Vm2
-	QbXBowD2L7hB9Vn/dfJ33GvlIVgO9T+0KLR/qQhniD88wAWRMQlj+F7DErCC8QTItRZ03y/3LWe
-	EXApgWjrM2o2GCGdzZ6idIp8llyHcAIz2LqPhrTHnmw==
-X-Gm-Gg: AZFdTZcbfaNiP9pOvA6Ni2J7/kdM2qr6Mp+3U3+oa17RzUOPN8kopsGiLSukRubPf29
-	8+z0aen048jbbdcRAP2S8BlUD5I3hBd8BlObZ9RG0zLQb+Br4YgO4zMLXtW986w8eGdc57qnRv/
-	IphIZJrfYt7UBHz/TMexsRWEJIy+c9qx6BaQ18dWvWHi6JOeqoMMwCHWedtjXLwXLQV4EyxluST
-	pHXwnhbWBDn0CohrUWrXRK4/jd/EowNyyyDBU3RxMGfBST4u9r+nGMbi3cQDTqQm1y5pHeBcGN0
-	VG/UaZP4Np9ub4QB4cWY8n8qL9zaxvBOVEZPIVzDNNbVtnHTxiJCmTHnBgKIu/n3/EIuYOjSviG
-	jhkYSNUIqaKtGdVLV7/xHfjFvGvBVcRjI9wuphKk=
-X-Received: by 2002:a05:6820:1355:b0:6da:453d:7cdf with SMTP id
- 006d021491bc7-71c29a495bcmr1254287eaf.57.1796788705748; Tue, 08 Dec 2026
- 19:58:25 -0800 (PST)
+	Wed, 09 Dec 2026 04:03:47 +0000
+Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Wed, 9 Dec
+ 2026 12:03:34 +0800
+Received: from mail.aspeedtech.com (192.168.10.13) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Wed, 9 Dec 2026 12:03:34 +0800
+From: Joe Wang <joe_wang@aspeedtech.com>
+To: Liu Chao <liuc63@xiaopeng.com>
+CC: <gregkh@linuxfoundation.org>, <neal_liu@aspeedtech.com>, <joel@jms.id.au>,
+	<andrew@codeconstruct.com.au>, <ryan_chen@aspeedtech.com>,
+	<billy_tsai@aspeedtech.com>, <zhugl3@xiaopeng.com>,
+	<linux-aspeed@lists.ozlabs.org>, <linux-usb@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH] usb: gadget: aspeed_udc: fix u16 truncation of descriptor lengths
+Date: Wed, 9 Dec 2026 12:03:34 +0800
+Message-ID: <20261209040334.1677933-1-joe_wang@aspeedtech.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261027024029.1310175-1-liuc63@xiaopeng.com>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
- <0c2c448b-0726-4ea5-b772-70646d8b51c9@huawei.com> <668e9486-6671-42c9-a2f4-ff1149e40b4e@arm.com>
- <CAEEQ3w=LN-Wo98Gqn6mTTbCRCtiwiTDfRZe7VN46BDCqgRFPxA@mail.gmail.com>
- <86781f35-9427-4584-ac39-8d05881e4b9c@arm.com> <CAEEQ3wkp387dd2wzaYcKCF5i5LgVGBUHBCUs9uV8u1jmiVNeUA@mail.gmail.com>
- <e07e9a89-318a-4d16-9d73-6f2e29c37e54@arm.com>
-In-Reply-To: <e07e9a89-318a-4d16-9d73-6f2e29c37e54@arm.com>
-From: yunhui cui <cuiyunhui@bytedance.com>
-Date: Wed, 9 Dec 2026 11:58:13 +0800
-X-Gm-Features: Aa3M54opX_ldnnQH1HlA0TzqBE6QMJKiqqLxJZL9WLkzsWRe09apiv5RRQmwFHQ
-Message-ID: <CAEEQ3wm_j2L99TT4R2OX7eWmAdjjnoebCXys8gHjixzNN4c8aA@mail.gmail.com>
-Subject: Re: [External] Re: [RFC PATCH 00/13] resctrl: Introduce a framework
- for logical control IDs
-To: Ben Horgan <ben.horgan@arm.com>
-Cc: Jinjie Ruan <ruanjinjie@huawei.com>, tony.luck@intel.com, reinette.chatre@intel.com, 
-	Dave.Martin@arm.com, james.morse@arm.com, babu.moger@amd.com, 
-	fustini@kernel.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de, 
-	dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com, 
-	shuah@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org, 
-	rdunlap@infradead.org, x86@kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	linux-kselftest@vger.kernel.org, kunit-dev@googlegroups.com, 
-	linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_195831_623812_F13C7A59 
-X-CRM114-Status: GOOD (  56.37  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261208_200345_564467_713FD340 
+X-CRM114-Status: UNSURE (   7.01  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -129,585 +68,42 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ben,
+On Tue, Oct 27, 2026, Liu Chao wrote:
+> -				    u16 tx_len, struct ast_udc_request *req)
+> +				    u32 tx_len, struct ast_udc_request *req)
 
-On Tue, Dec 1, 2026 at 6:18=E2=80=AFPM Ben Horgan <ben.horgan@arm.com> wrot=
-e:
->
-> Hi Yunhui,
->
-> On 01/12/2026 06:28, yunhui cui wrote:
-> > Hi Ben,
-> >
-> > On Mon, Nov 30, 2026 at 11:23=E2=80=AFPM Ben Horgan <ben.horgan@arm.com=
-> wrote:
-> >>
-> >> Hi Yunhui,
-> >>
-> >> On 30/11/2026 14:09, yunhui cui wrote:
-> >>> Hi Ben,
-> >>>
-> >>> On Mon, Nov 30, 2026 at 7:22=E2=80=AFPM Ben Horgan <ben.horgan@arm.co=
-m> wrote:
-> >>>>
-> >>>> Hi Jinjie, Yunhui,
-> >>>>
-> >>>> On 30/11/2026 06:15, Jinjie Ruan wrote:
-> >>>>>
-> >>>>>
-> >>>>> =E5=9C=A8 2026/11/30 10:29, Yunhui Cui =E5=86=99=E9=81=93:
-> >>>>>> Some resource controllers can accept a wider request-ID namespace =
-than
-> >>>>>> the number of configuration entries they provide. Arm MPAM PARTID
-> >>>>>> narrowing is one example: requests carry a PARTID, while an MSC ma=
-ps it
-> >>>>>> to a smaller internal PARTID table. A future RISC-V CBQRI backend =
-is
-> >>>>>
-> >>>>> We have been working on narrow partid  for a long time. Could you p=
-lease
-> >>>>> drop the patches related to MPAM narrow partid?
-> >>>>>> Link:
-> >>>>> https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@hua=
-wei.com/
-> >>>>
-> >>>> As I see it, there are 3 different options for the use of PARTID nar=
-rowing:
-> >>>>
-> >>>> Static mapping.
-> >>>>
-> >>>> A static MPAM PARTID narrowing mapping. Jinjie's existing PARTID nar=
-rowing series [1], is the latest
-> >>>> posting on this. This is an internal mechanism to the MPAM driver to=
- provide more RMIDs to resctrl.
-> >>>> The MPAM driver uses (reqPARTID, PMG) for RMID and intPARTID for CLO=
-SID. This works, without
-> >>>> altering the user interface, resctrl itself or the interface between=
- resctrl and the MPAM driver.
-> >>>> James also has a prototype branch [2] which has some known problems =
-but demonstrates that only the
-> >>>> MPAM driver needs to change.
-> >>>>
-> >>>> At components without PARTID narrowing non-aliasing controls have to=
- be hidden, e.g. any MIN or MAX
-> >>>> controls. The number of controls needs to be sanitized to the smalle=
-st number of intPARTID in any MSC.
-> >>>>
-> >>>> The static mapping is useful for existing systems without many PMG i=
-n hardware and that don't have
-> >>>> important non-aliasing controls on the MSC without PARTID narrowing.=
- If monitors just match on PMG
-> >>>> rather than (PARTID, PMG) as will mostly be the case in MPAMv2 then =
-the static mapping doesn't give
-> >>>> us anything over the default MPAM driver policy of a 1-1 static mapp=
-ing.
-> >>>>
-> >>>> Dynamic mapping.
-> >>>>
-> >>>> A dynamic MPAM PARTID narrowing mapping. Again the MPAM driver uses =
-(reqPARTID, PMG) for RMID and
-> >>>> intPARTID for CLOSID but it changes the mapping at monitor group cre=
-ation to allow more flexible
-> >>>> placement of monitor groups.
-> >>>>
-> >>>> This was prototyped here [3]. Similar to the static mapping in that =
-it provides PMG constrained
-> >>>> MPAMv1 systems a way of having more monitor groups. resctrl would ne=
-ed to have an arch hook to call
-> >>>> into the architecture on monitor group creating so that the MPAM dri=
-ver can create the mapping.
-> >>>> Similar to the static mapping, the non-aliasing controls at MSC with=
-out narrowing must be hidden,
-> >>>> the same intPARTID sanitization is needed and is only relevant for M=
-PAMv1.
-> >>>>
-> >>>> User-controlled mapping.
-> >>>>
-> >>>> The MPAM driver uses reqPARTID for CLOSID and lets resctrl control t=
-he mapping.
-> >>>>
-> >>>> To make full use of MPAM PARTID narrowing the mapping of the request=
- control ID (reqPARTID) to the
-> >>>> internal control configuration (intPARTID) would need to be made vis=
-ible to the user. For each
-> >>>> resctrl resource (L2, L3, MB, MB_NODE)* there could be a set of inte=
-rnal configuration, e.g. for L2:
-> >>>> red, green, yellow and for L3: owl, robin, nightingale and for MB_NO=
-DE: wolf, dog, fox... The
-> >>>> internal configuration would determine the actual hardware values, e=
-.g. red could be the cache
-> >>>> bitmap L2=3D0xff00. And in the schemata file you would specify the i=
-nternal configurations, e.g.
-> >>>> L2:0=3Dred;1=3Dblue
-> >>>> L3:0=3Dowl;1=3Dnightingale
-> >>>> MB_NODE:32=3Dwolf;64=3Dfox
-> >>>>
-> >>>> *L3 and MB will need the same mapping if they are backed by the same=
- MPAM class.
-> >>>>
-> >>>> With a user-controlled mapping there is no need to sanitize to the s=
-mallest number of intPARTID as
-> >>>> each resource/mpam component can have a separate mapping. This allow=
-s having a heteregeneous number
-> >>>> of controls at different points int the system. Non-aliasing control=
-s, on MSC without PARTID
-> >>>> narrowing, don't need to be hidden.
-> >>>>
-> >>>> The user-controlled mapping still makes sense when RMID is not scope=
-d to CLOSID and so the only one
-> >>>> of these proposals than is potentially useful across architectures. =
-It is however a big change to
-> >>>> the resctrl interface and would need some good justification.
-> >>>>
-> >>>> From an MPAM driver point of view the static mapping makes sense to =
-concentrate on first. Any
-> >>>> changes here can be fully within the MPAM driver. After this we can =
-consider whether a dynamic
-> >>>> mapping would be useful or if a user-controlled option supersedes th=
-is. The MPAM policy for when we
-> >>>> make use of the static mapping and if we need any flags will need to=
- be carefully considered so that
-> >>>> we don't make future options harder.
-> >>>>
-> >>>> Yunhui, does your series fall into one of these categories? I haven'=
-t looked in any detail but it
-> >>>> looks to me to be a constrained version of the user controlled mappi=
-ng. What's are the motivating
-> >>>> usecases for this series?
-> >>>
-> >>> Thank you for laying out the three options in detail.
-> >>>
-> >>> As I understand it, the existing Narrow-PARTID work primarily uses
-> >>> additional request PARTIDs to expand the monitoring-group namespace.
-> >>> Please correct me if I have misunderstood or missed anything.
-> >>>
-> >>> The use case I am trying to address is the control-group limit impose=
-d
-> >>> by the smallest internal PARTID table. Consider a simple example wher=
-e
-> >>> the request PARTID range is 0..31, and both A and B support
-> >>> controller-local mapping but have different internal table sizes:
-> >>>
-> >>> Controller A: 32 internal entries
-> >>> Controller B:  8 internal entries
-> >>>
-> >>> The control-group ID is currently tied to the hardware entry number,
-> >>> so the whole system is limited by the smaller table:
-> >>>
-> >>> num_closids =3D min(32, 8) =3D 8
-> >>>
-> >>> This allows only the root group and g1..g7 to be created.
-> >>>
-> >>> Under the current model, g8, which uses ID 8, would need to select
-> >>> entry 8 in both A and B. A has that entry, but B does not, so simply
-> >>> increasing num_closids to
-> >>> 32 would not be sufficient.
-> >>>
-> >>> Similarly, if only B is configured for g1, the desired result would b=
-e:
-> >>>
-> >>> A: g1 -> root entry 0
-> >>> B: g1 -> private entry 1
-> >>>
-> >>> The current ID 1 instead selects entry 1 in both A and B. Although A'=
-s
-> >>> entry 1 can be initialized with the same value as the root entry, it
-> >>> remains a separate
-> >>> entry and consumes capacity.
-> >>>
-> >>> The approach in this RFC is to treat the resctrl control ID as a
-> >>> logical ID. On controllers that support mapping, all logical IDs
-> >>> initially map to root entry 0.
-> >>> Creating a control group allocates only a logical ID, and a private
-> >>> entry is allocated on a controller only when that controller is first
-> >>> explicitly configured through schemata.
-> >>>
-> >>> This would allow g1..g7 to configure only B and g8..g31 to configure =
-only A:
-> >>>
-> >>> Controller A:
-> >>> g1..g7   -> root entry 0
-> >>> g8..g31  -> private entries 1..24
-> >>>
-> >>> Controller B:
-> >>> g1..g7   -> private entries 1..7
-> >>> g8..g31  -> root entry 0
-> >>>
-> >>> In this case:
-> >>>
-> >>> A uses the root entry plus 24 private entries: 25 entries in total
-> >>> B uses the root entry plus 7 private entries:   8 entries in total
-> >>>
-> >>> Neither controller exceeds its local capacity, so all 32 logical
-> >>> control IDs could be provided:
-> >>>
-> >>> Current:  num_closids =3D 8
-> >>> This RFC: num_closids =3D 32
-> >>>
-> >>> My intention is not to expose internal configurations to users. The
-> >>> existing control-group and schemata interfaces remain unchanged, and
-> >>> the kernel establishes the mappings in response to policy writes.
-> >>>
-> >>> Controllers without mapping support would retain their existing
-> >>> limits. The intended change is only that the internal-table size of a
-> >>> mapped controller would no longer impose a global limit on the whole
-> >>> system.
-> >>
-> >> Thanks for the explanation. If I've understood correctly, please corre=
-ct me if not, you're always
-> >> creating 1-1 mappings between reqPARTID and intPARTID except for when =
-you are mapping to the default
-> >> intPARTID. At control group creation the mapping is reqPARTID to 'defa=
-ult intPARTID' and the mapping
-> >> for a resource is changed to reqPARTID->'private intPARTID' when the s=
-chemata is written. Once
-> >> you've exhausted the intPARTID for one control then that control can't=
- be configured away from the
-> >> intPARTID. Assuming that is the case, this breaks the user expectation=
-s of resctrl of always being
-> >> able to write to and configure the schemata file when its there. I wou=
-ld consider this an ABI break.
-> >>
-> >> I do see value in supporting different number of controls for differen=
-t MPAM components or resctrl
-> >> resources but I think we need to be very careful not to break the ABI =
-here and to create a good
-> >> interface.
-> >
-> > Yes, that is how the current RFC behaves. At control group creation,
-> > the request PARTID maps to the default internal PARTID. When a policy
-> > is first written for a controller, a private internal PARTID is
-> > allocated for that group. Once the controller's internal entries are
-> > exhausted, the first private-policy write from another group returns
-> > -ENOSPC.
-> >
-> > I think your ABI concern is fair. Although this behavior is introduced
-> > only when exposing additional logical groups beyond the previous
-> > global limit, changing the default meaning of num_closids and schemata
-> > could still be surprising to existing users.
-> >
-> > One possibility would be to preserve the existing behavior by default.
-> > num_closids would continue to reflect the number of control groups
-> > that all relevant controllers can guarantee, without introducing a new
-> > failure caused by controller-local entry exhaustion.
-> >
-> > The allocation of controller-local entries only when a policy is first
-> > written could then be enabled explicitly through a mount option. In
-> > that mode:
-> >
-> > - num_closids would describe the logical/request-ID namespace;
-> > - a new group would initially select the root entry on mapped controlle=
-rs;
-> > - the first private-policy write for a controller would allocate an
-> > internal entry;
-> > - if the controller's entry pool were full, the write would return
-> > -ENOSPC, and last_cmd_status would identify the affected
-> > resource/domain.
-> >
-> > The default mount would therefore retain the existing behavior, while
-> > users who explicitly select the new mode would also accept
-> > controller-local capacity limits and the corresponding -ENOSPC
-> > behavior.
->
-> I'm still not a fan of this. I think the abi issue still stands and you o=
-nly support one-to-one mappings rather than
-> many-to-one.it is not a full solution for supporting PARTID Narrowing or =
-mapping schemes in other architectures. Having
-> an incomplete solution makes it harder to add a more complete solution la=
-ter.
->
-> >
-> > Would this seem like a reasonable way to address the ABI concern? Do
-> > you have any suggestions for a better interface?
->
-> To make full use of PARTID Narrowing on a system with varying number of i=
-ntPARTID at different resources I think the
-> mapping would have to under user control. You need some way of configurin=
-g the internal controls (perhaps a new set of
-> schemata files) and some way of making the mapping to them from the exist=
-ing schemata files. There is lots more to think
-> about but that's where I'd start.
+The u16 truncation issue looks valid, and widening both tx_len and
+total_len to u32 makes sense.
 
-Thanks for the feedback. Building on your suggestion of configuring
-internal controls separately and making their mappings user-controlled,
-the following is a proposed extension to RFC v1.
+However, as pointed out by the Sashiko review, this change exposes an
+existing DMA descriptor ring wrap-around issue.
 
-1. What RFC v1 solves and what remains unresolved
+I would suggest limiting the maximum DMA stage size as follows:
 
-RFC v1 decouples a Group's logical control ID (CLOSID) from the physical
-entry selected at each controller. Each controller can map a request ID
-(the logical ID in this example) to its own private entry or default
-entry. Groups can therefore use a wider ID range than the smallest
-physical table.
+    descs_max_size = ep->chunk_max * (AST_UDC_DESCS_COUNT - 1);
 
-The same separation is relevant to MPAM PARTID narrowing and RISC-V
-CBQRI mapping. Sharing a non-default entry requires hardware that allows
-several request IDs to select that entry and a driver that programs
-those mappings.
+Could you include this fix in v2?
 
-Consider A and B both accepting 32 request IDs, with 32 physical entries
-at A and eight at B, including their default entries. The workloads need
-independent cache allocations at A but one shared bandwidth control at B.
+Also note that according to the AST2600 datasheet, the maximum transfer
+length per DMA descriptor is 4096 bytes, rather than 7680 bytes.
 
-RFC v1 can give 31 non-root Groups independent A entries while they use
-B's default entry. For a non-default B setting, the posted code instead
-allocates a private B entry for every configured Group:
+This has already been fixed in our ASPEED SDK:
 
-G1's B =3D 20% -> private EB1
-G2's B =3D 20% -> private EB2
-...
-G7's B =3D 20% -> private EB7
-G8's B =3D 20% -> -ENOSPC
+https://github.com/AspeedTech-BMC/linux/commit/09b74a8c153ce122213dd8a121a5f25fa1ec1402
 
-The hardware could serve all those Groups through one shared 20% entry.
-The remaining limitation is the per-Group allocation rule. Equal-value
-reuse could be added to v1 to reduce these duplicate allocations, but
-the shared configuration would also need clear update semantics.
+This should be addressed separately.
 
-For example, if G1 and G2 share one 20% entry, a write of 30% through
-G1/schemata still means changing G1 alone. G2 must remain at 20%, which
-can require another entry. An application that wants both Groups to
-change together needs a way to request a shared update instead of two
-independent Group updates.
-
-There is also the creation/configuration guarantee raised in your
-feedback. In v1, mkdir can succeed while B's table is full because the
-new Group uses B's default entry. The first private B schemata write
-then fails with -ENOSPC. The application has created a Group, and may
-have moved tasks into it, before discovering that its intended control
-cannot be configured.
-
-Allocating private entries before mkdir succeeds would move that error
-to Group creation. However, reserving one private B entry for every
-Group would limit this example to seven non-root Groups, bringing back
-the smallest-table limit.
-
-These requirements call for a mechanism that lets users configure a
-shared control, explicitly choose which Groups use it, and distinguish
-updating that shared control from changing one Group's configuration.
-It also needs to make physical allocation explicit, so that requesting
-a new control can fail for lack of capacity while selecting a configured
-shared control requires no additional entry.
-
-2. Proposed model
-
-G =3D a resctrl Group with tasks, CPU assignments and its own CLOSID
-P =3D a named QoS Policy containing controller configuration
-E =3D a physical control Entry allocated for that Policy
-
-G / CLOSID -- binds to --> P -- owns --> E
-
-Controls using the same hardware mapping table belong in one Policy.
-
-A Policy has its own schemata. Its first successful configuration
-allocates and programs its physical entries; for example, configuring
-PB1 at B with 20% allocates EB1. PB1 then owns EB1 until the Policy is
-explicitly deleted. This configuration operation returns -ENOSPC if
-the required entries are unavailable. Policies consume no CLOSIDs.
-
-Creating a Group allocates a CLOSID and automatically binds it to the
-default Policy at each controller. Resctrl establishes those default
-mappings before mkdir returns success, so the Group can immediately
-receive tasks and CPUs under the default controls.
-
-Users can then bind G1 to a configured Policy such as PB1 at B. This
-records G1's binding to PB1 and programs its hardware request ID to EB1.
-Binding G2 to PB1 programs its different request ID to the same EB1,
-without another B allocation:
-
-G1 / ID1 --+
-            +--> PB1 --> EB1 =3D 20%
-G2 / ID2 --+
-
-Applications requiring a particular non-default control before a
-workload starts can configure and bind the Policy before assigning tasks.
-
-With independent tables at A and B, the 32/8 example becomes:
-
-Group / CLOSID | A Policy / Entry  | B Policy / Entry
-G1  /  1       | PA1  -> EA1       | PB1 -> EB1
-G2  /  2       | PA2  -> EA2       | PB1 -> EB1
-...            | ...               | ...
-G31 / 31       | PA31 -> EA31      | PB1 -> EB1
-
-This uses 31 non-root entries at A and one at B, preserving RFC v1's
-larger Group space while supporting a user-selected non-default B
-control. B's physical capacity limits the number of resident B Policies;
-the Group ID range is bounded by the request IDs all controllers accept.
-
-Editing PB1 updates EB1 for every Group bound to it. To change G1 alone,
-users bind it to another configured Policy or configure a new one first.
-A new independent configuration can fail to acquire an entry, leaving
-G1's current binding intact. Separately named Policies remain
-independently editable even if their values match; Groups deliberately
-share a control by binding to the same Policy.
-
-Policy lifetime is independent of Group lifetime. Removing G1 leaves
-PB1 available to G2. PB1 also remains configured after its last Group
-is removed, until users delete it. Policy deletion returns -EBUSY while
-a Group or unfinished hardware operation still uses it.
-
-For compatibility, the existing numeric Group interface would remain
-the default, with the new Policy interface enabled explicitly through
-a mount option such as -o policy.
-
-The specific file layout and binding syntax can be discussed once
-the overall direction is agreed.
-
-Would this be a reasonable direction to take for RFC v2?
+Could you clarify whether this issue was observed on real AST2600
+hardware or identified through static analysis? If tested on real
+hardware, please share the test scenario and results.
 
 Thanks,
-Yunhui
-
->
-> Thanks,
->
-> Ben
->
-> >
-> > Thanks,
-> > Yunhui
-> >
-> >>
-> >> Thanks,
-> >>
-> >> Ben
-> >>
-> >>>
-> >>> I hope this clarifies the use case I am trying to address. I would
-> >>> appreciate your thoughts on whether this distinction makes sense.
-> >>>
-> >>> Thanks,
-> >>> Yunhui
-> >>>
-> >>>>
-> >>>> [1] https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@=
-huawei.com/
-> >>>> (Same link as in Jinjie's message)
-> >>>> [2] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/=
-log/?h=3Dmpam/narrowing/v0
-> >>>> [3] https://lore.kernel.org/all/20260413085405.1166412-1-zengheng4@h=
-uawei.com/
-> >>>>
-> >>>> Thanks,
-> >>>>
-> >>>> Ben
-> >>>>
-> >>>>>
-> >>>>>
-> >>>>>> expected to need a similar mapping from request RCIDs to controlle=
-r-local
-> >>>>>> entries. Resctrl currently uses one ID both to identify a control =
-group
-> >>>>>> and to select its hardware entry, so the smallest table limits the=
- number
-> >>>>>> of groups exposed to user space.
-> >>>>>>
-> >>>>>> The framework uses a logical control ID in generic resctrl while e=
-ach
-> >>>>>> architecture selects a hardware entry according to its own model:
-> >>>>>>
-> >>>>>>                          generic resctrl
-> >>>>>>                         logical control ID
-> >>>>>>                                 |
-> >>>>>>              +------------------+------------------+
-> >>>>>>              |                  |                  |
-> >>>>>>             x86             arm64 MPAM       RISC-V CBQRI
-> >>>>>>         direct index        MSC mapping     mapping (proposed)
-> >>>>>>              |                  |                  |
-> >>>>>>        hardware entry     internal PARTID    controller entry
-> >>>>>>
-> >>>>>> Without controller-local request-ID mapping, the same request ID d=
-irectly
-> >>>>>> indexes every controller. If g1 configures only A and g2 only B, g=
-1
-> >>>>>> cannot select its private entry in A and B's root entry while g2 m=
-akes
-> >>>>>> the opposite selection. Each group therefore consumes an entry in =
-both
-> >>>>>> controllers. Controller-local mapping makes these selections indep=
-endent,
-> >>>>>> so A needs entries only for the root group and g1 while B needs on=
-ly the
-> >>>>>> root group and g2.
-> >>>>>>
-> >>>>>> This series gives control groups logical IDs. A new group initiall=
-y
-> >>>>>> selects the root policy and consumes no private entry on a narrowi=
-ng
-> >>>>>> controller. Its first explicit policy write allocates and programs=
- an
-> >>>>>> entry only on the affected controllers, then publishes the
-> >>>>>> request-to-internal ID mapping. Controllers that have not been con=
-figured
-> >>>>>> continue to follow the root policy. A same-value write still creat=
-es a
-> >>>>>> private policy, so a later root update does not change it.
-> >>>>>>
-> >>>>>> Entry reservation is completed before a multi-controller policy up=
-date
-> >>>>>> and mapping changes are published only after the entries are progr=
-ammed.
-> >>>>>> Group removal maps requests back to the root entry before an inter=
-nal
-> >>>>>> entry or logical ID can be reused. CDP keeps separate data and cod=
-e root
-> >>>>>> entries so the default policies remain distinct.
-> >>>>>>
-> >>>>>> Identity-mapped architectures retain their current behavior, and I=
-/O
-> >>>>>> allocation continues to address a hardware entry directly. The gen=
-eric
-> >>>>>> framework supports both direct-index and mapped controllers. The R=
-ISC-V
-> >>>>>> backend itself is outside this series.
-> >>>>>>
-> >>>>>> Base: next-20261127
-> >>>>>>
-> >>>>>> Yunhui Cui (13):
-> >>>>>>   resctrl: Introduce interfaces for logical control IDs
-> >>>>>>   resctrl: Add prepare, commit and abort hooks for control updates
-> >>>>>>   resctrl: Add a release hook before logical control ID reuse
-> >>>>>>   arm_mpam: Record PARTID narrowing capacity per MSC
-> >>>>>>   arm_mpam: Select PARTID narrowing per component
-> >>>>>>   arm_mpam: Add an internal PARTID allocator
-> >>>>>>   arm_mpam: Add request-to-internal PARTID mapping
-> >>>>>>   arm_mpam: Apply PARTID narrowing to resctrl control groups
-> >>>>>>   arm_mpam: Separate request and internal PARTID limits
-> >>>>>>   arm_mpam: Map CDP data and code defaults separately
-> >>>>>>   arm_mpam: Add kunit tests for PARTID narrowing
-> >>>>>>   selftests/resctrl: Add a test for control ID allocation and reus=
-e
-> >>>>>>   docs/resctrl: Document logical control IDs and hardware entries
-> >>>>>>
-> >>>>>>  Documentation/filesystems/resctrl.rst         |  88 ++
-> >>>>>>  arch/x86/kernel/cpu/resctrl/ctrlmondata.c     |  38 +-
-> >>>>>>  drivers/resctrl/mpam_devices.c                | 857 +++++++++++++=
-++++-
-> >>>>>>  drivers/resctrl/mpam_internal.h               |  25 +-
-> >>>>>>  drivers/resctrl/mpam_resctrl.c                | 288 +++++-
-> >>>>>>  drivers/resctrl/test_mpam_devices.c           | 619 ++++++++++++-
-> >>>>>>  drivers/resctrl/test_mpam_resctrl.c           | 172 ++++
-> >>>>>>  fs/resctrl/ctrlmondata.c                      |  28 +-
-> >>>>>>  fs/resctrl/rdtgroup.c                         |  18 +-
-> >>>>>>  include/linux/resctrl.h                       |  17 +-
-> >>>>>>  .../testing/selftests/resctrl/ctrl_id_test.c  | 380 ++++++++
-> >>>>>>  tools/testing/selftests/resctrl/resctrl.h     |   1 +
-> >>>>>>  .../testing/selftests/resctrl/resctrl_tests.c |   1 +
-> >>>>>>  13 files changed, 2470 insertions(+), 62 deletions(-)
-> >>>>>>  create mode 100644 tools/testing/selftests/resctrl/ctrl_id_test.c
-> >>>>>>
-> >>>>>
-> >>>>
-> >>>>
-> >>
->
+Joe
 
