@@ -2,92 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4895606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 11:41:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75C69606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 11:42:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f/FnR2Is;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FmsOuJkB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PsgAySSH;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A3DarlGO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=iVCikDlqPUSOgX8jYwluc8esegjnS2JI63C9ckiyJ/w=; b=f/FnR2Is789/e22qM+CXpnApFO
-	nehbkiMpf4vqDj+pwGVpLwaaF3um6vwaMjoiP5efuCRswJCasp1oJK4LY4qQNepS3KBcK3fThrmkm
-	/HA/2jRlrWHzpVt4ZLDSo5Mju7sk37Gh6ulW/OU2weyRn4JLPFQ/eFvgVz899AbZwCIm0PXi66NxH
-	HJehOuBNPPPs5gWwk83GAILkC8TkYfoxHu/fuQzHd26p61fIJeh9fQfGU1XuJ2Z56JK3fCi9u8+C1
-	E/rR/htEVuzaTVB5dZ3TU5x//M61AzIC20JJnB6Hg0dPnFdMl74uN5cIr3p4cemMjyaH0es8hfB5P
-	llSL59ew==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=e0ZwKR8lYZY5c1bd0/jNUqe5ETBVpYzMuECH9HvMwx8=; b=PsgAySSHDxzxHp
+	Qz2/l5y/VnaLO6UA3AeH9RaNX4HmlHOmwrKIGYvTdQK563ACPOD/S7e18p6iPvKRhNXnD2hrp89uK
+	PXdzdKqPJhm6uMssPSz8nVfgjzV1/OT2Bttv9xPaIWRMxhjQMBAEWScuIu2Gw3M4H9zH4ZwDwNTXn
+	mLK/M1lsqdeNAs5/eOlL6YQ4h44qLENoSjSzrJhqrBuY8dBERXF5cy3uSi4/eTc1Eic+M8Ixf5/79
+	DxHJWdHZAnKiGpu/9rxKWgZTyx6qoffl0Zg2s/1h2ln4tr/6x39cLONlJHtOY3AJ+krAPzw0Vr5kT
+	YhQrQmRzwtt5UXIdvO+g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbG2y-0000000BtI6-0CaF;
-	Wed, 09 Dec 2026 11:41:20 +0000
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+	id 1xbG3w-0000000BtX2-1Y6C;
+	Wed, 09 Dec 2026 11:42:20 +0000
+Received: from mail-pf1-x431.google.com ([2607:f8b0:4864:20::431])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbG2u-0000000BtGH-0aRQ;
-	Wed, 09 Dec 2026 11:41:19 +0000
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id A0066202BA2;
-	Wed, 09 Dec 2026 12:41:13 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796816473;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=iVCikDlqPUSOgX8jYwluc8esegjnS2JI63C9ckiyJ/w=;
-	b=FmsOuJkBqzAf5taRE61qL7LEgO+qs9OKH1kmfoXxUd1FP2N1zFob0Y/6AYIPM9UQLth4TI
-	OssnBQduJhkg1gJW5p1Fx3NeVGllEtfvQn+iXanjzyhiKW+/s6e1j07BsKRv4nbiQh0o0Z
-	KxqxZWiMvgV6b/5JKTTBlCliiHgHUFzSf10am4E82zopTaKfsiYulhhlCkSHKFSiNerjpW
-	+incmGhpLMyvqhW/DEzpdyLPh5AYKLh9h2d/pdWJQbYd/weBONvb/wJSqbahXTIzO/Wa2H
-	TK4LAptFY0qnMKRP913BMzUn/ztaVaolPCEU02QKLBqiH4E02hOtEz6ya6/cFA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796816473;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=iVCikDlqPUSOgX8jYwluc8esegjnS2JI63C9ckiyJ/w=;
-	b=hAwL+LN6P1/83HO1SPM9vTvRR2z0LemRQPsMbWtmPpFpRQt1TtSnu9taLXH2MhL0PqUIPr
-	I4NT298mZgZKG3Ndp5/NyaFXJKlqM7LSaesGWkwTlifTO7RyivXOupTXde+pjntLNtPD6l
-	CA0aRCrW2Esqqvrus9KsFqTQu95SYje2D0Ip5w84An3mKRsqEMYxhJc/jJCvSX3w3UTh+i
-	gm83w/gjc/Crnyy4aqETQhaRENGGx4kE8l5JoIgqxsTiGObYEB+jkT1t+nWVs1+UnEG+mh
-	Z3655DTEDFhfZk8XvkGmD/Aygr5fB+wppyvsRpc2/uGZ717+3WTRio7CiOTjCA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796816473; a=rsa-sha256;
-	cv=none;
-	b=XE2JG9u1FjWSxxU2zqapM4PLnFS8TSX4OnpOCGX/VMmhV3zM6gCT4WHUoe6LqVlwkqCoGC
-	kk8Z7nXOnQiT/quckrsh2Ihe82EJpF/clFdy0W7rR+32twkxLqgBogHJV1387PrnL1NsFs
-	AapN1nrooL4I2WrAaUBy0PdXvDKGlq7SvgZtNUViL0dqnyf2HyI4f8qA/4HRDntwHIl2cD
-	oZr3kSjOvrFxRjzo+Xdcx9kjb4syPL/Lqt3IFoEbaZmfHq1z+couOfffXSEZoj+4MZmQYp
-	eqsEYdnMQcRm5M0ipfmTPA+Cz9xp4QmMduJ+h6DQX6RTyv/zyleyKGL0oLM6cw==
-Date: Wed, 9 Dec 2026 12:41:13 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Zelong Dong <Zelong.Dong@amlogic.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Vincent Mailhol <mailhol@kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"linux-amlogic@lists.infradead.org" <linux-amlogic@lists.infradead.org>, 
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
-	"linux-can@vger.kernel.org" <linux-can@vger.kernel.org>
-Subject: Re: [PATCH v1 0/3] can: flexcan: add support for Amlogic A9 SoC
-Message-ID: <20261209-psychedelic-saffron-urchin-7dc55b-mkl@pengutronix.de>
-References: <20261208064513.857997-1-zelong.dong@amlogic.com>
- <20261208-enlightened-stalwart-trout-9a49e9-mkl@pengutronix.de>
- <20ea5705-88a4-4eb3-9fb6-ec7c8b2c3acb@amlogic.com>
+	id 1xbG3u-0000000BtWC-0xqO
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 09 Dec 2026 11:42:19 +0000
+Received: by mail-pf1-x431.google.com with SMTP id d2e1a72fcca58-8e0efd1bd5aso472068b3a.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 03:42:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796816537; x=1797421337; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e0ZwKR8lYZY5c1bd0/jNUqe5ETBVpYzMuECH9HvMwx8=;
+        b=A3DarlGOw6gnARI9BY0Xjay79LvKfNwgJArYZlaIE4Z76l1OK9v4yZKwHXoxb3TLkH
+         2bf5XGlknvsufQwNbwoUGNniKZ4uBe97swc5LyISmRxtpz/IHol+YShxuF5xxVhlRARh
+         4N+ttMF28WXKL4f5yGR4ciYGx1ES+1/PC0HcKMLaIC/odE4KlcGCYHJHEe0n0n8rt4kq
+         fZ9cP43hxfDHaxxleHCtAUiL1yCfpS1guD7tXVxNvZLljRfGo7vkLljb9q3nQDeTMuu2
+         7XuXyx7gu1SGdwanAxMAFIKX2xiz0pjrRJogybV9ns7mfq/mMMV3/N2uxJrBEdayWxMv
+         A34Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796816537; x=1797421337;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=e0ZwKR8lYZY5c1bd0/jNUqe5ETBVpYzMuECH9HvMwx8=;
+        b=dxcrvtD40ZNB7ZAQdpnG6qZXBFjyGsXcvQXHLRt6bZw3Wj9iS7ef5kblSNhlAfu+Ge
+         VOD4h2ESePohHs8LNTtfzv9ijrZ/g+p1ZL1rgJhwQryVoVKIwarz6d/X4/i0deyvf19q
+         fDyGTpuj+I48iCWzJGwK0aMcsGTH0Qt8dXnMZQx0z/8Eax3uYbRTn5GXBu9QcmFfV2IS
+         +ybh/gFL7JVbDhXMpgYaaFeHy0Ku4ZcQ2Q+UtEjl2K3d98JNPxUQxbXW57QhGKWdJrLv
+         t2uwTYfec+s3bFGHheHrxuPPLq4Uo4fjlSoNUqzwYqChQZ22t1l4CGPMxSeADULfenfC
+         E/WA==
+X-Forwarded-Encrypted: i=1; AL+hErF+s+vL4rUxbO6Rr+kkcahl61GFjdbVncEqKeWwY32Hcp8tLD9V9XFg/qWY3mrpREh6+rOWglLjV1G8ljdq68Jd@lists.infradead.org
+X-Gm-Message-State: AB4q+uHtiFqACYa9KjUla28y7ilE9qnQ8uvQOp9R8lpBB6dC4Zp/F5XX
+	lMEEY0cjgsIpd2vdjxQQEBhsnzsGkA9NfSyVZWfYfhAqjSTXqTiLl2njz6d3Gw==
+X-Gm-Gg: AZFdTZd8+4Z8DBed2LdezPq0tREsRYGCEOwNd1HQbebswwaQD+MH9fy6JzCv9Th9L/A
+	SmAlOzKGjNpF0T1jzAkDewqNhVS4NUpRY5CsEu4JcVZkm/N+RwrZz0ZS7e3etoUxhk2qap8P2/J
+	ViLU0X0GszQVleuA8ivzL2bqYpBqqz0IQtHwmlk9uwhyre73ZvhKli4RQ2vdGS//pynj2QRfsa8
+	Xte70TxM2AfroYFlrIArTc/9pxKF7edcvYF7MOXIXYP5wwzfpOn7sAmkWr1dYRWikYmj11FTAun
+	dgS8h0N+U27EOuStVKitG5DN6AgcUH9kB7afDUKz2qHDkHpRhTzvkBUT/cvk+tIVRkpKjmDA646
+	JENGI7rW6VYijjq01rg9Hck3szk0aDzE5iX2hMn6vsTotzN/mQSOb+J/GUyhK1rNtK1lmGAn3Sq
+	GUqaOxZ3JXAT2Dyk0ZTBw5dX8Lgh8COF04QyR+YytSlQC45hOAIHyiAub1243hirwl4SLHsnKGG
+	THkHadWItr6S5z8DsulM7w2tmhzTOsmySBmKGse/DeAm2JiZFiYDOmmFbcjqEbECvW/3jLyIPEB
+	ERsXusNHw87QEqi2Qz9LdF7fsOgwAqWm8Q==
+X-Received: by 2002:a17:90b:3809:b0:3ac:a11a:7c7f with SMTP id 98e67ed59e1d1-3b86f6b969amr2483726a91.23.1796816536981;
+        Wed, 09 Dec 2026 03:42:16 -0800 (PST)
+Received: from server225.. ([39.170.101.209])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8846513e0sm1854484a91.13.2026.12.09.03.42.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 03:42:16 -0800 (PST)
+From: Ping Li <leeonion.muyu@gmail.com>
+To: Ben Horgan <ben.horgan@arm.com>
+Cc: Ping Li <leeonion.muyu@gmail.com>,
+	James Morse <james.morse@arm.com>,
+	Reinette Chatre <reinette.chatre@intel.com>,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] arm_mpam: make the mon_sel_lock guard return -EIO
+Date: Wed,  9 Dec 2026 19:42:11 +0800
+Message-Id: <20261209114211.2449142-1-leeonion.muyu@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <977141e0-02cb-4be6-a413-aff13e9995cd@arm.com>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="7a3ey6lh4nu3w4hv"
-Content-Disposition: inline
-In-Reply-To: <20ea5705-88a4-4eb3-9fb6-ec7c8b2c3acb@amlogic.com>
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_034117_291712_C0F2EC6D 
-X-CRM114-Status: GOOD (  16.40  )
+X-CRM114-CacheID: sfid-20261209_034218_268294_7307E03B 
+X-CRM114-Status: UNSURE (   8.15  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -99,69 +103,25 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Ben, Hi Reinette,
 
---7a3ey6lh4nu3w4hv
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v1 0/3] can: flexcan: add support for Amlogic A9 SoC
-MIME-Version: 1.0
+Thanks for sorting this out. Reinette, thanks for the detailed look -
+and good point on IS_ERR_OR_NULL().
 
-On 09.12.2026 11:16:59, Zelong Dong wrote:
-> =E5=9C=A8 2026/12/9 3:27, Marc Kleine-Budde =E5=86=99=E9=81=93:
-> > On 08.12.2026 14:45:10, zelong dong wrote:
-> >> From: Zelong Dong <zelong.dong@amlogic.com>
-> >>
-> >> The Amlogic A9 SoC integrates a FlexCAN controller. Besides the standa=
-rd
-> >> FlexCAN register set it has a second register block holding the top-le=
-vel
-> >> controls (version, DMA configuration, timestamp and glitch filter), an=
-d it
-> >> needs a dedicated "core" clock in addition to the "ipg" and "per" cloc=
-ks.
-> >>
-> >> Changes in v1:
-> >> - update FlexCAN driver rather than a new driver
-> > Please rebase your series on top of
-> >
-> > https://git.kernel.org/pub/scm/linux/kernel/git/mkl/linux-can-next.git/=
-log/?h=3Dflexcan-spacemit
->
-> Neither linux-can-next or net-next/main include A9 clock & power patch-se=
-t.
-> but flexcan driver rely on them.
-> can I remove DTB patch from flexcan patch-set, until clock & power driver=
- is ready?
+I'm happy to prepare a v2: switch the guard's cleanup condition to
+!IS_ERR_OR_NULL(), drop the Fixes tag, and update the commit message
+back to the internal-consistency description (without the resctrl
+justification). Would you like a v2 from me, or would you rather pick
+it up again from your side with these changes? Either works for me.
 
-=2E..or you can mainline the dts changes via the ARM SoC tree, after the
-dt-bindings are accepted.
-
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---7a3ey6lh4nu3w4hv
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxk+VQAKCRDMOmT6rpmt
-0p8cAQC3YE8sMjbonQMgkFNf7+KmeZRl2VC/1Ii7cTc+E4v4WQD/cwAFm0FBz6a3
-8WQhByx/PyC8FML06c6KmQFeERloeA4=
-=vMgf
------END PGP SIGNATURE-----
-
---7a3ey6lh4nu3w4hv--
+Thanks,
+Ping
 
