@@ -2,184 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BAA7606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 08:15:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AB16606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 08:17:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E3ol4PuP;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=pQyC0CqY;
-	dkim=pass (1024-bit key) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=VP0kGbRz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XcNGGgOx;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1DWZ6rF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:
-	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	References:Message-ID:In-Reply-To:Subject:cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=bOS0I4JAdxlrVk4MAPWRh/RPEzUdkrdPDQ5Y6n8GW3k=; b=E3ol4PuPVArEFIPCWY6u4/MNS/
-	sxxHmSHIvPsxi30cRhWGfJvjUlz+WPOKMOfSV4pAyp6GXtbW6fztwtCd+j3MeZVa86esnVPamiLqT
-	xpTojBRkKlzw/1MYqf/96AnTrSnulIX3j1sgsn229iEdEhqQZgvkvhU0Y1XfrciKyKuRJhDnqM9NM
-	w1PmcqQ1HY8Q6OEfRmDWn9pEql2JF2Qe92ubufXNWdqLZng+B8C08tKm2WKOKlsydjLxw4pQ3ay3v
-	xTVvIdvf4qX8b8ILP2bV9mb+jqkxCpZPltYhnUKlh6WI51XxVIeg+GU2h8JsHq2WUSUWd4I/0KHKX
-	JkX6S8Kw==;
+	bh=+9BvQzkNuLrv5sw1TmooSrKyFexrupe+C4fgTh4C+Cw=; b=XcNGGgOxFyc1HF4Ig5rmGOIS2K
+	ldSgIuchtFiJJa0vsNpBR0BB3lGowRroY/r2y5zFj0qP8ZvrpKYnykc1Uo2SpL8+JRQAMemVoNKdO
+	qqdVU96Akr2bA5dJYNfw+Mx5cgwYbP8dL7JR9ojjjXR2IdVuWkQxmgBD1Tyv+g1FgJOMbmDilmXGF
+	eJ5HVbF/zlDckADNrRx+aRBxOiRhFuPMjy/5VMiQRDVHat9kKXu/sVVZzFULCFTMaUWJl9zUQec1V
+	o6xgUWTZUUhMwUwxeiOn0hj2rR1asYnHdSxsPmBh0zSmzkOu9QoFyFjur58vUJMrIWlQJ1spywwPh
+	3kHW1R1Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbCp6-0000000BC18-2vM8;
-	Wed, 09 Dec 2026 08:14:48 +0000
-Received: from mailgw02.mediatek.com ([216.200.240.185])
+	id 1xbCqX-0000000BCID-44jq;
+	Wed, 09 Dec 2026 08:16:18 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbCoo-0000000BBxa-3M19;
-	Wed, 09 Dec 2026 08:14:47 +0000
-X-UUID: 8ccdcbe0f3a811f1a170bf5142e12a73-20261209
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=MIME-Version:Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From; bh=bOS0I4JAdxlrVk4MAPWRh/RPEzUdkrdPDQ5Y6n8GW3k=;
-	b=pQyC0CqYq8ZUbrxBRqAhIIH8960rT8kOEQkTaFK0wxP82ppLaq5DvehR6j687QzxbT8h+Kv+O74S0Wl3ktIzztIVpnccOH5TaO5rSWZgpJlOSdXiH0VEgrbxpAHHDPsv15cmRH0Cs2ojVjdg0qVkx9kWoC3y/LGjXgtBOoMWFsA=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:b5ab0c1b-a5c2-423f-bec5-e0fecb6ecf25,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:115b93cc-f14d-4915-b97a-72e083d17f88,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|836|865|888|898,TC:-5,
-	Content:0|15|51|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:n
-	il,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 8ccdcbe0f3a811f1a170bf5142e12a73-20261209
-Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw02.mediatek.com
-	(envelope-from <chunfeng.yun@mediatek.com>)
-	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 973895009; Wed, 09 Dec 2026 01:14:26 -0700
-Received: from mtkmbs10n2.mediatek.inc (172.21.101.183) by
- mtkmbs11n2.mediatek.inc (172.21.101.187) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 9 Dec 2026 16:14:24 +0800
-Received: from SG2PR04CU010.outbound.protection.outlook.com (172.21.101.237)
- by mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Wed, 9 Dec 2026 16:14:23 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MpkgNmuvotRNa8udiTd+4//nQKj0sq1FZZx1q2Lmxh+2VmDCRa969mQIbNVanBG+mbZuteuRjCALfAI+nIeixSg/msuyOVdqhTrq1I7f7v9iayykwT9BNWg6d/rmUFZRe9G0n5jHQJ0RLdXDilvk14aJSvsm7H1Pvi2bZdLFQdAmNpLnz6AiejPocFa8b2n6Q/SlXMFPqaYfkdlVmBZYdFi3noxGr2pr2NG0U7lBkLone4TDl6jjV/TsGKmR/9PugLoBf+pCn7/udiS82kbNSDfK/X9Ks+jpxUoOlgVN2knjMbeYyIOi18c2Pm40R4GjQ6W27XLxQJedbJr1yP3g0A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=bOS0I4JAdxlrVk4MAPWRh/RPEzUdkrdPDQ5Y6n8GW3k=;
- b=XbGHdzm+6nhI9mbahOJY4CL0njvz2Ioe+WiZXFVF8OUzM5YKflSQP1q6JZ2et5s4GHGWpymWJDS0lZmA7hZJmXeXsR+qH4UUoKbVm1j4o0D21cOtnDC6sSIfkDgsELtM1FVmZ1CQiccJKk9v7BiLMP8gUfUC1SQGkoOymoctGLhkfeqVG0PLU8MWoAFr06bBjuk3h5iw5UKer7M2EyC6Dtghj5f/amFemTc7y2hobC5uvc6zixQohxjyGwNGtcNY+hnGsaOvO/J2qU2Kdh0D6NFpYklV8Wdli2+9BCRrU1L8ftyu5e/CzRn5FYSjtp+CajNYyGGjSwzf+Rz3Bf553w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
- dkim=pass header.d=mediatek.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=bOS0I4JAdxlrVk4MAPWRh/RPEzUdkrdPDQ5Y6n8GW3k=;
- b=VP0kGbRzq3xqF3t2A2JfvMEG9T1469fdLLQ5fC2JnGgIcb3WM/1sZSqzu9NUAxUMUAFwCiAPnp6QbbOLFYG5kqpyPW11oC/wO2orHPewsr3ZJymQDjvl4TjuQsaEXP9T9mlF6NycMpIMwHKjoelHmBusOLGkNZJj6paNwrTH+tM=
-Received: from OSNPR03MB9677.apcprd03.prod.outlook.com (2603:1096:604:471::11)
- by TYZPR03MB8090.apcprd03.prod.outlook.com with HTTP via P2P; Wed, 9 Dec 2026
- 08:14:20 +0000
-Received: from OSNPR03MB9677.apcprd03.prod.outlook.com
- ([fe80::5af1:6974:a8f7:dc02]) by OSNPR03MB9677.apcprd03.prod.outlook.com
- ([fe80::5af1:6974:a8f7:dc02%5]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 08:14:20 +0000
-From: =?utf-8?B?Q2h1bmZlbmcgWXVuICjkupHmmKXls7Ap?= <Chunfeng.Yun@mediatek.com>
-To: "mika.westerberg@linux.intel.com" <mika.westerberg@linux.intel.com>
-CC: "konrad.dybcio@oss.qualcomm.com" <konrad.dybcio@oss.qualcomm.com>,
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>, "westeri@kernel.org"
-	<westeri@kernel.org>, "gregkh@linuxfoundation.org"
-	<gregkh@linuxfoundation.org>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>, "YehezkelShB@gmail.com"
-	<YehezkelShB@gmail.com>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "sven@kernel.org" <sven@kernel.org>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "andreas.noever@gmail.com"
-	<andreas.noever@gmail.com>, "matthias.bgg@gmail.com"
-	<matthias.bgg@gmail.com>, "linux-mediatek@lists.infradead.org"
-	<linux-mediatek@lists.infradead.org>
-Subject: Re: [PATCH v4 05/14] thunderbolt: Move rpm_complete bus walk to
- domain.c
-Thread-Topic: [PATCH v4 05/14] thunderbolt: Move rpm_complete bus walk to
- domain.c
-Thread-Index: AQHdhJNmjK2+OQvisUmCZz9LjgkCTLdUPgoAgAAjY4A=
-Date: Wed, 9 Dec 2026 08:14:20 +0000
-Message-ID: <63e63ab27093d0b0407bf49d80651c5f739d7d75.camel@mediatek.com>
-References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
-	 <20261205083342.4009278-6-chunfeng.yun@mediatek.com>
-	 <20261209060740.GB210128@black.igk.intel.com>
-In-Reply-To: <20261209060740.GB210128@black.igk.intel.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-ms-traffictypediagnostic: OSNPR03MB9677:EE_|TYZPR03MB8090:EE_
-x-ms-publictraffictype: Email
-client-request-id: 41a18f0f-8eca-420b-8117-ad64cecf5e56
-request-id: d501eefb-c002-4be4-21fe-08df55cc6d66
-x-ld-processed: a7687ede-7a6b-4ef6-bace-642f677fbe31,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|366016|376014|7416014|22082099003|18002099003|10067099003|56012099006|261102130727099003|261026121527099003|261026140227099003|261022105027099003|261028144727099003|261009223027099003|11063799006|4143699003;
-x-microsoft-antispam-message-info: mlcS5CaKO2azm7KHvlwqPkJNAD0IVjPsNlxhygnxKK4Wm8dVCAWdLvze7M/NboK9T/DzCQvJW0OcRe7aSvrFiHDdvW83cjMm9MSt73qLsnFneU0aLBhGRH/ABJx5glBBdy1YK4rcdDkPN/8WkP+A+lj8zQotCAkGicPat2/8UzN2RSoheRtYAbvROPexE9hhOETAXimIzauZRtsAsRW+LjphLL8RHy+is+zZxHRoAWyprq+2E5RDiQy+59KjSlJdovTnFADvLeKDybs/pe0pTT2k8G6aO231WYtzotzbeGdDZrxFDOnFechUSyYiwp+vk2zexkq3CdZoG87MqHlCpFjFPR3mPPT+CjNpdXB1i2Wp/mgjC1jF0H0M82q6v/u0V0Ey3a89pVXIPHVAIMiXqLx8zXitVPpaHnWjfI1O9ZxQ871zajEUqxHXE+6Ppq+WzkPg/Hu8+nWmSJ3GxW7IkpcLb3d+mwu6HRREeugcfUmsX80Wdyuzskxjdb0W1WvSOmz8iQQrxd1XDTWWAUYKVRpeNR5yNIAh2PMRIuR4mL5Doj4i4bPvdRA7PHK0ysbyKK9bwQo/LmZb9to4QuEp6rrytWG0g6SMispaVONGVCh7kHpgzPntFfpMFKbu7R1s4gsSJPtqg/ZCSfvXrNgFSLksBCoIY8FzVgn5Jkk5Rwc=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261102130727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(261009223027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?NlZLSVpnRU8rZDduaGVSaVA0RGFST2dvTk91MEJTQ21kWmNKaW84UWV3c2xx?=
- =?utf-8?B?WG5pa21kUDY1RzRIays3RERSM1M2dTA5aTN6dFg2WDZvbi9qb2xEVFZjQ2Jz?=
- =?utf-8?B?N1JiOURoMjNCWEZrYTU4WUhyQTlHRUlFUCt6a1Rmd3pobkFtTFZzR2xCVnhK?=
- =?utf-8?B?UmNmU1VKSDBkVDlFUmkyTHZYZkRTakpDUVNhZGVYQWthREl4cGRNWGM0aFJ2?=
- =?utf-8?B?Tmp2T0FlVUh4SXJPVzZkVHlsL2lMUEI0cVhOa3p4MTI4N0FIYUhWSy91c0wz?=
- =?utf-8?B?NVorYzBpYlc4SE9kYndMTEZHNW43dVNmY0pZb1lUTlRuOWZ0bVhMaGkxY2V2?=
- =?utf-8?B?SGJSOUtKYU4reWpEMXVmTUQ5eCszc01teHQ3alJyY280WHQ5Z1dOVWM3ZHp0?=
- =?utf-8?B?L0tsWjQ1bVpYSWM5K1p4RXJteVZrQXJWWEhEVG82Uk1qd0oxZ0xEaEQvbEpx?=
- =?utf-8?B?ZE1DMnh6bUtNcXVMbW1FMWx3YlBQQVVLVzRwRWdrYko4azJlaXR2blJLWkNx?=
- =?utf-8?B?NnQ4c1RLM2JKZDNwOW8yVkpuUkZ0blRTajJ1dWtNNTE3b3gxYlZnRFFxOXNH?=
- =?utf-8?B?d1FYQStzSkJCS2l0TjJacGQ5VGQ3Vi9hNk1sWmJZZHhrWDZjMzZaT0RRcnlt?=
- =?utf-8?B?MkZ5SkVNYW5SVTdDWEQ2R0pMK1hQUitYQlk5MjNUclN3MjY3Q1V2a1dRK1Ax?=
- =?utf-8?B?N3BQcEFXaUx5T0RKVVZaMDhWeVZ5STAxMnRtZURReXdkZjdZZGRGdDZVRGNT?=
- =?utf-8?B?d1R3a1BBVURPV0taVlNPYzBheUZYazdvQWpQWWVYeVVkMmY3Y3hWaHo4VUR6?=
- =?utf-8?B?aG9BWjJmeXo3R0MwVk1rd2hDdmlTOWhZdlZEWFBSTHNWYVd5c3huc1VvZlVV?=
- =?utf-8?B?MTFid0EvVlFWZjFpNGxlTkJRSm92WVVnQ3N6algzdVRHdU1wVEpwTlhZOUI4?=
- =?utf-8?B?d2NzWEF4QjFpeW1JK3VFN0E0WDRYT2M0ZUdzWUhwZFcySGFNbWhyYU9ubXdC?=
- =?utf-8?B?cGNlUUwwWlgyWmNvMFFVaFVRSmtJM3NEZCsyK2k4aG1STjQvd2ErcWl6bWV3?=
- =?utf-8?B?NHNnaXh2TXNKaTNUZzlKTFM3anNhNlBTd0g5S0tGWktMZEZ6M1ptVGxQRHdH?=
- =?utf-8?B?a3dQcjNHVVJRZ3BBVVJFZTRmZ1A5eFgvUVdtRmV2MWRGeUR3eGRxTGhNdE01?=
- =?utf-8?B?QUhISnF5YVdiNSt0aTFhK1NRdFFrc3hReElyRWJ6a2hCUHl4OEdFMVMrbllM?=
- =?utf-8?B?NUkydFdTcnliRlorT2p4R3ZlSjUyRTJkbktQNVFZZm01cHRvV0VQNDFBSThp?=
- =?utf-8?B?UGYyS0pWODJhc2k2NStDdHVKdFlJYnhYOXNFQmJYM2VRTzJVSWh0Vlh4U09r?=
- =?utf-8?B?S0hZKyt3RnAyQ3RiSGgyQzBoQXhYd21jNXZORVhselhoUTZQNS8raDNYWXFz?=
- =?utf-8?B?K3VNNFQzTGt6aWYrUFdFTVJuRWtaZ2xsRUlsSjZJTFJIKzVjMjlOcmVKYkJl?=
- =?utf-8?B?U3QrL2Vua2RUY3I1Ni8vNmRPOXp4UkcxOWYxNEV0VDRCM0I5d2NCd1BXUzda?=
- =?utf-8?B?MW5GU204ZFMyaDZXcWYzMGZpTzdJa0pQQUpYV3ZTVERYQjR6RytMbjlMbGVZ?=
- =?utf-8?B?M1hTTHArakg5RzJuSlNvRm9mYzB4ZS9QNEgrZUxQYThaUlJxdTFmMjZVbmMz?=
- =?utf-8?B?QndIWDBTdlJnMWhLWEcwVE00VUVSMGxhTVNCOGo2QTNuaUZPZzlwNWtCSUFu?=
- =?utf-8?B?RXREQUtKMjZLbGxueTUzN0NHYVpkT0Uxc2hpYzFCRVdaVldFT3lEYnNoWEZW?=
- =?utf-8?B?NERRSmN2bW42QXJrYy9TcEZNRUhteWwydHhnVWtiMmlZV0I1d1NjczJLdEMy?=
- =?utf-8?B?NUU4ZnVBQTQweFYxK09TRUc1VGUwSVRDSUEyOXNkMExINzE3bWRFU0k1LzA0?=
- =?utf-8?B?NDRvUWVrSzJvV2p3a1ZUcThFazBVRDJ5MFFTYlpkOEsvd0NyKy9jTWFRTGt6?=
- =?utf-8?B?QkhoTGh5WnFCSXZzS3NIT1R1NmlNc1V0Y041bzR2cjc5VEhBZ1Q3Z0lQWFBG?=
- =?utf-8?B?alV4WldERzJkaWlPTUpYQ3cwbUIydGxkblJEWnI5dktudXg2UDg1bng0R25G?=
- =?utf-8?B?YlVtV2RmUDVLempjN0ExV1JWRXYwc0cwMUEwQWFnTUZQeVlyYXpIaTN1K2ho?=
- =?utf-8?B?SEpxeHBLNENYN1ZsU0xZOXBHZVpsUVRuYWZuOVkvaXBscEczdXc4RzduSVV1?=
- =?utf-8?B?UWZEQTkyTmpMTCsvQVlPd2VVbEJWQnFlSWsxME85eXRXSzBSZERTOXhKMTBJ?=
- =?utf-8?B?R1JPT0Jxa1ZScWNLVEF1WkdlVXhNcVJrNDRZTVhvcThqN0hwZHJBTnlFaGpJ?=
- =?utf-8?Q?OK9IKX5BYsfmmiY0=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <159453296FD69241BA4EFCFF50BCD57E@apcprd03.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	id 1xbCqL-0000000BCGm-1Y2W;
+	Wed, 09 Dec 2026 08:16:17 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 6581261CFD;
+	Wed,  9 Dec 2026 08:16:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AA2A1F0092B;
+	Wed,  9 Dec 2026 08:16:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796804164;
+	bh=+9BvQzkNuLrv5sw1TmooSrKyFexrupe+C4fgTh4C+Cw=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=E1DWZ6rFhW2sqiLa18/GOkRuATUj7fNyfVAU5vSFixJtcR7XieOQAQUKkTssDtSq1
+	 YJ9RagM7cry7lQEca+CAXtgdQSIZYuI6KaUm4cwz3QNE1Dym69+E36zBa8Y9w+fKoX
+	 qcpXIsvs40NwZGsVKivwV9y807jul6Y9kRXG3KIOUm2r5ev+jjK1tenIFcVxWRlSVS
+	 HDYTEMI9RrUfmrW0++PeQqZWN8TBggqJu+rk2jbz6SD07wWYwgt3Rl2NTKCVs1GVNS
+	 lk0m/RWKo4wikeYssRWMGeJ3pXf78aqNROFUXoEbYvrZ6fvi7zUeqlgZFEixIW4A0S
+	 cYnROUyj3Sgqw==
+Date: Wed, 9 Dec 2026 01:16:01 -0700 (MST)
+From: Paul Walmsley <pjw@kernel.org>
+To: Atish Patra <atish.patra@linux.dev>
+cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+    Anup Patel <anup@brainfault.org>, Ian Rogers <irogers@google.com>, 
+    Rob Herring <robh@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+    Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>, 
+    Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+    James Clark <james.clark@linaro.org>, Namhyung Kim <namhyung@kernel.org>, 
+    linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+    Conor Dooley <conor@kernel.org>, linux-kernel@vger.kernel.org, 
+    linux-perf-users@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v9 12/20] RISC-V: perf: Modify the counter discovery
+ mechanism
+In-Reply-To: <20260807-counter_delegation-v9-12-58658104e487@meta.com>
+Message-ID: <8e3719f2-8a0b-b347-b2c1-f3d10797a558@kernel.org>
+References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-12-58658104e487@meta.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: QdPhhlnethHLDaC/t/OomfdYi1RDQVm64y41sJlIBXo13oxNPWUSNgvVI+q/YLhUIxOi6XvQv4Tq8qq7QTw/CA12oHZoMs6x5OaIRS7o1Xh73HX0lG7TSp8dUg2+9vGQ7ha4fLFMym+OrCMMsYmiSbW61+OR38yv1yWVIRhUGz4EReW7Ln2iwH0Eof4lQUUT+YxZcYW/X0d4HE/F13Cw96ojpGQa92OGGG1TPRG4HqpeKEA4ylU+j4Va2DddpNlLggf7ctCmPlqzL+Dm+PAzoM6OsbHZ44+uE7CPjkAhoAlfWG+r3rs5Rk8pD3LfC/HunFHc00wyN+c8nRnQG9BFhQ==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: OSNPR03MB9677.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d501eefb-c002-4be4-21fe-08df55cc6d66
-X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 08:14:20.6796
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: SHwA2FWfpjAHao3DaQkVkc3qGYi5hEHOZELatGlMfT6cfDcbz37zEf7PvPrZE1aE3osR/Y/ylF4iNxkav/T11FlNsly8yEntisG5Ey8CvDA=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR03MB8090
-X-MTK: N
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_001437_510788_8E19D37A 
-X-CRM114-Status: GOOD (  20.72  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=US-ASCII
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -190,40 +73,328 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UNPARSEABLE_RELAY autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGksDQoNCk9uIOS4iSwgMjAyNi0xMi0wOSBhdCAwNzowNyArMDEwMCwgTWlrYSBXZXN0ZXJiZXJn
-IHdyb3RlOg0KPiBIaSwNCj4gDQo+IE9uIFNhdCwgRGVjIDA1LCAyMDI2IGF0IDA0OjMzOjMwUE0g
-KzA4MDAsIENodW5mZW5nIFl1biB3cm90ZToNCj4gPiANCj4gPiBkaWZmIC0tZ2l0IGEvZHJpdmVy
-cy90aHVuZGVyYm9sdC9kb21haW4uYw0KPiA+IGIvZHJpdmVycy90aHVuZGVyYm9sdC9kb21haW4u
-Yw0KPiA+IGluZGV4IDI0NjExZjA1YjNjZC4uMDc1ZTBmOGFmMWU4IDEwMDY0NA0KPiA+IC0tLSBh
-L2RyaXZlcnMvdGh1bmRlcmJvbHQvZG9tYWluLmMNCj4gPiArKysgYi9kcml2ZXJzL3RodW5kZXJi
-b2x0L2RvbWFpbi5jDQo+ID4gQEAgLTg4MSw2ICs4ODEsMzAgQEAgaW50DQo+ID4gdGJfZG9tYWlu
-X3VucmVnaXN0ZXJfdW5wbHVnZ2VkX3hkb21haW5zKHN0cnVjdCB0YiAqdGIpDQo+ID4gwqAJcmV0
-dXJuIGN0eC5uOw0KPiA+IMKgfQ0KPiA+IMKgDQo+ID4gK3N0YXRpYyBpbnQgY29tcGxldGVfcnBt
-KHN0cnVjdCBkZXZpY2UgKmRldiwgdm9pZCAqZGF0YSkNCj4gPiArew0KPiA+ICsJc3RydWN0IHRi
-X3N3aXRjaCAqc3cgPSB0Yl90b19zd2l0Y2goZGV2KTsNCj4gPiArDQo+ID4gKwlpZiAoc3cgJiYg
-c3ctPnRiID09IGRhdGEpDQo+ID4gKwkJY29tcGxldGUoJnN3LT5ycG1fY29tcGxldGUpOw0KPiA+
-ICsNCj4gPiArCXJldHVybiAwOw0KPiA+ICt9DQo+ID4gKw0KPiA+ICsvKioNCj4gPiArICogdGJf
-ZG9tYWluX2NvbXBsZXRlX3JwbSgpIC0gU2lnbmFsIHJ1bnRpbWUgcmVzdW1lIGNvbXBsZXRpb24g
-Zm9yDQo+ID4gcm91dGVyIGFuZCBiZWxvdw0KPiANCj4gU2luY2UgaXQgaXMgbm93IGV4cG9ydGVk
-IHdlIHNob3VsZCBuYW1lIGl0IGJldHRlci4gUGVyaGFwcw0KPiB0Yl9kb21haW5fcG1fcnVudGlt
-ZV9jb21wbGV0ZV9zd2l0Y2goKSAob3IgaWYgeW91IGNhbiBmaWd1cmUgc2hvcnRlcg0KPiBuYW1l
-DQo+IHRoYXQncyBldmVuIGJldHRlcikuIFNvbWV0aGluZyB0aGF0IGZvbGxvd3MgdGhlIG5hbWlu
-ZyBmb3IgUE0gY29yZSBhcw0KPiB3ZWxsLg0KSSB3aWxsIHJlYnVpbGQgaXQgYXMgc2FzaGlrby1i
-b3Qgc3VnZ2VzdGVkLg0KDQpUaGFua3MNCj4gDQo+ID4gKyAqIEB0YjogRG9tYWluIHRoZSByb3V0
-ZXIgYmVsb25ncyB0bw0KPiA+ICsgKiBAc3c6IFJvdXRlciB0byBjb21wbGV0ZSBydW50aW1lIHJl
-c3VtZQ0KPiA+ICsgKg0KPiA+ICsgKiBTaWduYWwgQHN3IGFuZCByb3V0ZXJzIGJlbG93IGZvciBy
-cG1fY29tcGxldGUgYmVjYXVzZQ0KPiA+ICsgKiB0Yl9zd2l0Y2hfcmVtb3ZlKCkgY2FsbHMgcG1f
-cnVudGltZV9nZXRfc3luYygpIHRoYXQgdGhlbiB3YWl0cw0KPiA+IGZvciBpdC4NCj4gPiArICov
-DQo+ID4gK3ZvaWQgdGJfZG9tYWluX2NvbXBsZXRlX3JwbShzdHJ1Y3QgdGIgKnRiLCBzdHJ1Y3Qg
-dGJfc3dpdGNoICpzdykNCj4gPiArew0KPiA+ICsJY29tcGxldGVfcnBtKCZzdy0+ZGV2LCB0Yik7
-DQo+ID4gKwlidXNfZm9yX2VhY2hfZGV2KCZ0Yl9idXNfdHlwZSwgJnN3LT5kZXYsIHRiLA0KPiA+
-IGNvbXBsZXRlX3JwbSk7DQo+ID4gK30NCj4gPiArDQo+ID4gDQoNCg==
+On Fri, 7 Aug 2026, Atish Patra wrote:
+
+> From: Atish Patra <atishp@rivosinc.com>
+> 
+> If both counter delegation and SBI PMU is present, the counter
+> delegation will be used for hardware pmu counters while the SBI PMU
+> will be used for firmware counters. Thus, the driver has to probe
+> the counters info via SBI PMU to distinguish the firmware counters.
+> 
+> The hybrid scheme also requires improvements of the informational
+> logging messages to indicate the user about underlying interface
+> used for each use case.
+> 
+> Signed-off-by: Atish Patra <atishp@rivosinc.com>
+
+Thanks, I updated this to use a bitmap to align with one of the recent 
+fixes, and updated it to apply, and queued the following for v7.5.  I'd 
+appreciate it if you could take a look to make sure I didn't break 
+anything.
+
+
+- Paul
+
+
+From: Atish Patra <atishp@rivosinc.com>
+Date: Fri, 7 Aug 2026 01:09:07 -0700
+Subject: [PATCH] RISC-V: perf: Modify the counter discovery mechanism
+
+If both counter delegation and SBI PMU are present, the counter
+delegation will be used for hardware pmu counters while the SBI PMU
+will be used for firmware counters. Thus, the driver has to probe
+the counters info via SBI PMU to distinguish the firmware counters.
+
+The hybrid scheme also requires improvements of the informational
+logging messages to indicate the user about underlying interface
+used for each use case.
+
+Signed-off-by: Atish Patra <atishp@rivosinc.com>
+Reviewed-by: Anup Patel <anup@brainfault.org>
+Link: https://patch.msgid.link/20260807-counter_delegation-v9-12-58658104e487@meta.com
+[pjw@kernel.org: updated to apply; switched to DECLARE_BITMAP; cleaned up comments and commit message]
+Signed-off-by: Paul Walmsley <pjw@kernel.org>
+---
+ drivers/perf/riscv_pmu_sbi.c   | 161 +++++++++++++++++++++++++--------
+ include/linux/perf/riscv_pmu.h |   4 -
+ 2 files changed, 122 insertions(+), 43 deletions(-)
+
+diff --git a/drivers/perf/riscv_pmu_sbi.c b/drivers/perf/riscv_pmu_sbi.c
+index 0509d31b5b74..e3d1e91654eb 100644
+--- a/drivers/perf/riscv_pmu_sbi.c
++++ b/drivers/perf/riscv_pmu_sbi.c
+@@ -66,6 +66,20 @@ static bool sbi_v3_available;
+ static DEFINE_STATIC_KEY_FALSE(sbi_pmu_snapshot_available);
+ #define sbi_pmu_snapshot_available() \
+ 	static_branch_unlikely(&sbi_pmu_snapshot_available)
++static DEFINE_STATIC_KEY_FALSE(riscv_pmu_sbi_available);
++static DEFINE_STATIC_KEY_FALSE(riscv_pmu_cdeleg_available);
++
++/* Avoid unnecessary code patching in the one time booting path*/
++#define riscv_pmu_cdeleg_available_boot() \
++	static_key_enabled(&riscv_pmu_cdeleg_available)
++#define riscv_pmu_sbi_available_boot() \
++	static_key_enabled(&riscv_pmu_sbi_available)
++
++/* Perform a runtime code patching with static key */
++#define riscv_pmu_cdeleg_available() \
++	static_branch_unlikely(&riscv_pmu_cdeleg_available)
++#define riscv_pmu_sbi_available() \
++		static_branch_likely(&riscv_pmu_sbi_available)
+ 
+ static struct attribute *riscv_arch_formats_attr[] = {
+ 	&format_attr_event.attr,
+@@ -88,9 +102,10 @@ static int sysctl_perf_user_access __read_mostly = SYSCTL_USER_ACCESS;
+ 
+ /*
+  * This structure is SBI specific but counter delegation also requires counter
+- * width and CSR mapping. Reuse it for now.
+- * RISC-V doesn't have heterogeneous harts yet. This need to be part of
+- * per_cpu in case of harts with different pmu counters
++ * width and CSR mapping. Reuse it for now; we can have firmware counters for
++ * platforms with counter delegation support.
++ * RISC-V doesn't have heterogeneous harts yet. This needs to be part of
++ * per_cpu in case of harts with different pmu counters.
+  */
+ static union sbi_pmu_ctr_info *pmu_ctr_list;
+ static bool riscv_pmu_use_irq;
+@@ -100,6 +115,11 @@ static unsigned int riscv_pmu_irq;
+ 
+ /* Cache the available counters in a bitmask */
+ static DECLARE_BITMAP(cmask, RISCV_MAX_COUNTERS);
++/*
++ * Cache the available firmware counters in another bitmask.  Using
++ * RISCV_MAX_COUNTERS for the maximum is overkill.
++ */
++static DECLARE_BITMAP(firmware_cmask, RISCV_MAX_COUNTERS);
+ 
+ static int sbi_pmu_event_find_cache(u64 config);
+ struct sbi_pmu_event_data {
+@@ -898,34 +918,44 @@ static int rvpmu_sbi_find_num_ctrs(void)
+ 		return sbi_err_map_linux_errno(ret.error);
+ }
+ 
+-static int rvpmu_sbi_get_ctrinfo(int nctr, unsigned long *mask)
++static u32 rvpmu_deleg_find_ctrs(void)
++{
++	/* TODO */
++	return 0;
++}
++
++static int rvpmu_sbi_get_ctrinfo(u32 nsbi_ctr, u32 *num_fw_ctr, u32 *num_hw_ctr)
+ {
+ 	struct sbiret ret;
+-	int i, num_hw_ctr = 0, num_fw_ctr = 0;
++	int i;
+ 	union sbi_pmu_ctr_info cinfo;
+ 
+-	pmu_ctr_list = kzalloc_objs(*pmu_ctr_list, nctr);
+-	if (!pmu_ctr_list)
+-		return -ENOMEM;
+-
+-	for (i = 0; i < nctr; i++) {
++	for (i = 0; i < nsbi_ctr; i++) {
+ 		ret = sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_GET_INFO, i);
+ 		if (ret.error)
+ 			/* The logical counter ids are not expected to be contiguous */
+ 			continue;
+ 
+-		set_bit(i, mask);
++		if (cinfo.type == SBI_PMU_CTR_TYPE_FW) {
++			/* FW counters use SBI logical ids; skip any that collide */
++			if (bitmap_read(cmask, i, 1)) {
++				pr_warn_once("SBI firmware counter %d overlaps a delegated hardware counter, ignoring it\n",
++					     i);
++				continue;
++			}
+ 
+-		cinfo.value = ret.value;
+-		if (cinfo.type == SBI_PMU_CTR_TYPE_FW)
+-			num_fw_ctr++;
+-		else
+-			num_hw_ctr++;
+-		pmu_ctr_list[i].value = cinfo.value;
++			/* Track firmware counters in a different mask */
++			bitmap_set(firmware_cmask, i, 1);
++			pmu_ctr_list[i].value = cinfo.value;
++			*num_fw_ctr = *num_fw_ctr + 1;
++		} else if (cinfo.type == SBI_PMU_CTR_TYPE_HW &&
++			   !riscv_pmu_cdeleg_available_boot()) {
++			*num_hw_ctr = *num_hw_ctr + 1;
++			bitmap_set(cmask, i, 1);
++			pmu_ctr_list[i].value = cinfo.value;
++		}
+ 	}
+ 
+-	pr_info("%d firmware and %d hardware counters\n", num_fw_ctr, num_hw_ctr);
+-
+ 	return 0;
+ }
+ 
+@@ -938,10 +968,10 @@ static inline void rvpmu_sbi_stop_all(struct riscv_pmu *pmu)
+ 	 * which may include counters that are not enabled yet.
+ 	 */
+ 	for (i = 0; i < BITS_TO_LONGS(RISCV_MAX_COUNTERS); i++) {
+-		if (!pmu->cmask[i])
++		if (!pmu->cmask[i] && !firmware_cmask[i])
+ 			continue;
+ 		sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_STOP,
+-			  i * BITS_PER_LONG, pmu->cmask[i],
++			  i * BITS_PER_LONG, pmu->cmask[i] | firmware_cmask[i],
+ 			  SBI_PMU_STOP_FLAG_RESET);
+ 	}
+ }
+@@ -1199,16 +1229,54 @@ static void rvpmu_ctr_stop(struct perf_event *event, unsigned long flag)
+ 	/* TODO: Counter delegation implementation */
+ }
+ 
+-static int rvpmu_find_num_ctrs(void)
++static int rvpmu_find_ctrs(void)
+ {
+-	return rvpmu_sbi_find_num_ctrs();
+-	/* TODO: Counter delegation implementation */
+-}
++	int num_sbi_counters = 0;
++	u32 num_deleg_counters = 0;
++	u32 num_hw_ctr = 0, num_fw_ctr = 0, num_ctr = 0;
++	/*
++	 * We don't know how many firmware counters are available. Just allocate
++	 * for maximum counters the driver can support. The default is 64 anyways.
++	 */
++	pmu_ctr_list = kcalloc(RISCV_MAX_COUNTERS, sizeof(*pmu_ctr_list),
++			       GFP_KERNEL);
++	if (!pmu_ctr_list)
++		return -ENOMEM;
+ 
+-static int rvpmu_get_ctrinfo(int nctr, unsigned long *mask)
+-{
+-	return rvpmu_sbi_get_ctrinfo(nctr, mask);
+-	/* TODO: Counter delegation implementation */
++	if (riscv_pmu_cdeleg_available_boot())
++		num_deleg_counters = rvpmu_deleg_find_ctrs();
++
++	/* SBI PMU is only needed for firmware counters; delegation is independent */
++	if (riscv_pmu_sbi_available_boot()) {
++		num_sbi_counters = rvpmu_sbi_find_num_ctrs();
++		if (num_sbi_counters < 0) {
++			/* Keep going if delegation already gave us counters */
++			if (!num_deleg_counters) {
++				kfree(pmu_ctr_list);
++				pmu_ctr_list = NULL;
++				return num_sbi_counters;
++			}
++			pr_warn("Firmware counters unavailable (%d), continuing with %u delegated hardware counters\n",
++				num_sbi_counters, num_deleg_counters);
++			num_sbi_counters = 0;
++		}
++		if (num_sbi_counters > RISCV_MAX_COUNTERS)
++			num_sbi_counters = RISCV_MAX_COUNTERS;
++	}
++
++	/* cache all the information about counters now */
++	if (riscv_pmu_sbi_available_boot())
++		rvpmu_sbi_get_ctrinfo(num_sbi_counters, &num_fw_ctr, &num_hw_ctr);
++
++	if (riscv_pmu_cdeleg_available_boot()) {
++		pr_info("%u firmware and %u hardware counters\n", num_fw_ctr, num_deleg_counters);
++		num_ctr = num_fw_ctr + num_deleg_counters;
++	} else {
++		pr_info("%u firmware and %u hardware counters\n", num_fw_ctr, num_hw_ctr);
++		num_ctr = num_sbi_counters;
++	}
++
++	return num_ctr;
+ }
+ 
+ static int rvpmu_event_map(struct perf_event *event, u64 *econfig)
+@@ -1518,12 +1586,21 @@ static int rvpmu_device_probe(struct platform_device *pdev)
+ 	int num_counters;
+ 	bool irq_requested = false;
+ 
+-	pr_info("SBI PMU extension is available\n");
++	if (riscv_pmu_cdeleg_available_boot()) {
++		pr_info("hpmcounters will use the counter delegation ISA extension\n");
++		if (riscv_pmu_sbi_available_boot())
++			pr_info("Firmware counters will use SBI PMU extension\n");
++		else
++			pr_info("Firmware counters will not be available as SBI PMU extension is not present\n");
++	} else if (riscv_pmu_sbi_available_boot()) {
++		pr_info("Both hpmcounters and firmware counters will use SBI PMU extension\n");
++	}
++
+ 	pmu = riscv_pmu_alloc();
+ 	if (!pmu)
+ 		return -ENOMEM;
+ 
+-	num_counters = rvpmu_find_num_ctrs();
++	num_counters = rvpmu_find_ctrs();
+ 	if (num_counters < 0) {
+ 		pr_err("SBI PMU extension doesn't provide any counters\n");
+ 		goto out_free;
+@@ -1535,10 +1612,6 @@ static int rvpmu_device_probe(struct platform_device *pdev)
+ 		pr_info("SBI returned more than maximum number of counters. Limiting the number of counters to %d\n", num_counters);
+ 	}
+ 
+-	/* cache all the information about counters now */
+-	if (rvpmu_get_ctrinfo(num_counters, cmask))
+-		goto out_free;
+-
+ 	ret = rvpmu_setup_irqs(pmu, pdev);
+ 	if (ret < 0) {
+ 		pr_info("Perf sampling/filtering is not supported as sscof extension is not available\n");
+@@ -1639,13 +1712,23 @@ static int __init rvpmu_devinit(void)
+ 	int ret;
+ 	struct platform_device *pdev;
+ 
+-	if (sbi_spec_version < sbi_mk_version(0, 3) ||
+-	    !sbi_probe_extension(SBI_EXT_PMU)) {
+-		return 0;
+-	}
++	if (sbi_spec_version >= sbi_mk_version(0, 3) &&
++	    sbi_probe_extension(SBI_EXT_PMU))
++		static_branch_enable(&riscv_pmu_sbi_available);
+ 
+ 	if (sbi_spec_version >= sbi_mk_version(2, 0))
+ 		sbi_v2_available = true;
++	/*
++	 * We need all three extensions to be present to access the counters
++	 * in S-mode via Supervisor Counter delegation.
++	 */
++	if (riscv_isa_extension_available(NULL, SSCCFG) &&
++	    riscv_isa_extension_available(NULL, SMCDELEG) &&
++	    riscv_isa_extension_available(NULL, SSCSRIND))
++		static_branch_enable(&riscv_pmu_cdeleg_available);
++
++	if (!(riscv_pmu_sbi_available_boot() || riscv_pmu_cdeleg_available_boot()))
++		return 0;
+ 
+ 	if (sbi_spec_version >= sbi_mk_version(3, 0))
+ 		sbi_v3_available = true;
+diff --git a/include/linux/perf/riscv_pmu.h b/include/linux/perf/riscv_pmu.h
+index ecaa40370830..84d095f98249 100644
+--- a/include/linux/perf/riscv_pmu.h
++++ b/include/linux/perf/riscv_pmu.h
+@@ -15,10 +15,6 @@
+ 
+ #ifdef CONFIG_RISCV_PMU
+ 
+-/*
+- * The RISCV_MAX_COUNTERS parameter should be specified.
+- */
+-
+ #define RISCV_MAX_COUNTERS	64
+ #define RISCV_OP_UNSUPP		(-EOPNOTSUPP)
+ #define RISCV_PMU_SBI_PDEV_NAME	"riscv-pmu-sbi"
+-- 
+2.53.0
+
 
