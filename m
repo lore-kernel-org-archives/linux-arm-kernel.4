@@ -2,133 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8B65606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 14:31:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D1EB606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 14:35:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uMvo/tl1;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=CY6+pOpO;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SBTPMXUF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dOfZI+SP;
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=czsjyhj1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=lklEos6QYzM0STNG8o6ZOflSTnZNH7sq0wN6acG44eY=; b=uMvo/tl1Wnog1E
-	32oWc5XFlVzI0h7naKd76mbL5r5g2ZqI8Nd0hdxlj2AD0U/rQ85j9wYoQFbuXhjpXcQj/ujpEqWvm
-	3rfihkT5Umjz+t4aNzx7ECgCWfQQMQkUiyuW4uzJoxGh1tM5Majt02m8NsDJQzerL7CR32KTwC3ec
-	maPV3AFem2q7rBnyXoxIqMdMJCfHmSjfUXoImT7lh9Btah4KHQwVzCMmT8eQuHClYqPF+x6ilkglV
-	wKzFJGW6TGOyxbUK//XTG04NspYITwcLX0w2uolC0k/5MT4brDSQ9/peKz1mNADUa2gxhCVpzokvw
-	r+yUrpI9wcVI5p6SAo9Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=ndBJMfOw3nk1puV0BIgNHGANXtUY+sGLx4QJy4P3BHE=; b=dOfZI+SPhi0riP3IvQSzmxfRWf
+	SD03Epp+UkcXXmF55tXZXatGAmw0m8Wa/wTpKQKG1aASpwss2R0dVMw50Bfpa4j5CW18jhGzTAwtc
+	o+kepYeVEJZuniOGW0FHkPwneL58guClYCripj291T+qk9dOtcO1YfSHeHN3E5TKOzXGxTC1a7jPF
+	jlEL4SYFq3QhoMwZ7dwpA1V1mtHiMF956qOqJLE9QNOIC/Hox5ubzsINB+VhBbne7E3QzeRTKsc8k
+	bHHyVSABVZmFWAfGqX1ZGBc77jWka0vIORwlG++iXE5xKBSbgVEAy3EPUb/1hSczqS5HWQdd7fd2p
+	mYiQsY9g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIi1-0000000CHbe-10be;
-	Wed, 09 Dec 2026 14:31:53 +0000
-Received: from fout-b4-smtp.messagingengine.com ([202.12.124.147])
+	id 1xbIl9-0000000CIID-0nln;
+	Wed, 09 Dec 2026 14:35:07 +0000
+Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIhx-0000000CHat-3YqW
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 14:31:51 +0000
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.stl.internal (Postfix) with ESMTP id B79171D0023D
-	for <linux-arm-kernel@lists.infradead.org>; Wed,  9 Dec 2026 09:31:45 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Wed, 09 Dec 2026 09:31:45 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796826696;
-	 x=1796913096; bh=lklEos6QYzM0STNG8o6ZOflSTnZNH7sq0wN6acG44eY=; b=
-	CY6+pOpOY3+Zp67UCoiGOxVQ0Px+KkJDVFJ6zgfOa5+GNkdqFpRGQftrN+e+2c1s
-	ywjese+4jayF7Zw6o3I0JDvtibxvkSJjdisB68JLagh26AxhuC4qEskNqBNNGgeF
-	/bgQ29ndBiO9m4AvCCIt/Mtmj9lmbfrySTKjc2MB6cLAvxCQmw47ezRcyWj4wkvx
-	z+AiwV6LXwcZ3AOvib2g7wrns+vUIHogAZUko2Ook5EJLXyipmZOON5G8epQAuKE
-	hCTMCQnIIaS35vWfbEjJGwEdGUmnsS+ntIC+FTzlAUe+0f75nOuHPyfbn52vQYJP
-	20DWXAEWqXf8pXAv6Ll4WQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796826696; x=
-	1796913096; bh=lklEos6QYzM0STNG8o6ZOflSTnZNH7sq0wN6acG44eY=; b=S
-	BTPMXUFZ2b3r1PycdkwqRa1NNfIZyxz1Cys5PsCLv/87et51xFfk0NBOnwn8VHnQ
-	vFT3jYn9wD5lb4+koKxITw9/b6EFGdbqk8pgfX9tHVboznpHCnJB/h2+WkDcHRf9
-	ALgR1IL5Em2+aFNU1vJVcic+5ZpM0/Lp8PC30QxCioAAQzKorJhX87NtmIyFdGdw
-	ATE35sE8V4xQ4rbnmz8QTr4Wu5IvQZ41TBC0DUYHGCzS1o/ixI6hYzgiQHttdyrk
-	5+yiliWedDkcAHCtfD7EU5usiM7vnYD/Ln5iziNfsFWnrciB5TlP5Ye69zPz30E1
-	dURg8S/RWPL8/+X9izgKA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796826696; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm3:rsa-sha256:r0M2sNMMVjMiCPzrJS8lBa31o6dRyAvCQfdj0Hr83xhKFn2
-	QkO/yn1od3nROenait55qLsi2yOs4Np5oZkjt0BghucjUdMobPmGJj3Pw5AOgSmu
-	dxwYzZTk4TzFPoLCPBz+vBswgzrCRORENm5NYAWpZqtAVO5SrJZhN9wGRTkXHelv
-	b6LWbj4+od59+uTt3X8IXFdOP1QtJhs6PEV7+mdzmdc8gY2yUaqzwAdqdL2xT9of
-	e/A9NbY+RKljoKhyFE8bhA5WhkkwlS4s+lhbmVc3ChPNVv2YDA9hSys+3nWaLK7y
-	+nhtZzjQP/q1w3r0BqaGzmBHUFvIpcZyJhdKOcg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Cq8PWWRGj9k8x5OdxW6Lyu0/TnLHIDrGpkjTcRWhCVY=:Rx8im1J/t4G6A4uTvTU8QQd8bD8FQx/fNHWl7MyIBJU=;
-X-ME-Sender: <xms:PWYZa7l7CkoUzBMB-4XscUsTlXjCQMtcODuR1RHRqzlgPlqseERwhA>
-    <xme:PWYZa5q3uUmqfgVJ1FSuKxNVOgY_1vQIKuAui_xi7QJ8JEQygEM9EXtmJ3dJwrek7
-    xuv10E9oORR28SEP78oA06_4TU237mSn2P5qJThUqRWOWVgFize47SQ>
-X-ME-Proxy-Cause: dmFkZTGK6jW91jPWwyUS8Kinb1FAGeAraZprUcd5ZOr8k1SdvT4YoZu6DVOBKN71k+zE8q
-    w4O+YHspWAK+HMqrd3ywdqHPd2tRUfCIImrfJouNo66mUV/OzghfWvrjbeSors/KZuSy7t
-    InPjGYrUWvLgEGIb0oLlRadMRSlPkf/B5GBleWegt2KZImJDHnQLrBAkqd9VU4hk2yIPRb
-    h0sTQepoxgh0MA9NhvG2a358rKN9jQsaaQo9GFukrK8ct24K/g8h2qkT/g/wEBEtsTNnMZ
-    34CDWkk+DkTl9RXBGKrSjUJJiGSGb6Fz5SAv2CumLcX//58HQexGDxeVnPrR2ApGA9nTSR
-    Brdn39Z3bgAPiC+Yg4zoTqGGM1P4f0vyBWOO2SWq/yg2KLbwbD1Hr836OlipzjKqdlX6Br
-    RKVF0yNexVe+i08GspJIg5q15OAQkj9r0tQa/acghfjdUClmm8y8F8QsiAYrnUkTP3ZiQV
-    VvxUPYSKm5PPFkP9ZovnoeqL6ClmGq4dR7okonxyZAfbdh/dL5djFWC3xi4BZ9NvfbaRpo
-    OLWCt09A4Oh3KAqmn4c+o1aFmhq17jSMn/aXxRvsMVrCq0MM0EPUlhLWHEgXjuLYpfmLsU
-    8LPYTIDLZRWwPFOzebFnFXyOHnT/cCBwMY9lfFPLTkv4TyD4idZl4ISiGlbw
-X-ME-Proxy: <xmx:QWYZa1VYOOmlpiXPN46KeoWvbQWK0M157TOK-BDsn0a4VNSO7vhTxg>
-    <xmx:QWYZawGicbvadyt1H3Vea_cXLvAsWdHDo5bUrat6d76Tjm6pVvokGQ>
-    <xmx:QWYZa-V9AGSujX-XoTTMvs1pTYUPfn1dpXNUXcQof2ZFeQMZ75kk_A>
-    <xmx:QWYZa7Af2sUSeBC8zx2bNAN-D27iCWypC1kdNZW0H_qAK0R8SykmGA>
-    <xmx:SGYZawCmZzTMxcGEfeetXV8Sy_U8PAUbCdb2yBzFnSN0fZ8-4TP7rXYo>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 9A23932A009C; Wed,  9 Dec 2026 09:31:25 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	id 1xbIl7-0000000CIFk-0GFU;
+	Wed, 09 Dec 2026 14:35:06 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=ndBJMfOw3nk1puV0BIgNHGANXtUY+sGLx4QJy4P3BHE=; b=czsjyhj1sWPMvxvQiMabx37Ais
+	JvH3zDBu3qA/cRhtlyeqq1k8243oKFNCuXNpXcFTx368su6gGhJugYYMUO92lO5XxA1DkRAS1SBhg
+	OubO9grTzzUui3mD/L0bE9K/nS8WYVJpgiJpqpyN7x5rtYzJ1l2kW+qFAyI1axaOL9ksBUxXQhdMR
+	sFXDP7eNbk+2kjM/n1n4JTru7U2S8LzY8EdVdTSp3TnQZ69QePMmbhKRucDlu8/fNblRiyJLJdDr7
+	GJnVX5EbT2Onqh2Gwcy9+q7/zCoI5qusmqbPp2Qyt/0osbFoONgBY6xRQHy69UxS/uTNZBCJlHvQk
+	Ybt7OIhg==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Alexey Charkov <alchark@gmail.com>,
+ Viktor Oreshkin <imselfish@stek29.rocks>, joachim.eastwood@gmail.com
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org,
+ Joachim Eastwood <joachim.eastwood@gmail.com>
+Subject: Re: [PATCH v3 1/2] arm64: dts: rockchip: fix hdmi ddc on rk3588-h96-max-v58
+Date: Wed, 09 Dec 2026 15:34:56 +0100
+Message-ID: <pog4hyl6QQitKUftOCKfUw@sntech.de>
+In-Reply-To: <20261207-dw-hdmi-qp-bridge_attach-v3-1-088dda295def@gmail.com>
+References: <20261207-dw-hdmi-qp-bridge_attach-v3-0-088dda295def@gmail.com>
+ <20261207-dw-hdmi-qp-bridge_attach-v3-1-088dda295def@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: Ai0TAaHjllh7
-Date: Wed, 09 Dec 2026 15:28:53 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Ethan Nelson-Moore" <enelsonmoore@gmail.com>, soc@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- "Russell King" <rmk+kernel@armlinux.org.uk>,
- "Vladimir Zapolskiy" <vz@mleia.com>, "Aaro Koskinen" <aaro.koskinen@iki.fi>,
- "Andreas Kemnade" <andreas@kemnade.info>,
- "Kevin Hilman" <khilman@baylibre.com>, "Roger Quadros" <rogerq@kernel.org>,
- "Tony Lindgren" <tony@atomide.com>, "Andrew Lunn" <andrew@lunn.ch>,
- "Sebastian Hesselbarth" <sebastian.hesselbarth@gmail.com>,
- "Gregory Clement" <gregory.clement@bootlin.com>,
- "Maxime Coquelin" <mcoquelin.stm32@gmail.com>,
- "Alexandre Torgue" <alexandre.torgue@foss.st.com>,
- "Frank Li" <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>,
- "Daniel Mack" <daniel@zonque.org>,
- "Haojian Zhuang" <haojian.zhuang@gmail.com>,
- "Robert Jarzmik" <robert.jarzmik@free.fr>
-Message-Id: <d071a834-353b-4552-bbeb-19bf4ffae3d1@app.fastmail.com>
-In-Reply-To: <bc0047b7-b1ea-47a0-b73c-2e7302952189@gmail.com>
-References: <7d052ff3-6d0a-47ff-a1cb-b7864ad2c248@app.fastmail.com>
- <6e65b544-ac64-42b4-a204-8bb2ea0008a7@gmail.com>
- <bc0047b7-b1ea-47a0-b73c-2e7302952189@gmail.com>
-Subject: Re: [GIT PULL] soc: deprecated platform removal for 7.5
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_063150_274966_27AFA62C 
-X-CRM114-Status: GOOD (  24.86  )
+X-CRM114-CacheID: sfid-20261209_063505_391735_8D8E02B0 
+X-CRM114-Status: GOOD (  14.17  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -140,65 +68,69 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 6, 2026, at 01:04, Ethan Nelson-Moore wrote:
-> On 12/5/26 15:48, Ethan Nelson-Moore wrote:
->>> Link: [2] https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git/ 
->>> log/?h=board-remove-7.4
->
-> I noticed that this patch set removes mach-rpc and the Risc PC drivers. 
-> I submitted patches to the ARM patch tracker several months ago to start 
-> cleaning up mach-rpc and removing special cases for it, but I have not 
-> received any acknowledgement of them, and they are all still listed as 
-> incoming. They can be seen at [1].
->
-> I also have other related patches that I have not yet submitted because 
-> I don't want to submit even more patches until the ones I have already 
-> submitted are handled. Crucially, they include a change to detect GCC 
-> support for -march=armv3m instead of checking the GCC version, which is 
-> necessary to build the kernel with my lightly patched version of GCC 16 
-> which restores ARMv3M support [2].
+Am Montag, 7. Dezember 2026, 22:57:15 Mitteleurop=C3=A4ische Normalzeit sch=
+rieb Joachim Eastwood via B4 Relay:
+> From: Joachim Eastwood <joachim.eastwood@gmail.com>
+>=20
+> Fix HDMI EDID reading by enabling pull-ups on DDC SCL and SDA pins. With
+> pull-ups enabled reading EDID works fine on two tested TVs. Exactly why
+> this is necessary for this board is not known. But there must be some
+> kinda design flaw.
+>=20
+> Fixes: b53864811b35 ("arm64: dts: rockchip: Add H96 Max V58 TV Box based =
+on RK3588 SoC")
+> Suggested-by: Viktor Oreshkin <imselfish@stek29.rocks>
+> Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
+> ---
+>  arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+>=20
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts b/arch/a=
+rm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
+> index e869f7ecf93ce..8833d04480da5 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
+> +++ b/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
+> @@ -348,6 +348,14 @@ hdmi {
+>  		hdmi0_tx_on_h: hdmi0-tx-on-h {
+>  			rockchip,pins =3D <4 RK_PB1 RK_FUNC_GPIO &pcfg_pull_none>;
+>  		};
+> +
+> +		hdmim0_tx0_scl: hdmim0-tx0-scl {
+> +			rockchip,pins =3D <4 RK_PB7 5 &pcfg_pull_up_drv_level_5>;
+> +		};
+> +
+> +		hdmim0_tx0_sda: hdmim0-tx0-sda {
+> +			rockchip,pins =3D <4 RK_PC0 5 &pcfg_pull_up_drv_level_1>;
+> +		};
 
-Hi Ethan,
+hmm, not sure if that won't cause problems down the road. With this change,
+the board has two definitions here and in rk3588-base-pinctrl.dtsi .
 
-I moved the riscpc patches to the end of my series when you sent your
-patches originally, with the plan to upstream the other patches first
-before restarting the discussion on riscpc.
+And if for whatever reason the node-name in the pinctrl.dtsi changes, all
+hell breaks looks ;-) .
 
-I personally don't think there is any point in keeping riscpc alive
-when gcc-8 drops out of the list of supported toolchains even if
-you have a patched gcc-16, as those patches are unlikely to get
-upstreamed. The lack of atomic stores to 16-bit integers breaks
-assumptions that both kernel and userspace depend on these days,
-which is also the main reason we don't support Alpha EV5 or
-earlier any more.
+So I'd think the pinctrl override should do it via
 
-Paul McKenney was particularly keen on phasing out riscpc from
-the kernel in order to get to a more consistent memory model that
-applies to all CPUs and have the ability to rely on 16-bit atomic
-stores in architecture-independent code. The SCSI maintainers
-in turn want to drop the acorn specific drivers because these
-keep getting in the way of treewide cleanups.
+&hdmim0_tx0_scl {
+	rockchip,pins =3D <4 RK_PB7 5 &pcfg_pull_up_drv_level_5>;
+};
 
-I was also hoping we could remove riscpc along with sa1100 and
-footbridge because that frees up a number of features that are
-only used by either the CPU or the platforms (OABI, nwfpe, ISA
-DMA, Acorn SCSI/network drivers -- the total is 30k lines of code).
-If you actually use yours, I'm happy to wait with sending
-my removal patches until the next gcc update forces it out.
+&hdmim0_tx0_sda {
+	rockchip,pins =3D <4 RK_PC0 5 &pcfg_pull_up_drv_level_1>;
+};
 
-Maciej Rozycki maintains a couple of out-of-tree patches [1]
-for kernel and toolchain to kind-of make it work anyway on pre-BWX
-Alphas, and you can probably use that approach to give your
-riscpc a few more years after it is gone from the kernel.
+to prevent any such conflicts.
 
-      Arnd
 
-[1] https://alphalinux.org/wiki/documentation:porting:byte_word_access
+Heiko
+
+
 
