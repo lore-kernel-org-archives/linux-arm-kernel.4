@@ -2,100 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21026606A338
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 14:20:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5828606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 14:22:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HySWxvD5;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0NgNHm8Q
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PpX3GOdI;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=U7qMpEgf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=FQuVevpfidxdhAlAg4lbzR4N4D1oOfkZiFMZqErNvm0=; b=HySWxvD5rXGJ3D
-	NQj11+jdsansltJ57pHMofbWUu0JnYob/WHtRN/FxWqOnLHmCVxw6M2BXiTcw+BMYchkoTTSz5/Q6
-	JEYLD3M6afX3GgNvjT91HKmXt0F447hiHq0fg6/gyt3A8TSBC//GDITxgV3Mu8qe0MPdRXfDCLmgK
-	VMJqe8HyC8W4K/LFkI/jsYmRGSr3zfUSPWpfpHWaIwCO1Jb0vS2XckWHW8ypYEgMKntXoZmI2Hgjs
-	Uz/An+r3Qr/gu19Nqq2b5TJeTnnVhMPyord0hcR52xdyfrdCycjeaDM/YYI+FqZMH79dOltqGJz7g
-	PJpbu1AmXgZTp/jPkEpQ==;
+	List-Owner; bh=8DBQdJdLNRh21nEZziVYg31iHD6OGSzZOUZq/N6+EXA=; b=PpX3GOdIOxnvPw
+	6c563Bh+Xl2oWZh7UukxPft/rG82BbrhfneQDmKQawZhNA7I8ICEAcRhFRYL0p/WNN2dpH7ftmEtJ
+	KAfWtV8WKZISJnCP2e+JMAp+f9IUaMixUQNw71TyHrMeJefEXXbgsHReyyu3pGRcEP/8h/Q3ooa9V
+	duc7JW62NMlEOYI0UxYzazsMjydXbj9LYDUV+UtmWxSjiyHwh5Yc/jZHOF0bP/bo0jTe6+d0FufqT
+	55t6HVjb9MBR3/iyV39LyBudOdKF/KnRiaiOIwfVaNXeMTwre9j+Pb7dGq7phLEcAg/uYtFXjDPXM
+	FONmglg3DJDAHZpnmXtg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIXC-0000000CF53-3wwN;
-	Wed, 09 Dec 2026 14:20:42 +0000
-Received: from mail-pj1-x102f.google.com ([2607:f8b0:4864:20::102f])
+	id 1xbIYp-0000000CFpE-2l0q;
+	Wed, 09 Dec 2026 14:22:23 +0000
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIX7-0000000CEz4-3Wx2
+	id 1xbIYm-0000000CFnx-2TTi
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 14:20:41 +0000
-Received: by mail-pj1-x102f.google.com with SMTP id 98e67ed59e1d1-3b5489c6b26so554798a91.2
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 06:20:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796826037; x=1797430837; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FQuVevpfidxdhAlAg4lbzR4N4D1oOfkZiFMZqErNvm0=;
-        b=0NgNHm8Qn+k5Z+8QRIX6oJlqdbQUjVfTACjAoLoRcZ9gN65FEr7PGElJLtYGbKMjt1
-         MTlr+NZaVb8EBxGxBiIfDY7HctdS18AuXCXJtQy2yhouTOAutl4vH/Tc5nSfmAnlVCqL
-         4e2apI5RThAUJ1q4C0orJt5D24C2J4w+HH0mcQ6T3oNlDUpKYdACt6VaK/3adUJMJDCr
-         ZP5eGdqP+kGTCZBsWmyctnPF/Trfa1aC/7fE3BThsvcsfIpZ9OzOKJ9vtnBsC7e6MxT+
-         +UZ4MJZe2fEM4dQqq/rvWQfhWO0cOcakCQs/HmL3YeuQQbXZj32YCtj3Kdz1gVCiU+tW
-         cLAg==
+	Wed, 09 Dec 2026 14:22:22 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796826138;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8DBQdJdLNRh21nEZziVYg31iHD6OGSzZOUZq/N6+EXA=;
+	b=U7qMpEgf3MMUsmWcpTyQIfX5iO2iFXn2hkCRuajNjWqpc3rgs5t/TdLP68jpIjfF0/ho7p
+	r6GiQmhs5Zwe6A4v0VALOj8ISiDbuqRiT57wVRWrzxNSN1KbN4+lyGYnyAxl/XcQtaHBQX
+	ahsz43CvoStk8YsWFIugFT0UN//hGVM=
+X-MC-Rep: binary re single
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-563-izFHHGMlP2GxlxOGa1ksPA-1; Wed, 9 Dec 2026 14:22:16 +0000
+X-MC-Unique: izFHHGMlP2GxlxOGa1ksPA-1
+X-Mimecast-MFC-AGG-ID: izFHHGMlP2GxlxOGa1ksPA_1796826135
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a35db2d6b3so8078315e9.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 06:22:16 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796826037; x=1797430837;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FQuVevpfidxdhAlAg4lbzR4N4D1oOfkZiFMZqErNvm0=;
-        b=NnvCLJEGtJ7z7IKWzaC4Cc+nBCIorfshThZSgu1y5LudhWm3kwx7UPnV43EPjrV1i2
-         z806SzXlL2Mf9aXs1PUSN68LPlljgMNj7ctcIN8qfPYZoajAhka3h0WaWkzMX3f05BTS
-         veXRhLfI3dIn7w8jf70RZqwOeC1QyOUT5yqoDKBp/OWszInCFul/0AK60KgL3eKuhqTB
-         Z7BnlVts+A4XDfwy/JUe+pvV0uOOi6JslDFIfN0xHhHnBkEWVTmrBbvT61AO1HAdNKpT
-         xaf6DdsErmcHA3w0jXuh4Swy0qMJyRsOLS9Rt+L+gLHoSchEhZjQz6bx2UUCMTECaLDZ
-         RwRg==
-X-Forwarded-Encrypted: i=1; AL+hErEblQpYrRYmON4ceJJsiDprv1PC6Ke3MVHrJwEVLiRmoh4w5I4/vE7TOB96zH+qpkAyUJVzVZnjMl1gDPRdSYvi@lists.infradead.org
-X-Gm-Message-State: AB4q+uEr0/Bwt/DIfokpnpu/TEkey8UO8JlzJmssq79eUocRBxuDO5eq
-	tNr1EjIVBoUd7ou3dOdGW4t7OabsGK82dKExvJf08q3NTiwZLrK5a9GT
-X-Gm-Gg: AZFdTZddtWO+/witGWReccdnxcuqp8neKuo1NiXyUs8LTC3ho+CcNdvrmUWXDMj1Ua9
-	WrD8C33IHJkPmaNgNtHNrVlc013IgKbl8bwW4Bj4fWphmLuvFyKh/EUBtZCPm9Ru/cW+uHibsLU
-	zFd30OQHZMREI+IsRs1WbC9/Ofzuw8sxtU1ZWSw5ScW8oPXMvQJquRaQOb7WTSWulGQ86j9++WJ
-	918qAX5nBROn7inZJcM+8X00uXfH0H/H6oxlCQtDBS4sd5v1jQuf4eW1lf/0Jn84nvG1aDivsUp
-	agG/yRAqeff5TD4XcGgbnU1Xoi1JyELQ4CFN2KXVJ9onWJk3wBmcBbbp+btCJXSJff4VJ934YVw
-	qeV5AijgIu+3Ih8NHlOzwCudcXeOtbu0jJ483tuyV6IctaW/ldK2lOfVw0aBEV8fBxh1eMeu8rS
-	JBEjhQm2pY0lDY8J3wAv/yCgbnyTdQ0SsbAisg/6EKgH5BDFOxKZVvFYAg0To6Y1s+3NSH3ceJu
-	HohAXJGYPF9mPTQpIr8ZEaZiB6gPVhkwbGx/j5zprUUP2wZKXHfs45BDTSZ8r0WWqXwTdSjz57Z
-	dFJcEMA35+HZvmR4hV4+af2e66rzcUJFrzdZgAo7VNU8B++1U0lDH6vHWpQOan8baZxhN3d+qxE
-	K5GNrMlv2FeAUxw==
-X-Received: by 2002:a17:90b:1f8b:b0:3ae:a531:4e73 with SMTP id 98e67ed59e1d1-3b86f0efc93mr3278371a91.7.1796826036994;
-        Wed, 09 Dec 2026 06:20:36 -0800 (PST)
-Received: from arch.localdomain (ec2-95-41-72-88.ap-east-1.compute.amazonaws.com. [95.41.72.88])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b884cbb83dsm2353790a91.13.2026.12.09.06.20.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:20:36 -0800 (PST)
-From: Jun Yan <jerrysteve1101@gmail.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>
-Cc: devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Jun Yan <jerrysteve1101@gmail.com>
-Subject: [PATCH v4 3/3] arm64: dts: rockchip: rk3328: Add Meibeike BeikeYun P1
-Date: Wed,  9 Dec 2026 22:20:15 +0800
-Message-ID: <20261209142015.722249-4-jerrysteve1101@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209142015.722249-1-jerrysteve1101@gmail.com>
-References: <20261209142015.722249-1-jerrysteve1101@gmail.com>
+        d=1e100.net; s=20260707; t=1796826135; x=1797430935;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8DBQdJdLNRh21nEZziVYg31iHD6OGSzZOUZq/N6+EXA=;
+        b=qs2BCkXfDE0Rv2Lgh7eG11wJO3mbiseR132ye+Cg9XHcwIwIY95DgTszr5zHsIUPit
+         BmxRhuDSi0xCW87aflTrX6abUOP7bew8O6UZq5vIBeMoXgQhxRQo0TImulx4sfLv0WeJ
+         Vs+CqKTmzbjW54LSNVJtBJ3IPwUyMl3V8uY7uM06bqJu3+gF7Iiu3jdDdTwSCravkF2M
+         gF9e0nP2FSCkUYFGk+TXIgd1+f3ixNGa4rOeH6lJWyqb378l6ceaqEdU2/d7z+ocw38q
+         /9BkU6yu37OFlSfRbMllfkdmK0G0zBRpXWKa2A3nILg4b/KW4aW/Yy2NbbEeJGBBSyLn
+         RBRw==
+X-Forwarded-Encrypted: i=1; AL+hErHxvH5JirrU4csLa3GbMLKaGLB7/uORQZte3wQ78JkdaD2gfhrSpi4+NyYGp1Ce78GFSmAX4B9yjwlGgfWshn0C@lists.infradead.org
+X-Gm-Message-State: APuU4Z8g+xLOMrQ7Y96Tt4JXO2KKOYMGkCOUiRodiozeT5IYzZC3vUpl
+	zGufjgW/XAZ0WrJ05zaADTZI67HCMXFIXNlVyiTUADImW2OtRnqIkuwk/pAg7/4tAJgRA6lZFhj
+	EwPoevXKZ6y2rv4c/IJmJUSjhIqkcdgLCFZyHSOCKv6uu21SwOLGU9vckh6j5yip72/TTdNcY+K
+	gz
+X-Gm-Gg: AZFdTZdi/wnGCU4n/ICsQUkQR+OlYh1hehWVdrVt5jGHob/uiUAUcrurYQ4//zZtN7Y
+	YQO6UQTJ+sGZAst5e4g2N8HUbV3eMd5U8z2c5vx5GRpMVR5nzT0J4HhfmaoSJelhE919VlBPB/m
+	ZmcdmObOfHhCswaCwzrVm+pFF+UVlqRQBxnyVw/gBdVQ+H6H6/zlrQVmHyPvObjLzKYHmL9ih14
+	RrRKCdixLtwB4oJsvCEtonbpm61IaGLhrmBQIBRNSMxWJYcRUYu0az9+KLj86I6anFF4nPmadsK
+	ie88mxWAxEAZpYQ6DSOFsScErUrkagwrj869V8F/LId6QLmhwG4+ogM5ElJTLMESiHPqqbljEx2
+	FtwMh59kBqFXFns6aYMTi12I3mINB/C2JALAN9syTdzsiPKK9jsopjeLXiLGSv1jX1YMPHj5oZk
+	XFmuriDDkoR0GF0ntzYyjbedyd4hqoKH49wykkpmA3b1Q=
+X-Received: by 2002:a05:600c:3e14:b0:4bb:be79:27 with SMTP id 5b1f17b1804b1-4bc0ed28b63mr53661935e9.29.1796826135499;
+        Wed, 09 Dec 2026 06:22:15 -0800 (PST)
+X-Received: by 2002:a05:600c:3e14:b0:4bb:be79:27 with SMTP id 5b1f17b1804b1-4bc0ed28b63mr53661475e9.29.1796826135099;
+        Wed, 09 Dec 2026 06:22:15 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11d3ee92sm42233675e9.1.2026.12.09.06.22.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 06:22:14 -0800 (PST)
+Message-ID: <9e9fb1b2-0b0b-4c06-93ab-5acc2a26dbfa@redhat.com>
+Date: Wed, 9 Dec 2026 15:22:13 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v3] net: sparx5/lan969x: remove MDB entries on last
+ bridge leave
+To: Daniel Machon <daniel.machon@microchip.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>,
+ Steen Hegelund <Steen.Hegelund@microchip.com>, UNGLinuxDriver@microchip.com,
+ Casper Andersson <casper.casan@gmail.com>
+Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Haoxiang Li <haoxiang_li2024@163.com>
+References: <20261203-sparx5-mdb-bridge-leave-v3-1-835c752ef628@microchip.com>
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261203-sparx5-mdb-bridge-leave-v3-1-835c752ef628@microchip.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: or2ZW7GFnOsAjC5y_dQ0TkfHOOztWO20G4-AVdnuF0o_1796826135
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_062038_367860_23BB4069 
-X-CRM114-Status: GOOD (  18.28  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261209_062220_715927_D00E0475 
+X-CRM114-Status: GOOD (  19.19  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,316 +118,59 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a device tree for the BeikeYun P1, an RK3328 based set-top box from
-Meibeike.
+On 12/3/26 15:11, Daniel Machon wrote:
+> sparx5_port_bridge_leave() clears hw_bridge_dev when the last port
+> leaves the bridge. The bridge deletes the permanent MDB entries of a
+> port only after the port has left it, in br_multicast_del_port(), and
+> the deletes reach the driver from the switchdev deferred work.
+> 
+> Before this patch, sparx5_handle_port_mdb_del() then calls
+> br_vlan_enabled() on the NULL hw_bridge_dev, so deleting a bridge with a
+> permanent MDB entry on one of its ports crashes the kernel:
+> 
+>   Unable to handle kernel NULL pointer dereference at virtual address 0000000000000c10
+>   Workqueue: events switchdev_deferred_process_work
+>   pc : br_vlan_enabled+0x0/0xc
+> 
+> Remove all MDB entries when the last port leaves the bridge, before
+> hw_bridge_dev is cleared, and ignore MDB adds and deletes while no
+> bridge is offloaded. Disable the CPU copy of a host group before its
+> PGID is freed, as sparx5_pgid_alloc_mcast() does not reset it for the
+> next group.
+> 
+> The flush also removes the host groups, which the bridge keeps. Have the
+> bridge replay its MDB when a port joins, so they are offloaded again,
+> and ignore replayed objects of other ports. Flush again if the first
+> port fails to join, as the bridge does not undo a partial replay. As
+> the replay calls the blocking notifier block directly, set it up before
+> a port can join.
+> 
+> Found by an internal test. Reproduced on a lan9698 EV board by deleting
+> a bridge with a permanent group on a single port:
+> 
+>    ip link add br0 type bridge
+>    ip link set <port> master br0
+>    ip link set br0 up
+>    ip link set <port> up
+>    bridge mdb add dev br0 port <port> grp 239.1.1.1 permanent
+>    ip link del br0
+> 
+> Fixes: 3bacfccdcb2d ("net: sparx5: Add mdb handlers")
+> Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
+> ---
+> This is fine to take through net-next instead, if preferred.
 
-The device tree is based on unifreq's out-of-tree Linux v6.18 device
-tree:
+It's preferred :) Reason for such choice: broken from day-1, very
+late in the cycle, reasonably rare corner-case, relatively invasive
+patch.
 
-https://github.com/unifreq/linux-6.18.y/blob/main/arch/arm64/boot/dts/rockchip/rk3328-beikeyun-1296mhz.dts
-
-It has been reworked to follow the mainline bindings and conventions.
-
-Hardware description:
-
-- SoC: RK3328 (no PMIC)
-- RAM: 1G DDR3L
-- Storage: 8G eMMC
-- Gigabit Ethernet port
-- HDMI port
-- USB 3.0 via a GL3520 4-port USB hub
-- USB 2.0 OTG
-- Two GPIO LEDs
-
-Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
----
- arch/arm64/boot/dts/rockchip/Makefile         |   1 +
- .../boot/dts/rockchip/rk3328-beikeyun-p1.dts  | 258 ++++++++++++++++++
- 2 files changed, 259 insertions(+)
- create mode 100644 arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts
-
-diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/rockchip/Makefile
-index 9cbe2730e116..346700d2ff9d 100644
---- a/arch/arm64/boot/dts/rockchip/Makefile
-+++ b/arch/arm64/boot/dts/rockchip/Makefile
-@@ -28,6 +28,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3326-odroid-go2.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3326-odroid-go2-v11.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3326-odroid-go3.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3328-a1.dtb
-+dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3328-beikeyun-p1.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3328-evb.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3328-nanopi-r2c.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3328-nanopi-r2c-plus.dtb
-diff --git a/arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts b/arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts
-new file mode 100644
-index 000000000000..e047be8ee8af
---- /dev/null
-+++ b/arch/arm64/boot/dts/rockchip/rk3328-beikeyun-p1.dts
-@@ -0,0 +1,258 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+// Copyright (C) 2026 unifreq
-+// Copyright (C) 2026 Jun Yan <jerrysteve1101@gmail.com>
-+
-+/dts-v1/;
-+
-+#include <dt-bindings/leds/common.h>
-+#include "rk3328.dtsi"
-+
-+/ {
-+	model = "BeikeYun P1";
-+	compatible = "meibeike,beikeyun-p1", "rockchip,rk3328";
-+
-+	aliases {
-+		ethernet0 = &gmac2io;
-+		mmc0 = &emmc;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial2:1500000n8";
-+	};
-+
-+	gmac_clkin: clock-125m {
-+		compatible = "fixed-clock";
-+		clock-frequency = <125000000>;
-+		clock-output-names = "gmac_clkin";
-+		#clock-cells = <0>;
-+	};
-+
-+	leds {
-+		compatible = "gpio-leds";
-+
-+		led-0 {
-+			color = <LED_COLOR_ID_RED>;
-+			function = LED_FUNCTION_DISK_ACTIVITY;
-+			gpios = <&gpio2 RK_PD2 GPIO_ACTIVE_HIGH>;
-+			linux,default-trigger = "mmc0";
-+		};
-+
-+		led-1 {
-+			color = <LED_COLOR_ID_WHITE>;
-+			function = LED_FUNCTION_STATUS;
-+			gpios = <&gpio2 RK_PC7 GPIO_ACTIVE_HIGH>;
-+			default-state = "on";
-+		};
-+	};
-+
-+	vcc_sys_12v: regulator-12v {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_sys_12v";
-+		regulator-min-microvolt = <12000000>;
-+		regulator-max-microvolt = <12000000>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	vcc_sys_5v: regulator-5v {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_sys_5v";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		vin-supply = <&vcc_sys_12v>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	vccio_1v8: regulator-1v8 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vccio_1v8";
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		vin-supply = <&vcc_sys_5v>;
-+		regulator-always-on;
-+	};
-+
-+	vccio_3v3: regulator-3v3 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vccio_3v3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		vin-supply = <&vcc_sys_5v>;
-+		regulator-always-on;
-+	};
-+
-+	vdd_arm: regulator-vdd-arm {
-+		compatible = "pwm-regulator";
-+		pwms = <&pwm0 0 5000 1>;
-+		regulator-name = "vcc_arm";
-+		regulator-min-microvolt = <950000>;
-+		regulator-max-microvolt = <1400000>;
-+		regulator-settling-time-up-us = <250>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	vdd_logic: regulator-vdd-logic {
-+		compatible = "pwm-regulator";
-+		pwms = <&pwm1 0 5000 1>;
-+		regulator-name = "vcc_log";
-+		regulator-min-microvolt = <900000>;
-+		regulator-max-microvolt = <1300000>;
-+		regulator-settling-time-up-us = <250>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+};
-+
-+&cpu0 {
-+	cpu-supply = <&vdd_arm>;
-+};
-+
-+&cpu1 {
-+	cpu-supply = <&vdd_arm>;
-+};
-+
-+&cpu2 {
-+	cpu-supply = <&vdd_arm>;
-+};
-+
-+&cpu3 {
-+	cpu-supply = <&vdd_arm>;
-+};
-+
-+&emmc {
-+	bus-width = <8>;
-+	max-frequency = <150000000>;
-+	cap-mmc-highspeed;
-+	mmc-hs200-1_8v;
-+	non-removable;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&emmc_clk>, <&emmc_cmd>, <&emmc_bus8>;
-+	vmmc-supply = <&vccio_3v3>;
-+	vqmmc-supply = <&vccio_1v8>;
-+	status = "okay";
-+};
-+
-+&gmac2io {
-+	assigned-clocks = <&cru SCLK_MAC2IO>, <&cru SCLK_MAC2IO_EXT>;
-+	assigned-clock-parents = <&gmac_clkin>, <&gmac_clkin>;
-+	clock_in_out = "input";
-+	phy-handle = <&rtl8211f>;
-+	phy-supply = <&vccio_3v3>;
-+	/* TX and RX delays are applied by the MAC, see tx_delay/rx_delay. */
-+	phy-mode = "rgmii";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&rgmiim1_pins>;
-+	snps,aal;
-+	snps,pbl = <0x4>;
-+	tx_delay = <0x26>;
-+	rx_delay = <0x11>;
-+	status = "okay";
-+
-+	mdio {
-+		compatible = "snps,dwmac-mdio";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		rtl8211f: ethernet-phy@0 {
-+			compatible = "ethernet-phy-id001c.c916";
-+			reg = <0>;
-+			reset-assert-us = <30000>;
-+			reset-deassert-us = <50000>;
-+			reset-gpios = <&gpio2 RK_PC1 GPIO_ACTIVE_LOW>;
-+		};
-+	};
-+};
-+
-+&gpu {
-+	mali-supply = <&vdd_logic>;
-+};
-+
-+&hdmi {
-+	status = "okay";
-+};
-+
-+&hdmi_sound {
-+	status = "okay";
-+};
-+
-+&hdmiphy {
-+	status = "okay";
-+};
-+
-+&i2s0 {
-+	status = "okay";
-+};
-+
-+&io_domains {
-+	vccio1-supply = <&vccio_3v3>;
-+	vccio2-supply = <&vccio_1v8>;
-+	vccio3-supply = <&vccio_3v3>;
-+	vccio4-supply = <&vccio_1v8>;
-+	vccio5-supply = <&vccio_3v3>;
-+	vccio6-supply = <&vccio_3v3>;
-+	pmuio-supply = <&vccio_3v3>;
-+	status = "okay";
-+};
-+
-+&pwm0 {
-+	status = "okay";
-+};
-+
-+&pwm1 {
-+	status = "okay";
-+};
-+
-+&tsadc {
-+	rockchip,hw-tshut-mode = <0>;
-+	rockchip,hw-tshut-polarity = <0>;
-+	status = "okay";
-+};
-+
-+&uart2 {
-+	status = "okay";
-+};
-+
-+&u2phy {
-+	status = "okay";
-+};
-+
-+&u2phy_host {
-+	status = "okay";
-+};
-+
-+&u2phy_otg {
-+	status = "okay";
-+};
-+
-+/*
-+ * The OTG port is routed to through-holes on the board and is used
-+ * for factory firmware download, so keep it in peripheral mode.
-+ */
-+&usb20_otg {
-+	dr_mode = "peripheral";
-+	status = "okay";
-+};
-+
-+&usb_host0_ehci {
-+	status = "okay";
-+};
-+
-+&usb_host0_ohci {
-+	status = "okay";
-+};
-+
-+/* A Genesys Logic GL3520 4-port USB 3.0 hub is connected to this port. */
-+&usbdrd3 {
-+	dr_mode = "host";
-+	status = "okay";
-+};
-+
-+&vop {
-+	status = "okay";
-+};
-+
-+&vop_mmu {
-+	status = "okay";
-+};
+/P
 
