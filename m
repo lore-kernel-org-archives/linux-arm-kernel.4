@@ -2,85 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 250DF606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 20:56:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98955606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 20:58:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VB2QmebF;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=6/qUH6Vt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OPasH4Ty;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLGxO+Cn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4lhqCV5xivBDzIbGTmrdRAhTvczNojv9sI//qHGL/5A=; b=VB2QmebFiLTduv
-	hnVRsNuOFMywQoJhvDdSDkbh74+7smP1ht2W8ZOUEHL2MAyIc6YeWCGhp2r+bcQZX1pU+k71xU7ds
-	Q01/6BXUFrTFRcMobNRaDeghIRL4MLwlm74nP4XPllUtDm3Ac/6bfdE/HbLIGjX8g9ZW+vpnUcyqG
-	xgHN4OD9vJZ/xYvCpPtgHxGXEtpvxgZHAOC+MRcxNcEn0hkEcfuuIJOLOB0Fus4wlRWiNhuy62rJi
-	DqF8HtpREtXkJMjsz3pVYZUBm6xsUE2gloHAEVHSk+dzJ/Gpcb2KMbGOKjj9kMMN/6jpyS3e3l6uN
-	EjeRZ2KvSwBks29FUc8A==;
+	List-Owner; bh=ea5hH8eIe+tS0f9A8PuF9SyFNjkn/ptsue3QwAESiDs=; b=OPasH4TycfyDJ4
+	2cQIj0aUlrA7J27RCxv26dUkweZNzsyRnB0REyL6r0/PwApyqhGMmSurtUzTDWYLsar1NPKZ/JkBC
+	2fgjm4D8vKKK4m2zyreVuWN+5z2WTFhZDGkiW/m1PMIYnQg2QTerir8FlsmTOLE0xSVW5LENyf4K1
+	JauCgOKaoCz0d7InWZD3S67aXLKFAavLR2V+gwph0bemBJUKkQLp9F9DSS4HlQ7peZWFUeIcFmM3l
+	XJj7c8DQBIg4x3h2u69t5EjlZeNe2+AhF1BUXj91FJ05PAQI034EImjuiOlCUnvCavuOynEcWg8Ot
+	KpvFS+MvjoHgSY3TDwMw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbOhz-0000000DIaX-0JsF;
-	Wed, 09 Dec 2026 20:56:15 +0000
-Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
+	id 1xbOjq-0000000DJ8V-37QW;
+	Wed, 09 Dec 2026 20:58:10 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbOhr-0000000DIWG-1Zuh
+	id 1xbOjo-0000000DJ8B-3LFD
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 20:56:10 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=4lhqCV5xivBDzIbGTmrdRAhTvczNojv9sI//qHGL/5A=; t=1796849767; x=1798059367; 
-	b=6/qUH6Vtm8Ng4FDosOKoHvMdWRFQDb0s8tc7gqrvCIOLyfYYW9M8x8Evq+jljR/tZw5cJjAlKEq
-	rEkjNEeWFmyfgnXDGK/l6lIAWDxP+EMQfRdP4J/73WIxfM6QRqhDzlbEc6fu4e08Zr5Pu+jwAMqEI
-	76Y/BvaadgP2hj5zScU/FAVE+h0EtJBfX8l/dFEpovvKC20/6ML3G4T93RmParjaAf4UgX7oOeq4F
-	uUIIBszvdemJfGH2M2cJ76qH7cr1za5uRzcz2UtXCVZQWwhDaM2QFcMmGog0KO0UjUsXTMIS9tR84
-	bIKGEzAXOWIWezNrihbdb8S/M7mzM6RAjzvA==;
-From: Andreas Kemnade <andreas@kemnade.info>
-Date: Wed, 09 Dec 2026 21:53:51 +0100
-Subject: [PATCH v3 5/5] ARM: dts: imx: kobo-clarahd: Use 32K clock for the
- timer
+	Wed, 09 Dec 2026 20:58:08 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 06F9560D42;
+	Wed,  9 Dec 2026 20:58:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FAC01F0092B;
+	Wed,  9 Dec 2026 20:58:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796849887;
+	bh=ea5hH8eIe+tS0f9A8PuF9SyFNjkn/ptsue3QwAESiDs=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=KLGxO+Cnu/yKXDSesc5DaJTw7ENjE725Ku/22qN0wQXpuzHDjfWIBqBu7ux2dp/sA
+	 EqKWlQsvahIp2JVv/4bq7Y3x9fIX9Hw7nkpCTzPH51DqVG7vxNAG08fW0C2vLF7JBB
+	 aeKjLiEJ+VT5C5jMBU83IcRf2MM+5eMBUBV1FHz6Yr8V/7IcEnE6kRZCPmg8a33FDO
+	 zKTlSz8tEW0Vzda06YM85KynnBMocS2RunxciA2LXH15RrR3Am7pm8rrilNoKvIi8j
+	 aukb58MlxGP6OJC6SUf9zD+GNhl0aFtvBpK5rYmtr6FqMX7JgopU1fqQ1dTmeVMUZG
+	 d0bEFX+CeCfrg==
+From: Mark Brown <broonie@kernel.org>
+To: Lorenzo Bianconi <lorenzo@kernel.org>, Ray Liu <ray.liu@airoha.com>, 
+ John Crispin <john@phrozen.org>
+Cc: Christian Marangi <ansuelsmth@gmail.com>, lei.dong@airoha.com, 
+ Linqi.zhang@airoha.com, linux-arm-kernel@lists.infradead.org, 
+ linux-spi@vger.kernel.org, Rajeev.kumar@airoha.com, upstream@airoha.com, 
+ Weifeng.xu@airoha.com, zhengping.zhang@airoha.com
+In-Reply-To: <20261208172315.714522-1-john@phrozen.org>
+References: <20261208172315.714522-1-john@phrozen.org>
+Subject: Re: [PATCH] spi: airoha: rename the upper DMA address register
+Message-Id: <179683804985.65207.10356460134504876490.b4-ty@b4>
+Date: Wed, 09 Dec 2026 17:40:49 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-imx6-idlestop-v3-5-802ae284208c@kemnade.info>
-References: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
-In-Reply-To: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
-To: Russell King <linux@armlinux.org.uk>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Shawn Guo <shawn.guo@linaro.org>
-Cc: linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux@yoavmoshe.com, Andreas Kemnade <andreas@kemnade.info>
-X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=930; i=andreas@kemnade.info;
- h=from:subject:message-id; bh=ZCMkkcv7W15uH/C2go8d7KjpE8/v8VYZpa3j7zYurCI=;
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrGcA3ZQG0rg45sW/V3yukUd8NfathO1qx88WqO
- YqRicxnkNyJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxnANwAKCRCEYUX6QCjc
- 8bmJD/9KVeOQi8LBgWxov0H0lgpP0e9xnmmS4bwwmkeJImJQcamQbpAUHRkysp9yaVtN/9U5fjN
- PwO3kv2q8BgJuibtN+4riN/pgIK2jo4KO8rus6T8qbd5Zho1+C9vu/rUAblcewnCUlnJUQZFUmj
- Mry5ilpOlROjviDXNkd84zsr8otrudrVqA6g0+aImSbTaYiB6KF8QGPtZWzTJi9qzTpnDGeXXzt
- TF9huTDkHWEliYVsK0j1Hfl2n6oKxmkF19qx9PTjSrs5XXcIkHI2fJbRQnUcosQe4AVOLAHNRc8
- qKTPB92daSkXoToWoOG28XL5MFJHj0NP2x8jYuF9LUZh7KmSPHqfEG9WJC9azKbr9TvpN3ir2lC
- LdUTbEj8kHeTu7lfkp/3GnQYqLSnkkVI4XDTfPH4udEPydkt3r1lN9rQ1TOrCM/J3x3guWPeVZ3
- mKrTqcMX5DKXXebTGk0pPmKje1Y5f2cmW7s8fGEJ4tvOa9kTBiIPJ8clf6JrlEywOC4q0Xhe9FY
- MZAQy9glOMzWeP0zPtpUxcDqgNwfC968W2B/SA118kIYUzeOtHdRpEDD7phh/N55nC2U7jqmnJp
- VTZ4JAgKNeXpPlRtgJUn2FRlvEWufg3RhkvuaSLpzd+w7G8vm5EIr+ZHZHbA/02TcxE8XSLH40f
- kPT6PSxhZ03Sixg==
-X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
- fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_125607_429235_DB1E9EBA 
-X-CRM114-Status: UNSURE (   8.08  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1114; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Jgg4V/8iza3PkoK2N2qvc3+fkT4r3uTyfHt2mxv88is=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlD9xWX6oboueq/qzXUWLZrb6HLy8mHQr/3W0x43TrP
+ 4kplpdXd5SyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAiOjUMf0W6/S7Me3N5Li/X
+ l5LfyuU7DwkuqJCxYEwWecD8L+Wrbh7DH07Wt6tcbexz5avaFI/3ro5U3/XjQ3SrH9ulTuOwpMm
+ VLAA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,42 +78,43 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DATE_IN_PAST_03_06,
+	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-To avoid depending on PLL infrastructure for timekeeping, use 32K clock
-for the timer. Avoid changing the clock globally since other boards
-might not profit from a slower clock in the same way.
+On Tue, 08 Dec 2026 18:23:15 +0100, John Crispin wrote:
+> spi: airoha: rename the upper DMA address register
 
-Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
----
- arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clarahd.dts | 6 ++++++
- 1 file changed, 6 insertions(+)
+Applied to
 
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clarahd.dts b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clarahd.dts
-index 1000ee8b807aa..8baa58f914b85 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clarahd.dts
-+++ b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clarahd.dts
-@@ -46,6 +46,12 @@ &gpio_keys {
- 	pinctrl-0 = <&pinctrl_gpio_keys>;
- };
- 
-+&gpt1 {
-+	clock-names = "ipg", "32k";
-+	clocks = <&clks IMX6SLL_CLK_GPT_BUS>,
-+		 <&clks IMX6SLL_CLK_CKIL>;
-+};
-+
- &i2c1 {
- 	pinctrl-names = "default","sleep";
- 	pinctrl-0 = <&pinctrl_i2c1>;
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
--- 
-2.47.3
+Thanks!
+
+[1/1] spi: airoha: rename the upper DMA address register
+      https://git.kernel.org/broonie/spi/c/39b00ea6408b
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
 
