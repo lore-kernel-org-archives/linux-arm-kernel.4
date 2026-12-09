@@ -2,70 +2,124 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37FD2606A68A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 16:42:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA40606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 16:42:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IhxauAqw;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rcxB9abp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=llp8M52J;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=kZExQW88
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
+	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=zkXhQRAWFeUwrbYnnwHxqOclXfqJkhXo+72t5nXtmYo=; b=IhxauAqwvkFWCg
-	dk0BA3Drp8oEddJIjNvDyU7uLwlmPh4uOjnJ/L33LrOGeQzOX9tO8UAKrO1IFXME7viIH8kszoRdR
-	on3V/BdH8yszug3wb8tp0kJT6ommbrfASDCVlkvpg7QrmYA/v0sIp9xirbAnchwzVrR+zm4FGRgVu
-	8wmRZ6oVKYwIK6fB9NihK6gumTIcSPL5p5mWj/m4zt5nA42NcCga2qXmtA2RYDbHkD7oMSUCIlg9O
-	eYXgx+hyvm+YRwy79mlcKv5b7mq7xQS2z88thIALqKFPac6V1FL0bbGKaf0XymsIYBOX9VXJBGleO
-	uvdXIfsRvVXbfHEYJMjg==;
+	List-Owner; bh=vm9S0n9PVFv/2XgDEj6TQX24u5ZWQMhGbMP967rqAI0=; b=llp8M52Jow4ih8
+	YIfEupz0vLMUHDGD4IkMMRMKLgyIFBzWZzZ7VSh47Q/1te+xLbigTjKDxopAQEzNKUbrxeQV0re6Y
+	Gs9psU8aO1RXylRpmJU5lgFkWCsmCzFe6pkR24Ahk3PrI9A2Doh3cUvbBCUvKQ5wNMX3EDC0JZxrR
+	xGKhmzpFRzkkg/68zGOWIz/Jq7xy3Q0BMRkESAMl7RMGD9instWibc0TdxM36Q9VsLOG5DrX8V0v9
+	cyzckEhWih2AY+pydDttWqGVJ2iXmiIF9YRhpKwuL0XFYZBPkoNNilgbYCHoe1x34wIE2+O11nwTb
+	u8FRlObm59TGe+UPDWtA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKjt-0000000Cg9B-0YBG;
-	Wed, 09 Dec 2026 16:41:57 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKje-0000000CfpG-3wZD
+	id 1xbKkQ-0000000Cgj0-2jP0;
+	Wed, 09 Dec 2026 16:42:31 +0000
+Received: from mail-westeuropeazlp170130006.outbound.protection.outlook.com ([2a01:111:f403:c201::6] helo=AM0PR02CU008.outbound.protection.outlook.com)
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbKk2-0000000CgKc-08DJ
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 16:41:44 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EE1AC1476;
-	Wed,  9 Dec 2026 08:41:38 -0800 (PST)
-Received: from e133894.arm.com (e133894.arm.com [10.2.80.62])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id F292C3F7B4;
-	Wed,  9 Dec 2026 08:41:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796834501; bh=5DoXXo1t0N/KOOuBTXFhaWI0PGFYJqKIkrpXIfZmJ2I=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=rcxB9abpv68oGSwsBH+hBm6AOk0leoEAbiNCqSywKvcGBpAKCD99lyo5Ig7+MhiLn
-	 7EsrdY5W70DPcqGISpvihFjIoJg/Mf87kihxK7zMmr+UIU4ynvv+F+owe62x9agurT
-	 LWX3Yqs3HEx5QlTHkREmqLYTKemkhv5n2V5n6c2o=
-From: Sascha Bischoff <sascha.bischoff@arm.com>
-Date: Wed, 09 Dec 2026 16:41:05 +0000
-Subject: [PATCH v5 12/13] irqchip/gic-v5: Invalidate the L1 DTE when
- allocating an L2 device table
+	Wed, 09 Dec 2026 16:42:11 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=H0N5BF//LTlejHLbETeJ2jBKgu8quaXuhU/n83KA8Y/y1XwUc1HYoL7ewFdpKrlDApXTfPQQk+JqpoeeGUV5W+48Vv4ZjqxEIwBTetQ26tG5DVQhmH1SSLeX1mDLznUUKR4vhSQsVtgD/0rb5BmxmNMQIYcgvwInF3tKwGhIhc/e1E+5L08T/VaP+yNil+6HEoqDvWnokRlxVzBmiiBpRBT1Y1BvMsasWbArBuxyx2cbMGts9Lg190bwWNn708pK7kd3/QUcj5CmGiTHMLjMF4sjDafj4ORDxwHubfUWlyQgFRt/87yXXPxjNH2byvYb903l79CuT6txf2loUR1Zrg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=vm9S0n9PVFv/2XgDEj6TQX24u5ZWQMhGbMP967rqAI0=;
+ b=VrttRMv9NPbqsNNCAi0S+YQl7v8Yenq8AMJmJw3YGF8//rmshYJVxAQjz8d4J3AdWzDxoXmmpxtdz/7ihaPGSDQ3wJ6aNryJFvu1WS1EP2BV+Z6q9JxfswNIO75iYLsKfJEtmO+WTUxjTs8lkCIK5N36TN9yhA8hXgYg2mXAVqaYMio1yN6dsBOmKAQoTUCBqcMxim4jpc5eDCBjuPKEyj5NQwc/v4nHRQwnDuWKF/ImlQdwKgSUYGWslL20+Qs1pXL+p4K5v/1tfQ4qAwFIsNx2CkJv7ZxvRt4qHBqu5OhflroY2IRn+8Fjhhu79vhcqdqZ8cwI8olX75K8OYENqg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=vm9S0n9PVFv/2XgDEj6TQX24u5ZWQMhGbMP967rqAI0=;
+ b=kZExQW88fa8XfPcZnCwAjTtXUEX0xwdm41Ag4t8SUpOCZLbRLAvrCxIAUe6+5oQO3TaPe/wg1lytOFEM/iwHH3e9GOPR/dUHFi0/2zyySUGjcQByO8e4yKNmTKzhmXhd44PAvMIhGCJZXP4NVTWK/Icx35WJ5CvzejquGZuyyZTgCfE96X09T4RV+/laQqK6OJF7cYppxOsMEx10/bUjODO5Vkq48WiBpywIjU38wfgurnk/JfDQ/Am6V8SjMB+rQtT3Ch2gu6i+Ob9w3DDLzcIlQQtZcvS3HJodVWwHb5aBvIBFcKERH7MFaMA3Zyy3m/a+kZ3KRo3Hr8eInpE1dQ==
+Received: from DUZPR01CA0226.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4b4::13) by PAVPR10MB7186.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:102:314::14) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 16:41:59 +0000
+Received: from DU2PEPF00028D09.eurprd03.prod.outlook.com
+ (2603:10a6:10:4b4:cafe::37) by DUZPR01CA0226.outlook.office365.com
+ (2603:10a6:10:4b4::13) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
+ Dec 2026 16:41:59 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ DU2PEPF00028D09.mail.protection.outlook.com (10.167.242.169) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 16:41:59 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 9 Dec
+ 2026 17:42:58 +0100
+Received: from localhost (10.48.86.101) by STKDAG1NODE2.st.com (10.75.128.133)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 9 Dec
+ 2026 17:41:47 +0100
+From: Christophe Kerello <christophe.kerello@foss.st.com>
+Date: Wed, 9 Dec 2026 17:36:29 +0100
+Subject: [PATCH v2 3/6] mmc: mmci: stm32: introduce a private structure for
+ the SDMMC variants
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-host_gicv5_fixes-v5-12-1adf97b363aa@arm.com>
-References: <20261209-host_gicv5_fixes-v5-0-1adf97b363aa@arm.com>
-In-Reply-To: <20261209-host_gicv5_fixes-v5-0-1adf97b363aa@arm.com>
-To: Marc Zyngier <maz@kernel.org>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
- Timothy Hayes <timothy.hayes@arm.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, 
- Jonathan Cameron <jic23@kernel.org>, 
- "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Fuad Tabba <fuad.tabba@linux.dev>, 
- Sascha Bischoff <sascha.bischoff@arm.com>
-X-Mailer: b4 0.15.2
+Message-ID: <20261209-stm32mp21-sdmmc-remap-v2-3-590a8679074c@foss.st.com>
+References: <20261209-stm32mp21-sdmmc-remap-v2-0-590a8679074c@foss.st.com>
+In-Reply-To: <20261209-stm32mp21-sdmmc-remap-v2-0-590a8679074c@foss.st.com>
+To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Linus
+ Walleij" <linusw@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Russell King
+	<linux@armlinux.org.uk>
+CC: <linux-mmc@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-arm-msm@vger.kernel.org>,
+	Christophe Kerello <christophe.kerello@foss.st.com>
+X-Mailer: b4 0.17-dev-a1972
+X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DU2PEPF00028D09:EE_|PAVPR10MB7186:EE_
+X-MS-Office365-Filtering-Correlation-Id: 02fd707b-849e-43d8-5e3e-08df56135835
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|1800799024|376014|82310400026|7416014|23010399003|22082099003|18002099003|10067099003|261102123227099003|56012099006|261022075727099003|261021123027099003|261009223027099003|261021121427099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: ksoSnnoCDAkdq98uJ7P4L2806rmXYpiImm9BOLleXFqZerT+z86C4iamZM2Kwe7Eo9qQxMjSWOYFCxKfehu/2s/qa/x4DN8H490OY5L5vxS39FtI2Zl7+QpAiWorTFc+VLhU0oVbMfH9DtXjwl5DCSKtHxPBdY/ParHUuVppYQjXIuiGjF4XOWJxNs7UK9XYFaJdMvRJ+GbEBrsw5+WyFRYQZEWcBk7JB41fQ64n96qgeLLdMphnTtwyEZAnQA9xKATGgIg0q/kcKS+RZ/KsWXNVmsYMwJ4ScrlaxDCXv3M3N1TpJpf8ouiynyQ/1sZ/eOcA3HkVjxRISeWml5jxHDezoHgyljCnbjzTpvFrL2XWCTRhelYyR98uYeGqX2fN//E2tq5wd00gO0GHexofBkyr6L4Nfg8vSWwUc4Tg5ZV4BpKW/TX8gcUQ+/06GuFY97v253CM2OgTrCsENnYvyUzGkiM4XIi8CV6fvSN7/p8l9aL0qQuWWWFqZ3+cwLXOUCBp8piK8rQQ6hMJ3K+lKE7GaQbjwfogheCjlEHOuegETNdyUi9nT+mI4Wt7MiITCowfokcUoluKpUHJZz2ZXE28ZGm+pJOB0qk86ZLqikQ8GndamM6RzWF9FG+f98cCAX2If0pAFUgsZvquLFvDHv6AUwAHHcUFSV5HbVhIgIc16sQ/szDl/ATXJcV4L65ceIWJwtdKogUP/KbhC2jfPQ==
+X-Forefront-Antispam-Report: CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(376014)(82310400026)(7416014)(23010399003)(22082099003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261022075727099003)(261021123027099003)(261009223027099003)(261021121427099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: ebjvRmoMW3mNqgEJO+d60vPuH33aHb682Yt801pfwPQ9yIKwsUBV39PsiFM1QMl37o1siAsaF2PolpVclRdGfvWyJkdJCz4AG2628GI6Mz4mhbQetQlZA8Hc/RLFD3+aizu2d+GtvvpVX8YbXeBpb1vCQ2Zh1Ol9FuHWEPtIJfrxJ12v/XV9PAoPVSdrihHaz7Aw0ap9OszN/5yIT9qEAUOBs1wAnVEE+Z2GjgB5GSA9ojYpJaNt8FTWNC1YUT1kofc0CORhg3fG44iN+kL0ruQnvbl9jogJEGpAYUTobGc/wv+9GIzhW7rU25rK/PD9c6xCXa1I0QQiIRgpQYO6eDB5BUVy/jUKH7/NWcsywkWD1VQHnfHP0MH7S5/ejkSuGvjqXfCu7sCMmcz2pdER2jS98b5+G0yYeSUIxz4b35+vioygwcnhDKPJhHPxaTos
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 16:41:59.2933
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 02fd707b-849e-43d8-5e3e-08df56135835
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource: DU2PEPF00028D09.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAVPR10MB7186
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_084143_081537_4EDDC695 
-X-CRM114-Status: GOOD (  12.54  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261209_084206_146457_4FCC4D50 
+X-CRM114-Status: GOOD (  12.88  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,86 +138,126 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Allocating an L2 device table makes its parent L1 DTE valid, but the
-single-device invalidation performed during device registration does
-not invalidate that L1 DTE. An ITS that cached the L1 DTE while it was
-invalid can therefore continue dropping events for DeviceIDs in its
-range.
+The delay block data is currently stored directly in host->variant_priv,
+which leaves no room for variant specific data unrelated to the delay
+block.
 
-Invalidate the L1 DTE and wait for completion immediately after
-publishing the new L2 table. This also covers a registration that
-subsequently fails, leaving the L2 table allocated and its parent L1
-DTE valid. Keep single-device invalidations for device registration
-and teardown when updating individual L2 DTEs.
+Introduce a private structure embedding the delay block data, and access
+the latter through a helper, so that further variant specific data can be
+added without touching the delay block users. No functional change.
 
-Fixes: 57d72196dfc85 ("irqchip/gic-v5: Add GICv5 ITS support")
-Reported-by: Fuad Tabba <fuad.tabba@linux.dev>
-Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-Acked-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/20261112145814.853424-1-fuad.tabba@linux.dev
+Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
 ---
- drivers/irqchip/irq-gic-v5-its.c | 24 ++++++++++++++++++------
- 1 file changed, 18 insertions(+), 6 deletions(-)
+ drivers/mmc/host/mmci_stm32_sdmmc.c | 37 +++++++++++++++++++++++++------------
+ 1 file changed, 25 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/irqchip/irq-gic-v5-its.c b/drivers/irqchip/irq-gic-v5-its.c
-index d2fb2835c164f..c624daa6e1d6c 100644
---- a/drivers/irqchip/irq-gic-v5-its.c
-+++ b/drivers/irqchip/irq-gic-v5-its.c
-@@ -383,17 +383,17 @@ static __le64 *gicv5_its_device_get_itte_ref(struct gicv5_its_dev *its_dev,
- 	return &l2_itt[l2_idx];
- }
+diff --git a/drivers/mmc/host/mmci_stm32_sdmmc.c b/drivers/mmc/host/mmci_stm32_sdmmc.c
+index a50dc58336de..2e5135fcd326 100644
+--- a/drivers/mmc/host/mmci_stm32_sdmmc.c
++++ b/drivers/mmc/host/mmci_stm32_sdmmc.c
+@@ -79,6 +79,17 @@ struct sdmmc_dlyb {
+ 	struct sdmmc_tuning_ops *ops;
+ };
  
--static int gicv5_its_device_cache_inv(struct gicv5_its_chip_data *its,
--				      struct gicv5_its_dev *its_dev)
-+static int __gicv5_its_device_cache_inv(struct gicv5_its_chip_data *its,
-+					u32 device_id, u8 event_id_bits, bool l1)
- {
- 	u32 devicer;
- 	u64 didr;
- 
--	didr = FIELD_PREP(GICV5_ITS_DIDR_DEVICEID, its_dev->device_id);
-+	didr = FIELD_PREP(GICV5_ITS_DIDR_DEVICEID, device_id);
- 	devicer = FIELD_PREP(GICV5_ITS_INV_DEVICER_I, 0x1)	|
- 		  FIELD_PREP(GICV5_ITS_INV_DEVICER_EVENTID_BITS,
--			     its_dev->itt_cfg.event_id_bits)	|
--		  FIELD_PREP(GICV5_ITS_INV_DEVICER_L1, 0x0);
-+			     event_id_bits)			|
-+		  FIELD_PREP(GICV5_ITS_INV_DEVICER_L1, l1);
- 
- 	guard(raw_spinlock_irqsave)(&its->inv_lock);
- 
-@@ -403,6 +403,13 @@ static int gicv5_its_device_cache_inv(struct gicv5_its_chip_data *its,
- 	return gicv5_its_cache_sync(its);
- }
- 
-+static int gicv5_its_device_cache_inv(struct gicv5_its_chip_data *its,
-+				      struct gicv5_its_dev *its_dev)
++struct sdmmc_priv {
++	struct sdmmc_dlyb dlyb;
++};
++
++static struct sdmmc_dlyb *sdmmc_get_dlyb(struct mmci_host *host)
 +{
-+	return __gicv5_its_device_cache_inv(its, its_dev->device_id,
-+					    its_dev->itt_cfg.event_id_bits, false);
++	struct sdmmc_priv *priv = host->variant_priv;
++
++	return priv ? &priv->dlyb : NULL;
 +}
 +
- /*
-  * Allocate a level 2 device table entry, update L1 parent to reference it.
-  * Only used for 2-level device tables, and it is called on demand.
-@@ -442,7 +449,12 @@ static int gicv5_its_alloc_l2_devtab(struct gicv5_its_chip_data *its,
- 		FIELD_PREP(GICV5_DTL1E_VALID, 0x1);
- 	its_write_table_entry(its, &l1devtab[l1_index], l1dte);
+ static int sdmmc_idma_validate_data(struct mmci_host *host,
+ 				    struct mmc_data *data)
+ {
+@@ -361,7 +372,7 @@ static void sdmmc_dlyb_mp15_input_ck(struct sdmmc_dlyb *dlyb)
+ static void mmci_sdmmc_set_pwrreg(struct mmci_host *host, unsigned int pwr)
+ {
+ 	struct mmc_ios ios = host->mmc->ios;
+-	struct sdmmc_dlyb *dlyb = host->variant_priv;
++	struct sdmmc_dlyb *dlyb = sdmmc_get_dlyb(host);
  
--	return 0;
-+	/*
-+	 * Invalidate any cached L1 DTE before using the new L2 table.
-+	 * With L1 set, EVENTID_BITS uses the maximum ITS_IDR2.EVENTID_BITS
-+	 * value regardless of the supplied value.
-+	 */
-+	return __gicv5_its_device_cache_inv(its, l1_index << l2_bits, 0, true);
+ 	/* adds OF options */
+ 	pwr = host->pwr_reg_add;
+@@ -504,7 +515,7 @@ static int sdmmc_dlyb_mp15_set_cfg(struct sdmmc_dlyb *dlyb,
+ 
+ static int sdmmc_dlyb_mp15_prepare(struct mmci_host *host)
+ {
+-	struct sdmmc_dlyb *dlyb = host->variant_priv;
++	struct sdmmc_dlyb *dlyb = sdmmc_get_dlyb(host);
+ 	u32 cfgr;
+ 	int i, lng, ret;
+ 
+@@ -578,7 +589,7 @@ static int sdmmc_dlyb_mp25_set_cfg(struct sdmmc_dlyb *dlyb,
+ 
+ static int sdmmc_dlyb_mp25_prepare(struct mmci_host *host)
+ {
+-	struct sdmmc_dlyb *dlyb = host->variant_priv;
++	struct sdmmc_dlyb *dlyb = sdmmc_get_dlyb(host);
+ 
+ 	dlyb->max = DLYBSD_TAPSEL_NB;
+ 
+@@ -587,7 +598,7 @@ static int sdmmc_dlyb_mp25_prepare(struct mmci_host *host)
+ 
+ static int sdmmc_dlyb_phase_tuning(struct mmci_host *host, u32 opcode)
+ {
+-	struct sdmmc_dlyb *dlyb = host->variant_priv;
++	struct sdmmc_dlyb *dlyb = sdmmc_get_dlyb(host);
+ 	int cur_len = 0, max_len = 0, end_of_len = 0;
+ 	int phase, ret;
+ 
+@@ -633,7 +644,7 @@ static int sdmmc_dlyb_phase_tuning(struct mmci_host *host, u32 opcode)
+ static int sdmmc_execute_tuning(struct mmc_host *mmc, u32 opcode)
+ {
+ 	struct mmci_host *host = mmc_priv(mmc);
+-	struct sdmmc_dlyb *dlyb = host->variant_priv;
++	struct sdmmc_dlyb *dlyb = sdmmc_get_dlyb(host);
+ 	u32 clk;
+ 	int ret;
+ 
+@@ -737,21 +748,23 @@ static struct sdmmc_tuning_ops dlyb_tuning_mp25_ops = {
+ void sdmmc_variant_init(struct mmci_host *host)
+ {
+ 	struct device_node *np = host->mmc->parent->of_node;
+-	void __iomem *base_dlyb;
++	struct sdmmc_priv *priv;
+ 	struct sdmmc_dlyb *dlyb;
++	void __iomem *base;
+ 
+ 	host->ops = &sdmmc_variant_ops;
+ 	host->pwr_reg = readl_relaxed(host->base + MMCIPOWER);
+ 
+-	base_dlyb = devm_of_iomap(mmc_dev(host->mmc), np, 1, NULL);
+-	if (IS_ERR(base_dlyb))
++	base = devm_of_iomap(mmc_dev(host->mmc), np, 1, NULL);
++	if (IS_ERR(base))
+ 		return;
+ 
+-	dlyb = devm_kzalloc(mmc_dev(host->mmc), sizeof(*dlyb), GFP_KERNEL);
+-	if (!dlyb)
++	priv = devm_kzalloc(mmc_dev(host->mmc), sizeof(*priv), GFP_KERNEL);
++	if (!priv)
+ 		return;
+ 
+-	dlyb->base = base_dlyb;
++	dlyb = &priv->dlyb;
++	dlyb->base = base;
+ 	if (of_device_is_compatible(np, "st,stm32mp25-sdmmc2")) {
+ 		dlyb->ops = &dlyb_tuning_mp25_ops;
+ 		dlyb->min_freq = 100000000;
+@@ -760,6 +773,6 @@ void sdmmc_variant_init(struct mmci_host *host)
+ 		dlyb->min_freq = 50000000;
+ 	}
+ 
+-	host->variant_priv = dlyb;
++	host->variant_priv = priv;
+ 	host->mmc_ops->execute_tuning = sdmmc_execute_tuning;
  }
- 
- static __le64 *gicv5_its_devtab_get_dte_ref(struct gicv5_its_chip_data *its,
 
 -- 
-2.34.1
+2.43.0
 
 
