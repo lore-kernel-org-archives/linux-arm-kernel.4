@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B184D606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 08:23:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B1F1606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 08:25:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rIievQZt;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IIvPfALb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O4afaVqp;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aeD77rZr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ANhi8GcM8wRy1QvVlCXGMLRgm8iLWskXyQCH2Xqe/jA=; b=rIievQZtYHBOIHhwhMYuC0UQXa
-	GAGNz6uoj9Gt/TI8vky5Xj7HhDiET5z6BHm/xjwcrgRKBo8t9aMqzizFalrxkhmteqyFZQPrqRcKU
-	UA9QEblJ5KE8t8zESOsjecf5uxr9Kzzks3tcnGWpZ/cEVhJs4PjEd/Dwo1x+cD4sfyAxbJBu3vPTI
-	c9RboUFuRZKsexkGNcXlljBYtEAGNaTx6MsM+woKNrrMxGrISKNorDWi8Df5KsJ4/Mk3Csd1iGvWV
-	tFEqqzlijPzW0R3JE1JpB67pxpSxpV98ZjwivyK8UrJzoPhwIXbSkO/EFu0eE3Oij9yD4TzRMSCBY
-	fFyV5wYg==;
+	bh=OxBXTR9l1gj4d6Vdmt+h81jK/XnADvbxZwUyX5pTIjU=; b=O4afaVqpTuhzc8ijCaJDLlu82k
+	8YUpjyl/tq5D9O9yXbPYjIN2y8UVYDJ3s/O0H0ZK1KTOi9nKNFBa8Nmy0uBLCIHimn2OkEUJUJCoG
+	g31NNJFI7OlQDK08wYVfCvkl828GXLNANcOz48nnn/HyrmatajTlvyhx5ROprV5FNFcvvgMXtj14V
+	ie2WiGyYpZDhZGjPERmKU3qjhZ49hlKsC4RLjRULBZ6AWtnQrO9+JS5SnXfWaKGtNUHJ6io564wP1
+	MdDPqh8vOAnE0QGF4SQHZX1dqlxcXWQ35ahJS8jqRlbxoObzTmEefxlnN0re92n/WcbferiAL/4Nb
+	KybrFv0A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbCxE-0000000BDeg-1CMS;
-	Wed, 09 Dec 2026 08:23:12 +0000
+	id 1xbCyr-0000000BEFt-1ark;
+	Wed, 09 Dec 2026 08:24:53 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbCvk-0000000BDGM-0lIZ;
-	Wed, 09 Dec 2026 08:22:17 +0000
+	id 1xbCy7-0000000BDzG-27rH;
+	Wed, 09 Dec 2026 08:24:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9EB2E60DB4;
-	Wed,  9 Dec 2026 08:21:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 573F71F0092B;
-	Wed,  9 Dec 2026 08:21:38 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id EDF0862065;
+	Wed,  9 Dec 2026 08:24:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A45741F00A04;
+	Wed,  9 Dec 2026 08:24:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796804499;
-	bh=ANhi8GcM8wRy1QvVlCXGMLRgm8iLWskXyQCH2Xqe/jA=;
+	s=k20260515; t=1796804646;
+	bh=OxBXTR9l1gj4d6Vdmt+h81jK/XnADvbxZwUyX5pTIjU=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=IIvPfALbUBBrVopYa85LTquKoPun/1TTRZE5PXygOQ0ujtpyMpIFsaF8YtBHXTCwv
-	 LkzXYbEGQoBn5Q7xZYsSJy4/zjeC9LlynqS/3vWnCd9764tx8ufwPCD/KWSleFhtYw
-	 tNVZuhrxLfb2DzZM8ZP3ph7dSDw4YQJt5vmzqo+aOB43ZDVqYFALusMZ9fwczy0M0e
-	 R4gy9fG1pt4Eun/kNwr13ZzZBIYbCvUr/Fsy113QeET8XDaEGPIgBcgS/RrT/dEj78
-	 SZyFjMTwb1sVrG8I0Azb6c1xoXe7d4SmxiWgs2re2BMpqRTM/IGpnNWon74HWWh+zD
-	 R52qL5QP9aD7w==
-Date: Wed, 9 Dec 2026 01:21:36 -0700 (MST)
+	b=aeD77rZrVI4lNMLRuchajo/PxzY/M0V9d+gJ/uMdVBczwIA5YBDysGtn+7eD/QSXa
+	 TH0cfCYjaxw5M7WAN99m/FttTCZFya4n9lO90nv7I/e3gc8XZfUM9GztTiwQEJ517X
+	 LH7RpZ1Kw/4NTxLx50zam9dWZQrpHDIKVc5K/Sue554oXaj/RUaFfeK33PPUfmeh3e
+	 dnby6k8Dgwrok5YZft8i+2u6i9N/PolQr7KDfUdL9pG1lA1vZfNyi5m1S6zdPWlzcm
+	 yy8RZvFF+XSxMX/bcSV9gchTrFWwmHjq1SIw/QRAg4yTV2+Z6bU+GaNUPIfUB622tv
+	 zrSq0ONbL27tA==
+Date: Wed, 9 Dec 2026 01:24:04 -0700 (MST)
 From: Paul Walmsley <pjw@kernel.org>
 To: Atish Patra <atish.patra@linux.dev>
 cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -55,11 +55,11 @@ cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>,
     linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
     Conor Dooley <conor@kernel.org>, linux-kernel@vger.kernel.org, 
     linux-perf-users@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v9 16/20] RISC-V: perf: Use config2/vendor table for
- event to counter mapping
-In-Reply-To: <20260807-counter_delegation-v9-16-58658104e487@meta.com>
-Message-ID: <ea180188-1bdb-6cc3-8f31-ce81eeb34553@kernel.org>
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-16-58658104e487@meta.com>
+Subject: Re: [PATCH v9 19/20] tools/perf: Support event code for arch standard
+ events
+In-Reply-To: <20260807-counter_delegation-v9-19-58658104e487@meta.com>
+Message-ID: <8cf2b647-b57a-60fd-c0c6-7fcccc3bcc60@kernel.org>
+References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-19-58658104e487@meta.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
@@ -84,22 +84,13 @@ On Fri, 7 Aug 2026, Atish Patra wrote:
 
 > From: Atish Patra <atishp@rivosinc.com>
 > 
-> The counter restriction specified in the json file is passed to
-> the drivers via config2 paarameter in perf attributes. This allows
-> any platform vendor to define their custom mapping between event and
-> hpmcounters without any rules defined in the ISA.
-> 
-> For legacy events, the platform vendor may define the mapping in
-> the driver in the vendor event table.
-> The fixed cycle and instruction counters are fixed (0 and 2
-> respectively) by the ISA and maps to the legacy events. The platform
-> vendor must specify this in the driver if intended to be used while
-> profiling. Otherwise, they can just specify the alternate hpmcounters
-> that may monitor and/or sample the cycle/instruction counts.
+> RISC-V relies on the event encoding from the json file. That includes
+> arch standard events. If event code is present, event is already updated
+> with correct encoding. No need to update it again which results in losing
+> the event encoding.
 > 
 > Signed-off-by: Atish Patra <atishp@rivosinc.com>
-> Reviewed-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
-> Tested-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
+> Reviewed-by: Ian Rogers <irogers@google.com>
 
 Thanks, queued for v7.5.
 
