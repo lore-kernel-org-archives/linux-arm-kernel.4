@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D1EB606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 14:35:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DEB3606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 14:38:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dOfZI+SP;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=czsjyhj1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TxPrrajU;
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=iYH7aHkW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,49 +14,56 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ndBJMfOw3nk1puV0BIgNHGANXtUY+sGLx4QJy4P3BHE=; b=dOfZI+SPhi0riP3IvQSzmxfRWf
-	SD03Epp+UkcXXmF55tXZXatGAmw0m8Wa/wTpKQKG1aASpwss2R0dVMw50Bfpa4j5CW18jhGzTAwtc
-	o+kepYeVEJZuniOGW0FHkPwneL58guClYCripj291T+qk9dOtcO1YfSHeHN3E5TKOzXGxTC1a7jPF
-	jlEL4SYFq3QhoMwZ7dwpA1V1mtHiMF956qOqJLE9QNOIC/Hox5ubzsINB+VhBbne7E3QzeRTKsc8k
-	bHHyVSABVZmFWAfGqX1ZGBc77jWka0vIORwlG++iXE5xKBSbgVEAy3EPUb/1hSczqS5HWQdd7fd2p
-	mYiQsY9g==;
+	bh=K5a1lsTbhsBcYUrlutcs91D21zXEqW5ZpmtxTcR+NEg=; b=TxPrrajUO9sInigVOS+hiOC0c8
+	dUBpk8NDOIR+rOhQ4jT1cZ7JrLvHJMncztBPrb5tyO0UKaiKGQ2vTbvfqRsOIPWE6Boj4OF4GQcEH
+	gHxxhFuu1o5phtkCk/AIhYoSOK88sFRFw/FOV/D/XhIJNrSgT0xE1JldF+YWP2I7PZSnY/rVzV0Ts
+	9YHiX5ySgXt/jovuoBnkJFNeYRkv09AatHIuM4BV6s0orMdjXpTShyqtR8MlX9F/pBlJuD9CTjFkH
+	9lFY0tYNqpuVPmk8FMS+Mq37peUDeoVF1tRDBt0ATPLC86kaOQgsPQTdUjQAJmO8S2s+Xx9/+psxr
+	lYX8Uotg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIl9-0000000CIID-0nln;
-	Wed, 09 Dec 2026 14:35:07 +0000
+	id 1xbIoS-0000000CIy7-0Zvp;
+	Wed, 09 Dec 2026 14:38:32 +0000
 Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIl7-0000000CIFk-0GFU;
-	Wed, 09 Dec 2026 14:35:06 +0000
+	id 1xbIoP-0000000CIx6-3Ncj;
+	Wed, 09 Dec 2026 14:38:30 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
 	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=ndBJMfOw3nk1puV0BIgNHGANXtUY+sGLx4QJy4P3BHE=; b=czsjyhj1sWPMvxvQiMabx37Ais
-	JvH3zDBu3qA/cRhtlyeqq1k8243oKFNCuXNpXcFTx368su6gGhJugYYMUO92lO5XxA1DkRAS1SBhg
-	OubO9grTzzUui3mD/L0bE9K/nS8WYVJpgiJpqpyN7x5rtYzJ1l2kW+qFAyI1axaOL9ksBUxXQhdMR
-	sFXDP7eNbk+2kjM/n1n4JTru7U2S8LzY8EdVdTSp3TnQZ69QePMmbhKRucDlu8/fNblRiyJLJdDr7
-	GJnVX5EbT2Onqh2Gwcy9+q7/zCoI5qusmqbPp2Qyt/0osbFoONgBY6xRQHy69UxS/uTNZBCJlHvQk
-	Ybt7OIhg==;
+	bh=K5a1lsTbhsBcYUrlutcs91D21zXEqW5ZpmtxTcR+NEg=; b=iYH7aHkWpySgblw99ARmDez1HI
+	y5CZ104jGC6SzTNMEW9qfGmNzkAghYzvD3Po/DVqbwypleJ6W+FoQHQiVCP/nn3G6lhBov4SBvYrx
+	VdpmdXWfOSlL7Sxzsd9F0ttvjgrHKzkAgxl2uQQ8IiTmegjs7vF1j49bIFnQ9QVC35uuwmRa6DAmT
+	SnzHo5kCeRaUd5mKRygcmcaFXe1eGionLZnSTZTo4Ke0q4WpUn5fz+YVcCS8VoenzAJlxpiPXzGhV
+	x7O75e53+e18I+yhuqv35Ex3GDFndApRpVAKFbrHNgV3XMx55NMkpcujyzhSotIANp5Tt2fVXFN2j
+	TfZMq83A==;
 From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Alexey Charkov <alchark@gmail.com>,
- Viktor Oreshkin <imselfish@stek29.rocks>, joachim.eastwood@gmail.com
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org,
- Joachim Eastwood <joachim.eastwood@gmail.com>
-Subject: Re: [PATCH v3 1/2] arm64: dts: rockchip: fix hdmi ddc on rk3588-h96-max-v58
-Date: Wed, 09 Dec 2026 15:34:56 +0100
-Message-ID: <pog4hyl6QQitKUftOCKfUw@sntech.de>
-In-Reply-To: <20261207-dw-hdmi-qp-bridge_attach-v3-1-088dda295def@gmail.com>
-References: <20261207-dw-hdmi-qp-bridge_attach-v3-0-088dda295def@gmail.com>
- <20261207-dw-hdmi-qp-bridge_attach-v3-1-088dda295def@gmail.com>
+To: linux-sound@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, Jaroslav Kysela <perex@perex.cz>,
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Sugar Zhang <sugar.zhang@rock-chips.com>, Takashi Iwai <tiwai@suse.com>,
+ Markus Elfring <Markus.Elfring@web.de>
+Cc: sashiko-reviews@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>,
+ kernel-janitors@vger.kernel.org,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>,
+ Christophe Jaillet <christophe.jaillet@wanadoo.fr>,
+ Florian Fainelli <f.fainelli@gmail.com>, Frank Li <Frank.Li@kernel.org>,
+ Michal Simek <michal.simek@amd.com>
+Subject: Re: [PATCH v3] ASoC: rockchip: pdm: Use devm_clk_get_enabled() in
+ rockchip_pdm_probe()
+Date: Wed, 09 Dec 2026 15:38:23 +0100
+Message-ID: <ub90ZbzySlSSnoEV56hZsQ@sntech.de>
+In-Reply-To: <920dbb55-2d41-4e12-b5a5-da3bef89020e@web.de>
+References: <920dbb55-2d41-4e12-b5a5-da3bef89020e@web.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_063505_391735_8D8E02B0 
-X-CRM114-Status: GOOD (  14.17  )
+X-CRM114-CacheID: sfid-20261209_063829_839951_7CCB7A8F 
+X-CRM114-Status: UNSURE (   9.18  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -68,69 +75,30 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Am Montag, 7. Dezember 2026, 22:57:15 Mitteleurop=C3=A4ische Normalzeit sch=
-rieb Joachim Eastwood via B4 Relay:
-> From: Joachim Eastwood <joachim.eastwood@gmail.com>
+Am Mittwoch, 9. Dezember 2026, 12:23:30 Mitteleurop=C3=A4ische Normalzeit s=
+chrieb Markus Elfring:
+> From: Markus Elfring <elfring@users.sourceforge.net>
+> Date: Wed, 9 Dec 2026 12:10:31 +0100
 >=20
-> Fix HDMI EDID reading by enabling pull-ups on DDC SCL and SDA pins. With
-> pull-ups enabled reading EDID works fine on two tested TVs. Exactly why
-> this is necessary for this board is not known. But there must be some
-> kinda design flaw.
+> Use a devm_clk_get_enabled() call once more instead of keeping duplicate
+> source code.
 >=20
-> Fixes: b53864811b35 ("arm64: dts: rockchip: Add H96 Max V58 TV Box based =
-on RK3588 SoC")
-> Suggested-by: Viktor Oreshkin <imselfish@stek29.rocks>
-> Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
-> ---
->  arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts | 8 ++++++++
->  1 file changed, 8 insertions(+)
+> Delete a clk_disable_unprepare() call on an error handling path
+> and in the implementation of the function =E2=80=9Crockchip_pdm_remove=E2=
+=80=9D.
 >=20
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts b/arch/a=
-rm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
-> index e869f7ecf93ce..8833d04480da5 100644
-> --- a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
-> +++ b/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
-> @@ -348,6 +348,14 @@ hdmi {
->  		hdmi0_tx_on_h: hdmi0-tx-on-h {
->  			rockchip,pins =3D <4 RK_PB1 RK_FUNC_GPIO &pcfg_pull_none>;
->  		};
-> +
-> +		hdmim0_tx0_scl: hdmim0-tx0-scl {
-> +			rockchip,pins =3D <4 RK_PB7 5 &pcfg_pull_up_drv_level_5>;
-> +		};
-> +
-> +		hdmim0_tx0_sda: hdmim0-tx0-sda {
-> +			rockchip,pins =3D <4 RK_PC0 5 &pcfg_pull_up_drv_level_1>;
-> +		};
+> The source code was transformed by using the Coccinelle software.
+>=20
+> Signed-off-by: Markus Elfring <elfring@users.sourceforge.net>
 
-hmm, not sure if that won't cause problems down the road. With this change,
-the board has two definitions here and in rk3588-base-pinctrl.dtsi .
-
-And if for whatever reason the node-name in the pinctrl.dtsi changes, all
-hell breaks looks ;-) .
-
-So I'd think the pinctrl override should do it via
-
-&hdmim0_tx0_scl {
-	rockchip,pins =3D <4 RK_PB7 5 &pcfg_pull_up_drv_level_5>;
-};
-
-&hdmim0_tx0_sda {
-	rockchip,pins =3D <4 RK_PC0 5 &pcfg_pull_up_drv_level_1>;
-};
-
-to prevent any such conflicts.
-
-
-Heiko
+Reviewed-by: Heiko Stuebner <heiko@sntech.de>
 
 
 
