@@ -2,114 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BBB4606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 08:52:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08377606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 08:55:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DjkZJhNO;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ykk49rQY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TwGQwEUX;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=2AZOfrFl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=B33/3Kdifnti0CLdZoNYV7wnxLEmlwiRKmJKSRCQZlU=; b=DjkZJhNOzgndET
-	ctBGgtkZs6Qkst/YTlS8yXQb8nSQY4uFNPbwdku+QHzsaq7ZdX5ucAqOFBbbTIGk64C9YIbtUN6hL
-	r3hi06AD+nfWBl+cBDcsKSG3TrsWp/dHEcMH8WG8M5vDDDQtL/8yZhPfGMNBBk2ZOVzf/XjNQGbTT
-	6Z1CGojMNFYNxQziTnMwr0IECGrUPwE+pZIBq+7Z7bS/4Sg1jxXuRZwEU0Q32tVFb6/OFpSTLZrhw
-	xOZWe/1S6rlpA7x6m8p7Hz0GAoDOVXfoYXqGOXCJHpAEsKQgrwS3CmDRUB40kJ2HIPRcEHLJp3oyx
-	Pkqzv4EDhOyrsMCV05Uw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
+	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=QkghnhgvqKQ6c2/sNPj7cIvG+XrgsWiDdE8QRIPG7hc=; b=TwGQwEUX9VpISxW0F2ztWT/sws
+	qzX2Hw0RSbL7gB5OYHFgpaiDlvX6mZ5v6yoYsrtW2ENOpybTwPdqasBMnyYIaUXpNThcinOvHhjsW
+	tJCUR0DQdyTv9VB1OYalAGEzUqpSDKmRjbwPjgBPMXzN3OnQvbA9bgzLrDEa+R25/58PEs5Uzgjyr
+	tv8UiOqRNqeZxU7UeD0rYHNUQkNFKzhBqofIMcB/B+iFfn5N6iaUolmxgWs5yFobV/aKQWyWRnPxD
+	dNrvjrAlFtLxTvoevHKS/0BdBRdntNNdmCv9dYm2RMZtE0FiIz1qHwlL+zp+eUic8v2AMPdJWKVk0
+	owzeX10g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbDP7-0000000BIWz-2KFs;
-	Wed, 09 Dec 2026 08:52:02 +0000
-Received: from mail-qv1-xf32.google.com ([2607:f8b0:4864:20::f32])
+	id 1xbDSb-0000000BIuy-1SPY;
+	Wed, 09 Dec 2026 08:55:37 +0000
+Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbDOP-0000000BIQZ-19Db
+	id 1xbDRK-0000000BIjL-2YkK
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 08:51:59 +0000
-Received: by mail-qv1-xf32.google.com with SMTP id 6a1803df08f44-91c1f548f87so6980266d6.2
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 00:51:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796806276; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EjNN2VL3Nh84Ujyx0FxqTlLVZrT87NYNB/FHaiqtgUC7AATCs3j+k1IIDu9b3H/mhI
-         gLvxk4frzfAMppR5wg8ydC2lxIMmYtqW8IIROJhnpZdBjJ52q75tWI7X9LbLlPRH3IJU
-         /6AGMjFonxyHWhagUOxcYtqxfHTkUizns6BRfjrvGwemXmwsFWQb/l4sA5l2VG69RQZx
-         9BMDJ8qjHIDt7slIU/XaTFG2Ni/gxY9K6EDR2psLIfuXF7dCmO5/VukloHKDTWYpr7T9
-         UrsUGTv1KnZ2hN/MQQk4ermTlYZaFB1DTNgO8AZQOwNHYQuZc9+CUnUYOBSSOgBh170i
-         iE3g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=B33/3Kdifnti0CLdZoNYV7wnxLEmlwiRKmJKSRCQZlU=;
-        fh=p5ZswnDFIE5h0uiLs4+wRAd931wZWUKyO7QmTgZnRIw=;
-        b=hN6H+sqDZ8aLSQVmNJ2jXbAkppzPOTKCHVCVFEaj8x2HNhFxtH2FI01yhA0kSRQtBx
-         gBuMu9H0dCGRD649CGnz2Uddibj7newKFdxIRu9rywLzcOWAlAepPUivgy9xfBKqtDin
-         uMLWrV0WDBPBKl4cy68Nd+MLxr2Qwi8r7ttx+jPIZq/1Atw6zBlRTMLiHHHUpVFpccp4
-         Uv9Nb7O+KyiT4eo78k3u+sYsBkEaWCQ3CBo9/rAjHlQsLfn+uQP+anl1n8owgh/LBaVs
-         Fkhma0TvrmNNCwS4Ru0b3EvCIo8dtHPZKWHgeLjmXsT378S9IMIOuXoyDUmD0R2JIIGB
-         NpXw==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796806276; x=1797411076; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=B33/3Kdifnti0CLdZoNYV7wnxLEmlwiRKmJKSRCQZlU=;
-        b=ykk49rQYTk3IGi1JVWhewP2lHZF5d8Hz3IjOPH0WN/1aSa+zjd6UUpgZVhWHe5lkff
-         pHdVqLwNGq8MQdc+O7Us3o1GpggFIdFx/SxArJi4maUFUoAOHDOL8x6MH6ZfL80IU3dO
-         Zgrjhmz2WZ0uxfAX6+shFDGgwFZisE1Tw3aPaVxKvkCM9KVMf8lKgnmjIq5k1/F/lkSD
-         tPJ6Uu6vshzzvFcQ3BIzE/1H0ES2Ez5mBdCWn2zwwoOrEfeoVThzBe4z7D/rLBNfQy8o
-         6pcWhxx9Bj6FQs9Brn0lYQatPVQGPx6eD4FYe/UeBbDlR3Cgcl0GiyjhSY4OvYAQgLnq
-         B3Kg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796806276; x=1797411076;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=B33/3Kdifnti0CLdZoNYV7wnxLEmlwiRKmJKSRCQZlU=;
-        b=fQj/SwRXwYpDO3hLclMvcPKq48ITCqpP212zELdSmJL2H9Kb6f0nBb985PzNXe/0RJ
-         vkc/OuWOC9qc3BlARKQ/13CP13zMWw3jTfi7KYJc3ECJM9L5N/DtRd6XGNRU47RUQeJT
-         df9jWLET3jkAdC/LuAFA+Lk7PmGjV51k4PldEIWs87Akb4HwtRE95LCYziJ3UWLwiE/k
-         ryZsFqOX4AZNeqnfR/yP2AUj+7Tqz8Itu5WEfx0GtoGZeHgUDuXhArGxB3q/GPfoHUSj
-         DV+ZlmYoRawaPE5W6e8resFa9TTVmd3Pk3/xhkQ3jjVUX0R8cjTJEH6epnbA4ULGzNwD
-         b+fw==
-X-Forwarded-Encrypted: i=1; AL+hErG1CDN7ibBvvpthS4zcuT35ACz0mIBFxGljb7NXw+yaNMZcLhiSrBNXWocKn6K8h5err2bCcxCBAV0XJljH6A0X@lists.infradead.org
-X-Gm-Message-State: AB4q+uGDJGMjcudSAuRHvlyw5OHjl3YYfXXhget8hdfXWLNiFZPJxz6a
-	15wTH4i9KJGAigZXYTLC2rIAFssqnWl6OBX5PfA4M/tnByD2W/WyIn5wv6Vmi/QCz3D1YmdBjS7
-	63S3ma10FfcIu/erlXQM9diSlrT9V5uM=
-X-Gm-Gg: AZFdTZdlOPmCP2aeiJxSsxaxlPFgmpcT4mAD1RzYIV6K7216XJAgV6Hk6zzLesBGhDJ
-	mbezeQk6yy6hSkBspyASbfe7CBApiaYqRTUI8iQaXqISdO/bLVU59s6a45JlAMFRiHHpFWPBEWP
-	5f6fKLOJODTZU5i5D/x0Um14EGCIYyAn2+fytHKyTbuKCK2mYYQT8W2m2pgmE/6CmNj0kkqt/z8
-	cAfLC3HUpnaHp+I9+kauBbLrrkxOhJhWugYWDAdTgh25m8lyJ33rIKusL0Dqsba8ZCiZ4xcUEW0
-	1PhuBeo+Qt+g6D0gebw1hoGTzpCaZF+gr81YMmPyT1dDJk/VcUCfOhnQ6QiGdsK/2irU4eiH66E
-	m/lNBdfcWmRFDAYTWQI2RQHGl58CaVR9OKnHC
-X-Received: by 2002:a05:6214:2a4d:b0:921:e572:ddb9 with SMTP id
- 6a1803df08f44-923c370460emr24491256d6.40.1796806275527; Wed, 09 Dec 2026
- 00:51:15 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261207080058.1529334-1-zxyan0222@gmail.com> <179680331364.3148.9003989757012024433@kernel.org>
-In-Reply-To: <179680331364.3148.9003989757012024433@kernel.org>
-From: zhu xin <zxyan0222@gmail.com>
-Date: Wed, 9 Dec 2026 16:51:03 +0800
-X-Gm-Features: Aa3M54qk1i_xsFsi-YbnkUAlVWbWY-rMfzeisJQz3ZveNnErUPh5-m8ayejzvL4
-Message-ID: <CAP7veTKXE2VtRs5qPGQCNvMdprNB5ue_-Q=hEMb6+LL321AGQw@mail.gmail.com>
-Subject: Re: [PATCH net-next] net: stmmac: enable the XGMAC CSR parity checker
-To: netdev-bot+sashiko@kernel.org
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, 
-	netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
-	linux-arm-kernel@lists.infradead.org
+	Wed, 09 Dec 2026 08:55:34 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id EF8D7C08CA3;
+	Wed,  9 Dec 2026 08:54:24 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id EFE68601DE;
+	Wed,  9 Dec 2026 08:54:10 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A4AC211ED06B8;
+	Wed, 09 Dec 2026 09:54:01 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796806446; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=QkghnhgvqKQ6c2/sNPj7cIvG+XrgsWiDdE8QRIPG7hc=;
+	b=2AZOfrFlpPTcCvSVqePLiyFJ3VM1ixHzTZbO9qEXz4Mjhw4KCAHU8XUp2lB8AAqHrKMoSR
+	UtogcLbBL9pn9I/QfxO/YRF+7dJG11jg/58SyRNIVZjvcgZNZs4hg04jI6vCtLIy/eguO/
+	3PlFNvYjsKCI5atYlObxxfqd27JenuCha4cY/m1UITmSsDb3XAd58d/7GRH/xdmSLVt39r
+	Jbj4H86GhCXrFw0doFg98AFjQL/jNLG17AaV7DDTf8UPns5xDIqHqcbn/LkFNEKKbxJr4B
+	7AlPr0mmhu8kYDC9skIqlSiQGjgI+BLY72qy1yEHkU0PCwgUYjbeChH9pkoJSw==
+Message-ID: <368be45940b59fbe2dfe97a0611c4715317300a6.camel@bootlin.com>
+Subject: Re: [PATCH v6 2/2] mailbox: marvell-mhu: add Marvell MHU driver
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Thomas Petazzoni	 <thomas.petazzoni@bootlin.com>,
+ Sunil Kovvuri Goutham <sgoutham@marvell.com>, 	devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, 	gregory.clement@bootlin.com,
+ maxime.chevallier@bootlin.com, 	thomas.richard@bootlin.com, George Cherian
+ <gcherian@marvell.com>, Sujeet Baranwal <sbaranwal@marvell.com>
+Date: Wed, 09 Dec 2026 09:53:58 +0100
+In-Reply-To: <20261207-peach-penguin-of-triumph-0afcbf@quoll>
+References: <20261203161314.150563-1-paul.cercueil@bootlin.com>
+	 <20261203161314.150563-2-paul.cercueil@bootlin.com>
+	 <20261207-peach-penguin-of-triumph-0afcbf@quoll>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_005119_524789_FAE6EB66 
-X-CRM114-Status: GOOD (  35.36  )
-X-Spam-Score: -1.8 (-)
+X-CRM114-CacheID: sfid-20261209_005419_061772_84D4581D 
+X-CRM114-Status: GOOD (  21.55  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,144 +82,83 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Hi Krzysztof,
 
-On Wed, Dec 9, 2026 at 4:01=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wrot=
-e:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] The patch sets CPEN (bit 0) of MAC_SCSR_Control at MAC offset
->   0x164 in dwxgmac3_safety_feat_config()=E2=80=A6
+Le lundi 07 d=C3=A9cembre 2026 =C3=A0 04:47 +0100, Krzysztof Kozlowski a =
+=C3=A9crit=C2=A0:
+> On Thu, Dec 03, 2026 at 05:13:14PM +0100, Paul Cercueil wrote:
+> > v2:
+> > =C2=A0- Add Kconfig dependency on PCI
+> > =C2=A0- Order includes properly
+> > =C2=A0- Remove duplicated macros
+> > =C2=A0- Pass a pointer to the "mhu" variable to mrvl_mhu_setup_irq(), i=
+nstead
+> > =C2=A0=C2=A0 of getting it from drvdata. Then we don't even need to set=
+ drvdata.
+> > =C2=A0- Use devm functions unconditionally. This fixes an issue where
+> > =C2=A0=C2=A0 pci_free_irq_vectors() was called while IRQs were still in=
+ place.
+> > =C2=A0=C2=A0 It also allows to drop mrvl_mhu_remove().
+> > =C2=A0- Use pcim_iomap_region() instead of pcim_request_region() +
+> > =C2=A0=C2=A0 pcim_iomap().
+> > =C2=A0- Enable IRQ in .startup(), disable it in .shutdown().
+> > =C2=A0- ACK the IRQ after calling mbox_chan_received_data()
+> > =C2=A0- Fix register used for polling TX done
+> > =C2=A0- Clean up macros
+> > ---
+> > =C2=A0MAINTAINERS=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 1 +
+> > =C2=A0drivers/mailbox/Kconfig=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=
+=A0 11 ++
+> > =C2=A0drivers/mailbox/Makefile=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=
+=A0 2 +
+> > =C2=A0drivers/mailbox/marvell_mhu.c | 237 +++++++++++++++++++++++++++++=
++++++
+> > =C2=A04 files changed, 251 insertions(+)
+> > =C2=A0create mode 100644 drivers/mailbox/marvell_mhu.c
+> >=20
+> > diff --git a/MAINTAINERS b/MAINTAINERS
+> > index 8f6f98acc8fc..06c49bef8390 100644
+> > --- a/MAINTAINERS
+> > +++ b/MAINTAINERS
+> > @@ -15830,6 +15830,7 @@ M:	Sujeet Baranwal <sbaranwal@marvell.com>
+> > =C2=A0M:	George Cherian <gcherian@marvell.com>
+> > =C2=A0S:	Maintained
+> > =C2=A0F:	Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+> > +F:	drivers/mailbox/marvell_mhu.c
+>=20
+> You nominated other people as maintainers, so please get their Acks on
+> this that they have capacity/time to maintain the driver.
+>=20
+> > =C2=A0
+> > =C2=A0MARVELL MV643XX ETHERNET DRIVER
+> > =C2=A0M:	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
+> > diff --git a/drivers/mailbox/Kconfig b/drivers/mailbox/Kconfig
+> > index ab869769e278..62744399cdb8 100644
+> > --- a/drivers/mailbox/Kconfig
+> > +++ b/drivers/mailbox/Kconfig
+> > @@ -195,6 +195,17 @@ config MAILBOX_TEST
+> > =C2=A0	=C2=A0 Test client to help with testing new Controller driver
+> > =C2=A0	=C2=A0 implementations.
+> > =C2=A0
+> > +config MARVELL_MHU
+> > +	tristate "Marvell Message Handling Unit"
+> > +	depends on (ARM64 || COMPILE_TEST) && 64BIT
+>=20
+> ARM64 || (COMPILE_TEST && 64BIT)
+>=20
+> The other way is confusing... but what exactly is needed here from
+> 64-bit for compile test?
 
-- The DWC_xgmac databook revision history lists "Automotive Safety Features=
-"
-as added in v3.00a, and the ASP field's reset value is 0 whenever
-DWCXG_ASP_ALL is 0 (safety package not selected). A 2.x core therefore
-returns early at the `if (!asp)` check.
+readq() is only defined on 64-bit.
 
-- For XLGMAC I don't have a databook to confirm its register map, but the
-same function already enables FSM parity (PRTYEN), FSM timeout (TMOUTEN)
-and data-path parity (DPP) under the identical ASP gate. Those have been
-applied to XLGMAC and XGMAC 2.x since commit 56e58d6c8a56 ("net: stmmac:
-Implement Safety Features in XGMAC core", 2019) with no per-version
-handling, and MAC_SCSR_Control (0x164) sits in the same 0x150-0x16c
-safety block as MAC_FSM_Control (0x158), which the existing code already
-writes. If the ASP gate let a core without the safety block through, those
-existing writes would already have been hitting the same non-existent
-registers. CSR parity is therefore no different from the already-enabled
-PRTYEN/TMOUTEN/DPP and needs no special treatment.
-
-So no additional version/dev_id gate is warranted; the ASP capability check
-already selects exactly the cores that have the safety registers.
-
->
-> --
->
-> net: stmmac: enable the XGMAC CSR parity checker
->
-> This patch enables the XGMAC CSR parity checker in
-> dwxgmac3_safety_feat_config(). It does this by setting CPEN in
-> MAC_SCSR_Control at offset 0x164 for every ASP configuration other than
-> the EASP-only one. The commit message says it was tested on XGMAC 3.10
-> and 3.40 cores.
->
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/driv=
-ers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> > index d5bcbd6dfadf0..3aa61e37a9f29 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> > @@ -889,7 +889,12 @@ dwxgmac3_safety_feat_config(void __iomem *ioaddr, =
-unsigned int asp,
-> >               writel(value, ioaddr + XGMAC_MAC_FSM_ACT_TIMER);
-> >       }
-> >
-> > -     /* 5. Enable Data Path Parity Protection */
-> > +     /* 5. Enable CSR Parity Protection */
-> > +     value =3D readl(ioaddr + XGMAC_MAC_SCSR_CONTROL);
-> > +     value |=3D XGMAC_CPEN; /* CSR Parity Feature */
-> > +     writel(value, ioaddr + XGMAC_MAC_SCSR_CONTROL);
->
-> [Severity: Medium]
-> Does every core that reaches this code have MAC_SCSR_Control.CPEN at
-> 0x164?
->
-> dwxgmac3_safety_feat_config() is used by both dwxgmac210_ops and
-> dwxlgmac2_ops. In hwif.c those ops are bound to every XGMAC core from
-> DWXGMAC_CORE_2_10 onward and to every XLGMAC core from
-> DWXLGMAC_CORE_2_00 onward.
->
-> The only gate on this write is the ASP capability. There is no
-> synopsys_id check, and the testing covered only 3.10 and 3.40.
->
-> On a 2.x XGMAC or an XLGMAC core, 0x164 could be reserved, in which case
-> the write does nothing. If it holds some other register, bit 0 of that
-> register would change silently.
->
-> If the CSR parity block does exist on those cores but expects a
-> different programming order, could the periodic safety read raise CPI?
-> Here CPEN is set after stmmac_core_init() has already written the other
-> CSRs.
->
-> CPI reported through MCSIS is always handled as uncorrectable:
->
-> dwxgmac3_safety_feat_irq_status() {
->     ...
->         err =3D (mtl & XGMAC_MCSIS) || (dma & XGMAC_MCSIS);
->         corr =3D false;
->         if (err) {
->                 dwxgmac3_handle_mac_err(ndev, ioaddr, corr, stats);
->                 ret |=3D !corr;
->         }
->     ...
-> }
->
-> stmmac_safety_feat_interrupt() then calls stmmac_global_err(). The
-> restart path is:
->
-> stmmac_hw_setup()->stmmac_safety_feat_configuration()->
->     dwxgmac3_safety_feat_config()
->
-> That path sets CPEN again. Would this cause repeated interface resets
-> on such cores?
->
-> The CPI bit has been listed in dwxgmac3_mac_errors since commit
-> 56e58d6c8a56. The neighbouring safety registers at 0x150, 0x158 and
-> 0x15C are also programmed on all of these cores without a version
-> check. Both suggest that the 2.x register model includes CSR parity.
-> Still, nothing in the tree confirms the 0x164/CPEN layout for 2.x XGMAC
-> or XLGMAC.
->
-> Could this be gated on a minimum synopsys_id (and the XLGMAC
-> equivalent)? Alternatively, could the commit message cite databook
-> evidence that this register exists on every core that uses these ops?
->
-> > +
-> > +     /* 6. Enable Data Path Parity Protection */
-> >       value =3D readl(ioaddr + XGMAC_MTL_DPP_CONTROL);
-> >       /* already enabled by default, explicit enable it again */
-> >       value &=3D ~XGMAC_DPP_DISABLE;
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261207080058.1529334-1-zxyan0222%40gmail.com
+Cheers,
+-Paul
 
