@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CB4F60A381F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C555606A6BA
 	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 18:44:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u8AV+I9E;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbxGYKTw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FDUWxEIk;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ueyx4dtR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,37 +14,37 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=S7ogoaktPditnShY6f2s7BZWM3ibGnttrmSo0oQPmVA=; b=u8AV+I9E+kYe/LDVzgqaGMhesQ
-	Q81uEQdwaGO6/yQGHHij56y0v9RDo4pFd2Hp5K3I5+yQHu1URO6M25gUaBofdIbdf3uAcb2iq4qFO
-	905kz3s7B3ljr0wx2GWyZkc9IM5s9o5nGa6mhrIMqH7o5cxZjPnNaRxn/h5r0z254toED4UzuLVjC
-	f3l5vyakPMCbq+HCNVYOZ5oRQqsIm6B0BM2YPiSsGGzAQUGLRjcJxH7VRggVP7H9kFpK2Jt3rYxL7
-	Kl3dL6lUxwalWayI2qeqFu9ZRGp8dVXEvMFqVCkczuvZ5BMMKZDNW4ohwvTp8h73HbGDPNena1HZH
-	EQAnTSTA==;
+	bh=KqMxj6lxpKfIGtg0E4UFOFrp6oy0nM//m3Eo8fjxqpA=; b=FDUWxEIk61iXhVMStjHQe4OT/X
+	sodeDLO2XRb1XII8co03VxF8mUS8OBlNvUgvFmTYI3gIY59tE5b2GpvEoD3bgdFS0OB4j/609bkjE
+	1G0bVslFHxYdIJu74Nkn7/JFpMWbl9LTybvDp6dmKVlBQnep9aNdKimRmAIL9WKCYfvNk8Q4LCX4Y
+	bupyvw5uAzjlwiJW8dAzhSRtP51TvjHAb9mn55IqmfF52jAO+fw/cPEgicumSn4S3iVxB1LNuWHN2
+	1MBAig/PCrOb+hGYWAXeuwPChRRasiLqS+J9byKefgXQV3sEm6S2SDmhhDje22aachulEtESYNynK
+	8gfG+pLw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbMeQ-0000000Czu6-2qVf;
+	id 1xbMeQ-0000000Cztf-2B0E;
 	Wed, 09 Dec 2026 18:44:26 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbMeK-0000000CzqU-3rMX;
-	Wed, 09 Dec 2026 18:44:21 +0000
+	id 1xbMeJ-0000000Czpd-28pv;
+	Wed, 09 Dec 2026 18:44:19 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5EC4A61808;
-	Wed,  9 Dec 2026 18:44:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F075A1F00A14;
+	by tor.source.kernel.org (Postfix) with ESMTP id 9A53760E28;
 	Wed,  9 Dec 2026 18:44:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A7D31F00A18;
+	Wed,  9 Dec 2026 18:44:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796841860;
-	bh=S7ogoaktPditnShY6f2s7BZWM3ibGnttrmSo0oQPmVA=;
+	s=k20260515; t=1796841858;
+	bh=KqMxj6lxpKfIGtg0E4UFOFrp6oy0nM//m3Eo8fjxqpA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LbxGYKTwJgBAN58bjFI8z2hu2v5LQf81ybJv0T1+HdZyRzayVIqBz8o/rn5QtgWeF
-	 ACrJkRIy3YD+3LIk3tYQ5bMTiUEGtc7DOM/Qs1VgEp6zxIDXmqoQK1HyWPmBUqOnSk
-	 4NiTGC0nHv3JnWLwQ0GVatm/hymVCODwUCUjhIwdqj7ysgS79IAlFjVSEnCpajZqiD
-	 tXXIvy4tco3MuDLUKixfkX66nmmXy4fkVuUvSvwSbjpGpZRKp2C26COAMEnQ1q8HCY
-	 Kojub4ZEfeCXPqJr/qLc4hHQBXoWQJ304RsEM6QELglvKKQyLFCRG+uQx8uyjhGe/7
-	 hb/E0U/tW65wA==
-Subject: Re: [PATCH net-next 06/13] dt-bindings: net: mediatek,net: add
- ralink,rt3883-eth
+	b=Ueyx4dtRJLgrM2oJQE3wJH9sGiUpe9IoapR/2joLom9uVZkRir0jFTM5MgwM2f4fw
+	 GF43DUEMtFt8hEMHwbEUHJj4LUHNRgy3bRAaRdDYTwBmC0EUg72J5RQ7BAvPOvkwH5
+	 7MZUckn0CYGbgd5giS7FeeWxpCh45ix+ComTCxLukSXYF1ynyadQWj7BsW/O9QZurz
+	 41QHwiZTjK0Gp7FtvJqLktH55Y4gHybWjXuNW7LHRDgrK3OxTm6DM378n3B8thNxvt
+	 NFf3w6DH3SL/ltiQnNB8eAr5T3lMj1RjaG6i/jIc5yWIYTRUYCW4sPQPdKNWTQNmvw
+	 5E3IyTCEhUyDw==
+Subject: Re: [PATCH net-next 05/13] dt-bindings: net: mediatek,net: fix the
+ ralink,rt5350-eth constraints
 From: netdev-bot+sashiko@kernel.org
 To: hjf3108@gmail.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -54,11 +54,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  netdev@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-mediatek@lists.infradead.org, dormancygrace@gmail.com
-Date: Wed, 09 Dec 2026 18:44:18 +0000
-Message-ID: <179684185851.3148.5451884359914007059@kernel.org>
-In-Reply-To: <20261205172152.3142989-7-hjf3108@gmail.com>
-References: <20261205172152.3142989-7-hjf3108@gmail.com>
-X-sashiko-severity: Low
+Date: Wed, 09 Dec 2026 18:44:16 +0000
+Message-ID: <179684185677.3148.688627843199496796@kernel.org>
+In-Reply-To: <20261205172152.3142989-6-hjf3108@gmail.com>
+References: <20261205172152.3142989-6-hjf3108@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -73,133 +73,189 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-- [Low] The new `ralink,rt3883-eth` branch in
-  Documentation/devicetree/bindings/net/mediatek,net.yaml only limits…
-- [Low] The concern is that this patch documents `ralink,rt3883-eth` in
-  the compatible enum of…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The rewritten ralink,rt5350-eth branch in
+  Documentation/devicetree/bindings/net/mediatek,net.yaml does not…
+- [Low] The patch is a schema fix ('fix the ralink,rt5350-eth
+  constraints') but has no Fixes: tag.
+- [Low] For ralink,rt5350-eth the patch lowers `clocks`/`clock-names`
+  minItems to 1, but defines no rt5350-specific clock count or name.
 
 --
 
-dt-bindings: net: mediatek,net: add ralink,rt3883-eth
+dt-bindings: net: mediatek,net: fix the ralink,rt5350-eth constraints
 
-This patch adds the ralink,rt3883-eth compatible to the mediatek,net
-binding. It adds an rt3883-specific allOf branch that limits interrupts,
-clocks and resets to one entry each. It also adds rt3883 to the shared
-Ralink branch that forbids mediatek,ethsys and mediatek,wed.
+This patch lowers the top-level clocks/clock-names and resets/reset-names
+minimums in mediatek,net.yaml. It moves the mediatek,ethsys requirement and
+the stricter clock/reset counts into an else: branch that applies to the
+non-rt5350 compatibles. For ralink,rt5350-eth it now forbids
+mediatek,ethsys and mediatek,wed.
+
+> RT5350/MT7628, under ralink,rt5350-eth, have no ethsys syscon and no
+> WED, and fewer clocks and resets. The binding still requires
+> mediatek,ethsys and at least two clocks and three resets, and allows
+> mediatek,wed.
+>
+> Only require these for the MediaTek SoCs, and disallow mediatek,ethsys
+> and mediatek,wed for ralink,rt5350-eth.
+>
+> Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+
+[Severity: Low]
+The subject calls this a fix, but there is no Fixes: tag. Should one be
+added?
+
+The rt5350 if/then block with mediatek,wed: minItems: 2 came from:
+
+  bc41fbbf6faa ("dt-bindings: net: mediatek,net: Correct bindings for MT7981")
+
+The unconditional mediatek,ethsys requirement for ralink,rt5350-eth goes
+back to:
+
+  c78c5a660439 ("dt-bindings: net: mediatek,net: convert to the json-schema")
+
+The global clocks/clock-names minItems: 2 came from:
+
+  06ab21c3cb6e ("dt-bindings: net: mediatek,net: add top-level constraints")
 
 > diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> index a7291852bf65b..5c3ec3b3a4833 100644
+> index 6bbd83c6aaf74..a7291852bf65b 100644
 > --- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
 > +++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-> @@ -25,6 +25,7 @@ properties:
->        - mediatek,mt7981-eth
->        - mediatek,mt7986-eth
->        - mediatek,mt7988-eth
-> +      - ralink,rt3883-eth
->        - ralink,rt5350-eth
-
-[Severity: Low]
-At this commit, of_mtk_match[] in drivers/net/ethernet/mediatek/mtk_eth_soc.c
-has no entry for ralink,rt3883-eth. The enum also takes only one string, so
-ralink,rt5350-eth can't be used as a fallback. Is that intended?
-
-A later patch in the series, "net: ethernet: mtk_eth_soc: add RT3883
-support", seems to resolve this by adding:
-
-	{ .compatible = "ralink,rt3883-eth", .data = &rt3883_data },
-
-That entry has its own RT2880-family register map and caps, so no fallback
-compatible is needed. No in-tree DTS uses the string before the driver
-entry is added, and adding the binding first is the usual order, so this is
-probably fine as is.
-
-[ ... ]
-
-> @@ -440,11 +441,41 @@ allOf:
->          mediatek,wed:
->            minItems: 2
+> @@ -31,11 +31,11 @@ properties:
+>      maxItems: 1
 >  
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: ralink,rt3883-eth
-> +    then:
-> +      properties:
-> +        interrupts:
-> +          maxItems: 1
-> +
-> +        interrupt-names:
-> +          maxItems: 1
-> +
-> +        clocks:
-> +          maxItems: 1
-> +
-> +        clock-names:
-> +          items:
-> +            - const: fe
-> +
-> +        resets:
-> +          maxItems: 1
-> +
-> +        reset-names:
-> +          maxItems: 1
-> +
-> +      required:
-> +        - resets
+>    clocks:
+> -    minItems: 2
+> +    minItems: 1
+>      maxItems: 24
+>  
+>    clock-names:
+> -    minItems: 2
+> +    minItems: 1
+>      maxItems: 24
 
 [Severity: Low]
-Should this branch also forbid the properties that only the newer MediaTek
-SoCs have?
+The top-level minimum is now 1, and the rt5350 then: branch has no clocks
+or clock-names constraint. Does that mean an rt5350 node validates with
+anywhere from 1 to 24 clocks, under any names?
 
-For rt3883, neither this branch nor the shared Ralink branch below rules
-out sram, mediatek,infracfg, mediatek,sgmiisys, mediatek,wed-pcie,
-mediatek,hifsys or power-domains. The shared branch only has:
+clocks and clock-names are still in the top-level required list, but no
+clock name is defined for this compatible. mtk_probe() only looks up the
+names in mtk_clks_source_name[], and rt5350_data.required_clks is
+MT7628_CLKS_BITMAP (0). A misspelled or arbitrary clock name is therefore
+ignored without any warning.
 
-    then:
-      properties:
-        mediatek,ethsys: false
+On RT5350 the ethernet clock is the critical "bus" peripheral clock from
+clk-mtmips.c:
 
-        mediatek,wed: false
+	{ CLK_PERIPH("10100000.ethernet", "bus") },
 
-(The else branches of the mt2701/mt7623 and mt7622 blocks already rule out
-mediatek,pctl and mediatek,pcie-mirror.)
+Later commits in this series limit rt2880/rt3050/rt3883 to clocks:
+maxItems: 1 and clock-names: items: [const: fe]. Should ralink,rt5350-eth
+get a matching clock constraint?
 
-The mediatek,mt7621-eth branch is the closest single-interrupt variant, and
-it does forbid them:
+>  
+>    interrupts:
+> @@ -58,9 +58,11 @@ properties:
+>      maxItems: 1
+>  
+>    resets:
+> +    minItems: 1
+>      maxItems: 3
+>  
+>    reset-names:
+> +    minItems: 1
+>      items:
+>        - const: fe
+>        - const: gmac
+> @@ -442,12 +444,30 @@ allOf:
+>        properties:
+>          compatible:
+>            contains:
+> -            const: ralink,rt5350-eth
+> +            enum:
+> +              - ralink,rt5350-eth
+>      then:
+>        properties:
+> -        mediatek,wed:
+> +        mediatek,ethsys: false
+> +
+> +        mediatek,wed: false
 
-        sram: false
+[Severity: Medium]
+This branch only forbids mediatek,ethsys and mediatek,wed. Should it also
+require resets?
 
-        mediatek,infracfg: false
+The top-level required list is compatible, reg, interrupts, clocks and
+clock-names. An rt5350 node with no resets property therefore passes
+dtbs_check.
 
-        mediatek,wed: false
+The driver can't probe that node, though. For rt5350_data (MT7628_CAPS),
+mtk_hw_init() does:
 
-        mediatek,wed-pcie: false
+drivers/net/ethernet/mediatek/mtk_eth_soc.c:mtk_hw_init() {
+    ...
+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
+		ret = device_reset(eth->dev);
+		if (ret) {
+			dev_err(eth->dev, "MAC reset failed!\n");
+			goto err_disable_pm;
+    ...
+}
 
-As written, an rt3883 node containing something like
-mediatek,sgmiisys = <&x>; or sram = <&y>; would pass dt_binding_check. The
-driver would ignore it, because RT3883_CAPS is (MTK_RGMII | MTK_SHARED_INT |
-MTK_SOC_RT2880) and has no MTK_SGMII, MTK_INFRA or MTK_SRAM.
+device_reset() is __device_reset(dev, false). That calls:
 
-The gap is still there at the end of the series. It also affects
-ralink,rt2880-eth and ralink,rt3050-eth, which "dt-bindings: net:
-mediatek,net: add ralink,rt2880-eth" and "dt-bindings: net: mediatek,net:
-add ralink,rt3050-eth" add to the same two branches. ralink,rt5350-eth
-already had the same gap before this patch.
+	__reset_control_get(dev, NULL, 0, RESET_CONTROL_EXCLUSIVE)
+
+which is not optional, so it returns an error when the node has no reset
+at index 0.
+
+This patch also forbids mediatek,ethsys here, which leaves the reset
+controller as the only FE reset path for this compatible.
+
+This branch also still allows up to three resets named fe/gmac/ppe, while
+the driver only uses index 0. Would resets: maxItems: 1 and reset-names:
+maxItems: 1, plus required: [resets], fit this branch better?
+
+Later in the series, "dt-bindings: net: mediatek,net: add ralink,rt2880-eth"
+and its sibling patches add a block for rt2880/rt3050/rt3883 with exactly
+those constraints. ralink,rt5350-eth is not in that block, even though
+mtk_is_ralink() covers MTK_SOC_MT7628 and it goes through the same
+device_reset() path. Could rt5350 be added to that block, or could the
+same constraints go here?
+
+One small point about the commit message, which says:
+
+  "The binding still requires mediatek,ethsys and at least two clocks
+  and three resets"
+
+resets was never in the required list. dtschema's minItems = maxItems
+fixup only forced three entries when the property was present. Could this
+sentence be reworded?
+
+> +    else:
+> +      properties:
+> +        clocks:
+>            minItems: 2
 
 [ ... ]
 
