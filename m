@@ -2,53 +2,53 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E917606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 16:42:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37FD2606A68A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 16:42:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aNLmPG19;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=OREkc5OQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IhxauAqw;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rcxB9abp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=GFlbwlqNoLrbr0LRvdybctRJWfodeC5uXq/j0Uqhc8k=; b=aNLmPG19VnOczW
-	f16Ztmgkpa7Bsl8niNUHRZQBmDz+xTRAVgzpYpdomzVatqcZE3ciSaigJ1kJVFB3ZITHZFAKlQUnA
-	ibygFRgIa6YagEY9fnCUNtVBy8c78YA9hhjcf0cK1puQuvj9PKn2fRoF6LQh3NdEB4oI8hsFTvCrP
-	p8mkkRhGZRDr/fEV/8X6FhdiPABd8+sdoNlL5D9SAqbcXGTW/SvCiYXzRJQOQ7agCGsyt1Ju342MR
-	GE5gFkwx2z5YiZcgfvpkRpRnVvOoGsKn3r97TXrPuUmMTuVv3EivkrUhcT72rwn0Go34QE5cPYsiV
-	4WlSFbv87hHj2ib9VHkg==;
+	List-Owner; bh=zkXhQRAWFeUwrbYnnwHxqOclXfqJkhXo+72t5nXtmYo=; b=IhxauAqwvkFWCg
+	dk0BA3Drp8oEddJIjNvDyU7uLwlmPh4uOjnJ/L33LrOGeQzOX9tO8UAKrO1IFXME7viIH8kszoRdR
+	on3V/BdH8yszug3wb8tp0kJT6ommbrfASDCVlkvpg7QrmYA/v0sIp9xirbAnchwzVrR+zm4FGRgVu
+	8wmRZ6oVKYwIK6fB9NihK6gumTIcSPL5p5mWj/m4zt5nA42NcCga2qXmtA2RYDbHkD7oMSUCIlg9O
+	eYXgx+hyvm+YRwy79mlcKv5b7mq7xQS2z88thIALqKFPac6V1FL0bbGKaf0XymsIYBOX9VXJBGleO
+	uvdXIfsRvVXbfHEYJMjg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKjt-0000000Cg9l-2RbD;
+	id 1xbKjt-0000000Cg9B-0YBG;
 	Wed, 09 Dec 2026 16:41:57 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKjg-0000000Cfxm-0uN5
+	id 1xbKje-0000000CfpG-3wZD
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 16:41:45 +0000
+	Wed, 09 Dec 2026 16:41:44 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EFB291477;
-	Wed,  9 Dec 2026 08:41:40 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EE1AC1476;
+	Wed,  9 Dec 2026 08:41:38 -0800 (PST)
 Received: from e133894.arm.com (e133894.arm.com [10.2.80.62])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 053C83F7B4;
-	Wed,  9 Dec 2026 08:41:41 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id F292C3F7B4;
+	Wed,  9 Dec 2026 08:41:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796834503; bh=ndj9poKrKEq7Y4nqhE1fj7aBKaJ5YLmYvCiUivjxuTg=;
+	t=1796834501; bh=5DoXXo1t0N/KOOuBTXFhaWI0PGFYJqKIkrpXIfZmJ2I=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=OREkc5OQ7UTgOEzUl72kdhILmfkYcwTcNg7rb1qy9TswOSIFrFIX8J16w2Gy7NU2h
-	 3/sz2n58+SJPt++JPkgI1Tr/XGTuT7wOiCFeVEiLoGySP0i2Ll9b481wVTggAMkosi
-	 TnUUO4BnqTUq1/o5hF1gd7Y0chgBVwLOLGjsL/14=
+	b=rcxB9abpv68oGSwsBH+hBm6AOk0leoEAbiNCqSywKvcGBpAKCD99lyo5Ig7+MhiLn
+	 7EsrdY5W70DPcqGISpvihFjIoJg/Mf87kihxK7zMmr+UIU4ynvv+F+owe62x9agurT
+	 LWX3Yqs3HEx5QlTHkREmqLYTKemkhv5n2V5n6c2o=
 From: Sascha Bischoff <sascha.bischoff@arm.com>
-Date: Wed, 09 Dec 2026 16:41:06 +0000
-Subject: [PATCH v5 13/13] irqchip/gic-v5: Serialise IRS synchronisation
- requests
+Date: Wed, 09 Dec 2026 16:41:05 +0000
+Subject: [PATCH v5 12/13] irqchip/gic-v5: Invalidate the L1 DTE when
+ allocating an L2 device table
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-host_gicv5_fixes-v5-13-1adf97b363aa@arm.com>
+Message-Id: <20261209-host_gicv5_fixes-v5-12-1adf97b363aa@arm.com>
 References: <20261209-host_gicv5_fixes-v5-0-1adf97b363aa@arm.com>
 In-Reply-To: <20261209-host_gicv5_fixes-v5-0-1adf97b363aa@arm.com>
 To: Marc Zyngier <maz@kernel.org>, 
@@ -63,9 +63,8 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  Sascha Bischoff <sascha.bischoff@arm.com>
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_084144_305424_209C6D43 
-X-CRM114-Status: UNSURE (   9.89  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261209_084143_081537_4EDDC695 
+X-CRM114-Status: GOOD (  12.54  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -85,58 +84,84 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-IRS_SYNCR writes are ignored while IRS_SYNC_STATUSR.IDLE is clear.
-Concurrent calls to gicv5_irs_syncr() can overlap, causing a request
-to be dropped. A caller can then observe the earlier request
-completing and assume that its own events have been processed.
+Allocating an L2 device table makes its parent L1 DTE valid, but the
+single-device invalidation performed during device registration does
+not invalidate that L1 DTE. An ITS that cached the L1 DTE while it was
+invalid can therefore continue dropping events for DeviceIDs in its
+range.
 
-The existing host caller is serialised by the LPI irqdomain mutex.
-Upcoming KVM callers will not share that serialisation and may run
-in atomic context. Serialise the request and completion poll with a
-raw spinlock, and use atomic polling.
+Invalidate the L1 DTE and wait for completion immediately after
+publishing the new L2 table. This also covers a registration that
+subsequently fails, leaving the L2 table allocated and its parent L1
+DTE valid. Keep single-device invalidations for device registration
+and teardown when updating individual L2 DTEs.
 
+Fixes: 57d72196dfc85 ("irqchip/gic-v5: Add GICv5 ITS support")
+Reported-by: Fuad Tabba <fuad.tabba@linux.dev>
 Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
 Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 Acked-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/r/20261112145814.853424-1-fuad.tabba@linux.dev
 ---
- drivers/irqchip/irq-gic-v5-irs.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/irqchip/irq-gic-v5-its.c | 24 ++++++++++++++++++------
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/irqchip/irq-gic-v5-irs.c b/drivers/irqchip/irq-gic-v5-irs.c
-index 4edf787f3f97f..ead76560ea08f 100644
---- a/drivers/irqchip/irq-gic-v5-irs.c
-+++ b/drivers/irqchip/irq-gic-v5-irs.c
-@@ -10,6 +10,7 @@
- #include <linux/log2.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
-+#include <linux/spinlock.h>
- 
- #include <linux/irqchip.h>
- #include <linux/irqchip/arm-gic-v5.h>
-@@ -22,6 +23,8 @@
- #define LPI_ID_BITS_LINEAR		12
- 
- static DEFINE_PER_CPU_READ_MOSTLY(struct gicv5_irs_chip_data *, per_cpu_irs_data);
-+/* Synchronization requests must not overlap in an IRS Domain. */
-+static DEFINE_RAW_SPINLOCK(irs_sync_lock);
- static LIST_HEAD(irs_nodes);
- 
- static u32 irs_readl_relaxed(struct gicv5_irs_chip_data *irs_data,
-@@ -507,10 +510,11 @@ void gicv5_irs_syncr(void)
- 		return;
- 
- 	syncr = FIELD_PREP(GICV5_IRS_SYNCR_SYNC, 1);
-+	guard(raw_spinlock_irqsave)(&irs_sync_lock);
- 	irs_writel_relaxed(irs_data, syncr, GICV5_IRS_SYNCR);
- 
--	gicv5_wait_for_op(irs_data->irs_base, GICV5_IRS_SYNC_STATUSR,
--			  GICV5_IRS_SYNC_STATUSR_IDLE);
-+	gicv5_wait_for_op_atomic(irs_data->irs_base, GICV5_IRS_SYNC_STATUSR,
-+				 GICV5_IRS_SYNC_STATUSR_IDLE, NULL);
+diff --git a/drivers/irqchip/irq-gic-v5-its.c b/drivers/irqchip/irq-gic-v5-its.c
+index d2fb2835c164f..c624daa6e1d6c 100644
+--- a/drivers/irqchip/irq-gic-v5-its.c
++++ b/drivers/irqchip/irq-gic-v5-its.c
+@@ -383,17 +383,17 @@ static __le64 *gicv5_its_device_get_itte_ref(struct gicv5_its_dev *its_dev,
+ 	return &l2_itt[l2_idx];
  }
  
- int gicv5_irs_register_cpu(int cpuid)
+-static int gicv5_its_device_cache_inv(struct gicv5_its_chip_data *its,
+-				      struct gicv5_its_dev *its_dev)
++static int __gicv5_its_device_cache_inv(struct gicv5_its_chip_data *its,
++					u32 device_id, u8 event_id_bits, bool l1)
+ {
+ 	u32 devicer;
+ 	u64 didr;
+ 
+-	didr = FIELD_PREP(GICV5_ITS_DIDR_DEVICEID, its_dev->device_id);
++	didr = FIELD_PREP(GICV5_ITS_DIDR_DEVICEID, device_id);
+ 	devicer = FIELD_PREP(GICV5_ITS_INV_DEVICER_I, 0x1)	|
+ 		  FIELD_PREP(GICV5_ITS_INV_DEVICER_EVENTID_BITS,
+-			     its_dev->itt_cfg.event_id_bits)	|
+-		  FIELD_PREP(GICV5_ITS_INV_DEVICER_L1, 0x0);
++			     event_id_bits)			|
++		  FIELD_PREP(GICV5_ITS_INV_DEVICER_L1, l1);
+ 
+ 	guard(raw_spinlock_irqsave)(&its->inv_lock);
+ 
+@@ -403,6 +403,13 @@ static int gicv5_its_device_cache_inv(struct gicv5_its_chip_data *its,
+ 	return gicv5_its_cache_sync(its);
+ }
+ 
++static int gicv5_its_device_cache_inv(struct gicv5_its_chip_data *its,
++				      struct gicv5_its_dev *its_dev)
++{
++	return __gicv5_its_device_cache_inv(its, its_dev->device_id,
++					    its_dev->itt_cfg.event_id_bits, false);
++}
++
+ /*
+  * Allocate a level 2 device table entry, update L1 parent to reference it.
+  * Only used for 2-level device tables, and it is called on demand.
+@@ -442,7 +449,12 @@ static int gicv5_its_alloc_l2_devtab(struct gicv5_its_chip_data *its,
+ 		FIELD_PREP(GICV5_DTL1E_VALID, 0x1);
+ 	its_write_table_entry(its, &l1devtab[l1_index], l1dte);
+ 
+-	return 0;
++	/*
++	 * Invalidate any cached L1 DTE before using the new L2 table.
++	 * With L1 set, EVENTID_BITS uses the maximum ITS_IDR2.EVENTID_BITS
++	 * value regardless of the supplied value.
++	 */
++	return __gicv5_its_device_cache_inv(its, l1_index << l2_bits, 0, true);
+ }
+ 
+ static __le64 *gicv5_its_devtab_get_dte_ref(struct gicv5_its_chip_data *its,
 
 -- 
 2.34.1
