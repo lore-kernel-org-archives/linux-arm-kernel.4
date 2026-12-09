@@ -2,106 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA1E606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 13:50:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A003606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 13:52:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dkORgIrh;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VR3nmivo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F45IvyXU;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HKHH9nJN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=vRJkeqOGkrFevAcCxnRiEIERZrXEhRn5HeS2D497wX0=; b=dkORgIrhhKL7YZFwUGvmdRAICP
-	Np6ahhUhVg9q2fHwNnp8KlImlB9ZlSTUCagY8ArNbJyWzvNY7MQH4Yf3di5rOVpb87e+sUE+6TnmZ
-	8cj/NLseW4eOc2KjIim1FUQPnAUXs2hNXWukC1l6gWqqSR1te6esqwjRzX6slIdxgvAaSSWoUXvXI
-	Jjzds5Wi5mTw6CAECqtIZawAMCWEEwIw4620OKxOx1+QS6GsQ4VNvrOI/An1qhMXyCvx0KUW1nthx
-	7jSXIUzgBCDmGn9dSp4hSvauCVVFXHEMJfe+ODTbKfWn0y1aJGem+AlSwvhnP50xlRPaSYLUzZWrC
-	5T8/Kfjw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=UAHRxtShsz6UwCmT2nFbwR/YkB70Gm7CBCSUL2F+Lfc=; b=F45IvyXULzwvgS
+	guKOyDRqq9BUx7pF2yTRRpF0Xt0lBvxu3RAcfT9sRRSNwZtz9jUFRFphpctfbT3T0AAEovbCQqga2
+	XpcTPf0R4WpGtbw6dR8dotbvQ7ijOOKmoW0kZUFvR9NEtZS2paMkB4sGSB3szTgm3jAIfqEZZvHM0
+	JGNwgWqOVXJjkoFhgKnTWBw+worhfqRBK7UpRt9sEQ9skplCloD/TQ7nlRudV0Q9DWiLk9cQ3yCxr
+	bNgvWraSc78B8KL6GDx0r1+sZiVY7kT7IpDAwB0SLWtlXakLMCbEO3jvCzTL+b4BXvT5LFk5a5uXf
+	wmlTyxRcydvrCy33B0rg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbI4A-0000000CBNH-2tZB;
-	Wed, 09 Dec 2026 13:50:42 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbI5l-0000000CBZ2-0zCa;
+	Wed, 09 Dec 2026 13:52:21 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbI49-0000000CBMy-1eSN
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 13:50:41 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 825C3623EA;
-	Wed,  9 Dec 2026 13:50:40 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796824240;
-	b=glZCt5QQRNHHZkImzdJwTsVrHSiHsQztDh3Z4AJVI2FYUM0+zgqDldv8/rM3PFwEhWNQ
-	 pFP/b3KYBQ3rVs1IdxA/cbU084RrI2qUzWjR26PNlHuZ/JfXy8N9fr8g4lIlLFw49RH3J
-	 t5UL5VZQ6AdUxUELjw0bXDUOS9W/NezJAj/THVoO+t7GdGwy9vsiPU1YumD10GJQNK/AR
-	 zrijqXQEQgATh7sxb9OvVxcuSzCexi10G/MwSjbKi5v6NjOcpTqBOCg463z5gUbNMo/Ib
-	 DUYY9bg2AiqxMops5sJZ7ncCSN9HRqSJygOM+IYm2cYW98bwBzszPE3hjWtmCtMdR+w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796824240;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=vRJkeqOGkrFevAcCxnRiEIERZrXEhRn5HeS2D497wX0=;
-	b=1GeWRW5pofsaOA44l7XhRYVNlHW9wai5WHOeUp51qejOvjsUfuveh71izkMaxjtJyg18
-	 40ysTlUWezkx678HWtoC+0SRH5SBPmlULKv/11swixCIfx2VzAchlQmeTL7VQ/UCaGy4a
-	 CZPFnewHweCctyyWpZGYJ24YfXgWOG03IPh36YahfKDm3Dsr7DuycDH6fiBgg529g3vbS
-	 CP8PPachKINp3Od5Zgw5eTyw4GVrCRfb/Z47KZTjCyA2IpLDEi5GvLKeqFzlnuNBpRJXM
-	 mObgnOiF5FySoysg8G9ZaNijoDIlX02LHGMj/Rz9GvQW1+9ohzi4I+LJipBjOjiQ3pQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BBF881F0092B;
-	Wed,  9 Dec 2026 13:50:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796824240;
-	bh=vRJkeqOGkrFevAcCxnRiEIERZrXEhRn5HeS2D497wX0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=VR3nmivoU3VPRdjU+akb5PzESWwILrh587RjETS/WGEsIFHKcHIfq3YisTteevLxW
-	 n8NZf0VbvacbQCu5hwPyEaxHi+Cl9wCVsW4zST73qzfcq8ktMgCtycJifqLLhtfPPM
-	 1J6u10MDrWbLk8AZQdR4mVyq3vRRP4Pl/lD6tXsSEcw/fKymJaGolvrD9bP9QEmmLM
-	 17gRl+7bWs9jFgDUI7LNDvW/mOoKrSeD1MpZVqWQvY3Qj2EPxfSUk+2bmVIfUn/ynq
-	 AJ/yAV1ZmC7yNSWwWOW7zp07MNWAoaW3RIuUKBqLluNuhOLXq8BgfAR6aq1nOfprus
-	 /gsiueoTNNMLw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1F7235196A;
-	Wed,  9 Dec 2026 13:50:39 +0000 (UTC)
-From: James Buck via B4 Relay <devnull+jbuck2005.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 08:50:38 -0500
-Subject: [PATCH v2] firmware: arm_scmi: sensors: Reject SENSOR_CONFIG_SET
- before protocol v2.0
+	id 1xbI5h-0000000CBXv-2gX5;
+	Wed, 09 Dec 2026 13:52:19 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id E53E61A19E0;
+	Wed,  9 Dec 2026 13:52:15 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B851C601DE;
+	Wed,  9 Dec 2026 13:52:15 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4397011ED1852;
+	Wed, 09 Dec 2026 14:52:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796824330; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=UAHRxtShsz6UwCmT2nFbwR/YkB70Gm7CBCSUL2F+Lfc=;
+	b=HKHH9nJN2f/gA8oWu99uI7TZhLzZK+VoDRY/IUNfBMeB8WBV57cvD/4JEpoCG39QaFPTrs
+	haKz6aKY9BUE3T8i7R55KZxFhaPXin72fvnhP+JAdroQYQhqGD4fC3+jIPl/OrfgFJoAcb
+	nJ5LGoYg9zcle/GOKDj07zHEwwDcSmQ7mtJhqzNjoIrYeOUZbW8SA7ns/OSRyZ9YIu8V7E
+	Dzcua7HSihwsbvQ3kvuW/jAuKGvo3XzRPRTI8MLi+NrTR/5lp/y4aqBRbTkgGL7X97sij3
+	A1AeI+C/CP9LgVwxm5QTDjg52rbXh4QFEGbkPZ/TYAElcXyk9Pqtu8By9SBpjg==
+Message-ID: <75099c13-4118-49e6-9c60-c6142e0148fa@bootlin.com>
+Date: Wed, 9 Dec 2026 14:52:02 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-scmi-cfg-v2-v2-1-f753098854c3@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
- vPSU3UzU4B8JSMDIzNDIwNL3eLk3Ezd5LR03TIjXUvDZFODNFMzs2SLZCWgjoKi1LTMCrBp0bG
- 1tQBk+dGpXQAAAA==
-X-Change-ID: 20261209-scmi-cfg-v2-91c50f566c8c
-To: Sudeep Holla <sudeep.holla@kernel.org>, 
- Cristian Marussi <cristian.marussi@arm.com>
-Cc: arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, James Buck <jbuck2005+linux@gmail.com>, 
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: stmmac: dwmac-rk: Stop the DMA on shutdown
+To: Alexey Charkov <alchark@flipper.net>, Heiko Stuebner <heiko@sntech.de>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Roger Chen <roger.chen@rock-chips.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
  stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796824238; l=2327;
- i=jbuck2005@gmail.com; s=20261208; h=from:subject:message-id;
- bh=0HArSo2MJ4hcH5/9w/UqA8EEyCPfFvmKuO+dUVOBOM4=;
- b=17Lg82wNeiRI8JiV7Km7CHAtvwf1FDkgbLRyyEtTCH0mnoWMZOfjmWPf09SveBAG9E9Tz8+Vf
- xUGEvYEAhUyAeMeePzuoYR+TQjPKqYRz6fb6r7wEhO6ylSmDGDGH8Yc
-X-Developer-Key: i=jbuck2005@gmail.com; a=ed25519;
- pk=LmNzr/W1tT/QVymgnQF1QVNS3MKhPSgg38UOQ0gYYGw=
-X-Endpoint-Received: by B4 Relay for jbuck2005@gmail.com/20261208 with
- auth_id=1805
-X-Original-From: James Buck <jbuck2005@gmail.com>
+References: <20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f@flipper.net>
+Content-Language: en-US
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+In-Reply-To: <20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f@flipper.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_055217_821815_D6E6BA63 
+X-CRM114-Status: GOOD (  12.93  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,73 +80,42 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: jbuck2005@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: James Buck <jbuck2005+linux@gmail.com>
+Hi Alexey,
 
-SENSOR_CONFIG_SET was introduced in version 2.0 of the SCMI sensor
-protocol, but scmi_sensor_config_set() sends it whatever version the
-platform reports. A platform that implements an older version fails
-the request with whatever error its firmware picks, and callers cannot
-tell that apart from a real failure to configure a sensor.
+On 12/9/26 12:07, Alexey Charkov wrote:
+> Close a running interface on shutdown, so that the GMAC stops its
+> receive DMA before kexec hands its memory to the next kernel. Do it in
+> the glue driver, as it lacks a .shutdown callback and nothing else on
+> the platform bus stops the controller: received frames otherwise keep
+> landing in buffers the old kernel had posted, until the next kernel
+> probes the GMAC and resets it.
+> 
+> Don't rely on userspace taking the interface down first, as kexec-tools
+> does by default but not with --no-ifdown, nor an initramfs loader that
+> issues the kexec syscalls itself: on an RK3576 board with the link up
+> and LAN traffic flowing, the next kernel then fails to unpack its
+> initramfs ("ZSTD-compressed data is corrupt") or oopses later, with
+> frames sent after the handover found in its memory.
 
-That matters since scmi-hwmon started to enable every sensor with
-SENSOR_CONFIG_SET at probe and to drop the ones where that fails: on
-such a platform it now drops all of them. The CIX Sky1 firmware
-reports version 1.0 of the sensor protocol and is one of them.
+I'm wondering if we should generalize that for other platform glues
+in stmmac, this is generic enough to consider putting that into
+stmmac_platform.c. Let's leave the other bus types alone, dwmac-motorcomm
+does its own thing for example, but it's on PCI.
 
-Return -EOPNOTSUPP without sending anything when the platform reports
-a sensor protocol version older than 2.0. From version 2.0 on the
-command is mandatory, so a failure there is still reported as one.
+sun8i has a shutdown, it would call the new helper + do its own shutdown
+thing.
 
-Tested on an Orange Pi 6 (CIX Sky1, sensor protocol 1.0): all hwmon
-channels and thermal zones of scmi-hwmon are kept again.
+Can you implement it that way ?
 
-Fixes: 7b83c5f41088 ("firmware: arm_scmi: Add SCMI v3.0 sensor configuration support")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Buck <jbuck2005+linux@gmail.com>
----
-Changes in v2:
-- Check the protocol version instead of asking the platform (Cristian).
-- Fixes the sensor config commit instead of the hwmon one.
-- Drop the scmi_protocol.h comment change.
-- Patch 2/2 of v1 was applied by Guenter and is not resent.
-- Link to v1: https://lore.kernel.org/r/20261208-scmi-cfg-v1-0-d5c3308f348d@gmail.com
----
- drivers/firmware/arm_scmi/sensors.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/firmware/arm_scmi/sensors.c b/drivers/firmware/arm_scmi/sensors.c
-index 8cc78393c..91810ac5a 100644
---- a/drivers/firmware/arm_scmi/sensors.c
-+++ b/drivers/firmware/arm_scmi/sensors.c
-@@ -809,6 +809,10 @@ static int scmi_sensor_config_set(const struct scmi_protocol_handle *ph,
- 	if (sensor_id >= si->num_sensors)
- 		return -EINVAL;
- 
-+	/* SENSOR_CONFIG_SET was introduced in version 2.0 of the protocol */
-+	if (PROTOCOL_REV_MAJOR(ph->version) < 0x2)
-+		return -EOPNOTSUPP;
-+
- 	ret = ph->xops->xfer_get_init(ph, SENSOR_CONFIG_SET,
- 				      sizeof(*msg), 0, &t);
- 	if (ret)
-
----
-base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
-change-id: 20261209-scmi-cfg-v2-91c50f566c8c
-
-Best regards,
--- 
-James Buck <jbuck2005@gmail.com>
-
+Maxime
 
 
