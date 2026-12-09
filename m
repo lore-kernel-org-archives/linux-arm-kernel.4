@@ -2,79 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8640606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 22:58:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01033606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 23:01:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qUmgbUsm;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mZKAdEu/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PkVG+gkC;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cLepqjyA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=h50y3W6veknal65nw3hfjWN8lnI6o8Bih0jWmLXv7Dk=; b=qUmgbUsm4oYVfrdWJn4VwjzoZQ
-	UMsqX9PfPuylyrKOyMbAtbDiAhTIAlBx58RlY4SwlqlXyCT/XY+Hq2NrdeAKDx9D9tkaZ6E2KLXEK
-	x45teNRfSyt50xEwNpqAkXUEZhQ/MINv5rYg/XjHW2bLh7OPp9pGDROFy9t5T1GmVRq3QnpBXuo0l
-	KS+eegpvJh+7VVYZpz9BYw4lVzkj3DbSFg3TNIbsdaq7e3pmJ2d5T0O32r+eXNxUxviACCAJPNuY4
-	eJxk+XTDqq/mUmNTiWv+ple9zmw4ElNRvQzY2iuf8yfehXDPyfB7Adb/A0/EHlA12Wv+pZyDQLSgY
-	g5mjKjsQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Oe95R1dMbsoG8wJPSI04ajk2nGDTgIRP7xqeb/zpQSI=; b=PkVG+gkCMQloQo
+	/CcAt+bSQw01Q4/5nEKl4B9UeMNe/ygnWNotFT9hqsdBw74/u1+NQSkiehIwi2eGspPG7JDLLWB+B
+	KdsWR9QAKZP13kx7FyLIMrHlx8cxOZ8mVgRQPVnyvU2fp6l2Qdv1YQtBzOG/q5bypNQm8KrDqHjZj
+	MU7RLLXatRcQKt/IJJNE9pimLUtBv/aesaZXhxjUviADgVJDvFfyaumLh2GsSE9LAxriARUeCg/uQ
+	GcXLJQ4cYgOYvusv4FPaAdEjPk3R0bXP8LU/xr79X32Gd1gLNJS+6KxMPjHwhfEpVhM+jJolOQTbt
+	65EKF0OXoUoC+jEgha6w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbQc7-0000000DPjx-2D7d;
-	Wed, 09 Dec 2026 22:58:19 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbQeo-0000000DPwd-08Ok;
+	Wed, 09 Dec 2026 23:01:06 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbQc6-0000000DPjg-0PH8;
-	Wed, 09 Dec 2026 22:58:18 +0000
+	id 1xbQem-0000000DPwT-0g3m
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 09 Dec 2026 23:01:04 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E42686159A;
-	Wed,  9 Dec 2026 22:58:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EB251F0092B;
-	Wed,  9 Dec 2026 22:58:16 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3F94D612A1;
+	Wed,  9 Dec 2026 23:01:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B52961F0092B;
+	Wed,  9 Dec 2026 23:01:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796857096;
-	bh=h50y3W6veknal65nw3hfjWN8lnI6o8Bih0jWmLXv7Dk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=mZKAdEu/Ar1xEzC7NQ4Sabmu+RJ/c6G3YiJwSxcqWXG9FYCS50EWTx8Oo50L6vP/w
-	 jS8mNzmT39RgcRby5CAlDhUPZODHp0KFZePl8suL7YGZ408XIL7pzkk4pnbwG3IC3d
-	 5HA8XKa8kJjiVokJRm/0DyDPlZemcVcYygS8V8bSVXtD/6apICIq1CMA1nbA03CkP6
-	 4tUrd3GbgBeEC/IMjjx48dOW082jH00cTWvFEkO+2bKQ3u80UoSRXhLf/J7nXU4H3i
-	 BQN4CMeB0zUaH5Ay6+dhkbejUQD/hUyWX9QeFl0eeuYZJWLPA3qQmp2I/rIPgEufCm
-	 WLoO14rEtDPMQ==
-Date: Wed, 9 Dec 2026 16:58:15 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Niklas Cassel <cassel@kernel.org>, Hans Zhang <18255117159@163.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>, Yue Wang <yue.wang@amlogic.com>,
-	Rob Herring <robh@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Keith Busch <kbusch@kernel.org>, mx2pg@pm.me,
-	Lukas Wunner <lukas@wunner.de>, Frank Li <Frank.Li@nxp.com>,
-	Mahesh Vaidya <mahesh.vaidya@altera.com>,
-	Ricardo Pardini <ricardo@pardini.net>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>,
-	Jingoo Han <jingoohan1@gmail.com>,
-	Myron Stowe <myron.stowe@redhat.com>, Jon Mason <jdmason@kudzu.us>,
-	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH v2 3/3] PCI: meson: Remove redundant MPS configuration
-Message-ID: <20261209225815.GA1680263@bhelgaas>
+	s=k20260515; t=1796857263;
+	bh=Oe95R1dMbsoG8wJPSI04ajk2nGDTgIRP7xqeb/zpQSI=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=cLepqjyA+XKR1RO2O46dXu6aLbLFs4eFR+QaPcHP6SkeFPVW6ktb3UrwP7cnlbbHU
+	 92zFcKB53kmQkW+R+LqM4cYWsTvt3+1Gr7Iktv2FGYfshEhHI1cYcPigzKaRlqaeTN
+	 qVBA67TgJc1cc5XBk3sfyZQ9Qug+yTAkb3/v+W6sUaaUyGSe/iVWAxomer4otsrfpa
+	 f+DPs1SdfdQj6vdzPsq58qLObhNtYSUBRwybpK0/7wVq/AdpqDSVKsQeyuLpsA9VvM
+	 AUP48SJA8e3NtQbSJsLhF4Z/zk0hgRm2oJP46WSeFnEs1eqS7bhT/ZRXxkAvowavXl
+	 /WpYJQaZ6Li7A==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208212131.GA1595470@bhelgaas>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v7 3/6] clk: Add Cortina Systems CS7542 clocks
+From: Brian Masney <masneyb@kernel.org>
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <masneyb@kernel.org>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org
+In-Reply-To: <20261208-cs7542-syscon-v7-3-94bc3b586968@gmail.com>
+References: <20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com>
+ <20261208-cs7542-syscon-v7-3-94bc3b586968@gmail.com>
+Date: Wed, 09 Dec 2026 18:00:57 -0500
+Message-Id: <179685725722.364129.13176771017870447526.b4-review@b4>
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3992; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=x4fLaTxUWmpRc03Fix/5dtUKSnLF+ZbFdHBRTrnybTo=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLIl766anvDL/ZiodO2kkMm+Wg78ymGJHaEWf6fM2iV10
+ FmnLGhKRykLgxgXg6yYIsuSXKOCiNRVtvfuaLLAzGFlAhnCwMUpABOJ6WZkeBbhylQ+9/6TVRIf
+ 7505vq3HZ8oXQ8+vZZ6Bp/6oyfyQsWdkOHvdgCev/UTKT8+EsL1NPX0b5O7K5l77/i33M7OFwba
+ HrAA=
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,166 +82,123 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-24.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-[cc->to: Hans]
+Hi Fil,
 
-On Tue, Dec 08, 2026 at 03:21:31PM -0600, Bjorn Helgaas wrote:
-> On Tue, Oct 20, 2026 at 02:28:57PM +0200, Niklas Cassel wrote:
-> > From: Hans Zhang <18255117159@163.com>
-> > 
-> > The Meson PCIe controller driver manually configures maximum payload
-> > size (MPS) through meson_set_max_payload, duplicating functionality now
-> > centralized in the PCI core.  Deprecating redundant code simplifies the
-> > driver and aligns it with the consolidated MPS management strategy,
-> > improving long-term maintainability.
+> Register the strap-selected APB clock early so the Cortex-A9 timers
+> can use it during time initialization. Register CPU and AXI clocks
+> at platform probe and defer lookups until both are available.
 > 
-> *Sort of* duplicated.  It looks like meson_set_max_payload() has
-> always been broken because it always set the Root Port MPS to 256,
-> regardless of what downstream devices supported.
+> The rates are the seven hardware modes reported by the vendor
+> kernel and bootloader. The upstream mapping is limited to these
+> outputs until the parents of the PCIe clock gates are known.
 > 
-> This series makes the core smarter and less broken than that, so we
-> should definitely remove meson_set_max_payload(), and removing it
-> should actually *fix* things, e.g., downstream devices that only
-> support 128B MPS.
-> 
-> We might even consider a Fixes tag, although this area is sensitive
-> enough that I would hesitate to backport to stable, at least for a
-> while:
-> 
-> Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe controller driver")
+> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+> ---
+>  drivers/clk/Kconfig      |  12 ++++
+>  drivers/clk/Makefile     |   1 +
+>  drivers/clk/clk-cs7542.c | 172 +++++++++++++++++++++++++++++++++++++++++++++++
+>  3 files changed, 185 insertions(+)
+>
+> diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
+> index 97db129f184e..9121f15bcff8 100644
+> --- a/drivers/clk/Kconfig
+> +++ b/drivers/clk/Kconfig
+> @@ -66,6 +66,18 @@ config COMMON_CLK_APPLE_NCO
+>  	  found on Apple SoCs such as t8103 (M1). The blocks are typically
+>  	  generators of audio clocks.
+>  
+> +config COMMON_CLK_CS7542
+> +	bool "Cortina Systems CS7542 clocks" if COMPILE_TEST && !ARCH_CORTINA_ACCESS
 
-Can you chime in, Hans?  I think meson was previously broken and we
-should say something like this:
+ARCH_CORTINA_ACCESS is not defined in this series, nor in next right
+now.
 
-  PCI: meson: Remove dangerous MPS configuration
+> +	depends on ARCH_CORTINA_ACCESS || COMPILE_TEST
+> +	depends on OF && HAS_IOMEM
+> +	default ARCH_CORTINA_ACCESS
+> +	select MFD_SYSCON
+> +	help
+> +	  Provide the APB, CPU and AXI clock rates selected by the boot
+> +	  straps on the Cortina CS7542 SoC. The Cortex-A9 timer needs its
+> +	  APB clock before platform devices probe. CPU and AXI are
+> +	  registered when the clock controller platform device probes.
+> +
+>  config COMMON_CLK_MAX77686
+>  	tristate "Clock driver for Maxim 77620/77686/77802 MFD"
+>  	depends on MFD_MAX77686 || MFD_MAX77620 || COMPILE_TEST
+> diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
+> index 99377a13ebc5..c0411a6376ac 100644
+> --- a/drivers/clk/Makefile
+> +++ b/drivers/clk/Makefile
+> @@ -66,6 +66,7 @@ obj-$(CONFIG_COMMON_CLK_CDCE706)	+= clk-cdce706.o
+>  obj-$(CONFIG_COMMON_CLK_CDCE925)	+= clk-cdce925.o
+>  obj-$(CONFIG_ARCH_CLPS711X)		+= clk-clps711x.o
+>  obj-$(CONFIG_COMMON_CLK_CS2000_CP)	+= clk-cs2000-cp.o
+> +obj-$(CONFIG_COMMON_CLK_CS7542)		+= clk-cs7542.o
+>  obj-$(CONFIG_COMMON_CLK_EP93XX)		+= clk-ep93xx.o
+>  obj-$(CONFIG_ARCH_SPARX5)		+= clk-sparx5.o
+>  obj-$(CONFIG_COMMON_CLK_EN7523)		+= clk-en7523.o
+> diff --git a/drivers/clk/clk-cs7542.c b/drivers/clk/clk-cs7542.c
+> new file mode 100644
+> index 000000000000..e97024549fa8
+> --- /dev/null
+> +++ b/drivers/clk/clk-cs7542.c
+> @@ -0,0 +1,172 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/* Cortina Systems CS7542 global clocks. */
+> +
+> +#include <linux/bitfield.h>
+> +#include <linux/clk-provider.h>
+> +#include <linux/err.h>
+> +#include <linux/init.h>
+> +#include <linux/mfd/syscon.h>
+> +#include <linux/of.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/printk.h>
+> +#include <linux/regmap.h>
+> +#include <linux/smp.h>
+> +
+> +#include <dt-bindings/clock/cortina,cs7542-clock.h>
+> +
+> +#define CS7542_GLOBAL_STRAP	0x0c
+> +#define CS7542_STRAP_SPEED	GENMASK(3, 1)
+> +#define CS7542_NUM_CLKS		3
+> +
+> +/* Rates from the GPL vendor kernel's get_platform_clk(). */
+> +static const unsigned long cs7542_rates[][CS7542_NUM_CLKS] = {
+> +	/* APB, CPU, AXI */
 
-  meson_pcie_host_init() previously set the Root Port Max_Payload_Size
-  to 256, which was an optimization as long as downstream devices had
-  Max_Payload_Size Supported of at least 256.
+You should be able to model these at dividers so that you have an actual
+clock tree in debugfs. For example:
 
-  But if a downstream device with MPSS=128 issued a MemRd larger than
-  128, it could receive a completion larger than it could handle,
-  resulting in a Malformed TLP error.
+> +	{ 100000000, 400000000, 133333333 },
 
-  The PCI core now increases the Root Port MPS as long as it remains
-  less than or equal to the MPSS of all downstream devices, so the
-  dangerous meson optimization is no longer necessary.
+CPU=400 MHz, AXI=CPU/3, APB=CPU/4
 
-  Remove meson_size_to_payload() and related code.
+> +	{ 100000000, 600000000, 150000000 },
 
-Looking at the patch again, I think it's kind of messy to mix up the
-MRRS changes with the MPS one.
+CPU=600 MHz, AXI=CPU/4, APB=CPU/6
 
-AFAICS there's actually no functional change in the MRRS part; the
-only difference is the rename, comment change, and warning text
-change.  Those all make sense (at least to the extent that they're
-meson-specific, which I doubt), but IMO doing them in the same patch
-adds confusion.  I think it would be better to do them separately and
-decide why meson needs it at all.
+> +	{ 100000000, 700000000, 140000000 },
 
-> > With meson_set_max_payload() gone, meson_size_to_payload() is only used
-> > for MRRS.  Rename it to meson_size_to_mrrs(), update its comment and
-> > warning message, and drop the now-unused PCIE_CAP_MAX_PAYLOAD_SIZE and
-> > MAX_PAYLOAD_SIZE macros.
-> > 
-> > Reviewed-by: Manivannan Sadhasivam <mani@kernel.org>
-> > Signed-off-by: Hans Zhang <18255117159@163.com>
-> > Signed-off-by: Niklas Cassel <cassel@kernel.org>
-> > ---
-> >  drivers/pci/controller/dwc/pci-meson.c | 27 ++++----------------------
-> >  1 file changed, 4 insertions(+), 23 deletions(-)
-> > 
-> > diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
-> > index 8559d132dcde..48e88e425474 100644
-> > --- a/drivers/pci/controller/dwc/pci-meson.c
-> > +++ b/drivers/pci/controller/dwc/pci-meson.c
-> > @@ -21,7 +21,6 @@
-> >  
-> >  #define to_meson_pcie(x) dev_get_drvdata((x)->dev)
-> >  
-> > -#define PCIE_CAP_MAX_PAYLOAD_SIZE(x)	((x) << 5)
-> >  #define PCIE_CAP_MAX_READ_REQ_SIZE(x)	((x) << 12)
-> >  
-> >  /* PCIe specific config registers */
-> > @@ -37,7 +36,6 @@
-> >  #define PM_CURRENT_STATE(x)		(((x) >> 7) & 0x1)
-> >  
-> >  #define PORT_CLK_RATE			100000000UL
-> > -#define MAX_PAYLOAD_SIZE		256
-> >  #define MAX_READ_REQ_SIZE		256
-> >  #define PCIE_RESET_DELAY		500
-> >  #define PCIE_SHARED_RESET		1
-> > @@ -256,45 +254,29 @@ static void meson_pcie_ltssm_enable(struct meson_pcie *mp)
-> >  	meson_cfg_writel(mp, val, PCIE_CFG0);
-> >  }
-> >  
-> > -static int meson_size_to_payload(struct meson_pcie *mp, int size)
-> > +static int meson_size_to_mrrs(struct meson_pcie *mp, int size)
-> >  {
-> >  	struct device *dev = mp->pci.dev;
-> >  
-> >  	/*
-> > -	 * dwc supports 2^(val+7) payload size, which val is 0~5 default to 1.
-> > +	 * dwc supports 2^(val+7) MRRS, which val is 0~5 default to 1.
-> >  	 * So if input size is not 2^order alignment or less than 2^7 or bigger
-> >  	 * than 2^12, just set to default size 2^(1+7).
-> >  	 */
-> >  	if (!is_power_of_2(size) || size < 128 || size > 4096) {
-> > -		dev_warn(dev, "payload size %d, set to default 256\n", size);
-> > +		dev_warn(dev, "MRRS %d, set to default 256\n", size);
-> >  		return 1;
-> >  	}
-> >  
-> >  	return fls(size) - 8;
-> >  }
-> >  
-> > -static void meson_set_max_payload(struct meson_pcie *mp, int size)
-> > -{
-> > -	struct dw_pcie *pci = &mp->pci;
-> > -	u32 val;
-> > -	u16 offset = dw_pcie_find_capability(pci, PCI_CAP_ID_EXP);
-> > -	int max_payload_size = meson_size_to_payload(mp, size);
-> > -
-> > -	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_DEVCTL);
-> > -	val &= ~PCI_EXP_DEVCTL_PAYLOAD;
-> > -	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
-> > -
-> > -	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_DEVCTL);
-> > -	val |= PCIE_CAP_MAX_PAYLOAD_SIZE(max_payload_size);
-> > -	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
-> > -}
-> > -
-> >  static void meson_set_max_rd_req_size(struct meson_pcie *mp, int size)
-> >  {
-> >  	struct dw_pcie *pci = &mp->pci;
-> >  	u32 val;
-> >  	u16 offset = dw_pcie_find_capability(pci, PCI_CAP_ID_EXP);
-> > -	int max_rd_req_size = meson_size_to_payload(mp, size);
-> > +	int max_rd_req_size = meson_size_to_mrrs(mp, size);
-> >  
-> >  	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_DEVCTL);
-> >  	val &= ~PCI_EXP_DEVCTL_READRQ;
-> > @@ -363,7 +345,6 @@ static int meson_pcie_host_init(struct dw_pcie_rp *pp)
-> >  
-> >  	pp->bridge->ops = &meson_pci_ops;
-> >  
-> > -	meson_set_max_payload(mp, MAX_PAYLOAD_SIZE);
-> >  	meson_set_max_rd_req_size(mp, MAX_READ_REQ_SIZE);
-> >  
-> >  	return 0;
-> > -- 
-> > 2.56.0
-> > 
-> > 
-> > _______________________________________________
-> > linux-amlogic mailing list
-> > linux-amlogic@lists.infradead.org
-> > http://lists.infradead.org/mailman/listinfo/linux-amlogic
+CPU=600 MHz, AXI=CPU/5, APB=CPU/7
+
+For the rest of the series, you can get a clk.md file that you can pass
+it to a LLM to have it help you with some other subsystem rules. Sashiko
+will start to flag these issues once this is merged.
+
+https://github.com/masoncl/review-prompts/pull/123
+
+Brian
+
+-- 
+Brian Masney <masneyb@kernel.org>
 
