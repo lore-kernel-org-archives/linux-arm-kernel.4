@@ -2,127 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2B6A606A698
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 05:58:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 608E8606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 06:03:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Po/RlCtg;
-	dkim=pass (2048-bit key, unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=a0JZxF7U
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MeZWNR7D;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fDwdfXdr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=uJiweTts48HeLJf2x0NMPjNbeApvju/UPrBo+HSewFI=; b=Po/RlCtgC8SD0/j29WQD4x6xiE
-	agGC57xi/WiyYgd5goSPOSWXHD7JmGYhwjcq6N/aDDRO2B/HvReK+yCmmewix4ywLXIxZKfAop+Nm
-	J3sG1EgtC5U/64AoWyC8Cd26me83pMcL15VxHcl7QXyJbinYl5vdRGJ8kg9EZjV3uUiTOE4Gf82hi
-	J/McBMcS63p1HFk23cK0EV5TUX0UnRLhSmQuKNDdQVmCkMwsgg1Wbh3F7EbgEFjacfWbRenZCJQGM
-	mppiGSUo79ZURdwEsp/KNzFCJWOTPWtvLfS0r2eg5Ak1DGW4ifSu+3xaS9JMFED+E1aI0zEYax7vn
-	3BkW8N6Q==;
+	bh=cY/evqMf9U7gDOXtmfx49m9A8OCS3bxISqbnScarhaQ=; b=MeZWNR7DWqBk8HX+m0c3k7GGsK
+	icDvlWYWuziZR94rxZTuo70TfsQYwgiS5D5koWozKHLowH/gmf170BkW6YWxXd6oniGrHkiTjsOiA
+	EjcqlpRiAhgRNwKfD7j12XmnGJqQFWSyV3S8ZWAyVlmplNGFCK3z7hYHBNZdbW1fnetsFvKwW5wMb
+	nyoZoUZigge2Q+KJR9uAG2E5fzsVkw6m31VxkvbXYu9nlj3/FzfvMg7c7gaCAcTZ9PhHro9guPRu2
+	b6QlbfFsALaofZubQUyPxOVEn6NJXPT0dhY8qtKn3ENllP+Wjw9FgA/7Ssy5CLl5aHrwTvrNIv/2I
+	sdiwMW2w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbAhD-0000000AusU-02eQ;
-	Wed, 09 Dec 2026 05:58:32 +0000
-Received: from mail-eastusazlp170120007.outbound.protection.outlook.com ([2a01:111:f403:c101::7] helo=BL0PR03CU003.outbound.protection.outlook.com)
+	id 1xbAmK-0000000AvE3-32v0;
+	Wed, 09 Dec 2026 06:03:48 +0000
+Received: from mgamail.intel.com ([198.175.65.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbAgx-0000000AunS-2HJU
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 05:58:18 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hzEQG8n3HiqjmSW0Q/tk6SBrgAZHTSy4Nkeg/iI5Vq9HSsD7Kxj4e1Bl43/TIsPpLGwlX3zlpnp6M7gLAiZGN8n3yabxoRB1IVKGAzShuER9+qTM78b4LqJ4u2WP9q/FFv3BVeKdKzDkOnF5rJhE6vp/GwESZbgLAATRGbQvunUqPO9sR23yP66XKob+c1VrpFXzbe2SrIOTYRIFI5SaN8h/MFQA1kdwaxi54lOlgkKRqkr3ZCiIp4WggTr6/YSrClVTK4toot80S2lcaFKKXojX7zor9pJNimZGBT2fI+5CBqZHMGs0/aJq1pzlbliSQ5DQBzmJwqDgjElQIJ+a8w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uJiweTts48HeLJf2x0NMPjNbeApvju/UPrBo+HSewFI=;
- b=dua65ZazxyWT6EVN3roCXSQflZNpnAAGXYctpfIXBuEhXRzN9+DMoOSrV2IuecSBA7fthduGkuxWCiHqWWUc/yHjOUdBwGaTqutBaxKe6tv2vrp3mfsvhntYVeMkMxsDWSorN+7SU4DEjFwI1Qzv3Dwcr02cNQNsVUUPePn4KU5CNGYHTB9IyBFdVgmWJmsn6eZsVrQjm7xuK22yAblFVEGlPNNU57a6qqb717I5vAajz9pMKPPidqOY12x48MYw2RBUntXWSXMhqx1TE5SIeyZJsVMhlvQ/5WnnA8bmGBtjfCbAXOTgfshA/X15nbVcTBbJ0FR30RezxJzNQB0lIg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 64.62.143.114) smtp.rcpttodomain=amd.com smtp.mailfrom=axiado.com; dmarc=none
- action=none header.from=axiado.com; dkim=none (message not signed); arc=none
- (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axiado.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uJiweTts48HeLJf2x0NMPjNbeApvju/UPrBo+HSewFI=;
- b=a0JZxF7Uaedv7blpy1qGeZtjSxc07cFhtSMnfLbG4AevYOcf9EtnHP+Ai8ISPk3ERbjBuVpLjvhTZg9MIly/XnxBgml3pXoVaLEtYzB3feEqQRWcSqHBi+iNQdSfvzgTyGyUs2oWrGvmshlFcJ0PYabKSnkag1RJto6TYnZBr1PyyY/xY2RF7XTbS+zWl0gLajsoz/PXSm0rWnMaNH+OJJWDFwAyMFmBVMcjmDxZRCVAvC203vbK8McdQAba+pHAcYZ/lK8s3kaiswlyfDFm+sJAgGqbNcsTbeFEILI8FPMxZC00ZYJmmJjBzIZiiTyLQXKmdyTEFNh2pGUSgh20cQ==
-Received: from MN0P223CA0024.NAMP223.PROD.OUTLOOK.COM (2603:10b6:208:52b::31)
- by LV0PR18MB988442.namprd18.prod.outlook.com (2603:10b6:408:398::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 05:58:00 +0000
-Received: from BN2PEPF0000A990.namprd04.prod.outlook.com
- (2603:10b6:208:52b:cafe::4e) by MN0P223CA0024.outlook.office365.com
- (2603:10b6:208:52b::31) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
- Dec 2026 05:58:00 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 64.62.143.114) smtp.mailfrom=axiado.com; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=axiado.com;
-Received-SPF: Fail (protection.outlook.com: domain of axiado.com does not
- designate 64.62.143.114 as permitted sender) receiver=protection.outlook.com;
- client-ip=64.62.143.114; helo=smtp.corp.axiado.com;
-Received: from smtp.corp.axiado.com (64.62.143.114) by
- BN2PEPF0000A990.mail.protection.outlook.com (10.167.248.137) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Wed, 9 Dec 2026 05:58:00 +0000
-Received: from axz-uw1-build-vm02.corp.axiado.com (unknown [10.14.1.22])
-	by smtp.corp.axiado.com (Postfix) with ESMTPS id A98224186B53;
-	Tue,  8 Dec 2026 21:57:59 -0800 (PST)
-From: Swark Yang <syang@axiado.com>
-Subject: [PATCH v4 0/2] i2c: cadence: Add support for Axiado AX3000 and
- AX3005
-Date: Tue, 08 Dec 2026 21:57:56 -0800
-Message-Id: <20261208-axiado-ax3000-cadence-i2c-support-v4-0-88e9e6f020f3@axiado.com>
+	id 1xbAmI-0000000AvDf-1KwP;
+	Wed, 09 Dec 2026 06:03:47 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796796227; x=1828332227;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=cY/evqMf9U7gDOXtmfx49m9A8OCS3bxISqbnScarhaQ=;
+  b=fDwdfXdr7gZRoMA3GSshMGXdxZ/RBu/V6ssRpEAEQwh/WCQgW4CYD8R2
+   OU83ObDluV5kmykjmLIdzVq2mWNvwUdVpgG5dYyEZyDKys2Bq4qzwFAtC
+   jK5cAPdIrlCP9Rvz2yhLaedLK+wVEK5T63TkDoeP0H1hM5x0cYg9jddSF
+   Db5/ZeifKhRxGpserSK0Yk2ithhb9UT0iXv6/5GeX2BcFN6lYbuTqJBvU
+   Zpf64VsOPAIqZe8r9asCOw4TtKivVJrMF/BI2Ma7YNFbCABNBEVbxpV7f
+   ZgMLtt/7PJ0DVTmZm8duiFDhyu9Z+M/fE67pygMH2pDownCZ2cpiwjcSv
+   A==;
+X-CSE-ConnectionGUID: MelUcU6qTSaTazrBW496hA==
+X-CSE-MsgGUID: MtqF+PSeR4yuQejSENOQpQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5663249"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5663249"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 22:03:46 -0800
+X-CSE-ConnectionGUID: WAAMz7LnRBG/g7U1yXxiYQ==
+X-CSE-MsgGUID: 4lFLkoxLQrqwcnDt1f53aA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15781631"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa010.fm.intel.com with ESMTP; 08 Dec 2026 22:03:42 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id 476B599; Wed, 09 Dec 2026 07:03:41 +0100 (CET)
+Date: Wed, 9 Dec 2026 07:03:41 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Chunfeng Yun <chunfeng.yun@mediatek.com>
+Cc: Mika Westerberg <westeri@kernel.org>,
+	Andreas Noever <andreas.noever@gmail.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Sven Peter <sven@kernel.org>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH v4 04/14] thunderbolt: Encapsulate router device type
+ checks in switch.c
+Message-ID: <20261209060341.GA210128@black.igk.intel.com>
+References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
+ <20261205083342.4009278-5-chunfeng.yun@mediatek.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAOTtGGsC/43OOw7CMAwG4KugzAQ5jxLBxD0QQ+o4kIGmSkoEQ
- r07aRkAsXSyfsv+7CfLlAJltl89WaIScohdDXq9Ynix3Zl4cDUzCXILQghu78G6WIsCAI7WUYd
- 1SCLPt76PaeCNIhTCtC0YzarTJ/LhPt84nmq+hDzE9JhPFjF133oDeoFeBAe+M+SkdwitaQ/vn
- Q3GK5v4Ij/kdtHDRVYSvbMOGqWtt3+k+iIVLCFVJTVJYdBTswP9Q47j+ALJ4bRXeQEAAA==
-X-Change-ID: 20260111-axiado-ax3000-cadence-i2c-support-53ec117bb074
-To: Michal Simek <michal.simek@amd.com>, Andi Shyti <andi.shyti@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, linux-i2c@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- openbmc@lists.ozlabs.org, Swark Yang <syang@axiado.com>, 
- Conor Dooley <conor.dooley@microchip.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2909; i=syang@axiado.com;
- h=from:subject:message-id; bh=gKX7D90C4+VcS3p8e6hCcJL5ygVDShIEcNoQIfRu6no=;
- b=owGbwMvMwCHWlWK8+EozbyzjabUkhmyJt88VQxyPrzm81uFubqx9dTdT2yI2Jo8Je9TePue/t
- a7RdtWTjlIWBjEOBlkxRZavOt/yT+Zq3+vcu7IUZg4rE8gQBi5OAZjIsSkM/3SKrna/fv/2gNKj
- NO/d57pavjzWyEtrFq1WFfOQPMvNLsvwV/DsxPAQhY18jz7FsMcXxzKLz+Ne8uN+/0mOK6FbGeV
- +cAMA
-X-Developer-Key: i=syang@axiado.com; a=openpgp;
- fpr=F52CF66FC96D2BDE89BDA9758A6433A3D4830D5D
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN2PEPF0000A990:EE_|LV0PR18MB988442:EE_
-X-MS-Office365-Filtering-Correlation-Id: 42e0aee0-9947-45be-a2d3-08df55b961be
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|7416014|82310400026|18002099003|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261022105027099003|261026140227099003|261021121427099003|261009223027099003|261009221227099003|6133799003|13003099007|3023799007;
-X-Microsoft-Antispam-Message-Info: QV0l2E7HCRVqxLo+i8V5p2xmfgQ8X6PpTDjUk8V1/YpcoQTpzPgC+FuFk4meohxFte5VlQTHTuH0TheO4mYvSPPEiUgBtIN85FoV4DJZvcChpFKH+LOYMq8Ue0ihrrGvMq8WQxrGpHj86N3lggZp2qv823pL+HjxeixfD5Kc4CvTPxbNZ1GJDJwBFrVuU287WE3aqTS+20/1aQyI6aZkWUnQKO515plRBIeWD72ypNIxGh0Lhb1QLzBC9m+RBvU4zDoSyN7tExeIo99UFxcwkiR5pACScP0bcXQ51+Q4HEmqDjdnsSiDis3BB9r4gC3+XfwSVdsjJYyMNoBw/Zo2fN003xZGWqfxJU3V2phNjUtqeMJhNmBgWdUFic9l+13yfsC9Qb7jkSsOq6eH3F2DDpYzZh/R8gV6Dk0UvkDYydmvvPB8PxsIOH60Mdmyl0eHh1PofsxOlbCEbrwhdVdBTm1/5qUSxiZrdALj8zGtiwra2TzuOQdfecXQ3Lf/fFAft6kZOZzSa+8uunz0a2riWUK1u8K3PsHNScwB0d3V8DRVBxJmuhNxKGMMvjEZ0GJBilKA9lOYFN2Ee+EJAPcxPuUpPrzCNFpMc37x6oY45oxFoMmF9uk43+h7itpFZVcY8TP1XbS+dEwUpjjdudozWO7F9S6vfW2f+lm8hZamJwk=
-X-Forefront-Antispam-Report: CIP:64.62.143.114;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtp.corp.axiado.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(7416014)(82310400026)(18002099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261026140227099003)(261021121427099003)(261009223027099003)(261009221227099003)(6133799003)(13003099007)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: e5REPz54ab1WxNimjOS3pcUQY55UgC/Wj4R1Qck8TH986pukEOIPtkEtOFahxzrUxYwHJoQiNQl/pEoOnWJmYddyn3VaFZCFFBc1Dg79VzYzrCeiA721WsQb6wJJuUVMzabEFieYBK2PMHJk+uWUpU2XAIeG6nRADDYRZGd6TCmh0FUWUzw/LRL7ajt0byh9Rp8XuLYw86r1CXjX+LXekvbTAwBUt81Z8H00PLHy8gqBqSlNCYUG1BsZLpn7WKxS1R2ESi97+r6iIErTYxUn2WuowWuxI8VCHwVlZzmz5vv9RsNV4jcgI8Cjzgs0CG/CwTa2W93geoeuZ3P9zUgBp1HZPgqej8Q0ACZ1yn+YB1XNsBi6Yte175tV6FXe0GNkPc3OYTT40vQs/110o7G269IadnePK0kAGGI6rIeu/ZIjbTquUNs+5M3g5WgFNOin
-X-OriginatorOrg: axiado.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 05:58:00.5353
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 42e0aee0-9947-45be-a2d3-08df55b961be
-X-MS-Exchange-CrossTenant-Id: ff2db17c-4338-408e-9036-2dee8e3e17d7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=ff2db17c-4338-408e-9036-2dee8e3e17d7;Ip=[64.62.143.114];Helo=[smtp.corp.axiado.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN2PEPF0000A990.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR18MB988442
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261205083342.4009278-5-chunfeng.yun@mediatek.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_215816_214484_19B042F7 
-X-CRM114-Status: GOOD (  11.53  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261208_220346_428657_E7949048 
+X-CRM114-Status: GOOD (  28.60  )
+X-Spam-Score: -5.0 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -133,69 +95,174 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series enables SMBus Quick Write on the Cadence I2C controllers
-in the Axiado AX3000 and AX3005 SoCs.
+Hi,
 
-Both SoCs use the Cadence I2C IP (r1p14). The i2c-cadence driver masks
-SMBus Quick out of I2C_FUNC_SMBUS_EMUL; these controllers handle Quick
-write, so enable it through driver match data for the Axiado compatible
-strings. This lets tools such as i2cdetect scan the bus with quick
-write commands. The adapter also gets I2C_AQ_NO_ZERO_LEN_READ, so the
-core rejects the zero-length read used to emulate a Quick read.
+On Sat, Dec 05, 2026 at 04:33:29PM +0800, Chunfeng Yun wrote:
+> Currently, tb_is_switch() and tb_to_switch() are inline functions in
+> tb.h that directly inspect dev->type == &tb_switch_type. In addition,
+> pci.c has an open-coded child router lookup in
+> icl_nhi_is_device_connected() that calls tb_is_switch().
+> 
+> This directly exposes the internal struct device_type tb_switch_type to
+> outside files. In preparation for modularizing PCIe NHI and ICM support
+> into a separate module, this would require exporting the internal
+> tb_switch_type structure to avoid modpost undefined symbol errors.
+> 
+> Encapsulate router type inspection entirely within switch.c:
+> - Move tb_to_switch() out-of-line into switch.c.
+> - Move the child router check from pci.c to switch.c as
+>   tb_switch_has_children().
+> 
+> Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
 
-Patch 1 adds the "axiado,ax3000-i2c" compatible with "cdns,i2c-r1p14"
-as its fallback. The "axiado,ax3005-i2c" binding is already upstream
-(commit edf133cdeeb3).
-Patch 2 enables SMBus Quick Write for both compatibles.
+This is great stuff. Few minor comments below.
 
-These patches are expected to go via the I2C subsystem tree.
+> ---
+> new patch
+> ---
+>  drivers/thunderbolt/pci.c    | 17 +----------------
+>  drivers/thunderbolt/switch.c | 33 +++++++++++++++++++++++++++++++++
+>  drivers/thunderbolt/tb.h     |  9 ++-------
+>  3 files changed, 36 insertions(+), 23 deletions(-)
+> 
+> diff --git a/drivers/thunderbolt/pci.c b/drivers/thunderbolt/pci.c
+> index 11543bcb5634..c1f9ed93c364 100644
+> --- a/drivers/thunderbolt/pci.c
+> +++ b/drivers/thunderbolt/pci.c
+> @@ -324,21 +324,6 @@ static const struct tb_nhi_ops pci_nhi_default_ops = {
+>  
+>  #define ICL_LC_MAILBOX_TIMEOUT	500 /* ms */
+>  
+> -static int check_for_device(struct device *dev, void *data)
+> -{
+> -	return tb_is_switch(dev);
+> -}
+> -
+> -static bool icl_nhi_is_device_connected(struct tb_nhi *nhi)
+> -{
+> -	struct tb *tb = dev_get_drvdata(nhi->dev);
+> -	int ret;
+> -
+> -	ret = device_for_each_child(&tb->root_switch->dev, NULL,
+> -				    check_for_device);
+> -	return ret > 0;
+> -}
+> -
+>  static int icl_nhi_force_power(struct tb_nhi *nhi, bool power)
+>  {
+>  	struct pci_dev *pdev = to_pci_dev(nhi->dev);
+> @@ -435,7 +420,7 @@ static int icl_nhi_suspend(struct tb_nhi *nhi)
+>  	struct tb *tb = dev_get_drvdata(nhi->dev);
+>  	int ret;
+>  
+> -	if (icl_nhi_is_device_connected(nhi))
+> +	if (tb_switch_has_children(tb->root_switch))
+>  		return 0;
+>  
+>  	if (tb_switch_is_icm(tb->root_switch)) {
+> diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
+> index d22d8db8f890..0388c20c574a 100644
+> --- a/drivers/thunderbolt/switch.c
+> +++ b/drivers/thunderbolt/switch.c
+> @@ -2397,6 +2397,20 @@ const struct device_type tb_switch_type = {
+>  	.pm = &tb_switch_pm_ops,
+>  };
+>  
+> +/**
+> + * tb_to_switch() - Return a router pointer from a device
+> + * @dev: Device to check
+> + *
+> + * Return: Pointer to &struct tb_switch if @dev is a router, %NULL otherwise.
+> + */
+> +struct tb_switch *tb_to_switch(const struct device *dev)
 
-Signed-off-by: Swark Yang <syang@axiado.com>
----
-Changes in v4:
-- Rebased on i2c/i2c-next; resolved the binding conflict with commit
-  edf133cdeeb3, which added "axiado,ax3005-i2c".
-- Patch 2: also match "axiado,ax3005-i2c" with the same quirk data, and
-  reword the commit message as suggested by Michal (no "this patch").
-- Dropped Michal's Acked-by from patch 2 because v4 also enables SMBus
-  Quick Write on AX3005.
-- Patch 1: kept Conor's Acked-by; the change is the same, only the
-  context changed after the rebase.
-- Link to v3: https://lore.kernel.org/r/20260630-axiado-ax3000-cadence-i2c-support-v3-0-4e217cfe5904@axiado.com
+This should be without const because we return non-const pointer.
 
-Changes in v3:
-- Addressed Sashiko AI bot report: Populated adapter quirks with I2C_AQ_NO_ZERO_LEN_READ to safely reject 0-length reads and prevent potential bus hangs.
-- Note on AI review: The bot also reported a pre-existing UAF vulnerability triggered by 0-length reads. Since this v3 patch prevents the core from passing 0-length reads to the driver, this specific trigger path is mitigated for AX3000. Atomic transfer issues are left out of scope for this hardware enablement series.
-- Renamed the quirk macro to CDNS_I2C_ENABLE_SMBUS_QUICK for consistency.
-- Link to v2: https://lore.kernel.org/r/20260611-axiado-ax3000-cadence-i2c-support-v2-0-cfdad0534afa@axiado.com
+> +{
+> +	if (tb_is_switch(dev))
+> +		return container_of(dev, struct tb_switch, dev);
+> +
 
-Changes in v2:
-- Collected Conor Dooley's Acked-by for Patch 1.
-- No functional code changes (sent primarily as a RESEND to update status).
-- Link to v1: https://lore.kernel.org/r/20260504-axiado-ax3000-cadence-i2c-support-v1-0-97ed2fdc0b7b@axiado.com
+Drop the empty line as it was originally.
 
----
-Swark Yang (2):
-      dt-bindings: i2c: cadence: Add Axiado AX3000
-      i2c: cadence: Add support for Axiado AX3000 and AX3005
+> +	return NULL;
+> +}
+> +
+>  static int tb_switch_get_generation(struct tb_switch *sw)
+>  {
+>  	if (tb_switch_is_usb4(sw))
+> @@ -3904,6 +3918,25 @@ struct tb_port *tb_switch_find_port(struct tb_switch *sw,
+>  	return NULL;
+>  }
+>  
+> +static int check_for_device(struct device *dev, void *data)
+> +{
+> +	return tb_is_switch(dev);
 
- .../devicetree/bindings/i2c/cdns,i2c-r1p10.yaml    |  3 +++
- drivers/i2c/busses/i2c-cadence.c                   | 24 ++++++++++++++++++++++
- 2 files changed, 27 insertions(+)
----
-base-commit: 289279370eae1cc84a77c2fd508482b09f17b480
-change-id: 20260111-axiado-ax3000-cadence-i2c-support-53ec117bb074
+Should we also count for XDomains, does that matter?
 
-Best regards,
--- 
-Swark Yang <syang@axiado.com>
+> +}
+> +
+> +/**
+> + * tb_switch_has_children() - Check if router has any child routers connected
+> + * @sw: Router to check
+> + *
+> + * Return: %true if there is at least one child router connected to @sw.
+> + */
+> +bool tb_switch_has_children(struct tb_switch *sw)
+> +{
+> +	int ret;
+> +
+> +	ret = device_for_each_child(&sw->dev, NULL, check_for_device);
+> +	return ret > 0;
 
+You can get rid of ret:
+
+	return device_for_each_child(&sw->dev, NULL, check_for_device) > 0;
+
+> +}
+> +
+>  /*
+>   * Can be used for read/write a specified PCIe bridge for any Thunderbolt 3
+>   * device. For now used only for Titan Ridge.
+> diff --git a/drivers/thunderbolt/tb.h b/drivers/thunderbolt/tb.h
+> index e86845762e22..9158b8f3580f 100644
+> --- a/drivers/thunderbolt/tb.h
+> +++ b/drivers/thunderbolt/tb.h
+> @@ -862,10 +862,12 @@ int tb_switch_wait_for_bit(struct tb_switch *sw, u32 offset, u32 bit,
+>  void tb_sw_set_unplugged(struct tb_switch *sw);
+>  struct tb_port *tb_switch_find_port(struct tb_switch *sw,
+>  				    enum tb_port_type type);
+> +bool tb_switch_has_children(struct tb_switch *sw);
+>  struct tb_switch *tb_switch_find_by_link_depth(struct tb *tb, u8 link,
+>  					       u8 depth);
+>  struct tb_switch *tb_switch_find_by_uuid(struct tb *tb, const uuid_t *uuid);
+>  struct tb_switch *tb_switch_find_by_route(struct tb *tb, u64 route);
+> +struct tb_switch *tb_to_switch(const struct device *dev);
+>  
+>  /**
+>   * tb_switch_for_each_port() - Iterate over each switch port
+> @@ -895,13 +897,6 @@ static inline bool tb_is_switch(const struct device *dev)
+>  	return dev->type == &tb_switch_type;
+>  }
+>  
+> -static inline struct tb_switch *tb_to_switch(const struct device *dev)
+> -{
+> -	if (tb_is_switch(dev))
+> -		return container_of(dev, struct tb_switch, dev);
+> -	return NULL;
+> -}
+> -
+>  static inline struct tb_switch *tb_switch_parent(struct tb_switch *sw)
+>  {
+>  	return tb_to_switch(sw->dev.parent);
+> -- 
+> 2.45.2
 
