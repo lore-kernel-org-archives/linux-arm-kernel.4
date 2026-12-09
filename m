@@ -2,91 +2,123 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFFD2606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 23:06:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8562606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 23:07:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oHe0tkyb;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=QUr9QOeS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1BSXatwM;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D90TrrM6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=zYy1MVD2pw1WLqd8mKpvNaAGieNUtMhXaOWLCtBBro4=; b=oHe0tkybvt5chXUew2ESmZMoVH
-	5OSDobAhOj8aGrU+ywzZwP07ywr2lnFdPpzfcByLfXA/Ntmq9HpfUWonOzxqHw4YpAM2FC5FJFA9D
-	d3vP57qxooUnlh11C28wrvA+OaE1xyXVbr2vxzQsM8ioDaQiJPvLWUQwgvAJ/6Pa55Nmh9xgOwN7r
-	PBIZEgix+s/p4dthN6QMiVMGjCBHYORzhbwKjNkh3IzaUXsXxLuFyajnIPcdpBRFHCkCVr10/lNzr
-	wt7slpRShGW6ikwAa5c5HvP9WI4nC/3kKcR8TFK2mkDmac5I22hIkZtL/H3UNw7h8zhDRRDlkot0e
-	8X1TzhtQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:
+	References:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=GfjTysj4XvIW9vaaMMmhTdExkUaYxmauaGZoVLDKwRE=; b=1BSXatwMVKoqIk
+	uWESO1AqSFz1YQ3lLwU4lBJp4QxvCDTqwX9lrxa6/NVWVvhQSd5KkMxoUdxz8udSYWzBEK5pVP7gP
+	d45im4EOBPUDuyLMWXRprPgZGq+IF2DHAl17T4mq+h9AC/TnEdKdwqkmwLroSmCAolyqnm7KnvV9T
+	H7cko+Z5b2Qu4r47V04Sl3SpqSrwFQLE7wDxGRrfaFBJhA6sBuxBOGA5MTF24NNPIUAZpoaORKfwA
+	hQ0aEF2QI42YVL/iq13TfEwufmFIFHH1rTDF7azjxIA2JxBPH6T6iKVC6QGZ+sYRgGXGUw+JfkN8s
+	qf8MwdoUJnoOTRFd0biw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbQk9-0000000DQcQ-2FKO;
-	Wed, 09 Dec 2026 23:06:37 +0000
-Received: from vps0.lunn.ch ([156.67.10.101])
+	id 1xbQkz-0000000DQiI-32AS;
+	Wed, 09 Dec 2026 23:07:29 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbQk3-0000000DQav-47YT
+	id 1xbQkx-0000000DQhw-1yf3
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 23:06:36 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:From:
-	Sender:Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Content-Disposition:
-	In-Reply-To:References; bh=zYy1MVD2pw1WLqd8mKpvNaAGieNUtMhXaOWLCtBBro4=; b=QU
-	r9QOeSuSRaXddAA90o8b6jt3wHM/UoW9lewgNR5hHsxY7OMu1b7C6FNdS8LXVrSlhC0HdHTRHctsi
-	uKvSa20Y96SffAXz3+2g9PbqnHkziPArJMjz5rLdmmviFs58CsPXJe8T1WHnZzu7RvfUWwD03Pdmp
-	9qugq7kHdO0h1WE=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xbQjt-004ET7-Q8; Thu, 10 Dec 2026 00:06:21 +0100
-Date: Thu, 10 Dec 2026 00:06:21 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>, davem@davemloft.net,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Gregory Clement <gregory.clement@bootlin.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Christophe Leroy <christophe.leroy@csgroup.eu>,
-	Herve Codina <herve.codina@bootlin.com>,
-	Florian Fainelli <f.fainelli@gmail.com>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	=?iso-8859-1?Q?K=F6ry?= Maincent <kory.maincent@bootlin.com>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	=?iso-8859-1?Q?Nicol=F2?= Veronese <nicveronese@gmail.com>,
-	Simon Horman <horms@kernel.org>, marcin.s.wojtas@gmail.com,
-	Daniel Golle <daniel@makrotopia.org>,
-	Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
-	Frank Wunderlich <frank.wunderlich@linux.dev>,
-	Pietro Ameruoso <p.ameruoso@live.it>, Aleksei Sviridkin <f@lex.la>
-Subject: Re: [PATCH net-next 12/12] ARM: dts: turris-omnia: Describe the WAN
- port multiplexer
-Message-ID: <699e75e2-447c-4b5c-9922-5a2632b9ff04@lunn.ch>
-References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
- <20261204110622.1106492-13-maxime.chevallier@bootlin.com>
- <axk2gdWw1w_WudUN@solitude>
+	Wed, 09 Dec 2026 23:07:27 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 264224239A;
+	Wed,  9 Dec 2026 23:07:27 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796857647;
+	b=uHbTZZ9MQPu51ESX9/c5l1aaXT68kEZH8X4nexCmtrGsseLg3s58100BBvmmqk++YXea
+	 e97QgzOIrZg1D+VyahtTVJivMa/aDmLnyekRfCuBZMmgt53engwFCNY9O6uxuUC5ad79y
+	 B1DHwKb/588rmULQBqR4taZ6a3/U9bcWijYQ9yWKBLwDCCeeQbCwb9GsEzr1x3TIAtY1R
+	 cqiS2z0hR3h86BizE3zCGih4netTvlCWhtuCPzJaqZqvNOxzW5zDQo3tlsjsi4CqUuJk7
+	 lYoZAe8FQc0fJbI2Xvus2IPLYV6mnTNd5is66sghdHYJGdyLqyIlOegqmG+HnjZsasA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796857647;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=GfjTysj4XvIW9vaaMMmhTdExkUaYxmauaGZoVLDKwRE=;
+	b=cNp8SpYjK757Sirc1a1e0RTtusNccXbW7xR5ufVwvHm1YysJq1lWYYCFfITFjuXUmidf
+	 cHxbKgZhBLyCIhl6/QkrD1gbbGz508AmfI95O4pPLp9QA22tCsUoV0/3sRTQlQL8ZuxAA
+	 zog3FjqQ3ywCXO0ie/uaQdLpuzce+2oeI2wL17RmsKzeA+UC8pi83zMi+Q+Lb37+AguZF
+	 7l/eBZ6g4s1oLMNu0YeRbs2M6ZYa3RNFMHS7dalYDhn8oLoMok0fTgv3ntOsNij0xCamJ
+	 swURLK+jM+vuB87cT1nHuspuRSqZ4dHCoRljtmb/hXSYkRYvQ8TUvJJuFsak3SUkYjQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6628A1F00A07;
+	Wed,  9 Dec 2026 23:07:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796857647;
+	bh=GfjTysj4XvIW9vaaMMmhTdExkUaYxmauaGZoVLDKwRE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=D90TrrM6Jzir10MJpAz2jPWLMktj7Ix/JdPrjr/0ps4Fi9iY5rK1oi0W2Pv+Te4tU
+	 oNFoC8CXa+xTBZS2HOpdYOX/I9Qr9sGLOwwharbSOIG2j7b29JrjvgjN2EOzDw5E68
+	 beDqxl5als+WUuH+qF1APsJOUoE2hE0c4ZISrPNfw6R5ASrrDMqFtjUfOiQ/oKeIL1
+	 vogDAtNIZeas20KtgAxtgFZlBN0QQdgEicQvilvh0Uek8MlqWW5pzh0rMu0RVbuMdN
+	 8L1KxwF2lhtcUQG8k/eE9Nt+FRGX4y7QsWE8YlDhHGXcSufy+bTkaNGKTQhq5OlgEZ
+	 /+WCdYEmAl0xA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E7E9C51C53;
+	Wed,  9 Dec 2026 23:07:25 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Date: Thu, 10 Dec 2026 00:07:24 +0100
+Subject: [PATCH v10 2/2] arm64: dts: qcom: sdm845-google: Add STM FTS
+ touchscreen support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axk2gdWw1w_WudUN@solitude>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_150632_028050_D3FC239B 
-X-CRM114-Status: GOOD (  17.65  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-stmfts5-v10-2-e3b112c55617@ixit.cz>
+References: <20261210-stmfts5-v10-0-e3b112c55617@ixit.cz>
+In-Reply-To: <20261210-stmfts5-v10-0-e3b112c55617@ixit.cz>
+To: Abel Vesa <abelvesa@kernel.org>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Bjorn Andersson <andersson@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Henrik Rydberg <rydberg@bitmath.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, Rob Herring <robh@kernel.org>
+Cc: Petr Hodina <petr.hodina@protonmail.com>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org, 
+ linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-stm32@st-md-mailman.stormreply.com, phone-devel@vger.kernel.org, 
+ David Heidelberg <david@ixit.cz>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Abel Vesa <abel.vesa@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1538; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=iLexes94jJXY9Bw/IcpnO7xmoSV1xp3MtkpIOeZlDOc=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrGd8sl7XZ145ASQr29/JGbMyCMrf+2Faksmon7
+ xuRCD5SXsqJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxnfLAAKCRBgAj/E00kg
+ cgjIEACQQ2Rm4OFd9zEUhZkuS2WNWEYIWS+/6NquTeVjzTs7BHalUCGPsEAQwVT8lagpHnztRbn
+ NYeAPvC06cggdtBlvHInLg7bi4sKZypHQfcT9pgy5YGgEC5Ls9Q5KsTw1yLXNLOZoVTKYrMHcsK
+ B80+GBrRvg5k2D1S8+WowpVx6kYuz5kISd14yJ7sLOQ5s4h1oKLrPeRCwmmvgxKVTzjV3An/50e
+ 6vFiKiAewc1uk4R6hXIywr5oNQQuRBQhHRIXqUg4AKMfc4NePNen08tFtqyBaX7J0dLeytMyz/3
+ mzKVvjZjdf+bd1aWf1uNscIox568sJackYgKrn4Rcbf+BJc5K6nIP9OU0aHAeuEOTbjbsc7GtRD
+ mz1gVv9Wr64PDLGCaH+eoONJTE11znBJ3BlaCzmX5ypAa5COK1PqTD+qOwD2e09spMq5TRczN8b
+ yvK/hoYzjscF5H5k6GYG6OcqIfkBHay3GMKw/UGlggs3ppU+Cqv+g08OXru/DWJAHhJhSOkG+f/
+ R61R42yb+9CtCqJd+4IcMjltjodmvDE6ZNY+P7RH96L0fccFiGnGXIcqFDFGpyftQ0t7UVrWsaX
+ esnVmG+u5DisqOBMNhFm8clhUFTfEgdf9cxMXLCbuMLe4IWjtJFKr0IzaxxyTLOzCl55Y5Einth
+ FYTdCN2oxg/HS4Q==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -96,58 +128,73 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: david@ixit.cz
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 12:14:14PM +0100, Marek Behún wrote:
-> Hi Maxime, thank you! This looks very good. One question below.
-> 
-> On Fri, Dec 04, 2026 at 12:06:21PM +0100, Maxime Chevallier wrote:
-> 
-> ...
-> 
-> > +	wan_mux: mii-mux {
-> > +		compatible = "mii-mux-auto";
-> > +		#address-cells = <1>;
-> > +		#size-cells = <0>;
-> > +
-> > +		port@0 {
-> > +			reg = <0>;
-> > +			sfp = <&sfp>;
-> > +			takes-precedence;
-> > +		};
-> 
-> SFP port takes precedence unconditionally on Omnia revisions < 32.
-> On 32+, it takes precedence by default, but this behavior can be
-> changed. I am thinking what would be the most practical solution here
-> after PHY mux supports changing the port from userspace:
-> 
-> - keep the `takes-precedence` property in the device-tree, and on boards
->   revision 32+:
->   - remove the property
->   - add descriptions to the GPIO pins that configure the precedence
-> 
-> - add custom `mii-mux-turris-omnia` driver that takes care of the
->   revision on Turris Omnia
-> 
-> What are your thought about this?
-> 
-> Thank you again for working on this!
+From: Petr Hodina <petr.hodina@protonmail.com>
 
-I've not looked at this series....
+Basic touchscreen connected to second i2c bus.
 
-What i do know is that the Marvell switches have the ability to
-connect some ports to either in internal PHY, or an external SERDES,
-which could be connected to an SFP cage. The mux will select which
-ever interface first gets link.
+Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Co-developed-by: David Heidelberg <david@ixit.cz>
+Signed-off-by: David Heidelberg <david@ixit.cz>
+---
+ arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
-So there needs to be a reasonable degree of flexibility here to
-describe different devices behaviour.
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts b/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
+index a000c75494f1c..a412d2e93850a 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
++++ b/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
+@@ -21,17 +21,34 @@ &framebuffer0 {
+ 	stride = <(1080 * 4)>;
+ };
+ 
+ &i2c2 {
+ 	clock-frequency = <1000000>;
+ 
+ 	status = "okay";
+ 
+-	/* ST,FTS @ 49 */
++	touchscreen@49 {
++		compatible = "st,stmfts5";
++		reg = <0x49>;
++
++		pinctrl-0 = <&touchscreen_default>;
++		pinctrl-names = "default";
++
++		interrupts-extended = <&tlmm 125 IRQ_TYPE_LEVEL_LOW>;
++
++		mode-switch-gpios = <&tlmm 136 GPIO_ACTIVE_HIGH>;
++		reset-gpios = <&tlmm 99 GPIO_ACTIVE_LOW>;
++
++		avdd-supply = <&vreg_l19a_3p3>;
++		vdd-supply = <&vreg_l14a_1p8>;
++
++		touchscreen-size-x = <1080>;
++		touchscreen-size-y = <2160>;
++	};
+ };
+ 
+ &mdss_dsi0 {
+ 	vdda-supply = <&vdda_mipi_dsi0_1p2>;
+ 
+ 	status = "okay";
+ 
+ 	panel@0 {
 
-	 Andrew
+-- 
+2.55.0
+
+
 
