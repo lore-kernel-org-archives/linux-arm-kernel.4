@@ -2,106 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29002606A690
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 20:34:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCFB3606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 20:40:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y4tvM28u;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=X2PHSyLN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TOzGguZt;
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=L3dXqT6t
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:Cc:From:References:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5CqdZ4Jy4UqWxpp0FFfb02bjV/KjUG0QzF5ZWmmgPag=; b=Y4tvM28uwj+pGk
-	7xkURX5t4BCTlCZTPtz/6vEoYjhQENvPeZIatB+XcKwDeLvmsHmq9I8NhWOd//NVZjrXPmUuT9Ti0
-	emuv76smmBWY9RaLRcwiD3eGw+SiO31RrXn/8r2fkQBoWj6VZ7jyWFnmdbSrtUuulAW2fcebIMiUh
-	jH2GDdAJUbN9ZhH57JEU9ncXpqdq66JscWvpeBKTHrv9nGLHzz+cLLoisyGbKL8tT8fBn5UHVM0SI
-	/2p1RWtGUHbtksg7QQIlyZXUSwt1qxV7wQILsuNoow5whrhRhT2//cDHpqsXn3LC7qQbMsAJ7nkuH
-	RKjqDGr2diXgxHqw+udw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:To:Cc:Date:Message-Id:
+	Subject:Mime-Version:Content-Transfer-Encoding:Content-Type:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=xdH5lgU7uwrUIwyVHQ/KsSiaqbvjTvMnfWgOCt8sksc=; b=TOzGguZtbHbn1l6tEIzrshLI9Y
+	9g/m3GAz+G0BBI4O09wSh5EIwOyo59Z/u7ZDd9ApmtPeb2vyV31afGR3clJvlLNSnv7wgtMTHphqy
+	a7QPxfklOmJyKHHuuF/aTx457RNk7/ixBqq/JyVYqjtSVeCxdojpSBw7Bog+r67lK1xTAu0StKKhV
+	GPMAT8yPadRWEqyNCXUecUIZHAnFLXh5btFNHg93y9w3DS2L5IX5NtyWofQTTw/7giApoa+C1UJ+T
+	1HngHzJCzBHxmVRf+IIp0/Rg2UBCgkv3ZFL1xdx3JRYDodftfLWlhdgvWl5EwsTHCp0pf9Wz5RRUK
+	TkcKzHXA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbOMl-0000000DFll-0yz2;
-	Wed, 09 Dec 2026 20:34:19 +0000
-Received: from mout.web.de ([212.227.17.11])
+	id 1xbOSg-0000000DGRl-1G3A;
+	Wed, 09 Dec 2026 20:40:26 +0000
+Received: from mail-m49198.qiye.163.com ([45.254.49.198])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbOMi-0000000DFl2-0wjh
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 20:34:17 +0000
-DKIM2-Signature: i=1; m=1; t=1796848453;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
- d=web.de;
- s=s29768273:rsa-sha256:AexEYwnHqefSJvGjJuthZ+zd+pKr
-   TbgybvI/QExVeqooPVcIhABe74iNYKzsqW3/Cez5mKT5E8dBGscupUJ4IT7HHwi3ZAS7KxByfE9
-   fto60JXmUDn4qu9pq2lbEFk+nb17YwqDBPC4eVfdU0DocScNJm1luy4Jj3d3vp7lrr7sn/sIL7X
-   oPinAuEbDaKaJsK75EFYD4KwaDtRWqcSsbB2fbwZo9oNMcSZqPVQicjwYzSLgRXzEJRgHUBiHfm
-   D3QuIHYUe9rGhOc3qZUqElrnkkgDljXZyYXSpAxs3b6gbVh1Wd0Mr3ZdzgstFkXt+aPkNy9BmX0
-   vm7YbI7sDit06A==;
-Message-Instance: m=1;
- h=sha256:
-   ANJ2GKy1fqhVzXVsri0DEeuJPC7Pku4a4bSpaQBXWHY=:
-   2atUzerI7zlfxcBjLVYm2+0J4QJtP91mQDZFukSaLGA=,
-  sha512:
-   gHobWQrOQ0czY06w/8rMzYdKJtVg9H07HgV+5N2cNS89s2yHfbIZbqBE53mtNBUyeI73AWlGk/KXRoqSzhjl+g==:
-   SrKfPj20R/I5dyetlN8aT0NZ2nBXsUget+o/NOlJgcIfBGLVPQ3TLWSAm3mjBwO/6UyQJaM42kY6Aqxg8REHLg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1796848423; x=1797453223; i=markus.elfring@web.de;
-	bh=5CqdZ4Jy4UqWxpp0FFfb02bjV/KjUG0QzF5ZWmmgPag=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:
-	 References:From:Cc:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=X2PHSyLNqKCryr4lgATQSqle7803WbqmhWDHU+a+g4ZupxQVHYaWRJZy3hLBkRUm
-	 2x99Mbv1mF59iWnPRxU+HhtLxJEbp8bRHVXQz3h6FmYuYtqtgRHq/z/WmM5IjjzbU
-	 HzIm67SdZX6Vd7v2NVKbFSeqoAnxDEdajF9oU1R6RAo4qhnbAS7vVkQvKj7mApBi0
-	 huynUVpf3on7tNldaT8YGGCt3aHZl2GANmDU/sQC6vNWEoGHIkAhTiphGP0ruk1mP
-	 42CS/B3oR3r9zGjYDaFBdbTGMhr1kMOvN+qMpLAQubb9uIdlrwFUXEw3r9Qjwko24
-	 9PCHc5Gb0TLtML1rvg==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb106
- [213.165.67.124]) with ESMTPSA (Nemesis) id 1MNwjS-1xmR030qZE-00TgCN; Wed, 09
- Dec 2026 21:33:43 +0100
-Message-ID: <1affc1df-a617-494d-9b6d-5b272305107a@web.de>
-Date: Wed, 9 Dec 2026 21:33:29 +0100
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [v2] PCI: xilinx-nwl: Use devm_clk_get_enabled() in
- nwl_pcie_probe()
-To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
- sashiko-reviews@lists.linux.dev, linux-pci@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org,
- Bharat Kumar Gogada <bharat.kumar.gogada@xilinx.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Frank Li <Frank.Li@nxp.com>,
- Julia Lawall <julia.lawall@inria.fr>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Michal Simek <michal.simek@amd.com>, Rob Herring <robh@kernel.org>,
- Sean Anderson <sean.anderson@linux.dev>
-References: <4d62f3cc-f1da-46ea-aab7-1c69770399b3@web.de>
- <sashiko-outbox-249989@kernel.org>
- <179683642954.82809.15500767727734023391.b4-reply@b4>
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Christophe Jaillet <christophe.jaillet@wanadoo.fr>,
- Florian Fainelli <f.fainelli@gmail.com>, Frank Li <Frank.Li@kernel.org>,
- Manivannan Sadhasivam <mani@kernel.org>
-In-Reply-To: <179683642954.82809.15500767727734023391.b4-reply@b4>
-Content-Type: text/plain; charset=UTF-8
+	id 1xbOSd-0000000DGR4-0ntQ;
+	Wed, 09 Dec 2026 20:40:25 +0000
+Received: from smtpclient.apple (unknown [IPV6:240e:305:1b9d:c000:c46b:42a7:e360:499f])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7058b3d5f;
+	Thu, 10 Dec 2026 04:40:09 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:tU8LhcReWlBe5jB2kT2eV6MrfNXrVfdbBaMx74gSXDIa7tQIUKk
- U0k0bJoV066Uh3nrGG3VppeAVMSXSW8csQfvnVa8/RNBZx6zDaSg50syyQOysjG5xZu6hr4
- IQFgROVB6wENAUBa83lnGU59v3/REYsADeWRqmIZV8RFGQdUDZSJ9ApIz5ojdWbuHK8D5Iw
- XvV9bGhSHb05DnWTbU80Q==
-UI-OutboundReport: notjunk:1;M01:P0:9tD9Bs/qq2g=;HB/GmDapXlArqciRfaLp2bWwGb9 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 9+eA/8coTHiOTLBn4CM3w=
+X-Archived-By: <archiver.kernel.org>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] drm/meson: encoder_dsi: assign priv before drm_bridge_add()
+Message-Id: <00E1E4CD-DCDD-4193-B9EB-6EB3231FA5F1@stu.pku.edu.cn>
+Date: Thu, 10 Dec 2026 04:39:59 +0800
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Kevin Hilman <khilman@baylibre.com>,
+ Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+To: dri-devel@lists.freedesktop.org,
+ linux-amlogic@lists.infradead.org,
+ Neil Armstrong <neil.armstrong@linaro.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa25c88f68703a1kunm3ed79bd95d2ca
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQhofVhpCQ0gfGUMeHRhNHlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJT0seQUhLTkFKGUIfQRhLS0tBGE9NGUFPSRpMQR5ITUtBT0
+	JCHVlXWRYaDxIVHRRZQVlPS0hVSktJSE5DQ1VKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=L3dXqT6tRIwxk0/LUrYf1Zr9171mTZm5rvM18GUXyT1NCalTOdr0De/zJYkCFU2UxdL33dd38RZMX4gth4ItOt11yo0DkTwXEGU9VBm1/K1GlbfEd2izNZqBaGrwdX89x0zufXNgnZ5p/cc/Y0hDIDrE2FwaCdhgrHxsGLG7SH0=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=xdH5lgU7uwrUIwyVHQ/KsSiaqbvjTvMnfWgOCt8sksc=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_123416_654342_9B6A1E4C 
-X-CRM114-Status: UNSURE (   7.13  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261209_124023_505075_1E5F5595 
+X-CRM114-Status: GOOD (  12.41  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,36 +79,100 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
->> Thank you for your contribution! Sashiko AI review found 3 potential
->> issues to consider:
->> - [Low] PCI: xilinx-nwl: commit message lacks rationale and prose
->>   formatting
->> - [Low] PCI: xilinx-nwl: unused clk field retained in struct nwl_pcie
->> - [Low] PCI: xilinx-nwl: dropped error log on clock failure in
->>   nwl_pcie_probe()
->=20
-> All are valid comments.
-How should mentioned development concerns be resolved accordingly
-after integrated patch review suggestions?
+meson_encoder_dsi_probe() publishes the DSI bridge before storing the
+driver private data: drm_bridge_add() runs at
+drivers/gpu/drm/meson/meson_encoder_dsi.c:135 and the assignment
+"meson_encoder_dsi->priv =3D priv" follows at :137.  The bridge comes
+from devm_drm_bridge_alloc(), which zero-initializes the whole
+container, so ->priv is NULL until the assignment.
 
-1. Will it become helpful to indicate a desire for the avoidance
-   of duplicate source code?
+drm_bridge_add() links the bridge into the global bridge_list and
+releases bridge_lock before it returns, so from that point a concurrent
+of_drm_find_and_get_bridge() can obtain the bridge and call its ops.
+meson_encoder_dsi_atomic_disable() loads ->priv and then writes
+priv->io_base + _REG(ENCL_VIDEO_EN) with no check in between; an
+atomic_disable() that runs while ->priv is still NULL reads
+NULL + 16 (offsetof(struct meson_drm, io_base)) and the calling task
+dies in the oops.
 
-2. Is there a need to explain the view of an =E2=80=9Cunused field=E2=80=
-=9D any further?
-   May such a data structure member be converted to a local variable?
+A v7.3 KASAN kernel with the unmodified driver, with a test module
+looking the bridge up from another CPU and calling atomic_disable()
+inside the window held open by a kretprobe for 1000 ms:
 
-3. Would you insist on a corresponding error message?
+ BUG: KASAN: null-ptr-deref in =
+meson_encoder_dsi_atomic_disable+0x29/0x50 [meson_drm]
+ Read of size 8 at addr 0000000000000010 by task repro/80
+ CPU: 1 UID: 0 PID: 80 Comm: repro Tainted: G           O        7.3.0 =
+#1 PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  meson_encoder_dsi_atomic_disable+0x29/0x50 [meson_drm]
+  b85_kicker_thread+0xfa/0x130 [b85_kick]
+  kthread+0x1dc/0x220
+  ret_from_fork+0x3ca/0x530
+  ret_from_fork_asm+0x1a/0x30
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000010
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
+No in-tree caller reaches this bridge inside the window: the
+atomic_* callbacks only become reachable through drm_dev_register(),
+which runs later in the same probe.  The window itself is two
+statements of probe time; the report above was produced by an
+out-of-tree, root-loadable test module that looks the bridge up and
+calls atomic_disable() directly, with a kretprobe widening the window
+for testing.
 
-Regards,
-Markus
+Assign ->priv before drm_bridge_add() so that the bridge is only
+published once its private pointer is set.
+
+Fixes: 42dcf15f901c ("drm/meson: add DSI encoder")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
+the meson modules built from the unmodified v7.3 sources and bound to
+stub platform devices (no Meson hardware in the guest): a test module
+looked the bridge up with of_drm_find_and_get_bridge() from another CPU
+and called .atomic_disable inside the window held open by a kretprobe
+for 1000 ms after drm_bridge_add(), producing the report above in 3/3
+runs.  With this patch applied, the same flow gave no report in 1/1
+run and the callback returned normally.  checkpatch --strict is clean.
+The probe order is the same on master b83b037f934e, where this patch
+applies.
+
+A reproducer is available privately on request.
+
+ drivers/gpu/drm/meson/meson_encoder_dsi.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/meson/meson_encoder_dsi.c =
+b/drivers/gpu/drm/meson/meson_encoder_dsi.c
+index 912cd676bbe2..6c6c6194bf03 100644
+--- a/drivers/gpu/drm/meson/meson_encoder_dsi.c
++++ b/drivers/gpu/drm/meson/meson_encoder_dsi.c
+@@ -132,10 +132,10 @@ int meson_encoder_dsi_probe(struct meson_drm =
+*priv)
+ 	meson_encoder_dsi->bridge.of_node =3D priv->dev->of_node;
+ 	meson_encoder_dsi->bridge.type =3D DRM_MODE_CONNECTOR_DSI;
+=20
+-	drm_bridge_add(&meson_encoder_dsi->bridge);
+-
+ 	meson_encoder_dsi->priv =3D priv;
+=20
++	drm_bridge_add(&meson_encoder_dsi->bridge);
++
+ 	/* Encoder */
+ 	ret =3D drm_encoder_init(priv->drm, &meson_encoder_dsi->encoder,
+ 			       &meson_encoder_dsi_funcs, =
+DRM_MODE_ENCODER_DSI,
+
 
