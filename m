@@ -2,81 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83D48606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 16:11:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFB9C606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 16:12:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RgvgEHtH;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=msXQ94Uf;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=6oZ7xSAn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f64KQ+D1;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vWIVPd5l
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=3LmOy+CAFhLe1uDd5r3pTqEu9S84s8yriyJqgr/8zX4=; b=RgvgEHtHZR8Hle5E74CXs4VBPY
-	EAFiJrp2CplBvqQk2gIBSpTLuCDfZeQ3d/J4/uR5gmlxZPifMIw9lEV8WKOk5KB7VOxUjNtyQgCsh
-	nWeX/e+wfHPUrLrE5tFEVTs9mnV0p9okhwLfzGhXouSX00y7D6hqOfM7DuMg7UPbK0OtqOlaNQdjs
-	pUZs6lwyHeDAWduzpEX4D/K8NfscntNiXLpsbXrmHBojBSWataI1ncAdXYSGNlfHlR5etAg/kPoTd
-	cP6a8LODbUsJsyO/J6IwxYhypp9oD3JHUwyGHz3+ODO1e59QWhnmIth7gEV5QV5MSCQ3YyuVbHq3b
-	hYgk9hUg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=8T211+ws0/2fsIrtsnqPBrLEzCTSNsMJqZfEy5v0Tt8=; b=f64KQ+D1fV1uhV
+	a1wVtwnjGNHV9SyGAWB4B3wuAHM5rP9a40mVOSzt58yYUJcvyNHgAZJXXLjoybvQm5DpjFZbei8k3
+	5fY17i+pOROWO3bmcjSl5aRnywWXLcM79Y7/lALqy2FRoyqTiMLBeAfnwZalcbHy6ST+c6qljFxwC
+	+KA789GbjZ9Denwn7dnNPr1eqNM7/3t0ja0zGyym620q4Fb77tJJJObxyLP7wAhcD6+pp/b4xQn2j
+	ltjgxnG48QAGb8h4rdOHLgfln0OBIyDHeJeMYeZlbt3j3fMQqTc4Zc7bxCP96VnD24szOTxw7P61Q
+	MVJsSfNBx1eS4p12odcA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKGY-0000000Cadb-0vDG;
-	Wed, 09 Dec 2026 16:11:38 +0000
-Received: from galois.linutronix.de ([193.142.43.55])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKGU-0000000CabK-1gY0;
-	Wed, 09 Dec 2026 16:11:36 +0000
-Date: Wed, 9 Dec 2026 17:11:30 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796832691;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3LmOy+CAFhLe1uDd5r3pTqEu9S84s8yriyJqgr/8zX4=;
-	b=msXQ94UfaF1nMFjMZp5ac9CvRePVHtoS5HFi7IrsXcgYPIaemlr7lWuT0ng7XJEh+kBZxQ
-	Cb5I0Qm8WosX2Q9x5QCCNz999+9yMwOJomoCH3Ok9MfloTZ71Lx5HoZOqlhCfC6smhukqr
-	AtFgDeUKDPWO3vW7ZDIhy8eh1LVnT9xWLED/b3Z8HRE8pvHVlvPaLVi4AYiD+tXSFfjemD
-	SR4xtNMUuzhLqrjUze7iM00Ffsdzl2CJjz3lP4ZhHwZSi30964+t7bgrwg5R7y/FYAQhxF
-	kNnCT0wYnIzJTXzk+ezVwYaQGyQXMAysNvsMnyOswPQTkJ1RuqGzH5qexkbAhg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796832691;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3LmOy+CAFhLe1uDd5r3pTqEu9S84s8yriyJqgr/8zX4=;
-	b=6oZ7xSAn9GmE4AvFvzmy/l4UzfhNO9y389zSf6F3QE+xyIC+xOvsAoMGv9NGVUS4/qvaZm
-	xgHsTIQ6yew7+8AA==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Ulf Hansson <ulfh@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Xin Yin <yinxin_1989@aliyun.com>, linux-mmc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org, linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH] mmc: meson-mx-sdhc: use raw spinlock for the regmap
-Message-ID: <20261209161130.Qz2Vnt0p@linutronix.de>
-References: <20261209034654.237594-1-shanshanzhang711@gmail.com>
- <20261209081634.ZQ9pFasM@linutronix.de>
- <20261209105152.260987-1-shanshanzhang711@gmail.com>
+	id 1xbKGv-0000000CakR-1fiv;
+	Wed, 09 Dec 2026 16:12:01 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbKGr-0000000Caj6-0I85
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 09 Dec 2026 16:12:00 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 81FED143D;
+	Wed,  9 Dec 2026 08:11:52 -0800 (PST)
+Received: from [10.57.33.5] (unknown [10.57.33.5])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 856603F7B4;
+	Wed,  9 Dec 2026 08:11:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796832715; bh=KCgSmpiMsMUsUI6k4yR6zSp+SQLeiX+MboweXCTJt2o=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=vWIVPd5lD3rYdc5VVcI4iSCGQFurTMn6dIAvuWayPnnO8Ye+/TttUcHqLRc4LDheo
+	 +rhsYHbvDwq2hGpkzg196NYhRpOBWC46ZtY3didnN6+udwNEkEu1BjCBejVoxr3xH1
+	 eA/HcC2SMh6E1HghvwBovltbqgwW63ksiA3xJjFw=
+Message-ID: <035fc182-54bd-46bc-975d-49351fb5eb85@arm.com>
+Date: Wed, 9 Dec 2026 16:11:47 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261209105152.260987-1-shanshanzhang711@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory
+To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+ Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
+ <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
+ Alexandru Elisei <alexandru.elisei@arm.com>,
+ Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
+ linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>
+References: <20261204115725.45272-1-steven.price@arm.com>
+ <20261204115725.45272-11-steven.price@arm.com>
+ <20261207114242.00001070@oss.qualcomm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261207114242.00001070@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_081134_588221_1532BE2A 
-X-CRM114-Status: GOOD (  15.72  )
+X-CRM114-CacheID: sfid-20261209_081157_290019_DA70A52B 
+X-CRM114-Status: GOOD (  45.63  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -88,44 +87,546 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-09 18:51:52 [+0800], ShanShanZhang wrote:
-> Hi Sebastian,
-Hi,
+On 07/12/2026 19:42, Jonathan Cameron wrote:
+> On Fri,  4 Dec 2026 11:57:17 +0000
+> Steven Price <steven.price@arm.com> wrote:
+> 
+>> At runtime, if the realm guest accesses an IPA without a stage-2
+>> mapping, then KVM fixes up the stage-2 mapping for the backing memory.
+>>
+>> For memory in the lower (protected) region of IPA, verify that the
+>> corresponding guest_memfd page is private before delegating to the RMM.
+>> The RMM then maps the delegated page into the Realm.
+>>
+>> For memory in the upper (shared) IPA region, map the backing page as
+>> non-secure memory. Check that a guest_memfd page is shared when the
+>> fault uses guest_memfd; ordinary userspace-backed memslots can only be
+>> mapped at unprotected IPAs and follow the normal user memory fault path.
+>>
+>> If the fault IPA and guest_memfd attributes disagree then exit to
+>> userspace with KVM_EXIT_MEMORY_FAULT so the VMM can perform the required
+>> conversion. If a shared IPA has no memslot, KVM follows the existing
+>> MMIO or abort-injection path. The latter can result in injecting a SEA
+>> to the guest.
+>>
+>> Realm faults may need to create RTTs, including when updating a
+>> mapping after a permission fault. Take the write side of mmu_lock
+>> and top up the MMU cache for these faults. Do not pre-fault Realm
+>> memory.
+>>
+>> The lock helpers are in a header compiled by nVHE too. Make
+>> kvm_vm_hyp_is_distrusting() available there for the lock choice.
+>>
+>> Co-developed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+>> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+>> Signed-off-by: Steven Price <steven.price@arm.com>
+>>
+> Given I rarely dip much into KVM, take that into account for my review below.
+> For the KVM specific stuff I'm assuming others will cover that better than me!
+> 
+> All the comments are pretty much code style and organization things. The only
+> one I really care that much about is the wording of the comment. + my grumpy
+> complaints about unrelated changes. With those resolved.
+> 
+> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+> 
+>> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+>> index a1ae89ce3707..ee81d147336c 100644
+>> --- a/arch/arm64/kvm/mmu.c
+>> +++ b/arch/arm64/kvm/mmu.c
+> 
+>> @@ -1890,6 +1898,64 @@ static int gmem_abort(const struct kvm_s2_fault_desc *s2fd,
+>>  	return ret;
+>>  }
+>>  
+>> +static int realm_gmem_abort(const struct kvm_s2_fault_desc *s2fd)
+>> +{
+>> +	struct kvm *kvm = s2fd->vcpu->kvm;
+>> +	bool write_fault = kvm_s2_fault_is_write(s2fd);
+>> +	bool exec_fault = kvm_s2_fault_is_exec(s2fd);
+>> +	bool is_private;
+>> +	enum kvm_pgtable_prot prot = KVM_PGTABLE_PROT_R | KVM_PGTABLE_PROT_W;
+>> +	phys_addr_t mapped_top;
+>> +	kvm_pfn_t pfn;
+>> +	gfn_t gfn;
+>> +	u64 mmu_seq;
+>> +	void *memcache;
+>> +	int ret;
+>> +
+>> +	memcache = get_mmu_memcache(s2fd->vcpu);
+>> +	ret = topup_mmu_memcache(s2fd->mmu, memcache);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	gfn = kvm_gfn_from_fault(kvm, s2fd->fault_ipa);
+>> +	is_private = kvm_realm_is_private_address(&kvm->arch.realm,
+>> +						  s2fd->fault_ipa);
+>> +	VM_WARN_ON_ONCE(write_fault && exec_fault);
+>> +	VM_WARN_ON_ONCE(is_private && kvm_s2_fault_is_perm(s2fd));
+>> +
+>> +	mmu_seq = kvm->mmu_invalidate_seq;
+>> +	/* Pairs with the smp_wmb() in kvm_mmu_invalidate_end(). */
+>> +	smp_rmb();
+>> +
+>> +	if (is_private != kvm_gmem_is_private_gfn(kvm, gfn)) {
+>> +		kvm_prepare_memory_fault_exit(s2fd->vcpu, gfn_to_gpa(gfn),
+>> +					      PAGE_SIZE, write_fault, exec_fault,
+>> +					      is_private);
+>> +		return -EFAULT;
+>> +	}
+>> +
+>> +	ret = kvm_gmem_get_pfn(kvm, s2fd->memslot, gfn, &pfn, NULL);
+>> +	if (ret) {
+>> +		kvm_prepare_memory_fault_exit(s2fd->vcpu, gfn_to_gpa(gfn),
+>> +					      PAGE_SIZE, write_fault, exec_fault,
+>> +					      is_private);
+>> +		return ret;
+>> +	}
+>> +
+>> +	kvm_fault_lock(kvm);
+> 
+> Worth a DEFINE_GUARD() to make our lives easier?
+> Perhaps a follow up though given those patches sometimes attract more attention
+> and argument than you may want to today.
 
-> Thanks for the review.
->=20
-> On Wed, Dec 09, 2026 at 09:16:34AM +0100, Sebastian Andrzej Siewior wrote:
-> > However, this has been like this since day 1. I don't understand why
-> > this is split into two handlers. Couldn't this be just one?
->=20
-> The primary handler only reads ICTL/ISTA to identify the interrupt and
-> wake the thread. The threaded handler then does the slow completion
-> work: meson_mx_sdhc_wait_cmd_ready() polls with a sleep interval,
-> meson_mx_sdhc_reset() uses usleep_range(), and the driver also unmaps
-> DMA before calling mmc_request_done().
->=20
-> The IRQ is not requested with IRQF_SHARED, so I agree that the
-> ICTL/ISTA decoding could move into the threaded handler and the primary
-> handler could be NULL. I kept this patch as the minimal PREEMPT_RT fix
-> to avoid changing the interrupt completion model. I can post a separate
-> followup for that if you prefer.
+I'd prefer to handle it as a follow up - and get this series progressed.
+I can imagine arguments since there's an if() in the lock/unlock functions.
 
-"prefer". I don't see the point of having two separate handlers. There
-is no advantage. If you merge both into the threaded handler that you
-could having the use_raw thingy but in this case it is not hurtful.
+>> +	if (mmu_invalidate_retry(kvm, mmu_seq)) {
+>> +		ret = -EAGAIN;
+>> +	} else {
+>> +		ret = realm_map_ipa(kvm, s2fd->fault_ipa, pfn, PAGE_SIZE,
+>> +				    prot, memcache, &mapped_top);
+>> +		if (mapped_top > s2fd->fault_ipa)
+>> +			ret = 0;
+>> +	}
+>> +	kvm_fault_unlock(kvm);
+>> +
+>> +	return ret == -EAGAIN ? 0 : ret;
+>> +}
+> 
+>> @@ -2297,8 +2364,63 @@ static int kvm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
+>>  	return ret;
+>>  }
+>>  
+>> +static int realm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
+>> +			      const struct kvm_s2_fault_vma_info *s2vi,
+>> +			      enum kvm_pgtable_prot prot,
+>> +			      void *memcache,
+>> +			      struct kvm_s2_fault_result *result)
+>> +{
+>> +	struct kvm *kvm = s2fd->vcpu->kvm;
+>> +	bool writable = prot & KVM_PGTABLE_PROT_W;
+>> +	phys_addr_t mapped_top = 0, map_start = 0;
+>> +	long mapping_size = s2vi->vma_pagesize;
+>> +	kvm_pfn_t pfn = s2vi->pfn;
+>> +	gfn_t gfn = s2vi->gfn;
+>> +	int ret = -EAGAIN;
+>> +
+>> +	kvm_fault_lock(kvm);
+>> +	if (mmu_invalidate_retry(kvm, s2vi->mmu_seq))
+>> +		goto out_unlock;
+>> +
+>> +	if (mapping_size == PAGE_SIZE && s2vi->max_map_size != PAGE_SIZE) {
+>> +		mapping_size = transparent_hugepage_adjust(s2fd, &pfn, &gfn);
+>> +		if (mapping_size < 0) {
+>> +			ret = mapping_size;
+>> +			goto out_unlock;
+>> +		}
+>> +	}
+>> +
+>> +	map_start = ALIGN_DOWN(s2fd->fault_ipa, mapping_size);
+>> +	ret = realm_map_ipa(kvm, s2fd->fault_ipa, pfn, mapping_size,
+>> +			    prot, memcache, &mapped_top);
+>> +	if (mapped_top > s2fd->fault_ipa)
+>> +		ret = 0;
+>> +
+>> +out_unlock:
+>> +	/* A partial writable mapping still requires the backing folio to be dirty. */
+>> +	kvm_release_faultin_page(kvm, s2vi->page, mapped_top <= map_start,
+>> +				 writable);
+>> +	kvm_fault_unlock(kvm);
+>> +
+>> +	if (ret == -EAGAIN)
+>> +		return result ? ret : 0;
+>> +
+>> +	if (result && !ret)
+>> +		result->mapping_size = mapped_top == map_start + mapping_size ?
+>> +				       mapping_size : PAGE_SIZE;
+> 
+> That statement isn't particularly easy to read.  Perhaps just use an if / else and
+> burn a few more lines for readability.
+> 
+> 	if (result && !ret) {
+> 		if (mapped_top == map_start + mapping_size)
+> 			result->mapping_size = mapping_size;
+> 		else
+> 			result->mapping_size = PAGE_SIZE;
+> 	}
 
-Usually the primary handler does handler disables the interrupts source
-so that the threaded handler can run. Here we have IRQF_ONESHOT so=E2=80=A6
+Ack
 
-> Best regards,
-> ShanShanZhang
+>> +
+>> +	return ret;
+>> +}
+>> +
+>> +typedef int (*kvm_s2_fault_map_fn)(const struct kvm_s2_fault_desc *s2fd,
+>> +				   const struct kvm_s2_fault_vma_info *s2vi,
+>> +				   enum kvm_pgtable_prot prot,
+>> +				   void *memcache,
+>> +				   struct kvm_s2_fault_result *result);
+>> +
+>>  static int user_mem_abort(const struct kvm_s2_fault_desc *s2fd,
+>> -			  struct kvm_s2_fault_result *result)
+>> +			  struct kvm_s2_fault_result *result,
+>> +			  kvm_s2_fault_map_fn fault_map)
+>>  {
+>>  	bool perm_fault = kvm_s2_fault_is_perm(s2fd);
+>>  	struct kvm_s2_fault_vma_info s2vi = {};
+>> @@ -2309,8 +2431,9 @@ static int user_mem_abort(const struct kvm_s2_fault_desc *s2fd,
+>>  	/*
+>>  	 * Permission faults just need to update the existing leaf entry,
+>>  	 * and so normally don't require allocations from the memcache. The
+>> -	 * only exception to this is when dirty logging is enabled at runtime
+>> +	 * exceptions are when dirty logging is enabled at runtime
+> 
+> This doesn't work as a change. Plural exceptions, singular thing (the and
+> seems to be about the two parts of the condition).   You are adding a second
+> one but in a different sentence. Use some formatting to avoid this confusion.
+> 
+> 	The exceptions to this are:
+> 	- Dirty logging is enabled at runtime and a fault needs to collapse a block
+> 	  entry into a table.
+> 	- Realms can require new RTT levels when replacing a mapping.
 
-Sebastian
+Agreed, what I had was ugly wording - the other exception (not in your
+wording) is the pKVM one below. I'll reword this to have a bulletted
+list as you suggest.
+
+>>  	 * and a fault needs to collapse a block entry into a table.
+>> +	 * Realms can also require new RTT levels when replacing a mapping.
+>>  	 * Under pKVM a permission fault can also collapse pages into a block,
+>>  	 * which needs a fresh mapping object, and the hypervisor requires the
+>>  	 * min-pages memcache even when the install allocates nothing.
+>> @@ -2340,7 +2463,7 @@ static int user_mem_abort(const struct kvm_s2_fault_desc *s2fd,
+>>  		return ret;
+>>  	}
+>>  
+>> -	return kvm_s2_fault_map(s2fd, &s2vi, prot, memcache, result);
+>> +	return fault_map(s2fd, &s2vi, prot, memcache, result);
+>>  }
+> 
+>>  
+>>  /* Resolve the access fault by making the page young again. */
+>> @@ -2461,10 +2602,10 @@ int kvm_handle_guest_sea(struct kvm_vcpu *vcpu)
+>>   */
+>>  int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
+>>  {
+>> +	struct kvm *kvm = vcpu->kvm;
+>>  	struct kvm_s2_trans nested_trans, *nested = NULL;
+>>  	unsigned long esr = kvm_vcpu_get_esr(vcpu);
+>>  	struct kvm_s2_mmu *mmu = vcpu->arch.hw_mmu;
+>> -	struct kvm *kvm = vcpu->kvm;
+> 
+> Why this move?  Feels unrelated.
+
+Ack
+
+>>  	phys_addr_t fault_ipa; /* The address we faulted on */
+>>  	phys_addr_t ipa; /* Always the IPA in the L1 guest phys space */
+>>  	struct kvm_memory_slot *memslot;
+>> @@ -2557,8 +2698,9 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
+>>  		nested = &nested_trans;
+>>  	}
+>>  
+>> -	gfn = ipa >> PAGE_SHIFT;
+>> +	gfn = kvm_gfn_from_fault(kvm, ipa);
+>>  	memslot = gfn_to_memslot(kvm, gfn);
+>> +
+> Grumpy hat on.  Unrelated change. Good to avoid this sort
+> of change in a patch doing anything else.
+
+Sorry about that.
+
+>>  	hva = gfn_to_hva_memslot_prot(memslot, gfn, &writable);
+>>  	write_fault = esr_abt_is_write_fault(esr);
+>>  	if (kvm_is_error_hva(hva) || (write_fault && !writable)) {
+> 
+>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>> index f176ea9184d7..d48481a33f8f 100644
+>> --- a/arch/arm64/kvm/rmi.c
+>> +++ b/arch/arm64/kvm/rmi.c
+> 
+>> +static int realm_map_protected(struct kvm *kvm,
+>> +			       unsigned long ipa,
+>> +			       kvm_pfn_t pfn,
+>> +			       unsigned long map_size,
+>> +			       struct kvm_mmu_memory_cache *memcache,
+>> +			       phys_addr_t *mapped_top)
+>> +{
+>> +	struct realm *realm = &kvm->arch.realm;
+>> +	phys_addr_t phys = __pfn_to_phys(pfn);
+>> +	phys_addr_t rd = realm->rd_phys;
+>> +	phys_addr_t delegated_phys;
+>> +	unsigned long ipa_top;
+>> +	unsigned int retries = 0;
+>> +	long ret = 0;
+>> +
+>> +	if (WARN_ON(!IS_ALIGNED(map_size, PAGE_SIZE) ||
+>> +		    !IS_ALIGNED(ipa, map_size)))
+>> +		return -EINVAL;
+>> +
+>> +	if (rmi_delegate_range(phys, map_size, &delegated_phys)) {
+>> +		if (delegated_phys == phys) {
+>> +			/*
+>> +			 * It's likely we raced with another VCPU on the same
+>> +			 * fault. Assume the other VCPU has handled the fault
+>> +			 * and return to the guest.
+>> +			 */
+>> +			return 0;
+>> +		}
+>> +		/* Partial delegation - map as much as we can */
+>> +		map_size = delegated_phys - phys;
+>> +	}
+>> +
+>> +	ipa_top = ipa + map_size;
+>> +
+>> +	while (ipa < ipa_top) {
+>> +		unsigned long flags = RMI_ADDR_TYPE_SINGLE;
+>> +		unsigned long range_desc = addr_range_desc(realm, ipa, phys,
+>> +							   ipa_top - ipa,
+>> +							   RMI_OP_MEM_DELEGATED);
+>> +		unsigned long call_top = ipa + RMI_ADDR_RANGE_COUNT(range_desc) *
+>> +			rmi_addr_block_size_to_bytes(RMI_ADDR_RANGE_BLOCK_SIZE(range_desc));
+> 
+> This isn't great to read an occurs a couple of times.  Maybe a helper to get
+> the length that the last cnt * block_size is doing.
+
+Agreed.
+
+>> +		unsigned long out_top;
+>> +
+>> +		ret = rmi_rtt_data_map(rd, ipa, call_top, flags, range_desc,
+>> +				       &out_top);
+>> +		if (ret < 0)
+>> +			goto err_undelegate;
+>> +
+>> +		if (RMI_RESULT_STATUS(ret) == RMI_ERROR_RTT) {
+>> +			/* Create missing RTTs and retry */
+>> +			int level = RMI_RESULT_DATA_LEVEL(ret);
+>> +			int req_level = KVM_PGTABLE_LAST_LEVEL -
+>> +				RMI_ADDR_RANGE_BLOCK_SIZE(range_desc);
+>> +
+>> +			if (++retries > KVM_PGTABLE_LAST_LEVEL + 2 ||
+>> +			    level < realm->start_level || level >= req_level) {
+>> +				ret = -ENXIO;
+>> +				goto err_undelegate;
+>> +			}
+>> +			ret = realm_create_rtt_levels(realm, ipa, level,
+>> +						      req_level,
+>> +						      memcache);
+>> +			if (ret)
+>> +				goto err_undelegate;
+>> +
+>> +			continue;
+>> +		}
+>> +
+>> +		if (ret) {
+>> +			ret = RMI_RESULT_STATUS(ret) == RMI_BLOCKED ? -EAGAIN : -ENXIO;
+>> +			goto err_undelegate;
+>> +		}
+>> +
+>> +		/* An IRQ can stop the RMM before it maps the first entry. */
+>> +		if (out_top == ipa) {
+>> +			ret = -EAGAIN;
+>> +			goto err_undelegate;
+>> +		}
+>> +		if (WARN_ON_ONCE(out_top < ipa || out_top > call_top)) {
+>> +			ret = -ENXIO;
+>> +			goto err_undelegate;
+>> +		}
+>> +
+>> +		phys += out_top - ipa;
+>> +		ipa = out_top;
+>> +		*mapped_top = ipa;
+>> +		retries = 0;
+>> +	}
+>> +
+>> +	return 0;
+>> +
+>> +err_undelegate:
+>> +	/*
+>> +	 * Keep completed mappings: unmapping them would destroy their RIPAS.
+>> +	 * A range which cannot be undelegated remains owned by the RMM.
+>> +	 */
+>> +	WARN_ON(rmi_undelegate_range(phys, ipa_top - ipa));
+>> +	return ret < 0 ? ret : -ENXIO;
+>> +}
+>> +
+>> +static int realm_map_unprotected(struct kvm *kvm,
+>> +				 unsigned long ipa,
+>> +				 kvm_pfn_t pfn,
+>> +				 unsigned long size,
+>> +				 enum kvm_pgtable_prot prot,
+>> +				 struct kvm_mmu_memory_cache *memcache,
+>> +				 phys_addr_t *mapped_top)
+>> +{
+>> +	struct realm *realm = &kvm->arch.realm;
+>> +	unsigned long attr, flags = 0;
+>> +	phys_addr_t rd = realm->rd_phys;
+>> +	phys_addr_t phys = __pfn_to_phys(pfn);
+>> +	unsigned long ipa_top = ipa + size;
+>> +	unsigned int retries = 0;
+>> +	long ret;
+>> +
+>> +	if (WARN_ON(!IS_ALIGNED(size, PAGE_SIZE)))
+>> +		return -EINVAL;
+>> +
+>> +	switch (prot & (KVM_PGTABLE_PROT_DEVICE | KVM_PGTABLE_PROT_NORMAL_NC)) {
+>> +	case KVM_PGTABLE_PROT_DEVICE | KVM_PGTABLE_PROT_NORMAL_NC:
+>> +		return -EINVAL;
+>> +	case KVM_PGTABLE_PROT_DEVICE:
+>> +		attr = MT_S2_FWB_DEVICE_nGnRE;
+>> +		break;
+>> +	case KVM_PGTABLE_PROT_NORMAL_NC:
+>> +		attr = MT_S2_FWB_NORMAL_NC;
+>> +		break;
+>> +	default:
+>> +		attr = MT_S2_FWB_NORMAL;
+>> +	}
+>> +
+>> +	flags |= FIELD_PREP(RMI_RTT_UNPROT_MAP_FLAGS_MEMATTR_MASK, attr);
+>> +
+>> +	/*
+>> +	 * An instruction fetch from an unprotected IPA takes a Synchronous
+>> +	 * External Abort in the Realm. KVM never handles an execute permission
+>> +	 * fault for an unprotected mapping.
+>> +	 */
+>> +	if (prot & KVM_PGTABLE_PROT_R)
+>> +		flags |= FIELD_PREP(RMI_RTT_UNPROT_MAP_FLAGS_S2AP_MASK, RMI_S2AP_DIRECT_READ);
+>> +	if (prot & KVM_PGTABLE_PROT_W)
+>> +		flags |= FIELD_PREP(RMI_RTT_UNPROT_MAP_FLAGS_S2AP_MASK, RMI_S2AP_DIRECT_WRITE);
+>> +
+>> +	/* TODO: Batch mappings with RMI_ADDR_TYPE_LIST. */
+>> +	flags |= RMI_ADDR_TYPE_SINGLE;
+>> +
+>> +	while (ipa < ipa_top) {
+>> +		unsigned long range_desc = addr_range_desc(realm, ipa, phys,
+>> +							   ipa_top - ipa,
+>> +							   RMI_OP_MEM_UNDELEGATED);
+>> +		unsigned long call_top = ipa + RMI_ADDR_RANGE_COUNT(range_desc) *
+>> +			rmi_addr_block_size_to_bytes(RMI_ADDR_RANGE_BLOCK_SIZE(range_desc));
+>> +		unsigned long out_top;
+>> +
+>> +		ret = rmi_rtt_unprot_map(rd, ipa, call_top, flags, range_desc,
+>> +					 &out_top);
+>> +		if (ret < 0)
+>> +			return ret;
+>> +
+>> +		if (ret) {
+>> +			/* Create missing RTTs and retry */
+>> +			int level = RMI_RESULT_DATA_LEVEL(ret);
+>> +			int req_level = KVM_PGTABLE_LAST_LEVEL -
+>> +				RMI_ADDR_RANGE_BLOCK_SIZE(range_desc);
+>> +
+>> +			if (RMI_RESULT_STATUS(ret) == RMI_BLOCKED)
+>> +				return -EAGAIN;
+>> +			if (RMI_RESULT_STATUS(ret) != RMI_ERROR_RTT ||
+>> +			    ++retries > KVM_PGTABLE_LAST_LEVEL + 2 ||
+> 
+> Perhaps a comment on why that number of retries? Seems very specific!
+
+I'll pull it out into a #define with a comment.
+
+>> +			    level < realm->start_level)
+>> +				return -ENXIO;
+>> +
+>> +			/* Replace an existing mapping to update its permissions. */
+>> +			if (level >= req_level) {
+>> +				realm_unmap_shared_range(kvm, ipa, ipa_top, false,
+>> +							 memcache);
+>> +				continue;
+>> +			}
+>> +
+>> +			ret = realm_create_rtt_levels(realm, ipa, level,
+>> +						      req_level,
+>> +						      memcache);
+>> +			if (ret)
+>> +				return ret;
+>> +
+>> +			continue;
+>> +		}
+>> +
+>> +		/* Retry the fault after releasing mmu_lock to service the IRQ. */
+>> +		if (out_top == ipa)
+>> +			return -EAGAIN;
+>> +		if (WARN_ON_ONCE(out_top < ipa || out_top > call_top))
+>> +			return -ENXIO;
+>> +
+>> +		phys += out_top - ipa;
+>> +		ipa = out_top;
+>> +		*mapped_top = ipa;
+>> +		retries = 0;
+>> +	}
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +int realm_map_ipa(struct kvm *kvm, phys_addr_t ipa,
+>> +		  kvm_pfn_t pfn, unsigned long map_size,
+>> +		  enum kvm_pgtable_prot prot,
+>> +		  struct kvm_mmu_memory_cache *memcache,
+>> +		  phys_addr_t *mapped_top)
+>> +{
+>> +	struct realm *realm = &kvm->arch.realm;
+>> +
+>> +	*mapped_top = 0;
+> 
+> My gut instinct would say put that in the if block rather than
+> having the ugly, set then set it to something else in the good path.
+> I'd hope the caller never uses it anyway if we return an error and this
+> is just defensive API stuff.
+
+If the mapping size requested is large, but the mapping operation fails
+part way through, then mapped_top is used to identify which part has
+succeeded. So the intention is that mapped_top is valid even when
+returning an error.
+
+But I agree this is probably better in the if() rather than setting it
+twice on the happy path. Hopefully the compiler would have optimised it
+away, but I might as well be explicit.
+
+Thanks,
+Steve
+
+>> +	if (kvm_realm_state(kvm) != REALM_STATE_ACTIVE)
+>> +		return -EBUSY;
+>> +
+>> +	ipa = ALIGN_DOWN(ipa, map_size);
+>> +	*mapped_top = ipa;
+>> +	if (!kvm_realm_is_private_address(realm, ipa)) {
+>> +		return realm_map_unprotected(kvm, ipa, pfn, map_size, prot,
+>> +					    memcache, mapped_top);
+>> +	}
+>> +
+>> +	/* It's impossible to map protected pages read-only. */
+>> +	if (WARN_ON(!(prot & KVM_PGTABLE_PROT_W)))
+>> +		return -EFAULT;
+>> +	return realm_map_protected(kvm, ipa, pfn, map_size, memcache,
+>> +				   mapped_top);
+>> +}
+>> +
+>>  void kvm_destroy_realm(struct kvm *kvm)
+>>  {
+>>  	struct realm *realm = &kvm->arch.realm;
+> 
+
 
