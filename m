@@ -2,123 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0019606A339
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 12:21:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 903D6606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 12:21:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I66mP/tU;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=L3H+7a8i;
-	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PHnAMS+Z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NA55KRCJ;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SZGE/+sm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=IC3aoKpe51BbvEaCUYp/D20kCwc1lJ3xieyBDVGeFoM=; b=I66mP/tUSr28vq
-	sA1/NNf3SXbZhAFK9dG8SYi2l4aHO8JgTF+ijcQX88d936WxAgsaicuMYBdQvL9uYbREHkdDqLCAe
-	T0mAXfwE5FOo4xLuRQ2psZdXvsIinomgeHmDplF45J2rwxMifU3uaEMssI/Gm4oMI2KlaMiU4g/gK
-	Ccw1+pg3BP8g0uD3meRbwsxfj+/Fmk3xBDSJ8EE0zbhI2juCZdo7gM/cs/GNnhdPtk0aMnz9IOJj7
-	Fid25j4XFCAwQrcdYxRYxbHidx/hQ0hk8t0nUWEKBH0TUTyu16f27dTV4qQTrYAGejYvY7eqV1YA5
-	3Y9DrGGONFRwVglZnJMg==;
+	List-Owner; bh=FupxpeE2CYwTjnxDk9Zprdmxncqt+JeysRVB2hQevqU=; b=NA55KRCJpYIPl9
+	3Hz/TUJvQvANSttTrkSHP+CAbFxZ8QRY5pgM1UQ+zmCsqKrciRJeQFvvuwnnfr2nEMa6vLUGk17X0
+	1fIQU2usUAqx1KPaFflhXm9VRs/M+KxqsV5no/Vtmg9aVCJ9XrvxaHRJR3T6iehyuySC6MeL+AFs6
+	eBRQQ+nAj2X2sRXNUO6kMlQ7cz0uj5bKkCnkLfJTv0MkGChXxhUogKA1bFyFX0mUrqj64RhPYjJo6
+	E6oCIL58SLxMBCqdaXCxj3C9yM8+Oz9u5wDIutJKuoYWBmJPhhMdz+U/zfoP2ahOet8I1JQY35BaX
+	l3azGAhi1tO0uD8J+mVQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbGfI-0000000ByqS-3diL;
-	Wed, 09 Dec 2026 12:20:56 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbGfH-0000000Byo7-0sWA
-	for linux-arm-kernel@bombadil.infradead.org;
-	Wed, 09 Dec 2026 12:20:55 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=IC3aoKpe51BbvEaCUYp/D20kCwc1lJ3xieyBDVGeFoM=; b=L3H+7a8iS6JUpLzSGFuaQP3XX0
-	LNFR3WJTMBWo2B8j4IVGBbslNUq7g/TM8SK/zoTl+UOR8xr7Z+wqKPd9BC7laWFanWSQEgqDLYfg5
-	BWvOrM11DZc30I8h6rAShgsZlXyKgXw92d1QPL+fUBGUM5IZDxcdmxPqINgj694YdWEjcIwINI5Zv
-	RBpzcXyuZTerUQtBVAjxndXJ7uX2BbiT1E1ZxSZRbGUiFrsp/STTQ1JUfu+iIXeWKfD+hVihD5gup
-	So4SKO9ba54/mf7n4zbOtQMaaSNk7Ng0nwRcbwSgpBgFUufut06bBeNjNpMB0MUirDutcvOSQ3EhP
-	hpMQqviQ==;
-Received: from mail-pj2-x05.google.com ([2607:f8b0:4864:39::5])
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbGfA-00000006XJu-0ICy
+	id 1xbGfm-0000000Bz6a-0eSW;
+	Wed, 09 Dec 2026 12:21:26 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbGfj-0000000Bz4h-0Sbc
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 12:20:53 +0000
-Received: by mail-pj2-x05.google.com with SMTP id d9443c01a7336-2f066a193bbso7142045ad.0
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 04:20:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796818844; x=1797423644; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IC3aoKpe51BbvEaCUYp/D20kCwc1lJ3xieyBDVGeFoM=;
-        b=PHnAMS+Z7JlBs1Szl0h1z9YfTMf6LPsPrGmUMTISShRPp5gKDmMolxM0ZfaWCaKr+0
-         V0A0+tKEfTTnDnoMK33dF6bqxRxhlFBaUzpLrOOocPO4H9MCyWk76zPGJz+GB+N/yGqo
-         oOvsB++C0TkjPSiFznBsZeZwqPvBseKonY5pyIZqzT6Ez18MXvpRhb4VVddEQlIB9TlP
-         JimWdUmAZOo1j8ct7kb9W2H0+Rph8i7NXcdzK/G5LaBHR4pwErCWDIkVyK8RaYhZlqb5
-         xFGfe6N4N5XxUUCPJnBy4S6fMfz7KOW0KkolzL4ISQx7Rh7LObwh/raUhn8wqh3wmBNN
-         pJpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796818844; x=1797423644;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IC3aoKpe51BbvEaCUYp/D20kCwc1lJ3xieyBDVGeFoM=;
-        b=hqnDA8iNx5R2ohkTqvHRTDYzdBDcBO4vNaiS+WRm8AK2HbspFduN7MvgqMvVvY5sGY
-         keJb3Og8JIZhm7qumN0Y2YguO18h5OazqbHVX1AXTagFs2LWyij8MxHtyH/CDYtFo9Pe
-         VmuO62GRo4g2e+VFv1Elfu9gRw+po7kl/joTg+fOE5MH6Vhi2SWk5Z6t7OlSSZFqHy14
-         2UXUSblOM4LpmMqyeGewnTpicuA81UkjQOTC3RR3V0oKyRAgWMeO6lO4ioY44T2u1RYU
-         w0i+umwxM1ph/7wF6nf0JtvJfA56+c7wwN0iILpsL1l2z2HxCZ2JjNn6BoBV74hhTU69
-         iJfQ==
-X-Forwarded-Encrypted: i=1; AL+hErEdTbGXAuTZbd9jc/ePtrJ7PPoFAGdz59claN3FQG5vSTi3RhIYyLeZCGAc8ohMzV51mzKtFN3ZKYsAS+NfVcf4@lists.infradead.org
-X-Gm-Message-State: AB4q+uGbHyz/SvDJyfJ0TnxAxRvbZ8q/GOFvh7dIGR5bT8VtKMc46GW/
-	q7h3Gp/RNgnZDO5rC9yjelGI1fpLdAoxHeaTeVrRPRkC2C4AgLA+Nn2JdVsDmK0c7g==
-X-Gm-Gg: AZFdTZeQaElXyYXBkAT0uE+nnBeSW55i027wl49fAiaQQL5glZ0bPZD6aOtZShB9W3r
-	Sl0ee3naQzB9+GiFeX4BwTTX58MVG07z4YNjcvfPdBJrGC7l2/bbUJ96+gHrBZsNwqM27SFZbPF
-	FCHFcjN9Oifl+QHp8Il5SHGRBcNolIw5MnbaFQkVTJhvNY5WwhnMTPBckA1pqlroBr8mEXEr64v
-	PJ4PZ5P2wMLoXbQUgDe96OmDXj/KN78MtddtAaNdsI3jUAEyQf1FFpPxIY8/G/ZPs8rvG2WnGE9
-	RrKVyiSWA0zr2/8bt/K3ZAgUWPL/gcOrmbZLAf8GXUA5HCxpst8yeFlYM2/2T9KVlvgDN7puyVd
-	+mNjU7jpL7YwvdX6unEyvShXyNe3CD6lMbQ4E8rkvKDc80JgSxiN5wcu7pUkS6Ywg1cymS0ADkS
-	sMiPtf5OZUCDNQbobNnUb7AJeyoGXZJdhkJnGbe6kcpy9IUAMOqarqYdeVQCDBzc+C0MnEhqLAv
-	/N8oYvtHARXMD+y1mAbuTbjIvDvZNFGhCeWcmYlMhyTm6k3DIOooDepgkLscGGgWCw0WsTpjfxv
-	9lSwq69jwpR9GACZ6/liUaGq07UdeK+iAyfxshCkIctV/C/Q5HihET80gliRrMOk+DoM1lg/0rV
-	rYPQ2l9/SoOHCqJaDC+Y=
-X-Received: by 2002:a17:902:ce10:b0:2f0:41c7:9a3c with SMTP id d9443c01a7336-2f42c34a734mr28670345ad.8.1796818844149;
-        Wed, 09 Dec 2026 04:20:44 -0800 (PST)
-Received: from cantal.lan ([58.136.231.126])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3f3b31sm15273035ad.60.2026.12.09.04.20.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 04:20:43 -0800 (PST)
-From: James Clark <jjc@jclark.com>
-To: netdev-bot+sinfo@kernel.org
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Zxyan Zhu <zxyan0222@gmail.com>,
-	Rohan G Thomas <rohan.g.thomas@altera.com>,
-	Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>,
-	netdev@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH net-next] net: stmmac: dwmac-socfpga: complete cross-timestamp on ATSNS
-Date: Wed,  9 Dec 2026 19:20:36 +0700
-Message-ID: <20261209122036.697431-1-jjc@jclark.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179681840417.3307.17961277355622656919@kernel.org>
-References: <20261209121054.695949-1-jjc@jclark.com> <179681840417.3307.17961277355622656919@kernel.org>
+	Wed, 09 Dec 2026 12:21:24 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 339941476;
+	Wed,  9 Dec 2026 04:21:17 -0800 (PST)
+Received: from [10.57.33.5] (unknown [10.57.33.5])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1659D3F7B4;
+	Wed,  9 Dec 2026 04:21:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796818879; bh=J5bfyb8wuUNJj8fddtVlmUYSHMp2eeVFqKf5izNg8sY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=SZGE/+smcumTqB9Pcj96EcZbUqaxN8nd7/2YnMA3uI3jNuIvxTXHtPVnwyGwNcNED
+	 XCSgUPN/1eUDLSCA1zlHudHHeOeF2Gtgf38hH4Q65+QYnlPBOw5Bxd2+bDipeY3egw
+	 y71RbUU0AA/BBxW9MERIeghtOz/rOWzkcUXd0FhQ=
+Message-ID: <89da9176-9a5a-47de-bfd6-d200fa37ac2c@arm.com>
+Date: Wed, 9 Dec 2026 12:21:12 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 02/11] KVM: arm64: Pass range filter to
+ stage2_unmap_range
+To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
+ <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
+ Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>, Fuad Tabba <fuad.tabba@linux.dev>
+References: <20261204115725.45272-1-steven.price@arm.com>
+ <20261204115725.45272-3-steven.price@arm.com>
+ <20261207094317.0000472c@oss.qualcomm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261207094317.0000472c@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_122048_188716_B78E25F8 
-X-CRM114-Status: UNSURE (   5.81  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261209_042123_247767_77EAD0A6 
+X-CRM114-Status: GOOD (  22.67  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -129,18 +86,159 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> - How the issue was discovered, e.g. hit in production, hit during
->   development, syzbot report, manual code inspection, LLM or static
->   analysis tool scan.
+On 07/12/2026 17:43, Jonathan Cameron wrote:
+> On Fri,  4 Dec 2026 11:57:09 +0000
+> Steven Price <steven.price@arm.com> wrote:
+> 
+>> From: Suzuki K Poulose <suzuki.poulose@arm.com>
+>>
+>> With the introduction of private memory support, we need to
+>> handle invalidation requests with filters for a given type.
+>> Pass the range filter down to the stage-2 unmap operation.
+> 
+> Very short commit message wrap. Convention is somewhere near 75 chars
+> (some go for 72, but not 60!)
 
-Zxyan Zhu and I found it independently. I found it during a local
-Sashiko review of our XGMAC external timestamp series:
-https://lore.kernel.org/netdev/cover.1796744156.git.jjc@jclark.com/
+I'm not sure how that ended up wrapped so short - I'll rewrap that.
+Thanks for pointing it out.
+
+> Personally I always find the boolean operations on enum values passed
+> as parameters ugly but it is valid C and used a bit in the kernel so
+> I guess one more case isn't too bad.
+
+It's not my preference either but the enum kvm_gfn_range_filter type was
+already there so it makes sense to use it here.
+
+> Meh, not my code to maintain, so I'm not that fussed.
+> 
+> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+
+Thanks!
+Steve
+
+>>
+>> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+>> Signed-off-by: Steven Price <steven.price@arm.com>
+>> Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+>> ---
+>>  arch/arm64/include/asm/kvm_host.h |  4 +++-
+>>  arch/arm64/kvm/mmu.c              | 31 +++++++++++++++++++++++--------
+>>  2 files changed, 26 insertions(+), 9 deletions(-)
+>>
+>> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+>> index 8438251e1d1b..9d6258b213d1 100644
+>> --- a/arch/arm64/include/asm/kvm_host.h
+>> +++ b/arch/arm64/include/asm/kvm_host.h
+>> @@ -233,6 +233,7 @@ struct kvm_vcpu_ops {
+>>  };
+>>  
+>>  struct kvm_gfn_range;
+>> +enum kvm_gfn_range_filter;
+>>  struct kvm_s2_fault_desc;
+>>  
+>>  struct kvm_vm_s2_ops {
+>> @@ -243,7 +244,8 @@ struct kvm_vm_s2_ops {
+>>  					  u64 nr_pages);
+>>  	void (*vm_stage2_unmap_range)(struct kvm_s2_mmu *mmu,
+>>  				      phys_addr_t start, u64 size,
+>> -				      bool may_block);
+>> +				      bool may_block,
+>> +				      enum kvm_gfn_range_filter filter);
+>>  	int (*vm_mem_abort)(const struct kvm_s2_fault_desc *s2fd);
+>>  };
+>>  
+>> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+>> index 7ebc8959d6fd..1c72c7a622b3 100644
+>> --- a/arch/arm64/kvm/mmu.c
+>> +++ b/arch/arm64/kvm/mmu.c
+>> @@ -324,7 +324,8 @@ static int kvm_pgtable_stage2_unmap_tracked(struct kvm_pgtable *pgt,
+>>  
+>>  static void kvm_vm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
+>>  				      phys_addr_t start,
+>> -				      u64 size, bool may_block)
+>> +				      u64 size, bool may_block,
+>> +				      enum kvm_gfn_range_filter filter)
+>>  {
+>>  	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
+>>  	int (*fn)(struct kvm_pgtable *, u64, u64);
+>> @@ -339,14 +340,16 @@ static void kvm_vm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
+>>  
+>>  static void pkvm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
+>>  				    phys_addr_t start,
+>> -				    u64 size, bool may_block)
+>> +				    u64 size, bool may_block,
+>> +				    enum kvm_gfn_range_filter filter)
+>>  {
+>>  	WARN_ON(stage2_apply_range(mmu, start, start + size,
+>>  				   pkvm_pgtable_stage2_unmap, may_block));
+>>  }
+>>  
+>>  static void no_stage2_unmap_range(struct kvm_s2_mmu *mmu,
+>> -				  phys_addr_t start, u64 size, bool may_block)
+>> +				  phys_addr_t start, u64 size, bool may_block,
+>> +				  enum kvm_gfn_range_filter filter)
+>>  {
+>>  }
+>>  
+>> @@ -388,25 +391,36 @@ static int kvm_pgtable_stage2_unmap_tracked(struct kvm_pgtable *pgt, u64 addr, u
+>>  }
+>>  
+>>  /**
+>> - * kvm_stage2_unmap_range -- Clear stage2 page table entries to unmap a range
+>> + * kvm_stage2_unmap_range_filter -- Clear stage2 page table entries to unmap a
+>> + * range
+>>   * @mmu:   The KVM stage-2 MMU pointer
+>>   * @start: The intermediate physical base address of the range to unmap
+>>   * @size:  The size of the area to unmap
+>>   * @may_block: Whether or not we are permitted to block
+>> + * @filter: Filter for the ipa range (private and/or shared)
+>>   *
+>>   * Clear a range of stage-2 mappings, lowering the various ref-counts.  Must
+>>   * be called while holding mmu_lock otherwise another faulting VCPU may
+>>   * come in and mess with things behind our backs.
+>>   */
+>> -void kvm_stage2_unmap_range(struct kvm_s2_mmu *mmu, phys_addr_t start,
+>> -			    u64 size, bool may_block)
+>> +static void kvm_stage2_unmap_range_filter(struct kvm_s2_mmu *mmu, phys_addr_t start,
+>> +					  u64 size, bool may_block,
+>> +					  enum kvm_gfn_range_filter filter)
+>>  {
+>>  	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
+>>  
+>>  	lockdep_assert_held_write(&kvm->mmu_lock);
+>>  	WARN_ON(size & ~PAGE_MASK);
+>>  
+>> -	kvm->arch.vm_s2_ops->vm_stage2_unmap_range(mmu, start, size, may_block);
+>> +	kvm->arch.vm_s2_ops->vm_stage2_unmap_range(mmu, start, size,
+>> +						   may_block, filter);
+>> +}
+>> +
+>> +void kvm_stage2_unmap_range(struct kvm_s2_mmu *mmu, phys_addr_t start,
+>> +			    u64 size, bool may_block)
+>> +{
+>> +	kvm_stage2_unmap_range_filter(mmu, start, size, may_block,
+>> +				      KVM_FILTER_PRIVATE | KVM_FILTER_SHARED);
+>>  }
+>>  
+>>  void kvm_stage2_flush_range(struct kvm_s2_mmu *mmu, phys_addr_t addr, phys_addr_t end)
+>> @@ -2597,7 +2611,8 @@ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
+>>  	if (!kvm->arch.mmu.pgt)
+>>  		return false;
+>>  
+>> -	kvm_stage2_unmap_range(&kvm->arch.mmu, gpa, size, may_block);
+>> +	kvm_stage2_unmap_range_filter(&kvm->arch.mmu, gpa, size, may_block,
+>> +				      range->attr_filter);
+>>  	kvm_nested_unmap_cipa_range(kvm, gpa, size, may_block);
+>>  
+>>  	return false;
+> 
+
 
