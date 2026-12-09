@@ -2,77 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D52FA606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 09:43:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAAE4606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 09:48:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oOhK0UJs;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4DkF3hY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VMIgnrzw;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZdQ2O61
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=oSsYXEoevlgvX9Z24zkiI7WL4Pg/y2Q2Uev86skZ1/0=; b=oOhK0UJsYFm4UplB3qsD87Rb0K
-	l6seV67ckAf0mVIl1G6/YzmtDCCgVMU1B/TxQflYsZyWR8Ii/CwixuoB1R3olyGt4FduWlm9wekMJ
-	Miv9hDOYAPeZNuvlBqLDNQFjxURex581D9FVjwuPBZOX+vG7GPkez3NkXFm/Bmx4QSIZEyIDsei6Q
-	Se7BdNSN4dNCDQbf9J/xUI1kd5mys0R36Z5LWx3As+6+1k4GuXsg1r0nmPUd6KP/IZK2axcmoLuFE
-	IwCvzPPHZ/JgvvD3V3RKSdFctGUD5smtzW9k6H0ZQj/2IRktx2fI1hNQ7kJPGo0pBRMtNVSjnTCO/
-	YjWYPT4g==;
+	bh=poOmtu8TiRVPqBZ2FRQCorh1NruifLw9I1PADq8eKz4=; b=VMIgnrzwbrt2DrqSqd0l5zvnte
+	BARt9kSC5XAdnBONJLDid0FqK8P12ua+egxPmhFTl8t9LdjSC2dFr4zMqK5TkQMzE2FtdcR1phcYj
+	T/v9060P9pPglkqDk1P/CfrEMvcMgM7ShwhU68ecEA9WjbRsitwmsk2i709MsWVdPYsrZrWgQtt+7
+	LImNGHuUp82w18af4q0GB9UvOF2iQWqymMIbwFtw/LAmfORxgbSEEQrJFg1hjOM32ipX2pQzNz88P
+	JO2An6rOD5TPKN38fM/yvV/hfWCsfb+4QzgDkK83uOy107ZSarlLWaNoQy7/60VVr9X6SQPVFAkLh
+	8fdHDZoA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbECl-0000000BRHK-35Cz;
-	Wed, 09 Dec 2026 09:43:19 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbEHA-0000000BRub-2CTu;
+	Wed, 09 Dec 2026 09:47:52 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbECk-0000000BRGD-39VQ
+	id 1xbEGI-0000000BRpN-2gCV
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 09:43:18 +0000
+	Wed, 09 Dec 2026 09:47:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C1F8E61D16;
-	Wed,  9 Dec 2026 09:43:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDCED1F0092B;
-	Wed,  9 Dec 2026 09:43:12 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1DAB445305;
+	Wed,  9 Dec 2026 09:46:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 654F81F00A12;
+	Wed,  9 Dec 2026 09:46:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796809397;
-	bh=oSsYXEoevlgvX9Z24zkiI7WL4Pg/y2Q2Uev86skZ1/0=;
+	s=k20260515; t=1796809618;
+	bh=poOmtu8TiRVPqBZ2FRQCorh1NruifLw9I1PADq8eKz4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=j4DkF3hYCACApJpq9wsMBHwmYlh7hpTasTQf3PRUuHAslULqlGALblEOb8a9oXRa+
-	 uzNED9BxROnLSSVhJ37afLdSLnSBA+sv78X9t7TcVJZAWwGn59IT595aWcDLdagaTz
-	 RAsBvLw+vVspsxcGRaURAioM9k7PPwLpOX2l2Q+DX9omf7VDUWYMd3oR6Y4ovDuKoj
-	 Fs2Y3jwZoem3CqYejuqJnbdbmt4atG/XZlaS3HkzPY+RJsUTS3pYX13Nb0K5/aSD9R
-	 FZIodFuR3p4OyJMZ/9o2hbr34u46DXtoJ4aAglO2IrKyh3H7+aM5AvvZCarwzereI7
-	 waxcTTViHEouQ==
-Date: Wed, 9 Dec 2026 10:43:10 +0100
-From: Lorenzo Pieralisi <lpieralisi@kernel.org>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Hanjun Guo <guohanjun@huawei.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, Leo Yan <leo.yan@arm.com>,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev
-Subject: Re: [PATCH RFC v2 0/9] ACPI: ARM64: Implement IRQ mapping probe
- deferral for static table devices
-Message-ID: <axkirgQ_938Y48Kv@red-moon>
-References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
- <axMETGgCJy3ivXda@ashevche-desk.local>
- <CAJZ5v0ich6wdKr1+JjSLCXO9a5=tofSMbJwDyut+j4BiKBsosg@mail.gmail.com>
+	b=aZdQ2O61LMVMLrCUDv5D7A8PkgGt0T0sfKqRgvCY/6NW4htJkBS6WAbCr+DvhhShX
+	 HviP2DXuL7F3blbHmypWX2TZf6ksOmaMxr8pXktgFat0zbqvx91nKTKSg5j3LjPYjk
+	 6lj4WTqtezWFyx9xlKHwSruvJuIoIJlN4z+1q2f6cxd2/DjfnLvHfdMZr6ttYQLhkS
+	 yIZpYQM1jgk0eEgjbN4MSMAtiJfIRzgGuGr/jPPztzA+Nu8ZGKfKmNnRhDrLlf78vw
+	 9pri3OFxTcm267VdInQTyYvrHKmEHwpaVp854PSnonSuLTUAPOWrp8++GFNlklNgtz
+	 warPOz/0wxDDQ==
+Date: Wed, 9 Dec 2026 09:46:49 +0000
+From: Lee Jones <lee@kernel.org>
+To: "Thomas Perrot (Schneider Electric)" <thomas.perrot@bootlin.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Shawn Guo <shawnguo@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	=?iso-8859-1?Q?J=E9r=E9mie?= Dautheribes <jeremie.dautheribes@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>, Frank Li <Frank.Li@nxp.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-watchdog@vger.kernel.org,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>, mfd@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [GIT PULL] Immutable branch between MFD, GPIO and Watchdog due for
+ the v7.5 merge window
+Message-ID: <20261209094649.GH12361@kernel.org>
+References: <20261120-dev-b4-aaeon-mcu-driver-v10-0-a756687e7997@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAJZ5v0ich6wdKr1+JjSLCXO9a5=tofSMbJwDyut+j4BiKBsosg@mail.gmail.com>
+In-Reply-To: <20261120-dev-b4-aaeon-mcu-driver-v10-0-a756687e7997@bootlin.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,110 +89,83 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 07:33:52PM +0100, Rafael J. Wysocki (Intel) wrote:
-> On Fri, Dec 4, 2026 at 7:20 PM Andy Shevchenko
-> <andriy.shevchenko@linux.intel.com> wrote:
-> >
-> > On Mon, Nov 30, 2026 at 09:54:32AM +0100, Lorenzo Pieralisi wrote:
-> > > On ACPI ARM64 some platform devices (ie SMMUs, MPAM, MMIO MEM timer) are
-> > > created when the respective static ACPI table (GTDT, IORT, MPAM) entries
-> > > are parsed and the platform device resources, inclusive of their
-> > > IRQ number are stashed in the platform device resources to be used by
-> > > device drivers at probe time to retrieve the resource values.
-> > >
-> > > For IRQs, this works well as long as interrupt controller drivers
-> > > managing IRQs for those devices are probed before the code creating
-> > > the  IRQ mapping out of static table GSI numbers is run, in that the
-> > > interrupt controller drivers create the IRQ domain that allow the actual
-> > > IRQ mappings.
-> > >
-> > > So far, that's always been the case on ACPI ARM64 systems given that
-> > > IRQs were routed to the GICv<5 interrupt controllers (wired and MSI)
-> > > and those controllers drivers probe earlier than any code creating
-> > > GSI mappings out of static ACPI table entries.
-> > >
-> > > With the advent of GICv5 - wired IRQs (former GICv3 SPIs) can be routed
-> > > to a GICv5 IWB; the IWB is modelled as a device and its IRQ domain
-> > > is created when the IWB driver probes - that might be later than
-> > > the device drivers for platform devices created out of static ACPI tables
-> > > probe, resulting in failures to map the IRQs because the IRQ domain is not
-> > > registered yet so the IRQ mapping cannot be resolved.
-> > >
-> > > This RFC series aims at solving this issue and should be used as
-> > > a starting point to build a solution and hopefully get some feedback.
-> > >
-> > > PATCH 4 is a fixlet, I included with the series since I noticed
-> > > while updating the arch MEM MMIO timer driver.
-> > >
-> > > Herein below, some technical details behind the patchset decisions
-> > > and questions to be addressed.
-> > >
-> > > ================
-> > > Misc design info
-> > > ================
-> > >
-> > > The main idea behind the patchset relies in augmenting the ACPI
-> > > static fwnode with a structure backing to stash GSI number,
-> > > trigger and polarity (and possibly its "name") so that the device drivers
-> > > can retrieve their values in a uniform manner when the device drivers
-> > > probe, the same way it is done on OF.
-> > >
-> > > I converted IORT table platform devices to provide an example of
-> > > what it looks like and check whether that's the right direction of travel.
-> > >
-> > > A question I have about this approach is that resources for a given
-> > > device are stored in separate data, struct resource for MMIO address
-> > > space and ACPI static fwnode for GSI data.
-> > >
-> > > I decided to handle the arch MMIO timer conversion differently as
-> > > a point solution. Converting the arch MMIO timer to ACPI static fwnodes
-> > > would require creating an ACPI static fwnode per-frame and would
-> > > complicate things for not much. Instead, I just stash the GSI
-> > > number and properties in static data per frame (that exists already,
-> > > struct arch_timer_mem_frame) at GTDT parse time that can be
-> > > used by the driver later to map the GSI when the MMIO timer driver
-> > > probes.
-> > >
-> > > acpi_register_gsi() was augmented to return -EPROBE_DEFER to handle
-> > > a missing IRQ domain and therefore enabling probe deferral.
-> > >
-> > > The fwnode API was augmented as well so that device drivers can actually
-> > > retrieve IRQ numbers using standard platform device APIs:
-> > >
-> > > platform_get_irq*()
-> > >
-> > > when the fwnode itself is an ACPI static fwnode value.
-> > >
-> > > I tested this on a GICv5 FVP model by re-routing MMIO timer and SMMUv3
-> > > IRQs to an IWB and checking that IRQ mappings and probe deferral work.
-> > >
-> > > Feedback more than welcome.
-> >
-> > It doesn't look awful in my opinion. But claiming them ACPI static nodes seems
-> > too premature. These are for IRQ so far, perhaps name them accordingly?
-> 
-> I agree.
-> 
-> Making it clear that this is IRQ-specific would help and there are
-> some details to iron out, but overall it doesn't look horrible to me.
+Enjoy!
 
-ACPI static fwnodes are already in the kernel representing static ACPI table
-firmware objects, though they don't have a structure backing them yet but just
-ops differentiating them; this set is introducing IRQ ops to add storage
-for GSIs. It is IRQ specific in that it is adding IRQ specific infrastructure
-for static fwnodes, not sure what I can do differently to make it more
-IRQ-specific, rename static fwnodes to IRQ fwnodes ? It would not be
-necessarily correct either IMO.
+Sorry for the delay!
 
-Further thoughts ?
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-Thanks,
-Lorenzo
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/lee/mfd.git ib-mfd-gpio-watchdog-v7.5
+
+for you to fetch changes up to 597bd4ba343df842694bf0b761ffcd3e3caff985:
+
+  mfd: cs42l43: Stop using legacy SoundWire IRQ callback (2026-11-27 09:51:51 +0000)
+
+----------------------------------------------------------------
+Immutable branch between MFD, GPIO and Watchdog due for the v7.5 merge window
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCAAdFiEEdrbJNaO+IJqU8IdIUa+KL4f8d2EFAmsZI1gACgkQUa+KL4f8
+d2FFeQ//d0abCHCFUzIGndnnZPVe2tThoMlbKtwVANxwlpU/pfAnGdGk3fkuHFA+
+FyCe+CDFr8HFaRWsCwzOdAyXtGv0SrkYd7rN7wImW9mhyq4b5lB3+aVXRg//eoNK
+3WqxZ0DZDGdE1yZOLtmiVX1JP3wonPH+Ep1EShpyuVMyOsybAvXRwN9k288xWTE3
+KPgvx5iK/p2P/yiQvMDYjQCMTlU8k3owNH1Yf6WyVhPA7LvYhny/UamS0REPwTA+
+oQdowkBeBK6pxtgzk+F0T73oDmjnvqm8AJb//pfTxTTqRDwdxpZ/FsbJlYXKC4Fa
+vXnhMDkGHaZIoZ5FIovkilXFEewTU94M/cy5vhDJLN3gTQv2siAdR1t/ELYBbJPQ
+/TqOsw97a+ToPBTWqwzjwashNat/nlA45CXYeF6Jb4bhJ4SxTD440OhSrlCf1v5c
+HLIO0CmRMCOof/PwAOArSx6fLXbIe8gDX0//meLyrWTbknIOKUkrAk8UMXBF27Tw
+98+yuwH6dOTKTZaOkrzukODLEn/ziYalL5s2uQFbLX3i9fbvX0vNZPRDwAkCSvq8
+Z5C6cukIzSRjtcJUvOZKPCbYa8QZf+Ve3xV8vuYQJunNEu2C15qnVNA6rhaRomT9
+08QFp7N+QBEtYOS5uHfG2Hep+SluWpkoWN4+9G585Y00p8GsEQ8=
+=jOhi
+-----END PGP SIGNATURE-----
+
+----------------------------------------------------------------
+Charles Keepax (1):
+      mfd: cs42l43: Stop using legacy SoundWire IRQ callback
+
+Thomas Perrot (Schneider Electric) (5):
+      dt-bindings: vendor-prefixes: Add AAEON vendor prefix
+      dt-bindings: mfd: Add AAEON embedded controller
+      mfd: aaeon: Add SRG-IMX8P MCU driver
+      gpio: aaeon: Add GPIO driver for SRG-IMX8P MCU
+      watchdog: aaeon: Add watchdog driver for SRG-IMX8P MCU
+
+ .../bindings/mfd/aaeon,srg-imx8p-mcu.yaml          |  73 +++++++
+ .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
+ Documentation/watchdog/watchdog-parameters.rst     |   8 +
+ MAINTAINERS                                        |  10 +
+ drivers/gpio/Kconfig                               |   9 +
+ drivers/gpio/Makefile                              |   1 +
+ drivers/gpio/gpio-aaeon-mcu.c                      | 235 +++++++++++++++++++++
+ drivers/mfd/Kconfig                                |  11 +
+ drivers/mfd/Makefile                               |   1 +
+ drivers/mfd/aaeon-mcu.c                            | 227 ++++++++++++++++++++
+ drivers/mfd/cs42l43-sdw.c                          |   9 +-
+ drivers/mfd/cs42l43.c                              |  22 +-
+ drivers/watchdog/Kconfig                           |  11 +
+ drivers/watchdog/Makefile                          |   1 +
+ drivers/watchdog/aaeon_mcu_wdt.c                   | 174 +++++++++++++++
+ include/linux/mfd/aaeon-mcu.h                      |  46 ++++
+ 16 files changed, 823 insertions(+), 17 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/mfd/aaeon,srg-imx8p-mcu.yaml
+ create mode 100644 drivers/gpio/gpio-aaeon-mcu.c
+ create mode 100644 drivers/mfd/aaeon-mcu.c
+ create mode 100644 drivers/watchdog/aaeon_mcu_wdt.c
+ create mode 100644 include/linux/mfd/aaeon-mcu.h
+
+-- 
+Lee Jones
 
