@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27FFE606A6AF
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 19:19:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41552606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 19:19:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IIFTXO+N;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LhqS9QVV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QXee8X7t;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dbwe8Qkk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,66 +14,66 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Subject:Date:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Llictjab5f/B5nE0ERAtE6YTAJb5kfSgBdK7i4T14GU=; b=IIFTXO+NXdahaw4gASoCZOqEam
-	XDvIY2LaplcKL6MIBHnCe9mqVaLRUiOh3vS7XQ/K9SIj9AKm6ZU2Wjzm/vfZ/C8qP20UUCzboh1XB
-	M/4UgLESL8S/GkkjlztSl+9hPHfSsNARFJfblU9XGEhCgkpoD8JAf1EsrsyMe4R5UvdxkDwF32PhI
-	COxNaHonWvAt7ek1IKQbnZPKW2kPbTmsOK7btTv6bLUhS1KlK07Hz0GC445oEicOthWkNH/zVDbUI
-	zzY+h/fjo9eyELdK4gwOnnOtRDMuZpb96VSFmbQc1G6Fettx2AqxLBzMlOKe2b3Eb8IoxjmRQTil7
-	scBZWK2g==;
+	bh=4fI6y/TGA8Dnaf+ELtF+o/yQqHfxJ+d/CPfV0/I8bzY=; b=QXee8X7tcpqEZ/sTsbqwOE9x8s
+	hb3yIfHJeHvEHub8ZEKYvbLYqOB/KbU6B4GJDj/BHmo7Rfj0h/PQAFJJqIvUgeFH/+WufAF5jFY8v
+	/6rUvV3JoRaTv9dp6VL+G0cSSnP3mqGKS7DCnNS+95d/vGkmYsfMpbSE2DLrHc8NYTbUP7tdbNCl9
+	RppcRx2BuTxuhXzf7wVmJrV1CpiLT5llca6RgWVJaElmHRJiaI8EpvlLSxMLFyxbX7jNoygwOk9nE
+	VSynnJ0gqNLdAbAQob5beIu22t4/5YdcICleT0s4i+rKCnqj5NO8BvU6XkMTOMqzY5veIitf30IB2
+	O+sgjExg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbNBm-0000000D3jb-0pPn;
+	id 1xbNBm-0000000D3jy-1qdr;
 	Wed, 09 Dec 2026 19:18:54 +0000
-Received: from mail-lj1-x22b.google.com ([2a00:1450:4864:20::22b])
+Received: from mail-lf1-x12b.google.com ([2a00:1450:4864:20::12b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbNBc-0000000D3bX-1vXJ
+	id 1xbNBf-0000000D3dS-1aF9
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 19:18:45 +0000
-Received: by mail-lj1-x22b.google.com with SMTP id 38308e7fff4ca-3ae7d1ce1bfso13697491fa.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 11:18:43 -0800 (PST)
+	Wed, 09 Dec 2026 19:18:48 +0000
+Received: by mail-lf1-x12b.google.com with SMTP id 2adb3069b0e04-5c39f13dde3so1105349e87.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 11:18:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796843922; x=1797448722; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796843925; x=1797448725; darn=lists.infradead.org;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:subject:date:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Llictjab5f/B5nE0ERAtE6YTAJb5kfSgBdK7i4T14GU=;
-        b=LhqS9QVVyqJ/m1twk3mbZmlPPm27SDHfPOdmhWicIsG4sgnNHKQb8h73Gr6Uuzzs5O
-         a+JT4/qlvAEKK3Gun/WjIs8rdpiBa3+xinFz2AXAVAMbfPqdAVGoBSmVvwBAu5844pwA
-         KqdYLjBBeG1YgiItr3rXmiS7YSVS5ryBLQ2jLYx9tnmigsezcRRcZsBuetSQz0j0ir8i
-         VdZaWzgvKSwMKo5QQummY+6mtXluibMmVeHjJxwkEvRFRCH7y8vKHiudQgtakg2V+jDz
-         rRL4qlJ6NB6/4R8N/QveLFnGlsqJLu8hg0VUGWTehkmvbHi+CGPem+2mb9jX2pXZnUt4
-         6rxQ==
+        bh=4fI6y/TGA8Dnaf+ELtF+o/yQqHfxJ+d/CPfV0/I8bzY=;
+        b=dbwe8Qkk8yoyYqTaEI5Ngih9z2KTWWAGnIkNpsLmHerEqXStqDmM8qmLX2y/VUjUx3
+         H55rn+WdWmqR/VMwk1LMrhF2Ihw4BufQbn8llSFXPdSeMu73dESyFNcfvlQsWbkdFC3F
+         +T2p5gF0b7EbFacR0zm4PW3qkBrcnBnYkmBwcbZpAW+XS0Qag7CEavO4eFQHmaoCECmO
+         lyXob5mnDtAcz/v1noIGoix/z3oN1zxfwVH4T4JAlG29S9jjnLxqSRKMwFE7PWlG/UpC
+         bkBTfB/heSERv3fC9jjj7xfR0nB3XRaLrIKsu/pzifGOYiHdJkchosNdjfl7ZcfCFX6c
+         ZCAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796843922; x=1797448722;
+        d=1e100.net; s=20260707; t=1796843925; x=1797448725;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:subject:date:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Llictjab5f/B5nE0ERAtE6YTAJb5kfSgBdK7i4T14GU=;
-        b=oTTclvvmfmwcFHQNhhOiJFUPkqOzjvYyxhBHGrQWx60S+eTFKnixSbyJYlgVinyqOJ
-         m3TysqGgRuP9YVdefAy9GvNNMazK2T/OgUrjUvZESEKSWZNo2M8Wzy07Ua4EIDG0ew4o
-         ta5qMuqWIfqkS/0d4wCUS1YnvHz3esksadeETxY6oQQYD1i1YJSlLYQjkoXIBsbXkKXn
-         0gC46RBJlS88V9PeP1ifCiGAGDf/jWiT4tBB16Tuu6zHDYQWq8NMzLYRvONVHMM/bdLv
-         h477y58qFVJZto97TngdC7iGOGxVRmktUrHy5av9r5KO0NRN5+9XZgEl6imH0/uTbkoh
-         qNng==
-X-Forwarded-Encrypted: i=1; AL+hErGK7vZoblhkuPIGJZryMQw8ogzAtC44FkKdz04Ycp0WGj+l1Wig/3L9KvAravhfDaTF76FDxccFanEZiDjMgJ7m@lists.infradead.org
-X-Gm-Message-State: AB4q+uFRPkPOPGIR+HzagUi02ZVGR2j+eMUvfVHyfDs4mkO1pV5CwuEy
-	unrLgc1u/ogxpxSoZiqKQvAvPKUnTTeEOnkDN8jmHOMepTnPgv5otWs2
-X-Gm-Gg: AZFdTZf2MQVMC8at+4sgJ1x97mmQa2RJ8YdfMGiOdBMMYG1rXAObnKk3Nsac8qxZlTs
-	8lKmIpiLEPE4JisW0cwYGlCq7oRjWDSCQnCfJjdQMbQbJar+94Nen4wC9V8qqOOyzF3d3TEhYFU
-	eL919ae2NuAzcUSBs/dSv3K3LgTNvd/OGVPi3YzDGH55oTWECemfuhnJllMXmfy1GqffzI19MUG
-	RFRZWEf47G30P3ch1Q7ingx73ONVkYDumL5vC8AM1uclCC1SPmtbRZCLX7aw+2oYeIWKnxDZQCp
-	Tkiwzwn0vsgggAoeHzpdpKhwrePQbIg2xr+aMA41xSYbRGfoukvHDizWnkU+cScTmreX3gszpGZ
-	PHyuUil2pJ5QuSIxJ6ZCTaBU+GBXibWeH6V+6IseLLyddE5+WFJT5MScNb72rYE/GOtOzsQc9SI
-	BicE8ELXT5m6UWh3DpqrpfXc3t3lAh5cBYNl7vo+JFSTWwDPY6R6SCF25CyZbMo8FOtGmbNEYdp
-	rGx8PFgF7+bsVD4S1U0U7mzKT6dPuUB5lwGF+zJpWvXLEm95d+IUmfpkMgOM4k6VyFVwrJH+CKh
-	dGnyzrUwjw3b01xaSJxQfCwYayH8VzhZ3q2f8KGtILYEy/RPrqZNUfc=
-X-Received: by 2002:a2e:bcc2:0:b0:3b0:3f97:daf9 with SMTP id 38308e7fff4ca-3b044a6f23cmr10865361fa.29.1796843922244;
-        Wed, 09 Dec 2026 11:18:42 -0800 (PST)
+        bh=4fI6y/TGA8Dnaf+ELtF+o/yQqHfxJ+d/CPfV0/I8bzY=;
+        b=ldEaANIVbDihVQ6sB95dztXJtUWmgRZmZ0Q1YOdsoY/TVpfOmc3CpxKmSCkvlBXRwx
+         4ifV08il4E5goblPxUzZ01L0eYpT0y+ChVOtLpbs+BOZhS9ICGCUg/PY16qXRxLNk/mx
+         jMkTuX9iZ2SRmKNr609wII/H/qZclIIme0p+ZkQzg3F5831RKVTacquuIaYxMWmq7Uc/
+         hneDPZpd6VU1rRhhaEbhBNXTiUA0WzGZTQj5dgJp/6A0JSZJL1kdiWzyFluyWInmMvTC
+         US5rr/GxEvDDeg6KveXg4c4sABHwxxqj8vfdMmRl4qEm58xPUZxrcmkyjhe8x0OYdgFW
+         oqRA==
+X-Forwarded-Encrypted: i=1; AL+hErE97vOnlqRrxmPW/VcROuHIIJ34Kv06gbLsDe2afXjpydJhGO2bX/XRB19rjXr6Jp4u/Io3AopmStZ5YIJA59qi@lists.infradead.org
+X-Gm-Message-State: AB4q+uFBL9+CriGovM//OlD0QCla2U5OIltKOX0UA7LYP7ZDckeumzw+
+	k6nbHS0c46tGrJSt6o5i8gcy/3udbugd1peuqlPE2f8zC4agCBRHc6DJ
+X-Gm-Gg: AZFdTZfXkJCkvr2B8Vx3EoIbuSbV6U4KcrY5OwWTYu3uoFOcvZAH6Y7QpSZD1tWXWOA
+	qOUZkXE9ffXVl/WR5PkT8WzCrE0FUlyRYria6ejoMBU8+ihjmpZsdgVCtjVVXpqjAGSDHo1iBQ2
+	LO722loHUm43jcCpH47fIsFai5hL66w+smGydhn+yajhnWCC41ANloyMYKY3gMkSpN9TbUvsn/y
+	h0mQxbatMIHvz8y40761XP+49/fBNpCHmywCOr59frfKdlWfi71PNlVpYebfMiRFZbfTXX/Nnt6
+	bJzwx+Jl2AQETZKcIJNnw9cJyAHI72t7aFznGlyBLD3mufT2Z4tLaC+tW6aduUGVavar0frubbX
+	dCeKP7VBjSkqpCEUYOMSUFkZhqXEk5YeeKvBloWjcIUvwZ7F2pxuCWQW7OuIefn1MmPvW/aJxaF
+	5ueiwHqm9uROPMTNYXSXt6LucNO2JPzM4Q1pgl0IqIdhZK8g+6IFKOXBSQOnriWSiavJ2lxa279
+	uPM6vO2nFTJWgxHH4RnZuGKs+sedlpX7AsRPsjVzs0Vzyv4xfV5Z6u59IaWR4wHih2QWQBvska0
+	1rSB+Hmpp1HuZTb5nRVFA5JRPJUwlLubqr3oJsx7YgwC9ufNR9iKpJM=
+X-Received: by 2002:a05:6512:1103:b0:5c3:9c93:4a2d with SMTP id 2adb3069b0e04-5c3b4bdf961mr885113e87.19.1796843925155;
+        Wed, 09 Dec 2026 11:18:45 -0800 (PST)
 Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0458775cdsm5833761fa.30.2026.12.09.11.18.40
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b462d1e9sm719681e87.83.2026.12.09.11.18.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:18:42 -0800 (PST)
+        Wed, 09 Dec 2026 11:18:44 -0800 (PST)
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 To: Arnd Bergmann <arnd@arndb.de>, Linus Walleij <linusw@kernel.org>,
  Krzysztof Kozlowski <krzk@kernel.org>
@@ -90,8 +90,8 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Fil Dunsky <filipp.dunsky@gmail.com>,
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Date: Wed, 09 Dec 2026 22:16:10 +0300
-Subject: [PATCH v10 05/10] ARM: debug: Add Cortina Systems CS75xx UART0 support
-Message-ID: <20261209-cs75xx-platform-v10-5-157c730d7a41@gmail.com>
+Subject: [PATCH v10 06/10] dt-bindings: serial: Add Cortina Systems CS7542 UART
+Message-ID: <20261209-cs75xx-platform-v10-6-157c730d7a41@gmail.com>
 In-Reply-To: <20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com>
 References: <20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com>
 Content-Type: text/plain; charset="utf-8"
@@ -99,9 +99,9 @@ Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_111844_532348_5EBC2BA7 
-X-CRM114-Status: GOOD (  16.39  )
-X-Spam-Score: -1.1 (-)
+X-CRM114-CacheID: sfid-20261209_111847_441361_878CCBED 
+X-CRM114-Status: GOOD (  13.50  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,129 +112,81 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add low-level debug output through UART0 of the Cortina Systems CS75xx
-SoCs. The UART is mapped at a fixed virtual address by the generic
-debug_ll_io_init(), so no platform map_io is needed.
+Add the binding for the UART found in the Cortina Systems CS75xx
+(Goldengate G2) SoCs such as the CS7542.
 
 Reviewed-by: Linus Walleij <linusw@kernel.org>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- arch/arm/Kconfig.debug          | 16 ++++++++++++--
- arch/arm/include/debug/cs75xx.S | 37 +++++++++++++++++++++++++++++++++
- 2 files changed, 51 insertions(+), 2 deletions(-)
- create mode 100644 arch/arm/include/debug/cs75xx.S
+ .../bindings/serial/cortina,cs7542-uart.yaml  | 52 +++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/serial/cortina,cs7542-uart.yaml
 
-diff --git a/arch/arm/Kconfig.debug b/arch/arm/Kconfig.debug
-index abcf14f10276..c43fe288b981 100644
---- a/arch/arm/Kconfig.debug
-+++ b/arch/arm/Kconfig.debug
-@@ -308,6 +308,15 @@ choice
- 		  Say Y here if you want the debug print routines to direct
- 		  their output to the second serial port on these devices.
- 
-+	config DEBUG_CS75XX_UART0
-+		bool "Kernel low-level debugging messages via CS75xx UART0"
-+		depends on ARCH_CORTINA_ACCESS
-+		help
-+		  Say Y here if you want the debug print routines to direct
-+		  their output to UART0 of Cortina Systems CS75xx SoCs. This
-+		  is the console port on the Securifi Almond+. The UART is
-+		  expected to be set up by the bootloader.
-+
- 	config DEBUG_DAVINCI_DA8XX_UART1
- 		bool "Kernel low-level debugging on DaVinci DA8XX using UART1"
- 		depends on ARCH_DAVINCI_DA8XX
-@@ -1531,6 +1540,7 @@ config DEBUG_LL_INCLUDE
- 	default "debug/vt8500.S" if DEBUG_VT8500_UART0
- 	default "debug/zynq.S" if DEBUG_ZYNQ_UART0 || DEBUG_ZYNQ_UART1
- 	default "debug/bcm63xx.S" if DEBUG_BCM63XX_UART || DEBUG_BCMBCA
-+	default "debug/cs75xx.S" if DEBUG_CS75XX_UART0
- 	default "debug/digicolor.S" if DEBUG_DIGICOLOR_UA0
- 	default "debug/brcmstb.S" if DEBUG_BRCMSTB_UART
- 	default "mach/debug-macro.S"
-@@ -1632,6 +1642,7 @@ config DEBUG_UART_PHYS
- 	default 0xe8008000 if DEBUG_R7S72100_SCIF2 || DEBUG_R7S9210_SCIF2
- 	default 0xe8009000 if DEBUG_R7S9210_SCIF4
- 	default 0xf0000000 if DEBUG_DIGICOLOR_UA0
-+	default 0xf0070110 if DEBUG_CS75XX_UART0
- 	default 0xf1012000 if DEBUG_MVEBU_UART0_ALTERNATE
- 	default 0xf1012100 if DEBUG_MVEBU_UART1_ALTERNATE
- 	default 0xf7fc9000 if DEBUG_BERLIN_UART
-@@ -1670,7 +1681,7 @@ config DEBUG_UART_PHYS
- 		DEBUG_RMOBILE_SCIFA4 || \
- 		DEBUG_S3C64XX_UART || \
- 		DEBUG_BCM63XX_UART || DEBUG_BCMBCA || DEBUG_ASM9260_UART || \
--		DEBUG_DIGICOLOR_UA0 || \
-+		DEBUG_CS75XX_UART0 || DEBUG_DIGICOLOR_UA0 || \
- 		DEBUG_AT91_UART || DEBUG_STM32_UART || \
- 		DEBUG_STIH41X_ASC2 || DEBUG_STIH41X_SBC_ASC1 || \
- 		DEBUG_STIH418_SBC_ASC0
-@@ -1708,6 +1719,7 @@ config DEBUG_UART_VIRT
- 	default 0xf7000800 if DEBUG_S3C64XX_UART && DEBUG_S3C_UART2
- 	default 0xf7000c00 if DEBUG_S3C64XX_UART && DEBUG_S3C_UART3
- 	default 0xf7020000 if DEBUG_AT91_SAMA5D2_UART1
-+	default 0xf7070110 if DEBUG_CS75XX_UART0
- 	default 0xf7fc9000 if DEBUG_BERLIN_UART
- 	default 0xf8007000 if DEBUG_HIP04_UART
- 	default 0xf8009000 if DEBUG_VEXPRESS_UART0_CA9
-@@ -1772,7 +1784,7 @@ config DEBUG_UART_VIRT
- 		DEBUG_QCOM_UARTDM || \
- 		DEBUG_S3C64XX_UART || \
- 		DEBUG_BCM63XX_UART || DEBUG_BCMBCA || DEBUG_ASM9260_UART || \
--		DEBUG_DIGICOLOR_UA0 || \
-+		DEBUG_CS75XX_UART0 || DEBUG_DIGICOLOR_UA0 || \
- 		DEBUG_AT91_UART || DEBUG_STM32_UART || \
- 		DEBUG_STIH41X_ASC2 || DEBUG_STIH41X_SBC_ASC1 || \
- 		DEBUG_STIH418_SBC_ASC0
-diff --git a/arch/arm/include/debug/cs75xx.S b/arch/arm/include/debug/cs75xx.S
+diff --git a/Documentation/devicetree/bindings/serial/cortina,cs7542-uart.yaml b/Documentation/devicetree/bindings/serial/cortina,cs7542-uart.yaml
 new file mode 100644
-index 000000000000..967821add0cb
+index 000000000000..62f80d7220b1
 --- /dev/null
-+++ b/arch/arm/include/debug/cs75xx.S
-@@ -0,0 +1,37 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Debugging macro include header for the Cortina Systems CS75xx UART
-+ */
++++ b/Documentation/devicetree/bindings/serial/cortina,cs7542-uart.yaml
+@@ -0,0 +1,52 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/serial/cortina,cs7542-uart.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+#define CS75XX_UART_TXDAT		0x10
-+#define CS75XX_UART_INFO		0x18
-+#define CS75XX_UART_INFO_TX_FULL	(1 << 2)
-+#define CS75XX_UART_INFO_TX_EMPTY	(1 << 3)
++title: Cortina UART
 +
-+		.macro	addruart, rp, rv, tmp
-+		ldr	\rp, =CONFIG_DEBUG_UART_PHYS
-+		ldr	\rv, =CONFIG_DEBUG_UART_VIRT
-+		.endm
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
 +
-+		.macro	senduart, rd, rx
-+		ARM_BE8(rev \rd, \rd)
-+		str	\rd, [\rx, #CS75XX_UART_TXDAT]
-+		ARM_BE8(rev \rd, \rd)
-+		.endm
++description:
++  The UART found in the Cortina Systems CS7542 (Goldengate G2) SoC. It has
++  transmit and receive FIFOs and a 24-bit baud rate divider running from the
++  peripheral (APB) clock. Other SoCs with the same block, the rest of the
++  CS75xx family and the Cortina Access parts, are to be added with their own
++  compatible string and "cortina,cs7542-uart" as the fallback.
 +
-+		.macro	waituartcts, rd, rx
-+		.endm
++allOf:
++  - $ref: serial.yaml#
 +
-+		.macro	waituarttxrdy, rd, rx
-+1001:		ldr	\rd, [\rx, #CS75XX_UART_INFO]
-+		ARM_BE8(rev \rd, \rd)
-+		tst	\rd, #CS75XX_UART_INFO_TX_FULL
-+		bne	1001b
-+		.endm
++properties:
++  compatible:
++    const: cortina,cs7542-uart
 +
-+		.macro	busyuart, rd, rx
-+1002:		ldr	\rd, [\rx, #CS75XX_UART_INFO]
-+		ARM_BE8(rev \rd, \rd)
-+		tst	\rd, #CS75XX_UART_INFO_TX_EMPTY
-+		beq	1002b
-+		.endm
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - interrupts
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    serial@f0070110 {
++        compatible = "cortina,cs7542-uart";
++        reg = <0xf0070110 0x30>;
++        clocks = <&apb_clk>;
++        interrupts = <GIC_SPI 6 IRQ_TYPE_LEVEL_HIGH>;
++    };
 
