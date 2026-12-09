@@ -2,105 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4DCF606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 18:04:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B779606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 18:08:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CC1tstGz;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NO2PFmK5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1TQ1PknC;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2AddI8i
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:
-	From:Subject:Cc:Message-Id:Date:Content-Type:Content-Transfer-Encoding:
-	Mime-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=X5/Db0zAbIIg0ghqh4VK6BRq4us/tSQuvxQbrDuhigg=; b=CC1tstGzTkCSWb
-	IGsTubkH94DLEzsxoNs2Aezd6l41CzVgkn7ftmH0hVLhlJ6hWbiT5cFr3nTWMTqXO7jiO1lYweg3u
-	dEtKx6WwmeeGNDItQC7i+Ee9GsqUunHeutDOPQDmWB1ucTcsqRPBoYwf3+NlFy2jdTiBSU8ZB2GwF
-	I70Mv+A5CuQI2xrOpFGUp71pKg7fulzs3OL7MRGlVIWhPk27tCDN05knR2o5GZ2T7gmSaRXSMg3Ur
-	iy03X7kL/EXvjk3whjnyC7faL8YJaaA7rXo8zc9GuV7bJtWEIJ7JffHEhNE1tX4Mnpi+HEI6KAHsf
-	Tp1Fdy1ElX1cE/0l5UQw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=n52nIqekMVQ2uYsj/pI65/6uXkpgTzuj8C8AA1zBxgI=; b=1TQ1PknCyz1FF9q2hosfiWzQUG
+	ePI3z8I75mTANEd+E+wHmq4MbNUEMThwm3ZjuI2Uu2Byrqk1hIrq+4DO+RGSHlzKHj3Q6uif0o1JJ
+	8y8lr8BdTsTNZabo1OHiUaVK1smpvm9Xy3suvtDVCQ4UnX+d4z4jIuQ1kRgt7F5/SZCTPwCG1zCX1
+	Zy9U/YLpWey8xed5jAo3El5cSwRE76mL9MqJxyHVq4Dtydfed+aTIto7LZg//7Bc2B0ZQZ57Sxk/T
+	Vd00KLdoB83lzKsktJzt8/f65l5dfkA9lu5O0aCDmG/YU6xslOzN93h24ePXkAnRQx7WALAvVqBLU
+	ptJL0a+g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbM1C-0000000Cw5K-2nVm;
-	Wed, 09 Dec 2026 18:03:54 +0000
-Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
+	id 1xbM5K-0000000CwON-0A2b;
+	Wed, 09 Dec 2026 18:08:10 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbM19-0000000Cw3r-0yf4
+	id 1xbM5I-0000000CwOG-0h1V
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 18:03:52 +0000
-Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso888515f8f.2
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 10:03:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796839429; x=1797444229; darn=lists.infradead.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=X5/Db0zAbIIg0ghqh4VK6BRq4us/tSQuvxQbrDuhigg=;
-        b=NO2PFmK51uAsZwOQycFXQTDsODdK9+xgm1w3XYCt14grp25iMqNBvvq6hvMeJDWTRq
-         i/ETgMvYHMhssoE9vZbRgbubE9uBa28iU1a7diUeJg9KQb7h8zDfMLsLdw9fN/zLyNLV
-         kgCyzUI7hhEwkf4UAI/oE1imzN0gLextCDN0dOLrTQqYUNFjDaOUoQZXbTpDRzNuveUM
-         r3ZyCx4eAAhhJ32v84AzCm4PcgoOcP/suwbT2AYJFBHXHTSbIyHJIKu55j80hwIoVWTU
-         nk2+0GJ9GaVW66SrTy0TirEi622asTohY+4yztuJ0CY/Zg+8xgByJPtt6/phzqiqy8f0
-         Wyfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796839429; x=1797444229;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=X5/Db0zAbIIg0ghqh4VK6BRq4us/tSQuvxQbrDuhigg=;
-        b=LFXMqT0x6rytroDV3u1W1VrZnLDHQImCG54z4PGlG2QPGXQaKg5LxXu/lJ8sOgxw86
-         H80B9iAJzT7RToIlpRfg3DhJmDYxZ5HkNE2wBeZIWsWkWwul7UooL/zMNNvWSJo4EKxs
-         Um5d5J1Fs4DIhHIqsOHL6I0MOYYTbGRXDI4geynB4mgBqxTVukXO3M6OTsZ4w66TVKcE
-         7AYD16ih/6OLF0/sBCQx+/ep6hYc02GYUEyCn+e7uRp/k/DlVORKjVUeT+m0BWlbrztE
-         nHhBd79p5jQMEO6Ja2tQbkikd9Z2Rm6HTAnA9hZQSU9ded+qtjvnc+kBSvIS3TXspIEr
-         bcsw==
-X-Forwarded-Encrypted: i=1; AL+hErHdIkBaRxFa1sGJnumjKNZdbenbnuFPGCzHiVzgWABOOWj8to/UcJemKjBCWgXJLXweFErypKvnVPeOTBq1W/Na@lists.infradead.org
-X-Gm-Message-State: AB4q+uHDpdz0qDXyd06CjBSw4cS9C96IaLqdjnBsIFkvmXmLRGqhX16m
-	z01q5D1i83qtPkSSYMZtFEn0WAaN8kbcw+EUvZ9UDhSMUKW5XglpPUmz
-X-Gm-Gg: AZFdTZcDpGhhBLXcdTbHO5gAxG458vfmHB8ohL3V/g5IBoYFiWegldQsGeoIlcR0Ji4
-	I7/v2yIKgdB11LqOimeUs8RIFmGRiZFkR5XMmJVNUYYMUt1iX3y5qvRKS4kTHbbF6F4k8EaQLgn
-	SeCFNSAR7Tw6jqYoX4lgwYIhLNFlyNTMWLpgUY7VV7t2MLQg6pCFJP+GIdxmIdYQNUPwoq52UHk
-	liyL6rga65tipSUdCb+7WR/9JeA783HvGbQ3gj3fBE9sUXBg+P0p7YPfdR0RSma8eN+/b92DuGG
-	Vkm4KvmY9AwBT+XAEms6IANrqtIBi1gSYvh6enaodRpGo7T+zI1foW6l0AEq8DShaORTlSIWAzg
-	u5HqlIqoRr3NuviejqEaWmlMXsd6W2EnlJZmWENm74bzO63nTK5Xx+87x7mggy9HKsBlkK4BguP
-	J1lltDZOUo5c/eqSLXpsiqpAlpd4T1f4ND+wK+LrTwN47/gPEt1xmIOX6qzfye1+zoc5d3NOnT8
-	KBj8+jLox09OugkeH1EUAxeb8nmM76oa5W8sP6Dr5gPG555+vcywf5/9MO2XEA51xKuB8pDSNO4
-	7uUASZi/DtsdJFj26BePwFpCRZaknA/PvI7jAgzX6/r2mgOHYaYDd5oI
-X-Received: by 2002:a05:6000:4718:b0:48e:6264:c373 with SMTP id ffacd0b85a97d-4e048b6ec66mr6863310f8f.14.1796839428860;
-        Wed, 09 Dec 2026 10:03:48 -0800 (PST)
-Received: from localhost ([188.66.38.63])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca733asm7783885f8f.4.2026.12.09.10.03.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 10:03:48 -0800 (PST)
+	Wed, 09 Dec 2026 18:08:08 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 979CC43C3F;
+	Wed,  9 Dec 2026 18:08:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D63991F0092B;
+	Wed,  9 Dec 2026 18:08:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796839687;
+	bh=n52nIqekMVQ2uYsj/pI65/6uXkpgTzuj8C8AA1zBxgI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=J2AddI8iT8b9X2VN9Cg6DecPneHU4huPJDm6L0rv2Vj3HOeCRIcX2K9D44v5VI8n0
+	 SjThrFm+oWnz7b3VjhHzfduNsbSrL3dqJqQliJLt/+mengOVsoqbd3rvxMuv6t9azZ
+	 DsVGclYLIrra5ctsfbCt5hfcYLUT19352aYiWWjqgr8A/cAcXs+4b46xxpypBaAXl/
+	 3VjtsHHMj7yJ1rv5Qyf3uS5sEiYI9Z9rdAzKTcWjvzgZmGE7+oIjyXxWEa1SXn6kM1
+	 QI+zO8AqbW4SOm9S/DYnf9Ceai5rkhUlP8GNZax7lEEsc2mJcgVhEV7OJtGnMZMDra
+	 y7qH+CqK73n5w==
+Subject: Re: [PATCH net] net: stmmac: do not toggle RX VLAN offload while running
+From: netdev-bot+sashiko@kernel.org
+To: lorenzo.bianconi@oss.qualcomm.com
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ jun.ann.lai@intel.com, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+Date: Wed, 09 Dec 2026 18:08:06 +0000
+Message-ID: <179683968639.3148.11552306178522582819@kernel.org>
+In-Reply-To: <20261205-stmmac-do-not-flip-vlan-offload-v1-1-5b3fa52c306b@oss.qualcomm.com>
+References: <20261205-stmmac-do-not-flip-vlan-offload-v1-1-5b3fa52c306b@oss.qualcomm.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 09 Dec 2026 21:03:43 +0300
-Message-Id: <DNGEEZNYTZ5P.3C3PUCBS9BGZW@gmail.com>
-Cc: "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
- "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Matthias Brugger"
- <matthias.bgg@gmail.com>, "Lee Jones" <lee@kernel.org>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>,
- <linux-clk@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
- <mfd@lists.linux.dev>, <devicetree@vger.kernel.org>
-Subject: Re: [PATCH 06/19] clk: mediatek: Add MT6895 topckgen clock support
-From: "Alexander Letuchiy" <asalde.le1@gmail.com>
-To: "Roman Vivchar" <rva333@protonmail.com>, "Alexander Letuchiy"
- <asalde.le1@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
- <20261207-clk-mt6895-v1-6-50b3bea13c96@gmail.com>
- <TcXydNskgLTHSg_s1LIe78tB_3JPNeyYOABzwlMuredpg7vsKnZoqctairBglM8L6JJ-dDgHoFO78GlIAILPjqBG3DjTEN2Ps4fdCGY7ras=@protonmail.com>
-In-Reply-To: <TcXydNskgLTHSg_s1LIe78tB_3JPNeyYOABzwlMuredpg7vsKnZoqctairBglM8L6JJ-dDgHoFO78GlIAILPjqBG3DjTEN2Ps4fdCGY7ras=@protonmail.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_100351_284522_07F83748 
-X-CRM114-Status: GOOD (  10.93  )
-X-Spam-Score: -1.9 (-)
+MIME-Version: 1.0
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,36 +71,208 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Roman,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-On Wed Dec 9, 2026, Roman wrote:
-> Is tck_26m_mx9_ck a true clock or downstream leftover which can be
-> replaced with clk26m?
+Critical: 0 · High: 0 · Medium: 3 · Low: 0
 
-It's a leftover, the vendor driver just defines it as clk26m with a 1:1
-factor. I removed the other aliases like that but missed this one. Will
-switch to clk26m in v2 and drop the ID.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> Where is ulposc provided?
+- [Medium] The commit message and the new code comment describe a
+  running-time RX VLAN request differently, and both descriptions are…
+- [Medium] The commit message says that after this patch
+  "ndo_set_features() never changes the mode under a live RX path".
+- [Medium] After this patch the RX VLAN offload mode can only be changed
+  while the interface is down, and the commit message tells userspace to…
 
-Only in the SoC dtsi as a fixed-clock, and that isn't part of this
-series. It's an internal oscillator, so I'll register it in topckgen
-like MT8192 does and remove it from the dts.
+--
 
-> These look identical. Rename array to something like seninf_parents and
-> simply use it for seninf1 and seninf2 (and other clocks too, where
-> applicable).
+net: stmmac: do not toggle RX VLAN offload while running
 
-Sure, will merge these and the other duplicates (camtg*, apll_i2s* and
-so on).
+This patch changes stmmac_fix_features() so that, while the interface is
+running, the NETIF_F_HW_VLAN_CTAG_RX and NETIF_F_HW_VLAN_STAG_RX bits are
+masked back to their current dev->features value. The goal is to keep
+ndo_set_features() from changing the RX VLAN offload mode while RX NAPI
+is live. Changing the mode then requires the interface to be down.
 
-Best regards,
-Alexander
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index d32d3e7b1b8c6..b978e64399d45 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+
+[ ... ]
+
+> @@ -6393,6 +6395,15 @@ static netdev_features_t stmmac_fix_features(struct net_device *dev,
+>  			features &= ~NETIF_F_HW_VLAN_STAG_RX;
+>  	}
+>  
+> +	/* The RX VLAN mode cannot be changed while RX is running: frames
+> +	 * received under the old mode might otherwise be processed with the
+> +	 * new one. Keep the current mode and defer the change until the
+> +	 * interface is down.
+> +	 */
+
+[Severity: Medium]
+This comment says the change is deferred "until the interface is down".
+The commit message says a request made while running "is ignored and is
+not deferred to the next open". Does the code match either description?
+
+Both ethtool paths store the request in dev->wanted_features before they
+call __netdev_update_features(). netdev_get_wanted_features() returns:
+
+    (dev->features & ~dev->hw_features) | dev->wanted_features
+
+On GMAC4/XGMAC, CTAG_RX is in hw_features. So this mask hides the
+request from dev->features, but the request stays latched in
+wanted_features.
+
+Nothing on close or open recomputes features, so bringing the interface
+down does not apply the request. It gets applied the next time
+__netdev_update_features() runs while the interface is down, and that
+can be triggered by an unrelated operation. Some examples:
+
+stmmac_change_mtu()
+    netdev_update_features(dev);
+
+dev_disable_lro()
+    netdev_update_features(dev);
+
+The second one runs during bridge or bond enslave. Toggling another
+feature, such as rxcsum, works the same way.
+
+The workflow suggested in the commit message may also do nothing over
+ethtool netlink:
+
+    ethtool -K eth0 rxvlan off      (while up, masked)
+    ip link set eth0 down
+    ethtool -K eth0 rxvlan off
+
+On the second call, the request matches the latched wanted_features:
+
+net/ethtool/features.c:ethnl_set_features() {
+    ...
+	if (!bitmap_equal(req_wanted, old_wanted, NETDEV_FEATURE_COUNT)) {
+		dev->wanted_features &= ~dev->hw_features;
+		dev->wanted_features |= ethnl_bitmap_to_features(req_wanted) & dev->hw_features;
+		__netdev_update_features(dev);
+	}
+    ...
+}
+
+As a result, __netdev_update_features() is never called and the offload
+stays on.
+
+Should the comment and the commit message describe what the code
+actually does? Alternatively, should the pending request in
+wanted_features be handled explicitly?
+
+> +	if (netif_running(dev) &&
+> +	    (features & vlan_rx) != (dev->features & vlan_rx))
+> +		features = (features & ~vlan_rx) | (dev->features & vlan_rx);
+
+[Severity: Medium]
+The commit message says that with this change "ndo_set_features() never
+changes the mode under a live RX path". Does that hold on MAC100/GMAC
+(dwmac100/dwmac1000) cores?
+
+stmmac_dvr_probe() adds CTAG_RX to ndev->features for every core. It
+only adds it to hw_features, and only sets hw_vlan_en, on xmac cores:
+
+stmmac_dvr_probe() {
+    ...
+	ndev->features |= NETIF_F_HW_VLAN_CTAG_RX;
+	...
+	if (dwmac_is_xmac(priv->plat->core_type)) {
+		ndev->hw_features |= NETIF_F_HW_VLAN_CTAG_RX;
+		priv->hw->hw_vlan_en = true;
+	}
+    ...
+}
+
+So on these cores dev->features has CTAG_RX while hw_vlan_en is false,
+and RX strips the tag in software through stmmac_rx_vlan().
+
+Suppose another feature is changed while the interface is running, for
+example with "ethtool -K eth0 rx off". The VLAN bits are unchanged, so
+this check lets them through. stmmac_set_features() then sets
+hw_vlan_en unconditionally:
+
+	if (features & NETIF_F_HW_VLAN_CTAG_RX)
+		priv->hw->hw_vlan_en = true;
+	else
+		priv->hw->hw_vlan_en = false;
+
+That flips hw_vlan_en from false to true. Meanwhile, stmmac_rx() and
+stmmac_dispatch_skb_zc() read it for every frame without
+synchronization:
+
+	if (priv->hw->hw_vlan_en) {
+		/* MAC level stripping. */
+		stmmac_rx_hw_vlan(priv, priv->hw, p, skb);
+	} else if (stmmac_rx_vlan(priv->dev, skb)) {
+
+These cores have no .vlan ops. After the flip, the driver stops software
+stripping and leaves untagging to the core stack. The practical impact
+looks limited, but the RX VLAN mode still changes under live NAPI. Also,
+every set_features call rewrites hw_vlan_en with a plain store while
+NAPI is reading it.
+
+Would it make sense to base the check on hw_vlan_en? Another option is
+to update hw_vlan_en in stmmac_set_features() only when the VLAN bits
+actually change.
+
+> +
+>  	return features;
+>  }
+
+[Severity: Medium]
+After this change, an RX VLAN mode change can only happen while the
+interface is down. On that path, stmmac_set_features() accesses MAC/DMA
+registers through stmmac_rx_ipc(), stmmac_enable_sph() and
+stmmac_set_hw_vlan_mode(), and it holds no runtime PM reference.
+
+Can these accesses hit a clock-gated block?
+
+When the interface is down, stmmac_release() has already dropped its
+reference. The end of stmmac_dvr_probe() does the same:
+
+stmmac_release()
+    pm_runtime_put(priv->device);
+
+stmmac_runtime_suspend() then gates stmmac_clk and pclk:
+
+stmmac_runtime_suspend()
+    stmmac_bus_clks_config(priv, false);
+
+Other ndo paths that can run while the interface is down call
+pm_runtime_resume_and_get() first. These include
+stmmac_set_mac_address(), stmmac_vlan_rx_add_vid() and
+stmmac_vlan_rx_kill_vid().
+
+Depending on the SoC, these accesses could read back garbage, drop the
+write silently, or hang the bus.
+
+Unprotected down-state MMIO in stmmac_set_features() already existed for
+rxcsum toggles. This patch makes it the supported way to change the RX
+VLAN mode.
+
+On open, stmmac_hw_setup() reprograms SPH and the HW VLAN mode from
+priv->hw->rx_csum and priv->hw->hw_vlan_en. Given that, would it be
+enough to update only the software state when !netif_running()? Another
+option is to wrap the register accesses in pm_runtime_resume_and_get()
+and pm_runtime_put().
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205-stmmac-do-not-flip-vlan-offload-v1-1-5b3fa52c306b%40oss.qualcomm.com
 
