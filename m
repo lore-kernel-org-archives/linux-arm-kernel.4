@@ -2,85 +2,150 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA907606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 00:24:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E6B606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 00:30:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tSofjn/1;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=0RnvYDfB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IYEr64J6;
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ZNiZVE6V
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LEU9+3uYbxoX9dtA9WKWWjL3SoTh6enBI+kiEi+Gid0=; b=tSofjn/1DKjie+go5sRGEM2PQ1
-	DQ7hdCXT/bw/g0uwaI5fnhSeW+/bcNhvTatDdQd359zOnw1OT43s6nP40l3375ShtjCZiUbM56cuE
-	g75qA6X1/bNkxkIe7bCyrUzPi/mBA+cHOc6XUcgZNOj8YDCdvngZssQX3FaOXTayGjLB5gEhkQYHM
-	kxPgW/ydy+Ch6RH003tipE4zpVPIvNbBg3s1E+vylBZgodOwUxehLsFUQzNRZ2fNZkm6LF2GBcCQ1
-	rhdye9urMhr6caSwl4FA9IvdoSsHJp9vVRIxhQmj1J/OESZQMBpDluFhO7ipwaEq/J3wkUMdvx/cV
-	y0Nhfefw==;
+	bh=HpAFGHcnXKOZSlwc08ZWR7qzQXUGhi01NSH+8r05bJo=; b=IYEr64J6rSjgxT1q16zkKbJtBW
+	9yinEtjws5Zxvx77JsrG5ApwTv4jdnGRhxKIhsl0vXpnylSESFWLzzE+Q2+AAB1mHN5goFdWGCaNH
+	brcRw/fr9uOtJBp1/V2LK/6HTOfCmFw6gpaDsFsfzoDYVvSjtK4Brz4gsp+03OhO8VxfY6CV2oQ7l
+	p+8slyA2FTFV6jHa8SIFZ2mYcgl5721yrtlQFnY4enuA5BUvZ62+hEQSHbgD3xXajDgY4sBYk+6B8
+	OsB4DNvxVY2N5/Ala44/ONo/qAJWzsP0CL5B3QyJrQQWLYhwd5G0dmFcPxp22WVnhE84Sjv0W4MM1
+	whcZ7YJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb5Tm-0000000AcS0-3VNe;
-	Wed, 09 Dec 2026 00:24:18 +0000
-Received: from vps0.lunn.ch ([156.67.10.101])
+	id 1xb5ZI-0000000AcrY-06UQ;
+	Wed, 09 Dec 2026 00:30:00 +0000
+Received: from mail-westusazlp170100005.outbound.protection.outlook.com ([2a01:111:f403:c001::5] helo=BYAPR05CU005.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb5Tj-0000000AcRY-2JXR;
-	Wed, 09 Dec 2026 00:24:17 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=LEU9+3uYbxoX9dtA9WKWWjL3SoTh6enBI+kiEi+Gid0=; b=0RnvYDfBfxED0Rkq+/ZgIhy9Sz
-	ztszdkZhvhg2PxFoAvwdpGNY4ng3ODPgsJKSJ7NY8aHnKrMUbTrPdoSfdwRI9au4Rr02ocHcPU2RC
-	nzO/ANFcu+6yiALei9WKap6S1qvboviKI5/0ApuV0aQHQiEnePAovNpuAYUMhaRLdyTg=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xb5TS-0041tA-2y; Wed, 09 Dec 2026 01:23:58 +0100
-Date: Wed, 9 Dec 2026 01:23:58 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Gleb Pesin <dormancygrace@gmail.com>
-Cc: Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Qingfang Deng <dqfext@gmail.com>,
-	SkyLake Huang <SkyLake.Huang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	"Chester A. Unal" <chester.a.unal@arinc9.com>,
-	Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	=?utf-8?B?QXLEsW7DpyDDnE5BTA==?= <arinc.unal@arinc9.com>,
-	Landen Chao <Landen.Chao@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH RFC net-next 2/8] net: dsa: add a tagger for MediaTek DMA
- descriptor metadata
-Message-ID: <3418c0f3-665a-4b00-9768-0dd1693f0bbe@lunn.ch>
-References: <20261208-mt7620-dsa-rfc-draft-20261208-v1-0-e0ae0c27901b@gmail.com>
- <20261208-mt7620-dsa-rfc-draft-20261208-v1-2-e0ae0c27901b@gmail.com>
+	id 1xb5ZE-0000000Acqr-1aOH
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 09 Dec 2026 00:29:58 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=w6Yep3Ia5FPFG1hUwvpdYMFaHYRSrOC1tzV4Nnq/6bZfuV+wxmYWBKYsXKF+JWvRufXN2fJftRCpji+JQjLU1azeGt1PEKSv3UbaUjx27qaOao004VxYirZqTQoFJhUqsY+u2MPst5xxbKKqCOHbB96TcI6OkkLySRQVy7fIA8RON2Bq9sA4r7Kf/xl02uEvBwUbU0c2anvLmlyWQBtmB7f77IHv2AXQ8jeG9zlyVhMiqjce/fQpowdLI16ERlm1JflBKPFpVrMhoqkr8z1PPxBAFHyekEKnf18NjuAuZ82z2GI/XgS5LeiSnuXcb8+VMfLLXmR+KWCvjsrp/ADpYA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HpAFGHcnXKOZSlwc08ZWR7qzQXUGhi01NSH+8r05bJo=;
+ b=aC5HelQjbNkOZnqod9++3HkTl0pKldwANaK8jk0a3OJhFBX0qrov+QGJkTxO0sj0xQcAF2A2sBWkOgtrFPt7EnSvfGeg+1i88jEvdraOM5fHdelOYCI6vJ3Ewon9YYSeLs+RyFlq7/cOaw1Tweqhky1Uptd7CSLXzPw7Gf2PECQK7ZOwi1aZZiHjCvsOASMBK2VrNhxh73tgV5VF/MbA0ZsJryoebFMKbTHdjgnpqp2YuaTAUpPtBySFzq0zoAInmDtm2xZBUBiQQw/zHngvhxU+aNxtRrUxGBwT/xC4vqQn/M6IyzSoZ3P2oMIvD2oYUn6iErax6o93S4mil1bpeg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=HpAFGHcnXKOZSlwc08ZWR7qzQXUGhi01NSH+8r05bJo=;
+ b=ZNiZVE6VrlCds/n7NsWi/tkxIe1t1MnQqo6VqdaP4iuMY7gGaQ5RJCKQCV4KVKd4cqfOi9cIIHD06oeua/jpthNxOc4E8U0uZT/FQq3fJUOO7ZX/B5uP0l1TiD9looGcKZ/CFBoSPad6rNJrTsfLo5eybXbG7Ped8y5H/vRPjJgDvsU/jsiaMfURtX+fW6jR3CO6bs5aaAr6KedU1LPIK+cruVWg/ZflRYS4jW3BTHJb2uaSreQRte8qtb5HLVGzVldxpCRThfT4ZhVIAgTfNUuNcVU4ZRsGr9KYWLYIHFj5OS3/bNHRFkinenrFuGyEmJgvr/9pbt/BD8kVV1/3Tw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS4PR12MB033229.namprd12.prod.outlook.com (2603:10b6:8:50c::24)
+ by DS6PR12MB803008.namprd12.prod.outlook.com (2603:10b6:8:417::23) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 00:29:48 +0000
+Received: from DS4PR12MB033229.namprd12.prod.outlook.com
+ ([fe80::d666:2f16:7d21:b7f0]) by DS4PR12MB033229.namprd12.prod.outlook.com
+ ([fe80::d666:2f16:7d21:b7f0%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 00:29:48 +0000
+Message-ID: <f9fd7a4c-392f-41ae-b4ee-def859f4ab86@nvidia.com>
+Date: Tue, 8 Dec 2026 16:29:45 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v1 0/6] arm_mpam,resctrl: expose MPAM MBW_MAX hard
+ limit
+To: Ben Horgan <ben.horgan@arm.com>,
+ Reinette Chatre <reinette.chatre@intel.com>, Tony Luck
+ <tony.luck@intel.com>, James Morse <james.morse@arm.com>,
+ Will Deacon <will@kernel.org>, Dave Martin <Dave.Martin@arm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Shaopeng Tan <tan.shaopeng@fujitsu.com>, Chen Yu <yu.c.chen@intel.com>,
+ Babu Moger <babu.moger@amd.com>, Drew Fustini <fustini@kernel.org>,
+ Vikram Sethi <vsethi@nvidia.com>, Shanker Donthineni
+ <sdonthineni@nvidia.com>, Newton Liu <newtonl@nvidia.com>,
+ Richard Cheng <icheng@nvidia.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+References: <20261109212937.1409570-1-fenghuay@nvidia.com>
+ <10d97df6-ccfc-4025-9773-0ebe7421cbaf@arm.com>
+Content-Language: en-US
+From: Fenghua Yu <fenghuay@nvidia.com>
+In-Reply-To: <10d97df6-ccfc-4025-9773-0ebe7421cbaf@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MW4PR03CA0028.namprd03.prod.outlook.com
+ (2603:10b6:303:8f::33) To DS4PR12MB033229.namprd12.prod.outlook.com
+ (2603:10b6:8:50c::24)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-mt7620-dsa-rfc-draft-20261208-v1-2-e0ae0c27901b@gmail.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PR12MB033229:EE_|DS6PR12MB803008:EE_
+X-MS-Office365-Filtering-Correlation-Id: 33c2f1fe-46ef-41dc-8605-08df558b87d6
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|376014|7416014|23010399003|22082099003|921020|18002099003|10067099003|56012099006|261102123227099003|261022105027099003|261026121527099003|261026140227099003|261028144727099003|261021121427099003|261009223027099003|11063799006|4143699003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: jINGbpdMelPliScDAp/cZtadwEw4j9rTX0FHfipMvquPyAgWcRHGQ9AeOuuCBGI2IdfE25wp/t9XJ530MkOidaia291uYOmU2lzwCsMO1iZRdXLHOcNDoMEZSXL4uvOwoWO7XOgjmNTPHvPD0+oSqnCbxLCXh4ZSPUYiSlKma1MQOXooqTw58spmrtLcOs4a4URerYCaONsLFI+dEKPDPGiRiTWuIG/BJnjJBClvjVOCMmc3aBY4NoOfwEdrWSUYvwwH+RDVRpRSs4fE/HVsuvpe4Wie9jgZFXwqYW7iDyDO/NCG1eFLj+kuTtK8KLstVHhjw1PzaCjBZbQPdcIVKraSYqncKot5Ha8+eUCZehXj7kkKK94n/QIWs0xKpJNPnxXhUaDYyNZB7lifOxiQ6k6BxovUyRsFQL1aWeGnA4ZWCk8vt/4FwsTAZSAuogP9rJT6Cc+e/mdmO/7Kk5uw5GopzTRbR6Y7nujB1RXAqd/0a5PsLRFFtkghEywWg/6dNx2r312KVOgPbczAsD35Il4f6XLaYmGdWbRaK8eRkxSHZxmDbLUO7pvN7z3Taesxz3Uc6rnmQDVujt5Tx6/f+RN8S0xGykc4dmnfCg3KbJvnpvsgq7ghHLjHAUA5eCGaxEjx9w+QDkFO2z9GpjzZSFIRnr7tnMHjNEDEKKZDyFUS74WFqO2+pZpkpOIv6mi0Mxo2DMCobPHrjeqnPVLCGQ==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR12MB033229.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(23010399003)(22082099003)(921020)(18002099003)(10067099003)(56012099006)(261102123227099003)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003)(261021121427099003)(261009223027099003)(11063799006)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?N3dVRUJCc2RFTDdoYlQwTG9EVU8ydDFUOVc4TkVpYzdXUmlnRVNaUy9CQzFF?=
+ =?utf-8?B?aTRZdDR3ZXkzVk4zU1ZFenJQc0czeHJ2ZisyNEVWQyttM095MWxvUjBEeC9y?=
+ =?utf-8?B?ZWdVUEJyUGE2V1VuZHpocm9FSHdzZVdNbFZTQWpkczh3Z21KVGpXdFNSTEZF?=
+ =?utf-8?B?VGg0MGZIbW1peWo0SVFOQ05HN3ByRDdMRUU1Nm5ocGloeVZKZ1VmWEZwNGRK?=
+ =?utf-8?B?UEVMOFVPMnB5WTNHV04wbStZdHZDYlpQRWlpcTFuS0Z1QmZpZU1Waml3T0Fl?=
+ =?utf-8?B?cFRBeDRUdXo4Z2VMMTdON0djRURlSDU4MFNRaThWaEMxNk5BVng3OENLRXFD?=
+ =?utf-8?B?dEEzTkZ0VmlxWGUxWnpmWWdCbnltQnNrMUhQUVc0VVJxVVAyVm5RQ2hlU0ov?=
+ =?utf-8?B?dXBnNm5xdURHa1RnQ3RQZlBGcXZwVXZZNGFMVWNyRjNOWUw3UG50Z0d1R2dm?=
+ =?utf-8?B?L1A1ZmRYUnVLYUlPKzJJZTVVc0RmZ2ZNY3N6UkdUbDRLSkpOVXQwd3I1VmRm?=
+ =?utf-8?B?QmhlMWJGMkJhUlRyMWR3NEY2VE1TekRMQ0RXdjIwc1Y3ZU1QVXV1NUNWejJS?=
+ =?utf-8?B?Tng5MzNxUHprL04zTXZCNnFmNTdQZHBxRUg4OHA4NVZMWlhLSlRjc1kzdzFQ?=
+ =?utf-8?B?bEdLRE5hTmo4YWg4b1JiRGVOVHVZMEZja0o1dExCT2lBYmdyNzJOQk1Ia0dt?=
+ =?utf-8?B?NWlZVXBXVG9BaDkzK2hkdmV2Qm5zU1l5ZkZXYnlBUXR5NXJQcUhXL0VHWXB3?=
+ =?utf-8?B?Rml3dVROd3FLcTV4alA4ekkxUFBQUHduUEVrYkFnY1BNNmVxWEEyOHlENE5q?=
+ =?utf-8?B?b0Y3WVIyR0pXYnlLNXdLOXptUkZrUFR3TzVDck9iei9KK1oyZm9DVjBUZEk1?=
+ =?utf-8?B?WjAxbm5odktVa0s3bUptd2JGamp0RGMveWp1MHZqZWtSZkFQL3pPb1FoQVQ2?=
+ =?utf-8?B?WEpTNGdybkRSSWRnTHMycW45VzR5bk1lN0xucWVHWDJZdUZHK1BPZktZbnlk?=
+ =?utf-8?B?ZWhmSyswK1dCVGorcExFdFkwQTdNU0JicE1sOHVCcGNSckhkY3V1cHpibVVo?=
+ =?utf-8?B?aDlDL0tpLzY2S0hRZGtTbG90WGRneDBFbVRleFFjQzVhcW4xUDd3SlpYbTNv?=
+ =?utf-8?B?VDhlT2pRQmZXMUwrTUdQLzdFOW9WWUlmeWxrZ2d3UEFSM0E3ZWdyNXJGSzY3?=
+ =?utf-8?B?by9vUkh2SGN6RkNRa0NOclVOVmpHZGpqb2FaYnFIUzVmaTMyNmR0c1laUS9m?=
+ =?utf-8?B?VU5NVTFCQjMzMGlPYXRTN1UxUE4xWEJ2QXYxUEQvWG5BNzRtb3pma3ZOd1JZ?=
+ =?utf-8?B?UFBPbTQzY25xdzBmNzQrY2VCNGl0bEpBWDJwcDVoTUlSbHVnVUZWVDI5ckpn?=
+ =?utf-8?B?eXhtRXJoUUp6ZXFXTFlDOG02aStnUXRUNEVGWlVYdGx2eDlTZW55aVl5bnZM?=
+ =?utf-8?B?S1I2US90OHFpUWNmV2VqV2FRRXoyblVrWVhLakhKK21FdXY3QXFSRUNzR2VG?=
+ =?utf-8?B?VEJ6cVlnS2RLVkk1SmdnVmN6bWYwcmI4NGo4L0JuWndkMVBQZ1F2TlJKWW04?=
+ =?utf-8?B?ZTFnT1ZYcmZJblBHanM0OXFuek1sUVV5WkI4TFV6SkFZVmp0VEdOamhQL29Z?=
+ =?utf-8?B?dXRWY3lEWG94TXJLYW5nL0pEN3RQZlpXWStFb1YvV1FnYkpLVlMzYXhMN2xn?=
+ =?utf-8?B?WTd6cWt0MFM4d2VjVG1JMTc3dVpaQ1FMcWVuRytWZUcwdGZjclZHeXNEYVp2?=
+ =?utf-8?B?WU10cnoyUjYveHhReCsvMWNZdXVGdUkwa2plYkppMkVnSE9ndjN2aHBwUCtJ?=
+ =?utf-8?B?STM4d2MreUROUk5HMDI2YlVUalNYZ0hXc2EwUjRRVkhWRURid0ZNL2tVOFpW?=
+ =?utf-8?B?SHU1am1temluMEN1Y0o2RkJzTjErMzVkQzdHKzRtTnZTc1BHYXRXZ2grOWhx?=
+ =?utf-8?B?WmNyYnlGbkRaWTRMbXczOUtlN0l2eHA2REx5Q3dUMGhxOHg5Vi9RVVh4OVZx?=
+ =?utf-8?B?d0lNNG44dTBkTXN4S2E2MGFrcFhvSlJ0eUhEeFhrOXVwOHQ2SkJKNldJdUd4?=
+ =?utf-8?B?eGNOOU44TnEyRVhGeUlrakJ3TWpXSjNmZlczRThIOXlVSlJGenRMYk5Md2w5?=
+ =?utf-8?B?WmFOb3ZpV3hQbjRXUGgxTUtXcEZ1WUJjelRGTnFqcXhnMXp3VzdYaGROa0Ey?=
+ =?utf-8?B?L1pUNTdJNk4wWVF1QkcrYkFtN0V1MDJUTm04dSsraXRjdlRXMnk3Rk1CVXJT?=
+ =?utf-8?B?Z2FxT0s1MG1uM21rRHNLY21Uc3JsWHVwMkRYM3hBbSt1Q1lhNzM2aXFDUEFT?=
+ =?utf-8?B?amcvZEFxTXozWWpib2I1L09yWUVuekUvQ1VuSUVmOHlRR0dEWmlwUT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 33c2f1fe-46ef-41dc-8605-08df558b87d6
+X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB033229.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 00:29:47.9219
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: WSDKVRypDeAPJMk8W2QyoXDhy5gJeM7kL7xH1NFZY/3xPBXSLvnsbe5jlhEWXQpNCJ1Sbx5FWnFK3qzeHnd62w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR12MB803008
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_162415_595818_7D7DE5B1 
-X-CRM114-Status: GOOD (  10.74  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261208_162956_438608_FA4E01C1 
+X-CRM114-Status: GOOD (  15.00  )
+X-Spam-Score: -2.9 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,24 +156,60 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> +config NET_DSA_TAG_MTK_OOB
-> +	tristate "Tag driver for MediaTek descriptor metadata"
-> +	help
-> +	  Say Y or M if you want to enable support for MediaTek switches
-> +	  whose frame engine selects the destination port in the transmit
-> +	  descriptor and reports the source port in the receive descriptor.
+Hi, Ben,
 
-I've not looked at this in too much detail, but how generic is it? If
-there was another MediaTek switch which needs to use OOB data, can it
-be incorperated into this tagger? Or are we going to get into a naming
-mess?
+On 11/17/26 05:43, Ben Horgan wrote:
+> Hi Fenghua,
+> 
+> On 09/11/2026 21:29, Fenghua Yu wrote:
+>> This series exposes the ARM MPAM MBW_MAX HARDLIM bit through resctrl.
+>> The MBA schemata line sets the maximum bandwidth. HARDLIM selects
+>> whether that maximum is a hard limit. It is a per-domain 0/1 value, not
+>> another percentage, so it is a separate control on the MBA resource
+>> rather than a second bandwidth percentage.
+>>
+>> MPAMF_MBW_IDR.MAX_LIM reports how the implementation encodes that limit.
+>> When the probed value is 0, this kernel treats HARDLIM as read/write.
+>> When MAX_LIM is nonzero, or the platform has no hard-limit control, the
+>> schemata line is omitted.
+>>
+>> The line follows the MSC, the same way the bandwidth line does. A cache
+>> MSC uses cache ids:
+>>
+>> 	       MB:1=100;2=100
+>> 	MB_MAXHLM:1=0;2=0
+>>
+>> A memory-level MSC uses NUMA node ids:
+>>
+>> 	       MB_NODE:0=100;1=100
+>> 	MB_MAXHLM_NODE:0=0;1=0
+>>
+>> Please advise if "MB_MAXHLM" on cache ids and "MB_MAXHLM_NODE" on
+>> NUMA ids meet the new naming conventions.
+> 
+> It doesn't look to match the naming convention to me.
+> 
+> I was expecting: <resource_type>_<scope>_<control>_<control_param>.
+> 
 
-	Andrew
+So is hardlimit name on numa node "MB_NODE_MAXHLM" OK for you?
+
+> Reinette asked you your view on this here:
+> https://lore.kernel.org/all/e13cf2e7-3956-4069-ac43-c65e874c6109@intel.com/
+> 
+I will add boolean type for hardlimit in RFC v2.
+
+[SNIP]
+
+Thanks.
+
+-Fenghua
 
