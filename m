@@ -2,60 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB2B606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B72606A682
 	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 10:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wsl7/vT0;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbWA6EXT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LznaOWDa;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4PBpiYJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=VxTBMyEDtIOLUb0xLG80qTXos/YGj14COONMZ5sxbBM=; b=wsl7/vT0oNk1xB
-	L+0/GZfOmosL/RoKATIehOLIcAwb/0QKcbYmSqaVME+Lvnv+PjijZkmM8SSWRkBhxGAl0GiFeweOj
-	JSmgwlJOoe4xUaJgXizy6cODGIQr+5MP2l5CgsQzN/pvcsKP8jTqMN0WAEVEPZ8kD9SCMgGXkvJBT
-	l+3SSOeOBo3MnQ78rygvojDwRlUVX5tGpWIabqISAXdfTXkr4f103t6dlRElNvnkZM+uaP+Ow2J1u
-	pZ6Df2RvLpZK/TKfOZuW7wLAt6kw06/RTJztUVFTytdzUcP4131k0W/8G19dTKtzWDD92eF88KW2i
-	7QqrRRtQ4biikhONC9XA==;
+	List-Owner; bh=1uJDGSuqk284jQOGsYnhsWxeM7zApyMCrws8spleYFg=; b=LznaOWDa85DjTp
+	J0EGtOlhe7JnsyJHoi3TMWFJu0UI6/u5xtn4kTNZiam+Qc+9wvFHNLt08jEUd/Lp/69v+6+Wa2SyQ
+	FedKGd6BgfuZTY1ZFtytdJ5SMuKMgo16YErSTfzHKBmPYmpMJzy2E6RdyHu0xdYxAtfJ36Y2DyPdo
+	LxJGwpHzQTzJTPSK/9N8xuVkhOgHSN5IdH3mPnDF84nekJUNnIg/HZfQYbRLA7/V7P4cmTJ1aHYu3
+	oYwiVNEruh22/W4AwGpTYwroAMCW9cUnuE1tM85S8hB/fdW+MGPaJoEy6NOQrgtg7M1I0neSzduI1
+	BmJWb4rH5Z8LvKGN71CA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbEaY-0000000BVJN-29Xz;
+	id 1xbEaY-0000000BVJU-3D2B;
 	Wed, 09 Dec 2026 10:07:54 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbEaP-0000000BVFS-30t1
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 10:07:46 +0000
+	id 1xbEaV-0000000BVIK-3RGJ;
+	Wed, 09 Dec 2026 10:07:51 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7914744367;
-	Wed,  9 Dec 2026 10:07:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B48F1F00A07;
-	Wed,  9 Dec 2026 10:07:44 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 47DE6621C7;
+	Wed,  9 Dec 2026 10:07:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F5441F00A17;
+	Wed,  9 Dec 2026 10:07:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796810865;
-	bh=VxTBMyEDtIOLUb0xLG80qTXos/YGj14COONMZ5sxbBM=;
+	s=k20260515; t=1796810871;
+	bh=1uJDGSuqk284jQOGsYnhsWxeM7zApyMCrws8spleYFg=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=BbWA6EXTTwhGaiQ7GBe10PNq5JglSx80HbOLHYZSjTVMEXeXZuEix7anbc21FRCVs
-	 q8zgEjcyh0/n4Bc/3e0rl5oQQPry04WeIiIDTjBa1ZAyHNVijXV+KNfMm5Ik9Xqtf6
-	 aqAnFdApsc1kQKdFlKog6g/pqIBfiWCey5ELQ3g1Hm9KVykSxGQw9GiAjdoVasjZrV
-	 tcIP2TPw1SuD3Rbr2sW2/NfYYAfPcieJ4XHp8Gyzujf5U5KpkOaehahXrnONYWJeFl
-	 +7H105XVUO93FKD58fyG2r3JrYdvQzs+oNman1e/7NvMxBcorIw+R11S1ZLUK0DmmS
-	 2Rg+pj0rOetgA==
+	b=D4PBpiYJear0mtDvsUN27Oqy3uatioEvpLHAydX+Bb3YuP3P6OzAXqEu+6izihSdN
+	 q7GZO/JiVeMzX5iMKnbnzEOcx+RKLmTa7g12huDomVZ4k71HMG4UUY6vE9S/sQAykV
+	 2Okl7jvclQdHgqO2kY47tVC4Ajl10a7ptw/cApsmESA0wWktgjq/AJF8zhuZQmfRph
+	 LG/6hc9bDrm+FYESYKML99L7zcxLBhLZSjDMZYWJ2H9N9uSnYbFMaxzlX3J0xqyqEb
+	 CRlOMbv4Uvtt0CoJYCL4z/lqCuJIK9Wo3xfOJ6wQeCf8wHwfA5m3a0z4HVOO2o4z63
+	 XwIinAnO/Hwdg==
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Patrice Chotard <patrice.chotard@foss.st.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Jiawen Liu <1298662399@qq.com>
-Cc: linux-kernel@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
- linux-arm-kernel@lists.infradead.org
-In-Reply-To: <tencent_531ED5DB1555404EEBA239A1010EFD02560A@qq.com>
-References: <tencent_531ED5DB1555404EEBA239A1010EFD02560A@qq.com>
-Subject: Re: [PATCH] memory: stm32-omm: fail probe if runtime PM setup
- fails
-Message-Id: <179681085961.84286.15821773922863054481.b4-ty@b4>
-Date: Wed, 09 Dec 2026 11:07:39 +0100
+To: Yong Wu <yong.wu@mediatek.com>, Rob Herring <robh@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Roman Vivchar <rva333@protonmail.com>
+Cc: linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+In-Reply-To: <20261202-6797-smi-v1-0-993ac3c36b8e@protonmail.com>
+References: <20261202-6797-smi-v1-0-993ac3c36b8e@protonmail.com>
+Subject: Re: [PATCH 0/3] memory: mtk-smi: mt6797 support
+Message-Id: <179681086556.84286.1548718973832556430.b4-ty@b4>
+Date: Wed, 09 Dec 2026 11:07:45 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -80,13 +79,26 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sun, 29 Nov 2026 17:44:14 +0400, Jiawen Liu wrote:
-> memory: stm32-omm: fail probe if runtime PM setup fails
+On Wed, 02 Dec 2026 20:11:45 +0200, Roman Vivchar wrote:
+> memory: mtk-smi: mt6797 support
+> 
+> This series adds mt6797 SMI common and SMI LARB support. SMI common
+> requires both dt-bindings and driver changes, while SMI LARB only needs
+> a dt-bindings update as it falls back to mt8167.
+> 
+> The support was tested on Xiaomi Redmi Note 4 (MTK) with out-of-tree
+> DRM support.
+> 
+> [...]
 
 Applied, thanks!
 
-[1/1] memory: stm32-omm: fail probe if runtime PM setup fails
-      https://git.kernel.org/krzk/linux-mem-ctrl/c/5f2414978d28d2bd3d64844eb0bcd1c2e8e7e42d
+[1/3] dt-bindings: memory-controllers: mediatek,smi-larb: add mt6797
+      https://git.kernel.org/krzk/linux-mem-ctrl/c/cc9d91d6b9b6eef1de95aa5f00c812cbeff264f2
+[2/3] dt-bindings: memory-controllers: mediatek,smi-common: add mt6797
+      https://git.kernel.org/krzk/linux-mem-ctrl/c/e96d5af0f552dd9296e697e444e62cd6e881775c
+[3/3] memory: mtk-smi: add mt6797 SMI common support
+      https://git.kernel.org/krzk/linux-mem-ctrl/c/72665ab574a7c5904f44e4744b217600bffb13c2
 
 Best regards,
 -- 
