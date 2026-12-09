@@ -2,97 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF396606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 13:01:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 118C8606A696
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 13:03:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dcX1esI1;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=bmJSn14M
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jSZHiBI0;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=CD3sYBA6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
-	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FBjm/aGEMOseseIUNMPT2KvVmpukeeDYjdXIn8DA0MU=; b=dcX1esI1GGdytW1k1AqiPHO28B
-	vf269otgcY1e7dPTczysQTlFC+h8AraC9gXNlzve4nvgiGE1fgPFYgsQjNwuXHTPQk34m1MdvIKoh
-	fLFRcUSWHUjqW8q7qpNUHhvlJYsslv4m4fIOYZyb9M+N371I1OgaeoVK1csD2mXhX2eapmvnCoCX7
-	mAtSkDt68RXv0iTd3YCol6qIzYHMzCa3tixn3cCPcxLv1FUarjwGGLbEFnOl+nykUQN6Zpg//bzCB
-	dIRpMAOVzPwjcui+MUOXYmVy6dztiXijqzx+ffr7TOmoOmE0v6Yr2MCEy3ZoaBYikEgN6oCeGYYYP
-	rgh2l4+A==;
+	bh=kjQlHYyhWdajCgzofBdPoft83/7ftZDkWPwL9ZoRf1g=; b=jSZHiBI0OCV87HME1RwnXGbe1E
+	mgsQvCRmh0+G6raP7c4oynyVFhQ/suSahnW2FklxklSUBNSBhSWy92o2LYE/APQEnfCSLGwXOB1/J
+	ZIYGc+/OgrcukFBQw183xEnoVTbYNj5gh8oeOCCUhTBre+gSWy2U2gZ3NV0Wy1vKN7c3cElDPC3p9
+	w7liMZJffRb/zcV8RGPMx3JffO4pYrUHjd/ERTloRtE07uB5b4km+JtN0Kv65X48yw9rDfOEEUGhs
+	lo/wWNXqAhmA5UZs3XbYMRLN7sp76gaOWFC172Fa+nFwImYLBgCbLeywNRA3+UBg5Gvrv1Ep+jAdY
+	WqKXqPLA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbHIl-0000000C4Oj-1Waj;
-	Wed, 09 Dec 2026 13:01:43 +0000
-Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
+	id 1xbHKQ-0000000C4XQ-3R3k;
+	Wed, 09 Dec 2026 13:03:26 +0000
+Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbHIh-0000000C4Nf-08p8
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 13:01:41 +0000
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 93FF42016CA;
-	Wed, 09 Dec 2026 14:01:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796821296;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FBjm/aGEMOseseIUNMPT2KvVmpukeeDYjdXIn8DA0MU=;
-	b=bmJSn14M8IVcP2/RWS3ryTFHgctyKYUjVK1ZSolotKbYO81Bv5ezIwb3CAaKC741JMhYJO
-	en/0sXz9KkqqXyXypVCX5ICwHfHvkXTVMLQi8TO0HqwVZzZrLzZpi2PooSpnOgRtNqan0N
-	bI9HZy2kCNXeX6uGZM7k2skLBB86aUFVhLOZTzaZqwEdFlyoVg6pdrL3vokn8GgF8xRiw4
-	tnhTVjV9Qr8+9VnBy6BxAG+5zakWrJbvvvNW01OG12ZsQDNNd//DGamFzdAnJ3Q8QeTlfi
-	pnvIgrDxRjl8ShRC+XXw5pVtfyaaaHXxls5R8lPeas35U7nienJdxRyRy+Vhlg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796821296;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FBjm/aGEMOseseIUNMPT2KvVmpukeeDYjdXIn8DA0MU=;
-	b=dbx2imXKNJqzwoe49eprE//yN9UdYlCfmludsT7zaw7+jTo19QuW/KUxwr0z19eiawOg0i
-	/3h/b59GHYiVC45qiBytDt4G8XUbC11mF21sy9UsB2j4C2KtfJAcyAJ37S8yhTnXBpbO7b
-	aoOtRl1oXS9P/MEaKp2f9ySHCjFX6RNCtduaGPuSexZjn8GF4Zb4sVmdb98eOVft4FgXB3
-	E763xRHV36VVrMrB6l30kGcbSepJPE5Rg3Tl6CEZ+7hRq4pETyR1xG6SxdMnzh1bta/yhp
-	Mr+0AjEfZ7AZflXcY6znY4jwjVnFXLT84k5VPh/uwhzihUG1dq2KBklwvFHRrw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796821296; a=rsa-sha256;
-	cv=none;
-	b=ge8zoH6Jvxv+1slanoFHu7FgKjjWw626b7N3yoGnR8UZYjib/AtMVHUnO/iSVFv5ovPOLc
-	WIISbaf+I4hxYU5lvD1swGRWhRjTdYWwP76D55zFBDmxo0hsAVkrn5kY+gyYuSEn2axy3P
-	9fu7U/yo4DDzm1wYcD4sipZzhDthMaWlAIZR2gm2WOlnOOj/bM11kOSvv25pxg3bQ3B9fG
-	QwrI17z9WeYf/QulSRr1EKCPtjJ1mzOuR31VGABApnsyeJ+p6NXJ/24GDZis0aMAxf28pK
-	/lzbCXlJQ9G7HaNw8EDlynPwgcGEZt8pMSgx1Ak5g50SmRAYPoCn3zZ+I/isqg==
-Message-ID: <a85347c73c0d023cfa1c0d0140e79a84ae9d69df.camel@pengutronix.de>
-Subject: Re: [PATCH net-next v12 2/3] net: cortina: Add CS7542 CPU network
- datapath
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: filipp.dunsky@gmail.com, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>,  Paolo Abeni <pabeni@redhat.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,  Conor Dooley
- <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>
-Cc: Hans Ulli Kroll <ulli.kroll@googlemail.com>, Russell King	
- <linux@armlinux.org.uk>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, Willem de Bruijn
- <willemb@google.com>, 	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 14:01:36 +0100
-In-Reply-To: <20261209-b4-cs7542-ethernet-v12-2-388c22942101@gmail.com>
-References: <20261209-b4-cs7542-ethernet-v12-0-388c22942101@gmail.com>
-	 <20261209-b4-cs7542-ethernet-v12-2-388c22942101@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	id 1xbHKP-0000000C4Wt-0QLd;
+	Wed, 09 Dec 2026 13:03:26 +0000
+X-UUID: e8556612f3d011f1a170bf5142e12a73-20261209
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=kjQlHYyhWdajCgzofBdPoft83/7ftZDkWPwL9ZoRf1g=;
+	b=CD3sYBA6WKcqVT5kKyoS3VhnG6UleX9PAalARL9+Ep918QQ80I3CPCEswz/3Ep9fA22hnkNbAJlOmSc/lexhT8tn9t3YhoTAPmKImvZ3eoM3Q/7EQVVtkKCC/1Kjft1TgMvRSXl5B/eBTfdNTKTogEzUZz+Y7kEs6JpkovW0vcA=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:90ae9e8c-f99f-4c63-a05d-6a8204e91cbc,IP:0,U
+	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:-25
+X-CID-META: VersionHash:d36851b,CLOUDID:a7022f64-7e64-4e67-a26d-1a92a2376b47,B
+	ulkID:nil,BulkQuantity:0,SF:102|836|865|888|898,TC:-5,Content:0|15|50|99,E
+	DM:-3,IP:nil,URL:1,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0
+	,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: e8556612f3d011f1a170bf5142e12a73-20261209
+Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw02.mediatek.com
+	(envelope-from <justin.yeh@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 768493846; Wed, 09 Dec 2026 06:03:20 -0700
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 9 Dec 2026 21:03:17 +0800
+Received: from mtksitap99.mediatek.inc (10.233.130.16) by
+ mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Wed, 9 Dec 2026 21:03:17 +0800
+From: Justin Yeh <justin.yeh@mediatek.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>
+CC: Fish Wu <fish.wu@mediatek.com>, Bo Kong <bo.kong@mediatek.com>,
+	<Project_Global_Chrome_Upstream_Group@mediatek.com>,
+	<linux-media@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+	<linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Justin Yeh <justin.yeh@mediatek.com>
+Subject: [PATCH v7 0/5] media: platform: mediatek: Add the MT8188 AIE driver
+Date: Wed, 9 Dec 2026 21:02:02 +0800
+Message-ID: <20261209130227.1089985-1-justin.yeh@mediatek.com>
+X-Mailer: git-send-email 2.45.2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_050139_359846_686B1579 
-X-CRM114-Status: GOOD (  13.41  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261209_050325_150423_15324ADD 
+X-CRM114-Status: GOOD (  32.80  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,61 +89,202 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mi, 2026-12-09 at 13:40 +0300, Fil Dunsky via B4 Relay wrote:
-> From: Fil Dunsky <filipp.dunsky@gmail.com>
->=20
-> This commit adds the Cortina CS7542 three-GMAC network engine driver with
-> phylink, per-port NAPI RX, and a shared coherent TX ring.
->=20
-> The RX path bounds XRAM descriptors to their configured slices, keeps
-> the DMA buffers in their assigned pools and uses ordinary pages for
-> jumbo payload. Serialize the interrupt latch and mask per port. After
-> releasing NAPI, only the most recent poll may rearm the interrupt or
-> retry a descriptor still owned by the device.
->=20
-> The transmit path maps buffers before taking the shared lock and
-> frees completed SKBs after dropping it. Let phylink resolve RX-only
-> PAUSE for fixed links with an asymmetric partner.
->=20
-> The driver requires DMA mappings and the shared reset framework.
->=20
-> Link: https://lore.kernel.org/all/sashiko-outbox-251080@kernel.org/
-> Link: https://lore.kernel.org/all/sashiko-outbox-257300@kernel.org/
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
-> ---
->  drivers/net/ethernet/cortina/Kconfig         |   14 +
->  drivers/net/ethernet/cortina/Makefile        |    3 +
->  drivers/net/ethernet/cortina/cs752x_fe.c     |  475 ++++++
->  drivers/net/ethernet/cortina/cs752x_ne.c     | 2080 ++++++++++++++++++++=
-++++++
->  drivers/net/ethernet/cortina/cs752x_ne.h     |   13 +
->  drivers/net/ethernet/cortina/cs752x_sch_tm.c |  689 +++++++++
->  6 files changed, 3274 insertions(+)
->=20
-> diff --git a/drivers/net/ethernet/cortina/Kconfig b/drivers/net/ethernet/=
-cortina/Kconfig
-> index aaf9e294b70b..11ffc84f2324 100644
-> --- a/drivers/net/ethernet/cortina/Kconfig
-> +++ b/drivers/net/ethernet/cortina/Kconfig
-> @@ -20,4 +20,18 @@ config GEMINI_ETHERNET
->  	help
->  	  This driver supports StorLink SL351x (Gemini) dual Gigabit Ethernet.
-> =20
-> +config CS7542_ETHERNET
-> +	tristate "Cortina CS7542 network engine"
-> +	depends on OF && OF_RESERVED_MEM && HAS_IOMEM && HAS_DMA
-> +	depends on RESET_CONTROLLER
+Add a V4L2 memory-to-memory driver for the MediaTek AI Engine (AIE) found
+in the MT8188 SoC, together with its device tree binding, the userspace
+API and its documentation.
 
-What is going on here?
+The AIE accelerates face detection, facial landmark detection and face
+attribute analysis. The driver exposes it as a single video node with a
+raw image output queue and a V4L2_META_FMT_MTFD_RESULT metadata capture
+queue, and it is driven through the media request API: the per-frame
+parameters travel in request controls, so several frames with different
+parameters can be in flight.
 
-regards
-Philipp
+The driver is posted one operation mode at a time, so that each can be
+reviewed on its own:
+
+  1/5  the device tree binding.
+  2/5  face detection, the foundation: buffer management, the hardware
+       bring-up, the V4L2 plumbing and the request/control handling.
+  3/5  face attribute analysis, which adds a second set of DMA
+       descriptors and result buffers.
+  4/5  facial landmark detection, which is a separate hardware path with
+       its own firmware blobs, register window and DMA buffers.
+  5/5  documentation of the driver and of the metadata format.
+
+Userspace
+---------
+
+The AIE is already used by the MTK ISP7 IPA of the ChromiumOS libcamera
+tree, which sets the two controls by name ("FD detection init" and
+"FD detection param"), see:
+
+  src/libcamera/pipeline/mtkisp7/face_detect/aie.cpp
+  https://chromium.googlesource.com/chromiumos/third_party/libcamera
+
+The control names and the layout of the init and param structures are
+exactly what that implementation passes, so an application written
+against it works with this driver unchanged. Only the control base moved
+(from 0x10c0 to 0x1fd0), which does not matter because the controls are
+looked up by name.
+
+This is also why max_img_width, max_img_height, src_img_fmt,
+src_img_width, src_img_height and src_img_stride are still part of the
+parameter structures even though the driver could take them from the
+output queue format: existing userspace fills them in. The driver uses
+them when they are set and falls back to the negotiated format otherwise.
+
+The device tree node uses interrupt 787, which is the value the hardware
+uses on MT8188.
+
+Testing
+-------
+
+The series was run on an MT8188 Geralt Chromebook, using the firmware
+already present on the device:
+
+ - probe, IOMMU attachment and the firmware load (22 MB of blobs) succeed
+ - both controls accept the structures userspace passes: 20 bytes for the
+   init control and 444 bytes for the parameter control
+ - a run driven by plain streaming completes and returns a result buffer,
+   and a run queued as a media request, with the output buffer inside the
+   request, returns the same result
+ - no IOMMU faults are reported
+ - feeding a 640x480 image containing a face returns 41 candidate boxes;
+   the highest scoring box, (264,180)-(440,404) with score 154, covers the
+   face. An image without a face returns no candidates, so the engine is
+   not reporting spurious detections.
+
+v4l2-compliance 1.28.1 reports 42 of 46 tests passing. The four failures
+come from two causes:
+
+ - VIDIOC_QUERYCAP. The tool treats V4L2_CAP_META_CAPTURE as an input
+   capability, so a device with a video output queue and a metadata
+   capture queue looks inconsistent to it unless
+   V4L2_CAP_VIDEO_M2M_MPLANE is set. Setting that bit makes the tool
+   require video capture formats instead, which this device does not
+   have, so the capability is left as is.
+
+ - the second-open and unlimited-open tests, and the REQBUFS test that
+   then cannot run. The driver keeps a single context by design: the
+   hardware has a single instance and can only run one job at a time.
+
+Every commit builds on its own: the driver was compiled as a module with
+clang (LLVM=1, W=1) for arm64 against linux-next 20261207, with DEBUG_FS
+both on and off, and checkpatch reports no errors or warnings. The
+device tree binding passes dt_binding_check and mt8188-evb.dtb builds.
+
+Note on authorship
+------------------
+
+The series was posted as v2-v6 by Sarang Chaudhari, who has since moved
+to another team. I picked it up, reworked it according to the review
+comments, and am posting this version.
+
+Changes since v6:
+
+ - The driver is now split by operation mode, with the UAPI defined once
+   in patch 2 because the result structure is a union that covers all
+   modes.
+
+ - The payload of V4L2_CID_MTK_AIE_INIT and V4L2_CID_MTK_AIE_PARAM is
+   defined in the UAPI header, so that userspace knows what to pass.
+
+ - freq_level is part of the parameter structure: the libcamera IPA fills
+   it in.
+
+ - V4L2_META_FMT_MTFD_RESULT and the driver are documented, including the
+   request/control sequence. The driver documentation follows the
+   structure of dw100.rst.
+
+ - Unused fields are gone (fd_pose_adr, the two reserved fields, the
+   aie_static_info wrapper, the attribute parameter queue with w_idx/r_idx,
+   and the per-face FLD output array), the face detection and attribute
+   start sequences are merged, and the driver no longer copies back to
+   userspace data it already knows.
+
+ - The YUV2RGB, RS and FD configuration tables are described by
+   structures, so a field is set by name instead of being masked into a
+   32-bit word. Fields the driver does not program are kept as unnamed
+   members, so the table layout is unchanged.
+
+ - The per-loop loop is kept flat rather than nested by RPN level: the
+   body indexes four parallel per-loop arrays by the same index, so
+   nesting would still need the flat index and would not simplify it.
+
+ - Fixed a bug where the per-request control values were never applied:
+   the driver never called v4l2_ctrl_request_setup().
+
+ - Fixed an out-of-bounds write: fld_face_num was used as a loop bound
+   over arrays of FLD_MAX_FRAME entries without any check. It is now
+   validated, together with the region of interest, the rotation, the
+   padding and the pyramid size.
+
+ - Fixed an out-of-bounds read in the debugfs dump of the attribute
+   configuration buffers.
+
+ - Rejected a crop that would make an up-scaled pyramid level a single
+   line, which divided by zero in the resizer step calculation.
+
+ - Removed the CONFIG_INTERCONNECT_MTK_EXTENSION DVFS/QoS code; that
+   symbol does not exist upstream.
+
+ - Converted the driver to the current kernel APIs: the vb2 wait_prepare
+   and wait_finish callbacks no longer exist and v4l2_fh_add()/v4l2_fh_del()
+   now take the struct file. v6 does not build on linux-next any more.
+
+Not addressed yet:
+
+ - A few UAPI fields carry values whose meaning still needs the hardware
+   owner to confirm (the feature threshold range, the landmark definitions,
+   the rip/rop units and the meaning of each attribute channel). They are
+   described as far as possible and will be completed with the vendor.
+
+
+Justin Yeh (5):
+  dt-bindings: media: mediatek: Add MT8188 AIE
+  media: platform: mediatek: Add MT8188 AIE face detection driver
+  media: platform: mediatek: Add MT8188 AIE face attribute support
+  media: platform: mediatek: Add MT8188 AIE facial landmark support
+  media: docs: Document the MediaTek AIE driver and its metadata format
+
+ .../bindings/media/mediatek,mt8188-aie.yaml   |   85 +
+ .../userspace-api/media/drivers/mtk-aie.rst   |   57 +
+ .../media/v4l/metafmt-mtk-aie.rst             |   87 +
+ MAINTAINERS                                   |   10 +
+ arch/arm64/boot/dts/mediatek/mt8188.dtsi      |   13 +
+ drivers/media/platform/mediatek/Kconfig       |    1 +
+ drivers/media/platform/mediatek/Makefile      |    1 +
+ drivers/media/platform/mediatek/aie/Kconfig   |   20 +
+ drivers/media/platform/mediatek/aie/Makefile  |    5 +
+ drivers/media/platform/mediatek/aie/mtk_aie.h | 1208 ++++++
+ .../media/platform/mediatek/aie/mtk_aie_drv.c | 3581 +++++++++++++++++
+ .../platform/mediatek/aie/mtk_aie_v4l2.c      | 1634 ++++++++
+ drivers/media/v4l2-core/v4l2-ioctl.c          |    1 +
+ include/uapi/linux/mtk_aie_v4l2_controls.h    |  312 ++
+ include/uapi/linux/videodev2.h                |    1 +
+ 15 files changed, 7016 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml
+ create mode 100644 Documentation/userspace-api/media/drivers/mtk-aie.rst
+ create mode 100644 Documentation/userspace-api/media/v4l/metafmt-mtk-aie.rst
+ create mode 100644 drivers/media/platform/mediatek/aie/Kconfig
+ create mode 100644 drivers/media/platform/mediatek/aie/Makefile
+ create mode 100644 drivers/media/platform/mediatek/aie/mtk_aie.h
+ create mode 100644 drivers/media/platform/mediatek/aie/mtk_aie_drv.c
+ create mode 100644 drivers/media/platform/mediatek/aie/mtk_aie_v4l2.c
+ create mode 100644 include/uapi/linux/mtk_aie_v4l2_controls.h
+
+
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+-- 
+2.45.2
+
 
