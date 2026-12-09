@@ -2,114 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8461606A33B
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 13:38:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE054606A686
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 13:43:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=buYyRojS;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DwN92TGK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OjSbRNpd;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zG2oxNan
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=uqdKp7IZh4UVDhYJCESRdv+484A3VuOECljLmHp89o0=; b=buYyRojSLtrMPR
-	992zSPwyCYeGc4kzYfW5HH764RCaYH4annMPugJH1ZmsjIvCE3gJOS7KjvuWk9I986gMuFh2b1ao1
-	hkZ29D4sLlPSeE7W4WA5Nb4n54qFcCaG81tGMKjMnwjaF+uwx+FSuODvk3gT04F19wNhzw3EVJSkC
-	lVt6AOa432CKdMAua5Xs9RNUIlroEOiVaT/7BPOieEvlVDNUr4zKlMSeedEIZsjqloXZz3v1FVgiy
-	F5wFWGc3WB8J/oeAYqm4oJtMJfBzuyW6EAP2L8dhDCOtooQXsxry2R+pJ3weGzAOUEieMA4oCVakG
-	mN+3gl1wkUDADXI9qI9w==;
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=nE7SACxCbGeCtHkbmfVUTeOXYABJaNf6r64GNQ7sflA=; b=OjSbRNpdorToHCUgNhUtoF1QPv
+	UqWV6tg5P3fUXXQeGrIAJc9nb9TCTMSTZZyiFFeCq08Rwt4l62n17d+njRVj9RYtLP7JiimrH7b78
+	yRuVVbMP10e94gBzXIA8LP+u0sf44Y7ID8zdARn1nEZbVoo8uMdOuXc72PlfR1jJtZxFaQLk0A4iI
+	Gj6/w4nJghLggFXpBi/Eg48CRNG0M8mgdis38K6dRfOmH6NSXN4oZqVRbsfzaxytAxN5UN9JDWUrf
+	N4+R+jM/qJVpVeIu0V2WTXIgit1oif4gyFlDxgX43D9OWApEi0zyA5XYMhX2GMA5oUaBph0pvhnBG
+	8QvCNGWw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbHsG-0000000C9Xi-1UpR;
-	Wed, 09 Dec 2026 13:38:24 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbHwq-0000000CA3S-08xQ;
+	Wed, 09 Dec 2026 13:43:08 +0000
+Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbHsF-0000000C9Xb-06p6
+	id 1xbHwn-0000000CA29-0GsM
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 13:38:23 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 717EF43575;
-	Wed,  9 Dec 2026 13:38:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0DDE1F0092B;
-	Wed,  9 Dec 2026 13:38:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796823502;
-	bh=uqdKp7IZh4UVDhYJCESRdv+484A3VuOECljLmHp89o0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=DwN92TGKAGHuVXoj0NnckiGKa42LR/C6jCMIDGKODM7mQY6d2/uN4YzMbjZ6CaCqb
-	 zSjq8WNNEXApT+9jn1Bc5Zf0HMUojFwcDU+tZ2bDSwatXNKQ0a7wTpx5j6G/tkzorE
-	 AygB4LYhTC0jfHN45taW+ynlYsF3yCiMJsMfzAj8rGXAfmL7ugGZkFff+v9huCZi48
-	 DZPLW6oGkOSuzyZNH6QIlm3/S6xyZZZmm8oa88dMhdzHUjRcnLXj4CqlqfWLZo4T8q
-	 eDiYnZhr2mnR1t24nTgLrXdfAjnNmKV34KA2HZcsdQaoOOvkTRSaGEqZxutGjLwBzK
-	 IB2zuBTaFLxhQ==
-Message-ID: <227d3a1f-cd7c-44e9-ba5f-3951b39acde4@kernel.org>
-Date: Wed, 9 Dec 2026 14:38:14 +0100
+	Wed, 09 Dec 2026 13:43:06 +0000
+Received: by mail-pj1-x1035.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so631789a91.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 05:43:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796823784; x=1797428584; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nE7SACxCbGeCtHkbmfVUTeOXYABJaNf6r64GNQ7sflA=;
+        b=zG2oxNanli1W/KlAyAaUmsaBAUad27Lghk8S2pAE5XTHzRGk047fyTW9Pn8FH4lcAO
+         VbssseGG2mz3FDRjAwbHDsegZw60JWY7T0PKpyQJuIIu2uLnoPY+7U0RXwSFp9tMeXq6
+         KIiNSxb4RQqnDyJ1+uawTJlD2B1cvOmzsg8kgElYQTn5QDoFN+JlukRYbfdE/9xsj8/5
+         twTtXgcJlDLdMBNYMO6OyjBiXOAKRIlX+vlOazoH0uCesEkCyFSMJjl9snT+LEwnaElp
+         yoNnxjuapdNkxfW0atMuu+AMGQMIbkdtjm4QFUJbzHlTavvIUJnJahcagtiQ4Q1M5Gjs
+         f9+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796823784; x=1797428584;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nE7SACxCbGeCtHkbmfVUTeOXYABJaNf6r64GNQ7sflA=;
+        b=FSTvTNpd4uy2BKaz0BZF5kqYkA7uVqjbZunS7hujaRYtJ/SrO1JOwrdY5475mKh81R
+         7X1XKuIZ/2e6NkpLPqja5FSz/jlRs+uqy2v+EuQKpiHsj+ky6UqFzGZLvJM9yIc7rnJZ
+         wXI4c5wJ5oP7FkydqxJqDk5w3gMrdjNhEeGbLn/SM6jMRFBwbmrppGIqEwu2y1JwgUbW
+         WUGFk4NQ1rP2WyqhOLbDI1M2asQXkPO66szb+CWmrdg6qEHPCtgfoBPs5zU1Rp3NUoVF
+         SKAnJMx3WBg3deZEnSO/0UmSCDpqRjOWN/KOKMwnxlVV+AonMVrqyrCCcENybT+2dY8f
+         m+kA==
+X-Forwarded-Encrypted: i=1; AL+hErEr71d0lwI0D2QDXaZ9wYtOdChhKxdHByv+YCXDuTwEKF4qm65ro4NXje+ul7E2NScWVBZI8eJjR8Qky69K2gQR@lists.infradead.org
+X-Gm-Message-State: AB4q+uFOjXtb+KKjsaJkcPrVdHpG7P+zPQDQZahMN72n8fpqH/aWU8Wt
+	IMFf2ueTmzU4/R4fAl/jgjVgXeEaAu12m2ycSRKkyMEHqYYD1qVuVj43
+X-Gm-Gg: AZFdTZce2mSaNzfiUTwrVus7dsTXbCWBhQtKkaBTQukddw2jrn6QicMQk1vZRPVTJpu
+	Jky9qpd8doU8SQc+JOjhy20ePxtpmapF38nzCkJbR4jKHJ1HyJAQnpVA/BWbnRexERe7QEDaSs+
+	1Btq9r4Mn45qAd1ahSMjSiCxMf48MNUHSgk1JSNpLlWi+B9OzAAzkMLAEx+wRzX0yzR4DU+Iqsu
+	FUZtX4GW+GAgl2/4IYnJbYrnQf7XY+W1gN7iexnYafFM2qIegavmIsJBS9ENEaQqs9/UUcwY1G6
+	Q6hRQolvgt4DcuLeWo6sjjrpPZStBYCdL9KlfeUZHAJuHytXSSUVrGqDKfqnfoAb6i/UfpBpdD4
+	YpyAYe+mv4CDjD8vzH+exUMmbaJHvagiI+I8wOyTEbdd5lp7Hbni9g9aG7UokA7vATtK427x+Of
+	JQJdUK4UfEanZyC0V0DMBF4CtY/e6JdvVvIMNaJPLtJiH7SbUTw6SAAMSFi6eBQZ5d7NIqvntIC
+	KZJ8PeKwEUhhRzxo14eCbDkE7PLeA3EgO3HOuiP8QiL8wQxiIOPrnp0eKodWz6o1rAuozTFDLqn
+	xNFJqkzgg/OSy4Fz+RyP6Dei08FdnZ58tv1t7n0+2BbrX9QrHwnWzfMMcv4SXk7h9SlDqMX07Gx
+	Z0wUO2UkcgoK2Cyn1fDM3TagXwAHTJizFwbkWzIlGQn7S+d4cYHFu9demiWEhzTBN
+X-Received: by 2002:a17:90a:d2c7:b0:3b4:aed:d423 with SMTP id 98e67ed59e1d1-3b86f55428dmr3129648a91.57.1796823783715;
+        Wed, 09 Dec 2026 05:43:03 -0800 (PST)
+Received: from NV-9MNJ414.nvidia.com (2001-b011-2005-7932-5069-162a-9c7d-6588.dynamic-ip6.hinet.net. [2001:b011:2005:7932:5069:162a:9c7d:6588])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8846513efsm2252415a91.11.2026.12.09.05.43.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 05:43:03 -0800 (PST)
+From: Yiwei Lin <s921975628@gmail.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	linux-spi@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Subject: [PATCH 0/3] spi: Fix and simplify runtime PM resume error handling
+Date: Wed,  9 Dec 2026 21:42:46 +0800
+Message-Id: <20261209134249.28957-1-s921975628@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net] net: stmmac: do not toggle RX VLAN offload while
- running
-Content-Language: fr
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Lai Peter Jun Ann <jun.ann.lai@intel.com>, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-References: <20261205-stmmac-do-not-flip-vlan-offload-v1-1-5b3fa52c306b@oss.qualcomm.com>
- <5d6b1d95-d942-4cb8-b452-29f980223c27@bootlin.com>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <5d6b1d95-d942-4cb8-b452-29f980223c27@bootlin.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_054305_103405_0F13FF1F 
+X-CRM114-Status: GOOD (  10.73  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,70 +102,47 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Maxime,
+This fixes and simplifies how drivers/spi handles a failed runtime PM
+resume, by replacing pm_runtime_get_sync() with
+pm_runtime_resume_and_get(), one patch per pattern:
 
-On 06/12/2026 06:56, Maxime Chevallier wrote:
-> Hi Lorenzo,
-> 
-> On 12/5/26 18:26, Lorenzo Bianconi wrote:
->> The RX VLAN offload mode is consumed by the receive path: stmmac_rx()
->> and stmmac_dispatch_skb_zc() use hw_vlan_en to decide whether to take
->> the VLAN tag from the RX descriptor, and the software stripping path
->> uses the advertised RX VLAN feature bits.
->>
->> stmmac_set_features() changes that state at runtime, while RX NAPI can
->> run concurrently. A frame received with one setting can therefore be
->> processed after the setting has changed, which may lose a tag that was
->> stripped or duplicate a tag that is still in the frame. The MAC register
->> update also cannot be made atomic with respect to frames already in
->> flight without stopping RX DMA and flushing the descriptor rings.
->>
->> Since this is an RX offload mode change and there is no cheap way to
->> synchronize it with the receive path, only allow it while the interface
->> is down. Mask the RX VLAN feature bits back to their currently advertised
->> state in stmmac_fix_features() when the device is running, so
->> ndo_set_features() never changes the mode under a live RX path. A request
->> made while the interface is running is ignored and is not deferred to the
->> next open; userspace must bring the interface down to change the RX VLAN
->> offload.
->>
->> Fixes: 750011e239a5 ("net: stmmac: Add support for HW-accelerated VLAN stripping")
->> Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-> 
-> This triggered some new failures on the Netdev CI for 6 stmmac runners:
-> 
->   - https://netdevci.bootlin.com/stmmac/outputs/941929-bootlin-stmmac-rk3568/test-outputs/24-vlan-py/
->   - https://netdevci.bootlin.com/stmmac/outputs/941929-bootlin-stmmac-imx8mp/test-outputs/24-vlan-py/
->   - https://netdevci.bootlin.com/stmmac/outputs/941929-bootlin-stmmac-jh7110/test-outputs/24-vlan-py/
->   - https://netdevci.bootlin.com/stmmac/outputs/941929-bootlin-stmmac-socfpga-agilex5/test-outputs/24-vlan-py/
->   - https://netdevci.bootlin.com/stmmac/outputs/941929-bootlin-stmmac-stm32mp1/test-outputs/24-vlan-py/
->   - https://netdevci.bootlin.com/stmmac/outputs/941929-bootlin-stmmac-stm32mp2/test-outputs/24-vlan-py/
-> 
-> The test fails precisely because we can't switch offload mode while interface is on.
-> 
-> Besides the selftest, is it worth fixing ? We may have an error on one frame
-> while it's being actively reconfigured, I guess a lot of other drivers are
-> subject to the same class of problem... Is it a bit too defensive ?
-> 
-> I may be wrong here, I don't know exactly what's the netdev policy regarding
-> wether it's OK to have potentially one frame corrupt while the user is
-> reconfiguring offloads...
+  1. an error path that returns without dropping the usage counter,
+     leaking it
+  2. error paths that call pm_runtime_put_noidle() before returning
+  3. setup callbacks that ignore a failed resume and access the
+     controller registers anyway
 
-What do you want to do with this patch? From what I understand, it might
-be better to drop it, right? I suggest marking it as Changes Requested
-on PW, mainly to drop it from the tests, but feel free to change it to
-New or Rejected.
+Patch 2 does not change behaviour: the usage counter ends up balanced
+as before, the code just no longer has to undo a failed get by hand.
+Patch 3 makes setup return the error instead of touching a controller
+that may be unclocked or unpowered.
 
-pw-bot: cr
+The patches and this cover letter were prepared with the help of an AI
+coding assistant (Claude).
 
-Cheers,
-Matt
+Yiwei Lin (3):
+  spi: nxp-fspi: Fix runtime PM usage counter leak in exec_op
+  spi: Use pm_runtime_resume_and_get() to simplify error handling
+  spi: Handle runtime PM resume failures in setup
+
+ drivers/spi/spi-fsl-espi.c     |  5 ++++-
+ drivers/spi/spi-nxp-fspi.c     |  2 +-
+ drivers/spi/spi-rockchip-sfc.c | 12 ++++--------
+ drivers/spi/spi-rockchip.c     |  5 ++++-
+ drivers/spi/spi-rspi.c         |  5 ++++-
+ drivers/spi/spi-s3c64xx.c      |  5 ++++-
+ drivers/spi/spi.c              |  3 +--
+ 7 files changed, 22 insertions(+), 15 deletions(-)
+
+-- 
+2.34.1
+
 
