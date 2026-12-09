@@ -2,71 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F22606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 16:55:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E8CB606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 16:56:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l0U9AmUw;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ysh/g7lR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LpzjfexG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=XfT6x3CVzwY1D4PO7UfEDjsvYzVFC4lu/QSAm6TZQoE=; b=l0U9AmUwMtNGSbuI7eucasKmef
-	UmWFMV/b+zfTF1WuYScAvXYL4q06ZoQoFmLw40ivGO4gQaG8kya36GBttdJhAyIuah122MEXrR6Ql
-	o1p1/bDO/hgy1Z38IPgcqH4c9++8m337aO8Ph/MZw+upxJtmM5GcgZUA0bX1e5JMqNa8gKsmhat+r
-	vYMTGpW5qPfPMr/5YPYaEOVPyZnZBonBbvVyMZDIeQP4wfCf5Yp+7QnNP0Y4sS5vdKQLwoPw+yW6z
-	AKQzjWWezsOkI++nnH7eYhNKOaPcjPHGz4Ed1zcbQwnHD+vWskgpjclGdwGqDDasoHtetB1zw4aQE
-	oHcfJEVQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=HnFHWFZUFnemfZR43L0NjwF+twHozSxVfzU1MzPum8E=; b=LpzjfexGdnqT6T
+	zLPo4mOPOZjC/DuJBwY4xrkJk/7IUBe+pOn9CLTP1SJzwD7I8rClL98wukA+y1BKfP2iVNsxCnlPD
+	RQ9xp1o0Xw900dWhV4/ZH1tVGQw5fmqHl+TFtsfzCYWwYfd2wikUyofNiUc+eTnGJBiUNoBO6yDtr
+	aCNzM+uuXj1tghv7BmOJZk+uQcHRQzXJJWzwp6TtiXw/IDa8XEfvUog/W+9dJunpdo2WRFhZ1oSZe
+	hsBaJsiZ6GHxPe/oItinbLh1VWfi0Kh60SXpgEA1bgn3xwaK/a8mjBtVMwvtq7YgHkrytCobYJWXs
+	7lsT7kxR+tW391FJmbEQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKwc-0000000ClHP-0nTa;
-	Wed, 09 Dec 2026 16:55:06 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xbKxg-0000000CllX-24FD;
+	Wed, 09 Dec 2026 16:56:12 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKwb-0000000ClFk-0jKU;
-	Wed, 09 Dec 2026 16:55:05 +0000
+	id 1xbKxf-0000000CllI-2v0O
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 09 Dec 2026 16:56:11 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E8A6140914;
-	Wed,  9 Dec 2026 16:55:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 054361F00936;
-	Wed,  9 Dec 2026 16:55:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796835304;
-	bh=XfT6x3CVzwY1D4PO7UfEDjsvYzVFC4lu/QSAm6TZQoE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ysh/g7lROfWMNnIq9PSDjbtXAhwbaDst+TO5Pa9BFoTULbnK185IoQOLVjzVmtYSU
-	 XAcz0YO1w8VcrEY1FTn3YYP/EWbDrfVkO5Z3q3u61VbOCYIQHTJK8UWsPoiZYADRhy
-	 syq/oeUiQ71Us3R0fmO3ivbwV6h+V7Wm5M4ZiMFLBTwJUT96/G3dsvuwUCr+3e9vyp
-	 nEiKsdvZMM2C5ryi5Grn5tTy5rnaLKYSb4iVkh8/MpsOIAMGWQL1biYnpJXE0a7R+R
-	 0rCld8RztAFTAef3I8rHjYHvbemSbDDwanXPYAf2kvl1tmm6LR3sIPL17YrDo8yRD0
-	 y6GFJomCkLcwQ==
-Date: Wed, 9 Dec 2026 17:54:59 +0100
-From: Niklas Cassel <cassel@kernel.org>
-To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Wilfred Mallawa <wilfred.mallawa@wdc.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	James Le Cuirot <chewi@gentoo.org>, stable@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH] PCI: dw-rockchip: Clear stale link down interrupt before
- unmasking it
-Message-ID: <axmH4_PRhFT0Pdr1@ryzen>
-References: <20261123121217.1107902-2-cassel@kernel.org>
- <179680191957.82809.8414332996685211269.b4-reply@b4>
+	by sea.source.kernel.org (Postfix) with ESMTP id 7483A457B8;
+	Wed,  9 Dec 2026 16:56:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B99C41F0092B;
+	Wed,  9 Dec 2026 16:56:07 +0000 (UTC)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179680191957.82809.8414332996685211269.b4-reply@b4>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] PCI: uniphier: Tear down legacy interrupts on host
+ removal
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: hayashi.kunihiko@socionext.com, lpieralisi@kernel.org, 
+ kwilczynski@kernel.org, mani@kernel.org, bhelgaas@google.com, 
+ mhiramat@kernel.org, p.zabel@pengutronix.de, robh@kernel.org, 
+ linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+In-Reply-To: <20261130-7242f82796-u44-0@mail.sdu.edu.cn>
+References: <20261130-7242f82796-u44-0@mail.sdu.edu.cn>
+Date: Wed, 09 Dec 2026 22:26:03 +0530
+Message-Id: <179683536385.82809.1150165211496527075.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=495;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=JE3Fa84WntYkJIB6OLiVN0oFtgeziVq2SxTJ/bmLbO0=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGYgm8aW0ybMdERT0JwtBWFSyocDLV10yVNNgt
+ VUz9VvYgBSJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxmIJgAKCRBVnxHm/pHO
+ 9cgoB/45byKz+jH/M8xUO8HUbU4mJQLxgYISkvUEPJTEmIts9cU0ZI8W0hgYtxe/Nh4uYCoq4aP
+ D/T348uFvCR/N98k9mtFXTCDDjWzEN/80Ijhsx2eGtdOqorqf2DKsb3dlwV5kAebkcTJs97b0I3
+ UMQZfiUVB+ARetPxHrXe/gRo+yi3bLHAyQ9MaQTgfF0yx2G6zGiXmk5SLkTo9w2vGn4K3nIWFlw
+ NvTSnX+Irhi63CB3+FuhzA83rDv7zEHiYUc0Bt4DuhOACCo04wPd+/E0QObdrfdhBKj4WVYtRw7
+ BCrQXfRC27astJpMxb76qVSztun3yWEJWGqROebtNkjWlXkA
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,45 +71,24 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 01:08:39PM +0530, Manivannan Sadhasivam wrote:
-> On 2026-11-23 13:12 +0100, Niklas Cassel wrote:
-> > PCIE_LINK_REQ_RST_NOT_INT is set by smlh_req_rst_not, which according to
-> > the RK3568 TRM "is asserted after power-on reset until first link up".
-> > The bit is thus already pending when the driver unmasks the interrupt
-> > after resetting the controller, both in probe and in .reset_root_port(),
-> > so the interrupt fires as soon as it is unmasked, even though the link
-> > is up. Since each recovery resets the controller again, this results in
-> > an endless loop, as seen on a Quartz64 Model B (RK3566):
-> > 
-> >   pcieport 0000:00:00.0: Recovering Root Port due to Link Down
-> >   pcieport 0000:00:00.0: Root Port has been reset
-> >   pcieport 0000:00:00.0: AER: device recovery successful
-> >   pcieport 0000:00:00.0: Recovering Root Port due to Link Down
-> > 
-> > Clear the bit before unmasking the interrupt, and in .reset_root_port()
-> > only unmask it once the link is back up, like in probe. Also keep the
-> > interrupt masked while .reset_root_port() resets the controller, so the
-> > link down caused by the reset itself is not reported.
-> > 
-> > Fixes: b376b3ff9cb0 ("PCI: dw-rockchip: Implement .reset_root_port() and use for link down")
-> > Reported-by: James Le Cuirot <chewi@gentoo.org>
-> > Closes: https://lore.kernel.org/linux-pci/08cc96c5171fc969b074371692e6d95d46eba60b.camel@gentoo.org/
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Niklas Cassel <cassel@kernel.org>
+On 2026-11-30 00:30 +0800, Guangshuo Li wrote:
+> The host driver leaves its chained handler and INTx domain installed
+> when host initialization fails or the driver is removed. Detach the
+> handler and release the interrupt mappings in the host deinit callback.
+> On removal, stop the root bus before releasing the controller resources.
 > 
-> Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-Since this is a recent bug, it would be nice if this patch could be picked
-up during this release (7.4).
+Sorry, this is not recommended. Please see the NOTE section:
+https://docs.kernel.org/PCI/controller/pci-controller-drivers.html#remove
+
+- Mani
 
 
-Kind regards,
-Niklas
 
