@@ -2,50 +2,50 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0DEB606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 14:24:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5477B606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 14:24:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KLWpP+Zp;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=S2jEJ28l
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yfJQKDRZ;
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=TP2oxL/k
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:Content-Type:
 	Content-Transfer-Encoding:MIME-Version:In-Reply-To:Message-ID:Date:Subject:Cc
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=K0dn/GLHOn3BrLbVOjxjyNfldJVdDihzrrcxXvrqCGI=; b=KLWpP+Zp/OuPb9
-	ElDa197228Bytm6J6nhZWa6hfJA1S+04L2VwK8zsvbDu1EB8Hv743sMCMRBphxt1ViGSQwRfNlOvK
-	qQLHoVeVOod0hka7PG5ApCBxLebyyE8nsFH4wbjY1pnVrbiYPYehSJVGNWP5dQIL5dK76E/7CRC9O
-	fZbG5UUqaXmWOFJvkm30B7q9L7C/q9djxmjtV9Mkmb+EGtV7TwPNb2LGZzZjwb3LrM9/Cy4Sas5H2
-	xChk1ypXKyV4TpFBO2SE+f3wFi7Kx6gL6F3W4XM/SZVIxdohz3iho6VT5m57dfN0L//8BoePNidTX
-	zngUl2hkQFQlyC/iv6IA==;
+	List-Owner; bh=SjZY3B4zI+vjVD0PJTDK4IL6677wfjQSgXn2FgZbTdU=; b=yfJQKDRZz1c0ql
+	/Vo8EChZnZzIRYDoapdlLb6BOzYEQJqUC3f8/0YjAdT0bBNqzlazxB1FMcNkFxNY/vvBZ9gGjIi+Q
+	UoVovtWLUAzBWPD58sL+K/XwoYcw9DnjK7sShaxYzQ3D+ulyUDNwE6hp/YdVHi9L+rk+eSUsuwkyH
+	7VN8Po4AlPa1XS8/1hXA8pzHkaSug6Rqm7Dlq0eh9Br3nsxpwnPACX3OrtTli+UkmVyB5aAUHd2Hl
+	zmsShsmMgHytCEuk2VvfRfQCHP4kdGKLiHCwkYztfnjqtJpGekT9PgGytzlhMVpOkJuRjMiPpxH+r
+	t3XUSYNGZRPV7tVZg2yg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIaL-0000000CGCS-1yV0;
-	Wed, 09 Dec 2026 14:23:57 +0000
+	id 1xbIaX-0000000CGMY-3Rdo;
+	Wed, 09 Dec 2026 14:24:10 +0000
 Received: from mailout2.w1.samsung.com ([210.118.77.12])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIaG-0000000CG9W-2Knw
+	id 1xbIaG-0000000CG9c-2Ltw
 	for linux-arm-kernel@lists.infradead.org;
 	Wed, 09 Dec 2026 14:23:56 +0000
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261209142350euoutp0244cf162de90276eddd317e8366e0e162~vm__xMamX2222522225euoutp02y
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261209142350euoutp02b0a5921dcf28afa6a1b4bf8a9e5ffdd8~vm_-PfEx92222522225euoutp02z
 	for <linux-arm-kernel@lists.infradead.org>; Wed,  9 Dec 2026 14:23:50 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261209142350euoutp0244cf162de90276eddd317e8366e0e162~vm__xMamX2222522225euoutp02y
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261209142350euoutp02b0a5921dcf28afa6a1b4bf8a9e5ffdd8~vm_-PfEx92222522225euoutp02z
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
 	s=mail20170921; t=1796826230;
-	bh=K0dn/GLHOn3BrLbVOjxjyNfldJVdDihzrrcxXvrqCGI=;
+	bh=SjZY3B4zI+vjVD0PJTDK4IL6677wfjQSgXn2FgZbTdU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=S2jEJ28lS83VnkiknKCOCDZbv6zWhUiQZTICmN56iErr7CfmrxEQzz6FNDNds5K/F
-	 oN/Sg+KvyipdfKxib2YejKr/qcdLZmPOzZ17CpSPThB58tU0WjsuWQ8j4CfXsCnrFG
-	 Fne4ghIv7fjWLUlikPs8LQQyjgXEBeUDzvWDuxqw=
+	b=TP2oxL/kXT7YmbZf9LYLD7FQs8RJUGEkbBkIsvhKoNAT/bIC/+2bK1fkpMo3OoaSn
+	 hEBWJp4z4OBzy2kaZSNbkT1opUw+O8RXePEDHBTomDFVjxefpUUETrHWalrNCcsDMF
+	 zrL4uAfUDxVjBokT2hCl92TksV4LVR9kS09W7tzo=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
 	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261209142349eucas1p23d2a3265a13337db75dc24e44421f834~vm__gMU951175211752eucas1p2m;
-	Wed,  9 Dec 2026 14:23:49 +0000 (GMT)
+	20261209142350eucas1p261ab68b7b6634e4326f563182045ae78~vm___3xmr2281922819eucas1p2M;
+	Wed,  9 Dec 2026 14:23:50 +0000 (GMT)
 Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
 	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261209142349eusmtip2d69fe6b95d8debf7a10bf9bdfd464a25~vm__HaB8G0728307283eusmtip2Z;
+	20261209142349eusmtip2cb38c6e1f3a344820348e38b91436cf3~vm__liwL11071610716eusmtip20;
 	Wed,  9 Dec 2026 14:23:49 +0000 (GMT)
 From: Marek Szyprowski <m.szyprowski@samsung.com>
 To: linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
@@ -53,25 +53,25 @@ To: linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
 Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Krzysztof Kozlowski
 	<krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar
 	<alim.akhtar@samsung.com>, Russell King <linux@armlinux.org.uk>
-Subject: [PATCH 4/5] ARM: mcpm: Don't instrument the power down code
-Date: Wed,  9 Dec 2026 15:23:10 +0100
-Message-ID: <20261209142316.2669067-5-m.szyprowski@samsung.com>
+Subject: [PATCH 5/5] bus: arm-cci: Don't instrument the port control code
+Date: Wed,  9 Dec 2026 15:23:11 +0100
+Message-ID: <20261209142316.2669067-6-m.szyprowski@samsung.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261209142316.2669067-1-m.szyprowski@samsung.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261209142349eucas1p23d2a3265a13337db75dc24e44421f834
+X-CMS-MailID: 20261209142350eucas1p261ab68b7b6634e4326f563182045ae78
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261209142349eucas1p23d2a3265a13337db75dc24e44421f834
+X-RootMTR: 20261209142350eucas1p261ab68b7b6634e4326f563182045ae78
 X-EPHeader: CA
-X-CMS-RootMailID: 20261209142349eucas1p23d2a3265a13337db75dc24e44421f834
+X-CMS-RootMailID: 20261209142350eucas1p261ab68b7b6634e4326f563182045ae78
 References: <20261209142316.2669067-1-m.szyprowski@samsung.com>
-	<CGME20261209142349eucas1p23d2a3265a13337db75dc24e44421f834@eucas1p2.samsung.com>
+	<CGME20261209142350eucas1p261ab68b7b6634e4326f563182045ae78@eucas1p2.samsung.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_062352_888307_3C2A3E6F 
-X-CRM114-Status: GOOD (  14.41  )
+X-CRM114-CacheID: sfid-20261209_062352_905649_EE47A1C4 
+X-CRM114-Status: GOOD (  14.08  )
 X-Spam-Score: -3.6 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -91,47 +91,45 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mcpm_cpu_power_down() disables the data cache and exits the coherency
-using the platform callbacks and then updates the MCPM state, executes
-WFI and finally resets the CPU, so it must not do any memory access,
-which is not intended there, after the platform callbacks are called.
-The compiler instrumentation is free to add such accesses: with
-CONFIG_KCOV_INSTRUMENT_ALL calls to __sanitizer_cov_trace_pc() are
-emitted in the basic blocks of the function and of the helpers it calls,
-with CONFIG_GCOV_PROFILE_ALL the profile counters are updated there
-using exclusive load/stores. Such accesses bypass the caches and the
-dirty lines which might still be held there, so they can read stale data,
-get lost or even hang on the exclusive access.
+cci_disable_port_by_cpu() is called by the platform MCPM code right after
+the data cache is disabled and the coherency is exited, so it must not
+do any memory access, which is not intended there, as the comment above
+the code says. The functions are marked as notrace, which keeps only
+the function tracer away. The compiler can add other instrumentation:
+with CONFIG_KCOV_INSTRUMENT_ALL calls to __sanitizer_cov_trace_pc() are
+emitted in the function and in the static inline helpers it uses, with
+CONFIG_GCOV_PROFILE_ALL the profile counters are updated there using
+exclusive load/stores. Such accesses bypass the caches and the dirty
+lines which might still be held there, so they can read stale data, get
+lost or even hang on the exclusive access.
 
-Fixing the function (and its static helpers) with noinstr is not enough,
-because the sync_cache_*() helpers called from them are static inline
-ones and get instrumented too. Fix this by disabling the instrumentation
-for the whole mcpm_entry.o, extending the opt-out that is already done
-for the function tracer.
+Fix this by disabling the instrumentation for the whole arm-cci.o.
 
 Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
 ---
- arch/arm/common/Makefile | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/bus/Makefile | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/arch/arm/common/Makefile b/arch/arm/common/Makefile
-index 9733381074e0..8f4f3f6fcbbe 100644
---- a/arch/arm/common/Makefile
-+++ b/arch/arm/common/Makefile
-@@ -13,5 +13,13 @@ obj-$(CONFIG_SHARP_SCOOP)	+= scoop.o
- obj-$(CONFIG_CPU_V7)		+= secure_cntvoff.o
- obj-$(CONFIG_MCPM)		+= mcpm_head.o mcpm_entry.o mcpm_platsmp.o vlock.o
- CFLAGS_REMOVE_mcpm_entry.o	= -pg
-+# mcpm_cpu_power_down() runs with the data cache and coherency disabled, so
-+# it must not be instrumented, as that might access memory (including by using
-+# exclusive load/stores).
-+KCOV_INSTRUMENT_mcpm_entry.o	:= n
-+GCOV_PROFILE_mcpm_entry.o	:= n
-+KASAN_SANITIZE_mcpm_entry.o	:= n
-+KCSAN_SANITIZE_mcpm_entry.o	:= n
-+UBSAN_SANITIZE_mcpm_entry.o	:= n
- obj-$(CONFIG_BL_SWITCHER)	+= bL_switcher.o
- obj-$(CONFIG_BL_SWITCHER_DUMMY_IF) += bL_switcher_dummy_if.o
+diff --git a/drivers/bus/Makefile b/drivers/bus/Makefile
+index a01f97fef3e8..e8399ad28204 100644
+--- a/drivers/bus/Makefile
++++ b/drivers/bus/Makefile
+@@ -5,6 +5,15 @@
+ 
+ # Interconnect bus drivers for ARM platforms
+ obj-$(CONFIG_ARM_CCI)		+= arm-cci.o
++# The CCI port control code is called with the data cache and coherency
++# disabled, so it must not be instrumented, as that might access memory
++# (including by using exclusive load/stores).
++KCOV_INSTRUMENT_arm-cci.o	:= n
++GCOV_PROFILE_arm-cci.o		:= n
++KASAN_SANITIZE_arm-cci.o	:= n
++KCSAN_SANITIZE_arm-cci.o	:= n
++UBSAN_SANITIZE_arm-cci.o	:= n
++CFLAGS_REMOVE_arm-cci.o		= $(CC_FLAGS_FTRACE)
+ obj-$(CONFIG_ARM_INTEGRATOR_LM)	+= arm-integrator-lm.o
+ obj-$(CONFIG_HISILICON_LPC)	+= hisi_lpc.o
+ obj-$(CONFIG_BRCMSTB_GISB_ARB)	+= brcmstb_gisb.o
 -- 
 2.43.0
 
