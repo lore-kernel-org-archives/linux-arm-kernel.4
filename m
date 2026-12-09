@@ -2,57 +2,57 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E7FC606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 05:19:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C85606A68A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 05:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rT4TnQMU;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=hNEfb71O
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AIo5/Pq8;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=0HpUppbN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
 	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=FKh8F/5Nu4wPGKItlJKNIey6gxHXaoO65Al0tXIUx38=; b=rT4TnQMU6TIJaV
-	WtoOAsl3p51wtu0//WsNhYgDb7bX27sxTeWLKMzL/YbUqVKIbWGMV55At9/ZtdWaec63TsP5whUgl
-	enEoWTLCDKxQEKujrADlGBhBBd5fMkabDS6Wss9IMUnY6jDHNnsFaWPgEPTZHqSQARUi8xqPp+m2D
-	nLlRpOCEcrkL6TvfCMV3BIJ7F6XbVUSkBCm14XsU6Vx6JrYt14hnnHbuTUCEi11M43/bgDhjs1puP
-	l3yxGVsevZDN8FTjmtcqirt8bgZO7kStlJkfre96u44T5Tv8ubUS6h/kMFF33WcQHcz4IBXmNkI2a
-	3KB293RmSxIZM9ktoCyQ==;
+	List-Owner; bh=/qkOcEjNYYpWNzEZapJ/dcMq2n5QwH3TpWQ2WP88gyM=; b=AIo5/Pq8AvXnR2
+	5jj4kWTNwTse1M4qEsoSft5X0UQIqMESmiu6XyrkmVOdj4JCk6SPGxAmpffDfO+Iu7U5jC7mL4f9T
+	A2pWyMHZjG89hHLjSuWUAaGWhmIQ0o7by7Be4WvFwiTvte7f2Y7xlflLmusq0Lf2x++zMQuYcei/m
+	6DgoQgV4kYw1oiFPew/1PQu5wMfxvgnv/ZgaW6tMJgHGtB9OMkNrP263ss+MIY39rHAUAG0BOYcAO
+	zPkykdnIZAsa0AZuOwN3QGGJLbefUlJRb1knlUBl0yKoKrbWOM38vBIc5CxZn1EAYwdrjIK5/urI6
+	zu1TQj+zmD+mIfqo7AwQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbA5B-0000000Aryf-2wRE;
-	Wed, 09 Dec 2026 05:19:14 +0000
-Received: from mail-westus3azlp170100009.outbound.protection.outlook.com ([2a01:111:f403:c107::9] helo=PH7PR06CU001.outbound.protection.outlook.com)
+	id 1xbA5g-0000000As9J-06Wm;
+	Wed, 09 Dec 2026 05:20:00 +0000
+Received: from mail-westcentralusazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c112::7] helo=CY3PR05CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbA59-0000000ArxM-0fQL
+	id 1xbA5E-0000000Aryi-12Dn
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 05:19:13 +0000
+	Wed, 09 Dec 2026 05:19:19 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jxCD23ie1NxHr8nstCVFWb+aaEvVtHRQJgfl70bFgWUfV9NuhnvH8d8O1K1+GKTfdnUdCYmAmzzY88NiCpeKsJKFwM+dbajDoOezOqm3FnEFCLi65OO17vdM7PGD3mc/UzuG9y6Zlt1MycyRLCE5JJVgmQiZmZGKmMuACT5n0IDYiXYxA77ODCAvQ72XOECb8id41JwblFRHYp5pH2vEVpFDXP6frlmyUfJms0rGfgZ0bNJtenEqpmKGPqRgfxZSJ65xmFKhdkZSX0BFMIErsPKdA9lGEfWkeu7OfMik2qs/Y38NS8DLK8llwvp/q1VjgLJFMDli8javv+tBCMr0BQ==
+ b=QAOP82NAGtL1jfGX9VfIIYQcBeAQzyJh5ksq9E2BJJ2q7j0zk3/EgksT3BxWGGjMPSG69+2SXP6/S9ygVDaXNnChSSG/BcFkM5j0G+TM/v4xZbicgrV5lMNjDRwEEt5x/jYOlrZmfrMwMZ3i31JNZjG2RKC+D2v33PuS5/7vDU14LnZyY6DCK52W7m6mDbjhCMY7reLF5NdQPhfXbXlY6V7KpbLVgoDwBvFWhBsk7Iud1LzuvVGs35c1aDsgrjk8VF+mKNzcIYV8cUnK9VGDQVtavC5BmwtXMwP1rWma+8wxOYGvgvUAw0pFO77YlNXqFP0isk3BFxRxLISyPvcVtQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=FKh8F/5Nu4wPGKItlJKNIey6gxHXaoO65Al0tXIUx38=;
- b=x0uYH/ZCb8GtrR50ZUXWaxo8R4Le0bY2WxubRAXzAJ5wZCCVoDZo5/n6hUzUxJTRj75e5hl3UrDo/aSoRLgmZBvJm4ewRpAGKFhHMV7WhatK2inL5qZchFTGIpCYP8XnKHkqKrURIlhlxgbrb+pyfXjql5cLexCgPQ61+e7k1x5DeeqtTZso2jIH46AVvSwJdgpqWaLOziqi8ftJnrdX9FB/WynuFYBmgegrZDOWwSEVuAnipHgfWFFhzYqzY38urADupsKVY5W3srunyhV//uPLIzWxPUl5TTBJt0VVeqgCALG65EHmyGrggw2MPKdS8YcMMcq1zZTT+yfy3IIoXQ==
+ bh=/qkOcEjNYYpWNzEZapJ/dcMq2n5QwH3TpWQ2WP88gyM=;
+ b=JJUhaIVrCBuO/tiTWMgZn4bxi3+qa7/BAtIobsBaNfRe1/1V8Wv66awUV3Y4sDrfnhamNvRf+sDKd8616mt4gA+mOzCZTaDl9rLXt1IxMOYrIz2/pYVuk/zxu/VqUK23noY+UqG0rk5w19TX97NQi51Ee1goTbHiLzwc9gZOnsPGU5RJ/U1Z+wjG2F11oqCCNFv9tHOWycjJK9w3waabOnpDGErrkD57JDffdayZBQYxWJLbKxD01rOoaaMpxyFN+qOsH4iog6HJHugRLItAHg1JsnsRsumz8lVgQHTSdfpDgPFgEHUgi9b7N/jDbMVmG8NiBM+CHEYqKZNBDekbkQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=FKh8F/5Nu4wPGKItlJKNIey6gxHXaoO65Al0tXIUx38=;
- b=hNEfb71OgfRpXwmcLX4nu9ma4iOM2tmnBEgDDWq+UpL/uuxneaXhXhLd5Emn0tsTc9JLOeH+J7UDE6ZiaO+KwScNthcQutBVvh3x3NXElSUwQjExYAxBc68tBC1RQuBcObfteDnltmWCpeXJGPNzi/+c17ILfo/HDzeO7KT5quQ=
+ bh=/qkOcEjNYYpWNzEZapJ/dcMq2n5QwH3TpWQ2WP88gyM=;
+ b=0HpUppbNvCMD+GqManxcQQWVSSoot8PSTcAqEbjO6v8dWazbyAwW0zA701m5Sv/UV/V13avsor9asyEvXP8bp/+l4PwzESR1l95KQfkQfUqyW+YWMZBmh2OIufkg2XXjLYCWWcyFGPnSfpvVPb+xjJZPA8rt73d30A3qhrRBSgc=
 Received: from MW4PR04CA0259.namprd04.prod.outlook.com (2603:10b6:303:88::24)
- by BL3PR12MB6569.namprd12.prod.outlook.com (2603:10b6:208:38c::9) with
+ by BN7PPFA42F4F89B.namprd12.prod.outlook.com (2603:10b6:40f:fc02::6dd) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 05:19:03 +0000
+ 05:19:04 +0000
 Received: from SJ1PEPF000037B9.namprd05.prod.outlook.com
- (2603:10b6:303:88:cafe::21) by MW4PR04CA0259.outlook.office365.com
+ (2603:10b6:303:88:cafe::a1) by MW4PR04CA0259.outlook.office365.com
  (2603:10b6:303:88::24) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
- Dec 2026 05:19:01 +0000
+ Dec 2026 05:19:04 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -62,23 +62,22 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb07.amd.com (165.204.84.17) by
  SJ1PEPF000037B9.mail.protection.outlook.com (10.167.244.198) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 05:19:01 +0000
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 05:19:04 +0000
 Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 23:19:00 -0600
+ 2026 23:19:03 -0600
 Received: from xhdappanad40.xilinx.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Tue, 8 Dec 2026 23:18:58 -0600
+ Transport; Tue, 8 Dec 2026 23:19:00 -0600
 From: Meher Thanmaiee <meherthanmaiee.vanukuri@amd.com>
-Date: Wed, 9 Dec 2026 10:48:43 +0530
-Subject: [PATCH v2 3/5] clocksource: timer-cadence-ttc: Refactor common TTC
- resource setup
+Date: Wed, 9 Dec 2026 10:48:44 +0530
+Subject: [PATCH v2 4/5] pwm: cadence: Add TTC PWM driver
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261209-cadence-ttc-pwm-v2-3-824c712006e4@amd.com>
+Message-ID: <20261209-cadence-ttc-pwm-v2-4-824c712006e4@amd.com>
 References: <20261209-cadence-ttc-pwm-v2-0-824c712006e4@amd.com>
 In-Reply-To: <20261209-cadence-ttc-pwm-v2-0-824c712006e4@amd.com>
 To: <michal.simek@amd.com>, <daniel.lezcano@kernel.org>,
@@ -87,37 +86,37 @@ CC: <linux-pwm@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<git@amd.com>, <linux-kernel@vger.kernel.org>,
 	<meherthanmaiee.vanukuri@amd.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796793529; l=4756;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796793529; l=15276;
  i=meherthanmaiee.vanukuri@amd.com; s=20261007; h=from:subject:message-id;
- bh=eeLdeoH4XECRp4yFndE6JyN4+RfU/7cO6aSF9pqltzM=;
- b=LxmMcLCMk79FcWO1ZpPeqJc6d/9vZkDzRePD7gz1l/kfPwN8hd5sHPHsxqI8JpS9exXkTcvyq
- y2AHMHNazylBDjV+txAsql/41xAIhI7Q2q90ctUveNgWBoUQV3hZ1JF
+ bh=qZYiGmWoawct3kwIVAjiIdszrdt0TRGswjRePWZExM4=;
+ b=JByyphajSC/h3sAyeFtnfffqAlgM1xTlYU1ohHSPwfk/K8fGLIkV4eM8I3MgYWoWHDurEE4pC
+ TK5gocoHMBJCkattzc6ZtWr5hrX/h4b/APBqou/Od6LtMBbBmjQjEgS
 X-Developer-Key: i=meherthanmaiee.vanukuri@amd.com; a=ed25519;
  pk=m/+ON8/+ewj5VLb55p7J9gAopkLKj2mp7iobBZdhi0Y=
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B9:EE_|BL3PR12MB6569:EE_
-X-MS-Office365-Filtering-Correlation-Id: e86a2455-58a1-4397-d3c8-08df55b3efbb
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B9:EE_|BN7PPFA42F4F89B:EE_
+X-MS-Office365-Filtering-Correlation-Id: 59fb63c1-341f-4c2a-7ca9-08df55b3f151
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|36860700016|376014|82310400026|56012099006|261009223027099003|261021123027099003|261102123227099003|261021121427099003|261028144727099003|261026140227099003|261022075727099003|261022105027099003|22082099003|18002099003|11063799006|10067099003;
-X-Microsoft-Antispam-Message-Info: q2hhisos/a8wkmp/vNArdvuuUXbL5TSftoafsTm/9oY76bO1wAEBe2DxkLh8vQ9/w0t9IGVPJBY9DZI3lCkx70j9la3e6udmrrtMhyrMj3rriSk8zlSU6zmsd63fSRea78YzROU4wwqSDabYJgK+byRS2DN/BrxGnHjNkCT5hnigEINO3XWplc0HdbsDepC4/7DOOqx7mp7rPe5X1L7imto3bQGC6fBXv3kB5r2m+AXp2SZNBJBr4p0qSjH464xIJ+ixXDv8bEk0MYfklcp7OloeNbpjw3MBQK+dGzjfcPdW0nexZZG4rDKrw1yeTHZ77TOTAxoUunBvvOr8GOtJsHRSq/qp3HmlfgE63kC6yg+N0V05CF63ZhBWSFWW1A2MT8/dBWyw8TCIQwhJdmUbqoS1uYiDiOG/QAk9T7vEgjKOIiNu3XoMYbcT85bn9KpBBljh0r8KXDXGIYrphYc2XlzvCATLPycfQJTFePeTk8fsUInNPolLA1gL8mzokgmTqlbahI3Va7BqiTRUQjjvK3oWUvcsWO87h/I0FOr+edaYs1KtS8ksHLYNm+BY5Lk2AmPDf9qcJwJrQHJ4RU9xyL4aFn7f/NP9KX0YgtkQN+qyNjKHgh1ubD3NocObKTiQgiEP282pz8TY9RpFn5/6Ph8+tjx1XygExJNIl+u+mKKh8QnvsZCAuwSDIuMN+BJ6M69AEdgKYhp00oMxgneKgg==
-X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(36860700016)(376014)(82310400026)(56012099006)(261009223027099003)(261021123027099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026140227099003)(261022075727099003)(261022105027099003)(22082099003)(18002099003)(11063799006)(10067099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|36860700016|23010399003|1800799024|82310400026|22082099003|10067099003|261009223327099003|261009223027099003|261009221727099003|261009221227099003|261009220027099003|261102123227099003|261021121427099003|261022105027099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|18002099003|56012099006|5023799004|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: 1r5c2Hum/5D89rL4ssZuANoU/YOgDCFuL3W8hurTRIT6gzfjTbnOiVUFNyS97GhcxSwp6VD7T0ETyDKYrQ4h7dHkHzhKDNaqnaJpWYKdNClKYnDiNNXXFgDUyAa088xQS2+eW7yhVppmKVjr5473UCiVKn9rmYVb3BFUpmNn8JvxfUyqqFwCFlvTCLBjPoWsT9aflT0EmF4DcKbtH5cU0Po3zTWHGHUX2eq1U/OJa6Io35Md3+htPW6WkHKkScZpVD6eDDsNftM1GaNJEs7GBXoqTb4A+OMEOhS7tUMqfHJHTJnOaEq37HUlqD20cang89sWW3nIorVatQr20pzlP8UfZXGT9lZ9xN/Imy9uMTP673v4eGrw2KFT8C8HhHMNBbWf5lPt68kUdeJ+Wo/TmDF82uQLOSnDw82zSO4hpmj282xHGMESWW/UAo++CqnOVAUmIfrhmkpNEYnfKvFe2sttVmvT3jAjk/6uMeT/Yr9WoyTsgaRv3gwWMsQJi2IpAcDKOZXYN2NPQvAemHugBe5fESC4LwvNEp/A1e8K8Y9GkyQqVIl0Mk4sTwGCXq6CEMZVHxQYZq24n8WgvTE4GtAkED1prqPKnAL0G7yGqAn6QdYstnN73o4i5aE1+J+Qp/W5wxoMVrRS/rwffFRc9bsohabv1+14yyHQ8JNH6z3XDa4TOwyzsdU/0AWNX4CjeKSmAAX4WMdOd1MHXgQ6lA==
+X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(22082099003)(10067099003)(261009223327099003)(261009223027099003)(261009221727099003)(261009221227099003)(261009220027099003)(261102123227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(18002099003)(56012099006)(5023799004)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: gnAfn0d9ZvYzBne/XkG0BZFYjrpgXF/1JDvEDFMC5JC426zzelIqlUTy3P9BP5nFQuMWbTIl6EWm+5NiMBusPUpMc52jCQjIx/U3Q6JkZ/KmidIVFA1Mu3f+u61PkvO4XUtLyUykIvvfZuXHz5CBw726riqVn6JE41a3A+DPjFwAC7G1DYepgrgtSE61o/N7vDs37LHZXwh8Grj3JIUvvBZqoXID8MFXj7+YY8repHNJ9kBSeVcEiVsq9GIcTk9UDdlMp7Os1nK3nOiKB5loajYW9QsOKH9HTYIGSQrzkfKjM6Dgs3CoSZXJgMAIPX7VmG4+1RUbopeI4VkUi84v4om6xQ8/UdAmXbnKkMPbFhwA23nDXuBDwdo+7b2rH2RkdQQC/tPyQVMelWW18PZCRj8m1riGxAKKlsYxDj/18kL5f2PR0GFhDw8hNe7F+Bid
+X-MS-Exchange-AntiSpam-MessageData-0: LLSZcJJ5H+RWC9AlWijh9aCGdKGiJ4G7iDxRee3si3e5ASxlRzazOVj3YFjJIIxcqJZtHYREtXIr1uo/fZcGs8LAukGuGAqHMhDvEIgHoCTrMJ8L+itwO3SmKhiY3ab9f0PRBFZm+3+60tMAscptbfVs55R1pZhNHuoyj14yIFW0VzXk2DG9GvXQql5+e1HHMAS2VW+zTlR3sBa+5f+7JeoJz33UgR54prKRDRi/pRz0hqrALb2llCokQUos6bJQ2Yc2fwEoUpvDNLt2eTnBBwksplIdVEmVSsk9aHZh1fzkOkwQbYim6TLvEgxUJDLhJze5/Oq3ZNOvHSLLlXb/By3mZJQ6J7Av9eOgiqUC8ITlSfBNxfp3vB9kP9Pjf6ZuObOj32baDFhnlCLLKOneLeAh2hfwHj5jZRuCf3e5VezHhPX4+nNRMxryfqsZQhRm
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 05:19:01.8116
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 05:19:04.5259
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: e86a2455-58a1-4397-d3c8-08df55b3efbb
+X-MS-Exchange-CrossTenant-Network-Message-Id: 59fb63c1-341f-4c2a-7ca9-08df55b3f151
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF000037B9.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR12MB6569
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN7PPFA42F4F89B
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_211911_954241_999DF535 
-X-CRM114-Status: GOOD (  19.91  )
+X-CRM114-CacheID: sfid-20261208_211916_510570_E79A1384 
+X-CRM114-Status: GOOD (  27.54  )
 X-Spam-Score: -2.9 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -137,149 +136,469 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Factor the TTC MMIO mapping and timer-width parsing in the timer probe
-path into a helper.
+Add a PWM driver for the Cadence Triple Timer Counter (TTC) found on
+Xilinx Zynq, ZynqMP, and Versal SoCs.
 
-As part of the refactor, switch the timer probe path from
-devm_of_iomap() to devm_platform_ioremap_resource(). This is safe
-because each Cadence TTC device tree node has a dedicated,
-non-overlapping MMIO resource.
+The driver binds to auxiliary devices created by the TTC timer driver
+for TTC nodes with #pwm-cells and exposes three PWM channels per TTC
+instance.
 
-Also replace the hardcoded default timer width and channel stride with
-TTC_DEFAULT_TIMER_WIDTH and TTC_CH_OFFSET, and switch to
-device_property_read_u32() when reading timer-width.
+Implement the PWM waveform API using round_waveform_tohw(),
+round_waveform_fromhw(), read_waveform() and write_waveform().
+The period is programmed through the interval register, while the
+match register determines the waveform transition. Use the smallest
+prescaler required to fit the requested period into the counter.
 
-This prepares the timer driver for later reuse of the common resource
-setup by the PWM auxiliary-device path.
+The hardware supports only two rising-edge positions: at the start
+of the period or at period - duty. Round unsupported duty offsets
+down to one of these positions.
 
+Add the PWM-specific TTC register definitions, shared data structure
+and per-channel access helpers to the shared TTC header to access the
+parent-provided MMIO base, clock, rate and timer width.
+
+Co-developed-by: Mubin Sayyed <mubin.sayyed@amd.com>
+Signed-off-by: Mubin Sayyed <mubin.sayyed@amd.com>
 Signed-off-by: Meher Thanmaiee <meherthanmaiee.vanukuri@amd.com>
 ---
- drivers/clocksource/timer-cadence-ttc.c | 51 +++++++++++++++++++--------------
- include/linux/timer-cadence-ttc.h       |  5 ++++
- 2 files changed, 35 insertions(+), 21 deletions(-)
+ MAINTAINERS                       |   1 +
+ drivers/pwm/Kconfig               |  13 ++
+ drivers/pwm/Makefile              |   1 +
+ drivers/pwm/pwm-cadence.c         | 308 ++++++++++++++++++++++++++++++++++++++
+ include/linux/timer-cadence-ttc.h |  40 +++++
+ 5 files changed, 363 insertions(+)
 
-diff --git a/drivers/clocksource/timer-cadence-ttc.c b/drivers/clocksource/timer-cadence-ttc.c
-index aeee95b3d876..5efcedd70af7 100644
---- a/drivers/clocksource/timer-cadence-ttc.c
-+++ b/drivers/clocksource/timer-cadence-ttc.c
-@@ -8,16 +8,16 @@
-  */
+diff --git a/MAINTAINERS b/MAINTAINERS
+index b25ad0c18ffd..071290662523 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -3922,6 +3922,7 @@ F:	drivers/edac/synopsys_edac.c
+ F:	drivers/i2c/busses/i2c-cadence.c
+ F:	drivers/i2c/busses/i2c-xiic.c
+ F:	drivers/mmc/host/sdhci-of-arasan.c
++F:	drivers/pwm/pwm-cadence.c
+ F:	include/linux/timer-cadence-ttc.h
+ N:	zynq
+ N:	xilinx
+diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
+index 729776086879..a267a15a9685 100644
+--- a/drivers/pwm/Kconfig
++++ b/drivers/pwm/Kconfig
+@@ -196,6 +196,19 @@ config PWM_BRCMSTB
+ 	  To compile this driver as a module, choose M Here: the module
+ 	  will be called pwm-brcmstb.c.
  
- #include <linux/clk.h>
--#include <linux/interrupt.h>
- #include <linux/clockchips.h>
- #include <linux/clocksource.h>
--#include <linux/of_address.h>
-+#include <linux/interrupt.h>
-+#include <linux/module.h>
- #include <linux/of_irq.h>
-+#include <linux/of_platform.h>
- #include <linux/platform_device.h>
--#include <linux/slab.h>
-+#include <linux/property.h>
- #include <linux/sched_clock.h>
--#include <linux/module.h>
--#include <linux/of_platform.h>
-+#include <linux/slab.h>
- #include <linux/timer-cadence-ttc.h>
- 
- /*
-@@ -463,38 +463,46 @@ static int ttc_setup_clockevent(struct clk *clk,
- 	return err;
- }
- 
-+static int ttc_init_common(struct platform_device *pdev,
-+			   void __iomem **base, u32 *timer_width)
-+{
-+	*base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(*base))
-+		return PTR_ERR(*base);
++config PWM_CADENCE
++	tristate "Cadence TTC PWM support"
++	depends on CADENCE_TTC_TIMER
++	help
++	  PWM framework driver for the Cadence TTC IP found on Xilinx
++	  Zynq/ZynqMP/Versal SoCs. Binds to auxiliary-bus devices
++	  created by the TTC clocksource driver when a TTC node
++	  contains the #pwm-cells property. Each TTC provides up to
++	  3 PWM channels.
 +
-+	*timer_width = TTC_DEFAULT_TIMER_WIDTH;
-+	device_property_read_u32(&pdev->dev, "timer-width", timer_width);
++	  To compile this driver as a module, choose M here: the
++	  module will be called pwm-cadence.
++
+ config PWM_CLK
+ 	tristate "Clock based PWM support"
+ 	depends on HAVE_CLK || COMPILE_TEST
+diff --git a/drivers/pwm/Makefile b/drivers/pwm/Makefile
+index 5630a521a7cf..f116b9629eee 100644
+--- a/drivers/pwm/Makefile
++++ b/drivers/pwm/Makefile
+@@ -14,6 +14,7 @@ obj-$(CONFIG_PWM_BCM_IPROC)	+= pwm-bcm-iproc.o
+ obj-$(CONFIG_PWM_BCM_KONA)	+= pwm-bcm-kona.o
+ obj-$(CONFIG_PWM_BERLIN)	+= pwm-berlin.o
+ obj-$(CONFIG_PWM_BRCMSTB)	+= pwm-brcmstb.o
++obj-$(CONFIG_PWM_CADENCE)	+= pwm-cadence.o
+ obj-$(CONFIG_PWM_CLK)		+= pwm-clk.o
+ obj-$(CONFIG_PWM_CLPS711X)	+= pwm-clps711x.o
+ obj-$(CONFIG_PWM_CRC)		+= pwm-crc.o
+diff --git a/drivers/pwm/pwm-cadence.c b/drivers/pwm/pwm-cadence.c
+new file mode 100644
+index 000000000000..7889bc79df90
+--- /dev/null
++++ b/drivers/pwm/pwm-cadence.c
+@@ -0,0 +1,308 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * Cadence TTC PWM driver
++ *
++ * Configures Cadence Triple Timer Counter channels as PWM outputs.
++ * Binds to auxiliary-bus devices created by the TTC clocksource driver.
++ *
++ * Limitations:
++ * - When PWM is stopped, timer counter gets stopped immediately. This
++ *   doesn't allow the current PWM period to complete and stops abruptly.
++ * - The output may remain at its last level when PWM is disabled.
++ * - When user requests a change in any parameter of PWM (period/duty cycle/
++ *   polarity) while PWM is in enabled state:
++ *	- PWM is stopped abruptly.
++ *	- Requested parameter is changed.
++ *	- Fresh PWM cycle is started.
++ * - The rising edge can occur only at the beginning of a period or at
++ *   period - duty. Unsupported duty offsets are rounded down.
++ *
++ * Copyright (C) 2026, Advanced Micro Devices, Inc.
++ */
++
++#include <linux/auxiliary_bus.h>
++#include <linux/bitfield.h>
++#include <linux/bitops.h>
++#include <linux/clk.h>
++#include <linux/math64.h>
++#include <linux/minmax.h>
++#include <linux/module.h>
++#include <linux/pwm.h>
++#include <linux/timer-cadence-ttc.h>
++
++struct cdns_ttc_pwm {
++	const struct ttc_shared_data	*sd;
++	u32				max_count;
++};
++
++/*
++ * Hardware representation of a TTC PWM waveform, shared by the
++ * four waveform callbacks.
++ */
++struct cdns_ttc_pwm_wfhw {
++	u32	interval;	/* Period in counter ticks */
++	u32	match;		/* Waveform transition point in ticks */
++	u32	psv;		/* Clock divider: 2^(psv + 1) */
++	bool	use_prescaler;
++	bool	enabled;
++	bool	inverted;	/* WAVE_POL is cleared */
++};
++
++static inline struct cdns_ttc_pwm *to_cdns_ttc_pwm(struct pwm_chip *chip)
++{
++	return pwmchip_get_drvdata(chip);
++}
++
++static int cdns_ttc_pwm_round_waveform_tohw(struct pwm_chip *chip,
++					    struct pwm_device *pwm,
++					    const struct pwm_waveform *wf,
++					    void *_wfhw)
++{
++	struct cdns_ttc_pwm *priv = to_cdns_ttc_pwm(chip);
++	u64 period_cycles, duty_cycles, offset_cycles;
++	struct cdns_ttc_pwm_wfhw *wfhw = _wfhw;
++	unsigned long rate = priv->sd->rate;
++	unsigned int shift;
++
++	*wfhw = (struct cdns_ttc_pwm_wfhw){ };
++
++	if (!wf->period_length_ns)
++		return 0;
++
++	wfhw->enabled = true;
++
++	period_cycles = mul_u64_u64_div_u64(wf->period_length_ns, rate,
++					    NSEC_PER_SEC);
++	if (!period_cycles) {
++		/* Requested period is shorter than one tick, round up. */
++		wfhw->interval = 1;
++		return 1;
++	}
++
++	/*
++	 * Use the smallest prescaler that makes the period fit into the
++	 * counter. This gives the longest period not exceeding the request
++	 * and the finest duty resolution.
++	 */
++	shift = min_t(unsigned int,
++		      fls64(period_cycles >> priv->sd->timer_width),
++		      TTC_CLK_CNTRL_PSV_MAX + 1);
++	if (shift) {
++		wfhw->use_prescaler = true;
++		wfhw->psv = shift - 1;
++	}
++
++	wfhw->interval = min_t(u64, period_cycles >> shift, priv->max_count);
++
++	duty_cycles = mul_u64_u64_div_u64(wf->duty_length_ns, rate,
++					  NSEC_PER_SEC) >> shift;
++	duty_cycles = min_t(u64, duty_cycles, wfhw->interval);
++
++	offset_cycles = mul_u64_u64_div_u64(wf->duty_offset_ns, rate,
++					    NSEC_PER_SEC) >> shift;
++
++	/*
++	 * The rising edge occurs at the start of the period (WAVE_POL set)
++	 * or at interval - duty_cycles (WAVE_POL cleared). Select the latter
++	 * only if it does not exceed the requested offset.
++	 *
++	 * Use match = 0 for constant outputs to avoid a one-tick pulse
++	 * at the period boundary.
++	 */
++	if (duty_cycles && offset_cycles >= wfhw->interval - duty_cycles) {
++		wfhw->inverted = true;
++		wfhw->match = wfhw->interval - duty_cycles;
++	} else {
++		wfhw->match = duty_cycles;
++	}
 +
 +	return 0;
 +}
 +
- static int ttc_timer_probe(struct platform_device *pdev)
- {
--	unsigned int irq;
-+	struct device_node *timer = pdev->dev.of_node;
- 	void __iomem *timer_baseaddr;
- 	struct clk *clk_cs, *clk_ce;
- 	static int initialized;
-+	unsigned int irq;
-+	u32 timer_width;
- 	int clksel, ret;
--	u32 timer_width = 16;
--	struct device_node *timer = pdev->dev.of_node;
- 
- 	if (initialized)
- 		return 0;
- 
-+	ret = ttc_init_common(pdev, &timer_baseaddr, &timer_width);
-+	if (ret)
-+		return dev_err_probe(&pdev->dev, ret,
-+				     "failed to map timer registers\n");
++static int cdns_ttc_pwm_round_waveform_fromhw(struct pwm_chip *chip,
++					      struct pwm_device *pwm,
++					      const void *_wfhw,
++					      struct pwm_waveform *wf)
++{
++	struct cdns_ttc_pwm *priv = to_cdns_ttc_pwm(chip);
++	const struct cdns_ttc_pwm_wfhw *wfhw = _wfhw;
++	unsigned long rate = priv->sd->rate;
++	u64 period_ticks, match_ticks;
++	unsigned int shift;
 +
- 	/*
--	 * Get the 1st Triple Timer Counter (TTC) block from the device tree
--	 * and use it. Note that the event timer uses the interrupt and it's the
--	 * 2nd TTC hence the irq_of_parse_and_map(,1)
-+	 * The clockevent uses the second TTC channel's interrupt.
- 	 */
--	timer_baseaddr = devm_of_iomap(&pdev->dev, timer, 0, NULL);
--	if (IS_ERR(timer_baseaddr)) {
--		pr_err("ERROR: invalid timer base address\n");
--		return PTR_ERR(timer_baseaddr);
--	}
--
- 	irq = irq_of_parse_and_map(timer, 1);
- 	if (irq <= 0) {
- 		pr_err("ERROR: invalid interrupt number\n");
- 		return -EINVAL;
- 	}
- 
--	of_property_read_u32(timer, "timer-width", &timer_width);
--
- 	clksel = readl_relaxed(timer_baseaddr + TTC_CLK_CNTRL_OFFSET);
- 	clksel = !!(clksel & TTC_CLK_CNTRL_CSRC_MASK);
- 	clk_cs = of_clk_get(timer, clksel);
-@@ -503,7 +511,8 @@ static int ttc_timer_probe(struct platform_device *pdev)
- 		return PTR_ERR(clk_cs);
- 	}
- 
--	clksel = readl_relaxed(timer_baseaddr + 4 + TTC_CLK_CNTRL_OFFSET);
-+	clksel = readl_relaxed(timer_baseaddr + TTC_CH_OFFSET +
-+			       TTC_CLK_CNTRL_OFFSET);
- 	clksel = !!(clksel & TTC_CLK_CNTRL_CSRC_MASK);
- 	clk_ce = of_clk_get(timer, clksel);
- 	if (IS_ERR(clk_ce)) {
-@@ -516,7 +525,7 @@ static int ttc_timer_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto put_clk_ce;
- 
--	ret = ttc_setup_clockevent(clk_ce, timer_baseaddr + 4, irq);
-+	ret = ttc_setup_clockevent(clk_ce, timer_baseaddr + TTC_CH_OFFSET, irq);
- 	if (ret)
- 		goto put_clk_ce;
- 
++	*wf = (struct pwm_waveform){ };
++
++	if (!wfhw->enabled)
++		return 0;
++
++	shift = wfhw->use_prescaler ? wfhw->psv + 1 : 0;
++	period_ticks = (u64)wfhw->interval << shift;
++	match_ticks = (u64)wfhw->match << shift;
++
++	/*
++	 * Round up, so that passing the result to .round_waveform_tohw()
++	 * yields the same register values again.
++	 */
++	wf->period_length_ns = mul_u64_u64_div_u64_roundup(period_ticks,
++							   NSEC_PER_SEC, rate);
++
++	if (wfhw->inverted) {
++		wf->duty_length_ns =
++			mul_u64_u64_div_u64_roundup(period_ticks - match_ticks,
++						    NSEC_PER_SEC, rate);
++
++		/* A constant low output has no rising edge. */
++		if (wfhw->match < wfhw->interval)
++			wf->duty_offset_ns =
++				mul_u64_u64_div_u64_roundup(match_ticks,
++							    NSEC_PER_SEC, rate);
++	} else {
++		wf->duty_length_ns = mul_u64_u64_div_u64_roundup(match_ticks,
++								 NSEC_PER_SEC,
++								 rate);
++	}
++
++	return 0;
++}
++
++static int cdns_ttc_pwm_read_waveform(struct pwm_chip *chip,
++				      struct pwm_device *pwm,
++				      void *_wfhw)
++{
++	struct cdns_ttc_pwm *priv = to_cdns_ttc_pwm(chip);
++	struct cdns_ttc_pwm_wfhw *wfhw = _wfhw;
++	unsigned int hwpwm = pwm->hwpwm;
++	u32 ctrl, clk_ctrl;
++
++	*wfhw = (struct cdns_ttc_pwm_wfhw){ };
++
++	ctrl = ttc_ch_readl(priv->sd, hwpwm, TTC_CNT_CNTRL_OFFSET);
++
++	if (ctrl & (TTC_CNT_CNTRL_DISABLE_MASK | TTC_CNT_CNTRL_WAVE_EN))
++		return 0;
++
++	wfhw->enabled = true;
++	wfhw->inverted = !(ctrl & TTC_CNT_CNTRL_WAVE_POL);
++
++	clk_ctrl = ttc_ch_readl(priv->sd, hwpwm, TTC_CLK_CNTRL_OFFSET);
++	if (clk_ctrl & TTC_CLK_CNTRL_PS_EN) {
++		wfhw->use_prescaler = true;
++		wfhw->psv = FIELD_GET(TTC_CLK_CNTRL_PSV_MASK, clk_ctrl);
++	}
++
++	wfhw->interval = ttc_ch_readl(priv->sd, hwpwm, TTC_INTR_VAL_OFFSET);
++	wfhw->match = ttc_ch_readl(priv->sd, hwpwm, TTC_MATCH_CNT_VAL_OFFSET);
++
++	/* A match value beyond the interval is never reached. */
++	if (wfhw->match > wfhw->interval)
++		wfhw->match = wfhw->interval;
++
++	return 0;
++}
++
++static int cdns_ttc_pwm_write_waveform(struct pwm_chip *chip,
++				       struct pwm_device *pwm,
++				       const void *_wfhw)
++{
++	struct cdns_ttc_pwm *priv = to_cdns_ttc_pwm(chip);
++	const struct cdns_ttc_pwm_wfhw *wfhw = _wfhw;
++	unsigned int hwpwm = pwm->hwpwm;
++	u32 ctrl;
++
++	/* Disable the channel before reconfiguring */
++	ctrl = ttc_ch_readl(priv->sd, hwpwm, TTC_CNT_CNTRL_OFFSET);
++	ctrl |= TTC_CNT_CNTRL_DISABLE_MASK;
++	ttc_ch_writel(priv->sd, hwpwm, TTC_CNT_CNTRL_OFFSET, ctrl);
++
++	if (!wfhw->enabled)
++		return 0;
++
++	/* Set polarity */
++	if (wfhw->inverted)
++		ctrl &= ~TTC_CNT_CNTRL_WAVE_POL;
++	else
++		ctrl |= TTC_CNT_CNTRL_WAVE_POL;
++	ttc_ch_writel(priv->sd, hwpwm, TTC_CNT_CNTRL_OFFSET, ctrl);
++
++	/* Program interval and match registers */
++	ttc_ch_writel(priv->sd, hwpwm, TTC_INTR_VAL_OFFSET, wfhw->interval);
++	ttc_ch_writel(priv->sd, hwpwm, TTC_MATCH_CNT_VAL_OFFSET, wfhw->match);
++
++	/* Configure prescaler */
++	ctrl = ttc_ch_readl(priv->sd, hwpwm, TTC_CLK_CNTRL_OFFSET);
++	if (wfhw->use_prescaler) {
++		ctrl &= ~TTC_CLK_CNTRL_PSV_MASK;
++		ctrl |= FIELD_PREP(TTC_CLK_CNTRL_PSV_MASK, wfhw->psv);
++		ctrl |= TTC_CLK_CNTRL_PS_EN;
++	} else {
++		ctrl &= ~TTC_CLK_CNTRL_PS_EN;
++	}
++	ttc_ch_writel(priv->sd, hwpwm, TTC_CLK_CNTRL_OFFSET, ctrl);
++
++	ctrl = ttc_ch_readl(priv->sd, hwpwm, TTC_CNT_CNTRL_OFFSET);
++	ctrl |= TTC_CNT_CNTRL_INT | TTC_CNT_CNTRL_MATCH | TTC_CNT_CNTRL_RST;
++	ctrl &= ~(TTC_CNT_CNTRL_DISABLE_MASK | TTC_CNT_CNTRL_WAVE_EN);
++	ttc_ch_writel(priv->sd, hwpwm, TTC_CNT_CNTRL_OFFSET, ctrl);
++
++	return 0;
++}
++
++static const struct pwm_ops cdns_ttc_pwm_ops = {
++	.sizeof_wfhw = sizeof(struct cdns_ttc_pwm_wfhw),
++	.round_waveform_tohw = cdns_ttc_pwm_round_waveform_tohw,
++	.round_waveform_fromhw = cdns_ttc_pwm_round_waveform_fromhw,
++	.read_waveform = cdns_ttc_pwm_read_waveform,
++	.write_waveform = cdns_ttc_pwm_write_waveform,
++};
++
++static int cdns_ttc_pwm_probe(struct auxiliary_device *auxdev,
++			      const struct auxiliary_device_id *id)
++{
++	const struct ttc_shared_data *sd = dev_get_platdata(&auxdev->dev);
++	struct device *dev = &auxdev->dev;
++	struct cdns_ttc_pwm *priv;
++	struct pwm_chip *chip;
++	int ret;
++
++	if (!sd)
++		return -EINVAL;
++
++	chip = devm_pwmchip_alloc(dev, TTC_NUM_CHANNELS, sizeof(*priv));
++	if (IS_ERR(chip))
++		return PTR_ERR(chip);
++
++	priv = to_cdns_ttc_pwm(chip);
++	priv->sd = sd;
++	priv->max_count = BIT_ULL(sd->timer_width) - 1;
++
++	ret = devm_clk_rate_exclusive_get(dev, sd->clk);
++	if (ret)
++		return dev_err_probe(dev, ret,
++				     "failed to lock clock rate\n");
++
++	chip->ops = &cdns_ttc_pwm_ops;
++
++	ret = devm_pwmchip_add(dev, chip);
++	if (ret)
++		return dev_err_probe(dev, ret, "could not register PWM chip\n");
++
++	return 0;
++}
++
++static const struct auxiliary_device_id cdns_ttc_pwm_id_table[] = {
++	{ .name = "timer_cadence_ttc.pwm" },
++	{},
++};
++MODULE_DEVICE_TABLE(auxiliary, cdns_ttc_pwm_id_table);
++
++static struct auxiliary_driver cdns_ttc_pwm_driver = {
++	.name     = "cdns_ttc_pwm",
++	.probe    = cdns_ttc_pwm_probe,
++	.id_table = cdns_ttc_pwm_id_table,
++};
++module_auxiliary_driver(cdns_ttc_pwm_driver);
++
++MODULE_AUTHOR("Mubin Sayyed <mubin.sayyed@amd.com>");
++MODULE_AUTHOR("Meher Thanmaiee <meherthanmaiee.vanukuri@amd.com>");
++MODULE_DESCRIPTION("Cadence TTC PWM driver");
++MODULE_LICENSE("GPL");
 diff --git a/include/linux/timer-cadence-ttc.h b/include/linux/timer-cadence-ttc.h
-index 4f2b85e0ff78..37ac775d6d50 100644
+index 37ac775d6d50..05b7edd88626 100644
 --- a/include/linux/timer-cadence-ttc.h
 +++ b/include/linux/timer-cadence-ttc.h
-@@ -11,6 +11,11 @@
+@@ -10,24 +10,64 @@
+ #define _LINUX_TIMER_CADENCE_TTC_H
  
  #include <linux/bits.h>
- 
-+#define TTC_DEFAULT_TIMER_WIDTH		16
++#include <linux/io.h>
++#include <linux/types.h>
 +
-+/* Per-channel register offset stride */
-+#define TTC_CH_OFFSET			0x04
++struct clk;
+ 
+ #define TTC_DEFAULT_TIMER_WIDTH		16
+ 
+ /* Per-channel register offset stride */
+ #define TTC_CH_OFFSET			0x04
+ 
++#define TTC_NUM_CHANNELS		3
 +
  /* Timer Register Offset Definitions of Timer 1 */
  #define TTC_CLK_CNTRL_OFFSET		0x00 /* Clock Control Reg, RW */
  #define TTC_CNT_CNTRL_OFFSET		0x0C /* Counter Control Reg, RW */
+ #define TTC_COUNT_VAL_OFFSET		0x18 /* Counter Value Reg, RO */
+ #define TTC_INTR_VAL_OFFSET		0x24 /* Interval Count Reg, RW */
++#define TTC_MATCH_CNT_VAL_OFFSET	0x30 /* Match 1 Count Reg, RW */
+ #define TTC_ISR_OFFSET			0x54 /* Interrupt Status Reg, RO */
+ #define TTC_IER_OFFSET			0x60 /* Interrupt Enable Reg, RW */
+ 
+ #define TTC_CNT_CNTRL_DISABLE_MASK	BIT(0)
++#define TTC_CNT_CNTRL_INT		BIT(1)
++#define TTC_CNT_CNTRL_MATCH		BIT(3)
++#define TTC_CNT_CNTRL_RST		BIT(4)
++#define TTC_CNT_CNTRL_WAVE_EN		BIT(5)
++#define TTC_CNT_CNTRL_WAVE_POL		BIT(6)
+ 
++#define TTC_CLK_CNTRL_PS_EN		BIT(0)
+ #define TTC_CLK_CNTRL_CSRC_MASK		BIT(5) /* clock source */
+ #define TTC_CLK_CNTRL_PSV_MASK		GENMASK(4, 1)
+ #define TTC_CLK_CNTRL_PSV_SHIFT		1
++#define TTC_CLK_CNTRL_PSV_MAX		15 /* 4-bit prescaler field */
++
++/**
++ * struct ttc_shared_data - Data passed from parent to auxiliary device
++ * @base:		MMIO base address
++ * @clk:		Input clock
++ * @rate:		Input clock rate in Hz
++ * @timer_width:	Counter width in bits (16 or 32)
++ */
++struct ttc_shared_data {
++	void __iomem		*base;
++	struct clk		*clk;
++	unsigned long		rate;
++	u32			timer_width;
++};
++
++static inline u32 ttc_ch_readl(const struct ttc_shared_data *sd,
++			       unsigned int ch, u32 reg)
++{
++	return readl_relaxed(sd->base + reg + TTC_CH_OFFSET * ch);
++}
++
++static inline void ttc_ch_writel(const struct ttc_shared_data *sd,
++				 unsigned int ch, u32 reg, u32 val)
++{
++	writel_relaxed(val, sd->base + reg + TTC_CH_OFFSET * ch);
++}
+ 
+ #endif /* _LINUX_TIMER_CADENCE_TTC_H */
 
 -- 
 2.34.1
