@@ -2,87 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91961606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 09:26:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338D1606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 09:31:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IDOc2efU;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdMQqhbJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OsnQZIRo;
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=NBFZf1YO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Subject:Cc:To:From:
-	Message-ID:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qakV9BziegF8FYIZVeIaE9QOEeKqVaGZR46OWo3taVE=; b=IDOc2efU0byPmSoorcNJsq6nvW
-	2vezRFRmHkxbJDUOtTxaezTo2XjXar2mfq7NtGs6Dh3+IQ701CQdo0VGbi6DurwHe0LwrRN1yhqtq
-	nwrVAFTqm4C22YhAtbjd2N2QrfyVxARzNZ5Xvj3MwPzS6qEKT3XICQaCqgyaUgPg0qrK22jqUrXkJ
-	vMze5+h2/EXDAxkaFtUlzPgcgh3oIi/zpVg2kZFhGbI+AhgjTNLP/5a3V1LNuqthmrrdQfG4oFf/G
-	shXBM8xfvtuA155bUr6LHBvtWNoBxiPWHMPrxEg04e8qHRMcx6zxoD9Eo7Ss2HPFH2VqSzJHDkRX4
-	M9v03rBQ==;
+	bh=ykz7t/9cRHyuRyLxYoliIsrxq4uui0cLYCHMRtWcNhM=; b=OsnQZIRooSpCabAPzKuMKWhXie
+	clGk37tqXfDEAUCwNpbMxDAOQM87c5C660fub3P0RVS13MM6k/rt6FMKylw4myx8tLb7mTAow58bD
+	aYdLP3eNJHTLyg59Z/Lk8DmaR9PJGX7X1ETjLljVeHsAfvp25+aSuVdVL2OEBJCuNKnTmxN3KkSCs
+	Zqs1YK1yMXYdNajP3cugjpSvz3fYFMKFDHU0lEjmW9wRdLIu9Yu5J63ipToexEXMzWwJU5Iajjhte
+	lRN5xssF2fdildvErZIBfZg33TE3dyEMEV575AAw6XvgCSCpD7H23eWkEAZbjWj8ZV12+KL75LfXG
+	7TQP+fXg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbDvu-0000000BMsB-2Fyg;
-	Wed, 09 Dec 2026 09:25:54 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbE0B-0000000BOMk-1X59;
+	Wed, 09 Dec 2026 09:30:19 +0000
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbDvt-0000000BMr1-16eY
+	id 1xbDzc-0000000BOEy-3mBC
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 09:25:53 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B0ED0620D7;
-	Wed,  9 Dec 2026 09:25:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 666A21F00A10;
-	Wed,  9 Dec 2026 09:25:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796808352;
-	bh=qakV9BziegF8FYIZVeIaE9QOEeKqVaGZR46OWo3taVE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=UdMQqhbJunwyzZhnMP7Fk30DKAmngCKek7arQ5hOXVvF/6BXqWYfBsLDRNPhWD7P7
-	 3zGBWPRcE0wlNcZ7ViKN2omM6n4rrZevUns5izzh36YOJi2bJ4462UILrWVO+Ua6Nv
-	 k9v7JEL6egcUBb2j+Bl3qtIUSomgayfWn/7H9DNYuFkvf3GXkgSrJ42s/AJjHMciXC
-	 9iWvQybhhUlqsbx/S/zBR5tLH6GZFQSCkVXrWM8tgmYyul+C3vaBndRwRB2q+quu4n
-	 Q0/vPvAAFL6xbAzw9oyNit9k3mvXBP2Plx6BFXfFDUmneiCF+X1mwMDFCE8P9+hBeD
-	 Tctznnk4o2ozQ==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xbDvp-000000091rR-3tJT;
-	Wed, 09 Dec 2026 09:25:50 +0000
-Date: Wed, 09 Dec 2026 09:25:49 +0000
-Message-ID: <864icmx0te.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: sesame_h@qq.com
-Cc: Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	James Morse <james.morse@arm.com>,
-	Ben Horgan <ben.horgan@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	Minhang Zhang <zhangminhang@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 0/3] KVM: arm64: Fix RAS trapping, DISR state and MTE_frac validation
-In-Reply-To: <20261209-kvmarm-resend-v2-20261208-v3-0-ff55f7fc1709@qq.com>
-References: <20261209-kvmarm-resend-v2-20261208-v3-0-ff55f7fc1709@qq.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	Wed, 09 Dec 2026 09:30:17 +0000
+Received: from localhost (unknown [IPv6:2a0a:edc0:0:701:f9a:93b4:6dbd:54b1])
+	(Authenticated sender: fdi@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 97C7020025B;
+	Wed, 09 Dec 2026 10:29:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796808582;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ykz7t/9cRHyuRyLxYoliIsrxq4uui0cLYCHMRtWcNhM=;
+	b=NBFZf1YOdy2xgFRdQSJ+lJ3CFkCYca1/emE90mQwJn57IPGEtfB7ZjMvZXpE2wAmokQAgp
+	Ja1p49NPAUatBOl250ZUKy2rrnqL9d+4bBLOXH3EdYiTHaOcr0Bh3coJ/jgj8UvQ8piEWS
+	6BboQepCZDaPENsiJkcbVXPpRDl6BnIweU1rhNIQfjzsKoJOdp8WlDzhMjgJrVlGpFq3VQ
+	cIg2t3VF3l3Q8lQ9WOw0DC5awTpJjd+w+epmVG2UUEVVpxgs6VmZcv3HRAPPEZmwJR1qwD
+	6wsradW9RZLBDbw+4bObBigVqSoq3FFikTki+71XsgkrZl/CWIxWq6uigvG2dQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796808582;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ykz7t/9cRHyuRyLxYoliIsrxq4uui0cLYCHMRtWcNhM=;
+	b=Q2MVPgRZTKviYs0PlKB/EpiF0hRLdOrPGjBjKpat3J1tsyf7/3c2+RPABRD09IvERT2Syf
+	noMNYeL7PXo/vUMIrP/vFq9RWOes6chk+Qc3hqEOZNrJ6MYGLANRJsIROfOL5d5+KV7Ctf
+	mcB6Xs1TMzDU4CbLsI992lSAsZRQsDHk/NxFRZ5V8dKYthfGQ4jTG+pDuoBD+VTTPR7qb0
+	5P4bXGpirGa9WkF3nVn8UEhAeAuXlAMiBvbmVvpZfhe4oyJFs0gpoJ6qxXTmZnA0qlBTfS
+	pXfbPxdFprnnIY9NhhekK/vLfE7MJ2dmJ0YiCCJP56I729NKpOje4NAG2QemXA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=fdi@pengutronix.de smtp.mailfrom=f.diener@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796808582; a=rsa-sha256;
+	cv=none;
+	b=La/zADmcXZWy2fkD0DMUDeEhr3b2u38eP27ryHuECOaPecjkIwyl/SNg7CRFLvL7vbzQiz
+	GZ3oLIDTpAZOj23hTf4Z7VVBbFDBXCQnKlJVoyfuVOwEBcgFSBe7ImKTWBmUjU/5wiDtTQ
+	obf927NLt0AIC289QlDHKKTBzhquMZPMAQYoxqPhsk6W7lbK0kyD5NKxLAFXvmfzNJyWsw
+	eJQFxCOkom/+x6SwzzK4eiPgg2m/qj4/vdj67D0FYrqYWdUhWT7l3bz9e7qGftgkyyTQWu
+	q3A+n1SylHca1OZjpxjUX1XwA5BIDtg7AZTKozNeIwCgA4Wul4/yg/l31WEQfQ==
+From: Freimut Diener <f.diener@pengutronix.de>
+To: Francesco Valla <francesco@valla.it>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, Sascha
+ Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team
+ <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, Shawn Guo
+ <shawnguo@kernel.org>, Francesco Valla <francesco@valla.it>,
+ devicetree@vger.kernel.org, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Marco
+ Felsch <m.felsch@pengutronix.de>
+Subject: Re: [PATCH v3 1/3] arm64: dts: freescale: imx93-11x11-frdm-common:
+ Enable I2C level shifter
+In-Reply-To: <179675526494.223001.11882690463236409236.b4-review@b4>
+References: <20261208-imx93-frdm-fixes-v3-0-5e42fe477166@pengutronix.de>
+ <20261208-imx93-frdm-fixes-v3-1-5e42fe477166@pengutronix.de>
+ <179675526494.223001.11882690463236409236.b4-review@b4>
+Date: Wed, 09 Dec 2026 10:29:42 +0100
+Message-ID: <877bhipzsp.fsf@theta.mail-host-address-is-not-set>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: sesame_h@qq.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, james.morse@arm.com, ben.horgan@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, zhangminhang@kylinos.cn, stable@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_013015_097931_AE33035B 
+X-CRM114-Status: UNSURE (   8.34  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,93 +101,32 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 09 Dec 2026 06:10:15 +0000,
-Minhang Zhang via B4 Relay <devnull+sesame_h.qq.com@kernel.org> wrote:
->=20
-> v3 reworks the host RAS check in patch 2 following review of the resent
-> v2. The code changes are limited to patch 2. The cover still starts a
-> new thread and each patch replies to this cover.
->=20
-> Previous v2:
-> https://lore.kernel.org/kvmarm/tencent_1EE9D143682071CF561664BC2FB95E0DFA=
-08@qq.com/
->=20
-> This series fixes RAS trapping, virtual deferred SError state switching,
-> and MTE_frac validation in arm64 KVM.
->=20
-> Patch 1 traps RAS error record accesses whenever the host's sanitised
-> ID registers report RAS, even with CONFIG_ARM64_RAS_EXTN disabled. Both
-> host and protected-mode hyp HCR initialisation are covered.
->=20
-> Patch 2 is a separate fix requested by Fuad Tabba. It saves and restores
-> VDISR_EL2 based on host RAS support, rather than the configuration-gated
-> ARM64_HAS_RAS_EXTN capability. With HCR_EL2.AMO set, guest DISR_EL1 uses
-> VDISR_EL2, so leaving it unswitched can expose syndrome state between
-> vCPUs scheduled on the same PE, including vCPUs belonging to different VM=
-s.
->=20
-> Patch 3 only applies the MTE_frac compatibility rewrite when KVM's
-> sanitised MTE field reports MTE2. It retains Fuad's Reviewed-by.
->=20
-> The fixes address separate paths. Patch 3 is independent of the RAS fixes
-> and can be picked independently. Patch 2 does not depend on a source
-> change introduced by patch 1.
+Francesco Valla <francesco@valla.it> writes:
 
-Frankly, when it comes to RAS, this series goes the wrong way.
-FEAT_RAS is mandatory from ARMv8.2, and that covers most of the useful
-HW out there (yes, I do have museum pieces as well, but still...).
+>> Without the PMIC's I2C level translator enabled, probing the GPIO
+>> expander fails with input/output error:
+>> 
+>>        pca953x 0-0020: failed writing register: -5
+>>        pca953x 0-0020: probe with driver pca953x failed with error -5
+>>
+>
+> I assume you are booting using Barebox? I did not see this with U-Boot,
+> but there the board setup code manually enables the level shifter.
 
-I'd rather have something like the hack below.
+Yes, indeed, I encountered this when booting from unpatched barebox.
 
-	M.
+While including this in the respective barebox devicetree makes the
+error go away, I did not submit a separate patch to barebox, as this
+change will arrive there through the linux devicetree sync once this is
+merged.
 
-=46rom 942e5c9ae2258497bef978ecd6ebee631cbb182b Mon Sep 17 00:00:00 2001
-From: Marc Zyngier <maz@kernel.org>
-Date: Wed, 9 Dec 2026 09:13:03 +0000
-Subject: [PATCH] KVM: arm64: Mandate CONFIG_ARM64_RAS_EXTN for KVM support
-
-When running on HW that supports FEAT_RAS without in-kernel support for
-it, we end-up in the weird situation where some registers need to be
-trapped because the guest cannot be shown any of the FEAT_RAS registers,
-but the kernel doesn't know how to do that since CONFIG_ARM64_RAS_EXTN
-is not selected. Bad emulation and side channels follow.
-
-Rather than going after each and every register and complicate the code
-to deal with this nonsense, mandate CONFIG_ARM64_RAS_EXTN when KVM is
-enabled. Snowflakes that can't stomach the added kernel code can disable
-KVM altogether, and I get some peace of mind.
-
-Reported-by: Minhang Zhang <zhangminhang@kylinos.cn>
-Signed-off-by: Marc Zyngier <maz@kernel.org>
-Cc: stable@vger.kernel.org
----
- arch/arm64/kvm/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/arch/arm64/kvm/Kconfig b/arch/arm64/kvm/Kconfig
-index cecea0820e523..ed574d42700d7 100644
---- a/arch/arm64/kvm/Kconfig
-+++ b/arch/arm64/kvm/Kconfig
-@@ -34,6 +34,7 @@ menuconfig KVM
- 	select GUEST_PERF_EVENTS if PERF_EVENTS
- 	select KVM_GUEST_MEMFD
- 	select KVM_GENERIC_PRE_FAULT_MEMORY
-+	select ARM64_RAS_EXTN
- 	help
- 	  Support hosting virtualized guest machines.
-=20
---=20
-2.47.3
-
-
---=20
-Without deviation from the norm, progress is not possible.
+Best,
+Freimut
 
