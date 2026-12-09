@@ -2,60 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8597360A3825
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 16:41:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B6660A260F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 16:41:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AwOP3hLZ;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=b/Vf2//r
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TWI8ni2G;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=b2ihGthm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=oGX6TBnVRlB+SwHR1/XHPSWGtkj7XhYhmYbNC1DRlqA=; b=AwOP3hLZG59Dtr1qu+NI0+j6lX
-	7lDaazB0hpXW46FBmb5WFvhTyD6p2A5YQFM81Dq2Ny8HhQAk/z4sw9+2426CBXFuHrn3rszX/Wt6J
-	5QAgd4qA7LcvqMQWWiEaT0Irw2FgQlYX6OD/WCOQQtiGZFJ7caOJNkFc9MxxnxAotMwT/rK4Jghl+
-	WC+klRCvyiiaTXJ3Pw9X0yHG9/vcwQYDpwmic9hA1dC2hbYRAbVVcX8Bh0+jDlabC3N3gG++FgF/m
-	Zb0gPH8TvXgDSGIJ0M4kfQJdC1MgEjmdyjTIrNOU2Uy1a02NITg/zH7yQil1WmJHDswUGtonSSo85
-	tva4BNFA==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=nu1VueI99HRRsC4Jga/Ejs4CfGlHu4GeOHejZczlp1Q=; b=TWI8ni2GCIDLKU
+	9KFyIbUDFaOykepbk0lk2tRG2SF+45gjanie+3eLY6ie1Lq77oqK6r1uf7h3yODLQtxqEKKcXdA/V
+	ZZoKxvEfs6cLXk98ZWo58l1TpOBRbIYZ5LbyXAloQC7gomUBX4Tx6EH90WlavKq6LHP18p5A1ql7N
+	zIo8+HC049NVdLkthJ/YWLomOiKaIpxv9HF2uyA5vgubO67as4rUCU5nxwtGInQ1yJOHwuTXRVZLO
+	xY/anz6Ka9fpAoWye9mWvzdKOZopbWqGupDEMOT5557kyuNoao1EB/A9apI5BjhGHlEM3X8wBB9tg
+	mBVBKnfGLITgKI8oNO7Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKjK-0000000Cfak-2L70;
-	Wed, 09 Dec 2026 16:41:22 +0000
+	id 1xbKjS-0000000Cfgq-3oZp;
+	Wed, 09 Dec 2026 16:41:30 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKjH-0000000CfZQ-0484
+	id 1xbKjJ-0000000CfaM-40sD
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 16:41:20 +0000
+	Wed, 09 Dec 2026 16:41:23 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7722A1476;
-	Wed,  9 Dec 2026 08:41:14 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 84A2A1476;
+	Wed,  9 Dec 2026 08:41:18 -0800 (PST)
 Received: from e133894.arm.com (e133894.arm.com [10.2.80.62])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5F4843F7B4;
-	Wed,  9 Dec 2026 08:41:15 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8DF193F7B4;
+	Wed,  9 Dec 2026 08:41:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796834477; bh=oAi78svLZKSM+lZpq5+RfTpHDQtdROsBZXdQroeBfLM=;
-	h=From:Subject:Date:To:Cc:From;
-	b=b/Vf2//rZdCWfU5pyUAenbsKYVqMARGcVauwHqfvm8jl//8Cm01y/vUu8H6PDMc2m
-	 wGd9ntxAHJhiRnKvt3Aefs6ujs9BVr98GUXqOmvHRQxO0sja9Kg9CzDbd2uL876eR/
-	 vkcclSOb9uKOKe+n+yqStsPmELnRSf4jeX7W0xnc=
+	t=1796834481; bh=uicKNQC0lTVTdd8/rShGU7Y4RmptIQPRal35fCKLgtc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=b2ihGthmW65Aop7HNiSK2KHpiTlHUDQ5T/EDbLW/OjdwzRMgnHRh4uBNT5TUk8sWB
+	 vZVMDm+x94DmZrfJGkxyhubkf+ykDB1OtzPjGTkTH5cfHN1T1FnxRp32W7TLnO7teZ
+	 +Iy0DZib5B3Dw/bUxMZx7FjtEIIOgyFz2eTG1kUk=
 From: Sascha Bischoff <sascha.bischoff@arm.com>
-Subject: [PATCH v5 00/13] irqchip/gic-v5: Fix misc IRS and ITS host driver
- issues
-Date: Wed, 09 Dec 2026 16:40:53 +0000
-Message-Id: <20261209-host_gicv5_fixes-v5-0-1adf97b363aa@arm.com>
+Date: Wed, 09 Dec 2026 16:40:55 +0000
+Subject: [PATCH v5 02/13] irqchip/gic-v5: Only set IRS DPS when 1ofN
+ routing is supported
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAJWEGWsC/33PTQrCMBAF4KtI1kYyk5+2rryHiKTpaCNoJalBK
- b27qW4qFJePme8NM7BIwVNk29XAAiUffXfLQa9XzLX2dibum5wZCjQAAnnbxf549i7p48k/KXI
- gIotVg2QVy+we6DPIan/45vioL+T6qWfaaH3su/D63Eww7f2pT8AFL5SsDRg0J6d3Nlw3rruyq
- TzhnKsFjpmTKmyDgqx05S+XMw7lApeZg3RQ6opKa+UvVzOOeoGrzIUyVX7AqaKZXR/H8Q3PQBM
- qfQEAAA==
-X-Change-ID: 20261102-host_gicv5_fixes-1eeea29d2ea4
+Message-Id: <20261209-host_gicv5_fixes-v5-2-1adf97b363aa@arm.com>
+References: <20261209-host_gicv5_fixes-v5-0-1adf97b363aa@arm.com>
+In-Reply-To: <20261209-host_gicv5_fixes-v5-0-1adf97b363aa@arm.com>
 To: Marc Zyngier <maz@kernel.org>, 
  Lorenzo Pieralisi <lpieralisi@kernel.org>, 
  Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
@@ -65,12 +60,11 @@ To: Marc Zyngier <maz@kernel.org>,
  "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  Fuad Tabba <fuad.tabba@linux.dev>, 
- Sascha Bischoff <sascha.bischoff@arm.com>, 
- Sashiko AI <sashiko-bot@kernel.org>
+ Sascha Bischoff <sascha.bischoff@arm.com>
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_084119_181724_F1AF7905 
-X-CRM114-Status: GOOD (  15.81  )
+X-CRM114-CacheID: sfid-20261209_084122_039302_158F188A 
+X-CRM114-Status: GOOD (  12.20  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -90,139 +84,67 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series fixes issues in the GICv5 host IRS and ITS drivers.
+IRS_PE_CR0.DPS is RES0 when the IRS does not support 1ofN routing.
+Read the capability from IRS_IDR0 and skip programming DPS on systems
+without support for 1ofN routing, rather than blindly writing it.
 
-The ITS invalidation serialisation fix addresses Sashiko's report of a
-race between event and device invalidation commands [1]. The other
-patches fix IRS allocation and routing, ITS table selection and cache
-maintenance, ACPI coherency handling, and resource cleanup. The IRS
-synchronisation change prepares for upcoming KVM callers.
-
-Fuad reported missing cache maintenance and L1 invalidation when
-allocating an L2 device table, as well as unsafe ITT cleanup after a
-device invalidation timeout [2]. The series includes his cache-clean
-patch, invalidates the L1 DTE after publishing the L2 table, and
-retains the ITT if device invalidation times out. The L2 IST timeout
-fix is deferred at Lorenzo's request while he reworks the approach.
-
-The IRS changes:
-* Reject allocation of an SPI without a backing IRS and warn about
-  broken firmware.
-* Only program IRS_PE_CR0.DPS when 1-of-N routing is supported.
-* Serialise synchronisation requests and their completion polls in
-  preparation for upcoming KVM callers.
-
-The ITS changes:
-* Serialise event and device cache invalidations, which share the
-  DIDR register.
-* Select linear device and interrupt translation tables when one L2
-  table covers the full ID space.
-* Honour the ACPI noncoherent flag.
-* Use firmware-node names in initialisation warnings.
-* Invalidate the device cache before freeing an ITT.
-* Correct cache-maintenance sizing after limiting the DeviceID width.
-* Release the reserved MMIO region if DT-based ITS initialisation
-  fails.
-* Retain the ITT if device invalidation times out during registration
-  or teardown.
-* Clean a new L2 device table before publishing its valid L1 DTE.
-* Invalidate the L1 DTE immediately after publishing the L2 device
-  table, including when device registration subsequently fails.
-
-Patches 1-12 fix existing host driver issues and carry both Fixes: and
-Cc: stable trailers. The last patch serialises IRS synchronisation for
-upcoming KVM callers. The existing host caller is already serialised
-by the LPI irqdomain mutex, so the race only becomes possible once the
-KVM ITS series [3] is merged. Patch 13 therefore has neither a Fixes:
-nor a Cc: stable trailer.
-
-The series is based on v7.4-rc6. Thanks to Lorenzo for the review and
-to Fuad for the additional reports and cache-clean patch.
-
-Sascha
-
-[1] https://sashiko.dev/#/patchset/20261016155741.979985-1-sascha.bischoff@arm.com?part=11
-[2] https://lore.kernel.org/r/20261112145814.853424-1-fuad.tabba@linux.dev
-[3] https://lore.kernel.org/r/20261102194454.4086911-1-sascha.bischoff@arm.com
-
+Fixes: 5cb1b6dab2def ("irqchip/gic-v5: Add GICv5 IRS/SPI support")
 Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+Acked-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
+Cc: stable@vger.kernel.org
 ---
-Changes in v5:
-- Rebased onto v7.4-rc6.
-- Moved the IRS synchronisation patch to the end of the series.
-- Added Cc: stable to all patches with a Fixes: tag.
-- Dropped the whitespace-only change in the linear device table size fix.
-- Collected Fuad's Reviewed-by tags.
-- Link to v4: https://patch.msgid.link/20261125-host_gicv5_fixes-v4-0-0469743c47d8@arm.com
-
-Changes in v4:
-- Rebased onto v7.4-rc4.
-- Dropped the L2 IST timeout patch at Lorenzo's request while he
-  reworks the approach.
-- Clarified that IRS synchronisation serialisation prepares for
-  upcoming KVM callers; removed its Fixes and Cc: stable tags.
-- Collected Reviewed-by and Acked-by tags.
-- Use FW_BUG for unimplemented SPI warnings.
-- Mark retained ITTs, including L2 pointer arrays, with kmemleak_not_leak().
-- Return early on device teardown invalidation failure.
-- Inline L1 DTE invalidation and explain the effective EVENTID_BITS.
-- Link to v3: https://patch.msgid.link/20261118-host_gicv5_fixes-v3-0-13c1859e8aa3@arm.com
-
-Changes in v3:
-- Rebased onto v7.4-rc3.
-- Added Fuad's patch to clean an L2 device table before publishing it.
-- Retain the L2 IST and its L1 entry on a mapping timeout, and reject
-  subsequent allocation attempts that would overwrite a pending mapping.
-- Retain ITTs when device invalidation times out during registration
-  or teardown.
-- Added L1 DTE invalidation immediately after publishing an L2 device
-  table, keeping single-device invalidations for registration and teardown.
-- Reworded the IRS synchronisation and ITS invalidation commit messages
-  to describe the host issues without relying on future KVM support.
-- Collected Acked-by tags and reordered commit trailers as requested.
-- Link to v2: https://patch.msgid.link/20261104-host_gicv5_fixes-v2-0-e47ad20ea3c8@arm.com
-
-Changes in v2:
-- Explained why IRS synchronisation uses a raw spinlock in the KVM
-  affinity path.
-- Clarified the ITS invalidation race and described the KVM forwarding
-  path.
-- Reworked to calculate the device-table size after capping the
-  DeviceID width.
-- Reordered local declarations in the ITS probe function to be in
-  reverse fir tree order.
-- Added Acked-by tags.
-- Link to v1: https://patch.msgid.link/20261102-host_gicv5_fixes-v1-0-743b61626fc5@arm.com
-
----
-Fuad Tabba (1):
-      irqchip/gic-v5: Clean a level 2 device table before making it valid
-
-Sascha Bischoff (12):
-      irqchip/gic-v5: Reject SPIs not backed by an IRS
-      irqchip/gic-v5: Only set IRS DPS when 1ofN routing is supported
-      irqchip/gic-v5: Serialise ITS invalidation commands
-      irqchip/gic-v5: Use linear DT and ITT when L2 covers all IDs
-      irqchip/gic-v5: Honour ACPI ITS noncoherent flag
-      irqchip/gic-v5: Use firmware node name in ITS warning
-      irqchip/gic-v5: Invalidate ITS device cache before freeing ITT
-      irqchip/gic-v5: Clean the allocated linear device table size
-      irqchip/gic-v5: Release ITS MMIO region on DT probe failure
-      irqchip/gic-v5: Retain the ITT when device invalidation times out
-      irqchip/gic-v5: Invalidate the L1 DTE when allocating an L2 device table
-      irqchip/gic-v5: Serialise IRS synchronisation requests
-
- drivers/irqchip/irq-gic-v5-irs.c   | 22 ++++++----
- drivers/irqchip/irq-gic-v5-its.c   | 85 +++++++++++++++++++++++++++++++-------
- drivers/irqchip/irq-gic-v5.c       |  9 ++++
+ drivers/irqchip/irq-gic-v5-irs.c   | 14 +++++++++-----
  include/linux/irqchip/arm-gic-v5.h |  1 +
- 4 files changed, 96 insertions(+), 21 deletions(-)
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261102-host_gicv5_fixes-1eeea29d2ea4
+ 2 files changed, 10 insertions(+), 5 deletions(-)
 
-Best regards,
---  
-Sascha Bischoff <sascha.bischoff@arm.com>
+diff --git a/drivers/irqchip/irq-gic-v5-irs.c b/drivers/irqchip/irq-gic-v5-irs.c
+index 9d60f474aa4f6..4edf787f3f97f 100644
+--- a/drivers/irqchip/irq-gic-v5-irs.c
++++ b/drivers/irqchip/irq-gic-v5-irs.c
+@@ -541,12 +541,15 @@ int gicv5_irs_register_cpu(int cpuid)
+ 		return -ENXIO;
+ 	}
+ 
+-	cr0 = FIELD_PREP(GICV5_IRS_PE_CR0_DPS, 0x1);
+-	irs_writel_relaxed(irs_data, cr0, GICV5_IRS_PE_CR0);
++	/* IRS_PE_CR0.DPS is RES0 when 1ofN routing is unsupported. */
++	if (gicv5_global_data.one_of_n) {
++		cr0 = FIELD_PREP(GICV5_IRS_PE_CR0_DPS, 0x1);
++		irs_writel_relaxed(irs_data, cr0, GICV5_IRS_PE_CR0);
+ 
+-	ret = gicv5_irs_wait_for_pe_cr0(irs_data);
+-	if (ret)
+-		return ret;
++		ret = gicv5_irs_wait_for_pe_cr0(irs_data);
++		if (ret)
++			return ret;
++	}
+ 
+ 	pr_debug("CPU %d enabled PE IAFFID 0x%x\n", cpuid, iaffid);
+ 
+@@ -725,6 +728,7 @@ static int __init gicv5_irs_init(struct gicv5_irs_chip_data *irs_data)
+ 	if (list_empty(&irs_nodes)) {
+ 		idr = irs_readl_relaxed(irs_data, GICV5_IRS_IDR0);
+ 		gicv5_global_data.virt_capable = !!FIELD_GET(GICV5_IRS_IDR0_VIRT, idr);
++		gicv5_global_data.one_of_n = !!FIELD_GET(GICV5_IRS_IDR0_ONE_N, idr);
+ 
+ 		idr = irs_readl_relaxed(irs_data, GICV5_IRS_IDR1);
+ 		irs_setup_pri_bits(idr);
+diff --git a/include/linux/irqchip/arm-gic-v5.h b/include/linux/irqchip/arm-gic-v5.h
+index 299e75bc95255..34e22e7d4a4c7 100644
+--- a/include/linux/irqchip/arm-gic-v5.h
++++ b/include/linux/irqchip/arm-gic-v5.h
+@@ -532,6 +532,7 @@ struct gicv5_chip_data {
+ 	u8			cpuif_id_bits;
+ 	u8			irs_pri_bits;
+ 	bool			virt_capable;
++	bool			one_of_n;
+ 	struct {
+ 		__le64 *l1ist_addr;
+ 		u32 l2_size;
+
+-- 
+2.34.1
 
 
