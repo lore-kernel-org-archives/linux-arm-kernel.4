@@ -2,56 +2,52 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D8C2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6676606A31A
 	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 20:56:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G8pXKFDW;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=Tj+mZt/6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qudKWPSN;
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=AqXhzyZ8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=lL8AdZQ8vxa1OP4VYR1twg8UWKACI3LPDuJqz9DDMF4=; b=G8pXKFDWvfRA2WgDTZsvc+lcPJ
-	ND6iTT8+uT/lc78iQ85WGc8rMgK+GG+CulfWhr4LATQ1d6KBL/+3/11F2xYbvgEp7mWsvvO+PLMbL
-	ytZm/mTxuQCceAS+m9WgYa48NiV8JR9Eeui3I+sEaDJ3gnXOBREoj3vCdtFXeWYVf4lCyMT4JR4p+
-	i+0phsH1Ovi8loNQ3R3bCMNs6pZ14gPKY058UufRjuk0OgXPY9fXG29hZUYG2OsLIUVs3JjM6dEAE
-	LDMDb7jaILQB1dp703BY8PnBdXfh7wlo0wJRMn3wYlZdraUZvGsYfAQ4u+/G7Z+u5XUUupo/2tfH5
-	K4TDcZ/Q==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=QsRhDpWrib1ozZs36Hdlzxp0ZGSAHBwfaVvMC4iLpJw=; b=qudKWPSNJwbDhe
+	WT3i+aVN6bqpTb/LUBr03tXXfnuQpCwxt2gYB7D0pS/0pjTO6gyQXv+FpobNyolLFAxl8OGtpnzhN
+	2CTYq9b3SGy9AT+M9FSmKr0BrPeuHMNJFXcTbir4wAAWkTsh1GatY7o9DHxWJOvyZp7vR10EGnsI6
+	/6ftlKTvqR8zCZA1Yktr5K0BN2MSSq1uemlyGZVt8DHjoKEfhPnYHFPrJ+xJ5wyQHV88e6vmjyxFT
+	TTm6aR+t2/i7G1pJdmcJ3zLe6yZdFEimtGGVzAwb/fip0ixtV+l5DFGQVqEzKJAAF3Fhv08PF8ANA
+	ohn2tCDgPxP5DttzfEyg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbOhy-0000000DIZV-2SRC;
+	id 1xbOhy-0000000DIZf-2qeg;
 	Wed, 09 Dec 2026 20:56:14 +0000
 Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbOhr-0000000DIWH-0IwL
+	id 1xbOhr-0000000DIWL-01ON
 	for linux-arm-kernel@lists.infradead.org;
 	Wed, 09 Dec 2026 20:56:09 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=Cc:To:Subject:From:Reply-To:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=lL8AdZQ8vxa1OP4VYR1twg8UWKACI3LPDuJqz9DDMF4=; t=1796849766; x=1798059366; 
-	b=Tj+mZt/6Rvl7Ci5gnDdVH4se5LhaOGpmLR16dNEpJbBJVr8spSoPm2alfJoJLnFVBxJDGVuvzIB
-	J9obEEj7buStUquxJg2/LG5mVbgaMDpCAOlssP05vuomjF+JEZLumAgMYZU0EgH6uKCX97h0Swi4f
-	oQjqvXNBU1mojSHCs5bDRBGVxRnfS7i/etvb6ImnNA1osOUkTbYVjW6rSpznQdxhUm/lu0YqrhrYs
-	zUDEO31qrFaIoVwc3Y4tHLs93OWqLPYeXa3nGy3NaK6VL7vM0zhCr6maoevVsV9eaKkBVfT8DIXV9
-	24RB4inyD5JFGG+rTdpUe5XJIPHeSluHmA2Q==;
+	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=QsRhDpWrib1ozZs36Hdlzxp0ZGSAHBwfaVvMC4iLpJw=; t=1796849766; x=1798059366; 
+	b=AqXhzyZ8UxPOX+Suy4oEBaH3TYTSwWFP93GLHW58h4uqhOY4ohEborZrxGtn3nOwh20RDOxmnsP
+	ZL+FPbtI5ZPN7LfdW/5lSU5Tb+2kHq87wcmCCPwsmxkVmZj1QxdF0DsLHDPrrH/LWKJvHKehs9nYZ
+	Olkg7npNOaf18icJKDLHcXWWWOYTOY72BXhBrrjZr6mXnKR9lcu4sV6tEdQVYuJxXsXIYs0J5qDN4
+	gPZ8UzKqGqgnDKzBfAMrZC4XpWUDKEKDeHFXMzJGL9EjVoVizY2lBni1dNXZD1u0Np+wW0ptL2j6o
+	QKuQIegoefJC/Mpl2WZAaNFmrByFAl2R2A9g==;
 From: Andreas Kemnade <andreas@kemnade.info>
-Subject: [PATCH v3 0/5] ARM: imx: Add a more agressive idle mode on
- i.MX6SLL
-Date: Wed, 09 Dec 2026 21:53:46 +0100
-Message-Id: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
+Date: Wed, 09 Dec 2026 21:53:50 +0100
+Subject: [PATCH v3 4/5] timer-imx-gpt: Allow 32K clock to be used as a
+ clock source
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAN6/GWsC/3XNTQ6CMBAF4KuQrq2hPxZx5T2MiwJTGZVCWmwwh
- Lvb4saQuHyT976ZiQeH4Mkpm4mDgB57G4PYZaRutb0BxSZmwnOuGOOCYjepeHuCH/uBVkzKg9Q
- lA1WQuBkcGJxW73L9Zv+q7lCPCUmNFuPQvdeHgaXePzswmlMQ3DAjJUhlzg/orG5gj9b0JPGB/
- wJqC/AI1Ko8FlBoUfItsCzLB1v6aY0AAQAA
-X-Change-ID: 20261123-imx6-idlestop-b14454a91e67
+Message-Id: <20261209-imx6-idlestop-v3-4-802ae284208c@kemnade.info>
+References: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
+In-Reply-To: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
 To: Russell King <linux@armlinux.org.uk>, Frank Li <Frank.Li@nxp.com>, 
  Sascha Hauer <s.hauer@pengutronix.de>, 
  Pengutronix Kernel Team <kernel@pengutronix.de>, 
@@ -64,25 +60,25 @@ Cc: linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev,
  linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
  linux@yoavmoshe.com, Andreas Kemnade <andreas@kemnade.info>
 X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4123; i=andreas@kemnade.info;
- h=from:subject:message-id; bh=b9qY/DD0J/GMPZ0W7oCnAvSaZBERYsFVVd4i1kFQWvM=;
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrGb/uEtOsw27JO4UABd/LzUg4Kc1ARVVD8oizP
- uxOZNK4FJSJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxm/7gAKCRCEYUX6QCjc
- 8SSWD/sGFVD+LAyd3Ddy7HXnMQcw5VGbfrQkygiWPby8ljAj/x+H+iXSNychCmZcbOTfltyxlEE
- 8ESZ8PFGLmdAclC2HcP7eqi2b2xQQsUvZYb5olO8eFK6xJlrXt7od4jmWLqyVKCqRZ2VP6g1bJ1
- VFqLaiyaF51zVakVMDqutrzOPp+toNBArLUdrh6GedDAbAVPXvuinpB+MeFnwP7V7iKhoqo86DH
- PyMmdzL4JVJVGfWwMtfNKMsc1LScjqxb6yDyPsA1t+SWmRhY8OAspZwpHLs+6yniCXPjnACI1jX
- 5Gr1us4Xu8pcjyvaJQzXgXY5Rt6aUCfYnN5PtVYxDMmRE/X4r3vCdGk3e93F3jZIjXb35q9mBi2
- 2nXMv/wINwDwF8aUviVb/JZJH7sCfMiz+YvK+8Su+fBZr3Q/kju+UuKFpohauSIzfF7PwWrV1TQ
- uyTRj+dRS0bzKNt930ZGA4Iqv1NgFfnwndy1ZSMO8GJkODhDh6rAETW28e5YXvu5+E3wm2Jl5j9
- YdGbrS8BVUK8OAOBt3YqrYt3O6W8fz/z97uGIH0ZaLd9dcm/zA8py7Cnz8BT+5mtxiQ/PJ/bZPz
- iNz4kKaYDfEkUOcx/wpgJFNftF7owcxSzE9RVg3jRw7LVsZAGWiICDGAPPUY4aSp68zE2cH5mQn
- EY8LIUllImw5o7g==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3305; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=4UKfgtyXETWjdTMQAKtHITNeiqh9sH8m1vbMTK0czFk=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrGcA089qx0btBhFInkcTmNZ1DhXJAxjVqExHRE
+ Fl0KFT0XF2JAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxnANAAKCRCEYUX6QCjc
+ 8VljD/48oyrYU96KcMe/ITLY7CerimReDsDO5ewBMLjnUOZmHJitpWmUc7XTTC46uk8Wybey1wI
+ UcM4gN+5fONv1f8KZGoK5Y0ZYoqYlI+0dM9LH4yEV2YS/evdz1nKRVtY7mNjZeEtdoTR8jvAnOa
+ 4C0Gp9C2pDwM70Bkcyn3lbaBtxlKDST7B9MLNHUaLXI+cyK3Vp0nU/NDBj/SI5FCshmfdm7c0Uz
+ 0uSTaiv9S1lCIqlVDghjDX8p2Eqee0b1kfqgEov2pMBUnj2eI7LIT56y3IPNCZWyPJV0xlvzbjq
+ S2FfUdOklqFoBzsyHgSAWqi7VRK4xu/5btM8krE+3q3Zf5nIFBGrzReMJmLBK5Z5pTbbqUOFCCv
+ rkd/UdIWIpSipYfdx6EDpp2wDZ3LDZ2T/j3mDjM0YAUWxK24UBiGckmoReybNrzFL5poutlyyA9
+ X/xUAHMp2gOPaD1mAoGRUkh6GVwiE8SzfPwQa9OkK0i36BVZnZf0+nEOHmgEbWO4udBwaCBFuLA
+ MGfRMqVJ1LFhHaOXKi6ZsQqDy2q2b8mRQjsoSXUFj9oZrG68TQ60yhykDrEVrxwMyQh000rqsIe
+ OYZceRgI8UFE2ohuUGYrL9eKY/8VgZBv3pgc4mg8oEcEg4ED36r6viKvEwzUF3400kDiRuPSYWt
+ SPe+C/yn4wEFLgQ==
 X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
  fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_125607_210377_2FEB7151 
-X-CRM114-Status: GOOD (  21.71  )
+X-CRM114-CacheID: sfid-20261209_125607_216399_8C1B798D 
+X-CRM114-Status: GOOD (  17.13  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -94,100 +90,115 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-24.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Ebook readers there are often situations in which the system waits
-only for some GPIO IRQs and no module is active, all the clock system
-is using most of the power, not every clock gets disabled via RPM,
-esp. those are marked as CLK_IS_CRITICAL.
-A usual he situation might be mainly wating for touchscreen input.
-Since nothing needs to be sent to the display continously, clocks
-are not in use. Maybe some frontlight is consuming power, but if it
-is not used in maximum brightness mode, the clock system is still
-using a significant portion of power.
-
-In contrast to suspend state, that is not forcefully turning things of
-and wake up only on selected important things when the device is not used.
-E.g. you might still want to have frontlight enabled.
-Vendor kernel work around this by adding an extended suspend mode in
-which more things are disabled, e.g. the touchscreen.
-
-So rather add another idle state, which is only conditionally used
-depending on clock usage.
-
-System timekeeping is currently using a high speed clock, which is a
-major blocker for this idle state.
-Use 32K clock for the timer and the clock source to avoid that
-dependency and allow the timer to be used in stop mode if that low
-power clock source is used.
-
-Other things preventing entering that idle state:
-- imx-thermal driver: probaly needs some notifier block called by 
-  cpu_cluster_pm_enter to avoid false alarms like ti-bandgap does
-- PXP and DCP drivers are missing RPM, so they keep clocks enabled.
-- serial console: needs to be unbound
-
-With these patches are applied (and the not-yet-upstreamed EPDC driver)
-I can run a loop displaying the current consumption in every 20 seconds
-for about one week. Power saving is around 70% in such
-situations.
-
-Patch 1 is a fix which is included in this series because it touches
-the same code.
-Patch 5 should be delayed until 2-4 are in.
-since it will break things if the timer driver is not prepared.
+To avoid depending on PLL infrastructure for timekeeping, prepare for
+using the 32K clock by configuring the clock source accordingly.
 
 Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 ---
-Changes in v3:
-- add separate timer fix for a critical issue found by Sashiko
-- add ct_cpuidle_enter/exit() for fallback states without 
-  CPUIDLE_FLAG_RCU_IDLE
-- fix fallback state 0 handling by calling the state callback (Sashiko)
-- fix comments about clocks (Sashiko)
-- disable new state intially to have it opt in to avoid regressions
-- identify 32K clocksource not by frequency but by clock name (Frank)
-  including binding change
-- Link to v2: https://patch.msgid.link/20261126-imx6-idlestop-v2-0-c6987e7a392f@kemnade.info
+ drivers/clocksource/timer-imx-gpt.c | 31 ++++++++++++++++++++++++++-----
+ 1 file changed, 26 insertions(+), 5 deletions(-)
 
-Changes in v2:
-- honor disabled idle states when rejecting the new state
-- remove redundant imx6_set_int_mem_clk_lpm
-- more comments
-- do not show new idle state on other cpus and when thermal driver is
-  enabled. The latter to avoid misreadings until things are fixed
-- block new idle state on dcp activity
-- adapt min_delta for clocksource if 32K clock is used
-- Link to v1: https://patch.msgid.link/20261123-imx6-idlestop-v1-0-e32f1f44e46f@kemnade.info
+diff --git a/drivers/clocksource/timer-imx-gpt.c b/drivers/clocksource/timer-imx-gpt.c
+index 9637bc3551eb3..c0629e87cba5b 100644
+--- a/drivers/clocksource/timer-imx-gpt.c
++++ b/drivers/clocksource/timer-imx-gpt.c
+@@ -31,6 +31,11 @@ enum imx_gpt_type {
+ 	GPT_TYPE_IMX6DL,	/* i.MX6DL/SX/SL */
+ };
+ 
++enum imx_gpt_clksrc {
++	GPT_SRC_PER,
++	GPT_SRC_32K
++};
++
+ /* defines common for all i.MX */
+ #define MXC_TCTL		0x00
+ #define MXC_TCTL_TEN		(1 << 0) /* Enable module */
+@@ -50,8 +55,10 @@ enum imx_gpt_type {
+ 
+ /* MX31, MX35, MX25, MX5, MX6 */
+ #define V2_TCTL_WAITEN		(1 << 3) /* Wait enable mode */
++#define V2_TCTL_STOPEN		(1 << 5) /* Stop enable mode */
+ #define V2_TCTL_CLK_IPG		(1 << 6)
+ #define V2_TCTL_CLK_PER		(2 << 6)
++#define V2_TCTL_CLK_32K		(4 << 6)
+ #define V2_TCTL_CLK_OSC_DIV8	(5 << 6)
+ #define V2_TCTL_FRR		(1 << 9)
+ #define V2_TCTL_24MEN		(1 << 10)
+@@ -71,6 +78,7 @@ struct imx_timer {
+ 	struct clk *clk_per;
+ 	struct clk *clk_ipg;
+ 	const struct imx_gpt_data *gpt;
++	enum imx_gpt_clksrc clksrc;
+ 	struct clock_event_device ced;
+ };
+ 
+@@ -272,6 +280,7 @@ static int __init mxc_clockevent_init(struct imx_timer *imxtm)
+ {
+ 	struct clock_event_device *ced = &imxtm->ced;
+ 	int ret;
++	unsigned long rate = clk_get_rate(imxtm->clk_per);
+ 
+ 	ced->name = "mxc_timer1";
+ 	ced->features = CLOCK_EVT_FEAT_ONESHOT | CLOCK_EVT_FEAT_DYNIRQ;
+@@ -288,8 +297,7 @@ static int __init mxc_clockevent_init(struct imx_timer *imxtm)
+ 	if (ret)
+ 		return ret;
+ 
+-	clockevents_config_and_register(ced, clk_get_rate(imxtm->clk_per),
+-					0xff, 0xfffffffe);
++	clockevents_config_and_register(ced, rate, rate < 1000000 ? 3 : 0xff, 0xfffffffe);
+ 
+ 	return 0;
+ }
+@@ -320,14 +328,19 @@ static void imx6dl_gpt_setup_tctl(struct imx_timer *imxtm)
+ 	u32 tctl_val;
+ 
+ 	tctl_val = V2_TCTL_FRR | V2_TCTL_WAITEN | MXC_TCTL_TEN;
+-	if (clk_get_rate(imxtm->clk_per) == V2_TIMER_RATE_OSC_DIV8) {
++	if (clk_get_rate(imxtm->clk_per) == V2_TIMER_RATE_OSC_DIV8)  {
+ 		tctl_val |= V2_TCTL_CLK_OSC_DIV8;
+ 		/* 24 / 8 = 3 MHz */
+ 		writel_relaxed(7 << V2_TPRER_PRE24M, imxtm->base + MXC_TPRER);
+ 		tctl_val |= V2_TCTL_24MEN;
+-	} else {
++	} else if (imxtm->clksrc == GPT_SRC_32K)
++		/*
++		 * if powered by that always on clock, it is feasible to let
++		 * it run in stop mode, too, allowing lower idle states
++		 */
++		tctl_val |= V2_TCTL_CLK_32K | V2_TCTL_STOPEN;
++	else
+ 		tctl_val |= V2_TCTL_CLK_PER;
+-	}
+ 
+ 	writel_relaxed(tctl_val, imxtm->base + MXC_TCTL);
+ }
+@@ -457,6 +470,14 @@ static int __init mxc_timer_init_dt(struct device_node *np,  enum imx_gpt_type t
+ 	if (IS_ERR(imxtm->clk_per))
+ 		imxtm->clk_per = of_clk_get_by_name(np, "per");
+ 
++	if (!IS_ERR(imxtm->clk_per)) {
++		imxtm->clksrc = GPT_SRC_PER;
++	} else {
++		imxtm->clk_per = of_clk_get_by_name(np, "32k");
++		if (!IS_ERR(imxtm->clk_per))
++			imxtm->clksrc = GPT_SRC_32K;
++	}
++
+ 	imxtm->type = type;
+ 
+ 	ret = _mxc_timer_init(imxtm);
 
----
-Andreas Kemnade (5):
-      timer-imx-gpt: avoid UAF if requesting IRQ fails
-      ARM: imx: enable STOP-ON mode in idle if wakeup requirements permit
-      dt-bindings: timer: fsl,imxgpt: allow to use 32K clock input
-      timer-imx-gpt: Allow 32K clock to be used as a clock source
-      ARM: dts: imx: kobo-clarahd: Use 32K clock for the timer
-
- .../devicetree/bindings/timer/fsl,imxgpt.yaml      |  6 ++-
- arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clarahd.dts |  6 +++
- arch/arm/mach-imx/common.h                         |  1 +
- arch/arm/mach-imx/cpuidle-imx6sx.c                 | 48 +++++++++++++++++++++-
- arch/arm/mach-imx/pm-imx6.c                        | 31 ++++++++++++++
- drivers/clocksource/timer-imx-gpt.c                | 41 ++++++++++++++----
- 6 files changed, 122 insertions(+), 11 deletions(-)
----
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-change-id: 20261123-imx6-idlestop-b14454a91e67
-
-Best regards,
---  
-Andreas Kemnade <andreas@kemnade.info>
+-- 
+2.47.3
 
 
