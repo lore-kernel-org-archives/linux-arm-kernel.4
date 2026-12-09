@@ -2,117 +2,123 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0453606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 12:20:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0019606A339
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 12:21:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zyLwkd1A;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=UcRdMVzq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I66mP/tU;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=L3H+7a8i;
+	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PHnAMS+Z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=vlcoZHTst8RMYcp8afa6m6FyuZmrAFAugPCflD9pz74=; b=zyLwkd1AZEatyH
-	6nHQAXJIFsqrw/23XpWah1g/J+wLh2QXTQSjeIfX/f76Z8zTYwi95mOlIbs0Os2N8LR9mzO/GuOwc
-	bMX8z4oKN0Wg329Em2v6wnm/KCOXIiKHSTQEbMw5oIWC8aar4ZnLWeKXWoETsOEQ3QJ+SF6FTFpiO
-	x783Rr1P9wjI0muKWpZrcDYK/TMt6wS06OMj8yBLrKeEVaI8CFyQs6Y5cSV140v+wqDWpiK91x3Iu
-	ztYHbGCTkQrRTA8Ah3UOxzQuosnvTHtvOKYVwhOCy6xO451cTyktFv8GANbxUOE4FGXYqcywYg48P
-	sfaR8PTeaC5BN7P9DLOQ==;
+	List-Owner; bh=IC3aoKpe51BbvEaCUYp/D20kCwc1lJ3xieyBDVGeFoM=; b=I66mP/tUSr28vq
+	sA1/NNf3SXbZhAFK9dG8SYi2l4aHO8JgTF+ijcQX88d936WxAgsaicuMYBdQvL9uYbREHkdDqLCAe
+	T0mAXfwE5FOo4xLuRQ2psZdXvsIinomgeHmDplF45J2rwxMifU3uaEMssI/Gm4oMI2KlaMiU4g/gK
+	Ccw1+pg3BP8g0uD3meRbwsxfj+/Fmk3xBDSJ8EE0zbhI2juCZdo7gM/cs/GNnhdPtk0aMnz9IOJj7
+	Fid25j4XFCAwQrcdYxRYxbHidx/hQ0hk8t0nUWEKBH0TUTyu16f27dTV4qQTrYAGejYvY7eqV1YA5
+	3Y9DrGGONFRwVglZnJMg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbGfB-0000000ByjI-38aS;
-	Wed, 09 Dec 2026 12:20:49 +0000
-Received: from mail-oa1-f48.google.com ([209.85.160.48])
+	id 1xbGfI-0000000ByqS-3diL;
+	Wed, 09 Dec 2026 12:20:56 +0000
+Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbGf7-0000000Bye0-2NOT
+	id 1xbGfH-0000000Byo7-0sWA
+	for linux-arm-kernel@bombadil.infradead.org;
+	Wed, 09 Dec 2026 12:20:55 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description;
+	bh=IC3aoKpe51BbvEaCUYp/D20kCwc1lJ3xieyBDVGeFoM=; b=L3H+7a8iS6JUpLzSGFuaQP3XX0
+	LNFR3WJTMBWo2B8j4IVGBbslNUq7g/TM8SK/zoTl+UOR8xr7Z+wqKPd9BC7laWFanWSQEgqDLYfg5
+	BWvOrM11DZc30I8h6rAShgsZlXyKgXw92d1QPL+fUBGUM5IZDxcdmxPqINgj694YdWEjcIwINI5Zv
+	RBpzcXyuZTerUQtBVAjxndXJ7uX2BbiT1E1ZxSZRbGUiFrsp/STTQ1JUfu+iIXeWKfD+hVihD5gup
+	So4SKO9ba54/mf7n4zbOtQMaaSNk7Ng0nwRcbwSgpBgFUufut06bBeNjNpMB0MUirDutcvOSQ3EhP
+	hpMQqviQ==;
+Received: from mail-pj2-x05.google.com ([2607:f8b0:4864:39::5])
+	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbGfA-00000006XJu-0ICy
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 12:20:48 +0000
-Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-48e9476e26aso318743fac.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 04:20:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796818843; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hgL3RWJNbiqEfYHOggyBMlvoN/WtHSAKid7bKf25RpZgVs0QMhScyTMsKPCJ/KeRFH
-         /G6zkW+P/T8SUISibqHWeEnfa/pdaCMgRSExYl519reHOcZVSZIM59mZsqMYRL3Uc5mZ
-         CtdEH3Zs/dTP3jokAktFvCTzu31+7AXc5wcSGRZflblHzGeU2T4OGyvQCkuxIger/64C
-         BbZN9f7C8Oveb9KMZBiKd1B70L4U/wf2fX+huN+TgQ7rlb6YHHDdTEzVWjMUloXeF2IB
-         J9iiZhteWsC9SIVQP0Bm2UrPZbIb6uc89kbrCHbv2Fa1XywBVfnhCm9x1+z773Bxv0eE
-         3G1w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=vlcoZHTst8RMYcp8afa6m6FyuZmrAFAugPCflD9pz74=;
-        fh=nGq9muJPFMd2xI3Gz6AFbQCBQ9jarzx/UveplRZecSc=;
-        b=iSpm7NNCDjGzZUMKdVdgqX5Wq03Ine96LE3yScc/lY9uZiU9RNhIe2mmgkJewzPrVY
-         MsxNRlpsMVraNmgBOY/DAC9EhB7iGmE5/icTUu1GmOKHioHwOIDqMNcfNn/c0r37BCcy
-         NnQ4RU38Lty8X4Gy4YaPXvrIxed1nd2gIPCxAUdtPW58HXwUbk9Z6gJcUtcMgpZ781Kh
-         BEFUQE7RqSksubjYjoF7OAhsnX8j8Y32TXdxcpiNttN/3BVAH02asXtjAflsmKZnRyNZ
-         2+GYuQlTtsUJkVGRflWL3H2zXGRhc/KIABy7ogtU+pAAGsYhSYSokDDzXwl/NJPsZMEy
-         t5RA==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	Wed, 09 Dec 2026 12:20:53 +0000
+Received: by mail-pj2-x05.google.com with SMTP id d9443c01a7336-2f066a193bbso7142045ad.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 04:20:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796818843; x=1797423643; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vlcoZHTst8RMYcp8afa6m6FyuZmrAFAugPCflD9pz74=;
-        b=UcRdMVzq1jlc3lmcEibvCBMSb5O07BwS2bM0B/GFC9a9pbAY4HKer/0P7DIV8XmP8L
-         FKtN2OI/kZj/3Sy1F/f3aMd6YuOpCwCtxbOvRZBAChxLrfP5NTabdPq/rX8Dr9qIGz61
-         PvyMykKYDCl1NJKR9afkgxoJq6M1idPHvkVV6kbVoUvHZQhx05+bBsK/aB5GDkmlDe0S
-         wXz8ctMU+JgpLqR9PcUXeaM0egGrd3jJyYCLrvCOuiblG29FHsrI5XdCMxYtPBbfPM+I
-         rXsHFdEoEf+HnHcIZlDgCZOkLBzvSt1LLcpkTZ/NPD6w/bvQojkzyhUj1cxUVjd8zusl
-         PKaQ==
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796818844; x=1797423644; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IC3aoKpe51BbvEaCUYp/D20kCwc1lJ3xieyBDVGeFoM=;
+        b=PHnAMS+Z7JlBs1Szl0h1z9YfTMf6LPsPrGmUMTISShRPp5gKDmMolxM0ZfaWCaKr+0
+         V0A0+tKEfTTnDnoMK33dF6bqxRxhlFBaUzpLrOOocPO4H9MCyWk76zPGJz+GB+N/yGqo
+         oOvsB++C0TkjPSiFznBsZeZwqPvBseKonY5pyIZqzT6Ez18MXvpRhb4VVddEQlIB9TlP
+         JimWdUmAZOo1j8ct7kb9W2H0+Rph8i7NXcdzK/G5LaBHR4pwErCWDIkVyK8RaYhZlqb5
+         xFGfe6N4N5XxUUCPJnBy4S6fMfz7KOW0KkolzL4ISQx7Rh7LObwh/raUhn8wqh3wmBNN
+         pJpg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796818843; x=1797423643;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vlcoZHTst8RMYcp8afa6m6FyuZmrAFAugPCflD9pz74=;
-        b=RbvoOAd06erTt6AH+DNUlJhV+LmyerG/5IJktcBCa+NgkeX0YSodBdhrjg9PtCZSIL
-         GsO6KDmgd0j1hRsgbZpWXw5Gv2ENtLRlH3xBu9gzVc7KLt82AMPA9mDZSqEJEVj5go7w
-         O5M+x49KAvb0NxLjyzO9N5J85URfn4q4quuM67fSAk9r+3OjvL5TwxeC5dQ4AYkF9VRv
-         eIIyeVNxbr0Xol5shmaihMsZGufNvCh92xT9npDlX8CrfRT5gjxY89m1p/rjLvsi8KK/
-         F+cwJ2hX2Xotfps22uRS/FSMmaDPFWjfZMSweaOjJAo9Nc6LQHQQZzsqzbLl0XzwGGDy
-         RMHw==
-X-Forwarded-Encrypted: i=1; AL+hErEFRj5uPSMadC/EZwrL3dr/qmIT3o3apf8UbtyfjqYXQbyFo26HZ3sPEaCMaha/HCJzwxsPxsBY7qpyk8oNKqVz@lists.infradead.org
-X-Gm-Message-State: APuU4Z93iumu2ZN/N56a/HnYlRZCmxxAd1dglyoMJyFo7XCwlDDYqaTD
-	Ihmf7aK7C5QpLaobW0vCiNAwDimzT0sWtyPRSpbqV2NoZoVPcW+KTmhtzyDoTZt57OfGFtPZp3q
-	/O0v/lDD17UDq8Lc+X0pGgY7iWWRFYlQGI6PqfXNQlQ==
-X-Gm-Gg: AZFdTZeEbVeFQ/PeXzq4IYtCVpefDK6TuoIIYSSYQEVhMGPhBNNaSncwnfAooS0CxMh
-	+DAa8IkiVv4j518VuQ2zmqn5n1KZXYIZcWRWtUYaoVoWxs/X0gDX3aO5cvRHkyP+OxPTUVT1sxV
-	GMhDvZxnIC4ClZhl7X5Y59+NdvnIe9IRN2Q1fHc4/G/kFgc4H3BA6IQ3ZXJwVUL41BDEdxiShBc
-	2Z6e16ftd17uJxobiKPRjAINR5edWlRRZa+DeoPNnGFGLIxY6Vd+8e8L73Wm6qQRe3Q+eYIRI7T
-	XnNbqxVix1k54nxGRHqdhpAj/c1pozYPkZ6VzyxevYUGXRr1+2eCiKLQIqAemUm9nGFFV14cUlo
-	WU8CFt5G/dOHcBsRpjw72Hlk4+SRRs6XH5dGm4EQ=
-X-Received: by 2002:a05:6808:660f:b0:55c:8ee:a9c4 with SMTP id
- 5614622812f47-57f93df7931mr2067554b6e.43.1796818842720; Wed, 09 Dec 2026
- 04:20:42 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796818844; x=1797423644;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IC3aoKpe51BbvEaCUYp/D20kCwc1lJ3xieyBDVGeFoM=;
+        b=hqnDA8iNx5R2ohkTqvHRTDYzdBDcBO4vNaiS+WRm8AK2HbspFduN7MvgqMvVvY5sGY
+         keJb3Og8JIZhm7qumN0Y2YguO18h5OazqbHVX1AXTagFs2LWyij8MxHtyH/CDYtFo9Pe
+         VmuO62GRo4g2e+VFv1Elfu9gRw+po7kl/joTg+fOE5MH6Vhi2SWk5Z6t7OlSSZFqHy14
+         2UXUSblOM4LpmMqyeGewnTpicuA81UkjQOTC3RR3V0oKyRAgWMeO6lO4ioY44T2u1RYU
+         w0i+umwxM1ph/7wF6nf0JtvJfA56+c7wwN0iILpsL1l2z2HxCZ2JjNn6BoBV74hhTU69
+         iJfQ==
+X-Forwarded-Encrypted: i=1; AL+hErEdTbGXAuTZbd9jc/ePtrJ7PPoFAGdz59claN3FQG5vSTi3RhIYyLeZCGAc8ohMzV51mzKtFN3ZKYsAS+NfVcf4@lists.infradead.org
+X-Gm-Message-State: AB4q+uGbHyz/SvDJyfJ0TnxAxRvbZ8q/GOFvh7dIGR5bT8VtKMc46GW/
+	q7h3Gp/RNgnZDO5rC9yjelGI1fpLdAoxHeaTeVrRPRkC2C4AgLA+Nn2JdVsDmK0c7g==
+X-Gm-Gg: AZFdTZeQaElXyYXBkAT0uE+nnBeSW55i027wl49fAiaQQL5glZ0bPZD6aOtZShB9W3r
+	Sl0ee3naQzB9+GiFeX4BwTTX58MVG07z4YNjcvfPdBJrGC7l2/bbUJ96+gHrBZsNwqM27SFZbPF
+	FCHFcjN9Oifl+QHp8Il5SHGRBcNolIw5MnbaFQkVTJhvNY5WwhnMTPBckA1pqlroBr8mEXEr64v
+	PJ4PZ5P2wMLoXbQUgDe96OmDXj/KN78MtddtAaNdsI3jUAEyQf1FFpPxIY8/G/ZPs8rvG2WnGE9
+	RrKVyiSWA0zr2/8bt/K3ZAgUWPL/gcOrmbZLAf8GXUA5HCxpst8yeFlYM2/2T9KVlvgDN7puyVd
+	+mNjU7jpL7YwvdX6unEyvShXyNe3CD6lMbQ4E8rkvKDc80JgSxiN5wcu7pUkS6Ywg1cymS0ADkS
+	sMiPtf5OZUCDNQbobNnUb7AJeyoGXZJdhkJnGbe6kcpy9IUAMOqarqYdeVQCDBzc+C0MnEhqLAv
+	/N8oYvtHARXMD+y1mAbuTbjIvDvZNFGhCeWcmYlMhyTm6k3DIOooDepgkLscGGgWCw0WsTpjfxv
+	9lSwq69jwpR9GACZ6/liUaGq07UdeK+iAyfxshCkIctV/C/Q5HihET80gliRrMOk+DoM1lg/0rV
+	rYPQ2l9/SoOHCqJaDC+Y=
+X-Received: by 2002:a17:902:ce10:b0:2f0:41c7:9a3c with SMTP id d9443c01a7336-2f42c34a734mr28670345ad.8.1796818844149;
+        Wed, 09 Dec 2026 04:20:44 -0800 (PST)
+Received: from cantal.lan ([58.136.231.126])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3f3b31sm15273035ad.60.2026.12.09.04.20.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 04:20:43 -0800 (PST)
+From: James Clark <jjc@jclark.com>
+To: netdev-bot+sinfo@kernel.org
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Zxyan Zhu <zxyan0222@gmail.com>,
+	Rohan G Thomas <rohan.g.thomas@altera.com>,
+	Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>,
+	netdev@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH net-next] net: stmmac: dwmac-socfpga: complete cross-timestamp on ATSNS
+Date: Wed,  9 Dec 2026 19:20:36 +0700
+Message-ID: <20261209122036.697431-1-jjc@jclark.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179681840417.3307.17961277355622656919@kernel.org>
+References: <20261209121054.695949-1-jjc@jclark.com> <179681840417.3307.17961277355622656919@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <179680500590.1711737.8437743032289997375.git-patchwork-notify@kernel.org>
-In-Reply-To: <179680500590.1711737.8437743032289997375.git-patchwork-notify@kernel.org>
-From: yunhui cui <cuiyunhui@bytedance.com>
-Date: Wed, 9 Dec 2026 20:20:31 +0800
-X-Gm-Features: Aa3M54o8QWKYq_DyZaaizIpwxKTmoukjFMJvPfNI3nXoJfYYBC-CL0JHUxrT01E
-Message-ID: <CAEEQ3wmS6Lg5HiEcPMYBpRigS5dMTUiAhDWBa72eV2XHSjkhYg@mail.gmail.com>
-Subject: Re: [External] Re: [PATCH v9 00/20] Add Counter delegation ISA
- extension support
-To: patchwork-bot+linux-riscv@kernel.org
-Cc: Atish Patra <atish.patra@linux.dev>, linux-riscv@lists.infradead.org, will@kernel.org, 
-	acme@kernel.org, anup@brainfault.org, irogers@google.com, robh@kernel.org, 
-	pjw@kernel.org, mark.rutland@arm.com, jolsa@kernel.org, krzk+dt@kernel.org, 
-	james.clark@linaro.org, namhyung@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, conor@kernel.org, 
-	linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	devicetree@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_042045_978614_4F5FDB98 
-X-CRM114-Status: GOOD (  20.22  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261209_122048_188716_B78E25F8 
+X-CRM114-Status: UNSURE (   5.81  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -123,121 +129,18 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Paul,
+> - How the issue was discovered, e.g. hit in production, hit during
+>   development, syzbot report, manual code inspection, LLM or static
+>   analysis tool scan.
 
-On Wed, Dec 9, 2026 at 4:30=E2=80=AFPM <patchwork-bot+linux-riscv@kernel.or=
-g> wrote:
->
-> Hello:
->
-> This series was applied to riscv/linux.git (for-next)
-> by Paul Walmsley <pjw@kernel.org>:
->
-> On Fri, 07 Aug 2026 01:08:55 -0700 you wrote:
-> > This series adds the counter delegation extension support. It is based =
-on
-> > very early PoC work done by Kevin Xue and mostly rewritten after that.
-> > The counter delegation ISA extension(Smcdeleg/Ssccfg) actually depends
-> > on multiple ISA extensions.
-> >
-> > 1. S[m|s]csrind : The indirect CSR extension[1] which defines additiona=
-l
-> >    5 ([M|S|VS]IREG2-[M|S|VS]IREG6) register to address size limitation =
-of
-> >    RISC-V CSR address space.
-> > 2. Smstateen: The stateen bit[60] controls the access to the registers
-> >    indirectly via the above indirect registers.
-> > 3. Smcdeleg/Ssccfg: The counter delegation extensions[2]
-> >
-> > [...]
->
-> Here is the summary with links:
->   - [v9,01/20] RISC-V: perf: fix resource cleanup on driver probe failure
->     (no matching commit)
->   - [v9,02/20] RISC-V: Add Smcsrind and Sscsrind ISA extension CSR defini=
-tions
->     (no matching commit)
->   - [v9,03/20] RISC-V: Add Smcsrind and Sscsrind ISA extension definition=
- and parsing
->     (no matching commit)
->   - [v9,04/20] dt-bindings: riscv: add Smcsrind and Sscsrind ISA extensio=
-n descriptions
->     (no matching commit)
->   - [v9,05/20] RISC-V: Define indirect CSR access helpers
->     (no matching commit)
->   - [v9,06/20] RISC-V: Add Smcntrpmf extension parsing
->     (no matching commit)
->   - [v9,07/20] dt-bindings: riscv: add Smcntrpmf ISA extension descriptio=
-n
->     (no matching commit)
->   - [v9,08/20] RISC-V: Add Ssccfg extension CSR definition
->     (no matching commit)
->   - [v9,09/20] RISC-V: Add Ssccfg/Smcdeleg ISA extension definition and p=
-arsing
->     (no matching commit)
->   - [v9,10/20] dt-bindings: riscv: add Counter delegation ISA extensions =
-description
->     (no matching commit)
->   - [v9,11/20] RISC-V: perf: Restructure the SBI PMU code
->     https://git.kernel.org/riscv/c/2d54bac9e935
->   - [v9,12/20] RISC-V: perf: Modify the counter discovery mechanism
->     https://git.kernel.org/riscv/c/d03059d2681d
->   - [v9,13/20] RISC-V: perf: Add a mechanism to defined legacy event enco=
-ding
->     https://git.kernel.org/riscv/c/e0cbd78868fe
->   - [v9,14/20] RISC-V: perf: Implement supervisor counter delegation supp=
-ort
->     https://git.kernel.org/riscv/c/14e7a76e9638
->   - [v9,15/20] RISC-V: perf: Skip PMU SBI extension when not implemented
->     https://git.kernel.org/riscv/c/0a44572cfe1f
->   - [v9,16/20] RISC-V: perf: Use config2/vendor table for event to counte=
-r mapping
->     https://git.kernel.org/riscv/c/9ef0496c5dfe
->   - [v9,17/20] RISC-V: perf: Add legacy event encodings via sysfs
->     https://git.kernel.org/riscv/c/b2fb86c9da47
->   - [v9,18/20] RISC-V: perf: Add Qemu virt machine events
->     https://git.kernel.org/riscv/c/8aed2e9fc76e
->   - [v9,19/20] tools/perf: Support event code for arch standard events
->     https://git.kernel.org/riscv/c/13c07cf38645
->   - [v9,20/20] tools/perf: Add RISC-V CounterIDMask event field
->     https://git.kernel.org/riscv/c/b06114f8e746
->
-> You are awesome, thank you!
-> --
-> Deet-doot-dot, I am a bot.
-> https://korg.docs.kernel.org/patchwork/pwbot.html
-
-One issue in the applied 14/20 (14e7a76e9638): the firmware-counter
-branch from the v9 patch is missing.
-
-    } else if (pmu_sbi_is_fw_event(event)) {
-            ctr_mask =3D firmware_cmask;
-    }
-
-Without it, rvpmu_sbi_ctr_get_idx() only searches *rvpmu->cmask, so a
-firmware event can never match a counter. Together with the
-uninitialized cinfo in 12/20 (d03059d268), firmware perf events are
-unusable.
-
-Since the applied patches differ from the v9 posting, Sashiko only saw
-the v9 code. If the applied versions were posted, Sashiko could review
-what actually goes into v7.5.
-
-Sashiko still lists a number of findings on the v9 posting:
-https://sashiko.dev/#/patchset/20260807-counter_delegation-v9-0-58658104e48=
-7%40meta.com
-
-Thanks,
-Yunhui
-
->
->
->
+Zxyan Zhu and I found it independently. I found it during a local
+Sashiko review of our XGMAC external timestamp series:
+https://lore.kernel.org/netdev/cover.1796744156.git.jjc@jclark.com/
 
