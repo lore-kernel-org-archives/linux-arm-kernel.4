@@ -2,62 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B3A606A338
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 13:55:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1AD0606A686
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 13:55:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VBsZ7npz;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=I7mTVVM0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RiRr/PT7;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wVpD3hXO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=GXZuIO54sDHmAR38hPhUKxQcYpHdeFEipzWPrFK3FYY=; b=VBsZ7npz1KRJ1vq4ow4Qf45yQ2
-	6hcLUSBZUHXU0OCftRsJYIXI92P0Eer/wqiWPlzAkq3/5IWBiethBaXOheexcKeholJAdq9Q6ISL6
-	nm57Y5j7naGjRrTeocplZArzAKdKFQV5CFGk4a8hPI/Qtm+vhyvlSJRc9WawZc/skVo7h7kqx9wql
-	SZT1xwvFM52G/ZDRqELpgpmMMbRXrRQ7be5H6WYJgHLiqGtdDr5746dqfWkAKO1vAm3DjEp4Xn3LW
-	ltHht5GSpg4iRc6AVFEQHGQuaGN0e8/7XFJktA9aW4vcQDJJlm8dB7G10wtbGy4Vf3DKojrDlO5m4
-	oD2nlcWg==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=+g10Q4XiepzZINZpMMu8FAQCeUj+Y0A5fM8VnN+jhGE=; b=RiRr/PT7j51/d3
+	QLAP8GdTlMFm7w8hIBlZ5aBNR+WTOma/Ks6WivYznOr4gx4N9bQdNXB0kg06RBED36U5l8N8PNxOP
+	8T304Jx8ytMhctv6Y8JGID7hT60+TWU3qYCUdwFJKpW6BjB3fTvfVoVQvri2pai9qltHM9tltCQBs
+	Bx3r4tCmfsHdBac4GPYm78lixbTweh3ZcDXF1kVPs4V0bv172cAM/DXN+aR1qKtJz4Jy9TVhehR3F
+	jVc2dORYC7vLQ+H3leHWUqEVKmwlbcL83z/U6TUtv1aaQmcsU2rp9e04TdunOJGLL5nvObImX4CeU
+	Dpw5xyqMezUas5M6jgVg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbI8n-0000000CBtv-02EG;
-	Wed, 09 Dec 2026 13:55:29 +0000
+	id 1xbI8u-0000000CBvu-0Os3;
+	Wed, 09 Dec 2026 13:55:36 +0000
 Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbI8k-0000000CBt7-0Bav
+	id 1xbI8q-0000000CBup-3Am7
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 13:55:27 +0000
+	Wed, 09 Dec 2026 13:55:34 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 3F1231A19E0;
-	Wed,  9 Dec 2026 13:55:24 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 401EC1A19E0;
+	Wed,  9 Dec 2026 13:55:31 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 103DF601DE;
-	Wed,  9 Dec 2026 13:55:24 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B632011ED1862;
-	Wed, 09 Dec 2026 14:55:11 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 13C91601DE;
+	Wed,  9 Dec 2026 13:55:31 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 263EF11ED1832;
+	Wed, 09 Dec 2026 14:55:23 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796824522; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=GXZuIO54sDHmAR38hPhUKxQcYpHdeFEipzWPrFK3FYY=;
-	b=I7mTVVM0uMZoRq8AOUmdvmtJxSAkz/Q9qzeDQe70MySOYmUgHD+jgrX9tWsq6s0yU7oYu9
-	UzzgOMqk6FAo7/FyLi7amnuLtLe9N6lKP+7Ya50bslXdmycCvIRlWnikjB4Ygd+zm4W7xG
-	35rhChM6bMXQmvuPHno3c8nd6T4HQV0P4hGngV3miSYXQvVCXI2xRGjsohk60GQtAu9qZk
-	Bb9FLQahljKRHLhsAiTCS+r+66eMNb5yNewDZ599vLXo8RNrD3uYYybCmUxaQ75aGa3ef8
-	iWFA0gJkzJfJAdghOH+voGMI7AUrKLCCg4tanPJm9VdCwVimO28UnwEkF9cOkQ==
+	t=1796824526; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=+g10Q4XiepzZINZpMMu8FAQCeUj+Y0A5fM8VnN+jhGE=;
+	b=wVpD3hXOcjUhOYe0Cvg1bnEJe/CEZzZckSr4IfuRCqOK5nPAe6FD9ckLFs0ZwSaEqDTs1f
+	jUIwXdDMs+O2AwzjkqgznUcr7KU2rsRGna81E2aFmUSniR4AUBun+3DbxpFn3VQPvEnlRa
+	utmgCb3gY+C1i49YnQrvSsgKexnmTG1qv8nMJaQ8QfGamvsMLXs2bW75Zhzb2Mli6PZjk8
+	BhCNT/Qz1G+DkTt6jyCFvOyhteu2GBgJdKaJNFJO1bnI/mP4UaPHANfg1iW+Tx+5pwvMOp
+	mEx3VhDe5IkpIUiBs3sinqrKf0NN4Nig8d0+948ocDCH7ER1bDWIJMmmV6I+Xg==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-Subject: [PATCH v3 0/5] arm64: dts: nuvoton: Improve MA35D1 support
-Date: Wed, 09 Dec 2026 14:55:08 +0100
-Message-Id: <20261209-perso-ma35d1-upstream-dts-v3-0-ea3af72cf809@bootlin.com>
+Date: Wed, 09 Dec 2026 14:55:09 +0100
+Subject: [PATCH v3 1/5] dt-bindings: nuvoton: Add NuMaker compatible
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43NTQ7CIBCG4asY1o6BoT/WlfcwLihMLYktDSDRN
- L27tBvjxrh8v2SemVkgbymw025mnpIN1o055H7HdK/GG4E1uRlyrPhRSJjIBweDkqUR8JhC9KQ
- GMDFA03SVMISaC83y/eSps8/Nvlxz9zZE51/bqyTW9R81CeDQtijrztRaajy3zsW7HQ/aDWx1E
- 36shhe/LMyW5JqwLFXBRfdtLcvyBq08F0cQAQAA
-X-Change-ID: 20260813-perso-ma35d1-upstream-dts-99f61de2c01c
+Message-Id: <20261209-perso-ma35d1-upstream-dts-v3-1-ea3af72cf809@bootlin.com>
+References: <20261209-perso-ma35d1-upstream-dts-v3-0-ea3af72cf809@bootlin.com>
+In-Reply-To: <20261209-perso-ma35d1-upstream-dts-v3-0-ea3af72cf809@bootlin.com>
 To: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
  Andrew Jeffery <andrew@codeconstruct.com.au>, 
  Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>, 
@@ -70,12 +67,13 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
  openbmc@lists.ozlabs.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
  Miquel Raynal <miquel.raynal@bootlin.com>, 
- Conor Dooley <conor.dooley@microchip.com>, stable@vger.kernel.org
+ Conor Dooley <conor.dooley@microchip.com>
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_055526_646776_00E5AFA7 
-X-CRM114-Status: GOOD (  10.13  )
+X-CRM114-CacheID: sfid-20261209_055532_943302_F03430F5 
+X-CRM114-Status: UNSURE (   9.25  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -95,49 +93,34 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-I am in possession of an MA35D1 NuMaker board. The SPI controller has
-been contributed, but:
-1- it lacks a DT description
-2- it does not work with current clock driver
-   [fixed]
-3- it can be improved
-   [done]
+The NuMaker board is a carrier board on which the MA35D1 SoM may be
+connected. It has a lot of available peripherals.
 
-This series is addressing #1.
-
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
 Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 ---
-Changes in v3:
-- No change, just resending the DT bits alone since the clock bits have
-  been applied.
-- Link to v2: https://lore.kernel.org/r/20260904-perso-ma35d1-upstream-dts-v2-0-30ce255a401f@bootlin.com
+ Documentation/devicetree/bindings/arm/nuvoton/nuvoton,ma35d1.yaml | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Changes in v2:
-- Edit the binding file to mention the new compatible.
-- Add a model and a compatible for that board.
-- Link to v1: https://lore.kernel.org/r/20260813-perso-ma35d1-upstream-dts-v1-0-bb237fd7c3c2@bootlin.com
+diff --git a/Documentation/devicetree/bindings/arm/nuvoton/nuvoton,ma35d1.yaml b/Documentation/devicetree/bindings/arm/nuvoton/nuvoton,ma35d1.yaml
+index fb190db61525..972f71a7449c 100644
+--- a/Documentation/devicetree/bindings/arm/nuvoton/nuvoton,ma35d1.yaml
++++ b/Documentation/devicetree/bindings/arm/nuvoton/nuvoton,ma35d1.yaml
+@@ -18,7 +18,11 @@ properties:
+     const: '/'
+   compatible:
+     oneOf:
+-
++      - description: NuMaker carrier board with an MA35D1 SoM
++        items:
++          - const: nuvoton,ma35d1-numaker
++          - const: nuvoton,ma35d1-som
++          - const: nuvoton,ma35d1
+       - description: MA35D1 based boards
+         items:
+           - enum:
 
----
-Miquel Raynal (5):
-      dt-bindings: nuvoton: Add NuMaker compatible
-      arm64: dts: nuvoton: Add QSPI0 node
-      arm64: dts: nuvoton: Add NuMaker board
-      arm64: dts: nuvoton: ma35d1: Drop HXT clock output name
-      arm64: dts: nuvoton: ma35d1: Add LXT crystal and clock-names
-
- .../bindings/arm/nuvoton/nuvoton,ma35d1.yaml       |  6 +++-
- arch/arm64/boot/dts/nuvoton/Makefile               |  1 +
- arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts    |  7 +++-
- arch/arm64/boot/dts/nuvoton/ma35d1-numaker.dts     | 42 ++++++++++++++++++++++
- arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts    |  7 +++-
- arch/arm64/boot/dts/nuvoton/ma35d1.dtsi            | 14 +++++++-
- 6 files changed, 73 insertions(+), 4 deletions(-)
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20260813-perso-ma35d1-upstream-dts-99f61de2c01c
-
-Best regards,
 -- 
-Miquel Raynal <miquel.raynal@bootlin.com>
+2.56.0
 
 
