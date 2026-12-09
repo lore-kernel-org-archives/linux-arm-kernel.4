@@ -2,78 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21D71606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24AA8606A32D
 	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 08:17:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PypPBI5d;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=NPJ50sMW;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=D8uHiMUe
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y5lC5cku;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atyFPNZw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	References:Message-ID:In-Reply-To:Subject:cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=V7YE2t1zblT7sDrH/zG6njPG9BDL3v5583LyKe6KyA4=; b=PypPBI5d2lw7Tls/QAA+7oIKca
-	pYJm5dgZYgFZdqXTeroREIrj6P9s3V9i+UdIzdt0DrM+/UvujVcu9hNYhD9Ayyx0Als8WBl1u4JHT
-	gvoN6C1WaLGxuHPbl8f3VHiHsrZZcPez5V4TVGN8d+qhV/uEPKnWAPwAKUlaxSjn/rGkbNACV+ybS
-	15uuXgGekjHFra8SOXD2DMZPF56HA2nzPNiY1BViYIWLdns9mxtKBRLo4gpv/D/Hfx573n8WXVL4X
-	/vf3A9PClDJP7+qPxUQxtAY/DIrF3NDdw8M/UKwA3Mb9JgNby9+9BWIEgW1y0IPyE0aDBV6b/AKnP
-	JgjE++Sg==;
+	bh=W2NAHQo19BMhHQuDLpYtri2l2QsYGk9Ks27/eAoaDRs=; b=y5lC5ckuE1E64PGiqoQxhvF5fA
+	ywwb3uwYxmLjNmkXWUYO+Xy2ho18pfPK5+0WiQNAxOU9FquRRGrlhVqnIoDthd68AIt9hAouciGIH
+	sMkudq4iZNLIynJGrIfS2rWH2pGSIReYFqOU8AIYlLNrHWBgFw3RwWfXsWf1Yq870rpIYtuRxu9U4
+	yCunSZrw7EpLfkeuaUH5OQrHKnQoNA6OFAq9Cli5+cNjABYoN/5ZiqJIXR1WYfoNBuWODnEdhn1F1
+	JOg7C5pQJtF+Dvpi4c1YOmx9UnSzsJsN0R+bO6pDsWs3pgoG44DgZVM3xQZO9bfQsHffz29NyDJH9
+	JCA0ogzA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbCrf-0000000BCSL-1aKu;
-	Wed, 09 Dec 2026 08:17:27 +0000
-Received: from galois.linutronix.de ([193.142.43.55])
+	id 1xbCrc-0000000BCQL-1oKl;
+	Wed, 09 Dec 2026 08:17:24 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbCqs-0000000BCKV-3PSu;
-	Wed, 09 Dec 2026 08:17:02 +0000
-Date: Wed, 9 Dec 2026 09:16:34 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796804196;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=V7YE2t1zblT7sDrH/zG6njPG9BDL3v5583LyKe6KyA4=;
-	b=NPJ50sMWlcoe9gy6WUEGOoV3ZLsWzlCMINJmpLXCM11h9t3J7/OXz49eMr3pVrX0a0eP6X
-	9a7UrSP/v2Bpi2tlej9XlE0xD6CML4Mja27C1tXxv06JrlSCfZ+8K6R+8bM+d/hS8UiqQ6
-	u2FrGhX0R+2YbMpLOZTee6P9IZAeHyfRIt9QiN1T1cQuD0CtH0fOLYsVreUESAKht2WvWd
-	cJ9toj41/w/AvT1AkTXOaNDB0qZVhoybmmIj1mZ4uW2VZOYyyeRRNbVIYZgQx+HaFi/o3G
-	jubSezEYFyhRWt66WjWsnkB69xvK5WJTSbCSs8MVUYzqGJn0ZHJOA1GrCc6BIA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796804196;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=V7YE2t1zblT7sDrH/zG6njPG9BDL3v5583LyKe6KyA4=;
-	b=D8uHiMUe0Qbj4O8kWmkH0Cj0oLyZNrD1wLxDn5SJ5ZMrxny1W+tPtZ34ybM0jndrmWQr6D
-	zZgJkBXrPKcmxKAA==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Ulf Hansson <ulfh@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Xin Yin <yinxin_1989@aliyun.com>, linux-mmc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org, linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH] mmc: meson-mx-sdhc: use raw spinlock for the regmap
-Message-ID: <20261209081634.ZQ9pFasM@linutronix.de>
-References: <20261209034654.237594-1-shanshanzhang711@gmail.com>
+	id 1xbCrA-0000000BCKw-12wk;
+	Wed, 09 Dec 2026 08:17:00 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id AECF544EA5;
+	Wed,  9 Dec 2026 08:16:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 856431F00A07;
+	Wed,  9 Dec 2026 08:16:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796804215;
+	bh=W2NAHQo19BMhHQuDLpYtri2l2QsYGk9Ks27/eAoaDRs=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=atyFPNZwSYlB28bZZ/2OrrfasNVG4Hxz6P4ZaHvHAaVAGhIYYL6fuWB1ZUlLMSP8p
+	 FYc8vcz4CWzOswLiP/VMmLv/wcb/RnPcGeFD/jo7YHbHjMgsYu6Y/lCc6k9UyrlJ2L
+	 z96vuPGIUupASjZdBPvlwdnDFzlG0Mfin2GTBLU/NnppmaL3nfwRj/cvP4+9rxKP1U
+	 NqxS+RcaHfvEDwMme5NWYOP5AR6WDpzhLGXsmLfJZJAxPrvhZTalVs3I2FpjRAKIyh
+	 5oa/ruRfAq11QWyqiV4VPfX1/GyPIHqG/0ZFjMMD7JJOZSMczxX8VeMsC6vAV0QjE3
+	 chXYNrPDJve2g==
+Date: Wed, 9 Dec 2026 01:16:52 -0700 (MST)
+From: Paul Walmsley <pjw@kernel.org>
+To: Atish Patra <atish.patra@linux.dev>
+cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+    Anup Patel <anup@brainfault.org>, Ian Rogers <irogers@google.com>, 
+    Rob Herring <robh@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+    Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>, 
+    Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+    James Clark <james.clark@linaro.org>, Namhyung Kim <namhyung@kernel.org>, 
+    linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+    Conor Dooley <conor@kernel.org>, linux-kernel@vger.kernel.org, 
+    linux-perf-users@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v9 13/20] RISC-V: perf: Add a mechanism to defined legacy
+ event encoding
+In-Reply-To: <20260807-counter_delegation-v9-13-58658104e487@meta.com>
+Message-ID: <408a90ca-9544-1247-0505-180d9dbe6515@kernel.org>
+References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-13-58658104e487@meta.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261209034654.237594-1-shanshanzhang711@gmail.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_001700_823859_8C2B0160 
-X-CRM114-Status: UNSURE (   7.29  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -4.4 (----)
+Content-Type: text/plain; charset=US-ASCII
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,24 +80,24 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-09 11:46:54 [+0800], ShanShanZhang wrote:
-> meson_mx_sdhc_irq() is registered as the primary handler with
-> IRQF_ONESHOT. Handlers of such irqactions are not force-threaded on
-> PREEMPT_RT, so it runs in hardirq context.
-> 
-> The handler reads ICTL and ISTA through an MMIO regmap. MMIO regmaps
-> use a spinlock_t by default, which can sleep under PREEMPT_RT.
-> 
-> Set use_raw_spinlock so these atomic-context reads use a raw spinlock.
-> There is no functional change without PREEMPT_RT.
-> 
-> Fixes: e4bf1b0970ef ("mmc: host: meson-mx-sdhc: new driver for the Amlogic Meson SDHC host")
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
-This looks correct.
-Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+On Fri, 7 Aug 2026, Atish Patra wrote:
 
-However, this has been like this since day 1. I don't understand why
-this is split into two handlers. Couldn't this be just one?
+> From: Atish Patra <atishp@rivosinc.com>
+> 
+> RISC-V ISA doesn't define any standard event encodings or specify
+> any event to counter mapping. Thus, event encoding information
+> and corresponding counter mapping fot those events needs to be
+> provided in the driver for each vendor.
+> 
+> Add a framework to support that. The individual platform events
+> will be added later.
+> 
+> Signed-off-by: Atish Patra <atishp@rivosinc.com>
+> Reviewed-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
+> Tested-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
 
-Sebastian
+Thanks, queued for v7.5.
+
+
+- Paul
 
