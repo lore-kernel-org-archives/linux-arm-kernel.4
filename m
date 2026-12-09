@@ -2,105 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E354D606A339
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 11:30:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 268A4606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 11:32:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zu2Z4Li6;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=r6uKo883
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DE1URWgc;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k7DISQhx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=D9wprjg2kB9szjh5pdQzZaf6R3187kwaf4Cdt/dfJP4=; b=zu2Z4Li6RudMIYBgKLq1kTFsFE
-	TKGSbXuB4R2ocjXu/GEQ2YN6uVkt8EjsI/c2v3wSWZqv3zxERme9IYdna5f7/7OfLj5CUdZAavZyL
-	2mElex7hPjugmwjClVeHuDJNwAZRTvEng1xekZGRUwGay3gdZ6LFRYvdCxeEU/R/Mjt68dyLog+aP
-	vfBEdhw2qGjhucD2Wtn8a3Uf0PEZxoTGXHW9NS+cSkaU3qe3y2HfitGsGwkksSGaYTDf27/MzqUYb
-	oUr9/4oeMMqvvj34VxHnRi3OH+1nFKPmmA5awrVVlWl3U828u21GZA/kduz42A2LA887ly1Dnru8c
-	tJh82f7g==;
+	bh=vFYOaV17q8wRq9AoP8CbTkOFqnK8TYmoMVZcIBGC1FE=; b=DE1URWgcPIAa4t6UvXjDDndSzq
+	/AilAamFWtrk91EK9seDiOI8+chChZMwUd92rUiSzvJqLOXP1mpdzlJz0q4BU9atgYve0TpvSTG4S
+	jEC7VGr90o6iWmMgtqWmyKG9ATwohSIiDkaXnK/tTYFyaxEqqK/Xfeeal0ikgk85eGhubSRYUdZ+X
+	YfPMyn5vJWS8KMM0ohPPg3yBfuqk1brxfy5vZ4qFThDYmgQXZei8umuZ6P6v485NB+gA8UKykxwv2
+	lJIUiultEX0n5ppS3FnQbTqfSX71INXW7SZ+gUoFcddIKv62dADQGuylOli89Z2dXroUYQL0lZxE7
+	x77xk37g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbFs1-0000000BqCo-3ib1;
-	Wed, 09 Dec 2026 11:30:01 +0000
-Received: from mail-ed1-x529.google.com ([2a00:1450:4864:20::529])
+	id 1xbFuF-0000000Br9v-0gjc;
+	Wed, 09 Dec 2026 11:32:19 +0000
+Received: from mail-pg1-x533.google.com ([2607:f8b0:4864:20::533])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbFry-0000000Bq92-2Dmz
+	id 1xbFuC-0000000Br7q-3M25
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 11:30:00 +0000
-Received: by mail-ed1-x529.google.com with SMTP id 4fb4d7f45d1cf-6b7ddb99db4so1087789a12.0
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 03:29:57 -0800 (PST)
+	Wed, 09 Dec 2026 11:32:18 +0000
+Received: by mail-pg1-x533.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so244535a12.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 03:32:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796815795; x=1797420595; darn=lists.infradead.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=D9wprjg2kB9szjh5pdQzZaf6R3187kwaf4Cdt/dfJP4=;
-        b=r6uKo883oDkuMPG7ZwsNw3IsgBwTkZE9vn6hNh80t9bYkkkUwW1S+3POD9oS9Y0NWZ
-         8N9+Jghb3FozDBa1b8X172oh4Krn0PwxbKS9VVGHg3izDl28RV9d+9MKLOj4csTDPW6r
-         1O9y9yCRnGueJihtue5cVYoOZVo6toj8I4G7AKpr9gUQKnnYjI0/7UgTfuXotUZG8syE
-         XErCXe2mqkx3sQblm3kT5x60Uwdw8gzvLUBi9pMeRt7tK4tf15BEadY2vA6lJiBS2FT6
-         h6IdHaXb2rPenv/N8fUKxESZUvs82zi0J/oX9fkL6aX/ZWwvLK4maoGmG7uO0Wk6s3Ao
-         I72w==
+        d=gmail.com; s=20260707; t=1796815934; x=1797420734; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vFYOaV17q8wRq9AoP8CbTkOFqnK8TYmoMVZcIBGC1FE=;
+        b=k7DISQhx9Wu8ybBfpeBhUuWSWLzoS+/HMHvwYITPiwHeJnPEEsq8WnLuu7L9jlV6iM
+         oUEd6vSeJmhMXP1sdaJ8vPxrCQd21vAAn6OAF3QcnIDRRDzUp5WyjUrPIg5IP+8RBrpW
+         CYmdOmHSoCzQ+oO77RI2/35xxWZEmZBO2QcCQ1pEJUXJxSgZYvUcUR0i93WSNkOZd3fr
+         5rxNQk9SUV1OU6ky/FMqFGIFZXQGQ8CgNqVcKAf7ovEv69hMjs4DJUkBdNHum1ke1pdB
+         xWMbS1DKCG6n3ckCunIz+RRxTbzS3pHObyytZLIv3fGVuMuVvFVCklJJnVzy4jjMYQAh
+         JiUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796815795; x=1797420595;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=D9wprjg2kB9szjh5pdQzZaf6R3187kwaf4Cdt/dfJP4=;
-        b=vpB/pxDIRaZsuRYLZxZeABTvOeBBENzlhM24Urdybgo3nrny4W2vyDkOxLBwyyqpWz
-         X2g9K2cyIzh1EZwUTgijuADLRFRf+B3yTB/UuLdiXHYW6spa7qxU9R4B5p+scyTf/cVN
-         opPSFTyLmuQArwuwLLA/kKJg9JVt+5KPYA74GHs/gTQH/N0qMGcv3HIMiX9G8oNzWsdn
-         gE5E4bvyvY66YILH8pFKIjVpm1g1cL1TWLRh7zBwXyl3cIkmr5w5wF1LKczmCaFh5CRz
-         3TJH9JlQTHQdp0gMfrh8m9q1tRdvTfoRx/Bbl0a9co3dwZnM0xpGYpnDI5AC+N7DDdEb
-         W9lg==
-X-Forwarded-Encrypted: i=1; AL+hErFijawsJR/XdFDBN6M6GMNFKrNWvTdC+v9xKxmG48knF+y9iQx0rowQq9sd9KWT8R6ptV4j5+ZFkYZ6P7orWGeJ@lists.infradead.org
-X-Gm-Message-State: AB4q+uHKuzc3+uOMFMszObmpDun8TGoCTJLqKg8UgQqDfWAgIQUdYFlE
-	NKKHge1Uj65QUDtdjOk/jO2BT4tozh07oCuU78A5WC1K80BziVIpP/GUj4bz6iq2kzQ=
-X-Gm-Gg: AZFdTZc/v2XkMrjyZam4wC9sos1x/v6USddOvBYErB6BrLtVc7RXvMX1YxuzcT687WO
-	s5ErHtl5ugVb3og20M+mDaNihJB8/wcif8r5SCHFehiONIKGfTswfiinYRAahuKDjTuW9BD2sYp
-	zrcvGQTtSFhetKbE7faC6ehKdPUAhxPlgoH26BOnfuzTqzcxqL/gErtGh7qEfnwlRIZjBrD/SIg
-	SI4l9docdsv1ZFeJ6JVE2WfNBBLIQXPt8Ws5wbdqpxON0NaF+ouXfFAz9/RKH7utx6J4GXo7lB3
-	Hg5ao9wegQeoSwXwb3cCfdEVDhulG3oo/7C1uuBnmsHZ10UL6K1IQYtfNgmfImV/nJL6toSdR31
-	CqT5cFYFkV2a0msFu+V3Fj13ZWW9eR5x6TysPErCYenyfm/IUcJy1uJycgFySkMI2pvQ0OzpbVS
-	5PQ6Q+u4lci9GcqGjRkbRZAmtq8TMQKdBokkAMYVS8pcQ2g4rpxL/hmfWjG5EIsd9XkVdRh+KD5
-	YUC5WtLk5+Mb2WfazdHxVhtAl4+NJKGrxNwUF9bSWUlb0hs0X8kjJILVTmLRxwCJur48AhXKTlr
-	CMsGYoLyVEJLCpNbY7tXj9zL5ifOVHFQwP0iTTtEioOeUV4Ur/uKvZwU/uzBPGujkfL4yJO6BZw
-	e9jgWPbC+HmovucXlXw==
-X-Received: by 2002:a05:6402:2803:b0:6bd:7b92:bf31 with SMTP id 4fb4d7f45d1cf-6be65f605bcmr1323648a12.38.1796815795321;
-        Wed, 09 Dec 2026 03:29:55 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be66671583sm600632a12.32.2026.12.09.03.29.54
+        d=1e100.net; s=20260707; t=1796815934; x=1797420734;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vFYOaV17q8wRq9AoP8CbTkOFqnK8TYmoMVZcIBGC1FE=;
+        b=sQ8ZVUWFUd46LLDlCgZi+BrfXJmstjy9rC7kvEWS+un66sbLzI3mIMl8a2yX6mn6rN
+         jVxeykhiL2sZBkD0JLEvY/RuYFBtVI93Boxbz4WCy7jzfhtlPnOB+MnxAPNmF8wyYorK
+         7EOd/lDox5bK5JcPFE4+H5/0oYYclOcaDgu+9Jkh8Q7VWkBlMwnlx+ZqEP1QT8+Z5z2U
+         xBhuBPUyQ+rNbWZUfQ0UFwnqM+SB3uA5bV+ZwZ5Nw+tYvsI5wgeMFF5cw2EVLs6OKYsV
+         jIRxtvQOdHqzuZQIqOYeTMF20i04sobX+EKQef7a1PjByTB2Fagz2tIgngNb4ngJes7E
+         QIAA==
+X-Forwarded-Encrypted: i=1; AL+hErH2/MlMUQbV8EFyBKMgKyHS/VZml8hMr5vagENXIvZHvbXfH9atgE8cQLPif+r3H3csLakRgs3Xi7nC2vnUD41w@lists.infradead.org
+X-Gm-Message-State: AB4q+uE7vC3Xvwfxo5WtyzyXKP3lF4Mn4Dq4kIUb8EBWEY7tXKa3YTc6
+	HlSSEVkQQCOh31Gf9AN3rvnGcDO0lfTINuRAupVvxUjzssoOr0VHIlg+
+X-Gm-Gg: AZFdTZeX+5yixLRLuk9/bq69j96Bepnl447wm1avAEhKEBvmCEk3nx2h6nRXAS9PVFu
+	h/8s3Occf6xAXQLR9FvP/95Uwzsz1WezfTeEUr60TUwrA2hZMFmxNo3AA1AD5lVCpQPAXb3jhrK
+	KkEq4mwSsKPvQ99rpw42BkxfnvxjqiTJ3JmerP3IiA0dYiC3rtKnvPp/kPBgWMa+ojPm4j9Gnul
+	LC5WdH8svXG3617GLcG/8yFPUvyrI6a+PLfmtcxL5YjdaLc4SbiOY+HAK4+1fVKAF+UnAXjfXTF
+	fVEblm3qvr2nWLd44DqPt2oX4TxzUfUErc0era3PXwMIKqDzTFdJgkbcChF6MASoLK9WwExh/h2
+	HcWfi7Aut7sLxBsBoLgbn0HF1S32YgpfAtdJ+UaknCDNAou+m7saQEN60aUW3DTEKfuAfmQiMLJ
+	eKlayWZduFE7iXBUnt8ZsWSERihca0J03b5gV8g/kOqtXmGKmzM+d5xuGxN4iyh0emVb1z1vBHg
+	f3qGYgzle//vAX5i1oIGlVvWl0Hp8cGTwMjLgbRNiVOSUZu0dEl45QJMVQJRf4h90sLvmptPtrs
+	bsjY5HDcF5Qu8CWYSpBArK0HVvkg7WDVWb9dkaQh1nFXW7fFLTYaVL0=
+X-Received: by 2002:a17:90b:2891:b0:3b3:c3b9:7de6 with SMTP id 98e67ed59e1d1-3b86f6b85b2mr2715392a91.13.1796815934140;
+        Wed, 09 Dec 2026 03:32:14 -0800 (PST)
+Received: from server225.. ([39.170.101.209])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b884cbcf9asm1837549a91.14.2026.12.09.03.32.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:29:55 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Wed, 09 Dec 2026 11:29:53 +0000
-Subject: [PATCH v2] phy: phy-google-usb: reset USB3 PHY before init
+        Wed, 09 Dec 2026 03:32:13 -0800 (PST)
+From: leeonion.muyu@gmail.com
+To: Ben Horgan <ben.horgan@arm.com>,
+	James Morse <james.morse@arm.com>
+Cc: Ping Li <leeonion.muyu@gmail.com>,
+	Reinette Chatre <reinette.chatre@intel.com>,
+	Fenghua Yu <fenghuay@nvidia.com>,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: arm_mpam: memory-side bandwidth QoS questions
+Date: Wed,  9 Dec 2026 19:32:08 +0800
+Message-Id: <20261209113209.2440430-1-leeonion.muyu@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261209-lga-usbphy-init-v2-1-295f8b9ca13e@linaro.org>
-X-B4-Tracking: v=1; b=H4sIALA7GWsC/3WNwQqDMBBEf0X23BQ3lVB76n+Ih1g3yYIkkthQk
- fx7U+9lTm9g3hyQKDIleDQHRMqcOPgK8tLAy2lvSfBcGWQrFSL2YrFavNO0ul2w501oJbv7TZE
- xUkFdrZEMf07jMFZ2nLYQ9/Mg46/978ooambqqCU1YY/Phb2O4RqihbGU8gX9FVYArwAAAA==
-X-Change-ID: 20261119-lga-usbphy-init-a624836eff26
-To: Peter Griffin <peter.griffin@linaro.org>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>, RD Babiera <rdbabiera@google.com>, 
- Neill Kapron <nkapron@google.com>
-Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-phy@lists.infradead.org, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-X-Mailer: b4 0.14.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_032958_623257_E08AD80F 
-X-CRM114-Status: GOOD (  18.83  )
+X-CRM114-CacheID: sfid-20261209_033216_843428_2F4FEE9B 
+X-CRM114-Status: GOOD (  15.16  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -112,115 +101,90 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-google_usb3_phy_init() assumes that the PHY is in reset and that the
-Type-C Assist (TCA) block is in its power-on state. Neither is the
-case when the driver probes for the first time on Pixel 10, where the
-boot loader has used USB before: the PHY is out of reset and
-operational (lane0 phystatus is low right away, whereas it takes about
-12ms for a PHY that really was in reset), and the TCA has been
-switched to USB already (TCA_TCPC reads 0x1).
+From: Ping Li <leeonion.muyu@gmail.com>
 
-When the PHY is initialised in that state, the soft reset of the DWC3
-controller hangs in about one out of four boots on blazer (Pixel 10
-Pro, 12 of 50 boots), with DCTL.CSFTRST still set seconds later:
+Hi Ben, Hi James,
 
-    dwc3-google c400000.usb: DWC3 controller soft reset failed.
-    dwc3-google c400000.usb: error -ETIMEDOUT: failed to initialize core
+Four questions about resctrl's memory bandwidth interfaces and
+tooling, from a platform we are bringing up with five DSU clusters
+(each with its own L3) and ten DDR-side QoS MSCs (memory-side).
+The real DRAM bandwidth is around 600GB/s; each DDR MSC sits on an
+interconnect port whose theoretical maximum is 512GB/s, and traffic
+spreads roughly evenly across the ten ports.
 
-In addition, google_usb3_phy_power_on() waits for the TCA to report
-that the transition to 'no connection' has completed. The TCA starts
-that transition by itself after a power-on reset (TCA_TCPC resets to a
-request for it). Without a power-on reset there is no such transition,
-and the wait only succeeds as long as the event is still pending from
-earlier. Just asserting the PHY resets before initialising the PHY is
-therefore not enough: the event was gone in 8 of 32 boots then, and
-powering on the PHY failed with "PoR->NC transition timeout".
+1. MBA granularity through resctrl
 
-So, before initialising the PHY:
-* assert its resets and drop the reference clock request, which is the
-  state google_usb3_phy_exit() leaves the PHY in
-* clear the TCA's events and request the transition to 'no
-  connection', so that google_usb3_phy_power_on() waits for a
-  transition that this initialisation has caused
+MPAM's MBW_MAX is a 16-bit fraction of the bandwidth at the MSC's
+location, but resctrl's MBA schema is a percentage, so the finest
+step userspace can express is 1%. On our platform this is coarse in
+absolute terms: one schemata step fans out to all ten MSCs and
+represents 1% of each port's theoretical maximum, i.e.
+512GB/s * 1% * 10 = 51.2GB/s - about a twelfth of the real
+bandwidth budget.
 
-The resets are kept asserted for 1ms. That is the duration that has
-been tested, not a documented requirement.
+We understand the percentage ABI is x86 heritage, and on x86 mba_sc
+gives userspace an absolute MB/s target by steering the same
+percentage knob underneath - the driver does not enable it for MPAM
+today. Is finer granularity, or an absolute bandwidth target, for
+memory-side resources something that has been discussed or planned?
 
-With this, USB came up in 20 of 20 boots on blazer, and in 25 of 25
-re-probes of the controller (unbind and bind of dwc3-google).
+2. The MBM overflow worker period
 
-Fixes: 8c2b331e6327 ("phy: Add USB3 PHY support to Google Tensor SoC USB PHY driver")
-Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
-Reviewed-by: RD Babiera <rdbabiera@google.com>
-Tested-by: RD Babiera <rdbabiera@google.com>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
----
-Changes in v2:
-- rebase onto next-20261208
-- collect tags
-- Link to v1: https://lore.kernel.org/r/20261119-lga-usbphy-init-v1-1-1de4e0e6b191@linaro.org
----
-For now, I've not added stable@ as the phy driver only exists since
-7.4-rc1. If this patch isn't applied before 7.4 comes out, it'll need
-the tag.
----
- drivers/phy/phy-google-usb.c | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+Our monitors are 44-bit. A 31-bit monitor at 10GB/s wraps well
+within the 1s period, so the worker is clearly needed there. For
+44-bit the wrap interval depends on the traffic rate: about 29
+minutes at 10GB/s, but only ~34s at the 512GB/s port maximum, so
+the largest safe period has to be derived from the worst case
+rather than the expected rate - for our hardware that would be
+~10s, a 10x improvement rather than 30 minutes. For 63-bit
+counters, 2^63 bytes is about 200 days even at the port maximum,
+so the overflow worker cannot serve any purpose. Since the sticky
+OFLOW_STATUS bit only reports "at least one overflow since the last
+clear", whatever period is chosen has to stay a safe fraction of
+the worst-case wrap interval for the counter width.
 
-diff --git a/drivers/phy/phy-google-usb.c b/drivers/phy/phy-google-usb.c
-index 2acdb2b0e534..4d70b2f1cfe3 100644
---- a/drivers/phy/phy-google-usb.c
-+++ b/drivers/phy/phy-google-usb.c
-@@ -8,6 +8,7 @@
- #include <linux/bitfield.h>
- #include <linux/cleanup.h>
- #include <linux/clk.h>
-+#include <linux/delay.h>
- #include <linux/io.h>
- #include <linux/iopoll.h>
- #include <linux/kernel.h>
-@@ -366,6 +367,25 @@ static int google_usb3_phy_init(struct phy *_phy)
- 		return 0;
- 	}
- 
-+	/*
-+	 * The PHY might be running already, e.g. because the boot loader has
-+	 * used USB. Start from the state google_usb3_phy_exit() leaves it in.
-+	 */
-+	ret = reset_control_bulk_assert(inst->num_rsts, inst->rsts);
-+	if (ret)
-+		return ret;
-+	set_pmgt_ref_clk_req_n(gphy, false);
-+	usleep_range(1000, 2000);
-+
-+	/*
-+	 * Request the transition to 'no connection' the TCA does by itself
-+	 * after a power-on reset, and clear the events of what happened
-+	 * before: google_usb3_phy_power_on() waits for it to complete.
-+	 */
-+	reg = readl(gphy->usb3_tca_base + TCA_INTR_STS_OFFSET);
-+	writel(reg, gphy->usb3_tca_base + TCA_INTR_STS_OFFSET);
-+	writel(TCA_TCPC_VALID, gphy->usb3_tca_base + TCA_TCPC_OFFSET);
-+
- 	reg = readl(gphy->usb3_tca_base + TCA_CTRLSYNCMODE_CFG1_OFFSET);
- 	reg &= ~TCA_CTRLSYNCMODE_CFG1_XA_TIMEOUT_VAL;
- 	reg |= FIELD_PREP(TCA_CTRLSYNCMODE_CFG1_XA_TIMEOUT_VAL,
+Is making the overflow worker's period depend on the counter width
+something you would consider - a longer period for 44-bit monitors,
+and no worker at all for 63-bit ones?
 
----
-base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
-change-id: 20261119-lga-usbphy-init-a624836eff26
+3. User-space tooling
 
-Best regards,
--- 
-André Draszik <andre.draszik@linaro.org>
+On x86, intel-cmt-cat's pqos provides a friendly interface over
+resctrl: monitoring views per core and per process, and allocation
+control. On arm64 we are not aware of an equivalent - today we
+read the mon_data files with scripts. The kernel's resctrl
+selftests have grown some architecture guards but still assume
+CLFLUSH and CPUID in places, so they do not run on arm64 as-is
+either. Are there plans for user-space tooling for MPAM systems,
+whether porting the existing tests and tools or something new?
 
+4. Multiple DSUs and multiple DDR MSCs
+
+We currently run a single-DSU, single-DDR-MSC bring-up
+configuration, which works. From reading the code, as far as we
+can tell the full topology is not supported today:
+topology_matches_l3() requires each of a class's components to
+have the same CPU mask as the corresponding L3, and
+traffic_matches_l3() requires exactly one L3 for a
+MPAM_CLASS_MEMORY ("There is more than one L3"). Neither
+mpam_resctrl_pick_mba() nor mpam_resctrl_pick_counters() then
+selects the DDR class, so neither the bandwidth limits nor the
+monitoring would be exposed. We plan to verify this on hardware.
+
+Is a multi-L3 system with memory-side MSCs within the intended
+scope of MPAM's resctrl support?
+
+Our understanding of MPAM and resctrl here is still incomplete - if
+there are holes in the above, please point them out.
+
+Thanks,
+Ping
 
