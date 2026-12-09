@@ -2,58 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8123606A688
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 12:39:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7806606A338
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 12:39:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BqumoB2t;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8IxqkUF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nL+m+fxq;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZilW4bL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=wATbyDQrcO8RzKtffnQXQBHWIMiLghyv8BTcMUngp1w=; b=BqumoB2t/cFHhO
-	/O0RaeP2AvPKYd5pYMq1upxgKI2Momp/59FhGNvc1iUNa1p4DHqaGzdWdoi4ZVvvR2YpTzFbC9gn/
-	Kpyoz4uHKEkMMAyc0b9VCZUDB5SSzTh0cKYwGtlSBUQUqMvZuVq8F/IdW4taGe6Lj4ZavGyhk8PB5
-	MLjFeXv0yKWeFYEF4B/DBXtSgqADZZXNXhaqfU6CqJsUbjfsm0yqPM1iZo8jbpglpliBQsyYx/Xke
-	tWbzJwAfa7B+/08to+Pj/3w2X5YizSGqt1spB8XspXKK0NFDGcTIc2bjg/5lpcDKUH1VEesFiyLxo
-	8hTE6U+Ci7VHIhKsZvMg==;
+	List-Owner; bh=g0WD3Wg18GbtcDP1LASvbJvpngFfJSJQlppeRax50DE=; b=nL+m+fxqJPbNhf
+	OcWHepLW6zOXlbzWqM125Xywy3t8OWiSN8kKEvJ8n7fD8VFWLCm1T2JlZl54mFM2kNYGPwpb0uXNg
+	J4AmH9fNZRjH5qHNwsQkchN6Jw7g4uu7NcI22VkmqO84EEPhcMQsvub4HoGezyyp3ATI3Y+PYeJoI
+	KesY6jkbkdIZhT/sqDmImUWscNbusgDZhAnaWN0FCdDi4YbJYrSU3x2AhLVChxytRAb5BeB602Yfk
+	AOUYjTh1KL4sysuIn/eKtBTVMYM9D/+cA4Tf9cNy+fOINsDTmaVjmwrEzhXdq4sYhTQMzyRIjjfT8
+	pYhtAR3plm3+c7WAAehw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbGwo-0000000C1Gb-3sGJ;
-	Wed, 09 Dec 2026 12:39:02 +0000
+	id 1xbGx3-0000000C1Ka-0702;
+	Wed, 09 Dec 2026 12:39:17 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbGwn-0000000C1GV-0vSV
+	id 1xbGx1-0000000C1K2-2Vok
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 12:39:01 +0000
+	Wed, 09 Dec 2026 12:39:15 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 00EA2415AA;
-	Wed,  9 Dec 2026 12:39:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CDCD1F0092B;
-	Wed,  9 Dec 2026 12:38:58 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5DC6C40223;
+	Wed,  9 Dec 2026 12:39:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F1FE1F00A04;
+	Wed,  9 Dec 2026 12:39:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796819940;
-	bh=wATbyDQrcO8RzKtffnQXQBHWIMiLghyv8BTcMUngp1w=;
+	s=k20260515; t=1796819955;
+	bh=g0WD3Wg18GbtcDP1LASvbJvpngFfJSJQlppeRax50DE=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=n8IxqkUFgI9thr7Z6K7NgXT0wac+fg5sX1mFV3s7K7zD4A4tzxWKLN50i3OArAHDM
-	 55h7og8TRC5xpNxUbOHo2vkXc+uKuDDFUGinxm2k5bp4N9MTy0faBT9P/QoSn8dndl
-	 CJ7F94v30dNDGSAIsNVoDz0YIMciJXMfp7mSsL6rUiR7gFecNzzwY3vUxaf2g5p1xi
-	 VoaAFkor1ZtTOOJ6Zgytr9x2/0Oe6aL1fcjpwg3YFA0+thErcZPWkOeIyt+XtL0wcj
-	 fM1CILCXkxie548mPKjNk0+J3bAMjx0yO5iiaGjQipAL6JR7AJXNa2DmW+UHlnVguz
-	 J1dwo0lhriP8g==
+	b=LZilW4bLgkhWNS88tKaUW2QDoYK38CAtYcjQXhNYSUZ5NmxeiA5+ittTuq0gnhsnB
+	 FBT9zLCRXJKtMndiKO6TnJl9GLk6H+KhxJVLG+hFCt/Gac1J3eltLaWknqEE124EW2
+	 ueRkqq+l20GxZVEeAnHHFUn2WypMnl/9OYNWIre8+xx10p10CfkU+BUWxQ9BYH1Q8N
+	 S9+UIoDOuFHkxVeiIVvOuOhbFGRtGIp2x16C6lvlrij+fHnpiJf7uu69GDbUkIVNT0
+	 FATkk52kk9ruNAuWcK14r80vHKqrvACRQkSitFVzolOzwcemKyMI9VUlHPBQXhwB88
+	 dtz5q4ZZ88E7w==
 From: Manivannan Sadhasivam <mani@kernel.org>
 To: Bjorn Helgaas <bhelgaas@google.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, 
  zhaofeng2 <zhaofeng2@cmss.chinamobile.com>
-Cc: Siddharth Vadapalli <s-vadapalli@ti.com>, linux-omap@vger.kernel.org, 
- linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-In-Reply-To: <20261110070944.996-1-zhaofeng2@cmss.chinamobile.com>
-References: <20261110070944.996-1-zhaofeng2@cmss.chinamobile.com>
-Subject: Re: [PATCH 0/2] PCI: j721e: fix OF node reference leaks
-Message-Id: <179681993796.612011.3175403820565739935.b4-ty@b4>
-Date: Wed, 09 Dec 2026 18:08:57 +0530
+Cc: linux-pci@vger.kernel.org, Nishanth Menon <nm@ti.com>, 
+ Santosh Shilimkar <ssantosh@kernel.org>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261110100955.1046-1-zhaofeng2@cmss.chinamobile.com>
+References: <20261110100955.1046-1-zhaofeng2@cmss.chinamobile.com>
+Subject: Re: [PATCH 0/3] PCI: keystone: Fix device node leaks in syscon
+ phandle parsing
+Message-Id: <179681995200.612113.6031961719570038678.b4-ty@b4>
+Date: Wed, 09 Dec 2026 18:09:12 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -77,22 +79,24 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Tue, 10 Nov 2026 15:09:41 +0800, zhaofeng2 wrote:
-> j721e_pcie_ctrl_init() and j721e_enable_acspcie_refclk() resolve
-> syscon phandles with of_parse_phandle_with_fixed_args(), which takes
-> a reference on the resolved device node.  Neither of them drops it,
-> so the referenced device node is leaked at probe; and since
-> j721e_pcie_resume_noirq() re-invokes j721e_pcie_ctrl_init() on every
-> resume, the leaks repeat on each suspend/resume cycle.
+On Tue, 10 Nov 2026 18:09:51 +0800, zhaofeng2 wrote:
+> ks_pcie_init_id(), ks_pcie_set_mode() and ks_pcie_am654_set_mode()
+> resolve the "ti,syscon-pcie-id" / "ti,syscon-pcie-mode" phandles with
+> of_parse_phandle_with_fixed_args(), which takes a reference on the
+> syscon device node, but none of them drops that reference after the
+> register offset has been read from args.args[0], so the syscon node
+> is leaked on every probe.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] PCI: j721e: Fix OF node reference leak in j721e_pcie_ctrl_init()
-      commit: 52aea5b45089feb62135665fb6c09e5db45013ac
-[2/2] PCI: j721e: Fix OF node reference leak in j721e_enable_acspcie_refclk()
-      commit: 52aea5b45089feb62135665fb6c09e5db45013ac
+[1/3] PCI: keystone: Fix device node leak in ks_pcie_init_id()
+      commit: 2af531c835aedb57c1b238172f04d33ec9d69db1
+[2/3] PCI: keystone: Fix device node leak in ks_pcie_set_mode()
+      commit: 2af531c835aedb57c1b238172f04d33ec9d69db1
+[3/3] PCI: keystone: Fix device node leak in ks_pcie_am654_set_mode()
+      commit: 2af531c835aedb57c1b238172f04d33ec9d69db1
 
 Best regards,
 -- 
