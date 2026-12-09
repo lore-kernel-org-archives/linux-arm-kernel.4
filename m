@@ -2,114 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C50AA606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5FAF606A334
 	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 09:49:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XefdccBB;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=li0QG8i2;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QAaIojwS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vu6cGGJI;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Tb0N/Cij;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RAWuHKm0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=K5CMp1TONgKrywdBFASpF+q8KjhAHM39KemmRpgT0mk=; b=XefdccBBjWsrN/EsH3o2uY3gXI
-	45sC0KAFfVaO9baXk27G6LlgOcoMjNNpGGgDRhZ90S8+INzGjaABKOuKz/7qM5DU94Rm6qBkQL4jK
-	17VGWdCjDp9y6Dl7coewPkEGR6vYs9XJh07OejFs8TxKzezPw2hZFYOzdeFxf8CadpVaalLDYChpX
-	b9GDD+hUrpDSYkLA33TZPRdwRH0m0glI/Dt5SmJ4IxKzFP217yI/ZD8vhArNaSpelTcKV6R/YDDz+
-	YEgCvozdfiUdsUlDAmRMo0XN+sKE8soMYnN6emgmEy/G5foX7g6QqETCYZHJQvpmFsk8wueMPaVRF
-	MU9mWGkg==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=ze1fDNL8KwPXcd+HZGuwqZAJjvdvzQUT4Tb0zI0Dk9Y=; b=Vu6cGGJIVhpx+Y
+	v0AOeuqvTXallK3RCaFYgaT6CenU7mGNQSJJJ0V+MAf0ckEhhP5H35238VwajidAmG2iU3hBZQ9dQ
+	5nefMYIsyIEqyONgnEjQGzzpFcQfv8yB/fjd6PuqnjwwGBzMHCuHaKMsESIL+sfoDNq97MoeTNZMQ
+	8LaZzmiPuXKvGU7fPYCSdTEc8lRExKw36R3TEEXx76CEFJG/KkDGfnhnjZSAjgBBDDG97Hglgrlel
+	ck2GLYPkS+IYwAPgAmFFqchYxNvYf/SymXgbrslbXC1bwwiGExRdTbbvK9xItjXRV4bitKNQVUdU+
+	6d984yM3ok9YSx7+wExg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbEIi-0000000BSDp-1Pow;
+	id 1xbEIi-0000000BSE5-2ULE;
 	Wed, 09 Dec 2026 09:49:28 +0000
 Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbEID-0000000BS5p-3hjh
+	id 1xbEII-0000000BS8X-1ZPz
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 09:49:17 +0000
+	Wed, 09 Dec 2026 09:49:27 +0000
 Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97aJCR568893
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 9 Dec 2026 09:48:57 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97aIR5568883
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 9 Dec 2026 09:49:01 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=K5CMp1TONgKrywdBFASpF+
-	q8KjhAHM39KemmRpgT0mk=; b=li0QG8i2ahCGyNssikM9/ATX5+DRO6Qg+yrBnK
-	sU7LQl9fEA68MLbbosN60ZVlQXxeefDQHQ+nUR83NSBM6qXKktBRkvZ/QAPNGeb0
-	J47MIDCdEstPi9Z8kf7dS8+LkmjPRMlDNdPmBkPQqPHvGWZi7FDnfR3gqQZEhIFS
-	pVaSaZEyfFyKPwQr2gXgAVYyD9nVJsgLssq+HOSWyFRbxCgwytbSivG3nbhSmKH5
-	Bchjuu3la1yiRlaey8Hgs3gqsKMlbCpl3BI+vhcRIxcblf/ldHgWjfd1I53kAbU0
-	2v+/du5SyfoKC98RERK0PaRYyKghAwkMUlxluFwwbQt6SfKg==
-Received: from mail-ua1-f71.google.com (mail-ua1-f71.google.com [209.85.222.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerfh2rju-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	ze1fDNL8KwPXcd+HZGuwqZAJjvdvzQUT4Tb0zI0Dk9Y=; b=Tb0N/CijT5Ve78Pq
+	AbFrQORwroqnd79fMZy6T20KflTNtpnyQHmryXlwZEqEdEM9GBULVG3lFiMFwmhp
+	Fbe4INtWZu3Td4Uw1w19GOr6K3v6bz92JVBlq1itFL+3E2IgdbI9a8YCVVcu9tBw
+	qoTtQ8n2uthFF1QKmm7DENEGwzzxLZtM62JcNRZQDOOiTvvBPXXBMUWjZYz7B2E+
+	d4ZUGD5meG9EJIcGzmICOhEtcXt6j3CIzLaiGmEq21akz2jZzfuMRpYO2GV1cc9r
+	cpHCSbAX9W9QYmyWE77vyLqeguTfTPc9KoPThmbm9lUdos7NfGEd+P7zGw3B0lIV
+	HkXY2A==
+Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com [209.85.221.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerfh2rkh-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 09:48:56 +0000 (GMT)
-Received: by mail-ua1-f71.google.com with SMTP id a1e0cc1a2514c-99e0e774882so432343241.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 01:48:56 -0800 (PST)
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 09:49:01 +0000 (GMT)
+Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-5f0493d1a16so270046e0c.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 01:49:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796809736; x=1797414536; darn=lists.infradead.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=K5CMp1TONgKrywdBFASpF+q8KjhAHM39KemmRpgT0mk=;
-        b=QAaIojwS0AULCbxN9cvDTSx2aVIaHhdhcaLc3/wZUjIBnSJlbEL8YkE9T822p8glpi
-         Xa5TFa3ioTUm0Oanyb57tjZLyetnwIkuSlcrdL1OdKtOEqVzPI+1S8nds1UNNbRIhN8J
-         K998toN17p50FtuL4ucNi3pcwnMF75YMeDCNSh3qQe2MLYpZ5FqwxIiraEHcbgQE9Sq6
-         llHKBVDwz5XPPeg6QoRzGRcdrO+RKOWU7G2cF1ay/36riQPeoj+UP3QieUuG/hV01gC4
-         zflH1mQHifBKjrPNtOCyNDbvqJn8rQ5BeRE/6XV5zpsoa9Nl82HLkB/ej0diZQwKPOqe
-         U+8A==
+        d=oss.qualcomm.com; s=google; t=1796809741; x=1797414541; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ze1fDNL8KwPXcd+HZGuwqZAJjvdvzQUT4Tb0zI0Dk9Y=;
+        b=RAWuHKm0YmmhHXF/+a/1jTWLXdPPhnMS9HLtBWkgh9hrBw+ZaAETeY8R96airgMAit
+         CFpvqt/r9XwQhgz6vUHz1cgYIMRC1EeOP2Z5axj2bHL1iO9p24oYLseyYXpWdMsec6uz
+         nBZo/K1roPflMBZik+L//ao3ofkrENQzScOEMzhGfNmJDu5xFZs+ETkAyzQqV0bN7TeC
+         868GL6ZCxklsGsYMiF/q4U7ji8tbfSBDbBgI+9z3RHK+wDR4mESvFXAjiaBR49sTei5v
+         AuUwmUo+RzmqL11hHUEMk5sEQzZsOoEaqY7YVe/hascVIWEnLdHqhOFmIavlGvHCb1m4
+         4+xg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796809736; x=1797414536;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=K5CMp1TONgKrywdBFASpF+q8KjhAHM39KemmRpgT0mk=;
-        b=rTwgYe/napE8W2Mi2Ogh14u4R4iyt9Rlq8xMkr6+sAEGDZdoP/iXaKi9hpGJHA6Jq/
-         C3VOyiVbT8DwWefHQOzcV2Ys+KKodLYn0ispTwfwlip+G9ao8pPYkTtWab7lea2f8XgY
-         g7E6xjbGHJrhk49/sSbHIj2YSMPNSy9YOOM3ky75wSwVvt6fq8hf0hDXPW570SdMF+/J
-         X7Gje83K/6stfpPe02xZV9bRJA3kP0440BG2pWHUquv411TO6ct+p5C/117JLj8TLDUY
-         WCvCdlLBPeL48t/whj10KJwTQldl50VOCIt8r/0U2062Fh4WtrsFjpKdKYkRBS15W3Bb
-         Vj1w==
-X-Forwarded-Encrypted: i=1; AL+hErEhqv/oFL868GPKj3JqICHq3WWGHX40QPx1nN7JZDxwuxRUyoCD0FQV8hnsYITaL4FeJ2OAvR/cHvqBxzGjohdM@lists.infradead.org
-X-Gm-Message-State: AB4q+uFxOfVgzxoryIEuqYsJy5AlQ08XO6/gFyb7O4jtiiLTe/uRMU+h
-	AjbBMv0Oy1pcn+J2b+5goilADeFNPWZ0SQtBiRuR6KV3LA+18TkJwgUYMdaeefAwHMd2pFGPNzt
-	hDxxdYlEUUbGBxOFaiPfNSBoIURVQLlpK2dlwHayC7gyFpGxQud0LMpScJ26+vyzxDFlv9VzCo9
-	8scw==
-X-Gm-Gg: AZFdTZfb91rz5Bcb+qOKuJ4zGbnR+6Stbm+HswBEKFmJcjdRy8CAUNBx1QrjwRGx97E
-	hV+a/0U4g1k8Bi8B9kWZgAkY0O0aIYAIjIVoL/TTxattqeKYWVo2fgDRXaMbtjlB9freIUIiw5w
-	sfUw7ztyTjhYN+PY4Jbsk1D7Ia+4H+7vKSNPS/4y8cz1Day+Eu3eN3lpCtdAH+wVe8j/gvun2f9
-	iABX7w1LOYErHvAd0+SIh63RRCkGNv6a6wv6Ry+C+iWVNsxgV9zoXW5ASa6uOGze0Sfw4X7+3mC
-	1+J+ygc+ckQZgGchRfmbxe2Esi7uEKLT/ULwj3X4aDs3zw3ylD63McWINaBlBrOBByuxNdqyan6
-	Nu8a90zeXA3Q9KJvG2dks9/DMNHGDL+5rRDTaK5jGH/J1iKUfNnVv81VdNnDTXR2dBpD6vzstI8
-	JpUd1vEa6kld2bepQQeQtgQg4/cuv4UglIVBHgrsOZ4xKHZvV9KTwJShoBY/GeAzw=
-X-Received: by 2002:a05:6102:a4d:b0:7db:320c:8f3a with SMTP id ada2fe7eead31-7db48fc13c2mr729528137.27.1796809736015;
-        Wed, 09 Dec 2026 01:48:56 -0800 (PST)
-X-Received: by 2002:a05:6102:a4d:b0:7db:320c:8f3a with SMTP id ada2fe7eead31-7db48fc13c2mr729509137.27.1796809735513;
-        Wed, 09 Dec 2026 01:48:55 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796809741; x=1797414541;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ze1fDNL8KwPXcd+HZGuwqZAJjvdvzQUT4Tb0zI0Dk9Y=;
+        b=TdCJPJPEsjXlfHZFLooxDcD5qqJ2+9TG4sLsfptv50B4pj/G/rpF6j0DXD+HjXkke/
+         8zGk9s9k6Of5xVa+lTJxMrjJfKMSjw7o9+rs7DktI5T0vOGkTcNQyeTU4ghV9jPwte/Q
+         RXd25e6DCAvtZPX7ZNKkAE3n28LnzlvAWJnKnq9qZ5fgLJrzmdmruSz+IEazKy76m0r1
+         JVf8exfsxKa5j12gCuy+gbA19stk/XpT12XwsNXFVEVC6MJR/bffIlIThCcJoZraZ3KE
+         1qW1IIdWBc7NHY9hfz2CXRde+zWcU2B6D3zqDiTPlI23c3S2tudF0UjpXCPh8CiryouN
+         xnkw==
+X-Forwarded-Encrypted: i=1; AL+hErFfwgl2kCKyQ7Dj3H5DThrVEccnrz/g7WATr8xV0AXRQqsmUj2yMBTwYmvEeWF6CMJs4OeBY5tIpuW9S6pu22+a@lists.infradead.org
+X-Gm-Message-State: AB4q+uHQqn53nY5/pVUf+cUKnNlxuBN7NEKHZ4URBLk8bZGBdAKbqQun
+	TsktVo+/Ky6TUfP2PuoJShN131wdWmM4tSzH+D/hR//chJLync9Oc2nMbhmlus2vrmL4TUBRtZi
+	NHRz1WwH+CAh0iN2dzRGxNyrn2iOWCghq6EXsxH50DKbdsQo7ukiAFgSoitnajSL0CB5CXo41gS
+	fmjg==
+X-Gm-Gg: AZFdTZeZ+pTmFQ9QdMirIOh12eBz7DUiA1BliSzKxIcnXZkDVGpGi+XWGplLn3RuKAw
+	0V+K66TldWCBb8S96ZNKfoyfNQO67pEa8YIcRSEU5AlJRAnNEp61Aw7zm8D0vtlIQ4zAaOtk84X
+	0sUIXK4MQKcDTzwJnmBoC25zkp+llyG1g1PlCNOjf6eZZqcvSYt95PkLlTWYh8J9kURT5i79y9w
+	AuB4A9LYmlAbex//nrsXun9M9Pm1FGoRrMcDf7suAzaLFTo0lDNOjnslYZ3tAomzlLF7JKXOHvG
+	j75MenWGd7CAMytggrTXWJhTVpqMuSVkDvBFG6XhX9Nl5M97yhwDqV/d//pT5ANXCsJ9ctzJRn2
+	zZzDUFcpIErP7cVoJxxnh9IrIMTKIdtXkiFgMCGU8lCzai3mh/Jq48Rh1XxcbHDQYci58VgTYYS
+	MeMZZ9GwDGZr12xWF+7OAPvSldzjQW+qXEsT0HICbQSnReCJtwMCqlJA+Wr1rVEGU=
+X-Received: by 2002:a05:6102:6a93:b0:7db:1778:fb53 with SMTP id ada2fe7eead31-7db48fdb7ecmr677044137.32.1796809740297;
+        Wed, 09 Dec 2026 01:49:00 -0800 (PST)
+X-Received: by 2002:a05:6102:6a93:b0:7db:1778:fb53 with SMTP id ada2fe7eead31-7db48fdb7ecmr677025137.32.1796809739658;
+        Wed, 09 Dec 2026 01:48:59 -0800 (PST)
 Received: from brgl-qcom.local (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a338d12sm4888695f8f.56.2026.12.09.01.48.53
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a338d12sm4888695f8f.56.2026.12.09.01.48.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 01:48:54 -0800 (PST)
+        Wed, 09 Dec 2026 01:48:58 -0800 (PST)
 From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH v17 0/2] crypto: qce - Split the crypto driver into core
+Date: Wed, 09 Dec 2026 10:48:44 +0100
+Subject: [PATCH v17 2/2] crypto: qce - split the crypto driver into core
  and crypto parts
-Date: Wed, 09 Dec 2026 10:48:42 +0100
-Message-Id: <20261209-qce-fix-self-tests-v17-0-7845dd46b078@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAPojGWsC/3XUzW7cIBAH8FeJfC4RMzB89JT3iHrAMDSWkmzXb
- KxW0b57x0na9QEulkD2zzPMX7xPjdeF2/T97n1aeVvacnqVBfhvd1N+Sq8/WS1FNibU6LQDrc6
- ZVV1+q8bPVV24XZqyEWstyDUSTfLhr5XljQ/18Yesn5Z2Oa1/Pn6y4b77j6Met6HSquQIUCGlY
- vHh1Nr9+S0959PLy708pl3dzFHyXcmIxDnjbAuXXMtAsgcJsStZkWwN0mjy4LIbSHSTvHZdiUQ
- KrloHtULAOJDcQRp05/aaiLynylRdHkj+JsX+ADcvUi5zQQ8hVbADKRwkhK4URALtyfjgYvKj2
- cWj1D/xKNIsAfAW2cdUBxLo/xRoMF1KutaKZG6YTEhEo/4AbhZAvyyAva7gkiNmL62OLDxY2D9
- 22JM+U8Jk7Zwp8cgyR6sfBmkdVNCz0+AjRg0j6xZ2Kas/RNjT7g2aqkkmQHpk0dEa1LXn3Xi02
- eocgh2evTtaoW/tiWfDkixDYEMv8dfPC2jl85vcZpevW+h6/QvGBvO36wQAAA==
-X-Change-ID: 20260610-qce-fix-self-tests-492ffd2ef955
+Message-Id: <20261209-qce-fix-self-tests-v17-2-7845dd46b078@oss.qualcomm.com>
+References: <20261209-qce-fix-self-tests-v17-0-7845dd46b078@oss.qualcomm.com>
+In-Reply-To: <20261209-qce-fix-self-tests-v17-0-7845dd46b078@oss.qualcomm.com>
 To: Thara Gopinath <thara.gopinath@gmail.com>,
         Herbert Xu <herbert@gondor.apana.org.au>,
         "David S. Miller" <davem@davemloft.net>,
@@ -126,45 +120,45 @@ Cc: linux-crypto@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         linux-kernel@vger.kernel.org, brgl@kernel.org,
         linux-arm-kernel@lists.infradead.org,
         Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        stable@vger.kernel.org, Pankaj Patil <pankaj.patil@oss.qualcomm.com>,
-        Jesse Casco <jesse.casco@gmail.com>
+        Jesse Casco <jesse.casco@gmail.com>,
+        Pankaj Patil <pankaj.patil@oss.qualcomm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6589;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=22515;
  i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
- bh=UywkUlyCAwVVQq9uupDWXjcGjaA8HH1qkXKhamDlbNI=;
- b=kA0DAAoBBZ0uy/82hMMByyZiAGsZJAXI6sgynujoNKZI3xhZhyVPp1cBGh/INN1VtaOBeFFHt
- okCMwQAAQoAHRYhBJHlEy3ltUYde6Jl/AWdLsv/NoTDBQJrGSQFAAoJEAWdLsv/NoTD8BMP/RKV
- zhHPTXM361d5Fi4pOeJtvgbe185gG55qoda8G36zVFqwymLV2ziTfgdP5q2+AaEjTxN+01Vrlui
- +BJ6JNLb7/KCQ2tQTNBdZPfECbm05hqZldotKmmYZQFU5EQVFBcYUCaF8zU24wnmdB06ml/TcVP
- dTqqGV3MwM8Pk8wgO2T0C/ssQ//JxRUAvQrun4xB3e4Gk8Cjt/ekmOKI+9E5VoIm859RFLPto0b
- 6Z8eg3SHLW7XDdjU+yM6PegI8nxEfWhL9nZv8C+NVC74avong0XIsecWa/w+hhJanNo0N+su89h
- jQKXwyzcgF/heZ+rxl8+J7idauPJlWOeCmFkQLxdZ+mjorzjsRg4mN5gRPxQLAL3QxSDnnAYM59
- d0pevH/rd6itcUj+g18oHjWycgpuXNA/WfCZl661L/30XcjrIdwzFnSb4+KjhE4JXCR2/NpCv0x
- 3uLiBQ2uL3vtorRElaaGgzFwVbuyDtf3xhtcsbVFamqo0K1U8JiZF1FS31X/Ik8+A80F8oON64S
- gOGJm/xaMGUyxa0h2lHO1/WhxAZoiZtM0coozqGWWtCm+mz7/60nWwHnaYAIx9Yw6Eu5yP5yXay
- XZr3laaYOGrrT6fc8hscBIO87o7Clv3xw/sExvrv6oGIHqV/AJ6kr3wkaKxZ+JGQplv7mb3SeiE
- FINj2
+ bh=gCnJCuNIFEtKS5VbYOx+cBFczDZtzOALJdAbnRov388=;
+ b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrGSQFXKpMwkNT2mHVoRgT29D6v4PLhcYn6TrUV
+ a9FY9ojnGKJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCaxkkBQAKCRAFnS7L/zaE
+ w5EhEACcBO9k4YWFv/d88yilbVHgBtcHAygYnF6KYgXOn7Yn2nsDQNwnbSh6aztuOhP8NplcK5r
+ Ex7Pu7LSzowGnQFqrOcBifbjkJuD1BZGNx1xSIHx7UC5L2EcCf7FxXKqP8CYJHe7YEy6S+6vr7l
+ vFtceuoscwB7XNOnWp1Xj68HGqGRG5vwlSok5Tezz971K90PnttuakPPSCqlY8S2AZcEajFUmnO
+ 9l+pbB5wh5hMfs4aKR7ISHDSOsdEoW8sLr8FySD0jWn8HhQak48QM2w1JcchkGLN8SPzXtMfGyS
+ R+JpuAMRW/amTua9fikWwvybzPLMAlb0fAp8W1Lv6VcRhCEMOa2ErJ7Yg/XhWee0jiopfigLwd3
+ tNYHWkSHfYu4wo3yxpPXIZvHWLcNhdpgS6MUq5HAFCSgno71l322k94/f19zgXQMX+kdJ5Sf4D8
+ 7OZKv2lz8+o9ZOZM0lvpxunI8xHVSCW4+0DYesmnZzeMkajLBj7Tu99YPZ59ygdmRJ9oqYpMryy
+ jvWEt/epEmuItBT+88CyQZsBYVuvwq/aemJoW+oBEy3H88dS5nS9h4snq0T2ltv8LOhbHgx5cDp
+ cKbHiloujeSsb6RoFw6XRCSjBgFt7RyM4+lZjTlaQlHsOrWpSwGsVZAJwmU9yV+QsTw3+xZVwjx
+ O3YEARw2R02h1qw==
 X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
  fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzNSBTYWx0ZWRfX/JBZDtxZ0A7u
- MsEV1iGrd+OParIQhZACNwVwc5bbcU8M9aJbMTJ5DwA7+4i6SkydX9t6pQtNNm+k2WgHyoMHRU6
- e7LFEmSAUnP1u5fjGWr8y8y9c+U3stiV0Sw6WfdqDkQXYvu9qB5UGqEMMH1RqtUXqD5x75LRcS0
- 4aJIBAI6A6IYhtM3aBWHXVDQHLNLkNOmBH0QUNIO+OwqcIsZwTRM0NiV1H/WQ/TAQiSxMFQ95N+
- 2WCf8I8irKBwrFe8D4q2gvxtQgXtohYCWY+GGCsi7NwsZ0kPe3SlyPLKG8GrLheIQB/9E/I9qZt
- aprT6fWSwGqWQc0V7LMFKG5fwmJImGNnuB5dUgG3CzNYYeAdAEfT/gwy+9234q1WCiIxFJOVvsF
- IVvON2nDhFJ77UfKrFMPy/OQcAfHWkEU65r1TX3mAsVygro1mQzkp2P6wVPGmzTiVo2FsCHmCQt
- 5SY5uQkrvcoBQRGMcJA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzNSBTYWx0ZWRfXxxpCeMslVHDR
- j++Z3a8RZMvR4e2Wf2ZsiCsoyXD5A3RXHRPP2u2ULSljm+37JVutpR0XEuUP5bdjvravWEa2BO0
- +TxmxcUSClhAWhazZpfgjYVQHp/EudE=
-X-Proofpoint-GUID: Db7dIWhhL0AxrIBQ1QAAPrPnahYCPkAi
-X-Proofpoint-ORIG-GUID: Db7dIWhhL0AxrIBQ1QAAPrPnahYCPkAi
-X-Authority-Analysis: v=2.4 cv=Wv++otfv c=1 sm=1 tr=0 ts=6b192408 cx=c_pps
- a=KB4UBwrhAZV1kjiGHFQexw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzNSBTYWx0ZWRfXy/eEdPMgsT2N
+ zi88dP7Lv/hiKQnEj8wmR6pIRuGwJYWrMIenzLhlRjjb7cg53bId3q5GnQrpQeAhtruUXkj5C7Y
+ RMmqHddCUlQ9D1aBSfzlS+wCah6/tIuatk6wRSZZFSgaklajzDVXjSPPIkR/UouqMo+sqa0kExB
+ u22YYuJj6DPKF0EQFOVHLlnjrGnjrCRaiBT/mp4Nggl8YkG7VVzVTfX+kRmYep1iLTdPao5RQVG
+ FGjjs1bq8hfWxESBZTSc3cRxjHt4MwOAbG6YSA2PTQTYtG2RMchY3V2kupmQ5TX8REWb46nuJHr
+ fpsmJK97WOeaErjsXpeIVexuJg5uuTE6PNlkVlrL7yTn6j4lOH58OYGJDoWtQmWdxfbluTFYez6
+ 9RPJT+Zlf9nr6tS0ADeP2xki9l4Y9iAB9i7//yMDsqzS7o9ReCLRHD1yXQDFcLa+b76qw8U3qDR
+ 08TCnh++gE6JFSp1FsQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzNSBTYWx0ZWRfXyD/wJBoSsrV+
+ gW27+7TfIcjNMJrVFsy6WMz02pa0COSSduq/hfInydORjyLw6K7sbihhxMOmdWqgRjWxkKk24jL
+ ziC8nOYHgkSht+bcoJucvlSck3BFrJ0=
+X-Proofpoint-GUID: lQQOBob-iGJ6Jr2QSdb6M0U1w-N5IGf6
+X-Proofpoint-ORIG-GUID: lQQOBob-iGJ6Jr2QSdb6M0U1w-N5IGf6
+X-Authority-Analysis: v=2.4 cv=Wv++otfv c=1 sm=1 tr=0 ts=6b19240d cx=c_pps
+ a=JIY1xp/sjQ9K5JH4t62bdg==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=bC-a23v3AAAA:8
- a=EUspDBNiAAAA:8 a=4lbP6F_NndyZ5pvQ1wQA:9 a=QEXdDO2ut3YA:10
- a=o1xkdb1NAhiiM49bd1HK:22 a=FO4_E8m0qiDe52t0p3_H:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=pGLkceISAAAA:8
+ a=EUspDBNiAAAA:8 a=AYIBIWjdcUH-C1RBrXAA:9 a=QEXdDO2ut3YA:10
+ a=tNoRWFLymzeba-QzToBc:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
@@ -175,8 +169,8 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612090035
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_014858_101364_551FCB12 
-X-CRM114-Status: GOOD (  31.17  )
+X-CRM114-CacheID: sfid-20261209_014903_362516_AA908D1D 
+X-CRM114-Status: GOOD (  25.70  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -207,138 +201,635 @@ The best course of action in this case is to split the driver into its
 core part and sub-modules providing additional functionalities
 registered with different kernel subsystems.
 
-This series contains a single fix followed-up by a commit spanning
-crypto and soc drivers doing the actual split.
+This patch does several things at once but it's necessary to do this
+together in order to retain bisectability.
 
-Merging strategy: with Acks from the SoC drivers and ARM-SoC, this
-should go for v7.5 through the crypto tree.
+First: convert the existing crypto driver from its platform bus
+implementation to using the auxiliary bus.
 
+Next: add a new SOC driver that serves as the core module for controlling
+the QCE IP - its purpose is to bind to the QCE devicetree node, request
+an interconnect handle and enable runtime power-management so that it can
+be scaled down by the kernel. Its other feature is registering the
+auxiliary child devices: for now just the crypto device but the list will
+be extended as we add support for more "logical" modules.
+
+Finally: update the relevant defconfig entries: enable the QCE core
+driver by default and disable the crypto module.
+
+Tested-by: Jesse Casco <jesse.casco@gmail.com> # ASUS Zenbook A16 (UX3607OA)
+Tested-by: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+Tested-by: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 ---
-Changes in v17:
-- Make sure to destroy the auxiliary sub-devices before
-  platform_dma_cleanup() runs (sashiko)
-- Link to v16: https://patch.msgid.link/20261208-qce-fix-self-tests-v16-0-e3e69a35148c@oss.qualcomm.com
-
-Changes in v16:
-- Grab a reference to the parent module to prevent the auxiliary device
-  from being removed while crypto algos are being used (sashiko)
-- Fix Kconfig helptext (sashiko)
-- Link to v15: https://patch.msgid.link/20261207-qce-fix-self-tests-v15-0-3724c40c8844@oss.qualcomm.com
-
-Changes in v15:
-- Make the crypto auxiliary driver depend on the core QCE driver in
-  Kconfig (sashiko)
-- Link to v14: https://patch.msgid.link/20261201-qce-fix-self-tests-v14-0-7323f051aa50@oss.qualcomm.com
-
-Changes in v14:
-- Remove unneeded MODULE_ALIAS()
-- Default new SOC driver to 'm' on CONFIG_ARCH_QCOM
-- Split the runtime PM autosuspend fix into a separate commit
-- Link to v13: https://patch.msgid.link/20261127-qce-fix-self-tests-v13-1-80b601792901@oss.qualcomm.com
-
-Changes in v13:
-- In order to keep the history bisectable, squash all 4 patches into 1
-  and update the commit message
-- Drop Konrad's R-b as it only applied to one patch
-- Link to v12: https://patch.msgid.link/20261120-qce-fix-self-tests-v12-0-b5a2a44bc5ae@oss.qualcomm.com
-
-Changes in v12:
-- Correctly check the return value of __devm_auxiliary_device_create()
-  for NULL and not IS_ERR()
-- Fix a comment referring to removed ICC code
-- Assign the auxiliary driver name to the auxiliary driver structure,
-  not its embedded platform driver
-- Link to v11: https://patch.msgid.link/20261112-qce-fix-self-tests-v11-0-b86a65ee7107@oss.qualcomm.com
-
-Changes in v11:
-- Rebase on top of fixes queued upstream
-- Drop Tested-by tags from defconfig patches
-- Tweak commit messages for defconfig patches
-- Link to v10: https://patch.msgid.link/20261013-qce-fix-self-tests-v10-0-57162a38a554@oss.qualcomm.com
-
-Changes in v10:
-- don't pass a NULL buffer to sg_init_one()
-- fix byte order of the imported hash state on empty finalization
-- don't recompute the CTR counter in software for every request
-- reject skcipher requests with a too short scatterlist
-- check fragmentation for empty CCM decryption requests too
-- don't use a static loop iterator (duh...)
-- initialize the return value in qce_handle_queue()
-- Link to v9: https://patch.msgid.link/20260922-qce-fix-self-tests-v9-0-b1aa742e79af@oss.qualcomm.com
-
-Changes in v9:
-- Rebase on top of cryptodev/master
-- Rephrase Kconfig help text changes
-- Link to v8: https://patch.msgid.link/20260921-qce-fix-self-tests-v8-0-107537869a72@oss.qualcomm.com
-
-Changes in v8:
-- Add a patch making the crypto driver *not* register algos by default
-  but only if the user explicitly requests it with the provided module
-  parameter
-- Use the "offloader" name for the crypto IP instead of "accelerator"
-- Fix device module table issues
-- Make the core driver use a list (despite it only having a single
-  member now) of child auxiliary devices to register to make it clear we
-  have the intention of extending this once we start the work on secure
-  media playback
-- Link to v7: https://patch.msgid.link/20260910-qce-fix-self-tests-v7-0-cdbd2718af14@oss.qualcomm.com
-
-Changes in v7:
-- Add follow-up changes converting the QCE crypto driver to auxiliary
-  bus, adding the core QCE driver under drivers/soc/ registering the
-  auxiliary device and removing the BROKEN Kconfig label
-- Link to v6: https://patch.msgid.link/20260717-qce-fix-self-tests-v6-0-455775fe5f6c@oss.qualcomm.com
-
-Changes in v6:
-- Handle all zero-length HMAC finalizations (like imported state with
-  data already hashed), not only the genuinely empty message case
-- Add an additional patch addressing the fragmented skcipher payload
-  issue
-- Link to v5: https://patch.msgid.link/20260706-qce-fix-self-tests-v5-0-86f461ff1829@oss.qualcomm.com
-
-Changes in v5:
-- Dropped patch 1/8 that's already queued
-- Use the pre-allocated fallback ahash for HMAC transforms (Herbert)
-- Link to v4: https://patch.msgid.link/20260622-qce-fix-self-tests-v4-0-4f82ffa716c6@oss.qualcomm.com
-
-Changes in v4:
-- Remove remaining ECB and DES3 bits
-- Pick up tags
-- Link to v3: https://patch.msgid.link/20260617-qce-fix-self-tests-v3-0-ecc2b4dedcfd@oss.qualcomm.com
-
-Changes in v3:
-- Remove even more algorithms and dead code in patch 1/8
-- Link to v2: https://patch.msgid.link/20260615-qce-fix-self-tests-v2-0-dc911f1aad42@oss.qualcomm.com
-
-Changes in v2:
-- Add fixes for the full suite of crypto self-tests
-- Add Fixes and Cc tags
-- Link to v1: https://patch.msgid.link/20260610-qce_selftest_fix-v1-0-1b0504783a46@oss.qualcomm.com/
-
----
-Bartosz Golaszewski (2):
-      crypto: qce - keep the device resumed until the request completes
-      crypto: qce - split the crypto driver into core and crypto parts
-
  arch/arm/configs/multi_v7_defconfig |   2 +-
  arch/arm64/configs/defconfig        |   2 +-
  drivers/crypto/Kconfig              |   9 +--
  drivers/crypto/qce/aead.c           |  12 ++--
- drivers/crypto/qce/core.c           | 119 +++++++++++++++++++----------------
+ drivers/crypto/qce/core.c           |  98 ++++++++++++++---------------
  drivers/crypto/qce/core.h           |   5 +-
  drivers/crypto/qce/sha.c            |  12 ++--
  drivers/crypto/qce/skcipher.c       |  12 ++--
  drivers/soc/qcom/Kconfig            |  12 ++++
  drivers/soc/qcom/Makefile           |   1 +
  drivers/soc/qcom/qce-core.c         | 121 ++++++++++++++++++++++++++++++++++++
- 11 files changed, 227 insertions(+), 80 deletions(-)
----
-base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
-change-id: 20260610-qce-fix-self-tests-492ffd2ef955
+ 11 files changed, 212 insertions(+), 74 deletions(-)
 
-Best regards,
+diff --git a/arch/arm/configs/multi_v7_defconfig b/arch/arm/configs/multi_v7_defconfig
+index c54bd79c30701ebe59c0e6ef3b43309926154bb3..2413ad6f4d4b02163ad880bd8ae0ca30b1aa7cbb 100644
+--- a/arch/arm/configs/multi_v7_defconfig
++++ b/arch/arm/configs/multi_v7_defconfig
+@@ -1135,6 +1135,7 @@ CONFIG_ASPEED_LPC_CTRL=m
+ CONFIG_ASPEED_LPC_SNOOP=m
+ CONFIG_ASPEED_P2A_CTRL=m
+ CONFIG_QCOM_COMMAND_DB=m
++CONFIG_QCOM_CRYPTO_CORE=m
+ CONFIG_ROCKCHIP_IODOMAIN=y
+ CONFIG_SOC_TI=y
+ CONFIG_KEYSTONE_NAVIGATOR_QMSS=y
+@@ -1306,7 +1307,6 @@ CONFIG_CRYPTO_DEV_ATMEL_AES=m
+ CONFIG_CRYPTO_DEV_ATMEL_TDES=m
+ CONFIG_CRYPTO_DEV_ATMEL_SHA=m
+ CONFIG_CRYPTO_DEV_MARVELL_CESA=m
+-CONFIG_CRYPTO_DEV_QCE=m
+ CONFIG_CRYPTO_DEV_ROCKCHIP=m
+ CONFIG_CRYPTO_DEV_STM32_HASH=m
+ CONFIG_CRYPTO_DEV_STM32_CRYP=m
+diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
+index 815d609dcab7fe4d9ebb380ba4273deb13519f61..418ab274d35c260005e05a179f2c2ab0f408b8d4 100644
+--- a/arch/arm64/configs/defconfig
++++ b/arch/arm64/configs/defconfig
+@@ -1562,6 +1562,7 @@ CONFIG_MTK_CMDQ=m
+ CONFIG_MTK_DEVAPC=m
+ CONFIG_MTK_PMIC_WRAP=y
+ CONFIG_MTK_SVS=m
++CONFIG_QCOM_CRYPTO_CORE=m
+ CONFIG_QCOM_SPM=m
+ CONFIG_ROCKCHIP_IODOMAIN=y
+ CONFIG_TI_PRUSS=m
+@@ -1811,7 +1812,6 @@ CONFIG_CRYPTO_AES_ARM64_CE_CCM=y
+ CONFIG_CRYPTO_DEV_SUN8I_CE=m
+ CONFIG_CRYPTO_DEV_FSL_CAAM=m
+ CONFIG_CRYPTO_DEV_FSL_DPAA2_CAAM=m
+-CONFIG_CRYPTO_DEV_QCE=m
+ CONFIG_CRYPTO_DEV_TEGRA=m
+ CONFIG_CRYPTO_DEV_ZYNQMP_AES=m
+ CONFIG_CRYPTO_DEV_ZYNQMP_SHA3=m
+diff --git a/drivers/crypto/Kconfig b/drivers/crypto/Kconfig
+index f6b083ed284e57cea70c1c6a9d55efb29556510e..1f8c1cf473195668b4961b4d82e3889fd885787d 100644
+--- a/drivers/crypto/Kconfig
++++ b/drivers/crypto/Kconfig
+@@ -511,8 +511,10 @@ source "drivers/crypto/intel/Kconfig"
+ 
+ config CRYPTO_DEV_QCE
+ 	tristate "Qualcomm crypto engine offloader"
+-	depends on ARCH_QCOM || COMPILE_TEST
++	depends on QCOM_CRYPTO_CORE || COMPILE_TEST
+ 	depends on HAS_IOMEM
++	depends on PM
++	select AUXILIARY_BUS
+ 	help
+ 	  This driver supports Qualcomm crypto engine offloader hardware. To
+ 	  compile this driver as a module, choose M here. The module will be
+@@ -522,9 +524,8 @@ config CRYPTO_DEV_QCE
+ 	  this driver does not have exclusive access to the hardware, and may
+ 	  cause races with the secure world. It is also *slower* than the
+ 	  CPU for the same algorithms. By default it will not register crypto
+-	  algorithms and only scale down the interconnect bandwidth and disable
+-	  the relevant clocks. Use qcrypto.do_register_algos=1 at your own
+-	  risk!
++	  algorithms and only disable the relevant clocks. Use
++	  qcrypto.do_register_algos=1 at your own risk!
+ 
+ config CRYPTO_DEV_QCE_SKCIPHER
+ 	bool
+diff --git a/drivers/crypto/qce/aead.c b/drivers/crypto/qce/aead.c
+index 8ce1a9f3c9d80ba46d5c074cc3ef45c69acf52ce..2065c46162c217484016021bbe3ee2f2db082e65 100644
+--- a/drivers/crypto/qce/aead.c
++++ b/drivers/crypto/qce/aead.c
+@@ -44,9 +44,9 @@ static void qce_aead_done(void *data)
+ 		dev_dbg(qce->dev, "aead dma termination error (%d)\n",
+ 			error);
+ 	if (diff_dst)
+-		dma_unmap_sg(qce->dev, rctx->src_sg, rctx->src_nents, dir_src);
++		dma_unmap_sg(qce->dma_dev, rctx->src_sg, rctx->src_nents, dir_src);
+ 
+-	dma_unmap_sg(qce->dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
++	dma_unmap_sg(qce->dma_dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
+ 
+ 	if (IS_CCM(rctx->flags)) {
+ 		if (req->assoclen) {
+@@ -442,14 +442,14 @@ qce_aead_async_req_handle(struct crypto_async_request *async_req)
+ 
+ 	if (ret)
+ 		return ret;
+-	dst_nents = dma_map_sg(qce->dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
++	dst_nents = dma_map_sg(qce->dma_dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
+ 	if (!dst_nents) {
+ 		ret = -EIO;
+ 		goto error_free;
+ 	}
+ 
+ 	if (diff_dst) {
+-		src_nents = dma_map_sg(qce->dev, rctx->src_sg, rctx->src_nents, dir_src);
++		src_nents = dma_map_sg(qce->dma_dev, rctx->src_sg, rctx->src_nents, dir_src);
+ 		if (src_nents < 0) {
+ 			ret = src_nents;
+ 			goto error_unmap_dst;
+@@ -478,9 +478,9 @@ qce_aead_async_req_handle(struct crypto_async_request *async_req)
+ 	qce_dma_terminate_all(&qce->dma);
+ error_unmap_src:
+ 	if (diff_dst)
+-		dma_unmap_sg(qce->dev, req->src, rctx->src_nents, dir_src);
++		dma_unmap_sg(qce->dma_dev, req->src, rctx->src_nents, dir_src);
+ error_unmap_dst:
+-	dma_unmap_sg(qce->dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
++	dma_unmap_sg(qce->dma_dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
+ error_free:
+ 	if (IS_CCM(rctx->flags) && rctx->assoclen) {
+ 		sg_free_table(&rctx->src_tbl);
+diff --git a/drivers/crypto/qce/core.c b/drivers/crypto/qce/core.c
+index 204e330f530946988b831201c2165b8420f73ee1..e35027093baa6d5eeb3656a97f84d9553114b74a 100644
+--- a/drivers/crypto/qce/core.c
++++ b/drivers/crypto/qce/core.c
+@@ -3,15 +3,16 @@
+  * Copyright (c) 2010-2014, The Linux Foundation. All rights reserved.
+  */
+ 
++#include <linux/auxiliary_bus.h>
+ #include <linux/cleanup.h>
+ #include <linux/clk.h>
+ #include <linux/device.h>
++#include <linux/device-id/auxiliary.h>
+ #include <linux/dma-mapping.h>
+-#include <linux/interconnect.h>
+ #include <linux/interrupt.h>
+ #include <linux/module.h>
+ #include <linux/moduleparam.h>
+-#include <linux/platform_device.h>
++#include <linux/of_address.h>
+ #include <linux/pm.h>
+ #include <linux/pm_runtime.h>
+ #include <linux/types.h>
+@@ -29,8 +30,6 @@ MODULE_PARM_DESC(do_register_algos, "Enable registering the crypto algorithms.")
+ 
+ #define QCE_QUEUE_LENGTH	1
+ 
+-#define QCE_DEFAULT_MEM_BANDWIDTH	393600
+-
+ static const struct qce_algo_ops *qce_ops[] = {
+ #ifdef CONFIG_CRYPTO_DEV_QCE_SKCIPHER
+ 	&skcipher_ops,
+@@ -204,24 +203,50 @@ static int qce_check_version(struct qce_device *qce)
+ 	return 0;
+ }
+ 
+-static int qce_crypto_probe(struct platform_device *pdev)
++static void qce_put_parent_module(void *data)
++{
++	module_put(data);
++}
++
++static int qce_crypto_probe(struct auxiliary_device *auxdev,
++			    const struct auxiliary_device_id *id)
+ {
+-	struct device *dev = &pdev->dev;
++	struct device *dev = &auxdev->dev;
++	struct module *parent;
+ 	struct qce_device *qce;
++	struct resource res;
+ 	int ret;
+ 
++	/*
++	 * Registered algorithms only pin this module. Pin the parent driver's
++	 * module too, so that it can't be unloaded - taking this device and
++	 * the algorithms with it - while transforms are still in use.
++	 */
++	parent = dev->parent->driver->owner;
++	if (!try_module_get(parent))
++		return -ENODEV;
++
++	ret = devm_add_action_or_reset(dev, qce_put_parent_module, parent);
++	if (ret)
++		return ret;
++
+ 	qce = devm_kzalloc_obj(dev, *qce);
+ 	if (!qce)
+ 		return -ENOMEM;
+ 
+ 	qce->dev = dev;
+-	platform_set_drvdata(pdev, qce);
++	qce->dma_dev = dev->parent;
++	auxiliary_set_drvdata(auxdev, qce);
+ 
+-	qce->base = devm_platform_ioremap_resource(pdev, 0);
++	ret = of_address_to_resource(dev->of_node, 0, &res);
++	if (ret)
++		return ret;
++
++	qce->base = devm_ioremap_resource(dev, &res);
+ 	if (IS_ERR(qce->base))
+ 		return PTR_ERR(qce->base);
+ 
+-	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(32));
++	ret = dma_set_mask_and_coherent(qce->dma_dev, DMA_BIT_MASK(32));
+ 	if (ret < 0)
+ 		return ret;
+ 
+@@ -237,20 +262,18 @@ static int qce_crypto_probe(struct platform_device *pdev)
+ 	if (IS_ERR(qce->bus))
+ 		return PTR_ERR(qce->bus);
+ 
+-	qce->mem_path = devm_of_icc_get(dev, "memory");
+-	if (IS_ERR(qce->mem_path))
+-		return PTR_ERR(qce->mem_path);
+-
+ 	/*
+-	 * Enable runtime PM after clocks and ICC path are acquired so that
+-	 * the resume callback can enable clocks and apply the ICC bandwidth
+-	 * vote before any hardware access takes place.
++	 * Enable runtime PM after clocks are acquired so that the resume
++	 * callback can enable them before any hardware access takes place.
+ 	 */
+ 	ret = devm_pm_runtime_enable(dev);
+ 	if (ret)
+ 		return ret;
+ 
+-	PM_RUNTIME_ACQUIRE_AUTOSUSPEND(dev, pm);
++	pm_runtime_set_autosuspend_delay(dev, 100);
++	pm_runtime_use_autosuspend(dev);
++
++	PM_RUNTIME_ACQUIRE_IF_ENABLED_AUTOSUSPEND(dev, pm);
+ 	ret = PM_RUNTIME_ACQUIRE_ERR(&pm);
+ 	if (ret)
+ 		return ret;
+@@ -279,31 +302,17 @@ static int qce_crypto_probe(struct platform_device *pdev)
+ 			return ret;
+ 	}
+ 
+-	/* Configure autosuspend after successful init */
+-	pm_runtime_set_autosuspend_delay(dev, 100);
+-	pm_runtime_use_autosuspend(dev);
+-	pm_runtime_mark_last_busy(dev);
+-
+ 	return 0;
+ }
+ 
+ static int qce_runtime_suspend(struct device *dev)
+ {
+ 	struct qce_device *qce = dev_get_drvdata(dev);
+-	int ret;
+ 
+ 	clk_disable_unprepare(qce->core);
+ 	clk_disable_unprepare(qce->iface);
+ 	clk_disable_unprepare(qce->bus);
+ 
+-	ret = icc_set_bw(qce->mem_path, 0, 0);
+-	if (ret) {
+-		clk_prepare_enable(qce->bus);
+-		clk_prepare_enable(qce->iface);
+-		clk_prepare_enable(qce->core);
+-		return ret;
+-	}
+-
+ 	return 0;
+ }
+ 
+@@ -312,14 +321,9 @@ static int qce_runtime_resume(struct device *dev)
+ 	struct qce_device *qce = dev_get_drvdata(dev);
+ 	int ret;
+ 
+-	ret = icc_set_bw(qce->mem_path, QCE_DEFAULT_MEM_BANDWIDTH,
+-			 QCE_DEFAULT_MEM_BANDWIDTH);
+-	if (ret)
+-		return ret;
+-
+ 	ret = clk_prepare_enable(qce->core);
+ 	if (ret)
+-		goto err_core;
++		return ret;
+ 
+ 	ret = clk_prepare_enable(qce->iface);
+ 	if (ret)
+@@ -335,8 +339,7 @@ static int qce_runtime_resume(struct device *dev)
+ 	clk_disable_unprepare(qce->iface);
+ err_iface:
+ 	clk_disable_unprepare(qce->core);
+-err_core:
+-	icc_set_bw(qce->mem_path, 0, 0);
++
+ 	return ret;
+ }
+ 
+@@ -345,25 +348,22 @@ static const struct dev_pm_ops qce_crypto_pm_ops = {
+ 	SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_resume)
+ };
+ 
+-static const struct of_device_id qce_crypto_of_match[] = {
+-	{ .compatible = "qcom,crypto-v5.1", },
+-	{ .compatible = "qcom,crypto-v5.4", },
+-	{ .compatible = "qcom,qce", },
++static const struct auxiliary_device_id qce_crypto_ids[] = {
++	{ .name = "qce.crypto", },
+ 	{}
+ };
+-MODULE_DEVICE_TABLE(of, qce_crypto_of_match);
++MODULE_DEVICE_TABLE(auxiliary, qce_crypto_ids);
+ 
+-static struct platform_driver qce_crypto_driver = {
++static struct auxiliary_driver qce_crypto_driver = {
+ 	.probe = qce_crypto_probe,
++	.id_table = qce_crypto_ids,
++	.name = "qce-crypto",
+ 	.driver = {
+-		.name = KBUILD_MODNAME,
+-		.of_match_table = qce_crypto_of_match,
+ 		.pm = pm_ptr(&qce_crypto_pm_ops),
+ 	},
+ };
+-module_platform_driver(qce_crypto_driver);
++module_auxiliary_driver(qce_crypto_driver);
+ 
+ MODULE_LICENSE("GPL v2");
+ MODULE_DESCRIPTION("Qualcomm crypto engine driver");
+-MODULE_ALIAS("platform:" KBUILD_MODNAME);
+ MODULE_AUTHOR("The Linux Foundation");
+diff --git a/drivers/crypto/qce/core.h b/drivers/crypto/qce/core.h
+index eb6fa7a8b64a81daf9ad5304a3ae4e5e597a70b8..6eda6e617b811420c0c3cc53988cb15a23abafe2 100644
+--- a/drivers/crypto/qce/core.h
++++ b/drivers/crypto/qce/core.h
+@@ -20,6 +20,9 @@
+  * @result: result of current transform
+  * @base: virtual IO base
+  * @dev: pointer to device structure
++ * @dma_dev: pointer to the device to use for DMA mapping calls; this is the
++ *           auxiliary bus device's parent, which is the one that actually
++ *           went through DMA/IOMMU configuration
+  * @core: core device clock
+  * @iface: interface clock
+  * @bus: bus clock
+@@ -37,8 +40,8 @@ struct qce_device {
+ 	int result;
+ 	void __iomem *base;
+ 	struct device *dev;
++	struct device *dma_dev;
+ 	struct clk *core, *iface, *bus;
+-	struct icc_path *mem_path;
+ 	struct qce_dma_data dma;
+ 	int burst_size;
+ 	unsigned int pipe_pair_id;
+diff --git a/drivers/crypto/qce/sha.c b/drivers/crypto/qce/sha.c
+index 4e00b2e3258ba292e965baae50c049d7672d5cd0..1f929b8d7c5a8c3dc977796b4314ede83318125a 100644
+--- a/drivers/crypto/qce/sha.c
++++ b/drivers/crypto/qce/sha.c
+@@ -48,8 +48,8 @@ static void qce_ahash_done(void *data)
+ 	if (error)
+ 		dev_dbg(qce->dev, "ahash dma termination error (%d)\n", error);
+ 
+-	dma_unmap_sg(qce->dev, req->src, rctx->src_nents, DMA_TO_DEVICE);
+-	dma_unmap_sg(qce->dev, &rctx->result_sg, 1, DMA_FROM_DEVICE);
++	dma_unmap_sg(qce->dma_dev, req->src, rctx->src_nents, DMA_TO_DEVICE);
++	dma_unmap_sg(qce->dma_dev, &rctx->result_sg, 1, DMA_FROM_DEVICE);
+ 
+ 	memcpy(rctx->digest, result->auth_iv, digestsize);
+ 	if (req->result && rctx->last_blk)
+@@ -94,14 +94,14 @@ static int qce_ahash_async_req_handle(struct crypto_async_request *async_req)
+ 		return rctx->src_nents;
+ 	}
+ 
+-	src_nents = dma_map_sg(qce->dev, req->src, rctx->src_nents,
++	src_nents = dma_map_sg(qce->dma_dev, req->src, rctx->src_nents,
+ 			       DMA_TO_DEVICE);
+ 	if (!src_nents)
+ 		return -EIO;
+ 
+ 	sg_init_one(&rctx->result_sg, qce->dma.result_buf, QCE_RESULT_BUF_SZ);
+ 
+-	ret = dma_map_sg(qce->dev, &rctx->result_sg, 1, DMA_FROM_DEVICE);
++	ret = dma_map_sg(qce->dma_dev, &rctx->result_sg, 1, DMA_FROM_DEVICE);
+ 	if (!ret) {
+ 		ret = -EIO;
+ 		goto error_unmap_src;
+@@ -123,9 +123,9 @@ static int qce_ahash_async_req_handle(struct crypto_async_request *async_req)
+ error_terminate:
+ 	qce_dma_terminate_all(&qce->dma);
+ error_unmap_dst:
+-	dma_unmap_sg(qce->dev, &rctx->result_sg, 1, DMA_FROM_DEVICE);
++	dma_unmap_sg(qce->dma_dev, &rctx->result_sg, 1, DMA_FROM_DEVICE);
+ error_unmap_src:
+-	dma_unmap_sg(qce->dev, req->src, rctx->src_nents, DMA_TO_DEVICE);
++	dma_unmap_sg(qce->dma_dev, req->src, rctx->src_nents, DMA_TO_DEVICE);
+ 	return ret;
+ }
+ 
+diff --git a/drivers/crypto/qce/skcipher.c b/drivers/crypto/qce/skcipher.c
+index 79f764429edc469a4f06319b0113afefc96a5ae1..7067c4c20c1e7f8d55c2112dd91a9acdafcb9b60 100644
+--- a/drivers/crypto/qce/skcipher.c
++++ b/drivers/crypto/qce/skcipher.c
+@@ -48,8 +48,8 @@ static void qce_skcipher_done(void *data)
+ 			error);
+ 
+ 	if (diff_dst)
+-		dma_unmap_sg(qce->dev, rctx->src_sg, rctx->src_nents, dir_src);
+-	dma_unmap_sg(qce->dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
++		dma_unmap_sg(qce->dma_dev, rctx->src_sg, rctx->src_nents, dir_src);
++	dma_unmap_sg(qce->dma_dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
+ 
+ 	sg_free_table(&rctx->dst_tbl);
+ 
+@@ -124,14 +124,14 @@ qce_skcipher_async_req_handle(struct crypto_async_request *async_req)
+ 	sg_mark_end(sg);
+ 	rctx->dst_sg = rctx->dst_tbl.sgl;
+ 
+-	dst_nents = dma_map_sg(qce->dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
++	dst_nents = dma_map_sg(qce->dma_dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
+ 	if (!dst_nents) {
+ 		ret = -EIO;
+ 		goto error_free;
+ 	}
+ 
+ 	if (diff_dst) {
+-		src_nents = dma_map_sg(qce->dev, req->src, rctx->src_nents, dir_src);
++		src_nents = dma_map_sg(qce->dma_dev, req->src, rctx->src_nents, dir_src);
+ 		if (!src_nents) {
+ 			ret = -EIO;
+ 			goto error_unmap_dst;
+@@ -160,9 +160,9 @@ qce_skcipher_async_req_handle(struct crypto_async_request *async_req)
+ 	qce_dma_terminate_all(&qce->dma);
+ error_unmap_src:
+ 	if (diff_dst)
+-		dma_unmap_sg(qce->dev, req->src, rctx->src_nents, dir_src);
++		dma_unmap_sg(qce->dma_dev, req->src, rctx->src_nents, dir_src);
+ error_unmap_dst:
+-	dma_unmap_sg(qce->dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
++	dma_unmap_sg(qce->dma_dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
+ error_free:
+ 	sg_free_table(&rctx->dst_tbl);
+ 	return ret;
+diff --git a/drivers/soc/qcom/Kconfig b/drivers/soc/qcom/Kconfig
+index 535c8619197b3e889e536da072ab89d3bb729804..b1979886584ff485bf6ec41149d16a6e16fbbe64 100644
+--- a/drivers/soc/qcom/Kconfig
++++ b/drivers/soc/qcom/Kconfig
+@@ -121,6 +121,18 @@ config QCOM_PMIC_GLINK
+ 	  Say yes here to support USB-C and battery status on modern Qualcomm
+ 	  platforms.
+ 
++config QCOM_CRYPTO_CORE
++	tristate "Qualcomm Crypto Engine core driver"
++	default m if ARCH_QCOM
++	depends on PM
++	select AUXILIARY_BUS
++	help
++	  Core driver for the Qualcomm Crypto Engine. Say yes here to enable
++	  the top-level driver that binds to the devicetree node representing
++	  the QCE, registers the sub-devices implementing actual QCE
++	  functionalities and sets up runtime PM allowing the interconnects to
++	  scale down.
++
+ config QCOM_RAMP_CTRL
+ 	tristate "Qualcomm Ramp Controller driver"
+ 	help
+diff --git a/drivers/soc/qcom/Makefile b/drivers/soc/qcom/Makefile
+index bddd6f0a583673047067b1f0be725b8bb5d860de..9ef0f11d015852d1f599769074d761f1140c08e9 100644
+--- a/drivers/soc/qcom/Makefile
++++ b/drivers/soc/qcom/Makefile
+@@ -15,6 +15,7 @@ obj-$(CONFIG_QCOM_PMIC_GLINK)	+= pmic_glink_altmode.o
+ obj-$(CONFIG_QCOM_PMIC_PDCHARGER_ULOG)	+= pmic_pdcharger_ulog.o
+ CFLAGS_pmic_pdcharger_ulog.o	:=  -I$(src)
+ obj-$(CONFIG_QCOM_QMI_TMD) += qmi_tmd.o
++obj-$(CONFIG_QCOM_CRYPTO_CORE)	+= qce-core.o
+ obj-$(CONFIG_QCOM_QMI_HELPERS)	+= qmi_helpers.o
+ qmi_helpers-y	+= qmi_encdec.o qmi_interface.o
+ obj-$(CONFIG_QCOM_RAMP_CTRL)	+= ramp_controller.o
+diff --git a/drivers/soc/qcom/qce-core.c b/drivers/soc/qcom/qce-core.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..4a28e02f3b371b7effb1d36e37b2474b406dbb40
+--- /dev/null
++++ b/drivers/soc/qcom/qce-core.c
+@@ -0,0 +1,121 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) 2026 Qualcomm Technologies, Inc. and/or its subsidiaries
++ */
++
++#include <linux/auxiliary_bus.h>
++#include <linux/device.h>
++#include <linux/device-id/of.h>
++#include <linux/err.h>
++#include <linux/interconnect.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <linux/pm_runtime.h>
++
++#define QCE_DEFAULT_MEM_BANDWIDTH 393600
++
++static const char *const qce_core_aux_devs[] = { "crypto" };
++
++#define QCE_CORE_NUM_SUBDEVS ARRAY_SIZE(qce_core_aux_devs)
++
++struct qce_core_data {
++	struct icc_path *mem_path;
++	struct auxiliary_device *subdevs[QCE_CORE_NUM_SUBDEVS];
++};
++
++static void qce_core_destroy_subdevs(struct qce_core_data *data)
++{
++	for (int i = QCE_CORE_NUM_SUBDEVS - 1; i >= 0; i--) {
++		if (data->subdevs[i])
++			auxiliary_device_destroy(data->subdevs[i]);
++	}
++}
++
++static int qce_core_probe(struct platform_device *pdev)
++{
++	struct auxiliary_device *auxdev;
++	struct device *dev = &pdev->dev;
++	struct qce_core_data *data;
++	int ret;
++
++	data = devm_kzalloc_obj(dev, *data);
++	if (!data)
++		return -ENOMEM;
++
++	data->mem_path = devm_of_icc_get(dev, "memory");
++	if (IS_ERR(data->mem_path))
++		return PTR_ERR(data->mem_path);
++
++	platform_set_drvdata(pdev, data);
++
++	ret = devm_pm_runtime_enable(dev);
++	if (ret)
++		return ret;
++
++	PM_RUNTIME_ACQUIRE(dev, pm);
++	ret = PM_RUNTIME_ACQUIRE_ERR(&pm);
++	if (ret)
++		return ret;
++
++	for (int i = 0; i < QCE_CORE_NUM_SUBDEVS; i++) {
++		auxdev = auxiliary_device_create(dev, "qce", qce_core_aux_devs[i], NULL, 0);
++		if (!auxdev) {
++			qce_core_destroy_subdevs(data);
++			return -ENOMEM;
++		}
++
++		data->subdevs[i] = auxdev;
++	}
++
++	return 0;
++}
++
++static void qce_core_remove(struct platform_device *pdev)
++{
++	struct qce_core_data *data = platform_get_drvdata(pdev);
++
++	qce_core_destroy_subdevs(data);
++}
++
++static int qce_core_runtime_suspend(struct device *dev)
++{
++	struct qce_core_data *data = dev_get_drvdata(dev);
++
++	return icc_set_bw(data->mem_path, 0, 0);
++}
++
++static int qce_core_runtime_resume(struct device *dev)
++{
++	struct qce_core_data *data = dev_get_drvdata(dev);
++
++	return icc_set_bw(data->mem_path, QCE_DEFAULT_MEM_BANDWIDTH,
++			  QCE_DEFAULT_MEM_BANDWIDTH);
++}
++
++static const struct dev_pm_ops qce_core_pm_ops = {
++	RUNTIME_PM_OPS(qce_core_runtime_suspend, qce_core_runtime_resume, NULL)
++	SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_resume)
++};
++
++static const struct of_device_id qce_core_of_match[] = {
++	{ .compatible = "qcom,crypto-v5.1" },
++	{ .compatible = "qcom,crypto-v5.4" },
++	{ .compatible = "qcom,qce" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, qce_core_of_match);
++
++static struct platform_driver qce_core_driver = {
++	.probe = qce_core_probe,
++	.remove = qce_core_remove,
++	.driver = {
++		.name = KBUILD_MODNAME,
++		.of_match_table = qce_core_of_match,
++		.pm = pm_ptr(&qce_core_pm_ops),
++	},
++};
++module_platform_driver(qce_core_driver);
++
++MODULE_LICENSE("GPL");
++MODULE_DESCRIPTION("Qualcomm crypto engine core driver");
++MODULE_AUTHOR("Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>");
+
 -- 
-Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+2.47.3
 
 
