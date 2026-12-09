@@ -2,51 +2,51 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E98606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFBAF606A32F
 	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 17:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2Lmc9Fd4;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=ZUF8sOcL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BeIRJAd3;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=dPpqCl0B
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=kAuIF+0Ygx0qglF/scdiM7X+r6l6U8TCyvkLvQX926k=; b=2Lmc9Fd4PBOOIe
-	FustPqwKAIPMmC3jSMyw6PnrxSWDd2gXBHRozjFHifxzwercgUQQuPaSILxwwzpOVodEXqjDfgyhs
-	m8TQXWjFybE0VquL8nXD3Fy6hSzJKcLzQmLlBQqVx+/EPS+3BNLFvzBVpA1MhkZqievohbkKwzfED
-	g/3n2ijxx2O3xHvz+nhJsrQgwYT9U2eIbwl1ecFDJEp1xsOeV1UhbHpV5WxxV1qkKH8gWYPRr1qRc
-	TVjO9Kue+JHQiitHFLVVTxz4Ks0xEDB2ctyIcA3HZ4R492HmelyJ7MFJ4HIFpYHwldjyx+Htjgbat
-	4BT/NyZ2L+Lz7ghzu9iA==;
+	List-Owner; bh=MhVNlooqMUbzBb7VDfdcUCsR+2OrjUUfaeoIHcR2E+I=; b=BeIRJAd3VExghG
+	GG5uYKnPb8kALQNpSqsO4lJmUNRlHVwVHBbf0NxON9nKR5Y4Crd1vWBuQul3CYXjtdek7izDWF3sJ
+	zzX3qt/iFjPor66Rh+dXMLFPk4aJGvp9JEW8+P9YLsZ/97HCoof+SnUHxHpZdHSlm2MhzQYqHwg0c
+	w1a7J/485ncEcJkwIWgKzmzyECERkUbJdmEL+IDdWHI4d68x7g9Pu+EQF8tDAPAkcQeu9z1ylV/VN
+	x6C/AzbZgt7JJ692X83dF4m+A3FMagogGWN/tXlLB8d7m6nDWfzZk2axnsvhV9tbtVSJypu+5fY6W
+	npkDGiTlfsRxeM0q70BQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbL1M-0000000CmGU-1SCL;
+	id 1xbL1M-0000000CmGq-2D0J;
 	Wed, 09 Dec 2026 17:00:00 +0000
 Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbL1A-0000000CmBm-0Swz
+	id 1xbL1A-0000000CmBn-0gvG
 	for linux-arm-kernel@lists.infradead.org;
 	Wed, 09 Dec 2026 16:59:50 +0000
 Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 0F6BE802;
-	Wed,  9 Dec 2026 17:48:16 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 667E615CD;
+	Wed,  9 Dec 2026 17:48:17 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796834897;
-	bh=kKfwr8icRvo7v+88ZrFv8YYcOHyH4DrLlxufpQPOLfI=;
+	s=mail; t=1796834898;
+	bh=ugHAFTdHDu1KwXvGnpIgaS4OJeawKyGYhb3ye+u03BA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=ZUF8sOcLselKfSvyGuisLxaKsFsjnNfNP1WatRw6AvwJLBkYpxuy9+qlgz1WD13oA
-	 UlmddMoCFgO1bwluGa+TymsYagjESAT3wbvBHi/68cxinYvQ6ghFUSmKAoZTrG9+3h
-	 UiNI5SGucK3EtSFbPSOkZ3y27aQUQhV8RULOa7Gg=
+	b=dPpqCl0Bs/yLec4bnRYldCQmsONMh2lGldzSkI8GrNMVjDSDTpgqXFCDCqSVukDcn
+	 nbps9rJsw6DIZJ/rw/JvYR5LwqidkKvTd+f70aE1cjljCRFmjaf6OseRoG+r+jL6eb
+	 CA71SZYT47qjxB9EB9vudkU5OOrc8BzmGhIFmeiQ=
 From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Wed, 09 Dec 2026 18:50:26 +0200
-Subject: [PATCH v6 03/12] drm/tidss: oldi: Remove the next bridge check in
- the bridge attach
+Date: Wed, 09 Dec 2026 18:50:27 +0200
+Subject: [PATCH v6 04/12] drm/tidss: oldi: Use
+ of_drm_get_bridge_by_endpoint()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-beagley-ai-display-v6-3-191e4892223a@ideasonboard.com>
+Message-Id: <20261209-beagley-ai-display-v6-4-191e4892223a@ideasonboard.com>
 References: <20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com>
 In-Reply-To: <20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -65,27 +65,26 @@ Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
  Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
  Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1045;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2276;
  i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=kKfwr8icRvo7v+88ZrFv8YYcOHyH4DrLlxufpQPOLfI=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrGYbryXvXlgq7RckXrddfvBcjl4JEXqnmlGZ2t
- hRRjXszDBeJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCaxmG6wAKCRD6PaqMvJYe
- 9cabD/49L97NPgkgybFnjqoCEz1zAYhNQRGUlrzPRN9hIPKUT2sGBGUpfGxovtRKsiOH5jcTC+L
- QHaEpvhWOArp67F1NJuzhF9mHBi2xe335FqfgJHtcVCEqS/5p8nxRB9qej/d7YlZ30uscfk543e
- Ab86shygaHV2vKXUjGFfeCwlURcRZLO5wSqVFP5ynPwe/q2HUIPajkV/XsMdZCJj7QFoq0NhsR0
- hJmxLDsJGyC7qE57jfqjKNjAgqQsvoLSTqOvl+mpw2CfVX09QMWqF0mPiVYAW4M2H9bFVZPtiAJ
- vUiY0wm4G9r/41OXNqs0sZLGGYi7vcWvYyHEuVUA/dEdB2g9VqTpA7rKKKjj6g01l5cQ052N2eU
- svKr7hoMfMeAfRxi6bA3H4QiMg0+TLALNmJsCl4zOLVgDHA2vZ/yYJEJ6gnTV7aySl1BCGK/HFY
- DWxZs7Vb+1EkPD6wrh8BvJhkSQ5QJaaoHbyffzpI3hEX78c0L0H/Zft/IQb0a+EJ+fxBSB/V/7q
- EEEI4uM99UTaHvCvRDYCRthTfukUcTIPeGumEQY5yRkeUQDPEd/8d0Bu/gkP7fWXwjBXESWzj/M
- jq2yvh7iukT5VJPZl5bUWt+AEAgjabnZYdBhuYfw+cZpruiRo8iDc7oTxs2Itcm2T+ZW9mwVc05
- xfuju2sg5p8Kd9Q==
+ bh=ugHAFTdHDu1KwXvGnpIgaS4OJeawKyGYhb3ye+u03BA=;
+ b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrGYbs/hSxe2eoHu7E1qyZTNwmaCkGLzUqVORce
+ t9Bf24rwWyJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCaxmG7AAKCRD6PaqMvJYe
+ 9Y1YD/43uVZzqVZnMHfosYGvJB8s7cU4+fqmBC1Ge9aPMUWv+fk/Wuxi6+7C0nybj/81CY1KvHE
+ wbchPjumOnc9r2ioXNQiM49+ZDNeYehu1BP9pfVVBhKcnrlnbXEH0x7tbCf/n928GTbrBB017xd
+ VPVfW8+KFfBSAIe0pfwT2jtiimN0uyRYNJ6L1z8ZB4QbVpPa0mJ18URHLL0ahP7uvKvd8rD9GZn
+ QAHudKYz7a12W1jV+kX7UCHe/zYBrdUyGsddmUyn7NINloJYmkq4v2xxr+b/Bi1XMPNAPVUZel/
+ ASmP10cjb0Tc2++In0EHNo0EUfGM/pCri1aua/K9oTT/FP6CGg4FDlCegXl5gkBjSjkMjWGu/mn
+ JU+uxarnN4vXbo2FSOI5F/5Hentx5BGpJYnVPJyz537Bik+AlMCVV9aZcSSQEsqNXjKuNBOTS00
+ U5f/FuUgGt/GGkNj1srUx9sagxf9YL/Iqt/xYBnJqJAEA/3K7qrHYjno5W/YfDgZJSH9W9mTXJZ
+ Zxzr+MknmJttikjKwLHnpXfhrMuaofHP9LZnHDa47DeLyFIZ9R4A/8ByI0GRDrMSkjMq4Zaa1Ci
+ gzPADhduiw69kGlGO3xPbcPRF1Lv1U+jwofUVYJ7nONjwSs4kVNQLCpGaeyTZhzNCzMPZgIJn11
+ agW3iqlfhAd101Q==
 X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
  fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_085948_317600_0510B9B6 
-X-CRM114-Status: UNSURE (   9.80  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261209_085948_385341_3DC97E84 
+X-CRM114-Status: GOOD (  12.55  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -105,35 +104,70 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-There should never be a case where tidss_oldi_bridge_attach() is called
-and oldi->next_bridge is NULL, as the oldi init has already failed
-earlier if the next bridge is not found.
+devm_drm_of_get_bridge() is deprecated in favor of
+of_drm_get_bridge_by_endpoint().
 
-Remove the check.
+Use of_drm_get_bridge_by_endpoint() and store the next bridge in the
+bridge->next_bridge field instead of OLDI's own tidss_oldi->next_bridge.
+The DRM core puts the bridge->next_bridge reference automatically at
+remove time.
 
 Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 ---
- drivers/gpu/drm/tidss/tidss_oldi.c | 7 -------
- 1 file changed, 7 deletions(-)
+ drivers/gpu/drm/tidss/tidss_oldi.c | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/tidss_oldi.c
-index bcadf9d124fc..2952774f30ba 100644
+index 2952774f30ba..f5af745d5de8 100644
 --- a/drivers/gpu/drm/tidss/tidss_oldi.c
 +++ b/drivers/gpu/drm/tidss/tidss_oldi.c
-@@ -64,13 +64,6 @@ static int tidss_oldi_bridge_attach(struct drm_bridge *bridge,
- {
- 	struct tidss_oldi *oldi = drm_bridge_to_tidss_oldi(bridge);
+@@ -25,7 +25,6 @@ struct tidss_oldi {
+ 	struct device		*dev;
  
--	if (!oldi->next_bridge) {
--		dev_err(oldi->dev,
--			"%s: OLDI%u Failure attach next bridge\n",
--			__func__, oldi->oldi_instance);
--		return -ENODEV;
--	}
--
- 	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)) {
- 		dev_err(oldi->dev,
- 			"%s: OLDI%u DRM_BRIDGE_ATTACH_NO_CONNECTOR is mandatory.\n",
+ 	struct drm_bridge	bridge;
+-	struct drm_bridge	*next_bridge;
+ 
+ 	enum tidss_oldi_link_type link_type;
+ 	const struct oldi_bus_format *bus_format;
+@@ -71,7 +70,7 @@ static int tidss_oldi_bridge_attach(struct drm_bridge *bridge,
+ 		return -EINVAL;
+ 	}
+ 
+-	return drm_bridge_attach(encoder, oldi->next_bridge, bridge, flags);
++	return drm_bridge_attach(encoder, bridge->next_bridge, bridge, flags);
+ }
+ 
+ static int
+@@ -544,8 +543,7 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
+ 	 * let's continue getting the OLDI sinks ahead and other OLDI
+ 	 * properties.
+ 	 */
+-	bridge = devm_drm_of_get_bridge(tidss->dev, oldi_tx,
+-					OLDI_OUTPUT_PORT, 0);
++	bridge = of_drm_get_bridge_by_endpoint(oldi_tx, OLDI_OUTPUT_PORT, 0);
+ 	if (IS_ERR(bridge)) {
+ 		/*
+ 		 * Either there was no OLDI sink in the devicetree, or
+@@ -563,16 +561,16 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
+ 	oldi = devm_drm_bridge_alloc(tidss->dev, struct tidss_oldi, bridge,
+ 				     &tidss_oldi_bridge_funcs);
+ 	if (IS_ERR(oldi)) {
+-		ret = PTR_ERR(oldi);
+-		return ret;
++		drm_bridge_put(bridge);
++		return PTR_ERR(oldi);
+ 	}
+ 
++	oldi->bridge.next_bridge = bridge;
+ 	oldi->parent_vp = parent_vp;
+ 	oldi->oldi_instance = oldi_instance;
+ 	oldi->companion_instance = companion_instance;
+ 	oldi->link_type = link_type;
+ 	oldi->dev = tidss->dev;
+-	oldi->next_bridge = bridge;
+ 
+ 	/*
+ 	 * Only the primary OLDI needs to reference the io-ctrl system
 
 -- 
 2.53.0
