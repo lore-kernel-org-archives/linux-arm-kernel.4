@@ -2,68 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31AA606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 06:07:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBB9F606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 06:08:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=5Gd/BeIf;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=OdWpYAH3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IdJUu4GI;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ApzlGKPw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
-	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rlSAQRF1I9iyRwAtQxaEP+xiRj9gFZXv/aDmQfa3uDY=; b=5Gd/BeIfsbosHkr401oNqtDtWz
-	dyWETkL2l10z6ipXnAMUUd/ttCfTyqDz24zEhl1H2TcGPFatraUSEmTSq0qe0B2vfMbj2gg+L3gAv
-	zjH/YaETKoqzbElVNlu2R9ME7KqXBd17fWjs3TxCl1OjMk0cDs/9Jfvz3NedR0MHrfG21bDZKOUGz
-	crTyZ8ZyDpHSeE/3OeAN1Hv9XE2mNlEUSOooHpSaUoKrqUoeTwKb3Px/kIwrgJ+XSAFTvvc1UtqLz
-	VxLJudN0KsGoSlkGg0Zl1HaTt51HJNzxiu2DEa4WLcEWBrXkISmZ1dU7QKpkV+XsV5njmghg0D0Zj
-	DS0wnvnQ==;
+	bh=tRKfC6VOg8iwN8uclZXX/KDoOG4zFGHVbSiMzQtY+wA=; b=IdJUu4GIoatSsAu9JpAMY88Gdt
+	trbm8tFPM4NquVDZ/6k9EqyJh0N2wFHWOAqptPoejuT87GuoTxnspjbVhPC9h6XoXz4ZUvzSiHv1s
+	6ZHAlKcNh1grQj5v8t09j3ivlaqHXuJaYzTyuYo8TXgq9Tx3mQMjvSstNpe+/vCnVglMMeevEXYgV
+	hM01B+E7le/fTHdJh0OQiim0ktaQpXM8nDLTgweHYQXCsTZb0MRW0kbQt/zgYa/v+R+nSNpqNqbgg
+	jtYeQB/wiyY72wluUNiWPY0xMsSfgGtbV/1QfKEZq7WYLCZHhvLb5JLGDTKi5uh2LaAhenN/9vXho
+	flCPSRfQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbAq4-0000000AvR7-1kOx;
-	Wed, 09 Dec 2026 06:07:40 +0000
-Received: from pi.codeconstruct.com.au ([203.29.241.158] helo=codeconstruct.com.au)
+	id 1xbAqI-0000000AvTU-2K6k;
+	Wed, 09 Dec 2026 06:07:54 +0000
+Received: from mgamail.intel.com ([198.175.65.21])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbApo-0000000AvPi-3rgE
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 06:07:39 +0000
+	id 1xbAq8-0000000AvRw-48CR;
+	Wed, 09 Dec 2026 06:07:52 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796796434;
-	bh=rlSAQRF1I9iyRwAtQxaEP+xiRj9gFZXv/aDmQfa3uDY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=OdWpYAH3WEGaMoMvG9cwQ1PoBrma5ob+YWrndJDqANeJgh3j+00+HGeGbta8Zp92T
-	 /HUSr7yZfVR11dQSvOiWdZlkbBM3QXcMY9qBMfgDD1kaStMGbOo5Xf+foCleHd/Uqo
-	 kz3zQRPQCTzOAPAIk3V6o4yEv/HbEkblTjvzY8xMlaQsIkGESAVowQhGd+gdobHSSq
-	 ox6R4nzBJhhcUge95frzOR4vlWEAvzmW6s70KPMk6EfouORJ3EEe8nHynW8dxiror2
-	 Qy1zMXj5gPfQBjnZl8Wsg0z4IsYKGZvoHutjDqfuEMOHx/iwXLzm573IV8xpPYUnLe
-	 6tYeuBV7feDoA==
-Received: from [192.168.68.117] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id B9F876151A;
-	Wed,  9 Dec 2026 14:07:13 +0800 (AWST)
-Message-ID: <9fe2ff47493be9b2f15f3d9f1bd8e6afb116d58e.camel@codeconstruct.com.au>
-Subject: Re: [PATCH v3 0/4] ARM: dts: aspeed: bletchley: Cleanups and second
- source devices
-From: Andrew Jeffery <andrew@codeconstruct.com.au>
-To: Cosmo Chou <chou.cosmo@gmail.com>, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, joel@jms.id.au
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
-	cosmo.chou@quantatw.com
-Date: Wed, 09 Dec 2026 16:37:12 +1030
-In-Reply-To: <20260930111813.52396-1-chou.cosmo@gmail.com>
-References: <20260930111813.52396-1-chou.cosmo@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796796465; x=1828332465;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=tRKfC6VOg8iwN8uclZXX/KDoOG4zFGHVbSiMzQtY+wA=;
+  b=ApzlGKPwzHVAwZJClVBA8XToyxAFfzc2VsxAy6r2HodNbDmyLQM5vBb5
+   af9Y6kd7PexWYaaYNckkdSUu25NuWjkCF5zY4kSNpkeCZPwLCROoRYgjg
+   IwmBPv3w7vFaVOj/WV10yFLv8te/DSB/PHRUXObHYqFq6ZPhUMC2nYVQX
+   11Qko5iK9yoJer9N+/xawSyjmlasM3lTnEaxS32s2HYdxeP9xZfmway2W
+   sNP+6QxS8+kzk90nOfKHV4239zeEVoV4Z9xUNJ+99RgKZQonwcm1oAopC
+   nKsmGInIE9DljFC1/SPFk5ZMErozTCJCkJl18K955nH+d8iE7AmLCl2Qo
+   Q==;
+X-CSE-ConnectionGUID: c7eWZoptRuWBuJoGq3SSiA==
+X-CSE-MsgGUID: VDQdwC6oRDWw7jHkHeoe2g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5863221"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5863221"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 22:07:44 -0800
+X-CSE-ConnectionGUID: 6j+VUqE1QbCjka423lpmiw==
+X-CSE-MsgGUID: kgBHyd2vTUSU0DjrfGV+/A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="6681708"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa010.jf.intel.com with ESMTP; 08 Dec 2026 22:07:41 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id 2A34D99; Wed, 09 Dec 2026 07:07:40 +0100 (CET)
+Date: Wed, 9 Dec 2026 07:07:40 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Chunfeng Yun <chunfeng.yun@mediatek.com>
+Cc: Mika Westerberg <westeri@kernel.org>,
+	Andreas Noever <andreas.noever@gmail.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Sven Peter <sven@kernel.org>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH v4 05/14] thunderbolt: Move rpm_complete bus walk to
+ domain.c
+Message-ID: <20261209060740.GB210128@black.igk.intel.com>
+References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
+ <20261205083342.4009278-6-chunfeng.yun@mediatek.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261205083342.4009278-6-chunfeng.yun@mediatek.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_220725_164923_9E6497F9 
-X-CRM114-Status: UNSURE (   8.53  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261208_220751_531846_2A74A27F 
+X-CRM114-Status: GOOD (  24.48  )
+X-Spam-Score: -5.0 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,43 +95,123 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 2026-09-30 at 19:18 +0800, Cosmo Chou wrote:
-> This series resolves dt-check-style warnings, sorts I2C nodes,
-> and adds second-source RTC/LED support for the Bletchley.
->=20
-> Changes in v3:
-> - memory@80000000: keep "device_type" first, per dts-coding-style.rst.
-> - Link to v2: https://lore.kernel.org/all/20260729114312.3947300-1-chou.c=
-osmo@gmail.com/
->=20
-> Changes in v2:
-> - Added patches to sort I2C nodes and fix DTS coding style issues.
-> - Carried over the second-source RTC and LED patches from v1.
-> - Link to v1: https://lore.kernel.org/all/20260714120816.1504058-1-chou.c=
-osmo@gmail.com/
->=20
-> Cosmo Chou (4):
-> =C2=A0 ARM: dts: aspeed: bletchley: Sort i2c device nodes by address
-> =C2=A0 ARM: dts: aspeed: bletchley: Fix style warnings
-> =C2=A0 ARM: dts: aspeed: bletchley: Add second source PCA9532 LED control=
-lers
-> =C2=A0 ARM: dts: aspeed: bletchley: Add second source ISL1208 RTC
->=20
-> =C2=A0.../aspeed/aspeed-bmc-facebook-bletchley.dts=C2=A0 | 1315 +++++++++=
-++------
-> =C2=A01 file changed, 902 insertions(+), 413 deletions(-)
+Hi,
 
-I've applied these after resolving some minor conflicts from other patches.
+On Sat, Dec 05, 2026 at 04:33:30PM +0800, Chunfeng Yun wrote:
+> Currently, remove_unplugged_switch() in icm.c traverses all devices on
+> the bus using bus_for_each_dev(&tb_bus_type, ...) to signal rpm_complete
+> before calling tb_switch_remove().
+> 
+> This creates a direct dependency on the internal struct bus_type
+> tb_bus_type in icm.c. When icm.c is modularized, this would require
+> exporting tb_bus_type to other modules, leaking subsystem core internals.
+> 
+> Encapsulate this bus traversal inside domain.c as tb_domain_complete_rpm().
+> This keeps tb_bus_type private to domain.c and eliminates the need to
+> export the bus structure.
+> 
+> Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
+> ---
+> new patch
+> ---
+>  drivers/thunderbolt/domain.c | 24 ++++++++++++++++++++++++
+>  drivers/thunderbolt/icm.c    | 17 +----------------
+>  drivers/thunderbolt/tb.h     |  1 +
+>  3 files changed, 26 insertions(+), 16 deletions(-)
+> 
+> diff --git a/drivers/thunderbolt/domain.c b/drivers/thunderbolt/domain.c
+> index 24611f05b3cd..075e0f8af1e8 100644
+> --- a/drivers/thunderbolt/domain.c
+> +++ b/drivers/thunderbolt/domain.c
+> @@ -881,6 +881,30 @@ int tb_domain_unregister_unplugged_xdomains(struct tb *tb)
+>  	return ctx.n;
+>  }
+>  
+> +static int complete_rpm(struct device *dev, void *data)
+> +{
+> +	struct tb_switch *sw = tb_to_switch(dev);
+> +
+> +	if (sw && sw->tb == data)
+> +		complete(&sw->rpm_complete);
+> +
+> +	return 0;
+> +}
+> +
+> +/**
+> + * tb_domain_complete_rpm() - Signal runtime resume completion for router and below
 
-Please check.
+Since it is now exported we should name it better. Perhaps
+tb_domain_pm_runtime_complete_switch() (or if you can figure shorter name
+that's even better). Something that follows the naming for PM core as well.
 
-Andrew
+> + * @tb: Domain the router belongs to
+> + * @sw: Router to complete runtime resume
+> + *
+> + * Signal @sw and routers below for rpm_complete because
+> + * tb_switch_remove() calls pm_runtime_get_sync() that then waits for it.
+> + */
+> +void tb_domain_complete_rpm(struct tb *tb, struct tb_switch *sw)
+> +{
+> +	complete_rpm(&sw->dev, tb);
+> +	bus_for_each_dev(&tb_bus_type, &sw->dev, tb, complete_rpm);
+> +}
+> +
+>  int tb_domain_init(void)
+>  {
+>  	int ret;
+> diff --git a/drivers/thunderbolt/icm.c b/drivers/thunderbolt/icm.c
+> index a295a5e6cc9c..f2c387d226f0 100644
+> --- a/drivers/thunderbolt/icm.c
+> +++ b/drivers/thunderbolt/icm.c
+> @@ -2068,28 +2068,13 @@ static void icm_unplug_children(struct tb_switch *sw)
+>  	}
+>  }
+>  
+> -static int complete_rpm(struct device *dev, void *data)
+> -{
+> -	struct tb_switch *sw = tb_to_switch(dev);
+> -
+> -	if (sw && sw->tb == data)
+> -		complete(&sw->rpm_complete);
+> -	return 0;
+> -}
+> -
+>  static void remove_unplugged_switch(struct tb_switch *sw)
+>  {
+>  	struct device *parent = get_device(sw->dev.parent);
+>  
+>  	pm_runtime_get_sync(parent);
+>  
+> -	/*
+> -	 * Signal this and switches below for rpm_complete because
+> -	 * tb_switch_remove() calls pm_runtime_get_sync() that then waits
+> -	 * for it.
+> -	 */
+> -	complete_rpm(&sw->dev, sw->tb);
+> -	bus_for_each_dev(&tb_bus_type, &sw->dev, sw->tb, complete_rpm);
+> +	tb_domain_complete_rpm(sw->tb, sw);
+>  	tb_switch_remove(sw);
+>  
+>  	pm_runtime_mark_last_busy(parent);
+> diff --git a/drivers/thunderbolt/tb.h b/drivers/thunderbolt/tb.h
+> index 9158b8f3580f..d6c188922ca1 100644
+> --- a/drivers/thunderbolt/tb.h
+> +++ b/drivers/thunderbolt/tb.h
+> @@ -797,6 +797,7 @@ int tb_domain_disconnect_xdomain_paths(struct tb *tb, struct tb_xdomain *xd,
+>  				       int receive_path, int receive_ring);
+>  int tb_domain_disconnect_all_paths(struct tb *tb);
+>  int tb_domain_unregister_unplugged_xdomains(struct tb *tb);
+> +void tb_domain_complete_rpm(struct tb *tb, struct tb_switch *sw);
+>  
+>  static inline struct tb *tb_domain_get(struct tb *tb)
+>  {
+> -- 
+> 2.45.2
 
