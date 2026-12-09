@@ -2,109 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9AB3606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 16:01:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F919606A682
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 16:05:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nL9f5bQm;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qVq5TMbo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X2uQBDKE;
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=ADYdLREE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Kg0m/Ky0N0XvRyZ4YX5ydnu0/aSAd1jJfJUjU92G2Pc=; b=nL9f5bQmIvn18I
-	6ML1uF2W+tKh5dErs4qT61cMTdrlKjFTQudUV62xSrHNtdlS7ts8I+RMhkgrWAYlP1K8KQPvXq3Wt
-	M4EQGCC8OU/y0tahc1Kw3+oLSqhFz0vMBU16eWzdAtmddmzuaXsplqXkfqDz3i+fZIFmug+m8C/GB
-	D3fO3UkoBKwYyDMsd9nmksjjQv/gVKN0XNkFOMby0DG05kxz0bFcdQrcz8X376+XS/7QXkp/zBJC6
-	xzJbs0EKhjECaMaYK/PmfnmPKY6ZnUCjDjw7oAQ9bJSfZd4xm11v/m5sEBHxx5ypnCDjgN7O4a4M/
-	jxMg7XVz0DLbZGZlflkA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=ZPB7r2YHHCOniEvjIHqC2iP4qBQsaG9OEcDdOUUhrXI=; b=X2uQBDKEWODqCdOYv29XDpYnST
+	dPpnBJXv+BDsQ6/Df8T9dAui9c/+18VaoGZCZ7Ea/Fcu+dKL4JVqPzxbttgN4q1IolgmRR5aoERuZ
+	b8JPzQNjmtegpqE6NzS9KituAKlSbPQdEv8uilU5IyKTvqbweW6Au39APnKElxOLFWhA5cRLEKpzv
+	42C6Z3D+WpJN7goDmqtUWAIg1ojUBNpGBmSe1l5yObKwckR+DAQj0GOmS0EVYqRZHvy2wFc4DGC6q
+	w2CodUvLC715l4WjM7STLq+14oFXIhNr+mhnfDSQv1ImVIxUhLzyKOMEXOdWIOtil6mGJAJbOa5qR
+	j9GuVG0A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbK70-0000000CZGd-2HA7;
-	Wed, 09 Dec 2026 16:01:46 +0000
-Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
+	id 1xbKA3-0000000CZrn-0CBZ;
+	Wed, 09 Dec 2026 16:04:55 +0000
+Received: from mail.alien8.de ([2a01:4f9:3051:3f93::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbK6v-0000000CZCn-04kF
+	id 1xbKA0-0000000CZrO-1dkp
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 16:01:45 +0000
-Received: by mail-dy1-x1336.google.com with SMTP id 5a478bee46e88-38699cf08dfso1582346eec.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 08:01:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796832100; x=1797436900; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Kg0m/Ky0N0XvRyZ4YX5ydnu0/aSAd1jJfJUjU92G2Pc=;
-        b=qVq5TMboYBjWBhXkA0nuK78tjHsWyetjF3YlhQOgFivTpuO50dEg/FFQ1ZUUcYZdIq
-         U3fiqDaCHYUUPENu6PEV2g34OZJat3LSoPOHFh4l6OJitFfOc3j+NOx/gH73LyAe/4AJ
-         txNbDN+Dp9LN+etcdenSeFV3x7vj7zlbMoB0t1MzRpHRSw7Y3i60cSiqeMizSXXBgBle
-         Bq2z3cl1zb2/RZ0xm3bsmYfFoKzA+w64/Fi7K2lQ21mLSmmKtyo5rIwBhs7zog5U6kYd
-         NOJDLlcQTD19k7lziJ331n9YLAhvLt8l6D8FLvjZqLyl5nbSmV4TjZtwrhKMpeItAEfA
-         pZ5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796832100; x=1797436900;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Kg0m/Ky0N0XvRyZ4YX5ydnu0/aSAd1jJfJUjU92G2Pc=;
-        b=Sae1UqKByGh1k8amA9WJlpyMFdywFQUNuIHDTRit8mgscI8N8A9ibhKoedFvofoleu
-         T99HOhxx0sZVnMwqP5Ui7YjD7rEdAfw8xfVStH+DGreHyIL8TOD0/HckuR5FTIyvz0/P
-         jRZ23F3wEn6IOzE3t9f0jNplltE+LkcdPWvVAmbujz8aSnXvyQ99AnOM7KXSn9ZQcOQK
-         OH6O0dBSLl6hTmGY27UouTIumGu70slUELK4Kje2JI0asvBKLFc+jjyJt6lZoFSelLDo
-         /76UHW7dms/+O6Cww2HsBZYV83AT9MBaxaydhf81czlHvlLj1jdM0jnbqqr16dQlrGRn
-         DTRA==
-X-Forwarded-Encrypted: i=1; AL+hErGkfqL3K+GOBD0yhRdRx3BzO5kpUHHC5bAKSu1sDXb5NMlOHk8QRNy4rhSjymAmoh7Td++dTz2HL+0foRMr1D8g@lists.infradead.org
-X-Gm-Message-State: AB4q+uFpSAm3OCMbAcReAjzDw0sqm9tr65pYKRUrtNoR7D2mANM3OzQM
-	FlbyZwrifzPMnTmSZ/auXSGhxnynm5wqiFjNvUdA6y0agTwHFBndFueJ
-X-Gm-Gg: AZFdTZepCxVySKpghX/FVvO1DjZoLdk7i1z064uCi4OoarocffraOV6hYGTM2AsKgGR
-	lPHUUMFvRb5Cx06OYYiGMZAgpM+t5kpA4QjYZAmmMTQmHGdZBj7rDPTkt5NpjhZEc29NtJlzf9k
-	hW9VkMWyGoGjg2/C5LNd3H+UgDfayg4QleOqH1SCDqDmoeP2V1t0pEmNNvBi+zkl2atROJUW99K
-	NOQ4SdPD4JTsvbCSsvkv5ezWG7IXXBEYWszZeuwAmoQS9RD5+yxTGgM+D9+F79j7lzU26tLd06K
-	teHgvkEYZdSyqhQz/p0g9FcK9EntI9EbiEUjMgXxNlaV8crCgSwfIY81b8697sqXyEx4aTiBNXt
-	VTrr74MwST+qSdn+/DLWTussiDDdkfhUZnHNnF7X/QIGvChU7Oz8QKD76vruBXQcaldLuoIezs2
-	QRPGkHKZj+opjUMuSK2IWPrGAGH9QBBEgBKJp9Zv7M19qAnqwd2oFqHqiDwx8u/SxBEexhQxkhi
-	A0qMsLHoOONCfi1ijmra6bnsw1s8YrNK0DOMTWAjlBgcKscxwCkVDaBnJfgZv8E92upqDXbXt5O
-	yP6pzuD4RvnnJ66+hIhDiVHN/a0zgGzNLe7GHuMd4GUFYCpqB3Odtw==
-X-Received: by 2002:a05:7300:b905:b0:384:3123:a0cb with SMTP id 5a478bee46e88-389bc3af106mr4091136eec.27.1796832099366;
-        Wed, 09 Dec 2026 08:01:39 -0800 (PST)
-Received: from plex ([2406:6d00:a27c:4200::7be])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef9b84bsm8797867eec.19.2026.12.09.08.01.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 08:01:38 -0800 (PST)
-From: Chris Scott <gilroyscott1970@gmail.com>
-To: netdev@vger.kernel.org
-Cc: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	lorenzo@kernel.org,
-	matthias.bgg@gmail.com,
-	angelogioacchino.delregno@collabora.com,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	pawlik.dan@gmail.com,
-	zhengping.zhang@airoha.com
-Subject: Re: [PATCH net-next 1/3] dt-bindings: net: airoha: npu: add DMA pool memory region
-Date: Thu, 10 Dec 2026 01:55:43 +1000
-Message-ID: <20261209160128.2491709-1-gilroyscott1970@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-256412@kernel.org>
-References: <20261207120955.88611-1-gilroyscott1970@gmail.com> <20261207120955.88611-2-gilroyscott1970@gmail.com> <sashiko-outbox-256412@kernel.org>
+	Wed, 09 Dec 2026 16:04:54 +0000
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id A783B40E0268;
+	Wed,  9 Dec 2026 16:04:48 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id b48BPOLk8cvc; Wed,  9 Dec 2026 16:04:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796832285; bh=ZPB7r2YHHCOniEvjIHqC2iP4qBQsaG9OEcDdOUUhrXI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=ADYdLREEDY/wEEdNY5xloPsVyjY4yczRUvl1FAsHPFTH0rLrImzNNhXx1N2gRY33p
+	 W8rOXJK6k9bPF9xRviPEoF+YGB31jWOIfnL9ftWLMo4P7PCLgoczrbugQF+7qc53Og
+	 Cmk7PA/bpAk2ek6TGYElQtLNATa5a+nvQWRXnaTY1D08Aqq6yQxCFNw8SyoUUPOFcl
+	 wEkjtAcwD4WyZixd80P7Vz1V1eIaQFxN1z56XXS5sCAn0Ruaa7NyD6rpX2Yti7gebi
+	 g20Lf8+Wh2V20g4QlPGV7fBp0CVg2mFazPt1PMKIIjTJycSR74EUH1TYBOFwB2vJGZ
+	 h6mbiE+DpduDwE8SZgF9klnuEMIHaRdXPeU1GFMQKfQg8Y1LHqfGOa7TCwzNfAO9Nu
+	 UJw1ss39eLesIkt0nSA91gUY9zLZa7yUjU5W9EJ8oYPVJZYkQdBNsB40iAqZJaSuk4
+	 yFNgyfAUFSzSrao659Y1ovQQ2ij7DHlCf31/qKRG2mClS4pfx6365kFpzurlCrel5O
+	 qXEat6HxelZJgdViCI8OvQOluaHOTDm8Z8L/UyNbxMtSmbp8Os+PS9xVt+3zoVZRze
+	 zGADi9bC3Y50CA15/+Su8BdjmOWs3Q9+ts2te5R+3DW7w9AROZcIT1pae5F5gcjqmL
+	 mZsAHOgOLNwMKG/q/JkR8+Zg=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 6A0B640E0244;
+	Wed,  9 Dec 2026 16:04:02 +0000 (UTC)
+Date: Wed, 9 Dec 2026 08:03:59 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+ <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <yq5a1p7qud3z.fsf@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_080141_059612_B686A285 
-X-CRM114-Status: UNSURE (   6.76  )
+X-CRM114-CacheID: sfid-20261209_080452_604638_FE46E0D3 
+X-CRM114-Status: UNSURE (   7.92  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,35 +118,28 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> [Severity: Low]
-> Should this schema require memory-region-names when memory-region has
-> more than one entry?
+On Wed, Dec 09, 2026 at 12:58:32PM +0530, Aneesh Kumar K.V wrote:
+> For x86, clearing after __set_memory_enc_dec() succeeds ensures that the
+> final shared mapping contains zeros.
 
-Agreed. The driver only takes the firmware region by index; the WLAN
-regions and the DMA pool are looked up by name, so a multi-region node
-without names would validate but the pool would be silently skipped.
+Sounds to me like something you decided. And you're changing the behavior of
+an interface which might not need to zero the memory. Instead of adding the
+*choice* for callers of that interface to make and not touch existing users.
 
-v2 adds:
+Or better yet do explicit clearing calls where it is absolutely needed.
 
-  if:
-    properties:
-      memory-region:
-        minItems: 2
-        maxItems: 6
-  then:
-    required:
-      - memory-region-names
+So no, not what you're doing now.
 
-maxItems is spelled out because dtschema otherwise fills in
-maxItems = minItems and the condition only matches exactly two entries.
-A firmware-only node without names stays valid. No in-tree DTS uses the
-NPU node yet, and the example already carries the names.
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
 
