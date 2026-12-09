@@ -2,88 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65CD0606A338
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 13:43:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD89606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 13:43:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M3R0ciaG;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cs61z25T
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qOKUPOJB;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C24gi+dd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ZAmLkRxMDwlGd/wpcRsYwnOp04+4jYpnZpK00xgSnnE=; b=M3R0ciaGddZiP6
-	D3gPBngz5veVbeWfMIW3AOyTnV2tZNVVFoXtNpg8Cdo/mI8oPKeDE/hbFq7aJqK+ABctM4ODUyOOK
-	BmZ8cChWLzXEDp37g9mWNAbWlPJiDvOcptcd42d/Ndy9K1KEJt6/hZLAEPZ/RXrunKl3fh5cnTtx8
-	wM2TcqOACw6DOhwKRCJLCMS/3jHG+M1je0M4jm8ZNm29KF4wbu70bWPiQ6WvLms5FnRzBqrf3GfLd
-	5W0nBFy0uaKaYCw9MXd0jK16ChZBRx+3XXde/5oUgyrbkoLmWubejfHaUZTCgXnPdjRnX2JfJNfuM
-	B0/36MmJEbvtQi1lnkFw==;
+	List-Owner; bh=atNmt3CBEFmzkUldXes7gCukY9bLHXTjO4GcIhDdQpg=; b=qOKUPOJBsgi4fl
+	eogizU4NWR3ItkP4w8rASlrSTOBCtUrYNppBuhJ5SYQ49LZCaO6y8xYK0w9x7jlZf6zshRqlEVFvX
+	2ijUZ7PfPfqbyqC+bXd05g7xmVMn38TXXjoJUjgVTrIa+MuVPozWxvq195batUPtP1UO4pnDEM3v0
+	9DM9iXE2tgRH8+EjyfLUBTJ76nAWp96qrWuFvrxS5MKabT2cTLnsVhq83o6yQl21PdDZFRVb2p4pm
+	C3aAAI/dmczmatoaPdRCw9A2T+7a+rS0v+NaHZYOLKfA4Ds2BUFt63Kra0YFm9sPNHyNExIamyrY4
+	sOXjrmvTaRpFFM0pHdkA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbHx1-0000000CA9B-1Bcm;
-	Wed, 09 Dec 2026 13:43:19 +0000
-Received: from mail-pg1-x52f.google.com ([2607:f8b0:4864:20::52f])
+	id 1xbHx5-0000000CACm-2KZQ;
+	Wed, 09 Dec 2026 13:43:23 +0000
+Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbHwy-0000000CA7L-1xRY
+	id 1xbHx3-0000000CABA-3QbT
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 13:43:17 +0000
-Received: by mail-pg1-x52f.google.com with SMTP id 41be03b00d2f7-cd69954c755so583850a12.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 05:43:16 -0800 (PST)
+	Wed, 09 Dec 2026 13:43:22 +0000
+Received: by mail-pj1-x1035.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so920330a91.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 05:43:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796823795; x=1797428595; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796823801; x=1797428601; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZAmLkRxMDwlGd/wpcRsYwnOp04+4jYpnZpK00xgSnnE=;
-        b=cs61z25TZOO8DNObGThfJrphC3KET1A462TXs+UAB+JBg7v/kV6NmBNmXeP6p8gjPW
-         kgnb6XL8y4XIHqlRh/uy1kotFDbS0wkogVzH8+SjIx/THbYEG0kykd3tuB2IZP/S4XDD
-         7ckUh9ez1DVkEElrmNTmXLypKz4+QAO5YJsSbjmmC/fIzSDctPx32Q17oGgv8ADcBLky
-         gQK3lQCs3qv93AkVY6VjF0w7qxLClNBsyqlhAhMAuMvl0hF+xNUAIGkgHPbF9IIx9NAD
-         xNiMY93Vw+UGjLvEYsNEF2WkX3ldgEkASuf3TYyKKEr9vuJVC8rJiPUAkTiJZ0HQNrcr
-         bHDQ==
+        bh=atNmt3CBEFmzkUldXes7gCukY9bLHXTjO4GcIhDdQpg=;
+        b=C24gi+dd03g7V/8KnH2dq4t4DiPv6sVJeqj0X9GpNdJ6e8wnzjUb/1KaEYetVdK4Kz
+         uqwPayEkLhvskVi/3D/drrR5I/7QTmlmSqbXrRGsWYKIhPzJ/DVsasMJoWHhJNNoLc3C
+         HpTrLbvrEdEY8PYmcyMZP3ra9MQSFNzV6xTzZtvnDMTpebVqx3GmnFbVKgykiGvtD+a9
+         xlWX5KwLd7lataWw4JMUffbsLtvpSiaJmaVZ8/xMNU9qctV9xautlIUCTuZm82BputYz
+         Zw29SeLVCEG6R/IFCCp5KxRhZZKYJ7QytXafBYLhYfVF+3K/V/f7uBUVXGYHj+d3srjN
+         wptw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796823795; x=1797428595;
+        d=1e100.net; s=20260707; t=1796823801; x=1797428601;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZAmLkRxMDwlGd/wpcRsYwnOp04+4jYpnZpK00xgSnnE=;
-        b=yBFELg+wwJxVAqtshwhROOHgYXXSst8+0hFHjqo+EPYf/YtPR7J1KrTuSr8XDmBs8W
-         /jzDEBJ71oj5oSU1RgHf94n1b/slXUsXfJoMD/Rp8gEFVkXHS7ClqAsEGDtxdZc4cDne
-         9TnxFyK2zkgrjr0AZKXVu0l41Re11NXMo3Q83dTEeGuBVtldYEuHd77vvrhkwzILAN2H
-         ie22xVxnR5GRA42fJdjnSYlVRWZaJ5FoHnxhq7NFiVqi9ZSosgFj+wdq07z7QcLzie6P
-         MgdgvrKxtoQ6yS4fYpm6GHYa7TuFakkSH3Zlt/n46+gwa3DccdDxBp7mP11VinOrYbji
-         iqiQ==
-X-Forwarded-Encrypted: i=1; AL+hErFEorYpZhu2v6eVNsppN90QXcYKQg+H1dmrxi0gpnyvwT0uEXCKpgWeVINNiQBJix0T5TNFn0e0y3RO21lR2tS4@lists.infradead.org
-X-Gm-Message-State: AB4q+uG8Z/dhdVsAe9UqIJMLWvIdSO1tkME+H9PAIYHO9mTXWA+/guK+
-	k9V/jfkWSiXRRuk4kHRibpb4bR0kyYhLHxqtwP+VhR9OUWa5frsYzBdKo/WYe5GEQno=
-X-Gm-Gg: AZFdTZdkkWxqy9I1uRM2fi/ozw/dj8CIYBUunLWsnsfgzHbpE+DXoP1Ck/plBb3KrIa
-	cI4CXpCyxvqqWKM9zmlCUnHeleWuUY3jJF5cybCk4EwXuiHW3R4a+quzaOz5MLjeHUUcu5T+z9p
-	T2zh3swZBotQZl9dvVT7OyI/B5WWH7M2pJEqPNGH+n1Rj+JTwH7xFFE2BBpNBeB0QzeUD64Gz8E
-	LP2SMYgR5oGiCRZ+2EoR64Zt/ZaMh3EvPhYTIfapIX6FvBhneFvJ8/5RMh1U4GN/92+VLSaFKnO
-	VwXng/uj7bX5fuNl/0em0vnfG13LU0e0qQ5Yt2St5j4QxcW9mL6GNR7sCKaYw7Kjn6go/ChOj6y
-	qBT+HSMAaSopZ4wGfpR/yUwbHOLdhNIa/LN3n4LYvHOEDo3UMaTc9BO/YSJWhz2Tdi7g297i0ic
-	qS3sqXJvntVQaj3CpfR6RQ+T/Al11wDcacNH+OK+gtDNbIxE1v65GuhHvufoJPTTEPfQuC9pgum
-	NxUrtlhFcfSpS83iaizD7aNsyaaxXSh4xvkIlTt0BKa2kyoLgbrgPbjF3tUtJc6g3e6pKT9fCt5
-	oXOoymqMumVm5owM2FDgvArUOhi188faBkAFuXK18BjueiwifOxme/Z9PFeEXBHMt9OPocMQ6lM
-	u+vNDpjzjZyXBh56CYkmX3lMFwd/ygZ7/Sdjy1on/aWA=
-X-Received: by 2002:a17:90b:1a82:b0:3a8:59d3:5317 with SMTP id 98e67ed59e1d1-3b86f38735amr3308747a91.32.1796823795371;
-        Wed, 09 Dec 2026 05:43:15 -0800 (PST)
+        bh=atNmt3CBEFmzkUldXes7gCukY9bLHXTjO4GcIhDdQpg=;
+        b=btBISZnvuN5hIxIqA7RWxRjocn2JrEKG36Hu0vsTyrjIhM7y5OQZfdrUmRrY4fafaU
+         3oHSTghqV823L9u1qsPcknilSG2VCk/yTmSljBqogziXCwMFpKis8nRVedCPYqy8dE7Y
+         kIXelpjVszuv7/xTxaJcYuICXbkrjKddh6dfVag3yPF7RwKUJRirfSZptLXF7/Nuhi7t
+         RweoNld9GXmSAEhtXDureCu1ZbPnVG8imr2rtnJL0RR1aVz4EraPs+v89Wop5f1amJQc
+         UuxePiS7NY7rXUHnY7RNpdRowtNQQTsanzRlDPGv+4lcyzkBD5BfemfeIBVqNkX8pWcB
+         AgKg==
+X-Forwarded-Encrypted: i=1; AL+hErELFLG02AMoiOOy68jBzIF8vI82saCLbDj0npkvCbMgTY66Is5ipMgSGmEDqlP0N0ctey93IsEaFK9QGgAF8lUn@lists.infradead.org
+X-Gm-Message-State: AB4q+uGqsc0dhre0nhFLA7a3tAm4FzNB1gt1mPoR5SuEGxGAp9/LTDIh
+	CfHE3mv8HASVTNr2V5RYLTdgD1oTP24cga2Xw25E3fzcKm29Pm962NGZ
+X-Gm-Gg: AZFdTZd245Kte08n/UN6WgjMa/R+BrVq3rsCeWThV5RJj4fGYW2fGTJ6OJhqA93y5bQ
+	wXY2PwKgT5k9lX14CBv4tftyK/Kh01gsE0TexvmfBGcEzjHaqHZ5t7X71jGfHyr0H5g9OfIwQmO
+	de86yGyKxiy4JVXSVduVWRppI0uZpm2YSbshM8h0r2TEXdirD355+Fkzo0hdWhcNTvQmi3gpFh4
+	RGZSek9J40Xi1YPVrdOg139v1TuV73zBTYM23BBcM9NGKE6hN3oOfk/CpxTGUrSCoH/nGeeHDcB
+	yeCxm5zqshfo2Smwzk+O2iseWQ+SLQMkrixUVSRo/etStbU5nRQ/5IpG8n/cH98YHjvtTGve5ip
+	p8O2Ry/92eeRDIaitqiAKSKa42p12pctAgPfqIlqQe7GD4Q9NPVX/VUZ6DUo5LrRSdoZbE9ZBRo
+	/IdJLS7bY63WGUISWNgmld7cWj+sK/QeJqSpti3A8HtUj1H7d3MV9rAeoDIQ3e34fUfY1In4UEw
+	us/08a5vc/daqJD1tR5DWZ5eEc1RrBX8uW6GYjlcxcF74q/9z0vw15bUZueilb0jA6lteK8pHF6
+	cU4QPzfvJO1Q3fGjaKp2cgxVjB0F9BjdkIABl6jLcdlMIBXI1rKnUK7aSMVWDrjYLtrcxZeu5pm
+	wJQRDEL3/4Lxe/ApLLMAQDouXEGxCi1IOO/XvrNYSWPI=
+X-Received: by 2002:a17:90b:52d0:b0:3b7:e593:e076 with SMTP id 98e67ed59e1d1-3b86f319842mr2232573a91.9.1796823801016;
+        Wed, 09 Dec 2026 05:43:21 -0800 (PST)
 Received: from NV-9MNJ414.nvidia.com (2001-b011-2005-7932-5069-162a-9c7d-6588.dynamic-ip6.hinet.net. [2001:b011:2005:7932:5069:162a:9c7d:6588])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8846513efsm2252415a91.11.2026.12.09.05.43.12
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8846513efsm2252415a91.11.2026.12.09.05.43.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 05:43:14 -0800 (PST)
+        Wed, 09 Dec 2026 05:43:20 -0800 (PST)
 From: Yiwei Lin <s921975628@gmail.com>
 To: Mark Brown <broonie@kernel.org>
 Cc: Frank Li <Frank.Li@nxp.com>,
 	linux-spi@vger.kernel.org,
 	linux-pm@vger.kernel.org,
 	Heiko Stuebner <heiko@sntech.de>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Subject: [PATCH 2/3] spi: Use pm_runtime_resume_and_get() to simplify error handling
-Date: Wed,  9 Dec 2026 21:42:48 +0800
-Message-Id: <20261209134249.28957-3-s921975628@gmail.com>
+	linux-rockchip@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org
+Subject: [PATCH 3/3] spi: Handle runtime PM resume failures in setup
+Date: Wed,  9 Dec 2026 21:42:49 +0800
+Message-Id: <20261209134249.28957-4-s921975628@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261209134249.28957-1-s921975628@gmail.com>
 References: <20261209134249.28957-1-s921975628@gmail.com>
@@ -91,8 +97,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_054316_508286_814C5BED 
-X-CRM114-Status: GOOD (  12.68  )
+X-CRM114-CacheID: sfid-20261209_054321_865072_C5F68A8A 
+X-CRM114-Status: GOOD (  14.22  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -112,63 +118,110 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pm_runtime_resume_and_get() drops the usage counter itself when the
-resume fails. Use it instead of pm_runtime_get_sync() followed by
-pm_runtime_put_noidle() on the error path.
+These setup callbacks call pm_runtime_get_sync() without checking its
+result and go on to access controller registers. If the resume fails,
+the controller may be unclocked or unpowered, so the register accesses
+are unreliable and setup still reports success.
+
+Use pm_runtime_resume_and_get() and return the error instead, which
+also leaves the usage counter unchanged on failure.
 
 Signed-off-by: Yiwei Lin <s921975628@gmail.com>
 ---
- drivers/spi/spi-rockchip-sfc.c | 12 ++++--------
- drivers/spi/spi.c              |  3 +--
- 2 files changed, 5 insertions(+), 10 deletions(-)
+ drivers/spi/spi-fsl-espi.c | 5 ++++-
+ drivers/spi/spi-rockchip.c | 5 ++++-
+ drivers/spi/spi-rspi.c     | 5 ++++-
+ drivers/spi/spi-s3c64xx.c  | 5 ++++-
+ 4 files changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/spi/spi-rockchip-sfc.c b/drivers/spi/spi-rockchip-sfc.c
-index decec541d47cf..67f10668e48e8 100644
---- a/drivers/spi/spi-rockchip-sfc.c
-+++ b/drivers/spi/spi-rockchip-sfc.c
-@@ -529,11 +529,9 @@ static int rockchip_sfc_exec_mem_op(struct spi_mem *mem, const struct spi_mem_op
- 	int ret;
- 	u8 cs = spi_get_chipselect(mem->spi, 0);
+diff --git a/drivers/spi/spi-fsl-espi.c b/drivers/spi/spi-fsl-espi.c
+index 4ac8f9b067835..568c9ceb853f5 100644
+--- a/drivers/spi/spi-fsl-espi.c
++++ b/drivers/spi/spi-fsl-espi.c
+@@ -479,6 +479,7 @@ static int fsl_espi_setup(struct spi_device *spi)
+ {
+ 	struct fsl_espi *espi;
+ 	u32 loop_mode;
++	int ret;
+ 	struct fsl_espi_cs *cs = spi_get_ctldata(spi);
  
--	ret = pm_runtime_get_sync(sfc->dev);
--	if (ret < 0) {
--		pm_runtime_put_noidle(sfc->dev);
-+	ret = pm_runtime_resume_and_get(sfc->dev);
+ 	if (!cs) {
+@@ -490,7 +491,9 @@ static int fsl_espi_setup(struct spi_device *spi)
+ 
+ 	espi = spi_controller_get_devdata(spi->controller);
+ 
+-	pm_runtime_get_sync(espi->dev);
++	ret = pm_runtime_resume_and_get(espi->dev);
 +	if (ret < 0)
- 		return ret;
--	}
++		return ret;
  
- 	if (unlikely(op->max_freq != sfc->speed[cs]) &&
- 	    !has_acpi_companion(sfc->dev)) {
-@@ -803,11 +801,9 @@ static int rockchip_sfc_resume(struct device *dev)
+ 	cs->hw_mode = fsl_espi_read_reg(espi, ESPI_SPMODEx(spi_get_chipselect(spi, 0)));
+ 	/* mask out bits we are going to set */
+diff --git a/drivers/spi/spi-rockchip.c b/drivers/spi/spi-rockchip.c
+index 2cd2af3eb28fb..cfba4d712361b 100644
+--- a/drivers/spi/spi-rockchip.c
++++ b/drivers/spi/spi-rockchip.c
+@@ -809,13 +809,16 @@ static int rockchip_spi_setup(struct spi_device *spi)
+ {
+ 	struct rockchip_spi *rs = spi_controller_get_devdata(spi->controller);
+ 	u32 cr0;
++	int ret;
  
- 	pinctrl_pm_select_default_state(dev);
+ 	if (!spi_get_csgpiod(spi, 0) && (spi->mode & SPI_CS_HIGH) && !rs->cs_high_supported) {
+ 		dev_warn(&spi->dev, "setup: non GPIO CS can't be active-high\n");
+ 		return -EINVAL;
+ 	}
  
--	ret = pm_runtime_get_sync(dev);
--	if (ret < 0) {
--		pm_runtime_put_noidle(dev);
-+	ret = pm_runtime_resume_and_get(dev);
+-	pm_runtime_get_sync(rs->dev);
++	ret = pm_runtime_resume_and_get(rs->dev);
 +	if (ret < 0)
- 		return ret;
--	}
++		return ret;
  
- 	rockchip_sfc_init(sfc);
+ 	cr0 = readl_relaxed(rs->regs + ROCKCHIP_SPI_CTRLR0);
  
-diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
-index 439ba043bcbf7..f23f0be2b999c 100644
---- a/drivers/spi/spi.c
-+++ b/drivers/spi/spi.c
-@@ -4346,9 +4346,8 @@ static int spi_set_cs_timing(struct spi_device *spi)
+diff --git a/drivers/spi/spi-rspi.c b/drivers/spi/spi-rspi.c
+index a1e5fae8563fd..a11170ca0c46a 100644
+--- a/drivers/spi/spi-rspi.c
++++ b/drivers/spi/spi-rspi.c
+@@ -945,11 +945,14 @@ static int rspi_setup(struct spi_device *spi)
+ {
+ 	struct rspi_data *rspi = spi_controller_get_devdata(spi->controller);
+ 	u8 sslp;
++	int ret;
  
- 	if (spi->controller->set_cs_timing && !spi_get_csgpiod(spi, 0)) {
- 		if (spi->controller->auto_runtime_pm) {
--			status = pm_runtime_get_sync(parent);
-+			status = pm_runtime_resume_and_get(parent);
- 			if (status < 0) {
--				pm_runtime_put_noidle(parent);
- 				dev_err(&spi->controller->dev, "Failed to power device: %d\n",
- 					status);
- 				return status;
+ 	if (spi_get_csgpiod(spi, 0))
+ 		return 0;
+ 
+-	pm_runtime_get_sync(&rspi->pdev->dev);
++	ret = pm_runtime_resume_and_get(&rspi->pdev->dev);
++	if (ret < 0)
++		return ret;
+ 	spin_lock_irq(&rspi->lock);
+ 
+ 	sslp = rspi_read8(rspi, RSPI_SSLP);
+diff --git a/drivers/spi/spi-s3c64xx.c b/drivers/spi/spi-s3c64xx.c
+index 46501ace39c3a..5946fa84a882d 100644
+--- a/drivers/spi/spi-s3c64xx.c
++++ b/drivers/spi/spi-s3c64xx.c
+@@ -1004,7 +1004,9 @@ static int s3c64xx_spi_setup(struct spi_device *spi)
+ 	if (!spi_get_ctldata(spi))
+ 		spi_set_ctldata(spi, cs);
+ 
+-	pm_runtime_get_sync(&sdd->pdev->dev);
++	err = pm_runtime_resume_and_get(&sdd->pdev->dev);
++	if (err < 0)
++		goto free_cs;
+ 
+ 	div = sdd->port_conf->clk_div;
+ 
+@@ -1054,6 +1056,7 @@ static int s3c64xx_spi_setup(struct spi_device *spi)
+ 	/* setup() returns with device de-selected */
+ 	s3c64xx_spi_set_cs(spi, false);
+ 
++free_cs:
+ 	spi_set_ctldata(spi, NULL);
+ 
+ 	/* This was dynamically allocated on the DT path */
 -- 
 2.34.1
 
