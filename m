@@ -2,92 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9935A606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 08:38:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E924606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 08:43:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OQgBJlX4;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OgCm5THG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TW3JgllI;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fC4iPy65
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fmZnETiT83F3SLxybP33JVY+t4St0MdXDGlDVPLWKhQ=; b=OQgBJlX49L/rfWr21tSR+rcFKd
-	96XLFBzRCJGMaJNiPTkWiRSDulXXJPN33c2dgYzycfvtRAGZAZFfUgdlxIzFoxytnnTjFfAg/+ljc
-	c545E+BN1NfjdIc7UT5vVVSYU60eWhtqRIvKyoF0hpz6zpuzDh4UY8o9PwkK2z+FfFG6AvNHsnfis
-	Q84HZYgHRH2qm+9qigjYar/P/qpyRLI74Ce605YbiJFUJUAvd2cKut7hcwHrNKPRTP+zoTWWDFE6/
-	zTxjtCLE+zrSm+m8Yov20rTeheNt2W4fcNkjNjJBxqutPZ5FFpe+wBK2l7iB4JvjG/9iTO8Bz26Aj
-	tQTgE2WQ==;
+	bh=KpATW8QiXigDvpM24/fvHApAI78Fo5xLTK3Ner9iWH0=; b=TW3JgllICAiw5SPvJHHVES5VBN
+	G/RfkgHqPAZzOX+FLLsTQn5u5BtaI500cTlCy8CK7VC/J7RCPguAta79a3I3Yhd8uN2Y9csJQOfdF
+	aGHIV59DGX1bsTN9prRdD66t3ISd1PyZI9B892Ojy3U8mEh/LMvYjD1Cep+4/TZnTq5bNPzR3zzn8
+	dAmMw37Zel2jppmoFeKjelkjxfyLZVXJL82uYxzzd0Pw0dI6SLebC0DT36+J5B+6stUUUU7TjgN0m
+	GizAexcMhZY0NAzVVnLtG1Jp3Mpu8N4fLkg3kKL4nNtkM7ZNSKTmHFNOaUdASJ3l0F3yD8PY8afdy
+	Vq2FRJ0A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbDCF-0000000BGRH-2PPd;
-	Wed, 09 Dec 2026 08:38:43 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xbDG3-0000000BHLJ-2oUp;
+	Wed, 09 Dec 2026 08:42:39 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbDBt-0000000BGKX-03Gw
+	id 1xbDG1-0000000BHJ9-2ZCN
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 08:38:34 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id EED7B1A19C9;
-	Wed,  9 Dec 2026 08:38:08 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B5892601DE;
-	Wed,  9 Dec 2026 08:38:08 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B2DB911ED065C;
-	Wed, 09 Dec 2026 09:37:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796805486; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=fmZnETiT83F3SLxybP33JVY+t4St0MdXDGlDVPLWKhQ=;
-	b=OgCm5THGQiwMFALrHn6fsV1Uz+z+2Qh7iQ+flTR9+l65b9Ej/cRWblxOFOalFBjNHy5Alv
-	iysC57HIZFq0vr1S230jMv9MQ7adULmy/HQdSnW9aZldPk3xoFM2qxT0IAZvui1au1m+Gq
-	nDINftGCXzTb7hHpIUhxz+eIF6R6Di0OP5Jhb6xRY2NTVyoj9g6ors2XaaAkN1s5CKuApT
-	fiE4EG00hXtzsTwmKqdiM6Ja0XO5LYtm+YE92vSwA27XspA2N5eVHLQbr4oa/n33uzSPN6
-	AwBWYzFlFkU5OkiyNGLKZkP+rD4GxTMAj5rjaQ+vtogn+8hkOWy+bgK3XU/jSQ==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: Rob Herring <robh@kernel.org>
-Cc: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
- Tero Kristo <kristo@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Siddharth Vadapalli <s-vadapalli@ti.com>,
- Andrew Davis <afd@ti.com>, Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>,
- Philipp Zabel <p.zabel@pengutronix.de>, thomas.petazzoni@bootlin.com,
- Chintan Vankar <c-vankar@ti.com>, Abhash Kumar Jha <a-kumar2@ti.com>,
- Thomas Richard <thomas.richard@bootlin.com>,
- Gregory CLEMENT <gregory.clement@bootlin.com>,
- =?UTF-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>,
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 03/22] dt-bindings: phy: cadence-torrent: make cdns,num-lanes
- optional again
-Date: Wed, 09 Dec 2026 09:37:55 +0100
-Message-ID: <vu8NViMlRySeCKjr0_25CQ@bootlin.com>
-In-Reply-To: <20261208171801.GA972052-robh@kernel.org>
-References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
- <20261202-phy-cadence-torrent-ng-v2-3-0b493387347b@bootlin.com>
- <20261208171801.GA972052-robh@kernel.org>
+	Wed, 09 Dec 2026 08:42:38 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 485EB43E43;
+	Wed,  9 Dec 2026 08:42:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49E151F0092B;
+	Wed,  9 Dec 2026 08:42:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796805757;
+	bh=KpATW8QiXigDvpM24/fvHApAI78Fo5xLTK3Ner9iWH0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fC4iPy65HWkbaIoW/I7T5MtvVs1/uqQ6PCimlgAIQJKWXmS3pUt0Uqb9ek9pn/+aX
+	 FnZ6Jt0B92ipFJ4VEHwmfCpJ+H4xEoYfkX2UxlVyw988jf5hdj8DHe7v7uHSu6LKAG
+	 2c3qUijLquzhGDlbuGgGaYZVVf9pe/x+x7XcBbfUmO+/q6jDlh4oInshENHLIhXoqM
+	 7bfO17DEmeNzdk7Qkv+DfFL8G0PPo+SmtB/blCOo/WtwKGEX5OjMgeQ3jPzRidFRBl
+	 x6J+YFietZGxS/KXsZ3o4SxVk25QvwUjBJziPvWfdkrUa9Ml641knwXaEfcYr5yDA/
+	 qhTwr9c7dR93g==
+Date: Wed, 9 Dec 2026 09:42:33 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Gerard Marull-Paretas <gerard@teslabs.com>
+Cc: jic23@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, 
+	fabrice.gasnier@foss.st.com, dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org, 
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-stm32@st-md-mailman.stormreply.com, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2] dt-bindings: iio: adc: st,stm32-adc: add temperature
+ sensor calibration cells
+Message-ID: <20261209-agile-marvellous-dragon-d8ccbf@quoll>
+References: <20261203165214.54424-1-gerard@teslabs.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_003822_959324_7AD41EF1 
-X-CRM114-Status: GOOD (  18.60  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261203165214.54424-1-gerard@teslabs.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -98,57 +71,35 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tuesday, December 8, 2026 at 6:18=E2=80=AFPM, Rob Herring wrote:
-> On Wed, Dec 02, 2026 at 04:08:48PM +0100, Benjamin Robin wrote:
-> > Make the cdns,num-lanes property optional again by defaulting to 4 lanes
-> > when it is absent from the PHY node, restoring the behavior before it
-> > was made mandatory in a previous commit.
->=20
-> Why?
-
-I am confused. Because you clearly confirmed to go that way:
-https://lore.kernel.org/all/20261201205904.GA3870511-robh@kernel.org/
-
-Or do you mean that the commit message should be improved?
-=20
-> > Fixes: 074e99153594 ("dt-bindings: phy: cadence-torrent: Update Torrent=
- PHY bindings for generic use")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
-> > ---
-> >  Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml | 1 -
-> >  1 file changed, 1 deletion(-)
-> >=20
-> > diff --git a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.=
-yaml b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
-> > index 9af39b33646a..827f76e5edba 100644
-> > --- a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
-> > +++ b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
-> > @@ -129,7 +129,6 @@ patternProperties:
-> >        - resets
-> >        - "#phy-cells"
-> >        - cdns,phy-type
-> > -      - cdns,num-lanes
-> > =20
-> >      additionalProperties: false
-> > =20
-> >=20
->=20
+On Thu, Dec 03, 2026 at 05:52:14PM +0100, Gerard Marull-Paretas wrote:
+> The internal temperature sensor of the STM32H7, STM32MP13 and STM32MP15
+> ADCs is calibrated in the factory at two temperatures, and its
+> calibration data (TS_CAL1 and TS_CAL2) is stored in a read-only area,
+> along with the internal voltage reference calibration (VREFINT_CAL).
+> 
+> Only the vrefint calibration can be passed to an ADC today. Allow the
+> two temperature sensor calibration points to be passed as nvmem cells as
+> well, so the ADC the temperature sensor is connected to can convert its
+> readings.
+> 
+> No Linux driver reads these cells yet: on the STM32MP1, the dedicated
+> digital temperature sensor is used for thermal protection instead, and
+> the STM32H7 device trees are deprecated. The binding is also used to
+> describe these SoCs outside Linux, though: PebbleOS describes the
+> STM32H747 with it and reads the temperature sensor through the ADC
+> using these cells.
 
 
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-
+Best regards,
+Krzysztof
 
 
