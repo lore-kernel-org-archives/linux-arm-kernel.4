@@ -2,73 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4467E606A33A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 11:51:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 662B2606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 11:56:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oF5pzjJN;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCgX8wai
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sPKvTitW;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=slzP31q6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/u+QthG/fWHOwPkbzF0YdICcd0ljgA+ZWUuPwW+1bHc=; b=oF5pzjJNFWFI4/
-	U12pbZ0+OkJIcZhaGNX2ppJJNGrY8AlqtlYHGQSdB4jlZ2re5l4HYAZD+xu7RLwPlmAO4XF9DJyDQ
-	8NO+Sab2rd1QXp2jJ0VYVUTpH65BcQLFSLoa/hn6PIUIoOcd27okVduSZst41FHADrM+dfCnLmp6e
-	3AwfWUfYMmJfI3QyRLRLsUiqJxChltEmX7jUEPU5IrLpR3unGiKMDm5c1RHAu4R6jKFUN3TGg7mGE
-	KFSo7Fb2EJynBF7D9UyN7XXLJMz3iZJRN+ABEy8W0kCpGyk6EtiMqHfm9BpavRt2RtR0H5UQGuF8W
-	WqpcrgQTEzH/9cnpe8tQ==;
+	List-Owner; bh=TYt3BVBetUWUPzt2DMLpK9iPZG7i9AzAT5swZbRAS+I=; b=sPKvTitW25CVYc
+	ArUNtTFz+zvm8YNyyXJMvgGLjKnMJ7c5wDxFCWTx8sxw0lykeDHXmERXSh5qAvzGWprU+/LL39XQx
+	1K8sYv/l+Z0mz7rUGm1lvvNFzv86UTy+AhUEmUjKsWL5DK1lS/1K34GeH1kwJm7idPS97E/y+hmnK
+	YJcdPjk6HLOyXJxiNMvDLgE4527h637Gl9hkuxIJPvQyrYNVNOAcYNzIH4hNdCI+Oo0uWoYAJmpC/
+	eRyQ2MzSUp+lm1uAhoibntuYozL53QB9nKc7GzbFTcw0+Gyz7Td/1LPpj0nBRUB5fPXlUKO90DtQQ
+	wyeShD9JTrE+21xA4sow==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbGCu-0000000Busq-3c8V;
-	Wed, 09 Dec 2026 11:51:36 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbGCs-0000000Bus3-3s9i;
-	Wed, 09 Dec 2026 11:51:35 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 067E161231;
-	Wed,  9 Dec 2026 11:51:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8625E1F0092B;
-	Wed,  9 Dec 2026 11:51:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796817093;
-	bh=/u+QthG/fWHOwPkbzF0YdICcd0ljgA+ZWUuPwW+1bHc=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=MCgX8waiQM2Jkglsy8/wNAToRqSBJIOhy4WSEajaoJePLoRIGAA7+Aj/ntVn+o21I
-	 yTg5B8qVucmI9NyWgYEbs+v89NO1/oTSJij4otU29/dShExfbm4IFJAmIK//u22Hmq
-	 zgaPdV2ovcW0LiZ7MTvRFZahTjtaNWmPC9SxiTVAv+3ulK2B3sr/eEjOaa+79K+4Ox
-	 fOboBir4X+bAWqMe1M+QL2K0YDcmEGyWXdUjkuzN7+GUIRJjaUr2WYmOlrRinmwK43
-	 bjE+ymMIfKHoOzJB1MQMcG+YhSKoS3UO4kKx35utEM5GZuXEence3qeMncCN44KYs1
-	 X/z06wk0Fi6wQ==
-From: Mark Brown <broonie@kernel.org>
-To: Yuwei Chen <2522445001@qq.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Garlic Tseng <garlic.tseng@mediatek.com>, linux-sound@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, stable@vger.kernel.org
-In-Reply-To: <tencent_55867AD52D9B24FAAC80724D9756142A8506@qq.com>
-References: <tencent_55867AD52D9B24FAAC80724D9756142A8506@qq.com>
-Subject: Re: [PATCH] ASoC: mediatek: mt2701-cs42448: fix device node leak
- in probe
-Message-Id: <179675261367.6344.5167220191796210821.b4-ty@b4>
-Date: Tue, 08 Dec 2026 17:56:53 +0000
+	id 1xbGHb-0000000BvSz-2dSe;
+	Wed, 09 Dec 2026 11:56:31 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbGHX-0000000BvSY-1i70
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 09 Dec 2026 11:56:25 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5CBCF1476;
+	Wed,  9 Dec 2026 03:56:17 -0800 (PST)
+Received: from [10.57.34.15] (unknown [10.57.34.15])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id BF3653F632;
+	Wed,  9 Dec 2026 03:56:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796817380; bh=cpasRKFeWs0mm9FJNLB352y7nxKbBXT3FLB+HlUxqcI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=slzP31q6rNRGh7T3GrRJOuzgCfUJIo/JxTZj9+Najzh+9k5NZwS77KsGBnuj6gbjM
+	 w/uMCymli7xuXCoYfA0vAJrdlQCuH4ohDbKe/vnBcv2q/tSV7fLf0wHsLkuQtMDjw7
+	 Ts9P/Rmy4Xz3GB/GJtSmYFPfqfJ6gvweRufmIyD4=
+Message-ID: <083fd329-a9f4-4ec5-8528-d0f1566e782e@arm.com>
+Date: Wed, 9 Dec 2026 11:56:15 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/2] Add coresight nodes for the QCOM Eliza SoC
+Content-Language: en-GB
+To: Jie Gan <jie.gan@oss.qualcomm.com>, Mike Leach <mike.leach@arm.com>,
+ James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Tingwei Zhang <tingwei.zhang@oss.qualcomm.com>,
+ Yuanfang Zhang <yuanfang.zhang@oss.qualcomm.com>,
+ Mao Jinlong <jinlong.mao@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ Abel Vesa <abel.vesa@oss.qualcomm.com>
+References: <20261209-add-coresight-nodes-for-eliza-v3-0-27c6c426b49f@oss.qualcomm.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <20261209-add-coresight-nodes-for-eliza-v3-0-27c6c426b49f@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1138; i=broonie@kernel.org;
- h=from:subject:message-id; bh=y+9PQ/+b13Tw1RNQpoJSd8D5y9zwKNwJa75m1gwCCno=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlHQ7Wnj3S8zhLUn/5kXTtdwt4t6eWGIiebvln8aWLf
- Y2649ktHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjIITdGhumvG9/7lkzVzWgx
- j9TqzWia9igxbvX5Igl9hvk3CmZdL2FkeJTv+kxB8PYLrntJuXImwTtrt7zy45jTMWHNmh0/2F8
- w8AMA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_035623_572282_C85749B5 
+X-CRM114-Status: UNSURE (   6.80  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,43 +79,29 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
-	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 30 Nov 2026 14:30:45 +0800, Yuwei Chen wrote:
-> ASoC: mediatek: mt2701-cs42448: fix device node leak in probe
+On 09/12/2026 01:44, Jie Gan wrote:
+> Add DT nodes to enable
+> ETE/TPDM/TPDA/CTI/Funnel/STM/Replicator/ETF/ETR/dummy_source/dummy_sink/CTCU
+> devices on QCOM Eliza Soc.
+> 
+> dt-binding dependency for fixing the probe issue of the TraceNoC device.
+> https://lore.kernel.org/all/20261118-fix-tracenoc-probe-v1-0-0298dc5f05ac@oss.qualcomm.com/
+> 
+> Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
 
-Applied to
+For the series:
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+Acked-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 
-Thanks!
+Please feel free to pull it through the Qcom SOC tree
 
-[1/1] ASoC: mediatek: mt2701-cs42448: fix device node leak in probe
-      https://git.kernel.org/broonie/sound/c/2595e92913b0
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+Suzuki
 
