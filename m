@@ -2,77 +2,153 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF126606A335
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 09:32:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B24606A338
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 09:34:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l/+tvLXn;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3tm8zKr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m4SOQDr2;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kexDOGpy;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=crq58tKg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=yVvfKqzZhCeprqwIYOy1yNGDLVjTe+jn39xr1qvbGTU=; b=l/+tvLXnWF7zsXfgCN3SOm5PWM
-	367tEfXFCbfhnaF/a1iYz9ip6SrkmBdHSp04NkLzivC3dhEdbZWooMDcc/xaT6ZVZyVgSvF79F728
-	1Uaw7V3j/1FJMqMz7MHSDG7zQTq5qoSnXNrrZgLQBmIGzTeBwy3eE6V59VTkFPoS2LDvyUfo6C+fI
-	MvwmqTUB1bcfTqE+wk4ZaKVhoIjdzNEpzMKmWwHA9K/cKjjc/NV2e65ixuxsa58jUbxcaet/r8Kpq
-	zSVbeqWn1nOGoA7j8MXT2q+A3dcaR/HnTLNBosLOzOJ8l9sACiOfTN5+P6X5BrvtjHiQA/yiuy/7t
-	2cpiON8g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=M0dsbSDtUAVEa7Ftohe3ontNMYW/K9Cztee1iVbWy9o=; b=m4SOQDr2w7Fzdq
+	iR6xqg/K0FUnxwvVDU4o32vn4B+So8uLx0xj9hy3kFpWCjP/aCVBL2/Di7ttj44eontvLarp5khND
+	Y7YRhO3+leEmWaEXfDImm7Re6CFYLCFsCz/g9SpAP032C3IExFDjOHDimYPyauw1ZOURuGv910qWY
+	8cBebe4i71wXOzWoNAvN5BRjZTDy26+YUPWF2ljvUct6CuRmfVjL0YH0awJ5T8VlqFlZFO59uV6jj
+	9Zzxizrf0/mnZMpoE2cVbSBoK2sasWRaWbrDhR+GdnUNhQidgTU9jw0+pQ893elolBM0zvMNsTedT
+	Li5TOTpjz6FXdWo83m6g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbE1A-0000000BObw-22oS;
-	Wed, 09 Dec 2026 09:32:14 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbE3p-0000000BPA4-1e72;
+	Wed, 09 Dec 2026 09:34:05 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbE0o-0000000BOUV-3lzY
+	id 1xbE2B-0000000BOm1-2Tlc
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 09:31:14 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5CD0E41907;
-	Wed,  9 Dec 2026 09:30:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9A4D1F0092B;
-	Wed,  9 Dec 2026 09:30:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796808658;
-	bh=yVvfKqzZhCeprqwIYOy1yNGDLVjTe+jn39xr1qvbGTU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=e3tm8zKr2+7K8icuEwswSXevvc/0k7FEO5Nw8xKm6/YTl/VbqDfzLjB1ev26YAbvd
-	 61j/GWykmAOWjstJRBO2ziu25qKPZZ7ByaUUnWi2IHILA0YA3SJ4FIHqLFviLgesIR
-	 xv3ngtcns6HcRuIGzkneLFybS/4Qdek0p4Aw2V4qSysgqm7Gh8xAy3EyHyEmoE9nS7
-	 bXKxA3OIa1uq3D4+65ErqXBwnjTkdp3ondP1rTnASJr2xgnkMsv//NY2YY3VIXTwUU
-	 fkuTSsZxIDeFWNh+lYJ6SGoXvXRJK671OQCD2QGky86Cn7Q/AktOXyVMTscXMKPiDK
-	 OR73RwV6NksEQ==
-Date: Wed, 9 Dec 2026 10:30:51 +0100
-From: Lorenzo Pieralisi <lpieralisi@kernel.org>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Hanjun Guo <guohanjun@huawei.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Leo Yan <leo.yan@arm.com>, linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	driver-core@lists.linux.dev
-Subject: Re: [PATCH RFC v2 2/9] ACPI: Introduce IRQ methods for static fwnodes
-Message-ID: <axkfy5OjP6DDFbtp@red-moon>
-References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
- <20261130-acpi-static-table-irq-probe-defer-v2-2-7e854fe7aecd@kernel.org>
- <CAJZ5v0j1CumCEoMUFzo6YJA2R_fO1TRxRg2d==JmYY7z9fBafA@mail.gmail.com>
+	Wed, 09 Dec 2026 09:33:15 +0000
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97aIZA031137
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 9 Dec 2026 09:32:23 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	M0dsbSDtUAVEa7Ftohe3ontNMYW/K9Cztee1iVbWy9o=; b=kexDOGpyY7/fW6c3
+	VcqZLP3Ah/x7cRIRHcGOYskloWNDRn6rnYHzzNriKLBAd9NUVdhkVU8mdXvo3OFt
+	Nh4MQ0yCwsQzPfwiVvlhW3/gMz1eIr/H8kreFGVoPq45e4KjuU9i3LWY5Q5BFJAU
+	WYkLRdN+Gb09wiWkHdDBayZ8JmNTfYZwg7xYoz5OT1xReju9KMFtM2Z9Ku9+95Y6
+	A4drLDjwI//W393twN8L6STpZG+nGgbdxSvN0HPU1TtPc+Jl83dBd2uT4ZVRlmyD
+	8bP9TmHKOmdMfJ/0lsZxp5C7jn/7xlh69wTXoMGaMYWfJGIt7fbWP9mbcMTCUcfw
+	QwEoZg==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeqbv2xqa-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 09:32:22 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-5476f5bd009so2018281cf.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 01:32:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796808742; x=1797413542; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=M0dsbSDtUAVEa7Ftohe3ontNMYW/K9Cztee1iVbWy9o=;
+        b=crq58tKgCwNDwPZHlE/YaEX0ZzzSnCz1HhzALiIj+qBspAWWl+m2cYPODeaakjo457
+         anNqQw5b8wqNQjNmwCEUO3mBGqFMpjIpnPErQgeg6aH3VDgzQ9hdNdmn/GmuHQWSuujj
+         io2CsZB1TXkoXw2qscpNYdzqDfcrmDE6bRz96C/YhaJ2d/W5GOHjv8KOnobb+4lxPo6Y
+         S2EeHs/n6z/6CjcA/QOrjqMc9H16XtLK+H8Bools8q+kpjkDz5e8qJyX9Gd3LA4KMPgY
+         lE5GImPc9h9U+f9M7nwOiSA1zDZonTFOZQWTves10a40OViplVEYXewiRi5EV31wFh9F
+         cqkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796808742; x=1797413542;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=M0dsbSDtUAVEa7Ftohe3ontNMYW/K9Cztee1iVbWy9o=;
+        b=xRtPicETLvIyKPNpYN3FN2Lb+F5zBKMArfGkoiWGqaAUQc+L5ZH9PSHTs4gBvi6PwG
+         VrYRCTY1uTE3erB+peqdql2Ux4KK2b+pQGRTXJoqxYdgS+KvhiNxLgty5HF7aWBqqJ+r
+         T0Vclj6QFLUY/O45Hg6FzOOuwuT/yYOzPU5pUEx+2YjgyOdToV9tcXLM6n+/6vbijNVQ
+         TzR7KxRZNwyRGVSmTUF53mnLa7SPwE2oLbqAz+ZQmSufSga6utMLlLESeYoGny4JkyTx
+         ChGk0soHwBKLER386y/QLUdz0oz1eiYjFkXXVheYE3dnWnBHaA/PGoiTLd01m8gbNmRP
+         tFTw==
+X-Forwarded-Encrypted: i=1; AL+hErH3SDHiANi8HXVVtRj4snNodpOkAn4rFAZFtJkNDBrxHGEreJl4KZFkZsBHlR3fC85QqtWMoFhgErYWVuso37Eb@lists.infradead.org
+X-Gm-Message-State: APuU4Z910PtuVqmChL1TIGEGJeWEs5kNahOOilvYOwSqRSR8VhQ36M6C
+	TghyoxAlORCqZ7sXsl8LrQUAY/0AQDW5OFN28WrIJln6wZwJim02wdNL/I9eHToTCIsZKot03VC
+	uvZB4QQi4e112kqvGxwlnv5EL9nzfaeE16GcAiGif3+vZ0+c+M4G9vVyaBC7nVxDKEJkPYyritM
+	8Kbw==
+X-Gm-Gg: AZFdTZfTpQc6g4i7HoPEqSn/WkDVypzyjKiCz+Ozcu7t98ppNYGuhJ5sHvoFKT2V9Ug
+	oqWVRt9Yo4hUbwOf/AcNk1MUMCG+sJ9AmZ/5soPzstQeUcCjtjHbTkfn7ARQhf8Bzpn1LUWFHFX
+	FSujzN05hM5HNju2yOQytmnbKGt3CkoWMdei+xUM3X5Morwj/cP3v/5IuxUlzDv+5T6E8oKaA04
+	6HPhW4oPLvFjBQqtOgtTUxMvK5RI15mM6C7UUzCixdtT/YM/jFwYJtDU2PwbEMyNNX8inwv6YAg
+	n486biU8lz7Dyay3O5wmL+nKVOXSxwvE1svrwfoJrwnHZL8vsNvE39U8XsWSqRcagw7jUu4WwQh
+	kWGXW2miyCn2kzosDU98Visz08cBn8S3EsMkV2OzS69pR3q7Ec2axU86DPwZH9xpsIVsI6g==
+X-Received: by 2002:a05:622a:8445:10b0:55c:2657:9cb8 with SMTP id d75a77b69052e-55e7da7f031mr24513671cf.5.1796808741890;
+        Wed, 09 Dec 2026 01:32:21 -0800 (PST)
+X-Received: by 2002:a05:622a:8445:10b0:55c:2657:9cb8 with SMTP id d75a77b69052e-55e7da7f031mr24513431cf.5.1796808741327;
+        Wed, 09 Dec 2026 01:32:21 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c559798102csm63387766b.3.2026.12.09.01.32.18
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 01:32:20 -0800 (PST)
+Message-ID: <3fc9df5f-4d07-4164-bbf0-130ce702f741@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 10:32:18 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAJZ5v0j1CumCEoMUFzo6YJA2R_fO1TRxRg2d==JmYY7z9fBafA@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 08/14] thunderbolt: Decouple ICM probe from NHI core
+ via .select_cm hook
+To: Chunfeng Yun <chunfeng.yun@mediatek.com>,
+        Mika Westerberg <westeri@kernel.org>
+Cc: Andreas Noever <andreas.noever@gmail.com>, Sven Peter <sven@kernel.org>,
+        Yehezkel Bernat <YehezkelShB@gmail.com>,
+        Matthias Brugger <matthias.bgg@gmail.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+        linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org,
+        linux-mediatek@lists.infradead.org
+References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
+ <20261205083342.4009278-9-chunfeng.yun@mediatek.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261205083342.4009278-9-chunfeng.yun@mediatek.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: 50OnLokhH36C27_RYhzhMWMdU0MpNjHR
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzNCBTYWx0ZWRfX3a9k2YeT9FGo
+ yrQ3u5COoo/8k9hlfbmDYoxvLg9x4gSml1qUtNdRPbMuRxqwD0E7D5CvjkhFw6fqR+p1I9jGOXQ
+ BZhz7DQilz1f7+cIA7VDs8Be4aaaN0HgPDVNf9GYDJq/3QSw950tvWVypaGA7hs7gQLWmLq4bOk
+ xgydJ2M+R/tNkhpv8sA/bHBGJbED70qRmuMAcvwJiKFEKGy6EcB33P7Jv6DnLU0pAknaPcrV//F
+ cOh3GZ+IC1WwhkyFeuAq+RMmqxEmLDjlWfJuIOjPAe1LTe2l5L88DAP195GdiVMryjJaze5AR2A
+ U75VIoyE4vKXuTjCShd71VRI3/sOX3QXa2hwL+gClcnTCXRLgx2FP+QY8jTZN6hC8NsXdZ8E4bj
+ CKTQgZO4VN9arxoCE0ht61swQnRH/xvA8G9EJ7KPncWZJfMymUTqsKEQOO442wDYT7cmsXmzh3E
+ g/rW9jyq8vmi7WsuPQQ==
+X-Authority-Analysis: v=2.4 cv=G/CJgNk5 c=1 sm=1 tr=0 ts=6b192026 cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=EUspDBNiAAAA:8 a=mpaa-ttXAAAA:8 a=HsnXUB6LjxI_zG1muzUA:9 a=QEXdDO2ut3YA:10
+ a=kacYvNCVWA4VmyqE58fU:22
+X-Proofpoint-ORIG-GUID: 50OnLokhH36C27_RYhzhMWMdU0MpNjHR
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzNCBTYWx0ZWRfXzpd4R0u7zcsx
+ TKhalX+SgyGkEbMjzHolievYDJiki/kNP43Jvj2ZFKJORvBHngq9zgae5SRoxXkcSq4uHTxGBIN
+ +st8YCTrHIETFm0jyyi5NXi36h6wHlE=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 priorityscore=1501 spamscore=0 impostorscore=0
+ lowpriorityscore=0 bulkscore=0 phishscore=0 suspectscore=0 malwarescore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090034
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_013246_589518_1284DA10 
+X-CRM114-Status: GOOD (  14.20  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,124 +159,38 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 07:35:34PM +0100, Rafael J. Wysocki (Intel) wrote:
-> On Mon, Nov 30, 2026 at 9:55 AM Lorenzo Pieralisi <lpieralisi@kernel.org> wrote:
-> >
-> > To describe and map GSIs for firmware nodes created out of ACPI static
-> > table entries in a uniform way later than at static tables parsing time,
-> > it is required to store GSI data (number, trigger/polarity and name) in
-> > the ACPI static fwnode for late retrieval.
-> >
-> > Define an ACPI static fwnode structure and add to it data that can store
-> > GSI number/flag/names to describe GSIs and their trigger mode/polarity,
-> > and implement irq_get()/property_read_string_array() callbacks for static
-> > fwnodes so that core code can retrieve and map IRQs for ACPI static fwnodes
-> > in standard manner.
-> >
-> > Signed-off-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
-> > ---
-> > Cc: Bartosz Golaszewski <brgl@kernel.org>
-> > Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-> > Cc: "Rafael J. Wysocki" <rafael@kernel.org>
-> > ---
-> >  drivers/acpi/property.c | 41 ++++++++++++++++++++++++++++-
-> >  include/linux/acpi.h    | 68 +++++++++++++++++++++++++++++++++++++++++++------
-> >  2 files changed, 100 insertions(+), 9 deletions(-)
-> >
-> > diff --git a/drivers/acpi/property.c b/drivers/acpi/property.c
-> > index 8ee5a1f0eb48..4df29c725e44 100644
-> > --- a/drivers/acpi/property.c
-> > +++ b/drivers/acpi/property.c
-> > @@ -1766,7 +1766,46 @@ static int acpi_fwnode_irq_get(const struct fwnode_handle *fwnode,
-> >
-> >  DECLARE_ACPI_FWNODE_OPS(acpi_device_fwnode_ops);
-> >  DECLARE_ACPI_FWNODE_OPS(acpi_data_fwnode_ops);
-> > -const struct fwnode_operations acpi_static_fwnode_ops;
-> > +
-> > +static int acpi_static_fwnode_read_string_array(const struct fwnode_handle *fwnode,
-> > +                                               const char *propname,
-> > +                                               const char **val, size_t nval)
-> > +{
-> > +       const struct acpi_static_fwnode *node = container_of(fwnode,
-> > +                                               struct acpi_static_fwnode, fwnode);
-> > +       unsigned int i;
-> > +
-> > +       if (strcmp(propname, "interrupt-names") || !node->irq_count || !node->irqs[0].name)
-> > +               return -EINVAL;
-> > +
-> > +       if (!val)
-> > +               return node->irq_count;
-> > +
-> > +       nval = min_t(size_t, nval, node->irq_count);
-> > +
-> > +       for (i = 0; i < nval; i++)
-> > +               val[i] = node->irqs[i].name;
-> > +
-> > +       return nval;
-> > +}
-> > +
-> > +int acpi_static_fwnode_irq_get(const struct fwnode_handle *fwnode, unsigned int index)
-> > +{
-> > +       const struct acpi_static_fwnode *node = container_of(fwnode,
-> > +                                               struct acpi_static_fwnode, fwnode);
-> > +       const struct acpi_static_irq *irq;
-> > +
-> > +       if (index >= node->irq_count)
-> > +               return -ENXIO;
-> > +
-> > +       irq = &node->irqs[index];
-> > +       return acpi_register_gsi(NULL, irq->gsi, irq->trigger, irq->polarity);
-> > +}
-> > +
-> > +const struct fwnode_operations acpi_static_fwnode_ops = {
-> > +       .property_read_string_array = acpi_static_fwnode_read_string_array,
-> > +       .irq_get = acpi_static_fwnode_irq_get,
-> > +};
-> >
-> >  bool is_acpi_device_node(const struct fwnode_handle *fwnode)
-> >  {
-> > diff --git a/include/linux/acpi.h b/include/linux/acpi.h
-> > index 9d3f039ebd94..8a4d218841c2 100644
-> > --- a/include/linux/acpi.h
-> > +++ b/include/linux/acpi.h
-> > @@ -64,17 +64,58 @@ static inline acpi_handle acpi_device_handle(struct acpi_device *adev)
-> >  #define ACPI_HANDLE_FWNODE(fwnode)     \
-> >                                 acpi_device_handle(to_acpi_device_node(fwnode))
-> >
-> > -static inline struct fwnode_handle *acpi_alloc_fwnode_static(void)
-> > -{
-> > -       struct fwnode_handle *fwnode;
-> >
-> > -       fwnode = kzalloc_obj(struct fwnode_handle);
-> > -       if (!fwnode)
-> > +struct acpi_static_irq {
-> > +       u32 gsi;
-> > +       u8 trigger;
-> > +       u8 polarity;
-> > +       const char *name;
-> > +};
-> > +
-> > +struct acpi_static_fwnode {
-> > +       struct fwnode_handle fwnode;
-> > +       unsigned int irq_count;
-> > +       unsigned int nr_irqs;
+On 12/5/26 9:33 AM, Chunfeng Yun wrote:
+> Currently, nhi_select_cm() in nhi.c directly invokes icm_probe() when
+> operating in non-native ACPI mode. This tightly couples the generic NHI
+> core with the Intel Connection Manager (ICM), which is specific to PCIe
+> controllers.
 > 
-> Or irqs_size.
+> To allow the NHI core to support non-PCIe platform devices (which only
+> use software CM) and to cleanly decouple ICM from the core framework,
+> introduce an optional .select_cm() callback to struct tb_nhi_ops.
 > 
-> > +       struct acpi_static_irq irqs[];
+> Move the icm_probe() call into pci.c as nhi_pci_select_cm(). Non-PCIe
+> drivers can omit this hook to automatically use the standard software
+> connection manager.
 > 
-> And is a __counted_by annotation missing?
+> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
 
-Yep, I will fix it.
+This tag chain doesn't make sense as-is, either take authorship and
+drop my tag, or keep authorship and the sign-off. This is a
+borderline mechanical change so I don't mind either way
 
-Thanks,
-Lorenzo
+in any case
+
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+
+Konrad
 
