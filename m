@@ -2,124 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49D83606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 16:40:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FA6E606A6B0
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 16:41:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nd8RzfmC;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=L9DyW8XO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=isq270g5;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YfGee3Hy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
-	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=gGWeO9Q2DkA/y7miMpvDVqAv79eBCc2zQh4rx8WpOfM=; b=nd8RzfmCYmei+u
-	BlBOECwug1YSfcI4XwiL8LoNLqgKUkkzyO7b5wRjcfkSVD7v5NcA+XuPepofSk/E2Amg2y7Ch4EQh
-	TwQerbn9H3Sl0gmnCyzJjOak4+iU+GOzDFXlH++aj7xWiXE0aGk747aVYLIyGGBujt/Nbq49XBfVP
-	zI4lNwhjhfrMyGgcsqkEHBAE6EMiWPGiNt0E6uw/2U9Pg349n6upNzn2pqJCrnmSabiByt+/kY6su
-	jDxOQ7MPxBCtiAZPRs+ODWmucWT5Fn84yUYkOdO1VXSpK8pDm400AZQtBj92LRR5DgAsn5QsuO2z2
-	+RXHayc5PG7jwoLyV8GQ==;
+	List-Owner; bh=HetZMwKp3uMXUmmuhJ1tWk6XOEE/Rc205kkwSLb8JsU=; b=isq270g5p/BsXP
+	2Oo7ZSduKbEne6HmnHSK4Z+UeWoJUliDoJVBdJOym1hjjM3WLC35Ry/hko84f/C7HmF47wLGK+aO0
+	loVtX7jMj9icslRNmDyyb12oS7D0Qw/zT9onhlsF2kVbys6OcJV33G69Qj/Qe9urvhUKOzqAgNXOk
+	WkcAzgdQH8hhI99RfT86vbKIndXDXKdrpSCyCIAYHfUeYwiaho59WAylqpTkstGUZJg3R4e5nytwo
+	+clxjxW1AZpFRkKt6X2VwBETO0fH4RXRwf9GiuhJbIzmj74FlqliY86kE/l2sznJnLt0ENbUAsmss
+	YXAotW7qnYFq++4l0wHw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKiX-0000000CfSa-13nJ;
-	Wed, 09 Dec 2026 16:40:33 +0000
-Received: from mail-westeuropeazlp170130006.outbound.protection.outlook.com ([2a01:111:f403:c201::6] helo=AM0PR02CU008.outbound.protection.outlook.com)
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKiT-0000000CfS8-1N3Y
+	id 1xbKjK-0000000Cfav-2nyh;
+	Wed, 09 Dec 2026 16:41:22 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbKjH-0000000CfZp-3rYr
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 16:40:31 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=a/XAx9T6ktRKelISWVfw6tygK8W3dnHLaggcdbBpFixVWwM7EAAyJXAfZSix1cDxvSc3xOnnDUzOhLUJsTaJM1/sSftRWJULE/XBf7Hr/1VAvcl0zvCesk5T/tRTpQHoUy0H7MeuO26CLSYBTnN7Kbno841snGfRcxXQxrfseAP5blpq1cUYX8Bf2oztpjTHM7kvd/tnUIE/JYUPO6lHU7hk+vhYdpgL3rlrJHtW8I2v6ml2LDZBolQTa4kDV33YZb6Fw4Dg9/cy7mI7ezYBNYP2rlivMHgsuu3kk0zLxLtEW6Dy8UK+n+oaPBjHN6/7O527PAKVsUgNqBWRT1nJCA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gGWeO9Q2DkA/y7miMpvDVqAv79eBCc2zQh4rx8WpOfM=;
- b=NUsFdRgkXw6zj4dPHyUHEeBFlqfKH/4tozvy0L9LLQYFF6bf1WwR1eoj3qFh0LbAihqPyb92mQ0uPQOrXp51FWpqq39T2OVtitMbQk48+kBXQSTRvJJDue8gqva9CU4hHzZgGrouQPg7dZxJk4/dke4kubaie5n4B8HC0wExknxEcQFXORBod4dU8I4b8zezDvS4ZNQeWeqNTDZNwpmnmgM65zVubMc7eDbLVDVTkU8MOcvjxfJhJ3igHJdsXsfMQhnpJCkxrp3/19WsQ3RISxs3CfQE4/XECBWV/TPAj1sQGZDQ1o/PnZL4bDuY9epdj6CMopDZKgcOzBYUgSIyeA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=gGWeO9Q2DkA/y7miMpvDVqAv79eBCc2zQh4rx8WpOfM=;
- b=L9DyW8XOlU78c8cZmrw07icJ0YLBO7rL1WaNQlVll5Fzt5No2GEbo4b8dtiJkN5IalirrHOr2rzqp9+NwYfCP46zlMVLQ96qFiQ0jB99oQV4wqAn26T+EV8V+/QjQT+k1wVyKKBUyD44LV3txHJXi0YASn1uufvx2fIDC0aA3iXQDvqns0UVIwtdMfHyVHPaL71im/sU/xd4JQ+bfPZqnn6HJLKR9RNcg0e8TGxZ9rK/kaefVFNgDyy+ws5iQtMPEu9vlit4n0/8cA1a29JliNX1HB9O8/y6emV54aoWOiuFZ1CrF27AZObfrVxNXY4y8VGEyGN7txaTrrIVhN4EPw==
-Received: from DU2PR04CA0220.eurprd04.prod.outlook.com (2603:10a6:10:2b1::15)
- by FRWPR10MB9254.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:d10:179::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.0; Wed, 9 Dec 2026
- 16:40:23 +0000
-Received: from DU2PEPF00028D08.eurprd03.prod.outlook.com
- (2603:10a6:10:2b1:cafe::34) by DU2PR04CA0220.outlook.office365.com
- (2603:10a6:10:2b1::15) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
- Dec 2026 16:40:23 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- DU2PEPF00028D08.mail.protection.outlook.com (10.167.242.168) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 16:40:22 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 9 Dec
- 2026 17:41:19 +0100
-Received: from localhost (10.48.86.101) by STKDAG1NODE2.st.com (10.75.128.133)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 9 Dec
- 2026 17:40:08 +0100
-From: Christophe Kerello <christophe.kerello@foss.st.com>
-Date: Wed, 9 Dec 2026 17:36:27 +0100
-Subject: [PATCH v2 1/6] dt-bindings: mmc: arm,pl18x: Drop the PrimeCell reg
- size requirement
+	Wed, 09 Dec 2026 16:41:21 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7EFB11477;
+	Wed,  9 Dec 2026 08:41:16 -0800 (PST)
+Received: from e133894.arm.com (e133894.arm.com [10.2.80.62])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8715B3F7B4;
+	Wed,  9 Dec 2026 08:41:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796834479; bh=d9Kuzxzi03cDaElOfiruuHjiSOs8Nf+x2BqmNFxNIGk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=YfGee3Hy2YLcPZWhdGd6UgDyEgy5ZSBDiJ4zyyy1O9lIp61At4LsHh+ElTZ36I6pD
+	 h9bZ3TzngYuNVYpvHhQee7sw6kAcrQX9KI1rqESBmOT0akKiDDvhEkTqAjKOrlscSS
+	 wmExniZWO8NB8rXIBMbBRVqGpwIQo676DGYjQdpE=
+From: Sascha Bischoff <sascha.bischoff@arm.com>
+Date: Wed, 09 Dec 2026 16:40:54 +0000
+Subject: [PATCH v5 01/13] irqchip/gic-v5: Reject SPIs not backed by an IRS
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261209-stm32mp21-sdmmc-remap-v2-1-590a8679074c@foss.st.com>
-References: <20261209-stm32mp21-sdmmc-remap-v2-0-590a8679074c@foss.st.com>
-In-Reply-To: <20261209-stm32mp21-sdmmc-remap-v2-0-590a8679074c@foss.st.com>
-To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Linus
- Walleij" <linusw@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, Russell King
-	<linux@armlinux.org.uk>
-CC: <linux-mmc@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-arm-msm@vger.kernel.org>,
-	Christophe Kerello <christophe.kerello@foss.st.com>
-X-Mailer: b4 0.17-dev-a1972
-X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DU2PEPF00028D08:EE_|FRWPR10MB9254:EE_
-X-MS-Office365-Filtering-Correlation-Id: 324d79a9-5434-48c3-036e-08df56131eb2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|82310400026|376014|36860700016|23010399003|1800799024|11063799006|261009223027099003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261026121527099003|261021121427099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info: J95XkZ5JNE5Io3zIF65d+Q3FlLonv35Q/kY9Ssy7k/a0NbGGYaUCK6UQHuITE8aLjCombg56vIJRkRun2AV703HqzqdfRbfLoo+5HeHq813ua1HA8r2ZFB4oajGiGt0N/c000R/BM6kigfwysKLp7qVcGHlhLCpG+8uajjop5/yWLf0sASxGyL+0cs4EtCgCqVypcibWVIGjGghHvqqTenou+YCqPuYIfvl4s1GJRGFX8ywqrSossSz0aMGFb8rVgXYHbwI9oOee6j9sUnjGjSaEAV6P6syH8x6tQjp7oVS6/A9xWlXF2NPRsErRgyq96yShJrkLVjWY4xWOPqrxn98rtj1JRXjrQoogY4tgSDA5kjCgQlC/D1/S3tpxxb9smQMdmXtOMMfCTbKDzkTPehccHF1ApsAbmdNvEj76SsKNFIgNyxNOp/e8Ubua/oUJtodXqjNlZ2OyPU3c++eVlyjPdrzkQJKhoNS0gjDNd4Yt8iY5pe7C3lZ8W/izmskUifNdvq+43EhCeV3ji+CHZdCJi4k7XAmOjpzM5m8ODZuQtd2vmi4TAjwTczYUGjU6QOdmAht7XbmquM4P0N5F9cw7Vz9IgtXZk8WBOvRpxr5dfjzWIpQie1pGriE13R96c5VTfiMbj3L2XpG1XADnTkiOc5xdSe+7ymrIxxzQRHdeX2pAHlt9LIennPmyas9xYUY2JfXaa6Z/PFKxJ55wzA==
-X-Forefront-Antispam-Report: CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(82310400026)(376014)(36860700016)(23010399003)(1800799024)(11063799006)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: qY4Jbxkf3kLvytE75wafoZb9GTi509mI2tebWykz4qE6aQcgCIpxTNmxDELIq3M02ezvlhe+mwqorWCwkoLNb1n+Yn+GGKd+bqlNGbC95sNPsggsl+iU8QJonFW9WMpVzRbNR4UKuE4gaVWcWbftU9iMBr9aZBfmZhWi33MEDVz/L+5OBdcwaGk/rhNm25HRPZo77G3P1xE1Bn2sBDzYAm9+A8SmtZsBMUsre4FMs9aMye3Wp6SKkQ+Dt6/E6Z9IEacO/DDwa4nadWBDbBzBQXYMNnF4Hou82ucN5Xf5kqordi9Bgka2MaLDrwyJrN7EKm5j3Liuw1OV2YM+30bP/MWzNfelSe/OAcXN1xevC5JTcEN+oJA3qRIudfg+0BpzD4KNIj+F1oWd8rK7z+SaqIeD/qZ6QRexfqzx50G2p1KlHk50iMuDs6v1kSZOYqYp
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 16:40:22.8033
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 324d79a9-5434-48c3-036e-08df56131eb2
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource: DU2PEPF00028D08.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FRWPR10MB9254
+Message-Id: <20261209-host_gicv5_fixes-v5-1-1adf97b363aa@arm.com>
+References: <20261209-host_gicv5_fixes-v5-0-1adf97b363aa@arm.com>
+In-Reply-To: <20261209-host_gicv5_fixes-v5-0-1adf97b363aa@arm.com>
+To: Marc Zyngier <maz@kernel.org>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+ Timothy Hayes <timothy.hayes@arm.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, 
+ Jonathan Cameron <jic23@kernel.org>, 
+ "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Fuad Tabba <fuad.tabba@linux.dev>, 
+ Sascha Bischoff <sascha.bischoff@arm.com>
+X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_084029_371940_AD63D8A1 
-X-CRM114-Status: GOOD (  11.00  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261209_084120_006014_9BD3A8B6 
+X-CRM114-Status: GOOD (  13.49  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -138,40 +83,47 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The SDMMC register window on STM32MP2 SoCs is 0x400 bytes long. These
-devices supply arm,primecell-periphid, so the AMBA bus does not need to
-read the PrimeCell ID registers.
+It is possible to build a multi-IRS GICv5 system where there are gaps
+in the global SPI range that are not backed by any IRS. In the current
+incarnation, this results in dereferencing a null pointer.
 
-Remove the fixed 4 KiB size requirement from the PL18x reg description.
-The ID-register discovery behavior is common to PrimeCell peripherals
-and does not need to be described in this peripheral-specific binding.
-Keep only the MMCI-specific register-window information.
+Reject cases where the firmware attempts to use those SPIs during IRQ
+allocation by catching the case where there is no chip_data associated
+with the irq (meaning that there is no IRS to back it). Spit out a
+warning about broken firmware when this is encountered as it shouldn't
+be using non-existent SPIs in the first place.
 
-Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
+Fixes: 5cb1b6dab2def ("irqchip/gic-v5: Add GICv5 IRS/SPI support")
+Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+Acked-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
+Cc: stable@vger.kernel.org
 ---
- Documentation/devicetree/bindings/mmc/arm,pl18x.yaml | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ drivers/irqchip/irq-gic-v5.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/mmc/arm,pl18x.yaml b/Documentation/devicetree/bindings/mmc/arm,pl18x.yaml
-index 8d62be4355a0..f3188b9feee3 100644
---- a/Documentation/devicetree/bindings/mmc/arm,pl18x.yaml
-+++ b/Documentation/devicetree/bindings/mmc/arm,pl18x.yaml
-@@ -89,10 +89,9 @@ properties:
-     maxItems: 1
+diff --git a/drivers/irqchip/irq-gic-v5.c b/drivers/irqchip/irq-gic-v5.c
+index 8c0303af71e7d..693ce1ee263d0 100644
+--- a/drivers/irqchip/irq-gic-v5.c
++++ b/drivers/irqchip/irq-gic-v5.c
+@@ -727,6 +727,15 @@ static int gicv5_irq_spi_domain_alloc(struct irq_domain *domain, unsigned int vi
  
-   reg:
--    description: the MMIO memory window must be exactly 4KB (0x1000) and the
--      layout should provide the PrimeCell ID registers so that the device can
--      be discovered. On ST Micro variants, a second register window may be
--      defined if a delay block is present and used for tuning.
-+    description:
-+      The MMCI controller registers. On ST Micro variants, a second register
-+      window may be defined if a delay block is present and used for tuning.
+ 	irqd = irq_desc_get_irq_data(irq_to_desc(virq));
+ 	chip_data = gicv5_irs_lookup_by_spi_id(hwirq);
++	/*
++	 * The global SPI range may contain IDs not covered by any IRS, i.e., it
++	 * may have gaps, in which case there is no IRS to back the SPI. Catch
++	 * broken firmware trying to use any of those SPIs.
++	 */
++	if (!chip_data) {
++		pr_warn(FW_BUG "Unimplemented SPI (0x%lx)!\n", hwirq);
++		return -EINVAL;
++	}
  
-   interrupts:
-     description: The first interrupt is the command interrupt and corresponds
+ 	irq_domain_set_info(domain, virq, hwirq, &gicv5_spi_irq_chip, chip_data,
+ 			    handle_fasteoi_irq, NULL, NULL);
 
 -- 
-2.43.0
+2.34.1
 
 
