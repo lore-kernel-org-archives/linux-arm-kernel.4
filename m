@@ -2,105 +2,115 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2659606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 17:42:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1CB7606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 17:46:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EO3hRvOy;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XIAt1sRP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I+klfGmq;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xf4n0Dac
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=q0oLC0no+Wf4Zu/esKgEa6baZR/WHhuoMpdsb91oHMI=; b=EO3hRvOyeTRHHSd27mrcqbJO2u
-	aOnrClbcVBbDlMAhvZywPcNadzwqLSmTuUOdCcuZANqIfX7V+chZItNGVfAxCxIxArtHJLVPMX1Zo
-	c9godZV120Bvwo0pdZhhZQKQPMcy9pVIbbHLG4wiQCzNQO7C/DV8i1+JxiRUBrtmf1NFOHzysEiyF
-	qREOp+6cniEhZS399Z7FUCByU9DpQiNbiPtB6nTgUhQljtZiBHb8/mE4Tqe8A5eIsZAX4GIOZD2rJ
-	3Lxd4n5PQbRgYkVtnesWxX5WTp0jYQEA+c8IJcNQUrTC3zQBZ2iSVWbwRJyOVHFFTpnUcZw+NCvGo
-	ZEL3cMcg==;
+	bh=y8CdCpq83pjVZOThA3X1ZlwiajXuHww4vuALLe4w/O0=; b=I+klfGmqJQg5M9IIwAowhA5TQX
+	/gwMRE+1lrsIkUpbVAeM9EcsJ458xgaXGvseNB7i392NR5BiS3SAm5fCHVfTfa738J2pry3g5cj1N
+	8eQDbNadi5XLZHHz5Q6rW5CbCfuEulby/dfH4TqUBKxOnbIqLuL9e/RWJ2iRwYOaaL9dvtzlZxLJz
+	pNDFQPuWBEWunOP1sC+FqdN7ZaUv4jqo+LqjeV71HyMgjvUOkvMt1ARETfFcBxPSv7hbnhutZC9uJ
+	vA1Sb7oozyY3e7IzzOFLaM36OUDHpuq286YzLeJKMUnUxDSdXX79zzENOcP38kn3jDZH+UuIQVLdz
+	ps9zKwDQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbLga-0000000CsqP-2a1D;
-	Wed, 09 Dec 2026 17:42:36 +0000
-Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
+	id 1xbLkV-0000000CtST-3Bnf;
+	Wed, 09 Dec 2026 17:46:39 +0000
+Received: from mail-southcentralusazlp170130001.outbound.protection.outlook.com ([2a01:111:f403:c10c::1] helo=SA9PR02CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbLgX-0000000Cspb-42xs
+	id 1xbLkR-0000000CtRg-1SwF
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 17:42:35 +0000
-Received: by mail-wm1-x329.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso14855955e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 09:42:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796838151; x=1797442951; darn=lists.infradead.org;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=q0oLC0no+Wf4Zu/esKgEa6baZR/WHhuoMpdsb91oHMI=;
-        b=XIAt1sRPdgpVtNEWHM9NHMUBV/FsWYI4pq9+w89DrB1eo41FAjfDvxjfK/S3MmtmLZ
-         NYMnEh4POtXDD6VPyUWWG9jkvYqNHbldR441pZeOmpwfnSAKTCeZnRpZtHPQsfi9nISm
-         gsBd2K99e0mAFkSzVh3AviUt9KK0IvUaZeklyLPwWBpvIOUEzC6S6GRjjHLQVTZ2xpeT
-         oyoGc5VMajj88amUeOLilxDdDBXSbOGlrXDBE/g0rP83g1D3VgDa2noiKwO4oquxjehP
-         fDlFxhO1ASa7uDad8YRUOkboIYRAKJHTtNEA65TYgL1WPFAQcb8VUdm7VflKHdNWSBCi
-         HX6w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796838151; x=1797442951;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=q0oLC0no+Wf4Zu/esKgEa6baZR/WHhuoMpdsb91oHMI=;
-        b=y6LliYJ2MQUKQJ1u+TjATEKIG80Yt50PFtW9aJxM1rwTM6ynSjktevVxeavJS2WifY
-         +bpxZJaj0j6nQ0MjxcErH4eN3kxIpXFHHw4uwQK46MxeI7vU0AuUEf6wK5PkgMjRV5xp
-         qgwTWE2L/gPOMqvjMJh2SoyGk58hGZFwFRJtkudlBIbna8xFa77M662bHPva4OjTkBEO
-         I+8bh0mHY44qOJh7HTVDnQQILQOf1Qkt2MyFaMzXwPML1adiVgttCsn6dAcdC+VngOQz
-         K0e+5r+kKOZWtBFNsP56lTrRvCIBcMkQf8egT/dCZhEl0vLAGUzh02K3KwxnHp43dqw8
-         Jp4w==
-X-Forwarded-Encrypted: i=1; AL+hErFnip2zdmTY9php7iAS0fMnJrBopckvdRhEsposARyeDkBPlGTvM7VQbVf36LDe9m75cSMfI05oXPVVyimxL1CS@lists.infradead.org
-X-Gm-Message-State: APuU4Z+E0wVYELP6FzZgwGYBjOiiAl2Gqz2OMqRe8Gy86hOx8beklrw4
-	UOthvfbY7nrtFmvMJeMwSjR8E3WZQQe+isn43M+E/cGcLk1dZRSLxoIW
-X-Gm-Gg: AZFdTZfc2LS2w2N/RXqnpkm13TZ68o1dpckhZqPuRuOz0tWn45dY7dzqWy1LFQ1JMhH
-	vPGzmu7UwkW3RUEzyYoe6RG6qwohG9ANF63kYyGkTsVcjeRX53NF+nXWRO2Or36M6yaMUjKGXnv
-	9x7sn6FOQFc8D24vzeJcHZIh2PMu2YbSb8VtYe6K5dR/PNet4fz/i6rCpUiYCQL3ZIHStypt4lw
-	yGM4TTVQRAGFYNHyNEiA1vew06zLZV4yMZabagT/5A+wgDthr5Oq3yGf7OYaBGvZcBKY6S9oWSb
-	nHkdyHeLjVif6sF2mXNGP/iSQpualBF9Yj2YeKh/TNNvppBxO+Y9RCU82Vcpl740Di0ytr0todk
-	V265QdYT3jnBTAMdDD41OSdYXZXF6yVBvp0CAPwba9rA699JY3V4ZMkATcd7RqhVVqzP75SxjqX
-	OrEM/x3A3d1EWp0sqT9Bv/FDw08lMxf234VmTTqJAts3I8QOyiPtiqOmzyjMNN4pFhQMQ3RWm4P
-	NppQdcrZXo+TCE0vLuCQdKsJByR9nTCO3W5y+vkWb4KqyAlNGuCGqlQHmUlfrD8Xxc6QeHiDnX/
-	q1Qt1YdvAd3xNolsisWMVM4Yo8qLgHsfLLocqIu80q5/Oz+eOsHBGjTLmqdtjQONCYXo6RdmwzU
-	/GsEC3P6cIMIVzOh0Srl+pfOPv1XVep/tHyGcOwI1FKVxVij1ttWI4V619DtBFdL4D9aMaAJem0
-	fdo4hbx/hCfpo6HSZ0qxju8A03q3cA1c9j47/e1EPEn0iGX4f5I5LhsnOxS/To/DUm/5jIC8OIy
-	xZlhtfCeFIDg2orhyMFJ1hCuYbGs4gqpLN9DbRAUHnb+T9nuiOIdrPcZP+1vyV32w==
-X-Received: by 2002:a05:600c:870c:b0:4a3:5a91:5f61 with SMTP id 5b1f17b1804b1-4bc19d9d881mr3728735e9.14.1796838151055;
-        Wed, 09 Dec 2026 09:42:31 -0800 (PST)
-Received: from jernej-laptop.localnet (213-161-4-90.dynamic.telemach.net. [213.161.4.90])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a02e58esm2413235e9.14.2026.12.09.09.42.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 09:42:30 -0800 (PST)
-From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
-To: wens@kernel.org
-Cc: Jernej Skrabec <jernej@kernel.org>, Samuel Holland <samuel@sholland.org>,
- Andre Przywara <andre.przywara@arm.com>, linux-sunxi@lists.linux.dev,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Cristian Filipescu <filipescu.cristian@gmail.com>,
- =?UTF-8?B?T25kxZllag==?= Jirman <megi@xff.cz>,
- =?UTF-8?B?Q2zDqW1lbnQgUMOpcm9u?= <peron.clem@gmail.com>,
- Jagan Teki <jagan@edgeble.ai>
-Subject: Re: [PATCH 3/9] arm64: dts: allwinner: h6: orangepi: Fix VCC-PG supply in
- common dtsi
-Date: Wed, 09 Dec 2026 18:42:29 +0100
-Message-ID: <2mk0OT7mQT2pOBzj9kgIkg@gmail.com>
-In-Reply-To: <CAGb2v66rp4fdPK4JYL=LLbnouf8UdBrrsR6wFoz-zb+baxpTTA@mail.gmail.com>
-References: <20261204171319.745792-1-wens@kernel.org> <2ZP4UpZsRt-e3Z_Y_3EjxA@gmail.com>
- <CAGb2v66rp4fdPK4JYL=LLbnouf8UdBrrsR6wFoz-zb+baxpTTA@mail.gmail.com>
+	Wed, 09 Dec 2026 17:46:37 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=cbRxnVPlDaGDwkszVoLVG4ddTG6gq+U4u1253kE3G16SrFy6wtLGQBONgg9oJJ8ZHbsClPW10INRPSuFvPGejaMukzwlE1zkBqsU5AW/thg2Y0VLqCmtNQ0qSu06wqY6oC1Hzm7LQF3fe1vmy/YQyzmA/WT7/bVAEvq+r++xwxYGqDQHZwQXYfk5FqD+Nens5zkqxgXQ0Mxfn/XdaqpZnFSk5erxBy1ZmZmwrHZnjwP6TNAqz/OtmeWLABe6xCeR3pEnt6mdEI5Cy7BtJQkxi31fwTyvFgG7r9DZVoV5n7IM4pAQtezIc1FR1O9AjpfMQlauq+6yhF4wJMvr/LJcdg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=y8CdCpq83pjVZOThA3X1ZlwiajXuHww4vuALLe4w/O0=;
+ b=IyE8rLjOhTXJfNoT/blqnPjspIgUp8adsz55K1dnJt5T+wSCGIuSv9tdWbbTyhPMSa2+XcllmPDP5Nm/l3v1rUiGCxOUeuHgDmN5Q1IIodHPvtoDSoKyJCV/Co93ExQ3d490VlNzpSYAktF1r11aLJI+vFgqciBYtboD/hV0RSF8IiTFOYC5MNzi4rDkFbbO8DeRfYZ88FMkzHxGtMBjC9ifDgPOyIf+13zsjEKKeQxoARkxe3i2xxqnSKtaB1tyOEOFa4TOom5nbZzm7W/FjQ6nHJv9+KEnS3IMXyN4omA3fNPsZ3/Cp8o8v8+PZSRyx4QLxygzGRMFgWw4hBYVsw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=y8CdCpq83pjVZOThA3X1ZlwiajXuHww4vuALLe4w/O0=;
+ b=xf4n0Dacddiu4tv95KguQ08Yk+Mk7qI5QvT4CJnVGbanPGz2yP3b/7Ygwc3rvQ1W5tq5wDArdquzc0CKFB/ApyOZEkQTTLf+5r5lIgZUZc7HTradyPDpCAwaVq76XHopEredXUk/0ZinYkTyUBIylmj2gvrWjjs4fZ2jHpMaqeI=
+Received: from PH8P221CA0060.NAMP221.PROD.OUTLOOK.COM (2603:10b6:510:349::9)
+ by CY8PR12MB8215.namprd12.prod.outlook.com (2603:10b6:930:77::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 17:46:25 +0000
+Received: from SJ5PEPF000001D7.namprd05.prod.outlook.com
+ (2603:10b6:510:349:cafe::77) by PH8P221CA0060.outlook.office365.com
+ (2603:10b6:510:349::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
+ Dec 2026 17:46:25 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ SJ5PEPF000001D7.mail.protection.outlook.com (10.167.242.59) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 17:46:25 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
+ 2026 11:45:58 -0600
+Received: from xhdsuragupt40.xilinx.com (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Wed, 9 Dec 2026 11:45:55 -0600
+From: Suraj Gupta <suraj.gupta2@amd.com>
+To: <netdev@vger.kernel.org>, <kuba@kernel.org>, <davem@davemloft.net>,
+	<edumazet@kernel.org>, <pabeni@redhat.com>, <andrew+netdev@lunn.ch>,
+	<radhey.shyam.pandey@amd.com>
+CC: <michal.simek@amd.com>, <linux@armlinux.org.uk>,
+	<linux-arm-kernel@lists.infradead.org>, <shubhrajyoti.datta@amd.com>,
+	<daniel@iogearbox.net>, <andybnac@gmail.com>, <git@amd.com>
+Subject: [PATCH net 0/4] net: xilinx: axienet: Fix teardown after failed MDIO setup and open
+Date: Wed, 9 Dec 2026 23:15:50 +0530
+Message-ID: <20261209174554.547951-1-suraj.gupta2@amd.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ5PEPF000001D7:EE_|CY8PR12MB8215:EE_
+X-MS-Office365-Filtering-Correlation-Id: 490e6a8e-b013-48cc-7597-08df561c58af
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|7416014|82310400026|10067099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261026140227099003|261022105027099003|261028144727099003|261026121527099003|18002099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: tq6t+yU1cWEoeUZi6BJ+HC2JHcf4zfJbjWAf/glnQVmXcG39e0XbHvMQR7lzX881sj1ppt1evFuxoKI9Z8YhavVbYod2+HH/TXfgpEfpXBR4xeUCN0Fidc2dKKbQ/atwi39D8bfVz9Sjd5WeBAk04FP3cyAvwu56NtpHdU3E3JyExUgFpoSETxeNWRnsq3cV/Dk2Zm9bwtmn9yJCa0he9SvvEYrsNSiFrrvOiz10Y3L5dOuWE8P2GdOil/axdf1UxD1C+3sCtYzAkJL8j4+vR9jhmAbqJc+/smpDtMgAw3LoOKc3wY7Gz3Zco7n65lLfIWMaZfthUxCSgJlpYn+xjJrXZeVQ85VOd7vth+3pLBPg2YR5pE6BoBfmPBnhfcL8C1iapz/8xA5zdX6CgVwMC3x1Rljli2egnP4SSFW36jpw7wPbQ2jLlPEhA3wjgZUBu29GfPIbJQmoNpSC8aQymIV6GGeCXkauHvy48eUJhvnhFvHZxqx1Z6/816bOH82OR39iJK5YC0EEfXYsI9bKz+uExLFCeRK94podB9wDDC4we0MphqpKaxJUw7a+FWUqDocxGUxPMu1p1+Bp4V5HPTZDKKKoYXo4nOFYSdpzSTA5/rv5bdplSxbOHIVSfu8YDj6JzvsHCvJcXhxrc8qgZGCnJ2Dl1X8A4taEklCtHYI=
+X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(7416014)(82310400026)(10067099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261026140227099003)(261022105027099003)(261028144727099003)(261026121527099003)(18002099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: yGAnpfSzLUM7VRFHLR0af6tNDBhfjdwgu4Cz1s5zbcVO9NwX0gXqqh+xKBj3VRIE94OBkJud6IvpNJuTU3LlB3FVZh1ia/HrzL7z+wAMx7hkDRev97Q69NB574Hjk0Y8laTeNgS/5tCQZYBDYj1/AX33B/k1NCy1G8KMXPEfI8s1NL68jAbOBq7vbyxN6wIRARJr72mU7tnpptbastRi+mx6cUa6t5gePus+e+/PkyD2IHWH7HqGTFbbTDPOMhcTiaPm2mAtEFFvbFb97/umWldKU4JKMYlhqJCq+pEbDiJpwSmeX8C4EUSAnE5+Axmy6PZs6gzV87h+ls8GWHr/sGgdIA/IGm585D/W2iE/tiDZXyL1+ct53LC/IvGWtW2DZAUmRW+6lWpSbqxHiBccPuQ2FFGRO3jbxQj2RR3vPMb1IDMj3NYRgEZ9/R+2zRj+
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 17:46:25.5463
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 490e6a8e-b013-48cc-7597-08df561c58af
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: SJ5PEPF000001D7.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB8215
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_094234_047213_6EDAA9E8 
-X-CRM114-Status: GOOD (  25.62  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261209_094635_423871_F74CC986 
+X-CRM114-Status: GOOD (  10.75  )
+X-Spam-Score: -2.9 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,113 +121,49 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Dne sreda, 9. december 2026 ob 17:41:10 Srednjeevropski standardni =C4=8Das=
- je Chen-Yu Tsai napisal(a):
-> On Thu, Dec 10, 2026 at 12:30=E2=80=AFAM Jernej =C5=A0krabec
-> <jernej.skrabec@gmail.com> wrote:
-> >
-> > Dne petek, 4. december 2026 ob 18:12:53 Srednjeevropski standardni =C4=
-=8Das je Chen-Yu Tsai napisal(a):
-> > > According to the schematics, the Orange Pi One Plus, Lite 2, and 3 LTS
-> > > all power VCC-PG (alongside VCC-PM) from AXP805 BLDO3 (1.8 V) rather
-> > > than ALDO1 (3.3 V), while the Orange Pi 3 overrides it to its own 1.8=
- V
-> > > vcc-wifi-io regulator.
-> > >
-> > > Point pio vcc-pg-supply in sun50i-h6-orangepi.dtsi to BLDO3 so Lite 2
-> > > and One Plus configure Port G for the correct 1.8 V bias, and drop the
-> > > now redundant override from sun50i-h6-orangepi-3-lts.dts.
-> > >
-> > > Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
-> > > Orange Pi 3 and 3 LTS DTBs are identical, and One Plus and Lite 2 only
-> > > change pio vcc-pg-supply from aldo1 to bldo3.
-> > >
-> > > This patch and commit message were drafted by Antigravity (AI coding
-> > > assistant) based on the board schematics and user direction.
-> >
-> > AI attribution should be only in cover letter.
->=20
-> I'm getting slightly confused by the rules. generated-content.rst states:
->=20
->     if a tool was used to find a problem addressed by
->     a change, that should be noted in the changelog.
->=20
-> And changelog in this file and submitting-patches.rst seems to refer to
-> the commit message body, not the footer after "---".
+This series fixes teardown bugs in the AXI Ethernet driver when MDIO
+setup, ndo_open or resume fails. They came up in the review of the XXV
+10G/25G support series [1] and are split out of it so that they can go
+to net and stable.
 
-According to https://lwn.net/Articles/1099594/ I understand that
-it should be mostly in cover letter.
+Patch 1 guards the MDIO teardown in axienet_remove(). A failed
+axienet_mdio_setup() leaves lp->mii_bus NULL while probe carries on, so
+unbinding the device dereferences NULL in mdiobus_unregister().
 
-However you decides, RB tag stands.
+Patch 2 restores the check of the axienet_device_reset() result in
+axienet_open(), which was lost when the MDIO enable was dropped.
 
-Best regards,
-Jernej
+Patch 3 undoes axienet_device_reset() on the open error paths. A failed
+open left the MAC enabled and, on the non-dmaengine path, leaked the
+descriptor rings with the DMA still running.
 
->=20
->=20
-> ChenYu
->=20
-> > >
-> > > Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
-> >
-> > Patch is correct otherwise:
-> > Reviewed-by: Jernej Skrabec <jernej.skrabec@gmail.com>
-> >
-> > Best regards,
-> > Jernej
-> >
-> > > ---
-> > >  arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts | 4 ----
-> > >  arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi      | 2 +-
-> > >  2 files changed, 1 insertion(+), 5 deletions(-)
-> > >
-> > > diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.d=
-ts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-> > > index 06d872a78ee5..4c500ccc34ba 100644
-> > > --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-> > > +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-> > > @@ -125,10 +125,6 @@ &mmc2 {
-> > >       status =3D "okay";
-> > >  };
-> > >
-> > > -&pio {
-> > > -     vcc-pg-supply =3D <&reg_bldo3>;
-> > > -};
-> > > -
-> > >  &r_pio {
-> > >       led_green_pin: led-green-pin {
-> > >               pins =3D "PL7";
-> > > diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/=
-arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> > > index a6e9731b4e2b..0fe3e417f134 100644
-> > > --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> > > +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> > > @@ -116,7 +116,7 @@ &ohci3 {
-> > >  &pio {
-> > >       vcc-pc-supply =3D <&reg_bldo2>;
-> > >       vcc-pd-supply =3D <&reg_cldo1>;
-> > > -     vcc-pg-supply =3D <&reg_aldo1>;
-> > > +     vcc-pg-supply =3D <&reg_bldo3>;
-> > >  };
-> > >
-> > >  &r_i2c {
-> > >
-> >
-> >
-> >
-> >
-> >
->=20
+Patch 4 fixes axienet_resume(), which ignored a failed open and left the
+device IFF_UP, so a later ndo_stop released resources a second time or
+hung in napi_disable().
 
+[1] https://lore.kernel.org/r/20261114182947.2908628-1-suraj.gupta2@amd.com
+---
 
+Suraj Gupta (4):
+  net: xilinx: axienet: Fix NULL deref on remove after MDIO setup
+    failure
+  net: xilinx: axienet: Check device reset result in ndo_open
+  net: xilinx: axienet: Unwind reset state on ndo_open failure
+  net: xilinx: axienet: Fix teardown after a failed resume
 
+ drivers/net/ethernet/xilinx/xilinx_axienet.h  |  2 +
+ .../net/ethernet/xilinx/xilinx_axienet_main.c | 47 ++++++++++++++++---
+ 2 files changed, 43 insertions(+), 6 deletions(-)
+
+-- 
+2.25.1
 
 
