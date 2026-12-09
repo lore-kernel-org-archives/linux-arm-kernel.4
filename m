@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40732606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B356606A335
 	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 15:54:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eKIjDtod;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZccU9KHq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LLu/j/Bw;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cQx3YdeA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=erP+LMBLUcN9gH9fte8an0RIfEUgmPlH/y/OR6138y0=; b=eKIjDtodtENtwX
-	JCR5x7DGoYafzlGdZ3AqIVr7ulqv8VVE/Nk+djMAC2995X9Eld+ubVmuWzL/RJNoUSquManjOd8Ax
-	e7ykpC9QsxOe/bhY/H3qSOhcgLhPAwPFlvZjKNZ0gfp1vUZ/8xUsVhHM9yTJgptWEvIqo8uPIuSsR
-	1h3/8wTTXiPvJUuvvWEku1wNhBdmsz5Kb6UAx5nWswFx1CwpbHQXSf4JBaAp8/KGqBxIQHyAvHaUE
-	W4IhcAHJJ3W91wIhQb8JukSEWlc6QyasLNAhFd9F7SPrCAC4/wVH6gMZt2uuucxm5KCgiVteJyHtw
-	R33E+f0DsZej8oDzHPHA==;
+	List-Owner; bh=YrZcAr8zwh+Wu0MB50B+y8v3FImgOGnTkOGAxIzXLgY=; b=LLu/j/BwgEv1Re
+	4ooT5tbwLPlBcfxQBcKZS4daq271suZveqaZ8iSsxo8N4iWEyMZNgkKbsoHPYtx9A1tAhrEHy2mY1
+	7+J/OD3JcnqCRbrRAKu6htoQBVxgHUTBoec6eaUxw9x+JRa3CZ3yJ/Sg5MGWII0RHC6DX3q4Priwa
+	ES6bA1kvs2IuXaWT2VIlbo3v7L9yGtXWe6SawyAFzlPLni+Y/0SYegidmboSPvY/0yU0qhQR/3+2q
+	Fhxn6H+1flKe/Q+ZshlOK5bp6gJEIGnIsdUom9KLSGfetRHT8DFlCnaT4Do0qVVr+csT2aBZ2uhLN
+	B5I1uAxjvOBkLOgxRpbQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbJzV-0000000CWOd-1LOB;
+	id 1xbJzV-0000000CWOs-23TY;
 	Wed, 09 Dec 2026 15:54:01 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbJzP-0000000CWIl-3mIr
+	id 1xbJzT-0000000CWN1-2oy5
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 15:53:56 +0000
+	Wed, 09 Dec 2026 15:53:59 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A6C204385F;
+	by sea.source.kernel.org (Postfix) with ESMTP id 6DD55445EB;
+	Wed,  9 Dec 2026 15:53:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0994E1F0092B;
 	Wed,  9 Dec 2026 15:53:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 424DE1F00936;
-	Wed,  9 Dec 2026 15:53:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796831635;
-	bh=erP+LMBLUcN9gH9fte8an0RIfEUgmPlH/y/OR6138y0=;
+	s=k20260515; t=1796831639;
+	bh=YrZcAr8zwh+Wu0MB50B+y8v3FImgOGnTkOGAxIzXLgY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZccU9KHqH0DbkOEQlfNmLMHu0cAdIFrw5RsxJ74+nLmkktD/c/QMMSo1Co2fUeu0o
-	 G4W6MT0D6UmzDNAfbryOD/oFqj7iPnOBBxPRM6U0cw8iiLpfP0Jz81jVgoYb7aLQXA
-	 zdusSWC8cJ9mTGS4HE4GDs9ZKWB8jy1RpcHUWFQqR3mC39i7EqOnBz6ogH/o/kCv0U
-	 fymFUeyyIIZd1N3H1gotLYosGayAYlsVx1+OpykYWc8QXvbZ4+/eg2xY6PonwIilkJ
-	 WH732+vMK4KFKBfsRPqenbag8PHB2COXzefXtVlg0lSlA4tjSw7zXxt7GzBMu0Lke4
-	 hWTfYCVkjNNLw==
+	b=cQx3YdeA+jtkKlg6HS5NIUcChVRrwR7XNOpDCspI7cHOslRvXsrPM0qhhEV/rky83
+	 DroMjt8hSMOph0BOI67rkuhHiL5tJJaqYDjTCGy9E88oaI/YIMMhYR/yWj9urs59d6
+	 DP/aQd8wl9svG3CeUx60ce9JonPyZXl+NJYv5XgVFnKO9buzSbZN3I3TVdkaq4gxWQ
+	 MkAvQBF9e1M2ywiZ5yoLrSJMa4UONsPCG36ysP7xOrqxPCDg+QzEsdHYnvRXhI6tX+
+	 vqploMDO4/KSRjEsypo5IA6vQcjIko/sl2TTTSJQ/mpWFpSxoAB2ZYb9ogW0kViHDJ
+	 ZeYwLcJ8QrOLQ==
 From: Michael Walle <mwalle@kernel.org>
 To: William Breathitt Gray <wbg@kernel.org>,
 	Linus Walleij <linusw@kernel.org>,
@@ -60,9 +60,9 @@ To: William Breathitt Gray <wbg@kernel.org>,
 	Joseph Telaak <joseph@telaak.dev>
 Cc: linux-gpio@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v3 09/14] gpio: idio-16: create the regmap-irq chip from the gpio-regmap callback
-Date: Wed,  9 Dec 2026 16:53:07 +0100
-Message-ID: <20261209155314.2686390-10-mwalle@kernel.org>
+Subject: [PATCH v3 10/14] gpio: pcie-idio-24: create the regmap-irq chip from the gpio-regmap callback
+Date: Wed,  9 Dec 2026 16:53:08 +0100
+Message-ID: <20261209155314.2686390-11-mwalle@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261209155314.2686390-1-mwalle@kernel.org>
 References: <20261209155314.2686390-1-mwalle@kernel.org>
@@ -94,87 +94,116 @@ match the GPIO offsets.
 Signed-off-by: Michael Walle <mwalle@kernel.org>
 Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 ---
- drivers/gpio/gpio-idio-16.c | 28 ++++++++++++++++++++--------
- 1 file changed, 20 insertions(+), 8 deletions(-)
+ drivers/gpio/gpio-pcie-idio-24.c | 36 ++++++++++++++++++++++----------
+ 1 file changed, 25 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/gpio/gpio-idio-16.c b/drivers/gpio/gpio-idio-16.c
-index b9aa8bb9347a..16744ecb5fad 100644
---- a/drivers/gpio/gpio-idio-16.c
-+++ b/drivers/gpio/gpio-idio-16.c
-@@ -34,12 +34,14 @@
- struct idio_16_data {
+diff --git a/drivers/gpio/gpio-pcie-idio-24.c b/drivers/gpio/gpio-pcie-idio-24.c
+index 8fb34398053d..604558bed12e 100644
+--- a/drivers/gpio/gpio-pcie-idio-24.c
++++ b/drivers/gpio/gpio-pcie-idio-24.c
+@@ -148,18 +148,22 @@ static const struct regmap_irq idio_24_regmap_irqs[] = {
+  * @map:	regmap for the device
+  * @lock:	synchronization lock to prevent I/O race conditions
+  * @irq_type:	type configuration for IRQs
++ * @chip:	regmap_irq_chip for the device
++ * @irq:	parent IRQ
+  */
+ struct idio_24_gpio {
  	struct regmap *map;
- 	unsigned int irq_mask;
+ 	raw_spinlock_t lock;
+ 	u8 irq_type;
 +	struct regmap_irq_chip *chip;
-+	unsigned int irq;
++	int irq;
  };
  
- static int idio_16_handle_mask_sync(const int index, const unsigned int mask_buf_def,
+ static int idio_24_handle_mask_sync(const int index, const unsigned int mask_buf_def,
  				    const unsigned int mask_buf, void *const irq_drv_data)
  {
--	struct idio_16_data *const data = irq_drv_data;
-+	struct idio_16_data *const data = gpio_regmap_get_drvdata(irq_drv_data);
- 	const unsigned int prev_mask = data->irq_mask;
- 	int err;
- 	unsigned int val;
-@@ -66,6 +68,19 @@ static int idio_16_handle_mask_sync(const int index, const unsigned int mask_buf
- 	return 0;
+ 	const unsigned int type_mask = COS_ENABLE_BOTH << index;
+-	struct idio_24_gpio *const idio24gpio = irq_drv_data;
++	struct idio_24_gpio *const idio24gpio = gpio_regmap_get_drvdata(irq_drv_data);
+ 	u8 type;
+ 	int ret;
+ 
+@@ -183,7 +187,7 @@ static int idio_24_set_type_config(unsigned int **const buf, const unsigned int
+ 	const unsigned int rising = COS_ENABLE_RISING << offset;
+ 	const unsigned int falling = COS_ENABLE_FALLING << offset;
+ 	const unsigned int mask = COS_ENABLE_BOTH << offset;
+-	struct idio_24_gpio *const idio24gpio = irq_drv_data;
++	struct idio_24_gpio *const idio24gpio = gpio_regmap_get_drvdata(irq_drv_data);
+ 	unsigned int new;
+ 	unsigned int cos_enable;
+ 	int ret;
+@@ -225,13 +229,27 @@ static int idio_24_set_type_config(unsigned int **const buf, const unsigned int
+ 	return ret;
  }
  
-+static struct irq_domain *idio_16_create_irq_domain(struct gpio_regmap *gpio)
++static struct irq_domain *idio_24_create_irq_domain(struct gpio_regmap *gpio)
 +{
-+	struct idio_16_data *data = gpio_regmap_get_drvdata(gpio);
++	struct idio_24_gpio *const idio24gpio = gpio_regmap_get_drvdata(gpio);
 +	struct irq_domain *domain;
 +
-+	domain = gpio_regmap_add_irq_chip_nolock(gpio, data->irq, 0, data->chip);
++	domain = gpio_regmap_add_irq_chip_nolock(gpio, idio24gpio->irq, 0, idio24gpio->chip);
 +	if (IS_ERR(domain))
-+		return dev_err_cast_probe(regmap_get_device(data->map), domain,
++		return dev_err_cast_probe(regmap_get_device(idio24gpio->map), domain,
 +					  "IRQ registration failed\n");
 +
 +	return domain;
 +}
 +
- static int idio_16_reg_mask_xlate(struct gpio_regmap *const gpio, enum gpio_regmap_operation op,
+ static int idio_24_reg_mask_xlate(struct gpio_regmap *const gpio, enum gpio_regmap_operation op,
  				  const unsigned int base, const unsigned int offset,
  				  unsigned int *const reg, unsigned int *const mask)
-@@ -107,7 +122,6 @@ int devm_idio_16_regmap_register(struct device *const dev,
+ {
+ 	const unsigned int out_stride = offset / IDIO_24_NGPIO_PER_REG;
+ 	const unsigned int in_stride = (offset - 24) / IDIO_24_NGPIO_PER_REG;
+-	struct regmap *const map = gpio_regmap_get_drvdata(gpio);
++	struct idio_24_gpio *const idio24gpio = gpio_regmap_get_drvdata(gpio);
++	struct regmap *const map = idio24gpio->map;
  	int err;
- 	struct idio_16_data *data;
+ 	unsigned int ctrl_reg;
+ 
+@@ -302,7 +320,6 @@ static int idio_24_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	void __iomem *idio_24_regs;
+ 	struct regmap *intcsr_map;
  	struct regmap_irq_chip *chip;
 -	struct regmap_irq_chip_data *chip_data;
- 	DECLARE_BITMAP(fixed_direction_output, IDIO_16_NGPIO);
  
- 	if (!config->parent)
-@@ -137,17 +151,14 @@ int devm_idio_16_regmap_register(struct device *const dev,
- 	chip->irqs = config->regmap_irqs;
- 	chip->num_irqs = config->num_regmap_irqs;
- 	chip->handle_mask_sync = idio_16_handle_mask_sync;
--	chip->irq_drv_data = data;
-+	data->chip = chip;
-+	data->irq = config->irq;
+ 	err = pcim_enable_device(pdev);
+ 	if (err)
+@@ -348,7 +365,8 @@ static int idio_24_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	chip->num_irqs = ARRAY_SIZE(idio_24_regmap_irqs);
+ 	chip->handle_mask_sync = idio_24_handle_mask_sync;
+ 	chip->set_type_config = idio_24_set_type_config;
+-	chip->irq_drv_data = idio24gpio;
++	idio24gpio->chip = chip;
++	idio24gpio->irq = pdev->irq;
  
- 	/* Disable IRQ to prevent spurious interrupts before we're ready */
- 	err = regmap_write(data->map, IDIO_16_DISABLE_IRQ, 0x00);
+ 	/* Software board reset */
+ 	err = regmap_write(idio24gpio->map, IDIO_24_SOFT_RESET, 0);
+@@ -362,10 +380,6 @@ static int idio_24_probe(struct pci_dev *pdev, const struct pci_device_id *id)
  	if (err)
  		return err;
  
--	err = devm_regmap_add_irq_chip(dev, data->map, config->irq, 0, 0, chip, &chip_data);
+-	err = devm_regmap_add_irq_chip(dev, idio24gpio->map, pdev->irq, 0, 0, chip, &chip_data);
 -	if (err)
 -		return dev_err_probe(dev, err, "IRQ registration failed\n");
 -
- 	if (config->filters) {
- 		/* Deactivate input filters */
- 		err = regmap_write(data->map, IDIO_16_DEACTIVATE_INPUT_FILTERS, 0x00);
-@@ -163,7 +174,8 @@ int devm_idio_16_regmap_register(struct device *const dev,
- 	gpio_config.reg_set_base = GPIO_REGMAP_ADDR(IDIO_16_DAT_BASE);
- 	gpio_config.ngpio_per_reg = IDIO_16_NGPIO_PER_REG;
- 	gpio_config.reg_stride = IDIO_16_REG_STRIDE;
+ 	gpio_config.parent = dev;
+ 	gpio_config.regmap = idio24gpio->map;
+ 	gpio_config.ngpio = IDIO_24_NGPIO;
+@@ -374,9 +388,9 @@ static int idio_24_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	gpio_config.reg_set_base = GPIO_REGMAP_ADDR(IDIO_24_OUT_BASE);
+ 	gpio_config.reg_dir_out_base = GPIO_REGMAP_ADDR(IDIO_24_CONTROL_REG);
+ 	gpio_config.ngpio_per_reg = IDIO_24_NGPIO_PER_REG;
 -	gpio_config.irq_domain = regmap_irq_get_domain(chip_data);
-+	gpio_config.drvdata = data;
-+	gpio_config.create_irq_domain = idio_16_create_irq_domain;
- 	gpio_config.reg_mask_xlate = idio_16_reg_mask_xlate;
+ 	gpio_config.reg_mask_xlate = idio_24_reg_mask_xlate;
+-	gpio_config.drvdata = idio24gpio->map;
++	gpio_config.drvdata = idio24gpio;
++	gpio_config.create_irq_domain = idio_24_create_irq_domain;
  
- 	bitmap_from_u64(fixed_direction_output, GENMASK_U64(15, 0));
+ 	return PTR_ERR_OR_ZERO(devm_gpio_regmap_register(dev, &gpio_config));
+ }
 -- 
 2.47.3
 
