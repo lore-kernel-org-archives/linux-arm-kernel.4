@@ -2,96 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E045606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 11:34:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11984606A680
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 11:41:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R9sdg63t;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FTqdx4SG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F//D5Mkv;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ga4DD1b4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TP4Xz+EmNuBgc8td508Te5Xu3xs+UPhF/sNORvvWvL0=; b=R9sdg63tg9e1INP4gBHvyf1uHk
-	S9d8NRJ1tULA74rvvCtCFYC1GK96IVYk6Ts6RxREg9iyh9FAuu8qsgBH+XSlqfpRUWLKhAAnNHBqz
-	UNULko7P8RWK7imEZbN1vh7jC1F2WKCuOV/1hJtO/+cTmySHePZMOSQPdNh6uBPZbaTC0GEm20UJz
-	VGwoQmw629RgFsC8srlTLdTIWGCznVlH3Gnqm2p6epfPeRGCxjvDuTwU/mkXIDusakaFae1Ks1MbR
-	WxBMXT8HWpSeO7R56u+/u6DejOmRciont0ssLoNCHLET6xEJTVWr+9LrPUxGRx4mkwCutGBwfAKtw
-	uePNnJzw==;
+	bh=rNh9ZZFhBmOwJR2C4u9daItwMJ6q4Gg0FGvbGcW19h0=; b=F//D5MkvGbjAOHlioHQOtUy9JE
+	9FGPR7e/hJTA0q4O2h1O+JLf70GYIlDJZgXllooonZaxRrwK09bnng63lJtcgRARgClq8rU4MJO/T
+	JtnFrYXM/VP+FSbQK5ukKFUCOT9O3JOtkem6tOJcGOZx8j1d6ITqvq4+X5EcV2z5qLwrUM9JjJSC7
+	ccnIteNRcuIIpTVQiydpdBIYwgYeUltIHDfnAxXQYeu8wxqDf+BkMUXzB8XeRMnN7d0m7b3cVfsfD
+	Cqmu8AoWrQPAOaxrJ8iarqHAsx7JElNsBkBjBmtcKypAwMNRoDspareXkyB4y1s2BXg8/buqxYqg7
+	3SOut8vA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbFwE-0000000Brly-2JIP;
-	Wed, 09 Dec 2026 11:34:22 +0000
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+	id 1xbG2p-0000000BtFR-3BwL;
+	Wed, 09 Dec 2026 11:41:11 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbFw8-0000000BrjH-3qBi;
-	Wed, 09 Dec 2026 11:34:20 +0000
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 88FBF201460;
-	Wed, 09 Dec 2026 12:34:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796816054;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TP4Xz+EmNuBgc8td508Te5Xu3xs+UPhF/sNORvvWvL0=;
-	b=FTqdx4SGpmNxyEU2D6YnlwiH+4sYz+bQ06/wqmyQSUHsluKDMvkK0WRMr4zaK4UqHe0qZw
-	GaUUEot10pfClBT9BrzT/Kt9o7X8xvZAdPF96ltqRlIpF1SOhsFnoGwPtOTqiKM6+NDgYs
-	0kWXErax0q9JnXNPmaHJwTrQ24j/N8DWKNEvU4jpkvMaS7j01Rmvr4KI0NN12eZ6dWuUJf
-	Hvkbp97oV1+/V3jUYX+4mWelMf3MMHSzwqOdGU5PMGWAaGX7cjEaGk7P4gGpZY1JmV0deh
-	d37Tp39kh3zMq+AeJDW7VJLdtNjw5frOp8xO2VncPVdEsqbriM7tIDsiatrw8Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796816054;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TP4Xz+EmNuBgc8td508Te5Xu3xs+UPhF/sNORvvWvL0=;
-	b=HZX7zVpjk9JYenTP6XFttpZlRwa3zR1piBaGC84xJd3eDEKvUvFxS4f8eV/ZrvwYOc22T0
-	e+sWTXjKOz+UfI3LNM/jKI/TYVzAPQ6y/6KPldlnGSjImMq36PWlVKldA6HRiy/II/WmVg
-	n4514LpIVYTnZFoREqpo8QVmXVGryR9Z32It/QrUhj7lOezW/pzk1WXY6kgmRlqDm0hPBR
-	DprW3J6MpB7GC66m25SkjWdQIck5boEM1PrRYM7cdWRCFlO/tvTqR4odN878UIi3dCL1SO
-	U6YSS6lXU36xes8Pi7mgAXFwflcBseNkXTQfSQq2WiauBhP1zedb5VSKtDWnww==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796816054; a=rsa-sha256;
-	cv=none;
-	b=X80jtzpw6MKnQSMd5kIbD4tKjp+VcvMYMpIu+xqzuxvqxbEYvaXrtp+Cczk72nKEG9ovJr
-	R+bRzTEOHAD1sw1xbzJnrRxIhpJd/Iyy2CUy2WMcgB+9/NGJgY3kc4eKM05+BI7Z6isFpH
-	ktErWjuj6YYGwxk+Np6z7Dtm/HWDqzWTp7nrxkDn3XD6xsXUFqT+NZC2VYHUkyJHHDabdn
-	bPNr4HtYoNrfTBat4nPtHkB4SISV8FMQE3pyC9wMgnZdbj6mJe7hjOkra0TdbGwshoPHwW
-	OfPqE1/g70a43kCmloLuJgLdGt91RsSzdLBpE7FFxC5rDzYQX99V0QJ4RC7giA==
-Date: Wed, 9 Dec 2026 12:34:14 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Zelong Dong <Zelong.Dong@amlogic.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Vincent Mailhol <mailhol@kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"linux-amlogic@lists.infradead.org" <linux-amlogic@lists.infradead.org>, 
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
-	"linux-can@vger.kernel.org" <linux-can@vger.kernel.org>
-Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-Message-ID: <20261209-courageous-auspicious-hound-9ec504-mkl@pengutronix.de>
-References: <20261208064513.857997-1-zelong.dong@amlogic.com>
- <20261208064513.857997-3-zelong.dong@amlogic.com>
- <20261208-masterful-juicy-roadrunner-d840ae-mkl@pengutronix.de>
- <aa11fa0b-6539-4cf7-9449-f731c61e1afc@amlogic.com>
- <20261209-serious-bumblebee-of-competition-f732c9-mkl@pengutronix.de>
- <8bd70600-dd5e-4c01-9753-ef2f7944c0c2@amlogic.com>
+	id 1xbG2n-0000000BtFI-2ml0;
+	Wed, 09 Dec 2026 11:41:09 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 0448562266;
+	Wed,  9 Dec 2026 11:41:09 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796816468;
+	b=GFq4k0LIIL0f8qQF+2fVFthEUg4eLcDyIp8SXNhgkgu/jgCjRcOQ+NnQiyfjDRH31OPJ
+	 /aPrwqUIBp9eDhW5oIsb+Ir+igmw+FDE3aO+vPZ/53tXya7m3RThO/mrcQbKo8OgAsBhE
+	 z9Bz/SFYBOXEWTj2PQ51yg5GqRzwcw3NrWyNweYte23Hk7Ao33SVaAZhT1Ui7Kikp77GE
+	 YolCk3ZhE9WsKl1Aum5REr4UsOEb7LngbTlv8XiYwJybitu5BKdiHLEqFE99B7jDcJRsP
+	 tLSI2jw9/tzy1xLa/E5nnmZaQtZiC/QGKIKcZlpSPMSvqFbfU5WiLPWpxsZor3m6oSQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796816468;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=rNh9ZZFhBmOwJR2C4u9daItwMJ6q4Gg0FGvbGcW19h0=;
+	b=yU3f+RQngGynvIN5WpNtF1yVLEG9Tq1ZCBYfM1HTz2uOsXaME01999za+VorxoTwKxFF
+	 JYBwbh1tXs8zt/WhnUYbAV7CIdp1Wm/MXxBczj7zU2HFX3g/aGjEOvb7eugJD/3ml+GrP
+	 5wa9w5ahM8UPz1IymFiHYoWuG3ey9IyDGm5Cf+x/zgCkkKqZySkFcJbZsjaNbECICYkhX
+	 kI2CWcrl3gIVpdqKtrBlpKhtg0qLE6/cKpnHz/dKqmNrqfLrdmu0eoqbhgNYTM0fwRoNs
+	 np9AZtNCYFK1hGpXBYOLbBqzpnMxLaqya8k0Mm7AwlrGBevCnobNJY9pOgoHp7YcKJQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 41E6F1F0092B;
+	Wed,  9 Dec 2026 11:41:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796816468;
+	bh=rNh9ZZFhBmOwJR2C4u9daItwMJ6q4Gg0FGvbGcW19h0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ga4DD1b4fLWisWz4YJ5ptpw6iTPX/+7PH386dBFu/c3Wy2irHHij7CSTHTZ9/FH9A
+	 f/ymKj1K3GOP4FPIlPSdq26GKxuI651CFEr7zVsMYC6hQgrmiStRb4n+XjvcdlB+0y
+	 I5NuOKX42cPJJL7TOWixbt5UhhY6SbiPG8fqFgw8JFscdSjKxVocQeuTv8t89DfLNV
+	 c0qnILSRQaH/JCkr7YjD9V9y/Rb2uTJJ043Zy0ebxbmE24Nib98ePhqUanGPq83Pec
+	 mp9BA36L7U4aaPTawP6xAgCltdfPXKUn4ryrnSTpMGv5pqmYUjUYrxeYj7UYgGYJpd
+	 ohBgXUE367Z7A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 97979518AF;
+	Wed,  9 Dec 2026 11:41:07 +0000 (UTC)
+From: Congcong Yao via B4 Relay <devnull+congcong.yao.mediatek.com@kernel.org>
+Date: Wed, 09 Dec 2026 19:41:05 +0800
+Subject: [PATCH] memory: mtk-smi: Use contiguous MT8189 IDs for OSTD
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="gkfritk3zjevvtij"
-Content-Disposition: inline
-In-Reply-To: <8bd70600-dd5e-4c01-9753-ef2f7944c0c2@amlogic.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_033417_826822_AA8070B0 
-X-CRM114-Status: GOOD (  16.88  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-8189-smi-ostd-id-fix-v1-1-e5658ef3eb54@mediatek.com>
+X-B4-Tracking: v=1; b=H4sIAFA+GWsC/yWMSwqEQAwFryJZT6C78TtXGVw43VEjqENHZUC8u
+ 1GX9R5VOwhFJoF3skOkjYXnScG+EvB9M3WEHJTBGZdbZwosbVmhjIyzLEFPbPmPoaG0MK1PTZ6
+ Bqr9IOt/ZT/2wrN+B/HK14DhOSvt+rngAAAA=
+X-Change-ID: 20261207-8189-smi-ostd-id-fix-dae470fc4065
+To: Yong Wu <yong.wu@mediatek.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Congcong Yao <congcong.yao@mediatek.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796816466; l=3084;
+ i=congcong.yao@mediatek.com; s=20260722; h=from:subject:message-id;
+ bh=H5/wmrXfvv0aK/N6qBeZZ8xpLR8lodQPeOjG8ni8EPs=;
+ b=rRkykhKlLlpHsMhQ3IkOu8+G+DsJcMPjkZcst2yXVkHsXsjvkECBhK5RdWTREg9TpHiponU4v
+ 3p4Pb9FSn4CCQ/dnImD6bNsvMy+b37Lq0i7DS1ut9Xy/hr8wjFKmCok
+X-Developer-Key: i=congcong.yao@mediatek.com; a=ed25519;
+ pk=tIrmGxKQQxnfyb48iCCd19063tppPj89U3nupGYAIxg=
+X-Endpoint-Received: by B4 Relay for congcong.yao@mediatek.com/20260722
+ with auth_id=889
+X-Original-From: Congcong Yao <congcong.yao@mediatek.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -101,75 +110,85 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: congcong.yao@mediatek.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Congcong Yao <congcong.yao@mediatek.com>
 
---gkfritk3zjevvtij
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-MIME-Version: 1.0
+The MT8189 memory port binding assigns IDs 0 through 12 to its
+13 SMI LARBs, while the OSTD table uses physical LARB numbers.
+Index the OSTD table by the binding IDs so that each LARB gets
+its own settings.
 
-On 09.12.2026 11:07:45, Zelong Dong wrote:
-> =E5=9C=A8 2026/12/9 18:42, Marc Kleine-Budde =E5=86=99=E9=81=93:
-> > On 09.12.2026 10:37:24, Zelong Dong wrote:
-> >>>> +static void flexcan_top_level_init(struct flexcan_priv *priv)
-> >>>> +{
-> >>>> +	u32 reg;
-> >>>> +	struct flexcan_top_regs __iomem *top_regs =3D priv->top_regs;
-> >>>> +
-> >>>> +	reg =3D FLEXCAN_TOP_TS_EN | FLEXCAN_TOP_TS_EXT_TICK_EN |
-> >>>> +	      FIELD_PREP(FLEXCAN_TOP_TS_TICK_VAL, 10);
-> >>>> +	priv->write(reg, &top_regs->ts);
-> >>>> +
-> >>>> +	reg =3D priv->read(&top_regs->ctrl);
-> >>>> +	reg &=3D ~FIELD_PREP(FLEXCAN_TOP_CTRL_GLITCH_FILTER_SEL, 0x7);
-> >>>> +	reg |=3D FLEXCAN_TOP_CTRL_GLITCH_FILTER_EN |
-> >>>> +	       FIELD_PREP(FLEXCAN_TOP_CTRL_GLITCH_FILTER_SEL, 2);
-> >>>                                                                 ^
-> >>> Please define a constant for the "2"
-> >> sorry, this is a bit misleading, it should mean a count for glitch,
-> >> which is a pulse width which will be filtered.
-> >> so I update this macro name to FLEXCAN_TOP_CTRL_GLITCH_FILTER_CNT.
-> > That makes sense. How did you come up with the value 2 here?
->  =C2=A0count =3D <3n * filter_clk_period>
->
-> For example, filter clock is 80Mhz, filter_clk_period =3D 12.5ns, count =
-=3D
-> 2*3*12.5ns =3D 75ns.
->
-> value 2 is a typical value.
+Signed-off-by: Congcong Yao <congcong.yao@mediatek.com>
+---
+The MT8189 OSTD table uses physical LARB numbers as indices, while the
+memory port binding assigns contiguous IDs 0 through 12 to the 13 SMI
+LARBs. Reindex the table so each LARB selects its intended OSTD values.
+The per-port values remain unchanged.
 
-So the value depends on the filter clock rate?
+Based on commit 29beb21c21ad ("Add linux-next specific files for 20261204")
 
-At 8mbit/s a 75ns glitch filter would be half the bit time, right?
-Should it on the bit rate, too?
+Changes in v1:
+- Reindex the MT8189 OSTD entries to match the binding's LARB IDs.
+---
+ drivers/memory/mtk-smi.c | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-Marc
+diff --git a/drivers/memory/mtk-smi.c b/drivers/memory/mtk-smi.c
+index 5ec277fea04f..b66292fe2f7f 100644
+--- a/drivers/memory/mtk-smi.c
++++ b/drivers/memory/mtk-smi.c
+@@ -426,24 +426,24 @@ static const u8 mtk_smi_larb_mt8189_ostd[][SMI_LARB_PORT_NR_MAX] = {
+ 	[0] = {0x8, 0x20, 0x20, 0x20, 0x20, 0x20, 0x10,},
+ 	[1] = {0x8, 0x20, 0x20, 0x20, 0x20, 0x20, 0x10,},
+ 	[2] = {0x7, 0x7, 0x4, 0x4, 0x1, 0x1, 0x2, 0x2, 0x7, 0x7,},
+-	[4] = {0x2f, 0x1e, 0x9, 0x1, 0x1, 0x1, 0x1, 0x2, 0x2, 0x5, 0x1, 0x17,},
+-	[7] = {0x20, 0x2, 0x1, 0x1, 0x1, 0x4, 0x2, 0x1, 0x1, 0x2, 0x3, 0x2,
++	[3] = {0x2f, 0x1e, 0x9, 0x1, 0x1, 0x1, 0x1, 0x2, 0x2, 0x5, 0x1, 0x17,},
++	[4] = {0x20, 0x2, 0x1, 0x1, 0x1, 0x4, 0x2, 0x1, 0x1, 0x2, 0x3, 0x2,
+ 	       0xa, 0xf, 0x4, 0x6, 0x5, 0x1,},
+-	[9] = {0x6, 0x3, 0xc, 0x6, 0x1, 0x4, 0x3, 0x1, 0x2, 0x4, 0x5, 0x2,
++	[5] = {0x6, 0x3, 0xc, 0x6, 0x1, 0x4, 0x3, 0x1, 0x2, 0x4, 0x5, 0x2,
+ 	       0x4, 0x2, 0x3, 0xb, 0x1, 0x4, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1,
+ 	       0x1, 0x1,},
+-	[11] = {0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1,
++	[6] = {0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1,
+ 		0x1, 0x1, 0x1, 0xb, 0x1, 0x4, 0x6, 0x5, 0x6, 0x1, 0x5, 0x2,
+ 		0x9, 0x5,},
+-	[13] = {0x2, 0x8, 0x8, 0x8, 0x4, 0x4, 0x4, 0x4, 0x4, 0xe, 0x4, 0x1,
++	[7] = {0x2, 0x8, 0x8, 0x8, 0x4, 0x4, 0x4, 0x4, 0x4, 0xe, 0x4, 0x1,
+ 		0x6, 0x6, 0x2,},
+-	[14] = {0x1, 0x1, 0x1, 0x20, 0xe, 0x4, 0x8, 0x8, 0x6, 0x4,},
+-	[16] = {0x1e, 0xc, 0x2, 0x8, 0xe, 0x2, 0x1e, 0x10, 0x4, 0x2, 0x2, 0x2,
++	[8] = {0x1, 0x1, 0x1, 0x20, 0xe, 0x4, 0x8, 0x8, 0x6, 0x4,},
++	[9] = {0x1e, 0xc, 0x2, 0x8, 0xe, 0x2, 0x1e, 0x10, 0x4, 0x2, 0x2, 0x2,
+ 		0x2, 0x2, 0x4, 0x2, 0x4,},
+-	[17] = {0x1e, 0xc, 0x2, 0x8, 0xe, 0x2, 0x1e, 0x10, 0x4, 0x2, 0x2, 0x2,
++	[10] = {0x1e, 0xc, 0x2, 0x8, 0xe, 0x2, 0x1e, 0x10, 0x4, 0x2, 0x2, 0x2,
+ 		0x2, 0x2, 0x4, 0x2, 0x4,},
+-	[19] = {0x2, 0x1, 0x3, 0x1,},
+-	[20] = {0x7, 0x7, 0x3, 0x3, 0x1, 0x1,},
++	[11] = {0x2, 0x1, 0x3, 0x1,},
++	[12] = {0x7, 0x7, 0x3, 0x3, 0x1, 0x1,},
+ };
+ 
+ static const u8 mtk_smi_larb_mt8192_ostd[][SMI_LARB_PORT_NR_MAX] = {
 
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261207-8189-smi-ostd-id-fix-dae470fc4065
 
---gkfritk3zjevvtij
-Content-Type: application/pgp-signature; name="signature.asc"
+Best regards,
+--  
+Congcong Yao <congcong.yao@mediatek.com>
 
------BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxk8swAKCRDMOmT6rpmt
-0qdMAP9bYNZ1ngVrUtOAWtwtbHNooLwk8CUa3znTAH2AXUM3zgD/Xc7Xzlo9k9sy
-1LFTAKLbYO6O16CeacRfwUe12WtyjQk=
-=8SIX
------END PGP SIGNATURE-----
-
---gkfritk3zjevvtij--
 
