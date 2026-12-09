@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C56606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 10:42:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AE6C606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 10:50:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tTWny96s;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=e+Ryx08J
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xEh4xRka;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6bdyVCN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,82 +14,69 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TOSjt/uY3NT7iBCYDCq00DsEtSGSn0NvGs0TKTaQzJI=; b=tTWny96siZeQvrv3XXbHPMO1I0
-	NkWSHGJVBI19J6ff5hOXPfC4Si0MfQZmW9+jT9tAkhrT+6GxggYw5tpFEbMljDkk+lVRPeJ8jedD+
-	vVCV/vhCy9CbvKboSHIDZwgkrGmUB1nYHihuoMrT0diasR2KzzCu5YdyZB5ymrctRG/We+/ORMt2K
-	BwkWCGQ3RdMcv/0xOMhJfMj7CbUkk0AApG9DFWlsotPE3rlSS59JSGsFbfaI3J0lWfP2NEVXZduuN
-	TP8BDjgwKWpt5921SXVZarQ3BypBKA/ec4yGzPL2Gvw5LYcRm9/JYPAZIX3rngzHOyCbZDXTaTccx
-	CcIYlp/Q==;
+	bh=48Lks4Pa+dXHmwpAEPzLo70+pvnozqqHhjJvw+VEm4M=; b=xEh4xRkarAnqzdgCmoJ7Rf3wWr
+	NReKWrxFIC1GVDGjvMPPHPg9wY3Lq/1mfbW7p+5CI+hFMtFjzdYddOZhLU5wKYpx0wqgOA1sV9mlZ
+	z/1HHm3oPNqRzOcGKD94w/zMfdvA0PHSBu/D1JOPkRaszr3jsH/5uNrYBDkX7kPqU3obrTIM1dJle
+	4tgRht4aq2ezedrCPF6VagH/i0dtZqJCCWT4mwd508q1gaHyYBvxvMNET5/ZWG6xwtkuIXlHPWg7e
+	56IWz6dRirzobkDzowZA/MhidUQPEO2l+IYZ6/q/LxHNOmhCIxU9iq1o+n/B1WUbc2OxGwG4tSfWQ
+	+MQIGP3g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbF7x-0000000Bciv-3QCc;
-	Wed, 09 Dec 2026 10:42:26 +0000
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+	id 1xbFFZ-0000000Bf8K-4749;
+	Wed, 09 Dec 2026 10:50:17 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbF7q-0000000BceG-245k;
-	Wed, 09 Dec 2026 10:42:24 +0000
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9962520003B;
-	Wed, 09 Dec 2026 11:42:11 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796812931;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TOSjt/uY3NT7iBCYDCq00DsEtSGSn0NvGs0TKTaQzJI=;
-	b=e+Ryx08JDViLRHlejshKMs5x6uxpjV6bvfIPEfc+R1njo5TGsno6jYg1SGbfsIo2rNq7zO
-	jOE4kN5eK6rCc2zNjpapcN8ugbyuuKRpqTcKVQvg1/EZ2siVPQRQIxGQp5jiVCnQA5/KG1
-	M7Sl7y0rX4h7hFJIq6qmUSjwuvDX/VE08sAxs8KS/SNfKc9OeJirzxwIzwnnYJOQuwMigt
-	uPyeIV2kr09SMycmgBIAjuH2LfM4LDPlpchPUrmrO9bSfwWxpG2uvctG9QgvuGmqQn4060
-	h4Pd1m3r0YVyD0yB47J3Osv7S7ymIi/+YqQv2N7BoxUetbLKNv2UAw/u/MeIEQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796812931;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TOSjt/uY3NT7iBCYDCq00DsEtSGSn0NvGs0TKTaQzJI=;
-	b=N6hbQy+2qUe9YM+kQ1LH3GhVc8rTolf4W51PEEMJ1e6YoXkMAx7uRP/wmiKlPwl+7a59M0
-	KYET4XyQA8zynD3wJqKf9LpNdUCwurr9cliUTYX8JKUa61Nhy4g2xO4d8FaU3Qkd7eX25u
-	7vuQEiVf80T3UghJIQ1MX5Z+M8ZnIf6/t1uuM+Ji9B1f5nCp8hPgH5mqUGIngQeg9lW/ap
-	1pz9OolDtWQQScLy/2nTSmUvZaeMyxqsBFo7psp9yqWXmQBoRP3mKUcT8SJyaEjnKiVRcD
-	ggNX/DXhwCEWMlI2Z7Ist9xeMOAE0SP1tBTdkl2kVNyBq71rzWhXmCAYsZcCOA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796812931; a=rsa-sha256;
-	cv=none;
-	b=OAy/7MFggdMSWIXyEm7y/goZEY+JR4PPYOU6jqaxeMw0DxriCJuUq/mUUhKHtjCqlp7ugd
-	Hlnf5GDqMgUSf1AAQa6Z3or8tH6DsB4UCazubxrZB2a9QRG+I6R6G8/r5CQQRVmItvFfG7
-	LY6LZwHsVIdJulriZDEtikG/fThtymFkmaKOMqF6s1Srz0ogrJUifk3OS9TJ3PylW3Iilz
-	Tgg9Crgzp9lB8VsLea9BgGB/Pna5OxiqjhRLn3dOAgJABbI19lH1y9kH/s6SXIyiAPws/e
-	NQSqt9HJs0Zro1iVJTH2ZlPF24YgYp7upVDnZrJx1ns2GasjU3plVAP4iSkLNA==
-Date: Wed, 9 Dec 2026 11:42:11 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Zelong Dong <Zelong.Dong@amlogic.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Vincent Mailhol <mailhol@kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"linux-amlogic@lists.infradead.org" <linux-amlogic@lists.infradead.org>, 
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
-	"linux-can@vger.kernel.org" <linux-can@vger.kernel.org>
-Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-Message-ID: <20261209-serious-bumblebee-of-competition-f732c9-mkl@pengutronix.de>
-References: <20261208064513.857997-1-zelong.dong@amlogic.com>
- <20261208064513.857997-3-zelong.dong@amlogic.com>
- <20261208-masterful-juicy-roadrunner-d840ae-mkl@pengutronix.de>
- <aa11fa0b-6539-4cf7-9449-f731c61e1afc@amlogic.com>
+	id 1xbFFV-0000000Bf3P-3OBx
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 09 Dec 2026 10:50:16 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id EF26760E03;
+	Wed,  9 Dec 2026 10:50:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DFC61F0092B;
+	Wed,  9 Dec 2026 10:50:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796813412;
+	bh=48Lks4Pa+dXHmwpAEPzLo70+pvnozqqHhjJvw+VEm4M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=f6bdyVCNDMX+xBJ7AiFsXQbBXstZw4KHBljMRmfcIk+X3tf1whhScOGa87puL0GvN
+	 J5fBtCqViomkLp/chSx/jmm3u149kvzYzcSiv8vAcr98WN/5S65c+kxg6gyw/3aoli
+	 mXpQXjBnkS0nde+pryy6+EQ4u8yDhbe63a4jDyI5Mo9yC3ZQE/7FmOVWQiSeZ50v9C
+	 7dtyzAhtk/u/F4lCmaQzhOUiNIDNbdGFP2YzenV3KlpuzBaMBC98Z+2+S3DLeWVInZ
+	 7qllKJ/rVL1EHyzOiMIrt9QrFqOcNJiR4m4+yy9j6tX62+qZLVV93eCUkqx8S2s6xi
+	 lgZghaRo+nhxA==
+Date: Wed, 9 Dec 2026 10:50:05 +0000
+From: Lee Jones <lee@kernel.org>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Aneesh V <aneesh@ti.com>, Benoit Cousson <b-cousson@ti.com>,
+	Boris Brezillon <bbrezillon@kernel.org>,
+	Christophe Kerello <christophe.kerello@foss.st.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Grant Likely <grant.likely@secretlab.ca>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jean-Jacques Hiblot <jjhiblot@traphandler.com>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Joseph Lo <josephl@nvidia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-tegra@vger.kernel.org,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Patrice Chotard <patrice.chotard@foss.st.com>,
+	Santosh Shilimkar <ssantosh@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>
+Subject: Re: [PATCH 0/8] memory: Fix Critical and High issues reported by
+ Sashiko
+Message-ID: <20261209105005.GJ12361@kernel.org>
+References: <cover.1796203994.git.lee@kernel.org>
+ <179681097284.84286.5119020817249720926.b4-ty@b4>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5h22eunerpt5ukcp"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aa11fa0b-6539-4cf7-9449-f731c61e1afc@amlogic.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_024221_294361_EECD66CE 
-X-CRM114-Status: GOOD (  20.43  )
-X-Spam-Score: -2.1 (--)
+In-Reply-To: <179681097284.84286.5119020817249720926.b4-ty@b4>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -102,82 +89,50 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
 	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Wed, 09 Dec 2026, Krzysztof Kozlowski wrote:
 
---5h22eunerpt5ukcp
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-MIME-Version: 1.0
+> 
+> On Wed, 02 Dec 2026 09:33:47 +0000, Lee Jones wrote:
+> > memory: Fix Critical and High issues reported by Sashiko
+> > 
+> > These issues were reported by Sashiko.
+> > 
+> > This series addresses all open Critical and High severity reports in
+> > the memory controller subsystem, rebased onto mem-ctrl/for-next.  It
+> > fixes a devm lifetime use-after-free in of_update_property(), timer
+> > teardown and re-arm races during suspend/resume, child depopulation
+> > ordering, REQ2ACK bitfield and divide-by-zero bugs, AMCR bitfield
+> > shifting/masking, __fls(0) undefined behaviour, and stale invalid
+> > custom_configs pointers.
+> > 
+> > [...]
+> 
+> Applied, thanks!
+> 
+> [1/8] memory: atmel-ebi: Use non-devm allocations for of_update_property()
+>       https://git.kernel.org/krzk/linux-mem-ctrl/c/4ac6fc45a6295ef639fb4271f13b6b6418c156f4
+> [2/8] memory: tegra210-emc: Stop timers on suspend and prevent training re-arm
+>       https://git.kernel.org/krzk/linux-mem-ctrl/c/f9b16112e9b1eba14f7572c61a4035c2a67fda77
+> [3/8] memory: stm32_omm: Depopulate child devices before disabling clocks
+>       https://git.kernel.org/krzk/linux-mem-ctrl/c/830695c2f589b6bd56a32ae32c4dae3145099d7f
+> [4/8] memory: stm32_omm: Fix double FIELD_PREP() and clamp for REQ2ACK
+>       https://git.kernel.org/krzk/linux-mem-ctrl/c/6ce17de330cb9de9818ef0922c45b1c176f71596
+> [5/8] memory: stm32_omm: Avoid division by zero in req2ack calculation
+>       https://git.kernel.org/krzk/linux-mem-ctrl/c/36d97e4777f672d9882f6b09141e6f301b23b490
+> [6/8] memory: stm32_omm: Shift and mask AMCR value in stm32_omm_set_amcr()
+>       https://git.kernel.org/krzk/linux-mem-ctrl/c/5f0dfd303c9f0c5d6e6efcf9681272f6e063c15c
+> [7/8] memory: emif: Avoid __fls(0) and underflow in of_get_ddr_info()
+>       https://git.kernel.org/krzk/linux-mem-ctrl/c/f438dda7268b822caae9f1b2824082d8d663cbb1
+> [8/8] memory: emif: Clear invalid custom_configs in get_device_details()
+>       https://git.kernel.org/krzk/linux-mem-ctrl/c/9e21906a85bdc79ede434a30ed77f5c42613065f
 
-On 09.12.2026 10:37:24, Zelong Dong wrote:
-> >> +static void flexcan_top_level_init(struct flexcan_priv *priv)
-> >> +{
-> >> +	u32 reg;
-> >> +	struct flexcan_top_regs __iomem *top_regs =3D priv->top_regs;
-> >> +
-> >> +	reg =3D FLEXCAN_TOP_TS_EN | FLEXCAN_TOP_TS_EXT_TICK_EN |
-> >> +	      FIELD_PREP(FLEXCAN_TOP_TS_TICK_VAL, 10);
-> >> +	priv->write(reg, &top_regs->ts);
-> >> +
-> >> +	reg =3D priv->read(&top_regs->ctrl);
-> >> +	reg &=3D ~FIELD_PREP(FLEXCAN_TOP_CTRL_GLITCH_FILTER_SEL, 0x7);
-> >> +	reg |=3D FLEXCAN_TOP_CTRL_GLITCH_FILTER_EN |
-> >> +	       FIELD_PREP(FLEXCAN_TOP_CTRL_GLITCH_FILTER_SEL, 2);
-> >                                                                ^
-> > Please define a constant for the "2"
->
-> sorry, this is a bit misleading, it should mean a count for glitch,
-> which is a pulse width which will be filtered.
+Superstar.  Thanks Krzysztof.
 
-> so I update this macro name to FLEXCAN_TOP_CTRL_GLITCH_FILTER_CNT.
-
-That makes sense. How did you come up with the value 2 here?
-
-[...]
-
-> >>   		clk_ipg =3D devm_clk_get(&pdev->dev, "ipg");
-> >>   		if (IS_ERR(clk_ipg)) {
-> >>   			dev_err(&pdev->dev, "no ipg clock defined\n");
-> >> @@ -2145,6 +2210,12 @@ static int flexcan_probe(struct platform_device=
- *pdev)
-> >>   	regs =3D devm_platform_ioremap_resource(pdev, 0);
-> >>   	if (IS_ERR(regs))
-> >>   		return PTR_ERR(regs);
-> >> +	top_regs =3D devm_platform_ioremap_resource(pdev, 1);
-> > Add a quirk to indicate that you need the top registers. Use
-> > devm_platform_ioremap_resource_byname(), adjust the bindings dts, too.
-> ok.
-> > Is there a more descriptive name than top available from the data sheet?
-> "top-level" is form <FlexCAN Controller Integration Guide>.
-
-Thanks, is this document openly available? If so, please add a link to
-the commit message.
-
-regards,
-Marc
-
---
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---5h22eunerpt5ukcp
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxkwfwAKCRDMOmT6rpmt
-0h1qAQCovwqTCXtzJpIDpsHQYK99sCvbAC3Rto58G70MRcbULwD9EJ0AEH+neo99
-SSSUWsYS2Bvr76PMd+7AR/oOkfosdwU=
-=N9E/
------END PGP SIGNATURE-----
-
---5h22eunerpt5ukcp--
+-- 
+Lee Jones
 
