@@ -2,57 +2,57 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1AD0606A686
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 13:55:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02A17606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 13:55:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RiRr/PT7;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wVpD3hXO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sfuipm9n;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TpU3lIXU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+g10Q4XiepzZINZpMMu8FAQCeUj+Y0A5fM8VnN+jhGE=; b=RiRr/PT7j51/d3
-	QLAP8GdTlMFm7w8hIBlZ5aBNR+WTOma/Ks6WivYznOr4gx4N9bQdNXB0kg06RBED36U5l8N8PNxOP
-	8T304Jx8ytMhctv6Y8JGID7hT60+TWU3qYCUdwFJKpW6BjB3fTvfVoVQvri2pai9qltHM9tltCQBs
-	Bx3r4tCmfsHdBac4GPYm78lixbTweh3ZcDXF1kVPs4V0bv172cAM/DXN+aR1qKtJz4Jy9TVhehR3F
-	jVc2dORYC7vLQ+H3leHWUqEVKmwlbcL83z/U6TUtv1aaQmcsU2rp9e04TdunOJGLL5nvObImX4CeU
-	Dpw5xyqMezUas5M6jgVg==;
+	List-Owner; bh=Jiw4t/ux5tdRqhcUBEnjagvS48uNFt0bFydXQ15mwps=; b=sfuipm9nLqwdfP
+	mNj0EV+Akc5x137sgcQMbi6kKs4Sc4J6G2FFg0KekqQKMm2V5fTmt5871ph9IdprvLcioKJuHxoyc
+	KjXz8eSdqHnD8F972lpho34mE8Nrgm5c36n9fBDJd4BCwnXHZwO2TwQjrly7AimiihOimAhfq7agw
+	41pF/N2Nw0w+O9UoXD8IKNIPwPv//gDQv2pBK8nLZJd15y2EH3GYTKYr8YxqkvF1JapXWWnobc0Dh
+	5a2NYX7IlynsNy7Ov00xMk6NH5eCyMAKElrBygWx9U9ktETitxWG+RLG7ieM18IySn2WH/0nlAyiG
+	MlBDxXBBo6CBOIydSgdA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbI8u-0000000CBvu-0Os3;
-	Wed, 09 Dec 2026 13:55:36 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xbI90-0000000CBy3-0nEH;
+	Wed, 09 Dec 2026 13:55:42 +0000
+Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbI8q-0000000CBup-3Am7
+	id 1xbI8x-0000000CBx2-2MTC
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 13:55:34 +0000
+	Wed, 09 Dec 2026 13:55:41 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 401EC1A19E0;
-	Wed,  9 Dec 2026 13:55:31 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id ECCDCC08CA2;
+	Wed,  9 Dec 2026 13:55:51 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 13C91601DE;
-	Wed,  9 Dec 2026 13:55:31 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 263EF11ED1832;
-	Wed, 09 Dec 2026 14:55:23 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D53EB601DE;
+	Wed,  9 Dec 2026 13:55:37 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4F0B311ED185E;
+	Wed, 09 Dec 2026 14:55:30 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796824526; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796824532; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=+g10Q4XiepzZINZpMMu8FAQCeUj+Y0A5fM8VnN+jhGE=;
-	b=wVpD3hXOcjUhOYe0Cvg1bnEJe/CEZzZckSr4IfuRCqOK5nPAe6FD9ckLFs0ZwSaEqDTs1f
-	jUIwXdDMs+O2AwzjkqgznUcr7KU2rsRGna81E2aFmUSniR4AUBun+3DbxpFn3VQPvEnlRa
-	utmgCb3gY+C1i49YnQrvSsgKexnmTG1qv8nMJaQ8QfGamvsMLXs2bW75Zhzb2Mli6PZjk8
-	BhCNT/Qz1G+DkTt6jyCFvOyhteu2GBgJdKaJNFJO1bnI/mP4UaPHANfg1iW+Tx+5pwvMOp
-	mEx3VhDe5IkpIUiBs3sinqrKf0NN4Nig8d0+948ocDCH7ER1bDWIJMmmV6I+Xg==
+	bh=Jiw4t/ux5tdRqhcUBEnjagvS48uNFt0bFydXQ15mwps=;
+	b=TpU3lIXUaSqPWFvMiordLM5svleJ7M38+EBrxXBU1VcmnsUx7mg7Ab1UlmQSq4erzEoO4j
+	IR/Cer0bL8c8K91uIyMMlKCZ6QkxnAbaei5w7810quxEI+GK9TZfViOalqGQcWdvrNSngX
+	eJZYkhYtBV7n82OAu1yq/eOukZg7P23F/TQqLuT4t4r9UxsBAdeJAoJ6LKGWtA60AUjaEK
+	AJCbmWZ0vIX+vOW97fLHJDJYz63WRr1BeA4Jlf2drU5yRI7AvrMgMb0zTrlK9Lx1xdlEGZ
+	5AcanON7EUl7eac/Q9iPberPjguphAuzubq1qq3jIknJyz/MBvJ1HumgUiGB3A==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-Date: Wed, 09 Dec 2026 14:55:09 +0100
-Subject: [PATCH v3 1/5] dt-bindings: nuvoton: Add NuMaker compatible
+Date: Wed, 09 Dec 2026 14:55:10 +0100
+Subject: [PATCH v3 2/5] arm64: dts: nuvoton: Add QSPI0 node
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-perso-ma35d1-upstream-dts-v3-1-ea3af72cf809@bootlin.com>
+Message-Id: <20261209-perso-ma35d1-upstream-dts-v3-2-ea3af72cf809@bootlin.com>
 References: <20261209-perso-ma35d1-upstream-dts-v3-0-ea3af72cf809@bootlin.com>
 In-Reply-To: <20261209-perso-ma35d1-upstream-dts-v3-0-ea3af72cf809@bootlin.com>
 To: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
@@ -66,13 +66,12 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
  Steam Lin <STLin2@winbond.com>, linux-arm-kernel@lists.infradead.org, 
  openbmc@lists.ozlabs.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, 
- Conor Dooley <conor.dooley@microchip.com>
+ Miquel Raynal <miquel.raynal@bootlin.com>
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_055532_943302_F03430F5 
-X-CRM114-Status: UNSURE (   9.25  )
+X-CRM114-CacheID: sfid-20261209_055539_756434_CE0339B7 
+X-CRM114-Status: UNSURE (   9.35  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -93,32 +92,36 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The NuMaker board is a carrier board on which the MA35D1 SoM may be
-connected. It has a lot of available peripherals.
+Describe the quad-SPI controller available on Nuvoton MA35D1. Bindings
+for it have already been contributed.
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Reviewed-by: Jacky Huang <ychuang3@nuvoton.com>
 Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 ---
- Documentation/devicetree/bindings/arm/nuvoton/nuvoton,ma35d1.yaml | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ arch/arm64/boot/dts/nuvoton/ma35d1.dtsi | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/arm/nuvoton/nuvoton,ma35d1.yaml b/Documentation/devicetree/bindings/arm/nuvoton/nuvoton,ma35d1.yaml
-index fb190db61525..972f71a7449c 100644
---- a/Documentation/devicetree/bindings/arm/nuvoton/nuvoton,ma35d1.yaml
-+++ b/Documentation/devicetree/bindings/arm/nuvoton/nuvoton,ma35d1.yaml
-@@ -18,7 +18,11 @@ properties:
-     const: '/'
-   compatible:
-     oneOf:
--
-+      - description: NuMaker carrier board with an MA35D1 SoM
-+        items:
-+          - const: nuvoton,ma35d1-numaker
-+          - const: nuvoton,ma35d1-som
-+          - const: nuvoton,ma35d1
-       - description: MA35D1 based boards
-         items:
-           - enum:
+diff --git a/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi b/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
+index 7228ad4735b5..9eec44128d28 100644
+--- a/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
++++ b/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
+@@ -431,5 +431,16 @@ mdio1: mdio {
+ 				#size-cells = <0>;
+ 			};
+ 		};
++
++		qspi0: spi@40680000 {
++			compatible = "nuvoton,ma35d1-qspi";
++			reg = <0x0 0x40680000 0x0 0x100>;
++			interrupts = <GIC_SPI 57 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&clk QSPI0_GATE>;
++			resets = <&sys MA35D1_RESET_QSPI0>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			status = "disabled";
++		};
+ 	};
+ };
 
 -- 
 2.56.0
