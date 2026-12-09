@@ -2,74 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A868606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 15:54:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6162D606A680
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 15:54:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vcSuiefv;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aFJtnsqm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C+R/7Mh0;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7hdgcUR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=S//4WoLXR7L5s5aGJqM80EG2dsquU7qhU4RttDEAqhE=; b=vcSuiefvJ5IEIX
-	pGSidDIkPdJL+yY7Rf4aKmAce82uP9k00XcS2z+ljxlDKQZyV7Sbl5Aj8XfxKcNEpiiKLG+BYuCl5
-	y/JT+8fv4BL9Mf6xAMEhEvvlxvIOykr3rStXda+n9cuZqcRM2/NfQbHLbh6hn4P5s84CIq6tHZrtq
-	k9HaFg8W3ns/oE8exxbov1P9Hn01tQl1VUxRvtDt0LFCQxXj/H0g7/JXvlgiLxLBu38PVblH4xIOV
-	zdDzKgmF8FUKM54ZWV6VRUcIMnZIJvdCM7wF7bPPSgMQRQG4AFnul7oKQAWawUXzkz/gEPzEJmoVA
-	kqip1ad+H4/b4a23s9qA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=xYcc/t0zqgPqpk+61/fY4afm/F8H3SXbDGYcVApN2Iw=; b=C+R/7Mh0qlvetiur8j+4eOxz0b
+	g1bPJeyyu5pCuG/41ZO0H4CnoI/JypyiJJnW3/wlB4BG+ibpA5q/wqZGhTnjb3gHtAnh+CwaWCrto
+	9tzHm1mYV397LrSOFfZo7Js5tu5S4q9vFOXE2vQzdELzdVlwx0HE/sfabL2ei3VE7oQSOoTtyo1ev
+	gqF6qT+hTkErlWZ1Bivo5qbH0vOMFEuFEazyhxCEql9X2RHeP+7AMat45hJK20+9a/zoH9bbR0Qrx
+	RSHlVVb2KpODccGP7+S2GYpcJQFdsia/MUkMY6vyC8rMdoagdwk90iRoTkV2CGmuXSImZKvto8PVJ
+	i3uAR11Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbJzp-0000000CWiu-3jEM;
-	Wed, 09 Dec 2026 15:54:21 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbK00-0000000CWvZ-1Krm;
+	Wed, 09 Dec 2026 15:54:32 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbJzi-0000000CWaY-4By0
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 15:54:15 +0000
+	id 1xbJzz-0000000CWuL-1BYg;
+	Wed, 09 Dec 2026 15:54:31 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BF0BF40672;
-	Wed,  9 Dec 2026 15:54:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C8371F0092B;
-	Wed,  9 Dec 2026 15:54:10 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A54BA6260F;
+	Wed,  9 Dec 2026 15:54:30 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796831670;
+	b=ztK3A8dPC4vHXZaJ/32qzYc+2MG2HvUfsmegEeWPB8McWjdW3hcpoXwfPP1lUIWgAnnh
+	 eyB+MrvHPYM3Q+ZJtrVmHF6syxzr9QhZQke2uxTc3xQtxsx16keXM9L9AnyVh9AN1Efot
+	 2phExt9t/OdGVOLcUGDP09p5CfzVbuCa9KZesL9Nz9RAmupR/bbYluD17C7RU3uYQmizG
+	 GHwbE2s65NcrguJqnnheR46CWOBruCHxD+cJQ0X5y7nP4tPO0ehYbUkiidB2DkmF+KiR7
+	 fT8nDaJKFB5qv3Fv6lBdOY4fG466zWwgdDUAuUN6Zifjqt2pyIpDiUyMUsPaHYWqp4g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796831670;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=xYcc/t0zqgPqpk+61/fY4afm/F8H3SXbDGYcVApN2Iw=;
+	b=TAFqDucAM1Br8r9PQGLY1sqeUaz5zIXHCqPs5/c8VOm/KmwYqYW8sTaVhgGnxttQDqpQ
+	 57c7YAxDHHBAfet1PIIPr0RA3SIStXOdeZSe3qgI2BCL/76MGQAk4Zn9vdIAvLtt74BcU
+	 OkcszXqj/Q4tXi2oFvgxL5NBCIje1lKV8YDdPnywhdRHf0UXZKEkfoF23p3CAYqefS9nL
+	 fEKTLksHdxQAsb6pYH91t7PBM2+oyI32NjN4ru4febQp4VsA6/yAJodAf9RTLCxjH9qG8
+	 Jhl2x3aswDEvG5hNP3NEPJDd+LKwR0Bw1yjS5powW/10dnqqwDuRc/LiPBqm4ZvqJSw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 848571F00936;
+	Wed,  9 Dec 2026 15:54:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796831654;
-	bh=S//4WoLXR7L5s5aGJqM80EG2dsquU7qhU4RttDEAqhE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aFJtnsqmBlXCToWOaXNWujLWb5aRYwgU5hrF8mtpOk42RWlyooeqY4NBCSSGGxBgK
-	 SeBd2Kvvhsm5qAPDMnEMX4lZc2dy/QKQa7smrf6hNTEDIPlxmgW8HZU+MF+Ab9x5SL
-	 Q79Y+oYzCuRYJI6uJC6EQdBghzi5dy2YK6zf2x0/aTtwLLfgB1s5IoW1/SPPh52dqC
-	 SPy7iMXvfBUBkNeph53gZ5ojxfSneDllugMNypA9/joHba6Ti1V2gpKEuptoIbJjbE
-	 UgylPJJP4e4u8zUo/MtY0xS/sc/LG0AjP5zj6eeQ/BiYPkqYnAOin/UdJLKiP1fNQZ
-	 Odd4vzoAYg1Iw==
-From: Michael Walle <mwalle@kernel.org>
-To: William Breathitt Gray <wbg@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Petar Stepanovic <pstepanovic@axiado.com>,
-	SriNavmani A <srinavmani@axiado.com>,
-	Prasad Bolisetty <pbolisetty@axiado.com>,
-	Tzu-Hao Wei <twei@axiado.com>,
-	Karthikeyan Mitran <kmitran@axiado.com>,
-	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
-	Michael Walle <mwalle@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Long Zhao <longzhao@ambarella.com>,
-	Joseph Telaak <joseph@telaak.dev>
-Cc: linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Long Zhao <zl020895@163.com>
-Subject: [PATCH v3 14/14] gpio: regmap: remove irq_domain and the regmap-irq configuration
-Date: Wed,  9 Dec 2026 16:53:12 +0100
-Message-ID: <20261209155314.2686390-15-mwalle@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261209155314.2686390-1-mwalle@kernel.org>
-References: <20261209155314.2686390-1-mwalle@kernel.org>
+	s=k20260515; t=1796831670;
+	bh=xYcc/t0zqgPqpk+61/fY4afm/F8H3SXbDGYcVApN2Iw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=l7hdgcURC0Fxgw559WVWEOW1vQrMbSloNgbvOoQiEEoCzXw94jNDPHZ1qeWGt60w9
+	 tAKwZlW08nUvoCRS2vlHZscysHyewnznhpz7QDaKSnIAd5sh3CSKQ1NQiZypZLSm7v
+	 SXdBNYnq9A2XIPlLhQbq20cEDVJf+HpynPq0lnSWklK/7aGJy5GHMzovXuU2r1RI/o
+	 gwHETbX79QBJ3Z9KPKrIhV4vYFpWk+nJtu5ZFnWJaYx8RCxjQeRShuEnapHKeNhtec
+	 O0qAqpg73lFOSjqrlceA9pYeBzFxfQmls/knK/7cvDhffTmtwMOZFyf/aQiGToAEn5
+	 9j3Fx5h7MyiCg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DA19751A13;
+	Wed,  9 Dec 2026 15:54:28 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Subject: [PATCH RFC net-next v2 0/3] net: ethernet: mtk_eth_soc: add
+ support for the MT7620A/N frame engine
+Date: Wed, 09 Dec 2026 15:54:24 +0000
+Message-Id: <20261209-mt7620-ethernet-rfc-20261208-v2-0-e714c1853dd7@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42OwQ6CMBBEf4Xs2dW2QkFPJiZ+gFfjoZRFaqRoW
+ wnG8O9STDx7nNnZefMGT86Qh23yBke98aazkxCLBHSj7IXQVJMGwYTkghXYhlwKhhQacpYCulr
+ j71ioImfrLJW0yWCquDuqzTDXn+B42EcvPlkaApy/Af8sr6RDhMRzqTxh6ZTVTbS+uFVNOEUdP
+ fwPFsON8aFzr3l9z2fKf0N7jgzTtExFxitJstpdWmVuS921cB7H8QOJWF+tGAEAAA==
+X-Change-ID: 20261208-mt7620-ethernet-rfc-20261208-8a8703546e95
+To: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Russell King <linux@armlinux.org.uk>
+Cc: devicetree@vger.kernel.org, Ho Jie Feng <hjf3108@gmail.com>, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796831668; l=3231;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=aqPskxeDaNdvF77r/IbVuPATb1BfjnrnbmKT80V+Q18=;
+ b=s7zahL17FWnf3fUBv8S539itYdd00sAPWvJBJXN7jVWAUV086JOvk7R83fatNVcvtTyDf0R8s
+ bXI+gzw0enoC0hSCPJWBXKGWjOJ7MAwZ9CCBX6VqUONN4iupolsJLY2
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,164 +119,83 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: dormancygrace@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Now that all users have been converted to the new .create_irq_domain()
-callback, remove the old methods.
+The MT7620A and MT7620N use legacy PDMA descriptors and a single MAC
+connected to the integrated switch. The switch owns the MDIO bus.
+This series describes the frame engine in DT, adds support to
+mtk_eth_soc and exposes the twelve clear-on-read CPU GDM1 counters
+through ethtool. The driver enables RX checksum offload. TX checksum
+and segmentation offloads depend on the silicon revision and are
+deferred, along with switch tagging and PPE support.
 
-Also remove the __maybe_unused annotations because the helpers are now
-guarded with CONFIG_REGMAP_IRQ.
+Feedback on the fixed internal MAC link in the binding and the split
+between software interface statistics and the CPU GDM1 counters would
+help shape the next revision.
 
-Signed-off-by: Michael Walle <mwalle@kernel.org>
-Tested-by: Joseph Telaak <joseph@telaak.dev>
-Tested-by: Long Zhao <zl020895@163.com>
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+The series applies to the mt7620/fe-prereqs-20261208 branch at:
+
+  https://github.com/dormancygrace/net-next.git
+
+That branch starts at net-next 32f501970f1d. It includes Ho Jie Feng's
+PDMA index reset and clock mask fixes (patches 1 and 7 of the RT3883
+series [1]), the two PDMA TX fixes posted to net [2], and three local
+changes for RX checksum toggling, probe cleanup and MAC removal. Alex
+Guo has posted a fix for the overlapping probe cleanup path [3].
+These prerequisites are available on the branch for testing.
+
+The driver object builds on little-endian MIPS and arm64 with W=1 and
+KCFLAGS=-Werror. The MediaTek Ethernet directory also builds with W=1
+under x86 allmodconfig and allyesconfig. The Ethernet binding passes
+dt_binding_check and validates the WE826-T2 DTB from the integration
+tree. A WE826-T2 (MT7620A rev 2 ECO 6) ran v2 with the integrated
+switch and board patches. Both test ports passed IPv4 traffic in both
+directions. GDM1 RX/TX packet and byte counters advanced during 100
+ICMP echo exchanges. The error counters were unchanged. Traffic also
+passed with RX checksumming switched off and back on. A warm restart
+returned to OpenWrt with working RX and TX. The tested tree is at [4].
+
+OpenAI Codex assisted with the driver changes, series preparation and
+validation.
+
+[1] https://patchwork.kernel.org/series/1233007/
+[2] https://patchwork.kernel.org/series/1235858/
+[3] https://patchwork.kernel.org/series/1234587/
+[4] https://github.com/dormancygrace/net-next/commit/3850d9b9eb39d78576e4cd9c40108ea46e53f1f3
+
 ---
- drivers/gpio/gpio-regmap.c  | 34 ++++------------------------------
- include/linux/gpio/regmap.h | 17 -----------------
- 2 files changed, 4 insertions(+), 47 deletions(-)
+Changes in v2:
+- Use maxItems: 1 for MT7620 reset-names. The common list already
+  specifies "fe" in the first position (Conor Dooley).
+- Shorten two comments and wrap the maximum RX length call to address
+  the netdev checkpatch warnings.
+- Link to v1: https://patch.msgid.link/20261208-mt7620-ethernet-rfc-20261208-v1-0-44b4251d6e6d@gmail.com
 
-diff --git a/drivers/gpio/gpio-regmap.c b/drivers/gpio/gpio-regmap.c
-index 241f76ea08e6..062409d4e73c 100644
---- a/drivers/gpio/gpio-regmap.c
-+++ b/drivers/gpio/gpio-regmap.c
-@@ -400,17 +400,17 @@ void gpio_regmap_relres_irq(struct gpio_regmap *gpio, unsigned int offset)
- }
- EXPORT_SYMBOL_GPL(gpio_regmap_relres_irq);
- 
--static int __maybe_unused gpio_regmap_irq_reqres(void *irq_drv_data, irq_hw_number_t hwirq)
-+#ifdef CONFIG_REGMAP_IRQ
-+static int gpio_regmap_irq_reqres(void *irq_drv_data, irq_hw_number_t hwirq)
- {
- 	return gpio_regmap_reqres_irq(irq_drv_data, hwirq);
- }
- 
--static void __maybe_unused gpio_regmap_irq_relres(void *irq_drv_data, irq_hw_number_t hwirq)
-+static void gpio_regmap_irq_relres(void *irq_drv_data, irq_hw_number_t hwirq)
- {
- 	gpio_regmap_relres_irq(irq_drv_data, hwirq);
- }
- 
--#ifdef CONFIG_REGMAP_IRQ
- /**
-  * gpio_regmap_add_irq_chip_nolock() - Add a regmap-irq chip without line locking
-  * @gpio: gpio_regmap device
-@@ -510,7 +510,7 @@ EXPORT_SYMBOL_GPL(gpio_regmap_disable_irq);
-  */
- struct gpio_regmap *gpio_regmap_register(const struct gpio_regmap_config *config)
- {
--	struct irq_domain *irq_domain;
-+	struct irq_domain *irq_domain = NULL;
- 	struct gpio_regmap *gpio;
- 	struct gpio_chip *chip;
- 	int ret;
-@@ -531,14 +531,6 @@ struct gpio_regmap *gpio_regmap_register(const struct gpio_regmap_config *config
- 	if (config->reg_dir_out_base && config->reg_dir_in_base)
- 		return ERR_PTR(-EINVAL);
- 
--	/* there is only one way to provide an IRQ domain */
--	if (config->create_irq_domain && config->irq_domain)
--		return ERR_PTR(-EINVAL);
--#ifdef CONFIG_REGMAP_IRQ
--	if (config->create_irq_domain && config->regmap_irq_chip)
--		return ERR_PTR(-EINVAL);
--#endif
--
- 	gpio = kzalloc_obj(*gpio);
- 	if (!gpio)
- 		return ERR_PTR(-ENOMEM);
-@@ -630,8 +622,6 @@ struct gpio_regmap *gpio_regmap_register(const struct gpio_regmap_config *config
- 	if (ret < 0)
- 		goto err_free_bitmap_output;
- 
--	irq_domain = config->irq_domain;
--
- 	if (config->create_irq_domain) {
- 		irq_domain = config->create_irq_domain(gpio);
- 		ret = PTR_ERR_OR_ZERO(irq_domain);
-@@ -640,22 +630,6 @@ struct gpio_regmap *gpio_regmap_register(const struct gpio_regmap_config *config
- 		gpio->remove_irq_domain = config->remove_irq_domain;
- 	}
- 
--#ifdef CONFIG_REGMAP_IRQ
--	if (config->regmap_irq_chip) {
--		gpio->regmap_irq_line = config->regmap_irq_line;
--		config->regmap_irq_chip->irq_reqres = gpio_regmap_irq_reqres;
--		config->regmap_irq_chip->irq_relres = gpio_regmap_irq_relres;
--		config->regmap_irq_chip->irq_drv_data = gpio;
--		ret = regmap_add_irq_chip_fwnode(dev_fwnode(config->parent), config->regmap,
--						 config->regmap_irq_line, config->regmap_irq_flags,
--						 0, config->regmap_irq_chip, &gpio->irq_chip_data);
--		if (ret)
--			goto err_remove_gpiochip;
--
--		irq_domain = regmap_irq_get_domain(gpio->irq_chip_data);
--	}
--#endif
--
- 	if (irq_domain) {
- 		ret = gpiochip_irqchip_add_domain(chip, irq_domain);
- 		if (ret)
-diff --git a/include/linux/gpio/regmap.h b/include/linux/gpio/regmap.h
-index ff2732f909d9..eff3a6f11479 100644
---- a/include/linux/gpio/regmap.h
-+++ b/include/linux/gpio/regmap.h
-@@ -63,16 +63,11 @@ enum gpio_regmap_operation {
-  * @reg_stride:		(Optional) May be set if the registers (of the
-  *			same type, dat, set, etc) are not consecutive.
-  * @ngpio_per_reg:	(Optional) Number of GPIOs per register
-- * @irq_domain:		(Optional) IRQ domain if the controller is
-- *			interrupt-capable. Cannot be used together with the
-- *			gpio_regmap_*_irq() callbacks. Use @create_irq_domain
-- *			instead.
-  * @create_irq_domain:	(Optional) Callback to create the IRQ domain in the
-  *			controller driver. Called after the gpio_chip is added
-  *			so the gpio_regmap_*_irq() have a valid gpio_regmap
-  *			pointer. Do NOT use any resource managed allocations in
-  *			this callback.
-- *			Mutually exclusive with @irq_domain and @regmap_irq_chip.
-  * @remove_irq_domain:	(Optional) Callback to remove the IRQ domain created in
-  *			the .create_irq_domain() callback. Dispose any IRQ
-  *			mappings, remove the IRQ domain and free any resources.
-@@ -86,11 +81,6 @@ enum gpio_regmap_operation {
-  *			(Optional) Bitmap representing the fixed direction of
-  *			the GPIO lines. Useful when there are GPIO lines with a
-  *			fixed direction mixed together in the same register.
-- * @regmap_irq_chip:	(Optional) Pointer on an regmap_irq_chip structure. If
-- *			set, a regmap-irq device will be created and the IRQ
-- *			domain will be set accordingly.
-- * @regmap_irq_line:	(Optional) The IRQ the device uses to signal interrupts.
-- * @regmap_irq_flags:	(Optional) The IRQF_ flags to use for the interrupt.
-  * @reg_mask_xlate:	(Optional) Translates base address and GPIO
-  *			offset to a register/bitmask pair. If not
-  *			given the default gpio_regmap_simple_xlate()
-@@ -145,18 +135,11 @@ struct gpio_regmap_config {
- 	unsigned int reg_dir_out_base;
- 	int reg_stride;
- 	int ngpio_per_reg;
--	struct irq_domain *irq_domain;
- 	struct irq_domain *(*create_irq_domain)(struct gpio_regmap *gpio);
- 	void (*remove_irq_domain)(struct gpio_regmap *gpio);
- 	unsigned long *fixed_direction_mask;
- 	unsigned long *fixed_direction_output;
- 
--#ifdef CONFIG_REGMAP_IRQ
--	struct regmap_irq_chip *regmap_irq_chip;
--	int regmap_irq_line;
--	unsigned long regmap_irq_flags;
--#endif
--
- 	int (*reg_mask_xlate)(struct gpio_regmap *gpio, enum gpio_regmap_operation,
- 			      unsigned int base, unsigned int offset,
- 			      unsigned int *reg, unsigned int *mask);
--- 
-2.47.3
+---
+Gleb Pesin (3):
+      dt-bindings: net: mediatek,net: add the MT7620 frame engine
+      net: ethernet: mtk_eth_soc: add the MT7620A/N frame engine
+      net: ethernet: mtk_eth_soc: expose the MT7620 CPU GDM1 counters
+
+ .../devicetree/bindings/net/mediatek,net.yaml      |  48 ++-
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c        | 346 ++++++++++++++++++++-
+ drivers/net/ethernet/mediatek/mtk_eth_soc.h        |   8 +
+ 3 files changed, 383 insertions(+), 19 deletions(-)
+---
+base-commit: 16442823c8cff3db0768358c89d0f44bff5f2ea5
+change-id: 20261208-mt7620-ethernet-rfc-20261208-8a8703546e95
+
+Best regards,
+--  
+Gleb Pesin <dormancygrace@gmail.com>
+
 
 
