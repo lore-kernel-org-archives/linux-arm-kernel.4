@@ -2,90 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFBAF606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 17:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B1AF606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 17:00:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BeIRJAd3;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=dPpqCl0B
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WbbOltFH;
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=JA4RXxua
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=MhVNlooqMUbzBb7VDfdcUCsR+2OrjUUfaeoIHcR2E+I=; b=BeIRJAd3VExghG
-	GG5uYKnPb8kALQNpSqsO4lJmUNRlHVwVHBbf0NxON9nKR5Y4Crd1vWBuQul3CYXjtdek7izDWF3sJ
-	zzX3qt/iFjPor66Rh+dXMLFPk4aJGvp9JEW8+P9YLsZ/97HCoof+SnUHxHpZdHSlm2MhzQYqHwg0c
-	w1a7J/485ncEcJkwIWgKzmzyECERkUbJdmEL+IDdWHI4d68x7g9Pu+EQF8tDAPAkcQeu9z1ylV/VN
-	x6C/AzbZgt7JJ692X83dF4m+A3FMagogGWN/tXlLB8d7m6nDWfzZk2axnsvhV9tbtVSJypu+5fY6W
-	npkDGiTlfsRxeM0q70BQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=/7TuF/L8TVjsPODBhM1lJLVkIE0MUzttfjyXEnpCgng=; b=WbbOltFHoafkOLX4/C+key927q
+	kF8E2fPde+slk0haYYd9vMGlr0EobzP2iC0gE+wLvZaIXHF8T6bCX0Cg61A4NsG4jQAUgip9tIbUo
+	ei8BSH76cXVg2GQneYFS7aHFhPO7Z8m9TA93Tz3EVBtqDimqkoR09+d45x/9I97VzKtCxeMfdtjee
+	UHWLXyaV5aIs/qxkE1wNRrOIQLzdfYqngisLEYkGAQckXPerCQIZ/cxcF8V62RO0rgv5wBWfWdNd4
+	oO4rpNSMZdDMe4MhcoE5lXuf+DUxYjd8C2Wxjy2a1ytQ5kEaBQc272pb6J3vCEuGBsPcnQzsSp3PJ
+	SyYosbSw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbL1M-0000000CmGq-2D0J;
-	Wed, 09 Dec 2026 17:00:00 +0000
-Received: from perceval.ideasonboard.com ([213.167.242.64])
+	id 1xbL1p-0000000CmYT-1IXe;
+	Wed, 09 Dec 2026 17:00:29 +0000
+Received: from mail-ej1-x62b.google.com ([2a00:1450:4864:20::62b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbL1A-0000000CmBn-0gvG
+	id 1xbL1k-0000000CmVK-3b6f
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 16:59:50 +0000
-Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 667E615CD;
-	Wed,  9 Dec 2026 17:48:17 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796834898;
-	bh=ugHAFTdHDu1KwXvGnpIgaS4OJeawKyGYhb3ye+u03BA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=dPpqCl0Bs/yLec4bnRYldCQmsONMh2lGldzSkI8GrNMVjDSDTpgqXFCDCqSVukDcn
-	 nbps9rJsw6DIZJ/rw/JvYR5LwqidkKvTd+f70aE1cjljCRFmjaf6OseRoG+r+jL6eb
-	 CA71SZYT47qjxB9EB9vudkU5OOrc8BzmGhIFmeiQ=
-From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Wed, 09 Dec 2026 18:50:27 +0200
-Subject: [PATCH v6 04/12] drm/tidss: oldi: Use
- of_drm_get_bridge_by_endpoint()
+	Wed, 09 Dec 2026 17:00:27 +0000
+Received: by mail-ej1-x62b.google.com with SMTP id a640c23a62f3a-c55abbe80d3so6604266b.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 09:00:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1796835622; x=1797440422; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/7TuF/L8TVjsPODBhM1lJLVkIE0MUzttfjyXEnpCgng=;
+        b=JA4RXxua8AKsyT/OMVYokPteebP5hW7FMSxOfvowcMl9grOQYLmEKHMEjY1H//0EWf
+         tc0caVV4eudTqi6yuhh/Io89juaxE7vxdoMVbCHmwdvYG/yANqKeTlB7G4NaN8M/jBz7
+         SKwKjE9aRcg3Ut9VPI59ucHNoKkNMSCUVa50c=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796835622; x=1797440422;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/7TuF/L8TVjsPODBhM1lJLVkIE0MUzttfjyXEnpCgng=;
+        b=LntXqWCw39N46T7PIAw87wIQE9ZTUF3I8HJDiuiB3DZc1Aml4nzFtY9wfdK9T0yZuY
+         Wv4MmKx0rvYFm8q5scWGP8ZYwja+2k0FOPz0ZyAzH5QKXb/xWwb8WH30/577wGMSwj09
+         QULwwn1dvHa2kJhIjEa7khKyHrA/fRd/0fKaEgyiZNv2n755pjHt8v/p17uguzw8t5L5
+         7BRzdAFWSnBlvV9t1gvr1a+QvsuhkVlSrTiY9Y1m/WWfqdmCXvXNIfzGucO6ssht1L+C
+         uCx992DAxAVUoqMGNf4QxmnQaEFQxqaB7bS0bTotkeYjIor4O17nAMeegCQ2iQkVu5zZ
+         TO4w==
+X-Forwarded-Encrypted: i=1; AL+hErG1XS1aa17HnjbbPYaMXSCpgsjnTCYDdRhMXywx1UMFtLMpRNmAojujnVfPZ9cmWdCstNbNdmIbpBexaS916Vz5@lists.infradead.org
+X-Gm-Message-State: AB4q+uHmVM3Y5yy/MFWoUWSBr1HAYrh9GpE8tGMGPbg70LPZgdxHADNI
+	nRDoiV6ySjbkfq0IL/cYd4Ns2u7HXqCyCR+vcDCIegZfhxjKFyZyZdcMKnVoreGWc+8GKFZiBeY
+	KxLFx/QA=
+X-Gm-Gg: AZFdTZdpKeQlOc0XOKQ/E44ndZIv4YGPZMPr2cLAuMTZvluWrnBqALTtpSmPXT6Erx4
+	cUtVWOYv+IOEw38dA1v4fV47Ujk40LwtXc/QRqTRvkCiCCzgifem1d3VPrmBSTXlT9J5IQLGJbj
+	VsG/Lh3B2i7Sjm7m+3RFxSD+zkUcsTiydnXugsCqL5AD9q8PKQtqHRbUFi4KAe2qNg/Fc+Gr1mn
+	5OKQsn5uHYPBgcjSTxHLt7/N+2rnHixTlGyBB1w2jQCV69vFsbORqPjM9UGF401tEzjF5rBBfnK
+	fbADqToFbCQwldLzvwvOVryLb/fgVufRqSGvG7MNleEUlnK9UdGJfK3EJon2s6DKe59Q7FdXDau
+	of+GTcipL86Np2qR/4bJE+5IZjL87ZN7N9SwuSD14krFBRWwTvtP6EYazU/wXuSiiLjox+nItd6
+	0CbEJ1JMTTEcdy3dY0/PYpAi+ncFIMXPyx5oehRcrpl1iGv3sgArng6r+bPsXvv7FBDik2tQlu8
+	Zum4kaoB11PGB9RLtFRcPGQInmqqU2xnNmV3waghizZdOOsjSLSQWnz6qCGKvYJsuWOf3NghiDg
+	Uv+jo4QQ6g16AzOmyDP9HudUAOJbNS1my6SBzMFG0j9N1yUibrySv3cLyp/FggNaQd3S/LHmbY5
+	hUHk=
+X-Received: by 2002:a17:906:ae92:b0:c55:8df1:4045 with SMTP id a640c23a62f3a-c55965f0795mr204158366b.39.1796835622058;
+        Wed, 09 Dec 2026 09:00:22 -0800 (PST)
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com. [209.85.218.48])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bf8e33sm97840166b.44.2026.12.09.09.00.21
+        for <linux-arm-kernel@lists.infradead.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 09:00:21 -0800 (PST)
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c521de65d01so177751966b.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 09:00:21 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGxhYFuoxAJPZraV4jULoHY8+Sm19kp7+y/2Kh0pmWC7U7XX8TsJfbsdZp0lbkiKWuw1PBgcNvphe0XJB/G49KA@lists.infradead.org
+X-Received: by 2002:a17:907:7f88:b0:c55:8f9e:ad15 with SMTP id
+ a640c23a62f3a-c5596609b62mr264859566b.43.1796835620974; Wed, 09 Dec 2026
+ 09:00:20 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-beagley-ai-display-v6-4-191e4892223a@ideasonboard.com>
-References: <20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com>
-In-Reply-To: <20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Aradhya Bhatia <aradhya.bhatia@linux.dev>, Nishanth Menon <nm@ti.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, Swamil Jain <s-jain1@ti.com>, 
- Devarsh Thakkar <devarsht@ti.com>, 
- Louis Chauvet <louis.chauvet@bootlin.com>, Jyri Sarha <jyri.sarha@iki.fi>, 
- Jayesh Choudhary <j-choudhary@ti.com>, Aradhya Bhatia <a-bhatia1@ti.com>, 
- Tero Kristo <kristo@kernel.org>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
- Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2276;
- i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=ugHAFTdHDu1KwXvGnpIgaS4OJeawKyGYhb3ye+u03BA=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrGYbs/hSxe2eoHu7E1qyZTNwmaCkGLzUqVORce
- t9Bf24rwWyJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCaxmG7AAKCRD6PaqMvJYe
- 9Y1YD/43uVZzqVZnMHfosYGvJB8s7cU4+fqmBC1Ge9aPMUWv+fk/Wuxi6+7C0nybj/81CY1KvHE
- wbchPjumOnc9r2ioXNQiM49+ZDNeYehu1BP9pfVVBhKcnrlnbXEH0x7tbCf/n928GTbrBB017xd
- VPVfW8+KFfBSAIe0pfwT2jtiimN0uyRYNJ6L1z8ZB4QbVpPa0mJ18URHLL0ahP7uvKvd8rD9GZn
- QAHudKYz7a12W1jV+kX7UCHe/zYBrdUyGsddmUyn7NINloJYmkq4v2xxr+b/Bi1XMPNAPVUZel/
- ASmP10cjb0Tc2++In0EHNo0EUfGM/pCri1aua/K9oTT/FP6CGg4FDlCegXl5gkBjSjkMjWGu/mn
- JU+uxarnN4vXbo2FSOI5F/5Hentx5BGpJYnVPJyz537Bik+AlMCVV9aZcSSQEsqNXjKuNBOTS00
- U5f/FuUgGt/GGkNj1srUx9sagxf9YL/Iqt/xYBnJqJAEA/3K7qrHYjno5W/YfDgZJSH9W9mTXJZ
- Zxzr+MknmJttikjKwLHnpXfhrMuaofHP9LZnHDa47DeLyFIZ9R4A/8ByI0GRDrMSkjMq4Zaa1Ci
- gzPADhduiw69kGlGO3xPbcPRF1Lv1U+jwofUVYJ7nONjwSs4kVNQLCpGaeyTZhzNCzMPZgIJn11
- agW3iqlfhAd101Q==
-X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
- fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
+References: <20261209092740.1055831-1-fuad.tabba@linux.dev>
+In-Reply-To: <20261209092740.1055831-1-fuad.tabba@linux.dev>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Wed, 9 Dec 2026 09:00:04 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wgcro99UyPOiYs3dkjUW_iuUm51o3=-9pc=131dBDojQQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rIHWaaVfqSu4C1Ts1uoHOT70aH7ooEd1zQXHAwJD_5-ELoge1EBx7v2BU
+Message-ID: <CAHk-=wgcro99UyPOiYs3dkjUW_iuUm51o3=-9pc=131dBDojQQ@mail.gmail.com>
+Subject: Re: [PATCH] arm64: barrier: Hide the ternary nospec helpers from the
+ compat vDSO
+To: Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Nathan Chancellor <nathan@kernel.org>, 
+	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, linux-arm-kernel@lists.infradead.org, 
+	llvm@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Fuad Tabba <tabba@google.com>
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_085948_385341_3DC97E84 
-X-CRM114-Status: GOOD (  12.55  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261209_090025_210065_376CE992 
+X-CRM114-Status: GOOD (  16.38  )
+X-Spam-Score: -2.0 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -96,80 +112,53 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-devm_drm_of_get_bridge() is deprecated in favor of
-of_drm_get_bridge_by_endpoint().
+On Wed, 9 Dec 2026 at 01:27, Fuad Tabba <fuad.tabba@linux.dev> wrote:
+>
+> Commit 41503c80bfc1 ("arm64/nospec: implement __ternary_nospec() and
+> __ternary_nospec_eq()") added two inline asm helpers to asm/barrier.h
+> that take operands with the "rZ" constraint. The compat vDSO includes
+> that header and is built as AArch32 code, for which clang rejects the
+> constraint:
 
-Use of_drm_get_bridge_by_endpoint() and store the next bridge in the
-bridge->next_bridge field instead of OLDI's own tidss_oldi->next_bridge.
-The DRM core puts the bridge->next_bridge reference automatically at
-remove time.
+Oh, interesting. I just copied the array_index_mask_nospec() case, but
+obviously with the zero register case.
 
-Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
----
- drivers/gpu/drm/tidss/tidss_oldi.c | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+It built fine for me, but I guess I don't do the compat-vdso. Neither
+of my builds do (I have both a 'allmodconfig' build and my actual
+config that I boot).
 
-diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/tidss_oldi.c
-index 2952774f30ba..f5af745d5de8 100644
---- a/drivers/gpu/drm/tidss/tidss_oldi.c
-+++ b/drivers/gpu/drm/tidss/tidss_oldi.c
-@@ -25,7 +25,6 @@ struct tidss_oldi {
- 	struct device		*dev;
- 
- 	struct drm_bridge	bridge;
--	struct drm_bridge	*next_bridge;
- 
- 	enum tidss_oldi_link_type link_type;
- 	const struct oldi_bus_format *bus_format;
-@@ -71,7 +70,7 @@ static int tidss_oldi_bridge_attach(struct drm_bridge *bridge,
- 		return -EINVAL;
- 	}
- 
--	return drm_bridge_attach(encoder, oldi->next_bridge, bridge, flags);
-+	return drm_bridge_attach(encoder, bridge->next_bridge, bridge, flags);
- }
- 
- static int
-@@ -544,8 +543,7 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
- 	 * let's continue getting the OLDI sinks ahead and other OLDI
- 	 * properties.
- 	 */
--	bridge = devm_drm_of_get_bridge(tidss->dev, oldi_tx,
--					OLDI_OUTPUT_PORT, 0);
-+	bridge = of_drm_get_bridge_by_endpoint(oldi_tx, OLDI_OUTPUT_PORT, 0);
- 	if (IS_ERR(bridge)) {
- 		/*
- 		 * Either there was no OLDI sink in the devicetree, or
-@@ -563,16 +561,16 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
- 	oldi = devm_drm_bridge_alloc(tidss->dev, struct tidss_oldi, bridge,
- 				     &tidss_oldi_bridge_funcs);
- 	if (IS_ERR(oldi)) {
--		ret = PTR_ERR(oldi);
--		return ret;
-+		drm_bridge_put(bridge);
-+		return PTR_ERR(oldi);
- 	}
- 
-+	oldi->bridge.next_bridge = bridge;
- 	oldi->parent_vp = parent_vp;
- 	oldi->oldi_instance = oldi_instance;
- 	oldi->companion_instance = companion_instance;
- 	oldi->link_type = link_type;
- 	oldi->dev = tidss->dev;
--	oldi->next_bridge = bridge;
- 
- 	/*
- 	 * Only the primary OLDI needs to reference the io-ctrl system
+However, I do dislike your patch - because if we need to add guards
+for arm32 code generation, I think those guards should be around *all*
+the arm64-specific stuff.
 
--- 
-2.53.0
+Yeah, the compiler obviously didn't look insitr the strings, but that
+preexisting array_index_mask_nospec() doesn't work on arm32 either -
+that
 
+   sbc     %0, xzr, xzr
+
+is afaik very arm64-specific too. It's just that the compiler didn't
+look inside *that* string the way it looked into the constraint
+string.
+
+So I get the feeling that pretty much *everything* in that header
+should be protected by that
+
+  #ifdef __aarch64__
+
+Or maybe this should all be written as macros? I do note that almost
+everything else in that file is macros, but the new __ternary_nospec
+stuff copied the array_index_mask_nospec() case which isn't...
+
+IOW, I'd like this to be a bit more consistent and logical - because
+the bug happened simply due to copying existing practice.
+
+          Linus
 
