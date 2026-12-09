@@ -2,51 +2,51 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41673606A33B
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 16:51:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8277606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 16:51:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eCgQ+8N6;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=N1MvU4br
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E43PYZnI;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Hw561/AI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=yxTjBVB/cNFrDtK8tr71cjrKiv9669xkLGlxM9WAsik=; b=eCgQ+8N6eYM9hq
-	i3foI7kV7qIaVQuDA0idLkBMAT1PyFrrAkRX3TOsFvA9/qDqpSPC4k+c2r2W5NBOqShPoWKSy8uMy
-	k6IKuBmKm6Y/mDGKpdBiMz9Gi10x2ONkro7Q74wgfRvjLoglSoYcqvTzNV9XsPtgRs2wHqOmjFAxo
-	ZmtddI97HcSjbnqUhjhP4pkavSzmpoQsSCWSaPByjJB4VqOb9lwcduPKDZATjOc1JDF1u7SXqPLcj
-	rPiyez26KQp/UjspAF5ISI7ZB1iUS1A/NS+Qb252yOHk5ZN11rZu/1JdklO9w/duqR80SBeb2+s98
-	hlyQe+ysnO+iZXhmoGvw==;
+	List-Owner; bh=oOFXPyccFTn4LRshlTanY9g4oa6dooLjJAXagQ8sT34=; b=E43PYZnItbZZEg
+	gDajUrbYhn6OaCE10BRkwWT5PIs3px9Rh7PXMwuCT8E+7Ao2KHg1JImJqL4NW65upmsvgupPA+0DS
+	sUmTf30INqO1+XlJKE6GvaO3EIlKX81BpO+KYj4drQcMGP1pnyzSYPq2hG90iOxcWAG/yeJ7r2bY5
+	eLjJtqNE3ndmTV5KWjlVzbl5Yp9RlJQj8bWz5CdL66/oehMATptHqYt+Fp5gB7LVscofyG1oUnXJJ
+	3u0Gw22L4eFG5np9hxNxR0nlp5r1NYZCv4NHazAmdxU2r1XtrTGem7BsR9Gsl35mcPC+XM05hX+oq
+	0szb+UuL4VsI8pYQVl9Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKt1-0000000Cjjs-1WCz;
-	Wed, 09 Dec 2026 16:51:23 +0000
+	id 1xbKt0-0000000Cjhh-0nuG;
+	Wed, 09 Dec 2026 16:51:22 +0000
 Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKss-0000000CjbF-3eV8
+	id 1xbKsn-0000000CjXE-20QB
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 16:51:18 +0000
+	Wed, 09 Dec 2026 16:51:15 +0000
 Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 4376926CF;
-	Wed,  9 Dec 2026 17:48:28 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id D44D7226F;
+	Wed,  9 Dec 2026 17:48:22 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796834909;
-	bh=iPoy43r92+yKL6cCzrX3J8bEPEbxAQAR4do/5iIo1OQ=;
+	s=mail; t=1796834904;
+	bh=QMqljy6P5wALgTPsOKRLqwwQbIq7Wky/jjzXmYROhAM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=N1MvU4brEfWNLLbUVostCJYFV/rmP/g4onUeHp+Ird1AMsBumTBFRCIquBMLIQsUY
-	 856tc1NguvayRpOAJBJxQlnGLABuiuR29xo5B0lTSrBgPc6s9rY6GYGpBhsdK5zeza
-	 TOdqlg4+VfbfLUj2CxMGojsqvXysnrl4bkNwdTlE=
+	b=Hw561/AIJTYZw4qMbbBwWDlajn213m4qV/JHmrpy4yK+LmC6siLJ8oN4YKYiNZtkk
+	 IvSbSEq5fLfPZgMvLYWL9fd2umSYY/54sDKMfT/LTSGI80KD3ZPhA2WxGX74WQkTgs
+	 JhSJ1Wd3dxpu5y3lv5vURuGTM5BINY9sAaXhTDXg=
 From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Wed, 09 Dec 2026 18:50:35 +0200
-Subject: [PATCH v6 12/12] arm64: dts: ti: beagley-ai: Enable HDMI display
- and audio
+Date: Wed, 09 Dec 2026 18:50:31 +0200
+Subject: [PATCH v6 08/12] drm/tidss: oldi: Convert the OLDI TXes to
+ auxiliary devices
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-beagley-ai-display-v6-12-191e4892223a@ideasonboard.com>
+Message-Id: <20261209-beagley-ai-display-v6-8-191e4892223a@ideasonboard.com>
 References: <20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com>
 In-Reply-To: <20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -63,29 +63,28 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
- Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>, 
- Andrew Davis <afd@ti.com>
+ Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7374;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=17206;
  i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=7T9Qar7z12TYVIW+i7NhbflgiRa+7pb1oV7xWJMXPM4=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrGYbv/pAlo6HcnncV7AosgMYTBKYSzDcQyjFMJ
- VFa9VmNRRCJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCaxmG7wAKCRD6PaqMvJYe
- 9R4lD/0c+Om9PO1MPhYqRi4B8cqy0Gmsw+yVZ6oqg3mBm5ZECoB4vWKADiWHA/QdK/Q/THpTgol
- ygugIWT8fzpLiPz0W8crS5q4hfyORnKEPrZj03YB1YnCylxQg8Slgqr/mjHddw6w48g9Kar7/nH
- +HBa2YRFMTIWiwVP9qJ00md0y6Is4ANUmLHDCuuv594iBTc1OUC+MajdmSZWexRs8QOejOXLu5c
- CNWPVKN5s4Tr5cc4MCajBZ4vXvg6XN5JNJW9PLYGCQh7TYh27vsr89yypr9CHGR6W4LDq9RwJFq
- fDn0lpkbMUWpWoZ19KNHdmjljMMoMyEcbnleqAjfmWi/rBMqtiqVSGJCJ11vKeMsIPKBEbGRRs8
- FjINFk4IZm41MQu94pr53J0ENqxYb4KE8dIh1N71Al3RN9cGNQ5/EMZt/WDWlRHJ4JYS6IbkD2c
- OfUS9Pi6WXz3orJpiugeOkDqg/eMSy/V2aCntzovnbpF+K9bMj8a67vKxQgtD1LClzmBdN48QOP
- R6YJix2HKAtHn5mqOeIlXMKvz1N8t812Rm4amhvoFXRswzvF3JzMjzD5yjpToFK9qoJ1q6icMlg
- wdWlNhPmaoEzHHwFCAsLi/1YwmiUy6jDxjVbt2x/ODRbQkv4M6qIuy+4NuAk8xucWpCyxdveA8W
- AWI0wFWSvbW/MKg==
+ bh=QMqljy6P5wALgTPsOKRLqwwQbIq7Wky/jjzXmYROhAM=;
+ b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrGYbt6m9+N+bTp2DR/E2f5AxqJxRmNNAC5AfXE
+ ambfwWaY/iJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCaxmG7QAKCRD6PaqMvJYe
+ 9df9D/0cZ5osz3Ypi56xkDtus3pv4FCMvyiHxHCh7Gmhf1OdiQOsCO3kZYE1ITjf9N/3eLWTmrp
+ DSZ4V5WHhvP2WOXs4QTJHDsohvCjlpajpqQpT6hRGuNStk/3scI/idAlutWtTLJjpIZBzXebkqi
+ cHvMLuRmj3bTnsXypM/XWBFP1NC31xEYKm8RYLAdC4tx+uJ6qvHjTh49RH6hH6AZTR+c3r2xfUq
+ aelM3yNXvRi2Mgp/A8o8B06ZhRIn4T9W8tQ38x1LZGuAi+57r04i0bW2bTc1rmoRdcSejfPPePD
+ 4VagGHp6lHhuC4QOaalAE0yg8ZoQkrrvzm3lemP0VCYPMD8EPZ2a2mBYAil6JStbGg8fbZ0K53I
+ ehm4JCqNK7a9hpuMdz58zhGcla70CcBpcF0mygZS7LMdGPKMq0ly6q+qDN3ELk6wzPh8VALwXKR
+ ilfu5/1vAAvaFKwCZ9dJpV7UBaPS23j7C8iL8O2dECLombOIQtq5HsPp2MIx/0D4jnC8xCBsDk+
+ kClZ8rvOBwdTbiC8H4Z06OrZaedbF/rmHl9a5eDOpbS3/FsI4ip/t4n6yyvRRh56noa22QVufoa
+ ILgBzoklLn7AZdbgB9TivNH4CWTjSp9viC4hBY2dW+4GUuiwKYRzuIzVF+U6rGorJRu05Vs+KKc
+ G2u35ZQt0vrKzAA==
 X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
  fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_085115_188315_DA723368 
-X-CRM114-Status: GOOD (  11.99  )
+X-CRM114-CacheID: sfid-20261209_085110_059994_718D0AA7 
+X-CRM114-Status: GOOD (  33.31  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -105,245 +104,597 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Andrew Davis <afd@ti.com>
+The OLDI TXes are described in child nodes of the DSS node, and tidss
+creates the DRM bridges from those nodes in its probe. There is no
+device for an OLDI TX. On the newer TI SoCs like AM62P and J722S, each
+OLDI TX has a power domain of its own in its node, and the driver core
+supports attaching a power domain only to a device. So we need something
+more to support OLDI TX on those SoCs.
 
-Enable HDMI support for BeagleY-AI platform. The display controller used is
-TIDSS and the HDMI bridge used is IT66122.
+Create an auxiliary device for each OLDI TX, with the DSS as the parent
+device. This provides the OLDI driver access to the power domains, but
+also to device links, lifetimes (devm_*), oldi dev based debug prints,
+etc.
 
-Based on DT by: Robert Nelson <robertcnelson@gmail.com>
+However, creating devices dynamically from tidss has a challenge. The
+tidss cannot set up the KMS pipeline before the OLDI bridges exist, so
+OLDI bridges have to be available before tidss can bring up the
+pipeline. And if the pipeline setup causes an -EPROBE_DEFER (e.g. a HDMI
+bridge is still missing), the tidss removes the child devices it
+created, and each successful child probe triggers a new round of
+deferred probing, so the DSS probe can loop forever.
 
-Signed-off-by: Andrew Davis <afd@ti.com>
-Signed-off-by: Swamil Jain <s-jain1@ti.com>
-[tomi.valkeinen: cosmetic fixes]
+To solve this, use the component framework:
+
+- The DSS probe adds the DSS as the component master, and then creates
+  the OLDI devices.
+- Each OLDI device adds itself as a component at the end of its
+  probe.
+- The master bind sets up the DSS. It runs from the probe of the last
+  OLDI TX device, so an -EPROBE_DEFER from the bind defers the probe of
+  that OLDI TX device, not the DSS probe.
+
+In other words, a missing panel will cause OLDI probe to be retried,
+instead of tidss probe to be retried.
+
 Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 ---
- arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts | 180 +++++++++++++++++++++++++
- 1 file changed, 180 insertions(+)
+ drivers/gpu/drm/tidss/Kconfig      |   1 +
+ drivers/gpu/drm/tidss/tidss_drv.c  | 128 ++++++++++++++++++++---
+ drivers/gpu/drm/tidss/tidss_drv.h  |   4 +-
+ drivers/gpu/drm/tidss/tidss_oldi.c | 201 +++++++++++++++++++++++++++++++------
+ drivers/gpu/drm/tidss/tidss_oldi.h |  11 +-
+ 5 files changed, 297 insertions(+), 48 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts b/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
-index 8b4b3b80a29d..be3f5349345f 100644
---- a/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
-+++ b/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
-@@ -159,6 +159,34 @@ dsi_csi_mux: mux-controller {
- 		/* state = SEL + 2*OE : 0 = DSI0, 1 = CSI1, 2,3 = off */
- 		idle-state = <2>;
- 	};
+diff --git a/drivers/gpu/drm/tidss/Kconfig b/drivers/gpu/drm/tidss/Kconfig
+index 52a64fa1ad5d..354a6785a480 100644
+--- a/drivers/gpu/drm/tidss/Kconfig
++++ b/drivers/gpu/drm/tidss/Kconfig
+@@ -2,6 +2,7 @@ config DRM_TIDSS
+ 	tristate "DRM Support for TI Keystone"
+ 	depends on DRM && OF
+ 	depends on ARM || ARM64 || COMPILE_TEST
++	select AUXILIARY_BUS
+ 	select DRM_CLIENT_SELECTION
+ 	select DRM_KMS_HELPER
+ 	select DRM_DISPLAY_HELPER
+diff --git a/drivers/gpu/drm/tidss/tidss_drv.c b/drivers/gpu/drm/tidss/tidss_drv.c
+index 60592efe5407..01e9ed91e0f7 100644
+--- a/drivers/gpu/drm/tidss/tidss_drv.c
++++ b/drivers/gpu/drm/tidss/tidss_drv.c
+@@ -4,6 +4,7 @@
+  * Author: Tomi Valkeinen <tomi.valkeinen@ti.com>
+  */
+ 
++#include <linux/component.h>
+ #include <linux/console.h>
+ #include <linux/of.h>
+ #include <linux/module.h>
+@@ -66,6 +67,10 @@ static int __maybe_unused tidss_suspend(struct device *dev)
+ {
+ 	struct tidss_device *tidss = dev_get_drvdata(dev);
+ 
++	/* NULL if the component master is not bound */
++	if (!tidss)
++		return 0;
 +
-+	hdmi0: connector-hdmi {
-+		compatible = "hdmi-connector";
-+		label = "hdmi";
-+		type = "d";
-+		port {
-+			hdmi_connector_in: endpoint {
-+				remote-endpoint = <&it66122_out>;
-+			};
-+		};
-+	};
+ 	return drm_mode_config_helper_suspend(&tidss->ddev);
+ }
+ 
+@@ -73,6 +78,9 @@ static int __maybe_unused tidss_resume(struct device *dev)
+ {
+ 	struct tidss_device *tidss = dev_get_drvdata(dev);
+ 
++	if (!tidss)
++		return 0;
 +
-+	sound0: sound {
-+		compatible = "simple-audio-card";
-+		simple-audio-card,name = "it66122 HDMI";
-+		simple-audio-card,format = "i2s";
-+		simple-audio-card,bitclock-master = <&hdmi_dailink_master>;
-+		simple-audio-card,frame-master = <&hdmi_dailink_master>;
-+
-+		hdmi_dailink_master: simple-audio-card,cpu {
-+			sound-dai = <&mcasp1>;
-+			system-clock-direction-out;
-+		};
-+
-+		simple-audio-card,codec {
-+			sound-dai = <&it66122>;
-+		};
-+	};
+ 	return drm_mode_config_helper_resume(&tidss->ddev);
+ }
+ 
+@@ -102,15 +110,15 @@ static const struct drm_driver tidss_driver = {
+ 	.minor			= 0,
  };
  
- &main_pmx0 {
-@@ -205,6 +233,13 @@ J722S_IOPAD(0x0240, PIN_INPUT, 7) /* (B24) MMC1_SDCD.GPIO1_48 */
- 		bootph-all;
- 	};
+-static int tidss_probe(struct platform_device *pdev)
++static int tidss_bind(struct device *dev, bool has_oldi_components)
+ {
+-	struct device *dev = &pdev->dev;
++	struct platform_device *pdev = to_platform_device(dev);
+ 	struct tidss_device *tidss;
+ 	struct drm_device *ddev;
+ 	int ret;
+ 	int irq;
  
-+	main_i2c1_pins_default: main-i2c1-default-pins {
-+		pinctrl-single,pins = <
-+			J722S_IOPAD(0x01e8, PIN_INPUT_PULLUP, 0) /* (C24) I2C1_SCL */
-+			J722S_IOPAD(0x01ec, PIN_INPUT_PULLUP, 0) /* (A22) I2C1_SDA */
-+		>;
-+	};
-+
- 	mdio_pins_default: mdio-default-pins {
- 		pinctrl-single,pins = <
- 			J722S_IOPAD(0x0160, PIN_OUTPUT, 0) /* (AC24) MDIO0_MDC */
-@@ -254,6 +289,47 @@ vdd_3v3_sd_pins_default: vdd-3v3-sd-default-pins {
- 			J722S_IOPAD(0x0254, PIN_OUTPUT, 7) /* (E25) USB0_DRVVBUS.GPIO1_50 */
- 		>;
- 	};
-+
-+	dss1_pins_default: dss1-default-pins {
-+		pinctrl-single,pins = <
-+			J722S_IOPAD(0x0100, PIN_OUTPUT, 0) /* (AB23) VOUT0_VSYNC */
-+			J722S_IOPAD(0x00f8, PIN_OUTPUT, 0) /* (AB24) VOUT0_HSYNC */
-+			J722S_IOPAD(0x0104, PIN_OUTPUT, 0) /* (AC26) VOUT0_PCLK */
-+			J722S_IOPAD(0x00fc, PIN_OUTPUT, 0) /* (AC27) VOUT0_DE */
-+			J722S_IOPAD(0x00b8, PIN_OUTPUT, 0) /* (W27) VOUT0_DATA0 */
-+			J722S_IOPAD(0x00bc, PIN_OUTPUT, 0) /* (W25) VOUT0_DATA1 */
-+			J722S_IOPAD(0x00c0, PIN_OUTPUT, 0) /* (W24) VOUT0_DATA2 */
-+			J722S_IOPAD(0x00c4, PIN_OUTPUT, 0) /* (W23) VOUT0_DATA3 */
-+			J722S_IOPAD(0x00c8, PIN_OUTPUT, 0) /* (W22) VOUT0_DATA4 */
-+			J722S_IOPAD(0x00cc, PIN_OUTPUT, 0) /* (W21) VOUT0_DATA5 */
-+			J722S_IOPAD(0x00d0, PIN_OUTPUT, 0) /* (Y26) VOUT0_DATA6 */
-+			J722S_IOPAD(0x00d4, PIN_OUTPUT, 0) /* (Y27) VOUT0_DATA7 */
-+			J722S_IOPAD(0x00d8, PIN_OUTPUT, 0) /* (AA24) VOUT0_DATA8 */
-+			J722S_IOPAD(0x00dc, PIN_OUTPUT, 0) /* (AA27) VOUT0_DATA9 */
-+			J722S_IOPAD(0x00e0, PIN_OUTPUT, 0) /* (AA25) VOUT0_DATA10 */
-+			J722S_IOPAD(0x00e4, PIN_OUTPUT, 0) /* (AB25) VOUT0_DATA11 */
-+			J722S_IOPAD(0x00e8, PIN_OUTPUT, 0) /* (AA23) VOUT0_DATA12 */
-+			J722S_IOPAD(0x00ec, PIN_OUTPUT, 0) /* (AA22) VOUT0_DATA13 */
-+			J722S_IOPAD(0x00f0, PIN_OUTPUT, 0) /* (AB26) VOUT0_DATA14 */
-+			J722S_IOPAD(0x00f4, PIN_OUTPUT, 0) /* (AB27) VOUT0_DATA15 */
-+			J722S_IOPAD(0x005c, PIN_OUTPUT, 1) /* (AC25) GPMC0_AD8.VOUT0_DATA16 */
-+			J722S_IOPAD(0x0060, PIN_OUTPUT, 1) /* (U26) GPMC0_AD9.VOUT0_DATA17 */
-+			J722S_IOPAD(0x0064, PIN_OUTPUT, 1) /* (V27) GPMC0_AD10.VOUT0_DATA18 */
-+			J722S_IOPAD(0x0068, PIN_OUTPUT, 1) /* (V25) GPMC0_AD11.VOUT0_DATA19 */
-+			J722S_IOPAD(0x006c, PIN_OUTPUT, 1) /* (V26) GPMC0_AD12.VOUT0_DATA20 */
-+			J722S_IOPAD(0x0070, PIN_OUTPUT, 1) /* (V24) GPMC0_AD13.VOUT0_DATA21 */
-+			J722S_IOPAD(0x0074, PIN_OUTPUT, 1) /* (V22) GPMC0_AD14.VOUT0_DATA22 */
-+			J722S_IOPAD(0x0078, PIN_OUTPUT, 1) /* (V23) GPMC0_AD15.VOUT0_DATA23 */
-+		>;
-+	};
-+
-+	main_mcasp1_pins_default: main-mcasp1-default-pins {
-+		pinctrl-single,pins = <
-+			J722S_IOPAD(0x0090, PIN_INPUT, 2) /* (P27) GPMC0_BE0n_CLE.MCASP1_ACLKX */
-+			J722S_IOPAD(0x0098, PIN_INPUT, 2) /* (V21) GPMC0_WAIT0.MCASP1_AFSX */
-+			J722S_IOPAD(0x008c, PIN_OUTPUT, 2) /* (N23) GPMC0_WEn.MCASP1_AXR0 */
-+		>;
-+	};
- };
+-	tidss = devm_drm_dev_alloc(&pdev->dev, &tidss_driver,
++	tidss = devm_drm_dev_alloc(dev, &tidss_driver,
+ 				   struct tidss_device, ddev);
+ 	if (IS_ERR(tidss))
+ 		return PTR_ERR(tidss);
+@@ -119,6 +127,7 @@ static int tidss_probe(struct platform_device *pdev)
  
- &cpsw3g {
-@@ -334,6 +410,13 @@ J722S_MCU_IOPAD(0x050, PIN_INPUT_PULLUP, 0)	/* (C6) WKUP_I2C1_SDA */
- 		>;
- 		bootph-all;
- 	};
-+
-+	hdmi_gpio_pins_default: hdmi-gpio-default-pins {
-+		pinctrl-single,pins = <
-+			J722S_MCU_IOPAD(0x0038, PIN_INPUT_PULLUP | PIN_DEBOUNCE_CONF6, 7) /* (D8) MCU_MCAN0_RX.MCU_GPIO0_14 HDMI_INTn */
-+			J722S_MCU_IOPAD(0x0034, PIN_OUTPUT_PULLUP, 7) /* (B2) MCU_MCAN0_TX.MCU_GPIO0_13 HDMI_RSTn */
-+		>;
-+	};
- };
+ 	tidss->dev = dev;
+ 	tidss->feat = of_device_get_match_data(dev);
++	tidss->has_oldi_components = has_oldi_components;
  
- &wkup_uart0 {
-@@ -435,6 +518,54 @@ rtc: rtc@68 {
- 	};
- };
+ 	platform_set_drvdata(pdev, tidss);
  
-+&main_i2c1 {
-+	status = "okay";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&main_i2c1_pins_default>;
-+	clock-frequency = <400000>;
+@@ -127,12 +136,14 @@ static int tidss_probe(struct platform_device *pdev)
+ 	ret = dispc_init(tidss);
+ 	if (ret) {
+ 		dev_err(dev, "failed to initialize dispc: %d\n", ret);
+-		return ret;
++		goto err_clear_drvdata;
+ 	}
+ 
+-	ret = tidss_oldi_init(tidss);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "failed to init OLDI\n");
++	if (has_oldi_components) {
++		ret = component_bind_all(dev, tidss);
++		if (ret)
++			goto err_clear_drvdata;
++	}
+ 
+ 	pm_runtime_enable(dev);
+ 
+@@ -202,15 +213,18 @@ static int tidss_probe(struct platform_device *pdev)
+ 	pm_runtime_dont_use_autosuspend(dev);
+ 	pm_runtime_disable(dev);
+ 
+-	tidss_oldi_deinit(tidss);
++	if (has_oldi_components)
++		component_unbind_all(dev, tidss);
 +
-+	it66122: bridge-hdmi@4c {
-+		compatible = "ite,it66122";
-+		reg = <0x4c>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&hdmi_gpio_pins_default>;
-+		vcn33-supply = <&vdd_3v3>;
-+		vcn18-supply = <&buck2_reg>;
-+		vrf12-supply = <&ldo2_reg>;
-+		reset-gpios = <&mcu_gpio0 13 GPIO_ACTIVE_LOW>;
-+		interrupt-parent = <&mcu_gpio0>;
-+		interrupts = <14 IRQ_TYPE_EDGE_FALLING>;
-+		#sound-dai-cells = <0>;
++err_clear_drvdata:
++	platform_set_drvdata(pdev, NULL);
+ 
+ 	return ret;
+ }
+ 
+-static void tidss_remove(struct platform_device *pdev)
++static void tidss_unbind(struct device *dev)
+ {
+-	struct device *dev = &pdev->dev;
+-	struct tidss_device *tidss = platform_get_drvdata(pdev);
++	struct tidss_device *tidss = dev_get_drvdata(dev);
+ 	struct drm_device *ddev = &tidss->ddev;
+ 
+ 	drm_dev_unregister(ddev);
+@@ -226,17 +240,80 @@ static void tidss_remove(struct platform_device *pdev)
+ 	pm_runtime_dont_use_autosuspend(dev);
+ 	pm_runtime_disable(dev);
+ 
+-	tidss_oldi_deinit(tidss);
++	if (tidss->has_oldi_components)
++		component_unbind_all(dev, tidss);
+ 
+ 	/* devm allocated dispc goes away with the dev so mark it NULL */
+ 	dispc_remove(tidss);
+ 
++	dev_set_drvdata(dev, NULL);
 +
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
+ 	dev_dbg(dev, "%s done\n", __func__);
+ }
+ 
++static int tidss_master_bind(struct device *dev)
++{
++	return tidss_bind(dev, true);
++}
 +
-+			/*
-+			 * HDMI can be serviced with 3 potential VPs -
-+			 * (DSS0 VP1 / DSS1 VP0 / DSS1 VP1).
-+			 * For now, we will service it with DSS1 VP0.
-+			 */
-+			port@0 {
-+				reg = <0>;
++static void tidss_master_unbind(struct device *dev)
++{
++	tidss_unbind(dev);
++}
 +
-+				it66122_in: endpoint {
-+					bus-width = <24>;
-+					remote-endpoint = <&dss1_dpi0_out>;
-+				};
-+			};
-+
-+			port@1 {
-+				reg = <1>;
-+
-+				it66122_out: endpoint {
-+					remote-endpoint = <&hdmi_connector_in>;
-+				};
-+			};
-+		};
-+	};
++static const struct component_master_ops tidss_master_ops = {
++	.bind = tidss_master_bind,
++	.unbind = tidss_master_unbind,
 +};
 +
- &sdhci1 {
- 	/* SD/MMC */
- 	vmmc-supply = <&vdd_mmc1>;
-@@ -467,4 +598,53 @@ &main_i2c2 {
- 	status = "disabled";
++static int tidss_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct component_match *match = NULL;
++	int ret;
++
++	ret = tidss_oldi_add_component_matches(dev, &match);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to find OLDI TXes\n");
++
++	/* Manually call tidss_bind() if there are no OLDI components */
++	if (!match)
++		return tidss_bind(dev, false);
++
++	ret = component_master_add_with_match(dev, &tidss_master_ops, match);
++	if (ret)
++		return ret;
++
++	ret = tidss_oldi_create_devices(dev);
++	if (ret) {
++		component_master_del(dev, &tidss_master_ops);
++		return dev_err_probe(dev, ret,
++				     "failed to create OLDI TX devices\n");
++	}
++
++	return 0;
++}
++
++static void tidss_remove(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct tidss_device *tidss = dev_get_drvdata(dev);
++
++	/* Manually call tidss_unbind() if there are no components */
++	if (tidss && !tidss->has_oldi_components) {
++		tidss_unbind(dev);
++		return;
++	}
++
++	component_master_del(dev, &tidss_master_ops);
++}
++
+ static void tidss_shutdown(struct platform_device *pdev)
+ {
+-	drm_atomic_helper_shutdown(platform_get_drvdata(pdev));
++	struct tidss_device *tidss = platform_get_drvdata(pdev);
++
++	if (tidss)
++		drm_atomic_helper_shutdown(&tidss->ddev);
+ }
+ 
+ static const struct of_device_id tidss_of_table[] = {
+@@ -263,7 +340,30 @@ static struct platform_driver tidss_platform_driver = {
+ 	},
  };
  
-+&dss1 {
-+	status = "okay";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&dss1_pins_default>;
+-drm_module_platform_driver(tidss_platform_driver);
++static int __init tidss_init(void)
++{
++	int ret;
 +
-+	clocks = <&k3_clks 232 8>,
-+		 <&k3_clks 232 0>,
-+		 <&k3_clks 232 4>;
++	ret = tidss_oldi_register_driver();
++	if (ret)
++		return ret;
 +
-+	assigned-clocks = <&k3_clks 241 0>, /* DSS1-VP0 */
-+			  <&k3_clks 240 0>, /* DSS1-VP1 */
-+			  <&k3_clks 245 0>; /* DPI Output */
++	ret = drm_platform_driver_register(&tidss_platform_driver);
++	if (ret) {
++		tidss_oldi_unregister_driver();
++		return ret;
++	}
 +
-+	assigned-clock-parents = <&k3_clks 241 2>, /* PLL 17 HDMI */
-+				 <&k3_clks 240 1>, /* PLL 18 DSI */
-+				 <&k3_clks 245 2>; /* DSS1-DPI0 */
++	return 0;
++}
++module_init(tidss_init);
 +
-+	ports {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
++static void __exit tidss_exit(void)
++{
++	platform_driver_unregister(&tidss_platform_driver);
++	tidss_oldi_unregister_driver();
++}
++module_exit(tidss_exit);
+ 
+ MODULE_AUTHOR("Tomi Valkeinen <tomi.valkeinen@ti.com>");
+ MODULE_DESCRIPTION("TI Keystone DSS Driver");
+diff --git a/drivers/gpu/drm/tidss/tidss_drv.h b/drivers/gpu/drm/tidss/tidss_drv.h
+index e1c1f41d8b4b..37e07ac59c50 100644
+--- a/drivers/gpu/drm/tidss/tidss_drv.h
++++ b/drivers/gpu/drm/tidss/tidss_drv.h
+@@ -16,7 +16,6 @@
+ #define TIDSS_MAX_OLDI_TXES 2
+ 
+ typedef u32 dispc_irq_t;
+-struct tidss_oldi;
+ 
+ struct tidss_device {
+ 	struct drm_device ddev;		/* DRM device for DSS */
+@@ -33,8 +32,7 @@ struct tidss_device {
+ 	unsigned int num_planes;
+ 	struct drm_plane *planes[TIDSS_MAX_PLANES];
+ 
+-	unsigned int num_oldis;
+-	struct tidss_oldi *oldis[TIDSS_MAX_OLDI_TXES];
++	bool has_oldi_components;
+ 
+ 	unsigned int irq;
+ 
+diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/tidss_oldi.c
+index a8a29870212c..f790b370bb87 100644
+--- a/drivers/gpu/drm/tidss/tidss_oldi.c
++++ b/drivers/gpu/drm/tidss/tidss_oldi.c
+@@ -5,12 +5,16 @@
+  * Aradhya Bhatia <a-bhatia1@ti.com>
+  */
+ 
++#include <linux/auxiliary_bus.h>
+ #include <linux/clk.h>
++#include <linux/component.h>
++#include <linux/idr.h>
+ #include <linux/of.h>
+ #include <linux/of_graph.h>
+ #include <linux/mfd/syscon.h>
+ #include <linux/media-bus-format.h>
+ #include <linux/regmap.h>
++#include <linux/slab.h>
+ 
+ #include <drm/drm_atomic_helper.h>
+ #include <drm/drm_bridge.h>
+@@ -454,21 +458,44 @@ static int get_parent_dss_vp(struct device_node *oldi_tx, u32 *parent_vp)
+ 	return 0;
+ }
+ 
+-void tidss_oldi_deinit(struct tidss_device *tidss)
++static int tidss_oldi_component_bind(struct device *dev,
++				     struct device *tidss_dev, void *data)
+ {
+-	for (int i = 0; i < tidss->num_oldis; i++) {
+-		if (tidss->oldis[i]) {
+-			drm_bridge_remove(&tidss->oldis[i]->bridge);
+-			tidss->is_ext_vp_clk[tidss->oldis[i]->parent_vp] = false;
+-			tidss->oldis[i] = NULL;
+-		}
+-	}
++	struct tidss_oldi *oldi = dev_get_drvdata(dev);
++	struct tidss_device *tidss = data;
 +
-+		/* DSS1-VP0: DPI/HDMI Output */
-+		port@0 {
-+			reg = <0>;
++	if (!oldi)
++		return 0;
 +
-+			dss1_dpi0_out: endpoint {
-+				remote-endpoint = <&it66122_in>;
-+			};
-+		};
-+	};
++	oldi->tidss = tidss;
++	tidss->is_ext_vp_clk[oldi->parent_vp] = true;
++
++	return 0;
++}
++
++static void tidss_oldi_component_unbind(struct device *dev,
++					struct device *tidss_dev, void *data)
++{
++	struct tidss_oldi *oldi = dev_get_drvdata(dev);
++	struct tidss_device *tidss = data;
++
++	if (!oldi)
++		return;
++
++	tidss->is_ext_vp_clk[oldi->parent_vp] = false;
++	oldi->tidss = NULL;
+ }
+ 
+-static int tidss_oldi_init_one(struct tidss_device *tidss,
+-			       struct device_node *oldi_tx)
++static const struct component_ops tidss_oldi_component_ops = {
++	.bind = tidss_oldi_component_bind,
++	.unbind = tidss_oldi_component_unbind,
 +};
 +
-+&mcasp1 {
-+	status = "okay";
-+	#sound-dai-cells = <0>;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&main_mcasp1_pins_default>;
-+	op-mode = <0>; /* MCASP_IIS_MODE */
-+	tdm-slots = <2>;
-+	serial-dir = <  /* 0: INACTIVE, 1: TX, 2: RX */
-+		1 0 0 0
-+		0 0 0 0
-+		0 0 0 0
-+		0 0 0 0
-+	>;
-+	tx-num-evt = <32>;
-+	rx-num-evt = <32>;
++static int tidss_oldi_probe(struct auxiliary_device *auxdev,
++			    const struct auxiliary_device_id *id)
+ {
+-	struct device *dev = tidss->dev;
++	struct device *dev = &auxdev->dev;
++	struct device_node *oldi_tx = dev->of_node;
+ 	struct tidss_oldi *oldi;
+ 	struct drm_bridge *bridge;
+ 	u32 parent_vp, oldi_instance;
+@@ -518,9 +545,10 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
+ 		 * companion to the primary OLDI, when it is configured
+ 		 * for the dual-link mode. Since the primary OLDI will
+ 		 * be a part of bridge chain, no need to put this one
+-		 * too. Continue onto the next OLDI node.
++		 * too. The device is still a component, so that the
++		 * DSS binds only after all OLDI TX devices probe.
+ 		 */
+-		return 0;
++		return component_add(dev, &tidss_oldi_component_ops);
+ 	}
+ 
+ 	/*
+@@ -575,7 +603,7 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
+ 			return ret;
+ 		}
+ 
+-		oldi->serial = devm_get_clk_from_child(dev, oldi_tx, "serial");
++		oldi->serial = devm_clk_get(dev, "serial");
+ 		if (IS_ERR(oldi->serial)) {
+ 			ret = dev_err_probe(oldi->dev, PTR_ERR(oldi->serial),
+ 					    "OLDI%u: Failed to get serial clock.\n",
+@@ -588,40 +616,155 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
+ 	oldi->bridge.of_node = oldi_tx;
+ 	oldi->bridge.driver_private = oldi;
+ 
+-	tidss->oldis[tidss->num_oldis++] = oldi;
+-	tidss->is_ext_vp_clk[oldi->parent_vp] = true;
+-	oldi->tidss = tidss;
++	ret = devm_drm_bridge_add(dev, &oldi->bridge);
++	if (ret)
++		return ret;
+ 
+-	drm_bridge_add(&oldi->bridge);
++	auxiliary_set_drvdata(auxdev, oldi);
+ 
+-	return 0;
++	return component_add(dev, &tidss_oldi_component_ops);
++}
++
++static void tidss_oldi_remove(struct auxiliary_device *auxdev)
++{
++	component_del(&auxdev->dev, &tidss_oldi_component_ops);
++}
++
++static const struct auxiliary_device_id tidss_oldi_id_table[] = {
++	{ .name = KBUILD_MODNAME ".oldi" },
++	{ }
 +};
 +
- #include "k3-j722s-ti-ipc-firmware.dtsi"
++static struct auxiliary_driver tidss_oldi_driver = {
++	.name = "oldi",
++	.probe = tidss_oldi_probe,
++	.remove = tidss_oldi_remove,
++	.id_table = tidss_oldi_id_table,
++	.driver = {
++		.suppress_bind_attrs = true,
++	},
++};
++
++int tidss_oldi_register_driver(void)
++{
++	return auxiliary_driver_register(&tidss_oldi_driver);
++}
++
++void tidss_oldi_unregister_driver(void)
++{
++	auxiliary_driver_unregister(&tidss_oldi_driver);
++}
++
++/*
++ * The auxiliary device IDs are not the OLDI TX instance numbers, as the
++ * OLDI TX nodes of two DSS instances can have the same instance number.
++ */
++static DEFINE_IDA(tidss_oldi_ida);
++
++static void tidss_oldi_device_release(struct device *dev)
++{
++	struct auxiliary_device *auxdev = to_auxiliary_dev(dev);
++
++	ida_free(&tidss_oldi_ida, auxdev->id);
++	of_node_put(dev->of_node);
++	kfree(auxdev);
+ }
+ 
+-int tidss_oldi_init(struct tidss_device *tidss)
++static int tidss_oldi_create_device(struct device *tidss_dev,
++				    struct device_node *oldi_tx)
+ {
++	struct auxiliary_device *auxdev;
+ 	int ret;
+ 
+-	tidss->num_oldis = 0;
++	auxdev = kzalloc_obj(*auxdev);
++	if (!auxdev)
++		return -ENOMEM;
++
++	ret = ida_alloc(&tidss_oldi_ida, GFP_KERNEL);
++	if (ret < 0) {
++		kfree(auxdev);
++		return ret;
++	}
++
++	auxdev->name = "oldi";
++	auxdev->id = ret;
++	auxdev->dev.parent = tidss_dev;
++	auxdev->dev.release = tidss_oldi_device_release;
++
++	ret = auxiliary_device_init(auxdev);
++	if (ret) {
++		ida_free(&tidss_oldi_ida, auxdev->id);
++		kfree(auxdev);
++		return ret;
++	}
++
++	device_set_node(&auxdev->dev, of_fwnode_handle(of_node_get(oldi_tx)));
++
++	ret = auxiliary_device_add(auxdev);
++	if (ret) {
++		auxiliary_device_uninit(auxdev);
++		return ret;
++	}
++
++	return devm_add_action_or_reset(tidss_dev, auxiliary_device_destroy,
++					auxdev);
++}
++
++int tidss_oldi_add_component_matches(struct device *tidss_dev,
++				     struct component_match **match)
++{
++	int ret;
+ 
+ 	struct device_node *oldi_parent __free(device_node) =
+-		of_get_child_by_name(tidss->dev->of_node, "oldi-transmitters");
++		of_get_child_by_name(tidss_dev->of_node, "oldi-transmitters");
+ 	if (!oldi_parent)
+-		/* Return gracefully */
+ 		return 0;
+ 
+ 	for_each_available_child_of_node_scoped(oldi_parent, child) {
+-		/* Skip the OLDI TXes that do not connect to the DSS */
+ 		ret = get_parent_dss_vp(child, NULL);
+ 		if (ret == -ENODEV)
+ 			continue;
+-
+-		if (!ret)
+-			ret = tidss_oldi_init_one(tidss, child);
+-		if (ret) {
+-			tidss_oldi_deinit(tidss);
++		if (ret)
+ 			return ret;
++
++		component_match_add_release(tidss_dev, match,
++					    component_release_of,
++					    component_compare_of,
++					    of_node_get(child));
++
++		if (IS_ERR(*match)) {
++			of_node_put(child);
++			return PTR_ERR(*match);
+ 		}
+ 	}
+ 
+ 	return 0;
+ }
++
++/*
++ * Create an auxiliary device for each OLDI TX that connects to the DSS.
++ * The devices are destroyed via devm when tidss unbinds.
++ */
++int tidss_oldi_create_devices(struct device *tidss_dev)
++{
++	int ret;
++
++	struct device_node *oldi_parent __free(device_node) =
++		of_get_child_by_name(tidss_dev->of_node, "oldi-transmitters");
++	if (!oldi_parent)
++		return 0;
++
++	for_each_available_child_of_node_scoped(oldi_parent, child) {
++		ret = get_parent_dss_vp(child, NULL);
++		if (ret == -ENODEV)
++			continue;
++		if (ret)
++			return ret;
++
++		ret = tidss_oldi_create_device(tidss_dev, child);
++		if (ret)
++			return ret;
++	}
++
++	return 0;
++}
+diff --git a/drivers/gpu/drm/tidss/tidss_oldi.h b/drivers/gpu/drm/tidss/tidss_oldi.h
+index ef9597fe5409..6d5a9e1bc5c0 100644
+--- a/drivers/gpu/drm/tidss/tidss_oldi.h
++++ b/drivers/gpu/drm/tidss/tidss_oldi.h
+@@ -10,6 +10,9 @@
+ 
+ #include "tidss_drv.h"
+ 
++struct component_match;
++struct device;
++
+ /* OLDI PORTS */
+ #define OLDI_INPUT_PORT		0
+ #define OLDI_OUTPUT_PORT	1
+@@ -34,7 +37,11 @@ enum tidss_oldi_link_type {
+ 	OLDI_MODE_SECONDARY_DUAL_LINK,
+ };
+ 
+-int tidss_oldi_init(struct tidss_device *tidss);
+-void tidss_oldi_deinit(struct tidss_device *tidss);
++int tidss_oldi_add_component_matches(struct device *tidss_dev,
++				     struct component_match **match);
++int tidss_oldi_create_devices(struct device *tidss_dev);
++
++int tidss_oldi_register_driver(void);
++void tidss_oldi_unregister_driver(void);
+ 
+ #endif /* __TIDSS_OLDI_H__ */
 
 -- 
 2.53.0
