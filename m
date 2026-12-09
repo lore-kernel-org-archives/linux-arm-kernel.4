@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E20B6606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 15:53:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44121606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 15:54:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vgyrto8S;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DypKYiLr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UjfP+9GA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEca4Z2d
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=QE0oVtI/py717JnDeulrVx+SoFxs8JDa1YElE+ziiL4=; b=vgyrto8SANeqRp
-	ip1NDVtBxlTYPYcjeqGvBUEa3wFtCWnmRMO3SABYVID1g5nHckHG/bWMdSKI9EUimB8BSqy7euH4g
-	kXEZCwRb7EojM/BwojT70eFd+vexF980LzStXeIQ8ksYcGErd9gc5AluPOE09EJhSnpWjA8PdUc9q
-	wTBXkRFTv1AjGjeigonD7agj4RwMt16aawzpF3UTqujd0f0G4b0NGfj/emOuOzPRnAIY3ilRtm5Ac
-	APiEehVZgcl3WY5xxzH9bS/xoVMdABbcxaEmqE6S+MIQy6mMiwFZ6kndENChAwv5t8K1xrV4Hdp3o
-	sb01E/Gd5tJ77L6MfnlQ==;
+	List-Owner; bh=teInCXB1IQUkEfsUoC42cAGLIlvhiPKtcU6j6iJ2U/o=; b=UjfP+9GAOAU2Du
+	fTh5YrLy4i7QpE4T7CSfqPKFvM/zVHJdtr2cMDkf9a8KR33f+NwbpOHyM5RMnKewquyp0VIctlpze
+	ND2OSH1D3XUSpnDAF6cPaZF6c+vkTimGVgW3OYYyTAzApTTv+xsXftzh5IlozGyREDHBPPA5lZoQn
+	mB24JPYYiF48h+h8pNzglG9ug//8eJaZ5C7jRvOCmmX5GSQMBk3XwfVAqfcj7Qvv0wuOxH90lurLl
+	zyk/6P305H/6GguGPc8nu/EC9yxffHKD0phz0pE8FibIRN8deqLBH40NzZYSZ5PR7Gi4RKqea3WM1
+	4Ahn33AOjFrvnOAjStkg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbJzL-0000000CWDr-1KSv;
-	Wed, 09 Dec 2026 15:53:51 +0000
+	id 1xbJzQ-0000000CWIz-0Vg6;
+	Wed, 09 Dec 2026 15:53:56 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbJzI-0000000CWB8-1WtT
+	id 1xbJzM-0000000CWDy-0hRr
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 15:53:48 +0000
+	Wed, 09 Dec 2026 15:53:52 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 22CD640561;
+	by sea.source.kernel.org (Postfix) with ESMTP id DF8844385F;
+	Wed,  9 Dec 2026 15:53:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79A851F00936;
 	Wed,  9 Dec 2026 15:53:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B208C1F00A04;
-	Wed,  9 Dec 2026 15:53:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796831628;
-	bh=QE0oVtI/py717JnDeulrVx+SoFxs8JDa1YElE+ziiL4=;
+	s=k20260515; t=1796831631;
+	bh=teInCXB1IQUkEfsUoC42cAGLIlvhiPKtcU6j6iJ2U/o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DypKYiLrDj0hzYpkABljR+01EexbwT7617DWsyYxCGZAUCL6x4Sr7iVYo8IKTDqqx
-	 xv3S3Cq3ukuTaFCWl4Ml1ZBHeSlzXP8ocxI7bRRiOJB4MZc4z1qZEhWdbHph+diugu
-	 xprAwQCC0MrThQcGyFzySP9sk/3Kwe2LrdXwyhC63PK7bpT2yoEcNsfdwf6MmIJuL2
-	 ElOVzh9yZ8NCwznHKW60TY497RyE+6Ub/KAWSl0euKdjq1iJTRdRSz8mUJ3UBOSMbW
-	 EHGWr9D3vE5mm1B99fmYvfjROn5a8pAfIJj53AtHtW918VX7i9yzMOJ1yklClRiKzI
-	 LVgqJN0UJGISw==
+	b=gEca4Z2dZ8j7ED0AEeqi/7vaq71W42WAE/RA5RrAHRO+lXdzpsX9ewEBTZ0UaEKwV
+	 YwjNfZ7Eqv/qaUPmIC1zbOktHq5hyRxW4UKC+q/1vPCFpLTaIKM506F3alqQG6x7TU
+	 0SHj9Pl+uJ/sRwVTAbyR8cYVG9Yl3yip6ncCuzktw+d1AY2DtfI0YBG4Zeia04q0kN
+	 39IPS5MduGQ4Dvvl79276o1aAWcAlgnhV/AVaT9nnwdXCzfJNKdht08pt+6adHQ9xl
+	 YzEOjNG55jcMuRs35rKBdCZauV1/6Zm00Op0Vj3mJvELowB+xiZ4SZf87Ppuc4N1Y3
+	 xNv1jXyS/3E7w==
 From: Michael Walle <mwalle@kernel.org>
 To: William Breathitt Gray <wbg@kernel.org>,
 	Linus Walleij <linusw@kernel.org>,
@@ -60,9 +60,9 @@ To: William Breathitt Gray <wbg@kernel.org>,
 	Joseph Telaak <joseph@telaak.dev>
 Cc: linux-gpio@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v3 07/14] gpio: max7360: create the regmap-irq chip from the gpio-regmap callback
-Date: Wed,  9 Dec 2026 16:53:05 +0100
-Message-ID: <20261209155314.2686390-8-mwalle@kernel.org>
+Subject: [PATCH v3 08/14] gpio: sl28cpld: create the regmap-irq chip from the gpio-regmap callback
+Date: Wed,  9 Dec 2026 16:53:06 +0100
+Message-ID: <20261209155314.2686390-9-mwalle@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261209155314.2686390-1-mwalle@kernel.org>
 References: <20261209155314.2686390-1-mwalle@kernel.org>
@@ -91,90 +91,79 @@ Use the new gpio_regmap_add_irq_chip() helper to create the regmap-irq
 domain.
 
 Signed-off-by: Michael Walle <mwalle@kernel.org>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 ---
- drivers/gpio/gpio-max7360.c | 35 ++++++++++++++++++++++++++++-------
- 1 file changed, 28 insertions(+), 7 deletions(-)
+ drivers/gpio/gpio-sl28cpld.c | 34 +++++++++++++++++++++++-----------
+ 1 file changed, 23 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/gpio/gpio-max7360.c b/drivers/gpio/gpio-max7360.c
-index b77a51092dcb..372659edc8fb 100644
---- a/drivers/gpio/gpio-max7360.c
-+++ b/drivers/gpio/gpio-max7360.c
-@@ -27,6 +27,12 @@ struct max7360_gpio_plat_data {
- 	unsigned int function;
+diff --git a/drivers/gpio/gpio-sl28cpld.c b/drivers/gpio/gpio-sl28cpld.c
+index 57cadeb07fde..46141da2d2f7 100644
+--- a/drivers/gpio/gpio-sl28cpld.c
++++ b/drivers/gpio/gpio-sl28cpld.c
+@@ -44,14 +44,28 @@ static const struct regmap_irq sl28cpld_gpio_irqs[] = {
+ 	REGMAP_IRQ_REG_LINE(7, 8),
  };
  
-+struct max7360_gpio {
-+	struct regmap *regmap;
-+	struct regmap_irq_chip *irq_chip;
++struct sl28cpld_gpio {
++	struct regmap_irq_chip irq_chip;
 +	int irq;
 +};
 +
- static struct max7360_gpio_plat_data max7360_gpio_port_plat = { .function = MAX7360_GPIO_PORT };
- static struct max7360_gpio_plat_data max7360_gpio_col_plat = { .function = MAX7360_GPIO_COL };
- 
-@@ -128,7 +134,8 @@ static int max7360_handle_mask_sync(const int index,
- 				    const unsigned int mask_buf,
- 				    void *const irq_drv_data)
- {
--	struct regmap *regmap = gpio_regmap_get_drvdata(irq_drv_data);
-+	struct max7360_gpio *max7360_gpio = gpio_regmap_get_drvdata(irq_drv_data);
-+	struct regmap *regmap = max7360_gpio->regmap;
- 	int ret;
- 
- 	for (unsigned int i = 0; i < MAX7360_MAX_GPIO; i++) {
-@@ -141,10 +148,19 @@ static int max7360_handle_mask_sync(const int index,
- 	return 0;
- }
- 
-+static struct irq_domain *max7360_gpio_create_irq_domain(struct gpio_regmap *gpio)
++static struct irq_domain *sl28cpld_gpio_create_irq_domain(struct gpio_regmap *gpio)
 +{
-+	struct max7360_gpio *max7360_gpio = gpio_regmap_get_drvdata(gpio);
++	struct sl28cpld_gpio *sl28cpld_gpio = gpio_regmap_get_drvdata(gpio);
 +
-+	return gpio_regmap_add_irq_chip(gpio, max7360_gpio->irq, IRQF_ONESHOT | IRQF_SHARED,
-+					max7360_gpio->irq_chip);
++	return gpio_regmap_add_irq_chip(gpio, sl28cpld_gpio->irq,
++					IRQF_SHARED | IRQF_ONESHOT,
++					&sl28cpld_gpio->irq_chip);
 +}
 +
- static int max7360_gpio_probe(struct platform_device *pdev)
+ static int sl28cpld_gpio_irq_init(struct platform_device *pdev,
+ 				  unsigned int base,
+ 				  struct gpio_regmap_config *config)
  {
- 	const struct max7360_gpio_plat_data *plat_data;
- 	struct gpio_regmap_config gpio_config = { };
-+	struct max7360_gpio *max7360_gpio;
+-	struct regmap_irq_chip_data *irq_data;
++	struct sl28cpld_gpio *sl28cpld_gpio;
  	struct regmap_irq_chip *irq_chip;
  	struct device *dev = &pdev->dev;
- 	struct regmap *regmap;
-@@ -162,11 +178,15 @@ static int max7360_gpio_probe(struct platform_device *pdev)
- 			 * Port GPIOs with interrupt-controller property: add IRQ
- 			 * controller.
- 			 */
--			gpio_config.regmap_irq_flags = IRQF_ONESHOT | IRQF_SHARED;
--			gpio_config.regmap_irq_line =
-+			max7360_gpio = devm_kzalloc_obj(dev, *max7360_gpio);
-+			if (!max7360_gpio)
-+				return -ENOMEM;
+-	int irq, ret;
++	int irq;
+ 
+ 	if (!device_property_read_bool(dev, "interrupt-controller"))
+ 		return 0;
+@@ -60,10 +74,12 @@ static int sl28cpld_gpio_irq_init(struct platform_device *pdev,
+ 	if (irq < 0)
+ 		return irq;
+ 
+-	irq_chip = devm_kzalloc_obj(dev, *irq_chip);
+-	if (!irq_chip)
++	sl28cpld_gpio = devm_kzalloc_obj(dev, *sl28cpld_gpio);
++	if (!sl28cpld_gpio)
+ 		return -ENOMEM;
+ 
++	irq_chip = &sl28cpld_gpio->irq_chip;
 +
-+			max7360_gpio->regmap = regmap;
-+			max7360_gpio->irq =
- 				fwnode_irq_get_byname(dev_fwnode(dev->parent), "inti");
--			if (gpio_config.regmap_irq_line < 0)
--				return dev_err_probe(dev, gpio_config.regmap_irq_line,
-+			if (max7360_gpio->irq < 0)
-+				return dev_err_probe(dev, max7360_gpio->irq,
- 						     "Failed to get IRQ\n");
+ 	irq_chip->name = "sl28cpld-gpio-irq";
+ 	irq_chip->irqs = sl28cpld_gpio_irqs;
+ 	irq_chip->num_irqs = ARRAY_SIZE(sl28cpld_gpio_irqs);
+@@ -72,14 +88,10 @@ static int sl28cpld_gpio_irq_init(struct platform_device *pdev,
+ 	irq_chip->unmask_base = base + GPIO_REG_IE;
+ 	irq_chip->ack_base = base + GPIO_REG_IP;
  
- 			/* Create custom IRQ configuration. */
-@@ -181,9 +201,10 @@ static int max7360_gpio_probe(struct platform_device *pdev)
- 			irq_chip->num_irqs = MAX7360_MAX_GPIO;
- 			irq_chip->irqs = max7360_regmap_irqs;
- 			irq_chip->handle_mask_sync = max7360_handle_mask_sync;
-+			max7360_gpio->irq_chip = irq_chip;
+-	ret = devm_regmap_add_irq_chip_fwnode(dev, dev_fwnode(dev),
+-					      config->regmap, irq,
+-					      IRQF_SHARED | IRQF_ONESHOT,
+-					      0, irq_chip, &irq_data);
+-	if (ret)
+-		return ret;
++	sl28cpld_gpio->irq = irq;
  
--			gpio_config.regmap_irq_chip = irq_chip;
--			gpio_config.drvdata = regmap;
-+			gpio_config.drvdata = max7360_gpio;
-+			gpio_config.create_irq_domain = max7360_gpio_create_irq_domain;
+-	config->irq_domain = regmap_irq_get_domain(irq_data);
++	config->drvdata = sl28cpld_gpio;
++	config->create_irq_domain = sl28cpld_gpio_create_irq_domain;
  
- 			for (unsigned int i = 0; i < MAX7360_MAX_GPIO; i++) {
- 				ret = regmap_write_bits(regmap, MAX7360_REG_PWMCFG(i),
+ 	return 0;
+ }
 -- 
 2.47.3
 
