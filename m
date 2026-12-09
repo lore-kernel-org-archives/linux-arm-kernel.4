@@ -2,64 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED73606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B184D606A330
 	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 08:23:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IrYz1NL3;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=eGGPciSp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rIievQZt;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IIvPfALb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	References:Message-ID:In-Reply-To:Subject:cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=aIIc4GeF3ptMfCEcXAS0GHV997go6tpfnha/neDARos=; b=IrYz1NL3CsfRQHMRZ/1wkZ5Ych
-	Q6rvxkBlAIya6FYgDh+VMToLXAXyK0eB9uv8XxW4R7vE3a3MO23bisnZ7lDKYT2eqIjtsRJECg7eQ
-	txgC3ODiZvnsQ2OXTMCf26Ra8nhQWETS7/yMlUUhWaKOI/Tfblbzy65wH5R8B28JnrZirWEA6gevW
-	MAB5IVRqVTd5Xj9r9RgyCVLNyWHgLZdZPem3CXrtScPdSQ3aaxFBL94kLG0eJA3DfoYOyJjLM5Hlp
-	Kd8DptxApfpKkt/6EBujoZ46tA/s8rMgYs4WrnWfTnoZMH+EFp+ahqAvTxpYpeELy9rSICKO1+1ud
-	VS2AjR8A==;
+	bh=ANhi8GcM8wRy1QvVlCXGMLRgm8iLWskXyQCH2Xqe/jA=; b=rIievQZtYHBOIHhwhMYuC0UQXa
+	GAGNz6uoj9Gt/TI8vky5Xj7HhDiET5z6BHm/xjwcrgRKBo8t9aMqzizFalrxkhmteqyFZQPrqRcKU
+	UA9QEblJ5KE8t8zESOsjecf5uxr9Kzzks3tcnGWpZ/cEVhJs4PjEd/Dwo1x+cD4sfyAxbJBu3vPTI
+	c9RboUFuRZKsexkGNcXlljBYtEAGNaTx6MsM+woKNrrMxGrISKNorDWi8Df5KsJ4/Mk3Csd1iGvWV
+	tFEqqzlijPzW0R3JE1JpB67pxpSxpV98ZjwivyK8UrJzoPhwIXbSkO/EFu0eE3Oij9yD4TzRMSCBY
+	fFyV5wYg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbCxE-0000000BDf4-3h13;
+	id 1xbCxE-0000000BDeg-1CMS;
 	Wed, 09 Dec 2026 08:23:12 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbCwL-0000000BDGN-0c8E
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 08:22:31 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5E2E72F;
-	Wed,  9 Dec 2026 00:21:37 -0800 (PST)
-Received: from localhost (a085714.arm.com [10.164.19.28])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2863D3F7B4;
-	Wed,  9 Dec 2026 00:21:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796804499; bh=9db8yQSmxq2vqbooNT1Mk3QQNXgeHAoesum6yHdWMxk=;
-	h=From:To:Cc:Subject:Date:From;
-	b=eGGPciSpaR/F2KtHX5MbVvKXSQ5td7qlFZtMxd7EO54KygIRVljQ0hyFLcBWgZeKG
-	 G1wDoRPqR62tNHmeO9lpI0Mj//EC7Yax89HgZcsu63ErggkgXQQ6TLiTufWIr6oUHQ
-	 3NLUYD6pRm9pvpd1DSrxvQ6KctOATifQZ5p/jzi8=
-From: Anshuman Khandual <anshuman.khandual@arm.com>
-To: linux-arm-kernel@lists.infradead.org
-Cc: Anshuman Khandual <anshuman.khandual@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] arm64/mm: Change prot_ns_shared's type as ptval_t
-Date: Wed,  9 Dec 2026 13:51:35 +0530
-Message-ID: <20261209082135.3527557-1-anshuman.khandual@arm.com>
-X-Mailer: git-send-email 2.43.0
+Received: from tor.source.kernel.org ([172.105.4.254])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbCvk-0000000BDGM-0lIZ;
+	Wed, 09 Dec 2026 08:22:17 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 9EB2E60DB4;
+	Wed,  9 Dec 2026 08:21:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 573F71F0092B;
+	Wed,  9 Dec 2026 08:21:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796804499;
+	bh=ANhi8GcM8wRy1QvVlCXGMLRgm8iLWskXyQCH2Xqe/jA=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=IIvPfALbUBBrVopYa85LTquKoPun/1TTRZE5PXygOQ0ujtpyMpIFsaF8YtBHXTCwv
+	 LkzXYbEGQoBn5Q7xZYsSJy4/zjeC9LlynqS/3vWnCd9764tx8ufwPCD/KWSleFhtYw
+	 tNVZuhrxLfb2DzZM8ZP3ph7dSDw4YQJt5vmzqo+aOB43ZDVqYFALusMZ9fwczy0M0e
+	 R4gy9fG1pt4Eun/kNwr13ZzZBIYbCvUr/Fsy113QeET8XDaEGPIgBcgS/RrT/dEj78
+	 SZyFjMTwb1sVrG8I0Azb6c1xoXe7d4SmxiWgs2re2BMpqRTM/IGpnNWon74HWWh+zD
+	 R52qL5QP9aD7w==
+Date: Wed, 9 Dec 2026 01:21:36 -0700 (MST)
+From: Paul Walmsley <pjw@kernel.org>
+To: Atish Patra <atish.patra@linux.dev>
+cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+    Anup Patel <anup@brainfault.org>, Ian Rogers <irogers@google.com>, 
+    Rob Herring <robh@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+    Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>, 
+    Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+    James Clark <james.clark@linaro.org>, Namhyung Kim <namhyung@kernel.org>, 
+    linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+    Conor Dooley <conor@kernel.org>, linux-kernel@vger.kernel.org, 
+    linux-perf-users@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v9 16/20] RISC-V: perf: Use config2/vendor table for
+ event to counter mapping
+In-Reply-To: <20260807-counter_delegation-v9-16-58658104e487@meta.com>
+Message-ID: <ea180188-1bdb-6cc3-8f31-ce81eeb34553@kernel.org>
+References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-16-58658104e487@meta.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_002217_622821_53B46519 
-X-CRM114-Status: GOOD (  11.76  )
-X-Spam-Score: -4.4 (----)
+Content-Type: text/plain; charset=US-ASCII
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,81 +73,36 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Page table protection attributes should use ptval_t ensuring all operations
-involving these attributes are performed with the correct descriptor width.
-prot_ns_shared is currently defined as unsigned long, which could result in
-incorrect EFI runtime mappings when pgtable descriptor width changes to 128
-in D128 translation mode.
+On Fri, 7 Aug 2026, Atish Patra wrote:
 
-__pgprot_modify(prot, mask, bits)
-	__pgprot((pgprot_val(prot) & ~(mask)) | (bits))
+> From: Atish Patra <atishp@rivosinc.com>
+> 
+> The counter restriction specified in the json file is passed to
+> the drivers via config2 paarameter in perf attributes. This allows
+> any platform vendor to define their custom mapping between event and
+> hpmcounters without any rules defined in the ISA.
+> 
+> For legacy events, the platform vendor may define the mapping in
+> the driver in the vendor event table.
+> The fixed cycle and instruction counters are fixed (0 and 2
+> respectively) by the ISA and maps to the legacy events. The platform
+> vendor must specify this in the driver if intended to be used while
+> profiling. Otherwise, they can just specify the alternate hpmcounters
+> that may monitor and/or sample the cycle/instruction counts.
+> 
+> Signed-off-by: Atish Patra <atishp@rivosinc.com>
+> Reviewed-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
+> Tested-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
 
-create_mapping_protection()
-	pgprot_encrypted()
-		__pgprot_modify(prot, PROT_NS_SHARED, 0)
-	pgprot_decrypted()
-		__pgprot_modify(prot, PROT_NS_SHARED, PROT_NS_SHARED)
+Thanks, queued for v7.5.
 
-PROT_NS_SHARED evaluates to unsigned long inside __pgprot_modify() because
-prot_ns_shared is defined as unsigned long earlier. Subsequently ~mask will
-clear the upper 64 bits from pgprot_val(prot) for 128-bit descriptors.
 
-Change prot_ns_shared type as ptval_t to ensure that PROT_NS_SHARED always
-has the appropriate data type irrespective of page table descriptor width.
-
-Cc: Catalin Marinas <catalin.marinas@arm.com>
-Cc: Will Deacon <will@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>
-Cc: Ryan Roberts <ryan.roberts@arm.com>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org
-Signed-off-by: Anshuman Khandual <anshuman.khandual@arm.com>
----
-This patch applies on v7.4-rc6.
-
-This problem was detected while debugging some also random permission faults
-in ata_tf_to_fis() when D128 is booted with SMMU V3 in UEFI environment. The
-patch fixes those permission faults and D128 now boots all the way.
-
- arch/arm64/include/asm/pgtable-prot.h | 2 +-
- drivers/firmware/arm_rmm/rsi.c        | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/arch/arm64/include/asm/pgtable-prot.h b/arch/arm64/include/asm/pgtable-prot.h
-index e71f2e344448..5d76fb007906 100644
---- a/arch/arm64/include/asm/pgtable-prot.h
-+++ b/arch/arm64/include/asm/pgtable-prot.h
-@@ -80,7 +80,7 @@
- #include <asm/pgtable-types.h>
- 
- extern bool arm64_use_ng_mappings;
--extern unsigned long prot_ns_shared;
-+extern ptval_t prot_ns_shared;
- 
- #define PROT_NS_SHARED		(is_realm_world() ? prot_ns_shared : 0)
- 
-diff --git a/drivers/firmware/arm_rmm/rsi.c b/drivers/firmware/arm_rmm/rsi.c
-index 0fcc4e33bd92..9c9589669c3e 100644
---- a/drivers/firmware/arm_rmm/rsi.c
-+++ b/drivers/firmware/arm_rmm/rsi.c
-@@ -17,7 +17,7 @@
- 
- static struct realm_config config;
- 
--unsigned long prot_ns_shared;
-+ptval_t prot_ns_shared;
- EXPORT_SYMBOL(prot_ns_shared);
- 
- DEFINE_STATIC_KEY_FALSE_RO(rsi_present);
--- 
-2.43.0
-
+- Paul
 
