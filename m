@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B7CD606A6A9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8445C606A32A
 	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 19:18:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tUf4uApT;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HA1founm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f4IRIAkC;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=an2bTJDT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,66 +14,66 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Subject:Date:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ZYBL2IXkWio5cJHgTC5sZSbBBEKMH6Ii6yg09DLnlmU=; b=tUf4uApTlnoVB7ICV8MgwQ2nzq
-	7tGgofRBP8GQ4sCtqBcfr188I5B1NYTEXlgsxf/oINiH1PzQbU+CLCwNkVPM/FQoh/246Pbe8TWg1
-	ITV1CfMy4nAixpCh9SU8xoPWc0W6sYxQiK5+CEPWurqg2wv8fm2lp6g3RPKMmVLVBf/ftsesuKnWV
-	Q1Y21L5UnsErH3+BtXpBfShBcVVgIcY5k7kjaWFK++IrOGYuDB72HCFJsxOcID9OY1brOYGiiknYo
-	uSsuu6fwn41/LDmgOjW3DvvNFCdh+Y39UafZfIU6tIY2iCiJF3G7ufd0tcGUUpaarTjCfXrrrawuL
-	c2wJkK9Q==;
+	bh=zk1K2lkx5tORuO63oacd1BxKbcC4IfHml8yvrApAgXo=; b=f4IRIAkC3hGxxh2SDhWRsaXiHY
+	oN0aG57VjsqFbhHryf+hWOzEq9IjqdbNSUyiwkrXNtaO3KsCCuRQsBLQi4OjL5jchiqUL3YtTrcsg
+	WAuR3xxYA0t3kmtuTFHynSdioWu86RrBav34AdI94RpS7Sfhg+fJMUzNwHAqQfcIKuq6toE5wWu2I
+	rxn/x+i+LWUJWBsFygUFp1FUWZlJDfn2njJoVnlrXi9Nu2zv5KJ3tAxejJ0wg4N8C4lls1mkryhCe
+	yWCIN22Wo790DIfJSR32Qe+sxG/oPfQjw8asCPhymRhtLkWZn9UAUFKFeoxWlyml1q6eNfCNHbaQZ
+	Znn24njA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbNBX-0000000D3Z0-1a15;
+	id 1xbNBX-0000000D3ZB-24HG;
 	Wed, 09 Dec 2026 19:18:39 +0000
-Received: from mail-lf1-x131.google.com ([2a00:1450:4864:20::131])
+Received: from mail-lj1-x22d.google.com ([2a00:1450:4864:20::22d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbNBS-0000000D3XE-2awh
+	id 1xbNBV-0000000D3Xo-0ter
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 19:18:35 +0000
-Received: by mail-lf1-x131.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso851820e87.0
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 11:18:34 -0800 (PST)
+	Wed, 09 Dec 2026 19:18:38 +0000
+Received: by mail-lj1-x22d.google.com with SMTP id 38308e7fff4ca-3ae85add4dcso12199451fa.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 11:18:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796843912; x=1797448712; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796843915; x=1797448715; darn=lists.infradead.org;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:subject:date:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=ZYBL2IXkWio5cJHgTC5sZSbBBEKMH6Ii6yg09DLnlmU=;
-        b=HA1founm4K21Kks8t/Nh7shFa5pEZG+Deo6iH86BTg9/rT6LB6W8vl0nCX9GyQLEkc
-         DVeZIk4tjOWTbpBPP86u3bTj0M0dqPyY74oauFrFKqAv6q+IldMlZYsAn+tvU1yNpi1l
-         1+/2aiLzmsLxJ8NsuxSRojb3/uPGNP38DEY8kQ59gi8UctM0O4eO0JCTfV+ZLvQJrAri
-         9ORTi+4uFUgufXNfMkg4+flNbz+zOyXMb7tD1rQ8evI6nZ46mP3TRtn46u8oSGJqgLhC
-         2j6z7xX2r5R69UWsMSzkmUYsaGPu7oHIz164I94e+pSXl33BMwsRM3xrJOT4dOK0I9+s
-         5y0A==
+        bh=zk1K2lkx5tORuO63oacd1BxKbcC4IfHml8yvrApAgXo=;
+        b=an2bTJDTHXCSy91mukoa8Eo1l+bmggDa24DiPP9NIlXoLsG+dKiSxmV1WzGMDv7uNl
+         uSjNeN5S6JlgcjAGeYxbls8Q32cpLYQCSvTQd/arV/zBVc796ucPpyE3/p7JudSYP/XF
+         HQeHexEH0BqJ72SofzfKxn6Ecj0zye0swNORur69d6bU3Mg8bfNwWVSSSsEAYShy93Z5
+         wByjjdi0/0q7rbWRQ4cYSpGvb4s28yVAvRrIEBjV1Y5MgHmeD5d5PStR3ORoO18KvcYZ
+         NHWslI+wCWi0kcVWsB1ajP+TLvvV+3yA+nWZ26ohAK/hFYWf6ctxdJMLTvIFENuqPKz0
+         +rig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796843912; x=1797448712;
+        d=1e100.net; s=20260707; t=1796843915; x=1797448715;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:subject:date:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ZYBL2IXkWio5cJHgTC5sZSbBBEKMH6Ii6yg09DLnlmU=;
-        b=VIXf0EkX0F0IXlsLkyK7JLdjXn9/GD8ZgJLGWg0Tf7zG5OKbj9zdkbA+u7/Ds2/rM/
-         TEsn7mZ30P+emg67We8y2ZSQrvF8Otiv9wEvMkskcPTJH9ENKnx9YTMAlo03I0coi75v
-         vapA+rSiwQbDc3IJY8luuwqkDPAGdOcxUT5LBPl+bxXt13RcliQE0hGCqz2dKF8JvRqc
-         nTHxWLzuyENBwEXS+HRBSLxTE4gf2LsevndI8P6k774wIVcZ+JLF8vR+qEKIE+n23u6T
-         +AsGrV7crFeRMQ9CZkpA2wjMvmBHqJBHOt1RZD52kHqVMRvcwD1YWUJeeI4aAGtPwaH0
-         zrfQ==
-X-Forwarded-Encrypted: i=1; AL+hErFz3yQ02uonOQB6+BB2AhjST31MikZbvz3gaOlIc/YF8AhhgYScVMIuyTJosyVUfJQHYcapq7CaMMIRGGsiHixZ@lists.infradead.org
-X-Gm-Message-State: AB4q+uEl0eYn/B0DHnYq2SKrr/2SZUOY7TUT1bkzKHrWMlMwwew5vhJk
-	SJoVS4PizRjrmaTyXexIoMNIUR3CjrMxLFSRj9SwVnnDB64X8OZOwElp/rLmG1TOfEwS4Q==
-X-Gm-Gg: AZFdTZf6LQWPUZ0SBuNs6pjxlt8Zl6CkC+2JkqkwD7c+bFhRDeSlzAXIHRFLKwzBgTp
-	8Q6ykpAXSXZEQc76sRsgigdHAaJSWeKV3xlQybwox7x4+TlG8psFVBPpiNviIyjI/edkKt0C4yZ
-	d+VqyLVkCigFWPVZ4xEeydrg81HEQEDAyYj6q04ww2bpJRk44oX/q0AEyEUzl363yozrP/ZKtwk
-	qx+MvW6uvJPEKCSUpw0+2j6vl49qWBhiLp0svwb1kmojR1Gal1f8CKoxdjz3s8NDfeTrzbiG1OK
-	AOTa4rLupMLpXYpQzMsfAGeUakxmPijwi9bhUp7Vx8Lc9J7IDDgx8mcu+pdr60J6JHMDB9TLdnl
-	qz9BJgmc6EOnFIEtGgzBNRzktDeDuHh+ZAh/wTeLOmoUnAf7sAJFNpJfOx+0De2+3R8OkydouEG
-	bDKvL30A5AkqhKYkjGg2kDQSgYaIoowMFzy/A7erxuNOd2Km0HbaUcojyp5dtBeYxjGJ5Vce41W
-	uRhUGyvfXuMpIjslGXxGr+riWtk1FkZe42GGL60qEDfft8wDlZMFgg2cJIKkGPeJkBOXiKt2fkR
-	d6ZbeKw73qNpMlg1Vko5lpZpsdzZHnT5pRjLDrEhukl4Kt4gIdM7Zzk=
-X-Received: by 2002:a05:6512:6ca:b0:5bf:b996:d8ee with SMTP id 2adb3069b0e04-5c3b4b7290bmr928641e87.47.1796843912522;
-        Wed, 09 Dec 2026 11:18:32 -0800 (PST)
+        bh=zk1K2lkx5tORuO63oacd1BxKbcC4IfHml8yvrApAgXo=;
+        b=Y/hvzG6XTqvUJYrThNugwMZ3Fu2+LSQ52FPN8xPmseQAPEn0xRazuR9YPZBOjEbcss
+         IR5oJoFnKNeeZ90nmO41+DQcBYCChPrIob6CMlHAYmTO3eiYfBQSgVJSG8bzUm/mQGpG
+         sNPqEPe1Yad9gCLO/1gbJsaq2g7dJE7DvW0SbeVSg1siB+6aV3d4ga2LDfazfj2r0lCc
+         OerscL0CD5/9fecQxvzBLRypJ9hPTW8K/zXUWsbkp6L7tkdKBss3Z1Gh3F6D1BXdTTWh
+         SYLSafMplxQ8gkX3NH2IbVXsP7vdwTo6/e+Zaq4nbIiykqEl/esTJ+ZeA5meUpE2ZhfA
+         eupQ==
+X-Forwarded-Encrypted: i=1; AL+hErHbPc+LBGR+/S0A8vjJTRE1N8vzbNezn/Jt9iPv4eTJX/hZv604vl6JoQhROYy4A2cr9alBxPbJZBrvWzTkrIwJ@lists.infradead.org
+X-Gm-Message-State: AB4q+uGUN59VePNb7rYkkzVI4H4K4ttDszvejTECpxRYXLlEmsr26z7E
+	Wop1WCo8IPMXhJCMo0PbXY6hWUBXeJflrLw/WowuoFAIdL6RWO9Izdtg
+X-Gm-Gg: AZFdTZcR7xFR42DLVnWvbwTZS4DSvOfOAWIBsSI48zZW5IDrOvcRdO+UAK+hrWDaGPm
+	F5ayGVP3szilJiTPD/Sy2jJvqlg11zkGWSTijk/mW4QoEJk+MOvCr8DpalMKXu2PpunIss+8TAS
+	ZY+lZnny9/aGo8l0+ptOUUu/5genCbLyG31SfjCQo4x59XETrhoaYaco2ii++nVVZfqgzZnF6Dh
+	AcUApdDZsDQ2YjdzrkRFgIHGLIrt6KZrClUCGkWHGM0YJUEjeaLXsKOHR0mkzxmE3jGACJwb2JK
+	FIRCjF4q1Yampuqk5IaNfCH8YwZl1wgH2U/HaFJk1bVpzsxmlSBplZQD+4ykxRAhrnyOh4V6nHh
+	4Mc4FZHXPzcqUNmEy9ipvg3jvvtQySgmVSCp4W1GJExHqrQ+a/QvZPcuWjIJ5Xuw86ssn7vDs0C
+	sRy5LjwzzuezFDKM1nr4Xz2HqZIMa1Uhj0o1pDEEfoOuHSXoKAZEN3HNLXEf+zJAxcpbbj2Ms3d
+	TCTkJGCej1vlNFm+61zFWvHzqF7advRT+0aaBVs3kaqtcBdPNOusus1oSzeG7owY5+KW1nPHxg9
+	k6c/hvSmHWdecyYAgZl8PiFTcDnapCmnfuqbU8TJrixcaw9T00ekChMg
+X-Received: by 2002:a05:6512:1112:b0:5c1:4beb:c7df with SMTP id 2adb3069b0e04-5c3b4c99d8fmr959573e87.62.1796843914965;
+        Wed, 09 Dec 2026 11:18:34 -0800 (PST)
 Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b45e287bsm720460e87.54.2026.12.09.11.18.30
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b462c46bsm708430e87.82.2026.12.09.11.18.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:18:31 -0800 (PST)
+        Wed, 09 Dec 2026 11:18:34 -0800 (PST)
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 To: Arnd Bergmann <arnd@arndb.de>, Linus Walleij <linusw@kernel.org>,
  Krzysztof Kozlowski <krzk@kernel.org>
@@ -90,8 +90,9 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Fil Dunsky <filipp.dunsky@gmail.com>,
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Date: Wed, 09 Dec 2026 22:16:10 +0300
-Subject: [PATCH v10 01/10] dt-bindings: vendor-prefixes: Add Securifi
-Message-ID: <20261209-cs75xx-platform-v10-1-157c730d7a41@gmail.com>
+Subject: [PATCH v10 02/10] dt-bindings: arm: Add Cortina Systems CS7542 and
+ Securifi Almond+
+Message-ID: <20261209-cs75xx-platform-v10-2-157c730d7a41@gmail.com>
 In-Reply-To: <20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com>
 References: <20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com>
 Content-Type: text/plain; charset="utf-8"
@@ -99,9 +100,8 @@ Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_111834_674566_B7B0FB9B 
-X-CRM114-Status: UNSURE (   9.73  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261209_111837_275435_E9E6F8EE 
+X-CRM114-Status: GOOD (  12.75  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -121,27 +121,53 @@ X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Securifi Ltd. makes the Almond series of touchscreen Wi-Fi routers.
-Add a vendor prefix for it.
+Add the top-level binding for boards built around the Cortina Systems
+CS7542 ("Goldengate G2") network processor, a dual Cortex-A9 SoC, and
+the first such board, the Securifi Almond+ touchscreen router.
 
 Reviewed-by: Linus Walleij <linusw@kernel.org>
 Acked-by: Conor Dooley <conor.dooley@microchip.com>
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ .../devicetree/bindings/arm/cortina.yaml      | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/arm/cortina.yaml
 
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index 5471a06f93f1..f1f764ddb741 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -1499,6 +1499,8 @@ patternProperties:
-     description: SDMC Technology Co., Ltd
-   "^seagate,.*":
-     description: Seagate Technology PLC
-+  "^securifi,.*":
-+    description: Securifi Ltd.
-   "^seeed,.*":
-     description: Seeed Technology Co., Ltd
-   "^seirobotics,.*":
+diff --git a/Documentation/devicetree/bindings/arm/cortina.yaml b/Documentation/devicetree/bindings/arm/cortina.yaml
+new file mode 100644
+index 000000000000..1c04b1781592
+--- /dev/null
++++ b/Documentation/devicetree/bindings/arm/cortina.yaml
+@@ -0,0 +1,31 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/arm/cortina.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Cortina Systems CS75xx platforms
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++description:
++  The CS75xx ("Goldengate G2") family are network processors from Cortina
++  Systems. The CS7542 has two Cortex-A9 cores with an SCU, GIC, private
++  timers and a PL310 L2 cache controller, a packet processing engine, three
++  PCIe root ports, a NAND flash controller and low speed peripherals.
++
++properties:
++  $nodename:
++    const: '/'
++  compatible:
++    oneOf:
++      - description: CS7542 based boards
++        items:
++          - enum:
++              - securifi,almondplus
++          - const: cortina,cs7542
++
++additionalProperties: true
++
++...
 
