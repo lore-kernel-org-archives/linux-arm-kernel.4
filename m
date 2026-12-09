@@ -2,113 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 291A3606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 06:31:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CCFE606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 06:41:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tdnEEkA4;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftE++d24
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=swpr1qmm;
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=IAujuQns
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=pJXnIzQEgkuV7JH2y6H2LpeDZgpP+nXjsW/3AIW7ZlM=; b=tdnEEkA4qXh/bSTxIGv43rgmzp
-	g8Tasev4BS+NoJxM5EnXLTCNQa6+h8bPejWJpU6TAkfBtUkuCPib5OghLdlwQXH7FfmP96CjwPoxm
-	if2moac9fTcewjFE8Wq98Oz0M6zGZYnN0yzy6Qgdsoc9HfYlJmZcggXnfe69Cuun9GHmGoY3aete/
-	biHRnklRIiRHMhq4POO470kCLWMVXm+EA1IzbH3c+KCy8lEgy5sl1hoEv6Rnsas+oUr4I06tgCPgx
-	SzdP+VxVNjHJZ1QksfY95J3rVRUag4VoEqdtzovs9gwy8jkd8Tb/HksOLrdI/wSbqZE1eHWYytaFK
-	MVjJR9Vg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=0gXCf/8HLBftvDaDQJiP1+IskeeikKIZftvC4VeZrGQ=; b=swpr1qmmqXduhU
+	qWfasmRkervUmwO5eZ4BOgry3TbvcAaqmO+hl20sYfBlZTsqRphWVuuIp/ZXNHI1rkb9BKTzyaQgy
+	KvLPO01tuygxF7j/78XsccB/1x/cnCwcga3tFQIGFmQIvfULxFFdKkILYgBiwskn7mQnqvtoZwpXW
+	a4AZyYBYE/p/lmJI1sEmpWtmBqne2j6MgsFl2eGiSjrukF5MEzz7lU34Xalt+Hfnw8itksUdSa7Z6
+	6Q83L8niTBQkLqt6/9t4bzHUyDUlFrJKyQwyAr2BkWruTz5w7LkVTnb9qO0PL/T+Yjpl2bUD00+sH
+	FsNQqtJJD2VvBRmTAx2Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbBD3-0000000Ay2a-1qqf;
-	Wed, 09 Dec 2026 06:31:26 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xbBMo-0000000Aznl-0RiM;
+	Wed, 09 Dec 2026 06:41:30 +0000
+Received: from pi.codeconstruct.com.au ([203.29.241.158] helo=codeconstruct.com.au)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbBCv-0000000AxxM-40WG;
-	Wed, 09 Dec 2026 06:31:18 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B33E9449D7;
-	Wed,  9 Dec 2026 06:31:17 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796797877;
-	b=EKCVndLKpa3gtvzZdkvZqhVLZZH0lx26AAKQvNvsIl2d47VXdYgT9/AyXVN0hvr+4K3Y
-	 fvJPQW8I7navJFIDCw9JkJGxHDuEsreVUiE13txqVUAjxkMWVxAGHJYiyBN5jjnJsXhIr
-	 T4Tlt1SJ/XNmHebJsC0kZk0fzA1LLpQJI5JUlTCAFgSnN7ouCJQo5JQaiwmmJ6V92+O39
-	 sWrqt8K2MQ6+CUhRTLITC+yeXFlgIvIIHlnAxn0g7BkFftehQM5ZQc3Q26Wch01vqxUd5
-	 KLVnEN96NERjaBvJXAo5FNp+M6yZZTMHxgrS+i5JXGurHUmUx3sxoE0ESEWFmj/unMw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796797877;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pJXnIzQEgkuV7JH2y6H2LpeDZgpP+nXjsW/3AIW7ZlM=;
-	b=QIckCoPLBSE0rlfC/hPLtUjxX4mVHFSoyd3F/UhRM8bMTZKUte9oOZSp5VORl5Tf2JQU
-	 UKryE4ilLYyGAfLwTs1o9owqWIgkvKr3zCemc7qk9iKezKsTZfHmBPk/e2dAY83rIyz5a
-	 wtsGC0hGSBnjxxhyqgeIYQ+uijMqOdC8JvHlcTC8FBS/HzE3ddntzLpSvGKIoYAN13PIs
-	 M937F5v/MHqMMyoBfxNQOuV3IergQ0xyTnWg9LpRKLV6HpK9OBzf7y3tRkY7xoWfYVC66
-	 l0xF0NK/qvMqpsLZaQaOmND690cwEdsOnPO2Sy24BF5KYEbqAGE0w7H2bw6SA8I7Xpw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4FEA91F0092B;
-	Wed,  9 Dec 2026 06:31:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796797877;
-	bh=pJXnIzQEgkuV7JH2y6H2LpeDZgpP+nXjsW/3AIW7ZlM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ftE++d24DBLDnu3Vc09aPshhTrK9GvQJBudlALewp8w9lW7WwtJSbWgtq5OVw3r/r
-	 EqD4AOT86jV+PKUltiOtME3GNhYBSPmO/1cgjvZ7ZmT4zQgh05h0m3We3K6GCe9jdY
-	 KCAOfIam3z+fj9uDiwGkt3T2r7G33qSPHZ5m6vXjVlpek505v/iUfrfRArbVAL22h9
-	 1w/rA6LolCheZEWz8nIfOtdUUktbFl28F07op9SlNuXSpFHcnlmdnpYWUR/s74fZXJ
-	 xRKWdD7aYHF5QjNk/2EEZV1ZGh33hszrYgL+HUePNyHSMNEh7DF9rP+/qiDlLJPDB5
-	 Yptnn27Qwiz3A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D166B5176A;
-	Wed,  9 Dec 2026 06:31:15 +0000 (UTC)
-From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
-Date: Wed, 09 Dec 2026 06:30:54 +0000
-Subject: [PATCH v3 3/3] arm64: dts: amlogic: c3: Add tempsensor controller
- node
+	id 1xbBMW-0000000Azm0-2RKr
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 09 Dec 2026 06:41:17 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1796798470;
+	bh=0gXCf/8HLBftvDaDQJiP1+IskeeikKIZftvC4VeZrGQ=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=IAujuQnsvvXl4rflHOCb5Skw0VAtYaSFiCXJq6obt3haOqdItj9WvlRbKPUetbHLU
+	 0D2QQyznWmaTu7L41FU+yoScXUPdsybp5vlTlJ2dUDHFSf/JfizN8HP/J7y/amBfHE
+	 OnpBqYT2Pb8mw20kOxEhpKNNs3+Oi5KJieeqDI/0LdirXdjhAd4aMVV2A2kOqEHRcV
+	 Au/fSZid4HKDkFvJnrzUyu4Li9m2A7gC0ClZtACTmLmifmGCXszacvD+AsKhFOFI2s
+	 VMJBF1CvwrDNWyvUIe1CVYAcjO2Mx/LhlUvHryQIeI76TZrR0IEqeja1PuKVXe3pat
+	 gS8NM/a980oVw==
+Received: from [127.0.1.1] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 58CE56151A;
+	Wed,  9 Dec 2026 14:41:08 +0800 (AWST)
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: Zi-Yu Chen <zychennvt@gmail.com>
+Cc: ychuang3@nuvoton.com, schung@nuvoton.com, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ mkl@pengutronix.de
+In-Reply-To: <20260916051827.919538-1-zychennvt@gmail.com>
+References: <20260916051827.919538-1-zychennvt@gmail.com>
+Subject: Re: [PATCH v4] arm64: dts: nuvoton: ma35d1: add CAN nodes
+Message-Id: <179679846829.1001522.6630651700762212704.b4-ty@b4>
+Date: Wed, 09 Dec 2026 17:11:08 +1030
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-c3-thermal-v3-3-cbf64958257c@amlogic.com>
-References: <20261209-c3-thermal-v3-0-cbf64958257c@amlogic.com>
-In-Reply-To: <20261209-c3-thermal-v3-0-cbf64958257c@amlogic.com>
-To: Guillaume La Roque <glaroque@baylibre.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>
-Cc: linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, 
- Xianwei Zhao <xianwei.zhao@amlogic.com>, 
- Liming Xue <liming.xue@amlogic.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796797873; l=1174;
- i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
- bh=yp2RpExLv3I+j9jUmfyogz7Kc64QZ7pxtsrpixP9O+8=;
- b=PMEncmsGnu5mTDVhxbt6WU4oh79sJyaXfGaz0uB+OmOASCPmcbUO2fJvGaerl5p7Q8I/8Ls73
- HOsimdmUOzgDmz1cRgNmV5OJStSyWjbz4E8y5yisp3yvkzvmBt0euaB
-X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
- pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
-X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
- auth_id=578
-X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261208_224116_832982_CCE8CED5 
+X-CRM114-Status: UNSURE (   6.83  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,52 +72,27 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: xianwei.zhao@amlogic.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+On Wed, 16 Sep 2026 13:18:27 +0800, Zi-Yu Chen wrote:
+> Add controller nodes for the four Bosch M_CAN blocks found on the
+> Nuvoton MA35D1 SoC.
+> 
+> Additionally, configure pinctrl and enable CAN1 and CAN3 on the
+> MA35D1 SOM board. Also, update the APLL frequency to 160MHz to ensure
+> the CAN controllers receive the required input clock for 80MHz operation.
+> 
+> [...]
 
-Add the Tempsensor controller node for C3 SoC family.
-
-Signed-off-by: Liming Xue <liming.xue@amlogic.com>
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
----
- arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi
-index 4e6757a57fb9..0a57d4716e31 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi
-@@ -757,6 +757,17 @@ clkc_pll: clock-controller@8000 {
- 					      "fix";
- 			};
- 
-+			temperature-sensor@20000 {
-+				compatible = "amlogic,c3-cpu-thermal";
-+				reg = <0x0 0x20000 0x0 0x50>;
-+				interrupts = <GIC_SPI 30 IRQ_TYPE_LEVEL_HIGH>;
-+				clocks = <&clkc_periphs CLKID_TS>;
-+				assigned-clocks = <&clkc_periphs CLKID_TS>;
-+				assigned-clock-rates = <500000>;
-+				amlogic,ao-secure = <&sec_ao>;
-+				#thermal-sensor-cells = <0>;
-+			};
-+
- 			eth_phy: mdio-multiplexer@28000 {
- 				compatible = "amlogic,g12a-mdio-mux";
- 				reg = <0x0 0x28000 0x0 0xa4>;
+Thanks, I've applied this to the BMC tree.
 
 -- 
-2.52.0
-
+Andrew Jeffery <andrew@codeconstruct.com.au>
 
 
