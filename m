@@ -2,72 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2AC2606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 16:50:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D376560A5BC9
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 16:51:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q37g/GmJ;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Hxq4uET+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E6JtjJg2;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Ia8mjEhF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=xhsUZ8J3iDqD3l6VtpK6xmsnbP5tH+tF9bYbqUIhf9M=; b=Q37g/GmJboy4IQ
-	7Sno3pOHC9EqzN0JvyXmuuUKYCGE/lUtMM1n9x2cn51jFicS2jESzGlyNj5p8qsf/dUPTF010R5Ra
-	VprOWyqkKeJwHtL2SKihPYSs2yX6ei1aQI93KWsAggM8j6YcOHNbayhPDYX/NtGUwUi2Vu1lhzi2R
-	0Zd+L90rvEJXWQYii8PH6qSL7+EO3SoShhO7pVfzSKlWUSSAuWSEjrKe11DPEoJckaO9usMxo/D4O
-	LQ43FSsqrRyJfIw2DTCUU49Tgx32s7UIRvpE8LhWQOLueFtc/FQ4zoGnX3ESWDdsMGlk9N8VvqMug
-	P3s6EotQJixQ529O5Q5g==;
+	List-Owner; bh=OH7FVtz0lyqS+f10ycw8wBoByMkpy+22qk/BAzCDK7Y=; b=E6JtjJg2u25cMt
+	X4ESe0zecnUL4gFpTSujrCewrhtErg5Iaq8sYyT8atEl3f79qnAHurv0EwnlEqd0QHyTXwtPxHvUR
+	71a5v/kydivVJQvb98I7wdG5494OP04+0OUpd4pSt3zTWSi2zHqq6TYd9inW0WjHYSgZhBeQggsHD
+	5U9/hYl+pdn8S6DR7z6/1wIncHujec+mkgrdOF0pACBq+kqgdJ9VXlKu3TZ2eZC2hy2du16gAx4TG
+	dBSBALTqmSPwBDzusSiTpXqGRrssXeXDC3ENI50Wa/OyaPd+rY7ZASZq0/JPzYJ6Y3UGIVt8u7+Oe
+	8hhmJxBlgCoEUKGNXUBA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKsE-0000000CixH-2aAx;
-	Wed, 09 Dec 2026 16:50:34 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xbKsq-0000000CjaX-368D;
+	Wed, 09 Dec 2026 16:51:12 +0000
+Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbKs3-0000000CinA-0y05;
-	Wed, 09 Dec 2026 16:50:24 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796835021;
-	bh=G+49kM5XH3BHbndAtythrStLUmG1vXePfFMcCf9rOuE=;
+	id 1xbKsk-0000000CjV3-0mkI
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 09 Dec 2026 16:51:10 +0000
+Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id BCAB4DDE;
+	Wed,  9 Dec 2026 17:48:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796834899;
+	bh=w2ZG4TsfmxQCVqTBlEyelaxwTjuufGasdd9LJofLlkk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Hxq4uET+qP45OGc09eBe3POtQw7s+3p2gJENR2Ty7fH4snLVI7ktR3IKUMirZHT/c
-	 W8K3J6qHagMQU3JfO7chvNB1Q9559OIPBnm7Xesm+HKEMOwo6vKLlw3u8NMffTSEeD
-	 0ZAxV30EuS166pT5aHvreijsVVCeQlW2DX0jBXH/prXWqw9SYf3ePMxah3XAzFHB3p
-	 A/cK1kBeUJZRXZbeSRzd+brhNCQSm7hU2pokAklYnT0h0+Y0FmpgwIwl8VusEuf/xq
-	 kxcUvs2BZfKZ+rA6DNCRDjFl2bWCkL/M8XTrfi4rl02/USbkbUAKLpC+OlAmD9wGoT
-	 dMM2Xhwc3Tcsg==
-Received: from [192.168.0.15] (unknown [100.64.0.170])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: detlev)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 06C7B17E02C7;
-	Wed, 09 Dec 2026 17:50:19 +0100 (CET)
-From: Detlev Casanova <detlev.casanova@collabora.com>
-Date: Wed, 09 Dec 2026 11:50:14 -0500
-Subject: [PATCH v7 3/6] media: v4l2-core: Add a unique client ID to v4l2_fh
+	b=Ia8mjEhF2Pg5PmL/Sa46xxb5BFddrEtmzrdA3D3OQTt0uBNmvD3WypabZwlbjhuQX
+	 LoJf0PXdsk4DxpkXNqvkZsLk8spEM5QxQDGofSeglsu4Zq88HdKms2IV2j2WRkrpu4
+	 b6pjBjBF4/53P2gvTJjosO5c+6mkG3pgbg5uUv1U=
+From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Date: Wed, 09 Dec 2026 18:50:28 +0200
+Subject: [PATCH v6 05/12] drm/tidss: oldi: Use a local 'dev' variable in
+ tidss_oldi_init_one()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-v4l2-add-fdinfo-v7-3-ae4a290985b7@collabora.com>
-References: <20261209-v4l2-add-fdinfo-v7-0-ae4a290985b7@collabora.com>
-In-Reply-To: <20261209-v4l2-add-fdinfo-v7-0-ae4a290985b7@collabora.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
- Heiko Stuebner <heiko@sntech.de>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-rockchip@lists.infradead.org, kernel@collabora.com, 
- Detlev Casanova <detlev.casanova@collabora.com>, 
- linux-arm-kernel@lists.infradead.org
-X-Mailer: b4 0.15.2
+Message-Id: <20261209-beagley-ai-display-v6-5-191e4892223a@ideasonboard.com>
+References: <20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com>
+In-Reply-To: <20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Aradhya Bhatia <aradhya.bhatia@linux.dev>, Nishanth Menon <nm@ti.com>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, Swamil Jain <s-jain1@ti.com>, 
+ Devarsh Thakkar <devarsht@ti.com>, 
+ Louis Chauvet <louis.chauvet@bootlin.com>, Jyri Sarha <jyri.sarha@iki.fi>, 
+ Jayesh Choudhary <j-choudhary@ti.com>, Aradhya Bhatia <a-bhatia1@ti.com>, 
+ Tero Kristo <kristo@kernel.org>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
+ Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3113;
+ i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
+ bh=w2ZG4TsfmxQCVqTBlEyelaxwTjuufGasdd9LJofLlkk=;
+ b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrGYbsqxqm6VCNjnXJE+1NdY5p7xqL4opgjyfMs
+ ObkUkofh1WJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCaxmG7AAKCRD6PaqMvJYe
+ 9WEbD/9wzxx08OQS+4zOfv/H4UqZmGBrnudgt8hKP5y4RSglkSQN/QM1DU82EsvQ2uhG11FuJgu
+ n3retpim9Z0MD9NG0fpBNNJljtLoZNuFE97Jfq+NlH19uzfGC46CJSsfaSNEQqVBUBw5+R/UVVJ
+ hgwC027GvHDQ0sxEZnrCzWmHF/06wBy3HCZXxluqRUF6KFgX/ci4cchpQvngzU0U5eQxmfblLra
+ XZ7CeZ0pCF+TLcEbl39gJC1KQAD2WSQS4lSW2mtyfU6CoI1De2SpsvvSCXd+orGL5F+Of0mPiWP
+ MYVXkADI0Gc+ZgNPA04BIwCz+aHcpTy++po5lUqqHqNoYYGbXp1avTqGoJ6cqze/eM3CXqIo2XH
+ dKjGfFvWYXWitkWhbZqO8RwqHhK0093Nt+1tirJ7fFGB3saRjt1LPrT9wYMDiFaNCpKyoutyatP
+ DniC1EMpz534D0NwXQP4dqPCdiUWhYB90oGmNUggNinxf3NjkKUJ9KyywsQB36tt8dNjbNDjFnI
+ 47xH7HkRIWJ6w5kpHgKWSd7pVL4TMP+JkpHJ0/dropdkbZk3HFsuaHapVi+/Bg9FsPMQqqhizy2
+ /IffDE+A03NupClUGRPwA9LZPAM41j8Fu8oPXuv3cfjCyYeDoKx+qXFEinT34nWv+ZD3T8fzhY/
+ tzoUNnXwQRbDPvA==
+X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
+ fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_085023_453750_5391BF08 
-X-CRM114-Status: GOOD (  14.10  )
+X-CRM114-CacheID: sfid-20261209_085106_394788_86AC572A 
+X-CRM114-Status: GOOD (  15.76  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -87,96 +104,85 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The generic /proc/<pid>/fdinfo/<fd> header only reports the inode of the
-/dev/video<N> device node, which is shared by all opens of that device.
-Userspace tools scanning fdinfo therefore cannot tell whether two file
-descriptors (from dup(), fork() or SCM_RIGHTS) refer to the same V4L2
-context or to independent opens, leading to double-counting of
-cumulative per-context data.
+tidss_oldi_init_one() uses tidss->dev in multiple places. OLDI will be
+converted into an aux device, and tidss->dev will no longer be a valid
+way to refer to the device. To simplify the upcoming change, change the
+function to use a local 'dev' variable.
 
-Add a client_id to struct v4l2_fh, allocated from a global 64-bit
-counter in v4l2_fh_init(), so that it is unique across all V4L2 devices
-and never reused. Expose it from the V4L2 core as the "v4l2-client-id"
-fdinfo key, similar to "drm-client-id" in DRM.
+No change in behaviour.
 
-Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
+Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 ---
- drivers/media/v4l2-core/v4l2-dev.c | 3 +++
- drivers/media/v4l2-core/v4l2-fh.c  | 4 ++++
- include/media/v4l2-fh.h            | 3 +++
- 3 files changed, 10 insertions(+)
+ drivers/gpu/drm/tidss/tidss_oldi.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/media/v4l2-core/v4l2-dev.c b/drivers/media/v4l2-core/v4l2-dev.c
-index d19c080881a4..ae7fcc637081 100644
---- a/drivers/media/v4l2-core/v4l2-dev.c
-+++ b/drivers/media/v4l2-core/v4l2-dev.c
-@@ -30,6 +30,7 @@
- #include <media/v4l2-device.h>
- #include <media/v4l2-ioctl.h>
- #include <media/v4l2-event.h>
-+#include <media/v4l2-fh.h>
- 
- #define VIDEO_NUM_DEVICES	256
- #define VIDEO_NAME              "video4linux"
-@@ -500,6 +501,8 @@ static void v4l2_show_fdinfo(struct seq_file *m, struct file *filp)
- 	seq_printf(m, "v4l2-driver:\t%s\n",
- 		   parent ? dev_driver_string(parent) : vdev->v4l2_dev->name);
- 
-+	seq_printf(m, "v4l2-client-id:\t%llu\n", file_to_v4l2_fh(filp)->client_id);
-+
- 	if (vdev->fops->show_fdinfo)
- 		vdev->fops->show_fdinfo(m, filp);
- unlock:
-diff --git a/drivers/media/v4l2-core/v4l2-fh.c b/drivers/media/v4l2-core/v4l2-fh.c
-index b184bed8aca9..803f45a6a150 100644
---- a/drivers/media/v4l2-core/v4l2-fh.c
-+++ b/drivers/media/v4l2-core/v4l2-fh.c
-@@ -9,6 +9,7 @@
-  * Contact: Sakari Ailus <sakari.ailus@iki.fi>
-  */
- 
-+#include <linux/atomic.h>
- #include <linux/bitops.h>
- #include <linux/slab.h>
- #include <linux/export.h>
-@@ -18,11 +19,14 @@
- #include <media/v4l2-ioctl.h>
- #include <media/v4l2-mc.h>
- 
-+static atomic64_t v4l2_fh_client_id = ATOMIC64_INIT(0);
-+
- void v4l2_fh_init(struct v4l2_fh *fh, struct video_device *vdev)
+diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/tidss_oldi.c
+index f5af745d5de8..e8cbe232e3c1 100644
+--- a/drivers/gpu/drm/tidss/tidss_oldi.c
++++ b/drivers/gpu/drm/tidss/tidss_oldi.c
+@@ -473,6 +473,7 @@ void tidss_oldi_deinit(struct tidss_device *tidss)
+ static int tidss_oldi_init_one(struct tidss_device *tidss,
+ 			       struct device_node *oldi_tx)
  {
- 	fh->vdev = vdev;
- 	/* Inherit from video_device. May be overridden by the driver. */
- 	fh->ctrl_handler = vdev->ctrl_handler;
-+	fh->client_id = atomic64_inc_return(&v4l2_fh_client_id);
- 	INIT_LIST_HEAD(&fh->list);
- 	set_bit(V4L2_FL_USES_V4L2_FH, &fh->vdev->flags);
- 	/*
-diff --git a/include/media/v4l2-fh.h b/include/media/v4l2-fh.h
-index aad4b3689d7e..c4220582d620 100644
---- a/include/media/v4l2-fh.h
-+++ b/include/media/v4l2-fh.h
-@@ -27,6 +27,8 @@ struct v4l2_ctrl_handler;
-  * @list: list of file handlers
-  * @vdev: pointer to &struct video_device
-  * @ctrl_handler: pointer to &struct v4l2_ctrl_handler
-+ * @client_id: globally unique identifier of this file handle, used to
-+ *	       distinguish duplicated and shared file descriptors
-  * @prio: priority of the file handler, as defined by &enum v4l2_priority
-  *
-  * @wait: event' s wait queue
-@@ -43,6 +45,7 @@ struct v4l2_fh {
- 	struct list_head	list;
- 	struct video_device	*vdev;
- 	struct v4l2_ctrl_handler *ctrl_handler;
-+	u64			client_id;
- 	enum v4l2_priority	prio;
++	struct device *dev = tidss->dev;
+ 	struct tidss_oldi *oldi;
+ 	struct drm_bridge *bridge;
+ 	u32 parent_vp, oldi_instance;
+@@ -501,7 +502,7 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
  
- 	/* Events */
+ 	link_type = get_oldi_mode(oldi_tx, &companion_instance);
+ 	if (link_type == OLDI_MODE_UNSUPPORTED) {
+-		ret = dev_err_probe(tidss->dev, -EINVAL,
++		ret = dev_err_probe(dev, -EINVAL,
+ 				    "OLDI%u: Unsupported OLDI connection.\n",
+ 				    oldi_instance);
+ 		return ret;
+@@ -524,7 +525,7 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
+ 		 * Till that time, this driver shall error out if it
+ 		 * detects a clone mode configuration.
+ 		 */
+-		ret = dev_err_probe(tidss->dev, -EOPNOTSUPP,
++		ret = dev_err_probe(dev, -EOPNOTSUPP,
+ 				    "The OLDI driver does not support Clone Mode at present.\n");
+ 		return ret;
+ 	} else if (link_type == OLDI_MODE_SECONDARY_DUAL_LINK) {
+@@ -552,13 +553,13 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
+ 		 * We don't want to have an OLDI node connected to DSS
+ 		 * but not to any sink.
+ 		 */
+-		ret = dev_err_probe(tidss->dev, PTR_ERR(bridge),
++		ret = dev_err_probe(dev, PTR_ERR(bridge),
+ 				    "no panel/bridge for OLDI%u.\n",
+ 				    oldi_instance);
+ 		return ret;
+ 	}
+ 
+-	oldi = devm_drm_bridge_alloc(tidss->dev, struct tidss_oldi, bridge,
++	oldi = devm_drm_bridge_alloc(dev, struct tidss_oldi, bridge,
+ 				     &tidss_oldi_bridge_funcs);
+ 	if (IS_ERR(oldi)) {
+ 		drm_bridge_put(bridge);
+@@ -570,7 +571,7 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
+ 	oldi->oldi_instance = oldi_instance;
+ 	oldi->companion_instance = companion_instance;
+ 	oldi->link_type = link_type;
+-	oldi->dev = tidss->dev;
++	oldi->dev = dev;
+ 
+ 	/*
+ 	 * Only the primary OLDI needs to reference the io-ctrl system
+@@ -590,8 +591,7 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
+ 			return ret;
+ 		}
+ 
+-		oldi->serial = devm_get_clk_from_child(tidss->dev, oldi_tx,
+-						       "serial");
++		oldi->serial = devm_get_clk_from_child(dev, oldi_tx, "serial");
+ 		if (IS_ERR(oldi->serial)) {
+ 			ret = dev_err_probe(oldi->dev, PTR_ERR(oldi->serial),
+ 					    "OLDI%u: Failed to get serial clock.\n",
 
 -- 
-2.56.1
+2.53.0
 
 
