@@ -2,64 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1BE7606A686
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 17:33:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2CE7606A688
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 17:34:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H5MIUoDQ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xu/O04zV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sSzn03pD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJjAlSqb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=WTJ0ApbprO/S2KFiKFSVuGQAYcnyfbGeT3y+V1/+UFY=; b=H5MIUoDQltK+KV
-	3qy7blM7ZvrOrd+SugR2a1vmdTeWjfke3GmvLNB56tM3b9gwWTmiSZ3lXxvy1mvW+TAaPU0Z7x25W
-	JTwlztpEQbcsWcV8k4Yyt6alpWlZz/2buMZu/qfjyGtPbE+x+I6CE9/eKznFUPrIWXPw07KHyss4/
-	My03yomaT19CTKF9CfvX5pCUMHI/2MMk82UrSBgJgdTDuDYECW5PtUY9yRy0hhdA8qedIEs0iVPe8
-	Cg6UGbIDHznCZVWt+VbEplIntsfC/uOLjv2y/690vdn8nfZ6jPuloBRzenHy05Ru6yFcgGqUqvD0N
-	L+OGucjumB72U+/E7x4Q==;
+	List-Owner; bh=Age4nQoxUEIyyVN75VHw9RdRznUoFfSLiqby24vDUDs=; b=sSzn03pDrwziG/
+	5NC+1LitrBAuMFMeHuqBKKSSTyCWETqxQAmypH3z38kwVPr/rTdBS0npPyQDFtiSdsfU8XnxaK9Ht
+	EsJUPsutwkfwzvakuwDilMSHyzSvMFRrooFP/hrFk5/f5A4VBM4gsWLLJ0AKr+AvBAGGZHf+hy6pW
+	mPtW/Y7N+dOYhIDxSZaHN2Bl5BXKWYqUEGBm+LBs/ewMi+kxj1tJ4sehuGsMn0VNMXT6df5Khvwwx
+	0GTYDoY20vS0yYbOL4gT8Bh7NEkODsPKPSXACVjcDG5NkTJ277S+yqw6mP5qYaOer+dkgacQN+51u
+	K2PBOoLtmIfAxOOn1OBA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbLXs-0000000CrJZ-3d6I;
-	Wed, 09 Dec 2026 17:33:36 +0000
+	id 1xbLYA-0000000CrVN-48Ol;
+	Wed, 09 Dec 2026 17:33:54 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbLXr-0000000CrIo-0qNP
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 17:33:35 +0000
+	id 1xbLY9-0000000CrUS-2pww;
+	Wed, 09 Dec 2026 17:33:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EDCBF4363E;
-	Wed,  9 Dec 2026 17:33:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EB5F1F00A04;
-	Wed,  9 Dec 2026 17:33:29 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6EC7542AD4;
+	Wed,  9 Dec 2026 17:33:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 787061F00936;
+	Wed,  9 Dec 2026 17:33:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796837614;
-	bh=WTJ0ApbprO/S2KFiKFSVuGQAYcnyfbGeT3y+V1/+UFY=;
+	s=k20260515; t=1796837633;
+	bh=Age4nQoxUEIyyVN75VHw9RdRznUoFfSLiqby24vDUDs=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Xu/O04zVAs7zBelsVjdzqipEESfHlcRx2D8FPGPyClp1PtkWEZpmAjVdFcREQLUSE
-	 oOUK08NbzjAYCjKFDVMHbTRw5j0lT6c29Pdel4SA0KyBDl9oEsTSetzVjwNlzm7UxP
-	 fzDAAcLZh22xijFSVykM2JQaQrNaTd46Ig/BBS6hZ4ayf6ZYdLDOc2ZTC0yas8cj6d
-	 pZ5RPBJsilkJ7Ih6s1iHBmUgP4M1D2DcIz19zV2R9x09F8sKRzJzHrPEZglLk/wwO2
-	 crwtwTrqLGjp2Y2oWYt6ROFkJtEWJjDGG0A05ISaCcX8exhAu6c5u41Kx3I2V2Sx3Z
-	 w7sDdhegJ1lFA==
+	b=oJjAlSqb9go4h6PTSKcNVzf8/M0/xpprEA0CSt5QdfyEbBVBLJhBfSWjF+zsMBRNv
+	 dY5Y9VxbjKZuTgsrP2rewNfbFXnN6Icq7BqgNh0teDM6s7gu2qNiez+tm6p4kglPPs
+	 AHu2XcvwunlDm1VrNLSPw0HAJ/jc+cINMNm9jm/G7yyl3GLpmxrtI3kwbOa771R3hk
+	 9sKQt8esC3fM8ZSH44AucZCgR3QzXPPK24mYwh1kUG3uhN13dSbEfJH/gER5lphT9h
+	 Z0hpVC4Kk/53W4b0eJtnzegYfQ5IGejHxCLp7CfJOeLTqOx8GQT/W6ANTM2aE3Ksyo
+	 t9d0ONo+OAEoA==
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: linux-pci@vger.kernel.org, Stefan Ghetu <stefan.ghetu@nxp.com>
-Cc: imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Richard Zhu <hongxing.zhu@nxp.com>, 
- Lucas Stach <l.stach@pengutronix.de>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Sahil Malhotra <sahil.malhotra@nxp.com>
-In-Reply-To: <20261124131432.695946-1-stefan.ghetu@nxp.com>
-References: <20261124131432.695946-1-stefan.ghetu@nxp.com>
-Subject: Re: [PATCH] PCI: imx6: Fix kernel oops on user-mode external
- aborts
-Message-Id: <179683760899.687900.13689136123313269106.b4-ty@b4>
-Date: Wed, 09 Dec 2026 23:03:28 +0530
+To: lpieralisi@kernel.org, kwilczynski@kernel.org, bhelgaas@google.com, 
+ heiko@sntech.de, Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: robh@kernel.org, maz@kernel.org, pgwipeout@gmail.com, 
+ linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org
+In-Reply-To: <20261201-52610d65e6-pci-rockchip@mail.sdu.edu.cn>
+References: <20261201-52610d65e6-pci-rockchip@mail.sdu.edu.cn>
+Subject: Re: [PATCH] PCI: rockchip-dw: Fix potential stale INTx handler on
+ probe failure
+Message-Id: <179683762895.688010.15361759140694055216.b4-ty@b4>
+Date: Wed, 09 Dec 2026 23:03:48 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -83,20 +77,20 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Tue, 24 Nov 2026 15:14:32 +0200, Stefan Ghetu wrote:
-> When a user-space process (e.g., memtool) accesses an OP-TEE protected
-> memory region, the SoC raises an external abort (FSR code 8). The
-> imx6q_pcie_abort_handler() registered for this fault code attempts to
-> decode the faulting instruction by directly dereferencing the saved PC:
+On Tue, 01 Dec 2026 20:29:50 +0800, Guangshuo Li wrote:
+> If host initialization fails, probe cleanup releases the Rockchip
+> controller but leaves the chained INTx handler and its domain
+> registered. Both retain pointers to the freed controller.
 > 
->     unsigned long instr = *(unsigned long *)pc;
+> Clear the chained handler and remove the unused domain before returning
+> the host initialization error.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] PCI: imx6: Fix kernel oops on user-mode external aborts
-      commit: 7d85a7415b7b98dfc50eca7dfdfdd35fdec0e725
+[1/1] PCI: rockchip-dw: Fix potential stale INTx handler on probe failure
+      commit: cc744aa829fa97cd9c698caf7cc6e327a7b14de9
 
 Best regards,
 -- 
