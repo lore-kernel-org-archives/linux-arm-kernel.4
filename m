@@ -2,98 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20551606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 07:13:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48948606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 07:17:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aNy5zZkb;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PDEdGm4K
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cHCNt8cH;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SU61maZR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=S7coD2IU51XEqW/oM07wxUYk+fnXQmQ2ljslR5ZOsEM=; b=aNy5zZkbIvb59Ft/NnwbllC2p/
-	gVpHQ9KpA6OB8mrMwjT9C/LpVX91ie2xmrn8N2Z5EHdcEgYj16zLDDx9+cQ6KouvlsOLwXLogFgVz
-	MyYWLDoEMYEv5iX9K9gq+DlO+LErbwWRe2KMCxIaS7+Qw7A5KFGMo8I5KUxPdzGltcwR5wlx6JyM1
-	AAxi5D/Xnp4F/U2lnCXwWgTouug39kNWjdn9L1xPqccv4f9h55313CFUrxoRt82DbhR9APR0lJyde
-	9O+V0+w0D0jzRjirT7hDx49gnJBDg43yPEhTNn/QhkGr4BvcNEc9BUVMeEmpB85MQ9zqs/qWAok4E
-	7ho/bvzw==;
+	bh=NuXmbUDA0ZCpcQjgTKeVgOEPuu4B00/BBq/GtG4QVdg=; b=cHCNt8cHtKUciEAS/qljwNC9cW
+	ymRiKE43kbr9lR5DNkOSZSG1AvmQX08ANkt1i12JdDMs5tza3EjCUzctjxIZqIvHE1u34t3mYV413
+	7hcKCdChgsUT6QVOkjmSgUvBAYjvkFSRxK+1DfLOKiaqzll2b+6hON59yWiYMmmLKzXD0DuNEuWGC
+	4V9qbmaca45ZWjaF9rH5mV3FmXY5kXcDkrZs1P+dDWR4CLOC3nUREIJZ2faCJ7UtQyuJIL9FM3tKw
+	ASYH5ER7UCpMz4b7S801GvRlkcyacOKk4Gt3gt1k4ZESsUc3q7Lk+7lt2LXo9KQTZ3nEmVH3NhSRL
+	xX2LfCtw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbBrJ-0000000B2m2-1w53;
-	Wed, 09 Dec 2026 07:13:01 +0000
-Received: from mail-wm1-x334.google.com ([2a00:1450:4864:20::334])
+	id 1xbBvM-0000000B3DY-0j33;
+	Wed, 09 Dec 2026 07:17:12 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbBr1-0000000B2if-2GgK
+	id 1xbBvK-0000000B3Cy-2Lrw
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 07:12:59 +0000
-Received: by mail-wm1-x334.google.com with SMTP id 5b1f17b1804b1-49d05d51553so3353145e9.2
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 08 Dec 2026 23:12:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796800361; x=1797405161; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=S7coD2IU51XEqW/oM07wxUYk+fnXQmQ2ljslR5ZOsEM=;
-        b=PDEdGm4KzPlYcAvFBb245BZjvNpSfOJo1wBC/Fhsm2U3KP/yXvU1PoF4k6cNBrCUFk
-         iRKny4a8ICUyntpYjfN7gO002v2wyCO8mJq391czNm30tdTVm6mT44rmLKfPOFV4ceQL
-         FQXtXHefqOhieEOfNI2XT7JKsTEr1qxpEUHfub7a7xRYpr4MshMx6lLrT22ue4a3NlcC
-         M/jWTxDhWbtrJ4Ko+ttJ/rW5yxo+r6WPjr4sT5TooRmSnQVBDqUyJ+PNmvkl4RjQSMtW
-         66UVH08DivYT85Es4HJcBQKJuDBzvVfYtIH1j2aNn8NVRR7Yflt0adsBun+eusZJiPNl
-         uvNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796800361; x=1797405161;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=S7coD2IU51XEqW/oM07wxUYk+fnXQmQ2ljslR5ZOsEM=;
-        b=WyoqkPq4uZAel5FyLnZdNc/PXLkLqRcbqWtDnzK1TTcPuqFbCkIjTTCAt+MRlBesEx
-         ogESWdIHt6G3h88m02jzeyXixFCwrUO6SV/HCOvEWoiZxmb4nwloAe3XV+1JwgJ/pUgu
-         If+XphA8Dt9K7YBa6BfEUyQt0ZBkzyo0Kbpn943BkFn5YT78cbPW/lPQvFT24SsksLY6
-         G/LHQwxSciPZKInXLZFuQqn8P2lddVzLzf3UTChdzijFVEXoknV+LF9tlgw5FSlStHwj
-         0EM+7MJk2M3N/lnfXApgZ8eO78Zhkzh6SvV6f9zTNzD1xqK8zDFkHnWoSlrjgoNKsFI1
-         /MTg==
-X-Forwarded-Encrypted: i=1; AL+hErH1l8GSYn5lI/La1Gzg0IX9Dqp8VmhPFdcefpuyD/aYJS51vlN2XfR4xM3TlO/PksUc2zqpKCL4SWMZaar8OPYq@lists.infradead.org
-X-Gm-Message-State: APuU4Z+rr/zUZIlJqOSp7i/V+aytqvfCQ9jBVjMvCvJ3hIqYIoRJu3HV
-	dUxD5GJodXyat2oO+esTHn8m7tzoh0RtSrSFvfewn3Idc/2eNpVQ5Cp4
-X-Gm-Gg: AZFdTZdUwCH8+dHrnMM1yjswYJZy8Vigq/p6XwY13mlqqLiPPjKR04acQYnBSRWw4BH
-	32XOfwgjQ2ldhoimMha7G83VlvkBE/svsqcpdbmem+SDW2nzf7fu29QSDJiI0gsyk6120b3sZU9
-	JxDdxWNFMK51cajbjOIS2OtutTq5SgFY8jJVW4oEYR917tDdDgNqrJZ0TLNePYaKWfZZHMW/U2h
-	SBhgrD7gzbUyI1nW51N+Vk2GSy71om4mP9qMXesoJiut2YfNDLVD2pSRbccrAMY6woBOohB1Z4H
-	5hYOaF/y3Uom59/PxQljgIp35YquLkaSvM0Cj6VdBQL9zOQ5w7TYnyk95c4Oszrp6ADSUXn4oH9
-	XQkvlhCPEeUsvQVhzQOxqcSUWjFU9uwaEPcLwp4DAUhMGOPrqLV5C9VT03wZujYiailPway0Pd+
-	QiIz4fZyEzBFcPKYIrGMuWeguhXghQrcijNxvyYXDot04OS0a+T4aKk8rxv02zRr7y5PYRhFfH2
-	TMSEDx9o13prmbwxFvuJW2PRL4OfPHBBdoXFf+H1QWUmzRAVKhTcKUfbCWqTCcgwQvS3sJbbZRO
-	UQzCr0urns6GkPZ9RNko3tgCCRGEyx5/PKFvtZPDAnstaOU3UIv1uYJcEnKh/MSSLft6IpdOpHJ
-	9pGClmZ1Bhfg1L9OOLFH3nZYTb14xXUlzyL/XTOTyNx0Vl1P1aW6OmiI=
-X-Received: by 2002:a05:600c:8b17:b0:4bb:db77:2a61 with SMTP id 5b1f17b1804b1-4bc0ed2ef02mr33937595e9.22.1796800361167;
-        Tue, 08 Dec 2026 23:12:41 -0800 (PST)
-Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bc11d10704sm12451905e9.15.2026.12.08.23.12.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 23:12:40 -0800 (PST)
-From: Christian Marangi <ansuelsmth@gmail.com>
-To: Stefan Roese <sr@denx.de>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Cc: Christian Marangi <ansuelsmth@gmail.com>
-Subject: [PATCH v5] i2c: mt7621: rework cmd/wait OPs to support atomic afer variant
-Date: Wed,  9 Dec 2026 08:12:33 +0100
-Message-ID: <20261209071235.407557-1-ansuelsmth@gmail.com>
-X-Mailer: git-send-email 2.55.0
+	Wed, 09 Dec 2026 07:17:11 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 074E241B10;
+	Wed,  9 Dec 2026 07:17:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0855B1F0092B;
+	Wed,  9 Dec 2026 07:17:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796800629;
+	bh=NuXmbUDA0ZCpcQjgTKeVgOEPuu4B00/BBq/GtG4QVdg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SU61maZR/+JCNCmAMK/d4IkbQLnYJhtXf9GBh7kwLfs7RAc9Io+AYPURNnZgCG7+g
+	 TNVHRJXUghhCcv1SiD5CiEZuR/Nb/GWzeK1+g7jtWHacQQ5DWT25zaKtRteHDzk5s3
+	 0iCD1EtuW23VKs/TqSzgKOshMNfcOxUv7rgVCH/7W0QlHCjSFYCchZnP4dHqCPujBL
+	 K/7caRrMTbbQUIp2IMeC/CBf3NgAds1SgW7MlenARmxNnhySFq+loPolW56lq4Ayw7
+	 /V/sr3tOCx4P16LANOAq+XuVWlsyBCR9K5m1+q13htYLNS3xgBwqBcOCWxCgWteugv
+	 1KHG7Yy9gZY8Q==
+Date: Wed, 9 Dec 2026 08:17:06 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: "roberhu001@163.com" <roberhu001@163.com>
+Cc: wens <wens@kernel.org>, "jernej.skrabec" <jernej.skrabec@gmail.com>, 
+	samuel <samuel@sholland.org>, robh <robh@kernel.org>, krzk+dt <krzk+dt@kernel.org>, 
+	conor+dt <conor+dt@kernel.org>, devicetree <devicetree@vger.kernel.org>, 
+	linux-arm-kernel <linux-arm-kernel@lists.infradead.org>, linux-sunxi <linux-sunxi@lists.linux.dev>, 
+	linux-kernel <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v3 1/2] dt-bindings: arm: sunxi: Add AiLian MR-DHV3 board
+Message-ID: <20261209-neon-turtle-of-enhancement-db6fd1@quoll>
+References: <20261206024158.31959-1-roberhu001@163.com>
+ <20261206024746.6838-1-roberhu001@163.com>
+ <179661770935.531324.15521577899827993978.b4-reply@b4>
+ <202612072351403950840@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_231252_918851_02B609F2 
-X-CRM114-Status: GOOD (  17.58  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <202612072351403950840@163.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,219 +74,74 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-It was reported the need for atomic operation on some Airoha SoC that
-makes use of I2C bus. Rework the cmd/wait OPs to suppor the xfer_atomic
-variant. To support this it's needed to do the readl poll in
-atomic context and special handling for device_reset.
+On Mon, Dec 07, 2026 at 11:51:40PM +0800, roberhu001@163.com wrote:
+> Hi Krzysztof,
+>=20
+> Thanks for the review.
+>=20
+> "ailian" is Shenzhen Ailian Technology Co., Ltd. (=E6=B7=B1=E5=9C=B3=E5=
+=B8=82=E8=89=BE=E9=93=BE=E7=A7=91=E6=8A=80=E6=9C=89=E9=99=90=E5=85=AC=E5=8F=
+=B8),
+> an ODM/OEM company based in Shenzhen, China. The MR-DHV3 board is one of
+> their Allwinner V3s OEM designs; the PCB silkscreen is "MR-DHV3_V1.0".
+>=20
+> I will update the vendor-prefixes.yaml description in the next revision
+> to use the full company name so it is easier to identify.
+>=20
+> Thanks,
+> Zunyi Hu
+>=20
+>=20
+> =C2=A0
+>=20
+>=20
+>=20
+> From:=C2=A0Krzysztof Kozlowski
+>=20
+>=20
+>=20
+> Date:=C2=A02026-12-07=C2=A012:28
+>=20
+>=20
+>=20
+> To:=C2=A0Zunyi Hu
+>=20
+>=20
+>=20
+> CC:=C2=A0Chen-Yu Tsai; Jernej Skrabec; Samuel Holland; Rob Herring; Krzys=
+ztof Kozlowski; Conor Dooley; devicetree; linux-arm-kernel; linux-sunxi; li=
+nux-kernel; Krzysztof Kozlowski
+>=20
+>=20
+>=20
+> Subject:=C2=A0Re: [PATCH v3 1/2] dt-bindings: arm: sunxi: Add AiLian MR-D=
+HV3 board
+>=20
+>=20
+>=20
+> On 2026-12-06 10:47 +0800, Zunyi Hu wrote:
+>=20
+>=20
+>=20
+> > Add the ailian vendor prefix and document the MR-DHV3 V1.0 board
+>=20
+>=20
+>=20
+> > compatible string.
+>=20
+>=20
 
-Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
----
+I understand nothing from above. Completely corrupted email. Be sure to
+read netiquette for mailing lists.
 
-Changes v5:
-- Rebase on top of linux-next
-
-Changes v4:
-- Split to dedicated patch
-- Reduce timeout to 250ms
-- Disable device_reset in atomic context
-
-Changes v3..v2:
-- No related changes
-
- drivers/i2c/busses/i2c-mt7621.c | 75 ++++++++++++++++++++++-----------
- 1 file changed, 51 insertions(+), 24 deletions(-)
-
-diff --git a/drivers/i2c/busses/i2c-mt7621.c b/drivers/i2c/busses/i2c-mt7621.c
-index e4fd2709fcbe..9d3508246abb 100644
---- a/drivers/i2c/busses/i2c-mt7621.c
-+++ b/drivers/i2c/busses/i2c-mt7621.c
-@@ -72,28 +72,39 @@ struct mtk_i2c {
- 	struct clk *clk;
- };
- 
--static int mtk_i2c_wait_idle(struct mtk_i2c *i2c)
-+static int mtk_i2c_wait_idle(struct mtk_i2c *i2c, bool atomic)
- {
- 	int ret;
- 	u32 val;
- 
--	ret = readl_relaxed_poll_timeout(i2c->base + REG_SM0CTL1_REG,
--					 val, !(val & SM0CTL1_TRI),
--					 10, TIMEOUT_MS * 1000);
-+	if (atomic)
-+		ret = readl_relaxed_poll_timeout_atomic(i2c->base + REG_SM0CTL1_REG,
-+							val, !(val & SM0CTL1_TRI),
-+							10, TIMEOUT_MS * 250);
-+	else
-+		ret = readl_relaxed_poll_timeout(i2c->base + REG_SM0CTL1_REG,
-+						 val, !(val & SM0CTL1_TRI),
-+						 10, TIMEOUT_MS * 1000);
- 	if (ret)
- 		dev_dbg(i2c->dev, "idle err(%d)\n", ret);
- 
- 	return ret;
- }
- 
--static void mtk_i2c_reset(struct mtk_i2c *i2c)
-+static void mtk_i2c_reset(struct mtk_i2c *i2c, bool atomic)
- {
- 	u32 reg;
- 	int ret;
- 
--	ret = device_reset(i2c->adap.dev.parent);
--	if (ret)
--		dev_err(i2c->dev, "I2C reset failed!\n");
-+	/*
-+	 * Skip device_reset in atomic context as it depends on the
-+	 * reset-controller correctly handling atomic operations.
-+	 */
-+	if (!atomic) {
-+		ret = device_reset(i2c->adap.dev.parent);
-+		if (ret)
-+			dev_err(i2c->dev, "I2C reset failed!\n");
-+	}
- 
- 	/*
- 	 * Don't set SM0CTL0_ODRAIN as its bit meaning is inverted. To
-@@ -126,27 +137,28 @@ static int mtk_i2c_check_ack(struct mtk_i2c *i2c, u32 expected)
- 	return ((ack & ack_expected) == ack_expected) ? 0 : -ENXIO;
- }
- 
--static int mtk_i2c_start(struct mtk_i2c *i2c)
-+static int mtk_i2c_start(struct mtk_i2c *i2c, bool atomic)
- {
- 	iowrite32(SM0CTL1_START | SM0CTL1_TRI, i2c->base + REG_SM0CTL1_REG);
--	return mtk_i2c_wait_idle(i2c);
-+	return mtk_i2c_wait_idle(i2c, atomic);
- }
- 
--static int mtk_i2c_stop(struct mtk_i2c *i2c)
-+static int mtk_i2c_stop(struct mtk_i2c *i2c, bool atomic)
- {
- 	iowrite32(SM0CTL1_STOP | SM0CTL1_TRI, i2c->base + REG_SM0CTL1_REG);
--	return mtk_i2c_wait_idle(i2c);
-+	return mtk_i2c_wait_idle(i2c, atomic);
- }
- 
--static int mtk_i2c_cmd(struct mtk_i2c *i2c, u32 cmd, int page_len)
-+static int mtk_i2c_cmd(struct mtk_i2c *i2c, u32 cmd, int page_len,
-+		       bool atomic)
- {
- 	iowrite32(cmd | SM0CTL1_TRI | SM0CTL1_PGLEN(page_len),
- 		  i2c->base + REG_SM0CTL1_REG);
--	return mtk_i2c_wait_idle(i2c);
-+	return mtk_i2c_wait_idle(i2c, atomic);
- }
- 
--static int mtk_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs,
--			int num)
-+static int mtk_i2c_xfer_common(struct i2c_adapter *adap, struct i2c_msg *msgs,
-+			       int num, bool atomic)
- {
- 	struct mtk_i2c *i2c;
- 	struct i2c_msg *pmsg;
-@@ -160,12 +172,12 @@ static int mtk_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs,
- 		pmsg = &msgs[i];
- 
- 		/* wait hardware idle */
--		ret = mtk_i2c_wait_idle(i2c);
-+		ret = mtk_i2c_wait_idle(i2c, atomic);
- 		if (ret)
- 			goto err_timeout;
- 
- 		/* start sequence */
--		ret = mtk_i2c_start(i2c);
-+		ret = mtk_i2c_start(i2c, atomic);
- 		if (ret)
- 			goto err_timeout;
- 
-@@ -181,7 +193,8 @@ static int mtk_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs,
- 			len = 1;
- 		}
- 		iowrite32(addr, i2c->base + REG_SM0D0_REG);
--		ret = mtk_i2c_cmd(i2c, SM0CTL1_WRITE, len);
-+		ret = mtk_i2c_cmd(i2c, SM0CTL1_WRITE, len,
-+				  atomic);
- 		if (ret)
- 			goto err_timeout;
- 
-@@ -209,7 +222,7 @@ static int mtk_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs,
- 				cmd = SM0CTL1_WRITE;
- 			}
- 
--			ret = mtk_i2c_cmd(i2c, cmd, page_len);
-+			ret = mtk_i2c_cmd(i2c, cmd, page_len, atomic);
- 			if (ret)
- 				goto err_timeout;
- 
-@@ -230,7 +243,7 @@ static int mtk_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs,
- 		}
- 	}
- 
--	ret = mtk_i2c_stop(i2c);
-+	ret = mtk_i2c_stop(i2c, atomic);
- 	if (ret)
- 		goto err_timeout;
- 
-@@ -238,17 +251,30 @@ static int mtk_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs,
- 	return i;
- 
- err_ack:
--	ret = mtk_i2c_stop(i2c);
-+	ret = mtk_i2c_stop(i2c, atomic);
- 	if (ret)
- 		goto err_timeout;
- 	return -ENXIO;
- 
- err_timeout:
- 	mtk_i2c_dump_reg(i2c);
--	mtk_i2c_reset(i2c);
-+	mtk_i2c_reset(i2c, atomic);
-+
- 	return ret;
- }
- 
-+static int mtk_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs,
-+			int num)
-+{
-+	return mtk_i2c_xfer_common(adap, msgs, num, false);
-+}
-+
-+static int mtk_i2c_xfer_atomic(struct i2c_adapter *adap,
-+			       struct i2c_msg *msgs, int num)
-+{
-+	return mtk_i2c_xfer_common(adap, msgs, num, true);
-+}
-+
- static u32 mtk_i2c_func(struct i2c_adapter *a)
- {
- 	return I2C_FUNC_I2C | I2C_FUNC_SMBUS_EMUL | I2C_FUNC_PROTOCOL_MANGLING;
-@@ -256,6 +282,7 @@ static u32 mtk_i2c_func(struct i2c_adapter *a)
- 
- static const struct i2c_algorithm mtk_i2c_algo = {
- 	.xfer = mtk_i2c_xfer,
-+	.xfer_atomic = mtk_i2c_xfer_atomic,
- 	.functionality = mtk_i2c_func,
- };
- 
-@@ -283,7 +310,7 @@ static void mtk_i2c_init(struct mtk_i2c *i2c)
- 	if (i2c->clk_div > SM0CTL0_CLK_DIV_MAX)
- 		i2c->clk_div = SM0CTL0_CLK_DIV_MAX;
- 
--	mtk_i2c_reset(i2c);
-+	mtk_i2c_reset(i2c, false);
- }
- 
- static int mtk_i2c_probe(struct platform_device *pdev)
--- 
-2.55.0
+Best regards,
+Krzysztof
 
 
