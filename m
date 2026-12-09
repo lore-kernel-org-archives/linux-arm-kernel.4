@@ -2,67 +2,123 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C92C606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 05:50:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92230606A698
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 05:58:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rXRSU30O
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y+ExwSpS;
+	dkim=pass (2048-bit key, unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=cHIQAjLx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:Message-ID:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=y8RKVcptxdSQhv2k+Hv0hqT+hKeuxx/NcvSGgmaoljw=; b=rXRSU30Oq0rIkr8TaKuAcYRpBR
-	HQ+vHkrxSU3sk8wqHEDLKOi9nJyY49VtYFj01zgboJ8f/iqfErLNBXncWogvzD4aQ5LS3xRjPTijL
-	Fh3spit4p8dGRuq9CqDvUP24Vg70SJkZ2OeBW6HLmOQYOPdGa/NNmIRApE2Shy6fDgl8qySj9EvLD
-	FzSC7w4ztE3ODyZ8KhBKhXvP6TG7HOtDMe2wFKyOo3FZ+1InCKEghcswWGlzIYHoPoEmOcx/amT04
-	hBhJRNeOkL1jOD1Omwdy7o5MgSskqj5eXavMriZcLQhwjeI7UsQy+rYAbxER1g0yFs9DxecFaq+8V
-	lmtEc4KQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=gI7ebfQtTL7fg7TZmBWMM0biOQtkqPBPOD3pA0/LuxA=; b=Y+ExwSpSEBM8MQ
+	4SKfgkOknG7ald6OyKHku+Rvmsq37I07QBcr5sIW93I7p9MjKcXMLq/p3fODr21uGmCURGxHNmekX
+	98YjDi23CY5+lvi4HEN5BMyGFJGi9h5thGqACOtVJp0hKWYzwnodbiDRYyHNwz3kdbLOOrRX2ynon
+	/qh401OClsC6PIgVq4+JHSEyxpoygj8Jrf8vT313ZOscbELU7XHtIZSqFw3cKeCkXxESlAhOK9vTT
+	iamtPDIp3FMluBy1VQXWrw9eQry+Q7r4Be1klId5L45MrMOHd5liQDwa6s6wEWyDbEa9GTb8o1iZF
+	+VDNpYFADssf9eZwnC0w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbAZF-0000000AuOX-2sza;
-	Wed, 09 Dec 2026 05:50:19 +0000
-Received: from mail.aspeedtech.com ([211.20.114.72] helo=twmbx01.aspeedtech.com)
+	id 1xbAh0-0000000Auof-1B49;
+	Wed, 09 Dec 2026 05:58:20 +0000
+Received: from mail-eastus2azon11020082.outbound.protection.outlook.com ([52.101.56.82] helo=BN1PR04CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbAZC-0000000AuO1-0QxM
+	id 1xbAgr-0000000AunT-3hoz
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 05:50:16 +0000
-Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Wed, 9 Dec
- 2026 13:50:07 +0800
-Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Wed, 9 Dec 2026 13:50:07 +0800
-From: Cooper Huang <cooper_huang@aspeedtech.com>
-Date: Wed, 9 Dec 2026 13:50:07 +0800
-Subject: [PATCH v2] arm64: dts: aspeed: Enlarge AST2700 EVB kernel
- partition to 12 MiB
+	Wed, 09 Dec 2026 05:58:16 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KIxPWgEpZxecgXV62uzeEc1s/UlCg43TcVSam0vC7lUc261VvSWTIVsfeR3y/teiEX2bTDfDsnavGiNf7/hcDrBl58AIX1CwjlC3sPVJqYP4s3Nu9L7cFMh7WhQFOZiGkJWfaMG+LDAK7Tt9JdIIFLDsaGIDPxnIqbjJEnObCrsZ30dk4acPOLbvSlLaxvKxanE6BfUzB+5EQ34nE2OWHwMhdPnzbm2P2xWN9StY4cPehTY/1kG9m5NRzKP2T73rxiJ0UWRSJXxERbQvkFIxEWr/zDsiVpFDxE3sxGaP1RsUrDMcY1hViU5Gee1FsI8jtHDns5DZptvTu10QO47tKg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=gI7ebfQtTL7fg7TZmBWMM0biOQtkqPBPOD3pA0/LuxA=;
+ b=JjkXU3SnrdibHFaFUM0Ui2Tcoa8mG6xEl4jDOvU0sj+WlQdVxR/aWsu6wRBDdM4qim0WGsncX2utvwC2cqnc9yDYKC1YjyoSrdB2rgJEuqz/suwZysfTqjh9BdTDEritgQ3c6emyBwsexVWUepCY16yCnZkSvp2X81cCQou1CLdsCnyM7UE5nXBBVtUHlh8CBDrHRh82AkbLJDxgDHCiDUxoXtjlBMG8BLA2y0M/kpUFPjb7Q6p2BtAybXLEveXSLza6SNgr442jy3PvR+g9dLnL17GTKB3PkQdauI6acNUbuKt6ynp+El/3R+TM1A30KmJQbqqwXaNp+qzD5lO7HQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 64.62.143.114) smtp.rcpttodomain=amd.com smtp.mailfrom=axiado.com; dmarc=none
+ action=none header.from=axiado.com; dkim=none (message not signed); arc=none
+ (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axiado.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=gI7ebfQtTL7fg7TZmBWMM0biOQtkqPBPOD3pA0/LuxA=;
+ b=cHIQAjLxZQAbWem1TiQMIZjlGqdd0lGys5+XOeSLRGEXvlD8OB2wml1NezBubUhSAZ8zvmE3YVW2SeJo6pWFDoWBQlwj0r/F3I2o3G8gQu9YTGN8S7iV8woXyIIxYLBMYU3BYdpSBfWID/+LbdObvYv+AGpvaYef4J/6ILAnmo+sxXhFxiSV6pMxIJC6vfA7X17enqYNlCmWaTGcYK6wGBKeIAeE4t92/g02/MG4ehbkayoqFDItSsRb4katLnMqGb/BepVmi5sOT21HwNNimSLwldLqL0ZdIYf7HfB7DXhV52cYVDjEub0Ke/Rd3y7fOC/wv4Gk1FR22zt6gagozg==
+Received: from BN0PR04CA0053.namprd04.prod.outlook.com (2603:10b6:408:e8::28)
+ by CH2PR18MB6421.namprd18.prod.outlook.com (2603:10b6:610:282::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 05:58:01 +0000
+Received: from BN2PEPF0000A992.namprd04.prod.outlook.com
+ (2603:10b6:408:e8:cafe::49) by BN0PR04CA0053.outlook.office365.com
+ (2603:10b6:408:e8::28) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
+ Dec 2026 05:58:01 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 64.62.143.114) smtp.mailfrom=axiado.com; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=axiado.com;
+Received-SPF: Fail (protection.outlook.com: domain of axiado.com does not
+ designate 64.62.143.114 as permitted sender) receiver=protection.outlook.com;
+ client-ip=64.62.143.114; helo=smtp.corp.axiado.com;
+Received: from smtp.corp.axiado.com (64.62.143.114) by
+ BN2PEPF0000A992.mail.protection.outlook.com (10.167.248.134) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Wed, 9 Dec 2026 05:58:00 +0000
+Received: from axz-uw1-build-vm02.corp.axiado.com (unknown [10.14.1.22])
+	by smtp.corp.axiado.com (Postfix) with ESMTPS id DF6144186B58;
+	Tue,  8 Dec 2026 21:57:59 -0800 (PST)
+From: Swark Yang <syang@axiado.com>
+Date: Tue, 08 Dec 2026 21:57:57 -0800
+Subject: [PATCH v4 1/2] dt-bindings: i2c: cadence: Add Axiado AX3000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261209-ast2700-evb-kernel-part-v2-1-b141c4948ff5@aspeedtech.com>
-X-B4-Tracking: v=1; b=H4sIAA7sGGsC/4WNQQ6CMBQFr0L+2m/aIkVceQ/DopSHNCqQtmk0h
- LtbuYDLmeTNWynAOwS6FCt5JBfcPGVQh4LsaKY72PWZSQmlpVANmxBVLQQjdfyAn/DkxfjIuux
- K2zRnGA3K68VjcO+9fGszjy7E2X/2oyR/9n8zSZYMPVSqPilb1dXVhAXoI+x4tPOL2m3bvtQOe
- fjDAAAA
-X-Change-ID: 20261029-ast2700-evb-kernel-part-63b3c998ea6e
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>, "Andrew
- Jeffery" <andrew@codeconstruct.com.au>, Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>
-CC: Tan Siewert <tan.siewert@9elements.com>, Vince Chang
-	<vince_chang@aspeedtech.com>, <devicetree@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-aspeed@lists.ozlabs.org>,
-	<linux-kernel@vger.kernel.org>, Chin-Ting Kuo <chin-ting_kuo@aspeedtech.com>,
-	Cooper Huang <cooper_huang@aspeedtech.com>
+Message-Id: <20261208-axiado-ax3000-cadence-i2c-support-v4-1-88e9e6f020f3@axiado.com>
+References: <20261208-axiado-ax3000-cadence-i2c-support-v4-0-88e9e6f020f3@axiado.com>
+In-Reply-To: <20261208-axiado-ax3000-cadence-i2c-support-v4-0-88e9e6f020f3@axiado.com>
+To: Michal Simek <michal.simek@amd.com>, Andi Shyti <andi.shyti@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, linux-i2c@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ openbmc@lists.ozlabs.org, Swark Yang <syang@axiado.com>, 
+ Conor Dooley <conor.dooley@microchip.com>
 X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1084; i=syang@axiado.com;
+ h=from:subject:message-id; bh=Ni09+r/uPeL5YL4dyMkafFAAiTtRO/jQhmL9LLqQcbo=;
+ b=owGbwMvMwCHWlWK8+EozbyzjabUkhmyJt8/1T1db8KayfXm859OxR2IhLHYa9670qZ0+ISHGe
+ 8Ge2exJRykLgxgHg6yYIstXnW/5J3O173XuXVkKM4eVCWQIAxenAExE7igjw9zS1aIHveKnblm6
+ pz24K2aKhOPD7RcjPQL3HyqRjrpw4jAjQ7ebkr2Bw7XCuKzQveejbTidDkZNf54pZVx6saekdqM
+ iGwA=
+X-Developer-Key: i=syang@axiado.com; a=openpgp;
+ fpr=F52CF66FC96D2BDE89BDA9758A6433A3D4830D5D
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN2PEPF0000A992:EE_|CH2PR18MB6421:EE_
+X-MS-Office365-Filtering-Correlation-Id: 980bebf0-777f-4d21-6119-08df55b961d4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|36860700016|1800799024|23010399003|7416014|376014|261009223027099003|18002099003|22082099003|56012099006|10067099003|261102123227099003|261021121427099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info: 5GsvWmUF3NewBDMndChNoiDMU0E8AjvFf5+JUreRAuXqagVqxf8cs/9Mi9UPTqYW4PqhCvsCukBBZaBNktgyyRxuOiKNsgJRRUAnqoUarM3g8N44VaMFQx4lSNKFIba4AOx8ZzntX+LA5bfAp2Mci0KuMQQLYHp7AZUH9KcvvOGQUILw7TA5Ut/qZWYDg1fZudRHv5VOOpxGj5oxX5vY8hiJgGlN5+Jit3J1Ih2GEex3F0oGzeToIIOpHNkl/xnLmuAwxJsXRnYEfF8IXDhyHD0GQTXjsL2PEvsa1MzwQk5wBFoAaOu3doln7h0177xwpVtSIqKEM85TsWBGulvREKfuRRb0vTA9R5UOWc1LZYhtwP79xjA4z5IcpuAdpM3ItyubWa1QFoqFOLHWKVK53mnnbxq4fGJoF+GoXykVXCaehbeCfo9toWwb2RH52wwI/92nM+fXPfynUgfrwDJ0ZPHiOolVTjG6W661ZeHrFFf+y6GAEndjM2wS6OfqJKMo6Yv0jAo/VERu/YLga1ofUeRRjsUJ6rA+8TMxHQkQhF2mL9fMY5opRnOK9VlpYF/jY93Jjelq8QKvt/74oif06gmhXRRbQTHozXoA1i/XkuJ+oUnC1IUi5/DVimp88w0/HiuyOHddkTmp/PjNCTmcGnPDPZZboIdEXKWzMwTFizBnbKM++NR+AyLrlQye71cSSqqt71ZR/900LTX0KyT7oA==
+X-Forefront-Antispam-Report: CIP:64.62.143.114;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtp.corp.axiado.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(1800799024)(23010399003)(7416014)(376014)(261009223027099003)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261021121427099003)(261026121527099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: rapOsF1UutX1zse/f9UthKElRXykauB7ImpRokFmTlrPZ1NaVguRWKf+Jn54nlMOCdU46foWgbjvYLiYWTmczRAWSrdXjVKMGxGeO+sa9yHo9aCtMjNYll7BhUaKqwoMFYlvASG89NyewZCc/THIcoaMTDoYjUeuRvUme6UosxsgUFcpWE/6ZGaH2itapETxNqXPX3ngodnWOnI2hVatF1KIW6WNuwLbssQQsP3hSJZfgYSQ/oDIWbbh+t5ZmnbunIedgkAkRsIVABnFOX/E5JIDec21oLlIHoZp0MGxDP4Ok4qPUCtT7x9pdNSWqkrPUBwBvio621C2ATSoCw4PgAfdU6wgR9Mdczt2mc05xE0W2BzMGeO72jUUBOpqM35KxiHJSQA4vu3TEzUpi+vb5JtnzneXX544FlozjHJtC47X1sdWvTBJF2tV+rYyUpJ8
+X-OriginatorOrg: axiado.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 05:58:00.6766
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 980bebf0-777f-4d21-6119-08df55b961d4
+X-MS-Exchange-CrossTenant-Id: ff2db17c-4338-408e-9036-2dee8e3e17d7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=ff2db17c-4338-408e-9036-2dee8e3e17d7;Ip=[64.62.143.114];Helo=[smtp.corp.axiado.com]
+X-MS-Exchange-CrossTenant-AuthSource: BN2PEPF0000A992.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR18MB6421
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_215014_176382_01FDA0D9 
-X-CRM114-Status: GOOD (  15.66  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261208_215815_523846_D4CA5F3E 
+X-CRM114-Status: UNSURE (   8.29  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,96 +129,40 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-22.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chin-Ting Kuo <chin-ting_kuo@aspeedtech.com>
+The Axiado AX3000 SoC integrates the Cadence I2C controller.
+Add a specific compatible string "axiado,ax3000-i2c" to support
+its hardware features, including SMBus Quick command capability.
 
-The 128 MiB flash layout of the AST2700 EVB reserves 9 MiB for the
-kernel FIT image, which is no longer enough. With the LZMA-compressed
-kernel and ast2700-evb.dtb built from mainline at
-v7.4-rc1-132-g05441d697f7f using aspeed_g7_defconfig from ASPEED's
-SDK [1], and the phosphor initramfs from ASPEED's OpenBMC SDK, the
-FIT ranges from 10.8 KiB under 9 MiB to 69.1 KiB over it across
-GCC 13.2, 14.2, 15.3 and 16.2.
-
-The compressed kernel is about 84% of the FIT and the initramfs about
-15%. The FIT grew by 65-72 KiB from v7.2 to v7.3 and by another
-85-98 KiB up to the build above. Removing glibc libraries that the
-initramfs binaries do not directly link against could save about
-160 KiB, although this has not been validated. Even with that saving,
-only about 90 KiB would remain free in the worst case. The mainline
-builds also lack some drivers enabled by the SDK configuration, so
-further upstream driver support may increase the kernel size.
-
-Grow the kernel partition to 12 MiB, which leaves about 2.9 MiB of
-headroom in the worst case above. Take the 3 MiB from rofs, which now
-starts at 0x1020000 and shrinks from 82.875 MiB to 79.875 MiB; the
-EVB rofs image from ASPEED's SDK is about 38.4 MiB. The end of rofs
-remains at 0x6000000, leaving the u-boot, u-boot-env and rwfs
-partitions unchanged and preserving the location of persistent
-data in rwfs.
-
-The 9 MiB layout matched ASPEED's SDK when it was added in
-commit e77bb5dc5759 ("arm64: dts: aspeed: Add initial AST27xx SoC
-device tree"). The SDK moved to this 12 MiB layout in August 2026
-[2][3], so the device tree again matches the images ASPEED provides
-for the EVB.
-
-Link: https://github.com/AspeedTech-BMC/linux/blob/76457d3afe2bd4022ca82dd9eb8fc48b84f0e9ab/arch/arm64/configs/aspeed_g7_defconfig [1]
-Link: https://github.com/AspeedTech-BMC/openbmc/commit/f6671e0eb6a2c542bf3162df7c69906df7b301b7 [2]
-Link: https://github.com/AspeedTech-BMC/openbmc/blob/438e761ed38644b77ba704c984cb607649bf2724/meta-aspeed-sdk/meta-ast2700-sdk/conf/machine/ast2700-default.conf [3]
-Signed-off-by: Chin-Ting Kuo <chin-ting_kuo@aspeedtech.com>
-Signed-off-by: Cooper Huang <cooper_huang@aspeedtech.com>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Signed-off-by: Swark Yang <syang@axiado.com>
 ---
-Sizes were measured with aspeed_g7_defconfig plus olddefconfig,
-"make Image.lzma aspeed/ast2700-evb.dtb", and mkimage with the same
-initramfs for every build. Full results:
-https://lore.kernel.org/r/20261116051541.3503805-1-cooper_huang@aspeedtech.com
----
-Changes in v2:
-- Explain why 12 MiB and why the space comes from rofs.
-- Add measured FIT sizes, the kernel/initramfs split and growth to the
-  commit message.
-- Describe the SDK layout history correctly.
-- Rebase onto the current aspeed/arm64/dt branch.
-- Link to v1: https://lore.kernel.org/r/20261029-ast2700-evb-kernel-part-v1-1-e6f52742c575@aspeedtech.com
----
- arch/arm64/boot/dts/aspeed/aspeed-evb-flash-layout-128.dtsi | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ Documentation/devicetree/bindings/i2c/cdns,i2c-r1p10.yaml | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/aspeed/aspeed-evb-flash-layout-128.dtsi b/arch/arm64/boot/dts/aspeed/aspeed-evb-flash-layout-128.dtsi
-index b54915f06efd..f54d53077538 100644
---- a/arch/arm64/boot/dts/aspeed/aspeed-evb-flash-layout-128.dtsi
-+++ b/arch/arm64/boot/dts/aspeed/aspeed-evb-flash-layout-128.dtsi
-@@ -16,12 +16,12 @@ u-boot-env@400000 {
- 	};
- 
- 	kernel@420000 {
--		reg = <0x420000 0x900000>; // 9MB
-+		reg = <0x420000 0xc00000>; // 12MB
- 		label = "kernel";
- 	};
- 
--	rofs@d20000 {
--		reg = <0xd20000 0x52E0000>; // 82.875MB
-+	rofs@1020000 {
-+		reg = <0x1020000 0x4fe0000>; // 79.875MB
- 		label = "rofs";
- 	};
- 
+diff --git a/Documentation/devicetree/bindings/i2c/cdns,i2c-r1p10.yaml b/Documentation/devicetree/bindings/i2c/cdns,i2c-r1p10.yaml
+index 4dc69d54f75d..a850b9e3e2cf 100644
+--- a/Documentation/devicetree/bindings/i2c/cdns,i2c-r1p10.yaml
++++ b/Documentation/devicetree/bindings/i2c/cdns,i2c-r1p10.yaml
+@@ -18,6 +18,9 @@ properties:
+       - enum:
+           - cdns,i2c-r1p10 # cadence i2c controller version 1.0
+           - cdns,i2c-r1p14 # cadence i2c controller version 1.4
++      - items:
++          - const: axiado,ax3000-i2c
++          - const: cdns,i2c-r1p14
+       - items:
+           - const: axiado,ax3005-i2c
+           - const: cdns,i2c-r1p14
 
----
-base-commit: c127302e0cd4e2c063146ecb827472a0f16b8732
-change-id: 20261029-ast2700-evb-kernel-part-63b3c998ea6e
-
-Best regards,
 -- 
-Cooper Huang <cooper_huang@aspeedtech.com>
+2.34.1
 
 
