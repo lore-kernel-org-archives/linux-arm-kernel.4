@@ -2,79 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 595FF60A2605
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 14:53:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 680E1606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  9 Dec 2026 14:58:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=scAeBt4J;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JmMjnyEh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SueyBvZ1;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EKmHh//P
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0Ro3VAXec/a/pbycHT0fToOAlhVOsDjNIjxsK6x7Do0=; b=scAeBt4JHm2Jcqhwtl9c/OmxQQ
-	QwTvXyLMqHkLwNu+flk/PhoEIw6Yl6OeYLcjk90mqoY3pAeY5F5mid+U166vcPEikvN1/2GHWINwA
-	g3dj/xLL54nHZxSMydLCbd8Sdveqdb8Is3FYVmy5rxXcdfbFqE/IzSrmH6iSywv/DgPT4M/uR8gNp
-	rd2Jpo0Uvor4arZDLjMcOkSuuG/BYBai45vfWBycZYmHr/C663FaGQ+42uMlT4YDWqw5DBILjx6XU
-	amvXpx9NI/qtF1h9zVvyTBzfJwMxpAEOWM7uRCrFjo+Q34cDn9sBBMxwSE2k66kUGJy78woDP+X1d
-	RMSUy6ng==;
+	bh=KqZWgvbTh1Ok7DYSgpXQakWK1hgXwe9mWkamK3t/TWw=; b=SueyBvZ1+xY9UsGUlSFsMWVJsv
+	w0SkKzHRqX7ZLKvnYkrzq/afZEvbu/nKhFCN5A5WiBVPurueKqRXQMsDvbH2A6UAlQTranNO7GQaJ
+	vuRDhX+EAHGuasVz9VGDVi+lygwc6pSRsFmWNe7/SGYP2mdxxp8F64BM+DSmWMu98mHXqQzueQ7fy
+	2/j5N/U2VioZwdjwPxgnjM8cfIJ3VNjfICYHFTcmyNvkGHb0SL7dYrdFTvPbQO6/EHbbAWtjJSNPB
+	S3xhsKrdmBDY+As8uJbZFZOKIrjQC7iDbUCjSeZsZY075G7HsbH9aQnwW/Nu2z7St9tEOqFmjFlhj
+	uE5WHfpg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbJ2z-0000000CLpW-0ism;
-	Wed, 09 Dec 2026 14:53:33 +0000
-Received: from out-42.mta0.migadu.com ([2001:41d0:1004:224b::2a] helo=mta0.migadu.com)
+	id 1xbJ7N-0000000CMXE-2wFc;
+	Wed, 09 Dec 2026 14:58:05 +0000
+Received: from [198.175.65.10] (helo=mgamail.intel.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbJ2w-0000000CLoJ-1t1p
+	id 1xbJ7K-0000000CMWm-2Hu7
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 09 Dec 2026 14:53:32 +0000
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=0Ro3VAXec/a/pbycHT0fToOAlhVOsDjNIjxsK6x7Do0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796828006; v=1; x=1797432806;
- b=JmMjnyEhokuHpcHX4f4fnvid3vzHBwXYsQhhrd8WEoLhJZ5mNRBl88h4HoLhUgx5ZAK6arue
- ohAvzrLvNR/2fon8khpY6+NdK9tqjxIAH+w9xNkIOhZGxe3pMdZmYvDWq913R8Th3cJ6kfoawQ5
- K0epQ/+kZp7lKhaGe00NKPiA=
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id a2a8bf4fbd9044d9;
-	Wed, 09 Dec 2026 14:53:26 +0000
-X-Mizu-Trace-ID: a2a8bf4fbd9044d9
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6ba4ce91e21so10752a12.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 06:53:26 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHzNTqnuakLuRQu2W6otfke25k1m/hbLBDXTMo4EB6n4vZ/huu/X9TFmajloWo44COvuicyGZLImp43jLgVCSrr@lists.infradead.org
-X-Gm-Message-State: AB4q+uHvOzzm8sa+8V5whH5N7JGgFt6bH8YhxO4alT+KLCZBZDFnEoSy
-	rFBNEj1/oRKQLTeqEE1+QjfONNx64XEUjh7RpmS+uT93v+JavlhGFphWLPIvxjBe5BZ+JaGx04j
-	yPeMMIYx+nAdd9YerBAp3OK2JzC58pVhyD8d3CB4O
-X-Received: by 2002:a05:6402:23c3:b0:6bb:c9ea:bb82 with SMTP id
- 4fb4d7f45d1cf-6beed037b27mr45821a12.2.1796828005496; Wed, 09 Dec 2026
- 06:53:25 -0800 (PST)
+	Wed, 09 Dec 2026 14:58:04 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796828284; x=1828364284;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=KqZWgvbTh1Ok7DYSgpXQakWK1hgXwe9mWkamK3t/TWw=;
+  b=EKmHh//POGaTnWylnxeSGEeFqOavvgOuNxGFm4f9X/Lh+g2D/DO2DQRw
+   Y2SbQUQjDXRgm3fJl4x/HigVSp3tolmjw1QYVCScQKk2vt9jvNPwH4dR5
+   gnOb4HBLYJz2PCX8TFxqkt9ucyPQxPsEnAg3WRlyFLR7q3mTLpJluBwbG
+   p8rExzXcmZKNbZVAUcyOKZhmww+QsQPXC6lZ1hLq+11w5uuQJjtBtyX3H
+   9LBHikt8Y10n1aScMCGUfg+p6GqN7tbSIPuCd5gh9VWXUUjCA+2uLkFi4
+   Aqb/z1fVuXh+TpbBvRQlCoKe8+BnhcBE28ewpQgezJgOrI8LyUeuV5Fu8
+   Q==;
+X-CSE-ConnectionGUID: Zfzk4gMyTISpoVQwPhqDGQ==
+X-CSE-MsgGUID: LxkgdyYJSfCURml+D8PJmg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5739624"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5739624"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 06:58:02 -0800
+X-CSE-ConnectionGUID: TiFDMvPoQTOcoE97NIfqRg==
+X-CSE-MsgGUID: IlXKJFwDSuS5rSwNPJG8/w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15690896"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.67])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 06:57:59 -0800
+Date: Wed, 9 Dec 2026 16:57:56 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Linus Walleij <linusw@kernel.org>, Lee Jones <lee@kernel.org>,
+	linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Jacky Huang <ychuang3@nuvoton.com>,
+	Shan-Chun Hung <schung@nuvoton.com>
+Subject: Re: [PATCH v2 0/4] gpio: Unify the GPIO controller node check
+Message-ID: <axlsdGiciYDpL2JM@ashevche-desk.local>
+References: <20261208184412.470788-1-andriy.shevchenko@linux.intel.com>
+ <s6a7nuzcqxrlw7qgfogdk5bit45nhuw2naflrmzutw6gzpit63@k4bf4rdks7id>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20260928152507.2116110-1-fuad.tabba@linux.dev>
- <20260928152507.2116110-3-fuad.tabba@linux.dev> <axlmAlb8ILqZKDph@gremlin>
-In-Reply-To: <axlmAlb8ILqZKDph@gremlin>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Wed, 9 Dec 2026 14:52:48 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTwRxpe_8dWhuLfrGWf2Q3s1Yn12Bx8ZKgTd3fLk8F3MgQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qgXjQcVNAtotTtPZ4YAQCe7LBzmv6_zN4oN1EoiE3llxn1LVy0z4IPU7g
-Message-ID: <CA+EHjTwRxpe_8dWhuLfrGWf2Q3s1Yn12Bx8ZKgTd3fLk8F3MgQ@mail.gmail.com>
-Subject: Re: [PATCH v1 02/10] KVM: arm64: nv: Don't WARN on an invalid VTCR_EL2
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, kvmarm@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, Joey Gouly <joey.gouly@arm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Steffen Eiden <seiden@linux.ibm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Jing Zhang <jingzhangos@google.com>, Karl Mehltretter <kmehltretter@gmail.com>, kvm@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <s6a7nuzcqxrlw7qgfogdk5bit45nhuw2naflrmzutw6gzpit63@k4bf4rdks7id>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_065330_649284_C58C2EDE 
-X-CRM114-Status: GOOD (  10.89  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261209_065802_651875_763CD407 
+X-CRM114-Status: GOOD (  15.13  )
+X-Spam-Score: -4.2 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,31 +89,31 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Lorenzo,
+On Wed, Dec 09, 2026 at 03:26:43PM +0100, Bartosz Golaszewski wrote:
+> On Tue, Dec 08, 2026 at 07:35:09PM +0100, Andy Shevchenko wrote:
+> > There are handful of drivers perform the same check in different variations
+> > over and over with a potential to make subtle mistakes. Unify the check by
+> > providing a new helper and convert a few users as an example.
+> > 
+> 
+> Does this series have any dependencies? Sashiko failed to apply it. It
+> looks good to me but I'd like the clanker to sign off anyway.
 
-On Wed, 09 Dec 2026 14:40:56 +0000, "Lorenzo Stoakes (ARM)"
-<ljs@kernel.org> wrote:
-[...]
-> I think Mark said he wanted you to split this up, but since this is easily
-> repro, could you possibly prioritise this one and send it out separately as
-> a single fixup at least to address this since it's quite easily repro?
->
-> Feel free to add:
->
-> Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
->
-> To it.
+Yes, it was written in the changelog. And seems you applied that dependency
+already. Do you know if it's possible to restart Sashiko?
 
-Thanks a lot for testing this and for the review. I'll send this patch
-on its own soon, and the rest of the series in the next cycle.
+> BTW Linus: is it ok for me to take it through the GPIO tree?
 
-Cheers,
-/fuad
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
 
