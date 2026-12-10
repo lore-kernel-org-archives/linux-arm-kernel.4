@@ -2,90 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B01606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 19:50:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64C81606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 19:53:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jgsYyVpK;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q8pbDPSH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YeYwVhl/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fU8U3PS/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FQ1v6ulHaMq4fmo6UzRxrqzwBlwtWT6LdVoxlKanI44=; b=jgsYyVpKzZv/C/J8AtmAGp/Rie
-	b7s2qZnz8HcErr4C2d3rThfPVZeIxDWjNCj/irjUkDkDYNsoSgJ+nvxOHvc0A9pCusJF29oh6CexP
-	QbvLWmpEgs6BmSc+qc/Ufudfu/NwxVAMAfAFe6Uglr/cbBt4H8ztffe1L+bD6x0VM6rPyyhRVk/RV
-	FIVD8cViK51LGOafiZ+QdSVhJIPpLxdljuLRNnYXDOpXcxvhH72S2mG9zrmpH/e5w/EI811I49Yc0
-	tKJLGm3l8XwRgrKnWQPE/u/YV9tCI+JqJ6v3RnbNrBUaGw4Q2C3Oj5W2kCTn73Md8oQPDJL8gNeXr
-	tOWna7wQ==;
+	bh=SOWwBosD45B6Lwai/Q3g9JBf1ajP2SIUuhlX7BHTOZI=; b=YeYwVhl/K17fCVlu4fuFcYzSah
+	b6MtjMGX+tfWyyCUMjwD48tAvlM6d/zi+luwG3liyivcJIqfZ4bJO7vPX+UpiCZ/fDnRTvsEbbxf5
+	MbrV6cMm5azdqFT085RnVr9RD6jnKwAkOv80jW0fJ8nl64FcaUxlY+RDqWuW7inCpNgLDJFJ25vmE
+	1BkXpfle5WsqjdvRGLG5H7W2rJiWpHzGfPSGobXEb2lRTAcVOgql+rVx4wNP4y+pdEtWo/8Nqhouu
+	noCTtIL02JLvgPwW88SJqEno1N+oe8U+y/KVEGQIRUtnlw8ka2zz3jMqNtJO5h9QZBiwCZBqX4Um2
+	AzXP6ZBQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbk9k-0000000GS1h-1DOM;
-	Thu, 10 Dec 2026 19:50:20 +0000
-Received: from mgamail.intel.com ([198.175.65.21])
+	id 1xbkD3-0000000GSOn-43c3;
+	Thu, 10 Dec 2026 19:53:45 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbk9h-0000000GS12-3U27;
-	Thu, 10 Dec 2026 19:50:19 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796932218; x=1828468218;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=FQ1v6ulHaMq4fmo6UzRxrqzwBlwtWT6LdVoxlKanI44=;
-  b=Q8pbDPSHXMRqFf7zRQCb3+2uXFt1bgUjz8VS4mnT6JDtiSAmDxF4eJeA
-   bHmlTe+L8i/VnT1hKhlFGFxE70yMpE3PTojjcp1mBzcyn2QScTTmEvvrp
-   KC4DHxmFr0lgNP/KVWZ1V4IRK7skFHb5FDIXJKdZ5CsMTkwrVal730pXR
-   SnXQCVBKoBJOaeQ0Mf444Sbo7MRVKatPQcVC5yDYTDY5DoWl03RuXL0HL
-   4HZpevKnmjbbfasRPkvhUz15wLeSem+41yYXtl6NStCi8kJ8X8d9o/sqv
-   0PTwV53+N5pZN3SnmJTFfVsKI713JUNoNgLgGvR2FZPfxW8ZQTh5eW+hi
-   A==;
-X-CSE-ConnectionGUID: qnJlea6ISryHZqJkb5kFEA==
-X-CSE-MsgGUID: W5DpXtA5THyHFWY7kqw7Uw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6064757"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="6064757"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 11:50:17 -0800
-X-CSE-ConnectionGUID: h7zuqFwlSz+sXLkmm5TGmA==
-X-CSE-MsgGUID: XUL3AHs1QmOQ5SZkQZ73ew==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15797298"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa008.fm.intel.com with ESMTP; 10 Dec 2026 11:50:13 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbk9a-0000000074t-0iZH;
-	Thu, 10 Dec 2026 19:50:10 +0000
-Date: Fri, 11 Dec 2026 03:49:35 +0800
-From: kernel test robot <lkp@intel.com>
-To: Rosen Penev <rosenp@gmail.com>, Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ryder Lee <ryder.lee@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Kalle Valo <kvalo@kernel.org>,
-	Stanislaw Gruszka <sgruszka@redhat.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH mt76-fixes v1 4/9] wifi: mt76: mt76x02u: stop USB
- register access after bus hang
-Message-ID: <20261211034003.OiurIU4k-lkp@intel.com>
-References: <20261210001619.110708-5-rosenp@gmail.com>
+	id 1xbkD2-0000000GSOf-2I0d
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 10 Dec 2026 19:53:44 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id A320862111
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 19:53:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11A971F0092B;
+	Thu, 10 Dec 2026 19:53:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796932423;
+	bh=SOWwBosD45B6Lwai/Q3g9JBf1ajP2SIUuhlX7BHTOZI=;
+	h=From:To:Cc:Subject:Date;
+	b=fU8U3PS/Th/AghHeieZqUIVV6uzvnj2f5abZ94Re24/ODP1cVL9vJzPbw8takofF5
+	 8ZLUHDHP7RWpH9/1VX1ueiJUHUX02lwspii9dIkcNTTQVX6wBbjIZTHrcYjYMw6qoe
+	 DV5u366DaMNeOfYcbg6yo3f7Di1sljlA7hmyNI5yHQ0K7slDcEnLtT149bmoQxaO+6
+	 hSRjFL1vhxqz8VtBs4L5B9jQOc6B/qz4lv2Sy9gF9DUzikBLgK/+xuJynO0cp417rU
+	 N/wqvMbYB+/4oHPcjLbobQCdnagIhQqcGylDbbC7RNHUj8Bz4aJ1T9CYirZxj/1NPV
+	 zPKZHOohuKyXg==
+From: Sven Peter <sven@kernel.org>
+To: soc@lists.linux.dev
+Cc: asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Sven Peter <sven@kernel.org>
+Subject: [GIT PULL] Apple SoC DTS changes for v7.5
+Date: Thu, 10 Dec 2026 20:53:26 +0100
+Message-ID: <20261210195327.44010-1-sven@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210001619.110708-5-rosenp@gmail.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_115017_955412_4CB3877F 
-X-CRM114-Status: GOOD (  11.89  )
-X-Spam-Score: -5.2 (-----)
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -96,80 +67,234 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-29.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Rosen,
+Hi SoC team,
 
-kernel test robot noticed the following build errors:
+please pull these DTS changes for Apple SoC for 7.5, details are in the
+signed tag and the commits have been in -next for at least a few days as
+usual.
 
-[auto build test ERROR on wireless/main]
-[also build test ERROR on linus/master v7.4-rc6]
-[cannot apply to wireless-next/main next-20261210]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Sorry if this PR arrives twice, I thought I already sent it out a few days
+ago but don't see it on any lists.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Rosen-Penev/wifi-mt76-mt76x02-keep-frames-with-a-bad-FCS-away-from-the-station/20261209-161611
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless.git main
-patch link:    https://lore.kernel.org/r/20261210001619.110708-5-rosenp%40gmail.com
-patch subject: [PATCH mt76-fixes v1 4/9] wifi: mt76: mt76x02u: stop USB register access after bus hang
-config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261211/20261211034003.OiurIU4k-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 1058f33daddaa906d7b2bc7de985b161428b1190)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211034003.OiurIU4k-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261211034003.OiurIU4k-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> drivers/net/wireless/mediatek/mt76/mt76x2/usb.c:126:2: error: use of undeclared identifier 'mdev'; did you mean 'dev'?
-     126 |         mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
-         |         ^~~~
-         |         dev
-   drivers/net/wireless/mediatek/mt76/mt76x2/usb.c:115:22: note: 'dev' declared here
-     115 |         struct mt76x02_dev *dev = usb_get_intfdata(intf);
-         |                             ^
->> drivers/net/wireless/mediatek/mt76/mt76x2/usb.c:126:8: error: no member named 'usb' in 'struct mt76x02_dev'
-     126 |         mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
-         |         ~~~~  ^
-   2 errors generated.
+Best,
 
 
-vim +126 drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
+Sven
 
-   112	
-   113	static int __maybe_unused mt76x2u_resume(struct usb_interface *intf)
-   114	{
-   115		struct mt76x02_dev *dev = usb_get_intfdata(intf);
-   116		int err;
-   117	
-   118		err = mt76u_resume_rx(&dev->mt76);
-   119		if (err < 0)
-   120			goto err;
-   121	
-   122		err = mt76x2u_init_hardware(dev);
-   123		if (err < 0)
-   124			goto err;
-   125	
- > 126		mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
-   127	
-   128		return 0;
-   129	
-   130	err:
-   131		mt76x2u_cleanup(dev);
-   132		return err;
-   133	}
-   134	
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/sven/linux.git apple-soc-dt-7.5
+
+for you to fetch changes up to ec881cf8b4bbf8b82d08cd8417e5657ed5bf8ee7:
+
+  dt-bindings: spmi: apple,spmi: Add t8122-spmi compatible (2026-12-07 22:04:49 +0100)
+
+----------------------------------------------------------------
+Apple SoC DTS changes for 7.5
+
+- Initial device trees for M4 Pro/Max and M5 MacBook Air/Pro, as usual
+  the PMGR nodes make up most of the diffstat
+- NVMe, PCIe and CPU frequency scaling nodes and bindings for M3
+- Add SMC (which includes hardware sensors, RTC, and reboot support), SPMI
+  and PMIC nodes for the base M3
+- Add pinctrl and I2C nodes for the A18 Pro
+- Add USB4/Thunderbolt reset controller nodes for M1/M2
+- Fixes for various dt-check-style issues
+
+Signed-off-by: Sven Peter <sven@kernel.org>
+
+----------------------------------------------------------------
+Alyssa Milburn (1):
+      arm64: dts: apple: t8122: Add PCIe device nodes
+
+Janne Grunau (11):
+      dt-bindings: mailbox: Add Apple M3 compatibles
+      dt-bindings: nvme: apple,nvme-ans: Add Apple M3 compatibles
+      arm64: dts: apple: t6030: Add NVMe device nodes
+      arm64: dts: apple: t6031: Add NVMe device nodes
+      arm64: dts: apple: t8122: Add NUB SPMI controller and PMIC
+      arm64: dts: apple: t8122: Add CPU frequency scaling and OPPs
+      arm64: dts: apple: t6030: Add CPU frequency scaling and OPPs
+      arm64: dts: apple: t8122: Keep ps_apcie_phy_sw always-on
+      dt-bindings: PCI: apple,pcie: Add M3 generation compatibles
+      arm64: dts: apple: t6030: Add PCIe nodes
+      arm64: dts: apple: t6032-j575d: Add PCIe device nodes
+
+Krzysztof Kozlowski (2):
+      arm64: dts: apple: Correct white-space style
+      arm64: dts: apple: Remove undocumented, unapproved aliases
+
+Michael Reeves (6):
+      dt-bindings: iommu: apple,sart: Add Apple M3 compatibles
+      arm64: dts: apple: t8122: Add NVMe device nodes
+      dt-bindings: iommu: apple,dart: Add M3 compatibles
+      arm64: dts: apple: t8122: Add SMC and its mailbox
+      dt-bindings: cpufreq: apple,cluster-cpufreq: Add M3 family compatibles
+      arm64: dts: apple: t6032: Add CPU frequency scaling and OPPs
+
+Sasha Finkelstein (1):
+      dt-bindings: spmi: apple,spmi: Add t8122-spmi compatible
+
+Sven Peter (4):
+      arm64: dts: apple: Add CIO reset controllers
+      Merge patch series "Initial Apple Silicon M5 device trees and dt-bindings"
+      arm64: dts: apple: Fix property-order dt-check-style warnings for PMGR
+      arm64: dts: apple: Lowercase hwmon node names
+
+Yureka Lilian (29):
+      dt-bindings: interrupt-controller: apple,aic2: Add t6041 compatible
+      dt-bindings: arm: cpus: Add Apple M4 Pro/Max CPU core compatibles
+      dt-bindings: arm: power: apple,pmgr-pwrstate: Add t6041 compatible
+      dt-bindings: arm: apple: apple,pmgr: Add t6041 compatible
+      dt-bindings: pwm: apple,s5l-fpwm: Add t6041 compatible
+      dt-bindings: pinctrl: apple,pinctrl: Add t6041 compatible
+      dt-bindings: i2c: apple,i2c: Add t6041 compatible
+      dt-bindings: arm: apple: Add M4 Pro/Max based devices
+      arm64: dts: apple: Add minimal t604x (M4 Pro/Max) device trees
+      arm64: dts: apple: t8140-j700: Fix property ordering
+      arm64: dts: apple: t8140: Group cache-related properties of cpus
+      dt-bindings: i2c: apple,i2c: Add t8140-i2c compatible
+      arm64: dts: apple: t8140: Add pinctrl nodes
+      arm64: dts: apple: t8140: Add i2c nodes
+      arm64: dts: apple: t8132: Fix indentation-related dt-check-style issues
+      arm64: dts: apple: t8132: Fix blank-lines-related dt-check-style issues
+      arm64: dts: apple: t8132: Fix line-length-related dt-check-style issues
+      arm64: dts: apple: t8132: Fix ordering-related dt-check-style issues
+      dt-bindings: interrupt-controller: apple,aic2: Add t8142 compatible
+      dt-bindings: arm: cpus: Add Apple M5 CPU core compatibles
+      dt-bindings: arm: power: apple,pmgr-pwrstate: Add t8142 compatible
+      dt-bindings: arm: apple: apple,pmgr: Add t8142 compatible
+      dt-bindings: pwm: apple,s5l-fpwm: Add t8142 compatible
+      dt-bindings: i2c: apple,i2c: Add t8142 compatible
+      dt-bindings: arm: apple: Add M5 based devices
+      arm64: dts: apple: Add minimal t8142 (M5) device trees
+      arm64: dts: apple: t6031: Add CPU frequency scaling and OPPs
+      arm64: dts: apple: t6031: Add PCIe nodes
+      arm64: dts: apple: t603x-j514-j516: Add PCIe device nodes
+
+ Documentation/devicetree/bindings/arm/apple.yaml   |   42 +
+ .../devicetree/bindings/arm/apple/apple,pmgr.yaml  |    2 +
+ Documentation/devicetree/bindings/arm/cpus.yaml    |    4 +
+ .../bindings/cpufreq/apple,cluster-cpufreq.yaml    |    6 +-
+ .../devicetree/bindings/i2c/apple,i2c.yaml         |    3 +
+ .../bindings/interrupt-controller/apple,aic2.yaml  |    3 +
+ .../devicetree/bindings/iommu/apple,dart.yaml      |    6 +-
+ .../devicetree/bindings/iommu/apple,sart.yaml      |    3 +
+ .../devicetree/bindings/mailbox/apple,mailbox.yaml |    3 +
+ .../devicetree/bindings/nvme/apple,nvme-ans.yaml   |    7 +-
+ .../devicetree/bindings/pci/apple,pcie.yaml        |    6 +
+ .../devicetree/bindings/pinctrl/apple,pinctrl.yaml |    1 +
+ .../bindings/power/apple,pmgr-pwrstate.yaml        |    2 +
+ .../devicetree/bindings/pwm/apple,s5l-fpwm.yaml    |    2 +
+ .../devicetree/bindings/spmi/apple,spmi.yaml       |    1 +
+ arch/arm64/boot/dts/apple/Makefile                 |    9 +
+ arch/arm64/boot/dts/apple/hwmon-common.dtsi        |   12 +-
+ arch/arm64/boot/dts/apple/hwmon-fan-dual.dtsi      |    4 +-
+ arch/arm64/boot/dts/apple/hwmon-fan.dtsi           |    2 +-
+ arch/arm64/boot/dts/apple/hwmon-laptop.dtsi        |   12 +-
+ arch/arm64/boot/dts/apple/hwmon-mini.dtsi          |    2 +-
+ arch/arm64/boot/dts/apple/t6002-j375d.dts          |    4 -
+ arch/arm64/boot/dts/apple/t600x-dieX.dtsi          |    8 +-
+ arch/arm64/boot/dts/apple/t600x-j314-j316.dtsi     |    4 -
+ arch/arm64/boot/dts/apple/t600x-j375.dtsi          |    4 -
+ arch/arm64/boot/dts/apple/t600x-pmgr.dtsi          |   46 +-
+ arch/arm64/boot/dts/apple/t6022-j180d.dts          |    8 -
+ arch/arm64/boot/dts/apple/t6022-j475d.dts          |    4 -
+ arch/arm64/boot/dts/apple/t6022.dtsi               |    8 +-
+ arch/arm64/boot/dts/apple/t602x-dieX.dtsi          |    8 +-
+ arch/arm64/boot/dts/apple/t602x-pmgr.dtsi          |   74 +-
+ arch/arm64/boot/dts/apple/t6030-j514s.dts          |    8 +
+ arch/arm64/boot/dts/apple/t6030-j516s.dts          |    8 +
+ arch/arm64/boot/dts/apple/t6030-pmgr.dtsi          |   20 +-
+ arch/arm64/boot/dts/apple/t6030.dtsi               |  435 ++++
+ arch/arm64/boot/dts/apple/t6031-base.dtsi          |  215 ++
+ arch/arm64/boot/dts/apple/t6031-die0.dtsi          |  157 ++
+ arch/arm64/boot/dts/apple/t6031-dieX.dtsi          |   21 +
+ arch/arm64/boot/dts/apple/t6031-gpio-pins.dtsi     |    9 +
+ arch/arm64/boot/dts/apple/t6031-j514c.dts          |    8 +
+ arch/arm64/boot/dts/apple/t6031-j516c.dts          |    8 +
+ arch/arm64/boot/dts/apple/t6031-nvme.dtsi          |   46 +
+ arch/arm64/boot/dts/apple/t6031-pmgr.dtsi          |  156 +-
+ arch/arm64/boot/dts/apple/t6031.dtsi               |    2 +
+ arch/arm64/boot/dts/apple/t6032-j575d.dts          |   72 +
+ arch/arm64/boot/dts/apple/t6032.dtsi               |   51 +-
+ arch/arm64/boot/dts/apple/t6034-j514m.dts          |    8 +
+ arch/arm64/boot/dts/apple/t6034-j516m.dts          |    8 +
+ arch/arm64/boot/dts/apple/t603x-j514-j516.dtsi     |   41 +
+ arch/arm64/boot/dts/apple/t6040-j614s.dts          |   24 +
+ arch/arm64/boot/dts/apple/t6040-j616s.dts          |   24 +
+ arch/arm64/boot/dts/apple/t6040-j773s.dts          |   28 +
+ arch/arm64/boot/dts/apple/t6040.dtsi               |   65 +
+ arch/arm64/boot/dts/apple/t6041-j575c.dts          |   22 +
+ arch/arm64/boot/dts/apple/t6041-j614c.dts          |   18 +
+ arch/arm64/boot/dts/apple/t6041-j616c.dts          |   18 +
+ arch/arm64/boot/dts/apple/t6041-pmgr.dtsi          | 2297 ++++++++++++++++++++
+ arch/arm64/boot/dts/apple/t6041.dtsi               |  713 ++++++
+ arch/arm64/boot/dts/apple/t604x-j575-j773.dtsi     |   47 +
+ arch/arm64/boot/dts/apple/t604x-j614-j616.dtsi     |   65 +
+ arch/arm64/boot/dts/apple/t8103-j293.dts           |    8 -
+ arch/arm64/boot/dts/apple/t8103-jxxx.dtsi          |    2 -
+ arch/arm64/boot/dts/apple/t8103-pmgr.dtsi          |    4 +-
+ arch/arm64/boot/dts/apple/t8103.dtsi               |    6 +
+ arch/arm64/boot/dts/apple/t8112-j493.dts           |    1 -
+ arch/arm64/boot/dts/apple/t8112-jxxx.dtsi          |    2 -
+ arch/arm64/boot/dts/apple/t8112-pmgr.dtsi          |    2 +-
+ arch/arm64/boot/dts/apple/t8112.dtsi               |    6 +
+ arch/arm64/boot/dts/apple/t8122-j433.dts           |   28 +
+ arch/arm64/boot/dts/apple/t8122-j434.dts           |   38 +
+ arch/arm64/boot/dts/apple/t8122-j504.dts           |   26 +
+ arch/arm64/boot/dts/apple/t8122-j613.dts           |    8 +
+ arch/arm64/boot/dts/apple/t8122-j615.dts           |    8 +
+ arch/arm64/boot/dts/apple/t8122-jxxx.dtsi          |   29 +-
+ arch/arm64/boot/dts/apple/t8122-pmgr.dtsi          |    2 +-
+ arch/arm64/boot/dts/apple/t8122.dtsi               |  527 +++++
+ arch/arm64/boot/dts/apple/t8132-j604.dts           |    3 +-
+ arch/arm64/boot/dts/apple/t8132-j623.dts           |    2 +-
+ arch/arm64/boot/dts/apple/t8132-j624.dts           |    2 +-
+ arch/arm64/boot/dts/apple/t8132-j713.dts           |    3 +-
+ arch/arm64/boot/dts/apple/t8132-j715.dts           |    3 +-
+ arch/arm64/boot/dts/apple/t8132-j773g.dts          |    2 +-
+ arch/arm64/boot/dts/apple/t8132-jxxx.dtsi          |   21 +-
+ arch/arm64/boot/dts/apple/t8132.dtsi               |  157 +-
+ arch/arm64/boot/dts/apple/t8140-j700.dts           |    4 +-
+ arch/arm64/boot/dts/apple/t8140.dtsi               |  182 +-
+ arch/arm64/boot/dts/apple/t8142-j704.dts           |   36 +
+ arch/arm64/boot/dts/apple/t8142-j813.dts           |   36 +
+ arch/arm64/boot/dts/apple/t8142-j815.dts           |   36 +
+ arch/arm64/boot/dts/apple/t8142-jxxx.dtsi          |   50 +
+ arch/arm64/boot/dts/apple/t8142-pmgr.dtsi          | 1131 ++++++++++
+ arch/arm64/boot/dts/apple/t8142.dtsi               |  512 +++++
+ 92 files changed, 7459 insertions(+), 312 deletions(-)
+ create mode 100644 arch/arm64/boot/dts/apple/t6031-nvme.dtsi
+ create mode 100644 arch/arm64/boot/dts/apple/t6040-j614s.dts
+ create mode 100644 arch/arm64/boot/dts/apple/t6040-j616s.dts
+ create mode 100644 arch/arm64/boot/dts/apple/t6040-j773s.dts
+ create mode 100644 arch/arm64/boot/dts/apple/t6040.dtsi
+ create mode 100644 arch/arm64/boot/dts/apple/t6041-j575c.dts
+ create mode 100644 arch/arm64/boot/dts/apple/t6041-j614c.dts
+ create mode 100644 arch/arm64/boot/dts/apple/t6041-j616c.dts
+ create mode 100644 arch/arm64/boot/dts/apple/t6041-pmgr.dtsi
+ create mode 100644 arch/arm64/boot/dts/apple/t6041.dtsi
+ create mode 100644 arch/arm64/boot/dts/apple/t604x-j575-j773.dtsi
+ create mode 100644 arch/arm64/boot/dts/apple/t604x-j614-j616.dtsi
+ create mode 100644 arch/arm64/boot/dts/apple/t8142-j704.dts
+ create mode 100644 arch/arm64/boot/dts/apple/t8142-j813.dts
+ create mode 100644 arch/arm64/boot/dts/apple/t8142-j815.dts
+ create mode 100644 arch/arm64/boot/dts/apple/t8142-jxxx.dtsi
+ create mode 100644 arch/arm64/boot/dts/apple/t8142-pmgr.dtsi
+ create mode 100644 arch/arm64/boot/dts/apple/t8142.dtsi
 
