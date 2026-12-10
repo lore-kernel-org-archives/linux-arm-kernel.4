@@ -2,86 +2,150 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAD87606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:08:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14317606A687
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:09:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N3PBzqc4;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hiphS2Ud
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XLUfohN6;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Vj+hlCud;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Bc72n7aM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=kwL+mm1eqOSYKIAUMqmWN1fhAbbaLEbKGWZtWOZ6kL8=; b=N3PBzqc4OSXe/l
-	epMT7447l4VkeBEKkWf1x4wSIHlxXsethV4gpsJF37ruqkSbzAmHzwWK9gmA6dQcIzcDzmVFYm2fE
-	D/InnWC2SQWWTDryp/iRAnSBX7FSL57t36oARfbbYNZBzNi5lI4uL/tHWjFXZ1eUVMAXg4C0YUwxc
-	cFtMVEtUA5emTM/c+oGW8z9/cOuY439EWPVZ3cok/QjVS5C9VNqtZ8Y3zDZnJOczObPHNFW3cbW/k
-	eO0uI8AuFYCTUZ9AIyAoq1e5Z7PRHbfG3PuhSaitqqM4XQ1Ga7P3juoeYJmigg07G3QblM0b0B3PP
-	2Lbp1FpT9txBPrVrflpw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=4R9l1dTRz6ZCRNoWvIyd0HsmGxUOwcAx7RXU1FC/oFA=; b=XLUfohN69IIxeO6nXmksgwA2sb
+	9PE9HpEQInQ5w+0K+tEH6LvsdRDS97UcgvpmesriJV7SlN1GmB8WK867uzJYssANDz+5xFPRVELpD
+	LCJkUwqUgkzDcDiMGE+s+iuwZamXo5Cr3frsrirA8KH6W5w8qR+jpLms4gSjT7WW+A/j79bEJ6PT+
+	xYcNr+3VLZ8QlopEUvcryl3bbQru8D6behx3IXaRKibtA/wz55oPy5bNOw5LhGt/wAdDOFvNNUxSx
+	frT54BR1NggCWFElbnAc8d8nAR0BUslAY7ywJoO8B0fBzWl23JwY1cHKP7kN/34FP/IUthS7TP3T+
+	VTuT3mUw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbc0t-0000000EgFM-2h6c;
-	Thu, 10 Dec 2026 11:08:39 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbc0e-0000000Efz6-3bGU
+	id 1xbc1j-0000000EgeR-3YjN;
+	Thu, 10 Dec 2026 11:09:31 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbc1h-0000000EgdJ-0KyT
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 11:08:34 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CC7E8176A;
-	Thu, 10 Dec 2026 03:08:20 -0800 (PST)
-Received: from e122027.cambridge.arm.com (e122027.cambridge.arm.com [10.0.129.60])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CDAE13F871;
-	Thu, 10 Dec 2026 03:08:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796900903; bh=Ydm6JvDCUlQB0rp57xN30uIxVQ4fIItHSZckyCOSh7s=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=hiphS2UdnjEukepxCXiWYBKTA/RMsB5Sas7PecEVzK9mNE5nGSNMfXTvpe6acTKE2
-	 r476Ouveh0ospiM4UCjJDOZay9dCC9HGl25poxR29v6NsThXzxRTEpqd0y2YBqfOl9
-	 rm40BVkgDgAYRWEYALWhwrgkoHVja2gl0U28puH4=
-From: Steven Price <steven.price@arm.com>
-To: kvm@vger.kernel.org,
-	kvmarm@lists.linux.dev
-Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	James Morse <james.morse@arm.com>,
-	Oliver Upton <oliver.upton@linux.dev>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Joey Gouly <joey.gouly@arm.com>,
-	Alexandru Elisei <alexandru.elisei@arm.com>,
-	Christoffer Dall <christoffer.dall@arm.com>,
-	Fuad Tabba <tabba@google.com>,
-	linux-coco@lists.linux.dev,
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
-	Gavin Shan <gshan@redhat.com>,
-	Shanker Donthineni <sdonthineni@nvidia.com>,
-	Alper Gun <alpergun@google.com>,
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
-	Emi Kisanuki <fj0570is@fujitsu.com>,
-	Vishal Annapurve <vannapurve@google.com>,
-	WeiLin.Chang@arm.com,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Kohei Enju <enju.kohei@fujitsu.com>,
-	Steven Price <steven.price@arm.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: [PATCH v7 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU operations
-Date: Thu, 10 Dec 2026 11:07:21 +0000
-Message-ID: <20261210110722.31693-12-steven.price@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210110722.31693-1-steven.price@arm.com>
-References: <20261210110722.31693-1-steven.price@arm.com>
+	Thu, 10 Dec 2026 11:09:30 +0000
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA7NmJm097734
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 11:09:27 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=4R9l1dTRz6ZCRNoWvIyd0Hsm
+	GxUOwcAx7RXU1FC/oFA=; b=Vj+hlCudniIiJarPZaogobhR6scHr9VHgvzig5Ir
+	Bs6UCbqz6Su391H9n2QkJpOiGHOyptGVenjuscyKGCutDm64NOL2Md5FLrhEZXwm
+	K7AhLZhXPl01uZOd70AyR9V0NW1zHd0xGZ3btcK4u8JxwxsrCU4D+qS/Q4wESokd
+	KCNcgzudZqJn91pF6BwantY/g50LEr0b7Mzx0PzccSPb24rfoQpwYJLuzBdESCtC
+	GNVO5TI0DSdwN2NlIBIqsvIF4nox/b6/XnjTjjyVTRfoNzD9gjntTKliYqwOpZA4
+	Km8+X9endBKdbPzmByo0IGwStPzT3ub7uRNtI1e4GJStCw==
+Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfqnggvm4-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 11:09:27 +0000 (GMT)
+Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7cc10da5ad4so433898137.2
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 03:09:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796900967; x=1797505767; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4R9l1dTRz6ZCRNoWvIyd0HsmGxUOwcAx7RXU1FC/oFA=;
+        b=Bc72n7aMY/VNE4DDx7zMb92fQIxYcJ9rPmZqwohRTwWqgQR76TOZvhk0LeP5rcHbNV
+         jnC90u+4YxKHxjgp7LyjknaWVamOLqCh3tzCOhBBnPnopACsBNgG0MEwbSX94vNRpx97
+         4CsXSkmVzh+0+lOWGEypTDGPzgMLVASt88OzLL3f9hHQp9VrC8S1nAD3XjDf79bhJKz+
+         aEJcwaab3axkO/+OUUTNne4YPHdibnuD90l2eMQIlkrlX4bdYs+ptaLiL4xV6HkOL9A7
+         KaZHlEYCCoazlsvk9VLk6r4yNhbwjdf+Ob0VYzchj26BMXElZV2WvkR1+irri8jkYGn7
+         YQVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796900967; x=1797505767;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4R9l1dTRz6ZCRNoWvIyd0HsmGxUOwcAx7RXU1FC/oFA=;
+        b=SVo4bhnJ0ceMO7pv0uJ9bKyFkICPg6gJ11sDdkisApOZd78mmLgzeYrvagdEOtlYwA
+         PC2RYdtxD7hMsS81a8U4Jm1L12w7dhPKmZ+KCOPkhNCV2OLAIKIKsnIwnHOicvd49KgM
+         vM0RZEyaEBAbGZ7MD1V+EMAsKdjcyEcZSCymnxPxhtiDGyRprsxHaPrSk21DdItwykYN
+         ILQfRlOdE+YwTR1kCqSlO75fZtTTO80im7BWdXjXggLkN4gltZNU1+MKY1aCuI0hXk+G
+         0yCv90YrkgPC669fUG/sHxSh11/K3uPfhy4mpDMZSodje5CqF7WEoD+WyRPtZTFUXvCM
+         k+Zg==
+X-Forwarded-Encrypted: i=1; AL+hErFg3RADAlV8UMqMb7KU8Vfuyk1tvPdEzveBvnowMIQvyPa/ZOZGomP3VaTbaOY7bbAi9zMhQpPvyL4ppt6/uyk1@lists.infradead.org
+X-Gm-Message-State: AB4q+uH1qG++07yngFbChxuhJMMvXcwGgiXyaSOFF1hBuWfwPAr4VPxh
+	Fps1fxTEZqeA9KtMH3x46LKFdbClgdYasz7rD5r6ASKdY5LiT+dJdBahu/uFdFr5oGLotx4a38J
+	rxkiAKaph7IkhYiTDkv9fdhhuBZrtJKfy7SvZmI4SlpdcWqIioF9DikCQP/3zvN+X6TtnjooOEw
+	vICQ==
+X-Gm-Gg: AZFdTZeybsvFtKyWN4i+udSVeIRXy8aytNRDrcUgq8OjV2YbNqthu+wcoeUPfcol8VF
+	bX5CSpeUEtbP1Dw6ped7Uye/prM6ruJFXvhiBR8KInf83zLTXxy0pT6v46Wz3VezIiqjPS9E+x0
+	BLADYlmLnzHO38/93Nm73T6FLFtQO2CVR3vujYpCtEfHisgmLGQPUsdpgo3iQo4cGGHtcdUBM/S
+	tks7i+PjN4HJbpqUvgmapKzgSIaStCyL8EFSH0IcZobWCjWWiPSY+1u9aBC1YKiAEXsHh90XGba
+	7bw955daVoN8n9U2s0c4M5yO3fcLpRurxqxlLxLcRgHAaar9ViWCbuIOW3lU4hTeJvKf6l/mPId
+	XKN4GBLZqxO3/PFbG8reWxswHP5D8yNxpOmWHdfMaLnP8NKxFEPTByn8opgXJoOg=
+X-Received: by 2002:a05:6102:6890:b0:7db:451:6348 with SMTP id ada2fe7eead31-7db48e982f2mr2921944137.8.1796900966615;
+        Thu, 10 Dec 2026 03:09:26 -0800 (PST)
+X-Received: by 2002:a05:6102:6890:b0:7db:451:6348 with SMTP id ada2fe7eead31-7db48e982f2mr2921932137.8.1796900966064;
+        Thu, 10 Dec 2026 03:09:26 -0800 (PST)
+Received: from localhost ([130.25.105.85])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5d60sm13305555f8f.16.2026.12.10.03.09.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 03:09:25 -0800 (PST)
+Date: Thu, 10 Dec 2026 12:09:24 +0100
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: netdev-bot+sashiko@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+        mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+        wens@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org,
+        rmk+kernel@armlinux.org.uk, jacob.e.keller@intel.com,
+        netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH net-next 1/2] net: stmmac: implement
+ ndo_set_rx_mode_async callback
+Message-ID: <axqIZGWH8rGgdMA1@lore-desk>
+References: <20261207-stmmac-rxc-clock-fix-p0-v1-1-9ae54485710b@oss.qualcomm.com>
+ <179686467423.3148.4449783753922969804@kernel.org>
+ <f9738396-9933-4df9-8f9b-95e79b84430d@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="hFT+Nmr3awUViw3Y"
+Content-Disposition: inline
+In-Reply-To: <f9738396-9933-4df9-8f9b-95e79b84430d@bootlin.com>
+X-Proofpoint-ORIG-GUID: ANUN90CTHE8Q6pW17Luvtl9mTw0BfFWb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0NCBTYWx0ZWRfXwzra6bF50+TN
+ 55oDRAa1c00ADwW8VwKn3ugEf8TOcZfipuR7DAFtEMjDyxVIRE8XJezZ1zo9qjZ4YBHQJdIdwCR
+ DfDZzTpOlFxj9lqzxmx55PDIs4PgLBlOBG+xevGFcAA1stEUQvOEORU+hlTmXQM8WImZTPMYzFu
+ 27/7pnSiA+pNoGO9pZTq996otG7H8TzXAHtR956DN3pb0R1zCdN/T4SHpnJ0pbsyZJpVyfUgerj
+ W23CWOh7WM6qu2q+BucMigceyFggWBA4T7Ksk/dZPxpT/x5wAgSwv7VnkwHqQ3kHxWj2a1pcrj+
+ NM98M/osajLN9vJg2FsO2WTRZhsd05oSTr9XGSmrv1UIMYlGuOlFKsc9LIfDSNtYWa7iUrINdcq
+ 60FKQilwq89lKF57SB5iUXbbRl1lvoXAawEShkeN9DUq5TXXumngVi32S8g3YBr0NpzZCbPHCz2
+ gcxUCl0iokhOtHhbC0w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0NCBTYWx0ZWRfX8n2e9ZgQvkZj
+ q6Ws/Z950P0AHBggWsou0i+h50Cz/2PlkhghZiGKVoYv67JeX+Bl+XvID/QXt+w0tCdsEFZPYrj
+ Quk9z1O5zOHUFS5NzqxieESQ83JZtH4=
+X-Proofpoint-GUID: ANUN90CTHE8Q6pW17Luvtl9mTw0BfFWb
+X-Authority-Analysis: v=2.4 cv=S4ZMU4sP c=1 sm=1 tr=0 ts=6b1a8867 cx=c_pps
+ a=P2rfLEam3zuxRRdjJWA2cw==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=mHaswUVHAAAA:8
+ a=VwQbUJbxAAAA:8 a=HQhvVHQ0yU_2DQfHir0A:9 a=qcg49hLlgF0N60+LroqrWnV/Vu4=:19
+ a=QEXdDO2ut3YA:10 a=EyZt6MSGPHtQkxrcgokA:9 a=ODZdjJIeia2B_SHc_B0f:22
+ a=q17kjr3EgrvRIzgHRMOb:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 bulkscore=0 priorityscore=1501 suspectscore=0 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 spamscore=0 phishscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100044
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_030824_997869_AC3912CA 
-X-CRM114-Status: GOOD (  16.18  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261210_030929_242689_DA1DF266 
+X-CRM114-Status: GOOD (  23.88  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -92,160 +156,73 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
+--hFT+Nmr3awUViw3Y
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Register the Realm stage-2 MMU operations now that the RMM mapping
-and unmapping helpers are available. Route unmapping through the
-RMM, and use the Realm-specific fault handler for Realm memory faults.
+On Dec 10, Maxime Chevallier wrote:
+> Hi,
+>=20
+> On 12/10/26 02:04, netdev-bot+sashiko@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 2 potential
+> > issue(s) to consider.
+> >=20
+> > Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
+> >=20
+> > If you believe none of the issues are legitimate, please reply to each
+> > issue of Medium severity or higher and explain why the AI is wrong.
+> > If any of them are legitimate and you plan to respin, please let patchw=
+ork
+> > know by including "pw-bot: cr" as a separate line at the end of your re=
+ply
+> > (one such reply per series is enough).
+> >=20
+> > - [Medium] Four stmmac ethtool self-tests now fail every time:
+> >   stmmac_test_hfilt, stmmac_test_pfilt, stmmac_test_mcfilt and=E2=80=A6
+>=20
+> > [Severity: Medium]
+> > Does this break the filter tests in stmmac_selftests.c?
+>=20
+> Yes it does :
+>=20
+> https://minimaxwell.github.io/stmmac-ci/days/2026-12-08/series.html#s-30e=
+572aea5dc-stmmac-selftests
+>=20
+> But, that's not a reason to reject this work though. If there's any
+> issue here, it's the selftests.
+>=20
+> [cl|s]ashiko says to use netif_rx_mode_sync() in the selftests, so far
+> it doesn't seem to be a function used in drivers, but for selftests I'd
+> say this could be acceptable ?
+>=20
+> Lorenzo, can you add a fix for the selftests in this series ?
+>=20
+> Maxime
+>=20
 
-The RMM handles TLB invalidation when stage-2 mappings change, so
-the host has no separate TLB flush to perform. Realm stage-2 does
-not support access flags, including for shared IPAs.
+ack, I will fix it in v2.
 
-Realm teardown destroys non-root RTTs through RMI, so the Realm
-stage-2 destruction callback frees only the root RTT pages.
+Regards,
+Lorenzo
 
-Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
-Signed-off-by: Steven Price <steven.price@arm.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+--hFT+Nmr3awUViw3Y
+Content-Type: application/pgp-signature; name=signature.asc
 
----
-Changes since v5:
-- Move protected VM debugfs handling into the VM flavour patch.
+-----BEGIN PGP SIGNATURE-----
 
-Changes since v4:
-- Omit Realm stage-2 debugfs dumps because the host cannot access RTTs.
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxqIZAAKCRA6cBh0uS2t
+rFF3AP9BTqj/MvKx/Tld/m1uUY8lxXsCWz+SMAx7o7zBiKOKwAD/RPhwt2uIgGf0
+6bQ6Cp2GRoqkrTgzpUPivHb9of23FQE=
+=DaoZ
+-----END PGP SIGNATURE-----
 
-Changes since v3:
-- Register realm_mem_abort() as the Realm stage-2 fault handler.
-
-Changes since v2:
-- Move common stage-2 destruction dispatch to a separate patch;
-  retain the Realm-specific destruction callback here.
----
- arch/arm64/kvm/mmu.c | 51 ++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 49 insertions(+), 2 deletions(-)
-
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index 14ffbbaecad4..2659dfaaf139 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -191,6 +191,12 @@ static int kvm_vm_flush_remote_tlbs(struct kvm *kvm)
- 	return 0;
- }
- 
-+static int realm_flush_remote_tlbs(struct kvm *kvm)
-+{
-+	/* Nothing to do here, RMM does the job */
-+	return 0;
-+}
-+
- /**
-  * kvm_arch_flush_remote_tlbs() - flush all VM TLB entries for v7/8
-  * @kvm:	pointer to kvm structure.
-@@ -218,6 +224,13 @@ static int kvm_vm_flush_remote_tlbs_range(struct kvm *kvm,
- 	return 0;
- }
- 
-+static int realm_flush_remote_tlbs_range(struct kvm *kvm,
-+					 gfn_t gfn, u64 nr_pages)
-+{
-+	/* Nothing to do here, RMM does the job */
-+	return 0;
-+}
-+
- int kvm_arch_flush_remote_tlbs_range(struct kvm *kvm,
- 				     gfn_t gfn, u64 nr_pages)
- {
-@@ -353,6 +366,15 @@ static void no_stage2_unmap_range(struct kvm_s2_mmu *mmu,
- {
- }
- 
-+static void realm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
-+				     phys_addr_t start, u64 size, bool may_block,
-+				     enum kvm_gfn_range_filter filter)
-+{
-+	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
-+
-+	kvm_realm_unmap_range_filter(kvm, start, size, may_block, filter);
-+}
-+
- /*
-  * Unmapping vs dcache management:
-  *
-@@ -1054,6 +1076,17 @@ static void pkvm_stage2_destroy(struct kvm_pgtable *pgt)
- 	pkvm_pgtable_stage2_destroy_pgd(pgt);
- }
- 
-+static void realm_stage2_destroy(struct kvm_pgtable *pgt)
-+{
-+	/*
-+	 * Realm RTTs are inaccessible to the host and may contain stale data
-+	 * after the RMM has released them. The non-root RTTs are explicitly
-+	 * destroyed through RMI before the RD is destroyed; only the root PGD
-+	 * pages remain to be freed here.
-+	 */
-+	kvm_pgtable_stage2_destroy_pgd(pgt);
-+}
-+
- static void kvm_stage2_destroy(struct kvm_pgtable *pgt)
- {
- 	struct kvm *kvm = kvm_s2_mmu_to_kvm(pgt->mmu);
-@@ -2481,7 +2514,7 @@ static int kvm_vm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
- 		return user_mem_abort(s2fd, NULL, kvm_s2_fault_map);
- }
- 
--static int __maybe_unused realm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
-+static int realm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
- {
- 	struct kvm *kvm = s2fd->vcpu->kvm;
- 
-@@ -2753,6 +2786,10 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
- 	VM_BUG_ON(ipa >= kvm_phys_size(mmu));
- 
- 	if (esr_fsc_is_access_flag_fault(esr)) {
-+		if (WARN_ON_ONCE(kvm_vm_is_realm(kvm))) {
-+			ret = -EINVAL;
-+			goto out_unlock;
-+		}
- 		handle_access_fault(vcpu, fault_ipa);
- 		ret = 1;
- 		goto out_unlock;
-@@ -3359,6 +3396,16 @@ static const struct kvm_vm_s2_ops kvm_default_vm_s2_ops = {
- 	.vm_mem_abort			= kvm_vm_mem_abort,
- };
- 
-+static const struct kvm_vm_s2_ops realm_vm_s2_ops = {
-+	.vm_stage2_destroy		= realm_stage2_destroy,
-+	.vm_flush_remote_tlbs		= realm_flush_remote_tlbs,
-+	.vm_flush_remote_tlbs_range	= realm_flush_remote_tlbs_range,
-+	.vm_age_gfn			= no_age_gfn,
-+	.vm_test_age_gfn		= no_age_gfn,
-+	.vm_stage2_unmap_range		= realm_stage2_unmap_range,
-+	.vm_mem_abort			= realm_mem_abort,
-+};
-+
- #define KVM_VM_S2_OPS(flavor, ops)		\
- 		[(flavor)] = &(ops)
- 
-@@ -3367,7 +3414,7 @@ static const struct kvm_vm_s2_ops *arm64_vm_s2_ops[] = {
- 	KVM_VM_S2_OPS(VM_NVHE, kvm_default_vm_s2_ops),
- 	KVM_VM_S2_OPS(VM_PKVM, pkvm_vm_s2_ops),
- 	KVM_VM_S2_OPS(VM_PROTECTED_PKVM, protected_pkvm_vm_s2_ops),
--	[VM_REALM] = NULL,
-+	KVM_VM_S2_OPS(VM_REALM, realm_vm_s2_ops),
- };
- 
- static int kvm_vm_init_vm_s2_ops(struct kvm *kvm)
--- 
-2.43.0
-
+--hFT+Nmr3awUViw3Y--
 
