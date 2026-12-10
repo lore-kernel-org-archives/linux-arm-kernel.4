@@ -2,103 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B58606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 15:12:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C04FA606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 15:20:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vLbIdoNf;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eXI2R4vY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=137kJBC5;
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=VSV4Vor9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=tZ9en49jt+H688dbaZdvI43BWlVImtn6vgZ2lUOT2rs=; b=vLbIdoNfaEd7H9
-	wNIn/XvU3ei2B8CbTMfPxxgjViuS3are4ADdFe/v75UGwZYW5qdUxMMB1l+STbA0FxDcbyyXvp1OR
-	rJpGxpYU/Q5fuJ5lR2fUAuG7LXJt/bs/Wt7MBIdfjSbSpYSToPlR+u4Bii/lRi/elO8Vvx+RmC6yQ
-	NkeedJhnA61FBHdNSxy2raxIKiiLKu46Wfxh8uOi93mfz/puXfGvBaqN42IkOTxvqx5gzsn7bkoSR
-	1aXcwDV+1T8xNf72hY3JwUUuH+OyObO8Kia9nyKGXf9bju2s8Vj4DQv+AAgxJydgFi04FNp4SL+px
-	MQW4hC2HrbQfLcxVfS2Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
+	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=RpoZSkL1zP4BaRuNcGMPSdsbwBS/m6GHYbWig/2+Tdg=; b=137kJBC51w8ZixNzIgctzFtxjy
+	nTSBxQIsrXWk+NaEQ7xHnf1wYlUyt4J8lb+PV+wEODCiLggFrUnOEQW/E4M3J//j76fmg08tkAZNs
+	UY8E8VmURD5IXO6eNo5Ik2J0Yuakaa408xaPwEh98wlE+8PFHlMUmBkZA5MgIzWCSEn+RzK6hPr0X
+	UNv7BK8sMYuZRj+Jk+dFC8SwywEZn0ujCCn3PRc3q+KKRBTnNXfa2J/Y0xe/+yFW8zmXOfMgvVhcZ
+	6CUiGNBIV41ipoGKOQ/trdqSR9TnjeaDi08wArXiolkHPAra9DVTV8C6VNiyCvyaJ7lidJb4yILjo
+	MUCd47mQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfp5-0000000Fh4x-0gqb;
-	Thu, 10 Dec 2026 15:12:43 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbfwq-0000000Fhmk-1x9A;
+	Thu, 10 Dec 2026 15:20:44 +0000
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfp4-0000000Fh4q-0Ynp
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 15:12:42 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9F0A441469;
-	Thu, 10 Dec 2026 15:12:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C673C1F00936;
-	Thu, 10 Dec 2026 15:12:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915561;
-	bh=tZ9en49jt+H688dbaZdvI43BWlVImtn6vgZ2lUOT2rs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eXI2R4vY9XUkATqQavK5TpxLP1xqxjqa2qRRp8eHHVSc68v8iKlXbQ+yQ6FUwoG13
-	 f5DOJVcsjwojmqe63Wrv+fqdmnbt7JoV4rTIY66nu9SMDoPXWODc+Wg91Bmgv3mJXq
-	 3ZYjOWjQbCwL/RfY7MUsGbcyWRVIqZTXTgqwVnpY=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	James Clark <james.clark@arm.com>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Alexandre Ghiti <alexghiti@rivosinc.com>,
-	Andrew Jones <ajones@ventanamicro.com>,
-	=?UTF-8?q?Andr=C3=A9=20Almeida?= <andrealmeid@igalia.com>,
-	Athira Jajeev <atrajeev@linux.vnet.ibm.com>,
-	Atish Patra <atishp@rivosinc.com>,
-	Changbin Du <changbin.du@huawei.com>,
-	Darren Hart <dvhart@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	John Garry <john.g.garry@oracle.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Kajol Jain <kjain@linux.ibm.com>,
-	Kan Liang <kan.liang@linux.intel.com>,
-	Leo Yan <leo.yan@linaro.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Mike Leach <mike.leach@linaro.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Paran Lee <p4ranlee@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ravi Bangoria <ravi.bangoria@amd.com>,
-	Sandipan Das <sandipan.das@amd.com>,
-	Sean Christopherson <seanjc@google.com>,
-	"Steinar H. Gunderson" <sesse@google.com>,
-	Suzuki Poulouse <suzuki.poulose@arm.com>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	Will Deacon <will@kernel.org>,
-	Yang Jihong <yangjihong1@huawei.com>,
-	Yang Li <yang.lee@linux.alibaba.com>,
-	Yanteng Si <siyanteng@loongson.cn>,
-	bpf@vger.kernel.org,
-	coresight@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 060/502] libperf cpumap: Add for_each_cpu() that skips the "any CPU" case
-Date: Thu, 10 Dec 2026 14:33:28 +0100
-Message-ID: <20261210134024.760173993@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
-References: <20261210134023.102649807@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	id 1xbfwn-0000000Fhm8-47ME;
+	Thu, 10 Dec 2026 15:20:43 +0000
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 1A303205B8A;
+	Thu, 10 Dec 2026 16:20:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796916035;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=RpoZSkL1zP4BaRuNcGMPSdsbwBS/m6GHYbWig/2+Tdg=;
+	b=VSV4Vor9lyNskyOVqC4anebtQeZPehhvxUhzy91VdKs46W3b/pSQLTFtCxoyfzViGOmSgw
+	6dEB2UEVSKKDm8MAVCBnRPhr9bJP2SRoDATBxVLzEXsqm+7HBiY25HRD1YKZi0Y/8WZWSG
+	nCVJP5ilqvZ9EPnw6qsbTb6lhbWShJbSp0eNj1Xj9b7QKLiEIbuPhJWRuj1w1hOnTVHxtq
+	QkvUxIsea1bfxXYXIU8kSSh0Y6evDoE2m4PdFpig6NEu2e/xxpOisa9w8jbstvn2WoMGp4
+	ztQWL3+G4mReVPxhbuo38zJ7AxOts2bBhjY2gUXhqA9Q7x76zyJvWWYr6LWBRw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796916035;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=RpoZSkL1zP4BaRuNcGMPSdsbwBS/m6GHYbWig/2+Tdg=;
+	b=GObv+dEPnV/6/jxrhEx8LrxCcJdXmr0tk7YXI+4pugfCgnp+ug2njQ/7FOLxIC4KeANGeU
+	Bq6NUlLg0lTdvNpgLZDmSOArTUX/S23muhuiAReeTu2m9KqKu9wqDBpaWvExA4Shf/2Ncx
+	ZyOdSH3TycBw3+8vt4GXMEmwjlBGCofwqvcDSxnEyDsHJIEeCVumQpQW6H6O0y6jXtyVTn
+	B2amba7PHMHxkL8eKOZcqFsMIPn1IOTlAjO7G9fvMCqmQlcoEGP2iwWsAAmQbhLNXEg9fQ
+	YzWPs9gv9iWEgCt/0too/B1IznZ3zavX4mKPJpltQ46jDBTjZQKxaow93lch/A==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796916035; a=rsa-sha256;
+	cv=none;
+	b=XV+v6FBmDKKIeIvfxP9FDXX0lhCv+rOz/tIRX/HuwtbMs3h5TSrYbEqMTJPrJwfktlMiJr
+	sqRbtodW+5Um/sEEKIiLom5MSk9MYPwv1Jbdq1c73lKFiRDwqE03SD9EObL+bzka134aUE
+	VzwgOWYUSNpy47BLX7ZPDA1fp/PACTob4OiT4pheyx3jMzWnj5uUtN4wnlZ3p98QLKs0A5
+	BOrUSeryoPwRNasBnmkPd4NMI3EwRIRS6wyHOp/AV1J27PGxfyTe4umRa7Gw8goowLRIqN
+	JOTj9bU+ewq+ruAo0tNsoWsC3FnRCwOwsutIsNYlgxMT2GviP88z4rPRFJ6LJQ==
+Message-ID: <a18488183e9999a060568a07a8e87ba178319716.camel@pengutronix.de>
+Subject: Re: [PATCH v3 05/21] phy: cadence-torrent: rename symbols to
+ prepare for rewrite
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: Benjamin Robin <benjamin.robin@bootlin.com>, Nishanth Menon <nm@ti.com>,
+  Vignesh Raghavendra	 <vigneshr@ti.com>, Tero Kristo <kristo@kernel.org>,
+ Rob Herring <robh@kernel.org>,  Krzysztof Kozlowski	 <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Siddharth Vadapalli	
+ <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, Andrzej Hajda	
+ <andrzej.hajda@intel.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Robert Foss <rfoss@kernel.org>, Laurent Pinchart
+ <Laurent.pinchart@ideasonboard.com>, Jonas Karlman	 <jonas@kwiboo.se>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>, Luca Ceresoli	
+ <luca.ceresoli@bootlin.com>, Maarten Lankhorst	
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Vinod Koul	 <vkoul@kernel.org>, Manivannan
+ Sadhasivam <mani@kernel.org>, Swapnil Jakhade	 <sjakhade@cadence.com>,
+ Milind Parab <mparab@cadence.com>
+Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>, Thomas
+ Richard <thomas.richard@bootlin.com>, Gregory CLEMENT
+ <gregory.clement@bootlin.com>,  =?ISO-8859-1?Q?Th=E9o?= Lebrun	
+ <theo.lebrun@bootlin.com>, Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	linux-phy@lists.infradead.org
+Date: Thu, 10 Dec 2026 16:20:34 +0100
+In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-5-2ccdd4be45dd@bootlin.com>
+References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+	 <20261210-phy-cadence-torrent-ng-v3-5-2ccdd4be45dd@bootlin.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_072042_166766_F0E1B517 
+X-CRM114-Status: GOOD (  13.05  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,109 +116,58 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+On Do, 2026-12-10 at 15:57 +0100, Benjamin Robin wrote:
+> Prepare for the Torrent PHY driver rewrite by shortening and
+> standardizing names and grouping related helpers. In particular, shorten
+> the `cdns_torrent_` prefix to `tp_` (for "Torrent PHY"), rename the
+> PHY state pointer from `cdns_phy` to `tp_data`, and rename the per-link
+> instance pointer from `inst` to `link`.
+>=20
+> Move clock-provider, reset, power management, port configuration and
+> DisplayPort helpers into functional groups to make subsequent changes
+> easier to follow.
+>=20
+> No functional change intended.
+>=20
+> Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
+> ---
+>  drivers/phy/cadence/phy-cadence-torrent.c | 1131 ++++++++++++++---------=
+------
+>  1 file changed, 565 insertions(+), 566 deletions(-)
+>=20
+> diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cade=
+nce/phy-cadence-torrent.c
+> index 42d60102c0f8..6f4a3579b056 100644
+> --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+[...]
+> @@ -344,17 +372,17 @@ enum cdns_torrent_ssc_mode {
+>  			CDNS_TORRENT_KEY(CLK_ANY, CLK_ANY, \
+>  					 (link0), (link1), ANY_SSC)
+> =20
+> -struct cdns_torrent_inst {
+> +struct tp_link {
+>  	struct phy *phy;
+> -	u32 mlane;
+> +	struct reset_control *lnk_rst;
+>  	enum cdns_torrent_phy_type phy_type;
+> +	u32 mlane;
+>  	u32 num_lanes;
+> -	struct reset_control *lnk_rst;
+>  	enum cdns_torrent_ssc_mode ssc_mode;
+>  };
+> =20
 
-------------------
+What is this reordering for? The commit message doesn't say.
 
-From: Ian Rogers <irogers@google.com>
-
-[ Upstream commit 5805c82513c444333efb086017be8d666336858a ]
-
-When iterating CPUs in a CPU map it is often desirable to skip the "any
-CPU" (aka dummy) case. Add a helper for this and use in builtin-record.
-
-Reviewed-by: James Clark <james.clark@arm.com>
-Signed-off-by: Ian Rogers <irogers@google.com>
-Cc: Adrian Hunter <adrian.hunter@intel.com>
-Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: Alexandre Ghiti <alexghiti@rivosinc.com>
-Cc: Andrew Jones <ajones@ventanamicro.com>
-Cc: André Almeida <andrealmeid@igalia.com>
-Cc: Athira Jajeev <atrajeev@linux.vnet.ibm.com>
-Cc: Atish Patra <atishp@rivosinc.com>
-Cc: Changbin Du <changbin.du@huawei.com>
-Cc: Darren Hart <dvhart@infradead.org>
-Cc: Davidlohr Bueso <dave@stgolabs.net>
-Cc: Huacai Chen <chenhuacai@kernel.org>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Jiri Olsa <jolsa@kernel.org>
-Cc: John Garry <john.g.garry@oracle.com>
-Cc: K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: Kajol Jain <kjain@linux.ibm.com>
-Cc: Kan Liang <kan.liang@linux.intel.com>
-Cc: Leo Yan <leo.yan@linaro.org>
-Cc: Mark Rutland <mark.rutland@arm.com>
-Cc: Mike Leach <mike.leach@linaro.org>
-Cc: Namhyung Kim <namhyung@kernel.org>
-Cc: Nick Desaulniers <ndesaulniers@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>
-Cc: Paran Lee <p4ranlee@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Ravi Bangoria <ravi.bangoria@amd.com>
-Cc: Sandipan Das <sandipan.das@amd.com>
-Cc: Sean Christopherson <seanjc@google.com>
-Cc: Steinar H. Gunderson <sesse@google.com>
-Cc: Suzuki Poulouse <suzuki.poulose@arm.com>
-Cc: Thomas Gleixner <tglx@linutronix.de>
-Cc: Will Deacon <will@kernel.org>
-Cc: Yang Jihong <yangjihong1@huawei.com>
-Cc: Yang Li <yang.lee@linux.alibaba.com>
-Cc: Yanteng Si <siyanteng@loongson.cn>
-Cc: bpf@vger.kernel.org
-Cc: coresight@lists.linaro.org
-Cc: linux-arm-kernel@lists.infradead.org
-Link: https://lore.kernel.org/r/20231129060211.1890454-6-irogers@google.com
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
-Stable-dep-of: 82b4a28e7588 ("perf record: Reject CPU indices equal to the mask size")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- tools/lib/perf/include/perf/cpumap.h | 6 ++++++
- tools/perf/builtin-record.c          | 4 +---
- 2 files changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/tools/lib/perf/include/perf/cpumap.h b/tools/lib/perf/include/perf/cpumap.h
-index e38d859a384d2..4e0e4c3533973 100644
---- a/tools/lib/perf/include/perf/cpumap.h
-+++ b/tools/lib/perf/include/perf/cpumap.h
-@@ -51,6 +51,12 @@ LIBPERF_API bool perf_cpu_map__has_any_cpu(const struct perf_cpu_map *map);
- 	     (idx) < perf_cpu_map__nr(cpus);			\
- 	     (idx)++, (cpu) = perf_cpu_map__cpu(cpus, idx))
- 
-+#define perf_cpu_map__for_each_cpu_skip_any(_cpu, idx, cpus)	\
-+	for ((idx) = 0, (_cpu) = perf_cpu_map__cpu(cpus, idx);	\
-+	     (idx) < perf_cpu_map__nr(cpus);			\
-+	     (idx)++, (_cpu) = perf_cpu_map__cpu(cpus, idx))	\
-+		if ((_cpu).cpu != -1)
-+
- #define perf_cpu_map__for_each_idx(idx, cpus)				\
- 	for ((idx) = 0; (idx) < perf_cpu_map__nr(cpus); (idx)++)
- 
-diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
-index ddaf38f92898f..30e57aae7f252 100644
---- a/tools/perf/builtin-record.c
-+++ b/tools/perf/builtin-record.c
-@@ -3531,9 +3531,7 @@ static int record__mmap_cpu_mask_init(struct mmap_cpu_mask *mask, struct perf_cp
- 	if (cpu_map__is_dummy(cpus))
- 		return 0;
- 
--	perf_cpu_map__for_each_cpu(cpu, idx, cpus) {
--		if (cpu.cpu == -1)
--			continue;
-+	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpus) {
- 		/* Return ENODEV is input cpu is greater than max cpu */
- 		if ((unsigned long)cpu.cpu > mask->nbits)
- 			return -ENODEV;
--- 
-2.53.0
-
-
-
+regards
+Philipp
 
