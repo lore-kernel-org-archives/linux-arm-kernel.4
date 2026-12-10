@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D9EA606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 16:10:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14C7A606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 16:11:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Gr00bk1g;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YF7LnGAZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=krPOUsWt;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtwhUJmI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=V7zfepHo5oaVi8MCfrKEh2IyyJXyZNBMbWuFCx1ItnM=; b=Gr00bk1g4tqSd7
-	m4XYrcFkEFsogEVwJFnTLDacUBE/n/ptZiURmvriiVCH+M50TBd3O7Yp4l5Gm2/KsaeBE4pLh+wKq
-	2cz+S6K/xceCITSehhu9Jtl5UKA37/eqGe8i6qRp1TTsuJPLJm3+K/9rB8tghjeB7LepW99Ktv7qC
-	6qNONAHfR+PX0KOF01Z37oeYjkPBV0vHy4R27VW7Wuu0trtmMnuZBeWuUdGy/DtZiLjZP6IepYer4
-	dypW0O96ZujG8GDrQZiiGVnk24TukQ/DjS4F7Ut7o0Hv1qWhiQci4mxIFKsbwZiDPoE2/ysVs5qQD
-	KzI5L3S6EaHgoI/B/KWg==;
+	List-Owner; bh=oU+Lvzspwsn79s3jag/HDeqm3tlhzZTQ10b/LEVB1WE=; b=krPOUsWtOPH5dk
+	BbQiGUos58i2wIN7u5gcqr4AVjOffYP64o19pqxAgAV9/bYvLtPRlCHrJZXuRNYMuaQj6Ru8JMcbX
+	9AGgelm07y644YyWPZLxq1zd9DJgxErJygSkhBAcesO2pZSFgBX/wjzhUMEulUkDpKrs8OCMdVCdq
+	BAEWIl/dPfRESdh6dtVwISU3ztIMouMtAQdpehcE69hOO/3Z51Jxq3kulkd9QefGXVTbnPS6OwWt1
+	FIWo/UpbweEdmo8cPvliNUPdXryVkdo2Gr0u38vgHkoIESHWwQ/BSl7QrqsLO0LPAxWf+HJ2vozY5
+	9LvboL7UI0esv7rNooLw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbgjK-0000000FuIZ-0HYU;
-	Thu, 10 Dec 2026 16:10:50 +0000
+	id 1xbgjQ-0000000FuJd-0kAM;
+	Thu, 10 Dec 2026 16:10:56 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbgjI-0000000FuIT-3T6d
+	id 1xbgjL-0000000FuIo-18KO
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 16:10:48 +0000
+	Thu, 10 Dec 2026 16:10:51 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3282362F96;
+	by tor.source.kernel.org (Postfix) with ESMTP id B48DF62F94;
+	Thu, 10 Dec 2026 16:10:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50C8F1F00A07;
 	Thu, 10 Dec 2026 16:10:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C13FF1F00A04;
-	Thu, 10 Dec 2026 16:10:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796919047;
-	bh=V7zfepHo5oaVi8MCfrKEh2IyyJXyZNBMbWuFCx1ItnM=;
+	s=k20260515; t=1796919050;
+	bh=oU+Lvzspwsn79s3jag/HDeqm3tlhzZTQ10b/LEVB1WE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YF7LnGAZBRPlqJocpuqbbNappG5XYUyMSaJbWS4tq4oJIbQfQWIvDYckzThB2GahQ
-	 aTZB4X463U1E0y/TCN3tM5Ckn3YYriMwYTsnd01AIk+ShqIJMp9Uxhg3iA2nBUGJ0q
-	 lVgo7rz1Zqg4BcJuuLYjoBRP1Ij+7FBENx0zCkRKr9Y5zP75Jlo4SZZRcFpM5wpv4X
-	 s82r8ZZCtBOcObhExZEhGgNimw3S/UCjKqpIRAMQosgoefGpx1jCxUYaraL6kxEONB
-	 RaIZaN5G8hYd8CcZihz+i0W7bG5OTmGEHy395y9ahrsFvuCt+NyrJmL4ZeP9ZPJkCa
-	 DXV3h/2FJzcmQ==
+	b=ZtwhUJmIbNijS5Z5GNN8t75DpNLYlgcwB4+OYAiQSnra4xo/TS18LRih2Ff8lCZpj
+	 pmzfLBJ8sLTfZ1DhQQpSbbwHSa1QkAaMBM0F8Tfj39yUicgVwcSuSeJE9cLPAc/obA
+	 J48rsqWcWYKJO9OzyXJA+cwd7wOCbsjGt4zYxXIb2wkE9eDqqJBEZnKiNMG+Wo+5tj
+	 d3a7Neuc0sFtF8nEL2TJ3nDX/TDEfqWkxzZxLRLrCgJ4y1M7MYbM6xbAexy2phPbz6
+	 MjK6Sf4KeDTTwI++wZf9bjkRI12N83VbLFqKv1xY7iTcRk6g2r4A7gop+88sKbBzi/
+	 HWvhzsMcyZ7ow==
 From: Conor Dooley <conor@kernel.org>
 To: Conor Dooley <conor@kernel.org>,
 	Nicolas Ferre <nicolas.ferre@microchip.com>,
@@ -55,16 +55,16 @@ To: Conor Dooley <conor@kernel.org>,
 Cc: Conor Dooley <conor.dooley@microchip.com>,
 	linux-arm-kernel@lists.infradead.org,
 	devicetree@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: microchip: sparx5: Correct switch "reg-names" entry "devices"
-Date: Thu, 10 Dec 2026 16:10:41 +0000
-Message-ID: <179691902816.733238.575456973750286982.b4-ty@b4>
+Subject: Re: [PATCH] arm64: dts: microchip: sparx5: Disable switch nodes by default
+Date: Thu, 10 Dec 2026 16:10:42 +0000
+Message-ID: <179691902816.733238.15309217339401339115.b4-ty@b4>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208234549.2804894-1-robh@kernel.org>
-References: <20261208234549.2804894-1-robh@kernel.org>
+In-Reply-To: <20261208234541.2804592-1-robh@kernel.org>
+References: <20261208234541.2804592-1-robh@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=openpgp-sha256; l=346; i=conor.dooley@microchip.com; h=from:subject:message-id; bh=Qltm1c7ysexW8MRd3SJJtJUrLOUzX0rVLNAng7wl1dE=; b=owGbwMvMwCVWscWwfUFT0iXG02pJDNlS55kuc0fNuV/X9IT/+t6PB3d0NGzomrL/sLfpypOn7 GsYat4kd5SyMIhxMciKKbIk3u5rkVr/x2WHc89bmDmsTCBDGLg4BWAizScZ/ocp/M/ZHC9Yeqov LSmKa5/16cMHZi/7s/RU180N+Uy/5v5l+F8zn7siUePovqsRHlWfd82TFTCw8fswXda0siKyTjv pNDMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=492; i=conor.dooley@microchip.com; h=from:subject:message-id; bh=glYipCvdaz3rDYCjdvkfSOdzlE7a6NBidSkQvpJr7QY=; b=owGbwMvMwCVWscWwfUFT0iXG02pJDNlS55nfq/idVxI/0Bdmc/XlYuM7Bj+CNmrLNiftvxDQc fMfa9OijlIWBjEuBlkxRZbE230tUuv/uOxw7nkLM4eVCWQIAxenAEzkyDmGfzrue9Y37786I1fd 2GXBwrajqdHVZ/8aG0zfwvXhdfjkgkZGhmvHKt782frs78zYgg2zV87actXVzYlVOujdO1cG/RO 9vawA
 X-Developer-Key: i=conor.dooley@microchip.com; a=openpgp; fpr=F9ECA03CF54F12CD01F1655722E2C55B37CF380C
 Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -87,14 +87,16 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Conor Dooley <conor.dooley@microchip.com>
 
-On Tue, 08 Dec 2026 17:45:49 -0600, Rob Herring (Arm) wrote:
-> The 2nd "reg-names" entry should be "devices", not "dev". The driver
-> doesn't use the names.
+On Tue, 08 Dec 2026 17:45:39 -0600, Rob Herring (Arm) wrote:
+> The SoC switch node is incomplete as it is missing an "ethernet-ports" child
+> node which is required. The node is added by the board level .dtsi files.
+> Fix the issue by disabling the node by default as disabled nodes don't have
+> to be complete.
 
 Applied to at91-next, thanks!
 
-[1/1] arm64: dts: microchip: sparx5: Correct switch "reg-names" entry "devices"
-      https://git.kernel.org/conor/c/1dc04c8ff32f
+[1/1] arm64: dts: microchip: sparx5: Disable switch nodes by default
+      https://git.kernel.org/conor/c/ab8befe7a938
 
 Thanks,
 Conor.
