@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CFE1606A339
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 03:24:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B60B606A6A6
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 03:25:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ViG3rqx+;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cyU+ZOx8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3vAaIhgd;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aiGr3TFz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
@@ -14,64 +14,64 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=CYhTLBaGQgKP71BAHoVWcAmHdOeYRKEwTzt6kFcbNsk=; b=ViG3rqx+7afpsTix05+vQx4FI6
-	hxmS3kQqEbTdg2cdRRWKEwAdL+hYD9M8WRhGVnOByCC8SAUgQvTrSyp0gRZeRfE3YYqNBua9XhVKL
-	5FEYvpe0MEFcYE+maxMwftroTjctSQYzsHy8IiMOpqkS2X6cKrMBDffnrQpRN2rNUwZH0EO2Qls4Y
-	iqHmAyVabL7C5GKYRg00gW9QZuCPOf7hlBptAzSDqvFwgDZWeBrglisz+e/33JuyVe0MPe1Eyg5e8
-	uiARQxuODmvtMVx1J7PTGkcWqprVdRkbInRWGZ/v9nZwXC2LOKm0P4NkDwwCN9o62VklEOez8XP9K
-	k2fr63iA==;
+	bh=PexpeQB2V8g9OV6YHfqiLjJ4+n5B6Ud9NzFCwRWWZXA=; b=3vAaIhgdtGeZhdhS+Ph94xFGth
+	m99Es12P/SyEyqNHXLKmxnM4hkK5hST6ppdIoJTUqYSlk2ASGwA82V26D/pddYQYQ/JCuhGCWhwnS
+	fl9leoSaDZxVM72eev79Q9Vvmu1ej0IBnqAqV/JRy2LTdwhzDHfJEUVVWcJAHElI4rxxiBbmQslz5
+	OSD+5zqc6jBoUa9UaKSYW2qb0I4F23C3nbIsirsHf/fdEY7alpDimlIToUG6q4Q/iIZufSXK0etAB
+	secWcucGNoXF9Pp4JZ9v73LPdFQ9M4ci3Oclx4Jx+wgBWqzdsgZ6GHMnT5Aopa5OrXCaZqnNV9ho1
+	6Gx4tleQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbUm1-0000000DlB4-1mig;
-	Thu, 10 Dec 2026 03:24:49 +0000
-Received: from mail-oi1-x247.google.com ([2607:f8b0:4864:20::247])
+	id 1xbUmB-0000000DlLv-24wL;
+	Thu, 10 Dec 2026 03:24:59 +0000
+Received: from mail-pl1-x645.google.com ([2607:f8b0:4864:20::645])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbUlx-0000000Dl7d-1QZz
+	id 1xbUm1-0000000Dl9W-0kjQ
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 03:24:46 +0000
-Received: by mail-oi1-x247.google.com with SMTP id 5614622812f47-4a7de733fa9so1677846b6e.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 19:24:44 -0800 (PST)
+	Thu, 10 Dec 2026 03:24:50 +0000
+Received: by mail-pl1-x645.google.com with SMTP id d9443c01a7336-2f0578f1d51so21333235ad.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 19:24:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796873083; x=1797477883; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796873088; x=1797477888; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CYhTLBaGQgKP71BAHoVWcAmHdOeYRKEwTzt6kFcbNsk=;
-        b=cyU+ZOx82c0NDShbIhaNzafEKzxv0EQlMaFRC3uvM9TpP6S7iFjbRDpxtC5P11bwCJ
-         xWcy7CQ1vK7foOtkJXd9WEfMVrn9sl3e9iN/hNThfMMPbTebVrEmCcsb+dmkDuP4dKwc
-         1GhzI1cz1wfQiRgBWZF+pszplehjQNqzrQnBXRKndCTBaesoT6LmVBXGJ5AuTsTlDgJ5
-         AcMPxfUauzgral1qXl3JfnpudgIKMOpq0k7Yk2qCAZ9DZJ6uyC57qTx4xYeFL6nx2HSw
-         cdzdV9CShng2S/4iucvkZtNzomzks0S6MPj1zuWccRAYJ7hqgmzISr6q0Dc3r+TDJx3I
-         eITg==
+        bh=PexpeQB2V8g9OV6YHfqiLjJ4+n5B6Ud9NzFCwRWWZXA=;
+        b=aiGr3TFzNm9xVEFYXzz0o7T2pyp0sTsdq0elSaYcqRKt6zybQT5jCOnrXz6cMF7DA3
+         zf+P+8NXGq15+BHfKq7pjFURuH03vrDNjNG0IYyRRpwh9LumCtDZv5hawmtZZow9NHpP
+         8Ay/5LTFyyEqsrgw/oE2HWQte+CXbXGSEnWqScWhCbnxqm1GaFlX/Rk4HYWhFjcECvUU
+         D1nZ7Bwc5d5J+TDfKb+6JN4d0jDrA/VDBB9TP22k4fVrkSTgDGpGj72cipjsNdcidUd3
+         AGlOPb+Iil5nRBv0rBuwheTFSdl04sX4gDEGPbYaL9SqElUmGpPmAZ/QLvrOpCgt++dG
+         +mLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796873084; x=1797477884;
+        d=1e100.net; s=20260707; t=1796873088; x=1797477888;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CYhTLBaGQgKP71BAHoVWcAmHdOeYRKEwTzt6kFcbNsk=;
-        b=QqqK99nqj4ap22bcklUbidQOfcQA3bCC42yBrwCPDptwsfV9NxEk3T3jxcybqYUhvb
-         0Gd9wzeaCx2JbstvrA4vudkV7SzQty5TjsPxfcQfRY4/VS666VUtgb1VvwKnETdMV3o7
-         BbGOeW9X82Oi0rNl0NNulyT+v1KXzYlPpiPEFDc4LX/+EqSFzhRVZF5plJgC/fH8TC72
-         IJJc/dJvpqrwtEdkyIJqo4EDm6/7+PqjbZipynvI0AW8msFU4fjZRQHuDaZF6LhU+Ex+
-         iJGlTDUW/dCpWMfYE90HW/0YoxpkitFEAN+nGKgNspDWZBahaUWUOCV4/j4BmIvmE+pi
-         AHOQ==
-X-Forwarded-Encrypted: i=1; AL+hErEPAYcDxGC1kS0JjyaDtENeZTqxhubhT6z5xWt1BfILj9gok9G+DNZ6TZOa7MDuxEnz1SgzTgxARxClwYaRwNq2@lists.infradead.org
-X-Gm-Message-State: AB4q+uEr4wEgseRAGtbBhIs7JqtzlkguPqheB7oIXwvxjVFNl4W3Ie3J
-	U83Ym8wNQ0NCdi4lwWS0DYECFvjPh8B8kvIyEdW/cQdPvlE1ZTfWl647acxITjaTz2fRNUePwkC
-	Ggv/ZKke29w90N+adSc1/Rw==
-X-Received: from iock20.prod.google.com ([2002:a05:6602:8754:b0:9ea:45c1:e7a2])
+        bh=PexpeQB2V8g9OV6YHfqiLjJ4+n5B6Ud9NzFCwRWWZXA=;
+        b=swJigjCeEX+XW/hpOQadNlz6ntrVFG48I9YIRLmr/GwvnVApl+7YXPaSd6GpjcB4rj
+         EGC0vyM1aLiZvMEfF1BMmJgTvrjc+Cq7sjpKIaEBgCUdwXZQb/XB/+iChWUzTNY2VHw9
+         fTwC+4hldQon+pgXd/SIFAsohaOq+6FK4UoBUFFyBY0W6ZE3cIrAnfyyUdlz/htJ3xUw
+         gxymQ1gWVDNArVcDmgxy4U1jT1x82qJtrBwMQu/yMXAkT/5f6beeQ9poRsL3VxcMNNu4
+         vM/+J6nEEld0ha/pxAZWM8M5uxAA/wsMZe5CjjjUeFRxhqIbTT0wMWGgjLGIJxdSfpgc
+         acKA==
+X-Forwarded-Encrypted: i=1; AL+hErEJZg1I7bDtk0MHJjvzX8Jk7JKsvzd+Bmd+POTlKFl5keCqRNwX/FFMcF27DXrBO5SM8JnCewsHGhKa7HdFxj9w@lists.infradead.org
+X-Gm-Message-State: AB4q+uElsluVv4LEHvCLu/i8lCzIZ6tB3tOfHon/WGacP9JD6ZBIwJkn
+	pFzo+v+Rgv0UjJWsznEaOYr/9IUhBkhISMamTt6NK9beDLnY4wk8XhEl1tvGd4Aicy6jGTCy8Kl
+	N9jpFhDwaZzA1lB7ERTUrrw==
+X-Received: from plev16.prod.google.com ([2002:a17:903:31d0:b0:2ea:7f9c:2ce])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:1820:b0:500:5e36:3a9d with SMTP id 5614622812f47-57f93eb1f9cmr4285902b6e.30.1796873083445;
- Wed, 09 Dec 2026 19:24:43 -0800 (PST)
-Date: Thu, 10 Dec 2026 03:24:13 +0000
+ 2002:a17:903:1b6f:b0:2f0:6576:280f with SMTP id d9443c01a7336-2f42c3ebbafmr51321685ad.19.1796873087562;
+ Wed, 09 Dec 2026 19:24:47 -0800 (PST)
+Date: Thu, 10 Dec 2026 03:24:15 +0000
 In-Reply-To: <20261210032427.1373164-1-jthoughton@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261210032427.1373164-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210032427.1373164-6-jthoughton@google.com>
-Subject: [PATCH v5 05/18] hugetlb_vmemmap: Allow architectures to dynamically
- disallow HVO
+Message-ID: <20261210032427.1373164-8-jthoughton@google.com>
+Subject: [PATCH v5 07/18] hugetlb_vmemmap: Allow architectures to make HVO
+ enablement boot-time only
 From: James Houghton <jthoughton@google.com>
 To: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
 	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
@@ -85,8 +85,8 @@ Cc: Kefeng Wang <wangkefeng.wang@huawei.com>, Nikos Nikoleris <nikos.nikoleris@a
 	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_192445_392523_624A5833 
-X-CRM114-Status: GOOD (  17.22  )
+X-CRM114-CacheID: sfid-20261209_192449_239845_B7594460 
+X-CRM114-Status: GOOD (  15.65  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,88 +106,89 @@ X-Spam-Status: No, score=-27.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For arm64, only some platforms support HVO. Add an arch hook,
-arch_supports_vmemmap_remap(), to prevent HVO from taking effect if the
-architecture lacks support. The hook is not HugeTLB-specific, so it can
-also be used by other users of in-place vmemmap remapping (e.g. FS-DAX).
+Architectures may need to configure the system at boot depending on
+whether HVO is enabled. For example, arm64 needs all CPUs to support
+hardware updates of the access flag to safely update the vmemmap in
+place, and may want to refuse to online CPUs that lack it, but only if
+HVO may be used.
 
-Check it in hugetlb_vmemmap_optimizable(), so that hstates are not
-treated as optimizable (e.g. by the HugeTLB allocation and freeing paths,
-or when registering the HVO sysctl) when the architecture does not
-support HVO. Also check it in hugetlb_vmemmap_optimize_folio(), which
-does not check the hstate.
+Such configuration is only valid if HVO cannot be enabled later at
+runtime through the vm.hugetlb_optimize_vmemmap sysctl.
 
-It may be the case that arch_supports_vmemmap_remap() returns false at
-first but eventually returns true. This is the case on arm64, where
-support depends on a system-wide CPU capability that is not yet known
-when bootmem hugepages are allocated. Such architectures cannot pre-HVO
-bootmem hugepages, so they must disable the section-based vmemmap
-optimization in their vmemmap population path with
-section_vmemmap_optimization_disable(). Their bootmem hugepages are then
-optimized when they are gathered instead.
+Add CONFIG_ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO for architectures
+to select. When selected, the vm.hugetlb_optimize_vmemmap sysctl is
+read-only, so HVO can only be enabled or disabled with the
+hugetlb_free_vmemmap= kernel command line parameter.
 
 Signed-off-by: James Houghton <jthoughton@google.com>
+Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 ---
- include/linux/pgtable.h | 16 ++++++++++++++++
- mm/hugetlb_vmemmap.c    |  3 +++
- mm/hugetlb_vmemmap.h    |  3 +++
- 3 files changed, 22 insertions(+)
+ Documentation/admin-guide/sysctl/vm.rst | 3 +++
+ fs/Kconfig                              | 3 ++-
+ mm/Kconfig                              | 7 +++++++
+ mm/hugetlb_vmemmap.c                    | 3 ++-
+ 4 files changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
-index d785dcd06a89..4ecb3c358c98 100644
---- a/include/linux/pgtable.h
-+++ b/include/linux/pgtable.h
-@@ -485,6 +485,22 @@ static inline int vmemmap_update_pte(unsigned long addr, pte_t *ptep,
- }
- #endif
+diff --git a/Documentation/admin-guide/sysctl/vm.rst b/Documentation/admin-guide/sysctl/vm.rst
+index 3cb0138e850c..f29da7a35289 100644
+--- a/Documentation/admin-guide/sysctl/vm.rst
++++ b/Documentation/admin-guide/sysctl/vm.rst
+@@ -699,6 +699,9 @@ pages.  So, those surplus pages are still optimized until they are no longer
+ in use.  You would need to wait for those surplus pages to be released before
+ there are no optimized pages in the system.
  
-+#ifndef arch_supports_vmemmap_remap
-+/*
-+ * arch_supports_vmemmap_remap - Whether in-use vmemmap mappings may be remapped.
-+ *
-+ * Vmemmap optimizations, such as the HugeTLB vmemmap optimization (HVO),
-+ * remap vmemmap page table entries while they are in use. Architectures that
-+ * can only do this under certain runtime conditions may override
-+ * this hook. It may return false early during boot and true later. Once
-+ * it becomes true, it must not start returning false.
-+ */
-+static inline bool arch_supports_vmemmap_remap(void)
-+{
-+	return IS_ENABLED(CONFIG_VMEMMAP_OPTIMIZATION);
-+}
-+#endif
++On some architectures, this knob is read-only, and HVO can only be enabled or
++disabled with the hugetlb_free_vmemmap= kernel command line parameter.
 +
- #ifndef __HAVE_ARCH_PTEP_SET_ACCESS_FLAGS
- extern int ptep_set_access_flags(struct vm_area_struct *vma,
- 				 unsigned long address, pte_t *ptep,
+ 
+ nr_hugepages_mempolicy
+ ======================
+diff --git a/fs/Kconfig b/fs/Kconfig
+index 70a1d0760d28..0c1a436280f8 100644
+--- a/fs/Kconfig
++++ b/fs/Kconfig
+@@ -267,7 +267,8 @@ config HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON
+ 	help
+ 	  The HugeTLB Vmemmap Optimization (HVO) defaults to off. Say Y here to
+ 	  enable HVO by default. It can be disabled via hugetlb_free_vmemmap=off
+-	  (boot command line) or hugetlb_optimize_vmemmap (sysctl).
++	  (boot command line) or hugetlb_optimize_vmemmap (sysctl, if the
++	  architecture allows changing it at runtime).
+ endif # HUGETLBFS
+ 
+ config HUGETLB_PAGE
+diff --git a/mm/Kconfig b/mm/Kconfig
+index 18925ccb4adc..eeab97e84ed9 100644
+--- a/mm/Kconfig
++++ b/mm/Kconfig
+@@ -466,6 +466,13 @@ config ARCH_WANT_OPTIMIZE_DAX_VMEMMAP
+ config ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP
+ 	bool
+ 
++#
++# Select this from the architecture Kconfig if the hugetlb_optimize_vmemmap
++# sysctl must be read-only.
++#
++config ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO
++	bool
++
+ config HAVE_MEMBLOCK_PHYS_MAP
+ 	bool
+ 
 diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-index a4fe5e835333..440692f8cc3d 100644
+index 0119c530dcf9..7c43af7d1ec5 100644
 --- a/mm/hugetlb_vmemmap.c
 +++ b/mm/hugetlb_vmemmap.c
-@@ -576,6 +576,9 @@ void hugetlb_vmemmap_optimize_folio(struct folio *folio)
- 	if (!READ_ONCE(vmemmap_optimize_enabled))
- 		return;
- 
-+	if (!arch_supports_vmemmap_remap())
-+		return;
-+
- 	guard(rwsem_read)(&vmemmap_remap_rwsem);
- 	__hugetlb_vmemmap_optimize_folio(folio, &vmemmap_pages, 0);
- 	free_vmemmap_page_list(&vmemmap_pages);
-diff --git a/mm/hugetlb_vmemmap.h b/mm/hugetlb_vmemmap.h
-index c75faf3e5510..09d69da7aba7 100644
---- a/mm/hugetlb_vmemmap.h
-+++ b/mm/hugetlb_vmemmap.h
-@@ -74,6 +74,9 @@ static inline bool hugetlb_vmemmap_optimizable(const struct hstate *h)
- 	if (!IS_ENABLED(CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP))
- 		return false;
- 
-+	if (!arch_supports_vmemmap_remap())
-+		return false;
-+
- 	return vmemmap_optimizable_order(huge_page_order(h));
- }
- #endif /* _LINUX_HUGETLB_VMEMMAP_H */
+@@ -673,7 +673,8 @@ static const struct ctl_table hugetlb_vmemmap_sysctls[] = {
+ 		.procname	= "hugetlb_optimize_vmemmap",
+ 		.data		= &vmemmap_optimize_enabled,
+ 		.maxlen		= sizeof(vmemmap_optimize_enabled),
+-		.mode		= 0644,
++		.mode		= IS_ENABLED(CONFIG_ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO) ?
++				  0444 : 0644,
+ 		.proc_handler	= proc_dobool,
+ 	},
+ };
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
