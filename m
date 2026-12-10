@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B2C606A689
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 03:25:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30547606A339
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 03:25:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GYYR/FnQ;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=a/ecLl4y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m3aROiJI;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DzLRCYU0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
@@ -14,63 +14,63 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hRnSmsd9oZRXS9Jusa6EgXx9fj/gnScLGrAIlSCCzjE=; b=GYYR/FnQTCoeP3r/QLhZm0jNnm
-	CVEUgpoWoQmDajjdu0PxBV6BceCNW+8orZWUo5BPqyMtZMz6w+Ph9JCehjV26KV6SqInOQHMBvyaz
-	4mPkspZvcDuDve54z7ODZOSLEfjaBPWWkp0RV3PvgVDjcmYnpWAqCuhE/4Elb0cMJUqYAMr+CMHx/
-	PiHASPekJ5Ut31QSPjWTTefix5inmz7jF3ynPj4Pn7mqicD2P9UOn7wQtm2x/ZmKKbxQd2IoaAwGS
-	IJQZ6bA18pVa/I9/f1gxGnE5avX+DCZWcR4ssL+hiqSTJpUzykdBteyMGv2NVJvJFvzM/k5tIye4E
-	7QVbcVOw==;
+	bh=3FRZKsIpjQH+llFupzbY5fOXT+WuGwiTN9SfhxPcXmw=; b=m3aROiJI0b0C8Kebu9YToa6vQC
+	TT4TSayzmj7a+rjVuo0paMIFHQOoV+5d4tsrd+3ZXq5yFgA/B3rfbKfdrjkTOKe2nwbkWaIVvQeh6
+	lqHafFUikZbOtjz+h9Pl1OCcQAAuntomwrOlyD5d5Ka9EloZp068IWoyB45fmD4HHOD0CYhOxGM5w
+	tWT23LZHGgriGQqF8TlmdduqAPr8d+4xnS9B4Zt43CpZeq1NctBfgQmu1Q5qx9b9UpsF4xebC5hJl
+	8+J0wg/i7fPHnhAc2unyrbGZ9IiiQBCPoeyH9jZPC6pwLmJ9cbGtW13LNlpZNaEMc3Q2P6546ZeK6
+	tWpLxekQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbUmB-0000000DlMk-3goV;
-	Thu, 10 Dec 2026 03:24:59 +0000
-Received: from mail-pj1-x1045.google.com ([2607:f8b0:4864:20::1045])
+	id 1xbUmD-0000000DlQB-2iRp;
+	Thu, 10 Dec 2026 03:25:01 +0000
+Received: from mail-pf1-x446.google.com ([2607:f8b0:4864:20::446])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbUm3-0000000DlC1-1s4w
+	id 1xbUm8-0000000DlHz-1rc1
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 03:24:52 +0000
-Received: by mail-pj1-x1045.google.com with SMTP id 98e67ed59e1d1-3b45655b428so1862961a91.0
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 19:24:50 -0800 (PST)
+	Thu, 10 Dec 2026 03:24:57 +0000
+Received: by mail-pf1-x446.google.com with SMTP id d2e1a72fcca58-8e2f375c5ecso1257880b3a.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 19:24:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796873090; x=1797477890; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796873095; x=1797477895; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hRnSmsd9oZRXS9Jusa6EgXx9fj/gnScLGrAIlSCCzjE=;
-        b=a/ecLl4yVHUJbxwVIT2XDb4GYikPDeZD/NyAvyr2K0g+8sw464AXg8qDq5h7PZGw2N
-         U1EbQV4y6VIsoxPkHM9KA/MwmNHxGtxwsDWg9pps0C7XnXWN6ImelLRGDdQRUkqPJlAv
-         yZ3Vv2vsjUcFHA8EuvojqM2tVkqk7ndMBoeKLflAvP18iCTszHZxcoW/mdEEm1SEKVHT
-         1A9ozYI8Aq+WGNXpsrDkI1uUM/E64sKaRiHpQdL66D0ZLnGZm0Db82UMQHvY2z9Rxfzl
-         4oDyrLfKUTy4pU4+4gymrYyCjSMHjntIVEuMoOCKpDVToJ6dGEBEzqtprs6coB4CqQXk
-         guUQ==
+        bh=3FRZKsIpjQH+llFupzbY5fOXT+WuGwiTN9SfhxPcXmw=;
+        b=DzLRCYU00oVgKeQdiCSYEnKtJsMAeR5bCosGVlWlUViE/gazde03D5nCRIi0Z/U6RN
+         xZRbCJSGdzlhWgWYLPckXHAyBiTOmAhNTkddXsArilWZ7+hZiX3pBBSIpLRSHr8XaRIz
+         jPwwPnpL+jOO0omHuNo3BAaqSxH6ERMJ1x7dBPJUsfEjTrdiLhEoXE+U7QS6i9QW9Jz+
+         v9dEk/TY4fTKP90gCE2DZ/6bkFwhaHHurXpoOzBm9PvIa/t/nQYXZVLPMN9NTISofzoP
+         InC9diC0MJ5oL0y6wmaE9Xh+MXL2W2GijtAbLqhxOUTH1ncDiuSx/cdY57l4nRHfwNXM
+         Yx0A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796873090; x=1797477890;
+        d=1e100.net; s=20260707; t=1796873095; x=1797477895;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hRnSmsd9oZRXS9Jusa6EgXx9fj/gnScLGrAIlSCCzjE=;
-        b=gacxhto23htB8BJd6clClhSCXdmymN7c47UljqMlNApKEWQ9r+IkT4S1J3Tu7SWLtI
-         CiqJSygJcTIqWHTa2uiyq4PFKa6H7iICDCxDiILVxowKkyce4fGQ6uOMdOV/QTU0uzg8
-         +hky+5X259mYGLw5SxkOozHHtUuRb8kqKpQYsJjsyYfNtxiK/dEQpoLRMq2wVFTX1pV1
-         BIwtNYKW6DPtOv8VNieD4jT7jwVQ6lb6qDrW4UvXyKZ87m2FUkfHKt6eaUXvgMNE45HL
-         DSBq6PmGL2i/EN+7iJK3qpgYLWK+Df/22mz1ml/D3+r3Z88sPja9S1raIDdNwep+OFck
-         8uHA==
-X-Forwarded-Encrypted: i=1; AL+hErEFei4XfsWitf3+xTxu1yd6r5zyrBeIfD9BWiRc3TXezZGUHLTLVBZ+P8OmLGkbWqZiAmQdW1IYwtjnH6A9/n2U@lists.infradead.org
-X-Gm-Message-State: AB4q+uHvYCDi7vMRRjgnMSnuB1AmRTWPa8NDLfaQJgUO6/lZxwGuvqti
-	WZpUt9Uzf9mhbCyfYATBSFea82ONSdETvMAZ7Nwv8QkcxKjMStO7ownJMGST0kZpv9VvOsaFCGw
-	C7Ehe0ACDtcf1vfuk43AVkw==
-X-Received: from pjbnu10.prod.google.com ([2002:a17:90b:1b0a:b0:3b5:ec72:8a6c])
+        bh=3FRZKsIpjQH+llFupzbY5fOXT+WuGwiTN9SfhxPcXmw=;
+        b=lOHYiEvxwQofHLwZNfEAbxIhK1JjWXe2HjkdsagyIkebPgKki5LJD8NpAq3CHpBvgx
+         9hAYB/QHgfHFX5tisgr73fq9UoYxpFx0ZFbBEZItLKmroY6nfH90aT35w61wjGCm/BuK
+         0dtTtX4jQFdyGL3VvFBWe5IBmgJ44UidCwYumcjC7ltRYvlLa2vPYz4HXZjsNlbNU5Ms
+         meHbWu7RtVCD04t0BRIVFD3JwOEMLLQkXIgE4jNM5izEx9/f6h0VUMz4kcXbrsGTtZVZ
+         FPJMZmux5MYUaH8tisp2QApcNlu1yAAnJO3NlYjEY9UdvH44lsS9p05wTIgAOsKWQWBH
+         gVJg==
+X-Forwarded-Encrypted: i=1; AL+hErFqs+kCmqPT7ofCvZY128eYZj8oVX0AKOh21qvz+bhFaDJYnFr88StHoHCy/vjDQP8A5h7SgBH5NR6IHOjt/kgl@lists.infradead.org
+X-Gm-Message-State: AB4q+uHCVO7bja9lcHyWldJDFs8CVX3aCWWbMS4Q/9TX5ylQbNRLsPEY
+	E7af6YxKVtSHxMe9+u+Z9PgxCu2EGTu4TuOM7RZqSldu49CkIfyyXD8isk9+LvylN68KOiYscTZ
+	k1buS5vh26yrEXWuepZ4uYw==
+X-Received: from pjbpv2.prod.google.com ([2002:a17:90b:3c82:b0:3b3:e838:829d])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:3a05:b0:3b3:b632:7f1b with SMTP id 98e67ed59e1d1-3b86f35a6f1mr5161512a91.12.1796873089582;
- Wed, 09 Dec 2026 19:24:49 -0800 (PST)
-Date: Thu, 10 Dec 2026 03:24:16 +0000
+ 2002:a17:90b:2644:b0:3ab:413:49b6 with SMTP id 98e67ed59e1d1-3b86f7084d2mr4513714a91.41.1796873094747;
+ Wed, 09 Dec 2026 19:24:54 -0800 (PST)
+Date: Thu, 10 Dec 2026 03:24:19 +0000
 In-Reply-To: <20261210032427.1373164-1-jthoughton@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261210032427.1373164-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210032427.1373164-9-jthoughton@google.com>
-Subject: [PATCH v5 08/18] arm64: Add bbm_through_af capability
+Message-ID: <20261210032427.1373164-12-jthoughton@google.com>
+Subject: [PATCH v5 11/18] arm64: Support hugetlb vmemmap optimization
 From: James Houghton <jthoughton@google.com>
 To: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
 	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
@@ -84,8 +84,8 @@ Cc: Kefeng Wang <wangkefeng.wang@huawei.com>, Nikos Nikoleris <nikos.nikoleris@a
 	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_192451_506837_9D62D03F 
-X-CRM114-Status: GOOD (  22.15  )
+X-CRM114-CacheID: sfid-20261209_192456_492846_F1A40539 
+X-CRM114-Status: GOOD (  16.40  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -105,147 +105,92 @@ X-Spam-Status: No, score=-27.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-HVO requires BBM Level 3 for the block -> table transitions when
-optimizing the vmemmap, and it requires hardware AF management to avoid
-taking page faults on the !AF translation that is installed as part of
-the RW table -> RO + new OA table transitions.
+Support HVO if HW AF and BBML3 are supported. These are the required
+features for the vmemmap to be modified in place: HW AF is needed to
+remap in-use vmemmap PTEs with the AF trick in vmemmap_update_pte(), and
+BBML3 is needed because HVO shatters in-use vmemmap PMD block mappings
+into PTE tables (see vmemmap_split_pmd()). BBML3 allows this block ->
+table transition without break-before-make.
 
-Call this requirement "BBM through AF"; i.e., all CPUs support BBM-less,
-in-place TTD updates. All CPUs must support it for the kernel to use it,
-and BBML3 support may only be known from a CPU's MIDR, so model this as
-an early local CPU feature: it is checked on every early CPU, and if it
-is enabled, late CPUs that lack it are rejected.
+On arm64 systems that do not have the required hardware features to
+support HVO, the HVO sysctl will not appear, and any attempts to enable
+HVO (either via the command line or via
+CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON=y) will have no effect.
+As HVO cannot be enabled after boot on arm64, the sysctl also does not
+appear if HVO was not enabled at boot.
 
-It may seem odd to check for HVO support directly in bbm_through_af().
-If this weren't done, any system with mismatched HW AF will no longer be
-able to start late CPUs that are missing HW AF if all early CPUs have HW
-AF (and BBML3).
+Because HVO support is only known after the vmemmap has been populated,
+disable the section-based vmemmap optimization in vmemmap_populate(), as
+LoongArch and powerpc do. Boot-time HugeTLB folios are then optimized
+when they are gathered.
 
-This depends on HVO enablement not changing after boot, so select
-ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO.
-
-To know whether HVO has been requested, parse hugetlb_free_vmemmap= here
-as well. Early parameters are parsed in setup_arch(), before the boot
-CPU's features are detected, and all early parameter handlers with a
-matching name are called, so this does not interfere with HugeTLB's own
-handling of the parameter.
+Don't support HVO with 36-bit VAs: VMEMMAP_OPTIMIZATION raises
+ARM64_MEMSTART_ALIGN to the maximal folio size (16G), which is half of
+the 32G linear region in that configuration.
 
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- arch/arm64/Kconfig                  |  1 +
- arch/arm64/include/asm/cpufeature.h |  5 +++
- arch/arm64/kernel/cpufeature.c      | 50 +++++++++++++++++++++++++++++
- arch/arm64/tools/cpucaps            |  1 +
- 4 files changed, 57 insertions(+)
+ arch/arm64/Kconfig               | 1 +
+ arch/arm64/include/asm/pgtable.h | 6 ++++++
+ arch/arm64/mm/mmu.c              | 9 +++++++++
+ 3 files changed, 16 insertions(+)
 
 diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-index 9b08b2457a55..4cce60c2de66 100644
+index 4cce60c2de66..4ec36379d705 100644
 --- a/arch/arm64/Kconfig
 +++ b/arch/arm64/Kconfig
-@@ -61,6 +61,7 @@ config ARM64
- 	select ARCH_HAVE_ELF_PROT
- 	select ARCH_HAVE_NMI_SAFE_CMPXCHG
- 	select ARCH_HAVE_TRACE_MMIO_ACCESS
-+	select ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO
- 	select ARCH_KEEP_MEMBLOCK
- 	select ARCH_MHP_MEMMAP_ON_MEMORY_ENABLE
- 	select ARCH_USE_CMPXCHG_LOCKREF
-diff --git a/arch/arm64/include/asm/cpufeature.h b/arch/arm64/include/asm/cpufeature.h
-index 7d7b8eb7f72f..4434bec2cbd5 100644
---- a/arch/arm64/include/asm/cpufeature.h
-+++ b/arch/arm64/include/asm/cpufeature.h
-@@ -914,6 +914,11 @@ static inline bool system_supports_bbml3(void)
- 	return alternative_has_cap_unlikely(ARM64_HAS_BBML3);
- }
+@@ -95,6 +95,7 @@ config ARM64
+ 	select ARCH_WANT_FRAME_POINTERS
+ 	select ARCH_WANT_HUGE_PMD_SHARE if ARM64_4K_PAGES || (ARM64_16K_PAGES && !ARM64_VA_BITS_36)
+ 	select ARCH_WANT_LD_ORPHAN_WARN
++	select ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP if ARM64_HW_AFDBM && !ARM64_VA_BITS_36
+ 	select ARCH_WANTS_EXECMEM_LATE
+ 	select ARCH_WANTS_NO_INSTR
+ 	select ARCH_WANTS_THP_SWAP if ARM64_4K_PAGES
+diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
+index 199ca086b430..b7bf3d5c0855 100644
+--- a/arch/arm64/include/asm/pgtable.h
++++ b/arch/arm64/include/asm/pgtable.h
+@@ -1931,6 +1931,12 @@ static inline void clear_young_dirty_ptes(struct vm_area_struct *vma,
  
-+static inline bool system_supports_bbm_through_af(void)
+ #endif /* CONFIG_ARM64_CONTPTE */
+ 
++#define arch_supports_vmemmap_remap arch_supports_vmemmap_remap
++static inline bool arch_supports_vmemmap_remap(void)
 +{
-+	return alternative_has_cap_unlikely(ARM64_HAS_BBM_THROUGH_AF);
++	return system_supports_bbm_through_af();
 +}
 +
- int do_emulate_mrs(struct pt_regs *regs, u32 sys_reg, u32 rt);
- bool try_emulate_mrs(struct pt_regs *regs, u32 isn);
+ #define vmemmap_update_pte vmemmap_update_pte
+ static inline int vmemmap_update_pte(unsigned long addr, pte_t *ptep,
+ 				     const pte_t pte)
+diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
+index a61464cf7367..ac89c8438df7 100644
+--- a/arch/arm64/mm/mmu.c
++++ b/arch/arm64/mm/mmu.c
+@@ -30,6 +30,7 @@
+ #include <linux/mm_inline.h>
+ #include <linux/pagewalk.h>
+ #include <linux/stop_machine.h>
++#include <linux/vmemmap-optimization.h>
  
-diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
-index 866385b490eb..5259c620c0ac 100644
---- a/arch/arm64/kernel/cpufeature.c
-+++ b/arch/arm64/kernel/cpufeature.c
-@@ -2041,6 +2041,49 @@ static bool has_bbml3(const struct arm64_cpu_capabilities *caps, int scope)
- 	return cpu_supports_bbml3();
- }
+ #include <asm/barrier.h>
+ #include <asm/cputype.h>
+@@ -1843,6 +1844,14 @@ int __meminit vmemmap_populate(unsigned long start, unsigned long end, int node,
+ 	/* [start, end] should be within one section */
+ 	WARN_ON_ONCE(end - start > PAGES_PER_SECTION * sizeof(struct page));
  
-+/*
-+ * Whether HVO has been requested with hugetlb_free_vmemmap=. This duplicates
-+ * the parsing in mm/hugetlb_vmemmap.c, and the two must be kept in sync.
-+ * Early parameters are parsed before the boot CPU's features are detected,
-+ * and the HVO sysctl is read-only on arm64, so this reflects whether HVO is
-+ * enabled for the lifetime of the system.
-+ */
-+static bool hvo_requested __ro_after_init =
-+	IS_ENABLED(CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON);
-+
-+#ifdef CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP
-+static int __init hvo_requested_param(char *buf)
-+{
-+	return kstrtobool(buf, &hvo_requested);
-+}
-+early_param("hugetlb_free_vmemmap", hvo_requested_param);
-+#endif
-+
-+static bool has_bbm_through_af(const struct arm64_cpu_capabilities *caps, int scope)
-+{
-+	/* The kernel only enables HW AF updates with CONFIG_ARM64_HW_AFDBM. */
-+	if (!IS_ENABLED(CONFIG_ARM64_HW_AFDBM))
-+		return false;
-+
 +	/*
-+	 * BBM-through-AF is only needed for HVO. If HVO is not in use, don't
-+	 * penalize systems with mismatched support.
++	 * Whether HVO is supported is only known once the system-wide CPU
++	 * features have been finalized, which is after the vmemmap has been
++	 * populated, so the section-based vmemmap optimization is not
++	 * supported. Boot-time HugeTLB folios are optimized later instead.
 +	 */
-+	if (!hvo_requested) {
-+		/* Only valid if HVO cannot be enabled later via the sysctl. */
-+		BUILD_BUG_ON(!IS_ENABLED(CONFIG_ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO));
-+		return false;
-+	}
++	section_vmemmap_optimization_disable(start, end);
 +
-+	/*
-+	 * We need BBML3 to support Block -> Table transitions without taking
-+	 * faults, and we need HW AF support to support changing the OA without
-+	 * taking faults. Both are properties of the local CPU (BBML3 support
-+	 * may only be known from its MIDR), so this is checked on every CPU.
-+	 */
-+	return cpu_supports_bbml3() && has_cpuid_feature(caps, scope);
-+}
-+
- static void cpu_enable_pan(const struct arm64_cpu_capabilities *__unused)
- {
- 	/*
-@@ -2962,6 +3005,13 @@ static const struct arm64_cpu_capabilities arm64_features[] = {
- 		.type = ARM64_CPUCAP_EARLY_LOCAL_CPU_FEATURE,
- 		.matches = has_bbml3,
- 	},
-+	{
-+		.desc = "BBM-less TTD updates via Access Flag",
-+		.capability = ARM64_HAS_BBM_THROUGH_AF,
-+		.type = ARM64_CPUCAP_EARLY_LOCAL_CPU_FEATURE,
-+		.matches = has_bbm_through_af,
-+		ARM64_CPUID_FIELDS(ID_AA64MMFR1_EL1, HAFDBS, AF)
-+	},
- 	{
- 		.desc = "52-bit Virtual-Physical Addressing for S1 and S2 (LPA2)",
- 		.capability = ARM64_HAS_LPA2,
-diff --git a/arch/arm64/tools/cpucaps b/arch/arm64/tools/cpucaps
-index a0a0ee33fd09..d7d4ab9d07dd 100644
---- a/arch/arm64/tools/cpucaps
-+++ b/arch/arm64/tools/cpucaps
-@@ -15,6 +15,7 @@ HAS_ADDRESS_AUTH_IMP_DEF
- HAS_AMU_EXTN
- HAS_ARMv8_4_TTL
- HAS_BBML3
-+HAS_BBM_THROUGH_AF
- HAS_CACHE_DIC
- HAS_CACHE_IDC
- HAS_CNP
+ 	if (!IS_ENABLED(CONFIG_ARM64_4K_PAGES) ||
+ 	    (end - start < PAGES_PER_SECTION * sizeof(struct page)))
+ 		return vmemmap_populate_basepages(start, end, node, altmap);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
