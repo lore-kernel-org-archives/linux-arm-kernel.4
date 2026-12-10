@@ -2,87 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98AC7606A6A7
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 10:05:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D86C606A6A5
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 10:06:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Mu+hWTW+;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Dmzjyp6/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GN4W6C/h;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=FtkQyTHW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=U864SGbGgS3BynghaGrSMZfO9Dg+vjm6vnmqdPSbZG8=; b=Mu+hWTW+ib43S7anQ7Gbuzdr4x
-	Gc7caKmFcNydDiOEDQ6pNcn8INzIMO+XbBr07lsUQ1Ze6Tl22a3dFIwRxVIxsT1mh0frojOdepV2F
-	oh690Fw3CJ7jciiknoHVv+yS3ic6zognKcaD3VYp0B66o8576hBjMUfhZN5O37LRSac5WCGsyZQTT
-	you5fC/WtdQqEnvEB4HvU1M9lBWR8/9BBq+8LF3xKejRbrbwV/M2wAd7S47b5YsatyNc0aKpxhoWL
-	4ysiIdKAth0dZfAYJCeqegXu8ewQB8QoGuuT/N0vot8MnneDlicrZ6uUZjIjy2kDMjYGboXVz6ygD
-	Ig9UlRjA==;
+	bh=XaY5gPtDB/X9jaqhykQLfI/d/GPS7TIPqmzRxZeuZ/Q=; b=GN4W6C/hj/KdpJpjl+Bm6f1CkU
+	BvUI2knKAJ6R+kV0gnc7oXhEIVEaV2RbHWq7xCD4+D2Djp2RdO/jrplz00/1vhO9ujjChLu2xhXQD
+	gmIqc/ameDqP+aErWXn1wzB3Q3Pr0mTpkoMsQf5fQUMtntjgPq5FFCS8o+gZR5nZMI8h3hZbXejjI
+	AxqDUfUfxsl5eu1Le5vXanRPMCpWusUas+0ZDJ/i38QeusXgkv4ffjEdkTXWu2uP7jmtWtJL8A6Fh
+	T53n6PfJUkZDQ12aEsrWuzN4Rv9xOv/srdsENx9c4wteS6G0HUwR5aEv0kqbVBto/BZbVG5UHEP8P
+	rxvI4p3g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbb1c-0000000EV32-0Obz;
-	Thu, 10 Dec 2026 10:05:20 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xbb34-0000000EVb6-2dUv;
+	Thu, 10 Dec 2026 10:06:50 +0000
+Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbb1P-0000000EUv1-45O5;
-	Thu, 10 Dec 2026 10:05:12 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796897104;
-	bh=l/mpNZge13Z9LywUJE8ZQYn5WF+JEuWhXNKz04wW6fM=;
-	h=From:Subject:Date:To:Cc:From;
-	b=Dmzjyp6/L3diHGXwLx0Dig+3g3RIYFGcq2LzPhZ9vFT+mYkQLqfZmaMZHIiTHxCmE
-	 WS2oRe4cPMROZA99QN58lEURMfZEASPvKEJcCCJ2Sed276avGRRKL/n2ym5yrWHvfd
-	 Q/to2EQExpHbGa1xZFWEiaQTbGkeEgPoDbz+fqJOzY09hPNagnwEeRmHuqrndTkI+2
-	 +F0Mf/adafI/EfGjFFX24lZlYn5IuvaQOe2135gJ/1gx5WMfECLkTMyKuMvcoED/cd
-	 ZfQyDpxK5aIZj5QLMflpL6anJJdP9oLgmLMCdpDyay+6KR26t7eFLwHOShgPwM0zkb
-	 6opmC43KbzW4A==
-Received: from yukiji.home (unknown [100.64.0.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: laeyraud)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3E31C17E0223;
-	Thu, 10 Dec 2026 11:05:03 +0100 (CET)
-From: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
-Subject: [PATCH v3 0/4] Add USB support for Mediatek MT8189 SoC
-Date: Thu, 10 Dec 2026 11:03:48 +0100
-Message-Id: <20261210-mt8189-add-usb-support-v3-0-c013073fe561@collabora.com>
+	id 1xbb2z-0000000EVZP-3IPo;
+	Thu, 10 Dec 2026 10:06:48 +0000
+Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 7D4CB270;
+	Thu, 10 Dec 2026 11:03:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796897038;
+	bh=jPKP2lTZ8VFhxG8QinvZAT86FpVHRZIM7myPbMb0xHU=;
+	h=From:Date:Subject:To:Cc:From;
+	b=FtkQyTHW8O4hdqucwS8Xagvt224a7d5fu8+7naAdcxbdLCWnp5LTwVkcrq7FidIsv
+	 VCmdjIBvXD4Hkabe2p+qLKRhogdhJqxnvzMpxJe0lfT/a3wpXuuirzBrUjqaVd1wYr
+	 sYsJTeDDYHUvhsBUvARxwrZ70LzFoXpDn7Bm2Pcg=
+From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Date: Thu, 10 Dec 2026 12:06:18 +0200
+Subject: [PATCH] media: raspberrypi: cfe: Fix the compression control
+ register value
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOwa6CMBBFf4V07by0Ayhl5X8YF0MZtYlQbAvRG
- P799dW3MCYu70zOufcpAnvLQbTFU3hebLBuTKHcFMJcaDwz2D5lgRK3SpUShtioRgP1PcyhgzB
- Pk/MRCJuS6rpSu60WCZ48n+w9iw/HV/Z8m5M/vo6io8Bg3DDY2BYj3yPkDpRa/AEXG6LzjzxsU
- Zn4/+O3DYsCCfWu0tShZNNUe+OuV+qcp59UlLULvqvKrypMKi1RmfrESMZ8qtZ1/QU5UO1bPAE
- AAA==
-X-Change-ID: 20261130-mt8189-add-usb-support-a283a5541769
-To: Chunfeng Yun <chunfeng.yun@mediatek.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Mathias Nyman <mathias.nyman@intel.com>
-Cc: kernel@collabora.com, linux-usb@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Conor Dooley <conor.dooley@microchip.com>, 
- Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>, 
- Mingjin Ge <mingjin.ge@mediatek.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796897103; l=3439;
- i=louisalexis.eyraud@collabora.com; s=20250113; h=from:subject:message-id;
- bh=l/mpNZge13Z9LywUJE8ZQYn5WF+JEuWhXNKz04wW6fM=;
- b=FVuLM5eQU7yzappLXrfFCdCYYJbhJ42NazYX4jiRZMuhnxbrcVQ3cVpvFnQqL9TEIfe5kVoq0
- irf4L+goM2rDLHbb3745+nRjYdg361l6XeK6mkmkssxJEUSu17L/2gf
-X-Developer-Key: i=louisalexis.eyraud@collabora.com; a=ed25519;
- pk=CHFBDB2Kqh4EHc6JIqFn69GhxJJAzc0Zr4e8QxtumuM=
+Message-Id: <20261210-rpi-cfe-fix-comp-v1-1-38f499d0ab68@ideasonboard.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBCF4VeRWZukrcvCq4hFjcFI0LSIRLy7Y
+ vnl5PwXBPbCAarkAs+HBFmXCJ0mQKNdBkbposEoU2qjFXonSD1jLyfSOjss2ObKdllpKIN4c57
+ j9iXr5nfY24lpeztw3w/z8E/XdAAAAA==
+X-Change-ID: 20261210-rpi-cfe-fix-comp-5ea40ad362c3
+To: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Naushir Patuck <naush@raspberrypi.com>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, 
+ Alen Karnil <alen.karnil@ideasonboard.com>, linux-media@vger.kernel.org, 
+ linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ stable@vger.kernel.org, Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1657;
+ i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
+ bh=jPKP2lTZ8VFhxG8QinvZAT86FpVHRZIM7myPbMb0xHU=;
+ b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrGnmuYrOzgt4mYcziLO4NgSXSBkCaf/4Oglvd3
+ v0OWxrnh2WJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCaxp5rgAKCRD6PaqMvJYe
+ 9UCOD/oD5B3yD/cDWxFmvnkrFAfXEORr5x7x53Pxgr4jEtsMd02Djd2geR4qVAw85woK8P49gZn
+ Al4278GJ99OPMaTZ7gUTQv4vUyH9zZLzO2fwF7otmL278giU+yakSJZzctSw5pFPZA4JwaOBdND
+ //y5uEe59fifCGuxjU9XIRAlqwRRFYeJn8hQ90EKyOB/Y5ZGKekctxwnHvTBISmaKJTpDBItsBb
+ 08fkm1mIP9zKmKbB7qGXGmYLRSdi4srKefZKbnHSN5xF8KoVdMYCbB7fTinQ4LuASkkPIthkS9w
+ FETe19z9MrwiYd1VodNoMWuJKu7K2m8ZjLnQHAZny8bfAXztI0maU3NH8t3VpPCe17/ENXZ6hgF
+ Qr7+PkF1AXbcQwgtDi+krwydwUOlBX93aAVlGSme9oezk7XddjjWYh/ohivF1sfMuHWjbQk6DEr
+ xiPuQt+gu6V9fHj/yIKC1bLOqW6Uak7N3nNauBe9S8SJRszl2DDz98Ct5oXSvfgUbIbbXu/2tr0
+ zjWARqZaYvOH1rVuL3cTWquMKMHibz0B8CUsLdBXeC7k4dUxlahFO5UZhSTJTCoCi56mtC7Rt9B
+ znOseXlRJRMSOvR0s7AqZWXxZ5cx1Ds+H5d5ak4Q9Y+ibXePaDzb7wIusV5HbZVG9QAv2+lJEeZ
+ x2ay0miihvLU3fA==
+X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
+ fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_020508_213139_CB22BBF5 
-X-CRM114-Status: GOOD (  16.84  )
+X-CRM114-CacheID: sfid-20261210_020645_985750_618EB2C2 
+X-CRM114-Status: GOOD (  10.47  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -94,88 +93,54 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-24.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This patch series adds the USB support for Mediatek MT8189 SoC and its
-variants (MT8371 and MT8391).
+Capturing compressed frames from the CSI nodes (i.e. not via FE) does
+not work, and the frames are received uncompressed.
 
-The MT8189 SoC has five USB controllers, with different
-capabilities:
-- 0: Supports USB 3.2 Gen1 and USB 2.0 dual role capability
-- 1: Supports USB 2.0 host only capability
-- 2: Supports USB 2.0 host only capability
-- 3: Supports USB 3.2 Gen1 host only and USB 2.0 host only capability
-- 4: Supports USB 2.0 host only capability
-Only the first controller (0) is behind the Mediatek USB3 DRD
-Controller (MTU3).
+The issue is in csi2_set_compression(), where the driver writes to the
+register with the aid of set_field(), but has the value and mask
+parameters swapped.
 
-The series is a continuation of a previous one ([1]) that was never
-completed. The review [2] points several required fixes but no new
-revision was sent on mailing lists. Though, the MT8189 compatible
-was added later to the Mediatek xHCI bindings as a patch by
-23bba7f33bb1 ("dt-bindings: usb: Support MediaTek MT8189 xhci")
-but the remote wakeup support changes in the xhci-mtk driver were
-not submitted.
+Pass the arguments in the right order.
 
-About the differences with [1], the original patch was rebased on
-current linux-next tree. Its title and description were reworded
-and the SSUSB_UWK_V1_10 definition value was modified so its matches
-mediatek,syscon-wakeup parameter value defined for MT8189 in the
-Mediatek xHCI bindings ([3]).
-Since only one controller of the five is behind MTU3 controller, 
-as stated in review [2], new patches were added to add the MT8189
-comptible and the remote wakeup support for MT8189 in the MTU3 bindings
-and driver.
-
-The series been tested with a kernel based on linux-next tree (tag:
-next-20261209) on the Mediatek Genio 720-EVK (MT8391) and 520-EVK
-(MT8371) boards.
-
-[1]: https://lore.kernel.org/linux-mediatek/20251203013521.2038888-1-mingjin.ge@mediatek.com/
-[2]: https://lore.kernel.org/linux-mediatek/a709ada6-eb68-4609-ae8c-b3bb8bcf01ae@collabora.com/
-[3]: https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/tree/Documentation/devicetree/bindings/usb/mediatek,mtk-xhci.yaml?h=next-20261130#n172
-
-Signed-off-by: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+Fixes: 6edb685abb2a ("media: raspberrypi: Add support for RP1-CFE")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 ---
-Changes in v3:
-- Rebased onto next-20261209
-- Split the indentation issue fix in a separate patch (1), so it appears
-  explicitly in the series and with a Fixes tag (K. Kozlowski, Sashiko)
-- Link to v2: https://lore.kernel.org/r/20261203-mt8189-add-usb-support-v2-0-9021c5fe2acc@collabora.com
+ drivers/media/platform/raspberrypi/rp1-cfe/csi2.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Changes in v2:
-- Rebased onto next-20261202
-- Fixed in patch 1 the two issues detected by Sashiko for the
-  "mediatek,syscon-wakeup" parameter:
-    - new MT8189 value description
-    - preexisting enum indentation issue
-- Link to v1: https://lore.kernel.org/r/20261202-mt8189-add-usb-support-v1-0-5749ab20ec84@collabora.com
+diff --git a/drivers/media/platform/raspberrypi/rp1-cfe/csi2.c b/drivers/media/platform/raspberrypi/rp1-cfe/csi2.c
+index 66d0dde6d840..9138a5769fb9 100644
+--- a/drivers/media/platform/raspberrypi/rp1-cfe/csi2.c
++++ b/drivers/media/platform/raspberrypi/rp1-cfe/csi2.c
+@@ -304,9 +304,9 @@ void csi2_set_compression(struct csi2_device *csi2, unsigned int channel,
+ {
+ 	u32 compression = 0;
+ 
+-	set_field(&compression, CSI2_CH_COMP_CTRL_OFFSET_MASK, offset);
+-	set_field(&compression, CSI2_CH_COMP_CTRL_SHIFT_MASK, shift);
+-	set_field(&compression, CSI2_CH_COMP_CTRL_MODE_MASK, mode);
++	set_field(&compression, offset, CSI2_CH_COMP_CTRL_OFFSET_MASK);
++	set_field(&compression, shift, CSI2_CH_COMP_CTRL_SHIFT_MASK);
++	set_field(&compression, mode, CSI2_CH_COMP_CTRL_MODE_MASK);
+ 	csi2_reg_write(csi2, CSI2_CH_COMP_CTRL(channel), compression);
+ }
+ 
 
 ---
-Louis-Alexis Eyraud (3):
-      dt-bindings: usb: mtu3: fix mediatek,syscon-wakeup enum indentation
-      dt-bindings: usb: mtu3: add support for MT8189 SoC
-      usb: mtu3: add MT8189 remote wakeup support
-
-Mingjin Ge (1):
-      usb: xhci-mtk: add MT8189 remote wakeup support
-
- Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml |  4 +++-
- drivers/usb/host/xhci-mtk.c                              | 10 ++++++++++
- drivers/usb/mtu3/mtu3_host.c                             | 10 ++++++++++
- 3 files changed, 23 insertions(+), 1 deletion(-)
----
-base-commit: 0e01c5826b375c5eb9268316519dc8a052d78556
-change-id: 20261130-mt8189-add-usb-support-a283a5541769
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261210-rpi-cfe-fix-comp-5ea40ad362c3
 
 Best regards,
--- 
-Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+--  
+Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 
 
