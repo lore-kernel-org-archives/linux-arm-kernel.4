@@ -2,113 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E9BF606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:16:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60372606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:16:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AO7+F0ZE;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NLM6O7tx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qCAZQwtJ;
+	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XHdcKa5e
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=OvUcwbAuScXrxzhoLr1uPODNTXTkPAopGFY5jt84cNo=; b=AO7+F0ZEyCW24e
-	rqFPxCT0eRZR+ORtOJiul3bpr3C90wl3KJgMH9vYEIQiEjjj+MpFEHzyETivQGd6WB7j+6elrc2hb
-	s1vOmU3PFysvKeIWjE+M4v8Fa9hRR4//1UpOv6M46xKPtcAme3Y4wyblYgGT8rpwXtBsH7xMlw8UU
-	1Eh8DpvM0p2UbFQ8L24fXYw2Yvjxh3EUKI6DsJXbKsjgyT8J2r9yeq5Uw7k+0d72q4Y7B6QuP94n5
-	kNfNAC8rhrglxrd2vVI/Fi3YTD5alTaXP4bFmmZA/cuVhnm3O5+avGkpbYrbJErUX2vQ4jPcDzqUD
-	vIjaItVRKJUz+wEj+Cyw==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=1pzPTv45Wux0Rxm5Y5YTHmIOc6umVyvF3K3vOXL361Q=; b=qCAZQwtJFr+JiVjGxmWmZCepEe
+	+WY59s7tNcyMCgchQx8HjwlbTGXqQM3h4xECQHbSj7WlRivTGN+GF6pT1jVdTWDMSUjym+C9l8Vu0
+	2b74+m6eXzI7s3PmZHbZWjQrcXm1yrB+Y8xwtqybMWrPMMQmbP1isv2zTouSAJmyZjddyIGGF7Z2N
+	98LA4NzE++ounocWBGCRVPDeS9EE3l8gQdWQlYql2j0ynDoMp4YCD1+OtlERqY/0PvbYzfmUqiudP
+	yt5l2HWlY1rofPZZz3eJp8BBHev0J5oAqVCV5XS3J6Ix50djudXWjKdX6OO8i5Paj8Fk5bgZID9tU
+	fFxdJaCA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbc84-0000000EhqX-0znt;
-	Thu, 10 Dec 2026 11:16:04 +0000
-Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
+	id 1xbc8W-0000000EhyT-0Eoi;
+	Thu, 10 Dec 2026 11:16:32 +0000
+Received: from mail-pi2-x0a.google.com ([2607:f8b0:4864:3a::a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbc81-0000000Ehov-0Jsr
+	id 1xbc8R-0000000Ehx0-3I10
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 11:16:03 +0000
-Received: by mail-dy1-x1336.google.com with SMTP id 5a478bee46e88-386d1859e1cso712027eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 03:16:00 -0800 (PST)
+	Thu, 10 Dec 2026 11:16:30 +0000
+Received: by mail-pi2-x0a.google.com with SMTP id 41be03b00d2f7-cd664d00164so181928a12.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 03:16:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796901360; x=1797506160; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OvUcwbAuScXrxzhoLr1uPODNTXTkPAopGFY5jt84cNo=;
-        b=NLM6O7txR8TzkEzkfqJIcX1Tr+WLIi/mAwRkqnQQ67d9Bk02c91CM3KN7I/Ltb6cy3
-         OcvXnz+PqYyVLyfZefF47Ycifd6VPhxZvd1NU5qT6BQqp9aPskMnTSPMc8qtTHcjsjpC
-         gmDV90ws8vvCCid21yJFcBTxr08njVDgCxgcYrK9vgmBfuEHFMDY4yYh9FORN641NAbI
-         CbBHFIZwW8LHXQ12jiDi+kEPcyeRWEXUEJPIc4UviBCSscNByR4Xp1NeiOCgp76Gha1e
-         Fn4vpdBl7780qxx6v8Diw7Lk4ZjgGusEPhidH21fIU38J3pW4IoAMSoFLTqPdcYLUfyg
-         eO6A==
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796901387; x=1797506187; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1pzPTv45Wux0Rxm5Y5YTHmIOc6umVyvF3K3vOXL361Q=;
+        b=XHdcKa5eGWYHE3zDNCvT9F38F6kjS96NaY1Rgm78/Q5z4mi+o4so6mnLsM/gP+JHdh
+         Q35X4r3Q4aLVbHjme7l7lAv3nuBV14oXVLp8IxQHdlzkH3396gWZCWtSiCVB8jag3LFK
+         mEmNzbPNOid4QE+4H+cPn5r9zOqhkcRMxl+M27uZrqu08iAklcIluXmL+gvWkgv1PpPH
+         q7h7CtJzl3HlsZ9gpIzDh9F1g9b7AVYOht45B8WXU2MZJl0NLYZ1pTCBlmGeC2yew4fM
+         aMp1tTk+bCwTNYMv5zGGY+ZjKuc4y+lIZVzWH1PHivKK/e+ddt5xkhXqyrJAc1WsUbDO
+         P8iQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796901360; x=1797506160;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OvUcwbAuScXrxzhoLr1uPODNTXTkPAopGFY5jt84cNo=;
-        b=cW3h1eBQhLZdvYrh9k8HGY0XllRgOoQb7k4KDMStcFXrQUgmJ+opJZRoL6Rejs77Gu
-         0JmwgOg2ksvrgmHaB/aktD3eE+p8tKzomDMAj5sDsyZMc4B6Mt/5r5hpJsGCU773n14Y
-         Y0wZuavFGZg2s+ae8fk+TchbNo/iDC7tttKn8d+eLBqZ24leiGfsJ1+cD6qknB40WaVR
-         UFclvgRTCRS3H33udjAGa1uq+BbajEuanMe+zDYt7Eukx5rtZDbI1/wEVz08daQqwi3Y
-         zLJZbGZl1yzYHcXNbc9Jg1V638j74tUp5XLHUVaQqMS1iLAkSRs65TQnY+3z3scpN+Zu
-         cdoQ==
-X-Forwarded-Encrypted: i=1; AL+hErE73B/7Vc1bK9qP3uX8ZaTmfhy947qPIwUIaK4xZMX6lb1DmeemL/IGZdk68YRVvgD2q1e6RJgCeinBBaiIMiEv@lists.infradead.org
-X-Gm-Message-State: AB4q+uGhkej0hg0rNwq4MBg6K9hwcq8lfg1Q7jpTHCrnW5dvm6utFw+p
-	gGyvQgr3GhmzlpPFxPtJ3TUkj3iJRrO+41AfNcx2R5MFwhPdPNuZDsOp
-X-Gm-Gg: AZFdTZc00ygYn0f/9nMoTMInyEsMEnDLOP7QAWqv+49QVBw4g6+GT85Cr8dRd/OqkZR
-	Yua2lLMhfdRs2he+jcoKmCBRAQ0pR3qdMmoqJqxMOXud5LOazH+1TeGFIXzSii3Y78BTlnaWcRz
-	BAZiMYAxGfgYS5SOwUHd3uu6Km30kWsxMB+gMWpI4hKyRTPakR1k/hxOSN7kaTuOwuuDG41l0K6
-	IqOQRYS59JpJA8/Wgf0E08WjL7Sc0gPe9tYbq2alDyxtR/BuVLq0FtXoSAB/97zFNJsZURZvh9y
-	20R2ooYrPFplbcTOQkCw0GKe+fxAyxtLrexPpM2oh1uktw7TB6HNGg72axo7xs4aBssHyW15udR
-	UG1FgU1MAEZGSNXLeetc1rNjxWk6G/kXLSmjILYHRUVCa9SlpKSWcm589K1MzgIoH7hdTvNp9BH
-	eHVygfOxqGnM2ZDBJwDJV7etThmdOpBWPpHO/306d7Nqj5l7JxztnDoxMdtvENUZ61wag7ZN/de
-	e4O9TO/UFoev7Tp0xuAkZCJSlaKkUFhdSSsN8+AEOSc7bWgxYbruCWkU7rD6Lu7Acn2Oun2lnAR
-	BlSQ+Xa51AiGcGLo3fIBOzIh/uzRV6aFqY61Mjpg8QBixdx/fiacwEItiwdwbgJJ5uyQSl6muEh
-	YOMHEpifVhdcdS7JXp18l2afmOXMroX7JBCrmvuUpSibxD0J7
-X-Received: by 2002:a05:7301:2a0d:b0:36d:be15:2dd6 with SMTP id 5a478bee46e88-389ccb165b0mr3500748eec.11.1796901360005;
-        Thu, 10 Dec 2026 03:16:00 -0800 (PST)
-Received: from localhost.localdomain ([2804:1b2:aa43:7765:61d0:b481:740e:d1ea])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc5d03sm17449177eec.25.2026.12.10.03.15.51
+        d=1e100.net; s=20260707; t=1796901387; x=1797506187;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1pzPTv45Wux0Rxm5Y5YTHmIOc6umVyvF3K3vOXL361Q=;
+        b=aXelBiY/uYt0U/R0lE4lNA4ge5dOpCzTZ8z8tmi22uxvkxrYSyF/xRHV+wsxXTEMmG
+         ZVEBMe9d1GKwP68gC1xooxVO+nT8bZl9Oqw+fnM4770BhqIyD98ZfaFgq8aZ7YyKhKeC
+         dk1XCK8JJbG7yriflC01e1tSkUqmcX5dtuh1Eo9eJMPatrLUbIX6AADAJP+7okNUhxGE
+         FggqDdz64m3eZYkkgio9Bzq8m42Uah0r7t4YouFtPrv6RuFwTDh53/YpV2k/1GVnAA9q
+         DlLBohePCqy7Al6/ZigB2TpdJe71yfFGMZdbOtRRlag+J5l3iG9Vd1aJxuubpy1Mmu3D
+         pxeA==
+X-Forwarded-Encrypted: i=1; AL+hErFfMTq+LFiDbVdLgG3VWQsIlEYkB87bM2Mrt4u2cZKlq603SD/WyT+NgjDQocgFzLgX8ag/3tKIwgq1t71w+YAf@lists.infradead.org
+X-Gm-Message-State: AB4q+uEPyeAgyXgeI98JmQ/i4oprIov37Y6wRPqusbCTSc6tTz9lcb37
+	GepHo68V3V/ASHgD1h8bhaV19W1J8hZA2CUHCRm54xReN92O653FZvtJDFJvcvoW3w==
+X-Gm-Gg: AZFdTZdOKSrcW0TACcFHSGsONwKgay0EnOttoj3+KiQMILXqIT7EuJJI9B7jYCUw/j8
+	e8291srJAvxnaq2uHpvPz1Ris8DzN6suurQMvCMV6RUAdxX5r0ljlP7pMpuhfWufUKDaet7Jgov
+	UnylyNxTuETr5702NZP40P6aEkabQclMvo9rp+VYUZ3eMW0YyvgpBAYNcdkhc7epgiYJY4edJTG
+	K/qE1YvXr1e+z0CGmXuZPSdexmbr0Aqd//eDpk7otLwATImISFkGvICHNZ4t+7Sd6qSM7BpwgnM
+	Fh1282sAICpq0rRucm7NU5tlfwBwlcU8NUiRHjKShBI1RiQY/Hp/vpi05GG4pioJ7vBLBCju5uz
+	K+haYaqMWkmCXCIBj2vUxhpMJvg8qaDYzpE+dTKukLjLPtFtM/Nj04lMuwJ+7T3F8oqPFQdp7py
+	6cYOLKRFLk4JDzv7aeWC1/Ph0NixEqg604h7arf6jMt/6Hcc1hq1SwZlgaiD/kWtUjz5Lw+Kipn
+	w5kJNcle4f5SlzALFqjuJEDxSOImcXEYOyF7EfTtENF+ttFzsu+TAzlBR6UFsxiNGBY7K9a4ac5
+	mXpmG9gyP1OGhhrD9JTFjCThLBivAWO4G/24s5kd7LGDu3utZKawrHhRb8CgqFwfRW3Lgca/W0h
+	vftEbz7WEmLWSx+AydDI=
+X-Received: by 2002:a17:903:b10:b0:2ef:da1e:46fe with SMTP id d9443c01a7336-2f45737aed6mr18185555ad.39.1796901386588;
+        Thu, 10 Dec 2026 03:16:26 -0800 (PST)
+Received: from cantal.lan ([58.136.231.126])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c5c64sm38179495ad.29.2026.12.10.03.16.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 03:15:59 -0800 (PST)
-From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 5/9] arm64: dts: allwinner: sun60i-a733: Add USB 2.0 host nodes
-Date: Thu, 10 Dec 2026 08:15:41 -0300
-Message-ID: <20261210111542.31781-1-vinicius.eduardo.pedrosa@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130011623.3475209-6-alastair@d-silva.org>
-References: <20261130011623.3475209-1-alastair@d-silva.org> <20261130011623.3475209-6-alastair@d-silva.org>
+        Thu, 10 Dec 2026 03:16:26 -0800 (PST)
+From: James Clark <jjc@jclark.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Furong Xu <0x1207@gmail.com>,
+	Serge Semin <fancer.lancer@gmail.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+	netdev@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH net] net: stmmac: xgmac: fix flexible PPS outputs 1-3 before core 3.20
+Date: Thu, 10 Dec 2026 18:16:19 +0700
+Message-ID: <20261210111619.874604-1-jjc@jclark.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_031601_110353_E23B2A9B 
-X-CRM114-Status: GOOD (  12.12  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261210_031627_940016_9C70B666 
+X-CRM114-Status: GOOD (  16.78  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -119,42 +110,101 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Alastair,
+On a Terasic DE25-Nano (Agilex 5, XGMAC core 3.10), enabling PPS
+output 1 with PTP_PEROUT_REQUEST leaves it outputting 1 PPS instead of
+the requested pulse train. This was observed by looping PPS output 1
+back to an external timestamp input.
 
-On Mon, Nov 30, 2026 at 12:16:19PM +1100, Alastair D'Silva wrote:
-> +		usbphy: phy@4100400 {
-> +			compatible = "allwinner,sun60i-a733-usb-phy";
+In MAC_PPS_CONTROL on XGMAC cores before 3.20, PPSEN0 switches all PPS
+outputs between fixed and flexible mode, and PPSEN1-3 are read-only 0.
+While PPSEN0 is clear, every output carries the fixed mode signal set
+by PPSCTRL0 (1 PPS after reset). Since commit db456d90a4c1 ("net:
+stmmac: xgmac: Enable support for multiple Flexible PPS outputs"),
+dwxgmac2_flex_pps_config() sets only the requested output's PPSEN bit,
+so outputs 1-3 stay in fixed mode.
 
-As I said in my reply to Krzysztof, I've prepared a v4 of the
-binding without the D1 fallback. This compatible is already what it
-needs, so please don't add the fallback I asked for earlier. The
-three clocks are fine as they are.
+On XGMAC cores before 3.20, if PPSEN0 is clear when enabling outputs
+1-3, clear output 0's field in MAC_PPS_CONTROL, so PPSCTRL0 is not
+taken as a command, and set PPSEN0.
 
-I checked the A7Z and A7S DTBs against the revised USB PHY binding,
-on top of Enzo's A733 tree and your 5/9, and both pass dtbs_check.
-This was a host check only.
+Tested on the DE25-Nano: a 0.5 s request on output 1 gives pulses
+0.5 s apart instead of 1 PPS.
 
-The bus clock part of the binding follows your 1/9 and is
-unchanged, so I've kept your Co-developed-by and Signed-off-by.
+Fixes: db456d90a4c1 ("net: stmmac: xgmac: Enable support for multiple Flexible PPS outputs")
+Signed-off-by: James Clark <jjc@jclark.com>
+---
+I used an LLM coding assistant to help prepare this patch.
 
-Separately, dtc warns about the four EHCI/OHCI nodes when building
-the DTBs:
+This can be tested on the DE25-Nano with the FPGA design at
+https://github.com/jclark/de25-nano-debian, which connects PPS output 1
+(periodic output channel 1) to pin 6 of JP1. My notes on commit
+5b9348168b13 ("net: stmmac: xgmac: fix disabling flexible PPS output")
+mistakenly said channel 0 was connected to pin 6: disabling output 0
+left about 15 pulses a second on pin 6 because clearing PPSEN0 puts all
+outputs in fixed mode.
 
-> +			interrupts = <GIC_SPI 157 IRQ_TYPE_LEVEL_HIGH 0>;
+ drivers/net/ethernet/stmicro/stmmac/common.h  |  1 +
+ .../ethernet/stmicro/stmmac/dwxgmac2_core.c   | 21 ++++++++++++++-----
+ 2 files changed, 17 insertions(+), 5 deletions(-)
 
-    Warning (interrupts_property): size is (16), expected multiple of 12
+diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
+index a972bee66504..53f70dc76490 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/common.h
++++ b/drivers/net/ethernet/stmicro/stmmac/common.h
+@@ -40,6 +40,7 @@
+ #define DWMAC_CORE_5_20		0x52
+ #define DWXGMAC_CORE_2_10	0x21
+ #define DWXGMAC_CORE_2_20	0x22
++#define DWXGMAC_CORE_3_20	0x32
+ #define DWXLGMAC_CORE_2_00	0x20
+ 
+ /* Device ID */
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+index c43e8c597a09..aff2db4139ba 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+@@ -1181,16 +1181,27 @@ static int dwxgmac2_flex_pps_config(void __iomem *ioaddr, int index,
+ 
+ 	/* XGMAC Core has 4 PPS outputs at most.
+ 	 *
+-	 * Prior XGMAC Core 3.20, Fixed mode or Flexible mode are selectable for
+-	 * PPS0 only via PPSEN0. PPS{1,2,3} are in Flexible mode by default,
+-	 * and can not be switched to Fixed mode, since PPSEN{1,2,3} are
+-	 * read-only reserved to 0.
+-	 * But we always set PPSEN{1,2,3} do not make things worse ;-)
++	 * Prior XGMAC Core 3.20, only PPSEN0 is writable: PPSEN{1,2,3} are
++	 * read-only reserved to 0. PPSEN0 selects Fixed mode or Flexible mode
++	 * for every output: while it is clear, PPS{1,2,3} carry the Fixed mode
++	 * signal of PPS0 rather than their own pulse train. So set PPSEN0 for
++	 * any output, clearing the rest of the PPS0 field first so that
++	 * PPSCTRL0 is not taken as a command: PPS0 is then stopped.
++	 * Setting PPSEN{1,2,3} does not make things worse ;-)
+ 	 *
+ 	 * From XGMAC Core 3.20 and later, PPSEN{0,1,2,3} are writable and must
+ 	 * be set, or the PPS outputs stay in Fixed PPS mode by default.
+ 	 */
+ 	val |= XGMAC_PPSENx(index);
++	if (index && !(val & XGMAC_PPSENx(0))) {
++		u32 version = readl(ioaddr + GMAC4_VERSION);
++
++		if (FIELD_GET(DWMAC_USERVER, version) == DWXGMAC_ID &&
++		    FIELD_GET(DWMAC_SNPSVER, version) < DWXGMAC_CORE_3_20) {
++			val &= ~XGMAC_PPSx_MASK(0);
++			val |= XGMAC_PPSENx(0);
++		}
++	}
+ 
+ 	writel(cfg->start.tv_sec, ioaddr + XGMAC_PPSx_TARGET_TIME_SEC(index));
+ 
+-- 
+2.56.1
 
-They have four interrupt cells, while the GIC has
-#interrupt-cells = <3>. Could you check them?
-
-Thanks,
-Vinicius
 
