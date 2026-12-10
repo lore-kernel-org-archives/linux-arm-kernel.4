@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3B71606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:27:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC746606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:27:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U2yJppFf;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CG5NbcGg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iCKz9aie;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MvR4aKXT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=2G5+C6FJ0gvmSkJ6vu6+eQ8KlQsBdrxfFtGbbxGX9n4=; b=U2yJppFf/s9GF0
-	4DIdyl+ZTuGe6WZS+jtpopL+C1BzW0IncJ4xoppLNfZ74PB7Ot53qeYpCMlCgcLPkxKRh8Ldhho/k
-	QwGtiT/+hpbX+JkDCx+GmkE0sfhUUEiLSZ6Y2D3tVvj+4XSoiqqsm9HFanBNyYV6RPpf5sRSoH7cN
-	KuDfPHrHv4I/gtonQ7JpwafbyMMtyGJEreUrDMuQYg7WFe20dO4xG37G5h7tdK3W3nda0IJ9mBkIK
-	KMZvP97VqzXWgnZsERfaP/AhMQ8jncOlc0j9zvmYCDB65k02FcbQvrmTqV2vvMfHwVUZMas9151nn
-	E/bpKlDEwiat/VqltHxQ==;
+	List-Owner; bh=FWzlAxzd5D+W111d/wYcCm4i1lSQ3liPdmNc1+qeN7E=; b=iCKz9aieu1QQ1o
+	qVWm0oQPtstBrfPhQ2Q/ZDBskr1PrnFL9wSdsmiH1KgKISkOcDQqc0PkcoKhpwxhnLL1keqLB1ddw
+	9bCYPk2EcpjTCGVX+QndlbvsNxkXCG60Spj2xdM38D8jdiuS9es+wRIqMgdU35wkLn+xMcbYfGlMh
+	OkWDdYVDclMU02c+6+gxTPkvmpwcYGGCBPGsTuzpmhmOHOnm8BfV8i07GnUYF6zdl75lziMEAHfrr
+	tVEWvSZOrcqyeJmq/lp2ELmHjdHXgK4MmvuG7CntIoo69dbbCsuTUaz0fcM0/xyNAdx1chGSNBZvL
+	ibs7W4pBW4BJk9IiFHUg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbcIf-0000000ElFd-2ZwU;
-	Thu, 10 Dec 2026 11:27:01 +0000
-Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
+	id 1xbcIk-0000000ElPs-0B9E;
+	Thu, 10 Dec 2026 11:27:06 +0000
+Received: from mail-dy1-x132e.google.com ([2607:f8b0:4864:20::132e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbcIC-0000000Ek9a-3blg
+	id 1xbcIL-0000000EkQi-1KNF
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 11:26:45 +0000
-Received: by mail-dy1-x1336.google.com with SMTP id 5a478bee46e88-389abda70cbso2696309eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 03:26:32 -0800 (PST)
+	Thu, 10 Dec 2026 11:26:51 +0000
+Received: by mail-dy1-x132e.google.com with SMTP id 5a478bee46e88-38699cf08dfso679698eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 03:26:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796901992; x=1797506792; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796902000; x=1797506800; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2G5+C6FJ0gvmSkJ6vu6+eQ8KlQsBdrxfFtGbbxGX9n4=;
-        b=CG5NbcGgyk1/QRhLgICBsU+S/GVrgIRxa8SJ1hSMlHtAa6y0MEKfJ+LifK4XT1gfW/
-         9QMxEjL9nn/feu0gR1SE/vg/vEy3mx8azvzNKBAIvJWDKw1L8h+cSZ8iYrnkQMOMj2HJ
-         ETKES2bODmwG8QyRU5k78+c7TX6v+a0Yg/XS3HsRtfJCRMgzBuETy8GDv9qwLXNX3UuY
-         JR6o8Nz65HyVRRLjeVfJqaKnzeMCiwDtd/BJrDh1NcDKHJnM+7nFtzF815QZqlqqb6nU
-         8U32xXvFvVGOMlQSMagpM1j0dhmV0oEgJ2K3T78FNm2z9Gx9P3RBuyKQwEjmP7ffKu+C
-         sBzA==
+        bh=FWzlAxzd5D+W111d/wYcCm4i1lSQ3liPdmNc1+qeN7E=;
+        b=MvR4aKXTgqcymsyLXSvizAvJ60vbmuzuRqTuCtix6L2s7D1iAPUsU2GE0zobGOgZSl
+         CXfH6DYtOxHtEWySMTkVhRvcJRsLnuQ8oIyCZEn6LNCCyVyWE5qMNDcfGERGiceQJo04
+         OFH63dlyFSFQJ6Oun+GjCBHHNlfHsC4ypnE/jGnZPTgHhujm/f7V3bZDwrRmXP/1ezAt
+         EETFw38CDWFMNwX1swbBvoZN16BKCxFemwgaPdY52Q00LdKSRXUhtypZMN3y3cjHThxl
+         el+8GeDyz3OUdc+I+9kBsZbWtt7/6xTa/FONR6OBcijkrSvOtYeAtOIaxbI8kBr0+jBV
+         WyWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796901992; x=1797506792;
+        d=1e100.net; s=20260707; t=1796902000; x=1797506800;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2G5+C6FJ0gvmSkJ6vu6+eQ8KlQsBdrxfFtGbbxGX9n4=;
-        b=IP+o5Ro4egeDUfyvSlaIrXqJcAPClJnIliiElRITOb0cwmNgc457TK6H4n9QiHhU7u
-         cYN12J+R2R4CBE1iDoET5cIrvwmMkmgDCisLF7ZUHG+7fsBwSCR8URqEFv/YK4hQXyZZ
-         xD8W5X5ci2+dkwVflAuM7N2HQ/vzwb9E9PlcBqlk76jyqFqoNPJhJtcgL6JOW8QSTzzv
-         6dOhamZayJyGVvOyKgmJtl5fXePRU42/pigkonP/fFPU7T0Fj0WATtwuCiV9m+9ALxAZ
-         gB0f+MeYH8vo0y7vLDoyCColulJsOBOHsO/m6nkEzJrmY5xx5oJTCrReAcE5M7U/0mQY
-         pn4g==
-X-Forwarded-Encrypted: i=1; AL+hErH6Mn0sOmtdv5W3h+oeq5LOzbwGm5Ps8ACKuQB+hZkYC6PWiwlCTn6i3xiq9SxIWYxHKF8g9qjZLKHqQ55f1M4g@lists.infradead.org
-X-Gm-Message-State: AB4q+uGpfvPJeGcWQCsDN+JeKwu6trDjGpTFgJ9mCDZCuQkG1HeeNoee
-	G/FdCtIWrKIVeDX2/uL3Vd/mt8yIOP4QXKbmeqEwlWAwdbghf97ktG+G
-X-Gm-Gg: AZFdTZcxXGvIW3IaKvz0Ihbb8+mbNVN1X+SavVyQjynTcNxjThGdRZ2pPUKquuG0w3D
-	ONl/RV2FOdSlN5vNPcQ+xKJPdF+dD+OG5J3I7FRKvfqmrbS+OE2QnWYunnpFF+pDcBZGEn6sAqA
-	hSWBQoJu5eX8z5XXAPwciwkGraJAotT3TPtobXZFrNT2/BTizaEqSxDbygdc4Isesv8gwZsGsGG
-	le0vUJ/NSeuKBGMXF5D54OA2EE3jEOA6wfkHTrftP4ypWpIhSwRurd97tVPVlMhVmqAzKCubswy
-	CwOm8x3BpzaIo7aciS/OzAUNjdI6OlBO+HsGeiHYjCwH7EsQ5FjwNAtCQHK6Al82CHs8eOFQuZc
-	Yxfou3KBjoRYp143digt7klD6pxkXJ1fDLWdQOAxyO/vmzD129KEVtIy+4oTlY9UKpb++C5ZrKm
-	Qb6njkULNbu3rA6lOii4GmrVTvAff6QXYGUJgK2RM8PQBZ3W0KeCnw/cGcpbzYTz53iP+586pvp
-	Q84dzpEVw36z7YnwDnBQjKu2MpevNZVGizXzsu5nNXUDYUV2Ysuntlin1RmeW2Z+eOP9nYr9W4R
-	wL780RjrfUTE1FJDlcQKfNsvgNF/G406wkvzO0bdvGewRdHTRPlh7XHLsDLbTcnYgs0//05Ejoq
-	X0liVE0Y09MMFyz/BvDJSQUoHHrAQ6ZIWZhPGDSaKbNqHCa5U
-X-Received: by 2002:a05:7300:2148:b0:387:cb1:2214 with SMTP id 5a478bee46e88-389bc5fd6femr8090914eec.22.1796901991897;
-        Thu, 10 Dec 2026 03:26:31 -0800 (PST)
+        bh=FWzlAxzd5D+W111d/wYcCm4i1lSQ3liPdmNc1+qeN7E=;
+        b=kowT6NOQOSJ5ZBcuSP6tUhh+aLJyZ/JhKYNz9hri29rz1mCDbEqfvLVbzHHEINkso7
+         6vhCLPMN8UMg3mXHF9z2bGDN2Q56I2bBQlGx8NZM7g3aBFHnitbg/lXW0CueILp7KOFx
+         fOlJWC4J/k0PbFrrCVEEgZMCxlR2dBkjIRzmADlWpHo5Soey2GmOqenpHQKQc1ZM1BE1
+         S2D5Hi/kxXQAWvsFyNgCHvBwU9ms8P5HQ9cKhEWBoU588i3rKaI0zKB0KxaIJh7qmVf3
+         G5rgr2q9urEPzRKkKnFY80X+sfeZfJONoiEJZWXK/fU2Cl9Dtw5k9x146FYA3T31BbDz
+         kfew==
+X-Forwarded-Encrypted: i=1; AL+hErE+442WgboUZlzJFceVUcqymANJbb87z2l9nBGtu16b2h09OxafBB33l4j2+3gAODhfQU5fJddzkUnaSEzQ5uvo@lists.infradead.org
+X-Gm-Message-State: AB4q+uEkEImdRc7X2dA8gIcYHw0YboevtgghYQXbJ4Jco4yQh3pVn1+2
+	SbN/dADhCihwVp1A4aDsU1IdabcvsV5fm07yT0voIX5Gqw4NIFVA8gXQ
+X-Gm-Gg: AZFdTZflrQmWuhGJmyrL7hSDpNNilOOstd3Q53urlhvyL5al/euw/6hQ7oY6eX/nkHi
+	2XoyCu0AeBjWAvNG++pLty75Xd2ECkcvP29L+FeilsU/bakgc3qXW3ewdZnicS5zHuB88vx1twS
+	jwT+nvyoBj6Sq7NbouRNObFy7rKUyJUWzz4Z1xFKOSOK/rgYS5b6xmR3M68aZtKsAjFDSjLjjBK
+	g+QeKEyglCxQ3cxR0MHuVe1OoNDRXdJAOy3RiMqA2L+RJgyIJqABh2Qyk5lhp+e0xHnMOqdHR3e
+	7kypkKZgfxwC3emcSjATSJlD/x/gwvK28vcpGOzj0hUUNDOduOofNZUMJeIGk/j+bb3aLPukCQw
+	pD1cyYw6l5zDOXbQGTG7VFaKdmll4eFqYZwfxbZ/sQgIGcRWStHg0MAHp/VuloUVKh5kw7mm5oE
+	MhMkdlA7Sj0uVdptLSkmiDOEvmqvNyo/n2OzSHNOUAWC0rJCGQDy50n4P66Zvy0gLxkGlUg6sz1
+	4UOioV6vSt8+p6STiSpGGIlRiJpla2Mc+6P0WK3j3BSEFNlFSqjBXMgHQLpO7+ERXD8j9iqu1Di
+	ztMm2bfWzsV4pDCerpw/NYoAuX2zVcrih1VsA22CrS3UAqwPVGfSwECKWDHq7IWrm/JKHyGl8vm
+	XIdT8e0b5u6e+G6f1EKfLSHied1RQCutgIpImvyN8eUXl2TCk3dUMVlimTX7QmU4miVhbdQ==
+X-Received: by 2002:a05:7301:5510:b0:386:d0f0:5f75 with SMTP id 5a478bee46e88-389bc362599mr4911165eec.6.1796901999933;
+        Thu, 10 Dec 2026 03:26:39 -0800 (PST)
 Received: from localhost.localdomain ([2804:1b2:aa43:7765:61d0:b481:740e:d1ea])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389be5382fcsm16600683eec.0.2026.12.10.03.26.24
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389be5382fcsm16600683eec.0.2026.12.10.03.26.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 03:26:31 -0800 (PST)
+        Thu, 10 Dec 2026 03:26:39 -0800 (PST)
 From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>
 Cc: Rob Herring <robh@kernel.org>,
@@ -89,11 +89,10 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-phy@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Subject: [PATCH v4 2/3] phy: sun4i-usb: clear SIDDQ before the PHY reset on A733
-Date: Thu, 10 Dec 2026 08:25:56 -0300
-Message-ID: <20261210112557.36960-3-vinicius.eduardo.pedrosa@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 3/3] phy: sun4i-usb: hold the OTG bus clock for PHY0 on A733
+Date: Thu, 10 Dec 2026 08:25:57 -0300
+Message-ID: <20261210112557.36960-4-vinicius.eduardo.pedrosa@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261210112557.36960-1-vinicius.eduardo.pedrosa@gmail.com>
 References: <20261210112557.36960-1-vinicius.eduardo.pedrosa@gmail.com>
@@ -101,8 +100,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_032633_134888_20729F05 
-X-CRM114-Status: GOOD (  19.50  )
+X-CRM114-CacheID: sfid-20261210_032641_474024_A21D180B 
+X-CRM114-Status: GOOD (  17.39  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -122,116 +121,59 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-sun4i_usb_phy_init() deasserts the PHY reset first and clears SIDDQ in
-the PMU HCI_PHY_CTL register afterwards. The order comes from the H3
-support and the reason for it isn't documented.
+On the A733 the PHY0 control registers (ISCR, PHYCTL and OTGCTL) sit
+behind the OTG bus gate. On the D1 and the A523 the MUSB controller
+holds that gate, but a host-only USB0 port has no MUSB, so nothing
+would open it.
 
-On a Cubie A7Z (A733), the Wi-Fi module on USB1 sometimes came up
-at full speed on the OHCI companion and failed enumeration with -62.
-This happened in 3 of 40 warm boots with a separate local PHY tuning
-change applied.
-
-With that tuning disabled, the current order failed once in 31 warm
-boots. Clearing SIDDQ before releasing reset had no failures in 60
-warm boots in the same interleaved run, or in 10 cold boots.
-Why the order matters is not understood.
-
-The vendor BSP clears SIDDQ while the PHY is still in reset, in its
-common host path.
-
-Add a config flag for the early clear and set it only for the A733,
-whose config is otherwise the D1 one. The other SoCs keep the current
-order: the manuals don't specify one and they weren't tested.
+Take the required "bus" clock as PHY0's extra clock for the A733. Init
+enables it before the first PHY0 register access, and exit disables it
+once phy_exit() has finished its own register writes. That doesn't
+cover other code that touches PHY0 after phy_exit(), such as the detect
+work, which is a separate issue. PHY1 never uses phy_ctrl and doesn't
+take the clock. The other SoCs are not changed.
 
 Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
-Tested-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- drivers/phy/allwinner/phy-sun4i-usb.c | 35 +++++++++++++++++++++++----
- 1 file changed, 30 insertions(+), 5 deletions(-)
+ drivers/phy/allwinner/phy-sun4i-usb.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinner/phy-sun4i-usb.c
-index e2fbf8ccf99e..c918085a9281 100644
+index c918085a9281..cc3c9732e36d 100644
 --- a/drivers/phy/allwinner/phy-sun4i-usb.c
 +++ b/drivers/phy/allwinner/phy-sun4i-usb.c
-@@ -105,6 +105,7 @@ struct sun4i_usb_phy_cfg {
- 	bool phy0_dual_route;
+@@ -106,6 +106,7 @@ struct sun4i_usb_phy_cfg {
  	bool needs_phy2_siddq;
  	bool siddq_in_base;
-+	bool siddq_before_reset;
+ 	bool siddq_before_reset;
++	bool needs_otg_bus_clk;
  	bool poll_vbusen;
  	int missing_phys;
  };
-@@ -253,6 +254,19 @@ static void sun4i_usb_phy_passby(struct sun4i_usb_phy *phy, int enable)
- 	writel(reg_value, phy->pmu);
- }
- 
-+static void sun4i_usb_phy_clear_hci_phy_ctl(struct sun4i_usb_phy *phy)
-+{
-+	struct sun4i_usb_phy_data *data = to_sun4i_usb_phy_data(phy);
-+	u32 val;
-+
-+	if (!phy->pmu || !data->cfg->hci_phy_ctl_clear)
-+		return;
-+
-+	val = readl(phy->pmu + REG_HCI_PHY_CTL);
-+	val &= ~data->cfg->hci_phy_ctl_clear;
-+	writel(val, phy->pmu + REG_HCI_PHY_CTL);
-+}
-+
- static int sun4i_usb_phy_init(struct phy *_phy)
- {
- 	struct sun4i_usb_phy *phy = phy_get_drvdata(_phy);
-@@ -270,6 +284,10 @@ static int sun4i_usb_phy_init(struct phy *_phy)
- 		return ret;
- 	}
- 
-+	/* Some SoCs want SIDDQ cleared while the PHY is still in reset. */
-+	if (data->cfg->siddq_before_reset)
-+		sun4i_usb_phy_clear_hci_phy_ctl(phy);
-+
- 	ret = reset_control_deassert(phy->reset);
- 	if (ret) {
- 		clk_disable_unprepare(phy->clk2);
-@@ -321,11 +339,8 @@ static int sun4i_usb_phy_init(struct phy *_phy)
- 		clk_disable_unprepare(phy->clk2);
- 	}
- 
--	if (phy->pmu && data->cfg->hci_phy_ctl_clear) {
--		val = readl(phy->pmu + REG_HCI_PHY_CTL);
--		val &= ~data->cfg->hci_phy_ctl_clear;
--		writel(val, phy->pmu + REG_HCI_PHY_CTL);
--	}
-+	if (!data->cfg->siddq_before_reset)
-+		sun4i_usb_phy_clear_hci_phy_ctl(phy);
- 
- 	if (data->cfg->siddq_in_base) {
- 		if (phy->index == 0) {
-@@ -1013,6 +1028,15 @@ static const struct sun4i_usb_phy_cfg sun50i_h616_cfg = {
+@@ -843,6 +844,15 @@ static int sun4i_usb_phy_probe(struct platform_device *pdev)
+ 				dev_err(dev, "failed to get clock %s\n", name);
+ 				return PTR_ERR(phy->clk2);
+ 			}
++		} else if (i == 0 && data->cfg->needs_otg_bus_clk) {
++			/*
++			 * The PHY0 control registers are behind the OTG bus
++			 * gate: hold it as PHY0's extra clock, from init to exit.
++			 */
++			phy->clk2 = devm_clk_get(dev, "bus");
++			if (IS_ERR(phy->clk2))
++				return dev_err_probe(dev, PTR_ERR(phy->clk2),
++						     "failed to get clock bus\n");
+ 		} else {
+ 			snprintf(name, sizeof(name), "pmu%d_clk", i);
+ 			phy->clk2 = devm_clk_get_optional(dev, name);
+@@ -1035,6 +1045,7 @@ static const struct sun4i_usb_phy_cfg sun60i_a733_cfg = {
+ 	.phy0_dual_route = true,
  	.siddq_in_base = true,
+ 	.siddq_before_reset = true,
++	.needs_otg_bus_clk = true,
  };
  
-+static const struct sun4i_usb_phy_cfg sun60i_a733_cfg = {
-+	.phyctl_offset = REG_PHYCTL_A33,
-+	.dedicated_clocks = true,
-+	.hci_phy_ctl_clear = PHY_CTL_SIDDQ,
-+	.phy0_dual_route = true,
-+	.siddq_in_base = true,
-+	.siddq_before_reset = true,
-+};
-+
  static const struct of_device_id sun4i_usb_phy_of_match[] = {
- 	{ .compatible = "allwinner,sun4i-a10-usb-phy", .data = &sun4i_a10_cfg },
- 	{ .compatible = "allwinner,sun5i-a13-usb-phy", .data = &sun5i_a13_cfg },
-@@ -1029,6 +1053,7 @@ static const struct of_device_id sun4i_usb_phy_of_match[] = {
- 	  .data = &sun50i_a64_cfg},
- 	{ .compatible = "allwinner,sun50i-h6-usb-phy", .data = &sun50i_h6_cfg },
- 	{ .compatible = "allwinner,sun50i-h616-usb-phy", .data = &sun50i_h616_cfg },
-+	{ .compatible = "allwinner,sun60i-a733-usb-phy", .data = &sun60i_a733_cfg },
- 	{ .compatible = "allwinner,suniv-f1c100s-usb-phy",
- 	  .data = &suniv_f1c100s_cfg },
- 	{ },
 -- 
 2.43.0
 
