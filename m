@@ -2,34 +2,34 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3740B606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 08:59:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 656CC606A6BF
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 08:59:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xEcFwwhK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FjoC4V7i
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Az7GzahMZiuxWL16bfnwyJsxpMRCU/4w8etsrsjKU7E=; b=xEcFwwhK+Zpz8c
-	djlU6Thx8PyQCGlGwMQ5EjCKvAl0ySZYbWtytaZtImANlLG+5JFuTeE4fL3frHe9MlflmYhGymakY
-	YkoEIeE9FCT5pX/WNmK4W5wc5KNKCjszFRmuo9/lBDHequ6LLFQud1ZuCTvccy5zMFrO2XdTTXDJu
-	v3UIunHK8HhWudMbrL8eFE8nNDvqBjT9HdlYTi+mTLAGrA3jv/wkHhk/XUy1Roh3MAFFQxM6xQLN+
-	9cUWfF9KXopMMB/1HFGwYoxEjFi4whtH3ZWgLvWHTBhv6EEW9zMi7pvZkbw0u0tK/KA8e1OhiQGu7
-	bgmksJATF/HrAgBXqasg==;
+	List-Owner; bh=fCR9nNIbfj5QHM8VUZ891eM8JRRECJeTAcD4G6Mp4cs=; b=FjoC4V7iV9kPlL
+	1HrxBp5liaF5BXO7QHkP4+Q5zo9DyY7vb5py34C/CHXUKzx/KNScoUbSKj8pNCEUpPw10edmS7Bur
+	/9TaKL8sBIrFQtM4Gh4l3L880JwLqeXaXyOKrxv++HZtURzCwbeyoCkhztP1jcRcLx0FOeWICKzxW
+	zTU40IW9GEj8bYaudM+OkLwKq89Mn0h08Xx7kMt5uhYMqDPT4hSSXCgtNB44ZyJe1DScfuVEyhotV
+	iKQop4ZjzMapEqlYSP8h7Qh5TywLRmFUxkFaJieIRY9DBbDRwgdSxL7NzTOC3wfRbWB85RzgY2ceA
+	+QhcDKjKedTsc7dpPAqg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZzq-0000000EG5l-0G2W;
-	Thu, 10 Dec 2026 08:59:26 +0000
-Received: from out28-171.mail.aliyun.com ([115.124.28.171])
+	id 1xbZzt-0000000EG78-0vYB;
+	Thu, 10 Dec 2026 08:59:29 +0000
+Received: from out28-1.mail.aliyun.com ([115.124.28.1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZzj-0000000EG3I-0dPI;
-	Thu, 10 Dec 2026 08:59:20 +0000
-X-Alimail-AntiSpam: AC=CONTINUE;BC=0.4156336|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00838483-0.00110918-0.990506;FP=16609269904436831397|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=13;RT=13;SR=0;TI=SMTPD_---.kKe1T8b_1796893151;
-Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kKe1T8b_1796893151 cluster:ay29)
+	id 1xbZzj-0000000EG3J-2i8S;
+	Thu, 10 Dec 2026 08:59:21 +0000
+X-Alimail-AntiSpam: AC=CONTINUE;BC=0.1338699|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00221578-0.000296395-0.997488;FP=14797684950474359459|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045139068;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=13;RT=13;SR=0;TI=SMTPD_---.kKe1TB._1796893154;
+Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kKe1TB._1796893154 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 16:59:13 +0800
+          Thu, 10 Dec 2026 16:59:15 +0800
 From: Xiaolei Wang <wangxiaolei01@kaihong.com>
 To: linusw@kernel.org,
 	florian.fainelli@broadcom.com,
@@ -44,9 +44,9 @@ Cc: linux-gpio@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 1/2] pinctrl: rp1: use raw spinlocks for the GPIO and RIO regmaps
-Date: Thu, 10 Dec 2026 08:59:04 +0000
-Message-Id: <20261210085905.3478639-2-wangxiaolei01@kaihong.com>
+Subject: [PATCH v3 2/2] pinctrl: rp1: use pinctrl_utils_free_map() for map cleanup
+Date: Thu, 10 Dec 2026 08:59:05 +0000
+Message-Id: <20261210085905.3478639-3-wangxiaolei01@kaihong.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210085905.3478639-1-wangxiaolei01@kaihong.com>
 References: <20261210085905.3478639-1-wangxiaolei01@kaihong.com>
@@ -54,9 +54,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_005919_362777_30848726 
-X-CRM114-Status: UNSURE (   9.93  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261210_005919_862124_5C3FE8BE 
+X-CRM114-Status: GOOD (  10.50  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -76,48 +75,65 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Not all rp1 register accesses are made from sleepable context.
-irq_set_type() runs with the irq descriptor's raw spinlock held and the
-driver also takes its own raw spinlock around the register writes. On
-top of that the GPIO chip is declared non-sleeping (.can_sleep = false),
-so ->get(), ->set() and ->get_direction() may be called from atomic
-context as well; they access the RIO registers through
-rp1_get_value()/rp1_set_value()/rp1_get_dir()/rp1_set_dir().
+The rp1 driver open-codes a dt_free_map callback that frees the config
+arrays of pinctrl maps and the map array itself.  This duplicates
+pinctrl_utils_free_map(), which the pinctrl core already provides for
+exactly this purpose.
 
-Both regmaps are created with the default spinlock_t, which becomes a
-sleepable rt_spin_lock on PREEMPT_RT, so a register access from those
-contexts triggers "sleeping function called from invalid context".
+The local copy only handles CONFIGS_PIN maps.  Because the driver can
+delegate map creation to the generic pinconf DT parser, CONFIGS_GROUP
+maps may also be produced, and their config arrays would be leaked by
+the open-coded version.  The core helper handles both types, so using
+it removes the duplicate code and closes that leak at the same time.
 
-Switch both to raw spinlocks so the locks match the contexts the
-registers are accessed from.
-
-Fixes: 4732f079cd19 ("pinctrl: rp1: Implement RaspberryPi RP1 gpio support")
+Fixes: e3ce7b897388 ("pinctrl: rp1: Implement RaspberryPi RP1 pinmux/pinconf support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
 ---
- drivers/pinctrl/pinctrl-rp1.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/pinctrl/pinctrl-rp1.c | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/pinctrl/pinctrl-rp1.c b/drivers/pinctrl/pinctrl-rp1.c
-index dd0e85c2ca33..1cc037e38eb4 100644
+index 1cc037e38eb4..c37a8eed2c4a 100644
 --- a/drivers/pinctrl/pinctrl-rp1.c
 +++ b/drivers/pinctrl/pinctrl-rp1.c
-@@ -1693,6 +1693,7 @@ static const struct regmap_config rp1_pinctrl_gpio_regmap_cfg = {
- 	.rd_table = &rp1_gpio_reg_table,
- 	.name = "rp1-gpio",
- 	.max_register = 0xb11c,
-+	.use_raw_spinlock = true,
+@@ -1089,18 +1089,6 @@ static void rp1_pctl_pin_dbg_show(struct pinctrl_dev *pctldev,
+ 		   irq, irq_type_names[pin->irq_type]);
+ }
+ 
+-static void rp1_pctl_dt_free_map(struct pinctrl_dev *pctldev,
+-				 struct pinctrl_map *maps, unsigned int num_maps)
+-{
+-	int i;
+-
+-	for (i = 0; i < num_maps; i++)
+-		if (maps[i].type == PIN_MAP_TYPE_CONFIGS_PIN)
+-			kfree(maps[i].data.configs.configs);
+-
+-	kfree(maps);
+-}
+-
+ static int rp1_pctl_legacy_map_func(struct rp1_pinctrl *pc,
+ 				    struct device_node *np, u32 pin, u32 fnum,
+ 				    struct pinctrl_map *maps,
+@@ -1286,7 +1274,7 @@ static int rp1_pctl_dt_node_to_map(struct pinctrl_dev *pctldev,
+ 	return 0;
+ 
+ out:
+-	rp1_pctl_dt_free_map(pctldev, maps, reserved_maps);
++	pinctrl_utils_free_map(pctldev, maps, reserved_maps);
+ 	return err;
+ }
+ 
+@@ -1296,7 +1284,7 @@ static const struct pinctrl_ops rp1_pctl_ops = {
+ 	.get_group_pins = rp1_pctl_get_group_pins,
+ 	.pin_dbg_show = rp1_pctl_pin_dbg_show,
+ 	.dt_node_to_map = rp1_pctl_dt_node_to_map,
+-	.dt_free_map = rp1_pctl_dt_free_map,
++	.dt_free_map = pinctrl_utils_free_map,
  };
  
- static const struct regmap_config rp1_pinctrl_rio_regmap_cfg = {
-@@ -1702,6 +1703,7 @@ static const struct regmap_config rp1_pinctrl_rio_regmap_cfg = {
- 	.rd_table = &rp1_rio_reg_table,
- 	.name = "rp1-rio",
- 	.max_register = 0xb004,
-+	.use_raw_spinlock = true,
- };
- 
- static const struct regmap_config rp1_pinctrl_pads_regmap_cfg = {
+ static int rp1_pmx_free(struct pinctrl_dev *pctldev, unsigned int offset)
 -- 
 2.34.1
 
