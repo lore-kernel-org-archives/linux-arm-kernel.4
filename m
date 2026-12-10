@@ -2,49 +2,48 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89B96606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:53:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D5B606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:53:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=01nXiI6J;
-	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=G20md3MR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FU/OQZG8;
+	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=IifTtL5G
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=qu5HYP9e2neEOoMW3Qgc1Scv+NW3y8dXnW37medkZBw=; b=01nXiI6JWMZBIjSsb8VOdo99ZC
-	MIvRfoX0X0uSPoqQRcdRRoBE2hLBmybSS3zfd+V26XEmfLepYtw+Vl49rAnwn9rVV9czm3OamtKsy
-	hpAbsdCl22XBQ2TW2Czbl2acFt5t7E+wzMHk7UTQDq3I2MEhAozEsvXp489QBeT2fvbeuj4FDF9NB
-	32yOE2SyRPHvqS/DdQW2JMNDfTbaBVJoEvNAigceCxWdDzXO1hOHmmgw5Bro1oy+avRd+CQpFtE1z
-	X4IDmNkLYjCEleH75vz/rVQDvHlRJ/+takLN4UuCbACPd6j7uPrvvhYbw5GTwckPvnJSQ70Z6U9hv
-	Sz8VsqeQ==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=/s0hHxldv3oopIOMdNJ2uRAqZPlwxl6kZfHofXBxfQU=; b=FU/OQZG8jWBkJF
+	e0LD08stgjciopd4y94sPl2Jxjak+y5Fc6H/2qxSbIpYyKgtpLlRiQZYQC6DtDx331nmazfKIg7Hn
+	3khVHgnGgOVDlttn7sp9HgpyrmlwXnb2vIXS3ifWMPffb1jGY6Bn7fticpXV4ixJ6xWn0Rf4lUPJP
+	ds1FBA1sUETl2luYKyLDzw63ycdRR4092W9ge9BmpH4g+mDa9CYW4Q2QtwrSxPaW1JE7kV6DdA1d7
+	kXuMlwv/eocw6HN4Un2n6J3ilDlXo2VMa7kCXm2L9srNhfwV/qLKIjzWPnQtFHuV4yWWBDCk5Ay6g
+	GTopJsQowkLO4g1qKFQA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbchw-0000000Eqmv-1tNE;
-	Thu, 10 Dec 2026 11:53:08 +0000
+	id 1xbci0-0000000Eqoj-2Rh3;
+	Thu, 10 Dec 2026 11:53:12 +0000
 Received: from stravinsky.debian.org ([2001:41b8:202:deb::311:108])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbchq-0000000Eqm2-0seU
+	id 1xbchu-0000000EqmU-3fTc
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 11:53:06 +0000
+	Thu, 10 Dec 2026 11:53:07 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
 	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
-	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=qu5HYP9e2neEOoMW3Qgc1Scv+NW3y8dXnW37medkZBw=; b=G20md3MRayGQawaZjsejYfMRH3
-	f9qaPB8TlS9T7rdFOkg776f48cDWr4FWOVGHRJQYCogv2QBy4kNbvAmYyMkGFPxddsvruKzy/cvAf
-	yeW1G9+7hi4Koq3g7PMK+0LNDvSB7a+z32eApintFIOW4F/7ykn44gxYcKWNNvZi0a3Mz3h3P3F0s
-	L8IL5FUz+KG37dgPBaHYj99QFMWzGebMM+OKMlMxIldNaRzTJS/04xd4TyE6KUOiprCX4ZKVWTFWU
-	D/qx4SZKDD6wfz/XDY9cKVtPfU34483CjC2zKi6q7NSXOP9+/veb4Li4blFoSlvJMbclKteZAcHe5
-	8+bAwvyQ==;
+	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-Type:Content-ID:Content-Description;
+	bh=/s0hHxldv3oopIOMdNJ2uRAqZPlwxl6kZfHofXBxfQU=; b=IifTtL5Gd9ADcOBxdVm7uFld7b
+	L9Sac8pD6Pk070XuXiWQeNFFYBgZ0sTbFhkYx9OEnd8qVPlOJATCX9zoD4UfniE1ivMUvN8TcrwJx
+	VOGfnbKmnfoCoZ51xnfiegNPGjo/S+C82sJXVbC1Ydcem1bTIosK4taet7PeJdfiimn7cNu3Qmx7j
+	faCASV60dWdxsK1lZG/DEH4IqoO8RelKnl3syrymEcrrFpbCVtfOiGTeIKOJ4MAz/8kOvcW7Bq0Th
+	wHu9aQMyb84WGIJasn3QU2FfClOhPaV+Gfja9izUQ18l7wxdU/L8S5bvW2x5YFLbQtS23P/sg+Pds
+	byrlGqBw==;
 Received: from authenticated-user
 	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
 	(Exim 4.96)
 	(envelope-from <emfox@debian.org>)
-	id 1xbchf-000Vkc-0m;
-	Thu, 10 Dec 2026 11:52:52 +0000
+	id 1xbchn-000Vki-1a;
+	Thu, 10 Dec 2026 11:53:00 +0000
 From: Emfox Zhou <emfox@debian.org>
 To: Wim Van Sebroeck <wim@linux-watchdog.org>,
 	Guenter Roeck <linux@roeck-us.net>
@@ -57,17 +56,20 @@ Cc: Daniel Palmer <daniel@thingy.jp>,
 	linux-arm-kernel@lists.infradead.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/2] watchdog: mstar: msc313e: add the M7642
-Date: Thu, 10 Dec 2026 19:52:34 +0800
-Message-ID: <20261210115236.7-1-emfox@debian.org>
+Subject: [PATCH v2 1/2] dt-bindings: watchdog: mstar,msc313e-wdt: add the M7642
+Date: Thu, 10 Dec 2026 19:52:35 +0800
+Message-ID: <20261210115236.7-2-emfox@debian.org>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261210115236.7-1-emfox@debian.org>
+References: <20261210115236.7-1-emfox@debian.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Debian-User: emfox
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_035302_834219_7F2A39F0 
-X-CRM114-Status: GOOD (  10.72  )
+X-CRM114-CacheID: sfid-20261210_035306_910944_DA8DB296 
+X-CRM114-Status: UNSURE (   7.90  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -87,32 +89,25 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-v1 added a second driver for the M7642 watchdog.  Daniel pointed out that
-it is the same block the MSC313e already uses, so v2 adds a compatible to
-that driver instead.  The second patch has the register comparison and the
-three things the M7642 needs on top of the existing driver.
-
-Tested on the FFALCON 65S535D Pro (M7642, arm64) with 7.4-rc6: the driver
-probes, wdctl reports a 30 second timeout, and opening /dev/watchdog
-without feeding it reset the board about 30 seconds later.
+The M7642 watchdog is the same block as the MSC313e one: 0x00 loads the
+counter, 0x10 and 0x14 are the two halves of the timeout, and it sits at
++0x6000 in both SoCs.  Add the compatible.
 
 Signed-off-by: Emfox Zhou <emfox@debian.org>
-
 ---
- .../bindings/watchdog/mstar,msc313e-wdt.yaml | 1 +
- drivers/watchdog/Kconfig                     | 1 +
- drivers/watchdog/msc313e_wdt.c               | 9 +++++++++
- 3 files changed, 11 insertions(+)
+ .../devicetree/bindings/watchdog/mstar,msc313e-wdt.yaml          | 1 +
+ 1 file changed, 1 insertion(+)
 
-Emfox Zhou (2):
-  dt-bindings: watchdog: mstar,msc313e-wdt: add the M7642
-  watchdog: msc313e: add support for the M7642
-
-Changes in v2:
- - rewritten as M7642 support in msc313e_wdt.c instead of a second driver
- - the Kconfig dependency, nowayout and the identity strings as in the patch
-
-Link: https://lore.kernel.org/all/20261210085155.7-1-emfox@debian.org/
-
-base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+diff --git a/Documentation/devicetree/bindings/watchdog/mstar,msc313e-wdt.yaml b/Documentation/devicetree/bindings/watchdog/mstar,msc313e-wdt.yaml
+index 33794711c594..67509adb8c2d 100644
+--- a/Documentation/devicetree/bindings/watchdog/mstar,msc313e-wdt.yaml
++++ b/Documentation/devicetree/bindings/watchdog/mstar,msc313e-wdt.yaml
+@@ -17,6 +17,7 @@ properties:
+   compatible:
+     enum:
+       - mstar,msc313e-wdt
++      - mstar,m7642-wdt
+ 
+   reg:
+     maxItems: 1
 
