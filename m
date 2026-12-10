@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E869D606A682
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 08:37:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5D33606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 08:37:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=md7TFEar;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Hji2rnye
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jLMCLfbI;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=drCvXdVL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=iKlhxIsMqZbMj3IpKlsdOXIE5ayVEzkfPOkc8DO/OgM=; b=md7TFEarUFfMwz
-	j94onUGgYSOXSbVGSrZyPMJL0MJwsUpWCGNJNeNwKIK8Fvx6gOMCvbJxjvpngYe8euqAXYFLyzexN
-	Gl4FgXnUfca+0OxlzOZGDuwTsJaVUphJhP97mWXiZc+kh92RIS/QAyWjAharJgPh7wq3kfGuc3MN0
-	HweVUBuVi3X3hcT5mAqPbmReqqlNR0VGu2TA1NvNPEsxMZUno/rNJip63I8mI/ZRVOFoQLhZnoylC
-	JR+kN3bOeEA1KF8mZAd6xEdtpymBil7jEXh4WOSGvPPGs5sO7ZJN1KuagQ3xknGLX/CcA4GtHS5Gv
-	4OZHR/gMbkA+KZLfpayA==;
+	List-Owner; bh=0+Nvc22j3GOlveFPBBKrnoFgqzAqRDrSuy4ZtRL2vJ8=; b=jLMCLfbIt/OeIX
+	cCH1q53XQB2EFbH5AavghDgbudvuCJiQNy78i0/WOkIQ9/1Z1t7n5PWyyCPvLU/Ddzo7jyV5Qa6iH
+	s39Z4PXsM8QiM6MzDax4hy5CCIWKy0zNZe48aUELdYOAL/Hv/twYHuvulT4wBvEI+sJDgN66B077X
+	E49QPgYs7VimI//qmhnrxQr0toA/Ydk7KEXYu5ztA1lGpUy7om3ZDRVjR8YEXQVrF4s8cbOiLD9vA
+	tLL5oo2Cwsay7rcrmoD578qygESrtxw/8bUHhtS0O8c2eMp/tRSa9J8sagCzzDa1N2V9WEwbgkeVF
+	WhpOiSC+FhgzZ2pHv5sA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZe6-0000000EAgi-1yQY;
-	Thu, 10 Dec 2026 08:36:58 +0000
-Received: from out-19.mta0.migadu.com ([2001:41d0:1004:224b::13] helo=mta0.migadu.com)
+	id 1xbZeF-0000000EAqw-2v9l;
+	Thu, 10 Dec 2026 08:37:07 +0000
+Received: from out-43.mta0.migadu.com ([2001:41d0:1004:224b::2b] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZds-0000000EAQM-0FMK
+	id 1xbZe8-0000000EAgX-0ARh
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 08:36:48 +0000
+	Thu, 10 Dec 2026 08:37:05 +0000
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=fSeyETCm8LeE3as8/S7npPy2fpeDKW+HwYugh6KfKcA=;
+DKIM-Signature: a=rsa-sha256; bh=w0DLnvPNXVXaWQl/eHOLflOzkkh4aNiGVspTWrdRQO4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796891801; v=1; x=1797496601;
- b=Hji2rnyePtwjsUtVJpGtw70cqb68vhgOIE0pp6dqwXofhKWFCMM9MAqYnjEODMuqiZDdyiJ0
- viUF6ztX/wRV+h7NWm9LzZ+JiV0UKpf7l4yourtmJ3j1sYO9Dq02fYn2QN02V/JaUtfywqBHgiL
- 8tBJG94o6aqAXHQS1L64439s=
+ t=1796891817; v=1; x=1797496617;
+ b=drCvXdVLZ7wZ+OnBGSV0KzkGR1SeNpfUNHAaMqi2z3sN/1i6nmWL32KiET/wJTqC+Gyw8QH9
+ yIk1RotD3ywbKo6zb6LA1wjCS61ceuDa+Q5ISPi8OwKJCR0zXUbJyrq39CbZfzbtfzmVGZ9ZW/O
+ ks029R0BQRv+L7Ul6/M1PWMI=
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 5284cbc96667ff3d;
-	Thu, 10 Dec 2026 08:36:41 +0000
-X-Mizu-Trace-ID: 5284cbc96667ff3d
+Received: by smtp.migadu.com with ESMTPS id f8c997dcbcf20c64;
+	Thu, 10 Dec 2026 08:36:57 +0000
+X-Mizu-Trace-ID: f8c997dcbcf20c64
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -62,9 +62,9 @@ Cc: Will Deacon <will@kernel.org>,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 14/18] KVM: arm64: selftests: Add pkvm_isolation host-access test
-Date: Thu, 10 Dec 2026 08:35:09 +0000
-Message-ID: <20261210083513.2257593-15-fuad.tabba@linux.dev>
+Subject: [PATCH v3 15/18] KVM: arm64: selftests: Add pkvm_lifecycle teardown test
+Date: Thu, 10 Dec 2026 08:35:10 +0000
+Message-ID: <20261210083513.2257593-16-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261210083513.2257593-1-fuad.tabba@linux.dev>
 References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
@@ -73,8 +73,8 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_003644_270363_92D44022 
-X-CRM114-Status: GOOD (  19.63  )
+X-CRM114-CacheID: sfid-20261210_003700_303698_E8A1E801 
+X-CRM114-Status: GOOD (  15.94  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -94,265 +94,147 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The host keeps its userspace mapping of a protected guest's memory, but
-can't reach the data through it. The host kernel's copy_to_user() and
-copy_from_user() on the mapping fail. When the host kernel pins a page
-and accesses it through its own mapping, as process_vm_readv() does,
-EL2 zeroes and reclaims the page, and the guest loses it.
+A protected VM holds one of the KVM_MAX_PVMS entries of EL2's VM table
+until teardown has reclaimed its pages. If teardown leaks entries,
+KVM_CREATE_VM eventually fails.
 
-Test these, and that MADV_DONTNEED and munmap() leave the guest's pages
-pinned and accounted, and that a non-protected VM backed by the same
-memory can't fault them in.
+Create, run and free twice that many VMs, four alive at once, freed in
+random order. Check that a VM's memory survives the others' teardown,
+and that freeing a VM drops the process's locked memory by what its
+runs added.
 
 Tested-by: Ștefania Ion <stefion@google.com>
 Tested-by: Mihai Moldovanu <mmol@google.com>
 Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 ---
  tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../selftests/kvm/arm64/pkvm_isolation.c      | 224 ++++++++++++++++++
- 2 files changed, 225 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_isolation.c
+ .../selftests/kvm/arm64/pkvm_lifecycle.c      | 107 ++++++++++++++++++
+ 2 files changed, 108 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_lifecycle.c
 
 diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 2bd18282de15a..e607e7c5f22c3 100644
+index e607e7c5f22c3..5e827a29a4437 100644
 --- a/tools/testing/selftests/kvm/Makefile.kvm
 +++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -193,6 +193,7 @@ TEST_GEN_PROGS_arm64 += arm64/page_fault_test
- TEST_GEN_PROGS_arm64 += arm64/pkvm_host_abi
+@@ -194,6 +194,7 @@ TEST_GEN_PROGS_arm64 += arm64/pkvm_host_abi
  TEST_GEN_PROGS_arm64 += arm64/pkvm_id_regs
  TEST_GEN_PROGS_arm64 += arm64/pkvm_irq
-+TEST_GEN_PROGS_arm64 += arm64/pkvm_isolation
+ TEST_GEN_PROGS_arm64 += arm64/pkvm_isolation
++TEST_GEN_PROGS_arm64 += arm64/pkvm_lifecycle
  TEST_GEN_PROGS_arm64 += arm64/pkvm_mem_share
  TEST_GEN_PROGS_arm64 += arm64/pkvm_psci
  TEST_GEN_PROGS_arm64 += arm64/pkvm_smccc
-diff --git a/tools/testing/selftests/kvm/arm64/pkvm_isolation.c b/tools/testing/selftests/kvm/arm64/pkvm_isolation.c
+diff --git a/tools/testing/selftests/kvm/arm64/pkvm_lifecycle.c b/tools/testing/selftests/kvm/arm64/pkvm_lifecycle.c
 new file mode 100644
-index 0000000000000..f4dcfa8bbc1b9
+index 0000000000000..87b7e69ce8885
 --- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/pkvm_isolation.c
-@@ -0,0 +1,224 @@
++++ b/tools/testing/selftests/kvm/arm64/pkvm_lifecycle.c
+@@ -0,0 +1,107 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * pkvm_isolation - what the host can and can't do with a protected VM's memory.
++ * pkvm_lifecycle - more protected VMs than EL2's VM table holds, freed out of order.
 + *
 + * Copyright (C) 2026 Google LLC
 + * Author: Fuad Tabba <fuad.tabba@linux.dev>
 + */
-+
-+#include <errno.h>
-+#include <sys/mman.h>
-+#include <sys/uio.h>
-+#include <unistd.h>
 +
 +#include "kvm_util.h"
 +#include "pkvm.h"
 +#include "processor.h"
 +#include "test_util.h"
 +
-+#define DATA_MEMSLOT	(PKVM_IDMAP_MEMSLOT + 1)
-+#define DATA_GPA	BIT_ULL(30)
-+#define DATA_PAGES	16
-+#define DATA_SIZE	((size_t)DATA_PAGES * MIN_PAGE_SIZE)
++/* EL2's VM table has KVM_MAX_PVMS entries, and a VM holds one until it's freed. */
++#define VM_TABLE_SIZE	255
++/* Enough that leaking every second VM's entry fills the table. */
++#define NR_VMS		(2 * VM_TABLE_SIZE)
++#define NR_ALIVE	4
 +
-+#define GUEST_VAL	0x0badf00ddeadbeefUL
-+#define HOST_VAL	0x0123456789abcdefUL
++struct pvm {
++	struct kvm_vm *vm;
++	struct kvm_vcpu *vcpu;
++	u64 tag;
++	size_t locked;
++};
 +
-+static volatile u64 *page_va(int idx)
-+{
-+	return (volatile u64 *)(DATA_GPA + (u64)idx * MIN_PAGE_SIZE);
-+}
++static u64 tag;
 +
-+/* The host acts on the guest's memory at the sync, then the guest checks it. */
 +static void guest_code(void)
 +{
-+	int i;
-+
 +	pkvm_guest_init();
-+
-+	for (i = 0; i < DATA_PAGES; i++)
-+		*page_va(i) = GUEST_VAL + i;
-+
-+	GUEST_SYNC(0);
-+
-+	for (i = 0; i < DATA_PAGES; i++)
-+		GUEST_ASSERT_EQ(*page_va(i), GUEST_VAL + i);
-+
-+	GUEST_DONE();
++	for (;;)
++		GUEST_SYNC(READ_ONCE(tag));
 +}
 +
-+static void guest_np_read(void)
-+{
-+	*page_va(0);
-+	GUEST_DONE();
-+}
-+
-+/* The host kernel's copy to or from private memory faults, and the uaccess fixup fails it. */
-+static void host_write_from_private(void *hva)
-+{
-+	ssize_t ret;
-+	int fds[2];
-+
-+	TEST_ASSERT(!pipe(fds), "pipe: errno %d", errno);
-+
-+	ret = write(fds[1], hva, MIN_PAGE_SIZE);
-+	TEST_ASSERT(ret == -1 && errno == EFAULT,
-+		    "write() from private memory: rc %zd errno %d", ret, errno);
-+
-+	close(fds[0]);
-+	close(fds[1]);
-+}
-+
-+static void host_read_into_private(void *hva)
-+{
-+	u64 val = HOST_VAL;
-+	ssize_t ret;
-+	int fds[2];
-+
-+	TEST_ASSERT(!pipe(fds), "pipe: errno %d", errno);
-+	TEST_ASSERT_EQ(write(fds[1], &val, sizeof(val)), sizeof(val));
-+
-+	ret = read(fds[0], hva, sizeof(val));
-+	TEST_ASSERT(ret == -1 && errno == EFAULT,
-+		    "read() into private memory: rc %zd errno %d", ret, errno);
-+
-+	close(fds[0]);
-+	close(fds[1]);
-+}
-+
-+/* The guest's pages stay pinned and accounted as locked across MADV_DONTNEED. */
-+static void host_dontneed(void *hva)
++/* The tag comes from the guest's own memory, so it shows the VM survived the others' teardown. */
++static void run_vm(struct pvm *p)
 +{
 +	size_t locked = pkvm_host_locked_vm();
-+
-+	kvm_madvise(hva, DATA_SIZE, MADV_DONTNEED);
-+	TEST_ASSERT_EQ(pkvm_host_locked_vm(), locked);
-+
-+	/* The host's mapping now has a new page, which the guest doesn't see. */
-+	TEST_ASSERT_EQ(*(u64 *)hva, 0);
-+	*(u64 *)hva = HOST_VAL;
-+}
-+
-+static void host_munmap(void *hva)
-+{
-+	size_t locked = pkvm_host_locked_vm();
-+
-+	kvm_munmap(hva, DATA_SIZE);
-+	TEST_ASSERT_EQ(pkvm_host_locked_vm(), locked);
-+}
-+
-+/* A non-protected VM's fault on private memory fails, and the protected guest keeps its data. */
-+static void host_np_vm_on_private(void *hva)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	int ret;
-+
-+	vm = vm_create_with_one_vcpu(&vcpu, guest_np_read);
-+	vm_set_user_memory_region(vm, DATA_MEMSLOT, 0, DATA_GPA, getpagesize(), hva);
-+	virt_map(vm, DATA_GPA, DATA_GPA, 1);
-+
-+	ret = _vcpu_run(vcpu);
-+	TEST_ASSERT(ret == -1 && errno == EPERM,
-+		    "non-protected VM's fault on private memory: rc %d errno %d", ret, errno);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+static void (*host_action)(void *hva);
-+
-+static void on_sync(struct kvm_vcpu *vcpu, struct ucall *uc)
-+{
-+	host_action(addr_gpa2hva(vcpu->vm, DATA_GPA));
-+}
-+
-+static struct kvm_vm *vm_create_with_data(struct kvm_vcpu **vcpu)
-+{
-+	struct kvm_vm *vm = pkvm_vm_create_with_one_vcpu(vcpu, guest_code);
-+
-+	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, DATA_GPA, DATA_MEMSLOT,
-+				    DATA_PAGES, 0);
-+	virt_map(vm, DATA_GPA, DATA_GPA, DATA_PAGES);
-+	return vm;
-+}
-+
-+static void test_host_access(void (*action)(void *hva), const char *name)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+
-+	vm = vm_create_with_data(&vcpu);
-+
-+	host_action = action;
-+	pkvm_run_loop(vcpu, on_sync);
-+
-+	kvm_vm_free(vm);
-+	TEST_ASSERT_EQ(pkvm_host_locked_vm(), 0);
-+
-+	ksft_test_result_pass("%s\n", name);
-+}
-+
-+/*
-+ * process_vm_readv() of private memory reads zeros, and the guest's next access
-+ * to the page fails.
-+ */
-+static void test_process_vm_readv(void)
-+{
-+	u64 buf[2] = { HOST_VAL, HOST_VAL };
-+	struct iovec local = { .iov_base = buf, .iov_len = sizeof(buf) };
-+	struct kvm_vcpu *vcpu;
-+	struct iovec remote;
-+	struct kvm_vm *vm;
 +	struct ucall uc;
-+	ssize_t ret;
-+	int i;
++	u64 cmd;
 +
-+	vm = vm_create_with_data(&vcpu);
-+	vcpu_run(vcpu);
-+	TEST_ASSERT_EQ(get_ucall(vcpu, &uc), UCALL_SYNC);
++	vcpu_run(p->vcpu);
 +
-+	remote = (struct iovec){ .iov_base = addr_gpa2hva(vm, DATA_GPA), .iov_len = sizeof(buf) };
-+	ret = process_vm_readv(getpid(), &local, 1, &remote, 1, 0);
-+	TEST_ASSERT_EQ(ret, sizeof(buf));
-+	for (i = 0; i < ARRAY_SIZE(buf); i++)
-+		TEST_ASSERT(!buf[i], "process_vm_readv() of private memory read 0x%lx", buf[i]);
++	switch (cmd = get_ucall(p->vcpu, &uc)) {
++	case UCALL_SYNC:
++		break;
++	case UCALL_ABORT:
++		REPORT_GUEST_ASSERT(uc);
++		break;
++	default:
++		TEST_FAIL("Unexpected guest exit: ucall %lu", cmd);
++	}
++	TEST_ASSERT_EQ(uc.args[1], p->tag);
 +
-+	ret = _vcpu_run(vcpu);
-+	TEST_ASSERT(ret == -1 && errno == EFAULT,
-+		    "guest access after process_vm_readv(): rc %zd errno %d", ret, errno);
-+
-+	kvm_vm_free(vm);
-+	TEST_ASSERT_EQ(pkvm_host_locked_vm(), 0);
-+
-+	ksft_test_result_pass("process_vm_readv() of private memory reads no guest data\n");
++	p->locked += pkvm_host_locked_vm() - locked;
 +}
 +
-+static const struct {
-+	void (*action)(void *hva);
-+	const char *name;
-+} host_accesses[] = {
-+	{ host_write_from_private, "write() from private memory fails with EFAULT" },
-+	{ host_read_into_private, "read() into private memory fails with EFAULT" },
-+	{ host_dontneed, "MADV_DONTNEED of private memory leaves the guest's data" },
-+	{ host_munmap, "munmap() of private memory leaves the guest's data" },
-+};
++static void create_vm(struct pvm *p, u64 tag_val)
++{
++	p->vm = pkvm_vm_create_with_one_vcpu(&p->vcpu, guest_code);
++	p->tag = tag_val;
++	p->locked = 0;
++	write_guest_global(p->vm, tag, tag_val);
++
++	run_vm(p);
++	TEST_ASSERT(p->locked, "VM %lu pinned no memory", tag_val);
++}
++
++static void free_vm(struct pvm *p)
++{
++	size_t locked = pkvm_host_locked_vm();
++
++	kvm_vm_free(p->vm);
++	TEST_ASSERT_EQ(locked - pkvm_host_locked_vm(), p->locked);
++}
 +
 +int main(void)
 +{
-+	const char *np_vm = "a non-protected VM's fault on private memory fails with EPERM";
-+	int i;
++	struct pvm vms[NR_ALIVE];
++	int i, j;
 +
 +	TEST_REQUIRE(pkvm_supported());
 +
 +	ksft_print_header();
-+	ksft_set_plan(ARRAY_SIZE(host_accesses) + 2);
++	ksft_set_plan(1);
 +
-+	for (i = 0; i < ARRAY_SIZE(host_accesses); i++)
-+		test_host_access(host_accesses[i].action, host_accesses[i].name);
++	for (i = 0; i < NR_ALIVE; i++)
++		create_vm(&vms[i], i + 1);
 +
-+	test_process_vm_readv();
++	for (; i < NR_VMS; i++) {
++		struct pvm *victim = &vms[kvm_random_u32(&kvm_rng) % NR_ALIVE];
 +
-+	test_host_access(host_np_vm_on_private, np_vm);
++		for (j = 0; j < NR_ALIVE; j++)
++			run_vm(&vms[j]);
 +
++		free_vm(victim);
++		create_vm(victim, i + 1);
++	}
++
++	for (j = 0; j < NR_ALIVE; j++)
++		free_vm(&vms[j]);
++
++	ksft_test_result_pass("%d VMs, %d alive at once, freed in random order\n",
++			      NR_VMS, NR_ALIVE);
 +	ksft_finished();
 +}
 -- 
