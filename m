@@ -2,78 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 711E9606A33F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 10:14:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D61606A33F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 10:18:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lN/Wmwxt;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=v+jkum0C
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A8L6SZFr;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=G2fIe599
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=xHsAjIUfdTWmb7fVertERcBFTSCSwZfc7p9XIW7YTog=; b=lN/Wmwxtg7ymL/
-	zt27vCVSgg8uOS3/PxONQP4Fz+vpDQKYW/8JuHqFbYC9rn3sxYjcEueyvVlZD8WtTLoR3h8D9wjy3
-	ZtFE2jbN9ooc8VuJeVDConvfPLi3UCw047IzUkf472xWsFv4OTMGwuvKpVB/+9h9iTNtSLpZDRnAn
-	BKVBUMIBf3yOy/GT5sXv8Lnf8Mg24WecGoCyOnnvBwaUMvZ9UkgrEro+ZnnhphaXfbpJc23utb5Yy
-	BYmm9yNaE0B9PXrDDfrkMiaQLeerk4TILHTKyof5aL4xXXYRQyIjMusTW5VtuaFUyXQckKidaG3Xo
-	VoDBGgMhpIQowwidxUdg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=7FNlsFY7oNS7OvVUWuosBZfBMzAi4/balbRd81hptsE=; b=A8L6SZFrtNZ1wIMzSlDXtXKy9R
+	gFdAg4DxzqctxXEZheB+bu8A6+n+wUHrTxKBMMA8f+FB+VVxqTg3wLsOvhZa/igE5ZQHLEmThp0nc
+	sndbLkuZeXCrSCsA0cKGv95Pktf0l+g0Nl6f7e/xDvLBtC0q9LaDUrDcbEM3p9I3M+2ceqvRxqK6s
+	yhzPGj+tSBVaWP9gE4kH7pFcx/4nbodB9m7gF95UP1jLFFkw4vzYBcWjaU6HLofnVh/GZMOZC9ZH4
+	KRCpRt42sp2GdYmTCczMBRVh190q/RBBP6/hBuKJyO539121n2gjWjSw4K272D1jh5tkGvk2QdkHm
+	3WQkzj+Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbbA4-0000000EWqg-0FZw;
-	Thu, 10 Dec 2026 10:14:04 +0000
-Received: from smtpout-03.galae.net ([185.246.85.4])
+	id 1xbbEQ-0000000EXIK-2gtQ;
+	Thu, 10 Dec 2026 10:18:34 +0000
+Received: from m16.mail.163.com ([117.135.210.2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbb9z-0000000EWn8-0ybK
+	id 1xbbEN-0000000EXHu-2tJM
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 10:14:00 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 272FB4E4194F;
-	Thu, 10 Dec 2026 10:13:56 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id F09B1604ED;
-	Thu, 10 Dec 2026 10:13:55 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DD05D11ED2737;
-	Thu, 10 Dec 2026 11:13:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796897634; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=xHsAjIUfdTWmb7fVertERcBFTSCSwZfc7p9XIW7YTog=;
-	b=v+jkum0CqQOR9Cj0BkR2zjl253syhUEQDY95O7jqANfqGdWbaxoylMSe+0Q2/P6jDVDiKn
-	tTDC2D0b8Tw9lsmO66m1bcptSiiYE9H6565ljkFXoDZfDAp7TcoqIErRhA8H2UZqQwWX9n
-	iFEyHjq7x7VZuYXAkURwwUi6R0LMaD7vmF1tX37UR+9AcGVlMgpGTdmZgOyKrXuyWmusi3
-	7HRawZwy6OyYjfPXJsUJPtt88I28ojvsCwrJcyXt7Rs7bFw5H8FERTHcFUqK+rtMDYVCLa
-	7r/Tsd86xkLqWbTfKU0qPnfdtGl55YRapP4aJ5AqujuLw0InQR0fHsGTizVIRQ==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-Date: Thu, 10 Dec 2026 11:13:40 +0100
-Subject: [PATCH v4 1/2] arm64: dts: nuvoton: ma35d1: Add LXT crystal and
- clock-names
+	Thu, 10 Dec 2026 10:18:33 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=7F
+	NlsFY7oNS7OvVUWuosBZfBMzAi4/balbRd81hptsE=; b=G2fIe599p3u6K2Qqf2
+	xs9SBwrhDOow3a8uj0UA0Mycom798oVYExg/Eeb8egZIHOXecEy5W4dWeVBriPjk
+	1QHHUI7ra6Yf77Uy932VtXjhNFOCMhR1dEnsIhTYyXcC7r6Zs4RMc4vAo289NaIj
+	DhHEWvLgJ8++2zq9bLL/LrnWU=
+Received: from Precision-7960.. (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgDXL1BkfBprMLKNLA--.31611S2;
+	Thu, 10 Dec 2026 18:18:13 +0800 (CST)
+From: Hans Zhang <18255117159@163.com>
+To: bhelgaas@google.com,
+	mani@kernel.org,
+	lpieralisi@kernel.org,
+	kwilczynski@kernel.org,
+	vigneshr@ti.com
+Cc: a-garg7@ti.com,
+	robh@kernel.org,
+	s-vadapalli@ti.com,
+	linux-pci@vger.kernel.org,
+	linux-omap@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Hans Zhang <18255117159@163.com>,
+	Nianlei Jiang <nl@viewing.cc>
+Subject: [PATCH v2] PCI: j721e: Fix runtime PM reference imbalance in j721e_pcie_ctrl_init()
+Date: Thu, 10 Dec 2026 18:18:06 +0800
+Message-ID: <20261210101806.1932694-1-18255117159@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-perso-ma35d1-upstream-dts-v4-1-67e778368c77@bootlin.com>
-References: <20261210-perso-ma35d1-upstream-dts-v4-0-67e778368c77@bootlin.com>
-In-Reply-To: <20261210-perso-ma35d1-upstream-dts-v4-0-67e778368c77@bootlin.com>
-To: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
- Andrew Jeffery <andrew@codeconstruct.com.au>, 
- Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>, 
- Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>, 
- Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Steam Lin <STLin2@winbond.com>, linux-arm-kernel@lists.infradead.org, 
- openbmc@lists.ozlabs.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: PigvCgDXL1BkfBprMLKNLA--.31611S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCF1DKr4UtF4UZFWfCF4UJwb_yoW5KFWUpF
+	Wjqay7AFn7XrWfJFnay3WxZa4agr9xJFWUJ39ag3Z3ZF17C34Utry5KFySqFW7CFWkZ3WU
+	Jw47t3W7CFnxKFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piMGQDUUUUU=
+X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC6wWZPWsafGWGHgAA36
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_021359_414457_783C008E 
-X-CRM114-Status: GOOD (  10.51  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261210_021832_460778_BE77622F 
+X-CRM114-Status: GOOD (  14.25  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,79 +79,107 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The clock controller takes its two crystal oscillator inputs from the
-board: HXT and LXT. The LXT crystal is not described at all: add the
-fixed clock node for it and reference both inputs from the clock
-controller node, with their respective clock-names.
+j721e_pcie_ctrl_init() uses pm_runtime_put_sync() to power the controller
+off before programming the strap settings, and pm_runtime_get_sync() to
+power it back on afterwards. If any of the strap programming steps fails,
+the function returns without re-acquiring the reference dropped by
+pm_runtime_put_sync(), leaving the runtime PM usage counter unbalanced and
+the controller powered off. The caller's error path then calls
+pm_runtime_put() again, underflowing the usage counter.
 
-Fixes: b69af0984732 ("arm64: dts: nuvoton: Add initial ma35d1 device tree")
-Cc: stable@vger.kernel.org
-Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Restore the dropped reference with pm_runtime_get_noresume() on the error
+paths, and use pm_runtime_resume_and_get() to power the controller back on,
+which also replaces the deprecated pm_runtime_get_sync().
+
+Fixes: f842d3313ba1 ("PCI: j721e: Fix programming sequence of "strap" settings")
+Co-developed-by: Nianlei Jiang <nl@viewing.cc>
+Signed-off-by: Nianlei Jiang <nl@viewing.cc>
+Signed-off-by: Hans Zhang <18255117159@163.com>
 ---
+Changes in v2:
+- Restore the reference dropped by pm_runtime_put_sync() with
+  pm_runtime_get_noresume() on the error paths instead of
+  pm_runtime_resume_and_get(), which leaves the usage counter unbalanced
+  when the resume fails.
+- Also balance the usage counter on the pm_runtime_put_sync() and
+  pm_runtime_resume_and_get() failure paths.
 ---
- arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts | 6 ++++++
- arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts | 6 ++++++
- arch/arm64/boot/dts/nuvoton/ma35d1.dtsi         | 3 ++-
- 3 files changed, 14 insertions(+), 1 deletion(-)
+ drivers/pci/controller/cadence/pci-j721e.c | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts b/arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts
-index 78534d613486..3838bdfdab83 100644
---- a/arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts
-+++ b/arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts
-@@ -37,6 +37,12 @@ clk_hxt: clock-hxt {
- 		clock-frequency = <24000000>;
- 		clock-output-names = "clk_hxt";
- 	};
+diff --git a/drivers/pci/controller/cadence/pci-j721e.c b/drivers/pci/controller/cadence/pci-j721e.c
+index ae29ab4194d4..4c3dda31cbab 100644
+--- a/drivers/pci/controller/cadence/pci-j721e.c
++++ b/drivers/pci/controller/cadence/pci-j721e.c
+@@ -295,38 +295,38 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
+ 	 * To ensure that the "reset-values" are sampled accurately, power
+ 	 * off the PCIe Controller before programming the "strap" settings
+ 	 * and power it on after that. The runtime PM APIs namely
+-	 * pm_runtime_put_sync() and pm_runtime_get_sync() will decrement and
+-	 * increment the usage counter respectively, causing GENPD to power off
+-	 * and power on the PCIe Controller.
++	 * pm_runtime_put_sync() and pm_runtime_resume_and_get() will decrement
++	 * and increment the usage counter respectively, causing GENPD to power
++	 * off and power on the PCIe Controller.
+ 	 */
+ 	ret = pm_runtime_put_sync(dev);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Failed to power off PCIe Controller\n");
+-		return ret;
++		goto err_balance_usage;
+ 	}
+ 
+ 	ret = j721e_pcie_set_mode(pcie, syscon, offset);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Failed to set pci mode\n");
+-		return ret;
++		goto err_balance_usage;
+ 	}
+ 
+ 	ret = j721e_pcie_set_link_speed(pcie, syscon, offset);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Failed to set link speed\n");
+-		return ret;
++		goto err_balance_usage;
+ 	}
+ 
+ 	ret = j721e_pcie_set_lane_count(pcie, syscon, offset);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Failed to set num-lanes\n");
+-		return ret;
++		goto err_balance_usage;
+ 	}
+ 
+-	ret = pm_runtime_get_sync(dev);
++	ret = pm_runtime_resume_and_get(dev);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Failed to power on PCIe Controller\n");
+-		return ret;
++		goto err_balance_usage;
+ 	}
+ 
+ 	/* Enable ACSPCIE refclk output if the optional property exists */
+@@ -336,6 +336,10 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
+ 		return 0;
+ 
+ 	return j721e_enable_acspcie_refclk(pcie, syscon);
 +
-+	clk_lxt: clock-lxt {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		clock-frequency = <32768>;
-+	};
- };
++err_balance_usage:
++	pm_runtime_get_noresume(dev);
++	return ret;
+ }
  
- &clk {
-diff --git a/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts b/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts
-index a029b660e8dc..ae9360f5449f 100644
---- a/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts
-+++ b/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts
-@@ -37,6 +37,12 @@ clk_hxt: clock-hxt {
- 		clock-frequency = <24000000>;
- 		clock-output-names = "clk_hxt";
- 	};
-+
-+	clk_lxt: clock-lxt {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		clock-frequency = <32768>;
-+	};
- };
- 
- &clk {
-diff --git a/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi b/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
-index 9eec44128d28..28607b4535fd 100644
---- a/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
-+++ b/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
-@@ -92,7 +92,8 @@ clk: clock-controller@40460200 {
- 			compatible = "nuvoton,ma35d1-clk";
- 			reg = <0x00000000 0x40460200 0x0 0x100>;
- 			#clock-cells = <1>;
--			clocks = <&clk_hxt>;
-+			clocks = <&clk_hxt>, <&clk_lxt>;
-+			clock-names = "hxt", "lxt";
- 		};
- 
- 		pinctrl: pinctrl@40040000 {
-
+ static int cdns_ti_pcie_config_read(struct pci_bus *bus, unsigned int devfn,
 -- 
-2.56.0
+2.43.0
 
 
