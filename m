@@ -2,39 +2,39 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B61A7606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 16:57:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3702B606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 16:57:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s59aZc8d
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WXhU98LK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=EO2jd5T+CjpPtB2LW+KxOjX+aljMo2MsxZBE5Gin4XQ=; b=s59aZc8dOxntMe
-	wSlOKE0KuMn6KRYEhJM3aeo/ctf8VoR9FiIlZaAD7BlqL2f9Tb0QqERhZzeScZEfoe2UPCqsRyPlq
-	5faKrNcCHLh8PPlWIocqXZXwXEaS4RPzemDFJQvaNdJITmoSehHC7ig9ZBqaiF8Butqqqs/AF/pVg
-	U1MpjMeM2v/CeFNkjfV5+prfBH5Tdr5e/lmKwpwasrYK8ZEq9ZHZvIVylFP6Tgy8Qp7yfSHDspryK
-	Pnit3KAf79L6WmUCTmQyHK/rp4N7Qm15vUsTy5oZgVJxudUCbOYU7qTVxVQhk3NKYQZso+yQTfjSO
-	pyBIjFuz0GVnLdLWXp2g==;
+	List-Owner; bh=oT2CvWqCYzYIFqJrbjuFTCfDSk5pyw8lO2zMoPa+xmI=; b=WXhU98LK3PCK24
+	FvSqmw9ALoRpuK2soWoqxm8/PnIzmZykTA8uy5o4EyKgVDVaGGnrjsHgIAzpWXVTVVIT9U6nKGalE
+	PnDno+lDwdRYMmY1T7ZoVaaTYmYRuFNOcPYmUPVTIaqyRlRqVMUMWiEENQ3U1d6ULBf4MUxP6stAC
+	X1YKHMyfkxBXDpi+n6x2+Jxt8jIBItAG3KMrSyqVxOpBV431gXM4XxXuuk8G0TijMs2NR9xotnaoM
+	8wuPgxSLV6qO9p5ttKiGkmfM/9MVxAZxcWArhFA4PLG/yVtsmmCHcdyKZrMXw1/GrAIWlivizAyHd
+	thKl2sA4wQXvw1Qi5vKA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbhSX-0000000G3yZ-09K7;
-	Thu, 10 Dec 2026 16:57:33 +0000
-Received: from dggmsgout11.his.huawei.com ([124.71.93.99])
+	id 1xbhSb-0000000G408-0TpQ;
+	Thu, 10 Dec 2026 16:57:37 +0000
+Received: from dggmsgout13.his.huawei.com ([124.71.94.104])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbhST-0000000G3xP-46EP
+	id 1xbhSU-0000000G3xQ-3KMN
 	for linux-arm-kernel@lists.infradead.org;
 	Thu, 10 Dec 2026 16:57:32 +0000
 Received: from mail.maildlp.com (unknown [172.19.163.177])
-	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jlf4Z4p8dz1c1Rw
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 00:56:46 +0800 (CST)
+	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jlf4c1fNhz1rqpB
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 00:56:48 +0800 (CST)
 Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id 2C3C0409E0
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 00:57:19 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTP id E4891406E4
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 00:57:18 +0800 (CST)
 Received: from localhost.huawei.com (unknown [10.67.174.243])
-	by APP1 (Coremail) with UTF8SMTPA id cCh0CgD3LZXt2RprosU8Ag--.18013S5;
+	by APP1 (Coremail) with UTF8SMTPA id cCh0CgD3LZXt2RprosU8Ag--.18013S3;
 	Fri, 11 Dec 2026 00:57:18 +0800 (CST)
 From: Xu Kuohai <xukuohai@huaweicloud.com>
 To: bpf@vger.kernel.org,
@@ -56,23 +56,23 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Mark Rutland <mark.rutland@arm.com>,
 	Marek Szyprowski <m.szyprowski@samsung.com>,
 	Barry Song <baohua@kernel.org>
-Subject: [PATCH bpf-next v2 3/3] bpf, arm64: Remove instruction sync when invalidating freed image
-Date: Thu, 10 Dec 2026 16:29:59 +0000
-Message-ID: <ab1180edf5f7b1292ad730016ad70ad5324e3279.1796919881.git.xukuohai@huaweicloud.com>
+Subject: [PATCH bpf-next v2 1/3] arm64: cacheflush: Avoid migration between ISB and sending IPIs
+Date: Thu, 10 Dec 2026 16:29:57 +0000
+Message-ID: <1cf5a326c24d15fcebd1821878f1cc6b90647df4.1796919881.git.xukuohai@huaweicloud.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796919881.git.xukuohai@huaweicloud.com>
 References: <cover.1796919881.git.xukuohai@huaweicloud.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: cCh0CgD3LZXt2RprosU8Ag--.18013S5
-X-Coremail-Antispam: 1UD129KBjvJXoWxZFykCF1fKF45Wr4fWFyUZFb_yoWrCF1kpF
-	nIvwn3Jr48Wr4UJF93Jw4UXr1rtanIgry3XryDWay0yF15Ary5GF1rKF1Iyay5Aryjkr4Y
-	vryq9ry3XFyUJFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPIb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUWw
-	A2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
-	w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
+X-CM-TRANSID: cCh0CgD3LZXt2RprosU8Ag--.18013S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxZF4xJr1DXFyUJw4xWr1Dtrb_yoW5AF47pF
+	Z3uws8tr4kWFyIk343JF42qryrZ34kJayfta43t34avw1YvFyjgrn3Kw1xXr1rZrZ5WF45
+	ZanFvr98uFyDAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUP2b4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUGw
+	A2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
+	w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
 	WxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
 	Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ew
 	Av7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY
@@ -80,13 +80,13 @@ X-Coremail-Antispam: 1UD129KBjvJXoWxZFykCF1fKF45Wr4fWFyUZFb_yoWrCF1kpF
 	v26r4a6rW5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8C
 	rVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVW8ZVWrXw
 	CIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x02
-	67AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r
-	1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jx
-	CztUUUUU=
+	67AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr
+	0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUn89
+	N3UUUUU==
 X-CM-SenderInfo: 50xn30hkdlqx5xdzvxpfor3voofrz/
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_085730_338211_7139A85C 
-X-CRM114-Status: GOOD (  14.95  )
+X-CRM114-CacheID: sfid-20261210_085731_161559_0B2A7BE5 
+X-CRM114-Status: GOOD (  16.22  )
 X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -107,141 +107,77 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Xu Kuohai <xukuohai@huawei.com>
 
-bpf_arch_text_invalidate() fills a freed image with break instructions
-and broadcasts instruction sync IPIs. The IPI is not needed since the
-freed image is not used by anyone before it is reallocated, and the
-reallocation path broadcasts its own sync IPI, so remove this
-unnecessary IPI on the free path.
+flush_icache_range() ends its cache maintenance with a local ISB in
+caches_clean_inval_pou(), then calls kick_all_cpus_sync() so every
+other CPU refetches the text. The task can migrate between the ISB
+and the IPI broadcast. In this case, the CPU that broadcasts the
+IPIs misses both: the ISB ran on the old CPU, and the IPI skips the
+sender. It can execute stale instructions it fetched before.
 
-IPI broadcasts before and after this patch:
+However, migration between the writing of instructions and calling
+flush_icache_range() is safe. D-cache coherency carries the dirty
+line to the point of unification, and the I-cache invalidation makes
+the new instructions visible to every CPU, so it does not matter if
+the CPU that performs the maintenance differs from the CPU that wrote
+the text.
 
-                                before             after
-  ----------------------------  -----------------  -----------------
-  load a prog with N subprogs   1                  1
-  free it                       N                  0
-  struct_ops map with M progs   1 per image page   1 per image page
-  update of a trampoline        1                  1
+Disable migration across the ISB and the IPI broadcast.
 
-N includes the main function.
-
-Benchmarked the following cases on arm64 KVM guests with 16, 32 and 64
-vCPUs, latency in usecs,
-
-- prog load: load and close a socket-filter program with 64 subprogs in a
-  in a loop for 20 sec. Measure the bpf_prog_load() syscall latency.
-
-avg (us), lower is better:
-
-              before  after
-  ----------  ------  ------
-  16 vCPU       6702    5449
-  32 vCPU       7328    5474
-  64 vCPU       7454    5657
-
-p99 (us):
-
-              before  after
-  ----------  ------  ------
-  16 vCPU      15964   10040
-  32 vCPU      17398   13745
-  64 vCPU      17317   14333
-
-- struct_ops: create and destroy a struct_ops map with 4 callbacks in a
-  loop for 20 sec. Measure the bpf_map__attach_struct_ops() latency.
-
-avg (us):
-
-              before  after
-  ----------  ------  ------
-  16 vCPU        168     158
-  32 vCPU        231     236
-  64 vCPU        395     395
-
-p99 (us):
-
-              before  after
-  ----------  ------  ------
-  16 vCPU        260     216
-  32 vCPU        319     326
-  64 vCPU        493     480
-
-Removing the free-path IPI does not affect the struct_ops test latency,
-since the progs are freed after the detach, outside the timed region. The
-numbers are unchanged, as expected.
-
-- cbpf filter churn: cpus/2 processes attach a cBPF filter to 256 sockets
-  and close them in a loop for 20 sec, while one more process attaches a
-  filter every msec. Measure the setsockopt(SO_ATTACH_FILTER) latency of
-  this once-per-msec process.
-
-avg (us):
-
-              before  after
-  ----------  ------  ------
-  16 vCPU        187     143
-  32 vCPU        294     242
-  64 vCPU        446     415
-
-p99 (us):
-
-              before  after
-  ----------  ------  ------
-  16 vCPU        498     207
-  32 vCPU       3292     679
-  64 vCPU       4618    1102
-
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/bpf/sashiko-outbox-252337@kernel.org/
+Fixes: 3b8c9f1cdfc5 ("arm64: IPI each CPU after invalidating the I-cache for kernel mappings")
 Signed-off-by: Xu Kuohai <xukuohai@huawei.com>
 ---
- arch/arm64/include/asm/text-patching.h | 2 +-
- arch/arm64/kernel/patching.c           | 4 ++--
- arch/arm64/net/bpf_jit_comp.c          | 2 +-
- 3 files changed, 4 insertions(+), 4 deletions(-)
+ arch/arm64/include/asm/cacheflush.h | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/arch/arm64/include/asm/text-patching.h b/arch/arm64/include/asm/text-patching.h
-index cdec93e57377..33d4ebe9686c 100644
---- a/arch/arm64/include/asm/text-patching.h
-+++ b/arch/arm64/include/asm/text-patching.h
-@@ -8,7 +8,7 @@ int aarch64_insn_read(void *addr, u32 *insnp);
- int aarch64_insn_write(void *addr, u32 insn);
+diff --git a/arch/arm64/include/asm/cacheflush.h b/arch/arm64/include/asm/cacheflush.h
+index 382b4ac3734d..bacbda9e4afc 100644
+--- a/arch/arm64/include/asm/cacheflush.h
++++ b/arch/arm64/include/asm/cacheflush.h
+@@ -10,6 +10,7 @@
  
- int aarch64_insn_write_literal_u64(void *addr, u64 val);
--void *aarch64_insn_set(void *dst, u32 insn, size_t len);
-+void *aarch64_insn_set_nosync(void *dst, u32 insn, size_t len);
- void *aarch64_insn_copy(void *dst, void *src, size_t len);
- void *aarch64_insn_copy_nosync(void *dst, void *src, size_t len);
+ #include <linux/kgdb.h>
+ #include <linux/mm.h>
++#include <linux/sched.h>
  
-diff --git a/arch/arm64/kernel/patching.c b/arch/arm64/kernel/patching.c
-index 82706c6e4b3a..8a12204d9ffe 100644
---- a/arch/arm64/kernel/patching.c
-+++ b/arch/arm64/kernel/patching.c
-@@ -190,12 +190,12 @@ noinstr void *aarch64_insn_copy_nosync(void *dst, void *src, size_t len)
-  *
-  * Useful for JITs to fill regions of RX memory with illegal instructions.
-  */
--noinstr void *aarch64_insn_set(void *dst, u32 insn, size_t len)
-+noinstr void *aarch64_insn_set_nosync(void *dst, u32 insn, size_t len)
+ /*
+  * This flag is used to indicate that the page pointed to by a pte is clean
+@@ -83,6 +84,17 @@ extern void sync_icache_aliases(unsigned long start, unsigned long end);
+ 
+ static inline void flush_icache_range(unsigned long start, unsigned long end)
  {
- 	if ((uintptr_t)dst & 0x3)
- 		return NULL;
++	/*
++	 * Disable migration so the CPU sending the IPIs is the one that
++	 * executes the local ISB. Migration between writing instructions and
++	 * calling flush_icache_range() is safe: D-cache coherency ensures
++	 * the dirty line is cleaned to the PoU, and the I-cache invalidation
++	 * makes the new instructions visible to all CPUs, so it does not
++	 * matter if the CPU that performs the maintenance differs from the
++	 * CPU that wrote the text.
++	 */
++	migrate_disable();
++
+ 	caches_clean_inval_pou(start, end);
  
--	return __text_poke(text_poke_memset, dst, &insn, len, true);
-+	return __text_poke(text_poke_memset, dst, &insn, len, false);
+ 	/*
+@@ -97,12 +109,12 @@ static inline void flush_icache_range(unsigned long start, unsigned long end)
+ 	 * just means that KGDB will elide the maintenance altogether! As it
+ 	 * turns out, KGDB uses IPIs to round-up the secondary CPUs during
+ 	 * the patching operation, so we don't need extra IPIs here anyway.
+-	 * In which case, add a KGDB-specific bodge and return early.
++	 * In which case, skip the extra IPIs.
+ 	 */
+-	if (in_dbg_master())
+-		return;
++	if (!in_dbg_master())
++		kick_all_cpus_sync();
+ 
+-	kick_all_cpus_sync();
++	migrate_enable();
  }
+ #define flush_icache_range flush_icache_range
  
- int __kprobes aarch64_insn_patch_text_nosync(void *addr, u32 insn)
-diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
-index cf95f6e74411..4082e092b1fd 100644
---- a/arch/arm64/net/bpf_jit_comp.c
-+++ b/arch/arm64/net/bpf_jit_comp.c
-@@ -356,7 +356,7 @@ static void jit_fill_hole(void *area, unsigned int size)
- 
- int bpf_arch_text_invalidate(void *dst, size_t len)
- {
--	if (!aarch64_insn_set(dst, AARCH64_BREAK_FAULT, len))
-+	if (!aarch64_insn_set_nosync(dst, AARCH64_BREAK_FAULT, len))
- 		return -EINVAL;
- 
- 	return 0;
 -- 
 2.43.0
 
