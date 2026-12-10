@@ -2,74 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AD48606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:51:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9375606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:52:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KSPKNB7P;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=PZWTorfZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w0QOIKue;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbOa4L7H
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Content-Type:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Ip/E7qWVGv+VbsCrsu3K/TNzLjh9vpsppDeIn6A9oFY=; b=KSPKNB7PMii7DS
-	lK2djhYP5og0+zG62319aB5V+8wmyyrUcoA/rzeMtVKs5HKbjMLx9Z+wUz6edC3uit3TBD1DbZIfb
-	9jIkyRPdkWe+HTML+3gbfqtrLD6GDcTaLRS8DGo85p45eMZbkjHftR7CoEo+o4PQBq2swUU+yD3Ae
-	dxah5h1Up1DUN4cFoVM/RWQWKWwm4RYf8IAv+zzxgpRTwD1ECEBizSUXcz+B2K/kCXNxeWLCZXaK7
-	gWHNbsQrKNfouXBy2BaInNMrWGX9M4dcEy/sR9eJJUjHOFF5TF3TqGugqYHwd1LzrKW4jejNhgG8T
-	/cAnbOaQgQDpgWJQqmog==;
+	List-Owner; bh=Ojr5eOEDDoPdhdAqRj+MymgdgxsbV6dQAt+PusuAEjM=; b=w0QOIKuePtCVqV
+	RFbjwn9C2mTieBNG4B0d4JK9ozyJK1X12sszUtB0m4RACv4g9A4NkG48Cx50D91ipLUgx5pGGjyHP
+	P0uYxtMuGS2UA4Hmyy7Mr+ZGcVo4iqDAP8eyNRnVH0AmHzDvAghV83W15rF76sraFEXMRmLjDiWSG
+	Y+ro+/Ny4k3FT3u9MI/HpVh6UDkmd3osGOS3/DlLfaSC/l2hxQqe3njRygfqusCJ8SQw2RKTHD7MQ
+	Xj20Tqwefs7l+7HhXwTpEJ69Dl3xFbmRSSNNXNK95AwxwEtQb2HGxpKv19i4mhFPY0lB9vRorFOqY
+	YUSHOLAJLfvmKt28PaZg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdbo-0000000F6Zd-13Qs;
-	Thu, 10 Dec 2026 12:50:52 +0000
-Received: from mail-m49197.qiye.163.com ([45.254.49.197])
+	id 1xbddN-0000000F76u-30WN;
+	Thu, 10 Dec 2026 12:52:29 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdbe-0000000F6S7-2AuE;
-	Thu, 10 Dec 2026 12:50:45 +0000
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7076bf72f;
-	Thu, 10 Dec 2026 20:50:38 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: netdev-bot+sinfo@kernel.org
-Cc: nbd@nbd.name,
-	lorenzo@kernel.org,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	matthias.bgg@gmail.com,
-	angelogioacchino.delregno@collabora.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH net] net: ethernet: mtk_eth_soc: Fix potential PPE hash table leak
-Date: Thu, 10 Dec 2026 20:50:37 +0800
-Message-ID: <20261210125037.180743-1-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179449213543.2168702.9560735261651362363@kernel.org>
-References: <20261112-88a3a7ff32-net-mtk@mail.sdu.edu.cn> <179449213543.2168702.9560735261651362363@kernel.org>
-Content-Type: text/plain; charset="us-ascii"
+	id 1xbddM-0000000F76b-2Sl6
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 10 Dec 2026 12:52:28 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id CD28661F5A
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 12:52:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 822481F00A22
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 12:52:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796907146;
+	bh=Ojr5eOEDDoPdhdAqRj+MymgdgxsbV6dQAt+PusuAEjM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=VbOa4L7Hxh/ebMqUxqZlo79hqSGiucfCTocOL7znCYt3SqEUH8PMe5YjMNUZ/aMfO
+	 ug59v/zfC87ZuL3Mjm9EJ+bYRami7qEq8KanBghAX0mMkOPLSsQi7lXNT/sFUcZson
+	 pJ6w/4rNac75J5wnBjyFdCqZhGxVHQ70Lu9M0GTZo4byF3iS80bG7DQcRaTv9OMI8k
+	 beJwrOdX6PATJdvcc6IwBRustJN+C4zDEmE+z7t76g//PXNAGkiuAVZwcMvazWh2Wh
+	 2HDqL/OKtRNrK4GQYs3M7SDI7OVGDcizvYbvjU82E0C4opPI/I0wWxyLBOoc6RQVPr
+	 aeDYotvlb5v8w==
+Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3b0081e51c5so6949881fa.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 04:52:26 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEe+hsiRkeyz7r5tCGjU/zvSWtAWoYjH5aOVoDHa8kr9ZDsJFWDbP4wB7KEbwRVbNonGhp+Y5OIMRw1WxOa1qr5@lists.infradead.org
+X-Gm-Message-State: AB4q+uFzwvqasZav+C/AofFNQofrfYldNFUsIEZyPpC0ZpB42rVE1TZl
+	5m3rqJtSR0StK81jGwnXd/hfM4frQxW0wpvnH7QaK8EO9PgEIIhpUBEtcEM2lvLHt1JmOj9E1Np
+	59zuV9BTqDVdH+7DMUh3M5kfQb3Wi4C0=
+X-Received: by 2002:a05:6512:128b:b0:5c1:ae60:9b12 with SMTP id
+ 2adb3069b0e04-5c3b4c1a6e0mr1547179e87.60.1796907145332; Thu, 10 Dec 2026
+ 04:52:25 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2600177ef03a1kunm0d611b8a93863
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSE4fVklDH0tLTExDTx9DSFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
-	VKS0tVSkJLQlkG
-DKIM-Signature: a=rsa-sha256;
-	b=PZWTorfZSbWa+SQ86I7doLfLdmMYNVgiz2ga1n6foIRLeTlVS+0ET4BSymYWVQ7o5w+U1FUZRxH7PxxGDDh0Jf0KZr/VL8WpIEkseLlilJGCk58zvfSxaUWSYd8oe06m2QMEv5QEpmvW+tOSdzfjo+7GO003Vl8r/+fVvC3SOgE=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=Ip/E7qWVGv+VbsCrsu3K/TNzLjh9vpsppDeIn6A9oFY=;
-	h=date:mime-version:subject:message-id:from;
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_045043_243719_61B98DEA 
-X-CRM114-Status: UNSURE (   4.06  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+References: <20261204140732.31223-1-jszhang@kernel.org> <20261204140732.31223-5-jszhang@kernel.org>
+In-Reply-To: <20261204140732.31223-5-jszhang@kernel.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 13:52:12 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkrXpjaL74bkG+JhnY29O7=Gy=BhmhLXsms_O4z3M62Mw@mail.gmail.com>
+X-Gm-Features: Aa3M54rxu477uVeVoyalwh2ihgvOQFPlEcsY_PmAT1gv3ZfBpT0L99vD-IDykDU
+Message-ID: <CAD++jLkrXpjaL74bkG+JhnY29O7=Gy=BhmhLXsms_O4z3M62Mw@mail.gmail.com>
+Subject: Re: [PATCH v4 04/13] pinctrl: berlin: add optional pinconf support
+To: Jisheng Zhang <jszhang@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Lee Jones <lee@kernel.org>, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, 
+	Richard GENOUD <richard.genoud@posteo.net>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,19 +84,28 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Hi Jisheng,
 
-Sorry, I don't have access to a MediaTek board with this Ethernet
-controller, so I haven't tested this patch on hardware.
+thanks for your patch!
 
-Thanks,
-Guangshuo
+On Fri, Dec 4, 2026 at 3:28=E2=80=AFPM Jisheng Zhang <jszhang@kernel.org> w=
+rote:
+
+> Add pin configuration support for newer Synaptics SoCs.
+>
+> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+(...)
+
+Look into Sashiko's comments on this patch especially the
+ [Medium] ones. They look relevant.
+
+Yours,
+Linus Walleij
 
