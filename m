@@ -2,32 +2,32 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19D84606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 459C5606A325
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 14:26:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BWYpCqwK;
-	dkim=pass (2048-bit key) header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=zTVCPj7i
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Wi2IdEZh;
+	dkim=pass (2048-bit key) header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=IK4sVpSk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=6Jf2PZPrllQwMUjUC5GGWVAMsP9hZtUw5Kz/ow5yx+c=; b=BWYpCqwKuDk0ad
-	yT+K7vE4ijAdCLL94hrq1U/LdkHGTqckb25+lrrXM/ixouBsZ2EssNrRo/nJFweAdxsoqkJUEOkkC
-	dtcjM9tkSpM3o3xueXBFZV8qPYyvW5wB0ipJhVQLIGsUCYr7Rw8Qch+V0HnJKbznI4+IESil/UEsd
-	ZjmSXNzXrVSLohq3b7ZcqQnWtIrOWnk19sIz7y0O1HixhtaOJyEkDN29bkhqgg2LKBCjn7qG+y93S
-	RCO9rRRiu8F0BharWnSjxc85YL031eMzcs1MUbIVttequnldFW4JlJgK4EwyEUXj9gEqeQZzCbSyb
-	3b74gZk2VTtAJr+4f45g==;
+	List-Owner; bh=TD74RxshCuliVAm3vO+DfzXtFl4btvrPMnwFyGJ973s=; b=Wi2IdEZhzCoYSL
+	ZB6wQT3rg5VfQuKTziRZe8FTRWLcZDtSeRICAffmszkvmcuEvHFR+hDGuPTS13aYcntOZGZGSUIGx
+	lMf5T8b69CvnAgZM5YxYjzLLJoOJuNP8PJ3gJiaXxJK1IX6vq4Jv46mCIPTIoCCPOg6wEAaID8Mt5
+	UTwwokCEgpsQWfldHX279dGkMM/hayYHNBNt7y52pkqawwkSaAZ85jJz7VflZSB1ERWol7jgfmETb
+	Sb4SBN0l5EyE+L2pblycTumE9fTtLPTjRX5kD7lnCh9+rCIwy8UMAe6yOg5qs5yHrla2wRYopmZdf
+	djMWtPtRk/ZgKqc7PLjw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbf6R-0000000FVlb-3Yhn;
-	Thu, 10 Dec 2026 14:26:35 +0000
+	id 1xbf6S-0000000FVlz-0771;
+	Thu, 10 Dec 2026 14:26:36 +0000
 Received: from mail.fris.de ([116.203.77.234])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbf6E-0000000FVTH-0g4i
+	id 1xbf6E-0000000FVTa-20VT
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 14:26:23 +0000
+	Thu, 10 Dec 2026 14:26:24 +0000
 From: Frieder Schrempf <frieder@fris.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fris.de; s=mail;
 	t=1796912780;
@@ -35,20 +35,20 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fris.de; s=mail;
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=6Jf2PZPrllQwMUjUC5GGWVAMsP9hZtUw5Kz/ow5yx+c=;
-	b=zTVCPj7iTtQGY+SiDt5b2m/+0hBmlaW3EFWI+hVoh3v1yC2OdQP5EC4ECEIK020Laj8PlM
-	KL6Khx80etyeqCKhipP2d2fVKyjHCcFp4yexKah3gKfy3NqZ1pSbNq3TqrwS00fHEZT6r3
-	4FBvWn8hYX/WaLWJ0A8z367tw1shlmMZoBtu700ZFz43e5w1P2MRGkdmSyTwEGdquZUAdX
-	rHnbi/OegmXLGUfWf48e9nxIoOtQDmA+BRJQTFmZDMdhyRRs4AYk3f+j5D8mT9WX5/L/Dr
-	dEToc0SMIDWNms7vMGFJERwTmoLCvtfo7pjkfEz0gEjSghbcpGwD43CajDRA3Q==
-Date: Thu, 10 Dec 2026 15:25:59 +0100
-Subject: [PATCH v2 3/5] arm64: dts: imx8mm-kontron-bl-lte: Extend GPIO
- descriptions
+	bh=TD74RxshCuliVAm3vO+DfzXtFl4btvrPMnwFyGJ973s=;
+	b=IK4sVpSkzlnRODTE2FygY5d8wVX07+ws1Ae4meUZFfiG+7hU1ViQZlaX8Xa9zA8wIJSbbQ
+	y9l5jew2ApYz7FimCxvfuQSiPkLb8+CiD3IcyDm1egZ9pj/E7b1sop6mNYSDSZCp5DrYfu
+	OgOu7pq8Hb0OUTGH501/4POu3nSoI2CrIxaSCJ3oNO8Sj10dhixIZ5CTRsIZoF+d25wOKp
+	kkOs1CR+0e8w7Vqu5JoGE98HAhM6wbHqRTbBruSCnEUw5E35AxUdc4jb4vua/+3dgzatPx
+	X5/g7HAmycfrpYwLZBbYgao2sOeKivGyAbP9NoQsKY1T1zVI5XYYOR5+ZDVtgw==
+Date: Thu, 10 Dec 2026 15:26:00 +0100
+Subject: [PATCH v2 4/5] arm64: dts: imx8mm-kontron: Run eMMC at 200 MHz in
+ HS400 mode
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-upstreaming-2026-12-dt-fixups-v2-3-75a389055afc@kontron.com>
+Message-Id: <20261210-upstreaming-2026-12-dt-fixups-v2-4-75a389055afc@kontron.com>
 References: <20261210-upstreaming-2026-12-dt-fixups-v2-0-75a389055afc@kontron.com>
 In-Reply-To: <20261210-upstreaming-2026-12-dt-fixups-v2-0-75a389055afc@kontron.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -58,21 +58,19 @@ To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Fabio Estevam <festevam@gmail.com>, Shawn Guo <shawnguo@kernel.org>
 Cc: Krzysztof Kozlowski <krzk@kernel.org>, devicetree@vger.kernel.org, 
  imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
- Frieder Schrempf <frieder.schrempf@kontron.de>, 
- Eberhard Stoll <eberhard.stoll@kontron.de>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1726;
+ Frieder Schrempf <frieder.schrempf@kontron.de>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2086;
  i=frieder.schrempf@kontron.com; h=from:subject:message-id;
- bh=8lhUtznlP2F5faCLsOpYKtqiaAKmFoy57eFKFwV2x8A=;
- b=owGbwMvMwCWWWSatKlDTJMZ4Wi2JIVtqW9esWPfLAel7b2xdwmHQuSTDPi/w4CGma4tF2Z6aN
- vltbU/pKGVhEONikBVTZJHit3htaxbrI3+sOgpmDisTyBAGLk4BmEhNJsMfjsJOyazjBu/e3Vp5
- qfJSPkPXjS1Oziqn+CbmlmUaxPK3MvwzMr99KfTNJqGtPW48uyZceSRbfeb0lT97L9YXrijcfje
- MBwA=
+ bh=whWBWQzQht/O5KkKR1kCp2IhJYtZRXU87bCIek0l9Zw=;
+ b=owGbwMvMwCWWWSatKlDTJMZ4Wi2JIVtqW9fBjd4hxwsqt3BbfP6od3XLdAaxr15FM58ndfm3z
+ H0XELW4o5SFQYyLQVZMkUWK3+K1rVmsj/yx6iiYOaxMIEMYuDgFYCIzshgZ+p4m3nc9NE9t85Vp
+ T/I+fvMT9N4iksR84dQ28YgL4RLVjowM/9lXrbrve7BPPf4L23ZD53vrzmjwFRiy9TBkrN9y7P0
+ qPgA=
 X-Developer-Key: i=frieder.schrempf@kontron.com; a=openpgp;
  fpr=1A0F38EB3D365D4C1FC67B5A69761B25107C8216
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_062622_360708_5C320F6C 
-X-CRM114-Status: UNSURE (   7.88  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261210_062622_685217_FA650152 
+X-CRM114-Status: GOOD (  10.52  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -92,54 +90,54 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Eberhard Stoll <eberhard.stoll@kontron.de>
+From: Frieder Schrempf <frieder.schrempf@kontron.de>
 
-Add names for LTE_BOOT and LTE_DTR GPIOs of the LTE extension board
-and configure the pads in GPIO mode.
+The USDHC1 root clock is left at its default of 200 MHz. In HS400
+(DDR) mode the driver divides it by two, so the eMMC bus only runs at
+100 MHz instead of 200 MHz.
 
-Signed-off-by: Eberhard Stoll <eberhard.stoll@kontron.de>
+Assign 400 MHz to the USDHC1 root clock for the SL and OSM-S modules
+to get the full HS400 bus clock. Also select SYS_PLL1_400M as parent
+explicitly, as the clock is not reparented on rate changes and would
+otherwise depend on the parent selected by the bootloader.
+
+On the OSM-S i.MX8MM this raises the O_DIRECT read throughput from
+160/171/174 MB/s to 233/271/283 MB/s (128k/512k/4M block size).
+
 Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.de>
 ---
- arch/arm64/boot/dts/freescale/imx8mm-kontron-bl-lte.dtso | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi | 3 +++
+ arch/arm64/boot/dts/freescale/imx8mm-kontron-sl.dtsi    | 3 +++
+ 2 files changed, 6 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/freescale/imx8mm-kontron-bl-lte.dtso b/arch/arm64/boot/dts/freescale/imx8mm-kontron-bl-lte.dtso
-index 324004b0eca3e..47341f277c1b3 100644
---- a/arch/arm64/boot/dts/freescale/imx8mm-kontron-bl-lte.dtso
-+++ b/arch/arm64/boot/dts/freescale/imx8mm-kontron-bl-lte.dtso
-@@ -98,7 +98,7 @@ &gpio3 {
- 	gpio-line-names = "", "", "", "",
- 			  "", "", "", "",
- 			  "", "", "VDD_IO_REF", "TPM_PIRQ#",
--			  "TPM_RESET# ", "", "", "",
-+			  "TPM_RESET# ", "LTE_BOOT", "", "",
- 			  "", "LTE_LED1_B", "LTE_LED1_G", "",
- 			  "";
+diff --git a/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi b/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi
+index 06b6de220a803..112d7a237afab 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi
+@@ -427,6 +427,9 @@ &usbotg2 {
+ };
  
-@@ -122,7 +122,7 @@ &gpio4 {
- 	pinctrl-0 = <&pinctrl_gpio4>;
- 	gpio-line-names = "", "", "LTE_RESET", "",
- 			  "", "", "", "",
--			  "", "", "", "LTE_PWRKEY",
-+			  "", "", "LTE_DTR", "LTE_PWRKEY",
- 			  "", "", "", "",
- 			  "", "", "", "",
- 			  "LTE_PWR_EN";
-@@ -142,12 +142,14 @@ &iomuxc {
- 	pinctrl_gpio3: gpio3grp {
- 		fsl,pins = <
- 			MX8MM_IOMUXC_NAND_DATA04_GPIO3_IO10		0x19 /* VDD_IO_REF */
-+			MX8MM_IOMUXC_NAND_DATA07_GPIO3_IO13		0x19 /* LTE_BOOT */
- 		>;
- 	};
+ &usdhc1 {
++	assigned-clocks = <&clk IMX8MM_CLK_USDHC1>;
++	assigned-clock-parents = <&clk IMX8MM_SYS_PLL1_400M>;
++	assigned-clock-rates = <400000000>;
+ 	pinctrl-names = "default", "state_100mhz", "state_200mhz";
+ 	pinctrl-0 = <&pinctrl_usdhc1>;
+ 	pinctrl-1 = <&pinctrl_usdhc1_100mhz>;
+diff --git a/arch/arm64/boot/dts/freescale/imx8mm-kontron-sl.dtsi b/arch/arm64/boot/dts/freescale/imx8mm-kontron-sl.dtsi
+index dbdf503980fe7..a279e803dc5aa 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mm-kontron-sl.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx8mm-kontron-sl.dtsi
+@@ -207,6 +207,9 @@ &uart3 { /* console */
+ };
  
- 	pinctrl_gpio4: gpio4grp {
- 		fsl,pins = <
- 			MX8MM_IOMUXC_SAI1_RXD0_GPIO4_IO2		0x19 /* LTE_RESET */
-+			MX8MM_IOMUXC_SAI1_TXFS_GPIO4_IO10		0x19 /* LTE_DTR */
- 			MX8MM_IOMUXC_SAI1_TXC_GPIO4_IO11 		0x19 /* LTE_PWRKEY */
- 			MX8MM_IOMUXC_SAI1_MCLK_GPIO4_IO20		0x19 /* LTE_PWR_EN */
- 		>;
+ &usdhc1 {
++	assigned-clocks = <&clk IMX8MM_CLK_USDHC1>;
++	assigned-clock-parents = <&clk IMX8MM_SYS_PLL1_400M>;
++	assigned-clock-rates = <400000000>;
+ 	pinctrl-names = "default", "state_100mhz", "state_200mhz";
+ 	pinctrl-0 = <&pinctrl_usdhc1>;
+ 	pinctrl-1 = <&pinctrl_usdhc1_100mhz>;
 
 -- 
 2.56.1
