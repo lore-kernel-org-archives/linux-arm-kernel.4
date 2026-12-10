@@ -2,89 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9F60606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 05:49:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 984B1606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 05:51:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G3B0WdM/;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GFfxS1Y9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M965aUFt;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=WqDZicLn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
-	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=CcvPggA2PC2hr56DH4YnamhtFnCAn5lu7/mAQLchaxI=; b=G3B0WdM/IfzOTn/uoIV2nqR+aQ
-	5aBEQNf3pK9SZie5sfDzU0G/TJ34OL6HT3TmTRYs9Ey9Rm0xnSWOJ7cCwo0nmczTPeRhRxVuipg3l
-	IIVZ/YmQ/jCRtPEZzVJ+RHmEAXWgczSfBcr0YPOfq/ULFqiOJHicAwuWyE8ZLqGbaHvTb7ppcaL87
-	8sQWmrefhYkOVNx7Shm9DFBy8xa9zUFoaIuvDwNeQJE/5Gp2ecZFWknVVKbKz7TFiIyrZkILxElrm
-	HGDgTkTrOIGe5sF1SrKE1GmoDNj99VdF/2DCkt0xpU9SYlcNLG86CBIyzMxG98ATk7ZEFvVHjLzLS
-	gXMqUGkw==;
+	bh=wJ8uknUV8jQRiynfpn1eZnOoK0t9ZqRa0QXs/OVGm3c=; b=M965aUFtPZhNqy70/oEgiKEYkW
+	TL6WQj7bScFwtdmRPsPDL/o7UF1VJanORyZj531u0UA3SWwkGJZe7b5bX+fol32v/oE4jHQsZq8CX
+	lAhNAmcBsUemheg/CdXuYZsk0GXkZMpgJzyuhak2iLm/DJ7YnD4oqUQWVi6rFYA48u0ypbIYALgZ9
+	aplgvODeBldUr0mi9W/bV68lIiLzyaPj3maWgziNssn2fZuQFjFKaPQvSFZJpiadK5SUefaEtQc8R
+	FKlkMN87Xx14WUYw3Up3uwAe/jSjOS87nRbJ9FVn9qpHelcYR8/vR4ZSM+HkLEWcRYW4RD6/LvrAm
+	2c+O6DGQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbX1h-0000000Dv9n-2IbL;
-	Thu, 10 Dec 2026 05:49:09 +0000
-Received: from mail-oa1-x46.google.com ([2001:4860:4864:20::46])
+	id 1xbX4L-0000000DvY0-07oL;
+	Thu, 10 Dec 2026 05:51:53 +0000
+Received: from mail-pf1-x433.google.com ([2607:f8b0:4864:20::433])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbX1d-0000000Dv5o-2vCE
+	id 1xbX4H-0000000DvXJ-2FjT
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 05:49:08 +0000
-Received: by mail-oa1-x46.google.com with SMTP id 586e51a60fabf-46a5954cdfcso1220998fac.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 21:49:04 -0800 (PST)
+	Thu, 10 Dec 2026 05:51:51 +0000
+Received: by mail-pf1-x433.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so840572b3a.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 21:51:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796881743; x=1797486543; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CcvPggA2PC2hr56DH4YnamhtFnCAn5lu7/mAQLchaxI=;
-        b=GFfxS1Y9U4vNZok2RZ3ANZl8huNggrxCz4jZLwgpcIrg4L4Z+2zVyGNcP0fvFaRjEq
-         EZm3r/dg5VXSwCNpLt8EyXfDGPsTxK1EL8IQ8oQVJdq1iVfn3q5fK5ay2uK+xDHoThp5
-         kkwtvYzFl6L7gkYjHtka2yRpw5W4xssgUQf6fQn0Nol17tcIthzcq/RPQ6K/K/1K+Urn
-         W0VOp5+aQ10qzMedJy6JsVBIewKLLQFybizjIvH8BdB3NVUCzMWlSVv7gXUeXBILfkDh
-         u25W7xnpIq4licRH97quGoO4gHMvDoI1xX5pqTxKYBlVgOU4X2TimfQjWnIQwX0q/KLP
-         Do7g==
+        d=bytedance.com; s=google; t=1796881905; x=1797486705; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wJ8uknUV8jQRiynfpn1eZnOoK0t9ZqRa0QXs/OVGm3c=;
+        b=WqDZicLnSR9aPSDvT6D5Oh7PDwhEaS19YmNukjY53cIFOr21TRGoiGCgDyBoy1AN7H
+         m48VZW9caKutak2CofmPGy7OoU6dHdGf2wYOc45GV5VaOxBXkHSQql+ItKABr65EX/zc
+         AHdkiKexan9dc+Pokuk/5uwtle+k+yy4QgCjR6uZXBtiKTH6JLkve8kLuUiEP8NhVgF3
+         os4zNccrVJdCi1ug+Cc9F5pr7k9Ke3UqdwbHoLSFqpTF1A1812fgrxQVITAqjbGZS9wa
+         nekyY2M5JbZXYRsD9AsOORYtqViXwie8IWissgs7q1NqIwHZK53SZEX5bZ3sjamR/bij
+         R5uQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796881743; x=1797486543;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796881905; x=1797486705;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CcvPggA2PC2hr56DH4YnamhtFnCAn5lu7/mAQLchaxI=;
-        b=lmmxq26mAudmAf+aCDxngZVRmu3E4e6fzNxOhpj49btTV3d+iB+6fWapRKCV8fnrkU
-         Ak0ktmvvOSBon4mKW5vPtN9sPByhe9EMmPONUSOXI3v2OD827A9nqYvlD5XZR5TIyh5h
-         LA1dUQrnzuArpTJubSBfFVq0e8RLOXiULmvYM5pZFUr9rSIwVw4LRg5O1zjVXM7eaTXy
-         c88+BpKQPjIjmhlhzVITVZiMmABoGs94vhX7dAfSuCKP2H9W9U3iCqJmfDgwiRCg1B7m
-         caJUYS91hD/j9Xn9h0SC45v5ZdKg1ifZKGJG0QE9xMaDRoOmOO5tCNAX3sDNBSViV1n8
-         HvqA==
-X-Forwarded-Encrypted: i=1; AL+hErHoW39AOTniuMDlJCcecwrCl2b7c7XrUhvYJMhC8Wiqp7liLLpX/1LcZ6yf0YROyXWT3XwZmsz0jYSsvcG9umxS@lists.infradead.org
-X-Gm-Message-State: AB4q+uEn5+OoyII6xZVe91maQ67wri2ARU5qcgTsoyw+Gqc6B2xLKBOH
-	XVroIIg2zMuCxlNNM7sVXZpE+QrGpTcCJmpoogkmF0fjANG2tYEq+wz8KaJfwO1It2rUHG2U9O1
-	ibk4s8pQGrQ==
-X-Received: from oaqu2-n1.prod.google.com ([2002:a05:6870:b042:10b0:49e:2cc3:427])
- (user=yidilin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6871:384e:b0:4b6:6128:a387
- with SMTP id 586e51a60fabf-4f50ca83863mr3917231fac.2.1796881742549; Wed, 09
- Dec 2026 21:49:02 -0800 (PST)
-Date: Thu, 10 Dec 2026 13:48:45 +0800
-In-Reply-To: <20261112061736.4014993-1-yidilin@google.com>
+        bh=wJ8uknUV8jQRiynfpn1eZnOoK0t9ZqRa0QXs/OVGm3c=;
+        b=cMa8cqgB4iKdMVXcLw+6e1clSemaRPtV/soVL8F1/h+4teWmKFMUp5ZgmpjdHY46Xc
+         yd5CY4kIW+24wg/oD2UOR/dWeBJ2PgY9sZnIN848M95XdQGxL8HA2N7DyZ1qY3euESH1
+         d9oLRkJIKKK7KcwjKGZaHCI/nNQUS3vi6mycZlSbu4Tpmz/TR3empP9Hm8M/WP5kx5hu
+         ssVpXL8J8+Q2WzrfmSS35RPz2gEIGk20tfj8P0l8BaaXbOaMzfaIOU4NVq05SGBPlext
+         IRRN0k2Kc9zDkzC+tdVUsWUNQTVSGuYUS4TcVxC3Ls2snyld65Nz938h42w6+C/Xjmgv
+         7I9Q==
+X-Forwarded-Encrypted: i=1; AL+hErGVX2KBK48DVBPB3PD6y/Vw4v1dD0C4XgpBWJHvMYjnZQ+/INj/rcMkjs19MD9Zdx4u9DsSMPF3M+Idw9coZVgp@lists.infradead.org
+X-Gm-Message-State: AB4q+uGSrDSPgOZXbcJfNUTLa/hATIYDZdgySzXqXrc+DD+rxaSJxS08
+	A1+FcPqgU+E44WOm2n6s4PeBafd+j+6hK49tRiIG1ibaWlvwL9quQofD96bLxvw9R/E=
+X-Gm-Gg: AZFdTZdBbmS09f4ZBdOG9+9565klvcsccc7+REnmkKw1iVnBbBYUgPQ+4H7+Pwlycr+
+	N+Dqv1mzj56WbrnChGEyHDQMOwY/Vd5L27qb/R06x7DteQ10UmzWgr/b9RzDaeHcVKjDhwtHIvh
+	8hkfqt0CWyc+5v+wPe/c3PkonCpVwLvx+tqb3RbOhOlJryagnGfjTcDo7clksJ9JVEOVX/inJvr
+	D26qsK5JSoz2dgHI/8hBvqW4Xt+vjtG2JLbAeNfPWZxp1QpsA9eGqPfyKll1UYvDg13ADzlXycM
+	R0LxYq/tRWHgbWrQjvqFb+eE4lBhAKGacyxDjYUSEsvH8W5JK4aX2ZqQetVYyhtESu7PqXNLAXA
+	sRw+6bOk3ylsImAJPNrk4lx3s8ty/AaeN+AAbMikpwi7PhDhqGO9lT187UTm0R0RZtVuzVxhPcd
+	dCizw2L/g8zt1W4THN9WJZdnmM50lQN1QD2cTaG5mvecB3rNrfaSSGS7GEHvVhdS7fyI9yXezpJ
+	bg6p9bjovF7I6+9IwB082NNCgFZx4sNu3juEAKOL2QoZEiPbg3rdatQDDGOHxPs8auRgQhHpiYV
+	IdYcfza/+t9Bh8DT1C25L9FWX8q11vEk7OfcKRMkCnvT+XeZnBk/nRZ12JPKHcsF5sk=
+X-Received: by 2002:a05:6a00:1741:b0:8e1:d974:cd9c with SMTP id d2e1a72fcca58-8e4fc477376mr4900334b3a.44.1796881905010;
+        Wed, 09 Dec 2026 21:51:45 -0800 (PST)
+Received: from FR9WL0RHKY.bytedance.net ([139.177.225.242])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e52b0325fcsm2724772b3a.5.2026.12.09.21.51.37
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 09 Dec 2026 21:51:42 -0800 (PST)
+From: Yunhui Cui <cuiyunhui@bytedance.com>
+To: atish.patra@linux.dev,
+	anup@brainfault.org,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	thecharlesjenkins@gmail.com,
+	linux-riscv@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Cc: Yunhui Cui <cuiyunhui@bytedance.com>
+Subject: [PATCH] drivers/perf: riscv: Fix crash after PMU driver unbind/rebind
+Date: Thu, 10 Dec 2026 13:50:41 +0800
+Message-Id: <20261210055041.60488-1-cuiyunhui@bytedance.com>
+X-Mailer: git-send-email 2.39.2 (Apple Git-143)
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261112061736.4014993-1-yidilin@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210054845.1646409-3-yidilin@google.com>
-Subject: [PATCH v2 2/2] drm/mediatek: dp: Wait for the complete AUX reply
- before reading it
-From: Yidi Lin <yidilin@google.com>
-To: Chun-Kuang Hu <chunkuang.hu@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
-Cc: CK Hu <ck.hu@mediatek.com>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Fei Shao <fshao@chromium.org>, 
-	dri-devel@lists.freedesktop.org, linux-mediatek@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Yidi Lin <yidilin@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_214905_835115_F2D657B8 
-X-CRM114-Status: GOOD (  22.22  )
-X-Spam-Score: -9.5 (---------)
+X-CRM114-CacheID: sfid-20261209_215149_754897_E32B919B 
+X-CRM114-Status: UNSURE (   8.45  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,214 +110,41 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-27.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mtk_dp_aux_wait_for_completion() returns for a read as soon as the RX
-FIFO write pointer is non-zero, i.e. when the first byte of the reply
-has arrived. The rest of the reply is still on the AUX line, so
-mtk_dp_aux_read_rx_fifo() sleeps 500-1000 us before reading each byte
-of an I2C-over-AUX reply and 100-200 us before each byte of a native
-reply. The FIFO is drained this way even for DEFER replies, which carry
-no data.
+After unbinding the riscv-pmu-sbi driver and attempting to bind it again
+through sysfs, a subsequent perf_event_open() dereferences NULL in
+pmu_sbi_ctr_get_width().
 
-A 16-byte EDID read therefore takes about 16 ms, although the reply is
-complete within about 300 us of the request.
+The built-in driver initializes a single PMU at boot and has no remove
+callback. Unbinding therefore leaves the original PMU registered.
+Rebinding fails with -EEXIST, and the probe failure path frees and clears
+the global pmu_ctr_list still used by the original PMU.
 
-Wait for the AUX receive-complete interrupt status instead, which the
-write path already relies on, and drain the RX FIFO without delays.
-Poll every 20 us instead of every 100-500 us.
+CPU PMU drivers generally do not need manual binding or unbinding. Set
+suppress_bind_attrs to disable these sysfs interfaces.
 
-The 400 us timeout status does not mean that no reply came. The
-controller's timeout counter starts when the request has been sent and
-is only stopped by receive-complete, whereas the DP AUX Reply Timeout
-is reset when the reply starts (DP v1.4a, section 2.8.2). A CSOT
-MNB601LS1-6 eDP panel starts replying about 275 us after the request,
-within the 300 us the DP spec allows the sink. A 16-byte reply then ends
-about 440 us after the request, past the ~429 us the default threshold
-allows, so the timeout status is raised while the reply is still being
-received and receive-complete follows. Only treat the timeout as a
-failure if neither the reply command nor any reply data has been
-received.
-
-Reading the 256-byte EDID through the DP AUX DDC adapter drops from 266
-to 6.5 ms on an MT8189 Chromebook, and from 547 to 23 ms on an MT8196
-Chromebook whose panel defers every 16-byte read once. A 16-byte DPCD
-read drops from about 4.7 to 0.5 ms.
-
-Signed-off-by: Yidi Lin <yidilin@google.com>
+Fixes: e9991434596f ("RISC-V: Add perf platform driver based on SBI PMU extension")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
 ---
-Changes in v2:
-- Only treat the 400 us timeout status as a failure if neither the reply
-  command nor any reply data has been received. v1 failed all 15/16-byte
-  reads on an eDP panel that starts its reply late, but within the DP
-  spec.
-- Complete on the AUX, EDID or MCCS receive-complete status (from
-  patch 1).
-- Dropped the Reviewed-by tags from v1, since the timeout handling
-  changed.
-- Link to v1: https://lore.kernel.org/r/20261112061736.4014993-1-yidilin@google.com
+ drivers/perf/riscv_pmu_sbi.c | 1 +
+ 1 file changed, 1 insertion(+)
 
- drivers/gpu/drm/mediatek/mtk_dp.c | 94 +++++++++++++++++--------------
- 1 file changed, 53 insertions(+), 41 deletions(-)
-
-diff --git a/drivers/gpu/drm/mediatek/mtk_dp.c b/drivers/gpu/drm/mediatek/mtk_dp.c
-index bb1c323a6ad3c..5b24a2de7c3ae 100644
---- a/drivers/gpu/drm/mediatek/mtk_dp.c
-+++ b/drivers/gpu/drm/mediatek/mtk_dp.c
-@@ -45,7 +45,8 @@
- #define MTK_DP_4P1T 4
- #define MTK_DP_HDE 2
- #define MTK_DP_PIX_PER_ADDR 2
--#define MTK_DP_AUX_WAIT_REPLY_COUNT 20
-+#define MTK_DP_AUX_POLL_US 20
-+#define MTK_DP_AUX_TIMEOUT_US 10000
- #define MTK_DP_AUX_RECV_DONE (AUX_RX_AUX_RECV_COMPLETE_IRQ_AUX_TX_P0 | \
- 			      AUX_RX_EDID_RECV_COMPLETE_IRQ_AUX_TX_P0 | \
- 			      AUX_RX_MCCS_RECV_COMPLETE_IRQ_AUX_TX_P0)
-@@ -828,20 +829,18 @@ static void mtk_dp_aux_fill_write_fifo(struct mtk_dp *mtk_dp, u8 *buf,
- }
+--- a/drivers/perf/riscv_pmu_sbi.c
++++ b/drivers/perf/riscv_pmu_sbi.c
+@@ -1587,6 +1587,7 @@
+ 	.probe		= pmu_sbi_device_probe,
+ 	.driver		= {
+ 		.name	= RISCV_PMU_SBI_PDEV_NAME,
++		.suppress_bind_attrs = true,
+ 	},
+ };
  
- static void mtk_dp_aux_read_rx_fifo(struct mtk_dp *mtk_dp, u8 *buf,
--				    size_t length, int read_delay)
-+				    size_t length)
- {
- 	int read_pos;
- 
- 	mtk_dp_update_bits(mtk_dp, MTK_DP_AUX_P0_3620,
- 			   0, AUX_RD_MODE_AUX_TX_P0_MASK);
- 
-+	/* The complete reply is in the RX FIFO, so read it without delays. */
- 	for (read_pos = 0; read_pos < length; read_pos++) {
- 		mtk_dp_update_bits(mtk_dp, MTK_DP_AUX_P0_3620,
- 				   AUX_RX_FIFO_READ_PULSE_TX_P0,
- 				   AUX_RX_FIFO_READ_PULSE_TX_P0);
--
--		/* Hardware needs time to update the data */
--		usleep_range(read_delay, read_delay * 2);
- 		buf[read_pos] = (u8)(mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3620) &
- 				     AUX_RX_FIFO_READ_DATA_AUX_TX_P0_MASK);
- 	}
-@@ -867,39 +866,60 @@ static void mtk_dp_aux_set_length(struct mtk_dp *mtk_dp, size_t length)
- 	}
- }
- 
--static int mtk_dp_aux_wait_for_completion(struct mtk_dp *mtk_dp, bool is_read)
-+static bool mtk_dp_aux_reply_done(struct mtk_dp *mtk_dp, u32 aux_irq_status)
- {
--	int wait_reply = MTK_DP_AUX_WAIT_REPLY_COUNT;
-+	u32 fifo_status;
- 
--	while (--wait_reply) {
--		u32 aux_irq_status;
-+	/*
-+	 * Which receive-complete status is raised depends on the reply code:
-+	 * AUX_NACK and AUX_DEFER replies only raise the AUX one, I2C_NACK and
-+	 * I2C_DEFER replies do not raise it, and ACK replies raise all of them.
-+	 * Accept any of them.
-+	 */
-+	if (aux_irq_status & MTK_DP_AUX_RECV_DONE)
-+		return true;
- 
--		if (is_read) {
--			u32 fifo_status = mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3618);
-+	if (!(aux_irq_status & AUX_400US_TIMEOUT_IRQ_AUX_TX_P0))
-+		return false;
- 
--			if (fifo_status &
--			    (AUX_RX_FIFO_WRITE_POINTER_AUX_TX_P0_MASK |
--			     AUX_RX_FIFO_FULL_AUX_TX_P0_MASK)) {
--				return 0;
--			}
--		}
-+	/*
-+	 * The 400 us timeout counter starts when the request has been sent
-+	 * and is only stopped by receive-complete, not when the reply starts.
-+	 * A sink that starts its reply late, but within the DP reply timeout,
-+	 * can still be sending data when it expires, and receive-complete
-+	 * follows at the end of the reply. Only treat the timeout as a failure
-+	 * if no reply has started, i.e. neither the reply command nor any
-+	 * reply data has been received.
-+	 */
-+	if (aux_irq_status & AUX_RX_CMD_RECV_IRQ_AUX_TX_P0)
-+		return false;
- 
--		aux_irq_status = mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3640);
--		/*
--		 * Which receive-complete status is raised depends on the reply code:
--		 * AUX_NACK and AUX_DEFER replies only raise the AUX one, I2C_NACK and
--		 * I2C_DEFER replies do not raise it, and ACK replies raise all of them.
--		 * Accept any of them.
--		 */
--		if (aux_irq_status & MTK_DP_AUX_RECV_DONE)
--			return 0;
-+	fifo_status = mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3618);
- 
--		if (aux_irq_status & AUX_400US_TIMEOUT_IRQ_AUX_TX_P0)
--			return -ETIMEDOUT;
-+	return !(fifo_status & (AUX_RX_FIFO_WRITE_POINTER_AUX_TX_P0_MASK |
-+				AUX_RX_FIFO_FULL_AUX_TX_P0_MASK));
-+}
- 
--		/* Give the hardware a chance to reach completion before retrying */
--		usleep_range(100, 500);
--	}
-+static int mtk_dp_aux_wait_for_completion(struct mtk_dp *mtk_dp)
-+{
-+	u32 aux_irq_status;
-+	int ret;
-+
-+	/*
-+	 * Wait until the whole reply has been received. The RX FIFO write
-+	 * pointer becomes non-zero as soon as the first byte of the reply
-+	 * arrives, while the rest of the reply is still on the AUX line, so
-+	 * it cannot be used to tell that the reply is complete.
-+	 */
-+	ret = regmap_read_poll_timeout(mtk_dp->regs, MTK_DP_AUX_P0_3640,
-+				       aux_irq_status,
-+				       mtk_dp_aux_reply_done(mtk_dp, aux_irq_status),
-+				       MTK_DP_AUX_POLL_US, MTK_DP_AUX_TIMEOUT_US);
-+	if (ret)
-+		return ret;
-+
-+	if (aux_irq_status & MTK_DP_AUX_RECV_DONE)
-+		return 0;
- 
- 	return -ETIMEDOUT;
- }
-@@ -937,7 +957,7 @@ static int mtk_dp_aux_do_transfer(struct mtk_dp *mtk_dp, bool is_read, u8 cmd,
- 	mtk_dp_aux_request_ready(mtk_dp);
- 
- 	/* Wait for feedback from sink device. */
--	ret = mtk_dp_aux_wait_for_completion(mtk_dp, is_read);
-+	ret = mtk_dp_aux_wait_for_completion(mtk_dp);
- 
- 	*reply_cmd = mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3624) &
- 		     AUX_RX_REPLY_COMMAND_AUX_TX_P0_MASK;
-@@ -961,15 +981,7 @@ static int mtk_dp_aux_do_transfer(struct mtk_dp *mtk_dp, bool is_read, u8 cmd,
- 				   AUX_TX_AUXTX_OV_EN_AUX_TX_P0_MASK |
- 				   AUX_RESERVED_RW_0_AUX_TX_P0_MASK);
- 	} else if (is_read) {
--		int read_delay;
--
--		if (cmd == (DP_AUX_I2C_READ | DP_AUX_I2C_MOT) ||
--		    cmd == DP_AUX_I2C_READ)
--			read_delay = 500;
--		else
--			read_delay = 100;
--
--		mtk_dp_aux_read_rx_fifo(mtk_dp, buf, length, read_delay);
-+		mtk_dp_aux_read_rx_fifo(mtk_dp, buf, length);
- 	}
- 
- 	return 0;
--- 
-2.56.1.987.g2ec0ab4260-goog
-
 
