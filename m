@@ -2,130 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BDC6606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 16:03:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE78606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 16:03:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h5ly5yIK;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=MsQTf0P7;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HX1kWcwa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CpxVu6oD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFkUZavI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=w86F2CmC3UUQntodNOGve9X5jtmb8DGB7epnAgC9EYs=; b=h5ly5yIKNxSWSa
-	S4Jd7prv7xwtomOFQYQA6uDQLpcsSfHA/ziwyrxJRuPgAo4cQIQzOkxLJCSHnXLfkxCo6lfYFoIaf
-	WB7M2jxF/Ince6WQ46bZV2K486rbWMOyxgez3FdBtCngJjROY1k0VOvNhRDDtVonh4dTvtycoloq2
-	1d2dJSiNn2jV+aVCSLnkmTAh1w0+2adPWV69R9rGv/8w+BGSl41w3L9LkmqjV1os0PaZbII7tNTC8
-	+ricdxu7EAKLm+cMz+tp0mf/EREFcbMcvdG61Gb2HLH6Kxm9RJoz1O585yh+QseHSDaHwqUCt2kin
-	wfPEAwJkzTuP2FvlZuuw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=; b=CpxVu6oDOi9YULsIDFJC7UyXtb
+	OxkUX5jAA5RIGFjExKW2jw1OP7f1DJWYfI0//j4t50en5TGuxRb0uv6GC0rZn5BlmnTXUXmcWBQme
+	QMtKJWfn8imQXKZslrWRiR4MFdjGfnXW0x0aD+iU5/KavQW048P+EJOL6TDyy73j69WqRw41eMicW
+	qM+vHLsrHUzEAiRo+0DbiqcRcRK7BYSAiTXWcqa9vsV0J2L4R24QVAGgKGYhpuU6qTxW7plduyjmC
+	QEfxS/lg9k+0WE63GMMdrukLJd0udWDG1zscJFX3VHl8f3G3Xx/OISrw3zOUr98ZkQ659cMCruwbH
+	J9q6Gw7w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbgc5-0000000FtAP-05MO;
-	Thu, 10 Dec 2026 16:03:21 +0000
-Received: from fout-b4-smtp.messagingengine.com ([202.12.124.147])
+	id 1xbgcN-0000000FtEE-0dkg;
+	Thu, 10 Dec 2026 16:03:39 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbgc2-0000000Ft9T-1nQJ
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 16:03:20 +0000
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.stl.internal (Postfix) with ESMTP id 858D01D00292
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 11:03:13 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 11:03:13 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796918585;
-	 x=1797004985; bh=w86F2CmC3UUQntodNOGve9X5jtmb8DGB7epnAgC9EYs=; b=
-	MsQTf0P7+JLeOf7iOV1ysIDTGCwxNVUSXibIHX0tjR5ag9IxUCZtn2fZ0/NBhLjj
-	l6Uik3OJiVvQ2/TCPMO582AwxSK0mm93gvDlx4PYGiZX/Fa2Ra/v7wIWYMAllRzo
-	/hd6EYPMG5SRd/bUsTcgSSlxfGDgFN2eMHLrZwhJdHcFQXn4KZZ3xPyXXD8TnZVR
-	ZsIJsyEKayozICqY2dsOiEPzYgiMQJGOyDbOTPTHJx+jJUIAFJmyPmTGl09L09mW
-	gZH0wEid4ZQeczJ68NrneZoYvRkwPqGhmU9eksYDRDqlPycVgcJztImniaFiUX92
-	h3KgGZ25+UW7Ol23kpFitg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796918585; x=
-	1797004985; bh=w86F2CmC3UUQntodNOGve9X5jtmb8DGB7epnAgC9EYs=; b=H
-	X1kWcwa46OaqIk6xU/93eSoUMzSCF++EZ4nUjaZa/WvPLz9AFsHxFd30cgqOKFdD
-	qui34faW8COYLzzfS6C52L6fetDPc1Q8ZDb4Gn269oH91/ZRxSzQGZyJmpEmEWdc
-	JyRay9e9IZkDFOKgc2Idc2rjiI7GSm20hPfn/Wes8OcfPcmJzliyW3VodHM7pkpL
-	Pu+ycjkrE+G47OKLMYdpe0ndmEzw55nn19y+P+dkfKYazFqAohlmbgD0CJyoTo+e
-	Z0tyTKySskSzm9sJkbmrJSTaBmUEynBvSig9yVTJLRdLo2VIjZISUoS6Zfu7hyId
-	R0ZzoDXpydnQfYtkxQWtw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796918585; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm3:rsa-sha256:uX+cmQhZUvFsfZwFJVXf8J6CjyUIdoTAPq797nknpI2cstH
-	5m1DQR5PbYakgUhFlaRUnuRBWtIMwKWUOuDq8h8DtWTwb2s4K8h9EZibRsznb7vv
-	R3gDSJZIioosoPzZ5pQDZMxJq37wmG+/1NZ22da83C0kaWpPNJiif9XiEnsl34uR
-	fFO+p+49BRtESZ6dOc9NHG1ipVa1J+mK8X4f0th/cG6Omi6A5bWXMvnBHZ6d9qLX
-	FWGIY+lLgfWNLltSSeZCkxNvaNhgaFQW8jBb2ayYr48FcVegWjRyho1rSWVM57Wq
-	+CEMcXBnJqVclfANWeVo62tiSjiCyejlERKVjSw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:ENhhyPQDl5qb7/LclfVMQRFewWTi2RjbHqZ7yRF+Xus=:rNGdR6muScnAvdR24YqZ1lzTwjzCFSjWnU9YrZx/ymw=;
-X-ME-Sender: <xms:M80aazxy8Dbfckr13HTu2rCGWRsdBcOLZf211E5KDsmNmdonqRGIGw>
-    <xme:M80aa2Ff4Z05mU-vrPXrcZ1t7Rgox7qm5taeDRFhNlkHZk72AgTx1Za1RDlJ4PX7B
-    8B43VeMRPvhytMXtVMhLxuelMnkuDne-ZzGaAdMYKzUnvEriAkahHsDFw>
-X-ME-Proxy-Cause: dmFkZTG0LAWwF08YB/T8rIij62TSFx5xE2AVErOf6+7eWOI93EhdCLSJpsz9VPISSeNuWz
-    idtXmDOa03OdPoxb+cpaI4eink0KQ83COoZp2/6gMFAd0CBm2Kq/TREL0tyRPzjaZ5eJdL
-    NmLkGX9ONYZWgB9bLL0X7gjeHOTpVZcg33Va8q3zNRyCZEyROTMGweR5c7XJwGdnEVIOEy
-    sCKNSVBr7mvBHUeWmuqEcAbb8pqmj6PPyb4HhnkqPle9UEuSB2whEI7PoF78jORIt+D6mU
-    pDC44l1SO0aLRT0RzaqXBKgq9D8FJUxYQiPD3KWb8yLYnJ4W3p6PIKOCDh0D6RSGw4nkEO
-    S1cGcMAz3dZWHB1h/2EjzSICmqHlXA/zma8QNyjOwPeGq2C5y72nFHuBgk38yuvF9oZ1ki
-    JLPrfxR+7/CK3QWx794xU9mh8Ar/bOaSSvJ3SYo+2C2/Z9MQZeFYicy4fQg5JPYTBDIAg2
-    sqSk/TPp88LHiFp8xtl00I7v4/CgqU2Tcn2sadZluwcztNFkx+3UpuW/Jt1M1aKpF6+9OF
-    CWTzjp5Q0Nr6nziO9D23zXkWSFLc1rN0jwlEQrQmkrE6s0zouxc4r2Eb2zroQXp3gz3AdO
-    zLxoSBLktXO11fhK5kPYbRMWS5wp1i200yvanpY+PFbt9Ca9pyGMizTpkQrg
-X-ME-Proxy: <xmx:Ns0aa7IYJcHIybC-fIyxtw3nwAGJXIH_gg-Kfo5i2rtDwLDtlPW4Lw>
-    <xmx:Ns0aa51IudOaFN2tCJR4ZkfwzqbkiF4beqrGDQu5oYNHW61jOhjPRw>
-    <xmx:Ns0aa6WrnMA0lMBsKtPsSiyEU6kkUUzRnL__flTa--Eo7vX4TyrqDA>
-    <xmx:Ns0aa_XuL7SkS2BDg6G46L8CJFNu-TKccjhAa2sMEON9GmrOAx5bCA>
-    <xmx:Oc0aa6Mm4dPoGCtEV198VLSE6DxLFbyjXOwH9RGWpb1dtVl1XFMbPH_K>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id AE81832A00A0; Thu, 10 Dec 2026 11:02:59 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	id 1xbgcM-0000000FtDd-01XE;
+	Thu, 10 Dec 2026 16:03:38 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 7D8C344380;
+	Thu, 10 Dec 2026 16:03:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13EF91F0092B;
+	Thu, 10 Dec 2026 16:03:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796918617;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=mFkUZavI8FW8sSvlO5EPrDY7e2QQ7PAiaHydUmcwx/vgd22RntiVv36hVFfMVPvqk
+	 0YFdJaMw+Lhq4BLHc9Mev6tL9eAGh1q8C0g9PfjUF2LuNxtZAhDgLiyDxca/qpPfxe
+	 Ha3zOKi6LdY2Pkmhi468Y0Lt7y2Rr3Uq5VeZyYOhXxlGD/39RCFBpNvWAq8vNCeStQ
+	 T3JpXiRB4tF9X4ioqp5CxZINEqh8LH3zpzchl5GhAVIqGa1JwrtHgG26YjiLFNIqwp
+	 wJArvUO4CQXVHUsXiE6R8z8qck+5ESdLP/TeA2u9U1yu4MqI1A2KPxIj+8FA8myM2B
+	 U/NWZMYVcX0cw==
+From: netdev-bot+sinfo@kernel.org
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+ Johannes Berg <johannes@sipsolutions.net>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Stephan Gerhold <stephan@gerhold.net>,
+ Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
+ Liu Haijun <haijun.liu@mediatek.com>,
+ Ricardo Martinez <ricardo.martinez@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, netdev@vger.kernel.org,
+ linux-remoteproc@vger.kernel.org, linux-usb@vger.kernel.org,
+ stable@vger.kernel.org, Sashiko AI <sashiko-bot@kernel.org>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH v3] net: wwan: core: don't expose ports before their
+ driver is ready
+Date: Thu, 10 Dec 2026 16:03:35 +0000
+Message-ID: <179691861560.3307.4375938458931876462@kernel.org>
+In-Reply-To: <20261210-wwan-port-ready-v3-1-4ae398d98bc1@oss.qualcomm.com>
+References: <20261210-wwan-port-ready-v3-1-4ae398d98bc1@oss.qualcomm.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: ALRtkti0wgqB
-Date: Thu, 10 Dec 2026 17:02:39 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Robin Murphy" <robin.murphy@arm.com>,
- "Sven Schnelle" <svens@linux.ibm.com>, "Marc Zyngier" <maz@kernel.org>,
- "Mark Rutland" <mark.rutland@arm.com>, "Joerg Roedel" <joro@8bytes.org>,
- "Will Deacon" <will@kernel.org>
-Cc: "Catalin Marinas" <catalin.marinas@arm.com>,
- "Sudeep Holla" <sudeep.holla@kernel.org>, "Ard Biesheuvel" <ardb@kernel.org>,
- linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org,
- "Christian Borntraeger" <borntraeger@linux.ibm.com>,
- "Hendrik Brueckner" <brueckner@linux.ibm.com>,
- "Ulrich Weigand" <Ulrich.Weigand@de.ibm.com>, linux-s390@vger.kernel.org
-Message-Id: <b4bbf75a-15d4-461f-a1f5-e78717d85b29@app.fastmail.com>
-In-Reply-To: <ee186ca5-4523-40cd-ae9c-a3e414e7562e@arm.com>
-References: <20261210144240.351272-1-svens@linux.ibm.com>
- <20261210144240.351272-2-svens@linux.ibm.com>
- <ee186ca5-4523-40cd-ae9c-a3e414e7562e@arm.com>
-Subject: Re: [PATCH v2 1/3] iommu: sva: allow SVA without PASID
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_080318_821205_BB333B09 
-X-CRM114-Status: GOOD (  27.34  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -136,77 +81,29 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026, at 16:21, Robin Murphy wrote:
-> On 2026-12-10 2:42 pm, Sven Schnelle wrote:
->> From: Arnd Bergmann <arnd@arndb.de>
->> 
->> On devices that are tightly integrated with the CPU and use the regular
->> page tables for synchronous commands, the PASID is ignored and the
->> actual ASID is used in its place, on Arm CPUs this is in TTBR0_EL1.
->
-> This is unhelpfully vague - how does a device "use" pagetables for 
-> "commands"? What is "the PASID"? From an Arm perspective, "devices that 
-> are tightly integrated with the CPU and use the regular page tables..." 
-> immediately brings to mind features like SPE, TRBE or especially the new 
-> CLA thing[1] - which it sounds like this kind of is but not - that don't 
-> have any obvious association with SVA or PASIDs at all.
+Hi!
 
-The driver in patch 3 exposes an MMIO area that is accessed using
-st64bv0 to pass command descriptors into a device. The device itself
-is not connected to an SMMU and only accesses memory synchronously
-while the CPU is executing the st64bv0 instruction, so it is able to
-use the ttbr0 page tables and not need a PASID.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
->> Create a new iommu_sva_bind_device_no_iommu() interface that lets device
->> drivers install an iommu_mm object in an mm for such devices.
->
-> Why? The first paragraph has just gone to pains to explain that whatever 
-> this is neither needs nor can even use a PASID, so why on Earth do we 
-> now need to do all this hackery to set up fake SVA just to allocate a 
-> fake PASID to then not use?
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-The idea is that st64bv0 can only safely be enabled in a process that
-has a valid PASID, because the same process can in theory use another
-device over PCIe that does use the SMMU PASID feature. iommu_sva_bind_device()
-ensures that all devices that successfully call it are able to share the
-same PASID.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-I'll update the patch description to clarify this.
-
-My original version (not posted in public) did this differently
-and would set "iommu_mm.pasid = IOMMU_NO_PASID" for devices without
-an IOMMU. This would be fine for the IBM accelerator case, but ended
-up being more complex to implement and artificially limits
-processes to access either PASID-based devices or this device.
-
->> As before, multiple SVA devices can be used by the same process as long
->> as all of them are able to use the same PASID. When a device without
->> an IOMMU enables SVA, the process will still allocate a PASID that can
->> be used for any other devices accessed by the same process after a
->> successful call to iommu_sva_bind_device().
->
-> The code appears to imply quite the opposite of that, since it 
-> apparently allocates the fake PASID from a range many orders of 
-> magnitude larger than the largest real PASID could be (in PCIe at 
-> least), and that's before we even consider that devices may not even 
-> support that much. Thus if anything it appears to have the maximum 
-> possible likelihood of _not_ being usable by "any other device".
->
-> Yes I'm being pedantic, but things this non-obvious really warrant being 
-> explained properly.
-
-The allocation should normally get a small number that would work
-for any type of IOMMU (or none). Unless I intentionally pick
-the IOMMU_NO_PASID case, any limit would be artificial, though
-maybe limiting it to a 20 bit number would make sense since that
-is the largest that any PCI device can do.
-
-      Arnd
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
 
