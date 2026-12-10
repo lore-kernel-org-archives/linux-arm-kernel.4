@@ -2,90 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B7F606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 16:06:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D9EA606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 16:10:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hNh0aU2h;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GN1vf9eC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Gr00bk1g;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YF7LnGAZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=bL/I+PjL4TyiF+tKtRsLp5i/iBQfUaoUX7O7pSZxipA=; b=hNh0aU2hD2M1UURtJn4bEjk+sX
-	SNba0082XdEIDxeGE2BoOy+T9OmODaWouT5X/o5FwuiTa527HLjSe4SW9ft4JS/tBBs9V6PDSwFL2
-	1flmdVDz/5E4ddsRGVapeuqCVVFXA4Ey5eWLoh1/NQWvkAgErIy8zQLIMRknFtNkZTn+JSYFKiKpe
-	maMJNrlFocSFrcpxfy7oJ8MRN1qGnVEeoYiHROfBhAG7wnPFvAcUW+uSNAuc55YvTRBT1Bc6um9eV
-	GKMdDbtUt0evBEEC+7vmM2DRymIDj1EpTVC7Abot03BI+BqDonf/rSxAmUv/FvJwO8K1QadEJa8YA
-	iXUxMm9g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=V7zfepHo5oaVi8MCfrKEh2IyyJXyZNBMbWuFCx1ItnM=; b=Gr00bk1g4tqSd7
+	m4XYrcFkEFsogEVwJFnTLDacUBE/n/ptZiURmvriiVCH+M50TBd3O7Yp4l5Gm2/KsaeBE4pLh+wKq
+	2cz+S6K/xceCITSehhu9Jtl5UKA37/eqGe8i6qRp1TTsuJPLJm3+K/9rB8tghjeB7LepW99Ktv7qC
+	6qNONAHfR+PX0KOF01Z37oeYjkPBV0vHy4R27VW7Wuu0trtmMnuZBeWuUdGy/DtZiLjZP6IepYer4
+	dypW0O96ZujG8GDrQZiiGVnk24TukQ/DjS4F7Ut7o0Hv1qWhiQci4mxIFKsbwZiDPoE2/ysVs5qQD
+	KzI5L3S6EaHgoI/B/KWg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbgew-0000000FtnX-3QJa;
-	Thu, 10 Dec 2026 16:06:18 +0000
+	id 1xbgjK-0000000FuIZ-0HYU;
+	Thu, 10 Dec 2026 16:10:50 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbgew-0000000FtnB-1XUJ
+	id 1xbgjI-0000000FuIT-3T6d
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 16:06:18 +0000
+	Thu, 10 Dec 2026 16:10:48 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9ED5F62F7D;
-	Thu, 10 Dec 2026 16:06:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EDE41F0092B;
-	Thu, 10 Dec 2026 16:06:17 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3282362F96;
+	Thu, 10 Dec 2026 16:10:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C13FF1F00A04;
+	Thu, 10 Dec 2026 16:10:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796918777;
-	bh=bL/I+PjL4TyiF+tKtRsLp5i/iBQfUaoUX7O7pSZxipA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GN1vf9eCQrg7QTDnDGL1XU+k2IiKhg+gOcaNscbft+nvIEs6g8+2D+Q69IwE097NJ
-	 rRXqZjytvHru66fM2Y/YVqGKAVbB6PZN7MyAxh7A5ZXt4g/I7NblBcX+w2cPWZUXxn
-	 3Kj7Q5XRRPdJejOZ6U/aEkukK0rhZORo3bDlOInPrzPnPGP2XRpTDW/SuRXyhPDftt
-	 WNtYe1nUVDeciGD93AYXVN/DMYdnmhGAx3G0rPp49ko6kTGz9cGXKyzB2q/VD0W896
-	 OyVxLR4GIo3bnHeejsJPfY6aWLQ8nYfpdvTCtxO+nqZ6fnVLLmjGK1TWX5dmnlnCP5
-	 ru/nJ6JgFguaQ==
-Date: Thu, 10 Dec 2026 10:06:15 -0600
-From: Rob Herring <robh@kernel.org>
-To: Yin Li <yin.li@oss.qualcomm.com>
-Cc: James Morse <james.morse@arm.com>,
-	Shanker Donthineni <sdonthineni@nvidia.com>,
-	Ben Horgan <ben.horgan@arm.com>,
+	s=k20260515; t=1796919047;
+	bh=V7zfepHo5oaVi8MCfrKEh2IyyJXyZNBMbWuFCx1ItnM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=YF7LnGAZBRPlqJocpuqbbNappG5XYUyMSaJbWS4tq4oJIbQfQWIvDYckzThB2GahQ
+	 aTZB4X463U1E0y/TCN3tM5Ckn3YYriMwYTsnd01AIk+ShqIJMp9Uxhg3iA2nBUGJ0q
+	 lVgo7rz1Zqg4BcJuuLYjoBRP1Ij+7FBENx0zCkRKr9Y5zP75Jlo4SZZRcFpM5wpv4X
+	 s82r8ZZCtBOcObhExZEhGgNimw3S/UCjKqpIRAMQosgoefGpx1jCxUYaraL6kxEONB
+	 RaIZaN5G8hYd8CcZihz+i0W7bG5OTmGEHy395y9ahrsFvuCt+NyrJmL4ZeP9ZPJkCa
+	 DXV3h/2FJzcmQ==
+From: Conor Dooley <conor@kernel.org>
+To: Conor Dooley <conor@kernel.org>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Reinette Chatre <reinette.chatre@intel.com>,
-	Fenghua Yu <fenghuay@nvidia.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Gavin Shan <gshan@redhat.com>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Drew Fustini <fustini@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
-	trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
-	ganapatrao.kulkarni@oss.qualcomm.com,
-	Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
-	Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
-	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>,
-	stable@vger.kernel.org, kernel test robot <lkp@intel.com>,
-	Jinjie Ruan <ruanjinjie@huawei.com>
-Subject: Re: [PATCH v5 0/7] arm-mpam: Add basic device tree support for
- resctrl
-Message-ID: <20261210160615.GA3224857-robh@kernel.org>
-References: <20261109-mpam-resctrl-dt-knp-support-v5-0-150335a79381@oss.qualcomm.com>
- <911c4c79-2b93-4a1e-85cc-ff2a6dc558bf@oss.qualcomm.com>
+	Steen Hegelund <Steen.Hegelund@microchip.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	UNGLinuxDriver@microchip.com,
+	"Rob Herring (Arm)" <robh@kernel.org>
+Cc: Conor Dooley <conor.dooley@microchip.com>,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: microchip: sparx5: Correct switch "reg-names" entry "devices"
+Date: Thu, 10 Dec 2026 16:10:41 +0000
+Message-ID: <179691902816.733238.575456973750286982.b4-ty@b4>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261208234549.2804894-1-robh@kernel.org>
+References: <20261208234549.2804894-1-robh@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
+X-Developer-Signature: v=1; a=openpgp-sha256; l=346; i=conor.dooley@microchip.com; h=from:subject:message-id; bh=Qltm1c7ysexW8MRd3SJJtJUrLOUzX0rVLNAng7wl1dE=; b=owGbwMvMwCVWscWwfUFT0iXG02pJDNlS55kuc0fNuV/X9IT/+t6PB3d0NGzomrL/sLfpypOn7 GsYat4kd5SyMIhxMciKKbIk3u5rkVr/x2WHc89bmDmsTCBDGLg4BWAizScZ/ocp/M/ZHC9Yeqov LSmKa5/16cMHZi/7s/RU180N+Uy/5v5l+F8zn7siUePovqsRHlWfd82TFTCw8fswXda0siKyTjv pNDMA
+X-Developer-Key: i=conor.dooley@microchip.com; a=openpgp; fpr=F9ECA03CF54F12CD01F1655722E2C55B37CF380C
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <911c4c79-2b93-4a1e-85cc-ff2a6dc558bf@oss.qualcomm.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -96,180 +77,25 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 02:03:20PM +0800, Yin Li wrote:
-> 
-> Hi Rob, Ben,
-> 
-> Gentle reminder for this change.
-> Please let us know if you have any concerns or need additional information.
+From: Conor Dooley <conor.dooley@microchip.com>
 
-Please answer sashiko comments.
+On Tue, 08 Dec 2026 17:45:49 -0600, Rob Herring (Arm) wrote:
+> The 2nd "reg-names" entry should be "devices", not "dev". The driver
+> doesn't use the names.
 
-> 
-> On 11/9/2026 6:05 PM, Yin Li wrote:
-> > Arm Memory System Resource Partitioning and Monitoring (MPAM) with
-> > resctrl requires device tree (DT) support before it can be enabled on
-> > DT-based platforms. This series provides the foundational DT binding and
-> > parsing support for MPAM.
-> > 
-> > The verification platform has been updated from Kaanapali to Nord.
-> > 
-> > The patches are based on earlier work by James Morse, Shanker Donthineni
-> > and Rob Herring, with fixes and additions on top.
-> > 
-> > Standalone fixes to existing mainline code (placed first, independent
-> > of the DT work):
-> > - arm_mpam: fix the RIS index range check
-> > - arm_mpam: fix the MSC MMIO window size (off-by-one)
-> > 
-> > Inherited (authorship preserved, with fixes noted in each patch):
-> > - dt-bindings: MPAM MSC binding [1]
-> > - cacheinfo: expose cache-id generation from a device_node [2]
-> > - arm_mpam: device tree support for MSC probing [3]
-> > - arm_mpam: memory controller MSC support on DT platforms [4]
-> > 
-> > [1] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/commit/?h=mpam/snapshot+extras/v6.18-rc1&id=b38bed339681
-> > [2] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/commit/?h=mpam/snapshot+extras/v6.18-rc1&id=2af39084438c
-> > [3] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/commit/?h=mpam/snapshot+extras/v6.18-rc1&id=a6ab8b6c77cb
-> > [4] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/commit/?h=mpam/snapshot+extras/v6.18-rc1&id=c1be40782ace
-> > 
-> > The verification platform has been updated from Kaanapali to Nord. The
-> > Nord DTS patch adds MSC nodes for the L2 caches as a local verification
-> > example. The MSC register size is 0x2000, as the Nord platform implements
-> > MPAM registers up to offset 0x1FFF (permitted when MPAMCFG_MBW_PBM is
-> > not implemented).
-> > 
-> > Signed-off-by: Yin Li <yin.li@oss.qualcomm.com>
-> > ---
-> > Changes in v5:
-> >    - Restore memory controller MSC support: a concrete platform user
-> >      (DDR egress MSC) has been confirmed and verified on hardware.
-> >    - Update binding: restore 'arm,mpam-memory-controller-msc' compatible
-> >      and add a top-level memory controller MSC example.
-> >    - Switch platform DTS from Kaanapali to Nord.
-> >    - Rebase onto next-20261014.
-> >    - Link to v4: https://patch.msgid.link/20261028-mpam-resctrl-dt-knp-support-v4-0-bdda1e445cba@oss.qualcomm.com
-> > 
-> > Changes in v4:
-> >    - Reduce binding to minimal set covering only properties in current
-> >      use: remove RIS child node support, memory controller support,
-> >      arm,mpam-device, cpus and interrupt-names.
-> >    - Drop memory controller MSC patch (no concrete platform user).
-> >    - Drop RIS accessibility patch (no concrete platform user).
-> >    - Update DNM Kaanapali DTS: fix node names, compatible, ranges/reg
-> >      format; use 0x2000 register size reflecting platform implementation.
-> >    - Rebase onto next-20261014.
-> >    - Link to v3: https://patch.msgid.link/20261008-mpam-resctrl-dt-knp-support-v3-0-35196c2b43bf@oss.qualcomm.com
-> > 
-> > Changes since RFC v2:
-> >    - Fold the binding schema/example fixes into the binding patch.
-> >    - Fold the foundling MSC fix into the DT support patch; remove the
-> >      unnecessary parent cache availability check from
-> >      mpam_dt_create_foundling_msc() to keep it consistent with
-> >      mpam_dt_count_msc().
-> >    - Remove the #ifdef CONFIG_OF guard around the cache_of_calculate_id()
-> >      prototype in cacheinfo.h.
-> >    - Remove the [Yin Li:] annotation from the cacheinfo patch.
-> >    - Rebase onto next-20260918.
-> > 
-> > Changes since RFC v1:
-> >    - Fold fixes to inherited patches into their respective patches with
-> >      [Yin Li: ...] annotations, as requested by Ben and Andre.
-> >    - Move the RIS index range-check and MSC MMIO window size fixes to the
-> >      front as standalone fixes with Fixes: tags.
-> >    - MSC MMIO window size: genuine off-by-one fix; the ">" bounds checks
-> >      include the access width and are kept as-is.
-> >    - ris_idx: validate range after of_property_read_reg() and keep u8
-> >      downstream, instead of widening the call chain to u64.
-> >    - cache-id sentinel: keep ~0U notation, leave cacheinfo.c unchanged,
-> >      replace unsigned long with u32.
-> >    - Convert mpam_get_cpumask_from_cache_id() and the cache/component-id
-> >      variables from unsigned long to u32.
-> >    - Fold the device_node refcount fix (of_node_get()), reviewed by Andre
-> >      Przywara in RFC v1, into the DT support and memory-controller MSC
-> >      patches.
-> >    - Drop the "clear mask on error" patch.
-> > 
-> > Previous versions:
-> >    v4: https://lore.kernel.org/all/20261028-mpam-resctrl-dt-knp-support-v4-0-bdda1e445cba@oss.qualcomm.com/
-> >    v3: https://lore.kernel.org/all/20261008-mpam-resctrl-dt-knp-support-v3-0-35196c2b43bf@oss.qualcomm.com/
-> >    RFC v2: https://lore.kernel.org/all/20260914-mpam-resctrl-dt-knp-support-v2-0-bf6645bb2f65@oss.qualcomm.com/
-> >    RFC v1: https://lore.kernel.org/all/20260811-mpam-resctrl-dt-knp-support-v1-0-ea6397bead59@oss.qualcomm.com/
-> > 
-> > To: James Morse <james.morse@arm.com>
-> > To: Rob Herring <robh@kernel.org>
-> > To: Shanker Donthineni <sdonthineni@nvidia.com>
-> > To: Ben Horgan <ben.horgan@arm.com>
-> > To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-> > To: Conor Dooley <conor+dt@kernel.org>
-> > To: Catalin Marinas <catalin.marinas@arm.com>
-> > To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-> > To: "Rafael J. Wysocki" <rafael@kernel.org>
-> > To: Danilo Krummrich <dakr@kernel.org>
-> > To: Reinette Chatre <reinette.chatre@intel.com>
-> > To: Fenghua Yu <fenghuay@nvidia.com>
-> > To: Jonathan Cameron <jic23@kernel.org>
-> > To: Bjorn Andersson <andersson@kernel.org>
-> > To: Konrad Dybcio <konradybcio@kernel.org>
-> > To: Gavin Shan <gshan@redhat.com>
-> > Cc: Andre Przywara <andre.przywara@arm.com>
-> > Cc: Drew Fustini <fustini@kernel.org>
-> > Cc: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-> > Cc: Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>
-> > Cc: trilok.soni@oss.qualcomm.com
-> > Cc: aiqun.yu@oss.qualcomm.com
-> > Cc: ganapatrao.kulkarni@oss.qualcomm.com
-> > Cc: Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>
-> > Cc: Huang Yiwei <huang.yiwei@oss.qualcomm.com>
-> > Cc: linux-arm-kernel@lists.infradead.org
-> > Cc: linux-arm-msm@vger.kernel.org
-> > Cc: linux-kernel@vger.kernel.org
-> > Cc: driver-core@lists.linux.dev
-> > Cc: devicetree@vger.kernel.org
-> > Cc: Ping Li <leeonion.muyu@gmail.com>
-> > 
-> > ---
-> > James Morse (2):
-> >        cacheinfo: Expose the code to generate a cache-id from a device_node
-> >        arm_mpam: Add device tree support for MSC probing
-> > 
-> > Rob Herring (1):
-> >        dt-bindings: arm: Add MPAM MSC binding
-> > 
-> > Shanker Donthineni (1):
-> >        arm_mpam: Add support for memory controller MSC on DT platforms
-> > 
-> > Yin Li (3):
-> >        arm_mpam: Fix the RIS index range check in mpam_ris_create_locked
-> >        arm_mpam: Fix MSC MMIO window size off-by-one with resource_size()
-> >        arm64: dts: qcom: nord: Add MPAM MSC nodes for the L2 caches
-> > 
-> >   .../devicetree/bindings/arm/arm,mpam-msc.yaml      |  62 +++++
-> >   arch/arm64/boot/dts/qcom/nord.dtsi                 |  72 ++++--
-> >   drivers/base/cacheinfo.c                           |  17 +-
-> >   drivers/resctrl/mpam_devices.c                     | 278 +++++++++++++++++++--
-> >   drivers/resctrl/mpam_internal.h                    |   2 +-
-> >   include/linux/cacheinfo.h                          |   1 +
-> >   6 files changed, 389 insertions(+), 43 deletions(-)
-> > ---
-> > base-commit: ddfe51b0a0f5dc9e415cc2c8ad8db17532dd426b
-> > change-id: 20260731-mpam-resctrl-dt-knp-support-c15dcc3a4a98
-> > 
-> > Best regards,
-> > --
-> > Yin Li <yin.li@oss.qualcomm.com>
-> > 
-> 
-> -- 
-> Thx and BRs,
-> Yin
-> 
+Applied to at91-next, thanks!
+
+[1/1] arm64: dts: microchip: sparx5: Correct switch "reg-names" entry "devices"
+      https://git.kernel.org/conor/c/1dc04c8ff32f
+
+Thanks,
+Conor.
 
