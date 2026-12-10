@@ -2,87 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48A7560A2621
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 14:05:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 106CB606A338
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 14:05:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GfuVks/i;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=na98Ripp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uKxtBAnE;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mYEbNUHd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=t9C4WIqPt8VidAs+OiDlPue58KyvcVv4OLvblgmwfq8=; b=GfuVks/il2biSM
-	znrbuA+AnA4CXd/Hr0hQ8e6dezTfjWcNp+A+zNX+TytkKIKQMSoN0fGHx7ZpthjjjODnIcu6xxkQi
-	/05m/aGBB8i1RdlYOVtPeKiKkvEanSuiPNZmIwLDzTEtT4U7q9W7VVDaDV2bowv2OCn5JjQfxC/QO
-	OIO9Hv/pqBSN/a07TeAZpQnM5KCawqyhuijYiU5KOKlYZr8SHMo1uj/z/sVK+9laRgLN6qjcrnXg2
-	T97gIQR32Okob1r4KCq5aZ2lMo2OfMYp09DOcjXL/W9yJ0resqpK7HFUQbPtC7UR2T3eFV/9CtyHs
-	35HpC4DyYcLyXmeRsNgA==;
+	List-Owner; bh=nFNLCYN14ud6/2Tb3MXp9HA0KKLK/KYXArq67pDv7tc=; b=uKxtBAnE2MzToT
+	bZ47sFJRHCzu5VXazIadhgt8q6ZDSs8hSiStt9EZe9zHNaWW0meyCS872q/69lRIqb3/KGtX5AiNh
+	sC+t8bInM20EifQXzkhHIU9b2MuMwPiMB5YblIJhuhlh1nvpSBY+xRGM1Hay3v6UtK/ENherzreV2
+	GzESipOlTHWf+hejQ8F/wZLPUBgNOtNIEf6EHA7X8yOY/hgiEkcBD7J/o5XN09BwoomKC08cnbgx9
+	Xzqx5HjRfpkRtmfdjJvrPU6jE1ejqvtHVq2gXahZt+5IG/+8YgxtIbGe5ROLfu53m04RoIg3AtozX
+	9HmzWb2DZGKhshX7N0gQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbelR-0000000FNxt-1H6S;
-	Thu, 10 Dec 2026 14:04:53 +0000
-Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
+	id 1xbelb-0000000FOJ0-0xNb;
+	Thu, 10 Dec 2026 14:05:03 +0000
+Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbelM-0000000FNou-0y6K
+	id 1xbelV-0000000FO4n-33JP
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 14:04:50 +0000
-Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso7782905e9.3
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 06:04:47 -0800 (PST)
+	Thu, 10 Dec 2026 14:05:00 +0000
+Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so14812115e9.3
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 06:04:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796911486; x=1797516286; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796911496; x=1797516296; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=t9C4WIqPt8VidAs+OiDlPue58KyvcVv4OLvblgmwfq8=;
-        b=na98RippVSSxpGxhJrHppcpKzEAYdnp6h4Nt+oAfJI7FAWFqL5pgR1fMjFj2RSgbNv
-         r3aBk9RgV4KpsRlMf39GV2sTOXu0LzgJT+meZ+H+Kmk4ertmik+WdPJmi5GaUu0yuHNx
-         yKbkQoOSAmfidJhtvWnSgp2+EPY/uUxqu8VKCdckLpnxIOQ0STipkljcDKC9GJypZ7QU
-         /6e/74G+2Ghw0WvH+L8ADRyTMCtyhvWYmmZk3Xa5kXt+iKZk0vXpniHWGXqBdN7XnS46
-         OaX+zy8GY7IEr2gUvkPhneKkOr0lD+c6uesGxkWTd36N9/fiaTBnpOC1s/ofwavSLeW3
-         fOIw==
+        bh=nFNLCYN14ud6/2Tb3MXp9HA0KKLK/KYXArq67pDv7tc=;
+        b=mYEbNUHdKQ/6CFXmgXC1sFyXv6kfJGYLNm9xUxQNokpdGpeBNvyjtaR45eXnrqaTG8
+         Sy1uq1GczVrO57IYfaxxUpMwUEIRM3237p9SGcow/OkjDC/k5ikZ0iC+wTlD4dWmwRnI
+         6e9zx+5KKf8jJEt/miNUGN+467NHpsnb3CIEOvA2veDYUO9hkuYNoIvwqE5vL7dad44P
+         1V5TIs0F/Ch+WBJUzx3AYVXMw0bf9LKuxHBslsEhB1Bi8aO21YmZdJGA220076h0vwkS
+         FnvHd7mdXntYrH+Pt7uD3iFlsBBIReTwxOZCg65LfrdMhSbXofMQFexpRyCY1N0OQyK2
+         hbyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796911486; x=1797516286;
+        d=1e100.net; s=20260707; t=1796911496; x=1797516296;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=t9C4WIqPt8VidAs+OiDlPue58KyvcVv4OLvblgmwfq8=;
-        b=Jn3t8ZdCwPIy/Hs0RSVvjK5LukGIpQjvsBzoCHCB49cwajJLs3DwChMnzo2ECTfTvo
-         AggzR0U/EGfMxHieePH5fiCPBXo09lgaIv+cLXr+QBtxfmlr1TMaEO/nkzUxTCVeU8rg
-         6hYhMuJChMcC7JwzH33P5Ioo7LmnO+8aghJMnOeiowGJkyVeTGNIoNDUtFEZ0lb13rey
-         kpWG+vqGY4w9Aag45o49uXId/v0vzDPxTbbROXb9OOMTNwSrpeyog0Z5ZqE4yVXySgMe
-         wPNkR7PzvDBaGvRP/rw/75uBbG9bY43pyIWxiFMygNqnFpit64L+cxNqp8bwnm9h2HCp
-         F6rQ==
-X-Forwarded-Encrypted: i=1; AL+hErHDuHP0n7c4NzqkMN3uMYfKE5v2iEYycz857+XHmOE7cm9eK2/O2YYc8/Hs/ny8tBSSJgZG7cEaQ1TqDUsnOmJC@lists.infradead.org
-X-Gm-Message-State: APuU4Z/jcPI2bdLj+2XDz1leZQXuFuBdx/vIV/RJr/l3zGZhz+NRvVgy
-	z297Y1+UJc15cQKnypFPgeR5OoSo5Lt0Lqu8ebeHU9JehIXYxUtRqUWT
-X-Gm-Gg: AZFdTZeXHMJKg0J8W237kdNTLbJTjzXz+DLJQMtbwy1YHHjuOqqtIZZoGrExRJLKfN1
-	4VYCP3TvGEm6iT/8UJmBS5TKVGtSz+ZycddLeQtaRFp6c9dIuHwOAnysFdfTQB6thLwM2zuf1tL
-	YPciZ3gajVbtKRIlJgHve9B2wu3T2yTuAN6ASKjf0EpYz9LLfmun36OKJuj6+vjwqBmjp6IICjv
-	D8ANRc/qyYYw43TBSHhAgoZhMnnt0EoxdBEpR5OkbBUSecWIFwWidYgH01vUEkCzvV4UGR9udPN
-	/2/hJ6M9KYb0Kf4g46ApMyGGoQVxpiGyo2wrl+hxtt14j68kERS1ralInPY4Dky8ocEE5se8lIg
-	uDM9RBorafP2FuUWl8dQqmqJKLoO2jqTIVTTJwxic2eglgh+xAvhax0sWdVSj6J8FlAzgt0ma4F
-	fR68FrRFERnWk4knw9JnDS7x9e6iZqD0nJaz2vBfsn1AuGLSOZ3mMcfu0w92xJE/26pnJGt61Dj
-	80W2sK1JtihDVwZlNTBPsOgvbCtO4Ca5nQz05LG7YdON9eobPNFErCx9nXX3Z1I8vi75UEOuUQ3
-	oSwYxGHGddORbiW6PlpVKEd9QiG5zJYnSHqZsqVKEqfZOFlPmohcRtdRld1/B8tcF2pS8uSNCox
-	raDCgveO31pV4U46aojfhWS9jNoNASF+NkA==
-X-Received: by 2002:a05:600c:6304:b0:4bb:6a2d:b438 with SMTP id 5b1f17b1804b1-4bc0ec703e8mr126993845e9.0.1796911486004;
-        Thu, 10 Dec 2026 06:04:46 -0800 (PST)
+        bh=nFNLCYN14ud6/2Tb3MXp9HA0KKLK/KYXArq67pDv7tc=;
+        b=BhSY0xvVgVOndRz+5D3HVFo7JqiZmRy8TGsdxjnFGc5eBBkJ/mAeiYowenVhCK8i94
+         ks5p9m9hH1dXGiOP7XIO1g4putFfuU2WEu8p9aZ9g2xTEr1vH9BTHXOJ5LVzRm6NbAoA
+         RmkPSFPOTQQOp4r5JRSE9c/oM3Zrc8h0T97WLxGFL/M9OZz/3GB7vteiyvmtI5Xyv0gv
+         zTUh5s5jB2PpsXfG2KwV1xhuxgjxX6kRBPOqXT+hhPgBafeEmHguHiYrXda7HfduPHgG
+         5mb5ZaGv1VbnPYwOdmCd7PepeQE31HAZCfOmV9XCvpVyOZjKSFObuqLf5dhbrZIs7O9X
+         aVbA==
+X-Forwarded-Encrypted: i=1; AL+hErG4Ly7NUyZqsepyylQXS0sXQmK/i1rYqP6e1/0EFwO7pYLdh6vy4wGprgWreZ6qlwmrC4vYNaQeooEp0ZkCeawb@lists.infradead.org
+X-Gm-Message-State: APuU4Z/6OCMCOUwTlMuZrmXGnNfKDY7Q1OkZQJ1wdTtVdJ0+L6CzdcTn
+	/HrF1V7dfc3vmvvakZO1kCjk9rDQBdZkH8wG31j7UPej9feb/iUb1sgE
+X-Gm-Gg: AZFdTZcYtm1alwwvCClzmHu0j22bJNZkU9uv86p7oArfEcEekqsMUW51BgDmxKmC0u+
+	X/mm4QtgIcmzOkTFpmgNCNy+l7cIIkPZZMHQifL5kFOJnUdMo4wwWO/0TpAlX27WvYvZ1SQ+38/
+	ViUUFdAxfQtedY0Cybw91iXHOi94c2jVjKd71cfNHPssr5/APYf2mEEj4QJ7LZj/U3f0ls/YqR1
+	mDyMb45Qx2qd3S/CAtKvflFHt7dEDCq0qiNDv+U3gLr4dkmSB+IUjT89Hlc6XU/0yCZSGDgfCSc
+	JHf5zPodXGHLQPklGkXOVsLYL2MzOIazDo+DG6KCHcF1RHHEq6q+bME+MWT/Q9+0E4sjP4Mz2//
+	2pnAiUTB+QmeJTKvwExJrnMZq9u+6qilbsWvbiWpozsMpSSkSHuXgZtLXoiRiCh3872gfakXD1G
+	hhOURsR3c238kPNdnEgFsFOkHZWkqRonGgcvuP88FvNJKAWGR8ZeSGaGqhKZi5k77uvK7ZKVf9+
+	qztAErxdnPUIkioipw7PCQebtgdFGUU3bX6Eq4WIQ1s44Ifq+MR5Vk74InKdYSTCDOadtzbTV4d
+	LaEaM34BfjS1JRRfFc1YA047qQh8IrTyp4xpFPWsdbXaROBPthKWth3AcfMXcbezxjFuHrnS9AF
+	wc+zYz8vpaIMYQNYNBMwinPq6gk3bWbVh7Q==
+X-Received: by 2002:a05:600c:c096:b0:4a6:44b:2593 with SMTP id 5b1f17b1804b1-4bc0ed36f93mr89309545e9.29.1796911495953;
+        Thu, 10 Dec 2026 06:04:55 -0800 (PST)
 Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4a9c75sm54045965e9.3.2026.12.10.06.04.43
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4a9c75sm54045965e9.3.2026.12.10.06.04.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:04:45 -0800 (PST)
+        Thu, 10 Dec 2026 06:04:55 -0800 (PST)
 From: Christian Marangi <ansuelsmth@gmail.com>
-Date: Thu, 10 Dec 2026 15:04:21 +0100
-Subject: [PATCH net-next v26 04/15] net: pcs: implement Firmware node
- support for PCS driver
+Date: Thu, 10 Dec 2026 15:04:26 +0100
+Subject: [PATCH net-next v26 09/15] net: phylink: support late PCS provider
+ attach
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-phylink-generic-pcs-v26-4-5d6de3c16e33@gmail.com>
+Message-Id: <20261210-phylink-generic-pcs-v26-9-5d6de3c16e33@gmail.com>
 References: <20261210-phylink-generic-pcs-v26-0-5d6de3c16e33@gmail.com>
 In-Reply-To: <20261210-phylink-generic-pcs-v26-0-5d6de3c16e33@gmail.com>
 To: Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew@lunn.ch>, 
@@ -100,23 +100,22 @@ To: Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew@lunn.ch>,
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-doc@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Christian Marangi <ansuelsmth@gmail.com>, 
- Daniel Golle <daniel@makrotopia.org>
+ Christian Marangi <ansuelsmth@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=17001; i=ansuelsmth@gmail.com;
- h=from:subject:message-id; bh=K/trU9uyZP8CJWNLnPYeahbvxkVz73jDvzvgj4UMao4=;
- b=owEBbQGS/pANAwAKAawAHQmtv+rXAcsmYgBrGrFwybcfmbEMr1hTJwClHzR/rXRef+rbmrW3L
- B0HOWDIV5SJATMEAAEKAB0WIQRFut3qnX9bUYK8uLmsAB0Jrb/q1wUCaxqxcAAKCRCsAB0Jrb/q
- 1/wFB/4hGFnlm34Dn1tVa0DTLthLWSj6Pufc+7Eh8b+vgvEAt7A3ppxfd60SmqiYd53ikIGVgzy
- rmSRSTDYnXzrkySBLO2g/pVlaZl11YPA25GYM05LCNhx5CY/Ov+uXX/zbueN+bKpQxQBzBCjrWF
- J2zO4c36qodg7F3vwCgYF1bFHoeLxdABxsjV0evSQPEJ9eORkRRt2KMRF9Hwr/FzPlV2l12i308
- EsAsQuE5a5lyBB/XMuHaLIJiBbIS5LUqq772qDhqhnfy03ZTvfDvK2X4IyJF7hjdjTxQD0bBXVz
- Rn9xfhBr262ysiJP+6FZYLDnasoEeuoSgXi8R8mvtbam7Rg0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8188; i=ansuelsmth@gmail.com;
+ h=from:subject:message-id; bh=pqhzLHbQBB29NeamBfWs1FUetmZ0IV5cF8LXANjE480=;
+ b=owEBbQGS/pANAwAKAawAHQmtv+rXAcsmYgBrGrFx1jpF/IAjX/nERFAvxOZ68JdMOVEVzIbME
+ U7rEG6Za1aJATMEAAEKAB0WIQRFut3qnX9bUYK8uLmsAB0Jrb/q1wUCaxqxcQAKCRCsAB0Jrb/q
+ 1/3VCACa9R0ycMoQJl+f0xnDlWwQWnN+Xk0lMbzYVPfXI0TJSb5dlS1/I2nkV6sDXeFwsIxPKIk
+ rMRkcuhqvj75MS9D0cMmwTmHTB4MXHJXQa/K0vKxLlqiqyrLEorSPEVu7+BggW1xIFxaD+YbDGX
+ AzpdsfSZW5Fsl8BPvgTPm9iLT5nXwWoI/X8dkN1dNGAOJpVYk60EyQwTT6rizlcJzZ4mI5+UqpA
+ iDh8LAV32Qyz1d+qeSRtgLEij4i4ZREiiBuCCOFDufNzZ06NqCmRHHsBUNifUKY7OcOBLFQa0sx
+ nOSzZoqYVFx7vIk/QWCUcUnxUYzNc8OI1A1jU+rwPKjX/f9T
 X-Developer-Key: i=ansuelsmth@gmail.com; a=openpgp;
  fpr=45BADDEA9D7F5B5182BCB8B9AC001D09ADBFEAD7
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_060448_469740_4E53C2D2 
-X-CRM114-Status: GOOD (  26.68  )
+X-CRM114-CacheID: sfid-20261210_060457_917825_F85B292A 
+X-CRM114-Status: GOOD (  25.67  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -136,565 +135,245 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Implement the foundation of firmware node support for PCS drivers.
+Add support for late PCS provider attachment to a phylink instance. Add
+FWNODE_PCS_PROVIDER_ADD to handle the case where a PCS provider becomes
+available after a phylink instance has been created.
 
-To support this, implement a simple provider API where a PCS driver can
-expose multiple PCS with a fwnode_xlate callback.
+The PCS notifier emits FWNODE_PCS_PROVIDER_ADD after registering a provider
+and releasing the provider mutex. Call fwnode_pcs_add_provider() and its
+devm variant with RTNL unlocked since the notifier can take RTNL.
 
-The PCS driver calls fwnode_pcs_add_provider() and passes the firmware node
-pointer, an xlate function and context data. The xlate function returns the
-appropriate PCS for the firmware reference and its #pcs-cells arguments. It
-must return the same preallocated PCS for a given reference and arguments,
-and the PCS must remain valid until the provider is removed.
+On the add event, refresh the phylink PCS list through
+fill_available_pcs(). Attach newly available PCS to the phylink instance
+and refresh supported_interfaces and link capabilities when the list
+changes. If the PCS list changes during creation, finish any pending
+capability updates and SFP retries at the end of phylink_create().
 
-This registers the provider in a global list so that consumers can access
-its PCS. The first successful lookup associates the PCS with its provider.
+Defer optical SFP insertion with -EAGAIN when none of the module's
+interfaces is currently usable and at least one requires a PCS. Retry
+deferred insertion when a PCS is added to the phylink instance.
 
-The consumer uses fwnode_pcs_get() to get the actual PCS by passing the
-consumer's firmware node pointer and the index in the "pcs-handle"
-property. The lookup returns -ENODEV if no provider supplies a PCS for that
-reference.
+If major_config_failed is set on a running instance, the next phylink
+resolve retries interface configuration and reevaluates the autonegotiation
+mode for the selected PCS. A follow-up resolve checks the link state with
+the new configuration, allowing a link torn down by PCS removal to come
+back up.
 
-For a simple implementation where #pcs-cells is 0 and the PCS driver
-exposes a single PCS, the xlate function fwnode_pcs_simple_xlate() is
-provided.
-
-For an advanced implementation, a custom xlate function is required.
-
-On removal, the PCS driver calls fwnode_pcs_del_provider() to remove an
-unmanaged provider from the provider list and clear its association with
-its PCS.
-
-A devm variant, devm_fwnode_pcs_add_provider(), is provided to automate the
-release procedure.
-
-Generic functions fwnode_phylink_pcs_count() and fwnode_phylink_pcs_parse()
-are provided for MAC drivers that declare PCS in DT or ACPI.
-
-Function fwnode_phylink_pcs_count() parses the "pcs-handle" property and
-returns the number of PCS references in the passed firmware node,
-regardless of whether the corresponding PCS are available.
-
-Function fwnode_phylink_pcs_parse() parses up to num_pcs entries in the
-"pcs-handle" property, fills the passed available_pcs array with the PCS it
-finds and returns the number stored. It skips lookups that return -ENODEV,
-stops at -ENOENT and propagates other lookup errors. It returns -ENODEV if
-the "pcs-handle" property is absent.
-
-Co-developed-by: Daniel Golle <daniel@makrotopia.org>
-Signed-off-by: Daniel Golle <daniel@makrotopia.org>
 Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
 ---
- drivers/net/pcs/Kconfig          |   6 +
- drivers/net/pcs/Makefile         |   1 +
- drivers/net/pcs/pcs.c            | 282 +++++++++++++++++++++++++++++++++++++++
- include/linux/pcs/pcs-provider.h |  76 +++++++++++
- include/linux/pcs/pcs.h          |  76 +++++++++++
- include/linux/phylink.h          |   3 +
- 6 files changed, 444 insertions(+)
+ drivers/net/pcs/pcs.c            |  4 +++
+ drivers/net/phy/phylink.c        | 64 +++++++++++++++++++++++++++++++++++-----
+ include/linux/pcs/pcs-provider.h |  4 +++
+ include/linux/pcs/pcs.h          |  1 +
+ 4 files changed, 65 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/pcs/Kconfig b/drivers/net/pcs/Kconfig
-index 108d47257bee..3d4d81c8e098 100644
---- a/drivers/net/pcs/Kconfig
-+++ b/drivers/net/pcs/Kconfig
-@@ -5,6 +5,12 @@
- 
- menu "PCS device drivers"
- 
-+config FWNODE_PCS
-+	bool "PCS Firmware Node"
-+	depends on ACPI || OF || COMPILE_TEST
-+	help
-+	  Firmware node PCS accessors
-+
- config PCS_XPCS
- 	tristate "Synopsys DesignWare Ethernet XPCS"
- 	select PHYLINK
-diff --git a/drivers/net/pcs/Makefile b/drivers/net/pcs/Makefile
-index f9f6cf2578d7..53ba1d560f69 100644
---- a/drivers/net/pcs/Makefile
-+++ b/drivers/net/pcs/Makefile
-@@ -3,6 +3,7 @@
- 
- pcs_xpcs-$(CONFIG_PCS_XPCS)	:= pcs-xpcs.o pcs-xpcs-nxp.o pcs-xpcs-wx.o
- 
-+obj-$(CONFIG_FWNODE_PCS)	+= pcs.o
- obj-$(CONFIG_PCS_XPCS)		+= pcs_xpcs.o
- obj-$(CONFIG_PCS_XPCS_PLATFORM) += pcs-xpcs-plat.o
- obj-$(CONFIG_PCS_XPCS_ROCKCHIP) += pcs-xpcs-rk.o
 diff --git a/drivers/net/pcs/pcs.c b/drivers/net/pcs/pcs.c
-new file mode 100644
-index 000000000000..9300f482f650
---- /dev/null
+index bddb08adcbac..b18ced144c22 100644
+--- a/drivers/net/pcs/pcs.c
 +++ b/drivers/net/pcs/pcs.c
-@@ -0,0 +1,282 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
+@@ -71,6 +71,10 @@ fwnode_pcs_add_provider(struct fwnode_handle *fwnode,
+ 
+ 	mutex_unlock(&fwnode_pcs_mutex);
+ 
++	blocking_notifier_call_chain(&fwnode_pcs_notify_list,
++				     FWNODE_PCS_PROVIDER_ADD,
++				     pp);
 +
-+#include <linux/mutex.h>
-+#include <linux/property.h>
-+#include <linux/phylink.h>
-+#include <linux/pcs/pcs.h>
-+#include <linux/pcs/pcs-provider.h>
-+
-+MODULE_DESCRIPTION("PCS library");
-+MODULE_AUTHOR("Christian Marangi <ansuelsmth@gmail.com>");
-+MODULE_LICENSE("GPL");
-+
-+struct fwnode_pcs_provider {
-+	struct list_head link;
-+	struct list_head pcss;
-+
-+	struct fwnode_handle *fwnode;
-+	struct phylink_pcs *(*fwnode_xlate)(struct fwnode_reference_args *pcsspec,
-+					    void *data);
-+
-+	void *data;
-+};
-+
-+static LIST_HEAD(fwnode_pcs_providers);
-+static DEFINE_MUTEX(fwnode_pcs_mutex);
-+
-+struct phylink_pcs *fwnode_pcs_simple_xlate(struct fwnode_reference_args *pcsspec,
-+					    void *data)
+ 	pr_debug("Added pcs provider from %pfwf\n", fwnode);
+ 
+ 	return pp;
+diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
+index 10484b865499..0991f0f718c7 100644
+--- a/drivers/net/phy/phylink.c
++++ b/drivers/net/phy/phylink.c
+@@ -2720,6 +2720,21 @@ static bool phylink_pcs_changed(struct phylink *pl)
+ 	return true;
+ }
+ 
++static void phylink_sfp_retry_module(struct phylink *pl)
 +{
-+	return data;
-+}
-+EXPORT_SYMBOL_GPL(fwnode_pcs_simple_xlate);
++	struct sfp_bus *bus;
 +
-+struct fwnode_pcs_provider *
-+fwnode_pcs_add_provider(struct fwnode_handle *fwnode,
-+			struct phylink_pcs *(*fwnode_xlate)(struct fwnode_reference_args *pcsspec,
-+							    void *data),
-+			void *data)
-+{
-+	struct fwnode_pcs_provider *pp;
++	ASSERT_RTNL();
 +
-+	if (!fwnode)
-+		return ERR_PTR(-EINVAL);
-+
-+	pp = kzalloc_obj(*pp);
-+	if (!pp)
-+		return ERR_PTR(-ENOMEM);
-+
-+	pp->fwnode = fwnode_handle_get(fwnode);
-+	pp->data = data;
-+	pp->fwnode_xlate = fwnode_xlate;
-+	INIT_LIST_HEAD(&pp->pcss);
-+
-+	mutex_lock(&fwnode_pcs_mutex);
-+
-+	list_add(&pp->link, &fwnode_pcs_providers);
-+	fwnode_dev_initialized(fwnode, true);
-+
-+	mutex_unlock(&fwnode_pcs_mutex);
-+
-+	pr_debug("Added pcs provider from %pfwf\n", fwnode);
-+
-+	return pp;
-+}
-+EXPORT_SYMBOL_GPL(fwnode_pcs_add_provider);
-+
-+static void fwnode_pcs_free_provider(struct fwnode_pcs_provider *pp)
-+{
-+	struct phylink_pcs *pcs, *tmp;
-+
-+	mutex_lock(&fwnode_pcs_mutex);
-+	list_for_each_entry_safe(pcs, tmp, &pp->pcss, provider_list) {
-+		list_del(&pcs->provider_list);
-+		pcs->provider = NULL;
-+	}
-+	mutex_unlock(&fwnode_pcs_mutex);
-+
-+	fwnode_handle_put(pp->fwnode);
-+	kfree(pp);
-+}
-+
-+void fwnode_pcs_del_provider(struct fwnode_pcs_provider *pp)
-+{
-+	if (IS_ERR_OR_NULL(pp))
++	if (!pl->netdev)
 +		return;
 +
-+	mutex_lock(&fwnode_pcs_mutex);
-+
-+	list_del(&pp->link);
-+	fwnode_dev_initialized(pp->fwnode, false);
-+
-+	mutex_unlock(&fwnode_pcs_mutex);
-+
-+	fwnode_pcs_free_provider(pp);
-+}
-+EXPORT_SYMBOL_GPL(fwnode_pcs_del_provider);
-+
-+static void devm_fwnode_pcs_del(struct device *dev, void *res)
-+{
-+	struct fwnode_pcs_provider *pp = *(struct fwnode_pcs_provider **)res;
-+
-+	fwnode_pcs_del_provider(pp);
++	/* The SFP callbacks publish the attached bus under RTNL */
++	bus = pl->netdev->sfp_bus;
++	if (bus && bus == pl->sfp_bus)
++		sfp_upstream_retry_module(bus);
 +}
 +
-+struct fwnode_pcs_provider *
-+devm_fwnode_pcs_add_provider(struct device *dev, struct fwnode_handle *fwnode,
-+			     struct phylink_pcs *(*fwnode_xlate)(struct fwnode_reference_args *pcsspec,
-+								 void *data),
-+			     void *data)
-+{
-+	struct fwnode_pcs_provider **ptr, *pp;
-+
-+	ptr = devres_alloc(devm_fwnode_pcs_del, sizeof(*ptr), GFP_KERNEL);
-+	if (!ptr)
-+		return ERR_PTR(-ENOMEM);
-+
-+	pp = fwnode_pcs_add_provider(fwnode, fwnode_xlate, data);
-+
-+	if (!IS_ERR(pp)) {
-+		*ptr = pp;
-+		devres_add(dev, ptr);
-+	} else {
-+		devres_free(ptr);
-+	}
-+
-+	return pp;
-+}
-+EXPORT_SYMBOL_GPL(devm_fwnode_pcs_add_provider);
-+
-+static int fwnode_parse_pcsspec(const struct fwnode_handle *fwnode,
-+				unsigned int index, const char *name,
-+				struct fwnode_reference_args *out_args)
-+{
-+	if (!fwnode)
-+		return -EINVAL;
-+
-+	if (name) {
-+		int ret;
-+
-+		ret = fwnode_property_match_string(fwnode, "pcs-handle-names",
-+						   name);
-+		if (ret < 0)
-+			return ret;
-+
-+		index = ret;
-+	}
-+
-+	return fwnode_property_get_reference_args(fwnode, "pcs-handle",
-+						  "#pcs-cells", 0, index,
-+						  out_args);
-+}
-+
-+static struct phylink_pcs *
-+__fwnode_pcs_get_from_pcsspec_provider(struct fwnode_reference_args *pcsspec,
-+				       struct fwnode_pcs_provider *provider)
-+{
-+	struct phylink_pcs *pcs;
-+
-+	lockdep_assert_held(&fwnode_pcs_mutex);
-+
-+	if (provider->fwnode != pcsspec->fwnode)
-+		return ERR_PTR(-EINVAL);
-+
-+	pcs = provider->fwnode_xlate(pcsspec, provider->data);
-+	if (IS_ERR_OR_NULL(pcs))
-+		return pcs;
-+
-+	/* Track provider ownership on first lookup */
-+	if (pcs->provider != provider) {
-+		if (pcs->provider)
-+			return ERR_PTR(-EBUSY);
-+
-+		pcs->provider = provider;
-+		list_add_tail(&pcs->provider_list, &provider->pcss);
-+	}
-+
-+	return pcs;
-+}
-+
-+static struct phylink_pcs *
-+fwnode_pcs_get_from_pcsspec(struct fwnode_reference_args *pcsspec)
-+{
-+	struct fwnode_pcs_provider *provider;
-+	struct phylink_pcs *pcs = NULL;
-+
-+	if (!pcsspec)
-+		return ERR_PTR(-EINVAL);
-+
-+	mutex_lock(&fwnode_pcs_mutex);
-+	list_for_each_entry(provider, &fwnode_pcs_providers, link) {
-+		pcs = __fwnode_pcs_get_from_pcsspec_provider(pcsspec, provider);
-+		if (!IS_ERR(pcs))
-+			break;
-+	}
-+	mutex_unlock(&fwnode_pcs_mutex);
-+
-+	return !IS_ERR_OR_NULL(pcs) ? pcs : ERR_PTR(-ENODEV);
-+}
-+
-+static struct phylink_pcs *__fwnode_pcs_get(const struct fwnode_handle *fwnode,
-+					    unsigned int index, const char *con_id)
-+{
-+	struct fwnode_reference_args pcsspec;
-+	struct phylink_pcs *pcs;
-+	int ret;
-+
-+	ret = fwnode_parse_pcsspec(fwnode, index, con_id, &pcsspec);
-+	if (ret)
-+		return ERR_PTR(ret);
-+
-+	pcs = fwnode_pcs_get_from_pcsspec(&pcsspec);
-+	fwnode_handle_put(pcsspec.fwnode);
-+
-+	return pcs;
-+}
-+
-+struct phylink_pcs *fwnode_pcs_get(const struct fwnode_handle *fwnode, unsigned int index)
-+{
-+	return __fwnode_pcs_get(fwnode, index, NULL);
-+}
-+EXPORT_SYMBOL_GPL(fwnode_pcs_get);
-+
-+int fwnode_phylink_pcs_count(struct fwnode_handle *fwnode)
-+{
-+	struct fwnode_reference_args out_args;
-+	unsigned int index = 0;
-+	int ret;
-+
-+	while (true) {
-+		ret = fwnode_property_get_reference_args(fwnode, "pcs-handle",
-+							 "#pcs-cells", 0, index,
-+							 &out_args);
-+		/* -ENOENT indicates the end of the list */
-+		if (ret == -ENOENT)
-+			break;
-+
-+		if (ret)
-+			return ret;
-+
-+		fwnode_handle_put(out_args.fwnode);
-+		index++;
-+	}
-+
-+	return index;
-+}
-+EXPORT_SYMBOL_GPL(fwnode_phylink_pcs_count);
-+
-+int fwnode_phylink_pcs_parse(struct fwnode_handle *fwnode,
-+			     struct phylink_pcs **available_pcs,
-+			     unsigned int num_pcs)
-+{
-+	unsigned int i, found = 0;
-+
-+	if (!available_pcs)
-+		return -EINVAL;
-+
-+	if (!fwnode_property_present(fwnode, "pcs-handle"))
-+		return -ENODEV;
-+
-+	for (i = 0; i < num_pcs; i++) {
-+		struct phylink_pcs *pcs;
-+
-+		pcs = fwnode_pcs_get(fwnode, i);
-+		if (IS_ERR(pcs)) {
-+			/* Exit early if no PCS remain */
-+			if (PTR_ERR(pcs) == -ENOENT)
-+				break;
-+
-+			/* Skip references that did not resolve to a PCS */
-+			if (PTR_ERR(pcs) == -ENODEV)
-+				continue;
-+
-+			return PTR_ERR(pcs);
-+		}
-+
-+		available_pcs[found] = pcs;
-+		found++;
-+	}
-+
-+	return found;
-+}
-+EXPORT_SYMBOL_GPL(fwnode_phylink_pcs_parse);
-diff --git a/include/linux/pcs/pcs-provider.h b/include/linux/pcs/pcs-provider.h
-new file mode 100644
-index 000000000000..0cd587209260
---- /dev/null
-+++ b/include/linux/pcs/pcs-provider.h
-@@ -0,0 +1,76 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+#ifndef __LINUX_PCS_PROVIDER_H
-+#define __LINUX_PCS_PROVIDER_H
-+
-+#include <linux/device.h>
-+#include <linux/fwnode.h>
-+#include <linux/phylink.h>
-+
-+struct fwnode_pcs_provider;
-+
-+/**
-+ * fwnode_pcs_simple_xlate - Simple xlate function to retrieve PCS
-+ * @pcsspec: reference arguments
-+ * @data: Context data (assumed assigned to the single PCS)
-+ *
-+ * Returns: the PCS pointed by data.
-+ */
-+struct phylink_pcs *fwnode_pcs_simple_xlate(struct fwnode_reference_args *pcsspec,
-+					    void *data);
-+
-+/**
-+ * fwnode_pcs_add_provider - Registers a new PCS provider
-+ * @fwnode: Firmware node
-+ * @fwnode_xlate: xlate function to retrieve the PCS
-+ * @data: Context data
-+ *
-+ * Register and add a new PCS provider to the global providers list
-+ * for the firmware node. The relevant PCS from the PCS provider
-+ * is retrieved from the passed fwnode_xlate function.
-+ *
-+ * The xlate function MUST return a pointer to an existing, already-allocated
-+ * struct phylink_pcs and MUST NOT dynamically allocate a new PCS.
-+ * The same PCS object must be returned for a given firmware reference and args,
-+ * as PCS pointer identity is used to associate PCS objects with their provider.
-+ * A PCS object belongs to one provider and must remain valid until that
-+ * provider is removed.
-+ *
-+ * Returns: A pointer to the registered PCS provider on success, or
-+ * an ERR_PTR() encoded error code on failure.
-+ */
-+struct fwnode_pcs_provider *
-+fwnode_pcs_add_provider(struct fwnode_handle *fwnode,
-+			struct phylink_pcs *(*fwnode_xlate)(struct fwnode_reference_args *pcsspec,
-+							    void *data),
-+			void *data);
-+
-+/**
-+ * fwnode_pcs_del_provider - Removes a PCS provider
-+ * @pp: PCS provider returned by fwnode_pcs_add_provider()
-+ */
-+void fwnode_pcs_del_provider(struct fwnode_pcs_provider *pp);
-+
-+/**
-+ * devm_fwnode_pcs_add_provider - Registers a new PCS provider
-+ * @dev: Device of the PCS provider
-+ * @fwnode: Firmware node
-+ * @fwnode_xlate: xlate function to retrieve the PCS
-+ * @data: Context data
-+ *
-+ * Register and add a new PCS provider to the global providers list
-+ * for the firmware node. The relevant PCS from the PCS provider
-+ * is retrieved from the passed fwnode_xlate function. While at that, it
-+ * also associates the device with the PCS provider using devres.
-+ * On driver detach, release function is invoked on the devres data,
-+ * then, devres data is freed.
-+ *
-+ * Returns: A pointer to the registered PCS provider on success, or
-+ * an ERR_PTR() encoded error code on failure.
-+ */
-+struct fwnode_pcs_provider *
-+devm_fwnode_pcs_add_provider(struct device *dev, struct fwnode_handle *fwnode,
-+			     struct phylink_pcs *(*fwnode_xlate)(struct fwnode_reference_args *pcsspec,
-+								 void *data),
-+			     void *data);
-+
-+#endif /* __LINUX_PCS_PROVIDER_H */
-diff --git a/include/linux/pcs/pcs.h b/include/linux/pcs/pcs.h
-new file mode 100644
-index 000000000000..2c21472247ea
---- /dev/null
-+++ b/include/linux/pcs/pcs.h
-@@ -0,0 +1,76 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+#ifndef __LINUX_PCS_H
-+#define __LINUX_PCS_H
-+
-+#include <cerrno>
-+#include <linux/phylink.h>
-+
-+#if IS_ENABLED(CONFIG_FWNODE_PCS)
-+/**
-+ * fwnode_pcs_get - Retrieves a PCS from a firmware node
-+ * @fwnode: firmware node
-+ * @index: index fwnode PCS handle in firmware node
-+ *
-+ * Get a PCS from the firmware node at index.
-+ *
-+ * Returns: A pointer to the PCS on success, or ERR_PTR(-ENODEV) if
-+ * no registered provider supplies a PCS for the reference. Provider
-+ * translation errors are reported to the caller as -ENODEV. Errors
-+ * parsing the firmware reference are returned unchanged.
-+ */
-+struct phylink_pcs *fwnode_pcs_get(const struct fwnode_handle *fwnode,
-+				   unsigned int index);
-+
-+/**
-+ * fwnode_phylink_pcs_count - Count PCS entries described in firmware node
-+ * @fwnode: firmware node
-+ *
-+ * Helper function to count the number of PCS entries referenced by the
-+ * "pcs-handle" property in a firmware node.
-+ *
-+ * Note that this function counts all PCS references in the firmware node,
-+ * regardless of whether the corresponding PCS devices are already probed.
-+ *
-+ * Returns: number of PCS entries described in the firmware node,
-+ * or a negative errno on failure.
-+ */
-+int fwnode_phylink_pcs_count(struct fwnode_handle *fwnode);
-+
-+/**
-+ * fwnode_phylink_pcs_parse - Parse available PCS from firmware node
-+ * @fwnode: firmware node
-+ * @available_pcs: pointer to preallocated array of PCS
-+ * @num_pcs: maximum number of PCS entries to scan
-+ *
-+ * Helper function that parses PCS references from the "pcs-handle"
-+ * property of a firmware node and fills @available_pcs with PCS that are
-+ * currently available up to @num_pcs.
-+ *
-+ * References for which fwnode_pcs_get() returns -ENODEV are skipped.
-+ *
-+ * Returns: number of PCS stored in @available_pcs, or negative error code.
-+ */
-+int fwnode_phylink_pcs_parse(struct fwnode_handle *fwnode,
-+			     struct phylink_pcs **available_pcs,
-+			     unsigned int num_pcs);
-+#else
-+static inline struct phylink_pcs *fwnode_pcs_get(const struct fwnode_handle *fwnode,
-+						 unsigned int index)
-+{
-+	return ERR_PTR(-ENOENT);
-+}
-+
-+static inline int fwnode_phylink_pcs_count(struct fwnode_handle *fwnode)
-+{
-+	return -ENOENT;
-+}
-+
-+static inline int fwnode_phylink_pcs_parse(struct fwnode_handle *fwnode,
-+					   struct phylink_pcs **available_pcs,
-+					   unsigned int num_pcs)
-+{
-+	return -EOPNOTSUPP;
-+}
-+#endif
-+
-+#endif /* __LINUX_PCS_H */
-diff --git a/include/linux/phylink.h b/include/linux/phylink.h
-index 87bfd8775808..76edc05ed743 100644
---- a/include/linux/phylink.h
-+++ b/include/linux/phylink.h
-@@ -10,6 +10,7 @@
- struct device_node;
- struct ethtool_cmd;
- struct fwnode_handle;
-+struct fwnode_pcs_provider;
- struct net_device;
- struct phylink;
- struct phylink_pcs;
-@@ -517,6 +518,8 @@ struct phylink_pcs {
+ static int phylink_update_pcs(struct phylink *pl, bool rescan)
+ {
+ 	struct phylink_config *config = pl->config;
+@@ -2729,6 +2744,7 @@ static int phylink_update_pcs(struct phylink *pl, bool rescan)
+ 	unsigned int num_pcs, i;
+ 	bool removed = false;
+ 	bool added = false;
++	bool resolve;
+ 	int ret;
  
- 	/* private: */
- 	struct list_head list;
-+	struct fwnode_pcs_provider *provider;
-+	struct list_head provider_list;
+ 	lockdep_assert_held(&pl->pcs_list_mutex);
+@@ -2744,7 +2760,9 @@ static int phylink_update_pcs(struct phylink *pl, bool rescan)
+ 		return ret;
+ 	}
+ 
+-	if (rescan) {
++	/* An add notification can fill the PCS list before the initial update */
++	resolve = rescan || !list_empty(&pl->pcs_list);
++	if (resolve) {
+ 		rtnl_lock();
+ 		mutex_lock(&pl->phydev_mutex);
+ 		phydev = pl->phydev;
+@@ -2788,10 +2806,12 @@ static int phylink_update_pcs(struct phylink *pl, bool rescan)
+ 	}
+ 
+ 	mutex_unlock(&pl->state_mutex);
+-	if (rescan) {
++	if (resolve) {
+ 		if (phydev)
+ 			mutex_unlock(&phydev->lock);
+ 		mutex_unlock(&pl->phydev_mutex);
++		if (rescan && added && ret > 0)
++			phylink_sfp_retry_module(pl);
+ 		rtnl_unlock();
+ 	}
+ 
+@@ -2861,13 +2881,15 @@ static int pcs_provider_notify(struct notifier_block *self,
+ 	bool skip;
+ 	int ret;
+ 
+-	if (val != FWNODE_PCS_PROVIDER_DEL)
++	if (val != FWNODE_PCS_PROVIDER_ADD &&
++	    val != FWNODE_PCS_PROVIDER_DEL)
+ 		return NOTIFY_DONE;
+ 
+ 	mutex_lock(&pl->pcs_list_mutex);
+ 	mutex_lock(&pl->state_mutex);
+ 	skip = pl->pcs_state == PCS_STATE_DETACHING ||
+-		 !phylink_has_provider_pcs(pl, provider);
++	       (val == FWNODE_PCS_PROVIDER_DEL &&
++		!phylink_has_provider_pcs(pl, provider));
+ 	mutex_unlock(&pl->state_mutex);
+ 
+ 	if (skip) {
+@@ -2885,7 +2907,8 @@ static int pcs_provider_notify(struct notifier_block *self,
+ 		 * sure to remove any PCS provided by the provider that is getting
+ 		 * removed. Signal to user and forcefully remove them.
+ 		 */
+-		resolve = phylink_remove_provider_pcs(pl, provider);
++		if (val == FWNODE_PCS_PROVIDER_DEL)
++			resolve = phylink_remove_provider_pcs(pl, provider);
+ 	}
+ 	mutex_unlock(&pl->pcs_list_mutex);
+ 
+@@ -2898,6 +2921,7 @@ static int pcs_provider_notify(struct notifier_block *self,
+ static void phylink_pcs_finish_init(struct phylink *pl)
+ {
+ 	struct phy_device *phy;
++	bool pending;
+ 
+ 	/* SFP module callbacks can run once the upstream is registered */
+ 	if (pl->sfp_bus)
+@@ -2908,7 +2932,8 @@ static void phylink_pcs_finish_init(struct phylink *pl)
+ 		mutex_lock(&phy->lock);
+ 	mutex_lock(&pl->state_mutex);
+ 
+-	if (pl->pcs_state == PCS_STATE_INIT_PENDING)
++	pending = pl->pcs_state == PCS_STATE_INIT_PENDING;
++	if (pending)
+ 		phylink_update_capabilities(pl, &pl->link_config);
+ 	pl->pcs_state = PCS_STATE_DOWN;
+ 
+@@ -2916,8 +2941,11 @@ static void phylink_pcs_finish_init(struct phylink *pl)
+ 	if (phy)
+ 		mutex_unlock(&phy->lock);
+ 	mutex_unlock(&pl->phydev_mutex);
+-	if (pl->sfp_bus)
++	if (pl->sfp_bus) {
++		if (pending)
++			phylink_sfp_retry_module(pl);
+ 		rtnl_unlock();
++	}
+ }
+ 
+ static void phylink_detach_pcss(struct phylink *pl)
+@@ -4964,6 +4992,7 @@ static int phylink_sfp_module_insert(void *upstream,
+ {
+ 	const struct sfp_module_caps *caps;
+ 	struct phylink *pl = upstream;
++	bool defer = false;
+ 
+ 	ASSERT_RTNL();
+ 
+@@ -4973,11 +5002,30 @@ static int phylink_sfp_module_insert(void *upstream,
+ 	phylink_sfp_clear_capabilities(pl);
+ 	/* Start each module with a fresh advertisement. */
+ 	linkmode_zero(pl->user_disabled_advertising);
++
++	if (!bitmap_intersects(caps->interfaces, pl->supported_interfaces,
++			       PHY_INTERFACE_MODE_MAX)) {
++		bool needs_pcs;
++
++		needs_pcs = bitmap_intersects(caps->interfaces,
++					      pl->config->pcs_interfaces,
++					      PHY_INTERFACE_MODE_MAX);
++
++		/* A late PCS may provide the module's only usable interface. */
++		if (needs_pcs)
++			defer = list_count_nodes(&pl->pcs_list) <
++				pl->config->num_possible_pcs;
++	}
++
+ 	/* Keep interface selection available while waiting for PHY probing. */
+-	if (caps->may_have_phy)
++	if (!defer && caps->may_have_phy)
+ 		phy_interface_copy(pl->sfp_interfaces, caps->interfaces);
++
+ 	mutex_unlock(&pl->state_mutex);
+ 
++	if (defer)
++		return -EAGAIN;
++
+ 	pl->sfp_may_have_phy = caps->may_have_phy;
+ 	pl->sfp_port = caps->port;
+ 
+diff --git a/include/linux/pcs/pcs-provider.h b/include/linux/pcs/pcs-provider.h
+index 368c8bb1fd1a..78849209b1d1 100644
+--- a/include/linux/pcs/pcs-provider.h
++++ b/include/linux/pcs/pcs-provider.h
+@@ -35,6 +35,8 @@ struct phylink_pcs *fwnode_pcs_simple_xlate(struct fwnode_reference_args *pcsspe
+  * A PCS object belongs to one provider and must remain valid until that
+  * provider is removed.
+  *
++ * Call without holding RTNL.
++ *
+  * Returns: A pointer to the registered PCS provider on success, or
+  * an ERR_PTR() encoded error code on failure.
+  */
+@@ -76,6 +78,8 @@ void fwnode_pcs_del_provider(struct fwnode_pcs_provider *pp);
+  * the PCS hardware inaccessible, use fwnode_pcs_add_provider() and call
+  * fwnode_pcs_del_provider() before shutting down the hardware.
+  *
++ * Call without holding RTNL.
++ *
+  * Returns: A pointer to the registered PCS provider on success, or
+  * an ERR_PTR() encoded error code on failure.
+  */
+diff --git a/include/linux/pcs/pcs.h b/include/linux/pcs/pcs.h
+index 67664b747842..ab327fbece07 100644
+--- a/include/linux/pcs/pcs.h
++++ b/include/linux/pcs/pcs.h
+@@ -6,6 +6,7 @@
+ #include <linux/phylink.h>
+ 
+ enum fwnode_pcs_notify_event {
++	FWNODE_PCS_PROVIDER_ADD,
+ 	FWNODE_PCS_PROVIDER_DEL,
  };
  
- /**
 
 -- 
 2.55.0
