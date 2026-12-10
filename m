@@ -2,58 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68B90606A6AD
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 711E9606A33F
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 10:14:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0w1KEp4k;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lLgKddO4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lN/Wmwxt;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=v+jkum0C
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=IpkJ26INIkcQc2WsaM1eVfd0DC4GYp4x5ATJYhMGQ0M=; b=0w1KEp4kUZZdEy
-	If8Hpvx2OSNAoghhsIAAzM37HvGgGNY5jM//T6J4Vx3upPluUlIJwKuI8VQV5nO8gcbzyx5HYFkV1
-	K2GhvwMR7X/CNGsWvaLQByqZXr5vW++/uUbbypzZ3BnoviqUFfrWsmkq2iq0XRSe7/TaQ2QzG3EhF
-	PpAVOsjc/ZaDKLwQDv7IONUPjW5MTiD9Lozq51BMXXcBtAGdQeDwtRA1ZTvY+SV9q48TuUOX17uBh
-	9MpXT2ziKCd8piW49jjx7QiuQ6OFN7UkIIYuH42Vg9VYZMwTotX58MxECTaa6/XFOFYVV3YVl7QlO
-	dxRFMw3axQG6jVx0w2Ag==;
+	List-Owner; bh=xHsAjIUfdTWmb7fVertERcBFTSCSwZfc7p9XIW7YTog=; b=lN/Wmwxtg7ymL/
+	zt27vCVSgg8uOS3/PxONQP4Fz+vpDQKYW/8JuHqFbYC9rn3sxYjcEueyvVlZD8WtTLoR3h8D9wjy3
+	ZtFE2jbN9ooc8VuJeVDConvfPLi3UCw047IzUkf472xWsFv4OTMGwuvKpVB/+9h9iTNtSLpZDRnAn
+	BKVBUMIBf3yOy/GT5sXv8Lnf8Mg24WecGoCyOnnvBwaUMvZ9UkgrEro+ZnnhphaXfbpJc23utb5Yy
+	BYmm9yNaE0B9PXrDDfrkMiaQLeerk4TILHTKyof5aL4xXXYRQyIjMusTW5VtuaFUyXQckKidaG3Xo
+	VoDBGgMhpIQowwidxUdg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbbA4-0000000EWqx-0jml;
+	id 1xbbA4-0000000EWqg-0FZw;
 	Thu, 10 Dec 2026 10:14:04 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbbA1-0000000EWns-2HeK
+	id 1xbb9z-0000000EWn8-0ybK
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 10:14:02 +0000
+	Thu, 10 Dec 2026 10:14:00 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id D3CE81A1A04;
-	Thu, 10 Dec 2026 10:13:58 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 272FB4E4194F;
+	Thu, 10 Dec 2026 10:13:56 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id A8662604ED;
-	Thu, 10 Dec 2026 10:13:58 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F0C8111ED2720;
-	Thu, 10 Dec 2026 11:13:54 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id F09B1604ED;
+	Thu, 10 Dec 2026 10:13:55 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DD05D11ED2737;
+	Thu, 10 Dec 2026 11:13:51 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796897637; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796897634; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=IpkJ26INIkcQc2WsaM1eVfd0DC4GYp4x5ATJYhMGQ0M=;
-	b=lLgKddO4JCpLPWcCpTOdmRcbPI9Sjdb4wCnvVm55+QZMqbdVUmuGk2HDDKXxHP3vjzcFaS
-	Pu84q+UW0MGTU81zxjZL4GexPBo2UoBLDr4etcaKQuQWaWG/FWw77Lovu1jz770HSJYboa
-	ZIgrXatBLEAIeOFyWEvA+Ropecqv1K9M9FEwv2MT/ESHHnn4AqxRZ1lND1c9Ds1Nu2dyJ2
-	9axjInK9UiYXjroInCNg/gdMK0aSPN9k7G+P4wGS6g+nS23i1LTIFdBnuJtsnJtNDXQ/js
-	LibxFPqI4PAhRtm5OhlLLhQaGS4PO1gD1GkKH3kDbSrphAW17REc2nZctZHf3A==
+	bh=xHsAjIUfdTWmb7fVertERcBFTSCSwZfc7p9XIW7YTog=;
+	b=v+jkum0CqQOR9Cj0BkR2zjl253syhUEQDY95O7jqANfqGdWbaxoylMSe+0Q2/P6jDVDiKn
+	tTDC2D0b8Tw9lsmO66m1bcptSiiYE9H6565ljkFXoDZfDAp7TcoqIErRhA8H2UZqQwWX9n
+	iFEyHjq7x7VZuYXAkURwwUi6R0LMaD7vmF1tX37UR+9AcGVlMgpGTdmZgOyKrXuyWmusi3
+	7HRawZwy6OyYjfPXJsUJPtt88I28ojvsCwrJcyXt7Rs7bFw5H8FERTHcFUqK+rtMDYVCLa
+	7r/Tsd86xkLqWbTfKU0qPnfdtGl55YRapP4aJ5AqujuLw0InQR0fHsGTizVIRQ==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-Date: Thu, 10 Dec 2026 11:13:41 +0100
-Subject: [PATCH v4 2/2] arm64: dts: nuvoton: ma35d1: Drop HXT clock output
- name
+Date: Thu, 10 Dec 2026 11:13:40 +0100
+Subject: [PATCH v4 1/2] arm64: dts: nuvoton: ma35d1: Add LXT crystal and
+ clock-names
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-perso-ma35d1-upstream-dts-v4-2-67e778368c77@bootlin.com>
+Message-Id: <20261210-perso-ma35d1-upstream-dts-v4-1-67e778368c77@bootlin.com>
 References: <20261210-perso-ma35d1-upstream-dts-v4-0-67e778368c77@bootlin.com>
 In-Reply-To: <20261210-perso-ma35d1-upstream-dts-v4-0-67e778368c77@bootlin.com>
 To: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
@@ -67,12 +67,12 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
  Steam Lin <STLin2@winbond.com>, linux-arm-kernel@lists.infradead.org, 
  openbmc@lists.ozlabs.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
- Miquel Raynal <miquel.raynal@bootlin.com>
+ Miquel Raynal <miquel.raynal@bootlin.com>, stable@vger.kernel.org
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_021401_728617_49133560 
-X-CRM114-Status: GOOD (  11.44  )
+X-CRM114-CacheID: sfid-20261210_021359_414457_783C008E 
+X-CRM114-Status: GOOD (  10.51  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -92,49 +92,69 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The clock-output-names property is not useful since there is only one
-output clock, and the naming of that clock would already be clock-hxt
-after the node name if we were not providing that property (so very
-similar). Just drop it.
+The clock controller takes its two crystal oscillator inputs from the
+board: HXT and LXT. The LXT crystal is not described at all: add the
+fixed clock node for it and reference both inputs from the clock
+controller node, with their respective clock-names.
 
-Clean this name so that both HXT and LXT are defined in a similar
-fashion (since from a description point of view they are identical).
-
-Another solution could have been to rename it "hxt", which would have
-been more aligned with the other clock names. Sashiko complained that
-this could break DT compatibility with an -EEXIST error because of
-the colliding names.
-
+Fixes: b69af0984732 ("arm64: dts: nuvoton: Add initial ma35d1 device tree")
+Cc: stable@vger.kernel.org
 Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 ---
- arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts | 1 -
- arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts | 1 -
- 2 files changed, 2 deletions(-)
+---
+ arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts | 6 ++++++
+ arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts | 6 ++++++
+ arch/arm64/boot/dts/nuvoton/ma35d1.dtsi         | 3 ++-
+ 3 files changed, 14 insertions(+), 1 deletion(-)
 
 diff --git a/arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts b/arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts
-index 3838bdfdab83..7752e85734ac 100644
+index 78534d613486..3838bdfdab83 100644
 --- a/arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts
 +++ b/arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts
-@@ -35,7 +35,6 @@ clk_hxt: clock-hxt {
- 		compatible = "fixed-clock";
- 		#clock-cells = <0>;
+@@ -37,6 +37,12 @@ clk_hxt: clock-hxt {
  		clock-frequency = <24000000>;
--		clock-output-names = "clk_hxt";
+ 		clock-output-names = "clk_hxt";
  	};
++
++	clk_lxt: clock-lxt {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <32768>;
++	};
+ };
  
- 	clk_lxt: clock-lxt {
+ &clk {
 diff --git a/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts b/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts
-index ae9360f5449f..5c65f1fe5da9 100644
+index a029b660e8dc..ae9360f5449f 100644
 --- a/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts
 +++ b/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts
-@@ -35,7 +35,6 @@ clk_hxt: clock-hxt {
- 		compatible = "fixed-clock";
- 		#clock-cells = <0>;
+@@ -37,6 +37,12 @@ clk_hxt: clock-hxt {
  		clock-frequency = <24000000>;
--		clock-output-names = "clk_hxt";
+ 		clock-output-names = "clk_hxt";
  	};
++
++	clk_lxt: clock-lxt {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <32768>;
++	};
+ };
  
- 	clk_lxt: clock-lxt {
+ &clk {
+diff --git a/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi b/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
+index 9eec44128d28..28607b4535fd 100644
+--- a/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
++++ b/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
+@@ -92,7 +92,8 @@ clk: clock-controller@40460200 {
+ 			compatible = "nuvoton,ma35d1-clk";
+ 			reg = <0x00000000 0x40460200 0x0 0x100>;
+ 			#clock-cells = <1>;
+-			clocks = <&clk_hxt>;
++			clocks = <&clk_hxt>, <&clk_lxt>;
++			clock-names = "hxt", "lxt";
+ 		};
+ 
+ 		pinctrl: pinctrl@40040000 {
 
 -- 
 2.56.0
