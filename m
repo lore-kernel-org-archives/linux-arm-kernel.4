@@ -2,152 +2,146 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE3A606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:19:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A4C606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:20:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oHc066pf;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kipAgENa;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BNZ/i+Gu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vFH185LO;
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=QcgpnprE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=8o+xgCTbFJQeygMix3nWDdKi/9C3GksgbgWTAHTI2KA=; b=oHc066pfKlPqQc
-	Cuh4q6Q5k/J417T/evoCuOX4TCRiEgM6/jWhHsuc/4VHVYYRF25kKNXtRLS9L5q1zYOrePxUYXFfK
-	0X/p01ysPCs7LKk3m1SlEnL6gYdZNto9lQdhW34LHm4zbXpwUbHXkyGsy5YI6qvISOPILnoAl475Y
-	z7G+K5f9u9+sLm5i17umzvg9cjmfcemS7a5wH36iYV7PY/euT6/5UzTNvL68zYo6dcrYZttA95Qze
-	rDWEqX3IYRPVV2M66uYfGLO6V8trdgDijzmfi3OU5APT9yPWKk3hDv6oPVrryBlb3132W+ug97oXe
-	qh0DXt+x+68joRUMjtOQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	References:Cc:To:From:Subject:Message-Id:Date:Content-Type:
+	Content-Transfer-Encoding:Reply-To:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=sFXlNTrA4k+gVf737dMi1XrYz4Yxi1aU+4WZO1djB2I=; b=vFH185LOHDreUI8MJ1ZFXs5+Vs
+	ckb0uXxC5ThUC4/8w5uYtVcV4xLQjwAvQXBCaG2YY4hAIk5IeqTlFHQo1L6KpDE+G9ITnSt9Ddb28
+	QFVVf+OWSkBZsMZhBJYH5hcJXRfYRs8SC/4bG3XMAKYLrNn95jp2UcfoAb25I1eUragqp28DME2UW
+	PgfIz2u5TB+BxhpnoFWDOImCTRi+9hXTPYeE1sPHFtZ5fAcWNbU7KjcevWoQTomvWFOa//F3pKVMM
+	CSkJrQWx0moa8GbIjYGtmpyctXZ190/jgbE8B2Eoo3f3ITHfa/cFk+VO+KU8uinrMMFgKUfiJ5AYe
+	lfDrZ3VA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbd7Z-0000000Exc5-3XON;
-	Thu, 10 Dec 2026 12:19:37 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xbd8M-0000000ExoF-2f1x;
+	Thu, 10 Dec 2026 12:20:26 +0000
+Received: from mail-ukwestazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c206::1] helo=CWXP265CU008.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbd7X-0000000Exb4-1nVO
+	id 1xbd8J-0000000ExnV-3tpz
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 12:19:36 +0000
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA8YHXi513247
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 12:19:33 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	8o+xgCTbFJQeygMix3nWDdKi/9C3GksgbgWTAHTI2KA=; b=kipAgENaISJLSI5Z
-	vxHyuuwLegpMeWPTz1CDY4hSLInP129f7py0HXtpe2W+O84dPcsxl5ehqlDLVzKZ
-	kcPFvNkgEP1cnOr6zLB+vum/B1WsaMW63VacbMHzUb4IZfKFFPRPgM0Lg5aI5Kck
-	kAL1Zk6pQf5r2vWpu8rJ0nSauBQZcA8xt8kftj5hWnnhfNqv3DwH+3pfIWkezMHS
-	BaUPKbAsosAwLgl4d4RR6g/Le9bvjtaEwT2ESY6FKWbwkbR/hV5Re6iUzkWqio4t
-	QnsC7birU4zwBkN+l2kl7QKu2E/45jvA/gPh1t1a7B9QBxn2wg+rg5/96Byxy6vc
-	vIQO3w==
-Received: from mail-ua1-f69.google.com (mail-ua1-f69.google.com [209.85.222.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfc0k3ptf-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 12:19:33 +0000 (GMT)
-Received: by mail-ua1-f69.google.com with SMTP id a1e0cc1a2514c-9906ce36960so22691241.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 04:19:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796905173; x=1797509973; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8o+xgCTbFJQeygMix3nWDdKi/9C3GksgbgWTAHTI2KA=;
-        b=BNZ/i+GufIfqCNXEHPIHgrokaJ81CH9b/rVhYb1WCdwT41zuEu5tRoqgIYHtKIrOXZ
-         SlupQpDFF4WUJQgPsI+4mOmWe0lw8KwwZEY0ErDe8egHjGM+ciVBNybdr9r70T0plrOC
-         4D2tRvQBgP+tEWFGjk746+lRg23OxmcrLg0ZqH6oJdccDbKIj/0JNGGzMWKNt75NwtMJ
-         6KxxrQHzklMOg4MDaFtYmUOVI4NPcKJMdt0V8lJGr4BuNG2Fk+J5HvQttlVHAh+kcITJ
-         1wN5eXnNip6/pY1ZlaZCfctuSbqwGYnG8U1G+dvPPT+iwpLB6s8Ie8xCZ9Cvx7AIUeLk
-         gWHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796905173; x=1797509973;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8o+xgCTbFJQeygMix3nWDdKi/9C3GksgbgWTAHTI2KA=;
-        b=V0WzJRMv66gctu9s/stkjHWPdXTHtFkDsJsuC32kuT5gfZTRAvXFjvKpDfKGQC7cBU
-         b6JfUuVyS3L7A2naft2hsaMR3jxT/inm2/1H3YdAWXA2AZP64LSpdTZ8RtHqhckJ0b0U
-         qFT9FuX2hCkQN010tgeht3y36hEOdkoYJJizYovHDmxu/w74j8aqxt0QD1Wun9mIEAYE
-         L3Xo11BFcJr7RDr9BrsqrlFL33lOY2bgs8bO50rHcliVbvKCMdSnyQRWI3CcukC+DeuN
-         p+WFsZc2SXoYnyIKvDt9eitZ7DC//c5UBlMLBgXIKVNP3x388R5txFUfNDi2mYcVJSSj
-         uayw==
-X-Forwarded-Encrypted: i=1; AL+hErHBoN5U23ZXsRVHFy1a4DxTHXZtOJyMo7HvQFdhFct/aMLZGH2ug7dBTOw7KUR3l6QdJzOKkNHi7U9ZclCNtFoA@lists.infradead.org
-X-Gm-Message-State: AB4q+uGAMJv5NDnLhxY2Y657g9OqDeOHQSKDjG6YEhrX428WxtNm6X5l
-	Xx5CZjuqrlesoe6fs3V/i+FlnEFqNo7QcLbGLLexxyX4ltN0nzMt4CieH4kwauQg0v3b0KSSRGS
-	M7IHwrGLpRdrWneV29QVTViyCirqvke+UfBVWMTU8kwWnrWnY6J4PrDeLZOEkUOj4/4vB+a93hE
-	l/2A==
-X-Gm-Gg: AZFdTZdSquag1wKucIXU/hgxfZB2S2Tb+A5iRsK/12njnQgsVDAmcVHURwUyblZwOif
-	DQdbT8XnY81Zz+SrYXqKMbzFrLtQEc9ArbtCX00Plu0f2XtdWvXe8CxvwAUOZjdVqGhe31ITnQj
-	hjSKEBUS7Z1KuS+4XqWudldic2VkQ0NHNneM1QHocatAAsLRYvG0lOqePViZxJckYH7eQIY+s5I
-	WO88gAr0krOVaf3vuzOPhDK2R5oTXTguE81N2oGL26g3XhrMnB4N14LIfr0H2/Idy9KX3MfO6Tq
-	1pCInKAtncPRepJ/xqAbJ1k64XzZ9reaUGq14aA0vOPvlBvIu3LgCFhGHTsVdX4qxTAHjih4LfG
-	PHorSdtUd0ec6jVBYOmcyFMcqVw8QxdANtxFvWF8+conGMbeqtRR4kvAWApJ4T6MU6N/K9fg=
-X-Received: by 2002:a05:6102:6fc3:b0:7db:13e5:bac5 with SMTP id ada2fe7eead31-7db5018cae9mr3042955137.3.1796905172996;
-        Thu, 10 Dec 2026 04:19:32 -0800 (PST)
-X-Received: by 2002:a05:6102:6fc3:b0:7db:13e5:bac5 with SMTP id ada2fe7eead31-7db5018cae9mr3042936137.3.1796905172537;
-        Thu, 10 Dec 2026 04:19:32 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bc70e0sm183145466b.22.2026.12.10.04.19.30
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 04:19:31 -0800 (PST)
-Message-ID: <00a3e05d-eefd-4fda-89b6-36b6148fff5e@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 13:19:29 +0100
+	Thu, 10 Dec 2026 12:20:25 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=HlIey79GoJK6u/K/2mBZmnltZgJRCTVJWoo2AglKF9hNwivlL8wHsTpsQINpbL9DQsRPSdBArlT76huZNx8wB66ekQ75Hfc+OJ0GUwLYdkkFSvHIfHbrS0TZB+CzfGKhlUokbNFDOrI8aVlnxpoiEyHb4lWN/UktDmlahRm8bZuxRMepiVNWyf27yaJLeqaeIlwb8jxBGJ52Br5HZV+L6rmbjw47iBeDd+0D/5JqxdGFPzKIFRGX9Xa52+SIampXk+TJG0tRwATjREBmx7D9M6U1Fi9eQ1aQMQwtbDmz/gu4XZCTLuaXuqxTLEOP4eC6YmxBV9rALnROtojXsCMJQg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=sFXlNTrA4k+gVf737dMi1XrYz4Yxi1aU+4WZO1djB2I=;
+ b=PVVxRvxvTy5SCNNpGt3NCLcvqK1VrCyPkKg8JBebCHXCzS5FK0UPrhjacbT/NPa/PO0JkeZwNVIhhAoRQitKhKkxS3NFK5VafRb3OPcLheqgIgwpZTjo4Vif5Mm1vIO3GV9dILavgFJXXF4jTHQMNAu9Wj1+BJ+/t1cX+TWDrhwbQK7bZBRaqh6TRZCv1YBtwkHjAm7vMt75rEYVHTrjuHzqhU73O1vMVinGImoN09h2fzynVKOrQi93kD//ampJRVtAm7etyg49Rz3u/kbFPueANpH5l+7Ifolob8Kl6ssNPDXEzMccgfzKYtTSStHy8mdnzvszeWBx5WVpvrHk3Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=sFXlNTrA4k+gVf737dMi1XrYz4Yxi1aU+4WZO1djB2I=;
+ b=QcgpnprEm0SJR+raEuHDlI4l7FJ02zl+QV7V5GjS6vyy+4WybCg0hm+1Xp/gr3Ey/xbDnselnJjlDgZ7fdEiKs1T+u0K05ijlSiZAuGOSofC9qpJovGEOYWGWIngf1lZYje5ZIqzvikw0q/vn7V6lJj4S5Emm+4OVmcB99eDTXY=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by LO2P265MB5806.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:271::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Thu, 10 Dec
+ 2026 12:20:11 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0709.009; Thu, 10 Dec 2026
+ 12:20:11 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 10 Dec 2026 12:20:10 +0000
+Message-Id: <DNH1QHQ00UKC.1O0I3H55CY059@garyguo.net>
+Subject: Re: [PATCH v1] rust: core_builtins: Implement __aeabi_uldivmod()
+ for arm
+From: "Gary Guo" <gary@garyguo.net>
+To: "FUJITA Tomonori" <tomo@flapping.org>, <ojeda@kernel.org>
+Cc: <a.hindborg@kernel.org>, <acourbot@nvidia.com>, <aliceryhl@google.com>,
+ <ardb@kernel.org>, <arnd@arndb.de>, <bjorn3_gh@protonmail.com>,
+ <boqun@kernel.org>, <chrisi.schrefl@gmail.com>, <dakr@kernel.org>,
+ <daniel.almeida@collabora.com>, <gary@garyguo.net>, <guptarud@gmail.com>,
+ <linux-arm-kernel@lists.infradead.org>, <linux@armlinux.org.uk>,
+ <lossin@kernel.org>, <tamird@kernel.org>, <tmgross@umich.edu>,
+ <work@onurozkan.dev>, <rust-for-linux@vger.kernel.org>, "FUJITA Tomonori"
+ <fujita.tomonori@gmail.com>
+X-Mailer: aerc 0.22.0
+References: <20261210115726.68522-1-tomo@flapping.org>
+In-Reply-To: <20261210115726.68522-1-tomo@flapping.org>
+X-ClientProxiedBy: LO4P123CA0539.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:319::10) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 06/14] thunderbolt: Consolidate domain and NHI teardown
- into tb_nhi_remove()
-To: Chunfeng Yun <chunfeng.yun@mediatek.com>,
-        Mika Westerberg <westeri@kernel.org>
-Cc: Andreas Noever <andreas.noever@gmail.com>, Sven Peter <sven@kernel.org>,
-        Yehezkel Bernat <YehezkelShB@gmail.com>,
-        Matthias Brugger <matthias.bgg@gmail.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-        linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org,
-        linux-mediatek@lists.infradead.org
-References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
- <20261205083342.4009278-7-chunfeng.yun@mediatek.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261205083342.4009278-7-chunfeng.yun@mediatek.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: ppB1aP84tldZVQXp5WU9ewgDIHHMi6rr
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0OCBTYWx0ZWRfXyuS4iv4cXZW9
- A6lLu2B0J307JX71fn8rpTufsWD7wkKpTxHAUD4OYtIOsIqzDrrG4FIGR4QQMOLk/XLcivfo4Io
- OoTx+pW/3IYx5eucwv/dxZx7km4dsvQ=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0OCBTYWx0ZWRfXyT38L6Yyi4zf
- kP5DK94/9irJQMMzvF2B8fRxaq4l9dS2yQPCwTOxv5du9ZwFOpzxEQpjXOkQdNg7urQY1lV++M4
- zHFzjVd5KsZJhNiyIOlmDCSbqfffJbpRwwTFnieJDXEFdleTsEJSBNgqmRBfrnJYvzZrbgfw7LL
- Qbk1oXLOPjRLLKXMrYQzXTZXBdn6dGhib0B5FIqkKkjTBZ25Fh/YryCfGl3DuC9zNMPJkXp1MbF
- 7LtN6Rvp4Vc8he5o3VJECVBhum3E8oLOGnhFhDl3Tz3PBecEpPS7XexzYWEru+E/YG0QClWaQl0
- j7OXgvSAGigrR5jiiCIYKuDkKQRDDM39bC7lhP5kqBMAIH/Tl/dWfIkmCjlCQQ/ygHZn6/c7Ndb
- iHor72QQKnmIXrFTikM3nWRHV3JZwUSWwR+wmVOpftr6G8HCT8gnLkBELpz6A79bzOGJNq8yK2Z
- 0NTWxpLE84N8cEGoYwA==
-X-Proofpoint-ORIG-GUID: ppB1aP84tldZVQXp5WU9ewgDIHHMi6rr
-X-Authority-Analysis: v=2.4 cv=LaOpeTfi c=1 sm=1 tr=0 ts=6b1a98d5 cx=c_pps
- a=UbhLPJ621ZpgOD2l3yZY1w==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=mpaa-ttXAAAA:8 a=z8MidYAX7OwNVtnhFbUA:9 a=QEXdDO2ut3YA:10
- a=TOPH6uDL9cOC6tEoww4z:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 phishscore=0 clxscore=1015 malwarescore=0 bulkscore=0
- suspectscore=0 adultscore=0 spamscore=0 priorityscore=1501 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100048
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO2P265MB5806:EE_
+X-MS-Office365-Filtering-Correlation-Id: 75075c62-8f84-4c80-576c-08df56b7efd2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|23010399003|10070799003|1800799024|376014|366016|261102123227099003|261102130727099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261028144727099003|261026140227099003|261026121527099003|261021135927099003|56012099006|10067099003|22082099003|18002099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: Md8eg3xRum8fq/kDx90nrFQU5ECtmQQcS6H9tutQUXwtRr0zerjGgFE+QBWiTqor0H3AqF0Jd3IooPigrkqEqAMsllJV0QiJjfcrEOpHjXaF8NWcqvN0GDqfT5mjoVfdLJLs8q+C6W6LTWGlpMacKUDevV3klCuBh6cX2vLKhAdI/gb6/k2rQk+BH/HF9++2yWuib3AdXLgTh5YpchjphUVqkJvimNy0+ayZPY5QOgTqE7gFQiTgR7GqIIiVdKQ3bY8SjVINwtCiEAMalPjxqQmZojNyE9ahphTo/ILX7ao73j5nt/QtGxUpR0XU89In7dCkkA9DqA0iC2H5GJtB8NjBQUPHpM4J6oAJ18p1elZ82LI7n8fUEgNUmZh6D9z0iKVsoDUJON7SZ2wDJvDCig2g+f/YVfmOXx2EWmKwlorKYXKbihIcSPX7eSzipCJNWDSVHAccRnWVS5ApYoEN3GmIE9KTBeqi5GkI/je8QZdSXq1WN9wT1ggFaE74UHnBsZCALqSo3QSHWoqsbhafS4sAEqWcRwvrJRgqO0DacfG1eIs5D9LnOtKwWLCj9nAJC/xyg0QwPWEfk4MaoxfNXxrL1TPTx5VWjoPdPdXeK8ucWInFr2rG4jn/r9LtuZ235uIZP/0f74UoeJn159PEEjYUma4RPlAKbw0ZrWFkc+4=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(10070799003)(1800799024)(376014)(366016)(261102123227099003)(261102130727099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021135927099003)(56012099006)(10067099003)(22082099003)(18002099003)(261009223027099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RTRJdDd6SlBRaVZzRzRFWGF5Q241YmUxZkc0NnlXbFVVQ1A1OU1YVUNOeTFI?=
+ =?utf-8?B?dC9iOXJkc3pCeUZtbXlBUFlkS1owTFdqdzFYOXl0K0JqbUNSRnJsdUs1bEtO?=
+ =?utf-8?B?WGNOeXA3SHlyeHExR0orZHQvdVZGb2JaaitoTERoTEs3RXA1aFlxN1pWUkVq?=
+ =?utf-8?B?bWVIdHh4UkZ3UG8wS3FuVUNxY2xFUG03MzNuQ1l0VHd4bWdWNit6cWZzS1FH?=
+ =?utf-8?B?T1VsbW9CSllTVGU2WnNSTG5Pb0kzbGszYjJtcVljOEpkU0tMWlp2Q29EZ2Zt?=
+ =?utf-8?B?Y1ROY0d0NStFTFc1dVduL2sxcXIraEljdkYyNUFNTXdLdHBxZ2RJcWIwOExK?=
+ =?utf-8?B?dG8yQ01hZVBiNCt0bU1zbm95RlFNbkdIU0x2TzZwK1VITkl0bFlFWSt4eWNN?=
+ =?utf-8?B?Smw1WUUzMXNoN3pUY0o3dXVsazBzL28wcE5veFdvUFdTYWNLM25CcmVZeCtO?=
+ =?utf-8?B?L1VJNDFEeUZNY2Q2aEt3WGdRQ2VaU3BDSkpoZ3NhZUNERnQ2NE1EbVBha0xw?=
+ =?utf-8?B?clZNYVVuWVB1YWNabDZkdllUUUt1aDZ2c0I1ejhjdDZUZXg3VkhRTVZYSWhU?=
+ =?utf-8?B?SWl1MlhVU1lRbGNncGRZc2xrbUZtM1h4QmFpOEQzcDBGb3NuQVFhandkVS95?=
+ =?utf-8?B?Zm55Q0hpN1drNDZrTVVUc0VCNzRxbDhFNjFSVEdNcllMZWE3UVhJY3I1UGJ0?=
+ =?utf-8?B?eHlzZnM0SytqQUJXVHZQUWtwdG1SN0VMTVdyYmFwRGZ1YWYwZjJacHlBZ3lt?=
+ =?utf-8?B?ZlZLaENXOVhjaGRVWmJOUzNoM05yd21qWGN4dWNkT2lnZWFGTlVkVnlNdVlx?=
+ =?utf-8?B?Q3Rza3F6OFVLTExobTNuS1ROeHh2ZG9WTHJIeGJMdm9STE0rdnM2VWZjdGR5?=
+ =?utf-8?B?dEpyMUFCZG5tS1d4dHdvc0dWNnhwMVZndkJWZHlmRmNJd1FZa2NyWXVxUVFa?=
+ =?utf-8?B?c3p5L3h3NXdMenNEZmxMcjF6NWlIcFZodHBEVFFKVUN1bVJkdW1rbldpZEha?=
+ =?utf-8?B?bFR6by9GY1h3MCtLblBOY1NiL1Z1OUdNNnk2cWY1aEZKejRaK3lJUnFiR3J4?=
+ =?utf-8?B?N1JrTVd1ck9MODAzeTZ3aWFIa0dnYlk4TEtucEFTQm03QkhzWmNoSzgvRURr?=
+ =?utf-8?B?TllTY09kcnRZNUdPTTBNeXBnaDlvVzBBblpVekxZblF2VWNTMUQ4YjhtQllq?=
+ =?utf-8?B?YVV5d0xGUmtTY000NWMvRzhIYUl3RUttckllTGhpNGRxSVlVT1RPTFFGMHlW?=
+ =?utf-8?B?b21qK204YTAzQm5vR3loalIyKzNDbG40U1RsVjdNR0hITmxpcTNkM0JuU1dz?=
+ =?utf-8?B?ZE1Eb1UrMkhERkFvV2dnbEdNSnFJa1ZwSWFpY2RrcjFseFVTT21rRktNM3I2?=
+ =?utf-8?B?RzU0Q3gvQmczM0RNRFJKWm5FVnVCTXFGcE5jdkdlQjMxZHpqeGxuaW9LN3Vq?=
+ =?utf-8?B?Mm1jK1JWdEMwYmV2VHlwOG0zWmE3YWkyUjFxNTdnZm40N2hqS2tTR3JuVVRQ?=
+ =?utf-8?B?SGtGTlpqcmFpdWhVb3VXR0RGSnhVeEtvOEtWVVNIMHEvN2NZbGo4V2ZpMmZr?=
+ =?utf-8?B?WGozL3dPY0tzaURxYUlCWCtmQUpKRyt4cWdQVTd2NWNaMDRwTkpSWUpoaGpw?=
+ =?utf-8?B?TjNkMWl6REw3azE3c0pIWGJreWVuNmR2RHRJZXNIcy91NHJrenhaclFabmFr?=
+ =?utf-8?B?Y282QUZXNWpJRmhqRkpDT0phUmtycWtBdk5JZnMra2laMURWcVMvb2hvYmNR?=
+ =?utf-8?B?bTlFbVBMVnMzckszRG5lWG85alg3ME5Td1lSYzUyT3Q2R2JqNEJXU3lPamp0?=
+ =?utf-8?B?SUtxdmdtS0dwc2g3cTd4T0daRjBtQjRxZVA5YnBiUEQwaUdxOXZTZmd0dXp5?=
+ =?utf-8?B?NzZCZE9WR3dSVmdyZk1BSkpHQTBXUHV4U0tVS05UNHVPYm0zWEtDZUVybXRX?=
+ =?utf-8?B?ajNiMHpWcDg3c0hBMHNMS04vWVVQbGgxbXN6KzNPOVBnaTI4Nm4vYU9vWmk0?=
+ =?utf-8?B?K0lVS01JQVRGTmZOOEdoT09ZVDlWaUVpYy9OQmVqWXRHQUZPMVBEQlVwWGl1?=
+ =?utf-8?B?RFhDZThUdmNVYWN1ZjZJWENtYkFTNXlzcjMxSmJwYlArSkIrVVZuaStTNlE2?=
+ =?utf-8?B?bVc5STNLR1pKQjZMZlo4ekc0OTVYSldJWVhiUkl1aWpPTmhYc2gzdHNhaW5a?=
+ =?utf-8?B?N2FCK3ZsbTljQ2lvdllDeXhXaFhBV2lrS2wyUVE0amxxRytDcDRtcC9YQ3U5?=
+ =?utf-8?B?aDJ3SjhaUnJIUmJZS3RzS3oxWUZHSHczOHZMWUdZVUVKbVFNNzdoL3ZNQWcy?=
+ =?utf-8?B?M2t2RllyTVZwVmhNN0Z4MXdCZ1JUYmErb1NJU2lUZmphVVhFaFVlUT09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: 75075c62-8f84-4c80-576c-08df56b7efd2
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 12:20:11.4001
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: PXfQZYn7wv1u62pzA3zvgn6OS0+csB/YFKhboVRNk2qx4/Gy2jP1eTy1cdtT0gCnwYmcx6OYurlUlLxe1YpNVQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO2P265MB5806
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_041935_590180_F107B3FE 
-X-CRM114-Status: GOOD (  17.27  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261210_042024_138806_F1293F2B 
+X-CRM114-Status: GOOD (  34.15  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -158,68 +152,172 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/5/26 9:33 AM, Chunfeng Yun wrote:
-> Currently, the remove and shutdown paths in pci.c manually do several
-> core teardown steps which breaks abstraction symmetry with tb_nhi_probe()
-> and exposes internal teardown primitives (tb_domain_remove, nhi_shutdown)
-> across file and module boundaries.
-> 
-> Consolidate this teardown sequence into a symmetric tb_nhi_remove()
-> helper in nhi.c, and make nhi_shutdown() static to nhi.c. Backend bus
-> drivers (PCI and platform) only need to handle their bus-specific power
-> management before calling tb_nhi_remove().
-> 
-> Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
+On Thu Dec 10, 2026 at 11:57 AM GMT, FUJITA Tomonori wrote:
+> From: FUJITA Tomonori <fujita.tomonori@gmail.com>
+>
+> On 32-bit ARM, core calls __aeabi_uldivmod() for u64 division, for
+> example to format integers. The kernel does not provide it, so the
+> calls from core are redirected to __rust__aeabi_uldivmod(), a stub that
+> panics. As a result, printing a u64 value of 1000 or more, such as
+> pr_info!("{}", 1000u64), crashes the kernel:
+>
+>   rust_kernel: panicked at rust/core_builtins.rs:92:1:
+>   __aeabi_uldivmod called: `u64` division/modulo should not be used
+>   ------------[ cut here ]------------
+>   kernel BUG at rust/helpers/bug.c:7!
+>   Internal error: Oops - BUG: 0 [#1] SMP ARM
+>
+> Implement __rust__aeabi_uldivmod() with div64_u64_rem(). Only calls
+> from core are redirected, so u64 division in kernel code still fails to
+> link, as in C. The ARM run-time ABI returns the quotient in {r0, r1}
+> and the remainder in {r2, r3}. A normal Rust function cannot return
+> values this way, so the function is written in assembly.
+>
+> Add a KUnit test that formats u64 values on ARM.
+>
+> PPC32 has the same problem with __udivdi3() when the kernel is built
+> with CONFIG_CC_OPTIMIZE_FOR_SIZE. It is not fixed here.
+>
+> Fixes: ccb8ce526807 ("ARM: 9441/1: rust: Enable Rust support for ARMv7")
+> Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
+
+Nice, I wanted something similar for ages, but got time to actually do this=
+.
+Thanks for working on it!
+
 > ---
+>  rust/core_builtins.rs | 39 ++++++++++++++++++++++++++++++++++++---
+>  rust/kernel/fmt.rs    | 11 +++++++++++
+>  2 files changed, 47 insertions(+), 3 deletions(-)
+>
+> diff --git a/rust/core_builtins.rs b/rust/core_builtins.rs
+> index 5eaabff87601..5b3748a513da 100644
+> --- a/rust/core_builtins.rs
+> +++ b/rust/core_builtins.rs
+> @@ -9,6 +9,10 @@
+>  //! runtime for simplicity to catch mistakes, instead of performing surg=
+ery
+>  //! on `core.o`.
+>  //!
+> +//! Some builtins need to be implemented instead of panicking. For insta=
+nce,
+> +//! on ARM, `core` uses `u64` division to format integers, so
+> +//! `__aeabi_uldivmod` is implemented here.
+> +//!
+>  //! The stubs are here and not in `compiler_builtins`, because the compi=
+ler
+>  //! would otherwise decide to convert calls to [`panic!`] into
+>  //! `core::intrinsics::abort`, i.e. a trap that would print no message -=
+- please
+> @@ -88,10 +92,39 @@ extern "C" fn $ident() {
+>      __aeabi_dcmpun,
+>  });
+> =20
+> +// `core` uses `u64` division, for example to format integers, and the k=
+ernel
+> +// does not provide `__aeabi_uldivmod`. Only calls from `core` are redir=
+ected
+> +// here (see `redirect-intrinsics` in `rust/Makefile`), so other code th=
+at uses
+> +// `u64` division still fails to link.
+> +//
+> +// `__aeabi_uldivmod` returns the quotient in r0:r1 and the remainder in=
+ r2:r3.
+> +// A normal `extern "C"` function cannot return a value this way, so it =
+is
+> +// written in assembly. It calls `div64_u64_rem()`.
+>  #[cfg(target_arch =3D "arm")]
+> -define_panicking_intrinsics!("`u64` division/modulo should not be used",=
+ {
+> -    __aeabi_uldivmod,
+> -});
+> +core::arch::global_asm!(
+> +    ".pushsection .text",
+> +    ".globl __rust__aeabi_uldivmod",
+> +    ".type __rust__aeabi_uldivmod,%function",
+> +    "__rust__aeabi_uldivmod:",
+> +    ".fnstart",
+> +    ".save {{r4, lr}}",
+> +    "push {{r4, lr}}",
+> +    ".pad #16",
+> +    // div64_u64_rem() takes the pointer to the remainder as the third
+> +    // argument. r0-r3 hold the two u64 arguments, so it is passed on th=
+e
+> +    // stack at [sp]. The remainder is stored at [sp, #8].
+> +    "sub sp, sp, #16",
+> +    "add r4, sp, #8",
+> +    "str r4, [sp]",
+> +    "bl div64_u64_rem",
+> +    "ldr r2, [sp, #8]",
+> +    "ldr r3, [sp, #12]",
+> +    "add sp, sp, #16",
+> +    "pop {{r4, pc}}",
+> +    ".fnend",
+> +    ".size __rust__aeabi_uldivmod, . - __rust__aeabi_uldivmod",
+> +    ".popsection",
+> +);
 
-Sashiko has some concerns:
+Let's use naked_asm instead of open-coding naked function definitions.
+
+    // TODO: Switch to `extern "custom"` after MSRV is bumped above 1.89.0.
+    #[naked]
+    #[export_name =3D "__rust__aeabi_uldivmod"]
+    pub unsafe extern "C" fn __aeabi_uldivmod() {
+        core::arch::naked_asm!(
+           =20
+        );
+    }
+
+The inline assembly itself looks good to me. `bl div64_u64_rem` could in th=
+eory
+be `bl {div_fn}` with `, div_fn =3D sym bindings::div64_u64_rem`, although =
+it
+probably doesn't matter because that function is in a different codegen uni=
+t so
+LLVM doesn't need to be able to see the dependency, but it is good to have
+anyway.
+
+Best,
+Gary
 
 
-> @@ -568,21 +568,11 @@ static void nhi_pci_do_remove(struct pci_dev *pdev, bool reset)
->  	struct tb *tb = pci_get_drvdata(pdev);
->  	struct tb_nhi *nhi = tb->nhi;
->  
-> -	/*
-> -	 * On system shutdown/reboot force a host router reset so the
-> -	 * connection manager asserts DPR on connected Thunderbolt 3 devices
-> -	 * before the router tree is removed (see tb_stop()).
-> -	 */
-> -	if (reset)
-> -		nhi->host_reset = true;
-> -
-> -	pm_runtime_get_sync(&pdev->dev);
-> -	pm_runtime_dont_use_autosuspend(&pdev->dev);
-> +	/* Restore PCI device to forbid state */
->  	pm_runtime_forbid(&pdev->dev);
->  
-> -	tb_domain_remove(tb);
-> -	wait_for_completion(&nhi->domain_released);
-> -	nhi_shutdown(nhi);
-> +	tb_nhi_remove(nhi, reset);
+> =20
+>  #[cfg(target_arch =3D "powerpc")]
+>  define_panicking_intrinsics!("`u64` division/modulo should not be used",=
+ {
+> diff --git a/rust/kernel/fmt.rs b/rust/kernel/fmt.rs
+> index 29582b053ab1..a63c5689975c 100644
+> --- a/rust/kernel/fmt.rs
+> +++ b/rust/kernel/fmt.rs
+> @@ -295,4 +295,15 @@ fn test_ptr_formatting() -> core::result::Result<(),=
+ crate::error::Error> {
+> =20
+>          Ok(())
+>      }
 > +
->  	nhi_pci_release_msi(nhi_to_pci(nhi));
+> +    // On 32-bit ARM, `core` formats `u64` with `__aeabi_uldivmod()`, wh=
+ich is
+> +    // implemented in `rust/core_builtins.rs`.
+> +    #[cfg(CONFIG_ARM)]
+> +    #[test]
+> +    fn test_u64_formatting() -> core::result::Result<(), crate::error::E=
+rror> {
+> +        let cstr =3D CString::try_from_fmt(fmt!("{}", u64::MAX))?;
+> +        assert_eq!(cstr.to_str()?, "18446744073709551615");
+> +
+> +        Ok(())
+> +    }
 >  }
+>
+> base-commit: 9950642ea42be282b78454b9462c58f554983f88
 
-Should pm_runtime_allow() also move into nhi_pci_probe() now that
-pm_runtime_forbid() stays in nhi_pci_do_remove()?
 
-PCI devices start forbidden in pci_pm_init(), while non-PCI devices start
-allowed.  Leaving pm_runtime_allow(dev) in tb_nhi_probe() silently
-overrides userspace power/control=on on platform NHI devices (commit
-"thunderbolt: Add platform NHI driver"), allowing runtime suspend.
-
-Also, tb_nhi_remove() takes an unbalanced pm_runtime_get_sync(dev), so
-callers must keep runtime PM enabled on entry and drop the reference
-afterwards.  That contract is undocumented in kernel-doc and contradicts
-the commit message saying backends only handle PM before tb_nhi_remove().
-
-Konrad
 
