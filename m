@@ -2,74 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10E85606A686
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:53:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FE10606A68B
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:53:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1szccj+1;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=hXoujxJb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SeT1Z0uO;
+	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=SaesU4Y+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Dfu63juPzmLoP+024PF3l+8+fezJ+49zNVE1GDRvJ3s=; b=1szccj+1nwPOoB
-	ed9TvPzAJNxlXYWqtEN6TLHma2kcqGVEK54MHQbBM2aKyo0M4MNhQJTflblmN9yOYM/soJ8McmKFZ
-	FXCU1033R1XlOQEd79fMslKQdQDODvLrVxcRUSfHEuTvWNF/+m3+3wyeCaVfFpcu3v2re8u3fkUt2
-	qV8DavDqZUojaUTHIsHiYivLBGP1Ndi2LXkXHDtdoZyNFMxn5OPqKM1xIGmlC7pBmv6ctFLxvYP1k
-	z+OqmJGJWeDKKxobUpo1+nA2B2uHm8yWxWMMOD3ZjuLYWSHoQmCEBYuqFhoPe/esmT+LjKkodHgXL
-	TQG5c2BVmmaN2ctyKrug==;
+	List-Owner; bh=FWgjKkes6TlVENvaptYQ3JVGIikXZSw3cd2bUSr3Ji8=; b=SeT1Z0uO7V0M3T
+	OERmkbELDq1evJ2+lMX1PSrzX73rDJgM7v8pGDxo7S1FoujvnFQFesP5bp1H7mqsDJjuInzcddOB3
+	6Xv3v2OGTo3WAA1CSL+OxJ/0su8ladFXzwg3G9EdnbhAazs+OgDVFOjeBH15PlJMwjeMlquAmcWNC
+	hvj9iSP2/L24dhfWQn4BZfcrdisu+lJ807t1OaUmcLz0OfOTg55D26WgARNo1lA3/RzNwPWQ2kSWZ
+	MS+h8sMlgJJ7r94u7DCJHNnHuZ0cOTXAxCqPeon3I/UA09wIelrAsZWYQwLLCCcVkjJYg+QFTSTyZ
+	2eLJOZg6W1Ovje4Gw1Ag==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbci4-0000000Eqs3-3sjR;
-	Thu, 10 Dec 2026 11:53:16 +0000
-Received: from mail-m155101.qiye.163.com ([101.71.155.101])
+	id 1xbciC-0000000EqwQ-1dqX;
+	Thu, 10 Dec 2026 11:53:24 +0000
+Received: from stravinsky.debian.org ([2001:41b8:202:deb::311:108])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbchz-0000000Eqms-3iNt;
-	Thu, 10 Dec 2026 11:53:13 +0000
-Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 707579cab;
-	Thu, 10 Dec 2026 19:53:06 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: vkoul@kernel.org
-Cc: Frank.Li@kernel.org,
-	florian.fainelli@broadcom.com,
-	bcm-kernel-feedback-list@broadcom.com,
-	ray.jui@broadcom.com,
-	scott.branden@broadcom.com,
-	daniel@zonque.org,
-	haojian.zhuang@gmail.com,
-	robert.jarzmik@free.fr,
-	amelie.delaunay@foss.st.com,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com,
-	dmaengine@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
+	id 1xbci2-0000000EqpZ-3o6g
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 10 Dec 2026 11:53:16 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-Type:Content-ID:Content-Description;
+	bh=FWgjKkes6TlVENvaptYQ3JVGIikXZSw3cd2bUSr3Ji8=; b=SaesU4Y+3zw+3QcJcpTn5JaJNw
+	gZOWRg/tMb1QFJv06QzDlsx30+il1cSJhXcmBTWs1ALzCUP32t5ij/7XqYWJuqb1mtfuhAYbtwvLV
+	/v5Fflb+Xsy0Uuv7u7e/WMN5MoFVsMVhQe8WGH4NmMAHqHS0PMJ+XxriKBl+svRhcoN2LKQPyENEc
+	76/oVODAQEWasmeK0JEuSD4nEkzS8jUtpKU2q8T43l1J0EqENd1i+Dpbv0TyYxd2wfcC7+etS6YU9
+	lcp0rJug/UuOdcAKC9elAfvHJxpJcT4PDIKzTgivt8HzDJZSrR+IAGBLw2cBsrX9dpBUpBpz0CCfA
+	gUUgHokQ==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xbchv-000Vl0-1U;
+	Thu, 10 Dec 2026 11:53:08 +0000
+From: Emfox Zhou <emfox@debian.org>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>
+Cc: Daniel Palmer <daniel@thingy.jp>,
+	Romain Perier <romain.perier@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-watchdog@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-stm32@st-md-mailman.stormreply.com
-Subject: [PATCH 1/3] dmaengine: bcm2835: Unregister the OF DMA controller on teardown
-Date: Thu, 10 Dec 2026 19:52:54 +0800
-Message-Id: <20261210115256.122293-2-202300460064@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210115256.122293-1-202300460064@mail.sdu.edu.cn>
-References: <20261210115256.122293-1-202300460064@mail.sdu.edu.cn>
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 2/2] watchdog: msc313e: add support for the M7642
+Date: Thu, 10 Dec 2026 19:52:36 +0800
+Message-ID: <20261210115236.7-3-emfox@debian.org>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261210115236.7-1-emfox@debian.org>
+References: <20261210115236.7-1-emfox@debian.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25fcccb0503a2kunm06f844f58060d
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHkIYVhhCTUsaS0NCGktKSVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=hXoujxJbvDPj1Iz+PAOTxwBRgLtElvwSoW1sPzymh2/KPNKMvXgPmDqP1VbfOwbvt+JB40/WVpsKg2U8ehHJSXWsSb39iQHceESRHfSMbfS4e4wwNjJET5xoyLUtCpg4o7j/NpUn/JNiBLNOaJR74rxvA0nSBW8y1b6nQphCmu8=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=Dfu63juPzmLoP+024PF3l+8+fezJ+49zNVE1GDRvJ3s=;
-	h=date:mime-version:subject:message-id:from;
+X-Debian-User: emfox
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_035312_133858_CF3EA440 
-X-CRM114-Status: GOOD (  10.30  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261210_035314_948616_8833E43C 
+X-CRM114-Status: GOOD (  18.03  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,53 +81,87 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FROM_LOCAL_DIGITS,
-	FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A failed DMA engine registration and driver removal both leave the OF
-controller registered after its channels are freed. Withdraw the
-controller before releasing the channels on either path.
+The watchdog on the M7642 (MediaTek MT9652) is the same block as the one
+on the MSC313e: 0x00 loads the counter, 0x10 and 0x14 are the two halves
+of the timeout, both sit at +0x6000 in their SoC, and xtal_div2 on the
+MSC313e works out to the same 12 MHz this one counts at.
 
-We found this issue with a static analyzer we are developing to track
-memory objects that escape to kernel frameworks.
+So add the compatible rather than a second driver, and while here:
 
-Fixes: 96286b576690 ("dmaengine: Add support for BCM2835")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+ - allow ARCH_MSTAR as well as ARCH_MSTARV7, which is 32-bit only, so the
+   driver can be built for the arm64 M7642 at all;
+ - add the nowayout parameter the v1 driver had, since the driver declares
+   WDIOF_MAGICCLOSE and a board that wants the watchdog to actually
+   protect an unattended device had no way to ask for that;
+ - stop the identity and the module description naming a single SoC,
+   since one driver now serves two MStar parts.
+
+Signed-off-by: Emfox Zhou <emfox@debian.org>
 ---
- drivers/dma/bcm2835-dma.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/watchdog/Kconfig       |  2 +-
+ drivers/watchdog/msc313e_wdt.c | 11 +++++++++--
+ 2 files changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
-index d41b0f6ec427..aaf67f97ac6c 100644
---- a/drivers/dma/bcm2835-dma.c
-+++ b/drivers/dma/bcm2835-dma.c
-@@ -1011,13 +1011,15 @@ static int bcm2835_dma_probe(struct platform_device *pdev)
- 	if (rc) {
- 		dev_err(&pdev->dev,
- 			"Failed to register slave DMA engine device: %d\n", rc);
--		goto err_no_dma;
-+		goto err_free_controller;
- 	}
+diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
+index 9123f72b2fae..c56bba8d8329 100644
+--- a/drivers/watchdog/Kconfig
++++ b/drivers/watchdog/Kconfig
+@@ -1150,7 +1150,7 @@ config VISCONTI_WATCHDOG
  
- 	dev_dbg(&pdev->dev, "Load BCM2835 DMA engine driver\n");
- 
+ config MSC313E_WATCHDOG
+ 	tristate "MStar MSC313e watchdog"
+-	depends on ARCH_MSTARV7 || COMPILE_TEST
++	depends on ARCH_MSTARV7 || ARCH_MSTAR || COMPILE_TEST
+ 	select WATCHDOG_CORE
+ 	help
+ 	  Say Y here to include support for the Watchdog timer embedded
+diff --git a/drivers/watchdog/msc313e_wdt.c b/drivers/watchdog/msc313e_wdt.c
+index a88825a17034..053ba896af9f 100644
+--- a/drivers/watchdog/msc313e_wdt.c
++++ b/drivers/watchdog/msc313e_wdt.c
+@@ -100,8 +100,13 @@ static int msc313e_wdt_settimeout(struct watchdog_device *wdev, unsigned int new
  	return 0;
- 
-+err_free_controller:
-+	of_dma_controller_free(pdev->dev.of_node);
- err_no_dma:
- 	bcm2835_dma_free(od);
- 	return rc;
-@@ -1027,6 +1029,7 @@ static void bcm2835_dma_remove(struct platform_device *pdev)
- {
- 	struct bcm2835_dmadev *od = platform_get_drvdata(pdev);
- 
-+	of_dma_controller_free(pdev->dev.of_node);
- 	dma_async_device_unregister(&od->ddev);
- 	bcm2835_dma_free(od);
  }
+ 
++static bool nowayout = WATCHDOG_NOWAYOUT;
++module_param(nowayout, bool, 0);
++MODULE_PARM_DESC(nowayout, "Watchdog cannot be stopped once started (default="
++		 __MODULE_STRING(WATCHDOG_NOWAYOUT) ")");
++
+ static const struct watchdog_info msc313e_wdt_ident = {
+-	.identity = "MSC313e watchdog",
++	.identity = "MStar watchdog",
+ 	.options = WDIOF_MAGICCLOSE | WDIOF_KEEPALIVEPING | WDIOF_SETTIMEOUT,
+ };
+ 
+@@ -115,6 +120,7 @@ static const struct watchdog_ops msc313e_wdt_ops = {
+ 
+ static const struct of_device_id msc313e_wdt_of_match[] = {
+ 	{ .compatible = "mstar,msc313e-wdt", },
++	{ .compatible = "mstar,m7642-wdt", },
+ 	{ /* sentinel */ }
+ };
+ MODULE_DEVICE_TABLE(of, msc313e_wdt_of_match);
+@@ -154,6 +160,7 @@ static int msc313e_wdt_probe(struct platform_device *pdev)
+ 	platform_set_drvdata(pdev, priv);
+ 
+ 	watchdog_init_timeout(&priv->wdev, timeout, dev);
++	watchdog_set_nowayout(&priv->wdev, nowayout);
+ 	watchdog_stop_on_reboot(&priv->wdev);
+ 	watchdog_stop_on_unregister(&priv->wdev);
+ 	watchdog_stop_ping_on_suspend(&priv->wdev);
+@@ -221,5 +228,5 @@ static struct platform_driver msc313e_wdt_driver = {
+ module_platform_driver(msc313e_wdt_driver);
+ 
+ MODULE_AUTHOR("Daniel Palmer <daniel@thingy.jp>");
+-MODULE_DESCRIPTION("Watchdog driver for MStar MSC313e");
++MODULE_DESCRIPTION("Watchdog driver for MStar SoCs");
+ MODULE_LICENSE("GPL v2");
 
