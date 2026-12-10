@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37492606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 08:15:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06D7F606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 08:17:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0uROVu1u;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzJa5M1h
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jRBT4daq;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LjU9/jt+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,58 +14,57 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dZGEPuyakvWDe7wMZ938t9DbcI9w8MMSYRQeQ04hjks=; b=0uROVu1ufuEm+qjajGIdrW/rbq
-	eNKD3lTS7blGBxtYE4ve4UGjI5czzjByVgHjxiz/oeIDm4GM5cIPaKgjhMAquKUtwKBVxeIvexWwv
-	fs9AkeA1iCkoOkd0pOka4czJfyvzfwIPu/okP3zl7u5H5v4IUIVQwLgKaShQ9JYQ/CuJSefh4x/El
-	J2yIvYWRyBAOJzzdrV73DaLXq3v7mYyjUIgeM2v05hZHUKhRCMuWiB1ZwzKaWcukPBidW3Q00+1F2
-	I8AEZoyfTtsCmrORTnRI5t9En7upVvl9VIvCnXsUPI1d9loLrByltYNmAjLFvRkkbFzHaeXskCb+g
-	I6Z49xhQ==;
+	bh=gw47684CurCHKDkzpkTtJUQlTIaex/iQC+hv604s+tI=; b=jRBT4daqgBQJ1vYyIY+rPAGCtA
+	xJE20DZo/lRsc2TokBCmScuPAPN4LCxW9KzqPcAjb4/FZG/6QKp1QX93851PF+AI0oD2rAjuiMxdq
+	d/DB7b6lRBMHTHjxvL0vJKBd2OuDs9JRRygircPh5/RwMjqRojvuFisNCo0AhCHxcqSIwkn24rZAE
+	CQHUZkgEnPGagIktpn1HYKfxUQC/al0fk/pgygSlY6YoerQ0hawqNPHzzyG/GuNy1uzptyDk/zwfO
+	JG60bR+mMAEXe5xSLF2NAhnfMtBPuSKA/kqIyLA4qOxssKLsKVwlfGPnD/0BvVVCDKmCojg9GT9xJ
+	Ws4h8a5g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZJL-0000000E6nh-0KmW;
-	Thu, 10 Dec 2026 08:15:31 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbZKj-0000000E79T-2EBy;
+	Thu, 10 Dec 2026 08:16:57 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZJJ-0000000E6nA-0Pe8;
-	Thu, 10 Dec 2026 08:15:29 +0000
+	id 1xbZKi-0000000E799-2Idm
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 10 Dec 2026 08:16:56 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C235F43254;
-	Thu, 10 Dec 2026 08:15:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 260411F0092B;
-	Thu, 10 Dec 2026 08:15:27 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id F35F944DF7;
+	Thu, 10 Dec 2026 08:16:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11C691F0092B;
+	Thu, 10 Dec 2026 08:16:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796890528;
-	bh=dZGEPuyakvWDe7wMZ938t9DbcI9w8MMSYRQeQ04hjks=;
+	s=k20260515; t=1796890615;
+	bh=gw47684CurCHKDkzpkTtJUQlTIaex/iQC+hv604s+tI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XzJa5M1hvbCOqUeKNKYw07XHtyXZKf5JOHLMcBqFEnSY0IWTQDOj0wxnhOmBRIGQR
-	 Qq+7PXZBJ7Dd2Fm2WNzvriIwfFUScp6xgeyaNiVrOBoGTi/tV+SCv0Y2Ml+EoXM2S/
-	 N+0d8Lv0/j40tieoqGJA/NjEjWNimmjT1j43Ctcz+7lL0/loy2n3msTUlUg4IQR5cb
-	 zekyEIqHj+C01+WKbkk/lDerSzO2DYkfzpOpfxWGeQf4OA3FhedwtKiAI6et40K2B/
-	 lHJA58kK8UazZiFucq+pP6NSAWQKfVV19DkFhbZSS0zEv7dFor3r5HwBLclY4ImSxZ
-	 h/4MHFpgIzyCg==
-Date: Thu, 10 Dec 2026 09:15:26 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Rosen Penev <rosenp@gmail.com>
-Cc: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Kalle Valo <kvalo@kernel.org>,
-	Stanislaw Gruszka <sgruszka@redhat.com>,
-	Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH mt76-fixes v1 1/9] wifi: mt76: mt76x02: keep frames with
- a bad FCS away from the station
-Message-ID: <axpfntEUnHoayqIA@lore-desk>
-References: <20261210001619.110708-1-rosenp@gmail.com>
- <20261210001619.110708-2-rosenp@gmail.com>
+	b=LjU9/jt+48SgL9kOLU8Bzo0MUhuhx46AimtQODI6eXJj5RZ4Fie6EDke3Dx7yoGNj
+	 iJ5KYJQnvmEGFOHnbqdhILDIBH0jK6ZUcFRIyAHv8859FAIDjAt0ZMIbNGpisgEuHR
+	 0vWl6nNfayTB3EvP4ELVzj6RCOnp8eZeIJyNjkE0iVwyke6+rPGpQ+VmjMMzxlwG8R
+	 GsgFnDfksb/TlX/xNETK/rY+VJdFs6OLn/Jg4IN7HyH4jWoN4IozE1IqxieW4qt9oO
+	 TYSXuYwjzx84Ur46hJuyn/hbFMdkPH9MmICL9xnoiKTqzFSN2v94DnLHq3YDJPNZNo
+	 e+Z+sEE9/JePA==
+Date: Thu, 10 Dec 2026 09:16:52 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, William Zhang <william.zhang@broadcom.com>, 
+	Anand Gore <anand.gore@broadcom.com>, Kursad Oney <kursad.oney@broadcom.com>, 
+	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, Linus Walleij <linusw@kernel.org>, Jie Feng <hjf3108@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, Ray Jui <ray.jui@broadcom.com>, 
+	Scott Branden <scott.branden@broadcom.com>, Russell King <linux@armlinux.org.uk>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, bcm-kernel-feedback-list@broadcom.com, 
+	devicetree@vger.kernel.org, mfd@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/4] dt-bindings: mfd: brcm,twd: Add BCM47622
+Message-ID: <20261210-loutish-brass-spoonbill-dfa9ea@quoll>
+References: <20261209080629.24676-1-wafgo01@gmail.com>
+ <20261209080629.24676-2-wafgo01@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="keKqiefmRF5hxnrL"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261210001619.110708-2-rosenp@gmail.com>
+In-Reply-To: <20261209080629.24676-2-wafgo01@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,96 +78,25 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---keKqiefmRF5hxnrL
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-> Frames with a bad FCS are only received while a monitor interface asks
-> for them (FIF_FCSFAIL). mt76x02_mac_process_rx() flags them with
-> RX_FLAG_FAILED_FCS_CRC, but it still assigns them to the station of
-> their WCID and marks them for block ack reordering. mt76 reorders them
-> before mac80211 sees the flag, so a sequence number from a corrupted
-> frame moves the reorder window and makes the good frames after it look
-> old.
->=20
-> Don't look up the station for frames with a bad FCS, and don't mark
-> frames without a station for reordering.
->=20
-> On an MT7612U AP at 5 GHz with an Intel AC 3168 client, adding a monitor
-> interface with "flags fcsfail" made the AP lose 3.3% of the pings from
-> the client (about 30% at 2.4 GHz with a b43 client). With this, no pings
-> are lost. With a b43 client sending 40 Mbit/s of UDP at 2.4 GHz, 0.7 to
-> 3.3% of the UDP packets were lost, and none with this, while the monitor
-> still received about 3000 frames with the bad-FCS flag in every run.
->=20
-> Fixes: ee676cd5017c ("mt76: add driver code for MT76x2u based devices")
-> Fixes: 7bc04215a66b ("mt76: add driver code for MT76x2e")
-> Signed-off-by: Rosen Penev <rosenp@gmail.com>
-
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
-
+On Wed, Dec 09, 2026 at 09:06:26AM +0100, Wadim Mueller wrote:
+> BCM47622 has the same timer/watchdog block as BCM4908 but a larger
+> register window (0x100 instead of 0x4c), so it cannot fall back to
+> brcm,bcm4908-twd.
+> 
+> Reviewed-by: Linus Walleij <linusw@kernel.org>
+> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
 > ---
->  .../net/wireless/mediatek/mt76/mt76x02_mac.c    | 17 +++++++++++++----
->  1 file changed, 13 insertions(+), 4 deletions(-)
->=20
-> diff --git a/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c b/drivers/n=
-et/wireless/mediatek/mt76/mt76x02_mac.c
-> index 158aa356b710..2a9b51c8e251 100644
-> --- a/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
-> +++ b/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
-> @@ -809,9 +809,17 @@ int mt76x02_mac_process_rx(struct mt76x02_dev *dev, =
-struct sk_buff *skb,
->  		status->flag |=3D RX_FLAG_IV_STRIPPED;
->  	}
-> =20
-> -	wcid =3D FIELD_GET(MT_RXWI_CTL_WCID, ctl);
-> -	sta =3D mt76x02_rx_get_sta(&dev->mt76, wcid);
-> -	status->wcid =3D mt76x02_rx_get_sta_wcid(sta, unicast);
-> +	/*
-> +	 * Frames with a bad FCS only come in with FIF_FCSFAIL, for monitor
-> +	 * interfaces. Keep them away from the station and its block ack
-> +	 * reordering: a sequence number from a corrupted frame moves the
-> +	 * reorder window and makes the good frames after it look old.
-> +	 */
-> +	if (!(rxinfo & MT_RXINFO_CRCERR)) {
-> +		wcid =3D FIELD_GET(MT_RXWI_CTL_WCID, ctl);
-> +		sta =3D mt76x02_rx_get_sta(&dev->mt76, wcid);
-> +		status->wcid =3D mt76x02_rx_get_sta_wcid(sta, unicast);
-> +	}
-> =20
->  	len =3D FIELD_GET(MT_RXWI_CTL_MPDU_LEN, ctl);
->  	pn_len =3D FIELD_GET(MT_RXINFO_PN_LEN, rxinfo);
-> @@ -847,7 +855,8 @@ int mt76x02_mac_process_rx(struct mt76x02_dev *dev, s=
-truct sk_buff *skb,
-> =20
->  	mt76x02_remove_hdr_pad(skb, pad_len);
-> =20
-> -	if ((rxinfo & MT_RXINFO_BA) && !(rxinfo & MT_RXINFO_NULL))
-> +	if ((rxinfo & MT_RXINFO_BA) && !(rxinfo & MT_RXINFO_NULL) &&
-> +	    status->wcid)
->  		status->aggr =3D true;
-> =20
->  	if (rxinfo & MT_RXINFO_AMPDU) {
-> --=20
-> 2.56.1
->=20
+>  Documentation/devicetree/bindings/mfd/brcm,twd.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 
---keKqiefmRF5hxnrL
-Content-Type: application/pgp-signature; name=signature.asc
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
------BEGIN PGP SIGNATURE-----
+Best regards,
+Krzysztof
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxpfngAKCRA6cBh0uS2t
-rOj7AQCeXc01LbzIuCUcQUsQ7syRISpIrQ8m7BEJMTqFnzPpWAD9Fru4WAZKVk7H
-nBQ1x+jEdgj5NfW4dLQn6awVXuu7Fgk=
-=2pgD
------END PGP SIGNATURE-----
-
---keKqiefmRF5hxnrL--
 
