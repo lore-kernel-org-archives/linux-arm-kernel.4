@@ -2,106 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6021606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:12:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD29F606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:14:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uALCGw4H;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gyls5A4I
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c5jogHRf;
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=iBrxEiJN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:
+	Subject:To:From:CC:Message-ID:Date:Content-Type:Content-Transfer-Encoding:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=QIaK2LpCLdK4CqekQ74SQ8a6RE8Ce2iPKEggR1edg1A=; b=uALCGw4HPrtgM0
-	pI7EEFD0iOKlesa4ZbW5TF5ER+WUlGZYc/8hIDev9o06Dd9ONTiGBtzv6qnHYe2g5dIVJk+0CXjzb
-	nAD4rIrtRQSWLJ9sJKGpVMX1UjmAZ7rjTPHDEgUlh1/+X2dpi2umf0tusf0tVRRfw6weYmgckA8ip
-	FAo3S7z4GT9HcJBMSouHZYTNc7PVHsGFv3RNCTPLUEV26G4b5R4yDuHnPEPGx87WPF3sX4A2HHHEt
-	NjkNCT10JHkMZkmryLZ9iei9sh6OD2epesdYUGroAewC6kFMFBI9fPpdzNRnhRS0GhZGj62j822pn
-	X4U39hzSJ0oAiwK1wC5g==;
+	List-Owner; bh=Id7rPUvX+muIt9Y4seikDl831qekqygi2sqLF1SN10I=; b=c5jogHRf2y5TDD
+	NVyAUJ0p9dzqj2m6y1EWkwSDod4QSEsImLvwUD2Oea4jk56io2Xvf4VKfrSC5YrlbDGB+24OlNIf/
+	JqsbDkKXw8ECesjpy7uDnH03lIK7xAy26utwhJsg0+Y6O74PGIYy3CgN3eSzZeTbxnxJMQbUwRuiD
+	JaAHVYbaJk+f+yvhd7nNh1fh04vI2uLsIUtjOccPwOCXj3Df+ene1nMUMS4rS8ZwQdUTiOpdFwmhK
+	AP4ZgX0QhHvQUdsJ/58NJhZHYw5bQU3vWosk3bW4JA0otMDwL0VRjwbJB9i2p6ifapzZE0we+vN+v
+	XnDh/xhtN/PHM92mqa9g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbd0b-0000000EwH8-0iZW;
-	Thu, 10 Dec 2026 12:12:25 +0000
-Received: from mail-pg1-x529.google.com ([2607:f8b0:4864:20::529])
+	id 1xbd28-0000000EwQd-1qCM;
+	Thu, 10 Dec 2026 12:14:00 +0000
+Received: from esa.microchip.iphmx.com ([68.232.153.233])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbd0Z-0000000EwGo-1KM1
+	id 1xbd26-0000000EwQI-0cU7
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 12:12:24 +0000
-Received: by mail-pg1-x529.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso1215282a12.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 04:12:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796904741; x=1797509541; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QIaK2LpCLdK4CqekQ74SQ8a6RE8Ce2iPKEggR1edg1A=;
-        b=Gyls5A4Iz5QYvg6bkyRIGqnTcXCImi0Kd+0alWAqFytTPady6Y8+PW+Ib++/e7yVPq
-         dNCcE3QNOuvCJriXnY7Wm/s2mKkikZlZaqBgCId3WWfpvcbMRh0Ijw084TM87DdAohCq
-         jNWuo9k/VS7Yvr9sALhHK80tEGXusabrVF72ZdXzf+DmY8WrfTrCgv9ke3FRHBjG+VsC
-         Drzv5cKMrwRduTCygZX1iT4Rdy9BJV80dJQ2FpG9xookhyMw9/pBikrJhB35fwiZYuBW
-         iFA8o4d5UFYYCfH6k9ue/20eag3dXK3IgEKj/Oi04cuD/HQTrQYoqkvws1qb4/DrhY/R
-         eWGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796904741; x=1797509541;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QIaK2LpCLdK4CqekQ74SQ8a6RE8Ce2iPKEggR1edg1A=;
-        b=klPWQLQ1dxRRXaTzQsApu1QXRJGmcrxX+34boXQCCS/c9i9xQgtS5NPYrTQwGh+cMF
-         uNfeZl4ODSsrYfhU2N8UBVcepa/znsQi9TFhYcmqyt3DZOUKSoJvy539IZTRyp9+Z+9o
-         ALzueo3VPxVfC/L5hcLqJrjl6FDouWeoGGvmdsIO6og2ksIvCPyY8Hkq9488ASRnfOzD
-         LdxcVdx4s5Nc2lEj0vsEOY6CWfPBesW9zeDy9nCGsUVW9VsuRzhway85Hyp+qwNLL9oV
-         5cK6BhnV7QsX3O3nz+2M9XNTyTdcDR3haNqiUJi8blxCe0DpJ5M1uHkpDoWieyXNI851
-         QamQ==
-X-Forwarded-Encrypted: i=1; AL+hErGrZdlLkFvEKfDM/9fWxn24gFobOPvn12+jkHfyjyiaDrswIm/sL0VR79tObf3oFr6/9hJ5BjIfWWp9/h2JjzvQ@lists.infradead.org
-X-Gm-Message-State: APuU4Z/m/1KM609C5y2+vuPVn08T9fkEzRXZwmbP1LpN2VzlEM0LLwzV
-	AlR/EqpQO1+MNzQSs/SdpQUo3MQ5NyOnlUsjidlTpvCIluWm7pBh9DNP
-X-Gm-Gg: AZFdTZeRU4NF122W0K7uFARBjQY8pBfAJgDrkUyRLckoORguNiqyG3sJhtQYtFzb+8P
-	VQ12gu+TEgeN63OEbKMLQ5BXxFWKjYm7BBmL0Lu3xkyx8uxqQkkTf9SBsy/J/KWFYgLTxP+8KjE
-	y6ovHeeJiWpSGCc4yafdG64oMf7nEF162QzjXKeWpa39rOWrXXR9/3+nbiWX7DmceAxvabsVCyS
-	6NrSVOsd9pvS/H1p+jw7mbRsRf86p0jIEWCJF03j4r04F5Ftxmnw34GzqqZAWBLyfBH6TMXr6se
-	tQfcf1CLC1a6CeMcQ2duZIxrRuuBty9o2LPEGldYROsRXHI89nXxcbNn8LT99aWwVuv3Urdwh+B
-	9DUkhls5AXFGiN3kwNlRj8N9c2y10eYrK1jP3OC7Ojh+422EB9OUnXl17kcf7j0aun+yUraRXys
-	B+fzbKClwoKDd46lWaLIxuOhr/KK41DhCKOdZ9imVkcKgdZR0GzvkSdvlPFSKW8GlRJlbM3eEgU
-	6t8kVnzD0VxLTLbG+bSJZ3d4SSDgQ3Hb+swRRzlfkK81TikQx94TEVCuZ3c0rdX8gs9jxQEIFJ7
-	ZnecPiH+Gor7ELF3NHMA0AygdostfI+848LI+RWhdbyAImK7d9xjk0yk0CQsuFJg4ToRju1kfQW
-	TJP8r+Q==
-X-Received: by 2002:a05:6a20:e20f:b0:3f9:7db7:735d with SMTP id adf61e73a8af0-41c5b0ed859mr6145503637.36.1796904741406;
-        Thu, 10 Dec 2026 04:12:21 -0800 (PST)
-Received: from [172.19.1.42] (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce174734da3sm3457770a12.19.2026.12.10.04.12.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 04:12:20 -0800 (PST)
-Message-ID: <ba88e05c-32d7-486c-a354-f53f5cc99f77@gmail.com>
-Date: Thu, 10 Dec 2026 20:12:16 +0800
+	Thu, 10 Dec 2026 12:13:59 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796904847; x=1828440847;
+  h=mime-version:content-transfer-encoding:date:message-id:
+   cc:from:to:subject:references:in-reply-to;
+  bh=mmYj/njzEGQUcwtH2TzTl4n6vWhxwD5G77way3NwBlw=;
+  b=iBrxEiJNI5OCw1tnUbcdWjeEOWTettczIDp5qlPfrJ+uzoHVu0jM/aL5
+   MSOc3g59X/rRxKr58hZHwX06mFE6VkhIsvqp8B0EYujZppOhB8/2VDq9O
+   qNNtoFmMzEpsIu+FL9FjWECKS+8ovTgR/GyKLwqBsMPaicMF2z+dXOOpf
+   TG++fUJVcdJlkmptVQpRzOwWpBwHicgC34szk5DdKBdhhd+G3fSq3OF1B
+   kSgOeN7BKz4HXTgsgNWR+g+tJ96C8bGP+1/oj5noXsUSWFdZPjsKs6VAJ
+   852EZRk121J+QcieBOz0OhvcCSB/tAowKEgXku+ECGhxpTzbYLApnr428
+   A==;
+X-CSE-ConnectionGUID: /x+pRDKKQXm7ay0yneJggA==
+X-CSE-MsgGUID: +RJ5IohySWmfiCLWECzpqA==
+X-IronPort-AV: E=Sophos;i="6.29,89,1794898800"; 
+   d="scan'208";a="67728338"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:14:06 -0700
+Received: from chn-vm-ex02.mchp-main.com (10.10.87.72) by
+ chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Thu, 10 Dec 2026 05:13:56 -0700
+Received: from localhost (10.10.85.11) by chn-vm-ex02.mchp-main.com
+ (10.10.85.144) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Thu, 10 Dec 2026 05:13:56 -0700
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 3/3] iio: adc: Add Nuvoton MA35D1 EADC driver
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- chernyakin.victor.j@outlook.com, cwweng@nuvoton.com
-References: <20261117082832.1551574-1-cwweng.linux@gmail.com>
- <20261117082832.1551574-4-cwweng.linux@gmail.com>
- <20261122030647.70b41b61@jic23-hlaptop>
- <c88fd429-025a-406d-ad80-ec464db7d1cd@gmail.com>
- <20261129001728.41b338e1@jic23-hlaptop>
-Content-Language: en-US
-From: Chi-Wen Weng <cwweng.linux@gmail.com>
-In-Reply-To: <20261129001728.41b338e1@jic23-hlaptop>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="UTF-8"
+Date: Thu, 10 Dec 2026 13:13:54 +0100
+Message-ID: <DNH1LP4Y61Z6.BDZWKOK3SGW3@microchip.com>
+CC: <Steen.Hegelund@microchip.com>, <daniel.machon@microchip.com>,
+	<UNGLinuxDriver@microchip.com>, <andrew+netdev@lunn.ch>,
+	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
+	<pabeni@redhat.com>, <willemb@google.com>,
+	<linux-arm-kernel@lists.infradead.org>, <netdev@vger.kernel.org>
+From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+To: <netdev-bot+sashiko@kernel.org>, <jensemil.schulzostergaard@microchip.com>
+Subject: Re: [PATCH net-next 7/9] net: sparx5: track IPv4 and IPv6 FIB
+ entries
+X-Mailer: aerc 0.21.0
+References: <20261207-sparx5-l3-fib-tracking-v1-7-bb83dbbff918@microchip.com> <179687332071.3148.5135560252304513704@kernel.org>
+In-Reply-To: <179687332071.3148.5135560252304513704@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_041223_364622_DD7F2BAF 
-X-CRM114-Status: UNSURE (   8.66  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261210_041358_194190_E5610909 
+X-CRM114-Status: GOOD (  23.94  )
+X-Spam-Score: -5.2 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,38 +89,104 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Thu Dec 10, 2026 at 4:28 AM CET, netdev-bot+sashiko wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] sparx5_rr_fib_event() runs kzalloc_obj(*fib_work, GFP_ATOMIC)
+>   for every AF_INET/AF_INET6 FIB_EVENT_ENTRY_REPLACE/APPEND/DEL in=E2=80=
+=A6
+> - [Low] The block comment at the top of sparx5_router.c says without
+>   qualification: "Every route in the main and local tables gets a fib=E2=
+=80=A6
+>
+> --
+>
+> net: sparx5: track IPv4 and IPv6 FIB entries
+>
+> This commit registers a FIB notifier in the sparx5 router code. It keeps =
+a
+> software copy of IPv4 and IPv6 routes from the main and local tables in a=
+n
+> rhashtable, holding references to the kernel fib_info and fib6_info objec=
+ts.
+> FIB events are deferred from atomic context to the ordered router workque=
+ue,
+> and no LPM rules are programmed yet.
+>
+>> diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c b/dri=
+vers/net/ethernet/microchip/sparx5/sparx5_router.c
+>> index 068bf8c71b78c..2c065e21767db 100644
+>> --- a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
+>> +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
+>
+> [ ... ]
+>
+>> @@ -21,10 +25,40 @@
+>>   * 1) Router legs, which correspond to IP interfaces. They can have mul=
+tiple IPs
+>>   *    attached and are associated with a VLAN, and are identified in ha=
+rdware
+>>   *    by their VMID.
+>> + *
+>> + * 2) Fib entries, which correspond to entries in the routing table.
+>> + *    > ip route add 6.6.0.0/16 nexthop via 1.0.10.10
+>> + *    creates a fib entry for 6.6.0.0/16. Every route in the main and
+>> + *    local tables gets a fib entry.
+>>   */
+>
+> [Severity: Low]
+> This isn't a bug, but is this comment accurate? sparx5_rr_fib_replace() a=
+nd
+> sparx5_rr_fib6_append() both return early through
+> sparx5_rr_fib_info_should_ignore():
 
+Fixed in v2, the comment now lists the IPv6 multicast, link-local and
+source-specific exclusions.
 
-Jonathan Cameron 於 2026/11/29 上午 08:17 寫道:
->> Would it make sense to initialize pf->irq to 0 in iio_alloc_pollfunc()
->> and clear it on the attach error paths?
-> 
-> Perfect. I'd written exactly that above before reading down to here.
-> 
-> Thanks,
-> 
-> Jonathan
-> 
+[...]
 
-Hi Jonathan,
+>> +	fib_work =3D kzalloc_obj(*fib_work, GFP_ATOMIC);
+>> +	if (!fib_work)
+>> +		return NOTIFY_BAD;
+>
+> [Severity: Medium]
+> Can this NOTIFY_BAD make route updates fail because of this driver?
 
-I've sent a separate patch to initialize pf->irq to zero in
-iio_alloc_pollfunc() [1].
+Only when the GFP_ATOMIC allocation of the work item fails, and that is
+intended. It is what mlxsw_sp_router_fib_event() and prestera do, both
+allocate before any table check and return NOTIFY_BAD on failure.
 
-I'll leave the attach error path for a separate fix and keep the
-iio_buffer_enabled() checks in the EADC driver for now.
+A route the driver never hears about is worse than a vetoed one. From
+the later patches of this work on, a shorter prefix can be offloaded as
+a forwarding rule, and it would then forward the traffic of the missed
+route in hardware. Vetoing the update keeps the kernel and the hardware
+in agreement.
 
-Thanks,
-Chi-Wen
+[...]
 
-[1] 
-<https://lore.kernel.org/linux-iio/20261210114936.2437932-1-cwweng.linux@gmail.com/>
+> After a lost DEL, does the sparx5_rr_fib_entry keep its fib_info
+> (fib_clntref) or fib6_info (fib6_ref) reference for a route that no longe=
+r
+> exists?
+
+Yes, until a later REPLACE of the same key or until the driver is
+unbound, as in mlxsw. It needs a GFP_ATOMIC failure on the DEL itself.
 
