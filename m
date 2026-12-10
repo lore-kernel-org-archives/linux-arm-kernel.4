@@ -2,69 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A52C606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 08:45:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7E79606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 08:45:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DJnAZ2b1;
-	dkim=pass (2048-bit key) header.d=picoheart.com header.i=@picoheart.com header.a=rsa-sha256 header.s=feishu2604151535 header.b=GxD+luCA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qJgcJX4B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVVx4OyA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:From:Cc:In-Reply-To:
-	Content-Transfer-Encoding:Message-Id:Date:Subject:Content-Type:References:To:
-	Mime-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=e4r93+gFuBqb+sNuAKm2WV535bE3EMmS8lHHGvv2btA=; b=DJnAZ2b1UwsuWH
-	wf7/qBtG0SHEoZ32/qP0d7RHXIMjIc+8ewt6bF+y8OVWfaYg6gNBlG4XU0OYfLMKyyD19nn3Dw4PW
-	6fg1ol5DFz31G7nn8fUOD92vYcZnFeqb1Q9LmI+rj4I3fDLcP8DwVx5AlNrb9NuGeKDJcVND+Ehm1
-	J6LkZtYt6hZwJIuFIFhvkgrWURTuPT8QTeApNlpPI+0kS0tUixYpAAk51eRes+xejDsM/42ZkhRbM
-	eS7EN+fEJ0MF41o7WhfowjrIkNqc96NKcchMJ6jQGhmPUg/e/gqAiwMLLEiM+S90M8jK4AhlxYbS/
-	VTt+hhReqdXVVs7Dj/kA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=iiOa9ke833IFDwNFUr5AdDxL7zuFpIGjO1nZeAWArG8=; b=qJgcJX4BpzDYG4Efyoug5VUUka
+	5irwubfLt8HhcfoPAZHeccwfOWzBVrKYA652SMdiMoFrDZVhiXn7332w/TYUYygL5XactWu2YldA3
+	zCQZTW/ZWPvhdqlhhmRzQkteGsKSjMghThr9ZhxyCbd5Eby3YcfTPIzN/4qMR0WTmgEhwLWq83L11
+	oYwEFDsPka080JAfrMkulVZ/v1Iy53Bz+TsBTr7UXsfDutJ8xwfbz37a7uYuv/WUO9sKge58o8E67
+	l0c2tJrvFEkfZnjN12foluqMZehRiWMw5XRjiNRZDpLp1fGMaTD/lx6tg4746Ret/NiW6ufpY+N/L
+	OQSvKHWg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZll-0000000EDaA-1CN3;
-	Thu, 10 Dec 2026 08:44:53 +0000
-Received: from va-2-16.ptr.blmpb.com ([209.127.231.16])
+	id 1xbZlx-0000000EDke-2Lfx;
+	Thu, 10 Dec 2026 08:45:05 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZlh-0000000EDT3-1Kwm
+	id 1xbZlw-0000000EDjb-1bVv
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 08:44:52 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2604151535; d=picoheart.com; t=1796892275; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=e4r93+gFuBqb+sNuAKm2WV535bE3EMmS8lHHGvv2btA=;
- b=GxD+luCA04LAadPBmUkrf0eUiQbeehGfTQisHO8mD8kdsEUmihxjyV27U9p7DBt8QOB8LI
- xpiUgIEQXVk6XJyAuatMiKOPPWuI0mcFIqLtUrvHK/HKZz6rmis3+Ac9dATb0Ac/JDY078
- vZAkV0IRERDFubTLW1nZHCHQYGvBnUQSvGk5VaFw9n6qkyHoxF7iPf6vV2WFHuMRJT6bFR
- OqJ196nvHUDG1nNFo93NCOAjOKoSJCxJvXftyb+27PIENjTzJgd7aAfERp8Dr+EBVadrEo
- N/XoCpK42NhBfoFhz0oCfYE94zgYu/g9DLfeDpIKvoS3y1CGIlo7eBIYUZ/w8w==
+	Thu, 10 Dec 2026 08:45:04 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 2302A408D6;
+	Thu, 10 Dec 2026 08:45:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 490791F00936;
+	Thu, 10 Dec 2026 08:45:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796892304;
+	bh=iiOa9ke833IFDwNFUr5AdDxL7zuFpIGjO1nZeAWArG8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IVVx4OyAwlbGVmRi0jcszZpN6XxcWbDMCbwew3RLYRYdfAZ7M6YaYOsCh+CDuP6Ia
+	 8L43b1uCkS0xm3IBknjbPSeAeU0N8wWiAkfQ2Vr1weKy5MVn/FIQUOYM17QvGHI9V0
+	 csX6+jmV96gKP0Y6uayDtQ3vH32WJLa80veOn+CkxVsKx2rIKccD2dlOgrEx8y0/7w
+	 gCAX7pkTTy/jMA8pMQUY9na+iLJ8Fr63bYBHye1ql6pyIgtPFICB2Z6Jhf25jgLTDD
+	 xQkRMblCPQyKpb58dsEnd/rGysY/eY7WjshShbqLOA/XJ0v6zgmBxwsLqMKFsRnxEj
+	 0Et38jRDvZz9A==
+Date: Thu, 10 Dec 2026 09:45:00 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Shaunak Datar <shaunakkdatar@gmail.com>
+Cc: lee@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, nicolas.ferre@microchip.com, alexandre.belloni@bootlin.com, 
+	claudiu.beznea@tuxon.dev, devicetree@vger.kernel.org, mfd@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2] dt-bindings: mfd: atmel,at91sam9260-smc: Convert to
+ DT schema
+Message-ID: <20261210-secret-doberman-of-piety-bc2e81@quoll>
+References: <20261207213950.415419-1-shaunakkdatar@gmail.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Received: from [172.16.155.39] ([120.234.49.250]) by smtp.feishu.cn with ESMTPS; Thu, 10 Dec 2026 16:44:32 +0800
-To: "Yunhui Cui" <cuiyunhui@bytedance.com>
-References: <20261210055041.60488-1-cuiyunhui@bytedance.com>
-X-Lms-Return-Path: <lba+26b1a6671+68fb70+lists.infradead.org+yang.yicong@picoheart.com>
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
-Subject: Re: [PATCH] drivers/perf: riscv: Fix crash after PMU driver unbind/rebind
-Date: Thu, 10 Dec 2026 16:44:28 +0800
-Message-Id: <abd14d56-0293-430e-8492-cc45e4adbdd5@picoheart.com>
-Content-Transfer-Encoding: 7bit
-User-Agent: Mozilla Thunderbird
-In-Reply-To: <20261210055041.60488-1-cuiyunhui@bytedance.com>
-Cc: <atish.patra@linux.dev>, <anup@brainfault.org>, <will@kernel.org>, 
-	<mark.rutland@arm.com>, <pjw@kernel.org>, <palmer@dabbelt.com>, 
-	<aou@eecs.berkeley.edu>, <alex@ghiti.fr>, <thecharlesjenkins@gmail.com>, 
-	<linux-riscv@lists.infradead.org>, 
-	<linux-arm-kernel@lists.infradead.org>, 
-	<linux-perf-users@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
-	<stable@vger.kernel.org>, <yang.yicong@picoheart.com>
-From: "Yicong Yang" <yang.yicong@picoheart.com>
-X-Original-From: Yicong Yang <yang.yicong@picoheart.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_004449_563325_6F5C453C 
-X-CRM114-Status: GOOD (  12.78  )
-X-Spam-Score: -2.1 (--)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261207213950.415419-1-shaunakkdatar@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,44 +70,37 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026/12/10 13:50, Yunhui Cui wrote:
-> After unbinding the riscv-pmu-sbi driver and attempting to bind it again
-> through sysfs, a subsequent perf_event_open() dereferences NULL in
-> pmu_sbi_ctr_get_width().
+On Tue, Dec 08, 2026 at 03:09:50AM +0530, Shaunak Datar wrote:
+> Convert the Atmel SMC binding to DT schema format.
 > 
-> The built-in driver initializes a single PMU at boot and has no remove
-> callback. Unbinding therefore leaves the original PMU registered.
-> Rebinding fails with -EEXIST, and the probe failure path frees and clears
-> the global pmu_ctr_list still used by the original PMU.
+> Changes during conversion:
+> - Add the "atmel,at91sam9260-smc" fallback for sam9x60, as used in DTS
+> - Add "simple-mfd", interrupts, clocks, #address-cells, #size-cells,
+>   ranges and the ecc-engine child node, as used on sama5 SoCs
 > 
-> CPU PMU drivers generally do not need manual binding or unbinding. Set
-> suppress_bind_attrs to disable these sysfs interfaces.
-> 
-> Fixes: e9991434596f ("RISC-V: Add perf platform driver based on SBI PMU extension")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
+> Signed-off-by: Shaunak Datar <shaunakkdatar@gmail.com>
 > ---
->  drivers/perf/riscv_pmu_sbi.c | 1 +
->  1 file changed, 1 insertion(+)
+> Changes in v2:
+> - Drop the ecc-engine child from the example, its compatible is not yet
+>   documented in DT Schema
 > 
-> --- a/drivers/perf/riscv_pmu_sbi.c
-> +++ b/drivers/perf/riscv_pmu_sbi.c
-> @@ -1587,6 +1587,7 @@
->  	.probe		= pmu_sbi_device_probe,
->  	.driver		= {
->  		.name	= RISCV_PMU_SBI_PDEV_NAME,
-> +		.suppress_bind_attrs = true,
+>  .../bindings/mfd/atmel,at91sam9260-smc.yaml   | 99 +++++++++++++++++++
+>  .../devicetree/bindings/mfd/atmel-smc.txt     | 22 -----
+>  2 files changed, 99 insertions(+), 22 deletions(-)
+>  create mode 100644 Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml
+>  delete mode 100644 Documentation/devicetree/bindings/mfd/atmel-smc.txt
 
-reason for not fixing the legacy driver as well? the
-issue also exists there.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-thanks.
+Best regards,
+Krzysztof
+
 
