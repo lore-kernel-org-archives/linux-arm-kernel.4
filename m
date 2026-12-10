@@ -2,65 +2,56 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6D5960A2604
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 15:40:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E852C606A33E
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 15:46:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uQZbqgmI;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQVK/xJq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NA4Gyl66;
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=srw1CtvE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ggoHSLejfLKvy3SDiHurk6qbQyLdOjjNsU+6Rs57gII=; b=uQZbqgmI3nKA8o3QoSeg71Xf3g
-	LjJ6iO8LNUw4myxsmbcLlZapbmLTKlbjq0LkoD9zF7FXWUsV4m9iBXG8B/fo2JPsGuTowiDagXdih
-	mPaQNqLXLRiiBZeWVpzKgAd23uJ/KDaXwiViNRijWAYG9HEk4MF+e6t8Y2IHgyCrJ97ya6i5iKjmB
-	qgCa9fzNfG756lCzTcoi0jwKNoU4orGCz4/ETSzRQxEaEn9fyotN4WkNxYlcnglUwO0DGtLNWH7ND
-	msrp/gEb4d6+f6LWtshFmMETf+MUR5U6mUjDnyHLFtSsghw2yo8obKaj0RSGcs5D+aKWBf6mj2PLg
-	LBAaC9LA==;
+	bh=OItf/lyX8g0+zGDlXLMiv4J4001lqvNvYAylm+x6iNQ=; b=NA4Gyl66CRxS6R+mc1BAq0XU6o
+	LAu+i/ucxi7mANkXveEBWCzrdE1oDGrU+zGJS1LQGkqUlVJgN2US9aRjEK6t8J0w+5mBfS2gaUKsT
+	yR7SGoIZ5i65vnEhhKMN9NBlZqfo0yFT6X9FQb+9T5w9shTQU6pyd51xC8voTZ1pYszqU0hiZFeuG
+	8XdD1PJkf1f+/Py7NNRTV92ZZBg+jvSrqCY5as6h17IbXIYY+S9fnQDGYyXLT/aN3HyGXmu9mQe2t
+	4TWIMKq8dtgDDSOHpO9SWdSdeOaWM73G2FjbzzkT5VfjZ6By8t0qUW7xt03IC5PEAjPV6jRV5JULJ
+	bzi+b+Vg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbgFl-0000000FnPF-3PPx;
-	Thu, 10 Dec 2026 15:40:17 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbgM7-0000000Fok4-1aRE;
+	Thu, 10 Dec 2026 15:46:51 +0000
+Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbgFk-0000000FnNf-1bFU;
-	Thu, 10 Dec 2026 15:40:16 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6114362F06;
-	Thu, 10 Dec 2026 15:40:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FF6D1F00A04;
-	Thu, 10 Dec 2026 15:40:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796917215;
-	bh=ggoHSLejfLKvy3SDiHurk6qbQyLdOjjNsU+6Rs57gII=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bQVK/xJqahiPyGpUr9HMy+rv651XFj5k+af0n3YNcBCAfKq78bmsNOQhL4WR2YnDE
-	 Ev2C0dVdBdUfHV4LGkHekhrksaDsEFi0VpQmrtWZpTe6tkkI7M+1ntPyMtpq8IrVC5
-	 FzRiiFBVZjlVe/opQ9Um1HYLyPSkhkHI/5hhHVEG9ZyfyxsVyQeZglQ0O1pXrinomD
-	 C5cZaZXDN+uj/kGCztjM+rMLjle4zOq2aX+xxrj1UjjjoQ43GLVwi75A0/OcOgNmZh
-	 zpx9uc+CXnT64p86zBeYPPg39ydTO3ymYeoKAggUG/vUoCQy9sicyQJT73yna+EwUu
-	 BdMBIQ2Agdc6Q==
-Subject: Re: [PATCH net] net: ethernet: mtk_eth_soc: Free netdevs when
- mtk_add_mac() fails
-From: netdev-bot+sashiko@kernel.org
-To: alexguo1023@gmail.com
-Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Date: Thu, 10 Dec 2026 15:40:13 +0000
-Message-ID: <179691721395.3148.2873725317237593294@kernel.org>
-In-Reply-To: <179665778498.1183099.8246812044237467973@gmail.com>
-References: <179665778498.1183099.8246812044237467973@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	id 1xbgM3-0000000Foj9-2mKn;
+	Thu, 10 Dec 2026 15:46:49 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:In-Reply-To:References;
+	bh=OItf/lyX8g0+zGDlXLMiv4J4001lqvNvYAylm+x6iNQ=; b=srw1CtvEU30Q1qTY5yY9StaCZs
+	dX9JOPbC1AMCFtdFj2dq/zh1OggXGpHz7TaKQ4Xkv3a1OqFXElJ/GA5oR9ER8E+wymaqnSB1gy2hv
+	Bj0oLCNzoX9tPp3tZ3pu6lllv0zpCOo3UbVbi+x45iWjjzPVF4dybefAP5N9VMS5jdRfB8T6vI5cH
+	nA54UYnb60OTL9CsZutzEXXDcEjCL833RhE9kCDUz7RfdcfMpbaSHcR59bDOiGFnuXL0hhBOHCtek
+	3QSZSw+MuXUzF59+SmXojSLvSFZOvlVvheBstBuPwDJ4MNurvzKhf3dZIO8ceU3KO4MBgefO+xaVf
+	pQYFYH/g==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: arm@kernel.org
+Cc: soc@kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
+Subject: [GIT PULL] Rockchip dts32 changes for 7.5
+Date: Thu, 10 Dec 2026 16:46:44 +0100
+Message-ID: <Oux4kJLHSvagSi-q1mRfHA@sntech.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_074647_859033_21451EC4 
+X-CRM114-Status: GOOD (  13.06  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,164 +62,102 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Hi soc maintainers,
 
-Critical: 0 · High: 2 · Medium: 0 · Low: 0
+please find below a collection of 32bit devicetree changes for 7.5, so
+for the next merge window.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+I guess the most interesting addition here is the new RK3506 SoC with
+three Cortex-A7 cores and some boards using it.
 
-- [High] The patch now frees the net_devices of earlier MACs when a later
-  mtk_add_mac() fails, for example on nvmem -EPROBE_DEFER.
-- [High] The patch only unregisters the per-MAC netdevice notifiers when
-  mtk_add_mac() fails.
 
---
+Please pull.
 
-net: ethernet: mtk_eth_soc: Free netdevs when mtk_add_mac() fails
+Thanks
+Heiko
 
-This commit makes the -EPROBE_DEFER exit in mtk_add_mac() go through the
-free_netdev label and clears eth->netdev[id] and eth->mac[id] there. It
-also changes mtk_probe() to jump to err_unreg_netdev when mtk_add_mac()
-fails. As a result, MACs added earlier have their notifiers unregistered
-and their net_devices freed.
 
-> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> index 6c8b039fad415..cfe75cfce5536 100644
-> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-[ ... ]
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-> @@ -5294,7 +5296,7 @@ static int mtk_probe(struct platform_device *pdev)
->  		err = mtk_add_mac(eth, mac_np);
->  		if (err) {
->  			of_node_put(mac_np);
-> -			goto err_deinit_hw;
-> +			goto err_unreg_netdev;
->  		}
->  	}
+are available in the Git repository at:
 
-[Severity: High]
-Can the phylink instances of the earlier MACs still use their net_devices
-after this path frees them?
+  https://git.kernel.org/pub/scm/linux/kernel/git/mmind/linux-rockchip.git tags/v7.5-rockchip-dts32-1
 
-Each successful mtk_add_mac() creates a phylink that points into the
-net_device private area:
+for you to fetch changes up to 743ba54aef42bc937f304ec421e0dc8dd3368385:
 
-mtk_add_mac()
-    phylink = phylink_create(&mac->phylink_config,
-                             of_fwnode_handle(mac->of_node),
-                             phy_mode, mac_ops);
+  ARM: dts: rockchip: Add virtual and hypervisor timer irqs to rv1103b (2026-12-09 15:43:32 +0100)
 
-phylink_create() stores pl->config = config and
-pl->netdev = to_net_dev(config->dev). If the MAC node has an sfp phandle,
-phylink_register_sfp()->sfp_bus_add_upstream() also registers pl as the
-SFP bus upstream.
+----------------------------------------------------------------
+New SoC: RK3506 triple-core Cortex-A7
+New boards: ArmSoM Forge1, Luckfox Lyra variants
 
-I couldn't find a phylink_destroy() call anywhere under
-drivers/net/ethernet/mediatek/. Before this patch, the earlier net_devices
-were leaked on this path, so the stale pl still pointed at valid memory.
+Virtual+hypervisor irqs on rv1103b and a bunch of per-board changes
+and cleanups.
 
-Now take the case where MAC A is added and MAC B gets -EPROBE_DEFER from
-of_get_ethdev_address():
+----------------------------------------------------------------
+Detlev Casanova (3):
+      ARM: dts: rockchip: Rename rk3066a HDMI audio card
+      ARM: dts: rockchip: Rename rk3288-miqi HDMI audio card
+      ARM: dts: rockchip: Rename rk3288-tinker HDMI audio card
 
-mtk_probe()
-  goto err_unreg_netdev
-    mtk_unreg_dev()          /* only unregisters the notifier */
-    mtk_free_dev()
-      free_netdev(MAC A)     /* phylink_config freed, pl still live */
+Jonas Karlman (8):
+      dt-bindings: soc: rockchip: grf: Add RK3506 compatibles
+      ARM: dts: rockchip: Add support for RK3506
+      dt-bindings: arm: rockchip: Add Luckfox Lyra boards
+      ARM: dts: rockchip: Add Luckfox Lyra and Lyra Plus boards
+      ARM: dts: rockchip: Add Luckfox Lyra Ultra board
+      ARM: dts: rockchip: Add Luckfox Lyra Zero W board
+      dt-bindings: arm: rockchip: Add ArmSoM Forge1
+      ARM: dts: rockchip: Add ArmSoM Forge1 board
 
-If the SFP cage binds after this, sfp_register_socket()->sfp_register_bus()
-calls the upstream link_down and attach ops on the stale pl. Then
-phylink_sfp_attach() does:
+Krzysztof Kozlowski (1):
+      ARM: dts: rockchip: Replace spaces indentation with tabs on rk3229-xms6
 
-    pl->netdev->sfp_bus = bus;
+Shawn Lin (1):
+      ARM: dts: rockchip: Remove cap-mmc-highspeed from Omega4 sdmmc0
 
-That write lands in the freed net_device. If the cage is already
-registered, the SFP state machine callbacks run asynchronously and would
-also read pl->config and pl->netdev.
+Weihong Guan (1):
+      ARM: dts: rockchip: Add virtual and hypervisor timer irqs to rv1103b
 
-The commit message says the later cleanup steps on this path are no-ops,
-but it doesn't mention phylink. Should each MAC's phylink be destroyed
-with phylink_destroy(mac->phylink) before free_netdev()? That could go in
-mtk_free_dev() or in the mtk_add_mac() unwind.
+ .../devicetree/bindings/arm/rockchip.yaml          |  14 +
+ .../devicetree/bindings/soc/rockchip/grf.yaml      |   6 +
+ arch/arm/boot/dts/rockchip/Makefile                |   7 +-
+ arch/arm/boot/dts/rockchip/rk3066a.dtsi            |   2 +-
+ arch/arm/boot/dts/rockchip/rk3229-xms6.dts         |   4 +-
+ arch/arm/boot/dts/rockchip/rk3288-miqi.dts         |   2 +-
+ arch/arm/boot/dts/rockchip/rk3288-tinker.dtsi      |   2 +-
+ .../boot/dts/rockchip/rk3506-luckfox-lyra-plus.dts |  31 ++
+ arch/arm/boot/dts/rockchip/rk3506-luckfox-lyra.dts |   9 +
+ .../arm/boot/dts/rockchip/rk3506-luckfox-lyra.dtsi | 123 +++++
+ arch/arm/boot/dts/rockchip/rk3506-pinctrl.dtsi     | 594 ++++++++++++++++++++
+ arch/arm/boot/dts/rockchip/rk3506.dtsi             | 614 +++++++++++++++++++++
+ .../dts/rockchip/rk3506b-luckfox-lyra-ultra.dts    |  31 ++
+ .../dts/rockchip/rk3506b-luckfox-lyra-zero-w.dts   |  23 +
+ .../boot/dts/rockchip/rk3506b-luckfox-lyra.dtsi    |  99 ++++
+ .../boot/dts/rockchip/rk3506j-armsom-forge1.dts    | 223 ++++++++
+ arch/arm/boot/dts/rockchip/rv1103b-omega4.dtsi     |   1 -
+ arch/arm/boot/dts/rockchip/rv1103b.dtsi            |   4 +-
+ 18 files changed, 1781 insertions(+), 8 deletions(-)
+ create mode 100644 arch/arm/boot/dts/rockchip/rk3506-luckfox-lyra-plus.dts
+ create mode 100644 arch/arm/boot/dts/rockchip/rk3506-luckfox-lyra.dts
+ create mode 100644 arch/arm/boot/dts/rockchip/rk3506-luckfox-lyra.dtsi
+ create mode 100644 arch/arm/boot/dts/rockchip/rk3506-pinctrl.dtsi
+ create mode 100644 arch/arm/boot/dts/rockchip/rk3506.dtsi
+ create mode 100644 arch/arm/boot/dts/rockchip/rk3506b-luckfox-lyra-ultra.dts
+ create mode 100644 arch/arm/boot/dts/rockchip/rk3506b-luckfox-lyra-zero-w.dts
+ create mode 100644 arch/arm/boot/dts/rockchip/rk3506b-luckfox-lyra.dtsi
+ create mode 100644 arch/arm/boot/dts/rockchip/rk3506j-armsom-forge1.dts
 
-[ ... ]
 
-> @@ -5397,7 +5399,6 @@ static int mtk_probe(struct platform_device *pdev)
->  	mtk_mdio_cleanup(eth);
->  err_free_dev:
->  	mtk_free_dev(eth);
-> -err_deinit_hw:
->  	mtk_hw_deinit(eth);
->  err_wed_exit:
->  	mtk_wed_exit();
 
-[Severity: High]
-The commit message says the netdevice notifiers of earlier MACs are never
-unregistered, even though their private area gets freed. Is the same
-problem still reachable from the other gotos to err_free_dev in
-mtk_probe()?
-
-On MTK_QDMA SoCs, every MAC added by the loop has already done:
-
-mtk_add_mac()
-    register_netdevice_notifier(&mac->device_notifier);
-
-These later failures jump straight to err_free_dev and skip
-mtk_unreg_dev():
-
-mtk_probe() {
-    ...
-		err = devm_request_irq(eth->dev, eth->irq[MTK_FE_IRQ_TX],
-				       mtk_handle_irq_tx, 0,
-				       dev_name(eth->dev), eth);
-		if (err)
-			goto err_free_dev;
-    ...
-	if (err)
-		goto err_free_dev;
-
-	/* No MT7628/88 support yet */
-	if (!MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
-		err = mtk_mdio_init(eth);
-		if (err)
-			goto err_free_dev;
-	}
-    ...
-}
-
-mtk_free_dev() then calls free_netdev() on each net_device while its
-notifier_block is still on netdev_chain. The only
-unregister_netdevice_notifier() call is in mtk_unreg_dev().
-
-mtk_mdio_init() can return -EPROBE_DEFER from of_mdiobus_register(), for
-example when a PHY reset GPIO or a reset controller isn't ready yet. So
-this also looks reachable on an ordinary probe deferral. The next netdev
-event or register_netdevice_notifier() call, including the one on
-re-probe, would walk through the freed notifier_block.
-
-mtk_unreg_dev() already skips unregister_netdev() for netdevs that are not
-registered. Could these error paths also go through notifier
-unregistration?
-
-The mtk_mdio_init() failure case would need a label that skips
-mtk_mdio_cleanup(), because mii_bus is allocated but not registered at
-that point.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179665778498.1183099.8246812044237467973%40gmail.com
 
