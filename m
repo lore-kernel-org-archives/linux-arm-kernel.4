@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A166606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 09:03:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85CA6606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 09:08:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=21l2FPZP;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8bzYLHy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uZqOY37S;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouRXB374
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,58 +14,55 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0BD66GV6h7qXVGIEmOR4r1ouR2crjbVtcFIciqLNfqc=; b=21l2FPZPT3xGP/900bxBjZFwEb
-	UpNK6QeO5shmpuqNa8M8sI5dAOk5t/M7F8Ts8Jm1DuU7BxERGOH0XAZ7d++I9RMSfXEdVGo4AEoOH
-	xjwAvoSDDP7lyzhUxCpxyq4u/Uoke2ZckOFfY0Gb4AF/avOy3NAd8E6RtZ/2cbPh7fGh3lWawUGra
-	8ZeMueQH7p1CT7oJTy4yGWdgNfXkreJq/jDRFWmqFalp68vzvCT08SXKk0XJ3ySDo45xBFvYdiDiD
-	JzgAWjsOJUPKT+m+LcLDQCTodnwEnET8PXJ4UPC/9jHRTrmQXWbGBWdI0LSp+iEN5Yjkce+jzWjRM
-	5+/+PjJA==;
+	bh=UDzSQR7GyRXkFGDLY9/FcaXqPLELhu3UTWjTsfokcS4=; b=uZqOY37Sml31ZyXt8BsWhUoHBC
+	0wp6CtBKhft/0qRa001cFyz8N0keIL4KnU+RypZCT/n3HNu7emZ/Q8AfKgeyxsPuxPU9iWzO+3gAp
+	pqn+CLXKiamnQNrguim7xUGxThpy0sEWvYafJPLIqkHEHi8dWqeelIlgAswS5TsiKK7td3jVr7/Rd
+	Ute6M9kM7py8deOveV5Wk9a+mgOWPa1bJgrb66jLYFeKWBTXxHPPnb6PaB4AzO42Zdo80E7+et336
+	mzQCXQ1TWMfOm5QTvwi9pz5TpHYXpb+SMzHncUY+F7j82DIQcf6f8USKP/EMf/qajzbZq/LkN8d/H
+	w1NN/TLw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xba3W-0000000EGZJ-48f9;
-	Thu, 10 Dec 2026 09:03:14 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xba8L-0000000EH2S-2FMr;
+	Thu, 10 Dec 2026 09:08:13 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xba3V-0000000EGYs-49sj
+	id 1xba8I-0000000EH1M-1a3I
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 09:03:14 +0000
+	Thu, 10 Dec 2026 09:08:11 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E72AD443B7;
-	Thu, 10 Dec 2026 09:03:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A8701F0092B;
-	Thu, 10 Dec 2026 09:03:09 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 9D2196138A;
+	Thu, 10 Dec 2026 09:08:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 724F51F0092B;
+	Thu, 10 Dec 2026 09:08:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796893392;
-	bh=0BD66GV6h7qXVGIEmOR4r1ouR2crjbVtcFIciqLNfqc=;
+	s=k20260515; t=1796893689;
+	bh=UDzSQR7GyRXkFGDLY9/FcaXqPLELhu3UTWjTsfokcS4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=c8bzYLHyNEU5G+CHfS4RYV+OIolS9ZFBiM2+z7fDwhA34f3or+1I6g9sbowDSVosM
-	 Ks5pSf3M3lhEy6BgMHPjCiLpADOIqdhP30G/9PTXmD4h6dvddgO6YSHMoD7rbreXWG
-	 r4Tyg2SamFUgTxRG0xuE/b/oIfSEKKjNnXqpVr7KBKaaKZrHJ4XlG1ms5ptlnnOgwD
-	 QnoA043z97DUXFiUA7sk9Xg0Fx/6uFETAqAQ3XSqqMtrLIXqqBoiNzLPwHedHCShL9
-	 LR2e0rYgACtjJh5ugjR+ieBnfuvh9Ri1zPohSNBTCijZ8eAGAQIvTZMvYoJ7lpjdlB
-	 kEeYC2ZqpzRUQ==
-Date: Thu, 10 Dec 2026 10:03:07 +0100
-From: Lorenzo Pieralisi <lpieralisi@kernel.org>
-To: Thomas Gleixner <tglx@kernel.org>
-Cc: Sascha Bischoff <sascha.bischoff@arm.com>,
-	Marc Zyngier <maz@kernel.org>, Radu Rendec <radu@rendec.net>,
-	Timothy Hayes <timothy.hayes@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Fuad Tabba <fuad.tabba@linux.dev>
-Subject: Re: [PATCH v5 08/13] irqchip/gic-v5: Clean the allocated linear
- device table size
-Message-ID: <axpqy3Exk62o2Utf@red-moon>
-References: <20261209-host_gicv5_fixes-v5-0-1adf97b363aa@arm.com>
- <20261209-host_gicv5_fixes-v5-8-1adf97b363aa@arm.com>
- <87h5gmi27n.ffs@fw13>
+	b=ouRXB37420CYbmKgzF3qVazld8fLj4HekYOuODi/2vbXwQj86X44VPk1GNpQ2VcfK
+	 ShTXpehighby20Yii2qnc7Wikm9uUVCpR3qlcIU+VN2onnd3TJYtOy7xiPUW8zJfOx
+	 DWDgD0Bu1vfcujYvQTVavEe58hV1cF9+PyQsO4GoHBol1hLuJ+i9S+TZshqLDLpYVs
+	 rufr8Rgtv7GYLyry+HAyEabUM9ohFZdOissDgPxPEzilNxXjLEfKjKtPnsbdpTsYIo
+	 zv2SWowZJ9LFetwDqoecjiuzTChIzXwSdMJ2xagn5otQgFsgmjvN9DiGSjZ0qFboXA
+	 RNYwslSTEWY4g==
+Date: Thu, 10 Dec 2026 10:08:05 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+	Linus Walleij <linusw@kernel.org>, Lee Jones <lee@kernel.org>, linux-gpio@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, Jacky Huang <ychuang3@nuvoton.com>, 
+	Shan-Chun Hung <schung@nuvoton.com>
+Subject: Re: [PATCH v2 0/4] gpio: Unify the GPIO controller node check
+Message-ID: <cjejuqsabb2pdv7qaxm636oeb4hc2svogm5dloygcykap6lsvv@e5l5smypg2it>
+References: <20261208184412.470788-1-andriy.shevchenko@linux.intel.com>
+ <s6a7nuzcqxrlw7qgfogdk5bit45nhuw2naflrmzutw6gzpit63@k4bf4rdks7id>
+ <axlsdGiciYDpL2JM@ashevche-desk.local>
+ <3gmbzyws2milstwis7eqjzef6ynbjnielvhmn7a25t6r5do35s@2zk4b7agffig>
+ <axppidbfBJ6fZN4S@ashevche-desk.local>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <87h5gmi27n.ffs@fw13>
+In-Reply-To: <axppidbfBJ6fZN4S@ashevche-desk.local>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,42 +80,34 @@ X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 10:17:00PM +0100, Thomas Gleixner wrote:
-> On Wed, Dec 09 2026 at 16:41, Sascha Bischoff wrote:
-> > Recalculate the size after capping the DeviceID width.
+On Thu, Dec 10, 2026 at 10:57:45AM +0200, Andy Shevchenko wrote:
+> On Wed, Dec 09, 2026 at 04:16:07PM +0100, Bartosz Golaszewski wrote:
+> > On Wed, Dec 09, 2026 at 04:57:56PM +0200, Andy Shevchenko wrote:
+> > > On Wed, Dec 09, 2026 at 03:26:43PM +0100, Bartosz Golaszewski wrote:
+> > > > On Tue, Dec 08, 2026 at 07:35:09PM +0100, Andy Shevchenko wrote:
+> > > > > There are handful of drivers perform the same check in different variations
+> > > > > over and over with a potential to make subtle mistakes. Unify the check by
+> > > > > providing a new helper and convert a few users as an example.
+> > > > 
+> > > > Does this series have any dependencies? Sashiko failed to apply it. It
+> > > > looks good to me but I'd like the clanker to sign off anyway.
+> > > 
+> > > Yes, it was written in the changelog. And seems you applied that dependency
+> > > already. Do you know if it's possible to restart Sashiko?
+> > >
+> > 
+> > Arguably it wasn't written very clearly ("based on"?). I suggest using
+> > b4 dependencies.
+> > 
+> > And no, I didn't know I can restart Sashiko. How do I do it?
 > 
-> > -	sz = BIT_ULL(device_id_bits) * sizeof(*devtab);
-> > -	if (sz > KMALLOC_MAX_SIZE) {
-> > +	if (BIT_ULL(device_id_bits) * sizeof(*devtab) > KMALLOC_MAX_SIZE) {
-> >  		u8 device_id_cap = ilog2(KMALLOC_MAX_SIZE/sizeof(*devtab));
-> >  
-> >  		pr_warn("Limiting device ID bits from %u to %u\n",
-> >  			device_id_bits, device_id_cap);
-> >  		device_id_bits = device_id_cap;
-> >  	}
-> > +	sz = BIT_ULL(device_id_bits) * sizeof(*devtab);
-> 
-> I wouldn't have noticed if that didn't conflict. But now I looked deep
-> and really have to ask what's wrong with people?
-> 
-> The obvious proper fix is:
-> 
->  	u8 device_id_cap = ilog2(KMALLOC_MAX_SIZE / sizeof(*devtab));
-> 
->         if (device_id_bits > device_id_cap) {
->         	pr_warn();
->                 device_id_bits = device_id_cap;
->         }
->         
-> device_id_cap is a compile time constant and this simplifies the
-> condition and makes the code actually comprehensible.
-> 
-> Let me think about how to deal with stable tags and merge conflicts....
+> It seems no button for that, need to send a new version.
+>
 
-If that simplifies things we can drop this patch and send it when 7.4 lands,
-we will deal with stable backport failures then owing to 0af298e62e5c (that
-went in at 7.4-rc2 AFAICS).
+Ah, I misread it as you knowing this can be done, not a question.
 
-Thanks,
-Lorenzo
+No, I don't think it can be done, even when I'm logged in, there's no
+option for it. Please resend once your dependencies are in next.
+
+Bart
 
