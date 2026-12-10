@@ -2,150 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8C5A606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 19:29:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BD00606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 19:32:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Yvhutktg;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FNQVg9s6;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BCySzvxf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oyt0l2Nk;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dO/yGvYo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=VUXEHHLV5f/ilIXlklRDniv91LoyrDv70/wwAKIwwGU=; b=YvhutktgrMxl9+
-	X//cvpJ53jVyqNV6M7G76eCciBKouenbxTynptscGPzwvd0ZX8FSCDh6h1ZjMdI3eQVqL+9tdnfKN
-	Q6qntwHseMj0YCXISZ8lbowP1p1KzUSAXrUsthE5bdIeyZkaZAOwHuHRyOBODRwPnmJyd66+HPNDO
-	e/GK44R8iEwVJfzZ3jmvO41il9skW83kkQVUsFYL2yw498vHYCu2v8oZxDl/uJ0QwNxX31mGakiaJ
-	TeOTVnplXutPo+H+T3sZks5+jh1jR7LL0Dwu2tJ+LsF9rlgfw7ri4K9H6bJ9Us14/OzqaN79BakJp
-	ywT0uC4hPZfGXxVQqkjA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=6+2hKqrDTmk/4j1HtyRBS+M03/C5uMEG4lSipl26YHA=; b=oyt0l2NkqwTR312LqFIh/tUYIS
+	vSPDJIcAXCkzZj46fjUYtsUnD530fn/C1K6y6Eyr0B70+tV+b7lvTljhVRmlplvrLEcK97+NnCvV/
+	hMXVdFGZpP6iLTcZZgr7PfgQy7eAuhIQLBR8FiSoyuw5FHM4WAH8AXAMJ9HJxHqScwYHkWnOW7ySw
+	9NWSzt2WyT4QZ+2XefZIht3unwjJlNfLptdXvk0qYIGZ1VmOq/nxOgkW0mlip0Dk/+4zAuZ7mDD+r
+	7ajEspGG8G6TZqfKV9ek0W6LN9l2SshviZJzE3ODiJwqkAKbncI00pU7Ia7qMF0jo/gxhJYP6QyEc
+	hroZAfzw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbjpL-0000000GP4D-2STx;
-	Thu, 10 Dec 2026 19:29:15 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xbjsa-0000000GPSq-0dgX;
+	Thu, 10 Dec 2026 19:32:36 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbjpI-0000000GP3Q-1teA
+	id 1xbjsZ-0000000GPSi-0Cau
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 19:29:13 +0000
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAIVVkM1282407
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 19:29:11 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	VUXEHHLV5f/ilIXlklRDniv91LoyrDv70/wwAKIwwGU=; b=FNQVg9s6p2NLSAKp
-	0LwAoKRxh94vh2GeUKWGRk9sal0SNUp/ri6aTLNPkceI3Jc/g6j0HlGpOGNLlV7K
-	Y3/OcQT6kJMzH9zAQhZB6+v9EWUCO8oS3Mb85QUwv9NyAtiUnLRj1VC2bzxtIyrI
-	wtjRYeMXwpovOl2z3UcgBWxEQai8YtpR21ow/P5m7yJpBvZcXvKaF4OiDZcIJk5H
-	uurIf7iXOIL6Pdaufe22ifEzZ3es+9J8zBmVkJNKvX8TgTYnsDRbJQjeQd6THA5x
-	jAr2zEd1xHnISsM1LvvQwOivmwFfpzHvvwwE6wTpQ1o8Ix+ZH/qiay0JrKCL9u8D
-	wNdjCw==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfw169v73-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 19:29:11 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-383ec96a7deso96373eec.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 11:29:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796930951; x=1797535751; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=VUXEHHLV5f/ilIXlklRDniv91LoyrDv70/wwAKIwwGU=;
-        b=BCySzvxf3dhnJv++rIPCAfMjX6IZBy4EMO9d3BQE94NcsbKBQIMY4WRGbSrALs8ZPT
-         c4VUh5496O0xDrtctNxRDQOf7P0uTr+cAfcVI3XoHnakmEkQCimmzHJ+7IGL/OPuhFwq
-         AGjQtl3a/RDkRyUttLf+l09xXz9YiPF32l8m/NWtm/TUvJyCgc1CmqiqjKwpk5Jh09Nh
-         0jg/qUoutTT9dfWeLc40N7eOeCrOHQ8Pp0Leb3Yiw+rudjJXBitfPqGzzBaYSKlxn3d/
-         5bTH/JFCvkY/upuhI5YecKc+rUKGGUoikxEoWnQGlPmwWWmL+XCzURNEOG7X7rQTasDL
-         3U7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796930951; x=1797535751;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VUXEHHLV5f/ilIXlklRDniv91LoyrDv70/wwAKIwwGU=;
-        b=gwh8VkwjQuO7KVlEbjzoFs+/VZ9ABplTzT4512WrCZIBQxr4Fu2wKgV/IEIdaHn2vk
-         93aQ0+T6Ph4lq4ckTCjzH347C+751sxKqobg3a38DXeSn7fjrWVGSM8mfLNkUwFBAovL
-         A3x4ECNWPsCLcazMobE7iGU0qM9iyhXoTkGeHbF/dLM/w+KC5XxjlsgRGtwY9jcH1i3J
-         GKtgwdSGP3v58zPhMce/Ng8Y9JsxPr7pAGAXIG4Ld6pCRQm9vqW+//CpZfmtVuW+zQ0e
-         1iAS2tJtXXFV5IEvrC2q9VOHDwagh5Vg7JeZGh1e3ZasPnwfXbyiOGqg8zEQat64ZxFJ
-         RuJw==
-X-Forwarded-Encrypted: i=1; AL+hErGZScdm+JoP6fMLzLz/Eyr3nirGYZf4HHFID7nqToU81yT9MBbb6V1aIAn/T9CFwDd5R1aQ+q/5ymashOhx4lrh@lists.infradead.org
-X-Gm-Message-State: APuU4Z+CZ1kqRGQHFz3GQfhdVlmq7soYo3bcm6sLy+FuEYJGI9wf1Aaf
-	4gjGR3dxLin1gdXbF7jMPy5ee2M++ZFiV7aUkO4PjUXzmRBRqCRkxdvVNVQ+4g1XU9QQbxo4qgL
-	LU0U+ICCgYaEb5i0xH9uWPZJBePMinLodnJ2dN5Pq3/9XR4Wp+hEWMXjNl1GKVWAbczOl59AZEb
-	tTEA==
-X-Gm-Gg: AZFdTZcCYFlOgDPtKdef29nSE6NfIbApMIHY+4Ftc2Kcz5O6xy3GD/x5ZBEFTrlZNuw
-	2KwIiuL8kqr75TbKVZRP+2h1NIE4XscTptyXRVea+dlzwb/HG3lvvpgI2CO+fMy+w40wmO0fUWw
-	qAO88Apx30mjkCv1dvYildYXg8xtoAdXASs31EBtQ4KvTKfhcTWQebQYxZYbVSlAl4AIN6fspiq
-	e7e53NaaSCfaFKTrASKG7GED31u0NjAhZqimh3CHbEvuxwYi7LsGRkuXW6+bVo1rMbE5JMm5Vwv
-	Itxhs6j2Mx4Ud+4/hLgc2ZtbNezjjGK1aiMHPya0zZiYDhzFM3d30RH+hbdR9FMqiMV1oz2cozw
-	QEzgb25t8C+SyWcqbBcErhUe/7NncqMFwkb4OPJTjUuPvBCgz5G05WXYzpvtb16Hk3A+/afFNiA
-	==
-X-Received: by 2002:a05:7023:c012:b0:1a8:4997:65f6 with SMTP id a92af1059eb24-1b614ddf526mr420004c88.20.1796930950590;
-        Thu, 10 Dec 2026 11:29:10 -0800 (PST)
-X-Received: by 2002:a05:7023:c012:b0:1a8:4997:65f6 with SMTP id a92af1059eb24-1b614ddf526mr419967c88.20.1796930950008;
-        Thu, 10 Dec 2026 11:29:10 -0800 (PST)
-Received: from localhost ([50.35.35.18])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b615774fcbsm470013c88.14.2026.12.10.11.29.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:29:09 -0800 (PST)
-Date: Thu, 10 Dec 2026 11:29:05 -0800
-From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-To: Huang Yiwei <huang.yiwei@oss.qualcomm.com>
-Cc: sudeep.holla@kernel.org, cristian.marussi@arm.com, james.morse@arm.com,
-        ben.horgan@arm.com, andre.przywara@arm.com, robh@kernel.org,
-        krzk+dt@kernel.org, conor+dt@kernel.org, reinette.chatre@intel.com,
-        fenghuay@nvidia.com, arm-scmi@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-kernel@vger.kernel.org, trilok.soni@oss.qualcomm.com,
-        aiqun.yu@oss.qualcomm.com, yin.li@oss.qualcomm.com
-Subject: Re: [RFC PATCH 3/4] firmware: arm_scmi: Add SCMI protocol support
- for MPAM-Fb
-Message-ID: <20261210112905.000038a7@oss.qualcomm.com>
-In-Reply-To: <20261210113420.128-4-huang.yiwei@oss.qualcomm.com>
-References: <20261210113420.128-1-huang.yiwei@oss.qualcomm.com>
-	<20261210113420.128-4-huang.yiwei@oss.qualcomm.com>
-Organization: Qualcomm
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+	Thu, 10 Dec 2026 19:32:35 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 80AC2408B4;
+	Thu, 10 Dec 2026 19:32:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FABF1F0092B;
+	Thu, 10 Dec 2026 19:32:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796931154;
+	bh=6+2hKqrDTmk/4j1HtyRBS+M03/C5uMEG4lSipl26YHA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dO/yGvYoCJEfmh5PcYWtbPFI3LbLy1naZZf0ONlLTsci+I4Y8S6UelU0C+/fyiYnw
+	 Un4bR/KEkDpzklXc4PvcuvciTGYk4oCfzgY36pmhyVc4bCFlXSNvQm//WY3VJLyTZt
+	 Lqgb5eGhGGDSQnTfXjLrG4Hx+69tAXYptm20sqFVzxjwUhepQFdDtzT67TSNvNrHnj
+	 KrHJFa9XxuCuo+mfm6aJjbXb0AFNG5JE+4nF2cFNcI6wVReXCImWrjhHQxkcfSjPSE
+	 laS0bHHLi+9/uW9X7kcbk03dVYStrg5xkbOs8GZ4JAj5ogJxds0B3MrRcieQO53Glf
+	 CNE1I2afq79Ug==
+Date: Thu, 10 Dec 2026 14:32:32 -0500
+From: Brian Masney <masneyb@kernel.org>
+To: Chen-Yu Tsai <wens@kernel.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney@redhat.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Jernej Skrabec <jernej@kernel.org>,
+	Samuel Holland <samuel@sholland.org>, linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org
+Subject: Re: [GIT PULL] Allwinner clk changes for 7.5
+Message-ID: <axr-UNRHaPS2UOEV@x1g10>
+References: <axrtS-g701UJumBb@home.wens.tw>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3NyBTYWx0ZWRfXwWn050fVqyvJ
- FiEA51uBSj69soRZwrblIejOAtvqj4QSCBzhhWLlFuFsRYdcO9FaMI+luvjeu53nlDSdu9qrYoW
- s4Wn5uZh3tzLkpm266tb5z1eeH+dwJg=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3NyBTYWx0ZWRfX/Dy4m3/2U10w
- gCX4CHr9FAiXCfyqAv9LDICQb8LbcxrN9Msxl0gaWpjQEO3HJmv9BFSsIsRn7j2FFAIuxiH6Cbz
- oz3UuKoQcQagGXKGQIyKfcXyzP9AIQ0hVduX/lT3ysrbXQXqt1hO33Wssqu4NCs9IA8X5pe+0U/
- LKHlToonhJj9E3XP60CE13/xsbvqlPU9Jg0ds1mFecXna3S9OMRjunyFr16VG2k89u6LrC+V79C
- tF4yMmpEqiJ0DJ6bscEt20QcDVof881V1TgG8lDBHpLNPE0emYqK4lW160RzAqUD2OvFvog0iI6
- aqVf3bLTXOBEF46ONOAFcqLEZ2CxFbQ2FXfgNJAV4P6/QPYODms98s+UjMVjYotnZYlvVOrv2Tp
- /pSnpex9oefDCQc6gvny+rw3jmoZsU0ksORPZCiW49nk4+mdqjK5y8KBGsstUNqLy8Ik2ZjLw2K
- NPhNQV3uYNMjec1YQTA==
-X-Authority-Analysis: v=2.4 cv=bNqDs/+Z c=1 sm=1 tr=0 ts=6b1afd87 cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=7CQSdrXTAAAA:8 a=WbP_ZxFIo42xTGbIn0YA:9 a=CjuIK1q_8ugA:10
- a=scEy_gLbYbu1JhEsrz4S:22 a=a-qgeE7W1pNrGK8U0ZQC:22
-X-Proofpoint-GUID: agma1kdAezgF4HVxjvvLi37gEEjCC9-r
-X-Proofpoint-ORIG-GUID: agma1kdAezgF4HVxjvvLi37gEEjCC9-r
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 impostorscore=0 malwarescore=0 clxscore=1015
- lowpriorityscore=0 spamscore=0 bulkscore=0 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100077
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_112912_502028_E84958A8 
-X-CRM114-Status: GOOD (  20.12  )
-X-Spam-Score: -2.8 (--)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axrtS-g701UJumBb@home.wens.tw>
+User-Agent: Mutt/2.4.3 (2026-10-09)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -156,46 +71,120 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-23.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 10 Dec 2026 19:34:18 +0800
-Huang Yiwei <huang.yiwei@oss.qualcomm.com> wrote:
-
-> From: James Morse <james.morse@arm.com>
+On Fri, Dec 11, 2026 at 02:19:55AM +0800, Chen-Yu Tsai wrote:
+> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 > 
-> The Arm MPAM Firmware-backed (Fb) Profile describes an SCMI based
-> protocol to access "Memory System Components" (MSCs) in a "Memory System
-> Resource Partitioning And Monitoring" (MPAM) enabled system.
+>   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 > 
-> Add SCMI protocol support for MPAM-Fb MSCs. Implement the
-> MPAM_MSC_READ and MPAM_MSC_WRITE commands used by the MPAM driver to
-> access MSC registers through the SCMI channel. Only version 1.x of the
-> protocol is supported, as the message layout is only defined for that
-> version. The version advertised by the platform is checked, as the core
-> falls back to the version supported by the driver when it can't
-> negotiate a version with a platform advertising a newer one.
+> are available in the Git repository at:
 > 
-> Signed-off-by: Andre Przywara <andre.przywara@arm.com>
+>   https://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git tags/sunxi-clk-for-7.5
+> 
+> for you to fetch changes up to b5bf2acdefc53631921a0877243bc2c9bf18143e:
+> 
+>   clk: sunxi-ng: a523: export the main CCU OF module alias (2026-12-03 21:37:29 +0800)
+> 
+> ----------------------------------------------------------------
+> Allwinner Clock Changes for 7.5
+> 
+> The main addition this cycle is support for the Allwinner A733 main CCU
+> and PRCM (R-CCU) clock and reset controllers, along with dual-pattern
+> SDM support in the sunxi-ng library. The A733 DT bindings and header
+> IDs are shared with the A733 DTS changes, if we do end up landing them
+> this cycle.
+> 
+> For Display Engine 3.3, the clock and reset definitions were fixed, and
+> the plane-mapping registers are now exported via a regmap for the DRM
+> driver rather than being preset by the clock driver.
+> 
+> Several bugs across existing drivers and helpers were also fixed:
+> - Avoid 32-bit overflow in N-K-M rate calculations on 32-bit ARM
+> - A31: fix LCD CH0 and IEP clock mux bit widths
+> - R40: select REGMAP_MMIO in Kconfig
+> - H6: allow the S/PDIF clock to set the audio PLL rate, and keep both
+>   parents enabled while switching the VP9 clock
+> - H616: gate PLLs via their output enable bit instead of powering them
+>   down, register CPU and GPU PLL notifiers before their mux notifiers,
+>   fix the EMAC 25 MHz clock parent/divider, and allow S/PDIF to set the
+>   audio PLL rate
+> - A523: export OF module aliases for the main and MCU CCU drivers
+> 
+> ----------------------------------------------------------------
+> Arun Iyengar (4):
+>       clk: sunxi-ng: h616: Fix the EMAC 25 MHz clock parent and divider
+>       clk: sunxi-ng: h616: Let the S/PDIF clock set the audio PLL rate
+>       clk: sunxi-ng: h616: Gate the PLLs with their output enable bit
+>       clk: sunxi-ng: h616: Register GPU PLL notifier before mux notifier
+> 
+> Chen-Yu Tsai (1):
+>       Merge branch 'sunxi/shared-dt-ids-for-7.5' into sunxi/clk-for-7.5
+> 
+> Herman verschooten (1):
+>       clk: sunxi-ng: sun6i-a31: Fix LCD CH0 and IEP clock mux widths
+> 
+> Ilya Titov (1):
+>       clk: sunxi-ng: h616: register CPU PLL notifier before mux notifier
+> 
+> Jernej Skrabec (4):
+>       clk: sunxi-ng: h6: Let the SPDIF clock set the audio PLL rate
+>       clk: sunxi-ng: h6: Keep both parents running while switching VP9 clock
+>       clk: sunxi-ng: de2: Fix Display Engine 3.3 definitions
+>       clk: sunxi-ng: de2: Export register regmap for DE33
+> 
+> Junhui Liu (8):
+>       dt-bindings: clk: sun60i-a733-ccu: Add Allwinner A733 support
+>       clk: sunxi-ng: sdm: Add dual patterns support
+>       clk: sunxi-ng: a733: Add PRCM CCU
+>       clk: sunxi-ng: a733: Add PLL clocks support
+>       clk: sunxi-ng: a733: Add bus clocks support
+>       clk: sunxi-ng: a733: Add mod clocks support
+>       clk: sunxi-ng: a733: Add bus clock gates
+>       clk: sunxi-ng: a733: Add reset lines
+> 
+> Pengpeng Hou (3):
+>       clk: sunxi-ng: r40: select REGMAP_MMIO
+>       clk: sunxi-ng: a523: export the MCU CCU OF module alias
+>       clk: sunxi-ng: a523: export the main CCU OF module alias
+> 
+> Romain TISSERAND (1):
+>       clk: sunxi-ng: nkm: avoid 32-bit overflow in rate calculations
+> 
+>  .../bindings/clock/allwinner,sun60i-a733-ccu.yaml  |  107 +
+>  drivers/clk/sunxi-ng/Kconfig                       |   12 +
+>  drivers/clk/sunxi-ng/Makefile                      |    4 +
+>  drivers/clk/sunxi-ng/ccu-sun50i-h6.c               |    9 +-
+>  drivers/clk/sunxi-ng/ccu-sun50i-h616.c             |   59 +-
+>  drivers/clk/sunxi-ng/ccu-sun55i-a523-mcu.c         |    1 +
+>  drivers/clk/sunxi-ng/ccu-sun55i-a523.c             |    1 +
+>  drivers/clk/sunxi-ng/ccu-sun60i-a733-r.c           |  277 +++
+>  drivers/clk/sunxi-ng/ccu-sun60i-a733.c             | 2402 ++++++++++++++++++++
+>  drivers/clk/sunxi-ng/ccu-sun6i-a31.c               |   12 +-
+>  drivers/clk/sunxi-ng/ccu-sun8i-de2.c               |   82 +-
+>  drivers/clk/sunxi-ng/ccu_nkm.c                     |   30 +-
+>  drivers/clk/sunxi-ng/ccu_sdm.c                     |   52 +-
+>  drivers/clk/sunxi-ng/ccu_sdm.h                     |   29 +-
+>  .../dt-bindings/clock/allwinner,sun60i-a733-ccu.h  |  291 +++
+>  .../clock/allwinner,sun60i-a733-r-ccu.h            |   38 +
+>  .../dt-bindings/reset/allwinner,sun60i-a733-ccu.h  |  129 ++
+>  .../reset/allwinner,sun60i-a733-r-ccu.h            |   23 +
+>  18 files changed, 3492 insertions(+), 66 deletions(-)
+>  create mode 100644 Documentation/devicetree/bindings/clock/allwinner,sun60i-a733-ccu.yaml
+>  create mode 100644 drivers/clk/sunxi-ng/ccu-sun60i-a733-r.c
+>  create mode 100644 drivers/clk/sunxi-ng/ccu-sun60i-a733.c
+>  create mode 100644 include/dt-bindings/clock/allwinner,sun60i-a733-ccu.h
+>  create mode 100644 include/dt-bindings/clock/allwinner,sun60i-a733-r-ccu.h
+>  create mode 100644 include/dt-bindings/reset/allwinner,sun60i-a733-ccu.h
+>  create mode 100644 include/dt-bindings/reset/allwinner,sun60i-a733-r-ccu.h
 
-This doesn't look like a valid sign off chain to me.  What was
-Andre's role in this? Either Andre needs a co-developed or
-if they handled the patch on the path to you, the SoB should
-come after James' one.
+Pulled into clk-next
 
-
-> Signed-off-by: James Morse <james.morse@arm.com>
-> Signed-off-by: Huang Yiwei <huang.yiwei@oss.qualcomm.com>
-> ---
-> Huang Yiwei: reworked to provide typed msc_read() and msc_write()
-> operations that build the MPAM-Fb payload in the protocol, instead of a
-> generic message transfer operation.
-Other than that, LGTM
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-
+Brian
 
