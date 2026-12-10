@@ -2,70 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9940606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:44:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 389D8606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:45:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NkbKuJIC;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=FjqVn3No
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hwtWQ09r;
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=U+jTNWh0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:Content-Type:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=sNEr2WyB/U17V4cwwoo3ogCzbGKPuyHIJH5iGqs2er4=; b=NkbKuJIC0KaPeT
-	l5vAER4cN/kT9lkeb6JiZsQFcKeXCipH4QnVgI2HkaoGkeKOFsMUIJSjb1xmv5IKRWgMy91BBp5ps
-	jGiQejwykmJVmOFuy3IrnzJCEs8wOvF0GRhmH0HMcsjh3AUU6pCmFtMH0qUF8K4uZTqRttYHzMmTY
-	964xKXzjlalDcXXzhhPWLMG9bkrIpbf+lvNQMb5et4QTHtvsQm1RdL+rOvp1C1RmyqkUEEUiJMs2Q
-	XVezXGVfdKbJIOD2yHrINC12+CYpsT9LH+gDJ+bX67kXGjhFVBIO17af+PMIu+dQH3XiOrpgzlVrt
-	k3/XJfXhoNS5H/8a/6Qg==;
+	List-Owner; bh=RpV8IpWdLqTN/20z5+X6D7fbINHg9M63wYLOl02tnFc=; b=hwtWQ09r655O/d
+	3FKhEWfjoTw/2Jmw3vsr5A/TedEyK9whJyGmsa2D7xqMcy6TfOnRVyk8IGMXCJ0G6P+5gFozTb6UR
+	SHrVgXbvXcjZn2bZPzCaHZNIfNFjDRTWKejZVTFtchJ95UTmZ5WRiOStzmD+781bfDjSEd5AobIOr
+	s11xMmCAg4jXUq5CD95ev5rgKeYWysuwfi1Rl7vT0/o4l7RsHPcRpKTZC9zw0J9uXPaA41adwYjhL
+	GJmE3/8mzpkAHAO4JNAlDHIgDezMtKvcbktHAu3dLXBzaa6+saYgKTnd3O1EMixkZqYEAO/2tCqaX
+	zMTM6cqQY/HdYb7ZJtgg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdVq-0000000F4e5-3dVP;
-	Thu, 10 Dec 2026 12:44:42 +0000
-Received: from mail-m49197.qiye.163.com ([45.254.49.197])
+	id 1xbdWr-0000000F4qk-1LS7;
+	Thu, 10 Dec 2026 12:45:45 +0000
+Received: from mail-m49198.qiye.163.com ([45.254.49.198])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdVn-0000000F4dG-2Zqo
+	id 1xbdWn-0000000F4pb-3uHg
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 12:44:41 +0000
+	Thu, 10 Dec 2026 12:45:43 +0000
 Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70769d6a3;
-	Thu, 10 Dec 2026 20:44:34 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7076a3788;
+	Thu, 10 Dec 2026 20:45:37 +0800 (GMT+08:00)
 From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: p.zabel@pengutronix.de
-Cc: Frank.li@oss.nxp.com,
-	mchehab@kernel.org,
+To: peng.fan@oss.nxp.com
+Cc: abelvesa@kernel.org,
+	sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
 	Frank.Li@nxp.com,
 	s.hauer@pengutronix.de,
+	m202171776@hust.edu.cn,
+	dzm91@hust.edu.cn,
+	lyx2022@hust.edu.cn,
+	zero12113@hust.edu.cn,
+	mr.bossman075@gmail.com,
 	kernel@pengutronix.de,
 	festevam@gmail.com,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] media: coda: Fix potential use-after-free after VDOA removal
-Date: Thu, 10 Dec 2026 20:44:33 +0800
-Message-ID: <20261210124433.150553-1-liguangshuo@mail.sdu.edu.cn>
+Subject: Re: [PATCH 1/2] clk: imx: Manage the OF clock providers for i.MX8M and i.MX93
+Date: Thu, 10 Dec 2026 20:45:36 +0800
+Message-ID: <20261210124536.151416-1-liguangshuo@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <508510a91e4b23d5d78f2844edaa0176a0a0d7d2.camel@pengutronix.de>
-References: <20261107-0d0c29e10a-media-coda-1@mail.sdu.edu.cn> <av9mwwAmlRoDdU0d@lizhi-Precision-Tower-5810> <AFIAnACwLNbQUd1pcUL4gqo0.3.1795528942002.Hmail.202321181@mail.sdu.edu.cn> <508510a91e4b23d5d78f2844edaa0176a0a0d7d2.camel@pengutronix.de>
+In-Reply-To: <20261130032042.109355-1-peng.fan@oss.nxp.com>
+References: <20261128-f81b700d6c-u08-1@mail.sdu.edu.cn> <20261130032042.109355-1-peng.fan@oss.nxp.com>
 Content-Type: text/plain; charset="us-ascii"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25ffbe8fa03a1kunme27d2f8093318
+X-HM-Tid: 0aa25ffcddf103a1kunm593e4e95933e2
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTh1PVhlIHUNJSUNITx0fQ1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHhlDVh4eGk0fTh8dQ0lJSFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
 	VKS0tVSkJLQlkG
 DKIM-Signature: a=rsa-sha256;
-	b=FjqVn3NoHkzDg3RCbbVVveYNsTWsVdOu8DpOND3T++J9ixAiSR5glHX5W7jvkPNAH4PhbLEuoPNUPeYSiVga7zPDg7wyTa91BSDxq/ccL/i6rKQV6bf4PATONmAv0ZRLrfwLMdc4c3tAj5B9ZsOAFwlW+vKlQuHWe39SN4s0uyw=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=sNEr2WyB/U17V4cwwoo3ogCzbGKPuyHIJH5iGqs2er4=;
+	b=U+jTNWh01PIF85fiZTopgYqn9rrQSC8FErMdFQj8fLioZbOpOBo9rnrBIcRQhnQ3VTYir+2kBFeXgkIJ23bH9PJ3xVQd97WNsrzB0zMHc5zf5n0iKY10xVtoHyo3wtYZk55w7o+9Qo1TLH+eBINNlZ3Yn+Hb8XvCtyYzzIEevE0=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=RpV8IpWdLqTN/20z5+X6D7fbINHg9M63wYLOl02tnFc=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_044440_313151_43C83710 
-X-CRM114-Status: UNSURE (   4.63  )
+X-CRM114-CacheID: sfid-20261210_044542_221580_EE61CA22 
+X-CRM114-Status: UNSURE (   4.61  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -85,15 +91,14 @@ X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Philipp,
+Hi Peng,
 
-Thanks for the review. I see your point about the formats exposed
-by CODA.
+Thanks for the review. I shouldn't have assumed that runtime
+unload was supported just because a driver can be modular.
 
-Would you be happy with a device link to unbind CODA first, then
-clearing ctx->vdoa under the lock for any contexts still held by
-open files? CODA would keep ownership of those contexts until close.
-If so, I'll send a v2 without the extra reference count.
+Would you prefer to prevent manual unbind on these controllers
+and leave the provider registration alone? If that's the intended
+behaviour, I'll take that direction for v2.
 
 Thanks,
 Guangshuo
