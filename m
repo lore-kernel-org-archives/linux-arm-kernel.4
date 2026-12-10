@@ -2,103 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB02B606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 21:36:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41548606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 21:36:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gH7nuv39;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PM1j9fnX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=str5nL3o;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KNJ3s8mB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=RuHnOM7ptVea2fHevmvkLOPB+1DUSZzS3FQZQcySaW0=; b=gH7nuv39TGufV2FiNIr8EmVD0W
-	QoQJoD3sG+r1MYZMaLplL7AxAmu0FS2MT1OQ993UszR7Z50ye1IDgsFTGpYSbHOvwkPM/bz0qM+sD
-	j/y+2p4KCN9NlnrywxDeL+DpYYHb7GQz26pgbq9gh8H0lIlqZWdHMizY6rlMuRrv0Bi/sWQ96kY18
-	C6bt1AVa/mSQCf/WiUo0EqmnUwsC/QMOEeesec4y3C9jVgw4bL/RV7eXWHHNaDumCV0TJx6f+vRWm
-	O1c0fx656eTSHWXdb4AKehAhihKHHFXP3O1B1ncPRdJzAYWfSbbC93cpdA7dIHVPAeBgvN+BYeTuL
-	qZ4mYuNQ==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=P55AsUWEjufmSrzBBmUWKe6kiMNN5DC2FtT3JTlpV6E=; b=str5nL3o5MoZ3m
+	yR4vPuJhyd5WYLcR6q8jHcq3bRJ02/OcQcM2tqjLtsSsacrccq1peTjW2jsRLwyz8hIVcc0dsoVPm
+	skxPZSpE4MRa8ZfYi+ejMHomzYDzSDrhFge9CcZU32VLrGS+RFxvtT8qa8f6HiCbxIV/XeRzuYIy8
+	7HRLBfWRkpJzb5TSFpMyE46ZhwggddT/k/ZjGsWvz7pFRZrAWryiK5QIUjPjcth8KH7Zi7I2XaPLe
+	5pJgEBSQjb8JV+ufUMMClfMK8ViunVb8V1Dh69XQ3F0uN0i2PAeuIkJ1/ElJDgguRDvEcFzbjW8w5
+	JDgDg0cPmD1rgPlKiZBA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbloa-0000000Gi7w-2xR8;
-	Thu, 10 Dec 2026 21:36:36 +0000
+	id 1xblog-0000000GiB4-1EM0;
+	Thu, 10 Dec 2026 21:36:42 +0000
 Received: from mail-oo1-xc2e.google.com ([2607:f8b0:4864:20::c2e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbloX-0000000Gi7A-43Bd
+	id 1xblob-0000000Gi8T-2my7
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 21:36:36 +0000
-Received: by mail-oo1-xc2e.google.com with SMTP id 006d021491bc7-70b875f6f1fso345230eaf.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 13:36:33 -0800 (PST)
+	Thu, 10 Dec 2026 21:36:38 +0000
+Received: by mail-oo1-xc2e.google.com with SMTP id 006d021491bc7-71bf012f440so237944eaf.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 13:36:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796938593; x=1797543393; darn=lists.infradead.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=RuHnOM7ptVea2fHevmvkLOPB+1DUSZzS3FQZQcySaW0=;
-        b=PM1j9fnX8XkBs6vWctgmAxkGbv+T6ICsRrwmkf6yQjSRR1J+yozVnvPCVo99///qc5
-         OZaj4+4ZVckiJy+ccCwBUjBXa1DohwEKfLmetnvS6vwRpjx6T+95PXDdzGUbRqb7NGu0
-         WAMMZ8UP5UfrtAlcvhzVTSkFbg/aoCibzovG5i8ldv+QGbLQZ2Ow3I4Q+WWW+a3rccsp
-         iIYlFbCfsCccvRgIhlT13Q1LlwcnRyif06QC/F8Y3M5cVGIidaWs8/CK1/lZKugrxbO1
-         G/N4C5oje5c0eTbM1/9TXffNWOHPpnc+8DCUGwE2ESDSMmrNmnj341GiVjSGTog0wXgA
-         BrcQ==
+        d=gmail.com; s=20260707; t=1796938597; x=1797543397; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=P55AsUWEjufmSrzBBmUWKe6kiMNN5DC2FtT3JTlpV6E=;
+        b=KNJ3s8mBa0Rhq1vEnKvJInPNVpJ7vOHjepwtdKI3eUa+pMKSu2GXpOWH4nEMUhcEmB
+         cUhLhsB5WGxt2q5cOXxXHSzcaPJxef29jWsG2k1izw6yDeOn864LZteWFwpimSVhuzP4
+         m4qd+2LXcdEJgJZQH8mtNU1Oa+DHadsqhQ6X2k9Ff49I9IDkLTd22Fosnnw/89hLYFnd
+         CgTknv9N3p5o1n1sPIn3T02yhqMz1XWbRUcnXRjyOD+RsVoLn/1cJmz7PVLA0lu/b8uQ
+         dAalAm6/1q7fmMgw4rFrcmfHErLEy2y3xjr1ixOr0aMD12j23zSHbD0QjDwuNvcivTeA
+         IgIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796938593; x=1797543393;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=RuHnOM7ptVea2fHevmvkLOPB+1DUSZzS3FQZQcySaW0=;
-        b=dOu8zHhbf1yrdgtpr01A/FOFf2SiNfoH+1KRDQ4qwkrWTssgHvO5qzmB4w9EPax3HV
-         SZokb89GwIjMUeYBFuWxw11xXWLjou2dBju44Deu5D5YV4++KD971Tkf4RhnaQaoou63
-         4tbMON/eEFmEoAeE4YXaSwxPGL4TXChGJ4lGz5bzuvTub1cIW902Fi65MIbWPv2Pu33x
-         tEVosYVQMRtg0ptRbMh+quyfq2Min06Kr5kKuNnwbCnHmIRTjn25nMf1a42gtFCc3+X1
-         IehNnsiWq7fRLBePKglWUb+8vhItPs11mAuTk8ZM0Qz6TK3zSqkCVNvcH0h+eeXyVxeq
-         yptQ==
-X-Forwarded-Encrypted: i=1; AL+hErGzGnolW4IhxQqF7qeaPMC44UWyYZRJ1r4Sekn+X2lsRlnGGmBEOyC6hI0WrVZvE3vxAB05JJTdwGYk8onePjxl@lists.infradead.org
-X-Gm-Message-State: APuU4Z+QxEqR+P6MAUeMebvBZAVoi4cyO6mXJd6X3/6l57s4Tnfq9B1y
-	4y2KlijoYY8Q0GgtNZtotc9A0L3YJPYwyTKK0DlqxYfhjyGwUWGUlGQw
-X-Gm-Gg: AZFdTZeF/GHlkOc7Nq000DjVa7Vhw2YpE+8/7SnJ6RqToFeAmOvMVFmYAx3PK446SdD
-	QAkfYSt+hMPL97e8jgxbKcYRQxG/MpbNVr1xhU4qqhwSLLtrcqHMG5mHaE8TwtiJv4VEF9cUuSH
-	tSr21pYZmCzHmkcWZxBv/LaJIVaBROeqizxatlpFgFZihb5E3eWs4tHSvaWmpPM6DULu36Hxf0X
-	S5qO3kVP8o1uRCETDQc8+kISLL5d5NSRbQsgpXPi8jFHqFRGZYTh5LJV9PofoNO3GSIgxbSPiZM
-	Aa+sQzQO6fWYWVi+wTPdYFRZdSFZN7o8WtpPQjW94JjDka9nYwxIFhSyv9ZIzIQZ8ucoWpK7h0k
-	yo/d8l5cAzcGyrIuaicLvy5MPxqPDuBteU2mnc30oMOeNdGJ4Kwk4ePGD5gKwG7vI/66G6KE5gJ
-	xA9Dp9gTScQGjG37HxxfFV8YlhDJPU4fbq4XdOyTlHmR8GN0MIr7yHbbbcQ3eXv0fGm8YxGNHUM
-	ncceYJXkZV8BycptEb+1qNSEDlYHuqT1xAGWXyHORDJ9eiAbvk94YUJVnvFQLgYki4OIVJCGBWv
-	QtirD5VUCu/GUMPKNmTC2gWURe1t8WY4bTQMNehNmUozS1aodN3W9ZXij6R5mSXitKNobmHY/WB
-	yf+ZtRVfVzYtVAz7Y6b7qk5AEQC/NqNGVDbWcmvLnH9P7I5mI7Z+17hLV4gtylazsTVo3WXU4xg
-	88RlDYaUGj4U+xQr3fpNMsqirUzgdad4yPLPNlNPRJV6WL2n3W3TeUMVfV9MljGSWV88LarCcYM
-	wMG
-X-Received: by 2002:a05:6820:1a0c:b0:71a:eb63:f390 with SMTP id 006d021491bc7-71c4cf803d6mr256711eaf.57.1796938592611;
-        Thu, 10 Dec 2026 13:36:32 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796938597; x=1797543397;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=P55AsUWEjufmSrzBBmUWKe6kiMNN5DC2FtT3JTlpV6E=;
+        b=rElulyanpc6RwEz5dSIBkFkraUTk8kT5uZxZfHP4ADHtibd41PhVy6lAWX/QdvowcD
+         hTYbkNqZixo+lvD5eYXVqKH4cv2h106sqGn8BBxRB06OYapiipSA8ubdBtVgIo1CHM7R
+         0I/nEZDQYH+1r1+EU5H/nRdFEsUNtx2uFJ/V0NOmap1IycD5oM8IkofxO6Tn9yIkgR+3
+         z+CkESshlsIZuYwlutjgW062mzONTzBNOArSjvid1WWeSiId59Zjxg4Ah7hgQ/ufzX2q
+         lTgr6H2u95pNIHtQnz9xda9WGJeglwEZY7kO/j4hmndxxBJ/ind1WesCTqWXsaMT7In5
+         DPyg==
+X-Forwarded-Encrypted: i=1; AL+hErHiGpecgmuAfhwBXm1MdPiJPRS8xLhWmZdmNTor3mnEc7omjaOOb57Q6X4jNWQtE5WwZSuyzwWgaluXOqJf2Ee1@lists.infradead.org
+X-Gm-Message-State: APuU4Z/6N1pRilwnQYRHlbXqal2HLUegQ0jOsZq55C2gwgEPyKb2f8LF
+	pmJpvPgCYvg3ZRhr4PjpJpoAOeGiK/PRyheLqmeBWJjiTkPsx0wxayqi
+X-Gm-Gg: AZFdTZf/Ago1V/Ad3kjnp4SXrOxkselBhTFnf/5ANq8UDjLGHXH8EIjUAifVMi3vK2F
+	+n1m/l5rx6IAI4XiegQ3iiVJpY1b0yiUYQGZepTNnlZr5Yo2lfGo/Jrs8jzSBZp+i7tkVqItqvD
+	4MPsF+Ss6UQ2sMzgPkizZIYCGEftVj3lWD0tdqqP6Fg72oDxX096ofiHVao7K1f5l1Iq2DInPLv
+	8utwaECh6DPIr2CbuyyWf8yaoKElBTPSO9tRbGWwNgxL2p55AzbRSQ8C3lJuwuwkiV9Ns2vnweg
+	Qg20jcvIu3nymZHoOfgqDVoAPmXoVNxiVl53hDWwtVxW1rvJ1U9L1RU0eBX04fCnIJmzUQN9aDn
+	v+sMrR6pM7YoyWcYgl24GAitNVm16LtjAdZdT7s/vJqAsSfviPsTVnqbvxUhDFyIPybdQhFfcet
+	MT+RfIycjhABXUZAlkSAsbrRew8ePQS9QLLNR4SHUgJtWsUuInRXF5xzeI+5BjAWNCdLj/b3E7t
+	Vc6ENI2H0UdJS1c5hBKmUDxJU+2L1OwqA/R/7FhRVNBEK6JAWQWJq74Nk68+tR6BZZkF/lI6vuU
+	3hInatdfXc3vEFj1BeZq8tyy+3Ow94lDMMoTFd3aSmtUkwvF+2jwKWIaDmiTKKfBTr0ONIUdGjE
+	ei8PeXH1eSNRhZmFJimusBGXpf+U0c9VWYckV/FbT8F5XkUsJJeiakMwf5grXH6OoD/yzCU2skm
+	9foTqZrpDgffTWnKALBde7xoKzUnmPfdFdnEZTyAeqyLCWvrxlC+QfQuImr37xAC65Ahkr3YSPs
+	Tpk
+X-Received: by 2002:a05:6820:184c:b0:702:31a1:9049 with SMTP id 006d021491bc7-71c4cf4b865mr260478eaf.36.1796938596856;
+        Thu, 10 Dec 2026 13:36:36 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c4d400549sm173286eaf.1.2026.12.10.13.36.31
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c4d400549sm173286eaf.1.2026.12.10.13.36.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 13:36:32 -0800 (PST)
+        Thu, 10 Dec 2026 13:36:36 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Subject: [PATCH v16 0/8] serial: 8250: serialize DMA cancellation with
- buffer reuse
-Date: Thu, 10 Dec 2026 14:36:23 -0700
-Message-Id: <20261210-submit-serial-8250-dma-cancel-v1-v16-0-1c9fbfa68c5e@gmail.com>
+Date: Thu, 10 Dec 2026 14:36:26 -0700
+Subject: [PATCH v16 3/8] serial: 8250_omap: serialize RX DMA completion and
+ flushing
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WU3W7bMAyFXyXw9byJlESRvdp7DLvQD9V4aNotS
- YMNRd99dDpgroMBnhEYkCF+PCQP8zKc9DjpabjbvQxHvUyn6enRDkAfdkPd58d7HadmHwZ0SOA
- QxtNzOUzncY7LDyNjdGM75LHmx6oP4wXGgo47B2WpMBjm+1H79POa48vXt7Mxvmk9z9z5RsknH
- cvRCPv5k1046o9P/8xAf6h26dkEn9/Qb5T6dDB1dzvXK/rGTVph9YBBUow5SQwxUHI+K2Lh5K6
- ofK57K/Nu58mF0nP2GSpCEElNoQMA2WXIFgu5x1zeRyVpzYnvvfioGIMmcc1OzJy63YdCoUtI7
- 6PY5egIGofqTBqFmsh6zF2LNkhSiVMR6atcrZRgInOHzgTCWDvlUKy65qV2rTEwon8fFRyzZYK
- MqVht2SpB5y0LWJVWb0eQlIhXucgE9iYFvYkzaYip9wAarFwWZTRU8OtcTFE0avc9WkdSas7UQ
- XfsXXVNA4kgYR1mL+yn0/np+Otqvwtcx7jdaPZzo3a12UhH7/zn+0OeHj6aB67wCy6BuAGIBrR
- WaY6gngXWQL8E+g1Ab8CWuIuGGsTjGhj+FxjmklMU8yV7e6+BcQkMG4DRgDYuFGJBbjcK6X+BZ
- EDqnswF0CPRGpiWwLQBmGaFHLM1qJjTwxrIS6BsALIBfW+RSvYRta2B8hdoxA1AmRVClJqzzSX
- wGghuSeQtznbznMkWrrUisdw4EWCJ3FI1zNtCnoK2msm3m8HAYl3s2YLEq3l8sFZWjDHeIP0Su
- cXfMG9M4Zi6hSStNwaHxcqg22JImHemkLlRKzv7S79BxiVyiyVh3hqWnLGFShDqEvn6+vob1Aa
- 7ylcHAAA=
-X-Change-ID: 20261021-submit-serial-8250-dma-cancel-v1-b208f84e89c1
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-submit-serial-8250-dma-cancel-v1-v16-3-1c9fbfa68c5e@gmail.com>
+References: <20261210-submit-serial-8250-dma-cancel-v1-v16-0-1c9fbfa68c5e@gmail.com>
+In-Reply-To: <20261210-submit-serial-8250-dma-cancel-v1-v16-0-1c9fbfa68c5e@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Jiri Slaby <jirislaby@kernel.org>, Raul E Rangel <rrangel@chromium.org>, 
  =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
@@ -123,8 +111,8 @@ Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
  linuxppc-dev@lists.ozlabs.org, James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_133634_069137_82984D13 
-X-CRM114-Status: GOOD (  16.38  )
+X-CRM114-CacheID: sfid-20261210_133637_727138_3AC18277 
+X-CRM114-Status: GOOD (  20.55  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -136,392 +124,235 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Reserve canceled transmit and receive storage until DMA and its completion
-callbacks have retired. Serial-core write backpressure protects a flushed
-TX FIFO while normal transfers continue to DMA directly from that FIFO.
+When shutdown or runtime suspend flushes RX concurrently with the DMA
+callback, both can account the same transfer and insert its bytes into
+the flip buffer. The callback holds the port lock, while the flush paths
+relied on a private RX DMA lock that the callback no longer takes.
 
-The preparatory patches separate OMAP's locked TX completion processing,
-serialize asynchronous write wakeups, and fix OMAP RX locking and shutdown
-ordering. Serial-core reservation helpers then protect 8250 TX storage.
-Flushing empties the logical queue immediately. While the old transfer owns
-its storage, write_room() reports zero and write-ready notifications wait for
-retirement. Failed termination retains the reservation until normal
-completion, without advancing the reset FIFO. DMA retirement releases the
-reservation independently of port readiness. Serial core keeps writes and
-write-ready notifications gated during shutdown until successful startup
-or resume. Flushes still notify threads waiting for the logical FIFO to
-empty, independently of whether its storage can be reused.
+Use the port lock for completion, submission and all flushes, and remove
+the now redundant RX DMA lock. During runtime suspend, try the lock
+before resetting the UART or changing its wakeup state: a port-lock
+holder may already be waiting for this PM transition. If the port is
+busy, leave the hardware active and queue a delayed autosuspend attempt.
+With a zero delay, returning -EBUSY alone does not schedule a retry.
+Disable the retry work and drain it before unregistering the port.
 
-RX delivers paused data before the PIO fallback and retires callbacks in
-process context. Track FIFO access separately from buffer retirement so
-PIO and the DesignWare empty-FIFO timeout handling can run once DMA has
-released the FIFO. Initially retry ambiguous pause failures so a successful
-pause or reported completion can make the buffer stable. Keep receive interrupts
-masked meanwhile, preserving the requested enables in the IER shadow.
-Back off pause retries from 1 ms and use synchronous termination after a
-one-second retry budget. Report the discarded pending payload and allow new
-RX DMA after the old transfer and callbacks have retired. Keep ownership
-and RX masking while failed termination retries back off to one second;
-completion and shutdown wake the worker immediately. Reset retry state for
-each flush. Explicitly unsupported pause and confirmed DMA errors retain
-the PIO fallback until reopen. Shutdown excludes new retirement work before
-releasing the channels.
-
-Final shutdown retains both channels and their storage until synchronous
-termination succeeds. Retry failed channels outside the port lock, starting
-with a 1 ms sleep and doubling it up to one second to limit sustained
-retries. Report the initial error, ongoing failures at five-second
-intervals tracked separately for each teardown, and recovery once both
-channels have stopped and drained. A channel that never stops can block
-system suspend or, during port removal, other UART registrations. Its
-buffers and callback state must stay alive while DMA may still use them.
-
-DMA providers must drain completion callbacks before the serial driver
-can release their storage. The classic DesignWare synchronization series
-[0], DW AXI stop and pause series [1], and Tegra pause capability fix [2]
-are tracked separately.
-
-The series applies to tty-next after the 8250 DMA shutdown [4], channel
-configuration [5], RX accounting [6], TX transfer-length [7] and TX
-runtime PM [8] fixes, followed by the serport write-wakeup deferral [3]
-and the Intel MID RX timeout fix [9]. The serport change is in input/next
-as 4a3ba07716bd, but not yet in this tty-next base. The prerequisite
-below identifies the posted v2 of that patch.
-
-[0] https://lore.kernel.org/r/20261121-submit-dw-dma-synchronize-v1-v12-0-f51eb635209d@gmail.com/
-[1] https://lore.kernel.org/r/20261120-submit-dw-axi-dma-stop-pause-v1-v9-0-48ab58961d6e@gmail.com/
-[2] https://lore.kernel.org/r/20261109-submit-tegra186-dma-pause-caps-v1-v2-1-accf568bf0cc@gmail.com/
-[3] https://lore.kernel.org/r/20261028-submit-serport-write-wakeup-v1-v2-1-c05d96259985@gmail.com/
-[4] https://lore.kernel.org/r/20261204-submit-serial-8250-dma-shutdown-v1-v2-1-ebc7ee4852f1@gmail.com/
-[5] https://lore.kernel.org/r/20261204-submit-serial-8250-dma-config-errors-v1-v2-1-fbfbd59a41bc@gmail.com/
-[6] https://lore.kernel.org/r/20261204-submit-serial-8250-dma-rx-accounting-v1-v2-1-f84eb4abbb2d@gmail.com/
-[7] https://lore.kernel.org/r/20261204-submit-serial-8250-dma-tx-length-v1-v3-1-7a6250992bd6@gmail.com/
-[8] https://lore.kernel.org/r/20261204-submit-serial-8250-tx-pm-shutdown-v1-v2-1-f32936284ef7@gmail.com/
-[9] https://lore.kernel.org/r/20261204-submit-serial-8250-mid-rx-lock-v1-v2-1-7c773895f58d@gmail.com/
-
+Fixes: 789898416749 ("serial: 8250: 8250_omap: Move locking out from __dma_rx_do_complete()")
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
-Changes in v16:
-- Batch Atmel PIO receive and release the port lock for SysRq. Allow two
-  TX writes on non-FIFO ports when TXRDY permits; limit DMA and PDC TX
-  spans only on mappings that require cache synchronization.
-- Retry OMAP runtime suspend after port-lock contention even when the
-  autosuspend delay is zero. Drain the retry work before removing the port.
-- Restart a queued XON/XOFF at startup or when a CTS stop is lifted,
-  even if ordinary output remains software-stopped.
-- Document what a permanently stuck DMA channel can block during teardown.
-- Rebase on tty-next. Drop the MA35D1 TX locking change: the upstream
-  interrupt handler now holds the port lock across transmit_chars().
-- Link to v15: https://patch.msgid.link/20261207-submit-serial-8250-dma-cancel-v1-v15-0-89aa2d4c614c@gmail.com
+ drivers/tty/serial/8250/8250_omap.c | 68 ++++++++++++++++++++++---------------
+ 1 file changed, 41 insertions(+), 27 deletions(-)
 
-Changes in v15:
-- Use irq_work for DECstation console TX restarts, let interrupts run
-  during the SB1250 drain, and narrow Atmel's IRQ-off sections. Keep
-  Atmel PDC RX interrupts masked when half-duplex TX has stopped RX.
-- Serialize OMAP RX with the port lock alone. Defer runtime suspend
-  before touching the UART if the lock is busy.
-- Gate CTS and runtime-PM TX restarts on FIFO ownership and port
-  readiness. Report no write room after port detachment.
-- Wake writers once per flushed transfer, after restoring OMAP
-  registers. Keep the RS485 console path independent of DMA state.
-- Link to v14: https://patch.msgid.link/20261204-submit-serial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com
+diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
+index f89eaf9962e5..8f328246fac3 100644
+--- a/drivers/tty/serial/8250/8250_omap.c
++++ b/drivers/tty/serial/8250/8250_omap.c
+@@ -146,8 +146,8 @@ struct omap8250_priv {
+ 	u32 calc_latency;
+ 	struct pm_qos_request pm_qos_request;
+ 	struct work_struct qos_work;
++	struct delayed_work suspend_retry_work;
+ 	struct uart_8250_dma omap8250_dma;
+-	spinlock_t rx_dma_lock;
+ 	bool rx_dma_broken;
+ 	bool throttled;
+ 
+@@ -622,6 +622,14 @@ static void omap8250_uart_qos_work(struct work_struct *work)
+ 	cpu_latency_qos_update_request(&priv->pm_qos_request, priv->latency);
+ }
+ 
++static void omap8250_retry_autosuspend(struct work_struct *work)
++{
++	struct omap8250_priv *priv;
++
++	priv = container_of(to_delayed_work(work), struct omap8250_priv, suspend_retry_work);
++	pm_runtime_autosuspend(priv->uport->port.dev);
++}
++
+ #ifdef CONFIG_SERIAL_8250_DMA
+ static int omap_8250_dma_handle_irq(struct uart_port *port);
+ #endif
+@@ -771,8 +779,10 @@ static void omap_8250_shutdown(struct uart_port *port)
+ 	guard(serial8250_rpm)(up);
+ 
+ 	flush_work(&priv->qos_work);
+-	if (up->dma)
++	if (up->dma) {
++		guard(uart_port_lock_irq)(port);
+ 		omap_8250_rx_dma_flush(up);
++	}
+ 
+ 	serial_out(up, UART_OMAP_WER, 0);
+ 	if (priv->habit & UART_HAS_EFR2)
+@@ -898,7 +908,6 @@ static int omap8250_rs485_config(struct uart_port *port,
+ #ifdef CONFIG_SERIAL_8250_DMA
+ static int omap_8250_rx_dma(struct uart_8250_port *p);
+ 
+-/* Must be called while priv->rx_dma_lock is held */
+ static void __dma_rx_do_complete(struct uart_8250_port *p)
+ {
+ 	struct uart_8250_dma    *dma = p->dma;
+@@ -911,6 +920,8 @@ static void __dma_rx_do_complete(struct uart_8250_port *p)
+ 	int			ret;
+ 	u32			reg;
+ 
++	lockdep_assert_held_once(&p->port.lock);
++
+ 	if (!dma->rx_running)
+ 		goto out;
+ 
+@@ -992,15 +1003,12 @@ static void omap_8250_rx_dma_flush(struct uart_8250_port *p)
+ 	struct omap8250_priv	*priv = p->port.private_data;
+ 	struct uart_8250_dma	*dma = p->dma;
+ 	struct dma_tx_state     state;
+-	unsigned long		flags;
+ 	int ret;
+ 
+-	spin_lock_irqsave(&priv->rx_dma_lock, flags);
++	lockdep_assert_held_once(&p->port.lock);
+ 
+-	if (!dma->rx_running) {
+-		spin_unlock_irqrestore(&priv->rx_dma_lock, flags);
++	if (!dma->rx_running)
+ 		return;
+-	}
+ 
+ 	ret = dmaengine_tx_status(dma->rxchan, dma->rx_cookie, &state);
+ 	if (ret == DMA_IN_PROGRESS) {
+@@ -1009,16 +1017,13 @@ static void omap_8250_rx_dma_flush(struct uart_8250_port *p)
+ 			priv->rx_dma_broken = true;
+ 	}
+ 	__dma_rx_do_complete(p);
+-	spin_unlock_irqrestore(&priv->rx_dma_lock, flags);
+ }
+ 
+ static int omap_8250_rx_dma(struct uart_8250_port *p)
+ {
+ 	struct omap8250_priv		*priv = p->port.private_data;
+ 	struct uart_8250_dma            *dma = p->dma;
+-	int				err = 0;
+ 	struct dma_async_tx_descriptor  *desc;
+-	unsigned long			flags;
+ 	u32				reg;
+ 
+ 	/* Port locked to synchronize UART_IER access against the console. */
+@@ -1030,8 +1035,6 @@ static int omap_8250_rx_dma(struct uart_8250_port *p)
+ 	if (priv->rx_dma_broken)
+ 		return -EINVAL;
+ 
+-	spin_lock_irqsave(&priv->rx_dma_lock, flags);
+-
+ 	if (dma->rx_running) {
+ 		enum dma_status state;
+ 
+@@ -1044,16 +1047,14 @@ static int omap_8250_rx_dma(struct uart_8250_port *p)
+ 			p->ier &= ~(UART_IER_RLSI | UART_IER_RDI);
+ 			serial_out(p, UART_IER, p->ier);
+ 		}
+-		goto out;
++		return 0;
+ 	}
+ 
+ 	desc = dmaengine_prep_slave_single(dma->rxchan, dma->rx_addr,
+ 					   dma->rx_size, DMA_DEV_TO_MEM,
+ 					   DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
+-	if (!desc) {
+-		err = -EBUSY;
+-		goto out;
+-	}
++	if (!desc)
++		return -EBUSY;
+ 
+ 	dma->rx_running = 1;
+ 	desc->callback = __dma_rx_complete;
+@@ -1073,9 +1074,7 @@ static int omap_8250_rx_dma(struct uart_8250_port *p)
+ 	}
+ 
+ 	dma_async_issue_pending(dma->rxchan);
+-out:
+-	spin_unlock_irqrestore(&priv->rx_dma_lock, flags);
+-	return err;
++	return 0;
+ }
+ 
+ static int omap_8250_tx_dma(struct uart_8250_port *p);
+@@ -1534,8 +1533,7 @@ static int omap8250_probe(struct platform_device *pdev)
+ 	priv->calc_latency = PM_QOS_CPU_LATENCY_DEFAULT_VALUE;
+ 	cpu_latency_qos_add_request(&priv->pm_qos_request, priv->latency);
+ 	INIT_WORK(&priv->qos_work, omap8250_uart_qos_work);
+-
+-	spin_lock_init(&priv->rx_dma_lock);
++	INIT_DELAYED_WORK(&priv->suspend_retry_work, omap8250_retry_autosuspend);
+ 
+ 	platform_set_drvdata(pdev, priv);
+ 
+@@ -1626,6 +1624,7 @@ static int omap8250_probe(struct platform_device *pdev)
+ 
+ 	return 0;
+ err:
++	disable_delayed_work_sync(&priv->suspend_retry_work);
+ 	dev_pm_clear_wake_irq(&pdev->dev);
+ 	pm_runtime_put_sync(&pdev->dev);
+ 	flush_work(&priv->qos_work);
+@@ -1640,6 +1639,7 @@ static void omap8250_remove(struct platform_device *pdev)
+ 	struct uart_8250_port *up;
+ 	int err;
+ 
++	disable_delayed_work_sync(&priv->suspend_retry_work);
+ 	err = pm_runtime_resume_and_get(&pdev->dev);
+ 	if (err)
+ 		dev_err(&pdev->dev, "Failed to resume hardware\n");
+@@ -1795,13 +1795,22 @@ static int omap8250_runtime_suspend(struct device *dev)
+ {
+ 	struct omap8250_priv *priv = dev_get_drvdata(dev);
+ 	struct uart_8250_port *up = priv->uport;
++	bool flush_rx = up && up->dma && up->dma->rxchan;
++	unsigned long flags;
++	int ret = 0;
++
++	/* A port-lock holder may be waiting for this PM transition. */
++	if (flush_rx && !uart_port_trylock_irqsave(&up->port, &flags)) {
++		/* With zero autosuspend delay, -EBUSY alone does not arm a retry. */
++		if (pm_runtime_enabled(dev))
++			queue_delayed_work(system_freezable_wq, &priv->suspend_retry_work, 1);
++		return -EBUSY;
++	}
+ 
+ 	if (priv->habit & UART_ERRATA_CLOCK_DISABLE) {
+-		int ret;
+-
+ 		ret = omap8250_soft_reset(dev);
+ 		if (ret)
+-			return ret;
++			goto out_unlock;
+ 
+ 		if (up) {
+ 			/* Restore to UART mode after reset (for wakeup) */
+@@ -1811,8 +1820,13 @@ static int omap8250_runtime_suspend(struct device *dev)
+ 		}
+ 	}
+ 
+-	if (up && up->dma && up->dma->rxchan)
++	if (flush_rx)
+ 		omap_8250_rx_dma_flush(up);
++out_unlock:
++	if (flush_rx)
++		uart_port_unlock_irqrestore(&up->port, flags);
++	if (ret)
++		return ret;
+ 
+ 	priv->latency = PM_QOS_CPU_LATENCY_DEFAULT_VALUE;
+ 	schedule_work(&priv->qos_work);
 
-Changes in v14:
-- Rebase the TX reservation checks onto the split runtime-PM start path.
-  Keep high-priority flow-control characters on the upstream PM path.
-- Drop the independent BUSY-safe divisor fix from the prerequisites.
-- Refresh the references to the DesignWare DMA provider series.
-- Link to v13: https://patch.msgid.link/20261113-submit-serial-8250-dma-cancel-v1-v13-0-b857f2617ece@gmail.com
-
-Changes in v13:
-- Extract the locked RX flush retry step and tie the timeout diagnostic
-  directly to the failed attempt, following Andy's review.
-- Share the initial and repeated DMA termination calls in a do/while loop,
-  retaining each channel's successful retirement and the retry timing.
-- Group the serial-core transmit declarations after the write-wakeup helper
-  and add the requested spacing before the DZ port-lock guard.
-- Reference the posted DW AXI termination and pause fixes v5.
-- Link to v12: https://patch.msgid.link/20261111-submit-serial-8250-dma-cancel-v1-v12-0-9e3456bc2555@gmail.com
-
-Changes in v12:
-- Move the OMAP EFR2 clear after IRQ draining so DMA handlers and the PIO
-  timeout workaround cannot restore timeout behavior during shutdown.
-- Collect Raul's Reviewed-by for RX DMA retirement.
-- Link to v11: https://patch.msgid.link/20261109-submit-serial-8250-dma-cancel-v1-v11-0-6364edca63d6@gmail.com
-
-Changes in v11:
-- Bound ambiguous RX pause retries to one second, then stop and drain the
-  old transfer before permitting new RX DMA, following Raul's proposal.
-  Report the discarded payload without disabling DMA until reopen.
-- Retry failed synchronous RX termination with exponential backoff, keeping
-  FIFO and buffer ownership reserved and allowing shutdown to take over.
-- Handle explicitly unsupported pause immediately and reference the latest
-  posted provider synchronization, stop/pause and capability fixes.
-- Keep the SB1250 modem-change condition on one line and use __set_bit()
-  for the SCCNXP wakeup bitmap, following Andy's review.
-- Collect Raul's Reviewed-by for retaining DMA resources on termination
-  failure.
-- Link to v10: https://patch.msgid.link/20261108-submit-serial-8250-dma-cancel-v1-v10-0-e6227ddb95b1@gmail.com
-
-Changes in v10:
-- Rebase onto tty-next at 6628e7d4c6b2, retaining the latest posted versions
-  of the prerequisites.
-- Warn once per stalled RX flush without a shared rate limit, so concurrent
-  stalls on different ports and later stalls on the same port are reported.
-- Remove OMAP shutdown notifications for the unused generic RX pause worker.
-- Use consistent TX cancellation predicates and the shared RX-running helper,
-  simplify condition formatting, and describe OMAP locking with Context:.
-- Spell retry intervals as explicit multiples of the time-unit constants.
-- Use the public bitmap header for SCCNXP wakeup iteration and leave the
-  unrelated event-handler iterator type unchanged.
-- Share and document the low-water write-wakeup check used by serial-core
-  readiness and generic 8250/OMAP TX DMA completion.
-- Explain why ambiguous pause failures retain the transfer instead of using
-  timeout-triggered PIO recovery, distinguishing data preservation from
-  termination safety and documenting the possible indefinite RX stall.
-- Track final-termination progress reporting separately for each teardown,
-  reporting ongoing failures at five-second intervals without a shared
-  rate limiter. Keep the initial failure and recovery reports
-  unconditional.
-- Collect Raul's Reviewed-by tags for the first six patches.
-- Link to v9: https://patch.msgid.link/20261102-submit-serial-8250-dma-cancel-v1-v9-0-9159caade148@gmail.com
-
-Changes in v9:
-- Back off pending RX pause retries from 1 ms to one second, wake the worker
-  on completion and shutdown, and report prolonged stalls once per flush
-  through a rate-limited warning. Reset the delay for each new flush.
-- Lock ST ASC startup's transmit servicing and RX interrupt enable after
-  requesting the IRQ, covering write wakeups from an empty FIFO as well.
-- Wake logical-FIFO drain waiters after a flush even while TX storage is
-  reserved or the port is not ready, keeping line-discipline write-ready
-  callbacks deferred until writes are allowed.
-- Use plain port locking where interrupt context or an enclosing IRQ-saving
-  lock already supplies the required exclusion, retaining IRQ-saving locks
-  in workers, tasklets and mixed-context callers.
-- Separate OMAP RX completion/flush locking and shutdown IRQ draining into
-  two preparatory fixes, with their own rationale and Fixes tags.
-- Place the new delay header before the existing include block.
-- Back off failed final DMA termination retries from 1 ms to a one-second
-  cap. Report the initial failure, rate-limit ongoing failures with elapsed
-  time and current RX/TX errors, and report successful recovery.
-- Link to v8: https://patch.msgid.link/20261029-submit-serial-8250-dma-cancel-v1-v8-0-3fd56ba352ed@gmail.com
-
-Changes in v8:
-- Retain RX transfers after ambiguous pause failures and retry in the worker
-  until pause succeeds or completion is reported, preserving delayed data
-  while masking RX interrupts and allowing shutdown to take over.
-- Retain both DMA channels and their storage during final shutdown until
-  synchronous termination succeeds, retrying failures outside the port lock.
-- Update the serport write-wakeup prerequisite to the posted v2.
-- Cover DZ transmit servicing, DECstation ZS TX/modem handling and
-  JSM Classic modem notifications with the port lock.
-- Defer ZS console-triggered TX restart to a worker, preserving the
-  port-before-SCC lock order and draining work during teardown.
-- Release Lantiq's private hardware lock before write-wakeup callbacks.
-- Assert the port-lock contract in uart_write_wakeup().
-- Retain the tx_running guard in generic and OMAP TX callbacks.
-- Publish OMAP's shutdown gate before the final RX flush, serialize
-  RX completion and runtime-suspend flushes with port and RX DMA locks,
-  and drain its UART interrupt before releasing DMA state.
-- Link to v7: https://patch.msgid.link/20261027-submit-serial-8250-dma-cancel-v1-v7-0-985a023ba4b4@gmail.com
-
-Changes in v7:
-- Rebase onto tty-next at 6b4b543fa187.
-- Use v4 of the DesignWare BUSY-safe fractional-divisor prerequisite.
-- Use an unsigned long bitmap and for_each_set_bit() for SCCNXP
-  deferred write wakeups, with unsigned port indices.
-- Narrow SB1250 modem-status locking to shared-state updates and
-  avoid taking the port lock for RX-only interrupts. Keep TX FIFO
-  consumption and interrupt masking serialized with writers.
-- Link to v6: https://lore.kernel.org/r/20261024-submit-serial-8250-dma-cancel-v1-v6-0-6f366591f566@gmail.com
-
-Changes in v6:
-- Use v2 of the DesignWare BUSY-safe fractional-divisor prerequisite.
-- Serialize CLPS711x TX servicing and interrupt-enable state with the
-  port lock. Use non-waiting IRQ disable in stop_tx(), skip queued TX
-  interrupts after stopping, and drain the handler outside the lock
-  during shutdown.
-- Make the Atmel RX/TX tasklets and SB1250 termios locking IRQ-safe
-  alongside their interrupt-handler locking, preserving the caller's
-  interrupt state when releasing the port lock.
-- Report RX DMA recovery after releasing the port lock, keeping the
-  state changes and interrupt-enable restoration serialized.
-- Link to v5: https://patch.msgid.link/20261024-submit-serial-8250-dma-cancel-v1-v5-0-9e52968928d2@gmail.com
-
-Changes in v5:
-- Add the posted serport write-wakeup deferral as a prerequisite for the
-  caller-locking preparation.
-- Add a preparatory patch serializing asynchronous write-wakeup callers
-  with the port lock, including indirect CTS and transmit-helper calls.
-  Keep sleeping register accesses outside the lock and defer SCCNXP
-  notifications until its controller lock is released.
-- Use the separately posted DesignWare BUSY-safe fractional-divisor fix
-  and Intel MID RX DMA timeout locking fix as prerequisites, leaving five
-  patches in this series.
-- Separate serial-core write readiness from DMA storage reservations. Record
-  retirement during startup and shutdown while keeping writes and wakeups
-  gated until the port is ready.
-- Wake deferred writers after successful startup or resume, including when
-  reopening with a retained FIFO, and restart any retained queued output.
-- Keep the write-ready notification pending while retained output is at or
-  above the normal wakeup threshold, until TX completion drains it.
-- Publish resume readiness under the TX restart lock without releasing a
-  reservation that may belong to a newly flushed transfer.
-- Release 8250's TX reservation after shutdown has stopped DMA and unmapped
-  the source; serial core retains control of write readiness.
-- Link to v4: https://patch.msgid.link/20261023-submit-serial-8250-dma-cancel-v1-v4-0-e759de1839de@gmail.com
-
-Changes in v4:
-- Retain flushed TX reservations through shutdown and failed resume. Release
-  them after successful resume, or when allocating a new FIFO on reopen,
-  so retirement cannot wake writers into a closing port.
-- Treat RX flush as complete once the channel is inactive, and clear the
-  shutdown guard before startup configures the UART and tests interrupts.
-- Check completion after a failed pause so a transfer that finished before
-  its callback acquired the port lock is delivered and retired normally.
-- Keep DesignWare's BUSY-safe divisor setter after fractional-divisor
-  discovery, writing DLF and DLL/DLH only after confirming DLAB.
-- Link to v3: https://patch.msgid.link/20261023-submit-serial-8250-dma-cancel-v1-v3-0-d78f9e4c4932@gmail.com
-
-Changes in v3:
-- Defer write-ready wakeups while flushed TX storage is reserved, and
-  serialize the flush wakeup with the reservation under the port lock.
-- Suppress ordinary TX starts during the reservation while preserving
-  high-priority flow-control characters, which use separate storage.
-- Separate RX FIFO access from callback retirement, allowing PIO and the
-  DesignWare empty-FIFO timeout workaround after a successful pause and
-  termination while keeping the receive buffer reserved.
-- Use the existing IER shadow for requested enables and a shared register
-  writer to keep receive interrupts masked throughout DMA error recovery,
-  including termios, RS485, modem-status and overrun-backoff updates.
-- Preserve the timeout-enable bit across stop_rx(), exclude late shutdown
-  interrupts from PIO, and avoid FIFO resets during RX DMA recovery.
-- Preserve the completion-path LSR read after stop_rx(), while gating DMA
-  resubmission on the receive interrupt enable.
-- Pack the cancellation flags after moving all their accesses under the
-  port lock, including the recovery worker's snapshot and initialization.
-- Apply the early-return, shared-helper and line-wrapping cleanups.
-- Link to v2: https://patch.msgid.link/20261022-submit-serial-8250-dma-cancel-v1-v2-0-088ea51e3891@gmail.com
-
-Changes in v2:
-- Add serial-core helpers to reserve flushed transmit storage until DMA
-  retirement. Apply write backpressure during that interval and keep normal
-  TX using the FIFO directly, replacing the private transmit buffer in v1.
-- Document the flush callback's reservation, writer backpressure and
-  retirement requirements, including release before shutdown returns.
-- Split the OMAP completion refactor into a preparatory patch and move
-  the RZ/N1 preparation-order and shutdown PM fixes to independent
-  submissions, keeping four patches in this series.
-- Take runtime PM references around worker UART accesses, and leave normal
-  RX retirement to release ownership without reading LSR or restarting DMA.
-- Synchronize the queued TX ranges before preparing the descriptor and
-  return the mapping to CPU ownership before releasing the reservation.
-- Keep the TX transfer length separate from FIFO cancellation, so a failed
-  termination can account completion without advancing the reset FIFO.
-- Exclude late RX flush work during shutdown, including Intel MID DMA
-  timeout interrupts which are independent of UART_IER.
-- Accept DMA_IN_PROGRESS after successful pause, and recover from failed
-  pause, termination or DMA_ERROR before handing the receiver to PIO.
-- Preserve stop_rx() and shutdown across recovery, and retain the
-  DesignWare empty-FIFO timeout workaround when receiving through PIO.
-- Apply the requested guard spacing and container_of() formatting.
-- Link to v1: https://patch.msgid.link/20261021-submit-serial-8250-dma-cancel-v1-v1-0-efe2b89f2303@gmail.com
-
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Jiri Slaby <jirislaby@kernel.org>
-To: Richard Genoud <richard.genoud@bootlin.com>
-To: Nicolas Ferre <nicolas.ferre@microchip.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Claudiu Beznea <claudiu.beznea@tuxon.dev>
-To: "Maciej W. Rozycki" <macro@orcam.me.uk>
-To: Jacky Huang <ychuang3@nuvoton.com>
-To: Shan-Chun Hung <schung@nuvoton.com>
-To: Pali Rohár <pali@kernel.org>
-To: Frank Li <Frank.Li@nxp.com>
-To: Sascha Hauer <s.hauer@pengutronix.de>
-To: Pengutronix Kernel Team <kernel@pengutronix.de>
-To: Fabio Estevam <festevam@gmail.com>
-To: Timur Tabi <timur@kernel.org>
-To: Peter Ujfalusi <peter.ujfalusi@ti.com>
-To: Vignesh Raghavendra <vigneshr@ti.com>
-To: Tony Lindgren <tony@atomide.com>
-To: Raul E Rangel <rrangel@chromium.org>
-To: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Patrice Chotard <patrice.chotard@foss.st.com>
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-serial@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: imx@lists.linux.dev
-Cc: linuxppc-dev@lists.ozlabs.org
-
----
-James Hilliard (8):
-      serial: 8250_omap: separate locked TX DMA completion processing
-      serial: serialize asynchronous write wakeups with the port lock
-      serial: 8250_omap: serialize RX DMA completion and flushing
-      serial: 8250_omap: quiesce DMA IRQ handling before shutdown
-      serial: core: allow drivers to reserve flushed transmit storage
-      serial: 8250: drain canceled TX DMA before reusing its buffer
-      serial: 8250: retire canceled RX DMA before reusing the receive buffer
-      serial: 8250: retain DMA resources when termination fails
-
- drivers/tty/serial/21285.c          |   2 +
- drivers/tty/serial/8250/8250.h      |  67 +++++-
- drivers/tty/serial/8250/8250_core.c |   2 +-
- drivers/tty/serial/8250/8250_dma.c  | 453 +++++++++++++++++++++++++++++-------
- drivers/tty/serial/8250/8250_dw.c   |  28 ++-
- drivers/tty/serial/8250/8250_omap.c | 131 +++++++----
- drivers/tty/serial/8250/8250_port.c |  37 ++-
- drivers/tty/serial/Kconfig          |   1 +
- drivers/tty/serial/atmel_serial.c   | 112 +++++----
- drivers/tty/serial/clps711x.c       |  23 +-
- drivers/tty/serial/cpm_uart.c       |   2 +
- drivers/tty/serial/dz.c             |  10 +-
- drivers/tty/serial/fsl_lpuart.c     |   2 +-
- drivers/tty/serial/jsm/jsm_cls.c    |   6 +-
- drivers/tty/serial/jsm/jsm_neo.c    |   9 +-
- drivers/tty/serial/lantiq.c         |  12 +-
- drivers/tty/serial/max3100.c        |   6 +-
- drivers/tty/serial/max310x.c        |   9 +-
- drivers/tty/serial/mux.c            |  13 +-
- drivers/tty/serial/mvebu-uart.c     |   2 +
- drivers/tty/serial/mxs-auart.c      |   2 +
- drivers/tty/serial/sb1250-duart.c   |  36 +--
- drivers/tty/serial/sccnxp.c         |  43 +++-
- drivers/tty/serial/serial_base.h    |   7 +
- drivers/tty/serial/serial_core.c    | 131 +++++++++--
- drivers/tty/serial/serial_port.c    |   2 +
- drivers/tty/serial/st-asc.c         |   2 +
- drivers/tty/serial/ucc_uart.c       |   6 +-
- drivers/tty/serial/zs.c             |  94 ++++++--
- drivers/tty/serial/zs.h             |   3 +
- include/linux/serial_core.h         |  35 ++-
- 31 files changed, 992 insertions(+), 296 deletions(-)
----
-base-commit: 0fc23d8d9db8e31249755a7954546703ae22b870
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
-change-id: 20261021-submit-serial-8250-dma-cancel-v1-b208f84e89c1
-prerequisite-patch-id: 3604bfaa3a1c214997de1f11162b81a4541af5ab
-prerequisite-patch-id: 79dd093ffb35e254e790dffb8887faf51b64f947
-prerequisite-patch-id: 80a5061d84c055a64c760268febed179c687b99f
-prerequisite-patch-id: 7dbb404baf1f861982cf6a4b755d39cfec548223
-prerequisite-patch-id: 40881d81a27b3a1aa45203d171214faaf2197768
-prerequisite-patch-id: 76506fd9b234c7268227ff41e4d0989e82a1a433
-prerequisite-patch-id: 48659e5ef3f5fb377d0b751f0830c0de4699262c
-
-Best regards,
---  
-James Hilliard <james.hilliard1@gmail.com>
+-- 
+2.53.0
 
 
