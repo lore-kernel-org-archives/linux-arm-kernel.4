@@ -2,74 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11D4E606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 20:17:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15505606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 20:22:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JwOtguAn;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Llk7IFWR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pQaEn0aS;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NPaFY1Aj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=m5n9sHS2TbREDQp2aqmduLEAQvNoIFzQBNmqTXLls3k=; b=JwOtguAnbwI3SPyRX/0sWeMCpn
-	ndBJwnCVidr97XWJ/8O7sAqd1/j/vZqdO0whZ/888BAe1Arbhvpz3M3xKOMU8vS3kp0wyKS9SmWHU
-	FPEMGaEQTlc3spRl1RaVTwPIkPQNa5kE9DiIw3RCl0anYL/QaJO0tnz1fWBs3ls1R/ZWXGssROj0f
-	suHvVfukhwFRWnc7c06KlQKYBS5TznFWLj70yKzcqkN+JIJItXqZstPuQa/KsHANLo2AN/xRIp0Bi
-	twNVzUTaZIY4aDcmVZH2kP1VSYx61AkevHYicJkSaZ8PCOmreXIO426oRZLRxGR4xde1/u5Jik7L7
-	Ld1b/FPw==;
+	bh=APBXFebgZmoBfiJJgo5bzIab7ycJKOCqhg0TObdmLYg=; b=pQaEn0aSFwP87xdzjiDgQ89XJD
+	20rL/jSA1ssBGK8EEYIRpxBdVWVhF1o40rCsdoVBKhgCLJWeIvik6iF6wZbhddhkZV0ArkEWBD0r8
+	Nn+7fvD0YvH7WowDyqD/0Uq2R4Zex0FagtnQyC3lhRqnUXz4VTrO3mRkAa3wtJEEvVhan1qzHRWak
+	ZnctPjdd2GCg2PCabj9KvBHVdwdXFriB8TuVzPhJ+ycb9pdPFsHTGTfn5EPh4zljRz+lIJXdlph0l
+	Yr+KP55A/TEUncmh84P3SOXo2PVN/kKN6hn8kUUAScHgmDdFYrkpWIkR7ZpbrheKFd8vhV1SXC4xv
+	b0lJtiZA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbkZc-0000000GWBV-0e8j;
-	Thu, 10 Dec 2026 20:17:04 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbkZa-0000000GWBL-3SFL
+	id 1xbkey-0000000GWdL-0H4V;
+	Thu, 10 Dec 2026 20:22:36 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbkev-0000000GWck-0s8P
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 20:17:02 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EE26F601C7;
-	Thu, 10 Dec 2026 20:17:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDF7F1F0092B;
-	Thu, 10 Dec 2026 20:17:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796933821;
-	bh=m5n9sHS2TbREDQp2aqmduLEAQvNoIFzQBNmqTXLls3k=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Llk7IFWR9AeqrW+3UFUuM+hFjGMzsJuEvgAMY/jaJTRgsDZ/XkXfNZGBPtzmwmVAp
-	 SWXjMppwO8fbII9rvluiPdQnM8deS9jG7SDytv9bZEFrLE2oxI/iBWMz7jmOnE1Ryw
-	 sK2kLsfIyeyyxyf1Ekh4KIVh8OzlwJ8ieAFFqQn7i3dC33ekVTkajAwqbRZttwTY/q
-	 eTg4+4yRDaOr6KYPBNNSCkY7td7J7XAMp4oI+M9/nJGKwhSOroNWDp8P0B/EKSlaQF
-	 n1ArVdy/oWLWOxs7Vaxr0WLgvSPBdfAny/CgNwh3Ppv+q00LZ3XjB+BTMD6TYcI3pk
-	 yM89BxAoALNqw==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Zxyan Zhu <zxyan0222@gmail.com>, Richard Cochran
- <richardcochran@gmail.com>, John Stultz <jstultz@google.com>, Jonathan
- Corbet <corbet@lwn.net>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S .
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Maxime
- Chevallier <maxime.chevallier@bootlin.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Stephen
- Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, Maxime
- Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue
- <alexandre.torgue@foss.st.com>, Russell King <rmk+kernel@armlinux.org.uk>,
- Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, Huacai Chen
- <chenhuacai@kernel.org>, Zxyan Zhu <zxyan0222@gmail.com>
-Subject: Re: [RFC net-next 1/3] ptp: add shared-memory mmap for physical PHC
-In-Reply-To: <20261210123421.2340826-2-zxyan0222@gmail.com>
-References: <20261210123421.2340826-1-zxyan0222@gmail.com>
- <20261210123421.2340826-2-zxyan0222@gmail.com>
-Date: Thu, 10 Dec 2026 21:16:58 +0100
-Message-ID: <87mrqchow5.ffs@fw13>
+	Thu, 10 Dec 2026 20:22:34 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EF8C81476;
+	Thu, 10 Dec 2026 12:22:26 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7480D3F632;
+	Thu, 10 Dec 2026 12:22:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796934149; bh=7Y/x2Bff1YwMMWA9PLivOoqvaVWRO1jSEQMbKruCmjo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=NPaFY1AjGmkBVMQQWuFrVNHeTE0h2X2qwgD7f+/lzEUMXHaM5+Pzf/Lu4ikSxTCGe
+	 9NATmYY35A9RGj531juVBQsHTbHq1GEmc8P7otKNmzVzoQtRU5ASxL+im5EhNQJac2
+	 lj8GtsXUWeOPEHVouhv7oFHt0ECrx6OhJvUPNP5c=
+Date: Thu, 10 Dec 2026 20:22:25 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	Vladimir Murzin <vladimir.murzin@arm.com>,
+	Carl Worth <carl@os.amperecomputing.com>,
+	Linu Cherian <linu.cherian@arm.com>,
+	Yeoreum Yun <yeoreum.yun@arm.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Fuad Tabba <tabba@google.com>
+Subject: Re: [PATCH 0/2] arm64: mm: Fix a TLBI operand and a TTBR1 write in
+ the KPTI nG rewrite
+Message-ID: <axsKAb_DzqUgaeOm@e129823.arm.com>
+References: <20261203132517.428942-1-fuad.tabba@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203132517.428942-1-fuad.tabba@linux.dev>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_122233_303382_0F4D4D49 
+X-CRM114-Status: GOOD (  21.09  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,92 +79,65 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10 2026 at 20:34, Zxyan Zhu wrote:
+Reviewed-by: Yeoreum Yun <yeoreum.yun@arm.com>
 
-> Add a generic PTP-core facility that exposes a per-PHC read-only
-> miscdevice (/dev/ptp_mmapN) carrying a phc_mmap_abi page, refreshed
-> periodically via the clock's cross-timestamp callback.  Userspace maps
-> the page once and reads the PHC time without a system call,
-> interpolating the last refreshed counter/time pair via the system
-> counter (cntvct_el0 on arm64, TSC on x86).
+> Hi folks,
+> 
+> This series fixes a TLBI operand and a TTBR1_EL1 write in
+> idmap_kpti_install_ng_mappings(). Both came up while I was working on
+> the ISB fix to the same code [1].
+> 
+> The first masks the TLBI operand in kpti_map_pgtbl(). Its upper bits
+> hold a wrong TTL hint on 4K and 16K kernels, which can leave kernel
+> mappings global. I couldn't find a CPU with FEAT_TTL that requires
+> KPTI, so hitting this takes kpti=on. The Falkor workaround in
+> tramp_map_kernel has the same unmasked operand. I left it alone, as
+> AFAICT the CPUs with that erratum predate FEAT_TTL.
+> 
+> The second converts the temporary pgd's address before writing it to
+> TTBR1_EL1, which changes the value only for tables above 2^48 on a
+> 52-bit PA kernel.
+> 
+> Both bugs were introduced by commit 47546a1912fc4 ("arm64: mm: install
+> KPTI nG mappings with MMU enabled"). I left out the Fixes: tags, as I
+> don't think either is worth a backport.
+> 
+> Tested on QEMU (4K, and 64K with 52-bit PA) and on FVP, with "nokaslr
+> kpti=on". The second bug reproduces on QEMU with RAM placed at 2^48.
+> Without the patch the boot hangs, and with it the kernel boots. I
+> couldn't reproduce the first, as QEMU ignores the TTL hint and on FVP
+> the patch doesn't change which mappings end up global.
+> 
+> Based on Linux 7.4-rc1 (6628e7d4c6b25; also applies to arm64
+> for-next/fixes a7e632493acf3).
+> 
+> Cheers,
+> /fuad
+> 
+> [1] https://lore.kernel.org/all/20261120121638.194154-1-fuad.tabba@linux.dev/
+> 
+> Fuad Tabba (2):
+>   arm64: mm: Mask the TLBI operand in kpti_map_pgtbl()
+>   arm64: mm: Convert the temporary KPTI pgd address for TTBR1_EL1
+> 
+>  arch/arm64/mm/proc.S | 6 ++----
+>  1 file changed, 2 insertions(+), 4 deletions(-)
+> 
+> 
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> -- 
+> 2.47.3
+> 
 
-This explains WHAT the patch is doing but lacks an explanation for the WHY.
-
->  drivers/ptp/Makefile             |   2 +-
->  drivers/ptp/ptp_clock.c          |   9 +
->  drivers/ptp/ptp_mmap.c           | 317 +++++++++++++++++++++++++++++++
->  drivers/ptp/ptp_mmap.h           |  18 ++
->  drivers/ptp/ptp_private.h        |   3 +
->  include/linux/ptp_clock_kernel.h |   5 +
->  include/linux/timekeeping.h      |  17 ++
->  include/uapi/linux/phc_mmap.h    |  32 ++++
->  kernel/time/timekeeping.c        |   2 +
-
-This is not how it works. If you need extensions in the timekeeping
-code then they want to be in a seperate patch with a proper explanation
-why they are required.
-
-> diff --git a/include/linux/timekeeping.h b/include/linux/timekeeping.h
-> index efa9442aaeef..90c920c0ce77 100644
-> --- a/include/linux/timekeeping.h
-> +++ b/include/linux/timekeeping.h
-> @@ -288,6 +288,8 @@ static inline bool __must_check ktime_get_aux_ts64(clockid_t id, struct timespec
->   * @cs_id:		Clocksource ID
->   * @hw_csid:		Clocksource ID of the underlying hardware counter for derived
->   *			clocksources which implement the read_snapshot() callback.
-> + * @mult:		Cycle to nanosecond multiplier of the monotonic clocksource
-> + * @shift:		Cycle to nanosecond divisor (power of two)
-
-No. That's a kernel internal detail.
-
->   * @clock_was_set_seq:	The sequence number of clock-was-set events
->   * @cs_was_changed_seq:	The sequence number of clocksource change events
->   * @valid:		True if the snapshot is valid
-> @@ -303,6 +305,8 @@ struct system_time_snapshot {
->  	ktime_t			monoraw;
->  	enum clocksource_ids	cs_id;
->  	enum clocksource_ids	hw_csid;
-> +	u32			mult;
-> +	u32			shift;
->  	u32			clock_was_set_seq;
->  	u8			cs_was_changed_seq;
->  	u8			valid;
-> @@ -366,6 +370,19 @@ extern int get_device_system_crosststamp(
->   */
->  extern void ktime_get_snapshot_id(clockid_t clock_id, struct system_time_snapshot *systime_snapshot);
->  
-> +/* Recover the frequency of the monotonic clocksource from its cycle-to-ns
-
-This is not networking code. Use proper comments and not this network
-abomination.
-
-> + * factors, as returned in struct system_time_snapshot.  Returns 0 if it
-> + * cannot be determined.
-> + */
-> +static inline u64 ktime_get_system_counter_freq_hz(u32 mult, u32 shift)
-> +{
-> +	if (!mult)
-> +		return 0;
-> +
-> +	/* ns = cycles * mult >> shift  =>  freq = NSEC_PER_SEC * 2^shift / mult */
-> +	return ((u64)NSEC_PER_SEC << shift) / mult;
-
-That fails the link on 32bit machines.
-
-But that aside. Why do you need this approximation to begin with?
-
-A snapshot is consistent in itself and the only interesting piece of
-information is the ratio between the snapshotted clocks.
-
-Thanks,
-
-        tglx
-
+-- 
+Sincerely,
+Yeoreum Yun
 
