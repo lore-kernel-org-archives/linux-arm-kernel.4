@@ -2,74 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B50F4606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 01:24:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D99D0606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 01:27:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tOsjBKsK;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PheEDVK6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LZQkp/92;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vsb56qk2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
 	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=VGkV9csR1lH6RAEcjPciB5ULV56r5sjomf7mINb2SG4=; b=tOsjBKsKnRHbi6
-	+wGI+nLt8uTyaGCcqCYQL1FHNkK+tYQk3q1hE3wkIENk14Ubx0uz3klTdjLzi9BY5raMju+buRvor
-	ogf7vC/yGMzg3C5qsPp0AxgojongiRCQZkHep/XAtWHsctbtoABYZ9pb0PnqWPYemRnH63KwlvGIk
-	GrDrUbKfueZSHEwjL8aecipBpy9Jz5jEUx8bfSYzz7EN90L3ZOxpLpd4pcH1wagiGERPymUVH4aYZ
-	W5nh5V51dvFgQDiNsranuwvRl5CWBLS9lbWrkr7Q7MjeDUfIWoTo3Ml4XXjRynvn4Hq0Qpm6ezSdi
-	MWZLik1ut40ahKeMm28w==;
+	List-Owner; bh=P9OmMyOT3wfmvBtsH69OIK6m6NaTp+M/1yRYoLYxOks=; b=LZQkp/92/xMiQY
+	83yTOeRcuufnUVdnyB932bMGT65o9cNFStn383N31ih+HUv7vLCkxBRo20ipAMP+7x2E86l/D9q+g
+	mcXKg7utLBmCWqO83okZy3sX4KKIxH/MupospRkkbFltb9b+YnlTaRIMk7Z+vWvujCbhySi25jGwJ
+	wSIR5orUbV5K9t+ideNxOrqEqmAxItDHJN3TTf3vOyrV2DCTieSYwoNZ0NS6MOd8OtLLGX6wjCgKC
+	Zw67/yiwksxBIDdO8e/MLQsaNnzw41IHjfhGhN3TXDbS3YwJC+/+kvy1PqwHxfudTpRYrJX/jyR2C
+	gWeJeT8BIvXjCrgB9O+g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbStZ-0000000Dcsw-3wwW;
-	Thu, 10 Dec 2026 01:24:29 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xbSwi-0000000DdCX-1SUr;
+	Thu, 10 Dec 2026 01:27:44 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbStY-0000000Dcsp-3pwD
+	id 1xbSwg-0000000DdC5-11Yd
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 01:24:28 +0000
+	Thu, 10 Dec 2026 01:27:42 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 34BCD4330F;
-	Thu, 10 Dec 2026 01:24:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2E4F1F0092B;
-	Thu, 10 Dec 2026 01:24:24 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E2F87605C8;
+	Thu, 10 Dec 2026 01:27:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA0821F0092B;
+	Thu, 10 Dec 2026 01:27:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796865868;
-	bh=VGkV9csR1lH6RAEcjPciB5ULV56r5sjomf7mINb2SG4=;
+	s=k20260515; t=1796866056;
+	bh=P9OmMyOT3wfmvBtsH69OIK6m6NaTp+M/1yRYoLYxOks=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=PheEDVK6Xxp7ec+0Yf99BVNEJdgZbUyCnSQMIbTEt6ytjaBn2BM5KfHJ/at9s7OyD
-	 DpzWOnxAFWsQn9rHGuWgL6a/6Jj9D1cEGF5StAaZBtxH6hOT5p8xMOJzMACryinjhg
-	 EzZobW2NRyZMs2URpe5H6Rh3LrBv30QB6kIR/NRnkNJvMCDYWJidiSCC6ULWfzt9TA
-	 +8nVcb3z+syqkMLqGv5Vi6Yce1kzWJzp9O/jZaVOlJMM76W2xoK4q9sk0YW61j3lNJ
-	 9Mlp7NSB8m8pKx2mIIovyf0WUhYnJn7zy7rH6yQRQjaeprs1IUaQbODF0RYQqBo/ie
-	 n2IVEgWYJigJQ==
-Date: Thu, 10 Dec 2026 01:24:19 +0000
+	b=Vsb56qk2CL2ShM2uVFnbR16FtqAtHg/BB6tozbuQrj8p3p39Uwt700+NVyi/dzyRm
+	 UrF5y6AWNcHvY62mr+hnwaDrJft53BtvHRel9kepuGeuH/7Ra3WYlu5sBPqPouhks4
+	 bP6UvktkHIlC51T10BAF1HO9xab0cOyE6v413KFfORDc4CGf0x8fWBuaWq9NWWDX3P
+	 +uEAvLBjpA8Og00F9hpDcw3HnHnFO2wPOKYFwsmlIyBOGi0MnkT2frc9I6GJkIfeeQ
+	 MZsWXNEIaYDo0UhnVTAxRH2JSMzNtvLMuvw44shcfpskPorSEYwFaTqDZhvD8arqmi
+	 6g7u4ZMfZ0/8g==
+Date: Thu, 10 Dec 2026 01:27:30 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: "Mahapatra, Amit Kumar" <amit.kumar-mahapatra@amd.com>
-Cc: "Simek, Michal" <michal.simek@amd.com>, "Potthuri, Sai Krishna"
- <sai.krishna.potthuri@amd.com>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, "linux-iio@vger.kernel.org"
- <linux-iio@vger.kernel.org>, "devicetree@vger.kernel.org"
- <devicetree@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>, "linux-kernel@vger.kernel.org"
- <linux-kernel@vger.kernel.org>, "amitrkcian2002@gmail.com"
- <amitrkcian2002@gmail.com>
-Subject: Re: [PATCH 4/6] iio: adc: versal-sysmon: add over-temperature alarm
- events
-Message-ID: <20261210012419.5973e72e@jic23-hlaptop>
-In-Reply-To: <DS7PR12MB9503CFDD92326455EBC0F98EDC552@DS7PR12MB9503.namprd12.prod.outlook.com>
-References: <20261102122112.1723130-1-amit.kumar-mahapatra@amd.com>
-	<20261102122112.1723130-5-amit.kumar-mahapatra@amd.com>
-	<20261107234323.0aef5ae0@jic23-hlaptop>
-	<DS7PR12MB950372357A9D1D0FCE0F6E01DC7C2@DS7PR12MB9503.namprd12.prod.outlook.com>
-	<DS7PR12MB9503CFDD92326455EBC0F98EDC552@DS7PR12MB9503.namprd12.prod.outlook.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Gerard Marull-Paretas <gerard@teslabs.com>, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, fabrice.gasnier@foss.st.com,
+ dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2] dt-bindings: iio: adc: st,stm32-adc: add temperature
+ sensor calibration cells
+Message-ID: <20261210012730.7db5161c@jic23-hlaptop>
+In-Reply-To: <20261209-agile-marvellous-dragon-d8ccbf@quoll>
+References: <20261203165214.54424-1-gerard@teslabs.com>
+	<20261209-agile-marvellous-dragon-d8ccbf@quoll>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,254 +74,47 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 9 Dec 2026 09:26:54 +0000
-"Mahapatra, Amit Kumar" <amit.kumar-mahapatra@amd.com> wrote:
+On Wed, 9 Dec 2026 09:42:33 +0100
+Krzysztof Kozlowski <krzk@kernel.org> wrote:
 
-> AMD General
->=20
-> Hello Jonathan,
->=20
-> > -----Original Message-----
-> > From: Mahapatra, Amit Kumar
-> > Sent: Monday, November 16, 2026 11:13 AM
-> > To: 'Jonathan Cameron' <jic23@kernel.org>
-> > Cc: Simek, Michal <michal.simek@amd.com>; Potthuri, Sai Krishna
-> > <sai.krishna.potthuri@amd.com>; David Lechner <dlechner@baylibre.com>; =
-Nuno
-> > S=C3=A1 <nuno.sa@analog.com>; Andy Shevchenko <andy@kernel.org>; Rob He=
-rring
-> > <robh@kernel.org>; Krzysztof Kozlowski <krzk+dt@kernel.org>; Conor Dool=
-ey
-> > <conor+dt@kernel.org>; linux-iio@vger.kernel.org; devicetree@vger.kerne=
-l.org;
-> > linux-arm-kernel@lists.infradead.org; linux-kernel@vger.kernel.org;
-> > amitrkcian2002@gmail.com
-> > Subject: RE: [PATCH 4/6] iio: adc: versal-sysmon: add over-temperature =
-alarm
-> > events
-> >
-> > Hello Jonathan,
-> > =20
-> > > -----Original Message-----
-> > > From: Jonathan Cameron <jic23@kernel.org>
-> > > Sent: Sunday, November 8, 2026 5:13 AM
-> > > To: Mahapatra, Amit Kumar <amit.kumar-mahapatra@amd.com>
-> > > Cc: Simek, Michal <michal.simek@amd.com>; Potthuri, Sai Krishna
-> > > <sai.krishna.potthuri@amd.com>; David Lechner <dlechner@baylibre.com>;
-> > > Nuno S=C3=A1 <nuno.sa@analog.com>; Andy Shevchenko <andy@kernel.org>;=
- Rob
-> > > Herring <robh@kernel.org>; Krzysztof Kozlowski <krzk+dt@kernel.org>;
-> > > Conor Dooley <conor+dt@kernel.org>; linux-iio@vger.kernel.org;
-> > > devicetree@vger.kernel.org; linux-arm-kernel@lists.infradead.org;
-> > > linux-kernel@vger.kernel.org; amitrkcian2002@gmail.com
-> > > Subject: Re: [PATCH 4/6] iio: adc: versal-sysmon: add over-temperature
-> > > alarm events
-> > >
-> > > On Mon, 2 Nov 2026 17:51:10 +0530
-> > > Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com> wrote:
-> > > =20
-> > > > The SysMon has two independent temperature comparators. The driver
-> > > > exposes only DEVICE_TEMP on interrupt bit 9; the over-temperature
-> > > > alarm on bit 8, with its own threshold pair at OT_TEMP_TH_LOWER and
-> > > > OT_TEMP_TH_UPPER, is not reported to userspace at all.
-> > > >
-> > > > The two are structurally identical: an upper threshold, a lower
-> > > > threshold acting as the hysteresis floor, and a hysteresis mode bit
-> > > > in ALARM_CONFIG, bit 0 for OT and bit 1 for DEVICE_TEMP. Per AM006
-> > > > the over-temperature shutdown response is a PMC function configured
-> > > > at design time, so the kernel's role here is threshold configuration
-> > > > and notification rather than acting on the alarm.
-> > > >
-> > > > IIO identifies an event by channel, type and direction, and both
-> > > > comparators are rising thresholds on the same aggregate temperature,
-> > > > so they cannot share a channel. Add an event-only channel labelled =
-"ot"
-> > > > carrying the OT thresholds. =20
-> > >
-> > > So the reason we don't normally do multiple threshold levels is they
-> > > have minimal use for an IIO interface - as you've discovered they've
-> > > reported the same on the events interface.
-> > >
-> > > If this wasn't an existing driver, the support of this is something
-> > > that would strongly push in favour of an hwmon driver where the
-> > > concept of warn and critical thresholds exists.  That's there precise=
-ly because the =20
-> > critical is often wired to a pmic or similar. =20
-> > >
-> > > However, that isn't normally a problem even in an IIO driver because
-> > > that threshold should be a design time concern with the
-> > > limits coming from firmware.   So why is this even settable by
-> > > userspace? Feels like an interface to create the bad type of smoke.
-> > > =20
-> > On Versal the split is slightly different. Per the SysMon architecture =
-manual (AM006),
-> > only the response to the OT alarm is a design-time setting, with a syst=
-em reset as
-> > the default. The OT thresholds themselves are described as user-defined=
-, and the
-> > manual says alarm thresholds may be modified through the register map o=
-nce the
-> > design has defined the channels.
-> > That said, I agree Linux userspace should not be able to move the shutd=
-own point.
-> > What we do want is for the user to be aware of the OT
-> > temperature: to be able to read the threshold at which the device will =
-shut down, and
-> > to be notified when the alarm fires. Today that information is not visi=
-ble from Linux at
-> > all.
-> > Would a read-only version be acceptable? The driver would not touch the=
- OT
-> > configuration at all. Userspace could read the OT threshold and hystere=
-sis currently
-> > programmed, and optionally enable notification of the alarm, while writ=
-es to the value
-> > and hysteresis would be rejected with -EPERM. Since event attributes ar=
-e always
-> > created writable, those files would still show as 0644. =20
->=20
-> Gentle ping on the over-temperature question above.
->=20
-> To summarize the proposal: the driver would never write the OT configurat=
-ion.
-> Userspace could read the OT threshold and hysteresis programmed by the
-> design, and enable notification when the alarm fires, while writes to the=
- value
-> and hysteresis would be rejected with -EPERM.
->=20
-> Would that be acceptable, or would you prefer the OT limit to be exposed
-> some other way?
+> On Thu, Dec 03, 2026 at 05:52:14PM +0100, Gerard Marull-Paretas wrote:
+> > The internal temperature sensor of the STM32H7, STM32MP13 and STM32MP15
+> > ADCs is calibrated in the factory at two temperatures, and its
+> > calibration data (TS_CAL1 and TS_CAL2) is stored in a read-only area,
+> > along with the internal voltage reference calibration (VREFINT_CAL).
+> > 
+> > Only the vrefint calibration can be passed to an ADC today. Allow the
+> > two temperature sensor calibration points to be passed as nvmem cells as
+> > well, so the ADC the temperature sensor is connected to can convert its
+> > readings.
+> > 
+> > No Linux driver reads these cells yet: on the STM32MP1, the dedicated
+> > digital temperature sensor is used for thermal protection instead, and
+> > the STM32H7 device trees are deprecated. The binding is also used to
+> > describe these SoCs outside Linux, though: PebbleOS describes the
+> > STM32H747 with it and reads the temperature sensor through the ADC
+> > using these cells.  
+> 
+> 
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> 
+Applied to the togreg branch of iio.git. Lined up for the merge window that
+opens in 10 days or so.
 
-I don't have a good answer for this unfortunately.  The particular componen=
-t should
-perhaps have just been exposed via hwmon in the first place  given this req=
-uirement.
-
-Ah well, too late now.
-
-Ok. Read only event parameters.  You'll need to make sure to add some
-device specific docs for this though.  I'd also like some comments in the c=
-ode
-that indicate this is unusual and why you have done it this way. Hopefully =
-that
-will be enough to make people come ask on the list if they have similar req=
-uirements.
+Thanks,
 
 Jonathan
 
-
->=20
-> Regards,
-> Amit
-> > =20
-> > > We have a few times discussed how we would perhaps add another layer
-> > > of indexing to events, but it is hard given the the compact event
-> > > codes and I'm not sure I'm seeing a usecase that justifies that compl=
-exity here. =20
-> >
-> > Agreed, I'm not asking for that. =20
-> > >
-> > > I also can't work out where your new channel turns up. What does the
-> > > userspace ABI look like for this and the existing event controls? =20
-> >
-> > The existing DEVICE_TEMP alarm is on channel 0:
-> >   events/in_temp0_thresh_rising_en
-> >   events/in_temp0_thresh_rising_value
-> >   events/in_temp0_thresh_rising_hysteresis
-> > The OT channel adds:
-> >   in_tempN_label                         ("ot")
-> >   events/in_tempN_thresh_rising_en
-> >   events/in_tempN_thresh_rising_value
-> >   events/in_tempN_thresh_rising_hysteresis =20
-> > >
-> > > Thanks,
-> > >
-> > > Jonathan
-> > >
-> > > =20
-> > > >
-> > > > The channel is appended after the device tree derived channels
-> > > > because io-channels phandle arguments are raw array positions, and
-> > > > placing it earlier would silently repoint existing consumers. It is
-> > > > created only when the device has an interrupt, as without one it
-> > > > would carry no events.
-> > > >
-> > > > Signed-off-by: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>
-> > > > =20
-> > > W =20
-> > > > @@ -880,6 +932,9 @@ static int sysmon_parse_fw(struct iio_dev
-> > > > *indio_dev, struct device *dev, int ir
-> > > >
-> > > >   num_static =3D ARRAY_SIZE(temp_channels);
-> > > >   num_chan =3D size_add(num_temp, size_add(num_static, num_supply));
-> > > > + /* The over-temperature channel exists only when events do */
-> > > > + if (irq > 0)
-> > > > +         num_chan =3D size_add(num_chan, 1);
-> > > >   sysmon_channels =3D devm_kcalloc(dev, num_chan, =20
-> > > sizeof(*sysmon_channels), GFP_KERNEL); =20
-> > > >   if (!sysmon_channels)
-> > > >           return -ENOMEM;
-> > > > @@ -960,6 +1015,25 @@ static int sysmon_parse_fw(struct iio_dev
-> > > > *indio_dev, =20
-> > > struct device *dev, int ir =20
-> > > >           };
-> > > >   }
-> > > >
-> > > > + /*
-> > > > +  * Over-temperature alarm. The OT comparator watches the same
-> > > > +  * aggregate temperature as channel 0 but against its own thresho=
-ld
-> > > > +  * pair, and IIO cannot express two rising thresholds on one chan=
-nel.
-> > > > +  * It has no reading of its own, so only event attributes and a l=
-abel
-> > > > +  * are exposed. Appended last, because io-channels phandle argume=
-nts
-> > > > +  * are raw array positions and inserting it earlier would silently
-> > > > +  * repoint every existing consumer.
-> > > > +  */
-> > > > + if (irq > 0)
-> > > > +         sysmon_channels[idx++] =3D (struct iio_chan_spec) {
-> > > > +                 .type =3D IIO_TEMP,
-> > > > +                 .indexed =3D 1, =20
-> > >
-> > > indexed without an index? I'm not even sure what this turns up as.
-> > > There are already 4 indexed temperature channels so why isn't this
-> > > just landing on the index 0 one? =20
-> > The index is assigned afterwards by the per-type numbering loop at the =
-end of
-> > sysmon_parse_fw(), which numbers all temperature channels in array orde=
-r. The OT
-> > channel comes after the four static and any satellite temperature chann=
-els, so N is 4
-> > plus the number of satellite channels in DT (in_temp4 on a board with n=
-one).
-> >
-> > It can't share index 0, because IIO identifies an event by channel, typ=
-e and direction,
-> > and both comparators are rising thresholds on the same temperature, so =
-the two
-> > alarms would be indistinguishable.
-> >
-> >
-> > Regards,
-> > Amit =20
-> > > =20
-> > > > +                 .address =3D SYSMON_OT_TH_UP,
-> > > > +                 .event_spec =3D sysmon_temp_events,
-> > > > +                 .num_event_specs =3D ARRAY_SIZE(sysmon_temp_event=
-s),
-> > > > +                 .datasheet_name =3D "ot",
-> > > > +         };
-> > > > + =20
->=20
+> Best regards,
+> Krzysztof
+> 
 
 
