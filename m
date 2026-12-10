@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9BA3606A681
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 03:25:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0083606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 03:25:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y1aeZm9T;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SyKcrdtO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CxoM/d22;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MRe75vsH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
@@ -14,63 +14,64 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fIchP7ZfsTnddJN9uux837PmSW4eY6d+IhnIntbXRX8=; b=y1aeZm9Tffp+/+s2ZKVv+Eg4lC
-	Y2P888WTr+fGYwb+LdncTCckEkDDDYpD4cr57AUtltS/ze7l5UCNiUkRsIntLoXm17iYZxwMM/H5N
-	4EXRy1BpZPX4QioWsdfR9UBDN1hdb5P/2sQmgo9ETGydBK5TLwK/Ybkxmbh1u8wy8JOmgreDHRJvE
-	NWc06h6rm0Kq30QwOCb2r2u4YMGA98wxJAhOayPQQ5BhXOf/3MMfg8qjpawlV+537FQJJKNVqloIB
-	0w/ARIFDV9j9kcsYBEL7a3OGkJINJ9mC4KsgLCiXPbVDvM6hADzUHgGn1ku8yk2Xl2m5MeLXA4U2t
-	6pA2X1Ug==;
+	bh=XTXDV2/98Rw4I1VPJOGellddFTVAbxv1xVofQE64oRs=; b=CxoM/d22mKGe90sQ4Pm4YZ/hnQ
+	fbctQVx7A7/jRQDSPvAZCps/1CNptGkITMCHSiuJ6yZO9b1icmTuZBISL4EAXvGVNPgbOkhy8GZcj
+	LUCcwhmdXG/KQOhVje4zIGaCFmD3Lw1/bK5+J+82NMFwRc5j0UzIybzzF3IaJoLNBl8RInUnpGnFn
+	wXIAuYh1ehpNnSb3EVb7OaA9FCvTUTlOPv1xo8N82O0n558Y3zar1P3Gle4oaPLXjV207tbuuzFHX
+	mEnnLMbxo5Ti8uflvjP1ZL0zz/OGwlo2VEmrrFlwD7aXUYvhCSMO4NRhsnmDEShpiC2WWPZMRCJ03
+	nQpvwvKQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbUmC-0000000DlO3-1vRD;
-	Thu, 10 Dec 2026 03:25:00 +0000
-Received: from mail-pj1-x1046.google.com ([2607:f8b0:4864:20::1046])
+	id 1xbUmZ-0000000DlrQ-1Agx;
+	Thu, 10 Dec 2026 03:25:23 +0000
+Received: from mail-pf1-x446.google.com ([2607:f8b0:4864:20::446])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbUm4-0000000DlD8-1la7
+	id 1xbUmA-0000000DlJU-1Kqj
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 03:24:54 +0000
-Received: by mail-pj1-x1046.google.com with SMTP id 98e67ed59e1d1-3b63224f15cso2249623a91.0
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 19:24:51 -0800 (PST)
+	Thu, 10 Dec 2026 03:24:59 +0000
+Received: by mail-pf1-x446.google.com with SMTP id d2e1a72fcca58-8e18bcbd9d7so210055b3a.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 19:24:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796873091; x=1797477891; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796873096; x=1797477896; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fIchP7ZfsTnddJN9uux837PmSW4eY6d+IhnIntbXRX8=;
-        b=SyKcrdtOuUH9AhrOTDSUV8MYUbAL6iwYe4HWGVaIZMra0YR0UAK5yFUXO9XBvfHc9q
-         s5dXwj3wjkI7zkjdEabaBIciTZlqWZo5kWDIMijV9Y9BuQbsiavyDolei1IBSytFLyAN
-         mbQqNYUcr5tkbHJ/61zfjFmucpYME1paCQmzlZdgm5YduvhD7Re4XI9xLbgzT0t4nimZ
-         Lw/ZUigHtaD9468tx36Wg2MSV0McVwpwzTeGtNU9Ejdovs4W8x9CAViaUhNb4Db0O+70
-         q7GIM9RS7zI4+o3wsIXySGG+5dhDBApK5PPc4JnnrTTVMRqrm7UShpf94buEKxJXoprd
-         19Pw==
+        bh=XTXDV2/98Rw4I1VPJOGellddFTVAbxv1xVofQE64oRs=;
+        b=MRe75vsHgrY1ev6l27uLxlGlt7JasjsFsPQLui6TDoBRxixbUHWZmBzZieltrfaL31
+         EB9c9PqHiCeZ4xgjJCLEHC5XzX6hwhq563iry8No+onwF2AiRxGxwZM6GddBWU9sfsSH
+         NEuf/hxsAz54VfP1ttRvbE9Ib+4V3X/sYhE2UUJlg2XXxcm4E38duQFbTvMTYw3NvZg/
+         tlNlULpZQ2Kdc6W/vVMmBBT+aKyT0xApetok9UpvGu5BVERCT4RyQ9t7ILKkUVstCCIS
+         +34XWtJa7//gzsyQD6lMdVQ9S4k0gMGifGbI+sSW7Hdmoq3uk7wEBryqYA839Qox4p2J
+         l2sA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796873091; x=1797477891;
+        d=1e100.net; s=20260707; t=1796873096; x=1797477896;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fIchP7ZfsTnddJN9uux837PmSW4eY6d+IhnIntbXRX8=;
-        b=f8bq6wCOeH+WqZ2CdyXP5aeQM6t9CjAiYjJ3iQJzLYEyhZJgJjfS2fSP0YEiSjTvGr
-         j7Z8O8rkX4j677vGvSMU5qlcH1AHTr9okfN1KAtFTeK66IhbHk7F+IYwSJ3b5n9RRreL
-         kw8cLbNm1vBxo3l4RCuRKR3Pi4xsLXW1JAnos/FGtVd0flGSWB/6QTC+Btao5O798dys
-         HqFEFI2EW5dkjEDfBeEp6viaqAD3fB8KvB5DTGOT4ucDuDCAn2MhPPHfJvYgxbj/ohD3
-         cdSsN5pgqWVqjuChy0P0Pn5xzUYNC+weqSo8QRrYgCbBXT0qTtgHV2dLdX2M+3YEhPRh
-         cNUA==
-X-Forwarded-Encrypted: i=1; AL+hErGetfOLOS5uTr90HkKITMPk40aBrganI5yK/I5i0W0f2t7omCYp1jVI01B1sCZzbQ5xzuYAIE38B8dzQIpWioMx@lists.infradead.org
-X-Gm-Message-State: AB4q+uHEcMRyKgks4s/i+FZTAW1Fila9Ous3xOrZjxqK76FOFoO9p05a
-	9Jotf7rXAliKFpg3IqeRzAUDw1cwaKQhbMcQmOPMHlotdtrd9gNOfR3uPnGo5TwwdW0afHF99rt
-	ZzpxU8g/HFLL/4iQAv8CT6Q==
-X-Received: from pjua7.prod.google.com ([2002:a17:90a:cb87:b0:3b4:51c7:396f])
+        bh=XTXDV2/98Rw4I1VPJOGellddFTVAbxv1xVofQE64oRs=;
+        b=iFiTo/JHmL5qua3PTowoXZb8R19lmZpQPO7TGWI9nxSoOkyqBGd267TlcVHfYzxmlp
+         eTvzTCsTwOpxBqg2ZEATkTMNxE7gdSvAnj2Ir4SgRm7z0L/ppTejq5XlxihUohzD2tgt
+         IamQMvyJliwP4a/RTAAaMDSX8rpLd0WMerYUcqu+AJ5dzTAfVp3kaUoCJVFHBrOsSbIb
+         yEwNaHPywHbApuj6fJG/Pb+NePcuLOcUwAijdOHM/SLzLE3A5cA6znHYeDtFbr/cpvTR
+         /EfHCmfZS/UGzXSdsrbYafVWnvLDbHqSFMt/fPS1c4bj4+yZ/mnWySEJyRro7Azc/Y+N
+         J0aA==
+X-Forwarded-Encrypted: i=1; AL+hErHmd+hLtmOxHVWq9kWP9aPENA92MDQbupieYwiHct0b4MDa4Xxh9HaY4ZztQ/uW4HNmVChmnyGigvNh5oUMQvEY@lists.infradead.org
+X-Gm-Message-State: AB4q+uEzQYbPm2Pb+V9uli2l2tYIZlHYJ7Qx718b/v0DWxErSKdo2ZTN
+	nWvUYy3MvGbpXbGQSgdLJqGTS3Q1ykW7/KXNx/Qytb/M6S+U98pOA73hrzGmc/bmmbLdjt8wckH
+	tz5fYhBjIn2Ot2pbQBbxAXA==
+X-Received: from plma8.prod.google.com ([2002:a17:902:7d88:b0:2f0:bc7e:63f1])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:1d43:b0:3b3:b5b8:1f43 with SMTP id 98e67ed59e1d1-3b86f57a0a3mr4794572a91.62.1796873090686;
- Wed, 09 Dec 2026 19:24:50 -0800 (PST)
-Date: Thu, 10 Dec 2026 03:24:17 +0000
+ 2002:a17:903:41cc:b0:2e9:3ec9:5ad7 with SMTP id d9443c01a7336-2f42c586649mr53149435ad.39.1796873096442;
+ Wed, 09 Dec 2026 19:24:56 -0800 (PST)
+Date: Thu, 10 Dec 2026 03:24:20 +0000
 In-Reply-To: <20261210032427.1373164-1-jthoughton@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261210032427.1373164-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210032427.1373164-10-jthoughton@google.com>
-Subject: [PATCH v5 09/18] arm64: Implement vmemmap_update_pte using the AF trick
+Message-ID: <20261210032427.1373164-13-jthoughton@google.com>
+Subject: [PATCH v5 12/18] hugetlb_vmemmap: Add fault injection for in-place
+ vmemmap PTE updates
 From: James Houghton <jthoughton@google.com>
 To: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
 	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
@@ -84,8 +85,8 @@ Cc: Kefeng Wang <wangkefeng.wang@huawei.com>, Nikos Nikoleris <nikos.nikoleris@a
 	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_192452_462437_79D1AFBD 
-X-CRM114-Status: GOOD (  19.00  )
+X-CRM114-CacheID: sfid-20261209_192458_369434_1C7428CF 
+X-CRM114-Status: GOOD (  19.02  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -105,116 +106,155 @@ X-Spam-Status: No, score=-27.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vmemmap_update_pte() must modify vmemmap PTEs without introducing a
-time window where other CPUs on the system might fault.
+vmemmap_update_pte() may fail, e.g. on arm64 when the update keeps
+racing with hardware access flag updates. HVO handles such failures by
+rolling back the optimization, or by leaving folios partially optimized
+if the rollback or a later restore fails. These paths are rare to hit
+normally.
 
-Normally a break-before-make sequence is required to avoid conflicts
-with cached translations. However, if we can guarantee that the existing
-translation cannot be cached, a BBM sequence is not needed.
+Add a fault-injection capability, fail_hugetlb_vmemmap_pte, under
+CONFIG_FAIL_HUGETLB_VMEMMAP. When a fault is injected, the PTE update
+fails with -EAGAIN without touching the page tables, as if the in-place
+update had given up.
 
-Translations with the AF unset may not be cached (see Arm ARM Rule
-DWZCQ); the implementation of vmemmap_update_pte() on arm64 takes
-advantage of this fact to replace a PTE without BBM and therefore
-without leaving a window open where PE might fault on this translation.
-
-Of course, if some CPUs on the system do not support HW AF management,
-clearing the AF will introduce potential faults.
-system_supports_bbm_through_af() will return false if any CPUs on the
-system do not support HW AF.
-
-Note that issuing a TLB invalidation per PTE in this loop defeats the
-deferred TLB flushing in HVO (VMEMMAP_DEFER_TLB_FLUSH) and can issue a
-large number of TLBIs. This has not been an issue in practice; if it
-becomes one, it can be further optimized later (e.g. by batching the AF
-clears).
+It can be configured through debugfs or through the
+fail_hugetlb_vmemmap_pte= boot option, the latter allowing failures to
+be injected when optimizing bootmem folios.
 
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- arch/arm64/include/asm/pgtable.h | 60 +++++++++++++++++++++++++++++---
- 1 file changed, 56 insertions(+), 4 deletions(-)
+ .../admin-guide/kernel-parameters.txt         |  1 +
+ .../fault-injection/fault-injection.rst       |  6 +++
+ lib/Kconfig.debug                             |  9 +++++
+ mm/hugetlb_vmemmap.c                          | 38 ++++++++++++++++++-
+ 4 files changed, 52 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
-index 4285b7e7a6a7..199ca086b430 100644
---- a/arch/arm64/include/asm/pgtable.h
-+++ b/arch/arm64/include/asm/pgtable.h
-@@ -1249,14 +1249,24 @@ static inline void __pte_clear(struct mm_struct *mm,
- 	__set_pte(ptep, __pte(0));
- }
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index 62868c746143..6f9e572d1a22 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -1697,6 +1697,7 @@ Kernel parameters
+ 	fail_usercopy=
+ 	fail_page_alloc=
+ 	fail_skb_realloc=
++	fail_hugetlb_vmemmap_pte=
+ 	fail_make_request=[KNL]
+ 			General fault injection mechanism.
+ 			Format: <interval>,<probability>,<space>,<times>
+diff --git a/Documentation/fault-injection/fault-injection.rst b/Documentation/fault-injection/fault-injection.rst
+index c2d3996b5b40..57bf3604153b 100644
+--- a/Documentation/fault-injection/fault-injection.rst
++++ b/Documentation/fault-injection/fault-injection.rst
+@@ -16,6 +16,11 @@ Available fault injection capabilities
  
--static inline bool __ptep_test_and_clear_young(struct vm_area_struct *vma,
--		unsigned long address, pte_t *ptep)
+   injects page allocation failures. (alloc_pages(), get_free_pages(), ...)
+ 
++- fail_hugetlb_vmemmap_pte
++
++  injects failures of the in-place vmemmap PTE remaps done by HugeTLB vmemmap
++  optimization. (vmemmap_update_pte())
++
+ - fail_usercopy
+ 
+   injects failures in user memory access functions. (copy_from_user(), get_user(), ...)
+@@ -263,6 +268,7 @@ use the boot option::
+ 
+ 	failslab=
+ 	fail_page_alloc=
++	fail_hugetlb_vmemmap_pte=
+ 	fail_usercopy=
+ 	fail_make_request=
+ 	fail_futex=
+diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+index 2d22638ec13a..6205508f1261 100644
+--- a/lib/Kconfig.debug
++++ b/lib/Kconfig.debug
+@@ -2098,6 +2098,15 @@ config FAIL_PAGE_ALLOC
+ 	help
+ 	  Provide fault-injection capability for alloc_pages().
+ 
++config FAIL_HUGETLB_VMEMMAP
++	bool "Fault-injection capability for HugeTLB vmemmap optimization"
++	depends on FAULT_INJECTION && HUGETLB_PAGE_OPTIMIZE_VMEMMAP
++	help
++	  Provide fault-injection capability for the in-place vmemmap page
++	  table updates done by HugeTLB vmemmap optimization (HVO), i.e.
++	  vmemmap_update_pte(). This exercises the rollback and
++	  partially-optimized folio paths.
++
+ config FAULT_INJECTION_USERCOPY
+ 	bool "Fault injection capability for usercopy functions"
+ 	depends on FAULT_INJECTION
+diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
+index 7c43af7d1ec5..5033dc23cada 100644
+--- a/mm/hugetlb_vmemmap.c
++++ b/mm/hugetlb_vmemmap.c
+@@ -17,6 +17,7 @@
+ #include <linux/pgalloc.h>
+ #include <linux/rwsem.h>
+ #include <linux/vmemmap-optimization.h>
++#include <linux/fault-inject.h>
+ 
+ #include <asm/tlbflush.h>
+ #include "hugetlb_vmemmap.h"
+@@ -44,6 +45,39 @@ struct vmemmap_remap_walk {
+ 
+ DECLARE_RWSEM(vmemmap_remap_rwsem);
+ 
++#ifdef CONFIG_FAIL_HUGETLB_VMEMMAP
++static DECLARE_FAULT_ATTR(fail_hugetlb_vmemmap_pte);
++
++static int __init setup_fail_hugetlb_vmemmap_pte(char *str)
++{
++	return setup_fault_attr(&fail_hugetlb_vmemmap_pte, str);
++}
++__setup("fail_hugetlb_vmemmap_pte=", setup_fail_hugetlb_vmemmap_pte);
++
++#ifdef CONFIG_FAULT_INJECTION_DEBUG_FS
++static int __init fail_hugetlb_vmemmap_debugfs(void)
++{
++	fault_create_debugfs_attr("fail_hugetlb_vmemmap_pte", NULL,
++				  &fail_hugetlb_vmemmap_pte);
++	return 0;
++}
++late_initcall(fail_hugetlb_vmemmap_debugfs);
++#endif /* CONFIG_FAULT_INJECTION_DEBUG_FS */
++
 +/*
-+ * Atomically clear the Accessed flag. Return the old value of the PTE.
++ * Inject failures as if the in-place update lost a race too many times
++ * (see the arm64 implementations), without touching the page tables.
 + */
-+static inline pte_t __ptep_clear_young(pte_t *ptep)
++static int hvo_update_vmemmap_pte(unsigned long addr, pte_t *ptep, pte_t pte)
++{
++	if (should_fail(&fail_hugetlb_vmemmap_pte, PAGE_SIZE))
++		return -EAGAIN;
++	return vmemmap_update_pte(addr, ptep, pte);
++}
++#else
++#define hvo_update_vmemmap_pte		vmemmap_update_pte
++#endif /* CONFIG_FAIL_HUGETLB_VMEMMAP */
++
+ static int vmemmap_split_pmd(pmd_t *pmd, struct page *head, unsigned long start,
+ 			     struct vmemmap_remap_walk *walk)
  {
- 	atomic64_t *pteval = (atomic64_t *)&pte_val(*ptep);
- 	s64 af_mask = PTE_AF;
+@@ -273,7 +307,7 @@ static int vmemmap_optimize_pte(pte_t *pte, unsigned long addr,
+ 	 * after it. The refcount is zero, so the cmpxchg fails and leaves the
+ 	 * page unchanged.
+ 	 */
+-	ret = vmemmap_update_pte(addr, pte, mk_pte(dst, PAGE_KERNEL));
++	ret = hvo_update_vmemmap_pte(addr, pte, mk_pte(dst, PAGE_KERNEL));
+ 	if (ret)
+ 		return ret;
  
--	/* Atomically clear PTE_AF, checking that it was set before. */
--	return af_mask & atomic64_fetch_andnot_relaxed(af_mask, pteval);
-+	/* Atomically clear PTE_AF. */
-+	u64 oldval = atomic64_fetch_andnot_relaxed(af_mask, pteval);
-+
-+	return __pte(oldval);
-+}
-+
-+static inline bool __ptep_test_and_clear_young(struct vm_area_struct *vma,
-+		unsigned long address, pte_t *ptep)
-+{
-+	return pte_young(__ptep_clear_young(ptep));
- }
+@@ -312,7 +346,7 @@ static int vmemmap_restore_pte(pte_t *pte, unsigned long addr,
+ 		return 0;
  
- static inline bool __ptep_clear_flush_young(struct vm_area_struct *vma,
-@@ -1921,6 +1931,48 @@ static inline void clear_young_dirty_ptes(struct vm_area_struct *vma,
+ 	dst = vmemmap_dup_page_from_list(src, walk->vmemmap_pages);
+-	ret = vmemmap_update_pte(addr, pte, mk_pte(dst, PAGE_KERNEL));
++	ret = hvo_update_vmemmap_pte(addr, pte, mk_pte(dst, PAGE_KERNEL));
+ 	if (ret)
+ 		return ret;
  
- #endif /* CONFIG_ARM64_CONTPTE */
- 
-+#define vmemmap_update_pte vmemmap_update_pte
-+static inline int vmemmap_update_pte(unsigned long addr, pte_t *ptep,
-+				     const pte_t pte)
-+{
-+	const int max_attempts = 16;
-+	int attempts = 0;
-+	pte_t old_pte;
-+
-+	if (!system_supports_bbm_through_af())
-+		return -EOPNOTSUPP;
-+
-+	/* This routine is only to be used for valid-to-valid transitions. */
-+	if (WARN_ON_ONCE(!pte_valid(pte)))
-+		return -EINVAL;
-+
-+	old_pte = __ptep_get(ptep);
-+
-+	do {
-+		if (WARN_ON_ONCE(!pte_valid(old_pte)))
-+			return -EINVAL;
-+
-+		/* We should never get a contiguous PTE here. */
-+		if (WARN_ON_ONCE(pte_valid_cont(old_pte)))
-+			return -EINVAL;
-+
-+		if (pte_young(old_pte)) {
-+			/* __ptep_clear_young() returns the overwritten PTE */
-+			old_pte = pte_mkold(__ptep_clear_young(ptep));
-+
-+			flush_tlb_kernel_range(addr, addr + PAGE_SIZE);
-+		}
-+	/*
-+	 * Translations without AF cannot be cached, so we can replace
-+	 * them without BBM.
-+	 */
-+	} while (!try_cmpxchg_relaxed(&pte_val(*ptep), &pte_val(old_pte),
-+				      pte_val(pte)) &&
-+		 ++attempts < max_attempts);
-+
-+	return attempts == max_attempts ? -EAGAIN : 0;
-+}
-+
- #define __HAVE_ARCH_VMAP_PTE_SET_HUGE
- void vmap_pte_set_huge(pte_t *ptep, unsigned long addr, phys_addr_t phys,
- 		       pgprot_t prot, unsigned long size);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
