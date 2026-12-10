@@ -2,125 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D622606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 13:46:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5DFB606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 13:47:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Seg7z5XZ;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=eEwtN3Vb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iRURBM7i;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+DvEZwL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=039mNHPF4wf4TzrTox1hPLg5B7XOfQgAD7cyiQljzfE=; b=Seg7z5XZPvxmiI
-	2zo/RPKpP/5Aa7hpMYFo39+Q0dUibnn8AU/pjPP6+LD9q44TwgO8DITb9yBu3/eRa+DCxJ0MhySIO
-	9VkG6X3FiYw8BrVYZMY9ydvH5+47dipgm4DZumOG1VusGcJAyJuVm9OW1Rv/VNGYo2Zm5DyunUGfe
-	ZFDXzTaYAl04MjKIXQ8Gx3no8RIbCxHL/V4HH072WqPiBWDVgDtBcr/pqkJsgPIMKmlEQ829Is+gW
-	Dip22tYgaj/hhOEreQR+C/WfBWdBCMBdBoPSr2HykmgDPM5ijZP5owRGKON2S06e5f1KZpLp/cbQ8
-	xnO0TJjhfP8SLyy/BNxQ==;
+	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=86Zq1t0nZc6d+SvM6bZ1y6VpjVrKQffNVxyy8mcTcgs=; b=iRURBM7ilsM/uc7BBYUbYyeftl
+	qqKyKiidT9EkZggRdfOcm7eFqjYiLwENgyM/xwBLSqjk8gTRVTO/GyL1DDKos2UknwgtuJoV5Bqa+
+	TuSHbV5/hE/A99tnApTD9uMXwSCj4Nn4XBQzHDWLgpJV0yYtoLFRATRDyWFqe29WYRN2ScpKQvWGo
+	WcI8C+3ZtJWtb9yBlKYwpVI/BFt0fp1jEx/eGOxsplsby5R1Vc94H30k4Z31wJ8IzxXlXKbZcjBki
+	M1jQqKXj6xdgEx7z8qMiuC0JtsHKOCBSp+eInBU44C07S6FcR9yhDW76geNm2NqlKREg0nU3tzn6h
+	uEvQy68w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeT5-0000000FHdV-3eeX;
-	Thu, 10 Dec 2026 13:45:56 +0000
-Received: from mail-westeuropeazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c201::3] helo=AS8PR04CU009.outbound.protection.outlook.com)
+	id 1xbeUX-0000000FHsN-2trd;
+	Thu, 10 Dec 2026 13:47:25 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeT1-0000000FHcR-2L8W;
-	Thu, 10 Dec 2026 13:45:53 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=gYrGEf4TPtKLBuqGeZJoBTKdxgJJyo+moV2yl4h1dDxIpMdYY4yUbgi3+D4HBe4xtXNKKe8G23hoXIaplfDopsOZ6Cl5Ch/lCbrmmBtslwh+XZ7mYzs23z7VU3NBgQ1DZm5ReQgvxFqOOjlHOPNeEOoMdul3Br7i6Gm42wDMPBAAey6LueIHcZ0TgCc0Df+P879LQClAl9ch73ORttcm7aTnNNvFWRm38t6c1FlmytJlp1pV+fqGF0tjgiVLpns+NAWWBZ54gQ+POD5x88iNPE9Ar0libVA44nych2Cf2UWaYB+g4l+aOK0Ky+CvVx1YNGNLYg/MJOftnr5y61V2qw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=039mNHPF4wf4TzrTox1hPLg5B7XOfQgAD7cyiQljzfE=;
- b=uAlrqC10LKint1z0yEd1WwrZc/7Uikv8SR/tzGDSIoeOGoi7kLvWMMR91YPyXfBZO7TNB3HsFd1HB66OKwhhwxeH6YImK8xsyyLmk9+bB31L79M9ukMpDvEZJWRmpnqqQn/unDbMHnmL6Zk0/6GEfW0UucK8rx/5p2ILNGUKJl2V7BQ/iWZXfeP/VnfYDXNFDWTUX9/lMcsQh7iqE2KALW6IxnC9fHXQ7dMODgSZLRHEVofP9YPmfFGbIBVSisMSzknMdfOxgpKfcaYpp1HqA75KxZ9TL/ychThljP8tNlAeQSWn2IMjTHpFWbYL0tZjPfQFhzH6fwIjxc8gzURT1w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=mail.sdu.edu.cn smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=039mNHPF4wf4TzrTox1hPLg5B7XOfQgAD7cyiQljzfE=;
- b=eEwtN3VbxBlpN4M7EvG4sX5Aw0l+On4Ny13TRhBm/tn0Q1ZMXT6HB4peNljypGDXbRsXCX24eBW4BQ0h0k+rElbzmnZl9pDZIXua/Kr5MNQiUx3xOSxgSANzUk2lIAjZD9x5/8OPEy7N462CyFahLdRsPCDSCHQv8//6lNyFMK6cf6VGShBlyDS/wW4vPVOQWoaVhlXChFz5Iixb47iDMxykIPWQmwOf9d1YTg3+x6C83gqjhTZtDamPbW6UJX3+tdPpbqtM4wl8b2NQbVjwhfbd7o+nTdaalKuG+k0kRJe/p+osHiI31X/DNZD02gjQrBbBMvXrPtpH/yIM+yQc3A==
-Received: from PA7P264CA0210.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:36d::16)
- by MI7PR10MB811180.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:290:103::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
- 2026 13:45:41 +0000
-Received: from MI3PEPF00008492.eurprd03.prod.outlook.com
- (2603:10a6:102:36d:cafe::5c) by PA7P264CA0210.outlook.office365.com
- (2603:10a6:102:36d::16) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 10 Dec 2026 13:45:40 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- MI3PEPF00008492.mail.protection.outlook.com (10.167.240.153) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 13:45:40 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
- 2026 14:46:50 +0100
-Received: from [10.252.2.62] (10.252.2.62) by STKDAG1NODE2.st.com
- (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
- 2026 14:45:38 +0100
-Message-ID: <53ce3163-c321-4d61-a3bb-66cc63c3970b@foss.st.com>
-Date: Thu, 10 Dec 2026 14:45:37 +0100
+	id 1xbeUW-0000000FHrv-2RRP;
+	Thu, 10 Dec 2026 13:47:24 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 55A5E41336;
+	Thu, 10 Dec 2026 13:47:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDA491F0092B;
+	Thu, 10 Dec 2026 13:47:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796910444;
+	bh=86Zq1t0nZc6d+SvM6bZ1y6VpjVrKQffNVxyy8mcTcgs=;
+	h=From:To:Cc:Subject:Date;
+	b=g+DvEZwLN2YYGJ/Y3Gj5sIbaRlqyk3r7inNaKM3bZVKEf9SGdH3z8qq1ib64EOTrQ
+	 KsAUiouzRZu7APY99f1KiPRQHy68nIxRvn9r/SrwEEuHxfzIQ6eGlbuJuD24ERlLiw
+	 B4BO44mkG1xT0HdL90D4fQhHqF8XGjob2qmy5qKebRyzsCeYAwjJc9ZulXHw8pEvvE
+	 O6pVYRGQE2c4CcNsWPepNj1vxzBTdn8P1O/U1uaOAjNj4dXyxAZ6S/DGm9mwpCZMe5
+	 n+u3KO68/GgcQ5pli3SqsWl2Q+UtxufFasqeOEwop3NNirchkfD5XlLeT+jmIeroOm
+	 sKo9Pt27GJ40Q==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Anatolij Gustschin <agust@denx.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Carlo Caione <carlo@endlessm.com>,
+	Chunyan Zhang <zhang.lyra@gmail.com>,
+	Dan Carpenter <error27@gmail.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Etienne Carriere <etienne.carriere@linaro.org>,
+	Freeman Liu <freeman.liu@spreadtrum.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Joy Chakraborty <joychakr@google.com>,
+	Kevin Hilman <khilman@baylibre.com>,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Orson Zhai <orsonzhai@gmail.com>,
+	Patrick Delaunay <patrick.delaunay@foss.st.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Srinivas Kandagatla <srini@kernel.org>
+Subject: [PATCH v2 0/9] nvmem: Fix Critical and High issues reported by Sashiko
+Date: Thu, 10 Dec 2026 13:46:20 +0000
+Message-ID: <20261210134717.2443039-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] dmaengine: stm32-dma3: Unregister the OF DMA
- controller on removal
-To: Tian Xuechen <202300460064@mail.sdu.edu.cn>, <vkoul@kernel.org>
-CC: <Frank.Li@kernel.org>, <florian.fainelli@broadcom.com>,
-	<bcm-kernel-feedback-list@broadcom.com>, <ray.jui@broadcom.com>,
-	<scott.branden@broadcom.com>, <daniel@zonque.org>,
-	<haojian.zhuang@gmail.com>, <robert.jarzmik@free.fr>,
-	<mcoquelin.stm32@gmail.com>, <alexandre.torgue@foss.st.com>,
-	<dmaengine@vger.kernel.org>, <linux-rpi-kernel@lists.infradead.org>,
-	<linux-arm-kernel@lists.infradead.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>
-References: <20261210115256.122293-1-202300460064@mail.sdu.edu.cn>
- <20261210115256.122293-4-202300460064@mail.sdu.edu.cn>
-Content-Language: en-US
-From: Amelie Delaunay <amelie.delaunay@foss.st.com>
-In-Reply-To: <20261210115256.122293-4-202300460064@mail.sdu.edu.cn>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PEPF00008492:EE_|MI7PR10MB811180:EE_
-X-MS-Office365-Filtering-Correlation-Id: 62365960-b95f-458f-4863-08df56c3e0ed
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|82310400026|376014|23010399003|1800799024|36860700016|4143699003|11063799006|261021121427099003|261009223027099003|22082099003|18002099003|261102123227099003|56012099006|261022075727099003|261026140227099003|261022105027099003|261028144727099003|10067099003|41080700001;
-X-Microsoft-Antispam-Message-Info: bOmUgLzbrts1maSkegXMfItoJAWbps8irBHwHJKMQzxbQyH3AnItUTEBkV2agYpZGen6QZf/d17huK9mVSLceQA+3At+HSvrnHoFKTW0YE2ByoL4Xc7mqB41kIxc58aJJMuMnJe+0jkEiB8HxO/4QwXf4+w5nqEfreceuKbctU3RsWqQOQFoBbHs9DpS7b0BeSW1tO+HR7ZsQzhOygtFqGgOW4WwwIPKxiO/USubLaElY0+yE9avhlzA/C4MIQXYb/qCaa70V7Fl2GpjBAE17AcnJZgl9tBZkUWq4x+tIqNQUXvmY7Osp9b4sGvDYf+lqp3/cUi7pNH4Xc+P7lylgZuqgIovVSgopgIl6RTmhmCEIcQoRD0gs8t3BPmM3aQ7vxCC5pP225Xk626p8FJsMdJn/3VrH7GvgiDT4roew9xqZiOeqmZzKXVWpN6qD8Z95lClrZIgQeLq9K4RBNb3htLKEJZgBLmygjxFtys3NjTeZM0YharKJr367nv15s6QOylNUdwPkxWeYFMWhynly4ei0+s3xaxtS3+TR+ML7rSB1mLEzOuZnXwx8e2CFv2//ZbNZwkPfCEieiTmswawHcdmZBc24hwisXgmBrj21tLePifPBpqeVy21e9mWWaOv8R3eOUt9rMiNIL6622x6S1qx57DKFf8S1XFol0IyzHPduRpnV6IjFe4upROHO/GKIOr4YgjhCKm+feDe08ze9g==
-X-Forefront-Antispam-Report: CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(82310400026)(376014)(23010399003)(1800799024)(36860700016)(4143699003)(11063799006)(261021121427099003)(261009223027099003)(22082099003)(18002099003)(261102123227099003)(56012099006)(261022075727099003)(261026140227099003)(261022105027099003)(261028144727099003)(10067099003)(41080700001);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: BX28UDvSgk8p898q9byviv6gV/ECSBM1+9CiqCHdx91JXNorPewiZBP7A01T6PCfm+PwjD2VOROF/6sBzEdNvB0Y7fJHT4uQiEcdz4qhmp1WpMiRmYrnbSC14sRAyyAE0EaO2xiKAb6bC1Obh9LtaQhmh2MDOQZGtuakH42A49GV2EJoX8/2l+fsQmCTdolQ+pRIFwbu/9Hyx6Q3t1eApZmqowSPeMIpTQGEEh4PRRgGk5dGKgvWFpt6p0RuFmZnlLcxvjquV3AxMEe3DdCFN+jT6BwYwovx7PGwFzKX0qF8kzIe4hE2dywxpJE0skegm+YObeY6IBPW+f97Udufk7+sEaf1a6EoBQbBJsfRtKC8XpoFSaRODk+y8hDqU9e3TLxh5CumFnmqEYE/iw0+Bhvl98yHSmO/eVAiNdz4ZrBzNJWBckhdr+pC7FFXN5YI
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 13:45:40.1442
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 62365960-b95f-458f-4863-08df56c3e0ed
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource: MI3PEPF00008492.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI7PR10MB811180
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_054551_938133_B1934730 
-X-CRM114-Status: GOOD (  14.55  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -131,47 +91,87 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/10/26 12:52, Tian Xuechen wrote:
-> The OF controller retains a pointer to the channel data after device
-> removal. Unregister it before disabling runtime PM and releasing the
-> managed DMA engine and channels.
-> 
-> We found this issue with a static analyzer we are developing to track
-> memory objects that escape to kernel frameworks.
-> 
-> Fixes: f561ec8b2b33 ("dmaengine: Add STM32 DMA3 support")
-> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-> ---
->   drivers/dma/stm32/stm32-dma3.c | 1 +
->   1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/dma/stm32/stm32-dma3.c b/drivers/dma/stm32/stm32-dma3.c
-> index 34d913b09453..2612f2134b28 100644
-> --- a/drivers/dma/stm32/stm32-dma3.c
-> +++ b/drivers/dma/stm32/stm32-dma3.c
-> @@ -1921,6 +1921,7 @@ static int stm32_dma3_probe(struct platform_device *pdev)
->   
->   static void stm32_dma3_remove(struct platform_device *pdev)
->   {
-> +	of_dma_controller_free(pdev->dev.of_node);
->   	pm_runtime_disable(&pdev->dev);
->   }
->   
+These issues were reported by Sashiko.
 
-The same patch was proposed and reviewed earlier: 
-https://lore.kernel.org/all/avtyzyLz4Ak_RsLW@SMW015318/.
+This series addresses nine Critical and High severity reports across
+nvmem core and provider drivers, rebased onto linux-next (which carries
+the clean char-misc-next nvmem tree).  The fixes cover Amlogic Meson
+SMC size and short-transfer validation, nvmem sysfs attr read
+underflow, Spreadtrum partial-write OOB reads, multi-byte bit offset
+and word-aligned cell writes in nvmem core, 93xx46 alignment, locking,
+and DMA-safe command buffers, and STM32 OP-TEE session teardown.
 
-Moreover, there seems to be a mismatch between the commit author in the 
-cover letter (Guangshuo Li) versus your name in the patch SoB.
+v1 => v2:
+ - Drop v1 patch 05/10 (wp_gpio release) which is already covered
+   upstream, as pointed out by Bartosz Golaszewski
+ - Collect Reviewed-by tags from Bartosz Golaszewski (patch 2), Baolin
+   Wang (patch 3), and Patrick Delaunay (patch 9)
+ - Rework patch 4 (nvmem core) to validate cell geometry and perform
+   word-aligned cell->raw_len read-modify-write in both
+   nvmem_cell_prepare_write_buffer() and __nvmem_cell_entry_write()
+ - Tighten patch 8 (meson-efuse) to reject any return count different
+   from the requested byte length and update the commit message
+ - Rebase onto linux-next
 
-Regards,
-Amelie
+Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: Anatolij Gustschin <agust@denx.de>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: Carlo Caione <carlo@endlessm.com>
+Cc: Chunyan Zhang <zhang.lyra@gmail.com>
+Cc: Dan Carpenter <error27@gmail.com>
+Cc: Dmitry Baryshkov <lumag@kernel.org>
+Cc: Etienne Carriere <etienne.carriere@linaro.org>
+Cc: Freeman Liu <freeman.liu@spreadtrum.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Joy Chakraborty <joychakr@google.com>
+Cc: Kevin Hilman <khilman@baylibre.com>
+Cc: linux-amlogic@lists.infradead.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-stm32@st-md-mailman.stormreply.com
+Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Cc: Maxime Ripard <mripard@kernel.org>
+Cc: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Orson Zhai <orsonzhai@gmail.com>
+Cc: Patrick Delaunay <patrick.delaunay@foss.st.com>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Srinivas Kandagatla <srini@kernel.org>
+
+Lee Jones (9):
+  nvmem: meson-efuse: Reject negative or zero SMC size in
+    meson_efuse_probe()
+  nvmem: core: Prevent integer underflow in nvmem_cell_attr_read()
+  nvmem: sprd: Avoid out-of-bounds read on partial writes in
+    sprd_efuse_raw_prog()
+  nvmem: core: Handle multi-byte bit offsets in
+    nvmem_cell_prepare_write_buffer()
+  nvmem: eeprom_93xx46: Reject unaligned writes on 16-bit devices
+  nvmem: eeprom_93xx46: Hold device lock across erase/write enable
+    sequences
+  nvmem: eeprom_93xx46: Use DMA-safe command buffer for SPI transfers
+  nvmem: meson-efuse: Detect short reads and writes from Secure Monitor
+  nvmem: stm32: Avoid OP-TEE session leak on unaligned writes
+
+ drivers/nvmem/core.c                | 72 ++++++++++++++++--------
+ drivers/nvmem/eeprom_93xx46.c       | 85 +++++++++++++++--------------
+ drivers/nvmem/meson-efuse.c         | 17 ++++--
+ drivers/nvmem/sprd-efuse.c          | 13 ++++-
+ drivers/nvmem/stm32-bsec-optee-ta.c |  8 +--
+ 5 files changed, 120 insertions(+), 75 deletions(-)
+
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
 
