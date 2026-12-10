@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AABAF606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 17:13:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EBBF606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 17:15:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cuZc5HKC;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=fkgfawVg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d5UWyUpe;
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=WlSnQPQd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,69 +14,69 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mGNKp41dLoQarYRFAgBYgP2W3X2bmSV52t4s/K3ryPI=; b=cuZc5HKC74IW+oJV6K8rr4/NSj
-	DxGKoY8tlOTnrM6i6Vf2vyxH0hO5UjL9Y5aEM8wxtzRVdDcot+crlPHxBoRshYG/hHsa3NRqsUUN4
-	3suwTrJSS2dSgAqzFKfncT7lw1APH4DAh6r6zTX+QSi9P2VYddaqI3I7KOxyqU+asB+iU1l2CL0Ce
-	cyzJQkEKvATsCyXUCcJXHb4nH9lDAMXGR0EM5JtZcObL0HpuQeNt5x+6DuQYOrriXaAjF2hp5v2GL
-	DMRfm211scm6TL2t5YSatWwdNUBagNaafH79e9oxw/L5balkOosjuFw9eIXxoGr/KzcDL4MlWnqE/
-	XwWtPWoA==;
+	bh=m6h4chllMwUN8beKwtF44tn2jptuE83RJMo11bA8yMg=; b=d5UWyUpevGS/zPpasiRP9A/lI6
+	8pDDyy8ksz2ZVMWTS9nqzyHvVhzxcd7xDErY3O+39V7n5YIfgfDy11geo1kRQlyJpJWXxTWv9O3Nt
+	sKhH3ZnhR8tha3eyG6RqMAu09XHtsKqSo/IM+GnpwH/76acWUHybk9x6H8SUyn0+xujb7m7wnMgq1
+	6IEjkeSDA1U3TzWyyBXRo6BhaerFWG3pKNiackqkBJB/OoTRv+TmwlNJ0M343mFo8aVpiFUG4bJdu
+	xVvW2R+VAJy5Hc4fg9dmHUGcczDfodkutUtfM2dIIgpghK/qOPjYLSaZtMrXb28dYT5K7bLqodh2A
+	dkgtJ3cA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbhiG-0000000G6fE-3Asb;
-	Thu, 10 Dec 2026 17:13:48 +0000
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
+	id 1xbhjg-0000000G6xF-0t8G;
+	Thu, 10 Dec 2026 17:15:16 +0000
+Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbhiE-0000000G6dz-05d5
+	id 1xbhjd-0000000G6w6-0X7j
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 17:13:47 +0000
-Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so488105e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 09:13:45 -0800 (PST)
+	Thu, 10 Dec 2026 17:15:14 +0000
+Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso867011f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 09:15:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796922824; x=1797527624; darn=lists.infradead.org;
+        d=suse.com; s=google; t=1796922911; x=1797527711; darn=lists.infradead.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:date:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=mGNKp41dLoQarYRFAgBYgP2W3X2bmSV52t4s/K3ryPI=;
-        b=fkgfawVgfd/yRmY/lIEKnG8ckwUhtb0EvEA7JUTKQT2om9FXtc5LeQaj+s9U/RTi6D
-         CKfXwMYNYoTzsdsoqhSHl8/dlmtKd299QR6eM18zbaxeUoIR2vzSDkF2vUs7kEw9FxMX
-         BlARR9qDFumwNw+7B3cykl+FTlQmwASW5PAIrl8raNLkp6GtveH+stWDg/61ZmAkUD3/
-         UUX9Rj+inoCEMevJenL/HDVdDEBrKqX59BIC1tK+nHk9kOAClTY2wtWhOKycKqm5Nlbn
-         FqbQ8lPojvmqfCaMigD+yeWCEX0jj07XOpyDRqnJkQgCErwaNU/vbAL7kMPzAg6/smV8
-         9l1w==
+        bh=m6h4chllMwUN8beKwtF44tn2jptuE83RJMo11bA8yMg=;
+        b=WlSnQPQd0snrR5nzbeYx/YWpshcZw5GMt2ZBT/sQXbRU15JrS78WW6jI6ZFTkQGiQq
+         Tm31j0F0cNmPg7WaS062UNYx5T/0iq1tT9+w/1iafh7VylVaC0JFC1ubcJl2mAsi+wHn
+         LZwLktswcw5/XbHSIL1c5iBESVZ8J8/AmYnDq15mJx8suMlnrVaMn21Rv/qC7wKOxoku
+         FFl9sjm3hFqals0oULNwOVfej9hSiIkWVOr4YH2F3q2fBdIXBCvZzlaRU5GUAtJMc0FB
+         vXOaz6GXUsPuBin2mICdL14Uq4Jj4Ji6ICIzfFLzjyFS4Sk9ScEbkYP+Ds3s3XFpRZV9
+         3vHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796922824; x=1797527624;
+        d=1e100.net; s=20260707; t=1796922911; x=1797527711;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mGNKp41dLoQarYRFAgBYgP2W3X2bmSV52t4s/K3ryPI=;
-        b=ICgAom+lsvVjxtWmVt0l1VcyhhurYIUBLYH00Kodjqq4didsE6lh8/xdkXw1g9mFTM
-         CNQz6i9tR57Ymqx7C19ukTpRMXctY79FJE1hYb2rCw6VlWmSZOKoRZsknwlPa/4q8tVM
-         5Vc62UVXL0dLJkYl72bjmTJLNInZCbGfNMVDb9Q7XP73Osxw0U5fvvM6O5bQFVYz8oT8
-         5tu6PsQklPVqPDXy44WLMoe4KCOOJNbYX/xHzwzYZA/jCz+5z8Cc9fmPJiK9nmziS7jq
-         LU/MP79k7jVdw0BdHi/5/O2v2kSoEYP1HW7ScjnMt2KwI6nWDS6K0BnqPsEi+bXhiyp9
-         pQzQ==
-X-Forwarded-Encrypted: i=1; AL+hErFoyUKBLp2TdpzlL3voXA2SjxxwgwtwK+KV/TZ4E2lYTQhYQOxzH9tf0kUap0LrA49Sie1AdazJy3Z0n2ggCQFk@lists.infradead.org
-X-Gm-Message-State: APuU4Z+9mcHbdjB0Jop19vuqRUToBHAfFPUbnSi2WV/Jfw+/XhQSqhsR
-	IHisPMMCDD7jSUY/MRK2GAXatwvKV+lD1mPBUQeL5/O7vvPNeiGuyCgb+0G3Rwq067E=
-X-Gm-Gg: AZFdTZcj5a+Xhv4eJXt3FugVDDyIUEgcr0GRYxXlaec0mcwHUoqoC+9H8zXtiN5s+0M
-	v5KSY3xSbCJJZEGOd8IgH4A+e10j5FqDrX40hLQWUd3GLMNqYMPb24L9eOIHJdU/UQGOyJKOKkI
-	mabJqimHZ8X56eZiBFrOGLrJYfJJJzfRnxWajlI3a5hVlux+9hdbyC6GUqZjwbOZuab4qQZmJMQ
-	piB4nCN6ZhT197K4xrikGC4ANoO9cjvFrxK83jjpKy2HGkuKXAoYhqfor40N0TlnQiMEalhBqQV
-	ovxnZvXD+RNMNsjw5yTqxWRe0HDWAxVaAjQIfa4GiHXHbCaH7/0Z1J9ogxpdO1c40CT9sLn33Rj
-	A5oSatFWKGMa06cwAacPc+dF3kdlcLP7OfIONWcRZ21DnXOwcvKq5EDlRUjdZzA6gJfsMXZP2g+
-	E1UxqIw7fv94zuVgT2l+/88u0AqgY/vNAAjEUxmS7Qjgqqm83hnfwIpC2QKq3WeBuJ4/OyoB7AN
-	6HqMtcT177va50XYDPVcy09qE0rx/MLNVzgkROe2YIFZDNeZbEWZt9JLeiqCwrVRkBE/dtJ4fks
-	ksfl81qY7ZHHFbns5+lP4TAT+vpD
-X-Received: by 2002:a05:600c:8901:b0:4bc:25bd:de36 with SMTP id 5b1f17b1804b1-4bc25bddff7mr8802565e9.23.1796922824007;
-        Thu, 10 Dec 2026 09:13:44 -0800 (PST)
+        bh=m6h4chllMwUN8beKwtF44tn2jptuE83RJMo11bA8yMg=;
+        b=gBK0n7A2Rjk2tpSu5UkT4Mz3sVlL9Ljkj6yQa6MwhZmS0T7Inbw54SlJOKFFpN63l+
+         IHLXUdeICWwr1aoJXbAY5p2iE+lH44RRF9dd+Z1RgrPWPH4N6PW/lWJQPpeLCkIzmZRn
+         5S5deUZPF54ScbWDskbEUJ9LlYtlunxT32RSYQM4Y3rNfuM+BJNY3DWhGSVj3QXajEMk
+         L0r5+g596PsgTgbNABLXRRxdns/IW09EYhXzyF3mBKjXzobXqD10fiZZgVLjhEeeiRty
+         hJpwMCaQ/pTtD1+BGT24I7wqm3vPzuj435+IIVB75Ivk6kg8yACgWy7OJMmg5u1SV8Ap
+         PsZQ==
+X-Forwarded-Encrypted: i=1; AL+hErGyVzG0RUKo0n9eXTuYDT8P7ip7v0WvxciUIWKM/UMYFBPNQ/2D9irdWWDIr/ILlwoFDvrBWK1N678cl231qx4/@lists.infradead.org
+X-Gm-Message-State: AB4q+uElbqwO02X+CNtPOptcw1N1Sr9hiPKbJ0bYjvm1l9O5H0U36lz1
+	RQJIqPR9iaN/pPwQdT0olepdnoLNQqNZ6Py5ZlXPbjFCR4xw4OGqHxY3gby7k2G9sl4=
+X-Gm-Gg: AZFdTZetxVVXBHjStMQOIxKkGqlUqpKZ1r8Wd/BVpvOYJBE0rsGvDKuxnI5YkJqiZfm
+	qfZ7j9KOawcJnIBEiL68uhiRTRV4Rt3pj+E/XE377Puq2/jWlmWA2Sthgl70jUY4sQsRfKq8Sq9
+	hk+34pCPleGSaGSG+5oV1U/ya1JSJ4o2wVbKMtN43lrya5mn3yWU4WhG8hwFTGEZ7Nn959Puw+V
+	ZeIQU4QezehT3sIaIdAWyQ3K6PehmUINk+y9z4qSQmr84IbRgBY3K0do2P2BfscBXlNC2GfVE2F
+	vODdZsJAQKi+Pu/aaKsuFLGh8b9G61cVrmGdHegJpVWsGTZqoxWCrg74HQMP7Maev99e1vBOs4t
+	+o3ZeLQr80F/9mR+Af8UnYI3V9NxyqlTUpBy1jzVGA6zH8Fh4t4fKWAQES6a6O97iRf61KbhWlh
+	bs4kwbaCPQQUuG8Kx7UnzdjqCJ5vVTEgwE0sWIBGEymrbFABnRbLZC+pLCTA86cg4/jNNayWSpX
+	bf8WF9FcnDwrBqoyaahNLOBMiZl9m+yVRNLasA0WfK8QeyJv8yS/ChmIjIn3qEDHXZ/zVO5g7zK
+	NgqZotswJMczVdpK3kamuiR4hR0YxA==
+X-Received: by 2002:a05:6000:4285:b0:4e3:842:23a7 with SMTP id ffacd0b85a97d-4e3084223demr1039313f8f.12.1796922910827;
+        Thu, 10 Dec 2026 09:15:10 -0800 (PST)
 Received: from localhost ([195.94.148.180])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e28834fda2sm3345728f8f.38.2026.12.10.09.13.43
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e028671555sm13554810f8f.25.2026.12.10.09.15.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 09:13:43 -0800 (PST)
+        Thu, 10 Dec 2026 09:15:10 -0800 (PST)
 From: Andrea della Porta <andrea.porta@suse.com>
 X-Google-Original-From: Andrea della Porta <aporta@suse.de>
-Date: Thu, 10 Dec 2026 18:17:47 +0100
+Date: Thu, 10 Dec 2026 18:19:13 +0100
 To: Andrea della Porta <andrea.porta@suse.com>
 Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
 	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
@@ -94,19 +94,19 @@ Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
 	Robin Murphy <robin.murphy@arm.com>,
 	linux-rpi-kernel@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 27/28] ARM: dts: broadcom: Set the DMA flags of the
- HDMI audio channel on BCM283x
-Message-ID: <axreuxCV17YU4GcL@apocalypse>
+Subject: Re: [PATCH v4 02/28] dt-bindings: dma: brcm,bcm2835-dma: Document
+ the flags of the DREQ cell
+Message-ID: <axrfESaJUwTs5e-W@apocalypse>
 References: <20261127122236.4976-1-andrea.porta@suse.com>
- <20261127122236.4976-28-andrea.porta@suse.com>
+ <20261127122236.4976-3-andrea.porta@suse.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127122236.4976-28-andrea.porta@suse.com>
+In-Reply-To: <20261127122236.4976-3-andrea.porta@suse.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_091346_087278_376C12CB 
-X-CRM114-Status: GOOD (  20.78  )
+X-CRM114-CacheID: sfid-20261210_091513_216401_1B4679C9 
+X-CRM114-Status: GOOD (  24.51  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -128,45 +128,43 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi,
 
-On 13:22 Fri 27 Nov     , Andrea della Porta wrote:
-> The upper bits of the DMA specifier of the BCM2835 DMA controller carry
-> per-channel flags, which nothing uses in the upstream device trees so
-> far.
+On 13:21 Fri 27 Nov     , Andrea della Porta wrote:
+> The single specifier cell is not limited to the DREQ number: the upper
+> bits carry per-channel flags (AXI priorities, wide accesses, burst and
+> write-response handling), which the downstream Raspberry Pi device trees
+> have been using for years and which the driver is going to support.
 > 
-> Request wide (128-bit) source reads and skip waiting for the AXI write
-> responses on the HDMI audio channel of BCM283x, as done for years by the
-> downstream Raspberry Pi device trees. This reduces the bus traffic
-> needed to feed the MAI FIFO.
-> 
-> BCM2711 is left alone: the downstream device trees route its HDMI audio
-> through the 40-bit channels, so there is no established set of flags for
-> its legacy channels.
+> Document the meaning of those bits and add a header defining them, so
+> that device trees do not need to open code them.
 > 
 > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
 > ---
->  arch/arm/boot/dts/broadcom/bcm2835-common.dtsi | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
+>  .../bindings/dma/brcm,bcm2835-dma.yaml        | 13 ++++++++-
+>  include/dt-bindings/dma/brcm,bcm2835-dma.h    | 27 +++++++++++++++++++
+>  2 files changed, 39 insertions(+), 1 deletion(-)
+>  create mode 100644 include/dt-bindings/dma/brcm,bcm2835-dma.h
 > 
-> diff --git a/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi b/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi
-> index 39eea8ce1058..77c7c13014d2 100644
-> --- a/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi
-> +++ b/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi
-> @@ -4,6 +4,8 @@
->   * bcm2835, bcm2836 and bcm2837 implementations.
->   */
+> diff --git a/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml b/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml
+> index c9b9a5490826..f81740e49301 100644
+> --- a/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml
+> +++ b/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml
+> @@ -37,7 +37,18 @@ properties:
+>      maxItems: 16
 >  
-> +#include <dt-bindings/dma/brcm,bcm2835-dma.h>
-> +
->  / {
->  	interrupt-parent = <&intc>;
->  
-> @@ -130,7 +132,8 @@ hdmi: hdmi@7e902000 {
->  			clocks = <&clocks BCM2835_PLLH_PIX>,
->  				 <&clocks BCM2835_CLOCK_HSM>;
->  			clock-names = "pixel", "hdmi";
-> -			dmas = <&dma 17>;
-> +			dmas = <&dma (17 | BCM2835_DMA_FLAG_NO_WAIT_RESP |
-> +				      BCM2835_DMA_FLAG_WIDE_SOURCE)>;
+>    '#dma-cells':
+> -    description: The single cell represents the DREQ number.
+> +    description: |
+> +      The single cell contains the DREQ number in bits 0-4, optionally
+> +      combined with the following per-channel flags, which are defined in
+> +      include/dt-bindings/dma/brcm,bcm2835-dma.h:
+> +        bits 16-19: AXI priority
+> +        bits 20-23: AXI panic priority
+> +        bit 24: use wide (128-bit) source reads
+> +        bit 25: use wide (128-bit) destination writes
+> +        bit 27: do not wait for AXI write responses
+> +        bit 28: wait for outstanding writes before signalling completion
+> +        bit 29: do not pause the channel when the debug signal is asserted
+> +        bit 30: use multi-beat bursts
 
 Please wait to accept this patch, ongoing discussion here:
 https://lore.kernel.org/linux-arm-kernel/axqVdCya06yQCp6s@apocalypse/
@@ -174,9 +172,42 @@ https://lore.kernel.org/linux-arm-kernel/axqVdCya06yQCp6s@apocalypse/
 Thanks,
 Andrea
 
->  			dma-names = "audio-rx";
->  			status = "disabled";
->  		};
+>      const: 1
+>  
+>    brcm,dma-channel-mask:
+> diff --git a/include/dt-bindings/dma/brcm,bcm2835-dma.h b/include/dt-bindings/dma/brcm,bcm2835-dma.h
+> new file mode 100644
+> index 000000000000..ace34c32a860
+> --- /dev/null
+> +++ b/include/dt-bindings/dma/brcm,bcm2835-dma.h
+> @@ -0,0 +1,27 @@
+> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
+> +/*
+> + * Flags of the DMA specifier of the BCM2835 DMA controller. They are ORed
+> + * with the DREQ number in the single cell of the specifier.
+> + */
+> +
+> +#ifndef _DT_BINDINGS_DMA_BRCM_BCM2835_DMA_H
+> +#define _DT_BINDINGS_DMA_BRCM_BCM2835_DMA_H
+> +
+> +/* AXI priority (0-15) of the channel */
+> +#define BCM2835_DMA_FLAG_PRIORITY(x)		(((x) & 0xf) << 16)
+> +/* AXI panic priority (0-15) of the channel */
+> +#define BCM2835_DMA_FLAG_PANIC_PRIORITY(x)	(((x) & 0xf) << 20)
+> +/* Use wide (128-bit) source reads */
+> +#define BCM2835_DMA_FLAG_WIDE_SOURCE		(1 << 24)
+> +/* Use wide (128-bit) destination writes */
+> +#define BCM2835_DMA_FLAG_WIDE_DEST		(1 << 25)
+> +/* Do not wait for the AXI write responses */
+> +#define BCM2835_DMA_FLAG_NO_WAIT_RESP		(1 << 27)
+> +/* Wait for the outstanding writes before signalling completion */
+> +#define BCM2835_DMA_FLAG_WAIT_FOR_WRITES	(1 << 28)
+> +/* Do not pause the channel when the debug signal is asserted */
+> +#define BCM2835_DMA_FLAG_DIS_DEBUG		(1 << 29)
+> +/* Use multi-beat bursts */
+> +#define BCM2835_DMA_FLAG_BURST			(1 << 30)
+> +
+> +#endif /* _DT_BINDINGS_DMA_BRCM_BCM2835_DMA_H */
 > -- 
 > 2.51.0
 > 
