@@ -2,86 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F63160A2627
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:26:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D5B9606A699
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:26:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oK2UBifn;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZVuM8BK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QSXmoTZ4;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZkXk/eOA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YMeWFQkZKYEyXyKDr6fl05L5+g6tAZ9PjMBQBtEaYpc=; b=oK2UBifnumBSQL0AVqcVHvhHqX
-	HK8P4/pdo1zkDIPObAcJzAm2g5Mp8vdo2RMcLo8888LmUrqBfvAjB6OAjtXJjXz1d3KOeohO95Qog
-	X98Ty8Yj+fgN7Sy3g4CzdGRvX/8B6THIe7z/Yxh4MwJMrj71KEK6GLAzBL/Y+Qq1T6dLSlFHUf7Bz
-	M7+wAaQrwuwhHRsEShOT/uD7wRZ1CGmI80ew11Wdn1UC/qE6NFVQHQ2WNtbiCMJ/UTfUvg2ZGtDPF
-	v7fih0iOOlyJaB0EyisXp/rTcFOiPADkSri7NSGCYx1ALh9eVOUgjqu1uOSi1FrvIzj7kE7U9SR/A
-	inb3aciQ==;
+	bh=Or+jbmowtjzSRB+vYdAlCygM/tkiQDPDsfGul+onog0=; b=QSXmoTZ43N0C2LfreDIvV71cRw
+	6OP9khNZyUspsyPqfKitzSED2java+isb4kHBzn2LIV7ebjlYqaYmEDcXmmfHbz4SyFBds8BK2W8k
+	YKT6XB7CJYVzMJS5GFISDO4Dw1bGkRRqahsaBhY92tYNXWkjxxBMRdY9HDwpnYc+ZG1fM6pnWfVIN
+	JvcAabstMJHG4Uu3VYtcncSaIxmn8zvif6cur/2tQhWExnjPjO9dn2uKQPjNXFrUVCQHO7eJ90Eoe
+	9IYIurY8a36nlaVmsjzxrz9uTfljx438vetWCOI1h6AU0J04YFpoGHoXJ44uVYLgyID+wPs4ksSnQ
+	irM1Ptow==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbcIH-0000000EkHa-0hvI;
-	Thu, 10 Dec 2026 11:26:37 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xbcIC-0000000Ek95-1GBT;
+	Thu, 10 Dec 2026 11:26:32 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbcI3-0000000EjuA-2UBq;
-	Thu, 10 Dec 2026 11:26:23 +0000
+	id 1xbcI1-0000000EjnZ-35jT;
+	Thu, 10 Dec 2026 11:26:22 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 423EE40604;
-	Thu, 10 Dec 2026 11:26:23 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4A1A0626CF;
+	Thu, 10 Dec 2026 11:26:20 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796901983;
-	b=K4U8HjzV+/rNNMdyVxUZ58fkEtotjC7PsV/aw1zCAaIHYF+1eW2/yi9rnn6xfJWpO/SH
-	 0oWSMaThz5oO3BsTk6P6arYFsFPr9BDkUIETYooeli5FJDIXdfp15tGPTtk+Lyp1tBF8U
-	 ZCovdVY+GgDleGeI8QsvF+kz+uoHQVy+YAsATetNS/TCzYu24yymqMOAFkBZRChNm00Qr
-	 WSWk8CaDW3D9+sQbRhD4sz9LZtbqR3aAqdDFNtMuiy91VsO23vWZRNgEvnR8lZYgaWOmd
-	 oo8y1jYJU27TMqbxNtFijCBOobM7DV43PyXSvPtwF18oQzQgHG3Ha1yeXnpIGbSil6A==
+	t=1796901980;
+	b=iSg2DdhAfkFlV6XBu9uHHAUV/o3pNx3ZglxO3SF160h9RbdSBogxo8GUQ9afRxzglWNP
+	 TC1tWICWok0qMN4StSW18E6x5/6K2uZzAedfI0YyjuRBTUqmvh1cPzdPhEZ/ubilI3PDF
+	 DGbYMtv0X8ZY0G8/uxA1j2kHPAgmPdfbhVF53qgMeKsdQcDeAGOz6AL1ip2yXmrnXK1qr
+	 KxHN2iWJTcyVwhWInKKmIKb/guqCtgGBItRyz7D2pbmyYZnApkXemRR6CVJnPv4hKpBuk
+	 q1Rx3WFj+1QeyrPl2NgWmSWM4RIEyb6hE9GndmW7UhWoae3xHX1z4XS3KoBFKz5WwZQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796901983;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YMeWFQkZKYEyXyKDr6fl05L5+g6tAZ9PjMBQBtEaYpc=;
-	b=xMStusw4sRdOje0pDsd1WGi4QwMZkcpUKnYwFXgvao9Wjx7MF6qyzcFihjOSolXrs3jc
-	 8SDpUyDPyd3jwCk9BPbtzHYQHKUn70Q2sOVbf72vdX/USggX3F70ae3WxWcm++txu9n2b
-	 hGJ5GTQfdkRzakc01b99PJI1KRxy4rDLBE77+vpvvjQ4sm2IInC3OH4Q2bDCuR/zv8cB4
-	 yWP5jfwLSGoejXkgQ6E03Y2QdlBJLA5Mhs1xptgd6gEK0xi+u+h5VsCG5PbmErFJDcJsO
-	 l1ZqHoJ58GsE2TKsqSapcFa4vucyHb2+pJWtmqzUw1Yz0Sf3H9tuVgwgNnbp5Zi+i1Q==
+	c=relaxed/relaxed; t=1796901980;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Or+jbmowtjzSRB+vYdAlCygM/tkiQDPDsfGul+onog0=;
+	b=giUEcQ9msf/Wv0t3acsTUCgkE6L0kgzlRJBJtt8UztxnfeNXLIfU3Y/lSEA/YMCOllmT
+	 o+8WeY0hPWyHIoSGXRJjEeSxq881k/43vwUX4+EG6O6MpNTDCbdPp8NwF6N11QYH+alco
+	 4KWq/4xLRkPuAHdvJO4ImZpnCBgK2os4zbM1+OEc2xrF+/GhrzMh82WGYxo3RvrW016NS
+	 lKJmRHD0tKYSWo0rw4aDpEe+H8NDZhNzSSyw9bdifBqW3A7IXnvbiuKalKzqC5tfbtfeH
+	 s35HWT7IgoKN6DlR6V1/335bueG0w4RlX2nE7GKK6Nkgkd44g1y5sDuaEvhYC0B5B9Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B3FDF1F00A24;
-	Thu, 10 Dec 2026 11:26:20 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 94FDA1F00A20;
+	Thu, 10 Dec 2026 11:26:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796901983;
-	bh=YMeWFQkZKYEyXyKDr6fl05L5+g6tAZ9PjMBQBtEaYpc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=oZVuM8BKPqNEjlaEdXe27JM0/PxOUtM6QfbPg0p1X4TU1FE9D3dyv80gFoaf9b15j
-	 iHCN7Jm3J/o/s0WzaTW20FnEiO0BpSG6PGKTIIRAHoWCu0V57KL0p79wUlAJgRBUPD
-	 a27kiU2ZdvJIkJKjRtqX9NulwuWSmncGr7xofLUz6z0EeHCIfKMMrHzY0Aa44x6XYJ
-	 RqHMO9l68OLt+knoawzVYEjCzQbNb+RMklZt/RmvVCEf/odqGL7HQC56Utu3KTZ296
-	 PhRZ2PvNQZWPgOGU7MrKW84NR1MxIFWBKO0MTSB+PGOOV0vE5HrJ4bAf0EWXGVoLwD
-	 yr8eQRHYKLnRA==
+	s=k20260515; t=1796901980;
+	bh=Or+jbmowtjzSRB+vYdAlCygM/tkiQDPDsfGul+onog0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ZkXk/eOAx7NBIbSH4E3lA1m5Ce4L19BiaaCucqalyeULE9zy0gBV/NsJnbLFrLjkj
+	 VtM56WoPZMa0dsweAQmLCPh1AtAmIsgvNKkw8wkgFERPsZ3ZprzY6T4VZ9GXAUeVVS
+	 Y6fuM8i5cnitTP4CPtOdb9Pt6+RZykvnAx1Gtz1ogm7MCXgACrRSBGhz/fEQYdkVgn
+	 Cry9s8/mVfVbhcWrzImnhpZ9yffyCh2y8ctYtpQgcLjsHh+KSfDQQXmFrWxV9UgEq+
+	 7vq66nC4yCFT10bMCobpJ/fpgA8b1oHECSu8vh1ylcOd/1KnOElbRCGNvO9RGKnU8R
+	 Hja/RwEC08oLw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7A0AA51F9E;
-	Thu, 10 Dec 2026 11:26:17 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0764B51F44;
+	Thu, 10 Dec 2026 11:26:15 +0000 (UTC)
 From: Jian Hu via B4 Relay <devnull+jian.hu.amlogic.com@kernel.org>
-Date: Thu, 10 Dec 2026 19:25:47 +0800
-Subject: [PATCH RFT v4 12/14] clk: meson: s7: Model the PLL pre-divider as
- a divider clock
+Subject: [PATCH RFT v4 00/14] clk: meson: Refactor PLL pre-divider as a
+ divider clock
+Date: Thu, 10 Dec 2026 19:25:35 +0800
+Message-Id: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-meson_refactor_n-v4-12-c9c808b4a7ad@amlogic.com>
-References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
-In-Reply-To: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAC+MGmsC/2WNTQrCMBCFr1JmbSRJ01hcufIA4k5KCemkHTCJJ
+ FKU0rsbsnX5/r63QcZEmOHcbJBwpUwxFKEODdjFhBkZTUWD5FILITXzmGMYEzpj3zGNgTnNT9q
+ iEKZrocxeJaNPRT7gdr3DUMyFcml/683a1qgSJRf/xLVlnLm+M0pp7qaeX4x/xpns0UYPw77vP
+ 6lRuX23AAAA
+X-Change-ID: 20261126-meson_refactor_n-f6076ce11a53
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>, 
  Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -93,19 +97,18 @@ To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
 Cc: Carlo Caione <ccaione@baylibre.com>, linux-clk@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
  linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- Jian Hu <jian.hu@amlogic.com>
+ Jian Hu <jian.hu@amlogic.com>, Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796901972; l=2297;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796901972; l=7588;
  i=jian.hu@amlogic.com; s=20260415; h=from:subject:message-id;
- bh=TAyMh5ih0xugv3voJvTII4MZIYYcSa78M73koAr3w1k=;
- b=tRcS8tKIo/F964OMJUbI3gItTv6GTL9hWgjZ1p0mZvg0l3MNUnAk/sS5C3DNxYnxmqU3/GIA4
- RqrlY7vHBP0Am8b8o58F907C/xGhFNahqTOxvswZGNSDp04hUCNOHbC
+ bh=UnuX1wTEADmjFbNrKYw2cIiixSuJI5+DSW+d9F17zKQ=;
+ b=0jEeVCcOgmnDbx5Vhjg/56MHhHQSYqk154qoKe7C4zqoe7yknnsv6TeAv4PkRKHHIarcAJRYM
+ yfXVGUI54/lBB6PpYnZY5xGlyKJJYe91tVVUYeycUXJcOGlsCH9e94H
 X-Developer-Key: i=jian.hu@amlogic.com; a=ed25519;
  pk=zHUE+rNtH9z+Sb8au1/elWknjFQmy5QDVkBoxleuOIA=
 X-Endpoint-Received: by B4 Relay for jian.hu@amlogic.com/20260415 with
  auth_id=735
 X-Original-From: Jian Hu <jian.hu@amlogic.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -125,85 +128,159 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jian Hu <jian.hu@amlogic.com>
+This series refactors the Meson PLL driver to remove the dedicated
+PLL pre-divider (N) parameter from the PLL implementation and model it
+as a separate divider clock.
 
-The pre-divider is currently described by a dedicated n parameter,
-although it is a plain divider between the input clock and the DCO.
+Currently, the Meson PLL driver models the PLL pre-divider using a
+dedicated n field in struct meson_clk_pll_data. This makes the
+pre-divider part of the PLL-specific implementation, although the
+Common Clock Framework already provides a generic divider clock.
 
-Model it as a regular divider clock and make it the parent of the DCO.
+The pre-divider is not intended to be dynamically adjusted. Each PLL
+has a fixed N value as part of its configuration. Most PLLs use N = 1,
+while a few special cases use N = 3 to satisfy their PLL input frequency
+constraints. Modeling the pre-divider as a separate divider clock
+removes PLL-specific handling and simplifies the PLL driver.
 
-Tested-by: Carlo Caione <ccaione@baylibre.com>
+The series updates the Amlogic SoC clock drivers to use standalone
+pre-divider clocks, with the PLL DCO taking the pre-divider clock as
+its parent instead of the input clock directly. It also adds the
+required clock IDs.
+
+Some Amlogic PLL pre-dividers read as zero after reset, which
+does not produce a usable clock. The existing divider implementation
+reports the parent rate for a zero divisor, potentially hiding this
+invalid state. In addition, when the requested pre-divider rate equals
+the parent rate, the divider must be configured with a divisor of 1.
+The zero value read from the register after reset must not prevent the
+divider from being configured correctly.
+
+To address these issues, the series introduces
+CLK_DIVIDER_INVALID_ZERO, allowing dividers with an invalid zero
+value to report a rate of zero instead of incorrectly reporting the
+parent rate.
+
+The series is organized as follows:
+
+ Patch 1 fixes a division by zero in divider_ro_determine_rate(), reported
+ by sashiko-bot: the register value decoded by _get_div() can be zero when
+ the divider table does not describe it, or when CLK_DIVIDER_ONE_BASED is
+ used. The function then either asks the parent to round a rate of zero
+ (with CLK_SET_RATE_PARENT) or divides by zero. A zero divisor is now
+ treated as a bypass when CLK_DIVIDER_ALLOW_ZERO is set, and as a divisor
+ of one with a warning otherwise.
+
+ Patch 2 adds CLK_DIVIDER_INVALID_ZERO, so a divider whose zero value is
+ not usable reports 0 Hz instead of the parent rate.
+
+ Patch 3 widens the clk-regmap divider flags to 16 bits, to make room for
+ the new flag.
+
+ Patch 4 adds the clock IDs of the PLL pre-divider clocks.
+
+ Patches 5-13 Model the PLL pre-divider as a divider clock for each SoC.
+
+ Patch 14 removes the dedicated n parameter and turns the PLL tables into
+ plain multiplier arrays, as the multipliers are the only thing left in
+ them.
+
+Tested on: T7, C3, S4, S7, AXG, GXL, SM1 and A1.
+
 Signed-off-by: Jian Hu <jian.hu@amlogic.com>
 ---
- drivers/clk/meson/s7-pll.c | 31 ++++++++++++++++++++++++-------
- 1 file changed, 24 insertions(+), 7 deletions(-)
+Changes in v4:
+- Rebase to clk-amlogic.
+- Drop RFC and keep RFT.
+- Add a fix for the division by zero in divider_ro_determine_rate()
+  reported by sashiko-bot, and handle CLK_DIVIDER_ALLOW_ZERO in _get_div().
+- Update comments for CLK_DIVIDER_ONE_BASED.
+- Drop comments for CLK_DIVIDER_INVALID_ZERO.
+- Drop CLK_GET_RATE_NOCACHE for pcie pre-divider.
+- Restore gxbb_cts_encp_sel shift.
+- Change the PLL table n to 1 for AXG and Meson8b, so the pre-divider is not
+  applied twice.
+- Clamp to the min/max multiplier and return 0 instead of -ENODATA in
+  meson_clk_get_pll_range.
+- Make the upper clamp effective again in determine_rate(): the final multiplier
+  check now only rejects a multiplier below the minimum, so a request above the
+  range is clamped to the highest multiplier. This brings back the S7 GP0 VCO
+  behaviour where a 4 GHz VCO request returns 3.19 GHz instead of -EINVAL. (Carlo)
+- Link to v3: https://lore.kernel.org/r/20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com
 
-diff --git a/drivers/clk/meson/s7-pll.c b/drivers/clk/meson/s7-pll.c
-index 5b115c3ff35e..1330f7d56742 100644
---- a/drivers/clk/meson/s7-pll.c
-+++ b/drivers/clk/meson/s7-pll.c
-@@ -38,6 +38,27 @@
- #define HDMIPLL_CTRL3			0x1cc
- #define HDMIPLL_STS			0x1dc
- 
-+static struct clk_regmap s7_fixed_pll_prediv = {
-+	.data = &(struct clk_regmap_div_data) {
-+		.offset = FIXPLL_CTRL0,
-+		.shift	= 11,
-+		.width	= 5,
-+		/*
-+		 * The fixed PLL always runs at 2 GHz. The pre-divider is fixed
-+		 * to 3 on this SoC, so the PLL input is 8 MHz.
-+		 */
-+		.flags	= CLK_DIVIDER_ONE_BASED,
-+	},
-+	.hw.init = &(struct clk_init_data) {
-+		.name = "fixed_pll_prediv",
-+		.ops = &clk_regmap_divider_ro_ops,
-+		.parent_data = &(const struct clk_parent_data) {
-+			.fw_name = "fix",
-+		},
-+		.num_parents = 1,
-+	},
-+};
-+
- static struct clk_regmap s7_fixed_pll_vco = {
- 	.data = &(struct meson_clk_pll_data) {
- 		.en = {
-@@ -50,11 +71,6 @@ static struct clk_regmap s7_fixed_pll_vco = {
- 			.shift   = 0,
- 			.width   = 9,
- 		},
--		.n = {
--			.reg_off = FIXPLL_CTRL0,
--			.shift   = 11,
--			.width   = 5,
--		},
- 		.l = {
- 			.reg_off = FIXPLL_STS,
- 			.shift   = 31,
-@@ -69,8 +85,8 @@ static struct clk_regmap s7_fixed_pll_vco = {
- 	.hw.init = &(struct clk_init_data) {
- 		.name = "fixed_pll_vco",
- 		.ops = &meson_clk_pll_ro_ops,
--		.parent_data = &(const struct clk_parent_data) {
--			.fw_name = "fix",
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&s7_fixed_pll_prediv.hw
- 		},
- 		.num_parents = 1,
- 	},
-@@ -631,6 +647,7 @@ static struct clk_regmap s7_hdmi_pll_pix = {
- };
- 
- static struct clk_hw *s7_pll_hws[] = {
-+	[CLKID_FIXED_PLL_PREDIV]	= &s7_fixed_pll_prediv.hw,
- 	[CLKID_FIXED_PLL_VCO]		= &s7_fixed_pll_vco.hw,
- 	[CLKID_FIXED_PLL]		= &s7_fixed_pll.hw,
- 	[CLKID_FCLK_DIV2_DIV]		= &s7_fclk_div2_div.hw,
+Changes in v3:
+- Rebase to clk-amlogic.
+- return -EINVAL when divisor equals 0 in divider_ro_determine_rate().
+- Separate patch for widen the divider flags.
+- Split the SoC changes for prediv clock.
+- Add CLK_DIVIDER_ONE_BASED for RO prediv.
+- Drop CLK_SET_RATE_PARENT for hdmi clock.
+- Update the comment for prediv table.
+- Add CLK_GET_RATE_NOCACHE for pcie prediv clock.
+- Rework meson_clk_pll_determine_rate().
+- Described with a pll_mult_range for contiguous table.
+- Convert the table to a const unsigned int array.
+- Link to v2: https://lore.kernel.org/r/20261029-meson_refactor_n-v2-0-ff4ac74e527b@amlogic.com
 
+Changes in v2:
+- Add CLK_DIVIDER_INVALID_ZERO.
+- Add all SoCs prediv clock index.
+- Support table for pll m.
+- Fix the `determine` logic: when `best_parent_rate` equals 0,
+recalculate a new `parent_rate`.
+- Add all SoCs pll prediv clocks.
+- Link to v1: https://lore.kernel.org/r/20260923-meson_refactor_n-v1-0-3a8ce27121a2@amlogic.com
+
+---
+Jian Hu (14):
+      clk: divider: Fix a division by zero in divider_ro_determine_rate()
+      clk: divider: Add CLK_DIVIDER_INVALID_ZERO flag
+      clk: meson: clk-regmap: Widen the divider flags to 16 bits
+      dt-bindings: clock: amlogic: Add PLL pre-divider clock IDs
+      clk: meson: axg: Model the PLL pre-divider as a divider clock
+      clk: meson: a1: Model the PLL pre-divider as a divider clock
+      clk: meson: c3: Model the PLL pre-divider as a divider clock
+      clk: meson: gxbb: Model the PLL pre-divider as a divider clock
+      clk: meson: g12a: Model the PLL pre-divider as a divider clock
+      clk: meson: meson8: Model the PLL pre-divider as a divider clock
+      clk: meson: s4: Model the PLL pre-divider as a divider clock
+      clk: meson: s7: Model the PLL pre-divider as a divider clock
+      clk: meson: t7: Model the PLL pre-divider as a divider clock
+      clk: meson: pll: Remove the dedicated n parameter
+
+ drivers/clk/clk-divider.c                       |  45 ++--
+ drivers/clk/meson/a1-pll.c                      |  63 ++++--
+ drivers/clk/meson/axg.c                         | 201 +++++++++++-------
+ drivers/clk/meson/c3-pll.c                      |  93 +++++++--
+ drivers/clk/meson/clk-pll.c                     | 232 +++++++++++----------
+ drivers/clk/meson/clk-pll.h                     |  14 +-
+ drivers/clk/meson/clk-regmap.h                  |   2 +-
+ drivers/clk/meson/g12a.c                        | 263 ++++++++++++++++++------
+ drivers/clk/meson/gxbb.c                        | 259 ++++++++++++++---------
+ drivers/clk/meson/meson8-ddr.c                  |  28 ++-
+ drivers/clk/meson/meson8b.c                     | 209 +++++++++++--------
+ drivers/clk/meson/s4-pll.c                      | 121 ++++++++---
+ drivers/clk/meson/s7-pll.c                      |  31 ++-
+ drivers/clk/meson/t7-pll.c                      | 180 ++++++++++++----
+ include/dt-bindings/clock/amlogic,a1-pll-clkc.h |   3 +
+ include/dt-bindings/clock/amlogic,c3-pll-clkc.h |   3 +
+ include/dt-bindings/clock/amlogic,s4-pll-clkc.h |   4 +
+ include/dt-bindings/clock/amlogic,s7-pll-clkc.h |   1 +
+ include/dt-bindings/clock/amlogic,t7-pll-clkc.h |   6 +
+ include/dt-bindings/clock/axg-clkc.h            |   5 +
+ include/dt-bindings/clock/g12a-clkc.h           |   8 +
+ include/dt-bindings/clock/gxbb-clkc.h           |   4 +
+ include/dt-bindings/clock/meson8-ddr-clkc.h     |   1 +
+ include/dt-bindings/clock/meson8b-clkc.h        |   4 +
+ include/linux/clk-provider.h                    |   3 +
+ 25 files changed, 1213 insertions(+), 570 deletions(-)
+---
+base-commit: a4b9f7723cd96be08908ebf3928efe5c3a835884
+change-id: 20261126-meson_refactor_n-f6076ce11a53
+
+Best regards,
 -- 
-2.47.1
+Jian Hu <jian.hu@amlogic.com>
 
 
 
