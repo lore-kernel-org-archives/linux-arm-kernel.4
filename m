@@ -2,57 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38612606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5178C606A329
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 13:49:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fDcOQS50;
-	dkim=pass (2048-bit key) header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=AhOhXBv8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MhI50k6y;
+	dkim=pass (2048-bit key) header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=hqvXKpof
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=ad1X2s0tTAhPmvbmo7edHEmKBU3ZqMMwc7Q3t9NcV0A=; b=fDcOQS50huGHDqMQ0SP3zey/eY
-	f3iWx6tfhQohoPr6ToZIdD4n7UXP78OSS9/bXmRCrqiJbmZLaCeHQ6/c1W49tObzf7wg9ndkkO+F4
-	bvrjXY7SWJXNc7R8oxF3isWVLQSQDzpIFs3KG4udLj+7YGCySdQV2sPGSe+HkitQWmsuTJ7TCockN
-	Tc0T6wy0Y8x6yMNvTaUuIwd7DuLgMWaiLnc1dJCiw1fHVAnC6AcJzwAupypC4+5DL8LkbJ0jtcXrf
-	TgroFFsTx/x+Uenx3azEnftDUe2Qu2cAeBPHsplDIdofOo5cFitz4QbTubXQhhXjXrhNqtL1OuTUI
-	HZNueODg==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=weBjXVx2NGKBMXzBFleXCrKoTxhOb7a30bgpLR57AL4=; b=MhI50k6yborLI1
+	VQIUmawkfFP6BKHunsEYhU3WfLpoQoLF4zFUAG4ILlSF7dLUY4mPF2L1LOYbp2YDtpKILcd5RktXR
+	g8iw/Eo1hNFCRxDW9Hr3aO7/iWTKaIoh3HEDAjgHa2JHZzgso9hvoUHfuTu67OQRRi9EqotDZuqiK
+	iMAR4e9zU1/InYEyiWfvxrs/GG6QIVCV+3ZsSPE4fK00ILacYmGx8vXf4wwDiXSr95luxxcdEErKK
+	ufwPwZx686gpYqhaLdZnKByDm3j8o6bwDjOr1nyYsLbN3EB4/EnUq21n0u5rcrFhrR2V2nTsl0SmE
+	DQwA2MKkDETMPSHNfLow==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeW9-0000000FIf1-1Fr8;
+	id 1xbeW9-0000000FIfC-1eSs;
 	Thu, 10 Dec 2026 13:49:05 +0000
 Received: from mail.fris.de ([116.203.77.234])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeVu-0000000FIRd-0R56
+	id 1xbeVu-0000000FIRc-0QKF
 	for linux-arm-kernel@lists.infradead.org;
 	Thu, 10 Dec 2026 13:48:54 +0000
 From: Frieder Schrempf <frieder@fris.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fris.de; s=mail;
-	t=1796910522;
+	t=1796910524;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=ad1X2s0tTAhPmvbmo7edHEmKBU3ZqMMwc7Q3t9NcV0A=;
-	b=AhOhXBv8/X9Vh2TkAqwI/V3pE2/K7ivCOLx1gsqkbOGaUetdtCBcTTDvMBIP9LKJtiQrBF
-	YJUJmSUe483z2oj2bFQKU9ms8MIRRfOtK89nHNK5StfEEeduyi7DDdxPoc53hJjLg/WjcO
-	WPQ//EU2/X1MlafAxpggd8Q6qouRZ4AsiucxAlo/idtMqcP8Thkxxwpilho7GaJdNhklJx
-	+veIBWqcYKWtkAO4WYfp5AUq0VSfu20M0GSc5XI1JpUkakM6kMA5+Gm43Tmv0mAonO4MUS
-	vfn5/GyaerRuax/0YxcMCQlQUMPhiMqKHcoQnNSJp+tZNWzqmGg6yedy3gVJuA==
-Subject: [PATCH 0/5] arm64: dts: imx8mm/imx8mp-kontron: Fixes and
- improvements
-Date: Thu, 10 Dec 2026 14:47:55 +0100
-Message-Id: <20261210-upstreaming-2026-12-dt-fixups-v1-0-48b145dd6975@kontron.com>
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=weBjXVx2NGKBMXzBFleXCrKoTxhOb7a30bgpLR57AL4=;
+	b=hqvXKpof1aiJPl0RLr7A1pTvUPeN+YCCprZmMloDXmGtyS8zpTy9isZsXOKy9qO9KThUXN
+	FI95rVaBzfvEHHjVg5exndWljl0NFxacp8VS4nfrJ+J+FJN32QmyqdHmiYmA4y6SvmFwzR
+	4zragGU20cYfFGMNpL9EsT1ykIInlLGKFKsj4ToVNqYpMmarSwV0B3rP14vIGTWgiudERj
+	afJh2LWu1aQ4d7UEwRsI8UGorZ9wp3NgP+CvlaCTBzaY52xmGqK+kJ9KUeXKdY6GY/mF+0
+	GPJwkDG3ouOJC2K2VM6JRqVjuVTtn/2ya4j5qTSiNBS6TW1H/eARBRcNxOhKMA==
+Date: Thu, 10 Dec 2026 14:47:57 +0100
+Subject: [PATCH 2/5] arm64: dts: imx8mm-kontron: Fix NOR flash SPI max
+ frequency on OSM-S module
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQqDQAwAvyI5N7AJWKFfKT3obmojdCubVQTx7
- 43tcWZgdjApKga3Zociq5p+sgNdGoivPo+CmpyBA1+JKeAyWy3SvzWPeEokxlTxqZsXHBJ3JDF
- yGwT8MRfx8vvfH3+2ZZgk1nMKx/EFeF/lT4EAAAA=
-X-Change-ID: 20261210-upstreaming-2026-12-dt-fixups-bd271ecc250e
+Message-Id: <20261210-upstreaming-2026-12-dt-fixups-v1-2-48b145dd6975@kontron.com>
+References: <20261210-upstreaming-2026-12-dt-fixups-v1-0-48b145dd6975@kontron.com>
+In-Reply-To: <20261210-upstreaming-2026-12-dt-fixups-v1-0-48b145dd6975@kontron.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
  Sascha Hauer <s.hauer@pengutronix.de>, 
@@ -60,22 +58,19 @@ To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Fabio Estevam <festevam@gmail.com>, Shawn Guo <shawnguo@kernel.org>
 Cc: Krzysztof Kozlowski <krzk@kernel.org>, devicetree@vger.kernel.org, 
  imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
- Frieder Schrempf <frieder.schrempf@kontron.de>, 
- Oualid Derouiche <oualid.derouiche@kontron.de>, stable@vger.kernel.org, 
- Eberhard Stoll <eberhard.stoll@kontron.de>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1275;
+ Frieder Schrempf <frieder.schrempf@kontron.de>, stable@vger.kernel.org
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1177;
  i=frieder.schrempf@kontron.com; h=from:subject:message-id;
- bh=AwYT8uVlA/ZE0ytNadBtb44ALIOGChLNM6BWdV0rzhY=;
- b=owGbwMvMwCWWWSatKlDTJMZ4Wi2JIVtq7ep7i64mrVDdxpglsSdb6/ma348+2Qrd/BdaG93hN
- PtJ49z6jlIWBjEuBlkxRRYpfovXtmaxPvLHqqNg5rAygQxh4OIUgIkESjIyXHp5+1Vf+pZPUaf9
- IiZNnPHV1XCZ71cVpU/3/mb19Zlu0mT4XzTdv1U2+iFn9xqv9G+SfGJNW3zWlncef3FWaXdMtdl
- vdgA=
+ bh=n0dzo1UyF1KsHOUDjWBXWjBSOqI/y2r+1pVFajCSFFI=;
+ b=owGbwMvMwCWWWSatKlDTJMZ4Wi2JIVtq7U6OmAvORfuUqwovLZxyd6/rKY/3am0iu26nPYjOr
+ fv+iHFtRykLgxgXg6yYIosUv8VrW7NYH/lj1VEwc1iZQIYwcHEKwESClzP80/3zKnjt8bsXf0/U
+ u52dtv7ZS1nnusWrnjBwnn7AMMPbwIPhf13cnvkZL1mzyp5t1zCIPrP41NG2DXH5dxdsPrV4bah
+ aKDsA
 X-Developer-Key: i=frieder.schrempf@kontron.com; a=openpgp;
  fpr=1A0F38EB3D365D4C1FC67B5A69761B25107C8216
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_054850_670079_22E88E5D 
-X-CRM114-Status: UNSURE (   7.42  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261210_054850_677974_BC89342A 
+X-CRM114-Status: GOOD (  10.41  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -95,35 +90,38 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series fixes the SPI NOR flash clock frequency on the Kontron
-i.MX8MM SL and OSM-S modules, adds missing GPIO line names for the LTE
-extension board and runs the eMMC at the full 200 MHz in HS400 mode on
-the i.MX8MM and i.MX8MP modules.
+From: Frieder Schrempf <frieder.schrempf@kontron.de>
 
+The MX25R1635F datasheet specifies f_RSCLK (clock frequency for plain
+READ instructions) at 33 MHz max. The 80 MHz figure only applies to
+FAST_READ and other high-performance-mode instructions, not to the plain
+READ opcode.
+
+Lower spi-max-frequency to 33 MHz, matching the flash's f_RSCLK
+specification, to avoid data corruption during plain reads/writes.
+
+Fixes: de9618e84f76 ("arm64: dts: Add support for Kontron SL/BL i.MX8MM OSM-S")
+Cc: stable@vger.kernel.org
 Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.de>
 ---
-Eberhard Stoll (1):
-      arm64: dts: imx8mm-kontron-bl-lte: Extend GPIO descriptions
+ arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Frieder Schrempf (3):
-      arm64: dts: imx8mm-kontron: Fix NOR flash SPI max frequency on OSM-S module
-      arm64: dts: imx8mm-kontron: Run eMMC at 200 MHz in HS400 mode
-      arm64: dts: imx8mp-kontron: Run eMMC at 200 MHz in HS400 mode
+diff --git a/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi b/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi
+index 4fb13d8ecfd45..06b6de220a803 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi
+@@ -138,7 +138,7 @@ &ecspi1 {
+ 
+ 	flash@0 {
+ 		compatible = "mxicy,mx25r1635f", "jedec,spi-nor";
+-		spi-max-frequency = <80000000>;
++		spi-max-frequency = <33000000>;
+ 		reg = <0>;
+ 
+ 		partitions {
 
-Oualid Derouiche (1):
-      arm64: dts: imx8mm-kontron: Fix NOR flash SPI max frequency on SL module
-
- arch/arm64/boot/dts/freescale/imx8mm-kontron-bl-lte.dtso | 4 ++--
- arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi  | 4 +++-
- arch/arm64/boot/dts/freescale/imx8mm-kontron-sl.dtsi     | 4 +++-
- arch/arm64/boot/dts/freescale/imx8mp-kontron-osm-s.dtsi  | 2 ++
- 4 files changed, 10 insertions(+), 4 deletions(-)
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261210-upstreaming-2026-12-dt-fixups-bd271ecc250e
-
-Best regards,
---  
-Frieder Schrempf <frieder.schrempf@kontron.com>
+-- 
+2.56.1
 
 
