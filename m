@@ -2,109 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25BB9606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 05:48:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 508A2606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 05:49:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z4grsz31;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T51zRVnt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=syEf8hPB;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iVT17lCm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=hzZad+YlPeTs59q0+5aRtHF4vRur3R6l1mNv7ulx5Wc=; b=z4grsz31BeAI5x
-	A/XxH8Ks0Nw/kjfDBBOG148ILbJQR0KDWGAG3ySeZ2mOGwcfL/d8QBV7BcdSv9V2JY9O4z1M/XjrH
-	4I9M4rv7VTVGgMAlqiNLB0LeEZ33/sbRj7lB8UmsHH6CenXJvh56kjxhMyExKXWB3RGukEt25czY6
-	LadwaY50wwgzS0dLlA83PmPGq0qSnv81/yJmoBy7J8wdm5yvDUTwXHes49jJ3PGPMsV5TwHbt7Crz
-	iGZbCoixQIujeMZKfHw88i1s6spT7V/2LwDiWhCXlC1PUnqTOKKLMwSdiouGSo4X7Ry+964WY5R4k
-	wAbFmbE+aQhP2duBRdUw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=6QhHzLS/HrYYQsmrOBtlk2x5MY9VElIImgCc7HSRywg=; b=syEf8hPBgFAp/QD8b9CrSNniUp
+	AnmOAu21fHttFGlFcOxHKF3lTxg/eiwlfLbuRgRd5TPvmeoAjlVD+InwUqh0sWe4TtIsUoOJyoGwO
+	6Ta8gZHaZPDinfXy2HoE+UWn0yqfDB/CW1msGvY1mbHOZvuZZlBRuo7raj3kNHzbC8ZpnosF3HS/q
+	/AySkpeCdzbwlG9qOO3G2ZtMcFRps8WuNNU+moczuziXxktUTNkTkDBU7hdvRL7ntPm7LUloJQ21W
+	gfwaZItx+cWdu0Ecptw75du6LIztZ/ezBIKHUYi8jjUXueZiueKxnLXW1BMAXVJiUcsktC4i7dksd
+	E0f+Fu+Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbX0j-0000000Duvk-3pHT;
-	Thu, 10 Dec 2026 05:48:09 +0000
-Received: from mail-pl1-x633.google.com ([2607:f8b0:4864:20::633])
+	id 1xbX1U-0000000Dv11-0W9y;
+	Thu, 10 Dec 2026 05:48:56 +0000
+Received: from mail-oi1-x245.google.com ([2607:f8b0:4864:20::245])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbX0g-0000000DuvL-32MG
+	id 1xbX1R-0000000Duzn-0rpK
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 05:48:08 +0000
-Received: by mail-pl1-x633.google.com with SMTP id d9443c01a7336-2f02ee04378so2259815ad.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 21:48:05 -0800 (PST)
+	Thu, 10 Dec 2026 05:48:55 +0000
+Received: by mail-oi1-x245.google.com with SMTP id 5614622812f47-55bf11583d9so908525b6e.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 21:48:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796881685; x=1797486485; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796881731; x=1797486531; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hzZad+YlPeTs59q0+5aRtHF4vRur3R6l1mNv7ulx5Wc=;
-        b=T51zRVntmEfj9avBRwVpQAVN1oaeM86IXFaZv82BzkYzINYDwuYjxhdQxe2GRvrLBG
-         CXwWgsIPsLI84xaStNjY6UPBUV1Yl/xlzvJ2RDUBhOdlIVwTdyx03Izw61zVbShw2zPc
-         IUDBbwXxTxoG26aOhqedsZiGl3oHw6g0H7meaM/jbRzeq9cTnlasJJHGiXa0RIYDgK/t
-         yPDP/9ZCrbjvkNt11SwUH0xRXIwyP3Rw1GE97O5BwBJUl3deQzu7FsS2vux1egnPExeD
-         DdwGwnsKTwCh43kahQnw0f/VgCD7uuuUxH97eTggQcFbNaPI2KBFxFFwRwe0LwyErhpj
-         dXgA==
+        bh=6QhHzLS/HrYYQsmrOBtlk2x5MY9VElIImgCc7HSRywg=;
+        b=iVT17lCmnQAk1oQ3er9RVbNbghZnBdh9oowixYmQaLCaAP5orwHXF2GRUvgH7dc0gr
+         K8PJKvwa9xSar1iie6/m92LqomkItxdB3yWlo5WvLoTZAH2gvXq1zjNL5L6IoyPOoIgB
+         GEePn+Y6BM5hvy1MCYYtbCp92F/OZ+xXQTHWL3nnVtpt63ERQl1qaX/IBBHj8ST5IcNu
+         7t4oz586Im8CA3KoEtf6fz1ry9CTTl1eWfG8Y3bzPER+kWNiyDMMHbNFZyvXwWLZ6zeE
+         hMs4iDoIgRQnCMyXrk5bFlQthIiNzp+uNZuktL1hZVrfNfRzWw+g3HuoaSDcAucG88Xf
+         wBaQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796881685; x=1797486485;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796881731; x=1797486531;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hzZad+YlPeTs59q0+5aRtHF4vRur3R6l1mNv7ulx5Wc=;
-        b=18uzipQHC5J7EaBTWtgkphgibDfqCxIhZKWbg4qRkDDIV8FdOznkSNqo8YbDATAfwx
-         UTQiStSgYVbPUrT/i8qn4F2YP+VSGS1OZJi4vySCiZkueSF4LbzDyrc1uZypgihdtynz
-         u2mhpcziJwLLOnn6sLWZ/Maj0jd/Ud20OEjQQJeyqrrd1V1VetrhoLYvfcFBTovApQTc
-         Sppr3fXrwqWORPz6+ODN8Z+MzEiOvVIz+5lfg+XV09MAZg5NHjH96zj6DIA6sIx2yJsv
-         PiY8zuK6v5DBbAMoQczZI6govPVZRsR7RBCvd4dyttPcYaNOq5IDgRjztMgoyFhd0snL
-         HzPQ==
-X-Forwarded-Encrypted: i=1; AL+hErHZapCNM8nlhpsazqvSikyi1RtaJxOzScVLA7dOturhWWDf8s3XgfJxwfpP/Wkra4gz2pz2chRDqEfpAYghOjQa@lists.infradead.org
-X-Gm-Message-State: AB4q+uEDPe1tv/pUTD5bnvJ6ey4LImtCqqRP1h8Vt7s8JLalZx5JkB0B
-	LkhX58+gL1Jnu9uUf0nd6RreSqjPo+QIJZrVIMaX/utYm6wVPAZhP66wVl7Dlg==
-X-Gm-Gg: AZFdTZeacu4KxeDUaJZ3IXeEGI6KfUTxtis5X8aedbo6EYjsf6AvGSdYOQuwpvByG2U
-	i1CBwD2ZSFFPXx5KaZZwMFVgoZVkzzsnzlU1//C4WTGITsEaZNsjXLnwhOjMB1xjQsZneKBvn+d
-	aliKQiw0Hx0nqEhWxKX6qwI0qFPYwWTa3dupoTZoXoxnwKmq2DwjDHyjUOZVvfpQ37Xn1f1+YTT
-	ngmfI/9DvjALTl+CLUdylqyyyRN7EdB+E9j3xzZWd2f22A1CMi3P8s1jPK3wMVTjoMzByWlYJz/
-	5P/sbEV50x8aVUr2Tayf5eKdpm2Dcvel6ym/VHV88c1ikXzuX1zOcrcDak16EYleWolxGp+1i4x
-	C1JHVqt8j9c/lNnbw1pbtFmjmj4ZBQlYSg7QvZub9Io5BBfbj974ZwnfZhaO914TUQEyWLgXPvv
-	D9AjjaGTiHo3vwh07v19610K/gajzCxDKbD2S5cCECiqYPvD8mdYyi/P9MATJgbl+ITZV0IYvfi
-	LlAozpGmEnfmYiglGYjpVGhzHEWAUxyJryu/6kXL/+VIjqOzXmYHUsYSLS5Re4zHRR7sWx3VHi7
-	4SdRlUmw2A3cAXoLJmb+YZDfqQ2J3dhrNZrrAgRxi5hO/MvCUo/kErUz7hUxTH5hcSFgXvuXn4E
-	tZcKPlSTzv2s=
-X-Received: by 2002:a17:903:468d:b0:2ed:130f:869d with SMTP id d9443c01a7336-2f42c438bffmr52645095ad.43.1796881684734;
-        Wed, 09 Dec 2026 21:48:04 -0800 (PST)
-Received: from [172.19.1.47] (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c412495sm31014625ad.74.2026.12.09.21.47.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 21:48:03 -0800 (PST)
-Message-ID: <ae2ac3ff-d009-4855-bfad-182d279f3cb6@gmail.com>
-Date: Thu, 10 Dec 2026 13:47:56 +0800
+        bh=6QhHzLS/HrYYQsmrOBtlk2x5MY9VElIImgCc7HSRywg=;
+        b=hczQN9W+OuedhmgL5yv9R8RfVJsW7rtLutePr6/h5CGtdPF8iTh6jyvyvzj3bz8O3P
+         pIKFw+CT6T4qTqXUdeZ3StbRUrCh+DaIwdP9ic48AOGzh/F7U0/Q05QDw8lmnetEi1sd
+         UyalJsYtwyc3eYyavj1+4rFn6EBzl0oTjjqldsWuQqpEdeSChH4tKMZLPKon0V2IGIUE
+         ZMSdFGBNs5HdE6LGxckWqd72/SraAxc6tjX145XZQ2vlywVrSWLg625QchoF7HK0AwhU
+         EtbKcGYrL4yCoQsx2RZyy9O6f9Nh03MN6mryk9Xy6JKplL5ofrTYnGV3jldLOcym1EPK
+         fE/w==
+X-Forwarded-Encrypted: i=1; AL+hErEPKw61wtO/LecYrWA1StUf9U3Yyex/2M9WztI6csZDmEBi0pDOAUs0lpvfD5UQTWJPdF5bT6d8jKSEo3zh6xin@lists.infradead.org
+X-Gm-Message-State: APuU4Z+mbHGOfWyYNf9cWs9yKwRf8A1idnF70R+5/VA/iPPcnD/O+KXC
+	5DhAtf+XWi3XAQBeSZcLIpsUYmM99qbBnCl6UMhbEoC/lcR+odE28zuYA6+yeS5/CeD62qymQal
+	xwh6ZqgMUfw==
+X-Received: from jabko1.prod.google.com ([2002:a05:6638:8f01:b0:622:9529:ee52])
+ (user=yidilin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:2387:b0:4d6:9133:cfed
+ with SMTP id 5614622812f47-57fab15b082mr1315532b6e.50.1796881730918; Wed, 09
+ Dec 2026 21:48:50 -0800 (PST)
+Date: Thu, 10 Dec 2026 13:48:43 +0800
+In-Reply-To: <20261112061736.4014993-1-yidilin@google.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/5] arm64: dts: nuvoton: Improve MA35D1 support
-To: Andrew Jeffery <andrew@codeconstruct.com.au>,
- Miquel Raynal <miquel.raynal@bootlin.com>, Jacky Huang
- <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
- Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>,
- Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>,
- Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Steam Lin <STLin2@winbond.com>, linux-arm-kernel@lists.infradead.org,
- openbmc@lists.ozlabs.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>,
- Conor Dooley <conor.dooley@microchip.com>, stable@vger.kernel.org
-References: <20261209-perso-ma35d1-upstream-dts-v3-0-ea3af72cf809@bootlin.com>
- <8a7594228415300dae98b6cbedd7f748a5c10d8c.camel@codeconstruct.com.au>
-Content-Language: en-US
-From: Jacky Huang <ychuang570808@gmail.com>
-In-Reply-To: <8a7594228415300dae98b6cbedd7f748a5c10d8c.camel@codeconstruct.com.au>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261112061736.4014993-1-yidilin@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261210054845.1646409-1-yidilin@google.com>
+Subject: [PATCH v2 0/2] drm/mediatek: dp: Fix AUX reply handling
+From: Yidi Lin <yidilin@google.com>
+To: Chun-Kuang Hu <chunkuang.hu@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: CK Hu <ck.hu@mediatek.com>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Fei Shao <fshao@chromium.org>, 
+	dri-devel@lists.freedesktop.org, linux-mediatek@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	Yidi Lin <yidilin@google.com>
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_214806_792770_6F778E6E 
-X-CRM114-Status: GOOD (  21.31  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261209_214853_242409_1707159E 
+X-CRM114-Status: GOOD (  13.35  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,95 +94,66 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-22.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+This series fixes how mtk_dp waits for AUX replies.
 
+Patch 1 fixes I2C-over-AUX NACK (and I2C_DEFER) replies being reported
+as timeouts. The controller raises a different receive-complete status
+depending on the reply code, and the driver only waited for one of
+them.
 
-Andrew Jeffery 於 2026/12/10 上午 07:02 寫道:
-> CAUTION - External Email: Do not click links or open attachments unless you acknowledge the sender and content.
->
->
-> On Wed, 2026-12-09 at 14:55 +0100, Miquel Raynal wrote:
->> I am in possession of an MA35D1 NuMaker board. The SPI controller has
->> been contributed, but:
->> 1- it lacks a DT description
->> 2- it does not work with current clock driver
->>     [fixed]
->> 3- it can be improved
->>     [done]
->>
->> This series is addressing #1.
->>
->> Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
->> ---
->> Changes in v3:
->> - No change, just resending the DT bits alone since the clock bits have
->>    been applied.
->> - Link to v2: https://apc01.safelinks.protection.outlook.com/?url=https%3A%2F%2Flore.kernel.org%2Fr%2F20260904-perso-ma35d1-upstream-dts-v2-0-30ce255a401f%40bootlin.com&data=05%7C02%7Cychuang3%40nuvoton.com%7Cb2077904b8e24e0efb5c08df564890ef%7Ca3f24931d4034b4a94f17d83ac638e07%7C0%7C0%7C639324541835527288%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=1fGPcjQdIdzUiFA8aY%2BFLuwjAW6MLpyVrw6SQ%2BsS%2B8I%3D&reserved=0
->>
->> Changes in v2:
->> - Edit the binding file to mention the new compatible.
->> - Add a model and a compatible for that board.
->> - Link to v1: https://apc01.safelinks.protection.outlook.com/?url=https%3A%2F%2Flore.kernel.org%2Fr%2F20260813-perso-ma35d1-upstream-dts-v1-0-bb237fd7c3c2%40bootlin.com&data=05%7C02%7Cychuang3%40nuvoton.com%7Cb2077904b8e24e0efb5c08df564890ef%7Ca3f24931d4034b4a94f17d83ac638e07%7C0%7C0%7C639324541835542979%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=%2FIhVZ7TNgfLUueLPN3mBU93g2SC3FyXatmiBLnepG90%3D&reserved=0
->>
->> ---
->> Miquel Raynal (5):
->>        dt-bindings: nuvoton: Add NuMaker compatible
->>        arm64: dts: nuvoton: Add QSPI0 node
->>        arm64: dts: nuvoton: Add NuMaker board
->>        arm64: dts: nuvoton: ma35d1: Drop HXT clock output name
->>        arm64: dts: nuvoton: ma35d1: Add LXT crystal and clock-names
-> I've applied patches 1-3 to bmc/linux nuvoton/arm64/dt as Jacky had
-> already provided tags for them. I've conservatively not applied 4 and 5
-> for the moment, pending Jacky's review, though I have no concern with
-> them myself.
->
-> Thanks,
->
-> Andrew
+Patch 2 is v2 of "drm/mediatek: dp: Wait for the complete AUX reply
+before reading it" [1]. v1 waited for receive-complete or the 400 us
+timeout status, and treated the timeout as a failure. That broke AUX
+reads with a CSOT MNB601LS1-6 eDP panel on MT8189. The panel starts its
+reply ~275 us after the request, within the 300 us the DP spec allows,
+but a 16-byte reply ends ~440 us after the request. The controller's
+timeout counter runs from the end of the request to the end of the
+reply (confirmed by MediaTek), so with the default threshold (~425 us)
+it expired while the reply was still being received. v2 only treats the
+timeout as a failure if no reply has started.
 
-Hi Andrew and Miquel,
+Tested on ChromeOS kernels (v6.6; v6.1 for MT8188) with the series
+applied:
+- MT8189 eDP: CSOT MNB601LS1-6, CMN 0x1162, BOE 0x0e08, BOE 0x0b34
+- MT8196 eDP: AUO 0xfeb9 (defers 16-byte EDID reads)
+- MT8188 external DP: 4K monitor with DDC/CI, displayed at 3840x2160@60
+- MT8195 eDP and external DP: AUX transfers only (EDID, DPCD, I2C,
+  DDC/CI); the display was not enabled in that setup
 
-Andrew, thanks for picking up patches 1–3. Miquel, thanks for adding 
-NuMaker support
-and for working through the MA35D1 clock fixes.I appreciate the work 
-you've put into
-improving the platform.
+EDID and DPCD reads returned the same data as before on all of them, and
+there were no AUX errors. Before -> after:
 
-I agree there's no need to respin just for the Fixes tag in patch 5.
+| | EDID via the DDC adapter | I2C NACK |
+| --- | --- | --- |
+| MT8189, BOE 0x0b34 | 256 B: 266 -> 6.5 ms | -ETIMEDOUT (10-20 ms) -> -EREMOTEIO (~0.5 ms) |
+| MT8189, CSOT MNB601LS1-6 | 256 B: 275 -> 12 ms | -ETIMEDOUT -> -EREMOTEIO (~0.9 ms) |
+| MT8196, AUO 0xfeb9 | 256 B: 547 -> 23 ms | -ETIMEDOUT -> -EREMOTEIO (~0.5 ms) |
+| MT8188, external | 256 B: 268 -> 10.8 ms | -ETIMEDOUT (19 ms) -> -EREMOTEIO (0.8 ms) |
+| MT8195, eDP | 128 B: 148 -> 3.1 ms | - |
+| MT8195, external | 256 B: 276-547 -> 10.5 ms | -EIO -> -EREMOTEIO (0.8 ms) |
 
-I noticed one issue with the ordering of patches 4 and 5. With the 
-updated clock driver
-in clk-nuvoton (4154c8b3d3bc), hxt_gate falls back to the registered 
-clock name
-"clk_hxt" when the DT has no named "hxt" input. Patch 4 removes that 
-output name
-before patch 5 adds clock-names, so hxt_gate can be left without a 
-parent at the
-intermediate commit.
+[1] https://lore.kernel.org/r/20261112061736.4014993-1-yidilin@google.com
 
-I'd suggest dropping patch 4 and applying patch 5 while keeping 
-clock-output-names = "clk_hxt".
-The controller can still find the crystal through its named "hxt" input; 
-the output name doesn't
-need to change.
+An AI coding assistant helped with the analysis, the test tools and drafting
+the commit messages. I reviewed and tested all of it and take
+responsibility for the series.
 
-Miquel, if you're fine with that, and Andrew, if you're happy to make 
-the small adjustment
-when applying patch 5, I'm happy for it to go in that way without a respin.
+Yidi Lin (2):
+  drm/mediatek: dp: Handle I2C-over-AUX NACK replies
+  drm/mediatek: dp: Wait for the complete AUX reply before reading it
 
-Thanks again,
+ drivers/gpu/drm/mediatek/mtk_dp.c | 91 +++++++++++++++++++------------
+ 1 file changed, 56 insertions(+), 35 deletions(-)
 
-Best regards,
-Jacky Huang
-
-
-
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
 
