@@ -2,147 +2,156 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2D10606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 16:49:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24D38606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 16:49:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ro/ySrV4;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Phs0OBl0;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AriinLvc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xl+Q1u9Q;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hAxGYn6W;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OO3YEEYF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rL3jMPJjmP8tNPVcg6AXD81D4nAD2fih/IhxaeYmxEE=; b=Ro/ySrV4xyr8qyfjPbsCuwY8iH
-	qFfqvIubd6+Xg6s45oPEmWOdbtKaIMQrOsiInk5z20aRoqUSd/NtAAgnqxjR6Rgo6hLUyfo8xPaYl
-	Eg+rpDjPRFd0lRN1KStZarn3dgXX2xfLlfD5sqrg+gEDgUNGeohH8D8p7wivgDrQ2SE1t+LzfiV0C
-	qQcj1tTcZd3M8xhkAkHIkiSCyLj2HRGfMQByG3Ddc9qkXS5LTeA7CPMsI8h6WCXBW8QBX4eyJrEV/
-	HZUWfLLdMT7Id2WY96IJpVZeVaWtIZjNUlpn55dOufDP1mw/qZSCyZ3Jsglx/2kvxzJI1kTG3ZnfV
-	L8hQXarQ==;
+	bh=xa8DA/uFh0DhbhRvqKjfiKfqZogFzWpppY/EKvwcyl8=; b=Xl+Q1u9Q5YgrZ/SCYKIjpiRzD+
+	umKPC3nF8RFivjJWaHcgUEGZDTHd88wSe823zfNHn4DSdAfsxAaM6mA82zsiM5nKHusPGW/ziBJAD
+	OljyDp+1FRJ8vcBELZJWL9ii6ekdXjB8cq8t7QMTZ0i3fWazYvE7W6kej3PjF0x18SzlGKk7ofpM+
+	+DT+S5/n4iDjCNVFLL29n+9GuRjNHQrvtL+HDrSGfb1G4uWrFwlqEgQEU9zujihlpj5syeYZUE4bo
+	Ag6QDawNfnijM5ErDKFsRG8YJ4q9ieOgQFiH94Ac4kRiZaty/+ZNGtSTn1ZDtr/NOPJQIMPMM7tmC
+	ZZsV4VhA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbhK6-0000000G2QS-3K18;
-	Thu, 10 Dec 2026 16:48:50 +0000
+	id 1xbhKY-0000000G2W3-3pgd;
+	Thu, 10 Dec 2026 16:49:18 +0000
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbhK3-0000000G2PV-0B8T
+	id 1xbhKW-0000000G2VD-0imI
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 16:48:48 +0000
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAGLmUp2397350
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 16:48:46 GMT
+	Thu, 10 Dec 2026 16:49:17 +0000
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAG6GiT2667645
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 16:49:15 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=rL3jMPJjmP8tNPVcg6AXD81D
-	4nAD2fih/IhxaeYmxEE=; b=Phs0OBl0sT/yYNBa8vuPZ7pzma0iOOMOmL0a0LIB
-	CKH+HN3hZzluuHGVzn7pyfJMLVS3G9wXunaZgFQz4jKfWyskQvo3G0rM+S+prBUq
-	Yi7uehuSfAA0nBKdMcvXQsOPKcKgMWhHYz9WRmHOA1mTOxxmBVcLDU/4SLiuoFv3
-	n+fjz0XjTyVa2rCZXlUe1UvT/bn9h1TMkO42Bq5vbGru0wooG++kTJvAU5f9pgEt
-	Gam/qwr3uxgTd5Q7JgttwVW8VPBSE0IFLGNl5O5glSZctP71Vkj1RnQYYYaPDm6L
-	DXLp44yKqHTMOivZ7UnEQzGY3dM8kzkcNmXH7t4v4Hq/Rg==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfn2naweb-1
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=xa8DA/uFh0DhbhRvqKjfiK
+	fqZogFzWpppY/EKvwcyl8=; b=hAxGYn6WIpmL7fG0meG3SHKQxx6WhIoHkAAanp
+	Zwluvb7BaUHXQ4QK7MmQp7vRq41xcXomCjyuVdyYSla2swXm8Np9x8qKk81RKXCO
+	VUs7TQ/DvjuyeTaULYYHrS0k52xQPNitwDVR/DnCGhtTJWf28+Jug3M7gxqIfV/H
+	ooZ7sC9N0JpbX/H3EQQ3yV4qqUj3PVPZ2nk60pG0a9opJpRlrexvPsMOU4COutow
+	WexTLuoOp1H5BMWEBgvp7XKMUlyts9AloKCaVbZqeQ0egriuCTyAYDhC5/k2XTaP
+	VjmOGdLO76w7T1ha4+fwJIZWkcM3jwVRA0DWsV0+R3yL+3Sw==
+Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jft7s1pxu-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 16:48:46 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55e521df962so10869251cf.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 08:48:45 -0800 (PST)
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 16:49:15 +0000 (GMT)
+Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7d2deae0bbcso18624137.3
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 08:49:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796921325; x=1797526125; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rL3jMPJjmP8tNPVcg6AXD81D4nAD2fih/IhxaeYmxEE=;
-        b=AriinLvclCuGBgHhSedj0U/KunErvIL7c2277+IPD8oIFfiV4bVHEhswvmLr5KIDeD
-         tq/5wmUtOIheHOj2SBBFUsAYQiU1upcgMtOHFxdb55bw3LCGgBMELotFpNAN/xfRPyaz
-         6Ewgv/g8GSQKa22Oi/waqA9bT97mRY+vKs49AL86grDPp+7EVGnbet0hs4Fm2OcclGG4
-         RZr1nNk33V1o1QwpznHvXlgzdN9daVjTmfSJneiHZpU1xx7wQBT+LnZVHML6IiMumQtU
-         Qhhc/THNVde/JRHictunglE5F6QJAx4NYHZ0nQNVe/3j1kS5+Uk2bev0s5BD1jAKOQC8
-         9rOA==
+        d=oss.qualcomm.com; s=google; t=1796921354; x=1797526154; darn=lists.infradead.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=xa8DA/uFh0DhbhRvqKjfiKfqZogFzWpppY/EKvwcyl8=;
+        b=OO3YEEYFS6fqwLnZkHHIOmycVcuEApT1h/cPuQnbUuxow3rL2ZxbyrRSrQ1ykJAPfA
+         naYbRPhZFqI5TIicc3OLNiYIi9mRo+GWERxqFoV6kkmTUmtWMAfb2+JPI1J55d4Y02Uk
+         KDxjzp1OKVhqoeMlvngp46rfG6dl3vM5GAwtqQoYOxJfnaNFk61UVUquFDMoKFVlGTB0
+         hHE1Z34rMvu2QvaW0HYTNHB2BtzExO+EsNSsPDhRShT9+aVmf2GD/t7ZQoG92jxCMmW3
+         dnnb4Ylqz0vCow6Pz2yzV224fkjFwy0f3pStDaOu0da9IHgfDbXFrSMyH3Mb98UZVKSw
+         q1aw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796921325; x=1797526125;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rL3jMPJjmP8tNPVcg6AXD81D4nAD2fih/IhxaeYmxEE=;
-        b=L+lESdZWBHG7lB6fZ87pzxQSdxXurBbUYW6LcPg3senqb0wUlIhoVQfdWxupp0dC/f
-         zQa5SL6Sp+g8UShxWyUiYPS88OCZj6Nh+DZFnIpTv33JVupJEdhQg3KuEJuccB99lo9g
-         FydJqjOXRidtO2K1frig7OrQN6iuBX+05OTTRvtZhw19cA3b2CS9MUZqaX6u4naxr3xa
-         XlqLzc/O4zTdippBqH1dGVb1Zk3Isq3AgOOgbqv4sMtTP5M8gd7lBVAbUKi+mJ4fPTfL
-         4t/kVVsjqGBvit8/q/ZukwkQvg57hCtyD/+hXvmbob34pp8tgsUpUWRH0aIQU4a4xMsl
-         +p1g==
-X-Forwarded-Encrypted: i=1; AL+hErHP7wI1Kmcs0VeID5iY90m+EqoTsQVvwcBtyH71DYr1JSXNqcue3gN0hOHYOZBA6XjSObK+UjhdOZ/LZAgB4ZC9@lists.infradead.org
-X-Gm-Message-State: APuU4Z/3fOJ1tWmC5rSD3hpan/zVq/91ug1daijBymU1GQm1ERYde+jX
-	wswaQQCg+wLjwX/uD5xCGeVkR+RfjozLi+hnSahxRIT2J6Mvu/qA+UdVMWIjriW0YZo3PXuz9hU
-	kDfrC2RsStIUMoIABU9DF0EWpvOP1a2UScA5lUqt/GmkGZWC9bLDXAPVpEwSDyiAGLONoJvBBbu
-	xpVg==
-X-Gm-Gg: AZFdTZdIpS90U9hy9GhdVdRGUSIoX2qTB4zd1UaglegMXdlQgnpvnr3kVNnqQSdbOR+
-	qwFBIOudnGMLo7zAPjc4Ykwk5JHM/7xnhKjSNSQAie2XEOUCRY441S2cAvNmHR/rcsdaU37Csil
-	1XYWLqFRVQ4PDmxVTBnoyx/Ek5ZuxMzsEobpbCm290ZbB3tB3cHTLfjp2YV40mfk2hLQ2zI5Qsx
-	a1ibcFo6BC5OfRJSDnukc1uWxTO8coGYRCm1tgH9T+5oyTLBkWhPrjYlncmQMPPaJ9mLLps7hJK
-	yrJuVXPVXQrqxaDEaPDTyjyGKkOEj7/1E1sAcR1xx7ObSPkoOo9XiJfYloC2RgGXlxT+C2222uH
-	XQxtOVlrDZK6Yh6q3vRKTz7UP1WxHX+CbA7+2WMLc7K+EcF4jdm4PwWu+B+pLbEQ=
-X-Received: by 2002:a05:622a:511:b0:536:7085:1a7d with SMTP id d75a77b69052e-55e990fe6f0mr3742841cf.46.1796921324840;
-        Thu, 10 Dec 2026 08:48:44 -0800 (PST)
-X-Received: by 2002:a05:622a:511:b0:536:7085:1a7d with SMTP id d75a77b69052e-55e990fe6f0mr3742171cf.46.1796921324058;
-        Thu, 10 Dec 2026 08:48:44 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796921354; x=1797526154;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=xa8DA/uFh0DhbhRvqKjfiKfqZogFzWpppY/EKvwcyl8=;
+        b=KnApter4Y2egcjSWzp9hJM7LBu5DhHvm72+WghjPkbutQJALVA0MraGjMwpQCbLyz+
+         UZcYT+MIrStrH5wFlpdDjrBWVKygdhOCN0l0OQrZB9mr+gGvpS74HvriX1MKDFe1MPVZ
+         USlqPBo8d7h/WRnOTDfYm+h0TUyZDtGymiGoJzgOWcfdMh3pjA1lJX7av+Vm/MXhpg7g
+         3nAGVldM0cyGqJrY4xHABz8Xi4nyx+ROF+FAH/zqZ3RFKj6tFdifCQ4bpU0e6bDKoGDy
+         ymnrBjRJcq5G4eZLsy3lFoNSKtxgZrL92tTP8BiqKPAQEq/RawKuJxrHleKjNmCZcf5A
+         3Cdg==
+X-Forwarded-Encrypted: i=1; AL+hErHaH7XND3dRsJ6lrehAa5vzXaVUlA6SnZIsDbc6oyajDtQbC++t8EWCqxfRP9QCIHGK17jToBdYPVpB2Y2/knwY@lists.infradead.org
+X-Gm-Message-State: AB4q+uF9U3SeWgt1NsRLWC0P2WhqASRj5RzlSA4t7ofzscBYMgIzUXgf
+	n1lmSf8FcaSk8ZtxsfIOsT3woI3Q+7fvPFDuq3MVNxunRc+6GwxLe+9Ek3d8XI8mdKLtQYaqbIs
+	faWE3kH8gEz0pFaBLlGOEGORpRL0Oky/SPJ5ovrw75xAwnQjG4ai3PrV23OP7l9BGVBsd0f5DxB
+	pnmQ==
+X-Gm-Gg: AZFdTZeZ5SbzWdA4Mc0gYfNzHfiqspBBda47Vn1JQHRgb595VehTddhvu3L4OtijPli
+	FRrX1lnH0CaSsLRXqWnCqjZOQkwuJQC2t0frg1WxTNt3I1nGcfFbthJ9UTLPuuTChWO/+unX0fq
+	8J4JxN+HpvmfS5u428xEeQeVKxlLpp+8EKyBH1sI25C0W9ZpqIXYVrRfkjRjgTaXurymqgZNEJ4
+	tsK6VY5gf3C8uJGNBTv6qWKchhVKpvNfEaawuc6DFUiJRxMQiOZNkOpFt5HtS5yIDlA87dPmNH9
+	H3cFVGx63Ysc7eKGYM5avyz2Imk7gaAOvbIK4QqhA+BHzqd4SkWuld97ChtYOcJA4M3A9Z7427f
+	YpZpC1JAcqjaT6SfFEnEGdbn5tMCfuraCk/64EAcf3aw45x1wKjxwyB5vkN1Pm/Q=
+X-Received: by 2002:a05:6102:6058:b0:7db:d7c:d5da with SMTP id ada2fe7eead31-7db48adaaf8mr3708861137.4.1796921354072;
+        Thu, 10 Dec 2026 08:49:14 -0800 (PST)
+X-Received: by 2002:a05:6102:6058:b0:7db:d7c:d5da with SMTP id ada2fe7eead31-7db48adaaf8mr3708831137.4.1796921353396;
+        Thu, 10 Dec 2026 08:49:13 -0800 (PST)
 Received: from localhost ([130.25.105.85])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2706be58sm1717385e9.8.2026.12.10.08.48.42
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be58casm14529852f8f.17.2026.12.10.08.49.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:48:43 -0800 (PST)
-Date: Thu, 10 Dec 2026 17:48:42 +0100
+        Thu, 10 Dec 2026 08:49:12 -0800 (PST)
 From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
-        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-        mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
-        ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
-        john.fastabend@gmail.com, sdf@fomichev.me, boon.leong.ong@intel.com,
-        netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        bpf@vger.kernel.org
-Subject: Re: [PATCH net] net: stmmac: reject XDP TX frames exceeding
- descriptor limits
-Message-ID: <axrX6qQ3597kJ2fx@lore-desk>
-References: <20261207-stmmac_xdp_tx_unmap_fix-v1-1-061724dd4624@oss.qualcomm.com>
- <179691515908.3148.17619541300451427670@kernel.org>
+Date: Thu, 10 Dec 2026 17:48:58 +0100
+Subject: [PATCH net v2] net: stmmac: bound XDP and XSK TX buffers to the
+ descriptor length limits
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="xUl39xo3FUXBchab"
-Content-Disposition: inline
-In-Reply-To: <179691515908.3148.17619541300451427670@kernel.org>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NiBTYWx0ZWRfX0nvQ//jshYJb
- ojrWfebKI47WOKSTKGy/nZlA371d0VGMTxatcuGQwyRV3+ETGmbTqqwCMYAB6kqerMH3mYL+edQ
- fEYha30Z6304sT0iPlNEZDFyUBngjJTfxJaBS5HJ9bA+9tRsOo7Lh7hif3M/WRkm65NgbvrPCZu
- UhJGgoWVY+67+CHwq4ue+8Apz534Llk/rIru9fAIbpk3EeNfszOz/5lSI/250bdEgmXLF+LtXv1
- XNXbSDB1p+A6Wr15otm8VH95wOvOsKcUw3V7fz+BcVfMNrHfkw9tVDN8EmneZXBCdFb+Y3cmt4A
- 0v9KZS1I8UJ9bzxry4A4/GPalaaX38vypZS8t1+a3tUlXsKkVi9t51EQ8/Omjy+XVCBSTTpUt9N
- f5IgWW21/M2h4vk33aLRX8k5NTc2epvbcF/9yLbPLegWK4kr0uCU4ECnhSL8qlrEtp2QiuRyKn4
- qLOYG9GRZPA2l55E5jw==
-X-Proofpoint-ORIG-GUID: 9dCe9JAhu9DYjZNbp4wS84YJIfEg4a_z
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NiBTYWx0ZWRfX1BUDualGpJGB
- +1IM81t+6oO94NLdQTAYor7wSSnr0k4CrxRuH3Es5I1DKQHKI99wn6wrcGsbu7uEk4M2s98bi4L
- IVL8U8Ve2pPkq7kJ9F34A5f3jka9LM4=
-X-Authority-Analysis: v=2.4 cv=dd4VTnXe c=1 sm=1 tr=0 ts=6b1ad7ee cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=9R54UkLUAAAA:8
- a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=PJ5TU_-BjCZ0myKeJwgA:9 a=QEXdDO2ut3YA:10
- a=AmTsJE-GJByBFe-M-dQA:9 a=dawVfQjAaf238kedN5IG:22 a=YTcpBFlVQWkNscrzJ_Dz:22
-X-Proofpoint-GUID: 9dCe9JAhu9DYjZNbp4wS84YJIfEg4a_z
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-stmmac_xdp_tx_unmap_fix-v2-1-d0f3cd5d5ebe@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4XN0QqDIBSA4VeRc52hrhnrau8xQkxtOzC1qYUje
+ vdBL7DrH75/h+wSugwD2SG5DTPGAAMRDQHz0uHpKFoYCAgmJBesp7l4r42qdlGlqjV4vagZKzX
+ 9pGd5ubGJX6EhsCQ3Yz3lBwRXYGwIvDCXmL7nbeNn+gtvnHLKJO9FZ20nRXePObefVb9N9L410
+ cN4HMcPa1FmVcoAAAA=
+X-Change-ID: 20261207-stmmac_xdp_tx_unmap_fix-c7baf6390b15
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Alexei Starovoitov <ast@kernel.org>,
+        Daniel Borkmann <daniel@iogearbox.net>,
+        Jesper Dangaard Brouer <hawk@kernel.org>,
+        John Fastabend <john.fastabend@gmail.com>,
+        Stanislav Fomichev <sdf@fomichev.me>,
+        Ong Boon Leong <boon.leong.ong@intel.com>,
+        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        bpf@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NiBTYWx0ZWRfX2tUHynKpFr/B
+ 2+1wLbPPFxAd+6FflpFpmRtEw4XsNGHOqhAbGSgaAZBURc6CyO6abtTWY5mdQqdP6MYupaCMgzq
+ fW2zsr8llNS34kdIShTWL3E+GCOispMIB5BspDgvILwhk39bJ35KM8k8iOgDwdr7NSYiLMq2jj0
+ p/XWwAi1OlZa2zXSzM/8v9N+kIUP5CR9/AQi0jry+pintJ8+CXVvMirXEHRB4XdARcZM7ghmOiK
+ HP+qwKQ2YU9jo66QKjvZ9oI0jmyhBDZsdGyNejFU0t2gI0j5YKB+dZy54wx9TfGw6yfCe5094qh
+ Lz43GxOBDDkJEsNno0QiujZRyismyFQ+ZTTtEQ49zLFlZh5FsBU8pK6cHZB9vVftF7PB3oKiXBi
+ LExisqIYkAj94rdaP9GnRxPujpScoTHV9jq9jqUhOmMrG6BfitbjxwgzgamEtOw5wnzvyYZl5Hv
+ s86mIjx8B3h2P5m/uqA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NiBTYWx0ZWRfX1hyD0VIJWdif
+ bZa7LoFSpC+5PgkWsEzWXYkKma/Xpcr5idiaW9KpKRliUld+aSAqC1n9Hq2saA7nhkS2z3sFtgP
+ faLC3zkahMsbBf2Wi5SuiFTWgYmEquw=
+X-Proofpoint-ORIG-GUID: fU1J0ZRX3ZIAYdXPef8BuCyyQU-hlwQk
+X-Authority-Analysis: v=2.4 cv=FuaQbGrq c=1 sm=1 tr=0 ts=6b1ad80b cx=c_pps
+ a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=QOtmx2Evqy8FXZpvLoEA:9 a=QEXdDO2ut3YA:10
+ a=gYDTvv6II1OnSo0itH1n:22
+X-Proofpoint-GUID: fU1J0ZRX3ZIAYdXPef8BuCyyQU-hlwQk
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 phishscore=0 adultscore=0 lowpriorityscore=0
- malwarescore=0 impostorscore=0 priorityscore=1501 clxscore=1015 bulkscore=0
+ impostorscore=0 spamscore=0 bulkscore=0 adultscore=0 lowpriorityscore=0
+ priorityscore=1501 malwarescore=0 clxscore=1015 phishscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100066
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_084847_111099_3095A57F 
-X-CRM114-Status: GOOD (  39.45  )
+X-CRM114-CacheID: sfid-20261210_084916_227690_59780379 
+X-CRM114-Status: GOOD (  28.35  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -154,188 +163,206 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---xUl39xo3FUXBchab
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+The XDP TX paths program each buffer into a single TX descriptor and
+store its length in the buffer1 length field. The width of that field,
+and whether a second buffer is usable, depends on the descriptor type and
+DMA mode:
 
-On Dec 10, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->=20
-> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 1
->=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
->=20
-> - [High] The patch fixes descriptor-length overflow in only one of
->   stmmac's two XDP transmit paths.
-> - [Low] The new GMAC4/XGMAC check in stmmac_xdp_xmit_xdpf(),
->   xdp_get_frame_len(xdpf) > STMMAC_TX_MAX_FRAME_LEN (32767), can never=E2=
-=80=A6
+ - GMAC4/XGMAC use a 14-bit B1L; the driver caps it at BUF_SIZE_16KiB.
+ - Legacy enhanced descriptors use 13 bits in chain mode, capped at
+   BUF_SIZE_8KiB. In ring mode a buffer larger than BUF_SIZE_4KiB is split
+   into buffer1/buffer2, but the XDP paths never program des3 (the buffer2
+   DMA address), so the DMA would read buffer2 from a stale or zero
+   address.
+ - Legacy normal descriptors only have 11 bits (BUF_SIZE_2KiB - 1), and
+   ring mode has the same buffer2 problem.
 
-ack, I will fix the above issues in v2.
+Neither TX path enforces these limits. Lengths that are too large are
+silently truncated (chain mode, GMAC4/XGMAC) or misprogrammed (ring mode):
 
-Regards,
-Lorenzo
+ - stmmac_xdp_xmit_xdpf(): an XDP_TX program can grow a frame with
+   bpf_xdp_adjust_tail() up to the RX page size, which exceeds the
+   normal-descriptor limit with 4K pages and every limit with 64K pages.
+   A devmap egress program can grow the head of a redirected frame the
+   same way, up to the source device's frame size, after the MTU check
+   in xdp_ok_fwd_dev() has already run.
+ - stmmac_xdp_xmit_zc(): the length comes from the userspace XSK
+   descriptor, which the XSK core only bounds by the UMEM chunk size
+   (up to PAGE_SIZE).
 
->=20
-> --
->=20
-> net: stmmac: reject XDP TX frames exceeding descriptor limits
->=20
-> This patch adds stmmac_xdp_max_buf_len(), which returns the largest buffer
-> length the current descriptor type and DMA mode allow. stmmac_xdp_xmit_xd=
-pf()
-> now drops any frame whose head or fragment exceeds that length, and rolls
-> back the descriptors it has already programmed. On GMAC4/XGMAC it also
-> rejects frames whose total length does not fit in the 15-bit TDES3
-> packet-size field.
->=20
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driver=
-s/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > index 39a65e9753ab9..7b30914702b68 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > @@ -5294,19 +5294,31 @@ static unsigned int stmmac_rx_buf2_len(struct s=
-tmmac_priv *priv,
-> >  	return plen > len ? plen - len : 0;
-> >  }
-> > =20
-> > +static int stmmac_xdp_max_buf_len(struct stmmac_priv *priv)
-> > +{
-> > +	if (dwmac_is_xmac(priv->plat->core_type))
-> > +		return BUF_SIZE_16KiB;
-> > +
-> > +	if (!priv->plat->enh_desc)
-> > +		return BUF_SIZE_2KiB - 1;
-> > +
-> > +	return priv->descriptor_mode =3D=3D STMMAC_RING_MODE ? BUF_SIZE_4KiB
-> > +							 : BUF_SIZE_8KiB;
-> > +}
->=20
-> [Severity: High]
-> Should this limit also apply to the AF_XDP zero-copy TX path?
->=20
-> stmmac_xdp_xmit_zc() takes the length from the userspace descriptor. It
-> passes that length straight through as both the buffer1 length and the
-> total frame length:
->=20
-> stmmac_xdp_xmit_zc() {
->     ...
-> 		if (!xsk_tx_peek_desc(pool, &xdp_desc))
-> 			break;
->     ...
-> 		stmmac_prepare_tx_desc(priv, tx_desc, 1, xdp_desc.len,
-> 				       false, priv->descriptor_mode, true, true,
-> 				       xdp_desc.len);
->     ...
-> }
->=20
-> Before that, the only length checks are the EST max_sdu check and the XSK
-> core's chunk_size validation. xdp_umem_reg() allows a chunk_size up to
-> PAGE_SIZE. stmmac_xdp_enable_pool() only enforces a minimum frame size.
->=20
-> On normal descriptors in ring mode, a process with CAP_NET_RAW can bind a
-> zero-copy socket and post a TX descriptor with len between 2048 and 4096.
-> That length goes through:
->=20
-> stmmac_xdp_xmit_zc()
->   stmmac_prepare_tx_desc()
->     ndesc_prepare_tx_desc()
->       norm_set_tx_desc_len_on_ring()
->=20
-> norm_set_tx_desc_len_on_ring() moves the excess into the buffer2 size.
-> However, this path never programs des3. ndesc_set_addr() only writes des2,
-> and ndesc_release_tx_desc() and enh_desc_release_tx_desc() only clear
-> des0/des1.
->=20
-> Wouldn't the MAC then fetch buffer2 from address 0 or a stale address?
-> That is the same ring-mode problem the commit message describes for
-> redirected frames.
->=20
-> In chain mode the length is masked instead. On normal descriptors, a
-> 2048-byte frame would become a zero-length buffer.
->=20
-> Enhanced descriptors in ring mode and GMAC4/XGMAC also look affected when
-> PAGE_SIZE is larger than 4096 or 16368, for example on 64K-page kernels.
->=20
-> The subject is "reject XDP TX frames exceeding descriptor limits". Is it
-> intended that the two XDP TX paths apply different limits to the same
-> descriptor fields?
->=20
-> [ ... ]
->=20
-> > @@ -5321,6 +5333,16 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_pr=
-iv *priv, int queue,
-> >  		return STMMAC_XDP_CONSUMED;
-> >  	}
-> > =20
-> > +	/* On GMAC4/XGMAC the total frame length is stored in the 15-bit
-> > +	 * TDES3 packet-size field (TDES3_PACKET_SIZE_MASK/XGMAC_TDES3_FL).
-> > +	 * Checking each buffer individually is not enough because their sum
-> > +	 * can still overflow this field, for example for a multi-buffer frame
-> > +	 * received via XDP redirect.
-> > +	 */
-> > +	if (dwmac_is_xmac(priv->plat->core_type) &&
-> > +	    xdp_get_frame_len(xdpf) > STMMAC_TX_MAX_FRAME_LEN)
-> > +		return STMMAC_XDP_CONSUMED;
->=20
-> [Severity: Low]
-> Can this check ever be the one that rejects a frame?
->=20
-> The comment cites "a multi-buffer frame received via XDP redirect". For
-> redirected frames, __xdp_enqueue() in kernel/bpf/devmap.c already does:
->=20
-> 	err =3D xdp_ok_fwd_dev(dev, xdp_get_frame_len(xdpf));
->=20
-> That limits the total length to the stmmac MTU plus 18 bytes. While XDP is
-> attached, the MTU is capped at ETH_DATA_LEN.
->=20
-> A devmap egress program that runs later from bq_xmit_all() cannot grow the
-> frags either. bpf_xdp_frags_increase_tail() returns -EOPNOTSUPP because t=
-he
-> devmap rxq has frag_size =3D=3D 0.
->=20
-> XDP_TX frames are always linear, because stmmac_rx() drops rx_not_ls fram=
-es
-> in XDP mode. The new len > max_buf_len check already limits the head to
-> BUF_SIZE_16KiB.
->=20
-> Together these keep the total well below 32767. If the check is only
-> defensive, could the comment and the commit message say so? Both currently
-> describe it as closing an overflow that can happen today:
->=20
->   On GMAC4/XGMAC the total frame length is additionally encoded in the
->   15-bit TDES3 packet-size field, which the per-buffer checks cannot boun=
-d.
->=20
-> [ ... ]
->=20
-> --=20
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261207-stmmac_xdp_tx_unmap_fix-v1-1-061724dd4624%40oss.qualcomm.com
+In stmmac_xdp_xmit_xdpf(), check the head and every fragment against the
+maximum buffer length for the current descriptor setup. If one does not
+fit, drop the frame and roll back the descriptors already programmed. On
+GMAC4/XGMAC, also reject frames whose total length does not fit in the
+15-bit TDES3 packet-size field, as a defensive check.
 
---xUl39xo3FUXBchab
-Content-Type: application/pgp-signature; name=signature.asc
+For AF_XDP zero-copy, dropping single descriptors in the TX loop would
+desynchronize the in-order XSK completion accounting. Instead, refuse in
+stmmac_xdp_enable_pool() any pool whose chunk size is larger than the
+maximum buffer length. Binding then fails with -EOPNOTSUPP, for example
+with 4K chunks on normal descriptors.
 
------BEGIN PGP SIGNATURE-----
+Fixes: be8b38a722e6 ("net: stmmac: Add support for XDP_TX action")
+Fixes: 132c32ee5bc0 ("net: stmmac: Add TX via XDP zero-copy socket")
+Fixes: 74c553648fb8 ("net: stmmac: add XDP multi-buff support for TX side")
+Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+---
+Changes in v2:
+- Add missing TX max buffer length check in AF_XDP path.
+- Link to v1: https://lore.kernel.org/r/20261207-stmmac_xdp_tx_unmap_fix-v1-1-061724dd4624@oss.qualcomm.com
+---
+ drivers/net/ethernet/stmicro/stmmac/common.h      |  3 +++
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 33 ++++++++++++++++++++---
+ drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c  | 10 +++++++
+ drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.h  |  1 +
+ 4 files changed, 44 insertions(+), 3 deletions(-)
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxrX6gAKCRA6cBh0uS2t
-rFXCAP4p4vZOueFmxv349g+G5qKhb1RpiOEQISzMwlQCs9sWhgEAqbvSm9rhRA0X
-V8+5ZgAPbHsrQhiIQ08aJUj3WMTNnQc=
-=wu89
------END PGP SIGNATURE-----
+diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
+index a972bee66504..d7eea0629806 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/common.h
++++ b/drivers/net/ethernet/stmicro/stmmac/common.h
+@@ -525,6 +525,9 @@ struct dma_features {
+ #define BUF_SIZE_4KiB 4096
+ #define BUF_SIZE_2KiB 2048
+ 
++/* Maximum frame length encoded in the TDES3 packet size field (GMAC4/XGMAC) */
++#define STMMAC_TX_MAX_FRAME_LEN	GENMASK(14, 0)
++
+ /* Power Down and WOL */
+ #define PMT_NOT_SUPPORTED 0
+ #define PMT_SUPPORTED 1
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 39a65e9753ab..e446a289480c 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -5294,19 +5294,31 @@ static unsigned int stmmac_rx_buf2_len(struct stmmac_priv *priv,
+ 	return plen > len ? plen - len : 0;
+ }
+ 
++int stmmac_xdp_max_buf_len(struct stmmac_priv *priv)
++{
++	if (dwmac_is_xmac(priv->plat->core_type))
++		return BUF_SIZE_16KiB;
++
++	if (!priv->plat->enh_desc)
++		return BUF_SIZE_2KiB - 1;
++
++	return priv->descriptor_mode == STMMAC_RING_MODE ? BUF_SIZE_4KiB
++							 : BUF_SIZE_8KiB;
++}
++
+ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv *priv, int queue,
+ 				struct xdp_frame *xdpf, bool dma_map)
+ {
+ 	struct skb_shared_info *sinfo = xdp_get_shared_info_from_frame(xdpf);
+ 	struct stmmac_tx_queue *tx_q = &priv->dma_conf.tx_queue[queue];
+ 	bool csum = !priv->plat->tx_queues_cfg[queue].coe_unsupported;
++	int i = 0, max_buf_len = stmmac_xdp_max_buf_len(priv);
+ 	unsigned int txq_thr = STMMAC_TX_THRESH(priv);
+ 	unsigned int first_entry = tx_q->cur_tx;
+ 	unsigned int entry = tx_q->cur_tx;
+ 	unsigned int num_frames = 1;
+ 	struct dma_desc *desc;
+ 	u32 tx_coal;
+-	int i = 0;
+ 
+ 	if (unlikely(xdp_frame_has_frags(xdpf)))
+ 		num_frames += sinfo->nr_frags;
+@@ -5321,6 +5333,18 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv *priv, int queue,
+ 		return STMMAC_XDP_CONSUMED;
+ 	}
+ 
++	/* On GMAC4/XGMAC the total frame length is stored in the 15-bit
++	 * TDES3 packet-size field (TDES3_PACKET_SIZE_MASK/XGMAC_TDES3_FL).
++	 * This cannot overflow today: XDP_TX frames are linear and the frags
++	 * of redirected frames are bounded by the MTU in xdp_ok_fwd_dev(),
++	 * so with the head capped by the per-buffer check below the total
++	 * always fits. Keep it as a defensive check in case larger
++	 * multi-buffer frames become possible.
++	 */
++	if (dwmac_is_xmac(priv->plat->core_type) &&
++	    xdp_get_frame_len(xdpf) > STMMAC_TX_MAX_FRAME_LEN)
++		return STMMAC_XDP_CONSUMED;
++
+ 	/* Disable TX checksum offload for jumbo frames on cores where
+ 	 * checksum insertion is broken for oversized frames, matching the
+ 	 * stmmac_fix_features() workaround used by the skb path.
+@@ -5336,6 +5360,9 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv *priv, int queue,
+ 		enum stmmac_txbuf_type buf_type;
+ 		dma_addr_t dma_addr;
+ 
++		if (len > max_buf_len)
++			goto error_drop;
++
+ 		desc = stmmac_get_tx_desc(priv, tx_q, entry);
+ 		if (dma_map) {
+ 			if (frag)
+@@ -5347,7 +5374,7 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv *priv, int queue,
+ 							  xdpf->data, len,
+ 							  DMA_TO_DEVICE);
+ 			if (dma_mapping_error(priv->device, dma_addr))
+-				goto error_dma_unmap;
++				goto error_drop;
+ 
+ 			buf_type = STMMAC_TXBUF_T_XDP_NDO;
+ 		} else {
+@@ -5407,7 +5434,7 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv *priv, int queue,
+ 
+ 	return STMMAC_XDP_TX;
+ 
+-error_dma_unmap:
++error_drop:
+ 	while (first_entry != entry) {
+ 		desc = stmmac_get_tx_desc(priv, tx_q, first_entry);
+ 		stmmac_release_tx_desc(priv, desc, priv->descriptor_mode);
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c
+index 9af9e0cb366c..eef424b3fdf6 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c
+@@ -25,6 +25,16 @@ static int stmmac_xdp_enable_pool(struct stmmac_priv *priv,
+ 	if (frame_size < ETH_FRAME_LEN + VLAN_HLEN * 2)
+ 		return -EOPNOTSUPP;
+ 
++	/* stmmac_xdp_xmit_zc() programs each XSK TX descriptor into a single
++	 * DMA buffer, and the XSK core only bounds the descriptor length by
++	 * the chunk size. Make sure a full chunk fits in the descriptor
++	 * buffer1 length field, otherwise the length would be truncated
++	 * (chain mode, GMAC4/XGMAC) or spill into an unprogrammed buffer2
++	 * (ring mode).
++	 */
++	if (xsk_pool_get_chunk_size(pool) > stmmac_xdp_max_buf_len(priv))
++		return -EOPNOTSUPP;
++
+ 	err = xsk_pool_dma_map(pool, priv->device, STMMAC_RX_DMA_ATTR);
+ 	if (err) {
+ 		netdev_err(priv->dev, "Failed to map xsk pool\n");
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.h b/drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.h
+index 77ce8cfbe976..d6d4d3559be9 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.h
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.h
+@@ -6,6 +6,7 @@
+ 
+ #define STMMAC_RX_DMA_ATTR	(DMA_ATTR_SKIP_CPU_SYNC | DMA_ATTR_WEAK_ORDERING)
+ 
++int stmmac_xdp_max_buf_len(struct stmmac_priv *priv);
+ int stmmac_xdp_setup_pool(struct stmmac_priv *priv, struct xsk_buff_pool *pool,
+ 			  u16 queue);
+ int stmmac_xdp_set_prog(struct stmmac_priv *priv, struct bpf_prog *prog,
 
---xUl39xo3FUXBchab--
+---
+base-commit: b2292484e3e5faa832291f2fe3153690decf2869
+change-id: 20261207-stmmac_xdp_tx_unmap_fix-c7baf6390b15
+
+Best regards,
+-- 
+Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+
 
