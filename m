@@ -2,72 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F1D606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:56:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 828FF606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:57:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=q7zIqna3;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=d+EtJiBP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=r+0JJbti;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0GnMuBH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TWtlvr4zDjoTBAf3EFdYAElBaIUumvPClnRxh8mCNaA=; b=q7zIqna3wQMzZz
-	eUHuzpcP8RBjpKAoGg073FNkyltVfkmwnO0lh7WvmunTMlwIp7b8xVs7Slay/h2s2YrpB8OHPCXNl
-	2AFiJJsT4nvvf6t/DwHIVVNkFt8jAQ+s+wSZtVgrdpGHtBeqktcMlEombZ31T341T3XMnzhd5bP8Z
-	69bouf3sBeoyhEqJ1R36km9NeMhaMYH+kuovL9SR4XxNrWvkrMLywvvG5MTniLIx+kckNrv2Yxv8q
-	oaBILI7iYEiHfV5IzesB8pFpOjcotfOQh7XxAFR5sYzgsNWGNaud4HxvzErxYlA3plnhnwpxc2eiC
-	QyJYJ1KL/ndHcLQqa5Mw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=67uJ/ZAQdunvWc9OqipGFGklWqu3y+4nTgEl79Q+3S8=; b=r+0JJbtidPzojeFQfS/1Zr3zNf
+	8ZikKLNpEVrkmVTK6iEpUznyeAStah9PA7wt9DKFqIknuzBcW4D0Ie6HUztkHWHMFIvfMAFtH1StI
+	B6QMtrCP1Hyig+nDHs+hTNFPlBGIjF2Lp4MBCj2Z/4xruTXC9M1dsFzUfGVfZVNHsGb4mZ3qVPtJl
+	dzM1BoE6FtTCP+NKtKraXPWPRk+3sStWFha9MdTEv8qtvuUpOyNEQKpd/mE1TAPCJBHuRek7PWiJw
+	7Y/iI0GYYcph7kG4HFwl/gcgc1K7Q7hdIq8l8iRcXpNzeFeFJS7FjyRNYTsLVrYWnjjidP/NnHJop
+	/XLn5Psw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbclN-0000000Es5E-2bWd;
-	Thu, 10 Dec 2026 11:56:41 +0000
-Received: from mail-m49198.qiye.163.com ([45.254.49.198])
+	id 1xbclh-0000000EsIG-3kyX;
+	Thu, 10 Dec 2026 11:57:01 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbclF-0000000ErzX-3ZHS;
-	Thu, 10 Dec 2026 11:56:35 +0000
-Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70758e825;
-	Thu, 10 Dec 2026 19:56:30 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: ulfh@kernel.org
-Cc: sven@kernel.org,
-	j@jannau.net,
-	neal@gompa.dev,
-	florian.fainelli@broadcom.com,
-	ray.jui@broadcom.com,
-	scott.branden@broadcom.com,
-	bcm-kernel-feedback-list@broadcom.com,
-	duje@dujemihanovic.xyz,
-	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-pm@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org
-Subject: [PATCH 3/3] pmdomain: marvell: Unregister the PXA1908 provider on removal
-Date: Thu, 10 Dec 2026 19:56:20 +0800
-Message-Id: <20261210115620.123676-4-202300460064@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210115620.123676-2-202300460064@mail.sdu.edu.cn>
-References: <20261210115620.123676-2-202300460064@mail.sdu.edu.cn>
+	id 1xbclh-0000000EsH4-0DbW
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 10 Dec 2026 11:57:01 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 799F46248A;
+	Thu, 10 Dec 2026 11:57:00 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796903820;
+	b=2woHNXbv6XMvM5cdbeUfC93GAdJ4e3LUrXq3CAWKOpyCfguRC/PinvDbGSaCW+221SmE
+	 nmUqGQI74KfN61XrNkjFkLT6n9ZK4fcfdUC9Bjj8/2cK3mZTGSvfLhvPbdUcVLkMm793a
+	 ENyUf8oif/RIWSKnvfOPgrSB+LfSJnwkwOzrcMts3sdnEa/ERocpQNiuvFxtYNOlb5ndp
+	 hNKYCF9VlcieNHoA1NwYVvfWxiuLeAF6NXGRTMpFdKjv/miAqCpg84yGjIyFfCQ++u/eM
+	 XTfTBQ7/KBwvecg7LXe6+PIiGeJq0nTHCzugxDOZs0R/x5KMxFqrSCRJ7yA5ITI/uIg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796903820;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=67uJ/ZAQdunvWc9OqipGFGklWqu3y+4nTgEl79Q+3S8=;
+	b=bkiFFSlkmOu7iZ0XQosi2sL/Qz+dpdOg3ZbzKUqD3zMnmz022gVOxUkK/ECg+LdgDXn5
+	 hskMdfS62CWFwltvlhV4cRY9artnai6AsJCeHLv6zC616H2uY10h4dNuxqc4HQBK8Wxvb
+	 m3cXyIeWlvCj7qlke++lnnp7PRhhjMcm+EFnzPNncKJ+aTmOoDcU7o1aeA03d22MxuouM
+	 NhfQYvKif4DpR43A1ZcyC4E1mAtoonAO6MgNl+0+saRMWBzNwJSrU2D/dN0yJzzZw6HKZ
+	 P/BCcSjWKgQPaAZ7hwDRsBrVQyzrXRuSGnV3oBBFQ+ExvkKUtUVbqSs2HwPfa7/x75Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6E6191F00A15;
+	Thu, 10 Dec 2026 11:56:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796903820;
+	bh=67uJ/ZAQdunvWc9OqipGFGklWqu3y+4nTgEl79Q+3S8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=c0GnMuBHij2iuHw8iSH8z3d8483X7PRAOMrYBPeaWA/G5dwi2SfXDIOqbUjGCcOXF
+	 wb5n1N+DR/1JYNcMvXRYExjKlCWk6ompLBs1io53i5tF51Y7pxLWLGWc0YrI0wNTiJ
+	 ATuZixEfpmSjipqMXoCb3g5CFVAd1eYPwwljwg5xa05ZY5StNXXeLID4OdvcmC86ZO
+	 JQDZAJBPYYvyFbrVmACWLm1XOR5RPb5XDJLwLk3b9bbHhbLXAKzU0z4TbBn4TElHto
+	 6pqERDH5/V53wlIRrlCGnckhF9DUWtnAozDiy+5cbvGIS0uYkoXnQcZpqXC9chNvTf
+	 yCKeeCGIWd2eQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C197451FCA;
+	Thu, 10 Dec 2026 11:56:58 +0000 (UTC)
+From: Ghennadi Procopciuc via B4 Relay <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>
+Subject: [PATCH v2 0/7] irqchip: Add NXP S32N79 MRU MSI controller
+Date: Thu, 10 Dec 2026 13:56:44 +0200
+Message-Id: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25fcfe8c303a2kunm8cd6c27a8084c
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTk8dVkNNHkpKHUlNS00aSVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=d+EtJiBP5Z3S3mHDtFPAj8zv3Co/rfmZtxwkut6mTk1aQt+/NehcTpjhphJCw/3gnOOX8jYIvCciYuA0jn5tRtO0sCVUCtXNj9lNhdEwPENsqHRrmO8KeCfvKpxs2YGryT2pl4MgWe0IMMRR/7wD8xjTWGAzLe9JYZYzvmqsvUM=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=TWtlvr4zDjoTBAf3EFdYAElBaIUumvPClnRxh8mCNaA=;
-	h=date:mime-version:subject:message-id:from;
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_035634_143352_7739FF4B 
-X-CRM114-Status: UNSURE (   9.29  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAHyTGmsC/22Nyw6DIBBFf8Ww7higFktX/Y/GheBQaSIYRo2N8
+ d/rY9vlSc49d2GEySOxR7awhJMnH8MG8pIx29bhjeCbjZnkUgkhFZgC6CpDqaFLI3TkoUB1M9z
+ Z0uk723Z9Qufno/mqTqbRfNAOe2g3Wk9DTN/jdBK7d/YlL/70JwEcUCmnDW9cXepnJMrD3Oc2d
+ qxa1/UHA/Ya8sYAAAA=
+X-Change-ID: 20261126-b4-s32n79-mru-msi-4e65b0fc7f98
+To: Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Jassi Brar <jassisinghbrar@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
+ Rob Herring <robh@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: echanude@redhat.com, aruizrui@redhat.com, Radu Rendec <radu@rendec.net>, 
+ ghennadi.procopciuc@oss.nxp.com, clizzi@redhat.com, 
+ NXP S32 Linux Team <s32@nxp.com>, linux-kernel@vger.kernel.org, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, linux-arm-kernel@lists.infradead.org, 
+ eballetb@redhat.com, devicetree@vger.kernel.org, imx@lists.linux.dev
+X-Mailer: b4 0.15.1
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796903817; l=6283;
+ i=ghennadi.procopciuc@oss.nxp.com; s=20261113; h=from:subject:message-id;
+ bh=5Lom7QjknomEAQelyZ6oH31P+v9HxIzGAAmNDbrLQXw=;
+ b=ne0v4SvImpJ5B1s3BpyAtX0QW1OpEVBCBmgd3N1Vv/ZMkF1sPfYwvUnxu6+8gC/vI2dMXe3dM
+ nVmqT4tgsD2DQV6wj//2CdkiAwmwHdprckxFCnKh3wSEs28VNUFjFeE
+X-Developer-Key: i=ghennadi.procopciuc@oss.nxp.com; a=ed25519;
+ pk=hNLk4ZpONFOVJg3NdDWRU2LtaL+HBg4W2I1KU0+XBmo=
+X-Endpoint-Received: by B4 Relay for
+ ghennadi.procopciuc@oss.nxp.com/20261113 with auth_id=1509
+X-Original-From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,74 +116,137 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: ghennadi.procopciuc@oss.nxp.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FROM_LOCAL_DIGITS,
-	FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The provider keeps a pointer into the auxiliary device's managed data
-and prevents pm_genpd_remove() from removing the domains. Delete the
-provider before tearing down the domains. Also unwind initialized
-domains when provider registration fails and clear their initialization
-flags after removal.
+On S32N79, a hardware erratum prevents the MSI and MSI-X writes of the
+integrated NETC endpoints from being translated by the GIC ITS, so their
+interrupts never fire. The PCIe controllers of the SoC are not affected
+and keep using the ITS.
 
-We found this issue with a static analyzer we are developing to track
-memory objects that escape to kernel frameworks.
+This series uses the Message Receive Unit (MRU) blocks as the MSI
+controller for the NETC endpoints instead. An MRU instance has three
+channels, each with its own 64 KiB mailbox page. A write to the first
+mailbox of a channel raises the channel interrupt, and the channel
+interrupts of an instance are ORed into one GIC SPI.
 
-Fixes: 6f51a04551d1 ("pmdomain: marvell: Add PXA1908 power domains")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+The MRU instances used for this are the children of one MSI controller
+node, and they use the compatible of the MRU binding. The compatible
+describes the MRU hardware, and the parent node defines its use as an
+MSI frame. The instances have to sit under one MSI domain, so that the
+vectors of a PCI function are spread over several SPIs.
+
+The driver creates one MSI parent domain over all the instances:
+
+ - Each vector gets a channel of its own, so PCI functions that are
+   isolated by the IOMMU cannot write to each other's mailboxes.
+ - The channels of all the instances are handed out channel index first,
+   so consecutive vectors land on different MRUs and different SPIs.
+ - When the endpoint sits behind an IOMMU, the mailbox page is mapped
+   with iommu_dma_prepare_msi(). That helper is not exported, so the
+   driver can only be built in.
+
+Patch 1 is meant for the mailbox tree, patches 2-4 for the irqchip tree
+and patches 5-7 for the i.MX/S32 DT tree. Patch 2 references the schema
+of patch 1. Patches 1-6 apply on mainline as they are.
+
+Patch 7 depends on commit 821b90b0e9cb ("arm64: dts: s32n79: add NETC
+IEP18 ECAM node for ENETC PPM ports"), which is only in net-next for now.
+The series is based on net-next/main for that reason. Patch 7 can only be
+applied to the i.MX/S32 DT tree once that commit has reached mainline.
+
+To: NXP S32 Linux Team <s32@nxp.com>
+To: Thomas Gleixner <tglx@kernel.org>
+To: Radu Rendec <radu@rendec.net>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Frank Li <Frank.Li@nxp.com>
+To: Sascha Hauer <s.hauer@pengutronix.de>
+To: Pengutronix Kernel Team <kernel@pengutronix.de>
+To: Fabio Estevam <festevam@gmail.com>
+To: Jassi Brar <jassisinghbrar@gmail.com>
+Cc: imx@lists.linux.dev
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+
+Signed-off-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
 ---
- .../pmdomain/marvell/pxa1908-power-controller.c  | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+Changes in v2:
+- dt-bindings: add the binding of the MRU itself, nxp,s32n79-mru, as
+  patch 1. The MSI binding refers to it for its child nodes.
+- dt-bindings: describe one MRU instance per child node of the MSI
+  controller node, with its own reg, interrupt and clock, instead of the
+  reg and interrupts arrays. (Sashiko)
+- dt-bindings: put the example properties in the usual order. (Sashiko)
+- irqchip: parse the MRU child nodes and enable their clocks. All the
+  instances still form one MSI parent domain, with one vector per
+  channel, handed out channel index first.
+- irqchip: mask a vector by clearing the interrupt enable of its channel,
+  with MSI_FLAG_PCI_MSI_MASK_PARENT. A message that comes in while the
+  vector is masked stays pending. The mailbox is enabled when the vector
+  is allocated and disabled when it is freed. This replaces the empty ack
+  and the enable of the channel at allocation. (Thomas, Sashiko)
+- irqchip: reset the channels at probe.
+- irqchip: ack a vector by clearing its mailbox status, from
+  irq_pre_redirect() on SMP and from irq_ack() otherwise. (Thomas)
+- irqchip: clear the mailbox status when a vector is freed, so the next
+  user does not see a stale message. (Sashiko)
+- irqchip: a channel without a vector has its mailbox and its interrupt
+  disabled, so it cannot store a message or raise the SPI. The handler
+  only dispatches channels with an unmasked vector, and the message for
+  a channel without a vector is gone. (Thomas, Sashiko)
+- irqchip: read back the status once after the dispatch, so the clears
+  reach the MRU before the SPI is deactivated. (Sashiko)
+- irqchip: set IRQCHIP_AFFINITY_PRE_STARTUP, so the redirection target
+  is known before a vector is unmasked. (Sashiko)
+- irqchip: spread the SPI affinity only on SMP. (Sashiko)
+- irqchip: tip style for the structs. (Thomas)
+- irqchip: use devm_kzalloc_flex() and add the blank line after the
+  header comment. (Frank)
+- irqchip: guard_chained_irq() is not in the base of this series, so the
+  handler still uses chained_irq_enter() and chained_irq_exit(). It can
+  be converted once the guard is merged. (Thomas)
+- MAINTAINERS: add the MRU binding.
+- dts: rename aps-bus to bus@40a00000. (Sashiko)
+- dts: describe the eight MRU instances as children of the MSI
+  controller node, each with its clock.
+- Link to v1: https://patch.msgid.link/20261204-b4-s32n79-mru-msi-v1-0-e66f9b0dfa79@oss.nxp.com
 
-diff --git a/drivers/pmdomain/marvell/pxa1908-power-controller.c b/drivers/pmdomain/marvell/pxa1908-power-controller.c
-index a156541803d8..d35e595f90c6 100644
---- a/drivers/pmdomain/marvell/pxa1908-power-controller.c
-+++ b/drivers/pmdomain/marvell/pxa1908-power-controller.c
-@@ -191,7 +191,7 @@ static struct pxa1908_pd domains[NR_DOMAINS] = {
- 	},
- };
- 
--static void pxa1908_pd_remove(struct auxiliary_device *auxdev)
-+static void pxa1908_pd_remove_domains(struct auxiliary_device *auxdev)
- {
- 	struct pxa1908_pd *pd;
- 	int ret;
-@@ -209,9 +209,17 @@ static void pxa1908_pd_remove(struct auxiliary_device *auxdev)
- 		if (ret)
- 			dev_err(&auxdev->dev, "failed to remove domain '%s': %d\n",
- 				pd->genpd.name, ret);
-+		else
-+			pd->initialized = false;
- 	}
- }
- 
-+static void pxa1908_pd_remove(struct auxiliary_device *auxdev)
-+{
-+	of_genpd_del_provider(auxdev->dev.parent->of_node);
-+	pxa1908_pd_remove_domains(auxdev);
-+}
-+
- static int
- pxa1908_pd_init(struct pxa1908_pd_ctrl *ctrl, int id, struct device *dev)
- {
-@@ -279,10 +287,12 @@ pxa1908_pd_probe(struct auxiliary_device *auxdev, const struct auxiliary_device_
- 			goto err;
- 	}
- 
--	return of_genpd_add_provider_onecell(dev->parent->of_node, &ctrl->onecell_data);
-+	ret = of_genpd_add_provider_onecell(dev->parent->of_node, &ctrl->onecell_data);
-+	if (!ret)
-+		return 0;
- 
- err:
--	pxa1908_pd_remove(auxdev);
-+	pxa1908_pd_remove_domains(auxdev);
- 	return ret;
- }
- 
+---
+Ghennadi Procopciuc (7):
+      dt-bindings: mailbox: Add NXP S32N79 MRU
+      dt-bindings: interrupt-controller: Add NXP S32N79 MRU MSI controller
+      irqchip: Add NXP S32N79 MRU MSI controller driver
+      MAINTAINERS: Add entry for NXP S32N79 MRU MSI controller driver
+      arm64: dts: s32n79: add the MRU MSI controller
+      arm64: dts: s32n79-rdb: enable the MRU MSI controller
+      arm64: dts: s32n79: route the NETC IEP18 MSIs to the MRU
+
+ .../interrupt-controller/nxp,s32n79-mru-msi.yaml   | 103 +++++
+ .../bindings/mailbox/nxp,s32n79-mru.yaml           |  70 +++
+ MAINTAINERS                                        |  10 +
+ arch/arm64/boot/dts/freescale/s32n79-rdb.dts       |  36 ++
+ arch/arm64/boot/dts/freescale/s32n79.dtsi          |  99 ++++-
+ drivers/irqchip/Kconfig                            |  21 +
+ drivers/irqchip/Makefile                           |   1 +
+ drivers/irqchip/irq-mru-msi.c                      | 484 +++++++++++++++++++++
+ 8 files changed, 823 insertions(+), 1 deletion(-)
+---
+base-commit: 5f049e811762d6784392d9984ce910257224824b
+change-id: 20261126-b4-s32n79-mru-msi-4e65b0fc7f98
+
+Best regards,
+--  
+Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+
+
 
