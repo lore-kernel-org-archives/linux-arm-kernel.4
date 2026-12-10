@@ -2,87 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBBF8606A680
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 16:00:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4882D606A33B
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 16:00:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HJBPNDd2;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JyqOyt1D
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qjcGIR6D;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pammtm0u
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=P+GjEoE6zE39F+Y1MbFCGnvMk70bg571h5KPMw/Xmxc=; b=HJBPNDd2xs0Iw9
-	WMIOxg8S/y4ad6CQ2b+xaSKVB0vFbI0t4S5V07Y54NENnNSp8xnCpXSVI+9oHkHsOET46GyPIVbhN
-	BiOyHc+lt7GfLTFpbiKsmeLS9zJd2IZh1h5z2Vv7SYo0kV2Mmexb+7OnhCWRH8cekFSwng09G8bAt
-	c3KL0v41wfydD+K938Pc+uJ//1t64i4NygxCi42Xy2yXjukjQ5kiC4Qea97jM+jrNpQUrty6aw9Bh
-	mGod6n8bYX1M3QR1YZumDqhoHdDqN2nA2VAusUlpbQ16aooMsHUEIeXB3Jdk44MI17wjjwx8suXlM
-	Oi9XQ8J7/Ob1oAKgguUA==;
+	List-Owner; bh=FsHYVpUIgpbFXJwVlSKrxb5oXmrJVKANqVqzncPuom0=; b=qjcGIR6DZLtYbZ
+	dsd2KxoN6Y3dzdfUF6CL5zZ0YhgKghV2JY9XK8+ssIAmUaTGIzPdRb0Zr91wxc0UPSZc3pel8VBYp
+	zZ96FqdpIPWOOBcBvjsmPHmHTZuyiEbLU1q54/3Ri6MdShJhsjUEPIIRKvXvz08yDUo76SnNNTSKH
+	Reje9Irg1nTFGmPEK6SuCl+Z+d4p/TWoRyHSr2D1IgxsRzXgNgm2vwO+3YJjXD5QMpRAple7bbzTO
+	fHmW89K7s0eizRebEQwIYAlEqu0babZS9xrr4LsYsEy0kFItDjx+KURRyjMkWLWUA3fHE48AkyqUq
+	oxzCUuvaDsCkjUc6zg0A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbgZC-0000000Frze-0yFF;
-	Thu, 10 Dec 2026 16:00:22 +0000
-Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
+	id 1xbgZB-0000000FrzC-3q9a;
+	Thu, 10 Dec 2026 16:00:21 +0000
+Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbgZ7-0000000Frow-2p4N
+	id 1xbgZ3-0000000Frid-2gMd
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 16:00:19 +0000
-Received: by mail-wr1-x436.google.com with SMTP id ffacd0b85a97d-48e47347279so1441936f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 08:00:17 -0800 (PST)
+	Thu, 10 Dec 2026 16:00:16 +0000
+Received: by mail-wm1-x331.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso9188345e9.3
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 08:00:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796918416; x=1797523216; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796918412; x=1797523212; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=P+GjEoE6zE39F+Y1MbFCGnvMk70bg571h5KPMw/Xmxc=;
-        b=JyqOyt1DwtVShrY7PWeE65fVoWeQgp73kITg3ZuU5kZLwf5IdJl14uuKYSKfPa68Om
-         37oobflIgsPeAPtMmIzBFAA+IamzixSz9ButWSBjBvA+hgKLKl1gbR7fD7t5B03MmIiD
-         GZAP0mB52fImbIjAfByjkNowsKzq3nlS0soVV+Zp6+tukzk1j5tfo8eJd9vPGmJQIGXI
-         eRU1GJOvLyPgfKAB7Tb+7bADKqqQmrAqJPv/eINTYIRon8UTAVKhiqx2Nm5uJZcV1eN6
-         +4iumjoS2TpPSAl0htyBiP5gSVYJv1+/sCkn8iwhigMMBWlEoRSqyjBhFAN50JvSNLhy
-         T0Rg==
+        bh=FsHYVpUIgpbFXJwVlSKrxb5oXmrJVKANqVqzncPuom0=;
+        b=pammtm0uClpmkGS3v4NdqIEo0Lr48CUQLOH+iDdaB0p75aDLhszNPlTLoj8gbEFKts
+         9tIO4JHw81dToaMFKn2gT4+ncyJ9aEGNZXRF+Adm4/HtEWS4vm7uvHRZpv2GdaCwEc/9
+         4Bt0wyvaiMdpfQgKxM/vRBhbnTSZRpxwKUnDiAlcH9fK5dE3cmdvl0hrm7nnR9rZSClQ
+         EWBAgdibhkzKjoQkV/0n2Y/ZfsafxJ932ER/JNro898qZS9O528+/86El38fL65JKsT3
+         RBOJWIgGObi3xQCb7rrUUrPXMbu5MuvvKsp+2jsbDpAbtbJLadzHoRJke7r34C7naY3/
+         19zA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796918416; x=1797523216;
+        d=1e100.net; s=20260707; t=1796918412; x=1797523212;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=P+GjEoE6zE39F+Y1MbFCGnvMk70bg571h5KPMw/Xmxc=;
-        b=uqWDKKn2H5K8JYEKMtBlYwq3niMkTODKkEVzexT2a2yDWLjFqUBF4rBRraiQ2tOXtC
-         rAHe9sioKmj4YwFZG8PmW3roY5PSv2O6F8T+zioHEpf+M4aYNdu1tm3P5EF0hUfyN0Xg
-         jlUaYIzdr+basCAq2ubIx2z/RVs3iXOB5gbYCfD7LT7rc8XDyhNOICelHHi4JPpe3pKX
-         zKdMABCY9DwGrSZejM+JYS+78BtZ3Gq+G3XS15ffIYXAsVyWwAFAZLjNMbDMjGtk2eXj
-         0eR4YvD/2Tg/5uoAuWs1FeFylsFEgLxpQ/GX1sIjEQ1F4sk7Bcs7xfwdIV0fOUdWcL9N
-         4Xwg==
-X-Forwarded-Encrypted: i=1; AL+hErHKVSstKWyy4bmhjFmiPWZdyfsrTQ0oXrx52QQNJjt3CDFKkTxHbroiJPGE8Qvk2hw+kWD6v7fXuknVp+8die9L@lists.infradead.org
-X-Gm-Message-State: AB4q+uHMeJBM9+We/m8wZ+SQ810DA4SWCWTETGVHsLTSm0eHmcJeo/xs
-	XVO5exkTsgJzxfHxhKnma7vNyI/DQJRp5EQLYigK5cwM/JiHQVrLBDBZ
-X-Gm-Gg: AZFdTZfYpUGeW5JMTS6RnSJcETnWsPnUVDwCDDj+hO6EkWGswM4cjVO97ckoIgsqAAq
-	MSRWoYz9EttK6B6jO/IBhszu/duhLC4eZbP+mGBMhJphk+9mSuMc6VqNrgAjeoczRFjgjTsxSoC
-	CdXyhxBxjTl9uhVk8ILZnhKn8PLRWwHl9y8dSAGqTUnpKLxbXlRNrGbhb2MCacZOI8rzzMKOy5K
-	NUfH8PFV1c/RupipfzcOvJqmHgTxb0EY4q1dJwE6oxevDARdQZx32zK18ZENcxY9wTpITkl6CNv
-	gj1/2Ky/i+TrDzkdvp/AdKinGcabJ7WrnAxtYentWpM8V1xIJJ/eKGBtdkkZ6HYGHcPxber6WY8
-	hSdG9Hur6QolsTsQCyySqUQw8Gujdi2k0wqX5qCJOBZ7pkYn2Kj7GTKQjcHKHBhW/f7osJinFPJ
-	slCBqfPsvur5Wrp6wDrKZs+41tPK0ng+GswH0xYp+bAMwhVcrq7bNaMgkeUgUlu6l328Z5VZnks
-	+o6HAMCpcyGVhQu0DfPNXpCQNkHnAqpmdxv5ORWA9lOWPuZhcCkUmmaG/IJjX4Xh7iKoIoYUgPl
-	hz3jK8qTjPQ/Te0WEJ0n8EV73x6T8R90PxAr2hPdqapVYF5gHGSDObd61bIfpbsJq6awpc79wCN
-	zNppkGAR7POF85w==
-X-Received: by 2002:a05:6000:188e:b0:4a8:b60c:e129 with SMTP id ffacd0b85a97d-4e046db9a4cmr12905832f8f.11.1796918415021;
-        Thu, 10 Dec 2026 08:00:15 -0800 (PST)
+        bh=FsHYVpUIgpbFXJwVlSKrxb5oXmrJVKANqVqzncPuom0=;
+        b=Ej5L64FWlRUitaugYmffhx16J2H8PpOh44PR86EwWrX5/EcRhrezGClEfQnevPgQjD
+         LJE1PGdqgo8u43y776SLfzgYk34aD8gP3rBnDvQiOQfy6DcGNwyaUvyP48+o3k7kfEnW
+         9nLtJEdFSqEtoP8xXad3ez6GiX3IPmL03d8mnQoUXwe1L3j4IPwihgidiohZEaFpfgU3
+         X7BA/wpMLIIPWSdlJPOrMuQ/bMIkUiBDiZW0c6dOJX3iPr1Ldm1/+mBye12MeyoOzUKs
+         +BAXrgjchvSjx5AvBb54Qtz4x0d7OPkB9+1v5Sx4Uk7T7eAVvEJm1Gbn/KbfIquCPgMy
+         th6g==
+X-Forwarded-Encrypted: i=1; AL+hErHoxgBl4F+E1+b39UqXLGqBkmEmqUyMcxeLyARhEag2hg8UXljoyskX4y18aWA7vzAL1xc1gu7gsAstb9kjvx1p@lists.infradead.org
+X-Gm-Message-State: APuU4Z8OJ25h+9YoCO/QukIaqTOjINzBet9ethGUZqkM5S6ZxJivoTRs
+	MhX1k9mw+j/Y+/t1iw1NOedWjQ/2XtM/XE9Bt3zO34Kz1xLFHWNe1L/A
+X-Gm-Gg: AZFdTZdo00TniXcpuWh7Q7njMDrMhINmia1XAuLWmaJQgRiR8+d4MxxmfMXPjFYTSq8
+	5+FiHdUuUa7KkuKO2HP4aOsauXq8wzpdqN6IWXf9MNdaHNQgkSW15Ngr5n9nRLyEEWM0K/XLKhQ
+	2GWC/v4a8Gop0agla2cgxhtBmfvakiu7H3nLuOyryZFb215fHnwW0Mxn4ZV2KVEeyb1aDs7hFND
+	IQSD6BOQy8Fx9VJcLqKdGKoUzNRfiVah2t5SbEY0iW5og34eZbeHvL5utGtgx2CGKKC5mxTaf2S
+	NQVyCHFv5rzxvqWv5vcFaRdrF5BlqgPQdmCn3psXpl5iaudYTSyCGtx+D++rAQcnhmuFeac/aVG
+	fy/v1Z8QFMZAsx2QFeF/Y4gfANgyQ8DU091Qie6UNLoYf/fwa8dpBl3J8xfm/iqpcbgauNVJdgz
+	2kSK5BWmok7FRn+TVKSbnVuj/C5dVq4Lik6DlPJyrK/finnUr8EjAUZef4q6deU8V3JuNYxa2Hh
+	ucB8HqmkKb8bs/hHGO27FK54OC8JXtzkyrxQ82mqx/3aiDBvl07BfD6ImQexaF9CXp++dsw3ogF
+	ICbrrNZiNMRtJ2ApunNzM7TkUK6V5Rr2U0Pu5B+0Rc9XhjhnEviHp9nEWVUewiMKDnEN/lV7Hws
+	vGndX1v6b84PUuBCoKqzsbO9Xfdenr1tA5S3WtuHBudycsmqUoXI=
+X-Received: by 2002:a05:600c:37c9:b0:4a3:5a7b:6002 with SMTP id 5b1f17b1804b1-4bc0ed447eamr113807525e9.28.1796918411503;
+        Thu, 10 Dec 2026 08:00:11 -0800 (PST)
 Received: from ernest.hoecke-nb (248.201.173.83.static.wline.lns.sme.cust.swisscom.ch. [83.173.201.248])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0295c5036sm13936067f8f.43.2026.12.10.08.00.13
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0295c5036sm13936067f8f.43.2026.12.10.08.00.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:00:14 -0800 (PST)
+        Thu, 10 Dec 2026 08:00:11 -0800 (PST)
 From: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
-Date: Thu, 10 Dec 2026 17:00:02 +0100
-Subject: [PATCH v4 3/4] arm64: dts: imx8m{m,p}-verdin: Add shared OV5640
- overlays
+Date: Thu, 10 Dec 2026 17:00:00 +0100
+Subject: [PATCH v4 1/4] dt-bindings: connector: Add Toradex camera
+ connector
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-verdin-imx8mp-hmp-camera-ready-v4-3-cdd99c8793e2@toradex.com>
+Message-Id: <20261210-verdin-imx8mp-hmp-camera-ready-v4-1-cdd99c8793e2@toradex.com>
 References: <20261210-verdin-imx8mp-hmp-camera-ready-v4-0-cdd99c8793e2@toradex.com>
 In-Reply-To: <20261210-verdin-imx8mp-hmp-camera-ready-v4-0-cdd99c8793e2@toradex.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -95,11 +95,12 @@ Cc: Kieran Bingham <kieran.bingham@ideasonboard.com>,
  Dave Stevenson <dave.stevenson@raspberrypi.com>, devicetree@vger.kernel.org, 
  imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
  linux-kernel@vger.kernel.org, 
- Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+ Ernest Van Hoecke <ernest.vanhoecke@toradex.com>, 
+ Conor Dooley <conor.dooley@microchip.com>
 X-Mailer: b4 0.16.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_080017_853595_CD1A2D31 
-X-CRM114-Status: GOOD (  14.26  )
+X-CRM114-CacheID: sfid-20261210_080013_715877_2546AD81 
+X-CRM114-Status: GOOD (  13.50  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -121,201 +122,112 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
 
-The current and legacy Toradex OV5640 camera modules use the same connector
-on Verdin iMX8M Mini and Verdin iMX8M Plus. Keeping SoC and carrier GPIO
-references in the overlays would require a separate camera description for
-every combination.
+Toradex boards route the sideband signals of their 24-pin camera
+connectors to different GPIO controllers. Camera overlays which name
+those controllers directly must therefore be duplicated for each host
+board.
 
-Use the connector nexus and stable CSI_1 media labels to describe the
-camera once. Keep separate variants only for the current 27 MHz and legacy
-24 MHz camera oscillators.
+Describe reset, power-down, detection and power-control as
+connector-local GPIO functions. This lets an accessory overlay remain
+independent of the host wiring. MIPI CSI-2, I2C, clocks and supplies
+remain described separately because the GPIO nexus does not abstract
+them.
 
-Build both DTBOs for installation and compose each with the two Verdin
-Development Board DTBs to validate the module integrations.
-
-Link: https://developer.toradex.com/hardware/accessories/cameras/csi-camera-module-5mp-ov5640-arducam
-Link: https://developer.toradex.com/hardware/legacy-products/other/csi-camera-module-5mp-ov5640/
+Link: https://developer.toradex.com/hardware/hardware-resources/peripherals/toradex-camera-connector/
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
 Signed-off-by: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
 ---
- arch/arm64/boot/dts/freescale/Makefile             | 10 +++
- .../dts/freescale/imx8m-verdin-ov5640-24mhz.dtso   | 17 ++++++
- .../boot/dts/freescale/imx8m-verdin-ov5640.dtsi    | 71 ++++++++++++++++++++++
- .../boot/dts/freescale/imx8m-verdin-ov5640.dtso    | 18 ++++++
- 4 files changed, 116 insertions(+)
+ .../connector/toradex,camera-connector.yaml        | 81 ++++++++++++++++++++++
+ 1 file changed, 81 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/freescale/Makefile b/arch/arm64/boot/dts/freescale/Makefile
-index a86861e3d801..b643605b875f 100644
---- a/arch/arm64/boot/dts/freescale/Makefile
-+++ b/arch/arm64/boot/dts/freescale/Makefile
-@@ -127,6 +127,8 @@ dtb-$(CONFIG_ARCH_MXC) += imx8dxl-hummingboard-telematics.dtb
- 
- dtb-$(CONFIG_ARCH_MXC) += imx8dxp-tqma8xdp-mba8xx.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8dxp-tqma8xdps-mb-smarc-2.dtb
-+dtb-$(CONFIG_ARCH_MXC) += imx8m-verdin-ov5640-24mhz.dtbo
-+dtb-$(CONFIG_ARCH_MXC) += imx8m-verdin-ov5640.dtbo
- dtb-$(CONFIG_ARCH_MXC) += imx8mm-beacon-kit.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mm-cbase.dtb
- 
-@@ -292,6 +294,8 @@ dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-dsi-to-hdmi.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch-10inch-v1.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch-10inch-v2.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-nau8822-btl.dtb
-+dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-ov5640-24mhz.dtb
-+dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-ov5640.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-tdx-panel-cap-touch-7inch-dsi.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-uart4-mcu.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev.dtb
-@@ -315,6 +319,8 @@ imx8mm-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch-10inch-v1-dtbs := imx8mm-
- imx8mm-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch-10inch-v2-dtbs := imx8mm-verdin-wifi-dev.dtb \
- 	imx8mm-verdin-dsi-to-lvds-tdx-panel-cap-touch-10inch-v2.dtbo
- imx8mm-verdin-wifi-dev-nau8822-btl-dtbs := imx8mm-verdin-wifi-dev.dtb imx-tdx-nau8822-btl.dtbo
-+imx8mm-verdin-wifi-dev-ov5640-24mhz-dtbs := imx8mm-verdin-wifi-dev.dtb imx8m-verdin-ov5640-24mhz.dtbo
-+imx8mm-verdin-wifi-dev-ov5640-dtbs := imx8mm-verdin-wifi-dev.dtb imx8m-verdin-ov5640.dtbo
- imx8mm-verdin-wifi-dev-tdx-panel-cap-touch-7inch-dsi-dtbs := imx8mm-verdin-wifi-dev.dtb \
- 	imx8mm-verdin-tdx-panel-cap-touch-7inch-dsi.dtbo
- imx8mm-verdin-wifi-dev-uart4-mcu-dtbs := imx8mm-verdin-wifi-dev.dtb imx-tdx-uart-mcu.dtbo
-@@ -815,6 +821,8 @@ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v1.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v2.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-nau8822-btl.dtb
-+dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-ov5640-24mhz.dtb
-+dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-ov5640.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-ivy.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-mallow-tdx-panel-cap-touch-10inch-lvds-v1.dtb
-@@ -837,6 +845,8 @@ imx8mp-verdin-wifi-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v2-dtbs := \
- 	imx8mp-verdin-wifi-dev.dtb \
- 	imx8mp-verdin-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v2.dtbo
- imx8mp-verdin-wifi-dev-nau8822-btl-dtbs := imx8mp-verdin-wifi-dev.dtb imx-tdx-nau8822-btl.dtbo
-+imx8mp-verdin-wifi-dev-ov5640-24mhz-dtbs := imx8mp-verdin-wifi-dev.dtb imx8m-verdin-ov5640-24mhz.dtbo
-+imx8mp-verdin-wifi-dev-ov5640-dtbs := imx8mp-verdin-wifi-dev.dtb imx8m-verdin-ov5640.dtbo
- imx8mp-verdin-wifi-mallow-tdx-panel-cap-touch-10inch-lvds-v1-dtbs := \
- 	imx8mp-verdin-wifi-mallow.dtb \
- 	imx8mp-verdin-tdx-panel-cap-touch-10inch-lvds-v1.dtbo
-diff --git a/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640-24mhz.dtso b/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640-24mhz.dtso
+diff --git a/Documentation/devicetree/bindings/connector/toradex,camera-connector.yaml b/Documentation/devicetree/bindings/connector/toradex,camera-connector.yaml
 new file mode 100644
-index 000000000000..91b71530074d
+index 000000000000..27fee3defde7
 --- /dev/null
-+++ b/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640-24mhz.dtso
-@@ -0,0 +1,17 @@
-+// SPDX-License-Identifier: GPL-2.0-only OR MIT
-+/*
-+ * Copyright (c) Toradex
-+ *
-+ * Toradex CSI Camera Module 5MP OV5640 with 24 MHz oscillator on Verdin CSI_1.
-+ *
-+ * https://developer.toradex.com/hardware/legacy-products/other/csi-camera-module-5mp-ov5640/
-+ */
++++ b/Documentation/devicetree/bindings/connector/toradex,camera-connector.yaml
+@@ -0,0 +1,81 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/connector/toradex,camera-connector.yaml#
++$schema: http://devicetree.org/meta-schemas/base.yaml#
 +
-+/dts-v1/;
-+/plugin/;
++title: Toradex camera connector GPIO nexus
 +
-+#include "imx8m-verdin-ov5640.dtsi"
++maintainers:
++  - Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
++  - Toradex Linux BSP Team <linux-bsp@toradex.com>
 +
-+&clk_ov5640_osc {
-+	clock-frequency = <24000000>;
-+};
-diff --git a/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtsi b/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtsi
-new file mode 100644
-index 000000000000..1234245f96aa
---- /dev/null
-+++ b/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtsi
-@@ -0,0 +1,71 @@
-+// SPDX-License-Identifier: GPL-2.0-only OR MIT
-+/*
-+ * Copyright (c) Toradex
-+ *
-+ * Common device tree include for Toradex OV5640 CSI camera on Verdin CSI_1.
-+ */
++description: |
++  Toradex carrier boards share a common 24-pin, 0.5 mm pitch FFC/FPC camera
++  connector carrying MIPI CSI-2, I2C, clock, power, and sideband GPIO signals.
++  This binding describes the sideband signals as a GPIO nexus. The other
++  connector resources remain described by the surrounding board device tree.
 +
-+#include <dt-bindings/gpio/gpio.h>
++  The nexus exposes connector-local GPIO function numbers to camera overlays
++  and maps the functions wired by a carrier board to their GPIO controllers.
++  GPIO specifiers contain a function number followed by standard GPIO flags.
++  A board may omit functions which it does not wire.
 +
-+&{/} {
-+	clk_ov5640_osc: ov5640-xclk {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+	};
++  The function numbers are:
++    - 0: Camera reset, connector pin 11
++    - 1: Camera power-down, connector pin 22
++    - 2: Camera identification, connector pin 23
++    - 3: Camera power control, connector pin 24
 +
-+	reg_ov5640: regulator-camera {
-+		compatible = "regulator-fixed";
-+		/* CAM_1_CON_PWRCTRL, pin 24 */
-+		gpios = <&verdin_csi_1_connector 3 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		regulator-name = "V_CSI";
-+		startup-delay-us = <5000>;
-+	};
-+};
++properties:
++  compatible:
++    const: toradex,camera-connector
 +
-+&verdin_csi_1_capture {
-+	status = "okay";
-+};
++  "#gpio-cells":
++    const: 2
 +
-+/* Verdin I2C_4_CSI */
-+&verdin_i2c_4_csi {
-+	#address-cells = <1>;
-+	#size-cells = <0>;
++  gpio-map:
++    minItems: 1
++    maxItems: 4
 +
-+	status = "okay";
++  gpio-map-mask:
++    items:
++      - const: 0xffffffff
++      - const: 0
 +
-+	camera@3c {
-+		compatible = "ovti,ov5640";
-+		reg = <0x3c>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_gpio5>, <&pinctrl_gpio6>;
-+		clocks = <&clk_ov5640_osc>;
-+		clock-names = "xclk";
-+		AVDD-supply = <&reg_ov5640>;
-+		DOVDD-supply = <&reg_ov5640>;
-+		DVDD-supply = <&reg_ov5640>;
-+		/* CAM_1_CON_PWRDWN, pin 22 */
-+		powerdown-gpios = <&verdin_csi_1_connector 1 GPIO_ACTIVE_HIGH>;
-+		/* CAM_1_CON_RST, pin 11 */
-+		reset-gpios = <&verdin_csi_1_connector 0 GPIO_ACTIVE_LOW>;
++  gpio-map-pass-thru:
++    items:
++      - const: 0
++      - const: 0xffffffff
 +
-+		port {
-+			ov5640_to_verdin_csi_1_rx: endpoint {
-+				clock-lanes = <0>;
-+				data-lanes = <1 2>;
-+				remote-endpoint = <&verdin_csi_1_rx_in>;
-+			};
-+		};
-+	};
-+};
++required:
++  - compatible
++  - "#gpio-cells"
++  - gpio-map
++  - gpio-map-mask
++  - gpio-map-pass-thru
 +
-+&verdin_csi_1_rx {
-+	status = "okay";
-+};
++additionalProperties: false
 +
-+&verdin_csi_1_rx_port {
-+	verdin_csi_1_rx_in: endpoint {
-+		data-lanes = <1 2>;
-+		remote-endpoint = <&ov5640_to_verdin_csi_1_rx>;
-+	};
-+};
-diff --git a/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtso b/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtso
-new file mode 100644
-index 000000000000..332811f53743
---- /dev/null
-+++ b/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtso
-@@ -0,0 +1,18 @@
-+// SPDX-License-Identifier: GPL-2.0-only OR MIT
-+/*
-+ * Copyright (c) Toradex
-+ *
-+ * Toradex CSI Camera Set 5MP OV5640 on Verdin CSI_1.
-+ *
-+ * https://developer.toradex.com/hardware/accessories/cameras/csi-camera-module-5mp-ov5640-arducam
-+ * https://www.toradex.com/accessories/csi-camera-ov5640
-+ */
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
 +
-+/dts-v1/;
-+/plugin/;
++    camera-connector {
++        compatible = "toradex,camera-connector";
++        #gpio-cells = <2>;
++        /*
++         * 0: Camera reset, connector pin 11
++         * 1: Camera power-down, connector pin 22
++         * 2: Camera identification, connector pin 23
++         * 3: Camera power control, connector pin 24
++         */
++        gpio-map = <0 0 &gpio1 0 GPIO_ACTIVE_HIGH>,
++                   <1 0 &gpio1 1 GPIO_ACTIVE_HIGH>,
++                   <2 0 &gpio1 2 GPIO_ACTIVE_HIGH>,
++                   <3 0 &gpio1 3 GPIO_ACTIVE_HIGH>;
++        gpio-map-mask = <0xffffffff 0x0>;
++        gpio-map-pass-thru = <0x0 0xffffffff>;
++    };
 +
-+#include "imx8m-verdin-ov5640.dtsi"
-+
-+&clk_ov5640_osc {
-+	clock-frequency = <27000000>;
-+};
++...
 
 -- 
 2.43.0
