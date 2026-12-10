@@ -2,74 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4CBF606A33A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:50:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AD48606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:51:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vsi1W6wn;
-	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=YdTLWzJU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KSPKNB7P;
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=PZWTorfZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:Content-Type:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=o+tZXUQrEib7UWGYFJNMp7YT8+cW6ExZbiP7qZlfdSM=; b=Vsi1W6wnsyNunO
-	4q9CAllEiGg3Fe9JLYeyJ3KWiHJHHrWcNWMg9g32OOZqC8CRAn9vtPFHygTGRZ/IXdk6t5lJRcS/J
-	CK3FrJIGf2LCcwoxEvI3YpFbTbL4E047WGGBySjgpUrF8GyZLJ1H+BQq2+Cepqkd07DomIXHnWy+e
-	RgpBbsasu4f4CdhLqz4Sg//JgwJhJwATrrljss7XgtE8RE8qrrSbu+AR/zFGeF6jQ55bo7wAJsrT9
-	tCUnIfy2l3KnCBAZysVlARCdBkiQdtHlAi+NqLIgOuW5NKWDNZni/oFRaG0YWhUeqy1QaSE5b1RpB
-	7WZCLJ6aF8jwZk/Fwxtg==;
+	List-Owner; bh=Ip/E7qWVGv+VbsCrsu3K/TNzLjh9vpsppDeIn6A9oFY=; b=KSPKNB7PMii7DS
+	lK2djhYP5og0+zG62319aB5V+8wmyyrUcoA/rzeMtVKs5HKbjMLx9Z+wUz6edC3uit3TBD1DbZIfb
+	9jIkyRPdkWe+HTML+3gbfqtrLD6GDcTaLRS8DGo85p45eMZbkjHftR7CoEo+o4PQBq2swUU+yD3Ae
+	dxah5h1Up1DUN4cFoVM/RWQWKWwm4RYf8IAv+zzxgpRTwD1ECEBizSUXcz+B2K/kCXNxeWLCZXaK7
+	gWHNbsQrKNfouXBy2BaInNMrWGX9M4dcEy/sR9eJJUjHOFF5TF3TqGugqYHwd1LzrKW4jejNhgG8T
+	/cAnbOaQgQDpgWJQqmog==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdbo-0000000F6Zx-1l09;
+	id 1xbdbo-0000000F6Zd-13Qs;
 	Thu, 10 Dec 2026 12:50:52 +0000
-Received: from stravinsky.debian.org ([2001:41b8:202:deb::311:108])
+Received: from mail-m49197.qiye.163.com ([45.254.49.197])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdbk-0000000F6WO-27zM
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 12:50:49 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=o+tZXUQrEib7UWGYFJNMp7YT8+cW6ExZbiP7qZlfdSM=; b=YdTLWzJUfz41afiKr1n1ZcZW4j
-	ghtLVFt4J0BXOHYpvtUJ2BBd0xVqBmBdaOUNe7HMmu0X4ePAwxrdsIpdC/RZf/LOJp30L6Of3Mx4Z
-	98Yly//xCAkJwLLfsKtClGC/yI3rE9SZmOTW8nxbzTkU19YKVPbME+oxF4PgnkFmP58m5PqSvohTa
-	pBgQmrw7nGrnMsnJIkv0BT3zqondHv/KQ7Ur4XJ22e7O6bcjCWReS0I6eNrNIaiaRrOX2XbHIqe+A
-	I6V/tvqTUiFteJP6axpxfC/Y7XjnPthJSE1u3LEJEK7IYTX+rfs/6P2BvWwQlSPZeomIOnfcI/gWz
-	FyE8m5fw==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <emfox@debian.org>)
-	id 1xbdbg-000Xdq-0J;
-	Thu, 10 Dec 2026 12:50:44 +0000
-From: Emfox Zhou <emfox@debian.org>
-To: Daniel Palmer <daniel@thingy.jp>
-Cc: Romain Perier <romain.perier@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	devicetree@vger.kernel.org,
+	id 1xbdbe-0000000F6S7-2AuE;
+	Thu, 10 Dec 2026 12:50:45 +0000
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7076bf72f;
+	Thu, 10 Dec 2026 20:50:38 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: netdev-bot+sinfo@kernel.org
+Cc: nbd@nbd.name,
+	lorenzo@kernel.org,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	matthias.bgg@gmail.com,
+	angelogioacchino.delregno@collabora.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 4/4] arm64: dts: mstar: add the FFALCON 65S535D Pro
-Date: Thu, 10 Dec 2026 20:50:00 +0800
-Message-ID: <20261210125000.7-5-emfox@debian.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261210125000.7-1-emfox@debian.org>
-References: <20261210125000.7-1-emfox@debian.org>
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH net] net: ethernet: mtk_eth_soc: Fix potential PPE hash table leak
+Date: Thu, 10 Dec 2026 20:50:37 +0800
+Message-ID: <20261210125037.180743-1-liguangshuo@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179449213543.2168702.9560735261651362363@kernel.org>
+References: <20261112-88a3a7ff32-net-mtk@mail.sdu.edu.cn> <179449213543.2168702.9560735261651362363@kernel.org>
+Content-Type: text/plain; charset="us-ascii"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Debian-User: emfox
+X-HM-Tid: 0aa2600177ef03a1kunm0d611b8a93863
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSE4fVklDH0tLTExDTx9DSFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+	b=PZWTorfZSbWa+SQ86I7doLfLdmMYNVgiz2ga1n6foIRLeTlVS+0ET4BSymYWVQ7o5w+U1FUZRxH7PxxGDDh0Jf0KZr/VL8WpIEkseLlilJGCk58zvfSxaUWSYd8oe06m2QMEv5QEpmvW+tOSdzfjo+7GO003Vl8r/+fVvC3SOgE=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=Ip/E7qWVGv+VbsCrsu3K/TNzLjh9vpsppDeIn6A9oFY=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_045048_544741_5660FE8E 
-X-CRM114-Status: GOOD (  13.83  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261210_045043_243719_61B98DEA 
+X-CRM114-Status: UNSURE (   4.06  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,83 +80,19 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A 65 inch 4K television from FFALCON, the TCL FFALCON brand, sold in
-2022. The retail box names it TCL FFALCON He6.
+Hi,
 
-The bootloader does not pass a memory description, and the three memory
-windows are discontiguous, so they are listed here.
+Sorry, I don't have access to a MediaTek board with this Ethernet
+controller, so I haven't tested this patch on hardware.
 
-Signed-off-by: Emfox Zhou <emfox@debian.org>
----
- arch/arm64/boot/dts/mstar/Makefile            |  1 +
- .../dts/mstar/m7642-ffalcon-65s535d-pro.dts   | 45 +++++++++++++++++++
- 2 files changed, 46 insertions(+)
- create mode 100644 arch/arm64/boot/dts/mstar/m7642-ffalcon-65s535d-pro.dts
-
-diff --git a/arch/arm64/boot/dts/mstar/Makefile b/arch/arm64/boot/dts/mstar/Makefile
-index f66554cd5c45..ecf49c66a45c 100644
---- a/arch/arm64/boot/dts/mstar/Makefile
-+++ b/arch/arm64/boot/dts/mstar/Makefile
-@@ -1 +1,2 @@
- # SPDX-License-Identifier: GPL-2.0
-+dtb-$(CONFIG_ARCH_MSTAR) += m7642-ffalcon-65s535d-pro.dtb
-diff --git a/arch/arm64/boot/dts/mstar/m7642-ffalcon-65s535d-pro.dts b/arch/arm64/boot/dts/mstar/m7642-ffalcon-65s535d-pro.dts
-new file mode 100644
-index 000000000000..866d9db24c33
---- /dev/null
-+++ b/arch/arm64/boot/dts/mstar/m7642-ffalcon-65s535d-pro.dts
-@@ -0,0 +1,45 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * FFALCON 65S535D Pro, a 4K television built on the MStar m7642.
-+ *
-+ * The bootloader does not pass a memory description, and the three windows are
-+ * discontiguous, so they are spelled out here.  They match the vendor command
-+ * line: total_memory=3G LX_MEM=0x21600000, LX_MEM2=0x54400000,0x49600000 and
-+ * LX_MEM3=0x180000000,0x40000000.
-+ */
-+
-+/dts-v1/;
-+
-+#include "m7642.dtsi"
-+
-+/ {
-+	model = "FFALCON 65S535D Pro";
-+	compatible = "ffalcon,65s535d-pro", "mstar,m7642";
-+
-+	aliases {
-+		serial0 = &uart0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	memory@20200000 {
-+		device_type = "memory";
-+		reg = <0x0 0x20200000 0x0 0x21600000>;
-+	};
-+
-+	memory@54400000 {
-+		device_type = "memory";
-+		reg = <0x0 0x54400000 0x0 0x49600000>;
-+	};
-+
-+	memory@180000000 {
-+		device_type = "memory";
-+		reg = <0x1 0x80000000 0x0 0x40000000>;
-+	};
-+};
-+
-+&uart0 {
-+	status = "okay";
-+};
+Thanks,
+Guangshuo
 
