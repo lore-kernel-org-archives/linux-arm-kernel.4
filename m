@@ -2,118 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68B84606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 21:37:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B9FC606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 21:45:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2+Oj4t+E;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QNLpLMyQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3JXh198j;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bNUeTCxL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=nw9e4hHwVhnyhyZLM6SKdDaDG2omeQG2+SSukzHZygI=; b=2+Oj4t+EwqXW//
-	tOC4FHuJWkxe4f+1slLun6fYP8yhPH2AU4ncvs/kSQo0FEz6tvWGod75h2mheiv2T5c2cvN/MtAY+
-	i6vIuS4hiksku3w1em9yyfkM0zJN8Jy31ITTmj5T/aNMZ5Hs+NrojdhAHM0dr5swC93KvLYaqkBe/
-	1ofRyh5JrEShZsiEZ9UF/yJu7Ozjx3Zfqs3tnEm1h8B1nILPAzbaFJxahxm3s6GIbIJ2t93JL0ZsD
-	SxZ3rtXPSAU9KlhFfn8s2+Zn2Pjjc9K2y4FcXnQO/Bpz+cSdBVOZGSKkTgk5PCpA0HAJ4+vFpsARD
-	sbKBMz/eU+NPMgciJ5kA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=SswdvTodPwRyIxhQj1u3BZK7M4RFKH7sIhC9dQL2yF0=; b=3JXh198j8PczgTGItdQ0GfqasS
+	PWQu+DUQqkIpWpwAfJBD3SVVHVWtR5fWRscvX3KRAAXAQFi6dkk0Pa6RgpmgTO5ZdIlgZB1r4CnKi
+	KJJAiigA7y3zC9z9WWQ6qhPw7ldcSDyBJt59lbaUyu5UndFTWYwlSlXHK23sXHtkZxOj5w1q7sz0W
+	ECi6i7At/lCVXG3cMYft3sm+yUkD4bW7W5rIG0JPC3j0OitjwJKSRkb3Waky21wnUT8r079YBWot9
+	2KqBvVHTxS48gzVGrLmbi5USpUcPfJxhVtu14rR6Ay93mg9kToWzfR6e4QPtcNMwkNnc9NRKnqaI4
+	CdnzLw5g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xblov-0000000GiNS-1Ghz;
-	Thu, 10 Dec 2026 21:36:57 +0000
-Received: from mail-oo1-xc2d.google.com ([2607:f8b0:4864:20::c2d])
+	id 1xblxT-0000000GjnQ-1JVf;
+	Thu, 10 Dec 2026 21:45:47 +0000
+Received: from out-170.mta1.migadu.com ([2001:41d0:203:375::aa] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbloj-0000000GiEK-1eYf
+	id 1xblxP-0000000Gjki-1tQE
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 21:36:46 +0000
-Received: by mail-oo1-xc2d.google.com with SMTP id 006d021491bc7-6e560e00a86so49375eaf.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 13:36:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796938604; x=1797543404; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nw9e4hHwVhnyhyZLM6SKdDaDG2omeQG2+SSukzHZygI=;
-        b=QNLpLMyQiz0+pXIf8EXPnFT6DX8DDEytbcqT02kU9lSzCh4Iof+Z2FDSSf2BhGEi4U
-         c6I7A2ULl9y0XvPkGPQZqanD7zFDSGydeAd9dF7JsorGZHcqmN5QrtMCf2tp0fxjKTAt
-         VEQEE8bnjFdHtjKoa+5XW9M53AuctYqGl/pNM5Sp7cmTSioAxHMy5gzR11NYzWyOPQ9e
-         inPymCOCKytZgaadcbzyPP6urCeYJkicqD9WZMA8JVzx4owo6mFRF+DJixCYzikMkVY/
-         gG4OjDD8UAwxqrYCoquxUZqDCTZ/4vyRDhSikSknBFyhHQZ9uE1prGIIMjneAhzhXSjY
-         l2dQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796938604; x=1797543404;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nw9e4hHwVhnyhyZLM6SKdDaDG2omeQG2+SSukzHZygI=;
-        b=r+29foBYIDw/nJX++bDkb8b0faOo0zXZLPdLOj/beoWvziRWpCoCBlKHbRPyNqruqw
-         BfEDLPm7SI/QhlHw0kl/DcXQeWvpcLcS0mIE9qt5iN5y+cS4j/gIr88ARVuajy0fMyu0
-         4jLYUdY6NBEZp8PNRqTcqc5w4kSncEPrxr+7v+0DdldGNskvIZ9ATw0ghCyN9QnOeUjD
-         y5+cvZyPV3ZVfUgIgqH5LjNbBrX2g4yWyuk7XE9DQLYvjAapSg3wNAsB8IiYtcaTfaZe
-         O6pM+A+6OmaaKUm24XHhvlZnKrTV2xmyuKNrkbm+4vA2mWcQh/Z608XSvb4jGrqHOviC
-         hRUg==
-X-Forwarded-Encrypted: i=1; AL+hErE0rur2vhwij/xDjv4YA+F3IRlR3zbVEOoENMH46vpSsEyVvlPmYoG1/SX+sfSiqkJUEaKb86u7ECbPuhlaDY3F@lists.infradead.org
-X-Gm-Message-State: APuU4Z/WFcKe1K1pBqBwb/v72Jd7vlbTcvM908lZrPBuEneeaqEZEiGz
-	7mYOMCc5UaSaGc3ydJGVHehB9xii8MVzoGeuyYnurM0HJeKttM3zWPkP
-X-Gm-Gg: AZFdTZcFOxwhuLxjd5yVaysSv3vntieXtAPhtIb/BRSmNB95mye5wUmG5fx0+BAVfDZ
-	4YuOg+krwVrtFC+vlN+g1RHvGFvfaWiWk7tJoi1L68uk8pI45T3zNkZ3ZKGq2f9H208XbXucYs2
-	H0+NVWBv249GIeYbp1fvKgd+DQnMpC+NH1TAGT+l5qQRPCu+tcLK1WevYD1J7uKushhLNkuS0uY
-	0pVPULshRWyBO9nlK3Qs3FS90JMv4+/sHBw5NuXgg2FhYGbQFLUHTsZv68mlknirTJjWUvwhz5x
-	bbwSf9VJGaayYTePZcyia5sFCm1k9k1N3Iz3dks2zXjb7/tqFItpxw4sL99AoYU79tm3iVUZJgN
-	iJ55MVPqHNRpCjK6APSuRqYjXOk7yhMpJqGEUI80chmKjaW5RAoL2GWJiDX9vvolfygGmsrM922
-	ngyETvUqnhBWzLj5dT4fNBCjWe/RICqn1XZbT6Axs7Ts6qTAHR4mk/HehCYE2A5Wt9UKjk7wOqa
-	vs6H6RTG6cWpz3hqBDfZL6RETAJu09VC1dbNPvr9VXC0dmQeVq+3Hl08qCUHI1M1gIm64r7uO66
-	QxRotf0y/Q1SQ+iDEXzPGUTwk4plO71zwddry42rPGNz8LJ+NWfCslv8jyjs7y7Edx6nnfTA9Ya
-	mUoGIWOjhyPo/VHamA+tZb9Xjisj07Pc4Ks/tkyD4hty7GsrUZ2v2prRlGVpycp4Pp332bsrteZ
-	R+TSa2KMERNE33Gum5Xd2MQAVlPm0rRL5OOZNdX0RgYaDCPatDbl5uV1f0dFGBiGPp6YCb+g34C
-	Poo
-X-Received: by 2002:a05:6820:1889:b0:71b:7a02:9597 with SMTP id 006d021491bc7-71c4cf62d7emr297355eaf.50.1796938604425;
-        Thu, 10 Dec 2026 13:36:44 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c4d400549sm173286eaf.1.2026.12.10.13.36.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 13:36:43 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 10 Dec 2026 14:36:31 -0700
-Subject: [PATCH v16 8/8] serial: 8250: retain DMA resources when
- termination fails
+	Thu, 10 Dec 2026 21:45:46 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=KAROT+RjNSNi6BaZluoAfHdszz8ODeiHYf+q5ttjN70=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796939141; v=1; x=1797543941;
+ b=bNUeTCxLEHn2ct2BLLGlXsiqji4p7JXKlY3n0umu2wN+eiAlSUEYLfSaLbk/EmDQ59exZyjN
+ bQ1r6th6tjDRO9TMI0mYzuAR8+hd6gKh1YNT+fgurToZGePllWr4qE0mt3zUYr3UtArkMukMkln
+ 0JpMMLdO0qFWqIwR7CMsaLLc=
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by mta10.migadu.com with ESMTPS id 813392ceb43dd5b7;
+	Thu, 10 Dec 2026 21:45:38 +0000
+X-Mizu-Trace-ID: 813392ceb43dd5b7
+X-Migadu-Flow: FLOW_OUT
+From: Atish Patra <atish.patra@linux.dev>
+Date: Thu, 10 Dec 2026 13:45:29 -0800
+Subject: [PATCH v2] KVM: arm64: Skip deferred TLB invalidation for empty
+ unmaps
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-submit-serial-8250-dma-cancel-v1-v16-8-1c9fbfa68c5e@gmail.com>
-References: <20261210-submit-serial-8250-dma-cancel-v1-v16-0-1c9fbfa68c5e@gmail.com>
-In-Reply-To: <20261210-submit-serial-8250-dma-cancel-v1-v16-0-1c9fbfa68c5e@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Raul E Rangel <rrangel@chromium.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Tony Lindgren <tony@atomide.com>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Richard Genoud <richard.genoud@bootlin.com>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
- =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
- Timur Tabi <timur@kernel.org>, Peter Ujfalusi <peter.ujfalusi@ti.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, 
- Patrice Chotard <patrice.chotard@foss.st.com>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
- linuxppc-dev@lists.ozlabs.org, James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+Message-Id: <20261210-kvm-arm64-s2-empty-unmap-tlbi-v2-1-ff10d6b582f3@meta.com>
+X-B4-Tracking: v=1; b=H4sIAHgdG2sC/4XNQQ6CMBCF4auQrh3TjkDAFfcwLEoZZKIF0tZGQ
+ ri7lbh3+b/F9zbhyTF5cc024Siy53lKgadMmFFPdwLuUwuUWCqUNTyiBe1smYNHILuEFV6T1Qu
+ EZ8dQVigHY6TESyGSsTga+H34tzb1yD7Mbj3uovquP1nJP3JUoKDoTEWmxqHPqbEU9NnMVrT7v
+ n8AzUroVMkAAAA=
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, 
+ Raghavendra Rao Ananta <rananta@google.com>, 
+ Atish Patra <atish.patra@linux.dev>
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+ Atish Patra <atishp@meta.com>, stable@vger.kernel.org
+X-Mailer: b4 0.13.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_133645_472827_6680C468 
-X-CRM114-Status: GOOD (  19.80  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261210_134543_709794_894EDF0A 
+X-CRM114-Status: GOOD (  19.41  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,128 +81,135 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-serial8250_release_dma() ignores the return from dmaengine_terminate_sync()
-before freeing the coherent RX buffer, unmapping the TX FIFO and releasing
-the channels. If the provider fails to stop a channel, the DMAengine
-wrapper returns the error without synchronizing its callbacks. Hardware
-or a detached callback can then access the released storage and state.
+From: Atish Patra <atishp@meta.com>
 
-Checking the error and returning early would not preserve their lifetime:
-serial core frees the TX FIFO after the driver's shutdown callback returns,
-and port removal can then release the callback context as well.
+Since commit 7657ea920c54 ("KVM: arm64: Use TLBI range-based instructions
+for unmap"), kvm_pgtable_stage2_unmap() on CPUs with FEAT_TLBIRANGE and
+stage-2 FWB defers the invalidation to one range TLBI after the walk.
+But it gets issued even if the walk did not find a valid PTE.
+Before that commit and CPUs without the above features doesn't issue
+a TLBI if PTE is not cleared.
 
-Require successful synchronous termination of both channels before
-releasing any DMA resources. Retry failed channels after a sleep outside
-the port lock, leaving channels that have already stopped and drained
-alone. Keep the shutdown gate and storage reservation in place throughout
-the retries.
+This is costly in the usecase where guest memory was never touched and
+has no stage-2 mapping. As unmapping still pays a broadcast TLBI and DSB.
+For example, a VMM that discards ballooned pages hits this for every page
+the guest has not used.
 
-Start retries with a 1 ms sleep and double it up to one second. This
-makes short-lived failures responsive while bounding sustained retry
-activity; neither delay is a hardware timeout. Report the initial failure
-and ongoing failures with the elapsed time and current RX/TX error codes.
-Track the five-second progress-report interval separately for each
-teardown, so failures on different ports are reported independently.
-Report recovery once both channels have stopped and drained.
+Only issue the range TLBI if the walk found a valid PTE.
 
-A channel that never stops can block close, hangup or system suspend. If
-this happens during unregister, the caller also holds the serial port
-registration mutex, so unrelated UART registrations can block. Returning
-after a timeout would let the caller free the TX FIFO, power down the UART
-or reuse the port before DMA and its callbacks are finished.
+Here are some test results On NVIDIA Grace with this patch on
+top of 7.4-rc5+(kvmarm/next). The VMs are configured with a 6GB initial
+inflated virtio-balloon and init_on_alloc was set to zero.
 
-Fixes: 9ee4b83e51f7 ("serial: 8250: Add support for dmaengine")
-Reviewed-by: Raul E Rangel <rrangel@chromium.org>
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+                 kvmarm/next   patched
+  wall time       494/517 ms    345 ms
+  VMM CPU time   1.26/1.28 s    0.76 s
+  range TLBIs          98304        68
+
+Proof of regression from 7657ea920c54:
+A separate run with smaller VM compared the same tree with the range TLBI
+deferral forced off. This restore the behavior of per-leafinvalidation only
+before that commit. I added a new synthetic test inside the VM where unmap
+invoked with MADV_DONTEED before stage2 mapping can be set.
+
+                                   kvmarm/next   no deferral   patched
+  MADV_DONTNEED, never-mapped page  1.57/1.76 us    0.40 us     0.41 us
+  6 GiB balloon inflate              410/453 ms     307 ms      273 ms
+  VMM CPU time for the inflate      1.03/1.05 s     0.60 s      0.59 s
+  range TLBIs for the inflate          98304            0           0
+
+Fixes: 7657ea920c54 ("KVM: arm64: Use TLBI range-based instructions for unmap")
+Cc: stable@vger.kernel.org
+Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
+Signed-off-by: Atish Patra <atishp@meta.com>
 ---
- drivers/tty/serial/8250/8250_dma.c | 48 ++++++++++++++++++++++++++++++++++++--
- 1 file changed, 46 insertions(+), 2 deletions(-)
+Changes in v2:
+- Add Cc: stable and data showing the regression from 7657ea920c54.
+- Collect Reviewed-by from Catalin.
+- Link to v1: https://lore.kernel.org/r/20261210-kvm-arm64-s2-empty-unmap-tlbi-v1-1-5bc8ec92fd4e@meta.com
+---
+ arch/arm64/kvm/hyp/pgtable.c | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250/8250_dma.c
-index 768193845734..bad7a0a3e5c7 100644
---- a/drivers/tty/serial/8250/8250_dma.c
-+++ b/drivers/tty/serial/8250/8250_dma.c
-@@ -577,6 +577,51 @@ int serial8250_request_dma(struct uart_8250_port *p)
+diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
+index 3ae165789ba85..45bb3247312c4 100644
+--- a/arch/arm64/kvm/hyp/pgtable.c
++++ b/arch/arm64/kvm/hyp/pgtable.c
+@@ -914,11 +914,17 @@ static bool stage2_unmap_defer_tlb_flush(struct kvm_pgtable *pgt)
+ 	return system_supports_tlb_range() && cpus_have_final_cap(ARM64_HAS_STAGE2_FWB);
  }
- EXPORT_SYMBOL_GPL(serial8250_request_dma);
  
-+static void serial8250_terminate_dma(struct uart_8250_port *p)
-+{
-+	struct uart_8250_dma *dma = p->dma;
-+	unsigned int delay_us = 1 * USEC_PER_MSEC;
-+	ktime_t start = 0, last_report = 0;
-+	bool first = true;
-+	int rx_ret = 0, tx_ret = 0;
++struct stage2_unmap_data {
++	struct kvm_pgtable	*pgt;
++	bool			flush_required;
++};
 +
-+	/*
-+	 * Shutdown cannot return while DMA owns storage or callback state:
-+	 * close can free the TX FIFO and removal can release port-private data.
-+	 * Retry outside the port lock. A permanent failure can block system
-+	 * suspend or, during unregister, other serial port registrations.
-+	 */
-+	do {
-+		if (first || rx_ret)
-+			rx_ret = dmaengine_terminate_sync(dma->rxchan);
-+		if (first || tx_ret)
-+			tx_ret = dmaengine_terminate_sync(dma->txchan);
-+		if (rx_ret || tx_ret) {
-+			ktime_t now = ktime_get();
-+
-+			if (first) {
-+				start = now;
-+				last_report = now;
-+				first = false;
-+				dev_err(p->port.dev,
-+					"DMA termination failed: RX %d, TX %d; teardown blocked\n",
-+					rx_ret, tx_ret);
-+			} else if (ktime_ms_delta(now, last_report) >= 5 * MSEC_PER_SEC) {
-+				dev_err(p->port.dev,
-+					"DMA termination still failing after %lld ms: RX %d, TX %d\n",
-+					ktime_ms_delta(now, start), rx_ret, tx_ret);
-+				last_report = now;
-+			}
-+			fsleep(delay_us);
-+			/* Retry promptly at first, then limit sustained retry activity. */
-+			delay_us = min(delay_us * 2, 1 * USEC_PER_SEC);
-+		}
-+	} while (rx_ret || tx_ret);
-+	if (!first)
-+		dev_info(p->port.dev, "DMA termination recovered after %lld ms\n",
-+			 ktime_ms_delta(ktime_get(), start));
-+}
-+
- void serial8250_release_dma(struct uart_8250_port *p)
+ static void stage2_unmap_put_pte(const struct kvm_pgtable_visit_ctx *ctx,
+ 				struct kvm_s2_mmu *mmu,
+ 				struct kvm_pgtable_mm_ops *mm_ops)
  {
- 	struct uart_8250_dma *dma = p->dma;
-@@ -586,9 +631,9 @@ void serial8250_release_dma(struct uart_8250_port *p)
+-	struct kvm_pgtable *pgt = ctx->arg;
++	struct stage2_unmap_data *data = ctx->arg;
++	struct kvm_pgtable *pgt = data->pgt;
  
- 	cancel_work_sync(&dma->tx_flush_work);
- 	cancel_work_sync(&dma->rx_flush_work);
-+	serial8250_terminate_dma(p);
+ 	/*
+ 	 * Clear the existing PTE, and perform break-before-make if it was
+@@ -931,7 +937,9 @@ static void stage2_unmap_put_pte(const struct kvm_pgtable_visit_ctx *ctx,
+ 		if (kvm_pte_table(ctx->old, ctx->level)) {
+ 			kvm_call_hyp(__kvm_tlb_flush_vmid_ipa, mmu, ctx->addr,
+ 				     TLBI_TTL_UNKNOWN);
+-		} else if (!stage2_unmap_defer_tlb_flush(pgt)) {
++		} else if (stage2_unmap_defer_tlb_flush(pgt)) {
++			data->flush_required = true;
++		} else {
+ 			kvm_call_hyp(__kvm_tlb_flush_vmid_ipa, mmu, ctx->addr,
+ 				     ctx->level);
+ 		}
+@@ -1178,7 +1186,8 @@ int kvm_pgtable_stage2_annotate(struct kvm_pgtable *pgt, u64 addr, u64 size,
+ static int stage2_unmap_walker(const struct kvm_pgtable_visit_ctx *ctx,
+ 			       enum kvm_pgtable_walk_flags visit)
+ {
+-	struct kvm_pgtable *pgt = ctx->arg;
++	struct stage2_unmap_data *data = ctx->arg;
++	struct kvm_pgtable *pgt = data->pgt;
+ 	struct kvm_s2_mmu *mmu = pgt->mmu;
+ 	struct kvm_pgtable_mm_ops *mm_ops = ctx->mm_ops;
+ 	kvm_pte_t *childp = NULL;
+@@ -1221,14 +1230,17 @@ static int stage2_unmap_walker(const struct kvm_pgtable_visit_ctx *ctx,
+ int kvm_pgtable_stage2_unmap(struct kvm_pgtable *pgt, u64 addr, u64 size)
+ {
+ 	int ret;
++	struct stage2_unmap_data data = {
++		.pgt = pgt,
++	};
+ 	struct kvm_pgtable_walker walker = {
+ 		.cb	= stage2_unmap_walker,
+-		.arg	= pgt,
++		.arg	= &data,
+ 		.flags	= KVM_PGTABLE_WALK_LEAF | KVM_PGTABLE_WALK_TABLE_POST,
+ 	};
  
- 	/* Release RX resources */
--	dmaengine_terminate_sync(dma->rxchan);
- 	scoped_guard(uart_port_lock_irqsave, &p->port) {
- 		dma->rx_running = 0;
- 		dma->rx_terminating = false;
-@@ -600,7 +645,6 @@ void serial8250_release_dma(struct uart_8250_port *p)
- 	dma->rxchan = NULL;
+ 	ret = kvm_pgtable_walk(pgt, addr, size, &walker);
+-	if (stage2_unmap_defer_tlb_flush(pgt))
++	if (data.flush_required)
+ 		/* Perform the deferred TLB invalidations */
+ 		kvm_tlb_flush_vmid_range(pgt->mmu, addr, size);
  
- 	/* Release TX resources */
--	dmaengine_terminate_sync(dma->txchan);
- 	dma_unmap_single(dmaengine_get_dma_device(dma->txchan), dma->tx_addr,
- 			 UART_XMIT_SIZE, DMA_TO_DEVICE);
- 	dma_release_channel(dma->txchan);
 
+---
+base-commit: 2d3be14a288207e28386fccef2d5eae2dde8e082
+change-id: 20261209-kvm-arm64-s2-empty-unmap-tlbi-6820fcc00235
+
+Best regards,
 -- 
-2.53.0
+Atish Patra <atishp@meta.com>
 
 
