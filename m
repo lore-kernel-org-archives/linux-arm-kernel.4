@@ -2,69 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31ED1606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 09:49:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D881F606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 09:55:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ij6LVtY7;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WshysGuw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Pqy0BW+y;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MOf2oxCi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=KtUrVIl19Bz/S/BwrGCcIqrEuubWbnUP33V6h1uGHnY=; b=ij6LVtY7mUkH+s
-	pebGzVd1Yoae81uv1W6rTywpmQ4UUYojc0+ACyIXvELsFqfqXar0PYomPYvZgjuwiZ/7cLCKSmerU
-	A6LLVSeR4px6vMnpSwC1cbdOzgtLe1iHRQBQXs0vU2GB8JuR5+2VBhJqjuRis362XrkJj3VQAoZ4e
-	UEtfgY1glLLf2wOA9DvTI63SfezuFmnjeYJBvL6Ey9MVKpQXeX/PBEE8axr/s4MpD0N7n0/1O46N3
-	0nNozEa1Ix7fGBTh08g/1o2MTSdLT9H2zIr0dSNcavhZ3HGuqBZofyMahkr1T7OvtuBmsK34KLSUA
-	Xs8wVbPEqVW5wsmHE8Aw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Di+1nrh+B0sMB+hmpTfaCTk0xHPmq86h18hHQ2Pive0=; b=Pqy0BW+yeonxqu18TakfX4axeS
+	2+r1D/kNblcthjEwUDSQFyTKG0piLR9RERco0USas2fFUuR7XGRneFUQA+6ZNXBZ5PGGpRzvJatdW
+	UjmSXSAPlvx6vY2gf19nTO4FL8dPRCZYr3E7qeeyT1VLvDBBuTD1e0UGlCKTRLFulIK8fNZb7GS1q
+	MRf2csuGizKz0ivAsYXHEcozRSHVS67tYEghQ+LMQ14HRLoZeQ/ISAVfHgFfXCm1IEi3nSHqGTsxg
+	1+2JgruwmK/ARbHAZwMTZFVLdLPHxN46qu/GsEl723De0G+2opIVHPHjuEadIZ9GbJtAfx9zGhm5v
+	GmudPc8w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbamF-0000000EQkp-10rC;
-	Thu, 10 Dec 2026 09:49:27 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbamC-0000000EQkI-4BXJ
+	id 1xbarc-0000000ERGI-2WYL;
+	Thu, 10 Dec 2026 09:55:00 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbarb-0000000ERG9-0FFg
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 09:49:26 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3F8921476;
-	Thu, 10 Dec 2026 01:49:21 -0800 (PST)
-Received: from [10.0.154.42] (e121487-lin.cambridge.arm.com [10.0.154.42])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 366583F86F;
-	Thu, 10 Dec 2026 01:49:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796896163; bh=rcISwbYHl9svaJpotbNtIXr600YufQxIxtFguSypaDk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=WshysGuwIfdpbqaXiI3wZ27Pxe+71VfsJHkW0ojEtGp+FjEyqd5HsHXECZspkJijU
-	 Oh6rcq1CrU1CXUtXm3NzOEo+KhSIbcnftALcBTgsN9N9aGPrrscmQdgPvGNHeIQZga
-	 INJAW7pcnYUYzheKrTHGe/KUMvTqsxy/yxPLJJmM=
-Message-ID: <bcb12f07-a931-4ab6-916c-b3e476038b9a@arm.com>
-Date: Thu, 10 Dec 2026 09:49:20 +0000
+	Thu, 10 Dec 2026 09:54:59 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 159966244F;
+	Thu, 10 Dec 2026 09:54:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE74A1F0092B;
+	Thu, 10 Dec 2026 09:54:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796896497;
+	bh=Di+1nrh+B0sMB+hmpTfaCTk0xHPmq86h18hHQ2Pive0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=MOf2oxCikZEA3wWi1FUrIatFqkbGD171xgB3/x8h6t0h0TuM7HMf2JXDYf0SvzMHT
+	 z81gI4GqVjXYfK94KKbk1QCYGOGmSZIpJXR961qujC+pCfJpvT1knWJt3ku0Ejq5eE
+	 Q7GTRwVADbW9oZ0o/Mumq2CvG9cO/nJP0pyXKOUUQfnQiGEhrgbKTYGEmI1BPyBR8K
+	 nwgSwoGc6cMwg5Q5D//+6eW9Xo5g+AvhOlHCVBwsbKsh4AUE+veHwksH4ggQgCdqy0
+	 JtsoxUX3Bfk0HyVFiLbU+4K+QfXy44LcshB75gabLHgEynkANMLao1uyLN3OQpQ57L
+	 QneojXBjJUJkA==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xbarX-00000009WXy-1kYl;
+	Thu, 10 Dec 2026 09:54:55 +0000
+Date: Thu, 10 Dec 2026 09:54:54 +0000
+Message-ID: <86y09xv4sx.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Lorenzo Pieralisi <lpieralisi@kernel.org>
+Cc: Zenghui Yu <yuzenghui@huawei.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	tglx@kernel.org,
+	radu@rendec.net,
+	sascha.bischoff@arm.com,
+	oupton@kernel.org,
+	fuad.tabba@linux.dev,
+	joey.gouly@arm.com,
+	seiden@linux.ibm.com,
+	suzuki.poulose@arm.com,
+	wangzhigang17@huawei.com
+Subject: Re: [PATCH v3 2/2] irqchip/gic-v5: Replace the dead linear IST ID cap with a build-time check
+In-Reply-To: <axptcp8LWUyysHLs@red-moon>
+References: <20261208130904.643-1-yuzenghui@huawei.com>
+	<20261208130904.643-3-yuzenghui@huawei.com>
+	<axk42VnJmO_C7KY4@red-moon>
+	<7a9e2b7a-9539-29be-7d51-41f0431b613f@huawei.com>
+	<axptcp8LWUyysHLs@red-moon>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 21/44] efi/runtime-wrappers: Permit architectures to
- override IRQ flags checks
-To: Ashok Raj <ashok.raj@oss.qualcomm.com>
-Cc: linux-arm-kernel@lists.infradead.org, catalin.marinas@arm.com,
- will@kernel.org, mark.rutland@arm.com, lpieralisi@kernel.org,
- ruanjinjie@huawei.com, liaochang1@huawei.com, maz@kernel.org, kas@kernel.org
-References: <20261130155506.118408-1-vladimir.murzin@arm.com>
- <20261130155506.118408-22-vladimir.murzin@arm.com>
- <axCPAZm1kxz0nuOj@hu-ashoraj-lv.qualcomm.com>
- <4ec0e6d9-41f5-4d52-83fa-a4fffde41227@arm.com>
- <axbxaMXmBveWEw7O@hu-ashoraj-lv.qualcomm.com>
-Content-Language: en-GB
-From: Vladimir Murzin <vladimir.murzin@arm.com>
-In-Reply-To: <axbxaMXmBveWEw7O@hu-ashoraj-lv.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_014925_086198_99C4E9F7 
-X-CRM114-Status: GOOD (  14.53  )
-X-Spam-Score: -4.4 (----)
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: lpieralisi@kernel.org, yuzenghui@huawei.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, tglx@kernel.org, radu@rendec.net, sascha.bischoff@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, wangzhigang17@huawei.com
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,55 +94,89 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/7/26 17:48, Ashok Raj wrote:
-> On Thu, Dec 03, 2026 at 02:00:35PM +0000, Vladimir Murzin wrote:
->> On 12/2/26 21:34, Ashok Raj wrote:
->>> On Mon, Nov 30, 2026 at 03:54:43PM +0000, Vladimir Murzin wrote:
->>>> diff --git a/drivers/firmware/efi/runtime-wrappers.c b/drivers/firmware/efi/runtime-wrappers.c
->>>> index 20d63d028922..4b633132f707 100644
->>>> --- a/drivers/firmware/efi/runtime-wrappers.c
->>>> +++ b/drivers/firmware/efi/runtime-wrappers.c
->>>> @@ -151,6 +151,28 @@ static bool efi_rts_abandoned;
->>>>  #define arch_efi_restore_flags(state_flags)	local_irq_restore(state_flags)
->>>>  #endif
->>>>  
->>>> +#ifndef arch_efi_check_flags
->>>> +#define arch_efi_check_flags(state_flags, caller) 							\
->>>> +do {													\
->>>> +	unsigned long cur_flags, mismatch;								\
->>>> +													\
->>>> +	cur_flags = efi_call_virt_save_flags();								\
->>>> +													\
->>>> +	mismatch = (flags ^ cur_flags) & ARCH_EFI_IRQ_FLAGS_MASK;					\
->>> Should the above use state_flags instead of flags?
->>>
->> Nice catch! Surely it works only because it used in context where
->> flags is defined, which also explains why build did not fail.
->>
-> The only useful thing in my review :-)
+On Thu, 10 Dec 2026 09:14:26 +0000,
+Lorenzo Pieralisi <lpieralisi@kernel.org> wrote:
 > 
-> Also you can take a 
+> On Thu, Dec 10, 2026 at 03:40:56PM +0800, Zenghui Yu wrote:
+> > Hi Lorenzo,
+> > 
+> > On 2026/12/9 19:17, Lorenzo Pieralisi wrote:
+> > > On Tue, Dec 08, 2026 at 09:09:04PM +0800, Zenghui Yu wrote:
+> > > > @@ -15,11 +14,22 @@
+> > > >  #include <linux/irqchip/arm-gic-v5.h>
+> > > >  
+> > > >  /*
+> > > > - * Hardcoded ID_BITS limit for systems supporting only a 1-level IST
+> > > > - * table. Systems supporting only a 1-level IST table aren't expected
+> > > > - * to require more than 2^12 LPIs. Tweak as required.
+> > > > + * On hardware that only supports a 1-level IST, gicv5_irs_init_ist() asks for
+> > > > + * at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID bits.
+> > > > + * LPI_ID_BITS_LINEAR is the hardcoded LPI_ID_BITS limit for such systems, which
+> > > > + * aren't expected to require more than 2^12 LPIs. MIN_LPI_ID_BITS is at most 14
+> > > 
+> > > You should not mentioned 2^12 because you are making the check generic on the
+> > > macro value right ?
+> > > 
+> > > > + * as per the architecture, so currently the table is at most 256KB (with
+> > > 
+> > > Remove "currently" and I think you should also remove "at most 256KB" because
+> > > that depends on the static defined value.
+> > > 
+> > > The current values belong to the commit log, the comment is there to stay
+> > > and should be clear independently.
+> > > 
+> > > Make it generic and explain the reasoning behind it, that's it.
+> > > 
+> > > > + * 16-byte ISTEs).
+> > > > + *
+> > > > + * On hardware with 2-level IST support, it uses a linear table only when the
+> > > 
+> > > s/it uses/the driver opts into/
+> > > 
+> > > > + * whole ID space fits in one L2 table. The table is then at most 64KB.
+> > > 
+> > > "which is smaller than the size required in the linear table worst case scenario
+> > > outline above".
+> > 
+> > Do you suggest something like:
+> > 
+> > /*
+> >  * On hardware that only supports a 1-level IST, gicv5_irs_init_ist() asks for
+> >  * at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID bits.
+> >  * LPI_ID_BITS_LINEAR is the default LPI_ID_BITS for such systems, which aren't
+> >  * expected to require too many LPIs. MIN_LPI_ID_BITS is at most 14 as per the
+> >  * architecture.
 > 
-> Reviewed-by: Ashok Raj <ashok.raj@oss.qualcomm.com> 
+> Replace:
 > 
-> for the entire series
+> "LPI_ID_BITS_LINEAR is the default LPI_ID_BITS for such systems, which aren't
+> expected to require too many LPIs."
 > 
-> I don't have anything else until I roll it into my new NMI for external
-> platform interrupts and recheck them. 
+> With:
 > 
-> Much thanks for keeping this alive and active!
-> 
-> 
+> "LPI_ID_BITS_LINEAR represents the default number of LPI bits for such systems
+> and it is set as a compile time constant that can be tweaked if needed."
 
-Thanks for your time!
+Absolutely NOT.
 
-Vladimir
+The moment you say this, you'll get an avalanche of AI-kiddies adding
+random config options for that purpose, or bump it up for no reason.
+This is a *reasonable* value, and that's all there is to say.
+
+I really wish we'd stop bickering about this sort of stuff and get
+this patch merged instead.
+
+Thanks,
+
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
 
