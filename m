@@ -2,62 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 199FF606A33E
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 18:20:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34806606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 18:23:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4sTpq2lG;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMskYqUm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jJG/i9PZ;
+	dkim=pass (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=SQTSQhxM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=iIylibi0B/n5IFi5SjgUavOE5S6axjJabzVgOSeL8k0=; b=4sTpq2lGuFrtSRo8WP+L6hoIJE
-	5KLueESQlGrWhDs/D86BnX1iZ9uHsTbcUAtsnM4AJ7GtyqvUpXgTL2CGjWfp0VwmIRhde5Dw3o5wK
-	QptX366HJHcVEA058Tgv0cuq70Wyh0fuxCNl3JzERq9SIT8XnMXJq2I/cgLtL090P3rA2UVUaI6zO
-	aS2bVUW+ZIqzjEDnOs/TkDJwYx6AZQz3EvsIPNZ/LAnOFEKVvB4+sN0zm4TdE36DhnRqxVi6SQYkb
-	+0Czh3zvwIn6KXUuu3mXb0zS2NshttiDZSQRXXo8j4i4xQNLuTXbXnex8dg/zE8/z0hFRx2QKKJJ5
-	AR15hg5w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:
+	From:Subject:Cc:Message-Id:Date:Content-Type:Content-Transfer-Encoding:
+	Mime-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=nt6lmE2uJ7AqMUeb0xkMwoYN3XBg4bLzanaE3muU24U=; b=jJG/i9PZgx28FS
+	cUusMZtvtN2adX3anNYKqZEWAiF7tqBlL3BUXdX05lrthCMfHUeIF94BLAnE5UO4krKyJ6d8N+kU5
+	0/NNmpMIG6eXHFWHwSzpPleZMTMcoKOPyBhl0IvA6VhcuAlRvyaLJ1maDi+VHp6CmCaaqwQbpHOnR
+	ubxkFL1wo8nYR+exyDrPSTd4F81L4GMACSdABT339tLlcPFkKNmv9ykPHC4LC3tnnoyaTd+/z4Acj
+	PP9OPnpXqYOcEQr5zWZ8ag1uZOguC96J/A5PnjtnNviuT1AeCYt6t+s4N5Xc964bYgrZoWPWVdaFb
+	VaGFT7hCnCPugL5GNG0Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbikL-0000000GHc6-2rhV;
-	Thu, 10 Dec 2026 18:20:01 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbinE-0000000GHsh-0p8o;
+	Thu, 10 Dec 2026 18:23:00 +0000
+Received: from out-139.mta0.migadu.com ([2001:41d0:1004:224b::8b] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbikK-0000000GHbo-2QNb
+	id 1xbin9-0000000GHqq-2IEn
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 18:20:00 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4391843073;
-	Thu, 10 Dec 2026 18:20:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53A5E1F0092B;
-	Thu, 10 Dec 2026 18:19:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796926800;
-	bh=iIylibi0B/n5IFi5SjgUavOE5S6axjJabzVgOSeL8k0=;
-	h=Date:From:To:Cc:Subject;
-	b=TMskYqUmnifrNHk5Dg0hOVu1VefKM4lQFmcVZvjkIydYKeMWohEVng//0gS68+qJj
-	 vROt8jkbDuhGC1KyuCdU/VVxDNzlFQ2kXkqw+dD5BCTuae4NRYipBscqYHGHA90NB3
-	 QSPFn28Uf4JGLkjKqypo7tKgphm64F7LWfqsLn5S5y5RMQaiQm4thKO0GWdxIC/vOJ
-	 OcrGvJBjnUvLXdrqexwaZm+1osEumsq7d47eXMJExIyI1UyUryH522UTEULdXLbtms
-	 LxbjZ+qCQJOefp/WQRs0orGpKtUhV/S/BxhEmhNX8BjfNRGuXYkTLAhV7+OgpA3GDq
-	 aPIvrzj5eAQkA==
-Date: Fri, 11 Dec 2026 02:19:55 +0800
-From: Chen-Yu Tsai <wens@kernel.org>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney@redhat.com>,
-	Jerome Brunet <jbrunet@baylibre.com>
-Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej@kernel.org>,
-	Samuel Holland <samuel@sholland.org>, linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org
-Subject: [GIT PULL] Allwinner clk changes for 7.5
-Message-ID: <axrtS-g701UJumBb@home.wens.tw>
+	Thu, 10 Dec 2026 18:22:58 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=Xnc/qzTv0FUIl1Rjj8fR7Cbwjekf7z9Zw6f6XhocXXY=;
+ c=simple/simple; d=cknow-tech.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796926971; v=1; x=1797531771;
+ b=SQTSQhxMpg1pmDrR6aLlYL6gjMh/cCSVXav4taRJDaHAykSD5ckoh0YVMCHeZASDuSGXhLOn
+ c7w27qq078w641El8K4Vxf81EoXUG76wf1xUZyFP5pvXfLDq4wX+9OKnJhP6FdLRd3n22rasnrU
+ A/iRm4I3SL1snw3HO3IaYnYQaA82wL/qiWhUO4Rhn9RqC1GdbT3UJYBU9rVxeF0VTACgvXJpEap
+ Ec5yHJ397k5hI3qaxMGEXN3jA7InsR4YhJqAycYobilF8dRCGA1osWJUywaZsph9PNi4Ej/ybds
+ ueJLW1wz0ckBnsDh2lMtZFOl2kqqlcY6XFZI2GX/sbmRg==
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id 9c5b81b1aad5b4a1;
+	Thu, 10 Dec 2026 18:22:51 +0000
+X-Mizu-Trace-ID: 9c5b81b1aad5b4a1
+X-Migadu-Flow: FLOW_OUT
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="c8awdPubEktpyf+r"
-Content-Disposition: inline
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 10 Dec 2026 19:22:46 +0100
+Message-Id: <DNH9G4DEJ9D5.1N15URF1YZ6XP@cknow-tech.com>
+Cc: "Lorenzo Pieralisi" <lpieralisi@kernel.org>,
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, "Manivannan
+ Sadhasivam" <mani@kernel.org>, "Rob Herring" <robh@kernel.org>, "Bjorn
+ Helgaas" <bhelgaas@google.com>, "Heiko Stuebner" <heiko@sntech.de>,
+ "Wilfred Mallawa" <wilfred.mallawa@wdc.com>, "Sebastian Reichel"
+ <sebastian.reichel@collabora.com>, "Shawn Lin" <shawn.lin@rock-chips.com>,
+ "James Le Cuirot" <chewi@gentoo.org>, <stable@vger.kernel.org>, "Manivannan
+ Sadhasivam" <manivannan.sadhasivam@oss.qualcomm.com>,
+ <linux-pci@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+ <linux-rockchip@lists.infradead.org>
+Subject: Re: [PATCH] PCI: dw-rockchip: Clear stale link down interrupt
+ before unmasking it
+From: "Diederik de Haas" <diederik@cknow-tech.com>
+To: "Niklas Cassel" <cassel@kernel.org>, "Bjorn Helgaas"
+ <helgaas@kernel.org>
+X-Mailer: aerc 0.22.1-1-g4d019fac5ade
+References: <20261123121217.1107902-2-cassel@kernel.org>
+ <20261209172221.GA1661827@bhelgaas> <axq-Bmjwd61Qsbfw@ryzen>
+In-Reply-To: <axq-Bmjwd61Qsbfw@ryzen>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_102256_132547_1D809291 
+X-CRM114-Status: GOOD (  12.06  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,142 +82,40 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Thu Dec 10, 2026 at 3:58 PM CET, Niklas Cassel wrote:
+> On Wed, Dec 09, 2026 at 11:22:21AM -0600, Bjorn Helgaas wrote:
+>> On Mon, Nov 23, 2026 at 01:12:17PM +0100, Niklas Cassel wrote:
+>
+> (snip)
+>
+>> Applied to pci/for-linus for v7.4, thank you!
+>>=20
+>> b376b3ff9cb0 appeared in v7.3-rc1 on August 30.  I guess there's not
+>> much testing of this platform.
+>
+> The problem was reported:
+> https://lore.kernel.org/linux-pci/08cc96c5171fc969b074371692e6d95d46eba60=
+b.camel@gentoo.org/
+>
+> on a Quartz64 Model B, which uses the RK3566 SoC with a PCIe 2.0 x1 PHY.
+>
+> This is different from e.g. the popular ROCK 5B board which uses the
+> RK3588 SoC with a PCIe 3.0 x4 PHY.
+>
+> For some reason, the problem was only seen on the Quartz64 Model B.
 
---c8awdPubEktpyf+r
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+FWIW, I have a NanoPi-R5S which uses a RK3568 SoC and I have not seen
+any problems with my NVMe drive. Could be related to RK3566 vs RK3568,
+but maybe it's also board related as the Q64-B's PCIe connector is placed,
+let's call it 'unusual' (any device would stick outside of the board).
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
-
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
-
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git tags/sunxi-clk-for-7.5
-
-for you to fetch changes up to b5bf2acdefc53631921a0877243bc2c9bf18143e:
-
-  clk: sunxi-ng: a523: export the main CCU OF module alias (2026-12-03 21:37:29 +0800)
-
-----------------------------------------------------------------
-Allwinner Clock Changes for 7.5
-
-The main addition this cycle is support for the Allwinner A733 main CCU
-and PRCM (R-CCU) clock and reset controllers, along with dual-pattern
-SDM support in the sunxi-ng library. The A733 DT bindings and header
-IDs are shared with the A733 DTS changes, if we do end up landing them
-this cycle.
-
-For Display Engine 3.3, the clock and reset definitions were fixed, and
-the plane-mapping registers are now exported via a regmap for the DRM
-driver rather than being preset by the clock driver.
-
-Several bugs across existing drivers and helpers were also fixed:
-- Avoid 32-bit overflow in N-K-M rate calculations on 32-bit ARM
-- A31: fix LCD CH0 and IEP clock mux bit widths
-- R40: select REGMAP_MMIO in Kconfig
-- H6: allow the S/PDIF clock to set the audio PLL rate, and keep both
-  parents enabled while switching the VP9 clock
-- H616: gate PLLs via their output enable bit instead of powering them
-  down, register CPU and GPU PLL notifiers before their mux notifiers,
-  fix the EMAC 25 MHz clock parent/divider, and allow S/PDIF to set the
-  audio PLL rate
-- A523: export OF module aliases for the main and MCU CCU drivers
-
-----------------------------------------------------------------
-Arun Iyengar (4):
-      clk: sunxi-ng: h616: Fix the EMAC 25 MHz clock parent and divider
-      clk: sunxi-ng: h616: Let the S/PDIF clock set the audio PLL rate
-      clk: sunxi-ng: h616: Gate the PLLs with their output enable bit
-      clk: sunxi-ng: h616: Register GPU PLL notifier before mux notifier
-
-Chen-Yu Tsai (1):
-      Merge branch 'sunxi/shared-dt-ids-for-7.5' into sunxi/clk-for-7.5
-
-Herman verschooten (1):
-      clk: sunxi-ng: sun6i-a31: Fix LCD CH0 and IEP clock mux widths
-
-Ilya Titov (1):
-      clk: sunxi-ng: h616: register CPU PLL notifier before mux notifier
-
-Jernej Skrabec (4):
-      clk: sunxi-ng: h6: Let the SPDIF clock set the audio PLL rate
-      clk: sunxi-ng: h6: Keep both parents running while switching VP9 clock
-      clk: sunxi-ng: de2: Fix Display Engine 3.3 definitions
-      clk: sunxi-ng: de2: Export register regmap for DE33
-
-Junhui Liu (8):
-      dt-bindings: clk: sun60i-a733-ccu: Add Allwinner A733 support
-      clk: sunxi-ng: sdm: Add dual patterns support
-      clk: sunxi-ng: a733: Add PRCM CCU
-      clk: sunxi-ng: a733: Add PLL clocks support
-      clk: sunxi-ng: a733: Add bus clocks support
-      clk: sunxi-ng: a733: Add mod clocks support
-      clk: sunxi-ng: a733: Add bus clock gates
-      clk: sunxi-ng: a733: Add reset lines
-
-Pengpeng Hou (3):
-      clk: sunxi-ng: r40: select REGMAP_MMIO
-      clk: sunxi-ng: a523: export the MCU CCU OF module alias
-      clk: sunxi-ng: a523: export the main CCU OF module alias
-
-Romain TISSERAND (1):
-      clk: sunxi-ng: nkm: avoid 32-bit overflow in rate calculations
-
- .../bindings/clock/allwinner,sun60i-a733-ccu.yaml  |  107 +
- drivers/clk/sunxi-ng/Kconfig                       |   12 +
- drivers/clk/sunxi-ng/Makefile                      |    4 +
- drivers/clk/sunxi-ng/ccu-sun50i-h6.c               |    9 +-
- drivers/clk/sunxi-ng/ccu-sun50i-h616.c             |   59 +-
- drivers/clk/sunxi-ng/ccu-sun55i-a523-mcu.c         |    1 +
- drivers/clk/sunxi-ng/ccu-sun55i-a523.c             |    1 +
- drivers/clk/sunxi-ng/ccu-sun60i-a733-r.c           |  277 +++
- drivers/clk/sunxi-ng/ccu-sun60i-a733.c             | 2402 ++++++++++++++++++++
- drivers/clk/sunxi-ng/ccu-sun6i-a31.c               |   12 +-
- drivers/clk/sunxi-ng/ccu-sun8i-de2.c               |   82 +-
- drivers/clk/sunxi-ng/ccu_nkm.c                     |   30 +-
- drivers/clk/sunxi-ng/ccu_sdm.c                     |   52 +-
- drivers/clk/sunxi-ng/ccu_sdm.h                     |   29 +-
- .../dt-bindings/clock/allwinner,sun60i-a733-ccu.h  |  291 +++
- .../clock/allwinner,sun60i-a733-r-ccu.h            |   38 +
- .../dt-bindings/reset/allwinner,sun60i-a733-ccu.h  |  129 ++
- .../reset/allwinner,sun60i-a733-r-ccu.h            |   23 +
- 18 files changed, 3492 insertions(+), 66 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/clock/allwinner,sun60i-a733-ccu.yaml
- create mode 100644 drivers/clk/sunxi-ng/ccu-sun60i-a733-r.c
- create mode 100644 drivers/clk/sunxi-ng/ccu-sun60i-a733.c
- create mode 100644 include/dt-bindings/clock/allwinner,sun60i-a733-ccu.h
- create mode 100644 include/dt-bindings/clock/allwinner,sun60i-a733-r-ccu.h
- create mode 100644 include/dt-bindings/reset/allwinner,sun60i-a733-ccu.h
- create mode 100644 include/dt-bindings/reset/allwinner,sun60i-a733-r-ccu.h
-
---c8awdPubEktpyf+r
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEE2nN1m/hhnkhOWjtHOJpUIZwPJDAFAmsa7UkACgkQOJpUIZwP
-JDAnrw//RoW+Vc2rHgjx+cS+SbxN6GGrq7gHuuOHHbxACAYA5J+3Mxa4uWb1FEY+
-necCCrRPMiPEBzeqPEufRDdbBw3AbM2fjpxq9AeVkb05eS2rMYcOwyy1fuBefy69
-LoLrcH7RWjDGqH+cfbqHZCp9PNl4RyA5Hf+mkd/sNebGTf8Ly6gwnZaTh9DmH1j3
-KsIBHvwR/j6JJ4GwbqnA8/PfMzb/DEF11je2+lY++oZQwGnmJRV0Bd1MmVUwx/Ap
-VP9QZ8LphTSFYcwC7n0a1483LXYnKNZ3i5zr5KeO89C4K7Cu6wPbGhZouGaYqE8h
-0x4+pLJl9KJP6mz6mDeA//zmSNLEvrba7LIP6rs9Uq93EtGtr3FMI95yU6DVuEzz
-+4k2JdFLRytw8pTB4s3SdL+v45aFpHZw0sdNrPkYwPRxSwELfkw8L7azYuIwDjKy
-Y/2ApZqXXvi88pg0/51FS0+dXSEOnYL5/ciOsiHjp9qSksw/qeUSGogGCgSTdgR3
-qxI7klhr6y7TVPjQRgeb3BdDujKXH/iIYksEwekICqOvnNpHhTbkZRWnxkDCRDB+
-c0Zh1YYGZBz4V2DfuILV+85OabfjRXLSxu/MdWs/ltwtCV0gsvf2siee83nELm6n
-JYFWVQPOwFX7VNHh/7G/XlsmKWmCNMmaELfhLALSIdMNrBoIOMA=
-=G5Vt
------END PGP SIGNATURE-----
-
---c8awdPubEktpyf+r--
+Cheers,
+  Diederik
 
