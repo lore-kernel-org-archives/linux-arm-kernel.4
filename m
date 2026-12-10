@@ -2,55 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51794606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 09:22:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E93BC606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 09:22:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=r2R40XQF;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FMHi7fl6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j0zudjmm;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=M2CqhtLe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Monf5L+3lCDSic7l0Jn3t9W4gPv/KeBK7xkmLhusGXU=; b=r2R40XQFgECvia
-	NYGXpeJYUMal1HtqtywGBaKW5oqNeEIcaINJ6Uzuz7s7bQbseGsIdyEt6zvt3mPSb6TfjatmUrhwG
-	JK7W22JRQWodNmVYBcqyi9K1hB7i/yTCNG4jKlwwXDauxfMAbQK1OMsb+16FCQ4851cWEFRbTcrHu
-	bx/ozHsFmwh0ok0SAp69J08zKHRImRJwWmWA8EApY3qLYHIHOWBSqgu1xKm+VU84rvCfJ8ABJFTq4
-	AwSkyIZShsej59QP3KzZlqcJUVqpRODUBa5nusMFWFQVsaRL139KTVEKqw1M7DFlU24KtoZrdtcW5
-	NKx9573mHAvI7ywAwtVg==;
+	List-Owner; bh=eRv4kxXfCmBQPehzpeJlxGDEoXQlDXEVI+g417meRxQ=; b=j0zudjmmO0hNTy
+	jCXI8cH4CtJC9LRzWxsOYc0KP68e011YbWwelVtmKncA5AN0rM7c/Ujc9+6nOmDrAFNp9rOjQzyyh
+	uuH/0+pxEJ0xcVrryFlNipf0fYwgil9RYsnr15MqKIeVVv8Cajtx+fRYMf6B6nUAEMTa5f/pLni+9
+	mhMGQ6OjmMUB6BfanvzDU/hj9u4QjOj6b8szxImn38Sb7nqKlAYD2OaHnZo7HuDoUNZhWQeG+WxYY
+	km9nA/sCNSOOirynWGjSxTdfDZ+nh8OYOQgwudHAd0thWmvDAntoj2aTFwTici5INtAaRnUAW70YE
+	gVU2vPmP6+qozYXKM2JQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbaLp-0000000EIm0-2i59;
-	Thu, 10 Dec 2026 09:22:09 +0000
+	id 1xbaLo-0000000EIki-3Oz2;
+	Thu, 10 Dec 2026 09:22:08 +0000
 Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbaLk-0000000EIhX-08DZ
+	id 1xbaLe-0000000EIe0-22v6
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 09:22:06 +0000
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA71f6J3135497;
-	Thu, 10 Dec 2026 09:21:57 GMT
+	Thu, 10 Dec 2026 09:22:00 +0000
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA98F0D008505;
+	Thu, 10 Dec 2026 09:21:51 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=Monf5L+3lCD
-	Sic7l0Jn3t9W4gPv/KeBK7xkmLhusGXU=; b=FMHi7fl6gFMd1F+U07pX/G203xI
-	4Ao5vXvlbmN4ol1dwtjUSvjfPgx1zewZBwn09HewJY9DtdY/HzrGiSQs4Iff6zil
-	ArDOpDtGLxlzGuO1nzzje3k3RBdkxBs3oq6WXwYrMh7ERyDHu/oqiElXMu42d9rR
-	3HdhYVshSfxoLwURARG+ohMYbZHLHTBSJ5P0scma3Mgx2w10Ud3NhECmIS3LPWiP
-	roF4K3N1Ao/ZRMLId7S4jqTYa4rixPJdzRFJlBtS8Osvnexv0x2NiDvjyrkMcLq3
-	wmsaldu5nAbcjVhLxGLFLgFp+1YJ/pdJgFokLcas58L+jFbTb1SNwmeC4rA==
+	:mime-version:references:subject:to; s=qcppdkim1; bh=eRv4kxXfCmB
+	QPehzpeJlxGDEoXQlDXEVI+g417meRxQ=; b=M2CqhtLeeTtoupeNrqmYD2QaEZ2
+	vqbSngtqYX16UhfskBZMEZKjf97bqJJYspF2Yn0G1rtqBVnUCHXNcsHVADuCd3Yo
+	V64ESpJ+OsGfjzEV27JLxcrQcFvQeHktg8afns0YDHj2hfIat1IYfcArBUi+2Dvo
+	ucWWMsbV8DbXEXjNoR9z3wSpQyTnkkws8tT8ZKLNbnMpz2N35T3XkBchmP1Sy8/V
+	ocEpI+6Hq5g5/SWh+M6XYCXoFtRRthjqp0ZIFwqw1+SJbbIrJm2Z2qZcqz86F9oW
+	x2WEItIMC5te1vKv6EGy2LLZiHwGvUaXLiiLS4/iC9JuuSsJGlI9Q6dBdlQ==
 Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfb523egy-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfcg02uy2-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 09:21:56 +0000 (GMT)
+	Thu, 10 Dec 2026 09:21:50 +0000 (GMT)
 Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
-	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA9LrTP2318588;
-	Thu, 10 Dec 2026 09:21:54 GMT
+	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA9Lm8X2318526;
+	Thu, 10 Dec 2026 09:21:48 GMT
 Received: from ap-cloud-sh02-lnx.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
-	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BA9LUMZ2317983
+	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BA9LUMU2317983
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 09:21:54 +0000 (GMT)
+	Thu, 10 Dec 2026 09:21:47 +0000 (GMT)
 From: Songwei Chai <songwei.chai@oss.qualcomm.com>
 To: andersson@kernel.org, alexander.shishkin@linux.intel.com,
         mike.leach@linaro.org, konrad.dybcio@oss.qualcomm.com,
@@ -61,9 +61,9 @@ Cc: Songwei Chai <songwei.chai@oss.qualcomm.com>, linux-kernel@vger.kernel.org,
         coresight@lists.linaro.org, devicetree@vger.kernel.org,
         gregkh@linuxfoundation.org, songchai@qti.qualcomm.com,
         Jie Gan <jie.gan@oss.qualcomm.com>
-Subject: [PATCH v20 8/8] qcom-tgu: Add reset node to initialize
-Date: Thu, 10 Dec 2026 17:21:22 +0800
-Message-Id: <20261210092122.288828-9-songwei.chai@oss.qualcomm.com>
+Subject: [PATCH v20 3/8] qcom-tgu: Add TGU driver
+Date: Thu, 10 Dec 2026 17:21:17 +0800
+Message-Id: <20261210092122.288828-4-songwei.chai@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210092122.288828-1-songwei.chai@oss.qualcomm.com>
 References: <20261210092122.288828-1-songwei.chai@oss.qualcomm.com>
@@ -73,36 +73,36 @@ Content-Transfer-Encoding: 8bit
 X-Proofpoint-Reinject: loops=2 maxloops=12
 X-QCInternal: smtphost
 X-QCInternal: smtphost
-X-Proofpoint-GUID: zNskUwqrEemthN1GgEHsvOPFpKkk3wAw
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzNyBTYWx0ZWRfX9W3evT321YnE
- dTJdW+DU/6oQ/1O0oejoSFUg5baEJWl6FeUSo9PEz7+odpmr6BzIQnpQYIorSP/XwnSMzFBIMYP
- QOYqS/28m0ag/de/8KIMNE/8vlbS69nSFFxuEC42+bkJhPJk5rq0/LRR4REs565+YIRM8wWVvRW
- MSxQk4z+sQfYiYWQoOHfiBOzXiReylGLUsMsWnRAyb2bfdgQnWPWq8BJHDVipZeFREZzVU4GOy3
- 2pqypBa38363ez2yYqZAhPqZ+Wg+NvW+zf1unkpi6cgisAiRk99J3h/0BMy0x0l/OEvo3wjfLfP
- 2TV6u+nVlV75+/z3dzOCBPBhacC3drJ+MXrU0Tb/fZDTKMghRdrYkrrH+WxR9Su1az3nQ9F+vcS
- goFrCP4c2qp7b7LdpgUnX5xDky8lhs+IcUkIwawnBRGkti/kAnZaKEGuduJa+IwteJC4Bj30SGO
- lBfRsN5HF+5TMLR0glQ==
-X-Proofpoint-ORIG-GUID: zNskUwqrEemthN1GgEHsvOPFpKkk3wAw
-X-Authority-Analysis: v=2.4 cv=GZSCDgXL c=1 sm=1 tr=0 ts=6b1a6f34 cx=c_pps
+X-Proofpoint-GUID: v6pn1ULVjYaCCWs0PhOXjtaAXGIgDEzO
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzNyBTYWx0ZWRfXztkN+NJio9KD
+ y+KRyotykDffb2l1Pn0hKoBOZl1u1gAH2G6rPMXgTdoXqKSLHP3zTMT6kMlszxsl1YtPzrQA79f
+ 04nMCNybnGcpgW+4kz2gttcqABBuDUim6NDnvCawybklRuSFULTMSZ0RmBa5eWuyVNSRAK0gvZT
+ JGFexYaRmg4TTKcQBpamylWd7uG54wXl67GGGzB3inRGM+555tr3WRRwMPJJlW6oRWdmBmBlykr
+ xz7i2nY10qFcx07353wspi2eek19Oo1J/7tr5cid/8LQX33IcGhZP32VJvGz4WlxziqzqvHGK5c
+ q7hxDC46vd0hO3kgjivIFxDiIcrqWVkdz6jrTlSBNO75Sgk8XKznaMoQfl8y/GchQCgdeipoXCO
+ 9XlG3bTQoeCoElhrg8/0aLLApFLlWVGr9XivzL5sJ0YHgZI9xrbRKDbGJQGbZlYTKqhRYWToZf3
+ 103IOtHtcWDtdsACfKg==
+X-Proofpoint-ORIG-GUID: v6pn1ULVjYaCCWs0PhOXjtaAXGIgDEzO
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzNyBTYWx0ZWRfX6JfWU2NQbLe7
+ oiSuWDUGL5xYUC4wYImQ6N9/14gkBAE/LF0A2ijfpQkD7iPg2ihxXTfKFFRbKeR2ncTLRrPdid/
+ EJH7PEP6CATZWQvobAhUMd1v0TEhrQg=
+X-Authority-Analysis: v=2.4 cv=FoiQbGrq c=1 sm=1 tr=0 ts=6b1a6f2e cx=c_pps
  a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8 a=7CQSdrXTAAAA:8
- a=K2jv8NKj8xn8pmVGqs4A:9 a=a-qgeE7W1pNrGK8U0ZQC:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzNyBTYWx0ZWRfXydjhyhBaAxgl
- b07vEfrIOQ2Rd5DU4QaNze/f7rvFDC4NUZrO90gDT0ZH/3TVe/nW/dsdOYP2ENPw06QwTy5cQiE
- 9BbcmNpj99E32K3b0V9k7LsZZZm3i30=
+ a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8 a=7CQSdrXTAAAA:8 a=VwQbUJbxAAAA:8
+ a=Rd-eziGjFw8r9s-5bI8A:9 a=a-qgeE7W1pNrGK8U0ZQC:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 malwarescore=0 spamscore=0
- clxscore=1015 priorityscore=1501 impostorscore=0 lowpriorityscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ spamscore=0 phishscore=0 clxscore=1015 impostorscore=0 adultscore=0
+ malwarescore=0 bulkscore=0 suspectscore=0 priorityscore=1501
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612100037
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_012204_256833_C2422A40 
-X-CRM114-Status: GOOD (  22.83  )
+X-CRM114-CacheID: sfid-20261210_012158_732402_5BF20E3E 
+X-CRM114-Status: GOOD (  31.20  )
 X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -114,158 +114,370 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-22.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add reset node to initialize the value of
-priority/condition_decode/condition_select/timer/counter nodes.
+Add driver to support device TGU (Trigger Generation Unit).
+TGU is a Data Engine which can be utilized to sense a plurality of
+signals and create a trigger into the CTI or generate interrupts to
+processors. Add probe/enable/disable functions for tgu.
 
+Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Reviewed-by: Jie Gan <jie.gan@oss.qualcomm.com>
 Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 Signed-off-by: Songwei Chai <songwei.chai@oss.qualcomm.com>
 ---
- .../ABI/testing/sysfs-bus-amba-devices-tgu    |  7 ++
- drivers/hwtracing/qcom/tgu.c                  | 85 +++++++++++++++++++
- drivers/hwtracing/qcom/tgu.h                  |  2 +-
- 3 files changed, 93 insertions(+), 1 deletion(-)
+ .../ABI/testing/sysfs-bus-amba-devices-tgu    |   9 +
+ MAINTAINERS                                   |  11 +
+ drivers/Makefile                              |   1 +
+ drivers/hwtracing/Kconfig                     |   2 +
+ drivers/hwtracing/qcom/Kconfig                |  20 ++
+ drivers/hwtracing/qcom/Makefile               |   3 +
+ drivers/hwtracing/qcom/tgu.c                  | 193 ++++++++++++++++++
+ drivers/hwtracing/qcom/tgu.h                  |  31 +++
+ 8 files changed, 270 insertions(+)
+ create mode 100644 Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+ create mode 100644 drivers/hwtracing/qcom/Kconfig
+ create mode 100644 drivers/hwtracing/qcom/Makefile
+ create mode 100644 drivers/hwtracing/qcom/tgu.c
+ create mode 100644 drivers/hwtracing/qcom/tgu.h
 
 diff --git a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
-index 6dca6563ad35..1abc44d3c11e 100644
---- a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+new file mode 100644
+index 000000000000..0b4450b3fced
+--- /dev/null
 +++ b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
-@@ -51,3 +51,10 @@ KernelVersion:	7.5
- Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
- Description:
- 		(RW) Set/Get the counter value with specific step for TGU.
-+
-+What:		/sys/bus/amba/devices/<tgu-name>/reset
+@@ -0,0 +1,9 @@
++What:		/sys/bus/amba/devices/<tgu-name>/enable
 +Date:		December 2026
 +KernelVersion:	7.5
 +Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
 +Description:
-+		(Write) Write 1 to reset the dataset for TGU.
++		(RW) Set/Get the enable/disable status of TGU
++		Accepts only one of the 2 values -  0 or 1.
++		0 : disable TGU.
++		1 : enable TGU.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index d738990161bd..d7598cdb09f9 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -23270,6 +23270,17 @@ S:	Maintained
+ F:	Documentation/tee/qtee.rst
+ F:	drivers/tee/qcomtee/
+ 
++QUALCOMM HARDWARE TRACING DRIVER
++M:	Songwei Chai <songwei.chai@oss.qualcomm.com>
++M:	Jie Gan <jie.gan@oss.qualcomm.com>
++M:	Suzuki K Poulose <suzuki.poulose@arm.com>
++L:	linux-arm-msm@vger.kernel.org
++S:	Maintained
++T:	git git://git.kernel.org/pub/scm/linux/kernel/git/coresight/linux.git
++F:	Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
++F:	Documentation/devicetree/bindings/arm/qcom,tgu.yaml
++F:	drivers/hwtracing/qcom/
++
+ QUALCOMM TRUST ZONE MEMORY ALLOCATOR
+ M:	Bartosz Golaszewski <brgl@kernel.org>
+ L:	linux-arm-msm@vger.kernel.org
+diff --git a/drivers/Makefile b/drivers/Makefile
+index 0841ea851847..f37edcf34e0d 100644
+--- a/drivers/Makefile
++++ b/drivers/Makefile
+@@ -176,6 +176,7 @@ obj-$(CONFIG_RAS)		+= ras/
+ obj-$(CONFIG_USB4)		+= thunderbolt/
+ obj-$(CONFIG_CORESIGHT)		+= hwtracing/coresight/
+ obj-y				+= hwtracing/intel_th/
++obj-$(CONFIG_QCOM_TGU)		+= hwtracing/qcom/
+ obj-$(CONFIG_STM)		+= hwtracing/stm/
+ obj-$(CONFIG_HISI_PTT)		+= hwtracing/ptt/
+ obj-y				+= android/
+diff --git a/drivers/hwtracing/Kconfig b/drivers/hwtracing/Kconfig
+index 911ee977103c..8a640218eed8 100644
+--- a/drivers/hwtracing/Kconfig
++++ b/drivers/hwtracing/Kconfig
+@@ -7,4 +7,6 @@ source "drivers/hwtracing/intel_th/Kconfig"
+ 
+ source "drivers/hwtracing/ptt/Kconfig"
+ 
++source "drivers/hwtracing/qcom/Kconfig"
++
+ endmenu
+diff --git a/drivers/hwtracing/qcom/Kconfig b/drivers/hwtracing/qcom/Kconfig
+new file mode 100644
+index 000000000000..5c94c75ffa39
+--- /dev/null
++++ b/drivers/hwtracing/qcom/Kconfig
+@@ -0,0 +1,20 @@
++# SPDX-License-Identifier: GPL-2.0-only
++#
++# QCOM specific hwtracing drivers
++#
++menu "Qualcomm specific hwtracing drivers"
++
++config QCOM_TGU
++	tristate "QCOM Trigger Generation Unit driver"
++	depends on ARCH_QCOM || COMPILE_TEST
++	depends on ARM_AMBA
++	help
++	  This driver provides support for Trigger Generation Unit that is
++	  used to detect patterns or sequences on a given set of signals.
++	  TGU is used to monitor a particular bus within a given region to
++	  detect illegal transaction sequences or slave responses. It is also
++	  used to monitor a data stream to detect protocol violations and to
++	  provide a trigger point for centering data around a specific event
++	  within the trace data buffer.
++
++endmenu
+diff --git a/drivers/hwtracing/qcom/Makefile b/drivers/hwtracing/qcom/Makefile
+new file mode 100644
+index 000000000000..5a0a868c1ea0
+--- /dev/null
++++ b/drivers/hwtracing/qcom/Makefile
+@@ -0,0 +1,3 @@
++# SPDX-License-Identifier: GPL-2.0
++
++obj-$(CONFIG_QCOM_TGU) += tgu.o
 diff --git a/drivers/hwtracing/qcom/tgu.c b/drivers/hwtracing/qcom/tgu.c
-index 6ec8373762bf..3db7c900cddd 100644
---- a/drivers/hwtracing/qcom/tgu.c
+new file mode 100644
+index 000000000000..faa2658cdedb
+--- /dev/null
 +++ b/drivers/hwtracing/qcom/tgu.c
-@@ -241,6 +241,18 @@ static ssize_t tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
- 	int step, priority, reg, timer, counter, index = 0;
- 
- 	CS_UNLOCK(drvdata->base);
-+
-+	/*
-+	 * Quiesce the detection engine before mutating any comparison input.
-+	 * This function is also reached from reset_store() while the TGU is
-+	 * already running (TGU_CONTROL == 1); rewriting the priority/condition/
-+	 * timer/counter registers register-by-register on a live engine could
-+	 * feed a transient, half-updated match into CTI/interrupt consumers.
-+	 * Programming with CONTROL == 0 and only re-enabling at the end keeps the
-+	 * program-then-enable ordering for every caller.
-+	 */
-+	writel(0, drvdata->base + TGU_CONTROL);
-+
- 	for (step = 0; step < drvdata->num_step; step++) {
- 		for (priority = 0; priority < TGU_MAX_PRIORITY; priority++) {
- 			for (reg = 0; reg < drvdata->num_prio_regs; reg++) {
-@@ -460,8 +472,81 @@ static ssize_t tgu_enable_store(struct device *dev,
- }
- static DEVICE_ATTR(enable, 0644, tgu_enable_show, tgu_enable_store);
- 
+@@ -0,0 +1,193 @@
++// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * Element counts for drvdata's shadow tables, shared so the reset path
-+ * below can't drift from how each array is actually sized/indexed.
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 + */
-+#define TGU_PRIORITY_COUNT(drvdata) \
-+	(TGU_MAX_PRIORITY * (drvdata)->num_step * (drvdata)->num_prio_regs)
-+#define TGU_CONDITION_DECODE_COUNT(drvdata) \
-+	((drvdata)->num_step * (drvdata)->num_condition_decode)
-+#define TGU_CONDITION_SELECT_COUNT(drvdata) \
-+	((drvdata)->num_step * (drvdata)->num_condition_select)
-+#define TGU_TIMER_COUNT(drvdata) \
-+	((drvdata)->num_step * (drvdata)->num_timer)
-+#define TGU_COUNTER_COUNT(drvdata) \
-+	((drvdata)->num_step * (drvdata)->num_counter)
 +
-+static ssize_t reset_store(struct device *dev,
-+			    struct device_attribute *attr, const char *buf,
-+			    size_t size)
++#include <linux/amba/bus.h>
++#include <linux/coresight.h>
++#include <linux/device.h>
++#include <linux/err.h>
++#include <linux/io.h>
++#include <linux/kernel.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/of.h>
++#include <linux/pm_runtime.h>
++
++#include "tgu.h"
++
++static void tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
++{
++	CS_UNLOCK(drvdata->base);
++	/* Enable TGU to program the triggers */
++	writel(1, drvdata->base + TGU_CONTROL);
++	CS_LOCK(drvdata->base);
++}
++
++static void tgu_enable(struct tgu_drvdata *drvdata)
++{
++	tgu_write_all_hw_regs(drvdata);
++	drvdata->enabled = true;
++}
++
++static void tgu_disable(struct tgu_drvdata *drvdata)
++{
++	CS_UNLOCK(drvdata->base);
++	writel(0, drvdata->base + TGU_CONTROL);
++	CS_LOCK(drvdata->base);
++
++	drvdata->enabled = false;
++}
++
++static ssize_t tgu_enable_show(struct device *dev,
++			       struct device_attribute *attr, char *buf)
 +{
 +	struct tgu_drvdata *drvdata = dev_get_drvdata(dev);
-+	unsigned long value;
-+	int idx, ret;
++	bool enabled;
 +
-+	if (kstrtoul(buf, 0, &value) || value != 1)
++	scoped_guard(mutex, &drvdata->lock)
++		enabled = drvdata->enabled;
++
++	return sysfs_emit(buf, "%d\n", enabled);
++}
++
++/* tgu_enable_store - Enable or disable the Trigger Generation Unit (TGU). */
++static ssize_t tgu_enable_store(struct device *dev,
++				struct device_attribute *attr,
++				const char *buf,
++				size_t size)
++{
++	struct tgu_drvdata *drvdata = dev_get_drvdata(dev);
++	unsigned long val;
++	int ret;
++
++	ret = kstrtoul(buf, 0, &val);
++	if (ret || val > 1)
 +		return -EINVAL;
 +
 +	/*
-+	 * Hold the mutex across the whole sequence so it cannot race with
-+	 * enable_tgu_store()/tgu_dataset_store(): the enabled check and the
-+	 * hardware access stay consistent. No PM reference is taken or dropped
-+	 * here - the shadow tables are plain memory, and the hardware is only
-+	 * touched when the device is already resumed via the enable reference.
++	 * Hold the mutex across the whole check-and-act sequence: the check of
++	 * drvdata->enabled, the PM runtime reference counting and the state
++	 * update must be atomic, otherwise concurrent writers could each
++	 * imbalance the PM runtime usage counter.
 +	 */
 +	guard(mutex)(&drvdata->lock);
 +
-+	memset(drvdata->priority, 0,
-+	       TGU_PRIORITY_COUNT(drvdata) * sizeof(*drvdata->priority));
++	if (val) {
++		if (drvdata->enabled)
++			return -EBUSY;
 +
-+	/*
-+	 * Every decode register is about to be overwritten with the neutral
-+	 * 'NOT' value below, so there is nothing for a prior memset to zero;
-+	 * calculate_array_location()'s step/reg indices for TGU_CONDITION_DECODE
-+	 * densely cover the whole 0..TGU_CONDITION_DECODE_COUNT(drvdata)-1 range
-+	 * with no gaps, so a flat loop over that range reaches every decode
-+	 * register.
-+	 */
-+	for (idx = 0; idx < TGU_CONDITION_DECODE_COUNT(drvdata); idx++)
-+		drvdata->condition_decode[idx] = TGU_CONDITION_DECODE_NOT;
-+
-+	memset(drvdata->condition_select, 0,
-+	       TGU_CONDITION_SELECT_COUNT(drvdata) *
-+		       sizeof(*drvdata->condition_select));
-+
-+	memset(drvdata->timer, 0,
-+	       TGU_TIMER_COUNT(drvdata) * sizeof(*drvdata->timer));
-+
-+	memset(drvdata->counter, 0,
-+	       TGU_COUNTER_COUNT(drvdata) * sizeof(*drvdata->counter));
-+
-+	/* If the TGU is running, apply the cleared configuration immediately. */
-+	if (drvdata->enabled) {
-+		ret = tgu_write_all_hw_regs(drvdata);
++		ret = pm_runtime_resume_and_get(dev);
 +		if (ret)
 +			return ret;
-+	}
 +
-+	dev_dbg(dev, "Qualcomm-TGU reset complete\n");
++		tgu_enable(drvdata);
++	} else {
++		if (!drvdata->enabled)
++			return -EINVAL;
++
++		tgu_disable(drvdata);
++		pm_runtime_put(dev);
++	}
 +
 +	return size;
 +}
-+static DEVICE_ATTR_WO(reset);
++static DEVICE_ATTR(enable, 0644, tgu_enable_show, tgu_enable_store);
 +
- static struct attribute *tgu_common_attrs[] = {
- 	&dev_attr_enable.attr,
-+	&dev_attr_reset.attr,
- 	NULL,
- };
- 
++static struct attribute *tgu_common_attrs[] = {
++	&dev_attr_enable.attr,
++	NULL,
++};
++
++static const struct attribute_group tgu_common_grp = {
++	.attrs = tgu_common_attrs,
++};
++
++static const struct attribute_group *tgu_attr_groups[] = {
++	&tgu_common_grp,
++	NULL,
++};
++
++static int tgu_probe(struct amba_device *adev, const struct amba_id *id)
++{
++	struct device *dev = &adev->dev;
++	struct tgu_drvdata *drvdata;
++	int ret;
++
++	drvdata = devm_kzalloc(dev, sizeof(*drvdata), GFP_KERNEL);
++	if (!drvdata)
++		return -ENOMEM;
++
++	drvdata->dev = &adev->dev;
++	dev_set_drvdata(dev, drvdata);
++
++	drvdata->base = devm_ioremap_resource(dev, &adev->res);
++	if (IS_ERR(drvdata->base))
++		return PTR_ERR(drvdata->base);
++
++	ret = devm_mutex_init(dev, &drvdata->lock);
++	if (ret)
++		return ret;
++
++	drvdata->enabled = false;
++
++	ret = sysfs_create_groups(&dev->kobj, tgu_attr_groups);
++	if (ret) {
++		dev_err(dev, "failed to create sysfs groups: %d\n", ret);
++		return ret;
++	}
++
++	pm_runtime_put(&adev->dev);
++
++	return 0;
++}
++
++static void tgu_remove(struct amba_device *adev)
++{
++	struct device *dev = &adev->dev;
++	struct tgu_drvdata *drvdata = dev_get_drvdata(dev);
++
++	sysfs_remove_groups(&dev->kobj, tgu_attr_groups);
++
++	/*
++	 * If the device is still enabled through sysfs, disable the hardware
++	 * and drop the PM runtime reference taken in tgu_enable_store() so the
++	 * usage counter stays balanced. Use the synchronous put: the driver core
++	 * disables runtime PM right after ->remove() returns, and the barrier in
++	 * pm_runtime_disable() would cancel a still-queued async idle/suspend,
++	 * leaving the runtime-PM state inconsistent.
++	 */
++	scoped_guard(mutex, &drvdata->lock) {
++		if (drvdata->enabled) {
++			tgu_disable(drvdata);
++			pm_runtime_put_sync(dev);
++		}
++	}
++}
++
++static const struct amba_id tgu_ids[] = {
++	{
++		.id = 0x000f0e00,
++		.mask = 0x00ffffff,
++	},
++	{ 0, 0, NULL },
++};
++
++MODULE_DEVICE_TABLE(amba, tgu_ids);
++
++static struct amba_driver tgu_driver = {
++	.drv = {
++		.name = "qcom-tgu",
++		.suppress_bind_attrs = true,
++	},
++	.probe = tgu_probe,
++	.remove = tgu_remove,
++	.id_table = tgu_ids,
++};
++
++module_amba_driver(tgu_driver);
++
++MODULE_AUTHOR("Songwei Chai <songwei.chai@oss.qualcomm.com>");
++MODULE_AUTHOR("Jinlong Mao <jinlong.mao@oss.qualcomm.com>");
++MODULE_DESCRIPTION("Qualcomm Trigger Generation Unit driver");
++MODULE_LICENSE("GPL");
 diff --git a/drivers/hwtracing/qcom/tgu.h b/drivers/hwtracing/qcom/tgu.h
-index b5bf9a301a6a..3a0f2ac342f6 100644
---- a/drivers/hwtracing/qcom/tgu.h
+new file mode 100644
+index 000000000000..c6426b4e3617
+--- /dev/null
 +++ b/drivers/hwtracing/qcom/tgu.h
-@@ -151,7 +151,7 @@ enum operation_index {
-  * Neutral ('NOT') value for the condition decode registers. This is the
-  * driver's default so that, before userspace programs a real decode, an
-  * enabled step does not spuriously match. Used both when seeding the shadow
-- * table at probe and when clearing it via reset_tgu.
-+ * table at probe and when clearing it via reset.
-  */
- #define TGU_CONDITION_DECODE_NOT 0x1000000
- 
+@@ -0,0 +1,31 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef _QCOM_TGU_H
++#define _QCOM_TGU_H
++
++/* Register addresses */
++#define TGU_CONTROL		0x0000
++
++/**
++ * struct tgu_drvdata - Data structure for a TGU (Trigger Generation Unit)
++ * @base: Memory-mapped base address of the TGU device
++ * @dev: Pointer to the associated device structure
++ * @lock: Mutex serialising enable/disable and the associated PM runtime
++ *        reference counting against concurrent sysfs access
++ * @enabled: Flag indicating whether the TGU device is enabled
++ *
++ * This structure defines the data associated with a TGU device,
++ * including its base address, device pointer, the lock serialising
++ * enable/disable, and the enable status.
++ */
++struct tgu_drvdata {
++	void __iomem *base;
++	struct device *dev;
++	struct mutex lock;
++	bool enabled;
++};
++
++#endif
 -- 
 2.34.1
 
