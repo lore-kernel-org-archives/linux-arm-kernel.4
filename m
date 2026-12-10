@@ -2,106 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 677D2606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 17:30:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35F80606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 17:37:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y5BrXBbp;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FpRDzhEb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kxQmiJAR;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VC4X8zuw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6ouc4zzYAwajYl896MzCuVxM5EkgcHEUKqoUT3iiOOs=; b=Y5BrXBbp63HECg88kuULRoS6YG
-	EOuxNWDsxJYxpRbEH8nY7S626ODoq5CBXcff4K1syIxvFXjnpFrOFjEVZeb3bh5u5pbdFQZbfx7Ah
-	wj/IBGbrKNsHHmedTSQlPyIDMunwRAwc90sJX5nh38ExBI+PQvEdDS4Sf5NY+uEHxqnTSUMbY9RJN
-	rZp4AL8VrXaxnDLCn7dQ/YYpO6UXDJ98izmqHX2MBJapJRqZZn3rxmJU4a8RWNtiSNiudrXVV2weN
-	hKGb3NO/qxeG+1mHBhgBeGYaXAywnx8QWmvHJEhC4vtt349zFsoA5aNLDUhC7NtbQN5GnfXBzebUy
-	JyI9Bxuw==;
+	bh=JjiDeir0sJ/0X9nEx9Ay4KUcCqX1Xe1mjYtrFVW8NK4=; b=kxQmiJARzRfaiu6n4SJUJkkc8y
+	lYW1AiGmeFRlakkb/KXSqSY4O2lQa0ZSDwqAC6PtHqiN7I4+KDYFvXACGrPBWCW/NCwogpwxJE8iJ
+	0vE8BNTUSLjE579u3QoiIxeEN50EBZTmOA6a/1x94z6Yl9OYaAEgRMoj8l3ieRoRH49VsIMW33P4c
+	lc8fh7LMmAwef+9Rbx7vvaUcP4WRtAx/jmescMTSEA/pakbtl8/mIQTnh4/WxHVFcE4IOATftkmDl
+	Rs6Nd2tsJoD+/SCR1rawF0g6NZvfAikhaw6iSQSp//RExfrSm4xkXsydPP50LNntu16P5y5PyPzQB
+	b9n5B0yg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbhxs-0000000G8pG-01S3;
-	Thu, 10 Dec 2026 17:29:56 +0000
-Received: from omta40.uswest2.a.cloudfilter.net ([35.89.44.39])
+	id 1xbi5V-0000000G9R1-0itu;
+	Thu, 10 Dec 2026 17:37:49 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbhxp-0000000G8o4-42Zn
+	id 1xbi5T-0000000G9Qu-3y17
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 17:29:55 +0000
-Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
-	by cmsmtp with ESMTPS
-	id bY8KxeKbGyb4YbhxcxG7Dr; Thu, 10 Dec 2026 17:29:40 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id bhxbxMhqlDPUgbhxbx6ss7; Thu, 10 Dec 2026 17:29:39 +0000
-X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b1ae184
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=lDvSY8DyhF8K5EzcO_MA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=6ouc4zzYAwajYl896MzCuVxM5EkgcHEUKqoUT3iiOOs=; b=FpRDzhEbhyqyJA+GEhooaci6/7
-	fWyGWymT6YrlajoWo5buzeW8GeMiQQvj2wRqpSVXu7bMAlmCnKKKfJQFjXRYTAB3irAzMQ4fTTLz9
-	s0+4A6P0KfCLIsWrfmZgvFe47szfS1Wh+NlIT0XTCI0nfukKtR85poiQnPeZh1iQv+mHVNq1CUJ+d
-	xUr/utVm+aCquOK1DvWHk5I+55URFYHH8OWy7yobamzcapfQDVTO5fbBNH1EpgtM0pXZHHSK9wZTK
-	jn0wPLF07336Tu2tGIMV43f+IyKoLY80DH3Bl29WUWhH2bXocsm4lDibrOKb/r/gUqQjrPG72blpg
-	51aR6d3g==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:45326 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xbhxb-000000044i6-0Vjm;
-	Thu, 10 Dec 2026 22:59:39 +0530
-Date: Thu, 10 Dec 2026 09:29:38 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Emfox Zhou <emfox@debian.org>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Daniel Palmer <daniel@thingy.jp>,
-	Romain Perier <romain.perier@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-watchdog@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] watchdog: mstar: add the M7642 watchdog
-Message-ID: <4147d54c-4e49-4cf0-a84a-fddde562c17a@roeck-us.net>
-References: <20261210085155.7-1-emfox@debian.org>
- <20261210085155.7-3-emfox@debian.org>
+	Thu, 10 Dec 2026 17:37:48 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 046B9605CF
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 17:37:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0C5A1F00A11
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 17:37:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796924266;
+	bh=JjiDeir0sJ/0X9nEx9Ay4KUcCqX1Xe1mjYtrFVW8NK4=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=VC4X8zuwUGtsUtGTLyV6BnvngU9u1ioIdIA3Yizx1J+mGpQQb9abiHsJPn8JTHfvT
+	 +HitjdC3nDbESeaF2iodYGEV8BxQr6T1H2xPtCFiKgtbW2chBfnEfvQ62BzLbjIZHs
+	 fp/Yshw1HctUudqlmvAbzhhSWKOh/DqEgQ+WSz3IdZIk6gWTZAxtRi+d1atlKF+OXp
+	 7DHQq4DaDLT/YvVfz45+P3Em5xFOo3F2ueoeiWUD9VSayJbgp/Az8C5acEbFzDUWBl
+	 yAnoGd6wGi3vWnGDhneiBYPZTrEPESO+t2AV4QsMSIAatvXhIoYSU/cOqY9uLRKWdb
+	 TrGZKa8D4jayw==
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3b2069b8551so717191fa.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 09:37:46 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHnFOtFOM8/4KUFY8Bpa1MfaFceZ2ZQYAIz0d0kBZDo7FHgf9fYO1mYnQ4mIXyZGWX7D0WtLQqWg7RA8G+Wb45c@lists.infradead.org
+X-Gm-Message-State: AB4q+uHv+JNGIO2M7i6EzxZGrAHwDdKiTCBIKleRuvdDx72UzxOBpYo/
+	Oot1sYRABMVO/PP1H0RqwHXRs9LZ2fHHiptmWVP4yqdiyZDZ35TJy0ErWc1OnH3zCxJCzKl5VeE
+	Pl/h2n75/NQu0HWTeb07YlprMK8x/k6A=
+X-Received: by 2002:a2e:a99b:0:b0:3b0:2810:8c63 with SMTP id
+ 38308e7fff4ca-3b0447fd125mr15219921fa.13.1796924265138; Thu, 10 Dec 2026
+ 09:37:45 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210085155.7-3-emfox@debian.org>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.infradead.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xbhxb-000000044i6-0Vjm
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:45326
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 29
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfKMmErJQfYcjw0HxG6cXGhrL+xjeEePdd4KbrFWjo/CYfE/XJw8sCF4vztTjHNS6GaffQkjEJjgUIeo0iIQBVPp8mej4kFhRYNRoOEjx9+mPE+Qt6GbS
- 3FU6Gi3ksl/AegL3JYMeT3dCIUaLhktNxL9iCVw3d6sP07QsqJTW2JnRpU/1VKMScDjE80Y0M386z+zfST2o7aPoLPwfSFdTuEtDA2PGtXYrTl21r1bzI8rU
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_092954_041330_ED487F57 
-X-CRM114-Status: UNSURE (   8.37  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -0.1 (/)
+References: <20261210152926.355111-1-pmazzini@gmail.com> <20261210152926.355111-4-pmazzini@gmail.com>
+In-Reply-To: <20261210152926.355111-4-pmazzini@gmail.com>
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Fri, 11 Dec 2026 01:37:30 +0800
+X-Gmail-Original-Message-ID: <CAGb2v64f8h56SH2D5JrpdHiczDy1q4=CUW4cyNHeKVT3_P+zEA@mail.gmail.com>
+X-Gm-Features: Aa3M54qePlwOLV0hn080-CwwQ7yzzANRWqwwEDfrnHiW9jEfRpCfGByDq7ZaE3c
+Message-ID: <CAGb2v64f8h56SH2D5JrpdHiczDy1q4=CUW4cyNHeKVT3_P+zEA@mail.gmail.com>
+Subject: Re: [PATCH v5 3/3] arm64: dts: allwinner: a523: drop the PA GPIO interrupt
+To: SoC Team <soc@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, "Alastair D'Silva" <alastair@d-silva.org>, 
+	Andre Przywara <andre.przywara@arm.com>, Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-sunxi@lists.linux.dev, Pablo Mazzini <pmazzini@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,31 +81,63 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: wens@kernel.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 04:51:55PM +0800, Emfox Zhou wrote:
-> The block sits at 0x1f006000.  Writing 1 to the kick register loads the
-> counter and starts the countdown; a zero timeout disarms it.  The current
-> count cannot be read back, so the driver caches the timeout it programmed
-> and a ping simply loads the counter again.
-> 
+Dear soc maintainers,
 
-That does not describe the driver.
+On Thu, Dec 10, 2026 at 11:29=E2=80=AFPM Pablo Mazzini <pmazzini@gmail.com>=
+ wrote:
+>
+> The binding now lists one interrupt per implemented IRQ bank, and the
+> A523 has no PA IRQ bank. Drop its interrupt.
+>
+> Fixes: 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add missing GPIO inter=
+rupt")
+> Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
+> Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
+> Reviewed-by: Andre Przywara <andre.przywara@arm.com>
 
-> The node is already in the SoC devicetree that is under review.
+Could this patch go through the pinctrl tree together with the two other
+patches?
 
-This would be appropriate for a comment, but not for a patch description.
+This series is a DT ABI breaking change, so the three patches need to land
+in the same release. As we're close to the release, having this one go in
+through a different tree adds coordination delays, raising the risk that
+we actually release a broken DT.
 
-Either case, as has been pointed out, this watchdog is already supported
-with an existing driver (drivers/watchdog/msc313e_wdt.c). Please add support
-for this specific device to that driver (if that is even needed).
+I have no other fixes for the current cycle.
 
-Thanks,
-Guenter
+
+Acked-by: Chen-Yu Tsai <wens@kernel.org>
+
+> ---
+>  arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi | 3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
+>
+> diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/=
+boot/dts/allwinner/sun55i-a523.dtsi
+> index 85ef492ffeae..fc4d714a96ea 100644
+> --- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
+> +++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
+> @@ -129,8 +129,7 @@ gpu: gpu@1800000 {
+>                 pio: pinctrl@2000000 {
+>                         compatible =3D "allwinner,sun55i-a523-pinctrl";
+>                         reg =3D <0x2000000 0x800>;
+> -                       interrupts =3D <GIC_SPI 67 IRQ_TYPE_LEVEL_HIGH>,
+> -                                    <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
+> +                       interrupts =3D <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
+>                                      <GIC_SPI 71 IRQ_TYPE_LEVEL_HIGH>,
+>                                      <GIC_SPI 73 IRQ_TYPE_LEVEL_HIGH>,
+>                                      <GIC_SPI 75 IRQ_TYPE_LEVEL_HIGH>,
+> --
+> 2.53.1
+>
 
