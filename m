@@ -2,105 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6316F606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 20:59:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04CB6606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 21:02:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SgV2gNvQ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OO29oUm6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vMTWvXW/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bo4gjJk3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=KkTWJXO/bVcUZ/07o5Y6uokTv5umgdK/FnL86qQ3Eqs=; b=SgV2gNvQtWKqmUQnKrxqDi/x1g
-	MOll6Ohrv47F8BaXhFngTs2UGZHrL1/R0S+6WuwVgCenmskzhc6lk8Amc1vVvyTk4Trt3MgJ+cfbT
-	VQKevXFPowknuXXDd258lbj0UYSg1YHKcevFBxu6PTIV51pj9g0AEbMqEPptMDjVHhok6HMXWzXXr
-	wqtr6iyrafWxVG3PNtO6ZkgdSBiclDC408jsw3oeJe0QYh4oIst9Nzna2aWOxRL4Q1t53S8wen9tj
-	lSWHDeHgETres4joyxE9PC5KDPjrOt7ERla2uloUR8boIty6nGWLPkLpD7vz5lD2u2GG9Rz6d+k7m
-	4c21QAvA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=6QpSJWkEZibjWX8kgiRKknWIHp6pCgBf9VUwFaLqgvs=; b=vMTWvXW/i+q/P0
+	aA7asKxQm5lRCv6pMfhfZXZaTafBy40+ePvUKwACGQ5/0Ft0UAl3+Ax/zp8i5wpr0HKQB92tITU+7
+	mxdWMwuwCfWaIQOFyFbHoa3KgfShqyL2NR+kpcz9n3vznmdKo0RXrWoYGp6ybgP7Cfsh98JoRg+Ai
+	bXM8ZgIJOzTeePt+5suoNthYip61F9EZPDKscHnkMOkLwdNyJ6n/hcJdxVxj26ZaV5VPh2UR2hFl3
+	wozfnl2zGZeN4j0dBOget5+bLGgGPifzgrrf2+SnUfgzFqpQvhSd98lESnTniSOeTS6ayMc0MaVgv
+	nHg4HPAjZihn8jz8tQbQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xblEw-0000000GcQW-1eia;
-	Thu, 10 Dec 2026 20:59:46 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xblHs-0000000Gd1B-0QWK;
+	Thu, 10 Dec 2026 21:02:48 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xblEk-0000000GcIL-42BZ;
-	Thu, 10 Dec 2026 20:59:35 +0000
+	id 1xblHr-0000000Gd0y-0Q1a
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 10 Dec 2026 21:02:47 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7EE2F41B5D;
-	Thu, 10 Dec 2026 20:59:34 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796936374;
-	b=A4TI4w+Ljzcvgd+/hdRZq5yEHCY8Uz+LMGBCPwL15aafbv5GDJwXccMhQxLnmR1mIwJF
-	 p+4mRCMVSZ/nYt8r2j4mufvuGMSoM0WZd3cNH6jo8itWDU49tp/D3uirivpF3cAzvscg+
-	 bapb4V3gi/Z1kb/1s8L05fkHyjrRfDBzAk1tLl8U3tAMtXBY+IlMhtHSM4HTroOKDkiWq
-	 j2Vnv3ffu9s1miebdGxmimVux3gJXtSvAvU47M/yRkZHSRGEA5eXkboqUU9kUl01ri3hf
-	 UCyk4JC2+1CcFFndZhpEMyJ80sE4uZqKryTA1Jxc/8J42tDpZA8pzA/2I24TCz/Ik3A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796936374;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KkTWJXO/bVcUZ/07o5Y6uokTv5umgdK/FnL86qQ3Eqs=;
-	b=v89NkPLbywE9x6RIhNCkYQANzWrMS4LZP5WgRdJF7GJ44YEzKffths4N4iUg3xaHKThm
-	 MzA+Rfe2T2DyaNPeJ825mmAPp82AhzY4o2ouPEaKC9HKvSuxrdOi8XNsi+44AI2zHgJIL
-	 qQKVPNp7e9VHD2rEHagmW0mMysU6OcK8oeA1aeBo4//5NLO199yl7nSDTmBRB3ruNOufv
-	 6gdYDyEAQcOP3TU53cGsdqbn9ixAiJxZZ2E+JqgiZm0ZeMuSTU7IhmE1REHC54WcORUbH
-	 RY1Jxg0gHXf3UIw4ty+PqVYYNPIZE0taEyyZ3dw9AzASBTmgK/84CZej+7xVyomWSxA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 86FBE1F00A10;
-	Thu, 10 Dec 2026 20:59:33 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D5DB962392
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 21:02:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DB651F00A12
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 21:02:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796936374;
-	bh=KkTWJXO/bVcUZ/07o5Y6uokTv5umgdK/FnL86qQ3Eqs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OO29oUm63ZNQUvjV2j7ck/kzEAcpb+C68UOVZHePnhPjccNk2sZPqddHpENanSLQa
-	 OPljP00M1DH7Whovh+oNVRg/55/StdgU0CwNUNdHHKRydBfQP0RYllMUBE+4d2VAKb
-	 +YB9rKD0GR6e9LPQFxaWiDcC6WiduKNzwnNkY/2P2z0xx+csqv0wqKD5W+YlTMAWxI
-	 qRWdR4/bcxtpYYU88paS0+wyGW7zMsGpG6W8WIdteyFAfzw6DXNqLaESuADXHAUU2j
-	 w469zYnjtEjBlpTqGjW3YQIqmproPpIt/BxkfHnwQMiYilVlLSOEzTI3MX1UbwgluL
-	 TtT1IJF5UcPog==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 12A6152301;
-	Thu, 10 Dec 2026 20:59:33 +0000 (UTC)
-From: Joachim Eastwood via B4 Relay <devnull+joachim.eastwood.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 21:59:12 +0100
-Subject: [PATCH v4 1/2] arm64: dts: rockchip: fix hdmi ddc on
- rk3588-h96-max-v58
+	s=k20260515; t=1796936565;
+	bh=6QpSJWkEZibjWX8kgiRKknWIHp6pCgBf9VUwFaLqgvs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=bo4gjJk3qC7Lbcn5cc4R2zR2zB1LD0z5HaxiPoO/Zd1DDHvug17g/61JiNoxVx4j+
+	 o1WKnuuBJb+tv3e++7Ab4DdbatgeGBzxRr5gkh2ffuAF0pvh3E4MnRcUxXqhjp1vFB
+	 ZKgv1tWgHE/FIUcwdSXKyZ8Bl+MRy9V083mSZZ1psAFTJivLFglDMYtKCpMSjTKNtK
+	 5stkf99ZPMP8zYXJ3NtscMAgXwBmdyghBawDAvmYYwRlvCyVqEnc4alrvxPRQl+g+l
+	 VVKN07rScTqSUhPAFhdfHMcw/t2FZ7/Hh8yqH0O3CkN/2edcvllkZhB3q/cwUlYRin
+	 Jpt5xeQl6YEUA==
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so180655e87.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 13:02:45 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFfGYvVzMSYr5QhmniLnPUNLImy2ZQHQnfJZN5Si4Uukoqu+EM+9+/tIstIrOWcJiLtWkAZsN/qyuHshH0eixPX@lists.infradead.org
+X-Gm-Message-State: AB4q+uGnPZEHjrxLax7Irnh+AxAcPol+62LW/9ayUTqKanVYWgtg/OiZ
+	35P59a5rxiDGliQ+9up6mNAnLr7Wb0lKw0C9MDc2pV8xrHI6/184cDpmC6Rk+hJeen0h4HNzxei
+	LtEMLKQ1IfS0LfzpbsbyIrYHG8sy0i7g=
+X-Received: by 2002:ac2:4c55:0:b0:5c3:8271:7387 with SMTP id
+ 2adb3069b0e04-5c50551ac40mr110826e87.39.1796936564357; Thu, 10 Dec 2026
+ 13:02:44 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-dw-hdmi-qp-bridge_attach-v4-1-f68ba87b630a@gmail.com>
-References: <20261210-dw-hdmi-qp-bridge_attach-v4-0-f68ba87b630a@gmail.com>
-In-Reply-To: <20261210-dw-hdmi-qp-bridge_attach-v4-0-f68ba87b630a@gmail.com>
-To: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Alexey Charkov <alchark@gmail.com>, 
- Viktor Oreshkin <imselfish@stek29.rocks>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, 
- Joachim Eastwood <joachim.eastwood@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796936372; l=1159;
- i=joachim.eastwood@gmail.com; s=20260701; h=from:subject:message-id;
- bh=YvXG9VBoxixQtQihnZoUjUoUule8GYdTq6/jzTaaYPE=;
- b=Eym2gV41vT52BN/AYTO56rxTKXTt/GcsbPcLFRwqKsg6i4GkkBff9Cz7H4tZZU0NHLjSaIdP8
- pC81OfwHFcqBWv5TsOQ+niX5A8Xrde0BG+0yUrCyiNcPALv8oiLLWjm
-X-Developer-Key: i=joachim.eastwood@gmail.com; a=ed25519;
- pk=ZN/8xWtdYaSd5oEfloYSZ1a+/ri0n0VZqjlEeHlbXFU=
-X-Endpoint-Received: by B4 Relay for joachim.eastwood@gmail.com/20260701
- with auth_id=846
-X-Original-From: Joachim Eastwood <joachim.eastwood@gmail.com>
-Content-Transfer-Encoding: 7bit
+References: <20261207-gpio-versal2-v1-0-6339011e1fc5@amd.com> <20261207-gpio-versal2-v1-1-6339011e1fc5@amd.com>
+In-Reply-To: <20261207-gpio-versal2-v1-1-6339011e1fc5@amd.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 22:02:32 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkNa0vm8qxO1xHv-2vamtObvCuSgYwZYcNWoYhm85S38Q@mail.gmail.com>
+X-Gm-Features: Aa3M54ow_0OJEDsHSwavcnV2mRkN_6GHOp1X6_f6dmuHNUe4e0QpEfmWo0li4CU
+Message-ID: <CAD++jLkNa0vm8qxO1xHv-2vamtObvCuSgYwZYcNWoYhm85S38Q@mail.gmail.com>
+Subject: Re: [PATCH 1/3] dt-bindings: gpio: zynq: Add Versal Gen 2 GPIO compatible
+To: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
+Cc: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>, Srinivas Neeli <srinivas.neeli@amd.com>, 
+	Michal Simek <michal.simek@amd.com>, Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-gpio@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, git@amd.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,49 +78,25 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: joachim.eastwood@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Joachim Eastwood <joachim.eastwood@gmail.com>
+On Mon, Dec 7, 2026 at 8:16=E2=80=AFAM Vasantha Likitha T
+<vasanthalikitha.tandra@amd.com> wrote:
 
-Fix HDMI EDID reading by removing Schmitt trigger input on DDC SCL pin.
-With Schmitt trigger removed reading EDID works fine on two tested TVs.
-Exactly why this is necessary for this board is not known. But there
-must be some kinda design flaw and/or signal integrity issue.
+> Add the amd,versal2-gpio-1.0 compatible string for the LPD GPIO
+> controller. It has three hardware banks: bank 0 (26 MIO pins), bank 3
+> (32 EMIO pins) and bank 4 (32 EMIO pins), so 90 GPIOs in total.
+>
+> Signed-off-by: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
 
-Fixes: b53864811b35 ("arm64: dts: rockchip: Add H96 Max V58 TV Box based on RK3588 SoC")
-Suggested-by: Viktor Oreshkin <imselfish@stek29.rocks>
-Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
----
- arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts | 5 +++++
- 1 file changed, 5 insertions(+)
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts b/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
-index e869f7ecf93ce..94fda3bbfbc69 100644
---- a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
-@@ -229,6 +229,11 @@ hdmi0_out_con: endpoint {
- 	};
- };
- 
-+/* HDMI DDC bus fails on this board if Schmitt trigger is enabled on scl */
-+&hdmim0_tx0_scl {
-+	rockchip,pins = <4 RK_PB7 5 &pcfg_pull_none_drv_level_5>;
-+};
-+
- &hdptxphy0 {
- 	status = "okay";
- };
-
--- 
-2.56.1
-
-
+Yours,
+Linus Walleij
 
