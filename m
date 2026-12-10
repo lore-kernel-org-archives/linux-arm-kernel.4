@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D343606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CFE1606A339
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 03:24:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Or9dyJz7;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EqONvxTO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ViG3rqx+;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cyU+ZOx8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
@@ -14,64 +14,64 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=t5Q0BYJIGi61instXsndvG0gAzNTkIedTxyYJI5pJ/g=; b=Or9dyJz7I7PcSD4biaSNjGknw0
-	aWhHWL7B+a2FnQX+RHmXVSl2AdKe1VlkFPHnIm6jvxtndk4KEBqtAIzTBz/SO9W+j2UV5+b97jTgo
-	laHcQF2LAnS8EfKQhTjb0V1mcL2dx/cQo26mjiluOszwRTYtHVjClrIrQH6gvNT7Ae5nX1uDok4BY
-	xZ+34kqGyWM+6r0ZgHo5+wXNqXzrw/pPn3KuLc2P7XrfHP4dlzckgi/pxCXavBxZvpOHztbnFZnpZ
-	YlKuYZbHiCHBcoB5QDcPclspzEuscPuD8sqF7afXAEK6q+QDXFOUdhgoMjOtcLWaYO5tEXjgf5IsU
-	LngMMP3A==;
+	bh=CYhTLBaGQgKP71BAHoVWcAmHdOeYRKEwTzt6kFcbNsk=; b=ViG3rqx+7afpsTix05+vQx4FI6
+	hxmS3kQqEbTdg2cdRRWKEwAdL+hYD9M8WRhGVnOByCC8SAUgQvTrSyp0gRZeRfE3YYqNBua9XhVKL
+	5FEYvpe0MEFcYE+maxMwftroTjctSQYzsHy8IiMOpqkS2X6cKrMBDffnrQpRN2rNUwZH0EO2Qls4Y
+	iqHmAyVabL7C5GKYRg00gW9QZuCPOf7hlBptAzSDqvFwgDZWeBrglisz+e/33JuyVe0MPe1Eyg5e8
+	uiARQxuODmvtMVx1J7PTGkcWqprVdRkbInRWGZ/v9nZwXC2LOKm0P4NkDwwCN9o62VklEOez8XP9K
+	k2fr63iA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbUm1-0000000DlAh-17Fe;
+	id 1xbUm1-0000000DlB4-1mig;
 	Thu, 10 Dec 2026 03:24:49 +0000
-Received: from mail-pg1-x547.google.com ([2607:f8b0:4864:20::547])
+Received: from mail-oi1-x247.google.com ([2607:f8b0:4864:20::247])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbUlv-0000000Dl5a-1L9e
+	id 1xbUlx-0000000Dl7d-1QZz
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 03:24:44 +0000
-Received: by mail-pg1-x547.google.com with SMTP id 41be03b00d2f7-ce0e35f71c4so1001838a12.0
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 19:24:42 -0800 (PST)
+	Thu, 10 Dec 2026 03:24:46 +0000
+Received: by mail-oi1-x247.google.com with SMTP id 5614622812f47-4a7de733fa9so1677846b6e.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 19:24:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796873082; x=1797477882; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796873083; x=1797477883; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=t5Q0BYJIGi61instXsndvG0gAzNTkIedTxyYJI5pJ/g=;
-        b=EqONvxTOpSB1hzm2LoP9TDeaN1LTE5zudEoVrrppJCxNa5hv+0wbJ9NnICwQvoxaKg
-         NkAuLBc1YrU9AON3jBdDOAwjeWrq7ooaUGBHbXrgUp3nmHTckGC4Y805gizeCU36yJks
-         A125mvY0TtITy2UEmr5eNd5+7zlcB9ZVr8Iypt5R7AXauDdRqn3hW1qRyjJgyM3AWkD7
-         a/Hb4TeLbKDjBn7O6riThAI9Uk+DLZEkr2moLuFDp0z1Z9Nd3S9Znh8Zj0Cg7983ySnh
-         6eq9XFTObRE0b836Rgp22quVlPkKsIGpzl033aux1HpxcZgO2kK5r6Tbm+O07lAjALPH
-         8ImQ==
+        bh=CYhTLBaGQgKP71BAHoVWcAmHdOeYRKEwTzt6kFcbNsk=;
+        b=cyU+ZOx82c0NDShbIhaNzafEKzxv0EQlMaFRC3uvM9TpP6S7iFjbRDpxtC5P11bwCJ
+         xWcy7CQ1vK7foOtkJXd9WEfMVrn9sl3e9iN/hNThfMMPbTebVrEmCcsb+dmkDuP4dKwc
+         1GhzI1cz1wfQiRgBWZF+pszplehjQNqzrQnBXRKndCTBaesoT6LmVBXGJ5AuTsTlDgJ5
+         AcMPxfUauzgral1qXl3JfnpudgIKMOpq0k7Yk2qCAZ9DZJ6uyC57qTx4xYeFL6nx2HSw
+         cdzdV9CShng2S/4iucvkZtNzomzks0S6MPj1zuWccRAYJ7hqgmzISr6q0Dc3r+TDJx3I
+         eITg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796873082; x=1797477882;
+        d=1e100.net; s=20260707; t=1796873084; x=1797477884;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=t5Q0BYJIGi61instXsndvG0gAzNTkIedTxyYJI5pJ/g=;
-        b=BE7+h1+p2XjyFX34M/bDcv5TbaRdFv8Zc79p/9INfzjnyQCoGMpzrfcYTNBUljzKIN
-         xn+NPOWVkHpuPXX1o6lfFrfhZL9Af/ghEKhALT8K6JzA0O3uhhlK+SnbJj4na9QXktIG
-         CssmlYuy6xDFfVPhdoIpC4VVzlRaVxrNCMjZluqV/xQOGucqGsc402wW3vyXCMTk2S/A
-         799PSiIPVQP0jKpBBDvyYXbHHW1fqTE9lB5E9AOY+NQSZ2SIkb+m/kG8K3GkKwVevxnT
-         c/Xw23GOs89QpvrDSjOWaylr3KstwV9ErtWnk1dTPZg0IaNkDic1ecZgtb9rocZd8s0p
-         wC0g==
-X-Forwarded-Encrypted: i=1; AL+hErH9zWqbfrWKJ7WfP6YyoKHk1HmlL/6CJpIvtm14i/A/KghIQCVv1IUdQEqk4TebgUWXotPQoa3wW4sggJzV/v43@lists.infradead.org
-X-Gm-Message-State: APuU4Z9yWp5SiMFKoJ+RopT5IkMebYDHU8d6apUcUmoTlDi+TbkhelMm
-	G6uv/dHPBEvwfkDce/0v//0srMVzQd0pfH0OpnGP4lVZ6GTJO6Xn7Mxr6rAibmiRA5C+3CFeSzP
-	YiPPj6KrCAU+eUCtIjcC4gw==
-X-Received: from pgbx13-n1.prod.google.com ([2002:a05:6a02:63cd:10b0:ce1:50cd:1de2])
+        bh=CYhTLBaGQgKP71BAHoVWcAmHdOeYRKEwTzt6kFcbNsk=;
+        b=QqqK99nqj4ap22bcklUbidQOfcQA3bCC42yBrwCPDptwsfV9NxEk3T3jxcybqYUhvb
+         0Gd9wzeaCx2JbstvrA4vudkV7SzQty5TjsPxfcQfRY4/VS666VUtgb1VvwKnETdMV3o7
+         BbGOeW9X82Oi0rNl0NNulyT+v1KXzYlPpiPEFDc4LX/+EqSFzhRVZF5plJgC/fH8TC72
+         IJJc/dJvpqrwtEdkyIJqo4EDm6/7+PqjbZipynvI0AW8msFU4fjZRQHuDaZF6LhU+Ex+
+         iJGlTDUW/dCpWMfYE90HW/0YoxpkitFEAN+nGKgNspDWZBahaUWUOCV4/j4BmIvmE+pi
+         AHOQ==
+X-Forwarded-Encrypted: i=1; AL+hErEPAYcDxGC1kS0JjyaDtENeZTqxhubhT6z5xWt1BfILj9gok9G+DNZ6TZOa7MDuxEnz1SgzTgxARxClwYaRwNq2@lists.infradead.org
+X-Gm-Message-State: AB4q+uEr4wEgseRAGtbBhIs7JqtzlkguPqheB7oIXwvxjVFNl4W3Ie3J
+	U83Ym8wNQ0NCdi4lwWS0DYECFvjPh8B8kvIyEdW/cQdPvlE1ZTfWl647acxITjaTz2fRNUePwkC
+	Ggv/ZKke29w90N+adSc1/Rw==
+X-Received: from iock20.prod.google.com ([2002:a05:6602:8754:b0:9ea:45c1:e7a2])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:3d8c:b0:3e2:8f4:ce69 with SMTP id adf61e73a8af0-41c56ca502bmr4404234637.5.1796873081703;
- Wed, 09 Dec 2026 19:24:41 -0800 (PST)
-Date: Thu, 10 Dec 2026 03:24:12 +0000
+ 2002:a05:6808:1820:b0:500:5e36:3a9d with SMTP id 5614622812f47-57f93eb1f9cmr4285902b6e.30.1796873083445;
+ Wed, 09 Dec 2026 19:24:43 -0800 (PST)
+Date: Thu, 10 Dec 2026 03:24:13 +0000
 In-Reply-To: <20261210032427.1373164-1-jthoughton@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261210032427.1373164-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210032427.1373164-5-jthoughton@google.com>
-Subject: [PATCH v5 04/18] hugetlb_vmemmap: Use vmemmap_update_pte to update
- in-use PTEs
+Message-ID: <20261210032427.1373164-6-jthoughton@google.com>
+Subject: [PATCH v5 05/18] hugetlb_vmemmap: Allow architectures to dynamically
+ disallow HVO
 From: James Houghton <jthoughton@google.com>
 To: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
 	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
@@ -85,8 +85,8 @@ Cc: Kefeng Wang <wangkefeng.wang@huawei.com>, Nikos Nikoleris <nikos.nikoleris@a
 	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_192443_365773_5DA5BE0F 
-X-CRM114-Status: GOOD (  23.25  )
+X-CRM114-CacheID: sfid-20261209_192445_392523_624A5833 
+X-CRM114-Status: GOOD (  17.22  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,54 +106,54 @@ X-Spam-Status: No, score=-27.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-set_pte_at() cannot be used to replace in-use vmemmap PTEs on arm64, so
-replace it with a more specific routine, vmemmap_update_pte().
+For arm64, only some platforms support HVO. Add an arch hook,
+arch_supports_vmemmap_remap(), to prevent HVO from taking effect if the
+architecture lacks support. The hook is not HugeTLB-specific, so it can
+also be used by other users of in-place vmemmap remapping (e.g. FS-DAX).
 
-vmemmap_update_pte() is used for modifying page table entries such
-that there is a guarantee that no fault will be taken.
+Check it in hugetlb_vmemmap_optimizable(), so that hstates are not
+treated as optimizable (e.g. by the HugeTLB allocation and freeing paths,
+or when registering the HVO sysctl) when the architecture does not
+support HVO. Also check it in hugetlb_vmemmap_optimize_folio(), which
+does not check the hstate.
 
-The generic implementation still uses set_pte_at(). Architectures that
-cannot safely update in-use vmemmap PTEs with it must override
-vmemmap_update_pte().
+It may be the case that arch_supports_vmemmap_remap() returns false at
+first but eventually returns true. This is the case on arm64, where
+support depends on a system-wide CPU capability that is not yet known
+when bootmem hugepages are allocated. Such architectures cannot pre-HVO
+bootmem hugepages, so they must disable the section-based vmemmap
+optimization in their vmemmap population path with
+section_vmemmap_optimization_disable(). Their bootmem hugepages are then
+optimized when they are gathered instead.
 
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- include/linux/pgtable.h | 27 +++++++++++++++++++++++++++
- mm/hugetlb_vmemmap.c    | 32 +++++++++++++++++++++++++++-----
- 2 files changed, 54 insertions(+), 5 deletions(-)
+ include/linux/pgtable.h | 16 ++++++++++++++++
+ mm/hugetlb_vmemmap.c    |  3 +++
+ mm/hugetlb_vmemmap.h    |  3 +++
+ 3 files changed, 22 insertions(+)
 
 diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
-index bc1353f03b08..d785dcd06a89 100644
+index d785dcd06a89..4ecb3c358c98 100644
 --- a/include/linux/pgtable.h
 +++ b/include/linux/pgtable.h
-@@ -458,6 +458,33 @@ static inline void set_ptes(struct mm_struct *mm, unsigned long addr,
+@@ -485,6 +485,22 @@ static inline int vmemmap_update_pte(unsigned long addr, pte_t *ptep,
+ }
  #endif
- #define set_pte_at(mm, addr, ptep, pte) set_ptes(mm, addr, ptep, pte, 1)
  
-+#ifndef vmemmap_update_pte
++#ifndef arch_supports_vmemmap_remap
 +/*
-+ * vmemmap_update_pte - Remap PTEs used by the vmemmap.
-+ * @addr: Base address of the remapped PTE.
-+ * @ptep: Page table pointer to be overwritten.
-+ * @pte: Page table entry to write.
++ * arch_supports_vmemmap_remap - Whether in-use vmemmap mappings may be remapped.
 + *
-+ * This function is only to be used to update PTEs that map the vmemmap. The
-+ * only valid transitions supported by this function are: leaf-level
-+ * (PAGE_SIZE), valid-to-valid. The pfn and prot bits may be changed.
-+ *
-+ * Implementations of this function must ensure that, while the update is taking
-+ * place, CPUs will not fault on the remapped virtual address. Architectures on
-+ * which set_pte_at() does not guarantee this must override this function.
-+ * Callers flush the TLB after the update.
-+ *
-+ * Return: 0 on success, or a negative error code if the PTE could not be
-+ * updated, in which case it must be left unchanged.
++ * Vmemmap optimizations, such as the HugeTLB vmemmap optimization (HVO),
++ * remap vmemmap page table entries while they are in use. Architectures that
++ * can only do this under certain runtime conditions may override
++ * this hook. It may return false early during boot and true later. Once
++ * it becomes true, it must not start returning false.
 + */
-+static inline int vmemmap_update_pte(unsigned long addr, pte_t *ptep,
-+				     pte_t pte)
++static inline bool arch_supports_vmemmap_remap(void)
 +{
-+	set_pte_at(&init_mm, addr, ptep, pte);
-+	return 0;
++	return IS_ENABLED(CONFIG_VMEMMAP_OPTIMIZATION);
 +}
 +#endif
 +
@@ -161,91 +161,33 @@ index bc1353f03b08..d785dcd06a89 100644
  extern int ptep_set_access_flags(struct vm_area_struct *vma,
  				 unsigned long address, pte_t *ptep,
 diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-index ca36602cf131..a4fe5e835333 100644
+index a4fe5e835333..440692f8cc3d 100644
 --- a/mm/hugetlb_vmemmap.c
 +++ b/mm/hugetlb_vmemmap.c
-@@ -221,15 +221,19 @@ static int alloc_vmemmap_page_list(struct list_head *head,
- 	return -ENOMEM;
- }
+@@ -576,6 +576,9 @@ void hugetlb_vmemmap_optimize_folio(struct folio *folio)
+ 	if (!READ_ONCE(vmemmap_optimize_enabled))
+ 		return;
  
-+/*
-+ * Copy @src into the first page on @vmemmap_pages and return it. The page is
-+ * left on the list; the caller must remove it only once it has successfully
-+ * been installed in the vmemmap.
-+ */
- static struct page *vmemmap_dup_page_from_list(const struct page *src,
- 		struct list_head *vmemmap_pages)
- {
- 	struct page *dst = list_first_entry(vmemmap_pages, struct page, lru);
- 
--	list_del(&dst->lru);
- 	copy_page(page_address(dst), page_address(src));
- 
--	/* Ensure updates to @dst page are visible before set_pte_at(). */
-+	/* Ensure updates to @dst page are visible before vmemmap_update_pte(). */
- 	smp_wmb();
- 
- 	return dst;
-@@ -251,6 +255,8 @@ static int vmemmap_optimize_pte(pte_t *pte, unsigned long addr,
- 	const struct page *page = (const struct page *)addr;
- 	const struct folio *folio = page_folio(page);
- 	struct page *src = pte_page(ptep_get(pte)), *dst;
-+	bool dup = false;
-+	int ret;
- 
- 	if (likely(vmemmap_optimizable_pfn(page_to_pfn(page), folio_order(folio)))) {
- 		dst = folio_vmemmap_shared_tail_page(folio);
-@@ -258,16 +264,27 @@ static int vmemmap_optimize_pte(pte_t *pte, unsigned long addr,
- 			return -ENOMEM;
- 	} else {
- 		dst = vmemmap_dup_page_from_list(src, walk->vmemmap_pages);
-+		dup = true;
- 	}
- 
--	list_add(&src->lru, walk->vmemmap_pages);
- 	/*
- 	 * Map the shared tail page writable intentionally. A lockless get that
- 	 * read a non-zero refcount before the remap can still do its cmpxchg
- 	 * after it. The refcount is zero, so the cmpxchg fails and leaves the
- 	 * page unchanged.
- 	 */
--	set_pte_at(&init_mm, addr, pte, mk_pte(dst, PAGE_KERNEL));
-+	ret = vmemmap_update_pte(addr, pte, mk_pte(dst, PAGE_KERNEL));
-+	if (ret)
-+		return ret;
++	if (!arch_supports_vmemmap_remap())
++		return;
 +
-+	/*
-+	 * We successfully overwrote the vmemmap PTE, so the page that was just
-+	 * unmapped can be freed, and if we mapped a duplicated page, remove it
-+	 * from the list so that it doesn't get freed later.
-+	 */
-+	if (dup)
-+		list_del(&dst->lru);
-+	list_add(&src->lru, walk->vmemmap_pages);
+ 	guard(rwsem_read)(&vmemmap_remap_rwsem);
+ 	__hugetlb_vmemmap_optimize_folio(folio, &vmemmap_pages, 0);
+ 	free_vmemmap_page_list(&vmemmap_pages);
+diff --git a/mm/hugetlb_vmemmap.h b/mm/hugetlb_vmemmap.h
+index c75faf3e5510..09d69da7aba7 100644
+--- a/mm/hugetlb_vmemmap.h
++++ b/mm/hugetlb_vmemmap.h
+@@ -74,6 +74,9 @@ static inline bool hugetlb_vmemmap_optimizable(const struct hstate *h)
+ 	if (!IS_ENABLED(CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP))
+ 		return false;
  
- 	return 0;
- }
-@@ -278,6 +295,7 @@ static int vmemmap_restore_pte(pte_t *pte, unsigned long addr,
- 	const struct page *page = (const struct page *)addr;
- 	const struct folio *folio = page_folio(page);
- 	struct page *src = pte_page(ptep_get(pte)), *dst, *tail;
-+	int ret;
- 
- 	if (unlikely(!vmemmap_optimizable_pfn(page_to_pfn(page), folio_order(folio))))
- 		return 0;
-@@ -294,7 +312,11 @@ static int vmemmap_restore_pte(pte_t *pte, unsigned long addr,
- 		return 0;
- 
- 	dst = vmemmap_dup_page_from_list(src, walk->vmemmap_pages);
--	set_pte_at(&init_mm, addr, pte, mk_pte(dst, PAGE_KERNEL));
-+	ret = vmemmap_update_pte(addr, pte, mk_pte(dst, PAGE_KERNEL));
-+	if (ret)
-+		return ret;
++	if (!arch_supports_vmemmap_remap())
++		return false;
 +
-+	list_del(&dst->lru);
- 
- 	return 0;
+ 	return vmemmap_optimizable_order(huge_page_order(h));
  }
+ #endif /* _LINUX_HUGETLB_VMEMMAP_H */
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
