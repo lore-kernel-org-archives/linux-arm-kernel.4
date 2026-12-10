@@ -2,106 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5838606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 15:28:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0426F606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 15:28:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=S9C8tso6;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IuyhfULu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OAuQVjNJ;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HgZmFwBP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ERz+7d39QrWBXSIHaDb+h/HkiaxDRemKHbEpai5Bmg8=; b=S9C8tso6DFPsJC
-	H8Wu3wJIagEq9WcyeCLQ7v/2P+qw/va2+C8SkoJa0osOaMN2Kw6kOK5DXF3IvtROlwu6zI3+L0ikC
-	J8qT73GaoqpAYb/IOP8AhWpa+377Hxs+/Bi1AnqlOsmM1AOy3jn4vnm9+SdUVXylSZ/VV5q0/DsPn
-	mNGqSib4NlGCoEyb7lv8ThYk+7ImKtBeP3iaGA128v5inRoWazL9mI3g5DzQ2DJzYQ+7EBl+jzFLV
-	tQ3Pbub+wORVBuRK2kh2M7ZYBjKEZF9qH6r+jaTR3Z7Z5MkawL8FvFLm/m73st4bwXN/s8aTZThdL
-	QzBKTicPb1kJqnKaWe+w==;
+	List-Owner; bh=TjmflsmW3S/HAOUIWLloYC8ea3bB/cYYpDKpzKUBadE=; b=OAuQVjNJRMBJK2
+	5+Y6TYPmTEYb0Z8OtzAH+wwP2RhcDH+KYtw+SI4v9gcBVsGIBljv9ljw7DDwxF8r282XnnPf3HhIX
+	vrq1OplIp427VzFwQNBkcadDGcb7QxSWsoQDPRSJv5EwlS3ATX/rNp3/Ev8RVLXiuwo6XuYR1dIah
+	i0q2Y/XSBBNQOKxBq2yOnkEazz6u+Zo1KwLn5rjgd5Gn7w8UG4FN6hKIRRb/4TYqjEKHSFCf0DplF
+	WO+KUfwTCqgOtOTmXcKs28DzrkWx5Hjlww2v7zV6wUZcM+LXozmK60sgOhwEBqhLaXdc5B2yq1mq2
+	VqS+W9I4o6IzxNM0rPpQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbg4M-0000000FjQT-2hgY;
-	Thu, 10 Dec 2026 15:28:30 +0000
-Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634])
+	id 1xbg4S-0000000FjV8-3aR3;
+	Thu, 10 Dec 2026 15:28:36 +0000
+Received: from mail-dy1-x1329.google.com ([2607:f8b0:4864:20::1329])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbg4F-0000000FjLW-2OiS
+	id 1xbg4K-0000000FjOb-0W9I
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 15:28:28 +0000
-Received: by mail-pl1-x634.google.com with SMTP id d9443c01a7336-2f037bc348dso19228955ad.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 07:28:23 -0800 (PST)
+	Thu, 10 Dec 2026 15:28:35 +0000
+Received: by mail-dy1-x1329.google.com with SMTP id 5a478bee46e88-3869f03af6aso1207421eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 07:28:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796916502; x=1797521302; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796916507; x=1797521307; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ERz+7d39QrWBXSIHaDb+h/HkiaxDRemKHbEpai5Bmg8=;
-        b=IuyhfULudKELmtmr+7TC6IFwO7vZHvxupRtThBKS7lCtOt9cUFbPx3Rstbo9dou+43
-         7IeQA63cvXQGQRqPeNChcriI5+F4/B91AiNG+WAG++ci+e0qr98HPA9QTvYVPjWDV5LS
-         aERA994FuYG/y1NdaMoPLqjdUbmk2MP+BHrHY9ADj+KoNc7djEK7wfg6WdmmUcZZeo53
-         S+Qp8mj7Fg7j5yvUp38flLZzlp5oQ6/QHsIZZ8qf+JTLxFYTh3cG1bG47fafnUJY17XR
-         n4vtdbKL2aJsWbn/Aki/dg3Bc7lqrxwSjRCstKNQrqj2V8f/BS2cRIIMcr5CcBiGmU3Z
-         ZcXQ==
+        bh=TjmflsmW3S/HAOUIWLloYC8ea3bB/cYYpDKpzKUBadE=;
+        b=HgZmFwBPSar+b3Gs/0vVxqxLnhrafOlMEMsV4M/3ek0R5w5iQAltDrQ5/fs7ktYe3E
+         NQXu2EDakFNMfCtWRrRuNhRmnjYYPeKlUhgDNnwU8uLJjuH+8ehtsyeXWbRrMia7wnsY
+         BnKYP83H0WqptHFnXbRsLtPux4KgAFDOFljv4Z3SsxnLhc0iXI+LLPP4G19OuP36PQHU
+         00rPu+BJgnG/YM8RaHWebzM2cgbTF63yvhzXPGX/RByu8cow2OcFnf3sakGyNpksqRoM
+         QCewwBteu6fogH5ZuQUyVpap8U/+Dg1bGB1ZYiUs8ZPBAWBzZ9Eny9lVrcudx3my5N3b
+         EIng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796916502; x=1797521302;
+        d=1e100.net; s=20260707; t=1796916507; x=1797521307;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ERz+7d39QrWBXSIHaDb+h/HkiaxDRemKHbEpai5Bmg8=;
-        b=mi57H3LltjZsmR9TzqvdPY5bfJKIR3tm3j1XWuGeCtEborota5/2BjCKipL9EctRnD
-         2vn3Gfg6pUyiOH5Ey3DimAGarhCh8NAh1oQ0XePizCeDmRABtxk2w0u63Y5N5u3gI7lb
-         dpP/vZmj7GrHVG8SVZfME80SSEWvnV9DVUeGmeE8RM52M27oCof7HWrawRltoxQfAJNJ
-         RoM1qV5Jhh76thCzozySAKSBXGselrufe0QMBYDpU9TSgQQxWQs91sFSxH5dWa/BKsG6
-         YH9zkID+p2Jbb2HmCQrVZFxHquiCQJGi2iDuYQUODOz7oYIOWt+8GR0xnqrNqKh6iq5L
-         DtyQ==
-X-Forwarded-Encrypted: i=1; AL+hErH98KcTIXn8uXP8KZGvvuvy4PQ5FT2QFvUrM3JVCRIScbsZco3iUNBdwuGNDlrlpe8Ad0QXIr8gWpHTG8YfWceY@lists.infradead.org
-X-Gm-Message-State: AB4q+uFbxzAvTsjk6OGxB8Qjt7almnGvl8eyGJ3uDVSe7W2JmbKFtMmV
-	oHTpOq9GvSO34IQwqxmzFRStkvTzoE28kmtDSoADZ99ZCE4JcjUie5Si
-X-Gm-Gg: AZFdTZfYA/o33H1NrSTsofQuaLnUNyanBWpfTV6TbW+8caP+ieOK4+RXEUBnf1dobGZ
-	EAmADp9Oa0KRhPeGHNBZ/YqQYMRWYx/ja1jw7VIyxMeuIJvs7FPZqkur8AD0wRb69npPoE99cus
-	2gxtv4Y6nZde8Pt4t8hehlVS7cEkh7kxaANiF7jBEXzW4fbtRzdDWKlX1hWVYcT7mNsUDCSOMSS
-	1YpWMw2qrH8a0Wzao+cX2DUU3Qx6eFWZsbA1Chf/QhyMTwN9NrXOd/Wz0baCTT3eCnOiuUlEWUi
-	ZGxNoHRC3+RziKc2qyA4vgd4Y3kkBKfO9EQH7WCrM4YsECt+NZiuKBDr8stukSUQkyawINj8spe
-	ug0ubtztoCNF/WX1TEIN0A/HkC4ebb7GXp0U7Xl94VeNkG5czvYDo6Ck4uJCB83nA4aVdpGp3qX
-	B9x7hN3zV/VHHNPT7yURPmD+o9UizfGDyG4Tzb3M/kXULWO2MW5pieGjlgJLDp6Bz0+ScHr5aXw
-	wZwPSwPsZHGm4ZiDnSZD3oibhzBKe0iK/Sfmq7s0I9X0TDVNG/E6x8lZiCQMjsKRk1JNJ1dfS8e
-	SCGtAMUN7mXCdYMJ+OXq+i0=
-X-Received: by 2002:a17:903:124f:b0:2ef:da10:bea3 with SMTP id d9443c01a7336-2f42c42f497mr74539105ad.11.1796916502253;
-        Thu, 10 Dec 2026 07:28:22 -0800 (PST)
-Received: from m3pro ([192.227.246.212])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b587dsm42142135ad.26.2026.12.10.07.28.16
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 07:28:21 -0800 (PST)
-From: Harry Bit <idleassetsd@gmail.com>
-To: Rob Herring <robh@kernel.org>,
+        bh=TjmflsmW3S/HAOUIWLloYC8ea3bB/cYYpDKpzKUBadE=;
+        b=ZIuKiA3DBcBE+J+v13vIHEQvEBk8yrSFLy98p/HFMVv/eBegI9KO659AS2fAibxmNe
+         3KQuHJkZIqo0OPGTgJvQT6gNkUTcqpzxoYtduzjpUTbWgEf4b3Nc2LoZlQwZDCsAbGqV
+         OsgoKtZcI0fBYXOuXR0O/2CLEiZ24DyFBaHf2dnRycRP55D2Qj4tJogYiBP+Zw4kEIoQ
+         0qx9kYgosQz1nJemJbl4+rrj7jA1jgsSWj9V3f9a6FPn5QblSYyBjqSUFGSxfrnTpj59
+         RU/mlctdyrmsUOI16UBKjPBDaNJbF+g5DpwLRxX0hMY99iPvzSovuU9TxizUxeSyLsWy
+         TmBw==
+X-Forwarded-Encrypted: i=1; AL+hErGgrfXYhR/LvSu+96fxtrIwtJaxCloha33OS5skGaPBJl+v91mlnIVv0nRVNJBCCYOkyREbxac0gLT7H7kGpRWs@lists.infradead.org
+X-Gm-Message-State: APuU4Z8pBe0OT22NN8MXV5CVMNjIzMzs7ZqNtOWkox7F9kyXdqxOOPLD
+	4Z24ySkFxY4WL9f7EAnXliSpLveBLK0YaDJ8STRI+c5G8KMHXHJE7u3S
+X-Gm-Gg: AZFdTZcYgF2SlLR7iXJmoAIPjlyn4VQiM3N2xoxrgaJlrl2U83o5UIUcauD6MkfK/qu
+	anrPrEeTMApenwpQSb/cjdsHxF9oz1s5ldDfhpjivMgSf8EYRSkSy0MhcsBI7pGXXAAE+Q172yR
+	b8GIa3mugdAGhQCJlW+x6gMCFWJE3nR3jFx1FN7K1dvCB75DGGYXUcuP+1iE9GyPG4H8InS1she
+	B3/G7DaYZOlRjg9EuwmlO+YQMjgL9IJirAHMaL+Z2JLOd4QLjrjzA9picTbkxDbvPD8PLIkPcfI
+	Y29vA4pxIS6YcCNdWBehDSrsSTCZJHMwL8yuHhK8ShMlmPvbUnrFBREgOhHTSDI3XgUiUi+YCvS
+	C+Roz8fd9J+XJfGqIzS38jdoaLg1WoHqiyIavsE93Mvaxkwh1+eHdyFrE8Re7z7SYcJwc/PqcQi
+	jn96sYDKeW0ZovoC0elth0dVb19UadIfg0Jjt4LUw5CD5efRTIXmeIQ1MJGj7qKo0dVBKkfN3ZQ
+	o4FFnLGc1ldg/PWpJhwWhILwO3799lFCm7dKu2E14mq8Lm8lPGbffxQ05IF1CrNHzH2ERtXO7pH
+	/cx+zJKiwFS6H6TJ83ZHiiIY4hs0UDESb+QpFtggdPIaIQBJD5SZejIkKvnX5k+Z4W6tkFE28ms
+	H
+X-Received: by 2002:a05:7300:7c13:b0:36a:79cd:12df with SMTP id 5a478bee46e88-389ccb01989mr4428556eec.9.1796916506776;
+        Thu, 10 Dec 2026 07:28:26 -0800 (PST)
+Received: from localhost.localdomain ([96.44.128.241])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befbcd8esm20780654eec.21.2026.12.10.07.28.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 07:28:26 -0800 (PST)
+From: Weihong Guan <weihong.guan@gmail.com>
+To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Cc: Weihong Guan <weihong.guan@gmail.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Linus Walleij <linusw@kernel.org>
-Cc: Drew Fustini <fustini@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Simon Glass <sjg@chromium.org>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Vladislav Leonov <vlad@zlab.su>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	soc@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Harry Bit <idleassetsd@gmail.com>
-Subject: [PATCH v4 6/9] perf: arm_pmuv3: add Phytium FTC310 and FTC664 PMU support
-Date: Thu, 10 Dec 2026 23:27:28 +0800
-Message-ID: <20261210152731.95070-7-idleassetsd@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261210152731.95070-1-idleassetsd@gmail.com>
-References: <20261210152731.95070-1-idleassetsd@gmail.com>
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 4/4] ARM: dts: rockchip: Add Luckfox Pico Mini B
+Date: Thu, 10 Dec 2026 15:28:09 +0000
+Message-ID: <20261210152811.1489983-1-weihong.guan@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261210130742.2028484-2-angelo.compagnucci@gmail.com>
+References: <20261208165948.1280063-1-weihong.guan@gmail.com> <20261208165948.1280063-5-weihong.guan@gmail.com> <20261210130742.2028484-2-angelo.compagnucci@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_072823_608911_9E3BE5A8 
-X-CRM114-Status: GOOD (  10.20  )
+X-CRM114-CacheID: sfid-20261210_072828_171244_B48FED68 
+X-CRM114-Status: GOOD (  16.96  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,48 +110,45 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add PMUv3 device table entries and simple PMU init helpers for the
-Phytium FTC310 and FTC664 ARMv8 cores.
+Hi Angelo,
 
-Based on original work by Chen Baozi <chenbaozi@phytium.com.cn>.
+On Thursday, 10 December 2026, Angelo Compagnucci wrote:
+> This partition runs to the end of the flash, and that breaks the
+> second flashing with the Rockchip USB loader (rkdeveloptool in maskrom
+> mode). The loader reports a flash of 261120 sectors (rkdeveloptool
+> rfi), that is 0x7f80000 bytes, so it erases and writes the NAND only up
+> to there and never touches the last four blocks.
 
-Signed-off-by: Harry Bit <idleassetsd@gmail.com>
----
- drivers/perf/arm_pmuv3.c | 5 +++++
- 1 file changed, 5 insertions(+)
+Thanks for testing 2/4 and this one, and for tracking this down. I see
+the same limit on a Luckfox Pico Plus (RV1103, also a 128 MiB SPI NAND):
+the rv1106 usbplug loader from rkbin reports 261120 sectors there too.
+Reads past it come back as 0xff without an error, even at sector
+1000000, far beyond a 128 MiB chip, so reads through the loader don't
+reach that region. I haven't tried writes.
 
-diff --git a/drivers/perf/arm_pmuv3.c b/drivers/perf/arm_pmuv3.c
-index 03359e078301f..b19dccb1a9198 100644
---- a/drivers/perf/arm_pmuv3.c
-+++ b/drivers/perf/arm_pmuv3.c
-@@ -1559,6 +1559,9 @@ PMUV3_INIT_SIMPLE(armv8_rainier)
- PMUV3_INIT_SIMPLE(armv8_nvidia_carmel)
- PMUV3_INIT_SIMPLE(armv8_nvidia_denver)
- 
-+PMUV3_INIT_SIMPLE(armv8_phytium_ftc310)
-+PMUV3_INIT_SIMPLE(armv8_phytium_ftc664)
-+
- PMUV3_INIT_SIMPLE(armv8_samsung_mongoose)
- 
- PMUV3_INIT_MAP_EVENT(armv8_cortex_a35, armv8_a53_map_event)
-@@ -1614,6 +1617,8 @@ static const struct of_device_id armv8_pmu_of_device_ids[] = {
- 	{.compatible = "brcm,vulcan-pmu",	.data = armv8_brcm_vulcan_pmu_init},
- 	{.compatible = "nvidia,carmel-pmu",	.data = armv8_nvidia_carmel_pmu_init},
- 	{.compatible = "nvidia,denver-pmu",	.data = armv8_nvidia_denver_pmu_init},
-+	{.compatible = "phytium,ftc310-pmu",	.data = armv8_phytium_ftc310_pmu_init},
-+	{.compatible = "phytium,ftc664-pmu",	.data = armv8_phytium_ftc664_pmu_init},
- 	{.compatible = "samsung,mongoose-pmu",	.data = armv8_samsung_mongoose_pmu_init},
- 	{},
- };
--- 
-2.47.3
+> I end it 1 MiB before the end of the flash, which also keeps the two
+> blocks that are marked bad on my board out of it:
+>
+> 	reg = <0x00a40000 0x074c0000>;
 
+I'll take that into v5, with your Tested-by on this patch. The reason
+in the changelog will be the loader's limit: the partition then ends at
+0x7f00000, 512 KiB below what the loader can reach.
+
+2/4 changes in v5 only in the SARADC's reg size (0x100 to 0x200, from a
+review); I'll keep your Tested-by there unless you object.
+
+Simon, your U-Boot series for the Mini B has the same ubi partition
+(reg = <0x00a40000 0x075c0000>), so it would need the same end.
+
+Thanks,
+Weihong
 
