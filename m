@@ -2,75 +2,149 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0497C606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 10:30:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA9C5606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 10:32:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DNxmL8sj;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0Y9q+bgo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dBa0JfzG;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Su2IKbB5;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YVNXBfWf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=bwPikqUmDugrseW0C2yMUTQtAl8DnVrFpspome+Eku0=; b=DNxmL8sjMFinyh
-	3sz9TAkRWYaIHWIZE5nklxWgCA0fnUf9LGa3kpXLth7HncAK5Cvpd+1AEBXyD5yuYJ7DmRlcLAb5i
-	bAlFVL5/MYjENKeFdN1R/fXEOeHuhGifonXsqjqGwgWAStDHyflQBE0MKjXiBzKXzgU1FTa1FPrIe
-	fh56hBeBP49pAGwVSkV4CrBoXy8udykfbTUrzL/qc3freBTC8SiSKV5sp9B0TEPRKmKbBoOMZODHD
-	DCWHyxiKjsV4KBu+ywV0I8X7LMGG1xLLEiUpjnOmIuv2p9lXi8fc4e0NWCQHg8lhmk34LMthyAgjX
-	RCI0W7M1KEckWI/Osw0Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=X5byt3vClgKo3Uo18++kZjxhn5Scvy53mdDxbW/Irt4=; b=dBa0JfzGReWi0muAnUvFvI4Y7I
+	sw6Ky2t1aac4ZSRBx69dVnbF4ExMnd4wIM1Q9En7DyzNFppGaYFlht1vBEEUA7Tg6J5d0/AXfI1i/
+	SiCj6eEf85sfrqVZteqkAUhU1Ln9NXuU1QDSMknNory5yxiiU5Wf6FMUMFqiF2w+etzOmB5Pbw8Iw
+	sgoOehTCN0nzUEh4ObUushnHySBc/R5dYXTlu62bcJj1ZpbRbPd7tf12b1+u6Kv1bVbwtI7h8T5iC
+	chUAhNE6CIGkvSIhcoLlMZp0c/WpSRZ326eztWyge8pD53Ws8Clgm28jP3fdtKkZBRrZFA847vHc3
+	dBR8YGtw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbbQI-0000000EZCz-34e1;
-	Thu, 10 Dec 2026 10:30:50 +0000
-Received: from smtpout-03.galae.net ([185.246.85.4])
+	id 1xbbRS-0000000EZUm-3K1B;
+	Thu, 10 Dec 2026 10:32:03 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbbQG-0000000EZBs-1OBl
+	id 1xbbRQ-0000000EZU9-0RAq
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 10:30:49 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id B33E24E418FB;
-	Thu, 10 Dec 2026 10:30:46 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 88205604ED;
-	Thu, 10 Dec 2026 10:30:46 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4110411ED274A;
-	Thu, 10 Dec 2026 11:30:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796898645; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=bwPikqUmDugrseW0C2yMUTQtAl8DnVrFpspome+Eku0=;
-	b=0Y9q+bgoX8jVVIUNFxlS5nyOvCM3OYPwjEbK0OVHZz8krrGkTUjUw2lJfT8Y1BI0nGE3Y/
-	odopuqIwYliZVgQBsfiZ/CbGIRrCnre/c0OYFPRQG3a28Pfe+BQHQDxifYF8qZRb4LvuKQ
-	rzMC7c3aT4nHo3TtbLg9nW/EJyJNGhXr8e+5o+uf+nliAEgErraanJJGOzNA8tWbAReIgi
-	oR//yiBi8kJ4MZxVtyAdM6jqy7Z4DVnC6NjjsOanvg+mKQ45/GuTAUMxqhWN8Y2B+9mwnN
-	QubLIcb7vszApCMMpvt+1eR+gPjf636Ihs+7Q408/BXCpaF55Am+lJy519we4g==
-Message-ID: <e3dbed9c-5b9b-41ba-8816-793949d6ff4f@bootlin.com>
-Date: Thu, 10 Dec 2026 11:30:41 +0100
+	Thu, 10 Dec 2026 10:32:01 +0000
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA69Bnm4013286
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 10:31:59 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=X5byt3vClgKo3Uo18++kZjxh
+	n5Scvy53mdDxbW/Irt4=; b=Su2IKbB5La4vO0Adb5yFcBT5N+L7+n7OL6rBvoGF
+	0My1PwT5dNyy4i31aKX8hwRMgqNOchqO9rtgy1aZC7r8C3ZOdz8p4raZiq41XaW5
+	yDKYWJsJxf6EsD91ZmzLCkj+Q5i3ZigS+52haWfSOObR4xtVmDhTD31z8VgBEK8z
+	o7cEF7naGpyiY3Xd468aFTjR7c2gsxV+kAOUHYe/ifR+6MeTCUF1pQ1585MRaYWM
+	bKyqefiM+jsnw/g9ZXRjdeKpuoJFJzk2T8uof2In18XvLdh1FnMFgle6Ym0WD+GH
+	uvjFwnbl5/4ramvqUW3JFc6mJ0WgLFvJjfiXnTYzxBhW2Q==
+Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfpje8xxp-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 10:31:59 +0000 (GMT)
+Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7db153cacb6so271059137.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 02:31:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796898718; x=1797503518; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=X5byt3vClgKo3Uo18++kZjxhn5Scvy53mdDxbW/Irt4=;
+        b=YVNXBfWf6lY/dWXw8PId9Oy0yfhv7GZOwg7iemlEhziD+aDjF5JOHIOPWQKfUO65O7
+         UmhFxILTmWBVhp3h6HU9LYvVFsrj43jVP0aW1P3exuwJnNP4Bky52T0fsf/gmIowaTlM
+         MQayiWBwx3tWncRrhs3VeoBu3lumTOv6kTXGJDbB1HG8otZ8f44OMiuixBanFJVKiaZu
+         oo/CmJW5jSyZgWc/mbWDQjh09Y/2nLq4OssT0oEjSFN+F0K9anQXaGHbGs8EL0dkiiD8
+         KFc70W+RxISUzTBMZNWgSpDhQP5OafQ6n9nOF3MVU7m0Q6gZLShdrbDszw3eIHL/wxUB
+         V+7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796898718; x=1797503518;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=X5byt3vClgKo3Uo18++kZjxhn5Scvy53mdDxbW/Irt4=;
+        b=KJfc0/QzrDnmQEy21MUM568nREgqa4UDdypvyGtxZFPGAUhF7afH7OUtQvjg2w77D6
+         qwtbOKF4LsxVdYoMlv2IkC+xrBbjL2HPZq1VyXeGrVueKjVuJrIRBSSOttX8H786pIpE
+         a/C615ClLbJPlebzxWOPLsoRgsg0lBDKiwsGi1CI1XdM5i35hiLcWghahUqBv++shk4r
+         bj8JQ4ICz8J9QPuawgJ7AesJPC6NYdTh3oX6+tO+XyhSHox4Z9fo+K+hK3LR52kIvUq3
+         NYOjhxfwaKD5/1WPyCTuqIe2FbdYvnc9OaV2z5ltTqtxlUHCJkKEDrGFuOV2hhIShaeF
+         JcRw==
+X-Forwarded-Encrypted: i=1; AL+hErGWiw20pzAY6gC+C3sQaIh/1iCu8iWbAwFVFJViTAwEGaNuYk+okPL0HoneVjwqgmqm+9ogSDhN0qhW6fjNPA2g@lists.infradead.org
+X-Gm-Message-State: AB4q+uHMtnwOO5EPzCtgWAkDjPAMO6iVaM5Teif+yAm550ZaN0VzZ7Xc
+	HmPduCzp3uXeuRymDRK023IZaE+xDWTC+p7/6uxSzOKrnXi57TzBdmtdV4h3mV+TDhbRMDFs4uG
+	xUgDCRbOfNwDA3k5dspR8j+1HP7HQUfd/C8C+lgbexACaEXMfKEhRrYC8AFeDRu17k/aD4UB27d
+	kkPw==
+X-Gm-Gg: AZFdTZcjNggMVNO34ce9oq/get/NJYt1HA6ByZOfbwVP+I5oKiqntkRylbx/v8PeCSw
+	7tK9DOH586xZWPjB+2x70wX5VgrQreRTzjXkl8wt/3DlM9NmWFqxUxR+zL/KIe9LQqhIHFufr3Y
+	xT/Lz+Xv8RqcIk6XWIZHCpIZFQsm23uV7ZF916Cp1eC9y7879bzy5ooKBnXtgpqlShyqW2iovkh
+	kafFIEUOVRajFjp2+ap2I8OROWcLudi7pOtRt8qP1tifn4PlajYZiDI5IeKnt1fBDV/umKDHt8b
+	uZtCgLJYaqwFNr/vQoWSIOFV4a8632al6MtVw8ZEtjMQXFO5a3/FoZ2oa65+o8/zAuNH5dxSuQ6
+	F9ykgg6lqbyDpubOfhAPymaDpczJpWklxNo30eFA6o9TePV7DvG5JqHM+DAI0+9TLInTdAg==
+X-Received: by 2002:a05:6102:6f09:b0:7db:1ccc:42dd with SMTP id ada2fe7eead31-7db48ac8f5amr2634291137.4.1796898718418;
+        Thu, 10 Dec 2026 02:31:58 -0800 (PST)
+X-Received: by 2002:a05:6102:6f09:b0:7db:1ccc:42dd with SMTP id ada2fe7eead31-7db48ac8f5amr2634273137.4.1796898717919;
+        Thu, 10 Dec 2026 02:31:57 -0800 (PST)
+Received: from mai.linaro.org ([2a05:6e02:1041:c10:7d20:e20f:a77f:4ef7])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0291f1608sm12439048f8f.40.2026.12.10.02.31.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 02:31:57 -0800 (PST)
+Date: Thu, 10 Dec 2026 11:31:55 +0100
+From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
+To: Lee Jones <lee@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+        Daniel Lezcano <daniel.lezcano@kernel.org>,
+        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+        Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+        Pengutronix Kernel Team <kernel@pengutronix.de>,
+        Fabio Estevam <festevam@gmail.com>, Peng Fan <peng.fan@nxp.com>,
+        Pengfei Li <pengfei.li_1@nxp.com>, linux-pm@vger.kernel.org,
+        imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 10/10] thermal/drivers/imx91: Use
+ pm_runtime_resume_and_get() in imx91_tmu_change_mode()
+Message-ID: <axp_mymRyrg1-cyN@mai.linaro.org>
+References: <20261203195529.3063246-1-lee@kernel.org>
+ <20261203195529.3063246-11-lee@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 2/2] net: stmmac: align BUF_SIZE_8KiB to 16 bytes
- within 13-bit descriptor field
-To: Chen-Yu Tsai <wens@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Arun Iyengar <aiyengar1990@gmail.com>,
- James Hilliard <james.hilliard1@gmail.com>,
- Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-References: <20261208145335.2357050-1-wens@kernel.org>
- <20261208145335.2357050-3-wens@kernel.org>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261208145335.2357050-3-wens@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203195529.3063246-11-lee@kernel.org>
+X-Authority-Analysis: v=2.4 cv=EdJd0/mC c=1 sm=1 tr=0 ts=6b1a7f9f cx=c_pps
+ a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=c92rfblmAAAA:8
+ a=VwQbUJbxAAAA:8 a=NXT0im3LJDLon-yWyvUA:9 a=CjuIK1q_8ugA:10
+ a=gYDTvv6II1OnSo0itH1n:22 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-ORIG-GUID: cbTiIi106bkdNIlvVA3N-VXDvoazJbue
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0MSBTYWx0ZWRfX3MpFDyeeESXm
+ A3FakGesMKaww6kpHpSVWcFoOz3CwA/RIYIwZUDr9rNapws3ehYi4nA7ogGjRHLFBh1tmKEXZ/y
+ Lfo9oJ+b9SjLs+b9Ke5vyiFvDn5sqCpHlAZZHMwTozcXbp8db7tdZT4InleAIauTReg+p4TY1fR
+ pM6GCsUNe03rHyqXjmHysp5MDwUB504rfNJ8Mv2P2zp9uAb44vhu2zGLm5KsCL9QVO0tR5Qgkq0
+ DqbBq6pihR+2y49yH3KMUD/NWahV5Lh3KDP3yMGJV84QRbZT+ABeU1kHT3KtyDSTvRVhtw9jepc
+ j7ho38twUsmdzkAYpthFaw7giLOEetxIGyeAyNAZcwnCicU2wTZ0+OY4bU1BEvoxhWkVo19gJN4
+ MOOAwJkVmU5dlKdESpB7Jfz0u3/yoYuFI/ZXFi7ZcAmGFftc0cbBYbqLFXF2/uzpd+3X/a053wU
+ FN6A6NkfpZpZiRAB9/g==
+X-Proofpoint-GUID: cbTiIi106bkdNIlvVA3N-VXDvoazJbue
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0MSBTYWx0ZWRfXymqelrEofzLn
+ 2qAXwhCEZiQAZB1ax5xYJGnfn+XTAEUZt8ctPOpTD20sTWcETcifekFdXGP687bkK5ZybpL820L
+ a8thUDU2hoWt2LmTSoNrEdZNrcbdAqA=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 lowpriorityscore=0 bulkscore=0 malwarescore=0 adultscore=0
+ priorityscore=1501 suspectscore=0 phishscore=0 impostorscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100041
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_023048_521187_235034CB 
-X-CRM114-Status: GOOD (  16.76  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261210_023200_222538_B1DA45B3 
+X-CRM114-Status: GOOD (  12.92  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,65 +155,27 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
-
-On 12/8/26 15:53, Chen-Yu Tsai wrote:
-> Commit 8137b6ef0ce4 ("net: stmmac: Fix RX packet size > 8191") changed
-> BUF_SIZE_8KiB from 8192 to 8188 so it fits in the 13-bit enhanced RX
-> descriptor RBS1/RBS2 field (ERDES1_BUFFER1_SIZE_MASK) and is a multiple
-> of 4 bytes.
+On Thu, Dec 03, 2026 at 07:54:21PM +0000, Lee Jones wrote:
+> When enabling the thermal zone, imx91_tmu_change_mode() calls
+> asynchronous pm_runtime_get() and immediately writes TMU control
+> registers before the device has resumed and enabled its clock.  On
+> error, it also returns without dropping the incremented runtime PM
+> usage count.
 > 
-> However, DesignWare MAC DMA engines require RX buffer sizes to be a
-> multiple of the DMA bus width (4, 8, or 16 bytes for 32-, 64-, or
-> 128-bit buses) [1]. Because BUF_SIZE_8KiB is used as the RX buffer size
-> across DMA descriptors and registers, 8188 (0x1ffc) is only 4-byte
-> aligned and violates the alignment requirement on 64- and 128-bit buses
-> (where hardware ignores the lower bits).
+> Use synchronous pm_runtime_resume_and_get() instead.
 > 
-> Align BUF_SIZE_8KiB to 8176 (8192 - 16), matching the 16-byte alignment
-> of BUF_SIZE_16KiB (16368) and BUF_SIZE_2KiB (2032).
-> 
-> This patch and commit message were drafted with Antigravity (AI coding
-> assistant) under the author's direction and review, and compile-tested
-> with W=1 C=1 on arm and arm64 (not hardware-tested). I don't have
-> hardware that supports enhanced descriptors.
-> 
-> [1] STMicroelectronics STM32F4 Reference Manual (RM0090 Rev 22),
->     section 33.6.8 (RDES1 RBS1/RBS2);
->     Intel Arria 10 Hard Processor System Technical Reference Manual
->     (683711, 2023.07.23), section 18.5.3.2.2, Table 192
-> 
-> Fixes: 8137b6ef0ce4 ("net: stmmac: Fix RX packet size > 8191")
-> Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
-
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com
-
-Maxime
-
+> Fixes: c411d8bf0699 ("thermal/drivers/imx91: Add support for i.MX91 thermal monitoring unit")
+> Closes: https://sashiko.dev/#/bug/linux-c0418783-a24c-4ee1-a794-72b47eb4dfce
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 > ---
->  drivers/net/ethernet/stmicro/stmmac/common.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
-> index 947eac0170aa..fe47760058d7 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
-> @@ -533,7 +533,7 @@ struct dma_features {
->  
->  /* RX Buffer size must be multiple of 4/8/16 bytes */
->  #define BUF_SIZE_16KiB 16368
-> -#define BUF_SIZE_8KiB 8188
-> +#define BUF_SIZE_8KiB 8176
->  #define BUF_SIZE_4KiB 4096
->  #define BUF_SIZE_2KiB 2032
->  
 
+Applied, thanks
 
