@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9148606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 19:37:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E6F2606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 19:40:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dxHZTnfu;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oYwvMx2C
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w4ZlwWLC;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xG9bX2c+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,100 +14,106 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2st7xJvgiGLxP8lao1E6WqNmp47hc+AgOA+eeR6YKK0=; b=dxHZTnfuYQykXOLzGxQSSr7jB2
-	147xOa9KsgorxODqRwF+M4UyBxzaSeEJ6LU0IiEoJoRhkv/ffbgMEX79HsORgmMJMwewh2uNdkq/n
-	tqB9uCW4h3KMxkEjoIfWVymceXAWnSfHChUHlWzQ/m1f5qeGbLAggcv7jVKEPv+gpfPwBSYjQFkZh
-	EyavtIwUEEDaFuhOiDtSIVMCCEmnJd4QdAqJ6xopAvkxadAL4SMx72Dj5YL11mODuuOx3eEnGPnEA
-	eSs7vHYeFNLsRAkx8Omk3VJsFOJQr+BuUmZDfvG8UaNptkfw1WHpfslbd5WZcZLsrfbf67Qan7CTc
-	LFig4Ykw==;
+	bh=cwnTEaTjD9GSl6TBD4gF+w0eq1tSd9sudlGmKkPOL28=; b=w4ZlwWLCy3J6xPSx14i5cksgys
+	nV5vUUpjiygfuS/t6ktyZs+pKA9SgrIrCCsb7tYaRIXVpb57IJuJlFwtQW0G19lL0BdTQUmUa8RbV
+	HpG3OewEr6a9Z/F1JSs2QrQ/11/UbVy6FrC0WH0Lya587t4CD93+aTjSp8YYofpYpD52d3YuSHbEZ
+	cfSaab/g2RAXe1LlgUg8b6gW2QJWt4uKyg5S464Bemt40kldNdPA/ipQ6KcPaUAYMfrSC3Uqg+QiE
+	XwqQNwnn0KdCljLAOrweGQjgYLvAgLtjqTUtz2GzcUXDa/yOMgbvDtzYBpIp4CDGf04l5AEPWQKez
+	Z37ykvNA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbjwk-0000000GPyf-3McA;
-	Thu, 10 Dec 2026 19:36:54 +0000
-Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
+	id 1xbk0J-0000000GQML-1pDh;
+	Thu, 10 Dec 2026 19:40:35 +0000
+Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbjwh-0000000GPy0-3wma
+	id 1xbk0H-0000000GQLL-0Npk
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 19:36:53 +0000
-Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4bc1c8e8e73so1191385e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 11:36:51 -0800 (PST)
+	Thu, 10 Dec 2026 19:40:34 +0000
+Received: by mail-wr1-x42f.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso80204f8f.3
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 11:40:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796931410; x=1797536210; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796931631; x=1797536431; darn=lists.infradead.org;
         h=content-type:content-transfer-encoding:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=2st7xJvgiGLxP8lao1E6WqNmp47hc+AgOA+eeR6YKK0=;
-        b=oYwvMx2CYYAsdK//5L6gcZiDiTOD+KouuGBm5O+4FeAFWynIo9m5rKdr+B/HQ2A/0i
-         jZ6wOgTAsEb2efgOpXHOGqa2mIKQZgRIB66D/NenZHyUtNRztInkRgiWhoqRlkAOiN2Y
-         ar/bxvy+Dwb4hBmfhpAE9H1jWcVucN1WgsWzwOHOFL6lZExbognT5LK389ob8vgpgGMY
-         wHDYRJ613eiR+e1xV2CqmQLaThyvwHjxpGRHsXv2/HP+sVWolx2rP7v77iMF45sR9EQh
-         URLb0qQF1u65YOBvI8NU/QgkOhxjhgQn6ZsekeQJ74Q+YcTrpFwN3w4nVe1cp+7HVzku
-         LsVQ==
+        bh=cwnTEaTjD9GSl6TBD4gF+w0eq1tSd9sudlGmKkPOL28=;
+        b=xG9bX2c+9IQECX5McDBvzaZ5t4MVZtYNqAYvGJ/cfRp18e4dcU2vNcg/t7hnyCUBRc
+         qG41+uvLdnyDSdoW+LMzECJZNHI6knS17kgIk5mwIlXuDJn+HzNB4Ky4fscXoMVDf0Eg
+         rKqJ/hGkNOH/M+ewERsKFZCALaXt+smXNKG8h+IzX0D3m4BBJ5wTangkEgzi8cmxnlPS
+         YtgnDbqFH4LJSkBj8KGe7rAMvrRfFQWqAaLqFPAtXyC3uqFqRB2CMkfLyjbu/Sk5GRcH
+         l5A2rsWq8zAm8Oz1d32mKZysRK5GW2lyhJC0ipgzRGyC96nO8KAXzA2dedpzDlCMa9gk
+         SZcw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796931410; x=1797536210;
+        d=1e100.net; s=20260707; t=1796931631; x=1797536431;
         h=content-type:content-transfer-encoding:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2st7xJvgiGLxP8lao1E6WqNmp47hc+AgOA+eeR6YKK0=;
-        b=2adIqyGBOLPmjpRBsgvFl6BoTKMT/W8O+BSaosL/I5JkIhRq/S2UOP93ki61dvdW4T
-         mVy/NsECi8GYbi6OxaBQR7DT/1AGyEfJPe6c17mVEvSbw97jFTxU6pDd+LzALZOJ61js
-         Zrl5I8d48rbkZOoEenepRK5VwuD+e/6l7COC0yUCx+KEbt7do2x2FSJHgvwWkISBd66W
-         T8i0rr1uh8x5PpEwrSp6FI5N3An0CUjkZeqGGdI6GN3h992/8Bb75QtURvmBFr4LlZB8
-         X0C8PdUvgQdzDCMhzzudMxorms+vQ59B7UMWUftvCetyuWAe63hko+uZ1zp62S3RKE1K
-         SiKQ==
-X-Forwarded-Encrypted: i=1; AL+hErFLZ3oaXte4yctOPL5JiCibKUGWUzhx4Cf0SNcbNgJboiEJMIIwwaeeaDHxGc/6RW4Jk7OcKiOl4nJ4SmsNMwWr@lists.infradead.org
-X-Gm-Message-State: APuU4Z+W09rlJzePp4uZw/GgBklhwpYcWy9F4VnDz3fXAiH9MwCdRvxi
-	7+UNXYteAiAc496DOnHecklv1j8Aagq4fKeQkgOgwJ3ofWQ7xgklfEA7
-X-Gm-Gg: AZFdTZd8GVLt0TOX+0Y+RicX6UjR13UIbM45KTnmkWkncnvQbCWYwNTK351WCmhmCc5
-	r1lV/B1oEHnZa8sHjL0P2DnmgJk+/1EeLYKIO4mXRIMpwlX3Ah37Vwht11vbX6se9VsICz9N64P
-	CkZzSwxC/Nt61AcTTTNILr7IU1j4dInk5jDq8h/SSWz3NY+QZKtRz/JKa5FkgQd15H4KQXWWE8j
-	2I892xj5CiQ7uGBHQSXcrJolv0Ihg2yX8P9pzTCTOym1Bn0hbhHRXFh71ROumljsPoNCqNNNdoR
-	6Z+GMTUDtHlfliF6YShQYtIefum0x9piKvuk2Asm75zqEVYFcua5l/OK2QUFSHVw40tHSslTW+o
-	hpVJCwqIpMMWjOVziBifT/Sl8m144KJUhKRoCtZy1B9X2BESjkPbz0HCbt4814RkmFZR/5VjAqK
-	sxT1xkG1pIENiIotJ3Ih50k3p/c0ZBsmBFYqBaLZ4VbNHfnyAs5xiQW+tA30eCJj4AMdSoiw7L8
-	YMKxYk0B8m2IkU0TSiDyu8Jq6dxdZ7WQh6lezL3KqbWlnLcs5lcCSKyFCPy3gTpjAe5TpNgzroZ
-	MCNYN9Nw8XnMiDmAOnvY4CZLCU6Q8LB+0exlrH5pGV3kpYi+GYhzn00pP9KGS/OOGEHuXBuOFYl
-	MDd3fP1SMKjH0x0ybRY8+E7/RwWMgkE1zWGr90iJmPWqi7U04qLo69QjDSGaZXjTGsZ6AJyrrMj
-	kcVlKmZjQqhb4KfIVXJ7fRJ9++UHaRi9rXeFcpn256TxPnZ/fi/ip6fWU2k3PpqnhKTRNX2MY3e
-	1s6xfW0qGz5nqONmpup7GOFIX3AKaSV+shpbOFleV1omVpmmuUDbaqONNNn25awEg==
-X-Received: by 2002:a05:600c:8715:b0:4a2:e0c:2b0a with SMTP id 5b1f17b1804b1-4bc27a152f5mr7136875e9.16.1796931409916;
-        Thu, 10 Dec 2026 11:36:49 -0800 (PST)
+        bh=cwnTEaTjD9GSl6TBD4gF+w0eq1tSd9sudlGmKkPOL28=;
+        b=aEIQtrWkqEdezF5M0P1XBnJxK8ENyHIMK2cr2X5q1HsFnrx0WBV0HfwjhIxbp7hssP
+         CHp3g43jyhmsE3pckP5QhLMeXdH/hL89AbdF46Kv2AYrJPyyxed3Tkuezdkh0syLTLUr
+         r3ceNgNz+1O6FBQzuwlG9L/NvbGJ0JxFdXfBJuLhHJrg/a0o87uUjjIZUsIEDDOXAk74
+         OpLSkzKtXxilnuSF4IfP6S0JAhgQO/dXFt7W02t+Ya4+ac8/vgZ8mQMfDGUNkSlqxcyy
+         VoYCqjJdXvYkAujooiU0d7s9gLVt1NJFKdBYoOm58CIeKWiTLhRSUyyG3d5RsG5koLDS
+         Ha0w==
+X-Forwarded-Encrypted: i=1; AL+hErEpxKhlXYFxm7EV3gL6LPL6i7S8WO08DvzNQJ51rOYK+q8JQFH+a+jhdbyHmZ2nvYJwkZ2wyqdIukfieoYPMFrS@lists.infradead.org
+X-Gm-Message-State: AB4q+uHyy2ZCuP8MHKfKeB2l/cwF/xiREoxL26nvEiqhK9RDRlZZJqOP
+	geuSKYTlWSJeVCStNBsOqyk4iQEBqF6iSCF1ocb+UNd2zoDHTLD48TuQ
+X-Gm-Gg: AZFdTZdes6GkYbw/iXFaDrOm87GhVuwxJiZo22qmJq1fy2wccCX3M49oMuWrPL9r98+
+	RGITAS1EBS/Uk3sJ7xe2g9SRzqZVdVymquYIOPabbiIx0GNAFAgKDXQCSkIwEgaV961cpXo1hNj
+	aIwZNbo9Vb/4cylfrRHWoUEdxTHs37JfUXbUD3TAVT4Lh+5djcYSuvPlWdFvtqdpnpu5pAjzjpt
+	qoVyceU/Ax+hPMTOiAHhUonip8qe7YDbTqomU+BsPeLZqrGGuDN/45hdV912FEVrtBMhR3fJd0J
+	f6w9RE7LYA+y2T6GJVCu6J+1a6JtOsz01StporjZQMSUSGULQRR0/AHg8//qgsWSNsyhfLupBxD
+	kFlMSegJ/FYq3ckOGaEJ8EPuNO0FRXgZvKELPVm8yCybsVR8y0wr0xRPdzdkiC2veQo80mu/CGR
+	Woe3rnB/TwSJZksf2IDolBFRWihQ+s94QOwPcq11MhGAtxRdrx6qZ5Cw/i2oAQMm3krkJr/WomC
+	9rNZzbNjG6z6YzFsCZ+PghkXF2902aokqED42DUwXmz0rLFpq0vTZbwv6Wmi+H0FzuYt+lJjOHG
+	6jvNEbkOUydYJeuwC3G1FqhjO0e6GFwNhEhk6bHt8qgd1+NxQxXMFCg/SxI2I2ANgdUXAn4xTZl
+	fLvGzRvcE/qsh5qa4l0yId2uen59chRbnx9FqaVSmeVRuXWicKSPZciXuLyjYV8QEcCatAzgN7b
+	jw9dol8ZiTIph2zLOa+zBo7TwNC64dOYyqUTfeJ4R2PMa4lNCPpI8dbp7eczvhoJ1avJtq4jMLo
+	CkFpz7LhGVqEzimCGy+kpO2f5bbTip/KY5bLikjXnW7k83VG64khcPQ
+X-Received: by 2002:a5d:5d01:0:b0:48d:db77:d124 with SMTP id ffacd0b85a97d-4e33afbd9d0mr582623f8f.6.1796931631066;
+        Thu, 10 Dec 2026 11:40:31 -0800 (PST)
 Received: from jernej-laptop.localnet (213-161-4-90.dynamic.telemach.net. [213.161.4.90])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27f2b355sm5177855e9.9.2026.12.10.11.36.48
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34290bac8sm376864f8f.48.2026.12.10.11.40.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:36:49 -0800 (PST)
+        Thu, 10 Dec 2026 11:40:29 -0800 (PST)
 From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?= <kwilczynski@kernel.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
- Vinod Koul <vkoul@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Samuel Holland <samuel@sholland.org>, Lee Jones <lee@kernel.org>,
- Alastair D'Silva <alastair@d-silva.org>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Enzo Adriano <enzo.adriano.code@gmail.com>, devicetree@vger.kernel.org,
- linux-pci@vger.kernel.org, linux-phy@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- mfd@lists.linux.dev, linux-kernel@vger.kernel.org,
- Alastair D'Silva <alastair@d-silva.org>
-Subject: Re: [PATCH v2 4/9] PCI: sunxi: Add Allwinner A733 DesignWare PCIe host
- controller driver
-Date: Thu, 10 Dec 2026 20:36:48 +0100
-Message-ID: <nXbeYcJ3QgSiJr27JuaJKg@gmail.com>
-In-Reply-To: <20261130052450.177136-5-alastair@d-silva.org>
-References: <20261130052450.177136-1-alastair@d-silva.org>
- <20261130052450.177136-5-alastair@d-silva.org>
+To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Guo Ren <guoren@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+ Samuel Holland <samuel.holland@sifive.com>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Inochi Amaoto <inochiama@outlook.com>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Chen-Yu Tsai <wens@kernel.org>,
+ Samuel Holland <samuel@sholland.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Han Gao <gaohan@iscas.ac.cn>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Maxime Ripard <mripard@kernel.org>, gaohan@iscas.ac.cn
+Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Paul Walmsley <paul.walmsley@sifive.com>, Palmer Dabbelt <palmer@sifive.com>,
+ Conor Dooley <conor@kernel.org>, devicetree@vger.kernel.org,
+ linux-csky@vger.kernel.org, linux-clk@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+ linux-rtc@vger.kernel.org, Icenowy Zheng <uwu@icenowy.me>,
+ Han Gao <rabenda.cn@gmail.com>
+Subject: Re: [PATCH v2 08/17] clk: sunxi-ng: mp: set the update bit when changing the
+ rate
+Date: Thu, 10 Dec 2026 20:40:28 +0100
+Message-ID: <ciz2BJlESMKw51dH9QHMMw@gmail.com>
+In-Reply-To: <20261208-v861-v2-8-5f227d05c20a@iscas.ac.cn>
+References: <20261208-v861-v2-0-5f227d05c20a@iscas.ac.cn>
+ <20261208-v861-v2-8-5f227d05c20a@iscas.ac.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_113652_009764_DB650142 
-X-CRM114-Status: GOOD (  22.21  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261210_114033_296924_3E82E12A 
+X-CRM114-Status: GOOD (  15.04  )
+X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,115 +124,50 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Alastair,
+Dne ponedeljek, 7. december 2026 ob 17:09:47 Srednjeevropski standardni =C4=
+=8Das je Han Gao via B4 Relay napisal(a):
+> From: Han Gao <gaohan@iscas.ac.cn>
+>=20
+> Like the divider and mux clocks, an MP clock with CCU_FEATURE_UPDATE_BIT
+> needs the update bit set for new divider values to take effect. Set it
+> in ccu_mp_set_rate() as well.
+>=20
+> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 
-On Mon, Nov 30, 2026 at 04:24:45PM +1100, Alastair D'Silva wrote:
-> Add a DesignWare PCIe Root Complex glue driver for Allwinner A733
-> (sun60i) SoCs using dw_pcie_host_init().
-
-a few comments on top of what Bjorn and Rob already said. With the
-SerDes node from my reply to 2/9, the syscon goes away from this driver
-too.
-
-> +config PCIE_SUNXI
-> +	tristate "Allwinner A733 (sun60i) PCIe host controller"
-
-The driver provides an INTx irqchip, which can't be safely removed.
-Other DWC drivers with one (pcie-dw-rockchip, pcie-uniphier) are bool
-and use builtin_platform_driver() without .remove.
-
-> +#define SERDES_PCIE_ITS_TAGT_DEFAULT	0x00000345
-
-This is the reset value, and MSIs work without writing it, so it can
-go.
-
-> +#define PCIE_APP_CLK_CTRL		0x0800
-
-The BSP never writes this register. Where do these bits come from?
-
-> +#define PCIE_DEVICE_TYPE_RC		BIT(6)
-
-I'd write the whole register in the init callback, with the device
-type set to Root Port and LTSSM disabled, so the link can't start
-training before the host is set up.
-
-> +enum sunxi_pcie_clk_id {
-> +	CLK_ID_AUX,
-> +	CLK_ID_SLV,
-> +	CLK_ID_MSTR,
-
-These are the ITS clock and reset. They are needed: without the clock,
-every read an endpoint does times out. The DWC binding doesn't allow
-"its" as a name, so I used "pcie_inbound_axi" for the clock (like
-i.MX6SX) and "mstr" for the reset.
-
-> +static void sunxi_pcie_app_irq_handler(struct irq_desc *desc)
-
-The INTx bits in SII_INT_STAS0 latch the Assert_INTx and Deassert_INTx
-messages, they don't show whether the INTx is still asserted. If it
-stays asserted, no new message comes and the interrupt is lost. The
-driver has to track the level from both messages and retrigger the
-interrupt on unmask while the INTx is still asserted.
-
-The Root Port's own events (AER, PME, link bandwidth) come on the same
-interrupt. The Root Port has no MSI capability with the DWC MSI
-controller, so the port services use INTA, and these events need to be
-handled as INTA too.
-
-> +	irq_set_chained_handler_and_data(irq, sunxi_pcie_app_irq_handler,
-> +					 sunxi);
-
-Please install the handler in .init and remove it in .deinit.
-
-The BSP DT also lists the eDMA interrupts (SPI 136-143). Without them
-dw_pcie_host_init() prints "Invalid eDMA IRQs found", so please add them
-to the binding as "dma0" to "dma7".
-
-> +	/* Enable AXI completion timeout response and clear coherency regs */
-
-The BSP doesn't do this. If it's needed, please explain why in the
-commit message.
-
-The Root Port also has a VPD capability with nothing behind it, so
-"lspci -vv" makes the kernel print "VPD access failed". Calling
-dw_pcie_remove_capability(pci, PCI_CAP_ID_VPD) in .init fixes that.
-
-> +static bool sunxi_pcie_link_up(struct dw_pcie *pci)
-
-The manual marks these bits as write 1 to clear, so they probably stay
-set after the link goes down. The default dw_pcie_link_up() is fine,
-please drop this.
-
-> +static int sunxi_pcie_start_link(struct dw_pcie *pci)
-[...]
-> +		gpiod_set_value_cansleep(sunxi->rst_gpio, 0);
-> +		msleep(PCIE_RESET_CONFIG_WAIT_MS);
-
-PERST# doesn't belong in .start_link(), and dw_pcie_wait_for_link()
-already waits PCIE_RESET_CONFIG_WAIT_MS.
-
-As Rob said, PERST#, the PHY and the slot supply belong in the Root
-Port node. I'd move the whole power up sequence (supply, clocks,
-resets, PHY, PERST#) into .init and the power down into .deinit. Then
-the core handles the error paths, and suspend/resume only needs
-dw_pcie_suspend_noirq() and dw_pcie_resume_noirq(). Note that the PHY
-needs the power-up reset deasserted and the aux clock on before
-phy_power_on().
-
-> +	dma-ranges = <0x03000000 0x0 0x40000000 0x0 0x40000000 0x3 0xc0000000>;
-
-(from 5/9) The BSP has no dma-ranges here. Where does this come from?
-My version runs fine without it.
+Acked-by: Jernej Skrabec <jernej.skrabec@gmail.com>
 
 Best regards,
 Jernej
+
+> ---
+>  drivers/clk/sunxi-ng/ccu_mp.c | 2 ++
+>  1 file changed, 2 insertions(+)
+>=20
+> diff --git a/drivers/clk/sunxi-ng/ccu_mp.c b/drivers/clk/sunxi-ng/ccu_mp.c
+> index 7cdb0eedc69b..e1407e439889 100644
+> --- a/drivers/clk/sunxi-ng/ccu_mp.c
+> +++ b/drivers/clk/sunxi-ng/ccu_mp.c
+> @@ -243,6 +243,8 @@ static int ccu_mp_set_rate(struct clk_hw *hw, unsigne=
+d long rate,
+>  		reg |=3D ilog2(p) << cmp->p.shift;
+>  	else
+>  		reg |=3D (p - cmp->p.offset) << cmp->p.shift;
+> +	if (cmp->common.features & CCU_FEATURE_UPDATE_BIT)
+> +		reg |=3D CCU_SUNXI_UPDATE_BIT;
+> =20
+>  	writel(reg, cmp->common.base + cmp->common.reg);
+> =20
+>=20
+>=20
+
 
 
 
