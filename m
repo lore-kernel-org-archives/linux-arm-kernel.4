@@ -2,73 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FA33606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ACB8606A31D
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 22:40:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bu6/z+YR;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdmQu/rm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=p+TJs2cL;
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Bbw53RM6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+AAK2oWnVnx/V7YB+t4on5L74clIOvXSbcxnOpWA2+c=; b=bu6/z+YR0LEEXW
-	/usBRZbbqnBJTvECqrtfulLIjhuqeH4YU/bAAvBuUAUZ24dgaZP1uBsm70KOcMkZJ4j/2nHe1FxLq
-	BEXzHG+3LBjd9VZgudjqj2NbwhLw1HlsXlLs/lOGCimt5IE30UqESLczTOYTCPjHs8sRFmnOsX6VN
-	71S7/2sh4D9x0z09phWx/vnYrmMEdZzUwUIjfmiocPYhhLnAyTOPMiQr91lBIAuJ0OH7Jd5PLs0q+
-	+kuxPANjUU5u5njUqUXyssO9NsQGCMqfKBxll9xkzF8JSNpMseHj6yxt5pNXZDwPClX3/gAOh5T4v
-	yJ9iVV5Uww7l8s+4weCA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=yDHOgJS77zdw3YxkRvTBTF0lRGHzcRN1MsKkbXUV2Ro=; b=p+TJs2cLzxIPiSI4wPGsvo39q4
+	mGqiO8O8HQL69cdfBAEdg35BoSAK0RcJsHQk7u8YaqgJD53/8D8+E+AB3IAKgg67swKdArzWfZLP6
+	/5+MjjlIGBEMhx76V9N1UBI5Bihj9Ay/c1IZJ6NnL8Ft1xQNs/gEoJa40fkTtM4xbhlkzblhTtpdM
+	elY3CGSOZ8g7qAxwE1ZBhO1R0R3BF3JJ1350qwIjia7Tr3cfs18Qly5cB1ni8yWiCvoaySX93GkgE
+	AOPHVuxEGs8Uv1QqtN3D/31S6Yr/U4MhT1FDSU8YhuHQbeSur+eaEXxcx+QRhTwZz+O3Uqs1l+L/i
+	XbLOs52Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbmo5-0000000GnJy-0Gd2;
-	Thu, 10 Dec 2026 22:40:09 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xbmo4-0000000GnJu-48oB;
+	Thu, 10 Dec 2026 22:40:08 +0000
+Received: from zeus03.de ([194.117.254.33] helo=mail.zeus03.de)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbmo3-0000000GnJn-2fu4
+	id 1xbmo1-0000000GnHf-1LSD
 	for linux-arm-kernel@lists.infradead.org;
 	Thu, 10 Dec 2026 22:40:07 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5D76744114
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 22:40:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 404D81F00A04
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 22:40:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796942407;
-	bh=+AAK2oWnVnx/V7YB+t4on5L74clIOvXSbcxnOpWA2+c=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=XdmQu/rm9V8yZOaJJt5odNO9nifXd0Cj0qPRrfHJnQgrNxOvD/Z9RoFpUQmfB9e6z
-	 R7rWYulhe3ZQuyqPxDIxVYZb5j7GGfUcN2UexPJeROZzxC2YDgW3qfAvIQWmXFMDUR
-	 XxFpGk/y94O9uRFFWD+Ip3BMKKQv9kDD4aoOQqtqixronHoId11w71r9ty0ZF+bHhD
-	 gBVQAMZGWR1WjgC6FwVFaoQgy+9Pyssfy+VehICtmrNRMlIXmL1KB9K2n7ijCy9TGD
-	 rM3ilHadH2KX5TkcNomLvbA2pX2Vcy5CvYd+xn8dRuoLNHykE5lCvpyv7Hm7aukQAu
-	 K2B1/+Zoisq8g==
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3b02ef6d489so3744201fa.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 14:40:07 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGKsc00NiSQkzysiOQL8iGrkzsRghYK6Ndd8c/Pe12mVTnGGsZB0Z1vZtnbIehrSZXHYgQjBMAL5fIk0Qfhn7HS@lists.infradead.org
-X-Gm-Message-State: AB4q+uEtpTH/wRgcDWEa/e9L7qoWpz+fJQWnfyMCl0eFGC8IjpFx7RyJ
-	pAoTuqrWKUcMoW57QYcDOMFFu3Odx4sdnVhVQrZIT682OCWlwfZ7z9cWWJ1+uoPtgn5eeQv3g2N
-	FBS6wyzGqdvrZrXjS0WUoAmBeMO9Bspg=
-X-Received: by 2002:a05:6512:2244:b0:5c0:a4e:5ceb with SMTP id
- 2adb3069b0e04-5c50555cd08mr156342e87.42.1796942406066; Thu, 10 Dec 2026
- 14:40:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=yDHO
+	gJS77zdw3YxkRvTBTF0lRGHzcRN1MsKkbXUV2Ro=; b=Bbw53RM6a+2/ITHGLFsx
+	fdgyMkXCCuhUPP1xd9NO7pXi+oH5b8Cdi9T57zkxAmi88FNnZoUtRlGSSqshKOOd
+	HKgito6h5FOATRE7xK22pyOrCuj90CrwwfT7fcMIfhJ2Qb+bBDmJYGH1nW9xxZuT
+	q9b+gHYNfIMDQ5a6dOHV1SJV86fSbj6afGmRkWj7cP8l5WAASf2sSqAJeY+wBT3+
+	utN1zqR0S4pGuaYw7l5ZvennBC//GUaU8Yu7Qi+79SXbmuIqSVx/2YWatqw8l4tM
+	O2cz0lyQ7OnMKLaF8IXVc1mI+9ajmAN4hzEC2w9ZNfZEMdx4vP5ue33sMijAWRnT
+	Ig==
+Received: (qmail 940739 invoked from network); 10 Dec 2026 23:39:57 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 10 Dec 2026 23:39:57 +0100
+X-UD-Smtp-Session: l3s3148p1@OnY8QU9igIQujnuq
+Date: Thu, 10 Dec 2026 23:39:56 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Frank.Li@oss.nxp.com
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Andi Shyti <andi.shyti@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	"open list:FREESCALE IMX I2C DRIVER" <linux-i2c@vger.kernel.org>,
+	"open list:ARM/FREESCALE IMX / MXC / LAYERSCAPE ARM ARCHIT..." <imx@lists.linux.dev>,
+	"moderated list:ARM/FREESCALE IMX / MXC / LAYERSCAPE ARM ARCHIT..." <linux-arm-kernel@lists.infradead.org>,
+	"open list:RENESAS R-CAR I2C DRIVERS" <linux-renesas-soc@vger.kernel.org>,
+	"open list:DMA BUFFER SHARING FRAMEWORK:Keyword:bdma_(?:buf|fence|resv)b" <linux-media@vger.kernel.org>,
+	"open list:DMA BUFFER SHARING FRAMEWORK:Keyword:bdma_(?:buf|fence|resv)b" <dri-devel@lists.freedesktop.org>,
+	"moderated list:DMA BUFFER SHARING FRAMEWORK:Keyword:bdma_(?:buf|fence|resv)b" <linaro-mm-sig@lists.linaro.org>
+Subject: Re: [PATCH v2 1/1] i2c: use dmaengine_get_dma_device() instead of
+ chan->device->dev
+Message-ID: <axsqPDbGlw7tpjQE@shikoro>
+References: <20261210033236.569603-1-Frank.Li@oss.nxp.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261208184412.470788-1-andriy.shevchenko@linux.intel.com>
-In-Reply-To: <20261208184412.470788-1-andriy.shevchenko@linux.intel.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 23:39:52 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnSZZhL29_L7_yEeUgkDn4h7GzDcKCMmoUxYq8cAyneyw@mail.gmail.com>
-X-Gm-Features: Aa3M54p9JiF5RvC6mfuj5R5o3X8fWmFhfBxuLNaDYAPg7mRuaaYNo5cAf0Zo5Xg
-Message-ID: <CAD++jLnSZZhL29_L7_yEeUgkDn4h7GzDcKCMmoUxYq8cAyneyw@mail.gmail.com>
-Subject: Re: [PATCH v2 0/4] gpio: Unify the GPIO controller node check
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Lee Jones <lee@kernel.org>, 
-	linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Bartosz Golaszewski <brgl@kernel.org>, Jacky Huang <ychuang3@nuvoton.com>, 
-	Shan-Chun Hung <schung@nuvoton.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210033236.569603-1-Frank.Li@oss.nxp.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_144005_655486_9B4DA424 
+X-CRM114-Status: GOOD (  13.48  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -86,27 +92,31 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 8, 2026 at 7:44=E2=80=AFPM Andy Shevchenko
-<andriy.shevchenko@linux.intel.com> wrote:
+On Wed, Dec 09, 2026 at 10:32:34PM -0500, Frank.Li@oss.nxp.com wrote:
+> From: Frank Li <Frank.Li@nxp.com>
+> 
+> Replace direct dma_chan::device::dev access with the proper
+> dmaengine_get_dma_device() for consumer API.
+> 
+> chan->device->dev is not always the device used for DMA mapping.  Some DMA
+> engines support per-channel IOMMU mappings, so different channels may use
+> different DMA devices.  dmaengine_get_dma_device() returns the correct
+> device for each channel.
+> 
+> This also prepares for making the DMA engine provider data structures
+> private.  DMA consumers should not access DMA engine internals directly.
+> 
+> Signed-off-by: Frank Li <Frank.Li@nxp.com>
+> ---
+> change in v2
+> - update i2c-imx
 
-> There are handful of drivers perform the same check in different variatio=
-ns
-> over and over with a potential to make subtle mistakes. Unify the check b=
-y
-> providing a new helper and convert a few users as an example.
->
-> Changelog v2:
-> - fixed typo in a new helper (LKP)
-> - fixed OF node cleanup in gpiolib-shared
-> - collected Linus' tag
-> - based on previous patch against gpiolib-shared
-> https://lore.kernel.org/r/20261208171828.403210-1-andriy.shevchenko@linux=
-.intel.com
+This is not helpful information. But the code looks okay.
 
-The series:
+> - use dma_dev var for i2c-rcar.c (Wolfram) and i2c-sh_mobile.c
 
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+But this is and the new code looks much better.
 
-Yours,
-Linus Walleij
+Applied to my for-andi branch, thanks!
+
 
