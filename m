@@ -2,104 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 984B1606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 05:51:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55AE4606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 06:00:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M965aUFt;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=WqDZicLn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a/O8sbzM;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqaa16EA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wJ8uknUV8jQRiynfpn1eZnOoK0t9ZqRa0QXs/OVGm3c=; b=M965aUFtPZhNqy70/oEgiKEYkW
-	TL6WQj7bScFwtdmRPsPDL/o7UF1VJanORyZj531u0UA3SWwkGJZe7b5bX+fol32v/oE4jHQsZq8CX
-	lAhNAmcBsUemheg/CdXuYZsk0GXkZMpgJzyuhak2iLm/DJ7YnD4oqUQWVi6rFYA48u0ypbIYALgZ9
-	aplgvODeBldUr0mi9W/bV68lIiLzyaPj3maWgziNssn2fZuQFjFKaPQvSFZJpiadK5SUefaEtQc8R
-	FKlkMN87Xx14WUYw3Up3uwAe/jSjOS87nRbJ9FVn9qpHelcYR8/vR4ZSM+HkLEWcRYW4RD6/LvrAm
-	2c+O6DGQ==;
+	bh=XeZXgqWr4ITJmc8kNOjU5UVR76OjZouaMuKU3r4tv4w=; b=a/O8sbzMWi4A0vlli70BL1tiCr
+	jS9GlzQfRR34LzEEjdUsKg4m1k6MffaoZielIGxJYjPDENlwJPebOpXD120v+nk5jFwQvTECibdof
+	VXWHMBiPbmlYtHESkSiKQ+RfK4gKVFU7d6HZa8aMuDj3h0LVT+hEU3k5l7XbLdP+m238igupzoKiw
+	lCI3qpLSNuSIWK3yabEj2Ugo2bcom6WH9t799iX8aP09xh91yGbUWu4oN3IJYD9WiT35bfYloNzSy
+	+AtgiB8wFl9QIQ/B8HY38+4tAQsM5S5Fd22mMkJa6Z/lJT3E2bHuuAffBmMFw57Kuf82oWJzsnUHP
+	QNpInH6A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbX4L-0000000DvY0-07oL;
-	Thu, 10 Dec 2026 05:51:53 +0000
-Received: from mail-pf1-x433.google.com ([2607:f8b0:4864:20::433])
+	id 1xbXCO-0000000DvvT-0DeQ;
+	Thu, 10 Dec 2026 06:00:12 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbX4H-0000000DvXJ-2FjT
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 05:51:51 +0000
-Received: by mail-pf1-x433.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so840572b3a.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 21:51:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796881905; x=1797486705; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wJ8uknUV8jQRiynfpn1eZnOoK0t9ZqRa0QXs/OVGm3c=;
-        b=WqDZicLnSR9aPSDvT6D5Oh7PDwhEaS19YmNukjY53cIFOr21TRGoiGCgDyBoy1AN7H
-         m48VZW9caKutak2CofmPGy7OoU6dHdGf2wYOc45GV5VaOxBXkHSQql+ItKABr65EX/zc
-         AHdkiKexan9dc+Pokuk/5uwtle+k+yy4QgCjR6uZXBtiKTH6JLkve8kLuUiEP8NhVgF3
-         os4zNccrVJdCi1ug+Cc9F5pr7k9Ke3UqdwbHoLSFqpTF1A1812fgrxQVITAqjbGZS9wa
-         nekyY2M5JbZXYRsD9AsOORYtqViXwie8IWissgs7q1NqIwHZK53SZEX5bZ3sjamR/bij
-         R5uQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796881905; x=1797486705;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wJ8uknUV8jQRiynfpn1eZnOoK0t9ZqRa0QXs/OVGm3c=;
-        b=cMa8cqgB4iKdMVXcLw+6e1clSemaRPtV/soVL8F1/h+4teWmKFMUp5ZgmpjdHY46Xc
-         yd5CY4kIW+24wg/oD2UOR/dWeBJ2PgY9sZnIN848M95XdQGxL8HA2N7DyZ1qY3euESH1
-         d9oLRkJIKKK7KcwjKGZaHCI/nNQUS3vi6mycZlSbu4Tpmz/TR3empP9Hm8M/WP5kx5hu
-         ssVpXL8J8+Q2WzrfmSS35RPz2gEIGk20tfj8P0l8BaaXbOaMzfaIOU4NVq05SGBPlext
-         IRRN0k2Kc9zDkzC+tdVUsWUNQTVSGuYUS4TcVxC3Ls2snyld65Nz938h42w6+C/Xjmgv
-         7I9Q==
-X-Forwarded-Encrypted: i=1; AL+hErGVX2KBK48DVBPB3PD6y/Vw4v1dD0C4XgpBWJHvMYjnZQ+/INj/rcMkjs19MD9Zdx4u9DsSMPF3M+Idw9coZVgp@lists.infradead.org
-X-Gm-Message-State: AB4q+uGSrDSPgOZXbcJfNUTLa/hATIYDZdgySzXqXrc+DD+rxaSJxS08
-	A1+FcPqgU+E44WOm2n6s4PeBafd+j+6hK49tRiIG1ibaWlvwL9quQofD96bLxvw9R/E=
-X-Gm-Gg: AZFdTZdBbmS09f4ZBdOG9+9565klvcsccc7+REnmkKw1iVnBbBYUgPQ+4H7+Pwlycr+
-	N+Dqv1mzj56WbrnChGEyHDQMOwY/Vd5L27qb/R06x7DteQ10UmzWgr/b9RzDaeHcVKjDhwtHIvh
-	8hkfqt0CWyc+5v+wPe/c3PkonCpVwLvx+tqb3RbOhOlJryagnGfjTcDo7clksJ9JVEOVX/inJvr
-	D26qsK5JSoz2dgHI/8hBvqW4Xt+vjtG2JLbAeNfPWZxp1QpsA9eGqPfyKll1UYvDg13ADzlXycM
-	R0LxYq/tRWHgbWrQjvqFb+eE4lBhAKGacyxDjYUSEsvH8W5JK4aX2ZqQetVYyhtESu7PqXNLAXA
-	sRw+6bOk3ylsImAJPNrk4lx3s8ty/AaeN+AAbMikpwi7PhDhqGO9lT187UTm0R0RZtVuzVxhPcd
-	dCizw2L/g8zt1W4THN9WJZdnmM50lQN1QD2cTaG5mvecB3rNrfaSSGS7GEHvVhdS7fyI9yXezpJ
-	bg6p9bjovF7I6+9IwB082NNCgFZx4sNu3juEAKOL2QoZEiPbg3rdatQDDGOHxPs8auRgQhHpiYV
-	IdYcfza/+t9Bh8DT1C25L9FWX8q11vEk7OfcKRMkCnvT+XeZnBk/nRZ12JPKHcsF5sk=
-X-Received: by 2002:a05:6a00:1741:b0:8e1:d974:cd9c with SMTP id d2e1a72fcca58-8e4fc477376mr4900334b3a.44.1796881905010;
-        Wed, 09 Dec 2026 21:51:45 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.242])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e52b0325fcsm2724772b3a.5.2026.12.09.21.51.37
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 09 Dec 2026 21:51:42 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: atish.patra@linux.dev,
-	anup@brainfault.org,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	thecharlesjenkins@gmail.com,
-	linux-riscv@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Cc: Yunhui Cui <cuiyunhui@bytedance.com>
-Subject: [PATCH] drivers/perf: riscv: Fix crash after PMU driver unbind/rebind
-Date: Thu, 10 Dec 2026 13:50:41 +0800
-Message-Id: <20261210055041.60488-1-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
+	id 1xbXCM-0000000Dvuj-10vE;
+	Thu, 10 Dec 2026 06:00:10 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 7DC5244D38;
+	Thu, 10 Dec 2026 06:00:09 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796882409;
+	b=TJnL7GX3nRzyg5vv4QWGDu4+lokmY6ft8Zio/ePp361bhDwyUZ9ebGUjZ5TKZ9SMOhU0
+	 4nQg7f/m55jkRsFNgkdMwcNMXnw9IfoLWPSGIxHEgmIpEBMKAo7X69rZoHsDaslO5Hy1U
+	 x2Pz7W3gaDXmXDwN9gTwQ2HTTRyyrtkVtJBU60jMnkAXIfEBg+4h3pKazyWuL7lLvRy77
+	 mxCuwUYw5WHLRCiERkFt32A4ACXj+J1a0eaijEoA+ug3eVhFIlJGh9lwNZumvgYek6zFQ
+	 bzPsdOJWVYGT1JxtDkNJcG2C/V0fOhL3LsOoFw4SNsFS2cLGFDseIxkPrYk/BAsjs7g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796882409;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=XeZXgqWr4ITJmc8kNOjU5UVR76OjZouaMuKU3r4tv4w=;
+	b=B4kQjVyKK3LxXOiOf1gjoYgGw/zJkfu8hBCeNKr+nBrwD4IDKwBI9hZKn1ZnVGv7/ipZ
+	 LpLsDedfIvWT3hyWF714BGZqh38JGue7rRx/GpGbjNLvdWVx7O/BQ5xKIr28F2JLNiPFj
+	 B29r+Dy7Sc85R8q4AnKX+XQBJc+nVzTSkgtzppBP4o/vCmiCszQ6RPVsdlLmEP+PpfFq1
+	 BcOn/Naduxf3gnoEjuCw8hBQJgB6hpqAWFLQxX/hHd7DTS+3yy74ojaWyJmOH/Z1vBktd
+	 8kiJKamnIGHmeKGf42Oc/LFmz4ToWrkJN0tnue0J5Vs8qveRr68NDQt7ZqBc9ad+kcg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B895C1F00936;
+	Thu, 10 Dec 2026 06:00:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796882409;
+	bh=XeZXgqWr4ITJmc8kNOjU5UVR76OjZouaMuKU3r4tv4w=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=kqaa16EAT5grKjnp/0YzSEvVcWBUIkaBm/74jIinD9V9yIPxohtM+xsvuVX/TKEdR
+	 TtWE/k/17lcJ9t6mu65O02JRT0I6N8oDed58l6hlht+GCS+Uxu3O7XAvEVG9j6AlyS
+	 CQyO/GI5+ic+oYSPQCORPKHXYeoZhSlPE/p9cq7wkY6qhXm4nOj9BSfqCt4wh8L1Nu
+	 y8dD00b9gN5UrVBbNevh9mw3Qi2GRokqaUqAn8WmcAg1DEpfEm39QGa+ri5SWC6ZRc
+	 o7pZgfJrsFa0rC80GITMO8EiuKHuxDZT6ii5ZcSbUaEoEF/2WwEvU6CWEd1QCQxYUa
+	 zduQOYl2C+u6Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3C39251DF2;
+	Thu, 10 Dec 2026 06:00:08 +0000 (UTC)
+From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
+Date: Thu, 10 Dec 2026 05:59:49 +0000
+Subject: [PATCH v4 1/2] dt-bindings: thermal: amlogic: Add C3 CPU thermal
+ compatible
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_215149_754897_E32B919B 
-X-CRM114-Status: UNSURE (   8.45  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-c3-thermal-v4-1-ed58dd074bd0@amlogic.com>
+References: <20261210-c3-thermal-v4-0-ed58dd074bd0@amlogic.com>
+In-Reply-To: <20261210-c3-thermal-v4-0-ed58dd074bd0@amlogic.com>
+To: Guillaume La Roque <glaroque@baylibre.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Xianwei Zhao <xianwei.zhao@amlogic.com>, 
+ Liming Xue <liming.xue@amlogic.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796882404; l=1164;
+ i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
+ bh=M8T/Ny/SYTE12dapgKWJQ3kLIGJMf2KH2Q0GoMSv83A=;
+ b=fHm4Eb/tBfhAbLdyxHlFu4yhQWLv4f9Xf4t/tPlcxmV9PbkJ4s43SDOli/DQZcfX35YXTMdVe
+ TSlkBmb/6UKB4kM8144MpaCyGjYXxMxANCrroovEZ8KMUMqF3iEhOG2
+X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
+ pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
+X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
+ auth_id=578
+X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,6 +118,7 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: xianwei.zhao@amlogic.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
@@ -118,33 +128,38 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-After unbinding the riscv-pmu-sbi driver and attempting to bind it again
-through sysfs, a subsequent perf_event_open() dereferences NULL in
-pmu_sbi_ctr_get_width().
+From: Xianwei Zhao <xianwei.zhao@amlogic.com>
 
-The built-in driver initializes a single PMU at boot and has no remove
-callback. Unbinding therefore leaves the original PMU registered.
-Rebinding fails with -EEXIST, and the probe failure path frees and clears
-the global pmu_ctr_list still used by the original PMU.
+Add amlogic,c3-cpu-thermal as a variant of amlogic,t7-thermal in the
+thermal binding.
 
-CPU PMU drivers generally do not need manual binding or unbinding. Set
-suppress_bind_attrs to disable these sysfs interfaces.
+C3 follows the same thermal data access method as T7, allowing it to reuse
+the existing driver implementation without additional driver changes.
 
-Fixes: e9991434596f ("RISC-V: Add perf platform driver based on SBI PMU extension")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
+Signed-off-by: Liming Xue <liming.xue@amlogic.com>
+Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
 ---
- drivers/perf/riscv_pmu_sbi.c | 1 +
- 1 file changed, 1 insertion(+)
+ Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/drivers/perf/riscv_pmu_sbi.c
-+++ b/drivers/perf/riscv_pmu_sbi.c
-@@ -1587,6 +1587,7 @@
- 	.probe		= pmu_sbi_device_probe,
- 	.driver		= {
- 		.name	= RISCV_PMU_SBI_PDEV_NAME,
-+		.suppress_bind_attrs = true,
- 	},
- };
- 
+diff --git a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
+index e72cb39ac635..d125e92742a0 100644
+--- a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
++++ b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
+@@ -21,6 +21,10 @@ properties:
+               - amlogic,g12a-cpu-thermal
+               - amlogic,g12a-ddr-thermal
+           - const: amlogic,g12a-thermal
++      - items:
++          - enum:
++              - amlogic,c3-cpu-thermal
++          - const: amlogic,t7-thermal
+       - enum:
+           - amlogic,a1-cpu-thermal
+           - amlogic,t7-thermal
+
+-- 
+2.52.0
+
+
 
