@@ -2,122 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF7C9606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:36:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 369FF606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:36:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pn5tl5C+;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ChM0whuA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vlp/PjLV;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sbredj5A
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From:Reply-To:
-	Cc:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=tLnzL8ABWMv302zuwNkiihT61jA2e1O5wloDAQS2xuY=; b=pn5tl5C+kC40t0
-	ZXr0Z2jcUNTE69kMYGh0uEzjdwtNkb+qvt+ulIyFPkLlrSpbZvhFZ5+hOu45dzb1p5WBLsxQZuxZw
-	gNrdG2usQSBxGswfNKCWGg3qiGlVdH2xooK14JCgk2ozl5BdbsjCU+DNH9Ywt0Q6kxtCpMSDgz5bx
-	ilNrjaCNFDekP41Rln+VN9zLflJ4XgLoiTfjFReQAxHZxfAI6HttQ2pNrLQoIWRc6cyh5NRT4jiEY
-	5J0XRm9JQdREs3OmAJk/MJaBtJRsp7mTSs4ZH9IHbOn+Kpiq/IgWY2HOsYIufLT/mItT6dauAqeC+
-	tvTDj20OsYKfl52vEbuA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=DT1NhL2aaT/eFhNLFDZUCqJsGlQxIaLpB4shYEleLfg=; b=vlp/PjLVfweNRvl7cuxxw5Qz6r
+	17EQ/eyZlllfb/6Y5Eev+8nHG7rsf2vwIHm+bXbzv5xlexP5vhHw8hMgBzZEf9DsBJF7chxxhk7em
+	Kjt+GD8r81EtC1erqGaPojSVBmNcbLozx1kHEDOatPoBrSTqSJKRhezvb0faqrxgQHl1hcehCbjXk
+	VIAtxpZinKct3dVRJAi9IVyEn1fj6hWZpwAgr6rCQr3YKWV5iOy9qnjVkuras5jOcrjiCDJPjO9a0
+	ktd+IwBonmc3DDQOq5zNqVMiyucHl/biQXfwPE2Lr0pNhVeF2H04dJujYksBg6QQxYdwn13XkXRV+
+	EQy7lkWA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdN7-0000000F1PZ-0N2R;
-	Thu, 10 Dec 2026 12:35:41 +0000
-Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
+	id 1xbdNk-0000000F2LZ-3P2k;
+	Thu, 10 Dec 2026 12:36:20 +0000
+Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdMe-0000000F0g0-3zz8
+	id 1xbdNa-0000000F275-0SGR
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 12:35:18 +0000
-Received: by mail-wr1-x42a.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso1598192f8f.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 04:35:12 -0800 (PST)
+	Thu, 10 Dec 2026 12:36:15 +0000
+Received: by mail-wr1-x42d.google.com with SMTP id ffacd0b85a97d-48dee593f18so471948f8f.3
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 04:36:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796906111; x=1797510911; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=tLnzL8ABWMv302zuwNkiihT61jA2e1O5wloDAQS2xuY=;
-        b=ChM0whuADO+9GF4yAokQQB2dezxjpOm9KQaOL0KBSatP7C2Ii451aPMY/UPwFvE6MF
-         oZs0vV/AIf0Hjx9MCVSOK0yuVwyISRZE3/nsTSF1AfV4/MD5xtzmCkxdFUBBdYefg8hy
-         0LkDqlhm7r++jx08GqPmOdFMdruB/0ZWqaitzNPKI3lR0ea+3FykowEuw/q72XUWadL+
-         eKl8UciufM3bU4zbl93pmlXS8oBDwkkRKGHlk/O7Pz3kLgwn22KunVsI0YmfZfJU59FN
-         kNd1T8D/0V7j1Pkup65HUzNUxmdNu9EXH9iBHahjLJ1dWUUhEAwUj2fydWh0gQRFs2s0
-         S4mQ==
+        d=google.com; s=20260707; t=1796906168; x=1797510968; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DT1NhL2aaT/eFhNLFDZUCqJsGlQxIaLpB4shYEleLfg=;
+        b=Sbredj5AxFVoPD51xe6cW0sIdMIEuMLqxzJGZSrW721D20aiKo4PLcXZnxAKR7iesi
+         0IgFTcLsoyc0pCvgXCzcdobN/OoF9PD6KI6f9Vh7brqNeRC6ByTvx5rd7z+reXyE700p
+         c9B50K8Wz3f5RXmZ4TkzlL4818vfcINLpPn7/ZcKChu0H1A6mHDfKz+Mcfi8ksEJLegS
+         OzsFQzKQQjnDKCCeeKoidBhpwb5nElz9IJUynHjKSraOgI8lgakoJmVhgj3Z8h9cjSk9
+         u/RG0vJ4QBSjJC7B/i/AG6P5TdcGWbvmLM0IM9FD1FbTxjyTnSHTXNfcv/xvoOvur9Z8
+         9afw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796906111; x=1797510911;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=tLnzL8ABWMv302zuwNkiihT61jA2e1O5wloDAQS2xuY=;
-        b=IYFB5al+GNDP/PvdTNQmFbFwUAoOuS6oex/QiHPyrNGo4RHm3zuRRRbG8bbg4t5WQ6
-         Q1Mwvp+emb7ubbUOi9GZHAexcLLhrc7ux4C0YoO2m6PrWKTCweaqFNy5NBXAQySGCEqF
-         PB2QKSHxaaUuj6mzumku5TZ9TgO63KgcoZycTHn4Gc1ozy9kVppDGfrZoJ7fI9U+VTtK
-         xu3AOKFM+Px3nnwgTqKnl4dIM82EOzGKHVLxOMBXiS85SpCzIf7sLodcsjr2LnubmlK6
-         7QP7RbRv18cPGJoCpGCsnchdPvBkXZytKKn+d/pjdSOR+cJa2pnucxDMYeHnEzpUP+zU
-         hTSg==
-X-Forwarded-Encrypted: i=1; AL+hErEM6FmVsowRDN8E+m7xZNz29wCpQCdhEJTyH2iK1mElCTZqqh5POxYIG1XkryMSwLm14wW66d5LYE8/zMeApqfa@lists.infradead.org
-X-Gm-Message-State: AB4q+uGoK8GEVol7Xl/Hdzmk5aII30yQLdykMlzDhW5HE+ZdrlPqnlUr
-	AiSooRyWgP87HscKyyEMWIik9ULj6MKVw015YCHZDcuuqQYb7Uu8ReDk
-X-Gm-Gg: AZFdTZfjtmNmJjUdeIv+t1cjGONXkx/cQb/FBynmHeM7lZBLJRpUGMxgTkiy/FyNlhp
-	QL3WZ6+w0bgJZn7ydjHkJA5tEiES2mZEf8KcCridEQvmkreatpKfF+zY8OQoR63MVzo2I9oblxZ
-	q0khJf4OQqPwQnkDvlwDjN+IZ3KLPW4sY0L20O95NHBc9uCZVSU/fSqhRf9SBUR1UyTPx4wUD8E
-	hGVPrnziJvTq+4JSbh2+M6FIMoRsUZTl8iNwRqm98SAuOYLCZrhmxDZnA05iwZ5+xvSPVkQJ752
-	7/hUabrm2ayKyEKC/U7vE6ZpC8OO9CcXzs//qIsIft731xk16C+GmYpr4C5iXgNtLrN4wNe07Kl
-	/Ikoh92mMSwL/9P7A/nLnIDCJ8HEzU+XWZ2dzCzyu4whAd3+ZKB3voY4npzaH6jdctlRMr0RPBP
-	oiXjBMKTLUSDu53WCSsu1YZV5aun8qYr6bWtPxEppOJ0NqDwabxJzqk+jpuHx7M4NO1suZQ4UKp
-	c677g/eAGkSW7XNi0QpggOv8zazenFG3qNkbZwcouP9NXpBcylfb5cLtOmfAVkha8YuPfn3gid3
-	KN4J1MieMAiW9bDmXfk8zcSWjEINrqnpGIsAzk/Nwq1RpQ1uq9I78t0OCw4bTKBWDZzL13lkd4+
-	kmeSHntPgezGCKmC+gipxzkGG65bvEwinvw==
-X-Received: by 2002:a05:6000:2889:b0:48d:f996:1814 with SMTP id ffacd0b85a97d-4e04b4a34d9mr9922370f8f.57.1796906111149;
-        Thu, 10 Dec 2026 04:35:11 -0800 (PST)
-Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e1b6e4e628sm5042867f8f.24.2026.12.10.04.35.09
+        d=1e100.net; s=20260707; t=1796906168; x=1797510968;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DT1NhL2aaT/eFhNLFDZUCqJsGlQxIaLpB4shYEleLfg=;
+        b=20anLT3P0PIUEBh6rVKnbL6iHt9mpcDYTeJrF1MAPWCdwtpXj6fmnZN2RqsOwD55Hr
+         uPJEv242H2DyFFKRHJ1OFTpb9Tyj9KO0iR/DQtvSjnhxfGIMgaMeK/9r/volsVb/8Uel
+         daEXeQNklfFjSfsq9/kp0cbkBLEnZPyn6jIRxicJVf0VcpYkbas+0RaegjvO016UQoYg
+         Mx4tz4dpyzUnF5QCzjFsscuvUm+bJEr4kWiiOcOm7dU3k0lze7CfLa6BKTHN+byEk1kZ
+         gP9FYduCshafHB6RJVSXxxgpsz4DxkIjxpx73hIXYk+ybVD0EvJAaXLRhK7WESZHaFNA
+         9CUg==
+X-Forwarded-Encrypted: i=1; AL+hErHfsT0jiQ3x5Nos3ivGsRAbwqNVi4ZErBhVi3NgIp0oTKSrUDYCbbfrh/GEg6b3zANdu8wQPDmILCdqXFgDvfOa@lists.infradead.org
+X-Gm-Message-State: AB4q+uEcF6ZLVzY0Ay+b/SqefDLPQJYMkOmLR/2CR67VbBjt4ZN/RATt
+	x16C/3zeRr8BAZguWFmRitgzvc7ESr+ow3F4rwYcKEF7dk7+cUwBiXjdNqrkctOUQw==
+X-Gm-Gg: AZFdTZfthiVO9JnV7FrXm1OWYyCWZ9ncyBY7bAgqsOXNzaDm4FsVQyETNoUQ/5AzATU
+	2jAjfyBSy/RuY/gG1Z8kO2ta8PW8K+QFupGk1gVkSNe5L4eZsLbO8EikPoozdQhaTudhWeCie7M
+	FO4tF5XoqNg9gZ1M1pm/INXLVL2z3X9crFixiHAI750VOqQ3kguV/bZbEqBKBWoRK8YwQbri2TF
+	VazKHEv+6hpfQ9J0ydUhFx1Vche/a8xu+eye7xLTR1XJDXB6VHP+x1A2xT9J0f1aTNtlNwmXaLu
+	aoOlMh+xQxUK0Z+HOpVm8Zp5GOS9dicmQb+RItdEFGQFH7gwTqyCGRlyNIv4zSgbryyFpIfzqrP
+	IvuWBWHYEz7EyrKzuE1slplmm1Dw0pQWJuWWXZtRxpUIFZ/QBXGvNOL3tyYnmlHuXsQ1LYymXmw
+	oZZ+hBGxmBSM/oBn7tV95Q65LMZQR77Z8mm/hKUC4FzCa641G36Ug2Eb8XNfFHVz3vrgfbtQzGj
+	5GfZaPzZlzo5wjjWiJEkBfidLFpP8WgmuYsn2X6jxmmRw2Nz1ZgXbwRmyBt7JnPQYkKqcxDucfx
+	BtZSO62O1sPO3Mbr+dC2HH41RP1PQyEg/9CjuXBiVkaVFskT1RH6fhD5GNYqJhDETClftJCz1eF
+	jtRqp7ArBnkqThFY+SsBMdp9CntMH2fI2Wg3dfyrWR44=
+X-Received: by 2002:a05:6000:2c05:b0:4d0:6f3e:382b with SMTP id ffacd0b85a97d-4e03a35b41fmr11075736f8f.0.1796906167745;
+        Thu, 10 Dec 2026 04:36:07 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a338ef7sm13722289f8f.57.2026.12.10.04.36.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 04:35:10 -0800 (PST)
-From: Christian Marangi <ansuelsmth@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	"Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	llvm@lists.linux.dev
-Subject: [PATCH RESEND net-next v25 09/15] net: phylink: support late PCS provider attach
-Date: Thu, 10 Dec 2026 13:34:36 +0100
-Message-ID: <20261210123444.1105789-10-ansuelsmth@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261210123444.1105789-1-ansuelsmth@gmail.com>
-References: <20261210123444.1105789-1-ansuelsmth@gmail.com>
+        Thu, 10 Dec 2026 04:36:07 -0800 (PST)
+Date: Thu, 10 Dec 2026 12:36:04 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
+	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Quentin Perret <qperret@google.com>
+Subject: Re: [PATCH] KVM: arm64: Retry a long-term pin of a protected guest
+ page on -ENOMEM
+Message-ID: <axqctLSQhiokrMU4@google.com>
+References: <20261209082612.248647-1-fuad.tabba@linux.dev>
+ <axpsPsUK67f2h7HA@google.com>
+ <CA+EHjTzS2MLmwh5AM8PCzMvb6SwgVvMvhSFEqiu-JG+2y295Ag@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CA+EHjTzS2MLmwh5AM8PCzMvb6SwgVvMvhSFEqiu-JG+2y295Ag@mail.gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_043513_060827_90601E40 
-X-CRM114-Status: GOOD (  25.68  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261210_043610_320755_0B3224D9 
+X-CRM114-Status: GOOD (  16.36  )
+X-Spam-Score: -14.3 (--------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -128,254 +112,38 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	FSL_HELO_FAKE,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add support for late PCS provider attachment to a phylink instance. Add
-FWNODE_PCS_PROVIDER_ADD to handle the case where a PCS provider becomes
-available after a phylink instance has been created.
+On Thu, Dec 10, 2026 at 11:06:10AM +0000, Fuad Tabba wrote:
+> Hi Vincent,
+> 
+> On Thu, 10 Dec 2026 09:09:18 +0000, Vincent Donnefort
+> <vdonnefort@google.com> wrote:
+> [...]
+> > It feels like we might as well take the write lock directly? The hypervisor
+> > abort path is serialized anyway.
+> 
+> Will do in v2.
+> 
+> > Alternatively, I am not sure I understand why return -EAGAIN isn't a good
+> > solution either?
+> 
+> Returning to the guest fixes the race between vCPUs. However, GUP
+> returns the same -ENOMEM when something other than a vCPU holds the
+> reference and doesn't drop it, e.g. a page vmspliced into a pipe that
+> isn't read. KVM_RUN fails there, with or without this patch. If KVM
+> returned to the guest instead, the vCPU would keep taking the fault.
 
-The PCS notifier emits FWNODE_PCS_PROVIDER_ADD after registering a provider
-and releasing the provider mutex. Call fwnode_pcs_add_provider() and its
-devm variant with RTNL unlocked since the notifier can take RTNL.
+I see, and returning an error is probably better than looping the fault as this
+state is probably not just transient.
 
-On the add event, refresh the phylink PCS list through
-fill_available_pcs(). Attach newly available PCS to the phylink instance
-and refresh supported_interfaces and link capabilities when the list
-changes. If the PCS list changes during creation, finish any pending
-capability updates and SFP retries at the end of phylink_create().
-
-Defer optical SFP insertion with -EAGAIN when none of the module's
-interfaces is currently usable and at least one requires a PCS. Retry
-deferred insertion when a PCS is added to the phylink instance.
-
-If major_config_failed is set on a running instance, the next phylink
-resolve retries interface configuration and reevaluates the autonegotiation
-mode for the selected PCS. A follow-up resolve checks the link state with
-the new configuration, allowing a link torn down by PCS removal to come
-back up.
-
-Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
----
- drivers/net/pcs/pcs.c            |  4 ++
- drivers/net/phy/phylink.c        | 64 ++++++++++++++++++++++++++++----
- include/linux/pcs/pcs-provider.h |  4 ++
- include/linux/pcs/pcs.h          |  1 +
- 4 files changed, 65 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/net/pcs/pcs.c b/drivers/net/pcs/pcs.c
-index bddb08adcbac..b18ced144c22 100644
---- a/drivers/net/pcs/pcs.c
-+++ b/drivers/net/pcs/pcs.c
-@@ -71,6 +71,10 @@ fwnode_pcs_add_provider(struct fwnode_handle *fwnode,
- 
- 	mutex_unlock(&fwnode_pcs_mutex);
- 
-+	blocking_notifier_call_chain(&fwnode_pcs_notify_list,
-+				     FWNODE_PCS_PROVIDER_ADD,
-+				     pp);
-+
- 	pr_debug("Added pcs provider from %pfwf\n", fwnode);
- 
- 	return pp;
-diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-index 62ada8befef3..e5483d3d72b2 100644
---- a/drivers/net/phy/phylink.c
-+++ b/drivers/net/phy/phylink.c
-@@ -2720,6 +2720,21 @@ static bool phylink_pcs_changed(struct phylink *pl)
- 	return true;
- }
- 
-+static void phylink_sfp_retry_module(struct phylink *pl)
-+{
-+	struct sfp_bus *bus;
-+
-+	ASSERT_RTNL();
-+
-+	if (!pl->netdev)
-+		return;
-+
-+	/* The SFP callbacks publish the attached bus under RTNL */
-+	bus = pl->netdev->sfp_bus;
-+	if (bus && bus == pl->sfp_bus)
-+		sfp_upstream_retry_module(bus);
-+}
-+
- static int phylink_update_pcs(struct phylink *pl, bool rescan)
- {
- 	struct phylink_config *config = pl->config;
-@@ -2729,6 +2744,7 @@ static int phylink_update_pcs(struct phylink *pl, bool rescan)
- 	unsigned int num_pcs, i;
- 	bool removed = false;
- 	bool added = false;
-+	bool resolve;
- 	int ret;
- 
- 	lockdep_assert_held(&pl->pcs_list_mutex);
-@@ -2744,7 +2760,9 @@ static int phylink_update_pcs(struct phylink *pl, bool rescan)
- 		return ret;
- 	}
- 
--	if (rescan) {
-+	/* An add notification can fill the PCS list before the initial update */
-+	resolve = rescan || !list_empty(&pl->pcs_list);
-+	if (resolve) {
- 		rtnl_lock();
- 		mutex_lock(&pl->phydev_mutex);
- 		phydev = pl->phydev;
-@@ -2788,10 +2806,12 @@ static int phylink_update_pcs(struct phylink *pl, bool rescan)
- 	}
- 
- 	mutex_unlock(&pl->state_mutex);
--	if (rescan) {
-+	if (resolve) {
- 		if (phydev)
- 			mutex_unlock(&phydev->lock);
- 		mutex_unlock(&pl->phydev_mutex);
-+		if (rescan && added && ret > 0)
-+			phylink_sfp_retry_module(pl);
- 		rtnl_unlock();
- 	}
- 
-@@ -2861,13 +2881,15 @@ static int pcs_provider_notify(struct notifier_block *self,
- 	bool skip;
- 	int ret;
- 
--	if (val != FWNODE_PCS_PROVIDER_DEL)
-+	if (val != FWNODE_PCS_PROVIDER_ADD &&
-+	    val != FWNODE_PCS_PROVIDER_DEL)
- 		return NOTIFY_DONE;
- 
- 	mutex_lock(&pl->pcs_list_mutex);
- 	mutex_lock(&pl->state_mutex);
- 	skip = pl->pcs_state == PCS_STATE_DETACHING ||
--		 !phylink_has_provider_pcs(pl, provider);
-+	       (val == FWNODE_PCS_PROVIDER_DEL &&
-+		!phylink_has_provider_pcs(pl, provider));
- 	mutex_unlock(&pl->state_mutex);
- 
- 	if (skip) {
-@@ -2885,7 +2907,8 @@ static int pcs_provider_notify(struct notifier_block *self,
- 		 * sure to remove any PCS provided by the provider that is getting
- 		 * removed. Signal to user and forcefully remove them.
- 		 */
--		resolve = phylink_remove_provider_pcs(pl, provider);
-+		if (val == FWNODE_PCS_PROVIDER_DEL)
-+			resolve = phylink_remove_provider_pcs(pl, provider);
- 	}
- 	mutex_unlock(&pl->pcs_list_mutex);
- 
-@@ -2898,6 +2921,7 @@ static int pcs_provider_notify(struct notifier_block *self,
- static void phylink_pcs_finish_init(struct phylink *pl)
- {
- 	struct phy_device *phy;
-+	bool pending;
- 
- 	/* SFP module callbacks can run once the upstream is registered */
- 	if (pl->sfp_bus)
-@@ -2908,7 +2932,8 @@ static void phylink_pcs_finish_init(struct phylink *pl)
- 		mutex_lock(&phy->lock);
- 	mutex_lock(&pl->state_mutex);
- 
--	if (pl->pcs_state == PCS_STATE_INIT_PENDING)
-+	pending = pl->pcs_state == PCS_STATE_INIT_PENDING;
-+	if (pending)
- 		phylink_update_capabilities(pl, &pl->link_config);
- 	pl->pcs_state = PCS_STATE_DOWN;
- 
-@@ -2916,8 +2941,11 @@ static void phylink_pcs_finish_init(struct phylink *pl)
- 	if (phy)
- 		mutex_unlock(&phy->lock);
- 	mutex_unlock(&pl->phydev_mutex);
--	if (pl->sfp_bus)
-+	if (pl->sfp_bus) {
-+		if (pending)
-+			phylink_sfp_retry_module(pl);
- 		rtnl_unlock();
-+	}
- }
- 
- static void phylink_detach_pcss(struct phylink *pl)
-@@ -4963,6 +4991,7 @@ static int phylink_sfp_module_insert(void *upstream,
- {
- 	const struct sfp_module_caps *caps;
- 	struct phylink *pl = upstream;
-+	bool defer = false;
- 
- 	ASSERT_RTNL();
- 
-@@ -4972,11 +5001,30 @@ static int phylink_sfp_module_insert(void *upstream,
- 	phylink_sfp_clear_capabilities(pl);
- 	/* Start each module with a fresh advertisement. */
- 	linkmode_zero(pl->user_disabled_advertising);
-+
-+	if (!bitmap_intersects(caps->interfaces, pl->supported_interfaces,
-+			       PHY_INTERFACE_MODE_MAX)) {
-+		bool needs_pcs;
-+
-+		needs_pcs = bitmap_intersects(caps->interfaces,
-+					      pl->config->pcs_interfaces,
-+					      PHY_INTERFACE_MODE_MAX);
-+
-+		/* A late PCS may provide the module's only usable interface. */
-+		if (needs_pcs)
-+			defer = list_count_nodes(&pl->pcs_list) <
-+				pl->config->num_possible_pcs;
-+	}
-+
- 	/* Keep interface selection available while waiting for PHY probing. */
--	if (caps->may_have_phy)
-+	if (!defer && caps->may_have_phy)
- 		phy_interface_copy(pl->sfp_interfaces, caps->interfaces);
-+
- 	mutex_unlock(&pl->state_mutex);
- 
-+	if (defer)
-+		return -EAGAIN;
-+
- 	pl->sfp_may_have_phy = caps->may_have_phy;
- 	pl->sfp_port = caps->port;
- 
-diff --git a/include/linux/pcs/pcs-provider.h b/include/linux/pcs/pcs-provider.h
-index 368c8bb1fd1a..78849209b1d1 100644
---- a/include/linux/pcs/pcs-provider.h
-+++ b/include/linux/pcs/pcs-provider.h
-@@ -35,6 +35,8 @@ struct phylink_pcs *fwnode_pcs_simple_xlate(struct fwnode_reference_args *pcsspe
-  * A PCS object belongs to one provider and must remain valid until that
-  * provider is removed.
-  *
-+ * Call without holding RTNL.
-+ *
-  * Returns: A pointer to the registered PCS provider on success, or
-  * an ERR_PTR() encoded error code on failure.
-  */
-@@ -76,6 +78,8 @@ void fwnode_pcs_del_provider(struct fwnode_pcs_provider *pp);
-  * the PCS hardware inaccessible, use fwnode_pcs_add_provider() and call
-  * fwnode_pcs_del_provider() before shutting down the hardware.
-  *
-+ * Call without holding RTNL.
-+ *
-  * Returns: A pointer to the registered PCS provider on success, or
-  * an ERR_PTR() encoded error code on failure.
-  */
-diff --git a/include/linux/pcs/pcs.h b/include/linux/pcs/pcs.h
-index 67664b747842..ab327fbece07 100644
---- a/include/linux/pcs/pcs.h
-+++ b/include/linux/pcs/pcs.h
-@@ -6,6 +6,7 @@
- #include <linux/phylink.h>
- 
- enum fwnode_pcs_notify_event {
-+	FWNODE_PCS_PROVIDER_ADD,
- 	FWNODE_PCS_PROVIDER_DEL,
- };
- 
--- 
-2.55.0
-
+> 
+> Cheers,
+> /fuad
 
