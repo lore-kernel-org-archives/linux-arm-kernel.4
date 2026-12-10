@@ -2,104 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60372606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:16:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99458606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:17:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qCAZQwtJ;
-	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XHdcKa5e
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QdT4z57e;
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=YqluGjCe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1pzPTv45Wux0Rxm5Y5YTHmIOc6umVyvF3K3vOXL361Q=; b=qCAZQwtJFr+JiVjGxmWmZCepEe
-	+WY59s7tNcyMCgchQx8HjwlbTGXqQM3h4xECQHbSj7WlRivTGN+GF6pT1jVdTWDMSUjym+C9l8Vu0
-	2b74+m6eXzI7s3PmZHbZWjQrcXm1yrB+Y8xwtqybMWrPMMQmbP1isv2zTouSAJmyZjddyIGGF7Z2N
-	98LA4NzE++ounocWBGCRVPDeS9EE3l8gQdWQlYql2j0ynDoMp4YCD1+OtlERqY/0PvbYzfmUqiudP
-	yt5l2HWlY1rofPZZz3eJp8BBHev0J5oAqVCV5XS3J6Ix50djudXWjKdX6OO8i5Paj8Fk5bgZID9tU
-	fFxdJaCA==;
+	bh=sdmckifOBXHJUYGebPh1fDFtB9VNkASD1XWeDoCfK60=; b=QdT4z57eEKMrXUpFDGefaJEzcl
+	k2vp5u1q8BELdjQq1UKygnYXoYyqe8bQrfq/ztiLqmxWzEcDYH6Z7zYeG4kvjwRMq5NMqHvSc/5cB
+	zJDfDboH1BLfW0UWiucOOuwZNVPlzTFkedpUBOfTdd3gxMEgdXdnjmWpqAE6U30WMiIYThFXn9R6B
+	pcQthRiotlkYm1wvZdWjzpLdygmmaWSz4XaXoQsQn5xVeaMth0wSHH636imGvw9VYxVNm9eXsZahp
+	xyIJxYAm8Zxa6LvEl+N0l0u33hsMDy6PK1fEH5oLoksUtX6fIUzBK5uhGMkdNUNXkFqv/0bKBTCIp
+	b2pMpyXA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbc8W-0000000EhyT-0Eoi;
-	Thu, 10 Dec 2026 11:16:32 +0000
-Received: from mail-pi2-x0a.google.com ([2607:f8b0:4864:3a::a])
+	id 1xbc9K-0000000Ei7T-1fTw;
+	Thu, 10 Dec 2026 11:17:22 +0000
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbc8R-0000000Ehx0-3I10
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 11:16:30 +0000
-Received: by mail-pi2-x0a.google.com with SMTP id 41be03b00d2f7-cd664d00164so181928a12.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 03:16:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796901387; x=1797506187; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1pzPTv45Wux0Rxm5Y5YTHmIOc6umVyvF3K3vOXL361Q=;
-        b=XHdcKa5eGWYHE3zDNCvT9F38F6kjS96NaY1Rgm78/Q5z4mi+o4so6mnLsM/gP+JHdh
-         Q35X4r3Q4aLVbHjme7l7lAv3nuBV14oXVLp8IxQHdlzkH3396gWZCWtSiCVB8jag3LFK
-         mEmNzbPNOid4QE+4H+cPn5r9zOqhkcRMxl+M27uZrqu08iAklcIluXmL+gvWkgv1PpPH
-         q7h7CtJzl3HlsZ9gpIzDh9F1g9b7AVYOht45B8WXU2MZJl0NLYZ1pTCBlmGeC2yew4fM
-         aMp1tTk+bCwTNYMv5zGGY+ZjKuc4y+lIZVzWH1PHivKK/e+ddt5xkhXqyrJAc1WsUbDO
-         P8iQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796901387; x=1797506187;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1pzPTv45Wux0Rxm5Y5YTHmIOc6umVyvF3K3vOXL361Q=;
-        b=aXelBiY/uYt0U/R0lE4lNA4ge5dOpCzTZ8z8tmi22uxvkxrYSyF/xRHV+wsxXTEMmG
-         ZVEBMe9d1GKwP68gC1xooxVO+nT8bZl9Oqw+fnM4770BhqIyD98ZfaFgq8aZ7YyKhKeC
-         dk1XCK8JJbG7yriflC01e1tSkUqmcX5dtuh1Eo9eJMPatrLUbIX6AADAJP+7okNUhxGE
-         FggqDdz64m3eZYkkgio9Bzq8m42Uah0r7t4YouFtPrv6RuFwTDh53/YpV2k/1GVnAA9q
-         DlLBohePCqy7Al6/ZigB2TpdJe71yfFGMZdbOtRRlag+J5l3iG9Vd1aJxuubpy1Mmu3D
-         pxeA==
-X-Forwarded-Encrypted: i=1; AL+hErFfMTq+LFiDbVdLgG3VWQsIlEYkB87bM2Mrt4u2cZKlq603SD/WyT+NgjDQocgFzLgX8ag/3tKIwgq1t71w+YAf@lists.infradead.org
-X-Gm-Message-State: AB4q+uEPyeAgyXgeI98JmQ/i4oprIov37Y6wRPqusbCTSc6tTz9lcb37
-	GepHo68V3V/ASHgD1h8bhaV19W1J8hZA2CUHCRm54xReN92O653FZvtJDFJvcvoW3w==
-X-Gm-Gg: AZFdTZdOKSrcW0TACcFHSGsONwKgay0EnOttoj3+KiQMILXqIT7EuJJI9B7jYCUw/j8
-	e8291srJAvxnaq2uHpvPz1Ris8DzN6suurQMvCMV6RUAdxX5r0ljlP7pMpuhfWufUKDaet7Jgov
-	UnylyNxTuETr5702NZP40P6aEkabQclMvo9rp+VYUZ3eMW0YyvgpBAYNcdkhc7epgiYJY4edJTG
-	K/qE1YvXr1e+z0CGmXuZPSdexmbr0Aqd//eDpk7otLwATImISFkGvICHNZ4t+7Sd6qSM7BpwgnM
-	Fh1282sAICpq0rRucm7NU5tlfwBwlcU8NUiRHjKShBI1RiQY/Hp/vpi05GG4pioJ7vBLBCju5uz
-	K+haYaqMWkmCXCIBj2vUxhpMJvg8qaDYzpE+dTKukLjLPtFtM/Nj04lMuwJ+7T3F8oqPFQdp7py
-	6cYOLKRFLk4JDzv7aeWC1/Ph0NixEqg604h7arf6jMt/6Hcc1hq1SwZlgaiD/kWtUjz5Lw+Kipn
-	w5kJNcle4f5SlzALFqjuJEDxSOImcXEYOyF7EfTtENF+ttFzsu+TAzlBR6UFsxiNGBY7K9a4ac5
-	mXpmG9gyP1OGhhrD9JTFjCThLBivAWO4G/24s5kd7LGDu3utZKawrHhRb8CgqFwfRW3Lgca/W0h
-	vftEbz7WEmLWSx+AydDI=
-X-Received: by 2002:a17:903:b10:b0:2ef:da1e:46fe with SMTP id d9443c01a7336-2f45737aed6mr18185555ad.39.1796901386588;
-        Thu, 10 Dec 2026 03:16:26 -0800 (PST)
-Received: from cantal.lan ([58.136.231.126])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c5c64sm38179495ad.29.2026.12.10.03.16.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 03:16:26 -0800 (PST)
-From: James Clark <jjc@jclark.com>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Furong Xu <0x1207@gmail.com>,
-	Serge Semin <fancer.lancer@gmail.com>,
-	Jacob Keller <jacob.e.keller@intel.com>,
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-	netdev@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH net] net: stmmac: xgmac: fix flexible PPS outputs 1-3 before core 3.20
-Date: Thu, 10 Dec 2026 18:16:19 +0700
-Message-ID: <20261210111619.874604-1-jjc@jclark.com>
-X-Mailer: git-send-email 2.56.1
+	id 1xbc9H-0000000Ei62-3wTc;
+	Thu, 10 Dec 2026 11:17:21 +0000
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id D38EF20065B;
+	Thu, 10 Dec 2026 12:17:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796901436;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=sdmckifOBXHJUYGebPh1fDFtB9VNkASD1XWeDoCfK60=;
+	b=YqluGjCeubsOPl7UrWmA0Yn7zgNT0OkVr4rK8JAuuPI+DrmvCAfDtyWKSAskhyPnmvfObK
+	eVKVkpFL4Y3Cc/b1gI3mQW5hbCQJW2qjwko1L26+hkfYWvWZ0XVc1sq6ymqOmDwRMyvFic
+	mnWRZikSgI4YmcL9lfyEH4EZVPzdSZcgzgDkqWmclsvxsfcjOpedcA0v8hvNlRAYGcZzkP
+	APb6APpOoWA/de59bwGIx8PrMFN3vPxzn8s4ZpMu8dUS2yZFnYbfaM3Ez7bfI4QYXlSU6R
+	oWveMfD3JHbUYMkPpxKNrFSePZ2YtRT9KQAxg8ENHK7TwfS7S5RKA97zli09Vg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796901436;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=sdmckifOBXHJUYGebPh1fDFtB9VNkASD1XWeDoCfK60=;
+	b=Jo2BOTaMfZIqFsLYZBaPvRoL/MN8r0zzWNAoJ8I9ClHwe8h9h9pLBOfdriAK4nseocOTJz
+	X61H1GTr4PY4nyD4TVA22dOPdbfec1pzyX59/kLO5hUaJll7z7g/Tu40Yh+UJZACdxFkM/
+	QoVpVka1mJuu8ZbJyJpXOTjyElD8+TuEdxGCfrKjsxWyKvYp8bLq7OuEq4EJ6EfnLbbU7v
+	ghI3qx8wLku3Hg9ZdYLlurupx8MfMlQWWVIr1uXDmDD2aOM16FlmVGMJRu81tkeWlF6S/2
+	xEkYRPP2MvL5mZnlKt8PNJ5+pm18qRuEwsXsL/viCN/P6CRn7EveIgxXdJmC6g==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796901436; a=rsa-sha256;
+	cv=none;
+	b=c75Km1O/cd64w2N3gSUokvG/CGWk7a53focsr0/oe8RSIWXj6S/ZYR4dMemytcKR4O/jkF
+	SXMRjxr4SBm8S7M7axFrou35JxN2J6V95qOPQ/6fFDNjpr8pCh3HXR9P+T9aHc6CdVxrLm
+	ODgyhjAO9diBKCePZc9vwWMOvPok3K1FyHsyYVn8rSAj1eRemMowHGQ4fukiHmj1zm3s/g
+	Tbk0uJmt0QtIonFhhAVCG9etMuFSCW8JRANd8BWF+nGno0QkP5vb6HkpT5UNt2jdLc82kc
+	6y5nVi48he0YvfJEZUg3IDzcvnKy01sCZQdUGBTDIob38g/Y653GUQ8VafPqqw==
+Date: Thu, 10 Dec 2026 12:17:15 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Zelong Dong <Zelong.Dong@amlogic.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+	Vincent Mailhol <mailhol@kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	"linux-amlogic@lists.infradead.org" <linux-amlogic@lists.infradead.org>, 
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
+	"linux-can@vger.kernel.org" <linux-can@vger.kernel.org>
+Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
+Message-ID: <20261210-solemn-benevolent-zebu-ee0538-mkl@pengutronix.de>
+References: <20261208064513.857997-1-zelong.dong@amlogic.com>
+ <20261208064513.857997-3-zelong.dong@amlogic.com>
+ <20261208-masterful-juicy-roadrunner-d840ae-mkl@pengutronix.de>
+ <aa11fa0b-6539-4cf7-9449-f731c61e1afc@amlogic.com>
+ <20261209-serious-bumblebee-of-competition-f732c9-mkl@pengutronix.de>
+ <8bd70600-dd5e-4c01-9753-ef2f7944c0c2@amlogic.com>
+ <20261209-courageous-auspicious-hound-9ec504-mkl@pengutronix.de>
+ <c1cf4239-3f44-49ff-9e5f-cf21d949820a@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="uiyqk36e3pk3oim2"
+Content-Disposition: inline
+In-Reply-To: <c1cf4239-3f44-49ff-9e5f-cf21d949820a@amlogic.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_031627_940016_9C70B666 
-X-CRM114-Status: GOOD (  16.78  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261210_031720_138082_A81D4871 
+X-CRM114-Status: GOOD (  18.40  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,101 +104,69 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On a Terasic DE25-Nano (Agilex 5, XGMAC core 3.10), enabling PPS
-output 1 with PTP_PEROUT_REQUEST leaves it outputting 1 PPS instead of
-the requested pulse train. This was observed by looping PPS output 1
-back to an external timestamp input.
 
-In MAC_PPS_CONTROL on XGMAC cores before 3.20, PPSEN0 switches all PPS
-outputs between fixed and flexible mode, and PPSEN1-3 are read-only 0.
-While PPSEN0 is clear, every output carries the fixed mode signal set
-by PPSCTRL0 (1 PPS after reset). Since commit db456d90a4c1 ("net:
-stmmac: xgmac: Enable support for multiple Flexible PPS outputs"),
-dwxgmac2_flex_pps_config() sets only the requested output's PPSEN bit,
-so outputs 1-3 stay in fixed mode.
+--uiyqk36e3pk3oim2
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
+MIME-Version: 1.0
 
-On XGMAC cores before 3.20, if PPSEN0 is clear when enabling outputs
-1-3, clear output 0's field in MAC_PPS_CONTROL, so PPSCTRL0 is not
-taken as a command, and set PPSEN0.
+On 10.12.2026 02:51:41, Zelong Dong wrote:
+> >>>>> Please define a constant for the "2"
+> >>>> sorry, this is a bit misleading, it should mean a count for glitch,
+> >>>> which is a pulse width which will be filtered.
+> >>>> so I update this macro name to FLEXCAN_TOP_CTRL_GLITCH_FILTER_CNT.
+> >>> That makes sense. How did you come up with the value 2 here?
+> >>   =C2=A0count =3D <3n * filter_clk_period>
+> >>
+> >> For example, filter clock is 80Mhz, filter_clk_period =3D 12.5ns, coun=
+t =3D
+> >> 2*3*12.5ns =3D 75ns.
+> >>
+> >> value 2 is a typical value.
+> > So the value depends on the filter clock rate?
 
-Tested on the DE25-Nano: a 0.5 s request on output 1 gives pulses
-0.5 s apart instead of 1 PPS.
+> yes.
 
-Fixes: db456d90a4c1 ("net: stmmac: xgmac: Enable support for multiple Flexible PPS outputs")
-Signed-off-by: James Clark <jjc@jclark.com>
----
-I used an LLM coding assistant to help prepare this patch.
+Then you should calculate the correct value depending on the filter
+clock rate.
 
-This can be tested on the DE25-Nano with the FPGA design at
-https://github.com/jclark/de25-nano-debian, which connects PPS output 1
-(periodic output channel 1) to pin 6 of JP1. My notes on commit
-5b9348168b13 ("net: stmmac: xgmac: fix disabling flexible PPS output")
-mistakenly said channel 0 was connected to pin 6: disabling output 0
-left about 15 pulses a second on pin 6 because clearing PPSEN0 puts all
-outputs in fixed mode.
+> > At 8mbit/s a 75ns glitch filter would be half the bit time, right?
+> > Should it on the bit rate, too?
+> yes, at 8m bit/s, the half of bit time is 62.5ns (125ns / 2), they are
+> close.
 
- drivers/net/ethernet/stmicro/stmmac/common.h  |  1 +
- .../ethernet/stmicro/stmmac/dwxgmac2_core.c   | 21 ++++++++++++++-----
- 2 files changed, 17 insertions(+), 5 deletions(-)
+I'm not an expert, when it comes to glitch filtering, but I think a
+glitch filter >=3D half of the bit time is to big.
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
-index a972bee66504..53f70dc76490 100644
---- a/drivers/net/ethernet/stmicro/stmmac/common.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/common.h
-@@ -40,6 +40,7 @@
- #define DWMAC_CORE_5_20		0x52
- #define DWXGMAC_CORE_2_10	0x21
- #define DWXGMAC_CORE_2_20	0x22
-+#define DWXGMAC_CORE_3_20	0x32
- #define DWXLGMAC_CORE_2_00	0x20
- 
- /* Device ID */
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-index c43e8c597a09..aff2db4139ba 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-@@ -1181,16 +1181,27 @@ static int dwxgmac2_flex_pps_config(void __iomem *ioaddr, int index,
- 
- 	/* XGMAC Core has 4 PPS outputs at most.
- 	 *
--	 * Prior XGMAC Core 3.20, Fixed mode or Flexible mode are selectable for
--	 * PPS0 only via PPSEN0. PPS{1,2,3} are in Flexible mode by default,
--	 * and can not be switched to Fixed mode, since PPSEN{1,2,3} are
--	 * read-only reserved to 0.
--	 * But we always set PPSEN{1,2,3} do not make things worse ;-)
-+	 * Prior XGMAC Core 3.20, only PPSEN0 is writable: PPSEN{1,2,3} are
-+	 * read-only reserved to 0. PPSEN0 selects Fixed mode or Flexible mode
-+	 * for every output: while it is clear, PPS{1,2,3} carry the Fixed mode
-+	 * signal of PPS0 rather than their own pulse train. So set PPSEN0 for
-+	 * any output, clearing the rest of the PPS0 field first so that
-+	 * PPSCTRL0 is not taken as a command: PPS0 is then stopped.
-+	 * Setting PPSEN{1,2,3} does not make things worse ;-)
- 	 *
- 	 * From XGMAC Core 3.20 and later, PPSEN{0,1,2,3} are writable and must
- 	 * be set, or the PPS outputs stay in Fixed PPS mode by default.
- 	 */
- 	val |= XGMAC_PPSENx(index);
-+	if (index && !(val & XGMAC_PPSENx(0))) {
-+		u32 version = readl(ioaddr + GMAC4_VERSION);
-+
-+		if (FIELD_GET(DWMAC_USERVER, version) == DWXGMAC_ID &&
-+		    FIELD_GET(DWMAC_SNPSVER, version) < DWXGMAC_CORE_3_20) {
-+			val &= ~XGMAC_PPSx_MASK(0);
-+			val |= XGMAC_PPSENx(0);
-+		}
-+	}
- 
- 	writel(cfg->start.tv_sec, ioaddr + XGMAC_PPSx_TARGET_TIME_SEC(index));
- 
--- 
-2.56.1
+So should the filter width also depend on the (data) bit rate?
 
+Marc
+
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--uiyqk36e3pk3oim2
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxqKOAAKCRDMOmT6rpmt
+0h7eAQC0c+Jh5kCfaDmK/Fg5C9pkYs8OJIzr9/uerw7BXsRJhAEAz/kVA0lEYBxh
+Oa3FL/9bI1oG3HsiihNJwL3QHmNIHwE=
+=/vI7
+-----END PGP SIGNATURE-----
+
+--uiyqk36e3pk3oim2--
 
