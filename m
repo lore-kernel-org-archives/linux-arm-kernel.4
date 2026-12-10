@@ -2,151 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D2FE606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 08:28:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3933606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 08:28:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AwqoN3vY;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nWLTRrEo;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HqBPcyna
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jDIkVv/w;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mKzlNkHw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Y0LI1pBV9wAXU8zvzblQMobiShm064AWionsLYhddhU=; b=AwqoN3vYoWEE66
-	L68WLeIP+GrE5SuAucqaXwnVQAWUr6a6u8dDB/PDGzGp9jujWpio7R8iUQN71Dsv1vZVP6qp5KU5p
-	cA6zAzWj8ZO/KrpQxZUTAymqTX6reBaRNa7Q6PDNGBI/eLZYFY/cc0Dte2g5wLvSlG5t79pU+7IlU
-	8fLjpBBkaWbadxcVZuRMmMqFFzhtoVqn69SsW9MRt/catq66Ih83cyj6r/So6u/ahTuPJezYkJKYI
-	ohHNR7XBa368AP9mRZ4+Rh9Lb83ghA1+ZF+6YUOUj+Xp+Vy31VTXzaZNAVUe1v+lJHcf2adUYQ+2O
-	rfh6+AeO3PvoY0N3uhaQ==;
+	List-Owner; bh=C5WvOqSafh5AFj1BfynCaFxFeDg7ToJD6yg14+kbggA=; b=jDIkVv/w9CIalQ
+	AxxddkqF0DRcDKYcFI9gqAeQ4vAWQ/rBdxGG84GddrQf03088L0yCeXc45cQbfYqwomPf3s4PjQ+r
+	13pgGYINPggzgMLmpYKyN0qnQHyA8jTHQUt+LGdV3wdDpBGCImzyHCBAVK7VN7X7Z8ihjrjB6fFAb
+	iCJ9SwOFDVoolESQyTO0T2SqrkHo+AwxyQsdGdX+///1ExUkEVyOPGm1pIJAxhS620xbupB+6HCk1
+	pqOUY6O+97/jAYCKIP6WLaH5PAaHGPEj8ujf7Ruz3wa66f8YkHgYfFIHZT9LawyUtvF8BFlpY5rat
+	1LqyMOChQA47aWRNqnpA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZVM-0000000E8Na-2NtS;
-	Thu, 10 Dec 2026 08:27:56 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xbZVy-0000000E8b5-0rBu;
+	Thu, 10 Dec 2026 08:28:34 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZVK-0000000E8MX-31L7
+	id 1xbZVt-0000000E8Zk-1o5B
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 08:27:55 +0000
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA7OCwi3749417
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 08:27:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Y0LI1pBV9wAXU8zvzblQMobiShm064AWionsLYhddhU=; b=nWLTRrEoCSCnESoj
-	+oxhXs44jt0O0O42SRJNe86ZeOKlkG6QcE8HCx8f6VPndFf5MIJ19wS5NMNi8VTw
-	tmUoNCoZ+4sc5K+LHOs7QpnLb66hrD/QG72ZHDsTe41fEgAuNCTKmKj+kr4FCoDn
-	o7UoESBuUm3umVHGhP2pfVB9hbDppqi5M3+gua3fbhFWfxp3KWEo6izWSdhC5M/2
-	GVMCYci1tfn88y6RimIPCGLeJgYO+Jk7tMnUhiNVu8t4JIxPDwIZhgkdgn08Jv9U
-	SJosF5GslcU+kEWU8gfmEdZ3D4X4k8xPrexs4Po9UgtPnkSzEqHxtp30vcQhcr6+
-	WAs+xg==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfqnpg7tj-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 08:27:53 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b42c3dba96so666314a91.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 00:27:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796891272; x=1797496072; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Y0LI1pBV9wAXU8zvzblQMobiShm064AWionsLYhddhU=;
-        b=HqBPcynaNdubm1lI2bvpQtV5EHuKKp3Z0r3aG1yN+WQWEmw0MnQ6SSjHkr7VAbbqJ8
-         DMDAtzV49ekUhkqc1J0YXhPnJ1BVtn17uZvGImkhCBlLXPPIzZgBkQeO/iGKWgpyt3Uj
-         Q4bA89sHS+1UYBpGioR1+o7jTK77Sol50+WPk/DWkYQTuQWWhZPHt0sCMNxanMYypKeD
-         7nQlfB1FvUpZLxDLlUspuzEieQCvhXmaqZksYDoLaRJOamYhBC7bJvU0HKmx5qwMqkXK
-         5fCKthHAs5t3/8wqYutnHMDqzlaP2FYYPqyLIZU71grY8m78EzQvfSXPVs6y7IaxTiYJ
-         HKaw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796891272; x=1797496072;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Y0LI1pBV9wAXU8zvzblQMobiShm064AWionsLYhddhU=;
-        b=YtIdS2yCdz2+vuZAV9J/iaQeRxtFxO2Ft6ySdSGAHrybinLqv8eAB9TzJGH4Q5K2rF
-         PabQR2pnzeIkdvC+PHVU8N37mHIBx2fgd2PlBNQZunAURSlbDv2cfVq0Ii9YJc52z3rw
-         JgtaA7CxJBtSqcisBeJHe38+5eZBBqNK+NuCZZJZbSXqWwMp+Y8ibOXw6qsPHWkdp2Xc
-         nBDaB1LY9A2kcTqEjshgIjHkgMRTwLwicruMomLoCrj5/lW8p7xacN0uicv9CrXDlniE
-         eN9GWC75TLHJWPUSCMKecoflDeFVta5gt2WNc8GFjHulVcTtAbqDnN/yfdjwhbAynq1O
-         +9kQ==
-X-Forwarded-Encrypted: i=1; AL+hErEZgscJOjOp8oFc63PfiJgn8AJ5J3wJocxXRdwLT+sypGvDpmMh2NRMADpWyw9FJzGBkCn4iF5uCty8128KOIZY@lists.infradead.org
-X-Gm-Message-State: AB4q+uFsfTzNUa7einjcSLgfKK8MyQkCgQAIwU4DCa+x3LFNAYGpHBve
-	q3FT3Dvj/3aCmghiaiMzSAX/TnrRSvQRsHAVvKNmXCu+8LXdDiTHZ53hsD0WuuJDpiGhLLLUxxw
-	azXztWKROKGFzfHg1NO1TrPZbZdC3mHr6UysUvROw5cdk+/nIEgcSH9RTXiAAtkcu/ZkHIP1twM
-	gE6A==
-X-Gm-Gg: AZFdTZcPVRVRTwa8COa6+ia6s4Pk8MDVcwSB8Ir2i3XbXvhH4J7qdaqz3zmM56Bgd0R
-	6OkzxjWswtXrI2z4kzQ5mUZKxrQEDc2cPZ1fRk/+sl6mSbzXa0ZWw3IVcyDbxOOsNBIm0lDbT6h
-	BAAK5zpx/hKqCubzZ3U2jreUU0LVH2/HrmUD7bqSRSBhkSh2dWjlPk1B/CtSihNbkeo/mq+Ckil
-	+DdEyIZaTC2DkG8jK3oU1LVWUx9etAXEatOyzX57P1L/+16d/0amJhAvrHNz6mfKj7PIEY/NNQ/
-	pmkGW26gIRvgAN0fjZjXZlf/pFpkIYyyTnEVTcJfROX91wwrFf76R5fGz/c/2C2jPBxkxUPctoQ
-	wKTsp9fr1ildvnxgnxrukNdATy8EaayOwWB4Fmg/gp1DgkxVHfubPOy6qRM4iU8rwhU1AvJNUYp
-	OxkWw=
-X-Received: by 2002:a17:90a:4ca2:b0:3b8:adcd:d078 with SMTP id 98e67ed59e1d1-3b8adcddc8emr35804a91.8.1796891272015;
-        Thu, 10 Dec 2026 00:27:52 -0800 (PST)
-X-Received: by 2002:a17:90a:4ca2:b0:3b8:adcd:d078 with SMTP id 98e67ed59e1d1-3b8adcddc8emr35778a91.8.1796891271520;
-        Thu, 10 Dec 2026 00:27:51 -0800 (PST)
-Received: from [10.239.133.243] ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d40b826sm2888227a91.13.2026.12.10.00.27.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 00:27:50 -0800 (PST)
-Message-ID: <f0dce641-b990-4cbb-8ee9-b848fcdd09be@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 16:27:44 +0800
+	Thu, 10 Dec 2026 08:28:32 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 5C4941A19F7;
+	Thu, 10 Dec 2026 08:28:27 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2E6A3604ED;
+	Thu, 10 Dec 2026 08:28:27 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0B5EB11ED18CA;
+	Thu, 10 Dec 2026 09:28:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796891306; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=C5WvOqSafh5AFj1BfynCaFxFeDg7ToJD6yg14+kbggA=;
+	b=mKzlNkHwZZJaWcN0807K3x4QKtgt1XeVdvmdInzVS0qzxs2rVlkIcRA+mbeLvgUUDBGzuE
+	XQXbToYDEUdA7In+pKMVSXKlzB51Kp3bTMz2ERXbBxdyH4prCKEsl5sSZCkm5DRTLM19s+
+	wO3X7BOheF4otBllQpgeYjMSq5IjfFHdWXYaj6aZlqL5ZqSWtg2GIY20fv4q+OdcXobHou
+	PxBt2617Ei6PbR6MrSN0c9UMPlFQs8PQwOv29qNwf5K9Y7zpys7P3AzlVNMQh1LYruTPzA
+	Hfli3aPituS4DUEvPLALJZpceJN+jzHeuEuAccbvmtlSO2ZQgHOcclzMCkprhw==
+Message-ID: <f9738396-9933-4df9-8f9b-95e79b84430d@bootlin.com>
+Date: Thu, 10 Dec 2026 09:28:16 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v19 3/8] qcom-tgu: Add TGU driver
-To: Suzuki K Poulose <suzuki.poulose@arm.com>, andersson@kernel.org,
-        alexander.shishkin@linux.intel.com, mike.leach@linaro.org,
-        konrad.dybcio@oss.qualcomm.com, james.clark@arm.com,
-        krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-arm-msm@vger.kernel.org, coresight@lists.linaro.org,
-        devicetree@vger.kernel.org, gregkh@linuxfoundation.org,
-        songchai@qti.qualcomm.com, Jie Gan <jie.gan@oss.qualcomm.com>
-References: <20261117073305.3854951-1-songwei.chai@oss.qualcomm.com>
- <20261117073305.3854951-4-songwei.chai@oss.qualcomm.com>
- <3dd2526d-9970-41ad-bcf4-594566c7837b@arm.com>
+Subject: Re: [PATCH net-next 1/2] net: stmmac: implement ndo_set_rx_mode_async
+ callback
+To: netdev-bot+sashiko@kernel.org, lorenzo.bianconi@oss.qualcomm.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, wens@kernel.org, jernej.skrabec@gmail.com,
+ samuel@sholland.org, rmk+kernel@armlinux.org.uk, jacob.e.keller@intel.com,
+ netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev
+References: <20261207-stmmac-rxc-clock-fix-p0-v1-1-9ae54485710b@oss.qualcomm.com>
+ <179686467423.3148.4449783753922969804@kernel.org>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
 Content-Language: en-US
-From: "Songwei.Chai" <songwei.chai@oss.qualcomm.com>
-In-Reply-To: <3dd2526d-9970-41ad-bcf4-594566c7837b@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+In-Reply-To: <179686467423.3148.4449783753922969804@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzMyBTYWx0ZWRfX9zVP/TuPgWpu
- nOoPPlSZkNNa6DoXZMcDr30yHy3WrsXms386pzkdp3ANdICEAFh2O07S6MYdXmCNyvxTwqfa0eD
- vAbqWi0RFPUfYvNS8xVLBkXvSheTOFf+1XGTsZIFbMpH81GUXBBod9erqLC6ZzRLCdK5cmDyNQG
- QlQHrdcxj/z/TTJYPD6Mx+K4YlFanIDXVpORpbkAX0fkHSy0AY5L/cZs9CzEb2A4RhEdAucnVWG
- 8RmQwDHVFuminlUpn/XyGeWgIu0AuPnppq4PNHPGTm0et99kZnmtqjNWoOIQVXZXrKkOKU6Ffod
- oMKhuxH+64+5JS591p+FtMws/ca7ZEax8pNVikCoBlRzoz0Z7TzfU9mrdrPvf4afWbst8HD9U/0
- 9MBrFShAwwhh/f7YYnxpv+GDsPgrgTQY7JkgdpJ9NMhyjiWCsOmDUyeONf5y8qMEcGlDx3xugIV
- N9Cm/qE6YxGmTYWg2gQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzMyBTYWx0ZWRfX6lzTzh5jfJXC
- jWpPHGm6X4JQKT6VfRIr7kcH4MsErd09N7GjzPNOIB4R3JV74mEjRHZteGNEfm8Sez7oj99fCP3
- d9vYOVi9wWvGa2A6/loMnsDLpo5XDxc=
-X-Proofpoint-ORIG-GUID: cZtRTJ-U_-hOfIBTgb9I6Ol4819AlHC5
-X-Authority-Analysis: v=2.4 cv=QtbLTlyd c=1 sm=1 tr=0 ts=6b1a6289 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=ZDCVP6VgcaMs57-pd70A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-GUID: cZtRTJ-U_-hOfIBTgb9I6Ol4819AlHC5
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 impostorscore=0 bulkscore=0 adultscore=0
- lowpriorityscore=0 spamscore=0 phishscore=0 suspectscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100033
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_002754_893751_A10D9D03 
-X-CRM114-Status: GOOD (  15.70  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261210_002829_619075_783C19B0 
+X-CRM114-Status: GOOD (  12.14  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -157,47 +81,47 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi,
 
-On 12/9/2026 6:55 PM, Suzuki K Poulose wrote:
-> On 17/11/2026 07:33, Songwei Chai wrote:
->> Add driver to support device TGU (Trigger Generation Unit).
->> TGU is a Data Engine which can be utilized to sense a plurality of
->> signals and create a trigger into the CTI or generate interrupts to
->> processors. Add probe/enable/disable functions for tgu.
->>
->> Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
->> Reviewed-by: Jie Gan <jie.gan@oss.qualcomm.com>
->> Signed-off-by: Songwei Chai <songwei.chai@oss.qualcomm.com>
->> ---
->
-> ...
->
->> +
->> +static const struct amba_id tgu_ids[] = {
->> +    {
->> +        .id = 0x000f0e00,
->> +        .mask = 0x000fffff,
->> +    },
->
-> AI review complains about this :
->
-> " [P1] TGU can bind to TPDM devices — 
-> drivers/hwtracing/qcom/tgu.c:821, introduced by 0463370b7707.
->      TPDM’s ID 0x001f0e00, masked with 0x000fffff, matches TGU’s 
-> 0x000f0e00. If TGU registers first, it can claim TPDM and expose the 
-> wrong register programming interface. AMBA does not use the DT 
-> compatible to disambiguate. Preserve bits 23:20 in the mask."
->
-> Please could you fix this ?
-Fixed with ".mask = 0x00ffffff"
->
-> Suzuki
+On 12/10/26 02:04, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 1 · Low: 1
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] Four stmmac ethtool self-tests now fail every time:
+>   stmmac_test_hfilt, stmmac_test_pfilt, stmmac_test_mcfilt and…
+
+> [Severity: Medium]
+> Does this break the filter tests in stmmac_selftests.c?
+
+Yes it does :
+
+https://minimaxwell.github.io/stmmac-ci/days/2026-12-08/series.html#s-30e572aea5dc-stmmac-selftests
+
+But, that's not a reason to reject this work though. If there's any
+issue here, it's the selftests.
+
+[cl|s]ashiko says to use netif_rx_mode_sync() in the selftests, so far
+it doesn't seem to be a function used in drivers, but for selftests I'd
+say this could be acceptable ?
+
+Lorenzo, can you add a fix for the selftests in this series ?
+
+Maxime
+
 
