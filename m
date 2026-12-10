@@ -2,67 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9366F606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 21:03:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E49606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 21:13:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JzYiwd84
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tBXmZnBO;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7VXjGji
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RhnrJF4g1KtRTAwNPnhOKb+/BE6Na7/H4p1KgsFz6AY=; b=JzYiwd84BzL92tp8NMntqA7nEH
-	+2NWesByeJIAkyX/2/lQ6ANZYHkidiAw5A7cpZ7lzpiyJgqFb0YAkGiLZ3mgq+lyGNGmLpEjiDM6U
-	rjd5yVswWi+LjD8/tq8insrFZ8anS4RfB53UydwsSNZmpSQZ1z+cMlGHbUcmsgUtzZe8orHsP/liD
-	VMjbkvJwhOf1Pcgwtrp3A3nKf7yQp8x4yc3qoMRlA5S3mJhxZ/rPgoRWRW1XDb6c57Gd0dy6IBbAu
-	O0lpaSi8wOx0c5mefCQL536rNW0Zi1G/v/gKy3akyS+qUBsIf3439oTVnpBv/HcX5CFvUgbMDMfrQ
-	POhiqSlQ==;
+	bh=dMEnLp/FDm/2jzJHqa/rdOtSAZX0QqX6or5CT4QQ2UA=; b=tBXmZnBOKYgF3kPhS7iCSJ4+Hf
+	lGYSTNg09uiQoXTVp0cZaTQA8bzCdr5cO5bN3Xp60Qq6dT46Wt8v7uBTl4QDQOa0x1L669H8DhbaQ
+	P23gJ+k3k+H5XMzAUY8DfeswzK3LPEWXidsiStJ7CAL8od11UKtFcFw3WnhY8jw6ZsxkyFlTj818B
+	CJZJFORup3nrKRWQi4+RkA+lMeHQuSTG2KqV0bM2Z/lpJd9GKyB7CVcT7il0qd7AOHvqkmMSJNcDT
+	3vNuHDHnyKSxgqiDJD8Qa686Hnbl4vaOYiHQu7kgRTzq/Mr5xHdckJqUu4kz19A2XL7TWnokAVZhf
+	ruln8QzA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xblIf-0000000GdAr-29oQ;
-	Thu, 10 Dec 2026 21:03:37 +0000
-Received: from leonov.paulk.fr ([185.233.101.22])
+	id 1xblST-0000000Gexf-0n3C;
+	Thu, 10 Dec 2026 21:13:45 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xblIc-0000000Gd9L-3Rgc
+	id 1xblSR-0000000GexK-1tfQ
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 21:03:36 +0000
-Received: from laika.paulk.fr (12.234.24.109.rev.sfr.net [109.24.234.12])
-	by leonov.paulk.fr (Postfix) with ESMTPS id 6A7B73700F70
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 21:03:32 +0000 (UTC)
-Received: by laika.paulk.fr (Postfix, from userid 65534)
-	id 62F3BB8AE2E; Thu, 10 Dec 2026 21:03:31 +0000 (UTC)
-X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
-	aws-us-west-2-korg-listserv-alma10-1
-X-Spam-Level: 
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-Received: from shepard (unknown [192.168.1.1])
-	by laika.paulk.fr (Postfix) with ESMTPSA id B219FB8AE19;
-	Thu, 10 Dec 2026 21:03:30 +0000 (UTC)
-Date: Thu, 10 Dec 2026 22:03:27 +0100
-From: Paul Kocialkowski <paulk@sys-base.io>
-To: Chen-Yu Tsai <wens@kernel.org>
-Cc: Linus Walleij <linusw@kernel.org>, Jernej Skrabec <jernej@kernel.org>,
-	Samuel Holland <samuel@sholland.org>, linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
-	Andre Przywara <andre.przywara@arm.com>
-Subject: Re: [PATCH v2] pinctrl: sunxi: Implement function_is_gpio
-Message-ID: <axsTn5SO6khi4OgE@shepard>
-References: <20261205114659.1111076-1-wens@kernel.org>
+	Thu, 10 Dec 2026 21:13:43 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id AED44623F2;
+	Thu, 10 Dec 2026 21:13:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9846C1F0092B;
+	Thu, 10 Dec 2026 21:13:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796937222;
+	bh=dMEnLp/FDm/2jzJHqa/rdOtSAZX0QqX6or5CT4QQ2UA=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=b7VXjGjiOhpkpz526mClOWa3Nwjra1WZqbMmUDSlcHAUWlsgzHoq2pBT0n7HITjgn
+	 vjzYcw+ffS9/MVEuCGmT6aIkLN+KQuO/bSqcG/YcWBANR4g/wFqWeMnVCL2mKtlMCC
+	 lrC6bPWYlEGKGodO25/mRw3kO8S0jFSv5HoWctGmfeX0nHuaZ/CToNDxQq0qWvbdBF
+	 ClPC0fGQ++XjlsdYVRShLxfiYg6eWDgtC62q9xNHXA0niR+JmBqYMVGgDxAYkgmnO+
+	 uhwKzj1KhKwNnwfUpMjGQ7jY0BNtJlRKc9OECIoclbfsOgamvXa6rDMkZLULbHmo4s
+	 fywe5sQ8dybuw==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Ghennadi Procopciuc via B4 Relay
+ <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>, Frank Li
+ <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>, Sascha Hauer
+ <s.hauer@pengutronix.de>, Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: echanude@redhat.com, aruizrui@redhat.com, Radu Rendec <radu@rendec.net>,
+ ghennadi.procopciuc@oss.nxp.com, clizzi@redhat.com, NXP S32 Linux Team
+ <s32@nxp.com>, linux-kernel@vger.kernel.org, Pengutronix Kernel Team
+ <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>,
+ linux-arm-kernel@lists.infradead.org, eballetb@redhat.com,
+ devicetree@vger.kernel.org, imx@lists.linux.dev
+Subject: Re: [PATCH v2 3/7] irqchip: Add NXP S32N79 MRU MSI controller driver
+In-Reply-To: <20261210-b4-s32n79-mru-msi-v2-3-1a6a67d990c8@oss.nxp.com>
+References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
+ <20261210-b4-s32n79-mru-msi-v2-3-1a6a67d990c8@oss.nxp.com>
+Date: Thu, 10 Dec 2026 22:13:39 +0100
+Message-ID: <87ecbohm9o.ffs@fw13>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5TV+65pXESBzPCya"
-Content-Disposition: inline
-In-Reply-To: <20261205114659.1111076-1-wens@kernel.org>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_130335_190854_4BBBC245 
-X-CRM114-Status: GOOD (  22.83  )
-X-Spam-Score: -1.9 (-)
+Content-Type: text/plain
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,107 +75,139 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+	aws-us-west-2-korg-listserv-alma10-1
 
---5TV+65pXESBzPCya
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Thu, Dec 10 2026 at 13:56, Ghennadi Procopciuc via wrote:
+> +/* The hwirq numbering shown at the top of the file. */
+> +static struct mru_frame *mru_hwirq_frame(struct mru_msi *msi,
+> +					 irq_hw_number_t hwirq)
 
-Hi Chen-Yu,
+You have 100 characters as I told you before. So please get rid of
+unnecessary line breaks.
 
-On Sat 05 Dec 26, 19:46, Chen-Yu Tsai wrote:
-> From: Paul Kocialkowski <paulk@sys-base.io>
->=20
-> The function_is_gpio pinmux op allows the core to find out whether a
-> GPIO can be safely requested from a pinctrl property and requested as a
-> GPIO at the same time.
->=20
-> This is especially useful to request a GPIO with a particular drive
-> strength, which would otherwise not be possible on strict sunxi pin
-> controllers.
->=20
-> Match the "gpio_in" and "gpio_out" function names explicitly.
->=20
-> Signed-off-by: Paul Kocialkowski <paulk@sys-base.io>
-> [wens@kernel.org: Match explicit function names]
-> Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+Not that I care much, but making these tiny helpers static instead of at
+least static inline encourages certain compilers to keep them out of line.
 
-Thanks a lot for picking this up!
+> +/*
+> + * Every vector has a channel of its own, so the interrupt enable of the
+> + * channel masks the vector. Unlike the mailbox enable, it does not stop the
 
-All the best,
+Confused: Interrupt enable masks the vector?
 
-Paul
-
-> ---
-> Changes since v1:
-> - Match explicit function names
-> - Link to v1:
->   https://lore.kernel.org/r/20260517171405.3697469-1-paulk@sys-base.io
-> ---
->  drivers/pinctrl/sunxi/pinctrl-sunxi.c | 10 ++++++++++
->  1 file changed, 10 insertions(+)
->=20
-> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.c b/drivers/pinctrl/sunx=
-i/pinctrl-sunxi.c
-> index bf4ec4665e2b..4c37769d4226 100644
-> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-> @@ -828,6 +828,15 @@ static int sunxi_pmx_get_func_groups(struct pinctrl_=
-dev *pctldev,
->  	return 0;
->  }
-> =20
-> +static bool sunxi_pmx_function_is_gpio(struct pinctrl_dev *pctldev,
-> +				       unsigned int function)
+> +static void mru_msi_handler(struct irq_desc *desc)
 > +{
-> +	struct sunxi_pinctrl *pctl =3D pinctrl_dev_get_drvdata(pctldev);
-> +	const char *name =3D pctl->functions[function].name;
+> +	struct mru_frame *frame = irq_desc_get_handler_data(desc);
+> +	struct irq_chip *chip = irq_desc_get_chip(desc);
+> +	struct mru_msi *msi = frame->msi;
+> +	bool pending = false;
+> +	unsigned int chan;
 > +
-> +	return !strcmp(name, "gpio_in") || !strcmp(name, "gpio_out");
+> +	chained_irq_enter(chip, desc);
+
+As I said before:  guard_chained_irq()
+
+If at all. Carefully read:
+
+    https://lore.kernel.org/lkml/87bj6ti456.ffs@fw13/
+
+> +static int mru_msi_init_frame(struct mru_msi *msi, struct mru_frame *frame,
+> +			      struct device_node *np)
+> +{
+> +	struct device *dev = msi->dev;
+> +	void __iomem *base;
+> +	struct resource res;
+
+I gave you a link to the coding style document. 
+
+> +	unsigned int chan;
+> +	struct clk *clk;
+> +	int ret;
+> +
+> +	frame->irq = of_irq_get(np, 0);
+> +	if (frame->irq <= 0)
+> +		return dev_err_probe(dev, frame->irq ?: -ENXIO,
+> +				     "%pOF: cannot get the interrupt\n", np);
+
+No?
+
+> +static int mru_msi_create_domain(struct mru_msi *msi)
+> +{
+> +	struct irq_domain_info info = {
+> +		.fwnode		= dev_fwnode(msi->dev),
+> +		.size		= msi->nvectors,
+> +		.ops		= &mru_msi_domain_ops,
+> +		.host_data	= msi,
+> +	};
+> +
+> +	msi->domain = msi_create_parent_irq_domain(&info, &mru_msi_parent_ops);
+> +	if (!msi->domain)
+> +		return dev_err_probe(msi->dev, -ENOMEM,
+> +				     "failed to create the MSI parent domain\n");
+> +
+> +	return 0;
 > +}
 > +
->  static void sunxi_pmx_set(struct pinctrl_dev *pctldev,
->  				 unsigned pin,
->  				 u8 config)
-> @@ -974,6 +983,7 @@ static const struct pinmux_ops sunxi_pmx_ops =3D {
->  	.get_functions_count	=3D sunxi_pmx_get_funcs_cnt,
->  	.get_function_name	=3D sunxi_pmx_get_func_name,
->  	.get_function_groups	=3D sunxi_pmx_get_func_groups,
-> +	.function_is_gpio	=3D sunxi_pmx_function_is_gpio,
->  	.set_mux		=3D sunxi_pmx_set_mux,
->  	.gpio_set_direction	=3D sunxi_pmx_gpio_set_direction,
->  	.request		=3D sunxi_pmx_request,
-> --=20
-> 2.53.0
->=20
+> +static int mru_msi_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	unsigned int nframes, i = 0;
+> +	struct mru_msi *msi;
+> +	int ret;
+> +
+> +	nframes = of_get_available_child_count(dev->of_node);
+> +	if (!nframes)
+> +		return dev_err_probe(dev, -ENODEV, "no MRU instance\n");
+> +
+> +	msi = devm_kzalloc_flex(dev, *msi, frames, nframes);
+> +	if (!msi)
+> +		return -ENOMEM;
+> +
+> +	msi->dev = dev;
+> +	msi->nframes = nframes;
+> +	msi->nvectors = nframes * MRU_NUM_CHANS;
+> +
+> +	msi->used = devm_bitmap_zalloc(dev, msi->nvectors, GFP_KERNEL);
+> +	if (!msi->used)
+> +		return -ENOMEM;
+> +
+> +	for_each_available_child_of_node_scoped(dev->of_node, child) {
+> +		msi->frames[i].index = i;
+> +		ret = mru_msi_init_frame(msi, &msi->frames[i], child);
+> +		if (ret)
+> +			return ret;
+> +
+> +		i++;
+> +	}
+> +
+> +	ret = mru_msi_create_domain(msi);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* The handlers use the domain, so they are installed last. */
+> +	for (i = 0; i < nframes; i++) {
+> +		struct mru_frame *frame = &msi->frames[i];
+> +		unsigned int cpu;
+> +
+> +		irq_set_chained_handler_and_data(frame->irq, mru_msi_handler,
+> +						 frame);
+> +
+> +		if (IS_ENABLED(CONFIG_SMP)) {
+> +			cpu = cpumask_local_spread(i, NUMA_NO_NODE);
+> +			ret = irq_set_affinity(frame->irq, cpumask_of(cpu));
+> +			if (ret)
+> +				dev_warn(dev, "MRU%u: cannot set the SPI affinity: %d\n",
+> +					 i, ret);
+> +		}
+> +	}
 
---=20
-Paul Kocialkowski,
+This ordering is broken. The domain is published and interrupts can be
+requested and enabled _before_ you establish the demux handler. So an
+edge interrupt in the underlying frame->interrupt can be lost.
 
-Independent contractor - sys-base - https://www.sys-base.io/
-Free software developer - https://www.paulk.fr/
 
-Expert in multimedia, graphics and embedded hardware support with Linux.
-
---5TV+65pXESBzPCya
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAEBCgAdFiEEAbcMXZQMtj1fphLChP3B6o/ulQwFAmsbE58ACgkQhP3B6o/u
-lQzZkw/+L84UkqimFkXgO09WpFtDN5pfIyz2Y1ecSHbs9x7juk3vZLy6OaNf23vz
-3Hrgxah8aZHTSk8FigvbO34pA53P/8hmPrW9QDwuha/wy4AzfgCiaBY1AbvIoklk
-8pEq5TkUvJi68vtC+rl3lN2jdDfFCPmUujKIZMqSVbVrpn+2ycNGcNz+KBLDSTXK
-3rIj9SO/vDqS2E3Qgsl/6+CvHMN2wuJNFL7aY6H3jRKig+6fRsZnewpxTk0xblsW
-xU5JbzpR38wXvPOQCAior6oEWyOZt6sfv9VedfUuOmWZk/QlcmW6PDd0zF1J6m+4
-okknHcsQwU+f3e6tidYoNmOt0tDl+mYgQBZiHzyLZqhBvd9OCyFH5Te+qWXP5JVY
-W+RRvJx/l65ukagsuttc2gUQhBNC/vO6nyPCkDu2ulLdlPbRhosXO2W/ofcbRuA7
-RHPumz5SSh73Hi5Au3HtSZ0H7C43BglmZ4k6oeEpPSCCfWFS1JZrHzTCKHlNp4WR
-K7jxRrmfiIqyqiMZUxENX4d7bMPiVss54tAalkd135duyFBMjv+bbRunbv7pQvsX
-mC0no648sL8Pv/d1ualACfPeJKweIZztjuAMpPM7w2vakDgjUp+LVPyvQjKqLrwW
-o2TcQ97YaBG0dSZZIse71kfa7+kSNrxtkxIYna/wa2F6zADjD4k=
-=/Fr5
------END PGP SIGNATURE-----
-
---5TV+65pXESBzPCya--
 
