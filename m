@@ -2,112 +2,127 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA1EB606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 16:39:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F5E5606A33E
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 16:42:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lgq16El7;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Yt0V2hss
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PwC6t6OB;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=gwSbARzN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
-	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=iUSrvYl0fVHXEVVHc7fx0Gf2XtivroujnZg4ekDwQuo=; b=lgq16El7/fs9oxV0EmQAal9KnJ
-	LvqgNOP1Xu0EygKoymQZbcz/BfKA9aqY6JvRmHmaSR71gHjleup0AqZA+EtWbK8vPGFtTLQx7t8BL
-	XZwO1mhIG2JDcjh2DkFQWUKENteAllUYY/liRu92G7Ocm3Q9kDHAbD6GOnVmPUnmZ/QqqS37mnv4a
-	fm08KtfrlsyBtIGK9lcwxMKEAsYsbvT9ND93+ytZkBrzcSrKnwvT2T2ep8w0WLvsZq4TRh1bp0KSS
-	koXpc2E+/xt+BM2noX5Oc43Y9WtxpqFJ3n/nGUK3NzPWHR+zKpmqS3xMSlAKg+agQJF+f7cXOb75H
-	qLLG0aFw==;
+	bh=XKAbZQkoyIReMLRcFrecGh5vTmULnUFS1rDOY3NJjo4=; b=PwC6t6OB+U6fkkyJ5mb0lrLqn7
+	yD4NlKeMQG1thOnJYjGHo7yzqFagvd3WMxeRaPpsfDTWZhSKEYf1qvoxn2AkAz1mgYe1LD/nT/UIu
+	uQZvTZINeoPT44252+X+RBZDPeJn+o0v9gwI93r2z/Owglr0brhYIPXZZniNN8Scip+2ODHdiRDLa
+	PH+fNpNElbfF/7kw/obb6+WZ+wbqb9qSHY5Ljt82PlFnhzfkUW1Tr3QX7gQ9ncD4hFz2crfQhKIFM
+	9zbWY7zIhMkcyyxPN1qAxksiqfJTkG2ZwG1DC5lNSyoZyv39Uba8DCTPkP+ndQHZ0knZ7mfGWZA3R
+	uwGqENzQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbhBA-0000000G0Ld-2zBz;
-	Thu, 10 Dec 2026 16:39:36 +0000
-Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
+	id 1xbhDU-0000000G0hm-0d0U;
+	Thu, 10 Dec 2026 16:42:00 +0000
+Received: from mail-norwayeastazon11013014.outbound.protection.outlook.com ([40.107.159.14] helo=OSPPR02CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbhB7-0000000G0KS-3sph;
-	Thu, 10 Dec 2026 16:39:35 +0000
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 8942920013F;
-	Thu, 10 Dec 2026 17:39:27 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796920767;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=iUSrvYl0fVHXEVVHc7fx0Gf2XtivroujnZg4ekDwQuo=;
-	b=Yt0V2hssflOvmZYCavY433DbRpFDMtZW0YAsPpLOphGcW5zrzwn3H0Xv1Z5abXwDyV4z3C
-	sso0rw4o3rmLeLVpTSaB/D1obQ2BiLqv09CK1NsLVv8c9mZ5G13x22pWkfJYYPAxDZs/wf
-	ug5V7z0YrMq9X3W0gVZ5JSi/hE4TQ1k7DVRkeuu5+5OR1s/SsF6LKlkyoRXbXNM7Qq8F6C
-	aNBntI7QiAh3MwmXm6ansO0VePi9XYsOws6iIspye0LZomrx07x0YgBayc9fe6/pkgoA85
-	rHD0KXsnWJwKO/y324tBpiD9iWXPBPK6AAxLtl0WXM9z5CD70WTL34675WWodQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796920767;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=iUSrvYl0fVHXEVVHc7fx0Gf2XtivroujnZg4ekDwQuo=;
-	b=fn9ispQbnNbUnPQlzSIPRscIwHr4/VYbHeUVvpRDm7jkcGdZmIJIvdFVLEOeKOXTYq15zp
-	3JelAYs7ILzPQpbw4r3qfm2fbDw1IIcUEPQ/AOscJKjEDRC1iH4/F43Wh321fmuEeubl2Y
-	FYYNyyk5EFgtt5g3sFK3xVyl3Us90M30rm77nXeGCfmFhfO0KItdmL6LTz9QfRs1c7Ojyl
-	nfIipo0wDSJmJgLNV05o92NxpPnpG4k8Nj+1Oa+I1SbqwzY0+v76/LSYiGP8XlS2OJJ/HX
-	cKMXxH1xLU7fpe0mHKq74HbpEXp1VXdSMIlRr8wppoCAAT6QixNhacFE5ENbIQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796920767; a=rsa-sha256;
-	cv=none;
-	b=fwAnVmzgtSp5tu0owuGXJhpFP5gsPde4YUS6Qvyi+vtr9bOoP77xG3oJwgBtLzB/9da13y
-	makcioecb2ezKzMQQtmzAvYue8XnLLugoNNbFSiv22nDFpCFDoufcpBmxNP4GpFeqfg0Lc
-	qBq3DQnfSse+CLwnoijtauItXiCbK186cp2U1jYaznIhIPlgkIW3v8KUV5EmT2d2PHVKyB
-	LScDmK2DiWeNWJ3z+nh2hoAAZz3D7WgdeNlUhAU3m+Oaw06lII0L+emmDyv0rG22h/WLB9
-	dhUeiWdIlw6JOuVQkgphw1lmQ66fEDGbCnN6nMh8DY5Zs+r/TOpWv9WlCnnNTQ==
-Message-ID: <a8949d00f80fbd3ecce46d83f8b4542b6b497bb6.camel@pengutronix.de>
-Subject: Re: [PATCH v3 12/21] phy: cadence-torrent: store clock and reset
- handles only on success
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Benjamin Robin <benjamin.robin@bootlin.com>, Nishanth Menon <nm@ti.com>,
-  Vignesh Raghavendra	 <vigneshr@ti.com>, Tero Kristo <kristo@kernel.org>,
- Rob Herring <robh@kernel.org>,  Krzysztof Kozlowski	 <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Siddharth Vadapalli	
- <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, Andrzej Hajda	
- <andrzej.hajda@intel.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Robert Foss <rfoss@kernel.org>, Laurent Pinchart
- <Laurent.pinchart@ideasonboard.com>, Jonas Karlman	 <jonas@kwiboo.se>,
- Jernej Skrabec <jernej.skrabec@gmail.com>, Luca Ceresoli	
- <luca.ceresoli@bootlin.com>, Maarten Lankhorst	
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Vinod Koul	 <vkoul@kernel.org>, Manivannan
- Sadhasivam <mani@kernel.org>, Swapnil Jakhade	 <sjakhade@cadence.com>,
- Milind Parab <mparab@cadence.com>
-Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>, Thomas
- Richard <thomas.richard@bootlin.com>, Gregory CLEMENT
- <gregory.clement@bootlin.com>,  =?ISO-8859-1?Q?Th=E9o?= Lebrun	
- <theo.lebrun@bootlin.com>, Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	linux-phy@lists.infradead.org
-Date: Thu, 10 Dec 2026 17:39:27 +0100
-In-Reply-To: <_ao7WgY_SiibppvX0AKGQg@bootlin.com>
-References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
-	 <20261210-phy-cadence-torrent-ng-v3-12-2ccdd4be45dd@bootlin.com>
-	 <0174bdcc48395c8365acaebda66e65ce240dcb8f.camel@pengutronix.de>
-	 <_ao7WgY_SiibppvX0AKGQg@bootlin.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	id 1xbhDQ-0000000G0h0-3uhW
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 10 Dec 2026 16:41:58 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=OrJWfj/hlr1mFRnbdlKiPwwVO3yZvPyhI9eT3yLhodU03ebVdQDi0Lci2rpOS7H2TdlJYLYhvdrYV2kPZp1O/3QEF9+hSHQM+IdRRjq4AtonbtmcgUlpXeCMSF7v4y8lixhyDjNEPa3X7xjOmHILfbfZL8eUma13z2tigV0NO/6SVtff9sylJLzDSLDQH6D9VZq6X0cGG8Nl1SdolfsMnBCJ2YZ8hKSqlJDT8T2rSHOd5boQcV4J2HrxnuNbQAFCWrCQg/gaFXeOAhddljXTwxk85cdb6JFGsT4+NgAqC3l3Lg8MwWkycwhtvn23SGS4Gb7ffbREsATqwO7e03iy+A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=XKAbZQkoyIReMLRcFrecGh5vTmULnUFS1rDOY3NJjo4=;
+ b=Etd4Ttct8F1LJU9sVggm+siJMJVQzC1cypT/tpvSrNcBq9fecb29znYKj5chgunWQkirS+J3HC/AMmzWZl+6pSj6b6Li4WSCcZAbzSwYnoAuAAv2/TnNHwzlJS946pIFHNC7yzge+A2jrYHRLxp5DDX5ZLi7NDYL/hVuc2jnHYMMoUKGrxsSX6tXRIPIMnsfPeeVdjZVTCirt3xLJbQWiGW9E4RTVu7lZVlIYEwBDHsd2YRc5IWtCZ07NvEmqHZUSRNCDh1ztlR9ftf0DEhkRH3j9q0gm/yD96bNhdZgD8e/5CHD14Vqi/Kty+zgP05WAoDaJKWGVrZrjttSM77vqA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=XKAbZQkoyIReMLRcFrecGh5vTmULnUFS1rDOY3NJjo4=;
+ b=gwSbARzNJesAViOHZ6xEuuj6HQbt92mX1fo0dKJRgtXLCp60ck8Jon7CLerSC46NhHgK74936vKzrtRLPPg1JBZc6WO7M9syryO9nbwCXdCl1I39dgh0pusSkL9kIXQAFhGbz0lHVJjbWvrAeeJu4WQSy9h3tfFaepevuudDAmYZI3wk6neVUQfj6hUC7WklQaMhUgPEI3JhA+AOF8h+LmgO3TNisrVlRQSu/lf10UcbuxEKE6Zraa/Fuzw+n0Mqv2XbKt6wxr1tf0ynUgf38mdwMgXvzqOikxtjZ1qfSZNrYrvUKPV329kd483IiK2wjKCn3Z98MgxIVHDfhHRDSw==
+Received: from AM6PR01CA0032.eurprd01.prod.exchangelabs.com
+ (2603:10a6:20b:e0::21) by GVXPR10MB9406.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:150:2aa::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
+ 2026 16:41:48 +0000
+Received: from CPH1EPF0000051F.eurprd04.prod.outlook.com
+ (2603:10a6:20b:e0:cafe::93) by AM6PR01CA0032.outlook.office365.com
+ (2603:10a6:20b:e0::21) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Thu,
+ 10 Dec 2026 16:41:48 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ CPH1EPF0000051F.mail.protection.outlook.com (10.167.241.234) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 16:41:48 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
+ 2026 17:43:09 +0100
+Received: from localhost (10.48.86.101) by STKDAG1NODE2.st.com (10.75.128.133)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
+ 2026 17:41:44 +0100
+From: Christophe Kerello <christophe.kerello@foss.st.com>
+Subject: [PATCH v3 0/7] mmc: mmci: stm32: add STM32MP21 SDMMC address
+ remapping support
+Date: Thu, 10 Dec 2026 17:39:21 +0100
+Message-ID: <20261210-stm32mp21-sdmmc-remap-v3-0-025f882cf760@foss.st.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMDVGmsC/yXMwQrCMBCE4VcpezaQbqlQX0V6iMloV9gasq0Ip
+ e9urLf5DvNvZCgCo0uzUcFbTF5zRXdqKE5hfsBJqib2fG7Zt84W7Vgz15VUoyvQkF1AGnp4pN4
+ z1W8uuMvn6F7Hv229PRGXX4z2/QvD7//CeQAAAA==
+X-Change-ID: 20261201-stm32mp21-sdmmc-remap-aed95e0ed502
+To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Linus
+ Walleij" <linusw@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Russell King
+	<linux@armlinux.org.uk>
+CC: <linux-mmc@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-arm-msm@vger.kernel.org>,
+	Christophe Kerello <christophe.kerello@foss.st.com>
+X-Mailer: b4 0.17-dev-a1972
+X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CPH1EPF0000051F:EE_|GVXPR10MB9406:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8d3fe723-df65-4090-0b26-08df56dc7bf7
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|36860700016|376014|7416014|1800799024|82310400026|18002099003|56012099006|261022075727099003|261026121527099003|261021123027099003|261022105027099003|261028144727099003|10067099003|261021121427099003|261026140227099003|261102123227099003|11063799006|261009223027099003;
+X-Microsoft-Antispam-Message-Info: 0Vt4U40HMN3N1yJFP0IvAW9lfMwkPSqmcXtnkVlwn2UOForrg0yvZ2JrTgCZaju0AIq7sMqhlRhqdt9IMc0Y7TwAXaGTuzc3C73oRfiBzCrDQjIAGbTrM1WjHsz4dQ5/0aL+PQzsGyNLOMWwKFdBsM0zSq/ZoTpx7+jdTfekOib6uJGA1lpRZr8edov58D/adiCC5WMXAlKaaG+4yydcp74y6j6tvyg3AKtUwWQl0OTldRal/v2TSqpQ3ZUmqcK08df8O9XvISQsJ2AgeEZfex9C9ANc6YW0dAD5RJHKWorzxFrIUloKZ5oCOLkIkWa9KyMoaDxvn9UE4IEgqvyoevuqr+m2gWbdsx91wRsuk4HLckQkV9Jt/O3cBTtdBGG3MKC/lVfvW72HeGzCjivO1PPZcsVonocQeAsLf52LQt+ykuAmikNc1yJw7dgTHobfF6eegyPnpzB8baHGezY7BwH+WQUw/fTfieKgiT3TKgd4rk7eGaeZUe7iMG9Z5iixAxXDEatCAwDRYWFILyaALGeOtutNgGMk9hju/UAXHZYee6nGfSJqwJPlOWvKcCbZ07OoM71cAlSyzsLd22G2+KT3ZHSLAgo2tBpR/SOriunHS/JTpURadifksTtPkSX4CU1/QuY3DWU/btrPxJW2bw==
+X-Forefront-Antispam-Report: CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(376014)(7416014)(1800799024)(82310400026)(18002099003)(56012099006)(261022075727099003)(261026121527099003)(261021123027099003)(261022105027099003)(261028144727099003)(10067099003)(261021121427099003)(261026140227099003)(261102123227099003)(11063799006)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: IFQXWD3LdqdxRP7Rgw0OwtdHyJm5qO2gZj/6aaOHojpJPRfq9ha59+0/1fgEox1wjumc7ciGg6rJbzkdkngh4P2HHt+gvUvCHaTR4SOXbrsA4AuhmI4sbr1+R2nKIOyY54qzorFJvf3Rw1tliYkVqHF91QSQqRtzdN+fPSSmM6jXl98ScOiI/qJZmQkWAtMfdMrHFjRulIxAmKsvbaGFfq3ZuXzt68cVflLusR0LozwsFi59U1T9C4jdLnWBr4KXXHo8IUu6H5vgncWmI/Oe4yN2Lc1MzxuPH+8zkHoLZBRkeT1dL9I1K00B5my85BP3Kar3kU0nNOJFPvkYK6r2gFc3FegEZ8f+ctdnLh2eDZL+e2sR+9mV/vNX1d01mFKTxaYN+3+SN6ddNp7JzNCzlUHj5U589RZ30Scq++uMF9/rJ3vNiFu8MSGYdtZxRYRj
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 16:41:48.1481
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8d3fe723-df65-4090-0b26-08df56dc7bf7
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource: CPH1EPF0000051F.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR10MB9406
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_083934_125185_8E579646 
-X-CRM114-Status: GOOD (  19.09  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261210_084157_208210_D35A0DBF 
+X-CRM114-Status: GOOD (  13.33  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,73 +133,79 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-24.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Do, 2026-12-10 at 16:33 +0100, Benjamin Robin wrote:
-> On Thursday, December 10, 2026 at 4:20=E2=80=AFPM, Philipp Zabel wrote:
-> > On Do, 2026-12-10 at 15:57 +0100, Benjamin Robin wrote:
-> > > Retrieve clock and reset handles into local variables in tp_of_get_cl=
-k()
-> > > and tp_of_get_reset(), and store them in tp_data only after a success=
-ful
-> > > lookup. A failed lookup then leaves the corresponding zero-initialize=
-d
-> > > field NULL instead of storing an error pointer, simplifying subsequen=
-t
-> > > error handling.
-> > >=20
-> > > No functional change intended.
-> > >=20
-> > > Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
-> > > ---
-> > >  drivers/phy/cadence/phy-cadence-torrent.c | 42 +++++++++++++++++----=
-----------
-> > >  1 file changed, 23 insertions(+), 19 deletions(-)
-> > >=20
-> > > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/=
-cadence/phy-cadence-torrent.c
-> > > index 05ebed86c5db..62fc47e15de7 100644
-> > > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-> > > @@ -2422,38 +2422,42 @@ static int tp_clk_register(struct tp_data *tp=
-_data)
-> > >  static int tp_of_get_reset(struct tp_data *tp_data)
-> > >  {
-> > >  	struct device *dev =3D tp_data->dev;
-> > > +	struct reset_control *rst;
-> > > =20
-> > > -	tp_data->phy_rst =3D devm_reset_control_get_exclusive_by_index(dev,=
- 0);
-> > > -	if (IS_ERR(tp_data->phy_rst)) {
-> > > -		dev_err(dev, "%s: failed to get reset\n",
-> > > -			dev->of_node->full_name);
-> > > -		return PTR_ERR(tp_data->phy_rst);
-> > > +	rst =3D devm_reset_control_get_exclusive_by_index(dev, 0);
-> >=20
-> > Is there a reason this reset control is not requested by its name
-> > "torrent_reset"?
->=20
-> Hello, yes, it is simply for compatibility reasons. In most device
-> trees, the reset has no name since it is the only reset. Only the device
-> trees with "torrent_reset" and "torrent_apb" resets have names specified.
+On STM32MP21, the DDR is mapped at 0x80000000 from the CPU point of view,
+while the SDMMC IDMA can only issue 32-bit addresses, so only the first
+2 GB of the DDR can be reached. The SYSCFG area dedicated to each SDMMC
+instance provides an address remapping register (ARCR) which shifts the
+view of the SDMMC so that the whole 4 GB of the DDR becomes reachable.
 
-Makes sense, thanks. Could you replace this with:
+This series adds the st,stm32mp21-sdmmc2 compatible, which identifies the
+presence of ARCR, and makes the driver use the dma-ranges of the SoC bus
+to find where the DDR starts as seen by the SDMMC, and enable (or disable)
+the remapping accordingly.
 
-	rst =3D devm_reset_control_get_exclusive(dev, NULL);
+ - Patch 1 drops the PrimeCell "reg" size requirement from arm,pl18x,
+   as the SDMMC window of the STM32MP2 SoCs is 0x400 bytes long.
+ - Patch 2 requires arm,primecell-periphid on STM32MP1 and STM32MP2.
+ - Patch 3 adds the STM32MP21 compatible and describes which variants
+   have a second register window.
+ - Patches 4 to 6 are preparatory: they introduce a private structure for
+   the SDMMC variants and let the variant init callback report an error,
+   so that the probe can fail when a resource needed by a variant is
+   missing.
+ - Patch 7 handles the address remapping on STM32MP21.
 
-? It maps to the same call:
+Changes in v3:
+ - Split the STM32 peripheral ID requirement into a separate patch.
+ - Limit PL18x controllers to one register window unless they are STM32
+   SDMMC variants. Keep the second window optional on STM32MP1 and
+   STM32MP25, and make it mandatory on STM32MP21 for ARCR.
+ - Link to v2: https://lore.kernel.org/r/20261209-stm32mp21-sdmmc-remap-v2-0-590a8679074c@foss.st.com
 
-	__devm_reset_control_get(dev, NULL, 0, RESET_CONTROL_EXCLUSIVE);
+Changes in v2:
+ - Drop the generic PrimeCell ID-register and size requirements from the
+   PL18x reg description.
+ - Retitle patch 1 accordingly and drop the Reviewed-by from Linus, as it
+   was given on the v1 conditional relaxation.
+ - Capitalize the MMCI register description and start it on the next line.
+ - Start the reg item descriptions on the next line.
+ - Require arm,primecell-periphid for STM32MP1 and STM32MP2 variants,
+   including STM32MP21 through its STM32MP25 fallback compatible.
+ - Rebase on mmc next.
+ - Link to v1: https://lore.kernel.org/r/20261201-stm32mp21-sdmmc-remap-v1-0-950e0f9abb43@foss.st.com
 
-I'd like to remove the _by_index() API once all users are moved away
-from it.
+Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
+---
+Christophe Kerello (7):
+      dt-bindings: mmc: arm,pl18x: Drop the PrimeCell reg size requirement
+      dt-bindings: mmc: arm,pl18x: Require the peripheral ID on STM32MP
+      dt-bindings: mmc: mmci: Add STM32MP21 compatible
+      mmc: mmci: stm32: introduce a private structure for the SDMMC variants
+      mmc: mmci: allow variant init to return an error
+      mmc: mmci: stm32: fail the probe if the private structure can't be allocated
+      mmc: mmci: stm32: handle address remapping on STM32MP21
 
-regards
-Philipp
+ .../devicetree/bindings/mmc/arm,pl18x.yaml         |  42 ++++++-
+ drivers/mmc/host/mmci.c                            |  25 ++--
+ drivers/mmc/host/mmci.h                            |  10 +-
+ drivers/mmc/host/mmci_qcom_dml.c                   |   4 +-
+ drivers/mmc/host/mmci_stm32_sdmmc.c                | 134 ++++++++++++++++++---
+ 5 files changed, 182 insertions(+), 33 deletions(-)
+---
+base-commit: 7aa13b7bc3a4d1efc0cbe3d24233db2c033cbf01
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/mmc.git next
+change-id: 20261201-stm32mp21-sdmmc-remap-aed95e0ed502
+
+Best regards,
+--  
+Christophe Kerello <christophe.kerello@foss.st.com>
+
 
