@@ -2,62 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79D75606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 09:30:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6887760A261B
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 09:30:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2jy9/9L1;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WgEyETj6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C0IE3d73;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RvilQxeR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=tb+CjTRqWnaTsfFlgQGlHgjFI2cydf5mVYZeVLVsvH8=; b=2jy9/9L1hC7Z8dkXudaBdPN7Ua
-	a2wrKta7REiQlz7IaBKvSpRyAwN+kXJ/A66v4QbiCyZejT7AQ4Sx4dRr3DEcJQhMKYOXAB2wsl0Aa
-	IVlvb4CVWSdpLMVDhz9S+l+DG9xKiJAeGTfxs/dpaGSiSjjLaiw4DdC4/z2FVzDHHRz80N1t48XZn
-	A5h8guR/JoG7KiFR+XeKdq6tE1VyNQ8HwzKe7aFdJBMhg0cGR3DNAmWEcD4tXbujLWkK3zFFo0vdX
-	GrR1QIxFAQHoYur431adAw4p/DYYaWUL5WJXUC9LUoe7+H0vJsn2ckW3oMM/G7Zf3nNPBlhXbtUTI
-	ye5qihdQ==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=5GIShz3nZGQL/PN2kPRxAK0q6xoHYrZ7WuYLiK1Idoo=; b=C0IE3d73bLKAKo
+	+7uMuzGAvWdQS2GztAkpqnbHT49xjfty7dfmJiKbPwVB7zladcDc6c7PCem3mTftUX1SX/bbDTbA3
+	Vwn6cSmi4OsoCeI8zMQk6fFCbv7/KO0OQDdC0CSH2dHbW6buNw8h4LGypmeEF+icjLel08nLml81a
+	5ygAqRPWfroUM7RyHyXsiW2FSHPoTc4yQHwcxnDINO7UFnIguw2rb71WN40t5ogr9nA/qHslTA1cH
+	GwxmQtj55bDINiRkrgXqjPq8BKEWRvSsvKs7ctIcodIaDd3K2lEczN6sma3acnzme+hkty29YBimv
+	iNAW6b0u9HD0cW9w4ePg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbaTx-0000000EMhN-2BIs;
-	Thu, 10 Dec 2026 09:30:33 +0000
-Received: from mgamail.intel.com ([192.198.163.5])
+	id 1xbaU6-0000000EMmf-2keX;
+	Thu, 10 Dec 2026 09:30:42 +0000
+Received: from mgamail.intel.com ([192.198.163.17])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbaTt-0000000EMeP-2TmT
+	id 1xbaTu-0000000EMfG-405V
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 09:30:32 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	Thu, 10 Dec 2026 09:30:34 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796895030; x=1828431030;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=o85+ANxnIStSV8dke64EVH08vm3QSkeSMLAYU+OXIu4=;
-  b=WgEyETj6E9rGD2cpOFl8gP9pMOUYy14w3WzIkwTryJcZXhDHwO7UJ/7E
-   oEbKdkiaWpz5gnsX/Y7QT0A/PSkDrBRHX/FqyKoHYwAB4TzKt2WVifO9k
-   IkloIio1vAgVicHQPhc1cETQepyKxvnVrrTHgXdBtnwORrded1YaLdkSX
-   jbMWIkOfUtb8jWdB6cUPrmTe6FajBLOhoojf71t12eZn2ZIKIzdsJ7mac
-   IZx1b1MV+vppiGyl6Ru9Eu/fk9iY/hmOxXYR9xBAddbYRtmgMLgYcIrXG
-   MD6oq2vsfihXSrImZxUB2BweLyA7fmvLQe8lW0Gkafe4m+kmJVD+xaBMT
+  t=1796895031; x=1828431031;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=5GIShz3nZGQL/PN2kPRxAK0q6xoHYrZ7WuYLiK1Idoo=;
+  b=RvilQxeR+WTtSlsqd4s3zOSn3Tk1ZEhSejfXlpTkSsPokHLOvzbDvRYz
+   h0a1tULkPuRUJ3kCFozjg4VhmTWu6UM6bHzs1qYT2crbF/+WefciChOft
+   qn6QnQ8keLy9ZEhJXTMXkHa/6f6Iill+CDfX5wFmhqtMBcLRJtFU1aGpM
+   rravRdgrMLHNDRDlVeYGYiDgWQtRNbhfI9aNuE1U8LfRmX3H+nonGKwlb
+   m7XqluwW53FrjaHKJiOnnR+gapfhgNHN+yPDMjDQGkTk11wCggpumDtRJ
+   BYB+wmTmyf9//vK9KK+8Q59aO8M254DmwEPKiBp/KEYqE58NiTpi2V+MV
    g==;
-X-CSE-ConnectionGUID: pszvImdIQt6B3hsKRp5oGQ==
-X-CSE-MsgGUID: PA5Qp/aGTnuTqE4Jos/AkA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="360697"
+X-CSE-ConnectionGUID: QeE3pj3nQeKgc9cyewQ5Lg==
+X-CSE-MsgGUID: LVeEij8tSa6fC/Rt3Oa58w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5900108"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="360697"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 01:30:29 -0800
-X-CSE-ConnectionGUID: xb5vlAO6T6GLK0v8Hh3vwg==
-X-CSE-MsgGUID: +KR5Kd5BTseTuBDZVT9s1g==
+   d="scan'208";a="5900108"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 01:30:31 -0800
+X-CSE-ConnectionGUID: SkKv27bPRGWthTRJzF1KZQ==
+X-CSE-MsgGUID: d/A8rMi2RreiJIH9uY5qdw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15652411"
+   d="scan'208";a="15650905"
 Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa008.fm.intel.com with ESMTP; 10 Dec 2026 01:30:27 -0800
+  by fmviesa007.fm.intel.com with ESMTP; 10 Dec 2026 01:30:29 -0800
 Received: by black.igk.intel.com (Postfix, from userid 1003)
-	id D45C89B; Thu, 10 Dec 2026 10:30:25 +0100 (CET)
+	id 2E5929E; Thu, 10 Dec 2026 10:30:28 +0100 (CET)
 From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Linus Walleij <linusw@kernel.org>,
@@ -66,20 +65,20 @@ To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	linux-arm-kernel@lists.infradead.org
 Cc: Bartosz Golaszewski <brgl@kernel.org>,
 	Jacky Huang <ychuang3@nuvoton.com>,
-	Shan-Chun Hung <schung@nuvoton.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>
-Subject: [PATCH v3 0/4] gpio: Unify the GPIO controller node check
-Date: Thu, 10 Dec 2026 10:06:07 +0100
-Message-ID: <20261210093024.842770-1-andriy.shevchenko@linux.intel.com>
+	Shan-Chun Hung <schung@nuvoton.com>
+Subject: [PATCH v3 2/4] gpio: shared: Replace open coded fwnode_is_gpiochip()
+Date: Thu, 10 Dec 2026 10:06:09 +0100
+Message-ID: <20261210093024.842770-3-andriy.shevchenko@linux.intel.com>
 X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261210093024.842770-1-andriy.shevchenko@linux.intel.com>
+References: <20261210093024.842770-1-andriy.shevchenko@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_013029_646151_28776B64 
-X-CRM114-Status: UNSURE (   7.54  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.7 (--)
+X-CRM114-CacheID: sfid-20261210_013031_037050_9B794DDE 
+X-CRM114-Status: GOOD (  11.36  )
+X-Spam-Score: -5.0 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -90,48 +89,62 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-There are handful of drivers perform the same check in different variations
-over and over with a potential to make subtle mistakes. Unify the check by
-providing a new helper and convert a few users as an example.
+Since GPIOLIB provides a helper, no need to open code it, hence
+replace that piece by fwnode_is_gpiochip().
 
-Changelog v3:
-- resent to restart Sashiko (Roman, is there any way to do that via Web?)
-- added --base
+Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+---
+ drivers/gpio/gpiolib-shared.c | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-v2: <20261208184412.470788-1-andriy.shevchenko@linux.intel.com>
-
-Changelog v2:
-- fixed typo in a new helper (LKP)
-- fixed OF node cleanup in gpiolib-shared
-- collected Linus' tag
-- based on previous patch against gpiolib-shared
-https://lore.kernel.org/r/20261208171828.403210-1-andriy.shevchenko@linux.intel.com
-
-v1: <20260824074427.3226457-1-andriy.shevchenko@linux.intel.com>
-
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-
-Andy Shevchenko (4):
-  gpio: Split fwnode_is_gpiochip() helper
-  gpio: shared: Replace open coded fwnode_is_gpiochip()
-  pinctrl: ma35: Replace open coded fwnode_is_gpiochip()
-  pinctrl: pistachio: Replace open coded fwnode_is_gpiochip()
-
- drivers/gpio/gpiolib-shared.c          | 9 +++------
- drivers/pinctrl/nuvoton/pinctrl-ma35.c | 4 ++--
- drivers/pinctrl/pinctrl-pistachio.c    | 2 +-
- include/linux/gpio/driver.h            | 7 ++++++-
- 4 files changed, 12 insertions(+), 10 deletions(-)
-
-
-base-commit: 7da9712c2b3ccf28eb0775bb21370fd9cee6d243
+diff --git a/drivers/gpio/gpiolib-shared.c b/drivers/gpio/gpiolib-shared.c
+index 7625f0ba1683..2d61cf21ab52 100644
+--- a/drivers/gpio/gpiolib-shared.c
++++ b/drivers/gpio/gpiolib-shared.c
+@@ -153,7 +153,6 @@ static int gpio_shared_of_traverse(struct device_node *curr)
+ {
+ 	struct gpio_shared_entry *entry;
+ 	size_t con_id_len, suffix_len;
+-	struct fwnode_handle *fwnode;
+ 	struct of_phandle_args args;
+ 	struct gpio_shared_ref *ref;
+ 	struct property *prop;
+@@ -187,7 +186,7 @@ static int gpio_shared_of_traverse(struct device_node *curr)
+ 			continue;
+ 
+ 		for (i = 0; i < count; i++) {
+-			struct device_node *np __free(device_node) = NULL;
++			struct fwnode_handle __free(fwnode_handle) *fwnode = NULL;
+ 			char *con_id __free(kfree) = NULL;
+ 			struct fwnode_handle *curr_fwnode;
+ 
+@@ -197,9 +196,8 @@ static int gpio_shared_of_traverse(struct device_node *curr)
+ 			if (ret)
+ 				continue;
+ 
+-			np = args.np;
+-
+-			if (!of_property_present(np, "gpio-controller"))
++			fwnode = of_fwnode_handle(args.np);
++			if (!fwnode_is_gpiochip(fwnode))
+ 				continue;
+ 
+ 			/*
+@@ -216,7 +214,6 @@ static int gpio_shared_of_traverse(struct device_node *curr)
+ 			if (args.args_count != 2)
+ 				continue;
+ 
+-			fwnode = of_fwnode_handle(args.np);
+ 			offset = args.args[0];
+ 
+ 			entry = gpio_shared_find_entry(fwnode, offset);
 -- 
 2.50.1
 
