@@ -2,109 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD27606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 23:48:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDB27606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 23:50:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Tj7mVlmu;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAHUc32F
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zP3trr1V;
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=RBsSxhOu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=do+odixVxoDFn6jDg1Rp10ZaBLAln1wUQZFjB+D/Ge0=; b=Tj7mVlmuEJJQkcm7+9oPzSGIsM
-	eKwwmd4J1b3Lmks28VyzUq54Eh0PXjXKMVmzjy2iRrKp2XLQfA74+MWo5J8gZiY1LTczi5AlWyuM7
-	mVPeegCWpYPstJxU6/VZLl9zuGpdSw7AzZsAPkQyd7shRWXdgzUuZHZWVZobEufbqsJOeq5tbkUr0
-	gYhftpNYc5WX3WVIu39lAaZsx10G2X42YlShEcKoye8tdF6nDeKfbeQIr47CfLOLQzOpxIcC50ICL
-	DlTjpVmfRCq/xMZGAioSIOnH5rzvcClnVuS1rvANDL5gpgCI8cjRF3qsBtbIpbJHQRGO0E3P51a5B
-	KCjgdMLA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=jWKhY/FZVsW4FR4pyRyMEynKUQT9ErtfymAoRpJMyBA=; b=zP3trr1V93Hv4W
+	IcGM8/8NfJXPDUxZOhr4Q+UvO06kX5u48BcUy2MeD9Hx76bbAVI8uQ5xIi2ZU6Ob3mAnRgO+Mx0mO
+	RNpoHFzWYfBXREu4PWClA9LFDKP0ftN7XRnSAG4yijJZHuiGLQD5cxyJCTYVit+tds1Xs680JGTmP
+	Qei6AdiwoX81g2+0eUMOxKdxFKBj7I6NnYu8YJLA/yHgn0bbuXWn/n/KtBwlLsuwUtWQBVd9fDWO9
+	TITeHnXsSC3M+bMkogSX1bHAeOMEdLv678aCPF4sVs/cnyTEdKrz6tEAF2w9gXk7hURu0ADZC+tZ5
+	wdCUXqk8rDe7EX37p+Jw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbnsU-0000000GsZV-0NJz;
-	Thu, 10 Dec 2026 23:48:46 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xbnuM-0000000Gsz0-3XGJ;
+	Thu, 10 Dec 2026 23:50:42 +0000
+Received: from mail-pj1-x1063.google.com ([2607:f8b0:4864:20::1063])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbnsS-0000000GsYd-0jqh
+	id 1xbnuK-0000000Gsxu-2Uwd
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 23:48:44 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8E1BD44868;
-	Thu, 10 Dec 2026 23:48:43 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796946523;
-	b=UMIjfSvy34g6x5GfqFpARBEt5ClRt3La9bbUB7pStoYEYbj8Iqj3HLlPt8V1+VG7SLH9
-	 eNFp+lPvHLHo4KPWrkUr/U5Jycz8ntGSAieq8bQMnvj4xlT/UmIOctsqg3tdZ+Gd4+Dy6
-	 W9IUKsya4Jg9XN9mEUKsZZPDTxqBMfD71lshFLD5XmAGhW28bwWSeT5AXdA/zLHQlxFc0
-	 btyu0a38p1uEnDV44NWYtfNDuEiMnHhdA5BLpugmW6AiaGkDbJx3HocYUZC4VKLXBsTce
-	 QZrA3keMRxY6r6h17hkTr+5KeCaaFmmgXHo9sqiFfElZMx8KpPRcTuXvjRZKQnkNUhg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796946523;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=do+odixVxoDFn6jDg1Rp10ZaBLAln1wUQZFjB+D/Ge0=;
-	b=AimQQK29UTye7WZuYILiohW7tirmznj4hMd30qTxTpfHwXxEter1ZQmzCkJFPQYN/pxy
-	 5HOx+FV9uDuAC5S/fJin7EMeRVCA9hk38xsTk0pmM2MauaGa6Xgfalcac2L4D5XurzjWm
-	 2//jsw2dHzbHCLAXNtvKYquBPtSFgzuK58XtZeuHTYmvLLGgpsSQDGPelXLDgnn86Sr09
-	 JAL2oW6ejJfn9gxWvDxugbDaxRIpnwM/y8bZ7rg0wpccUy8s+aPFqktWvgOvEefSS3ldw
-	 /Que5bGMcafvuRGTsv8BUGy02VSOzmUYm2CRloxZtiLvZcHRXIB1bs5AoDdFSSKT+Ew==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AD3CA1F00936;
-	Thu, 10 Dec 2026 23:48:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796946523;
-	bh=do+odixVxoDFn6jDg1Rp10ZaBLAln1wUQZFjB+D/Ge0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=QAHUc32FSzUB6xxeFAJphB9sabwjYlFYph+KgYPaGTCLJjNJiFAuAMWFAT1D2mFW3
-	 eRISTmeW4+EFWYDsq0w/cNmZhgtO2FKTidsY0YWb8QqANPFxYtDPq6uBlCNbq9ljai
-	 hed2m+ZsMtyZQQHTJgVbvS8Pnos0EVcPhecbuMX0TotJoddzWx6f5BvkfEQLToywu+
-	 2Nl9gPJh0FrlDqIJSF74WPBcpHTtkolQGETH5rrEYbeVWA5LBxa+xwiVD5RrMdKTmE
-	 oyIFemfKKrMCTVzbrGASzhMkJzMx/Z7b0J+gJ9IcOFb9cewSIHEVjL9S46mCHymFRm
-	 Ipg864zLIPcSQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3C30352395;
-	Thu, 10 Dec 2026 23:48:41 +0000 (UTC)
-From: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
-Date: Fri, 11 Dec 2026 00:48:36 +0100
-Subject: [PATCH v9 1/2] arm64: dts: lx2160a: describe the pad muxes as the
- DCFG RCW override
+	Thu, 10 Dec 2026 23:50:41 +0000
+Received: by mail-pj1-x1063.google.com with SMTP id 98e67ed59e1d1-3b542b4d7bcso164670a91.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 15:50:40 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796946639; x=1797551439;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jWKhY/FZVsW4FR4pyRyMEynKUQT9ErtfymAoRpJMyBA=;
+        b=MIUFFMIE1rrkFTXQHCjz4jVe9YZ/MT8duoNAugUFoxblX425LJuQBDw6xfF2F9tZTF
+         zt+VXrlBcfOHKKYLdwUsTl/nedeU3t7dE6vRhvgrllnOnN27+IHzW6nPQyygGdXdCC9b
+         3t4TdlJ6KvXrRo63lQnJXZa0mbx0IXHjEWDkWBS0wLpr0sx36RlxDziW6Na63z1JEvBV
+         Y8pzKydQotP4co/XCNNPFqwgrA2UfgdrPAIX5E9DvZ5AslsdMYGeTbCp/Yuj3kug+qKj
+         P+elmDKTIoK4L4PLeMsq4IyLmf2ABP7/MZhYD1Y3iZsVYz49OnW5QTKHMOfUKyy+34B8
+         v8hA==
+X-Forwarded-Encrypted: i=1; AL+hErH8fuWMLsEjzdOJhKLewwFqQ2x3VpDfW/mIcyNtitxcyZjVKllIShnA1UwNthumRrPH3npfn62pxHzuqFUODsV0@lists.infradead.org
+X-Gm-Message-State: AB4q+uE2liJ8h3KnrvsO5DROydgBgIku3Jv4aRwIDJFRA/cfiPdODBnP
+	5mf8rL/I8T582YWcuFkkNO2rCb49pBZzoq1is2mAVEfxFFEwa6Pz4rDyDxPa7BLjor9+8P0MddX
+	oIeS4yVdalqlT8wnf+XvwCyy+FHOYHipKfDGAP2CpoRx2pJnYg7xYB1ErLlmuv9vXVfvIAYuSsF
+	HfHAY4zkfUt7BbnesdIEErESMowRDxC2wjbkD6IigJvAxl0ZrPLN1f0Ccc3Tk50RynuRmd4upq5
+	k1ZU6Ej2tIAYYiGwxeYk2MZvH7Yjhu8gcg=
+X-Gm-Gg: AZFdTZeH9yi31BdnxoiDJ+8oCaE/LSDOohAyB+wbiGfaS8gP3gT0tT9HaaoxdohRR1c
+	SzdhO3OpgeXCO9VBbHlwr3tZf7ouHIiaITUnJ+XwMdsgsuOtj41RlnZt1mC2EkvF93ozOBZYl7t
+	wGD4bNQu4zkdhgt3mJPIXWk3N1cWLptVexZpUiN8OcCp5E88e5d/O0BVL8NWrDbN3oLWwINgnue
+	RMLzO4HUhTust4Tq8xgKBIaYlzWFXGZxsNvltNz8SvU0cBlJPWES1C7Wp+Hg5kY8D/mCw5a6Tew
+	wXpErc6XMoIUu9oyaj7K7e3MMwOVdr2HrNU+pF6l4NeUxX6yeogkJNoc9KwX7F6NLHJHvM97wwc
+	iXnk1QJMQ7Q4e9DfPKSDq0IdTCtjTaBJcYHeTOkMTcVjsCFGl5mecGBrpseMTu9Zd
+X-Received: by 2002:a17:90b:2dcd:b0:3ac:9772:8da3 with SMTP id 98e67ed59e1d1-3b8ba810b9amr553516a91.31.1796946639471;
+        Thu, 10 Dec 2026 15:50:39 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8bf04e0dfsm118429a91.6.2026.12.10.15.50.38
+        for <linux-arm-kernel@lists.infradead.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Thu, 10 Dec 2026 15:50:39 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-5363763b556so4301541cf.3
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 15:50:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796946637; x=1797551437; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jWKhY/FZVsW4FR4pyRyMEynKUQT9ErtfymAoRpJMyBA=;
+        b=RBsSxhOu7g/znMqyjdmRSRQvdmTHNDenwQBzoAcjsDu1plb/PWJcuU1vJTwM+UMc11
+         ErFFB5J39aQ2hf4QYlpkI1H24LWFKxP4eKTKBebUMBbb3ZSJvoBHaLU0T7i1/jB4nrUm
+         u8Op8wBTrHKvUBAUsGYXtUuy508LGrjo7W+to=
+X-Forwarded-Encrypted: i=1; AL+hErGPQT+oc+ZaTIW9yQamSrBN1f0rQqyuPNZWMtKgisgq44G2ABfwfvUpZbLvxc5bT06FWDlVgVtHXBzvz572omb7@lists.infradead.org
+X-Received: by 2002:a05:622a:1211:b0:533:9754:ec7 with SMTP id d75a77b69052e-55e990daf1bmr21432111cf.46.1796946637604;
+        Thu, 10 Dec 2026 15:50:37 -0800 (PST)
+X-Received: by 2002:a05:622a:1211:b0:533:9754:ec7 with SMTP id d75a77b69052e-55e990daf1bmr21431781cf.46.1796946637030;
+        Thu, 10 Dec 2026 15:50:37 -0800 (PST)
+Received: from fainelli-desktop.igp.broadcom.net ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e9a761f12sm4799201cf.12.2026.12.10.15.50.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 15:50:35 -0800 (PST)
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+To: soc@kernel.org
+Cc: Kordian Chmielewski <kudzo51@gmail.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Gregor Herburger <gregor.herburger@linutronix.de>,
+	linux-arm-kernel@lists.infradead.org,
+	arnd@arndb.de,
+	khilman@kernel.org,
+	bcm-kernel-feedback-list@broadcom.com
+Subject: [GIT PULL 3/5] Broadcom devicetree-arm64 changes for 7.5
+Date: Thu, 10 Dec 2026 15:50:18 -0800
+Message-ID: <20261210235020.1277655-3-florian.fainelli@broadcom.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261210235020.1277655-1-florian.fainelli@broadcom.com>
+References: <20261210235020.1277655-1-florian.fainelli@broadcom.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-for-upstream-lx2160a-rcw-pinmux-v1-v9-1-9a25ae5b2aa0@free.fr>
-References: <20261211-for-upstream-lx2160a-rcw-pinmux-v1-v9-0-9a25ae5b2aa0@free.fr>
-In-Reply-To: <20261211-for-upstream-lx2160a-rcw-pinmux-v1-v9-0-9a25ae5b2aa0@free.fr>
-To: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
- Vladimir Oltean <vladimir.oltean@nxp.com>, 
- Ioana Ciornei <ioana.ciornei@nxp.com>, Linus Walleij <linusw@kernel.org>, 
- Vincent Jardin <vjardin@free.fr>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796946520; l=11007;
- i=vjardin@free.fr; s=20260525; h=from:subject:message-id;
- bh=ot6u5Pu/fY23HdtF4dEI9/Nd0l5YjhSn8GAM8/uUOvg=;
- b=mbLg3VUqhPs52X43N3sejmzUKyHgqmPdqcXJXX4Xo1HFTIpRMiAAl5MuwkGuXYp5xuuoQuW8F
- ydregRrtLR9CcPG8vKbNCFyWzgMUtMJ7WmwramHeQDWfkb6Ll26i8A3
-X-Developer-Key: i=vjardin@free.fr; a=ed25519;
- pk=hppgLeFpGpKOi7LNwGEZ4jOYofJCoGd4Jf1ltAabiLw=
-X-Endpoint-Received: by B4 Relay for vjardin@free.fr/20260525 with
- auth_id=871
-X-Original-From: Vincent Jardin <vjardin@free.fr>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_155040_640487_192203F7 
+X-CRM114-Status: UNSURE (   9.88  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.9 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,439 +118,48 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: vjardin@free.fr
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-24.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Vincent Jardin <vjardin@free.fr>
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-The pad muxes are fields of the RCW: read-only in RCWSR12..14, changed
-at runtime through the override registers in the DCSR view of DCFG,
-which read 0 until written.
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-pinctrl-single on those registers, since commit 8a1365c7bbc1
-("arm64: dts: lx2160a: add pinmux and i2c gpio to support bus recovery"),
-clears every other field of the word with its first pin state:
-a board whose RCW programs a non-zero pad mux loses those pads at the
-first I2C probe.
+are available in the Git repository at:
 
-Describe the pad mux as a child of the dcfg node, which gains its DCSR
-view and, as on the LS1028A, the addressing of its children:
-the child is at its RCWSR12 to RCWSR14 and RCWSR27 windows, one group
-per RCW field, one function per encoding, driven by
-fsl,lx2160a-rcw-pinmux using fsl-guts. Labels and pin node names stay,
-so no consumer changes.
-The pinctrl-single node goes.
+  https://github.com/Broadcom/stblinux.git tags/arm-soc/for-7.5/devicetree-arm64
 
-Reviewed-by: Vladimir Oltean <vladimir.oltean@nxp.com>
-Signed-off-by: Vincent Jardin <vjardin@free.fr>
----
- arch/arm64/boot/dts/freescale/fsl-lx216x.dtsi | 375 ++++++++++++++------------
- 1 file changed, 202 insertions(+), 173 deletions(-)
+for you to fetch changes up to 5922e72ae0d52c4776094ec1068993d1f1647697:
 
-diff --git a/arch/arm64/boot/dts/freescale/fsl-lx216x.dtsi b/arch/arm64/boot/dts/freescale/fsl-lx216x.dtsi
-index 66c738fec3a2..b0bb7bf94405 100644
---- a/arch/arm64/boot/dts/freescale/fsl-lx216x.dtsi
-+++ b/arch/arm64/boot/dts/freescale/fsl-lx216x.dtsi
-@@ -669,9 +669,209 @@ clockgen: clock-controller@1300000 {
- 		};
- 
- 		dcfg: syscon@1e00000 {
--			compatible = "fsl,lx2160a-dcfg", "syscon";
--			reg = <0x0 0x1e00000 0x0 0x10000>;
-+			compatible = "fsl,lx2160a-dcfg", "syscon", "simple-mfd";
-+			reg = <0x0 0x1e00000 0x0 0x10000>,
-+			      <0x7 0x00100000 0x0 0x10000>;
-+			reg-names = "dcfg_ccsr", "dcfg_dcsr";
-+			ranges = <0x0 0x0 0x1e00000 0x10000>;
-+			#address-cells = <1>;
-+			#size-cells = <1>;
- 			little-endian;
-+
-+			pinmux_i2crv: pinctrl@12c {
-+				compatible = "fsl,lx2160a-rcw-pinmux";
-+				reg = <0x12c 0xc>, <0x168 0x4>;
-+
-+				i2c1_pins: iic2-i2c-pins {
-+					function = "i2c";
-+					groups = "iic2";
-+				};
-+
-+				gpio0_31_30_pins: iic2-gpio-pins {
-+					function = "gpio";
-+					groups = "iic2";
-+				};
-+
-+				ftm0_ch10_pins: iic2-ftm-pins {
-+					function = "flextimer";
-+					groups = "iic2";
-+				};
-+
-+				esdhc0_cd_wp_pins: iic2-sdhc-pins {
-+					function = "sdhc";
-+					groups = "iic2";
-+				};
-+
-+				i2c2_pins: iic3-i2c-pins {
-+					function = "i2c";
-+					groups = "iic3";
-+				};
-+
-+				gpio0_29_28_pins: iic3-gpio-pins {
-+					function = "gpio";
-+					groups = "iic3";
-+				};
-+
-+				can0_pins: iic3-can-pins {
-+					function = "can";
-+					groups = "iic3";
-+				};
-+
-+				event65_pins: iic3-event-pins {
-+					function = "evt";
-+					groups = "iic3";
-+				};
-+
-+				i2c3_pins: iic4-i2c-pins {
-+					function = "i2c";
-+					groups = "iic4";
-+				};
-+
-+				gpio0_27_26_pins: iic4-gpio-pins {
-+					function = "gpio";
-+					groups = "iic4";
-+				};
-+
-+				can1_pins: iic4-can-pins {
-+					function = "can";
-+					groups = "iic4";
-+				};
-+
-+				event87_pins: iic4-event-pins {
-+					function = "evt";
-+					groups = "iic4";
-+				};
-+
-+				i2c4_pins: iic5-i2c-pins {
-+					function = "i2c";
-+					groups = "iic5";
-+				};
-+
-+				gpio0_25_24_pins: iic5-gpio-pins {
-+					function = "gpio";
-+					groups = "iic5";
-+				};
-+
-+				esdhc0_clksync_pins: iic5-sdhc-clk-pins {
-+					function = "sdhc-clk";
-+					groups = "iic5";
-+				};
-+
-+				dspi2_miso_mosi_pins: iic5-spi3-pins {
-+					function = "spi";
-+					groups = "iic5";
-+				};
-+
-+				i2c5_pins: iic6-i2c-pins {
-+					function = "i2c";
-+					groups = "iic6";
-+				};
-+
-+				gpio0_23_22_pins: iic6-gpio-pins {
-+					function = "gpio";
-+					groups = "iic6";
-+				};
-+
-+				esdhc1_clksync_pins: iic6-sdhc-clk-pins {
-+					function = "sdhc-clk";
-+					groups = "iic6";
-+				};
-+
-+				fspi_data74_pins: xspi1-data74-pins {
-+					function = "flexspi";
-+					groups = "xspi1-data74";
-+				};
-+
-+				gpio1_31_28_pins: xspi1-data74-gpio-pins {
-+					function = "gpio";
-+					groups = "xspi1-data74";
-+				};
-+
-+				fspi_data30_pins: xspi1-data30-pins {
-+					function = "flexspi";
-+					groups = "xspi1-data30";
-+				};
-+
-+				gpio1_27_24_pins: xspi1-data30-gpio-pins {
-+					function = "gpio";
-+					groups = "xspi1-data30";
-+				};
-+
-+				fspi_dqs_sck_cs10_pins: xspi1-base-pins {
-+					function = "flexspi";
-+					groups = "xspi1-base";
-+				};
-+
-+				gpio1_23_20_pins: xspi1-base-gpio-pins {
-+					function = "gpio";
-+					groups = "xspi1-base";
-+				};
-+
-+				esdhc0_cmd_data30_clk_vsel_pins: sdhc1-base-sdhc-vsel-pins {
-+					function = "sdhc";
-+					groups = "sdhc1-base";
-+				};
-+
-+				gpio0_21_15_pins: sdhc1-base-gpio-pins {
-+					function = "gpio";
-+					groups = "sdhc1-base";
-+				};
-+
-+				dspi0_pins: sdhc1-base-spi1-pins {
-+					function = "spi";
-+					groups = "sdhc1-base";
-+				};
-+
-+				esdhc0_cmd_data30_clk_dspi2_cs0_pins: sdhc1-base-sdhc-spi3-pins {
-+					function = "sdhc-spi";
-+					groups = "sdhc1-base";
-+				};
-+
-+				esdhc0_cmd_data30_clk_data4_pins: sdhc1-base-sdhc-data4-pins {
-+					function = "sdhc-data4";
-+					groups = "sdhc1-base";
-+				};
-+
-+				esdhc0_dir_pins: sdhc1-dir-pins {
-+					function = "sdhc";
-+					groups = "sdhc1-dir";
-+				};
-+
-+				gpio0_14_12_pins: sdhc1-dir-gpio-pins {
-+					function = "gpio";
-+					groups = "sdhc1-dir";
-+				};
-+
-+				dspi2_cs31_pins: sdhc1-dir-spi3-pins {
-+					function = "spi";
-+					groups = "sdhc1-dir";
-+				};
-+
-+				esdhc0_data75_pins: sdhc1-dir-sdhc-pins {
-+					function = "sdhc-data";
-+					groups = "sdhc1-dir";
-+				};
-+
-+				gpio1_18_15_pins: iic8-iic7-gpio-pins {
-+					function = "gpio";
-+					groups = "sdhc2-data74";
-+				};
-+
-+				i2c6_i2c7_pins: iic8-iic7-i2c-pins {
-+					function = "i2c";
-+					groups = "sdhc2-data74";
-+				};
-+
-+				i2c0_pins: iic1-i2c-pins {
-+					function = "i2c";
-+					groups = "iic1";
-+				};
-+
-+				gpio0_3_2_pins: iic1-gpio-pins {
-+					function = "gpio";
-+					groups = "iic1";
-+				};
-+			};
- 		};
- 
- 		sfp: efuse@1e80000 {
-@@ -1531,177 +1731,6 @@ pcs18: ethernet-phy@0 {
- 			};
- 		};
- 
--		pinmux_i2crv: pinmux@70010012c {
--			compatible = "pinctrl-single";
--			reg = <0x00000007 0x0010012c 0x0 0xc>;
--			#pinctrl-cells = <2>;
--			pinctrl-single,bit-per-mux;
--			pinctrl-single,register-width = <32>;
--			pinctrl-single,function-mask = <0x7>;
--
--			/* RCWSR12 */
--			i2c1_pins: iic2-i2c-pins {
--				pinctrl-single,bits = <0x0 0x0 0x7>;
--			};
--
--			gpio0_31_30_pins: iic2-gpio-pins {
--				pinctrl-single,bits = <0x0 0x1 0x7>;
--			};
--
--			ftm0_ch10_pins: iic2-ftm-pins {
--				pinctrl-single,bits = <0x0 0x2 0x7>;
--			};
--
--			esdhc0_cd_wp_pins: iic2-sdhc-pins {
--				pinctrl-single,bits = <0x0 0x6 0x7>;
--			};
--
--			i2c2_pins: iic3-i2c-pins {
--				pinctrl-single,bits = <0x0 0x0 (0x7 << 3)>;
--			};
--
--			gpio0_29_28_pins: iic3-gpio-pins {
--				pinctrl-single,bits = <0x0 (0x1 << 3) (0x7 << 3)>;
--			};
--
--			can0_pins: iic3-can-pins {
--				pinctrl-single,bits = <0x0 (0x2 << 3) (0x7 << 3)>;
--			};
--
--			event65_pins: iic3-event-pins {
--				pinctrl-single,bits = <0x0 (0x6 << 3) (0x7 << 3)>;
--			};
--
--			i2c3_pins: iic4-i2c-pins {
--				pinctrl-single,bits = <0x0 0x0 (0x7 << 6)>;
--			};
--
--			gpio0_27_26_pins: iic4-gpio-pins {
--				pinctrl-single,bits = <0x0 (0x1 << 6) (0x7 << 6)>;
--			};
--
--			can1_pins: iic4-can-pins {
--				pinctrl-single,bits = <0x0 (0x2 << 6) (0x7 << 6)>;
--			};
--
--			event87_pins: iic4-event-pins {
--				pinctrl-single,bits = <0x0 (0x6 << 6) (0x7 << 6)>;
--			};
--
--			i2c4_pins: iic5-i2c-pins {
--				pinctrl-single,bits = <0x0 0x0 (0x7 << 9)>;
--			};
--
--			gpio0_25_24_pins: iic5-gpio-pins {
--				pinctrl-single,bits = <0x0 (0x1 << 9) (0x7 << 9)>;
--			};
--
--			esdhc0_clksync_pins: iic5-sdhc-clk-pins {
--				pinctrl-single,bits = <0x0 (0x2 << 9) (0x7 << 9)>;
--			};
--
--			dspi2_miso_mosi_pins: iic5-spi3-pins {
--				pinctrl-single,bits = <0x0 (0x3 << 9) (0x7 << 9)>;
--			};
--
--			i2c5_pins: iic6-i2c-pins {
--				pinctrl-single,bits = <0x0 0x0 (0x7 << 12)>;
--			};
--
--			gpio0_23_22_pins: iic6-gpio-pins {
--				pinctrl-single,bits = <0x0 (0x1 << 12) (0x7 << 12)>;
--			};
--
--			esdhc1_clksync_pins: iic6-sdhc-clk-pins {
--				pinctrl-single,bits = <0x0 (0x2 << 12) (0x7 << 12)>;
--			};
--
--			fspi_data74_pins: xspi1-data74-pins {
--				pinctrl-single,bits = <0x0 0x0 (0x7 << 15)>;
--			};
--
--			gpio1_31_28_pins: xspi1-data74-gpio-pins {
--				pinctrl-single,bits = <0x0 (0x1 << 15) (0x7 << 15)>;
--			};
--
--			fspi_data30_pins: xspi1-data30-pins {
--				pinctrl-single,bits = <0x0 0x0 (0x7 << 18)>;
--			};
--
--			gpio1_27_24_pins: xspi1-data30-gpio-pins {
--				pinctrl-single,bits = <0x0 (0x1 << 18) (0x7 << 18)>;
--			};
--
--			fspi_dqs_sck_cs10_pins: xspi1-base-pins {
--				pinctrl-single,bits = <0x0 0x0 (0x7 << 21)>;
--			};
--
--			gpio1_23_20_pins: xspi1-base-gpio-pins {
--				pinctrl-single,bits = <0x0 (0x1 << 21) (0x7 << 21)>;
--			};
--
--			esdhc0_cmd_data30_clk_vsel_pins: sdhc1-base-sdhc-vsel-pins {
--				pinctrl-single,bits = <0x0 0x0 (0x7 << 24)>;
--			};
--
--			gpio0_21_15_pins: sdhc1-base-gpio-pins {
--				pinctrl-single,bits = <0x0 (0x1 << 24) (0x7 << 24)>;
--			};
--
--			dspi0_pins: sdhc1-base-spi1-pins {
--				pinctrl-single,bits = <0x0 (0x2 << 24) (0x7 << 24)>;
--			};
--
--			esdhc0_cmd_data30_clk_dspi2_cs0_pins: sdhc1-base-sdhc-spi3-pins {
--				pinctrl-single,bits = <0x0 (0x3 << 24) (0x7 << 24)>;
--			};
--
--			esdhc0_cmd_data30_clk_data4_pins: sdhc1-base-sdhc-data4-pins {
--				pinctrl-single,bits = <0x0 (0x4 << 24) (0x7 << 24)>;
--			};
--
--			esdhc0_dir_pins: sdhc1-dir-pins {
--				pinctrl-single,bits = <0x0 0x0 (0x7 << 27)>;
--			};
--
--			gpio0_14_12_pins: sdhc1-dir-gpio-pins {
--				pinctrl-single,bits = <0x0 (0x1 << 27) (0x7 << 27)>;
--			};
--
--			dspi2_cs31_pins: sdhc1-dir-spi3-pins {
--				pinctrl-single,bits = <0x0 (0x3 << 27) (0x7 << 27)>;
--			};
--
--			esdhc0_data75_pins: sdhc1-dir-sdhc-pins {
--				pinctrl-single,bits = <0x0 (0x4 << 27) (0x7 << 27)>;
--			};
--
--			/* RCWSR13 */
--			gpio1_18_15_pins: iic8-iic7-gpio-pins {
--				pinctrl-single,bits = <0x4 0x1 0x7>;
--			};
--
--			i2c6_i2c7_pins: iic8-iic7-i2c-pins {
--				pinctrl-single,bits = <0x4 0x2 0x7>;
--			};
--
--			/* RCWSR14 */
--			/*
--			 * IIC1_PMUX is a single bit at RCWSR14[10], but bit-per-mux
--			 * uses the mask for the field to clear before applying the
--			 * value.
--			 * So bits 11 and 12, which are reserved, are written as 0
--			 * on every mux switch, it is harmless.
--			 */
--			i2c0_pins: iic1-i2c-pins {
--				pinctrl-single,bits = <0x8 0x0 (0x7 << 10)>;
--			};
--
--			gpio0_3_2_pins: iic1-gpio-pins {
--				pinctrl-single,bits = <0x8 (0x1 << 10) (0x7 << 10)>;
--			};
--		};
--
- 		fsl_mc: fsl-mc@80c000000 {
- 			compatible = "fsl,qoriq-mc";
- 			reg = <0x00000008 0x0c000000 0 0x40>,
+  arm64: dts: broadcom: bcmbca: bcm4908: Add DT for TP-Link Archer AX6000 v1 (2026-12-04 19:55:28 -0800)
 
--- 
-2.43.0
+----------------------------------------------------------------
+This pull request contains Broadcom ARM64-based SoCs Device Tree changes
+for 7.5, please pull the following:
 
+- Kordian adds the TP-Link Archer AX6000 v1 (BCM4908) board Device Tree
+  along with its binding documentation
 
+- Gregor adds the reboot modes to the BCM2712 firmware node
+
+----------------------------------------------------------------
+Gregor Herburger (1):
+      arm64: dts: broadcom: bcm2712: Add reboot modes to firmware node
+
+Kordian Chmielewski (2):
+      dt-bindings: arm64: bcmbca: Add TP-Link Archer AX6000 v1 based on BCM4908
+      arm64: dts: broadcom: bcmbca: bcm4908: Add DT for TP-Link Archer AX6000 v1
+
+ .../devicetree/bindings/arm/bcm/brcm,bcmbca.yaml   |   1 +
+ .../boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi    |   2 +
+ arch/arm64/boot/dts/broadcom/bcmbca/Makefile       |   1 +
+ .../bcmbca/bcm4908-tplink-archer-ax6000-v1.dts     | 113 +++++++++++++++++++++
+ 4 files changed, 117 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/broadcom/bcmbca/bcm4908-tplink-archer-ax6000-v1.dts
 
