@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05E14606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 18:59:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D600606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 19:00:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Usx7nr1G;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=biUTzJVH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KJTUMoSP;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhpYshfQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,65 +14,58 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=8tlQBi75WURtkRYwtyt850GpXn4MxM3F1fsoVU2RN2w=; b=Usx7nr1GNzKYC34rjpKQ793nTb
-	oCuMqgQF4wSDbIqsUkPVJkVOOXmOL7cCeUSPV6xFdkhmaujUwkSyNqFrTmDPRLTJhpsCz+C5XiQEm
-	EtKwpQQPdDx3nr3JcBQDmGJukuFKzaUx1KXoKEtDWR0V1odYKZn6y4L2hYrx62w30ZjCeNJ+sQEj7
-	9IzK6elAiGBV0+6SwL5mJysLp9uZ7wxeFvOOiO++sjNQ73n7Y4iONAIW5PulxieUP+luLU8l3nBF0
-	ZjD2nZlVsOggLdWW15vJNWoLtC89ATL9MGM9UK5CwCsWZW7oRutrpbLPOsNuqgn2CBLu21XiUBUlg
-	v9/s8yNw==;
+	bh=QjqT6RLqWh9U3Qxioc4sULwTuEv4LCsuXLA2ixRrD+E=; b=KJTUMoSPkjSjfHhOu6aX+ArjK/
+	7MeFnDBh9s3tBp4ntMSQlZN3kIn+dy4szZ38HTVDjnRSBCMvR77qM23RWhtMIm+0BJ5i4HlG3CLX5
+	Gb1kcCh7zuZjTjPNL8BPnWqsewS8pxaAAQzhNNzCxhIz82z7K5ROmy352gY20XgQFrQgyzr3XoUCG
+	uSGVolj+QjR5ZdDdLsbr80WoGLH63Dmgr9gXNHqljXcPovap7zlPyqAlrtOfD+8Rz7j1VSPE8gdL8
+	qPGV9Y37IcfY27iM7NCQK4FAA88Oaq+beHT1PHGtGQzfqRHeC20zj1dOS82mEWwaREr9A2gfkK1ra
+	9TOqD8/Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbjM0-0000000GMGP-0R9w;
-	Thu, 10 Dec 2026 18:58:56 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xbjNo-0000000GMSb-1dFf;
+	Thu, 10 Dec 2026 19:00:48 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbjLy-0000000GMGB-1hUX
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 18:58:54 +0000
+	id 1xbjNn-0000000GMSP-0cyK;
+	Thu, 10 Dec 2026 19:00:47 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EC33442286;
-	Thu, 10 Dec 2026 18:58:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6430E1F00936;
-	Thu, 10 Dec 2026 18:58:50 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 77A026110B;
+	Thu, 10 Dec 2026 19:00:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6539D1F00936;
+	Thu, 10 Dec 2026 19:00:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796929133;
-	bh=8tlQBi75WURtkRYwtyt850GpXn4MxM3F1fsoVU2RN2w=;
+	s=k20260515; t=1796929246;
+	bh=QjqT6RLqWh9U3Qxioc4sULwTuEv4LCsuXLA2ixRrD+E=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=biUTzJVHkia2uTDTJeQtzWsdFpeKpbUdfgKv412ucAWAjv99AlmJgK/K0YUFbNYzz
-	 0jUtGmr3dxrboWNeQI4wX+SD4OrPa3QJ4EppHy0g/UBEpWZGkiUP4y6jlpng2ymfvM
-	 x45K9/P4dJVpcoRXx1F8mf5i+f13H7HrMFro9BYbFbhxE16XG+4wPcuXj78AGQlwBf
-	 6bzoAqKSHpPXsSLo0DJqjMnChfq1vcEbj/Z5svyUNRFGZ8ialqi/DVWdr4WNiM+IiQ
-	 J82iuQoa5EQGuNuOXhB06g2vmnm8XIxbG2NzSCgkKnA4aJ7hzEV7aWon4POg10XICa
-	 gTD/2HpVBLTjw==
-Date: Thu, 10 Dec 2026 18:58:48 +0000
+	b=OhpYshfQ1qDp/aoAXVfI2nlvQXYb0wHOS6R7OIYdLwpYsuPS7KMADvV6YrQ0DpJX2
+	 Xi7JB0YTGwwrgv2SP3tska0Q3QCe+61V/h4U+ahrqV1OPHfzuw6UMv+laN/AgznRAS
+	 qsx/rGQZ7wh+3yWhzb7cMN+kKml35C2ibzmZNdaM0T7vipqWEzHLc+QQl5W6tcykc5
+	 yJG2S8aVkbJetG0xa4E/ULcE3wG5Ml5sKUT4quFxI278/rqb1G8L7IwRlQPG8RrB30
+	 CA34yIuY3Ez5VkjxPufCC6NQImUfBsGS1sEKI8NopAZAAd1rbk4xY5bKj2OrKCVYnY
+	 JD2Z3u23Hco/g==
+Date: Thu, 10 Dec 2026 19:00:41 +0000
 From: Conor Dooley <conor@kernel.org>
-To: Jisheng Zhang <jszhang@kernel.org>
-Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+To: rva333@protonmail.com
+Cc: Yong Wu <yong.wu@mediatek.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	netdev@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	richard.genoud@bootlin.com
-Subject: Re: [PATCH net-next v6 1/2] dt-bindings: net: Add Synaptics SL2610
- DWMAC
-Message-ID: <20261210-language-plaza-69dffdc9c1c3@spud>
-References: <20261210004105.7311-1-jszhang@kernel.org>
- <20261210004105.7311-2-jszhang@kernel.org>
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	iommu@lists.linux.dev, linux-mediatek@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 1/2] dt-bindings: iommu: mediatek,iommu: add mt6797
+Message-ID: <20261210-sliver-isolated-71a3da04c718@spud>
+References: <20261210-6797-iommu-v1-0-773147f5c53d@protonmail.com>
+ <20261210-6797-iommu-v1-1-773147f5c53d@protonmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Uj64DjFqbgfMzMPF"
+	protocol="application/pgp-signature"; boundary="9r35rmQS/I5OfP1E"
 Content-Disposition: inline
-In-Reply-To: <20261210004105.7311-2-jszhang@kernel.org>
+In-Reply-To: <20261210-6797-iommu-v1-1-773147f5c53d@protonmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -86,27 +79,28 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---Uj64DjFqbgfMzMPF
+--9r35rmQS/I5OfP1E
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
 Acked-by: Conor Dooley <conor.dooley@microchip.com>
 pw-bot: not-applicable
 
---Uj64DjFqbgfMzMPF
+--9r35rmQS/I5OfP1E
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxr2aAAKCRB4tDGHoIJi
-0sXIAQCCvcLJQdNYnYmuk3GX9ker//c5uAz5mIRcEYKD0vQxagD/Yl3jdGFM4W91
-ejXSmUJSgW6hUBMFbziqU0/OwMeY2wg=
-=jld6
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxr22QAKCRB4tDGHoIJi
+0jSCAP42H3CEhvK/EgCAshUemLkSczjnONKFGQG8rggHJjNwKwEA1eSCsAyjR343
+AWtqKFXWQqHNjKeZW7a1gmC+Z4QWfwE=
+=goO+
 -----END PGP SIGNATURE-----
 
---Uj64DjFqbgfMzMPF--
+--9r35rmQS/I5OfP1E--
 
