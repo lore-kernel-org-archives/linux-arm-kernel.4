@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDEAB606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 03:28:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA43606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 03:28:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D2XM2knI;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AE1J9bxZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HY9+TE7R;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z47LqInX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,49 +14,49 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9pGwe7EQKBxr6Jrw2bnjzbXHYrzb37vrXdLaAOwgU3A=; b=D2XM2knIBjLZF8GiVgsrPVWrV2
-	z6sBrKJuRkjGuEt/HX+g9z/KhP9GbX3zfAmGYyrKf9F22qgxMHHmhExlsfw6fXdD+R1O+oykJ8E1N
-	rLYH26byHf081VHZS0C8tTCzo8cZKd5Pq4LJ2x73U9o0Wfp8aeg2tm6WKiEpx+nJWs1cb+4qURb+N
-	4YR2i/lzUhTILiUNeR/BGuDBpgl998Q+6t8iDnUVkW0qc3YFaUeQaKhYixTvA5lWlwbDRjpcrtiAs
-	tZWgfMTtRS5w4PPtjg/ZNPJbM4sVUv3uHl7JTw8IBWstNur9uUoOp2CjwIknEwfrBMkYhBNs03hdL
-	YbFsgkaA==;
+	bh=vLoH3L8ZybzAZ+g42Hve9BqExy7kL1chUn4B7KkVKHw=; b=HY9+TE7R3MbEULclB+KJbBOHIq
+	7jy3FILZ/DzntnTVOVH2Vf+BWMluDqKRD9GJUudxUZ66iigIeo8L7RelxagxT1OaSAfKRw1dqZvr0
+	+7dcM1WHeUeHEpXSKlINXdOtSeMqVjR7bEu9nVSqc99KKSEEvYLFKHhROj5iyrYEHJ7e5tzif2HRb
+	pfzfYoP/HhLBCI+0udzPfRM28B8vDLDWrw2DGHnZOh/EFcIvsdzcl5sdDaN4m7c/ndFMqyQhGOZYg
+	OZZDsggKgaVzFJq2PT0WzqRvWZEvCJqAahRYgVzGRRigvKrTWmtGnNpowqfu1Wp8mejMEWJK+QjaS
+	TQZqbN+w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbUpl-0000000DnAX-1Uet;
-	Thu, 10 Dec 2026 03:28:41 +0000
+	id 1xbUps-0000000DnDA-1xSE;
+	Thu, 10 Dec 2026 03:28:48 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbUpk-0000000DnAM-1Xn4
+	id 1xbUpl-0000000DnAW-1ajO
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 03:28:40 +0000
+	Thu, 10 Dec 2026 03:28:41 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 74A7860CBD;
+	by tor.source.kernel.org (Postfix) with ESMTP id CC79660DF7;
+	Thu, 10 Dec 2026 03:28:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE4331F0092B;
 	Thu, 10 Dec 2026 03:28:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 722091F00936;
-	Thu, 10 Dec 2026 03:28:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796873319;
-	bh=9pGwe7EQKBxr6Jrw2bnjzbXHYrzb37vrXdLaAOwgU3A=;
+	s=k20260515; t=1796873320;
+	bh=vLoH3L8ZybzAZ+g42Hve9BqExy7kL1chUn4B7KkVKHw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AE1J9bxZ00/IG+sLICaaUs1/e9sRYDM/jTvjkA7U7rlbUretLmXofQr6Wb9sAQWhh
-	 Sdan8PKBDxFzfj+CqnkJbgtV/4JsFSzvwCOA0eZm2Z+ngx4DwAu/Zl8x67Zi3g7GlC
-	 KyRxr+ErMVj8lYswZB4WAqVfK9UTOBkcNoJun8+gjX5J9at2+0kuHMeI/mcnxJCFPY
-	 BC2TQg4wNZ9c5pH+GiFAP4x0vWQM3jyOIjYsZP4IKaANWG0oDNXmhO/U2PjW23QMN+
-	 XUosYISt6fqMI74qAGsOlsvbN3PjqzZ5YCmxT3eRPmkHHRZ95MI5NHF3sN9xe7Y1Nr
-	 EP8WhkshtSPfw==
-Subject: Re: [PATCH net-next 1/9] net: microchip: vcap: fix rule move for
- rules of coprime size
+	b=Z47LqInXBQj7dxoZ2v60dJxpEcsKIuBeHLidEebnEsZZJCrk85mYh8OXlhKpKcHqH
+	 yWh3DdRJRuTGOx2YUNZ8dRXYxdQuAn0/sHmv641Gst7XUpfvx0VRzPBucY86/eslO/
+	 QFeGZksWXFuFej8wmLimrHE8HiPunW8UhkruWwy/jngaWT57a3CtbuyiVNCP5WAT/q
+	 HS8w+cNV5nzyyY7SwLCpF2ZNnFfKKTrT2lOy4opm+DwC0vB4bR2FaY727zY6nh/+pU
+	 QRZSxNwy9h0Y+p88qPWhtoyUnjepqOXRR4RMyiN/QHPX6TSHikpzGNxTyCUAus3+Kl
+	 u0S7t0jHRpIkQ==
+Subject: Re: [PATCH net-next 4/9] net: microchip: vcap: make vcap actionset
+ decoding type_id aware
 From: netdev-bot+sashiko@kernel.org
 To: jensemil.schulzostergaard@microchip.com
 Cc: Steen.Hegelund@microchip.com, daniel.machon@microchip.com,
  UNGLinuxDriver@microchip.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org
-Date: Thu, 10 Dec 2026 03:28:37 +0000
-Message-ID: <179687331790.3148.8022734801643793277@kernel.org>
-In-Reply-To: <20261207-sparx5-l3-fib-tracking-v1-1-bb83dbbff918@microchip.com>
-References: <20261207-sparx5-l3-fib-tracking-v1-1-bb83dbbff918@microchip.com>
-X-sashiko-severity: Medium
+Date: Thu, 10 Dec 2026 03:28:39 +0000
+Message-ID: <179687331935.3148.12027237601657946299@kernel.org>
+In-Reply-To: <20261207-sparx5-l3-fib-tracking-v1-4-bb83dbbff918@microchip.com>
+References: <20261207-sparx5-l3-fib-tracking-v1-4-bb83dbbff918@microchip.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -78,256 +78,100 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] After this patch, the shared VCAP API relies on the hardware
-  MOVE command (VCAP_UPDATE_CTRL UPDATE_CMD MOVE_UP/MOVE_DOWN) to…
-- [Low] vcap_insert_rule() gains behaviour changes that the commit
-  message does not describe.
-- [Low] No kunit test reaches the new front-insert branch of
-  vcap_insert_rule() any more: `addr = admin->last_valid_addr + 1` at…
+- [Low] Since this patch, reading a rule back depends on the TYPE action
+  field being present in the encoded action stream.
 
 --
 
-net: microchip: vcap: fix rule move for rules of coprime size
+net: microchip: vcap: make vcap actionset decoding type_id aware
 
-This commit changes VCAP rule insertion and deletion so that all rules
-below the insertion or deletion point move as one block. The block moves
-by an offset that is a multiple of the LCM of the rule sizes in it.
-
-On delete, only the addresses of the removed rule are initialized, before
-the move. The patch relies on the hardware move to disable the source
-rules. The kunit tests are updated to the new offsets and addresses.
+This commit changes vcap_verify_actionstream_actionset() so that it
+decodes the TYPE action field from the action stream and compares it
+with the actionset type_id. Before, it only matched on subword length.
+This is needed for LPM, where the ARP_PTR and ARP_ENTRY actionsets
+share a subword length and differ only by type_id.
 
 > diff --git a/drivers/net/ethernet/microchip/vcap/vcap_api.c b/drivers/net/ethernet/microchip/vcap/vcap_api.c
-> index 0f8d98f2094d0..4fed72509422a 100644
+> index 6563bd7187ab5..7d512291df8cc 100644
 > --- a/drivers/net/ethernet/microchip/vcap/vcap_api.c
 > +++ b/drivers/net/ethernet/microchip/vcap/vcap_api.c
 
 [ ... ]
 
-> @@ -2142,10 +2193,13 @@ static int vcap_insert_rule(struct vcap_rule_internal *ri,
->  		return 0;
->  	}
+> @@ -1365,8 +1366,12 @@ vcap_verify_actionstream_actionset(struct vcap_control *vctrl,
+>  	if (!fields)
+>  		return false;
 >  
-> -	/* Reuse the space of the current rule */
-> -	addr = elem->addr + elem->size;
-> +	block_last = list_last_entry(&admin->rules, typeof(*ri), list);
+> -	/* Later this will be expanded with a check of the type id */
+> -	return true;
+> +	typefld = &fields[VCAP_AF_TYPE];
+> +	vcap_iter_init(&iter, vctrl->vcaps[vt].act_width, tgt,
+> +		       typefld->offset);
+> +	vcap_decode_field(actionstream, &iter, typefld->width, &value);
 > +
-> +	/* Reuse the space and padding of the current rule */
-> +	addr = admin->last_valid_addr + 1;
-> +	if (!list_is_first(&block_first->list, &admin->rules))
-> +		addr = list_prev_entry(block_first, list)->addr;
->  	ri->addr = vcap_next_rule_addr(addr, ri);
-> -	addr = ri->addr;
->  
->  	/* Add a copy of the rule to the VCAP list */
->  	duprule = vcap_dup_rule(ri, ri->state == VCAP_RS_DISABLED);
-> @@ -2153,29 +2207,33 @@ static int vcap_insert_rule(struct vcap_rule_internal *ri,
->  		return PTR_ERR(duprule);
->  
->  	/* Add before the current entry */
-> -	list_add_tail(&duprule->list, &elem->list);
-> +	list_add_tail(&duprule->list, &block_first->list);
->  
-> -	/* Update the current rule */
-> -	elem->addr = vcap_next_rule_addr(addr, elem);
-> -	addr = elem->addr;
-> +	/* Collect block move info in struct move, to update VCAP HW later */
-> +	block_lcm = vcap_find_move_block_lcm(admin, duprule);
-> +	vcap_move_from_block(ri->addr, block_first, block_last, block_lcm,
-> +			     move);
->  
-> -	/* Update the address in the remaining rules in the list */
-> -	list_for_each_entry_continue(elem, &admin->rules, list) {
-> -		elem->addr = vcap_next_rule_addr(addr, elem);
-> -		addr = elem->addr;
-> +	if ((int)block_last->addr - move->offset < admin->first_valid_addr) {
-> +		list_del(&duprule->list);
-> +		vcap_free_rule(&duprule->data);
-> +		return -ENOSPC;
->  	}
+> +	return value == info->type_id;
+>  }
 
 [Severity: Low]
-This isn't a bug, but vcap_insert_rule() gets several behaviour changes
-that the commit message doesn't mention.
+The commit message says:
 
-The new -ENOSPC return here can fail vcap_add_rule() for a rule that has
-already passed the vcap_rule_space() checks in vcap_alloc_rule() and
-vcap_val_rule().
+  Encoding always writes the TYPE field of an actionset, in
+  vcap_add_type_actionfield(), so a rule read back carries the type_id it
+  was written with.
 
-It also fixes an older problem. The previous middle-insert code had no
-such check, so it could move the block below first_valid_addr. In the
-shared sparx5 super VCAP, that moves rules into other blocks or wraps
-the u32 address.
+Does the code actually guarantee this? vcap_val_rule() ignores the return
+value of vcap_add_type_actionfield():
 
-When there is a gap between the previous rule and block_first,
-vcap_move_from_block() now returns a non-positive offset:
+drivers/net/ethernet/microchip/vcap/vcap_api.c:vcap_val_rule() {
+    ...
+	vcap_add_type_keyfield(rule);
+	vcap_add_type_actionfield(rule);
+	/* Add default fields to this rule */
+	ri->vctrl->ops->add_default_fields(ri->ndev, ri->admin, rule);
+    ...
+	return vcap_rule_space(ri->admin, ri->size);
+}
 
-	else
-		move->offset = (unaligned_offset / block_lcm) * block_lcm;
+vcap_add_type_actionfield() calls vcap_rule_add_action_u32() or
+vcap_rule_add_action_bit(). Both end in vcap_rule_add_action(), which
+returns -ENOMEM if kzalloc_obj() fails. In that case the TYPE action is
+never added. vcap_val_rule() still returns success, and the rule gets
+encoded with the TYPE bits left at 0.
 
-As a result, adding a rule can now issue a hardware MOVE_UP. Insert moves
-used to go down only.
+With the strict comparison above, could such a rule fail to read back?
+Take a sparx5/lan969x IS0 CLASSIFICATION or CLASS_REDUCED rule (type_id
+1). No actionset would match in vcap_find_actionstream_actionset(), so
+vcap_decode_actionset() would print "could not find valid actionset" and
+return -EINVAL.
 
-A rule inserted before the current first rule is now placed against
-admin->last_valid_addr + 1. It used to go directly above the old first
-rule (elem->addr + elem->size). This seems to be why the kunit insert
-tests now need the X12 anchor rule at 804.
+That would make vcap_get_rule() and the debugfs dump fail. It would also
+affect vcap_disable_rule():
 
-Could the commit message describe these changes, especially the new late
--ENOSPC failure and the fix for moves below first_valid_addr?
+	err = vcap_decode_actionset(ri);
+	if (err)
+		return err;
 
-[ ... ]
+	ri->state = VCAP_RS_DISABLED;
+	ri->vctrl->ops->init(ri->ndev, ri->admin, ri->addr, ri->size);
 
-> @@ -2501,59 +2558,51 @@ int vcap_mod_rule(struct vcap_rule *rule)
+Here the rule would never be marked disabled or erased. Also,
+vcap_disable_rules() stops iterating on the error, so the rule would stay
+active in hardware.
 
-[ ... ]
+Before this patch the check always returned true, so these rules still
+decoded. The ignored return value already existed, but this patch now
+depends on it.
 
-> +	/* Apply move to SW representation */
-> +	vcap_move_rules_sw(admin, ri, &move);
->  
-> -	/* Update the move info */
-> -	move.addr = admin->last_used_addr;
-> -	move.count = ri->addr - admin->last_used_addr - gap;
-> -	move.offset = -(ri->size + gap + offset);
-> +	/* Initialize space used by ri, as it may not be overwritten by move */
-> +	ri->vctrl->ops->init(ndev, admin, ri->addr, ri->size);
->  
-> -	/* Do the actual move operation */
-> +	/* Apply move to HW. Move operations disable the rules they move, as
-> +	 * VCAP_UPDATE_CTRL documents, so the vacated positions need no init.
-> +	 */
->  	vcap_move_rules(ri, &move);
-
-[Severity: Medium]
-Is it safe for the shared VCAP API to rely on the hardware move to
-invalidate every source address it vacates?
-
-Before this patch, vcap_del_rule() cleared the vacated range after the
-move:
-
-	vctrl->ops->init(ndev, admin, admin->last_used_addr, ri->size + gap);
-
-This patch removes that call. vcap_fill_rule_gap() now clears only the
-span of the deleted rule, and it does so before the move. When the block
-moves up, software no longer clears the lowest addresses of the old
-range.
-
-The insert path has a similar gap. vcap_move_from_block() rounds the
-offset up to the block LCM:
-
-	move->offset = roundup(unaligned_offset, block_lcm);
-
-This lets the block move farther than the new rule needs. Take the
-example from the commit message: an X6 inserted above an X3 at 24 and an
-X2 at 22. That gives offset 6 and count 5, so the block moves from
-[22,27) to [16,21), and the new X6 is written at [24,30).
-
-Addresses 22-23 are not a move destination, and vcap_write_rule() does
-not write them either.
-
-The only support for this behaviour is the reference to VCAP_UPDATE_CTRL
-in the code comment and commit message. Nothing in the tree documents
-it. sparx5_vcap_move() (super VCAP IS0/IS2, ES0, ES2) and
-lan966x_vcap_move() both issue a bare move with no init afterwards:
-
-	lan_wr(VCAP_UPDATE_CTRL_UPDATE_CMD_SET(cmd) |
-	       VCAP_UPDATE_CTRL_UPDATE_ENTRY_DIS_SET(0) |
-	       VCAP_UPDATE_CTRL_UPDATE_ACTION_DIS_SET(0) |
-	       VCAP_UPDATE_CTRL_UPDATE_CNT_DIS_SET(0) |
-	       VCAP_UPDATE_CTRL_UPDATE_ADDR_SET(addr) |
-	       VCAP_UPDATE_CTRL_CLEAR_CACHE_SET(false) |
-	       VCAP_UPDATE_CTRL_UPDATE_SHOT,
-	       lan966x, VCAP_UPDATE_CTRL(admin->tgt_inst));
-
-The change affects every existing client (sparx5, lan969x and lan966x),
-not only the upcoming LPM VCAP. Does the "move disables the source"
-behaviour hold for all of them, including lan966x?
-
-If any instance leaves source entries valid after a move, stale copies of
-the moved rules stay active in the TCAM, and software no longer tracks
-them. A later delete of a moved rule clears only its new location. A
-deleted tc flower drop, police or redirect rule could then keep matching
-traffic.
-
-The kunit move and init stubs only record their arguments, so the tests
-can't catch stale entries.
-
-The old insert path could also leave vacated addresses unwritten in some
-layouts. For example, inserting an X12 above an X2 at 798 moved the X2 by
-20 and left 798-799 unwritten. The old delete path did clear vacated
-addresses explicitly, though, and this patch removes that for all
-clients.
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c b/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c
-> index 83de384d3e3bd..675289001a001 100644
-> --- a/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c
-> +++ b/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c
-
-[ ... ]
-
-> @@ -1622,40 +1635,54 @@ static void vcap_api_rule_insert_reverse_order_test(struct kunit *test)
->  		},
->  	};
->  	struct vcap_rule_internal *elem;
-> -	u32 exp_addr[] = {780, 774, 771, 768, 767};
-> +	u32 exp_addr[] = {804, 792, 786, 783, 780};
->  	int idx;
->  
-> +	/* Existing X12 rule at last_used_addr */
-> +	struct vcap_rule_internal ri0 = {
-> +		.data = {
-> +			.id = 2001,
-> +		},
-> +		.addr = 804,
-> +		.size = 12,
-> +		.sort_key = vcap_sort_key(12, 12, 0, 0),
-> +		.admin = &admin,
-> +		.counter_id = 2002,
-> +		.vctrl = &test_vctrl,
-> +	};
-> +
->  	vcap_test_api_init(&admin);
-> +	list_add_tail(&ri0.list, &admin.rules);
-
-[Severity: Low]
-With this anchor in place, does any kunit test still reach the
-front-insert branch of vcap_insert_rule()?
-
-	addr = admin->last_valid_addr + 1;
-	if (!list_is_first(&block_first->list, &admin->rules))
-		addr = list_prev_entry(block_first, list)->addr;
-
-ri0 has sort_key vcap_sort_key(12, 12, 0, 0), which is 0. Every test rule
-has priority 10 or more, so its sort key is positive. The check
-ri->sort_key < iter->sort_key is therefore never true for ri0, and
-block_first is never the first list entry.
-
-Before this patch, this test covered that path: the X2 was appended, and
-the X3, which sorts before it, was inserted in front of it.
-
-The other tests that add rules (remove_at_end, remove_in_middle and
-remove_in_front) only append. So the new last_valid_addr + 1 base, and
-any upward insert move from it, is no longer tested.
-
-The anchor seems to be needed because the fixtures (last_used_addr 804
-with last_valid_addr 3071) don't match the new assumption that the top
-rule sits just below last_valid_addr + 1.
-
-Would a fixture with a consistent last_valid_addr, plus one front-insert
-case, restore the coverage?
+This needs a small GFP_KERNEL allocation to fail, for example under fault
+injection. Should vcap_val_rule() return the vcap_add_type_actionfield()
+error instead? Otherwise, the claim in the commit message could be
+weakened.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-sparx5-l3-fib-tracking-v1-0-bb83dbbff918%40microchip.com
