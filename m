@@ -2,78 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58A85606A693
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 00:17:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A39DC606A33F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 00:17:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vq1GfiSz;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E3syEWDS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QLfr8lBb;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SORwtB3r
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1/c++dTDoVM/upvX6DXYJu3VxDkZDSvHiXPKEG+1ikg=; b=Vq1GfiSzzLeY4L
-	tYdFsmPGhZpaXnO29cX4PmwviyhjSiVqBneLIv7djjfnC7SSOCVGpU/7Y8PQhkrg+BqjL2VUOq1DO
-	1i8tg6BItfvZOTVN/MzM0UbYAaGofPii6pzfblr1i74sOCYD0rKlTa8y80YrU2siia705a+vpE8n6
-	FvyKVq1YUTKZiiUVYJI3GcldHs/9GF1USamsXTasHAL7COPiDUwEUFfPgq6tGPjVycFXasjqbijmB
-	PArEgG2rjg7qcazlQP8UbOUnwX49LlJA8gfOBNfPhlp/unO3m2zZkV+UHojDedseBGmKze1bBujKl
-	QoW6V8ld7zDdpZqpxoCw==;
+	List-Owner; bh=yC6NoFnVjj5sKxv7n8qfYhHzHPjAuoOKjfCjjXp2TlM=; b=QLfr8lBbIQpCap
+	wi7Bi4tBiMJom6KVRxK9zfx9eRZ9xkX8pDONZ87rrmlHSINT+rttN2hl75kQ/mWzOO+MGVklwBEOi
+	+iKoH0UmVyHSEZBRCAvDFli4Y3r4wjyCf8o0UQtKvhi++tovrowhTFyN3clrpCXSyOduUXhUA0ltN
+	TYDxOjeCC3zpILpvqXiMNBWmSiAPuvVqxk7/bVtfyu64iaD67y+nCgyDgoIwPbXJ79EXTK19F47kB
+	KE2s4r94OcWXOk1RMlnEAPOgXEgabIRk7YBj0w9HYlkRonWwnVl+ytItyxa8yF3ywXFdiRSNAEkpc
+	tchT5sZZqp1O9MHaItBw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbRqL-0000000DV1b-0nlD;
-	Thu, 10 Dec 2026 00:17:05 +0000
-Received: from mail-dl1-x122f.google.com ([2607:f8b0:4864:20::122f])
+	id 1xbRqS-0000000DV9A-0CJI;
+	Thu, 10 Dec 2026 00:17:12 +0000
+Received: from mail-dy1-x1335.google.com ([2607:f8b0:4864:20::1335])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbRq5-0000000DUiW-0D43
+	id 1xbRq3-0000000DUgS-2bDE
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 00:16:50 +0000
-Received: by mail-dl1-x122f.google.com with SMTP id a92af1059eb24-1b546061d58so2947014c88.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 16:16:48 -0800 (PST)
+	Thu, 10 Dec 2026 00:16:49 +0000
+Received: by mail-dy1-x1335.google.com with SMTP id 5a478bee46e88-386d1859e1cso355058eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 16:16:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796861808; x=1797466608; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796861807; x=1797466607; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1/c++dTDoVM/upvX6DXYJu3VxDkZDSvHiXPKEG+1ikg=;
-        b=E3syEWDSOBBaDE96wTFiyDcuJLUcENMtACRr6phhHpIZAp/JN5KhAbWkGemcwmNrOv
-         NOjJv1BarxzBd5OuPD6QMGXCRyxJaK1B3DNhclhdbZi6nFaSkWBhOUmqa0cIxJg+cA8Q
-         DDzW3XpGN9VJHKZlqRP0SJwrUJCgMVtCgNI3bQs3hzozhciu+T4GilTS3i8KxzigEMhX
-         bV+9gIEK0ZNo6vkXwuQLOcG4sQG6kWnHoMU+C8KxEp7plvH9XGL2T+q5lTuRbtN6F3Xd
-         TFJ6AlL8G4641L8oGUOmH5Fe8qfOo06asNxkngRezXP7K9qiRbfAwtrbad25sk+mVQyC
-         ebOA==
+        bh=yC6NoFnVjj5sKxv7n8qfYhHzHPjAuoOKjfCjjXp2TlM=;
+        b=SORwtB3rq0TNmThanuTaxgNcIU4xPbeoCqw5njjzo6oOSg68EGBDFkeH5ek0IVF7Lg
+         a9jnzqVIqQBGRCDPYrH7KI2G3HATMFLB/kqtWwEj+h/a0x7GJZsYuEALhGMzFU13WcTt
+         gXxgf7j87JHR8Q4RESrdhSMLtqvkgfpEwoMdLr/xFVB2dKJ/9Zcrx6KNQHNNAXzBH5Fh
+         mQuncD+dLUhDBs6y2qma8E+NPaEscA2tvElADjlda1OYPiRsbibu9/IURLTW8UqlivRR
+         6CWHjmcKLxHh/0eN/B0lrddSdl8yTVIgZmeFKW1v58yVJ+gAtVhVGw2Hu1Rb99OzximC
+         Hh/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796861808; x=1797466608;
+        d=1e100.net; s=20260707; t=1796861807; x=1797466607;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1/c++dTDoVM/upvX6DXYJu3VxDkZDSvHiXPKEG+1ikg=;
-        b=Afv5cRCh3+7nRxDAJVHMq5kC+tm6rLWU0vikxMfuRC/REMcD0WCiZ0L2JKVBv/qPNh
-         NVz/PVHv2T5GJXTA7hbZKUsSlPov7QEqBmU9gUl4pDZWWiV09wG7PXaxgTDiTgf6a4B8
-         f42ZvqVDHbla5Pf3PzJAbwmGRDPz6CDPFZYe/53Yhp+p/QlH05Hy9nT677jHCeoJ4hrq
-         DgH6W35NpiI9KKKuc6Ih5wR5rZCOXlPbDbm1VxUUBp9WEJ/x8n56bfQf3SNzUk4LhbPc
-         M7DxujJiOxgVLWPFcO41BPVhK7Su2VwXZ9bpPGfKyBERGKK0g3cZ7aEaO8ntwRBtH793
-         N33w==
-X-Forwarded-Encrypted: i=1; AL+hErF3LOTzv/zEJW6D2KlrCVJ6XYWcXT7kVBLXgeVQLG3imDM9FOkkBy2Yv1wx7I0tlTrg5jHGnJKZduCPBpvzF4TX@lists.infradead.org
-X-Gm-Message-State: APuU4Z9N6Wx0bLSSd4rmo8ubwe1tk8i2TcVUaQaMAcw2k6LQygyDJKbO
-	5ElmSOu6QLYOSGic+PG33L8hQ8mcZSRL0mTSQHiNkbIVCNHng9KkfR1S
-X-Gm-Gg: AZFdTZdHNl1+mA2H+cpLFydIiLRVa3krhwH079zJOzuzpLCz+bB+98VD4+DGsvo+mD3
-	iMj0Z/SYqQ1+NMzeoHjY0fOyLxSBW/FLEB90VVHOEDvGQ0YNLcA9cz2quKQieo/vRvRkZgIc2UL
-	MTGR1RxyaK7vQRz+jruXa9MPyToH84Rn67Y5knIsLMskBP8UxgYzO2Qru1BxEn4Trfap6+u9/0+
-	qm88MvxjDAvEyBjbIdXTbXrHR6NX/iTsIdzGAOkLfzJJfuMQ+lMIOl3it6iXIEnMumlTaEjLGT+
-	svX7wms4/E88qT4rfd3u/iiM7BFCjZn8ht10/9hnoOYDoUMX4BSqTzyL5pSYrCY9adE8LySgkvL
-	QUSlXMbGkpg3/DilYqFRY90d4ySeGhu/IZ9Mf87/M9b+iOtUzRuRTAfoXHkpXcdd4KeNQoQlRe6
-	Z6bvmWB5AcBONqrwtWIbWNVXu9sfrTgJGI09aifay3TdPxK8IfiKgCzoHhnO2ovgds203uUr8U3
-	pXSaYS+DlckVhS7Uep04TKdU9hMHg8trpSe0JVzPWLuRAfrKVidczmk4dIxTnKd8IpSYADWXF7O
-	mDr9dBSM85wwencsoUIwDkNNMbz5brQR2fEHB8TRsz97dqerNTusUUurIRWk9mfSHlg0cXw9m4u
-	cvGxBhLx3L3R+FLeIUcPmXoMlHfwYz3NXs2onPObaYJyBsrGQXdYwchSF7KMYcyJg9xCNZr9hpv
-	QqOw==
-X-Received: by 2002:a05:701a:cc90:10b0:196:e254:db24 with SMTP id a92af1059eb24-1b5fe85bdfcmr3607547c88.21.1796861807880;
-        Wed, 09 Dec 2026 16:16:47 -0800 (PST)
+        bh=yC6NoFnVjj5sKxv7n8qfYhHzHPjAuoOKjfCjjXp2TlM=;
+        b=DVWVyHrdmXoILpQzmiCz6aiIQv/689mU0gm9jGU9Rh5D7Y9+0qnZkyaAp/+sLegthK
+         Bhnc3D2lKgtDx07ocOPvv+LlTe2nLl/GH5q1GsUn/tlJSgx579ks4gqN+V7hs9Wc5EO9
+         PgxcfUz4DfsfcjrfHF/CzFFjNePZHsnUkU+QKysYqr7FDXpe+3JyC7unYgXHVOL1Ak+z
+         ZF1NodTmQmhfJ5R/oYrvAlRCmXqaQUrOF76FsCBjnJbDrxqEv8izPSzpEXoDYiZXAftI
+         YcZZ64v5nRzv4Jw0MFlty9XPhAXL+L7yuHSin9/WCDDBvOOpj5dDF+aWYWAwmdPrAvEC
+         N1XQ==
+X-Forwarded-Encrypted: i=1; AL+hErErF1r4K3Q8RjdbiwUzJIfYPjCOHYg84+uv8tZVAUPvYLGc2/6/kwj/7Kj3hf7B7DIp0wXEBuBJQwwOW759NfdF@lists.infradead.org
+X-Gm-Message-State: AB4q+uGmIpIqcJqdC7X2FT7kfoGTrJD/W1Eu6hqyU4dJKjQ16RH8ikTY
+	BG4sioQcmCOgXNMDme8q2UjVbPKZhNyOIatoqRZTUmSfuTDDUaxWtBF4
+X-Gm-Gg: AZFdTZfiCwDGI9UBEHY+A6J9fuxnPrT1qL8YKqtbSQ/oERjAVkIuvIrRMgw2a9oRT2l
+	0LGx9UMv0AX+gdWz1iO9HCSuVjEJgXAItfqwUWBvQZ8Xj0870lI1v6B1bRcEOeEgulBv7GIYmZN
+	0AQjkKucrlM9lAgyHp6RKFGrjSk+yN1ncS0vsdy8xMUyEQruyHKilrp7N10sAQ374AWND7rf1xV
+	Cnc/J3+InlSOR9jJTI0aPLO9bQfQVdatHqnorAm67zV11nQHm3P5mjCz8vxw/Z1k4BOM8dinaeO
+	lFkoL+QOjJb80YFzObPY+xJhk0Ms86Bl+NtU5EfegzY7Ndr5Q4ddPNzLHkx81uGEWK61qmCy4ut
+	NqrDGQkpnjrQ1vBIFEOSyvuDZhXtrMlfWKTQMEUIbbZB9LVwYX53B5DuDLow13HI65bZo+KHjzG
+	txCMMOcaJLe5C9+Ca7slXkCwtg5kNIco38rZGsJaqZa4izvZEQDXbCOCEqAgMbCuTBsCi0UM2S2
+	OPW9wZ+OHgzc2DBUzbchNmVz6bKJGe/w0DhIZ7+o1BVqilKozY6dguauOhIG9odketZV1SswN1+
+	Qhym4dw+GZ9TTuZ9drgnA/1D1d7rV8d/wNEgd2qs5yEz55rcV6psTAcbs0Oe+aU54u158dRHNUo
+	z9kfJpM6wdiGZ0Xf3zvzctH9Ltm+tbWpHKgBS4kGYZ7uTQN5Ub/DZ/0ebh9BXLl/VafZyNs+Rjr
+	4KqeEjjT1P35nKjkIcxLLyTGg=
+X-Received: by 2002:a05:7300:1899:b0:385:5ea7:73f with SMTP id 5a478bee46e88-389ccaf2674mr1499722eec.7.1796861806509;
+        Wed, 09 Dec 2026 16:16:46 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6b262sm11117161eec.14.2026.12.09.16.16.46
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6b262sm11117161eec.14.2026.12.09.16.16.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 16:16:47 -0800 (PST)
+        Wed, 09 Dec 2026 16:16:46 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>,
 	Lorenzo Bianconi <lorenzo@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Shayne Chen <shayne.chen@mediatek.com>,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: [PATCH mt76-fixes v1 6/9] wifi: mt76: mt76x2u: don't wait for TX pages when draining RX in mac_stop
-Date: Wed,  9 Dec 2026 16:16:16 -0800
-Message-ID: <20261210001619.110708-7-rosenp@gmail.com>
+Subject: [PATCH mt76-fixes v1 5/9] wifi: mt76: keep skipped txqs scheduled while off-channel
+Date: Wed,  9 Dec 2026 16:16:15 -0800
+Message-ID: <20261210001619.110708-6-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210001619.110708-1-rosenp@gmail.com>
 References: <20261210001619.110708-1-rosenp@gmail.com>
@@ -98,8 +98,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_161649_113519_56798FD8 
-X-CRM114-Status: GOOD (  15.02  )
+X-CRM114-CacheID: sfid-20261209_161647_795514_3DB444BB 
+X-CRM114-Status: GOOD (  14.75  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -120,58 +120,59 @@ X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mt76x2u_mac_stop() disables TX and RX and then waits for the RX page
-counts to clear, reading 0x0430, 0x0a30 and 0x0a34 every 50 ms for up to
-200 rounds. It checks every bit of 0x0a30 and 0x0a34, but the TX page
-counts checked just above live there too (0x0a30 bits 7:0, 0x0a34 bits
-31:24 and 15:8, as in the vendor driver). TX is already disabled at this
-point, so TX pages still queued never drain, and the loop then always
-runs to its limit: 10 seconds with the MAC stopped. A reporter's
-MT7612U read 0x0a30 = 0x37 throughout, and stalled for about 14 seconds
-after every off-channel scan, as the channel calibration that follows a
-scan calls mt76x2u_mac_stop().
+mt76_txq_schedule_list() takes a txq from ieee80211_next_txq() before it
+checks whether the phy is off-channel or in reset, and skips it if so.
+ieee80211_next_txq() has already taken the txq off mac80211's schedule
+list at that point, and only ieee80211_return_txq() or a new frame for
+the txq puts it back. The txq is never returned, so the frames it holds
+stay queued after the phy is back on its channel, until another frame
+is queued to the same txq.
 
-Leave the TX counts out of the RX check. Also poll every 1-2 ms instead
-of every 50 ms: the loop still needs 11 clean reads before it gives up
-waiting, which took at least 550 ms even when nothing was queued, and
-the limit drops to well under a second if a count never clears.
+On an MT7612U station, any frame queued during the off-channel part of a
+software scan was stuck like this. With a single ping running, that took
+the link down for 4 to 27 seconds after every off-channel scan: one
+frame sat in the TID 0 txq for the whole stall (mac80211 debugfs aqm
+backlog 1), no data frame left the radio (air capture), and ping's
+sendto() failed with EAGAIN because the stuck frame held its small send
+buffer. mac80211's QoS Null probes, which don't go through the txq, kept
+going out meanwhile.
 
-On an MT7612U whose counts clear, mt76x2u_mac_stop() now takes 250-290
-ms instead of 715 ms. That card never left TX pages behind, so the
-masking was not tested against a stuck count.
+Return the txq when skipping it. ieee80211_next_txq() doesn't hand out
+the same txq twice in one scheduling round, so this can't loop, and the
+tx worker that __mt76_set_channel() schedules after the channel switch
+finds it again.
 
-Fixes: ee676cd5017c ("mt76: add driver code for MT76x2u based devices")
+With this, over six off-channel scans with a 10 Hz ping, the longest
+gap went from 27.3 s to 0.88 s.
+
+Fixes: 716cc146d580 ("wifi: mt76: add multi-radio support to tx scheduling")
 Link: https://github.com/openwrt/mt76/issues/1144
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- drivers/net/wireless/mediatek/mt76/mt76x2/usb_mac.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ drivers/net/wireless/mediatek/mt76/tx.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mac.c b/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mac.c
-index d0cb511ac6a2..740af3a1a834 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mac.c
-@@ -147,14 +147,16 @@ int mt76x2u_mac_stop(struct mt76x02_dev *dev)
- 		mt76_clear(dev, MT_BBP(CORE, 4), BIT(0));
- 	}
+diff --git a/drivers/net/wireless/mediatek/mt76/tx.c b/drivers/net/wireless/mediatek/mt76/tx.c
+index b022d3843473..306b00d596b9 100644
+--- a/drivers/net/wireless/mediatek/mt76/tx.c
++++ b/drivers/net/wireless/mediatek/mt76/tx.c
+@@ -592,8 +592,15 @@ mt76_txq_schedule_list(struct mt76_phy *phy, enum mt76_txq_id qid)
+ 			continue;
  
--	/* page count on RxQ */
-+	/* page count on RxQ, without the TxQ counts checked above: TX is
-+	 * disabled by now, so TX pages left in the queue never drain.
-+	 */
- 	for (i = 0; i < 200; i++) {
- 		if (!(mt76_rr(dev, 0x0430) & 0x00ff0000) &&
--		    !(mt76_rr(dev, 0x0a30) & 0xffffffff) &&
--		    !(mt76_rr(dev, 0x0a34) & 0xffffffff) &&
-+		    !(mt76_rr(dev, 0x0a30) & 0xffffff00) &&
-+		    !(mt76_rr(dev, 0x0a34) & 0x00ff00ff) &&
- 		    ++count > 10)
- 			break;
--		msleep(50);
-+		usleep_range(1000, 2000);
- 	}
+ 		phy = mt76_dev_phy(dev, wcid->phy_idx);
+-		if (test_bit(MT76_RESET, &phy->state) || phy->offchannel)
++		if (test_bit(MT76_RESET, &phy->state) || phy->offchannel) {
++			/* ieee80211_next_txq() took the txq off the schedule:
++			 * put it back, or the frames it holds wait for the
++			 * next frame queued to it once the phy is back on its
++			 * channel.
++			 */
++			ieee80211_return_txq(phy->hw, txq, false);
+ 			continue;
++		}
  
- 	if (!mt76_poll(dev, MT_MAC_STATUS, MT_MAC_STATUS_RX, 0, 2000))
+ 		q = phy->q_tx[qid];
+ 
 -- 
 2.56.1
 
