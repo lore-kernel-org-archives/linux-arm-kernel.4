@@ -2,76 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 389D8606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:45:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E95F6606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:46:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hwtWQ09r;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=U+jTNWh0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VXrQnKk+;
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=ZvFO/YZg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:Content-Type:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=RpV8IpWdLqTN/20z5+X6D7fbINHg9M63wYLOl02tnFc=; b=hwtWQ09r655O/d
-	3FKhEWfjoTw/2Jmw3vsr5A/TedEyK9whJyGmsa2D7xqMcy6TfOnRVyk8IGMXCJ0G6P+5gFozTb6UR
-	SHrVgXbvXcjZn2bZPzCaHZNIfNFjDRTWKejZVTFtchJ95UTmZ5WRiOStzmD+781bfDjSEd5AobIOr
-	s11xMmCAg4jXUq5CD95ev5rgKeYWysuwfi1Rl7vT0/o4l7RsHPcRpKTZC9zw0J9uXPaA41adwYjhL
-	GJmE3/8mzpkAHAO4JNAlDHIgDezMtKvcbktHAu3dLXBzaa6+saYgKTnd3O1EMixkZqYEAO/2tCqaX
-	zMTM6cqQY/HdYb7ZJtgg==;
+	List-Owner; bh=Eg7sNRv2Ry1CGYMrbcTTSifuT5UcnZTWXcfszRk5cd4=; b=VXrQnKk+On0PA5
+	oUh0YZiXXKbqnkZ22KMzSxi2Gg7N1dt+rG/LWYOFabZ8sfcqcz+5BD80qUt4VXgUNN73lUr59cBwD
+	Wb30CmFIC1JJaVWE62BnuJparEeoj7PqaYADQ9ImVzCsmDe0Za4bGJ+mXwzTld0X2bxJetcN+kCqx
+	e19wDNqCdbH/8bq5aIoe3FUBKnmQ38MRIli85PpqVMxlnVL9Wsv1xAL2keUYywDiKZ8wqokY6OfWz
+	VmaSRiedAe5FkHrWo2+UVd4qpuZb7qjNiJ57nf3F2gddNK2tzbp+fZ/7EFz5h3St2GZ3NcbJxR5zE
+	UKymeqMIkoi1/mm7fk9w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdWr-0000000F4qk-1LS7;
-	Thu, 10 Dec 2026 12:45:45 +0000
+	id 1xbdXJ-0000000F4yV-1qz9;
+	Thu, 10 Dec 2026 12:46:13 +0000
 Received: from mail-m49198.qiye.163.com ([45.254.49.198])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdWn-0000000F4pb-3uHg
+	id 1xbdXG-0000000F4wt-2hB3
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 12:45:43 +0000
+	Thu, 10 Dec 2026 12:46:12 +0000
 Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7076a3788;
-	Thu, 10 Dec 2026 20:45:37 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7076a6992;
+	Thu, 10 Dec 2026 20:46:06 +0800 (GMT+08:00)
 From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: peng.fan@oss.nxp.com
-Cc: abelvesa@kernel.org,
-	sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	Frank.Li@nxp.com,
-	s.hauer@pengutronix.de,
-	m202171776@hust.edu.cn,
-	dzm91@hust.edu.cn,
-	lyx2022@hust.edu.cn,
-	zero12113@hust.edu.cn,
-	mr.bossman075@gmail.com,
-	kernel@pengutronix.de,
-	festevam@gmail.com,
-	linux-clk@vger.kernel.org,
-	imx@lists.linux.dev,
+To: netdev-bot+sinfo@kernel.org
+Cc: boon.khai.ng@altera.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	michal.simek@amd.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 1/2] clk: imx: Manage the OF clock providers for i.MX8M and i.MX93
-Date: Thu, 10 Dec 2026 20:45:36 +0800
-Message-ID: <20261210124536.151416-1-liguangshuo@mail.sdu.edu.cn>
+Subject: Re: [PATCH net 0/2] net: Keep MDIO resources until netdev removal completes
+Date: Thu, 10 Dec 2026 20:46:05 +0800
+Message-ID: <20261210124605.151740-1-liguangshuo@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130032042.109355-1-peng.fan@oss.nxp.com>
-References: <20261128-f81b700d6c-u08-1@mail.sdu.edu.cn> <20261130032042.109355-1-peng.fan@oss.nxp.com>
+In-Reply-To: <179492685179.3291.7664135046736995469@kernel.org>
+References: <20261117-571e631490-net-0@mail.sdu.edu.cn> <179492685179.3291.7664135046736995469@kernel.org>
 Content-Type: text/plain; charset="us-ascii"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25ffcddf103a1kunm593e4e95933e2
+X-HM-Tid: 0aa25ffd519b03a1kunm81904ac993476
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHhlDVh4eGk0fTh8dQ0lJSFYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQx9LVklJHRhDHRlISU9NHVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
 	VKS0tVSkJLQlkG
 DKIM-Signature: a=rsa-sha256;
-	b=U+jTNWh01PIF85fiZTopgYqn9rrQSC8FErMdFQj8fLioZbOpOBo9rnrBIcRQhnQ3VTYir+2kBFeXgkIJ23bH9PJ3xVQd97WNsrzB0zMHc5zf5n0iKY10xVtoHyo3wtYZk55w7o+9Qo1TLH+eBINNlZ3Yn+Hb8XvCtyYzzIEevE0=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=RpV8IpWdLqTN/20z5+X6D7fbINHg9M63wYLOl02tnFc=;
+	b=ZvFO/YZggv1X5rn87zzfcdsHQ+wZz3txrYY+EozrMkCb0FXFwtkM4GF1s+Qt0/JSq83yOeQe+MYwidZff094D6MjcYTOVpZiaDSEPaLXh3KtMCCgCmF7xcf/ChYodydw4cBFI4HEZ0NlfpXNiBxgxOO0hVPI6BehPEJWz3mCYlM=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=Eg7sNRv2Ry1CGYMrbcTTSifuT5UcnZTWXcfszRk5cd4=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_044542_221580_EE61CA22 
-X-CRM114-Status: UNSURE (   4.61  )
+X-CRM114-CacheID: sfid-20261210_044611_477207_93357DCA 
+X-CRM114-Status: UNSURE (   4.01  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -91,14 +85,10 @@ X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Peng,
+Hi,
 
-Thanks for the review. I shouldn't have assumed that runtime
-unload was supported just because a driver can be modular.
-
-Would you prefer to prevent manual unbind on these controllers
-and leave the provider registration alone? If that's the intended
-behaviour, I'll take that direction for v2.
+Sorry, I don't have the Altera or EmacLite hardware here. I haven't
+tested either patch on a board.
 
 Thanks,
 Guangshuo
