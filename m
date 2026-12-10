@@ -2,91 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D062C606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 16:52:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4904E606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 16:53:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EXljpEkY;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Jq8T4zzP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MLWonbAF;
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=a/jExzFP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
+	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wk1ZMaf3CaFytzkamOFa9qYC+i1DuccMRkwEqD6LDE0=; b=EXljpEkYwufwdxI1JorfSAVdIv
-	GIVLagxwdOIqWbIw/NzrPy/Tnor3D4siW8d/9NMru+w2aQ7DmOFq8osV7YWE6IlU46pttQ/iR7Hsi
-	4Qy7q9RPH52PqTDQhqKjJLszB/IqSMjTCbPu9Bhl4UKe7PkhwOayPejAdOCE7YAaq5ynYajzjHS2v
-	dy10d0xQfY8lJ+2SY3cbBHWA4TDF60TXDkDYZE6ogFn+2mZITforV/tNeDUU47bJpndlS0dxdcNaz
-	jnVqMdD/gIp/0SVxou0qCinKuFiSd73bb0NKmflrmgAoqM6pRZ5+MOffVy3kLkkSFxV2qfHTiU/gz
-	hbGmL+HA==;
+	bh=4aBlBBBbuUpqY2ujqoRX9R5kU1G5MysxrxYGweCylnk=; b=MLWonbAFiKvzsi5WFrQexhAhbE
+	aYDUpYL7ATrUzOVL2twUP25PllNcfYZJSegXBgDCPc03NT/BGdIXpB5A9Te2PIPSKJT5OG/WueEbB
+	1smvACBysbD3P5hDh5tBgRDSxpLuvRBdeQIReGKdI5DipyxAEGFhnCwv9CKprhD0l3dM3NGIjGjM9
+	2IBlcaLsPwJeCtz76vaCfdJfA6WERsaDAGluSqSe1wH70xSOYkZ33GhPtEfWRmeTTXxxvSLaV0UlG
+	fgHWujK8ZOLr7RpS1pBSdkyqDTHD/JC1hPrufc7LddxBurxtJyNlUCe3j4NfQQxxuwyT+igtPuSHU
+	C6W/zITQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbhNc-0000000G37Q-3KFV;
-	Thu, 10 Dec 2026 16:52:28 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xbhOP-0000000G3NQ-0tZ5;
+	Thu, 10 Dec 2026 16:53:17 +0000
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbhNa-0000000G36J-1wnU
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 16:52:27 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id B7D2E1A1A1D;
-	Thu, 10 Dec 2026 16:52:23 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7402A60887;
-	Thu, 10 Dec 2026 16:52:23 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CBD6611ED12B8;
-	Thu, 10 Dec 2026 17:52:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796921536; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=wk1ZMaf3CaFytzkamOFa9qYC+i1DuccMRkwEqD6LDE0=;
-	b=Jq8T4zzPcJywWMDhGRXfy9to6bpQs2Qkvg0Znj38V0m5vfzfUXUKOtSUHjZxbElyOVfMww
-	2jkgODO1a+RA7kRwMgxTRvVkTLtq6tHmWdbLnEN70g6EsKvl1FO8r5IQx5i9JhNxMtudJ/
-	FeAAiPkV0v6xvnM0XQbE106APSFsphB534rzwPnSmlNooazlRJxaIJLgxZo+VAhEHPZl4q
-	9Q3uTac20jcHKdnAucT+Et8xJM86UkEevuGvwmmQoFJ/pE5NvAG8TX/Bq3XlDq2vCDUkcE
-	EcOvlrxaSmvDea1rdVteOa5HYqGmMYEbjd+M1VXGu8oDe8OGgnMM5qy0GrHnAw==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Swapnil Jakhade <sjakhade@cadence.com>, Milind Parab <mparab@cadence.com>,
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>,
- Thomas Richard <thomas.richard@bootlin.com>,
- Gregory CLEMENT <gregory.clement@bootlin.com>,
- =?UTF-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>,
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org
-Subject: Re: [PATCH v3 12/21] phy: cadence-torrent: store clock and reset handles only
- on success
-Date: Thu, 10 Dec 2026 17:52:07 +0100
-Message-ID: <mHH3d8w6RLqjinVSps0NNg@bootlin.com>
-In-Reply-To: <a8949d00f80fbd3ecce46d83f8b4542b6b497bb6.camel@pengutronix.de>
-References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <_ao7WgY_SiibppvX0AKGQg@bootlin.com>
- <a8949d00f80fbd3ecce46d83f8b4542b6b497bb6.camel@pengutronix.de>
+	id 1xbhOM-0000000G3L1-0ho4;
+	Thu, 10 Dec 2026 16:53:15 +0000
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id DFD0C20216D;
+	Thu, 10 Dec 2026 17:53:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796921587;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4aBlBBBbuUpqY2ujqoRX9R5kU1G5MysxrxYGweCylnk=;
+	b=a/jExzFPwLbNfW/uaugQTVyPVSXzCQVx3UvgqBjAJo/lllKSZ0UUg2buUlCfm5fT/DColb
+	Op/zW+WQY8EIXSkHeoSmSeZKUYAnOKD69cZ19LH7AGksMbcRCAuYZ0g48HWhOVwKovZ3Zk
+	p3yH99q9Jm5aiqH7Q/lFK4lq/PpWZudrCAxPbjX/8O6TJqxnMflWIO4Fd0XuJB1qstiBkB
+	onJfePzn8HyaK0PiGy9EVS7AXaZTBZw8JHvbgYdSBnjSQ43J6/+8Zf1olq+GggIgxaucoJ
+	MgZ+II2HdbhTW4XBkV7JiQG97iCREttJZNNnhOopoKuCxq6sMvCPzOfV/8RYFw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796921587;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4aBlBBBbuUpqY2ujqoRX9R5kU1G5MysxrxYGweCylnk=;
+	b=cDBuEpqDVbByT85YsjRsOxPRUfvspEP+XPjxOARkgt7TrFL42grdZLBTuv7dAAxVBsk3QX
+	S63KMH/cyrBsZM1UEzmhbq0ac8ygCxwejtW/THPNMEuLpy/IsXIZAsxTIn0uSx6n80Px7p
+	UP7CjCMsS8qKy6npQ6OEtiCN5IfC80Z+LNXo6y3iTdVbDRjOt+KUxIjDnQSQj7TWfHmTQc
+	5x+Q8QWFT53bk9X9+qIontHFZSEuTxIz3zZSmvSkPpPmXGA/9Q8VAYY4vDW8mcQtkmUGrP
+	Laq2g3Hbxo3AhxO0H0tAO9RAo9JPts4Ph9ScP7kCOEjrGwu/QBEaKZv3hVJ7qg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796921587; a=rsa-sha256;
+	cv=none;
+	b=WJAytqW82VNGUjKEf3rVPhIroctYWtua1Mr6nbplI0kh58fJJc2d+gI3EGZogTYy3Vx6W8
+	nGQ08pRvcJaYMWWWxrYGllgufj1NiKR+oS4hIWRV/UB2Iut/HiNktmQXNF778Vt0y33rwA
+	XFTAcUKBeiQRK4khMtjVodoTGqBL3p7e8g0qlfkDJVIxnHHpHHLNku4Taoov8ja4T/IgyD
+	A6FfK/xSOpBCCccegn5ko7ZBylK9E+bPohBsCPmno/mkHrXMNuhnZVx0sR/cq5Ee0FO2Er
+	lt/YLdK6QGx/CRwOZeUoCfi+Xe9XDjviLMJICxmEUXRtK0JZejWm8mE5UMz96g==
+Message-ID: <7f59002383e686509974449e2f64e4f6703d9182.camel@pengutronix.de>
+Subject: Re: [PATCH RFC net-next v2 8/8] net: dsa: mt7530: add the MT7620
+ integrated switch
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: dormancygrace@gmail.com, Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit	
+ <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, "David S.
+ Miller"	 <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski	 <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Daniel Golle	
+ <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, SkyLake Huang	
+ <SkyLake.Huang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Vladimir Oltean <olteanv@gmail.com>, Willem de Bruijn	
+ <willemb@google.com>, Simon Horman <horms@kernel.org>, "Chester A. Unal"	
+ <chester.a.unal@arinc9.com>, Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi
+	 <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, Rob Herring	
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley	
+ <conor+dt@kernel.org>, =?UTF-8?Q?Ar=C4=B1n=C3=A7_=C3=9CNAL?=	
+ <arinc.unal@arinc9.com>, Landen Chao <Landen.Chao@mediatek.com>, Sean Wang	
+ <sean.wang@mediatek.com>
+Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	devicetree@vger.kernel.org
+Date: Thu, 10 Dec 2026 17:53:07 +0100
+In-Reply-To: <20261210-mt7620-dsa-rfc-draft-20261208-v2-8-18fc0c79bd05@gmail.com>
+References: <20261210-mt7620-dsa-rfc-draft-20261208-v2-0-18fc0c79bd05@gmail.com>
+	 <20261210-mt7620-dsa-rfc-draft-20261208-v2-8-18fc0c79bd05@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_085226_637535_6162D8D7 
-X-CRM114-Status: GOOD (  23.19  )
+X-CRM114-CacheID: sfid-20261210_085314_507361_BBC8A81D 
+X-CRM114-Status: GOOD (  27.60  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -98,82 +111,132 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thursday, December 10, 2026 at 5:39=E2=80=AFPM, Philipp Zabel wrote:
-> On Do, 2026-12-10 at 16:33 +0100, Benjamin Robin wrote:
-> > On Thursday, December 10, 2026 at 4:20=E2=80=AFPM, Philipp Zabel wrote:
-> > > On Do, 2026-12-10 at 15:57 +0100, Benjamin Robin wrote:
-> > > > Retrieve clock and reset handles into local variables in tp_of_get_=
-clk()
-> > > > and tp_of_get_reset(), and store them in tp_data only after a succe=
-ssful
-> > > > lookup. A failed lookup then leaves the corresponding zero-initiali=
-zed
-> > > > field NULL instead of storing an error pointer, simplifying subsequ=
-ent
-> > > > error handling.
-> > > >=20
-> > > > No functional change intended.
-> > > >=20
-> > > > Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
-> > > > ---
-> > > >  drivers/phy/cadence/phy-cadence-torrent.c | 42 +++++++++++++++++--=
-=2D-----------
-> > > >  1 file changed, 23 insertions(+), 19 deletions(-)
-> > > >=20
-> > > > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/ph=
-y/cadence/phy-cadence-torrent.c
-> > > > index 05ebed86c5db..62fc47e15de7 100644
-> > > > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > > > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-> > > > @@ -2422,38 +2422,42 @@ static int tp_clk_register(struct tp_data *=
-tp_data)
-> > > >  static int tp_of_get_reset(struct tp_data *tp_data)
-> > > >  {
-> > > >  	struct device *dev =3D tp_data->dev;
-> > > > +	struct reset_control *rst;
-> > > > =20
-> > > > -	tp_data->phy_rst =3D devm_reset_control_get_exclusive_by_index(de=
-v, 0);
-> > > > -	if (IS_ERR(tp_data->phy_rst)) {
-> > > > -		dev_err(dev, "%s: failed to get reset\n",
-> > > > -			dev->of_node->full_name);
-> > > > -		return PTR_ERR(tp_data->phy_rst);
-> > > > +	rst =3D devm_reset_control_get_exclusive_by_index(dev, 0);
-> > >=20
-> > > Is there a reason this reset control is not requested by its name
-> > > "torrent_reset"?
-> >=20
-> > Hello, yes, it is simply for compatibility reasons. In most device
-> > trees, the reset has no name since it is the only reset. Only the device
-> > trees with "torrent_reset" and "torrent_apb" resets have names specifie=
-d.
+On Do, 2026-12-10 at 16:27 +0000, Gleb Pesin via B4 Relay wrote:
+> From: Gleb Pesin <dormancygrace@gmail.com>
 >=20
-> Makes sense, thanks. Could you replace this with:
+> MT7620 contains a memory mapped member of the MT7530 family with five
+> 10/100 PHYs. It reuses the existing bridge, FDB, STP, flooding and
+> mirroring operations and differs in the following points:
 >=20
-> 	rst =3D devm_reset_control_get_exclusive(dev, NULL);
+> - indirect PHY access and receive length registers at other offsets,
+> - no in-band CPU tag: the mtk-oob tag protocol is used and the CPU
+>   port carries plain 802.1Q tags,
+> - a 16-entry VLAN table addressed through a VID mapping, with entry
+>   zero reserved for VLAN-unaware bridging,
+> - packed 16/32-bit MIB counters that are extended in software; the
+>   gigabit CPU port is sampled every 20 ms and the user ports every
+>   tenth tick,
+> - a link interrupt handled by the switch and delivered to the PHYs as
+>   a MAC interrupt; it is requested after the MDIO bus is registered
+>   and masked before unwinding,
+> - a shortest receive length mode of 1518 bytes whose VLAN allowance
+>   does not cover S-tags, so room for two VLAN headers is reserved when
+>   the mode is selected, without going beyond the 2 KB frame limit,
+> - fixed MAC configuration that follows the embedded PHY status,
+> - no EEE, no traffic control offload, no external port 5.
 >=20
-> ? It maps to the same call:
+> The hooks that only MT7620 needs are added here: VID mapping, per-port
+> link interrupt control, interrupt teardown, software counter storage,
+> the VLAN receive allowance and a named reset. Errors from VLAN table
+> commands are reported for tables with a VID mapping only; the existing
+> switches behave as before.
 >=20
-> 	__devm_reset_control_get(dev, NULL, 0, RESET_CONTROL_EXCLUSIVE);
+> The register differences were checked against the MT7620 Programming
+> Guide, section 2.20.
 >=20
-> I'd like to remove the _by_index() API once all users are moved away
-> from it.
+> Link: https://github.com/openwrt/openwrt/pull/24493
+> Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+> ---
+>  drivers/net/dsa/Kconfig       |   3 +-
+>  drivers/net/dsa/mt7530-mmio.c |   5 +-
+>  drivers/net/dsa/mt7530.c      | 557 ++++++++++++++++++++++++++++++++++++=
+++++--
+>  drivers/net/dsa/mt7530.h      |  41 ++++
+>  4 files changed, 590 insertions(+), 16 deletions(-)
+>=20
+[...]
+> diff --git a/drivers/net/dsa/mt7530-mmio.c b/drivers/net/dsa/mt7530-mmio.=
+c
+> index 5d467be2a32c..773867448dc1 100644
+> --- a/drivers/net/dsa/mt7530-mmio.c
+> +++ b/drivers/net/dsa/mt7530-mmio.c
+> @@ -13,6 +13,8 @@ static const struct of_device_id mt7988_of_match[] =3D =
+{
+>  	{ .compatible =3D "airoha,an7583-switch", .data =3D &mt753x_table[ID_AN=
+7583], },
+>  	{ .compatible =3D "airoha,en7581-switch", .data =3D &mt753x_table[ID_EN=
+7581], },
+>  	{ .compatible =3D "econet,en7528-switch", .data =3D &mt753x_table[ID_EN=
+7528], },
+> +	{ .compatible =3D "mediatek,mt7620-switch",
+> +	  .data =3D &mt753x_table[ID_MT7620] },
+>  	{ .compatible =3D "mediatek,mt7988-switch", .data =3D &mt753x_table[ID_=
+MT7988], },
+>  	{ /* sentinel */ }
+>  };
+> @@ -44,7 +46,8 @@ mt7988_probe(struct platform_device *pdev)
+>  	if (ret)
+>  		return ret;
+> =20
+> -	priv->rstc =3D devm_reset_control_get(&pdev->dev, NULL);
+> +	priv->rstc =3D devm_reset_control_get(&pdev->dev,
+> +					    priv->info->reset_name);
 
-Yes, no problem, already done in my working tree.
+Please switch to devm_reset_control_get_exclusive() while you're at it.
 
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+>  	if (IS_ERR(priv->rstc)) {
+>  		dev_err(&pdev->dev, "Couldn't get our reset line\n");
+>  		return PTR_ERR(priv->rstc);
+> diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
+> index 4fab10e89f0f..39830a9e0a47 100644
+> --- a/drivers/net/dsa/mt7530.c
+> +++ b/drivers/net/dsa/mt7530.c
+[...]
+> @@ -3296,6 +3652,118 @@ static const struct phylink_pcs_ops mt7530_pcs_op=
+s =3D {
+>  	.pcs_an_restart =3D mt7530_pcs_an_restart,
+>  };
+> =20
+> +static int mt7620_setup(struct dsa_switch *ds)
+> +{
+> +	struct mt7530_priv *priv =3D ds->priv;
+> +	int ret, port;
+> +
+> +	if (!dsa_is_cpu_port(ds, 6) || dsa_is_user_port(ds, 5))
+> +		return -EINVAL;
+> +
+> +	priv->sysc =3D syscon_regmap_lookup_by_phandle(priv->dev->of_node,
+> +						     "mediatek,sysc");
+> +	if (IS_ERR(priv->sysc))
+> +		return PTR_ERR(priv->sysc);
+> +	priv->rst_ephy =3D devm_reset_control_get_exclusive(priv->dev, "ephy");
 
+It looks like rst_ephy is not used anywhere outside mt7620_setup(), so
+this could be a local variable.
 
+> +	if (IS_ERR(priv->rst_ephy))
+> +		return PTR_ERR(priv->rst_ephy);
+> +	priv->irq =3D of_irq_get(priv->dev->of_node, 0);
+> +	if (priv->irq <=3D 0)
+> +		return priv->irq ?: -EINVAL;
+> +
+[...]
+> +
+> +	ret =3D reset_control_reset(priv->rst_ephy);
+> +	if (ret)
+> +		return ret;
 
+Is this a self-clearing reset? If not, calling assert + deassert would
+be more appropriate.
+
+regards
+Philipp
 
