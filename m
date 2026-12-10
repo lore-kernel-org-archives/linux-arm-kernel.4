@@ -2,56 +2,56 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7662606A693
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 10:05:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94544606A689
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 10:05:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OH+bo9W/;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=p4yegid+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dXoD8IBv;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=eUF5E94q
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=qbIFKeZOpS4RFk0g85pUc8h5MAu/5JnEEffmenVqzd0=; b=OH+bo9W/NYAq2B
-	kI14ROXO/KvWEW2hprgN3xsoYnNy4MxG2DrZyacWTuNxcd9ffbb7EnuqEa9USAFqK4HBY3EHGdryT
-	E93FpjVPIViCMTRHbDPYPVNe/QAZ+nqfzJdvsqrph2qYucfxjExxN8xhqOOuoXsQ2XJLRWLvyfTad
-	ipCvp5uQtWf3sj9r4dVyLf1U1PTtVurLJ9cyqkUs4vqFsfG7Muvjvrke/wqFdKW3G6F4NXMaAbjB5
-	FX5Y/YVSptjyFPCgtenCiAAsYiIB8z1kqR6SVnBZiORnfwXdEu/aB1gugAm1+7xf48zrzImCDETNg
-	pIw9MfVfjvu2ajdpVz5w==;
+	List-Owner; bh=TCEf3nJBK9Lk15plCHN0vdyd2+G0oduJg5ZJtJaYnzY=; b=dXoD8IBvx/aNlE
+	lHNA+LmK2T7NY6EVkTVeVS108dQrtKZxP1FcFAOz7eXUnQ1huV/+BsFGQGo+6x8uBVk4vXy9yEzPD
+	KAy/oblQcghE6Xyc2PI2Yvh4RF6xq38V6b9pV/z6FSLsxuQjTWSr1v4jZDbxZT2sUlOVe8FWGknmc
+	8FyhXt7UdYctxAu6TPKCEP2iGvxkYN7PQzAvZ92AVNVgtblKNoBfMuuPeWEFyOnWIsZsSJ/e5Apj0
+	6qjai/ALvAfpP3MT9bf4KMA9yHKsH4WyRmprk9L4Dqly5YFIK/fmXwdo4Hknt4kGMBE+2XL3JKnBF
+	JUHIg3f44ZQnoxhK1JPA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbb1W-0000000EUyp-440I;
-	Thu, 10 Dec 2026 10:05:15 +0000
+	id 1xbb1b-0000000EV22-302y;
+	Thu, 10 Dec 2026 10:05:19 +0000
 Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbb1Q-0000000EUvB-1o7E;
+	id 1xbb1R-0000000EUva-0zWu;
 	Thu, 10 Dec 2026 10:05:11 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796897105;
-	bh=DhJK0hPOLE+H6MQlILfr/9RORVRtdJ7LPls9ntisDCw=;
+	s=mail; t=1796897107;
+	bh=kk+SHk9mTOjFoTS+9q1+6e38urXhXVPYHD5lA3Fg55o=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=p4yegid+XcsY5rdeVnEWuZ3Lc3GT/gyJtz2fXXLLs3LZxniZq10pdHFI9CqmBBiQ3
-	 eILdav/aBm3W0Z9xYeph/XBhclYu8ni1iCa3V4A+KNq7uzUhffz2pTe5A8wrqwDzg9
-	 2b4EqBjNuVV/D7A1CJFAtc9tJpEWm+GRFYozb8IZk3EVeQcauebZqMk3pELtn8sg/5
-	 7oUuwtdDhoQcxqDJR6dSCA/W+ZONkhsksqA5EsKBasO0poP71aUbDCG/5+hCcGoaAq
-	 P48/qtHyUOH1YaeqPU5ouqyQLF/vjrs+Hg/G+I9bxF56EJj1Cfm36zzEM/GpuEN5pM
-	 C19r86OuuubXQ==
+	b=eUF5E94qeXQMvXGyZTRScS515BWwR/sNipatuIlGDapxt+miuzEdjVw8h/d49nMId
+	 CFfzIvYtHL1s9ooK38Mv+lWuvSpaU2KC+4HOulR6f5QMixLm4elLflTiNl+nweG/Ax
+	 hmpBvsBuu0/Xw1sSUdWM8fQWpZOZsJx5oYw1v6ZAnslf4CrH45BokrtaI5D5W0rJxS
+	 gGbHuOcKkKw+IXlTHwnATSu9dF3KtdhU/3O6P5WlCSr2td1ZZnRCNHWx2gHiTwzxje
+	 ua50ctBy3WdRhkPnu4exW6vllevRNUtpqHlEaC6KRHkbpTRLjUkks6BB1Lz6aBM4mq
+	 TNA+khssP5Mcg==
 Received: from yukiji.home (unknown [100.64.0.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: laeyraud)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 025C917E0B59;
-	Thu, 10 Dec 2026 11:05:04 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id B1E6817E0183;
+	Thu, 10 Dec 2026 11:05:06 +0100 (CET)
 From: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
-Date: Thu, 10 Dec 2026 11:03:50 +0100
-Subject: [PATCH v3 2/4] dt-bindings: usb: mtu3: add support for MT8189 SoC
+Date: Thu, 10 Dec 2026 11:03:52 +0100
+Subject: [PATCH v3 4/4] usb: xhci-mtk: add MT8189 remote wakeup support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-mt8189-add-usb-support-v3-2-c013073fe561@collabora.com>
+Message-Id: <20261210-mt8189-add-usb-support-v3-4-c013073fe561@collabora.com>
 References: <20261210-mt8189-add-usb-support-v3-0-c013073fe561@collabora.com>
 In-Reply-To: <20261210-mt8189-add-usb-support-v3-0-c013073fe561@collabora.com>
 To: Chunfeng Yun <chunfeng.yun@mediatek.com>, 
@@ -65,19 +65,19 @@ Cc: kernel@collabora.com, linux-usb@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Conor Dooley <conor.dooley@microchip.com>, 
- Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+ Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>, 
+ Mingjin Ge <mingjin.ge@mediatek.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796897103; l=1449;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796897103; l=1677;
  i=louisalexis.eyraud@collabora.com; s=20250113; h=from:subject:message-id;
- bh=DhJK0hPOLE+H6MQlILfr/9RORVRtdJ7LPls9ntisDCw=;
- b=kegGt1Z3kK0hD70LUUn/cwhG7O9i3GTmKIfQ7IMqywQkA1WqCWoP7obw7FZsQyajTnJVW+vJE
- 9GHk7W59bBSD7ZX1qc4LPm4rssdL15b72Y8Nit44zVokvE+JsN8+49O
+ bh=brUDzx5RGJLEedSt33UcCGdWZXDTRix4LcANZKteGJI=;
+ b=gK8+A3e0jzjpkBqEOMVhA5llgs0RbWDypNsMHD1UOcq67++/7Nr4zpWJJNScEYaqYy2Tf2wCc
+ j5wtFebdEQrDNOpQgofYOUjxSM+wuMFsR/ja4N7B+K3UpUFTHuVWJaI
 X-Developer-Key: i=louisalexis.eyraud@collabora.com; a=ed25519;
  pk=CHFBDB2Kqh4EHc6JIqFn69GhxJJAzc0Zr4e8QxtumuM=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_020508_627210_3F7363EF 
-X-CRM114-Status: UNSURE (   9.86  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261210_020509_458432_C1EB6E42 
+X-CRM114-Status: GOOD (  10.87  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -97,38 +97,56 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Of the five USB controllers present on the MediaTek MT8189 SoC, only
-one (0) is behind the Mediatek USB3 DRD Controller (MTU3).
+From: Mingjin Ge <mingjin.ge@mediatek.com>
 
-Add compatible and wakeup control for it on MT8189 SoC.
+Add specific register definitions and handling to support
+remote wakeup for the MT8189 SoC.
 
+Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
+Signed-off-by: Mingjin Ge <mingjin.ge@mediatek.com>
+[Louis-Alexis Eyraud: reworded title and description, modified
+SSUSB_UWK_V1_10 value to match MT8189 mediatek,syscon-wakeup
+parameter value from bindings]
 Signed-off-by: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
 ---
- Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/usb/host/xhci-mtk.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml b/Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml
-index 5de41491f060..1153819cd871 100644
---- a/Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml
-+++ b/Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml
-@@ -27,6 +27,7 @@ properties:
-           - mediatek,mt8183-mtu3
-           - mediatek,mt8186-mtu3
-           - mediatek,mt8188-mtu3
-+          - mediatek,mt8189-mtu3
-           - mediatek,mt8192-mtu3
-           - mediatek,mt8195-mtu3
-           - mediatek,mt8196-mtu3
-@@ -206,7 +207,8 @@ properties:
-             107 - used by mt8196, IP0, specific 1.07;
-             108 - used by mt8196, IP1, specific 1.08;
-             109 - used by mt8196, IP2, specific 1.09;
--          enum: [1, 2, 101, 102, 103, 105, 106, 107, 108, 109]
-+            110 - used by mt8189, IP0, specific 1.10;
-+          enum: [1, 2, 101, 102, 103, 105, 106, 107, 108, 109, 110]
+diff --git a/drivers/usb/host/xhci-mtk.c b/drivers/usb/host/xhci-mtk.c
+index 122104eea048..45ec1e98c287 100644
+--- a/drivers/usb/host/xhci-mtk.c
++++ b/drivers/usb/host/xhci-mtk.c
+@@ -96,6 +96,10 @@
+ #define WC0_IS_P	BIT(12)	/* polarity */
+ #define WC0_IS_EN	BIT(6)
  
-   mediatek,u3p-dis-msk:
-     $ref: /schemas/types.yaml#/definitions/uint32
++/* mt8189*/
++#define PERI_WK_CTRL0_8189	0x0
++#define WC0_IS_EN_P_89		BIT(18)
++
+ /* mt8192 */
+ #define WC0_SSUSB0_CDEN		BIT(6)
+ #define WC0_IS_SPM_EN		BIT(1)
+@@ -129,6 +133,7 @@ enum ssusb_uwk_vers {
+ 	SSUSB_UWK_V1_4,		/* mt8195 IP1 */
+ 	SSUSB_UWK_V1_5,		/* mt8195 IP2 */
+ 	SSUSB_UWK_V1_6,		/* mt8195 IP3 */
++	SSUSB_UWK_V1_10 = 110,	/* mt8189 IP all */
+ };
+ 
+ /*
+@@ -381,6 +386,11 @@ static void usb_wakeup_ip_sleep_set(struct xhci_hcd_mtk *mtk, bool enable)
+ 		msk = WC0_IS_EN_P3_95 | WC0_IS_C_95(0x7) | WC0_IS_P_95;
+ 		val = enable ? (WC0_IS_EN_P3_95 | WC0_IS_C_95(0x1)) : 0;
+ 		break;
++	case SSUSB_UWK_V1_10:
++		reg = mtk->uwk_reg_base + PERI_WK_CTRL0_8189;
++		msk = WC0_IS_EN_P_89;
++		val = enable ? msk : 0;
++		break;
+ 	case SSUSB_UWK_V2:
+ 		reg = mtk->uwk_reg_base + PERI_SSUSB_SPM_CTRL;
+ 		msk = SSC_IP_SLEEP_EN | SSC_SPM_INT_EN;
 
 -- 
 2.56.1
