@@ -2,91 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA49606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 13:25:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E728606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 13:26:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y5hWAeTs;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEU110yD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=trpeJLza;
+	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tnHDz3Bs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=KqXYQLWGO7bYTzNmOsqZK6WfaYIQoATYQ7NIz7W3b3g=; b=y5hWAeTsFurFLG
-	UTY4LNej27UFI0737m7I1bFqlH5u7hqn/qgHZil7mKiGwNza5TT5XwIuiFw5jjyd4IIWIazLuu0sy
-	IEKmNsvI+UCRYUeyqUNa5HfyyPriRUuRJpmIaMOGPpRGxib+mV9tre1cVfreqoZePO4MBsfeXdEa+
-	iwRZbIuJng/zlFK9jUWzXujLp+mX+KL53qoyufCGts0R5bgaJxRq0ZnRFiKX5bBSDyD/9DRJX7DQX
-	L4tcmSVUt6dT43ckkbEvBBIYL9Vf19A+t5UrA4EFU2pHpe4qfERmra3W+EfUFlPnWMLJsO0y6ghuu
-	Rq2lf7ahEniYQQ7IT+HQ==;
+	List-Owner; bh=FIW7vlQvJpfX2R3e+MC+5l655D0v0Z/FMYgVfVYyVdY=; b=trpeJLzajJuGPO
+	WHRVmL5PJp/4RwiNKjCiWVFWm1jy5uwJDEXItXwwVTEYSc/4dg/sckxP2Z5ME9khgPG/awX894SP1
+	bKI1Xk1qrjGu9fvrmO/fjJikv1eFDPvp1fINLXnOCH0MmMQ2usWRUR7b1fjCUMHyQ+q6SDUFIRYnn
+	HapkT0+4XP96M4WFY/oDOueAUO4IFMIk3Kvg9Ahb5GDULUBdDB5d1Tcfh7ciCvWKYAGgXegtQWFuW
+	5caTSFFmjyQMJrle2cGO8ambNSjwP81NB2wxNSWOZoxGQFxvT20jftVyMVxu1iCZAnvE5nNCFnoz1
+	zxvwA+FG/9Jjvh9NULEA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbe9f-0000000FEzk-2eFB;
-	Thu, 10 Dec 2026 13:25:51 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbeAB-0000000FF8n-00qo;
+	Thu, 10 Dec 2026 13:26:23 +0000
+Received: from mail-pj2-x08.google.com ([2607:f8b0:4864:39::8])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbe9e-0000000FEzb-2Wk0
+	id 1xbeA7-0000000FF6b-41KU
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 13:25:50 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 146C4605DA
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 13:25:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 535AE1F00936;
-	Thu, 10 Dec 2026 13:25:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796909149;
-	bh=KqXYQLWGO7bYTzNmOsqZK6WfaYIQoATYQ7NIz7W3b3g=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=eEU110yD2JEQb5TaPGf2RUUiBMOYks5kfDfcewWxQ/ayMg8lr3cu6Wrls0J+Cbtz6
-	 wOEYjOKU2bemdJZfrJzlrlJ0FnQH7Apvw6QaXSkViKpLtisWR0c7+3Zw81ZIQyL/gF
-	 caoyTC48ZXrwWgz1cCj6dhUY2x7zsQSV3W5M3Y6j9Ed3nTOtloFb1hfWCrzkHYGs7i
-	 cH0XvMFmHceKDTiHF9TToVuj6FSQAB7SZOcSPXFycmRH3fscCM71WH6ozAFUJdBJnA
-	 oR1K2+r3ye6dArJ22BYu4avn2XWexy6qx4OyPqKrRSLK9Rxuu6+6ejOcDgtoo9fLAr
-	 ZNHLnHowDzY3w==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id B287B1980058;
-	Thu, 10 Dec 2026 08:25:47 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 08:25:47 -0500
-X-ME-Sender: <xms:Wqgaa5Kt0OCVX_V0SQJuzvxcqBwTsIPncsJHHb18lfiSEPsUHhnobA>
-    <xme:Wqgaa__m8a6AJM1srnnxUqav2XbQ-HrQqUfzHT4J888GmmVnijROgG2VxLc6svlrj
-    4I9kF4BlphR34zKI_iri512tuLw9Thjy8MWAAjwhYr1AS5gX2hUG6xE>
-X-ME-Proxy-Cause: dmFkZTFefvYbyWnmHq++WOssD1d6V2yD6Tz41tJF6fZfcsr5e3xwzxRMQVZKiaW7fCddyg
-    LFPI8RUwsOfbMvjvU+oao6pFOFDPkWA59pV5aKryVSOQsIKgqDtF2hEE1K643zj0ZTZOZS
-    7l/j/44cOP+FuoRmpk1f6EDJ1mN5wmpbjVJUw9ZRrPGoj017id/XE0jesbNo4hUchhYynP
-    7oLamkcDa93nKwyIQ9WUfzDnWkPxGOjvmK0zWsR3RyxdE8LNPUgQ6G92NWHMng3GpSOvWm
-    n/DgcYtOGE8JlWHsbUx8n6VIzNgn/PXCNqb0574POEBDx/QmWNTFyuHRbO3MX6Ko73k9WM
-    KIHkcsQAmdVg6LWOE+ZNrwDWWaEem5x9tlwMeHXuRAqtWex60M2YVL4OGpd4lLzuDFhdR3
-    YfVws/AFCBeByXX5zSzRXCaHM1ZA7IA8N9oS+n2QQlYAkL00DhXjqzepbGLv43USWcsVJX
-    j/TnSDYBJ/rHT8KldAn2jBCnufhqPbV7cDB9sDwdKFoXF8Q4SwnxOAsXXazPzs7VbtWXXC
-    f83gbnUVsX2xkc5hBNvK8hOVENzPbZ+ev5hEq6pZIznyKnoabg4donkqNOxPB9SrM0W6Bl
-    CVNQTAcj3mGj6eUMEMTiIaEGUHUypFtkErKWNrpSvDL9RfpzuaC9W6d1agaw
-X-ME-Proxy: <xmx:W6gaa1e48-_yNhMKhCDNttz-HW6Y0Qv5MhffOAbzo7k6CduE3ShWMw>
-    <xmx:W6gaa9PEgPk7W5H8KPCAA5WQdeOf4MDOvWWNy5EOdjiTeOn9oAaocQ>
-    <xmx:W6gaa1Lua4ERI0kFRUjqLw6r1i_1VcpiUSe5Q94gsxBTK5KCDFjt9g>
-    <xmx:W6gaa9IiYsMjzfXLyZtJ1z0AV_P9GlLNZQbmbpEC_OFokhsdHa1k8w>
-    <xmx:W6gaa_7PbBRDIZJwlyGB1FIJE_teGunhrUJhGvMcQEZexCWlwH8FpytW>
-Feedback-ID: i36794607:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 1677832A009E; Thu, 10 Dec 2026 08:25:46 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	Thu, 10 Dec 2026 13:26:22 +0000
+Received: by mail-pj2-x08.google.com with SMTP id d9443c01a7336-2f45440bab6so3665795ad.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 05:26:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796909179; x=1797513979; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FIW7vlQvJpfX2R3e+MC+5l655D0v0Z/FMYgVfVYyVdY=;
+        b=tnHDz3Bszd9VNsKaBCDkcvVysUIe2Hr3Seb6i2el2MmvgsbvnIex61OAffGFSfELZZ
+         Kbxdu9oKiUpOPo6lCiCzaSNlEWfOBFE9aWovoTOrIBF8dncOIt4CHqDAU3EKqNlDPwhI
+         Q5GvXUcIF5cviXKmaGxB7F1DuChvT6JEawo9IRJliu9tiI0G17kNmyd2X0/6uBuyJenJ
+         y6wUAC8h5vP221RfDHccI35XfTchykbw5u00LdCyDkxjL4I6kPzG9BgB1+AHnr1frCor
+         rHilFZgHFIYEgbmjJ8xvAcUke/VI5Lj2Zxa9eylXBkkYEGBzMxY/ih5T7SDU0PZnKWeU
+         H87A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796909179; x=1797513979;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FIW7vlQvJpfX2R3e+MC+5l655D0v0Z/FMYgVfVYyVdY=;
+        b=1DcgIsiMob7AWF4ql0OQPzL41ujl81M/c6MT4AaWsAuG/KSsVt/rdm5hkP4sEjV3HP
+         cfMESYAFIUlELHXT53eTMOJZP+IiHbWuGcUCrI0MRKdvKx9Wt/10f8FA9m8wz1ZVXJ0p
+         boVxsl3poXnwVdJ38zkUVMLJLGw+1cXSR2OBjPJvdwaA6x4lpk8XuSeUZxjC8ifSbLNy
+         5KuAph0Bs/ap9nPZSsdK0cihuRGuh3m9rQmtHK8+aMgpaOh9NSeKotJVvtKswvc3wLun
+         Tl3gx2l5gIKHuA5mievpA52KRfGbAPDg9AkJC4ei33h57bs4lP/0NJePQaTw4RfFZvLz
+         K5xg==
+X-Forwarded-Encrypted: i=1; AL+hErG9sHVd8p38Eyx+elfIfXkewbn8T/jruEPtqdStS7ZEm1RkBhPY/qsiMdxYI7ptJkuqK4X1agJqcFlDgRZPnJcu@lists.infradead.org
+X-Gm-Message-State: AB4q+uGY6TR3XiHwyi0PFXuKJUON/xHUtn2z5fX3jrFvP53KUiyY+5M0
+	+KS2oKmDs37pBphtQkUNyYZ/YMXra1apWBz77QJc5H0z43xzAGPZYYUFTA0Nqx1k9talODtVQOd
+	ue2osdBZx33itlg==
+X-Gm-Gg: AZFdTZcwIRFuDBJy7UPkKEau1foul83QRsyZcCqYuJeS2H+73AvPpIvfCDlFs4aeyN7
+	8VSXSMmxN7MBtpXqWY/s/NfpgB1SHS8Ic+xQU1RlQIal3w4rA+Xk2xvjivLa0fdi2g/cv9ysE6n
+	H5+eInFYiikpOcgeuVtg5sLqJ/5KP+8bSKm5NECqPCKEimPY6NAleDvvxUxqHGJdanvlA2jug/y
+	TcFk4N/sA9s4lLW34jsrr9hcLaKet9qsUsTL17h6oK8CRRTZ+AiPfUd5gTnxC2fkkUsCFposzwv
+	U6RASVxeejv467gy5XB7doGbPhedquaEknniYlG884zyUwBl8L1OxoTglVLN6GbgRE4joQFT0s1
+	dyg2uY3Nblmu3hnsv6cdfsws7MG38QU76CVmgH///KHllr5vrhx5GnmNLHVq30vGwAVrewW6Sqo
+	kfOChasx91QDhVBeTAinyUkAnmBOkExPIRwarLYVx1yS1yHNxpkAewubxXRUekv0+Y9lT7WjiTb
+	vo/f0ep4SPx6i6UbKT4fxjHZkVHxcKD1uS189St0T2xV8kFOqS16DvZDNLxCrfAtCH+QRnRCSGK
+	/nW7hobR+L8PrB9IGkJYSrlx/NtJvI2nTQSovRx3520dbteOfqbwkGppYu+c82umYQOw2nVcr9X
+	a4Pw9xahPTXqV/kIUaQE=
+X-Received: by 2002:a17:902:f64d:b0:2ef:e20f:3eeb with SMTP id d9443c01a7336-2f42c3f6a7fmr57326805ad.20.1796909178764;
+        Thu, 10 Dec 2026 05:26:18 -0800 (PST)
+Received: from cantal.lan ([58.136.231.126])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c4124bdsm40535125ad.73.2026.12.10.05.26.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 05:26:18 -0800 (PST)
+From: James Clark <jjc@jclark.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: maxime.chevallier@bootlin.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com,
+	zxyan0222@gmail.com,
+	rohan.g.thomas@altera.com,
+	muhammad.nazim.amirul.nazle.asmade@altera.com,
+	netdev@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH net-next] net: stmmac: dwmac-socfpga: complete cross-timestamp on ATSNS
+Date: Thu, 10 Dec 2026 20:26:11 +0700
+Message-ID: <20261210132611.879197-1-jjc@jclark.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179690806643.3148.11454774743688410622@kernel.org>
+References: <20261209121054.695949-1-jjc@jclark.com> <179690806643.3148.11454774743688410622@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: AHHpVWGqbINc
-Date: Thu, 10 Dec 2026 14:25:05 +0100
-From: "Arnd Bergmann" <arnd@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org,
- "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>,
- "Catalin Marinas" <catalin.marinas@arm.com>,
- linux-arm-kernel@lists.infradead.org
-Message-Id: <c74729fb-5a15-49bc-8918-0b105b88b8d2@app.fastmail.com>
-In-Reply-To: <sashiko-outbox-247532@kernel.org>
-References: <20261203095703.655796-1-arnd@kernel.org>
- <20261203095703.655796-5-arnd@kernel.org> <sashiko-outbox-247532@kernel.org>
-Subject: Re: [PATCH v3 4/4] kselftest/arm64: Add HWCAP test for FEAT_LS64_ACCDATA
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_052620_432457_6E62AE25 
+X-CRM114-Status: GOOD (  11.63  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,49 +113,40 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 3, 2026, at 11:14, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-(64);
->> +
->> +	/*
->> +	 * Like LS64, LS64_ACCDATA requires both the feature to be
->> +	 * available in hardware, and the address to be on a device
->> +	 * capable of the transaction.
->> +	 * In addition, the device driver that has mapped the device
->> +	 * must have created a PASID that can be used as ACCDATA.
->> +	 *
->> +	 * For testing the ABI, check only that st64bv0 on a user
->> +	 * address gives the expected SIGBUS error when the instruction
->> +	 * is not enabled for this thread. If it was enabled, the
->> +	 * error status would be reported in 'st' instead of a signal,
->> +	 * but that can only be tested if a PASID is set for this thread.
->> +	 */
->> +	ign.sa_sigaction = ignore_signal;
->> +	ign.sa_flags = SA_SIGINFO | SA_RESTART;
->> +	sigemptyset(&ign.sa_mask);
->> +	sigaction(SIGBUS, &ign, &old);
->
-> [Severity: Low]
-> Does ls64_accdata_sigill() actually verify that SIGBUS with BUS_OBJERR is
-> delivered?
+> [Severity: Medium]
+> The commit message names the commit that introduced the problem, but
+> there is no Fixes: tag and the patch is sent to net-next. Should it
+> carry Fixes: fd8c4f645496
 
-It does not.
+Yes, it probably should have.
 
-> If a kernel bug left SCTLR_EL1.EnAS0 enabled for threads without a PASID,
-> st64bv0 would execute without raising SIGILL or SIGBUS and the test would
-> silently pass.  Either verify SIGBUS with BUS_OBJERR when
-> HWCAP3_LS64_ACCDATA is set, or update the comment to state that only the
-> absence of SIGILL is checked.
+> and go to net instead?
 
-I have updated the comment to match the code.
+No, because this only becomes a real problem once external timestamps
+work on XGMAC, which needs the series sent to net-next:
 
-     Arnd
+https://lore.kernel.org/netdev/cover.1796744156.git.jjc@jclark.com/
+
+Until then nobody has a reason to enable a channel, since no events are
+delivered. With ptp4l sending 16 Sync messages a second with hardware TX
+timestamps, no PTP_SYS_OFFSET_PRECISE call timed out or returned a
+wrong device time. A flood of 5000 TX-timestamped packets a second gave
+9 timeouts in 119441 calls, and no wrong device times.
+
+> [Severity: Medium]
+> This is a pre-existing issue and was not introduced by this patch.
+> intel_crosststamp() in dwmac-intel.c has the same structure that is
+> being fixed here, [...] Does it need the same fix?
+
+Yes, intel_crosststamp() looks to have the same problems, but I don't
+have the hardware to test a fix.
+
+James
 
