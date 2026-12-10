@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB656606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:35:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40599606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:36:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OPzUGus/;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gr+NDv9B
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ks5/8utG;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B6ZeSCoA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From:Reply-To:
 	Cc:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ulSg8H/jNOmBAZRvDQtq41U8oLrFv1rNN7Hf5++e9nw=; b=OPzUGus/Ms/xnI
-	IVZmZiIgaItXtanFS9mKFrrx0aDiXT3KZg+fxCdLsDp/FfGudyjeFqobxIkTEfuclO3bmxGZ6O5DP
-	sQBI0Al83+AequbU1SfbGBkpfzfwC0uJM3kTtmkCcuYm+TyIUrxyHxcTGc3v6W7kRAokFNVjXCZb+
-	+GhHTGr2UZ0xnIPEqX/bNnHpJnLwT91EYZgVFOUhNM/erdC5pFe8NrxIc7EU7CLVppXeMfkuS2+hn
-	cY8Hqx8fB0Q+krSV8pH8OPeE5y08qNWCmiOv+m6eGb2VMfypy0j4dzFeICN5PDKMyEvLmiy/gvb5L
-	5J716FWktmuhWUzKqaIw==;
+	List-Owner; bh=xZwQbKiYPINFt10McNO5HjjRcEvxZdy05a8WHc+F73Q=; b=Ks5/8utGdjZi2I
+	mAJ0lXqWQ2Ykdcxit0epypCaUXiaeoyhU/205g2fdBnMVu6hFebikjL+i3kk+xXVMY0HVmSv9uNL7
+	mVKpLryOL2igEq4ipI+SQJ1qULxiq9Z9NqKyCJpcFLZedZK/cAFEXIVzZu9u2ueJHIF0TIDynQrfr
+	uihwGalpYr5ly9hLlZEffoivGoRmjBwlX4vtwliaerFxiYWa66kNXQqrbpXfmYLxnjFfcBp5kUUr7
+	p1zmqgsTinmBAQnCZvCMhmlygDrExWXoXa0acxZ1EvZPkvYMR8Yl2fUN37ALNcrJyaouLlkzJTnYg
+	XrDAyfQUVAFbDKrJI4DA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdMf-0000000F0iI-3ZaW;
-	Thu, 10 Dec 2026 12:35:13 +0000
-Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
+	id 1xbdMs-0000000F145-2yBI;
+	Thu, 10 Dec 2026 12:35:26 +0000
+Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdMS-0000000F0PF-3lM3
+	id 1xbdMb-0000000F0aC-0E1n
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 12:35:02 +0000
-Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so8350125e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 04:35:00 -0800 (PST)
+	Thu, 10 Dec 2026 12:35:10 +0000
+Received: by mail-wr1-x42f.google.com with SMTP id ffacd0b85a97d-4a9be758734so1693628f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 04:35:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796906099; x=1797510899; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796906107; x=1797510907; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=ulSg8H/jNOmBAZRvDQtq41U8oLrFv1rNN7Hf5++e9nw=;
-        b=gr+NDv9BegNZtDiOP4gAAyMMsOtpsvdhu2YxChZhlmpwy2FVybzdRgn5g/fwqY07/8
-         zXurzTv5Ur8Q9hFIefDwPH1hvhHZho+ZyBvlmCdcXaeZpdIo5QTpJ/VNcAVpR+9T/RtI
-         UGFmKSkeP3rrjNU67FsKgXVcKizBRvkVyT/eCX7NSKVLRQJssrn+i9VZZvtTPtV/mH3k
-         TzhnRTs1fjMzLeqA6bTsA0yF1lRFn8zqoJLsaqNCt64aZFpWtdm3aUNHypXe80ygCres
-         RS+3hQZOgO5/Ief7U3USw4qioVUEeZCMtQ8zxFdxHJCohxrlk78uOeCBcZL9HNIaWH7/
-         x25Q==
+        bh=xZwQbKiYPINFt10McNO5HjjRcEvxZdy05a8WHc+F73Q=;
+        b=B6ZeSCoAcgppkU7Iw0kbkxgNUJNh/W0/sdCKJd6J3a/0P6xJubgpcLLi/Y42aNO6YW
+         HOCArnFppI3rp3B/Cqr1UsStWMrpHDzA++M+LgnkDYYp5Pje3g2dHVZPAmGLyF2Smbi0
+         hciS4lqlTI2P52Iw/YmAJU5B5nqZzG5X5nALFuph4s/7DFq9BF8gvJymJpPnFL6fBBO0
+         kinGTsGHU1T37Qnj01FPezhZ4/W5B0R0jBhGbOKEELTwGak+26B5M+5Tjg76vXYXNXzM
+         48JgtBxmO1+TyFKWSOJnmZUDiru8WAtMIYaRBYR+QSGa6MW1e5rZaXhk7hwryv8sf1vS
+         LRZw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796906099; x=1797510899;
+        d=1e100.net; s=20260707; t=1796906107; x=1797510907;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=ulSg8H/jNOmBAZRvDQtq41U8oLrFv1rNN7Hf5++e9nw=;
-        b=03WkPamdWOHrP6Pykl4kWtj9/bAnyNCZL9FieNRar54rn3aGTRjmcKEQD3/bRlvMRF
-         l1yqwhUrRJKB47UatEUReMUwSPAskbVqkyQSqPXXzJJqQqiGgxjeZYaH6u/bi22UhErm
-         OLR2txrWq1qHMLco39KaTMK5uyKp7Xw070sIdacfeMZ2kBnCgG6/5Rrzh/5q6mG9AyZ6
-         LUvlpDOfCtc4oBBJ1+ATkRrbyQNN47OcC+e/E84YNmlDhaKtQUdzNGHH09XgijP1CYzs
-         wpMaPaicl17SxNEYoGvEnlxOAzqJziXVQ2oEPTkVRCjdnPswnqj+NTgSe+0Pe1+9evVg
-         pAlQ==
-X-Forwarded-Encrypted: i=1; AL+hErGItjazhRFCr5f6h4DRCnn2NPAIoL4peUqdOixkGBaM21GkJf2sax0IGI0hyXlScbuRofj8VZjcyr2H5POodX3a@lists.infradead.org
-X-Gm-Message-State: APuU4Z/1sxh3bFLdKWEPsuXjc0ElgpcGAZFFLkbtQDRFd3ZmJyU04lWe
-	vKJkoxVnJYp91Ty/7NLoc9BN1UHvq6172Ca0vLan92kFBcJBPN7Y9xUX
-X-Gm-Gg: AZFdTZdy+mcuR27X8Ne+LPun9XSgdiZJmgEi/V8xOblMZ7Fhg3hpKz0RLuoSD3t83vO
-	WVpvs0z9SkFrJmyjuQ9GjDxMEZQOkyyT5FV+4kJ9Lhq2CJ5EhgHYyA/24YOARgmzcVo0H+9f1zF
-	eaxpLRGFEvmWMO3MSfX3V/5DvyklROatD2njezvO1w/KjTzUaydT2ctjpAKtCRa0PsKQyCG2zTM
-	lwyHwp6Vt4wkP1wwfR73T6HBreUoMEwLNEI0o6WjGr1uz7xMvCJvokhqdWEt9Jlk3MbnM4gTbIy
-	TZleasl+PG5pn7mQfZgAj5cuivdMwSDjFr7qq2jLZCbbycZlVJB59XqNNEitXiIf1YguPlGP0SQ
-	zk2cHrMBA6N6FmAm0NdheiIpaaCQpaqLEJrdzI//MTWeHsnlbmnlAh6PJipAqWXObBQQbsUgybH
-	RXo19dE/2jjxSjTZkymW0e5EkLeq+qtLxNRxmr1Q0Y2i8qMDVYL/gNB425apEQIcwkgAuvq8aFc
-	+wc7IVTSMRnWrqn4Fk2mo6+8QT5Uprvr9JIU99qAZnCs1VodNYG+SWpQcXiYtTzQX7RmhAf5lNy
-	5287QiPY1PUimYV16nnF/8JMIQ8x4jda359f+lJcQKE/wlyr2O3+5v2BxiI3AAl95sJ8kpIxVev
-	J4oL9qABIDGDf+Op9fQ4u4rsBCMUBvB/VKw==
-X-Received: by 2002:a05:600c:a45:b0:4bb:6a78:7c42 with SMTP id 5b1f17b1804b1-4bc19d5a2bamr47465495e9.1.1796906098487;
-        Thu, 10 Dec 2026 04:34:58 -0800 (PST)
+        bh=xZwQbKiYPINFt10McNO5HjjRcEvxZdy05a8WHc+F73Q=;
+        b=CAPOjQ5kj0q8qoiObhmuEZrL6FgVqLftj+8ZLPouzPmdOF+4Fv/vOZEcIrbNc4GWn5
+         wlpLQdcHEJXM8xYAzPGsANpb9+3zwEdou1zDMXWiy+s/qE/yJLhi+4e5Ge+3Thoq1JW5
+         7Q27YnSIajpGaXgjfl3/j6HucTca6MgCMu148eQnhXbZm4uJRoj1YBfG6mXW1r5STsV8
+         4Kg8L95H6U2+zdWus4+abnDcXj16V2ut++Me8wc1hxmq9vEJ0rcOqwHCPO0xPh4PCKEz
+         6sWJNKA04qIVNUY5b7oLuG+75vyMjuSC41sgW6r+fm1oRt4ZxMjzQVXczQfmGwgSy5qO
+         b0AA==
+X-Forwarded-Encrypted: i=1; AL+hErG2Pv6XwIDtUURP1uD8FOhr9+gNotKYxpW86ehKjTcRY52UxjP7Frnqj3htuHaYJfuf15qxt1Vzp6Jf2bJQZSES@lists.infradead.org
+X-Gm-Message-State: APuU4Z+TfSsD5G3BFEY9L5Vg9kTWQNzEbG78pjQgkAERtyWkS1utMD+U
+	7icpDCjsCrED0sqcXsKv1RGSwVXvXoETLDEKZRPxAoacWX9mXllkyyIk
+X-Gm-Gg: AZFdTZdNMynOjtjxETNupUnAjM/JB1iemb6ZHTv+U0j8R9oxZ+doGRnp3IX5LgxSitd
+	k2er34U5lsqViG987xitQbHV8+Sh0o1Pm5M9TmubrsdFDevI0W4YKJlb3ylii72uWVANWwGSoaY
+	5zFElw+JNEZgyZE2SpAcjUbOhb1QH4slT9VQZ1K8q1lJ6l+9QcIUeSR/lGzYjweEMSiZlzj5/7w
+	puTqJKBMuxKHG62bIe9bb44R4x2ct3VNeeZys2+OGbrDmuObm6gZKYbdFvR5VdIgF01R8kYE8BF
+	fisfnv7ngtBE6F9YF0pK1SVPvqVErfRmZOcIzH4l6uXx6SkHPKfrYYiBNrfUEYs0uh+KLPFVr4w
+	0GMjbYqdrS+80L/KWRQIXOuquEM77RxfYBX/vTAp9eZ+kdnMUCWBZi7mWknl8/zCTLmZ5g7T8R9
+	oRSb9sKppzwNqffyctdT0Nw6L56gZ+hpZ8G8W+ElQ6gFuAtSqjrJRV6iXP8GNZioicLxbmO6nO9
+	A+a+7/fY4loLNLPbamgc1wBkOAWQgn2eQywRk3JyZLqtfjZb41JzkkKtKIweMZcGj1XHjBo5f7u
+	wkSCto4bH32AybpZGLxevs9uDc+68ZtaqR9zovHVXQHM+NzaLJ7vauRwlSzIJ+4cX1b9rACkLOZ
+	26xFeb6+5MmMAd45/enIb5vEwvQa4iQUROA==
+X-Received: by 2002:a05:600c:8581:b0:4a2:e0c:2b0a with SMTP id 5b1f17b1804b1-4bc0ed11516mr93604375e9.16.1796906107269;
+        Thu, 10 Dec 2026 04:35:07 -0800 (PST)
 Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e1b6e4e628sm5042867f8f.24.2026.12.10.04.34.56
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e1b6e4e628sm5042867f8f.24.2026.12.10.04.35.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 04:34:58 -0800 (PST)
+        Thu, 10 Dec 2026 04:35:06 -0800 (PST)
 From: Christian Marangi <ansuelsmth@gmail.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -105,9 +105,9 @@ To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org,
 	llvm@lists.linux.dev
-Subject: [PATCH RESEND net-next v25 03/15] net: phylink: introduce internal phylink PCS handling
-Date: Thu, 10 Dec 2026 13:34:30 +0100
-Message-ID: <20261210123444.1105789-4-ansuelsmth@gmail.com>
+Subject: [PATCH RESEND net-next v25 07/15] net: sfp: support deferred module insertion
+Date: Thu, 10 Dec 2026 13:34:34 +0100
+Message-ID: <20261210123444.1105789-8-ansuelsmth@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261210123444.1105789-1-ansuelsmth@gmail.com>
 References: <20261210123444.1105789-1-ansuelsmth@gmail.com>
@@ -115,8 +115,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_043501_170767_6A309B0F 
-X-CRM114-Status: GOOD (  40.75  )
+X-CRM114-CacheID: sfid-20261210_043509_186014_3AC89ECA 
+X-CRM114-Status: GOOD (  24.02  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -136,559 +136,163 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Introduce internal handling of PCS for phylink. This is an alternative
-way to .mac_select_pcs that moves the selection logic of the PCS entirely
-to phylink with the usage of the supported_interfaces bitmap in the PCS
-struct.
+Add support for deferring SFP module insertion when the upstream
+device needs a dependency that is not yet available. If module_insert()
+returns -EAGAIN, keep the module in SFP_MOD_WAITDEV with its transmitter
+disabled. Other insertion errors still move the module to SFP_MOD_ERROR.
 
-A MAC using internal PCS handling should provide a callback to fill
-the available PCS in .fill_available_pcs in phylink_config and set
-.num_possible_pcs to the number of elements in the array. The MAC should
-also define a new bitmap, pcs_interfaces, in phylink_config to define
-which interface modes require a dedicated PCS.
+Add sfp_upstream_retry_module() to let the upstream retry insertion
+once the dependency becomes available. A successful retry continues
+through the normal module power and link startup sequence.
 
-In phylink_create(), when .num_possible_pcs is nonzero, an array of PCS
-pointers is allocated with .num_possible_pcs entries and
-.fill_available_pcs is called with the phylink_config, the array and
-its size.
-
-The MAC will fill this array with pointers to the available PCS.
-
-This array is then parsed and a linked list of PCS is created based on
-the allocated PCS array filled by the MAC via .fill_available_pcs(),
-skipping empty entries and PCS instances that are already attached.
-
-Link each PCS to its phylink instance with rcu_assign_pointer(). Use a
-global mutex to serialize the ownership check and updates across phylink
-instances. Rebuild phylink's supported_interfaces from the MAC bitmap and
-the PCS modes that are also set in pcs_interfaces.
-
-Share PCS teardown between phylink_destroy() and the phylink_create()
-error path. Clear the PCS associations, unlink the list entries and wait
-for an RCU grace period before freeing phylink.
-
-phylink_validate_mac_and_pcs(), phylink_major_config() and
-phylink_inband_caps() are updated to support this new implementation
-with the PCS list stored in phylink.
-
-For interface modes set in pcs_interfaces, they walk the list and use
-phylink_validate_pcs_interface() to find the first PCS that supports
-the requested interface. phylink_major_config() fails if it cannot
-find a PCS for that interface.
-
-phylink_validate_pcs_interface() applies the same validation previously
-used for a PCS returned by .mac_select_pcs. An empty supported_interfaces
-bitmap in the PCS struct means that all interfaces are supported.
-
-A MAC using the PCS list must set pcs_interfaces, .num_possible_pcs and
-.fill_available_pcs together. phylink_create() returns -EINVAL if the
-configuration is incomplete or if the PCS list is combined with
-.mac_select_pcs.
-
-The phylink pointer in struct phylink_pcs tracks when a PCS is attached
-to a phylink instance. With internal PCS handling, the pointer stays
-set while the PCS is on the list, even when another PCS is selected.
-
-phylink_pcs_change() is also changed to verify that the PCS that triggered
-a link change is the one that is currently used by the phylink instance.
-
-The .mac_select_pcs implementation is not changed but it's expected that
-every MAC driver migrates to the new implementation to later deprecate
-and remove .mac_select_pcs.
+This is needed by phylink when an optical SFP is inserted before the
+PCS provider for its host interface registers.
 
 Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
 ---
- drivers/net/phy/phylink.c | 271 ++++++++++++++++++++++++++++++--------
- include/linux/phylink.h   |  20 +++
- 2 files changed, 239 insertions(+), 52 deletions(-)
+ drivers/net/phy/sfp-bus.c | 16 ++++++++++++++++
+ drivers/net/phy/sfp.c     | 17 +++++++++++++++++
+ drivers/net/phy/sfp.h     |  1 +
+ include/linux/sfp.h       | 10 ++++++++--
+ 4 files changed, 42 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-index d45fad53dc19..8e91879bbb24 100644
---- a/drivers/net/phy/phylink.c
-+++ b/drivers/net/phy/phylink.c
-@@ -27,6 +27,9 @@
- #include "sfp.h"
- #include "swphy.h"
- 
-+/* Serializes changes to PCS list ownership across phylink instances */
-+static DEFINE_MUTEX(phylink_pcs_ownership_mutex);
-+
- enum {
- 	PHYLINK_DISABLE_STOPPED,
- 	PHYLINK_DISABLE_LINK,
-@@ -66,6 +69,9 @@ struct phylink {
- 	/* The link configuration settings */
- 	struct phylink_link_state link_config;
- 
-+	/* List of available PCS */
-+	struct list_head pcs_list;
-+
- 	/*
- 	 * What interface are supported by the current link.
- 	 * Can change on removal or addition of new PCS.
-@@ -526,20 +532,58 @@ static void phylink_validate_mask_caps(unsigned long *supported,
- 	linkmode_and(state->advertising, state->advertising, mask);
+diff --git a/drivers/net/phy/sfp-bus.c b/drivers/net/phy/sfp-bus.c
+index 8679d27bf1ba..66ac02f91bc0 100644
+--- a/drivers/net/phy/sfp-bus.c
++++ b/drivers/net/phy/sfp-bus.c
+@@ -563,6 +563,22 @@ void sfp_upstream_stop(struct sfp_bus *bus)
  }
+ EXPORT_SYMBOL_GPL(sfp_upstream_stop);
  
-+static int phylink_validate_pcs_interface(struct phylink_pcs *pcs,
-+					  phy_interface_t interface)
-+{
-+	/*
-+	 * If PCS define an empty supported_interfaces value, assume
-+	 * all interface are supported.
-+	 */
-+	if (phy_interface_empty(pcs->supported_interfaces))
-+		return 0;
-+
-+	/* Ensure that this PCS supports the interface mode */
-+	if (!test_bit(interface, pcs->supported_interfaces))
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+/*
-+ * Use either .mac_select_pcs or the available PCS list to find a PCS
-+ * for the requested interface. Skip searching the list if the MAC
-+ * doesn't require a dedicated PCS for that interface.
++/**
++ * sfp_upstream_retry_module() - Retry deferred module insertion
++ * @bus: a pointer to the &struct sfp_bus for the module
++ *
++ * Ask the socket to retry insertion of a module whose upstream
++ * module_insert() callback returned -EAGAIN. Call with RTNL held.
 + */
-+static struct phylink_pcs *phylink_select_pcs(struct phylink *pl,
-+					      phy_interface_t interface)
++void sfp_upstream_retry_module(struct sfp_bus *bus)
 +{
-+	struct phylink_pcs *pcs;
++	ASSERT_RTNL();
 +
-+	if (pl->mac_ops->mac_select_pcs)
-+		return pl->mac_ops->mac_select_pcs(pl->config, interface);
-+
-+	if (!test_bit(interface, pl->config->pcs_interfaces))
-+		return NULL;
-+
-+	list_for_each_entry(pcs, &pl->pcs_list, list) {
-+		if (!phylink_validate_pcs_interface(pcs, interface))
-+			return pcs;
-+	}
-+
-+	return ERR_PTR(-ENODEV);
++	if (bus->registered && bus->socket_ops->retry_module)
++		bus->socket_ops->retry_module(bus->sfp);
 +}
++EXPORT_SYMBOL_GPL(sfp_upstream_retry_module);
 +
- static int phylink_validate_mac_and_pcs(struct phylink *pl,
- 					unsigned long *supported,
- 					struct phylink_link_state *state)
+ static void sfp_upstream_clear(struct sfp_bus *bus)
  {
--	struct phylink_pcs *pcs = NULL;
- 	unsigned long capabilities;
-+	struct phylink_pcs *pcs;
- 	int ret;
- 
--	/* Get the PCS for this interface mode */
--	if (pl->mac_ops->mac_select_pcs) {
--		pcs = pl->mac_ops->mac_select_pcs(pl->config, state->interface);
--		if (IS_ERR(pcs))
--			return PTR_ERR(pcs);
--	}
-+	pcs = phylink_select_pcs(pl, state->interface);
-+	if (IS_ERR(pcs))
-+		return PTR_ERR(pcs);
- 
- 	if (pcs) {
- 		/* The PCS, if present, must be setup before phylink_create()
-@@ -553,13 +597,10 @@ static int phylink_validate_mac_and_pcs(struct phylink *pl,
- 			return -EINVAL;
- 		}
- 
--		/* Ensure that this PCS supports the interface which the MAC
--		 * returned it for. It is an error for the MAC to return a PCS
--		 * that does not support the interface mode.
--		 */
--		if (!phy_interface_empty(pcs->supported_interfaces) &&
--		    !test_bit(state->interface, pcs->supported_interfaces)) {
--			phylink_err(pl, "MAC returned PCS which does not support %s\n",
-+		/* Recheck PCS to handle legacy way for .mac_select_pcs */
-+		ret = phylink_validate_pcs_interface(pcs, state->interface);
-+		if (ret) {
-+			phylink_err(pl, "selected PCS does not support %s\n",
- 				    phy_modes(state->interface));
- 			return -EINVAL;
- 		}
-@@ -966,18 +1007,13 @@ static void phylink_pcs_enable_eee(struct phylink_pcs *pcs)
- 		pcs->ops->pcs_enable_eee(pcs);
+ 	bus->upstream_ops = NULL;
+diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
+index 915156743701..e5ddd62318bf 100644
+--- a/drivers/net/phy/sfp.c
++++ b/drivers/net/phy/sfp.c
+@@ -43,6 +43,7 @@ enum {
+ 	SFP_E_DEV_DETACH,
+ 	SFP_E_DEV_DOWN,
+ 	SFP_E_DEV_UP,
++	SFP_E_UPSTREAM_RETRY,
+ 	SFP_E_TX_FAULT,
+ 	SFP_E_TX_CLEAR,
+ 	SFP_E_LOS_HIGH,
+@@ -111,6 +112,7 @@ static const char * const event_strings[] = {
+ 	[SFP_E_DEV_DETACH] = "dev_detach",
+ 	[SFP_E_DEV_DOWN] = "dev_down",
+ 	[SFP_E_DEV_UP] = "dev_up",
++	[SFP_E_UPSTREAM_RETRY] = "upstream_retry",
+ 	[SFP_E_TX_FAULT] = "tx_fault",
+ 	[SFP_E_TX_CLEAR] = "tx_clear",
+ 	[SFP_E_LOS_HIGH] = "los_high",
+@@ -2823,6 +2825,10 @@ static void sfp_sm_module(struct sfp *sfp, unsigned int event)
+ 		sfp_sm_mod_next(sfp, SFP_MOD_WAITDEV, 0);
+ 		fallthrough;
+ 	case SFP_MOD_WAITDEV:
++		if (event != SFP_E_TIMEOUT && event != SFP_E_DEV_ATTACH &&
++		    event != SFP_E_UPSTREAM_RETRY)
++			break;
++
+ 		/* Ensure that the device is attached before proceeding */
+ 		if (sfp->sm_dev_state < SFP_DEV_DOWN)
+ 			break;
+@@ -2830,6 +2836,8 @@ static void sfp_sm_module(struct sfp *sfp, unsigned int event)
+ 		/* Report the module insertion to the upstream device */
+ 		err = sfp_module_insert(sfp->sfp_bus, &sfp->id,
+ 					sfp->quirk);
++		if (err == -EAGAIN)
++			break;
+ 		if (err < 0) {
+ 			sfp_sm_mod_next(sfp, SFP_MOD_ERROR, 0);
+ 			break;
+@@ -3091,6 +3099,14 @@ static void sfp_stop(struct sfp *sfp)
+ 	sfp_sm_event(sfp, SFP_E_DEV_DOWN);
  }
  
--/* Query inband for a specific interface mode, asking the MAC for the
-- * PCS which will be used to handle the interface mode.
-- */
-+/* Query the in-band capabilities of the PCS for this interface mode. */
- static unsigned int phylink_inband_caps(struct phylink *pl,
- 					 phy_interface_t interface)
++static void sfp_retry_module(struct sfp *sfp)
++{
++	mutex_lock(&sfp->sm_mutex);
++	if (sfp->sm_mod_state == SFP_MOD_WAITDEV)
++		__sfp_sm_event(sfp, SFP_E_UPSTREAM_RETRY);
++	mutex_unlock(&sfp->sm_mutex);
++}
++
+ static void sfp_set_signal_rate(struct sfp *sfp, unsigned int rate_kbd)
  {
- 	struct phylink_pcs *pcs;
- 
--	if (!pl->mac_ops->mac_select_pcs)
--		return 0;
--
--	pcs = pl->mac_ops->mac_select_pcs(pl->config, interface);
-+	pcs = phylink_select_pcs(pl, interface);
- 	if (IS_ERR_OR_NULL(pcs))
- 		return 0;
- 
-@@ -1250,6 +1286,12 @@ static void phylink_pcs_neg_mode(struct phylink *pl, struct phylink_pcs *pcs,
- 	pl->act_link_an_mode = mode;
+ 	unsigned int set;
+@@ -3189,6 +3205,7 @@ static const struct sfp_socket_ops sfp_module_ops = {
+ 	.detach = sfp_detach,
+ 	.start = sfp_start,
+ 	.stop = sfp_stop,
++	.retry_module = sfp_retry_module,
+ 	.set_signal_rate = sfp_set_signal_rate,
+ 	.module_info = sfp_module_info,
+ 	.module_eeprom = sfp_module_eeprom,
+diff --git a/drivers/net/phy/sfp.h b/drivers/net/phy/sfp.h
+index 19fe29d844a1..de0b89f6fbca 100644
+--- a/drivers/net/phy/sfp.h
++++ b/drivers/net/phy/sfp.h
+@@ -20,6 +20,7 @@ struct sfp_socket_ops {
+ 	void (*detach)(struct sfp *sfp);
+ 	void (*start)(struct sfp *sfp);
+ 	void (*stop)(struct sfp *sfp);
++	void (*retry_module)(struct sfp *sfp);
+ 	void (*set_signal_rate)(struct sfp *sfp, unsigned int rate_kbd);
+ 	int (*module_info)(struct sfp *sfp, struct ethtool_modinfo *modinfo);
+ 	int (*module_eeprom)(struct sfp *sfp, struct ethtool_eeprom *ee,
+diff --git a/include/linux/sfp.h b/include/linux/sfp.h
+index 5c71945a5e4d..7fd4ebf1c74f 100644
+--- a/include/linux/sfp.h
++++ b/include/linux/sfp.h
+@@ -550,8 +550,9 @@ struct sfp_module_caps {
+  * @detach: called when the sfp socket driver is unbound from the upstream
+  *   (mandatory).
+  * @module_insert: called after a module has been detected to determine
+- *   whether the module is supported for the upstream device.
+- * @module_remove: called after the module has been removed.
++ *   whether the module is supported for the upstream device. Return
++ *   -EAGAIN to defer insertion until sfp_upstream_retry_module() is called.
++ * @module_remove: called after a successfully inserted module is removed.
+  * @module_start: called after the PHY probe step
+  * @module_stop: called before the PHY is removed
+  * @link_down: called when the link is non-operational for whatever
+@@ -588,6 +589,7 @@ int sfp_get_module_eeprom_by_page(struct sfp_bus *bus,
+ 				  struct netlink_ext_ack *extack);
+ void sfp_upstream_start(struct sfp_bus *bus);
+ void sfp_upstream_stop(struct sfp_bus *bus);
++void sfp_upstream_retry_module(struct sfp_bus *bus);
+ void sfp_upstream_set_signal_rate(struct sfp_bus *bus, unsigned int rate_kbd);
+ void sfp_bus_put(struct sfp_bus *bus);
+ struct sfp_bus *sfp_bus_find_fwnode(const struct fwnode_handle *fwnode);
+@@ -635,6 +637,10 @@ static inline void sfp_upstream_stop(struct sfp_bus *bus)
+ {
  }
  
-+static void phylink_pcs_rcu_wait(struct phylink *pl)
++static inline void sfp_upstream_retry_module(struct sfp_bus *bus)
 +{
-+	cond_synchronize_rcu(pl->pcs_rcu_state);
-+	pl->pcs_rcu_state = get_completed_synchronize_rcu();
 +}
 +
- static void phylink_pcs_clear_phylink(struct phylink *pl,
- 				      struct phylink_pcs *pcs)
+ static inline void sfp_upstream_set_signal_rate(struct sfp_bus *bus,
+ 						unsigned int rate_kbd)
  {
-@@ -1260,7 +1302,7 @@ static void phylink_pcs_clear_phylink(struct phylink *pl,
- static void phylink_major_config(struct phylink *pl, bool restart,
- 				  const struct phylink_link_state *state)
- {
--	struct phylink_pcs *pcs = NULL;
-+	struct phylink_pcs *pcs;
- 	bool pcs_changed = false;
- 	unsigned int rate_kbd;
- 	int err;
-@@ -1271,20 +1313,16 @@ static void phylink_major_config(struct phylink *pl, bool restart,
- 
- 	pl->major_config_failed = false;
- 
--	if (pl->mac_ops->mac_select_pcs) {
--		pcs = pl->mac_ops->mac_select_pcs(pl->config, state->interface);
--		if (IS_ERR(pcs)) {
--			phylink_err(pl,
--				    "mac_select_pcs unexpectedly failed: %pe\n",
--				    pcs);
--
--			pl->major_config_failed = true;
--			return;
--		}
--
--		pcs_changed = pl->pcs != pcs;
-+	pcs = phylink_select_pcs(pl, state->interface);
-+	if (IS_ERR(pcs)) {
-+		phylink_err(pl, "failed to select PCS for %s: %pe\n",
-+			    phy_modes(state->interface), pcs);
-+		pl->major_config_failed = true;
-+		return;
- 	}
- 
-+	pcs_changed = pl->pcs != pcs;
-+
- 	phylink_pcs_neg_mode(pl, pcs, state->interface, state->advertising);
- 
- 	phylink_dbg(pl, "major config, active %s/%s/%s\n",
-@@ -1311,13 +1349,15 @@ static void phylink_major_config(struct phylink *pl, bool restart,
- 	if (pcs_changed) {
- 		phylink_pcs_disable(pl->pcs);
- 
--		if (pl->pcs)
--			phylink_pcs_clear_phylink(pl, pl->pcs);
-+		if (pl->mac_ops->mac_select_pcs) {
-+			if (pl->pcs)
-+				phylink_pcs_clear_phylink(pl, pl->pcs);
- 
--		if (pcs)
--			rcu_assign_pointer(pcs->phylink, pl);
-+			if (pcs)
-+				rcu_assign_pointer(pcs->phylink, pl);
-+		}
- 
--		pl->pcs = pcs;
-+		WRITE_ONCE(pl->pcs, pcs);
- 	}
- 
- 	if (pl->pcs)
-@@ -1932,6 +1972,58 @@ int phylink_set_fixed_link(struct phylink *pl,
- }
- EXPORT_SYMBOL_GPL(phylink_set_fixed_link);
- 
-+static bool phylink_add_pcs(struct phylink *pl, struct phylink_pcs *pcs)
-+{
-+	struct phylink *owner;
-+	bool added = false;
-+
-+	if (!pcs)
-+		return false;
-+
-+	mutex_lock(&phylink_pcs_ownership_mutex);
-+	owner = rcu_access_pointer(pcs->phylink);
-+	if (owner == pl)
-+		goto out;
-+
-+	if (WARN(owner, "%s: PCS already attached to a phylink instance\n",
-+		 __func__))
-+		goto out;
-+
-+	list_add_tail(&pcs->list, &pl->pcs_list);
-+	rcu_assign_pointer(pcs->phylink, pl);
-+	added = true;
-+
-+out:
-+	mutex_unlock(&phylink_pcs_ownership_mutex);
-+	return added;
-+}
-+
-+static int phylink_fill_available_pcs(struct phylink *pl,
-+				      struct phylink_config *config)
-+{
-+	struct phylink_pcs **pcss;
-+	int i, ret;
-+
-+	if (!config->num_possible_pcs)
-+		return 0;
-+
-+	pcss = kzalloc_objs(*pcss, config->num_possible_pcs);
-+	if (!pcss)
-+		return -ENOMEM;
-+
-+	ret = config->fill_available_pcs(config, pcss, config->num_possible_pcs);
-+	if (ret < 0)
-+		goto out;
-+
-+	for (i = 0; i < config->num_possible_pcs; i++)
-+		phylink_add_pcs(pl, pcss[i]);
-+
-+out:
-+	kfree(pcss);
-+
-+	return ret;
-+}
-+
- /**
-  * phylink_update_pause_state() - Update the phylink pause frame configuration
-  * @pl: a pointer to a &struct phylink instance
-@@ -2052,6 +2144,65 @@ void phylink_update_mac_pause_capabilities(struct phylink *pl, unsigned long mac
- }
- EXPORT_SYMBOL_GPL(phylink_update_mac_pause_capabilities);
- 
-+static void phylink_parse_supported_interfaces(struct phylink *pl)
-+{
-+	struct phylink_pcs *pcs;
-+
-+	/*
-+	 * A mode supported by the MAC may still require a PCS. Start with
-+	 * the modes that can operate without a dedicated PCS.
-+	 */
-+	bitmap_andnot(pl->supported_interfaces, pl->config->supported_interfaces,
-+		      pl->config->pcs_interfaces, PHY_INTERFACE_MODE_MAX);
-+
-+	/*
-+	 * Only add PCS-supported modes that phylink will select a PCS for.
-+	 * Otherwise, phylink may accept a PCS-only mode and configure it without
-+	 * a PCS.
-+	 */
-+	list_for_each_entry(pcs, &pl->pcs_list, list) {
-+		DECLARE_PHY_INTERFACE_MASK(pcs_interfaces);
-+
-+		phy_interface_copy(pcs_interfaces, pl->config->pcs_interfaces);
-+
-+		if (!phy_interface_empty(pcs->supported_interfaces))
-+			phy_interface_and(pcs_interfaces, pcs_interfaces,
-+					  pcs->supported_interfaces);
-+
-+		phy_interface_or(pl->supported_interfaces,
-+				 pl->supported_interfaces,
-+				 pcs_interfaces);
-+	}
-+}
-+
-+static void phylink_detach_pcss(struct phylink *pl)
-+{
-+	struct phylink_pcs *pcs, *tmp;
-+
-+	mutex_lock(&pl->state_mutex);
-+
-+	mutex_lock(&phylink_pcs_ownership_mutex);
-+	/* Remove every PCS from phylink PCS list */
-+	list_for_each_entry_safe(pcs, tmp, &pl->pcs_list, list) {
-+		phylink_pcs_clear_phylink(pl, pl->pcs);
-+		list_del(&pcs->list);
-+	}
-+
-+	if (pl->pcs) {
-+		phylink_pcs_clear_phylink(pl, pl->pcs);
-+		WRITE_ONCE(pl->pcs, NULL);
-+	}
-+	mutex_unlock(&phylink_pcs_ownership_mutex);
-+
-+	/*
-+	 * Wait for readers that may have obtained this phylink throug
-+	 * a PCS while phylink_major_config() was clearing the association.
-+	 */
-+	phylink_pcs_rcu_wait(pl);
-+
-+	mutex_unlock(&pl->state_mutex);
-+}
-+
- /**
-  * phylink_create() - create a phylink instance
-  * @config: a pointer to the target &struct phylink_config
-@@ -2073,9 +2224,25 @@ struct phylink *phylink_create(struct phylink_config *config,
- 			       phy_interface_t iface,
- 			       const struct phylink_mac_ops *mac_ops)
- {
-+	bool has_pcs_interfaces = !phy_interface_empty(config->pcs_interfaces);
-+	bool has_pcs_callback = config->fill_available_pcs;
-+	bool has_pcs_count = config->num_possible_pcs > 0;
- 	struct phylink *pl;
- 	int ret;
- 
-+	if (has_pcs_interfaces != has_pcs_callback ||
-+	    has_pcs_interfaces != has_pcs_count) {
-+		dev_err(config->dev,
-+			"phylink: error: pcs_interfaces, num_possible_pcs and fill_available_pcs must be set together\n");
-+		return ERR_PTR(-EINVAL);
-+	}
-+
-+	if (mac_ops->mac_select_pcs && has_pcs_interfaces) {
-+		dev_err(config->dev,
-+			"phylink: error: either .mac_select_pcs or phylink_config  pcs_interfaces must be used\n");
-+		return ERR_PTR(-EINVAL);
-+	}
-+
- 	/* Validate the supplied configuration */
- 	if (phy_interface_empty(config->supported_interfaces)) {
- 		dev_err(config->dev,
-@@ -2091,6 +2258,7 @@ struct phylink *phylink_create(struct phylink_config *config,
- 	mutex_init(&pl->phydev_mutex);
- 	mutex_init(&pl->state_mutex);
- 	INIT_WORK(&pl->resolve, phylink_resolve);
-+	INIT_LIST_HEAD(&pl->pcs_list);
- 
- 	pl->config = config;
- 	if (config->type == PHYLINK_NETDEV) {
-@@ -2128,8 +2296,12 @@ struct phylink *phylink_create(struct phylink_config *config,
- 	__set_bit(PHYLINK_DISABLE_STOPPED, &pl->phylink_disable_state);
- 	timer_setup(&pl->link_poll, phylink_fixed_poll, 0);
- 
--	phy_interface_copy(pl->supported_interfaces,
--			   pl->config->supported_interfaces);
-+	/* Fill the PCS list with available PCS from phylink config */
-+	ret = phylink_fill_available_pcs(pl, config);
-+	if (ret < 0)
-+		goto free_pl;
-+
-+	phylink_parse_supported_interfaces(pl);
- 
- 	linkmode_fill(pl->supported);
- 	linkmode_copy(pl->link_config.advertising, pl->supported);
-@@ -2137,7 +2309,7 @@ struct phylink *phylink_create(struct phylink_config *config,
- 
- 	ret = phylink_parse_mode(pl, fwnode);
- 	if (ret < 0)
--		goto free_pl;
-+		goto unlink_pcs_list;
- 
- 	if (pl->cfg_link_an_mode == MLO_AN_FIXED) {
- 		ret = phylink_parse_fixedlink(pl, fwnode);
-@@ -2156,6 +2328,8 @@ struct phylink *phylink_create(struct phylink_config *config,
- release_link_gpio:
- 	if (pl->link_gpio)
- 		gpiod_put(pl->link_gpio);
-+unlink_pcs_list:
-+	phylink_detach_pcss(pl);
- free_pl:
- 	kfree(pl);
- 	return ERR_PTR(ret);
-@@ -2178,16 +2352,9 @@ void phylink_destroy(struct phylink *pl)
- 	if (pl->link_gpio)
- 		gpiod_put(pl->link_gpio);
- 
--	if (pl->pcs)
--		phylink_pcs_clear_phylink(pl, pl->pcs);
--
--	/*
--	 * UWait for readers that may have obtained this phylink throug
--	 *  a PCS while phylink_major_config() was clearing the association.
--	 */
--	cond_synchronize_rcu(pl->pcs_rcu_state);
--
-+	phylink_detach_pcss(pl);
- 	cancel_work_sync(&pl->resolve);
-+
- 	kfree(pl);
- }
- EXPORT_SYMBOL_GPL(phylink_destroy);
-@@ -2656,7 +2823,7 @@ void phylink_pcs_change(struct phylink_pcs *pcs, bool up)
- 	rcu_read_lock();
- 
- 	pl = rcu_dereference(pcs->phylink);
--	if (pl)
-+	if (pl && READ_ONCE(pl->pcs) == pcs)
- 		phylink_link_changed(pl, up, "pcs");
- 
- 	rcu_read_unlock();
-diff --git a/include/linux/phylink.h b/include/linux/phylink.h
-index 27515d0bc57e..87bfd8775808 100644
---- a/include/linux/phylink.h
-+++ b/include/linux/phylink.h
-@@ -12,6 +12,7 @@ struct ethtool_cmd;
- struct fwnode_handle;
- struct net_device;
- struct phylink;
-+struct phylink_pcs;
- 
- enum {
- 	MLO_PAUSE_NONE,
-@@ -151,6 +152,8 @@ enum phylink_op_type {
-  *		     if MAC link is at %MLO_AN_FIXED mode.
-  * @supported_interfaces: bitmap describing which PHY_INTERFACE_MODE_xxx
-  *                        are supported by the MAC/PCS.
-+ * @pcs_interfaces: bitmap describing for which PHY_INTERFACE_MODE_xxx a
-+ *		    dedicated PCS is required.
-  * @lpi_interfaces: bitmap describing which PHY interface modes can support
-  *		    LPI signalling.
-  * @mac_capabilities: MAC pause/speed/duplex capabilities.
-@@ -160,6 +163,14 @@ enum phylink_op_type {
-  * @wol_phy_legacy: Use Wake-on-Lan with PHY even if phy_can_wakeup() is false
-  * @wol_phy_speed_ctrl: Use phy speed control on suspend/resume
-  * @wol_mac_support: Bitmask of MAC supported %WAKE_* options
-+ * @num_possible_pcs: num of possible phylink_pcs PCS
-+ * @fill_available_pcs: Callback to populate the zero-initialized array of
-+ *			@num_possible_pcs PCS instances in order of preference.
-+ *			Unavailable entries must be left as NULL.
-+ *			Returns a negative errno on failure or a non-negative
-+ *			value on success (not an entry count).
-+ *			Called in a sleepable context with no guarantee
-+ *			that RTNL is held.
-  */
- struct phylink_config {
- 	struct device *dev;
-@@ -172,6 +183,7 @@ struct phylink_config {
- 	void (*get_fixed_state)(struct phylink_config *config,
- 				struct phylink_link_state *state);
- 	DECLARE_PHY_INTERFACE_MASK(supported_interfaces);
-+	DECLARE_PHY_INTERFACE_MASK(pcs_interfaces);
- 	DECLARE_PHY_INTERFACE_MASK(lpi_interfaces);
- 	unsigned long mac_capabilities;
- 	unsigned long lpi_capabilities;
-@@ -182,6 +194,11 @@ struct phylink_config {
- 	bool wol_phy_legacy;
- 	bool wol_phy_speed_ctrl;
- 	u32 wol_mac_support;
-+
-+	unsigned int num_possible_pcs;
-+	int (*fill_available_pcs)(struct phylink_config *config,
-+				  struct phylink_pcs **available_pcs,
-+				  unsigned int num_possible_pcs);
- };
- 
- void phylink_limit_mac_speed(struct phylink_config *config, u32 max_speed);
-@@ -497,6 +514,9 @@ struct phylink_pcs {
- 	struct phylink __rcu *phylink;
- 	bool poll;
- 	bool rxc_always_on;
-+
-+	/* private: */
-+	struct list_head list;
- };
- 
- /**
 -- 
 2.55.0
 
