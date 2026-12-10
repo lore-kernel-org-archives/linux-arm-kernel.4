@@ -2,74 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43D3606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 08:43:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A321B606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 08:44:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f7Bz0FAp;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xJsYFoEM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EI7xiE+f;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bz2voEPY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/byawfY533mxcYLKIzwU2BH0+e5OIUEIB/91+GOs86A=; b=f7Bz0FApLR8Fv9lshUcvVP73ko
-	dqnjiO5raya/obwsboP8auTFNvXRQAmeOyqa9Gy4vDOayMr7m4KQII2e1bgGC9rZJ8vCDTrwTacBK
-	2IvzhxvooEBNjZKQZoNK3/2zspyk8X4+yR4tcXjaaXIEDer0Q4gP4rtpftPCgUzJE7B/fTsfmjgyw
-	Ue9m5mUV5s18a7868yqxdWJ0/YBhN/htQ1SAd6nnhEai5x5kS0voRsTS5LVu3cDrGdJLgs7RsRYSH
-	igJXRAunLX8Clztxp89iVCCurkg5Jz/WKIlZwvYA2ohMqEaSjNOVfS3wrpzmfdKH3ruGkKPXMxC3t
-	uyyGpRHA==;
+	bh=D/MghqE4ip9lzidjESz7daXmDDRveGfQ1rSZVVb/dD4=; b=EI7xiE+fPH/d3xgk5ZNfORiEej
+	BbD1XUx3JWuCz3HeJ9RfYKeiqJLG59spHaEc78yL6NkA6QwTuwPXqXTPR9epklZgIqAqgI8MCXmuB
+	p5280ROEzOczbsbGmheaBxNKTIPnrEPtbpc+imsdaiwx0WSrIfBvwfSwI67E+4ix88tZcMLu60dB0
+	wGNgfH0KRWxjaPZpZYpgEHpEL1itrvB2BuO2q+egEKk8LMqr0bOvtcJ/pGyQ0S+CxX3oGGXWWSC2f
+	cRUVe8jbyvHLh4U56aXQrcQX+FnyO6Lyw1nvPhl7otGiag8LvvAMhKNv8GpPNpILFK8Gr2ueRx8Wg
+	yzOIFZpQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZk3-0000000ECfi-2fOX;
-	Thu, 10 Dec 2026 08:43:07 +0000
-Received: from out-179.mta1.migadu.com ([2001:41d0:203:375::b3] helo=mta1.migadu.com)
+	id 1xbZlH-0000000ED5l-1SgJ;
+	Thu, 10 Dec 2026 08:44:23 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZk0-0000000ECfO-22c6
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 08:43:05 +0000
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=3nmCa7RrZvNhNYKgwjfNkW346XNGccag4pkjHYjk1yw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796892182; v=1; x=1797496982;
- b=xJsYFoEM+cSO/xOI23qVvSk9zVi6ymcsfYlcaW/fRtUh3R4A2ttQ0mgdZCMulaza5uBn+oSA
- VSTRr3Lz74+p5nyXopHRif6qzjbKykn07XweVTKz16avRzzD+l63pQ1BShw2n+clwNX0WT/rGl2
- 2sIxPtSdK69fWIi1ir0jRSyc=
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by mta12.migadu.com with ESMTPS id d031b0cff546c7fa;
-	Thu, 10 Dec 2026 08:43:01 +0000
-X-Mizu-Trace-ID: d031b0cff546c7fa
-X-Migadu-Flow: FLOW_OUT
-From: Atish Patra <atish.patra@linux.dev>
-Date: Thu, 10 Dec 2026 00:42:59 -0800
-Subject: [PATCH] KVM: arm64: Skip deferred TLB invalidation for empty
- unmaps
+	id 1xbZlF-0000000ED4i-41Py;
+	Thu, 10 Dec 2026 08:44:22 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id B360143DCE;
+	Thu, 10 Dec 2026 08:44:21 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796892261;
+	b=OvWTcfs390n9r79DTv3ohw8KAJpEM9kEPLVwq3JsUZD9P8ND1jhIZO7M98Ei68K3fJJE
+	 cBLorQ/HXgz7ec25BD1amuMO8tGB7Bej/QU42vawjC0M0TSF/J59VhM7TkSBufA4k2JBM
+	 eNQdYg67E66BYVbgF6a3a/Nd46sH8RlUCg4Jk4vtORr5pUeZ+QDfUH1A9e4NohE6UNZUF
+	 +yTTyCG2EBiyL71FzzzMxPofPtDKrciTLJ9ZxntO2Jcc9blFjcqXzr5g2KlHC4yzXYVC1
+	 9ZJ1NcbCb3PMLh/yYdW3JS721ftuo6a0Wu9GfHm1v36o+fVfkbPz0D1hsDTcGxCgmFw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796892261;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=D/MghqE4ip9lzidjESz7daXmDDRveGfQ1rSZVVb/dD4=;
+	b=WaMX8QKu4tCWys7HMukKZS0Sm+aNkiEpwEsZvlmseroxEb/hAQZ+aoMquZiXtmSfDcm5
+	 /xfyI+RnODYdWS5AGcZLHFlJPlMh99Y5V7KzwGiyB/wHRQjW4q+M+1oBzl1s6zvu819G5
+	 HqvYSHZA2sav0bbkbjUmlpb/Be1rxXPfhld3HNhZ2bJJ3Qp+OyuxbmuB/Y+TnwSmka+Dr
+	 nZx0jB4CWnmgOnYmvQg/aM3W0IFrwzTdbNMTvcY8zJGAOJvyyGQJfaUGHJK+iglq0UTlw
+	 gk73CYNxPBJU9RYiRQzAbT7pPhgt9OEP5PvmC/yTktp3PUZwIQSLU4QyWP8Ob8Oxe/Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D50661F00936;
+	Thu, 10 Dec 2026 08:44:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796892261;
+	bh=D/MghqE4ip9lzidjESz7daXmDDRveGfQ1rSZVVb/dD4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Bz2voEPY+pUR0ZFncQ428T88yiWlMwWF3nG5mgPPfFUPHfvIqibb8oTpusRBDnJxm
+	 8P2SFQl3+0jo7Kc7VzzO37ooxtaac4qjPECph3o+EsBfLn55JLFUxPAU0uI1st6zJk
+	 C65ZLGO9nqfXVhr+gfOPTQJdmMg/4dIHfIy/mF7p1e5YmpgX6Z6BLJCIL6Wi9QJOow
+	 ndbAc5bGsNZo3hxjewZhOk+poE31pT7+EbKYJ8KPcqiTcG9xPKNcLbmVjdKAc2PSYC
+	 1MYykVc/GqsEK4160eyvIzWTWDAwhvxG+DUQtSFkRH8Ib5zGjnImRd5zyWMb89bkhb
+	 wXDBoCgVdtoXg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2E94451EB7;
+	Thu, 10 Dec 2026 08:44:20 +0000 (UTC)
+From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
+Subject: [PATCH wireless-next 0/5] wifi: mt76: mt792x: stop deferred work
+ before a USB device is freed
+Date: Thu, 10 Dec 2026 03:44:19 -0500
+Message-Id: <20261210-b4-disp-8f62f040-v1-0-787a36f1a1dc@proton.me>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-kvm-arm64-s2-empty-unmap-tlbi-v1-1-5bc8ec92fd4e@meta.com>
-X-B4-Tracking: v=1; b=H4sIABJmGmsC/x3MwQ6CMAwA0F8hPdukFFnQXzEc5izQ6OayAcEQ/
- t2F47u8HbIklQz3aockq2b9hoL6UoGbbBgF9VUMTGxqphu+V482eXPFzCg+zj9cgrcR589T0XR
- Mg3NE3LRQjphk0O38H/1x/AGHowIubwAAAA==
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
- Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
- Steffen Eiden <seiden@linux.ibm.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Zenghui Yu <yuzenghui@huawei.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, 
- Raghavendra Rao Ananta <rananta@google.com>, 
- Shaoqin Huang <shahuang@redhat.com>, Atish Patra <atish.patra@linux.dev>
-Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
- Atish Patra <atishp@meta.com>
-X-Mailer: b4 0.13.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_004304_710457_5AA6D9C3 
-X-CRM114-Status: GOOD (  16.61  )
-X-Spam-Score: -2.1 (--)
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMzQrCMBAGX6Xs2YUkpPXnVaSHNvmiKxJLtmqh9
+ N2NehyGmZUURaB0alYqeInKI1ewu4bCdcgXsMTK5IzrrLOGR89RdOJD6lwy3vA+2nD0rRk8Wqr
+ ZVJBk+S3P9JaCO1Q5Y5mp/2t9jjeE+bulbfsAHYxiy4MAAAA=
+X-Change-ID: 20261210-b4-disp-8f62f040-7d1c9450a4e5
+To: Ryder Lee <ryder.lee@mediatek.com>, Felix Fietkau <nbd@nbd.name>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: Hao Zhang <hao.zhang@mediatek.com>, 
+ Shayne Chen <shayne.chen@mediatek.com>, Rong Yan <rong.yan@mediatek.com>, 
+ linux-arm-kernel@lists.infradead.org, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Sean Wang <sean.wang@mediatek.com>, linux-mediatek@lists.infradead.org, 
+ Matthias Brugger <matthias.bgg@gmail.com>, Leon Yen <leon.yen@mediatek.com>, 
+ linux-kernel@vger.kernel.org, Nelson Yu <nelson.yu@mediatek.com>, 
+ Mingyen Hsieh <mingyen.hsieh@mediatek.com>, linux-wireless@vger.kernel.org, 
+ Deren Wu <deren.wu@mediatek.com>, 
+ Devin Wittmayer <lucid_duck@justthetip.ca>, 
+ Quan Zhou <quan.zhou@mediatek.com>, Viktor Pashaiev <w.paszajew@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796892259; l=6734;
+ i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
+ bh=g7LyrELHTLXqB0l+ShswlDIReoa3l08ztdfgKwumitA=;
+ b=z6kYo8kbPyfBdek6BslJoSsZd1p+Wtmt6GPsB4t41r3QCuCpcyDOK7xCWLAMf288udwTj86cT
+ +XMsk7ySvtUAxusRWpS1S+vSVzqw0F0aoY++vgfNnoMYEGbYJEJp05+
+X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
+ pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
+X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
+ auth_id=893
+X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,117 +118,146 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: hexlabsecurity@proton.me
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Atish Patra <atishp@meta.com>
+mt792xu_disconnect() can free the device while work that the driver
+queued is still pending. This happens when an MT7921U adapter is
+unbound or unplugged while its fw is hung or is sending events. The
+result is a UAF, most often in the timer or workqueue code. I have no
+report of this from hardware: all of it was seen on a software model of
+the adapter (below).
 
-Since commit 7657ea920c54 ("KVM: arm64: Use TLBI range-based instructions
-for unmap"), kvm_pgtable_stage2_unmap() on CPUs with FEAT_TLBIRANGE and
-stage-2 FWB defers the invalidation to one range TLBI after the walk.
-But it gets issued even if the walk did not find a valid PTE.
-Before that commit and CPUs without the above features doesn't issue
-a TLBI if PTE is not cleared.
+1/5 to 4/5 each stop work that is still pending at the free; 5/5 is
+not a UAF fix:
 
-This is costly in the usecase where guest memory was never touched and
-has no stage-2 mapping. As unmapping still pays a broadcast TLBI and DSB.
-For example, a VMM that discards ballooned pages hits this for every page
-the guest has not used.
+  1/5  the chip reset work, and mac_work, which a chip reset starts
+       again
+  2/5  the coredump work
+  3/5  scan_work and the remain-on-channel (ROC) timer, both armed by
+       MCU events (mt7921u only)
+  4/5  the USB reset work, which a failed control request queues again
+       after it was cancelled
+  5/5  the 1 to 2 s wait that an unplug spends on a device that is gone
 
-Only issue the range TLBI if the walk found a valid PTE.
+On removal, mt7921e and mt7921s already stop the work that 1/5 to 3/5
+stop. 4/5 and 5/5 have no PCIe or SDIO counterpart. 3/5 uses
+mcu_events_stopped, the event gate from commit c5e22045ee33. That
+commit is in wireless-next only, so the series is based on
+wireless-next.
 
-Here are some test results On NVIDIA Grace with this patch on
-top of 7.4-rc5+(kvmarm/next). The VMs are configured with a 6GB initial
-inflated virtio-balloon and init_on_alloc was set to zero.
+Order: 2/5 needs 1/5. The coredump work ends by calling mt792x_reset(),
+which queues reset_work, and 1/5 disables that work. 5/5 has no Fixes
+tag and has to come after 2/5: on unplug, the wait that it skips hides
+the UAF that 2/5 fixes (note under 5/5).
 
-                 kvmarm/next   patched
-  wall time       494/517 ms    345 ms
-  VMM CPU time   1.26/1.28 s    0.76 s
-  range TLBIs          98304        68
+The model is a user-space MT7921U on raw_gadget and dummy_hcd, in a VM
+with KASAN. Both modules carry small test changes. The tests use the
+raw_gadget change: it makes raw_gadget drop an unanswered SETUP when the
+next one arrives, so a request that the model ignores times out on
+every try.
 
-Fixes: 7657ea920c54 ("KVM: arm64: Use TLBI range-based instructions for unmap")
-Signed-off-by: Atish Patra <atishp@meta.com>
+The model answers enough for mt7921u to load its fw, to register and
+to run a chip reset. In a test it stops answering, or it sends events
+that the driver did not ask for, one every 20 ms. Then the driver is
+unbound or the device is unplugged. kprobes on the work functions check
+that each test reached its work. The model and the test scripts are
+available on request.
+
+  test  the model, then the teardown        wireless-next 59b2054f5e1d
+   1    no answer to MCU commands; unbind   UAF, mac_work
+   2    the same, ifdown; unbind 8 s later  UAF, mac_work
+   3    coredump events; unplug             no splat
+   4    coredump events; unbind             UAF, coredump work
+   5    scan done events; unplug            no splat
+   6    scan done events; unbind            UAF, scan_work
+   7    ROC grants; unplug                  UAF, roc_work
+   8    ROC grants; unbind                  UAF, roc_work
+   9    fw assert; unbind                   UAF, coredump work
+  10    fw assert; unplug                   no splat
+  11    WiFi CPU stopped; unbind            no splat
+  12    UHW requests not answered; unbind   UAF, USB reset work (*)
+
+  (*) only with a 3 s delay added to the work (note under 4/5)
+
+Each row is one run on each kernel: wireless-next, 1/5 to 4/5, and all
+five patches (not test 12). Tests 4, 6, 8 and 9 were also repeated
+without the series and with 1/5 to 4/5 (12, 8, 8 and 12 runs each) for
+the page pool counts below. KASAN reports only once per boot and the
+repeats share a boot, so they count pages and warnings only. In 9 and 10
+(fw assert) the model sends coredump events. It stops answering MCU
+commands and the normal register read and write requests. It still
+answers the UHW requests that the WFSYS reset sends (mt792xu_uhw_rr(),
+mt792xu_uhw_wr()). In 11 it sends no events and stops answering MCU
+commands and every vendor request, UHW requests too.
+
+No test gives a KASAN report with 1/5 to 4/5 (tests 1 to 12) or with all
+five patches (tests 1 to 11). The only splat still seen is the "rx urb
+mismatch" WARNING counted below; test 9 printed it with all five
+patches. In the unplug tests (3, 5, 7 and 10), the WFSYS reset in
+mt792xu_cleanup() starts with the wait that 5/5 skips. The reset returns
+about 0.06 s after the "USB disconnect" line with all five patches, and
+2.03 to 2.07 s after it with 1/5 to 4/5. Test 12 needs a test-only delay
+in the driver and was not run with all five patches.
+
+Without the series, the unbind tests that queue event skbs (4, 6 and 9)
+leak them. Their pages, from an rx page pool, stay in flight:
+page_pool_release_retry() reports 1 to 263 pages in 30 of 40 runs. By
+test: 12 of 12 for test 4, 6 of 8 for test 6, 12 of 12 for test 9, and 0
+of 8 for test 8, where no event is queued. With 1/5 to 4/5: 0 of 40. In
+the same runs, mt76u_complete_rx() prints its "rx urb mismatch" WARNING
+in 5 of the 40 with 1/5 to 4/5 (1 run of test 4, 4 runs of test 9) and
+in 5 of the 40 without (5 runs of test 9).
+
+One cost, from 1/5: in test 1 the unbind takes 6.1 s instead of 3.5 s
+(note under 1/5).
+
+Not changed by this series: on removal, mt7925u does not cancel
+scan_work (mt7925u_disconnect() cancels only nan_deferred_work).
+mt7925 has no event gate, so scan done events can arm scan_work until
+mt792xu_cleanup() on unbind, as in test 6. The mt7925 ROC timer is less
+exposed: a grant arms it only for a ROC that the driver requested. By
+inspection, not run.
+
+1/5, 2/5, 4/5 and 5/5 are in code that mt7925u shares. That code was
+built for mt7925u and not run: the model is an MT7921U.
+
+Earlier work: Viktor Pashaiev posted "wifi: mt76: harden mt792x USB
+disconnect and prevent abort_roc deadlock" on 27 Sep [1]. It also
+describes reset_work being queued again before the free, and guards
+against it with MT76_REMOVED checks; 1/5 disables the work. In the
+deadlock that it describes, mac_work holds dev->mt76.mutex while
+mt76_unregister_device() runs. 1/5 disables mac_work before that call,
+but I did not test the deadlock, and this series does not change
+mt7921_abort_roc(). Viktor's patch got no reply and is not applied.
+
+[1] https://lore.kernel.org/linux-wireless/20260927180415.1498019-1-w.paszajew@gmail.com/
+
 ---
- arch/arm64/kvm/hyp/pgtable.c | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+Bryam Vargas (5):
+      wifi: mt76: mt792x: disable reset_work and mac_work before USB unregister
+      wifi: mt76: mt792x: cancel the coredump work on USB disconnect
+      wifi: mt76: mt7921u: stop scan_work and the ROC timer before unregister
+      wifi: mt76: mt792x: disable the USB reset work before the device is freed
+      wifi: mt76: mt792x: do not wait for UDMA idle on a device that is gone
 
-diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
-index 3ae165789ba85..45bb3247312c4 100644
---- a/arch/arm64/kvm/hyp/pgtable.c
-+++ b/arch/arm64/kvm/hyp/pgtable.c
-@@ -914,11 +914,17 @@ static bool stage2_unmap_defer_tlb_flush(struct kvm_pgtable *pgt)
- 	return system_supports_tlb_range() && cpus_have_final_cap(ARM64_HAS_STAGE2_FWB);
- }
- 
-+struct stage2_unmap_data {
-+	struct kvm_pgtable	*pgt;
-+	bool			flush_required;
-+};
-+
- static void stage2_unmap_put_pte(const struct kvm_pgtable_visit_ctx *ctx,
- 				struct kvm_s2_mmu *mmu,
- 				struct kvm_pgtable_mm_ops *mm_ops)
- {
--	struct kvm_pgtable *pgt = ctx->arg;
-+	struct stage2_unmap_data *data = ctx->arg;
-+	struct kvm_pgtable *pgt = data->pgt;
- 
- 	/*
- 	 * Clear the existing PTE, and perform break-before-make if it was
-@@ -931,7 +937,9 @@ static void stage2_unmap_put_pte(const struct kvm_pgtable_visit_ctx *ctx,
- 		if (kvm_pte_table(ctx->old, ctx->level)) {
- 			kvm_call_hyp(__kvm_tlb_flush_vmid_ipa, mmu, ctx->addr,
- 				     TLBI_TTL_UNKNOWN);
--		} else if (!stage2_unmap_defer_tlb_flush(pgt)) {
-+		} else if (stage2_unmap_defer_tlb_flush(pgt)) {
-+			data->flush_required = true;
-+		} else {
- 			kvm_call_hyp(__kvm_tlb_flush_vmid_ipa, mmu, ctx->addr,
- 				     ctx->level);
- 		}
-@@ -1178,7 +1186,8 @@ int kvm_pgtable_stage2_annotate(struct kvm_pgtable *pgt, u64 addr, u64 size,
- static int stage2_unmap_walker(const struct kvm_pgtable_visit_ctx *ctx,
- 			       enum kvm_pgtable_walk_flags visit)
- {
--	struct kvm_pgtable *pgt = ctx->arg;
-+	struct stage2_unmap_data *data = ctx->arg;
-+	struct kvm_pgtable *pgt = data->pgt;
- 	struct kvm_s2_mmu *mmu = pgt->mmu;
- 	struct kvm_pgtable_mm_ops *mm_ops = ctx->mm_ops;
- 	kvm_pte_t *childp = NULL;
-@@ -1221,14 +1230,17 @@ static int stage2_unmap_walker(const struct kvm_pgtable_visit_ctx *ctx,
- int kvm_pgtable_stage2_unmap(struct kvm_pgtable *pgt, u64 addr, u64 size)
- {
- 	int ret;
-+	struct stage2_unmap_data data = {
-+		.pgt = pgt,
-+	};
- 	struct kvm_pgtable_walker walker = {
- 		.cb	= stage2_unmap_walker,
--		.arg	= pgt,
-+		.arg	= &data,
- 		.flags	= KVM_PGTABLE_WALK_LEAF | KVM_PGTABLE_WALK_TABLE_POST,
- 	};
- 
- 	ret = kvm_pgtable_walk(pgt, addr, size, &walker);
--	if (stage2_unmap_defer_tlb_flush(pgt))
-+	if (data.flush_required)
- 		/* Perform the deferred TLB invalidations */
- 		kvm_tlb_flush_vmid_range(pgt->mmu, addr, size);
- 
-
+ drivers/net/wireless/mediatek/mt76/mt7921/usb.c | 24 +++++++++++++++++-
+ drivers/net/wireless/mediatek/mt76/mt792x_usb.c | 33 +++++++++++++++++++------
+ 2 files changed, 49 insertions(+), 8 deletions(-)
 ---
-base-commit: 2d3be14a288207e28386fccef2d5eae2dde8e082
-change-id: 20261209-kvm-arm64-s2-empty-unmap-tlbi-6820fcc00235
+base-commit: 59b2054f5e1d7f845a07df1504977a05a0c34e8a
+change-id: 20261210-b4-disp-8f62f040-7d1c9450a4e5
 
 Best regards,
--- 
-Atish Patra <atishp@meta.com>
+--  
+Bryam Vargas <hexlabsecurity@proton.me>
+
 
 
