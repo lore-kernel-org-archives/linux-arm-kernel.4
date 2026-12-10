@@ -2,103 +2,151 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2E1C606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 19:18:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37635606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 19:21:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vPOhXtS9;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jc1zEqVc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t2ynhzJA;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nfIBr8YY;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eJyFYvj/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:To:From:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=uH9fMR+LtT3fgRWkeXlSs57yPtqoIx14mSespjzmvLE=; b=vPOhXtS9qjEibLnrHU66hSjif8
-	wEjj0fm11ehIAEovdAJCgAQ/7dRZIEYOYvfZXjLaYH6QAM1AUBmzn0HlGv1YvH6cuos/6tE3CeyVz
-	Yn7EnYTho3XHdVZh+uJl2tLQos96y2nzZdfSi0E8aDmBRhHOTAz1cI9usQ2LheQsIFerIuo94X3df
-	5M4RAqPNa2lHxAfaIM1WfOcuIMfZD2bZz5C69n0Mke17deYuhVk/oFBo+p1JBGAKC4Dg7UyxOXlTa
-	U9yGB35YcJ6cMphSygNBEYvgY0CFR1S3WIktKSKN0xzGGBgzt59/bXshGy2pZJ0jdZFACw2P/jXAl
-	ppuuHNWA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=++FD4xT21pau2Nimsy2wsb79TsH9fIyBq3pozSIXuCs=; b=t2ynhzJAUFU2Az
+	/4iraHI0Jbf5vFGw7trH/4eMkt1faxW8coQgjKI89uiAZHXGRZqs95jbZzc6Mls5RQdAWiJOs0j8r
+	L/LdmpdL2V0KnByDJ5MNztiXf3hkUules0UcV1R7dFPQgqj8KqFCKULvbsKJSjQcM9wbEWHSDVIyf
+	KigOnvUpLHyjti5JPduNeuoWCw1j73Ow8xshNB48XIFqpcTQCj8E4uMCAYdpSAxXPmg+ntPZXzd6k
+	i6C7eOPTcZ1iAaymR+CaHWMInhQaiVO8V/gSngEQ+CKjTXDpoIdcCARQBRr9eSBHe3rh17fEPCo9r
+	IV7BwzI6NT1o8zsC/nHQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbjeI-0000000GNsy-2m1M;
-	Thu, 10 Dec 2026 19:17:50 +0000
-Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
+	id 1xbjhL-0000000GOB0-0HCz;
+	Thu, 10 Dec 2026 19:20:59 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbjeF-0000000GNsS-2eMZ
+	id 1xbjhI-0000000GOAO-0MZr
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 19:17:49 +0000
-Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so1445365e9.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 11:17:46 -0800 (PST)
+	Thu, 10 Dec 2026 19:20:57 +0000
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAEvNrB1930574
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 19:20:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	++FD4xT21pau2Nimsy2wsb79TsH9fIyBq3pozSIXuCs=; b=nfIBr8YYqlhRwpRq
+	rzdNt2YHtlJCvXBj8FOxB/G65tPubs1YghFC3DqI+IL3addwulnGdgwUFIt8woTY
+	RnTIjoJ6E+/+Ri0GGY2NVxTRH9FXuUcvguq4Yo/x75TkLOPyNDcjlLqJlvSbu8SH
+	+SpnmsCCKPdQsNL5IFkGThIec5e0O/75SlaZQgdo0Uma93xgZCUMpJRNn9WiH4m6
+	dZV12JtDlcJZIZqI4xYSEcLeG1XXCeZ3kT5npndXrd8H/vqrT/f4CtIub8kXmJX/
+	qmc6CT7DxzCppcy6zy0ng/58lLZcJonnzjz3Xtq8gqisLjnxreoekLtG953CZF0W
+	BYj+Rw==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfxa39fd4-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 19:20:55 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-387504b29bfso165625eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 11:20:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796930265; x=1797535065; darn=lists.infradead.org;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uH9fMR+LtT3fgRWkeXlSs57yPtqoIx14mSespjzmvLE=;
-        b=jc1zEqVcpDSScjlZGPfLNfqUx9Zr9cm0AM+nPV7iq0qLx8wmv4kBrBoOHdJ95zsbu9
-         AVkkz64N5YeDbhNFo1G9+hzrJWzcpmdx3sOl7mNRHLn68TnxpV60xw6VIVBCkF0OPFXJ
-         Qma9y1lmgSZ0xXV3uxGe3KevlDaqPOm6JpU2xNyNqFatBMrbejAndv39HYg440xyRHYh
-         vVso52dXB31XAuYPYJ2sQggQ0yo9an3MeJJAulmXPlNHSt+mq2HWHi+wcsslIg++HAic
-         +coPYbw7Kz1VKMVY1pAvfSlBjYJF3c9X+hPWGxxEZMXJP/jxw7Flnb0XnKFhyygyZTlY
-         gECA==
+        d=oss.qualcomm.com; s=google; t=1796930455; x=1797535255; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:organization
+         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=++FD4xT21pau2Nimsy2wsb79TsH9fIyBq3pozSIXuCs=;
+        b=eJyFYvj/6zx4NiNGWGG0pCiTzcsqkw7/kGDTEn62mOiCsw6qvkq1KevQBYkPctoHYK
+         InVFmRHo9BJZgX25s2hqJASmnBVeTJWY+qcwusFrf/J4ZR1NREa3T3y0+a7Antle5Yoj
+         IUEMU2JXvZenKaSUdgkxgvyY1jenxqzGc9gZUeB0Dbw02AKwPX9m6VszoE+QzR4IqkS8
+         F8D9Lv6UWQyTok7BWHsnK/Ksf0kpHcyeiDZ0aVkTnZVMCaVmTiekhsTiiMGUF1uvbchz
+         JYID87C/4iqU05F5iqs68KQD9zMvgo70EUAACQ/XlyYFbgheMBUJtCw5dozPLH3vJi2G
+         4vtQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796930265; x=1797535065;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796930455; x=1797535255;
+        h=content-transfer-encoding:content-type:mime-version:organization
+         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uH9fMR+LtT3fgRWkeXlSs57yPtqoIx14mSespjzmvLE=;
-        b=ebT+erqWPz+WYwtvI4LccEvj21zvSroon/q8aORFgcre+ZNbFJTnLWgh4pxMQK7Rbq
-         vTP/dtm+iB7ZrMHraRXDP/ks4QQ/UGnamciSOIAFANNwLqH/hqdvUAr1se7tXFOfqoCD
-         Gi8VFsglgZTLULQM+5Acg3J/BEPlDQUJuR+eQt072yxqhor/3vSj4pQcflbXXEK1vfbB
-         oKalDVrAVaIARY87udQhWCFTgaZ+AbOLXipjO+Kfn1wWpf7fmkkYm/XaI2TMjwgcy9pv
-         6ZdJUx5YYt9aMFnaymvxJ/KMpYxBfRkqYdGaRQLRwr9hZ7wh4OyptVIwKBtNQ2cynAHf
-         yyrQ==
-X-Forwarded-Encrypted: i=1; AL+hErFkA+TEEt+1K8RpqXAXWv9DrxMOgp6hahb82ehyZGkstHDX/AArdp++K7Rukq+WFTgLSJeozwVLMikql/A0c54n@lists.infradead.org
-X-Gm-Message-State: APuU4Z8jSHID5eUx9sn56+xgGk6y5lx8wi6aIOMDXMkP6u8z6O0XOoY0
-	KB/8Hz+BVj/t5bQL36nzjFobrYdFmCg3A1Q51kykD2nxvdBKjBQnNi7G
-X-Gm-Gg: AZFdTZcGNkEkv9ykVWaF6DFYenMSbjzqoGChXqeEq7n5AMXi5zlnuWJSAMrq2SDUHVz
-	AhXHfASnR9Q/n18hpEaoOIfRgbbl24sgTNy3eIIVlZM2Rdtx/O3mh9GtUf6YJE9qORX4YE2CfBc
-	7Hjliyzf2SePE3R8V66Zk23U+LGDm7g5KEEeMf32oYA7STbNsE/H0cM4L+iArLkMzNWuXgKFT9u
-	c7KEN2EE8MkCCrSZK9JoVciYEK1JvtBJcQfgJeUOQsWkPEY39z2nK2eWoDQscM852f+UAPCbrbP
-	mOTZzGIsCnDuKkkIXkODPGNxaXXRQHyO59/I3rnoBwniuzUqyYGWTfuWPX6HTqCwl56ne/er44X
-	gRLjNXzQps4+CUTVBzqknpEeYAcpcZIFxx6k6jN/7BoI6c5IGxG2BFkH5kwwByqSqxjyk0xXnyD
-	i6QGZ11YhjqR2N1SUI5eOHjA+dOkQdQ7bPjX4uRbnQJpKR8s+/G2Fcpm7QBynW80hxogM6CI//u
-	LFCo3EAQt2DG/Ya0dSZ5aaReUr8aOxQt7GpYIsPAe+TJGA1jRjVrfys0dVCD0lAQmzryXM51gMZ
-	ILaRoJdzn4X5pHNUgBOnQhzkwfnUjCBP4sN62cU7iGTVHSu4nPMtCWTxpYZBHutWG1Yglf0mKZr
-	PeznF20AEiTZh3mT1FZkJF2ymfRgp03OHGfUn0A4V7t2pWofvRfgn3Uxa7hjnX+NOMLMrjeBo1Q
-	Wrr+MiJ1HWPy1CUI7t6dFQpBfy9eZbnQL/B6Bhs9URuxCkwbAQoqcF3Unlxqj2FmdP8k2qqIhuX
-	vJzamSXc1rxuXo18NOO6alIWFJ2uTPvErP0oZM+QT82LXpkJH6/Ti2IikKC6uPSVz1caPWN77aZ
-	PQTtxTHsE6s=
-X-Received: by 2002:a05:600c:310d:b0:4a1:cfa7:e968 with SMTP id 5b1f17b1804b1-4bc27a2f2dfmr5930815e9.21.1796930265163;
-        Thu, 10 Dec 2026 11:17:45 -0800 (PST)
-Received: from jernej-laptop.localnet (213-161-4-90.dynamic.telemach.net. [213.161.4.90])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e33f5f9596sm329300f8f.7.2026.12.10.11.17.44
+        bh=++FD4xT21pau2Nimsy2wsb79TsH9fIyBq3pozSIXuCs=;
+        b=hLRjZaRWybskPO/frO8vIAL/iRzkGzsdxqqenbAff/Ogh+mjUH778m5TcdharJJ9hI
+         +J/vZVpGO8n2Q5K8upV4kVR+4zBo99+GjnPNWDHShOyZbvD870dc+Gx8Ck014ovKWQoK
+         Aax7JrOGRRjuxglzC8b1vvbhan9dS1C4wWeon7QEZiqTRsEtj4HGU/5cWRLhM9C8oOVG
+         bFXEWLudbCBhnGCpMgfDSAiQ7RBDjo/5V+0/LVamL/SaydfkiAt4T8Rrd6ElQTXeVJ9K
+         +Hiq3nVtpJcsSzK04nEU6r4Q2mXhahP5idSSUXnDsqa6VyIWwPvq1uUZljlFSqkrkw8m
+         kb1A==
+X-Forwarded-Encrypted: i=1; AL+hErFSdGWpZ5CA7LIJnBoWAJNObGj/apG7xcysPNQ09gmQJXENwT+h3i4EZwk1DrgzkcuYQIs6cvdHSR9Iq3miJlLg@lists.infradead.org
+X-Gm-Message-State: AB4q+uENE6b08WXy1kNMBrHM8vQ88DhC18DzZ2c5H+gG6wC5fRamNcQS
+	l1/eAVGOdDybvpm+dGWqwxSg76Mw3pukfER3mJwvuYIOdLda3tdt7V+X/DQ5JcNfERTP8wT3rN0
+	2hW7hmppN/4T5Ovu9dPEUnr7iGII0zY0td0PrmilJRNDns76RvF43XAQhM8lY5jjte5lB+z5zU+
+	RJaA==
+X-Gm-Gg: AZFdTZdk6civNywK77/2l3oH0A0oEApkGBl1rIBF5UvhXJPY66nDNNWhXcBSZqO78bF
+	8otwcrhAz/Uz41KNQadUDuOzy6khzcetPKf5m5Al4WUayHN8LBQj4pmnKryu+sCQErNsWhqlFz1
+	IYVD9OwU3keOa7N6PaZjKOS/2PuEABclLaWVR8P6k00o4015k7KJQNGH2uQnFaCCFX1zabMlsO6
+	5ztJkWbVdUS4VcR9+lGo/4jn6EC0tiRXa5ZlPhPXYqFqiXcd7kF5G8ArV/P9AvB+wYgfGk7YPZA
+	tsPaMKgsIv3tLSJC19/41YDOW9Mb21byFyam6fMsIFytaMDLALFKsiLTFhiVMKy+vlCfnV1X0d3
+	EXhOYbn/DKXeDp+d+38mbR/9Gg8RBluIk1p324XWYf6xjLE8TiGmYyma3BT8j8V4IaVFYtbF1AQ
+	==
+X-Received: by 2002:a05:7301:580b:b0:387:4c2a:ecf4 with SMTP id 5a478bee46e88-389e368c136mr72624eec.41.1796930454910;
+        Thu, 10 Dec 2026 11:20:54 -0800 (PST)
+X-Received: by 2002:a05:7301:580b:b0:387:4c2a:ecf4 with SMTP id 5a478bee46e88-389e368c136mr72567eec.41.1796930454267;
+        Thu, 10 Dec 2026 11:20:54 -0800 (PST)
+Received: from localhost ([50.35.35.18])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b61574bff0sm523314c88.9.2026.12.10.11.20.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:17:44 -0800 (PST)
-From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
-To: Chen-Yu Tsai <wens@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Samuel Holland <samuel@sholland.org>, dri-devel@lists.freedesktop.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
- Daniel Golle <daniel@makrotopia.org>
-Subject: Re: [PATCH] drm/sun4i: mixer: Disable layers of detached planes
-Date: Thu, 10 Dec 2026 20:17:43 +0100
-Message-ID: <nkq2Y-6HRFC-noSo_aQAgA@gmail.com>
-In-Reply-To: <bec35b18caaf6ae11c56ca49e2bbd7666a9f6367.1796256748.git.daniel@makrotopia.org>
-References: <bec35b18caaf6ae11c56ca49e2bbd7666a9f6367.1796256748.git.daniel@makrotopia.org>
+        Thu, 10 Dec 2026 11:20:54 -0800 (PST)
+Date: Thu, 10 Dec 2026 11:20:50 -0800
+From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+To: Huang Yiwei <huang.yiwei@oss.qualcomm.com>
+Cc: sudeep.holla@kernel.org, cristian.marussi@arm.com, james.morse@arm.com,
+        ben.horgan@arm.com, andre.przywara@arm.com, robh@kernel.org,
+        krzk+dt@kernel.org, conor+dt@kernel.org, reinette.chatre@intel.com,
+        fenghuay@nvidia.com, arm-scmi@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-kernel@vger.kernel.org, trilok.soni@oss.qualcomm.com,
+        aiqun.yu@oss.qualcomm.com, yin.li@oss.qualcomm.com
+Subject: Re: [RFC PATCH 1/4] dt-bindings: firmware: arm,scmi: Add MPAM
+ protocol
+Message-ID: <20261210112050.0000515d@oss.qualcomm.com>
+In-Reply-To: <20261210113420.128-2-huang.yiwei@oss.qualcomm.com>
+References: <20261210113420.128-1-huang.yiwei@oss.qualcomm.com>
+	<20261210113420.128-2-huang.yiwei@oss.qualcomm.com>
+Organization: Qualcomm
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3NyBTYWx0ZWRfX/mWBwJGqo4rK
+ NhX9K+yVJM9b5gZUBe8MxBr6CmWi2UxxMLv2DZvOIavSebH3HLBwo77Mju/N5VsNIO6Rppf0HxU
+ 7cHQJqBGGnTmBHaCgs4yYsSgFUFJoDK5lbwrNV+OBQ2Zk2nsrOZY9rAh1mf8mOwMT6VW3xJtKBq
+ N0+T4TUZ5yZy08IQgOBwVrhlWOUJFtVKOxmbvfv8yxMb/3+w2vs7/Y1Y1udg0iD+qzgZG0QwN3I
+ vt0IP6UOSFI/sq9FoucMoMGXWO4B4uYtjb2xP66Gd+kf77iMnXw2DzxBY0IXBRTEvecbBzUzctK
+ RvIuD4f0o/0fhX3VZh8DAPKMWqcoXX4K3LhtmtM4sBDC5LFTtKYp6clN1AtfknvryDLmL2igHb+
+ os0t/Ksx8TQf9zeTXTp8Ix61gwHmiXVdpFzF7Z8wZ3M/EuwzqW6lGdYZTDAC18Hc91afM1ODh9N
+ gZSNrxedK+J7ehPYtdw==
+X-Proofpoint-ORIG-GUID: y0sSXKJvRbSpaYzbHYEQ_ZaM9Ys139Um
+X-Proofpoint-GUID: y0sSXKJvRbSpaYzbHYEQ_ZaM9Ys139Um
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3NyBTYWx0ZWRfX5fiFjE9wdlKg
+ YA+7L3UJJwdPYxbWQ2+AKKGOnzI3xF/MDZSfIOimrAQ5GBwu4vxATsefu3HoTbdm8G/uOrbUa6R
+ 044AFMy18aBI4TVQZfa3Ri9GkQdqzxw=
+X-Authority-Analysis: v=2.4 cv=XZUcX455 c=1 sm=1 tr=0 ts=6b1afb97 cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=HheOeTSIJhPMalFq_oIA:9 a=CjuIK1q_8ugA:10
+ a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 impostorscore=0 spamscore=0
+ lowpriorityscore=0 malwarescore=0 phishscore=0 clxscore=1015 bulkscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612100077
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_111747_710503_25D79AA4 
-X-CRM114-Status: GOOD (  27.80  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261210_112056_137525_3AAF1DC9 
+X-CRM114-Status: GOOD (  18.95  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,162 +157,56 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Daniel,
+On Thu, 10 Dec 2026 19:34:16 +0800
+Huang Yiwei <huang.yiwei@oss.qualcomm.com> wrote:
 
-Dne =C4=8Detrtek, 3. december 2026 ob 15:38:42 Srednjeevropski standardni =
-=C4=8Das je Daniel Golle napisal(a):
-> Since commit fc9b4e3b78d9 ("drm/sun4i: mixer: Move layer enabling to
-> atomic_update"), only the atomic_update() of a plane disables its layer.
->=20
-> The driver commits with drm_atomic_helper_commit_tail_rpm(), which skips
-> the planes of an inactive CRTC, so a plane detached while its CRTC is
-> off keeps its layer enabled. When the CRTC is enabled again, that layer
-> scans out the last framebuffer of the plane, which userspace has freed
-> by then; on H616 this shows as a flood of IOMMU page faults and a
-> corrupted picture. Disable the layer of every plane which
-> sun8i_mixer_commit() finds disabled.
->=20
-> Fixes: fc9b4e3b78d9 ("drm/sun4i: mixer: Move layer enabling to atomic_upd=
-ate")
-> Signed-off-by: Daniel Golle <daniel@makrotopia.org>
-
-thanks for looking into this. The regression from fc9b4e3b78d9 is real,
-but I don't think this fixes it fully.
-
-Sashiko's first point is correct and matches what I measured on H616:
-sun8i_mixer_commit() runs from atomic_flush(), which with
-drm_atomic_helper_commit_tail_rpm() comes after the TCON and the whole
-encoder/bridge chain were enabled. The mixer scans out the stale layers
-until then (and on DE2/DE3 until the next double-buffer latch). I see
-page faults for several frames after each CRTC enable with the disable
-done at commit time.
-
-There is a second source: the mixer keeps fetching the interrupted
-frame for a few ms after the TCON is disabled, which faults once the
-framebuffer is unmapped. I see that on H6 and H616 and only a mixer
-reset after the TCON is off gets rid of it.
-
-I have drafted something that works, but it depends on many other
-reworks here:
-https://github.com/jernejsk/LibreELEC.tv/blob/7d00407ccca0/projects/Allwinn=
-er/patches/linux/0249-drm-sun4i-mixer-Don-t-scan-out-stale-layers.patch
-
-If you want, you can take that idea and rework it for current tree.
-
-Best regards,
-Jernej
-
+> The Arm MPAM Firmware-backed (Fb) profile (DEN0144) defines SCMI protocol
+> 0x1a, which lets the OS access the registers of MPAM Memory System
+> Components (MSC) through firmware, for MSCs that are not directly
+> accessible from the OS.
+> 
+> Describe the protocol@1a node, so that MSCs can reference the SCMI
+> instance that implements the protocol.
+> 
+> Signed-off-by: Huang Yiwei <huang.yiwei@oss.qualcomm.com>
 > ---
-> Disclosure: Issue found by LLM after being observed on real hardware;
-> LLM has also proposed the fix.
->=20
->  drivers/gpu/drm/sun4i/sun8i_mixer.c    | 13 ++++++++++++-
->  drivers/gpu/drm/sun4i/sun8i_ui_layer.c |  2 +-
->  drivers/gpu/drm/sun4i/sun8i_ui_layer.h |  1 +
->  drivers/gpu/drm/sun4i/sun8i_vi_layer.c |  2 +-
->  drivers/gpu/drm/sun4i/sun8i_vi_layer.h |  1 +
->  5 files changed, 16 insertions(+), 3 deletions(-)
->=20
-> diff --git a/drivers/gpu/drm/sun4i/sun8i_mixer.c b/drivers/gpu/drm/sun4i/=
-sun8i_mixer.c
-> index dbde80b320808..9e8b43a0c622e 100644
-> --- a/drivers/gpu/drm/sun4i/sun8i_mixer.c
-> +++ b/drivers/gpu/drm/sun4i/sun8i_mixer.c
-> @@ -251,6 +251,14 @@ int sun8i_mixer_drm_format_to_hw(u32 format, u32 *hw=
-_format)
->  	return -EINVAL;
->  }
-> =20
-> +static void sun8i_layer_disable(struct sun8i_layer *layer)
-> +{
-> +	if (layer->type =3D=3D SUN8I_LAYER_TYPE_VI)
-> +		sun8i_vi_layer_disable(layer);
-> +	else
-> +		sun8i_ui_layer_disable(layer);
-> +}
+>  .../devicetree/bindings/firmware/arm,scmi.yaml       | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/firmware/arm,scmi.yaml b/Documentation/devicetree/bindings/firmware/arm,scmi.yaml
+> index 6fc44105f1c3..098ae3f74d3d 100644
+> --- a/Documentation/devicetree/bindings/firmware/arm,scmi.yaml
+> +++ b/Documentation/devicetree/bindings/firmware/arm,scmi.yaml
+> @@ -324,6 +324,18 @@ properties:
+>      required:
+>        - reg
+>  
+> +  protocol@1a:
+> +    $ref: '#/$defs/protocol-node'
+> +    unevaluatedProperties: false
+> +    description:
+> +      MPAM Firmware-backed (MPAM-Fb) protocol, used to access the registers
+> +      of MPAM MSCs that are not memory mapped. The MSCs reference this node
+> +      with their 'arm,mpam-fb' property.
+
+I've no objection to docs being here, but oddly there aren't equivalents
+for the other protocols. I guess because they are documented elsewhere?
+
 > +
->  static void sun8i_mixer_commit(struct sunxi_engine *engine,
->  			       struct drm_crtc *crtc,
->  			       struct drm_atomic_commit *state)
-> @@ -287,8 +295,11 @@ static void sun8i_mixer_commit(struct sunxi_engine *=
-engine,
->  				 plane->base.id, layer->index, layer->overlay,
->  				 enable, zpos, x, y, w, h);
-> =20
-> -		if (!enable)
-> +		/* a plane detached while the CRTC was off missed atomic_update() */
-> +		if (!enable) {
-> +			sun8i_layer_disable(layer);
->  			continue;
-> +		}
-> =20
->  		/* Route layer to pipe based on zpos */
->  		route |=3D layer->index << SUN8I_MIXER_BLEND_ROUTE_PIPE_SHIFT(zpos);
-> diff --git a/drivers/gpu/drm/sun4i/sun8i_ui_layer.c b/drivers/gpu/drm/sun=
-4i/sun8i_ui_layer.c
-> index cf66f676824e6..97c2cb0ae548e 100644
-> --- a/drivers/gpu/drm/sun4i/sun8i_ui_layer.c
-> +++ b/drivers/gpu/drm/sun4i/sun8i_ui_layer.c
-> @@ -26,7 +26,7 @@
->  #include "sun8i_ui_scaler.h"
->  #include "sun8i_vi_scaler.h"
-> =20
-> -static void sun8i_ui_layer_disable(struct sun8i_layer *layer)
-> +void sun8i_ui_layer_disable(struct sun8i_layer *layer)
->  {
->  	u32 ch_base =3D sun8i_channel_base(layer);
-> =20
-> diff --git a/drivers/gpu/drm/sun4i/sun8i_ui_layer.h b/drivers/gpu/drm/sun=
-4i/sun8i_ui_layer.h
-> index 1581ffc6d4e5c..3ff972ef5225b 100644
-> --- a/drivers/gpu/drm/sun4i/sun8i_ui_layer.h
-> +++ b/drivers/gpu/drm/sun4i/sun8i_ui_layer.h
-> @@ -55,4 +55,5 @@ struct sun8i_layer *sun8i_ui_layer_init_one(struct drm_=
-device *drm,
->  					    int index, int phy_index,
->  					    int plane_cnt,
->  					    const struct sun8i_layer_cfg *cfg);
-> +void sun8i_ui_layer_disable(struct sun8i_layer *layer);
->  #endif /* _SUN8I_UI_LAYER_H_ */
-> diff --git a/drivers/gpu/drm/sun4i/sun8i_vi_layer.c b/drivers/gpu/drm/sun=
-4i/sun8i_vi_layer.c
-> index 6b19fafd50ad3..28c5b1c2b80af 100644
-> --- a/drivers/gpu/drm/sun4i/sun8i_vi_layer.c
-> +++ b/drivers/gpu/drm/sun4i/sun8i_vi_layer.c
-> @@ -20,7 +20,7 @@
->  #include "sun8i_vi_layer.h"
->  #include "sun8i_vi_scaler.h"
-> =20
-> -static void sun8i_vi_layer_disable(struct sun8i_layer *layer)
-> +void sun8i_vi_layer_disable(struct sun8i_layer *layer)
->  {
->  	u32 ch_base =3D sun8i_channel_base(layer);
-> =20
-> diff --git a/drivers/gpu/drm/sun4i/sun8i_vi_layer.h b/drivers/gpu/drm/sun=
-4i/sun8i_vi_layer.h
-> index 29cc5573691f9..53bb0c58cc879 100644
-> --- a/drivers/gpu/drm/sun4i/sun8i_vi_layer.h
-> +++ b/drivers/gpu/drm/sun4i/sun8i_vi_layer.h
-> @@ -60,4 +60,5 @@ struct sun8i_layer *sun8i_vi_layer_init_one(struct drm_=
-device *drm,
->  					    int index, int phy_index,
->  					    int plane_cnt,
->  					    const struct sun8i_layer_cfg *cfg);
-> +void sun8i_vi_layer_disable(struct sun8i_layer *layer);
->  #endif /* _SUN8I_VI_LAYER_H_ */
->=20
-> base-commit: 0810bd27d7bbccb4f579f1fbb1afc98687c4c7c3
->=20
-
-
-
+> +    properties:
+> +      reg:
+> +        const: 0x1a
+> +
+>  unevaluatedProperties: false
+>  
+>  $defs:
 
 
