@@ -2,35 +2,35 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9D0A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE3CD606A325
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 13:08:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cAtGTXvF;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Yd1VNORr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SlTQatyr;
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=TO4Mb+qe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=oVgsVTZ4nLUvzg2aZCj1grq67aw3hi5Cf6rGfTlgkeU=; b=cAtGTXvFvAwfKT
-	Xkw+G1wEWtJQXYNvzAbZxepxSOGPv1VB5WwiKEUd36Tu63L9cCx8QDDPeesaQCMwuEJUk6Xe9KsKY
-	INFK3H+hOiOez+ac0dsxZANWloqJpeC1+ENMu1Ykb1lBAwTf4byhz/PVL6iA8+ljQe/NkRMqTXhwL
-	0fX3W1UBOqCwbXEBNJ6sg0RV3LbHVsMC/wak7wT02rjh0SKyg6eSS4juk4WJimOUR93Pmb7lWyRhZ
-	lpDPycvjUiRm5hWVCIspK4lBOnlRryOavNdMlJEe+4gNuFwUTVr/F21Z18ThZ1KGpECln1NGmo5vj
-	YRDV9aIJMp4GXPjkACWA==;
+	List-Owner; bh=tF6ejqCKEbWtfRaLl/+VvVjKT5Old9f8TLY7RoUB7ug=; b=SlTQatyrIs7nze
+	Fn6WnA/UIWqAPKbeyvMrXaN5b1FEAEV9xMxmd+XvnmCj5lhGLmu/sfJ4JKrdhJ8ljwgJpxIEIkOzF
+	0iQTodR+qOFpT89UUPEB45tDLNbBsM/kUY2pZDuMBdq1WDr5UJUEdMuJtDZe1g48UiSkvS3ReCZ2s
+	/29WOMyEM8hzLNNCSx5FZFsks4kVvGO20uO9KnnVrPTo9H3UmYzwUFIq8jY/aRKR/oBCD2dN3ASCZ
+	GEdlz2RLIovCikBYRZrGbO/YyRFnSrXHrXGQmWH/x5FWNYMhGgkCJppps1ru1Y7xQeYmLUO9RKWCw
+	rvPrkArqZCA24b6H0C5w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdsy-0000000FAzw-2KAQ;
+	id 1xbdsy-0000000FAzl-1aUL;
 	Thu, 10 Dec 2026 13:08:36 +0000
-Received: from mail-m49198.qiye.163.com ([45.254.49.198])
+Received: from mail-m49197.qiye.163.com ([45.254.49.197])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdsp-0000000FArQ-2GeC
+	id 1xbdso-0000000FAqr-3mo4
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 13:08:31 +0000
+	Thu, 10 Dec 2026 13:08:30 +0000
 Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 707723592;
-	Thu, 10 Dec 2026 21:08:23 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70772220c;
+	Thu, 10 Dec 2026 21:08:22 +0800 (GMT+08:00)
 From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 To: ryan_chen@aspeedtech.com,
 	sboyd@kernel.org,
@@ -43,28 +43,29 @@ Cc: billy_tsai@aspeedtech.com,
 	linux-aspeed@lists.ozlabs.org,
 	linux-arm-kernel@lists.infradead.org,
 	masneyb@kernel.org
-Subject: [PATCH v2 2/2] clk: aspeed: Manage AST2700 gate and divider clocks
-Date: Thu, 10 Dec 2026 21:08:20 +0800
-Message-ID: <20261210130820.210112-3-liguangshuo@mail.sdu.edu.cn>
+Subject: [PATCH v2 1/2] clk: Add devm_clk_hw_register_divider_table_parent_hw()
+Date: Thu, 10 Dec 2026 21:08:19 +0800
+Message-ID: <20261210130820.210112-2-liguangshuo@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261210130820.210112-1-liguangshuo@mail.sdu.edu.cn>
 References: <20261210130820.210112-1-liguangshuo@mail.sdu.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26011b92b03a1kunm81d65da99477b
+X-HM-Tid: 0aa26011b3ab03a1kunm81d65da994776
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGRgaVk0ZGB5PSRhJTEkfQ1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTksZVh4YSENJSEhKGB8ZQlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
 	NDVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=Yd1VNORrUJDEdrwCaOCHkCeogG6qIlUe9iXmFyhQzhkiEsYZm+tqc2FXYZ+rEFCut1XPycUn0jE672TqPb70vorOC9SJ1Tj7YmUz2DjdeVM+DXDqmQTMdKyFRqmMB9bwYBtDcT2/bV48OtkotYyhmP7a5HmeqqU7oe6RZ33Fhfg=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=oVgsVTZ4nLUvzg2aZCj1grq67aw3hi5Cf6rGfTlgkeU=;
+	b=TO4Mb+qeA+07PcGH1Bd7arjuEQ0MfsEfSDN5+LAYh+ELbyf6wsxLlYPFxwu9OSDOmZH8NQUhVliF8laeM9EtlbhUt3a0TGeb866AOpYqO2Ies+llT014dW3bMTl45rp2w++slnmlIpGEgm+yQfXPZkJBY5+mDuvmNRHfL1k9TTs=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=tF6ejqCKEbWtfRaLl/+VvVjKT5Old9f8TLY7RoUB7ug=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_050827_847386_1994FB6A 
-X-CRM114-Status: GOOD (  11.85  )
+X-CRM114-CacheID: sfid-20261210_050827_635865_EA068922 
+X-CRM114-Status: UNSURE (   9.00  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -84,76 +85,46 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The AST2700 driver registers the custom gates and table dividers without
-arranging cleanup. They can outlive the register mapping and lock that
-they use on probe failure or unbind.
+The managed table divider helper takes a parent name. Add a variant
+that takes a parent clk_hw so drivers such as the AST2700 clock
+driver can use managed registration without looking up a name.
 
-Use managed registration for both clock types and allocate the gate
-alongside its registration.
-
-This issue was found by our static analysis tool under development.
-
-Fixes: fdc1eb624ddc ("clk: aspeed: add AST2700 clock driver")
 Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 ---
- drivers/clk/aspeed/clk-ast2700.c | 30 +++++++++++++-----------------
- 1 file changed, 13 insertions(+), 17 deletions(-)
+ include/linux/clk-provider.h | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/drivers/clk/aspeed/clk-ast2700.c b/drivers/clk/aspeed/clk-ast2700.c
-index 62f490d9e188..963cc271ebd8 100644
---- a/drivers/clk/aspeed/clk-ast2700.c
-+++ b/drivers/clk/aspeed/clk-ast2700.c
-@@ -826,10 +826,9 @@ static struct clk_hw *ast2700_clk_hw_register_gate(struct device *dev, const cha
- {
- 	struct clk_init_data init = {};
- 	struct clk_gate *gate;
--	struct clk_hw *hw;
--	int ret = -EINVAL;
-+	int ret;
+diff --git a/include/linux/clk-provider.h b/include/linux/clk-provider.h
+index c2b80cb3ab0b..f2c1456419b9 100644
+--- a/include/linux/clk-provider.h
++++ b/include/linux/clk-provider.h
+@@ -1032,6 +1032,28 @@ struct clk *clk_register_divider_table(struct device *dev, const char *name,
+ 				       (width), (clk_divider_flags), (table), \
+ 				       (lock))
  
--	gate = kzalloc_obj(*gate);
-+	gate = devm_kzalloc_obj(dev, *gate);
- 	if (!gate)
- 		return ERR_PTR(-ENOMEM);
- 
-@@ -847,14 +846,11 @@ static struct clk_hw *ast2700_clk_hw_register_gate(struct device *dev, const cha
- 	gate->lock = lock;
- 	gate->hw.init = &init;
- 
--	hw = &gate->hw;
--	ret = clk_hw_register(dev, hw);
--	if (ret) {
--		kfree(gate);
--		hw = ERR_PTR(ret);
--	}
-+	ret = devm_clk_hw_register(dev, &gate->hw);
-+	if (ret)
-+		return ERR_PTR(ret);
- 
--	return hw;
-+	return &gate->hw;
- }
- 
- static void ast2700_soc1_configure_i3c_clk(struct ast2700_clk_ctrl *clk_ctrl)
-@@ -994,13 +990,13 @@ static int ast2700_soc_clk_probe(struct platform_device *pdev)
- 
- 			reg = clk_ctrl->base + divider->reg;
- 			phw = hws[divider->parent_id];
--			hws[id] = clk_hw_register_divider_table_parent_hw(dev, clk->name,
--									  phw,
--									  0, reg,
--									  divider->bit_shift,
--									  divider->bit_width, 0,
--									  divider->div_table,
--									  &clk_ctrl->lock);
-+			hws[id] = devm_clk_hw_register_divider_table_parent_hw(dev, clk->name, phw,
-+									       0, reg,
-+									       divider->bit_shift,
-+									       divider->bit_width,
-+									       0,
-+									       divider->div_table,
-+									       &clk_ctrl->lock);
- 		} else if (clk->type == CLK_GATE_ASPEED) {
- 			const struct ast2700_clk_gate_data *gate = &clk->data.gate;
++/**
++ * devm_clk_hw_register_divider_table_parent_hw - register a managed divider
++ * clock with a divider table and a parent clk_hw
++ * @dev: device registering this clock
++ * @name: name of this clock
++ * @parent_hw: pointer to parent clk
++ * @flags: framework-specific flags
++ * @reg: register address to adjust divider
++ * @shift: number of bits to shift the bitfield
++ * @width: width of the bitfield
++ * @clk_divider_flags: divider-specific flags for this clock
++ * @table: array of divider/value pairs ending with a div set to 0
++ * @lock: shared register lock for this clock
++ */
++#define devm_clk_hw_register_divider_table_parent_hw(dev, name, parent_hw, flags, \
++						     reg, shift, width,		  \
++						     clk_divider_flags, table,	  \
++						     lock)			  \
++	__devm_clk_hw_register_divider((dev), NULL, (name), NULL, (parent_hw),	  \
++				       NULL, (flags), (reg), (shift), (width),	  \
++				       (clk_divider_flags), (table), (lock))
++
+ void clk_unregister_divider(struct clk *clk);
+ void clk_hw_unregister_divider(struct clk_hw *hw);
  
 
