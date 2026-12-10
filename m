@@ -2,91 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5702A606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 13:52:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F2D9606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 13:55:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i1ASBeCD;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hx7Mauuv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EmeULjCT;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fuV/zPep
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=UW5oz8iqbIEHsqh0hj5iy/rmXdKIehdpPBYmP1OueDQ=; b=i1ASBeCDhPMgcL
-	NXNV/mHC7XZg4XySKh8pvLtk5EYcm9Vno21lLIYHTkdQw5hg2EhS5hdZ+v612DQ2ENVLpsiXZqfmf
-	0WfPIp2KzUonWHrARVbvRib5A8qwVv1Mw+hPjqkn/V04o6c2nIMqjROfZp8EwtGq4SMu6atYfTkWP
-	4U3nXF0uL+hAqz2iDbiLTJafzua+MmWtJLlnIzNIOqayn4zl2/E05aDiI6G9LrpHDfIhSRAyj1CA3
-	+J8QOFoIEO2EUN9mL9eiZykbu0D0iQMxECttLNGfY+pTyZIpNx+ER3rEzjeaH3ApVVjYSnRiBGisu
-	3uKJDl5kcxVlce50iy/w==;
+	List-Owner; bh=RaOnGgR0KSUBHJM6O/5c3oCTnyx52ynL84kCMBJL0Vo=; b=EmeULjCTDTHoQM
+	E7/xaQSol5QZ4hj41f/se/ZYFb84HctiD5VPJyx7aMdzsUlKBDOEDueuth/TXY2BjogO9YOA2+RuF
+	S4zMscCin3EG7E8+BIV9z6xKrEylIFIcCSQZJnk46LzUn1uwZl7JFrfH0cgWIkfv5BwUA5brRXUwn
+	WnbmhjEaXFASlMI/8lazfXpeZ0W9a2jTjArIpwLtij6eRV6ezvxcSr5eDajsOQB3S4r5mQhs6I7Kx
+	svnKvJe2zhctoiqs9jBVUeAyu0ry1SCX9czXk0DjjVTaCkb9yffud83E8qKeZXx/omN+M6LqWLr+M
+	GSbFuRLvrGMknRvCryOg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeZk-0000000FL2z-3GaW;
-	Thu, 10 Dec 2026 13:52:48 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeZj-0000000FL2B-3Z9B
+	id 1xbebp-0000000FLSn-1vXR;
+	Thu, 10 Dec 2026 13:54:57 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbebm-0000000FLRD-1UBu
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 13:52:47 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6AC5A44D2B
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 13:52:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8F111F00936;
-	Thu, 10 Dec 2026 13:52:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796910767;
-	bh=UW5oz8iqbIEHsqh0hj5iy/rmXdKIehdpPBYmP1OueDQ=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=hx7MauuvHUb489t1/pAXLDS3Qonc7h/A5B8xwuYvYzzsggGhQRRTKzu7fJjhItYlf
-	 tNEDSHzTm3HLp/Q5YJlOs0VN5PwGnUG0E3eYglTR83yXmx4yM4L1ZXIpm39coXwWwl
-	 uDDmvEe+ilmDaFZVZdWyfeoIZ/SD1GDBiHk566lWCAa+DQUVSLKtJ5Pcq2DM4C8lBy
-	 hudYu5RofcibTPcvgFtiZ9z7jwzGM+FGdeTHbV47KccH6rp/N2xURjz4nKYBV1A0x7
-	 rKnRPdNrI2p02ybj0owZT2KsoAK7JR7X5X/FRXmYg1C0wpKg1NEgQQMZzmcUU4F3OF
-	 StufRlxxRVs2g==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 3EF02198003A;
-	Thu, 10 Dec 2026 08:52:45 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 08:52:45 -0500
-X-ME-Sender: <xms:q64aayvK_bIBPF9SC_BiDx8hdDP-O7VeUVWRHBZ62Kqp561jfZEm6Q>
-    <xme:q64aaySK5L5-jCIfSUV3Pfsyizko0k2pfttGuu6M9X5KyPVhOknhcNTWuvE5RG8tm
-    uY-swWYKg7eQH2ClfR5qA2LWbH2fSX8c8Cd0DLpBYbIDc1z8fj82aLt3w>
-X-ME-Proxy-Cause: dmFkZTFZcYkALExoXrMoXrffoi+EbOZ9N2WAMokpNISGF0FZJlkvyyk3ppWTPmdGvh0lKB
-    pGPsgkr+Dd6VGSuEAXwPn9cswUSReGWV/XzWTpBjmtkIZfvE9iLLWPFXqpcB7EY9ek06n2
-    K7JNjbzFz3IcFvPAxbaOA4aXyEgGg+3Bnj/Yt4WErTtiazWwNg/Rqs+XyNOAxKdAh6cN0n
-    c4A+1Yx/qqQXFWsXo4LDPYxncChvS4cyKCREeOittXupMz8jew8VeToBlBo0hJZi95mYKN
-    dy7QMWhJldqLp0pNZ1QFI3j8kvpGTb0v8mkuYAOcDP/6OHldPDrLHYXrOYVMWGe7U3/SRq
-    kIjF8wG4pa3+m85Eb0Pec385+3iVMgYhSB1DYlhevHFOjxaM3Pmy9cnvQT4FrSAIF2mJWh
-    JjfsW8l04WFppCDMkvtVgQBLYflS66h/Ph3g6FX8r2OlQIgqq8ZROqTXpDSYic0ynCOi/t
-    AZPEp4bB28l+JAc8WfCiyNuQPcYnAVD/pYCOALu52pDMr/eGjArNRyrM0AKfKq19+RKmX3
-    Xq+fonV6FfJIuERih5FeP4nM50ygpxPCudVaoWVeNBeMpJ0Xd1WIsiqicf5KeQhPXxhYLm
-    MCUUny2kvLKGLndTSOyNjFa53h6G47AiTSUzIzwK+3byGePqzDTAkKGdJN7w
-X-ME-Proxy: <xmx:ra4aa0DqShYbSRrB1_MmTyKt8gsECoqpv4tM9dZyPoDa8dCHRRR-ag>
-    <xmx:ra4aawhbRLREtLv1ZLLzDNfTnKI4m8_FcDnj1hdb_UA3_6JZo5Zdnw>
-    <xmx:ra4aa-OAgi5pT3Y1UbnrzAapMSl44-PciyS_pPvRcK41uU5DzToGGQ>
-    <xmx:ra4aa4_QWJnGgXeexkKdyJHvX7ORD52HO-kUPmuqKSInbhbs49Mibg>
-    <xmx:ra4aa3eXyN5m9XNGGXo1bdlp80ZkxOTJUwEtTxSr51RB2NwOaKFEdvwT>
-Feedback-ID: i36794607:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id AD2AB32A009E; Thu, 10 Dec 2026 08:52:43 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	Thu, 10 Dec 2026 13:54:55 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A292E1476;
+	Thu, 10 Dec 2026 05:54:48 -0800 (PST)
+Received: from [192.168.178.23] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A88623F7B4;
+	Thu, 10 Dec 2026 05:54:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796910891; bh=V/bkc28xkmmjr8VUr5Bc2JGDZgZRSI5oyO6JHO5TOec=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=fuV/zPepKPW9AtwKwKnggXkkldvaV/iNRg+6fk+RINEyzi1mVH6XDhfRf/OEa8Mla
+	 9N+zJ+Vqs1yQ7WrdMIN9Nel6KiFWCj1LQSNCqkNWlT8zAdRAGMpuHlLac3a5NdJchY
+	 DdvxjLNQH/qldPXdPHhFpgl7JS+2nxp50xBQXPjY=
+Message-ID: <fe139625-2482-49d4-870a-71ae80ad491d@arm.com>
+Date: Thu, 10 Dec 2026 14:54:47 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: A6tt7sxF6Q_s
-Date: Thu, 10 Dec 2026 14:52:12 +0100
-From: "Arnd Bergmann" <arnd@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org,
- "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>,
- linux-arm-kernel@lists.infradead.org,
- "Catalin Marinas" <catalin.marinas@arm.com>
-Message-Id: <a492f085-8fe9-4762-b5a1-b959ab6475b4@app.fastmail.com>
-In-Reply-To: <sashiko-outbox-247571@kernel.org>
-References: <20261203095703.655796-1-arnd@kernel.org>
- <20261203095703.655796-3-arnd@kernel.org> <sashiko-outbox-247571@kernel.org>
-Subject: Re: [PATCH v3 2/4] arm64: dynamically enable st64bv0 for SVA
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] pinctrl: sunxi: request the per-bank supply optionally
+To: Yang Siyuan <hsyysy@163.com>, Linus Walleij <linusw@kernel.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec
+ <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>,
+ linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261117091944.12082-1-hsyysy@163.com>
+ <20261117231807.264348-1-hsyysy@163.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <20261117231807.264348-1-hsyysy@163.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_055454_563634_9B0063A6 
+X-CRM114-Status: GOOD (  32.75  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,199 +72,138 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 3, 2026, at 11:26, sashiko-bot@kernel.org wrote:
+Hi,
 
->> diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
->> index f28c54007cf9f..c4f555e04348a 100644
->> --- a/arch/arm64/Kconfig
->> +++ b/arch/arm64/Kconfig
->> @@ -2309,6 +2309,19 @@ config ARM64_EPAN
->>  
->>  	  The feature is detected at runtime, and will remain disabled
->>  	  if the cpu does not implement the feature.
->> +
->> +config ARM64_LS64_ACCDATA
->> +	bool "Enable support for 64-byte EL0 stores with status (LS64_ACCDATA)"
->> +	depends on IOMMU_SVA
->> +	default y
->
-> [Severity: Low]
-> Does enabling CONFIG_ARM64_LS64_ACCDATA cause unnecessary host
-> ACCDATA_EL1 save/restore in KVM when a guest does not use the feature?
->
-> In commit "arm64: kvm: save and restore ACCDATA_EL1 if used by host",
-> ctxt_has_accdata() returns IS_ENABLED(CONFIG_ARM64_LS64_ACCDATA) early
-> for host contexts before checking the guest's feature set.  As a result,
-> KVM saves and restores SYS_ACCDATA_EL1 on every VHE vcpu_load/vcpu_put
-> and nVHE VM-entry/exit even when the guest does not expose
-> FEAT_LS64_ACCDATA and traps any access.
->
-> Returning false only when !ctxt_is_guest(ctxt) &&
-> !IS_ENABLED(CONFIG_ARM64_LS64_ACCDATA) and falling through to
-> kvm_has_feat() would avoid those redundant host register accesses.
+sorry for the delay, somehow the original message never reached my 
+inbox. I saw the LinusW applied them already, but anyway ...
 
-Addressed now in reply to the same comment on patch 1.
+On 11/18/26 00:18, Yang Siyuan wrote:
+> The per-bank "vcc-pX" supplies are optional in the device tree: the
+> binding documents them, but notes that many boards do not describe them.
+> sunxi_pmx_request() uses regulator_get() anyway, so the regulator core
+> falls back to a dummy regulator and warns for every bank that has no
+> supply:
+> 
+>    sun50i-h616-r-pinctrl 7022000.pinctrl: supply vcc-pl not found, using
+>    dummy regulator
 
-> [Severity: Low]
-> As reported by Catalin Marinas on v2 [1], should
-> Documentation/arch/arm64/booting.rst also document the EL2 requirements
-> for FEAT_LS64_ACCDATA when the kernel is entered at EL1?
->
-> booting.rst already documents HCRX_EL2.EnALS and HCRX_EL2.EnASR for
-> FEAT_LS64 and FEAT_LS64_V, but omits HCRX_EL2.EnAS0 (bit 0) and
-> HFGRTR_EL2.nACCDATA_EL1 / HFGWTR_EL2.nACCDATA_EL1 (bit 50).  Without
-> this, firmware or hypervisors entering Linux at EL1 may leave these
-> traps enabled.
+And this in intended: every pin group should have its supply specified. 
+Missing this was apparently not too critical in previous SoCs, but in 
+newer SoC we hit issues with the voltage withstand mode being programmed 
+incorrectly, leading to broken functionality. For instance on A523 
+boards having the supply for PortC or not makes the difference between 
+the eMMC working or not, same with some board's Ethernet.
 
-Done
+So I don't think it's a good idea to just drop the warning: yes, we get 
+warnings, but this gives an incentive to people to provide the right 
+supply regulator.
 
->> +/* switch PASID if new task has enabled st64bv0 */
->> +static void ls64_accdata_thread_switch(struct task_struct *next)
->> +{
->> +	u32 pasid;
->> +
->> +	if (!(next->thread.sctlr_user & SCTLR_EL1_EnAS0))
->> +		return;
->> +
->> +	pasid = mm_get_enqcmd_pasid(next->mm);
->> +	if (pasid != IOMMU_PASID_INVALID)
->> +		write_sysreg_s(pasid, SYS_ACCDATA_EL1);
->> +}
->
-> [Severity: Critical]
-> Can ls64_accdata_thread_switch() cause a NULL pointer dereference on
-> next->mm when an exiting task is scheduled back in?
->
-> SCTLR_EL1_EnAS0 is not cleared on task exit, so it stays set after
-> do_exit() -> exit_mm() clears current->mm during sleepable teardown
-> like exit_files().  When the task is rescheduled, __switch_to() passes
-> NULL to mm_get_enqcmd_pasid(), which dereferences mm->iommu_mm.
+> The H616 R_PIO is such a controller, and its PL0/PL1 pins drive the
+> R_I2C bus, so every H616 board hits the warning during boot.
 
-Right.
+PortL is indeed the only problematic one: since that typically drives 
+the PMIC, and the PMIC provides the voltage, this provides a circular 
+dependency. We have this in the comments of most DTs.
 
-> ls64_accdata_suspend_exit() in arch/arm64/kernel/suspend.c also passes
-> current->mm without a NULL check and writes SYS_ACCDATA_EL1 without
-> checking for IOMMU_PASID_INVALID.
+So if this somewhat unavoidable message bothers you, can't you simply 
+provide a dummy fixed regulator with the right voltage, to silence that 
+message? And document the reason with a comment in the DT? Should we 
+indeed do this for all boards' DTs?
 
-I don't think this can be hit in practice since an exiting task would
-have no way of entering cpu suspend.
+Or does someone have a clever idea how to fix this problem in a better way?
 
-> Guarding next->mm (and clearing SCTLR_EL1_EnAS0 in deactivate_mm()),
-> along with checking current->mm and IOMMU_PASID_INVALID in
-> ls64_accdata_suspend_exit(), would prevent the crash.
+Cheers,
+Andre.
 
-I tried a few things and didn't like any of them, this version was
-the best I could come up with:
+P.S. I just test-booted my OrangePi Zero3 with vcc-pl-supply pointing to 
+ALDO1, and it worked without complaints, actually, though I don't 
+understand why. Have you tried supplying a vcc-pl-supply from the PMIC? 
+Does it really fail probing both the pinctrl and PMIC then, effectively 
+breaking the system?
 
---- a/arch/arm64/include/asm/mmu_context.h
-+++ b/arch/arm64/include/asm/mmu_context.h
-@@ -313,11 +313,25 @@ static inline bool arch_vma_access_permitted(struct vm_area_struct *vma,
-        return por_el0_allows_pkey(vma_pkey(vma), write, execute);
- }
- 
-+#ifdef CONFIG_ARM64_LS64_ACCDATA
-+static inline void deactivate_mm_pasid(struct task_struct *tsk)
-+{
-+       preempt_disable();
-+       tsk->thread.sctlr_user &= ~SCTLR_EL1_EnAS0;
-+       preempt_enable();
-+}
-+#else
-+static inline void deactivate_mm_pasid(struct task_struct *tsk)
-+{
-+}
-+#endif
-+
- #define deactivate_mm deactivate_mm
- static inline void deactivate_mm(struct task_struct *tsk,
-                        struct mm_struct *mm)
- {
-        gcs_free(tsk);
-+       deactivate_mm_pasid(tsk);
- }
- 
-It would be nice if that could be done in exit_thread(), which
-is in the same place as the other added code, but that still
-leaves a window with current->mm==NULL.
+> Use of_regulator_get_optional() instead.  A bank supply that is described
+> in the device tree is still acquired and enabled, as it powers the
+> physical VCC-Px rail, but one that is absent is skipped without a
+> warning.
+> 
+> The OF-only lookup matters here: regulator_get_optional() also falls back
+> to a global regulator-name lookup, which could bind a regulator that
+> merely shares the name with an absent bank supply and is not the supply
+> of this bank.
+> 
+> Skip the free path for a bank that never obtained a supply, so the
+> refcount is only decremented when it was incremented.
+> 
+> Signed-off-by: Yang Siyuan <hsyysy@163.com>
+> ---
+> Changes in v4:
+> - Drop the supply_absent flag and the early return that tested it.  The
+>    result of the OF lookup cannot change at runtime, so repeating it for
+>    every pin request is harmless and caching it only complicated the code.
+>    Suggested by Jernej Skrabec.
+> - Link to v3: https://lore.kernel.org/linux-gpio/20261117091944.12082-1-hsyysy@163.com/
+> 
+>   drivers/pinctrl/sunxi/pinctrl-sunxi.c | 21 +++++++++++++++++++--
+>   1 file changed, 19 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.c b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+> index 31cd142..1fcab0d 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+> @@ -912,6 +912,7 @@ static int sunxi_pmx_request(struct pinctrl_dev *pctldev, unsigned offset)
+>   	unsigned short bank_offset = bank - pctl->desc->pin_base /
+>   					    PINS_PER_BANK;
+>   	struct sunxi_pinctrl_regulator *s_reg = &pctl->regulators[bank_offset];
+> +	struct device_node *np = dev_of_node(pctl->dev);
+>   	struct regulator *reg = s_reg->regulator;
+>   	char supply[16];
+>   	int ret;
+> @@ -924,12 +925,24 @@ static int sunxi_pmx_request(struct pinctrl_dev *pctldev, unsigned offset)
+>   		return 0;
+>   	}
+>   
+> +	if (!np)
+> +		return 0;
+> +
+>   	snprintf(supply, sizeof(supply), "vcc-p%c", 'a' + bank);
+> -	reg = regulator_get(pctl->dev, supply);
+> -	if (IS_ERR(reg))
+> +	/*
+> +	 * Use the OF-only lookup: regulator_get_optional() also falls back to
+> +	 * a global regulator-name lookup and could bind a same-named
+> +	 * regulator that is not the supply of this bank.
+> +	 */
+> +	reg = of_regulator_get_optional(pctl->dev, np, supply);
+> +	if (IS_ERR(reg)) {
+> +		if (PTR_ERR(reg) == -ENODEV)
+> +			return 0;
+> +
+>   		return dev_err_probe(pctl->dev, PTR_ERR(reg),
+>   				     "Couldn't get bank P%c regulator\n",
+>   				     'A' + bank);
+> +	}
+>   
+>   	ret = regulator_enable(reg);
+>   	if (ret) {
+> @@ -959,6 +972,10 @@ static int sunxi_pmx_free(struct pinctrl_dev *pctldev, unsigned offset)
+>   					    PINS_PER_BANK;
+>   	struct sunxi_pinctrl_regulator *s_reg = &pctl->regulators[bank_offset];
+>   
+> +	/* The per-bank supply is optional, so this bank may not have one. */
+> +	if (!s_reg->regulator)
+> +		return 0;
+> +
+>   	if (!refcount_dec_and_test(&s_reg->refcount))
+>   		return 0;
+>   
+> base-commit: 091b06388b117fefdcb63336ac09956a4914b961
 
-As far as I can tell, clearing SCTLR_EL1_EnAS0 does take care
-of both ls64_accdata_suspend_exit() and ls64_accdata_thread_switch()
-without the need to add a NULL check in the hot path.
-
->> diff --git a/arch/arm64/kernel/traps.c b/arch/arm64/kernel/traps.c
->> index d6391ab20db38..2ba9344c35606 100644
->> --- a/arch/arm64/kernel/traps.c
->> +++ b/arch/arm64/kernel/traps.c
->
-> [ ... ]
->
->> +void do_el0_other(struct pt_regs *regs, unsigned long esr)
->> +{
->> +	switch (ESR_ELx_ISS(esr)) {
->> +	case ESR_ELx_ISS_OTHER_ST64BV0:
->> +		if (!system_supports_ls64_accdata())
->> +			break;
->> +
->> +		if (try_enable_st64bv0())
->> +			return;
->> +
->> +		force_signal_inject(SIGBUS, BUS_OBJERR, regs->pc, 0);
->> +		return;
->
-> [Severity: Low]
-> Does force_signal_inject() have a description for SIGBUS?
->
-> Its switch statement only handles SIGILL and SIGSEGV, so an unhandled
-> SIGBUS from st64bv0 falls through to default and logs "unknown or
-> unrecoverable error" when show_unhandled_signals is enabled.  Adding a
-> SIGBUS case to force_signal_inject() would fix the log message.
-
-I've changed the signal delivery to 
-
-+               arm64_notify_die("st64bv0 without a valid PASID",
-+                                regs, SIGBUS, BUS_OBJERR, regs->pc, 0);
-
-with an explicit message now.
-
->> +
->> +	case ESR_ELx_ISS_OTHER_ST64BV:
->> +	case ESR_ELx_ISS_OTHER_LDST64B:
->> +	default:
->> +		break;
->> +	}
->> +
->> +	/* Treat all other "other" trapping instructions as illegal opcode */
->> +	force_signal_inject(SIGILL, ILL_ILLOPC, regs->pc, 0);
->> +}
->
-> [Severity: Medium]
-> As reported by Catalin Marinas on v2 [1], does passing 0 instead of esr
-> here drop struct esr_context from the SIGILL signal frame?
->
-> Previously, unhandled ESR_ELx_EC_OTHER traps fell through to
-> bad_el0_sync(regs, 0, esr), which saved esr in
-> current->thread.fault_code so setup_sigframe() included esr_context.
-> Passing esr as the fourth argument or reusing bad_el0_sync() would
-> preserve the existing userspace behavior.
->
-> [1] https://lore.kernel.org/r/aw2xOFFqAXsx_Nqd@arm.com
-
-I'm still unsure about this one: most of the trap handlers use
-a plain '0' here and the esr layout format depends on the
-exact trap conditions, so I'm worried that passing the plain
-esr would lead to userspace misinterpreting the contents, or
-getting access to information that it should not have.
-
-The esr could be added here later, but then I would suggest
-also going through all other callers of force_signal_inject()
-that have an esr value available but pass zero.
-
-      Arnd
 
