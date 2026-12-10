@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B519606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 14:14:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC12D606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 14:14:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Hu+Mt5ud;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WrctSGq0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NU59EIMx;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q0w/lRKq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=A2IUibF3zCYJeOgEyvWgGNxnGmZzviFRA295/h5AceE=; b=Hu+Mt5udzkTtCn
-	29HwMeCr23nF4KwJimKXMUl9QsVvLFvoQXRGqp3iAMIFI3Q89P05jTMD/E9vIqbjcqLVPne/aASnF
-	4vwHr3i/6uZwk7xq3M1IhAstdElu8szZMen9E9RUJJEzm+8CZy4vfwgUvrAkR4PaC2+El/KQmp1NO
-	qAcH/HVFqqS6r58sTOCkUwRPBvO7D6CPsiVS41PpTHgBB8asARtVSquCmwqNGr0GNWX+6vaFEmBj3
-	kAIaXx1Oj4Bsw5h0FeoVczxbkB8TH2vVe7GG4FbuG4gv1UQ/Tm1a/gPBtH4otTSIrfL4pip3uOg/j
-	6M34cP1T5v317SkAvUGA==;
+	List-Owner; bh=wmpoay+hHfLMFqsqOMdozADT803ZbLPk4xxpEatqilw=; b=NU59EIMxy/7Mkp
+	wgePZNMG7kddzVbwQIvQm9H9VfSIsGfx8TJSyRgwc3XEaFQ1o1T+Dr9dmfLRvbprOyASRczXyY9+c
+	NS+HZitdougn70sTeowA6schxX2K/dyVkCfoakn79/Zu/iChh7ecAmggqQ/jHZgRwaSqa22AoXWvB
+	4y6Dk1G5OtCUj2Ry/wbYvIe89anDk2WdXpEy9JwUvi0vb2fXwOnYkn7bHUpfkljhf6eSPS7od97eY
+	AI88zNPhCAljRCL34v+xa6ptocJ39PflzQiasnxY/+PguJqQyVsWjsnEmcqZrgJuGH8uxSYVGe5mT
+	Cmkp+9hxnjxK7Ubvoieg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeuN-0000000FRI5-1KEc;
-	Thu, 10 Dec 2026 14:14:07 +0000
-Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
+	id 1xbeuV-0000000FRNg-1lOY;
+	Thu, 10 Dec 2026 14:14:15 +0000
+Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeuL-0000000FRFw-0o8k
+	id 1xbeuS-0000000FRK6-0Zvr
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 14:14:06 +0000
-Received: by mail-wm1-x331.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so15200835e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 06:14:04 -0800 (PST)
+	Thu, 10 Dec 2026 14:14:14 +0000
+Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so6682645e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 06:14:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796912043; x=1797516843; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796912048; x=1797516848; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=A2IUibF3zCYJeOgEyvWgGNxnGmZzviFRA295/h5AceE=;
-        b=WrctSGq0sGbMjoAMVJ/eD8p2eUeBuLK7rNQic/BY29VMdp0DgMLOsrjdK1d39FF9EB
-         EQz6wTLI+SDMTyQo4ywS5S22EKSOgksNCkTEtHHuYoz+qcay//W7K+EbR52ykqs8GE3x
-         J8Bwcck+lrsiLTOxs2uixhKL3yNK/pBYFTGKIauOGtCEE0/sSSbAfz42UJXeTCRG9nhd
-         NIjZc+VeUV4eJK8gD0HhNaDsB1Cb9xokPUlH/cj9oUhVS30t4zip8MDz9G7x08Dzs9bc
-         CkiJhYC6Hko4ieRVSpguusUzoT0vJrjKVL6HupZL9H9CuRwXXo77/SOjfc2IfFgNbGJI
-         Z1aw==
+        bh=wmpoay+hHfLMFqsqOMdozADT803ZbLPk4xxpEatqilw=;
+        b=q0w/lRKq3L4qO5aV3ltSy5co8k4qejLY/4TcIvuFEkfgI9Dx+cNh3wE9a9MIH0gBR9
+         46mtATC4yqXYJgnYVLjvdKSc7pEDXsOHf0Mp0rQXMJt1rHKeiMgmfDGPpg+IlBSK7dUb
+         58dPE2KVYRyoj7GWwiVFu2n4aKhobhiV/MmvO7+H4jEBXxCha1XbTvN1IAQeoDrrTlwU
+         78H91H0bAct230Wd2RAUpcWt4vnOxSBoCcD/t+qzNoAfqeBNP+2y9pnXyPpD9cPcoVaA
+         xdc/hwBlYjq2XztLWva6z0zs54q90K/DTxAYv82hoR4higY6ZXPKdTj4X/JLjCyNuk7i
+         w6Kg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796912043; x=1797516843;
+        d=1e100.net; s=20260707; t=1796912048; x=1797516848;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=A2IUibF3zCYJeOgEyvWgGNxnGmZzviFRA295/h5AceE=;
-        b=mEpoCmlpULlQgc7DFsPR1CygR/0Pp5oFd0KCEIVe0AeQSQuQI7YmGuzT/0HilKY7PR
-         ruzKDXAk9+Ut+/HwKE/PsbeXv2/MruHPjqn3xODDAwwOQrcYFve8wR8flKp2xd10pEiF
-         Rcw/7+Mep3XlJYy0y3LYPrs5ueJJGh7zpxxE3vt6xbPbfWvikWNjgdGhk3hjsQzviDIp
-         /R3mQ2kZ7Kszx6CYHch4oMzsj3xwAL/MLs+nM4VJ0FSkHmAqKFVkuisteKR99wavc2AG
-         KKXpyTuRQ/IGVyXJR1xvaA/fEjYurllvDYa1tzs1oHhAoA3wU3VDqD0MgkzzumU9sYVu
-         GvIg==
-X-Forwarded-Encrypted: i=1; AL+hErHpQb072HEdUeF6s7HODeT2+ab/Jf3iBBBI7capTBwiTIx8O1l3rvzs1N9RwqFIriKiojwSvyogPVPj0kFrHKx9@lists.infradead.org
-X-Gm-Message-State: APuU4Z/k3b/hz31Cva6l2Rq1V3n93d65o1FZf2EHmG7cZbMcoI+wBpHj
-	+t+Dyw1wjoZkkFPfYijt2h3BX5LVy/7ot9cPETS9cdAvb6qZaGlt8Kz9
-X-Gm-Gg: AZFdTZewVWFoenuYFN7GJj85HXuw0gstd4RZM8eVSTeCK2vB839BGEEQH+NV+Kuma3t
-	aD/6d0+xXewVc4K8C+RrRoE2zcGbtjOALyrle3DKxwLJ9s2qpm+PgPIv5uGAcXpU65zhDCH025P
-	ddtrzxfZabYCp4ybih9gFv3QjP8cElR9gWus+XtYxJ7cX3pj0eT5SX8AmOhA//hMGYKEboRfOLr
-	Tjz6erk0q+7D6pWTKbb8yWGFMtkNhFAo4F5kjxhG43YqyJg0rwPmtorGcEk5qWweZJ6df/CZWVt
-	CvISThB4ZncbFr5ouPyr5M3EjVc31uZf1oItifosi8lRToAlARdSJlNcJiVrtSCiRgrmWluU8ls
-	aVovemyRf5BYwHCT1vBzhWE2vOgDPgy8Mh+b++qDJD7d7xCBZPflTSQvBuKBSC5z9HUGT3qkP1w
-	BjD0ObtIqvgYBDgV+lIfqM1KtX569M/y9wZBNkagALNevxJZ6Y0SvXsildC92+rlyGUr9UysaQY
-	3SN0o23bQGrV3QIOODt9a4W9Ijh8U7zP1zPDuMO3rxt6uOazMZZCHzD+spo1T9URR3OFqZLt/eX
-	Xkj0VoimhPmURTNPIx0OtFusFFZlUEAZFuP89B0jsJPqvQJIEI0TNLe73zLIwiM7L6Y8bME+ve0
-	FdMXEkiSIngyYnpeK2ETyEqMB7FMq
-X-Received: by 2002:a05:600c:828a:b0:4bc:2600:b6e6 with SMTP id 5b1f17b1804b1-4bc2600b8b9mr610705e9.31.1796912042990;
-        Thu, 10 Dec 2026 06:14:02 -0800 (PST)
+        bh=wmpoay+hHfLMFqsqOMdozADT803ZbLPk4xxpEatqilw=;
+        b=zY/1+aoKBd/xkfkK9Tc4JbxdP/GZKDq5ZZU8KVFH9yHh6jTz3R/6bkoZlo+Jl/FoGX
+         w3JOElMzZ9m95o56em1Ke01GqFLKPqxy0nrIfSVsEweGnfj38845RgnWK8ry+cpOFcVc
+         XMwmo2NUvMiHrrDHK0lQ7xpkQX268WHp362bX5h0NuIIvQpXvihGUNaVBDrMwJ6X7I83
+         56f4wRP3S6bh/K19GjxlhR0q6ZlgRzfbmO6OHeamZKbx+UrzaIaQDveAz690NvIyIy71
+         ccaRWptwTgCjL/fM3rwI1ftyd2jeXKq7hOKYVxHgH2u5eqGAS363s4lYEcf1u6mKNiVf
+         jD7A==
+X-Forwarded-Encrypted: i=1; AL+hErF0YjbbFAbh3m3ydGzDl9G0rUbg8HhTH7ctKKrqJyAFDq6JPc1WPK19LxJU/5sSEdJqE/jOofjUpAIA+DAEzB40@lists.infradead.org
+X-Gm-Message-State: APuU4Z+BmQRfZxnp/juNaYIGqKPSmu7SnG29ccM3vHodOQpQRdbkKY16
+	AApDwmx+M0Wx2N/NdhAT4yuET+COyP+DjgWDYbLrcwBl7SqSOcwZXuuq
+X-Gm-Gg: AZFdTZfUf8GqY/hEYTH9yS5LqyiEhww/OQmFZ42tXlT124YUNEJ7u6Za2csk/90fdpy
+	ByUHLkSTrn9HCSVGPgc+cS0t5BocuUDJwOxL/VavhfN7PM83r/s1rT2knVK8Waq4dw9Is/nfr4p
+	FskYWTFxGWCOmeqkE2zxhAIh/AwJ+DlAFEsw575jPl/6a6BkzJlR/jYzM6kyRksvAqQoi4ei61e
+	qt54D/RyjeAMsfVrcEY+fpC6xitIcGmZZ660AIIWUNAfC5c/VggBG/ZepOZCxwCH6UeTs1KHTZ0
+	LG/Sgob8b4ziuPFTt7MMSRcMjBQ0xtfpTJrUWfSMiznPkgce9HoZ8Lc3T9sUtEPF0wbICVUQ8by
+	NOjYXot0TNu3C+NWFqifrONtm8IZlN7p5EePvli6nne3xE6hf9RAoJHfRbm+evRlGl4IE4ethg5
+	aX4Rt6cxswpWVZRxxUpwdjUrAIk7EwMRohOvd38CX3B0c2Y+ouMJKz+ioBfn0sKPC8+qZ3Yvp4+
+	vWY5YGj0gsiqxZjykaCbtt3dpDjrTfh4XOpc7Eh7k48ktIgxF4m2D1dN+UqOsCrgkIxx29g6sWV
+	HH35osouk9WnbGkooeTb1BSm3JfYS1tc2CxgPrpdfrCJJ3HqT0GAnz+F3C6eUctCgV3NMzpnD+h
+	z+4ue1NCsBtXzd99S5iwY4+GJSxHyrg==
+X-Received: by 2002:a05:600c:4e8a:b0:4a2:133:45e1 with SMTP id 5b1f17b1804b1-4bc0ed48385mr115817015e9.24.1796912048384;
+        Thu, 10 Dec 2026 06:14:08 -0800 (PST)
 Received: from PKL-HASEEBA-LT.. ([223.123.15.109])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1ab0f803sm26137395e9.3.2026.12.10.06.13.57
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1ab0f803sm26137395e9.3.2026.12.10.06.14.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:14:02 -0800 (PST)
+        Thu, 10 Dec 2026 06:14:07 -0800 (PST)
 From: Haseeb Ashraf <haseebashraf091@gmail.com>
 To: maz@kernel.org,
 	Oliver Upton <oupton@kernel.org>,
@@ -89,9 +89,9 @@ Cc: Haseeb Ashraf <haseeb.ashraf@siemens.com>,
 	linux-arm-kernel@lists.infradead.org,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH 4/5] KVM: selftests: arm64: Test far away timer deadlines
-Date: Thu, 10 Dec 2026 19:13:27 +0500
-Message-ID: <23ef006479664dcf8634b52b89c45530eb6ed8bd.1796901286.git.haseeb.ashraf@siemens.com>
+Subject: [PATCH 5/5] KVM: selftests: arm64: Test the nested vtimer offset and an L2 timer
+Date: Thu, 10 Dec 2026 19:13:28 +0500
+Message-ID: <d876936c775d5a3f5f08427c174964212e72bb7e.1796901286.git.haseeb.ashraf@siemens.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796901286.git.haseeb.ashraf@siemens.com>
 References: <cover.1796901286.git.haseeb.ashraf@siemens.com>
@@ -99,8 +99,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_061405_260130_740F9FCA 
-X-CRM114-Status: GOOD (  18.59  )
+X-CRM114-CacheID: sfid-20261210_061412_264482_9E16A8D7 
+X-CRM114-Status: GOOD (  17.90  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -122,146 +122,222 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 
-Check that an enabled and unmasked timer stays unmet and signals
-nothing when its deadline is UINT64_MAX, or 2^63 + 100 ms, 2^63 + 1 ms,
-2^63 - 1 ms, 2^63 - 100 ms or 2^62 + 1 ms counts away from the
-counter, for a counter at 0 and at 2^62, and that CVAL and CTL read
-back as written, also after the vcpu was moved to another physical
-CPU. The counter moves on between the read and the write of CVAL, so
-the exact limits cannot be tested and the deadlines keep clear of them.
+The virtual timer of a guest hypervisor's guest is emulated by KVM
+while the guest hypervisor runs, and the guest hypervisor changes the
+counter of its guest through CNTVOFF_EL2: NV2 turns that into a memory
+access that KVM does not see. Check what the guest hypervisor reads
+back through the EL02 registers, which needs ECV to trap them:
 
-Also check that a vcpu that waits for an interrupt, with a far
-deadline on one timer and a near one on the other, wakes up for the
-near one, not before it and not for the far one. This is a functional
-test; it does not prove that WFI blocked or that KVM did not rearm the
-background timer early.
+ - A deadline UINT64_MAX counts away, or a minute ahead, is not met,
+   and CVAL reads back as written.
+ - Moving the counter past the deadline and back is seen by the next
+   read of CTL, without CVAL and CTL being touched.
 
-Some HW (AmpereOne AC04_CPU_14) inverts the timer condition for a
-deadline that is 2^63 or more counts away: a guest that writes all
-ones to disable a timer then gets an interrupt that never goes away.
+With a vGICv3, also enter an L2 guest with a non-zero virtual offset.
+Check the counter, all-ones CVAL readback and status, and that a normal
+deadline delivers the virtual timer interrupt no earlier than its
+deadline. Skip this part if a vGICv3 is unavailable.
 
 Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 ---
- .../kvm/arm64/arch_timer_edge_cases.c         | 99 +++++++++++++++++++
- 1 file changed, 99 insertions(+)
+ tools/testing/selftests/kvm/arm64/hello_el2.c | 160 +++++++++++++++++-
+ 1 file changed, 159 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c b/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-index d46799ff91dc..6d216e73059c 100644
---- a/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-+++ b/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-@@ -587,6 +587,102 @@ static void test_timers_sanity_checks(enum arch_timer timer)
- 	timers_sanity_checks(timer, true);
- }
+diff --git a/tools/testing/selftests/kvm/arm64/hello_el2.c b/tools/testing/selftests/kvm/arm64/hello_el2.c
+index 3bd3596f5fb1..793cc3065cfa 100644
+--- a/tools/testing/selftests/kvm/arm64/hello_el2.c
++++ b/tools/testing/selftests/kvm/arm64/hello_el2.c
+@@ -8,9 +8,130 @@
+ #include "processor.h"
+ #include "test_util.h"
+ #include "ucall.h"
++#include "arch_timer.h"
++#include "gic.h"
++#include "gic_v3.h"
  
-+static void check_far_deadline(enum arch_timer timer, uint64_t cval)
-+{
-+	uint32_t ctl = timer_get_ctl(timer);
+ #include <asm/sysreg.h>
+ 
++static bool has_vgic;
++static u32 l2_vtimer_irq;
++static u32 l2_timer_irqs;
++static u64 l2_irq_time;
 +
-+	GUEST_ASSERT_EQ(timer_get_cval(timer), cval);
-+	GUEST_ASSERT_EQ(ctl & (CTL_ENABLE | CTL_IMASK | CTL_ISTATUS), CTL_ENABLE);
++static void l2_irq_handler(struct ex_regs *regs)
++{
++	u32 intid = gic_get_and_ack_irq();
++
++	GUEST_ASSERT_EQ(intid, l2_vtimer_irq);
++	WRITE_ONCE(l2_irq_time, timer_get_cntct(VIRTUAL));
++	timer_set_ctl(VIRTUAL, CTL_IMASK);
++	WRITE_ONCE(l2_timer_irqs, READ_ONCE(l2_timer_irqs) + 1);
++	gic_set_eoi(intid);
 +}
 +
-+/*
-+ * A deadline 2^63 counts or more away must not be met, and must not
-+ * signal anything, whatever the counter. Some HW (AmpereOne AC04_CPU_14)
-+ * gets this wrong. Deadlines are relative to the counter, and on both
-+ * sides of the limit.
-+ */
-+static void test_far_deadlines(enum arch_timer timer)
++static void guest_l2_code(void)
 +{
-+	uint64_t slack = msec_to_cycles(100);
-+	uint64_t fine = msec_to_cycles(1);
-+	uint64_t cnts[] = { 0, BIT_ULL(62) };
-+	/*
-+	 * Counts from the counter, read before CVAL is written: the counter moves
-+	 * on in between, so the exact limits cannot be hit and the deadlines stay
-+	 * clear of them. UINT64_MAX stands for an absolute deadline.
-+	 */
-+	uint64_t deltas[] = {
-+		UINT64_MAX,
-+		BIT_ULL(63) + slack,
-+		BIT_ULL(63) + fine,
-+		BIT_ULL(63) - fine,
-+		BIT_ULL(63) - slack,
-+		BIT_ULL(62) + fine,
-+	};
-+	uint64_t cval;
-+	int i, j;
++	u64 margin = msec_to_cycles(1000);
++	u64 before, counter, after, deadline;
 +
-+	for (i = 0; i < ARRAY_SIZE(cnts); i++) {
-+		for (j = 0; j < ARRAY_SIZE(deltas); j++) {
-+			local_irq_disable();
-+			reset_timer_state(timer, cnts[i]);
-+
-+			cval = deltas[j];
-+			if (cval != UINT64_MAX)
-+				cval += timer_get_cntct(timer);
-+
-+			set_cval_irq(timer, cval, CTL_ENABLE);
-+			local_irq_enable();
-+			isb();
-+
-+			check_far_deadline(timer, cval);
-+			userspace_migrate_vcpu();
-+			check_far_deadline(timer, cval);
-+
-+			/* An unmasked timer that fires early shows up as an IRQ */
-+			sleep_poll(timer, TIMEOUT_NO_IRQ_US);
-+			check_far_deadline(timer, cval);
-+			assert_irqs_handled(0);
-+
-+			timer_set_ctl(timer, CTL_IMASK);
-+		}
-+	}
-+}
-+
-+/*
-+ * A vcpu that waits for an interrupt with a far deadline on one timer and a
-+ * near one on the other must eventually receive the near interrupt, not the
-+ * far one. This does not prove that the vCPU blocked or that its background
-+ * timer was never rearmed early.
-+ */
-+static void test_far_deadline_wfi(enum arch_timer timer)
-+{
-+	enum arch_timer near_timer = timer == VIRTUAL ? PHYSICAL : VIRTUAL;
-+	uint64_t delay = msec_to_cycles(30);
-+	uint64_t start;
-+
-+	local_irq_disable();
-+	atomic_set(&shared_data.handled, 0);
-+	atomic_set(&shared_data.spurious, 0);
-+
-+	timer_set_cval(timer, UINT64_MAX);
-+	timer_set_ctl(timer, CTL_ENABLE);
-+
-+	start = timer_get_cntct(near_timer);
-+	timer_set_cval(near_timer, start + delay);
-+	timer_set_ctl(near_timer, CTL_ENABLE);
-+
-+	wait_for_non_spurious_irq();
-+
-+	GUEST_ASSERT(timer_get_cntct(near_timer) - start >= delay);
-+	assert_irqs_handled(1);
-+	check_far_deadline(timer, UINT64_MAX);
-+
-+	timer_set_ctl(timer, CTL_IMASK);
-+	timer_set_ctl(near_timer, CTL_IMASK);
++	GUEST_ASSERT_EQ(get_current_el(), 1);
++	gic_init(GIC_V3, 1);
++	gic_irq_enable(l2_vtimer_irq);
 +	local_irq_enable();
++
++	before = timer_get_cntct(PHYSICAL);
++	counter = timer_get_cntct(VIRTUAL);
++	after = timer_get_cntct(PHYSICAL);
++	GUEST_ASSERT(before <= UINT64_MAX - margin);
++	GUEST_ASSERT(after <= UINT64_MAX - margin);
++	GUEST_ASSERT(counter >= before + margin);
++	GUEST_ASSERT(counter <= after + margin);
++	GUEST_ASSERT(counter < UINT64_MAX - msec_to_cycles(3000));
++
++	timer_set_cval(VIRTUAL, UINT64_MAX);
++	timer_set_ctl(VIRTUAL, CTL_ENABLE);
++	GUEST_ASSERT_EQ(timer_get_cval(VIRTUAL), UINT64_MAX);
++	GUEST_ASSERT_EQ(timer_get_ctl(VIRTUAL) & CTL_ISTATUS, 0);
++	deadline = timer_get_cntct(VIRTUAL) + msec_to_cycles(100);
++	while (timer_get_cntct(VIRTUAL) < deadline)
++		cpu_relax();
++	GUEST_ASSERT_EQ(READ_ONCE(l2_timer_irqs), 0);
++	GUEST_ASSERT_EQ(timer_get_ctl(VIRTUAL) & CTL_ISTATUS, 0);
++
++	deadline = timer_get_cntct(VIRTUAL) + msec_to_cycles(50);
++	timer_set_cval(VIRTUAL, deadline);
++	while (!READ_ONCE(l2_timer_irqs) &&
++	       timer_get_cntct(VIRTUAL) < deadline + msec_to_cycles(1000))
++		cpu_relax();
++	GUEST_ASSERT_EQ(READ_ONCE(l2_timer_irqs), 1);
++	GUEST_ASSERT(READ_ONCE(l2_irq_time) >= deadline);
++
++	GUEST_DONE();
 +}
 +
- static void test_set_cnt_after_tval_max(enum arch_timer timer, irq_wait_method_t wm)
- {
- 	local_irq_disable();
-@@ -864,6 +960,9 @@ static void guest_code(enum arch_timer timer)
- 		guest_run_iteration(timer);
- 	}
- 
-+	test_far_deadlines(timer);
-+	test_far_deadline_wfi(timer);
++static void enter_l2(void)
++{
++	u64 hcr = read_sysreg(hcr_el2);
 +
- 	test_long_timer_delays(timer);
++	write_sysreg(-msec_to_cycles(1000), cntvoff_el2);
++	write_sysreg(BIT(10) | BIT(11), cnthctl_el2);
++	write_sysreg_s(ICC_SRE_EL2_ENABLE | ICC_SRE_EL2_SRE, SYS_ICC_SRE_EL2);
++	write_sysreg(hcr & ~(HCR_EL2_TGE | HCR_EL2_IMO | HCR_EL2_FMO), hcr_el2);
++	write_sysreg((u64)guest_l2_code, elr_el2);
++	write_sysreg(PSR_MODE_EL1h | PSR_I_BIT | PSR_F_BIT, spsr_el2);
++	isb();
++	asm volatile("eret");
++	__builtin_unreachable();
++}
++
++/*
++ * The virtual timer of a guest hypervisor's guest is emulated by KVM while
++ * the guest hypervisor runs, and the guest hypervisor changes the counter of
++ * its guest through CNTVOFF_EL2, which NV2 turns into a memory access that
++ * KVM does not see. Check what the guest hypervisor reads back: a deadline
++ * far away stays unmet, and moving the counter past the deadline and back is
++ * seen by the next read, without CVAL and CTL being touched.
++ */
++static void test_timer_offset(void)
++{
++	u64 offset = read_sysreg(cntvoff_el2);
++	u64 margin = msec_to_cycles(60000);
++	u64 now = timer_get_cntct(PHYSICAL);
++	u64 cval = now + margin;
++
++	GUEST_ASSERT(now < INT64_MAX - margin);
++
++	/* An all-ones deadline is not met, and reads back */
++	write_sysreg_s(CTL_IMASK, SYS_CNTV_CTL_EL02);
++	write_sysreg(0, cntvoff_el2);
++	write_sysreg_s(UINT64_MAX, SYS_CNTV_CVAL_EL02);
++	write_sysreg_s(CTL_ENABLE | CTL_IMASK, SYS_CNTV_CTL_EL02);
++	isb();
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_CNTV_CVAL_EL02), UINT64_MAX);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_CNTV_CTL_EL02) & CTL_ISTATUS, 0);
++
++	/* So is a deadline a minute ahead */
++	write_sysreg_s(cval, SYS_CNTV_CVAL_EL02);
++	isb();
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_CNTV_CVAL_EL02), cval);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_CNTV_CTL_EL02) & CTL_ISTATUS, 0);
++
++	/* Move the counter past the deadline, and back: CVAL and CTL are untouched */
++	write_sysreg(-2 * margin, cntvoff_el2);
++	isb();
++	GUEST_ASSERT(read_sysreg_s(SYS_CNTV_CTL_EL02) & CTL_ISTATUS);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_CNTV_CVAL_EL02), cval);
++	write_sysreg(0, cntvoff_el2);
++	isb();
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_CNTV_CTL_EL02) & CTL_ISTATUS, 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_CNTV_CVAL_EL02), cval);
++
++	write_sysreg_s(0, SYS_CNTV_CTL_EL02);
++	write_sysreg(offset, cntvoff_el2);
++	isb();
++}
++
+ static void guest_code(void)
+ {
+ 	u64 mmfr0 = read_sysreg_s(SYS_ID_AA64MMFR0_EL1);
+@@ -36,6 +157,13 @@ static void guest_code(void)
+ 	else
+ 		GUEST_ASSERT_EQ(e2h0, ID_AA64MMFR4_EL1_E2H0_NI_NV1);
+ 
++	/* Trapping the EL02 timer registers, so that reads are exact, needs ECV */
++	if (SYS_FIELD_GET(ID_AA64MMFR0_EL1, ECV, mmfr0))
++		test_timer_offset();
++
++	if (has_vgic)
++		enter_l2();
++
  	GUEST_DONE();
  }
+ 
+@@ -45,7 +173,7 @@ int main(void)
+ 	struct kvm_vcpu *vcpu;
+ 	struct kvm_vm *vm;
+ 	struct ucall uc;
+-	u64 hcr;
++	u64 hcr, stack, tcr, tcr_mask;
+ 
+ 	TEST_REQUIRE(kvm_check_cap(KVM_CAP_ARM_EL2));
+ 
+@@ -54,6 +182,36 @@ int main(void)
+ 	kvm_get_default_vcpu_target(vm, &init);
+ 	init.features[0] |= BIT(KVM_ARM_VCPU_HAS_EL2);
+ 	vcpu = aarch64_vcpu_add(vm, 0, &init, guest_code);
++
++	has_vgic = vm->arch.has_gic;
++	if (has_vgic) {
++		vcpu_device_attr_get(vcpu, KVM_ARM_VCPU_TIMER_CTRL,
++				     KVM_ARM_VCPU_TIMER_IRQ_VTIMER, &l2_vtimer_irq);
++		vm_init_descriptor_tables(vm);
++		vm_install_exception_handler(vm, VECTOR_IRQ_CURRENT, l2_irq_handler);
++		vcpu_init_descriptor_tables(vcpu);
++		stack = vm_alloc(vm, 4 * vm->page_size, KVM_UTIL_MIN_VADDR);
++		vcpu_set_reg(vcpu, ARM64_CORE_REG(sp_el1), stack + 4 * vm->page_size);
++		vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_VBAR_EL1),
++			     vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_VBAR_EL2)));
++		vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_TTBR0_EL1),
++			     vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_TTBR0_EL2)));
++		tcr_mask = GENMASK_ULL(5, 0) | TCR_IRGN0_MASK | TCR_ORGN0_MASK |
++			   TCR_SH0_MASK | TCR_TG0_MASK | TCR_IPS_MASK | TCR_DS;
++		tcr = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_TCR_EL1)) & ~tcr_mask;
++		tcr |= vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_TCR_EL2)) & tcr_mask;
++		vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_TCR_EL1), tcr);
++		vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_MAIR_EL1),
++			     vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_MAIR_EL2)));
++		vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_SCTLR_EL1),
++			     vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_SCTLR_EL1)) |
++			     SCTLR_ELx_M | SCTLR_ELx_C | SCTLR_ELx_I);
++		vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_CPACR_EL1), 3 << 20);
++	} else {
++		printf("SKIP: L2 timer test requires a vGICv3\n");
++	}
++	sync_global_to_guest(vm, has_vgic);
++	sync_global_to_guest(vm, l2_vtimer_irq);
+ 	kvm_arch_vm_finalize_vcpus(vm);
+ 
+ 	vcpu_run(vcpu);
 -- 
 2.43.0
 
