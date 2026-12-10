@@ -2,70 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C170606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 23:19:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 936D6606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 23:40:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SodT2NBC;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTpG0alS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=evwOL9We;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FFj2gR7X
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=B+JEues0TW+EgogU0bKhlHDWMCGWMRidoq+kgGW7nCU=; b=SodT2NBC8tq7P6P/You6SjO1Uh
-	jFT7PXrHc4/eav2ZJkY52v2fnZ/LWDvF8JFzmp9as5kc/q0y+mLa3bweTUiYKBFQXGi1V/+zUL5fM
-	so1+TW3Q32j8SWSNrHsGqW/QnmYw1r4C5EqXPCDC5FuL9eLE5ns1aSvHW09Qgd8Ar3dCIzuG3/G3P
-	bpTrbOh5pVm4vwCphImakfV8fY76UkulC0nMsKqcwzws/UIbLgNW0rZjG+V4UbrpJWUC8lOLWRd05
-	xNN5CcT6BEQZKK97aF8/B5OGLqMvRhF5imIa4oa7obJ98sqixeA/kNT3bfiIUmAwDa3wkFSntwiRk
-	6PaYk57Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=WiHcRmN6at929tFZbfGItr1zCBmg3AqkRtBdLF622rI=; b=evwOL9WepZk+mw
+	37J3lvUHW5KlWAiD6rcQleP5inZS6hgdaeHdPN0Z9GdxeEsIVGQUuKvkOYyTJld4ILLApzFIbKHUq
+	zT4nKdKV7Vhu/y6StTvH3mMxDSGAd8KjWWWE+nxHBunZ6LIBwgsdr0nAo/Rxy3x6Kco1q1aOGRoec
+	TSwN8oPsXKvRsWG4pl/ufzSjMS84utSAMRtSfDFC1GieSAA7nZRKWNBNZW4WYb1U++6KMakGUyFLc
+	DMZi8Osvuq2Yzq6txlkTQ9tvt9G4DLwskwOTF8OB8qG/fKaLDYOtASoJacuiPpK/N/FSTr+AfYnec
+	I7n+ez9XhGJQlk/jRM3g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbnQU-0000000GpwN-2CLV;
-	Thu, 10 Dec 2026 23:19:50 +0000
+	id 1xbnk1-0000000Grhj-0IeD;
+	Thu, 10 Dec 2026 23:40:01 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbnQN-0000000GpvR-3GAI
+	id 1xbnjz-0000000Grh7-1Q3n
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 23:19:43 +0000
+	Thu, 10 Dec 2026 23:39:59 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 77511443DE;
-	Thu, 10 Dec 2026 23:19:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09FDB1F0092B;
-	Thu, 10 Dec 2026 23:19:41 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B2699451D5
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 23:39:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 966781F00A13
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 23:39:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796944783;
-	bh=B+JEues0TW+EgogU0bKhlHDWMCGWMRidoq+kgGW7nCU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hTpG0alSVd1/G0Sl7lv6qgNiHJxGMOTjkLD4i0woehpaUBj/IqZJGCf3mMQC+7qti
-	 Sdeqc+vbJ8NPPVsQGjdkHRkvgWX+5dTS8VKMtZF/dDYI6BFINAtZI0N7p3M31Lpyqs
-	 pA32+BftS7Czx/ABQVKVxx12Usl2zrWBHuTtQrgbmwKiprg/tc9hR1xKK6KFnfHLUA
-	 hBLQ/QW6O13FxoABb41KnPLkghoSm+t3j74ftYedi9BUNDprJ8ci8bQz01kW2Yo+Ed
-	 Qx+TD3zw7TgXTbab7tarXa6fRAxVbcXHmL1ndw88fHWTxZbNFFlCUHCGjIscm/4dga
-	 8a1EWFZEOA93w==
-Subject: Re: [PATCH net v3 2/2] net: stmmac: retry a failed RX refill from a timer
-From: netdev-bot+sashiko@kernel.org
-To: Anandu.Padinhare@electrifex.com
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, mcoquelin.stm32@gmail.com,
- alexandre.torgue@foss.st.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org,
- rmk+kernel@armlinux.org.uk, cfsworks@gmail.com, nb@tipi-net.de,
- david.wu@rock-chips.com, lorenzo@kernel.org, contact@c127.dev,
- stable@vger.kernel.org
-Date: Thu, 10 Dec 2026 23:19:41 +0000
-Message-ID: <179694478159.3148.15097576649671764579@kernel.org>
-In-Reply-To: <MA0PR01MB9217C91E66D2496FAF4A922BFD572@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
-References: <MA0PR01MB9217C91E66D2496FAF4A922BFD572@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796945998;
+	bh=WiHcRmN6at929tFZbfGItr1zCBmg3AqkRtBdLF622rI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=FFj2gR7XtI7uJPefHuopYB/2PRMMHSmSaDx6x7KUl+ELEvwNWY/+r60kbyfAyTRbD
+	 O9H2zJBG+4BsmdFk2bb3BpCVWRlZWnVvF/44oEaK174hpf9RAcFi1tiAYghY4mNkFQ
+	 l0I3pCSIbIma302hDqS9qfttP4qrIedz19ytnoWfzwYhkADJMWnulADgSpCMFlkVSz
+	 0s5R93/tMrryOb3YBuql5JyUbW1AjLFjJmTLUjtjPhmiJNInG6m7rWVhhicXSojPEg
+	 JkI9Letnv3yJIdx3uMyI3cFlPdU1jXXRJTrBgEIcHt+26htQ5KLo4Cofq+TKC4jdxw
+	 kejIKBPkgsJ8Q==
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b00804c30aso1348311fa.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 15:39:58 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHxQ3LgQkmtCJnrSjqR6/UZgpPdrzEr+xi1d7Gm0xMXQQLfg04dIJjCWF6qxkCVlklZVq3CjX+0ALAubOQrJDyw@lists.infradead.org
+X-Gm-Message-State: AB4q+uEMY6RsVvgf0YoE0xI3Alzgp+yHeBZzNlGiwpdFeI6rKIneT1xb
+	yXzRcR2oVD7LcosaQXMwlXkY+TqbP1suaYsVcM0FBidE/pxDAM1pZq6DTQew2AlaDyXcH4UBTs4
+	XXbJUHOghyjiFrZrYFOAvR8LXrkvZrWA=
+X-Received: by 2002:a05:6512:3b10:b0:5c1:4ede:6fcb with SMTP id
+ 2adb3069b0e04-5c50739eeabmr33414e87.8.1796945997265; Thu, 10 Dec 2026
+ 15:39:57 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+References: <20261015142552.4128028-1-ryan.roberts@arm.com>
+ <20261015142552.4128028-10-ryan.roberts@arm.com> <CAD++jLmnVpGm9pG_g777yz6XvbyAgTBCM5moYy=gAeenhjQSEg@mail.gmail.com>
+In-Reply-To: <CAD++jLmnVpGm9pG_g777yz6XvbyAgTBCM5moYy=gAeenhjQSEg@mail.gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 11 Dec 2026 00:39:42 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnsUEHK4b8+5X4tHru7xdBr30rLSc0OrWeo+7do-ceR_Q@mail.gmail.com>
+X-Gm-Features: Aa3M54rsBAhZzji6oE0mr7LwxAtlLUiatNS9rPyMPmQ_GR14ZOs1Z6JbAoOwfBQ
+Message-ID: <CAD++jLnsUEHK4b8+5X4tHru7xdBr30rLSc0OrWeo+7do-ceR_Q@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 09/15] misc/arm-cla: Add userspace interface
+To: Ryan Roberts <ryan.roberts@arm.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann <arnd@arndb.de>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+	Alex Williamson <alex@shazbot.org>, Jason Gunthorpe <jgg@nvidia.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jean-Philippe Brucker <jpb@kernel.org>, Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	kvmarm@lists.linux.dev, kvm@vger.kernel.org, devicetree@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org, 
+	morten.rasmussen@arm.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,188 +86,68 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Hi Ryan,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+following up on this because I thought about it some and
+have something to add.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On Tue, Nov 24, 2026 at 10:40=E2=80=AFPM Linus Walleij <linusw@kernel.org> =
+wrote:
 
-- [Medium] net: stmmac: stmmac_rx_refill_timer() leaves RX DMA IRQ
-  unmasked
-- [Low] Stable backport dependency not recorded.
+> As you mention that this absolutely will not work unless the process
+> (task) is tied to the current CPU, this should be verified and enforced.
+>
+> Obviously the task is running on the CPU it is running on when it
+> gets here. What we need to ascertain is that it absolutely cannot migrate=
+.
+>
+> Essentially it needs to execute as a userspace version of a
+> CPU-local workqueue or other CPU-bound kernel daemon
+> that uses kthread_bind().
+>
+> You *can* of course pin a process/task to a CPU with
+> sched_setaffinity() in userspace and at a minimum this
+> chardev should not be allowed to be opened unless the
+> process has already done this and the affinity is set to the
+> current CPU and the current CPU only.
+>
+> You want this to be enforced, but userspace does not provide
+> a way to irrevocably bind a task to a certain CPU. Interestingly
+> the kernel does, PF_NO_SETAFFINITY which is used in
+> kthread.c. The only thing (I think) that can affect a task with
+> PF_NO_SETAFFINITY is CPU hotplug.
+>
+> So I suggest that you might want to pursue some syscall
+> extention to sched_setaffinity() such that PF_NO_SETAFFINITY
+> is set on the process inside the kernel after creation, and then
+> cla_file_open() should verify that the affinity is set to the
+> current CPU only, and that PF_NO_SETAFFINITY is set.
 
---
+I realized I have another instance of a similar problem on my
+desk: it is apparently perfectly legal to have Cortex-A7 SMP
+systems where only one CPU supports hwfpe. The Broadcom
+BCM6846 has this.
 
-net: stmmac: retry a failed RX refill from a timer
+Now that is a low-end ARM32 system, but it has the same
+very issue: if you start an APP using hwfpe on CPU0 it
+absolutely must not be migrated to CPU1.
 
-When a poll leaves at most STMMAC_RX_REFILL_THRESH slots with the DMA,
-this patch arms a per-channel timer that schedules RX NAPI about 10 ms
-later, so a page_pool refill that failed gets retried without an RX
-interrupt. It also moves the dirty_rx check in stmmac_rx() so it runs
-before the descriptor status is read. When the refill then succeeds,
-stmmac_rx() returns the full budget so NAPI polls again.
+In this case that should be hammered down by the ELF loader
+perhaps. But it requires the same very strict pinning mechanism
+as you need for your patch series.
 
-Link: https://lore.kernel.org/netdev/20260331195927.3353cc6d@kernel.org/
-Link: https://lore.kernel.org/netdev/20260402174049.0ac088cc@kernel.org/
+Since there exist hardware-dictated usecases that need
+"very strict pinning" of tasks, this is something that the kernel
+should support and we need to talk to the scheduler people
+about this.
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 15c6fb5319650..b9fa2d65dc062 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-
-[ ... ]
-
-> @@ -284,6 +315,10 @@ static void __stmmac_disable_all_queues(struct stmmac_priv *priv)
->  		if (queue < tx_queues_cnt)
->  			napi_disable(&ch->tx_napi);
->  	}
-> +
-> +	/* With NAPI disabled no poll can re-arm the refill timers */
-> +	for (queue = 0; queue < rx_queues_cnt; queue++)
-> +		timer_delete_sync(&priv->channel[queue].rx_refill_timer);
->  }
-
-[Severity: Low]
-Should the applied commit message record the stable dependency on the
-previous patch in the series?
-
-stmmac_setup_tc_block_cb() calls __stmmac_disable_all_queues(), so a
-cls_u32 or flower offload change now cancels a pending refill timer. After
-that, only the poll loop added by "net: stmmac: poll RX after the tc block
-callback re-enables NAPI" can re-arm it:
-
-stmmac_setup_tc_block_cb() {
-    __stmmac_disable_all_queues(priv);
-    ...
-    stmmac_enable_all_queues(priv);
-    ...
-    local_bh_disable();
-    for (queue = 0; queue < priv->plat->rx_queues_to_use; queue++) {
-        ...
-            napi_schedule(&ch->rx_napi);
-    }
-    local_bh_enable();
-}
-
-Suppose a stable tree takes this patch without that one. A tc change
-during memory pressure would then cancel the retry with nothing to re-arm
-it. RX could stay stalled, which is the failure the commit message says
-this patch fixes.
-
-The applied message has a bare Cc: stable and a Fixes: tag for the initial
-driver commit. The only mention of the other patch is this sentence:
-
-    With this patch and the previous one, receive came back by
-    itself in every run
-
-The explicit dependency is only in the v3 changelog below the --- line,
-and that changelog is dropped when the patch is applied. Could a
-prerequisite note be added to the Cc: stable line, as described in
-Documentation/process/stable-kernel-rules.rst?
-
-There is a similar question for stmmac_rx(). The at_dirty change reworks
-the dirty_rx check added by 0bb05e6adfa9 ("net: stmmac: Prevent NULL deref
-when RX memory exhausted"). It also fixes the missed-frame behaviour that
-commit introduced. Should 0bb05e6adfa9 also be named, either in a Fixes:
-tag or as a stable prerequisite?
-
-[ ... ]
-
-> @@ -263,6 +265,35 @@ static void stmmac_verify_args(void)
->  		pr_warn("stmmac: module parameter 'flow_ctrl' is obsolete - please remove from your module configuration\n");
->  }
->  
-> +/* The RX DMA suspends once it has used all its buffers, and not every core
-> + * raises an interrupt that schedules RX NAPI when that happens, so a refill
-> + * that failed for lack of memory might never be retried. Retry it from a
-> + * timer when few slots are left with the DMA.
-> + */
-> +static bool stmmac_rx_refill_needed(struct stmmac_priv *priv, u32 queue)
-> +{
-> +	struct stmmac_rx_queue *rx_q = &priv->dma_conf.rx_queue[queue];
-> +
-> +	return CIRC_SPACE(rx_q->cur_rx, rx_q->dirty_rx,
-> +			  priv->dma_conf.dma_rx_size) < STMMAC_RX_REFILL_THRESH;
-> +}
-> +
-> +static void stmmac_rx_refill_timer_arm(struct stmmac_channel *ch)
-> +{
-> +	unsigned long expires = jiffies +
-> +				msecs_to_jiffies(STMMAC_RX_REFILL_RETRY_MS);
-> +
-> +	if (!timer_pending(&ch->rx_refill_timer))
-> +		mod_timer(&ch->rx_refill_timer, expires);
-> +}
-> +
-> +static void stmmac_rx_refill_timer(struct timer_list *t)
-> +{
-> +	struct stmmac_channel *ch = timer_container_of(ch, t, rx_refill_timer);
-> +
-> +	napi_schedule(&ch->rx_napi);
-> +}
-> +
->  static void __stmmac_disable_all_queues(struct stmmac_priv *priv)
->  {
->  	u8 rx_queues_cnt = priv->plat->rx_queues_to_use;
-
-[Severity: Medium]
-Does stmmac_rx_refill_timer() need to mask the RX DMA interrupt before
-it schedules NAPI?
-
-stmmac_napi_poll_rx() arms rx_refill_timer, then usually completes NAPI
-and calls stmmac_enable_dma_irq() for the channel, so the RX interrupt
-is unmasked by the time the timer fires. The callback then calls
-napi_schedule() directly and leaves it unmasked. The two existing
-places that schedule NAPI for a channel, stmmac_napi_check() and the
-sibling stmmac_tx_timer(), mask the channel interrupt first:
-
-    if (likely(napi_schedule_prep(napi))) {
-        unsigned long flags;
-
-        spin_lock_irqsave(&ch->lock, flags);
-        stmmac_disable_dma_irq(priv, priv->ioaddr, ch->index, 0, 1);
-        spin_unlock_irqrestore(&ch->lock, flags);
-        __napi_schedule(napi);
-    }
-
-With the interrupt left unmasked, the poll started by the timer runs
-with RX interrupts live. If the refill now succeeds, stmmac_rx_refill()
-restarts the RX DMA, and if the poll stopped at dirty_rx, stmmac_rx()
-returns limit so NAPI stays scheduled. Each RX interrupt that arrives
-meanwhile goes through stmmac_napi_check(), where napi_schedule_prep()
-fails because NAPIF_STATE_SCHED is already set. That sets
-NAPIF_STATE_MISSED and skips stmmac_disable_dma_irq(), so the mask is
-never applied. When a poll finally completes under budget,
-napi_complete_done() sees MISSED and reschedules, so the interrupt
-stays unmasked across polls for as long as frames keep arriving.
-
-On cores without RIWT (use_riwt == 0), stmmac_rx_need_ic() sets IC on
-every descriptor, so this is one hard interrupt per frame while NAPI
-is already polling, which is the load NAPI masking exists to avoid.
-It is not a stall, and it clears once traffic pauses long enough for a
-poll to finish with no interrupt in between. But it lands in exactly
-the recovery path this patch adds, under memory pressure with a burst
-of traffic waiting.
-
-Could the callback follow stmmac_tx_timer() instead, using
-napi_schedule_prep(), then stmmac_disable_dma_irq(priv, priv->ioaddr,
-ch->index, 1, 0) under ch->lock, then __napi_schedule()? That looks
-safe against teardown too. napi_disable() leaves NAPIF_STATE_SCHED set
-before timer_delete_sync() runs, so napi_schedule_prep() would fail
-without touching the DMA registers.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/MA0PR01MB9217FBE758C5792E5F413750FD572%40MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM
+Yours,
+Linus Walleij
 
