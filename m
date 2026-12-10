@@ -2,81 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2306606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:30:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E617D606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:33:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nx5BcK5p;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLtqAbp7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wC6WuNh/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kBwUXuB6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=g4zcaKmicO7EkAoTlajFaGCSiZklBQn9lahJC98/yc4=; b=nx5BcK5pT2WiSv
-	3AZ15GKrsDergpa/Kmj6qTGgTDONLq4rCTixKPfDts91J4mW+uZVPVss1WWwW/UG0ntsVtj1ZmK/8
-	BTqFhbU5lyta0z0yL+c/sQtvgD+Zj1KeoPuxM0Kk2IIsMUQqMfDxOTNYa/e8HEVmYj1JL3hT9lESk
-	VAWT+OZg+dS5LWyVOU4F6Y/tcXdPzvtfXCWMjJH4cuA71iAYNWeKkJKSsHfx4f/AenQeh/4airNZ+
-	tabRpevRgIQryKAwwvjJFdvJoi1ALhTCyvGLkW7gICQ7qvlah3ArvYZ2QwrrchbAr+OcC+JaQGkfn
-	J+0CvnWyeLzvt+5Uj3Ww==;
+	List-Owner; bh=Yqp8b1/jqEeixdQ2nqxKP3pIciYEcjx+YBJJW7CALeI=; b=wC6WuNh/6CWaTu
+	UPsoBq4EXPF8U0QK6xES4HpcTToRCZf+O9w7AXPvyfEMpyvJzVD7jgZ0AKHtrVXnybgtEiHRDvvT7
+	2+H5g59dctbRKTy1JFNN0fUAMAnXmQ9zOPcchugR0xvYKixz/FkZU/jPLMBvFczmwbfUSslhh5Kjp
+	o10X+VrfTRWVZO5cy41dvyQ8Q5OwJpkb1tMI5wHk64aDWwhzTB5p4F2fqYUUBXzq0MXeiNn6muZjQ
+	H/hVzG8jv/tNU9o8D6fS/RWGGDzpijCMoRw7OD34ApG7UapptGqLMUYEFhZO8rhf6nQlO2Zx/ZLoD
+	HKT81qG7F9UNEsUWXKkw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdHc-0000000EzfZ-1XJG;
-	Thu, 10 Dec 2026 12:30:00 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbdKt-0000000F00m-2voU;
+	Thu, 10 Dec 2026 12:33:23 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdHb-0000000EzfL-0TcW
+	id 1xbdKs-0000000F00Z-3jvD
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 12:29:59 +0000
+	Thu, 10 Dec 2026 12:33:22 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 73EB4627D1
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 12:29:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CD8A1F00A24
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 12:29:58 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6A3B54555F
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 12:33:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E6691F00A12
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 12:33:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796905798;
-	bh=g4zcaKmicO7EkAoTlajFaGCSiZklBQn9lahJC98/yc4=;
+	s=k20260515; t=1796906002;
+	bh=Yqp8b1/jqEeixdQ2nqxKP3pIciYEcjx+YBJJW7CALeI=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=CLtqAbp7HxSDLfMdQepW64xdtCf/xOO+uDbohRZkcFpzzk4fzxCgPDCELnnwBiL0d
-	 tTR+xmppy7/yJtCTYQePwHH4yIKaZqjqgWSkoiPMKKyCjTcJADBoz5xZ0S75Po3ylz
-	 R7RblrsduywVK5a5t52Hbfmf2tm5atuvDOxOFAitXBbx3J1tTUWinCO1g+SojfI5K/
-	 ih/dKDijx2qSnNaZTFxfon3UzBJJpG5mYTTC6JDJ51lysOmsPKi+Z4MIn0XvPYEDSW
-	 O+Xd2npgKPNVhNKIRDNUHvrm0xPqgjsmHozKj2Dq85t/5QJIcbrBoFWfdEJGFni2Ij
-	 NzGMKKrXgS+eg==
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c3a76cd7f5so374122e87.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 04:29:57 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHLKmCvv3n4CAmGmCYISOZB+bnxyYUkEy+o9uCb34VYLEkzjYjc9vqOQuU18QBbPF+0YKOmaoEVCK3aGmW20OYu@lists.infradead.org
-X-Gm-Message-State: AB4q+uFzcGqIM9b+2de+GQia36cwIEWE5N+SB0VMpJnKj0LmjP9ZvcPy
-	fJro1DD1wMC8YUS1C/1zwXh6tw0WIqYMKI01DP90+B1m5nCIoX2oACeCqE27o/cwtnqJ7HN/z+B
-	93QMSdMROhiDcR7f0a14keBNoNIdnvNE=
-X-Received: by 2002:a05:6512:b9b:b0:5c3:80c9:2b91 with SMTP id
- 2adb3069b0e04-5c3b4bfc43cmr1637578e87.54.1796905796754; Thu, 10 Dec 2026
- 04:29:56 -0800 (PST)
+	b=kBwUXuB6Hnyro5pSXApAyvA41RXBCjRGt2p41CYBKeO4zfHC5xFLCLR2rMt9EGhzr
+	 +dFtUbDu7kItRRbm+XkN6BrYKnVjIHL5v+c1lLJTIhR01+gHSX10vwcvobS/1CTcNS
+	 FcJMzMhp8bhe4VnoSPgoD93koPQNxESrIh5XnkGWCCuHNjY/Y8CVP0/ToS6CQvwaMz
+	 s1Gb03FHUsM5t5p8Kj3zEg+eu9RV76xPaluXsSwSVb/43eq7Bt+pZM3LqxN23ZH9G8
+	 grfb9GyIhZNV7GtlNhQcGS9RnCRglok8rPbhJT7prbeeCrMpIakdFFdiD/1UETXDe4
+	 7rMwWLErYQVFA==
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a381c84eso454596e87.3
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 04:33:22 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEN0kD8qgRkIjVkC0BmUaHciqQa8PMi6xhPOmU5u10PTqFJmIFhXxyHxVpoyzplZhFE1iA3zUpxqLo+aHOQDDYB@lists.infradead.org
+X-Gm-Message-State: AB4q+uEmJHMLo9q/cadi/Bj9j71TMCRZd6cNl5gpjRUSQkxbjd8Hjdf4
+	rJmswcG15F6//hWDWfV7Q9ttl1jblyrqggWX0STbr4q4PhahJQDhmIB0N0/qR28LaukoI6eldBB
+	WkJIct7sikBIS6AtjPXLJ/0wOp8N6Hho=
+X-Received: by 2002:a05:6512:1395:b0:5c1:4793:bf2e with SMTP id
+ 2adb3069b0e04-5c3b4bc59f5mr1749166e87.44.1796906001097; Thu, 10 Dec 2026
+ 04:33:21 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
- <179683320689.90236.9542022765678895560.b4-ty@b4> <20261209162359.GP12361@kernel.org>
-In-Reply-To: <20261209162359.GP12361@kernel.org>
+References: <20261117091944.12082-1-hsyysy@163.com> <20261117231807.264348-1-hsyysy@163.com>
+In-Reply-To: <20261117231807.264348-1-hsyysy@163.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 13:29:43 +0100
-X-Gmail-Original-Message-ID: <CAD++jLn+Zhm_7ujwuraFkKNjYDf4KUfm=xYY87zhv-09at1BQQ@mail.gmail.com>
-X-Gm-Features: Aa3M54p4Uqhh2dzKSvITJuTwVkAf42dms_B7jy_1-flzKTjuoVCMa9EZoISAA4c
-Message-ID: <CAD++jLn+Zhm_7ujwuraFkKNjYDf4KUfm=xYY87zhv-09at1BQQ@mail.gmail.com>
-Subject: Re: [PATCH v6 0/6] BCMBCA PMB power, clock, reset and hardware
- monitoring support
-To: Lee Jones <lee@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, William Zhang <william.zhang@broadcom.com>, 
-	Anand Gore <anand.gore@broadcom.com>, Kursad Oney <kursad.oney@broadcom.com>, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, Rafal Milecki <rafal@milecki.pl>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Guenter Roeck <linux@roeck-us.net>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, Ulf Hansson <ulfh@kernel.org>, 
-	Benjamin Larsson <benjamin.larsson@genexis.eu>, mfd@lists.linux.dev, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-clk@vger.kernel.org, linux-hwmon@vger.kernel.org, 
-	linux-pm@vger.kernel.org, Brian Masney <masneyb@kernel.org>
+Date: Thu, 10 Dec 2026 13:33:08 +0100
+X-Gmail-Original-Message-ID: <CAD++jLk1PskJ+ABqqPQ84Hk9LQwLjH0QLSvQeC84vOgEB=ZrYg@mail.gmail.com>
+X-Gm-Features: Aa3M54oVVB6nlyuAtb8oRCy1mqUyPLi3wNDHBCNYuKa-MhuxjpNnSh2dNcnYU58
+Message-ID: <CAD++jLk1PskJ+ABqqPQ84Hk9LQwLjH0QLSvQeC84vOgEB=ZrYg@mail.gmail.com>
+Subject: Re: [PATCH v4] pinctrl: sunxi: request the per-bank supply optionally
+To: Yang Siyuan <hsyysy@163.com>
+Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, linux-gpio@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -89,20 +79,44 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 9, 2026 at 5:24=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
+On Wed, Nov 18, 2026 at 12:18=E2=80=AFAM Yang Siyuan <hsyysy@163.com> wrote=
+:
 
-> > Applied, thanks!
-(...)
-> Sent for build testing.  When all is clear, I'll send out the PR.
+> The per-bank "vcc-pX" supplies are optional in the device tree: the
+> binding documents them, but notes that many boards do not describe them.
+> sunxi_pmx_request() uses regulator_get() anyway, so the regulator core
+> falls back to a dummy regulator and warns for every bank that has no
+> supply:
+>
+>   sun50i-h616-r-pinctrl 7022000.pinctrl: supply vcc-pl not found, using
+>   dummy regulator
+>
+> The H616 R_PIO is such a controller, and its PL0/PL1 pins drive the
+> R_I2C bus, so every H616 board hits the warning during boot.
+>
+> Use of_regulator_get_optional() instead.  A bank supply that is described
+> in the device tree is still acquired and enabled, as it powers the
+> physical VCC-Px rail, but one that is absent is skipped without a
+> warning.
+>
+> The OF-only lookup matters here: regulator_get_optional() also falls back
+> to a global regulator-name lookup, which could bind a regulator that
+> merely shares the name with an absent bank supply and is not the supply
+> of this bank.
+>
+> Skip the free path for a bank that never obtained a supply, so the
+> refcount is only decremented when it was incremented.
+>
+> Signed-off-by: Yang Siyuan <hsyysy@163.com>
 
-Thanks a lot Lee, really appreciated!
+v4 patch applied.
 
 Yours,
 Linus Walleij
