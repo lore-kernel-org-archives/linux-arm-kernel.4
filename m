@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 850B0606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 14:40:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA1E4606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 14:41:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FsXdCahP;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jX+W7HBG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SSI4Bsll;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X7cBcED2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,64 +14,69 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MwFjiQIeq8Ve15loYXGurxOD/lphBmTVj35i0330RyY=; b=FsXdCahP9LKcyhX+xkriUVygKC
-	gYhiwmfDULq1GnUS+DvSK1CTsUrD6vZW7MKWtSeTQ/xrYZCgJzdlFjHzcruuWSLlGQU/+qoe2XjKC
-	y+s9MFitsJ0h262QY3Cw/DYaJCpFrcNhTWnolZWeAU/BluhU1PfmVNX7IMEKVAgnjKT5Bqf6qq38x
-	ZM9L9TdsD0Si2zZJm3IKumPXixW9GxZ/uIX19A7bVHoSQrzlVDVu29b5ydyrtFpgQaSxy4b36y8SZ
-	2QlF2s36vcp/AeKD0NgMET/CexcpIv6261bk1ZHg9y75US/1Nc1F6Vl6Xfjxu+X9j5U6XoqyMWAuT
-	HEkRpEmw==;
+	bh=a843o/Db9IuEPboBp/q43YHWgnWIUoMzgp37NaFTmAM=; b=SSI4BsllWfy99hZdTnqHrhnMnW
+	jzV4Ac9PAyYiA32FKH38T+0kk/4A3bTbP+jsHyuI6KQgn62dtLmPYdgAG997U0oYvdxNdDj2kX7eU
+	GxLqFn26fuW//LKXvW9y1YoQeu+XrX9+V4wnw2pk2aCMOhJxnoMOYXQYv8kr06rtARPWmdB08Ur2o
+	E05cuQ69K14tLtCmWBIla6QAQlnRZE3jnBTxTqUDRZn325YC6zqGMepj9dohLJ5niHZG8Me6C+l9C
+	deKb4E/oZggSYQdKf/9bBZgurme69L/0vmfRtIHKJRzSUflfUp72k2Q6XkDQOvOAFRbqBDm55/1Nh
+	YdG6qWeA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfKD-0000000FYXa-28FU;
-	Thu, 10 Dec 2026 14:40:49 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbfKg-0000000FYex-3lL7;
+	Thu, 10 Dec 2026 14:41:18 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfKB-0000000FYX4-3xvN
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 14:40:48 +0000
+	id 1xbfKg-0000000FYef-1eLD;
+	Thu, 10 Dec 2026 14:41:18 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 10FDE62C04;
-	Thu, 10 Dec 2026 14:40:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C1F71F0092B;
-	Thu, 10 Dec 2026 14:40:45 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E358A45C6E;
+	Thu, 10 Dec 2026 14:41:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8989E1F00A11;
+	Thu, 10 Dec 2026 14:41:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796913646;
-	bh=MwFjiQIeq8Ve15loYXGurxOD/lphBmTVj35i0330RyY=;
+	s=k20260515; t=1796913677;
+	bh=a843o/Db9IuEPboBp/q43YHWgnWIUoMzgp37NaFTmAM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jX+W7HBGDddEZ3CCtpPl//2+ngtHcljGDS9ufbjTQ2y0iIRGIxVALWzRIp3X6XTFf
-	 bXL6CZYcFBzb1U+cTj685ukCSUauQJdG54flQXffOj363DOldDpbFS2GHSDd3PZO2e
-	 +WGHIxcpkSIbog4h+VB3nkFDTedq7Xhrb6YZCsseP/cQvRDHX4n8bnrQ3+2uIJ6dOt
-	 a1/147MIKjAqGqkojxDXfmyD7Gn9n4WB03k9WHvRYFwXm/UI+p4JMY4F5+5IIHrTwL
-	 6N+H28kj8bo+fuGXHlkI1ONgkpRrqI1Q5TVl8E5fBSm3SddLsDGCau4XeYV2qQcF0B
-	 pEBs71N2nRl2w==
-Date: Thu, 10 Dec 2026 09:40:43 -0500
-From: Brian Masney <masneyb@kernel.org>
-To: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
-Cc: Cristian Marussi <cristian.marussi@arm.com>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-doc@vger.kernel.org,
-	Alberto Ruiz <aruizrui@redhat.com>,
-	linux-arm-kernel@lists.infradead.org,
-	Christophe Lizzi <clizzi@redhat.com>, linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org, arm-scmi@vger.kernel.org,
-	Eric Chanudet <echanude@redhat.com>,
-	Enric Balletbo <eballetb@redhat.com>,
-	NXP S32 Linux Team <s32@nxp.com>, Jonathan Corbet <corbet@lwn.net>
-Subject: Re: [PATCH RFC 0/2] firmware: arm_scmi: clock: stop discovering
- every clock at boot
-Message-ID: <axq565ZBTk5v5yhg@x1g10>
-References: <20261113-b4-scmi-clk-on-demand-v1-0-7fd162097b57@oss.nxp.com>
- <f04dd615-665c-4b29-bcda-f05a01fa5317@oss.nxp.com>
- <axKlnR6Mz6wt-Edn@pluto>
- <a213463a-b786-4168-8f75-5eaef0c480d3@oss.nxp.com>
+	b=X7cBcED2tdlGQV9D+J4WQd1R7assVYEZ0E7YfFE1trhQbCi2yPYzzRaOGKZFVl7Lc
+	 k9zg3PSs47f5Fkb7+aq7U0Bvr92nj4CZTHcqy4PP14/hSg6jb4cNyvna4vSQp6JTIV
+	 H59nqM1Iel/Btt2PmH0SrHpOssDaYGXDrf1dmo0B9/2QZ2HNTidCEmsSs0oUA3CqmZ
+	 alUmLStKZOJzu9E5czp1kpF8l8WJpCQFxscaemCOcCB2uEN4T/ns40XMiGSAuCdRa+
+	 cl1/hOkE4nm5yF3ZnCMJ6lCarKE/PTeBXgJtYaCZogvWhTCmnhDFaWmFZVJaNDjGxZ
+	 t75UU2rNrbptQ==
+Date: Thu, 10 Dec 2026 15:41:09 +0100
+From: Niklas Cassel <cassel@kernel.org>
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>, Yue Wang <yue.wang@amlogic.com>,
+	Hans Zhang <18255117159@163.com>, Rob Herring <robh@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Jon Mason <jdmason@kudzu.us>, Myron Stowe <myron.stowe@redhat.com>,
+	Keith Busch <kbusch@kernel.org>, mx2pg@pm.me,
+	Lukas Wunner <lukas@wunner.de>, Frank Li <Frank.Li@nxp.com>,
+	Mahesh Vaidya <mahesh.vaidya@altera.com>,
+	Ricardo Pardini <ricardo@pardini.net>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>,
+	Jingoo Han <jingoohan1@gmail.com>, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH v2 0/3] PCI: Fix and improve default MPS configuration
+Message-ID: <axq6BWk814mtTPnc@ryzen>
+References: <20261020122854.1500883-5-cassel@kernel.org>
+ <20261208225931.GA1607305@bhelgaas>
+ <axnH22GOkRUYQY2C@ryzen>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <a213463a-b786-4168-8f75-5eaef0c480d3@oss.nxp.com>
-User-Agent: Mutt/2.4.3 (2026-10-09)
+In-Reply-To: <axnH22GOkRUYQY2C@ryzen>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,80 +87,48 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ghennadi,
-
-On Mon, Dec 07, 2026 at 08:26:28AM +0200, Ghennadi Procopciuc wrote:
-> Thank you for taking the time to review the series and for the feedback
-> on its intent.
+On Wed, Dec 09, 2026 at 10:27:55PM +0100, Niklas Cassel wrote:
+> On Tue, Dec 08, 2026 at 04:59:31PM -0600, Bjorn Helgaas wrote:
+> > On Tue, Oct 20, 2026 at 02:28:54PM +0200, Niklas Cassel wrote:
 > 
-> I agree that the SCMI server is supposed to present each agent with a
-> per-agent view: the specification requires that clocks an agent cannot
-> access are not visible to it. Combined with the requirement that clock
-> identifiers are sequential and start from 0, this means the clock IDs
-> seen by an agent depend on how the platform is partitioned; any change
-> in the partitioning renumbers the clocks.
+> (snip)
 > 
-> On heterogeneous SoCs, a hardware firewall is often used to split the
-> SoC resources into multiple domains, e.g. Linux and real-time. Users are
-> free to decide which peripherals each domain owns, depending on their
-> needs. For example, in one configuration Linux may boot with only the
-> console and storage, while in another it may own the entire platform, or
-> anything in between.
+> > > Hans Zhang (2):
+> > >   PCI: Match the hierarchy's MPS to a device's MPSS as necessary
+> > >   PCI: meson: Remove redundant MPS configuration
+> > > 
+> > > Niklas Cassel (1):
+> > >   PCI: Configure Root Port MPS after scanning its hierarchy
+> > > 
+> > >  drivers/pci/controller/dwc/pci-meson.c |  27 +---
+> > >  drivers/pci/probe.c                    | 194 ++++++++++++++++++++++++-
+> > >  drivers/pci/quirks.c                   |   3 +-
+> > >  3 files changed, 195 insertions(+), 29 deletions(-)
+> > 
+> > I put these on pci/mps for now for v7.5, pending possible tweaks to
+> > the meson commit log, thank you!
 > 
-> On the other hand, the clock IDs are referenced directly in the device
-> tree, which is an ABI. If a strictly per-agent enumeration were used,
-> the IDs would change with every partitioning, and a single upstream
-> device tree could no longer describe the platform consumers would get
-> the wrong clocks or fail to probe, which can leave the system unbootable
-> when critical clocks, such as storage or console clocks, are affected.
-> Building a dedicated firmware and device tree for every possible
-> partitioning is not practical.
+> Thank you Bjorn.
 > 
-> Given these constraints, the practical choice for such SoCs is a stable,
-> system-wide clock ID space, with access restricted according to the
-> partitioning. This does not have to break the per-agent model: clocks
-> owned by another domain can remain visible as restricted clocks, where
-> the agent can query them but any attempt to change their state, rate or
-> parent is denied, as reported by CLOCK_GET_PERMISSIONS.
+> Please also consider these patches for the pci/mps branch:
+> https://lore.kernel.org/linux-pci/20261013195307.181647-2-cassel@kernel.org/
 
-Putting the ID issue aside: The different configurations of the SoC
-resources will need to be described in device tree with a series of
-dts / dtsi / dtso files. You won't have one single DTS file that works
-with all configurations.
+Thanks for applying this!
 
-Bringing it back to the ID issue: The issue for SCMI right now is that
-the clock IDs need to start at zero, and be contiguous. How about if in
-the firmware you gave each agent a virtual clock ID that's stored in a
-table and is stable for that configuration, and use that virtual ID to
-map it to the real clock ID in firmware? Then in the relevant DTS files,
-you can just include a header file for the clock IDs that are relevant
-for that particular configuration?
 
-For example, take a look at arch/arm64/boot/dts/qcom/pm7250b.dtsi: It
-uses PM7250B_SID, however that's not actually defined in the file, and
-is defined in the files that include pm7250b.dtsi.
+> https://lore.kernel.org/linux-pci/20261209212528.3968087-2-cassel@kernel.org/
 
-- arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dts sets it to 4
-- arch/arm64/boot/dts/qcom/qcm6490-fairphone-fp5.dts sets it to 8
-- arch/arm64/boot/dts/qcom/qcm6490-idp.dts sets it to 8
+Sashiko had comments on this, so I sent a V2 here:
+https://lore.kernel.org/linux-pci/20261209221400.3997277-2-cassel@kernel.org/
 
-So you could have different .h files with the various clock ID
-configurations to keep a stable name in device tree, and allow the IDs
-to be different.
 
-Separately on your cover letter you mentioned the clk_disable_unused
-step and I have a patch set to improve that.
-
-[PATCH v4 0/9] driver: core: add a shared sync_state helper for clocks, interconnects, power domains
-https://lore.kernel.org/linux-clk/20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com/
-
-Brian
+Kind regards,
+Niklas
 
