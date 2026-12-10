@@ -2,75 +2,147 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B4B4606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 10:30:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38E1B606A33C
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 10:30:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d4KIGrK4;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TgmgTXm3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HB9+jolc;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=wpG6XaYg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=UcxDF9UJUvh+njGsB1VHLHKoV0QVAzBHjEx3J6UlHgE=; b=d4KIGrK4YvDF/B
-	8w/tJYvCO+TIwmONSix4xh78Al10j+mGKWGy3jIgCc1Tn448/bS35Qzc+X5zwI81rNGPWdwqwbHi/
-	xf5NHm686spNYgOZJ5ku0Oi7A4we+i9o8MxDNMYW4GN7Gh0eUjCbmZl7O69vi/S+DR1thQdWze5CJ
-	Ewz7h40Po4a54taWVGRKtpsArqGNrbi6VMIulaZu5r1uQF8Q1S0jC6J7X39TfqbIkZrlafS7ixVFa
-	EthfEIRk7VSHeRGfDad3AZzzOa5UYtrtP5ZPU/oQaA1TlevFS4CzIhIqs6N50+2/YON9NbmqxGc9c
-	5CEMGyn5o3CSLuYtnZNg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=yY7+tTCLB3c0fN0Rgk9UEjk+B0QCyg2SuOzRh/ziEZw=; b=HB9+jolch/OK16Bx/2euyRH0zD
+	QRVqResm7dlrtCjRHnRDPhGiKIa6PAjeEK4hx45JM6Wvy6VjYql8CMjAOuzEbp/IYfbI10A0ttdRo
+	LUGcNhjo1QkEPanKxEPUheyi/vwJgVVtx6pye/5m+w9hsk48RczOh2SdcdfR5rqpke/Ec0acZTata
+	o+alUl6TpmQ2vHDwl/XOOH23TPHnYwhJE8MX2lqZJhnFhiSdFt97g46uNmNRBFVHxz43qBneZ0xL1
+	d0mi4RT0gs5XVZcXkXg4xE57tVA9R0Jm7LrpiwFA8asbEzL4NJos8jx0VbIfv8jWgxuw5zeNi5b0p
+	Efg32DWA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbbPa-0000000EYxo-1RTl;
-	Thu, 10 Dec 2026 10:30:06 +0000
-Received: from smtpout-03.galae.net ([185.246.85.4])
+	id 1xbbPm-0000000EZ1h-20vk;
+	Thu, 10 Dec 2026 10:30:18 +0000
+Received: from mail-northeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c200::1] helo=DB3PR0202CU003.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbbPW-0000000EYvw-3cBm
+	id 1xbbPk-0000000EYzk-0JqB
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 10:30:04 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id DD8844E418FB;
-	Thu, 10 Dec 2026 10:30:00 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 986BA604ED;
-	Thu, 10 Dec 2026 10:30:00 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C10E211ED2729;
-	Thu, 10 Dec 2026 11:29:54 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796898599; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=UcxDF9UJUvh+njGsB1VHLHKoV0QVAzBHjEx3J6UlHgE=;
-	b=TgmgTXm33iRnQOw5Tk+JmfdKdgY75GiA69HoMW/afHKW//JQhplN9IIqTDNqHLv/lOzKf3
-	9DlCLpf97Dfv0CX6o1L/a14TaImOv+wfdwcjzWvx32KZnAKl6aN4P1KBuRLu3Gzy4HOzop
-	+hR+GUSMH1kWtzU6tzGLF4zL0nTaNQOmPxIFrUR9mTXek4I4Qw0tGPiwR+CS19vproCXPv
-	Zs2/9kX1et+UKXnNg9BIZYhV9pozf+vRlruK50sB1fU13jwdj6FI+kpM7gafFEU6uODzKk
-	f1U0fk4ZDsu0qJJO8KuAtSKTFlIZ4H/H6xEunV2Td6iRY24wxCQ06n2rJU/YeA==
-Message-ID: <77b80414-c264-4966-ba4d-ffdbec767a07@bootlin.com>
-Date: Thu, 10 Dec 2026 11:29:53 +0100
+	Thu, 10 Dec 2026 10:30:17 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=OpWkQ9ocAqZpEbZXy98eZofyN7mu93mtvKTKmFpEIsD8FSqu0PydgAchYt4Pk6lemnr5oQIgVkwo7GbAYC+icatQa+SN1f205BJkoxB+P3D1+ltHN/C8uOC9igbHwm90l7apRPP8/1b+E0uaJlBQe2imRMqTnhI/KEcQbCEx/7349k2YOJOJRRMM8hnotDuH0LPUT9hIB8LMDhrRZe956MEdVCKqdRFanO5Fu2vsSbeZQnMbfGOxIyjRBCMESRoJKWKi/V0cYLyyHl+gfNUL0JwNxqMV6Jm/nZZ5kYTj7bFGs+sX4b2tQCpfbnFweZDrc3zsQ2ZnfnO/cxN6uqT+zg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yY7+tTCLB3c0fN0Rgk9UEjk+B0QCyg2SuOzRh/ziEZw=;
+ b=qEmGhSy9tZutoDpp/Ch42+RC7bt6W4+EdWyOzqzX8V9a8LOehQ55TmLO77xY9bT0YRMRuXcdSFua/FG58Ro62/B3+c5A7m45nVfJr9NervKlZ8cSFSCg54QxNtAXwXzZjCKjina6hOGWmGLSE+0CLngScRzyXWx3eu6civPuq9WNvZLeZyuNYVYS9ZXE9+2Y5npT5UTRs1ZMxJuSt359pgUWP36r6R30+GwGLxvRKy7+T3+uLsQwNBzmvAj74+eh4uYuMdpHBFdzSuO8bwgVz2JwcqR//A9nZt83v9oLuBCW5Bc0cr9XgEMUjhuqZm/6MwXKZ1pWp5elFuU4kguQ/w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yY7+tTCLB3c0fN0Rgk9UEjk+B0QCyg2SuOzRh/ziEZw=;
+ b=wpG6XaYgSlHju7HzuXmQTYKqzTyvUnYqISbGMQR7jGKi3dKMRMPCtRv4tUrJyj+uw+sRg/sSaSd7J5CAT7eEoW6YmKewqSxREXw4RNnTjcG57s2ZK3Zc97RlwsjAzgk1n8+DAFZyaZWcgNFSQGH56pIlUeJT0PGupK9UErEfjKtcYOyzP/bpNbYndbuTX06kVaAnF07IQnyGPko6HFJATGZh9L9KPWUoV/QfmM74cUqBp0G12uLQftuFL+CJRm7Vq+zI2zM0PwKowHDy3CUsCvGE3PsaasEqMN9K5VyFw7m4cdZfQ1b+DRyMyqPTrNrBZWkr83Gwx/zMsNae19zrBw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI9PR04MB216695.eurprd04.prod.outlook.com (2603:10a6:290:84::7)
+ by DU2PR04MB8998.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
+ 2026 10:30:09 +0000
+Received: from MI9PR04MB216695.eurprd04.prod.outlook.com
+ ([fe80::35a4:59c2:632b:db2e]) by MI9PR04MB216695.eurprd04.prod.outlook.com
+ ([fe80::35a4:59c2:632b:db2e%6]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 10:30:09 +0000
+From: Ciprian Costea <ciprianmarian.costea@oss.nxp.com>
+To: Matthias Brugger <mbrugger@suse.com>,
+	Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: NXP S32 Linux Team <s32@nxp.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rtc@vger.kernel.org,
+	imx@lists.linux.dev,
+	Enric Balletbo <eballetb@redhat.com>,
+	Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>
+Subject: [PATCH] rtc: s32g: switch to devm_device_init_wakeup
+Date: Thu, 10 Dec 2026 11:30:06 +0100
+Message-ID: <20261210103006.2030397-1-ciprianmarian.costea@oss.nxp.com>
+X-Mailer: git-send-email 2.43.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: AS4PR10CA0001.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:20b:5dc::17) To MI9PR04MB216695.eurprd04.prod.outlook.com
+ (2603:10a6:290:84::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 1/2] net: stmmac: align BUF_SIZE_2KiB to 16 bytes
- within 11-bit descriptor field
-To: Chen-Yu Tsai <wens@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Arun Iyengar <aiyengar1990@gmail.com>,
- James Hilliard <james.hilliard1@gmail.com>,
- Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-References: <20261208145335.2357050-1-wens@kernel.org>
- <20261208145335.2357050-2-wens@kernel.org>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261208145335.2357050-2-wens@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: MI9PR04MB216695:EE_|DU2PR04MB8998:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 0d232381-f163-4fcf-9e7b-8fea1492ecda
+request-id: 576d9b20-360d-4f44-4ffc-08df56a890da
+X-MS-Office365-Filtering-Correlation-Id: 576d9b20-360d-4f44-4ffc-08df56a890da
+X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|18002099003|261021121427099003|261102123227099003|10067099003|56012099006|261021123027099003|11063799006;
+X-Microsoft-Antispam-Message-Info: uORh7vj1JbuuOFVNEk21D1Atl+F4UrRld1xDbMUWrQAUg9+mqti05NXwbMaVS87ZOrIaLUFPXY45OHdiMIWvleyZECgTQ2MMDTnQSpUVD6hPUzJpRviGShmf1yFv7q03x+ev6580SVHoEsIyL677k/cBUxif6AcOo5ZkQc0pP6XDKOqRZjDyzsaMhpqzZZYWEeJeO/PzQ+QPhtboBvVCDyY5kEmB8uyBoO72FvPuoRTMR2g5EoOfYjiWZ06dtJ4G+Zwh6Tch4QniGdApN1lCRJOFFCpfcIR4GFbO4hmy/IFcChf5zaMDAPHx7NUQicbH2eeoPOBlYLTT4PwHNMIL/l4RyVhyHNxhnYXCr43My7JT9bCABvZdX7oLWXgeOhu3k7BJQMVoKOulkuyEQviffUuabaRal7L8dKa5Ic5rBZLLcYGqGNCSVurithoS/gY4/58/MS4hEmen0kbr08RKYFWteGxnPq1lHa5OHVhjMWBeu1ybepsQQiu/JhD4wBGgoI8FOBk7uOsmQxMZYcXoT51aChpv0PfD7VzNO65GZPD1aujML/SIBqcAqD1SA4wn+pRA8xLvC2X4yMpYRwWVx4yK4qcFgmmwRYdTVV7/aWezEJEEfd9GasfMhVDonT/vpdAgW+ccckreSzc4qvYg9RFNTxTP/IM4ZFVF5yWh7m8=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(18002099003)(261021121427099003)(261102123227099003)(10067099003)(56012099006)(261021123027099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?NW1FeGNqcXQ3VHhnMjJ1dTFhckNudVBHUDd6SnVtQzM4VXlmYzlHdUtMbExE?=
+ =?utf-8?B?dENiY3YyZVZUTjhXdXo0YW9CVTZsdkxZb2ZjRUk5Ym5mVWdPcnE1U1hSU3lz?=
+ =?utf-8?B?bUtkUU5pR3A0MXhiZ3NyNThNZXpwVmdCNUdEWGpRanF2RU81Q0JSa1ZvanpD?=
+ =?utf-8?B?Zmhrb1VpcDV1azY2RjcrcmpBSTBhcnVPdEh6Rks1WG41b20zcnVsL2VWS09n?=
+ =?utf-8?B?eU93b3RqU3l1T3k1clA1WTlPd3FsSC9LUnVPdUp1RC9oS09yV1F0c0VuMnNk?=
+ =?utf-8?B?dkxrdmg2dG1Iak5HWDc1UjVTTDBZRmVaUXBqMWlHS0Q2ZlI2S1JzNmpQNDdD?=
+ =?utf-8?B?Q3B5K0V2TFE4K1dRVnd6cW5kWnJ1b1lXdE00bmY0NFAxUnJ2eXRiUnN2TWhW?=
+ =?utf-8?B?ZUswYXhPRmIzRjJKa3ZGOUh5RGJRK3dBMnNWQ05oMGkzcEd3ZnhXMytoaFAy?=
+ =?utf-8?B?UmpCNVpTZDg4Ly9PWVpVZVgrQTJZMG9VYmluZHgwSCtxVVVzVS9sbk1QL1ZS?=
+ =?utf-8?B?bWlZZkU0Um15c3FxcXhnVHh2Q2ZSbFNGdm0yT3p3VnF5cHpTcWhSZm50V0dy?=
+ =?utf-8?B?U0hkK3BmbHF0dWhMb3NpNjByT2ZYVk5pSSszeWdMQ2FrMXB6WWxRVHJoQ1JS?=
+ =?utf-8?B?Rk1kUU05REhCREt6YjNzejVvOEQ0R3ZwaUVYSyszMnF1c0dFVTY4N2JFNzBK?=
+ =?utf-8?B?Y0J2NmtGRHhHSERLdFJpbWFiU1psZU1Qc1ZwLzNWSFUvRmgxNkFMeFloaWMv?=
+ =?utf-8?B?dUQrVlVEeDVxd1JtZHg3Y3dnSnBuell5NjFmdXppeVdJeWF4UXRCRlJ2SjhN?=
+ =?utf-8?B?bGZ3Y1V5Ly8rUSs0YXEyZFJuZ1ZtWTlmVEhsTEFHK2RyZFlhTGlaeDB4eEZW?=
+ =?utf-8?B?d0pFcnJrb2JpTVJTSHo3eFlUanV5ZHZHV3pYSHpvQTlFSWtlR0MwZ0oyM2x4?=
+ =?utf-8?B?aDk2WkFIOGYrRTZiZGNXWGE1QWtFVDl1LzAxbnNDUXZ2Z1NyOU54SUF5MXQ4?=
+ =?utf-8?B?ZXNmRXJCaWtkZDBVS0JhbzErVmtZZEJweE9SZU9mVWdTcUp0ZjB0V2ZNeXgv?=
+ =?utf-8?B?STZkRHJIUCtZMVV1NnlHVGxiZmhwZ3QzUmttb2tlNWVva0JHdEVPVVRIaGxy?=
+ =?utf-8?B?dHlTTGhkc0NpemlQYU9vbG1ITG16c0VERDNHeDE2R3RUS0I1TGMzalpWb3Ni?=
+ =?utf-8?B?aCt0WjVRWWpQcytzUlZ0YVVwTXRKamZyNjZOU3A3R1JVQWN4TC9XSXdwcWNh?=
+ =?utf-8?B?UkNLSUVtTWRSR0VQUmxTeXQ1QmxaVkpuWWt4Ykt2VXRYdUhjcUg2Q3dmUS8v?=
+ =?utf-8?B?Y3hRR2podXNpN0hWR2JIZnRNbmdsKy9xZlN4Z3V4K2lSSEFEY2huK3RkUnN6?=
+ =?utf-8?B?aDQra3dYcFEydm1iRHViUVFuWHVFZ1pZM1cyT1NjVkhZNTdBdVo0eWpIS3lC?=
+ =?utf-8?B?VzVOTXpKWk1WNEtOZFlRUjlEbmN1VTdGN3NoRDk0NUVDYTRVelNjdXBkUjBI?=
+ =?utf-8?B?YTBJd0V2dkdPa2htNVJVWVlpd1pxdFZOZjdUSVlDRzUwSDZBVlQ5OHQ4eldh?=
+ =?utf-8?B?L2dmVy9TN3NIZTJMSTJtLzlMRzZNVFRLQ1doaHRYNnRvQ2N5YkRxNHgyN1Y5?=
+ =?utf-8?B?dEhmdGlzQXZOQjdoYW0wcmRLdGNvREcxZko4U3NBVGtnbk1pR0tmTGNrcitm?=
+ =?utf-8?B?UzFwRjFPNlJOMzVDOUtJNlhUdGx5N2JFZnpNNkcxbFIrb3lTdmxQY3p2QWtW?=
+ =?utf-8?B?WGdvenZMNm5HWWNYQXhlbHBRTWRFUXU3anRQdEFVOTJnRGE0R2ZsalZENitP?=
+ =?utf-8?B?eitwT3VNcmV6MEVxMldKR2dmL092Ni9LU1U4SE1QbVZ1T2pKSlF1MlBXTHBU?=
+ =?utf-8?B?WWgzTkJaZTVFU0cvRDkxOTArT0h2YmpkaDlIVkg1V0pUZEoxKzYwTnNZSlhN?=
+ =?utf-8?B?ZmFQVUNVRkNZUkVLNEQ3RnlHSjBjUzhXWk1tcWpMZjVDZm9rbStIb21HYTVj?=
+ =?utf-8?B?WW90dDBFOE9NQ0VlSzhWaFBReDVKUnhxZGtDOUdxcnFrcnljc1VGWXlvRFlY?=
+ =?utf-8?B?cmFCRms0L1VwdWpReDRuZ3RuLzVJMlZYeWpOWTlFZjRqSURkR3FDMTJ5L3or?=
+ =?utf-8?B?ZitPd3RqTjUxZmw4Zyt2bFVHRWt4akV4bVFnampmWmZWZTJzS0tCRkk2MGhk?=
+ =?utf-8?B?Yi9WdWZKeUVmQml4c1R0MHRnR1NmMjdNSkIzNHZ5eVZHWkdjWk44SzNuZEV4?=
+ =?utf-8?B?bGdXZjlZdkkwVGExYVovRVdUUXdnSHdHVGdCNGMza2NpWGtFK0xoMlBhTjhn?=
+ =?utf-8?B?Vk9GK1pIL1gvTXczNkRmMmNLN0I4SThIMFBBV1dQUGtyVFZyTUFjSURDUDVJ?=
+ =?utf-8?Q?gilJ3Srb1EsTk9gY=3D?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 576d9b20-360d-4f44-4ffc-08df56a890da
+X-MS-Exchange-CrossTenant-AuthSource: MI9PR04MB216695.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 10:30:09.5469
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: JQ33QVac7F5tOTKhN/sM7z7THSysxIgAd/p2uT8EuxoU6ppAmYc0I7hL0w4GI9UMALkyYZ7F8KS+bUjXZIzce9HcXcyHv3FCPNQHkIHbSWg=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8998
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_023003_203916_EE2D1DE1 
-X-CRM114-Status: GOOD (  17.61  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261210_023016_135165_EBE1E73F 
+X-CRM114-Status: UNSURE (   9.84  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,85 +153,39 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Chen-Yu,
+From: Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>
 
-On 12/8/26 15:53, Chen-Yu Tsai wrote:
-> Normal descriptors use an 11-bit buffer size field (RDES1/TDES1 bits
-> 10:0, maximum 2047), and the DWMAC documentation [1] requires RX buffer
-> sizes to be a multiple of the DMA bus width (4, 8, or 16 bytes for 32-,
-> 64-, or 128-bit buses); otherwise hardware behavior is undefined.
-> 
-> Because stmmac_set_bfsize() is shared across all cores (including 64-
-> and 128-bit AXI GMAC4 and XGMAC cores where the low bits of
-> DMA_CH_RX_CONTROL.RBSZ are hardwired to 0), BUF_SIZE_2KiB must be
-> 16-byte aligned just like DEFAULT_BUFSIZE (1536), BUF_SIZE_4KiB (4096),
-> and BUF_SIZE_16KiB (16368).
-> 
-> Previously, BUF_SIZE_8KiB was reduced from 8192 to 8188 (13-bit field,
-> 4-byte aligned) in commit 8137b6ef0ce4 ("net: stmmac: Fix RX packet size
->> 8191") along with dropping the - 1 workarounds for enhanced
-> descriptors, and BUF_SIZE_16KiB was reduced from 16384 to 16368 (14-bit
-> field, 16-byte aligned) in commit 8605131747e7 ("net: stmmac: 16KB
-> buffer must be 16 byte aligned"). However, BUF_SIZE_2KiB is still
-> defined as 2048. As a result:
-> 
-> - chain_mode.c and ring_mode.c set bmax = BUF_SIZE_2KiB (2048) for
->   normal descriptors, which overflows the 11-bit TDES1_BUFFER1_SIZE_MASK
->   to 0 in norm_set_tx_desc_len_on_chain().
-> - ndesc_init_rx_desc() and ndesc_rx_set_on_ring() work around the
->   overflow with BUF_SIZE_2KiB - 1 (2047), producing an unaligned RX
->   buffer size (and a 1-byte buffer2 when bfsize == BUF_SIZE_2KiB).
-> - norm_set_tx_desc_len_on_ring() likewise caps buffer1 at
->   BUF_SIZE_2KiB - 1 (2047).
-> 
-> As Arun Iyengar measured on an Allwinner H616 (Orange Pi Zero2) [2],
-> even with 2047 programmed into a normal RX descriptor, the RX DMA only
-> fills 2044 bytes per buffer: a 2044-byte frame (including FCS) is
-> received in a single descriptor, while a 2045-byte frame spills into a
-> second descriptor.
-> 
-> Change BUF_SIZE_2KiB from 2048 to 2032 (2048 - 16) so it fits in the
-> 11-bit normal descriptor size field and satisfies 4-, 8-, and 16-byte
-> bus width alignment across all cores, matching BUF_SIZE_16KiB, and drop
-> the now-unnecessary - 1 workarounds in ndesc_init_rx_desc(),
-> ndesc_rx_set_on_ring(), and norm_set_tx_desc_len_on_ring().
-> 
-> This patch was inspired by Arun Iyengar's recent patches. The author
-> found the referenced manuals and reviewed the bus width alignment
-> requirement; the patch and commit message were drafted with Antigravity
-> (AI coding assistant) under the author's direction and review,
-> compile-tested with W=1 C=1 on arm and arm64, and hardware-tested on
-> Allwinner H616 (Orange Pi Zero 2, chain mode) and Rockchip RK3328
-> (ROC-RK3328-CC, ring mode).
-> 
-> [1] STMicroelectronics STM32F4 Reference Manual (RM0090 Rev 22),
->     section 33.6.8 "Rx DMA configuration" (RDES1 RBS1/RBS2);
->     Intel Arria 10 Hard Processor System Technical Reference Manual
->     (683711, 2023.07.23), section 18.5.3.2.2, Table 192 (RDES1):
->     https://docs.altera.com/r/docs/683711/22.3/intel-arria-10-hard-processor-system-technical-reference-manual/mac
-> [2] Arun Iyengar, "[PATCH net-next v2 2/2] net: stmmac: dwmac-sun8i":
->     https://lore.kernel.org/r/20261112-sun8i-emac-jumbo-v2-2-aca0cf23cf17@gmail.com
-> 
-> Fixes: 286a83721720 ("stmmac: add CHAINED descriptor mode support (V4)")
-> Fixes: 583e63614149 ("net: stmmac: use correct DMA buffer size in the RX descriptor")
-> Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+Switch to devres managed version devm_device_init_wakeup() to avoid a
+possible memory leak as wakeup is never disabled.
 
-I tested that too on a bunch of boards, looks good to me.
-Got a few errors from frames that used to pass and now spill into
-the next buffer, but the problem isn't with your patch but rather
-the broken way we compute the MTU, Arun has patches for that :)
+Signed-off-by: Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>
+---
+ drivers/rtc/rtc-s32g.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com
+diff --git a/drivers/rtc/rtc-s32g.c b/drivers/rtc/rtc-s32g.c
+index a8a67d496eae..6c6cc04dc019 100644
+--- a/drivers/rtc/rtc-s32g.c
++++ b/drivers/rtc/rtc-s32g.c
+@@ -284,7 +284,9 @@ static int s32g_rtc_probe(struct platform_device *pdev)
+ 	if (IS_ERR(priv->rtc_base))
+ 		return PTR_ERR(priv->rtc_base);
+ 
+-	device_init_wakeup(dev, true);
++	ret = devm_device_init_wakeup(dev);
++	if (ret)
++		return ret;
+ 
+ 	ret = rtc_clk_dts_setup(priv, dev);
+ 	if (ret)
+-- 
+2.43.0
 
-Thanks,
-
-Maxime
 
