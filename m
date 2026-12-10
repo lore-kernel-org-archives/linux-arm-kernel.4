@@ -2,73 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8525C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9366F606A325
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 21:03:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a3FkNrXv;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ha7ZUl6z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JzYiwd84
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ms2+jnXbCldGzHYdTeqEcYfjFthMNz6qzd4FXdlzDS8=; b=a3FkNrXvL9xFge
-	NyAPhHLJCvBrdVpocu5wiDFTJje3fV8LwRiMtdrFVxAzBTxJKLxWm/9yjxvYSFE4r3FYSoQQmBx3X
-	y80E/M2TT3XJHIY+GnIGucWKDrF+5PkV0FP9g+RVDOUwmzfwiStz/AO8q8BGbZvfM8CFiE8yKFyjF
-	vmU9LOLtLmkcSOrmVUjdiYFDCzfzrRNU/yblJVYNoP5xNe4pOkZZD/At8wWq+GQge7m8gSxie7R9+
-	Hc14nyRzK9INML7cJolEXc4c9177C1iiiXaQue4kQL4XvRHBqRcu9OmePqd/4+FaxIsTkud+HqHjL
-	9/kNMOr0Ov+GQPnt6+bA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=RhnrJF4g1KtRTAwNPnhOKb+/BE6Na7/H4p1KgsFz6AY=; b=JzYiwd84BzL92tp8NMntqA7nEH
+	+2NWesByeJIAkyX/2/lQ6ANZYHkidiAw5A7cpZ7lzpiyJgqFb0YAkGiLZ3mgq+lyGNGmLpEjiDM6U
+	rjd5yVswWi+LjD8/tq8insrFZ8anS4RfB53UydwsSNZmpSQZ1z+cMlGHbUcmsgUtzZe8orHsP/liD
+	VMjbkvJwhOf1Pcgwtrp3A3nKf7yQp8x4yc3qoMRlA5S3mJhxZ/rPgoRWRW1XDb6c57Gd0dy6IBbAu
+	O0lpaSi8wOx0c5mefCQL536rNW0Zi1G/v/gKy3akyS+qUBsIf3439oTVnpBv/HcX5CFvUgbMDMfrQ
+	POhiqSlQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xblIf-0000000GdAg-1gYn;
+	id 1xblIf-0000000GdAr-29oQ;
 	Thu, 10 Dec 2026 21:03:37 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from leonov.paulk.fr ([185.233.101.22])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xblIe-0000000GdA8-0hO8
+	id 1xblIc-0000000Gd9L-3Rgc
 	for linux-arm-kernel@lists.infradead.org;
 	Thu, 10 Dec 2026 21:03:36 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D5D2A458F4
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 21:03:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9A2B1F00A04
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 21:03:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796936615;
-	bh=ms2+jnXbCldGzHYdTeqEcYfjFthMNz6qzd4FXdlzDS8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ha7ZUl6zIrbypYgIWKb9BOSM4IeU459X6iHBs3XhEF2z72Ihz6fZ2Qd4bJMze9nzC
-	 idsxuZjEBs3LPEZ5SDZHHgzthE3RFfhApesJDQ3XQJUqIfyzzK5xfEn0mnnjiTn4UT
-	 7yXjfK5DmcXQq3s6b7Au9Zi4IpBWnafL6qnZ+pJEf4FlHL6tw+YeyBKHjm/QdeF1UV
-	 DKUJapIzV7s2bRVWx4HhHoKs31Q2Vy62GN0aE2FpiYAOq4YtlU+GtFCuBTxsmVj0Vy
-	 ejotc8UubNSwXusWBwjM8cIiIbmjaSHMAiA2GEScAtp/IL1OlohuuNZeeYJaucERX1
-	 fv26lg8B/e7Ug==
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3aff86b9d91so2683541fa.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 13:03:35 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH1zm9PkR4wYxoDj7wCIsWrOfS6hJxYlyh+yMYDJgYH7NphXLZrRD9HZi8ZIledTc+C/QKgS0Lv8tWFGIk5YLOi@lists.infradead.org
-X-Gm-Message-State: AB4q+uEf4iHMqqF2n+c9BjBQAkHlYWDyQVJwlP0HDAEN07OlWF+QEhY4
-	j3so98Y/Xu2hxqy5a+jFIboGlzuoTfa3oX5mDGCks7CF3qMryTIbL3LuPo4LbGsjHT1n0HZjooc
-	Xm4EaJ036X7I6jTR3VIGUmqy7/mJz9W0=
-X-Received: by 2002:a05:6512:10c4:b0:5c3:7f98:6db8 with SMTP id
- 2adb3069b0e04-5c50558ef1bmr95055e87.66.1796936614578; Thu, 10 Dec 2026
- 13:03:34 -0800 (PST)
+Received: from laika.paulk.fr (12.234.24.109.rev.sfr.net [109.24.234.12])
+	by leonov.paulk.fr (Postfix) with ESMTPS id 6A7B73700F70
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 21:03:32 +0000 (UTC)
+Received: by laika.paulk.fr (Postfix, from userid 65534)
+	id 62F3BB8AE2E; Thu, 10 Dec 2026 21:03:31 +0000 (UTC)
+X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+	aws-us-west-2-korg-listserv-alma10-1
+X-Spam-Level: 
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+Received: from shepard (unknown [192.168.1.1])
+	by laika.paulk.fr (Postfix) with ESMTPSA id B219FB8AE19;
+	Thu, 10 Dec 2026 21:03:30 +0000 (UTC)
+Date: Thu, 10 Dec 2026 22:03:27 +0100
+From: Paul Kocialkowski <paulk@sys-base.io>
+To: Chen-Yu Tsai <wens@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>, Jernej Skrabec <jernej@kernel.org>,
+	Samuel Holland <samuel@sholland.org>, linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
+	Andre Przywara <andre.przywara@arm.com>
+Subject: Re: [PATCH v2] pinctrl: sunxi: Implement function_is_gpio
+Message-ID: <axsTn5SO6khi4OgE@shepard>
+References: <20261205114659.1111076-1-wens@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261207-gpio-versal2-v1-0-6339011e1fc5@amd.com> <20261207-gpio-versal2-v1-3-6339011e1fc5@amd.com>
-In-Reply-To: <20261207-gpio-versal2-v1-3-6339011e1fc5@amd.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 22:03:21 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=XBHoN1Po5N3N4En8T=RH3VbF6BUcXjUqsn8AjqgmjNA@mail.gmail.com>
-X-Gm-Features: Aa3M54rP2hNQJHkz8bv2sr7Yud3RIVHAH711v9N3GIqFXGezaq5gzyeKAsFaqe0
-Message-ID: <CAD++jL=XBHoN1Po5N3N4En8T=RH3VbF6BUcXjUqsn8AjqgmjNA@mail.gmail.com>
-Subject: Re: [PATCH 3/3] gpio: zynq: Add Versal Gen 2 support for GPIO
-To: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
-Cc: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>, Srinivas Neeli <srinivas.neeli@amd.com>, 
-	Michal Simek <michal.simek@amd.com>, Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-gpio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, git@amd.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="5TV+65pXESBzPCya"
+Content-Disposition: inline
+In-Reply-To: <20261205114659.1111076-1-wens@kernel.org>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_130335_190854_4BBBC245 
+X-CRM114-Status: GOOD (  22.83  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,25 +73,107 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
-	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 7, 2026 at 8:16=E2=80=AFAM Vasantha Likitha T
-<vasanthalikitha.tandra@amd.com> wrote:
+--5TV+65pXESBzPCya
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-> The LPD GPIO controller of Versal Gen 2 implements the hardware banks 0
-> (MIO), 3 and 4 (both EMIO), giving 90 GPIOs. Banks 1 and 2 are not
-> implemented, so use GPIO_QUIRK_SPARSE_BANKS to skip them. Add the
-> amd,versal2-gpio-1.0 compatible string for it.
->
-> Signed-off-by: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
+Hi Chen-Yu,
 
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+On Sat 05 Dec 26, 19:46, Chen-Yu Tsai wrote:
+> From: Paul Kocialkowski <paulk@sys-base.io>
+>=20
+> The function_is_gpio pinmux op allows the core to find out whether a
+> GPIO can be safely requested from a pinctrl property and requested as a
+> GPIO at the same time.
+>=20
+> This is especially useful to request a GPIO with a particular drive
+> strength, which would otherwise not be possible on strict sunxi pin
+> controllers.
+>=20
+> Match the "gpio_in" and "gpio_out" function names explicitly.
+>=20
+> Signed-off-by: Paul Kocialkowski <paulk@sys-base.io>
+> [wens@kernel.org: Match explicit function names]
+> Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
 
-Yours,
-Linus Walleij
+Thanks a lot for picking this up!
+
+All the best,
+
+Paul
+
+> ---
+> Changes since v1:
+> - Match explicit function names
+> - Link to v1:
+>   https://lore.kernel.org/r/20260517171405.3697469-1-paulk@sys-base.io
+> ---
+>  drivers/pinctrl/sunxi/pinctrl-sunxi.c | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+>=20
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.c b/drivers/pinctrl/sunx=
+i/pinctrl-sunxi.c
+> index bf4ec4665e2b..4c37769d4226 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+> @@ -828,6 +828,15 @@ static int sunxi_pmx_get_func_groups(struct pinctrl_=
+dev *pctldev,
+>  	return 0;
+>  }
+> =20
+> +static bool sunxi_pmx_function_is_gpio(struct pinctrl_dev *pctldev,
+> +				       unsigned int function)
+> +{
+> +	struct sunxi_pinctrl *pctl =3D pinctrl_dev_get_drvdata(pctldev);
+> +	const char *name =3D pctl->functions[function].name;
+> +
+> +	return !strcmp(name, "gpio_in") || !strcmp(name, "gpio_out");
+> +}
+> +
+>  static void sunxi_pmx_set(struct pinctrl_dev *pctldev,
+>  				 unsigned pin,
+>  				 u8 config)
+> @@ -974,6 +983,7 @@ static const struct pinmux_ops sunxi_pmx_ops =3D {
+>  	.get_functions_count	=3D sunxi_pmx_get_funcs_cnt,
+>  	.get_function_name	=3D sunxi_pmx_get_func_name,
+>  	.get_function_groups	=3D sunxi_pmx_get_func_groups,
+> +	.function_is_gpio	=3D sunxi_pmx_function_is_gpio,
+>  	.set_mux		=3D sunxi_pmx_set_mux,
+>  	.gpio_set_direction	=3D sunxi_pmx_gpio_set_direction,
+>  	.request		=3D sunxi_pmx_request,
+> --=20
+> 2.53.0
+>=20
+
+--=20
+Paul Kocialkowski,
+
+Independent contractor - sys-base - https://www.sys-base.io/
+Free software developer - https://www.paulk.fr/
+
+Expert in multimedia, graphics and embedded hardware support with Linux.
+
+--5TV+65pXESBzPCya
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEAbcMXZQMtj1fphLChP3B6o/ulQwFAmsbE58ACgkQhP3B6o/u
+lQzZkw/+L84UkqimFkXgO09WpFtDN5pfIyz2Y1ecSHbs9x7juk3vZLy6OaNf23vz
+3Hrgxah8aZHTSk8FigvbO34pA53P/8hmPrW9QDwuha/wy4AzfgCiaBY1AbvIoklk
+8pEq5TkUvJi68vtC+rl3lN2jdDfFCPmUujKIZMqSVbVrpn+2ycNGcNz+KBLDSTXK
+3rIj9SO/vDqS2E3Qgsl/6+CvHMN2wuJNFL7aY6H3jRKig+6fRsZnewpxTk0xblsW
+xU5JbzpR38wXvPOQCAior6oEWyOZt6sfv9VedfUuOmWZk/QlcmW6PDd0zF1J6m+4
+okknHcsQwU+f3e6tidYoNmOt0tDl+mYgQBZiHzyLZqhBvd9OCyFH5Te+qWXP5JVY
+W+RRvJx/l65ukagsuttc2gUQhBNC/vO6nyPCkDu2ulLdlPbRhosXO2W/ofcbRuA7
+RHPumz5SSh73Hi5Au3HtSZ0H7C43BglmZ4k6oeEpPSCCfWFS1JZrHzTCKHlNp4WR
+K7jxRrmfiIqyqiMZUxENX4d7bMPiVss54tAalkd135duyFBMjv+bbRunbv7pQvsX
+mC0no648sL8Pv/d1ualACfPeJKweIZztjuAMpPM7w2vakDgjUp+LVPyvQjKqLrwW
+o2TcQ97YaBG0dSZZIse71kfa7+kSNrxtkxIYna/wa2F6zADjD4k=
+=/Fr5
+-----END PGP SIGNATURE-----
+
+--5TV+65pXESBzPCya--
 
