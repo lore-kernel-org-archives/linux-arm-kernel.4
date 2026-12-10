@@ -2,67 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7B23606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 20:50:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1926606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 20:51:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eZ/lAuHF;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZhEezv+v
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h7Ipx/G7;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICFlE0iF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=VgIpzMegeSZcTKLSh+NTWGDu4N/5oWIC0J+6EBq5lhY=; b=eZ/lAuHF3Jc4EZ
-	IvwAsty4Ge+ZQFNArfyjNihJVooUN5oOXCrWx2aXQdpRPZoFE8Lp6exYV0axQKoj1ZDM+JepEd0J4
-	b3FEU/hRQC304cPyuW36JWRW9moflsoTePKKN+DkUYKEXbLUMH1xgqOSESBjy168KEUeaLNqOS6sD
-	q0Rw6Nxo0P5oecjsfd2wcX6ZI/pHHDagPW9ri4Ov4vv38l0Utw9jnUvrr9P9eq2U/TM75It8neWQ4
-	AhZdjEZgmTTT5ersrJh1DvEUfxRsC2kGHxFJSi/On+JJLHu1kLXwzGqUUb86j/aLyE0EY13K5l2+d
-	Avx5S97xHkEtgzOiQPbw==;
+	List-Owner; bh=z8y40MwRr2dTNFBDcUcwrkGfjrnz0TmbEcxUGlW3AY8=; b=h7Ipx/G7Zpk+jq
+	lttdkvdERo58+jubI/K2yt8hjy6H+E1U864zriVNYiShjlBocFaGmgHjyMebddccKU4qNSgdeVpBS
+	HNJX4Gum36bTh5wK9PxX/T+keoWHbwzMl3bUqQKAJlxS1dsSK47nWhmF7tnTKHTLlXkQIDSuyNEn4
+	/Kvo9TYrdt4fxgIt6kuM1tDADQpP1UTO/5xcG1eckxlDsexE/BJSIy8fv1K7VkBETnUahlFlI4OhG
+	1Vp2tqT+zQdvL952We0BdBjqGtlYZyAgYcJKAKh67m4jquHQk5yw6nrhRPq+uSbsnfpBYEONAAjJ9
+	rEVaduK/cLL7jsFpDH4A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbl5m-0000000Gang-2aS0;
-	Thu, 10 Dec 2026 20:50:18 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbl6W-0000000Gaxq-3DCJ;
+	Thu, 10 Dec 2026 20:51:04 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbl5k-0000000GanW-2wHn
+	id 1xbl6V-0000000Gaxd-0whR
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 20:50:16 +0000
+	Thu, 10 Dec 2026 20:51:03 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B10E561EF7
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 20:50:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 685111F00A06
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 20:50:15 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5888361EF7
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 20:51:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F2FB1F00A12
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 20:51:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796935815;
-	bh=VgIpzMegeSZcTKLSh+NTWGDu4N/5oWIC0J+6EBq5lhY=;
+	s=k20260515; t=1796935862;
+	bh=z8y40MwRr2dTNFBDcUcwrkGfjrnz0TmbEcxUGlW3AY8=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ZhEezv+vZTr8n20rQZOSIPAObZ/lhqsWYO2s+Eo9BbJRtdz12gyHlIfRqGxmq1ovL
-	 kzoz340RZhenHgUcA5g7OWq2LQbJno8tChkcTVDlsR+DK3jIq2BAcZCUtplhMTq9xH
-	 +dgd0W+GUgnaEjhY0a5BzsjUNUCpHu/8iCQAmYhy16FHFkzelk5veLh4LE/Vv9jcRj
-	 BW0IBgm8+lw06BxIrsawYmpIE44dBEZOuEVRhmbXyxndzPyCv3kKHFG7Lg7RzrBr7Z
-	 BRYdbRo/PYbfpZNOLzcuFLxtt/zjvwGI3PzY34vBj7fCaLrPFaz1Kk5m/GmqmJx+fy
-	 Q6Ml2j1o7e9gQ==
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c39bb7c053so128198e87.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 12:50:15 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHT0mtYn36XFkSL1RIYPbwADJhf2FjLiFvD7+h1xWcaVwqUGhtY2Q3/Rvxeml8Gea3eunzNoMfhK2nlbY+xT+9E@lists.infradead.org
-X-Gm-Message-State: AB4q+uGq5MruNAmp9pC57QvWGfmXOrPabIhSaru3DqQi114eIenBV2NH
-	ETdlnm08MGAB+nRu8bYQjuwVmK36tLg8YRcB9C73u6tb5mk/MFmQIfmWMA8DVEkIV3VP+ABJ2Wh
-	TAcbzpEyOCj8VaHNZQqGhBWQum3TtxVo=
-X-Received: by 2002:a05:6512:31c3:b0:5c3:a1b3:ccb with SMTP id
- 2adb3069b0e04-5c5055042demr109985e87.15.1796935814164; Thu, 10 Dec 2026
- 12:50:14 -0800 (PST)
+	b=ICFlE0iFsJJM+ZjCdDFv4CRc69kK8ww/cZr/VznBEMwGdCLqM+5hy/1gS38UYnlwc
+	 HTWN5Su7fqueqdUuHQXZNG0ME/aoaZwNGoisop019HvbISvWtZvX74/8H7uI4PlLwu
+	 g616Yx8TTlFVtEide+lS3SELVK2Dd5E5TYPJnmuvbE/DDlbWTqpTFNrx5aqpko1OTB
+	 bl7FI/LNwzg2t9ySE4lFKDYEMgqHYf9o9Wn7Q3JQvh8ZBjZ84ONqaSnPaK3lNT/4ko
+	 gQE6X4b49/bRA/3nyLwH2gMe1RWGmDJf1RIdeE84PxnfrDKw+clJ9soHMm3fQ6bBRH
+	 WYpX3WT+QKzYw==
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c3a7a72f4fso106432e87.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 12:51:01 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFtAC/07hjKnbLHxmK5NSr38TzGXgk/f/qQ68xxN/V2nZNrJI6aANZgPLIArPYS3+silkIawlKOt6wG8caJ51PY@lists.infradead.org
+X-Gm-Message-State: AB4q+uEQCfPIsF2BQ9eDekCYRqQvzRwmfOy1JVbYfeO351+7Ypd+ATYM
+	Qn6MeiJvJMvtJC2NqD//iJrS/5jD9n1HzlM10H/BVAjwRwV33Nu7Lsj89qasXLGq2Pyf1/PG4yP
+	ezEpje39/40RxgpkN4r/dcgbSJsVT/xc=
+X-Received: by 2002:a05:6512:a87:b0:5c3:239d:57aa with SMTP id
+ 2adb3069b0e04-5c50552ad44mr98800e87.37.1796935860785; Thu, 10 Dec 2026
+ 12:51:00 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261210-stm32mp21-sdmmc-remap-v3-0-025f882cf760@foss.st.com> <20261210-stm32mp21-sdmmc-remap-v3-1-025f882cf760@foss.st.com>
-In-Reply-To: <20261210-stm32mp21-sdmmc-remap-v3-1-025f882cf760@foss.st.com>
+References: <20261210-stm32mp21-sdmmc-remap-v3-0-025f882cf760@foss.st.com> <20261210-stm32mp21-sdmmc-remap-v3-5-025f882cf760@foss.st.com>
+In-Reply-To: <20261210-stm32mp21-sdmmc-remap-v3-5-025f882cf760@foss.st.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 21:50:00 +0100
-X-Gmail-Original-Message-ID: <CAD++jLn+U18Sh245HgN_rWRjvkLzb1CB14ySBqgV2XCM3wksFQ@mail.gmail.com>
-X-Gm-Features: Aa3M54prYZ6EC3FXrEHuvG7ydlWxf4LQELFaeKMwR8F8R2Jz5MHuJBtnVDIyMuY
-Message-ID: <CAD++jLn+U18Sh245HgN_rWRjvkLzb1CB14ySBqgV2XCM3wksFQ@mail.gmail.com>
-Subject: Re: [PATCH v3 1/7] dt-bindings: mmc: arm,pl18x: Drop the PrimeCell
- reg size requirement
+Date: Thu, 10 Dec 2026 21:50:48 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmjhoDcADPMU=PtHxo-UMYAVJa79ZJfEtUdHfWCw3sAvg@mail.gmail.com>
+X-Gm-Features: Aa3M54r1t9myrqfymdeaOCyxUXHNeHlOqRU69w_uPHBKAg3hCp2ASfnl8qiZMvU
+Message-ID: <CAD++jLmjhoDcADPMU=PtHxo-UMYAVJa79ZJfEtUdHfWCw3sAvg@mail.gmail.com>
+Subject: Re: [PATCH v3 5/7] mmc: mmci: allow variant init to return an error
 To: Christophe Kerello <christophe.kerello@foss.st.com>
 Cc: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
@@ -90,17 +89,14 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 5:42=E2=80=AFPM Christophe Kerello
+On Thu, Dec 10, 2026 at 5:44=E2=80=AFPM Christophe Kerello
 <christophe.kerello@foss.st.com> wrote:
 
-> The SDMMC register window on STM32MP2 SoCs is 0x400 bytes long. These
-> devices supply arm,primecell-periphid, so the AMBA bus does not need to
-> read the PrimeCell ID registers.
+> The variant init callback can't report any error, so a variant has no way
+> to abort the probe when a resource it can't work without is missing.
 >
-> Remove the fixed 4 KiB size requirement from the PL18x reg description.
-> The ID-register discovery behavior is common to PrimeCell peripherals
-> and does not need to be described in this peripheral-specific binding.
-> Keep only the MMCI-specific register-window information.
+> Make it return an error code, and abort the probe when it fails. All the
+> variant init functions return 0 for now, so no functional change.
 >
 > Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
 
