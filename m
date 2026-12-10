@@ -2,74 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC8B606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 14:25:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63B73606A684
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 14:26:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eySrFUbE;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZ8CWblP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eDaWk23K;
+	dkim=pass (2048-bit key) header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=Zu6NxbTC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=bvsrycwcp3ETyUlRd7zLuOGGY1DCsDELMKfPJbRaUoA=; b=eySrFUbEg4xfiDpWh72d6ejvWk
-	lCQaw2u4WwNtLUKBIuQNGgKD3FGEtHdE5BxfTdRCtmtBafOfDPM06jAsl1ZUrAgB5j6bqppDUEcOh
-	wzw0cLuuyX4CfQlhYjftN/ofBwBwpVDD3Y8JfdafVBku6va4z1lP5qqrWyQT6FyBGkXQe2ptzLewW
-	J7SrqcpJIVBwiUAJk0uos2O3rFti3HHNepc70EPDELEXKYyyxlLP/Y+CCayEVDdJSHjm3L2n1uAVG
-	CMCN90i17yqonqBU1m+h4+CFZI/RijxMKKn/kCruufd/OtIeRmfep+wWhFF0JZniZHTE5uMxf95/x
-	my8PvZtQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=q29YD0chRs1jICh+fsrISKm81Szl3ERxEWOc9RsfMf0=; b=eDaWk23K0AmYNd
+	jPWUEGOVHsmgXBrmlrSi0gYrcsUSWcWyeajpKiKe99xutPrSV0QkacNk2VCeT403UO/VhyoIsdU/O
+	uD27d2HLEbPOWs3GvhAjvFNyaFFA79wf8ETlw0Z9RWk70W+Kb85HyP6pnD9JHKQ5R63WmQe+W1chs
+	2/4LYM+lug8g90sT0av0gxo+SP6E7VbEBZ7n4TDKYJn05oMfmOwWIHDnKnWChSMl8W8p9HYALaVuM
+	NnrRaglmPwjuvQQ+xL88cqZhJB9n6ZPNpUX3Uhvi8vCY/MC5keRcuiEd7QJJuZA35TFsH+pdGk+mF
+	mojX7ajSNvwFE0DLpRDQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbf4z-0000000FV8b-02qf;
-	Thu, 10 Dec 2026 14:25:05 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbf6G-0000000FVXP-1nkL;
+	Thu, 10 Dec 2026 14:26:24 +0000
+Received: from mail.fris.de ([116.203.77.234])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbf4x-0000000FV8I-1yyL;
-	Thu, 10 Dec 2026 14:25:03 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id ABDAF62A0E;
-	Thu, 10 Dec 2026 14:25:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27AEA1F0092B;
-	Thu, 10 Dec 2026 14:24:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912702;
-	bh=bvsrycwcp3ETyUlRd7zLuOGGY1DCsDELMKfPJbRaUoA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kZ8CWblPEY3Rq+1F8SxjCKyuX6V/wbqSjCCPx6q9g1WcK+KI0Qq++3F5nmqfeW2JC
-	 1uVd1vwEhkM0BW2r+Bqx8zISFpRpafAmtJbMr41cJJmYWQyc527NX6dHKtgnwjOfld
-	 HJwux/F7THkhC2xXp4MDCsHtXIZJIzVIv9ABsSU8b/KI7vNRzwFZGy6+H1QDz2fVP3
-	 G1rgds98eY8Rv+tpUf9vfRlNTECjg6ywXPXLb0TVyKARp1g+yYXHQ4aVeGKnWqqr8w
-	 JfWn0o10lnNUZSI3SrxG01IBKbm6CC0o6Ttjgggu1zIemviAQoPGmvPm957WO0qWJe
-	 3wVbq0k49nySA==
-Date: Thu, 10 Dec 2026 16:24:56 +0200
-From: Mika Westerberg <westeri@kernel.org>
-To: Chunfeng Yun =?utf-8?B?KOS6keaYpeWzsCk=?= <Chunfeng.Yun@mediatek.com>
-Cc: "mika.westerberg@linux.intel.com" <mika.westerberg@linux.intel.com>,
-	"konrad.dybcio@oss.qualcomm.com" <konrad.dybcio@oss.qualcomm.com>,
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
-	"gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	"YehezkelShB@gmail.com" <YehezkelShB@gmail.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"sven@kernel.org" <sven@kernel.org>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"andreas.noever@gmail.com" <andreas.noever@gmail.com>,
-	"matthias.bgg@gmail.com" <matthias.bgg@gmail.com>,
-	"linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>
-Subject: Re: [PATCH v4 09/14] thunderbolt: Make PCIe NHI support opt-in
-Message-ID: <20261210142456.GD14338@thinkpad>
-References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
- <20261205083342.4009278-10-chunfeng.yun@mediatek.com>
- <20261209061258.GC210128@black.igk.intel.com>
- <a6b3ef8ed1aef85fa421cb46792357ca9b591a51.camel@mediatek.com>
+	id 1xbf6D-0000000FVSy-26kg
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 10 Dec 2026 14:26:22 +0000
+From: Frieder Schrempf <frieder@fris.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fris.de; s=mail;
+	t=1796912779;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=q29YD0chRs1jICh+fsrISKm81Szl3ERxEWOc9RsfMf0=;
+	b=Zu6NxbTCIfKiNJdPDOIx2EhJ5WI8RmSvGRagJcoDuzHhU7TKTJS/YDJs2EIPJMsIZqtuyQ
+	lSb979fKKovRb7TouSSQTYxN0GUOIoY3qwvuP1uzQParJx/ipOkAueMSJlaCL9iAhrV4eg
+	8ZPE9OF/R/QoDZE2JhCHc4v1pDctepPYCuB22y02bCHe4SpcMPilQmLt88+lSem7d8obkS
+	TdjM3aEg3j9m4p1cZhCsdDszvO/y0xVO9ouxjfYtVsZwuQ3P0O9Nv/Hl7WrJkmD8VAXhAS
+	O/zchXNN+X79EJKn94NRmTZRHadmjjpkGxtYTIp7wBx06POAZmctfZhN6erDdA==
+Date: Thu, 10 Dec 2026 15:25:57 +0100
+Subject: [PATCH v2 1/5] arm64: dts: imx8mm-kontron: Fix NOR flash SPI max
+ frequency on SL module
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <a6b3ef8ed1aef85fa421cb46792357ca9b591a51.camel@mediatek.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-upstreaming-2026-12-dt-fixups-v2-1-75a389055afc@kontron.com>
+References: <20261210-upstreaming-2026-12-dt-fixups-v2-0-75a389055afc@kontron.com>
+In-Reply-To: <20261210-upstreaming-2026-12-dt-fixups-v2-0-75a389055afc@kontron.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Shawn Guo <shawnguo@kernel.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, devicetree@vger.kernel.org, 
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+ Frieder Schrempf <frieder.schrempf@kontron.de>, 
+ Oualid Derouiche <oualid.derouiche@kontron.de>, stable@vger.kernel.org
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1227;
+ i=frieder.schrempf@kontron.com; h=from:subject:message-id;
+ bh=shbX6/11LSpHJbKcQ1FARUmYU0PlXASLvlsQxD86IdQ=;
+ b=owGbwMvMwCWWWSatKlDTJMZ4Wi2JIVtqW2fAq90LvnUIMjzJb69j28X18Vn2yiWXnn4ojjdu0
+ bG1Os/RUcrCIMbFICumyCLFb/Ha1izWR/5YdRTMHFYmkCEMXJwCMBG9tYwM75pauL5yz/nPmJdp
+ c2h393/LPKX3Px6cWFLhvMRhIcvFVob/Xi4lspIBJu7fKvk9Vkq9f+iu5/9it6LGLeFdzba8h5g
+ 5AQ==
+X-Developer-Key: i=frieder.schrempf@kontron.com; a=openpgp;
+ fpr=1A0F38EB3D365D4C1FC67B5A69761B25107C8216
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_062621_699521_BE2ED342 
+X-CRM114-Status: GOOD (  10.24  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,55 +83,47 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+From: Oualid Derouiche <oualid.derouiche@kontron.de>
 
-On Thu, Dec 10, 2026 at 07:07:24AM +0000, Chunfeng Yun (云春峰) wrote:
-> Hi,
-> 
-> On 三, 2026-12-09 at 07:12 +0100, Mika Westerberg wrote:
-> > Hi,
-> > 
-> > On Sat, Dec 05, 2026 at 04:33:34PM +0800, Chunfeng Yun wrote:
-> > > From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> > > 
-> > >  
-> > > +obj-${CONFIG_USB4_PCI} += thunderbolt_pci.o
-> > > +thunderbolt_pci-y := pci.o icm.o
-> > > +
-> > >  thunderbolt-${CONFIG_ACPI} += acpi.o
-> > >  thunderbolt-$(CONFIG_DEBUG_FS) += debugfs.o
-> > >  thunderbolt-$(CONFIG_USB4_CONFIGFS) += configfs.o
-> > > diff --git a/drivers/thunderbolt/ctl.c b/drivers/thunderbolt/ctl.c
-> > > index 965988b18608..96717a0a94b1 100644
-> > > --- a/drivers/thunderbolt/ctl.c
-> > > +++ b/drivers/thunderbolt/ctl.c
-> > > @@ -9,7 +9,6 @@
-> > >  #include <linux/crc32.h>
-> > >  #include <linux/delay.h>
-> > >  #include <linux/slab.h>
-> > > -#include <linux/pci.h>
-> > >  #include <linux/dmapool.h>
-> > >  #include <linux/workqueue.h>
-> > >  
-> > > @@ -96,6 +95,7 @@ struct tb_cfg_request *tb_cfg_request_alloc(void)
-> > >  
-> > >  	return req;
-> > >  }
-> > > +EXPORT_SYMBOL_GPL(tb_cfg_request_alloc);
-> > 
-> > I think I commented this last time but we should not need to expose
-> > these
-> > to the glue code at all.
-> I find it is called by icm_request().
+The MX25R1635F datasheet specifies f_RSCLK (clock frequency for plain
+READ instructions) at 33 MHz max. The 80 MHz figure only applies to
+FAST_READ and other high-performance-mode instructions, not to the plain
+READ opcode.
 
-Right, I missed that we have icm_request() using the control channel as
-well. You can ignore this comment then.
+Lower spi-max-frequency to 33 MHz, matching the flash's f_RSCLK
+specification, to avoid data corruption during plain reads/writes.
+
+Fixes: 8668d8b2e67f ("arm64: dts: Add the Kontron i.MX8M Mini SoMs and baseboards")
+Cc: stable@vger.kernel.org
+Signed-off-by: Oualid Derouiche <oualid.derouiche@kontron.de>
+Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.de>
+---
+ arch/arm64/boot/dts/freescale/imx8mm-kontron-sl.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/freescale/imx8mm-kontron-sl.dtsi b/arch/arm64/boot/dts/freescale/imx8mm-kontron-sl.dtsi
+index 2076148e08627..dbdf503980fe7 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mm-kontron-sl.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx8mm-kontron-sl.dtsi
+@@ -64,7 +64,7 @@ &ecspi1 {
+ 
+ 	flash@0 {
+ 		compatible = "mxicy,mx25r1635f", "jedec,spi-nor";
+-		spi-max-frequency = <80000000>;
++		spi-max-frequency = <33000000>;
+ 		reg = <0>;
+ 
+ 		partitions {
+
+-- 
+2.56.1
+
 
