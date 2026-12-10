@@ -2,11 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3FCE606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 20:40:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 441DA606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 20:40:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F0fNW7gQ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PsImiFnE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QwiDzGz0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,62 +13,61 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SSkefwoWbSQuTbtBtylw26QAAbMOHZWf2NLUuEo94pc=; b=F0fNW7gQuIiyQZ9COI/BduiHzz
-	PENKouiYIwO4VF8tsQSeUYke1N6J2MD2BTVvOZxPRmj3QIJlC9ErOc+KBj7mwxltlmIsE6XzhSVsM
-	5LGTLM7JmtGnEW78bT1/xhkrv/2BFEvfxcP0CZiJP2DtCKljLtUsM7x6YE4sDzZmD7u7qZGF9SWXU
-	vQDXirZm0hzR7PsfrRWwV6yERKmQI2Y6mvh5YDmPF1G3S5dL3o6rzqnfxFFhhBxkRs/OE0oodkrff
-	ljUy2Qg/DlwNJ+5Lo/oEVj234J/XGDRAYxP6pwyWKsEa7zGpu85lZQBEzEBAzZSrKt6EzUx7rJZDd
-	TRt7mJ7g==;
+	bh=h42HIWcHeiujPudvH/5MAPz8kVeCu66NgTY3XdzANnM=; b=QwiDzGz0KlbAl8G+NKww8mauME
+	28ywgjZRmm9+sV+21kLFeft6dmhfhUHgHP+e9L6Xpp6AkfdF6XqD1jazOFpr6yuMvEyxDDP6Bpdfv
+	0LdjMkTihy8nFGtBbVa+3qVBiHlMuhlrmar1LnrtxGGS8sguKE4X5vqgBZfj8RDWZLDUDy9FRVc0T
+	G0T5vbDKf6vpAbDHEX9wDBCeXng1EVSQ7d2y5FTQp5Igw4/l2uGBD8vBAUSfAZ/IC5iLYp8ZLqLoG
+	TUSPd7PN0vXTnQEBy34CxeWF+UTnJsM+4SOy2vN8raXgRuy+AnvbH0fqQHQB6GOY/4f9zfkAJT4b+
+	BJAnGqEw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbkvz-0000000GYpn-1yiq;
-	Thu, 10 Dec 2026 20:40:11 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbkwZ-0000000GYxy-2dbZ;
+	Thu, 10 Dec 2026 20:40:47 +0000
+Received: from leonov.paulk.fr ([185.233.101.22])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbkvx-0000000GYp4-3TPo
+	id 1xbkwP-0000000GYwL-1XRY
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 20:40:09 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1151B60CDF;
-	Thu, 10 Dec 2026 20:40:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8492E1F00936;
-	Thu, 10 Dec 2026 20:40:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796935208;
-	bh=SSkefwoWbSQuTbtBtylw26QAAbMOHZWf2NLUuEo94pc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PsImiFnE8UorrevRrGRQHJ7NxeIWfYdvfKZPvDkE2KdkY0iQT35FOt8JGgPGAjgJM
-	 ET1pXgEwqQQnAWA2L2nwPV873dUFLH5J38ADTWysxaMYiROL7uCAhPsRJ5FTcymKoa
-	 FXfztzdGM9FSUu3Jb2C2DIGFQ+1LDe/4sD8uzTsvH/kUp5radqG1alWhKg6jXJ15S9
-	 dc6pFLoeUJ39I/1gFZua1vDdnr48uzoI/5uaNLRrhfqpgpxCTZZJGi50B9vSocPrrr
-	 jR5I1mb/D4WkTP+pMiE2auFrcGwfBZyLcVVF6++IWRCwxwwbid7jhSHTN5OI6IK+PM
-	 k9kVvk1ypY9KQ==
-Date: Thu, 10 Dec 2026 14:40:06 -0600
-From: Rob Herring <robh@kernel.org>
-To: Fil Dunsky <filipp.dunsky@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Thu, 10 Dec 2026 20:40:45 +0000
+Received: from laika.paulk.fr (12.234.24.109.rev.sfr.net [109.24.234.12])
+	by leonov.paulk.fr (Postfix) with ESMTPS id AD69E3700F71
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 20:40:34 +0000 (UTC)
+Received: by laika.paulk.fr (Postfix, from userid 65534)
+	id 640E3B8AE1E; Thu, 10 Dec 2026 20:40:33 +0000 (UTC)
+X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+	aws-us-west-2-korg-listserv-alma10-1
+X-Spam-Level: 
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+Received: from shepard (unknown [192.168.1.1])
+	by laika.paulk.fr (Postfix) with ESMTPSA id 21E31B8AE1C;
+	Thu, 10 Dec 2026 20:40:31 +0000 (UTC)
+Date: Thu, 10 Dec 2026 21:40:30 +0100
+From: Paul Kocialkowski <paulk@sys-base.io>
+To: Zunyi Hu <roberhu001@163.com>
+Cc: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Hans Ulli Kroll <ulli.kroll@googlemail.com>,
-	Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org,
+	Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v13 1/3] dt-bindings: net: Add Cortina CS7542
- network engine
-Message-ID: <20261210204006.GA1837331-robh@kernel.org>
-References: <20261210-b4-cs7542-ethernet-v13-0-025bff965171@gmail.com>
- <20261210-b4-cs7542-ethernet-v13-1-025bff965171@gmail.com>
+Subject: Re: [PATCH v2 1/2] dt-bindings: arm: sunxi: Add AiLian MR-DHV3 board
+Message-ID: <axsOPtzQ59Vz2MQc@shepard>
+References: <20261205154002.13537-1-roberhu001@163.com>
+ <20261205154002.13537-2-roberhu001@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="c3ZFg9Lg2l2a7xv7"
 Content-Disposition: inline
-In-Reply-To: <20261210-b4-cs7542-ethernet-v13-1-025bff965171@gmail.com>
+In-Reply-To: <20261205154002.13537-2-roberhu001@163.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_124039_685617_7B204386 
+X-CRM114-Status: GOOD (  19.63  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,212 +78,110 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
-	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 02:05:39PM +0300, Fil Dunsky wrote:
-> Describe the register windows, interrupts, resets, GMACs and reserved
-> queue-manager memory. LSO and SSP share the DMA register window and
-> reset line. The reset IDs in the example are defined by the Cortina
-> CS7542 global-controls series v7.
+--c3ZFg9Lg2l2a7xv7
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-The last sentence belongs below the '---' with the link.
- 
-> Link: https://patch.msgid.link/179689732708.3148.2299114981460369238@kernel.org
+Hi,
 
-Drop. Don't need a link to v11 recorded in git forever.
+On Sat 05 Dec 26, 23:40, Zunyi Hu wrote:
+> Add the ailian vendor prefix and document the MR-DHV3 V1.0 board
+> compatible string.
 
-> Link: https://patch.msgid.link/20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+You should split the vendor-prefixes addition into a separate commit.
+Do you know more information about the company, like its full name?
+Usually something like "Shenzhen AiLian Technology Co., Ltd.".
+
+Do you know if this is really the designer of the board or just one of
+the distributors of the board?
+
+See more comments below.
+
+> The MR-DHV3 V1.0 is a commercial Allwinner V3s OEM/B2B board used in
+> China. PCB silkscreen reads "MR-DHV3_V1.0".
+>=20
+> Signed-off-by: Zunyi Hu <roberhu001@163.com>
 > ---
->  .../bindings/net/cortina,cs7542-ethernet.yaml      | 157 +++++++++++++++++++++
->  1 file changed, 157 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
-> new file mode 100644
-> index 000000000000..0626e7266cb7
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
-> @@ -0,0 +1,157 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/net/cortina,cs7542-ethernet.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Cortina Systems CS7542 network engine
-> +
-> +maintainers:
-> +  - Fil Dunsky <filipp.dunsky@gmail.com>
-> +
-> +description: |
-> +  The CS7542 network engine contains three GMACs, the network interface (NI),
-> +  forwarding engine (FE), queue manager (QM), traffic manager (TM), scheduler,
-> +  CPU XRAM interface and packet DMA. The DMA-LSO and DMA-SSP functions
-> +  share a register block and reset line.
+>  Documentation/devicetree/bindings/arm/sunxi.yaml       | 5 +++++
+>  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+>  2 files changed, 7 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/arm/sunxi.yaml b/Documenta=
+tion/devicetree/bindings/arm/sunxi.yaml
+> index 28437c47ac01..f91c7f6159f0 100644
+> --- a/Documentation/devicetree/bindings/arm/sunxi.yaml
+> +++ b/Documentation/devicetree/bindings/arm/sunxi.yaml
+> @@ -579,6 +579,11 @@ properties:
+>            - const: allwinner,mk808c
+>            - const: allwinner,sun7i-a20
+> =20
+> +      - description: MR-DHV3 V1.0
 
-blank line between paragraphs.
+You should include the vendor there too and drop the pcb revision,
+like "AiLian MR-DHV3".
 
-> +  The three GMAC station addresses share their first five bytes in NI
-> +  registers; only the last byte is independent for each port.
+> +        items:
+> +          - const: ailian,mr-dhv3
+> +          - const: allwinner,sun8i-v3s
 > +
-> +properties:
-> +  compatible:
-> +    const: cortina,cs7542-ethernet
-> +
-> +  reg:
-> +    items:
-> +      - description: NI registers
-> +      - description: Complete DMA-LSO and DMA-SSP registers
-> +      - description: FE registers and indirect table interfaces
-> +      - description: QM registers
-> +      - description: TM registers
-> +      - description: Scheduler registers
-> +      - description: CPU XRAM
-> +
-> +  reg-names:
-> +    items:
-> +      - const: ni
-> +      - const: dma
-> +      - const: fe
-> +      - const: qm
-> +      - const: tm
-> +      - const: sch
-> +      - const: xram
-> +
-> +  interrupts:
-> +    items:
-> +      - description: GMAC0 CPU receive queue interrupt
-> +      - description: GMAC1 CPU receive queue interrupt
-> +      - description: GMAC2 CPU receive queue interrupt
-> +
-> +  interrupt-names:
-> +    items:
-> +      - const: eth0
-> +      - const: eth1
-> +      - const: eth2
-> +
-> +  cortina,global-syscon:
-> +    $ref: /schemas/types.yaml#/definitions/phandle
-> +    description: Global control syscon for network drive strength and status.
-> +
-> +  resets:
-> +    items:
-> +      - description: Network interface reset.
-> +      - description: Forwarding engine reset.
-> +      - description: Traffic manager reset.
-> +      - description: Scheduler reset.
-> +      - description: Queue manager reset.
-> +      - description: Shared DMA-LSO/SSP reset, exclusively owned by this consumer.
-> +      - description: Network interface XRAM reset.
-> +
-> +  reset-names:
-> +    items:
-> +      - const: ni
-> +      - const: fe
-> +      - const: tm
-> +      - const: sch
-> +      - const: qm
-> +      - const: dma
-> +      - const: xram
-> +
-> +  memory-region:
-> +    maxItems: 1
-> +    description: Reserved no-map DDR region used by the packet queue manager.
-> +
-> +  "#address-cells":
-> +    const: 1
-> +
-> +  "#size-cells":
-> +    const: 0
-> +
-> +patternProperties:
-> +  "^ethernet-port@[0-2]$":
-> +    type: object
-> +    $ref: ethernet-controller.yaml#
-> +    unevaluatedProperties: false
+>        - description: MSI Primo81 Tablet
+>          items:
+>            - const: msi,primo81
+> diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Doc=
+umentation/devicetree/bindings/vendor-prefixes.yaml
+> index 5471a06f93f1..80315fd860b9 100644
+> --- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
+> +++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+> @@ -76,6 +76,8 @@ patternProperties:
+>      description: Aeroflex Gaisler AB
+>    "^aesop,.*":
+>      description: AESOP Embedded Forum
+> +  "^ailian,.*":
+> +    description: AiLian
 
-blank line
+You can use the full company name there if you know it.
 
-> +    properties:
-> +      reg:
-> +        maxItems: 1
+All the best,
 
-blank line
+Paul
 
-> +      phy-mode:
-> +        enum: [rgmii, rgmii-id, rgmii-rxid, rgmii-txid]
+>    "^airoha,.*":
+>      description: Airoha
+>    "^al,.*":
+> --=20
+> 2.17.1
+>=20
+>=20
 
-blank line
+--=20
+Paul Kocialkowski,
 
-> +    required:
-> +      - reg
-> +      - phy-mode
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - reg-names
-> +  - interrupts
-> +  - interrupt-names
-> +  - cortina,global-syscon
-> +  - resets
-> +  - reset-names
-> +  - memory-region
-> +  - "#address-cells"
-> +  - "#size-cells"
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/reset/cortina,cs7542-reset.h>
-> +
-> +    ethernet@f0010000 {
-> +        compatible = "cortina,cs7542-ethernet";
-> +        reg = <0xf0010000 0x500>, <0xf0090000 0x800>,
-> +              <0xf0020000 0x4000>, <0xf0030000 0x400>,
-> +              <0xf0040000 0x800>, <0xf0060000 0x100>,
-> +              <0xf0400000 0x100000>;
-> +        reg-names = "ni", "dma", "fe", "qm", "tm", "sch", "xram";
-> +        interrupts = <GIC_SPI 37 IRQ_TYPE_LEVEL_HIGH>,
-> +                     <GIC_SPI 38 IRQ_TYPE_LEVEL_HIGH>,
-> +                     <GIC_SPI 39 IRQ_TYPE_LEVEL_HIGH>;
-> +        interrupt-names = "eth0", "eth1", "eth2";
-> +        cortina,global-syscon = <&global>;
-> +        resets = <&global CS7542_RESET_NI>,
-> +                 <&global CS7542_RESET_FE>,
-> +                 <&global CS7542_RESET_TM>,
-> +                 <&global CS7542_RESET_SCH>,
-> +                 <&global CS7542_RESET_QM>,
-> +                 <&global CS7542_RESET_DMA>,
-> +                 <&global CS7542_RESET_NI_XRAM>;
-> +        reset-names = "ni", "fe", "tm", "sch", "qm", "dma", "xram";
-> +        memory-region = <&qm_reserved>;
-> +        #address-cells = <1>;
-> +        #size-cells = <0>;
-> +
-> +        ethernet-port@1 {
-> +            reg = <1>;
-> +            /* Fixed MAC-to-switch link; peer inserts RX/TX clock delays. */
-> +            phy-mode = "rgmii-id";
+Independent contractor - sys-base - https://www.sys-base.io/
+Free software developer - https://www.paulk.fr/
 
-blank line
+Expert in multimedia, graphics and embedded hardware support with Linux.
 
-> +            fixed-link {
-> +                speed = <1000>;
-> +                full-duplex;
-> +            };
-> +        };
-> +    };
-> 
-> -- 
-> 2.53.0
-> 
+--c3ZFg9Lg2l2a7xv7
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEAbcMXZQMtj1fphLChP3B6o/ulQwFAmsbDj4ACgkQhP3B6o/u
+lQyIqA//ZfoK2xBdDhIcVNWMNjx1eVXVsT4dF2RXC6WrGQi3GvxYz5CbE9XpQw8Q
+tf1aA6iXJtwh/PuPMd5xET6zufdYKXGdK+xhwR/Ft9UN4sLRZr2PtDRquOBCtpek
+9NmnuGu78b2xXh4yg4xjrZ700tvPFHStIg5vscmOb1FonkFOTVRFbg6I58t/td/F
+JnALwPUn/mlrZEDFn5sO5sN0ez1Oug9Gpk5PtZprhX0h1scVzzgz3xtYFsUT/quH
+cWS7pM1JGbsxmHiizYfFLfD5Wn1KkcfY3XJzAOQTMpK6DmQ6ZMiqRCBOsmJH98Yu
+ctX7j0Uqly+AyCcOzPoW6wrc5ltADEGry12P5QmTYDDut8M64pAHu2bjS3fq+fQR
+f05yhUD/Kv+grgFMuBCPY6pKql1nxjaE3JrUTxMpWNTPM1EugIHaKlDqFtdy6LGK
+mcvTPjgAFKp/LhR50kARqTLBrYtAcQh9RJgaYs29XLhDz5D3PXtdYfZTd0kXf30N
+8FaI9ihnItG1JhBrR2p5G4zTgcNfk5Ko3M+D8Q+ggFfLxCOm/2sEnYwEPCcOIHz+
+kO9ap9mmPBJRMeVJV+eodYSEmM9ru0rxRo6rnAPsJdd2l0dJIJWyRGWaPJ5Ef6yR
+7+CvC1RuO22bnSCOY8rTekiQCql4bYcx85z7VycAKKXmDAmX8tc=
+=Wbnj
+-----END PGP SIGNATURE-----
+
+--c3ZFg9Lg2l2a7xv7--
 
