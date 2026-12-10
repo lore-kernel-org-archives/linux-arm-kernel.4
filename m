@@ -2,145 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 137C7606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 03:33:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 029DF606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 03:38:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ioQrn5To;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=SqcL4e9f
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e5lDlpgT;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YPn7z2Qa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Xgs9Adj9J0m4iHW2SSY6MF0oyN9SITuwUBtg4fRn+4U=; b=ioQrn5TorbWW26L1PiunTAwArR
-	x7rSuQxKebn51O+d76ueTV0TvMKc12v4ODi+JLN14VemWv/kmibMpVc9qyE8kaijHHu4kdRJeKx6z
-	W5I+Bi1jcGtqkigPcfVHs4YyQ8CcwuxT7I+2r93Ns44XJu24b1NvIkDiSRWSIc+e0M1KPZZ//Trox
-	WI8jfta4ABBqrVKtE5M5JJoBbSIqDopeBRNo70bCA3pGSy1jnK0xdHo3VKfjfN3cYGa+63UsEpELB
-	H9F3TfPWoD1PCpK3We0h3HExfgS0uWEAGLttGo6T43oLPXom0LoEI+qt1G5Ycf5pXGGgSFoiMHVSq
-	mQWXUdNQ==;
+	bh=wSHnZcJrmetrQiXn6FMaQG5cNOTwfnSd1oKpdLyOVgk=; b=e5lDlpgT+tqMhghYnUNIyB6LeP
+	fi+Ti/SbvkJ7ADc/6ClzFt6Nje96XwESqGvkb7rBYRWE/d37Pyw8JbK7vPoEaMWa4VwoiIc2vmejK
+	zQDmoMuPaEPlC94cRRO8bjNzujE8CQBCg3sx7dsSCWPmw2SM0ygGU3f+yrTtdm5s3gWVvezVNvigd
+	w85fYRkmNZVu5nvwLJVvlQk3jWsmi8d2YSgNz9fVBB6ton9gWjXoF05G76pinrxeIctG1SrIjXlrI
+	PU7ckFlyplmZhYbiM93/1cMoShPD0QYuqKBrLr+rmK50ZN+5siaAO3LvT7zV9k5cOxvuZdadUHPlc
+	gmbQBgKA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbUtz-0000000Do7j-2xe6;
-	Thu, 10 Dec 2026 03:33:03 +0000
-Received: from mail-swedencentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c202::7] helo=GVXPR05CU001.outbound.protection.outlook.com)
+	id 1xbUyx-0000000DoX6-1QGs;
+	Thu, 10 Dec 2026 03:38:11 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbUtw-0000000Do7C-36W9
+	id 1xbUyv-0000000DoWg-3pja
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 03:33:01 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MjRWhNAu913flQqaAvCUNuX+hGea6RG+DFCOsjQcLjDvgKbYWs6KNkdBaeAY+lSuYdW9/FFDaXuwfjm/ovvTjEAcqHYazYLV1oAiQAuIRUQwLcD4W6YvKeInEybBEwILpMwYJhJKT2sMaszNFta9QYkoRaS5QKgY1Hk5tJXcC/7Sm+xWRBoZeLETguoii4SyfSQMkc8fqgyaal8gXuLoNfmhG0gyI3CC0iLLPkKwDXvotx3fQWuMCxIXFAltX/kdFGLDiCKvcZiDF/3B5rAbzJQzBr7v+XYFFOdMynPQNAf8olrHuSpMVTXNbcIjbhTOcGMQcnfeTTRvffRs/ybIuw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Xgs9Adj9J0m4iHW2SSY6MF0oyN9SITuwUBtg4fRn+4U=;
- b=bsZ3cu7vNMpMLSqurnmawO5pmZXq7OzKm40nIsm1D+G5ka8zcW9zj6lHE5f25szi12XZ5WAjRK4vfDB5RpbNcYMMYYQeIh/PBhaba7lE4MszRzoNuZFyi3CLnGeLUHFJj0LMoj8TVqh4++iYtAH4nbclaCZ8CfNxYes7/XqwRNmG7vPMjceTEjoQIsn7SgeZ1rkolJmOkt84Y2/ceJHGYjxPna/eph/docT0ezdowbwWyHQayWr5CJHsHDkJPkGz6svW28Y6dom8E5A+1jG0bTG7flRKqv7Fi9ww5EzYmvRfFNWI+MK5SvzdR7rAcrQZZpljSbYjI8YHkcBywPyCRA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Xgs9Adj9J0m4iHW2SSY6MF0oyN9SITuwUBtg4fRn+4U=;
- b=SqcL4e9fGQSOx0d/3+FeMKjIKa9ALPy/cl+20B5OGBMLAMXrbZh3fJdDADBUbQ9QL2xxURP/BqYLWL9zPm8lgnSXxFf2NJj25wMXF0+foxBtxmDNjVrnqQLcL9QR271UmeCFnJ7GZPfBWjrxzMFOxdjK2TSbfBPLD2egHRDM3gAH8PqC1nVeGmwOYYGFR0Ou4GsZHngPdVwQSNFemOw7aJCSS65lQyEq6QbYLm1RkTLoIu/CUGzuYafI3x6GP9GCfzOmLqbMSts9/ZfSxDlMJHK8NnWDzakSXeEXA2S1UXco9JgAaDLPPInnmJAQ+ehxZsp2+Xff9z82FinicImQIA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by DU4PR04MB10981.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
- 2026 03:32:54 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 03:32:54 +0000
-From: Frank.Li@oss.nxp.com
-To: Oleksij Rempel <o.rempel@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	linux-i2c@vger.kernel.org (open list:FREESCALE IMX I2C DRIVER),
-	imx@lists.linux.dev (open list:ARM/FREESCALE IMX / MXC / LAYERSCAPE ARM ARCHIT...),
-	linux-arm-kernel@lists.infradead.org (moderated list:ARM/FREESCALE IMX / MXC / LAYERSCAPE ARM ARCHIT...),
-	linux-renesas-soc@vger.kernel.org (open list:RENESAS R-CAR I2C DRIVERS),
-	linux-media@vger.kernel.org (open list:DMA BUFFER SHARING FRAMEWORK:Keyword:\bdma_(?:buf|fence|resv)\b),
-	dri-devel@lists.freedesktop.org (open list:DMA BUFFER SHARING FRAMEWORK:Keyword:\bdma_(?:buf|fence|resv)\b),
-	linaro-mm-sig@lists.linaro.org (moderated list:DMA BUFFER SHARING FRAMEWORK:Keyword:\bdma_(?:buf|fence|resv)\b)
-Cc: imx@lists.linux.dev
-Subject: [PATCH v2 1/1] i2c: use dmaengine_get_dma_device() instead of chan->device->dev
-Date: Wed,  9 Dec 2026 22:32:34 -0500
-Message-ID: <20261210033236.569603-1-Frank.Li@oss.nxp.com>
-X-Mailer: git-send-email 2.43.0
+	Thu, 10 Dec 2026 03:38:09 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 48AA441177;
+	Thu, 10 Dec 2026 03:38:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FC101F0092B;
+	Thu, 10 Dec 2026 03:38:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796873889;
+	bh=wSHnZcJrmetrQiXn6FMaQG5cNOTwfnSd1oKpdLyOVgk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=YPn7z2QaJJ+IQg9hLYpke1Zx18cda+nLQ5QQU7INNvf6v8uCQxx8PeAZr+hqHwzIP
+	 7/6fkI327t6TOwpXSs/zH/bFaK6HU6AJXW25SIbaohwfhTqO5nIkdT8KpPp8G8yO4/
+	 Ol1srVTlKZ8lzYI3m5Nioa3iEOC2ifJfeB2wUc1q0a2dVms0e+aVpPdp+Qyb6G0jwv
+	 x3sPcOHLso+xDZRIWPHMjiv+5S/I7NgND46QIqAwX96C4TrJVRnpFJNqWpkCVsk5YI
+	 kYh+tZgqEeZqwl/hXypza4U5zJn4+Sbdr24N/ihinLSMdJcgP+32qFuLapJRMNcFYL
+	 2bfzUKdrQcUiw==
+Subject: Re: [PATCH net-next 1/3] net: stmmac: xgmac: read the timestamp
+ status register at the XGMAC address
+From: netdev-bot+sashiko@kernel.org
+To: jjc@jclark.com
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ richardcochran@gmail.com, zxyan0222@gmail.com,
+ muhammad.nazim.amirul.nazle.asmade@altera.com, rohan.g.thomas@altera.com,
+ netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org
+Date: Thu, 10 Dec 2026 03:38:07 +0000
+Message-ID: <179687388781.3148.3101980543966460487@kernel.org>
+In-Reply-To: <344e52398945182d0c75c2a34859e51fdbb2e9df.1796744156.git.jjc@jclark.com>
+References: <344e52398945182d0c75c2a34859e51fdbb2e9df.1796744156.git.jjc@jclark.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: PH7P220CA0148.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:510:327::16) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DU4PR04MB10981:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 73e4265f-bff6-46d4-8dac-6f34ba4f94b3
-request-id: 26cb74f6-8064-468a-c073-08df566e4693
-X-MS-Office365-Filtering-Correlation-Id: 26cb74f6-8064-468a-c073-08df566e4693
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|7416014|18002099003|921020|10067099003|261022105027099003|261021123027099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261009223027099003|261009221227099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info: JnDFp/rHCopmQ+mLZR8v6KNzDjHq8rpmnh531M0fAoDKn9Q85H5E2/plwvKMSWW0OEvGzakooJhmMZer0+trgzsq7KCAKyuD9/88tDu4uEy80NGS3wgA+R00+yUHBDh69Mhr8E9wWl3Ice6b/u2Z1/qdJDpmFsk+t2Q7zzxDCHY6pl5ebgNDY8i8ouF7ohDTFe6GIxPJntxRipgh0uRmSuNs3pLoLQ8ESJio6ivjUy1C+AJ6JPaWp68uFuhTPfwLdLijB4Xl5vjRU+azLPP/KmLv8eoI8Juc6n8AVFneGIHT3q2Be4FUvKcxsq329owZ9p0ozgdqcY87Z3pvu+CKefG6g/2Iq2oscfMs3/79MxEmVbF7K3r/kaMYAtZpyijp63r/bE1u68vV7nS386pDF3dHxpDf6vancYYaOuOybKnxdKV5AlvypV+aCrqtZByzjpLLuOVucCNZkBanxNED2EVtHXSk06P8BZFIlvvyHrwIdbhABWtmPKYY5dIT+V4QfFSnKZ3KL+mqFNibhDGQU9q898LNUFP4xGMCqIMi7FzR5l1TT67XeU4C6ta4JXbiM7on1Hxdrk05JGcKFG9gns2Laa8EScP6a0PzGzcDIE/I8gSDRvCZ2pxDKK5hqZtdNdSgJiCvotm16kDD3O6vJPMNqbwGA3uQSeR3AEcyDZCb2wadVapnAuyLnC91Yl/7UVS2ggHLf20ipnXP2QJQCw==
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(7416014)(18002099003)(921020)(10067099003)(261022105027099003)(261021123027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261009223027099003)(261009221227099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?lByVQOmcBeEgh0PLBFlN1UYdpeICiMgmaoC/vVYxawu6x6ICjNF3ML3O87ay?=
- =?us-ascii?Q?TB9QzmRFX47JviC2TT9UGOyYWgaR0MDtLlmkY7gfwXZYDxklrOXA/hZ8PTdt?=
- =?us-ascii?Q?ALr0yWCIDkCOl9AOTa324XhkFcI3+wFm20eCVORBwWMKq8hdjVgyETTRDdqy?=
- =?us-ascii?Q?uMkEFVZR9XQdexAST6/u++6Qdpcsi0jD/qJA0+YiSJNE74uCASAyWRwHS1m0?=
- =?us-ascii?Q?Ta56CAjI3ysdcYSty7YlPUuAEGu3Z8rdkMOFxe03KYAbpIRoX47A6+j9L0qU?=
- =?us-ascii?Q?BgkRs3wcP/DCJTXqhxZUljxa61jn4xGJ2hZ5BPry5Bszy7qyKJn3GTP+F/Z2?=
- =?us-ascii?Q?FotWevpnSsNq4k2d4jue2EawBLZCDntkr6Wwg4m+UPgOrRiN05CfjDsPxmIb?=
- =?us-ascii?Q?XiynEiVMWXMe8LSVK96XJUjlH7D3St856FR7wmFwKlEQh8C8G3UK2UYz3VKf?=
- =?us-ascii?Q?7gMI+aGaWAhFusErX0j3GR7CT8aivCuA4J7Y3hVBhBk8aa7HNqqDCYnpOLwJ?=
- =?us-ascii?Q?gJisDIsLgVCYnvT3KDyHwjdk7mlEpVQNA6CKvOpoJNPvqNtVvmrF07szBUGn?=
- =?us-ascii?Q?q6Pu7GPpeuN66con1mLm92DH4MeG0yvLDc7LCEzQvt9Jrna9RSleB3O8qD/j?=
- =?us-ascii?Q?WXaaFxH/IrZvAhXxh4b0heB36p0wAW0Gdk5X4h3Gp/4FHrs+2D88lS3MfA2B?=
- =?us-ascii?Q?XgJGI1Iw9N39sM6cW17EVLYKUxpPzYUXMgekgbdq9Tur0HlK0G683gMRcXKj?=
- =?us-ascii?Q?PinAMYnZPaSW7WQBDnQK2+lAku5sFx99arpiQX1B48o7EZNFza4iiNj3lONd?=
- =?us-ascii?Q?mFg1VJS1SZDAGLUvgVVftO3Dc/ynO/DrlVVNm9pKwxYjAok7cGQUxLCncMUO?=
- =?us-ascii?Q?X2/UKEwnjN9RrodVpNXcT9v4fpv1xVVGNsvTM4+9WkQ2zwsFoMIoerMdIBxN?=
- =?us-ascii?Q?TOPpFv15wU8cUs3Xpe4AMuSw1eMPL0bjB9UFgi5L1dwYpoYNdH4/Qw+PpEzG?=
- =?us-ascii?Q?xfTmpgNmWRCtcNm5sgUIoP7hNTYsBUT8GD5zmJ7+krTBmC0KYYKJQIQwauZp?=
- =?us-ascii?Q?RF0vYoLYAoLpcAM3vl7mkN3xuMVyqskwceV7YiqPwXLP9nLMNnzfmx+gjDCr?=
- =?us-ascii?Q?+TtQ5/KdXKguXbFENDxu+B3cpwcYq2lEc/rx9zaFDSa8LcWK/Kzk2fvSOuUZ?=
- =?us-ascii?Q?iuGPaXChrznlP8tV6bbW3Io0GGLjHueYm5wbUqownIP3D1ARcxdIWRhsBAqM?=
- =?us-ascii?Q?YGZnlJlbiUV3Fw6SGUeCJayhF+GDAD+yqHOzFgrLrYJv0sBFxv9Wo+jAH5s8?=
- =?us-ascii?Q?EBM+owzoP7PADIduPcjHhoqeLZhG7X8t9j2hF514A+LsSsr4tpf6UEGOLktg?=
- =?us-ascii?Q?yqw8jb42PTbrH9NW+xnvUoIw9nYwfpvOX3JLFpaFQd0qVKJbKfBecOjFPkK3?=
- =?us-ascii?Q?JWrv6C2JwW2NkecQiBu9fuiCY25E5a5yV3WbiML8F1oqeE4iXcXjKCX4+C5I?=
- =?us-ascii?Q?fb4GQyHERmyL0w19wWMm6HD8pYzzD3EsdfLIohrouxtQGmH5+tOvqMglOtk6?=
- =?us-ascii?Q?/AvyLb+3RRu6gUSsOHamUKTm3+iqBv1ZbowuylDjl02uJQ5uZk4OHnffSupF?=
- =?us-ascii?Q?yo+L9JxihDyVWsvpYqdoDxDF8pxWivU3/kcBjPhF6PIEydz0Lp8W8ZRTagwW?=
- =?us-ascii?Q?dhAu2H1cVUDPgmuNksTJPpJXnxYJzN47l6hBGQpz+ii2tk+1LE5fwOLNyT84?=
- =?us-ascii?Q?aahDSXlnQ96yrGXkZIwiKDQ6PeXn73NyVqxwPkFBiRaUfnnsdevQ?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 26cb74f6-8064-468a-c073-08df566e4693
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 03:32:54.1557
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: r2L+Z0/F5bAXFfZKMkUk53ryJg0Vyon+oT7tm+PA1sgkjohTZUNfzmf4l+08bJfLhDoj/8Yrx8qu1NdZkwyKp9aSfvQCqxDp+N9tmZDI/W9DfrQ6PtMrl876R6jbAY/N
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR04MB10981
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_193300_799551_C0AB38A7 
-X-CRM114-Status: GOOD (  12.43  )
-X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -151,128 +74,198 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Frank Li <Frank.Li@nxp.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Replace direct dma_chan::device::dev access with the proper
-dmaengine_get_dma_device() for consumer API.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-chan->device->dev is not always the device used for DMA mapping.  Some DMA
-engines support per-channel IOMMU mappings, so different channels may use
-different DMA devices.  dmaengine_get_dma_device() returns the correct
-device for each channel.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-This also prepares for making the DMA engine provider data structures
-private.  DMA consumers should not access DMA engine internals directly.
+- [Medium] The new XGMAC timestamp ISR helper dwxgmac2_timestamp_status()
+  (drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c, lines 1162-1202)…
+- [Low] The commit message describes a user-visible bug: 'On an XGMAC
+  core, external timestamp events can never be reported... XGMAC uses…
 
-Signed-off-by: Frank Li <Frank.Li@nxp.com>
----
-change in v2
-- update i2c-imx
-- use dma_dev var for i2c-rcar.c (Wolfram) and i2c-sh_mobile.c
----
- drivers/i2c/busses/i2c-imx.c       | 6 +++---
- drivers/i2c/busses/i2c-rcar.c      | 8 +++++---
- drivers/i2c/busses/i2c-sh_mobile.c | 8 +++++---
- 3 files changed, 13 insertions(+), 9 deletions(-)
+--
 
-diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
-index ade233720275e..d1affaba046d6 100644
---- a/drivers/i2c/busses/i2c-imx.c
-+++ b/drivers/i2c/busses/i2c-imx.c
-@@ -469,8 +469,8 @@ static void i2c_imx_dma_callback(void *arg)
- 	struct imx_i2c_struct *i2c_imx = (struct imx_i2c_struct *)arg;
- 	struct imx_i2c_dma *dma = i2c_imx->dma;
- 
--	dma_unmap_single(dma->chan_using->device->dev, dma->dma_buf,
--			dma->dma_len, dma->dma_data_dir);
-+	dma_unmap_single(dmaengine_get_dma_device(dma->chan_using), dma->dma_buf,
-+			 dma->dma_len, dma->dma_data_dir);
- 	complete(&dma->cmd_complete);
- }
- 
-@@ -480,7 +480,7 @@ static int i2c_imx_dma_xfer(struct imx_i2c_struct *i2c_imx,
- 	struct imx_i2c_dma *dma = i2c_imx->dma;
- 	struct dma_async_tx_descriptor *txdesc;
- 	struct device *dev = &i2c_imx->adapter.dev;
--	struct device *chan_dev = dma->chan_using->device->dev;
-+	struct device *chan_dev = dmaengine_get_dma_device(dma->chan_using);
- 
- 	dma->dma_buf = dma_map_single(chan_dev, msgs->buf,
- 					dma->dma_len, dma->dma_data_dir);
-diff --git a/drivers/i2c/busses/i2c-rcar.c b/drivers/i2c/busses/i2c-rcar.c
-index 0f76d318329ff..4a655982885eb 100644
---- a/drivers/i2c/busses/i2c-rcar.c
-+++ b/drivers/i2c/busses/i2c-rcar.c
-@@ -455,7 +455,7 @@ static void rcar_i2c_cleanup_dma(struct rcar_i2c_priv *priv, bool terminate)
- 	if (terminate)
- 		dmaengine_terminate_sync(chan);
- 
--	dma_unmap_single(chan->device->dev, sg_dma_address(&priv->sg),
-+	dma_unmap_single(dmaengine_get_dma_device(chan), sg_dma_address(&priv->sg),
- 			 sg_dma_len(&priv->sg), priv->dma_direction);
- 
- 	/* Gen3+ can only do one RXDMA per transfer and we just completed it */
-@@ -486,6 +486,7 @@ static bool rcar_i2c_dma(struct rcar_i2c_priv *priv)
- 	enum dma_data_direction dir = read ? DMA_FROM_DEVICE : DMA_TO_DEVICE;
- 	struct dma_chan *chan = read ? priv->dma_rx : priv->dma_tx;
- 	struct dma_async_tx_descriptor *txdesc;
-+	struct device *dma_dev;
- 	dma_addr_t dma_addr;
- 	dma_cookie_t cookie;
- 	unsigned char *buf;
-@@ -511,8 +512,9 @@ static bool rcar_i2c_dma(struct rcar_i2c_priv *priv)
- 		len = priv->msg->len - 1;
- 	}
- 
--	dma_addr = dma_map_single(chan->device->dev, buf, len, dir);
--	if (dma_mapping_error(chan->device->dev, dma_addr)) {
-+	dma_dev = dmaengine_get_dma_device(chan);
-+	dma_addr = dma_map_single(dma_dev, buf, len, dir);
-+	if (dma_mapping_error(dma_dev, dma_addr)) {
- 		dev_dbg(dev, "dma map failed, using PIO\n");
- 		return false;
- 	}
-diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
-index 0d10742a8ec0c..5fa8b2525eb5b 100644
---- a/drivers/i2c/busses/i2c-sh_mobile.c
-+++ b/drivers/i2c/busses/i2c-sh_mobile.c
-@@ -452,7 +452,7 @@ static void sh_mobile_i2c_cleanup_dma(struct sh_mobile_i2c_data *pd, bool termin
- 	if (terminate)
- 		dmaengine_terminate_sync(chan);
- 
--	dma_unmap_single(chan->device->dev, sg_dma_address(&pd->sg),
-+	dma_unmap_single(dmaengine_get_dma_device(chan), sg_dma_address(&pd->sg),
- 			 pd->msg->len, pd->dma_direction);
- 
- 	pd->dma_direction = DMA_NONE;
-@@ -511,6 +511,7 @@ static void sh_mobile_i2c_xfer_dma(struct sh_mobile_i2c_data *pd)
- 	enum dma_data_direction dir = read ? DMA_FROM_DEVICE : DMA_TO_DEVICE;
- 	struct dma_chan *chan = read ? pd->dma_rx : pd->dma_tx;
- 	struct dma_async_tx_descriptor *txdesc;
-+	struct device *dma_dev;
- 	dma_addr_t dma_addr;
- 	dma_cookie_t cookie;
- 
-@@ -526,8 +527,9 @@ static void sh_mobile_i2c_xfer_dma(struct sh_mobile_i2c_data *pd)
- 	if (IS_ERR(chan))
- 		return;
- 
--	dma_addr = dma_map_single(chan->device->dev, pd->dma_buf, pd->msg->len, dir);
--	if (dma_mapping_error(chan->device->dev, dma_addr)) {
-+	dma_dev = dmaengine_get_dma_device(chan);
-+	dma_addr = dma_map_single(dma_dev, pd->dma_buf, pd->msg->len, dir);
-+	if (dma_mapping_error(dma_dev, dma_addr)) {
- 		dev_dbg(pd->dev, "dma map failed, using PIO\n");
- 		return;
- 	}
+net: stmmac: xgmac: read the timestamp status register at the XGMAC address
+
+This commit gives XGMAC its own stmmac_hwtimestamp ops, dwxgmac2_ptp. Its
+timestamp_interrupt callback reads the timestamp status register at the
+XGMAC offset (0xd20) instead of the GMAC4 offset (0xb20). The new handler
+reads the status only when TSIS is set and TSIE is enabled, and reports
+PTP_CLOCK_EXTTS events from the auxiliary snapshot FIFO.
+
+> On an XGMAC core, external timestamp events can never be reported, even
+> when the timestamp interrupt is enabled.
+>
+> XGMAC uses the GMAC4 timestamp interrupt handler, which reads the
+> timestamp status register at the GMAC4 address, 0xb20. On XGMAC that
+> register is at 0xd20.
+
+[Severity: Low]
+This describes a user-visible bug, but there is no Fixes: tag here or in
+the other two patches of the series.
+
+XGMAC reaches the GMAC4-address read through the stmmac_ptp table. That
+read is in timestamp_interrupt() in stmmac_hwtstamp.c:
+
+	ts_status = readl(priv->ioaddr + GMAC_TIMESTAMP_STATUS);
+
+It was added by commit f4da56529da6 ("net: stmmac: Add support for
+external trigger timestamping").
+
+Should this patch carry a Fixes: tag for f4da56529da6? If it is instead
+preparatory work for the later patch that enables XGMAC_TSIE ("net: stmmac:
+xgmac: enable the timestamp interrupt for external timestamps"), could the
+message avoid presenting it as a standalone fix?
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> index d5bcbd6dfadf0..08aead9989414 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+
+[ ... ]
+
+> @@ -1158,6 +1159,63 @@ static int dwxgmac3_rxp_config(void __iomem *ioaddr,
+>  	return ret;
+>  }
+>  
+> +static void dwxgmac2_timestamp_status(struct stmmac_priv *priv)
+> +{
+> +	struct mac_device_info *hw = priv->hw;
+> +	void __iomem *ioaddr = hw->pcsr;
+> +	u32 status, num_snapshot, acr, i;
+> +	struct ptp_clock_event event;
+> +	unsigned long flags;
+> +	u64 ts;
+> +
+> +	status = readl(ioaddr + XGMAC_TIMESTAMP_STATUS);
+> +
+> +	/* Without an external timestamp channel, the snapshots in the FIFO
+> +	 * belong to a cross-timestamp.
+> +	 */
+> +	if (!(priv->plat->flags & STMMAC_FLAG_EXT_SNAPSHOT_EN) ||
+> +	    !priv->ptp_clock)
+> +		return;
+> +
+> +	num_snapshot = FIELD_GET(XGMAC_TIMESTAMP_ATSNS_MASK, status);
+> +	if (!num_snapshot)
+> +		return;
+> +
+> +	acr = readl(priv->ptpaddr + PTP_ACR);
+> +	/* stmmac_enable() sets the flag before it writes the channel to
+> +	 * PTP_ACR, so it is possible that no channel is selected.
+> +	 */
+> +	if (!FIELD_GET(PTP_ACR_MASK, acr))
+> +		return;
+> +
+> +	event.type = PTP_CLOCK_EXTTS;
+> +	event.index = ilog2(FIELD_GET(PTP_ACR_MASK, acr));
+> +
+> +	for (i = 0; i < num_snapshot; i++) {
+> +		read_lock_irqsave(&priv->ptp_lock, flags);
+> +		stmmac_get_ptptime(priv, priv->ptpaddr, &ts);
+> +		read_unlock_irqrestore(&priv->ptp_lock, flags);
+> +
+> +		event.timestamp = ts;
+> +		ptp_clock_event(priv->ptp_clock, &event);
+> +	}
+> +}
+
+[Severity: Medium]
+Can dwxgmac2_timestamp_status() race with the other users of the auxiliary
+snapshot FIFO?
+
+In hardirq context it reads the flag, ATSNS and PTP_ACR, then drains the
+FIFO, all without priv->aux_ts_lock. stmmac.h documents that lock as
+protecting the auxiliary snapshot registers. ptp_lock is taken only as a
+reader, so it does not keep other readers away from the FIFO.
+
+stmmac_enable() for PTP_CLK_REQ_EXTTS changes the flag and flushes the
+FIFO while holding only aux_ts_lock:
+
+drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c:stmmac_enable() {
+    ...
+			priv->plat->flags |= STMMAC_FLAG_EXT_SNAPSHOT_EN;
+
+			/* Enable External snapshot trigger */
+			acr_value |= PTP_ACR_ATSEN(rq->extts.index);
+			acr_value |= PTP_ACR_ATSFC;
+    ...
+		writel(acr_value, ptpaddr + PTP_ACR);
+    ...
+}
+
+Suppose this handler has already read num_snapshot = N when that writel()
+lands. It would then take event.index from the new ACR value and pop N
+entries from a FIFO that was just cleared. Would that report bogus or
+misattributed PTP_CLOCK_EXTTS events through ptp_clock_event()?
+
+The "already enabled" check in stmmac_enable() doesn't seem to stop a
+second enable. It tests acr_value after the mask has been cleared:
+
+		acr_value &= ~PTP_ACR_MASK;
+
+		if (on) {
+			if (FIELD_GET(PTP_ACR_MASK, acr_value)) {
+
+Because of that, re-enabling a channel or enabling a second one always
+reaches the ATSFC flush.
+
+There is a similar window with smtg_crosststamp() in dwmac-socfpga.c. It
+checks the flag before it takes the mutex:
+
+	if (priv->plat->flags & STMMAC_FLAG_EXT_SNAPSHOT_EN)
+		return -EBUSY;
+
+	mutex_lock(&priv->aux_ts_lock);
+
+It then reprograms PTP_ACR for int_snapshot_num, polls XGMAC_INT_TSIS, and
+pops the same FIFO under read_lock_irqsave(&priv->ptp_lock, ...).
+
+An EXTTS enable could land between that flag check and mutex_lock() while
+TSIE is on. If so, could this handler read XGMAC_TIMESTAMP_STATUS (which,
+per the comment in dwxgmac2_timestamp_interrupt(), clears the TSIS that
+smtg_crosststamp() polls), report the internal snapshot as an EXTTS event
+with index int_snapshot_num, and consume it? Could the cross-timestamp then
+time out, or could both sides pop the FIFO at the same time?
+
+The comment above the PTP_ACR read only covers one ordering: the flag is
+set before the channel is written to PTP_ACR. The rest of the series
+doesn't seem to close these windows:
+
+- "net: stmmac: xgmac: collect TX timestamps in the timestamp interrupt
+  handler" adds hw->ts_status_lock. Only the ISR and the TX path take it,
+  not stmmac_enable() or smtg_crosststamp().
+- "net: stmmac: xgmac: enable the timestamp interrupt for external
+  timestamps" enables XGMAC_TSIE while EXTTS is on, which makes these
+  windows reachable.
+- After the series, a comment says "smtg_crosststamp() reads it only while
+  the interrupt is disabled". That depends on the lockless
+  STMMAC_FLAG_EXT_SNAPSHOT_EN check described above.
+
+The GMAC4 timestamp_interrupt() already uses the same lockless pattern.
+On XGMAC, though, this handler now also drains the FIFO, so it competes
+with the socfpga cross-timestamp.
+
+> +
+> +void dwxgmac2_timestamp_interrupt(struct stmmac_priv *priv)
+> +{
+
+[ ... ]
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796744156.git.jjc%40jclark.com
 
