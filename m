@@ -2,143 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC33F606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 09:11:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBB8F606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 09:14:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wtH3U31P;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=jAdcLOaC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oQbkpqVw;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=joO4OeKL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FCkuAgKTJClwuUtdkfwLvF09HAlUTCncyPDJvrdxlS8=; b=wtH3U31PJ40hByXpqSgh7A4ekv
-	LMRyBfEoTAQJmGhn1R/JqHGeivbufbqss+4bUzWY2s5zmLXAooVUCn6zxkwv0NusvI9I7+oKSAV1T
-	uyjPC+SfWLmI8VifxyGlVV30r3JNk4pSonZwF/AqtoCSVHRdcmQUh4REjHsdTjX6SXPXkkAiQAuTX
-	BlSvIihlLBaY6bIp6XBDpo8mhq9QPsUNQ82iTepblO/UczVTDYuvR+gq0oaDmUesvgulEyrW8Hb24
-	N3ByGlaud79+mKjE7UIkmgFyEPhLJPN1+v3b+jwsRSWuVbCvWlLQMAFmizqMdIMP4XFtSwxhzgIEv
-	Fl1wuNEQ==;
+	bh=413JF4swzkrww0mePxOja+pAMUNKMFyXa1IS1tPC/80=; b=oQbkpqVwvQQOI/4/ci7SGzjfqK
+	hvFEA75vW6NNGyuf4qCj8hKaDsiM+Q0WO47jUtDBzefncSUaZuFRkSVz3kIHPdADA0MYOWPM7lsjN
+	fdkJOstVxsSJgW89L1/L8JnFtcvjiwfUFBgH9jxQmptMKWEzKhSae5GRnjX94M1I7VFT2dZFyG2JT
+	iq+HWP4SymM5RKG4DGzeqw/QHY8xHTIOQVMtpB+obUg1zHLNTwL2dU4E6uOuzt80k0Y3F5MHGYWIt
+	GsnzmGHTvU/S9lshivLl41umdl+2QKRt1aU46oERwbgtdf2eyHJzYogEqMDMmrhM4SBw2ccjC4jxr
+	Z+H01fWg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbaBl-0000000EHV8-1A5G;
-	Thu, 10 Dec 2026 09:11:45 +0000
-Received: from mail-westeuropeazlp170130006.outbound.protection.outlook.com ([2a01:111:f403:c201::6] helo=AM0PR02CU008.outbound.protection.outlook.com)
+	id 1xbaEU-0000000EHm5-3mYr;
+	Thu, 10 Dec 2026 09:14:34 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbaBh-0000000EHUH-3tc2
+	id 1xbaET-0000000EHlv-1xgb
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 09:11:43 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=oSIwNSgAdS5FTdy7awXzL/1OLEvYhObNdFoV+QhmlqDELjmLbuvir/ZBpRGgEl6T3z8E0f2EN6vorYUZpjx09/UBl8RrceDu5w04d/5Pfk6+fkdXpCm4fh6MNOiMsm0+uu5RqOd5SXwcDEUU9xvaE16ZGi74HdaNlWdF0G6EKrOUZr5eLDTTXZsknLiHbBqviHK/7pohA9G8J5h1MoZvnJ76QIAMWcOEbc4FuZRmYh8on9U52mq0DsBQF1Qh8aPziOKivgpl5hQhxRbG1b0LeLLO/hDe2zRnzKNk8WInKze7HMVMh2jzuZ91Egrh5419w9cUkPk5ZyLsAs+BOh7T0g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=FCkuAgKTJClwuUtdkfwLvF09HAlUTCncyPDJvrdxlS8=;
- b=PlNrlunfuCiXlws59sxevwKzTqRHUJh7GvtUOvL6qs2nQWFGj5kNev+Vz1rAxO9GQ67onXpj+Ru2xhLhbgLgN5YVc1kTlKAHXjn3ZY9VwVpR68g8UFXWkTTp36bDLnd6GTVImU7YjMMpxtOmjH0aOsDCFIBZTFVC5MD8CzcvAZE8avQ7L2CP9kCQGIOh3qLWIZbNhU2g1DjGQWhL/gOdfSppE/vxMYXzbP548HfKX7+S+IEhLWpqJTq558Uj0TRx54Xh47GmTZ8qr5FikmlpO7Ny8Zn7pi3/QQkGoKXq8QfOGoZ9dpxFnt7oDsT/vdnpKHXA0fO8/jh/gfuTw885Dw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=FCkuAgKTJClwuUtdkfwLvF09HAlUTCncyPDJvrdxlS8=;
- b=jAdcLOaCFDvFTZuJ8l4ghIp8X7MDNDc5a81/muTpNfWjpH3MXG1m0B8ACgvWS7cW/bmKJ4ldW/qTm6cc+en5N7iMReFpwZ4mqQ5cmw/TTe+J+Jr46Qwr2W34JSOnzLMntuDs1ONNsCJNnRhWJeY4b1NdVkr6kJl8Jl6wthFPvRcDNentSYixK0fBe72UhJeFyImT+RVazikCEJQZVyEbD7mf+fvzzQG2AN07b4XfjZJH2o9ir0GWLO3Q/FbhYgerTqZrKuwCr+FWeWBLL3J5DT5BIMYqMHwRl2oLYHKfOSHbSPLkNtyVzhjbFgFAyStNHf8l/bOYiVJ4gMlcCS4Wew==
-Received: from AS8PR04MB8820.eurprd04.prod.outlook.com (2603:10a6:20b:42f::13)
- by GV1PR04MB10749.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
- 2026 09:11:32 +0000
-Received: from AS8PR04MB8820.eurprd04.prod.outlook.com
- ([fe80::35d2:bfbc:a06e:fcb]) by AS8PR04MB8820.eurprd04.prod.outlook.com
- ([fe80::35d2:bfbc:a06e:fcb%4]) with mapi id 15.21.0709.009; Thu, 10 Dec 2026
- 09:11:31 +0000
-From: Bough Chen <haibo.chen@nxp.com>
-To: Francesco Dolcini <francesco@dolcini.it>
-CC: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>,
-	Frank Li <frank.li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Fabio Estevam
-	<festevam@gmail.com>, "francesco.dolcini@toradex.com"
-	<francesco.dolcini@toradex.com>, "linux-mmc@vger.kernel.org"
-	<linux-mmc@vger.kernel.org>, "imx@lists.linux.dev" <imx@lists.linux.dev>,
-	dl-S32 <S32@nxp.com>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "stable@vger.kernel.org"
-	<stable@vger.kernel.org>, Luke Wang <ziniu.wang_1@nxp.com>
-Subject: RE: [PATCH] Revert "mmc: sdhci-esdhc-imx: remove duplicate HS400 bus
- width validation"
-Thread-Topic: [PATCH] Revert "mmc: sdhci-esdhc-imx: remove duplicate HS400 bus
- width validation"
-Thread-Index: AQHdhx+Khl4hcpMHxU+4UhPe4j8xX7dUDL7ggACVIYCAAAU4AIABVN7g
-Date: Thu, 10 Dec 2026 09:11:31 +0000
-Message-ID: <AS8PR04MB882067CF6BCDD5F1E229909690542@AS8PR04MB8820.eurprd04.prod.outlook.com>
-References: <20261208142201.19467-1-francesco@dolcini.it>
- <AS8PR04MB8820E6C86F3E51D20321F60490552@AS8PR04MB8820.eurprd04.prod.outlook.com>
- <20261209122313.GA73904@francesco-nb> <20261209124154.GB73904@francesco-nb>
-In-Reply-To: <20261209124154.GB73904@francesco-nb>
-Accept-Language: en-US, zh-CN
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-msip_labels: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AS8PR04MB8820:EE_|GV1PR04MB10749:EE_
-x-ms-publictraffictype: Email
-client-request-id: a6529180-087c-4edc-83f1-6d4f6e3f9d78
-request-id: 3be000cd-cf92-43fc-d59e-08df569d94c6
-x-ms-office365-filtering-correlation-id: 3be000cd-cf92-43fc-d59e-08df569d94c6
-x-ld-processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|366016|376014|1800799024|7416014|23010399003|19092799006|38070700021|261026130827099003|260925021311599003|260925021911599003|56012099006|260925022911599003|261026140227099003|261022113327099003|261028144727099003|261021133027099003|261021123027099003|261026121527099003|261009221227099003|261021130227099003|261009223027099003|261102123227099003|261022105027099003|261026135527099003|261021135927099003|261022075727099003|261022115727099003|261021121427099003|10067099003|18002099003|22082099003|4143699003|11063799006|13003099007|4133799003;
-x-microsoft-antispam-message-info: S+8nKqPcGIdYrqlvHW6J7mAAq3K2hBhKZBSsugRvFyt4XBLfIpjJeZMlmQVP6Cs3dkHs2+gdYlNWDnsiz1SlWfnn/NDgTIv6lrsG9Y7vX6mlylkWwwOI7WkqgU/W7HaV/0RekwZdtqA7Yybm/IcqvaBGVLkoHdNELQog+rHyGTcWhNStrUSCWUSH1geaEvhfQkzHe0jUjjYk3SmYOjkS4gPD02DXFoG2FYQgoF9kc/JtdvY1JWa8LpXoQkgiwIRmDuTQP7RzCODnBwzJyNrQ+iigkVOOjny51yoADJWhlBtVKmarJvu3tFLV1y5K1vRyIFZt5gdM1QT2iEgxSV0AJrM3v8gmh2h8TgSp38Gvgnd1U6FnuTZBxBsHH8jIcUwtHw1YSTghANsu5BpTizhJ/f3LiN/IbhU/C+fSbrmZku/LSsTrYo/IxJdkH4SVPgOI97lKcTjjaJin45xQlmZOlwQHbAjwH7vyV14Rbv1p6/6yqzjv/53+fZpmsZd2CXaXKMaqdaQdQ5xei/I8VVz6xOBjeB9cvZEu9vohDaG+lLpp9MItXTQUbcJNJhN8kdw2T/0+VfC0eerOz5xBUORqpaGjrVYoq4RBLlz4wkr5k7B9sIZm3LHF3qmdFaXMnXEAQMSTLbQT7WONujf4PjleKDmE2lzVyAlZ1GLLeY9Bsto=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(1800799024)(7416014)(23010399003)(19092799006)(38070700021)(261026130827099003)(260925021311599003)(260925021911599003)(56012099006)(260925022911599003)(261026140227099003)(261022113327099003)(261028144727099003)(261021133027099003)(261021123027099003)(261026121527099003)(261009221227099003)(261021130227099003)(261009223027099003)(261102123227099003)(261022105027099003)(261026135527099003)(261021135927099003)(261022075727099003)(261022115727099003)(261021121427099003)(10067099003)(18002099003)(22082099003)(4143699003)(11063799006)(13003099007)(4133799003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?vyPvFPTSsLfj2CcQw+XU3dRTjVJRzbGARbH0sn+l+XG6eTIZc3zIrsI7zYIT?=
- =?us-ascii?Q?O691Mw6LLdR+R+3W5p7srvhTP5ts6DICfY8JmgbNNPff0O3KPS2z9zqHlXCU?=
- =?us-ascii?Q?JvWlan99bMDYGqSnR1obwkTy8E3iIZNlIl+iXkiY/kSpo7Ppi0dGfeeGaGQC?=
- =?us-ascii?Q?9DBTSVXe+BiMqMfQoABrVLvyliM2xmw4+5drOuqc+NpnMvd1dK1tFKQScG+d?=
- =?us-ascii?Q?ccB2g626PiFDnWtIovE22CEBB6EPz6uoHaqNtUXLMVnZAYgd8+IcPh+dcLwG?=
- =?us-ascii?Q?1K/PsVRIkl46Li97za91groWt9PiifibxwaWCDRrU2AyUsrIMokeLk16v+rn?=
- =?us-ascii?Q?9H5xBy39pAOXadK+EM7jwru3FlRL2IvlvipM7N92jihim5tQsake8Aom4zfy?=
- =?us-ascii?Q?mTpB8HNfez3P6090lOBz3z1g1i0mMiScuDDPX3LUHXiZIVdclKtCrl2cTlg+?=
- =?us-ascii?Q?an2HhJdkyFlEjhNqGQY10IaUTm18bOwCyScsSNPyAN4iks1jIMC33y8iUy3r?=
- =?us-ascii?Q?ABEpHrQ9qJpXoLza1NvhLdfEcEZMPxcD7BEqtr3wRj1QqrWokWc4I8DIOr6p?=
- =?us-ascii?Q?t4OX6jCRyyfiqxcKws5UGPoM429NIUWMH38oaeSQYPr59CCwxv6pGg7C4bku?=
- =?us-ascii?Q?VZ/CidZAaE8Un5961DlwSFq19wtywmVlmvTgIVUvrtP50F2Ng/sisTUl7p81?=
- =?us-ascii?Q?9vDBRCR9bJgqrnYtuHv61BW4zTW/6XKZoylVkaVkp3x59X/XzGRY31a3ek1r?=
- =?us-ascii?Q?Xya3kKI3nFKLg+/Sns4jcJHMBKWfJteNEWH9Wa/TRhwc5Yjc+CZyKLt3LUdR?=
- =?us-ascii?Q?hJG85UMczK99ln5+oMAeAw8INtFIJ9cCeWVPQbkrfy7obxK3SsE3VGiWzZte?=
- =?us-ascii?Q?AzsEWqyH+8ptVUedVGHqEWoEtRc7j2OMZA4RcgCD2EXyybR1xHPg8Mf32qAq?=
- =?us-ascii?Q?IJ89cTY0OPK9bAOc0/J5ygHNde1d5D8cKcrGSfRWy/OohvlBCB6W7GTwfVQp?=
- =?us-ascii?Q?ArmpSRLYySphbQhiMzt6jqfIYg0vBt53vuWDDDHqKpiazzLnvzrOfSkTFz9o?=
- =?us-ascii?Q?xxFhl+8uZG5il0UKM2W/b/VZz+l32Cssws6/+9oRaDwIGxgFVjgnGBOg3PdH?=
- =?us-ascii?Q?U4KM4u3HUTK9HDL2o0y/Fni4k/4iM9phoETPVr3eA8D+e8WBzBC80yXGTqtc?=
- =?us-ascii?Q?WoejW8WJKcIAcnGXizrIT9ABA5alWK+TuirMG5srUodOhrkSABlA9rxuz+W2?=
- =?us-ascii?Q?/rj/pEc/oy6n+zCv6MRSqyFKTQXJ/QdlFxBq63DiBtyznAAODdnJF+gzPPpf?=
- =?us-ascii?Q?QEg+BazMwOFe4wkX3BLPMNt5T+9SMl4lI8FiAVuEGmwNCOUEVjRjh4iBxOqY?=
- =?us-ascii?Q?vtH3BbVqWWO1LthoqptbLDPpOp+UVfdzgguttIIFfJb2J7VQ9/wDMgg0r5pN?=
- =?us-ascii?Q?aEbywjKHOfWJ7nmEY671SY+WFwrqujlv4EPHW22LYR0HMXHN7pRsi/txQ3ws?=
- =?us-ascii?Q?Cddj87LNbqxUJKrt2yEAM0K+FJE+j9vQNT5u5D9mM0fm1TxDEsR51v6eJVYz?=
- =?us-ascii?Q?tsV6bFSNXXUtry3+pBEhHJGdE+tcSNCLLPSqoms0ZtRj9aQGHQR+l0IMuHYK?=
- =?us-ascii?Q?P+wAJACoUssRMGhzusK2dZT56JYj7X9odcCNvX/w+9xk40/OhZGDqedKK1mn?=
- =?us-ascii?Q?IjcEPVFWSrq+Vv9MOHtBCkx9iGIMtdibnJ0bPQXUiHKHiZbl?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	Thu, 10 Dec 2026 09:14:33 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id CEA9741753;
+	Thu, 10 Dec 2026 09:14:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C9641F0092B;
+	Thu, 10 Dec 2026 09:14:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796894072;
+	bh=413JF4swzkrww0mePxOja+pAMUNKMFyXa1IS1tPC/80=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=joO4OeKL1UiyGv1GZ7emYzLV+r/AqtWy5UmPFdlde/tj/qKVZeTlMuNaR2NTyrKYa
+	 cC9w7EkJLQ7GKfvt54WcVxdfP1b8UERygGLLnQ33CGiQjXi0Ajsv1F5HNTXBLPxIoU
+	 97WIj5ShBy93sc1g3f7I9rnRQxbz2V5YQcEk8rWlsUpw6BA1mcxZaK848+tUQJpNu9
+	 eLTLYfBOMBBQuCvUPb/BJ6ptCKOPfjBkzWR2686apdJWrWfLcunW3FdaPD2Wc+zghT
+	 +k9bm/AqLCU0tFblleqIG25dp0xT/5mTTLG02qpljeegYaU7XJzZzim3Ni+r/1pfVH
+	 OEY/ZXQ6sw+6w==
+Date: Thu, 10 Dec 2026 10:14:26 +0100
+From: Lorenzo Pieralisi <lpieralisi@kernel.org>
+To: Zenghui Yu <yuzenghui@huawei.com>
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, maz@kernel.org, tglx@kernel.org,
+	radu@rendec.net, sascha.bischoff@arm.com, oupton@kernel.org,
+	fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com,
+	suzuki.poulose@arm.com, wangzhigang17@huawei.com
+Subject: Re: [PATCH v3 2/2] irqchip/gic-v5: Replace the dead linear IST ID
+ cap with a build-time check
+Message-ID: <axptcp8LWUyysHLs@red-moon>
+References: <20261208130904.643-1-yuzenghui@huawei.com>
+ <20261208130904.643-3-yuzenghui@huawei.com>
+ <axk42VnJmO_C7KY4@red-moon>
+ <7a9e2b7a-9539-29be-7d51-41f0431b613f@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS8PR04MB8820.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3be000cd-cf92-43fc-d59e-08df569d94c6
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 09:11:31.5333
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 0REO9zUN6O7ZqzhNBdyJwku3vo79sCEfed/LpMdoGDcmcvtW9/koE1577eCqAYmPrcxPwLQqwpm0sMHCNv0MBQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR04MB10749
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_011141_998048_E2C6500A 
-X-CRM114-Status: GOOD (  24.70  )
-X-Spam-Score: -1.1 (-)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <7a9e2b7a-9539-29be-7d51-41f0431b613f@huawei.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -149,108 +74,83 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> -----Original Message-----
-> From: Francesco Dolcini <francesco@dolcini.it>
-> Sent: Wednesday, December 9, 2026 8:42 PM
-> To: Francesco Dolcini <francesco@dolcini.it>
-> Cc: Bough Chen <haibo.chen@nxp.com>; Adrian Hunter
-> <adrian.hunter@intel.com>; Ulf Hansson <ulfh@kernel.org>; Frank Li
-> <frank.li@nxp.com>; Sascha Hauer <s.hauer@pengutronix.de>; Pengutronix
-> Kernel Team <kernel@pengutronix.de>; Fabio Estevam
-> <festevam@gmail.com>; francesco.dolcini@toradex.com; linux-
-> mmc@vger.kernel.org; imx@lists.linux.dev; dl-S32 <S32@nxp.com>; linux-arm=
--
-> kernel@lists.infradead.org; stable@vger.kernel.org; Luke Wang
-> <ziniu.wang_1@nxp.com>
-> Subject: Re: [PATCH] Revert "mmc: sdhci-esdhc-imx: remove duplicate HS400
-> bus width validation"
->
-> On Wed, Dec 09, 2026 at 01:23:13PM +0100, Francesco Dolcini wrote:
-> > On Wed, Dec 09, 2026 at 03:34:33AM +0000, Bough Chen wrote:
-> > > > -----Original Message-----
-> > > > From: Francesco Dolcini <francesco@dolcini.it>
-> > > > Sent: Tuesday, December 8, 2026 10:22 PM
-> > > > To: Adrian Hunter <adrian.hunter@intel.com>; Bough Chen
-> > > > <haibo.chen@nxp.com>; Ulf Hansson <ulfh@kernel.org>; Frank Li
-> > > > <frank.li@nxp.com>; Sascha Hauer <s.hauer@pengutronix.de>;
-> > > > Pengutronix Kernel Team <kernel@pengutronix.de>; Fabio Estevam
-> > > > <festevam@gmail.com>
-> > > > Cc: francesco.dolcini@toradex.com; linux-mmc@vger.kernel.org;
-> > > > imx@lists.linux.dev; dl-S32 <S32@nxp.com>; linux-arm-
-> > > > kernel@lists.infradead.org; stable@vger.kernel.org; Luke Wang
-> > > > <ziniu.wang_1@nxp.com>
-> > > > Subject: [PATCH] Revert "mmc: sdhci-esdhc-imx: remove duplicate
-> > > > HS400 bus width validation"
-> > > >
-> > > > From: Francesco Dolcini <francesco.dolcini@toradex.com>
-> > > >
-> > > > This reverts commit 5cfc804ba9d30322288cdb7ffc42d8c851dc6439.
-> > > >
-> > > > The removed check was not a duplicate of mmc_validate_host_caps().
-> > > > The driver sets MMC_CAP2_HS400 and MMC_CAP2_HS400_ES from the
-> SoC
-> > > > data on every usdhc instance, and the check silently dropped them
-> > > > when the board has no 8-bit bus. Without it, every 4-bit host that
-> > > > does not set no-mmc, SD card slots included, now logs:
-> > > >
-> > > >   sdhci-esdhc-imx 428b0000.mmc: drop HS400 support since no 8-bit
-> > > > bus
-> > > >
-> > >
-> > > This is just a warning message printed during host probe, so I don't
-> > > think a revert or a Fixes tag is necessary.
-> >
-> > I disagree with you.
->
-> To add some context, this exact warning on this exact driver was already =
-fixed
-> twice, both times with Fixes and Cc stable:
->
->   1ed5c3b22fc7 ("mmc: sdhci-esdhc-imx: Propagate ESDHC_FLAG_HS400* only
-> on 8bit bus")
->   81dce1490e28 ("mmc: sdhci-esdhc-imx: make "no-mmc-hs400" works")
->
-> Some previous comments on the topic from Ulf [2]
->
->   "No, when drivers are working properly they are quiet, this needs to be
->   dev_dbg()."
->
-> From Greg [1]
+On Thu, Dec 10, 2026 at 03:40:56PM +0800, Zenghui Yu wrote:
+> Hi Lorenzo,
+> 
+> On 2026/12/9 19:17, Lorenzo Pieralisi wrote:
+> > On Tue, Dec 08, 2026 at 09:09:04PM +0800, Zenghui Yu wrote:
+> > > @@ -15,11 +14,22 @@
+> > >  #include <linux/irqchip/arm-gic-v5.h>
+> > >  
+> > >  /*
+> > > - * Hardcoded ID_BITS limit for systems supporting only a 1-level IST
+> > > - * table. Systems supporting only a 1-level IST table aren't expected
+> > > - * to require more than 2^12 LPIs. Tweak as required.
+> > > + * On hardware that only supports a 1-level IST, gicv5_irs_init_ist() asks for
+> > > + * at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID bits.
+> > > + * LPI_ID_BITS_LINEAR is the hardcoded LPI_ID_BITS limit for such systems, which
+> > > + * aren't expected to require more than 2^12 LPIs. MIN_LPI_ID_BITS is at most 14
+> > 
+> > You should not mentioned 2^12 because you are making the check generic on the
+> > macro value right ?
+> > 
+> > > + * as per the architecture, so currently the table is at most 256KB (with
+> > 
+> > Remove "currently" and I think you should also remove "at most 256KB" because
+> > that depends on the static defined value.
+> > 
+> > The current values belong to the commit log, the comment is there to stay
+> > and should be clear independently.
+> > 
+> > Make it generic and explain the reasoning behind it, that's it.
+> > 
+> > > + * 16-byte ISTEs).
+> > > + *
+> > > + * On hardware with 2-level IST support, it uses a linear table only when the
+> > 
+> > s/it uses/the driver opts into/
+> > 
+> > > + * whole ID space fits in one L2 table. The table is then at most 64KB.
+> > 
+> > "which is smaller than the size required in the linear table worst case scenario
+> > outline above".
+> 
+> Do you suggest something like:
+> 
+> /*
+>  * On hardware that only supports a 1-level IST, gicv5_irs_init_ist() asks for
+>  * at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID bits.
+>  * LPI_ID_BITS_LINEAR is the default LPI_ID_BITS for such systems, which aren't
+>  * expected to require too many LPIs. MIN_LPI_ID_BITS is at most 14 as per the
+>  * architecture.
 
-Hi Francesco,
+Replace:
 
-How about change the dev_warn() to dev_info() in mmc_validate_host_caps()?
-This will also benefit other drivers using mmc_validate_host_caps().
+"LPI_ID_BITS_LINEAR is the default LPI_ID_BITS for such systems, which aren't
+expected to require too many LPIs."
 
-Regards
-Haibo Chen
+With:
 
->
->
-> [1]
-> https://lore.kern/
-> el.org%2Fr%2F2024012405-stung-freckles-
-> e196%40gregkh&data=3D05%7C02%7Chaibo.chen%40nxp.com%7Ca4d5715ab8a2
-> 438a968808df55f1cf69%7C686ea1d3bc2b4c6fa92cd99c5c301635%7C0%7C0%7
-> C639324169198308819%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOn
-> RydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3
-> D%3D%7C0%7C%7C%7C&sdata=3DppJIVuUBihdtCafyTTNfHzEiEcibIqISjds0q93MfJ
-> M%3D&reserved=3D0
-> [2]
-> https://lore.kern/
-> el.org%2Fall%2FCAPDyKFpYDSS04bbWC4AKv-O%2BtEwdeqWNWrENGo-
-> j2nWOcaQWzw%40mail.gmail.com%2F&data=3D05%7C02%7Chaibo.chen%40nxp.
-> com%7Ca4d5715ab8a2438a968808df55f1cf69%7C686ea1d3bc2b4c6fa92cd99c5
-> c301635%7C0%7C0%7C639324169198336812%7CUnknown%7CTWFpbGZsb3d8
-> eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiT
-> WFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=3DwUnmnDA7Dhewi00hqaz
-> ekKlrXZlWfOHeD5QoZCR6RbY%3D&reserved=3D0
+"LPI_ID_BITS_LINEAR represents the default number of LPI bits for such systems
+and it is set as a compile time constant that can be tweaked if needed."
 
+Thanks,
+Lorenzo
+
+>  *
+>  * On hardware with 2-level IST support, the driver opts into a linear table
+>  * only when the whole ID space fits in one L2 table. The table is then at most
+>  * 64KB, which is smaller than the size required in the linear table worst case
+>  * scenario outlined above.
+>  */
+> 
+> Thanks,
+> Zenghui
 
