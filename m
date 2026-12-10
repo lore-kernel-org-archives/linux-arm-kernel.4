@@ -2,90 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 828FF606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:57:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1009160A260C
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:57:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=r+0JJbti;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0GnMuBH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oVO7SbCV;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XAu8+UJy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=67uJ/ZAQdunvWc9OqipGFGklWqu3y+4nTgEl79Q+3S8=; b=r+0JJbtidPzojeFQfS/1Zr3zNf
-	8ZikKLNpEVrkmVTK6iEpUznyeAStah9PA7wt9DKFqIknuzBcW4D0Ie6HUztkHWHMFIvfMAFtH1StI
-	B6QMtrCP1Hyig+nDHs+hTNFPlBGIjF2Lp4MBCj2Z/4xruTXC9M1dsFzUfGVfZVNHsGb4mZ3qVPtJl
-	dzM1BoE6FtTCP+NKtKraXPWPRk+3sStWFha9MdTEv8qtvuUpOyNEQKpd/mE1TAPCJBHuRek7PWiJw
-	7Y/iI0GYYcph7kG4HFwl/gcgc1K7Q7hdIq8l8iRcXpNzeFeFJS7FjyRNYTsLVrYWnjjidP/NnHJop
-	/XLn5Psw==;
+	bh=C/tdVmhp69UQRrsvw0eHHwv5bBB1f+PZL2C1p5tlt5w=; b=oVO7SbCV5Pzb9f3nkeFfeDBnlV
+	zUHWlG63zG+pcEoOObTMt13YIqvyQD9RKrp/nYnEArsOT7ohI02kyDt/H0LBKtx+fZyxFmj/t6sei
+	CYZMJPOEWWAnTg7gDDZMeAvazyL4rbHZhnfG/ept6+yxmIOcUrmcpjYD9wAE8ci9TJkxOtigm95d/
+	gcp1r9InwWTKjOwJOqpf0b/9J8wRTDHQkIzMOheBHQ+iiZktCxT+MVVl60OBsQTqm1aVqS9dvfBDN
+	PdMTQvcbiQsGaiG5OWKcZObq6kVEJUoIBv9EXv3EK0jHJz+461QNlVhCmCnV552udQs4W+9+adxPi
+	+0NTkvYw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbclh-0000000EsIG-3kyX;
-	Thu, 10 Dec 2026 11:57:01 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbclp-0000000EsMQ-0nYb;
+	Thu, 10 Dec 2026 11:57:09 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbclh-0000000EsH4-0DbW
+	id 1xbclh-0000000EsHp-2UYC
 	for linux-arm-kernel@lists.infradead.org;
 	Thu, 10 Dec 2026 11:57:01 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 799F46248A;
-	Thu, 10 Dec 2026 11:57:00 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 57AE0450CD;
+	Thu, 10 Dec 2026 11:57:01 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796903820;
-	b=2woHNXbv6XMvM5cdbeUfC93GAdJ4e3LUrXq3CAWKOpyCfguRC/PinvDbGSaCW+221SmE
-	 nmUqGQI74KfN61XrNkjFkLT6n9ZK4fcfdUC9Bjj8/2cK3mZTGSvfLhvPbdUcVLkMm793a
-	 ENyUf8oif/RIWSKnvfOPgrSB+LfSJnwkwOzrcMts3sdnEa/ERocpQNiuvFxtYNOlb5ndp
-	 hNKYCF9VlcieNHoA1NwYVvfWxiuLeAF6NXGRTMpFdKjv/miAqCpg84yGjIyFfCQ++u/eM
-	 XTfTBQ7/KBwvecg7LXe6+PIiGeJq0nTHCzugxDOZs0R/x5KMxFqrSCRJ7yA5ITI/uIg==
+	t=1796903821;
+	b=MxIrbUluazzHN+XcHl8nHkTfSWgE5rj4PqnJA7oEWt+UdnGeDUj5+8cTza5aFIm8N7Gi
+	 xSoUZ1VJO1DQ3vJZt5cMFVQASsBwkqVY/AW98emczvxGviVS9lHL/aEXFqUwFpa4wV46F
+	 TZnwmdCq4tCfGKy3fHrgaE9qRD5FqniVwrdTK5yg1ZOg4OJGS1/V+EjPQcxh/whOn/EVX
+	 gYYrMNZmGkEBr2/2n7slS/DA/lSTts4BZ24e3Kkgmm8CLD87qMMPRCgePDkmQEtgswPMY
+	 vcXksDxKYeB5qQH9CrGCXinKoXlxom1Pou9/XYfm070DGw/AnxuxdyNywWTTLaEBlDA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796903820;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=67uJ/ZAQdunvWc9OqipGFGklWqu3y+4nTgEl79Q+3S8=;
-	b=bkiFFSlkmOu7iZ0XQosi2sL/Qz+dpdOg3ZbzKUqD3zMnmz022gVOxUkK/ECg+LdgDXn5
-	 hskMdfS62CWFwltvlhV4cRY9artnai6AsJCeHLv6zC616H2uY10h4dNuxqc4HQBK8Wxvb
-	 m3cXyIeWlvCj7qlke++lnnp7PRhhjMcm+EFnzPNncKJ+aTmOoDcU7o1aeA03d22MxuouM
-	 NhfQYvKif4DpR43A1ZcyC4E1mAtoonAO6MgNl+0+saRMWBzNwJSrU2D/dN0yJzzZw6HKZ
-	 P/BCcSjWKgQPaAZ7hwDRsBrVQyzrXRuSGnV3oBBFQ+ExvkKUtUVbqSs2HwPfa7/x75Q==
+	c=relaxed/relaxed; t=1796903821;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=C/tdVmhp69UQRrsvw0eHHwv5bBB1f+PZL2C1p5tlt5w=;
+	b=gykmJUpKQP6gQdI827xJ10vO+zih3Ao0Z2ZbbKzzTFSp6LsXIX0F+MyZ8mjuINM/Nmh4
+	 Cr/lViJfT9CEnxyBOAZ5GClXLoe3AiSgB9VAInffGPp0N81Tt6zkHsSLTIuRSdCVtlrB9
+	 QHIp3N6dHa4l+iEd6ANOWNtXJRU3h720NCht4+/NJY79aoMYa6eP0bp4V+IKICjkDduop
+	 PvVubEeq384O8qC8mO9zA0qe+ejYJ/Qk/ZV6L+qxrzk/S7pBHAt7Bu2d34++Dg0f+zD0c
+	 OXs/SYO6eUFV4LMHWkzubOah7wfqRza058fifqmJTew88gCgFAMClakWw0FzDRseNVQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6E6191F00A15;
+	by smtp.kernel.org (Postfix) with ESMTPS id E23931F00A2B;
 	Thu, 10 Dec 2026 11:56:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903820;
-	bh=67uJ/ZAQdunvWc9OqipGFGklWqu3y+4nTgEl79Q+3S8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=c0GnMuBHij2iuHw8iSH8z3d8483X7PRAOMrYBPeaWA/G5dwi2SfXDIOqbUjGCcOXF
-	 wb5n1N+DR/1JYNcMvXRYExjKlCWk6ompLBs1io53i5tF51Y7pxLWLGWc0YrI0wNTiJ
-	 ATuZixEfpmSjipqMXoCb3g5CFVAd1eYPwwljwg5xa05ZY5StNXXeLID4OdvcmC86ZO
-	 JQDZAJBPYYvyFbrVmACWLm1XOR5RPb5XDJLwLk3b9bbHhbLXAKzU0z4TbBn4TElHto
-	 6pqERDH5/V53wlIRrlCGnckhF9DUWtnAozDiy+5cbvGIS0uYkoXnQcZpqXC9chNvTf
-	 yCKeeCGIWd2eQ==
+	s=k20260515; t=1796903821;
+	bh=C/tdVmhp69UQRrsvw0eHHwv5bBB1f+PZL2C1p5tlt5w=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=XAu8+UJy9iwMYhG/H7MPnZZIrEX7GmOL7Dp6VluJ3LjmIjqg6l/yr/f9L2LRcXOKu
+	 MKQgODdRDoUH4kvKQKDx/4XKuyYd5vERQDq1gYEV4mkfQKAvMBL2P+TCQo4xJiivdO
+	 iU/NISNt8NSq8HbTobwKxU+44LJuKAZYz4heroLNzQJ2QVG8Gd/Mq704hDOQ0q845f
+	 AGWQHfUJQDtPZj27keQ8AYgWUcLGHgFVE3r1g8swS4S+rqP7tA99OGV9jXwDBtPGI2
+	 eVM4rvNhpx6xSk54XzeBeCS2Afvia+LCH2NjwtJrK4z4XY5qNfPktZw1Y0zirCskOl
+	 LoJsnYR6KfiYA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C197451FCA;
-	Thu, 10 Dec 2026 11:56:58 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6FFBB51FD2;
+	Thu, 10 Dec 2026 11:56:59 +0000 (UTC)
 From: Ghennadi Procopciuc via B4 Relay <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>
-Subject: [PATCH v2 0/7] irqchip: Add NXP S32N79 MRU MSI controller
-Date: Thu, 10 Dec 2026 13:56:44 +0200
-Message-Id: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
+Date: Thu, 10 Dec 2026 13:56:45 +0200
+Subject: [PATCH v2 1/7] dt-bindings: mailbox: Add NXP S32N79 MRU
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAHyTGmsC/22Nyw6DIBBFf8Ww7higFktX/Y/GheBQaSIYRo2N8
- d/rY9vlSc49d2GEySOxR7awhJMnH8MG8pIx29bhjeCbjZnkUgkhFZgC6CpDqaFLI3TkoUB1M9z
- Z0uk723Z9Qufno/mqTqbRfNAOe2g3Wk9DTN/jdBK7d/YlL/70JwEcUCmnDW9cXepnJMrD3Oc2d
- qxa1/UHA/Ya8sYAAAA=
-X-Change-ID: 20261126-b4-s32n79-mru-msi-4e65b0fc7f98
+Message-Id: <20261210-b4-s32n79-mru-msi-v2-1-1a6a67d990c8@oss.nxp.com>
+References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
+In-Reply-To: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
 To: Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
  Jassi Brar <jassisinghbrar@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
  Rob Herring <robh@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>, 
@@ -97,16 +93,17 @@ Cc: echanude@redhat.com, aruizrui@redhat.com, Radu Rendec <radu@rendec.net>,
  Fabio Estevam <festevam@gmail.com>, linux-arm-kernel@lists.infradead.org, 
  eballetb@redhat.com, devicetree@vger.kernel.org, imx@lists.linux.dev
 X-Mailer: b4 0.15.1
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796903817; l=6283;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796903817; l=3204;
  i=ghennadi.procopciuc@oss.nxp.com; s=20261113; h=from:subject:message-id;
- bh=5Lom7QjknomEAQelyZ6oH31P+v9HxIzGAAmNDbrLQXw=;
- b=ne0v4SvImpJ5B1s3BpyAtX0QW1OpEVBCBmgd3N1Vv/ZMkF1sPfYwvUnxu6+8gC/vI2dMXe3dM
- nVmqT4tgsD2DQV6wj//2CdkiAwmwHdprckxFCnKh3wSEs28VNUFjFeE
+ bh=wdg6eTLQwI1o+ZxVU20/y0Sa0GJbyQNSYKpfcDScPW4=;
+ b=BoBbdsK7V+3wZTKbK5hk1ltEC1bTH3dZ6nd3/baueWS6S0chgfgTU/pxFl2nyxpXyC2e/PyPr
+ liQktufTA6jAZJV6QneWaYt9JIsgJ9d6L+/CjNt2pH2lKv7j35x/eaZ
 X-Developer-Key: i=ghennadi.procopciuc@oss.nxp.com; a=ed25519;
  pk=hNLk4ZpONFOVJg3NdDWRU2LtaL+HBg4W2I1KU0+XBmo=
 X-Endpoint-Received: by B4 Relay for
  ghennadi.procopciuc@oss.nxp.com/20261113 with auth_id=1509
 X-Original-From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -126,127 +123,107 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On S32N79, a hardware erratum prevents the MSI and MSI-X writes of the
-integrated NETC endpoints from being translated by the GIC ITS, so their
-interrupts never fire. The PCIe controllers of the SoC are not affected
-and keep using the ITS.
+From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
 
-This series uses the Message Receive Unit (MRU) blocks as the MSI
-controller for the NETC endpoints instead. An MRU instance has three
-channels, each with its own 64 KiB mailbox page. A write to the first
-mailbox of a channel raises the channel interrupt, and the channel
-interrupts of an instance are ORed into one GIC SPI.
+Add the binding for the Message Receive Unit (MRU) of the NXP S32N79 SoC.
 
-The MRU instances used for this are the children of one MSI controller
-node, and they use the compatible of the MRU binding. The compatible
-describes the MRU hardware, and the parent node defines its use as an
-MSI frame. The instances have to sit under one MSI domain, so that the
-vectors of a PCI function are spread over several SPIs.
+An MRU instance has three channels with six mailboxes each. Other bus
+masters write messages to the mailboxes, and a write to an enabled
+mailbox raises the interrupt of the channel. The interrupt lines of an
+instance are ORed into one interrupt.
 
-The driver creates one MSI parent domain over all the instances:
+An instance is used either as a mailbox controller, which needs the
+property #mbox-cells, or as an MSI frame under the MRU MSI controller
+node. The interrupt is optional, because an instance that is only written
+to does not raise it. The register interface clock is required in every
+node.
 
- - Each vector gets a channel of its own, so PCI functions that are
-   isolated by the IOMMU cannot write to each other's mailboxes.
- - The channels of all the instances are handed out channel index first,
-   so consecutive vectors land on different MRUs and different SPIs.
- - When the endpoint sits behind an IOMMU, the mailbox page is mapped
-   with iommu_dma_prepare_msi(). That helper is not exported, so the
-   driver can only be built in.
-
-Patch 1 is meant for the mailbox tree, patches 2-4 for the irqchip tree
-and patches 5-7 for the i.MX/S32 DT tree. Patch 2 references the schema
-of patch 1. Patches 1-6 apply on mainline as they are.
-
-Patch 7 depends on commit 821b90b0e9cb ("arm64: dts: s32n79: add NETC
-IEP18 ECAM node for ENETC PPM ports"), which is only in net-next for now.
-The series is based on net-next/main for that reason. Patch 7 can only be
-applied to the i.MX/S32 DT tree once that commit has reached mainline.
-
-To: NXP S32 Linux Team <s32@nxp.com>
-To: Thomas Gleixner <tglx@kernel.org>
-To: Radu Rendec <radu@rendec.net>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Frank Li <Frank.Li@nxp.com>
-To: Sascha Hauer <s.hauer@pengutronix.de>
-To: Pengutronix Kernel Team <kernel@pengutronix.de>
-To: Fabio Estevam <festevam@gmail.com>
-To: Jassi Brar <jassisinghbrar@gmail.com>
-Cc: imx@lists.linux.dev
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-
+Co-developed-by: Georgiana Ortila <georgiana.ortila@nxp.com>
+Signed-off-by: Georgiana Ortila <georgiana.ortila@nxp.com>
 Signed-off-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
 ---
-Changes in v2:
-- dt-bindings: add the binding of the MRU itself, nxp,s32n79-mru, as
-  patch 1. The MSI binding refers to it for its child nodes.
-- dt-bindings: describe one MRU instance per child node of the MSI
-  controller node, with its own reg, interrupt and clock, instead of the
-  reg and interrupts arrays. (Sashiko)
-- dt-bindings: put the example properties in the usual order. (Sashiko)
-- irqchip: parse the MRU child nodes and enable their clocks. All the
-  instances still form one MSI parent domain, with one vector per
-  channel, handed out channel index first.
-- irqchip: mask a vector by clearing the interrupt enable of its channel,
-  with MSI_FLAG_PCI_MSI_MASK_PARENT. A message that comes in while the
-  vector is masked stays pending. The mailbox is enabled when the vector
-  is allocated and disabled when it is freed. This replaces the empty ack
-  and the enable of the channel at allocation. (Thomas, Sashiko)
-- irqchip: reset the channels at probe.
-- irqchip: ack a vector by clearing its mailbox status, from
-  irq_pre_redirect() on SMP and from irq_ack() otherwise. (Thomas)
-- irqchip: clear the mailbox status when a vector is freed, so the next
-  user does not see a stale message. (Sashiko)
-- irqchip: a channel without a vector has its mailbox and its interrupt
-  disabled, so it cannot store a message or raise the SPI. The handler
-  only dispatches channels with an unmasked vector, and the message for
-  a channel without a vector is gone. (Thomas, Sashiko)
-- irqchip: read back the status once after the dispatch, so the clears
-  reach the MRU before the SPI is deactivated. (Sashiko)
-- irqchip: set IRQCHIP_AFFINITY_PRE_STARTUP, so the redirection target
-  is known before a vector is unmasked. (Sashiko)
-- irqchip: spread the SPI affinity only on SMP. (Sashiko)
-- irqchip: tip style for the structs. (Thomas)
-- irqchip: use devm_kzalloc_flex() and add the blank line after the
-  header comment. (Frank)
-- irqchip: guard_chained_irq() is not in the base of this series, so the
-  handler still uses chained_irq_enter() and chained_irq_exit(). It can
-  be converted once the guard is merged. (Thomas)
-- MAINTAINERS: add the MRU binding.
-- dts: rename aps-bus to bus@40a00000. (Sashiko)
-- dts: describe the eight MRU instances as children of the MSI
-  controller node, each with its clock.
-- Link to v1: https://patch.msgid.link/20261204-b4-s32n79-mru-msi-v1-0-e66f9b0dfa79@oss.nxp.com
+ .../bindings/mailbox/nxp,s32n79-mru.yaml           | 70 ++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
 
----
-Ghennadi Procopciuc (7):
-      dt-bindings: mailbox: Add NXP S32N79 MRU
-      dt-bindings: interrupt-controller: Add NXP S32N79 MRU MSI controller
-      irqchip: Add NXP S32N79 MRU MSI controller driver
-      MAINTAINERS: Add entry for NXP S32N79 MRU MSI controller driver
-      arm64: dts: s32n79: add the MRU MSI controller
-      arm64: dts: s32n79-rdb: enable the MRU MSI controller
-      arm64: dts: s32n79: route the NETC IEP18 MSIs to the MRU
+diff --git a/Documentation/devicetree/bindings/mailbox/nxp,s32n79-mru.yaml b/Documentation/devicetree/bindings/mailbox/nxp,s32n79-mru.yaml
+new file mode 100644
+index 000000000000..8ab3c912ec4d
+--- /dev/null
++++ b/Documentation/devicetree/bindings/mailbox/nxp,s32n79-mru.yaml
+@@ -0,0 +1,70 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/mailbox/nxp,s32n79-mru.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: NXP S32N79 Message Receive Unit (MRU)
++
++maintainers:
++  - Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
++
++description: |
++  The Message Receive Unit (MRU) receives messages that other bus masters
++  write to its mailboxes. An MRU instance has three channels with six
++  mailboxes each. A write to an enabled mailbox sets its status bit and
++  raises the interrupt of the channel. The interrupt lines of an instance
++  are ORed into one interrupt.
++
++  The register space starts with a 64 KiB page that holds the channel
++  controls, followed by one 64 KiB page per channel with the mailboxes of
++  that channel.
++
++  An MRU instance is used either as a mailbox controller or, as a child of
++  an nxp,s32n79-mru-msi node, as an MSI frame.
++
++properties:
++  compatible:
++    const: nxp,s32n79-mru
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  clock-names:
++    const: ipg
++
++  "#mbox-cells":
++    const: 3
++    description: |
++      Present when the MRU is used as a mailbox controller.
++        - cell 0: channel (0-2)
++        - cell 1: mailbox within the channel (0-5)
++        - cell 2: direction, 0 to write to the mailbox, 1 to receive the
++          messages written to it
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - clock-names
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    mailbox@40b00000 {
++        compatible = "nxp,s32n79-mru";
++        reg = <0x40b00000 0x40000>;
++        interrupts = <GIC_SPI 708 IRQ_TYPE_LEVEL_HIGH>;
++        clocks = <&clks 0x10a>;
++        clock-names = "ipg";
++        #mbox-cells = <3>;
++    };
 
- .../interrupt-controller/nxp,s32n79-mru-msi.yaml   | 103 +++++
- .../bindings/mailbox/nxp,s32n79-mru.yaml           |  70 +++
- MAINTAINERS                                        |  10 +
- arch/arm64/boot/dts/freescale/s32n79-rdb.dts       |  36 ++
- arch/arm64/boot/dts/freescale/s32n79.dtsi          |  99 ++++-
- drivers/irqchip/Kconfig                            |  21 +
- drivers/irqchip/Makefile                           |   1 +
- drivers/irqchip/irq-mru-msi.c                      | 484 +++++++++++++++++++++
- 8 files changed, 823 insertions(+), 1 deletion(-)
----
-base-commit: 5f049e811762d6784392d9984ce910257224824b
-change-id: 20261126-b4-s32n79-mru-msi-4e65b0fc7f98
-
-Best regards,
---  
-Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+-- 
+2.43.0
 
 
 
