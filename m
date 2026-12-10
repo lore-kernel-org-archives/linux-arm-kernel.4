@@ -2,147 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9751606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 01:50:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E3CE606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 02:09:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=koRm0yL4;
-	dkim=pass (2048-bit key, unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=ir5aCYZ0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TfOm2fTc;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=dZX0HWcz;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IiFj6N1K
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=meKj9I7PXeCCkPP/Wh0hUQn0cj0aCIc0ACmwBd/gQHI=; b=koRm0yL4eP8ICb3LgnBySapCZ2
-	yheMYq3Nt/94+EuuTBXj619gwmxOyVhPzNOfllAxudshEfXMaUWn0DI6qYwdqMgzTzC5qGU9yyKMa
-	rP73eO68W2iDLnoeF5/VFoRbl8t+kPPicL2twPT/3p/uJ/eQsfFQJ3k3aXeEbEHIfgLgARQI3ITGf
-	ns+gLxugUFcMF6S4xVvDx1SyvKA4dDhp5gXPdQpq07S0k/CbhwsYjbcJ1s2RZJNQWJ0ZRK80iADqC
-	tlS3LfsDcm4K07Jx/70XTZBzpH+cZuK2PenjkIjHqKknV9mC72VN1InWOlespvQEQeYKwEpbgEqJ9
-	roC/1jiA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=90ce1U0HkTc8FxtHfp6pNvrnJgCy1cGm/ohJlPNRdwY=; b=TfOm2fTci6NWdg
+	279ahCQbkEbljtv6hcKcPi+BfaorAYqnVJarJwroF2GIWOLbHlQs6+D/LkJuuZHxYfzSddOO0WpN0
+	dXExsRXzgO2iO2QszVZLf/zzqDrFqTvVY9Jp+kvwgoOVKWTwy/Bj9a+IWtAI5R3MDwSwUhqhibL9Z
+	wHUJxRCY+QSALpp1Kk2t2R4Bns+AvzB+iGjP3qWBC7zE7dZXnJB5Jrxs54N8wHoTlqXu9dr3lHQlU
+	RJl4OCskRx8Y1IyLAVt1ApQsb7t9Geku0hlfUA6Bo/rEDgXDOTNHEUIW4y0wpjO94PZ510Cn1gRe5
+	baY0MjzcfWvQIDezBPuA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbTIl-0000000Df7X-2asg;
-	Thu, 10 Dec 2026 01:50:31 +0000
-Received: from mail-eastus2azlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c110::3] helo=BN8PR05CU002.outbound.protection.outlook.com)
+	id 1xbTan-0000000Dg01-3IMy;
+	Thu, 10 Dec 2026 02:09:09 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbTIj-0000000Df70-0rNm
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 01:50:30 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Kt7vhdn1ksSh8tjq39TjYTiUIGtFyRNxWIKSnH9qwC+Ngxn5LpVAYL1XdLyUiEz1PARTxwFULaywVKUkJ8qPz71YBTqOFYVYGSLVZZgiDlHcjHZHwQQIFdSBM97volUBATdixyGbmB6nuIwZxrdZ8Ct9aSCV/i/JE7kfecrS17PmTxZG3bauFriVS06G9qg3+0i5Od9l7N/O9wDP1PF8ZfD4EjPuJgBqq+z8/q6T6X4+nnl2aBCVI5mTx7/c4nd+SCQ09EIJxiqGkLfJg+AHnqHGV2lt0yu/4UWyNQtuahm5VFMPKisLmRK6JknxLVX7K4KYbxlf3vUHcFa3YFI28g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=meKj9I7PXeCCkPP/Wh0hUQn0cj0aCIc0ACmwBd/gQHI=;
- b=lXMfb/zCc3IkkzOkrTpfGIrCjK2qdpEfk6Rr0CvqNOZZ6dh1EFWsr0xux5bggPKBXpi8b8aRHLMYM38Ywd9OQOIx+llI2E5h3xMG1VNVWzwZUOxKbh0v2bPkgjIU8Q0wAfGdeGgq3vwpUTrEObtUxiHhFPjfvf3VX5rl8fjPiNbELAX+bGf6dmIKLBIHPAIpZavTDOrma8NFqZVwmL5fT51dsTRfowcHcEK1Ag0q2b+oii0Ye/LBf0Reg72LvfJmHf2iGhomVmufJ4Ry6tjEpzyFcXSCrX0qu92F3uy4xnP2T7F2A/H1f7tSYLCNK3Mh+Ifyy9O/967P4TIUA6bRnA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=axiado.com; dmarc=pass action=none header.from=axiado.com;
- dkim=pass header.d=axiado.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axiado.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=meKj9I7PXeCCkPP/Wh0hUQn0cj0aCIc0ACmwBd/gQHI=;
- b=ir5aCYZ08A78k59feBeS0nroiIhifQDqF9wo2FISqMiGVqYKlmCAG/9Yr9E321XxWH7Ql+XKZLRO4fLTwZS5SK2X9kDmLKCwHeW0ca4WXvYGUiQxy8sHvS+xTatmdrWc1Mz3QHh9scaxuExXxLiAzHCtIdDO7E0CqvJZrmgeB4Fzd8F6d9ri27GkrtwTMUehMQcQs+Mw5VXPJLRaK6NETzci+wBGZzrf4s0k5W6nUdJzKBl8Djt3wmzG1hj7kCqEpkxwjqqfSojXRflDC17b2MM2L11svdQZox9nIfqZWrTvicx8+29u/B542vPwGHEzW+yAMlgtcy23SV3EFACWcA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=axiado.com;
-Received: from BL1PPF1B62FD55C.namprd18.prod.outlook.com
- (2603:10b6:20f:fc04::d8c) by PH7PR18MB5284.namprd18.prod.outlook.com
- (2603:10b6:510:242::19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
- 2026 01:50:22 +0000
-Received: from BL1PPF1B62FD55C.namprd18.prod.outlook.com
- ([fe80::540e:2ef8:7161:142c]) by BL1PPF1B62FD55C.namprd18.prod.outlook.com
- ([fe80::540e:2ef8:7161:142c%5]) with mapi id 15.21.0688.010; Thu, 10 Dec 2026
- 01:50:22 +0000
-Message-ID: <38c84236-20a2-474a-8e41-5736fc18af68@axiado.com>
-Date: Thu, 10 Dec 2026 09:50:15 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] dt-bindings: i2c: cadence: Add Axiado AX3000
-To: Rob Herring <robh@kernel.org>
-Cc: Michal Simek <michal.simek@amd.com>, Andi Shyti <andi.shyti@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-arm-kernel@lists.infradead.org,
- linux-i2c@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, openbmc@lists.ozlabs.org,
- Conor Dooley <conor.dooley@microchip.com>
-References: <20261208-axiado-ax3000-cadence-i2c-support-v4-0-88e9e6f020f3@axiado.com>
- <20261208-axiado-ax3000-cadence-i2c-support-v4-1-88e9e6f020f3@axiado.com>
- <20261209154913.GA2774510-robh@kernel.org>
-Content-Language: en-US
-From: Swark Yang <syang@axiado.com>
-In-Reply-To: <20261209154913.GA2774510-robh@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TPYP295CA0042.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:7d0:7::20) To BL1PPF1B62FD55C.namprd18.prod.outlook.com
- (2603:10b6:20f:fc04::d8c)
+	id 1xbTam-0000000DfzC-0hwF;
+	Thu, 10 Dec 2026 02:09:08 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:Content-Type
+	:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:
+	Sender:Reply-To:Content-ID:Content-Description;
+	bh=90ce1U0HkTc8FxtHfp6pNvrnJgCy1cGm/ohJlPNRdwY=; b=dZX0HWcz0uddkY6TvErTO57EIo
+	I0+LaT2EIkt3EOl5me2ee8E7xtFks/JPJZYsyJ3Do8gZ2rbMaTY2o2H3sYsFKHVGKw4Zk2mn/aYg9
+	ll3lB6TlsfpW0Zt0B9Ywr9Nu3b+J6wLxxbE0/7+DWLXZOBHuW0w9MQ27H5CD6mWw+yIOoPJ1CfjU3
+	5Le28UsUx09rH+V5Oc9TFtD9wjqkALVLD883vVEaoHuQLephBaZeoTZQbPFB9uCJ60OteiEofaO38
+	QYOMWAQub+bhE/SQ82TrT+pNyO/zTADVUfr7hTnwxBZ/HZDCK2dwM2iXIlYs5QIb7bXxrPTCMHsT+
+	XM5+gGaw==;
+Received: from m16.mail.163.com ([117.135.210.2])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbTac-00000001FIJ-49bb;
+	Thu, 10 Dec 2026 02:09:06 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=90ce1U0HkTc8FxtHfp6pNvrnJgCy1cGm/ohJlPNRdwY=;
+	b=IiFj6N1Kk2pA3x64S0miXTmn3RAd7+DMCm7UDHEjOptHhpckrR7IuQGetjHz/8
+	8NqPlu4BNUNh7lLYckN5K+yGI2QiR/hGwbDiLs3fY5hCusiyVOLTSvUwcopOzBLQ
+	1ryLLJu7dePBI9xvwsD/m8sBxn2rwDPbItiX808tLXbK4=
+Message-ID: <ce6e50cc-0ea2-4c85-b1c0-501d6acd9e62@163.com>
+Date: Thu, 10 Dec 2026 10:07:39 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PPF1B62FD55C:EE_|PH7PR18MB5284:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5a3ffc75-da5c-44fa-4b11-08df565ff39a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|56012099006|4143699003|18002099003|22082099003|10067099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info: d4WqzkcsTRPp3ctQQ9n7YHeq5sgFMFqNDOT/ZLay2f0HO02HNKWiU9JFMAf8vrsZg49yXSLEm717/o6yYf4NesI7Jct8UXUMnmjqT1hPBEjpcm/GBFmPNnNXKobDxWRVQKaDiKMC4qNLoYkVvbP+wHCqXv3cBL0tMgndg0Mwz1ewupmqZm01slUBmBZqR8offleVDzzEgAOB3+e3yfwcq3l2KiBWGmqsH8N+PdVUwDCfpd8xV10+y/QFgYkgELYHfUNsErPmMzqk2G30ly7X4Y2gmKmyr/80+13w4K/3xaE0WvOrSANmYci77TKx36lQhVJWS2QWL9xCFBx0l8ReIz3ruCBVGVjRriidcSem2ZeQDlMl+gJut7vqfyXqY+ztrk1RH0O0uFY/7d42y9r5KTuNYHwhlQRpnUgTdcQBVbS5BKERauA1VnyH/uTyRG3WulbY4j94TPjZ+QgHTwJXcu4vvWjSNrcGs0S6IwURbJdriz/4530VS7iBcuRZTHHK5Z1w6HCmEmYeionS738C0BvlS7XLASAPwhtoS0aUaA19e6Q+pfDIuas3EwXdy67vuqKDcks4wb9GrpqR+svg1BN7YsZUkGdQOeu9WpfC5whrrfe2b/7yQhyelfo6F0k8QfmWi9H5yVokjGeNatbe/ujYG/zLHp2CSVGBDlC3Ow4=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PPF1B62FD55C.namprd18.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(56012099006)(4143699003)(18002099003)(22082099003)(10067099003)(261026121527099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?YTZWN1pGUUF4QWlOdnNHOFMrV2orb05Vd2VPdHdLTU5yNlZwMDBwTTBSYXI2?=
- =?utf-8?B?bTRzUTA1ZkFVN00xeGd0a25PclRyVCthRDhPdCtlWHhaSTlmdktGZkYrOTMx?=
- =?utf-8?B?MHQxY1M0cE9GdWphcnA2ZExhRVByZ3BQc2wxWStjcXpBQzMyYmNObUdWWHo4?=
- =?utf-8?B?Y0VrTWNCUWV0TkdvOXhyRktLVFU0OGhkVmlSa0MvbTVGRUUycHpXVzB5eWln?=
- =?utf-8?B?Y1IxOTRoOFhXdXNjRmpiZkRWc200WGhmYWJkcWt4NldaSm9tSzVsM0pNMzJ0?=
- =?utf-8?B?aEpIVnBxTDdIVnJnS2dua0J6S1dtdWV2bVB1ZVhBZHlzOHltZFJ1RUtBdVIz?=
- =?utf-8?B?L2R2OXJvaVpXLzlKSE9EYWw4dk5LUUdXVEROUFdXWFZwZFJEeTNSYmVNV3FP?=
- =?utf-8?B?STZFWUNEMnhSSmxVa2xQSzdCUm1SSzM3Nk43UHBYQitoNWNHMk8vcm9aeU9h?=
- =?utf-8?B?TEtVRmM0ejRSL1lwU0UxanFaWWtML09sYXNlZDlMbGhpR1czbFI2UHNGR0JF?=
- =?utf-8?B?SzV2Z0gzdThOTVU4MGV3dEppOXJVQzVRQ3JweFpTa3F5b1B4TVB1cWtrQnpN?=
- =?utf-8?B?QXhlQy9Pb09QbEhkYjkyMVp1SDAvQWJHeC9sdXY0dmlJeURiekcwejc5bk9Y?=
- =?utf-8?B?SXFRY2NHQ0lUTmpsdU5xT2o3YzRmcWw2NGw3YmllbWxwZHhCZmZKNjdhQjdI?=
- =?utf-8?B?dFYybUVsTmcvcXA5N3lZVEVPMS9OVEVXaW8yaVpkdzQ0V2VNZk11RWpGNFZi?=
- =?utf-8?B?bEEvd1I1SlBQc2JkSHJJTEI2K1gwZi9HdEpFWTdIclVSU1NGeWxaS1hsT3pS?=
- =?utf-8?B?bkJzWFhFU2ZJdnlndlUySjZ1WEVQUDNPRHBPckJvUmM1azJxU0ZqZVc2RmNS?=
- =?utf-8?B?L0tmcXBXL3NHY1F0UkxtK04zTVJuSk82S1BJZ1B6NEcxSmxJVmh3TnhheTNQ?=
- =?utf-8?B?bUh2dngzNWhHQnVDVUJxOUJlRnhpeHVsMGp1Z3d1WEI3ZXdBLzNsazF5TlNh?=
- =?utf-8?B?cDYvTk41VmZEUEhoZ24vQ1lkWldMOTU2anNBZ1lBUUhtYk10dkZrdkd1bVFa?=
- =?utf-8?B?QkluVkFUdVUxeUxVOHBRS1o3Y2tERnQyVjNMUml5YWtjQTJiY05oczVzOFps?=
- =?utf-8?B?djNocERGcnZ2MzAvMkRCUmVGelg5WlhtTmprWktYNm9pTk4rWHNLWnpnWk5M?=
- =?utf-8?B?NmxKVHJyM1FmZGh1SnluY0tLMlRSMmppVjhxRHFhR29PYks5TE5UZ3V4WUJi?=
- =?utf-8?B?RHpVZEZWMXhtMWFidTNCMDlOSkRSYkI5WEg5VFJEc04xWGZHblorK3BSRkdO?=
- =?utf-8?B?UC8ybnZRQ3NGR3IxZG9uYUtISG41bldMdnlERjB6NXBHczFqTUdFaWtINEx4?=
- =?utf-8?B?ZkR5d0N6d1RyNVNpdFdUSEdqR3Z2Zm9VNUlIc3N6ajc1dkk3YmFMbDU0ZzJW?=
- =?utf-8?B?K2k4aCtjRURLaXdqVERWdml6RGtFN2o5WGI4dit6UTd2ZHNCcjhudG1CWDdh?=
- =?utf-8?B?dWZOai9oYi9sWTJyUHpXRnVxbW1BRmpROWEvaVFMUWlWdk9pbmQ1SXNyanZo?=
- =?utf-8?B?OEh2YWRWUVVHYndhWENwTVFvQkQ2Z2N5bTFwekpKWDQ3WWdSMFFmbmR4VVhE?=
- =?utf-8?B?YS9nWnhGUDF6R0lQNFRsMGFpY1I3R2JpUlcyTFpYcXRYT1U1YlJqSXZ1Qm1r?=
- =?utf-8?B?UUV3VzFoUFlDcjBROEdLdjI5djBVaGs1QWV5UG1RakhkK053bkJHNlJhakNV?=
- =?utf-8?B?TUJlNzl2R0V5MVhuR1hPL0NON1lQTzlNcUl2aU8rZklpTTFxb3pWMnNYN1Vx?=
- =?utf-8?B?elpnVWtLRStPQXhxTy9XUEV2dCtRSldCNFRuWFI4YjdtRzlzNkt4c3A2Mjha?=
- =?utf-8?B?RC9EVGU1YVAyd3g5MU5wZUxLOGg4SHl6VnRuOTlIMmJpL0ZkaHRZa3ZwK0VR?=
- =?utf-8?B?VlFWcW1sWVlHZzk5ZG9pZVpEckkrNjJSZ3EvYnVsL1VKNGhtV3p3dnJVY2ty?=
- =?utf-8?B?YWdDRXE3UVhGY25xWE9GVnp2V1VXRFBWVENuS2V4QWxlUEQxakNES3M0SWl4?=
- =?utf-8?B?UmNnWWo5bXBRZCs0ZmUyQ2hjMG4wRDJhT2ljTWtpdVh6aFZkWmZhc0ZxTWhz?=
- =?utf-8?B?c1FLckpzWFpTdE9EMW0zeVBza1RJbzNSMWFaQnN2MmFVQmlpbzJqNkNkN0Uy?=
- =?utf-8?B?d3ZsWXZwdGhDK2VRaEJUMlFiNXNheUVVOWxoeEhNQzNVdzRCRGFpTXNzUy91?=
- =?utf-8?B?Q0lscXVOWHNrQmg2djkvMkJXbXhBMkptSjluS3BLNVlMdDNheUJUOHNCS1Z0?=
- =?utf-8?Q?iN9FZhlITiKj2NRk54?=
-X-OriginatorOrg: axiado.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5a3ffc75-da5c-44fa-4b11-08df565ff39a
-X-MS-Exchange-CrossTenant-AuthSource: BL1PPF1B62FD55C.namprd18.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 01:50:22.3581
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: ff2db17c-4338-408e-9036-2dee8e3e17d7
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: M/IUZkesBBd3n+z1roTTYktJCTWOsGFfiJLUUYz9JrmVN/xI5A6Xsg8pARoj7DY1z1aWnEOGU2EaeLmG4NW5WA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR18MB5284
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/3] PCI: meson: Remove redundant MPS configuration
+To: Bjorn Helgaas <helgaas@kernel.org>, Niklas Cassel <cassel@kernel.org>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+ Yue Wang <yue.wang@amlogic.com>, Rob Herring <robh@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Keith Busch <kbusch@kernel.org>, mx2pg@pm.me, Lukas Wunner
+ <lukas@wunner.de>, Frank Li <Frank.Li@nxp.com>,
+ Mahesh Vaidya <mahesh.vaidya@altera.com>,
+ Ricardo Pardini <ricardo@pardini.net>, Shawn Lin <shawn.lin@rock-chips.com>,
+ =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>,
+ Jingoo Han <jingoohan1@gmail.com>, Myron Stowe <myron.stowe@redhat.com>,
+ Jon Mason <jdmason@kudzu.us>, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-amlogic@lists.infradead.org, linux-rockchip@lists.infradead.org
+References: <20261209225815.GA1680263@bhelgaas>
+Content-Language: en-US
+From: Hans Zhang <18255117159@163.com>
+In-Reply-To: <20261209225815.GA1680263@bhelgaas>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID: PigvCgD3v1N1CRprnjo+LA--.25948S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3JryfKryruFy7Gr1xZFW3trb_yoWxuFy3pF
+	y5XFnYkFW5Xr4ruwnF9an8uaySywn5Ar17Xr9xW34SvF9IyFyUJa42kF4rua4xXrs3G3W0
+	yrn8W3y3X3WYvFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UemhrUUUUU=
+X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7BjBZWsaCXgQ2wAA3b
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_175029_262874_72A45B45 
-X-CRM114-Status: UNSURE (   6.58  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261210_020900_206289_6A31ADF3 
+X-CRM114-Status: GOOD (  32.41  )
+X-Spam-Score: 0.4 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -153,39 +98,196 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
->> +          - const: axiado,ax3000-i2c
->> +          - const: cdns,i2c-r1p14
-> 
-> Combine this with...
-> 
->>         - items:
->>             - const: axiado,ax3005-i2c
-> 
-> this. IOW, use an enum with both compatibles here.
-> 
->>             - const: cdns,i2c-r1p14
->>
->> --
->> 2.34.1
->>
->>
 
-Thanks, Rob. I'll combine the two entries in v5:
 
-        - items:
-            - enum:
-                - axiado,ax3000-i2c
-                - axiado,ax3005-i2c
-            - const: cdns,i2c-r1p14
+On 12/10/26 06:58, Bjorn Helgaas wrote:
+> [cc->to: Hans]
+> 
+> On Tue, Dec 08, 2026 at 03:21:31PM -0600, Bjorn Helgaas wrote:
+>> On Tue, Oct 20, 2026 at 02:28:57PM +0200, Niklas Cassel wrote:
+>>> From: Hans Zhang <18255117159@163.com>
+>>>
+>>> The Meson PCIe controller driver manually configures maximum payload
+>>> size (MPS) through meson_set_max_payload, duplicating functionality now
+>>> centralized in the PCI core.  Deprecating redundant code simplifies the
+>>> driver and aligns it with the consolidated MPS management strategy,
+>>> improving long-term maintainability.
+>>
+>> *Sort of* duplicated.  It looks like meson_set_max_payload() has
+>> always been broken because it always set the Root Port MPS to 256,
+>> regardless of what downstream devices supported.
+>>
+>> This series makes the core smarter and less broken than that, so we
+>> should definitely remove meson_set_max_payload(), and removing it
+>> should actually *fix* things, e.g., downstream devices that only
+>> support 128B MPS.
+>>
+>> We might even consider a Fixes tag, although this area is sensitive
+>> enough that I would hesitate to backport to stable, at least for a
+>> while:
+>>
+>> Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe controller driver")
+> 
+> Can you chime in, Hans?  I think meson was previously broken and we
+> should say something like this:
+> 
+>    PCI: meson: Remove dangerous MPS configuration
+> 
+>    meson_pcie_host_init() previously set the Root Port Max_Payload_Size
+>    to 256, which was an optimization as long as downstream devices had
+>    Max_Payload_Size Supported of at least 256.
+> 
+>    But if a downstream device with MPSS=128 issued a MemRd larger than
+>    128, it could receive a completion larger than it could handle,
+>    resulting in a Malformed TLP error.
+> 
+>    The PCI core now increases the Root Port MPS as long as it remains
+>    less than or equal to the MPSS of all downstream devices, so the
+>    dangerous meson optimization is no longer necessary.
+> 
+>    Remove meson_size_to_payload() and related code.
 
-Best,
-Swark
+Hello Bjorn,
+
+Agreed on all points.
+
+meson_set_max_payload() always programmed the Root Port MPS to 256
+without checking the MPSS of any downstream device, so a device that
+only supported 128-byte payloads could receive a completion it
+couldn't handle.  "Dangerous" is the right framing, and the Fixes tag
+is appropriate:
+
+   Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe 
+controller driver")
+
+The MRRS part is indeed only a rename plus comment and warning text
+updates, with no functional change.  I've split it into a separate
+patch and am resending the two patches below (the second is purely
+cosmetic).
+
+
+Best regards,
+Hans
+
+
+
+> 
+> Looking at the patch again, I think it's kind of messy to mix up the
+> MRRS changes with the MPS one.
+> 
+> AFAICS there's actually no functional change in the MRRS part; the
+> only difference is the rename, comment change, and warning text
+> change.  Those all make sense (at least to the extent that they're
+> meson-specific, which I doubt), but IMO doing them in the same patch
+> adds confusion.  I think it would be better to do them separately and
+> decide why meson needs it at all.
+> 
+>>> With meson_set_max_payload() gone, meson_size_to_payload() is only used
+>>> for MRRS.  Rename it to meson_size_to_mrrs(), update its comment and
+>>> warning message, and drop the now-unused PCIE_CAP_MAX_PAYLOAD_SIZE and
+>>> MAX_PAYLOAD_SIZE macros.
+>>>
+>>> Reviewed-by: Manivannan Sadhasivam <mani@kernel.org>
+>>> Signed-off-by: Hans Zhang <18255117159@163.com>
+>>> Signed-off-by: Niklas Cassel <cassel@kernel.org>
+>>> ---
+>>>   drivers/pci/controller/dwc/pci-meson.c | 27 ++++----------------------
+>>>   1 file changed, 4 insertions(+), 23 deletions(-)
+>>>
+>>> diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
+>>> index 8559d132dcde..48e88e425474 100644
+>>> --- a/drivers/pci/controller/dwc/pci-meson.c
+>>> +++ b/drivers/pci/controller/dwc/pci-meson.c
+>>> @@ -21,7 +21,6 @@
+>>>   
+>>>   #define to_meson_pcie(x) dev_get_drvdata((x)->dev)
+>>>   
+>>> -#define PCIE_CAP_MAX_PAYLOAD_SIZE(x)	((x) << 5)
+>>>   #define PCIE_CAP_MAX_READ_REQ_SIZE(x)	((x) << 12)
+>>>   
+>>>   /* PCIe specific config registers */
+>>> @@ -37,7 +36,6 @@
+>>>   #define PM_CURRENT_STATE(x)		(((x) >> 7) & 0x1)
+>>>   
+>>>   #define PORT_CLK_RATE			100000000UL
+>>> -#define MAX_PAYLOAD_SIZE		256
+>>>   #define MAX_READ_REQ_SIZE		256
+>>>   #define PCIE_RESET_DELAY		500
+>>>   #define PCIE_SHARED_RESET		1
+>>> @@ -256,45 +254,29 @@ static void meson_pcie_ltssm_enable(struct meson_pcie *mp)
+>>>   	meson_cfg_writel(mp, val, PCIE_CFG0);
+>>>   }
+>>>   
+>>> -static int meson_size_to_payload(struct meson_pcie *mp, int size)
+>>> +static int meson_size_to_mrrs(struct meson_pcie *mp, int size)
+>>>   {
+>>>   	struct device *dev = mp->pci.dev;
+>>>   
+>>>   	/*
+>>> -	 * dwc supports 2^(val+7) payload size, which val is 0~5 default to 1.
+>>> +	 * dwc supports 2^(val+7) MRRS, which val is 0~5 default to 1.
+>>>   	 * So if input size is not 2^order alignment or less than 2^7 or bigger
+>>>   	 * than 2^12, just set to default size 2^(1+7).
+>>>   	 */
+>>>   	if (!is_power_of_2(size) || size < 128 || size > 4096) {
+>>> -		dev_warn(dev, "payload size %d, set to default 256\n", size);
+>>> +		dev_warn(dev, "MRRS %d, set to default 256\n", size);
+>>>   		return 1;
+>>>   	}
+>>>   
+>>>   	return fls(size) - 8;
+>>>   }
+>>>   
+>>> -static void meson_set_max_payload(struct meson_pcie *mp, int size)
+>>> -{
+>>> -	struct dw_pcie *pci = &mp->pci;
+>>> -	u32 val;
+>>> -	u16 offset = dw_pcie_find_capability(pci, PCI_CAP_ID_EXP);
+>>> -	int max_payload_size = meson_size_to_payload(mp, size);
+>>> -
+>>> -	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_DEVCTL);
+>>> -	val &= ~PCI_EXP_DEVCTL_PAYLOAD;
+>>> -	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
+>>> -
+>>> -	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_DEVCTL);
+>>> -	val |= PCIE_CAP_MAX_PAYLOAD_SIZE(max_payload_size);
+>>> -	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
+>>> -}
+>>> -
+>>>   static void meson_set_max_rd_req_size(struct meson_pcie *mp, int size)
+>>>   {
+>>>   	struct dw_pcie *pci = &mp->pci;
+>>>   	u32 val;
+>>>   	u16 offset = dw_pcie_find_capability(pci, PCI_CAP_ID_EXP);
+>>> -	int max_rd_req_size = meson_size_to_payload(mp, size);
+>>> +	int max_rd_req_size = meson_size_to_mrrs(mp, size);
+>>>   
+>>>   	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_DEVCTL);
+>>>   	val &= ~PCI_EXP_DEVCTL_READRQ;
+>>> @@ -363,7 +345,6 @@ static int meson_pcie_host_init(struct dw_pcie_rp *pp)
+>>>   
+>>>   	pp->bridge->ops = &meson_pci_ops;
+>>>   
+>>> -	meson_set_max_payload(mp, MAX_PAYLOAD_SIZE);
+>>>   	meson_set_max_rd_req_size(mp, MAX_READ_REQ_SIZE);
+>>>   
+>>>   	return 0;
+>>> -- 
+>>> 2.56.0
+>>>
+>>>
+>>> _______________________________________________
+>>> linux-amlogic mailing list
+>>> linux-amlogic@lists.infradead.org
+>>> http://lists.infradead.org/mailman/listinfo/linux-amlogic
+
 
