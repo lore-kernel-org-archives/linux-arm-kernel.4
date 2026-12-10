@@ -2,76 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B67606A335
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 08:41:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43D3606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 08:43:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JHtbZcVO;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hEa1aET2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f7Bz0FAp;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xJsYFoEM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=T/gBJicA1l4VPGDYngDBWyrbnfzNw+t03FEd16MPCv8=; b=JHtbZcVOHa4fZc3vJ4UKDaMa4E
-	GObanLwaifNgzYdfWpWA9QZmwYjlvqpnaVXcWdqaaxGDH6MIhlLM5q/WwEFM/3WWxUzhRQqgtQOoI
-	Y2I3crpVPejzwGkAwxYh5b9uMdJJvDZ0hwnGBlqBcJxtmKkKtVp8n8WWX7OxljHJYvPvryYXSzVbZ
-	9QgPv1zF4sVUyI9tFQDg9aUxuHEM6NO7cTIERi2p/VpWC/yQutKSI8b+K7Q9JW2VIx4LAFuFd/y97
-	YcuXUEoPOZhhZBBceWZhXnazDvaEGoflXNphJnAGjtoXlT80T2M/d0WR9GffjWoq3n9D0cUtdn8Fg
-	ZnzbAgBg==;
+	bh=/byawfY533mxcYLKIzwU2BH0+e5OIUEIB/91+GOs86A=; b=f7Bz0FApLR8Fv9lshUcvVP73ko
+	dqnjiO5raya/obwsboP8auTFNvXRQAmeOyqa9Gy4vDOayMr7m4KQII2e1bgGC9rZJ8vCDTrwTacBK
+	2IvzhxvooEBNjZKQZoNK3/2zspyk8X4+yR4tcXjaaXIEDer0Q4gP4rtpftPCgUzJE7B/fTsfmjgyw
+	Ue9m5mUV5s18a7868yqxdWJ0/YBhN/htQ1SAd6nnhEai5x5kS0voRsTS5LVu3cDrGdJLgs7RsRYSH
+	igJXRAunLX8Clztxp89iVCCurkg5Jz/WKIlZwvYA2ohMqEaSjNOVfS3wrpzmfdKH3ruGkKPXMxC3t
+	uyyGpRHA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZiV-0000000ECJP-1hjO;
-	Thu, 10 Dec 2026 08:41:31 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbZk3-0000000ECfi-2fOX;
+	Thu, 10 Dec 2026 08:43:07 +0000
+Received: from out-179.mta1.migadu.com ([2001:41d0:203:375::b3] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZiT-0000000ECIL-1dc5
+	id 1xbZk0-0000000ECfO-22c6
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 08:41:29 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D20624049D
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 08:41:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B686C1F00A12
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 08:41:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892088;
-	bh=T/gBJicA1l4VPGDYngDBWyrbnfzNw+t03FEd16MPCv8=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=hEa1aET2iRgpIcMyEGWJULWnblJy7/9VkVrcbe8pbenFEZ5bMgOBpdDf597FQBuoH
-	 mBU5PBgfIT4CuSjh3VXYJ3oxE0BIIErSHLALbnYHJYnQ6fZSWn/GhXDUDjMmJnKABn
-	 0ps4ciMYPWSf4La6vdByv+1e5X5hbXbzHfsgX51ETFI1KydhBHyu59X468/7VQoDzd
-	 7jPiIut4urzJ/XJ2AXsYemzGOlYb3BR+LDrOQkEJDUCB0enkWeFGEAf40K6tQ1h1rd
-	 Hsf2EBtXTyDfV2yeViPW8BxtVZQQiMm2zjZC/+XMvGDuVY0XMRmlaxQG7g2rrI2n2H
-	 A8J0RWesg4c7g==
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3afdc36f3abso16021401fa.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 00:41:28 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG9Y7qlX3s1J9WXFZhiR+eFcWpilaJz/V6D1AK357hj5QpxhtKQDlDPrxYiIZj+k1TSRkvMr/5x5WW2T3GzNity@lists.infradead.org
-X-Gm-Message-State: AB4q+uErEMBDdOzSQye20d17oAO6pBvcBBvvk6wl7zrp4nwNyP1xKkFg
-	KW+l4odcB3yYi2m8W+xHucQsjPZVE+e9fG1ouyLQVIB9jvRj7q+wUwyqPxNa1TRP5Fb9QDlKvdZ
-	2mOW5vjpq2q0FVFRF+poB0hhP5owIwQY=
-X-Received: by 2002:a05:651c:a335:b0:3ae:7d51:5e5a with SMTP id
- 38308e7fff4ca-3b044a68a4fmr12668891fa.26.1796892087207; Thu, 10 Dec 2026
- 00:41:27 -0800 (PST)
+	Thu, 10 Dec 2026 08:43:05 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=3nmCa7RrZvNhNYKgwjfNkW346XNGccag4pkjHYjk1yw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796892182; v=1; x=1797496982;
+ b=xJsYFoEM+cSO/xOI23qVvSk9zVi6ymcsfYlcaW/fRtUh3R4A2ttQ0mgdZCMulaza5uBn+oSA
+ VSTRr3Lz74+p5nyXopHRif6qzjbKykn07XweVTKz16avRzzD+l63pQ1BShw2n+clwNX0WT/rGl2
+ 2sIxPtSdK69fWIi1ir0jRSyc=
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by mta12.migadu.com with ESMTPS id d031b0cff546c7fa;
+	Thu, 10 Dec 2026 08:43:01 +0000
+X-Mizu-Trace-ID: d031b0cff546c7fa
+X-Migadu-Flow: FLOW_OUT
+From: Atish Patra <atish.patra@linux.dev>
+Date: Thu, 10 Dec 2026 00:42:59 -0800
+Subject: [PATCH] KVM: arm64: Skip deferred TLB invalidation for empty
+ unmaps
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261208145335.2357050-1-wens@kernel.org> <20261208145335.2357050-3-wens@kernel.org>
-In-Reply-To: <20261208145335.2357050-3-wens@kernel.org>
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Thu, 10 Dec 2026 16:41:13 +0800
-X-Gmail-Original-Message-ID: <CAGb2v67tASari=OzbmHpYXKZX3nPFCEhmatVE4qvgSC80i8yew@mail.gmail.com>
-X-Gm-Features: Aa3M54pF5LnfspNoQYzdNYfkVAb2vsimwXsbnxnb3UFfjFEpXvp6UiV04ofigdA
-Message-ID: <CAGb2v67tASari=OzbmHpYXKZX3nPFCEhmatVE4qvgSC80i8yew@mail.gmail.com>
-Subject: Re: [PATCH net 2/2] net: stmmac: align BUF_SIZE_8KiB to 16 bytes
- within 13-bit descriptor field
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Arun Iyengar <aiyengar1990@gmail.com>, James Hilliard <james.hilliard1@gmail.com>, 
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-kvm-arm64-s2-empty-unmap-tlbi-v1-1-5bc8ec92fd4e@meta.com>
+X-B4-Tracking: v=1; b=H4sIABJmGmsC/x3MwQ6CMAwA0F8hPdukFFnQXzEc5izQ6OayAcEQ/
+ t2F47u8HbIklQz3aockq2b9hoL6UoGbbBgF9VUMTGxqphu+V482eXPFzCg+zj9cgrcR589T0XR
+ Mg3NE3LRQjphk0O38H/1x/AGHowIubwAAAA==
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, 
+ Raghavendra Rao Ananta <rananta@google.com>, 
+ Shaoqin Huang <shahuang@redhat.com>, Atish Patra <atish.patra@linux.dev>
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+ Atish Patra <atishp@meta.com>
+X-Mailer: b4 0.13.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_004304_710457_5AA6D9C3 
+X-CRM114-Status: GOOD (  16.61  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,74 +79,117 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: wens@kernel.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 8, 2026 at 10:53=E2=80=AFPM Chen-Yu Tsai <wens@kernel.org> wrot=
-e:
->
-> Commit 8137b6ef0ce4 ("net: stmmac: Fix RX packet size > 8191") changed
-> BUF_SIZE_8KiB from 8192 to 8188 so it fits in the 13-bit enhanced RX
-> descriptor RBS1/RBS2 field (ERDES1_BUFFER1_SIZE_MASK) and is a multiple
-> of 4 bytes.
->
-> However, DesignWare MAC DMA engines require RX buffer sizes to be a
-> multiple of the DMA bus width (4, 8, or 16 bytes for 32-, 64-, or
-> 128-bit buses) [1]. Because BUF_SIZE_8KiB is used as the RX buffer size
-> across DMA descriptors and registers, 8188 (0x1ffc) is only 4-byte
-> aligned and violates the alignment requirement on 64- and 128-bit buses
-> (where hardware ignores the lower bits).
->
-> Align BUF_SIZE_8KiB to 8176 (8192 - 16), matching the 16-byte alignment
-> of BUF_SIZE_16KiB (16368) and BUF_SIZE_2KiB (2032).
->
-> This patch and commit message were drafted with Antigravity (AI coding
-> assistant) under the author's direction and review, and compile-tested
-> with W=3D1 C=3D1 on arm and arm64 (not hardware-tested). I don't have
-> hardware that supports enhanced descriptors.
->
-> [1] STMicroelectronics STM32F4 Reference Manual (RM0090 Rev 22),
->     section 33.6.8 (RDES1 RBS1/RBS2);
->     Intel Arria 10 Hard Processor System Technical Reference Manual
->     (683711, 2023.07.23), section 18.5.3.2.2, Table 192
->
-> Fixes: 8137b6ef0ce4 ("net: stmmac: Fix RX packet size > 8191")
-> Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+From: Atish Patra <atishp@meta.com>
 
-I got my other boards back up and running, and this patch has been tested
-on
+Since commit 7657ea920c54 ("KVM: arm64: Use TLBI range-based instructions
+for unmap"), kvm_pgtable_stage2_unmap() on CPUs with FEAT_TLBIRANGE and
+stage-2 FWB defers the invalidation to one range TLBI after the walk.
+But it gets issued even if the walk did not find a valid PTE.
+Before that commit and CPUs without the above features doesn't issue
+a TLBI if PTE is not cleared.
 
-- Allwinner T527 (DWMAC4/5):
-  verified DMA_CH0_RX_CONTROL =3D 0x00083FE1 (RBSZ =3D 8176) at MTU 6000.
+This is costly in the usecase where guest memory was never touched and
+has no stage-2 mapping. As unmapping still pays a broadcast TLBI and DSB.
+For example, a VMM that discards ballooned pages hits this for every page
+the guest has not used.
 
-- Rockchip RK3566 / RK3568 (DWMAC4/5): verified RBSZ =3D 8176 at MTU 6000.
+Only issue the range TLBI if the walk found a valid PTE.
 
-> ---
->  drivers/net/ethernet/stmicro/stmmac/common.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/e=
-thernet/stmicro/stmmac/common.h
-> index 947eac0170aa..fe47760058d7 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
-> @@ -533,7 +533,7 @@ struct dma_features {
->
->  /* RX Buffer size must be multiple of 4/8/16 bytes */
->  #define BUF_SIZE_16KiB 16368
-> -#define BUF_SIZE_8KiB 8188
-> +#define BUF_SIZE_8KiB 8176
->  #define BUF_SIZE_4KiB 4096
->  #define BUF_SIZE_2KiB 2032
->
-> --
-> 2.53.0
->
+Here are some test results On NVIDIA Grace with this patch on
+top of 7.4-rc5+(kvmarm/next). The VMs are configured with a 6GB initial
+inflated virtio-balloon and init_on_alloc was set to zero.
+
+                 kvmarm/next   patched
+  wall time       494/517 ms    345 ms
+  VMM CPU time   1.26/1.28 s    0.76 s
+  range TLBIs          98304        68
+
+Fixes: 7657ea920c54 ("KVM: arm64: Use TLBI range-based instructions for unmap")
+Signed-off-by: Atish Patra <atishp@meta.com>
+---
+ arch/arm64/kvm/hyp/pgtable.c | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
+
+diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
+index 3ae165789ba85..45bb3247312c4 100644
+--- a/arch/arm64/kvm/hyp/pgtable.c
++++ b/arch/arm64/kvm/hyp/pgtable.c
+@@ -914,11 +914,17 @@ static bool stage2_unmap_defer_tlb_flush(struct kvm_pgtable *pgt)
+ 	return system_supports_tlb_range() && cpus_have_final_cap(ARM64_HAS_STAGE2_FWB);
+ }
+ 
++struct stage2_unmap_data {
++	struct kvm_pgtable	*pgt;
++	bool			flush_required;
++};
++
+ static void stage2_unmap_put_pte(const struct kvm_pgtable_visit_ctx *ctx,
+ 				struct kvm_s2_mmu *mmu,
+ 				struct kvm_pgtable_mm_ops *mm_ops)
+ {
+-	struct kvm_pgtable *pgt = ctx->arg;
++	struct stage2_unmap_data *data = ctx->arg;
++	struct kvm_pgtable *pgt = data->pgt;
+ 
+ 	/*
+ 	 * Clear the existing PTE, and perform break-before-make if it was
+@@ -931,7 +937,9 @@ static void stage2_unmap_put_pte(const struct kvm_pgtable_visit_ctx *ctx,
+ 		if (kvm_pte_table(ctx->old, ctx->level)) {
+ 			kvm_call_hyp(__kvm_tlb_flush_vmid_ipa, mmu, ctx->addr,
+ 				     TLBI_TTL_UNKNOWN);
+-		} else if (!stage2_unmap_defer_tlb_flush(pgt)) {
++		} else if (stage2_unmap_defer_tlb_flush(pgt)) {
++			data->flush_required = true;
++		} else {
+ 			kvm_call_hyp(__kvm_tlb_flush_vmid_ipa, mmu, ctx->addr,
+ 				     ctx->level);
+ 		}
+@@ -1178,7 +1186,8 @@ int kvm_pgtable_stage2_annotate(struct kvm_pgtable *pgt, u64 addr, u64 size,
+ static int stage2_unmap_walker(const struct kvm_pgtable_visit_ctx *ctx,
+ 			       enum kvm_pgtable_walk_flags visit)
+ {
+-	struct kvm_pgtable *pgt = ctx->arg;
++	struct stage2_unmap_data *data = ctx->arg;
++	struct kvm_pgtable *pgt = data->pgt;
+ 	struct kvm_s2_mmu *mmu = pgt->mmu;
+ 	struct kvm_pgtable_mm_ops *mm_ops = ctx->mm_ops;
+ 	kvm_pte_t *childp = NULL;
+@@ -1221,14 +1230,17 @@ static int stage2_unmap_walker(const struct kvm_pgtable_visit_ctx *ctx,
+ int kvm_pgtable_stage2_unmap(struct kvm_pgtable *pgt, u64 addr, u64 size)
+ {
+ 	int ret;
++	struct stage2_unmap_data data = {
++		.pgt = pgt,
++	};
+ 	struct kvm_pgtable_walker walker = {
+ 		.cb	= stage2_unmap_walker,
+-		.arg	= pgt,
++		.arg	= &data,
+ 		.flags	= KVM_PGTABLE_WALK_LEAF | KVM_PGTABLE_WALK_TABLE_POST,
+ 	};
+ 
+ 	ret = kvm_pgtable_walk(pgt, addr, size, &walker);
+-	if (stage2_unmap_defer_tlb_flush(pgt))
++	if (data.flush_required)
+ 		/* Perform the deferred TLB invalidations */
+ 		kvm_tlb_flush_vmid_range(pgt->mmu, addr, size);
+ 
+
+---
+base-commit: 2d3be14a288207e28386fccef2d5eae2dde8e082
+change-id: 20261209-kvm-arm64-s2-empty-unmap-tlbi-6820fcc00235
+
+Best regards,
+-- 
+Atish Patra <atishp@meta.com>
+
 
