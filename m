@@ -2,129 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE054606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 17:22:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C4F8606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 17:24:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kx6v/Jmc;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LWlxmNqi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gmEo8Z9a;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=DBDDPnPJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:References:In-Reply-To:MIME-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=XJb0OimIVTNUz8WkDm86EmrBVe1MNcchJMQq541KKHI=; b=kx6v/Jmc/0351Xfs/u1lar6KxF
-	8Rz2Z6Aky5DBWMQyA+rkGdcDvpQ4X0oUNWl8K6gY/tgjKl+4GoiKJkpev+UI8w87v+Kz0G05jo4Nd
-	Wdw1Hp/UfmJJNkb4mTlFet0qR7nWnIjSnbJzQiNjrWXr/Se/FAye0a7CImt/8CwFzogb9G9j/5ngh
-	4OyZ9lWUfdJ84Rj/xsAqSwGR9VtI7MyBifvj1CBgKYbuvbDmP4FD+T21bm7uCZOk1wdVW7w8Rp+x2
-	tRIHkO+tKMObya03ruy3XQuU0VdIHOE0lIX5Q7rp5D19eYcGE9FKUZ4GNwR6OgM6vmVL5nvxl6rC4
-	puFcQ9oQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=wKLFMfQLd6bJbwMppncaMm8FnpCr4CFAin6/7zPA1Bk=; b=gmEo8Z9as79IcS
+	1EDqZxmloLJwfrvz1xBgvjZmNt97pf0l7/aBfJ7SWTBymiUIIdAzCJoHUS8cs8GLK/FnidDMcJd0i
+	ZCcqoNCi4QLrKOMNfZSTxuBubAkE1j8r8G0abRDqESmXunTZN0qLG8R377crc5L6kUpg9LjyGqW/4
+	sZbJ3jM2ssomcEOhc0XI3pqhGtcyFxqpzpZRw79ljqrAMO2vloTBfBI5gxtvw2bn+izebNjY7hr81
+	D66cJKJoucorfyrNYXld7pHzQh1Jd1GhM7dr/4oB2221CoihELjB7ps6YGjvDUbiWQMovgVLUqM3k
+	ZAjj9Sb2zZGZIk7JFHpQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbhq7-0000000G7UU-0ADS;
-	Thu, 10 Dec 2026 17:21:55 +0000
-Received: from mail-yw1-x1129.google.com ([2607:f8b0:4864:20::1129])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbhq3-0000000G7Tj-3fOx
+	id 1xbhsP-0000000G7ji-0Esm;
+	Thu, 10 Dec 2026 17:24:17 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbhsM-0000000G7jH-34Eh
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 17:21:53 +0000
-Received: by mail-yw1-x1129.google.com with SMTP id 00721157ae682-8b595601695so23046307b3.3
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 09:21:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796923310; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EQkHMfU99CBY2JDls0iS44kPJo5gUjcUznhl0kXvXLoqUSciBtyBjFg8VTw/eej1Tr
-         LLOpxm/OMXBSCLl6XuAhg6/FbfBfxd75uO17qfXciWVEV5RjE1ZCl0zrzPC7hSmisRgZ
-         YVON0rSHCpqt0g+ZOKD1Mw67SGV24UjlyLYB2AhWrdszKjl5FP9WSPKWzmk8rUg7Yd2W
-         sWujhbwpScWIgBm67yfvwLvEDfKOFASZVrMjs0P4JdIKrwUeZE6ZYCpi3PpELCdUI3xS
-         rkC1p0q/3dzl7PmOIsNQZDqMi/gF3N85y+HsQzxzeiZM+YSqWyu1r8i/5cf+9ENKSEvs
-         YT/Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=XJb0OimIVTNUz8WkDm86EmrBVe1MNcchJMQq541KKHI=;
-        fh=QxGroZE/zaHHaegrYNN2kPzX18DKzsUSflJbIh1Y97I=;
-        b=ew9rjSrw6VJ6TJw4wC3F91QHyHAo00F+DxdcSVqQ40ORWcPSy/s1ixa1WWxujy7sov
-         AVk653O3KctESXEj6TaTdZFewbBCFBmL7sUmofjzrHFTlrJQDbc3+ZeGxhR0041oecMq
-         DDpyEXZ428ZX4oPKPruEdqs31ftFFeCyQEpfzmnOvrnLvoseZtB162Pi4HfoQoJfn3TW
-         LYtKRU+XpnEQgOv8Cw4J5aeBNksaLcSfSvfbd9WR3ob3X+4KnKvw/rsJOSiuFH+lJGxr
-         PihVbDN1FyuvlzkXfUJMrfnnqIp9KwakonOhrCXZCvmqyy/UjztAhuoCuJMc7ZHDs4j/
-         nrZg==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796923310; x=1797528110; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=XJb0OimIVTNUz8WkDm86EmrBVe1MNcchJMQq541KKHI=;
-        b=LWlxmNqiVUUPkaU8iwWu8QtOBtQHPG7QvF9AMQ0km/RzoQmDfSskjXED22v73IWTbR
-         /prvtdEtVxfU8PEgZD6/Ui+BSgZfX1omC9qkYnMjD/XPl5o+YZq1BBDoyYI+qaUK5Ap8
-         m4uZHHtBFB2pyatfBx5xEX+iApsBLwdp1o3FB2gEH+61NO6g25TiuLPT/2yKBa+cZZqv
-         6fyp9SKfJRfY8hUO92ODKjsW2pGOhzGRKKjmZGLJ8FLPut8NWZxwUYR1zzcfFUoP0ELX
-         E0HuGdnG7S6EO9iXvvsH4gV2H8NjMOxWwPaCYkjLYts/PVfjWApBBX1j/SzTTU5GfqBq
-         e/ug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796923310; x=1797528110;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=XJb0OimIVTNUz8WkDm86EmrBVe1MNcchJMQq541KKHI=;
-        b=ju5eB2jM3cbdjsuyNEStWmuFqZ9X9PNkbQje7Psaohx5shvnvTDnhdAiaHbo1DjpZR
-         o2CZ/WvHltI8Vg1Z76O1Ye6+L+FjakjPaEQYL8/jY3Wghg8JS0RWiVwcyLX/wDLovF62
-         nmEWvdUZevJeH2aT1NY7+G4p56DV4GITvTfYUqTmMLRqjejp3fDqHUPzuXAI85zgnx+b
-         /D5swvBldNzC7sx9PfK7EqX2ZvemOFdwMERXR6i97AIOPxEv48Bnx+QgA/D4rYHAcv/3
-         dT4c0UGDEjDaG5AtpuGmPh+0UQ6+JOKO1jeJIpEmDAmKSzBicMGQXTpCQYDFYCkHvQ24
-         RYkg==
-X-Forwarded-Encrypted: i=1; AL+hErFtylbWxbkOBeuC8H+0y03xSRIqenUrDHhBd1wDQ0s0UQ+Il71JU2SyYN/fZat6Wnr9lhziAML5s5SZIWAyGAnF@lists.infradead.org
-X-Gm-Message-State: APuU4Z8WoPk5s/Erz4lpnTHfNxYYc44zLFEEVrDY/Rur+r89sajhngU/
-	5hX/KS6gMlAd2afCk7VtD5+wDfTdRHn/DsKQpaDB393bEDFW/JFxBzdt/LCW2hdXoFRpPLK9KMf
-	gCgK4MjW1Sn+lF2Llt1GH+GAGoy9F4QU=
-X-Gm-Gg: AZFdTZcD9vgw5JAFysH0v/QBV7HWtWoewtjr5BSa9D/MQK3Uffw7dGboLyMHRzE+uUy
-	3qzne7da0QfDX/M904ApUxVQBXlYiMVUrxu1PqMBM5mLOjnl/Sj3r2iz65uAeoJwBzOIUevVpQj
-	Ol1olPA9UKL53l7sf+Sf47VXB+ZVwGgw09iOp9einIv7c2+z0GhspqWRH4A8ax42h/T4dMR3UPQ
-	wawxxPAs96qIwlquKwh/4WVz1U1NfWzytuOzYxGvJ73RUyDsTgGL2p+F4q/FldCd+CI+OZP1uI0
-	ap0ROrsDLqlbCWR3W6f6jzkv44VfmuQCXXD1wC6kFLWtSbmCmERKXNgKCkeND6YeuSHwFR9M7Z7
-	vD28y5keviawLdcM0iJE1IzmQhtAfPzNteuC8rFZFXdNtCirvyX1CExvBzxduMSlp7I3GWCgubS
-	VPg254H376LWncVGUVMcCM6Vpofmr6nM3vhqJEEjUrEgA7cJfietGzbQxO6wOv8u31nZQPaZahw
-	t8fP0NxhsElFyHaYS34
-X-Received: by 2002:a05:690e:408e:b0:67d:f3eb:9e80 with SMTP id
- 956f58d0204a3-680500bd5ecmr8544d50.61.1796923309986; Thu, 10 Dec 2026
- 09:21:49 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Thu, 10 Dec 2026 12:21:49 -0500
+	Thu, 10 Dec 2026 17:24:16 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D3229143D;
+	Thu, 10 Dec 2026 09:24:10 -0800 (PST)
+Received: from [10.57.54.4] (unknown [10.57.54.4])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 156913F7B4;
+	Thu, 10 Dec 2026 09:24:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796923453; bh=ukHI7g6reOhO939Yo1eFp3dJFCk1WYmSW8oZ5JQx2b8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=DBDDPnPJHY5rH7P7PYJEywWmPB1lq49fcvcl3BBwlYHgIxWtxzf0a0/xR1EPUo2VX
+	 HTgVc4o/B7+bwpjSlOHX6ypgp5LkGArc9plOm6Jd4r5N5KRQWciMp3rvY7klrIa6Qs
+	 DzTTIox1qpRtkwEyAa3mw1ub0m9OlJLqA4DDfTUo=
+Message-ID: <a875f435-ceed-47de-bfde-499e890e829f@arm.com>
+Date: Thu, 10 Dec 2026 17:24:09 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <7f59002383e686509974449e2f64e4f6703d9182.camel@pengutronix.de>
-References: <20261210-mt7620-dsa-rfc-draft-20261208-v2-0-18fc0c79bd05@gmail.com>
-	 <20261210-mt7620-dsa-rfc-draft-20261208-v2-8-18fc0c79bd05@gmail.com> <7f59002383e686509974449e2f64e4f6703d9182.camel@pengutronix.de>
-From: Gleb Pesin <dormancygrace@gmail.com>
-Date: Thu, 10 Dec 2026 12:21:49 -0500
-X-Gm-Features: Aa3M54p564DCKLrZH_Eo_63lA_-r97BToYsATmpvup8hYW_U9kOWqzDFL75CAm8
-Message-ID: <CAKb52URkmeAMx8+rxR8xoN+EM08Y53ZKAhoN_8p4hPDKQqJPXw@mail.gmail.com>
-Subject: Re: [PATCH RFC net-next v2 8/8] net: dsa: mt7530: add the MT7620
- integrated switch
-To: Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
-	Russell King <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, 
-	SkyLake Huang <SkyLake.Huang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Vladimir Oltean <olteanv@gmail.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	"Chester A. Unal" <chester.a.unal@arinc9.com>, Felix Fietkau <nbd@nbd.name>, 
-	Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	=?UTF-8?B?QXLEsW7DpyDDnE5BTA==?= <arinc.unal@arinc9.com>, 
-	Landen Chao <Landen.Chao@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
-	devicetree@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/3] iommu: sva: allow SVA without PASID
+To: Arnd Bergmann <arnd@arndb.de>, Sven Schnelle <svens@linux.ibm.com>,
+ Marc Zyngier <maz@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+ Sudeep Holla <sudeep.holla@kernel.org>, Ard Biesheuvel <ardb@kernel.org>,
+ linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Hendrik Brueckner <brueckner@linux.ibm.com>,
+ Ulrich Weigand <Ulrich.Weigand@de.ibm.com>, linux-s390@vger.kernel.org
+References: <20261210144240.351272-1-svens@linux.ibm.com>
+ <20261210144240.351272-2-svens@linux.ibm.com>
+ <ee186ca5-4523-40cd-ae9c-a3e414e7562e@arm.com>
+ <b4bbf75a-15d4-461f-a1f5-e78717d85b29@app.fastmail.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <b4bbf75a-15d4-461f-a1f5-e78717d85b29@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_092151_932333_F03C57C1 
-X-CRM114-Status: GOOD (  34.04  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261210_092414_858528_25A70F95 
+X-CRM114-Status: GOOD (  36.63  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -135,148 +79,107 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Philipp,
+On 2026-12-10 4:02 pm, Arnd Bergmann wrote:
+> On Thu, Dec 10, 2026, at 16:21, Robin Murphy wrote:
+>> On 2026-12-10 2:42 pm, Sven Schnelle wrote:
+>>> From: Arnd Bergmann <arnd@arndb.de>
+>>>
+>>> On devices that are tightly integrated with the CPU and use the regular
+>>> page tables for synchronous commands, the PASID is ignored and the
+>>> actual ASID is used in its place, on Arm CPUs this is in TTBR0_EL1.
+>>
+>> This is unhelpfully vague - how does a device "use" pagetables for
+>> "commands"? What is "the PASID"? From an Arm perspective, "devices that
+>> are tightly integrated with the CPU and use the regular page tables..."
+>> immediately brings to mind features like SPE, TRBE or especially the new
+>> CLA thing[1] - which it sounds like this kind of is but not - that don't
+>> have any obvious association with SVA or PASIDs at all.
+> 
+> The driver in patch 3 exposes an MMIO area that is accessed using
+> st64bv0 to pass command descriptors into a device. The device itself
+> is not connected to an SMMU and only accesses memory synchronously
+> while the CPU is executing the st64bv0 instruction, so it is able to
+> use the ttbr0 page tables and not need a PASID.
 
-> Is this a self-clearing reset? If not, calling assert + deassert would
-> be more appropriate.
+Right, but that sure sounds like one very specific thing, far from 
+"devices" in general ;)
 
-I checked EPHY_RST on a ZBT WE826-T2 (MT7620A rev 2 ECO 6) using
-uncached reads of SYSC RSTCTRL (offset 0x34, bit 24). It read 0 before
-assertion, 1 immediately afterwards and still 1 after 11.019 ms. It read
-0 after reset_control_deassert(). The delay was for the measurement
-only. The mtmips reset callback also clears the bit in software.
+>>> Create a new iommu_sva_bind_device_no_iommu() interface that lets device
+>>> drivers install an iommu_mm object in an mm for such devices.
+>>
+>> Why? The first paragraph has just gone to pains to explain that whatever
+>> this is neither needs nor can even use a PASID, so why on Earth do we
+>> now need to do all this hackery to set up fake SVA just to allocate a
+>> fake PASID to then not use?
+> 
+> The idea is that st64bv0 can only safely be enabled in a process that
+> has a valid PASID, because the same process can in theory use another
+> device over PCIe that does use the SMMU PASID feature.
 
-I've switched mt7620_setup() to reset_control_assert() followed by
-reset_control_deassert(), checking both return values. The EPHY reset
-handle is now local to mt7620_setup(), and the MMIO probe uses
-devm_reset_control_get_exclusive().
+But why? Sure SVA (currently) depends on PASIDs, and it is logical that 
+using ST64BV0 in conjunction with real SVA devices wants ACCDATA_EL1 to 
+hold the one true PASID for the process, but what exactly is "unsafe" 
+about using ST64BV0 in a process with _no_ SVA attachment, with 
+ACCDATA_EL1 just set to 0, or maybe the regular ASID or whatever?
 
-With those changes and no added delay, all five PHYs bound. WAN and
-LAN1 negotiated 100 Mb/s full duplex and passed traffic both ways.
+I will of course readily accept the argument that it would not be safe 
+to expose ST64BV - not 0 - (which it seems that this thing could 
+otherwise use) in the presence of other devices which _are_ expected to 
+consume a PASID from the first word, but that's not one that anyone 
+seems to have made here.
+
+> iommu_sva_bind_device()
+> ensures that all devices that successfully call it are able to share the
+> same PASID.
+> 
+> I'll update the patch description to clarify this.
+> 
+> My original version (not posted in public) did this differently
+> and would set "iommu_mm.pasid = IOMMU_NO_PASID" for devices without
+> an IOMMU. This would be fine for the IBM accelerator case, but ended
+> up being more complex to implement and artificially limits
+> processes to access either PASID-based devices or this device.
+> 
+>>> As before, multiple SVA devices can be used by the same process as long
+>>> as all of them are able to use the same PASID. When a device without
+>>> an IOMMU enables SVA, the process will still allocate a PASID that can
+>>> be used for any other devices accessed by the same process after a
+>>> successful call to iommu_sva_bind_device().
+>>
+>> The code appears to imply quite the opposite of that, since it
+>> apparently allocates the fake PASID from a range many orders of
+>> magnitude larger than the largest real PASID could be (in PCIe at
+>> least), and that's before we even consider that devices may not even
+>> support that much. Thus if anything it appears to have the maximum
+>> possible likelihood of _not_ being usable by "any other device".
+>>
+>> Yes I'm being pedantic, but things this non-obvious really warrant being
+>> explained properly.
+> 
+> The allocation should normally get a small number that would work
+> for any type of IOMMU (or none). Unless I intentionally pick
+> the IOMMU_NO_PASID case, any limit would be artificial, though
+> maybe limiting it to a 20 bit number would make sense since that
+> is the largest that any PCI device can do.
+
+Sure, but "should normally" is still a long way from an unequivocal 
+"can" - all it takes is for someone to tweak the IDA internals if it's 
+found that some other kind of allocation pattern works even better ;)
+
+I'll also point out that "SVA without PASID" is an actual use-case of 
+interest for IOMMUs (i.e. just attaching an SVA domain as the whole 
+device's regular iommu_domain), so in general we don't really want to 
+conflate that with a different "not-SVA without IOMMU" notion either.
 
 Thanks,
-Gleb
+Robin.
 
-On Thu, 10 Dec 2026 17:53:07 +0100, Philipp Zabel
-<p.zabel@pengutronix.de> wrote:
-> On Do, 2026-12-10 at 16:27 +0000, Gleb Pesin via B4 Relay wrote:
-> > From: Gleb Pesin <dormancygrace@gmail.com>
-> >
-> > MT7620 contains a memory mapped member of the MT7530 family with five
-> > 10/100 PHYs. It reuses the existing bridge, FDB, STP, flooding and
-> > mirroring operations and differs in the following points:
-> >
-> > - indirect PHY access and receive length registers at other offsets,
-> > - no in-band CPU tag: the mtk-oob tag protocol is used and the CPU
-> >   port carries plain 802.1Q tags,
-> > - a 16-entry VLAN table addressed through a VID mapping, with entry
-> >   zero reserved for VLAN-unaware bridging,
-> > - packed 16/32-bit MIB counters that are extended in software; the
-> >   gigabit CPU port is sampled every 20 ms and the user ports every
-> >   tenth tick,
-> > - a link interrupt handled by the switch and delivered to the PHYs as
-> >   a MAC interrupt; it is requested after the MDIO bus is registered
-> >   and masked before unwinding,
-> > - a shortest receive length mode of 1518 bytes whose VLAN allowance
-> >   does not cover S-tags, so room for two VLAN headers is reserved when
-> >   the mode is selected, without going beyond the 2 KB frame limit,
-> > - fixed MAC configuration that follows the embedded PHY status,
-> > - no EEE, no traffic control offload, no external port 5.
-> >
-> > The hooks that only MT7620 needs are added here: VID mapping, per-port
-> > link interrupt control, interrupt teardown, software counter storage,
-> > the VLAN receive allowance and a named reset. Errors from VLAN table
-> > commands are reported for tables with a VID mapping only; the existing
-> > switches behave as before.
-> >
-> > The register differences were checked against the MT7620 Programming
-> > Guide, section 2.20.
-> >
-> > Link: https://github.com/openwrt/openwrt/pull/24493
-> > Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
-> > ---
-> >  drivers/net/dsa/Kconfig       |   3 +-
-> >  drivers/net/dsa/mt7530-mmio.c |   5 +-
-> >  drivers/net/dsa/mt7530.c      | 557 ++++++++++++++++++++++++++++++++++++++++--
-> >  drivers/net/dsa/mt7530.h      |  41 ++++
-> >  4 files changed, 590 insertions(+), 16 deletions(-)
-> >
-> [...]
-> > diff --git a/drivers/net/dsa/mt7530-mmio.c b/drivers/net/dsa/mt7530-mmio.c
-> > index 5d467be2a32c..773867448dc1 100644
-> > --- a/drivers/net/dsa/mt7530-mmio.c
-> > +++ b/drivers/net/dsa/mt7530-mmio.c
-> > @@ -13,6 +13,8 @@ static const struct of_device_id mt7988_of_match[] = {
-> >  	{ .compatible = "airoha,an7583-switch", .data = &mt753x_table[ID_AN7583], },
-> >  	{ .compatible = "airoha,en7581-switch", .data = &mt753x_table[ID_EN7581], },
-> >  	{ .compatible = "econet,en7528-switch", .data = &mt753x_table[ID_EN7528], },
-> > +	{ .compatible = "mediatek,mt7620-switch",
-> > +	  .data = &mt753x_table[ID_MT7620] },
-> >  	{ .compatible = "mediatek,mt7988-switch", .data = &mt753x_table[ID_MT7988], },
-> >  	{ /* sentinel */ }
-> >  };
-> > @@ -44,7 +46,8 @@ mt7988_probe(struct platform_device *pdev)
-> >  	if (ret)
-> >  		return ret;
-> >
-> > -	priv->rstc = devm_reset_control_get(&pdev->dev, NULL);
-> > +	priv->rstc = devm_reset_control_get(&pdev->dev,
-> > +					    priv->info->reset_name);
->
-> Please switch to devm_reset_control_get_exclusive() while you're at it.
->
-> >  	if (IS_ERR(priv->rstc)) {
-> >  		dev_err(&pdev->dev, "Couldn't get our reset line\n");
-> >  		return PTR_ERR(priv->rstc);
-> > diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
-> > index 4fab10e89f0f..39830a9e0a47 100644
-> > --- a/drivers/net/dsa/mt7530.c
-> > +++ b/drivers/net/dsa/mt7530.c
-> [...]
-> > @@ -3296,6 +3652,118 @@ static const struct phylink_pcs_ops mt7530_pcs_ops = {
-> >  	.pcs_an_restart = mt7530_pcs_an_restart,
-> >  };
-> >
-> > +static int mt7620_setup(struct dsa_switch *ds)
-> > +{
-> > +	struct mt7530_priv *priv = ds->priv;
-> > +	int ret, port;
-> > +
-> > +	if (!dsa_is_cpu_port(ds, 6) || dsa_is_user_port(ds, 5))
-> > +		return -EINVAL;
-> > +
-> > +	priv->sysc = syscon_regmap_lookup_by_phandle(priv->dev->of_node,
-> > +						     "mediatek,sysc");
-> > +	if (IS_ERR(priv->sysc))
-> > +		return PTR_ERR(priv->sysc);
-> > +	priv->rst_ephy = devm_reset_control_get_exclusive(priv->dev, "ephy");
->
-> It looks like rst_ephy is not used anywhere outside mt7620_setup(), so
-> this could be a local variable.
->
-> > +	if (IS_ERR(priv->rst_ephy))
-> > +		return PTR_ERR(priv->rst_ephy);
-> > +	priv->irq = of_irq_get(priv->dev->of_node, 0);
-> > +	if (priv->irq <= 0)
-> > +		return priv->irq ?: -EINVAL;
-> > +
-> [...]
-> > +
-> > +	ret = reset_control_reset(priv->rst_ephy);
-> > +	if (ret)
-> > +		return ret;
->
-> Is this a self-clearing reset? If not, calling assert + deassert would
-> be more appropriate.
->
-> regards
-> Philipp
 
