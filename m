@@ -2,93 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6FD3606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 14:31:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5488D606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 14:32:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1o49kkk9;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=zTiwez/I;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OTjBXMrn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PBH2+r8d;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OgzRZ9mF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=iVZVV5i7/rzPLfeRrUEOJEGifhm5XtF8Rrx6Otht7NM=; b=1o49kkk9zzUHM2
-	CIGpMIShjx1xZ9X5Tv517uLi0rYon8urokzh3yLd+CUPmhcvexBqF0WHjVbTuwwsNfLnFDoDlYAEU
-	N2qV7v8vWcRzasrAjsdru1hP+SFzrwvCNExvLtGPkFZBrfd89SlqYcZOm01kH6JsBJRV67xxWCgRr
-	QfwUgtsMLknoHw1VY+EEYOGCB3uGI7jjBwPBPpp0c/Ku+pdwY32BxaiK6YbkDeUrv2zvPO/SvTsUz
-	pEb1uwdMpc5paLGZ4X4bsQCq5yeyLhYD+nkLQjfPkNX2fdW95HjsSSTPtKWysk9nz1KTIw2VlnRJx
-	Arna/hkX0RCT6+s1BzjA==;
+	List-Owner; bh=ijiV58pLm8g3lNLynPVQ0XOAObz5bGtbk8LAl+kV1VA=; b=PBH2+r8dQH/AGp
+	QTwFztHt1yNaQXu8WQ6bew60proHeBuZeKLiGVZZgQVaqNyHac7zpm0FY403+vnSWW22oRFIGSI/i
+	Z0LMKEqZiB1z215Rlp2pxECtpdZBL/WPCq8K+19xWhtu5WiizbPsufgkYhV8QXagPeisK2+U29QOy
+	v8H0X77z0InyUeaLgVcuRQu8OZ8A1LAwvIFQELZkYnFP+Mtw9pYxH46FvwOX31bwDXrnn2n7fkl1B
+	hM0rluagOcr/7ZRrTrXJlFYK3eWm5eNtaDYlM8HY7yZO6dZ1ly9wib9uOIWg5vPcEndDu9E7cf2vd
+	Za27eRv/h7Hv6NueATsg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfB6-0000000FX9Y-4904;
-	Thu, 10 Dec 2026 14:31:24 +0000
-Received: from galois.linutronix.de ([2a0a:51c0:0:12e:550::1])
+	id 1xbfCF-0000000FXNz-1ZFM;
+	Thu, 10 Dec 2026 14:32:35 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfAx-0000000FX7v-2lMQ
+	id 1xbfCE-0000000FXNS-0HZP
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 14:31:23 +0000
-From: Nam Cao <namcao@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796913073;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=iVZVV5i7/rzPLfeRrUEOJEGifhm5XtF8Rrx6Otht7NM=;
-	b=zTiwez/ILiLPKFg7XyoMp8IwQUH9Nf+XN8N8DYITJtEGlu5p5qqA4oV1Eq5O6moel7wx/H
-	i4yUuEOK1uoYh1rW2erK/Yn88wdem+oAZdmddAkYIee/Fd3y+ckKPhC3PkSM6QU8zkVFdP
-	sKEh9n1yTgMpi5SCOLA9JN/B2aPff9kVLY3alXdxmnqlTU/j+iAIijlRLYkySuEI7k0sp6
-	mJKhFX5Kixbq9+IL59JGgBORzAAo+gLzwlY71rE/MAaHKFFVcsZ07CWvQeucGbEvBkDaGF
-	uq18bxQxcRGWBEHEjYRo+UlDqQTbIykdBBDdm5Lr5ofnzPRzrIcazUYv8c5VcQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796913073;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=iVZVV5i7/rzPLfeRrUEOJEGifhm5XtF8Rrx6Otht7NM=;
-	b=OTjBXMrnSb4F8RVfhMuge5kVKGBYz+k0pCRtz8hIeMqxfKr6xjyR8EdaRy23b5T2FlpNSo
-	AEclq5tsU9ypjYAQ==
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Justinien Bouron <jbouron@amazon.com>,
-	Nam Cao <namcao@linutronix.de>,
-	Russell King <linux@armlinux.org.uk>,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v2 2/4] ARM: Pass unmasked fault address to handle_mm_fault()
-Date: Thu, 10 Dec 2026 15:31:00 +0100
-Message-ID: <4ce48b881d7730ba98140085dbd6cbae4b8ed5df.1796911662.git.namcao@linutronix.de>
-In-Reply-To: <cover.1796911662.git.namcao@linutronix.de>
-References: <cover.1796911662.git.namcao@linutronix.de>
+	Thu, 10 Dec 2026 14:32:34 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 4C5CB62A0E
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 14:32:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 048B41F00A10
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 14:32:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796913153;
+	bh=ijiV58pLm8g3lNLynPVQ0XOAObz5bGtbk8LAl+kV1VA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=OgzRZ9mF12dRwXeTsc5hFWdXyqoCmPwPsJdBFHTgb8gNpghOSDxZBU5EZDJ5BEPqS
+	 vxxXB80o4KX4VaARWhp/zSC9+06luZoHA/jq/7dUF+QUVAu4tlbNcXuNkzgJ+kx0AY
+	 RFllxVZ0XKySs0q5f3oRGMdYm2zPJaNFIMbtx8s8K6URlIDolyGsmyVDy3djaGjXyF
+	 X0krzA97wgZsmLhKDOCG1fLehNqszWnExZO0YGCNAL1Y0AK051S5uHsCRJu7xsfiXy
+	 1jIHjffHfwGyox32WWkKLO1LagPokGyuw6gYArXnhr5gcQl0O0NQ144Wa7L3rHJZlM
+	 Om22FqKbtLxhA==
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c39fd557d5so1690735e87.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 06:32:32 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEUKf1uESHmtm3vKMFBGcvh6dtK/QQrzFckGlfIgY+CWplNuhChd6+eUEGtmb0BxctB1DTX/mS5MSsiWGzxWryZ@lists.infradead.org
+X-Gm-Message-State: AB4q+uGeVrrw3T8xtVQY7zDQwkSdjmRGAnUgta+XF/59vKMOrewanTVZ
+	yzMkbCoiIEX3FX8oygRAIGmGyagRb6Uc9Z9n+Hyw8P6sx+apxlosjjVYBBRhBV5Vq+SlV3waJIB
+	hgXJJY4QdWYyDRVe2qaxzO1DFWSsZ2Mk=
+X-Received: by 2002:ac2:4e13:0:b0:5c3:6bf3:3a73 with SMTP id
+ 2adb3069b0e04-5c3b4c805femr1387858e87.55.1796913151810; Thu, 10 Dec 2026
+ 06:32:31 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+References: <20261206172052.3906812-1-irogers@google.com>
+In-Reply-To: <20261206172052.3906812-1-irogers@google.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 15:32:17 +0100
+X-Gmail-Original-Message-ID: <CAD++jLn9gwz5yfj64LGgiRwVJYsw3AtSEGGN=PtOK2azqSXXmA@mail.gmail.com>
+X-Gm-Features: Aa3M54ojDJHZJKJocyqnPa3pPKBj-INsZPEJwEdZ7bnItG247xM3O1SUI6ZXGQI
+Message-ID: <CAD++jLn9gwz5yfj64LGgiRwVJYsw3AtSEGGN=PtOK2azqSXXmA@mail.gmail.com>
+Subject: Re: [PATCH 0/3] pinctrl: Set missing .owner = THIS_MODULE in modular pinctrl_desc
+To: Ian Rogers <irogers@google.com>
+Cc: =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
+	Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Neal Gompa <neal@gompa.dev>, 
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_063115_872601_8F6B0FBC 
-X-CRM114-Status: GOOD (  13.65  )
-X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -99,48 +80,35 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-It is not necessary to pass the masked address to handle_mm_fault(). None
-of the other architectures do that.
+On Sun, Dec 6, 2026 at 6:20=E2=80=AFPM Ian Rogers <irogers@google.com> wrot=
+e:
 
-More importantly, this causes imprecise addresses to be passed to
-mm_account_fault(), causing PERF_COUNT_SW_PAGE_FAULTS_[MAJ|MIN] to report
-the wrong addresses.
+> Ian Rogers (3):
+>   pinctrl: apple: Set pinctrl_desc.owner =3D THIS_MODULE
+>   pinctrl: max77620: Set .owner =3D THIS_MODULE in max77620_pinctrl_desc
+>   pinctrl: bcm4908: Set .owner =3D THIS_MODULE in bcm4908_pinctrl_desc
 
-Pass the unmasked address to handle_mm_fault().
+I applied all three patches.
 
-Signed-off-by: Nam Cao <namcao@linutronix.de>
----
-Cc: Russell King <linux@armlinux.org.uk>
-Cc: linux-arm-kernel@lists.infradead.org
----
-v2: new patch
----
- arch/arm/mm/fault.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+> prerequisite-patch-id: 966f215f53d656dcba12a732318ffa81f727cb40
+> prerequisite-patch-id: 4ee682f4a68b627e44d1974ad553f2575020cb9d
+> prerequisite-patch-id: 26f9350dcd783c8ffcac88f7e3e2f1d028a199a5
+> prerequisite-patch-id: 982ad0108955f86a3cdc1e2cfe8e15dd9574f8b1
+> prerequisite-patch-id: 78896b3cca0ee57ee1f3b5e933db6f5418ab9733
+> prerequisite-patch-id: b9293b0b5bca13bafa0bf5eda354a710215d8ebf
+> prerequisite-patch-id: dad780e4bdec405329435dd8fbadf4b4b7ba5891
 
-diff --git a/arch/arm/mm/fault.c b/arch/arm/mm/fault.c
-index 19575a1afa31..e5ded01033d5 100644
---- a/arch/arm/mm/fault.c
-+++ b/arch/arm/mm/fault.c
-@@ -446,7 +446,7 @@ do_page_fault(unsigned long addr, unsigned int fsr, str=
-uct pt_regs *regs)
- 		goto bad_area;
- 	}
-=20
--	fault =3D handle_mm_fault(vma, addr & PAGE_MASK, flags, regs);
-+	fault =3D handle_mm_fault(vma, addr, flags, regs);
-=20
- 	/* If we need to retry but a fatal signal is pending, handle the
- 	 * signal first. We do not need to release the mmap_lock because
---=20
-2.47.3
+I'm not a computer so I don't know what to do with this. Let's see if
+it survives in linux-next.
 
+Yours,
+Linus Walleij
 
