@@ -2,58 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA79606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 06:38:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E75606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 06:38:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pWqzzXGM;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=jELXTqKT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o4gM9/OG;
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=VCa9+I50
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:Content-Type:
 	Content-Transfer-Encoding:MIME-Version:In-Reply-To:Message-Id:Date:Subject:Cc
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+BnmC8sPH3LJntyt0JoOqX7ZvTiULkcUh8/oQqouDes=; b=pWqzzXGMpfhQCY
-	Nf9Ciaaj7RqIYZWSAR9edBjQXDLGUaVwxzcnIXh2atPj3pWurpAq9lXD0xI3uhwco8jNpSjMrwKQB
-	F/3ldMp/BSki8afFRA7GoKkIM4vAOB1NTuvGvtvEbOxiEmbD3o0R4ItBXrmcJEJZwk/44Ts57PHFU
-	n2lU5TU+ZVwge6HE3IyOpBLc/dCxQZ0/lpzQo5/k71SmNnrkuYDp4yK7Xy4MV0WUmHQgNnOdbEWQQ
-	w34EAzL1AVcKFpxELxDT3NCVEYEpNN5aEjJzowOF+Zx7WfDP5nbhLI3+WUie/eepz5rfJMyTG1Aod
-	y4CNfxedMZyQZIk1ZFWQ==;
+	List-Owner; bh=1+3+UYB1UHFbj0x+qrVYlll76bJLBMuBtHmTevnSHUY=; b=o4gM9/OGARQqpq
+	Fwxo/BXzQBZ3VdOU3A6QKltB8cjjXsUnqkxGVOkpSZ8Cb01m6ZQgZuT8cQxnbb8Om3uIfMTyY6w/F
+	9Yf6owjVnz+u+/coxkKyQCOCNgrv76TkLEh0BfLcduL2pfbi5Lct/uPdjd8BwnpUt1x9v9dkeiorH
+	8SKp+kp5UKt11j+MxsQTDj+aO6Ehhit8k+slX/99zogy8xT4KN6rBwS41/Gk0OCZ39OUngLzxHozu
+	STuALcpHtAfK7EW2antEBGqhFJubTPrubWD0qBNV0QmqkofKbyJYrZGytpL+BFJlQ2r5BHtPlCL6m
+	XJdKZ5YgssYRb3PiTJFg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbXnB-0000000Dzb5-0Twy;
-	Thu, 10 Dec 2026 06:38:13 +0000
-Received: from mailout2.samsung.com ([203.254.224.25])
+	id 1xbXnJ-0000000Dzde-1Kw0;
+	Thu, 10 Dec 2026 06:38:21 +0000
+Received: from mailout1.samsung.com ([203.254.224.24])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbXn7-0000000Dza3-1G5p
+	id 1xbXn7-0000000Dza5-1nY1
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 06:38:11 +0000
-Received: from epcas5p1.samsung.com (unknown [182.195.41.39])
-	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261210063806epoutp024df39af19ffd27f847f69a743e8a82c6~v0RoTWrRo2609926099epoutp02L
+	Thu, 10 Dec 2026 06:38:12 +0000
+Received: from epcas5p2.samsung.com (unknown [182.195.41.40])
+	by mailout1.samsung.com (KnoxPortal) with ESMTP id 20261210063806epoutp01b099953fce3b7d55864b69095b1c2c99~v0RogsSxK0701407014epoutp01G
 	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 06:38:06 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261210063806epoutp024df39af19ffd27f847f69a743e8a82c6~v0RoTWrRo2609926099epoutp02L
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com 20261210063806epoutp01b099953fce3b7d55864b69095b1c2c99~v0RogsSxK0701407014epoutp01G
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
 	s=mail20170921; t=1796884686;
-	bh=+BnmC8sPH3LJntyt0JoOqX7ZvTiULkcUh8/oQqouDes=;
+	bh=1+3+UYB1UHFbj0x+qrVYlll76bJLBMuBtHmTevnSHUY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=jELXTqKTKgms861SoIwPoWFK4C1E/dkpFS9QJbhfx28NcwgPnl+YB5PkBPLsbpal5
-	 HlVs+J+D+wTmWz202R/sj5ykSwJ2Jrkh5pnglaWpoUQ8K5wZkIMxJ9WGgbDndhT6+W
-	 pS15tECCvs5A4pt6YxIHH2q2wjd7EoMXcRsx0Ffo=
-Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
-	epcas5p2.samsung.com (KnoxPortal) with ESMTPS id
-	20261210063805epcas5p2f02ae15897a3151d5ce5efbda43c3f37~v0RnZHrGW2655326553epcas5p26;
+	b=VCa9+I50YxnlqwFADBp0959RLtHaGQ0nEJ6kdqQcdGn8YJ8g1PftRPiw6tI83MseK
+	 tWeE46aet8cwUonua5K2zRPw+LKShRj4FOnVgiXr6sE45PEiT42fkUm/RsYzcz5yrD
+	 dzSrTO554UJGIQaBVlenPVBEEDkSYM7k/n7ppE2I=
+Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
+	epcas5p3.samsung.com (KnoxPortal) with ESMTPS id
+	20261210063805epcas5p306e55af710e861305b0104f0c8326621~v0Rny4_-a1037410374epcas5p32;
 	Thu, 10 Dec 2026 06:38:05 +0000 (GMT)
 Received: from epcpadp2new (unknown [182.195.40.142]) by
-	epsnrtp03.localdomain (Postfix) with ESMTP id 4jlNLj1pcxz3hhTB; Thu, 10 Dec
+	epsnrtp02.localdomain (Postfix) with ESMTP id 4jlNLj4tKrz2SSKd; Thu, 10 Dec
 	2026 06:38:05 +0000 (GMT)
 Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261210063257epcas5p233e0667ed8eecb493ad5f85e63a895d4~v0NIg29Wt0699806998epcas5p2j;
-	Thu, 10 Dec 2026 06:32:57 +0000 (GMT)
+	epcas5p3.samsung.com (KnoxPortal) with ESMTPA id
+	20261210063251epcas5p30a3a7fa78acb62463afecd8554deb327~v0NDTQssD3170331703epcas5p3_;
+	Thu, 10 Dec 2026 06:32:51 +0000 (GMT)
 Received: from bose.samsungds.net (unknown [107.108.83.9]) by
 	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261210063254epsmtip13dd9d6b2ff43925281392d5c5a850cc6~v0NF8GtWO2265422654epsmtip1E;
-	Thu, 10 Dec 2026 06:32:54 +0000 (GMT)
+	20261210063248epsmtip1bb7d8a490981eeffd8b5e6f4867991f8~v0NAF0-IE2259522595epsmtip1F;
+	Thu, 10 Dec 2026 06:32:48 +0000 (GMT)
 From: Raghav Sharma <raghav.s@samsung.com>
 To: krzk@kernel.org, s.nawrocki@samsung.com, cw00.choi@samsung.com,
 	peter.griffin@linaro.org, alim.akhtar@samsung.com, sboyd@kernel.org,
@@ -64,28 +64,28 @@ Cc: linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org, is.gandhi@samsung.com, ts.amit@samsung.com,
 	pokala.reddy@samsung.com, Krzysztof Kozlowski
 	<krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH v5 04/14] dt-bindings: clock: exynos8855: add usb clock
+Subject: [PATCH v5 02/14] dt-bindings: clock: exynos8855: add peris clock
  definitions
-Date: Thu, 10 Dec 2026 12:20:13 +0530
-Message-Id: <295221641.101796884685248.JavaMail.epsvc@epcpadp2new>
+Date: Thu, 10 Dec 2026 12:20:11 +0530
+Message-Id: <111156771.141796884685669.JavaMail.epsvc@epcpadp2new>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210065023.3056582-1-raghav.s@samsung.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261210063257epcas5p233e0667ed8eecb493ad5f85e63a895d4
+X-CMS-MailID: 20261210063251epcas5p30a3a7fa78acb62463afecd8554deb327
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
 X-Sendblock-Type: REQ_APPROVE
 CMS-TYPE: 105P
 X-CPGSPASS: Y
 X-Hop-Count: 3
-X-CMS-RootMailID: 20261210063257epcas5p233e0667ed8eecb493ad5f85e63a895d4
+X-CMS-RootMailID: 20261210063251epcas5p30a3a7fa78acb62463afecd8554deb327
 References: <20261210065023.3056582-1-raghav.s@samsung.com>
-	<CGME20261210063257epcas5p233e0667ed8eecb493ad5f85e63a895d4@epcas5p2.samsung.com>
+	<CGME20261210063251epcas5p30a3a7fa78acb62463afecd8554deb327@epcas5p3.samsung.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_223809_681467_720A8AAF 
-X-CRM114-Status: GOOD (  10.91  )
+X-CRM114-CacheID: sfid-20261209_223809_797503_E731513B 
+X-CRM114-Status: GOOD (  13.57  )
 X-Spam-Score: -5.2 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -105,85 +105,81 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add device tree clock binding definitions for CMU_USB
+Add device tree clock binding definitions for CMU_PERIS
 
 Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Alim Akhtar <alim.akhtar@samsung.com>
 Signed-off-by: Raghav Sharma <raghav.s@samsung.com>
 ---
- .../clock/samsung,exynos8855-clock.yaml       | 21 ++++++++++++++++++
- .../dt-bindings/clock/samsung,exynos8855.h    | 22 +++++++++++++++++++
- 2 files changed, 43 insertions(+)
+ .../clock/samsung,exynos8855-clock.yaml       | 21 +++++++++++++++++++
+ .../dt-bindings/clock/samsung,exynos8855.h    | 18 ++++++++++++++++
+ 2 files changed, 39 insertions(+)
 
 diff --git a/Documentation/devicetree/bindings/clock/samsung,exynos8855-clock.yaml b/Documentation/devicetree/bindings/clock/samsung,exynos8855-clock.yaml
-index 3e7f1b8224d6..b5bc1dcc77f2 100644
+index 9fa1dcbdb85e..23b31ddcf1e2 100644
 --- a/Documentation/devicetree/bindings/clock/samsung,exynos8855-clock.yaml
 +++ b/Documentation/devicetree/bindings/clock/samsung,exynos8855-clock.yaml
-@@ -32,6 +32,7 @@ properties:
+@@ -29,6 +29,7 @@ properties:
+   compatible:
+     enum:
        - samsung,exynos8855-cmu-peric
-       - samsung,exynos8855-cmu-peris
++      - samsung,exynos8855-cmu-peris
        - samsung,exynos8855-cmu-top
-+      - samsung,exynos8855-cmu-usb
  
    clocks:
-     minItems: 1
-@@ -143,6 +144,26 @@ allOf:
-       required:
-         - samsung,sysreg
+@@ -73,6 +74,26 @@ allOf:
+             - const: mmc_card
+             - const: ip
  
 +  - if:
 +      properties:
 +        compatible:
 +          contains:
-+            const: samsung,exynos8855-cmu-usb
++            const: samsung,exynos8855-cmu-peris
 +
 +    then:
 +      properties:
 +        clocks:
 +          items:
 +            - description: External reference clock (76.8 MHz)
-+            - description: CMU_USB NOC clock (from CMU_TOP)
-+            - description: CMU_USB USB20DRD clock (from CMU_TOP)
++            - description: CMU_PERIS GIC clock (from CMU_TOP)
++            - description: CMU_PERIS NOC clock (from CMU_TOP)
 +
 +        clock-names:
 +          items:
 +            - const: oscclk
++            - const: gic
 +            - const: bus
-+            - const: usb20drd
 +
- required:
-   - compatible
-   - reg
+   - if:
+       properties:
+         compatible:
 diff --git a/include/dt-bindings/clock/samsung,exynos8855.h b/include/dt-bindings/clock/samsung,exynos8855.h
-index 719b3e9a7965..baa6ecfdd11e 100644
+index caafe94baccf..caaa9676a81b 100644
 --- a/include/dt-bindings/clock/samsung,exynos8855.h
 +++ b/include/dt-bindings/clock/samsung,exynos8855.h
-@@ -352,4 +352,26 @@
- #define CLK_GOUT_HSI_UFS_EMBD_I_FMP_CLK     15
- #define CLK_GOUT_HSI_UFS_EMBD_UNIPRO_HSI    16
+@@ -316,4 +316,22 @@
+ #define CLK_GOUT_PERIC_USI04_I2C_IPCLK 73
+ #define CLK_GOUT_PERIC_USI05_I2C_IPCLK 74
  
-+/* CMU_USB */
-+#define CLK_MOUT_USB_NOC_USER              1
-+#define CLK_MOUT_USB_USB20DRD              2
-+#define CLK_MOUT_USB_USB20DRD_USER         3
-+#define CLK_DOUT_USB_NOC_DIV3              4
-+#define CLK_GOUT_USB_CMU_USB_PCLK          5
-+#define CLK_GOUT_USB_SYSREG_USB_PCLK       6
-+#define CLK_GOUT_USB_D_TZPC_USB_PCLK   7
-+#define CLK_GOUT_USB_PPMU_D_USB_ACLK   8
-+#define CLK_GOUT_USB_PPMU_D_USB_PCLK   9
-+#define CLK_GOUT_USB_S2MPU_S0_PMMU0_USB_CLK 10
-+#define CLK_GOUT_USB_S2MPU_S0_USB_CLK  11
-+#define CLK_GOUT_USB_S2PC_USB_PCLK     12
-+#define CLK_GOUT_USB_SPC_USB_PCLK      13
-+#define CLK_GOUT_USB_URAM_ACLK         14
-+#define CLK_GOUT_USB_USB20DRD_TOP_I_EUSB_CTRL_PCLK 15
-+#define CLK_GOUT_USB_USB20DRD_TOP_I_USBLINK_ACLK 16
-+#define CLK_GOUT_USB_USB20DRD_TOP_I_USBSUBCTL_APB_PCLK 17
-+#define CLK_GOUT_USB_AS_APB_EUSBPHY_USB_PCLKM 18
-+#define CLK_GOUT_USB_USB20DRD_TOP_I_EUSB_APB_CLK 19
-+#define CLK_GOUT_USB_USB20DRD_TOP_I_USB20DRD_REF_CLK_40 20
++/* CMU_PERIS */
++#define CLK_MOUT_PERIS_NOC_USER            1
++#define CLK_MOUT_PERIS_GIC                 2
++#define CLK_MOUT_PERIS_GIC_USER            3
++#define CLK_DOUT_PERIS_NOCP                4
++#define CLK_DOUT_PERIS_OTP                 5
++#define CLK_GOUT_PERIS_CMU_PERIS_PCLK      6
++#define CLK_GOUT_PERIS_SYSREG_PERIS_PCLK   7
++#define CLK_GOUT_PERIS_WDT0_PERIS_PCLK     8
++#define CLK_GOUT_PERIS_WDT1_PERIS_PCLK     9
++#define CLK_GOUT_PERIS_GIC_GICCLK         10
++#define CLK_GOUT_PERIS_D_TZPC_PERIS_PCLK  11
++#define CLK_GOUT_PERIS_OTP_CON_SUB_PCLK   12
++#define CLK_GOUT_PERIS_OTP_CON_TOP_PCLK   13
++#define CLK_GOUT_PERIS_PWM_I_PCLK_S0      14
++#define CLK_GOUT_PERIS_SPC_PERIS_PCLK     15
++#define CLK_GOUT_PERIS_TMU_PCLK           16
 +
  #endif /* _DT_BINDINGS_CLOCK_EXYNOS8855_H */
 -- 
