@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFB76606A33C
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 01:04:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A0A1606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 01:04:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZduqT9mo;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+IHQoSs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DT5CoAQz;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sns/DF7O
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,51 +14,53 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=iGnkto7ua/lzIuIOCxzHh5VdsZXcHaTSUQnfiYSQDr0=; b=ZduqT9mo07JNx1j1mx28KByg7z
-	3csgSkhvr2AljKRotO9rxWPlxvmBNrxWK88nrPgB3AJvYIA4CNtfKxj0+gHs/wAgNATtIQV9gDtlg
-	zUMh7yglSG0i+joYG1fi6ingyanu3Q1RjVXZV2Bn/scyr8F6fWKNU1Evvu92sRveuqt2fke8h8ZK1
-	kdV/5i8YR+PtcumqiEqYVAEwut6Rnz7FtpDDIvdXY7VCk5KKMLVviX728gVIUs7UsSSCimojuz0Bj
-	/cQHU83ypzW6STa9UzrBrswn8JyCs2eJeX3cR4sDJLayee2hepu4ItnLivnZ+VWrquLJq67y+Cb1t
-	04Ydtivw==;
+	bh=5MivPVNoRikgF/tLUnWHdXc3sT7+ZK8jGu6rOl20eyo=; b=DT5CoAQzZLzj6Pdp9eIbzTFv2v
+	/J6fEolNv/2ibcnLVG5SMXEdjs8PwnHgQhueXsIy00TrMij3L1CnLXN5NqZM/ZgF+V5YGNclZi785
+	/ONUV1YYlNFdpRlCiI7i8enl4t/4LsigYF3ItWehc+3r0k+LvjRCa49IXCeFdRuFdwDXVwznXwo/B
+	ILHWGiG9qoXqIU7NQdJYHhCtrMuZRAgw0k0KnHusQmmwr8PjmM8wk5/npCTAFnB8s4PvFYzAKzb4/
+	SjzeeaLfuVsYDZnDuWGxf9bYsEOmQYsgm9LUBA4hmd79Bt9nAk0HtDRM3o5y1BfysVDLamJTSpUN3
+	+6l9kMlg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbSaM-0000000Db3v-07St;
-	Thu, 10 Dec 2026 01:04:38 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbSaW-0000000Db6K-1GNH;
+	Thu, 10 Dec 2026 01:04:48 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbSaK-0000000Db3j-2AED
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 01:04:36 +0000
+	id 1xbSaO-0000000Db49-2TAM;
+	Thu, 10 Dec 2026 01:04:40 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E964C6191C;
-	Thu, 10 Dec 2026 01:04:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B46BC1F0092B;
-	Thu, 10 Dec 2026 01:04:34 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 494FA442BC;
+	Thu, 10 Dec 2026 01:04:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C16CD1F0092B;
+	Thu, 10 Dec 2026 01:04:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796864675;
-	bh=iGnkto7ua/lzIuIOCxzHh5VdsZXcHaTSUQnfiYSQDr0=;
+	s=k20260515; t=1796864680;
+	bh=5MivPVNoRikgF/tLUnWHdXc3sT7+ZK8jGu6rOl20eyo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=b+IHQoSsia9OafPSLV6y11CL2d6MP3iiWsVZm4n45DfqcHtdRHI0kbEBJqMbZW0tF
-	 AIfax82uE2zOhQNWENUiysSHZUWGBpg/nBanblKC0jBj/f6rcAM8SkuVubyffe8JbF
-	 UfLOXuAoMKjhpk1FXPfJln3fssM05Q39tKl422k8/bsKRpWUiLeFHgAg4/vYLo2vrx
-	 aeWA07B2SEDHrFQvCObIRLGXfVnBMvFirDrprJ9l24YvcJy7nDoNvvyl/9tQui8Mwz
-	 NRIChpvwwB3PTfxtXOkJip1/j6Iy5/gfWSHBtJT5BwaibMHi3rL8Gv1se88uzjvKqi
-	 R8KwvYag+WX8g==
-Subject: Re: [PATCH net-next 1/2] net: stmmac: implement ndo_set_rx_mode_async
- callback
+	b=Sns/DF7OVvANei86mcj0N+YEZLRruVH3ASvsXtLT+awAOh/AlZw+2x3bEQ4shKWRo
+	 C+q6rehPYVrGcUQ743TT3BG7Dc+CF+3ltRsQfRfoM34O2R5LWjsukEXkeQJlr+ygqp
+	 AmJiFDylJJbVlUWlUIwy8CQkkZngreqYiN++WJYMVhJjeU3luI34wE7McEu0ZAQCGg
+	 ySdl8yL2/eLXQ5LaYZBhwpd0Ie45HZGvs1TkzdqVzCOjaYvpcNBGROHVXhEDyxHbzV
+	 0A2jLSZ9l9HKlCZ64U0ePt4DbngtjqPz0ySDy8nkjP+Whcr5RhNUQ9hoyDqtNWJ2Wv
+	 FWScseHY3u7uw==
+Subject: Re: [PATCH net-next v11 1/5] net: phy: move irq_suspended and
+ irq_rerun out of the bitfield
 From: netdev-bot+sashiko@kernel.org
-To: lorenzo.bianconi@oss.qualcomm.com
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, wens@kernel.org,
- jernej.skrabec@gmail.com, samuel@sholland.org, rmk+kernel@armlinux.org.uk,
- jacob.e.keller@intel.com, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
-Date: Thu, 10 Dec 2026 01:04:34 +0000
-Message-ID: <179686467423.3148.4449783753922969804@kernel.org>
-In-Reply-To: <20261207-stmmac-rxc-clock-fix-p0-v1-1-9ae54485710b@oss.qualcomm.com>
-References: <20261207-stmmac-rxc-clock-fix-p0-v1-1-9ae54485710b@oss.qualcomm.com>
-X-sashiko-severity: Medium
+To: iav@iav.lv
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ tglx@kernel.org, linux-pm@vger.kernel.org, maxime.chevallier@bootlin.com,
+ lukas@wunner.de, rafael.j.wysocki@intel.com, wei.fang@nxp.com,
+ niklas.soderlund@ragnatech.se, paul@pbarker.dev,
+ florian.fainelli@broadcom.com, opendmb@gmail.com, Thangaraj.S@microchip.com,
+ shenwei.wang@nxp.com, Haoning.CHENG@cn.bosch.com, willemb@google.com,
+ netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Date: Thu, 10 Dec 2026 01:04:38 +0000
+Message-ID: <179686467832.3148.5914697008573848831@kernel.org>
+In-Reply-To: <20261207-b4-phylib-mac-pm-irq-v3-v11-1-599e85d37092@iav.lv>
+References: <20261207-b4-phylib-mac-pm-irq-v3-v11-1-599e85d37092@iav.lv>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -73,124 +75,89 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] Four stmmac ethtool self-tests now fail every time:
-  stmmac_test_hfilt, stmmac_test_pfilt, stmmac_test_mcfilt and…
-- [Low] The patch has a Fixes: 4218647d4556 tag, which marks it for
-  stable trees back to that commit.
+- [Low] The commit message does not fully describe the race this commit
+  fixes.
 
 --
 
-net: stmmac: implement ndo_set_rx_mode_async callback
+net: phy: move irq_suspended and irq_rerun out of the bitfield
 
-The driver moves from ndo_set_rx_mode() to ndo_set_rx_mode_async(). The
-new callback runs in process context under RTNL, so it can block PHY RXC
-clock-stop while the MAC filter registers are written. The mac set_filter
-ops now take the uc/mc address list snapshots supplied by the core.
+This commit turns irq_suspended and irq_rerun in struct phy_device from
+bitfields into separate bools. phy_interrupt() sets irq_rerun without
+phydev->lock, and a concurrent read-modify-write of the shared bitfield
+word can undo that store. The code change looks correct. The comment
+below is only about the commit message.
 
-> Fixes: 4218647d4556 ("net: stmmac: convert to phylink managed EEE support")
+> irq_suspended and irq_rerun share a word with link, autoneg_complete
+> and interrupts. phy_interrupt() sets irq_rerun without phydev->lock,
+> while other paths write the word under the lock or without it, so one
+> read-modify-write can undo another. A lost irq_rerun leaves the PHY
+> interrupt disabled after resume.
 
 [Severity: Low]
-Can this be backported to the trees the Fixes tag points at?
+Could this description name the writers that actually race with
+phy_interrupt()?
 
-The fix depends on the core ndo_set_rx_mode_async infrastructure:
-netif_rx_mode_run(), the address-list snapshot and reconcile code,
-netdev_work, and the netdev_hw_addr_list snapshots passed into
-set_filter. ndo_set_rx_mode_async is not in include/linux/netdevice.h at
-4218647d4556.
+In the base tree, struct phy_device has every adjacent bitfield from
+is_c45 through irq_rerun in one memory location. That includes
+suspended, suspended_by_mdio_bus and wol_enabled.
 
-There is no prerequisite note or stable annotation in the commit message.
-Stable trees could pick up a patch that won't build, and backporters get
-no hint that those trees need a different fix.
+link and autoneg_complete are unlikely to be written in this window.
+mdio_bus_phy_suspend() has already called phy_stop_machine() by then.
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index b3524d46863da..3a00e4a01394f 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+The stores that can overlap with phy_interrupt() are in the suspend path
+itself, after synchronize_irq() has returned and the line is still
+enabled:
 
-[ ... ]
-
-> @@ -7582,7 +7589,7 @@ static const struct net_device_ops stmmac_netdev_ops = {
->  	.ndo_change_mtu = stmmac_change_mtu,
->  	.ndo_fix_features = stmmac_fix_features,
->  	.ndo_set_features = stmmac_set_features,
-> -	.ndo_set_rx_mode = stmmac_set_rx_mode,
-> +	.ndo_set_rx_mode_async = stmmac_set_rx_mode_async,
-
-[Severity: Medium]
-Does this break the filter tests in stmmac_selftests.c?
-
-With the async op set, __dev_set_rx_mode() in net/core/dev_addr_lists.c
-no longer calls the driver inline. It only queues the update:
-
-	if (ops->ndo_set_rx_mode_async || ops->ndo_change_rx_flags ||
-	    netdev_need_ops_lock(dev)) {
-		netif_rx_mode_queue(dev);
-		return;
+drivers/net/phy/phy_device.c:mdio_bus_phy_suspend() {
+    ...
+	if (phy_interrupt_is_valid(phydev)) {
+		phydev->irq_suspended = 1;
+		synchronize_irq(phydev->irq);
 	}
+    ...
+	phydev->suspended_by_mdio_bus = 1;
 
-The queued work runs from netdev_work_proc(), which calls
-netdev_lock_ops_compat(dev). stmmac is not ops-locked, so that becomes
-rtnl_lock().
+	return phy_suspend(phydev);
+}
 
-For ETHTOOL_TEST, __dev_ethtool() sets need_rtnl because
-!netdev_need_ops_lock(dev) is true. It then holds RTNL for the whole of
-stmmac_selftest_run().
+phy_suspend() then writes phydev->wol_enabled and phydev->suspended with
+plain stores, and phydev->lock is not held for either of them.
 
-stmmac_test_hfilt() then does:
+The race also goes the other way. If the IRQ thread's stale store of
+the word lands after suspended_by_mdio_bus = 1, then
+mdio_bus_phy_resume() takes this path:
 
-	ret = dev_mc_add(priv->dev, gd_addr);
-	if (ret)
-		return ret;
+	if (!phydev->suspended_by_mdio_bus)
+		goto no_resume;
 
-	attr.dst = gd_addr;
+That skips phy_init_hw() and phy_resume(), so the PHY could stay powered
+down after system resume. This is a different outcome from the lost
+irq_rerun case the message describes.
 
-	/* Shall receive packet */
-	ret = __stmmac_test_loopback(priv, &attr);
+Whether the whole word or only a byte is rewritten depends on the
+compiler and architecture. arm64 often uses 32-bit container accesses
+for unsigned bitfields.
 
-The hash entry won't be in hardware until RTNL is released after the test
-run. Won't the "Shall receive packet" loopback time out with -ETIMEDOUT
-and set ETH_TEST_FL_FAILED?
-
-The same pattern appears in stmmac_test_pfilt() and stmmac_test_mcfilt()
-after dev_uc_add(), and in stmmac_test_ucfilt() after dev_mc_add().
-Promiscuous mode can't mask this, because stmmac_filter_check() returns
--EOPNOTSUPP when IFF_PROMISC is set.
-
-Before this patch, the legacy branch of __dev_set_rx_mode() called
-stmmac_set_rx_mode() inline, so the filter was programmed before
-dev_uc_add() or dev_mc_add() returned. The later patch in the series,
-"net: stmmac: keep RXC running while accessing VLAN registers", doesn't
-touch the selftests, so the regression is still there at the end of the
-series.
-
-Could the selftests sync the rx mode after dev_uc_add() and dev_mc_add(),
-or program the filter directly? netif_rx_mode_sync() does this, but it is
-currently declared only in net/core/dev.h.
-
->  	.ndo_tx_timeout = stmmac_tx_timeout,
->  	.ndo_eth_ioctl = stmmac_ioctl,
->  	.ndo_get_stats64 = stmmac_get_stats64,
-
-[ ... ]
+The patch closes both directions, since irq_suspended and irq_rerun no
+longer share a memory location with the other bits. Would it help
+stable backporters if the message named suspended_by_mdio_bus (and
+suspended/wol_enabled in phy_suspend()) as the concurrent writers, and
+mentioned that the PHY might not be resumed?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-stmmac-rxc-clock-fix-p0-v1-0-9ae54485710b%40oss.qualcomm.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-b4-phylib-mac-pm-irq-v3-v11-0-599e85d37092%40iav.lv
 
