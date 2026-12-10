@@ -2,111 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED83606A335
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 16:00:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBBF8606A680
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 16:00:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KemI5yVI;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nu6Cz5kc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HJBPNDd2;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JyqOyt1D
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=NqWznMOq3rYJWYMOZsmQWNKOwFqCanZA2vhNZ0TwV8M=; b=KemI5yVIagG6+xfThTTy6bhZ7i
-	77PpuSUYEszzL2Tubw8lUKfYsd67zl/eIULHQ4QdvHShtRdHgQJuxjCLQIKi5j3/83sRNE3Npz3ep
-	p6rQm4ashWLVrJNydja0F72QJM2EGtwij/kQ0i6MSAB/QPzI2oSH+HT1UDvsASmyuL/tlxz9rhjaI
-	xwW8Tsbu5m+b3u/IHUWzSIYs+h/FWS9vxdLOxU5PlJlz3/76VCSvm4N9Pb1nTiUb5J1zXbTclXfKb
-	f1q17m47ZXNZhekhtgfywnO+lN5zPNZTd/lEse6CwBVXGmGOfxbXazMwASQJVBnFyiyeLrhvUiH+d
-	P5JT8qBw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=P+GjEoE6zE39F+Y1MbFCGnvMk70bg571h5KPMw/Xmxc=; b=HJBPNDd2xs0Iw9
+	WMIOxg8S/y4ad6CQ2b+xaSKVB0vFbI0t4S5V07Y54NENnNSp8xnCpXSVI+9oHkHsOET46GyPIVbhN
+	BiOyHc+lt7GfLTFpbiKsmeLS9zJd2IZh1h5z2Vv7SYo0kV2Mmexb+7OnhCWRH8cekFSwng09G8bAt
+	c3KL0v41wfydD+K938Pc+uJ//1t64i4NygxCi42Xy2yXjukjQ5kiC4Qea97jM+jrNpQUrty6aw9Bh
+	mGod6n8bYX1M3QR1YZumDqhoHdDqN2nA2VAusUlpbQ16aooMsHUEIeXB3Jdk44MI17wjjwx8suXlM
+	Oi9XQ8J7/Ob1oAKgguUA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbgZ4-0000000Frkg-2Bux;
-	Thu, 10 Dec 2026 16:00:14 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbgZC-0000000Frze-0yFF;
+	Thu, 10 Dec 2026 16:00:22 +0000
+Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbgYy-0000000Frbd-1WUx;
-	Thu, 10 Dec 2026 16:00:08 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D3DA641163;
-	Thu, 10 Dec 2026 16:00:07 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796918407;
-	b=ycN/B4u+c1I8AMC2plI0bC2FUHpU2WGUwLGTXxueWo7mfwNP59KNneeUh4+HWbw7uo7i
-	 cvkTZVl/WArZUs2W2T8lwEX5gIGcFnmbV1ahhQyQRZa/fPHyyeI3cA7JgoS7sQUcI3frd
-	 J9BxK9FJL4S66ahbX++PopPjksZ0bb43g5CjWZR6pqUs36ZJyvT5BfUn0WYywR6L4mv14
-	 stRvMxZRDK6nxVMLu+lranp8UHeSYaUyQ2e+K6cGmmoXfl2mb+32asgE7ypifYu/BH7aR
-	 Z1fCKen7Rbpa/4VLqgPrhbRmmZeBlr4A2sZepVo1YX9TSaJTVQD1d6O1kMUAGNX0ELQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796918407;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NqWznMOq3rYJWYMOZsmQWNKOwFqCanZA2vhNZ0TwV8M=;
-	b=VlIdtBucjT/yzqmV5tgFKoNbJeGqJ77LEuWwuHk3LUweuurG7RIw7M2k8oAYFSrJLzgX
-	 oJD/ALvEg6VMbhmChuzgKitLc/dxG7zC6uKljfdejkX7kHeAr02LDOaeYnL6zt9CycbXl
-	 WpA1fwJIUyLB4gc9WOw7XdQV+KXIhUDbh1RFjz08F3FKDqF8Grjs6LAplprtKfPlG4fjO
-	 YpCNk8gpH1UOLg9po4d8+PK7daqk50CCeRDSqIS8if2yezMkJr+KgrtesjviefCXEcTLN
-	 qefX3S4cpIPRvBQUPZ1ubUx83Kj+3iiduy7txGq1hNDiLd27kdndUfx4/CZgt2raf1g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5073C1F00A14;
-	Thu, 10 Dec 2026 16:00:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796918407;
-	bh=NqWznMOq3rYJWYMOZsmQWNKOwFqCanZA2vhNZ0TwV8M=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Nu6Cz5kcA4GiM03diMXhJJpvZmL/fkGv80XtOq4gv0G9Xn0hmnz6YUO5QGitUYh9b
-	 0/nhLjI6UFwJxgUNGmEc+YYMUho9fL2Y/qU0TZfupXTo9HW4stZg3X2TDgWJVUttpG
-	 8I84snvnY1C7WURMzm0h9W2tZh5VHJnje3eA7IjkqCjctcAyFFwj6aZUDplyZLcLw8
-	 7V3G/6TG/6uPC6iJkVxloZAmYqbB4sOpGtdrrxqXM54bhQh9gqoNfalF4eo/RDX3YH
-	 5pFQY1PT2DzxUlWnagAMo+4z61wgEtrVySvfuNV84h7kVDvITZsZLPC59YWC3X80pq
-	 KfP6tVRETwgaw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CF6EB52172;
-	Thu, 10 Dec 2026 16:00:05 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 16:00:07 +0000
-Subject: [PATCH RFC net-next v3 3/3] net: ethernet: mtk_eth_soc: report
- MT7620 CPU GDM1 statistics
+	id 1xbgZ7-0000000Frow-2p4N
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 10 Dec 2026 16:00:19 +0000
+Received: by mail-wr1-x436.google.com with SMTP id ffacd0b85a97d-48e47347279so1441936f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 08:00:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796918416; x=1797523216; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=P+GjEoE6zE39F+Y1MbFCGnvMk70bg571h5KPMw/Xmxc=;
+        b=JyqOyt1DwtVShrY7PWeE65fVoWeQgp73kITg3ZuU5kZLwf5IdJl14uuKYSKfPa68Om
+         37oobflIgsPeAPtMmIzBFAA+IamzixSz9ButWSBjBvA+hgKLKl1gbR7fD7t5B03MmIiD
+         GZAP0mB52fImbIjAfByjkNowsKzq3nlS0soVV+Zp6+tukzk1j5tfo8eJd9vPGmJQIGXI
+         eRU1GJOvLyPgfKAB7Tb+7bADKqqQmrAqJPv/eINTYIRon8UTAVKhiqx2Nm5uJZcV1eN6
+         +4iumjoS2TpPSAl0htyBiP5gSVYJv1+/sCkn8iwhigMMBWlEoRSqyjBhFAN50JvSNLhy
+         T0Rg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796918416; x=1797523216;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=P+GjEoE6zE39F+Y1MbFCGnvMk70bg571h5KPMw/Xmxc=;
+        b=uqWDKKn2H5K8JYEKMtBlYwq3niMkTODKkEVzexT2a2yDWLjFqUBF4rBRraiQ2tOXtC
+         rAHe9sioKmj4YwFZG8PmW3roY5PSv2O6F8T+zioHEpf+M4aYNdu1tm3P5EF0hUfyN0Xg
+         jlUaYIzdr+basCAq2ubIx2z/RVs3iXOB5gbYCfD7LT7rc8XDyhNOICelHHi4JPpe3pKX
+         zKdMABCY9DwGrSZejM+JYS+78BtZ3Gq+G3XS15ffIYXAsVyWwAFAZLjNMbDMjGtk2eXj
+         0eR4YvD/2Tg/5uoAuWs1FeFylsFEgLxpQ/GX1sIjEQ1F4sk7Bcs7xfwdIV0fOUdWcL9N
+         4Xwg==
+X-Forwarded-Encrypted: i=1; AL+hErHKVSstKWyy4bmhjFmiPWZdyfsrTQ0oXrx52QQNJjt3CDFKkTxHbroiJPGE8Qvk2hw+kWD6v7fXuknVp+8die9L@lists.infradead.org
+X-Gm-Message-State: AB4q+uHMeJBM9+We/m8wZ+SQ810DA4SWCWTETGVHsLTSm0eHmcJeo/xs
+	XVO5exkTsgJzxfHxhKnma7vNyI/DQJRp5EQLYigK5cwM/JiHQVrLBDBZ
+X-Gm-Gg: AZFdTZfYpUGeW5JMTS6RnSJcETnWsPnUVDwCDDj+hO6EkWGswM4cjVO97ckoIgsqAAq
+	MSRWoYz9EttK6B6jO/IBhszu/duhLC4eZbP+mGBMhJphk+9mSuMc6VqNrgAjeoczRFjgjTsxSoC
+	CdXyhxBxjTl9uhVk8ILZnhKn8PLRWwHl9y8dSAGqTUnpKLxbXlRNrGbhb2MCacZOI8rzzMKOy5K
+	NUfH8PFV1c/RupipfzcOvJqmHgTxb0EY4q1dJwE6oxevDARdQZx32zK18ZENcxY9wTpITkl6CNv
+	gj1/2Ky/i+TrDzkdvp/AdKinGcabJ7WrnAxtYentWpM8V1xIJJ/eKGBtdkkZ6HYGHcPxber6WY8
+	hSdG9Hur6QolsTsQCyySqUQw8Gujdi2k0wqX5qCJOBZ7pkYn2Kj7GTKQjcHKHBhW/f7osJinFPJ
+	slCBqfPsvur5Wrp6wDrKZs+41tPK0ng+GswH0xYp+bAMwhVcrq7bNaMgkeUgUlu6l328Z5VZnks
+	+o6HAMCpcyGVhQu0DfPNXpCQNkHnAqpmdxv5ORWA9lOWPuZhcCkUmmaG/IJjX4Xh7iKoIoYUgPl
+	hz3jK8qTjPQ/Te0WEJ0n8EV73x6T8R90PxAr2hPdqapVYF5gHGSDObd61bIfpbsJq6awpc79wCN
+	zNppkGAR7POF85w==
+X-Received: by 2002:a05:6000:188e:b0:4a8:b60c:e129 with SMTP id ffacd0b85a97d-4e046db9a4cmr12905832f8f.11.1796918415021;
+        Thu, 10 Dec 2026 08:00:15 -0800 (PST)
+Received: from ernest.hoecke-nb (248.201.173.83.static.wline.lns.sme.cust.swisscom.ch. [83.173.201.248])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0295c5036sm13936067f8f.43.2026.12.10.08.00.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 08:00:14 -0800 (PST)
+From: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
+Date: Thu, 10 Dec 2026 17:00:02 +0100
+Subject: [PATCH v4 3/4] arm64: dts: imx8m{m,p}-verdin: Add shared OV5640
+ overlays
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-mt7620-ethernet-rfc-20261208-v3-3-f9325975190a@gmail.com>
-References: <20261210-mt7620-ethernet-rfc-20261208-v3-0-f9325975190a@gmail.com>
-In-Reply-To: <20261210-mt7620-ethernet-rfc-20261208-v3-0-f9325975190a@gmail.com>
-To: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Russell King <linux@armlinux.org.uk>
-Cc: devicetree@vger.kernel.org, Ho Jie Feng <hjf3108@gmail.com>, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796918404; l=9551;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=524BDz8qj27WFU7COYCzToO+4kKQUaXLopgt8SzrLhs=;
- b=KTioBVC5gduQQxE4dJDRkGjl/8jOvQgEHENcdTc4Y0Q5bp6pptGyDzBJQYHASwU/+msJZykCx
- MUolOB6ELBRDeVBycMmXJFNtDdn6q/Ff3S+LZ05mXXg77yvfULig4E5
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-verdin-imx8mp-hmp-camera-ready-v4-3-cdd99c8793e2@toradex.com>
+References: <20261210-verdin-imx8mp-hmp-camera-ready-v4-0-cdd99c8793e2@toradex.com>
+In-Reply-To: <20261210-verdin-imx8mp-hmp-camera-ready-v4-0-cdd99c8793e2@toradex.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>
+Cc: Kieran Bingham <kieran.bingham@ideasonboard.com>, 
+ Francesco Dolcini <francesco.dolcini@toradex.com>, 
+ Dave Stevenson <dave.stevenson@raspberrypi.com>, devicetree@vger.kernel.org, 
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, 
+ Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+X-Mailer: b4 0.16.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_080017_853595_CD1A2D31 
+X-CRM114-Status: GOOD (  14.26  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,268 +110,214 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: dormancygrace@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+From: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
 
-Read the CPU GDM1 clear-on-read counters while the conduit is up.
-Accumulate the 32-bit samples in the existing 64-bit hardware stats.
-Drain the counters after stopping PDMA and before a forced reset.
-Readers use the cached totals, including while the interface is down.
+The current and legacy Toradex OV5640 camera modules use the same connector
+on Verdin iMX8M Mini and Verdin iMX8M Plus. Keeping SoC and carrier GPIO
+references in the overlays would require a separate camera description for
+every combination.
 
-Report good frames and FCS errors through the ethtool MAC group. Add
-receive errors, collisions and aborts to the standard link statistics
-while keeping their software traffic and watchdog counts.
-Expose the IP/TCP/UDP checksum error count as a driver statistic.
+Use the connector nexus and stable CSI_1 media labels to describe the
+camera once. Keep separate variants only for the current 27 MHz and legacy
+24 MHz camera oscillators.
 
-The good-byte counter does not specify IEEE data-and-padding octets.
-The flow-control counter does not distinguish PAUSE from other control
-frames in the register description. Leave those counters unexported.
+Build both DTBOs for installation and compose each with the two Verdin
+Development Board DTBs to validate the module integrations.
 
-Link: https://w.electrodragon.com/w/images/5/51/MT7620_ProgrammingGuide_20121101.pdf
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+Link: https://developer.toradex.com/hardware/accessories/cameras/csi-camera-module-5mp-ov5640-arducam
+Link: https://developer.toradex.com/hardware/legacy-products/other/csi-camera-module-5mp-ov5640/
+Signed-off-by: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
 ---
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 112 ++++++++++++++++++++++++----
- drivers/net/ethernet/mediatek/mtk_eth_soc.h |   1 +
- 2 files changed, 97 insertions(+), 16 deletions(-)
+ arch/arm64/boot/dts/freescale/Makefile             | 10 +++
+ .../dts/freescale/imx8m-verdin-ov5640-24mhz.dtso   | 17 ++++++
+ .../boot/dts/freescale/imx8m-verdin-ov5640.dtsi    | 71 ++++++++++++++++++++++
+ .../boot/dts/freescale/imx8m-verdin-ov5640.dtso    | 18 ++++++
+ 4 files changed, 116 insertions(+)
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index 68892130b5b8..cc275c8a706a 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -1164,15 +1164,21 @@ void mtk_stats_update_mac(struct mtk_mac *mac)
- 	struct mtk_hw_stats *hw_stats = mac->hw_stats;
- 	struct mtk_eth *eth = mac->hw;
+diff --git a/arch/arm64/boot/dts/freescale/Makefile b/arch/arm64/boot/dts/freescale/Makefile
+index a86861e3d801..b643605b875f 100644
+--- a/arch/arm64/boot/dts/freescale/Makefile
++++ b/arch/arm64/boot/dts/freescale/Makefile
+@@ -127,6 +127,8 @@ dtb-$(CONFIG_ARCH_MXC) += imx8dxl-hummingboard-telematics.dtb
  
--	/* MT7620 uses a different MIB layout. The conduit keeps software
--	 * netdev counters.
--	 */
--	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
--		return;
--
- 	u64_stats_update_begin(&hw_stats->syncp);
+ dtb-$(CONFIG_ARCH_MXC) += imx8dxp-tqma8xdp-mba8xx.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8dxp-tqma8xdps-mb-smarc-2.dtb
++dtb-$(CONFIG_ARCH_MXC) += imx8m-verdin-ov5640-24mhz.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx8m-verdin-ov5640.dtbo
+ dtb-$(CONFIG_ARCH_MXC) += imx8mm-beacon-kit.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mm-cbase.dtb
  
--	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-+		u32 base = eth->soc->reg_map->gdm1_cnt;
+@@ -292,6 +294,8 @@ dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-dsi-to-hdmi.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch-10inch-v1.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch-10inch-v2.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-nau8822-btl.dtb
++dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-ov5640-24mhz.dtb
++dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-ov5640.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-tdx-panel-cap-touch-7inch-dsi.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-uart4-mcu.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev.dtb
+@@ -315,6 +319,8 @@ imx8mm-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch-10inch-v1-dtbs := imx8mm-
+ imx8mm-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch-10inch-v2-dtbs := imx8mm-verdin-wifi-dev.dtb \
+ 	imx8mm-verdin-dsi-to-lvds-tdx-panel-cap-touch-10inch-v2.dtbo
+ imx8mm-verdin-wifi-dev-nau8822-btl-dtbs := imx8mm-verdin-wifi-dev.dtb imx-tdx-nau8822-btl.dtbo
++imx8mm-verdin-wifi-dev-ov5640-24mhz-dtbs := imx8mm-verdin-wifi-dev.dtb imx8m-verdin-ov5640-24mhz.dtbo
++imx8mm-verdin-wifi-dev-ov5640-dtbs := imx8mm-verdin-wifi-dev.dtb imx8m-verdin-ov5640.dtbo
+ imx8mm-verdin-wifi-dev-tdx-panel-cap-touch-7inch-dsi-dtbs := imx8mm-verdin-wifi-dev.dtb \
+ 	imx8mm-verdin-tdx-panel-cap-touch-7inch-dsi.dtbo
+ imx8mm-verdin-wifi-dev-uart4-mcu-dtbs := imx8mm-verdin-wifi-dev.dtb imx-tdx-uart-mcu.dtbo
+@@ -815,6 +821,8 @@ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v1.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v2.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-nau8822-btl.dtb
++dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-ov5640-24mhz.dtb
++dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-ov5640.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-ivy.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-mallow-tdx-panel-cap-touch-10inch-lvds-v1.dtb
+@@ -837,6 +845,8 @@ imx8mp-verdin-wifi-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v2-dtbs := \
+ 	imx8mp-verdin-wifi-dev.dtb \
+ 	imx8mp-verdin-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v2.dtbo
+ imx8mp-verdin-wifi-dev-nau8822-btl-dtbs := imx8mp-verdin-wifi-dev.dtb imx-tdx-nau8822-btl.dtbo
++imx8mp-verdin-wifi-dev-ov5640-24mhz-dtbs := imx8mp-verdin-wifi-dev.dtb imx8m-verdin-ov5640-24mhz.dtbo
++imx8mp-verdin-wifi-dev-ov5640-dtbs := imx8mp-verdin-wifi-dev.dtb imx8m-verdin-ov5640.dtbo
+ imx8mp-verdin-wifi-mallow-tdx-panel-cap-touch-10inch-lvds-v1-dtbs := \
+ 	imx8mp-verdin-wifi-mallow.dtb \
+ 	imx8mp-verdin-tdx-panel-cap-touch-10inch-lvds-v1.dtbo
+diff --git a/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640-24mhz.dtso b/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640-24mhz.dtso
+new file mode 100644
+index 000000000000..91b71530074d
+--- /dev/null
++++ b/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640-24mhz.dtso
+@@ -0,0 +1,17 @@
++// SPDX-License-Identifier: GPL-2.0-only OR MIT
++/*
++ * Copyright (c) Toradex
++ *
++ * Toradex CSI Camera Module 5MP OV5640 with 24 MHz oscillator on Verdin CSI_1.
++ *
++ * https://developer.toradex.com/hardware/legacy-products/other/csi-camera-module-5mp-ov5640/
++ */
 +
-+		hw_stats->tx_packets += mtk_r32(eth, base + 0x04);
-+		hw_stats->tx_skip += mtk_r32(eth, base + 0x08);
-+		hw_stats->tx_collisions += mtk_r32(eth, base + 0x0c);
-+		hw_stats->rx_packets += mtk_r32(eth, base + 0x24);
-+		hw_stats->rx_overflow += mtk_r32(eth, base + 0x28);
-+		hw_stats->rx_fcs_errors += mtk_r32(eth, base + 0x2c);
-+		hw_stats->rx_short_errors += mtk_r32(eth, base + 0x30);
-+		hw_stats->rx_long_errors += mtk_r32(eth, base + 0x34);
-+		hw_stats->rx_checksum_errors += mtk_r32(eth, base + 0x38);
-+	} else if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
- 		hw_stats->tx_packets += mtk_r32(mac->hw, MT7628_SDM_TPCNT);
- 		hw_stats->tx_bytes += mtk_r32(mac->hw, MT7628_SDM_TBCNT);
- 		hw_stats->rx_packets += mtk_r32(mac->hw, MT7628_SDM_RPCNT);
-@@ -1247,6 +1253,24 @@ static void mtk_stats_update(struct mtk_eth *eth)
- 	}
- }
- 
-+static void mt7620_stats_read(struct mtk_eth *eth)
-+{
-+	struct mtk_mac *mac = eth->mac[0];
++/dts-v1/;
++/plugin/;
 +
-+	spin_lock_bh(&mac->hw_stats->stats_lock);
-+	mtk_stats_update_mac(mac);
-+	spin_unlock_bh(&mac->hw_stats->stats_lock);
-+}
++#include "imx8m-verdin-ov5640.dtsi"
 +
-+static void mt7620_stats_poll(struct work_struct *work)
-+{
-+	struct mtk_eth *eth = container_of(to_delayed_work(work), struct mtk_eth,
-+					   mt7620_stats_work);
++&clk_ov5640_osc {
++	clock-frequency = <24000000>;
++};
+diff --git a/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtsi b/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtsi
+new file mode 100644
+index 000000000000..1234245f96aa
+--- /dev/null
++++ b/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtsi
+@@ -0,0 +1,71 @@
++// SPDX-License-Identifier: GPL-2.0-only OR MIT
++/*
++ * Copyright (c) Toradex
++ *
++ * Common device tree include for Toradex OV5640 CSI camera on Verdin CSI_1.
++ */
 +
-+	mt7620_stats_read(eth);
-+	schedule_delayed_work(&eth->mt7620_stats_work, HZ);
-+}
++#include <dt-bindings/gpio/gpio.h>
 +
- static void mtk_get_stats64(struct net_device *dev,
- 			    struct rtnl_link_stats64 *storage)
- {
-@@ -1255,7 +1279,22 @@ static void mtk_get_stats64(struct net_device *dev,
- 	unsigned int start;
- 
- 	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620)) {
-+		u64 checksum_errors;
++&{/} {
++	clk_ov5640_osc: ov5640-xclk {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++	};
 +
- 		dev_get_tstats64(dev, storage);
-+		do {
-+			start = u64_stats_fetch_begin(&hw_stats->syncp);
-+			checksum_errors = hw_stats->rx_checksum_errors;
-+			storage->collisions = hw_stats->tx_collisions;
-+			storage->tx_aborted_errors = hw_stats->tx_skip;
-+			storage->rx_over_errors = hw_stats->rx_overflow;
-+			storage->rx_crc_errors = hw_stats->rx_fcs_errors;
-+			storage->rx_length_errors = hw_stats->rx_short_errors +
-+						    hw_stats->rx_long_errors;
-+		} while (u64_stats_fetch_retry(&hw_stats->syncp, start));
-+		storage->tx_errors += storage->tx_aborted_errors;
-+		storage->rx_errors += checksum_errors + storage->rx_over_errors +
-+				      storage->rx_crc_errors + storage->rx_length_errors;
- 		return;
- 	}
- 
-@@ -3809,8 +3848,12 @@ static int mtk_open(struct net_device *dev)
- 	phylink_start(mac->phylink);
- 	netif_tx_start_all_queues(dev);
- 
--	if (mtk_is_netsys_v2_or_greater(eth) ||
--	    MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-+		schedule_delayed_work(&eth->mt7620_stats_work, HZ);
-+		return 0;
-+	}
++	reg_ov5640: regulator-camera {
++		compatible = "regulator-fixed";
++		/* CAM_1_CON_PWRCTRL, pin 24 */
++		gpios = <&verdin_csi_1_connector 3 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++		regulator-name = "V_CSI";
++		startup-delay-us = <5000>;
++	};
++};
 +
-+	if (mtk_is_netsys_v2_or_greater(eth))
- 		return 0;
- 
- 	if (mtk_uses_dsa(dev) && !eth->prog) {
-@@ -3865,7 +3908,10 @@ static bool mtk_stop_dma(struct mtk_eth *eth, u32 glo_cfg)
- 		break;
- 	}
- 	if (i == 10 && MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
--		int err = mt7620_reset_fe(eth);
-+		int err;
++&verdin_csi_1_capture {
++	status = "okay";
++};
 +
-+		mt7620_stats_read(eth);
-+		err = mt7620_reset_fe(eth);
- 
- 		if (err) {
- 			dev_err(eth->dev, "failed to reset busy PDMA: %d\n", err);
-@@ -3898,6 +3944,9 @@ static int mtk_stop(struct net_device *dev)
- 	if (!refcount_dec_and_test(&eth->dma_refcnt))
- 		return 0;
- 
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+		cancel_delayed_work_sync(&eth->mt7620_stats_work);
++/* Verdin I2C_4_CSI */
++&verdin_i2c_4_csi {
++	#address-cells = <1>;
++	#size-cells = <0>;
 +
- 	for (i = 0; i < MTK_MAX_DEVS; i++)
- 		mtk_gdm_config(eth, i, MTK_GDMA_DROP_ALL);
- 
-@@ -3911,8 +3960,11 @@ static int mtk_stop(struct net_device *dev)
- 
- 	if (MTK_HAS_CAPS(eth->soc->caps, MTK_QDMA))
- 		mtk_stop_dma(eth, eth->soc->reg_map->qdma.glo_cfg);
--	if (mtk_stop_dma(eth, eth->soc->reg_map->pdma.glo_cfg))
-+	if (mtk_stop_dma(eth, eth->soc->reg_map->pdma.glo_cfg)) {
-+		if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+			mt7620_stats_read(eth);
- 		mtk_dma_free(eth);
-+	}
- 
- 	for (i = 0; i < ARRAY_SIZE(eth->ppe); i++)
- 		mtk_ppe_stop(eth->ppe[i]);
-@@ -4756,7 +4808,7 @@ static void mtk_get_drvinfo(struct net_device *dev,
- 	strscpy(info->driver, mac->hw->dev->driver->name, sizeof(info->driver));
- 	strscpy(info->bus_info, dev_name(mac->hw->dev), sizeof(info->bus_info));
- 	info->n_stats = MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620) ?
--			0 : ARRAY_SIZE(mtk_ethtool_stats);
-+			1 : ARRAY_SIZE(mtk_ethtool_stats);
- }
- 
- static u32 mtk_get_msglevel(struct net_device *dev)
-@@ -4791,8 +4843,11 @@ static void mtk_get_strings(struct net_device *dev, u32 stringset, u8 *data)
- 	struct mtk_mac *mac = netdev_priv(dev);
- 	int i;
- 
--	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
-+	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620)) {
-+		if (stringset == ETH_SS_STATS)
-+			ethtool_puts(&data, "rx_checksum_errors");
- 		return;
-+	}
- 
- 	switch (stringset) {
- 	case ETH_SS_STATS: {
-@@ -4812,7 +4867,7 @@ static int mtk_get_sset_count(struct net_device *dev, int sset)
- 	struct mtk_mac *mac = netdev_priv(dev);
- 
- 	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
--		return sset == ETH_SS_STATS ? 0 : -EOPNOTSUPP;
-+		return sset == ETH_SS_STATS ? 1 : -EOPNOTSUPP;
- 
- 	switch (sset) {
- 	case ETH_SS_STATS: {
-@@ -4852,9 +4907,13 @@ static void mtk_get_ethtool_stats(struct net_device *dev,
- 	unsigned int start;
- 	int i;
- 
--	/* MT7620 has no NETSYS MIB block; rtnetlink uses software counters. */
--	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
-+	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620)) {
-+		do {
-+			start = u64_stats_fetch_begin(&hwstats->syncp);
-+			data[0] = hwstats->rx_checksum_errors;
-+		} while (u64_stats_fetch_retry(&hwstats->syncp, start));
- 		return;
-+	}
- 
- 	if (unlikely(test_bit(MTK_RESETTING, &mac->hw->state)))
- 		return;
-@@ -4982,7 +5041,27 @@ static u16 mtk_select_queue(struct net_device *dev, struct sk_buff *skb,
- 	return queue;
- }
- 
-+static void mtk_get_eth_mac_stats(struct net_device *dev,
-+				  struct ethtool_eth_mac_stats *stats)
-+{
-+	struct mtk_mac *mac = netdev_priv(dev);
-+	struct mtk_hw_stats *hw = mac->hw_stats;
-+	unsigned int start;
++	status = "okay";
 +
-+	if (!MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620) ||
-+	    stats->src == ETHTOOL_MAC_STATS_SRC_PMAC)
-+		return;
++	camera@3c {
++		compatible = "ovti,ov5640";
++		reg = <0x3c>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&pinctrl_gpio5>, <&pinctrl_gpio6>;
++		clocks = <&clk_ov5640_osc>;
++		clock-names = "xclk";
++		AVDD-supply = <&reg_ov5640>;
++		DOVDD-supply = <&reg_ov5640>;
++		DVDD-supply = <&reg_ov5640>;
++		/* CAM_1_CON_PWRDWN, pin 22 */
++		powerdown-gpios = <&verdin_csi_1_connector 1 GPIO_ACTIVE_HIGH>;
++		/* CAM_1_CON_RST, pin 11 */
++		reset-gpios = <&verdin_csi_1_connector 0 GPIO_ACTIVE_LOW>;
 +
-+	do {
-+		start = u64_stats_fetch_begin(&hw->syncp);
-+		stats->FramesTransmittedOK = hw->tx_packets;
-+		stats->FramesReceivedOK = hw->rx_packets;
-+		stats->FrameCheckSequenceErrors = hw->rx_fcs_errors;
-+	} while (u64_stats_fetch_retry(&hw->syncp, start));
-+}
++		port {
++			ov5640_to_verdin_csi_1_rx: endpoint {
++				clock-lanes = <0>;
++				data-lanes = <1 2>;
++				remote-endpoint = <&verdin_csi_1_rx_in>;
++			};
++		};
++	};
++};
 +
- static const struct ethtool_ops mtk_ethtool_ops = {
-+	.get_eth_mac_stats	= mtk_get_eth_mac_stats,
- 	.get_link_ksettings	= mtk_get_link_ksettings,
- 	.set_link_ksettings	= mtk_set_link_ksettings,
- 	.get_drvinfo		= mtk_get_drvinfo,
-@@ -5374,6 +5453,7 @@ static int mtk_probe(struct platform_device *pdev)
- 	eth->rx_dim.mode = DIM_CQ_PERIOD_MODE_START_FROM_EQE;
- 	INIT_WORK(&eth->rx_dim.work, mtk_dim_rx);
- 	INIT_DELAYED_WORK(&eth->reset.monitor_work, mtk_hw_reset_monitor_work);
-+	INIT_DELAYED_WORK(&eth->mt7620_stats_work, mt7620_stats_poll);
- 
- 	eth->tx_dim.mode = DIM_CQ_PERIOD_MODE_START_FROM_EQE;
- 	INIT_WORK(&eth->tx_dim.work, mtk_dim_tx);
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.h b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-index ec1dfea10905..8b2c4b824c80 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-@@ -1328,6 +1328,7 @@ struct mtk_eth {
- 	struct clk			*clks[MTK_CLK_MAX];
- 	struct reset_control		*rst_fe;
- 	bool				fe_reset_pending;
-+	struct delayed_work		mt7620_stats_work;
- 
- 	struct mii_bus			*mii_bus;
- 	unsigned int			mdc_divider;
++&verdin_csi_1_rx {
++	status = "okay";
++};
++
++&verdin_csi_1_rx_port {
++	verdin_csi_1_rx_in: endpoint {
++		data-lanes = <1 2>;
++		remote-endpoint = <&ov5640_to_verdin_csi_1_rx>;
++	};
++};
+diff --git a/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtso b/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtso
+new file mode 100644
+index 000000000000..332811f53743
+--- /dev/null
++++ b/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtso
+@@ -0,0 +1,18 @@
++// SPDX-License-Identifier: GPL-2.0-only OR MIT
++/*
++ * Copyright (c) Toradex
++ *
++ * Toradex CSI Camera Set 5MP OV5640 on Verdin CSI_1.
++ *
++ * https://developer.toradex.com/hardware/accessories/cameras/csi-camera-module-5mp-ov5640-arducam
++ * https://www.toradex.com/accessories/csi-camera-ov5640
++ */
++
++/dts-v1/;
++/plugin/;
++
++#include "imx8m-verdin-ov5640.dtsi"
++
++&clk_ov5640_osc {
++	clock-frequency = <27000000>;
++};
 
 -- 
-2.53.0
-
+2.43.0
 
 
