@@ -2,57 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC90E606A698
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 20:11:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D598A606A6A8
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 20:11:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LNc/51+3;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K5+fEISQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a/qb7lY1;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HfGy4dBZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1VwQrS0IY0mAVck6HxVruRhEZY030O7Wci1zcAEAWgo=; b=LNc/51+3HsOSNW
-	wMhtV4m5LaeMr5R4Ft4D2yGNZTJ5ONfvLfwuLR/zAnqX8Dq8F543R78qgUSMGYo2InpQjctulVu80
-	62rcf7iGy0SV82FpKEvJv8HCHBh18YxC334BebuwOTYzacR6fQAAcGEFdkMOdOIVN8Ci6YniSyost
-	EWWXCiPeHf/CKLZHa4jfhQsyulMSURBdXap79mdXjzBUU0s0qD/0DDRiweFfmqz5JcUPchm82ZHI4
-	fDBAyk2MBvzR2qBU5PVfOYD22ib42oXXej1yeg/fvFZP0u26eZh+maTsrs/CQknDVCF3BIgalbCNM
-	bzbLekHvAfpHeKPgCjpw==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=BVfD52+nqmJj+IR3Zt59oCIpjZB+a9LzucYjGhOMTMw=; b=a/qb7lY1WxGFP3InfhRR26V2Ez
+	bXZYzJ8KJWo5hqdmJTgFc4OFvRaSd9R7ZpNnNaJjRUXJtKw1W25G4YnT/cDzmQWxAfAbAEN7sSA1I
+	D1TcvPb9+fns647b2FkPDotb/oirtnLKHMolfdGaxdCi6dGdj9ITEng3bg18HnOBRir3SfXgw74HO
+	aM5GAHvPSmVmjlJAyTrzC8FM76r4HG7V2nuJNj/wSTDA3AiK/kjCYK8qTnsNxATYxiuVz3XNJot47
+	X29nVKMoWizp5AHOnL9qdwI0wEnBQEUn79i2qA2jUUTObuPAU/j+IWW6sg7GhYmbafFYc5MEdHN7C
+	ANgbrGNQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbkUP-0000000GUPS-2XdA;
-	Thu, 10 Dec 2026 20:11:41 +0000
+	id 1xbkUT-0000000GUSL-39if;
+	Thu, 10 Dec 2026 20:11:45 +0000
 Received: from mgamail.intel.com ([192.198.163.13])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbkUM-0000000GUMv-3sKu
+	id 1xbkUM-0000000GUMi-3Y2j
 	for linux-arm-kernel@lists.infradead.org;
 	Thu, 10 Dec 2026 20:11:40 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796933499; x=1828469499;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=1VwQrS0IY0mAVck6HxVruRhEZY030O7Wci1zcAEAWgo=;
-  b=K5+fEISQnfYu/Yk0gE49LkuvmykfTxViqFmkum3vh+VL4IwrF+9QEBSg
-   YxUUJgQ8X2heSJKKY67EMfsyPFCAk8/8gcZusTr52OSmNvvp3LwOj8OML
-   vZX3cgbPtexlIotIpk8XZbxTPdcex6H2y7fSeimYxkH9vX6pJqwW/l4x9
-   1uQFVTcrmDFruIBXrk0YbwNhAxtOPfGQUd7K81UBJnlrq9hIDwvCz4usO
-   zTEGhx9YUbsnN4w9LVxS7LcF1PiaLlzIHtMEjhC5EAweLVo7Fzyro7vn5
-   BwDsYWVZY8lp0lpfEmm/mxodVIDzmTfMouWmiKqOAsodQPfOREbvxRgnJ
-   Q==;
-X-CSE-ConnectionGUID: 8ANfUeLPS/uXiLAFS3Aj4Q==
-X-CSE-MsgGUID: 7tpQleARSWy9x9n5uXUGvg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5929106"
+  t=1796933498; x=1828469498;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=BVfD52+nqmJj+IR3Zt59oCIpjZB+a9LzucYjGhOMTMw=;
+  b=HfGy4dBZC7r8NIemDdXJ3/kKlpTbymIYo4dpXaeQNB/8NQmfex92UUO7
+   TuBO95RriajjxjB0CBjjEwIiXwtYFkgipUdfixeS3++DAgjmz3F18apju
+   9Nsvbs+/t/xDfCudQNNbKluhALQidh8mHuUF8jeHCVwFDcYYehpCKroyT
+   KFbm4UBrTr97eqWq36eCRsRqC0a6HoKKzaqY3AguimAEYCuMH3P4ToZ4/
+   t/0SdYp3yAsTPTWMhI+1a6YeY7himhJKrnca/0r0nM8A1gASYRFEkHfkV
+   9Wsei4EQ0LleUOYlF5ooaI/ASLIYT+WSb73WJohHTkP5vW3N8domBZA1B
+   g==;
+X-CSE-ConnectionGUID: IGqznUO7RIOp1dr4a5fTgA==
+X-CSE-MsgGUID: bPjH0zm8SSmpExdvy1wCXw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5929096"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5929106"
+   d="scan'208";a="5929096"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
   by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 12:11:36 -0800
-X-CSE-ConnectionGUID: L+qxIx7iQKCfRprwY/gy2w==
-X-CSE-MsgGUID: hhBNeli9QqaeT9uBKMX1fA==
+X-CSE-ConnectionGUID: Z+R3/1zzTbWDg8Nyy55Exg==
+X-CSE-MsgGUID: 8Dt0PghCQ4+AbuDOxgYfkQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="17638077"
+   d="scan'208";a="17638074"
 Received: from rchatre-desk1.jf.intel.com ([10.165.154.99])
   by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 12:11:36 -0800
 From: Reinette Chatre <reinette.chatre@intel.com>
@@ -70,18 +71,16 @@ Cc: ruanjinjie@huawei.com,
 	linux-kernel@vger.kernel.org,
 	patches@lists.linux.dev,
 	reinette.chatre@intel.com
-Subject: [PATCH v4 1/8] arm_mpam: resctrl: Add a helper to find the component counting an event
-Date: Thu, 10 Dec 2026 12:11:24 -0800
-Message-ID: <434ef098b8127c21fe0efebca0bf1821a7a75b06.1796932700.git.reinette.chatre@intel.com>
+Subject: [PATCH v4 0/8] arm_mpam: resctrl: Separate MPAM domains
+Date: Thu, 10 Dec 2026 12:11:23 -0800
+Message-ID: <cover.1796932700.git.reinette.chatre@intel.com>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <cover.1796932700.git.reinette.chatre@intel.com>
-References: <cover.1796932700.git.reinette.chatre@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_121138_978937_2BBEBA90 
-X-CRM114-Status: GOOD (  13.81  )
+X-CRM114-CacheID: sfid-20261210_121138_947509_BA768E65 
+X-CRM114-Status: GOOD (  15.69  )
 X-Spam-Score: -5.2 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -93,120 +92,95 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-resctrl_arch_rmid_read(), resctrl_arch_cntr_read() and
-resctrl_arch_reset_cntr() each find the component counting an event by
-converting the resctrl monitoring domain, or its header, to the MPAM
-domain that contains it and indexing that domain's per-event components.
+Thank you very much to Ben, Jinjie, and Shaopeng for reviewing and testing v3.
 
-Each copy depends on how the MPAM domain embeds the resctrl monitoring
-domain, so all three have to be kept in sync by hand when that structure
-changes.
-
-Add find_mon_comp() to do this lookup in one place and use it in all
-three. Leave the checks of which events each function accepts in the
-callers since they differ: resctrl_arch_rmid_read() only reads cache
-occupancy, while resctrl_arch_cntr_read() and resctrl_arch_reset_cntr()
-only handle bandwidth.
-
-No functional change intended.
-
-Suggested-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Suggested-by: Ben Horgan <ben.horgan@arm.com>
-Signed-off-by: Reinette Chatre <reinette.chatre@intel.com>
----
 Changes since v3:
-- Add Ben's Suggested-by tag.
-- Replace find_mbwu_mon_comp() with find_mon_comp(), which only does the
-  lookup and so can also be used by resctrl_arch_rmid_read(). (Ben)
-- Rework changelog.
+  - v3: https://lore.kernel.org/lkml/cover.1794283825.git.reinette.chatre@intel.com/
+  - Rebase on top of v7.4-rc6 since arm64's for-next/mpam does not have
+    anything queued at this time.
+  - Replace find_mbwu_mon_comp() with find_mon_comp(), which only does
+    the lookup and so can also be used by resctrl_arch_rmid_read(). (Ben)
+  - Add tags from Ben and Shaopeng.
+  - Please see the individual patches for their detailed changelogs.
 
 Changes since RFC v2:
-- New patch.
----
- drivers/resctrl/mpam_resctrl.c | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+  - RFC v2: https://lore.kernel.org/lkml/cover.1792443633.git.reinette.chatre@intel.com/
+  - Patch 1 is new. It adds find_mbwu_mon_comp() to replace the duplicate
+    code found in resctrl_arch_cntr_read() and resctrl_arch_reset_cntr(),
+    as suggested by Jinjie.
+  - WARN when domain allocation fails. (Ben)
+  - Squash three patches into the patches they build on. (Ben)
+  - Move "Require a component for each monitoring event" ahead of the
+    structure split so the check it adds precedes its first user.
+  - Fix the mpam_resctrl_get_mon_domain_from_cpu() function comment that
+    still referred to the control component.
+  - Add tags from Jinjie and Ben.
 
-diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-index 5468367776e2..242dc1552b89 100644
---- a/drivers/resctrl/mpam_resctrl.c
-+++ b/drivers/resctrl/mpam_resctrl.c
-@@ -510,12 +510,21 @@ static int read_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component
- 			  CDP_NONE, closid, rmid, val);
- }
- 
-+static struct mpam_component *find_mon_comp(struct rdt_domain_hdr *hdr,
-+					    enum resctrl_event_id eventid)
-+{
-+	struct mpam_resctrl_dom *l3_dom;
-+
-+	l3_dom = container_of(hdr, struct mpam_resctrl_dom, resctrl_mon_dom.hdr);
-+
-+	return l3_dom->mon_comp[eventid];
-+}
-+
- /* MBWU when not in ABMC mode (not supported), and CSU counters. */
- int resctrl_arch_rmid_read(struct rdt_resource *r, struct rdt_domain_hdr *hdr,
- 			   u32 closid, u32 rmid, enum resctrl_event_id eventid,
- 			   void *arch_priv, u64 *val, void *arch_mon_ctx)
- {
--	struct mpam_resctrl_dom *l3_dom;
- 	struct mpam_component *mon_comp;
- 	u32 mon_idx = *(u32 *)arch_mon_ctx;
- 	enum mpam_device_features mon_type;
-@@ -529,8 +538,7 @@ int resctrl_arch_rmid_read(struct rdt_resource *r, struct rdt_domain_hdr *hdr,
- 	if (eventid >= QOS_NUM_EVENTS || !mon->class)
- 		return -EINVAL;
- 
--	l3_dom = container_of(hdr, struct mpam_resctrl_dom, resctrl_mon_dom.hdr);
--	mon_comp = l3_dom->mon_comp[eventid];
-+	mon_comp = find_mon_comp(hdr, eventid);
- 
- 	if (eventid != QOS_L3_OCCUP_EVENT_ID)
- 		return -EINVAL;
-@@ -547,7 +555,6 @@ int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
- 			   enum resctrl_event_id eventid, u64 *val)
- {
- 	struct mpam_resctrl_mon *mon = &mpam_resctrl_counters[eventid];
--	struct mpam_resctrl_dom *l3_dom;
- 	struct mpam_component *mon_comp;
- 
- 	if (!mpam_is_enabled())
-@@ -556,8 +563,7 @@ int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
- 	if (eventid == QOS_L3_OCCUP_EVENT_ID || !mon->class)
- 		return -EINVAL;
- 
--	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
--	mon_comp = l3_dom->mon_comp[eventid];
-+	mon_comp = find_mon_comp(&d->hdr, eventid);
- 
- 	return read_mon_cdp_safe(mon, mon_comp, mpam_feat_msmon_mbwu,
- 				 USE_PRE_ALLOCATED, closid, rmid, val);
-@@ -604,7 +610,6 @@ void resctrl_arch_reset_cntr(struct rdt_resource *r, struct rdt_l3_mon_domain *d
- 			     enum resctrl_event_id eventid)
- {
- 	struct mpam_resctrl_mon *mon = &mpam_resctrl_counters[eventid];
--	struct mpam_resctrl_dom *l3_dom;
- 	struct mpam_component *mon_comp;
- 
- 	if (!mpam_is_enabled())
-@@ -613,8 +618,7 @@ void resctrl_arch_reset_cntr(struct rdt_resource *r, struct rdt_l3_mon_domain *d
- 	if (eventid == QOS_L3_OCCUP_EVENT_ID || !mon->class)
- 		return;
- 
--	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
--	mon_comp = l3_dom->mon_comp[eventid];
-+	mon_comp = find_mon_comp(&d->hdr, eventid);
- 
- 	reset_mon_cdp_safe(mon, mon_comp, USE_PRE_ALLOCATED, closid, rmid);
- }
+Changes since RFC v1:
+  - RFC v1: https://lore.kernel.org/lkml/85ca29e89eacf12cfa7071249419e7cadb8f0691.1788220029.git.reinette.chatre@intel.com/
+  - Give each type of domain its own structure instead of duplicating the
+    shared one, set up each domain independently instead of undoing one
+    domain when setting up the other fails, add additional verification
+    checks.
+
+The MPAM driver represents a resctrl domain with a single structure,
+struct mpam_resctrl_dom, that holds both a control domain and a
+monitoring domain. On a system that supports both allocation and
+monitoring, one instance is created for each domain and its two
+domains are added to the resource's control and monitoring domain
+lists.
+
+Holding both domains in one structure requires control and monitoring
+to be done at the same scope, and ties each control domain to a
+monitoring domain. This does not fit the proposed support for multiple
+controls per resource [1]. There, each control of a resource, for
+example a "min" and a "max" memory bandwidth control, has its own list
+of control domains while the resource keeps a single list of
+monitoring domains. With one structure for both, every control domain
+would come with a monitoring domain of its own, which does not reflect
+the resource.
+
+This series gives control and monitoring domains their own structures,
+set up and torn down independently as CPUs come online and go offline,
+in preparation for supporting multiple controls per resource. Along
+the way it stops failing CPU online when a domain cannot be set up,
+and adds checks when setting up a monitoring domain.
+
+  1     Share the lookup of the component counting an event
+  2-3   Preparatory cleanups of domain allocation
+  4     Do not fail CPU online when domain setup fails
+  5-6   Preparation for separate domain structures
+  7-8   Separate the control and monitoring domain structures
+
+[1] https://lore.kernel.org/lkml/d258a32f-12d5-464d-abe9-4720fb3e44b3@intel.com/
+
+Reinette Chatre (8):
+  arm_mpam: resctrl: Add a helper to find the component counting an
+    event
+  arm_mpam: resctrl: Use find_component() when allocating a domain
+  arm_mpam: resctrl: Rename ctrl_comp in mpam_resctrl_alloc_domain()
+  arm_mpam: resctrl: Do not fail CPU online when domain setup fails
+  arm_mpam: resctrl: Split control and monitoring domain setup into
+    helpers
+  arm_mpam: resctrl: Require a component for each monitoring event
+  arm_mpam: resctrl: Give the monitoring domain its own structure
+  arm_mpam: resctrl: Rename struct mpam_resctrl_dom to
+    mpam_resctrl_ctrl_dom
+
+ drivers/resctrl/mpam_devices.c  |   2 +-
+ drivers/resctrl/mpam_internal.h |  11 +-
+ drivers/resctrl/mpam_resctrl.c  | 338 +++++++++++++++++---------------
+ 3 files changed, 189 insertions(+), 162 deletions(-)
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 -- 
 2.56.0
 
