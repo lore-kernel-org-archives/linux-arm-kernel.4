@@ -2,110 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A301A606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:27:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3B71606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:27:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BKYeqDlU;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFlE52dn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U2yJppFf;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CG5NbcGg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=6DjgCFbie+ESPc646W+NlCpxmkGaEmdVDajWYM0Euv8=; b=BKYeqDlUUnJiHcCX//cFitbxqa
-	cnMq5QFaIXhBvOR/G/JjiVavsqiniXfbW2EdMXTJg9Xe9ucCDnZ6QY8WQtCf+iNxzQmWWF4whkv2p
-	k67F/GVwiJ2wObdmXWnliFZsFO758Jh4mEeIvzZ1rqHT+tK/ygkjcgtAd4LMOJZXjpSulb+DakgGa
-	X2MTJdNYHRRugjjC/qz0JQS9VVwQc5hPxSCr7MAnQk9zUzOxsAP/v5Ds07E++klPbrDHZzBizUI3X
-	w4TrVj8VGBqWbBqtLjm7IXrv5AyqSTut2iGhcVx6WdpdPWppsstkROXAHthlaB5ljxPZ91FtPevl1
-	KIZFoi9w==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=2G5+C6FJ0gvmSkJ6vu6+eQ8KlQsBdrxfFtGbbxGX9n4=; b=U2yJppFf/s9GF0
+	4DIdyl+ZTuGe6WZS+jtpopL+C1BzW0IncJ4xoppLNfZ74PB7Ot53qeYpCMlCgcLPkxKRh8Ldhho/k
+	QwGtiT/+hpbX+JkDCx+GmkE0sfhUUEiLSZ6Y2D3tVvj+4XSoiqqsm9HFanBNyYV6RPpf5sRSoH7cN
+	KuDfPHrHv4I/gtonQ7JpwafbyMMtyGJEreUrDMuQYg7WFe20dO4xG37G5h7tdK3W3nda0IJ9mBkIK
+	KMZvP97VqzXWgnZsERfaP/AhMQ8jncOlc0j9zvmYCDB65k02FcbQvrmTqV2vvMfHwVUZMas9151nn
+	E/bpKlDEwiat/VqltHxQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbcId-0000000ElBz-23Vz;
-	Thu, 10 Dec 2026 11:26:59 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbcIf-0000000ElFd-2ZwU;
+	Thu, 10 Dec 2026 11:27:01 +0000
+Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbcIC-0000000Ek6z-2J0b;
-	Thu, 10 Dec 2026 11:26:32 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 95A2F6279B;
-	Thu, 10 Dec 2026 11:26:31 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796901991;
-	b=UCsOj0SZ+iiUzunDcqsA+ZLZaF/8ksrRtC0XrXOyhHJYx2+vATYy6Dc49vK05uMI8orP
-	 EFdwxJt/tyDD+QP3WvXbAXz3XRQZYroK0rBIZoz6OrqSzoPedpjWpCUTfwT9aLeRsUNd7
-	 k/JH6IYdDnxqL6J4AHD6HvrCGMssRN/WaBavSR2u6NBWctGMrAa4lwth+HrCQz5VqVFjN
-	 xPWV+Hf0P3OD/C4PjiFPYDyoTduQOZ3jcRYqJw7qTLXmxqWEZRoCc5s6O8pQG1GxyEj3T
-	 ochJEs0/EvPNFruCVXs8QDUbdScpimZi4pTu6zD0czS6LhLeJWnmskAQCYwKOoVbfnw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796901991;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6DjgCFbie+ESPc646W+NlCpxmkGaEmdVDajWYM0Euv8=;
-	b=i9EIFCZp41gHOzvfuj7pHykdkfWJBQnCu6SEmDho5DlZHQHWioma4E56mWP4Wv5e7Jiu
-	 tBtDDjZDeTs5ZZfA+JbGKCDjxX3jwrQg9UiLy3J9+oSwGBN6josQik3Pcgl6xYbu1Qeot
-	 v6CgTrqwsCQcJU/OtFmpkRgD0BvelcXB0ouZZV4QKeGb3kGTSmQMfaZpkYKFnl1oKD3Gs
-	 07EogCmgZQZyr5rPfBE3yRwwTGddP5M0LFHZeqa0zkYZLw2K874JR9QT2NWgytF/CwX66
-	 DSDX/KgKJafRj3i3zIn8EPXqet/jpE7HQWqiyDEIxUdYXixRdTvjptX51axjmKjVU9w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7A3071F00A22;
-	Thu, 10 Dec 2026 11:26:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796901991;
-	bh=6DjgCFbie+ESPc646W+NlCpxmkGaEmdVDajWYM0Euv8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=JFlE52dn8YbJ8HcX6Vtv9PZeeIea7YG8fwr42p5DU4ZPX3MdWyE6hoX4RjAu0+a01
-	 EUSuYhg1SpVpjxIc46RMZzZMgXa31lHk9wRDiLJSGJo5YOasyKCLZbXSn2B2emvdLL
-	 RMLV8lc/5BEnP/cZfxdqratTxZZuqKBJW8vpAmvRx4z9yr6Pz5ayHhb9BIxKpTZHEi
-	 ph/W/B6ymcZ5svmnbm/c2KgNpy+Q6vPHqITNVBWXq1cyPRxuWNJnO0Gv7ApHrdp8lm
-	 3DVh7KTKIzEXdw6IKxk3AHttAGsz7t1K1BUqHeRpMLmcXz/xOrCx1L2gMeTDI9TDgP
-	 TL4xiZMejIyzA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A9D8B51FA2;
-	Thu, 10 Dec 2026 11:26:17 +0000 (UTC)
-From: Jian Hu via B4 Relay <devnull+jian.hu.amlogic.com@kernel.org>
-Date: Thu, 10 Dec 2026 19:25:48 +0800
-Subject: [PATCH RFT v4 13/14] clk: meson: t7: Model the PLL pre-divider as
- a divider clock
+	id 1xbcIC-0000000Ek9a-3blg
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 10 Dec 2026 11:26:45 +0000
+Received: by mail-dy1-x1336.google.com with SMTP id 5a478bee46e88-389abda70cbso2696309eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 03:26:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796901992; x=1797506792; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2G5+C6FJ0gvmSkJ6vu6+eQ8KlQsBdrxfFtGbbxGX9n4=;
+        b=CG5NbcGgyk1/QRhLgICBsU+S/GVrgIRxa8SJ1hSMlHtAa6y0MEKfJ+LifK4XT1gfW/
+         9QMxEjL9nn/feu0gR1SE/vg/vEy3mx8azvzNKBAIvJWDKw1L8h+cSZ8iYrnkQMOMj2HJ
+         ETKES2bODmwG8QyRU5k78+c7TX6v+a0Yg/XS3HsRtfJCRMgzBuETy8GDv9qwLXNX3UuY
+         JR6o8Nz65HyVRRLjeVfJqaKnzeMCiwDtd/BJrDh1NcDKHJnM+7nFtzF815QZqlqqb6nU
+         8U32xXvFvVGOMlQSMagpM1j0dhmV0oEgJ2K3T78FNm2z9Gx9P3RBuyKQwEjmP7ffKu+C
+         sBzA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796901992; x=1797506792;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2G5+C6FJ0gvmSkJ6vu6+eQ8KlQsBdrxfFtGbbxGX9n4=;
+        b=IP+o5Ro4egeDUfyvSlaIrXqJcAPClJnIliiElRITOb0cwmNgc457TK6H4n9QiHhU7u
+         cYN12J+R2R4CBE1iDoET5cIrvwmMkmgDCisLF7ZUHG+7fsBwSCR8URqEFv/YK4hQXyZZ
+         xD8W5X5ci2+dkwVflAuM7N2HQ/vzwb9E9PlcBqlk76jyqFqoNPJhJtcgL6JOW8QSTzzv
+         6dOhamZayJyGVvOyKgmJtl5fXePRU42/pigkonP/fFPU7T0Fj0WATtwuCiV9m+9ALxAZ
+         gB0f+MeYH8vo0y7vLDoyCColulJsOBOHsO/m6nkEzJrmY5xx5oJTCrReAcE5M7U/0mQY
+         pn4g==
+X-Forwarded-Encrypted: i=1; AL+hErH6Mn0sOmtdv5W3h+oeq5LOzbwGm5Ps8ACKuQB+hZkYC6PWiwlCTn6i3xiq9SxIWYxHKF8g9qjZLKHqQ55f1M4g@lists.infradead.org
+X-Gm-Message-State: AB4q+uGpfvPJeGcWQCsDN+JeKwu6trDjGpTFgJ9mCDZCuQkG1HeeNoee
+	G/FdCtIWrKIVeDX2/uL3Vd/mt8yIOP4QXKbmeqEwlWAwdbghf97ktG+G
+X-Gm-Gg: AZFdTZcxXGvIW3IaKvz0Ihbb8+mbNVN1X+SavVyQjynTcNxjThGdRZ2pPUKquuG0w3D
+	ONl/RV2FOdSlN5vNPcQ+xKJPdF+dD+OG5J3I7FRKvfqmrbS+OE2QnWYunnpFF+pDcBZGEn6sAqA
+	hSWBQoJu5eX8z5XXAPwciwkGraJAotT3TPtobXZFrNT2/BTizaEqSxDbygdc4Isesv8gwZsGsGG
+	le0vUJ/NSeuKBGMXF5D54OA2EE3jEOA6wfkHTrftP4ypWpIhSwRurd97tVPVlMhVmqAzKCubswy
+	CwOm8x3BpzaIo7aciS/OzAUNjdI6OlBO+HsGeiHYjCwH7EsQ5FjwNAtCQHK6Al82CHs8eOFQuZc
+	Yxfou3KBjoRYp143digt7klD6pxkXJ1fDLWdQOAxyO/vmzD129KEVtIy+4oTlY9UKpb++C5ZrKm
+	Qb6njkULNbu3rA6lOii4GmrVTvAff6QXYGUJgK2RM8PQBZ3W0KeCnw/cGcpbzYTz53iP+586pvp
+	Q84dzpEVw36z7YnwDnBQjKu2MpevNZVGizXzsu5nNXUDYUV2Ysuntlin1RmeW2Z+eOP9nYr9W4R
+	wL780RjrfUTE1FJDlcQKfNsvgNF/G406wkvzO0bdvGewRdHTRPlh7XHLsDLbTcnYgs0//05Ejoq
+	X0liVE0Y09MMFyz/BvDJSQUoHHrAQ6ZIWZhPGDSaKbNqHCa5U
+X-Received: by 2002:a05:7300:2148:b0:387:cb1:2214 with SMTP id 5a478bee46e88-389bc5fd6femr8090914eec.22.1796901991897;
+        Thu, 10 Dec 2026 03:26:31 -0800 (PST)
+Received: from localhost.localdomain ([2804:1b2:aa43:7765:61d0:b481:740e:d1ea])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389be5382fcsm16600683eec.0.2026.12.10.03.26.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 03:26:31 -0800 (PST)
+From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Alastair D'Silva <alastair@d-silva.org>,
+	devicetree@vger.kernel.org,
+	linux-phy@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Subject: [PATCH v4 2/3] phy: sun4i-usb: clear SIDDQ before the PHY reset on A733
+Date: Thu, 10 Dec 2026 08:25:56 -0300
+Message-ID: <20261210112557.36960-3-vinicius.eduardo.pedrosa@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261210112557.36960-1-vinicius.eduardo.pedrosa@gmail.com>
+References: <20261210112557.36960-1-vinicius.eduardo.pedrosa@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-meson_refactor_n-v4-13-c9c808b4a7ad@amlogic.com>
-References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
-In-Reply-To: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Michael Turquette <mturquette@baylibre.com>
-Cc: Carlo Caione <ccaione@baylibre.com>, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- Jian Hu <jian.hu@amlogic.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796901972; l=10076;
- i=jian.hu@amlogic.com; s=20260415; h=from:subject:message-id;
- bh=Znfadma7VJh35rXMNuIpPDP1ASwDiTTveWDxmekvcUM=;
- b=kL3EqoEOdIX2xQAaY27koYO+KQo8c0EbhLijuM1Mgad0TF/zVxzyoRrTh+WesEej11N1YLZ+s
- dGQYK0ogiixCwgN2JrX745lEREZaeP3/IzDVGT6J6tQrVwWVB6jsfD8
-X-Developer-Key: i=jian.hu@amlogic.com; a=ed25519;
- pk=zHUE+rNtH9z+Sb8au1/elWknjFQmy5QDVkBoxleuOIA=
-X-Endpoint-Received: by B4 Relay for jian.hu@amlogic.com/20260415 with
- auth_id=735
-X-Original-From: Jian Hu <jian.hu@amlogic.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_032633_134888_20729F05 
+X-CRM114-Status: GOOD (  19.50  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,388 +113,126 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: jian.hu@amlogic.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jian Hu <jian.hu@amlogic.com>
+sun4i_usb_phy_init() deasserts the PHY reset first and clears SIDDQ in
+the PMU HCI_PHY_CTL register afterwards. The order comes from the H3
+support and the reason for it isn't documented.
 
-The pre-divider is currently described by a dedicated n parameter,
-although it is a plain divider between the input clock and the DCO.
+On a Cubie A7Z (A733), the Wi-Fi module on USB1 sometimes came up
+at full speed on the OHCI companion and failed enumeration with -62.
+This happened in 3 of 40 warm boots with a separate local PHY tuning
+change applied.
 
-Model it as a regular divider clock and make it the parent of the DCO.
+With that tuning disabled, the current order failed once in 31 warm
+boots. Clearing SIDDQ before releasing reset had no failures in 60
+warm boots in the same interleaved run, or in 10 cold boots.
+Why the order matters is not understood.
 
-Signed-off-by: Jian Hu <jian.hu@amlogic.com>
+The vendor BSP clears SIDDQ while the PHY is still in reset, in its
+common host path.
+
+Add a config flag for the early clear and set it only for the A733,
+whose config is otherwise the D1 one. The other SoCs keep the current
+order: the manuals don't specify one and they weren't tested.
+
+Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
+Tested-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- drivers/clk/meson/t7-pll.c | 180 ++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 138 insertions(+), 42 deletions(-)
+ drivers/phy/allwinner/phy-sun4i-usb.c | 35 +++++++++++++++++++++++----
+ 1 file changed, 30 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/clk/meson/t7-pll.c b/drivers/clk/meson/t7-pll.c
-index 0a622f45fa36..ac6a3c034048 100644
---- a/drivers/clk/meson/t7-pll.c
-+++ b/drivers/clk/meson/t7-pll.c
-@@ -71,6 +71,30 @@
- #define MCLK_PLL_CNTL4		0x10
- #define MCLK_PLL_STS		0x14
+diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinner/phy-sun4i-usb.c
+index e2fbf8ccf99e..c918085a9281 100644
+--- a/drivers/phy/allwinner/phy-sun4i-usb.c
++++ b/drivers/phy/allwinner/phy-sun4i-usb.c
+@@ -105,6 +105,7 @@ struct sun4i_usb_phy_cfg {
+ 	bool phy0_dual_route;
+ 	bool needs_phy2_siddq;
+ 	bool siddq_in_base;
++	bool siddq_before_reset;
+ 	bool poll_vbusen;
+ 	int missing_phys;
+ };
+@@ -253,6 +254,19 @@ static void sun4i_usb_phy_passby(struct sun4i_usb_phy *phy, int enable)
+ 	writel(reg_value, phy->pmu);
+ }
  
-+/* Force the pre-divider at 1 to minimize PLL jitter */
-+static const struct clk_div_table t7_pll_prediv_div_table[] = {
-+	{ .val = 1, .div = 1 },
-+	{ /* sentinel */ }
++static void sun4i_usb_phy_clear_hci_phy_ctl(struct sun4i_usb_phy *phy)
++{
++	struct sun4i_usb_phy_data *data = to_sun4i_usb_phy_data(phy);
++	u32 val;
++
++	if (!phy->pmu || !data->cfg->hci_phy_ctl_clear)
++		return;
++
++	val = readl(phy->pmu + REG_HCI_PHY_CTL);
++	val &= ~data->cfg->hci_phy_ctl_clear;
++	writel(val, phy->pmu + REG_HCI_PHY_CTL);
++}
++
+ static int sun4i_usb_phy_init(struct phy *_phy)
+ {
+ 	struct sun4i_usb_phy *phy = phy_get_drvdata(_phy);
+@@ -270,6 +284,10 @@ static int sun4i_usb_phy_init(struct phy *_phy)
+ 		return ret;
+ 	}
+ 
++	/* Some SoCs want SIDDQ cleared while the PHY is still in reset. */
++	if (data->cfg->siddq_before_reset)
++		sun4i_usb_phy_clear_hci_phy_ctl(phy);
++
+ 	ret = reset_control_deassert(phy->reset);
+ 	if (ret) {
+ 		clk_disable_unprepare(phy->clk2);
+@@ -321,11 +339,8 @@ static int sun4i_usb_phy_init(struct phy *_phy)
+ 		clk_disable_unprepare(phy->clk2);
+ 	}
+ 
+-	if (phy->pmu && data->cfg->hci_phy_ctl_clear) {
+-		val = readl(phy->pmu + REG_HCI_PHY_CTL);
+-		val &= ~data->cfg->hci_phy_ctl_clear;
+-		writel(val, phy->pmu + REG_HCI_PHY_CTL);
+-	}
++	if (!data->cfg->siddq_before_reset)
++		sun4i_usb_phy_clear_hci_phy_ctl(phy);
+ 
+ 	if (data->cfg->siddq_in_base) {
+ 		if (phy->index == 0) {
+@@ -1013,6 +1028,15 @@ static const struct sun4i_usb_phy_cfg sun50i_h616_cfg = {
+ 	.siddq_in_base = true,
+ };
+ 
++static const struct sun4i_usb_phy_cfg sun60i_a733_cfg = {
++	.phyctl_offset = REG_PHYCTL_A33,
++	.dedicated_clocks = true,
++	.hci_phy_ctl_clear = PHY_CTL_SIDDQ,
++	.phy0_dual_route = true,
++	.siddq_in_base = true,
++	.siddq_before_reset = true,
 +};
 +
-+static struct clk_regmap t7_gp0_prediv = {
-+	.data = &(struct clk_regmap_div_data){
-+		.offset = GP0PLL_CTRL0,
-+		.shift	= 10,
-+		.width	= 5,
-+		.table	= t7_pll_prediv_div_table,
-+		.flags = CLK_DIVIDER_INVALID_ZERO,
-+	},
-+	.hw.init = &(struct clk_init_data) {
-+		.name = "gp0_prediv",
-+		.ops = &clk_regmap_divider_ops,
-+		.parent_data = &(const struct clk_parent_data) {
-+			.fw_name = "in0",
-+		},
-+		.num_parents = 1,
-+	},
-+};
-+
- static const struct pll_mult_range t7_media_pll_mult_range = {
- 	.min = 125,
- 	.max = 250,
-@@ -97,11 +121,6 @@ static struct clk_regmap t7_gp0_pll_dco = {
- 			.shift   = 0,
- 			.width   = 8,
- 		},
--		.n = {
--			.reg_off = GP0PLL_CTRL0,
--			.shift   = 10,
--			.width   = 5,
--		},
- 		.l = {
- 			.reg_off = GP0PLL_STS,
- 			.shift   = 31,
-@@ -119,10 +138,11 @@ static struct clk_regmap t7_gp0_pll_dco = {
- 	.hw.init = &(struct clk_init_data){
- 		.name = "gp0_pll_dco",
- 		.ops = &meson_clk_pll_ops,
--		.parent_data = &(const struct clk_parent_data) {
--			.fw_name = "in0",
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&t7_gp0_prediv.hw
- 		},
- 		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
- 	},
- };
- 
-@@ -144,6 +164,24 @@ static struct clk_regmap t7_gp0_pll = {
- 	},
- };
- 
-+static struct clk_regmap t7_gp1_prediv = {
-+	.data = &(struct clk_regmap_div_data){
-+		.offset = GP1PLL_CTRL0,
-+		.shift	= 16,
-+		.width	= 5,
-+		.table	= t7_pll_prediv_div_table,
-+		.flags	= CLK_DIVIDER_INVALID_ZERO,
-+	},
-+	.hw.init = &(struct clk_init_data) {
-+		.name = "gp1_prediv",
-+		.ops = &clk_regmap_divider_ops,
-+		.parent_data = &(const struct clk_parent_data) {
-+			.fw_name = "in0",
-+		},
-+		.num_parents = 1,
-+	},
-+};
-+
- /*
-  * Compared with GP0 PLL, GP1 PLL is a newly designed PLL with
-  * a DCO range of 1.6GHz to 3.2GHz.
-@@ -171,11 +209,6 @@ static struct clk_regmap t7_gp1_pll_dco = {
- 			.shift   = 0,
- 			.width   = 8,
- 		},
--		.n = {
--			.reg_off = GP1PLL_CTRL0,
--			.shift   = 16,
--			.width   = 5,
--		},
- 		.l = {
- 			.reg_off = GP1PLL_STS,
- 			.shift   = 31,
-@@ -193,10 +226,11 @@ static struct clk_regmap t7_gp1_pll_dco = {
- 	.hw.init = &(struct clk_init_data){
- 		.name = "gp1_pll_dco",
- 		.ops = &meson_clk_pll_ops,
--		.parent_data = &(const struct clk_parent_data) {
--			.fw_name = "in0",
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&t7_gp1_prediv.hw
- 		},
- 		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
- 	},
- };
- 
-@@ -218,6 +252,24 @@ static struct clk_regmap t7_gp1_pll = {
- 	},
- };
- 
-+static struct clk_regmap t7_hifi_prediv = {
-+	.data = &(struct clk_regmap_div_data){
-+		.offset = HIFIPLL_CTRL0,
-+		.shift	= 10,
-+		.width	= 5,
-+		.table	= t7_pll_prediv_div_table,
-+		.flags	= CLK_DIVIDER_INVALID_ZERO,
-+	},
-+	.hw.init = &(struct clk_init_data) {
-+		.name = "hifi_prediv",
-+		.ops = &clk_regmap_divider_ops,
-+		.parent_data = &(const struct clk_parent_data) {
-+			.fw_name = "in0",
-+		},
-+		.num_parents = 1,
-+	},
-+};
-+
- static const struct reg_sequence t7_hifi_init_regs[] = {
- 	{ .reg = HIFIPLL_CTRL1, .def = 0x00000000 },
- 	{ .reg = HIFIPLL_CTRL2, .def = 0x00000000 },
-@@ -239,11 +291,6 @@ static struct clk_regmap t7_hifi_pll_dco = {
- 			.shift   = 0,
- 			.width   = 8,
- 		},
--		.n = {
--			.reg_off = HIFIPLL_CTRL0,
--			.shift   = 10,
--			.width   = 5,
--		},
- 		.frac = {
- 			.reg_off = HIFIPLL_CTRL1,
- 			.shift   = 0,
-@@ -267,10 +314,11 @@ static struct clk_regmap t7_hifi_pll_dco = {
- 	.hw.init = &(struct clk_init_data){
- 		.name = "hifi_pll_dco",
- 		.ops = &meson_clk_pll_ops,
--		.parent_data = &(const struct clk_parent_data) {
--			.fw_name = "in0",
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&t7_hifi_prediv.hw
- 		},
- 		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
- 	},
- };
- 
-@@ -292,6 +340,24 @@ static struct clk_regmap t7_hifi_pll = {
- 	},
- };
- 
-+static struct clk_regmap t7_pcie_prediv = {
-+	.data = &(struct clk_regmap_div_data){
-+		.offset = PCIEPLL_CTRL0,
-+		.shift	= 10,
-+		.width	= 5,
-+		.table	= t7_pll_prediv_div_table,
-+		.flags	= CLK_DIVIDER_INVALID_ZERO,
-+	},
-+	.hw.init = &(struct clk_init_data) {
-+		.name = "pcie_prediv",
-+		.ops = &clk_regmap_divider_ops,
-+		.parent_data = &(const struct clk_parent_data) {
-+			.fw_name = "in0",
-+		},
-+		.num_parents = 1,
-+	},
-+};
-+
- /*
-  * The T7 PCIE PLL is fined tuned to deliver a very precise
-  * 100MHz reference clock for the PCIe Analog PHY, and thus requires
-@@ -324,11 +390,6 @@ static struct clk_regmap t7_pcie_pll_dco = {
- 			.shift   = 0,
- 			.width   = 8,
- 		},
--		.n = {
--			.reg_off = PCIEPLL_CTRL0,
--			.shift   = 10,
--			.width   = 5,
--		},
- 		.l = {
- 			.reg_off = PCIEPLL_CTRL0,
- 			.shift   = 31,
-@@ -345,10 +406,11 @@ static struct clk_regmap t7_pcie_pll_dco = {
- 	.hw.init = &(struct clk_init_data){
- 		.name = "pcie_pll_dco",
- 		.ops = &meson_clk_pcie_pll_ops,
--		.parent_data = &(const struct clk_parent_data) {
--			.fw_name = "in0",
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&t7_pcie_prediv.hw
- 		},
- 		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
- 	},
- };
- 
-@@ -624,6 +686,24 @@ static struct clk_regmap t7_mpll3 = {
- 	},
- };
- 
-+static struct clk_regmap t7_hdmi_prediv = {
-+	.data = &(struct clk_regmap_div_data){
-+		.offset = HDMIPLL_CTRL0,
-+		.shift	= 10,
-+		.width	= 5,
-+		.table	= t7_pll_prediv_div_table,
-+		.flags	= CLK_DIVIDER_INVALID_ZERO,
-+	},
-+	.hw.init = &(struct clk_init_data) {
-+		.name = "hdmi_prediv",
-+		.ops = &clk_regmap_divider_ops,
-+		.parent_data = &(const struct clk_parent_data) {
-+			.fw_name = "in0",
-+		},
-+		.num_parents = 1,
-+	},
-+};
-+
- static const struct reg_sequence t7_hdmi_init_regs[] = {
- 	{ .reg = HDMIPLL_CTRL1, .def = 0x00000000 },
- 	{ .reg = HDMIPLL_CTRL2, .def = 0x00000000 },
-@@ -645,11 +725,6 @@ static struct clk_regmap t7_hdmi_pll_dco = {
- 			.shift   = 0,
- 			.width   = 9,
- 		},
--		.n = {
--			.reg_off = HDMIPLL_CTRL0,
--			.shift   = 10,
--			.width   = 5,
--		},
- 		.l = {
- 			.reg_off = HDMIPLL_CTRL0,
- 			.shift   = 31,
-@@ -667,10 +742,11 @@ static struct clk_regmap t7_hdmi_pll_dco = {
- 	.hw.init = &(struct clk_init_data){
- 		.name = "hdmi_pll_dco",
- 		.ops = &meson_clk_pll_ops,
--		.parent_data = (const struct clk_parent_data []) {
--			{ .fw_name = "in0", }
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&t7_hdmi_prediv.hw
- 		},
- 		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
- 	},
- };
- 
-@@ -722,6 +798,24 @@ static const struct reg_sequence t7_mclk_init_regs[] = {
- 	{ .reg = MCLK_PLL_CNTL4, .def = 0x00180303 },
- };
- 
-+static struct clk_regmap t7_mclk_prediv = {
-+	.data = &(struct clk_regmap_div_data){
-+		.offset = MCLK_PLL_CNTL0,
-+		.shift	= 16,
-+		.width	= 5,
-+		.table	= t7_pll_prediv_div_table,
-+		.flags	= CLK_DIVIDER_INVALID_ZERO,
-+	},
-+	.hw.init = &(struct clk_init_data) {
-+		.name = "mclk_prediv",
-+		.ops = &clk_regmap_divider_ops,
-+		.parent_data = &(const struct clk_parent_data) {
-+			.fw_name = "in0",
-+		},
-+		.num_parents = 1,
-+	},
-+};
-+
- static struct clk_regmap t7_mclk_pll_dco = {
- 	.data = &(struct meson_clk_pll_data){
- 		.en = {
-@@ -734,11 +828,6 @@ static struct clk_regmap t7_mclk_pll_dco = {
- 			.shift   = 0,
- 			.width   = 8,
- 		},
--		.n = {
--			.reg_off = MCLK_PLL_CNTL0,
--			.shift   = 16,
--			.width   = 5,
--		},
- 		.l = {
- 			.reg_off = MCLK_PLL_CNTL0,
- 			.shift   = 31,
-@@ -761,10 +850,11 @@ static struct clk_regmap t7_mclk_pll_dco = {
- 	.hw.init = &(struct clk_init_data){
- 		.name = "mclk_pll_dco",
- 		.ops = &meson_clk_pll_ops,
--		.parent_data = &(const struct clk_parent_data) {
--			.fw_name = "in0",
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&t7_mclk_prediv.hw
- 		},
- 		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
- 	},
- };
- 
-@@ -939,21 +1029,25 @@ static struct clk_regmap t7_mclk_1 = {
- };
- 
- static struct clk_hw *t7_gp0_hw_clks[] = {
-+	[CLKID_GP0_PREDIV]		= &t7_gp0_prediv.hw,
- 	[CLKID_GP0_PLL_DCO]		= &t7_gp0_pll_dco.hw,
- 	[CLKID_GP0_PLL]			= &t7_gp0_pll.hw,
- };
- 
- static struct clk_hw *t7_gp1_hw_clks[] = {
-+	[CLKID_GP1_PREDIV]		= &t7_gp1_prediv.hw,
- 	[CLKID_GP1_PLL_DCO]		= &t7_gp1_pll_dco.hw,
- 	[CLKID_GP1_PLL]			= &t7_gp1_pll.hw,
- };
- 
- static struct clk_hw *t7_hifi_hw_clks[] = {
-+	[CLKID_HIFI_PREDIV]		= &t7_hifi_prediv.hw,
- 	[CLKID_HIFI_PLL_DCO]		= &t7_hifi_pll_dco.hw,
- 	[CLKID_HIFI_PLL]		= &t7_hifi_pll.hw,
- };
- 
- static struct clk_hw *t7_pcie_hw_clks[] = {
-+	[CLKID_PCIE_PREDIV]		= &t7_pcie_prediv.hw,
- 	[CLKID_PCIE_PLL_DCO]		= &t7_pcie_pll_dco.hw,
- 	[CLKID_PCIE_PLL_DCO_DIV2]	= &t7_pcie_pll_dco_div2.hw,
- 	[CLKID_PCIE_PLL_OD]		= &t7_pcie_pll_od.hw,
-@@ -973,12 +1067,14 @@ static struct clk_hw *t7_mpll_hw_clks[] = {
- };
- 
- static struct clk_hw *t7_hdmi_hw_clks[] = {
-+	[CLKID_HDMI_PREDIV]		= &t7_hdmi_prediv.hw,
- 	[CLKID_HDMI_PLL_DCO]		= &t7_hdmi_pll_dco.hw,
- 	[CLKID_HDMI_PLL_OD]		= &t7_hdmi_pll_od.hw,
- 	[CLKID_HDMI_PLL]		= &t7_hdmi_pll.hw,
- };
- 
- static struct clk_hw *t7_mclk_hw_clks[] = {
-+	[CLKID_MCLK_PREDIV]		= &t7_mclk_prediv.hw,
- 	[CLKID_MCLK_PLL_DCO]		= &t7_mclk_pll_dco.hw,
- 	[CLKID_MCLK_PRE]		= &t7_mclk_pre_od.hw,
- 	[CLKID_MCLK_PLL]		= &t7_mclk_pll.hw,
-
+ static const struct of_device_id sun4i_usb_phy_of_match[] = {
+ 	{ .compatible = "allwinner,sun4i-a10-usb-phy", .data = &sun4i_a10_cfg },
+ 	{ .compatible = "allwinner,sun5i-a13-usb-phy", .data = &sun5i_a13_cfg },
+@@ -1029,6 +1053,7 @@ static const struct of_device_id sun4i_usb_phy_of_match[] = {
+ 	  .data = &sun50i_a64_cfg},
+ 	{ .compatible = "allwinner,sun50i-h6-usb-phy", .data = &sun50i_h6_cfg },
+ 	{ .compatible = "allwinner,sun50i-h616-usb-phy", .data = &sun50i_h616_cfg },
++	{ .compatible = "allwinner,sun60i-a733-usb-phy", .data = &sun60i_a733_cfg },
+ 	{ .compatible = "allwinner,suniv-f1c100s-usb-phy",
+ 	  .data = &suniv_f1c100s_cfg },
+ 	{ },
 -- 
-2.47.1
-
+2.43.0
 
 
