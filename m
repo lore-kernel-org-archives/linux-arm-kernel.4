@@ -2,74 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F84D606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 08:52:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09DF160A262E
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 08:55:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RBXofuTn;
-	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=t0oUOFnN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WqlrZsWA;
+	dkim=pass (1024-bit key) header.d=thingy.jp header.i=@thingy.jp header.a=rsa-sha256 header.s=google header.b=e+i7qDU1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=RsYMItJDGjrHVpsBae+2Bkubif+cifo7tAY0X9KJLzg=; b=RBXofuTnTN1w3W
-	Elkkvg/Y9Gid87muWryhHUjFFzGV/cGdY6SrSnWkeTA019TCYS0OH7MWeVv5FnJr8staX4y3E1ypD
-	8S98RCbZfxj0zsWEnhYZOOZIzDLsN4rhSA8DyAW8awcnb6MaKYW+EbMGdgVEpuuE6uPr5CTbcZmq4
-	kuFzn6F4kKrI+CVzyCyWR+V+Zq7CqRd5LLZBnOZsv7m6b2UC441opNSVVwWwY0Z5ZKF2SFH3cV2YL
-	kp8oIArR9Wg27TZ6Gx8LiaBQR8dHmnLtUxIdaCN7E9syQufcPDsIUugwHmgyymCWFsdxptu80tbmq
-	mniMQh5VIFhr8tRgQEjg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=zFVorOji8RLB6rNBHYWUvZADN59ceO8CDwUyickXtzo=; b=WqlrZsWAt8+U7ykGCHlUquqZ5j
+	yMAkqaTyT8EdOoPEf99gcr4wiO5YcZSeqWM7Rou/xW3a0wJ8fSCru9MEiRuT6G3iElZRQV8fOkjsr
+	pL56iey9l3WMMyQcE50AsK7+5R6L01LTR6l7cBp6p0C4VQ+i/ZulX7mf0HO4pRHHVfFUOz33zGEVM
+	Yz7R3HHC4mSJUMBo5Kv7svRdovhruvQPjwU/26t2QNRLBxyzrxctvKJTD+KAUJgZv0/uujitF2jN8
+	6KRmvgRpbQfPuQx/WaSDG9b6gHnArEHT5gohy2ziZi+B6DFTunyWm0GeHJBNzSPO0ZIC4LaXvjpfI
+	Q7pVdkqQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZtC-0000000EEs4-3rnx;
-	Thu, 10 Dec 2026 08:52:34 +0000
-Received: from stravinsky.debian.org ([2001:41b8:202:deb::311:108])
+	id 1xbZwB-0000000EFL4-2u4N;
+	Thu, 10 Dec 2026 08:55:40 +0000
+Received: from mail-dl1-x122a.google.com ([2607:f8b0:4864:20::122a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZtA-0000000EEq2-0Trm
+	id 1xbZw8-0000000EFKB-2q31
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 08:52:33 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=RsYMItJDGjrHVpsBae+2Bkubif+cifo7tAY0X9KJLzg=; b=t0oUOFnN0hjft+EzSrk3FIwgJp
-	gbqUOi2HGOhIpZFJYKGsmfA6jEqnsoHaB10uef/VKQMmTBzZU1puFWFRYoraYGPjmJUB4zH5IK1M5
-	EBb8gXUOV7nGtcMFJk5CfcspmnDA53dxp4uPFU6xuSxXuYGStCSu4FHZ9wBX3dMoUDNClXdwxsuPE
-	uvX8UCIj6zCu56WA8G2/+FtpnmmOCdIWV4FNyOCLRuw2edt+G933GlbJucOetBMUMhgReYmoOpXyG
-	u/olkPiy35sGcxY4ZxeLFT891xYpcW8A/LYVePx5I+MwGgSBRBMPB0w/4c8xP276bG6tR2ccgLBWC
-	i539dxMg==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <emfox@debian.org>)
-	id 1xbZt2-000Pp3-0L;
-	Thu, 10 Dec 2026 08:52:24 +0000
-From: Emfox Zhou <emfox@debian.org>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>
-Cc: Daniel Palmer <daniel@thingy.jp>,
-	Romain Perier <romain.perier@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-watchdog@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] watchdog: mstar: add the M7642 watchdog
-Date: Thu, 10 Dec 2026 16:51:55 +0800
-Message-ID: <20261210085155.7-3-emfox@debian.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261210085155.7-1-emfox@debian.org>
-References: <20261210085155.7-1-emfox@debian.org>
+	Thu, 10 Dec 2026 08:55:38 +0000
+Received: by mail-dl1-x122a.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so701048c88.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 00:55:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796892936; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Ln2HQ66WFKfKCLs442C+93mRPfmtrV2uwzTikQ+LJlcVIMK7vZPzrktxASqnCUa7fN
+         6nm+WrCfhSynRWIOsikZ5LCJ6I7uxie42MtW5RJSQnCOB8gjjnCT2BeVLWApj7h9SRk0
+         o8E1Gyabqe4dg4rSy/zT8+8kd1c2dafvs6soJRrsjYIZyvMz6tDewCGYqspwW9FX0Eeb
+         iddhoFC+9uCxv7u7Hckyds8tk+p13nAIQJwbWUlWhVNmg2aZySi58wZWyJnbThSgbr83
+         KXARiJpih6TMif+2kbvpZzDULGbeqa8Ysr6aHSEitEUgSauKnYlrfeUX3hHzQfWinu4z
+         ONWA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=zFVorOji8RLB6rNBHYWUvZADN59ceO8CDwUyickXtzo=;
+        fh=RCbTlWjNIg8zQcSW/FfGYuO6EghhyiF4XApYF96Tof0=;
+        b=KJdXndEAKUpQrOEI7ToF6EOuAZ1PS+CURajO/BJVjjUVo14o0NnhRbfrIoBandZPz9
+         /fiFeUUB0MErbPlqlfX8I1laEmVKw7O5l0bulAxUkLPQoQktrzaXTQP/PBegLqINRHbs
+         PcI7D4tYW3dn81BflvG9liX8mdIf0iR67UoyCzfyUe4AGkdgF9w+HUaE12DOg9yC4KFp
+         10uVP7fvd/b+3iggYId2tq4so7ED7NOeNbZ9Ydj5UobPdSkydqZKXfa2P5d4MA0BwuL2
+         zEoSoAf3x12yy7pMFhSqgJD0uBDyBFROlX1Jr8YFre7DzVJSAs4wv8Pj4oFnu8jglGHr
+         iS5w==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=thingy.jp; s=google; t=1796892936; x=1797497736; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zFVorOji8RLB6rNBHYWUvZADN59ceO8CDwUyickXtzo=;
+        b=e+i7qDU1iFIDpY1srw/MaVFi1UNnsBSVcSugtPpcCWOGzjLZqJkT4CLWiC78pXLLLQ
+         GA1crB47kAF3QNQqmTP2YJUByAtQXphu34n/IztEPvSywtPA0NCtESIfyiCOpAKfw4Kh
+         xcxJCzT9ErJNQeB8gOPdJqBj2RxLiWFx7ruus=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796892936; x=1797497736;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=zFVorOji8RLB6rNBHYWUvZADN59ceO8CDwUyickXtzo=;
+        b=sY5846HKDSygwcxXFLHdlWzAYHpw6ElIUGC3ict1YOiJ7BfJAQxpPaXGJVGDznTaqh
+         Djy0OKt/J7CVUbppg/2bDyvB6OhMCqvwab2CDEIIu/5nESFck/yrSWLBba/23tKfmzgy
+         +YZzDNfujanz1b/2cPsLFSnIEerW5DCHe+xrCw4XdxaFwMr4JkIiPjYpJCtSFFxcBr4n
+         0YSlgE9UnDz8+FNBlmi61jDdWBeeSfX4Twi0GA68y7Ejkd8twaXh9GcRr6pyaX+yDsNs
+         HGvYtzciDLEvSocAOXIGERkBzhyYk3juKcB8Ib0S51X28jaGsvQ97hYY5i0SJ9mL7p37
+         FIug==
+X-Forwarded-Encrypted: i=1; AL+hErFKoQ8XW3/8Ad8A6AnC/7Cd45yr7hWmKmvUyHGci23C2ckMSuQe+fvX2YiGHL2xQxCTctPq2VEz/2NMpzHBQj7V@lists.infradead.org
+X-Gm-Message-State: APuU4Z83lhhp9wHIjI6ypPPufll08KMgq+IT3BxRIJTRFM9ZnV+K2i5I
+	JE9iMG+vb4jNuDYeT0FjIgQ5HWdDE7o/wle+lc7M3eh3/uEkxxRnWZge0STr5NTOPwZShKkRHOv
+	ieZO5LdH2hnMBo6iGiup8HRQzkQABC0Kt+XqbbRBNSg==
+X-Gm-Gg: AZFdTZe3C1pQZ25e2JtQ3+qJ1UkwBW4B8lEe6B75r9p6bBxi4EaoU/GxfBEVPCV21l2
+	WPXnbXex0ECpelnkFarMOCCGsz0SUkOAij8Tm3ZNwh2UsLdUwcNJSGW78mstI9v/6aX+ei5Zrh2
+	2+vHC2OWV3EoPc/oaBIW5WM7F5Bqj+ghVsjCKesHPoFN9+Twoh1Boj9b5wvC31WAeSwcTL5s57O
+	7xalzpAoNkPz267yKiPM9iEI7tvB1pthtt19E8HqZ+1k/GJiXEtLhdCTMyZfwtsmxGsU9sGzWhp
+	x1TxFY+M4TC1NXfn9pM2xZroWSbdaLMbkp7cvNuDKPQytgw7BLhO/ZrcvTwvMqWFzPqPL2pS224
+	C1hL8I9YuymwxCYoCOL1uoss1ExzNHTvBKAq07kmMdck76xys8CUga+RL5l8=
+X-Received: by 2002:a05:701b:2815:b0:1b5:5fe5:78d1 with SMTP id
+ a92af1059eb24-1b5fe8139f3mr4470019c88.11.1796892935717; Thu, 10 Dec 2026
+ 00:55:35 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Debian-User: emfox
+References: <20261210085155.7-1-emfox@debian.org> <20261210085155.7-3-emfox@debian.org>
+In-Reply-To: <20261210085155.7-3-emfox@debian.org>
+From: Daniel Palmer <daniel@thingy.jp>
+Date: Thu, 10 Dec 2026 17:55:24 +0900
+X-Gm-Features: Aa3M54qMshVGg8XZkrUEsfMDx7NfHCZJuW9o6B8rETvXEc8cJievi-nQPdciHWk
+Message-ID: <CAFr9PXn_ofCNYdMWqA731izLX4KmJH7i-yFSiZSxot2qRj_Jcg@mail.gmail.com>
+Subject: Re: [PATCH 2/2] watchdog: mstar: add the M7642 watchdog
+To: Emfox Zhou <emfox@debian.org>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, 
+	Romain Perier <romain.perier@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-watchdog@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_005232_158186_735B6839 
-X-CRM114-Status: GOOD (  23.86  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261210_005536_939033_A27A8D9B 
+X-CRM114-Status: UNSURE (   8.55  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.0 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,221 +117,27 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The block sits at 0x1f006000.  Writing 1 to the kick register loads the
-counter and starts the countdown; a zero timeout disarms it.  The current
-count cannot be read back, so the driver caches the timeout it programmed
-and a ping simply loads the counter again.
+Hi Emfox,
 
-The node is already in the SoC devicetree that is under review.
+On Thu, 10 Dec 2026 at 17:52, Emfox Zhou <emfox@debian.org> wrote:
+> + *     0x00    byte, write 1 to load the counter
+> + *     0x10    u16, timeout in ticks, low half
+> + *     0x14    u16, timeout in ticks, high half
 
-Signed-off-by: Emfox Zhou <emfox@debian.org>
----
- drivers/watchdog/Kconfig     |  12 +++
- drivers/watchdog/Makefile    |   1 +
- drivers/watchdog/mstar_wdt.c | 156 +++++++++++++++++++++++++++++++++++
- 3 files changed, 169 insertions(+)
- create mode 100644 drivers/watchdog/mstar_wdt.c
+Looks a lot like:
 
-diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
-index 9123f72b2fae..f871ba3aa7cb 100644
---- a/drivers/watchdog/Kconfig
-+++ b/drivers/watchdog/Kconfig
-@@ -2328,6 +2328,18 @@ config PCIPCWATCHDOG
- 
- 	  Most people will say N.
- 
-+config MSTAR_M7642_WDT
-+	tristate "MStar M7642 watchdog"
-+	depends on ARCH_MSTAR || COMPILE_TEST
-+	select WATCHDOG_CORE
-+	help
-+	  Watchdog timer built into the MStar M7642 (MediaTek MT9652) TV SoC.
-+	  It is clocked from the 12 MHz crystal and can only be kicked or
-+	  programmed; the current count cannot be read back.
-+
-+	  To compile this driver as a module, choose M here: the module will be
-+	  called mstar_wdt.
-+
- config WDTPCI
- 	tristate "ICS PCI-WDT500/501 Watchdog timer"
- 	depends on PCI && HAS_IOPORT
-diff --git a/drivers/watchdog/Makefile b/drivers/watchdog/Makefile
-index 9ac406677aba..eae24b1d8ab7 100644
---- a/drivers/watchdog/Makefile
-+++ b/drivers/watchdog/Makefile
-@@ -244,3 +244,4 @@ obj-$(CONFIG_MENZ069_WATCHDOG) += menz69_wdt.o
- obj-$(CONFIG_RAVE_SP_WATCHDOG) += rave-sp-wdt.o
- obj-$(CONFIG_STPMIC1_WATCHDOG) += stpmic1_wdt.o
- obj-$(CONFIG_SL28CPLD_WATCHDOG) += sl28cpld_wdt.o
-+obj-$(CONFIG_MSTAR_M7642_WDT)	+= mstar_wdt.o
-diff --git a/drivers/watchdog/mstar_wdt.c b/drivers/watchdog/mstar_wdt.c
-new file mode 100644
-index 000000000000..369f594ffc04
---- /dev/null
-+++ b/drivers/watchdog/mstar_wdt.c
-@@ -0,0 +1,156 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * MStar M7642 / MediaTek MT9652 watchdog.
-+ *
-+ * The block sits at 0x1f006000 and is driven by the 12 MHz crystal:
-+ *
-+ *	0x00	byte, write 1 to load the counter
-+ *	0x10	u16, timeout in ticks, low half
-+ *	0x14	u16, timeout in ticks, high half
-+ *
-+ * There is no register that reads the remaining count back, so the driver
-+ * caches the timeout it programmed.  Loading the counter also starts the
-+ * countdown, so a "ping" simply loads it again.
-+ *
-+ * Writing a zero timeout disables it: the block treats itself as stopped while
-+ * both timeout halves are zero.
-+ */
-+
-+#include <linux/io.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/watchdog.h>
-+
-+#define MSTAR_WDT_KICK		0x00
-+#define MSTAR_WDT_TIMEOUT_LO	0x10
-+#define MSTAR_WDT_TIMEOUT_HI	0x14
-+
-+/* The counter runs off the 12 MHz crystal. */
-+#define MSTAR_WDT_TICKS_PER_MS	12000u
-+#define MSTAR_WDT_MAX_MS	(U32_MAX / MSTAR_WDT_TICKS_PER_MS)
-+
-+struct mstar_wdt {
-+	void __iomem		*base;
-+	struct watchdog_device	wdd;
-+};
-+
-+static inline void mstar_wdt_write_ticks(struct mstar_wdt *wdt, u32 ticks)
-+{
-+	writew(ticks & 0xffff, wdt->base + MSTAR_WDT_TIMEOUT_LO);
-+	writew(ticks >> 16, wdt->base + MSTAR_WDT_TIMEOUT_HI);
-+}
-+
-+static int mstar_wdt_start(struct watchdog_device *wdd)
-+{
-+	struct mstar_wdt *wdt = watchdog_get_drvdata(wdd);
-+
-+	mstar_wdt_write_ticks(wdt, wdd->timeout * MSTAR_WDT_TICKS_PER_MS);
-+	writeb(1, wdt->base + MSTAR_WDT_KICK);
-+
-+	return 0;
-+}
-+
-+static int mstar_wdt_stop(struct watchdog_device *wdd)
-+{
-+	struct mstar_wdt *wdt = watchdog_get_drvdata(wdd);
-+
-+	mstar_wdt_write_ticks(wdt, 0);
-+
-+	return 0;
-+}
-+
-+static int mstar_wdt_ping(struct watchdog_device *wdd)
-+{
-+	struct mstar_wdt *wdt = watchdog_get_drvdata(wdd);
-+
-+	writeb(1, wdt->base + MSTAR_WDT_KICK);
-+
-+	return 0;
-+}
-+
-+static int mstar_wdt_set_timeout(struct watchdog_device *wdd,
-+				 unsigned int timeout)
-+{
-+	struct mstar_wdt *wdt = watchdog_get_drvdata(wdd);
-+
-+	wdd->timeout = timeout;
-+
-+	/*
-+	 * Only reprogram while the watchdog is running: writing a timeout to a
-+	 * stopped watchdog would start it.
-+	 */
-+	if (watchdog_active(wdd))
-+		mstar_wdt_write_ticks(wdt, timeout * MSTAR_WDT_TICKS_PER_MS);
-+
-+	return 0;
-+}
-+
-+static bool nowayout = WATCHDOG_NOWAYOUT;
-+module_param(nowayout, bool, 0);
-+MODULE_PARM_DESC(nowayout, "Watchdog cannot be stopped once started (default="
-+		 __MODULE_STRING(WATCHDOG_NOWAYOUT) ")");
-+
-+static const struct watchdog_info mstar_wdt_info = {
-+	.options	= WDIOF_SETTIMEOUT | WDIOF_KEEPALIVEPING |
-+			  WDIOF_MAGICCLOSE,
-+	.identity	= "MStar M7642 watchdog",
-+};
-+
-+static const struct watchdog_ops mstar_wdt_ops = {
-+	.owner		= THIS_MODULE,
-+	.start		= mstar_wdt_start,
-+	.stop		= mstar_wdt_stop,
-+	.ping		= mstar_wdt_ping,
-+	.set_timeout	= mstar_wdt_set_timeout,
-+};
-+
-+static int mstar_wdt_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct watchdog_device *wdd;
-+	struct mstar_wdt *wdt;
-+
-+	wdt = devm_kzalloc(dev, sizeof(*wdt), GFP_KERNEL);
-+	if (!wdt)
-+		return -ENOMEM;
-+
-+	wdt->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(wdt->base))
-+		return PTR_ERR(wdt->base);
-+
-+	wdd = &wdt->wdd;
-+	wdd->info = &mstar_wdt_info;
-+	wdd->ops = &mstar_wdt_ops;
-+	wdd->parent = dev;
-+	wdd->min_timeout = 1;
-+	wdd->max_timeout = MSTAR_WDT_MAX_MS;
-+	wdd->timeout = 10;
-+	watchdog_init_timeout(wdd, 0, dev);
-+	watchdog_set_nowayout(wdd, nowayout);
-+
-+	watchdog_set_drvdata(wdd, wdt);
-+	watchdog_stop_on_reboot(wdd);
-+	watchdog_stop_on_unregister(wdd);
-+
-+	return devm_watchdog_register_device(dev, wdd);
-+}
-+
-+static const struct of_device_id mstar_wdt_of_match[] = {
-+	{ .compatible = "mstar,m7642-wdt" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, mstar_wdt_of_match);
-+
-+static struct platform_driver mstar_wdt_driver = {
-+	.probe	= mstar_wdt_probe,
-+	.driver	= {
-+		.name		= "mstar-m7642-wdt",
-+		.of_match_table	= mstar_wdt_of_match,
-+	},
-+};
-+module_platform_driver(mstar_wdt_driver);
-+
-+MODULE_AUTHOR("Emfox Zhou <emfox@debian.org>");
-+MODULE_DESCRIPTION("MStar M7642 watchdog");
-+MODULE_LICENSE("GPL");
+drivers/watchdog/msc313e_wdt.c
+The stuff we did manage to get mainlined so far is called msc313e
+because that's the chip I was working on.
+
+Thanks,
+
+Daniel
 
