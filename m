@@ -2,63 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFA4C606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 09:31:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E49606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 09:33:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dbY7O1DI;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EkBoVV8r
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zHvFOZtH;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X6Fg7jef
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=rpmvdWTkTfxCf0NLroymGyGN4HajAt920jiLNwNWixQ=; b=dbY7O1DIRFtaxAs8DBVT1bLBGv
-	Ak6MBc24akFQnhyeQXA6fxe26uHKZMXQ2UnZYs6flquUZgOHhskGxWzXXTPgNIvFf6vF+mqGghRhg
-	FlDfxFR5t1j1cZGsCF32TZcFnSQeBWzgtFzcdYOLsnPifLODplSFkDXvNTRbcxFNX/q3dE443jFWT
-	f4rz6YPlIikXAiq8d73E4gDCHv4LXIYjvaZZMrYX38UzewW92xbWvey+r9GKUoCZVeg3uJJGZOYMx
-	qWEEnMRJkj9GUGzCmY2o/JLt54+nXuks7Fx4L3c+Psa64Pu65C887nWRsJZ7QLFuj1JZ6XdoTPn2P
-	GTrxBQoA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:References:Cc:To:From:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=snpk4p99OyNz+i/d8Skmb4V7R2IVpYHNeeBiReW2L5s=; b=zHvFOZtHoDfHxo
+	S93rg/P3r2O5bBUgp1yVhZeOFV7VZIDKVQm9ip4Z0aCpnvOQ/W7SqaQnxP7eCZWw14BCtjdk1V9P2
+	A/EtHEPZ6TYJihgVvM8dQo2VvaV0WEb/DvFxRO/C6kt9hFetLSIrcDE2AXc9KnAfaNrkYPiYD7GS+
+	0l/EsAkTr9PTtoXhxDB4g1SVJTL35wjXj8ra9hHMmRK11Afu8+HHP8NXDQyh4BH5SqIbfowKGj7sj
+	nPcRCjiMgqa6kqT85KPe6R5SvfxXmu0tt8Y4KqNjR5bc35q7W7vpHFaIp0cvgmiwrFV+xWjoUdCyQ
+	cbdwLe2EPPYTdhLvxhFg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbaUu-0000000ENJz-3LQA;
-	Thu, 10 Dec 2026 09:31:32 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xbaWY-0000000ENhW-0YXN;
+	Thu, 10 Dec 2026 09:33:14 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbaUt-0000000ENIN-146n;
-	Thu, 10 Dec 2026 09:31:31 +0000
+	id 1xbaWW-0000000ENh5-3fik;
+	Thu, 10 Dec 2026 09:33:13 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0740F40882;
-	Thu, 10 Dec 2026 09:31:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FE7B1F0092B;
-	Thu, 10 Dec 2026 09:31:29 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 337EC62465;
+	Thu, 10 Dec 2026 09:33:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A18691F00A04;
+	Thu, 10 Dec 2026 09:33:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796895090;
-	bh=rpmvdWTkTfxCf0NLroymGyGN4HajAt920jiLNwNWixQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EkBoVV8rs6JPoQ+/rRmclfX/VzqAOJm4JR6qz+g7g5uYxDMN/lKIoKtEahn9l/ZaR
-	 8+HWpiPrUxIRciMXzFpM+d69yRm1Xmr3telqmza7FoQBH+ye/sidBhqUahIj4A98fH
-	 xDdfXV17DNexwJQzhcu9563slrB7Oe02FOXpSs25L1s02ofvHmfMmfH/gJtaYwpp2g
-	 YMCxEzgjWEogpj+xRDQzZHV6zyTxOAnBM3rN75r6Vdcdxic/L4RoLPchYvi6cpJ/8t
-	 Bgqn7M+0ewMxk03v6P8VOyUwWy5EIDgRbZJ2paL7uacULdKQ9IInP6m3EMsIKQnAvF
-	 3D1m2Rh0cXGOA==
-Date: Thu, 10 Dec 2026 10:31:27 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Weihong Guan <weihong.guan@gmail.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Heiko Stuebner <heiko@sntech.de>, Ondrej Jirman <megi@xff.cz>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH 2/2] nvmem: rockchip-otp: Add support for RV1106
-Message-ID: <20261210-pigeon-of-luxurious-performance-e58aac@quoll>
-References: <20261203122416.682071-1-weihong.guan@gmail.com>
- <20261203122416.682071-3-weihong.guan@gmail.com>
+	s=k20260515; t=1796895191;
+	bh=snpk4p99OyNz+i/d8Skmb4V7R2IVpYHNeeBiReW2L5s=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=X6Fg7jefLspfGzea5HjYlbgfbVReGFMgYE6Dr7jr1n90VXnaaxLJGYzkx5XQPW8Dy
+	 ndAXsaIITb6M/56kR1ltU74bzCYBOthAageFXrelWqmC8kR8+ZYXZdR+KGTH4zQtsv
+	 LwXM/IK+bBEw/IcoZYb4RgIYk7DbVq9ld+bBi4IaVH9u+K1iBlya5uXFfkjhIQsVY6
+	 EB1ZTBLN24FC2GGJnuJBxPYZw0oYO1PbKUMkRWenvVVo/DJ6Z1U6wcbcHZOajVr+4u
+	 /ro1/HLRKynaguAPau8ss7hcD2GpK8ek6X63hH2AvM/UGba27WNd+9pGXalFovL+3F
+	 r/+5Atep2ox2A==
+Message-ID: <eb7978a4-d460-467c-bcb4-9931501b4f89@kernel.org>
+Date: Thu, 10 Dec 2026 10:33:06 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261203122416.682071-3-weihong.guan@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] nvmem: rockchip-otp: Add support for RV1106
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Weihong Guan <weihong.guan@gmail.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+ Ondrej Jirman <megi@xff.cz>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
+References: <20261203122416.682071-1-weihong.guan@gmail.com>
+ <20261203122416.682071-3-weihong.guan@gmail.com>
+ <20261210-pigeon-of-luxurious-performance-e58aac@quoll>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261210-pigeon-of-luxurious-performance-e58aac@quoll>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,62 +115,30 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 12:24:12PM +0000, Weihong Guan wrote:
-> The RV1106's OTP is read as the RK3568's: 16-bit words through the same
-> user-mode sequence, 0x80 bytes, as in Rockchip's own driver for it. It
-> only needs two more clocks, so add its data with its six clocks and the
-> compatible. The RV1103 uses the same block and compatible.
+On 10/12/2026 10:31, Krzysztof Kozlowski wrote:
+>> +
+>>  static const struct of_device_id rockchip_otp_match[] = {
+>>  	{
+>>  		.compatible = "rockchip,px30-otp",
+>> @@ -416,6 +428,10 @@ static const struct of_device_id rockchip_otp_match[] = {
+>>  		.compatible = "rockchip,rk3588-otp",
+>>  		.data = &rk3588_data,
+>>  	},
+>> +	{
+>> +		.compatible = "rockchip,rv1106-otp",
 > 
-> Tested on a Luckfox Pico Plus (RV1103), the node as in the binding: the
-> OTP reads "RV" 0x1103 at offset 0 and again at 0x68.
-> 
-> Assisted-by: Claude:claude-opus-5.5
-> Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
-> ---
->  drivers/nvmem/rockchip-otp.c | 16 ++++++++++++++++
->  1 file changed, 16 insertions(+)
-> 
-> diff --git a/drivers/nvmem/rockchip-otp.c b/drivers/nvmem/rockchip-otp.c
-> index 7eb834516..43712b6f0 100644
-> --- a/drivers/nvmem/rockchip-otp.c
-> +++ b/drivers/nvmem/rockchip-otp.c
-> @@ -387,6 +387,18 @@ static const struct rockchip_data rk3588_data = {
->  	.reg_read = rk3588_otp_read,
->  };
->  
-> +static const char * const rv1106_otp_clocks[] = {
-> +	"otp", "apb_pclk", "phy", "sbpi", "arb", "pmc",
-> +};
-> +
-> +static const struct rockchip_data rv1106_data = {
-> +	.size = 0x80,
-> +	.word_size = sizeof(u16),
-> +	.clks = rv1106_otp_clocks,
-> +	.num_clks = ARRAY_SIZE(rv1106_otp_clocks),
-> +	.reg_read = rk3568_otp_read,
-> +};
-> +
->  static const struct of_device_id rockchip_otp_match[] = {
->  	{
->  		.compatible = "rockchip,px30-otp",
-> @@ -416,6 +428,10 @@ static const struct of_device_id rockchip_otp_match[] = {
->  		.compatible = "rockchip,rk3588-otp",
->  		.data = &rk3588_data,
->  	},
-> +	{
-> +		.compatible = "rockchip,rv1106-otp",
+> Undocumented compatible.
 
-Undocumented compatible.
+No, my bad, it's documented,
 
 Best regards,
 Krzysztof
-
 
