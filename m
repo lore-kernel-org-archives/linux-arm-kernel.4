@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C80606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3D1D606A32E
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 20:14:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eBcMLjpe;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ka+g9e5W
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h1SEg7O0;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azBX0Pb/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,71 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=7tw9tmUhPM3ddD58P6TzBvGUJ6HaspLGQQmwyZWw8dQ=; b=eBcMLjpePxy+lEZl6PZSUvsOzs
-	sn0ZOQv5SGtXx16/pfXSmB0l9mimbgfZmOxTv+FqJxo6Mlg5WTI0l4WSafdjUITTUJIdk395lhS7H
-	p0wzpgN/EM4zNTjAiB68BrAjJUP8w3REi25LFRwJ0F8Kl5rBFHz4u2K/r4ieu+LJbNHFQJEHhW6FU
-	wpn/N/ELjkDAUSeIn2q/hUC7zBIJu5FXnfn/+XG7SU1zKV75vP+T539wc7IYioSip9TmcaIQQyQDv
-	Q8aR8/BBSioN4/rTZvmamyb9S9TdldHLpvHjn+veSgVa2GnMs/hosPtWOvukI9StSzmO3B92lDLsa
-	3H8zDPcg==;
+	bh=ko8str36Y12VEA9xT5kCWL6hEqZTLIJjFfZDzsoUQ7s=; b=h1SEg7O0i5l6II486s7EBKGtnv
+	tsjjhQnWcjWUgg4Re5bFbXaJST0QtxLhSWyQC9qnFENpAhXV2gU1xlsHCVj53cH6o5G5D7ZpSm3iJ
+	CA8i0cN4qPcacWbZ+L67RZ39j4y7abAkI/pfN3d38bPCU0vNjuvYPQJmH83pK9mdKpLT2kqHgTmdY
+	CMBYobFFGyxKdX1QOR9HuHefWy661xTRcHqyfl3GEMsbxZpNdbiAR1LFnJnXq85RQo59dzPxj7n3+
+	KZzE4kLimzpOeAGyEqLHzTPiYYiiLHSSr6Ulpavj8S7DPGIQiXziTjTDJQ54wc13LoHF0DOVTJ8dN
+	lx/8dDiQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbkXF-0000000GVaE-26Qd;
+	id 1xbkXF-0000000GVah-3I6Q;
 	Thu, 10 Dec 2026 20:14:37 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbkXD-0000000GVZ0-3s9c;
-	Thu, 10 Dec 2026 20:14:35 +0000
+	id 1xbkXE-0000000GVZP-17DC;
+	Thu, 10 Dec 2026 20:14:36 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4C948438D5;
-	Thu, 10 Dec 2026 20:14:35 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0B2FF44E70;
+	Thu, 10 Dec 2026 20:14:36 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796933675;
-	b=PX1e6xQVeYg8M9M7jM2kOHBiMc+1smrscWo7ix+FiyxAotEMYWc/9agRv36+eagwB9pu
-	 wuoMsPPw3PJ2U9Ikr8hB1E4Ft0D/ug80QCnUipULjZJH1nWjgj07NifqpflRThMyFyyjY
-	 zFyrXmCCEE3apuft8ry1o5iBg1iqg8vrKI7iABiuIdRye1g/F+9hkWnzVWdIekrgxoDsP
-	 OdVVyibki/uFqBU/1c6cJdpBCtFR82pm8srW8Z9AwC5lsJ+4GLjH9VbQvp2e/HV4YaCQU
-	 /MHmEQr8yLQF9F/X95jSMlJkxW6Q6haiJPXqj6Odl3DTPc5y9W68olQ3XkenrzzXA+A==
+	b=xb7XuA3LE6vYVMfhNjm/4fnobbQ0hf8tW0IlT37xe+F8Ymq1qxI+ofHIr3C8vQtkEnwW
+	 nGoYQrvScFXrzaDIm0kELrl+tumDVBD7OxbzsSxkFZiTEpyukGU5kQGRESOaKYdFy3RcI
+	 AE4rwUHYDPLLIEYK/kCsCdi/ncsd87NMp1JNk0d218U8rzo9sruRs6uBT54WsWu+zuazm
+	 P/7urEFTRUDbzhu9FlQru0xy2pBzCQH+tu/qtqsAOCLkxfCLUDH176p4NREtYaEFvN2/h
+	 t8axVn/u1lWqXbZJHspmZgy7YdsFPoL6GJbtflsfIeiT1S/1BCiPqr9KdRzZnRhouJA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796933675;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7tw9tmUhPM3ddD58P6TzBvGUJ6HaspLGQQmwyZWw8dQ=;
-	b=a4cq+xheU7WlSMOfidxe0BsMyD9rKBlQzuqEZ8pYeRkc4tRAXi4ANBxXzigBJTM0tkgA
-	 zGo3huvms3gAWU2ftG3qgpGqlGyp0veaRRIwQu2fN2X3UTqhE2LTY33wwR+4vjJCVElPI
-	 XekBpFqNpky9IRHzdrSolEhrB8NQU7RfT0p8RfG40n5ZaKJMZREnIAAabyF7tWUeb31NF
-	 +JNXZSrcejBf+NZWVVk0be4i2YvQM3hChlafBdScXBjeWUJ1MspB0Afer0HD4RSKccCse
-	 SzLur+QV0icc0AyMPhvuBy7lrlw9g3VnY3B8aLPj0LO0/94YqMIugJ4TIrKb1ynuz7A==
+	bh=ko8str36Y12VEA9xT5kCWL6hEqZTLIJjFfZDzsoUQ7s=;
+	b=e4vOyKwcEaN6s/0kSlyUIgEFUcBGQPo1R4L1i6mzRYqrOk4FwfJ5a1HS3F1P9c2UXsaf
+	 TFHOdUehkh+PGuNNK0Br4ISlvEwUZjLgsDUcirSqRIe/h69u8jPLu3NFQh1sIXNnyob8u
+	 9qmeBr4Gw2SkA713/bOHjcCCGuQOXECS5nk9xerx2A7jxOq09Bp2ajAcMW3ojKcPEMo5M
+	 z0Ntlf74VOv3Q2HZskxmAZub0YXpVF/SzBne82nnRLSPcyn7XOAGVRpMRURhmXmd0pyIP
+	 0tnAbqy+ktpMEb6gMoerP9F2uVRIw5lI311MGQIlDMZOqI19IbkSpTY36lRrbK2UZaQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 674F51F00A04;
+	by smtp.kernel.org (Postfix) with ESMTPS id 9538D1F00A06;
 	Thu, 10 Dec 2026 20:14:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796933675;
-	bh=7tw9tmUhPM3ddD58P6TzBvGUJ6HaspLGQQmwyZWw8dQ=;
+	bh=ko8str36Y12VEA9xT5kCWL6hEqZTLIJjFfZDzsoUQ7s=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Ka+g9e5W1I3bcxFOycta9ZBAaO5zEKwf7iXHlGjkE3YdciJGYYeC8TQ5MXjhjop/B
-	 174sh2gqg0yDw6js5kk86pf7wHhn6EIkHW5qqGr39KrwBdmRg7c6ExvpL2V15rZCRX
-	 eI/NtidFaDlLldETy3Do0xDbleI0FHXqwWaCl4RL/5Mkx6SNgtwHMua5zKIvl8rwBx
-	 ku19IHgx2vX10sMXmb89AEjR6r63EhtqoxIVEu43jfyz+h+4nvI4BR28JhmSN5w/Uf
-	 kLXEwKfSr1SGKdyXvii6RhC7V5cNTdwv8+nk5mpH7D7y3czahyvKTrBuQ8XB+u/JOq
-	 T1z+/lmjaoskw==
+	b=azBX0Pb/prXDqNOYl1bP3cHtAeBY36+3F+iALzzlX+MAsV5WSZOPpauYXzNhW0Azx
+	 aAtOtfG10R4wUDbqhEDtJUkz4hABHVS5VB8w7zth+Ds901DTxyix5efmCrX+hDLzpN
+	 FjzKv3UGiyFYYjRLQahPmRBS0TBY24CS7vdHFW1aeWEKSRBW0a6J8FrA8uBBGUi6vr
+	 UdVuU128/y8H4sQ8qdf+f+Vji7VbiK1aP0MaebT07t3TU/Catq3ssiKJEJkfHqtgZf
+	 QnBCzdbj24+RHLrLDbuVe/xsWBogDbbR1LHcyV+xCZ6dtitTVcWDgO2BkDVhEjwKbH
+	 CQ5dxZfYFhqoQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E8134522C3;
-	Thu, 10 Dec 2026 20:14:33 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2135A522C7;
+	Thu, 10 Dec 2026 20:14:34 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 20:14:34 +0000
-Subject: [PATCH v5 2/3] iommu/arm-smmu-v3: Enable an optional clock
+Date: Thu, 10 Dec 2026 20:14:35 +0000
+Subject: [PATCH v5 3/3] arm64: dts: rockchip: Add the clock and reset of
+ the RK3588 PCIe SMMU
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-smmu-v3-pcie-pd-v5-2-05caafd9401b@gmail.com>
+Message-Id: <20261210-smmu-v3-pcie-pd-v5-3-05caafd9401b@gmail.com>
 References: <20261210-smmu-v3-pcie-pd-v5-0-05caafd9401b@gmail.com>
 In-Reply-To: <20261210-smmu-v3-pcie-pd-v5-0-05caafd9401b@gmail.com>
 To: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
@@ -95,11 +96,11 @@ Cc: Pranjal Shrivastava <praan@google.com>,
  Finley Xiao <finley.xiao@rock-chips.com>, 
  Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796933673; l=1662;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796933673; l=1037;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=LuX+0B+5GWEqM1vVKdPfhhp2WjYXTVvsqi47KWK1Byo=;
- b=CREGENh8ewNe6h2duNWUUXyMCytbtkQcBoYTneSQO0kyPTDsBV2oO/xjQ3GQqJ8Yr9hubyRmy
- E86GUH7obwNCJeQUs12cd2KzmvYuCMhZd+0Q29zcyjmXHGId8gRC0mb
+ bh=t/g+pNBiRoD0rdFZrx0NxcKY5w4/gVZZrK4FzRkJKzY=;
+ b=iVJ/Xb/o0IelT0ARALHXKgpmP56JecO6fUhWkZWdsUAn45G6ATsALsOyGzhdTdah2Rya5zrTU
+ /01wKfJ65y0Azs0rS+GAt2RV7ihLa2DiKItL6GhtXQcXIZ74IJ6Esfi
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -127,50 +128,29 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-On the RK3588 the PCIe SMMU's clock is gated as unused when no PCIe
-controller holds it, and the CR0 write at shutdown then hangs. Enable
-the clock from the firmware node, if any, while the driver is bound.
+With no PCIe controller enabled (e.g. Orange Pi 5, M.2 in SATA mode),
+ACLK_MMU_PCIE is gated as unused and reboot hangs in SMMU shutdown.
 
 Fixes: da92d3dfc871 ("arm64: dts: rockchip: enable the mmu600_pcie IOMMU on the rk3588 SoC")
 Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-Reviewed-by: Heiko Stuebner <heiko@sntech.de>
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ arch/arm64/boot/dts/rockchip/rk3588-base.dtsi | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-index 100b34f07032..beea222dcf57 100644
---- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-+++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-@@ -12,6 +12,7 @@
- #include <linux/acpi.h>
- #include <linux/acpi_iort.h>
- #include <linux/bitops.h>
-+#include <linux/clk.h>
- #include <linux/crash_dump.h>
- #include <linux/delay.h>
- #include <linux/err.h>
-@@ -5786,12 +5787,19 @@ static int arm_smmu_device_probe(struct platform_device *pdev)
- 	resource_size_t ioaddr;
- 	struct arm_smmu_device *smmu;
- 	struct device *dev = &pdev->dev;
-+	struct clk *clk;
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
+index aa69fd3793fd..45c1bb335447 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
+@@ -559,6 +559,8 @@ mmu600_pcie: iommu@fc900000 {
+ 			     <GIC_SPI 374 IRQ_TYPE_EDGE_RISING 0>,
+ 			     <GIC_SPI 367 IRQ_TYPE_EDGE_RISING 0>;
+ 		interrupt-names = "eventq", "gerror", "priq", "cmdq-sync";
++		clocks = <&cru ACLK_MMU_PCIE>;
++		resets = <&cru SRST_A_MMU_PCIE>;
+ 		#iommu-cells = <1>;
+ 	};
  
- 	smmu = devm_kzalloc_obj(dev, *smmu);
- 	if (!smmu)
- 		return -ENOMEM;
- 	smmu->dev = dev;
- 
-+	/* Before the firmware probe, which may take a CMDQV reference */
-+	clk = devm_clk_get_optional_enabled(dev, NULL);
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk),
-+				     "failed to enable clock\n");
-+
- 	if (dev->of_node) {
- 		ret = arm_smmu_device_dt_probe(pdev, smmu);
- 	} else {
 
 -- 
 2.55.0
