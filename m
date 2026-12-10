@@ -2,156 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 809F9606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 18:52:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34085606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 18:54:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jYUYsw6f;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ztVACIW/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MJG7SQe2;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=maqrMVaF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KeLAVOberaYQy8ix7R60frjEgq4QlCl2dytMRD7FKdA=; b=jYUYsw6fMX3JUkBBJZQUqimTtq
-	2MU9QhZ/cL2iJzO73SXmWclJqoNVpe14MzT1CZLJuNNej4+vnKaxMsvtvQPuUINS8YgIBdPniAXn/
-	y4BGoeJ1VM5eMYcD6f1nQfD8f7v+SOrWug7o2P96QmgIbohyyWRmgqtaso/SjnN2cBdtO8q+WLjts
-	MS1JT+ygnBY9BEhHYFJ+OnefWoBdLhdnK7ppVOH8BY4B1EG9cfq4q8NKQsYZdr0Wg3oxF65uSrEv6
-	vWfmju4CGTqfocaCxL0/rT4Nibwd017hsrq61gMocqT5r5nlzekSMPRe6Glm2lDo0cEt2+wu6smxT
-	HV84DFfQ==;
+	bh=MVv05lSBU+ikcZWNSvGlsxPJKM2wrxelX9tgmcJYACQ=; b=MJG7SQe203tIFU6KMn/87s6x8b
+	g3KcQ0JZ2LISXRynTw2lBlI99wBH/1LnM0sG9bvbAXduGqQMNcBKlJElUuSxCWJv8ROm6CKxa3bho
+	3dwevXWv2iFuqgYyJKIRiHj1W+uKkhtM/GNA07oyh/It2KrNKRNyQl2f7NS3ExEnzf1wdC6rmDHo+
+	88P5tvujXtKElAli4fDBQQ8h2z2U2M/1jKsyCfQdS6JgCV1ZF4Mee3wfMN31i5NaN0TGGtmKmOK0z
+	Vvi/LURtcJ9AmuiFG//24eTSw2Hki/Wblm1Fm+MryqZuMlFLp+IWkJUTfVrvYyURhhnHJ6BSPeQVl
+	BY82gB9g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbjFM-0000000GLOc-3MGT;
-	Thu, 10 Dec 2026 18:52:04 +0000
-Received: from mail-westusazlp170100005.outbound.protection.outlook.com ([2a01:111:f403:c001::5] helo=BYAPR05CU005.outbound.protection.outlook.com)
+	id 1xbjHu-0000000GLd8-0RzL;
+	Thu, 10 Dec 2026 18:54:42 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbjFJ-0000000GLOC-1kPG
+	id 1xbjHt-0000000GLcv-2Z0c
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 18:52:03 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=H8i2SpwaN2E17IkWIxAMlF2hjhNwODa9yjHjlNgHgPg+ICWRceQesScw1/TVEoH3RVQpwUy8OXd9j4ZH9O2ya+sKKg6X9OMOEQPb6ySBFrYzY8kDj5fUB0Rn+L3IWgy0AUOCPB3VVYAkjW95amv7ObqHn6yP2oIIfDkFfGoxX9p6I2udgJ8tQYq+mAr7wqChdVymYze+cQl1wAzTYGI6bzcnGCVMHwQ3vZ/Tq6Yn9vJMlitKd7ZU73ZR49+UP+0e+tR1Vd+iBdThAwC3Ms5bNdEH/670vBFEBSm5UhIAXOy3N/j5+6WJ6Ynpd790H4j7/MD0NgJncZPD1GNUJkuAZg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KeLAVOberaYQy8ix7R60frjEgq4QlCl2dytMRD7FKdA=;
- b=c2PSBNTuAm/ms8DIZVG4cZV0cbZxY3zhrbwwpAxFMNiFpmuLqelVZ9CouAIBC57xd2MB17cMqne82r7soFW9Rt+Va6+/Sfh8b9F7ZhsTQCsMFay2UVbM9xIji+5iFJr11V0w1a6rwzgT8/vjFzO9DvYhUtTzNYg3UFjZ+/2o+StqXkZHdQednmB8H9Xvr5FdUsTul41ObtshAFvN+QPlmdCG6/zvV/dLiQ+LfbiJalBsBTno/hQQXKfdcMz0R1LBngd82OrcMwkEpxK71AQSLtfsVLCepX4grD19MMApPMWdhqFKXn7DgXlZb9kbr9Snqg+ybu+mv68DzRi12/vLow==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=KeLAVOberaYQy8ix7R60frjEgq4QlCl2dytMRD7FKdA=;
- b=ztVACIW/C8z2NEM1p0T5a9/ojiYlVrt2ylSSKoL+GEPOv850gnGjXJdKVUrr+60NIJrhzFre2xzOfo6asnfH4bfnOVtk9iiiB+VQEHwCLZU/1iQVYyH8uMW/mjZwPlmN7gNPKUjgVpC89Nf08MYKcnFzTCSuMV9Bj76wbOJDxPo=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
- by SN7PR12MB7107.namprd12.prod.outlook.com (2603:10b6:806:2a2::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 18:51:46 +0000
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1%3]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 18:51:46 +0000
-Message-ID: <b0c18d15-fee0-4d9b-94c7-be7c0c273677@amd.com>
-Date: Thu, 10 Dec 2026 12:51:42 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 07/19] fs/resctrl: Introduce
- resctrl_set_kmode_support() to register supported modes
-To: Reinette Chatre <reinette.chatre@intel.com>,
- Babu Moger <babu.moger@amd.com>, tony.luck@intel.com, ben.horgan@arm.com,
- Dave.Martin@arm.com, james.morse@arm.com, bp@alien8.de
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- x86@kernel.org, fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
- dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
- rppt@kernel.org, arnd@arndb.de, kmehltretter@gmail.com,
- dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
- jlayton@kernel.org, seanjc@google.com, ewanhai-oc@zhaoxin.com,
- binbin.wu@linux.intel.com, nikunj@amd.com, ashish.kalra@amd.com,
- peterz@infradead.org, superm1@kernel.org, thomas.lendacky@amd.com,
- prathyushi.nangia@amd.com, kim.phillips@amd.com,
- ricardo.neri-calderon@linux.intel.com, darwi@linutronix.de,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-References: <cover.1794437052.git.babu.moger@amd.com>
- <e56839aa69cb287fb92a814403ac9b88ee35c6f0.1794437052.git.babu.moger@amd.com>
- <1552a999-ed6d-459a-ada4-635dd90dfcad@intel.com>
- <57a546ec-dee0-48a0-9f9e-74bb9c8bd979@amd.com>
- <ce77939e-8606-4050-b5e5-3d00e187c327@intel.com>
-Content-Language: en-US
-From: "Moger, Babu" <bmoger@amd.com>
-In-Reply-To: <ce77939e-8606-4050-b5e5-3d00e187c327@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SA0PR12CA0020.namprd12.prod.outlook.com
- (2603:10b6:806:6f::25) To BL1PR12MB5320.namprd12.prod.outlook.com
- (2603:10b6:208:314::17)
+	Thu, 10 Dec 2026 18:54:41 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 13AA3600FD;
+	Thu, 10 Dec 2026 18:54:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D3431F0092B;
+	Thu, 10 Dec 2026 18:54:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796928880;
+	bh=MVv05lSBU+ikcZWNSvGlsxPJKM2wrxelX9tgmcJYACQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=maqrMVaF3XO9wZfz0UEz/G1jLWRMgiEG7Pqe3vX7tO/8FOoBef2vCTazaB8YWgJBh
+	 EjzqjAadozO2Ivc5+5l2G34zyP6yXaY69RQiNvDCtYYUF+kqsuNThn6N4WIAz3zLPb
+	 6nUUYsJjhVU761m8oEGY8r7MZyYSDYehpEBmZY8a8eS7yzDaQDRePRLYrwUpJmLOrr
+	 AXI1jjTVAx3ysOjy0z10RzN1T79F677gk+J/hbbRRKIKrJysn/aJABTlLjGGRrtiCq
+	 EtiVLzjA8fgzt+Ipeua5wA+mBUWf6F4VjkBuRWoPgs/vSW9tbKjkMQu2sv2JdKhykl
+	 F13Ih+e7lx8qA==
+Date: Thu, 10 Dec 2026 18:54:36 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Emfox Zhou <emfox@debian.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Daniel Palmer <daniel@thingy.jp>,
+	Romain Perier <romain.perier@gmail.com>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: clock: add the MStar M7642 eMMC PLL
+Message-ID: <20261210-aviation-catcall-6e911dcccdd3@spud>
+References: <20261210082710.7-1-emfox@debian.org>
+ <20261210082710.7-2-emfox@debian.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|SN7PR12MB7107:EE_
-X-MS-Office365-Filtering-Correlation-Id: 586b1cb8-7586-4b4f-f6d5-08df56eea3c0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|22082099003|18002099003|10067099003|56012099006|261026121527099003|261021121427099003|261022075727099003|261102123227099003|261009223027099003|6133799003|4143699003|5023799004|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: u2tUTGRo5/ORJLAga6nmtrLyNFtdoCg5OSMVLnwohwuetueTySWVVIAmUfZdFJrO9dS0LciW8kOdeJO3yUd2BhvB1hTQCT5I2077pNqap1DOidbRoWWlfhqwgAp/YkvXED1NBgiH51ZLl2vmopoV8FBICKd00pH0YxOpkXnz7V2cefcPF3d6pyWl/tAY0W/Qh1kUOQwT+CA2mGQupYbpJfU+zlEie+m3gWSmv3gQB9sDuIXiynF7leoG7qzksyEa/rUfE4n2GHj9m/14Tzf7EsLZs0atK8ZLYvc6shIwjLgKjeYtePMt732Z/d7ljlLbHCT2nHEtGiUxW5XF2b1LiBOE9XB4xzfBIycb4vFI3Q3tn/ogM68e4EFHoBUNyGT9uY9Yc8IvIkMoFIUCj2zedXcV6u4yHZMbNllOLafsqcQBuokBWvasRMZeRiJzORwSIBStXOxG8rVixQy0o+CUPUc7wIhSiLUqLDsZo3RFBP2kabesMy1WaqcKxFdImYY4g3dg3qPS3WGGBPjN2ANdlpMUlBBxgcXp2hicndNvMCBXGNrFQjXZENsP4ej6S3mL5D88YprbbKrgHmwoLLcGuTWqjra/TdhK+hQ2dyJEX9UxzyMKJPSSw0BvpGBlZ6EyFpjxevHoeBkzj5ljXNe8AC7wGbs7tfVGdxyaAtmRzK8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261026121527099003)(261021121427099003)(261022075727099003)(261102123227099003)(261009223027099003)(6133799003)(4143699003)(5023799004)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SGRwQkpWcHY5SXRuY3hneGlzUmZWU2Q1V2ZGL0U3VUhjUk1nTkZtUUtNZzZx?=
- =?utf-8?B?cFVsNnZQc2p6R3VDcUZRdlVmVjVzbzVSb200Tk5hb0pNV0FlMitjcTllMGFa?=
- =?utf-8?B?VjRoYmJ4SVZRRFI1ai9NeExkNnhVOFMrRzhPQ3EwUGttTzMrT09TMFVmeEZE?=
- =?utf-8?B?QnlpWmRuN3JWVWo2ckV5YWpMWlNmUTVtc3NHT2tuaFRLUjNRVHFSK1RVQm5q?=
- =?utf-8?B?OFBnT2Y1VGtJdTEzKzlycW15MjZPRmkwdHE0ZFhySmhnWVc2MEFRdjlHeWtr?=
- =?utf-8?B?aVdaQkx4OUNSVWpmdmNIeEErNFJRVG85K0haTWJjM0VEWlZWWEdlU25EOE8w?=
- =?utf-8?B?dTQwSnEwL1dyRFAwaTNyRHZMb0NSSVVWMzNKQjFZOTEvNHc2Y09hUmFKaGhK?=
- =?utf-8?B?MUxIWmZKSWRpYW9VQ1dXeTJzTFFFL0JINS9BME8vV2NOMTZGaHRhMFBpdjdQ?=
- =?utf-8?B?eHF1b0p4amFGaGxPMlJPRUNhOE9Ha0VWS0VvckdIU201YzNUYmtOWDhqQVNP?=
- =?utf-8?B?R1paMjZIbFptaFhSeCtJZGo0anRQUlI2SkRydzBCc0JXR1luS3N5bUh4RWtw?=
- =?utf-8?B?YWZpTEF3VTlPK3hDbkRuRVVkTi9SQjZkWUFwVUROUmJiNjFMSXlYQ0syS1RP?=
- =?utf-8?B?NDFYMjF4WklHdnhnRU5xNnQwM0dkbHZ4L1R0SkRVUjExQXF3UkQ1VW5QREtO?=
- =?utf-8?B?YjRjaS8xYnpEenk4WFhZUFdnUllhQzUyQXdZZ09HbHRQK3BCeGt0a1cwM2g5?=
- =?utf-8?B?YjdUaml2b2ZmYkhwcHB0dnJpcEUrVzNxR2Z6L0wwKzJ1WVZZZFIycUthM3kx?=
- =?utf-8?B?MkFxdHc4bDJrY1c1UGFxZjdab1ZzVEhYTEd1OUlDd1Vrc01sL0l5by8wWndY?=
- =?utf-8?B?R3U2a3NJMXlpTUhmSTBtVjZMaVZGQjVmRkg1c3F0SEoxSHozU3RmRERkd21O?=
- =?utf-8?B?RWxraWFRTWlWYUxnbkk2L3ZScVNidzFNaUFIUjMzNWsyVnltRlNuNHVFbmhw?=
- =?utf-8?B?WmxkSWFpdFN1aDYxRE1oV09YL201UUdVV3cxNnFVYUhNWHJrMktVendoWUJT?=
- =?utf-8?B?SnV6MnIyRnRYWGh0WnFZc2lVS09sckNCRFlESzlqTkpXaERuUEwrYzFsSVVE?=
- =?utf-8?B?d3E4OTZNSTE2YkdIZjRrVWNvQ3FqN1hHb1JYR1ZLdVMxaXlmV0hhUHhLOXpF?=
- =?utf-8?B?enFFcktpWGRudmdNT2FjUWFBMDNiV1A4OXd5NjF4OWxLM2psVHlReFkrR3Ew?=
- =?utf-8?B?U1dpL0d6TnJ1b2h5dFIxc2Z1WHRpQ3E4ZHBHT0FmRmdZNU1zbnN0bFlYU3pZ?=
- =?utf-8?B?U2ZaUjd5aGJ6aGJQQTVjRWgwSUY5ZHZzNjg3SWVFaUxZVHhDMWFsRXl1SjFh?=
- =?utf-8?B?V2pObmt4OVIzM3puaGtXTUR4VlpmaHZYMk9Na1RHNVRFTk1PNCtWbnFhM1Rm?=
- =?utf-8?B?UzI1NU1rbmZlelViMjExQ1ExaWdLdUp3M05zT1JWUnhvTnFhZWpyamgxZVBH?=
- =?utf-8?B?UzJIejZ3VDVBQXhjQmRlczFrZlQvOEJDVy94eFpReFd1Rkw4dVpiU2VHbTRa?=
- =?utf-8?B?UDY4VnFvM2lycXJkOU8vcUhMbjNNTVI5QmlmMkUweTRUMGloZ3lHVGNwMSto?=
- =?utf-8?B?YUlkK2dJSW54MWJoYUZ3RWxaT2F4VndraTlDZEdKc1dnMS85Vm8yTlh4dmRQ?=
- =?utf-8?B?cnB0QzdoOFM1Rkh3UEhDYmJwWGpiZEFHcWdnNzZOSFdlaG1MQUVqUUVsU3hQ?=
- =?utf-8?B?REdwVnpZbTFWZ0FBcFFBSFU0NXZISDJsb0Q4a211RndHRHBLK2piZ21tS3VE?=
- =?utf-8?B?VkV1VzVPRm1MeFhIajI1T0ZBZERETFp0Q2JRN1NNN282Uk4xZ2VQVkZUcG4v?=
- =?utf-8?B?OXRrVkN5VHRERWRNejMxdGdTOER1bVJtdzViNVR2eUhtN3ZpOXhyNDRXTU40?=
- =?utf-8?B?Rkw0T1ptWlZ1bW5zemQwck5kZUN6Y1Bxbk4vZ0prb0tMY1RQVit3UFM1eWJ2?=
- =?utf-8?B?aEhDcmJEaUlrMVdjTlFCRXNsczM5Qmw2QWVmR0hRdnl2aXd0L1lhcnRQL3Rr?=
- =?utf-8?B?ZG1tcWxmUFg3eGpGeTJRc0Q0TFlBK25abkFUd2lyYmZFZ1UxeStGY2dSVlN3?=
- =?utf-8?B?MmlXZWZ1M1BkNXUzOS9nYkI1TXROM1FQejJVVjNCa0h5TXprNUpGRUF2WE1Q?=
- =?utf-8?B?N0x1R2dILzFkS2FWZERnMys0dVpkbmdLZXhKQnFXcEQyTVVmVFA5S1EwVHdC?=
- =?utf-8?B?c3ZNVjBjc0hPclhLcyszblR3a2NYem9lK2pEOHpDN0N1N1J4U2NDc1g3VWs2?=
- =?utf-8?Q?S7CCXfMsAD5SxI0yoR?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 586b1cb8-7586-4b4f-f6d5-08df56eea3c0
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 18:51:46.1661
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: VkdKwzKoXp7fzD8vESrYZrOAeXg0FqpMnuWseFBv9KyICJeOPSXDHcMRsqHsa6J0
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7107
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_105201_610084_E711555A 
-X-CRM114-Status: GOOD (  27.56  )
-X-Spam-Score: -2.9 (--)
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="Yr3tf83WmYOnmqGd"
+Content-Disposition: inline
+In-Reply-To: <20261210082710.7-2-emfox@debian.org>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -162,107 +76,156 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Reinette,
+--Yr3tf83WmYOnmqGd
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-On 12/8/2026 11:28 AM, Reinette Chatre wrote:
-> Hi Babu,
-> 
-> On 12/4/26 10:18 AM, Moger, Babu wrote:
->> Hi Reinette,
->>
->> On 12/1/2026 10:52 PM, Reinette Chatre wrote:
->>> Hi Babu,
->>>
->>> On 11/11/26 2:44 PM, Babu Moger wrote:
->>>> Architectures may support different kernel modes that need to be exposed to
->>>> user space via resctrl filesystem.
->>>>
->>>> Initialize the resctrl_kmode data structure and add
->>>
->>> Could this please motivate why it is initialized with the particular values?
->>> On its own it is a contradiction since this simultaneously state that it allows
->>> an architecture to register supported modes but then proceeds to hardcode a
->>> supported mode. Apart from the supported mode there is also the other hardcoded
->>> values without any explanation.
->>
->> How about?
->>
->> fs/resctrl: Introduce resctrl_set_kmode_support() to register supported modes
->>
->> Architectures may support different kernel modes that need to be exposed to user space via resctrl filesystem.
->>
->> Introduce the resctrl_kmode data structure that tracks the supported kernel modes and the configuration of the active mode, and add
-> 
-> Unless some more changes are planned I believe "Introduce the resctrl_kmode data structure.."
-> is what the previous patch does?
+On Thu, Dec 10, 2026 at 04:27:09PM +0800, Emfox Zhou wrote:
+> The eMMC PLL on the MStar M7642 (MediaTek MT9652) has no continuous
+> frequency control: it is programmed from a table of sixteen enumerated
+> settings, each an integer part, a 16-bit fractional part and a post
+> divider.
+>=20
+> The gate is not part of the PLL block but lives in CLKGEN0, hence the two
+> register ranges.
+>=20
+> Signed-off-by: Emfox Zhou <emfox@debian.org>
+> ---
+>  .../bindings/clock/mstar,m7642-emmc-pll.yaml  | 71 +++++++++++++++++++
+>  MAINTAINERS                                   |  1 +
+>  2 files changed, 72 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/clock/mstar,m7642-e=
+mmc-pll.yaml
+>=20
+> diff --git a/Documentation/devicetree/bindings/clock/mstar,m7642-emmc-pll=
+=2Eyaml b/Documentation/devicetree/bindings/clock/mstar,m7642-emmc-pll.yaml
+> new file mode 100644
+> index 000000000000..03da95b40ba7
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/clock/mstar,m7642-emmc-pll.yaml
+> @@ -0,0 +1,71 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/clock/mstar,m7642-emmc-pll.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: MStar M7642 eMMC PLL
+> +
+> +maintainers:
+> +  - Emfox Zhou <emfox@debian.org>
+> +
+> +description: |
+> +  The eMMC PLL on the MStar M7642 (sold by MediaTek as the MT9652).
+> +
+> +  The block has no continuous frequency control: it is programmed from a
+> +  table of enumerated settings, each an integer part, a 16-bit fractional
+> +  part and a post divider.  Only the rates present in that table are
+> +  accepted by the driver.
+> +
+> +properties:
+> +  compatible:
+> +    const: mstar,m7642-emmc-pll
+> +
+> +  reg:
+> +    items:
+> +      - description: eMMC PLL programming registers
+> +      - description: clock gate for the eMMC PLL in CLKGEN0
+> +
+> +  reg-names:
+> +    items:
+> +      - const: pll
+> +      - const: gate
+> +
+> +  clocks:
+> +    items:
+> +      - description: reference oscillator the PLL multiplies
+> +
+> +  clock-names:
+> +    items:
+> +      - const: ref
+> +
+> +  "#clock-cells":
+> +    const: 0
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - reg-names
+> +  - clocks
+> +  - clock-names
+> +  - "#clock-cells"
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    xtal: oscillator {
+> +        compatible =3D "fixed-clock";
+> +        #clock-cells =3D <0>;
+> +        clock-frequency =3D <12000000>;
+> +    };
 
-Yes. That was previous patch.
+Please drop the provider node, the tooling will falsify one for you.
 
-> 
->> resctrl_set_kmode_support() to allow an architecture to register the modes it supports.
->>
->> resctrl_kmode is statically initialized with the state resctrl starts with before any architecture registers support:
-> 
-> Needs imperative.
+> +
+> +    emmc-pll@1f247e00 {
+> +        compatible =3D "mstar,m7642-emmc-pll";
+> +        reg =3D <0x1f247e00 0x100>, <0x1f201790 0x4>;
 
-ack.
+This looks wrong, probably the "gate" register region should actually be
+a reference to some other syscon.
 
-> 
->>
->> - RESCTRL_INHERIT_USER, where kernel work uses the CLOSID and RMID of the user task, is how every architecture behaves without kernel mode
->> support. It is thus always supported and active until the user selects
->> another mode.
->>
->> - ctrl and mon are the defaults user space sees for the parameters of
->> RESCTRL_GLOBAL_ENABLE_PER_CPU: the CLOSID and RMID of the backing group
->> are assigned to kernel work. They only take effect once that mode is
->> selected.
-> 
-> Please use consistent terminology: selected -> activated.
+Additionally, perhaps the whole model here is wrong and instead of
+having one clock, you actually have two: the pll itself and the gate.
 
-ack.
+Given the name of the region the gate is in, I find that to be probable.
 
-> 
->>
->> - rdtgrp is the group that backs RESCTRL_GLOBAL_ENABLE_PER_CPU. It always points to a valid group, the default resource group until the user selects another one.
-> 
-> "until the user selects another one" does not match implementation (it
-> reads as permanent) or terminology (select vs activate).
-> 
-> An example that addresses the comments, please improve:
-> 
->    Architectures may support different kernel modes that need to be exposed
->    to user space via the resctrl filesystem. resctrl needs to track which
->    kernel modes are supported and the configuration of the active mode.
-> 
->    Add the kernel mode configuration and resctrl_set_kmode_support() for an
->    architecture to register the kernel modes it supports. Initialize the
->    configuration to describe a system on which no kernel mode is activated:
-> 
->    - Mark RESCTRL_INHERIT_USER as supported and active. Kernel work using the
->      CLOSID and RMID of the user task is how every system behaves without
->      kernel mode support. This mode needs no registration and is active
->      until user space activates another mode.
-> 
->    - Set the parameters of RESCTRL_GLOBAL_ENABLE_PER_CPU to their defaults:
->      kernel work is assigned the CLOSID and RMID of the backing resource
->      group, and the backing resource group is the default resource group.
->      User space sees these values while the mode is not active, and they are
->      used if the mode is activated without new values. They take effect only
->      after an architecture registers support for the mode and user space activates
->      it. resctrl ignores the default of a parameter that the system does not
->      support.
-> 
+pw-bot: changes-requested
 
-Looks good.
-Thank you
-Babu
+Thanks,
+Conor.
+
+> +        reg-names =3D "pll", "gate";
+> +        clocks =3D <&xtal>;
+> +        clock-names =3D "ref";
+> +        #clock-cells =3D <0>;
+> +    };
+> +...
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 2f49dfb82fa2..4cc274b02d8b 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -3328,6 +3328,7 @@ S:	Maintained
+>  W:	http://linux-chenxing.org/
+>  T:	git https://github.com/linux-chenxing/linux.git
+>  F:	Documentation/devicetree/bindings/arm/mstar/*
+> +F:	Documentation/devicetree/bindings/clock/mstar,m7642-emmc-pll.yaml
+>  F:	Documentation/devicetree/bindings/clock/mstar,msc313-mpll.yaml
+>  F:	Documentation/devicetree/bindings/gpio/mstar,msc313-gpio.yaml
+>  F:	arch/arm/boot/dts/sigmastar/
+>=20
+> base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+
+--Yr3tf83WmYOnmqGd
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxr1bAAKCRB4tDGHoIJi
+0kC8AQDwp8ijFWsBwCGzfsKqcsnhnPRxIc4v64b5/B1FBz8RSgEAlgIa15WeD+WR
+DMCPXLxKV7aog6vchjA4d+VUVRsVRwc=
+=Zwbb
+-----END PGP SIGNATURE-----
+
+--Yr3tf83WmYOnmqGd--
 
