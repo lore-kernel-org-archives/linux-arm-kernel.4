@@ -2,30 +2,30 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10CC1606A698
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 14:26:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19D84606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 14:26:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ifgLRQuZ;
-	dkim=pass (2048-bit key) header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=3+Qo4IC9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BWYpCqwK;
+	dkim=pass (2048-bit key) header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=zTVCPj7i
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=weBjXVx2NGKBMXzBFleXCrKoTxhOb7a30bgpLR57AL4=; b=ifgLRQuZUf2GJ3
-	2d7oGE3WCRXZASRDBg/bx8NcoXwQV/2inIlXjEIsMroXsrMGZsZcua/N+3zPtCuqkp7rKGjOPtXZv
-	SxzNSxF/fO0A98ujPdYoi7yzmmuDqfA1YYwChgexpPs0g4ws/GCDSJinOuHfge7qN/2TE2vPEXf92
-	7r0di+ZgvU3zmgeFzuT3BGI1p02MfyHydavxZMouFm7Ivb3a4xpS/hUIAXPHmAXghZBtgViUi5BDb
-	9apS+3KSpsCX2bA29NKtpCy1sSMU/R4m6zg+WQ3cJ/N6DfWZQq/gwbCELnTzjFv5GXTEMBlHIL/pW
-	AQaa3MW7xbH+NcESe/lg==;
+	List-Owner; bh=6Jf2PZPrllQwMUjUC5GGWVAMsP9hZtUw5Kz/ow5yx+c=; b=BWYpCqwKuDk0ad
+	yT+K7vE4ijAdCLL94hrq1U/LdkHGTqckb25+lrrXM/ixouBsZ2EssNrRo/nJFweAdxsoqkJUEOkkC
+	dtcjM9tkSpM3o3xueXBFZV8qPYyvW5wB0ipJhVQLIGsUCYr7Rw8Qch+V0HnJKbznI4+IESil/UEsd
+	ZjmSXNzXrVSLohq3b7ZcqQnWtIrOWnk19sIz7y0O1HixhtaOJyEkDN29bkhqgg2LKBCjn7qG+y93S
+	RCO9rRRiu8F0BharWnSjxc85YL031eMzcs1MUbIVttequnldFW4JlJgK4EwyEUXj9gEqeQZzCbSyb
+	3b74gZk2VTtAJr+4f45g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbf6G-0000000FVY3-2o6c;
-	Thu, 10 Dec 2026 14:26:24 +0000
+	id 1xbf6R-0000000FVlb-3Yhn;
+	Thu, 10 Dec 2026 14:26:35 +0000
 Received: from mail.fris.de ([116.203.77.234])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbf6D-0000000FVTC-3SN9
+	id 1xbf6E-0000000FVTH-0g4i
 	for linux-arm-kernel@lists.infradead.org;
 	Thu, 10 Dec 2026 14:26:23 +0000
 From: Frieder Schrempf <frieder@fris.de>
@@ -35,20 +35,20 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fris.de; s=mail;
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=weBjXVx2NGKBMXzBFleXCrKoTxhOb7a30bgpLR57AL4=;
-	b=3+Qo4IC9D/m9wag1MUNQbvODRYH5ifELZM437AmsyzxBiQJkCL1CnULtImldPRDjs60Up8
-	mMGvL9t5mY0S7xEv/1g5OQnpCnyFJDvs7nqUz8uNQkprjBEzARLCFszWNPMUWFegYCJuiL
-	Aj4wHid0wyPASWNRwbvAI73ZRT3PUZxS6vRJtcLqp0qxrTrdroHfGiKiicj1L8ixsFG10x
-	TV0yFE6Uvx7fleHDhEgWbU9lqdDU9Rn/v/XTXvq3/o2br/FPBQQHOp/YQP8aoaYRe0c2kw
-	jVhlJUsKcZKqdy7gYDaCXWVzRedJVRl7o8zTpQkJWrBSFcwAPHPh/jtmNtpv7A==
-Date: Thu, 10 Dec 2026 15:25:58 +0100
-Subject: [PATCH v2 2/5] arm64: dts: imx8mm-kontron: Fix NOR flash SPI max
- frequency on OSM-S module
+	bh=6Jf2PZPrllQwMUjUC5GGWVAMsP9hZtUw5Kz/ow5yx+c=;
+	b=zTVCPj7iTtQGY+SiDt5b2m/+0hBmlaW3EFWI+hVoh3v1yC2OdQP5EC4ECEIK020Laj8PlM
+	KL6Khx80etyeqCKhipP2d2fVKyjHCcFp4yexKah3gKfy3NqZ1pSbNq3TqrwS00fHEZT6r3
+	4FBvWn8hYX/WaLWJ0A8z367tw1shlmMZoBtu700ZFz43e5w1P2MRGkdmSyTwEGdquZUAdX
+	rHnbi/OegmXLGUfWf48e9nxIoOtQDmA+BRJQTFmZDMdhyRRs4AYk3f+j5D8mT9WX5/L/Dr
+	dEToc0SMIDWNms7vMGFJERwTmoLCvtfo7pjkfEz0gEjSghbcpGwD43CajDRA3Q==
+Date: Thu, 10 Dec 2026 15:25:59 +0100
+Subject: [PATCH v2 3/5] arm64: dts: imx8mm-kontron-bl-lte: Extend GPIO
+ descriptions
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-upstreaming-2026-12-dt-fixups-v2-2-75a389055afc@kontron.com>
+Message-Id: <20261210-upstreaming-2026-12-dt-fixups-v2-3-75a389055afc@kontron.com>
 References: <20261210-upstreaming-2026-12-dt-fixups-v2-0-75a389055afc@kontron.com>
 In-Reply-To: <20261210-upstreaming-2026-12-dt-fixups-v2-0-75a389055afc@kontron.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -58,19 +58,21 @@ To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Fabio Estevam <festevam@gmail.com>, Shawn Guo <shawnguo@kernel.org>
 Cc: Krzysztof Kozlowski <krzk@kernel.org>, devicetree@vger.kernel.org, 
  imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
- Frieder Schrempf <frieder.schrempf@kontron.de>, stable@vger.kernel.org
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1177;
+ Frieder Schrempf <frieder.schrempf@kontron.de>, 
+ Eberhard Stoll <eberhard.stoll@kontron.de>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1726;
  i=frieder.schrempf@kontron.com; h=from:subject:message-id;
- bh=n0dzo1UyF1KsHOUDjWBXWjBSOqI/y2r+1pVFajCSFFI=;
- b=owGbwMvMwCWWWSatKlDTJMZ4Wi2JIVtqW2fwn0WLAnzm+Nd/uBkQXRb9/JfZ7OpFKcw9ejqb2
- 9iTV7p2lLIwiHExyIopskjxW7y2NYv1kT9WHQUzh5UJZAgDF6cATIQpluGf2lvW6ie1xnlvLzA0
- ROt6/HzbZHhMbF2Cw0HpR5PjV33wYvgrZ+kawX5iu0tS7o0rjIFsl3j873Zqqr9MmHn/tvuUuDA
- +AA==
+ bh=8lhUtznlP2F5faCLsOpYKtqiaAKmFoy57eFKFwV2x8A=;
+ b=owGbwMvMwCWWWSatKlDTJMZ4Wi2JIVtqW9esWPfLAel7b2xdwmHQuSTDPi/w4CGma4tF2Z6aN
+ vltbU/pKGVhEONikBVTZJHit3htaxbrI3+sOgpmDisTyBAGLk4BmEhNJsMfjsJOyazjBu/e3Vp5
+ qfJSPkPXjS1Oziqn+CbmlmUaxPK3MvwzMr99KfTNJqGtPW48uyZceSRbfeb0lT97L9YXrijcfje
+ MBwA=
 X-Developer-Key: i=frieder.schrempf@kontron.com; a=openpgp;
  fpr=1A0F38EB3D365D4C1FC67B5A69761B25107C8216
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_062622_026890_4A3D8164 
-X-CRM114-Status: GOOD (  10.36  )
+X-CRM114-CacheID: sfid-20261210_062622_360708_5C320F6C 
+X-CRM114-Status: UNSURE (   7.88  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -90,36 +92,54 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Frieder Schrempf <frieder.schrempf@kontron.de>
+From: Eberhard Stoll <eberhard.stoll@kontron.de>
 
-The MX25R1635F datasheet specifies f_RSCLK (clock frequency for plain
-READ instructions) at 33 MHz max. The 80 MHz figure only applies to
-FAST_READ and other high-performance-mode instructions, not to the plain
-READ opcode.
+Add names for LTE_BOOT and LTE_DTR GPIOs of the LTE extension board
+and configure the pads in GPIO mode.
 
-Lower spi-max-frequency to 33 MHz, matching the flash's f_RSCLK
-specification, to avoid data corruption during plain reads/writes.
-
-Fixes: de9618e84f76 ("arm64: dts: Add support for Kontron SL/BL i.MX8MM OSM-S")
-Cc: stable@vger.kernel.org
+Signed-off-by: Eberhard Stoll <eberhard.stoll@kontron.de>
 Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.de>
 ---
- arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/arm64/boot/dts/freescale/imx8mm-kontron-bl-lte.dtso | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi b/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi
-index 4fb13d8ecfd45..06b6de220a803 100644
---- a/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx8mm-kontron-osm-s.dtsi
-@@ -138,7 +138,7 @@ &ecspi1 {
+diff --git a/arch/arm64/boot/dts/freescale/imx8mm-kontron-bl-lte.dtso b/arch/arm64/boot/dts/freescale/imx8mm-kontron-bl-lte.dtso
+index 324004b0eca3e..47341f277c1b3 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mm-kontron-bl-lte.dtso
++++ b/arch/arm64/boot/dts/freescale/imx8mm-kontron-bl-lte.dtso
+@@ -98,7 +98,7 @@ &gpio3 {
+ 	gpio-line-names = "", "", "", "",
+ 			  "", "", "", "",
+ 			  "", "", "VDD_IO_REF", "TPM_PIRQ#",
+-			  "TPM_RESET# ", "", "", "",
++			  "TPM_RESET# ", "LTE_BOOT", "", "",
+ 			  "", "LTE_LED1_B", "LTE_LED1_G", "",
+ 			  "";
  
- 	flash@0 {
- 		compatible = "mxicy,mx25r1635f", "jedec,spi-nor";
--		spi-max-frequency = <80000000>;
-+		spi-max-frequency = <33000000>;
- 		reg = <0>;
+@@ -122,7 +122,7 @@ &gpio4 {
+ 	pinctrl-0 = <&pinctrl_gpio4>;
+ 	gpio-line-names = "", "", "LTE_RESET", "",
+ 			  "", "", "", "",
+-			  "", "", "", "LTE_PWRKEY",
++			  "", "", "LTE_DTR", "LTE_PWRKEY",
+ 			  "", "", "", "",
+ 			  "", "", "", "",
+ 			  "LTE_PWR_EN";
+@@ -142,12 +142,14 @@ &iomuxc {
+ 	pinctrl_gpio3: gpio3grp {
+ 		fsl,pins = <
+ 			MX8MM_IOMUXC_NAND_DATA04_GPIO3_IO10		0x19 /* VDD_IO_REF */
++			MX8MM_IOMUXC_NAND_DATA07_GPIO3_IO13		0x19 /* LTE_BOOT */
+ 		>;
+ 	};
  
- 		partitions {
+ 	pinctrl_gpio4: gpio4grp {
+ 		fsl,pins = <
+ 			MX8MM_IOMUXC_SAI1_RXD0_GPIO4_IO2		0x19 /* LTE_RESET */
++			MX8MM_IOMUXC_SAI1_TXFS_GPIO4_IO10		0x19 /* LTE_DTR */
+ 			MX8MM_IOMUXC_SAI1_TXC_GPIO4_IO11 		0x19 /* LTE_PWRKEY */
+ 			MX8MM_IOMUXC_SAI1_MCLK_GPIO4_IO20		0x19 /* LTE_PWR_EN */
+ 		>;
 
 -- 
 2.56.1
