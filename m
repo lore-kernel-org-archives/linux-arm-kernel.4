@@ -2,84 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73059606A33B
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:04:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E086606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:05:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=beLiw7cX;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Olemmiz8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oQ3sr5hi;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JPZ0YPNS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=DnmUS62Io37ZJ7MvEPU9U5zkyAiKxQ+GMqBhsTgHBVk=; b=beLiw7cX4PO0TIhF8exxRrV0gv
-	0sjGjf6gSy1hN/OqYolv98OQjUoNAjsEFKq+PLxI+DgohRcGVFlJiBPcnLaddx6lUHicJ912Bu1Lb
-	kZpX05S3RTvrwla6Gke0SU1uabduL8G6sYY3XDunZ7ILU2gqFgCp5nbd9B94Du8PDxnxAOqcNnmcs
-	1YfvqUNWPw4l6oMgOH6dGqPvP+10BypwG3IHstl6ApgtP+DBlqOF7dRI9S2wvuWvoDnZk2GE2OEWW
-	D9CgaEEnwOdUqwmph1jpOdRFRikBJehQJRsNTJQdTVK1ai+1zTuktYRz8DEfZxR7wJMZq7zOq3BnO
-	Vse7odfg==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=vIaT8j+fS7OPbSzGRpc93zNf2P2+TjEFraPbu2U1YUE=; b=oQ3sr5hiL4wWUq
+	ASyY8NXchXTkUD0xs60ugZRJNHwJulJZMHUa7aQnj77eYTcHgEYvYSzcWFsOXttoS81ePwkmIA7Zc
+	Lt07fFn9Qljd/Lm516Jhu63qcPvnYYWy/StCkj+MLWyx4Yy/iEv8U+sC9V/eNBZa2C3AKviH2H8GL
+	/XAundeQZ37Uq91egh1FJaSjzNAG4UnkRmNJdaq6vrHpYh1LR3v5pVPhS+nLN9K+0W3OTX+fzpnPo
+	nsNEZLWU9aMr/O/yuVIP1xDEc3LX9VYCChx7Ee3YCcnx5Ap5hfh1cB7T1dX9wC8ryecZ9zWMDnHp6
+	TdBARyAgVE23ydOGDy1g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbcst-0000000Euj9-0yE7;
-	Thu, 10 Dec 2026 12:04:27 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbctv-0000000EvTC-2xVd;
+	Thu, 10 Dec 2026 12:05:31 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbcsr-0000000Euiw-4A19;
-	Thu, 10 Dec 2026 12:04:26 +0000
+	id 1xbctu-0000000EvRd-0tY7;
+	Thu, 10 Dec 2026 12:05:30 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2457360CBC;
-	Thu, 10 Dec 2026 12:04:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A6E61F00A04;
-	Thu, 10 Dec 2026 12:04:20 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 17EB644877;
+	Thu, 10 Dec 2026 12:05:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EC411F00A15;
+	Thu, 10 Dec 2026 12:05:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796904264;
-	bh=DnmUS62Io37ZJ7MvEPU9U5zkyAiKxQ+GMqBhsTgHBVk=;
-	h=From:To:Cc:Subject:Date;
-	b=Olemmiz8w6uSYoPic/8ubx44IPkbQB4pbwUg3fjMEZ6PGCtRc+OtKz3rdoMXNwEWj
-	 8DGiRD5jcrGJkFjltTmWKPe3qLM17qNVNooNfrDg8ajAyxTuVvWUa7C9bzlLQVM5RZ
-	 7Nj9urs4cOKA32zDj3NhzdE7/NdiNsfEVOo5XhXow5NZUMFGrJW+ILpqZGcXxp9rRu
-	 N+K20QfLhpmkBfiNOEEKdV/F0VzfgvTff2FmbzrxApFCUvvoUCDlq5KHJZzNw36qDf
-	 a6sBIyal+4u/JrjDsB+KGHWQZXXdBNx/42n1wJP77ltaz/0ElIISUSPoKRlh6YwkxW
-	 /XpabcKZbl6Iw==
+	s=k20260515; t=1796904329;
+	bh=vIaT8j+fS7OPbSzGRpc93zNf2P2+TjEFraPbu2U1YUE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=JPZ0YPNSHJm8xIxkqGTBaFayl2R2v3LT5sD7MFybql6XFCVBMzwAP4wO4LymBB01X
+	 +GgPCaQ3qXk5Xkf/DWK/TxD+khaHiMKJ1fVjb4/teAbkpWdZcaXe61qt5+8Rjs1ilE
+	 N88i7dNAeg1jowny3aHJ4V9qOdA8/gL+FczL5pnXBoaZlcvsP9btHXYdIQ0slHoy+L
+	 ecDaxylRC1W2tx4szLy9HVe2vcziU1FEvnTwhROF5zXSuQFhmFXUtkQm505kXrYJfc
+	 WPjecWs5vs1w+mWcExkzdtRAjJlaqn/8Pfkf+4Q++fp4T1OYnGsHLOVsIW+5ircLnC
+	 N15/cq2PMqSHA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
 	Jacky Huang <ychuang3@nuvoton.com>,
 	Shan-Chun Hung <schung@nuvoton.com>,
-	linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	Abhishek Sahu <absahu@codeaurora.org>,
-	Andy Gross <agross@codeaurora.org>,
-	Archit Taneja <architt@codeaurora.org>,
-	Artem Bityutskiy <artem.bityutskiy@linux.intel.com>,
-	Bastian Hecht <hechtb@googlemail.com>,
-	Boris Brezillon <bbrezillon@kernel.org>,
-	Brian Norris <computersforpeace@gmail.com>,
-	Gabor Juhos <j4g8y7@gmail.com>,
-	Guennadi Liakhovetski <g.liakhovetski@gmx.de>,
-	Harvey Hunt <harveyhuntnexus@gmail.com>,
 	Hui-Ping Chen <hpchen0nvt@gmail.com>,
-	Linus Walleij <linusw@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-mips@vger.kernel.org,
 	linux-mtd@lists.infradead.org,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Md Sadre Alam <quic_mdalam@quicinc.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Paul Cercueil <paul@crapouillou.net>,
-	Richard Weinberger <richard@nod.at>,
-	Stephen Boyd <sboyd@codeaurora.org>,
-	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Vipin Kumar <vipin.kumar@st.com>
-Subject: [PATCH v2 00/10] mtd: nand: Fix Critical and High issues reported by Sashiko
-Date: Thu, 10 Dec 2026 12:03:24 +0000
-Message-ID: <20261210120417.2190495-1-lee@kernel.org>
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 10/10] mtd: rawnand: nuvoton: Grow controller subpage buffer for larger chips
+Date: Thu, 10 Dec 2026 12:03:34 +0000
+Message-ID: <20261210120417.2190495-11-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210120417.2190495-1-lee@kernel.org>
+References: <20261210120417.2190495-1-lee@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -91,90 +73,77 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-These issues were reported by Sashiko.
+ma35_nand_hwecc_init() unconditionally allocates a new page buffer sized
+for each chip's mtd->writesize and overwrites the single controller-wide
+nand->buffer pointer.  When multiple chips with different page sizes are
+attached, a smaller later chip replaces nand->buffer with a smaller
+allocation, causing subpage writes on a larger-page chip to overflow the
+buffer.
 
-This series addresses ten Critical and High severity reports across the
-MTD raw NAND and QPIC drivers, rebased onto mtd/nand/next.  The fixes
-cover Ingenic BCH register offset and ECC error-correction bounds,
-Qualcomm NAND raw codeword length, bad-block error propagation, and BAM
-DMA descriptor lifecycle, Renesas SH FLCTL DMA completion and unmap
-handling, FSMC dead DMA removal, and Nuvoton MA35 controller subpage
-buffer sizing.
+Since only one chip uses the controller at a time, retain the single
+controller buffer, track its allocated size in nand->buffer_size, and
+grow it via devm_krealloc() under nand->controller.lock during
+ma35_nand_hwecc_init() only when an attached chip requires a larger
+mtd->writesize (serialising reallocation against any already-registered
+sibling chip).
+
+Fixes: 5abb5d414d55 ("mtd: rawnand: nuvoton: add new driver for the Nuvoton MA35 SoC")
+Closes: https://sashiko.dev/#/bug/linux-b893bc37-348b-47ad-9a7e-400a372c6968
+Cc: stable@vger.kernel.org
+Suggested-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
 v1 => v2:
- - Collect Reviewed-by tags from Paul Cercueil on the JZ4725B patches
- - Clarify the 9-bit Reed-Solomon symbol vs byte-offset bounds in
-   jz_nand_correct_data()
- - Terminate and synchronise BAM DMA channels on submission error in
-   qcom_submit_descs() and update the commit message for nand/next
- - Replace the FSMC DMA fix with dead-DMA removal as suggested by
-   Miquel Raynal (dropping the Stable tag)
- - Rework the Nuvoton MA35 fix to grow the shared controller buffer via
-   devm_krealloc() under nand->controller.lock as suggested by Miquel
-   Raynal
- - Rebase onto mtd/nand/next
+ - Keep a single shared controller buffer grown via devm_krealloc()
+   under nand->controller.lock instead of per-chip buffers as
+   suggested by Miquel Raynal
+ .../nand/raw/nuvoton-ma35d1-nand-controller.c   | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-Cc: Abhishek Sahu <absahu@codeaurora.org>
-Cc: Andy Gross <agross@codeaurora.org>
-Cc: Archit Taneja <architt@codeaurora.org>
-Cc: Artem Bityutskiy <artem.bityutskiy@linux.intel.com>
-Cc: Bastian Hecht <hechtb@googlemail.com>
-Cc: Boris Brezillon <bbrezillon@kernel.org>
-Cc: Brian Norris <computersforpeace@gmail.com>
-Cc: Gabor Juhos <j4g8y7@gmail.com>
-Cc: Guennadi Liakhovetski <g.liakhovetski@gmx.de>
-Cc: Harvey Hunt <harveyhuntnexus@gmail.com>
-Cc: Hui-Ping Chen <hpchen0nvt@gmail.com>
-Cc: Jacky Huang <ychuang3@nuvoton.com>
-Cc: Linus Walleij <linusw@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-mips@vger.kernel.org
-Cc: linux-mtd@lists.infradead.org
-Cc: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Md Sadre Alam <quic_mdalam@quicinc.com>
-Cc: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Paul Cercueil <paul@crapouillou.net>
-Cc: Richard Weinberger <richard@nod.at>
-Cc: Shan-Chun Hung <schung@nuvoton.com>
-Cc: Stephen Boyd <sboyd@codeaurora.org>
-Cc: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
-Cc: Vignesh Raghavendra <vigneshr@ti.com>
-Cc: Vipin Kumar <vipin.kumar@st.com>
-
-Lee Jones (10):
-  mtd: rawnand: ingenic: Fix BCH_BHERRn register offset in
-    jz4725b_correct()
-  mtd: rawnand: ingenic: Return corrected bitflip count in
-    jz4725b_correct()
-  mtd: rawnand: ingenic: Bound byte offset in jz_nand_correct_data()
-  mtd: rawnand: qcom: Pass raw_cw to nandc_set_read_loc() on raw reads
-  mtd: rawnand: qcom: Propagate read errors in qcom_nandc_block_bad()
-  mtd: nand: qpic_common: Clear and validate last_cmd_desc before
-    submission
-  mtd: rawnand: sh_flctl: Reinitialise dma_complete before DMA
-    submission
-  mtd: rawnand: sh_flctl: Fix DMA unmap on mapping and prep errors
-  mtd: rawnand: fsmc: Remove unreachable DMA support
-  mtd: rawnand: nuvoton: Grow controller subpage buffer for larger chips
-
- drivers/mtd/nand/qpic_common.c                |  19 +-
- drivers/mtd/nand/raw/fsmc_nand.c              | 181 +-----------------
- drivers/mtd/nand/raw/ingenic/jz4725b_bch.c    |   4 +-
- drivers/mtd/nand/raw/ingenic/jz4740_ecc.c     |  15 +-
- .../nand/raw/nuvoton-ma35d1-nand-controller.c |  17 +-
- drivers/mtd/nand/raw/qcom_nandc.c             |  19 +-
- drivers/mtd/nand/raw/sh_flctl.c               |  17 +-
- 7 files changed, 67 insertions(+), 205 deletions(-)
-
+diff --git a/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c b/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
+index 1a36b227ddeb..b11833638e9d 100644
+--- a/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
++++ b/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
+@@ -102,6 +102,7 @@ struct ma35_nand_info {
+ 	struct list_head chips;
+ 
+ 	u8 *buffer;
++	u32 buffer_size;
+ 	unsigned long assigned_cs;
+ };
+ 
+@@ -238,9 +239,19 @@ static int ma35_nand_hwecc_init(struct nand_chip *chip, struct ma35_nand_info *n
+ 	struct device *dev = mtd->dev.parent;
+ 	u32 reg;
+ 
+-	nand->buffer = devm_kzalloc(dev, mtd->writesize, GFP_KERNEL);
+-	if (!nand->buffer)
+-		return -ENOMEM;
++	mutex_lock(&nand->controller.lock);
++	if (mtd->writesize > nand->buffer_size) {
++		u8 *buf;
++
++		buf = devm_krealloc(dev, nand->buffer, mtd->writesize, GFP_KERNEL);
++		if (!buf) {
++			mutex_unlock(&nand->controller.lock);
++			return -ENOMEM;
++		}
++		nand->buffer = buf;
++		nand->buffer_size = mtd->writesize;
++	}
++	mutex_unlock(&nand->controller.lock);
+ 
+ 	/* Redundant area size */
+ 	writel(mtd->oobsize, nand->regs + MA35_NFI_REG_NANDRACTL);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
