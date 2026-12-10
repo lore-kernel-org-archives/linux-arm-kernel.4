@@ -2,70 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04831606A685
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 14:01:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACDFF606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 14:01:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cpMEHQOe;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=J6oAfdLj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jngU2Opv;
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=0WZdq+rL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
 	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=iPhs/VMBL/DhZjayb2HsZaHCRUYht351O1FPSM0XoRc=; b=cpMEHQOeP2r16h
-	L/8hgmU53amMu2FTsghKSoFtbPXTTIXyk4UoszRq9nbi2RTbHxqIaVErLqbvVf+A6V2UdX/CVIDcn
-	Z8EDcdrdWGTZ6/oMN5MrCyfYrjMTyUNcIu9zZx6lk+w51j4Y0fhUKoVjrPqkmNgXZJvna18aKM9vF
-	mAK2RUDzOxiRtL+KpZ3OVk5oa5oFdMnyW+IJIQRTVlmbEQuC60xZu0DdkWuGiYpRA7S86E7uqDMvn
-	7jhK5lCy/lAd356M/GHWabUO+BPYKeVw2FkSdoAr0MByRbIJkfETz9Dy+VxhOe6Sz3OfY8xM8zAwS
-	ziYRmfDzYo7rBfdDSH2g==;
+	List-Owner; bh=fTdS/tWzKPAzXTNaIzFmNHAmqvImHOsxHkhKPna+lMQ=; b=jngU2Opv42QHQj
+	2DJA1hwXL/i53nX5xbWMBnla6lMT58DbK38eBh0XF6MKGpuJekMNMQEuy83zgG17ZJkOSn1/Bdp4i
+	863fM1Dq/+VPbGSe4tsedobAwcwR7nnH8+3HgEMkUdfdOMx+h2gZzsSLWj6p5IASOxs1rODDtZov4
+	d4rR6LlOi1FB59d3527ZjaT2glBW1BSM46+kl+dW0oQfekC8clHPgzrankWSsJxSqtI0dp27/7BmP
+	KXnsjCPFvKx2QApYPLkNAWkuW+JdNbweGIGRWvbJJ79KBH70d/1yP7CdDy6RKqsjrUykXxREgshbd
+	JXsLCrBOFyD0RPFTOpVQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeiE-0000000FM9h-3ZEL;
-	Thu, 10 Dec 2026 14:01:34 +0000
-Received: from esa.microchip.iphmx.com ([68.232.153.233])
+	id 1xbeiM-0000000FMEc-1pOG;
+	Thu, 10 Dec 2026 14:01:42 +0000
+Received: from esa.microchip.iphmx.com ([68.232.154.123])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbei9-0000000FM6d-1hXg
+	id 1xbeiE-0000000FM9P-2fnm
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 14:01:30 +0000
+	Thu, 10 Dec 2026 14:01:36 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796911289; x=1828447289;
+  t=1796911303; x=1828447303;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:references:in-reply-to:to:cc;
-  bh=1FFqXoICk4XinxyYU3XRg83vNCzYu1JHBNiiNx/muYI=;
-  b=J6oAfdLjr+8o65zVLD+WsL6yJMzh6L4jM4ZuNSvY6oKa+91Vzve2mJxe
-   eM4/1hpnjMGmIjMuFExB4yE1cuxFvXaFp6n+IL5cYHGkHGqGWhzTb6srq
-   XSdDBkgtDq1LPVLSaHdgJ3Wmpf4NGSzLME1Km5yMq0UNEVUap/YtpB65P
-   /QDueQ+AT+sALaoCpw0fpyt7BAOfwOLDGbL/IUMBe83GmCnE16XACkNIy
-   Y11vdLzTZZtVb22X0hmru9hHfR3NC1Xp68ssB5sVCouOqYJlkX/A7ZFv7
-   nsfDoc0egtU9dslk02ZbmuwF3lWSfdfLol4QyMtXnlghaCdZhN+Nse5NN
+  bh=4I0U45ZlNEV/hIhRbW8vu3cchZlnWrUrl9EqJhaA0T0=;
+  b=0WZdq+rLdk4SQ5rFFtvuFYN96GMH/rt/i+7oilPheQ2DzewNo+L3dbAK
+   1UP3ocnQwqCdgBQJODCD1DBQe8IjQhJmh5+M5YzEYNXsm42+CfjcxLvFk
+   HfBMTwDejTiW6IiiSNL4EFxW7bRueQUNP/Xegve2oteAN/YnGAHUhKWSf
+   /zy/0C8rHvIG1ulWJ7z7Uc15uv6lClKOiy13DBfAfaT8HWqL37g8yTicA
+   ZoBvX2sbUy2NKYUtWWBWAVpln9hJ/goyz5XIFldkasra8LFz/Ws9/R7uh
+   DuWBczFpW5c+NXRYcimAodJXWedQq3pbjOjpLkYY+FzPp5VHlME4DTvSF
    g==;
-X-CSE-ConnectionGUID: tYTZhO3yQWueh5hGNg10Lg==
-X-CSE-MsgGUID: 2+2eF/35QRioorrf5CG9KA==
+X-CSE-ConnectionGUID: +YQNIlH7Sp2MAI/CKloAZw==
+X-CSE-MsgGUID: Akhps6WISS+0EKyoGpLL7w==
 X-IronPort-AV: E=Sophos;i="6.29,89,1794898800"; 
-   d="scan'208";a="67732823"
+   d="scan'208";a="67931339"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 10 Dec 2026 07:01:28 -0700
-Received: from chn-vm-ex02.mchp-main.com (10.10.85.144) by
- chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server
+  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:01:43 -0700
+Received: from chn-vm-ex02.mchp-main.com (10.10.87.72) by
+ chn-vm-ex2.mchp-main.com (10.10.87.31) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Thu, 10 Dec 2026 07:01:28 -0700
+ 15.2.2562.57; Thu, 10 Dec 2026 07:01:33 -0700
 Received: from [127.0.0.1] (10.10.85.11) by chn-vm-ex02.mchp-main.com
  (10.10.85.144) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Thu, 10 Dec 2026 07:01:25 -0700
+ Transport; Thu, 10 Dec 2026 07:01:31 -0700
 From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
 	<jensemil.schulzostergaard@microchip.com>
-Date: Thu, 10 Dec 2026 15:00:55 +0100
-Subject: [PATCH net-next v2 01/10] net: microchip: vcap: fix rule move for
- rules of coprime size
+Date: Thu, 10 Dec 2026 15:00:57 +0100
+Subject: [PATCH net-next v2 03/10] net: microchip: vcap: index rule ids
+ with an xarray
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210-sparx5-l3-fib-tracking-v2-1-a267d9b3606a@microchip.com>
+Message-ID: <20261210-sparx5-l3-fib-tracking-v2-3-a267d9b3606a@microchip.com>
 References: <20261210-sparx5-l3-fib-tracking-v2-0-a267d9b3606a@microchip.com>
 In-Reply-To: <20261210-sparx5-l3-fib-tracking-v2-0-a267d9b3606a@microchip.com>
 To: Steen Hegelund <Steen.Hegelund@microchip.com>, Daniel Machon
@@ -79,8 +79,8 @@ CC: <linux-arm-kernel@lists.infradead.org>, <netdev@vger.kernel.org>,
 	<jensemil.schulzostergaard@microchip.com>
 X-Mailer: b4 0.15-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_060129_483000_B1947F39 
-X-CRM114-Status: GOOD (  35.85  )
+X-CRM114-CacheID: sfid-20261210_060134_782863_7C0183E0 
+X-CRM114-Status: GOOD (  29.73  )
 X-Spam-Score: -5.2 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -100,536 +100,405 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The hardware moves a contiguous block of rule addresses by one uniform
-offset, while the software updates the address of each rule on its own,
-to a space-optimal address relative to its neighbour. The two agree only
-while the rule sizes of a VCAP form a divisibility chain, such as 1, 2,
-6 and 12, because an offset valid for the largest rule is then valid for
-every smaller one. All current VCAP API clients use such sizes. The LPM
-VCAP of sparx5 and lan969x, added later in this series, has rules of
-size 1, 2, 3 and 6, and is the first to hit the bug.
+vcap_alloc_rule() picks a rule id by probing ids from 1 and walking the
+rule lists of every VCAP instance for each probe, so one allocation is
+quadratic in the number of installed rules. Every lookup by id walks the
+same lists.
 
-The VCAP rule model:
+The id is picked in one vcap lock section and the rule is put on its list
+in another, in vcap_add_rule(). Only listed rules are checked, so two
+allocations in between get the same id. All current callers hold RTNL, so
+this does not happen today. The sparx5 LPM rules that follow are
+allocated from a workqueue without RTNL.
 
-- A rule with keyset size K and actionset size M has size N = max(K, M).
-- Rules are naturally aligned, start_addr % N == 0.
-- Rules are sorted by size, with larger rules at higher addresses.
-- The hardware moves a contiguous block of addresses by a uniform offset.
+Keep the rule ids in an xarray in struct vcap_control. vcap_alloc_rule()
+reserves the id with xa_alloc(), or xa_insert() for an id given by the
+caller, and the slot holds the caller's rule as a tagged pointer.
+vcap_insert_rule() stores the installed copy in the slot, and lookups
+skip tagged entries, so they only find installed rules. The API copies
+rules, so the caller's rule, the installed copy and decoded copies share
+an id. vcap_free_rule() releases the slot with xa_cmpxchg(), only when it
+frees the rule that the slot holds.
 
-With rules of coprime size, four things go wrong:
+xa_alloc() returns the lowest free id, so the assigned ids are unchanged.
+They are capped at INT_MAX, as vcap_lookup_rule_by_cookie() returns an id
+as an int. An id given by the caller that is in use now fails with
+-EEXIST instead of -EINVAL.
 
-1) On insert, the move count includes addresses beyond the moved block.
-   With padding between rules of different sizes it overshoots and
-   corrupts the rule above.
-
-2) The move offset does not keep the whole block aligned. The per-rule
-   offsets differ from the uniform hardware offset, so hardware and
-   software disagree and rules end up misaligned.
-
-3) On delete, the addresses of the removed rule are not initialized.
-   Because of padding, the moved block may not cover all of them, which
-   leaves stale data. The source addresses of the move need no init,
-   since the VCAP_UPDATE_CTRL register description states that move
-   operations disable the rules they move.
-
-4) On delete, the offset is derived from the rule size plus a per-rule
-   gap sum rather than from the free span, so the space of the removed
-   rule is not reclaimed correctly.
-
-For example, inserting an X6 rule above an X3 rule at 24 and an X2 rule
-at 22, which the software moves to 15 and 12, makes the old code move 6
-addresses by 10, where the block is 5 addresses:
-
-  Addr  Rule (SW)     Addr  Rule (HW)
-    17  X3              17
-    16  X3              16  X3
-    15  X3              15  X3
-    14                  14  X3  <- misaligned (14 % 3 != 0)
-    13  X2              13  X2
-    12  X2              12  X2
-
-Move all rules below the insertion or deletion point as one block, by
-one offset that is a multiple of the LCM of the rule sizes in the block,
-so every rule stays aligned and the software addresses follow the
-hardware. On insert, the offset is the distance from the address of the
-new rule to the top of the block, rounded up to that LCM, and the move
-count is exactly the addresses the block occupies. On delete, the
-addresses of the removed rule are initialized before the move, and the
-free span it leaves, including adjacent padding, is reclaimed rounded
-down to the LCM. Padding inside the block is kept, and a span smaller
-than the LCM reclaims nothing.
-
-The insert now checks the space under the vcap lock, and fails with
--ENOSPC when the rule or the moved block would end below
-first_valid_addr. The old code checked neither, and relied on
-vcap_rule_space() in vcap_val_rule(), which counts only the size of the
-new rule, while keeping the block aligned can take more room. When there
-is a gap between the block and the rule above it, the block moves to
-higher addresses, so an insert can now move rules either way. A rule
-inserted before the first rule is placed at the top of the VCAP, below
-last_valid_addr + 1, instead of directly above the old first rule.
-
-The kunit tests already mix rules of size 2 and 3, and expected the
-offsets, counts and addresses of the old code. Update them to the
-aligned results, and start the insert tests from an X12 rule at
-last_used_addr, which is aligned to its size.
+Add a kunit test of the id lifecycle.
 
 Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
 ---
 Changes in v2:
-- Describe the -ENOSPC of the append and the move path, moves to higher
-  addresses and the placement of a front insert in the commit message.
+- New patch.
 ---
- drivers/net/ethernet/microchip/vcap/vcap_api.c     | 174 +++++++++++++--------
- .../net/ethernet/microchip/vcap/vcap_api_kunit.c   |  81 ++++++----
- 2 files changed, 160 insertions(+), 95 deletions(-)
+ .../ethernet/microchip/lan966x/lan966x_vcap_impl.c |   2 +
+ .../ethernet/microchip/sparx5/sparx5_vcap_impl.c   |   2 +
+ drivers/net/ethernet/microchip/vcap/vcap_api.c     | 121 +++++++++++++--------
+ drivers/net/ethernet/microchip/vcap/vcap_api.h     |   2 +
+ .../microchip/vcap/vcap_api_debugfs_kunit.c        |   1 +
+ .../net/ethernet/microchip/vcap/vcap_api_kunit.c   |  60 ++++++++++
+ 6 files changed, 142 insertions(+), 46 deletions(-)
 
+diff --git a/drivers/net/ethernet/microchip/lan966x/lan966x_vcap_impl.c b/drivers/net/ethernet/microchip/lan966x/lan966x_vcap_impl.c
+index c0bd831a32a8..12335de70fea 100644
+--- a/drivers/net/ethernet/microchip/lan966x/lan966x_vcap_impl.c
++++ b/drivers/net/ethernet/microchip/lan966x/lan966x_vcap_impl.c
+@@ -721,6 +721,7 @@ int lan966x_vcap_init(struct lan966x *lan966x)
+ 
+ 	INIT_LIST_HEAD(&ctrl->list);
+ 	mutex_init(&ctrl->lock);
++	xa_init_flags(&ctrl->rules, XA_FLAGS_ALLOC1);
+ 	for (int i = 0; i < ARRAY_SIZE(lan966x_vcap_inst_cfg); ++i) {
+ 		cfg = &lan966x_vcap_inst_cfg[i];
+ 
+@@ -781,5 +782,6 @@ void lan966x_vcap_deinit(struct lan966x *lan966x)
+ 	}
+ 
+ 	mutex_destroy(&ctrl->lock);
++	xa_destroy(&ctrl->rules);
+ 	kfree(ctrl);
+ }
+diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_impl.c b/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_impl.c
+index b2e76bec8edb..f9f2ec8e4b09 100644
+--- a/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_impl.c
++++ b/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_impl.c
+@@ -2059,6 +2059,7 @@ int sparx5_vcap_init(struct sparx5 *sparx5)
+ 
+ 	INIT_LIST_HEAD(&ctrl->list);
+ 	mutex_init(&ctrl->lock);
++	xa_init_flags(&ctrl->rules, XA_FLAGS_ALLOC1);
+ 	for (idx = 0; idx < ARRAY_SIZE(sparx5_vcap_inst_cfg); ++idx) {
+ 		cfg = &consts->vcaps_cfg[idx];
+ 		admin = sparx5_vcap_admin_alloc(sparx5, ctrl, cfg);
+@@ -2099,5 +2100,6 @@ void sparx5_vcap_deinit(struct sparx5 *sparx5)
+ 		sparx5_vcap_admin_free(admin);
+ 	}
+ 	mutex_destroy(&ctrl->lock);
++	xa_destroy(&ctrl->rules);
+ 	kfree(ctrl);
+ }
 diff --git a/drivers/net/ethernet/microchip/vcap/vcap_api.c b/drivers/net/ethernet/microchip/vcap/vcap_api.c
-index 0f8d98f2094d..4fed72509422 100644
+index 6563bd7187ab..0df468d1223b 100644
 --- a/drivers/net/ethernet/microchip/vcap/vcap_api.c
 +++ b/drivers/net/ethernet/microchip/vcap/vcap_api.c
-@@ -4,6 +4,8 @@
-  * Copyright (c) 2022 Microchip Technology Inc. and its subsidiaries.
-  */
+@@ -922,18 +922,16 @@ int vcap_set_rule_set_actionset(struct vcap_rule *rule,
+ }
+ EXPORT_SYMBOL_GPL(vcap_set_rule_set_actionset);
  
-+#include <linux/lcm.h>
-+#include <linux/math.h>
- #include <linux/types.h>
+-/* Check if a rule with this id exists */
+-static bool vcap_rule_exists(struct vcap_control *vctrl, u32 id)
+-{
+-	struct vcap_rule_internal *ri;
+-	struct vcap_admin *admin;
++#define VCAP_RULE_RESERVED 1
  
- #include "vcap_api_private.h"
-@@ -2106,12 +2108,58 @@ static u32 vcap_set_rule_id(struct vcap_rule_internal *ri)
- 	return ri->data.id;
+-	/* Look for the rule id in all vcaps */
+-	list_for_each_entry(admin, &vctrl->list, list)
+-		list_for_each_entry(ri, &admin->rules, list)
+-			if (ri->data.id == id)
+-				return true;
+-	return false;
++static struct vcap_rule_internal *vcap_rule_load(struct vcap_control *vctrl,
++						 u32 id)
++{
++	void *entry = xa_load(&vctrl->rules, id);
++
++	if (xa_pointer_tag(entry) == VCAP_RULE_RESERVED)
++		return NULL;
++	return entry;
  }
  
-+static void vcap_move_from_block(u32 base_addr,
-+				 struct vcap_rule_internal *block_first,
-+				 struct vcap_rule_internal *block_last,
-+				 int block_lcm, struct vcap_rule_move *move)
+ void vcap_lock(struct vcap_admin *admin)
+@@ -951,17 +949,12 @@ static struct vcap_rule_internal *
+ vcap_get_locked_rule(struct vcap_control *vctrl, u32 id)
+ {
+ 	struct vcap_rule_internal *ri;
+-	struct vcap_admin *admin;
+ 
+-	/* Look for the rule id in all vcaps */
+-	list_for_each_entry(admin, &vctrl->list, list) {
+-		vcap_lock(admin);
+-		list_for_each_entry(ri, &admin->rules, list)
+-			if (ri->data.id == id)
+-				return ri;
+-		vcap_unlock(admin);
+-	}
+-	return NULL;
++	mutex_lock(&vctrl->lock);
++	ri = vcap_rule_load(vctrl, id);
++	if (!ri)
++		mutex_unlock(&vctrl->lock);
++	return ri;
+ }
+ 
+ /* Find a rule id with a provided cookie */
+@@ -2094,21 +2087,6 @@ static u32 vcap_next_rule_addr(u32 addr, struct vcap_rule_internal *ri)
+ 	return ((addr - ri->size) /  ri->size) * ri->size;
+ }
+ 
+-/* Assign a unique rule id and autogenerate one if id == 0 */
+-static u32 vcap_set_rule_id(struct vcap_rule_internal *ri)
+-{
+-	if (ri->data.id != 0)
+-		return ri->data.id;
+-
+-	for (u32 next_id = 1; next_id < ~0; ++next_id) {
+-		if (!vcap_rule_exists(ri->vctrl, next_id)) {
+-			ri->data.id = next_id;
+-			break;
+-		}
+-	}
+-	return ri->data.id;
+-}
+-
+ static void vcap_move_from_block(u32 base_addr,
+ 				 struct vcap_rule_internal *block_first,
+ 				 struct vcap_rule_internal *block_last,
+@@ -2153,6 +2131,24 @@ static int vcap_find_move_block_lcm(struct vcap_admin *admin,
+ 	return block_lcm;
+ }
+ 
++/* The rule id was reserved against the caller's rule in vcap_alloc_rule().
++ * Move the id to the installed copy so that id lookups resolve to the rule
++ * that actually lives in the list.
++ */
++static int vcap_install_rule_id(struct vcap_rule_internal *ri,
++				struct vcap_rule_internal *duprule)
 +{
-+	int unaligned_offset;
++	int err;
 +
-+	if (!block_first || !block_last)
-+		return;
-+
-+	move->addr = block_last->addr;
-+	move->count = block_first->addr + block_first->size - block_last->addr;
-+	unaligned_offset = (block_first->addr + block_first->size) - base_addr;
-+	if (unaligned_offset > 0)
-+		move->offset = roundup(unaligned_offset, block_lcm);
-+	else
-+		move->offset = (unaligned_offset / block_lcm) * block_lcm;
-+}
-+
-+static void vcap_move_rules_sw(struct vcap_admin *admin,
-+			       struct vcap_rule_internal *pos,
-+			       const struct vcap_rule_move *move)
-+{
-+	if (move->count == 0 || move->offset == 0)
-+		return;
-+
-+	list_for_each_entry_continue(pos, &admin->rules, list)
-+		pos->addr -= move->offset;
-+}
-+
-+static int vcap_find_move_block_lcm(struct vcap_admin *admin,
-+				    struct vcap_rule_internal *pos)
-+{
-+	int block_lcm = 1;
-+
-+	list_for_each_entry_continue(pos, &admin->rules, list) {
-+		block_lcm = lcm(block_lcm, pos->size);
-+		if (pos->size <= 2)
-+			break;
++	err = xa_err(xa_store(&ri->vctrl->rules, ri->data.id, duprule,
++			      GFP_KERNEL));
++	if (err) {
++		list_del(&duprule->list);
++		vcap_free_rule(&duprule->data);
 +	}
-+
-+	return block_lcm;
++	return err;
 +}
 +
  static int vcap_insert_rule(struct vcap_rule_internal *ri,
  			    struct vcap_rule_move *move)
  {
-+	struct vcap_rule_internal *duprule, *iter, *block_first = NULL,
-+						   *block_last;
- 	int sw_count = ri->vctrl->vcaps[ri->admin->vtype].sw_count;
--	struct vcap_rule_internal *duprule, *iter, *elem = NULL;
+@@ -2162,6 +2158,7 @@ static int vcap_insert_rule(struct vcap_rule_internal *ri,
  	struct vcap_admin *admin = ri->admin;
-+	int block_lcm;
+ 	int block_lcm;
  	u32 addr;
++	int err;
  
  	ri->sort_key = vcap_sort_key(sw_count, ri->size, ri->data.user,
-@@ -2124,12 +2172,15 @@ static int vcap_insert_rule(struct vcap_rule_internal *ri,
- 	 */
- 	list_for_each_entry(iter, &admin->rules, list) {
- 		if (ri->sort_key < iter->sort_key) {
--			elem = iter;
-+			block_first = iter;
- 			break;
- 		}
- 	}
+ 				     ri->data.priority);
+@@ -2183,7 +2180,6 @@ static int vcap_insert_rule(struct vcap_rule_internal *ri,
+ 			return -ENOSPC;
  
--	if (!elem) {
-+	if (!block_first) {
-+		if (vcap_rule_space(admin, ri->size))
-+			return -ENOSPC;
-+
  		ri->addr = vcap_next_rule_addr(admin->last_used_addr, ri);
- 		admin->last_used_addr = ri->addr;
+-		admin->last_used_addr = ri->addr;
  
-@@ -2142,10 +2193,13 @@ static int vcap_insert_rule(struct vcap_rule_internal *ri,
+ 		/* Add a copy of the rule to the VCAP list */
+ 		duprule = vcap_dup_rule(ri, ri->state == VCAP_RS_DISABLED);
+@@ -2191,6 +2187,11 @@ static int vcap_insert_rule(struct vcap_rule_internal *ri,
+ 			return PTR_ERR(duprule);
+ 
+ 		list_add_tail(&duprule->list, &admin->rules);
++
++		err = vcap_install_rule_id(ri, duprule);
++		if (err)
++			return err;
++		admin->last_used_addr = ri->addr;
  		return 0;
  	}
  
--	/* Reuse the space of the current rule */
--	addr = elem->addr + elem->size;
-+	block_last = list_last_entry(&admin->rules, typeof(*ri), list);
-+
-+	/* Reuse the space and padding of the current rule */
-+	addr = admin->last_valid_addr + 1;
-+	if (!list_is_first(&block_first->list, &admin->rules))
-+		addr = list_prev_entry(block_first, list)->addr;
- 	ri->addr = vcap_next_rule_addr(addr, ri);
--	addr = ri->addr;
- 
- 	/* Add a copy of the rule to the VCAP list */
- 	duprule = vcap_dup_rule(ri, ri->state == VCAP_RS_DISABLED);
-@@ -2153,29 +2207,33 @@ static int vcap_insert_rule(struct vcap_rule_internal *ri,
- 		return PTR_ERR(duprule);
- 
- 	/* Add before the current entry */
--	list_add_tail(&duprule->list, &elem->list);
-+	list_add_tail(&duprule->list, &block_first->list);
- 
--	/* Update the current rule */
--	elem->addr = vcap_next_rule_addr(addr, elem);
--	addr = elem->addr;
-+	/* Collect block move info in struct move, to update VCAP HW later */
-+	block_lcm = vcap_find_move_block_lcm(admin, duprule);
-+	vcap_move_from_block(ri->addr, block_first, block_last, block_lcm,
-+			     move);
- 
--	/* Update the address in the remaining rules in the list */
--	list_for_each_entry_continue(elem, &admin->rules, list) {
--		elem->addr = vcap_next_rule_addr(addr, elem);
--		addr = elem->addr;
-+	if ((int)block_last->addr - move->offset < admin->first_valid_addr) {
-+		list_del(&duprule->list);
-+		vcap_free_rule(&duprule->data);
-+		return -ENOSPC;
+@@ -2221,6 +2222,10 @@ static int vcap_insert_rule(struct vcap_rule_internal *ri,
+ 		return -ENOSPC;
  	}
  
--	/* Update the move info */
--	move->addr = admin->last_used_addr;
--	move->count = ri->addr - addr;
--	move->offset = admin->last_used_addr - addr;
--	admin->last_used_addr = addr;
-+	/* Apply move to SW */
-+	vcap_move_rules_sw(admin, duprule, move);
-+	admin->last_used_addr =
-+		list_last_entry(&admin->rules, typeof(*ri), list)->addr;
++	err = vcap_install_rule_id(ri, duprule);
++	if (err)
++		return err;
 +
- 	return 0;
- }
+ 	/* Apply move to SW */
+ 	vcap_move_rules_sw(admin, duprule, move);
+ 	admin->last_used_addr =
+@@ -2399,12 +2404,6 @@ struct vcap_rule *vcap_alloc_rule(struct vcap_control *vctrl,
+ 		return ERR_PTR(-EINVAL);
  
- static void vcap_move_rules(struct vcap_rule_internal *ri,
- 			    struct vcap_rule_move *move)
- {
-+	if (move->count == 0 || move->offset == 0)
-+		return;
-+
- 	ri->vctrl->ops->move(ri->ndev, ri->admin, move->addr,
- 			 move->offset, move->count);
- }
-@@ -2285,8 +2343,7 @@ int vcap_add_rule(struct vcap_rule *rule)
- 		       __func__, __LINE__, ret);
- 		goto out;
- 	}
--	if (move.count > 0)
--		vcap_move_rules(ri, &move);
-+	vcap_move_rules(ri, &move);
- 
- 	/* Set the counter to zero */
- 	ret = vcap_write_counter(ri, &ctr);
-@@ -2501,59 +2558,51 @@ int vcap_mod_rule(struct vcap_rule *rule)
- }
- EXPORT_SYMBOL_GPL(vcap_mod_rule);
- 
--/* Return the alignment offset for a new rule address */
--static int vcap_valid_rule_move(struct vcap_rule_internal *el, int offset)
--{
--	return (el->addr + offset) % el->size;
--}
--
--/* Update the rule address with an offset */
--static void vcap_adjust_rule_addr(struct vcap_rule_internal *el, int offset)
--{
--	el->addr += offset;
--}
--
- /* Rules needs to be moved to fill the gap of the deleted rule */
- static int vcap_fill_rule_gap(struct vcap_rule_internal *ri)
- {
-+	struct vcap_rule_internal *block_first = NULL, *block_last = NULL;
- 	struct vcap_admin *admin = ri->admin;
--	struct vcap_rule_internal *elem;
--	struct vcap_rule_move move;
--	int gap = 0, offset = 0;
-+	struct net_device *ndev = ri->ndev;
-+	struct vcap_rule_move move = {};
-+	int block_lcm, addr;
- 
--	/* If the first rule is deleted: Move other rules to the top */
--	if (list_is_first(&ri->list, &admin->rules))
--		offset = admin->last_valid_addr + 1 - ri->addr - ri->size;
-+	if (!list_is_last(&ri->list, &admin->rules)) {
-+		block_first = list_next_entry(ri, list);
-+		block_last = list_last_entry(&admin->rules, typeof(*ri), list);
-+	}
- 
--	/* Locate gaps between odd size rules and adjust the move */
--	elem = ri;
--	list_for_each_entry_continue(elem, &admin->rules, list)
--		gap += vcap_valid_rule_move(elem, ri->size);
-+	addr = admin->last_valid_addr + 1;
-+	if (!list_is_first(&ri->list, &admin->rules))
-+		addr = list_prev_entry(ri, list)->addr;
- 
--	/* Update the address in the remaining rules in the list */
--	elem = ri;
--	list_for_each_entry_continue(elem, &admin->rules, list)
--		vcap_adjust_rule_addr(elem, ri->size + gap + offset);
-+	block_lcm = vcap_find_move_block_lcm(admin, ri);
-+	vcap_move_from_block(addr, block_first, block_last, block_lcm, &move);
- 
--	/* Update the move info */
--	move.addr = admin->last_used_addr;
--	move.count = ri->addr - admin->last_used_addr - gap;
--	move.offset = -(ri->size + gap + offset);
-+	/* Apply move to SW representation */
-+	vcap_move_rules_sw(admin, ri, &move);
- 
--	/* Do the actual move operation */
-+	/* Initialize space used by ri, as it may not be overwritten by move */
-+	ri->vctrl->ops->init(ndev, admin, ri->addr, ri->size);
-+
-+	/* Apply move to HW. Move operations disable the rules they move, as
-+	 * VCAP_UPDATE_CTRL documents, so the vacated positions need no init.
-+	 */
- 	vcap_move_rules(ri, &move);
- 
--	return gap + offset;
-+	if (block_last)
-+		return block_last->addr;
-+
-+	return addr;
- }
- 
- /* Delete rule in a VCAP instance */
- int vcap_del_rule(struct vcap_control *vctrl, struct net_device *ndev, u32 id)
- {
--	struct vcap_rule_internal *ri, *elem;
-+	struct vcap_rule_internal *ri;
- 	struct vcap_admin *admin;
--	int gap = 0, err;
-+	int err;
- 
--	/* This will later also handle rule moving */
- 	if (!ndev)
- 		return -ENODEV;
- 	err = vcap_api_check(vctrl);
-@@ -2566,23 +2615,12 @@ int vcap_del_rule(struct vcap_control *vctrl, struct net_device *ndev, u32 id)
- 
- 	admin = ri->admin;
- 
--	if (ri->addr > admin->last_used_addr)
--		gap = vcap_fill_rule_gap(ri);
-+	admin->last_used_addr = vcap_fill_rule_gap(ri);
- 
- 	/* Delete the rule from the list of rules and the cache */
- 	list_del(&ri->list);
--	vctrl->ops->init(ndev, admin, admin->last_used_addr, ri->size + gap);
- 	vcap_free_rule(&ri->data);
- 
--	/* Update the last used address, set to default when no rules */
--	if (list_empty(&admin->rules)) {
--		admin->last_used_addr = admin->last_valid_addr + 1;
--	} else {
--		elem = list_last_entry(&admin->rules, struct vcap_rule_internal,
--				       list);
--		admin->last_used_addr = elem->addr;
+ 	vcap_lock(admin);
+-	/* Check if a rule with this id already exists */
+-	if (vcap_rule_exists(vctrl, id)) {
+-		err = -EINVAL;
+-		goto out_unlock;
 -	}
 -
+ 	/* Check if there is room for the rule in the block(s) of the VCAP */
+ 	maxsize = vctrl->vcaps[admin->vtype].sw_count; /* worst case rule size */
+ 	if (vcap_rule_space(admin, maxsize)) {
+@@ -2432,9 +2431,26 @@ struct vcap_rule *vcap_alloc_rule(struct vcap_control *vctrl,
+ 	ri->admin = admin; /* refer to the vcap instance */
+ 	ri->vctrl = vctrl; /* refer to the client */
+ 
+-	if (vcap_set_rule_id(ri) == 0) {
+-		err = -EINVAL;
+-		goto out_free;
++	/* Reserve the rule id in the control wide index. The slot holds this
++	 * rule as a tagged pointer until vcap_add_rule() stores the installed
++	 * copy in it (see vcap_insert_rule()). Id lookups skip tagged entries,
++	 * so they only ever find installed rules.
++	 */
++	if (id == 0) {
++		err = xa_alloc(&vctrl->rules, &id,
++			       xa_tag_pointer(ri, VCAP_RULE_RESERVED),
++			       XA_LIMIT(1, INT_MAX), GFP_KERNEL);
++		if (err < 0)
++			goto out_free;
++		ri->data.id = id;
++	} else {
++		err = xa_insert(&vctrl->rules, id,
++				xa_tag_pointer(ri, VCAP_RULE_RESERVED),
++				GFP_KERNEL);
++		if (err == -EBUSY)
++			err = -EEXIST;
++		if (err)
++			goto out_free;
+ 	}
+ 
  	vcap_unlock(admin);
- 	return err;
- }
+@@ -2456,6 +2472,19 @@ void vcap_free_rule(struct vcap_rule *rule)
+ 	struct vcap_client_actionfield *caf, *next_caf;
+ 	struct vcap_client_keyfield *ckf, *next_ckf;
+ 
++	/* A rule id is shared by the caller's rule, the copy installed in the
++	 * list and any decoded copy from vcap_get_rule(), but the index slot
++	 * holds only one of them: the caller's rule as a tagged pointer until
++	 * it is added, then the installed copy. Release the id only when
++	 * freeing the rule that the slot holds, so freeing the other copies is
++	 * a no-op.
++	 */
++	if (ri->vctrl) {
++		xa_cmpxchg(&ri->vctrl->rules, ri->data.id,
++			   xa_tag_pointer(ri, VCAP_RULE_RESERVED), NULL, 0);
++		xa_cmpxchg(&ri->vctrl->rules, ri->data.id, ri, NULL, 0);
++	}
++
+ 	/* Deallocate the list of keys and actions */
+ 	list_for_each_entry_safe(ckf, next_ckf, &ri->data.keyfields, ctrl.list) {
+ 		list_del(&ckf->ctrl.list);
+diff --git a/drivers/net/ethernet/microchip/vcap/vcap_api.h b/drivers/net/ethernet/microchip/vcap/vcap_api.h
+index 05b4b02e59ef..0685652d2878 100644
+--- a/drivers/net/ethernet/microchip/vcap/vcap_api.h
++++ b/drivers/net/ethernet/microchip/vcap/vcap_api.h
+@@ -9,6 +9,7 @@
+ #include <linux/types.h>
+ #include <linux/list.h>
+ #include <linux/netdevice.h>
++#include <linux/xarray.h>
+ 
+ /* Use the generated API model */
+ #include "vcap_ag_api.h"
+@@ -276,6 +277,7 @@ struct vcap_control {
+ 	const struct vcap_statistics *stats; /* client supplied vcap stats */
+ 	struct list_head list; /* list of vcap instances */
+ 	struct mutex lock; /* serialize access to all vcap instances */
++	struct xarray rules; /* rule id -> struct vcap_rule_internal lookup */
+ };
+ 
+ #endif /* __VCAP_API__ */
+diff --git a/drivers/net/ethernet/microchip/vcap/vcap_api_debugfs_kunit.c b/drivers/net/ethernet/microchip/vcap/vcap_api_debugfs_kunit.c
+index ac2a3b8c4f32..526dbed68915 100644
+--- a/drivers/net/ethernet/microchip/vcap/vcap_api_debugfs_kunit.c
++++ b/drivers/net/ethernet/microchip/vcap/vcap_api_debugfs_kunit.c
+@@ -244,6 +244,7 @@ static void vcap_test_api_init(struct vcap_admin *admin)
+ 	/* Initialize the shared objects */
+ 	INIT_LIST_HEAD(&test_vctrl.list);
+ 	mutex_init(&test_vctrl.lock);
++	xa_init_flags(&test_vctrl.rules, XA_FLAGS_ALLOC1);
+ 	INIT_LIST_HEAD(&admin->list);
+ 	INIT_LIST_HEAD(&admin->rules);
+ 	INIT_LIST_HEAD(&admin->enabled);
 diff --git a/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c b/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c
-index 83de384d3e3b..675289001a00 100644
+index 675289001a00..4e833577ddee 100644
 --- a/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c
 +++ b/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c
-@@ -1576,7 +1576,7 @@ static void vcap_api_rule_insert_in_order_test(struct kunit *test)
- 		.lookups = 4,
- 		.last_valid_addr = 3071,
- 		.first_valid_addr = 0,
--		.last_used_addr = 800,
-+		.last_used_addr = 804,
- 		.cache = {
- 			.keystream = keydata,
- 			.maskstream = mskdata,
-@@ -1584,15 +1584,28 @@ static void vcap_api_rule_insert_in_order_test(struct kunit *test)
- 		},
- 	};
- 
-+	struct vcap_rule_internal ri0 = {
-+		.data = {
-+			.id = 2001,
-+		},
-+		.addr = 804,
-+		.size = 12,
-+		.sort_key = vcap_sort_key(12, 12, 0, 0),
-+		.admin = &admin,
-+		.counter_id = 2002,
-+		.vctrl = &test_vctrl,
-+	};
-+
- 	vcap_test_api_init(&admin);
-+	list_add_tail(&ri0.list, &admin.rules);
- 
- 	/* Create rules with different sizes and check that they are placed
- 	 * at the correct address in the VCAP according to size
- 	 */
--	test_vcap_xn_rule_creator(test, 10000, VCAP_USER_QOS, 10, 500, 12, 780);
--	test_vcap_xn_rule_creator(test, 10000, VCAP_USER_QOS, 20, 400, 6, 774);
--	test_vcap_xn_rule_creator(test, 10000, VCAP_USER_QOS, 30, 300, 3, 771);
--	test_vcap_xn_rule_creator(test, 10000, VCAP_USER_QOS, 40, 200, 2, 768);
-+	test_vcap_xn_rule_creator(test, 10000, VCAP_USER_QOS, 10, 500, 12, 792);
-+	test_vcap_xn_rule_creator(test, 10000, VCAP_USER_QOS, 20, 400, 6, 786);
-+	test_vcap_xn_rule_creator(test, 10000, VCAP_USER_QOS, 30, 300, 3, 783);
-+	test_vcap_xn_rule_creator(test, 10000, VCAP_USER_QOS, 40, 200, 2, 780);
- 
+@@ -234,6 +234,7 @@ static void vcap_test_api_init(struct vcap_admin *admin)
+ 	/* Initialize the shared objects */
+ 	INIT_LIST_HEAD(&test_vctrl.list);
+ 	mutex_init(&test_vctrl.lock);
++	xa_init_flags(&test_vctrl.rules, XA_FLAGS_ALLOC1);
+ 	INIT_LIST_HEAD(&admin->list);
+ 	INIT_LIST_HEAD(&admin->rules);
+ 	INIT_LIST_HEAD(&admin->enabled);
+@@ -1690,6 +1691,64 @@ static void vcap_api_rule_insert_reverse_order_test(struct kunit *test)
  	vcap_del_rule(&test_vctrl, &test_netdev, 200);
- 	vcap_del_rule(&test_vctrl, &test_netdev, 300);
-@@ -1614,7 +1627,7 @@ static void vcap_api_rule_insert_reverse_order_test(struct kunit *test)
- 		.lookups = 4,
- 		.last_valid_addr = 3071,
- 		.first_valid_addr = 0,
--		.last_used_addr = 800,
-+		.last_used_addr = 804,
- 		.cache = {
- 			.keystream = keydata,
- 			.maskstream = mskdata,
-@@ -1622,40 +1635,54 @@ static void vcap_api_rule_insert_reverse_order_test(struct kunit *test)
- 		},
- 	};
- 	struct vcap_rule_internal *elem;
--	u32 exp_addr[] = {780, 774, 771, 768, 767};
-+	u32 exp_addr[] = {804, 792, 786, 783, 780};
- 	int idx;
+ }
  
-+	/* Existing X12 rule at last_used_addr */
-+	struct vcap_rule_internal ri0 = {
-+		.data = {
-+			.id = 2001,
-+		},
-+		.addr = 804,
-+		.size = 12,
-+		.sort_key = vcap_sort_key(12, 12, 0, 0),
-+		.admin = &admin,
-+		.counter_id = 2002,
-+		.vctrl = &test_vctrl,
-+	};
++static void vcap_api_rule_id_test(struct kunit *test)
++{
++	static u32 keydata[32] = {};
++	static u32 mskdata[32] = {};
++	static u32 actdata[32] = {};
 +
- 	vcap_test_api_init(&admin);
-+	list_add_tail(&ri0.list, &admin.rules);
++	struct vcap_admin admin = {
++		.vtype = VCAP_TYPE_IS0,
++		.first_cid = 10000,
++		.last_cid = 19999,
++		.lookups = 4,
++		.last_valid_addr = 3071,
++		.first_valid_addr = 0,
++		.last_used_addr = 3072,
++		.cache = {
++			.keystream = keydata,
++			.maskstream = mskdata,
++			.actionstream = actdata,
++		},
++	};
++	struct vcap_rule *rule, *copy;
++
++	vcap_test_api_init(&admin);
++
++	rule = vcap_alloc_rule(&test_vctrl, &test_netdev, 10000, VCAP_USER_QOS,
++			       10, 100);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(rule));
++	KUNIT_EXPECT_NULL(test, vcap_rule_load(&test_vctrl, 100));
++	KUNIT_EXPECT_EQ(test, -ENOENT,
++			PTR_ERR(vcap_get_rule(&test_vctrl, 100)));
++	KUNIT_EXPECT_EQ(test, -EEXIST,
++			PTR_ERR(vcap_alloc_rule(&test_vctrl, &test_netdev,
++						10000, VCAP_USER_QOS, 10,
++						100)));
++	vcap_free_rule(rule);
++
++	rule = vcap_alloc_rule(&test_vctrl, &test_netdev, 10000, VCAP_USER_QOS,
++			       10, 100);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(rule));
++	vcap_free_rule(rule);
++	KUNIT_EXPECT_NULL(test, vcap_rule_load(&test_vctrl, 100));
++
++	test_vcap_xn_rule_creator(test, 10000, VCAP_USER_QOS, 10, 100, 12,
++				  3060);
++	KUNIT_EXPECT_NOT_NULL(test, vcap_rule_load(&test_vctrl, 100));
++
++	copy = vcap_get_rule(&test_vctrl, 100);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(copy));
++	KUNIT_EXPECT_EQ(test, 100, copy->id);
++	vcap_free_rule(copy);
++	KUNIT_EXPECT_NOT_NULL(test, vcap_rule_load(&test_vctrl, 100));
++
++	KUNIT_EXPECT_EQ(test, 0, vcap_del_rule(&test_vctrl, &test_netdev, 100));
++	KUNIT_EXPECT_NULL(test, vcap_rule_load(&test_vctrl, 100));
++	KUNIT_EXPECT_EQ(test, -ENOENT,
++			vcap_del_rule(&test_vctrl, &test_netdev, 100));
++}
++
+ static void vcap_api_rule_remove_at_end_test(struct kunit *test)
+ {
+ 	/* Data used by VCAP Library callback */
+@@ -2288,6 +2347,7 @@ static struct kunit_suite vcap_api_rule_remove_test_suite = {
+ static struct kunit_case vcap_api_rule_insert_test_cases[] = {
+ 	KUNIT_CASE(vcap_api_rule_insert_in_order_test),
+ 	KUNIT_CASE(vcap_api_rule_insert_reverse_order_test),
++	KUNIT_CASE(vcap_api_rule_id_test),
+ 	{}
+ };
  
- 	/* Create rules with different sizes and check that they are placed
- 	 * at the correct address in the VCAP according to size
- 	 */
--	test_vcap_xn_rule_creator(test, 10000, VCAP_USER_QOS, 20, 200, 2, 798);
-+	test_vcap_xn_rule_creator(test, 10000, VCAP_USER_QOS, 20, 200, 2, 802);
- 	KUNIT_EXPECT_EQ(test, 0, test_move_offset);
- 	KUNIT_EXPECT_EQ(test, 0, test_move_count);
- 	KUNIT_EXPECT_EQ(test, 0, test_move_addr);
- 
--	test_vcap_xn_rule_creator(test, 10000, VCAP_USER_QOS, 30, 300, 3, 795);
--	KUNIT_EXPECT_EQ(test, 6, test_move_offset);
--	KUNIT_EXPECT_EQ(test, 3, test_move_count);
--	KUNIT_EXPECT_EQ(test, 798, test_move_addr);
-+	test_vcap_xn_rule_creator(test, 10000, VCAP_USER_QOS, 30, 300, 3, 801);
-+	KUNIT_EXPECT_EQ(test, 4, test_move_offset);
-+	KUNIT_EXPECT_EQ(test, 2, test_move_count);
-+	KUNIT_EXPECT_EQ(test, 802, test_move_addr);
- 
--	test_vcap_xn_rule_creator(test, 10000, VCAP_USER_QOS, 40, 400, 6, 792);
-+	test_vcap_xn_rule_creator(test, 10000, VCAP_USER_QOS, 40, 400, 6, 798);
- 	KUNIT_EXPECT_EQ(test, 6, test_move_offset);
- 	KUNIT_EXPECT_EQ(test, 6, test_move_count);
--	KUNIT_EXPECT_EQ(test, 792, test_move_addr);
-+	KUNIT_EXPECT_EQ(test, 798, test_move_addr);
- 
--	test_vcap_xn_rule_creator(test, 10000, VCAP_USER_QOS, 50, 500, 12, 780);
--	KUNIT_EXPECT_EQ(test, 18, test_move_offset);
-+	test_vcap_xn_rule_creator(test, 10000, VCAP_USER_QOS, 50, 500, 12, 792);
-+	KUNIT_EXPECT_EQ(test, 12, test_move_offset);
- 	KUNIT_EXPECT_EQ(test, 12, test_move_count);
--	KUNIT_EXPECT_EQ(test, 786, test_move_addr);
-+	KUNIT_EXPECT_EQ(test, 792, test_move_addr);
- 
- 	idx = 0;
- 	list_for_each_entry(elem, &admin.rules, list) {
- 		KUNIT_EXPECT_EQ(test, exp_addr[idx], elem->addr);
- 		++idx;
- 	}
--	KUNIT_EXPECT_EQ(test, 768, admin.last_used_addr);
-+	KUNIT_EXPECT_EQ(test, 780, admin.last_used_addr);
- 
- 	vcap_del_rule(&test_vctrl, &test_netdev, 500);
- 	vcap_del_rule(&test_vctrl, &test_netdev, 400);
-@@ -1775,7 +1802,7 @@ static void vcap_api_rule_remove_in_middle_test(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, 768, test_move_addr);
- 	KUNIT_EXPECT_EQ(test, -6, test_move_offset);
- 	KUNIT_EXPECT_EQ(test, 6, test_move_count);
--	KUNIT_EXPECT_EQ(test, 768, test_init_start);
-+	KUNIT_EXPECT_EQ(test, 774, test_init_start);
- 	KUNIT_EXPECT_EQ(test, 6, test_init_count);
- 	KUNIT_EXPECT_EQ(test, 774, admin.last_used_addr);
- 
-@@ -1785,8 +1812,8 @@ static void vcap_api_rule_remove_in_middle_test(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, 774, test_move_addr);
- 	KUNIT_EXPECT_EQ(test, -4, test_move_offset);
- 	KUNIT_EXPECT_EQ(test, 2, test_move_count);
--	KUNIT_EXPECT_EQ(test, 774, test_init_start);
--	KUNIT_EXPECT_EQ(test, 4, test_init_count);
-+	KUNIT_EXPECT_EQ(test, 777, test_init_start);
-+	KUNIT_EXPECT_EQ(test, 3, test_init_count);
- 	KUNIT_EXPECT_EQ(test, 778, admin.last_used_addr);
- 
- 	test_init_rule_deletion();
-@@ -1795,8 +1822,8 @@ static void vcap_api_rule_remove_in_middle_test(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, 778, test_move_addr);
- 	KUNIT_EXPECT_EQ(test, -20, test_move_offset);
- 	KUNIT_EXPECT_EQ(test, 2, test_move_count);
--	KUNIT_EXPECT_EQ(test, 778, test_init_start);
--	KUNIT_EXPECT_EQ(test, 20, test_init_count);
-+	KUNIT_EXPECT_EQ(test, 780, test_init_start);
-+	KUNIT_EXPECT_EQ(test, 12, test_init_count);
- 	KUNIT_EXPECT_EQ(test, 798, admin.last_used_addr);
- 
- 	test_init_rule_deletion();
-@@ -1856,11 +1883,11 @@ static void vcap_api_rule_remove_in_front_test(struct kunit *test)
- 	ret = vcap_del_rule(&test_vctrl, &test_netdev, 400);
- 	KUNIT_EXPECT_EQ(test, 0, ret);
- 	KUNIT_EXPECT_EQ(test, 786, test_move_addr);
--	KUNIT_EXPECT_EQ(test, -8, test_move_offset);
-+	KUNIT_EXPECT_EQ(test, -6, test_move_offset);
- 	KUNIT_EXPECT_EQ(test, 6, test_move_count);
--	KUNIT_EXPECT_EQ(test, 786, test_init_start);
--	KUNIT_EXPECT_EQ(test, 8, test_init_count);
--	KUNIT_EXPECT_EQ(test, 794, admin.last_used_addr);
-+	KUNIT_EXPECT_EQ(test, 792, test_init_start);
-+	KUNIT_EXPECT_EQ(test, 6, test_init_count);
-+	KUNIT_EXPECT_EQ(test, 792, admin.last_used_addr);
- 
- 	vcap_del_rule(&test_vctrl, &test_netdev, 200);
- 	vcap_del_rule(&test_vctrl, &test_netdev, 300);
 
 -- 
 2.52.0
