@@ -2,46 +2,46 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6757606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 13:47:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3EE0606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 13:48:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d6AutQHW;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JxI+aw54
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jlaH/aWe;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PxI0IXnu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=n6bdEoWoYR4Mr/zesYK9qdqDD74HjaDqaR/8qnNq76Y=; b=d6AutQHWN7e9pP
-	k868Cxy3tvhepJZYX0oFY2vOJqZg0LjbkgM/OG1e6Hy24RZUgM4f+6eJjiocQu4+Md41+w69qXIwH
-	YWTwOXhNYrpSSgjHj98uUBmVunyNWSAUT6ffebIoLkt1Yt8cDXu8aIV7HIKr9E20ugyuzptvEUlEM
-	H4ax1Cg5clbDSQnfZoCnCL2rM1ooW8kYGfKM2ID4FRL2UxdMBCTrd5kkgg+ANNQwCgiINWxfRD/80
-	9rMzCYB0JAZd4aGb5pv6/fsarghE4FUSJB5zMdbJYATHwwwPQ+vRODvkLocrNGvM5HCggYEwD2bI8
-	+45R6+ciPuA+guIikrkw==;
+	List-Owner; bh=5NW3O0Y+X2hV/3T22Bf+G7d7aTCUH1s0ryAyFBLsWBo=; b=jlaH/aWewQXPjW
+	b8tMJCRVOVhjzmC31EqoftzDg2NU1j4Jk3wi9xG4jXTSMWaLxAAsMWsOmjGnJDnyo3MWYGMkeDV42
+	h/S+zYF7ia6ao4OZHgtLmWMwH4gn5K4jlUTTUVL2CkhuDxKHQPxM3A51Zm6bl26Vztot1jORur4TD
+	7SqDwwyIJUFEHogmuJqQHWT830SGF4iqfk89vzZflIf3a9PeqdvOqrQJEdQdHv/19nMWKJOq4X51g
+	WxA37kWHuli3dC7imEAJnV2XIEgp4xPQpJzSduLJgJ/56EY9QgAvYwOkchYpYlE11UJMVaOxqvrEr
+	FG7N81hW9XxiPoiuiJNw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeUf-0000000FHvu-3kIW;
-	Thu, 10 Dec 2026 13:47:33 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbeVT-0000000FIGl-0qFo;
+	Thu, 10 Dec 2026 13:48:23 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeUe-0000000FHvB-26cw;
-	Thu, 10 Dec 2026 13:47:32 +0000
+	id 1xbeVR-0000000FIGC-22Om;
+	Thu, 10 Dec 2026 13:48:21 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C500B62811;
-	Thu, 10 Dec 2026 13:47:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AADF91F00A04;
-	Thu, 10 Dec 2026 13:47:29 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 413ED4178D;
+	Thu, 10 Dec 2026 13:48:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFCC51F00A07;
+	Thu, 10 Dec 2026 13:48:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796910451;
-	bh=n6bdEoWoYR4Mr/zesYK9qdqDD74HjaDqaR/8qnNq76Y=;
+	s=k20260515; t=1796910501;
+	bh=5NW3O0Y+X2hV/3T22Bf+G7d7aTCUH1s0ryAyFBLsWBo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JxI+aw54F0dW0Bc2E80DISydGQk6YFhGUsBrkM7XRA76s69f4kMbDaIEI5Q7z5n4n
-	 S0hkpl2VguZ4lTEAjUgX70YDAQVi1jlLCjcStepEViSag/ZoD0xSGg8kUaas9S1fRm
-	 hUX0dUI/FoH9TQhLZ+a1HUN1oUicnLK+vDHw7YhQKRTl64PFvNxswhfNTfxnK4AoH4
-	 J4m/dCK75UfDl9xPY6G6vdAG4ow0dyCfFYZsfHpe8aTN7cRZeb6t8zq/6ATILVIuhp
-	 WZjU9f0/R3GC3IasyspmAHn5oAg0GX+63JSq2E12oo0IXqc3/ETzgwZ6FlOSLU8Awz
-	 RJjb2DNfcfYyw==
+	b=PxI0IXnuDrmV7JTCvBmek4Ael7LEwxOtBKaGVT9VzdRmwf/JwuKPsHU2wrB5jsRVj
+	 MqyuE6JUqnlYJcljZ4NQaH3o9vqweKN2TToYPgTMGqtzm3GBDcUzFGIaUu7hWlBJv0
+	 1nK2T2OXyjhEW5ndPKf4GoXqcoUdmL6H/xMaPvKjogFRRQnm/eGTeIHczGcBKFJy91
+	 lX7PhAkTbxDPPMuyk9w18Ei4AKJ1983B7DmI1VCRzJqCFMREkDAzzxZmlFlhxJ9Uva
+	 x2Tupvqzl2rxTCHV7KTNQZY43oHWOv/C2XPR8u5YV6PUrvpHHStxlkJEHLDO/q34jD
+	 DTTqASNcpaeag==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Srinivas Kandagatla <srini@kernel.org>,
@@ -50,13 +50,16 @@ To: lee@kernel.org,
 	Jerome Brunet <jbrunet@baylibre.com>,
 	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	Carlo Caione <carlo@endlessm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Dan Carpenter <error27@gmail.com>,
+	Joy Chakraborty <joychakr@google.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-amlogic@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/9] nvmem: meson-efuse: Reject negative or zero SMC size in meson_efuse_probe()
-Date: Thu, 10 Dec 2026 13:46:21 +0000
-Message-ID: <20261210134717.2443039-2-lee@kernel.org>
+Subject: [PATCH v2 8/9] nvmem: meson-efuse: Detect short reads and writes from Secure Monitor
+Date: Thu, 10 Dec 2026 13:46:28 +0000
+Message-ID: <20261210134717.2443039-9-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210134717.2443039-1-lee@kernel.org>
 References: <20261210134717.2443039-1-lee@kernel.org>
@@ -81,48 +84,62 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-meson_sm_call() writes the signed Secure Monitor return value into its
-s32 output pointer and returns 0 whenever the command ID is valid.
-meson_efuse_probe() passes an unsigned int pointer to meson_sm_call()
-and only checks for a negative return value from meson_sm_call() itself.
-If firmware returns a negative SMC error code (such as
-SMCCC_RET_NOT_SUPPORTED), size wraps to a large unsigned value and is
-assigned to econfig->size.
+meson_efuse_read() and meson_efuse_write() only check for negative
+errors returned by meson_sm_call_read() and meson_sm_call_write(),
+silently returning 0 even when the Secure Monitor transfers fewer bytes
+than requested.  On a short read, the caller receives uninitialised or
+stale buffer contents.
 
-Change size to s32 and reject negative or zero values from
-SM_EFUSE_USER_MAX with -EINVAL.
+Because SM_EFUSE_READ and SM_EFUSE_WRITE report the number of bytes
+transferred on success (the 0-return fallback in meson_sm_call_read()
+exists only for commands such as SM_GET_CHIP_ID that do not return a
+length), return -EIO whenever the returned byte count does not match
+bytes.
 
-Fixes: ad855eae6caf ("nvmem: amlogic: Add Amlogic Meson EFUSE driver")
-Closes: https://sashiko.dev/#/bug/linux-0667e60b-53c5-4a5a-b9b4-bb6f8d7eb500
+Fixes: 7a0a6d0a7c80 ("nvmem: meson-efuse: Fix return value of nvmem callbacks")
+Closes: https://sashiko.dev/#/bug/linux-71835fd0-5997-41b3-b243-5008941c13c2
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/nvmem/meson-efuse.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+
+v1 => v2:
+ - Reject any Secure Monitor return count != bytes with -EIO and update
+   the commit message to match
+ drivers/nvmem/meson-efuse.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/nvmem/meson-efuse.c b/drivers/nvmem/meson-efuse.c
-index 2b2a2c515ce0..029cad70a0af 100644
+index 029cad70a0af..c4e457c5ccc0 100644
 --- a/drivers/nvmem/meson-efuse.c
 +++ b/drivers/nvmem/meson-efuse.c
-@@ -51,7 +51,7 @@ static int meson_efuse_probe(struct platform_device *pdev)
- 	struct nvmem_device *nvmem;
- 	struct nvmem_config *econfig;
- 	struct clk *clk;
--	unsigned int size;
-+	s32 size;
- 	struct device_node *sm_np __free(device_node) =
- 			of_parse_phandle(pdev->dev.of_node, "secure-monitor", 0);
+@@ -22,8 +22,12 @@ static int meson_efuse_read(void *context, unsigned int offset,
  
-@@ -68,7 +68,8 @@ static int meson_efuse_probe(struct platform_device *pdev)
- 	if (IS_ERR(clk))
- 		return dev_err_probe(dev, PTR_ERR(clk), "failed to get efuse gate");
+ 	ret = meson_sm_call_read(fw, (u8 *)val, bytes, SM_EFUSE_READ, offset,
+ 				 bytes, 0, 0, 0);
++	if (ret < 0)
++		return ret;
++	if (ret != bytes)
++		return -EIO;
  
--	if (meson_sm_call(fw, SM_EFUSE_USER_MAX, &size, 0, 0, 0, 0, 0) < 0) {
-+	if (meson_sm_call(fw, SM_EFUSE_USER_MAX, &size, 0, 0, 0, 0, 0) < 0 ||
-+	    size <= 0) {
- 		dev_err(dev, "failed to get max user");
- 		return -EINVAL;
- 	}
+-	return ret < 0 ? ret : 0;
++	return 0;
+ }
+ 
+ static int meson_efuse_write(void *context, unsigned int offset,
+@@ -34,8 +38,12 @@ static int meson_efuse_write(void *context, unsigned int offset,
+ 
+ 	ret = meson_sm_call_write(fw, (u8 *)val, bytes, SM_EFUSE_WRITE, offset,
+ 				  bytes, 0, 0, 0);
++	if (ret < 0)
++		return ret;
++	if (ret != bytes)
++		return -EIO;
+ 
+-	return ret < 0 ? ret : 0;
++	return 0;
+ }
+ 
+ static const struct of_device_id meson_efuse_match[] = {
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
