@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0083606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 03:25:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC253606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 03:25:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CxoM/d22;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MRe75vsH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D86veiX/;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ccu4d+cc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
@@ -14,64 +14,64 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=XTXDV2/98Rw4I1VPJOGellddFTVAbxv1xVofQE64oRs=; b=CxoM/d22mKGe90sQ4Pm4YZ/hnQ
-	fbctQVx7A7/jRQDSPvAZCps/1CNptGkITMCHSiuJ6yZO9b1icmTuZBISL4EAXvGVNPgbOkhy8GZcj
-	LUCcwhmdXG/KQOhVje4zIGaCFmD3Lw1/bK5+J+82NMFwRc5j0UzIybzzF3IaJoLNBl8RInUnpGnFn
-	wXIAuYh1ehpNnSb3EVb7OaA9FCvTUTlOPv1xo8N82O0n558Y3zar1P3Gle4oaPLXjV207tbuuzFHX
-	mEnnLMbxo5Ti8uflvjP1ZL0zz/OGwlo2VEmrrFlwD7aXUYvhCSMO4NRhsnmDEShpiC2WWPZMRCJ03
-	nQpvwvKQ==;
+	bh=YrZhErBwoMAw/1Ycr2yOuaxekx/OZw5qfA4yRjkcDdg=; b=D86veiX/SBtPAMcCCsayPyOlyn
+	ihvVD7vHBDkFzYIsfaQPYw0r2S6eAnIcbBiO4/HUVuDQSLlKUuD+bCHHWiTIOtsdczwU4lZR7b05z
+	29KSEaz/bXAiLKnNe24+VnpwDyFDDbftUfgYAc3M6diPgXXPZNp/FYf2K9LLXWYowUqRmhmalAugO
+	UJATi9Ug9Uqhx/Ie9l6YxR0x5PZe6WardNB443DOgHMdX91YeoH0MDDJQ2u/tqj4Wykm/J02JwnEI
+	mMjzNq1jJi2NZBM0BE3r/jqtK62Ewvimi4l4Ub3wj+DRVCztruJtAtzBMLEVg3PbpLyRAhOgn00Cz
+	vZUUwFbg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbUmZ-0000000DlrQ-1Agx;
-	Thu, 10 Dec 2026 03:25:23 +0000
+	id 1xbUmb-0000000DltQ-0E1T;
+	Thu, 10 Dec 2026 03:25:25 +0000
 Received: from mail-pf1-x446.google.com ([2607:f8b0:4864:20::446])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbUmA-0000000DlJU-1Kqj
+	id 1xbUmB-0000000DlKU-0kLp
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 03:24:59 +0000
-Received: by mail-pf1-x446.google.com with SMTP id d2e1a72fcca58-8e18bcbd9d7so210055b3a.0
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 19:24:57 -0800 (PST)
+	Thu, 10 Dec 2026 03:25:03 +0000
+Received: by mail-pf1-x446.google.com with SMTP id d2e1a72fcca58-8e0bd3dbdd1so166364b3a.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 09 Dec 2026 19:24:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796873096; x=1797477896; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796873098; x=1797477898; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XTXDV2/98Rw4I1VPJOGellddFTVAbxv1xVofQE64oRs=;
-        b=MRe75vsHgrY1ev6l27uLxlGlt7JasjsFsPQLui6TDoBRxixbUHWZmBzZieltrfaL31
-         EB9c9PqHiCeZ4xgjJCLEHC5XzX6hwhq563iry8No+onwF2AiRxGxwZM6GddBWU9sfsSH
-         NEuf/hxsAz54VfP1ttRvbE9Ib+4V3X/sYhE2UUJlg2XXxcm4E38duQFbTvMTYw3NvZg/
-         tlNlULpZQ2Kdc6W/vVMmBBT+aKyT0xApetok9UpvGu5BVERCT4RyQ9t7ILKkUVstCCIS
-         +34XWtJa7//gzsyQD6lMdVQ9S4k0gMGifGbI+sSW7Hdmoq3uk7wEBryqYA839Qox4p2J
-         l2sA==
+        bh=YrZhErBwoMAw/1Ycr2yOuaxekx/OZw5qfA4yRjkcDdg=;
+        b=Ccu4d+ccYwArZ0cnK92dE87zRFFtiNM2lKnbnQaBiqMwnV/3bVbFiWX0/kL37VpTSm
+         j7J1UCjxaBUGz6fkEHj4X8FQFUtwOFD7KfF6nCJhIypv08upoZAoDm/gAp3W6fUlMFOl
+         Vn10t9wxbn/bCJz7eh9jSNOQxeKkXvBkrGduET69QDiLrHyQRV6cI92VMDNhp+XsYWbJ
+         9SWxyoxw/AMoMD+pFHuwQzXM912YywrrPi9gp3fRzHHMpM8mIxAyxwr69zG8KkOED1ic
+         i02UELM1zD04Ny4r09qcAIqrmdHeQq5+YiXRF44hp0e8eLIkN/9up2Mqb03Da1sGaS0p
+         uJzQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796873096; x=1797477896;
+        d=1e100.net; s=20260707; t=1796873098; x=1797477898;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XTXDV2/98Rw4I1VPJOGellddFTVAbxv1xVofQE64oRs=;
-        b=iFiTo/JHmL5qua3PTowoXZb8R19lmZpQPO7TGWI9nxSoOkyqBGd267TlcVHfYzxmlp
-         eTvzTCsTwOpxBqg2ZEATkTMNxE7gdSvAnj2Ir4SgRm7z0L/ppTejq5XlxihUohzD2tgt
-         IamQMvyJliwP4a/RTAAaMDSX8rpLd0WMerYUcqu+AJ5dzTAfVp3kaUoCJVFHBrOsSbIb
-         yEwNaHPywHbApuj6fJG/Pb+NePcuLOcUwAijdOHM/SLzLE3A5cA6znHYeDtFbr/cpvTR
-         /EfHCmfZS/UGzXSdsrbYafVWnvLDbHqSFMt/fPS1c4bj4+yZ/mnWySEJyRro7Azc/Y+N
-         J0aA==
-X-Forwarded-Encrypted: i=1; AL+hErHmd+hLtmOxHVWq9kWP9aPENA92MDQbupieYwiHct0b4MDa4Xxh9HaY4ZztQ/uW4HNmVChmnyGigvNh5oUMQvEY@lists.infradead.org
-X-Gm-Message-State: AB4q+uEzQYbPm2Pb+V9uli2l2tYIZlHYJ7Qx718b/v0DWxErSKdo2ZTN
-	nWvUYy3MvGbpXbGQSgdLJqGTS3Q1ykW7/KXNx/Qytb/M6S+U98pOA73hrzGmc/bmmbLdjt8wckH
-	tz5fYhBjIn2Ot2pbQBbxAXA==
-X-Received: from plma8.prod.google.com ([2002:a17:902:7d88:b0:2f0:bc7e:63f1])
+        bh=YrZhErBwoMAw/1Ycr2yOuaxekx/OZw5qfA4yRjkcDdg=;
+        b=Iv+rM183kp53O/FqPgCuKQhxO0kAOxD5gJfLw2PDhd05cdDBahJuNP3nlGGQ4LaktH
+         WR8kcPzCDgpj5JxDf3vSYP4PM9ynhIRww24WGc8QZ+zwg910nYKEXhiPm8U8CXqRqFDv
+         BpWZOfznRB46EtfbgDvHT1gVHSVHwoTEhnHA2GLf6NJUda6ApZDDrZ1kQE5sqWrnpFef
+         MU3D58AkKjgI9P0RpKY5N6GLCWNe3eZKJdocwz2/NGK+ePUpEjQi8WwfrhTOxFQ8iiLL
+         TizBJYFC9p4a5i/yoeFV/RaIT9kK/hweUynqKynE7Pn30qxMf0d4heBbEFwkwK78mGTb
+         AR7w==
+X-Forwarded-Encrypted: i=1; AL+hErHPkma3BOJI7d42nkUumoICe7maott8/674iQ05bT8IdtpKisHEdmLklGExlFDTERJxp/+KrdOOz5PAWNG34MPd@lists.infradead.org
+X-Gm-Message-State: AB4q+uFPf6GP5SEobrv2q/l/eljntxsut3evHEGInwM/2+ePa/MOCPNl
+	lLah5XgCvBorHtDjbm+zsPuZRufNN2M4baF2Nz8T/6mLyZM7066lCX1XjtCl8WG5HXWRS0cdVXh
+	mzeABXOIVEmGxM6ErNAHlfg==
+X-Received: from pfoo27.prod.google.com ([2002:a05:6a00:1a1b:b0:8b6:3f11:2ac5])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:903:41cc:b0:2e9:3ec9:5ad7 with SMTP id d9443c01a7336-2f42c586649mr53149435ad.39.1796873096442;
- Wed, 09 Dec 2026 19:24:56 -0800 (PST)
-Date: Thu, 10 Dec 2026 03:24:20 +0000
+ 2002:a05:6a00:3e1a:b0:8e2:80ca:5329 with SMTP id d2e1a72fcca58-8e5000a2979mr5091258b3a.52.1796873097412;
+ Wed, 09 Dec 2026 19:24:57 -0800 (PST)
+Date: Thu, 10 Dec 2026 03:24:21 +0000
 In-Reply-To: <20261210032427.1373164-1-jthoughton@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261210032427.1373164-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210032427.1373164-13-jthoughton@google.com>
-Subject: [PATCH v5 12/18] hugetlb_vmemmap: Add fault injection for in-place
- vmemmap PTE updates
+Message-ID: <20261210032427.1373164-14-jthoughton@google.com>
+Subject: [PATCH v5 13/18] selftests/mm: Add HugeTLB vmemmap optimization
+ stress test
 From: James Houghton <jthoughton@google.com>
 To: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
 	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
@@ -85,8 +85,8 @@ Cc: Kefeng Wang <wangkefeng.wang@huawei.com>, Nikos Nikoleris <nikos.nikoleris@a
 	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_192458_369434_1C7428CF 
-X-CRM114-Status: GOOD (  19.02  )
+X-CRM114-CacheID: sfid-20261209_192459_286884_1A0718A0 
+X-CRM114-Status: GOOD (  25.99  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,155 +106,514 @@ X-Spam-Status: No, score=-27.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vmemmap_update_pte() may fail, e.g. on arm64 when the update keeps
-racing with hardware access flag updates. HVO handles such failures by
-rolling back the optimization, or by leaving folios partially optimized
-if the rollback or a later restore fails. These paths are rare to hit
-normally.
+Add a script that stresses HugeTLB vmemmap optimization (HVO), in
+particular on architectures that update the vmemmap in place while it
+may be concurrently accessed:
 
-Add a fault-injection capability, fail_hugetlb_vmemmap_pte, under
-CONFIG_FAIL_HUGETLB_VMEMMAP. When a fault is injected, the PTE update
-fails with -EAGAIN without touching the page tables, as if the in-place
-update had given up.
+  - Check that optimizing N folios frees exactly N * (vmemmap pages per
+    folio - 1) vmemmap pages (per nr_memmap_pages and
+    nr_memmap_boot_pages), and that restoring them gives them back.
+  - Repeatedly optimize and restore folios by resizing the hugepage pool,
+    while concurrently reading struct pages through /proc/kpageflags and
+    /proc/kpagecount, compacting memory, and optionally reading
+    page_owner and offlining/onlining memory blocks.
+  - Do the same with fail_hugetlb_vmemmap_pte fault injection enabled,
+    if available, to exercise the rollback and partially-optimized folio
+    paths.
 
-It can be configured through debugfs or through the
-fail_hugetlb_vmemmap_pte= boot option, the latter allowing failures to
-be injected when optimizing bootmem folios.
+After each phase, the pool must shrink back to its original size and the
+memmap accounting must return to its baseline. Finally, the kernel log
+must not contain warnings or oopses.
 
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- .../admin-guide/kernel-parameters.txt         |  1 +
- .../fault-injection/fault-injection.rst       |  6 +++
- lib/Kconfig.debug                             |  9 +++++
- mm/hugetlb_vmemmap.c                          | 38 ++++++++++++++++++-
- 4 files changed, 52 insertions(+), 2 deletions(-)
+ tools/testing/selftests/mm/Makefile           |   2 +
+ tools/testing/selftests/mm/config             |   4 +
+ .../selftests/mm/hugetlb_vmemmap_stress.sh    | 408 ++++++++++++++++++
+ .../selftests/mm/ksft_hugetlb_vmemmap.sh      |   4 +
+ tools/testing/selftests/mm/run_vmtests.sh     |   4 +
+ 5 files changed, 422 insertions(+)
+ create mode 100755 tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh
+ create mode 100755 tools/testing/selftests/mm/ksft_hugetlb_vmemmap.sh
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 62868c746143..6f9e572d1a22 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -1697,6 +1697,7 @@ Kernel parameters
- 	fail_usercopy=
- 	fail_page_alloc=
- 	fail_skb_realloc=
-+	fail_hugetlb_vmemmap_pte=
- 	fail_make_request=[KNL]
- 			General fault injection mechanism.
- 			Format: <interval>,<probability>,<space>,<times>
-diff --git a/Documentation/fault-injection/fault-injection.rst b/Documentation/fault-injection/fault-injection.rst
-index c2d3996b5b40..57bf3604153b 100644
---- a/Documentation/fault-injection/fault-injection.rst
-+++ b/Documentation/fault-injection/fault-injection.rst
-@@ -16,6 +16,11 @@ Available fault injection capabilities
+diff --git a/tools/testing/selftests/mm/Makefile b/tools/testing/selftests/mm/Makefile
+index 675ec57d47de..9ec348902743 100644
+--- a/tools/testing/selftests/mm/Makefile
++++ b/tools/testing/selftests/mm/Makefile
+@@ -150,6 +150,7 @@ TEST_PROGS += ksft_cow.sh
+ TEST_PROGS += ksft_gup_test.sh
+ TEST_PROGS += ksft_hmm.sh
+ TEST_PROGS += ksft_hugetlb.sh
++TEST_PROGS += ksft_hugetlb_vmemmap.sh
+ TEST_PROGS += ksft_hugevm.sh
+ TEST_PROGS += ksft_kmemleak_confirm.sh
+ TEST_PROGS += ksft_kmemleak_dedup.sh
+@@ -182,6 +183,7 @@ TEST_FILES += test_hmm.sh
+ TEST_FILES += va_high_addr_switch.sh
+ TEST_FILES += charge_reserved_hugetlb.sh
+ TEST_FILES += hugetlb_reparenting_test.sh
++TEST_FILES += hugetlb_vmemmap_stress.sh
+ TEST_FILES += test_page_frag.sh
+ TEST_FILES += run_vmtests.sh
  
-   injects page allocation failures. (alloc_pages(), get_free_pages(), ...)
- 
-+- fail_hugetlb_vmemmap_pte
+diff --git a/tools/testing/selftests/mm/config b/tools/testing/selftests/mm/config
+index 06f78bd232e2..dc45cbe57092 100644
+--- a/tools/testing/selftests/mm/config
++++ b/tools/testing/selftests/mm/config
+@@ -14,3 +14,7 @@ CONFIG_UPROBES=y
+ CONFIG_MEMORY_FAILURE=y
+ CONFIG_HWPOISON_INJECT=m
+ CONFIG_PROC_MEM_ALWAYS_FORCE=y
++CONFIG_FAULT_INJECTION=y
++CONFIG_FAULT_INJECTION_DEBUG_FS=y
++CONFIG_FAIL_HUGETLB_VMEMMAP=y
++CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON=y
+diff --git a/tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh b/tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh
+new file mode 100755
+index 000000000000..8d373b5bea29
+--- /dev/null
++++ b/tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh
+@@ -0,0 +1,408 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# Stress test for HugeTLB vmemmap optimization (HVO).
++#
++# Phases:
++#   1. accounting: allocate N hugepages, check that nr_memmap_pages +
++#      nr_memmap_boot_pages drops by exactly N * (vmemmap pages per folio - 1),
++#      then free them and check it returns to the baseline.
++#   2. stress: churn the pool (optimize/restore) while concurrently reading
++#      struct pages (/proc/kpageflags, /proc/kpagecount), compacting memory,
++#      and optionally reading page_owner and offlining/onlining memory.
++#   3. pte-inject: like 2, with fail_hugetlb_vmemmap_pte enabled; this hits
++#      both the optimize rollback and the restore (partial HVO) paths.
++#
++# After each phase the pool is drained back to its original size, memmap
++# accounting must be back at the phase's baseline, and the kernel log must
++# not contain warnings/oopses.
++#
++# The fault-injection phases require CONFIG_FAIL_HUGETLB_VMEMMAP and
++# CONFIG_FAULT_INJECTION_DEBUG_FS, and are skipped otherwise.
 +
-+  injects failures of the in-place vmemmap PTE remaps done by HugeTLB vmemmap
-+  optimization. (vmemmap_update_pte())
++set -u
 +
- - fail_usercopy
- 
-   injects failures in user memory access functions. (copy_from_user(), get_user(), ...)
-@@ -263,6 +268,7 @@ use the boot option::
- 
- 	failslab=
- 	fail_page_alloc=
-+	fail_hugetlb_vmemmap_pte=
- 	fail_usercopy=
- 	fail_make_request=
- 	fail_futex=
-diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 2d22638ec13a..6205508f1261 100644
---- a/lib/Kconfig.debug
-+++ b/lib/Kconfig.debug
-@@ -2098,6 +2098,15 @@ config FAIL_PAGE_ALLOC
- 	help
- 	  Provide fault-injection capability for alloc_pages().
- 
-+config FAIL_HUGETLB_VMEMMAP
-+	bool "Fault-injection capability for HugeTLB vmemmap optimization"
-+	depends on FAULT_INJECTION && HUGETLB_PAGE_OPTIMIZE_VMEMMAP
-+	help
-+	  Provide fault-injection capability for the in-place vmemmap page
-+	  table updates done by HugeTLB vmemmap optimization (HVO), i.e.
-+	  vmemmap_update_pte(). This exercises the rollback and
-+	  partially-optimized folio paths.
++KSFT_PASS=0
++KSFT_FAIL=1
++KSFT_SKIP=4
 +
- config FAULT_INJECTION_USERCOPY
- 	bool "Fault injection capability for usercopy functions"
- 	depends on FAULT_INJECTION
-diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-index 7c43af7d1ec5..5033dc23cada 100644
---- a/mm/hugetlb_vmemmap.c
-+++ b/mm/hugetlb_vmemmap.c
-@@ -17,6 +17,7 @@
- #include <linux/pgalloc.h>
- #include <linux/rwsem.h>
- #include <linux/vmemmap-optimization.h>
-+#include <linux/fault-inject.h>
- 
- #include <asm/tlbflush.h>
- #include "hugetlb_vmemmap.h"
-@@ -44,6 +45,39 @@ struct vmemmap_remap_walk {
- 
- DECLARE_RWSEM(vmemmap_remap_rwsem);
- 
-+#ifdef CONFIG_FAIL_HUGETLB_VMEMMAP
-+static DECLARE_FAULT_ATTR(fail_hugetlb_vmemmap_pte);
++size_kb=
++nr=16
++duration=60
++prob=20
++readers=4
++struct_page_size=64
++do_page_owner=0
++do_hotplug=0
 +
-+static int __init setup_fail_hugetlb_vmemmap_pte(char *str)
-+{
-+	return setup_fault_attr(&fail_hugetlb_vmemmap_pte, str);
++usage() {
++	cat <<EOF
++Usage: $0 [options]
++  -s KB     hugepage size in kB (default: default hugepage size)
++  -n N      number of hugepages to churn (default: $nr)
++  -t SEC    duration of each stress phase (default: $duration)
++  -p PCT    fault-injection probability in percent (default: $prob)
++  -j N      number of struct page reader processes (default: $readers)
++  -S BYTES  sizeof(struct page) (default: $struct_page_size)
++  -o        also read /sys/kernel/debug/page_owner during stress
++  -m        also offline/online memory blocks during stress (dissolves
++            free hugepages, exercising the restore path)
++
++For exact accounting checks, run on a hugepage size whose pool is
++initially empty (e.g. no boot-time reservations of that size).
++EOF
++	exit $KSFT_SKIP
 +}
-+__setup("fail_hugetlb_vmemmap_pte=", setup_fail_hugetlb_vmemmap_pte);
 +
-+#ifdef CONFIG_FAULT_INJECTION_DEBUG_FS
-+static int __init fail_hugetlb_vmemmap_debugfs(void)
-+{
-+	fault_create_debugfs_attr("fail_hugetlb_vmemmap_pte", NULL,
-+				  &fail_hugetlb_vmemmap_pte);
-+	return 0;
++while getopts "s:n:t:p:j:S:omh" opt; do
++	case $opt in
++	s) size_kb=$OPTARG ;;
++	n) nr=$OPTARG ;;
++	t) duration=$OPTARG ;;
++	p) prob=$OPTARG ;;
++	j) readers=$OPTARG ;;
++	S) struct_page_size=$OPTARG ;;
++	o) do_page_owner=1 ;;
++	m) do_hotplug=1 ;;
++	*) usage ;;
++	esac
++done
++
++log() { echo "# $*"; }
++skip() { echo "SKIP: $*"; exit $KSFT_SKIP; }
++
++failures=0
++fail() { echo "FAIL: $*"; failures=$((failures + 1)); }
++pass() { echo "PASS: $*"; }
++
++[ "$(id -u)" -eq 0 ] || skip "must be run as root"
++
++hvo_sysctl=/proc/sys/vm/hugetlb_optimize_vmemmap
++[ -r $hvo_sysctl ] ||
++	skip "HVO not supported (no vm.hugetlb_optimize_vmemmap)"
++# HVO is enabled below if it is disabled and the sysctl is writable.
++[ "$(cat $hvo_sysctl)" = 1 ] || [ -w $hvo_sysctl ] ||
++	skip "HVO disabled (vm.hugetlb_optimize_vmemmap=0)"
++grep -q '^nr_memmap_pages ' /proc/vmstat ||
++	skip "no nr_memmap_pages in /proc/vmstat"
++
++[ -n "$size_kb" ] || size_kb=$(awk '/^Hugepagesize:/ {print $2}' /proc/meminfo)
++hp_dir=/sys/kernel/mm/hugepages/hugepages-${size_kb}kB
++[ -d "$hp_dir" ] || skip "no ${size_kb}kB hugepages"
++
++page_size=$(getconf PAGESIZE)
++vmemmap_pages=$(( size_kb * 1024 / page_size * struct_page_size / page_size ))
++freed_per_folio=$(( vmemmap_pages - 1 ))
++[ "$freed_per_folio" -gt 0 ] ||
++	skip "${size_kb}kB hugepages are not HVO-optimizable"
++
++dbgfs=/sys/kernel/debug
++mountpoint -q $dbgfs || mount -t debugfs none $dbgfs 2>/dev/null
++
++orig_nr=$(cat "$hp_dir/nr_hugepages")
++target_nr=$(( orig_nr + nr ))
++marker="hvo-stress-$$-$(date +%s)"
++tmpdir=$(mktemp -d) ||
++	{ echo "FAIL: mktemp -d failed"; exit $KSFT_FAIL; }
++pids=()
++
++log "hugepage size ${size_kb}kB, page size $page_size"
++log "struct page size $struct_page_size"
++log "vmemmap pages/folio: $vmemmap_pages ($freed_per_folio freed by HVO)"
++log "pool: $orig_nr initially, churning between $orig_nr and $target_nr"
++[ "$orig_nr" -eq 0 ] ||
++	log "WARNING: pool not initially empty, accounting may be inexact"
++
++memmap_total() {
++	awk '/^nr_memmap_(boot_)?pages / {s += $2} END {print s + 0}' \
++		/proc/vmstat
 +}
-+late_initcall(fail_hugetlb_vmemmap_debugfs);
-+#endif /* CONFIG_FAULT_INJECTION_DEBUG_FS */
 +
-+/*
-+ * Inject failures as if the in-place update lost a race too many times
-+ * (see the arm64 implementations), without touching the page tables.
-+ */
-+static int hvo_update_vmemmap_pte(unsigned long addr, pte_t *ptep, pte_t pte)
-+{
-+	if (should_fail(&fail_hugetlb_vmemmap_pte, PAGE_SIZE))
-+		return -EAGAIN;
-+	return vmemmap_update_pte(addr, ptep, pte);
++set_nr() {
++	echo "$1" > "$hp_dir/nr_hugepages" 2>/dev/null
++	cat "$hp_dir/nr_hugepages"
 +}
-+#else
-+#define hvo_update_vmemmap_pte		vmemmap_update_pte
-+#endif /* CONFIG_FAIL_HUGETLB_VMEMMAP */
 +
- static int vmemmap_split_pmd(pmd_t *pmd, struct page *head, unsigned long start,
- 			     struct vmemmap_remap_walk *walk)
- {
-@@ -273,7 +307,7 @@ static int vmemmap_optimize_pte(pte_t *pte, unsigned long addr,
- 	 * after it. The refcount is zero, so the cmpxchg fails and leaves the
- 	 * page unchanged.
- 	 */
--	ret = vmemmap_update_pte(addr, pte, mk_pte(dst, PAGE_KERNEL));
-+	ret = hvo_update_vmemmap_pte(addr, pte, mk_pte(dst, PAGE_KERNEL));
- 	if (ret)
- 		return ret;
++# Shrink the pool back to orig_nr. Restore may transiently fail (e.g. with
++# fault injection active), so retry for a while.
++drain() {
++	local i cur surplus
++
++	for i in $(seq 20); do
++		# Pages whose vmemmap could not be restored are kept as free
++		# surplus pages, which shrinking nr_hugepages does not free.
++		# Writing the current size converts them back to persistent
++		# pages first.
++		set_nr "$(cat "$hp_dir/nr_hugepages")" > /dev/null
++		cur=$(set_nr "$orig_nr")
++		[ "$cur" -eq "$orig_nr" ] && return 0
++		sleep 1
++	done
++	surplus=$(cat "$hp_dir/surplus_hugepages")
++	fail "pool stuck at $cur hugepages ($surplus surplus)," \
++		"expected $orig_nr"
++	return 1
++}
++
++fa_dir() { echo "$dbgfs/$1"; }
++
++fa_enable() {
++	local d
++	d=$(fa_dir "$1")
++	echo 0 > "$d/verbose"
++	echo N > "$d/task-filter"
++	echo 1 > "$d/interval"
++	echo 1000000 > "$d/times"
++	echo "$prob" > "$d/probability"
++}
++
++# Disable and print the number of injected failures.
++fa_disable() {
++	local d left
++	d=$(fa_dir "$1")
++	echo 0 > "$d/probability"
++	left=$(cat "$d/times")
++	echo 0 > "$d/times"
++	echo $(( 1000000 - left ))
++}
++
++check_dmesg() {
++	local log_tail bad pat
++
++	pat='WARNING:|BUG[: ]|Oops|Unable to handle kernel'
++	pat+='|Internal error|KASAN:|UBSAN:'
++	pat+='|list_(add|del) corruption|page dumped because'
++	log_tail=$(dmesg | sed -n "/$marker/,\$p")
++	if [ -z "$log_tail" ]; then
++		log "WARNING: dmesg marker not found; checking full dmesg"
++		log_tail=$(dmesg)
++	fi
++	bad=$(echo "$log_tail" | grep -E "$pat")
++	# Offlining a memory block that contains unmovable pages fails and
++	# dumps the offending page; that is expected with -m.
++	[ "$do_hotplug" -eq 1 ] &&
++		bad=$(echo "$bad" | grep -v 'page dumped because: unmovable page')
++	if [ -n "$bad" ]; then
++		fail "kernel log reports problems:"
++		echo "$bad" | head -20 | sed 's/^/#   /'
++	fi
++}
++
++## Workers
++
++churn() {
++	while :; do
++		set_nr "$target_nr" > /dev/null
++		set_nr "$orig_nr" > /dev/null
++	done
++}
++
++kpage_reader() {
++	while :; do
++		dd if=/proc/kpageflags of=/dev/null bs=4M status=none
++		dd if=/proc/kpagecount of=/dev/null bs=4M status=none
++	done
++}
++
++compactor() {
++	while :; do
++		echo 1 > /proc/sys/vm/compact_memory
++		sleep 1
++	done
++}
++
++page_owner_reader() {
++	while :; do
++		cat $dbgfs/page_owner > /dev/null
++	done
++}
++
++hotplugger() {
++	local blk state removable
++
++	while :; do
++		for blk in /sys/devices/system/memory/memory*; do
++			state=$(cat "$blk/state" 2>/dev/null)
++			removable=$(cat "$blk/removable" 2>/dev/null || echo 1)
++			[ "$state" = online ] || continue
++			[ "$removable" = 1 ] || continue
++			echo "$blk" >> "$tmpdir/hotplug"
++			# A signal aborts a pending offline_pages(). Use
++			# --foreground so that the writer stays in the worker's
++			# process group and is killed by stop_workers().
++			timeout --foreground 10 \
++				sh -c "echo offline > $blk/state" 2>/dev/null
++			echo online > "$blk/state" 2>/dev/null
++			sleep 1
++		done
++		# Don't spin if there are no blocks to offline.
++		sleep 1
++	done
++}
++
++start_workers() {
++	local i
++
++	# Start each worker in its own process group (job control), so that
++	# stop_workers() can kill the commands it is running as well.
++	set -m
++	churn & pids+=($!)
++	if [ -r /proc/kpageflags ] && [ -r /proc/kpagecount ]; then
++		for i in $(seq "$readers"); do
++			kpage_reader & pids+=($!)
++		done
++	else
++		log "/proc/kpage{flags,count} not available, not reading them"
++	fi
++	if [ -w /proc/sys/vm/compact_memory ]; then
++		compactor & pids+=($!)
++	else
++		log "compaction not available, not compacting"
++	fi
++	if [ "$do_page_owner" -eq 1 ]; then
++		if [ -r $dbgfs/page_owner ]; then
++			page_owner_reader & pids+=($!)
++		else
++			log "page_owner not available, not reading it"
++		fi
++	fi
++	[ "$do_hotplug" -eq 1 ] && { hotplugger & pids+=($!); }
++	set +m
++}
++
++# Stop the workers, including any command they are running (e.g. a dd of
++# /proc/kpageflags), so that nothing touches struct pages after a phase ends.
++stop_workers() {
++	local pid i alive
++
++	[ "${#pids[@]}" -gt 0 ] || return 0
++	for pid in "${pids[@]}"; do
++		kill -TERM -- "-$pid" 2>/dev/null
++	done
++	for i in $(seq 30); do
++		alive=0
++		for pid in "${pids[@]}"; do
++			kill -0 -- "-$pid" 2>/dev/null && alive=1
++		done
++		[ "$alive" -eq 0 ] && break
++		sleep 1
++	done
++	if [ "$alive" -eq 1 ]; then
++		log "WARNING: workers still running, killing them"
++		for pid in "${pids[@]}"; do
++			kill -KILL -- "-$pid" 2>/dev/null
++		done
++	fi
++	# Reap the workers only once they are gone, so that this cannot block.
++	wait "${pids[@]}" 2>/dev/null
++	pids=()
++}
++
++# Online the memory blocks that hotplugger() may have left offline.
++reonline_blocks() {
++	local blk
++
++	[ -f "$tmpdir/hotplug" ] || return 0
++	sort -u "$tmpdir/hotplug" | while read -r blk; do
++		[ "$(cat "$blk/state")" = online ] ||
++			echo online > "$blk/state" 2>/dev/null
++	done
++}
++
++cleanup() {
++	local t
++
++	stop_workers
++	for t in fail_hugetlb_vmemmap_pte; do
++		[ -d "$(fa_dir $t)" ] && fa_disable $t > /dev/null
++	done
++	reonline_blocks
++	# drain() also frees free surplus pages left by failed restores.
++	drain > /dev/null
++	rm -rf "$tmpdir"
++	[ "$orig_hvo" = 1 ] || echo "$orig_hvo" > $hvo_sysctl
++}
++orig_hvo=$(cat $hvo_sysctl)
++trap cleanup EXIT
++trap 'exit $KSFT_FAIL' INT TERM
++[ "$orig_hvo" = 1 ] || echo 1 > $hvo_sysctl
++
++# Run a stress phase. $1: name, $2: fault attr to enable ("" for none).
++stress_phase() {
++	local name=$1 fa=$2 base after injected
++
++	if [ -n "$fa" ] && [ ! -d "$(fa_dir "$fa")" ]; then
++		echo "SKIP: $name (no $(fa_dir "$fa"))"
++		return
++	fi
++
++	log "phase $name: ${duration}s"
++	base=$(memmap_total)
++	[ -n "$fa" ] && fa_enable "$fa"
++	start_workers
++	sleep "$duration"
++	stop_workers
++	reonline_blocks
++	if [ -n "$fa" ]; then
++		injected=$(fa_disable "$fa")
++		log "$name: injected $injected failures"
++		[ "$injected" -gt 0 ] ||
++			log "WARNING: $name: no failures injected"
++	fi
++
++	drain || return
++	after=$(memmap_total)
++	if [ "$after" -ne "$base" ]; then
++		fail "$name: memmap pages $after after drain, expected $base"
++	else
++		pass "$name"
++	fi
++}
++
++accounting_phase() {
++	local base got added after expect
++
++	log "phase accounting"
++	base=$(memmap_total)
++	got=$(set_nr "$target_nr")
++	added=$(( got - orig_nr ))
++	if [ "$added" -le 0 ]; then
++		fail "accounting: could not allocate any ${size_kb}kB hugepages"
++		return
++	fi
++	[ "$added" -eq "$nr" ] || log "accounting: only allocated $added of $nr"
++
++	after=$(memmap_total)
++	expect=$(( base - added * freed_per_folio ))
++	if [ "$after" -ne "$expect" ]; then
++		fail "accounting: memmap pages $after after optimizing" \
++			"$added folios, expected $expect (baseline $base)"
++	else
++		pass "accounting: optimize freed $(( base - after ))" \
++			"vmemmap pages"
++	fi
++
++	drain || return
++	after=$(memmap_total)
++	if [ "$after" -ne "$base" ]; then
++		fail "accounting: memmap pages $after after restore," \
++			"expected $base"
++	else
++		pass "accounting: restore"
++	fi
++}
++
++echo "$marker" > /dev/kmsg
++
++accounting_phase
++stress_phase stress ""
++stress_phase pte-inject fail_hugetlb_vmemmap_pte
++
++check_dmesg
++
++if [ "$failures" -ne 0 ]; then
++	echo "FAILED: $failures check(s)"
++	exit $KSFT_FAIL
++fi
++echo "OK"
++exit $KSFT_PASS
+diff --git a/tools/testing/selftests/mm/ksft_hugetlb_vmemmap.sh b/tools/testing/selftests/mm/ksft_hugetlb_vmemmap.sh
+new file mode 100755
+index 000000000000..905b75b2cfb4
+--- /dev/null
++++ b/tools/testing/selftests/mm/ksft_hugetlb_vmemmap.sh
+@@ -0,0 +1,4 @@
++#!/bin/sh -e
++# SPDX-License-Identifier: GPL-2.0
++
++./run_vmtests.sh -t hugetlb_vmemmap
+diff --git a/tools/testing/selftests/mm/run_vmtests.sh b/tools/testing/selftests/mm/run_vmtests.sh
+index 973cb715b326..f439affe5d70 100755
+--- a/tools/testing/selftests/mm/run_vmtests.sh
++++ b/tools/testing/selftests/mm/run_vmtests.sh
+@@ -79,6 +79,8 @@ separated by spaces:
+ 	test transparent huge pages
+ - hugetlb
+ 	test hugetlbfs huge pages
++- hugetlb_vmemmap
++	test the hugetlb vmemmap optimization
+ - migration
+ 	invoke move_pages(2) to exercise the migration entry code
+ 	paths in the kernel
+@@ -327,6 +329,8 @@ echo "$enable_soft_offline" > /proc/sys/vm/enable_soft_offline
+ CATEGORY="hugetlb" run_test ./hugetlb-read-hwpoison
+ fi
  
-@@ -312,7 +346,7 @@ static int vmemmap_restore_pte(pte_t *pte, unsigned long addr,
- 		return 0;
- 
- 	dst = vmemmap_dup_page_from_list(src, walk->vmemmap_pages);
--	ret = vmemmap_update_pte(addr, pte, mk_pte(dst, PAGE_KERNEL));
-+	ret = hvo_update_vmemmap_pte(addr, pte, mk_pte(dst, PAGE_KERNEL));
- 	if (ret)
- 		return ret;
- 
++CATEGORY="hugetlb_vmemmap" run_test ./hugetlb_vmemmap_stress.sh
++
+ if [ $VADDR64 -ne 0 ]; then
+ 	# va high address boundary switch test
+ 	CATEGORY="hugevm" run_test bash ./va_high_addr_switch.sh
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
