@@ -2,76 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 230D5606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:58:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD3C8606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:01:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UhtbW8hR;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=dSNCcAWB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JmEqBawZ;
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=G949kSfF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=cGzT5dZFHIAoj7aGNPLS1G1OaMWQx66lJi+P2Z/0xjo=; b=UhtbW8hRKqqU0I
-	RCYa69yUfv0MTHKpieWSfXHgUq0S1BshynZW6LIm6Ob/nOnUz01Bq5N/vvUquEC56oaLgMxFNQOPq
-	hnDvGUxYHCXUE1dnNPkkSK8wS/YWxa82/rPZ0h7dbBcsGl6Iy3HNMlRU/1eS8f46veps7clPHdGOi
-	VqiqP4hvkFnfFZAjhWnmhSm9B2CCRhInmwOKVaB1y7YL0YYE/tE4/728vwCpefIvhJ9a5ExghambW
-	4Qs4jWC/OXgHBtGSibOuakoN70Wo18TSYVqfJ5mWnt3+28y4QXtJo75eOyvqVaiADonjZdozBHx3E
-	KYvQtjDHfuhoBzmJV1rg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:Date:From:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=mQ3agzZ9iWs9jiijywwcQ7PjnsUrlGgnBCJciUlaZLA=; b=JmEqBawZwrtDIxohGP60Gb7lx5
+	02/Ff5/VqeD9KklvrKdbqLudT7a9+IwYg+akDvK8M/FHodtDA98L80SW1zcOcniRQb4qra2AyQ0TQ
+	rdVQITfqBziW55oLNfckxMTtbhqsiXGKKaPI3rMaMUUjz0WviDi7pFtRSwa8wkDlKIaZ1bVOaQZ/Y
+	jCcY9c5S0UC9kn9o3Kwri6G/oJ59vCV8LRWdpE5m73hw5kVM+zd0LCMQ6ds8HkLscQOErEp9DJIOo
+	ooUREmaBmAqUlUmx1ElZ9vxJWTpxLg0gt47/yyUwB2JQu+/Rvysy5oa+ZGVsAIuG7Pz39cRI1SDnO
+	6GxTts4g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbcnB-0000000EtSu-2kwz;
-	Thu, 10 Dec 2026 11:58:33 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xbcpj-0000000EuGC-1HZ9;
+	Thu, 10 Dec 2026 12:01:11 +0000
+Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbcn0-0000000EtJZ-2FCq;
-	Thu, 10 Dec 2026 11:58:24 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796903900;
-	bh=ax31Fq8mv1WsfUgo/iEjIgRVA6Ba5WtlBFqjyirDHgs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=dSNCcAWBFWrswHI1cJuACGPs1dnZBa3TEmldjY1b7prw/SqO/QQFEwcge6W+HbtCy
-	 ctupG0UISKFwDU/eOi4WgMS9qzGu9a7KJjC1/I12CEIk7ZU3pVbjKPApFg4YGSFmNp
-	 1zVTteEXKxeF/jn9a/lNPL2b1CubkBUnblCM2tG7l2jdB9AAy5JVa41s4DDDp6VcK6
-	 1cdG8dzkEUSFxCsYfowqN8BsaepH8FjSman8qS50fEp27MvkOGSHucrw0y4FREQeeV
-	 NtW+k06Ipv5e7P0NDzoPcIUnSkH1dLPORRqJS7v2pLRaXfOxnOiW5KCw9qCdGXtNwF
-	 1dxKTmHcyQVug==
-Received: from IcarusMOD.eternityproject.eu (unknown [100.64.1.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 430B217E0B59;
-	Thu, 10 Dec 2026 12:58:20 +0100 (CET)
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-To: tglx@kernel.org
-Cc: radu@rendec.net,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	matthias.bgg@gmail.com,
-	angelogioacchino.delregno@collabora.com,
-	kees@kernel.org,
-	gustavoars@kernel.org,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-hardening@vger.kernel.org,
-	kernel@collabora.com
-Subject: [PATCH 2/2] irqchip: Add support for the MediaTek VDisp Interrupt Crossbar
-Date: Thu, 10 Dec 2026 12:57:50 +0100
-Message-ID: <20261210115750.120555-3-angelogioacchino.delregno@collabora.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210115750.120555-1-angelogioacchino.delregno@collabora.com>
-References: <20261210115750.120555-1-angelogioacchino.delregno@collabora.com>
+	id 1xbcpg-0000000EuFO-0Y1b
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 10 Dec 2026 12:01:10 +0000
+Received: by mail-wr1-x431.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso1235897f8f.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 04:01:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796904066; x=1797508866; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mQ3agzZ9iWs9jiijywwcQ7PjnsUrlGgnBCJciUlaZLA=;
+        b=G949kSfFEpEPUH+Z6/2zR3LDwSYAIVvpbca0ES6m+g0QqUyv2S6kxJvSK7oX8j1iP4
+         NjIlR8Au5Lqs66cU/VIh69HGvJNGBWexpeuPIjXpd2vtcd3D9klfYe/gVNtbVg0yPKsq
+         obY7K8KrUZPqHhWphdlIBm6PT5KLagxEYSZuivCTfcpworsAxD64Hevw1W/cIL4pdUYb
+         dbPZbEp2JoXEePGW5Tc2XnghYxrFjfC1OXczGNqaO5c7FvOJWb8lqLIunqF4TQ6surQc
+         CH84f17SoahZhbiSJnN73xp7H5oT/bA+dYYMWWTCPKlLK+ZR58H48SnRmAmL9cs66nR2
+         Wniw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796904066; x=1797508866;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mQ3agzZ9iWs9jiijywwcQ7PjnsUrlGgnBCJciUlaZLA=;
+        b=f8EcgXmgcZOOnnnnt1UcSqn3VcSNxedsACTCpsefltkbrG38PDjgo0GwKf4GvLCmNE
+         4+e9OBrT4tvI28iS+xd1fk7MtbE/aOEQ5JvyYVTQd/VepQ6d9kU5PbpdHA5J4q9JjA1a
+         u+vtWZdNd66M5RVVL2qfuEAHzuUpLsyhwof2bLoOKZhpcRgyTSdXkGviO/IzvdGHZmmp
+         wedKnC3z2rpjbCP8kip2ip1NRtN+h5mvEV9PT3zkD6rY/5/34UF8LBCtUERrZdPT8zHD
+         ojNnTHetefc2c9prZGj2JXCZuOkREziR/EpYYHb3zYOxdeypz8aAT7E02OWoy9OrtYsV
+         w5XQ==
+X-Forwarded-Encrypted: i=1; AL+hErEwUmLYxct0GK7TlJUxaZYqTY8fiKPNKQV7cV/t8SPL5k0InNh3vs2MinB91IdyH6UELiGeTtzDK690mHn33pW+@lists.infradead.org
+X-Gm-Message-State: AB4q+uF0j5xp1ilUxc8yzUxHJ0XH6aDbgkV39m2NfLUG92rYn+BId68G
+	gfKeV4fnSG74z453I8RTtA3N0h2Koh2KhdC1A4beG2sjwjfWjPGhgjtY/tZ3V0NRHyY=
+X-Gm-Gg: AZFdTZfXp3XBeHjUMWZ2X2FCwJQIx8KbzV3/OaEqpXwwlBNmbabAxTqtO/vNowobUaW
+	GjRP996gFcPBr8VT45UkVgGIwKl5wuEvJxiDJG/QiClLI9V2z7K7eNHKkeDTX5uB3ExGc0lCojP
+	VZuOxcBIXJk6i/ygYd0GpD7xeR7DI7Fn1NLuiNvIR3odHV7z+XVVQe/dUb12N5xr7cw8amJOrJQ
+	Tm5M4K7hcyLXbL/pFrEPYL7xAKv8HWwbSz7jDs7iu4c6/1Zxj+HHrZFmb/icK/3V+NfwVUt/gUc
+	WXolQsg6lYowr7vAs6FF47+bZulLLfRKp2wKeMwiNEg36FdJh0kgAKeikNhfQ80NgNHeBoq2xlW
+	dI1w8C5bIg2mlHRC2KNqAchQY7T5atDrqIKJecgP9TOJJuHOjQqAA9uaUiDbxfXd1G+QRGhAKxP
+	RTcdtvQyWdPaqLxqA4A4Z16GMq1r/CbZne/9Ict69Vznd4I8GzVd3KTKGnqjZLjYV595oE+rwbf
+	ecTMf0ROjUApfbyENJ32xV3r28qA+6FBVHeRNaPBHWvNxjRxZbMecioTE4PstXNK7hpRWMLkTP/
+	/6Lvuiu7mcoCG4f9PjaxwHYGS/olog==
+X-Received: by 2002:a05:6000:993:b0:48d:f9dd:e3df with SMTP id ffacd0b85a97d-4e046db9c60mr10006935f8f.18.1796904066063;
+        Thu, 10 Dec 2026 04:01:06 -0800 (PST)
+Received: from localhost ([195.94.148.180])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e2b27704a2sm1147546f8f.47.2026.12.10.04.01.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 04:01:05 -0800 (PST)
+From: Andrea della Porta <andrea.porta@suse.com>
+X-Google-Original-From: Andrea della Porta <aporta@suse.de>
+Date: Thu, 10 Dec 2026 13:05:08 +0100
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Andrea della Porta <andrea.porta@suse.com>,
+	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Saenz Julienne <nsaenz@kernel.org>,
+	Stefan Wahren <wahrenst@gmx.net>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Phil Elwell <phil@raspberrypi.com>,
+	Dom Cobley <popcornmix@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 05/28] dmaengine: bcm2835: Support dma flags for
+ multi-beat burst
+Message-ID: <axqVdCya06yQCp6s@apocalypse>
+References: <20261127122236.4976-1-andrea.porta@suse.com>
+ <20261127122236.4976-6-andrea.porta@suse.com>
+ <axCioYSJjW4EAXd8@SMW015318>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axCioYSJjW4EAXd8@SMW015318>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_035823_259262_86B64249 
-X-CRM114-Status: GOOD (  34.08  )
+X-CRM114-CacheID: sfid-20261210_040108_224281_0C6CDC53 
+X-CRM114-Status: GOOD (  30.56  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -83,477 +120,120 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a new driver for the Interrupt Crossbar found inside of the
-MediaTek VDisp Controller, located in the Multimedia Subsystem
-block of various MediaTek SoCs of which MT8196 is the only one
-that is supported in this first version of the driver.
+Hi Frank,
 
-This is used to route the Multimedia Subsystem peripheral hardware
-interrupts to free interrupt lines on the SoC (...usually to GIC).
+On 16:58 Wed 02 Dec     , Frank Li wrote:
+> On Fri, Nov 27, 2026 at 01:21:55PM +0100, Andrea della Porta wrote:
+> > From: Dom Cobley <popcornmix@gmail.com>
+> >
+> > Use bit 30 of the dreq value to enable multi-beat bursts on a channel.
+> > This improves DMA performance and is required for HDMI audio.
+> >
+> > Signed-off-by: Dom Cobley <popcornmix@gmail.com>
+> > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
+> > ---
+> >  drivers/dma/bcm2835-dma.c | 12 ++++++++----
+> >  1 file changed, 8 insertions(+), 4 deletions(-)
+> >
+> > diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
+> > index 7bd1fbb2c36d..d65a93be5fa1 100644
+> > --- a/drivers/dma/bcm2835-dma.c
+> > +++ b/drivers/dma/bcm2835-dma.c
+> > @@ -165,6 +165,8 @@ struct bcm2835_desc {
+> >  			BCM2835_DMA_S_WIDTH : 0)
+> >  #define WIDE_DEST(x) (((x) & BCM2835_DMA_FLAG_WIDE_DEST) ? \
+> >  		      BCM2835_DMA_D_WIDTH : 0)
+> > +#define BURST_LENGTH(x) (((x) & BCM2835_DMA_FLAG_BURST) ? \
+> > +			 BCM2835_DMA_BURST_LENGTH(3) : 0)
+> 
+> look like burst length is 2bit, why only use at bit30 to controller it?
 
-Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
----
- drivers/irqchip/Kconfig         |  15 ++
- drivers/irqchip/Makefile        |   1 +
- drivers/irqchip/irq-mtk-vdisp.c | 402 ++++++++++++++++++++++++++++++++
- 3 files changed, 418 insertions(+)
- create mode 100644 drivers/irqchip/irq-mtk-vdisp.c
+Actually, the burst length is 4 bits. I agree this is a little ackish (just
+like all the other flags added to the DREQ cell of the DMA node, as already
+pointed out by Stefan), and we should change thisi to allow for all the possible
+burst values. 
+Moreover, this is the right moment to do the changes, before freezing the DT
+bindings which are ABI: those flags are documented there. Regarding this, it
+would be great to have a feedback from a maintainer to this:
+https://lore.kernel.org/all/axa_JW8F6yQPeZHX@apocalypse/ - should we move the
+flags out of DREQ cell adding a new dma cell? And in case we want to add the
+new cell, should we maintain the downstream encoding as a (undocumented) fallback?
 
-diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
-index 2ac43c21170e..2971a3f35b3e 100644
---- a/drivers/irqchip/Kconfig
-+++ b/drivers/irqchip/Kconfig
-@@ -452,6 +452,21 @@ config IRQ_MXS
- 	select IRQ_DOMAIN
- 	select STMP_DEVICE
- 
-+config MEDIATEK_VDISP_IRQ
-+	tristate "MediaTek VDisp Interrupt Crossbar"
-+	depends on ARCH_MEDIATEK || COMPILE_TEST
-+	default ARCH_MEDIATEK && MTK_MMSYS
-+	select IRQ_DOMAIN_HIERARCHY
-+	help
-+	  Say yes here to enable support for the Interrupt Crossbar of
-+	  the VDisp controller, used to route the Multimedia Subsystem
-+	  peripheral interrupts to free interrupt lines on MediaTek SoCs.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called irq-mtk-vdisp.
-+
-+	  If unsure, say N.
-+
- config MSCC_OCELOT_IRQ
- 	bool
- 	select IRQ_DOMAIN
-diff --git a/drivers/irqchip/Makefile b/drivers/irqchip/Makefile
-index b37a55d7f75d..51bf86400fa5 100644
---- a/drivers/irqchip/Makefile
-+++ b/drivers/irqchip/Makefile
-@@ -79,6 +79,7 @@ obj-$(CONFIG_INGENIC_IRQ)		+= irq-ingenic.o
- obj-$(CONFIG_INGENIC_TCU_IRQ)		+= irq-ingenic-tcu.o
- obj-$(CONFIG_IMX_GPCV2)			+= irq-imx-gpcv2.o
- obj-$(CONFIG_PIC32_EVIC)		+= irq-pic32-evic.o
-+obj-$(CONFIG_MEDIATEK_VDISP_IRQ)	+= irq-mtk-vdisp.o
- obj-$(CONFIG_MSCC_OCELOT_IRQ)		+= irq-mscc-ocelot.o
- obj-$(CONFIG_MVEBU_GICP)		+= irq-mvebu-gicp.o
- obj-$(CONFIG_MVEBU_ICU)			+= irq-mvebu-icu.o
-diff --git a/drivers/irqchip/irq-mtk-vdisp.c b/drivers/irqchip/irq-mtk-vdisp.c
-new file mode 100644
-index 000000000000..7d885a1e3ce1
---- /dev/null
-+++ b/drivers/irqchip/irq-mtk-vdisp.c
-@@ -0,0 +1,402 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * MediaTek VideoDisplay Controller Interrupt Crossbar
-+ *
-+ * Copyright (C) 2026 Collabora Ltd.
-+ * Author: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-+ */
-+
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/irqchip.h>
-+#include <linux/irqdomain.h>
-+#include <linux/module.h>
-+#include <linux/of_platform.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm_runtime.h>
-+#include <linux/syscore_ops.h>
-+#include <dt-bindings/interrupt-controller/arm-gic.h>
-+
-+#define REG_VDISP_AO_INT_EN		0x0
-+#  define VDISP_AO_CPU_INT_EN		BIT(0)
-+#define REG_VDISP_AO_INT_SEL_G0		0x20
-+
-+#define REG_SLOT_MASK			GENMASK(7, 0)
-+#define SLOTS_PER_REG			4
-+#define BITS_PER_SLOT			8
-+
-+/**
-+ * struct irq_mtk_vdisp_slot - Interrupt crossbar slot
-+ * @hw_src_id: Identifier of the routed Hardware Interrupt
-+ * @in_use:    Tracks whether this slot is used
-+ */
-+struct irq_mtk_vdisp_slot {
-+	u8 hw_src_id;
-+	bool in_use;
-+};
-+
-+/**
-+ * struct irq_mtk_vdisp_pdata - SoC specific data
-+ * @num_regs:        Number of registers available for this crossbar
-+ * @num_irqs:        Total number of programmable interrupts in crossbar
-+ * @gic_hwirq_start: First GIC interrupt of the crossbar
-+ */
-+struct irq_mtk_vdisp_pdata {
-+	u8 num_regs;
-+	u8 num_irqs;
-+	u16 gic_hwirq_start;
-+};
-+
-+/**
-+ * struct irq_mtk_vdisp - Main driver structure
-+ * @dev:         Pointer to struct device
-+ * @base:        MMIO for this controller
-+ * @domain:      Pointer to IRQ Domain
-+ * @lock:        Spin lock to serialize HW access and slots structure
-+ * @hwdata:      SoC specific data
-+ * @num_slots:   Number of total interrupt crossbar slots
-+ * @slots:       Linear array of interrupt crossbar slots
-+ */
-+static struct irq_mtk_vdisp {
-+	struct device *dev;
-+	void __iomem *base;
-+	struct irq_domain *domain;
-+	raw_spinlock_t lock;
-+	const struct irq_mtk_vdisp_pdata *hwdata;
-+
-+	size_t num_slots;
-+	struct irq_mtk_vdisp_slot slots[] __counted_by(num_slots);
-+} *mtk_vdisp;
-+
-+/**
-+ * irq_mtk_vdisp_find_free_slot() - Find a free crossbar slot in controller
-+ * @vdisp: Main driver structure
-+ *
-+ * Return: Number of slot with at least one free entry, or -ENOENT if not found
-+ */
-+static int irq_mtk_vdisp_find_free_slot(struct irq_mtk_vdisp *vdisp)
-+{
-+	int i;
-+
-+	for (i = 0; i < vdisp->num_slots; i++) {
-+		if (!vdisp->slots[i].in_use)
-+			return i;
-+	}
-+
-+	return -ENOENT;
-+}
-+
-+/**
-+ * irq_mtk_vdisp_program_hw_slot() - Set interrupt routing for slot
-+ * @vdisp:    Main driver structure
-+ * @irq_slot: Interrupt slot to program
-+ * @src_id:   Hardware interrupt to set in slot
-+ *
-+ * Note: Must be called with spinlock held!
-+ */
-+static void irq_mtk_vdisp_program_hw_slot(struct irq_mtk_vdisp *vdisp,
-+					  int irq_slot, u32 src_id)
-+{
-+	unsigned int bit = (irq_slot % SLOTS_PER_REG) * BITS_PER_SLOT;
-+	unsigned int reg = irq_slot / SLOTS_PER_REG;
-+	unsigned int offset = reg * SLOTS_PER_REG;
-+	u32 val;
-+
-+	val = readl(vdisp->base + REG_VDISP_AO_INT_SEL_G0 + offset);
-+	val &= ~(REG_SLOT_MASK << bit);
-+	val |= (src_id << bit);
-+	writel(val, vdisp->base + REG_VDISP_AO_INT_SEL_G0 + offset);
-+}
-+
-+static struct irq_chip mtk_vdisp_irqchip = {
-+	.name		= "mediatek-vdisp",
-+	.irq_startup	= irq_chip_startup_parent,
-+	.irq_mask	= irq_chip_mask_parent,
-+	.irq_unmask	= irq_chip_unmask_parent,
-+	.irq_eoi	= irq_chip_eoi_parent,
-+	.irq_retrigger	= irq_chip_retrigger_hierarchy,
-+	.irq_set_type	= irq_chip_set_type_parent,
-+	.irq_set_affinity = IS_ENABLED(CONFIG_SMP) ? irq_chip_set_affinity_parent : NULL,
-+};
-+
-+static int irq_mtk_vdisp_domain_translate(struct irq_domain *d, struct irq_fwspec *fwspec,
-+					  unsigned long *out_hwirq, unsigned int *out_type)
-+{
-+	/* Only SPI supported, PPIs cannot be routed by crossbar */
-+	if (fwspec->param_count == 3 && fwspec->param[0] != GIC_SPI)
-+		return -EINVAL;
-+
-+	return irq_domain_translate_twothreecell(d, fwspec, out_hwirq, out_type);
-+}
-+
-+static int irq_mtk_vdisp_domain_alloc(struct irq_domain *domain, unsigned int virq,
-+				      unsigned int nr_irqs, void *arg)
-+{
-+	struct irq_mtk_vdisp *vdisp = domain->host_data;
-+	struct device *dev = vdisp->dev;
-+	struct irq_fwspec *fwspec = arg;
-+	struct irq_fwspec parent_fwspec;
-+	unsigned long hw_src_id;
-+	unsigned int gic_irq;
-+	unsigned int type;
-+	int slot_idx, ret;
-+
-+	ret = irq_mtk_vdisp_domain_translate(domain, fwspec, &hw_src_id, &type);
-+	if (ret) {
-+		dev_err(dev, "IRQ Translate failed\n");
-+		return ret;
-+	}
-+
-+	if (hw_src_id == 0 || hw_src_id > REG_SLOT_MASK) {
-+		dev_err(dev, "Invalid source ID %lu.\n", hw_src_id);
-+		return -EINVAL;
-+	}
-+
-+	scoped_guard(raw_spinlock, &vdisp->lock) {
-+		/* Find a free slot in the crossbar... */
-+		slot_idx = irq_mtk_vdisp_find_free_slot(vdisp);
-+		if (slot_idx < 0) {
-+			dev_err(dev, "All IRQ slots are full!\n");
-+			return slot_idx;
-+		}
-+
-+		/* ...set the crossbar registers to route the HW interrupt to GIC... */
-+		irq_mtk_vdisp_program_hw_slot(vdisp, slot_idx, (u32)hw_src_id);
-+
-+		/* ...and finally keep track of what gets allocated. */
-+		vdisp->slots[slot_idx].in_use = true;
-+		vdisp->slots[slot_idx].hw_src_id = hw_src_id;
-+	}
-+	gic_irq = vdisp->hwdata->gic_hwirq_start + slot_idx;
-+
-+	dev_dbg(dev, "HW Interrupt %lu routed to GIC IRQ %u\n", hw_src_id, gic_irq);
-+
-+	/* Crossbar successfully set to route the interrupt, wire it up! */
-+	parent_fwspec.fwnode = domain->parent->fwnode;
-+	parent_fwspec.param_count = 3;
-+	parent_fwspec.param[0] = GIC_SPI;
-+	parent_fwspec.param[1] = gic_irq;
-+	parent_fwspec.param[2] = type;
-+
-+	ret = irq_domain_set_hwirq_and_chip(domain, virq, hw_src_id,
-+					    &mtk_vdisp_irqchip, vdisp);
-+	if (ret)
-+		goto error;
-+
-+	ret = irq_domain_alloc_irqs_parent(domain, virq, nr_irqs, &parent_fwspec);
-+	if (ret)
-+		goto error;
-+
-+	return 0;
-+error:
-+	scoped_guard(raw_spinlock, &vdisp->lock) {
-+		vdisp->slots[slot_idx].in_use = false;
-+		irq_mtk_vdisp_program_hw_slot(vdisp, slot_idx, 0);
-+	}
-+
-+	return ret;
-+}
-+
-+static void irq_mtk_vdisp_domain_free(struct irq_domain *domain,
-+				      unsigned int virq, unsigned int nr_irqs)
-+{
-+	struct irq_mtk_vdisp *vdisp = domain->host_data;
-+	struct irq_data *data = irq_domain_get_irq_data(domain, virq);
-+	unsigned long hw_src_id = data->hwirq;
-+	int i;
-+
-+	scoped_guard(raw_spinlock, &vdisp->lock) {
-+		for (i = 0; i < vdisp->num_slots; i++) {
-+			if (!vdisp->slots[i].in_use || vdisp->slots[i].hw_src_id != hw_src_id)
-+				continue;
-+
-+			irq_mtk_vdisp_program_hw_slot(vdisp, i, 0);
-+			vdisp->slots[i].in_use = false;
-+			vdisp->slots[i].hw_src_id = 0;
-+			break;
-+		}
-+	}
-+
-+	irq_domain_free_irqs_common(domain, virq, nr_irqs);
-+}
-+
-+static const struct irq_domain_ops irq_mtk_vdisp_domain_ops = {
-+	.alloc     = irq_mtk_vdisp_domain_alloc,
-+	.free      = irq_mtk_vdisp_domain_free,
-+	.translate = irq_mtk_vdisp_domain_translate,
-+};
-+
-+static int irq_mtk_vdisp_suspend(void *data)
-+{
-+	/* Disable the crossbar to allow power saving */
-+	writel(0, mtk_vdisp->base + REG_VDISP_AO_INT_EN);
-+
-+	return 0;
-+}
-+
-+static void irq_mtk_vdisp_resume(void *data)
-+{
-+	unsigned int slot_idx = 0;
-+	int i;
-+
-+	/*
-+	 * If power to VDISP was cut, its registers will be reset to defaults:
-+	 * program the crossbar again based on the interrupts slots state from
-+	 * before entering suspend.
-+	 * Of course no locking here, as syscore callbacks run with interrupts
-+	 * disabled and single threaded.
-+	 */
-+	for (i = 0; i < mtk_vdisp->hwdata->num_regs; i++) {
-+		bool anything_in_use = false;
-+		u32 val = 0;
-+		int j;
-+
-+		for (j = 0; j < SLOTS_PER_REG && slot_idx < mtk_vdisp->num_slots;
-+		     j++, slot_idx++) {
-+			u8 src_id = 0;
-+
-+			if (mtk_vdisp->slots[slot_idx].in_use) {
-+				src_id = (u8)mtk_vdisp->slots[slot_idx].hw_src_id;
-+				anything_in_use = true;
-+			}
-+
-+			val |= ((u32)src_id << (j * BITS_PER_SLOT));
-+		}
-+
-+		if (anything_in_use)
-+			writel(val, mtk_vdisp->base +
-+			       REG_VDISP_AO_INT_SEL_G0 + (i * SLOTS_PER_REG));
-+	}
-+
-+	/* Enable dispatching interrupts to the CPU */
-+	writel(VDISP_AO_CPU_INT_EN, mtk_vdisp->base + REG_VDISP_AO_INT_EN);
-+}
-+
-+static const struct syscore_ops irq_mtk_vdisp_syscore_ops = {
-+	.suspend = irq_mtk_vdisp_suspend,
-+	.resume = irq_mtk_vdisp_resume,
-+};
-+
-+static struct syscore irq_mtk_vdisp_syscore = {
-+	.ops = &irq_mtk_vdisp_syscore_ops,
-+};
-+
-+static void irq_mtk_vdisp_remove(void *data)
-+{
-+	struct irq_mtk_vdisp *vdisp = data;
-+
-+	unregister_syscore(&irq_mtk_vdisp_syscore);
-+	irq_domain_remove(vdisp->domain);
-+}
-+
-+static int irq_mtk_vdisp_probe_common(struct platform_device *pdev, struct device_node *parent,
-+				      const struct irq_mtk_vdisp_pdata *hwdata)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct irq_mtk_vdisp *vdisp;
-+	struct irq_domain *domain;
-+	unsigned int slot_num = 0;
-+	int i, ret;
-+
-+	/*
-+	 * Find the parent domain for creating the hierarchy later: this is
-+	 * done before allocating the vdisp structure to avoid continuously
-+	 * allocating and freeing, as that's practically the only thing that
-+	 * is more likely to fail in here.
-+	 */
-+	domain = irq_find_host(parent);
-+	if (!domain)
-+		return dev_err_probe(dev, -ENODEV, "Cannot find parent domain\n");
-+
-+	mtk_vdisp = devm_kzalloc(dev, struct_size(mtk_vdisp, slots, hwdata->num_irqs), GFP_KERNEL);
-+	if (!mtk_vdisp)
-+		return -ENOMEM;
-+
-+	vdisp = mtk_vdisp;
-+	vdisp->num_slots = hwdata->num_irqs;
-+	vdisp->hwdata = hwdata;
-+	vdisp->dev = dev;
-+
-+	raw_spin_lock_init(&vdisp->lock);
-+	platform_set_drvdata(pdev, vdisp);
-+
-+	vdisp->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(vdisp->base))
-+		return dev_err_probe(dev, PTR_ERR(vdisp->base),
-+				     "Cannot ioremap registers\n");
-+
-+	/* Make sure the crossbar registers are accessible */
-+	ret = devm_pm_runtime_set_active_enabled(dev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Cannot enable Runtime PM\n");
-+
-+	/*
-+	 * The bootloader may have left the crossbar enabled: disable it
-+	 * before clearing the configuration to ensure a fresh start
-+	 */
-+	writel(0, mtk_vdisp->base + REG_VDISP_AO_INT_EN);
-+
-+	/*
-+	 * Zero out all of the interrupt selection registers to avoid any
-+	 * potentially unhandled irq to fire as the bootloader may configure
-+	 * a different set of interrupts for basic functionality.
-+	 */
-+	for (i = 0; i < hwdata->num_regs; i++) {
-+		int j;
-+
-+		/* Each register routes four GIC lines */
-+		for (j = 0; j < SLOTS_PER_REG && slot_num < vdisp->num_slots; j++, slot_num++)
-+			vdisp->slots[slot_num].in_use = false;
-+
-+		writel(0, vdisp->base + REG_VDISP_AO_INT_SEL_G0 + (i * SLOTS_PER_REG));
-+	}
-+
-+	vdisp->domain = irq_domain_create_hierarchy(domain, 0, 0, dev_fwnode(dev),
-+						    &irq_mtk_vdisp_domain_ops, vdisp);
-+	if (!vdisp->domain)
-+		return dev_err_probe(dev, -ENOMEM, "Could not create domain hierarchy\n");
-+
-+	register_syscore(&irq_mtk_vdisp_syscore);
-+
-+	ret = devm_add_action_or_reset(dev, irq_mtk_vdisp_remove, vdisp);
-+	if (ret)
-+		return ret;
-+
-+	/* All done - start the crossbar now! */
-+	writel(VDISP_AO_CPU_INT_EN, vdisp->base + REG_VDISP_AO_INT_EN);
-+
-+	return 0;
-+}
-+
-+/*
-+ * Registers are laid out like follows:
-+ *
-+ *             [24-31]   [16-23]   [8-15]     [0-7]
-+ *           ----------.---------.---------.---------.
-+ *           | HWIRQ-n | HWIRQ-2 | HWIRQ-1 | HWIRQ-0 |
-+ *           ----------'---------'---------'---------'
-+ *
-+ * Each register in the crossbar carries four interrupts, each of which is
-+ * separately routed to GIC as (gic_irq_start_number + vdisp_hwirq_index).
-+ *
-+ * For example, on MT8196, HWIRQ-0 routes the HW IP interrupt to GIC 450,
-+ * HWIRQ-1 to GIC 451, and so on.
-+ */
-+static int irq_mtk_vdisp_probe_mt8196(struct platform_device *pdev, struct device_node *parent)
-+{
-+	static const struct irq_mtk_vdisp_pdata irq_mtk_vdisp_mt8196 = {
-+		/* Each register has four interrupts, last one has only two */
-+		.num_regs = 7,
-+		.num_irqs = (6 * SLOTS_PER_REG) + 2,
-+		.gic_hwirq_start = 450,
-+	};
-+
-+	return irq_mtk_vdisp_probe_common(pdev, parent, &irq_mtk_vdisp_mt8196);
-+}
-+
-+IRQCHIP_PLATFORM_DRIVER_BEGIN(irq_mtk_vdisp)
-+IRQCHIP_MATCH("mediatek,mt8196-vdisp-irq", irq_mtk_vdisp_probe_mt8196)
-+IRQCHIP_PLATFORM_DRIVER_END(irq_mtk_vdisp)
-+MODULE_AUTHOR("AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>");
-+MODULE_DESCRIPTION("MediaTek VDisp Interrupt Crossbar Driver");
-+MODULE_LICENSE("GPL");
--- 
-2.56.1
+We should also ponder about the cons, and I'm not only referring to
+compatibility with downstream, which is a desirable 'feature' from the
+user perspective. Please see below.
 
+> 
+> why not use dma_slave_config to set burst length?
+
+We can easily implement the maxburst field passed via dma_slave_config, maybe
+falling back to the proposed ackish beahaviour (if we decide compatibility
+is important) in case maxburst is not set by the consumer.
+
+In that case though, we'll have to fix all the consumer drivers:
+
+- bcm2835-i2s.c: it sets maxburst=2 but DREQ threshold to 1, which is a bug
+  to be fixed. 
+- spi-bcm2835.c: dma_slave_config is allocated on stack and maxburst field
+  are not initialized, so the DMA controller will set arbitrary value for
+  the burst, causing all sorts of havoc.
+- vc4_hdmi.c: it also currently sets maxburst=2, we should adjust that value
+  based on the SoC: 1 beat on BCM28* and 4 beats on BCM27*, presumably
+  discriminating based on compatible.
+  
+
+I think all the aforementioned issue are quite easy to be fixed, please let
+me know what your preferences are.
+
+Many thanks,
+Andrea
+
+> 
+> Frank
+> 
+> >
+> >  /* debug register bits */
+> >  #define BCM2835_DMA_DEBUG_LAST_NOT_SET_ERR	BIT(0)
+> > @@ -630,7 +632,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_memcpy(
+> >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
+> >  	struct bcm2835_desc *d;
+> >  	u32 info = BCM2835_DMA_D_INC | BCM2835_DMA_S_INC |
+> > -		   WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
+> > +		   WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
+> > +		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
+> >  	u32 extra = BCM2835_DMA_INT_EN;
+> >  	size_t max_len = bcm2835_dma_max_frame_length(c);
+> >  	size_t frames;
+> > @@ -661,8 +664,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_slave_sg(
+> >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
+> >  	struct bcm2835_desc *d;
+> >  	dma_addr_t src = 0, dst = 0;
+> > -	u32 info = WAIT_RESP(c->dreq) |
+> > -		   WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
+> > +	u32 info = WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
+> > +		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
+> >  	u32 extra = BCM2835_DMA_INT_EN;
+> >  	size_t frames;
+> >
+> > @@ -714,7 +717,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_cyclic(
+> >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
+> >  	struct bcm2835_desc *d;
+> >  	dma_addr_t src, dst;
+> > -	u32 info = WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
+> > +	u32 info = WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
+> > +		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
+> >  	u32 extra = 0;
+> >  	size_t max_len = bcm2835_dma_max_frame_length(c);
+> >  	size_t frames;
+> > --
+> > 2.51.0
+> >
 
