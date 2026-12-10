@@ -2,58 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 780F1606A686
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 14:58:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AAFF606A69B
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 14:58:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XMRtjOfU;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lDc8d0SK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LohR2Fcq;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ch9OP21F
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mfJ4ppwZtC6bbTdK0pse9T79r+wDlGB8SQeOJHstPXk=; b=XMRtjOfUIbJInV
-	uPwqOeToaqnF78vXi/AnQElInXqiFzlsXkExWFxXmaGOQSCwgoUXaPiNCcvu9O2QQber/1jNF0X8T
-	6WoPZosLYImHrolLU4EiT1/0bguSWd765TrUUiW6ARZ2zdhvvpNfsBMDjp4o8lkW1VPDTtaxVot2K
-	aasOOp/LP50ayQREt9X2kf4S0z7tC4T9blU0SnmyZbOK0N+DwY6yNTdmTJUIxnfRzkO1nsiKxoO9c
-	ggDMedXEUoRyVCJflaQPzyB9FavmKIsLV20lwqfQIWYtjb9oDXWAVPBWcF3UFzhIwkQshRpWLvhPE
-	hkO6Z9LQd6pZRYLCruQQ==;
+	List-Owner; bh=3X+/5PIbkNtAjy786KZTWsVZgz3ec+4L68GaZOkvFh4=; b=LohR2FcqTg5L5W
+	wRIsp5GNUtFZb++fnIJWBhO7gQHPIWsr9pibGKWemrIetZQjgomvx2js2zcjMn4rsXMXA+WK/5NZ3
+	C54XQkyj2DsnZCF0UDE6OYtjwEjIk+A7b0YDhJUOc/de9SIDK0yQJvp3Kl5C/ZFYFRd/VmMjrD4Dr
+	dSr1KXFSYA/WAJDGbauYP3FTTG5D5GeOvAQjBsMHW6Ti6XWNuJBc1tSQC9sVsPqrSQRXRZUNpjxS7
+	/pghQygJ8VVBuxDpDsrfjTZbyCc//ADanVQoRzaXkA7cbZ5/IA9BJ4ChVBEPZukxpSc3NALCJhsfr
+	P8qDVvPqF9fzmOj19sJw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfb5-0000000FchA-1TpL;
-	Thu, 10 Dec 2026 14:58:15 +0000
+	id 1xbfbA-0000000Fcln-20Fi;
+	Thu, 10 Dec 2026 14:58:20 +0000
 Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfb1-0000000FccZ-0zSA
+	id 1xbfb7-0000000Fchr-1Knl
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 14:58:14 +0000
+	Thu, 10 Dec 2026 14:58:18 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id B51911A1A16;
-	Thu, 10 Dec 2026 14:58:09 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id C0BA11A1A16;
+	Thu, 10 Dec 2026 14:58:15 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7E646604ED;
-	Thu, 10 Dec 2026 14:58:09 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6FFF711ED12CC;
-	Thu, 10 Dec 2026 15:58:01 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8A25F604ED;
+	Thu, 10 Dec 2026 14:58:15 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 67F8511ED0BE5;
+	Thu, 10 Dec 2026 15:58:07 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796914686; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796914692; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=mfJ4ppwZtC6bbTdK0pse9T79r+wDlGB8SQeOJHstPXk=;
-	b=lDc8d0SKFyONTffU/fnH8QDtiKZA3qNNJxlSN2xJVTktZmmW7sCiahJV4gVUnSEG7sagWq
-	37Qy41XD35VDAtFKFSMFNNU6KlNtfEHbmEJkG3g8SzkaA8gz8svGFu8EQk9PxbtNeSnQqv
-	SHvC41WNw42WcDsvhg9T9u+pQT07KeokQUmRTVl1QbRyDOoZSsc0R+++ceJHBJdsxCw/v5
-	WB1/D70mLgQrSyd8GdqFLWXn7rgW9TsrR/EauwCRlWQLoNeLaMT/jTPuzwIXBgPtcNouAL
-	5/tCWT018Rhkd7Tln4NUGPTfSXhME1CjTw3/3KbmHMwnhp/EAjp4gwAZ2PPeOQ==
+	bh=3X+/5PIbkNtAjy786KZTWsVZgz3ec+4L68GaZOkvFh4=;
+	b=ch9OP21F6qay7QnqB6mr1K7jqs0SeW0jtr2chXzexMrD61OVQIr37uz5TEYMxUd/3UHpWV
+	am9E0hEE+BJYXG+/U40eV42k773q4nrpbUpUxw74YFqVbvNJVV7FfGgt/WNKP6rYabbzPF
+	sWUR1NktTrTl1Kk2uK+theEhxMlaGtAeGae8C1AhN3t6CiZQwFiwKAxrneshAy1AZHb914
+	Cj+QAgOiX2v/JE53m1C8p5KRJB5XTYD6lNP8oByS2zdsL8g0e1aetORwb9O5MxlV14edxy
+	T1diONIK39Ix7dp/s5zvmVgd4rjLYZ9sUJ5atXxGmULTrjEt2OiFScwPg3fBNQ==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Thu, 10 Dec 2026 15:57:10 +0100
-Subject: [PATCH v3 02/21] drm/bridge: cdns-mhdp8546: Power on/off the PHY
- in probe/remove
+Date: Thu, 10 Dec 2026 15:57:11 +0100
+Subject: [PATCH v3 03/21] dt-bindings: phy: cadence-torrent: make
+ cdns,num-lanes optional again
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-phy-cadence-torrent-ng-v3-2-2ccdd4be45dd@bootlin.com>
+Message-Id: <20261210-phy-cadence-torrent-ng-v3-3-2ccdd4be45dd@bootlin.com>
 References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
 In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -81,12 +81,13 @@ Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>,
  linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>, 
- Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+ stable@vger.kernel.org
 X-Mailer: b4 0.17-dev
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_065811_468778_3E96F62C 
-X-CRM114-Status: GOOD (  13.00  )
+X-CRM114-CacheID: sfid-20261210_065817_592983_BD4E6BCD 
+X-CRM114-Status: UNSURE (   9.36  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,65 +107,34 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Abhash Kumar Jha <a-kumar2@ti.com>
+The binding originally allowed cdns,num-lanes to be omitted and specified
+a default of four lanes. A later change, as specified by the "Fixes" tag,
+made the property required (while leaving the default in place) causing
+probe to fail for device trees lacking this property.
 
-The driver currently calls phy_init()/phy_exit() but never
-phy_power_on()/phy_power_off().
+Remove cdns,num-lanes from the required properties to restore the
+previous binding for PHY child nodes that omit it. The default remains
+four lanes; a corresponding driver change restores that behavior.
 
-Follow the PHY API guide's recommendation to call phy_power_on and
-phy_power_off along with phy_init and phy_exit respectively to be
-compatible with different PHYs.
-
-Signed-off-by: Abhash Kumar Jha <a-kumar2@ti.com>
-Reviewed-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Fixes: 074e99153594 ("dt-bindings: phy: cadence-torrent: Update Torrent PHY bindings for generic use")
+Cc: stable@vger.kernel.org
 Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c b/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c
-index f47717bd1079..86e850a4752d 100644
---- a/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c
-+++ b/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c
-@@ -2369,6 +2369,12 @@ static int cdns_mhdp_probe(struct platform_device *pdev)
- 		goto plat_fini;
- 	}
+diff --git a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
+index 9af39b33646a..827f76e5edba 100644
+--- a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
++++ b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
+@@ -129,7 +129,6 @@ patternProperties:
+       - resets
+       - "#phy-cells"
+       - cdns,phy-type
+-      - cdns,num-lanes
  
-+	ret = phy_power_on(mhdp->phy);
-+	if (ret < 0) {
-+		dev_err(mhdp->dev, "Failed to power on PHY: %d\n", ret);
-+		goto phy_exit;
-+	}
-+
- 	/* Initialize the work for modeset in case of link train failure */
- 	INIT_WORK(&mhdp->modeset_retry_work, cdns_mhdp_modeset_retry_fn);
- 	INIT_WORK(&mhdp->hpd_work, cdns_mhdp_hpd_work);
-@@ -2378,7 +2384,7 @@ static int cdns_mhdp_probe(struct platform_device *pdev)
+     additionalProperties: false
  
- 	ret = cdns_mhdp_load_firmware(mhdp);
- 	if (ret)
--		goto phy_exit;
-+		goto power_off;
- 
- 	if (mhdp->hdcp_supported)
- 		cdns_mhdp_hdcp_init(mhdp);
-@@ -2387,6 +2393,8 @@ static int cdns_mhdp_probe(struct platform_device *pdev)
- 
- 	return 0;
- 
-+power_off:
-+	phy_power_off(mhdp->phy);
- phy_exit:
- 	phy_exit(mhdp->phy);
- plat_fini:
-@@ -2424,6 +2432,7 @@ static void cdns_mhdp_remove(struct platform_device *pdev)
- 				ERR_PTR(ret));
- 	}
- 
-+	phy_power_off(mhdp->phy);
- 	phy_exit(mhdp->phy);
- 
- 	if (mhdp->info && mhdp->info->ops && mhdp->info->ops->exit)
 
 -- 
 2.56.1
