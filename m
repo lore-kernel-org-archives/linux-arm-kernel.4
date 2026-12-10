@@ -2,76 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D95D606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 20:35:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3FCE606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 20:40:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RnCV61jZ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkQqlKNk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F0fNW7gQ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PsImiFnE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=jjQbhUoGyEhxbT0g1bk5zJavR/4wiyIBJqiq5uBTKQI=; b=RnCV61jZIT5Vb6Gm6rtg9jHfx3
-	AfX0YyC4B4ygOIIo/E5fNzQ0LKg5cUmaBuJBZ5K1NYLrImZAM84iSMBVnqaBfg5x/9f7pqXlmJU0I
-	bY93d9RE+oHlXw87qnGRuuxo3uMxdsRYR5Oiw1s32SiW0tyRFjpyzqYlvuCn2+IkM2OdHCIz4mmrV
-	OJc4qVi5PxfLDJrNJuJYMym0eIsRgZl6KzutnM3H/IEDRl2DIiY3iLDCVKoHFJlkFPkAXdpQ/owpC
-	7SJCNHZpMkpoVEc11g8+9wNuedMEHMi/kF3CkbcAPNnuJgSHe0PMiQn3iftBd8S9o9pPMnWC9URqu
-	x6SOHbmw==;
+	bh=SSkefwoWbSQuTbtBtylw26QAAbMOHZWf2NLUuEo94pc=; b=F0fNW7gQuIiyQZ9COI/BduiHzz
+	PENKouiYIwO4VF8tsQSeUYke1N6J2MD2BTVvOZxPRmj3QIJlC9ErOc+KBj7mwxltlmIsE6XzhSVsM
+	5LGTLM7JmtGnEW78bT1/xhkrv/2BFEvfxcP0CZiJP2DtCKljLtUsM7x6YE4sDzZmD7u7qZGF9SWXU
+	vQDXirZm0hzR7PsfrRWwV6yERKmQI2Y6mvh5YDmPF1G3S5dL3o6rzqnfxFFhhBxkRs/OE0oodkrff
+	ljUy2Qg/DlwNJ+5Lo/oEVj234J/XGDRAYxP6pwyWKsEa7zGpu85lZQBEzEBAzZSrKt6EzUx7rJZDd
+	TRt7mJ7g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbkrb-0000000GY0l-2KNY;
-	Thu, 10 Dec 2026 20:35:39 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbkvz-0000000GYpn-1yiq;
+	Thu, 10 Dec 2026 20:40:11 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbkra-0000000GY0c-2YCg
+	id 1xbkvx-0000000GYp4-3TPo
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 20:35:38 +0000
+	Thu, 10 Dec 2026 20:40:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0380D61D1E;
-	Thu, 10 Dec 2026 20:35:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 093321F0092B;
-	Thu, 10 Dec 2026 20:35:37 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1151B60CDF;
+	Thu, 10 Dec 2026 20:40:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8492E1F00936;
+	Thu, 10 Dec 2026 20:40:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796934937;
-	bh=jjQbhUoGyEhxbT0g1bk5zJavR/4wiyIBJqiq5uBTKQI=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=LkQqlKNkBQRBH7g7G9imLW7PogEe3AdyCSTMydC2Upz07Rkci+QWKwCdJblHb7tub
-	 YccnM9IMSqZoR4HiBPoKJsqn59cEqPAq91yehnTlgRQvxEx+NhYK2ARlyw6aCctzHS
-	 Mu0nl1dibBe2Uu/Gl2YU1gZpK4P9YgL2Jt3zCiX/h/k+F5Z92CtTY+Zo/PoLL7xS5h
-	 99ACInRzp3btQVFt92ayk/zR2pVkCfyWqLeVn31esgb5T8GA5WTz5vqn0OIkvWTWkj
-	 3eKAtvJCWR77mDh8ZKYaKUJDFf6J6jhELj1eo0V/cO3z0TXEvUy6GyGWrr+4xjMlwG
-	 XbS6aAKo6OKGg==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Vadim Fedorenko <vadim.fedorenko@linux.dev>, Zxyan Zhu
- <zxyan0222@gmail.com>, Richard Cochran <richardcochran@gmail.com>, John
- Stultz <jstultz@google.com>, Jonathan Corbet <corbet@lwn.net>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Maxime Chevallier
- <maxime.chevallier@bootlin.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Stephen
- Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, Maxime
- Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue
- <alexandre.torgue@foss.st.com>, Russell King <rmk+kernel@armlinux.org.uk>,
- Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, Huacai Chen
- <chenhuacai@kernel.org>
-Subject: Re: [RFC net-next 0/3] ptp: zero-syscall PHC time read via
- shared-memory mmap
-In-Reply-To: <3db9f205-0036-4904-8607-ef42dbeab75b@linux.dev>
-References: <20261210123421.2340826-1-zxyan0222@gmail.com>
- <3db9f205-0036-4904-8607-ef42dbeab75b@linux.dev>
-Date: Thu, 10 Dec 2026 21:35:34 +0100
-Message-ID: <87jylgho15.ffs@fw13>
+	s=k20260515; t=1796935208;
+	bh=SSkefwoWbSQuTbtBtylw26QAAbMOHZWf2NLUuEo94pc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PsImiFnE8UorrevRrGRQHJ7NxeIWfYdvfKZPvDkE2KdkY0iQT35FOt8JGgPGAjgJM
+	 ET1pXgEwqQQnAWA2L2nwPV873dUFLH5J38ADTWysxaMYiROL7uCAhPsRJ5FTcymKoa
+	 FXfztzdGM9FSUu3Jb2C2DIGFQ+1LDe/4sD8uzTsvH/kUp5radqG1alWhKg6jXJ15S9
+	 dc6pFLoeUJ39I/1gFZua1vDdnr48uzoI/5uaNLRrhfqpgpxCTZZJGi50B9vSocPrrr
+	 jR5I1mb/D4WkTP+pMiE2auFrcGwfBZyLcVVF6++IWRCwxwwbid7jhSHTN5OI6IK+PM
+	 k9kVvk1ypY9KQ==
+Date: Thu, 10 Dec 2026 14:40:06 -0600
+From: Rob Herring <robh@kernel.org>
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Hans Ulli Kroll <ulli.kroll@googlemail.com>,
+	Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v13 1/3] dt-bindings: net: Add Cortina CS7542
+ network engine
+Message-ID: <20261210204006.GA1837331-robh@kernel.org>
+References: <20261210-b4-cs7542-ethernet-v13-0-025bff965171@gmail.com>
+ <20261210-b4-cs7542-ethernet-v13-1-025bff965171@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210-b4-cs7542-ethernet-v13-1-025bff965171@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,43 +80,212 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10 2026 at 12:59, Vadim Fedorenko wrote:
+On Thu, Dec 10, 2026 at 02:05:39PM +0300, Fil Dunsky wrote:
+> Describe the register windows, interrupts, resets, GMACs and reserved
+> queue-manager memory. LSO and SSP share the DMA register window and
+> reset line. The reset IDs in the example are defined by the Cortina
+> CS7542 global-controls series v7.
 
-> On 10/12/2026 12:34, Zxyan Zhu wrote:
->> Reading a physical PTP hardware clock (PHC) today needs a system call:
->> the PTP_SYS_OFFSET_PRECISE ioctl.  For code that timestamps every
->> packet, that syscall dominates the cost; on an arm64 board we measure
->> ~576 ns per read, ~1.68M reads/s.
->> 
->> This series adds a generic PTP-core facility that publishes the PHC
->> time on a read-only shared page.  A process maps /dev/ptp_mmapN once
->> and reads the time with no system call, interpolating the last
->> kernel-refreshed counter/time pair via the system counter (cntvct_el0
->> on arm64, TSC on x86) under the same seqlock scheme the in-kernel
->> vmclock device already uses for virtual clocks.  Measured ~21 ns per
->> read, ~47.5M reads/s, i.e. ~27x lower latency.
-> Why do we have to put this ABI into kernel? Why user-space application
-> cannot run a thread reading the PTP_SYS_OFFSET_PRECISE ioctl data every
-> ~10ms and full fill the same structure for other threads?
->
-> system_device_crosststamp structure already has sys_monoraw field which
-> is backed by TSC or cntvct_el0 counters, and can be used to extrapolate
-> PHC value. We have to have strong reason to have another ABI exposed
-> from kernel.
+The last sentence belongs below the '---' with the link.
+ 
+> Link: https://patch.msgid.link/179689732708.3148.2299114981460369238@kernel.org
 
-Amen to that.
+Drop. Don't need a link to v11 recorded in git forever.
 
-Also the ioctl provides access to the advanced functions, which snapshot
-the system clock (TSC...) simultaneous with the PCH clock in hardware.
-So this adhoc ABI is just providing the lowest common denominator of
-access.
+> Link: https://patch.msgid.link/20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com
+> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+> ---
+>  .../bindings/net/cortina,cs7542-ethernet.yaml      | 157 +++++++++++++++++++++
+>  1 file changed, 157 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
+> new file mode 100644
+> index 000000000000..0626e7266cb7
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
+> @@ -0,0 +1,157 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/cortina,cs7542-ethernet.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Cortina Systems CS7542 network engine
+> +
+> +maintainers:
+> +  - Fil Dunsky <filipp.dunsky@gmail.com>
+> +
+> +description: |
+> +  The CS7542 network engine contains three GMACs, the network interface (NI),
+> +  forwarding engine (FE), queue manager (QM), traffic manager (TM), scheduler,
+> +  CPU XRAM interface and packet DMA. The DMA-LSO and DMA-SSP functions
+> +  share a register block and reset line.
 
-All of this can be solved in user space.
+blank line between paragraphs.
+
+> +  The three GMAC station addresses share their first five bytes in NI
+> +  registers; only the last byte is independent for each port.
+> +
+> +properties:
+> +  compatible:
+> +    const: cortina,cs7542-ethernet
+> +
+> +  reg:
+> +    items:
+> +      - description: NI registers
+> +      - description: Complete DMA-LSO and DMA-SSP registers
+> +      - description: FE registers and indirect table interfaces
+> +      - description: QM registers
+> +      - description: TM registers
+> +      - description: Scheduler registers
+> +      - description: CPU XRAM
+> +
+> +  reg-names:
+> +    items:
+> +      - const: ni
+> +      - const: dma
+> +      - const: fe
+> +      - const: qm
+> +      - const: tm
+> +      - const: sch
+> +      - const: xram
+> +
+> +  interrupts:
+> +    items:
+> +      - description: GMAC0 CPU receive queue interrupt
+> +      - description: GMAC1 CPU receive queue interrupt
+> +      - description: GMAC2 CPU receive queue interrupt
+> +
+> +  interrupt-names:
+> +    items:
+> +      - const: eth0
+> +      - const: eth1
+> +      - const: eth2
+> +
+> +  cortina,global-syscon:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description: Global control syscon for network drive strength and status.
+> +
+> +  resets:
+> +    items:
+> +      - description: Network interface reset.
+> +      - description: Forwarding engine reset.
+> +      - description: Traffic manager reset.
+> +      - description: Scheduler reset.
+> +      - description: Queue manager reset.
+> +      - description: Shared DMA-LSO/SSP reset, exclusively owned by this consumer.
+> +      - description: Network interface XRAM reset.
+> +
+> +  reset-names:
+> +    items:
+> +      - const: ni
+> +      - const: fe
+> +      - const: tm
+> +      - const: sch
+> +      - const: qm
+> +      - const: dma
+> +      - const: xram
+> +
+> +  memory-region:
+> +    maxItems: 1
+> +    description: Reserved no-map DDR region used by the packet queue manager.
+> +
+> +  "#address-cells":
+> +    const: 1
+> +
+> +  "#size-cells":
+> +    const: 0
+> +
+> +patternProperties:
+> +  "^ethernet-port@[0-2]$":
+> +    type: object
+> +    $ref: ethernet-controller.yaml#
+> +    unevaluatedProperties: false
+
+blank line
+
+> +    properties:
+> +      reg:
+> +        maxItems: 1
+
+blank line
+
+> +      phy-mode:
+> +        enum: [rgmii, rgmii-id, rgmii-rxid, rgmii-txid]
+
+blank line
+
+> +    required:
+> +      - reg
+> +      - phy-mode
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - reg-names
+> +  - interrupts
+> +  - interrupt-names
+> +  - cortina,global-syscon
+> +  - resets
+> +  - reset-names
+> +  - memory-region
+> +  - "#address-cells"
+> +  - "#size-cells"
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/reset/cortina,cs7542-reset.h>
+> +
+> +    ethernet@f0010000 {
+> +        compatible = "cortina,cs7542-ethernet";
+> +        reg = <0xf0010000 0x500>, <0xf0090000 0x800>,
+> +              <0xf0020000 0x4000>, <0xf0030000 0x400>,
+> +              <0xf0040000 0x800>, <0xf0060000 0x100>,
+> +              <0xf0400000 0x100000>;
+> +        reg-names = "ni", "dma", "fe", "qm", "tm", "sch", "xram";
+> +        interrupts = <GIC_SPI 37 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 38 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 39 IRQ_TYPE_LEVEL_HIGH>;
+> +        interrupt-names = "eth0", "eth1", "eth2";
+> +        cortina,global-syscon = <&global>;
+> +        resets = <&global CS7542_RESET_NI>,
+> +                 <&global CS7542_RESET_FE>,
+> +                 <&global CS7542_RESET_TM>,
+> +                 <&global CS7542_RESET_SCH>,
+> +                 <&global CS7542_RESET_QM>,
+> +                 <&global CS7542_RESET_DMA>,
+> +                 <&global CS7542_RESET_NI_XRAM>;
+> +        reset-names = "ni", "fe", "tm", "sch", "qm", "dma", "xram";
+> +        memory-region = <&qm_reserved>;
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        ethernet-port@1 {
+> +            reg = <1>;
+> +            /* Fixed MAC-to-switch link; peer inserts RX/TX clock delays. */
+> +            phy-mode = "rgmii-id";
+
+blank line
+
+> +            fixed-link {
+> +                speed = <1000>;
+> +                full-duplex;
+> +            };
+> +        };
+> +    };
+> 
+> -- 
+> 2.53.0
+> 
 
