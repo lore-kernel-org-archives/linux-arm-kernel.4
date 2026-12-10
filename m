@@ -2,76 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89A59606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 09:39:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA201606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 09:40:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0KVGM3ma;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=NnaYOH5g
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R0F56tgU;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=LY7IcNTC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:Message-ID:Date:References:In-Reply-To:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TnEEJLDQSckhB0QewY60Kl5tVnlj403hYOiXu1fDc4c=; b=0KVGM3mabWJq2h
-	swI2N0uL7mdQMog/60SclXD/zf6yWyh8JgzExTbhlRrxHBytgsM00WBFQgYhsG0viHCkFMkqhsCip
-	I6s8yGhcTWeIpONxAGT1DALgnl7PAabmllHsAlkI0CR0XbuBdr/IF+fNeX9N1wQc+LIEenKAbLmNk
-	yXvfKLjPOt50q9LMBA1lJT/rPaYuh5SjMXrWEpD97EOWGEuimp0ZtOSF6WU6huekx4DVe5a9cVYn1
-	i3CQI/Nod8m0Wx5BOkcwD6C2jU3j5GRvrWFFpN3t4wAhD1HADoxoqEaZMRisxm5BqrEmFjxjsTSiD
-	6hi1vuZrrwRX59LuRaag==;
+	List-Owner; bh=aFCrw5rWVyguF5chJn5xts/0IDxPYSO7aLdeJyeDWiM=; b=R0F56tgUO/Sm4O
+	1BF34SNPwrK+uCxiGZAtWsEchZFqtMC9+RDQ6e0ypFzwCjqUuhd6ChZgL1t66gGIa72hDcAivf5C7
+	sacx2VTkOdEM1YqvZfAoNFfxLyqoOTD2G7oczViZV8q9HeiUPuuEkD8xwb2Nb5DAdGCB/QOAJXCrD
+	v3Yz/SrRisW4T4oolw86zpMi9vlHrKl7hY64uj6M97a7f/VescqvruawYXShaweqpQNFU9oPyaKqo
+	kMVUShV97FcR9NwEGBlpaBUpz9jjLCdIuaFYfcypzAhqc6RLtLDNUkI5Mi1/ecFIj0/i4cQpm2K++
+	G634Kw4u/UQAeNO/8fnw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbacc-0000000EOtL-1hY4;
-	Thu, 10 Dec 2026 09:39:30 +0000
-Received: from out30-133.freemail.mail.aliyun.com ([115.124.30.133])
+	id 1xbadU-0000000EP6R-2nVq;
+	Thu, 10 Dec 2026 09:40:24 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbacY-0000000EOsK-2lvi
+	id 1xbadQ-0000000EP4T-001z
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 09:39:28 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796895564; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=TnEEJLDQSckhB0QewY60Kl5tVnlj403hYOiXu1fDc4c=;
-	b=NnaYOH5gCO4rqJUkLWHxF+LTkG5gJVQDhcVF/sFiOIUbVW3fw9RzStDoVB/s7zszh47vDqkzGtvCU6oqajYxQesJfWBypVqbg/OnpWSfsg78rO50vr9pDyWU5WH7KjlBvCJGVtP0+Pa/l+d7J0gtsHhN6mtwx1ayMufvNA47CVs=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R451e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XGwGGll_1796895554;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGwGGll_1796895554 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 17:39:22 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: tshah@linux.ibm.com
-Cc: acme@kernel.org,
-	namhyung@kernel.org,
-	will@kernel.org,
-	bwicaksono@nvidia.com,
-	john.garry@linux.dev,
-	james.clark@linaro.org,
-	mike.leach@arm.com,
-	leo.yan@linux.dev,
-	peterz@infradead.org,
-	mingo@redhat.com,
-	mark.rutland@arm.com,
-	alexander.shishkin@linux.intel.com,
-	jolsa@kernel.org,
-	irogers@google.com,
-	adrian.hunter@intel.com,
-	sauravsc@amazon.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: Re: [PATCH] perf vendor events arm64: Fix Tegra410 load average latency
-Date: Thu, 10 Dec 2026 17:39:11 +0800
-Message-ID: <20261210093911.1253232-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <86ae7229-cf9f-4aa3-baca-4bf7b1f48be4@linux.ibm.com>
-References: <86ae7229-cf9f-4aa3-baca-4bf7b1f48be4@linux.ibm.com>
+	Thu, 10 Dec 2026 09:40:23 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id BB22C4E418EB;
+	Thu, 10 Dec 2026 09:40:17 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8A7BE604ED;
+	Thu, 10 Dec 2026 09:40:17 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AEAE711ED161C;
+	Thu, 10 Dec 2026 10:40:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796895616; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=aFCrw5rWVyguF5chJn5xts/0IDxPYSO7aLdeJyeDWiM=;
+	b=LY7IcNTCor/rNWZevuxtkiWK/ruYyJLDGvEn/4qW+d9xznKifJe/XVEZHxGDC0kN36PTpZ
+	wdVsU78QRVyOcCLWrcnysD7ZxF7ZY8GznaU3Vu5x+/mHvbpVDjPUQy4MIelVB+rR4XLC8j
+	gvfyGbbtNVj4FJCHGohIn1IHgKcyf+Q28O1tkc1w0iQ3xW9fZLFAf4tAS3uaU29vl+85h2
+	6OM9MKWSLGYFS7Yrsr5MsxRd6aORXLKXQy0syAzc//V14CmoF3Gm2OWO6Own4MiwJkv3jJ
+	1My9IBVTH45sPJRh6X2+8Lw+SEQvzYfiPx6jpwTMYQZM1CCYfISZYAaHxMXa8w==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Jacky Huang <ychuang570808@gmail.com>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>,  Jacky Huang
+ <ychuang3@nuvoton.com>,  Shan-Chun Hung <schung@nuvoton.com>,  Avi Fishman
+ <avifishman70@gmail.com>,  Tomer Maimon <tmaimon77@gmail.com>,  Tali Perry
+ <tali.perry1@gmail.com>,  Patrick Venture <venture@google.com>,  Nancy
+ Yuen <yuenn@google.com>,  Benjamin Fair <benjaminfair@google.com>,  Rob
+ Herring <robh@kernel.org>,  Krzysztof Kozlowski <krzk+dt@kernel.org>,
+  Conor Dooley <conor+dt@kernel.org>,  Arnd Bergmann <arnd@arndb.de>,
+  Thomas Petazzoni <thomas.petazzoni@bootlin.com>,  Steam Lin
+ <STLin2@winbond.com>,  linux-arm-kernel@lists.infradead.org,
+  openbmc@lists.ozlabs.org,  devicetree@vger.kernel.org,
+  linux-kernel@vger.kernel.org,  Krzysztof Kozlowski <krzk@kernel.org>,
+  Conor Dooley <conor.dooley@microchip.com>,  stable@vger.kernel.org
+Subject: Re: [PATCH v3 0/5] arm64: dts: nuvoton: Improve MA35D1 support
+In-Reply-To: <ae2ac3ff-d009-4855-bfad-182d279f3cb6@gmail.com> (Jacky Huang's
+	message of "Thu, 10 Dec 2026 13:47:56 +0800")
+References: <20261209-perso-ma35d1-upstream-dts-v3-0-ea3af72cf809@bootlin.com>
+	<8a7594228415300dae98b6cbedd7f748a5c10d8c.camel@codeconstruct.com.au>
+	<ae2ac3ff-d009-4855-bfad-182d279f3cb6@gmail.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 10 Dec 2026 10:40:04 +0100
+Message-ID: <87ecbp1nkb.fsf@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_013927_389709_FEAC4510 
-X-CRM114-Status: GOOD (  10.16  )
-X-Spam-Score: -17.6 (-----------------)
+X-CRM114-CacheID: sfid-20261210_014020_198217_03FFA8EA 
+X-CRM114-Status: GOOD (  11.08  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,45 +87,38 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-22.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 10 Dec 2026 13:31:01 +0530, Tanushree Shah wrote:
-> The change looks correct to me. MEM_ACCESS_RD_PERCYC counts only
-> outstanding loads, while MEM_ACCESS also includes stores, so
-> MEM_ACCESS_RD is the matching denominator.
->
-> It would be nice if you could share the load_average_latency results
-> before and after the fix, if you have them. They would be a helpful
-> addition to the commit message.
+Hello,
 
-Thanks for the review. I ran a before/after comparison on real Vera A1Z
-hardware (NVIDIA MGX VERA CX, dual-socket, 352 logical CPUs), using a small
-load generator that produces pure-load and pure-store memory traffic.
+> I noticed one issue with the ordering of patches 4 and 5. With the
+> updated clock driver
+> in clk-nuvoton (4154c8b3d3bc), hxt_gate falls back to the registered
+> clock name
+> "clk_hxt" when the DT has no named "hxt" input. Patch 4 removes that
+> output name
+> before patch 5 adds clock-names, so hxt_gate can be left without a
+> parent at the
+> intermediate commit.
 
-Measurement conditions:
-  Kernel: 6.6.102-cbp.git.7dad66dcf.an23.aarch64
-  perf:   6.6.102-cbp.git.7dad66dcf (with the Tegra410 vendor events)
-  Events: mem_access_rd, mem_access_wr, mem_access_rd_percyc
-  Load:   64 MiB buffer, load-only or store-only loops
-  Runs:   10s and 60s; both durations agree, so this is not sampling noise
+That's actually right, thanks for pointing that.
 
-Average load latency in CPU cycles, computed with both formulas:
+> I'd suggest dropping patch 4 and applying patch 5 while keeping
+> clock-output-names =3D "clk_hxt".
+> The controller can still find the crystal through its named "hxt" input;
+> the output name doesn't
+> need to change.
 
-  Workload    old (RD_PERCYC/(RD+WR))   fixed (RD_PERCYC/RD)
-  pure load   2.7204 / 2.6743           2.7412 / 2.6923   (10s / 60s)
-  pure store  2.5791 / 2.5482           2.7600 / 2.7246
+I'd still like to remove the output name, since it becomes redundant
+once the input is named. So rather than dropping patch 4, I'll invert 4
+and 5. Since the patches touch the same context it's going to conflict,
+so I'll respin the 2 last patches.
 
-The old formula under-reports load latency by about 6.5% on store-dominated
-traffic, while the two are essentially identical on read-only traffic. This
-matches the intent of the change, so the fix is doing what it claims on Vera.
-
-If it helps, feel free to include this comparison in the commit message.
-
-Tested-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Thanks,
+Miqu=C3=A8l
 
