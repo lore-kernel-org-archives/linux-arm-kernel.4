@@ -2,116 +2,120 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64627606A339
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:35:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83A90606A6B1
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 12:35:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iENHwQ/d;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WRHThIJF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T6AAE56i;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P/ac/hby
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Pfq7TammJwitpE4HnZjxhbja9CPfevjiMD1PpZebSn8=; b=iENHwQ/dWc6q5+
-	az4OyJIB4yT1erYM5P7M5ZOlW4V+xbyl0miQ3cQszH5PL0k2fHf1OJUUjkBuorSQ9EtvsJ+tIlqxB
-	C289C/RdO4PlmHdGu2TE3q3vuBzSELcc45FUMB3GMeLU2QU/O7qcJnwz5rfm6YfwGJf3E3H/WZzej
-	uE1YP57g1oXuwKz8jOYFXpqi1DgK5aYHWgZR4+rPmg5gBh1qVMp+27W/K1Rs5zzeQ0cjxOApAyYod
-	HJ4MJM3ZCtvb8V1vxkbJyeeEj51LKImZSVRpQKJbR1eLjuPYBOuv4NzDgMqUjopqlIPJ2BgPquYXD
-	qvGRfERz0cFhib++i8tw==;
+	MIME-Version:Message-ID:Date:Subject:To:From:Reply-To:Cc:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=3rP8Zaly68pfeaTMoyPFtqEKB9Bu41FieUoXzgCfvsA=; b=T6AAE56ijJLWOni58FO6yniaNT
+	AdqVb45FULsTvIiPr/vF9y3rMFCBPk/wVthtLPL80k8ws3V2m3jYEUOOLH1/Da+uXUSbxRYsax0nB
+	ICDTrdkRd6fa+ooxfW6QrbqDJINYUlTizRbNukcqs2MyW0GVG8w278ax6vk+AewmyF1dBZUvW9Nx4
+	kQleyaam+YVvJinuJaCjzs4HXzU1/E8LuUcRZMNmjXB/4ryGpABnGfOyz2eAjOtN7YM9lvHCwRrT5
+	XioEPKZ5ghhRYpehwm43xQmyHQs7uIcYtybsWx27pX0h/HMqC9MvrZnwIKgK7USyuGe+TSTdW00h3
+	dRh1eDNg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdMO-0000000F0MV-1lMD;
-	Thu, 10 Dec 2026 12:34:56 +0000
-Received: from mail-pl1-x62f.google.com ([2607:f8b0:4864:20::62f])
+	id 1xbdMW-0000000F0S8-1xkT;
+	Thu, 10 Dec 2026 12:35:04 +0000
+Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdML-0000000F0KL-0kVk
+	id 1xbdMM-0000000F0Kl-42zb
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 12:34:55 +0000
-Received: by mail-pl1-x62f.google.com with SMTP id d9443c01a7336-2f0481b35c9so15102255ad.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 04:34:53 -0800 (PST)
+	Thu, 10 Dec 2026 12:34:59 +0000
+Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-4a357b1c649so1311771f8f.3
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 04:34:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796906092; x=1797510892; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Pfq7TammJwitpE4HnZjxhbja9CPfevjiMD1PpZebSn8=;
-        b=WRHThIJFcldJumpS+GSEPuxfAsvgWLcRrRfVEwHkbPBZbkIAz5NghsNuxAdSMYFnyV
-         WRbx/JdTY6fquvVl55zLGbIgMOpVxSoLtz0nECdQeEme3nRngnuumJL79uLHQjilQ4U7
-         PPlpf2p0YFdkHcloHILAPudL2TrkecY78Oaef5U7FkxZzZjH9rqYAF83bx7TB51eWSER
-         oM3J67vtIIdgJXkhwmqCOPow4ZndrkKUadjcpGKGTZEMFC1JsMH2Qig3V8BzNF8pMC8r
-         nCZNs/ONVHJXEvMNC/6ieb/mvm0pcBbDCCL82mXDE9/oJ9j2FLIAqeywpEgL5lyyJ8hS
-         8ijw==
+        d=gmail.com; s=20260707; t=1796906093; x=1797510893; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3rP8Zaly68pfeaTMoyPFtqEKB9Bu41FieUoXzgCfvsA=;
+        b=P/ac/hby3tnxs9fyatz/zpvv/QFoIiVEoDghod8JbiBam/rIbQsqDq5Ebzq8im/6Lf
+         X8HKfW/bp7TLvmsQ92GXsC4cqrYNn5LdkEpboAMycJ7R7ZdFatrummFmCyS2C9WmRH6/
+         hUzsINVANPH5DKbInSgE9czUp62PaLMI+3jILOjHGES7r6SdQLZb0NHHHSzi/PxiHNYe
+         +iSA9AweJYZU6dz6kiHTSh9b4nOtc2ie+47Om5OAp/uh5lYh2lNzaEgIftlJ3UlsfDwF
+         0LX8oqZBWb+rZvp6Vv+L2hLlKzYPmO588j0jxG2Q1dOFVbHQqsDY90dVeivoaKtqSeJc
+         K1hA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796906092; x=1797510892;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Pfq7TammJwitpE4HnZjxhbja9CPfevjiMD1PpZebSn8=;
-        b=KCx2h8JSGMie7RiPzhhZMNkz5qitflPmfWENiUwr4e7NLc2w5Mia+UZ7KdybuVJMLH
-         A5lqqrhOvF6tYmCaZL0aiTAPKCshoFU3dANRuV2nmGjJ7TnPKX0OWpCrjOk0NvHHnK0L
-         FEIflichkoX0TawrOsGYunWcbpBdUPLl78r+liAGmYxfV97UZVdwDlAGZ/T7p9dTs6lR
-         Otf+ecY5R9w6XY97SxRjojkZ+7SBZ4mfH97frbXFp/VDt3/KeYLYpBhZclu0V8/zSVWV
-         ThlbRofAOkaP505elHSkCLKyAguAspjLt12gFeSn9I/9cWqJA7ekNUnaIBP7Md1jdA8B
-         8ZPQ==
-X-Forwarded-Encrypted: i=1; AL+hErFh9UQ85SkBZSXCyvfMJqx2kOov2lCjdXBFR3WTdkNDGyqhw+jp+nsmBU23SbVBqYCEbRnBe9H7wAuE2Ejd/u+f@lists.infradead.org
-X-Gm-Message-State: AB4q+uFt5dUti002UwBZQplLQoHv0GvNtOHDDWbzNj4qdy9bQVp7p3NU
-	9FR/+aMzFdUFJp0mE1AnwWvkPxZCFuNN8Xcw/7gbij2+tVy/yIwUjDiu
-X-Gm-Gg: AZFdTZc7nCZPdc427wFf9seJp4v1VLu5pWVRueDlkmBSdYN+iU/mf4/tE1kBS63ZXjb
-	lNn7KQuTGnYq5COhhqe1URmO6wCcPsS86rrswM9672xAfq0fw6Je7qhCtHWubBkyPHc0eJtayRU
-	qle/AeV49t9TWND160Q5zlqeQoJZdYDl6S3CPfK46oKdrbzaSQmLvxqXQ8t1mHcv2ZMK5g5raDd
-	/qB9q1SNqn7StHLLmJIUYnH+jCt7W0c/rdz1cn7c7hrrwq/CthZV/+J97HsnA0m7YnY0C3/JY93
-	VfU7qZajhIap01CfMjw+m5qCMJEtw9Ijk1BiM7n6uwZoEwj820axnlhPBAFmV1y+n+/h6//iY3+
-	43NdJgIy/6IJfk+c/uTknAP5NX9y9eOHQzbqGdpDmaoznXrLMh92vpQQOeWIcvBBGfU69zrXdL/
-	z1VDOfsGKW4RcD0AxS+2sL3zMWITSzraKTWSs6q3Pg+ZrcHEmGcgr9xVHm80uyQlV9385eE+WjZ
-	h7V5kZWyQStfiiQKAGnsWg7Pka/ovR2+oDgSZyZa/oFOm2IGWLQ2X1dZIvMQZcLo9hj+SWLbYWn
-	T2+MKmtFFkXH67+uorVJKh+rW3pZ
-X-Received: by 2002:a17:902:e943:b0:2f1:8fcd:80d5 with SMTP id d9443c01a7336-2f42c34ab0bmr56071415ad.2.1796906092176;
+        d=1e100.net; s=20260707; t=1796906093; x=1797510893;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=3rP8Zaly68pfeaTMoyPFtqEKB9Bu41FieUoXzgCfvsA=;
+        b=HTOCbXyMh4E8m7OpObiGlMkdLqMRgkgGVtr0dPnpV9Z0+upTIJX7Cy7lvKE54v5JeE
+         yd4DKrh9K2CixhUdfHVAeowarw9hKhsLGfDHgZTDZsx02dTQoZmFihBvDajUCE/4gO5i
+         CyHvgE+WNuaVlm17Rt6NdjivECkA4eDZFdWhuOVqITnUD31BQlZVCN1OWjDKU3cP7x4q
+         bQWo3pwKbdlyKvIixGj3hYZIJRBoKMZxjHM4uAS0QpaMDUIeafECwPzLYYOUtmsp6rbV
+         Yw0sNyGLLhZhRW8s8WqrNunHiGAQOUixOPMqLf1lfW/KwmXf30LmP6/JXzmIMx0xxVYW
+         Pq5A==
+X-Forwarded-Encrypted: i=1; AL+hErFW2o3FUbRhbQ9ILZKd18RMnHh7N1JXKrPKPbJEpsyyh7/v8syTqGBVSw1ZCHzSaQGF6TQ0c+KHyz5tZ2XEcIPA@lists.infradead.org
+X-Gm-Message-State: AB4q+uEACqhrVqWBiRCKmV2mr5HcrhdcXEuagjBjopV9wBJNnIjpxyqr
+	qiEIqo1TraBx2ALVdPWzFJz5gEi7r4hXA3B/9IsIqItcRguN3HlVHw5Z
+X-Gm-Gg: AZFdTZeONxOcl36b+Mob8dfJZsYmJlXVYLrCEA8EGHkbQHHliX0SYKSXAdxNOdX70LG
+	gmxQNfau1qISEM6daKVg2rtkAywENH5FjnN7uyUQm9TtNUDv9sHdwI2Nczvqlq8t36XdohVEh1o
+	ZRGU6q02rIxnuyP3VWOrsOukqlZyMMqvqLCUXMmpC7pH5MBKAYNs2zDTd9P9AtdcYqTGqOX0D5k
+	Nd1naT8vq7tS9PjNeQprCdeppuYD6A43dBRNV45ejmjLAP/e6sL2A7ud7b3zD3Rt9BHFgwScZai
+	f5MU3kfBL1PQn4I/FPIoppYE26dPzdHOpK7zOWR9GntS8+xt0yMX0zKYFx74fahIKFDiU5fHlSa
+	UvWXxkAMdJv4Bp8c/JOiHVaMnJ1//mE7v22WkIE25feSvFajRGJc8+cco88uVEBIn2kYGniAakF
+	CBdcry5iBtUc/iHXnZ3/pR79CrOwQTdq1zqG9EUx4XPSi4D8Uqp1ubmhTtxaZrGdtPak/sAJ5mg
+	mFPRrqW0d+PCmoj7HFjdN393Y8YWu7HSSomFE0ybRI8XTgJFUJhM00bRy9XGYWv4c9Hvko08g0Z
+	17yFryP4y0b8jyLyWKPeUbY8f83bEpqy1hGFfm/lge4CXvw8rQJw2A7YiJpRvaa7VmlxbbNAta0
+	dNHGvxlBkELQWetAhv937LCoxYQsBfVQh/A==
+X-Received: by 2002:a5d:594a:0:b0:4ae:43e9:da61 with SMTP id ffacd0b85a97d-4e040bf75bamr6428729f8f.4.1796906092838;
         Thu, 10 Dec 2026 04:34:52 -0800 (PST)
-Received: from server227.. ([39.170.101.209])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b585bsm39257835ad.22.2026.12.10.04.34.45
+Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e1b6e4e628sm5042867f8f.24.2026.12.10.04.34.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 04:34:51 -0800 (PST)
-From: Zxyan Zhu <zxyan0222@gmail.com>
-To: Richard Cochran <richardcochran@gmail.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	John Stultz <jstultz@google.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
+        Thu, 10 Dec 2026 04:34:52 -0800 (PST)
+From: Christian Marangi <ansuelsmth@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Miroslav Lichvar <mlichvar@redhat.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Russell King <rmk+kernel@armlinux.org.uk>,
-	Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	Zxyan Zhu <zxyan0222@gmail.com>
-Subject: [RFC net-next 3/3] ptp: document PHC mmap and add a selftest
-Date: Thu, 10 Dec 2026 20:34:21 +0800
-Message-Id: <20261210123421.2340826-4-zxyan0222@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210123421.2340826-1-zxyan0222@gmail.com>
-References: <20261210123421.2340826-1-zxyan0222@gmail.com>
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	"Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	llvm@lists.linux.dev
+Subject: [PATCH RESEND net-next v25 00/15] net: pcs: Introduce support for fwnode PCS
+Date: Thu, 10 Dec 2026 13:34:27 +0100
+Message-ID: <20261210123444.1105789-1-ansuelsmth@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_043453_224713_750A34B1 
-X-CRM114-Status: GOOD (  26.76  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261210_043455_173796_DB8EA6FE 
+X-CRM114-Status: GOOD (  31.83  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -122,226 +126,413 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document the shared-memory mmap interface in ptp.rst and add a selftest
-that maps /dev/ptp_mmapN, interpolates the PHC time via the system
-counter (cntvct_el0 on arm64, TSC on x86), and checks it is non-zero
-and monotonic.
+This series introduce a most awaited feature that is correctly
+provide PCS with fwnode without having to use specific export symbol
+and additional handling of PCS in phylink.
 
-Signed-off-by: Zxyan Zhu <zxyan0222@gmail.com>
+At times there were 2 different implementation (this and the one
+from Sean) but Sean agreed that this can be picked and used in favor
+of his implementation as long as his case with race condition is
+correctly handled.
+
 ---
- Documentation/driver-api/ptp.rst            |  21 +++
- tools/testing/selftests/ptp/Makefile        |   2 +-
- tools/testing/selftests/ptp/phc_mmap_test.c | 148 ++++++++++++++++++++
- 3 files changed, 170 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/ptp/phc_mmap_test.c
+First the PCS fwnode:
 
-diff --git a/Documentation/driver-api/ptp.rst b/Documentation/driver-api/ptp.rst
-index 5e033c3b11b3..96ac51f7e1cc 100644
---- a/Documentation/driver-api/ptp.rst
-+++ b/Documentation/driver-api/ptp.rst
-@@ -26,6 +26,27 @@ PTP hardware clock infrastructure for Linux
-     - Low Pass Filter (LPF) access from user space
-     - Synchronization of the Linux system time via the PPS subsystem
- 
-+PTP clock shared-memory mmap
-+============================
-+
-+   When a PTP clock driver sets the ``has_mmap`` flag in its
-+   ``ptp_clock_info`` and implements a cross-timestamp callback
-+   (``getcrosststamp``), the PTP core additionally exposes a read-only
-+   miscdevice (``/dev/ptp_mmapN``) for that clock.  Its single page is
-+   laid out as ``struct phc_mmap_abi`` (see
-+   ``include/uapi/linux/phc_mmap.h``) and is refreshed periodically
-+   by the kernel.
-+
-+   Userspace maps the page with ``mmap()`` and reads the PHC time
-+   without a system call, interpolating the last refreshed
-+   ``counter_value``/``time_sec`` pair up to "now" via the system
-+   clocksource counter (``cntvct_el0`` on arm64, the TSC on x86_64).
-+
-+   This is intended for applications that need a low-latency,
-+   zero-syscall PHC timestamp; the trade-off is a small interpolation
-+   error, bounded by the refresh period and the drift between the CPU
-+   counter and the PHC.
-+
- PTP hardware clock kernel API
- =============================
- 
-diff --git a/tools/testing/selftests/ptp/Makefile b/tools/testing/selftests/ptp/Makefile
-index 8f57f88ecadd..2c3764aa3fe7 100644
---- a/tools/testing/selftests/ptp/Makefile
-+++ b/tools/testing/selftests/ptp/Makefile
-@@ -1,6 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0
- CFLAGS += $(KHDR_INCLUDES)
--TEST_GEN_PROGS := testptp
-+TEST_GEN_PROGS := testptp phc_mmap_test
- LDLIBS += -lrt
- TEST_PROGS = phc.sh
- 
-diff --git a/tools/testing/selftests/ptp/phc_mmap_test.c b/tools/testing/selftests/ptp/phc_mmap_test.c
-new file mode 100644
-index 000000000000..963fae0dc897
---- /dev/null
-+++ b/tools/testing/selftests/ptp/phc_mmap_test.c
-@@ -0,0 +1,148 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * PHC shared-memory mmap test.
-+ *
-+ * Maps the phc_mmap_abi page exposed by a PTP hardware clock and reads the PHC
-+ * time without a system call, interpolating via the CPU counter.  Verifies the
-+ * read time is non-zero and monotonic non-decreasing.
-+ *
-+ * Usage: phc_mmap_test <device> [count]
-+ *   <device>  e.g. /dev/ptp_mmap0
-+ */
-+#include <errno.h>
-+#include <endian.h>
-+#include <fcntl.h>
-+#include <inttypes.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <unistd.h>
-+
-+#include <linux/phc_mmap.h>
-+
-+#define NSEC_PER_SEC 1000000000ULL
-+
-+/*
-+ * Read the system counter used for interpolation.  The counter to read is
-+ * determined by the architecture: cntvct_el0 on arm64, the TSC on x86_64.
-+ */
-+static inline uint64_t read_counter(void)
-+{
-+#ifdef __aarch64__
-+	uint64_t v;
-+
-+	asm volatile("mrs %0, cntvct_el0" : "=r"(v));
-+	return v;
-+#elif defined(__x86_64__)
-+	uint32_t lo, hi;
-+
-+	asm volatile("rdtsc" : "=a"(lo), "=d"(hi));
-+	return ((uint64_t)hi << 32) | lo;
-+#else
-+	return 0;
-+#endif
-+}
-+
-+/*
-+ * Read the PHC time (ns) from the shared phc_mmap_abi page, interpolating the
-+ * stale counter/time pair up to "now" using the system counter.
-+ */
-+static uint64_t read_phc_ns(struct phc_mmap_abi *abi)
-+{
-+	uint32_t seq0, seq1;
-+	uint64_t counter_value, time_sec, time_frac_sec;
-+	uint64_t period_frac, sec_hi, frac_lo, nsec;
-+	uint8_t period_shift;
-+	uint64_t delta, cur_counter;
-+	unsigned __int128 pfx;
-+
-+	do {
-+		seq0 = __atomic_load_n(&abi->seq_count, __ATOMIC_ACQUIRE) & ~1u;
-+		counter_value = le64toh(__atomic_load_n(&abi->counter_value,
-+						       __ATOMIC_RELAXED));
-+		time_sec = le64toh(__atomic_load_n(&abi->time_sec,
-+						   __ATOMIC_RELAXED));
-+		time_frac_sec = le64toh(__atomic_load_n(&abi->time_frac_sec,
-+							__ATOMIC_RELAXED));
-+		period_frac = le64toh(__atomic_load_n(&abi->counter_period_frac_sec,
-+						      __ATOMIC_RELAXED));
-+		period_shift = __atomic_load_n(&abi->counter_period_shift,
-+					       __ATOMIC_RELAXED);
-+		seq1 = __atomic_load_n(&abi->seq_count, __ATOMIC_ACQUIRE);
-+	} while (seq0 != seq1);
-+
-+	cur_counter = read_counter();
-+	delta = (cur_counter >= counter_value) ?
-+		cur_counter - counter_value : 0;
-+
-+	/*
-+	 * Interpolate: seconds since the snapshot = delta * period_frac >> shift,
-+	 * held as a 128-bit fixed point (high 64 bits = seconds, low 64 bits =
-+	 * fraction of a second in units of 1/2^64).
-+	 */
-+	pfx = (unsigned __int128)delta * period_frac;
-+	pfx >>= period_shift;
-+	pfx += time_frac_sec;
-+	sec_hi = pfx >> 64;
-+	frac_lo = (uint64_t)pfx;
-+	nsec = (uint64_t)(((unsigned __int128)frac_lo * NSEC_PER_SEC) >> 64);
-+
-+	return (time_sec + sec_hi) * NSEC_PER_SEC + nsec;
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	struct phc_mmap_abi *abi;
-+	const char *dev;
-+	long count = 1000;
-+	long i;
-+	uint64_t prev, cur;
-+	int fd;
-+	int violations = 0, zero_reads = 0;
-+
-+	if (argc < 2) {
-+		fprintf(stderr, "Usage: %s <device> [count]\n", argv[0]);
-+		return 1;
-+	}
-+	dev = argv[1];
-+	if (argc >= 3)
-+		count = strtol(argv[2], NULL, 10);
-+	if (count <= 0)
-+		count = 1000;
-+
-+	fd = open(dev, O_RDONLY);
-+	if (fd < 0) {
-+		perror("open");
-+		return 1;
-+	}
-+
-+	abi = mmap(NULL, getpagesize(), PROT_READ, MAP_SHARED, fd, 0);
-+	if (abi == MAP_FAILED) {
-+		perror("mmap");
-+		close(fd);
-+		return 1;
-+	}
-+
-+	prev = read_phc_ns(abi);
-+	for (i = 0; i < count; i++) {
-+		cur = read_phc_ns(abi);
-+		if (cur == 0)
-+			zero_reads++;
-+		if (cur < prev)
-+			violations++;
-+		prev = cur;
-+	}
-+
-+	printf("device    : %s\n", dev);
-+	printf("samples   : %ld\n", count);
-+	printf("last      : %" PRIu64 " ns\n", prev);
-+	printf("zero reads: %d\n", zero_reads);
-+	printf("violations: %d\n", violations);
-+
-+	munmap(abi, getpagesize());
-+	close(fd);
-+
-+	return (zero_reads || violations) ? 1 : 0;
-+}
+The concept is to implement a producer-consumer API similar to other
+subsystem like clock or PHY.
+
+That seems to be the best solution to the problem as PCS driver needs
+to be detached from phylink and implement a simple way to provide a
+PCS while maintaining support for probe defer or driver removal.
+
+To keep the implementation simple, the PCS driver devs needs some
+collaboration to correctly implement this. This is O.K. as helper
+to correctly implement this are provided hence it's really a matter
+of following a pattern to correct follow removal of a PCS driver.
+
+A PCS provider have to implement and call fwnode_pcs_add_provider() in
+probe function and define an xlate function to define how the PCS
+should be provided based on the requested interface and phandle spec
+defined in fwnode (based on the #pcs-cells)
+
+fwnode_pcs_get() is provided to provide a specific PCS declared in
+fwnode at index.
+
+A simple xlate function is provided for simple single PCS
+implementation, fwnode_pcs_simple_xlate.
+
+A PCS provider on driver removal must call fwnode_pcs_del_provider()
+to delete itself as a provider.
+
+---
+Second PCS handling in phylink:
+
+We have the PCS problem for the only reason that in initial
+implementation, we permitted way too much flexibility to MAC driver
+and things started to deviate. At times we couldn't think SoC
+would start to put PCS outside the MAC hence it was OK to assume
+they would live in the same driver. With the introduction of
+10g in more consumer devices, we are observing a rapid growth
+of this pattern with multiple PCS external to MAC.
+
+To put a stop on this, the only solution is to give back to phylink
+control on PCS handling and enforce more robust supported interface
+definition from both MAC and PCS side.
+
+This series introduce handling of PCS in phylink and try to deprecate
+.mac_select_pcs.
+
+Phylink now might contain a linked list of available PCS and
+those will be used for PCS selection on phylink_major_config.
+
+MAC driver needs to define pcs_interfaces mask in phylink_config
+for every interface that needs a dedicated PCS.
+
+These PCS needs to be provided to phylink at phylink_create time
+by setting the .fill_available_pcs and .num_possible_pcs in phylink_config.
+Helpers to parse PCS from fwnode are provided
+fwnode_phylink_pcs_count() that will return the count of PCS entries
+described in the firmware node and fwnode_phylink_pcs_parse() that will
+fill a preallocated array of PCS pointer with the actual available PCS
+(ignoring the one that still needs to be probed).
+
+phylink_create() will fill the internal PCS list with the passed
+array of PCS. phylink_major_config and other user of .mac_select_pcs
+are adapted to make use of this new PCS list.
+
+The supported interface value is also moved internally to phylink
+struct. This is to handle late removal and addition of PCS.
+(the bonus effect to this is giving phylink a clear idea of what
+is actually supported by the MAC and his constraint with PCS)
+
+Phylink starts with the MAC interface modes that do not require a
+dedicated PCS. It then adds the modes listed in pcs_interfaces that
+are supported by an attached PCS.
+
+PCS removal is supported by forcing a mac_config, refresh the
+supported interfaces and run a phy_resolve().
+
+PCS late addition is supported by introducing a global notifier
+for PCS provider. If a phylink have the pcs_interfaces mask not
+zero, it's registered to this notifier.
+
+PCS provider will emit a global PCS add event to signal any
+interface that a new PCS might be available.
+
+The function will then check if the PCS is related to the MAC
+fwnode and add it accordingly.
+
+A user for this new implementation is provided as an Airoha PCS
+driver. This was also tested downstream with the IPQ95xx QCOM SoC
+and with the help of Daniel also on the various Mediatek MT7988
+SoC with both SFP cage implementation and DSA attached.
+
+Lots of tests were done with driver unbind/bind and with interface
+up/down also by adding print to make sure major_config_fail gets
+correctly triggered and reset once the PCS comes back.
+
+The dedicated commits have longer description on the implementation
+so it's suggested to also check there for additional info.
+
+It's worth to mention that OpenWrt is currently using this on
+Mediatek SoC and QCOM ipq807x/ipq60xx/ipq50xx and Airoha are
+already ported in staging tree for testing.
+
+Also realtek is using this and proved to correctly work.
+
+---
+Due to the introduction of Sashiko and the introduction of
+the notifier, a major reorg of the different scenario and capabilities
+parsing was needed. This is to make the bot happy (in theory, but
+it never is) and try to improve the state of the code by
+moving the capabilitis parsing to a centralized place trying to
+address all the scenario in one place.
+
+---
+
+Changes v25:
+- Better handle RCU sync for no PCS implementation
+- Improve error message validation on create
+- Add details for fill_available_pcs
+- Return error for fwnode_phylink_pcs_count
+- Better handle AUTONEG tracking and disable advertise
+- Better handle SFP on PCS remove/add
+- Protect access to pcs_state
+- Improve example for fwnode_phylink_pcs_count
+Changes v24:
+- Rebase onto net-next
+- Share PCS selection between validation, in-band capability queries
+  and major configuration. Exclude modes that require a PCS from the
+  supported interface mask until a matching PCS is attached, while
+  allowing in-band ports to be created before their PCS is available.
+- Use the common capability update path during creation and refresh.
+  Preserve existing Base-T reporting for fixed links where possible,
+  and fall back to other validated modes with the exact speed and duplex.
+  Clear stale capabilities when validation fails.
+- Refresh SFP cage capabilities on PCS list changes. Publish optical
+  module capabilities only after successful configuration, preserve
+  alternate usable interfaces when the active one disappears, and
+  defer insertion only while a required PCS may still become available.
+- Preserve explicit ethtool requests to re-enable advertisements for
+  temporarily unavailable modes. Apply interface changes and retry
+  failed configurations through resolve, and use the PHY's current
+  interface during forced reconfiguration even while its link is down.
+- Make the PCS provider header self-contained and clarify the consumer
+  setup, PCS ownership and teardown rules in the documentation.
+- On AN7581, run SerDes bring-up only when the interface changes and
+  cache the new interface after successful bring-up. Force writes to
+  clear pending USXGMII interrupt status, report link down for unknown
+  10GBASE-R speed encodings, and correct the TXPLL SSC delta fields
+  and the two-lane JCPLL LDO field mask.
+v23: https://lore.kernel.org/r/20261129230558.612526-1-ansuelsmth@gmail.com/
+
+Changes v23:
+- Rebase onto net-next at 8b5aba6d328e.
+- Wait for RCU readers on teardown even if the active PCS
+  was already cleared. Share PCS attachment and teardown helpers and
+  serialize ownership changes across phylink instances.
+- Validate pcs_interfaces, num_possible_pcs and fill_available_pcs
+  together in phylink_create(). Limit PCS additions to the supported
+  interface mask to modes selected by pcs_interfaces.
+- Track provider ownership on first lookup, require stable PCS instances
+  from the xlate callback, use unsigned reference indexes and document
+  lookup errors, RTNL requirements and provider resource lifetime.
+- Drop the saved phylink firmware node and fwnode_pcs_get_from_provider().
+  Rescan with fill_available_pcs() on provider add and remove. Serialize
+  list updates with initialization and teardown, and detach departing
+  PCS synchronously even when a rescan fails.
+- Move PCS list and interface helpers into the initial PCS patch. Put
+  in-band capability queries and initial major configuration under the
+  state mutex, and validate an attached PHY with its mutex taken first.
+- Add deferred SFP insertion and retry optical module insertion when a
+  PCS becomes available.
+- Retain raw SFP capabilities and EEPROM limits during recalculation.
+  Clear cached capabilities after failed insertion, invalidate stale
+  modes after PCS removal and check a replacement PCS's in-band
+  autonegotiation mode. Reconfigure when the SFP signal returns after
+  losing the PCS while the signal was down.
+- Track user pause restrictions on links without a PHY. With a PHY,
+  revalidate phylib's current advertisement, retain pause changes across
+  PHY speed down and speed up, and complete EEE clock setup before
+  publishing PHY-derived state.
+- Update the PCS documentation for rescans, deferred insertion and
+  advertisement ownership. Update commit descriptions, local variable
+  ordering and networking comment formatting.
+v22: https://lore.kernel.org/r/20261117123956.11981-1-ansuelsmth@gmail.com/
+
+Changes v22:
+- Rebase on top of net-next (no idea why patchwork reported failed to apply...)
+Changes v21:
+- Add fixes tag for the RCU patch
+- Preserve user-disabled ethtool advertising during capability
+  updates and SFP interface selection.
+- Add additional kconfig select for Airoha PCS and Airoha Ethernet
+- Fix wrong rcu_assign_pointer NULL in RCU patch
+- Use "pcs-handle-names" as already defined (instead of "pcs-names")
+- Skip phylink_pcs_disable if already disabled
+- Skip phylink_major_config if phylink disabled
+- Better handle capabilites from phylink_parse_mode and phylink_parse_fixedlink
+- Set link_failed on late attach so that resolve is triggered 2 times
+- Improve description of fwnode_pcs_get_from_provider()
+- Improve capabilities tracking for PHY and SFP scenario
+- Add variant for __phy_get_rate_matching
+Changes v20:
+- Fix double declaration error in Documentation
+- Drop mutex from patch 8 for validate_mac_and_pcs
+- Correctly use non lock version in __phylink_validate
+Changes v19:
+- Rebase on top of net-next
+- RCU protect phylink from pcs struct
+- Fix dead-lock on phylink_validate
+- Handle possible PCS provider returning NULL (protective coding)
+- Improve capabilities handling refresh
+Changes v18:
+- Improve handling on late PCS addition
+- Fix wrong comment on airoha PCS driver
+- Rebase on top of net-next
+Changes v17:
+- Rebase on top of net-next
+- Add Review tag for DT patch
+- Recalculate capabilities on late removal/attach
+Changes v16:
+- Rebase on top of net-next
+- Add Tested-by tag
+- Add ACK for airoha ethernet patch + nit fix
+Changes v15:
+- Rebase on top of net-next
+- Fix Coccicheck  warning
+Changes v14:
+- Fix deadlock when fill_available_pcs fails
+- Move notifier and fill down after resolve disable bit is set
+- Fix kconfig description
+Changes v13:
+- Fix regression in fwnode_pcs_get_from_pcsspec from v12
+- Fix reverse lock for phy_lock and state_mutex
+- Better handle lock in phylink_validate_mac_and_pcs and inband
+- Fix wrong pointer to fwnode_pcs_add_provider notifier
+- Fix compilation error for new C type in pcs_provider_notify
+Changes v12:
+- Fix kdoc for function
+- Rework PCS provider add and delete to be provider driven (instead of
+  relaying on scan of fwnode every time) (this also handle
+  multi PCS scenario)
+- Even further rework state mutex locking for concurrent pcs list
+- Restore MAC supported_interfaces validation in phylink_create()
+  wrongly dropped.
+- Use get/put for fwnode reference
+- Fix possible unment depndency for FWNODE_PCS
+- Fix almost impossible problem for PCS calibration
+- Hold rtnl with PCS deletion
+Changes v11:
+- Rework PCS release to notifier way (fix race as pointed out by bot)
+- Add Ack from Lorenzo for Airoha Ethernet driver
+- Introduce devm variant for pcs_provider_add
+- Better support firmware node reference for PCS late attach
+- Better protect list iteration with state mutex
+- Minor fixup to airoha pcs driver (flow control fixup)
+- Rebase on top of net-next
+Changes v10:
+- Minor code cleanup and fixes as suggested by bot
+- Drop devlink patch
+- Add reviewed by tag
+- Configure old_link_state on PCS release
+- Unlink PCS on error in phylink_create()
+- Use list_add_tail
+- Fix typo in Airoha PCS driver
+- Update phylink migration guide
+- Better handle late PCS attach (idempotent function and
+  add unser state_mutex)
+- Use dedicated lock in Airoha ethernet driver
+Changes v9:
+- Rebase on top of net-next/main
+- Drop early verification of supported_interface
+  (it can also be provided by get_capabilites MAC OP)
+Changes v8:
+- Back to RFC (net-next closed)
+- Address additional bug reported by Sashiko bot
+  - Better handle priv interface for Airoha PCS driver
+  - Better handle locking for modifying the PCS list in
+    phylink code
+  - Improve fwnode_phylink_pcs_parse() parsing on -ENOENT
+  - Better handle error condition in phylink_create()
+  - Turn down the link when current PCS is released
+- Fix compilation warning caused by copy paste error
+Changes v7:
+- Address all the bug from the Sashiko bot
+- Rename .num_available_pcs to .num_possible_pcs
+- Link PCS in phylink_create()
+- Correctly unregister the notifier on phylink_destroy()
+- Introduce fwnode_phylink_pcs_count()
+- Better handle locking in phylink for PCS handling
+- Better handle unavailable PCS at phylink_create() time
+- Improve Documentation file
+- Other minor fixes to address suggestion from bot
+- Rebase on top of net-next
+Changes v6:
+- Rebase on top of net-next
+- Add Documentation files
+- Add fw_devlink patch
+- Fix some comments typo
+- Rework the airoha_eth.c implementation with new multi serdes code
+- Extend PCS code with PCIe and USB support
+- Align schema to new property
+Changes v5:
+- Rebase on top of net-next
+- Use the new force_major_config
+- Reword some comments and commit description
+- Return -ENODEV instead of -EPROBE_DEFER to perevent race condition
+- Drop phy_interface_copy patch (Russell pushed an equivalent version)
+Changes v4:
+- Move patch 0002 phy_interface_copy to 0002 (fix bisectability
+  problem)
+- Address review from Lorenzo for Airoha ethernet driver
+- Fix kdoc error with missing Return (actually missing : before Return)
+- Fix UNMET dependency reported error for CONFIG_FWNODE_PCS
+- Revert to pcs.c instead of core.c (due to name conflict with other kmod)
+- Fix clang compilation error for Airoha PCS driver
+- Add missing inline function to pcs.h function
+Changes v3:
+- Out of RFC
+- Fix various spelling mistake
+- Drop circular dependency patch
+- Complete Airoha Ethernet phylink integration
+- Introduce .pcs_link_down PCS OP
+Changes v2:
+- Switch to fwnode
+- Implement PCS provider notifier
+- Better split changes
+- Move supported_interfaces to phylink
+- Add circular dependency patch
+- Rework handling with indirect addition/removal and
+  trigger of phylink_resolve()
+
+Christian Marangi (15):
+  net: phylink: make PCS phylink instance access RCU protected
+  net: phylink: keep and use MAC supported_interfaces in phylink struct
+  net: phylink: introduce internal phylink PCS handling
+  net: pcs: implement Firmware node support for PCS driver
+  net: phylink: make phylink_validate state locked
+  net: phylink: add capabilities helpers and track modified advertising
+  net: sfp: support deferred module insertion
+  net: phylink: support PCS provider release
+  net: phylink: support late PCS provider attach
+  net: Document PCS subsystem
+  MAINTAINERS: add myself as PCS subsystem maintainer
+  net: phylink: add .pcs_link_down PCS OP
+  dt-bindings: net: pcs: Document support for Airoha Ethernet PCS
+  net: pcs: airoha: add PCS driver for Airoha AN7581 SoC
+  net: airoha: add phylink support
+
+ .../bindings/net/pcs/airoha,pcs.yaml          |  261 ++
+ Documentation/networking/index.rst            |    1 +
+ Documentation/networking/pcs.rst              |  265 +++
+ Documentation/networking/sfp-phylink.rst      |   44 +-
+ MAINTAINERS                                   |    9 +
+ drivers/net/ethernet/airoha/Kconfig           |    2 +
+ drivers/net/ethernet/airoha/airoha_eth.c      |  203 +-
+ drivers/net/ethernet/airoha/airoha_eth.h      |    5 +
+ drivers/net/ethernet/airoha/airoha_regs.h     |   12 +
+ drivers/net/pcs/Kconfig                       |    8 +
+ drivers/net/pcs/Makefile                      |    3 +
+ drivers/net/pcs/airoha/Kconfig                |   17 +
+ drivers/net/pcs/airoha/Makefile               |    7 +
+ drivers/net/pcs/airoha/pcs-airoha-common.c    | 1323 +++++++++++
+ drivers/net/pcs/airoha/pcs-airoha.h           | 1311 ++++++++++
+ drivers/net/pcs/airoha/pcs-an7581.c           | 2115 +++++++++++++++++
+ drivers/net/pcs/pcs.c                         |  317 +++
+ drivers/net/phy/phy-internal.h                |   22 +
+ drivers/net/phy/phy.c                         |   11 +-
+ drivers/net/phy/phy_device.c                  |    8 +-
+ drivers/net/phy/phylink.c                     | 2037 ++++++++++++----
+ drivers/net/phy/sfp-bus.c                     |   16 +
+ drivers/net/phy/sfp.c                         |   17 +
+ drivers/net/phy/sfp.h                         |    1 +
+ include/linux/pcs/pcs-provider.h              |   92 +
+ include/linux/pcs/pcs.h                       |  144 ++
+ include/linux/phylink.h                       |   37 +-
+ include/linux/sfp.h                           |   10 +-
+ 28 files changed, 7745 insertions(+), 553 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml
+ create mode 100644 Documentation/networking/pcs.rst
+ create mode 100644 drivers/net/pcs/airoha/Kconfig
+ create mode 100644 drivers/net/pcs/airoha/Makefile
+ create mode 100644 drivers/net/pcs/airoha/pcs-airoha-common.c
+ create mode 100644 drivers/net/pcs/airoha/pcs-airoha.h
+ create mode 100644 drivers/net/pcs/airoha/pcs-an7581.c
+ create mode 100644 drivers/net/pcs/pcs.c
+ create mode 100644 drivers/net/phy/phy-internal.h
+ create mode 100644 include/linux/pcs/pcs-provider.h
+ create mode 100644 include/linux/pcs/pcs.h
+
 -- 
-2.34.1
+2.55.0
 
 
