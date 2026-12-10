@@ -2,65 +2,145 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EFEF606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 03:28:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 137C7606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 03:33:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qRk7rBJI;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LD/UDtOY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ioQrn5To;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=SqcL4e9f
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=y7QWrsajpIxZ48kmaJjwtRoIal6PIGZ5LSm1dMpahw8=; b=qRk7rBJI5OWC4Xgp3unaSGWiAS
-	pIfVmzLQjhWsfv4anlvaW2pHvzK0q9WG6scmmq8DOo+6C5mIlLWM5SnP+cHhizANnJ4SJc8cCL4EG
-	XMjl74c6xu37h+GGZVKqH8MTo54foi+LO63z29kemPiVTn/yCtAaHQFX1V9Zs0+eLekZds9jx0ncv
-	QRzJ3xq9CNLZ4i/vItD/DvZexZla2VDEYCrktA0yHbLFr0qT2L4SEOIaL8pFYdlbZ7NaICN0DmgHR
-	gmvmy66Pl6LWQVWr/v48nREFQkSrcPJxR9qYSzyTnvyqB+aimUbt03q+H/gzBF1XUpVfzICKBYL63
-	i/gur5uA==;
+	bh=Xgs9Adj9J0m4iHW2SSY6MF0oyN9SITuwUBtg4fRn+4U=; b=ioQrn5TorbWW26L1PiunTAwArR
+	x7rSuQxKebn51O+d76ueTV0TvMKc12v4ODi+JLN14VemWv/kmibMpVc9qyE8kaijHHu4kdRJeKx6z
+	W5I+Bi1jcGtqkigPcfVHs4YyQ8CcwuxT7I+2r93Ns44XJu24b1NvIkDiSRWSIc+e0M1KPZZ//Trox
+	WI8jfta4ABBqrVKtE5M5JJoBbSIqDopeBRNo70bCA3pGSy1jnK0xdHo3VKfjfN3cYGa+63UsEpELB
+	H9F3TfPWoD1PCpK3We0h3HExfgS0uWEAGLttGo6T43oLPXom0LoEI+qt1G5Ycf5pXGGgSFoiMHVSq
+	mQWXUdNQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbUps-0000000DnE1-3te1;
-	Thu, 10 Dec 2026 03:28:48 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbUtz-0000000Do7j-2xe6;
+	Thu, 10 Dec 2026 03:33:03 +0000
+Received: from mail-swedencentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c202::7] helo=GVXPR05CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbUpp-0000000DnCK-25PW
+	id 1xbUtw-0000000Do7C-36W9
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 03:28:45 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B7EF060E8A;
-	Thu, 10 Dec 2026 03:28:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAC261F0092B;
-	Thu, 10 Dec 2026 03:28:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796873324;
-	bh=y7QWrsajpIxZ48kmaJjwtRoIal6PIGZ5LSm1dMpahw8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LD/UDtOY3BbPa8kVGd4Ffsi1xIhSrmuCRssxycIiqThFypcQOCZQ65WQ4HCegVO6P
-	 /fFiHDT3LnCkOueKrQYKlmRt9RW5ki1RvGXCKg5RPifPuU3r7tZ3yDp5hF0aEZq4DH
-	 6WartTUDKJ5HohtGBOn8CFPrskUdcmdBsMnqrU3B4FDfybe5UDhHIEAA2LgMZs8Lpl
-	 ZLckU1ik4rqst3m+G1KRv2kVQ3mm9cJ53huF6RMu54yjMmLsk15v2pQ2+rdoG/japW
-	 ZPIo1te4tHsKNh4cKd2wc6TzBKwp8b3xmRTIwTmgFY+lO1tT/BHcffGkNtBXPSm1Xg
-	 pCE0jaHB20L5g==
-Subject: Re: [PATCH net-next 9/9] net: sparx5: report the offload state of
- trapped routes
-From: netdev-bot+sashiko@kernel.org
-To: jensemil.schulzostergaard@microchip.com
-Cc: Steen.Hegelund@microchip.com, daniel.machon@microchip.com,
- UNGLinuxDriver@microchip.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org
-Date: Thu, 10 Dec 2026 03:28:43 +0000
-Message-ID: <179687332338.3148.8797293948157711918@kernel.org>
-In-Reply-To: <20261207-sparx5-l3-fib-tracking-v1-9-bb83dbbff918@microchip.com>
-References: <20261207-sparx5-l3-fib-tracking-v1-9-bb83dbbff918@microchip.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
+	Thu, 10 Dec 2026 03:33:01 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MjRWhNAu913flQqaAvCUNuX+hGea6RG+DFCOsjQcLjDvgKbYWs6KNkdBaeAY+lSuYdW9/FFDaXuwfjm/ovvTjEAcqHYazYLV1oAiQAuIRUQwLcD4W6YvKeInEybBEwILpMwYJhJKT2sMaszNFta9QYkoRaS5QKgY1Hk5tJXcC/7Sm+xWRBoZeLETguoii4SyfSQMkc8fqgyaal8gXuLoNfmhG0gyI3CC0iLLPkKwDXvotx3fQWuMCxIXFAltX/kdFGLDiCKvcZiDF/3B5rAbzJQzBr7v+XYFFOdMynPQNAf8olrHuSpMVTXNbcIjbhTOcGMQcnfeTTRvffRs/ybIuw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Xgs9Adj9J0m4iHW2SSY6MF0oyN9SITuwUBtg4fRn+4U=;
+ b=bsZ3cu7vNMpMLSqurnmawO5pmZXq7OzKm40nIsm1D+G5ka8zcW9zj6lHE5f25szi12XZ5WAjRK4vfDB5RpbNcYMMYYQeIh/PBhaba7lE4MszRzoNuZFyi3CLnGeLUHFJj0LMoj8TVqh4++iYtAH4nbclaCZ8CfNxYes7/XqwRNmG7vPMjceTEjoQIsn7SgeZ1rkolJmOkt84Y2/ceJHGYjxPna/eph/docT0ezdowbwWyHQayWr5CJHsHDkJPkGz6svW28Y6dom8E5A+1jG0bTG7flRKqv7Fi9ww5EzYmvRfFNWI+MK5SvzdR7rAcrQZZpljSbYjI8YHkcBywPyCRA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Xgs9Adj9J0m4iHW2SSY6MF0oyN9SITuwUBtg4fRn+4U=;
+ b=SqcL4e9fGQSOx0d/3+FeMKjIKa9ALPy/cl+20B5OGBMLAMXrbZh3fJdDADBUbQ9QL2xxURP/BqYLWL9zPm8lgnSXxFf2NJj25wMXF0+foxBtxmDNjVrnqQLcL9QR271UmeCFnJ7GZPfBWjrxzMFOxdjK2TSbfBPLD2egHRDM3gAH8PqC1nVeGmwOYYGFR0Ou4GsZHngPdVwQSNFemOw7aJCSS65lQyEq6QbYLm1RkTLoIu/CUGzuYafI3x6GP9GCfzOmLqbMSts9/ZfSxDlMJHK8NnWDzakSXeEXA2S1UXco9JgAaDLPPInnmJAQ+ehxZsp2+Xff9z82FinicImQIA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by DU4PR04MB10981.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
+ 2026 03:32:54 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 03:32:54 +0000
+From: Frank.Li@oss.nxp.com
+To: Oleksij Rempel <o.rempel@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	linux-i2c@vger.kernel.org (open list:FREESCALE IMX I2C DRIVER),
+	imx@lists.linux.dev (open list:ARM/FREESCALE IMX / MXC / LAYERSCAPE ARM ARCHIT...),
+	linux-arm-kernel@lists.infradead.org (moderated list:ARM/FREESCALE IMX / MXC / LAYERSCAPE ARM ARCHIT...),
+	linux-renesas-soc@vger.kernel.org (open list:RENESAS R-CAR I2C DRIVERS),
+	linux-media@vger.kernel.org (open list:DMA BUFFER SHARING FRAMEWORK:Keyword:\bdma_(?:buf|fence|resv)\b),
+	dri-devel@lists.freedesktop.org (open list:DMA BUFFER SHARING FRAMEWORK:Keyword:\bdma_(?:buf|fence|resv)\b),
+	linaro-mm-sig@lists.linaro.org (moderated list:DMA BUFFER SHARING FRAMEWORK:Keyword:\bdma_(?:buf|fence|resv)\b)
+Cc: imx@lists.linux.dev
+Subject: [PATCH v2 1/1] i2c: use dmaengine_get_dma_device() instead of chan->device->dev
+Date: Wed,  9 Dec 2026 22:32:34 -0500
+Message-ID: <20261210033236.569603-1-Frank.Li@oss.nxp.com>
+X-Mailer: git-send-email 2.43.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: PH7P220CA0148.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:510:327::16) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DU4PR04MB10981:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 73e4265f-bff6-46d4-8dac-6f34ba4f94b3
+request-id: 26cb74f6-8064-468a-c073-08df566e4693
+X-MS-Office365-Filtering-Correlation-Id: 26cb74f6-8064-468a-c073-08df566e4693
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|7416014|18002099003|921020|10067099003|261022105027099003|261021123027099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261009223027099003|261009221227099003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: JnDFp/rHCopmQ+mLZR8v6KNzDjHq8rpmnh531M0fAoDKn9Q85H5E2/plwvKMSWW0OEvGzakooJhmMZer0+trgzsq7KCAKyuD9/88tDu4uEy80NGS3wgA+R00+yUHBDh69Mhr8E9wWl3Ice6b/u2Z1/qdJDpmFsk+t2Q7zzxDCHY6pl5ebgNDY8i8ouF7ohDTFe6GIxPJntxRipgh0uRmSuNs3pLoLQ8ESJio6ivjUy1C+AJ6JPaWp68uFuhTPfwLdLijB4Xl5vjRU+azLPP/KmLv8eoI8Juc6n8AVFneGIHT3q2Be4FUvKcxsq329owZ9p0ozgdqcY87Z3pvu+CKefG6g/2Iq2oscfMs3/79MxEmVbF7K3r/kaMYAtZpyijp63r/bE1u68vV7nS386pDF3dHxpDf6vancYYaOuOybKnxdKV5AlvypV+aCrqtZByzjpLLuOVucCNZkBanxNED2EVtHXSk06P8BZFIlvvyHrwIdbhABWtmPKYY5dIT+V4QfFSnKZ3KL+mqFNibhDGQU9q898LNUFP4xGMCqIMi7FzR5l1TT67XeU4C6ta4JXbiM7on1Hxdrk05JGcKFG9gns2Laa8EScP6a0PzGzcDIE/I8gSDRvCZ2pxDKK5hqZtdNdSgJiCvotm16kDD3O6vJPMNqbwGA3uQSeR3AEcyDZCb2wadVapnAuyLnC91Yl/7UVS2ggHLf20ipnXP2QJQCw==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(7416014)(18002099003)(921020)(10067099003)(261022105027099003)(261021123027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261009223027099003)(261009221227099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?lByVQOmcBeEgh0PLBFlN1UYdpeICiMgmaoC/vVYxawu6x6ICjNF3ML3O87ay?=
+ =?us-ascii?Q?TB9QzmRFX47JviC2TT9UGOyYWgaR0MDtLlmkY7gfwXZYDxklrOXA/hZ8PTdt?=
+ =?us-ascii?Q?ALr0yWCIDkCOl9AOTa324XhkFcI3+wFm20eCVORBwWMKq8hdjVgyETTRDdqy?=
+ =?us-ascii?Q?uMkEFVZR9XQdexAST6/u++6Qdpcsi0jD/qJA0+YiSJNE74uCASAyWRwHS1m0?=
+ =?us-ascii?Q?Ta56CAjI3ysdcYSty7YlPUuAEGu3Z8rdkMOFxe03KYAbpIRoX47A6+j9L0qU?=
+ =?us-ascii?Q?BgkRs3wcP/DCJTXqhxZUljxa61jn4xGJ2hZ5BPry5Bszy7qyKJn3GTP+F/Z2?=
+ =?us-ascii?Q?FotWevpnSsNq4k2d4jue2EawBLZCDntkr6Wwg4m+UPgOrRiN05CfjDsPxmIb?=
+ =?us-ascii?Q?XiynEiVMWXMe8LSVK96XJUjlH7D3St856FR7wmFwKlEQh8C8G3UK2UYz3VKf?=
+ =?us-ascii?Q?7gMI+aGaWAhFusErX0j3GR7CT8aivCuA4J7Y3hVBhBk8aa7HNqqDCYnpOLwJ?=
+ =?us-ascii?Q?gJisDIsLgVCYnvT3KDyHwjdk7mlEpVQNA6CKvOpoJNPvqNtVvmrF07szBUGn?=
+ =?us-ascii?Q?q6Pu7GPpeuN66con1mLm92DH4MeG0yvLDc7LCEzQvt9Jrna9RSleB3O8qD/j?=
+ =?us-ascii?Q?WXaaFxH/IrZvAhXxh4b0heB36p0wAW0Gdk5X4h3Gp/4FHrs+2D88lS3MfA2B?=
+ =?us-ascii?Q?XgJGI1Iw9N39sM6cW17EVLYKUxpPzYUXMgekgbdq9Tur0HlK0G683gMRcXKj?=
+ =?us-ascii?Q?PinAMYnZPaSW7WQBDnQK2+lAku5sFx99arpiQX1B48o7EZNFza4iiNj3lONd?=
+ =?us-ascii?Q?mFg1VJS1SZDAGLUvgVVftO3Dc/ynO/DrlVVNm9pKwxYjAok7cGQUxLCncMUO?=
+ =?us-ascii?Q?X2/UKEwnjN9RrodVpNXcT9v4fpv1xVVGNsvTM4+9WkQ2zwsFoMIoerMdIBxN?=
+ =?us-ascii?Q?TOPpFv15wU8cUs3Xpe4AMuSw1eMPL0bjB9UFgi5L1dwYpoYNdH4/Qw+PpEzG?=
+ =?us-ascii?Q?xfTmpgNmWRCtcNm5sgUIoP7hNTYsBUT8GD5zmJ7+krTBmC0KYYKJQIQwauZp?=
+ =?us-ascii?Q?RF0vYoLYAoLpcAM3vl7mkN3xuMVyqskwceV7YiqPwXLP9nLMNnzfmx+gjDCr?=
+ =?us-ascii?Q?+TtQ5/KdXKguXbFENDxu+B3cpwcYq2lEc/rx9zaFDSa8LcWK/Kzk2fvSOuUZ?=
+ =?us-ascii?Q?iuGPaXChrznlP8tV6bbW3Io0GGLjHueYm5wbUqownIP3D1ARcxdIWRhsBAqM?=
+ =?us-ascii?Q?YGZnlJlbiUV3Fw6SGUeCJayhF+GDAD+yqHOzFgrLrYJv0sBFxv9Wo+jAH5s8?=
+ =?us-ascii?Q?EBM+owzoP7PADIduPcjHhoqeLZhG7X8t9j2hF514A+LsSsr4tpf6UEGOLktg?=
+ =?us-ascii?Q?yqw8jb42PTbrH9NW+xnvUoIw9nYwfpvOX3JLFpaFQd0qVKJbKfBecOjFPkK3?=
+ =?us-ascii?Q?JWrv6C2JwW2NkecQiBu9fuiCY25E5a5yV3WbiML8F1oqeE4iXcXjKCX4+C5I?=
+ =?us-ascii?Q?fb4GQyHERmyL0w19wWMm6HD8pYzzD3EsdfLIohrouxtQGmH5+tOvqMglOtk6?=
+ =?us-ascii?Q?/AvyLb+3RRu6gUSsOHamUKTm3+iqBv1ZbowuylDjl02uJQ5uZk4OHnffSupF?=
+ =?us-ascii?Q?yo+L9JxihDyVWsvpYqdoDxDF8pxWivU3/kcBjPhF6PIEydz0Lp8W8ZRTagwW?=
+ =?us-ascii?Q?dhAu2H1cVUDPgmuNksTJPpJXnxYJzN47l6hBGQpz+ii2tk+1LE5fwOLNyT84?=
+ =?us-ascii?Q?aahDSXlnQ96yrGXkZIwiKDQ6PeXn73NyVqxwPkFBiRaUfnnsdevQ?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 26cb74f6-8064-468a-c073-08df566e4693
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 03:32:54.1557
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: r2L+Z0/F5bAXFfZKMkUk53ryJg0Vyon+oT7tm+PA1sgkjohTZUNfzmf4l+08bJfLhDoj/8Yrx8qu1NdZkwyKp9aSfvQCqxDp+N9tmZDI/W9DfrQ6PtMrl876R6jbAY/N
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR04MB10981
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_193300_799551_C0AB38A7 
+X-CRM114-Status: GOOD (  12.43  )
+X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,140 +151,128 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+From: Frank Li <Frank.Li@nxp.com>
 
-Low priority / nit picks for your consideration:
+Replace direct dma_chan::device::dev access with the proper
+dmaengine_get_dma_device() for consumer API.
 
-- [Low] The patch marks kernel routes offload_failed in several places
-  where the driver keeps no fib_entry and no reference to the route…
+chan->device->dev is not always the device used for DMA mapping.  Some DMA
+engines support per-channel IOMMU mappings, so different channels may use
+different DMA devices.  dmaengine_get_dma_device() returns the correct
+device for each channel.
 
---
+This also prepares for making the DMA engine provider data structures
+private.  DMA consumers should not access DMA engine internals directly.
 
-net: sparx5: report the offload state of trapped routes
+Signed-off-by: Frank Li <Frank.Li@nxp.com>
+---
+change in v2
+- update i2c-imx
+- use dma_dev var for i2c-rcar.c (Wolfram) and i2c-sh_mobile.c
+---
+ drivers/i2c/busses/i2c-imx.c       | 6 +++---
+ drivers/i2c/busses/i2c-rcar.c      | 8 +++++---
+ drivers/i2c/busses/i2c-sh_mobile.c | 8 +++++---
+ 3 files changed, 13 insertions(+), 9 deletions(-)
 
-This commit sets the trap and offload_failed flags on kernel FIB routes
-from the driver state of each tracked FIB entry. Routes the driver
-failed to hold, and IPv6 source-specific routes it ignores, are reported
-offload_failed. The flags are cleared before the driver drops its
-reference to a route.
-
-> diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c b/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
-> index 0e789d85b8022..906c4711fb5b4 100644
-> --- a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
-> +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
-
-[ ... ]
-
-> @@ -649,6 +724,11 @@ static void sparx5_rr_fib_entry_destroy(struct sparx5 *sparx5,
->  	if (fib_entry->hw_route.vrule_id_valid)
->  		sparx5_rr_lpm_rule_del(sparx5, fib_entry->hw_route.vrule_id,
->  				       "route");
-> +	/* Clear the flags before dropping the references, the route may
-> +	 * outlive the offload.
-> +	 */
-> +	sparx5_rr_fib_info_offload_mark(&fib_entry->fi, false, false,
-> +					fib_entry->offload_fail);
->  	sparx5_rr_fib_info_put(&fib_entry->fi);
->  	kfree(fib_entry);
->  }
-
-[ ... ]
-
-> @@ -1006,29 +1087,37 @@ static int sparx5_rr_fib_replace(struct sparx5 *sparx5,
-
-[ ... ]
-
->  	/* Holds refs to kernel fib_info */
->  	fib_entry = sparx5_rr_fib_entry_create(sparx5, &key, fi);
-> -	if (IS_ERR(fib_entry))
-> +	if (IS_ERR(fib_entry)) {
-> +		sparx5_rr_fib_info_offload_mark(fi, false, false, true);
->  		return PTR_ERR(fib_entry);
-> +	}
->  
->  	/* The kernel routes whatever the hardware does not hold. */
->  	err = sparx5_rr_fib_entry_hw_apply(sparx5, fib_entry);
-> +	fib_entry->offload_fail = !!err;
->  	if (err)
->  		sparx5_rr_fib_entry_destroy(sparx5, fib_entry);
-> +	else
-> +		sparx5_rr_fib_entry_offload_mark(fib_entry);
-
-[ ... ]
-
-> @@ -1073,20 +1162,36 @@ static int sparx5_rr_fib6_append(struct sparx5 *sparx5,
-
-[ ... ]
-
->  	fib_entry = sparx5_rr_fib_entry_lookup(sparx5, &key);
-> -	if (!fib_entry)
-> +	if (!fib_entry) {
-> +		if (sparx5_rr_fib_info_should_track(fi))
-> +			sparx5_rr_fib_info_offload_mark(fi, false, false, true);
->  		return 0;
-> +	}
-
-[ ... ]
-
-> @@ -1681,8 +1786,11 @@ static void sparx5_rr_fib_flush(struct sparx5 *sparx5)
->  	struct sparx5_rr_fib_entry *fib_entry, *tmp;
->  
->  	list_for_each_entry_safe(fib_entry, tmp, &sparx5->router->fib_list,
-> -				 fib_node)
-> +				 fib_node) {
-> +		/* Nothing offloads the tracked routes now, clear the flags. */
-> +		fib_entry->offload_fail = false;
->  		sparx5_rr_fib_entry_destroy(sparx5, fib_entry);
-> +	}
->  }
-
-[Severity: Low]
-Can this reset ever take effect? sparx5_rr_fib_replace() and
-sparx5_rr_fib6_append() destroy an entry as soon as offload_fail is set
-to true. So every entry still on fib_list already has offload_fail ==
-false when sparx5_rr_fib_flush() runs.
-
-The routes that do carry offload_failed are ones the driver no longer
-tracks:
-
-  sparx5_rr_fib_replace()
-    sparx5_rr_fib_info_src_mark()          IPv6 source-specific route
-    sparx5_rr_fib_entry_create() fails     marked, nothing tracked
-    sparx5_rr_fib_entry_hw_apply() fails   destroy() leaves flag set
-
-  sparx5_rr_fib6_append()
-    sparx5_rr_fib_info_src_mark()          IPv6 source-specific route
-    no fib_entry for the prefix            marked, nothing tracked
-    sibling add fails                      marked, entry destroyed
-
-In each case the work function then drops its hold on the route with
-sparx5_rr_fib_info_put(), so the driver keeps no record of it.
-
-On teardown, sparx5_rr_router_deinit() unregisters the FIB notifier and
-then calls sparx5_rr_fib_flush(). That only walks router->fib_list.
-
-After unbind or rmmod, would those routes still show rt_offload_failed,
-and RTM_F_OFFLOAD_FAILED in netlink dumps, with no offload driver bound?
-For example, with the driver bound:
-
-  ip -6 route add 2001:db8::/64 from 2001:db8:1::/64 dev X
-
-Unbinding the device after this seems to leave that route marked
-offload_failed.
-
-mlxsw also leaves the flag set on routes it does not track, so this may
-be intended. If it is, should the comment and the offload_fail reset be
-removed from sparx5_rr_fib_flush(), since they have no effect?
-
+diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
+index ade233720275e..d1affaba046d6 100644
+--- a/drivers/i2c/busses/i2c-imx.c
++++ b/drivers/i2c/busses/i2c-imx.c
+@@ -469,8 +469,8 @@ static void i2c_imx_dma_callback(void *arg)
+ 	struct imx_i2c_struct *i2c_imx = (struct imx_i2c_struct *)arg;
+ 	struct imx_i2c_dma *dma = i2c_imx->dma;
+ 
+-	dma_unmap_single(dma->chan_using->device->dev, dma->dma_buf,
+-			dma->dma_len, dma->dma_data_dir);
++	dma_unmap_single(dmaengine_get_dma_device(dma->chan_using), dma->dma_buf,
++			 dma->dma_len, dma->dma_data_dir);
+ 	complete(&dma->cmd_complete);
+ }
+ 
+@@ -480,7 +480,7 @@ static int i2c_imx_dma_xfer(struct imx_i2c_struct *i2c_imx,
+ 	struct imx_i2c_dma *dma = i2c_imx->dma;
+ 	struct dma_async_tx_descriptor *txdesc;
+ 	struct device *dev = &i2c_imx->adapter.dev;
+-	struct device *chan_dev = dma->chan_using->device->dev;
++	struct device *chan_dev = dmaengine_get_dma_device(dma->chan_using);
+ 
+ 	dma->dma_buf = dma_map_single(chan_dev, msgs->buf,
+ 					dma->dma_len, dma->dma_data_dir);
+diff --git a/drivers/i2c/busses/i2c-rcar.c b/drivers/i2c/busses/i2c-rcar.c
+index 0f76d318329ff..4a655982885eb 100644
+--- a/drivers/i2c/busses/i2c-rcar.c
++++ b/drivers/i2c/busses/i2c-rcar.c
+@@ -455,7 +455,7 @@ static void rcar_i2c_cleanup_dma(struct rcar_i2c_priv *priv, bool terminate)
+ 	if (terminate)
+ 		dmaengine_terminate_sync(chan);
+ 
+-	dma_unmap_single(chan->device->dev, sg_dma_address(&priv->sg),
++	dma_unmap_single(dmaengine_get_dma_device(chan), sg_dma_address(&priv->sg),
+ 			 sg_dma_len(&priv->sg), priv->dma_direction);
+ 
+ 	/* Gen3+ can only do one RXDMA per transfer and we just completed it */
+@@ -486,6 +486,7 @@ static bool rcar_i2c_dma(struct rcar_i2c_priv *priv)
+ 	enum dma_data_direction dir = read ? DMA_FROM_DEVICE : DMA_TO_DEVICE;
+ 	struct dma_chan *chan = read ? priv->dma_rx : priv->dma_tx;
+ 	struct dma_async_tx_descriptor *txdesc;
++	struct device *dma_dev;
+ 	dma_addr_t dma_addr;
+ 	dma_cookie_t cookie;
+ 	unsigned char *buf;
+@@ -511,8 +512,9 @@ static bool rcar_i2c_dma(struct rcar_i2c_priv *priv)
+ 		len = priv->msg->len - 1;
+ 	}
+ 
+-	dma_addr = dma_map_single(chan->device->dev, buf, len, dir);
+-	if (dma_mapping_error(chan->device->dev, dma_addr)) {
++	dma_dev = dmaengine_get_dma_device(chan);
++	dma_addr = dma_map_single(dma_dev, buf, len, dir);
++	if (dma_mapping_error(dma_dev, dma_addr)) {
+ 		dev_dbg(dev, "dma map failed, using PIO\n");
+ 		return false;
+ 	}
+diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
+index 0d10742a8ec0c..5fa8b2525eb5b 100644
+--- a/drivers/i2c/busses/i2c-sh_mobile.c
++++ b/drivers/i2c/busses/i2c-sh_mobile.c
+@@ -452,7 +452,7 @@ static void sh_mobile_i2c_cleanup_dma(struct sh_mobile_i2c_data *pd, bool termin
+ 	if (terminate)
+ 		dmaengine_terminate_sync(chan);
+ 
+-	dma_unmap_single(chan->device->dev, sg_dma_address(&pd->sg),
++	dma_unmap_single(dmaengine_get_dma_device(chan), sg_dma_address(&pd->sg),
+ 			 pd->msg->len, pd->dma_direction);
+ 
+ 	pd->dma_direction = DMA_NONE;
+@@ -511,6 +511,7 @@ static void sh_mobile_i2c_xfer_dma(struct sh_mobile_i2c_data *pd)
+ 	enum dma_data_direction dir = read ? DMA_FROM_DEVICE : DMA_TO_DEVICE;
+ 	struct dma_chan *chan = read ? pd->dma_rx : pd->dma_tx;
+ 	struct dma_async_tx_descriptor *txdesc;
++	struct device *dma_dev;
+ 	dma_addr_t dma_addr;
+ 	dma_cookie_t cookie;
+ 
+@@ -526,8 +527,9 @@ static void sh_mobile_i2c_xfer_dma(struct sh_mobile_i2c_data *pd)
+ 	if (IS_ERR(chan))
+ 		return;
+ 
+-	dma_addr = dma_map_single(chan->device->dev, pd->dma_buf, pd->msg->len, dir);
+-	if (dma_mapping_error(chan->device->dev, dma_addr)) {
++	dma_dev = dmaengine_get_dma_device(chan);
++	dma_addr = dma_map_single(dma_dev, pd->dma_buf, pd->msg->len, dir);
++	if (dma_mapping_error(dma_dev, dma_addr)) {
+ 		dev_dbg(pd->dev, "dma map failed, using PIO\n");
+ 		return;
+ 	}
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-sparx5-l3-fib-tracking-v1-0-bb83dbbff918%40microchip.com
+2.43.0
+
 
