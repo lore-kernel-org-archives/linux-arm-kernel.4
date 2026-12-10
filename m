@@ -2,92 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52272606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 14:38:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 850B0606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 14:40:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YnEozTo5;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+nt07PR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FsXdCahP;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jX+W7HBG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1iD0dEQHu7fJTiRJ4QDquuZDvWNbTLmrMi/AabPhKMM=; b=YnEozTo5OUWO6dZMvNEnOXCZqg
-	U5VjPF9Rt0OQagHQLAYCtdd+Wg8YyX/Qk9k+Ou31k5iEDZzXFswNpr3tNZbe+SDM3TxPwV48TuQAE
-	owuCT2WiCUxypa+fENNjM+AoXFnIfnYNRKutKt3ChBtGXWHxh5hsz4u37L2ci3w0IXNqJ1jckYdAs
-	Wh/8EAm3XnuSywb/mazCPsVhVr8f4uMDfevD5X/La0jjOPTQD8dRM522tlgF8gJIbCvFU3HfUQamP
-	cm1o6TopDmO/UEKJ1bR1FlalykFzk2eH1enhoOkAMPr3Gbtq948zAvtFpCNLNyc4GrZsuU/T8aCDl
-	F5j3Gzyg==;
+	bh=MwFjiQIeq8Ve15loYXGurxOD/lphBmTVj35i0330RyY=; b=FsXdCahP9LKcyhX+xkriUVygKC
+	gYhiwmfDULq1GnUS+DvSK1CTsUrD6vZW7MKWtSeTQ/xrYZCgJzdlFjHzcruuWSLlGQU/+qoe2XjKC
+	y+s9MFitsJ0h262QY3Cw/DYaJCpFrcNhTWnolZWeAU/BluhU1PfmVNX7IMEKVAgnjKT5Bqf6qq38x
+	ZM9L9TdsD0Si2zZJm3IKumPXixW9GxZ/uIX19A7bVHoSQrzlVDVu29b5ydyrtFpgQaSxy4b36y8SZ
+	2QlF2s36vcp/AeKD0NgMET/CexcpIv6261bk1ZHg9y75US/1Nc1F6Vl6Xfjxu+X9j5U6XoqyMWAuT
+	HEkRpEmw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfID-0000000FYHv-0mVM;
-	Thu, 10 Dec 2026 14:38:45 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xbfKD-0000000FYXa-28FU;
+	Thu, 10 Dec 2026 14:40:49 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfIC-0000000FYHh-08su
+	id 1xbfKB-0000000FYX4-3xvN
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 14:38:44 +0000
+	Thu, 10 Dec 2026 14:40:48 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AC2C34070E;
-	Thu, 10 Dec 2026 14:38:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BA631F00A07;
-	Thu, 10 Dec 2026 14:38:43 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 10FDE62C04;
+	Thu, 10 Dec 2026 14:40:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C1F71F0092B;
+	Thu, 10 Dec 2026 14:40:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796913523;
-	bh=1iD0dEQHu7fJTiRJ4QDquuZDvWNbTLmrMi/AabPhKMM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=I+nt07PRVIbwYUgKCa5vB0dC36kv33RaDsgoVNBJmjdkosZkjdFVqEoXnIjKgXdbJ
-	 sQ+Ro6bNBUbYLJbtUgum0sGc8g2pAAF9S+9AYMTXS3n4gYYyX596yHPh/wbFvoNjt1
-	 iwLPPu9fZZ7wKUXsOdugw13HjNfHjoi4TqRYk5x5PLFvHtyQ4VxWmwaCPZ5zNin+fx
-	 mD2uZQGK1N5FJgxz95LDuF09RM27ilkty9UEcQkksmgOr1rbo6Vy/rOCjPz30tLW3V
-	 3a4O2IeMkx6QL61fE6yomOBv8r0iDDT71rblDdiYXS383AXnBILvbeWrVaA5fzgEAw
-	 ZlZsp/BysXeyA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xbfI8-00000009fQ7-3ib7;
-	Thu, 10 Dec 2026 14:38:40 +0000
-Date: Thu, 10 Dec 2026 14:38:40 +0000
-Message-ID: <86v751urnz.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Haseeb Ashraf <haseebashraf091@gmail.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	kvmarm@lists.linux.dev,
-	Haseeb Ashraf <haseeb.ashraf@siemens.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
+	s=k20260515; t=1796913646;
+	bh=MwFjiQIeq8Ve15loYXGurxOD/lphBmTVj35i0330RyY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jX+W7HBGDddEZ3CCtpPl//2+ngtHcljGDS9ufbjTQ2y0iIRGIxVALWzRIp3X6XTFf
+	 bXL6CZYcFBzb1U+cTj685ukCSUauQJdG54flQXffOj363DOldDpbFS2GHSDd3PZO2e
+	 +WGHIxcpkSIbog4h+VB3nkFDTedq7Xhrb6YZCsseP/cQvRDHX4n8bnrQ3+2uIJ6dOt
+	 a1/147MIKjAqGqkojxDXfmyD7Gn9n4WB03k9WHvRYFwXm/UI+p4JMY4F5+5IIHrTwL
+	 6N+H28kj8bo+fuGXHlkI1ONgkpRrqI1Q5TVl8E5fBSm3SddLsDGCau4XeYV2qQcF0B
+	 pEBs71N2nRl2w==
+Date: Thu, 10 Dec 2026 09:40:43 -0500
+From: Brian Masney <masneyb@kernel.org>
+To: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+Cc: Cristian Marussi <cristian.marussi@arm.com>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-doc@vger.kernel.org,
+	Alberto Ruiz <aruizrui@redhat.com>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH 0/5] KVM: arm64: Work around AmpereOne timer erratum AC04_CPU_14
-In-Reply-To: <cover.1796901286.git.haseeb.ashraf@siemens.com>
-References: <cover.1796901286.git.haseeb.ashraf@siemens.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	Christophe Lizzi <clizzi@redhat.com>, linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org, arm-scmi@vger.kernel.org,
+	Eric Chanudet <echanude@redhat.com>,
+	Enric Balletbo <eballetb@redhat.com>,
+	NXP S32 Linux Team <s32@nxp.com>, Jonathan Corbet <corbet@lwn.net>
+Subject: Re: [PATCH RFC 0/2] firmware: arm_scmi: clock: stop discovering
+ every clock at boot
+Message-ID: <axq565ZBTk5v5yhg@x1g10>
+References: <20261113-b4-scmi-clk-on-demand-v1-0-7fd162097b57@oss.nxp.com>
+ <f04dd615-665c-4b29-bcda-f05a01fa5317@oss.nxp.com>
+ <axKlnR6Mz6wt-Edn@pluto>
+ <a213463a-b786-4168-8f75-5eaef0c480d3@oss.nxp.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: haseebashraf091@gmail.com, oupton@kernel.org, kvmarm@lists.linux.dev, haseeb.ashraf@siemens.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a213463a-b786-4168-8f75-5eaef0c480d3@oss.nxp.com>
+User-Agent: Mutt/2.4.3 (2026-10-09)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -98,38 +82,80 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 10 Dec 2026 14:13:23 +0000,
-Haseeb Ashraf <haseebashraf091@gmail.com> wrote:
+Hi Ghennadi,
+
+On Mon, Dec 07, 2026 at 08:26:28AM +0200, Ghennadi Procopciuc wrote:
+> Thank you for taking the time to review the series and for the feedback
+> on its intent.
 > 
-> The series is posted against v7.4-rc6. None of the runtime testing
-> below was done on that base: it used 6.18.29 with commit
-> 49930b1b557c ("KVM: arm64: timers: Compute an offset-applied CVAL
-> from the current count") backported, which this series relies
-> on. That commit is already in the base.
+> I agree that the SCMI server is supposed to present each agent with a
+> per-agent view: the specification requires that clocks an agent cannot
+> access are not visible to it. Combined with the requirement that clock
+> identifiers are sequential and start from 0, this means the clock IDs
+> seen by an agent depend on how the platform is partitioned; any change
+> in the partitioning renumbers the clocks.
+> 
+> On heterogeneous SoCs, a hardware firewall is often used to split the
+> SoC resources into multiple domains, e.g. Linux and real-time. Users are
+> free to decide which peripherals each domain owns, depending on their
+> needs. For example, in one configuration Linux may boot with only the
+> console and storage, while in another it may own the entire platform, or
+> anything in between.
+> 
+> On the other hand, the clock IDs are referenced directly in the device
+> tree, which is an ABI. If a strictly per-agent enumeration were used,
+> the IDs would change with every partitioning, and a single upstream
+> device tree could no longer describe the platform consumers would get
+> the wrong clocks or fail to probe, which can leave the system unbootable
+> when critical clocks, such as storage or console clocks, are affected.
+> Building a dedicated firmware and device tree for every possible
+> partitioning is not practical.
+> 
+> Given these constraints, the practical choice for such SoCs is a stable,
+> system-wide clock ID space, with access restricted according to the
+> partitioning. This does not have to break the per-agent model: clocks
+> owned by another domain can remain visible as restricted clocks, where
+> the agent can query them but any attempt to change their state, rate or
+> parent is denied, as reported by CLOCK_GET_PERMISSIONS.
 
-Thanks for being honest with this. Let it be clear that I will not
-review, let alone merge, something that has seen no testing on the
-upstream code base, specially when considering how invasive the
-proposed workaround is.
+Putting the ID issue aside: The different configurations of the SoC
+resources will need to be described in device tree with a series of
+dts / dtsi / dtso files. You won't have one single DTS file that works
+with all configurations.
 
-This code is already extremely fragile, and what I see in patch #2 is
-a massive mess (with bits of nonsense added for a good measure, such
-as the AArch32 stuff), with no effort made to integrate with the
-existing set of workarounds.
+Bringing it back to the ID issue: The issue for SCMI right now is that
+the clock IDs need to start at zero, and be contiguous. How about if in
+the firmware you gave each agent a virtual clock ID that's stored in a
+table and is stable for that configuration, and use that virtual ID to
+map it to the real clock ID in firmware? Then in the relevant DTS files,
+you can just include a header file for the clock IDs that are relevant
+for that particular configuration?
 
-This isn't going anywhere in its current state.
+For example, take a look at arch/arm64/boot/dts/qcom/pm7250b.dtsi: It
+uses PM7250B_SID, however that's not actually defined in the file, and
+is defined in the files that include pm7250b.dtsi.
 
-Thanks,
+- arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dts sets it to 4
+- arch/arm64/boot/dts/qcom/qcm6490-fairphone-fp5.dts sets it to 8
+- arch/arm64/boot/dts/qcom/qcm6490-idp.dts sets it to 8
 
-	M.
+So you could have different .h files with the various clock ID
+configurations to keep a stable name in device tree, and allow the IDs
+to be different.
 
--- 
-Without deviation from the norm, progress is not possible.
+Separately on your cover letter you mentioned the clk_disable_unused
+step and I have a patch set to improve that.
+
+[PATCH v4 0/9] driver: core: add a shared sync_state helper for clocks, interconnects, power domains
+https://lore.kernel.org/linux-clk/20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com/
+
+Brian
 
