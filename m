@@ -2,91 +2,121 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5700D606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 13:26:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCAD9606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 13:30:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XMUd/iNi;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJPfELbZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f2p+n3Fn;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H82UP2+c
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TkWV9ZBiL4ZzznXOfDM/KbhEEZgxF1ZFm0eQC8N5ab4=; b=XMUd/iNig6z35F
-	Q0RhVU6tR5Sak1RxVqHQHb+TxuqrQy3LkcBgCpoZPVyajrwogEbP8hzox37uAXMQ4lYqTk676tMNE
-	oJuaO/MApY0VkYV9mpHfuRj5CbK6aqdOiJHnJPzqqF2OGH6IJYa2ssxtTNphL2L8OwIEcG0CxgUt7
-	1N8Qc/f2VjlsG7HpD1I/wTmlnZETWjUIFVwLPO9uQoTrse4rSOyPygunF3gcyCDxidG7+sE0kfsPi
-	eJ+GKFJ0pv1W//cZ3P05imqbrKhyxp7FcFqDTPydZc1GzHxGx/s8HFmbnPYKFesvt/eEQ8/o5MMKg
-	R705B7fyM5bIP31E0rjw==;
+	List-Owner; bh=FIzO9jbF5KT1Rn5Ule7HnphE4GnVfcbkEbVF4/JoR0Y=; b=f2p+n3FnNxfkYn
+	/45AuEe60qxKb8kutvBsKSeTveqW+0mYzMGt6Ih6VtbDl4N4ODp9xCxPk6Cu35aoTZ0cSgt2AXBYN
+	0j8FRaIsuMOfsUqa2K6xaY2OFIK9gU2l7TcTkx0X4Ho7CaKD8FkqzWfA3ziHYXRVT+iMHpNAdV2gV
+	8F7k04j4mk8XcBxC8uXoM1F1/Jp6Oqfj5a0HZ/v4LzZDv/e30g4l2SDexlbscA3lL+k8XEyIOL+pF
+	vhR3ES7orx0YqZzqjFbH0bty75mYdUo7R9/5ER0CDXV5LkSWWahCVC3qvYjASB7J0nfDlf6Ot9Tdg
+	O4iXkXICmS+zJqJ9T/lQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeAQ-0000000FFBi-11Yp;
-	Thu, 10 Dec 2026 13:26:38 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xbeEG-0000000FFdq-3goh;
+	Thu, 10 Dec 2026 13:30:36 +0000
+Received: from mail-lf1-x12a.google.com ([2a00:1450:4864:20::12a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeAP-0000000FFBR-1GOM
+	id 1xbeEE-0000000FFdH-0pHs
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 13:26:37 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AE5E5408F1
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 13:26:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17C061F00A04;
-	Thu, 10 Dec 2026 13:26:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796909196;
-	bh=TkWV9ZBiL4ZzznXOfDM/KbhEEZgxF1ZFm0eQC8N5ab4=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=AJPfELbZK1BVimFWbcz2qLZBS28r6lFS4qcJNRET/YFrYDzAHc/Wd4Rj5BvGPe618
-	 q2kK5yNFayDiN/t7CE7wfsnMWhZOLgUJaGEJiBlpiXtVr1giR3A9jJJ4oKGA0CPR4H
-	 YX9FOCOALUmorSFe6yU/cgA1KOAHR8HBxo+F0ZW/WpzEEdlIZ+rS1xjFPyrA3eJBxk
-	 KDKj83Kpb3+e4XmFFHsoPjofwD372rNEb08KzDFc7ldZjZM6HjJ1wuMTSCjVIpgSzx
-	 hS6XdmNa2QzNcktoIdYpK4e1EKa2j9QuewURPHQ654ZhDoJFGdCr440WoYBloJrO7g
-	 pfhaQhUlNv57w==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 58C85198004A;
-	Thu, 10 Dec 2026 08:26:34 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 08:26:34 -0500
-X-ME-Sender: <xms:iKgaa90N_0gWKII7AgWfxyMrIZLy7UUY0IEEJcJo2qvIbyuOsEMAlA>
-    <xme:iKgaa-5IWIR0Z5LuKkvMIi-11SlQzSR--boxVGvFk0nVnclK_hhMrA-XBNDIVWtHW
-    e-2L949trxR9DXoRrmB3D9U3BIaUiBTY-oXX7XL1ZlJWErUSEePkZ4Z>
-X-ME-Proxy-Cause: dmFkZTFh7/Ew13LFIxP83f8ajyQvH4gNR9Ade/zSA3fv340VVpEMYeIqtB7crr30yL+0Zm
-    4HmHnYc2m2DoDkN5WcxtIG/K1yblqC/O+xirlC1ZWL/zL0zyUPEHRpHk6zGNfnPPfj7485
-    rqN+00oruEXYf0xNtrPbgmhOtDxuDuMER3IDiZRzuFwJZY6C0PtPGRdSFmr04j9KtQ3bXI
-    pa7TU/XPFQvpmNgYDZozNkiqy3uP2usedZIqr4eXPdS7n9g/2ufb+MLyKPuY5qMHw47eVH
-    8Qmag2yT5QkbQoHIOyFS/bhwwpRjnnp0iuQKcp+cNr3FK/zYts1hEDThSjt1H4//wQYTIm
-    vf4y8Cedr6eJAwmlToY6+ohnx1wbLZqLqH0593i9oLfgPuWdazpcnsLGqSYp5LXJHuKnCV
-    g0o04aTgec03cgyOQ7nwwBOl7Y09oQ6ywFvG2JmtbPhFWprBriBUPFhhT03o4sKlc/DE79
-    RdZe+IIAbHPixud9FU7NBkzmglRIAElDX4R2PvrrrK2LVeqr2q1i8DvrTaVH/0UlfXjdoZ
-    Oquw/y/uDfWuIC9gAq59+A7wLJP4xcS6uFvKh+fGAxB20esZhe1hoKrnzDTq4NC9GQoxEW
-    FH7gqXIsGuNd8pWeKHxCz0uTpFKExK3H9S8zKTaPB4ei8zSwd58M874mCdow
-X-ME-Proxy: <xmx:iqgaa5JgAzbFpr2Dz6HDGDnNK1Kb0AoyL9QnZERG_P98R5M4kqUaXw>
-    <xmx:iqgaa_JntB_M1qishqfDjqMD5E5rgm828fznw_muz0St0EdJtFfEVA>
-    <xmx:iqgaa4U8imwy8KTicREgmnmHKQx2bwNUhUhrUNN0jzuUbYPHv7OZjA>
-    <xmx:iqgaa4lAj2qvRL5EjQIYQeKu771f30jC7lkTLGChjZAK1lKxiN0xhw>
-    <xmx:iqgaa-ngCOI_pZkDvVPYDqH9ecnVtnI6MB4CkkqKe3gYOdqqKtUjiBAW>
-Feedback-ID: i36794607:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 7A24832A009C; Thu, 10 Dec 2026 08:26:32 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	Thu, 10 Dec 2026 13:30:35 +0000
+Received: by mail-lf1-x12a.google.com with SMTP id 2adb3069b0e04-5c1ad0d0b72so222583e87.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 05:30:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796909432; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cekOX4KUCN3zfKRKxhSGnGgukmYkGCQzMj6wD7nT2w5z7CwoNN2QxcFOiCCp3H2NpD
+         uKC84TYTxLEYa+EDR+Pe5sKpEG4O305L3oXreLDLKfPC8TVSmyIwiUUpYqDnkdJrUA8z
+         n4l65k+ncQ0Y1TxZ8yMFFCZIj7SJIGWcKQjpRHZyzhJE/lZqa3x2hJhsu0VZ3vwrA0YL
+         IlWSXPQIvMrzR0sRjRGQZk5jK3mRplN021n/XgqNAGLVlVttlmsZikn0HvDTVwwuCY36
+         1qcPwylLsiUD/0VGLigGHe0C7eT3RHrX0a8yT+0uMEfmepOgNNMzKgkHig9O0yE0Afl7
+         rPGQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=FIzO9jbF5KT1Rn5Ule7HnphE4GnVfcbkEbVF4/JoR0Y=;
+        fh=AG4SIzo35nC3n3aY8o8twF8wLpxsXneWHvYoBe+/CD8=;
+        b=hg/wcERee6XqljYBtA4AZFL2mX5KcEXHTP361CtoRoMUSXAn0gI1d1Qh5nY8wiRxyE
+         FhTR930IYxY1gAs65jZ2VG4k0fYoibQ5/+NghikJ+3ai0FDsT9KXNMwQvnzc/mCg1I3h
+         4POIlkG4hg7JD8wO84VzlKg38cyX70V9548xin3pMwgDfyTqUX3xEZIk0yqybPelbA7t
+         bA6vzkGXECuviBfUatji3yRO8R/YkkYOn4SwfgB+i7jKWN4MV9HDlVWZkJahU/2uuP/h
+         hI1F7cz7CHdeSvTeJGohZ5+SePATvetBhlm2rbRzAxRixpSuV/N1e9dVq3eY4HqF0MG0
+         4utQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796909432; x=1797514232; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FIzO9jbF5KT1Rn5Ule7HnphE4GnVfcbkEbVF4/JoR0Y=;
+        b=H82UP2+cNMoOf9TYSXup1DJMF79w1MJJs1CsSPT89xY3Wv4RE+zoW65keEkZg+rN3a
+         X3gYkmWEhDlP7mDCIrlPjupEaiTtxSIjKOvN0eHLlvosdc0WFPXdJ019mTM/EKupLNJS
+         8FGoGJil8l1HEtrZfzJkQBIfGrQ5U1V0ZFqrjAfzsM1bmM23FBwUiJLdwa1P1wvxmKhz
+         o78qPb6ukEr063Iy0nbwY9zsVGDJ/cfCjDRqoYA07c+6jxkEXdZ0BdXxXpaOtNU8pOXQ
+         ya9MM9+TomuoUSYVJRO0YLQc02rAEy2vKjPAgDt3guGZOZmHkOWR/ynCtEGlohPXTQfR
+         eb5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796909432; x=1797514232;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FIzO9jbF5KT1Rn5Ule7HnphE4GnVfcbkEbVF4/JoR0Y=;
+        b=TNMr3D8nst76lBZaeLuPos/ljCRkp/RjU8niM68jT3AOzabebDhMNVkn0urzgpD2pU
+         g05VST04sybNVsL0mlNalI9h+7BlU5p3O2QQUBatbCrWtxrUP0eu9A5AbEWdazEMPZU5
+         WV0VYqHwhQyRwSO1+OU+AOhcp5U4T499GTKQ/8ivBX4geqfrdApJ2RWDkXSY/Xu3Zir2
+         QXAIUtoHaduGcrf7Tr2v10jHnH2Z+GttsfiFvhZhc0VGUdCIuAXiL27E3Kj/4p7xBmE6
+         Bv+or3CuS3LgFpy4TizccvwxmIPgF3u801MfwUM5aWB2v664rA4aVyQKqZvwdliLkInS
+         6ptw==
+X-Forwarded-Encrypted: i=1; AL+hErHcFafWmdaY1O8XWVKAZfZ6V8YS2gD5keH43L5OL9Id6om9hMx7DcWgrcGMRcUjem+qcyaRab2n36mhzUJxFSt2@lists.infradead.org
+X-Gm-Message-State: AB4q+uGTTolAivqsZBii/YJm7GoxhcVJyk5Ty05OlPppnTSSTCVS9tw5
+	NxVzDdhIeVv/PLqfe+wmOinX69jbREcdI0TH7ePvyOtqBiXSandTrPvjtiijJLRdbCuWwxYnsmp
+	M570u9++u2u/uy6Jhh0UeCFQUEtoodkg=
+X-Gm-Gg: AZFdTZcF8rKxVYQwX9sDFJ0T0LfQb2Cf57sDxQHGu9vz3nutEYB20R678Xe+9XqF6gn
+	yrp2U21veJPQy6EFptDv8TP2DAlLi0sqGtcfD8m54zKABShLXwkaVMvdZbS4Io3hjy9j2gCUr59
+	Ip2aZKcqqk1FsS78NIRrex6/o1/atIp62POTBFzzYee2X7EsF70X6Sm9R8HrrJnDv7Ee2f8DJse
+	1bW4T8O6rAwmWSsIXQu0jT2kRnIX+RcXamMHpNdhQ8MujKXP8T8el1OLsf9Z/ZXDfV9fThNCn+u
+	UZ8XY4cLhdkKizO4WgRRiZjZDUhztaTJjbvta92KZKWlPPNDjtPMZvWJ2iBJJl4WWIFhZ2Gljrq
+	rlWSvW8zCruSmMLZ6l+OLhLMicfdWzb11LBqTThi+0OrIi50nj5AQvgRn/HFcMyHt8drmVSgsYZ
+	SCaoSTERQVkQAgRzKnQYFvBcR+mMhW88zf7WtpjanoE5jKtj3LBd9Qo6WDNgbg+9SeJ1a0O5a4i
+	Jz6BTHQLoYGXTV8V0qkwfyRRWUcrrb8zr2guCxp4TfJaZXgic2bBv5O9ePjslA5nT2Lid7p6K9T
+	4Fv+1lbaSqhLbaZad/w=
+X-Received: by 2002:a05:6512:3d8c:b0:5bf:fab6:c41a with SMTP id
+ 2adb3069b0e04-5c3b855322amr1292578e87.3.1796909431511; Thu, 10 Dec 2026
+ 05:30:31 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: AynYxqJdoONg
-Date: Thu, 10 Dec 2026 14:26:12 +0100
-From: "Arnd Bergmann" <arnd@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org,
- "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>,
- "Catalin Marinas" <catalin.marinas@arm.com>,
- linux-arm-kernel@lists.infradead.org
-Message-Id: <626b5fa7-0189-4bbf-acbc-c4e4dcdeac66@app.fastmail.com>
-In-Reply-To: <sashiko-outbox-247564@kernel.org>
-References: <20261203095703.655796-1-arnd@kernel.org>
- <20261203095703.655796-4-arnd@kernel.org> <sashiko-outbox-247564@kernel.org>
-Subject: Re: [PATCH v3 3/4] arm64: add HWCAP3_LS64_ACCDATA
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <20261210115726.68522-1-tomo@flapping.org> <DNH1QHQ00UKC.1O0I3H55CY059@garyguo.net>
+ <20261210.220618.1920756906143909074.tomo@flapping.org>
+In-Reply-To: <20261210.220618.1920756906143909074.tomo@flapping.org>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Thu, 10 Dec 2026 14:30:19 +0100
+X-Gm-Features: Aa3M54qU6gmciCW3PDUKJJg_9isVYXVJ6IohpkKiyA1W6XHe3C0e8AThM0wCjfE
+Message-ID: <CANiq72krWiQ1KzkUvEKYpJdrox-rWhHL0=rq9r4-5SAGWj+3UA@mail.gmail.com>
+Subject: Re: [PATCH v1] rust: core_builtins: Implement __aeabi_uldivmod() for arm
+To: FUJITA Tomonori <tomo@flapping.org>
+Cc: gary@garyguo.net, ojeda@kernel.org, a.hindborg@kernel.org, 
+	acourbot@nvidia.com, aliceryhl@google.com, ardb@kernel.org, arnd@arndb.de, 
+	bjorn3_gh@protonmail.com, boqun@kernel.org, chrisi.schrefl@gmail.com, 
+	dakr@kernel.org, daniel.almeida@collabora.com, guptarud@gmail.com, 
+	linux-arm-kernel@lists.infradead.org, linux@armlinux.org.uk, 
+	lossin@kernel.org, tamird@kernel.org, tmgross@umich.edu, work@onurozkan.dev, 
+	rust-for-linux@vger.kernel.org, fujita.tomonori@gmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_053034_254677_B83AE68A 
+X-CRM114-Status: UNSURE (   8.47  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,104 +127,25 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 3, 2026, at 11:19, sashiko-bot@kernel.org wrote:
-
->>  
->> +HWCAP3_LS64_ACCDATA
->> +    Functionality implied by ID_AA64ISAR1_EL1.LS64 >= 0b0011.
->> +    Note that the function of instruction st64bv0 requires support
->> +    by CPU, system and target (device) memory location and a matching
->> +    device driver.  HWCAP3_LS64_ACCDATA implies the support of CPU only.
->> +    The kernel uses ACCDATA_EL1 to supply the Process Address Space ID
->> +    (PASID) of the calling process. The CPU replaces bits [31:0] of the
->> +    64-byte store data with this value. st64bv0 can only be used after
+On Thu, Dec 10, 2026 at 2:06=E2=80=AFPM FUJITA Tomonori <tomo@flapping.org>=
+ wrote:
 >
-> [Severity: Low]
-> This rests on an arm64 architectural detail that could not be confirmed
-> from the kernel source: does st64bv0 transmit ACCDATA_EL1[31:0] as
-> separate transaction metadata alongside the 64-byte store payload rather
-> than overwriting bits [31:0] of the 64-byte store data?
->
-> If so, this documentation would mislead userspace about how to lay out
-> its 64-byte st64bv0 work descriptors.
->> +    a device driver has bound the process address space to a device that
->> +    supports this instruction.  Any other I/O access raises SIGBUS with
->> +    si_code == BUS_OBJERR.
->
-> [Severity: Low]
-> Does this overstate when SIGBUS with si_code == BUS_OBJERR is raised?
->
-> Only trapped st64bv0 instructions inject SIGBUS/BUS_OBJERR in
-> do_el0_other(), not general I/O accesses.
-> Furthermore, once
-> try_enable_st64bv0() sets SCTLR_EL1_EnAS0 for a thread, it is not
-> cleared on iommu_sva_unbind_device(), so later st64bv0 accesses by that
-> thread to unbound or unsupported mappings no longer trap to
-> do_el0_other() and are not guaranteed to raise SIGBUS.
-> Also, ID_AA64ISAR1_EL1.LS64 >= 0b0011 is the only entry in this file
-> using >= instead of the idreg.field == val convention described in
-> Section 2.
+> The attribute changed when naked functions were stabilized in 1.88:
+> `#[naked]` before 1.88 and `#[unsafe(naked)]` since then. The minimum
+> version is 1.85, so we need a Kconfig symbol and `cfg_attr` for the two
+> versions. If that is fine, I'll use a naked function in v2.
 
-I rewrote this bit now:
+That should be fine, yeah.
 
-HWCAP3_LS64_ACCDATA
-    Functionality implied by ID_AA64ISAR1_EL1.LS64 == 0b0011.
-    Note that the function of instruction st64bv0 requires support
-    by CPU, system and target (device) memory location and a matching
-    device driver.  HWCAP3_LS64_ACCDATA implies only the support in
-    CPU and the kernel.
-    If HWCAP3_LS64_ACCDATA is available but the current task
-    has never mmapped an corresponding device, st64bv0 signals
-    SIGBUS instead of writing the status to the result register.
+Thanks!
 
->> diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
->> index 866385b490eb7..8f874e344e52d 100644
->> --- a/arch/arm64/kernel/cpufeature.c
->> +++ b/arch/arm64/kernel/cpufeature.c
->> @@ -3223,6 +3223,7 @@ static const struct arm64_cpu_capabilities arm64_elf_hwcaps[] = {
->>  	HWCAP_CAP(ID_AA64ISAR1_EL1, DGH, IMP, CAP_HWCAP, KERNEL_HWCAP_DGH),
->>  	HWCAP_CAP(ID_AA64ISAR1_EL1, I8MM, IMP, CAP_HWCAP, KERNEL_HWCAP_I8MM),
->>  	HWCAP_CAP(ID_AA64ISAR1_EL1, LS64, LS64, CAP_HWCAP, KERNEL_HWCAP_LS64),
->> +	HWCAP_CAP(ID_AA64ISAR1_EL1, LS64, LS64_ACCDATA, CAP_HWCAP, KERNEL_HWCAP_LS64_ACCDATA),
->
-> [Severity: Medium]
-> As reported by Catalin Marinas on v2 [1], should this entry and
-> system_supports_ls64_accdata() be gated on CONFIG_ARM64_LS64_ACCDATA?
->
-> With CONFIG_IOMMU_SVA=y and CONFIG_ARM64_LS64_ACCDATA=n, in-tree SVA
-> drivers such as uacce still bind via iommu_sva_bind_device() without
-> checking CONFIG_ARM64_LS64_ACCDATA, while userspace sees
-> HWCAP3_LS64_ACCDATA set with no way to tell that kernel ACCDATA_EL1
-> support is compiled out.  Issuing st64bv0 then unconditionally fails
-> with SIGBUS (BUS_OBJERR) in try_enable_st64bv0().
->
-> Guarding both the arm64_elf_hwcaps[] entry with #ifdef
-> CONFIG_ARM64_LS64_ACCDATA and system_supports_ls64_accdata() with
-> IS_ENABLED(CONFIG_ARM64_LS64_ACCDATA) would match the other
-> Kconfig-gated EL0 features in this table.
-
-I have gone back and forth on this a few times now in order to
-get to the most consistent way. The next version will be:
-
-- enable HWCAP if both CPU and kernel support the feature
-- if HWCAP is disabled, always produce SIGILL for st64bv0
-- if HWCAP is enabled but PASID is not enabled for this task,
-  produce SIGBUS
-- if HWCAP and PASID are both functional, st64bv0 does not
-  trap but return a status code to indicate whether it worked.
-
-> [Severity: Critical]
-> Once userspace discovers HWCAP3_LS64_ACCDATA and executes st64bv0, can
-> ls64_accdata_thread_switch() dereference a NULL next->mm on task exit?
-
-Addressed in patch 2.
-
-     Arnd
+Cheers,
+Miguel
 
