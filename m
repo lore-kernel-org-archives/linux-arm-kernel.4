@@ -2,104 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EBE606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 10:00:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4DB5606C268
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 10:02:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dK/0gJ31;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GzDQwr00
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ENwD5ruu;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=NA0UJYuz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=xDFWLWSAhPzlL4kheCXCpxG1iEltQx3cwsC+RCRXK8A=; b=dK/0gJ311d/Py8
-	3b2vHOgjDE6ogF8A73hRjHA5jkXD1y0s+S+TmpXogphUyBVCC7aJm2lbC2AyJTOq6Q0dNVz6mfVV4
-	y/F4nLuNrX6j7vZKzlfH2hnkiODupOabE1PgQkwKR9GYzZoj37fwPSYToTiFpYJ53Mv6sWy4mqNfz
-	CSn44ShwLO7r269Dky1EbTVU6mq1BlliF7afpU9TCBQYviW1Af5XwBTKM/hyS7bVZz0tC8f8U9yvY
-	I3S6S22oqVvsdeoUfeREjkwu1QiJV4l7NaEBMN7vM814y3C1d0l6+5xcMe7atZTGwYJj5Jox/iMvP
-	zlYNetaJItKisW1Jl9Hg==;
+	List-Owner; bh=Ipjv6DOjB60QR4PdVQ4ZZ4SUJsPYMWQmGOONLIfhTzU=; b=ENwD5ruuVOwA80
+	ftnFWI0SHZNSBFbUzLr6qL/igBgse5eK3yTju5AdRRmjQk94I75Q0+6fzdRrWcDuwvExGmSosAs1+
+	4uPaVrx8gkVeCSFSyw41TYB4FvFIdOgaz0DrXLK/TMPano2L0rc78VQPEpo9jHer3nrvNFHC68o+a
+	sUWkLiX5fB8nLPJTHgE5k42lOEDqvpcXKUcvVQOLhFMkekyhpoonPNjeFt1JLDYLdgPlfEh7uQtHP
+	t8qG0rQG7D1B790+6CsSWUrUUW6mFfEm0bc5IXk1vmqz1UqCF8u5GbbWg5GPRhENUAzY9mxKSSlwB
+	RINqlT4lnuq59rOgRpHg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbax5-0000000ERqN-0OLR;
-	Thu, 10 Dec 2026 10:00:39 +0000
-Received: from mail-ej1-x631.google.com ([2a00:1450:4864:20::631])
+	id 1xbayI-0000000ESGO-34JA;
+	Thu, 10 Dec 2026 10:01:54 +0000
+Received: from mail-m254120.xmail.netease.com ([103.129.254.120])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbax2-0000000ERpL-3YBu
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 10:00:38 +0000
-Received: by mail-ej1-x631.google.com with SMTP id a640c23a62f3a-c5336a723adso244551666b.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 02:00:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796896833; x=1797501633; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xDFWLWSAhPzlL4kheCXCpxG1iEltQx3cwsC+RCRXK8A=;
-        b=GzDQwr00nOleO1jBld+moHN8yW4BaxoQ3LoWjR1g45df4MXirk4NdFU5lRtbUOi9HM
-         nU4TbGDgRVBKRkl/FgU7W8cKXLivzuyqi1oDNN5eOKKpYYNYPTEmjFnB6aV2O1yVArJg
-         K0+UOn3lM3TjYsivQPUCllny5pq6CcZXR5cwoaRFvWGqUe2Vd+sRGjAsV4cVUf2yRCz1
-         /+J23uE57vEH/JYmZ85cUfLzgsyOzq6g5NbOHYjwfEnmbDlOgazUj1PV7y+BQq/4eq53
-         2HXeH8NrP6qmtV58YBnrCFNxuZvap2iaxbdFKry6LkkXM8HkYhO0hyilT8SGUY2ff8/y
-         yOLg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796896833; x=1797501633;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xDFWLWSAhPzlL4kheCXCpxG1iEltQx3cwsC+RCRXK8A=;
-        b=xNpZkPwW3fLHE8kLVupZ/BYJd3OFo3WNkUZ8mV+BhYxUPtfGazy5pBLlBAkfPTxatO
-         qJCcIlYKEwh5JrUb075LhTty1ANUpejJFRgTioJBVZZjSZXrqQElGUOySNjwG60d+31f
-         TYhhqPy40fmYJ5rLnYBVT8ajXdXX9gI2g6WPbW81dYCo2vTrRF76wRQw/Kv1eCuJVR1N
-         DcCVkHfBIzDYaS6kLBy5EE46G2e5BVBm0TTBtYTJDY3HmdfxatV5C8Ye2lJwrB0REBMG
-         +eAioX3nEvFKrWxqsGTQTseeN8nkq0oyrTXeH/mMLBlr5Oz1r5D2QxvZIIq8Y6OIGTiD
-         0Kgg==
-X-Forwarded-Encrypted: i=1; AL+hErFDGIHscD1labXzX2mUXp2n3Ey6Rfw4+N8CFWSNzOV8iVA1uKBIJYjOFSdHKE/Lp/aFKY60X6F3kRkizcc3s3NU@lists.infradead.org
-X-Gm-Message-State: AB4q+uGDeZKGFt9qxh4ygKNTynVO88MjKxb6kOykXMFreI0UZewHW4Ca
-	QLMFkfZEJ44eDae/hu7VDhZ2KVrwHIbTwqJ18bXo/OuGaScBkQ5GLFOA0vzqZyb62Hc=
-X-Gm-Gg: AZFdTZderZmosrnwwo3GLmjuP1KkGMZAz6YJr1yHZDiyyr0Exmx5n4kJDBw52dVXNqs
-	RLTDTJHm1UhDJqBaMlOBm+EBYWN3QQmArQiHD4VbmFfeFoGk6lEdgtp2nS3dW42U6YkbR9x7SiH
-	3/v/SxTQJnMipGgqrFzMgd64+mM8bV303znoqDqQMjBmNBYXI3iu9LjpMROYITuT0sTXUK2Zvxh
-	unUPfUeo3IgyS5cQ/n2wEsNHDv8vTluzXEweME2+A7NpF07CD3M0vx2psEgjK9KRuP14o7sfvqN
-	JBbJ1N7JPhEPo6dRBXXReHYEcLzaOYxx2yihKHCtdXWOkr9KIUZ2t8yslSYBV7gb8ZI/mdC0QSe
-	UsblVj19b1MQKxmeWymBqJO3UyHjZGSIZUnnEfsLxx92R6Ikq2gd/2R6wdS+CI8TG/vDd6zJAPg
-	ofJ1r6JAxPcGYvisdbNzbZxFz5EN58kY5Eq4PIZncYSQ+S6JrEDCanGR4qsuGg8SHb5O4mQDbWB
-	HiKJac2/LjtaMM+9+jLnf1WdcBjD4mafpSjdSHjqaEgnzrCyL1zjW5EGyNmouDzurxiLylylxVS
-	1SZQAMJshRe2JKyhYxH0uoGAyzXCWOKPq6pm2ix6vaONtaH9zcoWY0k=
-X-Received: by 2002:a17:907:3da3:b0:c55:901b:3c00 with SMTP id a640c23a62f3a-c55965e158cmr426586366b.36.1796896833036;
-        Thu, 10 Dec 2026 02:00:33 -0800 (PST)
-Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c559798321bsm173614866b.2.2026.12.10.02.00.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 02:00:32 -0800 (PST)
-Message-ID: <82f4ebb0-5d75-499d-b251-219a6f04e980@linaro.org>
-Date: Thu, 10 Dec 2026 10:00:30 +0000
+	id 1xbayC-0000000ES88-0dhR;
+	Thu, 10 Dec 2026 10:01:50 +0000
+Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 707279753;
+	Thu, 10 Dec 2026 18:01:42 +0800 (GMT+08:00)
+From: Damon Ding <damon.ding@rock-chips.com>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	William Breathitt Gray <wbg@kernel.org>,
+	Lee Jones <lee@kernel.org>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Amin Gattout <amin.gattout@gmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Alexey Charkov <alchark@flipper.net>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	linux-rockchip@lists.infradead.org,
+	linux-pwm@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev,
+	Damon Ding <damon.ding@rock-chips.com>
+Subject: [PATCH v7 1/5] dt-bindings: pwm: Add Rockchip RK3576 PWMv4 controller
+Date: Thu, 10 Dec 2026 18:01:27 +0800
+Message-Id: <20261210100131.2726134-2-damon.ding@rock-chips.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261210100131.2726134-1-damon.ding@rock-chips.com>
+References: <20261210100131.2726134-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] perf vendor events arm64: Fix Tegra410 load average
- latency
-To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>, tshah@linux.ibm.com,
- Besar Wicaksono <bwicaksono@nvidia.com>
-Cc: acme@kernel.org, namhyung@kernel.org, will@kernel.org,
- john.garry@linux.dev, mike.leach@arm.com, leo.yan@linux.dev,
- peterz@infradead.org, mingo@redhat.com, mark.rutland@arm.com,
- alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com,
- adrian.hunter@intel.com, sauravsc@amazon.com,
- linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <86ae7229-cf9f-4aa3-baca-4bf7b1f48be4@linux.ibm.com>
- <20261210093911.1253232-1-jiangtianfeng@linux.alibaba.com>
-Content-Language: en-US
-From: James Clark <james.clark@linaro.org>
-In-Reply-To: <20261210093911.1253232-1-jiangtianfeng@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa25f66cc8303a8kunm07bfe31b135f9b
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHUxJVk9OSR4fH0lPT0tOQ1YVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=NA0UJYuz8dY58CDr9+cPOh9uYbjsnDL6C0DV9KaPsuQKal46tlKGH6unZLrYTRHQfRD/h0M47MkTExWnMETZh1ZozIbi7BNTk7qjQu+KORQvsMUB2R1DMmvDsLR1bpSBU9qi/WAX1lydVf1hFg1YM7AWb/f8CeO6Wnwt6PjWvVI=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=Ipjv6DOjB60QR4PdVQ4ZZ4SUJsPYMWQmGOONLIfhTzU=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_020036_941959_F0EE219E 
-X-CRM114-Status: GOOD (  15.44  )
+X-CRM114-CacheID: sfid-20261210_020148_581600_5614B52F 
+X-CRM114-Status: GOOD (  22.18  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -111,51 +88,245 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+The Rockchip RK3576 SoC has a newer PWM controller IP revision than
+previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
+several new features, and consequently differs in its bindings.
 
+The PWMv4 hardware is a multi-function block: PWM generation, capture
+and other functions share the same register range, clocks and
+interrupt. Model the shared resources in the controller node; only one
+function may be active per channel at a time, selected by the
+"rockchip,pwm-mode" property.
 
-On 10/12/2026 09:39, Jiangtian Feng wrote:
-> On Thu, 10 Dec 2026 13:31:01 +0530, Tanushree Shah wrote:
->> The change looks correct to me. MEM_ACCESS_RD_PERCYC counts only
->> outstanding loads, while MEM_ACCESS also includes stores, so
->> MEM_ACCESS_RD is the matching denominator.
->>
->> It would be nice if you could share the load_average_latency results
->> before and after the fix, if you have them. They would be a helpful
->> addition to the commit message.
-> 
-> Thanks for the review. I ran a before/after comparison on real Vera A1Z
-> hardware (NVIDIA MGX VERA CX, dual-socket, 352 logical CPUs), using a small
-> load generator that produces pure-load and pure-store memory traffic.
-> 
-> Measurement conditions:
->    Kernel: 6.6.102-cbp.git.7dad66dcf.an23.aarch64
->    perf:   6.6.102-cbp.git.7dad66dcf (with the Tegra410 vendor events)
->    Events: mem_access_rd, mem_access_wr, mem_access_rd_percyc
->    Load:   64 MiB buffer, load-only or store-only loops
->    Runs:   10s and 60s; both durations agree, so this is not sampling noise
-> 
-> Average load latency in CPU cycles, computed with both formulas:
-> 
->    Workload    old (RD_PERCYC/(RD+WR))   fixed (RD_PERCYC/RD)
->    pure load   2.7204 / 2.6743           2.7412 / 2.6923   (10s / 60s)
->    pure store  2.5791 / 2.5482           2.7600 / 2.7246
-> 
-> The old formula under-reports load latency by about 6.5% on store-dominated
-> traffic, while the two are essentially identical on read-only traffic. This
-> matches the intent of the change, so the fix is doing what it claims on Vera.
-> 
-> If it helps, feel free to include this comparison in the commit message.
-> 
-> Tested-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+The controller can use the "pwm", "osc" or "rc" clock as its working
+clock. And the interrupt is used to signal events of the individual
+functions, such as the end of a capture.
 
-Reviewed-by: James Clark <james.clark@linaro.org>
+Also add a MAINTAINERS entry for the Rockchip PWM subsystem, which
+takes over maintainership of the existing pwm-rockchip driver and its
+binding.
+
+Co-developed-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+
+---
+
+Changes in v6:
+- Model the PWMv4 block as a multi-function controller node with
+  function child nodes instead of a single PWM controller node.
+- Add child bindings for the PWM generation and capture functions.
+- Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
+  "ROCKCHIP PWM".
+- Describe the clocks as controller working clocks, and select the
+  source statically via "rockchip,clk-src".
+- Drop the Reviewed-by tags, as the binding was substantially reworked.
+
+Changes in v7:
+- Drop the function child nodes and add "rockchip,pwm-mode" to select
+  the channel function out of the six hardware functions (default PWM
+  generation). "#pwm-cells" is tied to the PWM mode in the schema.
+- Drop the now unnecessary #address-cells and #size-cells properties.
+  (Sashiko)
+- Describe the hardware only and reference pinctrl-consumer.yaml, as
+  the channel node carries the pinctrl of the active function.
+  (Sashiko)
+- Move rockchip,clk-src after the standard properties. (Sashiko)
+- Add the pwm-rockchip.yaml to the MAINTAINERS entry, and add the
+  remaining files to it together with the patches introducing them.
+  (Sashiko)
+- Drop Nicolas from the maintainers of the new binding and the
+  MAINTAINERS entry; he is welcome to be added back if he wants to
+  continue maintaining Rockchip PWM.
+---
+ .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 147 ++++++++++++++++++
+ MAINTAINERS                                   |  10 ++
+ 2 files changed, 157 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+
+diff --git a/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+new file mode 100644
+index 000000000000..f972927eabfd
+--- /dev/null
++++ b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+@@ -0,0 +1,147 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Rockchip PWMv4 controller
++
++maintainers:
++  - Damon Ding <damon.ding@rock-chips.com>
++
++description: |
++  The Rockchip PWMv4 controller is a multi-function hardware block found on
++  several Rockchip SoCs, such as the RK3576. It supports generating PWM
++  signals, capturing PWM signals and several other functions that share the
++  same register range, clocks and interrupt.
++
++  The node describes the shared resources of a single channel. Only one
++  function may be enabled per channel at a time. The function is selected
++  with the "rockchip,pwm-mode" property, which defaults to PWM generation.
++
++  The controller can use the "pwm", "osc" or "rc" clock as its working clock.
++  The interrupt is used to signal events of the individual functions, such
++  as the end of a capture.
++
++properties:
++  compatible:
++    const: rockchip,rk3576-pwm
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: Working clock of the controller, from a configurable PLL.
++      - description: APB bus clock used for register accesses.
++      - description: 24 MHz crystal oscillator clock, fixed alternative source.
++      - description: 400 kHz RC oscillator clock, fixed alternative source.
++
++  clock-names:
++    items:
++      - const: pwm
++      - const: pclk
++      - const: osc
++      - const: rc
++
++  interrupts:
++    maxItems: 1
++    description: Used by the individual functions to signal events.
++
++  "#pwm-cells":
++    const: 3
++    description:
++      Makes the channel a PWM provider for consumers to reference. It is
++      required when the channel generates PWM output and must not be
++      present for any other function.
++
++  rockchip,clk-src:
++    description: |
++      Select the clock source of the PWM controller. The "pwm" clock comes
++      from the CRU, "osc" is the 24 MHz oscillator, and "rc" is the internal
++      RC oscillator.
++    $ref: /schemas/types.yaml#/definitions/string
++    enum: [pwm, osc, rc]
++    default: pwm
++
++  rockchip,pwm-mode:
++    description: |
++      Select the function of the channel:
++      - "pwm": PWM signal generation (default)
++      - "capture": measure the durations of high/low levels of an input signal
++      - "freq-meter": measure the frequency of an input signal
++      - "ab-counter": count edges of A/B phase signals
++      - "ir-tx": infrared transmit
++      - "ir-rx": infrared receive
++    $ref: /schemas/types.yaml#/definitions/string
++    enum: [pwm, capture, freq-meter, ab-counter, ir-tx, ir-rx]
++    default: pwm
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - clock-names
++  - interrupts
++
++allOf:
++  - $ref: /schemas/pinctrl/pinctrl-consumer.yaml#
++  - if:
++      allOf:
++        - required: [rockchip,pwm-mode]
++        - properties:
++            rockchip,pwm-mode:
++              enum: [capture, freq-meter, ab-counter, ir-tx, ir-rx]
++    then:
++      not:
++        required: ["#pwm-cells"]
++    else:
++      required:
++        - "#pwm-cells"
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/rockchip,rk3576-cru.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
++
++        pwm@2add0000 {
++            compatible = "rockchip,rk3576-pwm";
++            reg = <0x0 0x2add0000 0x0 0x1000>;
++            clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>, <&cru CLK_OSC_PWM1>,
++                     <&cru CLK_RC_PWM1>;
++            clock-names = "pwm", "pclk", "osc", "rc";
++            interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
++            #pwm-cells = <3>;
++            pinctrl-names = "default";
++            pinctrl-0 = <&pwm1m0_ch0>;
++        };
++    };
++
++  - |
++    #include <dt-bindings/clock/rockchip,rk3576-cru.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
++
++        pwm@2add0000 {
++            compatible = "rockchip,rk3576-pwm";
++            reg = <0x0 0x2add0000 0x0 0x1000>;
++            clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>, <&cru CLK_OSC_PWM1>,
++                     <&cru CLK_RC_PWM1>;
++            clock-names = "pwm", "pclk", "osc", "rc";
++            interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
++            rockchip,pwm-mode = "capture";
++            pinctrl-names = "default";
++            pinctrl-0 = <&pwm1m0_ch0>;
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 84cb98ef4c49..48c06a37069a 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -24349,6 +24349,16 @@ F:	Documentation/userspace-api/media/v4l/metafmt-rkisp1.rst
+ F:	drivers/media/platform/rockchip/rkisp1
+ F:	include/uapi/linux/rkisp1-config.h
+ 
++ROCKCHIP PWM
++M:	Damon Ding <damon.ding@rock-chips.com>
++L:	linux-rockchip@lists.infradead.org
++L:	linux-pwm@vger.kernel.org
++L:	linux-iio@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/pwm/pwm-rockchip.yaml
++F:	Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
++F:	drivers/pwm/pwm-rockchip.c
++
+ ROCKCHIP RK3568 RANDOM NUMBER GENERATOR SUPPORT
+ M:	Daniel Golle <daniel@makrotopia.org>
+ M:	Aurelien Jarno <aurelien@aurel32.net>
+-- 
+2.34.1
 
 
