@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1092606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 17:09:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AABAF606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 17:13:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=clDkmbx8;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=aJb/QyFB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cuZc5HKC;
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=fkgfawVg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,72 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HKO5fArd3KDf9p28kKBl+THaSpDK1psZzw4Df5kb0ec=; b=clDkmbx8LuK1ls1N/EPkSuDAxE
-	70/VdOUhpHkES8c9Tzse1AfWDi9rUIuX8Bk+ODCjZoAhTcu7v1EMd9DfzN9GqI8wbPAnzkSVJK4ym
-	zf/c1nKfLW3rS9VIDrQRUqKPKoCBIP0IydUPP0ujtjme848fo7O+5o3NWQVsY/1ZSJQpjITe3Csfu
-	5Q/sdmgFAZQW6hSsUyt8q9Hfjfw7CJ6BJpswQ7XQpdlrCAMofHoy9GRFrY6ZLzhuK060vbhnSjSS8
-	K2dAAFmhFL+KV4xMZwAF69Mjlu7YpIYIithxIJUnOlRdXDvZ4B3fZggso8QqNkjydrc3lrzHvC6G2
-	FH/6VtVw==;
+	bh=mGNKp41dLoQarYRFAgBYgP2W3X2bmSV52t4s/K3ryPI=; b=cuZc5HKC74IW+oJV6K8rr4/NSj
+	DxGKoY8tlOTnrM6i6Vf2vyxH0hO5UjL9Y5aEM8wxtzRVdDcot+crlPHxBoRshYG/hHsa3NRqsUUN4
+	3suwTrJSS2dSgAqzFKfncT7lw1APH4DAh6r6zTX+QSi9P2VYddaqI3I7KOxyqU+asB+iU1l2CL0Ce
+	cyzJQkEKvATsCyXUCcJXHb4nH9lDAMXGR0EM5JtZcObL0HpuQeNt5x+6DuQYOrriXaAjF2hp5v2GL
+	DMRfm211scm6TL2t5YSatWwdNUBagNaafH79e9oxw/L5balkOosjuFw9eIXxoGr/KzcDL4MlWnqE/
+	XwWtPWoA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbhe8-0000000G5gs-09dE;
-	Thu, 10 Dec 2026 17:09:32 +0000
-Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
+	id 1xbhiG-0000000G6fE-3Asb;
+	Thu, 10 Dec 2026 17:13:48 +0000
+Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbhe5-0000000G5gA-1fCt
+	id 1xbhiE-0000000G6dz-05d5
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 17:09:30 +0000
-Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so500845e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 09:09:28 -0800 (PST)
+	Thu, 10 Dec 2026 17:13:47 +0000
+Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so488105e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 09:13:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796922567; x=1797527367; darn=lists.infradead.org;
+        d=suse.com; s=google; t=1796922824; x=1797527624; darn=lists.infradead.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:date:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=HKO5fArd3KDf9p28kKBl+THaSpDK1psZzw4Df5kb0ec=;
-        b=aJb/QyFBWTpBpz/Mz7y+Bh/jiQow7C4dFlpISEbpL+Tfr0tc/pgERdOHaDWiONgd0p
-         7ty+nLvqtk4vpZWfZ1TwC3v2NQt5Ezwz0zWVsOGQlkp7O4v+o3XM631Ow06bPVZ7vjmK
-         xyzv0E1xLtuacTL/us4hlI8CNpmbxjsUqgTHItKxFwcwOhsq0thPTYe94Jy6/JjXmmSv
-         13qLF7Rl5De7rfGT2ujVjNtsy2zrUcu5Hn0RYFUsFQffuBGHeHE6047uQBv2eLNe8jYo
-         MU1bZybIq3DIT67W7KvSdfLO5KCwqHDBTbtMu6AT5bJFAM4Op4UFN51yXookWrhPkWKV
-         ZRqA==
+        bh=mGNKp41dLoQarYRFAgBYgP2W3X2bmSV52t4s/K3ryPI=;
+        b=fkgfawVgfd/yRmY/lIEKnG8ckwUhtb0EvEA7JUTKQT2om9FXtc5LeQaj+s9U/RTi6D
+         CKfXwMYNYoTzsdsoqhSHl8/dlmtKd299QR6eM18zbaxeUoIR2vzSDkF2vUs7kEw9FxMX
+         BlARR9qDFumwNw+7B3cykl+FTlQmwASW5PAIrl8raNLkp6GtveH+stWDg/61ZmAkUD3/
+         UUX9Rj+inoCEMevJenL/HDVdDEBrKqX59BIC1tK+nHk9kOAClTY2wtWhOKycKqm5Nlbn
+         FqbQ8lPojvmqfCaMigD+yeWCEX0jj07XOpyDRqnJkQgCErwaNU/vbAL7kMPzAg6/smV8
+         9l1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796922567; x=1797527367;
+        d=1e100.net; s=20260707; t=1796922824; x=1797527624;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HKO5fArd3KDf9p28kKBl+THaSpDK1psZzw4Df5kb0ec=;
-        b=WoJpxGilSQ5/c8n1fx30dpg+ZrxWv+puiAN2u6HIy1uICQ+a8DWZl/Pp9sipSb3LyI
-         52+qaSJQfbmhtrOgowsIQhfPYtDAnQrrp/Zc509nTedVuP3L01Jk73QzZpc7BTm4R914
-         Gv0yCZxx8tl4rEUh5iHFnjBIUCgNGJNZMfugn+8pjmzW/DuTjS8LxunRy0ZspaoMNZ/E
-         H70f8Vr+WotouvnNCma4RKmT/JAcXHHy0jUJodNjrbZJd7wXgCT8hrlO3OzE0j1TvaGY
-         boefV2I54LhiJY7wObQ3bM7y2SlSccWPJ2HMQVlgGnxA8UpEUe8YJUr98p2AVoZviI2v
-         ZT6w==
-X-Forwarded-Encrypted: i=1; AL+hErEZOHE4w+BtkEfXPX5hpA+2/Ily44whv4edNRgGloFbVIP/45kbQX0Ec/Rrn25PeIkDkWvffnnDKiXWhw6gd3V/@lists.infradead.org
-X-Gm-Message-State: APuU4Z+20216/S3g8F5tO5y0Qwq16R+YX9XUQ36wo4SWUytUm6rQrdFL
-	+8tS3EYXG9Qo8CjTXcvZB2etWSSM/mIpS7kuTjRkMSjrL5FDKlupzsWWgP0HqVVPQzo=
-X-Gm-Gg: AZFdTZcTtbyd0yjYsaCApQMW2F+mQVncctpvMl/Pq4WxscmaHuAGx+WON/nxlcizZ1W
-	yGHPYEKB1GAMfMce+A89vwUXV+hO8LyDHDd/3trxHszHjCIkPicSu4h4GLXotev86lK+E14JsbN
-	EYjkltKwX6E45mzc0d1IKRj24/r9F4OZBpRoyOgGovCCG2JMZx7QlSC9EnK1La/pPoJCBN/zgXl
-	Shfgl68KRKLcqKzgORHIix6PFIxGr7JNgfvFeQxBbMVMfQWm41g3/c+Mr6wk67IFDCY2UvdZnjx
-	AFXJg8QeQy+aNIm3JN2ko2atMwWyIMHhd0bwc483sReuOoC8nifUKdcV6hi812vAweUyT3OWiU8
-	44HY1TCPSaUbplZPM/0QzVzPh9IMhFng6Y2b3doS+EMlUk7HLz8gCMa6ncNPrKQxl+WKDnINn/c
-	nf/M4vSOOPtm3EIqpeB9pWJnwza8MagpkTp0N5RJUq915G0rdqIAJI5Rnja8CdqKU7fv2GE7Fbg
-	bWl4BfNpMHvNbeTSncc17fgcRcqU4LCqa9ng3QIxJ3RlOtKeHPY1QHpT9szR8qXBcUlEcZoZl/H
-	UgC4tXG4V+Qou0MjhRd8Kd70r7aj
-X-Received: by 2002:a05:600c:698c:b0:4bb:ef0d:80ea with SMTP id 5b1f17b1804b1-4bc0ed14adcmr118078085e9.8.1796922567348;
-        Thu, 10 Dec 2026 09:09:27 -0800 (PST)
+        bh=mGNKp41dLoQarYRFAgBYgP2W3X2bmSV52t4s/K3ryPI=;
+        b=ICgAom+lsvVjxtWmVt0l1VcyhhurYIUBLYH00Kodjqq4didsE6lh8/xdkXw1g9mFTM
+         CNQz6i9tR57Ymqx7C19ukTpRMXctY79FJE1hYb2rCw6VlWmSZOKoRZsknwlPa/4q8tVM
+         5Vc62UVXL0dLJkYl72bjmTJLNInZCbGfNMVDb9Q7XP73Osxw0U5fvvM6O5bQFVYz8oT8
+         5tu6PsQklPVqPDXy44WLMoe4KCOOJNbYX/xHzwzYZA/jCz+5z8Cc9fmPJiK9nmziS7jq
+         LU/MP79k7jVdw0BdHi/5/O2v2kSoEYP1HW7ScjnMt2KwI6nWDS6K0BnqPsEi+bXhiyp9
+         pQzQ==
+X-Forwarded-Encrypted: i=1; AL+hErFoyUKBLp2TdpzlL3voXA2SjxxwgwtwK+KV/TZ4E2lYTQhYQOxzH9tf0kUap0LrA49Sie1AdazJy3Z0n2ggCQFk@lists.infradead.org
+X-Gm-Message-State: APuU4Z+9mcHbdjB0Jop19vuqRUToBHAfFPUbnSi2WV/Jfw+/XhQSqhsR
+	IHisPMMCDD7jSUY/MRK2GAXatwvKV+lD1mPBUQeL5/O7vvPNeiGuyCgb+0G3Rwq067E=
+X-Gm-Gg: AZFdTZcj5a+Xhv4eJXt3FugVDDyIUEgcr0GRYxXlaec0mcwHUoqoC+9H8zXtiN5s+0M
+	v5KSY3xSbCJJZEGOd8IgH4A+e10j5FqDrX40hLQWUd3GLMNqYMPb24L9eOIHJdU/UQGOyJKOKkI
+	mabJqimHZ8X56eZiBFrOGLrJYfJJJzfRnxWajlI3a5hVlux+9hdbyC6GUqZjwbOZuab4qQZmJMQ
+	piB4nCN6ZhT197K4xrikGC4ANoO9cjvFrxK83jjpKy2HGkuKXAoYhqfor40N0TlnQiMEalhBqQV
+	ovxnZvXD+RNMNsjw5yTqxWRe0HDWAxVaAjQIfa4GiHXHbCaH7/0Z1J9ogxpdO1c40CT9sLn33Rj
+	A5oSatFWKGMa06cwAacPc+dF3kdlcLP7OfIONWcRZ21DnXOwcvKq5EDlRUjdZzA6gJfsMXZP2g+
+	E1UxqIw7fv94zuVgT2l+/88u0AqgY/vNAAjEUxmS7Qjgqqm83hnfwIpC2QKq3WeBuJ4/OyoB7AN
+	6HqMtcT177va50XYDPVcy09qE0rx/MLNVzgkROe2YIFZDNeZbEWZt9JLeiqCwrVRkBE/dtJ4fks
+	ksfl81qY7ZHHFbns5+lP4TAT+vpD
+X-Received: by 2002:a05:600c:8901:b0:4bc:25bd:de36 with SMTP id 5b1f17b1804b1-4bc25bddff7mr8802565e9.23.1796922824007;
+        Thu, 10 Dec 2026 09:13:44 -0800 (PST)
 Received: from localhost ([195.94.148.180])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2704c668sm4281445e9.4.2026.12.10.09.09.26
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e28834fda2sm3345728f8f.38.2026.12.10.09.13.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 09:09:26 -0800 (PST)
+        Thu, 10 Dec 2026 09:13:43 -0800 (PST)
 From: Andrea della Porta <andrea.porta@suse.com>
 X-Google-Original-From: Andrea della Porta <aporta@suse.de>
-Date: Thu, 10 Dec 2026 18:13:29 +0100
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Andrea della Porta <andrea.porta@suse.com>,
-	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+Date: Thu, 10 Dec 2026 18:17:47 +0100
+To: Andrea della Porta <andrea.porta@suse.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
 	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
@@ -94,22 +93,20 @@ Cc: Andrea della Porta <andrea.porta@suse.com>,
 	Maxime Ripard <mripard@kernel.org>,
 	Robin Murphy <robin.murphy@arm.com>,
 	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org
-Subject: Re: [PATCH v4 15/28] spi: bcm2835: Pass the CPU physical address of
- the FIFO to the DMA engine
-Message-ID: <axrduQnUtOfH5HYd@apocalypse>
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 27/28] ARM: dts: broadcom: Set the DMA flags of the
+ HDMI audio channel on BCM283x
+Message-ID: <axreuxCV17YU4GcL@apocalypse>
 References: <20261127122236.4976-1-andrea.porta@suse.com>
- <20261127122236.4976-16-andrea.porta@suse.com>
- <axDnQnO-R2jQOxB6@SMW015318>
+ <20261127122236.4976-28-andrea.porta@suse.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axDnQnO-R2jQOxB6@SMW015318>
+In-Reply-To: <20261127122236.4976-28-andrea.porta@suse.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_090929_468125_16D056FA 
-X-CRM114-Status: GOOD (  32.99  )
+X-CRM114-CacheID: sfid-20261210_091346_087278_376C12CB 
+X-CRM114-Status: GOOD (  20.78  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -129,130 +126,58 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Frank,
+Hi,
 
-On 21:51 Wed 02 Dec     , Frank Li wrote:
-> On Fri, Nov 27, 2026 at 01:22:05PM +0100, Andrea della Porta wrote:
-> > The addresses in struct dma_slave_config are CPU physical addresses, and
-> > the DMA controller driver is responsible for translating them into its
-> > own view of the bus. The driver instead reads the untranslated address
-> > out of its reg property, which only happens to be what the BCM2835 DMA
-> > controller expects because the DMA engine driver used the address
-> > verbatim.
-> >
-> > Now that the DMA engine driver translates slave addresses itself, use the
-> > CPU physical address of the register resource, which also gets rid of
-> > the open coded parsing of the DT node.
-> >
-> > Also zero-initialize the slave configuration: the TX channel only sets
-> > the destination address, while the DMA engine driver now maps every
-> > address that is provided.
-> >
-> > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
-> > ---
+On 13:22 Fri 27 Nov     , Andrea della Porta wrote:
+> The upper bits of the DMA specifier of the BCM2835 DMA controller carry
+> per-channel flags, which nothing uses in the upstream device trees so
+> far.
 > 
-> This is correct direction. Does it break bisect? SPI function before this
-> commit?
+> Request wide (128-bit) source reads and skip waiting for the AXI write
+> responses on the HDMI audio channel of BCM283x, as done for years by the
+> downstream Raspberry Pi device trees. This reduces the bus traffic
+> needed to feed the MAI FIFO.
+> 
+> BCM2711 is left alone: the downstream device trees route its HDMI audio
+> through the 40-bit channels, so there is no established set of flags for
+> its legacy channels.
+> 
+> Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
+> ---
+>  arch/arm/boot/dts/broadcom/bcm2835-common.dtsi | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+> diff --git a/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi b/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi
+> index 39eea8ce1058..77c7c13014d2 100644
+> --- a/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi
+> +++ b/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi
+> @@ -4,6 +4,8 @@
+>   * bcm2835, bcm2836 and bcm2837 implementations.
+>   */
+>  
+> +#include <dt-bindings/dma/brcm,bcm2835-dma.h>
+> +
+>  / {
+>  	interrupt-parent = <&intc>;
+>  
+> @@ -130,7 +132,8 @@ hdmi: hdmi@7e902000 {
+>  			clocks = <&clocks BCM2835_PLLH_PIX>,
+>  				 <&clocks BCM2835_CLOCK_HSM>;
+>  			clock-names = "pixel", "hdmi";
+> -			dmas = <&dma 17>;
+> +			dmas = <&dma (17 | BCM2835_DMA_FLAG_NO_WAIT_RESP |
+> +				      BCM2835_DMA_FLAG_WIDE_SOURCE)>;
 
-Bisectability is preserved, patch 14 implements bcm2835_dma_legacy_bus_addr()
-which will pass the bus address described in the DT as it is, making the old
-SPI driver work.
+Please wait to accept this patch, ongoing discussion here:
+https://lore.kernel.org/linux-arm-kernel/axqVdCya06yQCp6s@apocalypse/
 
-Regards,
+Thanks,
 Andrea
 
+>  			dma-names = "audio-rx";
+>  			status = "disabled";
+>  		};
+> -- 
+> 2.51.0
 > 
-> Frank
-> 
-> >  drivers/spi/spi-bcm2835.c | 27 ++++++++-------------------
-> >  1 file changed, 8 insertions(+), 19 deletions(-)
-> >
-> > diff --git a/drivers/spi/spi-bcm2835.c b/drivers/spi/spi-bcm2835.c
-> > index cc5748973281..c40157e4516a 100644
-> > --- a/drivers/spi/spi-bcm2835.c
-> > +++ b/drivers/spi/spi-bcm2835.c
-> > @@ -24,7 +24,6 @@
-> >  #include <linux/kernel.h>
-> >  #include <linux/module.h>
-> >  #include <linux/of.h>
-> > -#include <linux/of_address.h>
-> >  #include <linux/platform_device.h>
-> >  #include <linux/gpio/consumer.h>
-> >  #include <linux/gpio/machine.h> /* FIXME: using GPIO lookup tables */
-> > @@ -888,23 +887,12 @@ static void bcm2835_dma_release(struct spi_controller *ctlr,
-> >  }
-> >
-> >  static int bcm2835_dma_init(struct spi_controller *ctlr, struct device *dev,
-> > -			    struct bcm2835_spi *bs)
-> > +			    struct bcm2835_spi *bs, phys_addr_t phys_base)
-> >  {
-> > -	struct dma_slave_config slave_config;
-> > +	struct dma_slave_config slave_config = {};
-> >  	struct device *tx_dma_dev;
-> > -	const __be32 *addr;
-> > -	dma_addr_t dma_reg_base;
-> >  	int ret;
-> >
-> > -	/* base address in dma-space */
-> > -	addr = of_get_address(ctlr->dev.of_node, 0, NULL, NULL);
-> > -	if (!addr) {
-> > -		dev_err(dev, "could not get DMA-register address - not using dma mode\n");
-> > -		/* Fall back to interrupt mode */
-> > -		return 0;
-> > -	}
-> > -	dma_reg_base = be32_to_cpup(addr);
-> > -
-> >  	/* get tx/rx dma */
-> >  	ctlr->dma_tx = dma_request_chan(dev, "tx");
-> >  	if (IS_ERR(ctlr->dma_tx)) {
-> > @@ -926,7 +914,7 @@ static int bcm2835_dma_init(struct spi_controller *ctlr, struct device *dev,
-> >  	 * or, in case of an RX-only transfer, cyclically copies from the zero
-> >  	 * page to the FIFO using a preallocated, reusable descriptor.
-> >  	 */
-> > -	slave_config.dst_addr = (u32)(dma_reg_base + BCM2835_SPI_FIFO);
-> > +	slave_config.dst_addr = phys_base + BCM2835_SPI_FIFO;
-> >  	slave_config.dst_addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES;
-> >
-> >  	ret = dmaengine_slave_config(ctlr->dma_tx, &slave_config);
-> > @@ -967,9 +955,9 @@ static int bcm2835_dma_init(struct spi_controller *ctlr, struct device *dev,
-> >  	 * RX FIFO or, in case of a TX-only transfer, cyclically writes a
-> >  	 * precalculated value to the CS register to clear the RX FIFO.
-> >  	 */
-> > -	slave_config.src_addr = (u32)(dma_reg_base + BCM2835_SPI_FIFO);
-> > +	slave_config.src_addr = phys_base + BCM2835_SPI_FIFO;
-> >  	slave_config.src_addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES;
-> > -	slave_config.dst_addr = (u32)(dma_reg_base + BCM2835_SPI_CS);
-> > +	slave_config.dst_addr = phys_base + BCM2835_SPI_CS;
-> >  	slave_config.dst_addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES;
-> >
-> >  	ret = dmaengine_slave_config(ctlr->dma_rx, &slave_config);
-> > @@ -1355,6 +1343,7 @@ static int bcm2835_spi_probe(struct platform_device *pdev)
-> >  {
-> >  	struct spi_controller *ctlr;
-> >  	struct bcm2835_spi *bs;
-> > +	struct resource *res;
-> >  	int err;
-> >
-> >  	ctlr = devm_spi_alloc_host(&pdev->dev, sizeof(*bs));
-> > @@ -1377,7 +1366,7 @@ static int bcm2835_spi_probe(struct platform_device *pdev)
-> >  	bs = spi_controller_get_devdata(ctlr);
-> >  	bs->ctlr = ctlr;
-> >
-> > -	bs->regs = devm_platform_ioremap_resource(pdev, 0);
-> > +	bs->regs = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
-> >  	if (IS_ERR(bs->regs))
-> >  		return PTR_ERR(bs->regs);
-> >
-> > @@ -1394,7 +1383,7 @@ static int bcm2835_spi_probe(struct platform_device *pdev)
-> >
-> >  	bs->clk_hz = clk_get_rate(bs->clk);
-> >
-> > -	err = bcm2835_dma_init(ctlr, &pdev->dev, bs);
-> > +	err = bcm2835_dma_init(ctlr, &pdev->dev, bs, res->start);
-> >  	if (err)
-> >  		return err;
-> >
-> > --
-> > 2.51.0
-> >
 
