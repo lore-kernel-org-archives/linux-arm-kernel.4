@@ -2,67 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0A1D606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:38:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B548606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 11:46:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wfmlftd8;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=gLUplVrN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=r+1WFyFv;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hbyVMVD3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=zRJlcuvwAiiUaHEGWOdouPK3P2W6dwVcQ0TJwouqRzk=; b=wfmlftd80rN8gE
-	kDr8rvnlZaDPB8AqBzmnkvTRGeQS4Snw86SBfn5lfnSvSLMFy2jsP52oSpRxsCf3xYhiZtbGfiMgT
-	TUINzeY53+ZgkTrGEJbPTtnYEitaJ6qewh5wl4ehV8+x5qtdhUkxsgWNOcpkoQ7llZyhZO3clQN4P
-	d/8EQ5QLtddEBgrLs+vQ265rtF3bIVVjbIMvmT4RT8npzJRwBs8fAvRj5/Gz7JOfhuN+fbzga9RLB
-	TGDb8ewizVReIwdrUpn3g2n563m7FkiCICf/ovUvk58aZmSN5R7wron5a4b0IfdJ6JHGhAw9ROVrG
-	Cr8NeRFWagXK0hWk2jkA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=/Mtw8xbMaX0Nt3X/PVfEFb6xcuVWy06cn3/zgykACzA=; b=r+1WFyFv0rq4cN1DmXuObwRv9o
+	NZcaMqy6tsxBXdEdlEJnDvv3Fd+ckZMOIzPQZSTofo2M2Epcd5vjO55HDmHjegRkiaUyYZgt+lLOB
+	NUijhJdsjxjkbAv8MQzNZPoM03i4QyWl2zhI7Yev5ZGsxuLfKlBX+usTH1oMfHMhjPya0VuoHFrdK
+	JeFrMk38QZ5XDJ0S4zyEyvPoREkGYjmOiIn1z4hCAf7BK/wp61eGzDIeN9WrHxmlb7St9ESWDb1VJ
+	nmNN0dMf/9QnMCAd9dPhdQh51tRAz0MvfesFzsnjfFp3ultrZK/HvxgXxw7kL2VndgD9szkI9eiCo
+	egeopBAQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbcTy-0000000EouJ-2old;
-	Thu, 10 Dec 2026 11:38:42 +0000
-Received: from mail-m49198.qiye.163.com ([45.254.49.198])
+	id 1xbcaw-0000000Epiq-449o;
+	Thu, 10 Dec 2026 11:45:54 +0000
+Received: from mgamail.intel.com ([198.175.65.13])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbcTv-0000000Eosy-3kgx
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 11:38:41 +0000
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70751f46b;
-	Thu, 10 Dec 2026 19:38:36 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: krzk@kernel.org
-Cc: s.nawrocki@samsung.com,
-	peter.griffin@linaro.org,
-	alim.akhtar@samsung.com,
-	linusw@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-gpio@vger.kernel.org
-Subject: [PATCH 1/2] pinctrl: samsung: Detach chained IRQ handlers on probe failure
-Date: Thu, 10 Dec 2026 19:38:32 +0800
-Message-ID: <20261210113833.117434-2-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210113833.117434-1-liguangshuo@mail.sdu.edu.cn>
-References: <20261210113833.117434-1-liguangshuo@mail.sdu.edu.cn>
+	id 1xbcat-0000000EpiM-3ezD;
+	Thu, 10 Dec 2026 11:45:53 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796903152; x=1828439152;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=/Mtw8xbMaX0Nt3X/PVfEFb6xcuVWy06cn3/zgykACzA=;
+  b=hbyVMVD3vvRoXAIVKl8fdz54lV8Rvn2nf/0giUdvx1SCBMgMRPwwm36y
+   jubj9nBfqY2zIQrqMdssVETHaiyvF83WqMH6cgW1tFX7iXam1EqYTEh2K
+   lO/aSa/gZFXG0O15eJ16FMxrFOHWo6vEr7A+RAtlp2zCGv0Tm+aiT77A1
+   Q7GlhnRHdj/aKSsdjZc7GCyw3vZSzHQBMkTz7gP7FPyXLSm9dISwpfpII
+   TLZL8qMJahU0ojAdM8DJ/gRBsYVuxkaCNKk/gZdexIu36hSTBfonwzahS
+   Q9bZHOlEFJmvZdMvSHrmxM0IaZy5Kc6S+NJ/6+E6KiuJuntqnLHNQSbnQ
+   w==;
+X-CSE-ConnectionGUID: diVwOSJQT6WEaBazJ3hLrA==
+X-CSE-MsgGUID: Hl5Gpnk8Qu2gyIO2CZTLBA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5816652"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5816652"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 03:45:51 -0800
+X-CSE-ConnectionGUID: QL4BscOsQ0yw8zC/vUhm6Q==
+X-CSE-MsgGUID: lkbCUoGyQJ2rdMhRJkQ+GQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="16173062"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa010.fm.intel.com with ESMTP; 10 Dec 2026 03:45:46 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xbcal-000000005ux-0Txy;
+	Thu, 10 Dec 2026 11:45:43 +0000
+Date: Thu, 10 Dec 2026 19:45:16 +0800
+From: kernel test robot <lkp@intel.com>
+To: Rosen Penev <rosenp@gmail.com>, Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Ryder Lee <ryder.lee@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Kalle Valo <kvalo@kernel.org>,
+	Stanislaw Gruszka <sgruszka@redhat.com>
+Cc: oe-kbuild-all@lists.linux.dev, Shayne Chen <shayne.chen@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH mt76-fixes v1 4/9] wifi: mt76: mt76x02u: stop USB
+ register access after bus hang
+Message-ID: <20261210193936.i8gcNiK1-lkp@intel.com>
+References: <20261210001619.110708-5-rosenp@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25fbf832303a1kunmea708dff8fb7a
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaT0tDVklLGB5MGBlKH01NH1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=gLUplVrNZpujwjMOzOFya6VsZyBZ7OFCH0A10jhVTtVAgxOscCCdJtudmxAvTBMC2v7wxAEzl7HdRDe0SZMHdMukWEpI0uvWqsRzyrnlKsce0jH8aqhiD5soYBbezqZCT1s98DsUX2a6jCGHWO/glNnwIFTB7QCj7df22KEXn98=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=zRJlcuvwAiiUaHEGWOdouPK3P2W6dwVcQ0TJwouqRzk=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210001619.110708-5-rosenp@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_033840_191839_DE49E891 
-X-CRM114-Status: GOOD (  20.30  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261210_034552_012728_D89F7CA6 
+X-CRM114-Status: GOOD (  14.82  )
+X-Spam-Score: -5.2 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,240 +95,75 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Exynos and S3C64xx install chained handlers before GPIO registration
-and pinctrl_enable(). If either step fails, the parent IRQs retain
-pointers to freed handler data.
+Hi Rosen,
 
-Record the parent IRQs during EINT setup and add the cleanup resource
-last so the handlers are detached before their data is freed. Install
-the demultiplexers only once their lookup tables are ready.
+kernel test robot noticed the following build errors:
 
-We found this issue with a static analyzer we are developing to track
-memory objects that escape to kernel frameworks.
+[auto build test ERROR on wireless/main]
+[also build test ERROR on linus/master v7.4-rc6]
+[cannot apply to wireless-next/main next-20261209]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Fixes: 152a81a0b120 ("pinctrl: samsung: Finish initializing the gpios before registering them")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
- drivers/pinctrl/samsung/pinctrl-exynos.c  | 10 ++--
- drivers/pinctrl/samsung/pinctrl-s3c64xx.c | 16 +++---
- drivers/pinctrl/samsung/pinctrl-samsung.c | 62 +++++++++++++++++++++--
- drivers/pinctrl/samsung/pinctrl-samsung.h |  5 ++
- 4 files changed, 74 insertions(+), 19 deletions(-)
+url:    https://github.com/intel-lab-lkp/linux/commits/Rosen-Penev/wifi-mt76-mt76x02-keep-frames-with-a-bad-FCS-away-from-the-station/20261209-161611
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless.git main
+patch link:    https://lore.kernel.org/r/20261210001619.110708-5-rosenp%40gmail.com
+patch subject: [PATCH mt76-fixes v1 4/9] wifi: mt76: mt76x02u: stop USB register access after bus hang
+config: x86_64-rhel-9.4-bpf (https://download.01.org/0day-ci/archive/20261210/20261210193936.i8gcNiK1-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261210/20261210193936.i8gcNiK1-lkp@intel.com/reproduce)
 
-diff --git a/drivers/pinctrl/samsung/pinctrl-exynos.c b/drivers/pinctrl/samsung/pinctrl-exynos.c
-index c45da9f13411..ed79650316c2 100644
---- a/drivers/pinctrl/samsung/pinctrl-exynos.c
-+++ b/drivers/pinctrl/samsung/pinctrl-exynos.c
-@@ -830,9 +830,8 @@ __init int exynos_eint_wkup_init(struct samsung_pinctrl_drv_data *d)
- 			}
- 			weint_data[idx].irq = idx;
- 			weint_data[idx].bank = bank;
--			irq_set_chained_handler_and_data(irq,
--							 exynos_irq_eint0_15,
--							 &weint_data[idx]);
-+			samsung_eint_set_handler(d, irq, exynos_irq_eint0_15,
-+						 &weint_data[idx]);
- 		}
- 	}
- 
-@@ -851,9 +850,6 @@ __init int exynos_eint_wkup_init(struct samsung_pinctrl_drv_data *d)
- 		return -ENOMEM;
- 	muxed_data->nr_banks = muxed_banks;
- 
--	irq_set_chained_handler_and_data(irq, exynos_irq_demux_eint16_31,
--					 muxed_data);
--
- 	bank = d->pin_banks;
- 	idx = 0;
- 	for (i = 0; i < d->nr_banks; ++i, ++bank) {
-@@ -863,6 +859,8 @@ __init int exynos_eint_wkup_init(struct samsung_pinctrl_drv_data *d)
- 		muxed_data->banks[idx++] = bank;
- 	}
- 
-+	samsung_eint_set_handler(d, irq, exynos_irq_demux_eint16_31, muxed_data);
-+
- 	return 0;
- }
- 
-diff --git a/drivers/pinctrl/samsung/pinctrl-s3c64xx.c b/drivers/pinctrl/samsung/pinctrl-s3c64xx.c
-index 53c895f5d3c0..eb2d3e9bf9fc 100644
---- a/drivers/pinctrl/samsung/pinctrl-s3c64xx.c
-+++ b/drivers/pinctrl/samsung/pinctrl-s3c64xx.c
-@@ -508,7 +508,7 @@ static int s3c64xx_eint_gpio_init(struct samsung_pinctrl_drv_data *d)
- 		data->domains[nr_domains++] = bank->irq_domain;
- 	}
- 
--	irq_set_chained_handler_and_data(d->irq, s3c64xx_eint_gpio_irq, data);
-+	samsung_eint_set_handler(d, d->irq, s3c64xx_eint_gpio_irq, data);
- 
- 	return 0;
- }
-@@ -701,6 +701,7 @@ static int s3c64xx_eint_eint0_init(struct samsung_pinctrl_drv_data *d)
- 	struct device_node *np;
- 	struct samsung_pin_bank *bank;
- 	struct s3c64xx_eint0_data *data;
-+	unsigned int irqs[NUM_EINT0_IRQ];
- 	unsigned int i;
- 
- 	for_each_child_of_node(dev->of_node, np) {
-@@ -720,18 +721,12 @@ static int s3c64xx_eint_eint0_init(struct samsung_pinctrl_drv_data *d)
- 	data->drvdata = d;
- 
- 	for (i = 0; i < NUM_EINT0_IRQ; ++i) {
--		unsigned int irq;
--
--		irq = irq_of_parse_and_map(eint0_np, i);
--		if (!irq) {
-+		irqs[i] = irq_of_parse_and_map(eint0_np, i);
-+		if (!irqs[i]) {
- 			dev_err(dev, "failed to get wakeup EINT IRQ %d\n", i);
- 			of_node_put(eint0_np);
- 			return -ENXIO;
- 		}
--
--		irq_set_chained_handler_and_data(irq,
--						 s3c64xx_eint0_handlers[i],
--						 data);
- 	}
- 	of_node_put(eint0_np);
- 
-@@ -774,6 +769,9 @@ static int s3c64xx_eint_eint0_init(struct samsung_pinctrl_drv_data *d)
- 		}
- 	}
- 
-+	for (i = 0; i < NUM_EINT0_IRQ; ++i)
-+		samsung_eint_set_handler(d, irqs[i], s3c64xx_eint0_handlers[i], data);
-+
- 	return 0;
- }
- 
-diff --git a/drivers/pinctrl/samsung/pinctrl-samsung.c b/drivers/pinctrl/samsung/pinctrl-samsung.c
-index 646d3990152f..0fa4ebe4c190 100644
---- a/drivers/pinctrl/samsung/pinctrl-samsung.c
-+++ b/drivers/pinctrl/samsung/pinctrl-samsung.c
-@@ -20,10 +20,12 @@
- #include <linux/gpio/driver.h>
- #include <linux/init.h>
- #include <linux/io.h>
-+#include <linux/irq.h>
- #include <linux/irqdomain.h>
- #include <linux/of.h>
- #include <linux/platform_device.h>
- #include <linux/property.h>
-+#include <linux/rcupdate.h>
- #include <linux/seq_file.h>
- #include <linux/slab.h>
- #include <linux/spinlock.h>
-@@ -1253,6 +1255,37 @@ samsung_pinctrl_get_soc_data(struct samsung_pinctrl_drv_data *d,
- 	return ctrl;
- }
- 
-+struct samsung_eint_handlers {
-+	unsigned int count;
-+	unsigned int irqs[];
-+};
-+
-+void samsung_eint_set_handler(struct samsung_pinctrl_drv_data *d, unsigned int irq,
-+			      irq_flow_handler_t handler, void *data)
-+{
-+	struct samsung_eint_handlers *handlers = d->eint_handlers;
-+
-+	if (WARN_ON_ONCE(handlers->count >= d->nr_pins))
-+		return;
-+
-+	handlers->irqs[handlers->count++] = irq;
-+	irq_set_chained_handler_and_data(irq, handler, data);
-+}
-+
-+static void samsung_eint_release(struct device *dev, void *res)
-+{
-+	struct samsung_eint_handlers *handlers = res;
-+	unsigned int i;
-+
-+	for (i = 0; i < handlers->count; i++)
-+		irq_set_chained_handler(handlers->irqs[i], NULL);
-+
-+	/* Chained handlers run in hard IRQ context without IRQD_IRQ_INPROGRESS. */
-+	synchronize_rcu();
-+	for (i = 0; i < handlers->count; i++)
-+		irq_set_handler_data(handlers->irqs[i], NULL);
-+}
-+
- static int samsung_pinctrl_probe(struct platform_device *pdev)
- {
- 	struct samsung_pinctrl_drv_data *drvdata;
-@@ -1296,10 +1329,31 @@ static int samsung_pinctrl_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto err_put_banks;
- 
--	if (ctrl->eint_gpio_init)
--		ctrl->eint_gpio_init(drvdata);
--	if (ctrl->eint_wkup_init)
--		ctrl->eint_wkup_init(drvdata);
-+	if (ctrl->eint_gpio_init || ctrl->eint_wkup_init) {
-+		struct samsung_eint_handlers *handlers;
-+
-+		/* Each parent handles one or more pins. */
-+		handlers = devres_alloc(samsung_eint_release,
-+					struct_size(handlers, irqs, drvdata->nr_pins),
-+					GFP_KERNEL);
-+		if (!handlers) {
-+			ret = -ENOMEM;
-+			goto err_put_banks;
-+		}
-+		drvdata->eint_handlers = handlers;
-+
-+		if (ctrl->eint_gpio_init)
-+			ctrl->eint_gpio_init(drvdata);
-+		if (ctrl->eint_wkup_init)
-+			ctrl->eint_wkup_init(drvdata);
-+
-+		/* Detach the handlers before releasing any of their data. */
-+		if (handlers->count)
-+			devres_add(dev, handlers);
-+		else
-+			devres_free(handlers);
-+		drvdata->eint_handlers = NULL;
-+	}
- 
- 	if (ctrl->pud_value_init)
- 		ctrl->pud_value_init(drvdata);
-diff --git a/drivers/pinctrl/samsung/pinctrl-samsung.h b/drivers/pinctrl/samsung/pinctrl-samsung.h
-index bb02fb49b2af..eda5f8a00a4a 100644
---- a/drivers/pinctrl/samsung/pinctrl-samsung.h
-+++ b/drivers/pinctrl/samsung/pinctrl-samsung.h
-@@ -302,6 +302,7 @@ struct samsung_pin_ctrl {
-  *             through samsung_pinctrl_drv_data, not samsung_pin_bank).
-  * @dev: device instance representing the controller.
-  * @irq: interrpt number used by the controller to notify gpio interrupts.
-+ * @eint_handlers: chained interrupt handlers installed during EINT setup.
-  * @pclk: optional bus clock if required for accessing registers
-  * @ctrl: pin controller instance managed by the driver.
-  * @pctl: pin controller descriptor registered with the pinctrl subsystem.
-@@ -322,6 +323,7 @@ struct samsung_pinctrl_drv_data {
- 	void __iomem			*virt_base;
- 	struct device			*dev;
- 	int				irq;
-+	struct samsung_eint_handlers	*eint_handlers;
- 	struct clk			*pclk;
- 
- 	struct pinctrl_desc		pctl;
-@@ -380,6 +382,9 @@ struct samsung_pmx_func {
- 	u32			val;
- };
- 
-+void samsung_eint_set_handler(struct samsung_pinctrl_drv_data *d, unsigned int irq,
-+			      irq_flow_handler_t handler, void *data);
-+
- /* list of all exported SoC specific data */
- extern const struct samsung_pinctrl_of_match_data artpec8_of_data;
- extern const struct samsung_pinctrl_of_match_data artpec9_of_data;
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261210193936.i8gcNiK1-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   drivers/net/wireless/mediatek/mt76/mt76x2/usb.c: In function 'mt76x2u_resume':
+>> drivers/net/wireless/mediatek/mt76/mt76x2/usb.c:126:9: error: 'mdev' undeclared (first use in this function); did you mean 'dev'?
+     126 |         mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
+         |         ^~~~
+         |         dev
+   drivers/net/wireless/mediatek/mt76/mt76x2/usb.c:126:9: note: each undeclared identifier is reported only once for each function it appears in
+
+
+vim +126 drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
+
+   112	
+   113	static int __maybe_unused mt76x2u_resume(struct usb_interface *intf)
+   114	{
+   115		struct mt76x02_dev *dev = usb_get_intfdata(intf);
+   116		int err;
+   117	
+   118		err = mt76u_resume_rx(&dev->mt76);
+   119		if (err < 0)
+   120			goto err;
+   121	
+   122		err = mt76x2u_init_hardware(dev);
+   123		if (err < 0)
+   124			goto err;
+   125	
+ > 126		mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
+   127	
+   128		return 0;
+   129	
+   130	err:
+   131		mt76x2u_cleanup(dev);
+   132		return err;
+   133	}
+   134	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
