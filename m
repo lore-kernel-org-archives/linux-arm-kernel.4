@@ -2,72 +2,57 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F27860A3821
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 15:00:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F77260A3831
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 15:00:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IZhu3i0T;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=iraa/jZF;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=v6kd9ruo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UWascHvD;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=uZFW/Nsk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=l4Bn2uPqq7VP0SDyrb25gOKQw6Ath76c+7toxC2VQ9o=; b=IZhu3i0TXanZ1o
-	8WmBlL89afpQnJCYrIdTV6bBm5EdhongJteadveq//0fLjOpeJ8VNNf3lKiDBcB4hIJaR2Mf6vBF3
-	4crQR/38R5YlVTnHZqSeAme8jmFq9VEZLbufuI0zWo7PszRVUPOxw3b060jMgKxeslvgqTttU7vOS
-	cLGhAPTHwewNKvQf8VdEh0e8IDZEO6beg6JwUzYwkSTmq8x/LKGUqMyFW9F3k3XZoD11FsZiqFED3
-	b2IHC2QfEbCpA0WsuITQCofcSqS3VeMLQPd3hQlkcpH2m6YrgDY2fTwUbc+6l5yJuT1Bw5suH6kJB
-	f5NYts1HIyxlp0En+RXw==;
+	List-Owner; bh=QExzC0/tdOHy+bHkRmje74+gLteeEqsxTTyiKgpTefc=; b=UWascHvD6g/QVF
+	keUPhGxtS43fMJhsGEcCYT0rANhsQdvfqOHCeumgHdJL6rZX3yd007xS4wIOw2fvIzMG+CRTn+QKg
+	D84Gp8z5749Z4ys27SQoIJER7/R1uI+vVGzxKXpwNZbEWu2DHBGy2OJxZWmQ32RIDV95A/+pJw6pa
+	zC4y+q0DrdxNQ2WZJr6+JWuauVMvLYZ/0ilYBvn3kBwA9mhD+bA8Nwcu2jNKiCoqZZuC+/XamRNEN
+	nEnZIZpNTKUK5G2aqzVarXdEtyKejpC1Efa2/urRVL6jJi7hheKs+wxyD2fZX41PIIiX3AsgimiBD
+	vaGXKnWn5yK7QmzxFgnQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfcz-0000000Few9-3Ijd;
-	Thu, 10 Dec 2026 15:00:13 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfcy-0000000Feuq-39Qz;
-	Thu, 10 Dec 2026 15:00:12 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
-	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=l4Bn2uPqq7VP0SDyrb25gOKQw6Ath76c+7toxC2VQ9o=; b=iraa/jZFpJcEKeLNjkaYATrGtS
-	bGMMX8kIqLo8xqiFBUhv4F1U20u7CZzK/6NzjY+8fILvjh+IWghPqHQeCbxD6F9W5doUzR6rckSkQ
-	l+jXss1sRNt9z4de32fd3kGYY9l1O71gJnq6MFSr7Z9fwMz+s+DMtDm+nmk9RI3BiEakkCLYocsvL
-	0e87ZO5Mwch1jtFwi33YsHs5W/DKpchhtwNeQgPrSDaEviQfXsexCFjyQSirVPuFzKJy/oKedkq5F
-	bQdJlbAhW8kr7R9POLgJ82waO7RjriZqJS5V2lyaeh7Ig/m+qnc6I3CMhXzNJ2A0GXNNhfSlManKv
-	2PV21NbA==;
+	id 1xbfd4-0000000Ff0p-0yUU;
+	Thu, 10 Dec 2026 15:00:18 +0000
 Received: from smtpout-03.galae.net ([185.246.85.4])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfcv-00000001mwn-2p6w;
-	Thu, 10 Dec 2026 15:00:11 +0000
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbfci-0000000FeZQ-3LpO;
+	Thu, 10 Dec 2026 15:00:13 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id ABA6C4E4194F;
-	Thu, 10 Dec 2026 15:00:08 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 033D34E41949;
+	Thu, 10 Dec 2026 14:59:55 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 759DF604ED;
-	Thu, 10 Dec 2026 15:00:08 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2025C11ED12C4;
-	Thu, 10 Dec 2026 16:00:02 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id CA7B8604ED;
+	Thu, 10 Dec 2026 14:59:54 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A1B0211ED12D7;
+	Thu, 10 Dec 2026 15:59:47 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796914805; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796914792; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=l4Bn2uPqq7VP0SDyrb25gOKQw6Ath76c+7toxC2VQ9o=;
-	b=v6kd9ruoXXsOiVtzgz3z2VIDNi0NAn9TtW4OqXK54sZRfb5N1DtcNzo1tQMDD36lJl4wyW
-	/gD8iTGW9egx0EQru+Z/vl4xN650/bjMkuujgFR5K9U/Vq3QRFzrKHrYTJ5q0BIwphG3Un
-	KHFgvPgkxLJha5mn0Zenutuc4KEaKDTadjPR6+hWaklVTAc9l5b1lcIAA6Km9n2FTPifJG
-	0VF7oH8EP529WPCU0yZCqwcjfNAY0rAHYdkft+pRlqg/scGcnTnDAtQQSQFPJgLyXXWwC1
-	K0dbE4y6tf0jWSyNqhdM1BahvV6ESW5FD1ZQJOoK6yLQ5kFj97c8qgC9vMYkEw==
+	bh=QExzC0/tdOHy+bHkRmje74+gLteeEqsxTTyiKgpTefc=;
+	b=uZFW/Nsk1J2G4Gbzf0Bhjt9RxKnHpmyT35zCXfmJUvAB0TZLu+YbimiIt3VVD7Q/D8Z6+c
+	UvWwMLNGWmEZ1wZgMj/Oci6wcJVtHvFkvoA/SC8uBbwjAoOjfRy19dx+rd0MX1PiycX5rJ
+	f1PTKwnHsWF/LNb88tQwrX+6hGz6muDggxnDlRYLxgT726ZtpErmPjSfk2Mcir6+eNjPgM
+	Id5327pALabP4cOB8CMdwqo4ya0fnYh+mNUzuaoOuFTpG8SwzwZC6qavQyg/hkkwrLTjIZ
+	ybmDMLwHNb+fATiwNRMbD30Kg84miwudEyZ0Qt0dl1VrsY7Z6d2dWaNYMXA7Ew==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Thu, 10 Dec 2026 15:57:29 +0100
-Subject: [PATCH v3 21/21] phy: cadence-torrent: allow forcing a PHY
- re-configuration
+Date: Thu, 10 Dec 2026 15:57:26 +0100
+Subject: [PATCH v3 18/21] phy: cadence-torrent: rework suspend/resume to
+ restore link config
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-phy-cadence-torrent-ng-v3-21-2ccdd4be45dd@bootlin.com>
+Message-Id: <20261210-phy-cadence-torrent-ng-v3-18-2ccdd4be45dd@bootlin.com>
 References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
 In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -98,9 +83,9 @@ Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>,
 X-Mailer: b4 0.17-dev
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_150009_824263_0F5D0ED3 
-X-CRM114-Status: GOOD (  16.44  )
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261210_065957_153476_1F313C3E 
+X-CRM114-Status: GOOD (  29.11  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -119,50 +104,419 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In case the Torrent PHY was configured by the bootloader, the driver
-currently detects it as "already configured" and skips configuring it at
-probe, relying on the bootloader's programming. While this is usually
-desired, it can be useful to be able to reconfigure the PHY completely.
+Rework the suspend/resume paths so the ref clocks are only torn down
+when needed, and the PHY configuration is restored on resume if it was
+lost.
 
-Add a module parameter that, when set, ignores the "already configured"
-state at probe and always re-configures the PHY from scratch, by first
-putting it in reset. This is convenient for debugging and for platforms
-where the bootloader configuration cannot be trusted.
+On suspend, the ref clocks are now unprepared and the APB reset asserted
+only when no link is still powered on (nb_phy_on == 0), i.e. when every
+link went through phy_power_off() first. The per-link and global reset
+states are left to the power transitions; previously the ref clocks were
+unconditionally unprepared and all the resets forced.
+
+On resume, after enabling the APB and re-initializing the ref clocks if
+needed, the driver checks whether the PHY needs to be reconfigured. If
+the PHY is in reset, no link is powered on, a reference clock frequency
+was initialized or changed, or the configuration was lost, then all the
+links and the PHY are put in reset, tp_configure_links() reprograms the
+PHY, and the resets are restored to their previous states. Powered-on
+links that are not held in reset are then started.
+
+To track the reset states, struct tp_link and struct tp_data gain
+rst_asserted flags, updated by the new tp_control_link_reset() and
+tp_control_phy_reset() helpers during normal reset transitions.
+
+Move CLK_ANY to zero in the cdns_torrent_ref_clk enum so that the
+reference clock rates in a zero-initialized tp_data structure default
+to CLK_ANY until they are determined.
 
 Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- drivers/phy/cadence/phy-cadence-torrent.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ drivers/phy/cadence/phy-cadence-torrent.c | 226 +++++++++++++++++++++---------
+ 1 file changed, 163 insertions(+), 63 deletions(-)
 
 diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index fb5bacdda3af..984d89b34df5 100644
+index 6e36a19053df..5b159aa15633 100644
 --- a/drivers/phy/cadence/phy-cadence-torrent.c
 +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -21,6 +21,11 @@
- #include <linux/platform_device.h>
- #include <linux/reset.h>
+@@ -301,11 +301,11 @@ enum cdns_torrent_phy_type {
+ };
  
-+static bool tp_force_reconfigure;
-+module_param_named(force_reconfigure, tp_force_reconfigure, bool, 0444);
-+MODULE_PARM_DESC(force_reconfigure,
-+		 "Always re-configure the Torrent PHY at probe, even if already configured.");
+ enum cdns_torrent_ref_clk {
++	CLK_ANY,
+ 	CLK_19_2_MHZ,
+ 	CLK_25_MHZ,
+ 	CLK_100_MHZ,
+ 	CLK_156_25_MHZ,
+-	CLK_ANY,
+ };
+ 
+ enum cdns_torrent_ssc_mode {
+@@ -348,6 +348,7 @@ struct tp_link {
+ 	u8 num_lanes;
+ 	u8 max_lanes;
+ 	u16 bit_rate; /* in Mb/s */
++	bool rst_asserted;
+ 	enum cdns_torrent_ssc_mode ssc_mode;
+ };
+ 
+@@ -369,6 +370,7 @@ struct tp_data {
+ 
+ 	bool already_configured;
+ 	bool ref_clks_initialized;
++	bool rst_asserted;
+ 	u8 mask_used_lanes;
+ 	u8 nb_phy_on;
+ 
+@@ -1523,49 +1525,60 @@ static int tp_phy_configure(struct phy *phy, union phy_configure_opts *opts)
+ 	return ret;
+ }
+ 
+-static int tp_phy_on(struct phy *phy)
++static int tp_control_phy_reset(struct tp_data *tp_data, bool assert_reset)
+ {
+-	struct tp_link *link = phy_get_drvdata(phy);
+-	struct tp_data *tp_data = dev_get_drvdata(phy->dev.parent);
+-	u16 val;
+ 	int ret;
+ 
+-	guard(mutex)(&tp_data->lock);
+-
+-	if (tp_data->nb_phy_on == 0) {
+-		/* Take the PHY out of reset */
++	if (assert_reset)
++		ret = reset_control_assert(tp_data->phy_rst);
++	else
+ 		ret = reset_control_deassert(tp_data->phy_rst);
+-		if (ret)
+-			return ret;
+-	}
+-
+-	/* Take the PHY lane group out of reset */
+-	ret = reset_control_deassert(link->lnk_rst);
+-	if (ret)
+-		goto failed;
+-
+-	/*
+-	 * Wait for cmn_ready assertion
+-	 * PHY_PMA_CMN_CTRL1[0] == 1
+-	 */
 +
- #define DEFAULT_NUM_LANES	4
- #define MAX_NUM_LANES		8
- #define DEFAULT_MAX_BIT_RATE	8100 /* in Mbps */
-@@ -5132,7 +5137,12 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
++	if (!ret)
++		tp_data->rst_asserted = assert_reset;
++
++	return ret;
++}
++
++static int tp_control_link_reset(struct tp_link *link, bool assert_reset)
++{
++	int ret;
++
++	if (assert_reset)
++		ret = reset_control_assert(link->lnk_rst);
++	else
++		ret = reset_control_deassert(link->lnk_rst);
++
++	if (!ret)
++		link->rst_asserted = assert_reset;
++
++	return ret;
++}
++
++static int tp_start_link(const struct tp_data *tp_data, const struct tp_link *link)
++{
++	u16 val;
++	int ret;
++
++	/* Wait for cmn_ready assertion PHY_PMA_CMN_CTRL1[0] == 1 */
+ 	ret = read_poll_timeout(tp_reg_read, val, val & 1, 1000, PLL_LOCK_TIMEOUT, false,
+ 				&tp_data->reg_phy_pma_common_cdb, PHY_PMA_CMN_CTRL1);
+ 	if (ret < 0) {
+ 		dev_err(tp_data->dev, "Timeout waiting for CMN ready\n");
+-		goto failed;
++		return ret;
+ 	}
+ 
+ 	if (tp_data->already_configured) {
+ 		/* Give 5ms to 10ms delay for the PIPE clock to be stable */
+ 		usleep_range(5000, 10000);
+-		goto started;
++		return 0;
+ 	}
+ 
+ 	if (link->phy_type == TYPE_DP) {
+ 		ret = tp_dp_run(tp_data, link);
+ 		if (ret < 0) {
+ 			dev_err(tp_data->dev, "Failed to start DisplayPort link\n");
+-			goto failed;
++			return ret;
+ 		}
+ 	} else if (link->phy_type == TYPE_PCIE || link->phy_type == TYPE_USB) {
+ 		const struct tp_reg_base *reg_base = &tp_data->reg_phy_pcs_lane_cdb[link->mlane];
+@@ -1575,18 +1588,44 @@ static int tp_phy_on(struct phy *phy)
+ 					PHY_PCS_ISO_LINK_CTRL);
+ 		if (ret < 0) {
+ 			dev_err(tp_data->dev, "Timeout waiting for PHY status ready\n");
+-			goto failed;
++			return ret;
+ 		}
+ 	}
+ 
+-started:
++	return 0;
++}
++
++static int tp_phy_on(struct phy *phy)
++{
++	struct tp_link *link = phy_get_drvdata(phy);
++	struct tp_data *tp_data = dev_get_drvdata(phy->dev.parent);
++	int ret;
++
++	guard(mutex)(&tp_data->lock);
++
++	if (tp_data->nb_phy_on == 0) {
++		/* Take the PHY out of reset */
++		ret = tp_control_phy_reset(tp_data, false);
++		if (ret)
++			return ret;
++	}
++
++	/* Take the PHY lane group out of reset */
++	ret = tp_control_link_reset(link, false);
++	if (ret)
++		goto failed;
++
++	ret = tp_start_link(tp_data, link);
++	if (ret)
++		goto failed;
++
+ 	tp_data->nb_phy_on++;
+ 	return 0;
+ 
+ failed:
+-	reset_control_assert(link->lnk_rst);
++	tp_control_link_reset(link, true);
+ 	if (tp_data->nb_phy_on == 0)
+-		reset_control_assert(tp_data->phy_rst);
++		tp_control_phy_reset(tp_data, true);
+ 
+ 	return ret;
+ }
+@@ -1599,12 +1638,12 @@ static int tp_phy_off(struct phy *phy)
+ 
+ 	guard(mutex)(&tp_data->lock);
+ 
+-	ret = reset_control_assert(link->lnk_rst);
++	ret = tp_control_link_reset(link, true);
  	if (ret)
- 		goto cleanup;
+ 		return ret;
  
--	tp_data->already_configured = tp_is_already_configured(tp_data);
-+	/* When forced, ignore a configuration left by the bootloader and always
-+	 * re-configure the PHY from scratch.
-+	 */
-+	if (!tp_force_reconfigure)
-+		tp_data->already_configured = tp_is_already_configured(tp_data);
+ 	if (tp_data->nb_phy_on == 1) {
+-		ret = reset_control_assert(tp_data->phy_rst);
++		ret = tp_control_phy_reset(tp_data, true);
+ 		if (ret)
+ 			return ret;
+ 	}
+@@ -2535,27 +2574,38 @@ static int tp_ref_clk_init(const struct tp_data *tp_data, struct clk *clk, const
+ 	return ret;
+ }
+ 
+-static int tp_ref_clks_init(struct tp_data *tp_data)
++static int tp_ref_clks_init(struct tp_data *tp_data, bool *changed)
+ {
++	enum cdns_torrent_ref_clk ref_clk_rate;
+ 	int ret;
+ 
+ 	if (tp_data->ref_clks_initialized)
+ 		return 0;
+ 
+-	ret = tp_ref_clk_init(tp_data, tp_data->clk, "main", &tp_data->ref_clk_rate);
++	ret = tp_ref_clk_init(tp_data, tp_data->clk, "main", &ref_clk_rate);
+ 	if (ret)
+ 		return ret;
+ 
++	if (ref_clk_rate != tp_data->ref_clk_rate) {
++		tp_data->ref_clk_rate = ref_clk_rate;
++		*changed = true;
++	}
 +
+ 	if (!tp_data->clk1) {
+-		tp_data->ref_clk1_rate = tp_data->ref_clk_rate;
++		ref_clk_rate = tp_data->ref_clk_rate;
+ 	} else {
+-		ret = tp_ref_clk_init(tp_data, tp_data->clk1, "PLL1", &tp_data->ref_clk1_rate);
++		ret = tp_ref_clk_init(tp_data, tp_data->clk1, "PLL1", &ref_clk_rate);
+ 		if (ret) {
+ 			clk_disable_unprepare(tp_data->clk);
+ 			return ret;
+ 		}
+ 	}
+ 
++	if (ref_clk_rate != tp_data->ref_clk1_rate) {
++		tp_data->ref_clk1_rate = ref_clk_rate;
++		*changed = true;
++	}
++
+ 	tp_data->ref_clks_initialized = true;
+ 	return 0;
+ }
+@@ -2817,18 +2867,20 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 
+ 	tp_data->already_configured = tp_is_already_configured(tp_data);
  	if (!tp_data->already_configured) {
- 		bool ref_clk_changed = false;
+-		ret = tp_ref_clks_init(tp_data);
++		bool ref_clk_changed = false;
++
++		ret = tp_ref_clks_init(tp_data, &ref_clk_changed);
+ 		if (ret)
+ 			goto cleanup;
+ 
+ 		/* First be sure that all the links and the torrent PHY are in reset */
+ 		for (u8 i = 0; i < tp_data->nb_links; ++i) {
+-			ret = reset_control_assert(tp_data->links[i].lnk_rst);
++			ret = tp_control_link_reset(&tp_data->links[i], true);
+ 			if (ret)
+ 				goto cleanup;
+ 		}
+ 
+-		ret = reset_control_assert(tp_data->phy_rst);
++		ret = tp_control_phy_reset(tp_data, true);
+ 		if (ret)
+ 			goto cleanup;
+ 
+@@ -3044,7 +3096,7 @@ static void tp_refclk_driver_suspend(struct tp_data *tp_data)
+ 	refclk_driver->parent_index = tp_refclk_driver_get_parent(hw);
+ }
+ 
+-static int tp_refclk_driver_resume(struct tp_data *tp_data)
++static int tp_refclk_driver_resume(const struct tp_data *tp_data)
+ {
+ 	struct clk_hw *hw = tp_data->clk_hw_data->hws[CDNS_TORRENT_REFCLK_DRIVER];
+ 	struct tp_refclk_driver *refclk_driver = tp_refclk_driver_to_clk_data(hw);
+@@ -3054,52 +3106,100 @@ static int tp_refclk_driver_resume(struct tp_data *tp_data)
+ 
+ static int tp_suspend_noirq(struct device *dev)
+ {
++	int ret = 0;
+ 	struct tp_data *tp_data = dev_get_drvdata(dev);
+-	int i;
+ 
+ 	tp_refclk_driver_suspend(tp_data);
+ 
+-	reset_control_assert(tp_data->phy_rst);
+-	reset_control_assert(tp_data->apb_rst);
+-	for (i = 0; i < tp_data->nb_links; i++)
+-		reset_control_assert(tp_data->links[i].lnk_rst);
+-
+ 	tp_data->already_configured = false;
+-	tp_ref_clks_uninit(tp_data);
++	if (!tp_data->nb_phy_on) {
++		tp_ref_clks_uninit(tp_data);
++		ret = reset_control_assert(tp_data->apb_rst);
++	}
+ 
+-	return 0;
++	return ret;
+ }
+ 
+ static int tp_resume_noirq(struct device *dev)
+ {
++	int ret;
++	bool ref_clk_changed = false;
+ 	struct tp_data *tp_data = dev_get_drvdata(dev);
+-	int node = tp_data->nb_links;
+-	int ret, i;
++
++	/* Enable APB unconditionally */
++	ret = reset_control_deassert(tp_data->apb_rst);
++	if (ret)
++		return ret;
+ 
+ 	ret = tp_refclk_driver_resume(tp_data);
+ 	if (ret)
+-		return ret;
++		goto failed;
+ 
+-	ret = tp_ref_clks_init(tp_data);
++	ret = tp_ref_clks_init(tp_data, &ref_clk_changed);
+ 	if (ret)
+-		return ret;
++		goto failed;
+ 
+-	/* Enable APB */
+-	reset_control_deassert(tp_data->apb_rst);
++	/* Check if the torrent PHY needs to be reconfigured:
++	 *  - If the PHY are in reset, it is safer to force a re-configuration in this case,
++	 *  - If the reference clock frequency was initialized or changed,
++	 *  - If the configuration was lost.
++	 */
++	if (tp_data->rst_asserted || !tp_data->nb_phy_on || ref_clk_changed ||
++	    !tp_is_already_configured(tp_data)) {
++		/* First be sure that all the links and the torrent PHY are in reset */
++		for (u8 i = 0; i < tp_data->nb_links; ++i) {
++			ret = reset_control_assert(tp_data->links[i].lnk_rst);
++			if (ret)
++				goto failed;
++		}
+ 
+-	ret = tp_configure_links(tp_data);
+-	if (ret)
+-		goto put_lnk_rst;
++		ret = reset_control_assert(tp_data->phy_rst);
++		if (ret)
++			goto failed;
++
++		/* Then configure all the registers */
++		ret = tp_configure_links(tp_data);
++		if (ret)
++			goto failed;
++
++		/* Restore resets in previous state */
++		if (!tp_data->rst_asserted) {
++			ret = reset_control_deassert(tp_data->phy_rst);
++			if (ret)
++				goto failed;
++		}
++
++		for (u8 i = 0; i < tp_data->nb_links; ++i) {
++			struct tp_link *link = &tp_data->links[i];
++
++			if (!link->rst_asserted) {
++				ret = reset_control_deassert(link->lnk_rst);
++				if (ret)
++					goto failed;
++			}
++		}
++	}
++
++	/* For each link, if it was powered on and not held in reset,
++	 * wait for the link to start up.
++	 */
++	for (u8 i = 0; i < tp_data->nb_links; ++i) {
++		const struct tp_link *link = &tp_data->links[i];
++
++		if (link->phy->power_count && !link->rst_asserted) {
++			ret = tp_start_link(tp_data, link);
++			if (ret)
++				goto failed;
++		}
++	}
+ 
+ 	return 0;
+ 
+-put_lnk_rst:
+-	for (i = 0; i < node; i++)
+-		reset_control_assert(tp_data->links[i].lnk_rst);
+-	reset_control_assert(tp_data->apb_rst);
+-
+-	tp_ref_clks_uninit(tp_data);
++failed:
++	for (u8 i = 0; i < tp_data->nb_links; ++i)
++		tp_control_link_reset(&tp_data->links[i], true);
+ 
++	tp_control_phy_reset(tp_data, true);
+ 	return ret;
+ }
  
 
 -- 
