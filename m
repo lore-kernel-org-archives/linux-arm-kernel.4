@@ -2,72 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E965606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 20:41:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA1E6606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 20:42:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M7Xq1LNS;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1KNumPy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bcXB83IH;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ehIRk4Sm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:References:In-Reply-To:To:From:Subject:Cc:
+	Message-Id:Date:Content-Type:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hVY4iyqNrPhdW+V/kGJDBbHMzlbkZ0xKk8yw8qXsi5s=; b=M7Xq1LNSFMw54te91n2ydxc+6u
-	Ry5usoAaT3qkyFZwsjCg8FC2Kv7aOLJ+h0d+ankb5PHrzL19A/25HtZZYONX38H1B2aWHN+9HAnUh
-	xysJkl5tOMmRBEWYLr8SRH6sc63dDCADq31XCghD0nAXjxKOr2TvvHJPd8CMimbhvrBCE5y89RzgL
-	Bmp3XAVtK5Ds4ss5spdzibEuNTq5B4BUqA75w4TqfKRZW4C2dvWTmIBVb/RVlVZ3ly+QsIulcwrMv
-	1PUqJsDNfRUY0mCTNoJEdlib+XUFZNNK5jpw+CumZ1V+HSnlx0KwS8X7O3C+vDCi8xw8u24SvNU5o
-	3CvzjzNg==;
+	bh=SVR7xA199FlN1QMFxJVLQrP+Rle6kBxZaD3Opp4+TE8=; b=bcXB83IHKW3TMTXBj4reV5X3nX
+	9aPk1BAI0LOJkejlr05A9RzxD/my9H/gZOMoJzVUwVb12hNC9A6+WusyoyHGs6J8P5rVzRuZ2+ezj
+	ux/+xw6cmmTpOAp9psuSFoycayB63D+Tj8VEfpWmX6/LjgVKQqJfwqvxv7kuU6AeLv4oq8FAW7e4U
+	iJsg9+BsDvbfWX/2lywX0yKbHUglIYapabdJDXPIN0RBx96ekj0jlDLojGow07hgYp73zt8xU2/7I
+	EG2OKrLi/nVN9bcgEgtX6leiT96MXR4uNJAiwzhKn96buyvxqzm2qAFH67z+Qq404TorEgqZpTIoI
+	iAHgNX0Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbkxA-0000000GZAK-0aw4;
-	Thu, 10 Dec 2026 20:41:24 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbkyT-0000000GZUh-2So4;
+	Thu, 10 Dec 2026 20:42:45 +0000
+Received: from mail-ua1-x92b.google.com ([2607:f8b0:4864:20::92b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbkx7-0000000GZ9S-0q8V;
-	Thu, 10 Dec 2026 20:41:21 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9CE7760CDF;
-	Thu, 10 Dec 2026 20:41:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CB0F1F0092B;
-	Thu, 10 Dec 2026 20:41:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796935280;
-	bh=hVY4iyqNrPhdW+V/kGJDBbHMzlbkZ0xKk8yw8qXsi5s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d1KNumPyGJIHGGTE0XxhjuWubhDuR8dCI4I8QIXISl3ujCbLscTLFVNZYBkbwIEBn
-	 z+53uOJ0naQXXFKyO3NxmPtg87yJ7MDE8TLdanVhVOLSl8O9JJ8LZp9hmqpccXHUbc
-	 N3cHNsDExtC35Zm5+gkF5XvCsJaioXdTeZTNeKmIueRHXv+VZxUvXKceD5VBp06wRM
-	 oARP3GpAePMdT1avgbVEoJIeeVomVPMlDcHlROibsGdIDWuWyKYbJvW8+VwQQqrQiR
-	 uS8VC8KaiSWG4Y0lnAw0yLNysGsNL31h4/lGaJVT8ecMm/w/A8hbgpdCye7iUAwGRf
-	 iB0SxlMn5cr/A==
-Date: Thu, 10 Dec 2026 14:41:18 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Wandun Chen <chenwandun1@gmail.com>
-Cc: linux-kernel@vger.kernel.org, chenhuacai@kernel.org, pjw@kernel.org,
-	saravanak@kernel.org, will@kernel.org, devicetree@vger.kernel.org,
-	dave.hansen@linux.intel.com, bp@alien8.de, pratyush@kernel.org,
-	ruirui.yang@linux.dev, alex@ghiti.fr, kexec@lists.infradead.org,
-	baoquan.he@linux.dev, x86@kernel.org, aou@eecs.berkeley.edu,
-	akpm@linux-foundation.org, linux-mm@kvack.org,
-	linux-arm-kernel@lists.infradead.org, hpa@zytor.com,
-	tglx@kernel.org, loongarch@lists.linux.dev, robin.murphy@arm.com,
-	ruanjinjie@huawei.com, iommu@lists.linux.dev, rppt@kernel.org,
-	mark.rutland@arm.com, palmer@dabbelt.com, pasha.tatashin@soleen.com,
-	m.szyprowski@samsung.com, mingo@redhat.com, catalin.marinas@arm.com,
-	kernel@xen0n.name, linux-riscv@lists.infradead.org
-Subject: Re: [PATCH v11 7/8] of: reserved_mem: mark /reserved-memory entries
- with MEMBLOCK_NODUMP
-Message-ID: <179693527817.1877894.12938326880078839236.robh@kernel.org>
-References: <20261208024932.2843062-1-chenwandun1@gmail.com>
- <20261208024932.2843062-8-chenwandun1@gmail.com>
+	id 1xbkyQ-0000000GZUK-34cD
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 10 Dec 2026 20:42:44 +0000
+Received: by mail-ua1-x92b.google.com with SMTP id a1e0cc1a2514c-9906034086cso44733241.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 12:42:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796935361; x=1797540161; darn=lists.infradead.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=SVR7xA199FlN1QMFxJVLQrP+Rle6kBxZaD3Opp4+TE8=;
+        b=ehIRk4SmUnoN+avs9SHMmMrH4OnNffpxjhi71np7CFZlRec6Q9Rz66POEjJbAhwdcU
+         9jJOph9MhmritC5ny6RRcw+aiFwvMoS8DINuueCUPBuqhY/44r7TPeYztC3BiCFLw7UI
+         xrpUr/JJK/f7T5JKodnN45WSF979/vny4Ly6zs7Vfn410vZgv/VAeSn+D3eW1TXVHWsM
+         LcGjTADcb+jfrY6MzBG9tPaZtYC/7i6TQzzZJtkTo38a+wVKgBe6U2Mk7l1tQBchxn4d
+         NtI9qUstooRZLOaMKcYOITaYGhR1a2Yz1DVgIyuqpehRt+S5ne2TTeTn5IMykJiJX84e
+         dlTw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796935361; x=1797540161;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SVR7xA199FlN1QMFxJVLQrP+Rle6kBxZaD3Opp4+TE8=;
+        b=MejLKJRax1v0yLRouMevbpS3f1lokCMR7BDuVdQA8xEMIm4FlaaHMyCvxCJxecELcF
+         x4gj6saHLstNuE8H2y3Cl+aeNzLFImVjRa3ms0P3e52n286TUTD2aMP2+RZiDl4W5Bn4
+         O0f+9EBOnUBYqEqNVrlPUP8j4+SqvRoMaFI8X1dfkmxbFkTc6AwFaCTW8TzprsYXxpue
+         10+VozfsTA1BAPZwbwdqWv0II37UwEWDRxkyi/ZrGy8AsuzltKAunaKCjjZ8e9h8mZal
+         u+RwfCAGSf66uHpxc2QuFjrqt33AaqRrygHDRKrx6/jY67VLzwsXRJN2XSbxbCmOi2tr
+         VeXA==
+X-Forwarded-Encrypted: i=1; AL+hErGFNqK6eafxLBbvllBwNhE6ngh2DzdQ5xl0iFOUjW0s+yYFXp6yusU9qpXIiSZtZ4MuYD550bli1mn/qMXe01dm@lists.infradead.org
+X-Gm-Message-State: AB4q+uGQC8SY/DH7ZKOagKDyBZYeVgt56eL414NeTOzzSpFkOjRVqJjN
+	qTrwCS4gQ0Oh8/DPxbXj8yOhPWXOgsQHYcsnw8bRVOKKW7Pt9Utdna+N
+X-Gm-Gg: AZFdTZdfri0yIJarezPQ6p6vHnIOzFU5lmroDu/GRhtwBbBIzcbCkaKUwrrdTrXHnPA
+	ymJvHWevZgfhtBYgeO/OZESYlvrxgFq4SW5ypP1OZCNow2O+vKrxmdAerdRau9KU3EwtZtmpPUV
+	izreU5KE5chXGV6vIRAvstulZAECxCCtiKf4WLnYUeRWQvPCRKbzp0uJpUhH+nD0C+Y6WdgTrKD
+	KS9p600JWYIBzjTUmawnk8N+SAU1fgQjDqRcg8C6bvUI/iBZtiOckuYtNUv5sViMp4KK8+YOH99
+	b/TpiQkYhp023oX/Ulxsw+MaZ/byP9kqJ+KYgiFr9kdhZQdAUdO3ZVAukRYHnv3QSpFvj/JCn9c
+	2yciaE8WIqnFzw/ZuJIzUpDmx02aPwxpOspA75A3CDReYUZAma1u9qbalc8LgoAYzCG2Claj3fZ
+	EHj5TMnyCzcS0Ct43Y7gTw0vD5w6SaX9nnoVhRRF5lCKQ/LovOTHwLJdVzPU9ylUEitPehjYAQ8
+	jvks8RJ9UQRNckYwRUBcyE/RwgThgWxjKYYp1E6XHzDLM0kl145BLVDeTVQdlWq6M/jYoVzwrDk
+	EKXUI1vcZZoI93oiaIr4vCmSoO7Cgb/JWkc2MvMXGkG0DNIuUQofpW6zpeghUSMFCSCePENYOPT
+	ljDgAu0cTWn6JcpHAmjtoOf0OcQP59rMT1w==
+X-Received: by 2002:a05:6102:e0f:b0:79c:99ea:2c9a with SMTP id ada2fe7eead31-7db73067740mr323173137.11.1796935360629;
+        Thu, 10 Dec 2026 12:42:40 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db72f12879sm134728137.10.2026.12.10.12.42.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 12:42:40 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 10 Dec 2026 12:42:36 -0800
+Message-Id: <DNHCF6T3UC1E.EYEELB7HPFZZ@gmail.com>
+Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
+ <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
+ Kartikeya Dwivedi" <memxor@gmail.com>, "Song Liu" <song@kernel.org>,
+ "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
+ "Emil Tsalapatis" <emil@etsalapatis.com>, "John Fastabend"
+ <john.fastabend@gmail.com>, "Puranjay Mohan" <puranjay@kernel.org>,
+ "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon"
+ <will@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, "Marek
+ Szyprowski" <m.szyprowski@samsung.com>, "Barry Song" <baohua@kernel.org>
+Subject: Re: [PATCH bpf-next v2 1/3] arm64: cacheflush: Avoid migration
+ between ISB and sending IPIs
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Xu Kuohai" <xukuohai@huaweicloud.com>, <bpf@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
+In-Reply-To: <1cf5a326c24d15fcebd1821878f1cc6b90647df4.1796919881.git.xukuohai@huaweicloud.com>
+References: <cover.1796919881.git.xukuohai@huaweicloud.com> <1cf5a326c24d15fcebd1821878f1cc6b90647df4.1796919881.git.xukuohai@huaweicloud.com>
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208024932.2843062-8-chenwandun1@gmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_124242_799826_78134356 
+X-CRM114-Status: UNSURE (   8.61  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,43 +112,46 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Thu, Dec 10, 2026 at 08:29 AM Xu Kuohai <xukuohai@huaweicloud.com> wrote:
+> flush_icache_range() ends its cache maintenance with a local ISB in
+> caches_clean_inval_pou(), then calls kick_all_cpus_sync() so every
+> other CPU refetches the text. The task can migrate between the ISB
+> and the IPI broadcast. In this case, the CPU that broadcasts the
+> IPIs misses both: the ISB ran on the old CPU, and the IPI skips the
+> sender. It can execute stale instructions it fetched before.
 
-On Tue, 08 Dec 2026 10:49:31 +0800, Wandun Chen wrote:
-> From: Wandun Chen <chenwandun@lixiang.com>
-> 
-> Mark non-dumpable reserved-memory regions with MEMBLOCK_NODUMP so
-> kdump can omit them from the vmcore.
-> 
-> The marking is guarded by CONFIG_CRASH_DUMP and either CONFIG_KEXEC_FILE
-> or CONFIG_CRASH_HOTPLUG, so kernels that do not build or update crash
-> ELF headers do not pay the cost of splitting memblock.memory entries
-> at NODUMP boundaries.
-> 
-> Mark the regions from an early initcall, after iomem resource
-> registration, KASAN initialization, and arm64 pKVM setup have
-> completed. This addresses the boot-time issues reported in [1].
-> 
-> The main reason to use early_initcall() instead of any other initcalls
-> is that some drivers' initcalls (e.g. virtio_mem's) can trigger updates
-> to memblock.memory that may race with fdt_mark_reserve_mem_nodump(),
-> which does not take a lock. Therefore, run fdt_mark_reserve_mem_nodump()
-> as early as possible in the initcall sequence.
-> 
-> Link: https://sashiko.dev/#/message/sashiko-outbox-238578%40kernel.org [1]
-> Signed-off-by: Wandun Chen <chenwandun@lixiang.com>
-> ---
->  drivers/of/of_reserved_mem.c | 29 +++++++++++++++++++++++++++++
->  1 file changed, 29 insertions(+)
-> 
+Not quite. There is no scheduling point between isb and get_cpu().
+An irq can preempt the task there, but its eret syncs the new CPU:
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+  CPU 0                       CPU 1
+  caches_clean_inval_pou()
+    isb
+  irq
+    preempt_schedule_irq()
+                              eret    <- context sync
+                              kick_all_cpus_sync()
+                                smp_call_function_many_cond()
+                                  this_cpu = get_cpu()
+
+The other CPUs sync the same way. The IPI callback has no isb:
+
+  smp_call_function(do_nothing, NULL, 1);
+
+A migration without eret needs a tracer in that window.
+That's just sashiko dreaming.
+Jump label patching has the same window.
+
+Drop this patch.
+Or send it separately to arm64 folks.
+flush_icache_range() needs a lot more eyes.
+
+pw-bot: cr
 
 
