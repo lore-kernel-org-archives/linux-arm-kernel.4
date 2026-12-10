@@ -2,101 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C0F606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 13:08:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E909606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 10 Dec 2026 13:08:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SKtCme4f;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vV410Czf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JqJRqKEu;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AsuW+SDk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=WQ+b4fON4V/HQkLJMpxPaON5+9kYqEQqlSCIqeeNP0k=; b=SKtCme4fI5a6mW
-	2GClK8nLqWWNaetOZA0XHlvDtXmBfefmBwpruSAcAYB3WLv7GT9dpbC6VR7DK+R4WOQ/Uk8ORONcK
-	VMSbvTmcPV8YA84HojfQOxIBXfrScuBghQZVoojVJSroOrm295+crumh8Ku7sy6k+G6oSsFdrLYpa
-	Wz7A499HFAX4XhLHKa9niwgCgclOfINRhJnUKLyb+Ovdblqasoyq/em5U0d6kyAaAQKdTXmiCaaHB
-	5VVK9K2rkjqI3eOWu+ThWpumFVfGPng3rhGjdhMV8fR8Z6lSX3pYURHpCyNuJMHvie+Wi9zz+pTg6
-	A/lHPfoeD7QyCM14jPnA==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=R1Yt0OpUKyvRd1SFwcdgqc+s4gbfywt+EqWgnmWZojY=; b=JqJRqKEu8vVIDLz+GlMCO4ZV5g
+	AAIqlrpuvgWkfXf28sp6RlBBC1fdbdCKlmq121Ag9WthTsVdCJ05YBy1BLU2fuKch9MO4/yrp+9L8
+	Z798qir39GrUJ8AAxikFCrd9aTci1nD2qEeJddf0dGez0vkuLp/ZIO0hgIDXVZW7ibsG5HwzwK6NI
+	twdOazI+85FHZ9xvttDOmRVXlYPlRzHgNfgQIdUlmXHcjxyq03XSGfFdsFc2uUd7Ih+p4pLcXqXjk
+	8weQB6vBj6z1q89Ro/OKpyxwZVaJ1dSceq+rUo9KbClkiJ4oHxdQ/QfYIgV1Q6QiD6r+IZiWe2xvV
+	0g9vQWnA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdsN-0000000FAgq-39QS;
-	Thu, 10 Dec 2026 13:07:59 +0000
-Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f])
+	id 1xbdsr-0000000FAuv-4B4Q;
+	Thu, 10 Dec 2026 13:08:30 +0000
+Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdsC-0000000FAWu-37PO
+	id 1xbdsp-0000000FArA-0Ard
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 10 Dec 2026 13:07:49 +0000
-Received: by mail-wr1-x42f.google.com with SMTP id ffacd0b85a97d-4a42b34e930so1822288f8f.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 05:07:47 -0800 (PST)
+	Thu, 10 Dec 2026 13:08:28 +0000
+Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so17458765e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 05:08:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796908066; x=1797512866; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WQ+b4fON4V/HQkLJMpxPaON5+9kYqEQqlSCIqeeNP0k=;
-        b=vV410CzfjiOhPxkGdT/aSTZuvhO+BilGdMJwUH36otKKc6nWECxbODc1yr8g7d6GaG
-         vloD9srBxw2B436xrihumb/gP0/YzOjL3PCZCC9YEA+3aN8TnNSkFBZFOBsfokXfJnVz
-         bAOoN+IxPdffr7BYw5abi9wXTpH9Q9LloY+8vtV4aMiywwb+6wYonOExNDG9j4hC4JbT
-         E1dBQnZce2b0JEMOxM4aqSKIpFJk1+vMRDJcD2SVHCYlLtCQfmBakRfxTpnEDe8WNcLq
-         gomozt+3i8QFNBkXrcYPGBXpNI8OAM78DWgT85TN0D6FnoLA0iRJLCFGm7C0MjnjuF4l
-         SkAA==
+        d=gmail.com; s=20260707; t=1796908104; x=1797512904; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=R1Yt0OpUKyvRd1SFwcdgqc+s4gbfywt+EqWgnmWZojY=;
+        b=AsuW+SDkaiTo++oHdnZkJ2smkCRCTJnNgUKpJUxCI/5Q14/1XzWu3Y671+vevTmDdV
+         PkWtmqnguoboFtUc2JWS2A6OTXCSY9HfSmHz1c6L8Iiyy1VZ54jzpWw8TlcCEZoHnkSD
+         KkDi9OGLbaDXRMQ/Euv+CjzDkRKsPpu/xDOWpirBWidF4vrsb9e7W7r2/5e+NbMGqklN
+         HmllztJPf1hUo/KgUIItjpWI8W/ajWIFlTjalJsyb1cl6HO5PFIqgiiqmDjD4/bMYfgl
+         Usi/vLyxYZCwOgZozi5ZFHDLgIpc5BYy3ERZqMNgtrZiau0FqZQidGF/6GRx03nO9Q7P
+         oJVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796908066; x=1797512866;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WQ+b4fON4V/HQkLJMpxPaON5+9kYqEQqlSCIqeeNP0k=;
-        b=2QKQhT5lt4mSg1gvt2pPuDB+EO6nO4scip81hVcyNoeUfB6ONrwfglcGmC3azRFtav
-         XhYGZnmfyMWZhq3oeIX1H8SNm8kwgWTIYTyA9DDLazIXKDcCIH1TP4GPzdZoVYekj82e
-         QgD2is0HOezcid7K8gEoXU2aHK4Xg+LhzMWmeBKXhhHpezAxLMT7dxQXokBkYiI0mzXD
-         wWgOa4Glwla7q5DDYodJ2sPTz35T4VVDf3uism+EFzbhQWm1q5lJrlmSdkjoS8DZxMM1
-         UO1FSBm/1+hchQaKtfoSftJthIAYpCu0itwGBtfS5itmBaMNplay9Kd69DGr18sh1hmD
-         rjeg==
-X-Forwarded-Encrypted: i=1; AL+hErEK9mmzRqUe4tMm7uNdLm7HDybF6nNWjsjTDjOVm0kHCaBT2bDVdJsz0G7VE1h8rRVpzE8+HkbyZ1ZoxEdvlNM0@lists.infradead.org
-X-Gm-Message-State: AB4q+uEFLkFlRwuJ/FJgI0C0ZIlDl2yZ/6+IZpKhQhVNx+yZJGBF/24U
-	E7r2h8rJnQRGVYwsgZmlVpY9bX6VAixmVsFpVlEjE7459LC9RAqhm1mNI7XPjFfV0Xg=
-X-Gm-Gg: AZFdTZfADT5YM4edM353incQZhllr2rE8KXr92jF5oeSKCaQ6ujPiAZUeXsLi5n+bjj
-	MA3X3JJMRGxp4o8Hja6COToXSCM8PeITqMgr6+rJdBvZ4DiTNRnNW6zC8H0FyABG33QG7soWyZd
-	zcIPHn/b/hwUtJg6x7CV9LbvLg92KoBCTJE3MDA0HB4iK9Hw+kSOEg4BBjFpdcFM71rvcA6K2zq
-	5rQoC+RkVvsF7ScK1tRXTEO0Pl4eF4dw5oYCMR1AvVzmvGUNqkkKcyhvRnDvnA9qezsgiRCoJgg
-	/+A2PJuiWDlTHrOtvKIetOi49VrHT8O9N44lyOGvnQ51cQjvTqCnBZsp2ttCfpa28iB4fIp97hn
-	0DzU8A0RtQa4mapIBmJ8CsekRcK6yAB6fAZ7oFHXz36eEjNq43H8rqHsBw8Uq+lRa+6hizlyw6t
-	xhHNDIVuOmUuIL19nW5385wiUiCBjMvva9xTI47/ufRq/mHEFzxvCBH2o/LT7mI4YQjijZ7vlqU
-	cJ3xlCpuL27hRcKrradqTAe+QLcF0qu2d1icVb3QC6mJNtHDj4qPM/vIOKAgPH5uXyqHWdQ+B1S
-	nRY7thYEM1bUnMgwsD0RbGHO4qHQGsr2ZuNDXGr7HGi4s0N/uhI=
-X-Received: by 2002:a05:6000:2586:b0:4dd:f59c:d5af with SMTP id ffacd0b85a97d-4e04cd878a3mr10126759f8f.48.1796908066001;
-        Thu, 10 Dec 2026 05:07:46 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796908104; x=1797512904;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=R1Yt0OpUKyvRd1SFwcdgqc+s4gbfywt+EqWgnmWZojY=;
+        b=Vzgt4maVAvjy6Ii5DNHKAJhc+oxggT2xh3mpvVuPg6i5gsIGVg3hCJIAHzoZCs7WOW
+         PGhQx5VuvQd2fp7JP2y5rGi4p/ZLa8TFLbYa+/ez92j7V9+u73bXWMYX16Rf+ejQiYBY
+         BAUAUoK8ZVsNq6MXLYLhrnhCYTP00J/yJNfnlDR2+FM0zE8lHMwPZ8+Xee4qscrqR5fq
+         JEXYLRocmpL+tLqOYhrT0YBSmi7k/BDXmwIny2J5KQNIWR3kgUMe2BG9izDwKXRAy3/t
+         f+1r1QSNQP9NahZtEpISWTpoyS8xoY39jLcnslVQwSYLGPdghVwJgfWkBeOgoAPV6tdc
+         9imA==
+X-Forwarded-Encrypted: i=1; AL+hErHR65jN98T4nL+kqs6Puk5qcKhK68I1dclCHVKbmMzZweJcKhCpRv3V3f6UWbo8NSY9bjXPqjhEw4FWpbByioj3@lists.infradead.org
+X-Gm-Message-State: APuU4Z9Qi9P/r+qgdiKPXacf01vOtHeYUzHxhyXtO77Pg6zhg7LZwojO
+	6WpMQk4psHVEuhZJ/5dHL8kc9Gz8KsGS0bPEFhzt43h7nH2gBFSK2xt1
+X-Gm-Gg: AZFdTZeCswrcB4Ct2HfZXfHXaBMzb5y9oK2j7I6juweYM30zdbvznnEn5TFvuh43hrF
+	Nglew3oErpKtTa1P4QLAmoaNtaizbcNj88zz8zj/oKQnqs6OlMgT/a+EQ1V2IozsDHszfsx2If+
+	GYb4VibuFKoebQDg+O5lpRZSq3LFJXTNG8dO3K5ny5kvrT+etmjKQZ+r4DtWoVPgB9AxvyeDIBO
+	Eob5Klxm21ZFT1VcoqEjzdY/o+cEa00XiD0VNqPF+OUU4Ygp2m7CAiT0m0qYOxH8Grjijujsojm
+	wY0XJyzIobP+b89wB9pD2aZDTz8LQCXYkh0WrrCbJkyvsp+43YqfR8SAc6lqUql8zRalWmVoqbj
+	DKyjSBkLz246Ep6PIYU+tFfVF+iV3qbf32BK4mBvR+ByyejoE/3XGJnBzuSbkAEkp9MTHMxaUKV
+	/TP4PqiFMxDzvTXuFbxD0mizxfXw8Y/aPGHya8+MsQrPWIDbiMu8NHX3HnhPSqwfxpGenj8qU+t
+	7DgjoaVOqW5hdCmeFnCr+gb68GZD9Kq8eBcZ4uCTgjpryR9IXA9fRojtsqh203/DtCuiv4YB7sE
+	dXWlv1/zjLJzOHjrj0EZ5NVgDBgf1TGMu+9nCN/6ygnBDka7Beg=
+X-Received: by 2002:a05:600c:800e:b0:4b6:267a:dd6e with SMTP id 5b1f17b1804b1-4bc0ed31000mr116421155e9.28.1796908104294;
+        Thu, 10 Dec 2026 05:08:24 -0800 (PST)
 Received: from angelo-Precision-7550 ([2.58.136.216])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0295c5036sm13035840f8f.43.2026.12.10.05.07.44
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4e5613sm80900785e9.15.2026.12.10.05.08.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 05:07:45 -0800 (PST)
+        Thu, 10 Dec 2026 05:08:23 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Weihong Guan <weihong.guan@gmail.com>
-Cc: Angelo Compagnucci <angelo.compagnucci@gmail.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Rob Herring <robh@kernel.org>,
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
+	Weihong Guan <weihong.guan@gmail.com>,
 	Simon Glass <sjg@chromium.org>,
 	Jonas Karlman <jonas@kwiboo.se>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 4/4] ARM: dts: rockchip: Add Luckfox Pico Mini B
-Date: Thu, 10 Dec 2026 14:07:42 +0100
-Message-ID: <20261210130742.2028484-2-angelo.compagnucci@gmail.com>
+	linux-kernel@vger.kernel.org,
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Subject: [PATCH 0/2] ARM: dts: rockchip: Add Luckfox Pico Mini A
+Date: Thu, 10 Dec 2026 14:08:19 +0100
+Message-ID: <20261210130821.2029783-1-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208165948.1280063-5-weihong.guan@gmail.com>
-References: <20261208165948.1280063-1-weihong.guan@gmail.com> <20261208165948.1280063-5-weihong.guan@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_050748_806865_0CD3EFC7 
-X-CRM114-Status: GOOD (  13.94  )
+X-CRM114-CacheID: sfid-20261210_050827_419604_6F705E94 
+X-CRM114-Status: GOOD (  11.82  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -110,43 +108,38 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 8, 2026 at 16:59, Weihong Guan wrote:
-> +			partition@a40000 {
-> +				label = "ubi";
-> +				reg = <0x00a40000 0x075c0000>;
-> +			};
+This series adds the Luckfox Pico Mini A, the Pico Mini B without the
+SPI NAND. It boots from the microSD card.
 
-This partition runs to the end of the flash, and that breaks the
-second flashing with the Rockchip USB loader (rkdeveloptool in maskrom
-mode). The loader reports a flash of 261120 sectors (rkdeveloptool
-rfi), that is 0x7f80000 bytes, so it erases and writes the NAND only up
-to there and never touches the last four blocks. Linux UBI uses them,
-so after the first boot they hold the EC headers of that image. When a
-new image is flashed with the loader, the old headers stay there and
-UBI refuses to attach:
+It applies on top of v4 of the RV1106/RV1103 series from Weihong Guan
+[1], which adds the SoC devicetree and the Pico Mini B. The binding
+patch turns the Pico Mini B entry of that series into an enum of the
+two boards.
 
-  ubi0 error: scan_peb: bad image sequence number 2147434259 in PEB 940, expected 1819784919
-  ubi0 error: ubi_attach_mtd_dev: failed to attach mtd4, error -22
+Tested on v7.4-rc6 with that series, on a Pico Mini B with an erased SPI
+NAND: the board boots from the microSD card with the root filesystem on
+ext4, read and write. dt_binding_check and dtbs_check with W=1 are
+clean.
 
-rkdeveloptool can't read or write those blocks, because the loader
-stops at 261120 sectors. Only its block erase reaches them, and every
-flashing tool goes through the same loader, so the partition has to
-stop before them.
+[1] https://lore.kernel.org/r/20261208165948.1280063-1-weihong.guan@gmail.com
 
-I end it 1 MiB before the end of the flash, which also keeps the two
-blocks that are marked bad on my board out of it:
+Angelo Compagnucci (2):
+  dt-bindings: arm: rockchip: Add Luckfox Pico Mini A
+  ARM: dts: rockchip: Add Luckfox Pico Mini A
 
-	reg = <0x00a40000 0x074c0000>;
+ .../devicetree/bindings/arm/rockchip.yaml     |  6 ++-
+ arch/arm/boot/dts/rockchip/Makefile           |  1 +
+ .../rockchip/rv1103-luckfox-pico-mini-a.dts   | 44 +++++++++++++++++++
+ 3 files changed, 49 insertions(+), 2 deletions(-)
+ create mode 100644 arch/arm/boot/dts/rockchip/rv1103-luckfox-pico-mini-a.dts
 
-With that layout (on the kernel command line) the board boots from the
-SPI NAND with the root on UBIFS, read and write, over several
-reflashes. With that change:
+-- 
+2.53.0
 
-Tested-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 
