@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EC07606A338
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 00:54:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 900B2606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 01:04:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u0toDx8g;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbcghwDf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1zWNJ93A;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6h9zOBk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,50 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mWa+MhxKaybmSzN/NxmNU3jkYssURaj4T3UayKrvwl0=; b=u0toDx8gW5cJ2yrFzzAxaH7t94
-	KdfZNUIY6jNdDZrCdBAvtCYp+BGKroOtkSV/CnE9SFhLqUeEoVBPu+OhpdSyEdsuzgflRuPey+RaE
-	GsfJX0tj7+E0uIRKyfyAOuLfX4xfgeFwsF1hXzwpd9rXO36UhajGZSGsuGPq7xpBY4xFTvBccr4Gm
-	QCYjow3oU7Ny8Gk8zbp6F82QHyDbg4EZI3ljcmT1c3tZWz4FHp27HrXPxkD1JT6KQbTssXy5TBYq5
-	oW90d2J/IzpQEFJUVWuO6CVDI0nE9eCRoAETyiJLHDXsBzUI+1EeWvCXP3GoMrarbkiMrv8kJa/Pe
-	2D9EE6vw==;
+	bh=F7sBaONW2Ldv/hCyeLhkOo3zrUcEpIzkLIdUxwCzYdY=; b=1zWNJ93AVjnAot6AbECoV9nNpT
+	jqaqw8uDDVAkqZzDYjo1C5bcAhwIvc7RnD7pozIeG8fztzCcrBQ+R2ZJDHoAYny/BSqo1Xk45POxP
+	mievYf9NppAeCRn4qWveDGQPzeMj2v9AbTAA7mK1aAtoNX4q24ugaeHeycNdKKDNacASlACIKXcnZ
+	wcP3juUTXUhx8H6KKrjWWs7TpL8eAOzUAzvoZd4OL4cerydICZcnpW7Wi+nZOm/rniH2Io8NXsk6C
+	5tqB+g3lgR0BK/xwzt4619p808AYGdlGCi99rkL+c/BzJCIc8go8o8ifEl7cDtH1EX6xe7dlM85JR
+	4iyl35tg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbotk-0000000GwsB-3v6F;
-	Fri, 11 Dec 2026 00:54:08 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xbp3D-0000000GxMw-0JBx;
+	Fri, 11 Dec 2026 01:03:55 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbotj-0000000Gws4-0xOq
+	id 1xbp3C-0000000GxMp-1q7p
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 00:54:07 +0000
+	Fri, 11 Dec 2026 01:03:54 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8608241090;
-	Fri, 11 Dec 2026 00:54:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B17961F0092B;
-	Fri, 11 Dec 2026 00:54:05 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A1FC2611D4;
+	Fri, 11 Dec 2026 01:03:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49B6D1F0092B;
+	Fri, 11 Dec 2026 01:03:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796950446;
-	bh=mWa+MhxKaybmSzN/NxmNU3jkYssURaj4T3UayKrvwl0=;
+	s=k20260515; t=1796951033;
+	bh=F7sBaONW2Ldv/hCyeLhkOo3zrUcEpIzkLIdUxwCzYdY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=lbcghwDf9SDhiLBC9EhRNBhJgL47iCogjCD5M25Q+OUzH49fMfGd1RV4SbXQ4DvKA
-	 KQG8F02XClub8ja8vLfDwnkTXzAApzpK1d+NlSuO7lfQOsYmFzyPKYABaXPtFgYvMp
-	 VyM7e6Br1uzxdgtxe+VSeMK23cQbg2OwoZynkZAOU3AoeL2DWkPGIH/5Fv3mCv8r41
-	 PQMd2apFf3Yx6J/RK/ylJKB3/0pV1EKEODXBwyhpz9CnVXc0Awym+z3Mum8eIbq793
-	 iBKySMwZ+EtqW5Kq1do0oulUFVTVoJwWboaEsxvrltwEaQPbQh7Yn5KjYcuQIdEE7L
-	 LmhaeEliZWQoA==
-Subject: Re: [PATCH net-next v4] net: sparx5/lan969x: remove MDB entries on
- last bridge leave
+	b=T6h9zOBk5VHfG2zfmYsbdgBamJOBulDJuxITfxUxiBTlHujx+0PeOLhdB4Hxw0hav
+	 XShGY/JMSLMvdyugMUAPs9qvOmdwKHpZRAQYYFh5AS/1vvS4K+LA8T3qmeG66RN0wC
+	 wxBfRG4Vouh0+LoHqVyKUhCq3R8tn63VdOH/EMho1WZl5mNBotVsJD2jeFOGKC0kIJ
+	 iOp3o5ZKEAmG9e5MjPekEWT59wo7mU5U79jXRQvkVXH9/X+zHP2DI5c8YgEfEFvehy
+	 ZUBOpf/mP/jfauFCCoaT0fNNVJelZvVtzKleAm7qUQhnCFBh95psn2rgmTLn8Oj9Qd
+	 8/jVOSrW2YKoA==
+Subject: Re: [PATCH net-next v6 1/2] dt-bindings: net: Add Synaptics SL2610 DWMAC
 From: netdev-bot+sashiko@kernel.org
-To: daniel.machon@microchip.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, Steen.Hegelund@microchip.com,
- UNGLinuxDriver@microchip.com, casper.casan@gmail.com, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, haoxiang_li2024@163.com,
- jensemil.schulzostergaard@microchip.com
-Date: Fri, 11 Dec 2026 00:54:05 +0000
-Message-ID: <179695044522.3148.5053502698543541570@kernel.org>
-In-Reply-To: <20261209-sparx5-mdb-bridge-leave-v4-1-baadb8a6d645@microchip.com>
-References: <20261209-sparx5-mdb-bridge-leave-v4-1-baadb8a6d645@microchip.com>
-X-sashiko-severity: High
+To: jszhang@kernel.org
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ sebastian.hesselbarth@gmail.com, maxime.chevallier@bootlin.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ richard.genoud@bootlin.com
+Date: Fri, 11 Dec 2026 01:03:51 +0000
+Message-ID: <179695103180.3148.891121779832331365@kernel.org>
+In-Reply-To: <20261210004105.7311-2-jszhang@kernel.org>
+References: <20261210004105.7311-2-jszhang@kernel.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -79,118 +81,103 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] Joining a sparx5/lan969x port to a bridge can now fail when the
-  multicast PGID table is full.
+- [Low] The SL2610 binding accepts phy-mode values rmii, rgmii, rgmii-id,
+  rgmii-rxid and rgmii-txid (syna,sl2610-dwmac.yaml lines 67-73).
 
 --
 
-net: sparx5/lan969x: remove MDB entries on last bridge leave
+dt-bindings: net: Add Synaptics SL2610 DWMAC
 
-This patch flushes all driver MDB entries when the last port leaves the
-bridge. It also ignores MDB adds and deletes while no bridge is offloaded,
-which fixes a NULL dereference of hw_bridge_dev in
-sparx5_handle_port_mdb_del(). To restore host groups after the flush, it
-passes the blocking notifier block to switchdev_bridge_port_offload(), so
-the bridge replays its MDB when a port joins.
+This adds a binding for the Synaptics SL2610 integration of DWMAC 5.20.
+It also adds the compatible to the common snps,dwmac.yaml schema. The PHY
+interface mode and the shared MDC/MDIO routing are set through
+system-controller registers referenced by syna,syscon.
 
-> diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
-> index 322806fbfe2bb..b63117d7a9805 100644
-> --- a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
-> +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+> diff --git a/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+> new file mode 100644
+> index 0000000000000..1d81f4934b7ea
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+> @@ -0,0 +1,128 @@
+
+[ ... ]
+
+> +  clocks:
+> +    items:
+> +      - description: MAC clock
+> +      - description: Peripheral register interface clock
+> +      - description: PTP reference clock
+> +
+> +  clock-names:
+> +    items:
+> +      - const: stmmaceth
+> +      - const: pclk
+> +      - const: ptp_ref
 
 [ ... ]
 
-> @@ -207,7 +231,8 @@ static int sparx5_port_bridge_join(struct sparx5_port *port,
->  
->  	set_bit(port->portno, sparx5->bridge_mask);
->  
-> -	err = switchdev_bridge_port_offload(ndev, ndev, NULL, NULL, NULL,
-> +	err = switchdev_bridge_port_offload(ndev, ndev, port, NULL,
-> +					    &sparx5->switchdev_blocking_nb,
->  					    false, extack);
->  	if (err)
->  		goto err_switchdev_offload;
+> +  phy-mode:
+> +    enum:
+> +      - rmii
+> +      - rgmii
+> +      - rgmii-id
+> +      - rgmii-rxid
+> +      - rgmii-txid
+> +
+> +  syna,syscon:
+> +    $ref: /schemas/types.yaml#/definitions/phandle-array
+> +    items:
+> +      - items:
+> +          - description: Phandle to the SL2610 system controller.
+> +          - description: Offset of the Ethernet interface control register.
+> +            enum: [0xa18, 0xa3c]
+> +    description:
+> +      Phandle and register offset used to configure the Ethernet PHY
+> +      interface mode. The offset also identifies the Ethernet controller,
+> +      with 0xa18 corresponding to MAC0 and 0xa3c to MAC1. The shared MDC/MDIO
+> +      routing is controlled by bit 4 of TW_PORT_CTRL at system-controller
+> +      offset 0xa04. A value of 0 selects MAC0 and a value of 1 selects MAC1.
 
-[Severity: High]
-Can a port now fail to join the bridge because the multicast PGID area is
-full?
+[Severity: Low]
 
-With blocking_nb set, the bridge replays its MDB into the driver
-synchronously during the join:
+The phy-mode enum allows rmii and all of the rgmii variants. The clocks
+list, though, is fixed at exactly stmmaceth, pclk and ptp_ref.
 
-sparx5_port_bridge_join()
-  switchdev_bridge_port_offload()
-    br_switchdev_port_offload()
-      nbp_switchdev_sync_objs()
-        br_switchdev_mdb_replay()
-          sparx5_switchdev_blocking_event()
-            sparx5_handle_port_obj_add()
-              sparx5_handle_port_mdb_add()
-                sparx5_alloc_mdb_entry()
-                  sparx5_pgid_alloc_mcast()
+How does this SoC produce the speed-dependent RGMII TX clock (125/25/2.5
+MHz for 1000/100/10 Mb/s)? Where does the 50 MHz RMII reference clock
+come from, and which way is it driven?
 
-Each replayed host group that has no sparx5_mdb_entry yet needs a PGID.
-sparx5_pgid_alloc_mcast() returns -EBUSY once every PGID between
-PGID_MCAST_START and n_pgids is in use. n_pgids is 2113 on sparx5 and 1054
-on lan969x. The entry allocation can also return -ENOMEM.
+The syna,syscon description gives the interface control register only one
+role, setting the PHY interface mode. The only other register it mentions
+is the MDIO routing bit in TW_PORT_CTRL.
 
-br_switchdev_mdb_replay() only filters out -EOPNOTSUPP:
+The glue driver later in the series has the same gap. syna_dwmac_probe()
+in drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c only sets:
 
-net/bridge/br_switchdev.c:br_switchdev_mdb_replay() {
-    ...
-		err = br_switchdev_mdb_replay_one(nb, dev,
-						  SWITCHDEV_OBJ_PORT_MDB(obj),
-						  action, ctx, extack);
-		if (err == -EOPNOTSUPP)
-			err = 0;
-		if (err)
-			goto out_free_mdb;
-    ...
-}
+	plat->init = syna_dwmac_init;
+	plat->set_phy_intf_sel = syna_dwmac_set_phy_intf_sel;
 
-So nbp_switchdev_sync_objs() returns the error and
-br_switchdev_port_offload() undoes the offload. sparx5_port_bridge_join()
-then fails, and so does "ip link set <port> master br0".
+It never fills in plat->clk_tx_i or plat->set_clk_tx_rate. As a result,
+stmmac_mac_link_up() leaves the TX clock alone when the link speed
+changes. syna_dwmac_set_phy_intf_sel() only programs CTL_PHY_INTF_SEL and
+has no speed field.
 
-Before this patch blocking_nb was NULL, so br_switchdev_mdb_replay()
-returned 0 right away. Running out of PGIDs then only made some deferred
-MDB adds fail. It never blocked a port join.
+If the SoC does not adjust the RGMII TX clock in hardware, would RGMII
+links at 10 or 100 Mb/s fail to pass traffic? The tree has no SL2610 DTS,
+clock header or SoC documentation, so this could not be checked against
+the hardware.
 
-There are a couple of ways to hit this:
-
-- After sparx5_mdb_flush() runs on the last leave, the first port to
-  rejoin needs a new PGID for every host group the bridge kept. The
-  bridge allows up to hash_max groups (4096 by default), which is more
-  than the PGID area can hold.
-
-- If the PGID area is full and the bridge holds even one host group that
-  the driver could not offload earlier, every later port join would get
-  -EBUSY on that group.
-
-Host-joined groups are created from local IGMP/MLD reports sent through
-br0 (br_dev_xmit() -> br_multicast_rcv()). With snooping enabled, which is
-the default, an unprivileged user joining multicast groups on br0 could
-fill the table and stop switch ports from being added to the bridge.
-
-Should the replayed host group adds tolerate PGID or memory exhaustion, so
-that the join itself is not blocked? The commit message describes the
-replay only as a way to restore the flushed host groups. Could it also
-mention that a bridge join can now fail when MDB offload resources run
-out?
-
-[ ... ]
+If a TX clock or an RMII REF_CLK does need to be described, an optional
+fourth clock (with minItems: 3) could be added without breaking
+compatibility. Could the binding at least say how these clocks are
+provided on SL2610?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-sparx5-mdb-bridge-leave-v4-1-baadb8a6d645%40microchip.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210004105.7311-1-jszhang%40kernel.org
 
