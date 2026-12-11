@@ -2,55 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93E7E60A382F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAFFF60A3833
 	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 08:21:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nfEE9dDN;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JQXxqJiX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Itz7JQox;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZSYMAkqW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=eKaNVSwyRwm4kGpEqhP4lwTA2nVIMfi753weml0UrV4=; b=nfEE9dDN4HcDo0
-	ka/SxZ+Zo4o8Cc+LHShYCLC4OEa5NdCIgkbwZ/g3IJkRLTuCgkOEEtzIdRwXtPlBQ+NLZJl6fj/iZ
-	V3eh6rwoZn45Bm0rvBp1nQB6TRPuRfdv+ZdWx+HOfEacOCeTn6OCSZGACQAeyaunCUdYDzRnNcwbq
-	JFYTHAjOJqN2fGqGvwVVZ2oV0YhupoD1Dh6mgY8jb+tne0VUv8MWtL2L/Y9Dy5GBUU3pwWWpT3hNL
-	CHkZTJnGG9Ifc5g8UxFQGjvJsRdzaRaGC6l2A2j8bU7QmUPKHQnBc1i/5u9hMFGYRY8DhVBSq3Qd9
-	gnUahM3No7OcbhXTx/nA==;
+	List-Owner; bh=lWn/CtqGw+aOzAK/bHk/K4TAjwKkfO4l9nQA7ioHJuc=; b=Itz7JQox+5VgI9
+	1Qwn5xsBWRLhF7g9uad/h0njwtc9ErYo+a/dAzX9J7u5tTOOtpaqQ1zlSH7XmQJptlp0muvqraSY8
+	x3+7/I9a/Wp6GJStztFXsa2s3QPNWvMP2o8xSXmAWNOYMI/OC4LQkHjSyWiR4yXbefhKMVtas2mIw
+	fPKcSkUn2EmGyiOLoRj4+F7UGdcBshrOpDi2OXWqbkCCWCpFXHUpzaNgFbhxXlFRVaebbUCiNm9k4
+	yaZ3cAQPVj2UrUCMve2NjirFB4HVDcDXdw3fCS971yW+2WJCW2UcXINuXWh8KPbKSLEvape20VCcd
+	au069B0oth8KtAogFxYQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbvsu-000000002tR-2Tdu;
-	Fri, 11 Dec 2026 08:21:44 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xbvst-000000002ri-2gqS;
+	Fri, 11 Dec 2026 08:21:43 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbvsp-000000002nz-2GWR
+	id 1xbvsm-000000002l7-37yx
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 08:21:42 +0000
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB4u7kg1847452;
-	Fri, 11 Dec 2026 08:21:32 GMT
+	Fri, 11 Dec 2026 08:21:40 +0000
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB4uqhx2422112;
+	Fri, 11 Dec 2026 08:21:29 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=eKaNVSwyRwm
-	4kGpEqhP4lwTA2nVIMfi753weml0UrV4=; b=JQXxqJiXRFH7SYXtznhTSNu7KQf
-	TqkisOJK3F5gKz9AV4c7Y/TSTkUQyB0BRuJZLeFlOv5Z3WFd4F9WMvnCCUTm3YZg
-	KbRACjhFzye9X2jzizYTug3qQ8M8Q/72f1yjBkHw7ZKS0Gca4pdQH92vQesz70KB
-	VdOtZQCg+A8WjD+wRQ0vBF6t9JXsBmgjwX8EXDnQps2MljqEyBFnvukk4Kr8nscF
-	OnG4RPENN1956knDrYupgspgxqWp417FzvYdLukwa3mn80kYttBeP54QePEaAQ+N
-	1Bk1+XW1/Im3tyZ3nJs+gpjMAJLOzEDsqtr7blP+sDz0toQGgqH1mHSNqCw==
+	:mime-version:references:subject:to; s=qcppdkim1; bh=lWn/CtqGw+a
+	OzAK/bHk/K4TAjwKkfO4l9nQA7ioHJuc=; b=ZSYMAkqWbdzZJ8SM4TibvPpRD12
+	/OSjr6ZOkiL9szSUWid7yUtKQWMHC6pquyL72J0rlYkfn1Zo0bed/qhE2tprPHq7
+	+PCal3ca3kqmolvW/CM82/oaRMndOTProDZhm7Qek0v9FrcldGU1PLCY7Okwu/GZ
+	k6vh6s/hu+QpFRGweZh7sUxAqEtipwfB5x3EmT69IvdGQSDAba3FzbNVsvmXJ89l
+	YEFuQFSaVFan+auVgz1b4hNDeqaUD7GavuC/Bb0GyvD0yab833FLA5uvZ+HrT6Mj
+	pTRCWpYjMBD3a2hRaxmGM+Bd3NxbbmM0Gfehn1vSmqZ2sJiGxSX9Ngo9CZg==
 Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6fb9h0k-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 08:21:31 +0000 (GMT)
-Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
-	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8LMf33911076;
-	Fri, 11 Dec 2026 08:21:29 GMT
-Received: from ap-cloud-sh02-lnx.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
-	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BB8LLWg3911064
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg3hw23rk-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
 	Fri, 11 Dec 2026 08:21:29 +0000 (GMT)
+Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
+	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8LP8n3911131;
+	Fri, 11 Dec 2026 08:21:26 GMT
+Received: from ap-cloud-sh02-lnx.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
+	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BB8LLWd3911064
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 08:21:26 +0000 (GMT)
 From: Songwei Chai <songwei.chai@oss.qualcomm.com>
 To: andersson@kernel.org, alexander.shishkin@linux.intel.com,
         mike.leach@linaro.org, konrad.dybcio@oss.qualcomm.com,
@@ -61,9 +61,9 @@ Cc: Songwei Chai <songwei.chai@oss.qualcomm.com>, linux-kernel@vger.kernel.org,
         coresight@lists.linaro.org, devicetree@vger.kernel.org,
         gregkh@linuxfoundation.org, songchai@qti.qualcomm.com,
         Jie Gan <jie.gan@oss.qualcomm.com>
-Subject: [PATCH v21 6/8] qcom-tgu: Add support to configure next action
-Date: Fri, 11 Dec 2026 16:21:12 +0800
-Message-Id: <20261211082115.3718471-7-songwei.chai@oss.qualcomm.com>
+Subject: [PATCH v21 3/8] qcom-tgu: Add TGU driver
+Date: Fri, 11 Dec 2026 16:21:09 +0800
+Message-Id: <20261211082115.3718471-4-songwei.chai@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261211082115.3718471-1-songwei.chai@oss.qualcomm.com>
 References: <20261211082115.3718471-1-songwei.chai@oss.qualcomm.com>
@@ -73,35 +73,35 @@ Content-Transfer-Encoding: 8bit
 X-Proofpoint-Reinject: loops=2 maxloops=12
 X-QCInternal: smtphost
 X-QCInternal: smtphost
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzMyBTYWx0ZWRfX468eB8WIw4Fq
- 2Jv/eQYN0KjAW/WxG6+TMkLwEBpP6KOSVwymF2k168uaQFkxLp5NEEpx34IehxYLGEBy+0bDf8S
- kt0u+EqXfL/LYq4wxDJONSD8VEZ+d4s=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzMyBTYWx0ZWRfX7rhe/4Z/VNR8
- XQwhKBKVkcK61RQCm3+gmdSfP7JqKxwmJPi9PtIbBHp0nJgweLij8Cx+LOmnvO1DBE6s4WKH7s6
- bGvmN3EgGWF9Yo8kW0zir3fiqzYqU85v6jdvv08r+eF4NmetewOTSr8DsL0GCl2iaTqjr0BUQmo
- SzjBbsOhX4O4YXnkTS1nCNcTHYBwJznZZTKlLxPYE59yYY2rCmhF2rLkTTCYMno7YzkLLQ0SA0S
- +uiKXvHsncZzhMziv9FZk1iGROkM6bKpqudcWZV9d1Qnq/CVWRvqazQjDwzrocOGg77YQror6Gf
- BzppHqaWvQ8txzj4lVLoE4BRP7f6kLDALM18ULHPHZ7SU3oMQkcGag4EesGTl0xS9rgHVs3wX41
- t0KZfGJd++aIvcOGdqdNmsmh/+Js4Cv2hwHLRN/z/uOi4AL/mqNQYno1AiAqYfij/8s/3OQSdST
- EWWlZ1di9BQ8M+bneVg==
-X-Proofpoint-ORIG-GUID: uCGoQp_ZmIEddVPE8K1ObYz7T5svPyS2
-X-Proofpoint-GUID: uCGoQp_ZmIEddVPE8K1ObYz7T5svPyS2
-X-Authority-Analysis: v=2.4 cv=BvoIUoX5 c=1 sm=1 tr=0 ts=6b1bb28c cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzMyBTYWx0ZWRfX6Kbc5LeRYzjI
+ MteDweCuYomC2girhojqzLQnpq6QUjkNzme1JmObjGtQjCYY8tMQGKuP8rJdbxNYP+llRJfTs2W
+ ESzrWvpTDmrFdbl9GPl/Ie2Z/pfSqQB03LDhTks1jP2Uc792acLs5xzDOMJWoj7et3Bo0VrZqlR
+ 9EF6h5m5CBKERxrjjuTQF6lif7znfaLXfNqyqHfQhuROOn3HXpdHwlWLpkL8/uAmXe45U2SVkwZ
+ /PNy4hAfIV7/wGE5RCp9bx5lKQdD/VHKQtfrH/jo3jtturdjw2FyMTtadHdq5daalcLK+2CoYig
+ yUMe/2nTsw59ejOSOl7EXlyvdntOdpmubw12tL05pynHx5WthVCHWTdRI3Mav4eLZhOnrTN/xQR
+ m1b4Dz/7w/oquGqUzstzDyZ27Wseohwz/stUhjfvHIDOgZbBGF5U2Pgum/CtIuP4FB10Cx7YpXW
+ AP1IxWJVZpTTgIFoxGA==
+X-Authority-Analysis: v=2.4 cv=ecCo7LEH c=1 sm=1 tr=0 ts=6b1bb289 cx=c_pps
  a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8 a=7CQSdrXTAAAA:8
- a=Kr544KC8-TckwPajLNgA:9 a=a-qgeE7W1pNrGK8U0ZQC:22
+ a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8 a=7CQSdrXTAAAA:8 a=VwQbUJbxAAAA:8
+ a=Rd-eziGjFw8r9s-5bI8A:9 a=a-qgeE7W1pNrGK8U0ZQC:22
+X-Proofpoint-ORIG-GUID: wt90kUz-xKsLLtKzGbgyugqCrdvVpMsZ
+X-Proofpoint-GUID: wt90kUz-xKsLLtKzGbgyugqCrdvVpMsZ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzMyBTYWx0ZWRfX8FXNV75ZGdqk
+ Jot4Yq5o9OYnijkoRm3KmuzB2jYdHiRKNzeUWf9tft451eq1i79tlhdGpCeTADCKH7ExoLCL+9b
+ Rr6Md++OCeryZFx7oK+kpKyJfr9YeIU=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 impostorscore=0 lowpriorityscore=0 adultscore=0
- malwarescore=0 suspectscore=0 clxscore=1015 priorityscore=1501 bulkscore=0
+ lowpriorityscore=0 impostorscore=0 bulkscore=0 clxscore=1015 spamscore=0
+ malwarescore=0 priorityscore=1501 phishscore=0 adultscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110033
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_002139_616187_C40B73EE 
-X-CRM114-Status: GOOD (  26.63  )
+X-CRM114-CacheID: sfid-20261211_002137_199936_9AE83DC9 
+X-CRM114-Status: GOOD (  31.10  )
 X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,311 +113,372 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-22.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add "select" node for each step to determine if another step is taken,
-trigger(s) are generated, counters/timers incremented/decremented, etc.
+Add driver to support device TGU (Trigger Generation Unit).
+TGU is a Data Engine which can be utilized to sense a plurality of
+signals and create a trigger into the CTI or generate interrupts to
+processors. Add probe/enable/disable functions for tgu.
 
+Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Reviewed-by: Jie Gan <jie.gan@oss.qualcomm.com>
 Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 Signed-off-by: Songwei Chai <songwei.chai@oss.qualcomm.com>
 ---
- .../ABI/testing/sysfs-bus-amba-devices-tgu    | 16 +++
- drivers/hwtracing/qcom/tgu.c                  | 98 ++++++++++++++++++-
- drivers/hwtracing/qcom/tgu.h                  | 21 +++-
- 3 files changed, 133 insertions(+), 2 deletions(-)
+ .../ABI/testing/sysfs-bus-amba-devices-tgu    |   9 +
+ MAINTAINERS                                   |  11 +
+ drivers/Makefile                              |   1 +
+ drivers/hwtracing/Kconfig                     |   2 +
+ drivers/hwtracing/qcom/Kconfig                |  20 ++
+ drivers/hwtracing/qcom/Makefile               |   3 +
+ drivers/hwtracing/qcom/tgu.c                  | 195 ++++++++++++++++++
+ drivers/hwtracing/qcom/tgu.h                  |  31 +++
+ 8 files changed, 272 insertions(+)
+ create mode 100644 Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+ create mode 100644 drivers/hwtracing/qcom/Kconfig
+ create mode 100644 drivers/hwtracing/qcom/Makefile
+ create mode 100644 drivers/hwtracing/qcom/tgu.c
+ create mode 100644 drivers/hwtracing/qcom/tgu.h
 
 diff --git a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
-index 9060f6ba46c1..c7a8a4438a3b 100644
---- a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+new file mode 100644
+index 000000000000..0b4450b3fced
+--- /dev/null
 +++ b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
-@@ -21,3 +21,19 @@ KernelVersion:	7.5
- Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
- Description:
- 		(RW) Set/Get the decode mode with specific step for TGU.
-+
-+What:		/sys/bus/amba/devices/<tgu-name>/step[0:7]_condition_select/reg[0:3]
+@@ -0,0 +1,9 @@
++What:		/sys/bus/amba/devices/<tgu-name>/enable
 +Date:		December 2026
 +KernelVersion:	7.5
 +Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
 +Description:
-+		(RW) Set/Get the next action with specific step for TGU.
-+
-+What:		/sys/bus/amba/devices/<tgu-name>/step[0:7]_condition_select/default
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
-+Description:
-+		(RW) Set/Get the default next action for a specific step of the
-+		TGU. This is the last register of the condition select region
-+		and is applied when none of the numbered select registers match.
-diff --git a/drivers/hwtracing/qcom/tgu.c b/drivers/hwtracing/qcom/tgu.c
-index 2adb709875ad..520d1fd3f26a 100644
---- a/drivers/hwtracing/qcom/tgu.c
-+++ b/drivers/hwtracing/qcom/tgu.c
-@@ -23,6 +23,18 @@ struct tgu_attribute {
- 	u8 reg_num;
- };
++		(RW) Set/Get the enable/disable status of TGU
++		Accepts only one of the 2 values -  0 or 1.
++		0 : disable TGU.
++		1 : enable TGU.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index d738990161bd..3584a44851a7 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -23065,6 +23065,17 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/embedded-controller/qcom,hamoa-crd-ec.yaml
+ F:	drivers/platform/arm64/qcom-hamoa-ec.c
  
++QUALCOMM HARDWARE TRACING DRIVER
++M:	Songwei Chai <songwei.chai@oss.qualcomm.com>
++M:	Jie Gan <jie.gan@oss.qualcomm.com>
++M:	Suzuki K Poulose <suzuki.poulose@arm.com>
++L:	linux-arm-msm@vger.kernel.org
++S:	Maintained
++T:	git git://git.kernel.org/pub/scm/linux/kernel/git/coresight/linux.git
++F:	Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
++F:	Documentation/devicetree/bindings/arm/qcom,tgu.yaml
++F:	drivers/hwtracing/qcom/
++
+ QUALCOMM HEXAGON ARCHITECTURE
+ M:	Brian Cain <brian.cain@oss.qualcomm.com>
+ L:	linux-hexagon@vger.kernel.org
+diff --git a/drivers/Makefile b/drivers/Makefile
+index 0841ea851847..f37edcf34e0d 100644
+--- a/drivers/Makefile
++++ b/drivers/Makefile
+@@ -176,6 +176,7 @@ obj-$(CONFIG_RAS)		+= ras/
+ obj-$(CONFIG_USB4)		+= thunderbolt/
+ obj-$(CONFIG_CORESIGHT)		+= hwtracing/coresight/
+ obj-y				+= hwtracing/intel_th/
++obj-$(CONFIG_QCOM_TGU)		+= hwtracing/qcom/
+ obj-$(CONFIG_STM)		+= hwtracing/stm/
+ obj-$(CONFIG_HISI_PTT)		+= hwtracing/ptt/
+ obj-y				+= android/
+diff --git a/drivers/hwtracing/Kconfig b/drivers/hwtracing/Kconfig
+index 911ee977103c..8a640218eed8 100644
+--- a/drivers/hwtracing/Kconfig
++++ b/drivers/hwtracing/Kconfig
+@@ -7,4 +7,6 @@ source "drivers/hwtracing/intel_th/Kconfig"
+ 
+ source "drivers/hwtracing/ptt/Kconfig"
+ 
++source "drivers/hwtracing/qcom/Kconfig"
++
+ endmenu
+diff --git a/drivers/hwtracing/qcom/Kconfig b/drivers/hwtracing/qcom/Kconfig
+new file mode 100644
+index 000000000000..5c94c75ffa39
+--- /dev/null
++++ b/drivers/hwtracing/qcom/Kconfig
+@@ -0,0 +1,20 @@
++# SPDX-License-Identifier: GPL-2.0-only
++#
++# QCOM specific hwtracing drivers
++#
++menu "Qualcomm specific hwtracing drivers"
++
++config QCOM_TGU
++	tristate "QCOM Trigger Generation Unit driver"
++	depends on ARCH_QCOM || COMPILE_TEST
++	depends on ARM_AMBA
++	help
++	  This driver provides support for Trigger Generation Unit that is
++	  used to detect patterns or sequences on a given set of signals.
++	  TGU is used to monitor a particular bus within a given region to
++	  detect illegal transaction sequences or slave responses. It is also
++	  used to monitor a data stream to detect protocol violations and to
++	  provide a trigger point for centering data around a specific event
++	  within the trace data buffer.
++
++endmenu
+diff --git a/drivers/hwtracing/qcom/Makefile b/drivers/hwtracing/qcom/Makefile
+new file mode 100644
+index 000000000000..5a0a868c1ea0
+--- /dev/null
++++ b/drivers/hwtracing/qcom/Makefile
+@@ -0,0 +1,3 @@
++# SPDX-License-Identifier: GPL-2.0
++
++obj-$(CONFIG_QCOM_TGU) += tgu.o
+diff --git a/drivers/hwtracing/qcom/tgu.c b/drivers/hwtracing/qcom/tgu.c
+new file mode 100644
+index 000000000000..f94d3d2ecd60
+--- /dev/null
++++ b/drivers/hwtracing/qcom/tgu.c
+@@ -0,0 +1,195 @@
++// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * The last register of the 'condition select' region is the next-action
-+ * ('default') register. Its position depends on the runtime value of
-+ * num_condition_select, so it is exposed as a dedicated statically named
-+ * "default" attribute carrying a sentinel reg number, rather than renaming
-+ * a shared static attribute at runtime.
-+ *
-+ * Must fit in struct tgu_attribute.reg_num (u8) while staying outside every
-+ * legitimate reg_num range (0..23 across priority/decode/select).
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 + */
-+#define TGU_SELECT_DEFAULT_REG 0xff
 +
- /*
-  * drvdata->priority is a flat [priority][step][reg] array.
-  */
-@@ -41,6 +53,16 @@ static int calculate_array_location(struct tgu_drvdata *drvdata,
- 	case TGU_CONDITION_DECODE:
- 		return step_index * (drvdata->num_condition_decode) +
- 			reg_index;
-+	case TGU_CONDITION_SELECT:
-+		/*
-+		 * The 'default' register is the last one in the select region;
-+		 * it is exposed with a sentinel reg number, translated here to
-+		 * its actual position.
-+		 */
-+		if (reg_index == TGU_SELECT_DEFAULT_REG)
-+			reg_index = drvdata->num_condition_select - 1;
-+		return step_index * (drvdata->num_condition_select) +
-+			reg_index;
- 	default:
- 		break;
- 	}
-@@ -80,6 +102,9 @@ static ssize_t tgu_dataset_show(struct device *dev,
- 	case TGU_CONDITION_DECODE:
- 		return sysfs_emit(buf, "0x%x\n",
- 				drvdata->condition_decode[index]);
-+	case TGU_CONDITION_SELECT:
-+		return sysfs_emit(buf, "0x%x\n",
-+				drvdata->condition_select[index]);
- 	default:
- 		break;
- 	}
-@@ -121,6 +146,10 @@ static ssize_t tgu_dataset_store(struct device *dev,
- 		tgu_drvdata->condition_decode[index] = val;
- 		ret = size;
- 		break;
-+	case TGU_CONDITION_SELECT:
-+		tgu_drvdata->condition_select[index] = val;
-+		ret = size;
-+		break;
- 	default:
- 		ret = -EINVAL;
- 		break;
-@@ -159,6 +188,17 @@ static umode_t tgu_node_visible(struct kobject *kobject,
- 		if (tgu_attr->reg_num < drvdata->num_condition_decode)
- 			return attr->mode;
- 		break;
-+	case TGU_CONDITION_SELECT:
-+		/*
-+		 * The next-action ('default') register is exposed as its own
-+		 * statically named attribute and is always present. The numbered
-+		 * data registers occupy the positions before it.
-+		 */
-+		if (tgu_attr->reg_num == TGU_SELECT_DEFAULT_REG)
-+			return attr->mode;
-+		if (tgu_attr->reg_num < drvdata->num_condition_select - 1)
-+			return attr->mode;
-+		break;
- 	default:
- 		break;
- 	}
-@@ -197,6 +237,18 @@ static ssize_t tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
- 				drvdata->base + CONDITION_DECODE_OFFSET(step, reg));
- 		}
- 	}
++#include <linux/amba/bus.h>
++#include <linux/coresight.h>
++#include <linux/device.h>
++#include <linux/err.h>
++#include <linux/io.h>
++#include <linux/kernel.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/of.h>
++#include <linux/pm_runtime.h>
 +
-+	for (step = 0; step < drvdata->num_step; step++) {
-+		for (reg = 0; reg < drvdata->num_condition_select; reg++) {
-+			index = calculate_array_location(drvdata, step,
-+						TGU_CONDITION_SELECT, reg);
-+			if (index == -EINVAL)
-+				goto exit;
++#include "tgu.h"
 +
-+			writel(drvdata->condition_select[index],
-+				drvdata->base + CONDITION_SELECT_OFFSET(step, reg));
++static void tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
++{
++	CS_UNLOCK(drvdata->base);
++	/* Enable TGU to program the triggers */
++	writel(1, drvdata->base + TGU_CONTROL);
++	CS_LOCK(drvdata->base);
++}
++
++static void tgu_enable(struct tgu_drvdata *drvdata)
++{
++	tgu_write_all_hw_regs(drvdata);
++	drvdata->enabled = true;
++}
++
++static void tgu_disable(struct tgu_drvdata *drvdata)
++{
++	CS_UNLOCK(drvdata->base);
++	writel(0, drvdata->base + TGU_CONTROL);
++	CS_LOCK(drvdata->base);
++
++	drvdata->enabled = false;
++}
++
++static ssize_t tgu_enable_show(struct device *dev,
++			       struct device_attribute *attr, char *buf)
++{
++	struct tgu_drvdata *drvdata = dev_get_drvdata(dev);
++	bool enabled;
++
++	scoped_guard(mutex, &drvdata->lock)
++		enabled = drvdata->enabled;
++
++	return sysfs_emit(buf, "%d\n", enabled);
++}
++
++/* tgu_enable_store - Enable or disable the Trigger Generation Unit (TGU). */
++static ssize_t tgu_enable_store(struct device *dev,
++				struct device_attribute *attr,
++				const char *buf,
++				size_t size)
++{
++	struct tgu_drvdata *drvdata = dev_get_drvdata(dev);
++	unsigned int val;
++	int ret;
++
++	ret = kstrtouint(buf, 0, &val);
++	if (ret || val > 1)
++		return -EINVAL;
++
++	/*
++	 * Hold the mutex across the whole check-and-act sequence: the check of
++	 * drvdata->enabled, the PM runtime reference counting and the state
++	 * update must be atomic, otherwise concurrent writers could each
++	 * imbalance the PM runtime usage counter.
++	 */
++	guard(mutex)(&drvdata->lock);
++
++	if (val) {
++		if (drvdata->enabled)
++			return -EBUSY;
++
++		ret = pm_runtime_resume_and_get(dev);
++		if (ret)
++			return ret;
++
++		tgu_enable(drvdata);
++	} else {
++		if (!drvdata->enabled)
++			return -EINVAL;
++
++		tgu_disable(drvdata);
++		pm_runtime_put(dev);
++	}
++
++	return size;
++}
++static DEVICE_ATTR(enable, 0644, tgu_enable_show, tgu_enable_store);
++
++static struct attribute *tgu_common_attrs[] = {
++	&dev_attr_enable.attr,
++	NULL,
++};
++
++static const struct attribute_group tgu_common_grp = {
++	.attrs = tgu_common_attrs,
++};
++
++static const struct attribute_group *tgu_attr_groups[] = {
++	&tgu_common_grp,
++	NULL,
++};
++
++static int tgu_probe(struct amba_device *adev, const struct amba_id *id)
++{
++	struct device *dev = &adev->dev;
++	struct tgu_drvdata *drvdata;
++	int ret;
++
++	drvdata = devm_kzalloc(dev, sizeof(*drvdata), GFP_KERNEL);
++	if (!drvdata)
++		return -ENOMEM;
++
++	drvdata->dev = &adev->dev;
++	dev_set_drvdata(dev, drvdata);
++
++	drvdata->base = devm_ioremap_resource(dev, &adev->res);
++	if (IS_ERR(drvdata->base))
++		return PTR_ERR(drvdata->base);
++
++	ret = devm_mutex_init(dev, &drvdata->lock);
++	if (ret)
++		return ret;
++
++	drvdata->enabled = false;
++
++	ret = sysfs_create_groups(&dev->kobj, tgu_attr_groups);
++	if (ret) {
++		dev_err(dev, "failed to create sysfs groups: %d\n", ret);
++		return ret;
++	}
++
++	pm_runtime_put(&adev->dev);
++
++	return 0;
++}
++
++static void tgu_remove(struct amba_device *adev)
++{
++	struct device *dev = &adev->dev;
++	struct tgu_drvdata *drvdata = dev_get_drvdata(dev);
++
++	sysfs_remove_groups(&dev->kobj, tgu_attr_groups);
++
++	/*
++	 * If the device is still enabled through sysfs, disable the hardware
++	 * and drop the PM runtime reference taken in tgu_enable_store() so the
++	 * usage counter stays balanced. Use the synchronous put: the driver core
++	 * disables runtime PM right after ->remove() returns, and the barrier in
++	 * pm_runtime_disable() would cancel a still-queued async idle/suspend,
++	 * leaving the runtime-PM state inconsistent.
++	 */
++	scoped_guard(mutex, &drvdata->lock) {
++		if (drvdata->enabled) {
++			tgu_disable(drvdata);
++			pm_runtime_put_sync(dev);
 +		}
 +	}
- 	/* Enable TGU to program the triggers */
- 	writel(1, drvdata->base + TGU_CONTROL);
- exit:
-@@ -206,7 +258,8 @@ static ssize_t tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
- 
- static void tgu_set_dev_caps(struct tgu_drvdata *drvdata)
- {
--	int num_sense_input, num_prio_regs, num_step, num_condition_decode;
-+	int num_sense_input, num_prio_regs, num_step;
-+	int num_condition_decode, num_condition_select;
- 	u32 devid;
- 
- 	devid = readl(drvdata->base + CORESIGHT_DEVID);
-@@ -244,6 +297,17 @@ static void tgu_set_dev_caps(struct tgu_drvdata *drvdata)
- 		num_condition_decode = TGU_MAX_CONDITION_DECODE;
- 	}
- 	drvdata->num_condition_decode = num_condition_decode;
 +
-+	/* The select region has an additional 'default' register. */
-+	num_condition_select = TGU_DEVID_CONDITIONS(devid) + 1;
++	pm_runtime_get_noresume(dev);
++}
 +
-+	if (num_condition_select > TGU_MAX_CONDITION_SELECT) {
-+		dev_warn(drvdata->dev,
-+			"DEVID reports %d condition select regs, clamping to %d\n",
-+			num_condition_select, TGU_MAX_CONDITION_SELECT);
-+		num_condition_select = TGU_MAX_CONDITION_SELECT;
-+	}
-+	drvdata->num_condition_select = num_condition_select;
- }
- 
- static int tgu_enable(struct tgu_drvdata *drvdata)
-@@ -412,6 +476,30 @@ static const struct attribute_group tgu_common_grp = {
- 		.name = "step" #step "_condition_decode" \
- 	})
- 
-+#define STEP_SELECT(step_index, reg_num) \
-+	tgu_dataset_rw(reg##reg_num, step_index, TGU_CONDITION_SELECT, reg_num)
++static const struct amba_id tgu_ids[] = {
++	{
++		.id = 0x000f0e00,
++		.mask = 0x00ffffff,
++	},
++	{ 0, 0, NULL },
++};
 +
-+#define STEP_SELECT_DEFAULT(step_index) \
-+	tgu_dataset_rw(default, step_index, TGU_CONDITION_SELECT, \
-+			TGU_SELECT_DEFAULT_REG)
++MODULE_DEVICE_TABLE(amba, tgu_ids);
 +
-+#define STEP_SELECT_LIST(step_index) \
-+	(struct attribute *[]) {          \
-+	 STEP_SELECT(step_index, 0), \
-+	 STEP_SELECT(step_index, 1), \
-+	 STEP_SELECT(step_index, 2), \
-+	 STEP_SELECT(step_index, 3), \
-+	 STEP_SELECT_DEFAULT(step_index), \
-+	 NULL                             \
-+	}
++static struct amba_driver tgu_driver = {
++	.drv = {
++		.name = "qcom-tgu",
++		.suppress_bind_attrs = true,
++	},
++	.probe = tgu_probe,
++	.remove = tgu_remove,
++	.id_table = tgu_ids,
++};
 +
-+#define CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(step)\
-+	(&(const struct attribute_group){\
-+		.attrs = STEP_SELECT_LIST(step),\
-+		.is_visible = tgu_node_visible,\
-+		.name = "step" #step "_condition_select" \
-+	})
++module_amba_driver(tgu_driver);
 +
- static const struct attribute_group *tgu_attr_groups[] = {
- 	&tgu_common_grp,
- 	PRIORITY_ATTRIBUTE_GROUP_INIT(0, 0),
-@@ -454,6 +542,14 @@ static const struct attribute_group *tgu_attr_groups[] = {
- 	CONDITION_DECODE_ATTRIBUTE_GROUP_INIT(5),
- 	CONDITION_DECODE_ATTRIBUTE_GROUP_INIT(6),
- 	CONDITION_DECODE_ATTRIBUTE_GROUP_INIT(7),
-+	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(0),
-+	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(1),
-+	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(2),
-+	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(3),
-+	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(4),
-+	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(5),
-+	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(6),
-+	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(7),
- 	NULL,
- };
- 
++MODULE_AUTHOR("Songwei Chai <songwei.chai@oss.qualcomm.com>");
++MODULE_AUTHOR("Jinlong Mao <jinlong.mao@oss.qualcomm.com>");
++MODULE_DESCRIPTION("Qualcomm Trigger Generation Unit driver");
++MODULE_LICENSE("GPL");
 diff --git a/drivers/hwtracing/qcom/tgu.h b/drivers/hwtracing/qcom/tgu.h
-index 1dd99db09f39..b51bc47637e5 100644
---- a/drivers/hwtracing/qcom/tgu.h
+new file mode 100644
+index 000000000000..c6426b4e3617
+--- /dev/null
 +++ b/drivers/hwtracing/qcom/tgu.h
-@@ -54,6 +54,8 @@
- 
- #define CONDITION_DECODE_BASE	0x0010
- 
-+#define CONDITION_SELECT_BASE	0x0020
+@@ -0,0 +1,31 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
 +
- #define REG_SIZE		0x4
- 
- #define STEP_OFFSET(s)		(STEP0_BASE + STEP_SIZE * (s))
-@@ -67,6 +69,8 @@
-  *   TGU_MAX_STEPS         matches the static step0..step7 sysfs tables.
-  *   TGU_MAX_PRIORITY_REGS matches the static reg0..reg23 sysfs tables.
-  *   TGU_MAX_CONDITION_DECODE decode region 0x50..0x5F holds 4 u32 registers
-+ *   TGU_MAX_CONDITION_SELECT select region 0x60..0x73 holds 5 u32 registers
-+ *                            (the last one being the 'default' next-action)
-  *
-  * Each priority level's block spans a full PRIORITY_SIZE (0x60 bytes),
-  * i.e. PRIORITY_SIZE / REG_SIZE = 24 registers, all of them implemented.
-@@ -75,6 +79,7 @@
- #define TGU_MAX_STEPS                  8
- #define TGU_MAX_PRIORITY_REGS          24
- #define TGU_MAX_CONDITION_DECODE       4
-+#define TGU_MAX_CONDITION_SELECT       5
- 
- /* Maximum priority that TGU supports */
- #define TGU_MAX_PRIORITY               4
-@@ -85,10 +90,14 @@
- #define TGU_MAX_CONDITION_DECODE_SIZE \
- 	(TGU_MAX_STEPS * TGU_MAX_CONDITION_DECODE)
- 
-+#define TGU_MAX_CONDITION_SELECT_SIZE \
-+	(TGU_MAX_STEPS * TGU_MAX_CONDITION_SELECT)
++#ifndef _QCOM_TGU_H
++#define _QCOM_TGU_H
 +
- /*
-  * Values for struct tgu_attribute.operation_index: TGU_PRIORITY0..
-  * TGU_PRIORITY3 select a priority level, TGU_CONDITION_DECODE selects the
-- * condition decode registers instead.
-+ * condition decode registers, and TGU_CONDITION_SELECT selects the
-+ * condition select registers.
-  */
- enum operation_index {
- 	TGU_PRIORITY0,
-@@ -96,6 +105,7 @@ enum operation_index {
- 	TGU_PRIORITY2,
- 	TGU_PRIORITY3,
- 	TGU_CONDITION_DECODE,
-+	TGU_CONDITION_SELECT,
- };
- 
- /* Calculate compare step addresses */
-@@ -105,6 +115,9 @@ enum operation_index {
- #define CONDITION_DECODE_OFFSET(step, decode) \
- 	(STEP_OFFSET(step) + CONDITION_DECODE_BASE + REG_SIZE * (decode))
- 
-+#define CONDITION_SELECT_OFFSET(step, select) \
-+	(STEP_OFFSET(step) + CONDITION_SELECT_BASE + REG_SIZE * (select))
++/* Register addresses */
++#define TGU_CONTROL		0x0000
 +
- /*
-  * Neutral ('NOT') value for the condition decode registers. This is the
-  * driver's default so that, before userspace programs a real decode, an
-@@ -124,9 +137,13 @@ enum operation_index {
-  *            sysfs writes and flushed to hardware by tgu_enable()
-  * @condition_decode: Per-step, per-register decode values staged by sysfs
-  *                     writes and flushed to hardware by tgu_enable()
-+ * @condition_select: Per-step, per-register select values (including the
-+ *                     trailing 'default' next-action register) staged by
-+ *                     sysfs writes and flushed to hardware by tgu_enable()
-  * @num_prio_regs: Number of priority registers implemented per priority level
-  * @num_step: Number of steps implemented
-  * @num_condition_decode: Maximum number of condition_decode
-+ * @num_condition_select: Maximum number of condition_select
-  *
-  * This structure defines the data associated with a TGU device,
-  * including its base address, device pointer, the lock serialising
-@@ -139,9 +156,11 @@ struct tgu_drvdata {
- 	bool enabled;
- 	unsigned int priority[TGU_MAX_PRIORITY_REG_SIZE];
- 	unsigned int condition_decode[TGU_MAX_CONDITION_DECODE_SIZE];
-+	unsigned int condition_select[TGU_MAX_CONDITION_SELECT_SIZE];
- 	int num_prio_regs;
- 	int num_step;
- 	int num_condition_decode;
-+	int num_condition_select;
- };
- 
- #endif
++/**
++ * struct tgu_drvdata - Data structure for a TGU (Trigger Generation Unit)
++ * @base: Memory-mapped base address of the TGU device
++ * @dev: Pointer to the associated device structure
++ * @lock: Mutex serialising enable/disable and the associated PM runtime
++ *        reference counting against concurrent sysfs access
++ * @enabled: Flag indicating whether the TGU device is enabled
++ *
++ * This structure defines the data associated with a TGU device,
++ * including its base address, device pointer, the lock serialising
++ * enable/disable, and the enable status.
++ */
++struct tgu_drvdata {
++	void __iomem *base;
++	struct device *dev;
++	struct mutex lock;
++	bool enabled;
++};
++
++#endif
 -- 
 2.34.1
 
