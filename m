@@ -2,65 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1977606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 13:04:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D04B606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 13:05:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fwNCldyW;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NR+ojQ8R
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PrDKZNzm;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PkMZQJAe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=d4WQ18BOIwPVxBWYFt56Zo1p+v6kYSApjOzJgFewhAc=; b=fwNCldyWDmWwgU
-	LN4OV/6xYSp4u5Olo35pMwbH+pFeyXVCCHIEc3r94GUmvl/MG8g/MGW/ZeL9VhkC5LP/Snhrua15j
-	zxqhkqKGaULUTtshempPIfe1KMurf1L2Uju7sYL1cx634H9tIdxhWNRf7fn8ZqneJ67xksYFtSR1Z
-	GZgxELRmm3hfmJWUh5hoGtzq6fSVrjOR1oO9MwTTBRJEq1VphwcU+f8L6ot3Yybx0UBSEQnkXojYw
-	qROV16xUKJMRVsxaXW81Fbw2mX7IG1RQG2LHsvM8gb1fcHWus/3YtTNBK30S8HJHffXcot0n7kFYn
-	0y9DeWuTeOx0lStGdq/g==;
+	List-Owner; bh=oxMo/sNyQk5n67WIQxEsemyRKo9eXqp3RUI97mChb4M=; b=PrDKZNzmh1POoM
+	AFH+ZH2dEZsAqKjvkUNPiYJfWjysb2HO9xbmmlpm++rqS9oxhWk2unpvwnt21Ej4fjDNqBxUxNClo
+	n4oB/IkdkDfCX2p8Xq1utDQYmW23Tmno6u/3JEDJh0oLMTwGP61YFIP20TtFunTlPeKK6JsBmr0kA
+	8QCqWza3zVxXHT7MSGzwhAS9Qp+DqLJ/CigWuv/FksULYVRaCMKaL6Mo3gKmSU9xAHTML/nvmPFJu
+	TFe4BP5v7wxpaYGA68m9PYb1W8REkGamjuyuQtEjXnE5pjnaKBYWwWA91ORgSsJFkq1aSAsNgy9JD
+	wvrQAD32gkzzOC467FbQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc0I4-00000000lJH-0IzN;
-	Fri, 11 Dec 2026 13:04:00 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xc0JO-00000000lSJ-1032;
+	Fri, 11 Dec 2026 13:05:22 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc0I3-00000000lJ9-3GMJ
+	id 1xc0JN-00000000lSC-0mi0
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 13:03:59 +0000
+	Fri, 11 Dec 2026 13:05:21 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2EF2B44D94
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 13:03:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10F2B1F00A04
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 13:03:59 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A4EA044468
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 13:05:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 882521F00A15
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 13:05:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796994239;
-	bh=d4WQ18BOIwPVxBWYFt56Zo1p+v6kYSApjOzJgFewhAc=;
+	s=k20260515; t=1796994320;
+	bh=oxMo/sNyQk5n67WIQxEsemyRKo9eXqp3RUI97mChb4M=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=NR+ojQ8R+pQQ2BXNcqQnNzaOFHYvxkmz0JRTzfSZ4UAanarvchR99QGdd/vQX+ury
-	 5gbSb8dmru+8wqCwAGaT/N9dtJlg19q36dZX7pFkqlvb23MDZ99HNVunjCkPhXZPij
-	 FkHAW5q8qB3HqWz+9fs1JaGRYcSuGofuH8dKFyqm+h2GCZeUDj3ACXB5P8GZKzGXQQ
-	 LOMJS4BD5fb9za8hRYniF5easjr1I5gwZid73luDyk1KQh0voHBopBHLMP6g/UfIO7
-	 1UGuKRzF9IGMu0ngtW0XBQiIh4Ks1NWSY6+zLjXIgFEVlDYF2AMJLmhz4JpisvAI8w
-	 kaY34PBRC4Ccg==
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so1030121e87.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 05:03:58 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEVcvnAS3ytiyHa9QEpuO143WycvIxU+LSGuL6QClo/t4/VuxBYV7T9WRnBSXWl/962Clq+sLiIjygFVsfT3VxH@lists.infradead.org
-X-Gm-Message-State: AB4q+uGx8mwVFgiXbLf7Mqf6KhWXZzu4smzdF3XJCnD2kOpZi56Pw76C
-	i1NS3oiFlEdksla/a9a4FcEbbf+57w/zhFSFZBKEytOCDOrvOMx4ci0bwsAwFZhOEssvVcdXSyv
-	JQi/VBbMfgUuE6J098mftAx4LQWxdI84=
-X-Received: by 2002:a05:6512:3d03:b0:5bf:d6a4:a133 with SMTP id
- 2adb3069b0e04-5c505462defmr617476e87.3.1796994237807; Fri, 11 Dec 2026
- 05:03:57 -0800 (PST)
+	b=PkMZQJAeDCTKOqN/lHFKZPAsTcRkkPIJeaF8OSxyPmuQNUbzrY0gAHdTwGoXitUKT
+	 N8gPWfcFeEsNAw+AbgARQIkxT4i5Ovlr+rBHxk5Fn9Lj6nCSKL5oXhFp1KExZSEazD
+	 qKq9Rrg5+HNe4oVXkFFuXKd7iYOK6aAEEc2m06Q9y7OcAcQFbkdI4qEVxpiqu1BGQJ
+	 g4vry7duuXWcMmOQdIa3ZImF8P+B+f13d7ZLF3TvJWbnZorPanUtgjA8zWRgab4U5c
+	 rbYEc2TGlqIV1Yjw4yeONw5izm5EATqb7wGIvR99OVODlvbRSwV/DysaZKl/m2BYaK
+	 KT1Z3yoBqJ/pw==
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3b02ef6d3fbso9715561fa.3
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 05:05:20 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFpNgyHFhPvs/G6Px1DcA6qjv1lKq+YvUAnnbwiHIzHKS1vp9L8ldizBEZrIKqkugYups/ZxV5Rg7LBUTCnbVTq@lists.infradead.org
+X-Gm-Message-State: AB4q+uEuAqp9SEN8X0nzm72uCxW7k2BelCJid2HVSrQs0jRD1Aj8qBbC
+	wx+enhXa5xHlfLtGSHpP/Uq4dX0EhZt3/SNBjokBVdQUDmFrMRSvVOG64PKtekUCEj3nnR+w0rd
+	nJc5Cn1SEhiEscT62RBU7HkYdbdwOkxo=
+X-Received: by 2002:a05:6512:3e08:b0:5c3:a778:9d06 with SMTP id
+ 2adb3069b0e04-5c505561c6fmr690327e87.64.1796994319286; Fri, 11 Dec 2026
+ 05:05:19 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261210182619.377618-1-pmazzini@gmail.com>
-In-Reply-To: <20261210182619.377618-1-pmazzini@gmail.com>
+References: <20261210182619.377618-1-pmazzini@gmail.com> <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com>
+In-Reply-To: <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 11 Dec 2026 14:03:45 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com>
-X-Gm-Features: Aa3M54pGGhyBYiVdQyh7WpJdtr4tGi6wGTXKEKHLR7L8gIvBWxUmg7I6ZeM__S0
-Message-ID: <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com>
+Date: Fri, 11 Dec 2026 14:05:05 +0100
+X-Gmail-Original-Message-ID: <CAD++jLn=iwGBV9OJiU485FzdpzQbuOEf8hu6A85NzEwWnwjqYw@mail.gmail.com>
+X-Gm-Features: Aa3M54oxQWYdoPswsyPquOOkWIERfI8zfpYicTrpzfZlAirMKZJch8xHmBuDg48
+Message-ID: <CAD++jLn=iwGBV9OJiU485FzdpzQbuOEf8hu6A85NzEwWnwjqYw@mail.gmail.com>
 Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from
  the first one that has IRQs
 To: Pablo Mazzini <pmazzini@gmail.com>
@@ -90,25 +90,32 @@ X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 7:26=E2=80=AFPM Pablo Mazzini <pmazzini@gmail.com> =
-wrote:
-
-> The DT pinctrl helper numbers the first IRQ bank 1 on SoCs without
-> PortA. The A523 got a DT interrupt for its unimplemented PA bank to work
-> around that, the A733 would need the same, and on both PK is written
-> past the end of irq_array.
+On Fri, Dec 11, 2026 at 2:03=E2=80=AFPM Linus Walleij <linusw@kernel.org> w=
+rote:
+> On Thu, Dec 10, 2026 at 7:26=E2=80=AFPM Pablo Mazzini <pmazzini@gmail.com=
+> wrote:
 >
-> Number the IRQ banks from the first one that has IRQs, map them to the
-> hardware with irq_bank_map on the A523 and A733, and drop the PA
-> interrupt from the binding and the A523 DT. The B288 (IRQ banks on PB,
-> PD, PF and PG) then needs no made-up interrupt.
+> > The DT pinctrl helper numbers the first IRQ bank 1 on SoCs without
+> > PortA. The A523 got a DT interrupt for its unimplemented PA bank to wor=
+k
+> > around that, the A733 would need the same, and on both PK is written
+> > past the end of irq_array.
+> >
+> > Number the IRQ banks from the first one that has IRQs, map them to the
+> > hardware with irq_bank_map on the A523 and A733, and drop the PA
+> > interrupt from the binding and the A523 DT. The B288 (IRQ banks on PB,
+> > PD, PF and PG) then needs no made-up interrupt.
+> >
+> > v5 RESEND:
+> > - rebased on the pinctrl fixes branch (Andre), so 1/3 and 2/3 no longer
+> >   carry the V861 context
+> > - add Chen-Yu's ack on 3/3
 >
-> v5 RESEND:
-> - rebased on the pinctrl fixes branch (Andre), so 1/3 and 2/3 no longer
->   carry the V861 context
-> - add Chen-Yu's ack on 3/3
+> This v5 version applied for fixes!
 
-This v5 version applied for fixes!
+BTW I queued patch 3/3 with the DTS fix as well, I suppose this is what
+you want and means less trouble for anyone as well as long as there
+are no conflicts.
 
 Yours,
 Linus Walleij
