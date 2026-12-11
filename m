@@ -2,67 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77233606A682
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 08:51:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CA45606A68E
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 08:53:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h3GTl3s1;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QegVZ0PB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JX/euhD9;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HM16jpq+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=q818H4HvMMUFJybdQEr+hapVbUJCIPUklgPzRJGsy/g=; b=h3GTl3s1zufcBBYLUf3fthgk5L
-	hJPivzFF7ItNJlTF6vvnAgXJH/bmDl/p+6TbXSmeK4P4AkiYG2pW86BIjQi43QlvfUTdRQOaKBhO6
-	tY6aM+t6WZ7SsrSWKtFu8gNKiIxuB49uQdR4g+sdZz6kr4/7SDswq73oPqI4oyNlGK3JAQr7rRdNq
-	GL2HCaFJOwWE3mjdB6KGyRDV32XDwCuXMHUC/NvA2whqMpdftwRFTky0f6NjhuMTbLZVGTnsxvT0F
-	IUIH9xx1gNpmC5LTkzLKSO6vMQo7qoamJyRdF1pWSJcflgwzdat/1NGdBBbO2iRRs7rlY5l/hYsxB
-	JPqZBsFg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=DOGF2eYehh6hs1xk8izck/zaC+XoN0e35IhxF7goquQ=; b=JX/euhD9UVCcHa
+	olnRDDCf6UGfJ9YSMQEcP1Ki8PKGvJxuY1SbhfTPx1DCPYs+WvuAQ/hQAeqwHd5FRHdpTF3M+Vuvk
+	ao+I8xa+5kB07rJ7dib/KyXibjsnd0edgTxCqRC5OLFgALmvz6mGRTfQdr1tzeZSH2ROK1P0XJ/cT
+	Baip7L1G5RdxZ1s9k8f/clErx2L9zjaXSRhdIr7NDt1nvufKcgoArLYqIBnjG3SB7nWF3tvTJQr/w
+	FJ5XEuX9woo1TmjHVKqbqxJeH5aPVf86OkVW+lDKfE3BO3C4i+kBQmRPuZ+b444rnQE2pdJnQntUT
+	ggsjDl8Db+bs4SdIvZag==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwLE-000000006oL-2Tr8;
-	Fri, 11 Dec 2026 08:51:00 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwLD-000000006oA-0rEN;
-	Fri, 11 Dec 2026 08:50:59 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CB6E942E92;
-	Fri, 11 Dec 2026 08:50:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32B921F0092B;
-	Fri, 11 Dec 2026 08:50:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796979058;
-	bh=q818H4HvMMUFJybdQEr+hapVbUJCIPUklgPzRJGsy/g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QegVZ0PBLE64nl+OjBszPDlMN6bkq1+V9cOtaJoOHpB3OSm8lAcxdVaHZtJod0jOG
-	 l+XZIkZJRx/03bmICBDd5ji7Nn+bxR+NkscyfOJEuh7rQHGCKTrz4Q9Jg0hjO61vwR
-	 8YH0efIpul7y8Mhw9fArzubbwYnWVYCGwesPF3o7BuBsqpEA3dqQDBUg4U6Mb7AZ4u
-	 xS/MhmnSsEhHfyAo7Q6/3/kOdP3Qly4+Pe48ohtZFrrl2egbvgqyAp0jvRyr4/hxUC
-	 c1bXbkbUFXNPMraPKRzmnLRghnS0bvsQUZjcIEGBlCnBv1PrhOjIwVmWVuklHRn2Ml
-	 NxymMrjVAmg8Q==
-Date: Fri, 11 Dec 2026 09:50:56 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Yanghan Ye <yyh94306@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, netdev@vger.kernel.org
-Subject: Re: [PATCH net 3/3] net: airoha: npu: release PPE statistics mapping
- on deinit
-Message-ID: <axu5cMW6a1Hm2N8n@lore-desk>
-References: <20261211014852.2956651-1-yyh94306@gmail.com>
- <20261211014852.2956651-4-yyh94306@gmail.com>
+	id 1xbwN9-0000000074q-0CH9;
+	Fri, 11 Dec 2026 08:52:59 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbwN6-00000000749-02TC
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 11 Dec 2026 08:52:57 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B184B1476;
+	Fri, 11 Dec 2026 00:52:49 -0800 (PST)
+Received: from [10.0.136.87] (M0PRX50XMG.cambridge.arm.com [10.0.136.87])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7EF533F86F;
+	Fri, 11 Dec 2026 00:52:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796979172; bh=jEh1k3ibZpT5zMjQO+qRLv38DKZNpkLf7a6933EZFeo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=HM16jpq+4lOei3HrQjQTg0aJmZ2hqYmejt771yR7Mf45uL5nqm9kH/t3sgg+GpvbC
+	 jLYGorhWRd5NzWQrUoIvnLA/F5Xi/oM/ujUhHzUie5LYTotSM5ACyAQK2eyIpGu40K
+	 Q+6iyv1PWzJ+A17iaCL9j8a3r6en30f+K231heY4=
+Message-ID: <f55b0b42-24c3-4013-80ea-370b3e2cf56d@arm.com>
+Date: Fri, 11 Dec 2026 08:52:47 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="9cfu3NCdr2qQRRFF"
-Content-Disposition: inline
-In-Reply-To: <20261211014852.2956651-4-yyh94306@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 08/13] irqchip/gic-v5: Clean the allocated linear
+ device table size
+To: Thomas Gleixner <tglx@kernel.org>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>
+Cc: Marc Zyngier <maz@kernel.org>, Radu Rendec <radu@rendec.net>,
+ Timothy Hayes <timothy.hayes@arm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Jonathan Cameron <jic23@kernel.org>,
+ "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Fuad Tabba <fuad.tabba@linux.dev>
+References: <20261209-host_gicv5_fixes-v5-0-1adf97b363aa@arm.com>
+ <20261209-host_gicv5_fixes-v5-8-1adf97b363aa@arm.com> <87h5gmi27n.ffs@fw13>
+ <axpqy3Exk62o2Utf@red-moon> <875wx1hysf.ffs@fw13>
+Content-Language: en-GB
+From: Sascha Bischoff <sascha.bischoff@arm.com>
+In-Reply-To: <875wx1hysf.ffs@fw13>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261211_005256_441156_626E2CA9 
+X-CRM114-Status: GOOD (  14.27  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,75 +78,45 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---9cfu3NCdr2qQRRFF
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Hi Thomas,
 
-> airoha_npu_ppe_stats_setup() maps the NPU PPE flow-statistics region
-> with devm_ioremap() on npu->dev and stores the pointer in npu->stats,
-> but airoha_npu_ppe_deinit() never unmaps it. Because the mapping is
-> tied to npu->dev, tearing down and reprobing Ethernet while the NPU
-> supplier stays bound leaves the old mapping behind.
->=20
-> In airoha_ppe_deinit(), callers already clear eth->npu and wait for RCU
-> readers before invoking airoha_npu_ppe_deinit(). Release npu->stats
-> with devm_iounmap() and clear the pointer at the start of
-> airoha_npu_ppe_deinit() before mailbox allocation can fail.
->=20
-> Fixes: b81e0f2b58be ("net: airoha: Add FLOW_CLS_STATS callback support")
-> Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+On 10/12/2026 16:43, Thomas Gleixner wrote:
+> On Thu, Dec 10 2026 at 10:03, Lorenzo Pieralisi wrote:
+>> On Wed, Dec 09, 2026 at 10:17:00PM +0100, Thomas Gleixner wrote:
+>>> device_id_cap is a compile time constant and this simplifies the
+>>> condition and makes the code actually comprehensible.
+>>>
+>>> Let me think about how to deal with stable tags and merge conflicts....
+>>
+>> If that simplifies things we can drop this patch and send it when 7.4 lands,
+>> we will deal with stable backport failures then owing to 0af298e62e5c (that
+>> went in at 7.4-rc2 AFAICS).
+> 
+> Right. So I figured it out.
+> 
+> I merged it into irq/drivers, resolved the patch conflict and used the
+> simplified version. Please verify that I got that right.
 
-I guess this is not necessary since the mapping will be released during npu
-device unloading and airoha_npu_ppe_deinit() runs just before it, right?
+Thanks for figuring it out, and sorry for the mess. I've taken a look 
+and the patches in irq/drivers look good, and I've just tested them 
+without issues.
 
-Regards,
-Lorenzo
+> 
+> Merging that branch with Linus is not creating a conflict as git figures
+> out that it only has to change that kcalloc() update.
+> 
+> Thanks,
+> 
+>          tglx
 
-> ---
->  drivers/net/ethernet/airoha/airoha_npu.c | 5 +++++
->  1 file changed, 5 insertions(+)
->=20
-> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ether=
-net/airoha/airoha_npu.c
-> index 2aea420bc..c3dd252b8 100644
-> --- a/drivers/net/ethernet/airoha/airoha_npu.c
-> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
-> @@ -357,6 +357,11 @@ static int airoha_npu_ppe_deinit(struct airoha_npu *=
-npu)
->  	struct ppe_mbox_data *ppe_data;
->  	int err;
-> =20
-> +	if (npu->stats) {
-> +		devm_iounmap(npu->dev, npu->stats);
-> +		npu->stats =3D NULL;
-> +	}
-> +
->  	ppe_data =3D kzalloc_obj(*ppe_data);
->  	if (!ppe_data)
->  		return -ENOMEM;
-> --=20
-> 2.43.0
->=20
-
---9cfu3NCdr2qQRRFF
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxu5cAAKCRA6cBh0uS2t
-rIhMAP9OMpe0hBbPB1EF7efS7aoOt7YD5nTgIi7R48hDcEzflQD/aPO+nLyt7MnD
-KlfzNQMfvdwW27dfKXP9sR9ulWGF6Ac=
-=5V+H
------END PGP SIGNATURE-----
-
---9cfu3NCdr2qQRRFF--
+Thanks,
+Sascha
 
