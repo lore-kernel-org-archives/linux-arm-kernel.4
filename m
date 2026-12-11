@@ -2,86 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D45BC606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 07:54:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6397F606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 07:54:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mHSrpBGF;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jPID65ZO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cJeHcbZy;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=DcX3Z4XP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=cSP2vK2fsW9W6k0F3HJQVM4kL/jA+vK+TP42GrJKUnk=; b=mHSrpBGFRW9rFq
-	xKHm8Zc7AYMn6hRvupluOgaqd7LHbvbmju8TEkYDHGPqh19kOKTRRJ96U2IWF5f03wh/NdvhMOTpD
-	M0TWhkDyHFkNQ6UErJPuuXnanKlFzhBt9dJAu1ytg/fHTF3Hf5IEcN2Zuud4elvQ5FKatc/x8enBR
-	Gdbib86uov3zvOuv0kg/BsH5pJxeR90auG0TobqPB5/G78XEQ7glNnlaZHO9yFZ+WyRvZqqhcU2Xb
-	JUX7QU5TLNUpQnfl82fwYBjVpMZPysd5dJywVcrhjY98h0Or6lDNou1TVX1wJ9d+N5nMPzFhzempU
-	3HEgIr6ct1gbnhL16+og==;
+	List-Owner; bh=7hr89yFt6FZZjkvgQiBg+Hojrtk5HapYcLmpFXVj2XM=; b=cJeHcbZySqACEH
+	10RLxGWt4e6wK0kcSFdH0EMZvz1K2aMNm7cWjrRq1Les9dadKZFIsUn1vJjsBzSgW18l52rQm7CZx
+	q98nFAfviOB0k4vpDwyrnYDh7nK2cszk2pRRo/x21F4ufScgqXzOSkwoG4XVxZO1kW3Qf0SF8QRtG
+	O3uP5lIY/QaxG4vQBAHdedkaDW0kdDnGtr8smSiVwDlyfYY/MTHZCra9cdVwLsso7DnsrfqwQ4L+r
+	K+5wABMG3jScjjfbSiT4sH17c1y+L05adV42P0LrHNKhrCjlcYW2o5PKSuiwbDW42VhMiyGKfwENA
+	OICWdNZwcVaubVJ81hjA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbvSR-0000000HaiH-36N2;
-	Fri, 11 Dec 2026 07:54:23 +0000
-Received: from mail-wm1-x32e.google.com ([2a00:1450:4864:20::32e])
+	id 1xbvSc-0000000HatV-0qPz;
+	Fri, 11 Dec 2026 07:54:34 +0000
+Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbvSL-0000000Haau-2osd
+	id 1xbvSM-0000000Hab4-2keN
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 07:54:19 +0000
-Received: by mail-wm1-x32e.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so2718895e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 23:54:17 -0800 (PST)
+	Fri, 11 Dec 2026 07:54:20 +0000
+Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4bc1c1fd5bfso5144245e9.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 23:54:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796975656; x=1797580456; darn=lists.infradead.org;
+        d=baylibre.com; s=google; t=1796975657; x=1797580457; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cSP2vK2fsW9W6k0F3HJQVM4kL/jA+vK+TP42GrJKUnk=;
-        b=jPID65ZONqJhRyYdDkZLoFVu4IQDG6oLGbX2No4I/7P9iCs9mxqV/RkiZ9xfjlNCWY
-         PdqBgIJTACGmPY1ILWuzOE/t4Z+xohGiuxJrsvo7gzw0Y+9N9DsKfBD1i1PkDqu1Af1E
-         /iubXWDxsfW8qmUIqCLSE9NZzB0nDFh5JonXM9LGLVaKSDNStqcIGMBoFzFDN6F1XxuP
-         ZjMymyiFShjYu7crfrU3XfLylDrZqvTQrMqVTiDws0Sx/fDsH9KZgKn8vhzRW3G7QmUj
-         MVeAs4YC6s6ktcbKT3f8mKGRd/njuwfm7HD41sO1EdumxhoCTAESBhzA3TgUcx0SdS3b
-         l5Yg==
+        bh=7hr89yFt6FZZjkvgQiBg+Hojrtk5HapYcLmpFXVj2XM=;
+        b=DcX3Z4XPKgxOEt2cWqxHcjDalFhO++bJ2iohlKSIm+AmR8mLdVRtqpIliw0mhAWYEb
+         ze9NFwVWCDuzOFpNgmo26RFUf+STGAOXEFoASlXVNeD2Ze8xPeecV24lOBACdtIJJmq5
+         PImK67J7MaCu2O4EnQU9jk6vSxY28Cp80yUKOsLhTQpnS/21i1iqMbtv4ijym7pJR0EV
+         dSoffY6MNbry5y+88Rdvfyd3OWRGIXU2ARwVIXXd1+tDgS8k/2IwW681eRZuWnnQ4erM
+         eyXQY6IOsusoj1SYW2Vm3TbftLWPBXtpId0o3VEyYGfJ6ms7vf/SkUmeczJ1lMn7c30/
+         h7aA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796975656; x=1797580456;
+        d=1e100.net; s=20260707; t=1796975657; x=1797580457;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cSP2vK2fsW9W6k0F3HJQVM4kL/jA+vK+TP42GrJKUnk=;
-        b=j8JrQJGprqTWJx7zuLVyX06Vu3fDv3Zc0FNOFAzm7ecRIBwY2nh4MqFRoKS7cGMgQp
-         nNtentcJbtkOh59//kLxv3oJKOdsWc4FAI0zCDIZlDEgQ737IBC7oBMDODqkeRniVl9b
-         Ig2a9/LtKoq2n57XFEN6LxP0AHZRvXUZXqquQ1KgaiqqHXvusj7AcfIFaEBBay0BqY4H
-         jc1sCkVsMc6k4bgXE/K5VigONRyV+hSn4JUjpgjzv4DVFnBWrAC77aDSlEztYiYLRqD3
-         nl8nZoE8ZgOlThQqCEvK8GFT8DsrJRWOftc3pnhIDXDfkG484E6eVfup2iy7KV0cb5AU
-         7B7A==
-X-Gm-Message-State: APuU4Z/j1XeOibGLnlEfKMqnEgt9ZTUlmZGLWWWt3o9WF2U6bPfJ1Rje
-	sX0VRAhMW6PjPdUtgUU6DIz3pWywBv0kjxqqy+oD3pz6WQxw6xyrPI6kkzFQTBb2c0o=
-X-Gm-Gg: AZFdTZcu8r7XYLuxVIaz2GnA7jzU8wqNQOrdC6Tr/kDqYqf+fedS1W0nuVSUSo1QxaL
-	HfrEegeQJMmHiCEmDDMAcbV4SBgBOwA1WC0sh21+Neb4bpSa8sE5cy3x6JHr5ikd3JjgG0SIdoB
-	3Yb2yd3SxfY7iFiWb0/uQZy+4j+3mjnEvL4xF4GqfWYI0r2vSCI8o3GgRtU1walsgc4F9D7baBD
-	7rSEFHrsY80IAjVzl4lYsWDGrjQyPPDW8G5RcYm7rjy5xt/VQ7T7jgIshMSGqpdV664hylswx4w
-	L8TsEqmP5EUgcJFgxBFa7Em5HbwNnAY0etAuQE//TCY32XkkU/oqahrKeJBspV9prKKHMlU42Mp
-	n0uvjgO3nAvZ6ujUF71POVuypSn6Qzx1oTifErRBB0YbBpILbkHtfyPIE5TWHpi0jixJPYwAgqE
-	gagLNoQK//YieG4KYQn3hY3zPNKl4BBEq7iS4Ttx1cPKMMeQNmgWtaAHrpaBjP1V8aEZ06BHiPY
-	kPfvMhteewQyVbxLSz24rbVjskU9y2fjkCZShwak9jhn6pcj/M8f3e+yscISBiVcGL+UtmMcx2G
-	F9nBeqmfmuC8IDmb13M/uGWGZaX7mF97Bi4U7i55UuoXsZYjyo2YoNv6469DYkYfZbyGAUac7Kw
-	bOYWIskaOASph+5wa4jRvb6bX7WhH5OlksPE3pX7ck1iT7MLFi5L0
-X-Received: by 2002:a05:600c:548d:b0:4a2:1a:a120 with SMTP id 5b1f17b1804b1-4bc279fdd45mr31758765e9.6.1796975655709;
-        Thu, 10 Dec 2026 23:54:15 -0800 (PST)
+        bh=7hr89yFt6FZZjkvgQiBg+Hojrtk5HapYcLmpFXVj2XM=;
+        b=G07GPiGis84KG3dRlwUDr7hsmyZthCiz2PtAbLZ7d8EnqoHCKOBIEMMXhhA0DkKj6g
+         2jAPPM4BRS2wJH+nTD2lyPUdv+3nUyJxNAnJMXAt9/zLVxLtmpvb0rKsZte+UT5PTEH6
+         MJSWriICI5X479YPUAgvehtFuBZVXVe3cxg+3PE9ZzHwxzSxEYtJzn+4zxVfx8zzXe61
+         yFkdiRhptYr+Alcag51LzRQtlXzLro9P45MF1tgeZcQoA+CFnbGO9+AcZMTqXS27rCLU
+         nOms2uOX5/kfRWOwsE2IzZbAI9A/xbqLxo6G0LhOUMJ85uL3b1zYfzlboyFX9q5izaqE
+         UZaw==
+X-Gm-Message-State: APuU4Z/7RpS2cKoYEJByU2Ncflt7HceKtPsJ2Z57VQ1pyUMZHp6ew0az
+	9XC6BPYFKZvi+hSh7UOzN7zCXpymSgitGyhlH11pzsLjIKX2i3svN1OCrQ6yyZ4RhZA=
+X-Gm-Gg: AZFdTZdLGwKYzB/alZZ/41UueUx/TB60O1TL8w46I1W8eUF+UuauaczCd2KFk1r0H8e
+	SWHQxFlC6n3gshqk1TMvRvytM694pZuO/816x3PRdbT/Gvn9Mx3kiz+Zu0Clk/jK8atSHmdsm1b
+	vaF55sy9P2/iTGYOLNdvwpG17+aJjlxXZm7BF2qX//4p6j+tPZobkDzq+VdnK2kx/abvIoP6WJ/
+	pRmBm17ibFemqDEuM5o5hhNfmKuc0KA5IJwYKKaB1nJPqeqCUOWnXA/0ahGZQJhhLeczgVnEo3R
+	MHVYxmEFQ8VNV3S1Sd47sG39CCgOPRd93GZuqXOhBk6jQIM6/DnrdBTap55Hzu7JvVU9tAS8egc
+	GAJpaaO8PMA+w4IPA06lW2VAhP1238E69f36iVmIYd8mZSXXmnyskEXhBzThrStUNzQ+JeRzEhU
+	TXY4QTyaHWdYEQK/hZsIbasItkJZ/BCWxAJBj6Rw9bAS2fq/nWxhpcd1C49XMcKz0nVZMNm8P+P
+	QesYV8JKeJoE7SH0Rb5FlkdPaV5JgMTk1tR6AGQqQVhdxXyCH2ywGMRqlVKguOQ552AVHKrqEBz
+	Z7BW6eA2axf03YVH+ob9AJDfKkq8GrCFrbmwdOi5GikE2+2eLYv9dUjWg1hZNKuO1hl5+7+3mlY
+	3BEZgtHtCMUOtlpMkT2qewMs5yPpelZ8=
+X-Received: by 2002:a05:600d:2398:b0:4bc:1d21:f1ce with SMTP id 5b1f17b1804b1-4bc27a59149mr18522435e9.10.1796975656789;
+        Thu, 10 Dec 2026 23:54:16 -0800 (PST)
 Received: from macbook.tail959722.ts.net (host-95-246-144-141.retail.telecomitalia.it. [95.246.144.141])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a0df60sm19566785e9.0.2026.12.10.23.54.13
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a0df60sm19566785e9.0.2026.12.10.23.54.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 23:54:15 -0800 (PST)
+        Thu, 10 Dec 2026 23:54:16 -0800 (PST)
 From: Carlo Caione <ccaione@baylibre.com>
-Date: Fri, 11 Dec 2026 08:54:04 +0100
-Subject: [PATCH v3 2/4] arm64: dts: amlogic: s7: add the PLL clock
+Date: Fri, 11 Dec 2026 08:54:05 +0100
+Subject: [PATCH v3 3/4] arm64: dts: amlogic: s7: add the peripherals clock
  controller
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-upstream-s7-clk-dt-v3-2-3ec9796b557b@baylibre.com>
+Message-Id: <20261211-upstream-s7-clk-dt-v3-3-3ec9796b557b@baylibre.com>
 References: <20261211-upstream-s7-clk-dt-v3-0-3ec9796b557b@baylibre.com>
 In-Reply-To: <20261211-upstream-s7-clk-dt-v3-0-3ec9796b557b@baylibre.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -94,8 +94,8 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
  Carlo Caione <ccaione@baylibre.com>
 X-Mailer: b4 0.16.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_235417_927707_80F74357 
-X-CRM114-Status: UNSURE (   8.21  )
+X-CRM114-CacheID: sfid-20261210_235418_703664_F7DD357E 
+X-CRM114-Status: UNSURE (   7.93  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -116,50 +116,58 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the PLL clock controller of the Amlogic S7 SoC family. The fixed,
-GP0, HIFI0 and HIFI1 PLLs share one SCMI reference clock; the HDMI PLL
-has its own.
+Add the peripherals clock controller of the Amlogic S7 SoC family.
 
 Signed-off-by: Carlo Caione <ccaione@baylibre.com>
 ---
- arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi | 34 +++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
-index 69dec312e7d6..79bfa03ced9d 100644
+index 79bfa03ced9d..d692b77acd32 100644
 --- a/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
 +++ b/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
-@@ -7,6 +7,7 @@
- #include <dt-bindings/interrupt-controller/arm-gic.h>
- #include <dt-bindings/gpio/gpio.h>
- #include <dt-bindings/pinctrl/amlogic,pinctrl.h>
-+#include <dt-bindings/clock/amlogic,s7-pll-clkc.h>
- #include <dt-bindings/power/amlogic,s7-pwrc.h>
- #include "amlogic-s7-scmi-clk.h"
- 
-@@ -161,6 +162,22 @@ apb: bus@fe000000 {
+@@ -162,6 +162,40 @@ apb: bus@fe000000 {
  			#size-cells = <2>;
  			ranges = <0x0 0x0 0x0 0xfe000000 0x0 0x480000>;
  
-+			clkc_pll: clock-controller@8000 {
-+				compatible = "amlogic,s7-pll-clkc";
-+				reg = <0x0 0x8000 0x0 0x1e8>;
++			clkc_periphs: clock-controller@0 {
++				compatible = "amlogic,s7-peripherals-clkc";
++				reg = <0x0 0x0 0x0 0x49c>;
 +				#clock-cells = <1>;
-+				clocks = <&scmi_clk CLKID_SCMI_TOP_PLL_OSC>,
-+					 <&scmi_clk CLKID_SCMI_TOP_PLL_OSC>,
-+					 <&scmi_clk CLKID_SCMI_TOP_PLL_OSC>,
-+					 <&scmi_clk CLKID_SCMI_TOP_PLL_OSC>,
-+					 <&scmi_clk CLKID_SCMI_HDMI_PLL_OSC>;
-+				clock-names = "fix",
-+					      "gp0",
-+					      "hifi0",
-+					      "hifi1",
-+					      "hdmi";
++				clocks = <&clkc_pll CLKID_FCLK_DIV2>,
++					 <&clkc_pll CLKID_FCLK_DIV2P5>,
++					 <&clkc_pll CLKID_FCLK_DIV3>,
++					 <&clkc_pll CLKID_FCLK_DIV4>,
++					 <&clkc_pll CLKID_FCLK_DIV5>,
++					 <&clkc_pll CLKID_FCLK_DIV7>,
++					 <&clkc_pll CLKID_HIFI0_PLL>,
++					 <&clkc_pll CLKID_GP0_PLL>,
++					 <&clkc_pll CLKID_HIFI1_PLL>,
++					 <&scmi_clk CLKID_SCMI_GP1_PLL>,
++					 <&clkc_pll CLKID_HDMI_PLL>,
++					 <&clkc_pll CLKID_HDMI_PLL_PIX>,
++					 <&xtal>,
++					 <&scmi_clk CLKID_SCMI_ACLKM>;
++				clock-names = "fclk_div2",
++					      "fclk_div2p5",
++					      "fclk_div3",
++					      "fclk_div4",
++					      "fclk_div5",
++					      "fclk_div7",
++					      "hifi0_pll",
++					      "gp0_pll",
++					      "hifi1_pll",
++					      "gp1_pll",
++					      "hdmi_pll",
++					      "vid_pix",
++					      "xtal",
++					      "axi_frcpu";
 +			};
 +
- 			uart_b: serial@7a000 {
- 				compatible = "amlogic,s7-uart",
- 					     "amlogic,meson-s4-uart";
+ 			clkc_pll: clock-controller@8000 {
+ 				compatible = "amlogic,s7-pll-clkc";
+ 				reg = <0x0 0x8000 0x0 0x1e8>;
 
 -- 
 2.56.1
