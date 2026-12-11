@@ -2,67 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B462D606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 04:31:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBBFA606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 04:33:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2zSmNDqj;
-	dkim=pass (1024-bit key) header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=EMe1K+2n;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=JasJ62WA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f9blRF8O
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Date:Content-Transfer-Encoding:Message-ID:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=IrxstbRDb9cMVKVT2e+Lc6AxCzk9ROUUGBhQft83l2w=; b=2zSmNDqjt3+WDmPy2pPyaWiTgb
-	kU7mrCxB0noImGlloKoRlAY1OuRLRkcS2wZaI/wVw1xqBuEUIIFcQsr870qGTpWeK1iq9bS9sVh3g
-	sFno9DjIHfbl8xnDaIeZ5VnIy03Bz02KfvIvErvEdqkl2Ida0O8FoywmBh3eh0yHOUcXZDP+KBc9o
-	iZssjL0Mq10AaXsxStL0wCEFoBSwsJqOEOqTG2mViy4hY8dTpb1jCrvwc4iC5wMTVnO+mxUlM6ST3
-	fsPNIi4T6gp+mTsqB/jRJodq1z7jKahz8micH/gAULOCpyDc7y25hsXo5E1HCQ1/LvXB3zNPUXnJ2
-	JaRH1nNw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Date:Content-Type:
+	Mime-Version:From:References:Subject:Message-Id:Content-Transfer-Encoding:
+	In-Reply-To:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=IENb+S67zFkZqk/L0Y1anPdYg9pZwvy+uxWKtkIDkg0=; b=f9blRF8O1mdAZJ
+	I2EFBILOs/AIj4eM+0nR7DsTXMW/CHIEQG6LB0EHKEsZCa2EuTwWnZQjfH3eLiNKVoxGNcwGoaKNt
+	FPuydsK6ZTSM+89BT9FuvyNK8ypqNz2x5qgRVHijAC2CIKtGJCztokhr93GxYTqf23wq5/hgcPOyZ
+	nldUwmD6Y9sAgERnOO3Xwq0R8uPWoZT9lMjwRyZOS21mn3d6UXUzq6BAK9Sw2Sqw4ZMdAYe17CAhU
+	oiQoeYLIZWFTqegao/WQpuXAWKEY6/nTVq+28n0Di06g1qQjqAroPiunQohoCOnFI6kef8uyyMio2
+	FaReHMPKAyWxT7maUuyQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbsIP-0000000HGj6-3M45;
-	Fri, 11 Dec 2026 04:31:49 +0000
-Received: from a11-139.smtp-out.amazonses.com ([54.240.11.139])
+	id 1xbsKP-0000000HGyT-09gz;
+	Fri, 11 Dec 2026 04:33:53 +0000
+Received: from out28-217.mail.aliyun.com ([115.124.28.217])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbsIN-0000000HGiN-1Trj;
-	Fri, 11 Dec 2026 04:31:48 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=asailor.org; t=1796963505;
-	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=Ticu56Kdzpv1trLuqU/pyzG4Dl0E4JJOezONofwlfxI=;
-	b=EMe1K+2n7hU98kg8Q6hOjPf35xxgAa/WWEp7RGwhe4xEzYoefQq9YXTTd8/DP5BY
-	630Kdb2gZmf/4xW0nqyQz5KDRWsQ/j1cp67pNjNdZFOEdDg81WOzW3HKUDyHWshHUwy
-	QbmSCewEZcJ1dItnVIhrKIHnw+YM2SitV7pJnhEM=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796963505;
-	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=Ticu56Kdzpv1trLuqU/pyzG4Dl0E4JJOezONofwlfxI=;
-	b=JasJ62WAU/x/TZ7Mx7YcOEr43p7kHE2UE7rze6rySdashMr1Tqg/mNmMVkC/TRFN
-	jpra0M37Vei4ZVwsGKq2l4+evZgV4ABrPihosceXgfdIgRRHEZhHuEfqCCH2W4tCO3v
-	9j5Loa7JpXv4C68DfSRsD6Vb8Fx8vYp9zBCFcHC8=
-X-Mailer: git-send-email 2.56.1.windows.2
-From: Aethersailor <me@asailor.org>
-To: heiko@sntech.de, devicetree@vger.kernel.org
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 0/3] arm64: dts: rockchip: Add NLnet XiGuaPi V3
-Message-ID: <010001a2635f1257-8c41961d-106e-416b-ad92-44090471db29-000000@email.amazonses.com>
-Content-Transfer-Encoding: 7bit
-Date: Fri, 11 Dec 2026 04:31:44 +0000
+	id 1xbsKK-0000000HGxj-3zgA
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 11 Dec 2026 04:33:51 +0000
+X-Alimail-AntiSpam: AC=CONTINUE;BC=0.08805442|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_enroll_verification|0.00562844-0.000858275-0.993513;FP=17293783804716393843|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024159255;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=10;RT=10;SR=0;TI=SMTPD_---.kLLFLMt_1796963622;
+Received: from localhost(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kLLFLMt_1796963622 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 11 Dec 2026 12:33:43 +0800
+X-Lms-Return-Path: <lba+16b1b7d24+3c9366+dragonzap.com+wangxiaolei01@kaihong.com>
+In-Reply-To: <CAD++jLkBw8QCzi1e8HHRxxsbdgMV_zC1Dc7x2=ONfmXSENAqkg@mail.gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <e457d7c64cc913174affb10b272225cc3cbe88a3.8b667295.0d65.46a0.a268.f3f759593c02@feishu.cn>
+Subject: Re: [PATCH v3 1/2] pinctrl: rp1: use raw spinlocks for the GPIO and RIO regmaps
+References: <20261210085905.3478639-1-wangxiaolei01@kaihong.com> <20261210085905.3478639-2-wangxiaolei01@kaihong.com> <sashiko-outbox-260622@kernel.org>
+	<CAD++jLkBw8QCzi1e8HHRxxsbdgMV_zC1Dc7x2=ONfmXSENAqkg@mail.gmail.com>
+From: "Xiaolei Wang" <wangxiaolei01@kaihong.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.us-east-1.LKYkO4ZnB31t8r5ASdUG7Zg3F9nIEylx41jWc2Re+v/QBeJiSm7F3/e6kqYa6Ul5ejXiiAZ81bUeCtknawiOZTTYNcGuEhETSFTno5F/zTJJf7kEwyh8JT+/vx8TsOaDjcJM7viQJj4qENHW/YFLo1MHj0r8FWmihWuKqqenh0Q=:1.us-east-1.bUdgMqWxfG2SVsrQjgiKGviqCgupN9bd/NLnQooLs3w=:AmazonSES
-X-SES-Outgoing: 2026.12.11-54.240.11.139
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 11 Dec 2026 12:33:40 +0800
+To: "linusw" <linusw@kernel.org>, 
+	"florian.fainelli" <florian.fainelli@broadcom.com>, 
+	"daniel" <daniel@dragonzap.com>, "andrea.porta" <andrea.porta@suse.com>, 
+	"iivanov" <iivanov@suse.de>, "phil" <phil@raspberrypi.com>
+Cc: "sashiko-reviews" <sashiko-reviews@lists.linux.dev>, 
+	"linux-gpio" <linux-gpio@vger.kernel.org>, 
+	"linux-arm-kernel" <linux-arm-kernel@lists.infradead.org>, 
+	"linux-kernel" <linux-kernel@vger.kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_203147_556032_E740AC6D 
-X-CRM114-Status: UNSURE (   7.34  )
+X-CRM114-CacheID: sfid-20261210_203349_175359_6CB5947E 
+X-CRM114-Status: UNSURE (   8.40  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.0 (--)
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,44 +66,43 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add support for the NLnet XiGuaPi V3, a Rockchip RK3568 board with
-eMMC, a microSD slot, two RTL8211F Gigabit Ethernet PHYs and a PWM fan.
+Hi Linus,
+Thank you for reminding me.
 
-The first two patches register the vendor prefix and board compatible.
-The third adapts KCrO's earlier board support for mainline. The carrier
-schematic shows that the PCIe reference-clock, Wi-Fi and WWAN supplies
-share an enable on GPIO0_D4. The DTS describes those supplies and adds
-four fan cooling maps alongside the SoC's CPU cooling map.
+> From: "Linus Walleij"<linusw@kernel.org>
+> Date:=C2=A0 Thu, Dec 10, 2026, 20:59
+> Subject:=C2=A0 Re: [PATCH v3 1/2] pinctrl: rp1: use raw spinlocks for the=
+ GPIO and RIO regmaps
+> To: <sashiko-reviews@lists.linux.dev>
+> Cc: "Xiaolei Wang"<wangxiaolei01@kaihong.com>, <linux-gpio@vger.kernel.or=
+g>
+> On Thu, Dec 10, 2026 at 10:09=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+>=C2=A0
+> > - [High] pinctrl: rp1: pads regmap omits use_raw_spinlock on atomic GPI=
+O
+> > =C2=A0 paths
+>=C2=A0
+> Address this comment in a reply or send a new version fixing it
+> so I know what to do with the patches.
 
-The bindings and compiled DTB passed schema validation. Using the
-existing U-Boot, the board booted Linux v7.4-rc6 from microSD into an
-initramfs in two runs with the same DTB. Each Ethernet port negotiated
-1 Gbit/s full duplex and served an HTTP status page when tested in turn.
-Linux registered the ADC keys, four fan cooling bindings and a CPU
-frequency cooling binding.
+https://lore.kernel.org/all/sashiko-outbox-260622@kernel.org/
 
-In the second run, with the shared GPIO proxy built in, all three
-regulators reported enabled. The MT7925 PCIe device bound to mt7925e
-and registered wlan0. The USB modem bound to rndis_host. The eMMC
-negotiated 8-bit HS200 at 200 MHz and 1.8 V. A 4 KiB read succeeded
-with the block device set read-only.
+Sashiko is right. Such a theoretical path does indeed exist, and since
+rp1_gpio_chip declares .can_sleep =3D false, I'll add it in the next versio=
+n
+unless anyone objects.=F0=9F=98=8A
 
-In a separate test, the board owner reported that Linux v7.4-rc6
-cold-booted from eMMC with this DTB and the microSD card removed.
-
-Codex assisted with the binding entries, the DTS adaptation, drafting
-the patch text and collecting the validation results.
-
-  dt-bindings: vendor-prefixes: Add NLnet
-  dt-bindings: arm: rockchip: Add NLnet XiGuaPi V3
-  arm64: dts: rockchip: Add NLnet XiGuaPi V3
-
-base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
+Thanks
+Xiaolei
+>=C2=A0
+> Yours,
+> Linus Walleij
+>=C2=A0
 
