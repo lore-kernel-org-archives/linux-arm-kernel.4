@@ -2,54 +2,49 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46E4B606A6BA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB19E606A32D
 	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 03:06:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XJp0/hC5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4wSko9ve
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
+	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=SYXY9fxIiZKynCWDEjVPdnIn/IdK00orqTZBzx4xC1o=; b=XJp0/hC5WjH5j0nXCweru15xVJ
-	Qwj/cXT4omubg/tTNGI1h0vBRF2mvWHAagX0ec0Dv2X++EGKqlPqLhLkkx4RJYJgcKWi6tdnm2d72
-	e8vXS81MfkM8uvvRVk1ZFhXnWvTtVOYApJT4jSc0eg/vB3pAv+G+xhAycUPg4MEoJ0SrXh4ptiZHT
-	EK/+cwtv5cf8Zk+/+ovL0AkCCD8xxc+eS31/Asq1nsb/fzrWaPTDElx9wdvfWB6FjedUKCnJZrk4l
-	AsRkTG2vGU4GeLV56b1jA6N+ArHps4fSZzyBv1Y+xDLsW72/RkaWs/c3oH0kQfGFVSVEB4jtVV03m
-	seS306dg==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=EEpuhPmB2ryyHKjjfBM6PKBn5O5B5Ccbv95m6mo1zD8=; b=4wSko9ve35NeKb
+	5G9QmTIv6WiK6bbuqCtPgiREmRCW9rFmqACOGT6woaUwn5wPgMjK4KPnL2cD2nscb/tuhw4qKFVpA
+	lzdDoHSFFtj7HGmey0Y3ZzXc9NlhojvVKIcc+LgVs7t8PMdd6GpOlwZtuXDEv14u7+mPaLigeWkxJ
+	AWeKVR+s6tUvXjo6at+X7NuZtvFt5TbmQ45h5QxYNYl0BelA7bRS7Vh2E6APqmaS/65TRahGBXq6R
+	ZNogxnmnzJCif/mDcXS/KTBI0coN/Mk+KkK86xHjRo0P7eeVR0ESA9Ug527TfNtL8WrtONqtNLERh
+	LhJZ4Ni9VAKUY0R0sQLw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbqxi-0000000H9O6-1LSv;
-	Fri, 11 Dec 2026 03:06:22 +0000
+	id 1xbqxn-0000000H9Q9-2Jwz;
+	Fri, 11 Dec 2026 03:06:27 +0000
 Received: from mail.aspeedtech.com ([211.20.114.72] helo=twmbx01.aspeedtech.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbqxe-0000000H9NP-40Z6
+	id 1xbqxj-0000000H9NP-08zP
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 03:06:21 +0000
+	Fri, 11 Dec 2026 03:06:24 +0000
 Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Fri, 11 Dec
- 2026 11:06:14 +0800
+ 2026 11:06:15 +0800
 Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Fri, 11 Dec 2026 11:06:14 +0800
+ Transport; Fri, 11 Dec 2026 11:06:15 +0800
 From: Ryan Chen <ryan_chen@aspeedtech.com>
-Subject: [PATCH v9 00/10] Add Aspeed AST2700 SDRAM EDAC support
-Date: Fri, 11 Dec 2026 11:06:12 +0800
-Message-ID: <20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com>
+Date: Fri, 11 Dec 2026 11:06:14 +0800
+Subject: [PATCH v9 02/10] EDAC/aspeed: Replace regmap with direct register
+ access
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAKRoG2sC/23RS27DIBCA4atErOtqGN5Z9R5RFxiGmkXjyI6sR
- pHvXpy4saWyHMT3g+DORhoyjex4uLOBpjzm/lwG93ZgofPnL2pyLDNDQA0aVUPRh8aS00CAZJJ
- hZetloJR/HpnTZ5m7PF774faoTnxZfQYsx2dg4g00IJxDiuTRmQ8/XojilUL3HvpvtlQm3EmUq
- 8Qig422bbUTyuqqFJt0XK9SFImCHEVMbUyuKuVOClilXM5EUqiToGjqUr0kBzCrVEWqIHgKKiY
- ZUlXqTXL+J3WRHr2RpnWlUJdmJ1+3NUUK75OOKEWC+tvaTSKs3zrZIq1H4yz3GpT4J+d5/gU/Q
- mPEMwIAAA==
-X-Change-ID: 20260625-edac-8e960e02e7f7
+Message-ID: <20261211-edac-v9-2-c8fa9101bb42@aspeedtech.com>
+References: <20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com>
+In-Reply-To: <20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com>
 To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
 	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
@@ -59,16 +54,16 @@ CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
 	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796958374; l=7892;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796958374; l=7332;
  i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
- bh=RSftzTiqstno3+pSJZ6Ge0urlwbgVy2u/3vjzKihbaA=;
- b=gih6GuyY7m9FkgqwQJYwNuhUKFLKCJY5a1ETg5ZMKGv6Mkfat0AGr+jRRv436lN/b+/ptnmGK
- 1gPY7NaSqE7DchWjuSVTI+rgUdC4/7/rxkrNPs9wTPOGRzGg1I51nIZ
+ bh=ztzbOg0rYLrkRDbfHEjdFN7DSXgX/UTE2vIudHQ2fZ8=;
+ b=kftj4iNzAU0/P/eZtnV9QOyKO8FQhBQZn+XtotHVM/vhXkhmJEvsV2MqQK6rxhnEuJPXRIEyN
+ 0zrqbSmRxQPDkXDjCP/PbOecV5QFS4Ew6yXN1pDknk515n8NViHWAp+
 X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
  pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_190619_027361_A8E2EFCE 
-X-CRM114-Status: GOOD (  26.31  )
+X-CRM114-CacheID: sfid-20261210_190623_099380_B66F708D 
+X-CRM114-Status: GOOD (  17.18  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -80,169 +75,233 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-22.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add ECC error reporting for the Aspeed AST2700 to the aspeed_edac
-driver.
-
-The AST2700 memory controller reports ECC errors much like the older
-Aspeed chips, but its registers are laid out differently, it has
-separate registers to read, clear and mask its interrupts, and it uses
-DDR4 or DDR5 memory.
-
-This series is based on the edac-drivers-aspeed branch of
-git://git.kernel.org/pub/scm/linux/kernel/git/bp/bp.git, which already
-has v5 patches 1-5.
-
-Patches 1-3 prepare the driver: they drop the global variables and the
-regmap, and put the differences between chips in a table. Patch 4 stops
-unlocking the interrupt control register on the AST2600, which doesn't
-need it. Patches 5-8 prepare for the way the AST2700 handles interrupts
-and reports error addresses. Patch 9 adds the AST2700. Patch 10 is
-Stefan's step-down patch, changed to keep the entry with me as its
-reviewer.
-
-Claude, an AI coding assistant, was used in developing patches 1-9. It
-drafted parts of the code and of the commit messages. I reviewed every
-change and tested the series on AST2600 and AST2700 hardware; the
-results are below the --- line in patches 4 and 9.
+The regmap doesn't do anything the driver couldn't do itself: it has no
+cache, nothing else uses it, and the driver supplies its own read and
+write functions anyway.
 
 Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
 ---
-Changes in v9:
-- Patch 6: replace the per-call address flag with a per-chip one. On a
-  chip with a single address register, report all errors without an
-  address when more than one is pending, as suggested by the reviewer.
-- Patch 9: report errors through the new helper, and also clear the
-  interrupt of every error whose counter is non-zero, so that an error
-  counted after the status was read isn't reported twice, as reported
-  by Sashiko.
-- Patches 4 and 9: retest on hardware with this version and update the
-  test logs.
-- Link to v8: https://lore.kernel.org/r/20261205-edac-v8-0-8a27981a6053@aspeedtech.com
+ drivers/edac/aspeed_edac.c | 99 ++++++++++++++++------------------------------
+ 1 file changed, 33 insertions(+), 66 deletions(-)
 
-Changes in v8:
-- Patch 1: refine the commit message as suggested by the reviewer.
-- Rename struct aspeed_edac to struct driver_priv and struct
-  aspeed_edac_chip to struct aspeed_mc, together with the variables
-  and tables that go with them.
-- Name the interrupt handlers and the enable functions after the SoC
-  (ast2400_irq_handler, ast2400_set_irq, ast2700_irq_handler) and
-  rename the unlock flag to unlock_needed.
-- Link to v7: https://lore.kernel.org/r/20261130-edac-v7-0-3aaf6d243f07@aspeedtech.com
+diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c
+index 3a1dfe114d36..bedfea243ce7 100644
+--- a/drivers/edac/aspeed_edac.c
++++ b/drivers/edac/aspeed_edac.c
+@@ -10,7 +10,7 @@
+ #include <linux/module.h>
+ #include <linux/of_address.h>
+ #include <linux/platform_device.h>
+-#include <linux/regmap.h>
++#include <linux/spinlock.h>
+ #include "edac_module.h"
+ 
+ #define DRV_NAME "aspeed-edac"
+@@ -20,7 +20,6 @@
+ #define ASPEED_MCR_INTR_CTRL   0x50 /* interrupt control/status register */
+ #define ASPEED_MCR_ADDR_UNREC  0x58 /* address of first un-recoverable error */
+ #define ASPEED_MCR_ADDR_REC    0x5c /* address of last recoverable error */
+-#define ASPEED_MCR_LAST        ASPEED_MCR_ADDR_REC
+ 
+ #define ASPEED_MCR_PROT_PASSWD          0xfc600309
+ #define ASPEED_MCR_CONF_DRAM_TYPE       BIT(4)
+@@ -31,58 +30,34 @@
+ #define ASPEED_MCR_INTR_CTRL_ENABLE     (BIT(0) | BIT(1))
+ 
+ struct driver_priv {
+-	struct regmap *regmap;
++	void __iomem *regs;
++	/* serializes register updates */
++	spinlock_t lock;
+ 	int irq;
+ };
+ 
+-static int regmap_reg_write(void *context, unsigned int reg, unsigned int val)
++static void mcr_update_bits(struct driver_priv *priv, u32 reg, u32 mask,
++			    u32 val)
+ {
+-	void __iomem *regs = (void __iomem *)context;
++	unsigned long flags;
++	u32 tmp;
+ 
+-	/* enable write to MCR register set */
+-	writel(ASPEED_MCR_PROT_PASSWD, regs + ASPEED_MCR_PROT);
++	spin_lock_irqsave(&priv->lock, flags);
+ 
+-	writel(val, regs + reg);
++	tmp = readl(priv->regs + reg);
++	tmp = (tmp & ~mask) | (val & mask);
+ 
+-	/* disable write to MCR register set */
+-	writel(~ASPEED_MCR_PROT_PASSWD, regs + ASPEED_MCR_PROT);
+-
+-	return 0;
+-}
+-
+-static int regmap_reg_read(void *context, unsigned int reg, unsigned int *val)
+-{
+-	void __iomem *regs = (void __iomem *)context;
++	/* enable write to MCR register set */
++	writel(ASPEED_MCR_PROT_PASSWD, priv->regs + ASPEED_MCR_PROT);
+ 
+-	*val = readl(regs + reg);
++	writel(tmp, priv->regs + reg);
+ 
+-	return 0;
+-}
++	/* disable write to MCR register set */
++	writel(~ASPEED_MCR_PROT_PASSWD, priv->regs + ASPEED_MCR_PROT);
+ 
+-static bool regmap_is_volatile(struct device *dev, unsigned int reg)
+-{
+-	switch (reg) {
+-	case ASPEED_MCR_PROT:
+-	case ASPEED_MCR_INTR_CTRL:
+-	case ASPEED_MCR_ADDR_UNREC:
+-	case ASPEED_MCR_ADDR_REC:
+-		return true;
+-	default:
+-		return false;
+-	}
++	spin_unlock_irqrestore(&priv->lock, flags);
+ }
+ 
+-static const struct regmap_config aspeed_regmap_config = {
+-	.reg_bits = 32,
+-	.val_bits = 32,
+-	.reg_stride = 4,
+-	.max_register = ASPEED_MCR_LAST,
+-	.reg_write = regmap_reg_write,
+-	.reg_read = regmap_reg_read,
+-	.volatile_reg = regmap_is_volatile,
+-	.fast_io = true,
+-};
+-
+ static void count_rec(struct mem_ctl_info *mci, u8 rec_cnt, u32 rec_addr)
+ {
+ 	struct csrow_info *csrow = mci->csrows[0];
+@@ -154,7 +129,7 @@ static irqreturn_t mcr_isr(int irq, void *arg)
+ 	u32 reg50, reg5c, reg58;
+ 	u8  rec_cnt, un_rec_cnt;
+ 
+-	regmap_read(priv->regmap, ASPEED_MCR_INTR_CTRL, &reg50);
++	reg50 = readl(priv->regs + ASPEED_MCR_INTR_CTRL);
+ 	dev_dbg(mci->pdev, "received edac interrupt w/ mcr register 50: 0x%x\n",
+ 		reg50);
+ 
+@@ -165,19 +140,18 @@ static irqreturn_t mcr_isr(int irq, void *arg)
+ 	dev_dbg(mci->pdev, "%d recoverable interrupts and %d unrecoverable interrupts\n",
+ 		rec_cnt, un_rec_cnt);
+ 
+-	regmap_read(priv->regmap, ASPEED_MCR_ADDR_UNREC, &reg58);
++	reg58 = readl(priv->regs + ASPEED_MCR_ADDR_UNREC);
+ 	un_rec_addr = reg58;
+ 
+-	regmap_read(priv->regmap, ASPEED_MCR_ADDR_REC, &reg5c);
++	reg5c = readl(priv->regs + ASPEED_MCR_ADDR_REC);
+ 	rec_addr = reg5c;
+ 
+ 	/* clear interrupt flags and error counters: */
+-	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
+-			   ASPEED_MCR_INTR_CTRL_CLEAR,
+-			   ASPEED_MCR_INTR_CTRL_CLEAR);
++	mcr_update_bits(priv, ASPEED_MCR_INTR_CTRL,
++			ASPEED_MCR_INTR_CTRL_CLEAR, ASPEED_MCR_INTR_CTRL_CLEAR);
+ 
+-	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
+-			   ASPEED_MCR_INTR_CTRL_CLEAR, 0);
++	mcr_update_bits(priv, ASPEED_MCR_INTR_CTRL,
++			ASPEED_MCR_INTR_CTRL_CLEAR, 0);
+ 
+ 	/* process recoverable and unrecoverable errors */
+ 	count_rec(mci, rec_cnt, rec_addr);
+@@ -186,7 +160,7 @@ static irqreturn_t mcr_isr(int irq, void *arg)
+ 	if (!rec_cnt && !un_rec_cnt)
+ 		dev_dbg(mci->pdev, "received edac interrupt, but did not find any ECC counters\n");
+ 
+-	regmap_read(priv->regmap, ASPEED_MCR_INTR_CTRL, &reg50);
++	reg50 = readl(priv->regs + ASPEED_MCR_INTR_CTRL);
+ 	dev_dbg(mci->pdev, "edac interrupt handled. mcr reg 50 is now: 0x%x\n",
+ 		reg50);
+ 
+@@ -213,9 +187,8 @@ static int config_irq(void *ctx, struct platform_device *pdev)
+ 	priv->irq = irq;
+ 
+ 	/* enable interrupts */
+-	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
+-			   ASPEED_MCR_INTR_CTRL_ENABLE,
+-			   ASPEED_MCR_INTR_CTRL_ENABLE);
++	mcr_update_bits(priv, ASPEED_MCR_INTR_CTRL, ASPEED_MCR_INTR_CTRL_ENABLE,
++			ASPEED_MCR_INTR_CTRL_ENABLE);
+ 
+ 	return 0;
+ }
+@@ -254,7 +227,7 @@ static int init_csrows(struct mem_ctl_info *mci)
+ 	nr_pages = resource_size(&r) >> PAGE_SHIFT;
+ 	csrow->last_page = csrow->first_page + nr_pages - 1;
+ 
+-	regmap_read(priv->regmap, ASPEED_MCR_CONF, &reg04);
++	reg04 = readl(priv->regs + ASPEED_MCR_CONF);
+ 	dram_type = (reg04 & ASPEED_MCR_CONF_DRAM_TYPE) ? MEM_DDR4 : MEM_DDR3;
+ 
+ 	dimm = csrow->channels[0]->dimm;
+@@ -271,11 +244,9 @@ static int init_csrows(struct mem_ctl_info *mci)
+ 
+ static int aspeed_probe(struct platform_device *pdev)
+ {
+-	struct device *dev = &pdev->dev;
+ 	struct edac_mc_layer layers[2];
+ 	struct driver_priv *priv;
+ 	struct mem_ctl_info *mci;
+-	struct regmap *regmap;
+ 	void __iomem *regs;
+ 	u32 reg04;
+ 	int rc;
+@@ -284,13 +255,8 @@ static int aspeed_probe(struct platform_device *pdev)
+ 	if (IS_ERR(regs))
+ 		return PTR_ERR(regs);
+ 
+-	regmap = devm_regmap_init(dev, NULL, (__force void *)regs,
+-				  &aspeed_regmap_config);
+-	if (IS_ERR(regmap))
+-		return PTR_ERR(regmap);
+-
+ 	/* bail out if ECC mode is not configured */
+-	regmap_read(regmap, ASPEED_MCR_CONF, &reg04);
++	reg04 = readl(regs + ASPEED_MCR_CONF);
+ 	if (!(reg04 & ASPEED_MCR_CONF_ECC)) {
+ 		dev_err(&pdev->dev, "ECC mode is not configured in u-boot\n");
+ 		return -EPERM;
+@@ -311,7 +277,8 @@ static int aspeed_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 
+ 	priv = mci->pvt_info;
+-	priv->regmap = regmap;
++	priv->regs = regs;
++	spin_lock_init(&priv->lock);
+ 
+ 	mci->pdev = &pdev->dev;
+ 	mci->mtype_cap = MEM_FLAG_DDR3 | MEM_FLAG_DDR4;
+@@ -360,8 +327,8 @@ static void aspeed_remove(struct platform_device *pdev)
+ 	struct driver_priv *priv = mci->pvt_info;
+ 
+ 	/* disable interrupts */
+-	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
+-			   ASPEED_MCR_INTR_CTRL_ENABLE, 0);
++	mcr_update_bits(priv, ASPEED_MCR_INTR_CTRL,
++			ASPEED_MCR_INTR_CTRL_ENABLE, 0);
+ 
+ 	free_irq(priv->irq, mci);
+ 
 
-Changes in v7:
-- Split the three driver patches of v6 into nine, one change each.
-- Patch 4 is new: v6 changed the AST2600 unlock as part of the chip
-  table patch.
-- Patch 8 is new: v6 disabled the interrupts before requesting the
-  line as part of the chip table and AST2700 patches.
-- Rewrite the commit messages in plain English and give only the
-  reason for each change.
-- Move test results out of the commit messages to below the --- line.
-- Drop the aspeed_ prefix from the static functions. aspeed_probe() and
-  aspeed_remove() keep theirs, like the probe and remove functions of
-  the other EDAC drivers.
-- Link to v6: https://lore.kernel.org/r/20261117-edac-v6-0-a2a747b95c3f@aspeedtech.com
-
-Changes in v6:
-- Rebase onto the edac-drivers-aspeed branch of bp.git and drop the five
-  v5 patches applied there (v5 patches 1-5). v5 patches 6-9 are now
-  patches 1-4.
-- Patch 1: use a spinlock_t rather than a raw_spinlock_t for the
-  register lock, as regmap did; the interrupt handler is not
-  IRQF_NO_THREAD. Patches 2 and 3 follow.
-- Patch 1: drop the __guarded_by() annotations and the context analysis
-  opt-in, and assign the register base in probe without taking the
-  lock, so aspeed_probe() no longer mixes scoped_guard() with goto
-  unwinding.
-- Link to v5: https://lore.kernel.org/r/20261007-edac-v5-0-5c31fc5df4cf@aspeedtech.com
-
-Changes in v5:
-- v5 patch 2: register the ECC interrupt with request_irq() instead of
-  devm_request_irq() followed by an explicit free, and keep the
-  interrupt number alongside the driver's other state so
-  aspeed_remove() does not have to call platform_get_irq() again.
-- Link to v4: https://lore.kernel.org/r/20260930-edac-v4-0-c2e526f3ed79@aspeedtech.com
-
-Changes in v4:
-- Put the bug fixes first: the two fixes became v4 patches 1 and 2, the
-  cleanups v4 patches 3 and 4, and the bindings patch moved to v4
-  patch 5 ahead of the AST2700 work.
-- Explain in v4 patch 1 where the grain value comes from, rather than
-  the warning it silences.
-- Drop the Cc: stable tags from the two fixes. Neither meets the bar in
-  Documentation/process/stable-kernel-rules.rst; the Fixes: tags stay.
-- Merge Stefan's step-down patch into v4 patch 9 (now patch 4),
-  keeping the MAINTAINERS entry alive with a reviewer instead of
-  removing it.
-- Link to v3: https://lore.kernel.org/r/20260916-edac-v3-0-23e9ed2fbdf9@aspeedtech.com
-
-Changes in v3:
-- Establish the AST2700 interrupt mask in the driver rather than
-  deriving it from the register's contents: ast2700_set_irq() now
-  writes the mask outright, masking every source and unmasking only
-  the ECC ones, and the mask is established before the interrupt is
-  requested.
-- New patch: add myself as a reviewer for the driver in MAINTAINERS.
-- Tested on an AST2600 with CONFIG_PROVE_LOCKING=y; injected correctable
-  errors are reported from the interrupt handler with no lockdep reports.
-- Link to v2: https://lore.kernel.org/r/20260824-edac-v2-0-c8d8bb693586@aspeedtech.com
-
-Changes in v2:
-- New patch (v5 patch 2, now applied): free the ECC interrupt before
-  the mem_ctl_info in aspeed_remove(). The interrupt is requested with
-  devm_request_irq() and is only released after .remove() has returned,
-  so edac_mc_free() could free the handler's context while the handler
-  was still running on another CPU.
-- Acquire the register lock with the irqsave variant in init_csrows() and
-  in aspeed_probe(). The interrupt handler takes the same lock in hardirq
-  context.
-- Move the dev_dbg() of the interrupt status register out of the
-  raw_spinlock critical section in the interrupt handler.
-- Opt aspeed_edac.o into context analysis in drivers/edac/Makefile. The
-  check is opt-in per object, so without it the __guarded_by() annotation
-  added by the same patch was never actually verified.
-- Return IRQ_NONE from ast2700_dramc_isr() when no ECC interrupt status
-  bit is set; the handler clears only the ECC bits, so unconditionally
-  claiming the interrupt could livelock the level-triggered line.
-- Tested v2 on both AST2600 and AST2700 by injecting a correctable
-  error with the memory controller's ECC error injection; each is
-  reported as a CE with the expected failure address.
-- Link to v1: https://lore.kernel.org/r/20260812-edac-v1-0-03992edea297@aspeedtech.com
-
----
-Ryan Chen (9):
-      EDAC/aspeed: Add a driver private struct
-      EDAC/aspeed: Replace regmap with direct register access
-      EDAC/aspeed: Put the differences between chips in a table
-      EDAC/aspeed: Don't unlock the interrupt control register on AST2600
-      EDAC/aspeed: Let each chip provide its own interrupt handling
-      EDAC/aspeed: Support chips with a single error address register
-      EDAC/aspeed: Allow error addresses above 4 GiB
-      EDAC/aspeed: Disable interrupts before requesting the interrupt line
-      EDAC/aspeed: Add AST2700 support
-
-Stefan M Schaeckeler (1):
-      MAINTAINERS: Step down as Aspeed AST2500 EDAC driver maintainer
-
- CREDITS                                            |   8 +
- .../bindings/edac/aspeed,ast2400-sdram-edac.yaml   |   2 +-
- MAINTAINERS                                        |   2 +-
- drivers/edac/aspeed_edac.c                         | 300 +++++++++++++++------
- 4 files changed, 226 insertions(+), 86 deletions(-)
----
-base-commit: 65d0a904696bae7e99a2c6eef61d4df03bac025f
-change-id: 20260625-edac-8e960e02e7f7
-
-Best regards,
 -- 
-Ryan Chen <ryan_chen@aspeedtech.com>
+2.34.1
 
 
