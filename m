@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D30E1606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 20:18:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CADD60A2604
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 20:18:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kMvZhW8b;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICfqonq9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xz5iD9Uk;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Psqtufub
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,73 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KjKZqTv9fehqG6HCIrdLLu3OhHYnCk41AU73YcEYI4I=; b=kMvZhW8bpzs1G9/NvWxE/FghyX
-	5Ae3CJYqDXuGS+edAWLLlJAxUB7CxEFPhQNFRKq7zG9lCUc42O7/k6SNc/ENKMmUbKWPDoe35MmXS
-	fs/b9ThvLKhIqho+gL4+3EL8ndQwEkgaQFWALmmZ4THBY6L6uaH86WAvHzSWaRST5KHiBGs+gisw0
-	aPILIVr8okFnQip/BEp+TwhQRcSAgMTNHPbIswyk2Gd7lz3rWw+cecyyC40AuFvmNhhXOiGHdCeda
-	CV0M/5aEqB5G6bCF2xt0Ny7WuwzBfkz0CMTVVcB9rTP/ayo+eKpUyaNBgQUpJEcOpb2pQaE35uI2i
-	zfQqn3PA==;
+	bh=FBI2/2mr8AdggkpbjET8YCU3/RW9WIcvjto1/qHpg7o=; b=Xz5iD9Uk0tR4eUI7bgp5oeeBMm
+	yJRKcj6Il/I5p2QBlRNuOhVpYzDA5oXbPyOsDJBgj8LDa3T3IOAW1wCilQgY/eR35kFjxwWyFCX3Y
+	gni3f1B6HHb+HH0OVKXh3IwF1j1HMtuiNweJkFMluRwlyUYFQiHAxKz03be4ag9JiP9tfybXM49Bt
+	kPhx0obev8wRSpAqGAY/Hssei3WriuWW9PvhmXK1TJaXNRTbE6e9fxKOhTg2cdNR1Bk60+mtc5Olj
+	GTi5d1DPlVbpeHrO8CHIxAqF9F91NC3FiS34BLbivyRdT7j7IKkItYc7fw3uoupqMRYQ5D4TFkDnb
+	STMlZa1g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc74Y-00000001tgA-05Vr;
+	id 1xc74Y-00000001tiI-3xwg;
 	Fri, 11 Dec 2026 20:18:30 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc74B-00000001tLG-1SFg
+	id 1xc74C-00000001tMJ-05hv
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 20:18:07 +0000
+	Fri, 11 Dec 2026 20:18:08 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1ADFD468E7;
+	by sea.source.kernel.org (Postfix) with ESMTP id C00B1467C0;
 	Fri, 11 Dec 2026 20:18:07 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797020287;
-	b=K22/sVPhgbGtKCNPeZrkQDYwG5bRFQ1zXTsrfQyxeiT3RHfXntT4NOTaA38iWxsVhaK3
-	 jHZF+MumL4V29XBVSzzpMJ75eD8+AIXNYjOKRFrevjT76dxXS8Wnwy5P9LwLVNi49T7bp
-	 H8AOPz1uriJGRQKR/41/XJn2HLyiwMUhp92LTqo5NqS2YbE+NrNZPTw9D8FkyWJRwUtPQ
-	 Q491JDD7OtLuXiVxjBK+x68UnlvYtAwuz3b465qMV30zZlZupDk1SRv56WgXWyfHpcAqs
-	 JxTm3IRbzLPZU76bdGjbO4nu+5ai+D2Ni7ysta1IKtxvrdkypTXUnP+1KEqCw8bly5w==
+	b=QacCv792mP+3tv1o3+nk4zdcAynI8Njl5E/H6F+WnyvvbgcwrOfxCU+zIsv/MK0qZdrR
+	 /ziSzuwm1OCx13zB75t2GGo0/wQzsMqQ0QKE4Wp3QVqXKX+iOmFGJGO4s1RbnOOPgVvZF
+	 wkLeGQtWvZFndiJ1/US9FD7OW+sDPbPKKQaFJ936CcXg4EG18o3e0ISWokZWBHAazdVMF
+	 hIiTP1yU203hCR2vp3QY2HAdM5ZX4jtBSQW8fN9YK0bvlMEqMxwrl8VTsmntUdPeYKuLq
+	 6uZ72Uqd+ie1iWXp1M0JqfH2smFH6H3ZFC0VhRviHdDjomj+oNpNVXoISZpZySWyikA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797020287;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KjKZqTv9fehqG6HCIrdLLu3OhHYnCk41AU73YcEYI4I=;
-	b=VPRw2Y5frBMkK7ym1rfirgT13LsNdf7DEplfgLBjKlrVnVvK0lcSXsTMC7HlyIqidE4M
-	 SRO59oV+SFw4ANUGoZl32Fj6hpwvCZMPZCONj2IKImJtKvtDcT78x0YdAY8SQimeqjXor
-	 svNEfdxgYfd2a52VZu1Dd6XMmiB271dedv5TAtxyTiDsaldw8mRiLO+N0ydpcXsaV25uk
-	 XmnyhMFdSMsB4zvyUqfSZZ/UcVr/9yvMGCaUwYBwq6QzMQA+U+S4lnmsSHwVo9N3l7UcX
-	 5DsH1/qVRl7xTNNJ51lOMjXLxEiS0u4EQAw2D25g72IF2K2dh9hPhia2KOVh4ZdL8Mw==
+	bh=FBI2/2mr8AdggkpbjET8YCU3/RW9WIcvjto1/qHpg7o=;
+	b=Vr70bmWHiUv7RDKN5RcS31X+tGFepUxh2QP3i4nABJCZwCKgTIvYoQ9dvovsbcz/zBnM
+	 Yw54BjJO7HjYgTriix3BwPM7tCY4uTAVy5c8htpQiX3oQCiS1TAFjWiruZnS/n1c6Vkba
+	 aSiUNzyV1Xf5tdDmpGFstLwzTa6T1ndE+SRtHxK4kh/DqydekiwW+ib9nn3Dt8uXbw/JB
+	 9pX1MQxHdGYuWN/rivM60cdvFAV5LtLo4ZPvM6e1Rcr1Sozu1Has2L11OuWVlsdtHxEXi
+	 EDH/O0fpfzPQ9kO7QbftqqK8QPCbK3EjFH/y5xG8QnZZQ3T51n4g/0fpMcBA1+Ze8fg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 610461F0180D;
-	Fri, 11 Dec 2026 20:17:52 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 655041F01572;
+	Fri, 11 Dec 2026 20:17:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797020287;
-	bh=KjKZqTv9fehqG6HCIrdLLu3OhHYnCk41AU73YcEYI4I=;
+	bh=FBI2/2mr8AdggkpbjET8YCU3/RW9WIcvjto1/qHpg7o=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ICfqonq9y+19uZN6cw8bC2ySBJnpLqAhaudMZLxFwWWEBYO+TfCduZc1Buz6Fk+nk
-	 Dn/crmyCHEd7WxxybuVX+pm+2EXLfWF0woKyGFYbUg1bqCCYFVdkR4KNuqY/H0hI1X
-	 TwtctLA7FkBuN9utqZVJcUfzIEiahSFvlZ1OajY9O0ztnbnmsD24/2fguLJbgdm7H+
-	 XP2Zs8Uue6DxqjU6zawNwctYjMuf2XKFlsgD+lOzrNf9nCildzJQHrLDCThz7q9aGQ
-	 zPLrwtOHRLxR7OoFviLA1DKUivouZA5ZgPnSKIavEj1RpSRp93RBfRYraX4kZ6l1lH
-	 wn49NGmJcmAow==
+	b=PsqtufubGzroWJYA7sxWm5POhB1qJWDV/oAlUcPTOZpPdCtAVBWt8rI7JV0v8eRjQ
+	 4/sQFlOpfmS2uUPVlQ4VxPnMG/AhtRoKKCExSi+svpbr/PM2PZCjRgGop93IobTQN1
+	 nToNxAVB6jFS5hN/jncqfS+aIAU91inyS8mun/CaG2dRe1WWHKgrsdAHpA96snAZeW
+	 RS2c6HhbopHJ+H1HphGO9hGjmQjznHhJJnbZqyUAA50DVzPYM8ntsN5rk9x0fn/xoX
+	 uJuaPlxtWTwh0Nq5yQyWwgGfhT1hk5mfW+KT+JUm6XQ7VlLGqbE+rI5sF0kpQjkzJv
+	 16Lcnj5AYZNGg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 659B452A23;
-	Fri, 11 Dec 2026 20:17:49 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6872B52A11;
+	Fri, 11 Dec 2026 20:17:48 +0000 (UTC)
 From: Sai Sree Kartheek Adivi via B4 Relay <devnull+s-adivi.ti.com@kernel.org>
-Date: Sat, 12 Dec 2026 01:47:47 +0530
-Subject: [PATCH v14 14/20] dt-bindings: dma: ti: Add K3 BCDMA V2
+Date: Sat, 12 Dec 2026 01:47:42 +0530
+Subject: [PATCH v14 09/20] dmaengine: ti: k3-udma: move resource management
+ functions to k3-udma-common.c
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-dma-upstream-v13-v14-14-016c68ce1fba@ti.com>
+Message-Id: <20261212-dma-upstream-v13-v14-9-016c68ce1fba@ti.com>
 References: <20261212-dma-upstream-v13-v14-0-016c68ce1fba@ti.com>
 In-Reply-To: <20261212-dma-upstream-v13-v14-0-016c68ce1fba@ti.com>
 To: Vignesh Raghavendra <vigneshr@ti.com>, Vinod Koul <vkoul@kernel.org>, 
@@ -90,14 +91,13 @@ To: Vignesh Raghavendra <vigneshr@ti.com>, Vinod Koul <vkoul@kernel.org>,
 Cc: dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
  Sebin Francis <sebin.francis@ti.com>, 
- Sai Sree Kartheek Adivi <s-adivi@ti.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+ Sai Sree Kartheek Adivi <s-adivi@ti.com>, Frank Li <Frank.Li@nxp.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797020263; l=10154;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797020263; l=26103;
  i=s-adivi@ti.com; s=20261124; h=from:subject:message-id;
- bh=4p+xfPWrS89DrtuBsMVwOfxSIG9lNMJg9J9sFPOYt6M=;
- b=dKKjc7Unqy9VFIErnsDZuTl3N45TVNE15vmWTMvsh50//Mch5WN3oHyvc40m8T6j7B54uAZks
- IxMh5ZzsNqsDUMMeN6kbNgzu6h6Up35jNeF2uwavXX9l02VFUzqUcaK
+ bh=lopOnP3ZY0sLD79Zw/6osdPerB02cTHu4F/oosfJxHk=;
+ b=vrv0UrmVD8Zpp4a5GnAwYsAsiSMtnpkhv9msRy4oP/VRVgw/9FYFUagEJX9j+lFMI0IUsTkhU
+ 85k06aFHCLlAwOFqdtwxQLgX0aZ9QtMNVyXRvkt/6+njK2Wzz/CsfI8
 X-Developer-Key: i=s-adivi@ti.com; a=ed25519;
  pk=EtOwVxmXDuYMgw3DqFtPDBpf8ZvbO89w1fJm4w5yPI8=
 X-Endpoint-Received: by B4 Relay for s-adivi@ti.com/20261124 with
@@ -125,233 +125,971 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Sai Sree Kartheek Adivi <s-adivi@ti.com>
 
-New binding document for Texas Instruments K3 Block Copy DMA (BCDMA) V2.
+Move functions responsible for allocation and release of udma
+resources such as channels, rings and flows from k3-udma.c
+to the common k3-udma-common.c file.
 
-BCDMA V2 is introduced as part of AM62L.
+The implementation of these functions is largely shared between K3 UDMA
+and K3 UDMA v2. This refactor improves code reuse and maintainability
+across multiple variants.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+No functional changes intended.
+
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Sai Sree Kartheek Adivi <s-adivi@ti.com>
 ---
- .../bindings/dma/ti/ti,am62l-dmss-bcdma.yaml       | 211 +++++++++++++++++++++
- 1 file changed, 211 insertions(+)
+ drivers/dma/ti/k3-udma-common.c | 443 ++++++++++++++++++++++++++++++++++++++++
+ drivers/dma/ti/k3-udma.c        | 423 --------------------------------------
+ drivers/dma/ti/k3-udma.h        |  21 ++
+ 3 files changed, 464 insertions(+), 423 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/dma/ti/ti,am62l-dmss-bcdma.yaml b/Documentation/devicetree/bindings/dma/ti/ti,am62l-dmss-bcdma.yaml
-new file mode 100644
-index 0000000000000..76184485ebcba
---- /dev/null
-+++ b/Documentation/devicetree/bindings/dma/ti/ti,am62l-dmss-bcdma.yaml
-@@ -0,0 +1,211 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+# Copyright (C) 2026 Texas Instruments Incorporated
-+# Author: Sai Sree Kartheek Adivi <s-adivi@ti.com>
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/dma/ti/ti,am62l-dmss-bcdma.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/dma/ti/k3-udma-common.c b/drivers/dma/ti/k3-udma-common.c
+index f1c4365b5868f..3cf6457895f1b 100644
+--- a/drivers/dma/ti/k3-udma-common.c
++++ b/drivers/dma/ti/k3-udma-common.c
+@@ -1898,5 +1898,448 @@ enum dmaengine_alignment udma_get_copy_align(struct udma_dev *ud)
+ }
+ EXPORT_SYMBOL_GPL(udma_get_copy_align);
+ 
++/**
++ * __udma_alloc_gp_rflow_range - alloc range of GP RX flows
++ * @ud: UDMA device
++ * @from: Start the search from this flow id number
++ * @cnt: Number of consecutive flow ids to allocate
++ *
++ * Allocate range of RX flow ids for future use, those flows can be requested
++ * only using explicit flow id number. if @from is set to -1 it will try to find
++ * first free range. if @from is positive value it will force allocation only
++ * of the specified range of flows.
++ *
++ * Returns -ENOMEM if can't find free range.
++ * -EEXIST if requested range is busy.
++ * -EINVAL if wrong input values passed.
++ * Returns flow id on success.
++ */
++int __udma_alloc_gp_rflow_range(struct udma_dev *ud, int from, int cnt)
++{
++	int start, tmp_from;
++	DECLARE_BITMAP(tmp, K3_UDMA_MAX_RFLOWS);
 +
-+title: Texas Instruments K3 DMSS BCDMA V2
++	tmp_from = from;
++	if (tmp_from < 0)
++		tmp_from = ud->rchan_cnt;
++	/* default flows can't be allocated and accessible only by id */
++	if (tmp_from < ud->rchan_cnt)
++		return -EINVAL;
 +
-+maintainers:
-+  - Sai Sree Kartheek Adivi <s-adivi@ti.com>
++	if (tmp_from + cnt > ud->rflow_cnt)
++		return -EINVAL;
 +
-+description:
-+  The BCDMA V2 is intended to perform similar functions as the TR
-+  mode channels of K3 UDMA-P.
-+  BCDMA V2 includes block copy channels and Split channels.
++	bitmap_or(tmp, ud->rflow_gp_map, ud->rflow_gp_map_allocated,
++		  ud->rflow_cnt);
 +
-+  Block copy channels mainly used for memory to memory transfers, but with
-+  optional triggers a block copy channel can service peripherals by accessing
-+  directly to memory mapped registers or area.
++	start = bitmap_find_next_zero_area(tmp,
++					   ud->rflow_cnt,
++					   tmp_from, cnt, 0);
++	if (start >= ud->rflow_cnt)
++		return -ENOMEM;
 +
-+  Split channels can be used to service PSI-L based peripherals.
-+  The peripherals can be PSI-L native or legacy, non PSI-L native peripherals
-+  with PDMAs. PDMA is tasked to act as a bridge between the PSI-L fabric and the
-+  legacy peripheral.
++	if (from >= 0 && start != from)
++		return -EEXIST;
 +
-+allOf:
-+  - $ref: /schemas/dma/dma-controller.yaml#
++	bitmap_set(ud->rflow_gp_map_allocated, start, cnt);
++	return start;
++}
++EXPORT_SYMBOL_GPL(__udma_alloc_gp_rflow_range);
 +
-+properties:
-+  compatible:
-+    const: ti,am62l-dmss-bcdma
++int __udma_free_gp_rflow_range(struct udma_dev *ud, int from, int cnt)
++{
++	if (from < ud->rchan_cnt)
++		return -EINVAL;
++	if (from + cnt > ud->rflow_cnt)
++		return -EINVAL;
 +
-+  reg:
-+    items:
-+      - description: BCDMA Control & Status Registers region
-+      - description: Block Copy Channel Realtime Registers region
-+      - description: Channel Realtime Registers region
-+      - description: Ring Realtime Registers region
++	bitmap_clear(ud->rflow_gp_map_allocated, from, cnt);
++	return 0;
++}
++EXPORT_SYMBOL_GPL(__udma_free_gp_rflow_range);
 +
-+  reg-names:
-+    items:
-+      - const: gcfg
-+      - const: bchanrt
-+      - const: chanrt
-+      - const: ringrt
++struct udma_rflow *__udma_get_rflow(struct udma_dev *ud, int id)
++{
++	/*
++	 * Attempt to request rflow by ID can be made for any rflow
++	 * if not in use with assumption that caller knows what's doing.
++	 * TI-SCI FW will perform additional permission check ant way, it's
++	 * safe
++	 */
 +
-+  "#dma-cells":
-+    const: 4
-+    description: |
-+      cell 1: Trigger type for the channel
-+        0 - disable / no trigger
-+        1 - internal channel event
-+        2 - external signal
-+        3 - timer manager event
++	if (id < 0 || id >= ud->rflow_cnt)
++		return ERR_PTR(-ENOENT);
 +
-+      cell 2: parameter for the trigger:
-+        if cell 1 is 0 (disable / no trigger):
-+          Unused, ignored
-+        if cell 1 is 1 (internal channel event):
-+          channel number whose TR event should trigger the current channel.
-+        if cell 1 is 2 or 3 (external signal or timer manager event):
-+          index of global interfaces that come into the DMA.
++	if (test_bit(id, ud->rflow_in_use))
++		return ERR_PTR(-ENOENT);
 +
-+          Please refer to the device documentation for global interface indexes.
++	if (ud->rflow_gp_map) {
++		/* GP rflow has to be allocated first */
++		if (!test_bit(id, ud->rflow_gp_map) &&
++		    !test_bit(id, ud->rflow_gp_map_allocated))
++			return ERR_PTR(-EINVAL);
++	}
 +
-+      cell 3: Channel ID for the peripheral
-+        This is the mapped_channel_id assigned to the peripheral in the PSI-L
-+        endpoint map. For XYMF peripherals (SPI, CRC32) each chip-select/FIFO
-+        has a distinct channel ID; use the channel ID for the specific
-+        direction and chip-select being requested. Use 0 for triggered
-+        block-copy channels (cell 1 != 0).
++	dev_dbg(ud->dev, "get rflow%d\n", id);
++	set_bit(id, ud->rflow_in_use);
++	return &ud->rflows[id];
++}
++EXPORT_SYMBOL_GPL(__udma_get_rflow);
 +
-+        Please refer to the device documentation for the channel map.
++void __udma_put_rflow(struct udma_dev *ud, struct udma_rflow *rflow)
++{
++	if (!test_bit(rflow->id, ud->rflow_in_use)) {
++		dev_err(ud->dev, "attempt to put unused rflow%d\n", rflow->id);
++		return;
++	}
 +
-+      cell 4: ASEL value for the channel
++	dev_dbg(ud->dev, "put rflow%d\n", rflow->id);
++	clear_bit(rflow->id, ud->rflow_in_use);
++}
++EXPORT_SYMBOL_GPL(__udma_put_rflow);
 +
-+  interrupts:
-+    maxItems: 75
-+    description:
-+      Interrupts for DMA channels.
++#define UDMA_RESERVE_RESOURCE(res)					\
++struct udma_##res *__udma_reserve_##res(struct udma_dev *ud,	\
++					       enum udma_tp_level tpl,	\
++					       int id)			\
++{									\
++	if (id >= 0) {							\
++		if (test_bit(id, ud->res##_map)) {			\
++			dev_err(ud->dev, "res##%d is in use\n", id);	\
++			return ERR_PTR(-ENOENT);			\
++		}							\
++	} else {							\
++		int start;						\
++									\
++		if (tpl >= ud->res##_tpl.levels)			\
++			tpl = ud->res##_tpl.levels - 1;			\
++									\
++		start = ud->res##_tpl.start_idx[tpl];			\
++									\
++		id = find_next_zero_bit(ud->res##_map, ud->res##_cnt,	\
++					start);				\
++		if (id == ud->res##_cnt) {				\
++			return ERR_PTR(-ENOENT);			\
++		}							\
++	}								\
++									\
++	set_bit(id, ud->res##_map);					\
++	return &ud->res##s[id];						\
++}
 +
-+  interrupt-names:
-+    minItems: 75
-+    maxItems: 75
-+    items:
-+      pattern: "^chan([0-9]|1[0-3]|1[6-9]|2[0-9]|3[0-9]|4[0-7]|4[89]|5[0-3]|6[4-8]|8[01]|12[89]|13[0-9]|14[0-3])$"
-+    description:
-+      The name of the interrupt corresponding to the DMA channel.
++UDMA_RESERVE_RESOURCE(bchan);
++EXPORT_SYMBOL_GPL(__udma_reserve_bchan);
++UDMA_RESERVE_RESOURCE(tchan);
++EXPORT_SYMBOL_GPL(__udma_reserve_tchan);
++UDMA_RESERVE_RESOURCE(rchan);
++EXPORT_SYMBOL_GPL(__udma_reserve_rchan);
 +
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+  - "#dma-cells"
-+  - interrupts
-+  - interrupt-names
++int udma_get_tchan(struct udma_chan *uc)
++{
++	struct udma_dev *ud = uc->ud;
++	int ret;
 +
-+unevaluatedProperties: false
++	if (uc->tchan) {
++		dev_dbg(ud->dev, "chan%d: already have tchan%d allocated\n",
++			uc->id, uc->tchan->id);
++		return 0;
++	}
 +
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/interrupt-controller/irq.h>
++	/*
++	 * mapped_channel_id is -1 for UDMA, BCDMA and PKTDMA unmapped channels.
++	 * For PKTDMA mapped channels it is configured to a channel which must
++	 * be used to service the peripheral.
++	 */
++	uc->tchan = __udma_reserve_tchan(ud, uc->config.channel_tpl,
++					 uc->config.mapped_channel_id);
++	if (IS_ERR(uc->tchan)) {
++		ret = PTR_ERR(uc->tchan);
++		uc->tchan = NULL;
++		return ret;
++	}
 +
-+    dma-controller@485c4000 {
-+        compatible = "ti,am62l-dmss-bcdma";
-+        reg = <0x485c4000 0x4000>,
-+              <0x48880000 0x10000>,
-+              <0x48800000 0x80000>,
-+              <0x47000000 0x200000>;
-+        reg-names = "gcfg", "bchanrt", "chanrt", "ringrt";
++	if (ud->tflow_cnt) {
++		int tflow_id;
 +
-+        #dma-cells = <4>;
++		/* Only PKTDMA have support for tx flows */
++		if (uc->config.default_flow_id >= 0)
++			tflow_id = uc->config.default_flow_id;
++		else
++			tflow_id = uc->tchan->id;
 +
-+        interrupts = <GIC_SPI 352 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 353 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 356 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 357 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 360 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 361 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 364 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 365 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 368 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 369 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 372 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 373 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 376 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 377 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 320 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 321 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 320 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 321 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 320 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 321 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 320 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 321 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 324 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 325 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 324 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 325 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 324 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 325 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 324 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 325 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 328 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 329 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 328 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 329 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 328 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 329 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 328 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 329 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 332 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 333 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 332 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 333 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 332 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 333 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 332 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 333 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 384 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 385 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 386 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 387 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 388 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 389 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 52 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 49 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 50 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 482 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 482 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 548 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 548 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 516 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 517 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 518 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 519 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 520 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 521 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 522 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 523 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 524 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 525 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 526 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 527 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 528 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 529 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 530 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 531 IRQ_TYPE_LEVEL_HIGH>;
-+        interrupt-names = "chan0", "chan1", "chan2", "chan3", "chan4",
-+                          "chan5", "chan6", "chan7", "chan8", "chan9",
-+                          "chan10", "chan11", "chan12", "chan13",
-+                          "chan16", "chan17", "chan18", "chan19",
-+                          "chan20", "chan21", "chan22", "chan23",
-+                          "chan24", "chan25", "chan26", "chan27",
-+                          "chan28", "chan29", "chan30", "chan31",
-+                          "chan32", "chan33", "chan34", "chan35",
-+                          "chan36", "chan37", "chan38", "chan39",
-+                          "chan40", "chan41", "chan42", "chan43",
-+                          "chan44", "chan45", "chan46", "chan47",
-+                          "chan48", "chan49", "chan50", "chan51",
-+                          "chan52", "chan53", "chan64", "chan65",
-+                          "chan66", "chan80", "chan81", "chan67",
-+                          "chan68", "chan128", "chan129", "chan130",
-+                          "chan131", "chan132", "chan133", "chan134",
-+                          "chan135", "chan136", "chan137", "chan138",
-+                          "chan139", "chan140", "chan141", "chan142",
-+                          "chan143";
-+    };
++		if (test_bit(tflow_id, ud->tflow_map)) {
++			dev_err(ud->dev, "tflow%d is in use\n", tflow_id);
++			clear_bit(uc->tchan->id, ud->tchan_map);
++			uc->tchan = NULL;
++			return -ENOENT;
++		}
++
++		uc->tchan->tflow_id = tflow_id;
++		set_bit(tflow_id, ud->tflow_map);
++	} else {
++		uc->tchan->tflow_id = -1;
++	}
++
++	return 0;
++}
++EXPORT_SYMBOL_GPL(udma_get_tchan);
++
++int udma_get_rchan(struct udma_chan *uc)
++{
++	struct udma_dev *ud = uc->ud;
++	int ret;
++
++	if (uc->rchan) {
++		dev_dbg(ud->dev, "chan%d: already have rchan%d allocated\n",
++			uc->id, uc->rchan->id);
++		return 0;
++	}
++
++	/*
++	 * mapped_channel_id is -1 for UDMA, BCDMA and PKTDMA unmapped channels.
++	 * For PKTDMA mapped channels it is configured to a channel which must
++	 * be used to service the peripheral.
++	 */
++	uc->rchan = __udma_reserve_rchan(ud, uc->config.channel_tpl,
++					 uc->config.mapped_channel_id);
++	if (IS_ERR(uc->rchan)) {
++		ret = PTR_ERR(uc->rchan);
++		uc->rchan = NULL;
++		return ret;
++	}
++
++	return 0;
++}
++EXPORT_SYMBOL_GPL(udma_get_rchan);
++
++int udma_get_chan_pair(struct udma_chan *uc)
++{
++	struct udma_dev *ud = uc->ud;
++	int chan_id, end;
++
++	if ((uc->tchan && uc->rchan) && uc->tchan->id == uc->rchan->id) {
++		dev_info(ud->dev, "chan%d: already have %d pair allocated\n",
++			 uc->id, uc->tchan->id);
++		return 0;
++	}
++
++	if (uc->tchan) {
++		dev_err(ud->dev, "chan%d: already have tchan%d allocated\n",
++			uc->id, uc->tchan->id);
++		return -EBUSY;
++	} else if (uc->rchan) {
++		dev_err(ud->dev, "chan%d: already have rchan%d allocated\n",
++			uc->id, uc->rchan->id);
++		return -EBUSY;
++	}
++
++	/* Can be optimized, but let's have it like this for now */
++	end = min(ud->tchan_cnt, ud->rchan_cnt);
++	/*
++	 * Try to use the highest TPL channel pair for MEM_TO_MEM channels
++	 * Note: in UDMAP the channel TPL is symmetric between tchan and rchan
++	 */
++	chan_id = ud->tchan_tpl.start_idx[ud->tchan_tpl.levels - 1];
++	for (; chan_id < end; chan_id++) {
++		if (!test_bit(chan_id, ud->tchan_map) &&
++		    !test_bit(chan_id, ud->rchan_map))
++			break;
++	}
++
++	if (chan_id == end)
++		return -ENOENT;
++
++	set_bit(chan_id, ud->tchan_map);
++	set_bit(chan_id, ud->rchan_map);
++	uc->tchan = &ud->tchans[chan_id];
++	uc->rchan = &ud->rchans[chan_id];
++
++	/* UDMA does not use tx flows */
++	uc->tchan->tflow_id = -1;
++
++	return 0;
++}
++EXPORT_SYMBOL_GPL(udma_get_chan_pair);
++
++int udma_get_rflow(struct udma_chan *uc, int flow_id)
++{
++	struct udma_dev *ud = uc->ud;
++	int ret;
++
++	if (!uc->rchan) {
++		dev_err(ud->dev, "chan%d: does not have rchan??\n", uc->id);
++		return -EINVAL;
++	}
++
++	if (uc->rflow) {
++		dev_dbg(ud->dev, "chan%d: already have rflow%d allocated\n",
++			uc->id, uc->rflow->id);
++		return 0;
++	}
++
++	uc->rflow = __udma_get_rflow(ud, flow_id);
++	if (IS_ERR(uc->rflow)) {
++		ret = PTR_ERR(uc->rflow);
++		uc->rflow = NULL;
++		return ret;
++	}
++
++	return 0;
++}
++EXPORT_SYMBOL_GPL(udma_get_rflow);
++
++void udma_put_rchan(struct udma_chan *uc)
++{
++	struct udma_dev *ud = uc->ud;
++
++	if (uc->rchan) {
++		dev_dbg(ud->dev, "chan%d: put rchan%d\n", uc->id,
++			uc->rchan->id);
++		clear_bit(uc->rchan->id, ud->rchan_map);
++		uc->rchan = NULL;
++	}
++}
++EXPORT_SYMBOL_GPL(udma_put_rchan);
++
++void udma_put_tchan(struct udma_chan *uc)
++{
++	struct udma_dev *ud = uc->ud;
++
++	if (uc->tchan) {
++		dev_dbg(ud->dev, "chan%d: put tchan%d\n", uc->id,
++			uc->tchan->id);
++		clear_bit(uc->tchan->id, ud->tchan_map);
++
++		if (uc->tchan->tflow_id >= 0)
++			clear_bit(uc->tchan->tflow_id, ud->tflow_map);
++
++		uc->tchan = NULL;
++	}
++}
++EXPORT_SYMBOL_GPL(udma_put_tchan);
++
++void udma_put_rflow(struct udma_chan *uc)
++{
++	struct udma_dev *ud = uc->ud;
++
++	if (uc->rflow) {
++		dev_dbg(ud->dev, "chan%d: put rflow%d\n", uc->id,
++			uc->rflow->id);
++		__udma_put_rflow(ud, uc->rflow);
++		uc->rflow = NULL;
++	}
++}
++EXPORT_SYMBOL_GPL(udma_put_rflow);
++
++void udma_free_tx_resources(struct udma_chan *uc)
++{
++	if (!uc->tchan)
++		return;
++
++	k3_ringacc_ring_free(uc->tchan->t_ring);
++	k3_ringacc_ring_free(uc->tchan->tc_ring);
++	uc->tchan->t_ring = NULL;
++	uc->tchan->tc_ring = NULL;
++
++	udma_put_tchan(uc);
++}
++EXPORT_SYMBOL_GPL(udma_free_tx_resources);
++
++void udma_free_rx_resources(struct udma_chan *uc)
++{
++	if (!uc->rchan)
++		return;
++
++	if (uc->rflow) {
++		struct udma_rflow *rflow = uc->rflow;
++
++		k3_ringacc_ring_free(rflow->fd_ring);
++		k3_ringacc_ring_free(rflow->r_ring);
++		rflow->fd_ring = NULL;
++		rflow->r_ring = NULL;
++
++		udma_put_rflow(uc);
++	}
++
++	udma_put_rchan(uc);
++}
++EXPORT_SYMBOL_GPL(udma_free_rx_resources);
++
++void udma_free_chan_resources(struct dma_chan *chan)
++{
++	struct udma_chan *uc = to_udma_chan(chan);
++	struct udma_dev *ud = to_udma_dev(chan->device);
++
++	udma_terminate_all(chan);
++	if (uc->terminated_desc) {
++		ud->reset_chan(uc, false);
++		udma_reset_rings(uc);
++	}
++
++	cancel_delayed_work_sync(&uc->tx_drain.work);
++
++	if (uc->irq_num_ring > 0) {
++		free_irq(uc->irq_num_ring, uc);
++
++		uc->irq_num_ring = 0;
++	}
++	if (uc->irq_num_udma > 0) {
++		free_irq(uc->irq_num_udma, uc);
++
++		uc->irq_num_udma = 0;
++	}
++
++	/* Release PSI-L pairing */
++	if (uc->psil_paired) {
++		if (ud->psil_unpair)
++			ud->psil_unpair(ud, uc->config.src_thread,
++					uc->config.dst_thread);
++		uc->psil_paired = false;
++	}
++
++	vchan_free_chan_resources(&uc->vc);
++	tasklet_kill(&uc->vc.task);
++
++	bcdma_free_bchan_resources(uc);
++	udma_free_tx_resources(uc);
++	udma_free_rx_resources(uc);
++	udma_reset_uchan(uc);
++
++	if (uc->use_dma_pool) {
++		dma_pool_destroy(uc->hdesc_pool);
++		uc->use_dma_pool = false;
++	}
++}
++EXPORT_SYMBOL_GPL(udma_free_chan_resources);
++
++void bcdma_put_bchan(struct udma_chan *uc)
++{
++	struct udma_dev *ud = uc->ud;
++
++	if (uc->bchan) {
++		dev_dbg(ud->dev, "chan%d: put bchan%d\n", uc->id,
++			uc->bchan->id);
++		clear_bit(uc->bchan->id, ud->bchan_map);
++		uc->bchan = NULL;
++		uc->tchan = NULL;
++	}
++}
++EXPORT_SYMBOL_GPL(bcdma_put_bchan);
++
++void bcdma_free_bchan_resources(struct udma_chan *uc)
++{
++	if (!uc->bchan)
++		return;
++
++	k3_ringacc_ring_free(uc->bchan->tc_ring);
++	k3_ringacc_ring_free(uc->bchan->t_ring);
++	uc->bchan->tc_ring = NULL;
++	uc->bchan->t_ring = NULL;
++	k3_configure_chan_coherency(&uc->vc.chan, 0);
++
++	bcdma_put_bchan(uc);
++}
++EXPORT_SYMBOL_GPL(bcdma_free_bchan_resources);
++
+ MODULE_DESCRIPTION("Texas Instruments K3 UDMA Common Library");
+ MODULE_LICENSE("GPL v2");
+diff --git a/drivers/dma/ti/k3-udma.c b/drivers/dma/ti/k3-udma.c
+index 15a3de16f50f6..9805650df3d09 100644
+--- a/drivers/dma/ti/k3-udma.c
++++ b/drivers/dma/ti/k3-udma.c
+@@ -423,135 +423,6 @@ static irqreturn_t udma_udma_irq_handler(int irq, void *data)
+ 	return IRQ_HANDLED;
+ }
+ 
+-/**
+- * __udma_alloc_gp_rflow_range - alloc range of GP RX flows
+- * @ud: UDMA device
+- * @from: Start the search from this flow id number
+- * @cnt: Number of consecutive flow ids to allocate
+- *
+- * Allocate range of RX flow ids for future use, those flows can be requested
+- * only using explicit flow id number. if @from is set to -1 it will try to find
+- * first free range. if @from is positive value it will force allocation only
+- * of the specified range of flows.
+- *
+- * Returns -ENOMEM if can't find free range.
+- * -EEXIST if requested range is busy.
+- * -EINVAL if wrong input values passed.
+- * Returns flow id on success.
+- */
+-static int __udma_alloc_gp_rflow_range(struct udma_dev *ud, int from, int cnt)
+-{
+-	int start, tmp_from;
+-	DECLARE_BITMAP(tmp, K3_UDMA_MAX_RFLOWS);
+-
+-	tmp_from = from;
+-	if (tmp_from < 0)
+-		tmp_from = ud->rchan_cnt;
+-	/* default flows can't be allocated and accessible only by id */
+-	if (tmp_from < ud->rchan_cnt)
+-		return -EINVAL;
+-
+-	if (tmp_from + cnt > ud->rflow_cnt)
+-		return -EINVAL;
+-
+-	bitmap_or(tmp, ud->rflow_gp_map, ud->rflow_gp_map_allocated,
+-		  ud->rflow_cnt);
+-
+-	start = bitmap_find_next_zero_area(tmp,
+-					   ud->rflow_cnt,
+-					   tmp_from, cnt, 0);
+-	if (start >= ud->rflow_cnt)
+-		return -ENOMEM;
+-
+-	if (from >= 0 && start != from)
+-		return -EEXIST;
+-
+-	bitmap_set(ud->rflow_gp_map_allocated, start, cnt);
+-	return start;
+-}
+-
+-static int __udma_free_gp_rflow_range(struct udma_dev *ud, int from, int cnt)
+-{
+-	if (from < ud->rchan_cnt)
+-		return -EINVAL;
+-	if (from + cnt > ud->rflow_cnt)
+-		return -EINVAL;
+-
+-	bitmap_clear(ud->rflow_gp_map_allocated, from, cnt);
+-	return 0;
+-}
+-
+-static struct udma_rflow *__udma_get_rflow(struct udma_dev *ud, int id)
+-{
+-	/*
+-	 * Attempt to request rflow by ID can be made for any rflow
+-	 * if not in use with assumption that caller knows what's doing.
+-	 * TI-SCI FW will perform additional permission check ant way, it's
+-	 * safe
+-	 */
+-
+-	if (id < 0 || id >= ud->rflow_cnt)
+-		return ERR_PTR(-ENOENT);
+-
+-	if (test_bit(id, ud->rflow_in_use))
+-		return ERR_PTR(-ENOENT);
+-
+-	if (ud->rflow_gp_map) {
+-		/* GP rflow has to be allocated first */
+-		if (!test_bit(id, ud->rflow_gp_map) &&
+-		    !test_bit(id, ud->rflow_gp_map_allocated))
+-			return ERR_PTR(-EINVAL);
+-	}
+-
+-	dev_dbg(ud->dev, "get rflow%d\n", id);
+-	set_bit(id, ud->rflow_in_use);
+-	return &ud->rflows[id];
+-}
+-
+-static void __udma_put_rflow(struct udma_dev *ud, struct udma_rflow *rflow)
+-{
+-	if (!test_bit(rflow->id, ud->rflow_in_use)) {
+-		dev_err(ud->dev, "attempt to put unused rflow%d\n", rflow->id);
+-		return;
+-	}
+-
+-	dev_dbg(ud->dev, "put rflow%d\n", rflow->id);
+-	clear_bit(rflow->id, ud->rflow_in_use);
+-}
+-
+-#define UDMA_RESERVE_RESOURCE(res)					\
+-static struct udma_##res *__udma_reserve_##res(struct udma_dev *ud,	\
+-					       enum udma_tp_level tpl,	\
+-					       int id)			\
+-{									\
+-	if (id >= 0) {							\
+-		if (test_bit(id, ud->res##_map)) {			\
+-			dev_err(ud->dev, "res##%d is in use\n", id);	\
+-			return ERR_PTR(-ENOENT);			\
+-		}							\
+-	} else {							\
+-		int start;						\
+-									\
+-		if (tpl >= ud->res##_tpl.levels)			\
+-			tpl = ud->res##_tpl.levels - 1;			\
+-									\
+-		start = ud->res##_tpl.start_idx[tpl];			\
+-									\
+-		id = find_next_zero_bit(ud->res##_map, ud->res##_cnt,	\
+-					start);				\
+-		if (id == ud->res##_cnt) {				\
+-			return ERR_PTR(-ENOENT);			\
+-		}							\
+-	}								\
+-									\
+-	set_bit(id, ud->res##_map);					\
+-	return &ud->res##s[id];						\
+-}
+-
+-UDMA_RESERVE_RESOURCE(bchan);
+-UDMA_RESERVE_RESOURCE(tchan);
+-UDMA_RESERVE_RESOURCE(rchan);
+-
+ static int bcdma_get_bchan(struct udma_chan *uc)
+ {
+ 	struct udma_dev *ud = uc->ud;
+@@ -585,223 +456,6 @@ static int bcdma_get_bchan(struct udma_chan *uc)
+ 	return 0;
+ }
+ 
+-static int udma_get_tchan(struct udma_chan *uc)
+-{
+-	struct udma_dev *ud = uc->ud;
+-	int ret;
+-
+-	if (uc->tchan) {
+-		dev_dbg(ud->dev, "chan%d: already have tchan%d allocated\n",
+-			uc->id, uc->tchan->id);
+-		return 0;
+-	}
+-
+-	/*
+-	 * mapped_channel_id is -1 for UDMA, BCDMA and PKTDMA unmapped channels.
+-	 * For PKTDMA mapped channels it is configured to a channel which must
+-	 * be used to service the peripheral.
+-	 */
+-	uc->tchan = __udma_reserve_tchan(ud, uc->config.channel_tpl,
+-					 uc->config.mapped_channel_id);
+-	if (IS_ERR(uc->tchan)) {
+-		ret = PTR_ERR(uc->tchan);
+-		uc->tchan = NULL;
+-		return ret;
+-	}
+-
+-	if (ud->tflow_cnt) {
+-		int tflow_id;
+-
+-		/* Only PKTDMA have support for tx flows */
+-		if (uc->config.default_flow_id >= 0)
+-			tflow_id = uc->config.default_flow_id;
+-		else
+-			tflow_id = uc->tchan->id;
+-
+-		if (test_bit(tflow_id, ud->tflow_map)) {
+-			dev_err(ud->dev, "tflow%d is in use\n", tflow_id);
+-			clear_bit(uc->tchan->id, ud->tchan_map);
+-			uc->tchan = NULL;
+-			return -ENOENT;
+-		}
+-
+-		uc->tchan->tflow_id = tflow_id;
+-		set_bit(tflow_id, ud->tflow_map);
+-	} else {
+-		uc->tchan->tflow_id = -1;
+-	}
+-
+-	return 0;
+-}
+-
+-static int udma_get_rchan(struct udma_chan *uc)
+-{
+-	struct udma_dev *ud = uc->ud;
+-	int ret;
+-
+-	if (uc->rchan) {
+-		dev_dbg(ud->dev, "chan%d: already have rchan%d allocated\n",
+-			uc->id, uc->rchan->id);
+-		return 0;
+-	}
+-
+-	/*
+-	 * mapped_channel_id is -1 for UDMA, BCDMA and PKTDMA unmapped channels.
+-	 * For PKTDMA mapped channels it is configured to a channel which must
+-	 * be used to service the peripheral.
+-	 */
+-	uc->rchan = __udma_reserve_rchan(ud, uc->config.channel_tpl,
+-					 uc->config.mapped_channel_id);
+-	if (IS_ERR(uc->rchan)) {
+-		ret = PTR_ERR(uc->rchan);
+-		uc->rchan = NULL;
+-		return ret;
+-	}
+-
+-	return 0;
+-}
+-
+-static int udma_get_chan_pair(struct udma_chan *uc)
+-{
+-	struct udma_dev *ud = uc->ud;
+-	int chan_id, end;
+-
+-	if ((uc->tchan && uc->rchan) && uc->tchan->id == uc->rchan->id) {
+-		dev_info(ud->dev, "chan%d: already have %d pair allocated\n",
+-			 uc->id, uc->tchan->id);
+-		return 0;
+-	}
+-
+-	if (uc->tchan) {
+-		dev_err(ud->dev, "chan%d: already have tchan%d allocated\n",
+-			uc->id, uc->tchan->id);
+-		return -EBUSY;
+-	} else if (uc->rchan) {
+-		dev_err(ud->dev, "chan%d: already have rchan%d allocated\n",
+-			uc->id, uc->rchan->id);
+-		return -EBUSY;
+-	}
+-
+-	/* Can be optimized, but let's have it like this for now */
+-	end = min(ud->tchan_cnt, ud->rchan_cnt);
+-	/*
+-	 * Try to use the highest TPL channel pair for MEM_TO_MEM channels
+-	 * Note: in UDMAP the channel TPL is symmetric between tchan and rchan
+-	 */
+-	chan_id = ud->tchan_tpl.start_idx[ud->tchan_tpl.levels - 1];
+-	for (; chan_id < end; chan_id++) {
+-		if (!test_bit(chan_id, ud->tchan_map) &&
+-		    !test_bit(chan_id, ud->rchan_map))
+-			break;
+-	}
+-
+-	if (chan_id == end)
+-		return -ENOENT;
+-
+-	set_bit(chan_id, ud->tchan_map);
+-	set_bit(chan_id, ud->rchan_map);
+-	uc->tchan = &ud->tchans[chan_id];
+-	uc->rchan = &ud->rchans[chan_id];
+-
+-	/* UDMA does not use tx flows */
+-	uc->tchan->tflow_id = -1;
+-
+-	return 0;
+-}
+-
+-static int udma_get_rflow(struct udma_chan *uc, int flow_id)
+-{
+-	struct udma_dev *ud = uc->ud;
+-	int ret;
+-
+-	if (!uc->rchan) {
+-		dev_err(ud->dev, "chan%d: does not have rchan??\n", uc->id);
+-		return -EINVAL;
+-	}
+-
+-	if (uc->rflow) {
+-		dev_dbg(ud->dev, "chan%d: already have rflow%d allocated\n",
+-			uc->id, uc->rflow->id);
+-		return 0;
+-	}
+-
+-	uc->rflow = __udma_get_rflow(ud, flow_id);
+-	if (IS_ERR(uc->rflow)) {
+-		ret = PTR_ERR(uc->rflow);
+-		uc->rflow = NULL;
+-		return ret;
+-	}
+-
+-	return 0;
+-}
+-
+-static void bcdma_put_bchan(struct udma_chan *uc)
+-{
+-	struct udma_dev *ud = uc->ud;
+-
+-	if (uc->bchan) {
+-		dev_dbg(ud->dev, "chan%d: put bchan%d\n", uc->id,
+-			uc->bchan->id);
+-		clear_bit(uc->bchan->id, ud->bchan_map);
+-		uc->bchan = NULL;
+-		uc->tchan = NULL;
+-	}
+-}
+-
+-static void udma_put_rchan(struct udma_chan *uc)
+-{
+-	struct udma_dev *ud = uc->ud;
+-
+-	if (uc->rchan) {
+-		dev_dbg(ud->dev, "chan%d: put rchan%d\n", uc->id,
+-			uc->rchan->id);
+-		clear_bit(uc->rchan->id, ud->rchan_map);
+-		uc->rchan = NULL;
+-	}
+-}
+-
+-static void udma_put_tchan(struct udma_chan *uc)
+-{
+-	struct udma_dev *ud = uc->ud;
+-
+-	if (uc->tchan) {
+-		dev_dbg(ud->dev, "chan%d: put tchan%d\n", uc->id,
+-			uc->tchan->id);
+-		clear_bit(uc->tchan->id, ud->tchan_map);
+-
+-		if (uc->tchan->tflow_id >= 0)
+-			clear_bit(uc->tchan->tflow_id, ud->tflow_map);
+-
+-		uc->tchan = NULL;
+-	}
+-}
+-
+-static void udma_put_rflow(struct udma_chan *uc)
+-{
+-	struct udma_dev *ud = uc->ud;
+-
+-	if (uc->rflow) {
+-		dev_dbg(ud->dev, "chan%d: put rflow%d\n", uc->id,
+-			uc->rflow->id);
+-		__udma_put_rflow(ud, uc->rflow);
+-		uc->rflow = NULL;
+-	}
+-}
+-
+-static void bcdma_free_bchan_resources(struct udma_chan *uc)
+-{
+-	if (!uc->bchan)
+-		return;
+-
+-	k3_ringacc_ring_free(uc->bchan->tc_ring);
+-	k3_ringacc_ring_free(uc->bchan->t_ring);
+-	uc->bchan->tc_ring = NULL;
+-	uc->bchan->t_ring = NULL;
+-	k3_configure_chan_coherency(&uc->vc.chan, 0);
+-
+-	bcdma_put_bchan(uc);
+-}
+-
+ static int bcdma_alloc_bchan_resources(struct udma_chan *uc)
+ {
+ 	struct k3_ring_cfg ring_cfg;
+@@ -847,19 +501,6 @@ static int bcdma_alloc_bchan_resources(struct udma_chan *uc)
+ 	return ret;
+ }
+ 
+-static void udma_free_tx_resources(struct udma_chan *uc)
+-{
+-	if (!uc->tchan)
+-		return;
+-
+-	k3_ringacc_ring_free(uc->tchan->t_ring);
+-	k3_ringacc_ring_free(uc->tchan->tc_ring);
+-	uc->tchan->t_ring = NULL;
+-	uc->tchan->tc_ring = NULL;
+-
+-	udma_put_tchan(uc);
+-}
+-
+ static int udma_alloc_tx_resources(struct udma_chan *uc)
+ {
+ 	struct k3_ring_cfg ring_cfg;
+@@ -917,25 +558,6 @@ static int udma_alloc_tx_resources(struct udma_chan *uc)
+ 	return ret;
+ }
+ 
+-static void udma_free_rx_resources(struct udma_chan *uc)
+-{
+-	if (!uc->rchan)
+-		return;
+-
+-	if (uc->rflow) {
+-		struct udma_rflow *rflow = uc->rflow;
+-
+-		k3_ringacc_ring_free(rflow->fd_ring);
+-		k3_ringacc_ring_free(rflow->r_ring);
+-		rflow->fd_ring = NULL;
+-		rflow->r_ring = NULL;
+-
+-		udma_put_rflow(uc);
+-	}
+-
+-	udma_put_rchan(uc);
+-}
+-
+ static int udma_alloc_rx_resources(struct udma_chan *uc)
+ {
+ 	struct udma_dev *ud = uc->ud;
+@@ -2024,51 +1646,6 @@ static int udma_resume(struct dma_chan *chan)
+ 	return 0;
+ }
+ 
+-static void udma_free_chan_resources(struct dma_chan *chan)
+-{
+-	struct udma_chan *uc = to_udma_chan(chan);
+-	struct udma_dev *ud = to_udma_dev(chan->device);
+-
+-	udma_terminate_all(chan);
+-	if (uc->terminated_desc) {
+-		ud->reset_chan(uc, false);
+-		udma_reset_rings(uc);
+-	}
+-
+-	cancel_delayed_work_sync(&uc->tx_drain.work);
+-
+-	if (uc->irq_num_ring > 0) {
+-		free_irq(uc->irq_num_ring, uc);
+-
+-		uc->irq_num_ring = 0;
+-	}
+-	if (uc->irq_num_udma > 0) {
+-		free_irq(uc->irq_num_udma, uc);
+-
+-		uc->irq_num_udma = 0;
+-	}
+-
+-	/* Release PSI-L pairing */
+-	if (uc->psil_paired) {
+-		ud->psil_unpair(ud, uc->config.src_thread,
+-				uc->config.dst_thread);
+-		uc->psil_paired = false;
+-	}
+-
+-	vchan_free_chan_resources(&uc->vc);
+-	tasklet_kill(&uc->vc.task);
+-
+-	bcdma_free_bchan_resources(uc);
+-	udma_free_tx_resources(uc);
+-	udma_free_rx_resources(uc);
+-	udma_reset_uchan(uc);
+-
+-	if (uc->use_dma_pool) {
+-		dma_pool_destroy(uc->hdesc_pool);
+-		uc->use_dma_pool = false;
+-	}
+-}
+-
+ static struct platform_driver udma_driver;
+ static struct platform_driver bcdma_driver;
+ static struct platform_driver pktdma_driver;
+diff --git a/drivers/dma/ti/k3-udma.h b/drivers/dma/ti/k3-udma.h
+index 481a07bd67739..9c7866cec203e 100644
+--- a/drivers/dma/ti/k3-udma.h
++++ b/drivers/dma/ti/k3-udma.h
+@@ -620,6 +620,27 @@ void udma_dbg_summary_show(struct seq_file *s,
+ 			   struct dma_device *dma_dev);
+ #endif /* CONFIG_DEBUG_FS */
+ 
++int __udma_alloc_gp_rflow_range(struct udma_dev *ud, int from, int cnt);
++int __udma_free_gp_rflow_range(struct udma_dev *ud, int from, int cnt);
++struct udma_rflow *__udma_get_rflow(struct udma_dev *ud, int id);
++void __udma_put_rflow(struct udma_dev *ud, struct udma_rflow *rflow);
++int udma_get_tchan(struct udma_chan *uc);
++int udma_get_rchan(struct udma_chan *uc);
++int udma_get_chan_pair(struct udma_chan *uc);
++int udma_get_rflow(struct udma_chan *uc, int flow_id);
++void udma_put_rchan(struct udma_chan *uc);
++void udma_put_tchan(struct udma_chan *uc);
++void udma_put_rflow(struct udma_chan *uc);
++void udma_free_tx_resources(struct udma_chan *uc);
++void udma_free_rx_resources(struct udma_chan *uc);
++void udma_free_chan_resources(struct dma_chan *chan);
++void bcdma_put_bchan(struct udma_chan *uc);
++void bcdma_free_bchan_resources(struct udma_chan *uc);
++
++struct udma_bchan *__udma_reserve_bchan(struct udma_dev *ud, enum udma_tp_level tpl, int id);
++struct udma_tchan *__udma_reserve_tchan(struct udma_dev *ud, enum udma_tp_level tpl, int id);
++struct udma_rchan *__udma_reserve_rchan(struct udma_dev *ud, enum udma_tp_level tpl, int id);
++
+ /* Direct access to UDMA low lever resources for the glue layer */
+ int xudma_navss_psil_pair(struct udma_dev *ud, u32 src_thread, u32 dst_thread);
+ int xudma_navss_psil_unpair(struct udma_dev *ud, u32 src_thread,
 
 -- 
 2.56.1
