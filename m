@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E1ED606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 20:18:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F210606A680
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 20:18:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Nmuqyc7C;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UCqumr1h
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yB40QBIH;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BE7ewtYp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,73 +14,73 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xfC3hqZXQrXOmTvIgSSdr5dBbm4g8sUKvRUA4eMlofA=; b=Nmuqyc7CgorEhmotzMiNPsvdRt
-	oS9paQzsoYmnviEHjhd84srWOHKDrFuwvwryD4D21JMzNS0dnCaWD1Jeh1ogCeI52Y5tN665S1YAK
-	7CDXk1U4zvcMsvCWsUFrCiA7GG1zjMZ5I6Cr02d/za3eXmWsK6XbvdgWbFj86T+UGd6b140yKiHuS
-	urOS8vY7EmtoeBt7991FcYMaQ/jWZpvYBxseW5cSdRenJGBUO5XIpi1OUftUKEharAPh1wBR56zb9
-	ftTzXLa/Eziu9o6U/Vff2fSTdWOL9lUxAouiHAWynKEf3vUii7PwvcC6qL0p1IRnieAlle59oNnsT
-	o/QJbyiw==;
+	bh=ZUtr218F0glbhmEmEb116o/Y81Jv4PgxEXFz4ZTq/bA=; b=yB40QBIHDOqxRSSMvc8xfMxt5c
+	fnbQ5XTIogyQKMA5bwj5q7NeAGlyGZf9e19togrnszXqkn4RyLxELGkPeCX49oMMck/DAPcaKfZ5U
+	8aZkE+XhTaTyWVv4+P+MCJ4NfuasmLb+ububEOA2NTtFfaXlT9chonHF3yqvsEFjSxx2BUJB/1SCQ
+	h4ObxNL/VXJCro92u5wUaDDnOfDdFsjErT3HpXYchY77m/khwbIxshUrgrjjNNgVr+L86fwhWu9jw
+	LolT3GzVFinhH+lU1uo44WcJNy6t5CQaw29vPQufvbwbSQnRe/8wy7QH08IISFvnMk3wodyhj5EXk
+	EPFVQAlg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc74Y-00000001tha-2OpE;
-	Fri, 11 Dec 2026 20:18:30 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xc74T-00000001tYZ-3lhO;
+	Fri, 11 Dec 2026 20:18:25 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc74B-00000001tLe-2qAj
+	id 1xc745-00000001tEh-0PCX
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 20:18:07 +0000
+	Fri, 11 Dec 2026 20:18:01 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 68223467E0;
-	Fri, 11 Dec 2026 20:18:07 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7A2A7623D2;
+	Fri, 11 Dec 2026 20:18:00 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797020287;
-	b=KuLcQiRkZZs1IG4ye6CTEwAyoC9N7f2EmIh6J2CVQrrTArAyB/7BAkk1FTyqX8oxwyGY
-	 3dH7GEscy6uM5MxjZeoJqLQgyeXjLZ8SVTQAVc1XbAg2YrLy3MiDCCNeCry5CO5Lv459X
-	 dJgWDEz1BJxs9LWxvmiu+SFyOJWlGoCAf2scb3XR1E1b/vS67z3pGFzUg3ndeD49pEES6
-	 U8IXDRK6J23nn5UHxG83c0oRgKYUhP0DKgboQdd+UW54N/0rGXGjgQfHkpqoEKbmKrUPl
-	 n9wRKZCrDYtgVw4vlwIJHTthuSxRFeII6XiA8Mig04rAo1+TIEt65GK9tETo7D2i0Xg==
+	t=1797020280;
+	b=R5aeI91bHncWRbqfLcHpV0scQpGoHKX9WKHxxz6IGeNpVqr91PdSCEZ4fUHJCIRjE2/Z
+	 P8y6YVKdEc7D2FhQN+kbovur9OdibtPbM/Cm4TiL0DppERq7E9HwTJ3WeR4zlGS7ip8ia
+	 /mYxteLUsNwecK7jJ24IeScjQ7P6jdk1nHBm5Wwsc9yaZqAqzGrVD0PdBKhOG6onmJBCF
+	 jaq4EJGwyJ0r9+ifP0/TuWsHTRbK3XAbM08RAH/nnL+3id9Xne6pCzfNqQYxNs7AmpbVo
+	 fSHSl82Vj2NFbsv5K0OFSlKilYfynCayJMDC44dXr9B/l75VD51oMG2aV31JtSMLcJQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797020287;
+	c=relaxed/relaxed; t=1797020280;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xfC3hqZXQrXOmTvIgSSdr5dBbm4g8sUKvRUA4eMlofA=;
-	b=HkDNY7P0nL5j/V+agbxxI/wBSDiS88k6y/s4WgaNw5cxD2lCKAQH+Lw6mcedksl8nqRf
-	 U/eo0hGsmE8oLrXWsPZs4f4irnHeEEt91wHdazpoF/AgJzjeqX3eg9E7ybgmrmQKxYg8h
-	 2jHyl58nCMHaikT7LHXIKRQtNJtj0CUoRsIJLUNw0huvLPLzkCTA11Ci9GWBIitox5UeP
-	 xSMwX1umcyW+u+xroybRySaXne2jdz3HPHHg0Qs/v8mn2Vy6o2OGfhH7ahvHAFm6++mDd
-	 sTwAkAqMB4ycp1Yoqu1LqQsoXArcHqSOBKFtBrh6zRnGcMNDPubrCspWTdyhz+4WFqA==
+	bh=ZUtr218F0glbhmEmEb116o/Y81Jv4PgxEXFz4ZTq/bA=;
+	b=BoHpKYDEBeCvxOZVzA8GoD8KXo47uQuHt3aJSzbxXnH8/7MEHxBWF9AZXEI8uMDKXsjT
+	 9ttI2OpJWlrbOPlNM3addzYO9s486uA7TPH+nBYmVCS1s7ETMw0aX93TzRy9BDXp2aTsD
+	 2+6x/d1oLRfL3Asyzp8pbsSnGPLDr0UhFyOAGXr3UYWfcgTegbneB3/Bv0QaCv3i00wUp
+	 tsfIV3bWWj3Xq+tQ8XlGW0V2WkY+FJWd8/9DvGU6bLZzk2EDRxG0Ex4BZq92WSkSZDsWb
+	 DbxkDII5/2oMO6OFas+OK2l+vnrPoQQWR51UsYmQGestTKe5OMfn84YaAq/m50M1tLg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B76961F01D63;
-	Fri, 11 Dec 2026 20:17:53 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5D1E91F01809;
+	Fri, 11 Dec 2026 20:17:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797020287;
-	bh=xfC3hqZXQrXOmTvIgSSdr5dBbm4g8sUKvRUA4eMlofA=;
+	s=k20260515; t=1797020280;
+	bh=ZUtr218F0glbhmEmEb116o/Y81Jv4PgxEXFz4ZTq/bA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=UCqumr1h8iIoX2qsn7dE7+ShW6U31C9v9kTbWP/w7zWe+oUXxPCoJjqHd81dLxVAl
-	 RnAx7QtcslQlhUU8yfjf8Ns56C7nXoiLbluIhxBbYdAiU/Zwk/fdMvW4UnyTufn/md
-	 fzSnMZ3fMWXlEUEbZr+ac88cI/gdMyBSyOJuVA7hH6uyz77HvTaNd897N2sPSKrveb
-	 02bIKEFqxKmsKcsrHSip4S6zvDykbUVcZDXWQRLklRhcitZ2H9p3jpxKIlXVOwmx6D
-	 I1KxqUfha331y/hhVlc8j1L+mYASs71T3mZ0HYRQgol6Bq75OuwuDw4j2Xiez52FKr
-	 BlT4tVKt2O1uA==
+	b=BE7ewtYphhCakfFNm0Ufe1AB5L32QmYtSnoHsmOjh2RRGuqo4LWoFwp4NRNq1yGC9
+	 DKtO4rI0dMj0NIPDuOLJV8ux0PfqhHgZkJwwWmhNEuvJxvTqjS6nk7Th9uQ5WVbmDd
+	 VBk058N15k09u6xqNENYwNuP7EbySxYlqwTq1yQ8xerCjna9iPdRcJdDMYsX8P5z87
+	 zIDL8F+gUNPVXnxWVVf1usNzqQ94jpFVkL5DZB8NM0V4U+7m3uA/JoSgCrGUYivoef
+	 bnocqm6bRZi6q3Xpnwh8dWyerNpUJk4QGCQdZgI7gL59ZqtNhP5bFT1KE4ZQZ2OUIp
+	 FNfMzdxj8Gy3g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 67F8952A37;
-	Fri, 11 Dec 2026 20:17:50 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3739152A1F;
+	Fri, 11 Dec 2026 20:17:49 +0000 (UTC)
 From: Sai Sree Kartheek Adivi via B4 Relay <devnull+s-adivi.ti.com@kernel.org>
-Date: Sat, 12 Dec 2026 01:47:52 +0530
-Subject: [PATCH v14 19/20] dmaengine: ti: k3-udma-v2: Update glue layer to
- support PKTDMA V2
+Date: Sat, 12 Dec 2026 01:47:46 +0530
+Subject: [PATCH v14 13/20] drivers: soc: ti: k3-ringacc: handle absence of
+ tisci
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-dma-upstream-v13-v14-19-016c68ce1fba@ti.com>
+Message-Id: <20261212-dma-upstream-v13-v14-13-016c68ce1fba@ti.com>
 References: <20261212-dma-upstream-v13-v14-0-016c68ce1fba@ti.com>
 In-Reply-To: <20261212-dma-upstream-v13-v14-0-016c68ce1fba@ti.com>
 To: Vignesh Raghavendra <vigneshr@ti.com>, Vinod Koul <vkoul@kernel.org>, 
@@ -93,11 +93,11 @@ Cc: dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
  Sebin Francis <sebin.francis@ti.com>, 
  Sai Sree Kartheek Adivi <s-adivi@ti.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797020263; l=13887;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797020263; l=11985;
  i=s-adivi@ti.com; s=20261124; h=from:subject:message-id;
- bh=mXcxDQGHl4xuJmp3eM/MNpOOyN6EWZzqmXOfr6G7bRM=;
- b=PIPunJQmC5B1Fkwlbz4cRfgghy2IPj0qznagjFByuejukyVx1O+/zehTHrog9uNxDgmzo/RNN
- e8TQEHi988gD6lXElgKRxbcak1ZFg/DXe5RQcvFmYsluOW352UZwSpd
+ bh=zBiyGcB6R3TU8P8iwj0XlMvQ5FxhQ+RtyXkOBZia1QQ=;
+ b=DwOIgGpLRua6jIk6vOoCDO/ZL1af/CyKWyHFSadkuR+0jBqPbhx4AElSHIu6Te8pXG0zlPdmk
+ gSTfu0m9c3OAuBCnCkmBZsPEEbDohrcOQRfQNGJrBjmLqwwJLsKGehz
 X-Developer-Key: i=s-adivi@ti.com; a=ed25519;
  pk=EtOwVxmXDuYMgw3DqFtPDBpf8ZvbO89w1fJm4w5yPI8=
 X-Endpoint-Received: by B4 Relay for s-adivi@ti.com/20261124 with
@@ -125,397 +125,372 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Sai Sree Kartheek Adivi <s-adivi@ti.com>
 
-Update glue layer to support PKTDMA V2 for non DMAengine users.
-
-The updates include
-- Handling absence of TISCI
-- Direct IRQs
-- Autopair: Lack of PSIL pair.
+Handle absence of tisci with direct register writes. This will support
+platforms that do not have tisci firmware like AM62L.
 
 Reviewed-by: Vignesh Raghavendra <vigneshr@ti.com>
 Signed-off-by: Sai Sree Kartheek Adivi <s-adivi@ti.com>
 ---
- drivers/dma/ti/Kconfig           |   2 +-
- drivers/dma/ti/k3-udma-glue.c    | 198 ++++++++++++++++++++++++++++++---------
- drivers/dma/ti/k3-udma-private.c |   5 +
- drivers/dma/ti/k3-udma.h         |  13 +++
- 4 files changed, 173 insertions(+), 45 deletions(-)
+ drivers/soc/ti/k3-ringacc.c       | 211 ++++++++++++++++++++++++++++++++++----
+ include/linux/soc/ti/k3-ringacc.h |  20 ++++
+ 2 files changed, 212 insertions(+), 19 deletions(-)
 
-diff --git a/drivers/dma/ti/Kconfig b/drivers/dma/ti/Kconfig
-index 770c2870dd7ab..00b219ec01a03 100644
---- a/drivers/dma/ti/Kconfig
-+++ b/drivers/dma/ti/Kconfig
-@@ -69,7 +69,7 @@ config TI_K3_UDMA_COMMON
- config TI_K3_UDMA_GLUE_LAYER
- 	tristate "Texas Instruments UDMA Glue layer for non DMAengine users"
- 	depends on ARCH_K3 || COMPILE_TEST
--	depends on TI_K3_UDMA
-+	depends on TI_K3_UDMA || TI_K3_UDMA_V2
- 	help
- 	  Say y here to support the K3 NAVSS DMA glue interface
- 	  If unsure, say N.
-diff --git a/drivers/dma/ti/k3-udma-glue.c b/drivers/dma/ti/k3-udma-glue.c
-index d25f8f46a4301..681e084f8893e 100644
---- a/drivers/dma/ti/k3-udma-glue.c
-+++ b/drivers/dma/ti/k3-udma-glue.c
-@@ -12,6 +12,7 @@
+diff --git a/drivers/soc/ti/k3-ringacc.c b/drivers/soc/ti/k3-ringacc.c
+index 8c5f685e10f68..f3e90710b8c8c 100644
+--- a/drivers/soc/ti/k3-ringacc.c
++++ b/drivers/soc/ti/k3-ringacc.c
+@@ -7,6 +7,7 @@
+ 
  #include <linux/dma-mapping.h>
  #include <linux/io.h>
- #include <linux/init.h>
 +#include <linux/iopoll.h>
+ #include <linux/module.h>
  #include <linux/of.h>
  #include <linux/platform_device.h>
- #include <linux/soc/ti/k3-ringacc.h>
-@@ -267,6 +268,23 @@ static int k3_udma_glue_cfg_tx_chn(struct k3_udma_glue_tx_channel *tx_chn)
- 	const struct udma_tisci_rm *tisci_rm = tx_chn->common.tisci_rm;
- 	struct ti_sci_msg_rm_udmap_tx_ch_cfg req;
+@@ -46,6 +47,53 @@ struct k3_ring_rt_regs {
+ 	u32	hwindx;
+ };
  
-+	if (!tisci_rm->tisci) {
-+		u32 val = 0;
++#define K3_RINGACC_RT_CFG_REGS_OFS	0x40
++#define K3_DMARING_CFG_ADDR_HI_MASK	GENMASK(3, 0)
++#define K3_DMARING_CFG_ASEL_SHIFT	16
++#define K3_DMARING_CFG_SIZE_MASK	GENMASK(15, 0)
 +
-+		if (tx_chn->tx_pause_on_err)
-+			val |= UDMA_CHAN_CFG_PAUSE_ON_ERR;
-+		if (tx_chn->tx_filt_einfo)
-+			val |= UDMA_CHAN_CFG_FILT_EINFO;
-+		if (tx_chn->tx_filt_pswords)
-+			val |= UDMA_CHAN_CFG_FILT_PSWORDS;
-+		if (tx_chn->tx_supr_tdpkt)
-+			val |= UDMA_CHAN_CFG_TX_SUPR_TDPKT;
++/**
++ * struct k3_ring_cfg_regs - The RA Configuration Registers region
++ *
++ * @ba_lo: Ring Base Address Low Register
++ * @ba_hi: Ring Base Address High Register
++ * @size: Ring Size Register
++ */
++struct k3_ring_cfg_regs {
++	u32	ba_lo;
++	u32	ba_hi;
++	u32	size;
++};
 +
-+		xudma_tchanrt_write(tx_chn->udma_tchanx, UDMA_CHAN_RT_CFG_REG, val);
++#define K3_RINGACC_RT_INT_REGS_OFS		0x140
++#define K3_RINGACC_RT_INT_ENABLE_SET_COMPLETE	BIT(0)
++#define K3_RINGACC_RT_INT_ENABLE_SET_TR			BIT(2)
 +
-+		return 0;
-+	}
++/**
++ * struct k3_ring_intr_regs - Ring interrupt registers
++ *
++ * @enable_set: Ring Interrupt Enable Register
++ * @resv_1: Reserved
++ * @clr: Ring Interrupt Clear Register
++ * @resv_2: Reserved
++ * @status_set: Ring Interrupt Status Set Register
++ * @resv_3: Reserved
++ * @status: Ring Interrupt Status Register
++ * @resv_4: Reserved
++ * @status_masked: Ring Interrupt Status Masked Register
++ */
++struct k3_ring_intr_regs {
++	u32	enable_set;
++	u32	resv_1;
++	u32	clr;
++	u32	resv_2;
++	u32	status_set;
++	u32	resv_3;
++	u32	status;
++	u32	resv_4;
++	u32	status_masked;
++};
 +
- 	memset(&req, 0, sizeof(req));
- 
- 	req.valid_params = TI_SCI_MSG_VALUE_RM_UDMAP_CH_PAUSE_ON_ERR_VALID |
-@@ -528,22 +546,40 @@ int k3_udma_glue_enable_tx_chn(struct k3_udma_glue_tx_channel *tx_chn)
- {
+ #define K3_RINGACC_RT_REGS_STEP			0x1000
+ #define K3_DMARING_RT_REGS_STEP			0x2000
+ #define K3_DMARING_RT_REGS_REVERSE_OFS		0x1000
+@@ -139,6 +187,8 @@ struct k3_ring_state {
+  * struct k3_ring - RA Ring descriptor
+  *
+  * @rt: Ring control/status registers
++ * @cfg: Ring config registers
++ * @intr: Ring interrupt registers
+  * @fifos: Ring queues registers
+  * @proxy: Ring Proxy Datapath registers
+  * @ring_mem_dma: Ring buffer dma address
+@@ -158,6 +208,8 @@ struct k3_ring_state {
+  */
+ struct k3_ring {
+ 	struct k3_ring_rt_regs __iomem *rt;
++	struct k3_ring_cfg_regs __iomem *cfg;
++	struct k3_ring_intr_regs __iomem *intr;
+ 	struct k3_ring_fifo_regs __iomem *fifos;
+ 	struct k3_ringacc_proxy_target_regs  __iomem *proxy;
+ 	dma_addr_t	ring_mem_dma;
+@@ -467,15 +519,49 @@ static void k3_ringacc_ring_reset_sci(struct k3_ring *ring)
+ 	struct k3_ringacc *ringacc = ring->parent;
  	int ret;
  
--	ret = xudma_navss_psil_pair(tx_chn->common.udmax,
--				    tx_chn->common.src_thread,
--				    tx_chn->common.dst_thread);
--	if (ret) {
--		dev_err(tx_chn->common.dev, "PSI-L request err %d\n", ret);
--		return ret;
-+	if (tx_chn->common.udmax->match_data->version == K3_UDMA_V1) {
-+		ret = xudma_navss_psil_pair(tx_chn->common.udmax,
-+					    tx_chn->common.src_thread,
-+					    tx_chn->common.dst_thread);
+-	ring_cfg.nav_id = ringacc->tisci_dev_id;
+-	ring_cfg.index = ring->ring_id;
+-	ring_cfg.valid_params = TI_SCI_MSG_VALUE_RM_RING_COUNT_VALID;
+-	ring_cfg.count = ring->size;
++	/*
++	 * The register-poll path below uses the atomic poll variant because
++	 * this function can be called from atomic context (e.g. K3 UDMA V2's
++	 * autopair-timeout cleanup, which runs under uc->vc.lock, including
++	 * from hardirq context). This is only safe because K3 UDMA V2 never
++	 * sets ringacc->tisci, so this function always takes this branch for
++	 * V2 callers. If V2 ever gains TI SCI firmware-managed ring support,
++	 * the branch below will need an atomic-safe path as well, since a
++	 * TI SCI mailbox RPC cannot be made non-sleeping.
++	 */
++	if (!ringacc->tisci) {
++		u32 reg;
+ 
+-	ret = ringacc->tisci_ring_ops->set_cfg(ringacc->tisci, &ring_cfg);
+-	if (ret)
+-		dev_err(ringacc->dev, "TISCI reset ring fail (%d) ring_idx %d\n",
+-			ret, ring->ring_id);
++		if (!ring->cfg)
++			return;
++
++		reg = readl(&ring->cfg->size);
++		reg &= ~K3_DMARING_CFG_SIZE_MASK;
++		writel(reg, &ring->cfg->size);
++
++		ret = readl_poll_timeout_atomic(&ring->cfg->size, reg,
++						 !(reg & K3_DMARING_CFG_SIZE_MASK),
++						 1, 100);
 +		if (ret) {
-+			dev_err(tx_chn->common.dev, "PSI-L request err %d\n", ret);
-+			return ret;
++			dev_err(ringacc->dev, "ring %d size clear timeout\n",
++				ring->ring_id);
++			return;
 +		}
 +
-+		tx_chn->psil_paired = true;
-+
-+		xudma_tchanrt_write(tx_chn->udma_tchanx, UDMA_CHAN_RT_PEER_RT_EN_REG,
-+				    UDMA_PEER_RT_EN_ENABLE);
-+
-+		xudma_tchanrt_write(tx_chn->udma_tchanx, UDMA_CHAN_RT_CTL_REG,
-+				    UDMA_CHAN_RT_CTL_EN);
++		reg = readl(&ring->cfg->size);
++		reg |= ring->size;
++		writel(reg, &ring->cfg->size);
 +	} else {
-+		u32 val;
++		ring_cfg.nav_id = ringacc->tisci_dev_id;
++		ring_cfg.index = ring->ring_id;
++		ring_cfg.valid_params = TI_SCI_MSG_VALUE_RM_RING_COUNT_VALID;
++		ring_cfg.count = ring->size;
 +
-+		xudma_tchanrt_write(tx_chn->udma_tchanx, UDMA_CHAN_RT_CTL_REG,
-+				    UDMA_CHAN_RT_CTL_AUTOPAIR | UDMA_CHAN_RT_CTL_EN);
-+
-+		ret = read_poll_timeout(xudma_tchanrt_read, val,
-+					val & (UDMA_CHAN_RT_CTL_PAIR_COMPLETE |
-+					       UDMA_CHAN_RT_CTL_PAIR_TIMEOUT),
-+					100, 500, false,
-+					tx_chn->udma_tchanx, UDMA_CHAN_RT_CTL_REG);
-+		if (ret || (val & UDMA_CHAN_RT_CTL_PAIR_TIMEOUT)) {
-+			dev_err(tx_chn->common.dev, "TX channel autopair timeout\n");
-+			xudma_tchanrt_write(tx_chn->udma_tchanx, UDMA_CHAN_RT_CTL_REG, 0);
-+			return -ETIMEDOUT;
-+		}
- 	}
- 
--	tx_chn->psil_paired = true;
--
--	xudma_tchanrt_write(tx_chn->udma_tchanx, UDMA_CHAN_RT_PEER_RT_EN_REG,
--			    UDMA_PEER_RT_EN_ENABLE);
--
--	xudma_tchanrt_write(tx_chn->udma_tchanx, UDMA_CHAN_RT_CTL_REG,
--			    UDMA_CHAN_RT_CTL_EN);
--
- 	k3_udma_glue_dump_tx_rt_chn(tx_chn, "txchn en");
- 	return 0;
++		ret = ringacc->tisci_ring_ops->set_cfg(ringacc->tisci, &ring_cfg);
++		if (ret)
++			dev_err(ringacc->dev, "TISCI reset ring fail (%d) ring_idx %d\n",
++				ret, ring->ring_id);
++	}
  }
-@@ -576,8 +612,16 @@ void k3_udma_glue_tdown_tx_chn(struct k3_udma_glue_tx_channel *tx_chn,
  
- 	k3_udma_glue_dump_tx_rt_chn(tx_chn, "txchn tdown1");
+ void k3_ringacc_ring_reset(struct k3_ring *ring)
+@@ -501,6 +587,9 @@ static void k3_ringacc_ring_reconfig_qmode_sci(struct k3_ring *ring,
+ 	ring_cfg.valid_params = TI_SCI_MSG_VALUE_RM_RING_MODE_VALID;
+ 	ring_cfg.mode = mode;
  
--	xudma_tchanrt_write(tx_chn->udma_tchanx, UDMA_CHAN_RT_CTL_REG,
--			    UDMA_CHAN_RT_CTL_EN | UDMA_CHAN_RT_CTL_TDOWN);
-+	if (tx_chn->common.udmax->match_data->version == K3_UDMA_V1) {
-+		xudma_tchanrt_write(tx_chn->udma_tchanx, UDMA_CHAN_RT_CTL_REG,
-+				    UDMA_CHAN_RT_CTL_EN | UDMA_CHAN_RT_CTL_TDOWN);
-+	} else {
-+		xudma_tchanrt_write(tx_chn->udma_tchanx, UDMA_CHAN_RT_PEER_REG(8),
-+				    UDMA_CHAN_RT_PEER_REG8_FLUSH);
-+		val = xudma_tchanrt_read(tx_chn->udma_tchanx, UDMA_CHAN_RT_CTL_REG);
-+		xudma_tchanrt_write(tx_chn->udma_tchanx, UDMA_CHAN_RT_CTL_REG,
-+				    val | UDMA_CHAN_RT_CTL_TDOWN);
-+	}
- 
- 	val = xudma_tchanrt_read(tx_chn->udma_tchanx, UDMA_CHAN_RT_CTL_REG);
- 
-@@ -592,10 +636,12 @@ void k3_udma_glue_tdown_tx_chn(struct k3_udma_glue_tx_channel *tx_chn,
- 		i++;
- 	}
- 
--	val = xudma_tchanrt_read(tx_chn->udma_tchanx,
--				 UDMA_CHAN_RT_PEER_RT_EN_REG);
--	if (sync && (val & UDMA_PEER_RT_EN_ENABLE))
--		dev_err(tx_chn->common.dev, "TX tdown peer not stopped\n");
-+	if (tx_chn->common.udmax->match_data->version == K3_UDMA_V1) {
-+		val = xudma_tchanrt_read(tx_chn->udma_tchanx,
-+					 UDMA_CHAN_RT_PEER_RT_EN_REG);
-+		if (sync && (val & UDMA_PEER_RT_EN_ENABLE))
-+			dev_err(tx_chn->common.dev, "TX tdown peer not stopped\n");
-+	}
- 	k3_udma_glue_dump_tx_rt_chn(tx_chn, "txchn tdown2");
- }
- EXPORT_SYMBOL_GPL(k3_udma_glue_tdown_tx_chn);
-@@ -708,7 +754,6 @@ static int k3_udma_glue_cfg_rx_chn(struct k3_udma_glue_rx_channel *rx_chn)
- 			   TI_SCI_MSG_VALUE_RM_UDMAP_CH_CHAN_TYPE_VALID |
- 			   TI_SCI_MSG_VALUE_RM_UDMAP_CH_ATYPE_VALID;
- 
--	req.nav_id = tisci_rm->tisci_dev_id;
- 	req.index = rx_chn->udma_rchan_id;
- 	req.rx_fetch_size = rx_chn->common.hdesc_size >> 2;
- 	/*
-@@ -728,11 +773,24 @@ static int k3_udma_glue_cfg_rx_chn(struct k3_udma_glue_rx_channel *rx_chn)
- 	req.rx_chan_type = TI_SCI_RM_UDMAP_CHAN_TYPE_PKT_PBRR;
- 	req.rx_atype = rx_chn->common.atype_asel;
- 
-+	if (!tisci_rm->tisci) {
-+		u32 val = 0;
++	if (!ringacc->tisci)
++		return;
 +
-+		if (!rx_chn->common.epib)
-+			val |= UDMA_CHAN_CFG_FILT_EINFO;
-+		if (!rx_chn->common.psdata_size)
-+			val |= UDMA_CHAN_CFG_FILT_PSWORDS;
-+
-+		xudma_rchanrt_write(rx_chn->udma_rchanx, UDMA_CHAN_RT_CFG_REG, val);
-+
-+		return 0;
-+	}
-+
-+	req.nav_id = tisci_rm->tisci_dev_id;
- 	ret = tisci_rm->tisci_udmap_ops->rx_ch_cfg(tisci_rm->tisci, &req);
+ 	ret = ringacc->tisci_ring_ops->set_cfg(ringacc->tisci, &ring_cfg);
  	if (ret)
- 		dev_err(rx_chn->common.dev, "rchan%d cfg failed %d\n",
--			rx_chn->udma_rchan_id, ret);
--
-+				rx_chn->udma_rchan_id, ret);
- 	return ret;
- }
+ 		dev_err(ringacc->dev, "TISCI reconf qmode fail (%d) ring_idx %d\n",
+@@ -576,10 +665,42 @@ static void k3_ringacc_ring_free_sci(struct k3_ring *ring)
+ 	ring_cfg.index = ring->ring_id;
+ 	ring_cfg.valid_params = TI_SCI_MSG_VALUE_RM_ALL_NO_ORDER;
  
-@@ -781,8 +839,11 @@ static int k3_udma_glue_cfg_rx_flow(struct k3_udma_glue_rx_channel *rx_chn,
- 	}
- 
- 	if (xudma_is_pktdma(rx_chn->common.udmax)) {
--		rx_ringfdq_id = flow->udma_rflow_id +
-+		if (tisci_rm->tisci)
-+			rx_ringfdq_id = flow->udma_rflow_id +
- 				xudma_get_rflow_ring_offset(rx_chn->common.udmax);
-+		else
-+			rx_ringfdq_id = flow->udma_rflow_id;
- 		rx_ring_id = 0;
- 	} else {
- 		rx_ring_id = flow_cfg->ring_rxq_id;
-@@ -829,6 +890,21 @@ static int k3_udma_glue_cfg_rx_flow(struct k3_udma_glue_rx_channel *rx_chn,
- 		rx_ringfdq_id = k3_ringacc_get_ring_id(flow->ringrxfdq);
- 	}
- 
-+	if (!tisci_rm->tisci) {
-+		u32 val = 0;
+-	ret = ringacc->tisci_ring_ops->set_cfg(ringacc->tisci, &ring_cfg);
+-	if (ret)
+-		dev_err(ringacc->dev, "TISCI ring free fail (%d) ring_idx %d\n",
+-			ret, ring->ring_id);
++	if (!ringacc->tisci) {
++		u32 reg;
 +
-+		if (rx_chn->common.epib)
-+			val |= UDMA_FLOWRT_RFA_RX_EINFO_PRESENT;
-+		if (rx_chn->common.psdata_size)
-+			val |= UDMA_FLOWRT_RFA_RX_PSINFO_PRESENT;
-+		if (flow_cfg->rx_error_handling)
-+			val |= UDMA_FLOWRT_RFA_RX_ERROR_HANDLING;
++		writel(K3_RINGACC_RT_INT_ENABLE_SET_COMPLETE | K3_RINGACC_RT_INT_ENABLE_SET_TR,
++		       &ring->intr->clr);
 +
-+		xudma_rflowrt_write(flow->udma_rflow, UDMA_RX_FLOWRT_RFA, val);
-+		rx_chn->flows_ready++;
-+		return 0;
-+	}
++		reg = readl(&ring->cfg->size);
++		reg &= ~K3_DMARING_CFG_SIZE_MASK;
++		writel(reg, &ring->cfg->size);
 +
- 	memset(&req, 0, sizeof(req));
- 
- 	req.valid_params =
-@@ -1334,6 +1410,9 @@ int k3_udma_glue_rx_flow_enable(struct k3_udma_glue_rx_channel *rx_chn,
- 	if (!rx_chn->remote)
- 		return -EINVAL;
- 
-+	if (!tisci_rm->tisci)
-+		return 0;
-+
- 	rx_ring_id = k3_ringacc_get_ring_id(flow->ringrx);
- 	rx_ringfdq_id = k3_ringacc_get_ring_id(flow->ringrxfdq);
- 
-@@ -1375,6 +1454,9 @@ int k3_udma_glue_rx_flow_disable(struct k3_udma_glue_rx_channel *rx_chn,
- 	if (!rx_chn->remote)
- 		return -EINVAL;
- 
-+	if (!tisci_rm->tisci)
-+		return 0;
-+
- 	memset(&req, 0, sizeof(req));
- 	req.valid_params =
- 			TI_SCI_MSG_VALUE_RM_UDMAP_FLOW_DEST_QNUM_VALID |
-@@ -1410,22 +1492,40 @@ int k3_udma_glue_enable_rx_chn(struct k3_udma_glue_rx_channel *rx_chn)
- 	if (rx_chn->flows_ready < rx_chn->flow_num)
- 		return -EINVAL;
- 
--	ret = xudma_navss_psil_pair(rx_chn->common.udmax,
--				    rx_chn->common.src_thread,
--				    rx_chn->common.dst_thread);
--	if (ret) {
--		dev_err(rx_chn->common.dev, "PSI-L request err %d\n", ret);
--		return ret;
-+	if (rx_chn->common.udmax->match_data->version == K3_UDMA_V1) {
-+		ret = xudma_navss_psil_pair(rx_chn->common.udmax,
-+					    rx_chn->common.src_thread,
-+					    rx_chn->common.dst_thread);
++		ret = readl_poll_timeout(&ring->cfg->size, reg,
++					  !(reg & K3_DMARING_CFG_SIZE_MASK),
++					  1, 100);
 +		if (ret) {
-+			dev_err(rx_chn->common.dev, "PSI-L request err %d\n", ret);
-+			return ret;
++			dev_err(ringacc->dev, "ring %d size clear timeout\n",
++				ring->ring_id);
++			writel(0, &ring->cfg->ba_lo);
++			writel(0, &ring->cfg->ba_hi);
++			return;
 +		}
 +
-+		rx_chn->psil_paired = true;
++		reg = readl(&ring->cfg->size);
++		reg |= ring_cfg.count & K3_DMARING_CFG_SIZE_MASK;
 +
-+		xudma_rchanrt_write(rx_chn->udma_rchanx, UDMA_CHAN_RT_CTL_REG,
-+				    UDMA_CHAN_RT_CTL_EN);
++		writel(reg, &ring->cfg->size);
 +
-+		xudma_rchanrt_write(rx_chn->udma_rchanx, UDMA_CHAN_RT_PEER_RT_EN_REG,
-+				    UDMA_PEER_RT_EN_ENABLE);
++		writel(ring_cfg.addr_lo, &ring->cfg->ba_lo);
++		writel((ring_cfg.addr_hi & K3_DMARING_CFG_ADDR_HI_MASK) +
++				(ring_cfg.asel << K3_DMARING_CFG_ASEL_SHIFT),
++				&ring->cfg->ba_hi);
 +	} else {
-+		u32 val;
-+
-+		xudma_rchanrt_write(rx_chn->udma_rchanx, UDMA_CHAN_RT_CTL_REG,
-+				    UDMA_CHAN_RT_CTL_AUTOPAIR | UDMA_CHAN_RT_CTL_EN);
-+
-+		ret = read_poll_timeout(xudma_rchanrt_read, val,
-+					val & (UDMA_CHAN_RT_CTL_PAIR_COMPLETE |
-+					       UDMA_CHAN_RT_CTL_PAIR_TIMEOUT),
-+					100, 500, false,
-+					rx_chn->udma_rchanx, UDMA_CHAN_RT_CTL_REG);
-+		if (ret || (val & UDMA_CHAN_RT_CTL_PAIR_TIMEOUT)) {
-+			dev_err(rx_chn->common.dev, "RX channel autopair timeout\n");
-+			xudma_rchanrt_write(rx_chn->udma_rchanx, UDMA_CHAN_RT_CTL_REG, 0);
-+			return -ETIMEDOUT;
-+		}
- 	}
- 
--	rx_chn->psil_paired = true;
--
--	xudma_rchanrt_write(rx_chn->udma_rchanx, UDMA_CHAN_RT_CTL_REG,
--			    UDMA_CHAN_RT_CTL_EN);
--
--	xudma_rchanrt_write(rx_chn->udma_rchanx, UDMA_CHAN_RT_PEER_RT_EN_REG,
--			    UDMA_PEER_RT_EN_ENABLE);
--
- 	k3_udma_glue_dump_rx_rt_chn(rx_chn, "rxrt en");
- 	return 0;
- }
-@@ -1461,8 +1561,16 @@ void k3_udma_glue_tdown_rx_chn(struct k3_udma_glue_rx_channel *rx_chn,
- 
- 	k3_udma_glue_dump_rx_rt_chn(rx_chn, "rxrt tdown1");
- 
--	xudma_rchanrt_write(rx_chn->udma_rchanx, UDMA_CHAN_RT_PEER_RT_EN_REG,
--			    UDMA_PEER_RT_EN_ENABLE | UDMA_PEER_RT_EN_TEARDOWN);
-+	if (rx_chn->common.udmax->match_data->version == K3_UDMA_V1) {
-+		xudma_rchanrt_write(rx_chn->udma_rchanx, UDMA_CHAN_RT_PEER_RT_EN_REG,
-+				    UDMA_PEER_RT_EN_ENABLE | UDMA_PEER_RT_EN_TEARDOWN);
-+	} else {
-+		xudma_rchanrt_write(rx_chn->udma_rchanx, UDMA_CHAN_RT_PEER_REG(8),
-+				    UDMA_CHAN_RT_PEER_REG8_FLUSH);
-+		val = xudma_rchanrt_read(rx_chn->udma_rchanx, UDMA_CHAN_RT_CTL_REG);
-+		xudma_rchanrt_write(rx_chn->udma_rchanx, UDMA_CHAN_RT_CTL_REG,
-+				    val | UDMA_CHAN_RT_CTL_TDOWN);
++		ret = ringacc->tisci_ring_ops->set_cfg(ringacc->tisci, &ring_cfg);
++		if (ret)
++			dev_err(ringacc->dev, "TISCI ring free fail (%d) ring_idx %d\n",
++				ret, ring->ring_id);
 +	}
- 
- 	val = xudma_rchanrt_read(rx_chn->udma_rchanx, UDMA_CHAN_RT_CTL_REG);
- 
-@@ -1477,10 +1585,12 @@ void k3_udma_glue_tdown_rx_chn(struct k3_udma_glue_rx_channel *rx_chn,
- 		i++;
- 	}
- 
--	val = xudma_rchanrt_read(rx_chn->udma_rchanx,
--				 UDMA_CHAN_RT_PEER_RT_EN_REG);
--	if (sync && (val & UDMA_PEER_RT_EN_ENABLE))
--		dev_err(rx_chn->common.dev, "TX tdown peer not stopped\n");
-+	if (rx_chn->common.udmax->match_data->version == K3_UDMA_V1) {
-+		val = xudma_rchanrt_read(rx_chn->udma_rchanx,
-+					 UDMA_CHAN_RT_PEER_RT_EN_REG);
-+		if (sync && (val & UDMA_PEER_RT_EN_ENABLE))
-+			dev_err(rx_chn->common.dev, "TX tdown peer not stopped\n");
-+	}
- 	k3_udma_glue_dump_rx_rt_chn(rx_chn, "rxrt tdown2");
  }
- EXPORT_SYMBOL_GPL(k3_udma_glue_tdown_rx_chn);
-diff --git a/drivers/dma/ti/k3-udma-private.c b/drivers/dma/ti/k3-udma-private.c
-index dcc70888c6bf3..bbca0e8bf7299 100644
---- a/drivers/dma/ti/k3-udma-private.c
-+++ b/drivers/dma/ti/k3-udma-private.c
-@@ -3,6 +3,10 @@
-  *  Copyright (C) 2019 Texas Instruments Incorporated - http://www.ti.com
-  *  Author: Peter Ujfalusi <peter.ujfalusi@ti.com>
-  */
-+#include <linux/irq.h>
-+#include <linux/irqchip.h>
-+#include <linux/irqdomain.h>
-+#include <linux/interrupt.h>
- #include <linux/of.h>
- #include <linux/of_platform.h>
  
-@@ -184,6 +188,7 @@ void xudma_##res##rt_write(struct udma_##res *p, int reg, u32 val)	\
- EXPORT_SYMBOL(xudma_##res##rt_write)
- XUDMA_RT_IO_FUNCTIONS(tchan);
- XUDMA_RT_IO_FUNCTIONS(rchan);
-+XUDMA_RT_IO_FUNCTIONS(rflow);
+ int k3_ringacc_ring_free(struct k3_ring *ring)
+@@ -670,15 +791,36 @@ int k3_ringacc_get_ring_irq_num(struct k3_ring *ring)
+ }
+ EXPORT_SYMBOL_GPL(k3_ringacc_get_ring_irq_num);
  
- int xudma_is_pktdma(struct udma_dev *ud)
++u32 k3_ringacc_ring_get_irq_status(struct k3_ring *ring)
++{
++	struct k3_ringacc *ringacc = ring->parent;
++	struct k3_ring *fwd_ring = &ringacc->rings[ring->ring_id];
++
++	if (!fwd_ring->intr)
++		return 0;
++
++	return readl(&fwd_ring->intr->status);
++}
++EXPORT_SYMBOL_GPL(k3_ringacc_ring_get_irq_status);
++
++void k3_ringacc_ring_clear_irq(struct k3_ring *ring, u32 status)
++{
++	struct k3_ringacc *ringacc = ring->parent;
++	struct k3_ring *fwd_ring = &ringacc->rings[ring->ring_id];
++
++	if (!fwd_ring->intr)
++		return;
++
++	writel(status, &fwd_ring->intr->status);
++}
++EXPORT_SYMBOL_GPL(k3_ringacc_ring_clear_irq);
++
+ static int k3_ringacc_ring_cfg_sci(struct k3_ring *ring)
  {
-diff --git a/drivers/dma/ti/k3-udma.h b/drivers/dma/ti/k3-udma.h
-index 337f4a099ffc7..d0045a2505884 100644
---- a/drivers/dma/ti/k3-udma.h
-+++ b/drivers/dma/ti/k3-udma.h
-@@ -86,6 +86,17 @@
- #define UDMA_CHAN_RT_CTL_PAIR_COMPLETE BIT(16)
- #define UDMA_CHAN_RT_CTL_ERROR		BIT(0)
+ 	struct ti_sci_msg_rm_ring_cfg ring_cfg = { 0 };
+ 	struct k3_ringacc *ringacc = ring->parent;
+ 	int ret;
  
-+/* UDMA_CHAN_CFG_REG */
-+#define UDMA_CHAN_CFG_PAUSE_ON_ERR	BIT(31)
-+#define UDMA_CHAN_CFG_FILT_EINFO	BIT(30)
-+#define UDMA_CHAN_CFG_FILT_PSWORDS	BIT(29)
-+#define UDMA_CHAN_CFG_TX_SUPR_TDPKT	BIT(8)
+-	if (!ringacc->tisci)
+-		return -EINVAL;
+-
+ 	ring_cfg.nav_id = ringacc->tisci_dev_id;
+ 	ring_cfg.index = ring->ring_id;
+ 	ring_cfg.valid_params = TI_SCI_MSG_VALUE_RM_ALL_NO_ORDER;
+@@ -689,6 +831,24 @@ static int k3_ringacc_ring_cfg_sci(struct k3_ring *ring)
+ 	ring_cfg.size = ring->elm_size;
+ 	ring_cfg.asel = ring->asel;
+ 
++	if (!ringacc->tisci) {
++		u32 reg;
 +
-+/* UDMA_RX_FLOWRT_RFA */
-+#define UDMA_FLOWRT_RFA_RX_EINFO_PRESENT	BIT(30)
-+#define UDMA_FLOWRT_RFA_RX_PSINFO_PRESENT	BIT(29)
-+#define UDMA_FLOWRT_RFA_RX_ERROR_HANDLING	BIT(28)
++		writel(ring_cfg.addr_lo, &ring->cfg->ba_lo);
++		writel((ring_cfg.addr_hi & K3_DMARING_CFG_ADDR_HI_MASK) +
++				(ring_cfg.asel << K3_DMARING_CFG_ASEL_SHIFT),
++				&ring->cfg->ba_hi);
 +
- /* UDMA_CHAN_RT_PDMA_STATE_REG */
- #define UDMA_CHAN_RT_PDMA_STATE_IN_EVT		BIT(31)
- #define UDMA_CHAN_RT_PDMA_STATE_TDOWN		BIT(30)
-@@ -711,6 +722,8 @@ u32 xudma_rchanrt_read(struct udma_rchan *rchan, int reg);
- void xudma_rchanrt_write(struct udma_rchan *rchan, int reg, u32 val);
- bool xudma_rflow_is_gp(struct udma_dev *ud, int id);
- int xudma_get_rflow_ring_offset(struct udma_dev *ud);
-+u32 xudma_rflowrt_read(struct udma_rflow *rflow, int reg);
-+void xudma_rflowrt_write(struct udma_rflow *rflow, int reg, u32 val);
++		reg = readl(&ring->cfg->size);
++		reg &= ~K3_DMARING_CFG_SIZE_MASK;
++		reg |= ring_cfg.count & K3_DMARING_CFG_SIZE_MASK;
++
++		writel(reg, &ring->cfg->size);
++		writel(K3_RINGACC_RT_INT_ENABLE_SET_COMPLETE | K3_RINGACC_RT_INT_ENABLE_SET_TR,
++		       &ring->intr->enable_set);
++		return 0;
++	}
++
+ 	ret = ringacc->tisci_ring_ops->set_cfg(ringacc->tisci, &ring_cfg);
+ 	if (ret)
+ 		dev_err(ringacc->dev, "TISCI config ring fail (%d) ring_idx %d\n",
+@@ -1347,6 +1507,11 @@ static int k3_ringacc_probe_dt(struct k3_ringacc *ringacc)
+ 		return PTR_ERR(ringacc->rm_gp_range);
+ 	}
  
- int xudma_is_pktdma(struct udma_dev *ud);
++	if (!IS_ENABLED(CONFIG_TI_SCI_INTA_MSI_DOMAIN)) {
++		dev_err(dev, "TI_SCI_INTA_MSI_DOMAIN is required for a DT-probed ringacc with ti,sci\n");
++		return -ENODEV;
++	}
++
+ 	return ti_sci_inta_msi_domain_alloc_irqs(ringacc->dev,
+ 						 ringacc->rm_gp_range);
+ }
+@@ -1481,9 +1646,12 @@ struct k3_ringacc *k3_ringacc_dmarings_init(struct platform_device *pdev,
  
+ 	mutex_init(&ringacc->req_lock);
+ 
+-	base_rt = devm_platform_ioremap_resource_byname(pdev, "ringrt");
+-	if (IS_ERR(base_rt))
+-		return ERR_CAST(base_rt);
++	base_rt = data->base_rt;
++	if (!base_rt) {
++		base_rt = devm_platform_ioremap_resource_byname(pdev, "ringrt");
++		if (IS_ERR(base_rt))
++			return ERR_CAST(base_rt);
++	}
+ 
+ 	ringacc->rings = devm_kzalloc(dev,
+ 				      sizeof(*ringacc->rings) *
+@@ -1499,6 +1667,10 @@ struct k3_ringacc *k3_ringacc_dmarings_init(struct platform_device *pdev,
+ 		struct k3_ring *ring = &ringacc->rings[i];
+ 
+ 		ring->rt = base_rt + K3_DMARING_RT_REGS_STEP * i;
++		ring->cfg = base_rt + K3_RINGACC_RT_CFG_REGS_OFS +
++			    K3_DMARING_RT_REGS_STEP * i;
++		ring->intr = base_rt + K3_RINGACC_RT_INT_REGS_OFS +
++			     K3_DMARING_RT_REGS_STEP * i;
+ 		ring->parent = ringacc;
+ 		ring->ring_id = i;
+ 		ring->proxy_id = K3_RINGACC_PROXY_NOT_USED;
+@@ -1512,7 +1684,8 @@ struct k3_ringacc *k3_ringacc_dmarings_init(struct platform_device *pdev,
+ 		ring->flags = K3_RING_FLAG_REVERSE;
+ 	}
+ 
+-	ringacc->tisci_ring_ops = &ringacc->tisci->ops.rm_ring_ops;
++	if (ringacc->tisci)
++		ringacc->tisci_ring_ops = &ringacc->tisci->ops.rm_ring_ops;
+ 
+ 	dev_info(dev, "Number of rings: %u\n", ringacc->num_rings);
+ 
+diff --git a/include/linux/soc/ti/k3-ringacc.h b/include/linux/soc/ti/k3-ringacc.h
+index 7b7fc237c08f5..d6b5deb2ecbbe 100644
+--- a/include/linux/soc/ti/k3-ringacc.h
++++ b/include/linux/soc/ti/k3-ringacc.h
+@@ -156,6 +156,23 @@ u32 k3_ringacc_get_ring_id(struct k3_ring *ring);
+  */
+ int k3_ringacc_get_ring_irq_num(struct k3_ring *ring);
+ 
++/**
++ * k3_ringacc_ring_get_irq_status - Get the irq status for the ring
++ * @ring: pointer on ring
++ *
++ * Returns the interrupt status
++ */
++u32 k3_ringacc_ring_get_irq_status(struct k3_ring *ring);
++
++/**
++ * k3_ringacc_ring_clear_irq - Clear the given interrupts
++ * @ring: pointer on ring
++ * @status: mask of interrupt status bits to clear
++ *
++ * Clears only the interrupt status bits set in @status on the ring
++ */
++void k3_ringacc_ring_clear_irq(struct k3_ring *ring, u32 status);
++
+ /**
+  * k3_ringacc_ring_cfg - ring configure
+  * @ring: pointer on ring
+@@ -258,11 +275,14 @@ struct ti_sci_handle;
+  * @tisci: TI SCI firmware handle
+  * @tisci_dev_id: TI SCI device ID of the DMA controller
+  * @num_rings: Total number of available rings
++ * @base_rt: base address of the ring real-time registers, used when TISCI is
++ *	     NULL
+  */
+ struct k3_ringacc_init_data {
+ 	const struct ti_sci_handle *tisci;
+ 	u32 tisci_dev_id;
+ 	u32 num_rings;
++	void __iomem *base_rt;
+ };
+ 
+ struct k3_ringacc *k3_ringacc_dmarings_init(struct platform_device *pdev,
 
 -- 
 2.56.1
