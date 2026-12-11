@@ -2,99 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88201606A331
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 15:56:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF722606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 15:56:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fI/5Br/q;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tFeeQ3Y9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L90rEm+x;
+	dkim=pass (2048-bit key) header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=tT848vFg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Ovt/ccxNM8rO15l7kgZjwDjO6Utz4D0QhOTiIrOgpkM=; b=fI/5Br/qzicVVm
-	94vNpJ7YmZbEO0uAWO4q8fq9Pr5ENtSjjkw2M2rwxg0CNzK0RO+sLWJwwRfmMy0UF2DGLdWgXxJUF
-	9H0fouNyTJdbgYtgYWfDEESreU02XOKh8iyMeWRdr+D6c3OjS+VXn9ThPXgrspnvwdZPK3VW4wxPs
-	7GMPD0FJUkDpXcV1BcftA1ex76+HEX7eLduosSRPilHOjGQCPD1UvRwXmlSVbu2XhrIr7YxixcWXG
-	tfx4wWqKRWC6tKeObKE8iAFVblaNpWiGiEr6OMHoHHhb3mHAU6GVCqbkrTJCYqEnYq2N2eDVazhhM
-	jnZ0+vJX1DndycHoaJXQ==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=i1Xj1MhcMrHQVV59n8PD6K2JvBjImEbjI6rANICnF6k=; b=L90rEm+xscKn86HXuxLCvgr4NZ
+	OYFM7DlT9Eg9DiGpfZWTHd30uak9nDl8NgjTHCLuf9Ieia1i3E2fSBFaSBupruy2iyU3uME0psor6
+	oNMD61rrNYmLSBDXUqugvhu3tJi6gu/h0974/xSFTq5kMRuedJpPQcRyg/bcQziptUM6+JmttPap8
+	vYxtRuNZ+4a385Lb5aRVEUOJihNwmk2Hz/BZfObvLch75TCxQuiUPt6uawfDH3ZvUGzrznMgUWza4
+	r+uEiXGMgFhrJRRjQez9dwqDPKpLhspCXRMtQxIN2eaVs0UfTdUzWzfbXrRXF6A00fgZJKeYWlOea
+	P0SYnutw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc2yS-00000001ETv-2479;
-	Fri, 11 Dec 2026 15:55:56 +0000
-Received: from mail-dy1-x1332.google.com ([2607:f8b0:4864:20::1332])
+	id 1xc2ym-00000001EZG-33Dr;
+	Fri, 11 Dec 2026 15:56:16 +0000
+Received: from smtp-16.smtpout.orange.fr ([80.12.242.16] helo=smtp.smtpout.orange.fr)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc2yL-00000001EQY-1gtO
+	id 1xc2yj-00000001EXk-0h1G
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 15:55:50 +0000
-Received: by mail-dy1-x1332.google.com with SMTP id 5a478bee46e88-387609bc451so701867eec.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 07:55:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797004548; x=1797609348; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ovt/ccxNM8rO15l7kgZjwDjO6Utz4D0QhOTiIrOgpkM=;
-        b=tFeeQ3Y966i/JtnCuVVAuJ2GRp4S9ykIbbnNJk3qAnOJ9GOrpynEQdp7EMGh4fcVi7
-         Dsenukn3Wl5X61NDx/VHDv9I+rlXjWLYgOsP4khbZAZYhVzlDcuIHr4BE7ID2rIKJO0C
-         4I7eFeazJau+fdGtHNlrVgQFQc55BmNiAaWdR/ylSCqAH8bx/cPCxbR3xkVhjjNuW9Lw
-         v5J8x9JmyRtbbiP59p7Qyp7/DK7tYx6jTB2JTuALes3RrCdGyzeuxyoMgkFuuShih1SB
-         pas43GiirPBP+A+M1i7EIGHTiXBbyxQKK96Zdsoi3fyQ1gnAyiwPTmBFwlxi1S3BkggY
-         Lh5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797004548; x=1797609348;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ovt/ccxNM8rO15l7kgZjwDjO6Utz4D0QhOTiIrOgpkM=;
-        b=WShuLB2B2gn7n15aY6G46N0el5AZHO5IaAxEP5RUJ3Eh/u0yOI6RaB4l8YNZPQWVt6
-         QGo5wZma3NaldOHXxdTfVEqNKJJ0YuEfSgArmEVJcNtM3Hn/yZSlP9EWlS909hg+7PBx
-         bKKPCepRrmmLrBn9LKvfrmSF3WGjnAMA7O1zGP90vov0FGPx07HwdlMh9ZBTNgnLM/Vy
-         3VgzpEw6N1qj2MjgcGkzD58RmdqbZeQE/cvMTiQ6PEqptv9v36S2/Vq6D+DXJoUI9JTv
-         K1Evcbzlo/52eRkzBKlq3c918ND+VV9IEX4nDHuC7t/6JTe3apVO28dB3TNKcxeWUcDM
-         llHg==
-X-Forwarded-Encrypted: i=1; AL+hErECv2DFCK4d5YGE/F2EC3MdwEGpTidvvrPYuVU1Nhaab8bQaOZFCclhkzxFyCkCa4jTGaJ9LM4fwbUy1fNt/t90@lists.infradead.org
-X-Gm-Message-State: APuU4Z+L28mYIuFJaUg+WSKTjX8L64ad3wCcoowF2Y/2exZki6PTc9II
-	ok1lw+s/w49VyvIdK55QgRQ96XlXSqWBDNAsNGHxZi5JIkpZoNFua6A6aDViog==
-X-Gm-Gg: AZFdTZdZKkjPgyQO+X5BBydGNAdxlb9RafvpWLRZqV7B400VinI2cEhMoTOK10KlcSR
-	RlxibMi3mteAqpQacNOpOTRuhn2bCenO+eMy074NS+IDev+30SOD2J8nHvSmxOZ4otJYvQB3nBw
-	0iwKsK7En8QJ/EKISdLlxnA4+FgNvxIqG8Jrv/f45ao4JFGTch8JGn3qb7s+fCATIveTT1o00b+
-	0ezOzJ1No6veETHoZLY8biePNJ8um2+KZQ1P82j81xnQ9j3PUcAcECu5ntp2wi1jh3pW1VQFhz8
-	Q+PjLYaXk0wVtLJYXn78QNKpCHzhv+g4J3a/V+d7Ol7D3HIRxq/TE0SOEp/a1hSQTwFSLU9ereC
-	iEcv6O4CRNCjo+Ky4MKKLla7o+zHgMz5+B1Uatw4oxNgO6xbMJIUQ2H0vMJ+fL1TNYvFmQI5Q+/
-	9VbSfpXL5A5muJtJCY2aIFtUuInMYF03KI5u5dxWZA/GXZZDQv5ko9M3cxu0SVo2sDbg5hrKWZv
-	eqDv5REqBDWz67nEL0RLEoLuwMc3OnAXcMVlJHf9LMW7fNidn/Dcj0fC+Sup9+GSSFSJCo0QCAd
-	ua1mdE0oAilDRLnIrzA0+dB2C+LeXNXSE+O5LeHKuJca1Ii77sJRTlG0gdwTlpeL+UAJKGCjGhc
-	oYZpQTc3ztHbaGLbcQyU+T+7HHaEA5/RSBEEBHIVdYqtd
-X-Received: by 2002:a05:7300:bb8a:b0:386:9e9c:867 with SMTP id 5a478bee46e88-389e7e1bf61mr2354311eec.10.1797004548378;
-        Fri, 11 Dec 2026 07:55:48 -0800 (PST)
-Received: from fabio-X870-EAGLE-WIFI7.tail2bb604.ts.net ([2804:1b3:a800:cdd0:dd60:6cdf:dbc4:2f17])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e773d7c5sm8985608eec.8.2026.12.11.07.55.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 07:55:47 -0800 (PST)
-From: Fabio Estevam <festevam@gmail.com>
-To: Frank.Li@nxp.com
-Cc: gary.bisson@boundarydevices.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	Fabio Estevam <festevam@gmail.com>
-Subject: [PATCH 2/2] ARM: dts: imx6q-novena: Describe the Ethernet PHY address
-Date: Fri, 11 Dec 2026 12:55:36 -0300
-Message-ID: <20261211155536.916824-2-festevam@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211155536.916824-1-festevam@gmail.com>
-References: <20261211155536.916824-1-festevam@gmail.com>
+	Fri, 11 Dec 2026 15:56:15 +0000
+Received: from device-42.home ([IPv6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b])
+	by smtp.orange.fr with ESMTPSA
+	id c2yXxvGBEmQ55c2yYxw1Au; Fri, 11 Dec 2026 16:56:09 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wanadoo.fr;
+	s=t20230301; t=1797004569;
+	bh=i1Xj1MhcMrHQVV59n8PD6K2JvBjImEbjI6rANICnF6k=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=tT848vFgpo3nDms+KB+/G26zuhazNS0PRKSuhLbV1mWp8i09Ih02uVvrl4JGc+Pqy
+	 DTVAwgXe/icMQax1Bj8zIB02IyCzSz03ckimu2V99TI3fdQX9UUs4uevaY+e+lDkIE
+	 m9JO/x7WIL70C2uB3fz/cplaM6Va35jos1aJnQOpEIPi/FYCaZefWwwsuera8TWttr
+	 Zy7Adi0STBwkxjIwHBWqTtCWfUjxnca+6mWfDzzceFd5w6//7pfVGZ8UiYgwnk4XXv
+	 GCfnyjUQpTDPiCnRW6jyuTC6lhUkD1MobpiuGmJWsdCu+ynOXW5bm3ynWH8rAACNbN
+	 MvzT1VAA9bU1g==
+X-ME-Helo: device-42.home
+X-ME-Auth: Y2hyaXN0b3BoZS5qYWlsbGV0QHdhbmFkb28uZnI=
+X-ME-Date: Fri, 11 Dec 2026 16:56:09 +0100
+X-ME-IP: 2a01:cb10:785:b00:9f13:a1ff:dc18:901b
+From: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
+To: Pedro Sousa <pedrom.sousa@synopsys.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>,
+	Ajay Neeli <ajay.neeli@amd.com>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Minda Chen <minda.chen@starfivetech.com>
+Cc: linux-kernel@vger.kernel.org,
+	kernel-janitors@vger.kernel.org,
+	Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
+	linux-scsi@vger.kernel.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v2] scsi: ufs: Constify struct ufs_hba_variant_ops
+Date: Fri, 11 Dec 2026 16:55:55 +0100
+Message-ID: <490c9f6e5b3838237265d476dbdfe65bf4fdf0d3.1797004524.git.christophe.jaillet@wanadoo.fr>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_075549_475485_E5B473A0 
-X-CRM114-Status: GOOD (  10.12  )
+X-CRM114-CacheID: sfid-20261211_075613_694043_56067BA2 
+X-CRM114-Status: GOOD (  15.00  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,46 +83,186 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Novena Ethernet PHY node has no unit address or reg property, causing
-dt-schema warnings:
+'struct ufs_hba_variant_ops' is not modified in these drivers.
 
-mdio: Unevaluated properties are not allowed ('ethernet-phy' was unexpected)
-ethernet-phy (ethernet-phy-ieee802.3-c22): 'reg' is a required property
+Constifying these structures moves some data to a read-only section, so
+increases overall security, especially when the structure holds some
+function pointers.
 
-Use MDIO address 7, which the original mainline U-Boot Novena board
-configuration specified as CONFIG_FEC_MXC_PHYADDR:
+On a x86_64, with allmodconfig, as an example:
+Before:
+======
+   text	   data	    bss	    dec	    hex	filename
+  19751	   6896	      0	  26647	   6817	drivers/ufs/host/ufshcd-pci.o
 
-https://github.com/u-boot/u-boot/blob/f91c09acf5c58cde552e4036fe48b8e47e92d69c/include/configs/novena.h#L130-L140
+After:
+=====
+   text	   data	    bss	    dec	    hex	filename
+  21671	   4976	      0	  26647	   6817	drivers/ufs/host/ufshcd-pci.o
 
-Signed-off-by: Fabio Estevam <festevam@gmail.com>
+Signed-off-by: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
 ---
- arch/arm/boot/dts/nxp/imx/imx6q-novena.dts | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Compile tested only.
 
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6q-novena.dts b/arch/arm/boot/dts/nxp/imx/imx6q-novena.dts
-index fce04448d932..12aa5d144f07 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6q-novena.dts
-+++ b/arch/arm/boot/dts/nxp/imx/imx6q-novena.dts
-@@ -231,8 +231,9 @@ mdio {
- 		#address-cells = <1>;
- 		#size-cells = <0>;
+Changes in v2:
+  - Improve some casting in tc_dwc_g210_pltfm_probe()   [Bart Van Assche]
+
+v1: https://lore.kernel.org/lkml/c351653b340c576070c8654cbd626562a66b49df.1796932493.git.christophe.jaillet@wanadoo.fr/
+---
+ drivers/ufs/host/tc-dwc-g210-pltfrm.c |  8 ++++----
+ drivers/ufs/host/ufs-amd-versal2.c    |  2 +-
+ drivers/ufs/host/ufs-exynos.c         |  2 +-
+ drivers/ufs/host/ufs-starfive.c       |  2 +-
+ drivers/ufs/host/ufshcd-pci.c         | 14 +++++++-------
+ 5 files changed, 14 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/ufs/host/tc-dwc-g210-pltfrm.c b/drivers/ufs/host/tc-dwc-g210-pltfrm.c
+index 454ac88c357d..4a7f5f5453d2 100644
+--- a/drivers/ufs/host/tc-dwc-g210-pltfrm.c
++++ b/drivers/ufs/host/tc-dwc-g210-pltfrm.c
+@@ -21,13 +21,13 @@
+ /*
+  * UFS DWC specific variant operations
+  */
+-static struct ufs_hba_variant_ops tc_dwc_g210_20bit_pltfm_hba_vops = {
++static const struct ufs_hba_variant_ops tc_dwc_g210_20bit_pltfm_hba_vops = {
+ 	.name                   = "tc-dwc-g210-pltfm",
+ 	.link_startup_notify	= ufshcd_dwc_link_startup_notify,
+ 	.phy_initialization = tc_dwc_g210_config_20_bit,
+ };
  
--		ethphy: ethernet-phy {
-+		ethphy: ethernet-phy@7 {
- 			compatible = "ethernet-phy-ieee802.3-c22";
-+			reg = <7>;
- 			rxc-skew-ps = <3000>;
- 			rxdv-skew-ps = <0>;
- 			txc-skew-ps = <3000>;
+-static struct ufs_hba_variant_ops tc_dwc_g210_40bit_pltfm_hba_vops = {
++static const struct ufs_hba_variant_ops tc_dwc_g210_40bit_pltfm_hba_vops = {
+ 	.name                   = "tc-dwc-g210-pltfm",
+ 	.link_startup_notify	= ufshcd_dwc_link_startup_notify,
+ 	.phy_initialization = tc_dwc_g210_config_40_bit,
+@@ -55,11 +55,11 @@ static int tc_dwc_g210_pltfm_probe(struct platform_device *pdev)
+ {
+ 	int err;
+ 	const struct of_device_id *of_id;
+-	struct ufs_hba_variant_ops *vops;
++	const struct ufs_hba_variant_ops *vops;
+ 	struct device *dev = &pdev->dev;
+ 
+ 	of_id = of_match_node(tc_dwc_g210_pltfm_match, dev->of_node);
+-	vops = (struct ufs_hba_variant_ops *)of_id->data;
++	vops = of_id->data;
+ 
+ 	/* Perform generic probe */
+ 	err = ufshcd_pltfrm_init(pdev, vops);
+diff --git a/drivers/ufs/host/ufs-amd-versal2.c b/drivers/ufs/host/ufs-amd-versal2.c
+index 299486bff568..29f2b72a3128 100644
+--- a/drivers/ufs/host/ufs-amd-versal2.c
++++ b/drivers/ufs/host/ufs-amd-versal2.c
+@@ -428,7 +428,7 @@ static int ufs_versal2_pwr_change_notify(struct ufs_hba *hba, enum ufs_notify_ch
+ 	return ret;
+ }
+ 
+-static struct ufs_hba_variant_ops ufs_versal2_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_versal2_hba_vops = {
+ 	.name			= "ufs-versal2-pltfm",
+ 	.init			= ufs_versal2_init,
+ 	.link_startup_notify	= ufs_versal2_link_startup_notify,
+diff --git a/drivers/ufs/host/ufs-exynos.c b/drivers/ufs/host/ufs-exynos.c
+index 265e01467a9b..eaef2b83ce65 100644
+--- a/drivers/ufs/host/ufs-exynos.c
++++ b/drivers/ufs/host/ufs-exynos.c
+@@ -2120,7 +2120,7 @@ static const struct ufs_hba_variant_ops ufs_hba_exynos_ops = {
+ 	.fill_crypto_prdt		= exynos_ufs_fmp_fill_prdt,
+ };
+ 
+-static struct ufs_hba_variant_ops ufs_hba_exynosauto_vh_ops = {
++static const struct ufs_hba_variant_ops ufs_hba_exynosauto_vh_ops = {
+ 	.name				= "exynosauto_ufs_vh",
+ 	.init				= exynosauto_ufs_vh_init,
+ 	.link_startup_notify		= exynosauto_ufs_vh_link_startup_notify,
+diff --git a/drivers/ufs/host/ufs-starfive.c b/drivers/ufs/host/ufs-starfive.c
+index de7a882d29f2..b20bef98f3fe 100644
+--- a/drivers/ufs/host/ufs-starfive.c
++++ b/drivers/ufs/host/ufs-starfive.c
+@@ -232,7 +232,7 @@ static int ufs_starfive_hce_enable_notify(struct ufs_hba *hba,
+ 	return 0;
+ }
+ 
+-static struct ufs_hba_variant_ops ufs_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_hba_vops = {
+ 	.name                   = "ufs_starfive_platform",
+ 	.init			= ufs_starfive_init,
+ 	.exit			= ufs_starfive_exit,
+diff --git a/drivers/ufs/host/ufshcd-pci.c b/drivers/ufs/host/ufshcd-pci.c
+index be6ad88b4f2f..a47182802202 100644
+--- a/drivers/ufs/host/ufshcd-pci.c
++++ b/drivers/ufs/host/ufshcd-pci.c
+@@ -534,14 +534,14 @@ static int ufs_qemu_op_runtime_config(struct ufs_hba *hba)
+ 	return 0;
+ }
+ 
+-static struct ufs_hba_variant_ops ufs_qemu_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_qemu_hba_vops = {
+ 	.name                   = "qemu-pci",
+ 	.get_hba_mac		= ufs_qemu_get_hba_mac,
+ 	.mcq_config_resource	= ufs_qemu_mcq_config_resource,
+ 	.op_runtime_config	= ufs_qemu_op_runtime_config,
+ };
+ 
+-static struct ufs_hba_variant_ops ufs_intel_cnl_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_intel_cnl_hba_vops = {
+ 	.name                   = "intel-pci",
+ 	.init			= ufs_intel_common_init,
+ 	.exit			= ufs_intel_common_exit,
+@@ -549,7 +549,7 @@ static struct ufs_hba_variant_ops ufs_intel_cnl_hba_vops = {
+ 	.resume			= ufs_intel_resume,
+ };
+ 
+-static struct ufs_hba_variant_ops ufs_intel_ehl_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_intel_ehl_hba_vops = {
+ 	.name                   = "intel-pci",
+ 	.init			= ufs_intel_ehl_init,
+ 	.exit			= ufs_intel_common_exit,
+@@ -557,7 +557,7 @@ static struct ufs_hba_variant_ops ufs_intel_ehl_hba_vops = {
+ 	.resume			= ufs_intel_resume,
+ };
+ 
+-static struct ufs_hba_variant_ops ufs_intel_lkf_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_intel_lkf_hba_vops = {
+ 	.name                   = "intel-pci",
+ 	.init			= ufs_intel_lkf_init,
+ 	.exit			= ufs_intel_common_exit,
+@@ -569,7 +569,7 @@ static struct ufs_hba_variant_ops ufs_intel_lkf_hba_vops = {
+ 	.device_reset		= ufs_intel_device_reset,
+ };
+ 
+-static struct ufs_hba_variant_ops ufs_intel_adl_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_intel_adl_hba_vops = {
+ 	.name			= "intel-pci",
+ 	.init			= ufs_intel_adl_init,
+ 	.exit			= ufs_intel_common_exit,
+@@ -578,7 +578,7 @@ static struct ufs_hba_variant_ops ufs_intel_adl_hba_vops = {
+ 	.device_reset		= ufs_intel_device_reset,
+ };
+ 
+-static struct ufs_hba_variant_ops ufs_intel_mtl_hba_vops = {
++static const struct ufs_hba_variant_ops ufs_intel_mtl_hba_vops = {
+ 	.name                   = "intel-pci",
+ 	.init			= ufs_intel_mtl_init,
+ 	.exit			= ufs_intel_common_exit,
+@@ -711,7 +711,7 @@ ufshcd_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		return err;
+ 	}
+ 
+-	hba->vops = (struct ufs_hba_variant_ops *)id->driver_data;
++	hba->vops = (const struct ufs_hba_variant_ops *)id->driver_data;
+ 
+ 	err = ufshcd_init(hba, mmio_base, pdev->irq);
+ 	if (err) {
 -- 
-2.43.0
+2.56.1
 
 
