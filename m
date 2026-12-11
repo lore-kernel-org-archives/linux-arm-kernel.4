@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F609606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EE6E606A31A
 	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 01:30:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hhenl+dn;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M/9bf2e2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Jx3cAPnJ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jyu533CP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,38 +14,38 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6Ll7PCbDGIkcDXbXWm0QKWyugkTM9/ew8hhqXCq4T9Y=; b=hhenl+dngGmch5NxfsTei8C2D5
-	ePQ7GkmIKHY7fctq+FqZxC032hEkiROkcgAl7az3cpQfgvzaMkrInuQkV/on9yRTqvFRGlHQCF4vD
-	NEre5mS6qBHrDEymUNsyeCbR+VDqaLqHwGl2Fqhzg6as058nOnZiKUFBTaaxdGR1+9IXB9i7K3Nys
-	2s6JayScuW7UnHAXJHsTxMHpcLySnOqoT0vEv1YfAds+DMHxGeH1z5CDeMacFEmJhajN2De1sEiK9
-	+BT/RIq1Ste8JeU6CpOiGoz65fGqJJbLK7BVzODgvtZX554XFid4oJYjyBa3jE7AmBLxPZwk/vaYs
-	h2rodWCg==;
+	bh=GJTTTs2cSW7UbMRQ4QAQLEi1ztcHrGKKoweT0JcZpUw=; b=Jx3cAPnJVIsF6/rMxPC4mSQ9qn
+	ShdDxgNYxufctDb44NVcEgXnXWvlBlJGQ5qjnNUcsyrpCsV/FnrOLGk0LkymRM/P2UgF9JEMxcFJe
+	7FtRJ/pENddrxtrf633VkT2c0p17v4CNrbFLe6n5iZbi1XLENbW/SZxBDIZdoVZrTPHMhGocARoqZ
+	vsoGim/QwjkYdcK8GNvc8wPVbzfWczfMzfOnPdqwjFmNSpmJA+HOYuZhwlvgbNdSeNeAL6zeG5EbA
+	gb6AVvJARimwu37lNsnck154myz2dUsjRT+7uCjn79zjnpmDSCUNdOuvEekxOuGOLtk/noTmWOnRp
+	2CQt5XWQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbpSR-0000000H0NK-3lC8;
+	id 1xbpSR-0000000H0NG-3KRP;
 	Fri, 11 Dec 2026 01:29:59 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbpSR-0000000H0NA-0zhJ
+	id 1xbpSQ-0000000H0N4-2d2R
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 01:29:59 +0000
+	Fri, 11 Dec 2026 01:29:58 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C79D0434A0;
-	Fri, 11 Dec 2026 01:29:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A1141F0092B;
+	by tor.source.kernel.org (Postfix) with ESMTP id AA7036021F;
 	Fri, 11 Dec 2026 01:29:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5F291F0092B;
+	Fri, 11 Dec 2026 01:29:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796952598;
-	bh=6Ll7PCbDGIkcDXbXWm0QKWyugkTM9/ew8hhqXCq4T9Y=;
+	s=k20260515; t=1796952597;
+	bh=GJTTTs2cSW7UbMRQ4QAQLEi1ztcHrGKKoweT0JcZpUw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=M/9bf2e2mrfuAFNt/ss3VxgEwG9qCWSVvpqcetUbkwD9M5+fdkQI4tCg3aLRGXP5h
-	 d5m9pXLWktSY4VM5VW7b183sMdWfBzy+ofOl/UiCc9aaum3Xu5U1GTQTYLvb2nGDpI
-	 vk/6vzRZyveRuS8tm2OEWUrKiU8jSJeEEkCwcE1p1DYjTJOtWNPJR7+HjmR+RFSb/D
-	 wE4jqTTepOzMV1JNHxkY1B6ThrmlU8mYlyBZjEf39G3CLemR2USa1KwHFtP8qYiXZK
-	 tz8bciiXL1+VvLnfr+YxvWWSNyDa5Lj7dYOka6ZHkWfcFta0kQEJ+YI97qpqZbuduW
-	 eATq7ZPYGdUhQ==
-Subject: Re: [PATCH net 2/2] net: stmmac: align BUF_SIZE_8KiB to 16 bytes
- within 13-bit descriptor field
+	b=jyu533CPVZ+fdKbfnNS7hFZmIXQ3PL7nfGrF0y9qFlj3lDDxHmn5PczT/swxfKhFM
+	 yGbS7GXQcXlsfrJHIBNZTDO9s1eeppaps+8HxUMOdLvhAlqI2hkDPL07Vg+O+lnP9e
+	 86rD1sF34uhf0xEukfqToq/ABQzGRjpP1AuyWhYpOqWF+zIz5FmwcSRwxepiEzwRtz
+	 qTE0yhkpRvXEcZB1Cf/RpqvqcxCtRgvEK1jWCw6cQQCQtmBz1f3q7t2+wH3ox2ixGa
+	 5DmCmKCqOQrGmTisMK9gClPKoAA2W34Yu90Een4k4LjgZnkSXlUg1l1xp5lpaqrMyM
+	 QaHcbQt2niQHA==
+Subject: Re: [PATCH net 1/2] net: stmmac: align BUF_SIZE_2KiB to 16 bytes
+ within 11-bit descriptor field
 From: netdev-bot+sashiko@kernel.org
 To: wens@kernel.org
 Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -53,11 +53,11 @@ Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  aiyengar1990@gmail.com, james.hilliard1@gmail.com,
  lorenzo.bianconi@oss.qualcomm.com
-Date: Fri, 11 Dec 2026 01:29:57 +0000
-Message-ID: <179695259757.3148.4726490611016151098@kernel.org>
-In-Reply-To: <20261208145335.2357050-3-wens@kernel.org>
-References: <20261208145335.2357050-3-wens@kernel.org>
-X-sashiko-severity: High
+Date: Fri, 11 Dec 2026 01:29:56 +0000
+Message-ID: <179695259614.3148.12767890861354021550@kernel.org>
+In-Reply-To: <20261208145335.2357050-2-wens@kernel.org>
+References: <20261208145335.2357050-2-wens@kernel.org>
+X-sashiko-severity: Critical
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -79,10 +79,10 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Critical: 1 · High: 2 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -90,96 +90,236 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] Chain mode with enhanced descriptors: for MTU 8151..8162 this
-  patch now gives a 16KiB RX buffer size that the descriptors cannot…
+- [Critical] RX regression for normal descriptors in ring mode: the
+  hardware is given a 2032-byte buffer 2 with no valid address.
+- [High] TX regression for normal descriptors in ring mode.
+- [High] The TX fix the commit message claims is in unreachable code, and
+  the reachable overflow is left unchanged.
+- [Medium] RX regression for normal descriptors in chain mode (for
+  example dwmac-sun8i, which forces chain mode): frames of 2033..2044…
 
 --
 
-net: stmmac: align BUF_SIZE_8KiB to 16 bytes within 13-bit descriptor field
+net: stmmac: align BUF_SIZE_2KiB to 16 bytes within 11-bit descriptor field
 
-This commit changes BUF_SIZE_8KiB from 8188 to 8176. The goal is an RX
-buffer size that is a multiple of 16 bytes, as 64-bit and 128-bit
-DesignWare MAC DMA buses require, while still fitting in the 13-bit
-enhanced descriptor RBS1/RBS2 field.
+This commit changes BUF_SIZE_2KiB from 2048 to 2032 so it fits in the
+11-bit normal descriptor buffer size field and is 16-byte aligned. It
+also drops the "- 1" workarounds in ndesc_init_rx_desc(),
+ndesc_rx_set_on_ring() and norm_set_tx_desc_len_on_ring().
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
-> index aa0f6c1f4bfb8..b534a7da9e02c 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
-> @@ -521,7 +521,7 @@ struct dma_features {
->  
->  /* RX Buffer size must be multiple of 4/8/16 bytes */
->  #define BUF_SIZE_16KiB 16368
-> -#define BUF_SIZE_8KiB 8188
-> +#define BUF_SIZE_8KiB 8176
+> - chain_mode.c and ring_mode.c set bmax = BUF_SIZE_2KiB (2048) for
+>   normal descriptors, which overflows the 11-bit TDES1_BUFFER1_SIZE_MASK
+>   to 0 in norm_set_tx_desc_len_on_chain().
 
 [Severity: High]
-BUF_SIZE_8KiB is also the 8KiB/16KiB cut-off in stmmac_set_bfsize().
-Does lowering it give a 16KiB dma_buf_sz in chain mode with enhanced
-descriptors, which the descriptors cannot hold?
+Can normal descriptors actually reach the bmax = BUF_SIZE_2KiB code in
+jumbo_frm() in chain_mode.c and ring_mode.c?
 
-stmmac_setup_dma_desc() uses len = mtu + 26. chain_mode_ops has no
-set_16kib_bfsize callback, so stmmac_set_16kib_bfsize() returns -EINVAL
-and the size comes from stmmac_set_bfsize():
+stmmac_xmit() is the only caller of stmmac_jumbo_frm(), and it only
+computes is_jumbo when enh_desc is set:
 
-stmmac_set_bfsize() {
-	if (len > BUF_SIZE_8KiB)
-		ret = BUF_SIZE_16KiB;
-	...
+drivers/net/ethernet/stmicro/stmmac/stmmac_main.c:stmmac_xmit() {
+    ...
+	if (enh_desc)
+		is_jumbo = stmmac_is_jumbo_frm(priv, skb->len, enh_desc);
+    ...
 }
 
-With this change, MTUs 8151..8162 (len 8177..8188) now get
-dma_buf_sz = 16368. Before the patch they got 8188.
+With enh_desc == 0, the !enh_desc branches of is_jumbo_frm() and the
+bmax = BUF_SIZE_2KiB paths look like dead code.
 
-enh_desc_init_rx_desc() still caps the hardware buffer at 8176. In chain
-mode it only sets the chained bit, because des3 holds the next-descriptor
-pointer and there is no buffer 2:
+In chain mode, normal descriptors take this path instead:
 
-	bfsize1 = min(bfsize, BUF_SIZE_8KiB);
-	p->des1 |= cpu_to_le32(bfsize1 & ERDES1_BUFFER1_SIZE_MASK);
+stmmac_xmit() non-jumbo branch
+  stmmac_prepare_tx_desc(priv, first_desc, 1, nopaged_len, ...)
+    ndesc_prepare_tx_desc()
+      norm_set_tx_desc_len_on_chain()
 
-	if (descriptor_mode == STMMAC_CHAIN_MODE)
-		ehn_desc_rx_set_on_chain(p);
+That function still masks the full linear length and never splits it:
 
-A received frame longer than 8176 bytes then spans two descriptors.
-stmmac_rx_buf1_len() reports dma_buf_sz on the first one:
+static inline void norm_set_tx_desc_len_on_chain(struct dma_desc *p, int len)
+{
+	p->des1 |= cpu_to_le32(len & TDES1_BUFFER1_SIZE_MASK);
+}
 
-	if (status & rx_not_ls)
-		return priv->dma_conf.dma_buf_sz;
+max_mtu is SKB_MAX_HEAD(NET_SKB_PAD + NET_IP_ALIGN), about 3.7K. Take
+dwmac-sun8i, which forces chain mode. Wouldn't a 2048-byte linear head
+still get a length of 0 there, and a 3000-byte head get 952?
 
-So stmmac_rx() calls skb_put(skb, 16368), but the hardware only wrote
-8176 bytes.
+The truncation predates this patch. Still, the commit message says this
+patch fixes the overflow. Could the fix cap or split the head in the
+non-jumbo path, or enable the jumbo path for !enh_desc? The other option
+is to drop that claim from the commit message.
 
-On the last descriptor, len (16368) is greater than plen. The
-subtraction in stmmac_rx_buf1_len() wraps, and it returns 16368 again:
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
+> index a972bee66504b..aa0f6c1f4bfb8 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
+> @@ -523,7 +523,7 @@ struct dma_features {
+>  #define BUF_SIZE_16KiB 16368
+>  #define BUF_SIZE_8KiB 8188
+>  #define BUF_SIZE_4KiB 4096
+> -#define BUF_SIZE_2KiB 2048
+> +#define BUF_SIZE_2KiB 2032
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/descs_com.h b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
+> index 9d1a94a4fa49c..2aca5d6af1092 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/descs_com.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
+> @@ -57,10 +57,10 @@ static inline void enh_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
+>  /* Normal descriptors */
+>  static inline void ndesc_rx_set_on_ring(struct dma_desc *p, int end, int bfsize)
+>  {
+> -	if (bfsize >= BUF_SIZE_2KiB) {
+> +	if (bfsize > BUF_SIZE_2KiB) {
+>  		int bfsize2;
+>
+> -		bfsize2 = min(bfsize - BUF_SIZE_2KiB + 1, BUF_SIZE_2KiB - 1);
+> +		bfsize2 = min(bfsize - BUF_SIZE_2KiB, BUF_SIZE_2KiB);
+>  		p->des1 |= cpu_to_le32(FIELD_PREP(RDES1_BUFFER2_SIZE_MASK,
+>  						  bfsize2));
+>  	}
+
+[Severity: Critical]
+With normal descriptors in ring mode, does this give the MAC a 2032-byte
+buffer 2 with no valid buffer 2 address?
+
+stmmac_set_bfsize() also uses BUF_SIZE_2KiB as a threshold:
+
+	else if (len > BUF_SIZE_2KiB)
+		ret = BUF_SIZE_4KiB;
+
+With the new value, len in 2033..2048 (MTU 2007..2022) now selects
+dma_buf_sz = BUF_SIZE_4KiB instead of 2048. For bfsize == 4096,
+ndesc_init_rx_desc() programs RBS1 = 2032. This function then programs
+RBS2 = min(4096 - 2032, 2032) = 2032.
+
+In that case RDES3 is never set to a buffer address:
+
+drivers/net/ethernet/stmicro/stmmac/stmmac_main.c:stmmac_init_rx_buffers() {
+    ...
+	if (dma_conf->dma_buf_sz == BUF_SIZE_16KiB)
+		stmmac_init_desc3(priv, p);
+    ...
+}
+
+refill_desc3() in ring_mode.c only handles BUF_SIZE_16KiB as well.
+ndesc_ops has no set_sec_addr, so stmmac_rx_check_buf2_cap() returns
+false.
+
+So RDES3 stays 0 from the coherent ring allocation, or holds a timestamp
+the hardware wrote there. dwmac1000_core_init() sets GMAC_CONTROL_JE for
+mtu > 2000, so a remote host can send a frame of 2033 bytes or more.
+Would the MAC then DMA the tail of that frame to bus address 0, or fault
+under an IOMMU?
+
+The frame still completes in one last descriptor, so stmmac_rx_buf1_len()
+returns plen:
 
 	return min_t(unsigned int, priv->dma_conf.dma_buf_sz, plen - len);
 
-stmmac_rx_buf2_len() has a plen > len guard, but this path does not.
-skb_add_rx_frag() then attaches another 16368 bytes.
+stmmac_rx() would then build the skb with bytes 2032..plen taken from
+stale page_pool memory. With RX COE, the skb may also be marked
+CHECKSUM_UNNECESSARY.
 
-The skb ends up about 32KiB long. Roughly 8KiB of never-written
-page_pool memory sits between the two real halves of the frame.
+Before this patch these MTUs used bfsize 2048 (RBS1 2047, RBS2 1).
+Oversized frames spilled into the next descriptor and were discarded.
+The missing buffer 2 address already existed for MTU > 2022 (RBS2 =
+2047). This change extends it to MTU 2007..2022.
 
-With RX checksum offload, stmmac_rx() still sets CHECKSUM_UNNECESSARY
-from the hardware status. Could this deliver corrupted payload and stale
-page_pool or kernel memory to sockets and AF_PACKET, or forward it out
-of the host, without detection?
+Should RBS2 stay 0 here unless a buffer 2 address is programmed?
 
-Chain mode with enhanced descriptors and MTU > 8162 (for example 9000)
-already appears to be broken the same way. This patch adds the
-8151..8162 window, where dma_buf_sz and RBS1 used to match at 8188.
+[ ... ]
 
-The commit message only discusses the buffer size value. It does not
-mention that the 8KiB/16KiB cut-off moves.
+> @@ -77,10 +77,12 @@ static inline void ndesc_end_tx_desc_on_ring(struct dma_desc *p, int end)
+>  		p->des1 &= cpu_to_le32(~TDES1_END_RING);
+>  }
+>
+> -/* The maximum buffer 1 size is 2KiB - 1, limited by the mask width */
+> +/* The maximum buffer 1 size is BUF_SIZE_2KiB, limited by the mask and
+> + * bus width alignment.
+> + */
+>  static inline void norm_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
+>  {
+> -	unsigned int buffer1_max_length = BUF_SIZE_2KiB - 1;
+> +	unsigned int buffer1_max_length = BUF_SIZE_2KiB;
+>
+>  	if (unlikely(len > buffer1_max_length)) {
+>  		p->des1 |= cpu_to_le32(FIELD_PREP(TDES1_BUFFER2_SIZE_MASK,
 
-Would it make sense to cap bfsize at BUF_SIZE_8KiB in
-stmmac_setup_dma_desc() for chain mode with enhanced descriptors? Another
-option is for stmmac_rx_buf1_len() to use the per-descriptor hardware
-buffer size and to guard plen - len the way stmmac_rx_buf2_len() does.
+[Severity: High]
+Can this corrupt 2033..2047 byte TX buffers for normal descriptors in
+ring mode?
 
->  #define BUF_SIZE_4KiB 4096
->  #define BUF_SIZE_2KiB 2032
+Before the patch, a linear head or frag of 2033..2047 bytes was sent from
+buffer 1 alone. Now it gets TBS1 = 2032 and TBS2 = len - 2032, which is
+1..15 bytes.
+
+On TX, nothing sets a buffer 2 address for normal descriptors.
+stmmac_xmit() only calls stmmac_is_jumbo_frm() when enh_desc is set, so
+the non-jumbo path is used. That path only writes des2:
+
+drivers/net/ethernet/stmicro/stmmac/norm_desc.c:ndesc_set_addr() {
+	p->des2 = cpu_to_le32(addr);
+}
+
+In ring mode, jumbo_frm() in ring_mode.c is the only TX code that writes
+des3, and normal descriptors never reach it. clean_desc3() only clears
+des3.
+
+Would the MAC then read the last 1..15 bytes of the frame from the
+address in des3 (0 or stale) instead of from the skb data? With TX
+checksum insertion, the checksum would also be computed over those wrong
+bytes.
+
+This needs MTU >= ~2019, which max_mtu allows. A remote peer could
+trigger it, for example with an ICMP echo request whose reply is 2033..2047
+bytes. The RK3328 board used for ring mode testing uses enhanced
+descriptors, so the tests may not have exercised this path.
+
+The alignment rationale in the commit message only covers RX buffer
+sizes (RDES1 RBS1/RBS2). Is there a reason to lower the TX buffer 1 cap
+too?
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/norm_desc.c b/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
+> index d19bf7ca4db38..624290cafa68c 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
+> @@ -115,7 +115,7 @@ static void ndesc_init_rx_desc(struct dma_desc *p, int disable_rx_ic,
+>
+>  	p->des0 |= cpu_to_le32(RDES0_OWN);
+>
+> -	bfsize1 = min(bfsize, BUF_SIZE_2KiB - 1);
+> +	bfsize1 = min(bfsize, BUF_SIZE_2KiB);
+>  	p->des1 |= cpu_to_le32(bfsize1 & RDES1_BUFFER1_SIZE_MASK);
+>
+>  	if (descriptor_mode == STMMAC_CHAIN_MODE)
+
+[Severity: Medium]
+On chain mode cores with normal descriptors, such as dwmac-sun8i, are
+2033..2044 byte frames that used to be received now dropped?
+
+In chain mode RDES3 holds the next-descriptor pointer, so buffer 1 is the
+only buffer. The H616 measurement in the commit message shows about 2044
+usable bytes with RBS1 = 2047. With RBS1 = 2032, these frames now span
+two descriptors.
+
+MTU 2007..2022 now also selects dma_buf_sz = 4096, but only 2032 bytes
+are programmed per descriptor.
+
+For a descriptor that is not the last one, ndesc_get_rx_status() does:
+
+	if (unlikely(!(rdes0 & RDES0_LAST_DESCRIPTOR))) {
+		x->rx_length++;
+		return discard_frame | rx_not_ls;
+	}
+
+stmmac_rx() then frees the skb once it reaches the last descriptor, so
+the whole frame is lost. At an MTU of about 2011 or higher, full-size
+frames are dropped, for example an untagged 2033-byte frame at MTU 2015.
+Couldn't that stall TCP connections that send full-size segments?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208145335.2357050-1-wens%40kernel.org
