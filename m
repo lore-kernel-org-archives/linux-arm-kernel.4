@@ -2,46 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EEC4606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 03:06:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DDFE606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 03:06:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KkcIxksi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RpEawzFW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
 	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=BA2osu/nC6MBi5iAZ9AOrH/QllGnw2kI+Tpi2ZWo8/s=; b=KkcIxksiAcoebq
-	MBia9TB85qIlq7K2J89Kr+toFTda9vYmvtlrQxnuLQS2WAcxpBOHEnX6xYa2w6dgwxPD10EdgVXaz
-	IdspRoTewwm4L6JlzxBnAMlFtidL2p3yroDKxVSIjUERUPGdu6BWsF8ClIB36GPfXBN/Zw+0GL3kx
-	84M7So2+NyS0NXXKAPTVy2yNXhSPHKonIPk+LK2VEceopvtCLheKJHzzB1m8fxO9h8B/m6Ks6RLsr
-	bHlUpOSKF27D16ZIvH1m8IhSodFPKXWC2n1ElWxpr8ftF4uFTml6PTunsukzfcvFNRJqBePcCd03p
-	nFzAuPCnQHGjcmXhhB8g==;
+	List-Owner; bh=mVcSoqjIXNkETbZGu+NZ7wrwr9Ub3KVXeklg6A9r+2Q=; b=RpEawzFWUwxANM
+	KYIG5zBTiYJiCJKXs5zlokvX3E9fg7rv2llXJvM2iy8Kl8SzQI/0/EjNfhXRrpdziOr0bM18BXJ6W
+	2Ri44K+KIEee3pVHo7TJU1jCcnSEwqBZ3tPqQxcRZwQd97tM3mpH0CkCxfDN3KYwlVbFR0RxgUKEJ
+	siKTFOo97585eH094Kf2cKOTGSoqVkSkyH00xow8zpPP8QrfOE/WdDwvbId5uOYhgiddAp9rc7C8k
+	8pfNXjOEk73+aYIgMc7e+wAJiMDAnL/fwejImzqeZKYH5q6EsiqWYdwUU0Jh9LOZzmUzIUjaK7VOl
+	8GvR81KcSWQRERtaHIww==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbqxn-0000000H9Pz-1nk9;
+	id 1xbqxn-0000000H9Qc-2xbl;
 	Fri, 11 Dec 2026 03:06:27 +0000
 Received: from mail.aspeedtech.com ([211.20.114.72] helo=twmbx01.aspeedtech.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbqxh-0000000H9NP-2ESA
+	id 1xbqxk-0000000H9NP-29jO
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 03:06:22 +0000
+	Fri, 11 Dec 2026 03:06:25 +0000
 Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Fri, 11 Dec
- 2026 11:06:14 +0800
+ 2026 11:06:15 +0800
 Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Fri, 11 Dec 2026 11:06:14 +0800
+ Transport; Fri, 11 Dec 2026 11:06:15 +0800
 From: Ryan Chen <ryan_chen@aspeedtech.com>
-Date: Fri, 11 Dec 2026 11:06:13 +0800
-Subject: [PATCH v9 01/10] EDAC/aspeed: Add a driver private struct
+Date: Fri, 11 Dec 2026 11:06:15 +0800
+Subject: [PATCH v9 03/10] EDAC/aspeed: Put the differences between chips in
+ a table
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261211-edac-v9-1-c8fa9101bb42@aspeedtech.com>
+Message-ID: <20261211-edac-v9-3-c8fa9101bb42@aspeedtech.com>
 References: <20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com>
 In-Reply-To: <20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com>
 To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
@@ -53,16 +54,16 @@ CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
 	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796958374; l=6066;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796958374; l=4213;
  i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
- bh=fGcVKOKjeA28vONap/H5Qna5HH/gq+U15U5azuc32ok=;
- b=fyh+dljkyfnyyhbgZAkWQtEnUrmr5dnIjLSIuxKzNFlBSzVIEiEVSGoe21UdSUQWLbAQBzy19
- K+nFldXkUhyAxzFW202vbInIJdrFgQNbGTgWgLdzbQwAHvJ0cuFhn/c
+ bh=kvoRZkz68UtEE8WqzTB3tF2ku5TF0xjFDnRmjkLyfmk=;
+ b=FOojtFMWM4sjLpnW09hpQQHghQIkQjI0mqsvdKN0DHVelQq6UHQK0B4WP378q22kFEkI/wiur
+ VeAp1kmFX6eCsDgbd5FuXf04hSB1wdN/FZcNa3hl5BRGdf9DGJFfdy+
 X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
  pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_190621_578408_29635B7B 
-X-CRM114-Status: GOOD (  15.76  )
+X-CRM114-CacheID: sfid-20261210_190624_558781_C1E59631 
+X-CRM114-Status: GOOD (  15.92  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -81,176 +82,135 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Collect all driver-specific variables in a private driver structure,
-like it is usually done for EDAC drivers.
+Prepare for the AST2700, which has its ECC enable and DRAM type bits in
+a different register and supports DDR4 and DDR5 instead of DDR3 and
+DDR4. With these in a table, it only needs one more entry.
 
 Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
 ---
- drivers/edac/aspeed_edac.c | 50 ++++++++++++++++++++++++++++------------------
- 1 file changed, 31 insertions(+), 19 deletions(-)
+ drivers/edac/aspeed_edac.c | 45 +++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 35 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c
-index 610da8aa2a22..3a1dfe114d36 100644
+index bedfea243ce7..d8e10df5a895 100644
 --- a/drivers/edac/aspeed_edac.c
 +++ b/drivers/edac/aspeed_edac.c
-@@ -30,8 +30,10 @@
+@@ -8,6 +8,7 @@
+ #include <linux/interrupt.h>
+ #include <linux/io.h>
+ #include <linux/module.h>
++#include <linux/of.h>
+ #include <linux/of_address.h>
+ #include <linux/platform_device.h>
+ #include <linux/spinlock.h>
+@@ -29,7 +30,16 @@
  #define ASPEED_MCR_INTR_CTRL_CNT_UNREC  GENMASK(15, 12)
  #define ASPEED_MCR_INTR_CTRL_ENABLE     (BIT(0) | BIT(1))
  
--static struct regmap *aspeed_regmap;
--static int aspeed_irq;
-+struct driver_priv {
-+	struct regmap *regmap;
-+	int irq;
++struct aspeed_mc {
++	u32 conf_reg;
++	u32 conf_ecc;
++	u32 conf_dram_type;
++	enum mem_type dram_type[2];
++	unsigned long mtype_cap;
 +};
- 
- static int regmap_reg_write(void *context, unsigned int reg, unsigned int val)
- {
-@@ -147,11 +149,12 @@ static void count_un_rec(struct mem_ctl_info *mci, u8 un_rec_cnt,
- static irqreturn_t mcr_isr(int irq, void *arg)
- {
- 	struct mem_ctl_info *mci = arg;
-+	struct driver_priv *priv = mci->pvt_info;
- 	u32 rec_addr, un_rec_addr;
- 	u32 reg50, reg5c, reg58;
- 	u8  rec_cnt, un_rec_cnt;
- 
--	regmap_read(aspeed_regmap, ASPEED_MCR_INTR_CTRL, &reg50);
-+	regmap_read(priv->regmap, ASPEED_MCR_INTR_CTRL, &reg50);
- 	dev_dbg(mci->pdev, "received edac interrupt w/ mcr register 50: 0x%x\n",
- 		reg50);
- 
-@@ -162,18 +165,18 @@ static irqreturn_t mcr_isr(int irq, void *arg)
- 	dev_dbg(mci->pdev, "%d recoverable interrupts and %d unrecoverable interrupts\n",
- 		rec_cnt, un_rec_cnt);
- 
--	regmap_read(aspeed_regmap, ASPEED_MCR_ADDR_UNREC, &reg58);
-+	regmap_read(priv->regmap, ASPEED_MCR_ADDR_UNREC, &reg58);
- 	un_rec_addr = reg58;
- 
--	regmap_read(aspeed_regmap, ASPEED_MCR_ADDR_REC, &reg5c);
-+	regmap_read(priv->regmap, ASPEED_MCR_ADDR_REC, &reg5c);
- 	rec_addr = reg5c;
- 
- 	/* clear interrupt flags and error counters: */
--	regmap_update_bits(aspeed_regmap, ASPEED_MCR_INTR_CTRL,
-+	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
- 			   ASPEED_MCR_INTR_CTRL_CLEAR,
- 			   ASPEED_MCR_INTR_CTRL_CLEAR);
- 
--	regmap_update_bits(aspeed_regmap, ASPEED_MCR_INTR_CTRL,
-+	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
- 			   ASPEED_MCR_INTR_CTRL_CLEAR, 0);
- 
- 	/* process recoverable and unrecoverable errors */
-@@ -183,7 +186,7 @@ static irqreturn_t mcr_isr(int irq, void *arg)
- 	if (!rec_cnt && !un_rec_cnt)
- 		dev_dbg(mci->pdev, "received edac interrupt, but did not find any ECC counters\n");
- 
--	regmap_read(aspeed_regmap, ASPEED_MCR_INTR_CTRL, &reg50);
-+	regmap_read(priv->regmap, ASPEED_MCR_INTR_CTRL, &reg50);
- 	dev_dbg(mci->pdev, "edac interrupt handled. mcr reg 50 is now: 0x%x\n",
- 		reg50);
- 
-@@ -192,6 +195,8 @@ static irqreturn_t mcr_isr(int irq, void *arg)
- 
- static int config_irq(void *ctx, struct platform_device *pdev)
- {
-+	struct mem_ctl_info *mci = ctx;
-+	struct driver_priv *priv = mci->pvt_info;
- 	int irq;
- 	int rc;
- 
-@@ -205,10 +210,10 @@ static int config_irq(void *ctx, struct platform_device *pdev)
- 	if (rc)
- 		return rc;
- 
--	aspeed_irq = irq;
-+	priv->irq = irq;
- 
- 	/* enable interrupts */
--	regmap_update_bits(aspeed_regmap, ASPEED_MCR_INTR_CTRL,
-+	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
- 			   ASPEED_MCR_INTR_CTRL_ENABLE,
- 			   ASPEED_MCR_INTR_CTRL_ENABLE);
- 
-@@ -217,6 +222,7 @@ static int config_irq(void *ctx, struct platform_device *pdev)
- 
++
+ struct driver_priv {
++	const struct aspeed_mc *mc;
+ 	void __iomem *regs;
+ 	/* serializes register updates */
+ 	spinlock_t lock;
+@@ -196,12 +206,13 @@ static int config_irq(void *ctx, struct platform_device *pdev)
  static int init_csrows(struct mem_ctl_info *mci)
  {
-+	struct driver_priv *priv = mci->pvt_info;
+ 	struct driver_priv *priv = mci->pvt_info;
++	const struct aspeed_mc *mc = priv->mc;
  	struct csrow_info *csrow = mci->csrows[0];
  	u32 nr_pages, dram_type;
  	struct dimm_info *dimm;
-@@ -248,7 +254,7 @@ static int init_csrows(struct mem_ctl_info *mci)
+ 	struct device_node *np;
+ 	struct resource r;
+-	u32 reg04;
++	u32 conf;
+ 	int rc;
+ 
+ 	/* retrieve info about physical memory from device tree */
+@@ -227,8 +238,8 @@ static int init_csrows(struct mem_ctl_info *mci)
  	nr_pages = resource_size(&r) >> PAGE_SHIFT;
  	csrow->last_page = csrow->first_page + nr_pages - 1;
  
--	regmap_read(aspeed_regmap, ASPEED_MCR_CONF, &reg04);
-+	regmap_read(priv->regmap, ASPEED_MCR_CONF, &reg04);
- 	dram_type = (reg04 & ASPEED_MCR_CONF_DRAM_TYPE) ? MEM_DDR4 : MEM_DDR3;
+-	reg04 = readl(priv->regs + ASPEED_MCR_CONF);
+-	dram_type = (reg04 & ASPEED_MCR_CONF_DRAM_TYPE) ? MEM_DDR4 : MEM_DDR3;
++	conf = readl(priv->regs + mc->conf_reg);
++	dram_type = mc->dram_type[!!(conf & mc->conf_dram_type)];
  
  	dimm = csrow->channels[0]->dimm;
-@@ -267,7 +273,9 @@ static int aspeed_probe(struct platform_device *pdev)
+ 	dimm->mtype = dram_type;
+@@ -244,20 +255,25 @@ static int init_csrows(struct mem_ctl_info *mci)
+ 
+ static int aspeed_probe(struct platform_device *pdev)
  {
- 	struct device *dev = &pdev->dev;
++	const struct aspeed_mc *mc;
  	struct edac_mc_layer layers[2];
-+	struct driver_priv *priv;
+ 	struct driver_priv *priv;
  	struct mem_ctl_info *mci;
-+	struct regmap *regmap;
  	void __iomem *regs;
- 	u32 reg04;
+-	u32 reg04;
++	u32 conf;
  	int rc;
-@@ -276,13 +284,13 @@ static int aspeed_probe(struct platform_device *pdev)
+ 
++	mc = of_device_get_match_data(&pdev->dev);
++	if (!mc)
++		return -ENODEV;
++
+ 	regs = devm_platform_ioremap_resource(pdev, 0);
  	if (IS_ERR(regs))
  		return PTR_ERR(regs);
  
--	aspeed_regmap = devm_regmap_init(dev, NULL, (__force void *)regs,
--					 &aspeed_regmap_config);
--	if (IS_ERR(aspeed_regmap))
--		return PTR_ERR(aspeed_regmap);
-+	regmap = devm_regmap_init(dev, NULL, (__force void *)regs,
-+				  &aspeed_regmap_config);
-+	if (IS_ERR(regmap))
-+		return PTR_ERR(regmap);
- 
  	/* bail out if ECC mode is not configured */
--	regmap_read(aspeed_regmap, ASPEED_MCR_CONF, &reg04);
-+	regmap_read(regmap, ASPEED_MCR_CONF, &reg04);
- 	if (!(reg04 & ASPEED_MCR_CONF_ECC)) {
+-	reg04 = readl(regs + ASPEED_MCR_CONF);
+-	if (!(reg04 & ASPEED_MCR_CONF_ECC)) {
++	conf = readl(regs + mc->conf_reg);
++	if (!(conf & mc->conf_ecc)) {
  		dev_err(&pdev->dev, "ECC mode is not configured in u-boot\n");
  		return -EPERM;
-@@ -298,10 +306,13 @@ static int aspeed_probe(struct platform_device *pdev)
- 	layers[1].size = 1;
- 	layers[1].is_virt_csrow = false;
- 
--	mci = edac_mc_alloc(0, ARRAY_SIZE(layers), layers, 0);
-+	mci = edac_mc_alloc(0, ARRAY_SIZE(layers), layers, sizeof(*priv));
- 	if (!mci)
+ 	}
+@@ -277,11 +293,12 @@ static int aspeed_probe(struct platform_device *pdev)
  		return -ENOMEM;
  
-+	priv = mci->pvt_info;
-+	priv->regmap = regmap;
-+
+ 	priv = mci->pvt_info;
++	priv->mc = mc;
+ 	priv->regs = regs;
+ 	spin_lock_init(&priv->lock);
+ 
  	mci->pdev = &pdev->dev;
- 	mci->mtype_cap = MEM_FLAG_DDR3 | MEM_FLAG_DDR4;
+-	mci->mtype_cap = MEM_FLAG_DDR3 | MEM_FLAG_DDR4;
++	mci->mtype_cap = mc->mtype_cap;
  	mci->edac_ctl_cap = EDAC_FLAG_SECDED;
-@@ -346,12 +357,13 @@ static int aspeed_probe(struct platform_device *pdev)
- static void aspeed_remove(struct platform_device *pdev)
- {
- 	struct mem_ctl_info *mci = platform_get_drvdata(pdev);
-+	struct driver_priv *priv = mci->pvt_info;
+ 	mci->edac_cap = EDAC_FLAG_SECDED;
+ 	mci->scrub_cap = SCRUB_FLAG_HW_SRC;
+@@ -337,10 +354,18 @@ static void aspeed_remove(struct platform_device *pdev)
+ 	edac_mc_free(mci);
+ }
  
- 	/* disable interrupts */
--	regmap_update_bits(aspeed_regmap, ASPEED_MCR_INTR_CTRL,
-+	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
- 			   ASPEED_MCR_INTR_CTRL_ENABLE, 0);
++static const struct aspeed_mc ast2400_mc = {
++	.conf_reg = ASPEED_MCR_CONF,
++	.conf_ecc = ASPEED_MCR_CONF_ECC,
++	.conf_dram_type = ASPEED_MCR_CONF_DRAM_TYPE,
++	.dram_type = { MEM_DDR3, MEM_DDR4 },
++	.mtype_cap = MEM_FLAG_DDR3 | MEM_FLAG_DDR4,
++};
++
+ static const struct of_device_id aspeed_of_match[] = {
+-	{ .compatible = "aspeed,ast2400-sdram-edac" },
+-	{ .compatible = "aspeed,ast2500-sdram-edac" },
+-	{ .compatible = "aspeed,ast2600-sdram-edac" },
++	{ .compatible = "aspeed,ast2400-sdram-edac", .data = &ast2400_mc },
++	{ .compatible = "aspeed,ast2500-sdram-edac", .data = &ast2400_mc },
++	{ .compatible = "aspeed,ast2600-sdram-edac", .data = &ast2400_mc },
+ 	{},
+ };
  
--	free_irq(aspeed_irq, mci);
-+	free_irq(priv->irq, mci);
- 
- 	/* free resources */
- 	edac_mc_del_mc(&pdev->dev);
 
 -- 
 2.34.1
