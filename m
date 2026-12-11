@@ -2,89 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79BD3606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 18:15:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B31E5606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 18:15:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gDnpM0FX;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAZvhNvp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Yc9T8vdX;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7/wI2rJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YSdZUbauRxDNm/DEfqUC22BPAU88uPFfIGNLtcrBhMU=; b=gDnpM0FXrVvfN8AQMsMRErKXHi
-	YmowqX05YORfujwFfXcl+Gm95rznYE++KmkaUCqjvBpBqNFYh3dZRMGIItLAzZ8gu95go0ciPAyES
-	64cDzCnD465a/c4F2gdW2SQ0LXnFcf4LC2RPU+/LZfNdUWzBV3XZL2KsOxom4PiQtsq7p0bQqliUh
-	HS04TWCD+Zk8D0Rihl1oGMJs2WkgqcCrJAd8WklURwrk+OhWCX62Tmyu5XD2EDgtefNiGGi09BH02
-	pbc/7VZZFnMjZ59G++Yp6G1pIIlLGLHn3vPRB3XXgyVddvb2q+zLJQMesTtY8Aryb96Qy4JMgKkNo
-	bXUxljJQ==;
+	bh=p5f5I5KXAR1nYvrh/P7USyj6K5xPss/kKgVgk3CWRRA=; b=Yc9T8vdXTXJPxUDqJtWlSANyNp
+	oRIsCBpLpz69Js0YHFE5mnth2l0WhftmqK3FbvotHc1wbI0VYbh3dy3JclQi32OSHnWWMFzjQJyUp
+	unKN8edS/Noa0SJnJlVRGNjkdCeQWk1hPBDy9L7Kv9cmZpGuReZ7M2evwQmfMUjJUokv/o7Blc0/G
+	yN6znK7xWSg4h9n08Ls5zvfwOWrVbB6N/ciryqhXoPA93+P6Hewzdgie4EjUxBzWCme0gdqid5aqr
+	cyHMI/Q1XnvtGS/BzDAJEhcb7cp1HvVFuTIqYC02K1hXmX9ddMOgWXUpr7DIG5mpnexbGTIM2q4y8
+	zXhQXhPA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc593-00000001bkc-3HQc;
-	Fri, 11 Dec 2026 18:15:01 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xc598-00000001bpB-0g09;
+	Fri, 11 Dec 2026 18:15:06 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc58y-00000001bfq-31cJ;
-	Fri, 11 Dec 2026 18:14:56 +0000
+	id 1xc58z-00000001bgL-1geU;
+	Fri, 11 Dec 2026 18:14:57 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2816240E31;
+	by sea.source.kernel.org (Postfix) with ESMTP id D31B042D92;
 	Fri, 11 Dec 2026 18:14:56 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797012896;
-	b=lbj89woAd7N1zXS51LjkOS4iBTUa+Vbys644ufcNNBIQRdo8G7t4AF74b64+F3FkTI4M
-	 3sry+mbHUQSH/eh4nH7k51ZmdvjtKdBj0RiDhJCs1ZDdJ7uE3ab07FHXNGwlZvpzXpbU2
-	 Z903tD0xkRGuyiCeCQ4wSN9si8qItYrCZNtnhSTjUyulljwLpDdK2vr8gn7MAkf6cNz1c
-	 jqiO55xRgENzdKF2gdgYbIVX7Tkdhh+0czfUIOzFAPBiHWjxO4qVDK/puTwCAa3VaRWut
-	 u43J9ZqAI0IOo6aarsbN0htts+cyZFg1KDarGi1Ai4eo1BM9jjyLdBtzE7gKh8JXCVA==
+	b=DdB42y6mmDXfe3gBtQ3JOLmjK1qRsJwiOQkNAsPe5F1srYENz1CDM6/qcFfEq4j0inXw
+	 ATNUndWjOMSY7jaI79TfYGE/gkCgDTAJETXxogTmKe2cgXkzu1XwgHfAw5qxHqZv3Tugv
+	 +8UDkK7PwKUyUirFny2pskNNJklxHjyuDj8ETHelDDjqeS9yT7219DvmYKYoDjNwOKYxH
+	 EGlgzdN0hluIXhEP9qBAGuYWfiFb0vaMTwhQT39ayaG/TU4n8Gmw2WI9f6M3JgyaYzomC
+	 ECbVVFEhsrIiPP2tzotfkgWkjn92QVqt6vv1LMd3J1JB3vvafeBPuUyU+f3dxk8hw/g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797012896;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=YSdZUbauRxDNm/DEfqUC22BPAU88uPFfIGNLtcrBhMU=;
-	b=VlnWnCip9TbjSFKsn0aNe7XWEM9UNQGLBF8ULwA9rnI+BnDmHnopfwFMU7rgKCEpQDKK
-	 MauC2UhRZR2cRhq9iZzTS4/xRaF2RKAIzAcEleyXl/ij2QITWnmWWLGt/QgzyPRWTbDhM
-	 iivFK8HId509WoH61q7dIgh4xES5r0uoV8EwGjmchDW/xhEGVtjyUPojOTJswQ+8JKjEX
-	 1PmdZG5O4YUcgZBBVnVBiYv/Lil+m00TF2vbu4ejKsMAQoiO296tb5IZVSXdFr8RGXHFK
-	 JQlTQqtCmYCIFSytqd4iEbc57EMAFDf4dNgZulh3Dj0pLkOSlR5E+k4znpPwwxU2xtQ==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=p5f5I5KXAR1nYvrh/P7USyj6K5xPss/kKgVgk3CWRRA=;
+	b=KZxIW6RAy+cs4Kdfz01ATnVIVnoKcrS8M27pji38Je9DDPKBhz7bb71PWkTxw/5/fYFy
+	 GMZtBTSoRJWRlrAZv0t4r1N7faf97jYyqg4vULwyOYr0jy5D/1A8EoV+8NlTQ0MzHCUpu
+	 kmsRYvSs2Vqn7SpgvyLTypF3taXpiw3HRESpsCYWRJupAwBtUqgZ5GeNAy/x9JDL0pZ77
+	 0BVzCOfNL3Y+tblG0ChVil4YnGXfarNqV1MfAkU4cIeJoX9kfnj5t5I9hTcNEl5q1Cz1D
+	 nWXGVtmB9iEJytZHIvHX5m5rCL+5EbKpSNtsjCCYZ6KlhtQxw9X8Ww0kALV+UsBabig==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6CC861F01562;
-	Fri, 11 Dec 2026 18:14:55 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2F5301F01565;
+	Fri, 11 Dec 2026 18:14:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797012896;
-	bh=YSdZUbauRxDNm/DEfqUC22BPAU88uPFfIGNLtcrBhMU=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=oAZvhNvpgCZbW45dgaozH9KK1HdnTABDh2oU8w7SNOAeuPv/3L7b33jepDsfv/dRa
-	 FrByByf/3OXPF6I6MdgDXurABbr7AEmVgVhvT3fMQM22eKfGSKq5WL9i+fyE3A3KHi
-	 NIUGTdWZU64/WCn5OeYDc/04jdhEpH1gDQK7IODXUOXD5ONhny5MfdsC8UVJyL0l6K
-	 o6GDIAKGJnlgliHkfqPezGRvJIfjabYHRu37bZB9birVNNYnf1VP72k+pL+q0YIdhE
-	 Jg0403mctPz2h9USnrHQ1TuWshjLwCNAbo2lMpNZ5ZyO9mDRyb5WdoXQWUvpLcaXiu
-	 qtla3putxHMFA==
+	bh=p5f5I5KXAR1nYvrh/P7USyj6K5xPss/kKgVgk3CWRRA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=T7/wI2rJRWmg/cGXWrlJr2uZu28JuND5wBwm7BuBQiiCWfPF0xNDReRWloJAyZi1P
+	 iqyriWLNtlUTBE9BH7Sdv18WC3ZiDqxmPuj5B8Z9FnxqKu7kB00NFqDpK7ilW4NHlu
+	 4j+Cu9kD7h9Gfa63ZaymSeVcjSjpiGR4JeK55qlrRJWWNo1d29CGdeb1ON0JQKyUub
+	 xQneEGFOLYnAdKisMIYDkKXUlekwaFQ3tj/DDPBuHpUN0QUr5h6Gx+CgRDV9CNH/Kk
+	 vafsAQPjzj6/gTt4tOtMfgfN1u+5ryUR4E2aQo9EKGUqXAvvRqmOrjF4uRX2oZWCga
+	 gYbqlMXJvCFRQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BD2B65297D;
-	Fri, 11 Dec 2026 18:14:54 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A698152999;
+	Fri, 11 Dec 2026 18:14:55 +0000 (UTC)
 From: Will Martindale via B4 Relay <devnull+wmartindale.gmail.com@kernel.org>
-Subject: [PATCH 0/2] arm64: dts: broadcom: bcm2712: rpi-5: Pass the Wi-Fi
- and Bluetooth addresses
-Date: Fri, 11 Dec 2026 10:14:48 -0800
-Message-Id: <20261211-rpi5-wifi-bt-address-v1-0-63c92e781bb8@gmail.com>
+Date: Fri, 11 Dec 2026 10:14:50 -0800
+Subject: [PATCH 2/2] arm64: dts: broadcom: bcm2712: rpi-5: Add bluetooth
+ alias and local-bd-address
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQ6CMAyA4VchPdtkW+IkvorhwNZO6gFJi2hCe
- HcHHL/D/69grMIG92YF5UVM3mOFvzSQh358MgpVQ3Ah+uA96iRX/EoRTDP2RMpm6CJxdO0tUS5
- Q00m5yO/YPrrT9kkvzvP+gm37A0ZoNwV4AAAA
-X-Change-ID: 20261211-rpi5-wifi-bt-address-06de6087bdcf
+Message-Id: <20261211-rpi5-wifi-bt-address-v1-2-63c92e781bb8@gmail.com>
+References: <20261211-rpi5-wifi-bt-address-v1-0-63c92e781bb8@gmail.com>
+In-Reply-To: <20261211-rpi5-wifi-bt-address-v1-0-63c92e781bb8@gmail.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Florian Fainelli <florian.fainelli@broadcom.com>, 
@@ -98,16 +95,17 @@ Cc: devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
  Dave Stevenson <dave.stevenson@raspberrypi.com>, 
  linux-kernel@vger.kernel.org, Will Martindale <wmartindale@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797012894; l=4153;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797012894; l=2214;
  i=wmartindale@gmail.com; s=20261211; h=from:subject:message-id;
- bh=1MoYuOq7Z6pZ2Yfa9g8oc7w2lYHhtN2sirRPJdLbNA8=;
- b=AQ2O1uelKf7hDMf6oQf8MFnSeCcA3b6oFnqC6KiLDNvRe4qU01fkZA7Ckz+qyLROFwmBRYhO+
- boeUxGRSrAQANOm1jDrsfTDJO4i7zKrBWDctSKBTIONcRFVqWkyGZqa
+ bh=KuCXTxmApCMunYCL6xbz+p81UEU45Pix+kdvFtnCEzs=;
+ b=vFv4Odpdjuen7cgmY0464fvwMSW8T03cYoNac9nqvpaG2oPoTffzwGtt5yyG3ClsCJW0jfEVE
+ gIn7UAktf80CkQX2h6rhfe/W1slvnOly1Y2Vgi/PA+YO23KMbShgzVr
 X-Developer-Key: i=wmartindale@gmail.com; a=ed25519;
  pk=9AYVTFwIAYubaIQFzHClG/JF10FmJwR8KY7CJ9qkaFs=
 X-Endpoint-Received: by B4 Relay for wmartindale@gmail.com/20261211 with
  auth_id=1846
 X-Original-From: Will Martindale <wmartindale@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -127,95 +125,61 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Raspberry Pi bootloader passes the board's Wi-Fi and Bluetooth
-addresses to the kernel in the local-mac-address and local-bd-address
-properties of the nodes that the wifi0 and bluetooth aliases point to.
-It fills in a property that is already there and does not create one.
-The Raspberry Pi 5 device tree has neither the aliases nor the
-properties, so every board has the same Wi-Fi address
-(b8:27:eb:74:f2:6c, from the NVRAM file in linux-firmware) and the same
-Bluetooth address (43:45:C0:00:1F:AC, the BCM4345C0 default).
+From: Will Martindale <wmartindale@gmail.com>
 
-Patch 1 is the Wi-Fi half. It stands on its own, has an effect today
-and carries a Fixes tag.
+The Raspberry Pi bootloader passes the board's Bluetooth address to the
+kernel in the local-bd-address property of the node that the bluetooth
+alias points to. It fills in a property that is already there and does
+not create one. The Raspberry Pi 5 device tree has neither the alias
+nor the property, so the controller keeps the BCM4345C0 default
+address, 43:45:C0:00:1F:AC, which is the same on every board.
 
-Patch 2 is the Bluetooth half. It depends on two changes that are in
-linux-next (ids as of next-20261210) and not yet in mainline, so it has
-no Fixes tag and is not meant for stable:
+Add the alias, and an all-zero local-bd-address for the bootloader to
+fill in. An all-zero address is ignored, so nothing changes when the
+property is left as it is.
 
-  6154ee87a3e4 ("dt-bindings: bluetooth: brcm: Allow a platform BD
-  address"). Without it dtbs_check rejects local-bd-address in this
-  node.
+The property is allowed in this node since "dt-bindings: bluetooth:
+brcm: Allow a platform BD address". The address is used once btbcm
+treats the BCM4345C0 default address as invalid ("Bluetooth: btbcm: Add
+default address for BCM4345C0"). Without a local-bd-address that change
+would leave the controller unconfigured on this board. Both changes are
+in linux-next.
 
-  e0658261d1d2 ("Bluetooth: btbcm: Add default address for BCM4345C0").
-  It makes the kernel use the property on this board. With it and no
-  valid local-bd-address the controller is left unconfigured, as far as
-  I can tell from hci_bcm.c and hci_sync.c, so it may be worth having
-  patch 2 in the same release.
+The all-zero property was part of the first posting of this node [1].
+It was dropped when a review comment asked to, and because the binding
+did not allow it then. It turns out to be needed: with the alias alone,
+the bootloader (2025-05-08) adds no address. The Raspberry Pi kernel
+tree (rpi-6.12.y) has both the alias and the property.
 
-Tested on a Raspberry Pi 5 Model B Rev 1.0 (8 GB, BCM2712 C1, bootloader
-2025-05-08) with v7.3.6, the DTB loaded by the Raspberry Pi bootloader
-and the kernel started through EDK2:
-
-  unpatched:     neither property; Wi-Fi address b8:27:eb:74:f2:6c
-  aliases only:  the same, the bootloader creates neither property
-  both patches:  the bootloader fills in both properties. The Wi-Fi
-                 interface has the address from local-mac-address (the
-                 Ethernet address + 1) and connects with it.
-                 local-bd-address holds the Ethernet address + 2, least
-                 significant byte first.
-
-Patch 1 was not booted on its own. The Bluetooth half is not tested
-beyond the property being filled in: v7.3.6 does not read
-local-bd-address on this board, and I have not booted linux-next. I
-have no D0 board to boot.
-
-dtbs_check (dtschema 2026.12) for bcm2712-rpi-5-b.dtb and
-bcm2712-d-rpi-5-b.dtb:
-
-  next-20261210: no warnings before the series, none after patch 1,
-                 none after patch 2
-  v7.3.6:        no new warning after patch 1. Patch 2 adds "Unevaluated
-                 properties are not allowed ('local-bd-address' was
-                 unexpected)" for both, as expected without
-                 6154ee87a3e4.
-
-With a wifi0 alias systemd (262 here) names the interface wld0 instead
-of wlan0.
-
-Both all-zero properties were in the first posting of these nodes [2]
-[3]. A review comment on each asked to drop them, dtbs_check rejected
-local-bd-address at the time, and the nodes were merged without them.
-They turn out to be needed: the "aliases only" result above shows that
-the bootloader does not create them. The Raspberry Pi kernel tree
-(rpi-6.12.y) has both aliases and both properties.
-
-This touches the aliases node that "arm64: dts: broadcom: reorganise the
-bcm2712 dts" [1] moves to bcm2712-rpi.dtsi. I am happy to rebase onto
-that series if it goes in first.
-
-An AI coding assistant (Claude) helped me find the cause and write these
-patches. The tests above were run on my own board.
-
-[1] https://lore.kernel.org/all/20261209153639.727669-1-pbrobinson@gmail.com/
-[2] https://lore.kernel.org/all/20240731062814.215833-7-iivanov@suse.de/
-[3] https://lore.kernel.org/all/20240731062814.215833-8-iivanov@suse.de/
-
+Link: https://lore.kernel.org/all/20240731062814.215833-8-iivanov@suse.de/ [1]
 Signed-off-by: Will Martindale <wmartindale@gmail.com>
 ---
-Will Martindale (2):
-      arm64: dts: broadcom: bcm2712: rpi-5: Add wifi0 alias and local-mac-address
-      arm64: dts: broadcom: bcm2712: rpi-5: Add bluetooth alias and local-bd-address
+ arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi | 2 ++
+ 1 file changed, 2 insertions(+)
 
- arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi | 4 ++++
- 1 file changed, 4 insertions(+)
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261211-rpi5-wifi-bt-address-06de6087bdcf
+diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
+index 14cbdaa89..462dc0b12 100644
+--- a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
++++ b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
+@@ -11,6 +11,7 @@ / {
+ 	model = "Raspberry Pi 5";
+ 
+ 	aliases {
++		bluetooth = &bluetooth;
+ 		serial10 = &uart10;
+ 		wifi0 = &wifi;
+ 	};
+@@ -239,6 +240,7 @@ &uarta {
+ 
+ 	bluetooth: bluetooth {
+ 		compatible = "brcm,bcm43438-bt";
++		local-bd-address = [00 00 00 00 00 00];
+ 		max-speed = <3000000>;
+ 		shutdown-gpios = <&gio 29 GPIO_ACTIVE_HIGH>;
+ 	};
 
-Best regards,
---  
-Will Martindale <wmartindale@gmail.com>
+-- 
+2.56.1
 
 
 
