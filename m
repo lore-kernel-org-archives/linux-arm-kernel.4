@@ -2,74 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685A9606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 17:13:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4533A606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 17:15:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WV5Pbtqa;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjW2UFtZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hGJY2A1t;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIv8IeK7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=f0qXyTknp7zllKlRxkB3jAbsc3m1xn2Z4NOaDHqB/JU=; b=WV5PbtqadcgyMq
-	DVi+QnRgBckow2FSkt/ybVfJ63F+6LsY9F7n/Q1lk9LHPF5O89jA64N320XCqv/uazNgEMxdAb21e
-	DBrSQS4L5vXqjBKx5GGi5Q1axBMOU83tWpJcYh/Qe+ewr+H6226jm46y194L3smGbDtD7wCiLSPXn
-	SqBABNRvPOP5Wo1lOHzsZ3n+N4yKk+LyVVDNEizRI+xqjteWq04Bvc6oGmiq9obfrljT3RPjWh0hm
-	DTBqTfFziyufSHZLigMA/n2/w2/Z9Kv4kyNJYynUWtkHdaMF4cfhnVMk3J0Tfs14eT/1iL6DlF/Gh
-	eeNTrIeo57YaKhzc5nXg==;
+	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=NWtxNyXyoRhkOND5DWfhfbHPprg517Pybb/6aX3LYCw=; b=hGJY2A1tbStgEP5jDEgxX8mst8
+	7OZMLGor8xZYFYl/vvHFfcMMM1SKyDFA9kZZX83n1tT09a12XvEAsdpuW1E8XBW0Hq2TKMmFkCfkO
+	O0PD/eJOXkCbo7jq1PXy//nbvmCQiAoISfuM4qxmdHlR8CkS6bGBcUfrd6IkSnwrFw3sz8QNC4Or1
+	PAd3Wd6IjMJhrijNOPdIaVuG994I+Js/i6MWpEjJLTFgPqRKWFlvwnONKSjuRWJI3sqJ4pBv2LPWo
+	gM4ziwstN5pgcKhNGNJ9pXFkvo7i2a8z0bJkcobXpdTRDP/NAmgX8tjPycOWQcxxY4HXwyhaDLGJ/
+	hkzpH5gg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4BO-00000001PdD-3m7Z;
-	Fri, 11 Dec 2026 17:13:22 +0000
+	id 1xc4DV-00000001Pmu-0jYY;
+	Fri, 11 Dec 2026 17:15:33 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4BO-00000001Pd1-0QKY;
-	Fri, 11 Dec 2026 17:13:22 +0000
+	id 1xc4DU-00000001Pml-12ts
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 11 Dec 2026 17:15:32 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 421D962E2E;
-	Fri, 11 Dec 2026 17:13:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 860351F01568;
-	Fri, 11 Dec 2026 17:13:19 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A390063734;
+	Fri, 11 Dec 2026 17:15:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1B961F01568;
+	Fri, 11 Dec 2026 17:15:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797009201;
-	bh=f0qXyTknp7zllKlRxkB3jAbsc3m1xn2Z4NOaDHqB/JU=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=DjW2UFtZKI0oWA9tEJNgADZQrPLXfygLPOJscFMVWdOWFkubWclsn95meo+7p6Il7
-	 PLuAYXgKNtqxDIlqVpVwU1Qz4BOKvj02wFiSYXonnHFMwpuW8XYwjWlQJbAwWPUaEd
-	 PO35HDlOSPZ4rfm1HDdsZrRR253qBIpXrh+3JBLvGDvAF6QY9kZtm51WAchj+6GlaM
-	 LbNS2a3baEXaxhjB1DZb2AVLj0YEt7flmnE1Y0XC2tQQG5eRy3LhUl1lAREu3z3AGD
-	 Kr1n2u+FAKs85nMEW9QBqQMkDleioOgIxQnAqX7A8y7V0tu9GldQfPABwdLulsraKc
-	 zTGSWelnUAkBQ==
-From: Brian Masney <masneyb@kernel.org>
-To: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
- florian.fainelli@broadcom.com, rjui@broadcom.com, sbranden@broadcom.com, 
- mturquette@baylibre.com, eric@anholt.net, swarren@wwwdotorg.org, 
- Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: bcm-kernel-feedback-list@broadcom.com, linux-clk@vger.kernel.org, 
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- masneyb@kernel.org
-In-Reply-To: <20261210130901.211298-1-liguangshuo@mail.sdu.edu.cn>
-References: <20261210130901.211298-1-liguangshuo@mail.sdu.edu.cn>
-Subject: Re: [PATCH v2 0/2] clk: bcm2835: Prevent manual unbind of the
- clock drivers
-Message-Id: <179700919288.65042.2202778065163044783.b4-ty@b4>
-Date: Fri, 11 Dec 2026 12:13:12 -0500
+	s=k20260515; t=1797009331;
+	bh=NWtxNyXyoRhkOND5DWfhfbHPprg517Pybb/6aX3LYCw=;
+	h=From:To:Cc:Subject:Date;
+	b=cIv8IeK7hmmHGnEFe0sRlLwqJDU7RsvK7+VAlSQXqqzqh+yXWSNBCWeRXCjW6Hvix
+	 05tBbDZrLvtLHMGUEuOxANOsFEwPSvkfPMvbKdcQCACK2DIZeEJ2VxU9mWbprUFoX+
+	 U/J2LDnE2AQjfLOC1St4PPIDpM1GcPdvEhyXfior/BwPqK29TFLnx507FLEQZhZg3w
+	 LSRth27kUDqRk27J4HijI/kENXjoC2huto6vXai+BOIbSkOMfWGeYncLJYVBuYjnYy
+	 DaD0n1zu/CNNddqw5Nh/m4HSujA5XB60zXa1AnGGXLHYHs5MJx2l/oKCz8s1/KFzhG
+	 iLBPcWhGZJNqQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	=?UTF-8?q?Horia=20Geant=C4=83?= <horia.geanta@nxp.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ashish Kalra <ashish.kalra@amd.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Brijesh Singh <brijesh.singh@amd.com>,
+	Bulent Abali <abali@us.ibm.com>,
+	Changwei Zou <changwei.zou@canonical.com>,
+	Dan Streetman <ddstreet@ieee.org>,
+	Dhananjay Phadke <dphadke@linux.microsoft.com>,
+	Evgeniy Polyakov <johnpol@2ka.mipt.ru>,
+	Gary R Hook <gary.hook@amd.com>,
+	Haren Myneni <haren@us.ibm.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Joel Stanley <joel@jms.id.au>,
+	Johnny Huang <johnny_huang@aspeedtech.com>,
+	Kim Phillips <kim.phillips@freescale.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-aspeed@lists.ozlabs.org,
+	linux-crypto@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Neal Liu <neal_liu@aspeedtech.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Pankaj Gupta <pankaj.gupta@nxp.com>,
+	Paul Louvel <paul.louvel@bootlin.com>,
+	Robert Jennings <rcj@linux.vnet.ibm.com>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Sahil Malhotra <sahil.malhotra@nxp.com>,
+	Seth Jennings <sjenning@linux.vnet.ibm.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Tan Siewert <tan.siewert@9elements.com>,
+	Thara Gopinath <thara.gopinath@linaro.org>,
+	Thomas Huth <thuth@redhat.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Tudor Ambarus <tudor-dan.ambarus@nxp.com>
+Subject: [PATCH 00/12] crypto: Fix DMA mapping, bounds, and error-path issues (batch 2)
+Date: Fri, 11 Dec 2026 17:14:07 +0000
+Message-ID: <20261211171522.144882-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=872; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=TGLpLHnurJx+u0uwW+nXtteok8S7eRz0aa22kVglNhY=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJl9LXe3tm9ep6z9a7L/pVyxtMvPGiLmrz7UaN6C+dO+
- Ucr9NWedpSyMIhxMciKKbIsyTUqiEhdZXvvjiYLzBxWJpAhDFycAjCRJdsYGd666uyIiWA1NWfQ
- u8PJZvCtTiZrzbxrT8otZywVn1wQ5cDw37+yJtew7+VsDfYgNsVbC37oHFns/WDOkvsK3Nllv9Z
- w8wIA
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,36 +108,88 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+These issues were reported by Sashiko.
 
-On Thu, 10 Dec 2026 21:08:59 +0800, Guangshuo Li wrote:
-> clk: bcm2835: Prevent manual unbind of the clock drivers
-> 
-> Both built-in BCM2835 clock drivers leave clocks registered on unbind.
-> Disable manual unbind for both so the clocks retain their register
-> mappings and provider data.
-> 
-> Changes in v2:
->   - Suppress manual unbind in both drivers as suggested by Brian.
->     Managing the OF providers alone would still leave gates registered.
->   - Link to v1: https://lore.kernel.org/linux-clk/20261128-f81b700d6c-u05-0@mail.sdu.edu.cn/
-> 
-> [...]
+This second crypto batch fixes twelve DMA-mapping, bounds-checking,
+buffer-lifetime, and error-unwind bugs across crypto drivers.
 
-Applied, thanks!
+Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: "Horia Geantă" <horia.geanta@nxp.com>
+Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>
+Cc: Ashish Kalra <ashish.kalra@amd.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Billy Tsai <billy_tsai@aspeedtech.com>
+Cc: Brijesh Singh <brijesh.singh@amd.com>
+Cc: Bulent Abali <abali@us.ibm.com>
+Cc: Changwei Zou <changwei.zou@canonical.com>
+Cc: Dan Streetman <ddstreet@ieee.org>
+Cc: Dhananjay Phadke <dphadke@linux.microsoft.com>
+Cc: Evgeniy Polyakov <johnpol@2ka.mipt.ru>
+Cc: Gary R Hook <gary.hook@amd.com>
+Cc: Haren Myneni <haren@us.ibm.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>
+Cc: Joel Stanley <joel@jms.id.au>
+Cc: Johnny Huang <johnny_huang@aspeedtech.com>
+Cc: Kim Phillips <kim.phillips@freescale.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-aspeed@lists.ozlabs.org
+Cc: linux-crypto@vger.kernel.org
+Cc: linuxppc-dev@lists.ozlabs.org
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Neal Liu <neal_liu@aspeedtech.com>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Pankaj Gupta <pankaj.gupta@nxp.com>
+Cc: Paul Louvel <paul.louvel@bootlin.com>
+Cc: Robert Jennings <rcj@linux.vnet.ibm.com>
+Cc: Ryan Chen <ryan_chen@aspeedtech.com>
+Cc: Sahil Malhotra <sahil.malhotra@nxp.com>
+Cc: Seth Jennings <sjenning@linux.vnet.ibm.com>
+Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: Tan Siewert <tan.siewert@9elements.com>
+Cc: Thara Gopinath <thara.gopinath@linaro.org>
+Cc: Thomas Huth <thuth@redhat.com>
+Cc: Tom Lendacky <thomas.lendacky@amd.com>
+Cc: Tudor Ambarus <tudor-dan.ambarus@nxp.com>
 
-[1/2] clk: bcm2835: aux: Disable manual unbind
-      https://git.kernel.org/clk/linux/c/c7775de9f51a
-[2/2] clk: bcm2835: Disable manual unbind of the CPRMAN driver
-      https://git.kernel.org/clk/linux/c/25547fcb3b2d
+Lee Jones (12):
+  crypto: caam - Check sg_nents_for_len() errors in rsa_edesc_alloc()
+  crypto: aspeed - Use software fallback when cryptlen exceeds DMA
+    buffer size
+  crypto: qce - Do not free unallocated dst_tbl on CCM decrypt error
+    path
+  crypto: nx - Account for hdrsize when sizing compress() bounce output
+  crypto: nx - Avoid 32-bit unsigned overflow in decompress() input
+    check
+  crypto: ccp - Validate firmware-returned blob lengths before
+    copy_to_user()
+  crypto: talitos - Include eptr upper bits in
+    unmap_single_talitos_ptr()
+  crypto: talitos - Check dma_mapping_error() in talitos_edesc_alloc()
+  crypto: talitos - Check dma_mapping_error() in AEAD setkey handlers
+  crypto: talitos - Check dma_map_sg() return values in ipsec_esp()
+  crypto: talitos - Check dma_map_sg() return values in
+    common_nonsnoop()
+  crypto: talitos - Sync SEC1 bounce buffer for CPU before reading
 
-Best regards,
+ drivers/crypto/aspeed/aspeed-hace-crypto.c |   3 +-
+ drivers/crypto/caam/caampkc.c              |   5 +
+ drivers/crypto/ccp/sev-dev.c               |  30 +++++-
+ drivers/crypto/nx/nx-842.c                 |   5 +-
+ drivers/crypto/qce/aead.c                  |   2 +-
+ drivers/crypto/talitos.c                   | 101 ++++++++++++++++++---
+ 6 files changed, 124 insertions(+), 22 deletions(-)
+
 -- 
-Brian Masney <masneyb@kernel.org>
+2.56.1.987.g2ec0ab4260-goog
 
 
