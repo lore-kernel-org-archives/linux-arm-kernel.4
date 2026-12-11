@@ -2,67 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BDE5606A684
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 08:58:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1340606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 08:58:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C//4jV8d;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=DFXxLYWD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zoOBH2w3;
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=HbSDzxtb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ACBbWjRs090rRLs0mJy4TatQ11PM5ZCv/Gq7hck7rgs=; b=C//4jV8dUQb0dCQ8bJu0DYUNIT
-	/5FlheRnVhUJo91jNuo/u0QwH0Zj7eDh1QL47D9B5E3LfH2c2larIM8OFLv3DWOky61l+fCOC0ZNr
-	WNZASeec/sBKoXphd4uoVCwsqx39Ouh46zBNrNP5T88SK86ZHRZ8DkOlQjTfVKk6G/kHxAQ9y/16v
-	L+z8l9LeAyKOb3RA6sN4RMrbTLA2C7u5o7jIc6E3wrKinSPi+FJPSruhJJiSFcaYBdacUjtA5j8Nl
-	ryKtjUywWLcCMjJSXqQH2CJGSMiIXG2uwLx3fLmJ2fd85xejnEqx+hOwZfTAqbmB0x6TWCpCRBESt
-	UvwtJOdg==;
+	bh=2OzDzaUdlpG4LOl8c+hvZkhij/gsyVdkLoYVqJTJAko=; b=zoOBH2w3eB2385Rf0RSRi+QzYW
+	RiRZgnTCyOT7r5klvP1rMVSurHMrKgNqGQg8KYMJKc/mOhIL1SoEYlgbg4eHKP0E4oyAJLx3/0avB
+	9PJ9sygOTNSKunsJJs3fnKrky065tlo5+vx4f02mP7ZVyhjIN2QEHFgg/a4nSQFzasSt2bz+RSRZ2
+	qxvLL0x++K8bd6hn/WpbZ4IhC0Eu2khpUjvn2rwFsyd4B5Actcw0MmlXSCzj9Vy5XZgsvX9uS871F
+	Q4WIMPujO8iAUmF6SgIxa7vpVgdVEhwx+39o1OCbXeTTap1AbclvlMcf5MYjJAZv4W3jpdc5/OlGq
+	WZsRcKhA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwS8-000000007xR-1LLV;
-	Fri, 11 Dec 2026 08:58:08 +0000
+	id 1xbwSp-0000000085Q-49qK;
+	Fri, 11 Dec 2026 08:58:51 +0000
 Received: from mail-m49198.qiye.163.com ([45.254.49.198])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwS5-000000007x6-1WTv
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 08:58:06 +0000
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709551f9a;
-	Fri, 11 Dec 2026 16:58:01 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org
-Cc: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	imx@lists.linux.dev,
+	id 1xbwSn-0000000084b-2zcd;
+	Fri, 11 Dec 2026 08:58:50 +0000
+Received: from PKU.. (unknown [223.104.3.225])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70955c13a;
+	Fri, 11 Dec 2026 16:58:41 +0800 (GMT+08:00)
+From: Hao Jiang <haojiang@stu.pku.edu.cn>
+To: Bin Liu <bin.liu@mediatek.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Hao Jiang <haojiang@stu.pku.edu.cn>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] crypto: mxs-dcp - initialize queues before requesting IRQs
-Date: Fri, 11 Dec 2026 16:57:58 +0800
-Message-ID: <20261211085759.495219-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH] media: mtk-jpeg: free the IRQ before releasing m2m_dev
+Date: Fri, 11 Dec 2026 16:57:46 +0800
+Message-Id: <20261211085746.2066076-1-haojiang@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26452da8003a1kunmda9654f8ce24b
+X-HM-Tid: 0aa26453772d03a1kunm7b281484ce2e4
 X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSxhMVkNLT08eTE9MQkIaSlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHxoaVh9LTU9LGkhKGk8fGVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSktPVUhVSUlOWVdZFhoPEhUdFFlBWU9LSFVKS0hKT0
+	hMVUpLS1VKQktLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=DFXxLYWDbcjniu2w6upjmFvr/clx2UuFzQyhEkLopOW3+ArJ2jEcBdsuIlRHSPLXiL+VIpT4fuYI4mqBSvQ8qZOPvzooQT3D2I3L92SYrMt2qmypyWFinHw5Xw0CH4riOUVmRIWGWYSSZztdJuzvN+RqbAEBi5rt2VuP3r9INps=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=ACBbWjRs090rRLs0mJy4TatQ11PM5ZCv/Gq7hck7rgs=;
+	b=HbSDzxtbUT/9+h+fxhKCTu8fq4Hw9nT1J/rC3tF4ybIeGhJ4YCtqzPeuRtEZBQEz2cC6V4x5SxVbn/M2nRzWKZVRdk8dsra5IoF8qoRnFP+fQjA8Hp+qNQ0hsGCHJuEDdjgmz4mnU50d7EF6yXay09BiSRSDRGQeuHKmq/zBcYs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=2OzDzaUdlpG4LOl8c+hvZkhij/gsyVdkLoYVqJTJAko=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_005805_846901_9D408B7E 
-X-CRM114-Status: GOOD (  13.58  )
+X-CRM114-CacheID: sfid-20261211_005849_979369_43289F4F 
+X-CRM114-Status: GOOD (  12.85  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -77,70 +76,77 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mxs_dcp_probe() calls devm_request_irq() for both interrupt lines before
-the per-channel spinlocks and completions are initialized. The lines are
-started by request_irq() and mxs_dcp_irq() completes
-sdcp->completion[chan] whenever the matching MXS_DCP_STAT bit is set, so
-an interrupt pending at probe time runs complete() on a zero-initialized
-completion and dereferences a bogus wait list in hardirq context.
+mtk_jpeg_remove() releases the m2m device with v4l2_m2m_release(), which
+frees jpeg->m2m_dev, before the interrupt handler registered by
+mtk_jpeg_single_core_init() is torn down.  That handler is registered with
+devm_request_irq() and stays active until devres_release_all() runs after
+mtk_jpeg_remove() returns.  An interrupt arriving in that window enters
+mtk_jpeg_enc_irq() -> mtk_jpeg_enc_done() ->
+v4l2_m2m_get_curr_priv(jpeg->m2m_dev), which takes job_spinlock inside the
+already freed m2m device, causing a slab-use-after-free.
 
-The pending status can be left by the bootloader, by kexec, or by a
-previous user of the block: the driver resets the block and clears
-MXS_DCP_STAT only after it has requested the interrupts.
+A KASAN report in v4l2_m2m_get_curr_priv() is included below.  The window
+is short, so the fault needs an interrupt delivered between the two calls;
+it was triggered on Linux 7.4-rc6 with CONFIG_KASAN and CONFIG_DEBUG_SHIRQ
+enabled.
 
-Initialize the per-channel state before the interrupts are published.
+Free the IRQ with devm_free_irq() before v4l2_m2m_release().  free_irq()
+removes the action and synchronizes with any handler in flight while
+m2m_dev is still allocated, and it consumes the devres entry so that
+devres_release_all() will not release the IRQ a second time.  Only free
+the IRQ when it was registered on this device: the single-core init path
+is the only place that requests it, so guard the call with
+!jpeg->variant->multi_core, exactly mirroring the registration site.  The
+multi-core (mt8195) variants register their interrupts on the component
+devices and their core platform device has no interrupt resource at all.
 
-Fixes: 15b59e7c3733f90ff1f7dd66ad77ae1c90bcdff5 ("crypto: mxs - Add Freescale MXS DCP driver")
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Fixes: b2f0d2724ba4 ("[media] vcodec: mediatek: Add Mediatek JPEG Decoder Driver")
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 ---
- drivers/crypto/mxs-dcp.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
+CONFIG_LOCKDEP=y) with a fake MediaTek JPEG platform device.  Without the
+patch the sequence below triggers the report; with the patch applied the
+same injection produces no KASAN report and the device unbinds cleanly.
+A reproducer is available privately on request.
 
-Tested on v7.3 (KASAN + LOCKDEP) in QEMU. The unmodified driver was built
-out-of-tree (its Kconfig symbol depends on ARCH_MXS/ARCH_MXC), bound to a
-virtual platform device with two IRQs, and one interrupt was injected in
-the window after the first devm_request_irq(). Before the patch the guest
-reports "BUG: KASAN: out-of-bounds in complete+0x5f/0xe0" with
-mxs_dcp_irq() on the stack (3/3 runs); after the patch the same run
-produces no splat and the probe completes. Builds with W=1 and default
-options are warning-free.
+[   11.437965] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+[   11.437985] Read of size 1 at addr ffff88800c14e230 by task mtk_jpeg_env_ki/82
+[   11.438044] Call Trace:
+[   11.438051]  <IRQ>
+[   11.438345]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
+[   11.438413]  mtk_jpeg_enc_irq+0x96/0x200 [mtk_jpeg]
+[   11.438477]  __handle_irq_event_percpu+0x110/0x430
+[   11.439060] Allocated by task 84:
+[   11.439114]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
+[   11.439156]  mtk_jpeg_probe+0x2bc/0x790 [mtk_jpeg]
+[   11.439365] Freed by task 96:
+[   11.439416]  kfree+0x31f/0x500
+[   11.439427]  mtk_jpeg_remove+0x5d/0x70 [mtk_jpeg]
+[   11.439449]  device_release_driver_internal+0x21b/0x2e0
+[   11.439462]  unbind_store+0xac/0xb0
 
+ drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/crypto/mxs-dcp.c b/drivers/crypto/mxs-dcp.c
-index 479fdaba8337..db14d7817c0a 100644
---- a/drivers/crypto/mxs-dcp.c
-+++ b/drivers/crypto/mxs-dcp.c
-@@ -1085,6 +1085,11 @@ static int mxs_dcp_probe(struct platform_device *pdev)
- 	if (IS_ERR(sdcp->base))
- 		return PTR_ERR(sdcp->base);
+diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
+index e01dd4d80..b6138eac6 100644
+--- a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
++++ b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
+@@ -1405,6 +1405,8 @@ static void mtk_jpeg_remove(struct platform_device *pdev)
  
-+	for (i = 0; i < DCP_MAX_CHANS; i++) {
-+		spin_lock_init(&sdcp->lock[i]);
-+		init_completion(&sdcp->completion[i]);
-+		crypto_init_queue(&sdcp->queue[i], 50);
-+	}
- 
- 	ret = devm_request_irq(dev, dcp_vmi_irq, mxs_dcp_irq, 0,
- 			       "dcp-vmi-irq", sdcp);
-@@ -1142,12 +1147,6 @@ static int mxs_dcp_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, sdcp);
- 
--	for (i = 0; i < DCP_MAX_CHANS; i++) {
--		spin_lock_init(&sdcp->lock[i]);
--		init_completion(&sdcp->completion[i]);
--		crypto_init_queue(&sdcp->queue[i], 50);
--	}
--
- 	/* Create the SHA and AES handler threads. */
- 	sdcp->thread[DCP_CHAN_HASH_SHA] = kthread_run(dcp_chan_thread_sha,
- 						      NULL, "mxs_dcp_chan/sha");
+ 	pm_runtime_disable(&pdev->dev);
+ 	video_unregister_device(jpeg->vdev);
++	if (!jpeg->variant->multi_core)
++		devm_free_irq(&pdev->dev, platform_get_irq(pdev, 0), jpeg);
+ 	v4l2_m2m_release(jpeg->m2m_dev);
+ 	v4l2_device_unregister(&jpeg->v4l2_dev);
+ }
 -- 
 2.43.0
-
 
