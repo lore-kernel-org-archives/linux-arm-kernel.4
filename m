@@ -2,74 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 530A0606A682
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 17:06:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A1CE606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 17:06:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uPtcBkIe;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b5kgzbcw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xy4MdERN;
+	dkim=pass (2048-bit key) header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=mcVcJZ/G
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=UdHcEWhM7z8oZ5SNJiLuxHqTV/Za+f1yPLqzHc4b83k=; b=uPtcBkIekfHOIx
-	nzOMkG9hgr8KyewGOySF6UC0Akf774GyQXGVO27LFHenYvD0IiKadw9uT1wU0q6/o1RyGM7NhUOBu
-	0CaOII1U+26EdJQsn4xVkNAZjTqCLLSzNxWlylyUaOfYnSAvriYZw9Dbh0/ZtMCaN8FWwCTvXpz17
-	lw7NLa2z8/oZrqKznnu4ajfTax872twQ91LqGkuXBDGr6/Hz+t62J4+Tq+8dlvT/pfYbn77IVKLS4
-	3AmrekImHTsgvWJ1DRlRV8XGezI6hKfU0boXXfTKrpXS94t2++Dh2WvXTbbw/2kHNPmeNu2F2C3w+
-	czQki1Z7uLKM/8ROX/RA==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=oeqtgx92B3bGlJTtkEN5ZmSfOf2y0tx/dLb6oOfKtT8=; b=Xy4MdERNOUEqb6vtL60Zz0EcNX
+	KewqmeVSh+3XGZ6jER8NFcfstjq8QyBZh5Lj3XMQU+XCRBkMDf59cPzJDRZ918X8uEwbNip5xdqnd
+	9OD6OIFYtpjB0xeDcgiY5NK4Q0dCAc+LY8lUOaZZ2mYbKVJZfAemWqjsjIxmfldbGnrUtl5GsPyq+
+	w6wqPHFWwqCpBhp8hsDP776QBRTXH/mhUk6mx6C2UEZUM6YB7uvOde7HxW24L5WCbWNTgLIoSarXS
+	ljRVuUeCwiBwiBmmfrefm0KOxfvggRZHsF0DY95QcZSpHA7UPz6bTNr+sJcsIFKtHWYtFXWVbKs8J
+	CI+wov6A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc44Q-00000001Omv-1zGL;
-	Fri, 11 Dec 2026 17:06:10 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xc44Y-00000001OqF-2MsP;
+	Fri, 11 Dec 2026 17:06:18 +0000
+Received: from smtp-72.smtpout.orange.fr ([80.12.242.72] helo=smtp.smtpout.orange.fr)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc44Q-00000001OmX-02Gr
+	id 1xc44V-00000001OoH-0FF4
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 17:06:10 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 55EE641FE4;
-	Fri, 11 Dec 2026 17:06:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 214261F01563;
-	Fri, 11 Dec 2026 17:06:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797008769;
-	bh=UdHcEWhM7z8oZ5SNJiLuxHqTV/Za+f1yPLqzHc4b83k=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=b5kgzbcw5dcrZjRiPUv/S69BdJCIYpHklIWwAzNHwTNv9zcXzpmAMPtC7zytEaNaq
-	 11y4bTCiYNHB89I2mezlEkF+VqIA7TzkiPsZEZqrTY41LkhVIl6gWrBqVyhV6odHje
-	 FtkzprznlId0Oy/eEnbg49VxhMp7N0v4K+B1cno1hRNmybsQQp9UpNkSD7b9KR3IiV
-	 ivcWLkGs/JiaG7lki4K2XPRBHoAKBgyvsPDPdbwEVWxdYZchhbg5mOfoGI7Jo6oxS9
-	 QCgQ0TSyzsiFiLMdwOBQb7LDZSPHvXv8J6FvxJL4rvG/THanN76/3UUBfTEWGPVZWP
-	 3WX6BXBhhMXEw==
-From: Brian Masney <masneyb@kernel.org>
-To: ryan_chen@aspeedtech.com, sboyd@kernel.org, bmasney+clk@redhat.com, 
- jbrunet+clk@baylibre.com, joel@jms.id.au, andrew@codeconstruct.com.au, 
- Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: billy_tsai@aspeedtech.com, linux-clk@vger.kernel.org, 
- linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
- masneyb@kernel.org
-In-Reply-To: <20261210130820.210112-1-liguangshuo@mail.sdu.edu.cn>
-References: <20261210130820.210112-1-liguangshuo@mail.sdu.edu.cn>
-Subject: Re: [PATCH v2 0/2] clk: aspeed: Manage AST2700 gate and divider
- clocks
-Message-Id: <179700875965.65042.14222443851235471593.b4-ty@b4>
-Date: Fri, 11 Dec 2026 12:05:59 -0500
+	Fri, 11 Dec 2026 17:06:17 +0000
+Received: from device-42.home ([IPv6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b])
+	by smtp.orange.fr with ESMTPSA
+	id c44QxmnwFxvp9c44QxQ8pm; Fri, 11 Dec 2026 18:06:11 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wanadoo.fr;
+	s=t20230301; t=1797008771;
+	bh=oeqtgx92B3bGlJTtkEN5ZmSfOf2y0tx/dLb6oOfKtT8=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=mcVcJZ/GqpvMvVODi111YRco5L2EfrY6J6sY7B9Uazs7zJt372zQ1fbtVTU3t2Y3M
+	 W/qp4Bhb6yuRflxVuxeWzH6sf0uAI6Z7cJR18HxkGE5EyP2pky4odrTJBTCmRlQkLN
+	 pZx24WSXYsOBeEd+WK0iepen5Vfhm7xwEVRxIyTASBCO42vGB6P74L6oGtBh1Leply
+	 liUht7XQo0071rnVuboEjnOnxaLsYrff2LUzRgj0f+DX4nJLIEm/7reGUSFX0d44ys
+	 F3lf9rQbxs+8hHdGJRdvmIF5hi0WYAeltyEceYkD7BqvcegXMCKkKPc77i2MfKgRep
+	 iXzxKauvjwYPw==
+X-ME-Helo: device-42.home
+X-ME-Auth: Y2hyaXN0b3BoZS5qYWlsbGV0QHdhbmFkb28uZnI=
+X-ME-Date: Fri, 11 Dec 2026 18:06:11 +0100
+X-ME-IP: 2a01:cb10:785:b00:9f13:a1ff:dc18:901b
+From: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
+To: Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Andrei Simion <andrei.simion@microchip.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: linux-kernel@vger.kernel.org,
+	kernel-janitors@vger.kernel.org,
+	Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
+	linux-sound@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] ASoC: atmel: Constify struct snd_kcontrol_new
+Date: Fri, 11 Dec 2026 18:03:30 +0100
+Message-ID: <8ea5bf4f9d7c5866877d820590b311541f37776b.1797008569.git.christophe.jaillet@wanadoo.fr>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=822; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=ONVHHxWm0KPCuQhWW3TdT9kWTddZRZffTnJIcPSF8go=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJldKv4eZyT4n+WvPByPhWUpLLo6B0zlx3Rz03P/E/+X
- 8C13NG5o5SFQYyLQVZMkWVJrlFBROoq23t3NFlg5rAygQxh4OIUgIl8UmRkeOaasDQ6yU7beZpX
- mfUz9omu8ksL+D6W7Fji9miBr+6bfob/IWcnrrSYdO3Mg9s5zy5svhol7D3r2s4ncpXvshqWye7
- 4zQUA
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261211_090615_510833_385350AB 
+X-CRM114-Status: GOOD (  11.73  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,37 +81,67 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+'struct snd_kcontrol_new' is not modified in these drivers.
 
-On Thu, 10 Dec 2026 21:08:18 +0800, Guangshuo Li wrote:
-> clk: aspeed: Manage AST2700 gate and divider clocks
-> 
-> Add a managed table divider helper that accepts a parent clk_hw, then
-> use it alongside managed gate registration in the AST2700 driver.
-> 
-> Changes in v2:
->   - Split the new helper out of the driver patch (Brian Masney).
->   - Align the macro arguments and continuation backslashes.
->   - Link to v1: https://lore.kernel.org/r/20261130-7242f82796-u04-0@mail.sdu.edu.cn
-> 
-> [...]
+Constifying these structures moves some data to a read-only section, so
+increases overall security, especially when the structure holds some
+function pointers.
 
-Applied, thanks!
+On a x86_64, with allmodconfig:
+Before:
+======
+   text	   data	    bss	    dec	    hex	filename
+  32739	  11424	    192	  44355	   ad43	sound/soc/atmel/mchp-spdifrx.o
+  25972	  10416	    128	  36516	   8ea4	sound/soc/atmel/mchp-spdiftx.o
 
-[1/2] clk: Add devm_clk_hw_register_divider_table_parent_hw()
-      https://git.kernel.org/clk/linux/c/15928d56d8b6
-[2/2] clk: aspeed: Manage AST2700 gate and divider clocks
-      https://git.kernel.org/clk/linux/c/b94df43f0455
+After:
+=====
+   text	   data	    bss	    dec	    hex	filename
+  33507	  10656	    192	  44355	   ad43	sound/soc/atmel/mchp-spdifrx.o
+  26260	  10128	    128	  36516	   8ea4	sound/soc/atmel/mchp-spdiftx.o
 
-Best regards,
+Signed-off-by: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
+---
+Compile tested only.
+---
+ sound/soc/atmel/mchp-spdifrx.c | 2 +-
+ sound/soc/atmel/mchp-spdiftx.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/sound/soc/atmel/mchp-spdifrx.c b/sound/soc/atmel/mchp-spdifrx.c
+index e37470165717..761ae02fdddc 100644
+--- a/sound/soc/atmel/mchp-spdifrx.c
++++ b/sound/soc/atmel/mchp-spdifrx.c
+@@ -884,7 +884,7 @@ static int mchp_spdifrx_rate_get(struct snd_kcontrol *kcontrol,
+ 	return ret;
+ }
+ 
+-static struct snd_kcontrol_new mchp_spdifrx_ctrls[] = {
++static const struct snd_kcontrol_new mchp_spdifrx_ctrls[] = {
+ 	/* Channel status controller */
+ 	{
+ 		.iface = SNDRV_CTL_ELEM_IFACE_PCM,
+diff --git a/sound/soc/atmel/mchp-spdiftx.c b/sound/soc/atmel/mchp-spdiftx.c
+index 0406a11caf7d..cce01e9e2c22 100644
+--- a/sound/soc/atmel/mchp-spdiftx.c
++++ b/sound/soc/atmel/mchp-spdiftx.c
+@@ -664,7 +664,7 @@ static int mchp_spdiftx_subcode_put(struct snd_kcontrol *kcontrol,
+ 	return changed;
+ }
+ 
+-static struct snd_kcontrol_new mchp_spdiftx_ctrls[] = {
++static const struct snd_kcontrol_new mchp_spdiftx_ctrls[] = {
+ 	/* Channel status controller */
+ 	{
+ 		.iface = SNDRV_CTL_ELEM_IFACE_PCM,
 -- 
-Brian Masney <masneyb@kernel.org>
+2.56.1
 
 
