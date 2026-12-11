@@ -2,78 +2,165 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31FE4606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 01:34:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA733606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 01:37:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rxxOYx1a;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKjdp0c/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ii6CyVYO;
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=DXWWpE60;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=DXWWpE60
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=R/nupsEliKhhp52k6sLKDTKA8p/ZWKMpmOBYZWhpBfM=; b=rxxOYx1as8+1CxlkIfL2+ywsvT
-	mm6cOfG+fpsvXM50vta7t5jhsJblbQ6ozNbWZfzzwADNwZd3zLfq8b3A0JWvTkuDnd6RnHeAjOp1o
-	Y9UoJscbQQ1JlzDl/ekynqDrKWTlGLNtXkHBF8YDSCQgxzWgCbFB+I+G2Fr9NLGsWZ4UuwsvfweJW
-	lISyvAZLyqOqx9LnSRcVLA71JWYl4T4Wff5CIZWsY7jGqJozulBssfMLpnkejxAz7AcFa72UzUIMw
-	HjN/HkhRRJ7Y3Ib3Td+1/dz7eu0Qvyayr62Fur0LXeLaRuUEU8bXtXD4UlDKkAuGbqYWEwKGcsuFV
-	38FQxFcw==;
+	bh=8dN4ck66Mb6nzwv5WkdjyUhbqd2N7pxzUxHSqVM0i6I=; b=Ii6CyVYOnmBYOcOEJmfrlCDhNN
+	VVUm3+EejCrmZn8I6DMlPaBDYJeCLtxNPauqVdOVbgjPzwxsnFIV1ShkUKHlzHGnx9J7wFU2spVEH
+	wW2dSKsmGO8aLjjn0dejAEtbFWJAkvZ3Eh/JMPhUe3QhOVSD7pRxgM0Pz4oQ7mn2IQ6YbW6Kpz76G
+	Y13WKVQk52+jPMxIlNdOR/16GpLle9/43rffAVv1mCtQo+XvkWxs4YsZd8ild2Q7uCCGKRoM/p0De
+	noAvNkH0Yine9c1IBnzFpexIsgEXoSysZZtN/bxczO8MtOZGu24Tvisq7CHTBq0sbkMvKE16vN4YL
+	OSoNKXvw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbpWv-0000000H16V-0T1o;
-	Fri, 11 Dec 2026 01:34:37 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbpZY-0000000H1Me-2twr;
+	Fri, 11 Dec 2026 01:37:20 +0000
+Received: from mail-francecentralazon11013058.outbound.protection.outlook.com ([40.107.162.58] helo=PA4PR04CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbpWt-0000000H15u-34RW;
-	Fri, 11 Dec 2026 01:34:35 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 12CAD61B40;
-	Fri, 11 Dec 2026 01:34:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74D361F0092B;
-	Fri, 11 Dec 2026 01:34:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796952874;
-	bh=R/nupsEliKhhp52k6sLKDTKA8p/ZWKMpmOBYZWhpBfM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BKjdp0c/dKKxkIrg5LqO2CqI/TZ9ZB1JtQ9dBgUO8ga4fdV/AYB2PGWA6k6WmJHbU
-	 3xODA3936qiqvVeUw2MEnEG4JY5BPZwf8R9ikZKjcb+FbWcm1r1D946skrFvSnzGqc
-	 DNaH7Da8kcMKfLJr62FNaiZCqow2XME/M+pZYwDhhdwC8AhOF2zuL6k9SPN4vM/TKf
-	 RogmqKYIMq6MkWN/dVbDoxAoC+HDA7zXjzhUflvWnJlnz7ERd4cbhcjd1QaF45eDCo
-	 HN67XXXd23EGSEbvettpTZg2Q427kREB4YeD/6foj92gD3cfzTNR+GGh7OhYr7lghq
-	 ws/HTzj54eDEg==
-Date: Thu, 10 Dec 2026 19:34:32 -0600
-From: Rob Herring <robh@kernel.org>
-To: Damon Ding <damon.ding@rock-chips.com>
-Cc: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>,
-	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Amin Gattout <amin.gattout@gmail.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Michael Riesch <michael.riesch@collabora.com>,
-	Alexey Charkov <alchark@flipper.net>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: Re: [PATCH v7 1/5] dt-bindings: pwm: Add Rockchip RK3576 PWMv4
- controller
-Message-ID: <20261211013432.GA1904045-robh@kernel.org>
-References: <20261210100131.2726134-1-damon.ding@rock-chips.com>
- <20261210100131.2726134-2-damon.ding@rock-chips.com>
+	id 1xbpZW-0000000H1MI-1d78
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 11 Dec 2026 01:37:19 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
+ b=r65MDUn9lFk66q2vEs4mYwj3IXY97IX/xPrFRt/eGArkVEFQKMXzwtGKnlQxN5Zzw8UrBp9hUnaBIW2KI4tCNKMPVa1pjTgkdlN5TWDtPYUtMGmNjVr2rYamqY676Eo+fBBoX5xH+vQtoXMduXBqK4v8Ds4Z64HM8MDjIzjeRaI3iG5L5btJ4vPhb2Q9tWQlHc7TMV2GCZWfa0HFAZCRH2MRoktLga8BpuPjSrKqJIT6P7FvwJUY2JZBp1/0JhJqvfsyu47jX7pZGhoIp8T74OOae7ivz3z5QCexVaPezqpUpxxTe1V1i71a3BFg2QpXG54+8KpJARZX4G0JQI68Yg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8dN4ck66Mb6nzwv5WkdjyUhbqd2N7pxzUxHSqVM0i6I=;
+ b=dm1Il2bG2oBOtOtRQqGHMc2c7aBaN7qzrpa5S+Oli+migQHZ2chkiA+VZzsb0zmSlwG9YVxJhoG3Mtgzx0tRusGmxYQvnGmQ6sAbbIcInLHcupFEsFR5OlmSro9eOlpO7AjP6ZOh1CgU6UExVZ2mJ7a4ZZBJG+OsPkwIIh3usUIkf0fC/hatINtz5biXRCZiAZdnf1j0Ua23Yo6H8rcr0o22zodRYieYDUX0lSo//mdw/KNNaWnsVy8pABJh81aaSoPce/bFtQyZ++JRtbhJQLhgCMmaZxTQmUti2nBCmlsClmuCiglHrF9iMbVxzcJWhGUv9IrMbQ8gVheg8Dhyhg==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
+ 4.158.2.129) smtp.rcpttodomain=kernel.org smtp.mailfrom=arm.com; dmarc=pass
+ (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
+ (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
+ spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
+ dmarc=[1,1,header.from=arm.com])
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=8dN4ck66Mb6nzwv5WkdjyUhbqd2N7pxzUxHSqVM0i6I=;
+ b=DXWWpE60Jobrg0N2AjCGrR8AZghiWSUvm4Oudoj8FST8F1M/bBEAN/yJYdm4x23K3YpK1wgZiVaJFSk6ABGD94AVa/veja9LovkFYjSrFBD6MOBHkdjPj/XRIeNIJ+oovfxCJxOwK0LmhuiMyC69tl/PoK12dB2oyfHk5Z+Xys0=
+Received: from VIYP296CA0012.AUTP296.PROD.OUTLOOK.COM (2603:10a6:800:29d::13)
+ by DU0PR08MB9252.eurprd08.prod.outlook.com (2603:10a6:10:41b::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
+ 2026 01:37:06 +0000
+Received: from ZR1PEPF0000E6BA.eurprd07.prod.outlook.com
+ (2603:10a6:800:29d:cafe::af) by VIYP296CA0012.outlook.office365.com
+ (2603:10a6:800:29d::13) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 11 Dec 2026 01:37:05 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
+ header.d=arm.com;dmarc=pass action=none header.from=arm.com;
+Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
+ 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
+ client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
+Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
+ ZR1PEPF0000E6BA.mail.protection.outlook.com (10.167.241.73) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Fri, 11 Dec 2026 01:37:05 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=V38Qbcaj6hvbGZ0g5I6f6jyV+cjNBPQbHhk4FdyZLmAi0GNB2L/lTE1ZyKWis+e+31TevO/L46gH4CjVA6kHi39GMxQnq4Ci8DLYqm2gttgMQu+ng0hcEJvDjIQK2HOqvlECS3XGlQwRxONGNi5si7V83e8OUeiA53TlTacpenF66qqr8bKS87ZRyiBZ2uSh0kbqbVOC8bdE0S7zbew62p5Iwi9iLsDvWJCPq3QbmZQBf+WaCv1YIjfQ+NMkbmZy4ZUFsjdPfGeOiH1k++9dIwh+uxJKgIGQXz8yHgr6Uf/3WS6ce2g4+Nnnb4CN+I/ecCKlubMwWkHl4NTSBG3Qlg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8dN4ck66Mb6nzwv5WkdjyUhbqd2N7pxzUxHSqVM0i6I=;
+ b=CVl1J4pT9JBIOpkTxJop18Ml9OcFkuCw5Qw1A/QWK0/8UTKosRrFznChoZZc88aAp+8Z7F7IW/5mz1L1uQjhBIujeOZP8y0zG0PpQ8uF2ZbkHKAvSZYsG4lx2J8I3jTM+B8XsZRCJwWYGTjKU+R6Nv7kMT08/mF4KRPd708agK7Y2xot1suBpGM6qb1YbaOqo9Sm8svRKcD5TbuvwnTsvOkAzAZRJAmOjim94Zl1pxPWXrcPFgweGZcEu4uVcL8yXApoDhpLfsURAOo1V9Rel069WGButK8DAKZKvYl0Iem4+ITjmSA0ry6oMqkpLY/L5HkmuiVLS0e9VGluJp2Duw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
+ header.d=arm.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=8dN4ck66Mb6nzwv5WkdjyUhbqd2N7pxzUxHSqVM0i6I=;
+ b=DXWWpE60Jobrg0N2AjCGrR8AZghiWSUvm4Oudoj8FST8F1M/bBEAN/yJYdm4x23K3YpK1wgZiVaJFSk6ABGD94AVa/veja9LovkFYjSrFBD6MOBHkdjPj/XRIeNIJ+oovfxCJxOwK0LmhuiMyC69tl/PoK12dB2oyfHk5Z+Xys0=
+Received: from AS2PR08MB9786.eurprd08.prod.outlook.com (2603:10a6:20b:605::22)
+ by PA6PR08MB10695.eurprd08.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 01:36:31 +0000
+Received: from AS2PR08MB9786.eurprd08.prod.outlook.com
+ ([fe80::d721:dfdb:2f83:155]) by AS2PR08MB9786.eurprd08.prod.outlook.com
+ ([fe80::d721:dfdb:2f83:155%6]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 01:36:30 +0000
+From: Justin He <Justin.He@arm.com>
+To: Marc Zyngier <maz@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>
+CC: Oliver Upton <oupton@kernel.org>, nd <nd@arm.com>, Joey Gouly
+	<Joey.Gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, Suzuki Poulose
+	<Suzuki.Poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas
+	<Catalin.Marinas@arm.com>, Will Deacon <will@kernel.org>, Mark Rutland
+	<Mark.Rutland@arm.com>, Paolo Bonzini <pbonzini@redhat.com>, Sean
+ Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>, Sascha
+ Bischoff <Sascha.Bischoff@arm.com>, Lorenzo Stoakes <ljs@kernel.org>, Dan
+ Carpenter <dan@pereq.eu>, Yao Yuan <yaoyuan@linux.alibaba.com>, Wei Lin Chang
+	<WeiLin.Chang@arm.com>, "linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "kvmarm@lists.linux.dev"
+	<kvmarm@lists.linux.dev>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>
+Subject: RE: [PATCH v4 2/3] KVM: arm64: Initialise vCPU state before
+ KVM_PRE_FAULT_MEMORY
+Thread-Topic: [PATCH v4 2/3] KVM: arm64: Initialise vCPU state before
+ KVM_PRE_FAULT_MEMORY
+Thread-Index: AQHdhlddTPM9DYcYPEm74QY59e/GCbdWPpGAgABJowCAAIm2cA==
+Date: Fri, 11 Dec 2026 01:36:30 +0000
+Message-ID: <AS2PR08MB978633A6ED3D3D04141E835EF7532@AS2PR08MB9786.eurprd08.prod.outlook.com>
+References: <20261207142851.3709151-1-justin.he@arm.com>
+	<20261207142851.3709151-3-justin.he@arm.com>
+	<CA+EHjTwpve8Akoz_r-5w+pVxQaH4hd0x9HQMqT0eyHY_FT94VA@mail.gmail.com>
+ <86se05uk9z.wl-maz@kernel.org>
+In-Reply-To: <86se05uk9z.wl-maz@kernel.org>
+Accept-Language: en-US, zh-CN
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
+ signed) header.d=none;dmarc=none action=none header.from=arm.com;
+x-ms-traffictypediagnostic: AS2PR08MB9786:EE_|PA6PR08MB10695:EE_|ZR1PEPF0000E6BA:EE_|DU0PR08MB9252:EE_
+client-request-id: 0c2ce6e9-ea5b-419c-96db-73454907c09b
+request-id: e32d4166-ac7b-4135-b2bb-08df57272ebd
+X-MS-Office365-Filtering-Correlation-Id: 00fc76ab-285d-4af6-a15a-08df5727437c
+x-checkrecipientrouted: true
+nodisclaimer: true
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam-Untrusted: BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|22082099003|18002099003|38070700021|261022105027099003|261021121427099003|261026140227099003|261026121527099003|261102123227099003|261028144727099003|10067099003|261009223027099003|5023799004|4143699003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info-Original: 3y3EQn8Y0op5nPb134wt7gBuJnewU4/IrQvslxqyfJ8jRAypKqez5OHC9WiKSA/ZzeaKDk083nkyGLsXQ+r9kiiaf1vh9B1QKfGqqPZSVWGWyAaM6pBwoGA/iF1PXbGwkvt7vf6SMlveYR+cDR7PaHsFF+J5v/Q21oPUSTA1CZe4CEWP3J9+XfBH+BUCgSu3rJ9xi96Y1M058RSwgXbYU3tPZ+Wotd4NTDTY3I13XHkKy6s904W8934c1fLkZt5hAVzhZUdsgzl1GJHTIdXp15zEnA4MFjIuf/hCCtdPNHqYVnYYzqIiW5VX/YzFk6+RATtdqWZcDXKTwc84N19I0fJx0K6N5z5g5DSA9fd+LdPdl+FHBJmstdk9ad2PAYncdAnSMEA1eOOqfxA52mfBatTwdC+afhDGFMVuoiU/qWweGb6Aeb145PmKwKWW1lLxDshw1Z7AD/2VhCE2s4C55t1LUbgJ5FUk6VmIlDlTGgGaw5cRZjSqpCCZ1nr3UREZAUIACAH8s9DjpfRkb8mwkTR49d4OEArm/F2nilzvnde1PDWIX/0aBU6QxhT88w7+ESGYh7z9dNwUFpfW5lBMMzXeqg0pJ0yY5w1OEExLYyAq/CTBnb6ZS8dP5RGV2p29SZEfpymUuMEtuP+3QnreAz6K1rPHJhtdYtaeScbqVUQQPAs/BplS7cokBpL0Pl54os3N4TyuYHwlAqiYse5V/56o23XpNpONRmaW5bEgyLQ=
+X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(22082099003)(18002099003)(38070700021)(261022105027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261102123227099003)(261028144727099003)(10067099003)(261009223027099003)(5023799004)(4143699003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210100131.2726134-2-damon.ding@rock-chips.com>
+X-Exchange-RoutingPolicyChecked: KJdLFV0cucnGrZfFraNnozV1KFCaygEy5fdx5AqiGiSRtFNOoMGEKj5XjlV/FpJhRAzFbL/w8bGPxOTShOEho4RXJNNA0Pg2BR8XIuJDXTk/FAW8ZMH9Ckf80Gsy1MUIrnbv7gMYnP4e+UPuXL7nHm2Bg/3J15bVimIMsAEw9pUXaFbXQzfKkmj761gqxJU+n8FxpoOY+wa4vL4yXoOJS6GRL2D4Znok88EZtWMvN1RpkFoei4hvJnfr/T5NnERPxWa+NBM4u7PKbN2wH50pOqKVVSvP6Y41J6Rok6RwsdpjEn0CVbcMsoOO2zLv7rdigkl4k/1ZjbaZ8WGcqHqcEA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA6PR08MB10695
+X-EOPAttributedMessage: 0
+X-MS-Exchange-Transport-CrossTenantHeadersStripped: ZR1PEPF0000E6BA.eurprd07.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs: e32d4166-ac7b-4135-b2bb-08df57272ebd
+X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|14060799003|36860700016|23010399003|7416014|1800799024|376014|35042699022|5023799004|56012099006|11063799006|4143699003|22082099003|18002099003|10067099003|261026121527099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info: 1dP21LeIXETlszBKmuIzEAzqbEYLaqPLEEOfRijbkdCWTFsn8k86qz3uc/vCMIC2nLtjtKEJMC5XoTT06LXcgdadZolxksuWY5MrM7tTqOiQ1cJe7ymrQJdLkJGTJHUylt9fLQW5uK8d1S8i8mnf+kJ7Emc7BqyvQd1AWqTNsybZWhV5sbGRyD1J6cyUWSKTpVds/S7ZLMx10qemdZSIFFGBsrpPhRiAQ0JHcuRZ07Q9ocvFJjwKiC/bTwOjYSnKNd1jljU7lN612s9ZjDK4dujesaI8UD0vc7CjGDgAQnlWeHL4WbFVuxkOgSu0WNkDR9oeg4gCb0J7PVrNBkq6OqRhWtvIJRIgJnjMGs++bw+oN1q+BVIyOhOqcR0BRRpUGLfFsrj0IAdGuSYydsCw8v08wziYRlvHfwwj3fM0ZgM1AMJLnbhXPwjLIobmv/Pb9tVhtupbW84HE0Ic7lPyb4QCTWuiqHsWhjbrisjzWyQq/PVR0M5G4445tdeFG0W9ohg6/FmwerRUkz5o/rKiEnXZkfEvmQSVlt7z3S+k3U9q0iVyka0abKzihSdh91REfPuJVhYD+r7W1fvu3jqXQdNXrG57OudAXkwiFc1mCRbB/xZRzQtiuAidIBdz1ey2bEpKI71araF06z20v3kpPA3H4XJnDse4nFyaT5eDS+i1BCe5dhAw3ABJNpOpam8Z2STYZTJQerfxgTmrJ3ertw==
+X-Forefront-Antispam-Report: CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(14060799003)(36860700016)(23010399003)(7416014)(1800799024)(376014)(35042699022)(5023799004)(56012099006)(11063799006)(4143699003)(22082099003)(18002099003)(10067099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: RFyNMIP1+6f+J5AZANYBrOaGN1zTlaltkidl4AbKs6lmFqZXHWry6WQb23rbxOqXov1UxDMSY41shWLesyrIXE/8w8mOPFZ2jEeHZULQpZElsi6Lly4JRhC6UoQdbw56XXvWYRdrSdwniowGTGc6Z+42gT/Jrq5nT4s9yg7w5Ie/7lTZbRwjafzLUWIilDaZPrRlli/LdGyLuF2K03y3zHWPeF9CZm7Q7mte3hWNZ0hT6iNo+KAtQAOfbIZbC45X2aFHoC9yeYA4Si8ucubekuD3jTT5jVDR3lTomwUuyz+D/6jPJpwzDuxSy7ic1ScBX8r7Xm1MWfd+T0h5CyQLK9ylNAEJrhB96xHmYL8j4Ao2I9red7EyHas1DtLP2bMx7qV8CCN27yI7UICvAf37dmtvfABMDuGn9wXqKF8am94ILaBAfi2Gs5UDXCA2VmJ5
+X-OriginatorOrg: arm.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 01:37:05.5945
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 00fc76ab-285d-4af6-a15a-08df5727437c
+X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
+X-MS-Exchange-CrossTenant-AuthSource: ZR1PEPF0000E6BA.eurprd07.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR08MB9252
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_173718_434818_7B0A1560 
+X-CRM114-Status: GOOD (  16.71  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,240 +171,50 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 06:01:27PM +0800, Damon Ding wrote:
-> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
-> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
-> several new features, and consequently differs in its bindings.
-> 
-> The PWMv4 hardware is a multi-function block: PWM generation, capture
-> and other functions share the same register range, clocks and
-> interrupt. Model the shared resources in the controller node; only one
-> function may be active per channel at a time, selected by the
-> "rockchip,pwm-mode" property.
-> 
-> The controller can use the "pwm", "osc" or "rc" clock as its working
-> clock. And the interrupt is used to signal events of the individual
-> functions, such as the end of a capture.
-> 
-> Also add a MAINTAINERS entry for the Rockchip PWM subsystem, which
-> takes over maintainership of the existing pwm-rockchip driver and its
-> binding.
-> 
-> Co-developed-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
-> 
-> ---
-> 
-> Changes in v6:
-> - Model the PWMv4 block as a multi-function controller node with
->   function child nodes instead of a single PWM controller node.
-> - Add child bindings for the PWM generation and capture functions.
-> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
->   "ROCKCHIP PWM".
-> - Describe the clocks as controller working clocks, and select the
->   source statically via "rockchip,clk-src".
-> - Drop the Reviewed-by tags, as the binding was substantially reworked.
-> 
-> Changes in v7:
-> - Drop the function child nodes and add "rockchip,pwm-mode" to select
->   the channel function out of the six hardware functions (default PWM
->   generation). "#pwm-cells" is tied to the PWM mode in the schema.
-> - Drop the now unnecessary #address-cells and #size-cells properties.
->   (Sashiko)
-> - Describe the hardware only and reference pinctrl-consumer.yaml, as
->   the channel node carries the pinctrl of the active function.
->   (Sashiko)
-> - Move rockchip,clk-src after the standard properties. (Sashiko)
-> - Add the pwm-rockchip.yaml to the MAINTAINERS entry, and add the
->   remaining files to it together with the patches introducing them.
->   (Sashiko)
-> - Drop Nicolas from the maintainers of the new binding and the
->   MAINTAINERS entry; he is welcome to be added back if he wants to
->   continue maintaining Rockchip PWM.
-> ---
->  .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 147 ++++++++++++++++++
->  MAINTAINERS                                   |  10 ++
->  2 files changed, 157 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
-> new file mode 100644
-> index 000000000000..f972927eabfd
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
-> @@ -0,0 +1,147 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Rockchip PWMv4 controller
-> +
-> +maintainers:
-> +  - Damon Ding <damon.ding@rock-chips.com>
-> +
-> +description: |
-> +  The Rockchip PWMv4 controller is a multi-function hardware block found on
-> +  several Rockchip SoCs, such as the RK3576. It supports generating PWM
-> +  signals, capturing PWM signals and several other functions that share the
-> +  same register range, clocks and interrupt.
-> +
-> +  The node describes the shared resources of a single channel. Only one
-> +  function may be enabled per channel at a time. The function is selected
-> +  with the "rockchip,pwm-mode" property, which defaults to PWM generation.
-> +
-> +  The controller can use the "pwm", "osc" or "rc" clock as its working clock.
-> +  The interrupt is used to signal events of the individual functions, such
-> +  as the end of a capture.
-> +
-> +properties:
-> +  compatible:
-> +    const: rockchip,rk3576-pwm
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    items:
-> +      - description: Working clock of the controller, from a configurable PLL.
-> +      - description: APB bus clock used for register accesses.
-> +      - description: 24 MHz crystal oscillator clock, fixed alternative source.
-> +      - description: 400 kHz RC oscillator clock, fixed alternative source.
-> +
-> +  clock-names:
-> +    items:
-> +      - const: pwm
-> +      - const: pclk
-> +      - const: osc
-> +      - const: rc
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +    description: Used by the individual functions to signal events.
-> +
-> +  "#pwm-cells":
-> +    const: 3
-> +    description:
-> +      Makes the channel a PWM provider for consumers to reference. It is
-> +      required when the channel generates PWM output and must not be
-> +      present for any other function.
-> +
-> +  rockchip,clk-src:
-> +    description: |
-> +      Select the clock source of the PWM controller. The "pwm" clock comes
-> +      from the CRU, "osc" is the 24 MHz oscillator, and "rc" is the internal
-> +      RC oscillator.
-> +    $ref: /schemas/types.yaml#/definitions/string
-> +    enum: [pwm, osc, rc]
-> +    default: pwm
-> +
-> +  rockchip,pwm-mode:
-> +    description: |
-> +      Select the function of the channel:
-> +      - "pwm": PWM signal generation (default)
-> +      - "capture": measure the durations of high/low levels of an input signal
-> +      - "freq-meter": measure the frequency of an input signal
-> +      - "ab-counter": count edges of A/B phase signals
-> +      - "ir-tx": infrared transmit
-> +      - "ir-rx": infrared receive
-> +    $ref: /schemas/types.yaml#/definitions/string
-> +    enum: [pwm, capture, freq-meter, ab-counter, ir-tx, ir-rx]
-> +    default: pwm
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - clock-names
-> +  - interrupts
-> +
-> +allOf:
-> +  - $ref: /schemas/pinctrl/pinctrl-consumer.yaml#
-> +  - if:
-> +      allOf:
-> +        - required: [rockchip,pwm-mode]
-> +        - properties:
-> +            rockchip,pwm-mode:
-> +              enum: [capture, freq-meter, ab-counter, ir-tx, ir-rx]
-> +    then:
-> +      not:
-> +        required: ["#pwm-cells"]
-
-That's the default, so completely unnecessary. You just need:
-
-if:
-  properties:
-    rockchip,pwm-mode:
-      const: pwm
-then:
-  required: ["#pwm-cell"]
-
-The if is true also when the property is not present which you want 
-here.
 
 
-> +    else:
-> +      required:
-> +        - "#pwm-cells"
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/rockchip,rk3576-cru.h>
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/interrupt-controller/irq.h>
-> +
-> +    soc {
-> +        #address-cells = <2>;
-> +        #size-cells = <2>;
-> +
-> +        pwm@2add0000 {
-> +            compatible = "rockchip,rk3576-pwm";
-> +            reg = <0x0 0x2add0000 0x0 0x1000>;
-> +            clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>, <&cru CLK_OSC_PWM1>,
-> +                     <&cru CLK_RC_PWM1>;
-> +            clock-names = "pwm", "pclk", "osc", "rc";
-> +            interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
-> +            #pwm-cells = <3>;
-> +            pinctrl-names = "default";
-> +            pinctrl-0 = <&pwm1m0_ch0>;
-> +        };
-> +    };
-> +
-> +  - |
-> +    #include <dt-bindings/clock/rockchip,rk3576-cru.h>
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/interrupt-controller/irq.h>
-> +
-> +    soc {
-> +        #address-cells = <2>;
-> +        #size-cells = <2>;
-> +
-> +        pwm@2add0000 {
-> +            compatible = "rockchip,rk3576-pwm";
-> +            reg = <0x0 0x2add0000 0x0 0x1000>;
-> +            clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>, <&cru CLK_OSC_PWM1>,
-> +                     <&cru CLK_RC_PWM1>;
-> +            clock-names = "pwm", "pclk", "osc", "rc";
-> +            interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
-> +            rockchip,pwm-mode = "capture";
-> +            pinctrl-names = "default";
-> +            pinctrl-0 = <&pwm1m0_ch0>;
-> +        };
-> +    };
+> -----Original Message-----
+[...]
+> > Could you reword the last sentence? What keeps an immediate -EINTR from
+> > finalising the VM is the signal_pending() check being ahead of the init=
+,
+> > not the order of the two checks. IMO not worth a respin just for this,
+> > but please fix if you do.
+>=20
+> Most of that commit message is pointless (and probably AI generated).
+> The enumeration of all the things that can go wrong means nothing to
+> the reader, and it is enough to say that this ends up access state
+> that is not yet initialised:
+>=20
+>     KVM_PRE_FAULT_MEMORY can call vcpu_load() before the first KVM_RUN,
+> while
+>     KVM only initialises most of the state on the first KVM_RUN.
+>=20
+>     Call kvm_vcpu_first_run_init() from kvm_arch_pre_fault_allowed() befo=
+re
+>     vcpu_load(), matching KVM_RUN's init-before-load order, and check for
+>     pending signals so that the init is not performed in that case.
+>=20
 
-Just one example please.
+Thanks Marc, your changes to patch 1 and the shorter commit message for
+patch 2 both look good to me. Please feel free to apply them as-is (and
+let me know if you'd rather I send a v5).
 
-Rob
+And yes, I used an AI assistant to help refine the patches and commit
+messages. Please let me know if any disclosure tags are needed. Otherwise,
+I'll follow the current community guidance.
+
+___=A0
+Best Regards,
+Jia He (Justin)
+
+
+
 
