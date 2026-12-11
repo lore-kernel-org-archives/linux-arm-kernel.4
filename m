@@ -2,167 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B78B260A382A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 08:21:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93E7E60A382F
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 08:21:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UFdbRVPK;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fq/z0w06;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FSo3GwJs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nfEE9dDN;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JQXxqJiX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=huVykbw4WDIcuce0jQ1gudLw2Fmdg+uNwgcV6wMq8YE=; b=UFdbRVPKaCZnwm
-	/61QdlVqKvbWHv8XA59gDjLK8ybns3Bku3Uy56jO8xPSo1VEDSFwur6riENU8UfPPk0ezh41klgHC
-	H2ikK75DvWr2ggPOU8+QVaudC036JipRmsLUhOiQfbFapdW6zynVhftsIMfIm6so9QRreIgv75ry7
-	MLXTgyi1/a5MESRn4Fp0TvTbsSDVGP3wlkqjGf2/PxIKSoTEZnmuRK3j/YvP7w+XQwQLyFZF3fbAL
-	gFDonEvfQJEd6AUXXS4iqfV1qioAb+C8zjBGjednVI++U3Ky1T60ci/QtvMnZoWmKOOAFmtkl5KsW
-	k+WMraZ4zDa9B3LWEIfg==;
+	List-Owner; bh=eKaNVSwyRwm4kGpEqhP4lwTA2nVIMfi753weml0UrV4=; b=nfEE9dDN4HcDo0
+	ka/SxZ+Zo4o8Cc+LHShYCLC4OEa5NdCIgkbwZ/g3IJkRLTuCgkOEEtzIdRwXtPlBQ+NLZJl6fj/iZ
+	V3eh6rwoZn45Bm0rvBp1nQB6TRPuRfdv+ZdWx+HOfEacOCeTn6OCSZGACQAeyaunCUdYDzRnNcwbq
+	JFYTHAjOJqN2fGqGvwVVZ2oV0YhupoD1Dh6mgY8jb+tne0VUv8MWtL2L/Y9Dy5GBUU3pwWWpT3hNL
+	CHkZTJnGG9Ifc5g8UxFQGjvJsRdzaRaGC6l2A2j8bU7QmUPKHQnBc1i/5u9hMFGYRY8DhVBSq3Qd9
+	gnUahM3No7OcbhXTx/nA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbvst-000000002r9-15Tf;
-	Fri, 11 Dec 2026 08:21:43 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xbvsu-000000002tR-2Tdu;
+	Fri, 11 Dec 2026 08:21:44 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbvsk-000000002kQ-3e6Y
+	id 1xbvsp-000000002nz-2GWR
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 08:21:38 +0000
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB4ua8H2576751
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 08:21:33 GMT
+	Fri, 11 Dec 2026 08:21:42 +0000
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB4u7kg1847452;
+	Fri, 11 Dec 2026 08:21:32 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	huVykbw4WDIcuce0jQ1gudLw2Fmdg+uNwgcV6wMq8YE=; b=fq/z0w06JTyewcKa
-	ZG9WWbKrqSTkmUzg97jCW8lXrtc39cVz4J/eTtN4OQxuj11usgFAduKaagfccwpj
-	ZP6Uakz2oOhs8HPY87aUH1SKjT5BOlCd3qit4tXqbMenT2OtPAOUouwl8xSIqa3I
-	umMFGRPKoVK91Uki1PJH4VrirOdYm4bbIQEfyVJLJukS8U7asU+GCsCcIItTpNkR
-	nKdohioNvJ7YVfPJqqnU29b5dKf0UYcNtYEgJA61dD4XwUxTVGYwVzA9q1Y87cM7
-	g0iRAPce1Fy5GVsQQPWQR9aFhcNbuwAMxJQTDlaG5wPnHcNgyFsC0hJ5B8O75+KV
-	TsbmlQ==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg3htj4rn-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 08:21:33 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f17b9759d2so10336965ad.3
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 00:21:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796977292; x=1797582092; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=huVykbw4WDIcuce0jQ1gudLw2Fmdg+uNwgcV6wMq8YE=;
-        b=FSo3GwJsz5Q0O602B6K7MeDIA2cxHALESO2KexNLnwvvHDSoWjYXBOKRf49Ml7iYgU
-         N5eVgbnA8EUuFu4KbfnKYIp1miWs6/tYlKDBxDyW/v9AHN7gmK8KAMVvCPL71HxT24un
-         4toJkz79tINoiFXHDNhZBY4nnEPdGIIoykeCgz5NAHov4zC1Hyw6GqCe8fwWUENpuhzP
-         h4yakCS1kH4ei3xT1F/5w5BiDpOH/wbAe0XXfFGhLylqUSiRTHO2mWwEdw/g7NbG8H4L
-         4zH49o9WstZKayhWjOASK5dDWMfGtDn4Jl+zUVlh224kzQ+htEytws3vzlysFBepN7cI
-         yg+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796977292; x=1797582092;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=huVykbw4WDIcuce0jQ1gudLw2Fmdg+uNwgcV6wMq8YE=;
-        b=xdjEgP3bQgFppB3V9ta+TCHqZADS39eJRf6scZi/AT5SMmZFoRaDgarQ3yYfp/mM88
-         n0tcF4/8kV66lzUzcwwxJOhgt6bgKrURr2lAebdU1gLxjcvUp/cEcqNb2x5V5NOVAnst
-         NDdvda3xswmL8v+cUkAi4+jpXPLUy0soXvME3cVhyh3ZNsVXn6ZP5wydjEferFI3TQAf
-         d05N/WzYquhxnVWoBfuUFy0YWptYddRvm5tK7jJh+BgUpeTkMQElJDadBkblwhZOQQv9
-         /xpghbnV5LS5yHjA9L7QKD5y10VUbEpp7F8uM3Dmok7Ztf33nW0QH251VsmN7ockzlU3
-         VQvg==
-X-Forwarded-Encrypted: i=1; AL+hErFEqdBJrdQWX/NCDzQDgybX8LLbtQPepsGxj36hO97dGUdYP0WmGhPlym2PjB5Vlvy3AcLnYe3CH1mVztfpskQd@lists.infradead.org
-X-Gm-Message-State: AB4q+uFlIeuiDvgqk+fBweyZFaX23GQMBfSgUM+6do74Xck4QA+7l7Ni
-	n4MYVJSz4MFe6kivnDuRh+6001PrdcuLmcNR5FhlKmjp27PUBwPp8SDdxdobuELb2MEctlQYqF7
-	4ILvu6f671Nem8JmqP1s4dLmHhO5hC51EpOrWWuU9U+m1DaXzjMCoHyTPSOaQCslb0meDX9Vo5k
-	Ok2w==
-X-Gm-Gg: AZFdTZcfHil5C0ocMQlGfPC053Ci5qeROnCs1yJUHFQKDBKRAr5pCnVehmUgJo3+nri
-	gzOqv4qKpjVRz77TUySHxpTp2aRiExsmJHIcVOR0sLARGzVzMrQRaRK3i1JjweD9oJglXe4e/uN
-	/QtTbYN741c42cOpYDGjgJkE3hMLIuGSSIRm0ktMrbCfh7dRvzx8FUCjGsAk0rwrL9HeA6KqdCD
-	XbJ3YCyvantu0tlpOInjuYYouP/JoobhrBR3TxSOHmTlSCqb0L85B4nu73atMCrfNCMH/c6SRxr
-	3Hxnc05VQxW8JbSEfIPcJY5au1PfaaLR7Wg0TnJcIW3mpDZ8ZyH+iRSbgyk3yBQPMdYXsJFL+sd
-	nrmA7X89sEbIcQaDwXQM1gKOtRPHkUVPRACU6Wqu8UBkh/bd+mF6tGBreaww2+FlZO/mKZPmKCL
-	olYUNbQw==
-X-Received: by 2002:a17:903:3708:b0:2eb:4a05:4b4b with SMTP id d9443c01a7336-2f47bb20719mr21974055ad.49.1796977292515;
-        Fri, 11 Dec 2026 00:21:32 -0800 (PST)
-X-Received: by 2002:a17:903:3708:b0:2eb:4a05:4b4b with SMTP id d9443c01a7336-2f47bb20719mr21973765ad.49.1796977291971;
-        Fri, 11 Dec 2026 00:21:31 -0800 (PST)
-Received: from alfred-sh01-lnx.ap.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9ae52asm11764615ad.66.2026.12.11.00.21.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 00:21:31 -0800 (PST)
-From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=eKaNVSwyRwm
+	4kGpEqhP4lwTA2nVIMfi753weml0UrV4=; b=JQXxqJiXRFH7SYXtznhTSNu7KQf
+	TqkisOJK3F5gKz9AV4c7Y/TSTkUQyB0BRuJZLeFlOv5Z3WFd4F9WMvnCCUTm3YZg
+	KbRACjhFzye9X2jzizYTug3qQ8M8Q/72f1yjBkHw7ZKS0Gca4pdQH92vQesz70KB
+	VdOtZQCg+A8WjD+wRQ0vBF6t9JXsBmgjwX8EXDnQps2MljqEyBFnvukk4Kr8nscF
+	OnG4RPENN1956knDrYupgspgxqWp417FzvYdLukwa3mn80kYttBeP54QePEaAQ+N
+	1Bk1+XW1/Im3tyZ3nJs+gpjMAJLOzEDsqtr7blP+sDz0toQGgqH1mHSNqCw==
+Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6fb9h0k-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 08:21:31 +0000 (GMT)
+Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
+	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8LMf33911076;
+	Fri, 11 Dec 2026 08:21:29 GMT
+Received: from ap-cloud-sh02-lnx.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
+	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BB8LLWg3911064
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 11 Dec 2026 08:21:29 +0000 (GMT)
+From: Songwei Chai <songwei.chai@oss.qualcomm.com>
+To: andersson@kernel.org, alexander.shishkin@linux.intel.com,
+        mike.leach@linaro.org, konrad.dybcio@oss.qualcomm.com,
+        suzuki.poulose@arm.com, james.clark@arm.com, krzk+dt@kernel.org,
+        conor+dt@kernel.org
+Cc: Songwei Chai <songwei.chai@oss.qualcomm.com>, linux-kernel@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+        coresight@lists.linaro.org, devicetree@vger.kernel.org,
+        gregkh@linuxfoundation.org, songchai@qti.qualcomm.com,
+        Jie Gan <jie.gan@oss.qualcomm.com>
+Subject: [PATCH v21 6/8] qcom-tgu: Add support to configure next action
 Date: Fri, 11 Dec 2026 16:21:12 +0800
-Subject: [PATCH net v3 1/2] net: stmmac: dwmac-qcom-ethqos: fix DMA reset
- timeout after safety error
+Message-Id: <20261211082115.3718471-7-songwei.chai@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261211082115.3718471-1-songwei.chai@oss.qualcomm.com>
+References: <20261211082115.3718471-1-songwei.chai@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-safety_fix-v3-1-b083bfdba935@oss.qualcomm.com>
-References: <20261211-safety_fix-v3-0-b083bfdba935@oss.qualcomm.com>
-In-Reply-To: <20261211-safety_fix-v3-0-b083bfdba935@oss.qualcomm.com>
-To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
-        Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Suraj Jaiswal <quic_jsuraj@quicinc.com>,
-        Serge Semin <fancer.lancer@gmail.com>,
-        Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-        Clark Williams <clrkwllms@kernel.org>,
-        Steven Rostedt <rostedt@goodmis.org>,
-        Russell King <linux@armlinux.org.uk>,
-        Bartosz Golaszewski <brgl@kernel.org>
-Cc: netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-stm32@st-md-mailman.stormreply.com,
-        linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
-        Hongmei Xu <hongmei.xu@oss.qualcomm.com>, Andrew Lunn <andrew@lunn.ch>,
-        Jianrong Wu <jianrong.wu@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796977279; l=2641;
- i=hongmei.xu@oss.qualcomm.com; s=20260917; h=from:subject:message-id;
- bh=OlFFgokJB2gP0Eta6VsOf+if33xfSLQrA5NPzgGk1iY=;
- b=Cm7QahEMe+YwXEguyCQCWZAJiOdqpntMvItLhAvp1O6xneM7DLEvoIp6yjRYXcgOit9hJPsWr
- R4kD1FvFuZUD2q5EwFopwydU4XMJxcsXZ6C4DNt4neo8ErC+DH2nFXE
-X-Developer-Key: i=hongmei.xu@oss.qualcomm.com; a=ed25519;
- pk=8J3IzbyuOOHSwLvktng8AEQIdStEQDAGNCSOlkASmk4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzMyBTYWx0ZWRfX6ymewsIsZrIO
- gKBYPWxaVeSqNrGRjRnfdct+zrJnReu1S9PGacskB+iAxvPhsG5d23qTWQuB/QXHp1GE/6bgojf
- jmtSkwve3Pt03fCSTL91qbtNg7g/9uxn+zxiJQjcpBRRDH7pa8/3mNdMTRog3AYOIUB6yWPGaEX
- +wRAgfuR+8dHr3aAVCneWH7F+frt6jDrOeGBVGs55WT7Qwj4Sffkm+VH0IJksMU9XhsjqmuEVxQ
- d5RaoFuOSYtW0gp9CHGxgMZhwSI5A8T1fIzam/V+YEFqLLtpUPFpwgXri5FHIFzIpOEZXNhXXl3
- xyIHTnnqZXVzC0skVMLpGTrO9FoJln7Jwr9okH3zFWakI+Fp/c02s8E8cilnVF/NyU5zh8xrsgb
- +Oeue3Hb/dhTpMSUpJwVnHMpfnxUSZdKu35JGzImh47Se7SjSDe0y/pbBSovuS1xlV0I1TPmrcz
- XBM/GJPfK5VxRH4HBpw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzMyBTYWx0ZWRfXz6eh+p47ZV8U
- Ii0MBGlRWR1ipQJvzLKQedCQNFCzRQvAPJqa24/mLWPTJrCDXRifCVo4jdQ5IMZ28k/kZXdJQE/
- HQjmsoM+qAm3FRXJk2b/vwcAMFrPerA=
-X-Proofpoint-ORIG-GUID: jLwCJWq_D7RGYytvVxECMvGMVZ3q5fEf
-X-Proofpoint-GUID: jLwCJWq_D7RGYytvVxECMvGMVZ3q5fEf
-X-Authority-Analysis: v=2.4 cv=F+HC5ahN c=1 sm=1 tr=0 ts=6b1bb28d cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=84ugZBeP0fUPrKMuUdMA:9 a=QEXdDO2ut3YA:10
- a=GvdueXVYPmCkWapjIL-Q:22
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzMyBTYWx0ZWRfX468eB8WIw4Fq
+ 2Jv/eQYN0KjAW/WxG6+TMkLwEBpP6KOSVwymF2k168uaQFkxLp5NEEpx34IehxYLGEBy+0bDf8S
+ kt0u+EqXfL/LYq4wxDJONSD8VEZ+d4s=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzMyBTYWx0ZWRfX7rhe/4Z/VNR8
+ XQwhKBKVkcK61RQCm3+gmdSfP7JqKxwmJPi9PtIbBHp0nJgweLij8Cx+LOmnvO1DBE6s4WKH7s6
+ bGvmN3EgGWF9Yo8kW0zir3fiqzYqU85v6jdvv08r+eF4NmetewOTSr8DsL0GCl2iaTqjr0BUQmo
+ SzjBbsOhX4O4YXnkTS1nCNcTHYBwJznZZTKlLxPYE59yYY2rCmhF2rLkTTCYMno7YzkLLQ0SA0S
+ +uiKXvHsncZzhMziv9FZk1iGROkM6bKpqudcWZV9d1Qnq/CVWRvqazQjDwzrocOGg77YQror6Gf
+ BzppHqaWvQ8txzj4lVLoE4BRP7f6kLDALM18ULHPHZ7SU3oMQkcGag4EesGTl0xS9rgHVs3wX41
+ t0KZfGJd++aIvcOGdqdNmsmh/+Js4Cv2hwHLRN/z/uOi4AL/mqNQYno1AiAqYfij/8s/3OQSdST
+ EWWlZ1di9BQ8M+bneVg==
+X-Proofpoint-ORIG-GUID: uCGoQp_ZmIEddVPE8K1ObYz7T5svPyS2
+X-Proofpoint-GUID: uCGoQp_ZmIEddVPE8K1ObYz7T5svPyS2
+X-Authority-Analysis: v=2.4 cv=BvoIUoX5 c=1 sm=1 tr=0 ts=6b1bb28c cx=c_pps
+ a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8 a=7CQSdrXTAAAA:8
+ a=Kr544KC8-TckwPajLNgA:9 a=a-qgeE7W1pNrGK8U0ZQC:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 priorityscore=1501 spamscore=0 impostorscore=0
- phishscore=0 adultscore=0 bulkscore=0 lowpriorityscore=0 suspectscore=0
+ spamscore=0 phishscore=0 impostorscore=0 lowpriorityscore=0 adultscore=0
+ malwarescore=0 suspectscore=0 clxscore=1015 priorityscore=1501 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110033
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_002137_036373_8468C801 
-X-CRM114-Status: GOOD (  16.61  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261211_002139_616187_C40B73EE 
+X-CRM114-Status: GOOD (  26.63  )
+X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -173,69 +113,311 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-After a functional safety error (TXUES), stmmac_reset_subtask() performs
-dev_close()/dev_open(). During dev_close(), serdes_powerdown() shuts down
-the SerDes. When dev_open() calls stmmac_reset() shortly after
-serdes_powerup(), the external PHY has not yet recovered its CDR lock,
-so the GMAC4 RX clock domain has no clock and the DMA soft reset hangs.
+Add "select" node for each step to determine if another step is taken,
+trigger(s) are generated, counters/timers incremented/decremented, etc.
 
-Register a fix_soc_reset hook that enables SGMII TX-to-RX loopback
-before each DMA reset, providing an internal clock reference independent
-of the external PHY. The loopback is cleared by ethqos_mac_finish_serdes()
-via the mac_finish callback on subsequent phylink_start() sequence.
-
-Fixes: 3c466d6537b9 ("net: stmmac: qcom-ethqos: enable SGMII loopback during DMA reset on sa8775p-ride-r3")
-Co-developed-by: Jianrong Wu <jianrong.wu@oss.qualcomm.com>
-Signed-off-by: Jianrong Wu <jianrong.wu@oss.qualcomm.com>
-Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Reviewed-by: Jie Gan <jie.gan@oss.qualcomm.com>
+Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+Signed-off-by: Songwei Chai <songwei.chai@oss.qualcomm.com>
 ---
- drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ .../ABI/testing/sysfs-bus-amba-devices-tgu    | 16 +++
+ drivers/hwtracing/qcom/tgu.c                  | 98 ++++++++++++++++++-
+ drivers/hwtracing/qcom/tgu.h                  | 21 +++-
+ 3 files changed, 133 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-index d24509a4b4d7..dbd3b53b31c8 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-@@ -632,6 +632,22 @@ static void ethqos_fix_mac_speed_sgmii(void *bsp_priv,
- 	ethqos_pcs_set_inband(ethqos, interface == PHY_INTERFACE_MODE_SGMII);
+diff --git a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+index 9060f6ba46c1..c7a8a4438a3b 100644
+--- a/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
++++ b/Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+@@ -21,3 +21,19 @@ KernelVersion:	7.5
+ Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
+ Description:
+ 		(RW) Set/Get the decode mode with specific step for TGU.
++
++What:		/sys/bus/amba/devices/<tgu-name>/step[0:7]_condition_select/reg[0:3]
++Date:		December 2026
++KernelVersion:	7.5
++Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
++Description:
++		(RW) Set/Get the next action with specific step for TGU.
++
++What:		/sys/bus/amba/devices/<tgu-name>/step[0:7]_condition_select/default
++Date:		December 2026
++KernelVersion:	7.5
++Contact:	Jinlong Mao <jinlong.mao@oss.qualcomm.com>, Songwei Chai <songwei.chai@oss.qualcomm.com>
++Description:
++		(RW) Set/Get the default next action for a specific step of the
++		TGU. This is the last register of the condition select region
++		and is applied when none of the numbered select registers match.
+diff --git a/drivers/hwtracing/qcom/tgu.c b/drivers/hwtracing/qcom/tgu.c
+index 2adb709875ad..520d1fd3f26a 100644
+--- a/drivers/hwtracing/qcom/tgu.c
++++ b/drivers/hwtracing/qcom/tgu.c
+@@ -23,6 +23,18 @@ struct tgu_attribute {
+ 	u8 reg_num;
+ };
+ 
++/*
++ * The last register of the 'condition select' region is the next-action
++ * ('default') register. Its position depends on the runtime value of
++ * num_condition_select, so it is exposed as a dedicated statically named
++ * "default" attribute carrying a sentinel reg number, rather than renaming
++ * a shared static attribute at runtime.
++ *
++ * Must fit in struct tgu_attribute.reg_num (u8) while staying outside every
++ * legitimate reg_num range (0..23 across priority/decode/select).
++ */
++#define TGU_SELECT_DEFAULT_REG 0xff
++
+ /*
+  * drvdata->priority is a flat [priority][step][reg] array.
+  */
+@@ -41,6 +53,16 @@ static int calculate_array_location(struct tgu_drvdata *drvdata,
+ 	case TGU_CONDITION_DECODE:
+ 		return step_index * (drvdata->num_condition_decode) +
+ 			reg_index;
++	case TGU_CONDITION_SELECT:
++		/*
++		 * The 'default' register is the last one in the select region;
++		 * it is exposed with a sentinel reg number, translated here to
++		 * its actual position.
++		 */
++		if (reg_index == TGU_SELECT_DEFAULT_REG)
++			reg_index = drvdata->num_condition_select - 1;
++		return step_index * (drvdata->num_condition_select) +
++			reg_index;
+ 	default:
+ 		break;
+ 	}
+@@ -80,6 +102,9 @@ static ssize_t tgu_dataset_show(struct device *dev,
+ 	case TGU_CONDITION_DECODE:
+ 		return sysfs_emit(buf, "0x%x\n",
+ 				drvdata->condition_decode[index]);
++	case TGU_CONDITION_SELECT:
++		return sysfs_emit(buf, "0x%x\n",
++				drvdata->condition_select[index]);
+ 	default:
+ 		break;
+ 	}
+@@ -121,6 +146,10 @@ static ssize_t tgu_dataset_store(struct device *dev,
+ 		tgu_drvdata->condition_decode[index] = val;
+ 		ret = size;
+ 		break;
++	case TGU_CONDITION_SELECT:
++		tgu_drvdata->condition_select[index] = val;
++		ret = size;
++		break;
+ 	default:
+ 		ret = -EINVAL;
+ 		break;
+@@ -159,6 +188,17 @@ static umode_t tgu_node_visible(struct kobject *kobject,
+ 		if (tgu_attr->reg_num < drvdata->num_condition_decode)
+ 			return attr->mode;
+ 		break;
++	case TGU_CONDITION_SELECT:
++		/*
++		 * The next-action ('default') register is exposed as its own
++		 * statically named attribute and is always present. The numbered
++		 * data registers occupy the positions before it.
++		 */
++		if (tgu_attr->reg_num == TGU_SELECT_DEFAULT_REG)
++			return attr->mode;
++		if (tgu_attr->reg_num < drvdata->num_condition_select - 1)
++			return attr->mode;
++		break;
+ 	default:
+ 		break;
+ 	}
+@@ -197,6 +237,18 @@ static ssize_t tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
+ 				drvdata->base + CONDITION_DECODE_OFFSET(step, reg));
+ 		}
+ 	}
++
++	for (step = 0; step < drvdata->num_step; step++) {
++		for (reg = 0; reg < drvdata->num_condition_select; reg++) {
++			index = calculate_array_location(drvdata, step,
++						TGU_CONDITION_SELECT, reg);
++			if (index == -EINVAL)
++				goto exit;
++
++			writel(drvdata->condition_select[index],
++				drvdata->base + CONDITION_SELECT_OFFSET(step, reg));
++		}
++	}
+ 	/* Enable TGU to program the triggers */
+ 	writel(1, drvdata->base + TGU_CONTROL);
+ exit:
+@@ -206,7 +258,8 @@ static ssize_t tgu_write_all_hw_regs(struct tgu_drvdata *drvdata)
+ 
+ static void tgu_set_dev_caps(struct tgu_drvdata *drvdata)
+ {
+-	int num_sense_input, num_prio_regs, num_step, num_condition_decode;
++	int num_sense_input, num_prio_regs, num_step;
++	int num_condition_decode, num_condition_select;
+ 	u32 devid;
+ 
+ 	devid = readl(drvdata->base + CORESIGHT_DEVID);
+@@ -244,6 +297,17 @@ static void tgu_set_dev_caps(struct tgu_drvdata *drvdata)
+ 		num_condition_decode = TGU_MAX_CONDITION_DECODE;
+ 	}
+ 	drvdata->num_condition_decode = num_condition_decode;
++
++	/* The select region has an additional 'default' register. */
++	num_condition_select = TGU_DEVID_CONDITIONS(devid) + 1;
++
++	if (num_condition_select > TGU_MAX_CONDITION_SELECT) {
++		dev_warn(drvdata->dev,
++			"DEVID reports %d condition select regs, clamping to %d\n",
++			num_condition_select, TGU_MAX_CONDITION_SELECT);
++		num_condition_select = TGU_MAX_CONDITION_SELECT;
++	}
++	drvdata->num_condition_select = num_condition_select;
  }
  
-+/* QCOM GMAC4 DMA soft reset requires an internal clock reference (SGMII
-+ * TX-to-RX loopback) when the external PHY clock is unavailable (e.g. after
-+ * a safety error brings the link down). Without this loopback, the DMA
-+ * reset bit never auto-clears and the reset times out.
-+ */
-+static int qcom_ethqos_dma_reset(struct stmmac_priv *priv)
-+{
-+	struct plat_stmmacenet_data *plat = priv->plat;
-+	struct qcom_ethqos *ethqos = plat->bsp_priv;
-+
-+	qcom_ethqos_set_sgmii_loopback(ethqos, true);
-+	ethqos_set_func_clk_en(ethqos);
-+
-+	return stmmac_do_callback(priv, dma, reset, priv->ioaddr);
-+}
-+
- static int qcom_ethqos_serdes_powerup(struct net_device *ndev, void *priv)
- {
- 	struct qcom_ethqos *ethqos = priv;
-@@ -951,6 +967,7 @@ static int qcom_ethqos_probe(struct platform_device *pdev)
- 		plat_dat->serdes_powerup = qcom_ethqos_serdes_powerup;
- 		plat_dat->serdes_powerdown  = qcom_ethqos_serdes_powerdown;
- 	}
-+	plat_dat->fix_soc_reset = qcom_ethqos_dma_reset;
+ static int tgu_enable(struct tgu_drvdata *drvdata)
+@@ -412,6 +476,30 @@ static const struct attribute_group tgu_common_grp = {
+ 		.name = "step" #step "_condition_decode" \
+ 	})
  
- 	/* Enable TSO on queue0 and enable TBS on rest of the queues */
- 	for (i = 1; i < plat_dat->tx_queues_to_use; i++)
-
++#define STEP_SELECT(step_index, reg_num) \
++	tgu_dataset_rw(reg##reg_num, step_index, TGU_CONDITION_SELECT, reg_num)
++
++#define STEP_SELECT_DEFAULT(step_index) \
++	tgu_dataset_rw(default, step_index, TGU_CONDITION_SELECT, \
++			TGU_SELECT_DEFAULT_REG)
++
++#define STEP_SELECT_LIST(step_index) \
++	(struct attribute *[]) {          \
++	 STEP_SELECT(step_index, 0), \
++	 STEP_SELECT(step_index, 1), \
++	 STEP_SELECT(step_index, 2), \
++	 STEP_SELECT(step_index, 3), \
++	 STEP_SELECT_DEFAULT(step_index), \
++	 NULL                             \
++	}
++
++#define CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(step)\
++	(&(const struct attribute_group){\
++		.attrs = STEP_SELECT_LIST(step),\
++		.is_visible = tgu_node_visible,\
++		.name = "step" #step "_condition_select" \
++	})
++
+ static const struct attribute_group *tgu_attr_groups[] = {
+ 	&tgu_common_grp,
+ 	PRIORITY_ATTRIBUTE_GROUP_INIT(0, 0),
+@@ -454,6 +542,14 @@ static const struct attribute_group *tgu_attr_groups[] = {
+ 	CONDITION_DECODE_ATTRIBUTE_GROUP_INIT(5),
+ 	CONDITION_DECODE_ATTRIBUTE_GROUP_INIT(6),
+ 	CONDITION_DECODE_ATTRIBUTE_GROUP_INIT(7),
++	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(0),
++	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(1),
++	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(2),
++	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(3),
++	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(4),
++	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(5),
++	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(6),
++	CONDITION_SELECT_ATTRIBUTE_GROUP_INIT(7),
+ 	NULL,
+ };
+ 
+diff --git a/drivers/hwtracing/qcom/tgu.h b/drivers/hwtracing/qcom/tgu.h
+index 1dd99db09f39..b51bc47637e5 100644
+--- a/drivers/hwtracing/qcom/tgu.h
++++ b/drivers/hwtracing/qcom/tgu.h
+@@ -54,6 +54,8 @@
+ 
+ #define CONDITION_DECODE_BASE	0x0010
+ 
++#define CONDITION_SELECT_BASE	0x0020
++
+ #define REG_SIZE		0x4
+ 
+ #define STEP_OFFSET(s)		(STEP0_BASE + STEP_SIZE * (s))
+@@ -67,6 +69,8 @@
+  *   TGU_MAX_STEPS         matches the static step0..step7 sysfs tables.
+  *   TGU_MAX_PRIORITY_REGS matches the static reg0..reg23 sysfs tables.
+  *   TGU_MAX_CONDITION_DECODE decode region 0x50..0x5F holds 4 u32 registers
++ *   TGU_MAX_CONDITION_SELECT select region 0x60..0x73 holds 5 u32 registers
++ *                            (the last one being the 'default' next-action)
+  *
+  * Each priority level's block spans a full PRIORITY_SIZE (0x60 bytes),
+  * i.e. PRIORITY_SIZE / REG_SIZE = 24 registers, all of them implemented.
+@@ -75,6 +79,7 @@
+ #define TGU_MAX_STEPS                  8
+ #define TGU_MAX_PRIORITY_REGS          24
+ #define TGU_MAX_CONDITION_DECODE       4
++#define TGU_MAX_CONDITION_SELECT       5
+ 
+ /* Maximum priority that TGU supports */
+ #define TGU_MAX_PRIORITY               4
+@@ -85,10 +90,14 @@
+ #define TGU_MAX_CONDITION_DECODE_SIZE \
+ 	(TGU_MAX_STEPS * TGU_MAX_CONDITION_DECODE)
+ 
++#define TGU_MAX_CONDITION_SELECT_SIZE \
++	(TGU_MAX_STEPS * TGU_MAX_CONDITION_SELECT)
++
+ /*
+  * Values for struct tgu_attribute.operation_index: TGU_PRIORITY0..
+  * TGU_PRIORITY3 select a priority level, TGU_CONDITION_DECODE selects the
+- * condition decode registers instead.
++ * condition decode registers, and TGU_CONDITION_SELECT selects the
++ * condition select registers.
+  */
+ enum operation_index {
+ 	TGU_PRIORITY0,
+@@ -96,6 +105,7 @@ enum operation_index {
+ 	TGU_PRIORITY2,
+ 	TGU_PRIORITY3,
+ 	TGU_CONDITION_DECODE,
++	TGU_CONDITION_SELECT,
+ };
+ 
+ /* Calculate compare step addresses */
+@@ -105,6 +115,9 @@ enum operation_index {
+ #define CONDITION_DECODE_OFFSET(step, decode) \
+ 	(STEP_OFFSET(step) + CONDITION_DECODE_BASE + REG_SIZE * (decode))
+ 
++#define CONDITION_SELECT_OFFSET(step, select) \
++	(STEP_OFFSET(step) + CONDITION_SELECT_BASE + REG_SIZE * (select))
++
+ /*
+  * Neutral ('NOT') value for the condition decode registers. This is the
+  * driver's default so that, before userspace programs a real decode, an
+@@ -124,9 +137,13 @@ enum operation_index {
+  *            sysfs writes and flushed to hardware by tgu_enable()
+  * @condition_decode: Per-step, per-register decode values staged by sysfs
+  *                     writes and flushed to hardware by tgu_enable()
++ * @condition_select: Per-step, per-register select values (including the
++ *                     trailing 'default' next-action register) staged by
++ *                     sysfs writes and flushed to hardware by tgu_enable()
+  * @num_prio_regs: Number of priority registers implemented per priority level
+  * @num_step: Number of steps implemented
+  * @num_condition_decode: Maximum number of condition_decode
++ * @num_condition_select: Maximum number of condition_select
+  *
+  * This structure defines the data associated with a TGU device,
+  * including its base address, device pointer, the lock serialising
+@@ -139,9 +156,11 @@ struct tgu_drvdata {
+ 	bool enabled;
+ 	unsigned int priority[TGU_MAX_PRIORITY_REG_SIZE];
+ 	unsigned int condition_decode[TGU_MAX_CONDITION_DECODE_SIZE];
++	unsigned int condition_select[TGU_MAX_CONDITION_SELECT_SIZE];
+ 	int num_prio_regs;
+ 	int num_step;
+ 	int num_condition_decode;
++	int num_condition_select;
+ };
+ 
+ #endif
 -- 
 2.34.1
 
