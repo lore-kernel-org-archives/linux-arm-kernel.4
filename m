@@ -2,88 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70E29606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F01606A336
 	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 19:37:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rVBz1+M/;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CP2ZIN1R
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NOAbqTli;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FVYJWeK0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WhgSEm+IABiIaqRQjL8g6O3dZ1ljnqkTTwYp08fWaEU=; b=rVBz1+M/irg4ezTx5ZlPwr3jt5
-	jHcjILLCDjbi1/8I0EV/1hn+D5DeTH8bQ2Gw7V7Dn3kPnfjRDelPC82Bww6kIyumFIHtGGyth6P3w
-	HemzsieQlCUpvVnDnfk421MsFjHKA/QoqRxdWDNR/McKiTAvjsDjkKvmKFMjqVMXPgCwyPU5jiTe5
-	/N632bY6UI7Xvp42ln0nD0wWgU5OA8KYcwtZirKwqvOshwA5PesR1nwGOcYUDW3sIKwN55jBizW9d
-	mhVjcCJ8AsHMMxmrTflDotO/iI/jNOV4EPXvGoen9HaVn1jHFWaa1e39/1odKdM7zJwLmFl38wCs5
-	8pLxC2nQ==;
+	bh=OasCOCOuGHGK4LgzlWE7NupVgaTgJtem+qSBLjOv/Ek=; b=NOAbqTliU1Qr/hNtsL1hHZ7uZg
+	8AzREDSui/Zz0McJXkVv481Tt037/cHVmgByIyjGmsWhs7+sup4WKcXkDoX/+QELbhaabvaoOVD8M
+	lAHNuv2XDy7QssnrmVcfEtccdtpusnXOQctEspseZgHyD/GxfMkZkCOulXxtpTrCF/i3QXLZ+kxKe
+	P2byGAZjbPiM1Yuj0VpECsMGc1j16ETpT/kEQbpegDEhjefaUb5kIWzTGWui+axDtTGNPrNYjECrq
+	iZbJjwq0cSdiqk9VxVgnT2rgshgr5fCvZmrGZnq0dXolOy7STCMiH6FoSc2r2YVQ5GG40Zmj1Msn/
+	GcsjP02A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc6Ql-00000001pQI-2xfI;
-	Fri, 11 Dec 2026 19:37:23 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xc6Qm-00000001pQk-28sN;
+	Fri, 11 Dec 2026 19:37:24 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc6Qj-00000001pPX-3cUL;
-	Fri, 11 Dec 2026 19:37:21 +0000
+	id 1xc6Qk-00000001pPa-1mhv;
+	Fri, 11 Dec 2026 19:37:22 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 605A04567F;
+	by sea.source.kernel.org (Postfix) with ESMTP id CDC9541A78;
 	Fri, 11 Dec 2026 19:37:21 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797017841;
-	b=of46ed/gGJqByzod0clKziqlrOdr/3eKHQyNxiInKQooKfK/n8TCdKNSOHE3Dc5iZfua
-	 GRAP/r/76VkXrduDSmHDWQTDaPZ9YyNo58uam4Z7aXWcAIqmAKkXmfa5i+srfJhq6fsDD
-	 GimB+gUpyPDMvmU0Kr5sS7s9zlpI94zWppQkoKTW4tdZe06XJd+CLp+gbaO2N0nwURJe5
-	 aGTSo9Ri+K/+ySMUzv4MlnKY13UN0F0DlcCbmclSrVwee609w9BOkfOSZX/I2Uy7u2Kr2
-	 NBZf641IL2FjffBuHbnL+N2gJm+ZziUJTHh/QMmXsTpzstz3Jsd9gGfZqqUvbfij24w==
+	b=nkEYdtqWYHY9QGHXCgZDzd60i7NePL5uLSvmTf3YimyBApNWoUF6jUJAXXHe21BOS7Ko
+	 vvxImK7RdW/J7Bu4nlqZLjUeLmpqbd5O3UjEg7BmVevBEnD1Gz+AnkrhXjfpUAwb7m2fH
+	 laQI3pKMAKAfsiYZ/jsc9mXe95MCCAkqcZ3Mfq1xnlg9TlA0Gu8YXvK6tAACwIAgTnPC3
+	 r/U10vW8PgwWVkOJzz7Xnpjwxa0e6xCp2/Ssjj1tS5xd7/AqLlWGLZ4plEJPFGofhKaHm
+	 jDx0m/jTGV+fnwPh8bqj2Gyljgup8R/tAUvcE11IZRR9i/4K+74yFzTmZGg0jsQzwUw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797017841;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=WhgSEm+IABiIaqRQjL8g6O3dZ1ljnqkTTwYp08fWaEU=;
-	b=23izM4J2jlHxbH/nqiVSOsQBVvcvwagHRIByRKYs37yTNlA7JvSu3pBu+lAEv6+ZNH0t
-	 OVQgBroKvYDdUbtYbGWRmoflXGRuAbtL6hI0zQnAVy5PfnNnP12d+RS+Vp+lT7bnf6CPo
-	 2QyE5m0XiHo9GCc46zT80jptkVm40Sljfk1XRpfni939efSx8nuAwXVu1k8pIJxP+aPOH
-	 uX3F3R91GKV+6E1+o/gSZA1PxMvMj1u4UFll0/fdZ9kl+8mTLGSRIqxgysnJlSndyDd9D
-	 zF00OprMYlA10iSYTv+yMFwXROop9AM6+67jp+M6NfGmcIiMqGNbn7bwMtEUvX9/t3g==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=OasCOCOuGHGK4LgzlWE7NupVgaTgJtem+qSBLjOv/Ek=;
+	b=x5VgT0m9K2wogwF9YTUDHqqMLEqeQzgzikQA4xXpa6pKg57x1BEdWyZmfKtuONLi3vN9
+	 nq1Ek0kZa+QTo45OsjRRID0zAtd06VutZDFqRg5W7uFlpUSgsyt2okP6xAJerjBm4kirG
+	 Ab2AOK+BgElf1mJr5cKgtzycwqTOPPIVbisRoHcMQ2gDedHNTAiLRFBW63fqpzuS7YH0G
+	 FqXvgFcz1OWvHloHidnbfXdcy2UPFitIpfmBzlPjUWhwhVxU5pFyaud8CGRAlt68kNX9f
+	 2D2rpnS6kxzfbXm1gMGw9xZSFh+OAxrvRMm16iSur5+MErsG0QEXdTN4PW+nlEs3BFA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BF3291F01563;
-	Fri, 11 Dec 2026 19:37:20 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 13FFD1F01564;
+	Fri, 11 Dec 2026 19:37:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797017841;
-	bh=WhgSEm+IABiIaqRQjL8g6O3dZ1ljnqkTTwYp08fWaEU=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=CP2ZIN1R5pCUfcggex1iyx3uP6uE0sF85FDiaB6ZwFgulDFWgl5Owb32+W1M53Vkm
-	 nLKatP6EPihwGfFP/gWDaopr78KCOVjwrSVLePmgnaE692l91Juk7lOjIGclrlorhi
-	 BBgxKXYxBnQuTPMMY/dFE0UctznVFvLjvsT7XWHeJn4Wy/+2aksQtnpbDfL/CL2fbh
-	 4KBcBmRFTSwbJh6KtbEWTon/g2NBFtAWxNQ4JIgoihlDDHRHWzK2TYyg7Vlco72shO
-	 M6gkJE1sD2uBK6DN+AYXTbsBrKRGIMwj+T5PbamqTQbaLIPnRqQ2bWMLJF+UJHeOST
-	 YxkZ750a08vBA==
+	bh=OasCOCOuGHGK4LgzlWE7NupVgaTgJtem+qSBLjOv/Ek=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=FVYJWeK0W5qaogMlZNF3UyVdKvU2amMLMWG85xH4FHOXUQmYeb/yaGg5uDhFWQ3fD
+	 wZSC6xgVMGIrbzbAsZH7lWsBiTDiDRiOn36dHwPd6+1e5ZnGeQl4twhAHIoe5JgJiU
+	 amImhJNP1FCkvJHRVAoJEv3sZVaKphZE0T5FfFwJi7THn1XoSHiKhvoP8qK/MtUBlv
+	 7qDoIVgwiyQp5pSwdYI3F/EEXo2p/t4gVGm0l4XY0Z8O3+KumSDL80NduOxmPTWpBX
+	 pEIuhNTWagyabwzbxIeL2u34LBpTgQ7fE5jWPqQET7L5TzRMZxVPgZPVbtrAKdNhsI
+	 Q7igPOk02bu/g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 514CA529DB;
+	by lkml.kernel.org (Postfix) with ESMTP id 9C04F529DA;
 	Fri, 11 Dec 2026 19:37:20 +0000 (UTC)
 From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Subject: [PATCH v2 0/2] PCI: meson: Add system suspend/resume support
-Date: Fri, 11 Dec 2026 19:37:15 +0000
-Message-Id: <20261211-b4-pci-meson-suspend-v2-0-cd4fa0495430@iav.lv>
+Date: Fri, 11 Dec 2026 19:37:16 +0000
+Subject: [PATCH v2 1/2] PCI: meson: Power the PHY on and reset the
+ controller in host .init
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0Jm7Zi2VBBX3sOwaGGUSbQlHW00h
- LtbuYDL95L//gJCiUngVC2QKLNwDAXMroJhcuFGyGNhMMo0WmuL3uI8MD5IYkB5yUxhRKPa7uh
- a33WHBsp0TnTl95a99IUnlmdMn+0l65/9E8waFXqqR2Wdrmtlz+zy/p6hX9f1C2RwM0u1AAAA
-X-Change-ID: 20261114-b4-pci-meson-suspend-20798a7b9956
+Message-Id: <20261211-b4-pci-meson-suspend-v2-1-cd4fa0495430@iav.lv>
+References: <20261211-b4-pci-meson-suspend-v2-0-cd4fa0495430@iav.lv>
+In-Reply-To: <20261211-b4-pci-meson-suspend-v2-0-cd4fa0495430@iav.lv>
 To: Yue Wang <yue.wang@Amlogic.com>, 
  Lorenzo Pieralisi <lpieralisi@kernel.org>, 
  =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
@@ -97,17 +95,18 @@ Cc: linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  Igor Velkov <iav@iav.lv>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1982; i=iav@iav.lv;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3928; i=iav@iav.lv;
  h=from:subject:message-id;
- bh=AyASR3s1dPsgCRRYUUJjzBqHxUZA3uS+1RXyMdLxpIk=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNkyAe/mLAubHTGlVKR31ZejJqdjX+6Pn6NTkvAn8vKK+
- 9NXO7Ye7ShlYRDjYpAVU2SZcEjjVsaSq3/9PcwfwMxhZQIZwsDFKQATubyMkeF70f+muekaLacO
- uXzatDJ40XKf1mSt+wteec+cvPr64XJvhv8xayKe+Av4bD1y0fGCB8Pp83aZwtprFm/+fWZxTmz
- lxxp+AA==
+ bh=3UMGKsvblIcXQTDtQo+8GZRv/+Y5ZeckvVa4BzgtyRA=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNkyAe++ZS3UlnZ0Zq9Wd5g3R+cYi6vh3pkneeVT9/Zoa
+ PZ4HJjbUcrCIMbFICumyDLhkMatjCVX//p7mD+AmcPKBDKEgYtTACZSLcDI8GzxCzER9ciCG4lS
+ 2mdyfwa+2Gay/lKTYNthqS8aPxK+CzIyHJo5bUnC5y2rChX7qi9HSL/zsvcuypheeH3hj+TSLXo
+ NPAA=
 X-Developer-Key: i=iav@iav.lv; a=openpgp;
  fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
 X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
 X-Original-From: Igor Velkov <iav@iav.lv>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -127,54 +126,144 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On SM1 the PCIe controller loses power in system suspend and the driver
-has no PM callbacks, so the first config access after resume hangs the
-CPU; on ODROID-HC4 s2idle never returns.
+From: Igor Velkov <iav@iav.lv>
 
-Patch 1 moves the PHY power-on and the resets into the host .init
-callback and adds a .deinit.  Patch 2 adds noirq suspend/resume through
-the DWC helpers.
+Move the PHY power on and the PHY and controller reset from probe into
+the host .init callback, and add a .deinit that asserts PERST# and
+powers the PHY off, and a .stop_link that disables the LTSSM.
+dw_pcie_host_init() calls .deinit on a later probe error and
+dw_pcie_host_deinit() calls it at remove, so probe and remove do not
+power the PHY off themselves.
 
-Tested on ODROID-HC4 (SM1, ASM1061 SATA with one disk behind the port)
-on pci/next 403f34154288 with this series: 120 suspend-to-RAM and 10
-s2idle cycles, the link back at Gen2 x1 after each and the disk
-readable after all but one: once, a read right after resume got "LBA
-out of range" from the SSD, and the next cycle was fine.  Suspend-to-RAM
-woke on the VRTC alarm via a patched BL301; the stock firmware has no
-timer wake on this board.
+This prepares for system suspend, where dw_pcie_suspend_noirq() and
+dw_pcie_resume_noirq() run the same callbacks.
 
-ASPM was disabled on the link.  With L0s and L1 enabled the link to the
-ASM1061 drops after some resumes, with v1 of this series as well; I will
-handle that separately.
-
-Not tested on G12A, G12B or AXG.
+It also changes the order in probe: the clocks are enabled before the
+PHY is powered on and the controller is reset.  Resume runs .init with
+the clocks still on, so both take the same order.
 
 Signed-off-by: Igor Velkov <iav@iav.lv>
 ---
-Changes in v2:
-- Rebase on pci/next, which has "PCI: dwc: Skip suspend if the
-  'pci->suspended' flag is set"; drop the powered flag (Mani)
-- Drop the power-domains check from the PM callbacks; it now only sets
-  suspend_poweroff (Mani)
-- Pass force = false to dw_pcie_suspend_noirq() and return int from
-  .pme_turn_off, as pci/next expects
-- Add a Fixes tag to patch 2
-- Link to v1: https://lore.kernel.org/r/20261114-b4-pci-meson-suspend-v1-0-be3d04a13304@iav.lv
+ drivers/pci/controller/dwc/pci-meson.c | 55 ++++++++++++++++++++++------------
+ 1 file changed, 36 insertions(+), 19 deletions(-)
 
----
-Igor Velkov (2):
-      PCI: meson: Power the PHY on and reset the controller in host .init
-      PCI: meson: Add system suspend/resume support
+diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
+index 03dd1282f3f3..627470c83bb5 100644
+--- a/drivers/pci/controller/dwc/pci-meson.c
++++ b/drivers/pci/controller/dwc/pci-meson.c
+@@ -315,6 +315,16 @@ static int meson_pcie_start_link(struct dw_pcie *pci)
+ 	return 0;
+ }
+ 
++static void meson_pcie_stop_link(struct dw_pcie *pci)
++{
++	struct meson_pcie *mp = to_meson_pcie(pci);
++	u32 val;
++
++	val = meson_cfg_readl(mp, PCIE_CFG0);
++	val &= ~APP_LTSSM_ENABLE;
++	meson_cfg_writel(mp, val, PCIE_CFG0);
++}
++
+ static int meson_pcie_rd_own_conf(struct pci_bus *bus, u32 devfn,
+ 				  int where, int size, u32 *val)
+ {
+@@ -360,6 +370,20 @@ static int meson_pcie_host_init(struct dw_pcie_rp *pp)
+ {
+ 	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
+ 	struct meson_pcie *mp = to_meson_pcie(pci);
++	int ret;
++
++	ret = meson_pcie_power_on(mp);
++	if (ret) {
++		dev_err(pci->dev, "phy power on failed, %d\n", ret);
++		return ret;
++	}
++
++	ret = meson_pcie_reset(mp);
++	if (ret) {
++		dev_err(pci->dev, "reset failed, %d\n", ret);
++		meson_pcie_power_off(mp);
++		return ret;
++	}
+ 
+ 	pp->bridge->ops = &meson_pci_ops;
+ 
+@@ -369,13 +393,23 @@ static int meson_pcie_host_init(struct dw_pcie_rp *pp)
+ 	return 0;
+ }
+ 
++static void meson_pcie_host_deinit(struct dw_pcie_rp *pp)
++{
++	struct meson_pcie *mp = to_meson_pcie(to_dw_pcie_from_pp(pp));
++
++	gpiod_set_value_cansleep(mp->reset_gpio, 1);
++	meson_pcie_power_off(mp);
++}
++
+ static const struct dw_pcie_host_ops meson_pcie_host_ops = {
+ 	.init = meson_pcie_host_init,
++	.deinit = meson_pcie_host_deinit,
+ };
+ 
+ static const struct dw_pcie_ops dw_pcie_ops = {
+ 	.link_up = meson_pcie_link_up,
+ 	.start_link = meson_pcie_start_link,
++	.stop_link = meson_pcie_stop_link,
+ };
+ 
+ static int meson_pcie_probe(struct platform_device *pdev)
+@@ -419,22 +453,10 @@ static int meson_pcie_probe(struct platform_device *pdev)
+ 		return ret;
+ 	}
+ 
+-	ret = meson_pcie_power_on(mp);
+-	if (ret) {
+-		dev_err(dev, "phy power on failed, %d\n", ret);
+-		return ret;
+-	}
+-
+-	ret = meson_pcie_reset(mp);
+-	if (ret) {
+-		dev_err(dev, "reset failed, %d\n", ret);
+-		goto err_phy;
+-	}
+-
+ 	ret = meson_pcie_probe_clocks(mp);
+ 	if (ret) {
+ 		dev_err(dev, "init clock resources failed, %d\n", ret);
+-		goto err_phy;
++		return ret;
+ 	}
+ 
+ 	platform_set_drvdata(pdev, mp);
+@@ -442,14 +464,10 @@ static int meson_pcie_probe(struct platform_device *pdev)
+ 	ret = dw_pcie_host_init(&pci->pp);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Add PCIe port failed, %d\n", ret);
+-		goto err_phy;
++		return ret;
+ 	}
+ 
+ 	return 0;
+-
+-err_phy:
+-	meson_pcie_power_off(mp);
+-	return ret;
+ }
+ 
+ static void meson_pcie_remove(struct platform_device *pdev)
+@@ -457,7 +475,6 @@ static void meson_pcie_remove(struct platform_device *pdev)
+ 	struct meson_pcie *mp = platform_get_drvdata(pdev);
+ 
+ 	dw_pcie_host_deinit(&mp->pci.pp);
+-	meson_pcie_power_off(mp);
+ }
+ 
+ static const struct of_device_id meson_pcie_of_match[] = {
 
- drivers/pci/controller/dwc/pci-meson.c | 92 +++++++++++++++++++++++++++-------
- 1 file changed, 73 insertions(+), 19 deletions(-)
----
-base-commit: 403f34154288a368cfbf97fc654ecfdb1894b60e
-change-id: 20261114-b4-pci-meson-suspend-20798a7b9956
-
-Best regards,
 -- 
-Igor Velkov <iav@iav.lv>
+2.53.0
 
 
 
