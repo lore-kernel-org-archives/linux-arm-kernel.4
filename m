@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FDF3606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 17:19:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64681606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 17:19:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y9YcW/AL;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=Y9Rfa7mE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=loKs5UAi;
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=UqLiA8qd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=SMzguQ+fo6cTy6Yv3khhft29+3Y5rryBlXhatTWZ52I=; b=y9YcW/ALw054Pz
-	rysaff9OnRzuqez3p6htp5/0+2+SAkEmlGZwR/cFfW7U2uXKesPReZwS0z+Ilr6hZwPwS+n+Y9i7q
-	ZPDJoKW+TZnl4+01t1FLn2vzINPOeHg02Z4sCvCOVtvjpYLxZdwpeERZ5zyLxpH0Jq58XZYBkVD7X
-	FZf5O3e3zhBOSy+T0197MM41TvcjeBQ34yWRFk19k2zLtjQMNKE62m/Uhq88agZsuSXpiuzjehP0y
-	/S3B8BYi/n14lcxLflaeqmAMxifrTJVA/a6nhHXXbVmOcu/eTK8WRai+xxzV42l4pYrkE3IkDNwOO
-	NWuBZzqcsLf5zfLj0oGQ==;
+	List-Owner; bh=T1tkAgDKGg84kPskfHPt8XkACt8zIoc6LaNGVmC7xqA=; b=loKs5UAilCZaxs
+	0eUFo0/jRWnerJOb6m7ecvaWUge1uQ6UbOTk8Cye2cnG21ScJRvnG9OESqnRpMTutWRkckpLob1SW
+	ussuqu8tU9cAX+RdjRlBxD44yhJRwiRgzugtNUQk6c/c7OmTyL8MovhOCLf8oWq9+b+0xQwT8sIT6
+	Kl4S/5w2l+qx1y/HTSaGtS05Xz5N4GN6c3m3bsFTFmhTFCbl8mrLX1/J9yx3yWYWw6NzrW40L7hBx
+	+6XBxVt04Q/TNQ3n1j2HLu0gL7SY66IQawu/WFh4E2JTgYRENzhWwLb8ZPPJkoRbWZOA3aqBSOSiI
+	TKqEsb9gvwa2PKXZ7PBg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4HT-00000001Qon-0fdv;
-	Fri, 11 Dec 2026 17:19:39 +0000
+	id 1xc4HS-00000001Qo8-3VGt;
+	Fri, 11 Dec 2026 17:19:38 +0000
 Received: from mail11.truemail.it ([217.194.8.81])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4HG-00000001Qf7-2fPA
+	id 1xc4HG-00000001Qf1-1pBH
 	for linux-arm-kernel@lists.infradead.org;
 	Fri, 11 Dec 2026 17:19:29 +0000
 Received: from francesco-nb.. (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
-	by mail11.truemail.it (Postfix) with ESMTPA id 0D999234D4;
-	Fri, 11 Dec 2026 18:19:21 +0100 (CET)
+	by mail11.truemail.it (Postfix) with ESMTPA id 6D7FD234CF;
+	Fri, 11 Dec 2026 18:19:20 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1797009562;
-	bh=SMzguQ+fo6cTy6Yv3khhft29+3Y5rryBlXhatTWZ52I=; h=From:To:Subject;
-	b=Y9Rfa7mE9V9k7PoXxox/eil7G/nOBk777qrzK0VvGRjowkvSqs5VhTIfnMKJYbEUC
-	 2WDS9T3iDonwRgvOyavXIYy6JVswaHQsH4an3GtlF5D3X7lHF+OkctGzDpTY47NTzL
-	 lKCLuQGYMIwONocYNpmO/ElS+QaeK/J4R0tWuZ3L/2oTUNpy1rHjmwQaiitNJ7/OG2
-	 tXOQFyA8dBNjcDNgdxYdXfI+FZYx/bI4fhyw0y42OrA1VjjCmDnSVOMfpno5AUB/oW
-	 cdwjZBFlwlVtICTQbtU4wG/Paz8BINxK+gkR7N+cv6NHgLmyFtk/1NcrF+V+2FEcQi
-	 m7Rjebio3NtEw==
+	s=default; t=1797009560;
+	bh=T1tkAgDKGg84kPskfHPt8XkACt8zIoc6LaNGVmC7xqA=; h=From:To:Subject;
+	b=UqLiA8qdjBRpXSChDm1yVfI+/qV+lQ4PL+xtCUUdoVx+K9VTCIHVxRvihHeAcY5XD
+	 5Ynfe9OR92B/MU3wDQJ6TNKj3rhkWcTu8E91YsH4FmIrHz32wSOpxpaEtCDF9q+yoD
+	 k+A7plIdjp8iBtIcr2BXctfRaDnoXXokOI3JPhuXjTKWFCUoGr/YHqhWY9hPurAueM
+	 l29slMI87k2GPLCq1Gx4ogiB2pLKrJNjp0NhDt3e2PdLqrkuC1hYVxlcxwvkbjAv2r
+	 CfWkmrMWlUSxbjTG+4ffWrX6Abxs3AgRhOyJrBjh2ggK4htv1x0Ft7CWbN2QEgFmDG
+	 dxFCRmHyGA22g==
 From: Francesco Dolcini <francesco@dolcini.it>
 To: Nishanth Menon <nm@ti.com>,
 	Vignesh Raghavendra <vigneshr@ti.com>,
@@ -51,9 +51,9 @@ Cc: Francesco Dolcini <francesco.dolcini@toradex.com>,
 	linux-arm-kernel@lists.infradead.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v1 8/8] arm64: dts: ti: k3-am62p-verdin: Add SODIMM_202 gpio-line-name
-Date: Fri, 11 Dec 2026 18:17:43 +0100
-Message-ID: <20261211171745.213077-9-francesco@dolcini.it>
+Subject: [PATCH v1 6/8] arm64: dts: ti: k3-am62-verdin: Fix pin group node names
+Date: Fri, 11 Dec 2026 18:17:41 +0100
+Message-ID: <20261211171745.213077-7-francesco@dolcini.it>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261211171745.213077-1-francesco@dolcini.it>
 References: <20261211171745.213077-1-francesco@dolcini.it>
@@ -61,8 +61,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_091926_846066_22C45693 
-X-CRM114-Status: UNSURE (   9.20  )
+X-CRM114-CacheID: sfid-20261211_091926_731429_D869D7A0 
+X-CRM114-Status: UNSURE (   9.35  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -85,27 +85,37 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-Add SODIMM_202 gpio-line-name (Verdin SPI_1_CS), the name the Verdin
-iMX8M Plus and iMX95 already use for it.
+The AUDIO_EXT_REFCLK1 pin group node name is misspelled as reflock1,
+and the MDIO pin group is named after MDIO1 while it muxes the MDIO0
+pads.
 
 Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
 ---
- arch/arm64/boot/dts/ti/k3-am62p-verdin.dtsi | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/arm64/boot/dts/ti/k3-am62-verdin.dtsi | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/ti/k3-am62p-verdin.dtsi b/arch/arm64/boot/dts/ti/k3-am62p-verdin.dtsi
-index 10e1227ff873..9a22e47394f9 100644
---- a/arch/arm64/boot/dts/ti/k3-am62p-verdin.dtsi
-+++ b/arch/arm64/boot/dts/ti/k3-am62p-verdin.dtsi
-@@ -914,7 +914,7 @@ &main_gpio0 {
- 		"SODIMM_58",
- 		"SODIMM_60",
- 		"SODIMM_62",
--		"",
-+		"SODIMM_202",
- 		"",
- 		"",
- 		"", /* 10 */
+diff --git a/arch/arm64/boot/dts/ti/k3-am62-verdin.dtsi b/arch/arm64/boot/dts/ti/k3-am62-verdin.dtsi
+index 3317da6c8457..8388a4d1c54e 100644
+--- a/arch/arm64/boot/dts/ti/k3-am62-verdin.dtsi
++++ b/arch/arm64/boot/dts/ti/k3-am62-verdin.dtsi
+@@ -528,7 +528,7 @@ AM62X_IOPAD(0x01d4, PIN_INPUT_PULLUP, 2) /* (B15) UART0_RTSn.I2C3_SDA */ /* SODI
+ 	};
+ 
+ 	/* I2S_1_MCLK */
+-	pinctrl_i2s1_mclk: main-system-audio-ext-reflock1-default-pins {
++	pinctrl_i2s1_mclk: main-system-audio-ext-refclk1-default-pins {
+ 		pinctrl-single,pins = <
+ 			AM62X_IOPAD(0x00a0, PIN_OUTPUT, 1) /* (K25) GPMC0_WPn.AUDIO_EXT_REFCLK1 */ /* SODIMM 38 */
+ 		>;
+@@ -563,7 +563,7 @@ AM62X_IOPAD(0x01d8, PIN_OUTPUT, 0) /* (C15) MCAN0_TX */ /* SODIMM 20 */
+ 	};
+ 
+ 	/* MDIO, shared by Verdin ETH_1 (On-module PHY) and Verdin ETH_2_RGMII */
+-	pinctrl_mdio: main-mdio1-default-pins {
++	pinctrl_mdio: main-mdio0-default-pins {
+ 		pinctrl-single,pins = <
+ 			AM62X_IOPAD(0x160, PIN_OUTPUT, 0) /* (AD24) MDIO0_MDC  */ /* ETH_1_MDC,  SODIMM 193 */
+ 			AM62X_IOPAD(0x15c, PIN_INPUT, 0)  /* (AB22) MDIO0_MDIO */ /* ETH_1_MDIO, SODIMM 191 */
 -- 
 2.47.3
 
