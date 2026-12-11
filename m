@@ -2,70 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B7C1606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 12:24:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC0C8606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 12:27:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H8PHlqfC;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=DSVzp3KG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bX89ALco;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=y8fsVeaF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ZPasZtmAdPDWEwNBaOmmo0oNxHgWHJNemHlDFW6vGCE=; b=H8PHlqfCIW6SRc/bEdlkdnt2/N
-	bxaW8gjnb2V8PWmf5R6/60sp5kysOTBUbZSyFLYapGRlbUH5ZBgmzRPivrG6iz5seFJKPposoZPfc
-	w3CJE0jZYm9viftAB6zNgGD4XiJbq0Ua/rJOnCgGOoqwqGcIpAPeb8hyW8USMfCnEP8HgZj0f8uGg
-	mH0WgOZ9OxQr4dsIUKXJzdDH3LOsVADCrxmpn0GBNVAH/Nxuj9spZJYPqSlSN0BgaKMG2B2hBheuX
-	M+rDLigfRKzx12TTq8cPsAJ7j5+J7zGB/K4OViIPqGP5y73e170M2AwsWFLey1xDlvY6BpEhK/CfX
-	sECrjdVA==;
+	bh=oxoNF5ukyLf+98BiwIOM2HjsFJtg6V8rS/wfHAqwYdI=; b=bX89ALcoykpNKgFuQ0/qRYD2+X
+	xvQRSFqrQDpNKoAU/Xj1eHmL6BkNyb2e0pSqouNAVC8AywpqLNfUkutiuQwPvFr7n9N85CxdKrOSI
+	otIB2jkeP8i6ahaBJgR+nWDrWxzzH0hmIiXZ1sKrtbfhveppoMPj923i34uqoFDXTmiid+R167P78
+	nTx2y4VsYJRhfsKlqrJUsa7KMTS2hRtMXA+6BV9oa3KMNCnNiFCMeA40ScX3l4Cv4qyElcpBDqA8O
+	S2nd4iZunJuXtqMDar5MZU0WfxEhzzTBSqs2jyDc05Ynknczc33Eq3cy48o4sfRSACrv/ne/dQKpk
+	73X8nnKg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbzgB-00000000fnB-48Lf;
-	Fri, 11 Dec 2026 12:24:52 +0000
-Received: from abb.hmeau.com ([180.181.231.80])
+	id 1xbzi7-00000000g2h-1S7d;
+	Fri, 11 Dec 2026 12:26:51 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbzg9-00000000fm4-0Qsq
+	id 1xbzi4-00000000g2K-3oGG
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 12:24:50 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=ZPasZtmAdPDWEwNBaOmmo0oNxHgWHJNemHlDFW6vGCE=; 
-	b=DSVzp3KG4jPueqJOU5/pdsEzmunBVX6dAOVLmYkBUJppq3v1xloigQS1NgGTZHl6EOl84vIRr6t
-	NqSfHur34i+PzDD4gUSiHJU/J5BKez2kSfwDBLS0mv+RHfY+pPr6lg92FBZ0281kmiuYfRtehalwa
-	chglmVB2JMwXooMsepFB4PBGUN2WNOZfPAYmDwvK4A5NAVheHr/HD4xpZhNc1LcUfbUCH1w1if1jy
-	NGTbF4yISbqHF8eBEdtPMBBfIyZgrw7nHOOKwd/2s1vWhXfKJ7tQ7IbfCtbGjIWuqWs4PSI8hJetz
-	V+WTMib+rYcI2o2PXEnlA2NBrWwZPPcyU9kg==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xbzg1-000000082wA-1xVi;
-	Fri, 11 Dec 2026 20:24:42 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 11 Dec 2026 20:24:41 +0800
-Date: Fri, 11 Dec 2026 20:24:41 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: Neal Liu <neal_liu@aspeedtech.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	linux-aspeed@lists.ozlabs.org, linux-crypto@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>
-Subject: Re: [PATCH] crypto: aspeed - fix debug Kconfig guard in
- aspeed-hace-crypto.c
-Message-ID: <axvriaOIG0zhMsew@gondor.apana.org.au>
-References: <179635036578.74470.16637355587084242712@163.com>
+	Fri, 11 Dec 2026 12:26:50 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id E0AAB4E41968;
+	Fri, 11 Dec 2026 12:26:44 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id AE6E160223;
+	Fri, 11 Dec 2026 12:26:44 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6D02311ED0066;
+	Fri, 11 Dec 2026 13:26:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796991999; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=oxoNF5ukyLf+98BiwIOM2HjsFJtg6V8rS/wfHAqwYdI=;
+	b=y8fsVeaFd7V7kuk9H8HHDv/JqgW14dLSnVUys4k5Q7lTWcSDrb7DL9/80wEBhHgfqDBrwz
+	PC/Jv1+uzwRctd+aJq2e+QCosZlD8mrXVU/S6OyfKUDKCbLGtMJArP1m/HH/WWS7kB8DZT
+	+2/YYvpAflp6hJHVv8AK6syjLZ5KhDZfP8zNSO/E2SR5uNdH+ZVWGMvwwevyFsq9o79nJZ
+	1PjADAw4QTxK6cfKyVSaTx1SwJ6W5mG2pAgxb/nnA5uMST49UjuUS+EyNa3KBC/pqfMpNO
+	0XaOyNtC6eCvAF7reYSiontXND5W11AjIPXvfjU/NnGBoc767ts51QBHFSCyhg==
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+	Pawel Chmielewski <pawel.chmielewski@intel.com>
+Cc: linux-acpi@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	acpica-devel@lists.linux.dev,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	gregory.clement@bootlin.com,
+	maxime.chevallier@bootlin.com,
+	thomas.richard@bootlin.com,
+	Paul Cercueil <paul.cercueil@bootlin.com>
+Subject: [PATCH v11 0/4] ACPI: Add ACPI 6.5 fixed clock support
+Date: Fri, 11 Dec 2026 13:26:16 +0100
+Message-ID: <20261211122620.106367-1-paul.cercueil@bootlin.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179635036578.74470.16637355587084242712@163.com>
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_042449_208074_2EB79D74 
-X-CRM114-Status: GOOD (  12.20  )
+X-CRM114-CacheID: sfid-20261211_042649_105038_88E233F2 
+X-CRM114-Status: UNSURE (   9.91  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -77,40 +86,54 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 10:12:45AM +0800, Pengpeng Hou wrote:
-> The Aspeed cipher debug macro tests an option that does not exist. The
-> driver-wide CRYPTO_DEV_ASPEED_DEBUG option controls the corresponding
-> diagnostics elsewhere in HACE.
-> 
-> Use that option here too. This changes the diagnostic path, not the
-> cipher implementation.
-> 
-> The issue was found by our static-analysis tool and manually reviewed.
-> 
-> Fixes: 62f58b1637b7 ("crypto: aspeed - add HACE crypto driver")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-> ---
-> The original patch was prepared with Gemini. Codex assisted with this
-> review and revision (Assisted-by: gpt 5).
-> Built aspeed-hace-crypto.o on x86-64 with GCC 11.4 and W=1
-> (CONFIG_CRYPTO_DEV_ASPEED=m, CONFIG_CRYPTO_DEV_ASPEED_DEBUG=y,
-> CONFIG_CRYPTO_DEV_ASPEED_HACE_CRYPTO=y). No runtime or hardware test was
-> performed.
-> 
->  drivers/crypto/aspeed/aspeed-hace-crypto.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+Hi,
 
-Patch applied.  Thanks.
+Here's the v11 of my patchset that adds partial support for ACPI 6.5
+clock resources.
+
+It addresses comments from the never-happy Sashiko.
+
+The two parts (clk and ACPI) are needed for client code to just
+clk_get() the ACPI clocks, but there is no dependency between the two,
+which means that they can go through different trees if you think it's
+better this way.
+
+Changelog in v11:
+
+[2/4]:
+  Instead of adding a new helper clk_find_hw_dev(), reuse
+  clk_find_hw() and pass it a new parameter.
+
+[4/4]:
+  Reword commit message
+
+Cheers,
+-Paul
+
+Paul Cercueil (4):
+  ACPI: Add basic support for ACPI 6.5 fixed clock resources
+  clk: Pass struct device to clk_find_hw()
+  clk: Update clk_find() to support an alt device name
+  clk: Search clocks of ACPI device with its companion device
+
+ drivers/acpi/internal.h |   3 +
+ drivers/acpi/resource.c | 157 ++++++++++++++++++++++++++++++++++++++++
+ drivers/acpi/scan.c     |   6 ++
+ drivers/clk/clk.c       |   2 +-
+ drivers/clk/clk.h       |   3 +-
+ drivers/clk/clkdev.c    |  48 ++++++++----
+ include/acpi/acpi_bus.h |   1 +
+ 7 files changed, 205 insertions(+), 15 deletions(-)
+
 -- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+2.47.3
+
 
