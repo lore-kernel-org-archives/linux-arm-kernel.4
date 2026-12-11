@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE401606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 04:02:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AED2606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 04:04:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sca3/tMy;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nB+fdzPj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VwhH83rk;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b482Vo6e
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,48 +14,46 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=EExVSsRLzPGEwpnFP6QibFZUHP0itqfedxPyLZyvcrk=; b=sca3/tMydM1+09USd5zN92Kwo9
-	RJg/2D2oYeaJFuRrDZYLu7ZKCVXbF+xH5lINGHYIbUhu6RLWfDkAGaMKvHfSMCzYbKZX+nvV2iBwT
-	Se+53Aw9epoBzBPJsiGpfVYaYvyBmGj5OJ/lXGSyuqgO4YEDEQToXqvl2F5SRvVq3MWyIiJD/noTW
-	LpEjsOVDt6cIvDz6/uPQNMNe7eNJhsPMzwvBQAFcnXKUm2MgH1TSsE5c+IENnYBLQ9IvnClJ3v8k4
-	s7wdeiWtuBFMUS8vPi1Fs5Nklso3Y685TfK0r7QOqFc5+lgYT6ruShXl5JGjTDa7xS7VlaUmZgxTS
-	sG/pIojg==;
+	bh=r/4qBx3DIGWWBytDm0/dy2Dzf8lWttaMTy2FlWW8gBU=; b=VwhH83rkhwQE3xwaCsL+BE9Odz
+	0JX/1NM0j0dTnsqNMerEsCBBD7WQfV6AOmipuJ/IQEIx33dcbA1vSPn+upGhXa2G8lI6qNGH3pyFc
+	dWdWW/UoLJP68o/f0tLnebVCDvZPHX7yFAtJmKO+M1CoDLS/zD6Qz6rTpSH28TAfMxT1DnYMXsL60
+	u4gePmlI7Nm4SIWo6pXF6fqgb5ottaP+w2+S46aBNBaJFsLnePKSEKU6c2Jrav6vajqrdwrNe1fYw
+	Up0N/WAKObZHWUY8Zkqn1wm0opbdLojxLgLxh0vrGP8fClyzSi3UQx9xzULcmHBlPsNwY19JBePHz
+	xwztDXVA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbrpw-0000000HEiq-2IR7;
-	Fri, 11 Dec 2026 04:02:24 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbrrh-0000000HEyK-3yCH;
+	Fri, 11 Dec 2026 04:04:13 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbrpu-0000000HEho-27hy
+	id 1xbrrh-0000000HEyE-1vuy
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 04:02:22 +0000
+	Fri, 11 Dec 2026 04:04:13 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A2D9A60DB3;
-	Fri, 11 Dec 2026 04:02:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B488E1F0093B;
-	Fri, 11 Dec 2026 04:02:20 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id F15E2402DA;
+	Fri, 11 Dec 2026 04:04:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CFD91F0093B;
+	Fri, 11 Dec 2026 04:04:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796961741;
-	bh=EExVSsRLzPGEwpnFP6QibFZUHP0itqfedxPyLZyvcrk=;
+	s=k20260515; t=1796961852;
+	bh=r/4qBx3DIGWWBytDm0/dy2Dzf8lWttaMTy2FlWW8gBU=;
 	h=From:To:Cc:Subject:Date;
-	b=nB+fdzPj0ih6hZemjwdBsv6fIKDc2/H/PIuFJkgXFnDYOgK2B5ui+SgQZxWNPJzEV
-	 T1MnKHR3EFvLKXanB2m2ZAVLVrjxya2cSBfp1DDuhuX4ao2n7ebkvXEvIzIvTuUhYq
-	 ieozV3QgdgcVyU9z30bwtchbIeeULDW1UF/u7effBl5QoxYV+Ai0n2PbG93PWDltMr
-	 C+wV4ZMyXsrELHdUZWREK58x5w9K+57Ms+0F8ajIzBXQS4Qf0B333V1kk2E7fhuipy
-	 ZulpKL2lieQTRFy0zQm3KCwRmEzFkE+IKxtA66k4mednDk31R+UzMLQEX/8x32HdzJ
-	 15bCtKWOCNxfg==
+	b=b482Vo6ejb9lFQNetMEXWl22nQrmymINvx2j0Je37i4YKABbWZ+o89KLLpfFLL12v
+	 ZIKb23jaePXyP+zAFE2PElnxCDPkY75CvWG1M98rdbfC+HK52r6QaOPtdx5j8qi/+F
+	 ieBRL6PZglhP4Wh6KR76lfh5UAnsvoGAUEddfRIMWYq9W4bTqnx3lyH261QW1Ab9WU
+	 qsIW3KCrlqUFEPY50XsqPgxdscGZO4l2m+orK+FA0rAD2kgB3d8MVgKERQ19Rz4UCc
+	 cDir1VvCsyJKzsptfShrAe+gkkKOu1Zdwmu64RLprXHe2f2+LRO0m12l9/NtZr1+qW
+	 h4nqZDGyrmdyw==
 From: Bjorn Andersson <andersson@kernel.org>
 To: arm@kernel.org,
 	soc@kernel.org
 Cc: linux-arm-msm@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>,
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Subject: [GIT PULL] More Qualcomm Arm64 defconfig updates for v7.5
-Date: Thu, 10 Dec 2026 22:02:17 -0600
-Message-ID: <20261211040219.828692-1-andersson@kernel.org>
+	Alexandre Rapaille <arapaille@atlr-engineering.com>,
+	Hardeep Sharma <hardeep.sharma@oss.qualcomm.com>
+Subject: [GIT PULL] More Qualcomm Arm32 DeviceTree fixes for v7.5
+Date: Thu, 10 Dec 2026 22:04:08 -0600
+Message-ID: <20261211040409.829149-1-andersson@kernel.org>
 X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -79,44 +77,36 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-The following changes since commit 1ff72de9902a955b8446bba2c56942028c1425ea:
+The following changes since commit ae2005cea2e4f84692268e54199bb03f5c6f4558:
 
-  arm64: defconfig: Enable Novatek NT37705 panel (2026-11-16 17:44:40 -0600)
+  arm: dts: qcom: sdx65: Align multiple property data (2026-11-07 16:00:03 -0600)
 
 are available in the Git repository at:
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git tags/qcom-arm64-defconfig-for-7.5-2
+  https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git tags/qcom-arm32-for-7.5-2
 
-for you to fetch changes up to 0b7588cf614726a2e1ec445975d63813e34daab7:
+for you to fetch changes up to e610bb097b5d84dd4e988da2495753bfc67a77a7:
 
-  arm64: defconfig: Enable PCM1681 and ADAU1977-I2C drivers (2026-12-09 12:47:46 -0600)
-
-----------------------------------------------------------------
-More Qualcomm Arm64 defconfig updates for v7.5
-
-Enable the SCMI-managed SGMII/SerDes PHY driver for Ethernet on the
-Qualcomm SA8255P Ride board and the onsemi FUSB15201 USB Type-C
-controller driver for USB on the Qualcomm Nord Ride SX and RRD boards.
-
-Enable the SDCA class driver and WCD9378 codec for headset audio on
-Glymur systems, including the Qualcomm Glymur CRD, Lenovo ThinkPad
-T14s Gen 7, and ASUS Zenbook A16. Enable the PCM1681 and ADAU1977 I2C
-codec drivers for playback and capture on the Qualcomm Nord Ride and
-RRD boards.
+  ARM: dts: qcom: kuno: Add unit address to memory node (2026-12-02 21:34:32 -0600)
 
 ----------------------------------------------------------------
-Bartosz Golaszewski (1):
-      arm64: defconfig: enable the SerDes PHY for Qualcomm SA8255p
+More Qualcomm Arm32 DeviceTree fixes for v7.5
 
-Mohammad Rafi Shaik (1):
-      arm64: defconfig: Enable PCM1681 and ADAU1977-I2C drivers
+Set the MSM8974 WCNSS Wi-Fi transmit and receive interrupts to
+level-high so the driver can probe again after a WCNSS restart.
 
-Shawn Guo (1):
-      arm64: defconfig: Enable FUSB15201 Type-C controller driver
+Add the missing unit address to the Kuno memory node to fix DeviceTree
+compiler and schema diagnostics without changing the placeholder that
+the bootloader fills in.
 
-Srinivas Kandagatla (1):
-      arm64: defconfig: enable SDCA class driver and WCD9378 codec
+----------------------------------------------------------------
+Alexandre Rapaille (1):
+      ARM: dts: qcom: msm8974: Fix WCNSS wifi interrupt trigger type
 
- arch/arm64/configs/defconfig | 7 +++++++
- 1 file changed, 7 insertions(+)
+Hardeep Sharma (1):
+      ARM: dts: qcom: kuno: Add unit address to memory node
+
+ arch/arm/boot/dts/qcom/qcom-kuno.dtsi    | 2 +-
+ arch/arm/boot/dts/qcom/qcom-msm8974.dtsi | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
