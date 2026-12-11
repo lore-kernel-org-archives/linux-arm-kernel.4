@@ -2,169 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77A40606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 09:08:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0307606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 09:09:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Rs4VtpV6;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gdXeEw0/;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=df5LPyRB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PwJv2pV+;
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=dyw3g2YB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mGPF9w5aoyFQNt69RjI/cyO5NbbeOO8nL6xqlJit0c0=; b=Rs4VtpV6c6Uiu1ZzCOkb8/TpVe
-	GzoQJQChJFMooWtU4lOT8lowFcX+ZBDCuB9VOxBBm72iAl2QEHNo1nIBDepKJkW+jtN5ieofFQ5Nh
-	hlt7hEhUbfacrXNvbsq482DBvI3A0N5PwdOGv+LuF4YCHiwWgqfgpDG7Pj7XsSmqGaQxkThyDUFjM
-	jAZrYDjRB0ky1NBKmLQ3+FKbtG/MDzon7wq4Jf+it8MtQ7A0NS4itTpJsMa6AReFGrGFZtAXRq3xH
-	ruNSAJN/zjHfVOPDYvFInn+wj+49io99oldJY+xzgTBtd/yP9Ejyid9+CXD9y7bxxVnFz13CoZp6G
-	xEjAtqRw==;
+	bh=85R76d1WvrKqrQvMqeVRodLzcDrJcLRM3p/0oPdic9I=; b=PwJv2pV+7fbvCEztxQe1gC+zPd
+	XdzDWdNgP1Rk1uRglXxj1VlQUzGzndpvk/e9aIgiHypSm2MVK2yII1h6CASeEh0PAAhUf56p/UYwa
+	U0xXqSZMiDTmvR+CA8Y7zx8kHygS05oCC2pX97lMODfV29qS3MDGIaBjF66OAC/oLvUNAla0QgKTh
+	lqLmO21tNTtYMsuGN655c6yT+4N1Uf7qe4tw/PS/j6/XEDZRE0VPdb40WrppLmDRFKo2LysjEp5oY
+	19/+KptUbdkFbgS25IH+iaG/Jnq3MYhgqUFk6iAfk3BuGaADti2mJwDyf2O9koSRwDrzt1rcgQJqP
+	xG/CqXLw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwcX-0000000092L-1NAH;
-	Fri, 11 Dec 2026 09:08:53 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xbwco-0000000098E-1zXO;
+	Fri, 11 Dec 2026 09:09:10 +0000
+Received: from mail-m49198.qiye.163.com ([45.254.49.198])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwcU-0000000091b-1ahD
+	id 1xbwck-0000000096X-37zG
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 09:08:51 +0000
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8p5Y51483852
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 09:08:49 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=mGPF9w5aoyFQNt69RjI/cyO5
-	NbbeOO8nL6xqlJit0c0=; b=gdXeEw0/+DhclyZ6mxVELpAqWyUSPT/Um2FsL/Tr
-	YQ+jcKd0T3D7/TT5zzW7GV5FJIleSlgGbqOs930Kpdi9q7P5XgTL6ByY0KiDY2w4
-	NVvsgVRHUAyEotmsQzjuVp+AuaekPNXMdyzZSO+MlGcl4i5wvhd4DW1/M7E2rUfH
-	u72pFGBHJJ3SGPnMLuzC98oRfnp2NWWispNupbiceo6YBf6zjdknYT+aUR6aD2n3
-	dv1YrEROBG5R9nsaazcDUCtEVx+Fk/P3zX6+3caA5JpXGBLa0HJdVvbJuEnGXcMH
-	0kLai42PB67hFvfbqRBTF/b0VvWCClRP+hIQwLHtElmOsA==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbukgjs0-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 09:08:49 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55d32f54d21so11047441cf.2
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 01:08:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796980129; x=1797584929; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mGPF9w5aoyFQNt69RjI/cyO5NbbeOO8nL6xqlJit0c0=;
-        b=df5LPyRB97rELFLIwEA31OkKOaHIHpaLDeRVLOK+sRVqObTElTqj9zELNBjDh8r+Ur
-         U+P+hmGWYiACFRdNOruo/qnGxd6bvJvFRYUxDfuYlN11sictjym59/RmhHoYPnrULJXN
-         6v8aymYT1M6YSd8d81TLLXNrcmWyoAlxMqzSfafr71TxUOgksg627/I3y4yLb4dIrWub
-         WwkjemGNgNc9wcgyDZhFnqZUEkAOYlPccsasrVcLN/BfAzQsvHbD3FwMxWP1KS5LVqkr
-         1b960fFMdBCg29j47v4p5FESuFm9ZESTwCuZVCif2ZIpQRB4X9Bl95fnOprQpe85Zm4v
-         dpig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796980129; x=1797584929;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mGPF9w5aoyFQNt69RjI/cyO5NbbeOO8nL6xqlJit0c0=;
-        b=dron0++sTtDG4Uz/57ucWXnYbGDUlA9XVRToby384evmoBFNAdKdTHDZESZE0vkRyn
-         nSruB4g5rG1JpmHNrLoyUamIL3XY3aXbqQvU93d8GmKybYzwNNhI5XIeBiQbFJCE82WW
-         LhbzQ5MCOdM5Y6vdd8/1rQJ5VYaG4hSt3TqIadUFTMYnaCw2bVqMeSniiVMg3MJqeet9
-         RTqHwt7xiAAPo7GLq9RZQ/wiRPQ8gUBrIW6bRb172XY2J8pD9k9ktZzh/omH9iIwNLdg
-         Wly1Xf8zlDKU322iOpuRJwFyheCYO0gsHtkkoGKLvSJ4QtAnEi1B3L/F633+7b34gq3q
-         sWIw==
-X-Forwarded-Encrypted: i=1; AL+hErHdPHlvJBWPGfOBOIa1f+0vzRIdTNu9BBa22k8eoljg/0qX1rWybsWBWcUwnPTAjExPN0om1Ntm51PY3oPZU7Ak@lists.infradead.org
-X-Gm-Message-State: APuU4Z9Tde/Qjc/e6V6gU7Olu8bYO38oRy2ezQJtbKadGf+kw2JW8kS/
-	SlKMFsFalGkJx36qmXdBSUGzDfwkqv+44j6W90gDaeuWPChAaSt2LYwTEwZ2+XomarflpnC+V7k
-	qN0raZVi8D5tDzwxrhqngzl3MoGmVbMoofcirOveQotol7S9hpCyn0ssDhSNlQgu022fcLNRJCB
-	YsCw==
-X-Gm-Gg: AZFdTZczNNIcsrGrfh6rSW+89cNz9vHcdimo7w1en4w1iGC+21nSHFfpQVLZwup22i6
-	qqTAGKBbzO7pIDj5O34LHKmtk7IIGFH7Dr621vzfdp9S4dkZRbe46m3BhPqd4y9R68OvEDHWJPR
-	sP4cM3J1AgUcHV5xss9DWo9W30ynuPqMrt3/MpYVqfSOci/VD8KWfha52x5H/wh9MsvsC2yo04W
-	IrJnPuY9RSn1zWX84nCJGFlmoZrlsKGDklJ5fFrBPOkC/0p56S9DdljIsJCo0cJpIveffBrmjMz
-	D5L9u3prQyRrm3oICTwuVMUpSzVCAGGnmOSsI9/3dPe5OoqRNhcTYgr67AQ1BNTqYEb1RXcZ2y/
-	hnsmNdItxvMwvYm1zcSOf9B6ve0zLda+PYHY1QFWA7Y4pJLw/ltiO6cKsOLYDMLU=
-X-Received: by 2002:a05:622a:30a:b0:55d:36a7:81bb with SMTP id d75a77b69052e-55e990b90ffmr36109901cf.31.1796980128639;
-        Fri, 11 Dec 2026 01:08:48 -0800 (PST)
-X-Received: by 2002:a05:622a:30a:b0:55d:36a7:81bb with SMTP id d75a77b69052e-55e990b90ffmr36109611cf.31.1796980128079;
-        Fri, 11 Dec 2026 01:08:48 -0800 (PST)
-Received: from localhost ([130.25.105.85])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27bc1a66sm28572745e9.1.2026.12.11.01.08.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 01:08:46 -0800 (PST)
-Date: Fri, 11 Dec 2026 10:08:45 +0100
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: Willem de Bruijn <willemb@google.com>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Alexei Starovoitov <ast@kernel.org>,
-        Daniel Borkmann <daniel@iogearbox.net>,
-        Jesper Dangaard Brouer <hawk@kernel.org>,
-        John Fastabend <john.fastabend@gmail.com>,
-        Stanislav Fomichev <sdf@fomichev.me>,
-        Jose Abreu <Jose.Abreu@synopsys.com>,
-        Ong Boon Leong <boon.leong.ong@intel.com>,
-        Simon Horman <horms@kernel.org>, Andrii Nakryiko <andrii@kernel.org>,
-        Eduard Zingerman <eddyz87@gmail.com>,
-        Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-        Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-        Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
-        Emil Tsalapatis <emil@etsalapatis.com>,
-        Ihor Solodrai <ihor.solodrai@linux.dev>,
-        Matthew Gerlach <matthew.gerlach@altera.com>,
-        Boon Khai Ng <boon.khai.ng@altera.com>,
-        Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org,
-        Peilin He <he.peilin@zte.com.cn>
-Subject: Re: [PATCH net-next v14 1/5] net: stmmac: selftests: Prevent RXC
- from being disabled in LPI
-Message-ID: <axu9nb_3I71FUfy9@lore-desk>
-References: <20261204-stmmac-rx-mb-v14-0-5506796fd39e@oss.qualcomm.com>
- <20261204-stmmac-rx-mb-v14-1-5506796fd39e@oss.qualcomm.com>
- <willemb.16ee6251f9e7@google.com>
+	Fri, 11 Dec 2026 09:09:08 +0000
+Received: from PKU.. (unknown [223.104.3.225])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7095dab75;
+	Fri, 11 Dec 2026 17:09:03 +0800 (GMT+08:00)
+From: Hao Jiang <haojiang@stu.pku.edu.cn>
+To: Philipp Zabel <p.zabel@pengutronix.de>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Hao Jiang <haojiang@stu.pku.edu.cn>,
+	linux-media@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] media: imx-pxp: free the IRQ before releasing m2m_dev
+Date: Fri, 11 Dec 2026 17:09:02 +0800
+Message-Id: <20261211090902.2074639-1-haojiang@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="+P17ze7qVOOgN5MM"
-Content-Disposition: inline
-In-Reply-To: <willemb.16ee6251f9e7@google.com>
-X-Proofpoint-GUID: nQNq1HA8RJuUunjR-HgX5fWxS-Pa0lpN
-X-Proofpoint-ORIG-GUID: nQNq1HA8RJuUunjR-HgX5fWxS-Pa0lpN
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzNiBTYWx0ZWRfX8syOX64xxJSP
- sGc4hLj8A1oQ2qRtpPtsogPs4IjpMfDONTV5VZLvmJtBZorv9ZCDHRmchABMHPhjMAcs5YJ4ImV
- V6D1C0/imb4+vLosBgLZg0DDpFFljSgJWIZY2Xd5yChy8bBn7feyhy7q+qzclUowqz25zC8tTTS
- bPZY8VGTJdz0r0nmV5RBhkOmgQau896AGYISWFZdS0fDZK/Bp8aDGMmSCpD2DGaqfQo0huIAhaE
- dSxK+gl7lF8M1DVG2gsaMRvPXb/oa5qJwNuVH/Ci1ZKFAxkdU9+6iPkjc4fLUT2aEbMWRtciC3a
- z18KobXu6ZM7xGGzBxIa7n8MweVF28w4mORLo+4wfJG3Bhar/KqSnJ+nhFzmc5VQ7IKyxWUGpPg
- XOBWTcqE0gBPQ8NelOr0RR1CP5LtkUtyiIzbHvyyE9NKJTVioET2fR8qyA3SYAbgp6hHGZx4/qp
- 7LBJsGr0HL7Xemvm/aA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzNiBTYWx0ZWRfX1TZQLuY9mUiS
- aPFQiVUcvnwYczjMXzHBYgODIUGsrLg28v0Ejogk19Hkn36nuQT9kH3xjBbwaZRmPTAalcFcE/8
- NG7EzjZMCHpojcVPiVSDpw6yiUFfRHc=
-X-Authority-Analysis: v=2.4 cv=BNgmP1QG c=1 sm=1 tr=0 ts=6b1bbda1 cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=P-IC7800AAAA:8
- a=1RTuLK3dAAAA:8 a=_6MXiVESmCiYnE42HbAA:9 a=CjuIK1q_8ugA:10
- a=SLhdPdqJjNbckLEiyuwA:9 a=uxP6HrT_eTzRwkO_Te1X:22 a=d3PnA9EDa4IxuAV0gXij:22
- a=kRpfLKi8w9umh8uBmg1i:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 priorityscore=1501 adultscore=0 spamscore=0
- lowpriorityscore=0 malwarescore=0 clxscore=1015 bulkscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110036
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2645cf58c03a1kunmfcab6bf2ceeda
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQxhIVh5MHkMZGRhPGU1MTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSktPVUhVSUlOWVdZFhoPEhUdFFlBWU9LSFVKS0hKT0
+	hMVUpLS1VKQktLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=dyw3g2YBD0AamEnE/Vp6iAnu32oBTs+isWVfpN0gcq3Tcg0R/S7iJ6mGnjPFqhaZIqS0IQiB3fJRcIpWJABN4h0Osa9x1QmkT1td8Q0eZGX/PW0Khak87qSy20jVK9UXpu3WDS8Y6agICi1ixjGaZ7ndZezFol7dnRjUeaLQ9uY=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=85R76d1WvrKqrQvMqeVRodLzcDrJcLRM3p/0oPdic9I=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_010850_544393_D24F19D7 
-X-CRM114-Status: GOOD (  28.47  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261211_010907_032245_F2D7274C 
+X-CRM114-Status: GOOD (  14.04  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -175,90 +76,97 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---+P17ze7qVOOgN5MM
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+pxp_remove() frees dev->m2m_dev with v4l2_m2m_release() while the
+interrupt handler registered by pxp_probe() is still installed.  Probe
+requests the IRQ with devm_request_irq() before the clock and the m2m
+device are set up, so the action is only removed by devres_release_all()
+after pxp_remove() returns; the remove path never calls devm_free_irq().
+An interrupt delivered in that window enters pxp_irq_handler(), which
+calls pxp_job_finish() and then v4l2_m2m_get_curr_priv(); the latter takes
+job_spinlock in the m2m_dev that v4l2_m2m_release() has already freed.
+The window is short in normal operation, which is why it has not been
+seen without widening it in the test environment.
 
-> Lorenzo Bianconi wrote:
-> > From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-> >=20
-> > RXC is critical to the RX path and some register banks in stmmac, so
-> > it is blocked from being disabled in LPI when we know we're going
-> > to need that clock.
-> >=20
-> > During selftests, we're in MAC loopback so the PHY may enter LPI and
-> > stop its RXC. This will prevent the RX path from properly receiving
-> > the looped-back packets, hence failing the selftests.
-> >=20
-> > As NETIF_F_VLAN_FEATURES may be empty on some platforms once the
-> > software VLAN stripping is removed, the phylink config attribute
-> > 'eee_rx_clk_stop_enable' may no longer be unconditionally set to
-> > false, hence allowing RXC to be disabled during LPI on platforms
-> > that don't have any VLAN features. This is already the case for
-> > CONFIG_VLAN_8021Q=3Dn builds.
-> >=20
-> > Fixes: 091810dbded9 ("net: stmmac: Introduce selftests support")
-> > Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-> > Signed-off-by: Peilin He <he.peilin@zte.com.cn>
->=20
-> This lacks your Signed-off-by.
+On 7.4-rc6 (292ac9b693fa) and on current mainline (07aa4b02beee) with the
+unmodified imx-pxp module, unbinding the driver while an interrupt is
+pending gives the KASAN report below: slab-use-after-free in
+_raw_spin_lock_irqsave(), reading the lockdep map inside job_spinlock of
+the m2m_dev that v4l2_m2m_init() allocated in pxp_probe() and
+v4l2_m2m_release() freed in pxp_remove().  An excerpt is included below
+the --- line.
 
-ack, I will fix it in v15.
+Free the interrupt before the object it uses: call devm_free_irq() in
+pxp_remove() before clk_disable_unprepare() and v4l2_m2m_release(), and
+add the same call to the probe error path at err_clk.  devm_free_irq()
+matches the same device, irq and dev_id that devm_request_irq() installed,
+and free_irq() waits for a running handler to finish, so pxp_irq_handler()
+cannot run or be delivered after it returns.  It also drops the devres
+entry, so the later devres_release_all() does not free the IRQ a second
+time.  The change is one call in each path and takes no lock that the
+driver holds at this point.
 
-Regards,
-Lorenzo
+Fixes: 51abcf7fdb70 ("media: imx-pxp: add i.MX Pixel Pipeline driver")
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+---
+Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y) with the
+unmodified imx-pxp module and a stub platform device that supplies MMIO, a
+fake virq, a fake OF node and a fake clock; only the test environment was
+modified.  The remove() window was widened with a kretprobe in the test
+environment only; the driver source and the module under test were not
+changed.  Unbinding the driver produces the report below in 3 of 3 boots
+without this patch.  With the patch applied the same unbind gives no KASAN
+report and no warning in 2 of 2 boots, while the window was still widened
+and the fake interrupt was still injected.  A reproducer is available
+privately on request.
 
->=20
-> > ---
-> >  drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c | 2 ++
-> >  1 file changed, 2 insertions(+)
-> >=20
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c b/d=
-rivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c
-> > index df696e2c1528..41a8493cf9dd 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c
-> > @@ -1940,12 +1940,14 @@ void stmmac_selftest_run(struct net_device *dev,
-> >  		return;
-> >  	}
-> > =20
-> > +	phylink_rx_clk_stop_block(priv->phylink);
-> >  	for (i =3D 0; i < count; i++) {
-> >  		ret =3D stmmac_selftests[i].fn(priv);
-> >  		if (ret && (ret !=3D -EOPNOTSUPP))
-> >  			etest->flags |=3D ETH_TEST_FL_FAILED;
-> >  		buf[i] =3D ret;
-> >  	}
-> > +	phylink_rx_clk_stop_unblock(priv->phylink);
-> > =20
-> >  	stmmac_set_mac_loopback(priv, priv->ioaddr, false);
-> >  }
-> >=20
-> > --=20
-> > 2.56.1
-> >=20
->=20
->=20
+[   10.885267] kprobe_widen: [1] widening window after v4l2_m2m_release() by 2000 ms on CPU 0
+[   10.885363] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+[   10.885385] Read of size 1 at addr ffff88800c2ae230 by task sh/93
+[   10.885450]  <IRQ>
+[   10.885697]  v4l2_m2m_get_curr_priv+0x1c/0x60 [v4l2_mem2mem]
+[   10.885742]  pxp_irq_handler+0xdc/0x2f0 [imx_pxp]
+[   10.885959]  </IRQ>
+[   10.886694] Allocated by task 81:
+[   10.886748]  v4l2_m2m_init+0x45/0x1c0 [v4l2_mem2mem]
+[   10.886790]  pxp_probe+0x55e/0x7d0 [imx_pxp]
+[   10.886989] Freed by task 93:
+[   10.887040]  kfree+0x31f/0x500
+[   10.887051]  pxp_remove+0xda/0xf0 [imx_pxp]
+[   10.887163]  which belongs to the cache kmalloc-1k of size 1024
+[   10.887172]  freed 1024-byte region [ffff88800c2ae000, ffff88800c2ae400)
 
---+P17ze7qVOOgN5MM
-Content-Type: application/pgp-signature; name=signature.asc
+ drivers/media/platform/nxp/imx-pxp.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxu9nQAKCRA6cBh0uS2t
-rD/8AP9T2axcPXmYLrE6C9WNxoaJ//rSCJgxVFIxfb1SLe69DQEAgF3sQAbuhT8R
-2aPdVYGvJ/m5lEdWiGdb+8SPGeX81AU=
-=4/49
------END PGP SIGNATURE-----
-
---+P17ze7qVOOgN5MM--
+diff --git a/drivers/media/platform/nxp/imx-pxp.c b/drivers/media/platform/nxp/imx-pxp.c
+index abad39d74..9d03311f1 100644
+--- a/drivers/media/platform/nxp/imx-pxp.c
++++ b/drivers/media/platform/nxp/imx-pxp.c
+@@ -1891,6 +1891,7 @@ static int pxp_probe(struct platform_device *pdev)
+ err_v4l2:
+ 	v4l2_device_unregister(&dev->v4l2_dev);
+ err_clk:
++	devm_free_irq(&pdev->dev, platform_get_irq(pdev, 0), dev);
+ 	clk_disable_unprepare(dev->clk);
+ 
+ 	return ret;
+@@ -1903,6 +1904,7 @@ static void pxp_remove(struct platform_device *pdev)
+ 	pxp_write(dev, HW_PXP_CTRL_SET, BM_PXP_CTRL_CLKGATE);
+ 	pxp_write(dev, HW_PXP_CTRL_SET, BM_PXP_CTRL_SFTRST);
+ 
++	devm_free_irq(&pdev->dev, platform_get_irq(pdev, 0), dev);
+ 	clk_disable_unprepare(dev->clk);
+ 
+ 	v4l2_info(&dev->v4l2_dev, "Removing " MEM2MEM_NAME);
+-- 
+2.34.1
 
