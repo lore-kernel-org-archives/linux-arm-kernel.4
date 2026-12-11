@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D28B7606A689
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 08:44:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77233606A682
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 08:51:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wjQFUcMm;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+Qe4O2d
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h3GTl3s1;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QegVZ0PB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=IPJc2Z6zAkDW2xUPiwy7P5jDCltWEbJX8T9qxFTCl8c=; b=wjQFUcMmXf8suhti8LzL1RtfrM
-	oaOaUhoYdd1MRGj9Gef3SH094jo9ZfnQ8Vx37lpLdMpXFvk0brHDggpNtkwtSKQlaxreZwH+nE9Hn
-	LE3BgV795JtUflBogSgW85Fb2iYaFD8Tj0JGJ469UFw7HtMOXzWT9HbkasC8/R746n/wAV8wf1aM+
-	oYxr01lTf6ddAWtltvTe2cYGVU37A6VNh09JIBrbS354HS/Y9G7KyrblQDMwIBfiw/QzntBDuj3bI
-	OHRzp6//a5KpWZxkggytcvRQ3PARdz54ZomodeJKyLEI237BU2kPn2erimML3CJuB9Wblec/QOHz/
-	15fTV0RA==;
+	bh=q818H4HvMMUFJybdQEr+hapVbUJCIPUklgPzRJGsy/g=; b=h3GTl3s1zufcBBYLUf3fthgk5L
+	hJPivzFF7ItNJlTF6vvnAgXJH/bmDl/p+6TbXSmeK4P4AkiYG2pW86BIjQi43QlvfUTdRQOaKBhO6
+	tY6aM+t6WZ7SsrSWKtFu8gNKiIxuB49uQdR4g+sdZz6kr4/7SDswq73oPqI4oyNlGK3JAQr7rRdNq
+	GL2HCaFJOwWE3mjdB6KGyRDV32XDwCuXMHUC/NvA2whqMpdftwRFTky0f6NjhuMTbLZVGTnsxvT0F
+	IUIH9xx1gNpmC5LTkzLKSO6vMQo7qoamJyRdF1pWSJcflgwzdat/1NGdBBbO2iRRs7rlY5l/hYsxB
+	JPqZBsFg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwF2-0000000063V-3ie1;
-	Fri, 11 Dec 2026 08:44:36 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbwLE-000000006oL-2Tr8;
+	Fri, 11 Dec 2026 08:51:00 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwF1-0000000063B-3yTt;
-	Fri, 11 Dec 2026 08:44:36 +0000
+	id 1xbwLD-000000006oA-0rEN;
+	Fri, 11 Dec 2026 08:50:59 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0BE236025F;
-	Fri, 11 Dec 2026 08:44:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 365061F0093B;
-	Fri, 11 Dec 2026 08:44:34 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id CB6E942E92;
+	Fri, 11 Dec 2026 08:50:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32B921F0092B;
+	Fri, 11 Dec 2026 08:50:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796978674;
-	bh=IPJc2Z6zAkDW2xUPiwy7P5jDCltWEbJX8T9qxFTCl8c=;
+	s=k20260515; t=1796979058;
+	bh=q818H4HvMMUFJybdQEr+hapVbUJCIPUklgPzRJGsy/g=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=J+Qe4O2dKj94AXMjpByZnR44ypY5QTUfTy+MeYmEKwHCU+crELkguskgQjZAPGdWL
-	 jdCfE/NVFs4QAvFGvKjPWGb0upZEZs8TzFuDi3V4SwZE/UggKfbAXtIjERvs+/XQzx
-	 mspWDoI+1jlCQmKoxw4E95AIPeY47OmDjxTVGJU5KFssg3qzidmzyEr9QE/rA/Zw35
-	 5FPjma5EU4ilZAn86ljfxv7UZ0AhFPzO8PeoX2JiJsr9dS/NP1wZe6PVnK7zlte63B
-	 +yCQVQLFUB4IipolAr9/06SEQGWG6EYWHky6lv0R1Ga/AxGohNZHG4Onf0JZsBZiyf
-	 eHN8ZewPoJJ/Q==
-Date: Fri, 11 Dec 2026 09:44:32 +0100
+	b=QegVZ0PBLE64nl+OjBszPDlMN6bkq1+V9cOtaJoOHpB3OSm8lAcxdVaHZtJod0jOG
+	 l+XZIkZJRx/03bmICBDd5ji7Nn+bxR+NkscyfOJEuh7rQHGCKTrz4Q9Jg0hjO61vwR
+	 8YH0efIpul7y8Mhw9fArzubbwYnWVYCGwesPF3o7BuBsqpEA3dqQDBUg4U6Mb7AZ4u
+	 xS/MhmnSsEhHfyAo7Q6/3/kOdP3Qly4+Pe48ohtZFrrl2egbvgqyAp0jvRyr4/hxUC
+	 c1bXbkbUFXNPMraPKRzmnLRghnS0bvsQUZjcIEGBlCnBv1PrhOjIwVmWVuklHRn2Ml
+	 NxymMrjVAmg8Q==
+Date: Fri, 11 Dec 2026 09:50:56 +0100
 From: Lorenzo Bianconi <lorenzo@kernel.org>
 To: Yanghan Ye <yyh94306@gmail.com>
 Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -52,17 +52,17 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org, netdev@vger.kernel.org
-Subject: Re: [PATCH net 1/3] net: airoha: npu: acknowledge only the requested
- WLAN RX IRQ
-Message-ID: <axu38MW_uf9u2XWS@lore-desk>
+Subject: Re: [PATCH net 3/3] net: airoha: npu: release PPE statistics mapping
+ on deinit
+Message-ID: <axu5cMW6a1Hm2N8n@lore-desk>
 References: <20261211014852.2956651-1-yyh94306@gmail.com>
- <20261211014852.2956651-2-yyh94306@gmail.com>
+ <20261211014852.2956651-4-yyh94306@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="mT5hD9fcZwk9xhkC"
+	protocol="application/pgp-signature"; boundary="9cfu3NCdr2qQRRFF"
 Content-Disposition: inline
-In-Reply-To: <20261211014852.2956651-2-yyh94306@gmail.com>
+In-Reply-To: <20261211014852.2956651-4-yyh94306@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,59 +81,67 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---mT5hD9fcZwk9xhkC
+--9cfu3NCdr2qQRRFF
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-> REG_IRQ_STATUS holds pending status bits for both WLAN RX rings, and
-> the mt76 IRQ handler writes the value returned by
-> airoha_npu_wlan_irq_status_get() directly back to this write-one-to-clear
-> register. Returning the unmasked register allows one RX ring handler to
-> clear the other ring's pending interrupt bit.
+> airoha_npu_ppe_stats_setup() maps the NPU PPE flow-statistics region
+> with devm_ioremap() on npu->dev and stores the pointer in npu->stats,
+> but airoha_npu_ppe_deinit() never unmaps it. Because the mapping is
+> tied to npu->dev, tearing down and reprobing Ethernet while the NPU
+> supplier stays bound leaves the old mapping behind.
 >=20
-> Mask the returned status with NPU_IRQ_RX_MASK(q) so each handler only
-> acknowledges its own ring.
+> In airoha_ppe_deinit(), callers already clear eth->npu and wait for RCU
+> readers before invoking airoha_npu_ppe_deinit(). Release npu->stats
+> with devm_iounmap() and clear the pointer at the start of
+> airoha_npu_ppe_deinit() before mailbox allocation can fail.
 >=20
-> Fixes: 03b7ca3ee5e1 ("net: airoha: npu: Add wlan irq management callbacks=
-")
+> Fixes: b81e0f2b58be ("net: airoha: Add FLOW_CLS_STATS callback support")
 > Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
 
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
+I guess this is not necessary since the mapping will be released during npu
+device unloading and airoha_npu_ppe_deinit() runs just before it, right?
+
+Regards,
+Lorenzo
 
 > ---
->  drivers/net/ethernet/airoha/airoha_npu.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  drivers/net/ethernet/airoha/airoha_npu.c | 5 +++++
+>  1 file changed, 5 insertions(+)
 >=20
 > diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ether=
 net/airoha/airoha_npu.c
-> index edec6b111..41e3d0d19 100644
+> index 2aea420bc..c3dd252b8 100644
 > --- a/drivers/net/ethernet/airoha/airoha_npu.c
 > +++ b/drivers/net/ethernet/airoha/airoha_npu.c
-> @@ -586,7 +586,7 @@ static u32 airoha_npu_wlan_irq_status_get(struct airo=
-ha_npu *npu, int q)
->  	u32 val;
+> @@ -357,6 +357,11 @@ static int airoha_npu_ppe_deinit(struct airoha_npu *=
+npu)
+>  	struct ppe_mbox_data *ppe_data;
+>  	int err;
 > =20
->  	regmap_read(npu->regmap, REG_IRQ_STATUS, &val);
-> -	return val;
-> +	return val & NPU_IRQ_RX_MASK(q);
->  }
-> =20
->  static void airoha_npu_wlan_irq_enable(struct airoha_npu *npu, int q)
+> +	if (npu->stats) {
+> +		devm_iounmap(npu->dev, npu->stats);
+> +		npu->stats =3D NULL;
+> +	}
+> +
+>  	ppe_data =3D kzalloc_obj(*ppe_data);
+>  	if (!ppe_data)
+>  		return -ENOMEM;
 > --=20
 > 2.43.0
 >=20
 
---mT5hD9fcZwk9xhkC
+--9cfu3NCdr2qQRRFF
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxu38AAKCRA6cBh0uS2t
-rPb6AQDFPCnpIAuXbMMD77As92Cz8t9m25NCc1FfevcPs1knhgEAgt8unAMAVSsw
-+JGqN+OUvvOT67rRCi9YN+XU3xbFawo=
-=CGh+
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxu5cAAKCRA6cBh0uS2t
+rIhMAP9OMpe0hBbPB1EF7efS7aoOt7YD5nTgIi7R48hDcEzflQD/aPO+nLyt7MnD
+KlfzNQMfvdwW27dfKXP9sR9ulWGF6Ac=
+=5V+H
 -----END PGP SIGNATURE-----
 
---mT5hD9fcZwk9xhkC--
+--9cfu3NCdr2qQRRFF--
 
