@@ -2,75 +2,130 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A1CE606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 17:06:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F09606A338
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 17:06:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xy4MdERN;
-	dkim=pass (2048-bit key) header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=mcVcJZ/G
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yXsCjeD6;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=pAXJk3l5;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DQTxJmFI;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=A1ozxTts;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=BXpDBi0/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=oeqtgx92B3bGlJTtkEN5ZmSfOf2y0tx/dLb6oOfKtT8=; b=Xy4MdERNOUEqb6vtL60Zz0EcNX
-	KewqmeVSh+3XGZ6jER8NFcfstjq8QyBZh5Lj3XMQU+XCRBkMDf59cPzJDRZ918X8uEwbNip5xdqnd
-	9OD6OIFYtpjB0xeDcgiY5NK4Q0dCAc+LY8lUOaZZ2mYbKVJZfAemWqjsjIxmfldbGnrUtl5GsPyq+
-	w6wqPHFWwqCpBhp8hsDP776QBRTXH/mhUk6mx6C2UEZUM6YB7uvOde7HxW24L5WCbWNTgLIoSarXS
-	ljRVuUeCwiBwiBmmfrefm0KOxfvggRZHsF0DY95QcZSpHA7UPz6bTNr+sJcsIFKtHWYtFXWVbKs8J
-	CI+wov6A==;
+	bh=dzzdsgspS0VR/Gfvgm0FL0r76r1OLeKrh7z/qbSPr6Y=; b=yXsCjeD6E4MOUGCdUS4+jkUfrg
+	uNvjpDz29EAyLXjSt1VLGeViDRuclyKD3pFehf5S9r2zV0y5SOsz9TuZoRHtt08Rtb4PD5hnYQSCf
+	YKxp383y9ulZ57oGnHcQIzBGs3ggvux11smWsBgfN3S9tE1QusOHIT4wQjcmzyEEH6RhhyiyE0oss
+	JRFIRIfUgyYY/ir5F3WIjushu757bQYsm+i0Kf/uZ26i4VQ6O0eV6jAK+RHkuX6VPZCYPIy1cQYpH
+	J+obNTibcdBv7RwSZhkuOAVAXlB5tAvWgSiLH49omuyfYepJnrxjl3rlmu5xkpmfiOXDabwO+KBvA
+	O8MTVxrA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc44Y-00000001OqF-2MsP;
-	Fri, 11 Dec 2026 17:06:18 +0000
-Received: from smtp-72.smtpout.orange.fr ([80.12.242.72] helo=smtp.smtpout.orange.fr)
+	id 1xc44q-00000001OwB-2lSz;
+	Fri, 11 Dec 2026 17:06:36 +0000
+Received: from smtp-out2.suse.de ([195.135.223.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc44V-00000001OoH-0FF4
+	id 1xc44o-00000001Oup-2JoP
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 17:06:17 +0000
-Received: from device-42.home ([IPv6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b])
-	by smtp.orange.fr with ESMTPSA
-	id c44QxmnwFxvp9c44QxQ8pm; Fri, 11 Dec 2026 18:06:11 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wanadoo.fr;
-	s=t20230301; t=1797008771;
-	bh=oeqtgx92B3bGlJTtkEN5ZmSfOf2y0tx/dLb6oOfKtT8=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=mcVcJZ/GqpvMvVODi111YRco5L2EfrY6J6sY7B9Uazs7zJt372zQ1fbtVTU3t2Y3M
-	 W/qp4Bhb6yuRflxVuxeWzH6sf0uAI6Z7cJR18HxkGE5EyP2pky4odrTJBTCmRlQkLN
-	 pZx24WSXYsOBeEd+WK0iepen5Vfhm7xwEVRxIyTASBCO42vGB6P74L6oGtBh1Leply
-	 liUht7XQo0071rnVuboEjnOnxaLsYrff2LUzRgj0f+DX4nJLIEm/7reGUSFX0d44ys
-	 F3lf9rQbxs+8hHdGJRdvmIF5hi0WYAeltyEceYkD7BqvcegXMCKkKPc77i2MfKgRep
-	 iXzxKauvjwYPw==
-X-ME-Helo: device-42.home
-X-ME-Auth: Y2hyaXN0b3BoZS5qYWlsbGV0QHdhbmFkb28uZnI=
-X-ME-Date: Fri, 11 Dec 2026 18:06:11 +0100
-X-ME-IP: 2a01:cb10:785:b00:9f13:a1ff:dc18:901b
-From: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
-To: Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Andrei Simion <andrei.simion@microchip.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+	Fri, 11 Dec 2026 17:06:36 +0000
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 20BB71F836;
+	Fri, 11 Dec 2026 17:06:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797008790; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dzzdsgspS0VR/Gfvgm0FL0r76r1OLeKrh7z/qbSPr6Y=;
+	b=pAXJk3l5sv6LOvBzTgfzeszty8IYjKTmbG67xemBfIJUP2g5x1XMLrFf9WTG2fj+eCnLRD
+	dXIiEsAPWjNMMLhDjMK0/YhoHLzgCZeRkEE48rOkzzT1JnBXUQcM3gnzwTK5z7hKLeau4O
+	D54aSyZqH87s7rzCFs/SJKDTo83iArU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797008790;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dzzdsgspS0VR/Gfvgm0FL0r76r1OLeKrh7z/qbSPr6Y=;
+	b=DQTxJmFIua+lEx2oduOJSIcXD8boxyPaKpStQhBWRV58Trqb2AoTUlx3OwJn/MaNevnjIY
+	dbogdaL6eDZbPDBQ==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797008789; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dzzdsgspS0VR/Gfvgm0FL0r76r1OLeKrh7z/qbSPr6Y=;
+	b=A1ozxTtsACa4DAaipxNffNkMgQ0QHgEAh0FRI1LEcfH0isUhpkvYb/06TLOTipNam8dGbx
+	219AeviPig35/5ax8idrFBLX1CyZ144eCUu84+CRDHHLX/UMIiaSN1wIAQifutH2Em0JpH
+	HUVvLSmIVjfRb95xP+u3r6BmFAZKvpo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797008789;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dzzdsgspS0VR/Gfvgm0FL0r76r1OLeKrh7z/qbSPr6Y=;
+	b=BXpDBi0/QOnCz+eXj78+JG5wwdwOwjRRWRngzy2Ne2XXI/RnOxqbh6m/yu+ZUVYdThrJhF
+	VQ6IRH9cWMGGOaAg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A5A3413316;
+	Fri, 11 Dec 2026 17:06:28 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id GzE3H5QtHGuCXwAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Fri, 11 Dec 2026 17:06:28 +0000
+Date: Fri, 11 Dec 2026 18:06:28 +0100
+Message-ID: <87bj6rycff.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Takashi Iwai <tiwai@suse.com>,
 	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: linux-kernel@vger.kernel.org,
-	kernel-janitors@vger.kernel.org,
-	Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
 	linux-sound@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] ASoC: atmel: Constify struct snd_kcontrol_new
-Date: Fri, 11 Dec 2026 18:03:30 +0100
-Message-ID: <8ea5bf4f9d7c5866877d820590b311541f37776b.1797008569.git.christophe.jaillet@wanadoo.fr>
-X-Mailer: git-send-email 2.56.1
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ALSA: atmel: ac97c: request IRQ after chip state initialization
+In-Reply-To: <20261211085442.462684-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261211085442.462684-1-yuanfuxie@stu.pku.edu.cn>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spam-Score: -12.30
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[9];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,pku.edu.cn:email]
+X-Spam-Level: 
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_090615_510833_385350AB 
-X-CRM114-Status: GOOD (  11.73  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261211_090634_741789_5BD2F6B9 
+X-CRM114-Status: GOOD (  14.31  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,67 +136,35 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-'struct snd_kcontrol_new' is not modified in these drivers.
+On Fri, 11 Dec 2026 09:54:41 +0100,
+Yuanfu Xie wrote:
+> 
+> atmel_ac97c_probe() calls devm_request_irq() before chip->pdev,
+> chip->card and chip->regs are assigned. devm_request_irq() enables the
+> interrupt line immediately, and atmel_ac97c_interrupt() starts with
+> ac97c_readl(chip, SR), so an interrupt delivered in that window
+> dereferences a NULL chip->regs and oopses in hardirq context.
+> 
+> The peripheral clock is enabled before the request, interrupts are not
+> masked before it, and the controller reset is only issued after it, so a
+> pending interrupt left by the firmware or by a previous user of the
+> controller reaches the handler right away.
+> 
+> Initialize the fields used by the interrupt handler and reset the
+> controller before publishing the handler.
+> 
+> Fixes: df163587eab1 ("ALSA: snd-atmel-ac97c: enable interrupts to catch events for error reporting")
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-Constifying these structures moves some data to a read-only section, so
-increases overall security, especially when the structure holds some
-function pointers.
+Applied to for-next branch.  Thanks.
 
-On a x86_64, with allmodconfig:
-Before:
-======
-   text	   data	    bss	    dec	    hex	filename
-  32739	  11424	    192	  44355	   ad43	sound/soc/atmel/mchp-spdifrx.o
-  25972	  10416	    128	  36516	   8ea4	sound/soc/atmel/mchp-spdiftx.o
 
-After:
-=====
-   text	   data	    bss	    dec	    hex	filename
-  33507	  10656	    192	  44355	   ad43	sound/soc/atmel/mchp-spdifrx.o
-  26260	  10128	    128	  36516	   8ea4	sound/soc/atmel/mchp-spdiftx.o
-
-Signed-off-by: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
----
-Compile tested only.
----
- sound/soc/atmel/mchp-spdifrx.c | 2 +-
- sound/soc/atmel/mchp-spdiftx.c | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/sound/soc/atmel/mchp-spdifrx.c b/sound/soc/atmel/mchp-spdifrx.c
-index e37470165717..761ae02fdddc 100644
---- a/sound/soc/atmel/mchp-spdifrx.c
-+++ b/sound/soc/atmel/mchp-spdifrx.c
-@@ -884,7 +884,7 @@ static int mchp_spdifrx_rate_get(struct snd_kcontrol *kcontrol,
- 	return ret;
- }
- 
--static struct snd_kcontrol_new mchp_spdifrx_ctrls[] = {
-+static const struct snd_kcontrol_new mchp_spdifrx_ctrls[] = {
- 	/* Channel status controller */
- 	{
- 		.iface = SNDRV_CTL_ELEM_IFACE_PCM,
-diff --git a/sound/soc/atmel/mchp-spdiftx.c b/sound/soc/atmel/mchp-spdiftx.c
-index 0406a11caf7d..cce01e9e2c22 100644
---- a/sound/soc/atmel/mchp-spdiftx.c
-+++ b/sound/soc/atmel/mchp-spdiftx.c
-@@ -664,7 +664,7 @@ static int mchp_spdiftx_subcode_put(struct snd_kcontrol *kcontrol,
- 	return changed;
- }
- 
--static struct snd_kcontrol_new mchp_spdiftx_ctrls[] = {
-+static const struct snd_kcontrol_new mchp_spdiftx_ctrls[] = {
- 	/* Channel status controller */
- 	{
- 		.iface = SNDRV_CTL_ELEM_IFACE_PCM,
--- 
-2.56.1
-
+Takashi
 
