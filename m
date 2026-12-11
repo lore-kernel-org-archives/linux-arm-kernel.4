@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E35606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9445D606A31D
 	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 19:45:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F9MBOjfC;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fB/033l9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MqTLRWbQ;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WNViewfu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,64 +14,64 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	In-Reply-To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VTYm5zByGyFerss4PzUF/32O/kW4TyTAHcRIT2ppFZU=; b=F9MBOjfCWND7BsVt46uCgf68u4
-	EIPLcEcncUtIgaZ+amaBd/5zkLpO+IK5zyTaNh3OxEBNBb6NHe842uRDakWRvXMaAUhf/cvd5BUlq
-	iPnJVry+j0OJocPWSvWUQDmzmyLmKk4065Py7ATObmcdByaqjIcx5BM4houeYo3xSCabmRWYjggTy
-	ainIXN748FKtlwYdOOgsJiGa7dftVKtyh1pkiy9cD+24TeGkWE8Nrl7FLXFHlfCunEAehXDZ6s4Mm
-	Ew14wmNDHJpVFJRNIFPPxiyxgv5GoqZ9ptyRg5Opy5nMTTYXoAn5VeKdSPX9XVmK9NPcMKzKwj/hq
-	K0ebSQRA==;
+	bh=NO1p0i5mkTSMW7XTRejeiBeemHlxMAd+0Zx3UqPcnWs=; b=MqTLRWbQMwebhJBSi6AkoOyUlX
+	KGYmCaCMMBEY9Okl1JDfEVVyJyt0C7qet1C4/8Po6WjQHjVyvDcqevyztafxBfMM8juoQ/5na6Ix7
+	IKXXt/2SpgPJH8vOZ917TJk449XLh/Vjl6ktYm5FJReSteXc7BMIWpRO45BEgeFzvqVE1Sn2+KTNR
+	XI2Zd8jcWkFhUSc8TMCtwv7PygNELPLeRsP6oTEJJagMDgOEf6UCQBYTkRO8Ton88jm79NkoWooAS
+	Es1/nBcsrcGa+NHcnn4bcuRhrpyXV7BPskmb58Hw7dzF67hPCIQb3wP1Mm8jrKntbD1s/frAWEcCI
+	81ZvRW3A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc6Yq-00000001qbQ-0xtc;
+	id 1xc6Yq-00000001qbe-1k0G;
 	Fri, 11 Dec 2026 19:45:44 +0000
-Received: from mail-ej1-x648.google.com ([2a00:1450:4864:20::648])
+Received: from mail-ej1-x646.google.com ([2a00:1450:4864:20::646])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc6Ye-00000001qUf-3e4x
+	id 1xc6Yg-00000001qUw-0izk
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 19:45:33 +0000
-Received: by mail-ej1-x648.google.com with SMTP id a640c23a62f3a-c5596c1c291so87598366b.2
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 11:45:31 -0800 (PST)
+	Fri, 11 Dec 2026 19:45:35 +0000
+Received: by mail-ej1-x646.google.com with SMTP id a640c23a62f3a-c514c051a65so146078066b.2
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 11:45:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797018330; x=1797623130; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1797018331; x=1797623131; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=VTYm5zByGyFerss4PzUF/32O/kW4TyTAHcRIT2ppFZU=;
-        b=fB/033l9gPs6SEV4GtN2k2zBoEtqhyTw6o5/fUbPfdC99WecQkG3Y/UfrpvsRYZxss
-         XUFsl+adXoGCVyynXq+7yfLP9prTNMcnGwKUxFOmQsjGmGUo1vUhOflzR0c0wN1M545L
-         BZkbfXm7UNgO0gqxtPLL6hQ5rd/VVWcXVuwJFkb/DxNV05Dxm++mYMqkJrEa+QYuI7Ot
-         Ed4MTb0VFOSCpAYWEA7CV3wePeXB4yc5gKdjetxqn+mxO0rdNeFcKy9/+XPUrt0Wu4vr
-         cftEJN2G6t28QDBCxZmF0vfwzaLqhFxbaZLzZv9GJH20LFY6k9pCUP/I0B9rj6fKMAdU
-         bgZA==
+        bh=NO1p0i5mkTSMW7XTRejeiBeemHlxMAd+0Zx3UqPcnWs=;
+        b=WNViewfu0N4M+E7jfJjkziiY3Fd9kUn1KtpStw2mr+uiXNIlIoxvqegrB7aEzvPRdA
+         GKV77QruyzxN+2RK9yB1iiK7I3mmx0v9KofaJ8u+qF7Vx0NC8Kzz3ELpbxeD3ai3dq1h
+         C7X22+pnIZugEtgT6e0fAaSIEWXs/WGrNX9VlrcbRAHTWwN80gY0rdb1sZCN2RQCt1Q8
+         syXg0yqiibVPD5k5vRgK8h9S3g/WQ4VWlOMFb6Rg4PDQJb06Rnj8G3/9hO32EOoX7bmK
+         oSXidvjraaC4BwOwzyiH1HaWbIRKCGET6kO9SG8lLFis710SDhXRSWqj7jzz7uhAUt9y
+         ZmFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797018330; x=1797623130;
+        d=1e100.net; s=20260707; t=1797018331; x=1797623131;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VTYm5zByGyFerss4PzUF/32O/kW4TyTAHcRIT2ppFZU=;
-        b=EZfiCzdb2P9wmATWD28H7pz22JqeC2qDZIN4GPGqd6mkS6tKgWcnpsVlf7QGGTyG9N
-         aeVaRqs7PI97/CCimXypCcUa2+0zw/oRYv0RUJc3T/VwhERiQdgLYoHAaNOBY05jiXW5
-         HLdabkFEVqyNiTSnQDEOoZzewIR0LjboOCKMq/wBTS8DOobDje0FK2+Vb3EP/6mQUnD1
-         kAz14wPLkbJKlpAfi74nWu365j+pM3aPaOOoTsjRazXw4TFF2JKQlRly9TrZbqV/1zoe
-         pa6mJ6Wh2CTCnooJEBnkIYfBwwUem/DKLNPl9ILzbetXsXbxhDfxaJe8LL1aXATToY8V
-         ZXCg==
-X-Forwarded-Encrypted: i=1; AL+hErFacngEqWt86UfXaucp/PRBHNOdy2bD9+EwgKP2OQ6uDGv0mE73uCVwWj6eZmgRfad8Io/HjZV/I0IVmag2X4+I@lists.infradead.org
-X-Gm-Message-State: APuU4Z+06VqJnDxDDms3zctdH4AL9qSXOYkqUonHcN7OIMyoyx1TH5PT
-	0MRAEzdMDII7loRc7PfTNwDH2TyxCvqnWG53h7V23FrkUsrLNx+WH61qZy+7rQduJq6hG/y1OJM
-	4Ww==
-X-Received: from ejbhg24.prod.google.com ([2002:a17:906:f358:b0:c54:58b9:3ce4])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:1b24:b0:c52:bd88:642d
- with SMTP id a640c23a62f3a-c55d1155016mr300328266b.22.1797018330146; Fri, 11
- Dec 2026 11:45:30 -0800 (PST)
-Date: Fri, 11 Dec 2026 20:45:11 +0100
+        bh=NO1p0i5mkTSMW7XTRejeiBeemHlxMAd+0Zx3UqPcnWs=;
+        b=1pLvyfaOpzLkuBdR7MC3CSJ1U1UuzISTDLHO+Dj09naJYzDsdHEwtRuxTDpNTEhxeH
+         /X7UvxbA3ICKflb2COQ/YpQar0cEoh+o+MDXcK4q/Y4nUgHbVCkVtHGuaIez4pXa4ly/
+         1rIpOBLfy9S8uVnCxjS+qulHtR84pccuBK8glCaXNgK5IUIyV5k5RAkEOqoUwua9M43Q
+         CVrxs2rr/+kBHhtZDiYqK5lRVhmxGhCVxAWANqLwweOhEmMAP8UuSrCiTSr5/CtYgKiU
+         /6CZa2/BkdEXKrAltvzKQ+4lf27QzKJ3kF8dZiRgT3XctrG4hybEQ7xWGo/tUMHskaE/
+         fV/w==
+X-Forwarded-Encrypted: i=1; AL+hErFzSE1ot+SR02Zhe980tFfZXkN8rajXgY2ruvGMydwCptidMVf6QqVP1Ts0RacIufibagYo36dpJTRKTGxgCIVy@lists.infradead.org
+X-Gm-Message-State: AB4q+uHxlHV7OjfPhNPFdGRWalgeCFp59sjL4GSWV5TQRmopLkbQ9d6/
+	b5+tuKQHZrXyYqxQP7asrBmM4gF1A17t9AwID0a8oCTbEXQIJy5IQAP2G9dUzTsIX67Z0k1WRry
+	qvQ==
+X-Received: from ejbqt4.prod.google.com ([2002:a17:906:ece4:b0:c33:12e4:e7d0])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:1b21:b0:c55:6e5d:5972
+ with SMTP id a640c23a62f3a-c55d154ce00mr242573466b.44.1797018331300; Fri, 11
+ Dec 2026 11:45:31 -0800 (PST)
+Date: Fri, 11 Dec 2026 20:45:12 +0100
 In-Reply-To: <20261211-mm-zero-thp-tags-with-data-v1-0-7503207c0d31@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261211-mm-zero-thp-tags-with-data-v1-0-7503207c0d31@google.com>
 X-Mailer: b4 0.14.3
-Message-ID: <20261211-mm-zero-thp-tags-with-data-v1-2-7503207c0d31@google.com>
-Subject: [PATCH 2/4] mm: Introduce vma_can_zero_tags() abstraction
+Message-ID: <20261211-mm-zero-thp-tags-with-data-v1-3-7503207c0d31@google.com>
+Subject: [PATCH 3/4] mm: Zero tags along data on anon mTHP allocation
 From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
 To: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, Hugh Dickins <hughd@google.com>, 
 	Catalin Marinas <catalin.marinas@arm.com>, Ryan Roberts <ryan.roberts@arm.com>
@@ -88,8 +88,8 @@ Cc: Will Deacon <will@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_114532_921531_A0CC8543 
-X-CRM114-Status: GOOD (  14.31  )
+X-CRM114-CacheID: sfid-20261211_114534_237461_9E4AE341 
+X-CRM114-Status: GOOD (  14.51  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -105,69 +105,51 @@ X-Spam-Status: No, score=-27.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On arm64, vma_alloc_zeroed_movable_folio() passes __GFP_ZEROTAGS to the
-page allocator for VMAs mapped with PROT_MTE, so that post_alloc_hook()
-zeroes the allocation tags of the page along with its data. This is
-faster than zeroing the data at allocation and then the tags later.
+On arm64, new PROT_MTE mTHPs are first zeroed by folio_zero_user()
+during alloc_anon_folio() (unless init_on_alloc=3D1 or init_on_free=3D1)
+then have their tags cleared by mte_sync_tags() during set_ptes(). This
+is wasteful and can be folded into a single pass.
 
-Unfortunately, all other mm paths still use the 2-pass approach and
-result in suboptimal clearing of Normal Tagged Memory page ranges on
-arm64. Since those are arch-agnostic code, they shouldn't directly test
-VM_MTE like vma_alloc_zeroed_movable_folio() does.
+To do so, use the newly-introduced vma_can_zero_tags() helper to detect
+PROT_MTE folios and allocate them directly with __GFP_{ZERO,ZEROTAGS}
+and skip folio_zero_user(), which has become unnecessary. This matches
+the existing order-0 folio flow from vma_alloc_zeroed_movable_folio().
 
-Therefore, introduce a helper that abstracts away MTE but carries the
-concept of "tags" and the idea that those can be cleared along the data
-of the tagged pages, so that shared code can call it in future changes.
+As post_alloc_hook() marks the pages as tagged after its single pass
+clearing data and tags, mte_sync_tags() skips the second pass.
 
-Default to an inline 'false' (since '& VM_MTE' is '& 0' on non-arm64),
-letting the compiler optimize it out when building for other archs.
-
-For now, use it in the only part which clears tags on allocation, the
-aforementioned vma_alloc_zeroed_movable_folio(); no functional change.
+Note that the way folio_zero_user() carefully clears data such that the
+faulting page is more likely to be warm in cache on user reentry is now
+lost for PROT_MTE folios. However, it's unlikely that much of that
+effort was left since mte_sync_tags() already traversed the whole folio
+in address order.
 
 Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 ---
- arch/arm64/mm/fault.c | 2 +-
- include/linux/mm.h    | 6 ++++++
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ mm/memory.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/arch/arm64/mm/fault.c b/arch/arm64/mm/fault.c
-index b22736853fcd..efe8aa5fcbdf 100644
---- a/arch/arm64/mm/fault.c
-+++ b/arch/arm64/mm/fault.c
-@@ -1051,7 +1051,7 @@ struct folio *vma_alloc_zeroed_movable_folio(struct v=
-m_area_struct *vma,
- 	 * point of allocation and page zeroing as this is usually faster than
- 	 * separate DC ZVA and STGM.
- 	 */
--	if (vma->vm_flags & VM_MTE)
-+	if (vma_can_zero_tags(vma))
- 		flags |=3D __GFP_ZEROTAGS;
+diff --git a/mm/memory.c b/mm/memory.c
+index 19b689889455..0d1718006119 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -5497,6 +5497,10 @@ static struct folio *alloc_anon_folio(struct vm_faul=
+t *vmf)
 =20
- 	return vma_alloc_folio(flags, 0, vma, vaddr);
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index c7d4128102da..e61bec947e33 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -1601,6 +1601,12 @@ static inline bool vma_is_accessible(const struct vm=
-_area_struct *vma)
- 	return vma->vm_flags & VM_ACCESS_FLAGS;
- }
-=20
-+/* Indicate if the VMA supports its tags being zeroed during allocation. *=
-/
-+static inline bool vma_can_zero_tags(const struct vm_area_struct *vma)
-+{
-+	return vma->vm_flags & VM_MTE;
-+}
+ 	/* Try allocating the highest of the remaining orders. */
+ 	gfp =3D vma_thp_gfp_mask(vma);
 +
- static inline bool is_shared_maywrite(const vma_flags_t *flags)
- {
- 	return vma_flags_test_all(flags, VMA_SHARED_BIT, VMA_MAYWRITE_BIT);
++	if (vma_can_zero_tags(vma))
++		gfp |=3D __GFP_ZERO | __GFP_ZEROTAGS;
++
+ 	while (orders) {
+ 		addr =3D ALIGN_DOWN(vmf->address, PAGE_SIZE << order);
+ 		folio =3D vma_alloc_folio(gfp, order, vma, addr);
 
 --=20
 2.56.1.987.g2ec0ab4260-goog
