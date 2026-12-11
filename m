@@ -2,87 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51169606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 07:54:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D436B606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 07:54:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=InR+8A4J;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=QiLnuVos
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ue17IxAa;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Im+XqKr0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=y7sVg+wd+O5EcNRSwHgcppV2DgiAWKcMaMH4oUFf9oY=; b=InR+8A4Jviollp
-	YWx7rzaX0vtUjHu6HWyyRkx+JcRdoc8SUKyLdzny30DHeFFHzmM/6SJ6KjNpnS1GDkdponUUakRvH
-	So5Yg7Lvf3YJjYZ+7zci+/q10TP6GCDdeHSa/9of1/CSv0Xw0tVephquLbqQgCp9MWVKZYkwfiDJn
-	yMfkW5Ol1k3fhO1gFljjIS21+avZPhxyUOyqJZ91bQBVwc2QI/NlP3Xe1CZv+WkJ/Rir4h0C0gJYN
-	BJJoss6ds2noTYs//lqDYYJUHyLtsTGC4O7frONFHCZHYdGapQey+j5J8FBRBErPP6gc6Egbl4yDc
-	yiMJPE23OKHkRKFcFYRQ==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=BRZzI4ImQZ08uvFvfi+fIxgnk7DCergugdtSWkJulpU=; b=ue17IxAabCBnEezNS+MWBaandy
+	B1bltGumYsJTDnyf0/oYj7zrulvSce25SP8uP7Bow2s6Ld2VZo5+2kt5h9zJmjZyCE1ThkbLa0KfK
+	DfDd581mFWcCicT8zvk/vqjGeWbzxuFA4RDqeQqIBbGNGdnS0Ra0o14sBMfD2ZG/FEMFNT01Of3ei
+	awYlLa1SgmxjAbSitI53qyO0e64w0oH1/zm5JRq74rXtVDe1FYNo8dejJq6+ccWH80Df68brCmzrT
+	cRd8rhisx31/jb2mtv3cNI36psMcVy8OBF8QApRxD4HNVABaDw7RYBTtUwY++agGtz2porYb1RNGF
+	iwZJP/aQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbvSN-0000000HacZ-0rfV;
-	Fri, 11 Dec 2026 07:54:19 +0000
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
+	id 1xbvSM-0000000Habv-3U3C;
+	Fri, 11 Dec 2026 07:54:18 +0000
+Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbvSJ-0000000HaZZ-37RV
+	id 1xbvSI-0000000HaZT-2Awf
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 07:54:17 +0000
-Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso5024875e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 23:54:15 -0800 (PST)
+	Fri, 11 Dec 2026 07:54:16 +0000
+Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4bc2275e4a0so4846285e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 23:54:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796975654; x=1797580454; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=y7sVg+wd+O5EcNRSwHgcppV2DgiAWKcMaMH4oUFf9oY=;
-        b=QiLnuVosNTcaWJkVcwoFm6g7Dv2rMTjHS/zdIf/L+uOKbPNrCm06IgUgOx6OI9+JpL
-         7wlReRczm9lscDEJsqCOMOtbA44uPWbfY2gFIC7feKm0o5vvsx88XWstUkeAFVwpaWxB
-         akqyYmgKu0lUBr06qYBiX9crckbxycEMYXohDqFSZbFLm7mo5AHc7zDgHl5vq7cMacbI
-         Rf48y/7bIJokQ5HULwzUp7VASMey0S/7tQLVHc8+IOnDMhpMwxEc57bR+l+gehCUq6v3
-         pBw4zP/ySn2BE+XDq3Q84dk+PhiuYPOWe1yv6iEE1kcCmrJJpjPQnvlg+4O2mrlSHvCh
-         GGvw==
+        d=baylibre.com; s=google; t=1796975652; x=1797580452; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=BRZzI4ImQZ08uvFvfi+fIxgnk7DCergugdtSWkJulpU=;
+        b=Im+XqKr04XDIFhZuqyCinVVwKFwW/KPYVKlV5B28U1INXiMNgq1rjoY1aNMTBomBYT
+         tQozC5WF9PpzAZANNX97+QhTfFEFD/qw2BwRF6NsOVLYw83mtR/L+N1sD7NAYeeQAHsM
+         9wFypDUka50ThBKlSUSA75VR1V3K7WuszdurwdtfaS6JadLn2sAb7iSBWMkmJZG2+0il
+         HUykMBArQh7gkIwP8ftVcDug591LqzZH20+D8kswWdydG7zRzUhlYBNonDuk0Cps+Cko
+         Kkirr/zovF+N8bbXmGy+9RlxmeNuEHz6Irk67nnRZGsAXrsJa4Squra+GkY5Lgp4NTfc
+         3nNw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796975654; x=1797580454;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=y7sVg+wd+O5EcNRSwHgcppV2DgiAWKcMaMH4oUFf9oY=;
-        b=BmhQJC/teh2//9WRbtTcGfOzPsdpE/XMgwFdkTHCgGEP/eaKcV3CaUz18NMYpKt0vh
-         B4tsdW8z2SiG2e7XQJZYHa6/LozVaDgjGtQtwxCBCBEY9BQeVZ7mHqAUfxY0p7zkWTI8
-         vNJIeMUpkQeGzV6+4ARKVwwdXcs3bKN23RxRZEIuVc2lmzbj2d7HOL6LP01CaFyk65CU
-         vbPXtYjNi0SLukZ1Ivv73krniyDGjpcn1/RmlFnP6UbULc9JpIgGe3HAh9OALeca7FGI
-         6D+HbfmtLUQ7yYBh1Y8VYjrJ2nG+VPLyISDi4xEw1Lxx1v+71nqAbT4dHwCJQm8IQqfK
-         PF4Q==
-X-Gm-Message-State: APuU4Z8/THoIcRxr7ZnDAv0CT1jWD2DQ717nPUFcMKYW1ygXmiPQJRdK
-	9VssB4m50Ik6ODGADWz7v1k7zMpK/lOG4mr0iXVftHaQmWjr2QXDMAhxsxOWpX61DIU=
-X-Gm-Gg: AZFdTZeX6x+kSSgzS4f72td796BMKxWrwhbYxXVav1+Kt0Mrka8qC0ea4jQz+KIA8hX
-	7b74Gky2/izsCDZA2AqdlUKqvOXu5hNucJ9cNNqSLjESJ0zqmx3NPybzZvrM3PI9r/nAgFAewlV
-	T+/fgIbiCQTxfs24Tfta0gBcdEihQAT08nkM7Qt9ht5iN1EYib/zKl+Makf9OvngV04JH+xEpit
-	J1trkARMSweMDDp2mp8kCfgWJCg7w6yq1IPi3ZfeYxN9KVLpgn93YAq0FP/bMVk87tlzdkdJx5s
-	4wx7m1QLFFUafI02eA+0WIpOj/V66P2wj/zohpESKhYzhKQG9g6osEfbFv9476L2n5DDmFTNO0L
-	rv+HLRkaVi9XCuRi16E0k0qzszcVimFy5eebWuHsj3q/aUJ8vn28fcr/3sal2LkpfDT0UzfSCaj
-	ZA0BwiqmqemF1ZwWJfWokbnqwpX6RV59sE0U7SsHUGDiyLNfETVZj5r9cR33NIJiVzuuEJjfEud
-	fIlpMk2p8urV2jlh73XVdClg5f53kV5T7PQiLBT065dlEECHUzzqGU0dWhcrTg3GA8YmOpv0KYK
-	MSTZ1wcWEK7vU6zbzBUZnnjRiiOc5v10rQYiUxPZ55r5xsimXqRv0MxNiF2ggEwS3jjiKdOQhZO
-	HrinqlTQTepcaR0obe2HYOt3agsTu8Ps=
-X-Received: by 2002:a05:600c:c4a4:b0:4bb:6c71:b269 with SMTP id 5b1f17b1804b1-4bc27bdc454mr27643775e9.28.1796975653725;
-        Thu, 10 Dec 2026 23:54:13 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796975652; x=1797580452;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=BRZzI4ImQZ08uvFvfi+fIxgnk7DCergugdtSWkJulpU=;
+        b=PlVCAp931XC1ntJMMANCEBiB5lTMZMck0qwR0Mj1S+C5VfNQtVE5krfbpqGrUCMy2H
+         icOnFnG/v8bobsnM8MmbGIJKW9Ly8MBACLN1vHuxXz0BtTffq9QvuNqM+pK8oRw12QqU
+         V82O3+uh/bIrATZdVCuPj3DSczRTYa5MpBx1PHkRTlaTpcs2d6WjGOid1yn72thOPqFb
+         hVfOqmW8Mr63ajV4svO8mhSTFCqVz4nQv0l6pACm0cVFEEbelfpgSlUSRcmYgvbiQ027
+         b5pz3U0+U082i2aH+9zgxJqOqJ5n7mEwcX689M/82hayKfK+pk2YoHzheUYf/N/bCBkR
+         TYyQ==
+X-Gm-Message-State: APuU4Z844B0FT0ppy36cOXl/H8Er9bvrsXwrhWkmzm3MF4Q+oPop51vZ
+	GLOiLWyD0DSFe3CWTgr3aCC/3lD50Si5+h/KW1ONl87ianQiot5fJYp88VOOgb/lHX0=
+X-Gm-Gg: AZFdTZctLPIxg3OCC6FAmZGXOZ3Q5GghdvFCZzOYgvB5av9LdCqtwkDUSR8CUO9kiQW
+	WpLaRfpnZT6Pjl21sHq0Pm6xq4aUt6uOY6OG/BEyYLRI5mK8Q5gkpubJIeAHdfgzrBp/6sNxYgh
+	EoK34kLfY5lzQ4o3e4J5ucUXtIw2zuneArCHJ9Ef/FpUT+EYMrf/YY+Kk11pW9L9vrJHcNGq9vw
+	GfVECiib7HQlw3bvYJcDU6vixE/RQjXSeb6vmv4x1+jA1Fz2fgq2z5/SlemXWkrFImM2B/Y/IYs
+	zrioW01iJFUfZlEO4xPdMiubjmr7njjfXywVFzVkokqpTVAm15b8d0QGUdmTLlVL/pALoR+viLO
+	be3o2rFdx4fFj4GjuztLOXUH5TNcY+FG6LEO4bFjlcvOI09JR0gYWBXlizBnTb8ydTt+D2IPNu4
+	MStM8XAbIva6ec+am4mYD183H9J8P5s9erpj9q+AnshSSG3Kh10DSMW0i9GfeIMdRhxAYOzoWWF
+	S6izYHopa+KFUl3pyNf5wwWgt3mGFg2If/OMonWIbXatrb4jrwXdEfBAVG5YOmLml29p/uUYl7o
+	/dMFLaR44xmxtG0SWnOincg42dV4Zh3fecX4fJkGQRIymnTtITFloY4izAo0fyjE7X8tVlTyyYF
+	gryEfvzKD4pamslw7UYUHIRIGs0lV82s=
+X-Received: by 2002:a05:600c:c168:b0:4bc:231e:bfa3 with SMTP id 5b1f17b1804b1-4bc27a1b873mr31300165e9.21.1796975652640;
+        Thu, 10 Dec 2026 23:54:12 -0800 (PST)
 Received: from macbook.tail959722.ts.net (host-95-246-144-141.retail.telecomitalia.it. [95.246.144.141])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a0df60sm19566785e9.0.2026.12.10.23.54.12
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a0df60sm19566785e9.0.2026.12.10.23.54.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 23:54:13 -0800 (PST)
+        Thu, 10 Dec 2026 23:54:12 -0800 (PST)
 From: Carlo Caione <ccaione@baylibre.com>
-Date: Fri, 11 Dec 2026 08:54:03 +0100
-Subject: [PATCH v3 1/4] arm64: dts: amlogic: s7: add the SCMI firmware node
+Subject: [PATCH v3 0/4] Describe the Amlogic S7 clock controllers
+Date: Fri, 11 Dec 2026 08:54:02 +0100
+Message-Id: <20261211-upstream-s7-clk-dt-v3-0-3ec9796b557b@baylibre.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-upstream-s7-clk-dt-v3-1-3ec9796b557b@baylibre.com>
-References: <20261211-upstream-s7-clk-dt-v3-0-3ec9796b557b@baylibre.com>
-In-Reply-To: <20261211-upstream-s7-clk-dt-v3-0-3ec9796b557b@baylibre.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/22Py07DMBBFfyXyGiO/a2fV/0As/BhTQ9MU24moq
+ vw7TlqBBF1e6c45d66oQE5QUN9dUYY5lTSeWuBPHfIHe3oDnELLiBGmKGEaT+dSM9gBlx32xw8
+ cKo7SMSmUBAMetcNzhpi+NujL6y2Xyb2Dryvp3sjwOTVbvdV+ZX13V6l/Kh4dqMi5kiz0M1tBz
+ hbAfhyGVPtOmOC0DUyTnSXGW8mlZwqs9dSJEIFyp4MzEa2jDqnUMV+2x2e6bdjElPFHP84UE2x
+ kFCqoXdBO7J29HJPL8Nz0G7Et+qEwSh5SWKNQp7QgQRoiwx/KsizfiyAarpIBAAA=
+X-Change-ID: 20261028-upstream-s7-clk-dt-f5b25465e9ec
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
  Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
  Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
@@ -93,8 +97,8 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
  Carlo Caione <ccaione@baylibre.com>
 X-Mailer: b4 0.16.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_235415_792734_BF2A496B 
-X-CRM114-Status: GOOD (  12.72  )
+X-CRM114-CacheID: sfid-20261210_235414_580920_38C1C13E 
+X-CRM114-Status: GOOD (  10.76  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,107 +110,60 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The firmware of the Amlogic S7 SoC family exposes the clocks it owns
-over SCMI. Add the SCMI node, its shared memory and a header with the
-SCMI clock IDs.
+The S7 clocks come from the firmware, over SCMI, and from the PLL and
+peripherals clock controllers. Add the SCMI node and the two clock
+controllers to the S7 device tree.
 
-Acked-by: Jerome Brunet <jbrunet@baylibre.com>
-Signed-off-by: Carlo Caione <ccaione@baylibre.com>
+This series depends on the S7 clock controllers series [1], which adds
+the bindings and clock IDs used here. Jerome applied it to clk-amlogic.
+
+[1] https://lore.kernel.org/all/20261120-upstream-s7-clk-v2-0-856cece3b9f2@baylibre.com/
+
 ---
- arch/arm64/boot/dts/amlogic/amlogic-s7-scmi-clk.h | 27 +++++++++++++++++++++
- arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi       | 29 +++++++++++++++++++++++
- 2 files changed, 56 insertions(+)
+Changes in v3:
+- Add a patch pointing the UART B pclk to CLKID_SYS_UART_B, its bus
+  clock gate, instead of the crystal, so that the gate has a user once
+  the peripherals clock controller is described.
+- Link to v2: https://patch.msgid.link/20261210-upstream-s7-clk-dt-v2-0-1b6840d5905d@baylibre.com
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-s7-scmi-clk.h b/arch/arm64/boot/dts/amlogic/amlogic-s7-scmi-clk.h
-new file mode 100644
-index 000000000000..1e3c8e7c5530
---- /dev/null
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-s7-scmi-clk.h
-@@ -0,0 +1,27 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
-+/*
-+ * Copyright (c) 2026 BayLibre, SAS.
-+ */
-+
-+#ifndef __DTS_AMLOGIC_S7_SCMI_CLK_H
-+#define __DTS_AMLOGIC_S7_SCMI_CLK_H
-+
-+#define CLKID_SCMI_DDR_PHY_OSC			0
-+#define CLKID_SCMI_USB1_PLL_OSC			1
-+#define CLKID_SCMI_TOP_PLL_OSC			2
-+#define CLKID_SCMI_HDMI_PLL_OSC			3
-+#define CLKID_SCMI_USB0_PHY_PLL_OSC		4
-+#define CLKID_SCMI_USB1_PHY_PLL_OSC		5
-+#define CLKID_SCMI_USB0_PLL_OSC			6
-+#define CLKID_SCMI_ETH_PLL_OSC			7
-+#define CLKID_SCMI_ADC_PLL_OSC			8
-+#define CLKID_SCMI_CPU_CLK			9
-+#define CLKID_SCMI_DSU_CLK			10
-+#define CLKID_SCMI_GP1_PLL			11
-+#define CLKID_SCMI_ACLKM			12
-+#define CLKID_SCMI_PWM_G			13
-+#define CLKID_SCMI_PWM_H			14
-+#define CLKID_SCMI_PWM_I			15
-+#define CLKID_SCMI_PWM_J			16
-+
-+#endif /* __DTS_AMLOGIC_S7_SCMI_CLK_H */
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
-index 64440df4f542..69dec312e7d6 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
-@@ -8,6 +8,7 @@
- #include <dt-bindings/gpio/gpio.h>
- #include <dt-bindings/pinctrl/amlogic,pinctrl.h>
- #include <dt-bindings/power/amlogic,s7-pwrc.h>
-+#include "amlogic-s7-scmi-clk.h"
- 
- / {
- 	cpus {
-@@ -109,6 +110,34 @@ xtal: xtal-clk {
- 		#clock-cells = <0>;
- 	};
- 
-+	sram@50f6000 {
-+		compatible = "mmio-sram";
-+		reg = <0x0 0x050f6000 0x0 0x100>;
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+		ranges = <0 0x0 0x050f6000 0x100>;
-+
-+		scmi_shmem: sram@0 {
-+			compatible = "arm,scmi-shmem";
-+			reg = <0x0 0x100>;
-+		};
-+	};
-+
-+	firmware {
-+		scmi: scmi {
-+			compatible = "arm,scmi-smc";
-+			arm,smc-id = <0x820000c1>;
-+			shmem = <&scmi_shmem>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			scmi_clk: protocol@14 {
-+				reg = <0x14>;
-+				#clock-cells = <1>;
-+			};
-+		};
-+	};
-+
- 	soc {
- 		compatible = "simple-bus";
- 		#address-cells = <2>;
+Changes in v2:
+- Prefix all the SCMI clock IDs with CLKID_SCMI_, so that they can't
+  clash with the clock controller IDs of the same name (e.g. PWM_G to
+  PWM_J are peripherals clock IDs on other Amlogic SoCs). The values
+  don't change, and neither does the DTB.
+- Link to v1: https://patch.msgid.link/20261123-upstream-s7-clk-dt-v1-0-95f46d67d8b4@baylibre.com
 
--- 
-2.56.1
+---
+Carlo Caione (4):
+      arm64: dts: amlogic: s7: add the SCMI firmware node
+      arm64: dts: amlogic: s7: add the PLL clock controller
+      arm64: dts: amlogic: s7: add the peripherals clock controller
+      arm64: dts: amlogic: s7: use the real UART B pclk
+
+ arch/arm64/boot/dts/amlogic/amlogic-s7-scmi-clk.h | 27 ++++++++
+ arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi       | 83 ++++++++++++++++++++++-
+ 2 files changed, 109 insertions(+), 1 deletion(-)
+---
+base-commit: 49db8ad2807a09ca535c26eaac1b4dfe13b8db9f
+change-id: 20261028-upstream-s7-clk-dt-f5b25465e9ec
+prerequisite-change-id: 20261026-upstream-s7-clk-3fbe6f33652d:v2
+prerequisite-patch-id: 9ce04eba818962dbb245b10f1709937eb8054600
+prerequisite-patch-id: a02fe1ec065748194293c458aae0bd6f6e7f152d
+prerequisite-patch-id: c04475f82637c268ace81e969b67c159a1b0ff4a
+prerequisite-patch-id: 8b60ed5e40d0bda09cc368292cdd7cffc621fd8d
+prerequisite-patch-id: 7e4acbe8258ab4bf7b5bfcaa0c7b764b011d8105
+prerequisite-patch-id: b9efe5d77d21ce83acca108e1050c5ae1dfe9701
+
+Best regards,
+--  
+Carlo Caione <ccaione@baylibre.com>
 
 
