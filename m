@@ -2,153 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3DBE606A339
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 20:39:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE9E0606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 20:43:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fEmj9hma;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=UuRBn15h
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NZx2rMHD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOkEymR2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LcM3BwzFNZ9zeZwv7otSIlkTVgaGJQW7JQgAg2m9XYo=; b=fEmj9hmalib3ds5hQveW8ptrK0
-	IgbvF1Hmu+p9znwJQFwfXAAoziW01sWVGMALdf8qe5P8DkSpC7DXSmV6iW3lJR6fZwjW1Sjik/N8k
-	3yptNU288clnQxSLzgyxEZSBdWfFNP6xXnHdGmbbHnep1Q9ha1m0ExpK9KgxLaWRW3xoYN3XiVRU6
-	xC29/QBLdm7OEfA8XBDJmKp2MHt2n6EoyY97OWmRKufpc2owLX9JCM4DkzreyFTdwzRez/g+3FkhX
-	fJgs1lIeqtZzfv61OQAUjPLNYV8zALY/j4/NoNl1Jr4Y1hRqHSvA5Dmvzt1MSOf74sUyllqEDxJGl
-	9nGQ6ZOw==;
+	bh=/R6yEAvC07+YW1CX7YHQfnGl/2+qnuJkvOt80NICijs=; b=NZx2rMHD2xg6blmzXOZdAZWcmZ
+	chs4kgYKhEdkHRfgBRO/Np9SanoBMtxYYHCK2eDN4SH1Syz7SnJ39PzdbADlaiv4kay2OCmlGgKdc
+	bK6XK2eYXbuLGMd+Lbm7weI7bgo3UHORbmbVNoRHKOroUecobnQblz/5nk+dXfFmL8c3zrVk5sYfb
+	JT/ZCV8RBgaNd/SGK1aUBGEEJWEYe+1bX363TeE4ei1V4fAys9DoJFAHKH6jHFbR3IWjUGEKtXano
+	96CtkMD8THNu5TSx0i3dvcmygfzwFFimYmXaX1/bzPYsz98+OtULvBcyuztDtJEN+WRhipubUO9MJ
+	zJ3UGwQg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc7OR-00000001wBO-31CX;
-	Fri, 11 Dec 2026 20:39:03 +0000
-Received: from mail-southcentralusazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c10d::3] helo=SN4PR0501CU005.outbound.protection.outlook.com)
+	id 1xc7Sy-00000001x26-3HTP;
+	Fri, 11 Dec 2026 20:43:44 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc7OO-00000001wAg-2467
+	id 1xc7Sw-00000001x1z-3fXv
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 20:39:01 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fVNwKZqOO3XLgQKsNHHNEDaA+US3Mqdw5qj+RXfCmDmFE4U5+gSQACe9s4gs3UMtvDusSLh751C/ozsc+jMlggfXGnc2btIULs96aPqmjF81KUHiODJofj3ee8jckCmWf9miurxl+f67wIFVVgrhhxVtSnhJYeIZtpMh1GOcJ1OKr+4lsx7WZGdcl1F6TdtROLEcVt53Jlj1RpCUi4oiUythgECWnxzFD02AejJ1o7qYpkaBOjPFHn8RNvbZET1Xwr6LsL1CBq3YEBVOsCTwmW+zzDTDTsxYQ+BAADiaMZ7bB4wk9HTVmccYojW5PktzNKMDYpZWqJpvz01DAWkc4A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LcM3BwzFNZ9zeZwv7otSIlkTVgaGJQW7JQgAg2m9XYo=;
- b=bL/vNBof6xReW2Edd8mQlglfma5TZenONlCX0qe9uV/vUa+erirnYRYHEmv7IPq3zGVL2fJjzIjNxZvvovo0xyMqmCSSvveXgPCn5dthknJJpQn2t6l6dYuDG2o5y/QqmgfUPZNdviOp2WvxvIxD/Bk51L8/y9u2UQxEm+O2l5rW1CXw39My8654c3242A4rvo+BKzgDhOccmgPiIafGOCxUxctEnJaUtQIOiRo7AheU6vsD0Ak4QP95bzEJ30B0LD4sN6BErvpq3EkYwaH5NvY3awrPtlgVM1xEZo/DKxrXSEM8FSjaYoTMyfETT+KhLMBZiTB/3EpBmVU9SOw9iw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LcM3BwzFNZ9zeZwv7otSIlkTVgaGJQW7JQgAg2m9XYo=;
- b=UuRBn15hE16nr8uke33h2lDHLeN6HLUM6VKksYB1i+chdRkxZtjdfB9oMChMNowtK6iE4AxE/sxmt/GIPf1J87cPv6+31SRk6dNkJ9sWq8Dl0Ud2XosPLnhrcWQK+91P4q9srMzbQUarCrlvkYBGT6IZhsmKBUcxH9ByIf6MsM0=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
- by SJ1PR12MB6027.namprd12.prod.outlook.com (2603:10b6:a03:48a::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
- 2026 20:38:50 +0000
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1%3]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 20:38:50 +0000
-Message-ID: <fdcd89cb-8894-461c-89cd-c76691e67710@amd.com>
-Date: Fri, 11 Dec 2026 14:38:46 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 18/19] fs/resctrl: Allow userspace to write
- kmode_cpus/kmode_cpus_list
-To: Reinette Chatre <reinette.chatre@intel.com>, tony.luck@intel.com,
- ben.horgan@arm.com, Dave.Martin@arm.com, james.morse@arm.com, bp@alien8.de
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- x86@kernel.org, fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
- dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
- rppt@kernel.org, arnd@arndb.de, kmehltretter@gmail.com,
- dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
- jlayton@kernel.org, seanjc@google.com, ewanhai-oc@zhaoxin.com,
- binbin.wu@linux.intel.com, nikunj@amd.com, ashish.kalra@amd.com,
- peterz@infradead.org, superm1@kernel.org, thomas.lendacky@amd.com,
- prathyushi.nangia@amd.com, kim.phillips@amd.com,
- ricardo.neri-calderon@linux.intel.com, darwi@linutronix.de,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-References: <cover.1794437052.git.babu.moger@amd.com>
- <f236e7f6d752b59d8871e13e439357221ee2c503.1794437052.git.babu.moger@amd.com>
- <36f63c34-6ade-4ca1-becd-3043b4c8a6fe@intel.com>
-Content-Language: en-US
-From: Babu Moger <babu.moger@amd.com>
-In-Reply-To: <36f63c34-6ade-4ca1-becd-3043b4c8a6fe@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: CH0PR03CA0294.namprd03.prod.outlook.com
- (2603:10b6:610:e6::29) To BL1PR12MB5320.namprd12.prod.outlook.com
- (2603:10b6:208:314::17)
+	Fri, 11 Dec 2026 20:43:42 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 9F18D448D5
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 20:43:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73B881F01562;
+	Fri, 11 Dec 2026 20:43:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797021822;
+	bh=/R6yEAvC07+YW1CX7YHQfnGl/2+qnuJkvOt80NICijs=;
+	h=From:Date:Subject:To:Cc;
+	b=AOkEymR2omIoq5/hyMbNXQ7DhkRmPGconEb29NNZOP0VL6zhvk32g/Ng/fMdrVm5H
+	 MiJkSZSLOAeL8KU/ZY+ZSZFM9KodbVyWL6wtLh78Eh7sagbHkuYvLNSEnH+VMpBSZJ
+	 8/D51DrrM33AE9VJBI6PY5Kb3+LJ3zcgfvuznkM7U2SinQmP4pIXVy2BdROHhvVyu7
+	 DR3rHOf8cpIQMAvVM0yK1O05Glx54HSHpSC9w++Tx0DWAkqAF8JNhP1SSYgObmjQek
+	 X4A6p3zSxz4Wpbvc74uPsw4nvd8slXRdp2ZQ+boRIW0INjr3NjTRnboLRSSssI7YuZ
+	 win2IBXKjUh9w==
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 11 Dec 2026 21:43:40 +0100
+Subject: [PATCH] ARM: dts: ux500: Use the HASH1 peripheral clock for HASH1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|SJ1PR12MB6027:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4c13f2d5-db7d-4743-b4f2-08df57c6c32e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|22082099003|261026140227099003|260925021311599003|260925022911599003|261022075727099003|261028144727099003|261102123227099003|261022105027099003|261009223027099003|261026121527099003|10067099003|260925021911599003|261021121427099003|18002099003|11063799006|4143699003|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info: SuGNJTU5+V1mTjAe9rW4iX6T2nLWU1eE6P+H1aKxaMKRKK01M2dQlDX/ZdSV4VyJrwDhTeeY2SwL0Yjjqt3WF4k77g5hWZCdoVq8K0SJcx1BqWQlCYZ29yEtQZozIGB1aUvo1zod/dkxSwO7fYSDQ4Wu4QVsl5tu5hCBOwest062OlxEY6aT/9+pt5U5OgwWlQr6AZeXMX4A0iZjEHyy8+prpDa5MCzE0r4JM6n90RrRO3qFeL0OxHo+pTqcXVisPN9TGies2kxFFecSzCGVprb1oX0Y4IoAk1d1v3LcE2HnohbKejsuRVTRcadMr9R44fAsChhqhuwUKgEPiPewv9oSfPixWFHWKFVKaUDNiskO9rfkaDVoHn/14GRVeBz7j1YjsjqRmWmFaWH4htYaz7YpRi+SVhhOPNdGUTnwBDxYpYfjqHtCsJxa/sAWtyTe1WUz24iNsxy44Eoo3bp2Z48XwI8LY1qwOTh9YXqIUWkxFHj3cRmVeeXWFGgKthlij7erVPS232IKPySF7+2//qAag5630Or/Txu7vquAv1/TcyARXd6jlLIw73ZpoLPolqAGUlPU3bJZAk7xYh34+qg0vVgIyZlLLRzi4xJPZtkvoUpxZPTSKRt0NEwNIb2qaU8WG5D+XLyumYg0qGKkIDzk4Ywr8uYFzFEfyuJbfC8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(22082099003)(261026140227099003)(260925021311599003)(260925022911599003)(261022075727099003)(261028144727099003)(261102123227099003)(261022105027099003)(261009223027099003)(261026121527099003)(10067099003)(260925021911599003)(261021121427099003)(18002099003)(11063799006)(4143699003)(56012099006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?akxpalNvU3hsT1dGbmxBWnQ0TGtVdjlRSzFTTmdmTkZ3bkQ4VnI4ZFIyOWdI?=
- =?utf-8?B?R21HY1dZaG1yM2ZYQlpWL0xFazh0TzBDb2ZtT21rLzRCMS9ldmZoQnV1Q2E0?=
- =?utf-8?B?N0tNOW9zWjJqSk9iUkZ3WFhtbER2RGVSQi9SSUpHTlRrTEFxay9rNkJPN0R6?=
- =?utf-8?B?azZoVG5hSE0vMjhVcWN6eElsRWZZQS9zc3FvYXdhMEozODZaY05NQjc1cm15?=
- =?utf-8?B?VlRwbkVnOGpRZkhMSVVrQjRMRFZDVGM5ZitsQlA1SnJOWHlBckZDdjloSmxp?=
- =?utf-8?B?QW1MTUszWS9CZzRHVE5pclRJb1JMVnFCM3VtanY0UWtkalZTUHpZaFpKWFhM?=
- =?utf-8?B?bkV1TzVXOGJxb25teWg4QWd3ZUFIOUtFWmZzaDZ5cU8yY0VHdzVmRWpjRzZ5?=
- =?utf-8?B?T2ZxaGRtYTFkNS81ZHhCaHUrbi8rRlM5MEFvQjRIYmFhSFM2bjF5WXNUazlE?=
- =?utf-8?B?aTc0b2dLaHUrWTN3OHY3N2Y1UVdXV1hnWERjQzBsSUM2R01wbWxqbmxYRjc5?=
- =?utf-8?B?L1dDQTlLOFZpeEhBamhOYUdZMDhUYUZVU3RUT3VUbS9qNi9RUjRLS3Z1WnJU?=
- =?utf-8?B?bFkxQ21uTDdOclM0QTl1MzJNNWVnMHk2bG9HYnZ2TWtrYzJrbXI4VnVwdkE2?=
- =?utf-8?B?ZkkwTzNKajNHZjRWcjZSR3FoSUNEZW9vYnp4MEZNZDdRc1ZPdEdIV3NrcUFH?=
- =?utf-8?B?dk1NSklaSWZSbVl1ZUtPbDNxdnVFUEJxNVk5YlZJSEQvcUZuZ21kWmF4ZUZW?=
- =?utf-8?B?T01oSFA4a2MzVHVtMG1zWVM3YTErNk1aMDhuZWFPNGVtUzFDclAvYkxBd3dP?=
- =?utf-8?B?THovcFFpM3pMc1FtY0Nqd3ArVTRsVEtYQ01Pa052dlhtOFJtb0wzaXFSUUdN?=
- =?utf-8?B?Vys0bXAyR3hLZjhTRWx4bFB6aW9XNVlCOGtwWEJLaEt6d0NiQ0NQUWc5VEN0?=
- =?utf-8?B?d0R1SDlrWDl4eVpTYVpMZXNOa0VBMDNpdWZCUXp3WDRzdUJYMVcyeVR1c2p2?=
- =?utf-8?B?aEQyRmc3eE4yMEdjMjVweFUvTFdBRnBNUTFlcnVwWG1PSE1TQ3IwdjFNWG1Z?=
- =?utf-8?B?ZCs5d1F3dVpSQldiMGlLVjV4N2hUNWZFbE9TN2t0V2JkZndqNSs0TGRkbjY2?=
- =?utf-8?B?WmxybzRhWmcyS0xlUkI3VjQ2cVR2ekJFSXZ3K3JRNVp3YjF2V1Z2MDFhQkxR?=
- =?utf-8?B?MHA2T3F5aUJ0T090cFk5LzdNd0t1dFlyL1AvdmQrdS9DNmhMWHI3UGVlYlhB?=
- =?utf-8?B?TVlicmI5elZPanZ0cE9QS0JoUkJiYXlmR1NyOGJpY0ZicmlVcTFMMDZEZ24v?=
- =?utf-8?B?SE5jUTdhY24xVUFqcTFPYVZtZHE4ZlduSTlYbCsyaEZWL0RuR01sZkJpSXMr?=
- =?utf-8?B?MVZPaVlvdm9hUGMzYXpCWkxNWDlKbGthMTBZcDM2YlgxcjFvS3RnNHNmenlI?=
- =?utf-8?B?WHR3bG1xMnAyYWYwSVVvYUZxdWZndzc1K0huWDVVaTVzcEk1K3ljMnhBS1Vh?=
- =?utf-8?B?bkJzbVp3VXNxU0psbERLUXRuL3JrRzljdFB5cEdYMnFMSTFya2hFdlM0cG9D?=
- =?utf-8?B?WllXWEVzb2YwazQwSlJsa2xwMTdOV0VxWXUzT3prMGZySEppOVMyQXBrUzRU?=
- =?utf-8?B?dDRMU1R2ZHEwN2ZEUmdYYnFLVm1VbjBhSG9XelZQSDVNQkZlQUd6bC9YVkls?=
- =?utf-8?B?cEpHV1EzSHMra3RLTG90a0gxNTBYc3BxYUg1YldLdEZGZ2t3WkdDdTFXM2pK?=
- =?utf-8?B?Y2crYWlKZkFjOFIwZEkzTjNHdzZIbENidnBEcmRiUmlYSTZKYThNZHdkc05H?=
- =?utf-8?B?ZlpWc0dMUllGTS8wRTlqVzhPb2RmUlNXenhocmdkdzdCVmh2Vmx5eEdvMDVk?=
- =?utf-8?B?bTZVd0lGblBISUh4QnRUTTRuY2Vxa294UExQVTc5OTAzWktnOWFWaFRZUnJ2?=
- =?utf-8?B?TTlRNnF0dkczNUtCSDQ2eUowUXlib1M2UUJNVFBraktteTRzMGk4RnY4TDhO?=
- =?utf-8?B?VnhOb09yV2s0Umk0SDZLQ2dXYitqWklSMHJGb3EreVhzWWROWEVZVVYxRE9R?=
- =?utf-8?B?WGF5N2VoYXpOZzJhWU00Z1QvZEZUTktuMG5ydGJwYlFKMGF4bXdqYWx2UVJ0?=
- =?utf-8?B?UVFmVDRLQVdhWGcrUHZLMzlBSzZVT1M4VFN2QTZXNnZ4czl2eWlpU2xjNkN6?=
- =?utf-8?B?MENSWS92QzVFZUxwcWYyRVptdStrVW85MzQ1ODdJT21EalZKUjRBNjdzZ3RC?=
- =?utf-8?B?UkJFcHhOdTlVMmh6NHZ6L1BqWDJqVEtQQVNYczJaUWRYTUF0NEVHQlNxMmIr?=
- =?utf-8?Q?0T+apeFIOCZryUs7hv?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4c13f2d5-db7d-4743-b4f2-08df57c6c32e
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 20:38:50.4201
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +qwNaQHIsxqI7WNbKc5nZjWtOAAmqv+t/hCCMBpfMtCMmZ7Q7Xxb0fYXAqMnpLFs
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR12MB6027
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_123900_546610_1357B9CB 
-X-CRM114-Status: GOOD (  25.53  )
-X-Spam-Score: -2.9 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-ux500-hash-fixes-v1-1-1a63b837b51d@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3JPQqAMAwG0KuEbzbQVurQq4iDP6nNotKgCOLdB
+ d/6HphUFUOiB1UuNd03JPINYS7jtgrrgkQILnQ+eM/nHZ3jMlrhrLcYy9JGN0XJccpoCEeVP5C
+ oH973A0U4o19iAAAA
+X-Change-ID: 20261211-ux500-hash-fixes-ed350b5ef5bf
+To: Linus Walleij <linusw@kernel.org>, soc@lists.linux.dev
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -159,173 +70,52 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Reinette,
+The hash accelerator at 0xa03c2000 is HASH1. The ST-Ericsson clock
+lookup assigns PRCC6 gate 4 to this instance. Gate 2 supplies HASH0.
 
-On 12/1/26 23:11, Reinette Chatre wrote:
-> Hi Babu,
-> 
-> On 11/11/26 2:44 PM, Babu Moger wrote:
-> ...>
->> diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
->> index 1a1877222624..2f0f6f01766f 100644
->> --- a/Documentation/filesystems/resctrl.rst
->> +++ b/Documentation/filesystems/resctrl.rst
->> @@ -716,6 +716,36 @@ All groups contain the following files:
->>   "cpus_list":
->>   	Just like "cpus", only using ranges of CPUs instead of bitmasks.
->>   
->> +"kmode_cpus":
->> +	Accessible only within the resource group backing the active global
->> +	per-CPU kernel mode (see "info/kernel_mode").
-> 
-> I think it will help searching documentation to use "global_enable_per_cpu"
-> instead of "global per-CPU".
-> 
+With the HASH0 clock selected, DB8500 can return incorrect SHA-1 and
+SHA-256 digests, including HMAC, after unused clocks are disabled.
+Point the node at gate 4.
 
-Sure. Will do.
+Cc: stable@vger.kernel.org
+Fixes: 024cfe880b4e ("ARM: ux500: Provide a clock lookup for the Hash driver")
+Signed-off-by: Linus Walleij <linusw@kernel.org>
+---
+SoC folks: please apply this patch directly for DTS fixes.
 
->> +
->> +	Bitmask of the logical CPUs used by resource group backing the kernel
-> 
-> Similar to earlier feedback, this can be something like:
-> 	"Bitmask of the logical CPUs on which the global_enable_per_cpu kernel mode
-> 	 is enabled."
+The patch was aided by an LLM.
+---
+ arch/arm/boot/dts/st/ste-dbx5x0.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Sure.
+diff --git a/arch/arm/boot/dts/st/ste-dbx5x0.dtsi b/arch/arm/boot/dts/st/ste-dbx5x0.dtsi
+index 912d2505318e..bdbfbf5a5ffd 100644
+--- a/arch/arm/boot/dts/st/ste-dbx5x0.dtsi
++++ b/arch/arm/boot/dts/st/ste-dbx5x0.dtsi
+@@ -1230,7 +1230,7 @@ cryp@a03cb000 {
+ 		hash@a03c2000 {
+ 			compatible = "stericsson,ux500-hash";
+ 			reg = <0xa03c2000 0x1000>;
+-			clocks = <&prcc_pclk 6 2>;
++			clocks = <&prcc_pclk 6 4>;
+ 			power-domains = <&pm_domains DOMAIN_VAPE>;
+ 		};
+ 	};
 
-> 
->> +	mode. When kernel mode is activated through info/kernel_mode, every
->> +	currently online CPU is included. CPUs that come online later are
->> +	automatically added to the group.
->> +
->> +	Writing a mask replaces the CPU mask. The mode is enabled on CPUs
->> +	added to the mask and disabled on CPUs removed from it. An empty mask
->> +	disables the mode on all currently online CPUs. CPUs that come online
->> +	later are still automatically added to the group. The mask must
->> +	contain only online CPUs; masks naming offline CPUs are rejected.
->> +	Errors are reported in "info/last_cmd_status".
->> +	Example::
->> +
->> +	  # mkdir ctrl1
->> +	  # echo "global_enable_per_cpu:ctrl=assign;mon=assign;group=ctrl1//" \
->> +	        > info/kernel_mode
->> +	  # echo 0-3 > ctrl1/kmode_cpus_list
->> +	  # cat ctrl1/kmode_cpus
->> +	  f
->> +	  # cat ctrl1/kmode_cpus_list
->> +	  0-3
->> +
->> +"kmode_cpus_list":
->> +	Just like "kmode_cpus", only using ranges of CPUs instead of bitmasks.
->> +	Writable with the same semantics and restrictions as "kmode_cpus".
->> +
->>   
->>   When control is enabled all CTRL_MON groups will also contain:
->>   
->> diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
->> index 86bd6a66812b..0d67e7086e25 100644
->> --- a/fs/resctrl/rdtgroup.c
->> +++ b/fs/resctrl/rdtgroup.c
->> @@ -427,6 +427,114 @@ static void resctrl_configure_kmode_global(const struct cpumask *mask,
->>   					    enable);
->>   }
->>   
-> 
-> ...
-> 
->> +
->> +/**
->> + * rdtgroup_kmode_cpus_write() - Write kmode_cpus or kmode_cpus_list
->> + * @of: kernfs open file
->> + * @buf: CPU bitmask or list from userspace
->> + * @nbytes: length of @buf
->> + * @off: unused
->> + *
->> + * Update the CPU mask of the group that backs the kernel mode.
-> 
-> "Update the CPU mask of the group" implies rdtgroup::cpu_mask, which is not
-> correct.
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261211-ux500-hash-fixes-ed350b5ef5bf
 
-Yea. Agree.  Will fix it.
+Best regards,
+--  
+Linus Walleij <linusw@kernel.org>
 
-
-> 
->> + *
->> + * Return: @nbytes on success, negative errno on error.
->> + */
->> +static ssize_t rdtgroup_kmode_cpus_write(struct kernfs_open_file *of,
->> +					 char *buf, size_t nbytes, loff_t off)
->> +{
->> +	cpumask_var_t tmpmask = CPUMASK_VAR_NULL, newmask = CPUMASK_VAR_NULL;
->> +	struct rdtgroup *rdtgrp;
->> +	int ret;
->> +
->> +	rdtgrp = rdtgroup_kn_lock_live(of->kn);
->> +	if (!rdtgrp) {
->> +		ret = -ENOENT;
->> +		goto out_unlock;
->> +	}
->> +
->> +	if (!buf) {
->> +		rdt_last_cmd_printf("%s: Invalid input\n",
->> +				    is_cpu_list(of) ? "kmode_cpus_list" :
->> +						      "kmode_cpus");
->> +		ret = -EINVAL;
->> +		goto out_unlock;
->> +	}
->> +
->> +	if (!zalloc_cpumask_var(&tmpmask, GFP_KERNEL) ||
->> +	    !zalloc_cpumask_var(&newmask, GFP_KERNEL)) {
->> +		rdt_last_cmd_printf("%s: Kernel allocation failure\n",
->> +				    is_cpu_list(of) ? "kmode_cpus_list" :
->> +						      "kmode_cpus");
->> +		ret = -ENOMEM;
->> +		goto out_free;
->> +	}
->> +
->> +	if (resctrl_kmode.active != RESCTRL_GLOBAL_ENABLE_PER_CPU) {
->> +		rdt_last_cmd_puts("No active global per-cpu kernel mode\n");
->> +		ret = -EINVAL;
->> +		goto out_free;
->> +	}
->> +
->> +	if (resctrl_kmode.rdtgrp != rdtgrp) {
->> +		rdt_last_cmd_puts("Group is not backing the global per-cpu kernel mode\n");
->> +		ret = -EINVAL;
->> +		goto out_free;
->> +	}
-> 
-> Another potential user of a new rdtgroup_backs_kmode_global() helper?
-> 
-
-Yes.
-
->> +
->> +	if (is_cpu_list(of))
->> +		ret = cpulist_parse(buf, newmask);
->> +	else
->> +		ret = cpumask_parse(buf, newmask);
->> +
->> +	if (ret) {
->> +		rdt_last_cmd_puts("Bad CPU list/mask\n");
->> +		goto out_free;
->> +	}
->> +
->> +	/* kernel-mode association is only programmed on online CPUs. */
-> 
-> Please pick one: "kernel-mode" vs "kernel mode" and stick with it throughout
-> the series.
-
-It is is kernel mode.  Will fix it.
-
-Thanks
-Babu
 
