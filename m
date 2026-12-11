@@ -2,130 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F09606A338
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 17:06:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 352DA606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 17:08:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yXsCjeD6;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=pAXJk3l5;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DQTxJmFI;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=A1ozxTts;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=BXpDBi0/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LUzIiEP3;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CjOGzyHT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dzzdsgspS0VR/Gfvgm0FL0r76r1OLeKrh7z/qbSPr6Y=; b=yXsCjeD6E4MOUGCdUS4+jkUfrg
-	uNvjpDz29EAyLXjSt1VLGeViDRuclyKD3pFehf5S9r2zV0y5SOsz9TuZoRHtt08Rtb4PD5hnYQSCf
-	YKxp383y9ulZ57oGnHcQIzBGs3ggvux11smWsBgfN3S9tE1QusOHIT4wQjcmzyEEH6RhhyiyE0oss
-	JRFIRIfUgyYY/ir5F3WIjushu757bQYsm+i0Kf/uZ26i4VQ6O0eV6jAK+RHkuX6VPZCYPIy1cQYpH
-	J+obNTibcdBv7RwSZhkuOAVAXlB5tAvWgSiLH49omuyfYepJnrxjl3rlmu5xkpmfiOXDabwO+KBvA
-	O8MTVxrA==;
+	bh=RlZDWnDN30PnvyGHZVM9jFt+OjryI2TAOsPETrCEnig=; b=LUzIiEP3fpKT5lScRhms+9CdEY
+	g8v6mV+AbRm869L2gZozEy+Gd9vorN5FPvsVS6tbFBMm0LA5D+bn0F5esBc+q/x171a+ZwoN6NlpI
+	uI/8+rriF3bi4LhmZrSnc+F1F0/D1cqgt8eCnmTHzab3064jlVFVI0fZeWQQfYkPxkVZLyS/pduPQ
+	B91zagJD7J70vOq9YYGX9iY1X3OHPL3/KxCP26fTg/GwPMQz64F67xehwnBk1tlm0ZkHo+2GtALMk
+	eoARl7NzRIxzyzlqJM0Q4k4ftYENdEAjMSMYj7tIVzrHgx7fPSfdv1l0nNsM3cdb3Ln7vzxXvVjws
+	sYaa+S9A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc44q-00000001OwB-2lSz;
-	Fri, 11 Dec 2026 17:06:36 +0000
-Received: from smtp-out2.suse.de ([195.135.223.131])
+	id 1xc46Y-00000001PDr-0XAm;
+	Fri, 11 Dec 2026 17:08:22 +0000
+Received: from mail-wr1-x432.google.com ([2a00:1450:4864:20::432])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc44o-00000001Oup-2JoP
+	id 1xc46V-00000001PCv-10ip
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 17:06:36 +0000
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 20BB71F836;
-	Fri, 11 Dec 2026 17:06:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797008790; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dzzdsgspS0VR/Gfvgm0FL0r76r1OLeKrh7z/qbSPr6Y=;
-	b=pAXJk3l5sv6LOvBzTgfzeszty8IYjKTmbG67xemBfIJUP2g5x1XMLrFf9WTG2fj+eCnLRD
-	dXIiEsAPWjNMMLhDjMK0/YhoHLzgCZeRkEE48rOkzzT1JnBXUQcM3gnzwTK5z7hKLeau4O
-	D54aSyZqH87s7rzCFs/SJKDTo83iArU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797008790;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dzzdsgspS0VR/Gfvgm0FL0r76r1OLeKrh7z/qbSPr6Y=;
-	b=DQTxJmFIua+lEx2oduOJSIcXD8boxyPaKpStQhBWRV58Trqb2AoTUlx3OwJn/MaNevnjIY
-	dbogdaL6eDZbPDBQ==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797008789; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dzzdsgspS0VR/Gfvgm0FL0r76r1OLeKrh7z/qbSPr6Y=;
-	b=A1ozxTtsACa4DAaipxNffNkMgQ0QHgEAh0FRI1LEcfH0isUhpkvYb/06TLOTipNam8dGbx
-	219AeviPig35/5ax8idrFBLX1CyZ144eCUu84+CRDHHLX/UMIiaSN1wIAQifutH2Em0JpH
-	HUVvLSmIVjfRb95xP+u3r6BmFAZKvpo=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797008789;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dzzdsgspS0VR/Gfvgm0FL0r76r1OLeKrh7z/qbSPr6Y=;
-	b=BXpDBi0/QOnCz+eXj78+JG5wwdwOwjRRWRngzy2Ne2XXI/RnOxqbh6m/yu+ZUVYdThrJhF
-	VQ6IRH9cWMGGOaAg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A5A3413316;
-	Fri, 11 Dec 2026 17:06:28 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id GzE3H5QtHGuCXwAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Fri, 11 Dec 2026 17:06:28 +0000
-Date: Fri, 11 Dec 2026 18:06:28 +0100
-Message-ID: <87bj6rycff.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ALSA: atmel: ac97c: request IRQ after chip state initialization
-In-Reply-To: <20261211085442.462684-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261211085442.462684-1-yuanfuxie@stu.pku.edu.cn>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	Fri, 11 Dec 2026 17:08:20 +0000
+Received: by mail-wr1-x432.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso904370f8f.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 09:08:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797008897; x=1797613697; darn=lists.infradead.org;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RlZDWnDN30PnvyGHZVM9jFt+OjryI2TAOsPETrCEnig=;
+        b=CjOGzyHTaIm43T8XTJaaZNFfM7Mln52FRTKCwANHlmZvt6MTwMAV7TceKvopnJZXE7
+         8Mgzn2ExNAjsSQK3uynYh4dTpR/kKS6UajWCK1npiTdLq6i7ZwDSSJJP1f8j7r6h/IMb
+         CuTpvx9FtJSgcX688hXozCJA/nUhAuR9ywo4olfO6eQrjBgqq6KJlO0CcLkFQNtaSdPu
+         ajyYx3N2E78EWTck/WJmt1FCR+SgxDvZiw4YJd1Oiy0d2nOF/cchSfxrbA4uOPwQkign
+         39j2u+3u3353Wc922BunHPFYQQhaXXYSxRsUsd5aJu03s1cK/G/flH7WLPGtGtNmGL/y
+         YeEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797008897; x=1797613697;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RlZDWnDN30PnvyGHZVM9jFt+OjryI2TAOsPETrCEnig=;
+        b=KxStK5936R8GE9LQAvONttvr59yl0aOCSsTG0Eh4D4t8QG49/GVuLm91WaGQ4HgqLs
+         FB2cdJMMSvt2aKnDOsOmmo/CkV4n1ePtFT/DhZx9sB2TX98tUb0WEJ0i7BlJy+CGxKVB
+         G4Ck/xWcEDrqtLi0ZtrQV23DtbCsGfrYQnD3eBdGIZ4zkiTy99Dm7gJxIwbWipxiiRWp
+         aJuRkgS1P+5Y46JJZ6ACCbXxn38lm37gAYl7ywfyEaDHlePaqAP+DBdsHBqRjSg8In4b
+         57vZ14YV9tbt8zGKi6nv/KM/Weud4cP+QAENyQ0JcvQ+FbgTyR2sSGw7fypvSKg/Nqd4
+         rz4w==
+X-Forwarded-Encrypted: i=1; AL+hErEZNM9DGNrTkT6OlZzkQ0QKODzOnkSA8kCWB3tWnY8ZQhd/UizMZukfuXoFxFOumSrcQ33HwX6wJZhuQQC6fwhp@lists.infradead.org
+X-Gm-Message-State: AB4q+uGr9aDr8P2r+UzIYgfHT0ijGxkVaz/YY2vNFR9tF8Gc1FHz81h4
+	ZToTfT1v7NtY8/XshFC0Eypmgy8dW7DKLUdId/KaVjipoJD4t1qtgqi4
+X-Gm-Gg: AZFdTZf2fLEFwqwKO/SUeP2WYcLjX6Kun/MmxdWqTQi5KQk6VLHOR7qflMVihuTMTI1
+	yXoNuAGGcxddsqshWwVkKu9BC0tWeonEkcVroBdYEbjQxqbkdH3NyQKLwEp6nzZ3oWzLFpbE9kq
+	SNAjQu8Tc74SE/e7+Y5nVZGuCtJXUJzPHYa/THZw0IUlJeW+1YhAVrs3HGRcexB62RDAkSVuCv7
+	4G2qXTBedXeoycZTJU/eVYnEwrfidj/cCsK3UeOdYiPLi2hdpHmFZQ/Nyi1tLn4GdCE2O5UtrpZ
+	vQcufC58u2sxql0zbKLRFkHTma3enmv2JLfNDosGDZMIOWqGuiAcqYEEjcQi4sLS6EO+7N16WGT
+	26gBk/pbt/ZymWAt6GMbHZo6krW5ufW9hLNNBMBmtpBIzdn36pw5TssXluWcrVQZwA0mHRRrFy0
+	dlmHJjT3ocUVk+S5RcoNtZMC7nf2dv6aKElVTSMjqTPQKNQsFXLXgihdsOGbjHgmiMulok8HZ18
+	5GOjk23h2YgOLV6mpB2VMyYlLs40GMovuFs9GwDtWYNq7WorE7d41mWiRQEzk6OIto/2TSdR2gs
+	FyNVjUt3ONcoo/Ytelv99Lyg8PiuZZgagFza5bOjCEoV2xdaBHden9i/m+sfE9W3WqWL6256mfe
+	oAita17INXK5IK3ON2athdd1p2P5qoDo8u6UjobBUgj8xoHyecMoDw9MjRjtWOxWEVCnvsd5N1V
+	afW9R3JgMmXyizhHNyDEcjaNKKoHQF3xusfSXno9jOTKiTIvcZLWd6jCDPWaEu6RUbEWvdMEYiP
+	tvH+xRxwq/9iZ7zsopvDORgU5Vst/7SvcDZ05Agi5mrrWgqjjShuK497f9bV42ZwFtJUzdLzE9K
+	Yg==
+X-Received: by 2002:a05:6000:2483:b0:4a6:4ac6:d950 with SMTP id ffacd0b85a97d-4e33f40c2b7mr5680096f8f.39.1797008897066;
+        Fri, 11 Dec 2026 09:08:17 -0800 (PST)
+Received: from jernej-laptop.localnet (213-161-4-90.dynamic.telemach.net. [213.161.4.90])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34243cae4sm8021533f8f.36.2026.12.11.09.08.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 09:08:16 -0800 (PST)
+From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
+To: Chen-Yu Tsai <wens@kernel.org>, Yang Siyuan <hsyysy@163.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Simona Vetter <simona@ffwll.ch>, Samuel Holland <samuel@sholland.org>,
+ dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RESEND v2 1/2] drm/sun4i: mixer: report coverage blending for
+ alpha-capable planes
+Date: Fri, 11 Dec 2026 18:08:15 +0100
+Message-ID: <9CfTnV8tQoyAUuo1t3o_cg@gmail.com>
+In-Reply-To: <20261210132216.1032735-2-hsyysy@163.com>
+References: <20261210132216.1032735-1-hsyysy@163.com>
+ <20261210132216.1032735-2-hsyysy@163.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Score: -12.30
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[9];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,pku.edu.cn:email]
-X-Spam-Level: 
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_090634_741789_5BD2F6B9 
-X-CRM114-Status: GOOD (  14.31  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261211_090819_316651_94A2C563 
+X-CRM114-Status: GOOD (  15.97  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -136,35 +110,93 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 11 Dec 2026 09:54:41 +0100,
-Yuanfu Xie wrote:
-> 
-> atmel_ac97c_probe() calls devm_request_irq() before chip->pdev,
-> chip->card and chip->regs are assigned. devm_request_irq() enables the
-> interrupt line immediately, and atmel_ac97c_interrupt() starts with
-> ac97c_readl(chip, SR), so an interrupt delivered in that window
-> dereferences a NULL chip->regs and oopses in hardirq context.
-> 
-> The peripheral clock is enabled before the request, interrupts are not
-> masked before it, and the controller reset is only issued after it, so a
-> pending interrupt left by the firmware or by a previous user of the
-> controller reaches the handler right away.
-> 
-> Initialize the fields used by the interrupt handler and reset the
-> controller before publishing the handler.
-> 
-> Fixes: df163587eab1 ("ALSA: snd-atmel-ac97c: enable interrupts to catch events for error reporting")
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Dne =C4=8Detrtek, 10. december 2026 ob 14:22:15 Srednjeevropski standardni =
+=C4=8Das je Yang Siyuan napisal(a):
+> Linux 7.3 added validate_blend_mode_for_alpha_formats(), which warns once
+> per plane that exposes a pixel format with an alpha channel but has no
+> blend mode property:
+>=20
+>   sun4i-drm display-engine: [drm] [PLANE:35:plane-0] pixel format with
+>   alpha exposed but blend mode not setup. Please fix.
+>=20
+> The mixer blends a layer using its own alpha channel: ALPHA_MODE is set
+> to PIXEL when plane alpha is opaque and to COMBINED otherwise, while
+> BLEND_PREMULTIPLY keeps its reset value.  That is straight alpha, i.e. the
+> DRM "coverage" blending equation.
+>=20
+> Advertise exactly DRM_MODE_BLEND_COVERAGE on every mixer layer that can
+> expose an alpha format (UI always, VI on DE3 and later).  This matches the
+> existing register programming, keeps userspace behaviour unchanged and
+> satisfies the validation.  Premultiplied blending would require driving
+> BLEND_PREMULTIPLY and is left as a follow-up.
+>=20
+> The DE1 backend planes are handled by the next patch.
+>=20
+> Signed-off-by: Yang Siyuan <hsyysy@163.com>
 
-Applied to for-next branch.  Thanks.
+Acked-by: Jernej Skrabec <jernej.skrabec@gmail.com>
+
+Best regards,
+Jernej
+
+> ---
+>  drivers/gpu/drm/sun4i/sun8i_ui_layer.c | 7 +++++++
+>  drivers/gpu/drm/sun4i/sun8i_vi_layer.c | 9 +++++++++
+>  2 files changed, 16 insertions(+)
+>=20
+> diff --git a/drivers/gpu/drm/sun4i/sun8i_ui_layer.c b/drivers/gpu/drm/sun=
+4i/sun8i_ui_layer.c
+> index 00756ab..57bc603 100644
+> --- a/drivers/gpu/drm/sun4i/sun8i_ui_layer.c
+> +++ b/drivers/gpu/drm/sun4i/sun8i_ui_layer.c
+> @@ -283,6 +283,13 @@ struct sun8i_layer *sun8i_ui_layer_init_one(struct d=
+rm_device *drm,
+>  		return ERR_PTR(ret);
+>  	}
+> =20
+> +	ret =3D drm_plane_create_blend_mode_property(&layer->plane,
+> +						   BIT(DRM_MODE_BLEND_COVERAGE));
+> +	if (ret) {
+> +		dev_err(drm->dev, "Couldn't add blend mode property\n");
+> +		return ERR_PTR(ret);
+> +	}
+> +
+>  	ret =3D drm_plane_create_zpos_property(&layer->plane, index,
+>  					     0, plane_cnt - 1);
+>  	if (ret) {
+> diff --git a/drivers/gpu/drm/sun4i/sun8i_vi_layer.c b/drivers/gpu/drm/sun=
+4i/sun8i_vi_layer.c
+> index 09f668c..ab95c55 100644
+> --- a/drivers/gpu/drm/sun4i/sun8i_vi_layer.c
+> +++ b/drivers/gpu/drm/sun4i/sun8i_vi_layer.c
+> @@ -436,6 +436,15 @@ struct sun8i_layer *sun8i_vi_layer_init_one(struct d=
+rm_device *drm,
+>  		}
+>  	}
+> =20
+> +	if (layer->cfg->de_type >=3D SUN8I_MIXER_DE3) {
+> +		ret =3D drm_plane_create_blend_mode_property(&layer->plane,
+> +							   BIT(DRM_MODE_BLEND_COVERAGE));
+> +		if (ret) {
+> +			dev_err(drm->dev, "Couldn't add blend mode property\n");
+> +			return ERR_PTR(ret);
+> +		}
+> +	}
+> +
+>  	ret =3D drm_plane_create_zpos_property(&layer->plane, index,
+>  					     0, plane_cnt - 1);
+>  	if (ret) {
+>=20
 
 
-Takashi
+
+
 
