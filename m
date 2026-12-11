@@ -2,128 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36230606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 13:35:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35274606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 13:38:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fok9yp5O;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=f5GY+fFZ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=b3CJs0uj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zUxKbY5B;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oy/FZEiI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=riu0fmLTECuwUeoLOvITJTb3mfmkKWys0Qun7GYBAb8=; b=fok9yp5O0Gtzij
-	ZXLYoCCyBvOXfEZXrQYo1RjTTqdpzlPfIFcZrphkfKe9FICZ50f2smeUOXytoX27DGTnoU6kgJwF1
-	95IsunoLS2LKyiVLqQL1afc7h6uB7AXPfQbOm46IGPhe4VqiopFd6WXlo5pGC4aoFOpODK1Ejc99y
-	wkOJvcerqBNLAHjZjQk94tPQ63YpiZwQOygulCe92sJ3/kat4xn3DFIR2F+x6upXRwxwGXyBslbfl
-	ZO1VxFCHfHB152gIf0vSoF+VeppWDsidzyinwUS/dI9FTpSaxFM0jnf9nTDsu0Xc/4iKGO+IEuyu3
-	G9/WJp8vfnzr/mOocYSw==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=WjxI2KCbdgrtz4vKUO6DnYTLw/+uxyKTCuE+CFNL9Bc=; b=zUxKbY5Bm9mjEt5tAaRs93r527
+	Vt/NTDDRzgYnzuzaNAb9yupuvFUq/5G2kYSumTGGrtVxM9Y3+i8/cHTrvwx5FYg9Muq1IiZrehrKU
+	hNibHf8QVuUg4RxidS3/I8ygZqWoiFGgxsFK7nna9e0aMbHvjQfMbZRlBHlvP8jx2StiPCvmm6PK2
+	uIykJkPMuSHLp2UvjFYinku1pbFdKPqKwctdsEHl/RhkU6fm7Pkx0BxsCYLBNc3DLwEGMutveh59o
+	hmRYHF42As/CYpZZSvxELDUNgVe/aFqJt8FX6z2o4g8VFPiiWxhZBXjtMWSH7A0v/qXp9sAxoVAoe
+	a5oiNkZg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc0m7-00000000ohJ-37kI;
-	Fri, 11 Dec 2026 13:35:03 +0000
-Received: from fout-b8-smtp.messagingengine.com ([202.12.124.151])
+	id 1xc0pA-00000000ows-0WIB;
+	Fri, 11 Dec 2026 13:38:12 +0000
+Received: from mail-pg1-x52e.google.com ([2607:f8b0:4864:20::52e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc0m5-00000000ogn-0qqi
+	id 1xc0p6-00000000ow5-4B5k
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 13:35:02 +0000
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.stl.internal (Postfix) with ESMTP id DC1B31D001BE
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 08:34:59 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 08:35:00 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796996094;
-	 x=1797082494; bh=riu0fmLTECuwUeoLOvITJTb3mfmkKWys0Qun7GYBAb8=; b=
-	f5GY+fFZ0xwNY14sxQi5oINkPl49UeIEHqcblPLQdwJMx0X9c8JJxYHFLO1AinMu
-	49HovUIdskJ3rb4qgiQdVnGgZnmCnVCTV07YZoRqFOknFITVWWtpLSI2tAKdmOhK
-	6PHBYrl9zvBcDb24VfXSPHsmgJeAiDfdp2BnBX+65G11KqKwRKd6KrHz1cdKIxEi
-	1jFMTkeXCLGReuUPPV4QSuUTkRWicKyQguvqA6jMBIgIqkdTLzrW44IwUGz3XyLH
-	oJf/xx5sWe5hzrxZXlpZbm8cOCFd20SFE2vzyqVHKxuz+2bQLZNqc0Ma+lrahrlZ
-	3ygnlWuQpNMupj0aqQ0GbQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796996094; x=
-	1797082494; bh=riu0fmLTECuwUeoLOvITJTb3mfmkKWys0Qun7GYBAb8=; b=b
-	3CJs0ujaoZy00sPxFG+XSc43UBn6KHeSmJRM3YtNLwTY0zHnzGnG1ovuisIGyphd
-	V8BeuGqwN3VYccpfGaaoqIVv6vpv1yGo7TsWo9g5+KZB/nU2bCrG6sZsMO/f6L/v
-	JWgxNTjg8LRQV5IOBN5rCvhZ8MvTiIKHxjm7KgPFYBjUHUm+1bv/ufLamQIL0vZN
-	hQxes42zxcOg5ytQY0pc4rwg+oLWuqWH8N3lnXz/jQqc4DpB5gLwpJJlMRmQb0wQ
-	wP96HMhKow6hYzk92EFx3h3NzAdVExOq3M59TstoB4UF4iiYpfrOXyJRdamrt8bO
-	tHBoGl7D94gzetP5AVdJQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796996094; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm3:rsa-sha256:qccr0qFllQTY49cqQVvgLNUnTwCddPUAdfLf6V9xKo/QYSS
-	xz3FRb0CrqHvxGWcsmGjZf7Wpy4XVJRWBcuENRz4FxWyszVm8gvQgYe4anb9w2z4
-	C7GBROCjBQ34O71XNYiG30hYV7NCeYuXtchYranfwk8PTCcaw5zLG1YJKTBaiTTs
-	0qW3Zs++o6dmrJQNRIHDzlQ1fZQXjsV5ICi1QrN6UqslEE0Rbgk0ICYuC/1KWAqQ
-	GXTodGaR2fT455viaJIl7dg8Qf91z2Qzz4oQksJW0MW+BnO+ECA8+QSj/zrcJYzl
-	/35drlifzTLT1BwVTyrOi3wbJ8ui/EOO5vKBNPg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:gZRPQS/H9TzGcup5GYNgvw1fQ7QVpX2gVt43sCIVvGY=:mr8qy5QSAx9BzaFyVWXwZO3LG7P/cyP3nZ5frPlXfaU=;
-X-ME-Sender: <xms:-fsba7sm7EPfQygrwGII8ugMtqb2shv5Y2VUUSBpE0-AAVI1xuvZvA>
-    <xme:-fsba3RTS9A7jP43trPywPiuRi5cOGEKeegoeh8vtJ9s2hqrbkVMlq43-QdmfdWIv
-    ewMbn7Dfbj6FtIUkNP-_HDWyH3wTOI7i0ywUu6FN9fpREsi5xdM-0o0Sg>
-X-ME-Proxy-Cause: dmFkZTEX8xHGNNSrF5fyYLQFCtz9JniHsskRfxiZgM7o8996nATqV3HkiFSOnTi8v0RKyG
-    P+LO3nOELMRt7ztilUjbePzsOrCetV6PNDxizR771sNhcjoIoaHWB07vHn1XpDBrGVAS42
-    DyXp1/FPaV7ByxRj0w8qMaJCbGNSYTve7txNix9UnHEqr8tZnUC7VZXJrkJ2iNStqr8nuj
-    uHE0fDf3sjOCzQefiBvlr/pKJeECqWE+2osD2w6x/t2X0/mD1iEXoln8vtV+mJmPL1TTVA
-    uSJyUwoOolrSc8hFWOlQrJYyVhUnx24B3x8L4rktdMjGP2dCLFCOKVHOhJe2pdH6cm6Nm/
-    f8wjBk4/hhy4nzBejeSdFSKLSnqedHrkBH7ZlmzJUxv1Oplq0/U1Ool+8Ea+3M5sAUr+I0
-    LlAZyDUV9gwCFUSRpXmrGP2uyEJ1/l1MJ29SzjxjXdfLCHppaWJTwZa9RGeVXdGx+KXK1N
-    19fFadusGKzaMLwImebyeLM6/P4lj4fTxd6096ryXx72jeJFI2OtfRRUGAoNJM/D9op9Sq
-    +L4+yzGgLC16kEaOy+teLO7wLFwUkjcUY73zYn8G5WJDTO+9r1j78zKRQJkzOC90UHG3NU
-    3pSk0H8HQ1y8sq7wtTzrT0bBjz57hmBiwN8SQ/KAaPI6BHVvCRcJJuEhn+JQ
-X-ME-Proxy: <xmx:-_sba8mOKx-WbaJDXs7-QhAQrNUSuxa2qWi7yr9ud3P8EQW2B5D_cQ>
-    <xmx:-_sba7agPvXAjGOrG8M5iJvaUxHEzN1pokKOVIsTCa0-TneWTaKVfw>
-    <xmx:-_sba--EUY6bhwZCz-xrSIMYLBq1pqTx-9fMdvQbMyLe6NEuk1Il0w>
-    <xmx:-_sba7HTWOWDFEMpA_Iy4GKIcMip5NdElTQT5s0Fsd2SIt0-w4kXFw>
-    <xmx:_vsbazGM3CZ5qfpahMFL8pVVZJ4hEDt5TT85iHtdtCRiUuMlFWiy7y5M>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 0166D32A00A0; Fri, 11 Dec 2026 08:34:48 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	Fri, 11 Dec 2026 13:38:10 +0000
+Received: by mail-pg1-x52e.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so286505a12.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 05:38:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796996288; x=1797601088; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WjxI2KCbdgrtz4vKUO6DnYTLw/+uxyKTCuE+CFNL9Bc=;
+        b=Oy/FZEiIpHeXV7xMWMjH5OBOBz4zLe9P6lxG/0+4CH5AlCMqt4sKsKzIfZhjv5rb/4
+         pRN5IRHShcBkZ+YYwVmJ24i9Wc/UXkqLpfrNucwQsBk8GJZaZ8MFtvhTN3QwvjbMjL5B
+         NT0yMbVx7l83JRvki91/WbBZ2wmuDHM+Rx2ZQEhJGnOAq2auOuXgjG/cEnQbJ7F3oNz+
+         1ysuqVlC1DzCiAifrRiUuV5nyOhFp9KKnTmuPs8y/nuMTFmRva7ISWKNCeFTGoVxljLa
+         doc1lBcK+zrozAfLUEQYOO6nXX9ZumoVEJF4yl3ql3SFsXpKICMWy35WV6zU8J8JkhKR
+         JUGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796996288; x=1797601088;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WjxI2KCbdgrtz4vKUO6DnYTLw/+uxyKTCuE+CFNL9Bc=;
+        b=Rd+QNY3AJ0mLVNN5u4TMHTqduScx4at/9PRf+67ozrAMFLx6EPmiMXq2riWuHwdna8
+         GqzFyAvTv/mnuuCwcWr/glWQyTZuEHjdmIvavlUFlJEK+yPyDxtE5J96h4etMlinazAl
+         kIhGtmHiz1OMGn8dteIDJD9n83jbywWPqqcV5o5nw/HVL45s9i+QDZ32CRN0RcNEgfeI
+         7+Phub1QGmv9kZb7PoeLMd8KolqdrFgrPDZzAqanQ1ho830Bd8AoNb7PmfybF4ROmgjz
+         PnU3xA1e2xnB3R3db1lhZaOvChMMUxrjlet/cDPUolnO2ulBsfp0kz2WjQpKxtLaHj5R
+         LBtA==
+X-Forwarded-Encrypted: i=1; AL+hErGGaV7yQIoiChu4AcFQ6IHW+p1vu1XRXmTQWUeatBT/GJODoBaAAFhzyXTYs6mJ/xne21lKXZWlTKXWAsDI6lI0@lists.infradead.org
+X-Gm-Message-State: APuU4Z9n09kFF34UqINYTg3/AJpcxMWyO/IZ90wpGSq1aG6+WU/4+z+Q
+	jKkkP0C7BM9cJHDBfs608eMX8TKQkPBwCTV/7Ir/w8H/MYrHGU83QF06
+X-Gm-Gg: AZFdTZeMLbtTXIvkImQl6uBUWHCPso0wpEGzjxMDf7BsWD6RMAcH16DjRscDiB02Llr
+	c4gBLdxPeoJZquq8Q5TZ5a1Wgnf/vSKnlvew51qotl6CJRztwTNj2d8/NlaZxyZzhj2NJtDOs1K
+	xhFjTON6t2SMYJHtJyLKvjSr+EHGsl6hTi3ZeGguzxzceILLZUEVnWwpyA6HdZRgyID/QifscL3
+	xp8gTz4Cm6ZIaz08DAb/pmuDTLWAM1W0yuaEDY+B2R4UPIBXQcns6F3TcQjRlCUqOTAzJP7HWDM
+	D9WMfce+qKem1e+NG0Hh/Uifro2oll7c247gugwAS/iz+w2HMMlN0pQUXQ8MsY998kACL7mCmcl
+	rI++nnCX49NR7LC/0+j1PU/A4HEtcdldH3HADO5eovtodDLz2EG/anJgr870cZzsvenTHpXatk0
+	vLHdjLi5PawNIf7r4cJZB46HAuN3guaCWOoC8GfcJHUc+nliP6CW8ma0fNOLbGD9fmZQNwa0lKC
+	X1Ve58O7ELoI6+fA1dfCZDMkiN6EQFy5NHsjHgM5NJkOG1I+o8rK1Ktm9mTrezn3hm8vB3Xr0EA
+	eyWSY7zcmikC2OodNi2ONwtBCTaKZOmhacqrumCOB0VKVcHaSR4sak+UKMyYdT+oOcWOyNZoSXC
+	qfA5435DQwniuNCiWBQtMULlfA8ST
+X-Received: by 2002:a05:6a21:328c:b0:3e2:7030:9080 with SMTP id adf61e73a8af0-41f31e89eb7mr2742867637.47.1796996287687;
+        Fri, 11 Dec 2026 05:38:07 -0800 (PST)
+Received: from localhost.localdomain ([2405:201:301c:f8cd:2945:4431:52dc:4728])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195cab41esm1684170a12.27.2026.12.11.05.38.01
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 11 Dec 2026 05:38:07 -0800 (PST)
+From: Aryan Sinha <sinha.aryan03@gmail.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	Benson Leung <bleung@chromium.org>
+Cc: Sean Wang <sean.wang@mediatek.com>,
+	Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	devicetree@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	chrome-platform@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Aryan Sinha <sinha.aryan03@gmail.com>
+Subject: [PATCH v2 0/3] arm64: dts: mediatek: Add MT8189 Skywalker based Tarkin Chromebook
+Date: Fri, 11 Dec 2026 19:07:40 +0530
+Message-ID: <20261211133756.18950-1-sinha.aryan03@gmail.com>
+X-Mailer: git-send-email 2.46.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: AHaruv5fOK0o
-Date: Fri, 11 Dec 2026 14:34:28 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>,
- "Linus Walleij" <linusw@kernel.org>, "Bartosz Golaszewski" <brgl@kernel.org>,
- "Chen-Yu Tsai" <wenst@chromium.org>
-Cc: "Catalin Marinas" <catalin.marinas@arm.com>,
- "James Clark" <jjc@jclark.com>, "Will Deacon" <will@kernel.org>,
- "Thorsten Leemhuis" <regressions@leemhuis.info>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- "open list:GPIO SUBSYSTEM" <linux-gpio@vger.kernel.org>,
- stable@vger.kernel.org
-Message-Id: <35af0b6f-1c9e-4907-bc2f-717e44525490@app.fastmail.com>
-In-Reply-To: <20261211-gpio-shared-proxy-kconfig-usb-onboard-v1-1-32a31f744ddf@oss.qualcomm.com>
-References: <20261211-gpio-shared-proxy-kconfig-usb-onboard-v1-1-32a31f744ddf@oss.qualcomm.com>
-Subject: Re: [PATCH] gpio: shared-proxy: make the module built-in if building the
- onboard USB hub
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_053501_299061_CB301912 
-X-CRM114-Status: GOOD (  17.62  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261211_053809_071844_3E1C5046 
+X-CRM114-Status: GOOD (  13.12  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -135,69 +112,47 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026, at 14:17, Bartosz Golaszewski wrote:
-> ---
-> FWIW this could work as the alternative to reverting "arm64: enable
-> HAVE_SHARED_GPIOS for all ARM64 platforms" but that ship seems to have
-> sailed...
+This series adds initial support for Google Tarkin Chromebook, which is
+ an ASUS Chromebook (CM1405,CM1406) based on Google's MT8189 (Kompanio 540) Skywalker platform.
 
-Right, I'm about to send the pull request for that, but I agree
-we should fix it properly for the merge window and go back to
-having it enabled unconditionally.
+This series adds Skywalker platform dtsi and tarkin board dts, and ChromeOS hardware prober for its
+second source trackpad.
 
-> --- a/drivers/gpio/Kconfig
-> +++ b/drivers/gpio/Kconfig
-> @@ -2224,6 +2224,7 @@ config GPIO_SIM
-> 
->  config GPIO_SHARED_PROXY
->  	tristate "Proxy driver for non-exclusive GPIOs"
-> +	default y if USB_ONBOARD_DEV
->  	default m
+Tested on an ASUS Chromebook CM1405
 
-I see that this only changes the default, but still leaves =m
-as a valid option regardless of GPIO_SHARED_PROXY.
+This series is based on next-20261210 and depends on the Genio
+520/720-EVK series v4 [1] and its prerequisites.
 
-What I have not been able to figure out yet is what exactly
-happens with USB_ONBOARD_DEV=m GPIO_SHARED_PROXY=m, does
-that end up working through deferred probe?
+Changes in v2:
+- Rebased on the Genio 520/720-EVK v4 series, which now has the SPI
+  nodes and the watchdog label, so those two patches are dropped
+  (Louis-Alexis)
+- The SPI binding was sent on its own and is now applied (Mark)
+- Picked up Rob's Acked-by on the Tarkin binding
+- Link to v1: https://lore.kernel.org/r/20261128141443.13065-1-sinha.aryan03@gmail.com
 
-If it does, then I think this version would be more reliable:
+Aryan Sinha (3):
+  dt-bindings: arm: mediatek: Add Google Tarkin
+  arm64: dts: mediatek: Add MT8189 Skywalker platform based Tarkin
+  platform/chrome: of_hw_prober: Support trackpad probing on Tarkin
 
-diff --git a/drivers/usb/misc/Kconfig b/drivers/usb/misc/Kconfig
-index 91b62acb537b..ec817a1f7beb 100644
---- a/drivers/usb/misc/Kconfig
-+++ b/drivers/usb/misc/Kconfig
-@@ -335,6 +335,7 @@ config BRCM_USB_PINMAP
- config USB_ONBOARD_DEV
- 	tristate "Onboard USB device support"
- 	depends on OF
-+	select GPIO_SHARED_PROXY if GPIO_SHARED
- 	help
- 	  Say Y here if you want to support discrete onboard USB devices
- 	  that don't require an additional control bus for initialization,
+ .../devicetree/bindings/arm/mediatek.yaml     |   4 +
+ arch/arm64/boot/dts/mediatek/Makefile         |   1 +
+ .../dts/mediatek/mt8189-skywalker-tarkin.dts  |  62 +++
+ .../boot/dts/mediatek/mt8189-skywalker.dtsi   | 453 ++++++++++++++++++
+ .../platform/chrome/chromeos_of_hw_prober.c   |   4 +
+ 5 files changed, 524 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dts
+ create mode 100644 arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi
 
-Or for the same effect but avoiding the select: 
+-- 
+2.46.0
 
-diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
-index 55e4280029d8..894349fd3286 100644
---- a/drivers/gpio/Kconfig
-+++ b/drivers/gpio/Kconfig
-@@ -2172,7 +2172,8 @@ config GPIO_SIM
- 	  driver.
- 
- config GPIO_SHARED_PROXY
--	tristate "Proxy driver for non-exclusive GPIOs"
-+	tristate "Proxy driver for non-exclusive GPIOs" if !USB_ONBOARD_DEV
-+	default y if USB_ONBOARD_DEV=y
- 	default m
- 	depends on GPIO_SHARED || COMPILE_TEST
- 	select AUXILIARY_BUS
-
-     Arnd
 
