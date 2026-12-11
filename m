@@ -2,73 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0CF2606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 11:04:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1F46606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 11:09:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BZvmCR3a;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CQLlX8lt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YkzWLMMB;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TCiKKtN8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=3X0c9QPFhVxyUIDQYgP/p9HAXzxeZgp6qWnVfpQvvmM=; b=BZvmCR3aLThqws
-	XreYvV/97SgYTv+3MQlQBY/fNSfil4F47epP2O9gzslARvoWo63ID6qhfgrzihqlJ+ZDiQZUPyaJq
-	25HoN+5ogOWUqY1rp2ufHxtLhzGpwaQBDvPS1Wwehl0NBaLveUdo+g3i4skhXOK3gQtZKEeHZjiPj
-	fl4Kvb1YHZMacuJZucG6cTs8yaEZz7sv4VK04WUlw21m0Bl/niNUWhTsd6M8FY7DvnS0GzWVo/89n
-	CCxk79KBJJq/U5jSkkPaX0BS2WP+PMGkiIDkTDSRyV/YG+1zffl+qmqZoK989B+Kdy/kuHGblktrA
-	UOAQT+ZywnLMKP7YYl1Q==;
+	List-Owner; bh=o5vijGZPEYbaec1PLaecbr5wEXYav/C2VMrbx+dsiPo=; b=YkzWLMMBKEoHzF
+	jUk3m1rTTxcycm/xOPEcWBKaZw0SlSkcAGPD6iwVTMx4LvPfdLCx9UoypLW6YqX4o/Sq5e6uzrUKg
+	0VelcgHUxwApJHwM+qhd3HZcAvhCh9TO7gL2C1dFJB1F10em8/ERlNyUybCTRteCtLpyNsO/PyEIT
+	XV5k7wGmKnWSoILxp72eiWe6L5E7pRGbIhgsHMbka/TR62ki8gSmc+SedCzkXDpPt44uMsEg1IU5d
+	rMAovNTvJghr6lIOiq3B+kRI7VNkv1M2eqROiuvYp9Vd4UywQznUIvAaSeCxc66ljPKZCodhOspRQ
+	Dnp0O6XiEFy1c/s7D9hg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbyPn-00000000WLW-1xj4;
-	Fri, 11 Dec 2026 11:03:51 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+	id 1xbyV8-00000000WrB-28mZ;
+	Fri, 11 Dec 2026 11:09:22 +0000
+Received: from mail-dy1-x1335.google.com ([2607:f8b0:4864:20::1335])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbyPl-00000000WKh-1R7q
+	id 1xbyV5-00000000WqB-3Vkl
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 11:03:51 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id E5B55C2AC79;
-	Fri, 11 Dec 2026 11:04:01 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 00C4160223;
-	Fri, 11 Dec 2026 11:03:47 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1648111ED1046;
-	Fri, 11 Dec 2026 12:03:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796987021; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=3X0c9QPFhVxyUIDQYgP/p9HAXzxeZgp6qWnVfpQvvmM=;
-	b=CQLlX8ltedC01k275oNllSb8TMofudnBEWLC8BAk3uUSFGqamCs22dw8FQVKpecdsimK6z
-	4i5SShMGbNtlsdvAgjZjdbRA+Vr0+Gt8gmhkcDv9mtRp+yc/uCrrh1Zl3fpZvqtkRAnFMg
-	Cgg87VRKUCPvVZW4yCQ4u9R0twIOIhm+q/dskRZcEUN/LiIRRUSgr74gw+j9Ssa01qbhRY
-	2XFNxsEckwB/L1zanKUA0cFuCUah/SsBCKfDoMOe2vQWywFYL7IwUKa3Zb6wBOnfrNmV73
-	+/u9onj03t23RBXOkaY3jNwYAL/YSF38cPoJajks1DmZOV/Nu5um2auzRq1WWA==
-Message-ID: <03a1d1e8-374b-4ba1-97e8-29c01f9024c7@bootlin.com>
-Date: Fri, 11 Dec 2026 12:03:36 +0100
+	Fri, 11 Dec 2026 11:09:21 +0000
+Received: by mail-dy1-x1335.google.com with SMTP id 5a478bee46e88-3874cf36e63so1121035eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 03:09:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796987358; x=1797592158; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=o5vijGZPEYbaec1PLaecbr5wEXYav/C2VMrbx+dsiPo=;
+        b=TCiKKtN8plVMOGCq9Wuf3Q1RSI6Rdv8XIbN1Q2sTf7swOrPCpZvbXzY4UOkfPK4I2m
+         QaLKql9+37T3iXhRUJn7zh3ByGP5D6tyEjebPGpzXaT9XmniCT0BBWCc/xzcrhVTPm+K
+         uIEDprYF4TVes0NjmLvGns+cRNkYQe59Nh7sn5wpUICwhdvOzcphLj1tM0xUVpVJmjRh
+         7EMWtkQ3W1LPLTS52nckhyhJp4uI8ssXk0TfdxHYkogP/vVDMHte09mpaeh3VmL0H3iA
+         Dv8e5Gse6CybfcNBPiUfIRm6+Rh4K5L3NRmqQ4KtHGr8JS6kY56SZXDfoysO4EPduOTR
+         8CwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796987358; x=1797592158;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=o5vijGZPEYbaec1PLaecbr5wEXYav/C2VMrbx+dsiPo=;
+        b=bGzIDjhUnimIfL1XJGoSUxoYrIFUE6wUzudMl5i98IZDq8H6qg6/m9lHgnnA0YbNVg
+         f13R97je0N1Vv/ARlY896mAUPuFMP8tawgiVdZLvSP+OxSB3DcUkTwG7Wl8bZ1cEbUGi
+         xHDTUC7CGqJ8GDU7rD74uCAFUAN2Z7gr2C2ocjBb4CfWQcittKWzQ1XN2miMBmGxm79a
+         vBDnmT4qPM1DORzylYx06A7D5eVtOGieoWcOiZhO2KQMy6q6e0eNAV0JylZt83HOk6e0
+         LPAJ6tf+8lJdvSE8wC3XpscBNFrg65zbqp0WWIX0K/E1Ex3EGZA/8ds6ePzhsxrmi6fZ
+         37fw==
+X-Forwarded-Encrypted: i=1; AL+hErFX/BzdOhEGWYIJUFcQOJZkM/J3CKnFOjTwGKL6zjK919e069SE7dQJeczx00HMOyFl2J+big1NPmnq1qiYqrd4@lists.infradead.org
+X-Gm-Message-State: AB4q+uEyhhkhd5tglGFSpxfxuI1EymVS7cn+HAe3NOOS3kyEJ/PkvyWr
+	NJQhT560GNkRzlItbFwjPNUEIXLufEfqmAidBJsWUxWwcgFrCiutNjad
+X-Gm-Gg: AZFdTZcZOsIoF3gtp+LhYCHnKavEyF+oFp3WHdErFh7vCc/vQf2md3UK8xgN6o1Cse+
+	5wu84EGKsrEabSgMOvIsZaxz/MAfPRnBicpJeGI00vS3I9qtZ5Hr+jR1zPD3Vl4kfP/EyIPkAos
+	HnaI7OlWtE8FasIXV/CcO+khsJoX8ITLv214jizCNV28MMFLJuCo8D2q6M6mK7xGKhoRVpw2J0u
+	udJimMHJ/gwQuecV6B4AGqsuvyVej9iuYaA76UiOwile3fh/zeWT/MIKHreMihvhTDnSbVGfOJA
+	rXVP0N6xpoMSheLIPMrnV7NhgEveUiqZwo6741rQ6tU/KHaXmuPkmOWZgpqntWyx11BqdxHyYDI
+	qR/AxkqbV0XnQW22KEuo1Sbb+dVSOnqaLczCOHMWmsqZy61g4rQIERqtMLIcoS/Hl6rXaRLmw1v
+	9MiQ+vImsHTeu3pg9471BDceaE0uPCWwISIt4DfduLOrmNLFr7f+ZnHyajUBT8DoZRVuWfzJnLd
+	gtgVzM4AF0+3Lgi6GUBzTmsLhRU1hempzx29P2NCPx1c41ykM0wVwBGwVf/GVDj2FfKbly5gtJW
+	V+f1Mnyup0aX1e2nm2Oj9D4Ivw5+5h5geNn6MqDsMDr/CNAK+9qUBvNN1dXEa188qrENvDtEyQR
+	B93Q0Lp5yRBPQDnGLFzNScDsp55/R+1rPFz+qBY+cXGqAaTV4
+X-Received: by 2002:a05:7300:6ca8:b0:380:f112:3cc9 with SMTP id 5a478bee46e88-389e36aeff1mr1924423eec.38.1796987358272;
+        Fri, 11 Dec 2026 03:09:18 -0800 (PST)
+Received: from localhost.localdomain ([2804:1b2:aa43:7765:2ed2:6e68:e959:a3ff])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e773cf8dsm4784494eec.4.2026.12.11.03.09.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 03:09:17 -0800 (PST)
+From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 5/9] arm64: dts: allwinner: sun60i-a733: Add USB 2.0 host nodes
+Date: Fri, 11 Dec 2026 08:09:02 -0300
+Message-ID: <20261211110903.39412-1-vinicius.eduardo.pedrosa@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <e742e4760755db9c321051f55e5f40b90699c7ef.camel@d-silva.org>
+References: <20261130011623.3475209-1-alastair@d-silva.org> <20261130011623.3475209-6-alastair@d-silva.org> <20261210111542.31781-1-vinicius.eduardo.pedrosa@gmail.com> <e742e4760755db9c321051f55e5f40b90699c7ef.camel@d-silva.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: stmmac: dwmac-tegra: Disable clocks if reset
- deassert fails in resume
-To: shyckless@gmail.com, edumazet@kernel.org, andrew+netdev@lunn.ch,
- p.zabel@pengutronix.de, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
- kuba@kernel.org, jonathanh@nvidia.com, thierry.reding@kernel.org,
- davem@davemloft.net, alexandre.torgue@foss.st.com
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-tegra@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- james.hilliard1@gmail.com, netdev@vger.kernel.org
-References: <20261210-dwmac-tegra-v1-1-59cafddab58b@gmail.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261210-dwmac-tegra-v1-1-59cafddab58b@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_030349_527832_19279382 
-X-CRM114-Status: GOOD (  21.98  )
+X-CRM114-CacheID: sfid-20261211_030919_868526_74BF38EF 
+X-CRM114-Status: GOOD (  10.29  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -80,77 +119,25 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Hi Alastair,
 
-On 12/10/26 15:14, Suyuan Wang via B4 Relay wrote:
-> From: Suyuan Wang <stevewong@hust.edu.cn>
-> 
-> tegra_mgbe_resume() enables the MGBE clocks first and then deasserts
-> the MAC reset. If reset_control_deassert() fails, the function returns
-> without disabling the clocks again:
-> 
-> 	err = reset_control_deassert(mgbe->rst_mac);
-> 	if (err < 0)
-> 		return err;
-> 
-> The later error paths in the same function (the TX lane timeout and a
-> failed stmmac_resume()) already call clk_bulk_disable_unprepare(), so
-> the clocks stay enabled only on this one path.
-> 
-> Disable the clocks on this error path too.
-> 
-> Found with a static analysis tool and checked by hand.
-> 
-> Fixes: d8ca113724e7 ("net: stmmac: tegra: Add MGBE support")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-> ---
-> The same reset-deassert cleanup is part of a larger change in James
-> Hilliard's stmmac series, which is deferred in net-next:
-> https://lore.kernel.org/all/20260927-submit-stmmac-reset-fixes-v1-v5-13-feec6c14dd06@gmail.com/
-> 
-> This patch sends just this cleanup separately for net.
-> 
-> Compile tested on arm64 (W=1). I don't have the hardware.
+On Fri, Dec 11, 2026 at 09:17:38PM +1100, Alastair D'Silva wrote:
+> Thanks, I have rebased v3 onto your v4 PHY series and kept the
+> standalone "allwinner,sun60i-a733-usb-phy" compatible with the three
+> clocks.
 
-Thanks for the patch
-
-This isn't a bug that's been seen, reproduced or reported, this needs
-to go to net-next then.
+Thanks for the rebase, and sorry for the noise. I was testing
+against Enzo's v3, which still used three interrupt cells.
+Good to know v7 passes without warnings.
 
 Thanks,
-
-Maxime
-
-> ---
->  drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-> index f786b6ce4480..102faa960d0c 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-> @@ -79,8 +79,10 @@ static int __maybe_unused tegra_mgbe_resume(struct device *dev)
->  		return err;
->  
->  	err = reset_control_deassert(mgbe->rst_mac);
-> -	if (err < 0)
-> +	if (err < 0) {
-> +		clk_bulk_disable_unprepare(ARRAY_SIZE(mgbe_clks), mgbe->clks);
->  		return err;
-> +	}
->  
->  	/* Enable common interrupt at wrapper level */
->  	writel(MAC_SBD_INTR, mgbe->regs + MGBE_WRAP_COMMON_INTR_ENABLE);
-
+Vinicius
 
