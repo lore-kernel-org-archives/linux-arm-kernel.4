@@ -2,67 +2,133 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1AA6606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 23:01:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16AF9606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 23:07:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wJDZLYcd;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=U/kHFaPX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uWttXeHu;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=oizPqUar;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qrZpVuk6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=zg7VYSmqepNaGU3KjOxdevGI/4hJhVlZDzwxMuH/ZXw=; b=wJDZLYcdE5pmPx
-	l4F16nDdQ+K+nm8u+zMwG/IbsDO2Ymedm/5igZC7nNNhVZKD2n4n/Ot4s8B0jBRBO42Httnj5Hjtd
-	9dqxh0McHAywnlQKlP8VCj/s4o7KhCXOZSPKOYd5CyVC+1Qy4dQycDmPoBD/mzSLWvDYjR33s9BDQ
-	FrT2unGzVARRQr8icTzYRZoS9n2hxUgfBpRk4DfKRGUoa6mQIDo2EibINZjZYt2GSQ11zbEGrDXel
-	UpUFz2fflFYDf/zzpXZMSa6A0PX4B1uPMOJsS/tfNl8M8pVNYmvtQqK362cHbuoeRUEcYUfk7IUdR
-	PuZ0t/W0YJnB/we9yXrw==;
+	List-Owner; bh=MpBhELa3d1Xd01bV6kvhZJ+uOQIHwOjDHIU9tp5yRTQ=; b=uWttXeHuD1BH+F
+	uWMYVPqcmQHjGUTf+qZNTBhr0AaQbff3yKUD+S5mKDlk39F4tCs5xyDEKvOi5l31rBgYlsiKdXyi0
+	g6FG9WwlSBjnTzLNtkqHinaXxvFK6Zm3zZmFLMe1us17yG2zsOteoWfbFnayP+iIvpe8ZSTnQ39yq
+	1gcTKuMaWLbEHVg3/W/Oj5chj4YkdAcd7j8y8MkRnmMp9zBte8I1QiBSECH+7a9/Myr9bSCAGkaiS
+	chRIkY8XUUDY/0KCJQDAqUdDiKH+JFBCWXUVaLGssILFs6W+Rx/oMX6f7AxLFs/DD/Hm+9gzeAWSi
+	ClT7s9OblgMh7rbrxukw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc9ca-0000000294C-2S7J;
-	Fri, 11 Dec 2026 23:01:48 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc9cX-0000000293a-2h7l
+	id 1xc9hv-000000029eU-0jOm;
+	Fri, 11 Dec 2026 23:07:19 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xc9ht-000000029eC-2I09
+	for linux-arm-kernel@bombadil.infradead.org;
+	Fri, 11 Dec 2026 23:07:17 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:Content-Type
+	:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version:
+	Sender:Reply-To:Content-ID:Content-Description;
+	bh=MpBhELa3d1Xd01bV6kvhZJ+uOQIHwOjDHIU9tp5yRTQ=; b=oizPqUarnw9bH4nAnOSFtVeoF2
+	GnDTlQ4vBnMBP6lrqhZCPWRdFQyicIkIAxTA3RRW297AKQeNBAer8Bh/ysJXeXnPfXIkSxNXHkfSu
+	GOGiCRf+BHWzmzMC7xJ2hbUVEim4tWsT2SvvARjzBYe9Hk+dT6Y2xBxTp0YIZMRMVYnBoC4dSUZ1g
+	Sl5HOSvPeCetazDz7ZJ+iCy2Ee1gLFmorC8A2pF3iDS5LSg6VXjxTgxMWBYVV/7cOeUIB5nuzPREy
+	V+GEvpSM0c2j34nO0bqq/nstfT27ty1aoEIeHPQcaUA5DRBQho8qJwyFq0VyOxtxbHwj1rjE3wemE
+	rOLYxpYA==;
+Received: from mail-wr1-x42e.google.com ([2a00:1450:4864:20::42e])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xc9hq-000000038V6-3675
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 23:01:48 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6DD93143D;
-	Fri, 11 Dec 2026 15:01:39 -0800 (PST)
-Received: from [172.29.22.51] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id AD74B3F86F;
-	Fri, 11 Dec 2026 15:01:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797030102; bh=7UKKl9CehCNNcwn3amSFujqq9gsCgTCA3c7Km1oaKaQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=U/kHFaPXYU8NDoqaUfq+WvmtPmcbRTuHhL8110IDDW4+kAfc0b8L3eiJtwDrYQIQV
-	 avMtIe++iISOsiUE/C2KYG0XCXDB1TT+Y1XabsCGhkkMIoDQxWLRIkiPRFsG3Q5AaD
-	 eBCQFkSdPb9g4P+FPJ7hE1tyu7DITGuN9tmseR0E=
-Message-ID: <e7aad5ff-a968-4d79-addb-1c1bfac8dac8@arm.com>
-Date: Fri, 11 Dec 2026 17:01:35 -0600
+	Fri, 11 Dec 2026 23:07:16 +0000
+Received: by mail-wr1-x42e.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so1064759f8f.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 15:07:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797030433; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pMv7Q4pozOUfiUfI2mqSSkCt6UYzi8SRJs8tGgodrT6e2R0FX3yWS6xNtECOHKYZjn
+         XgPDIUmNc49WkFEP1/DkTuWNVBpKGJ/x98b20YIR21DTfUc7vsCLrFPZDycvEfir83YU
+         YV5FXx7QmXfKndbew84MRiPyshMj/sTsKeVilqqCSfJO8Ss2+33zShow0IIGytQwnG11
+         iiYbsahO69Tk1zbqBJFibUEBFxt2iRGLizhTR19qnKH3W4PFtIpRfeQiI2jhnBKEF8aD
+         D9hTxsd6yOvl7gO5p1GrFNr1E8xpmD1hWZeKmuA3PMOxBXf2bFh9JTlCrpEj4/ClMgff
+         1Rgw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=MpBhELa3d1Xd01bV6kvhZJ+uOQIHwOjDHIU9tp5yRTQ=;
+        fh=mxPF67V8ElZqNRyTpNj6O9ZMNGoNVXRqhfaaU7sOniw=;
+        b=aWNdubh49CEbVS6RAs3Gn/tuYZGd9JfRSFljUd/wcsGVU5GAj0NZzwPcA9zJCXlge+
+         UoWiKSjSQHNQAelgHv4ZBaTQvky0ujKzz+x5zlhpPZA7FVPVCMNiegiHREM4zugaUkNx
+         DjJ77+nuIGpdWDAy+z8ez/AZUi7qgYXqNTaS6GI6eMGbBWM4UeQKhhMarzMwwWeESSRB
+         LkvL2A+8207/r2/PRSuQCgHIHpyYyicmb54em/5f6XN0qqWuN2ViTr4sfKPvotj8Th9f
+         1+UYNJLnLUXZeG7sRmmVKe5meJHkzmguM0PME0btrQz6GtO8yYbiWPSd+IW8f2C1gFbj
+         /kEQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797030433; x=1797635233; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MpBhELa3d1Xd01bV6kvhZJ+uOQIHwOjDHIU9tp5yRTQ=;
+        b=qrZpVuk6oS8LCQKDwFHnVe7KWPqJz38VBwnyrAV1FkAMQyRXQ/ET/DGHn5rlkGqJiT
+         C7bt5VFqwFY4b9Enkq/WVNlBDtqtKOLGjNLs8FMge4WiuxryoFmYEgszUbzdRglq8hgF
+         SR1ZECylguWnm6auEk4WUDbg/0Vc+pngU2xoDKuPQ7ei2lz0jZ9a32/+dbsA1k/pBFXL
+         I08tCP2C5v5f/X6e+PphPlq0yb9e138urCTsmE7GOC2JTgviu19E5atkA9F41Maiqcbe
+         pb3ZuIIRl8ZqwTSLOURgCkIUVffYPl5yIIVtAATenKk0ZuShnf6g37D6EALyLLdBaLDh
+         PuYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797030433; x=1797635233;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MpBhELa3d1Xd01bV6kvhZJ+uOQIHwOjDHIU9tp5yRTQ=;
+        b=OrDNmDwzeAO1PbeCx8TJPHzGWIompVy6F57KuccRW0306qdoF26cSPObpujOAPkC6C
+         gdDx8A0Avs2eLaNLPU0yvt0n/yosyJBSzWhzdHgh4STBHfA4b1psnlInEhK7nRxMRH4T
+         /SnkOS/cyWewmWMAWZIlQt+t2bID1VVgn7wpYPseaPvA9deuuj3QcQfgxeGWGKCz4B0U
+         Qf9KYLZmoTGmrKWPxjoi1j5kSPRJOJ7jrffMF39mUyAhlSyJUdCPiSmkpQQ+cP0vZ6oQ
+         7/TS3vmIbLHVW7TFgJDMDEuPlaGIrWfAhMllDoVj88uG7jsVVMvQ+pIfhkobKBEK2mFj
+         4xCg==
+X-Forwarded-Encrypted: i=1; AL+hErF5zjrYv5XeEon0Ovihd4l3K4WQwg9LtUl8VYHHUxfa8kpJ0GM89XgEvILFsKzXtYB/eMp1IF4yYFTHn+H5rMuB@lists.infradead.org
+X-Gm-Message-State: AB4q+uHhqnOFqZ8LklyKtkgZlpO/VYM1/of7bCc8RZlkoEkNOaU6WTvP
+	ewPUAv7dhIi4iev/dTj1dIC/hXmrjM2eXrwI/YlwmJBwxf6y6kbytQpLZmFmFgWpuJ3phakSuH4
+	Bn1JGtBCjyz6xet9MCdjQxmwUlYUCK64=
+X-Gm-Gg: AZFdTZfbQ3klug4V6jWlDOCXt5K4QbjOqcarqYIxu+y+g31XHLRdUIebOxHXEWW1y/F
+	XDClmvIXz/9Ep/taQBqZEcj8dkW5eanJObm2Y3qi8t+JDY8G1ZSLoJkJVR7XNZgICefE9wMucqO
+	N9kqbb28OoCBi722S9WFv7HS5q7yTO6UMgTF+JeKmBi4CWFp9QjrWXCivehN9Bv/SW33b0LvZXa
+	qlGiXpSDeNztF5x9SBHjYRu0PRSPdGfbS+dOFiY+7WA/fbCvJCWqZJ3ha6APc9PcjDAmc1D7ZrU
+	FuueGTWRz06kd6S3iZC8rgvg2v204PAQ3smPHFziO4UY/zXcTfTAQa+jZnnKrU7YjXLrf+VTBZN
+	6nkyPOMADitr54LuLcmj81FA7o/X8iLftlyamDR/T2oUKuKydu8+UdqHNjm9N3JpSDHqdgm+VXI
+	ZP8Yv6I99tqC4Hc/j5JkuC1vXSLRVCPG+fCg3RqBHr
+X-Received: by 2002:a05:6000:490e:b0:4ce:31be:15d with SMTP id
+ ffacd0b85a97d-4e33ddecd6fmr8539038f8f.11.1797030432413; Fri, 11 Dec 2026
+ 15:07:12 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] arm64: module: Emit BTI veneers for cross-section
- calls
-To: Ard Biesheuvel <ardb+git@google.com>, linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org, will@kernel.org, catalin.marinas@arm.com,
- mark.rutland@arm.com, Ard Biesheuvel <ardb@kernel.org>,
- Mark Brown <broonie@kernel.org>, Josh Poimboeuf <jpoimboe@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>
-References: <20261005110511.157016-4-ardb+git@google.com>
- <20261005110511.157016-5-ardb+git@google.com>
-Content-Language: en-US
-From: Jeremy Linton <jeremy.linton@arm.com>
-In-Reply-To: <20261005110511.157016-5-ardb+git@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261201230247.73877-1-andrii@kernel.org> <20261201230247.73877-2-andrii@kernel.org>
+ <20261203141343.GA3019743@e132581.arm.com>
+In-Reply-To: <20261203141343.GA3019743@e132581.arm.com>
+From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Date: Fri, 11 Dec 2026 15:07:00 -0800
+X-Gm-Features: Aa3M54oUAUgHIKX3mIZauGS0XHYedFJkPloUwbXWThFMRhXPjyIWduAxZaoVxhA
+Message-ID: <CAEf4BzZw_j6eMiU57ORewuEYcyA=BSgzQM_8_t2hwg+TsBcPfg@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v3 1/3] arm64: perf: Don't report the caller
+ twice in caller-regs callchains
+To: Leo Yan <leo.yan@arm.com>
+Cc: Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, catalin.marinas@arm.com, 
+	will@kernel.org, mark.rutland@arm.com, linux-perf-users@vger.kernel.org, 
+	peterz@infradead.org, jolsa@kernel.org, rostedt@goodmis.org, 
+	Alexei Starovoitov <ast@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_150145_890533_03D929C0 
-X-CRM114-Status: GOOD (  44.58  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261211_230714_757958_67560454 
+X-CRM114-Status: GOOD (  23.12  )
+X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,327 +139,55 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-23.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+On Thu, Dec 3, 2026 at 6:13=E2=80=AFAM Leo Yan <leo.yan@arm.com> wrote:
+>
+> On Tue, Dec 01, 2026 at 03:02:45PM -0800, Andrii Nakryiko wrote:
+> > perf_arch_fetch_caller_regs() sets regs->pc to the return address of
+> > the function it is used in (CALLER_ADDR0) and points regs->regs[29] at
+> > that function's own frame record, whose saved LR is that same return
+> > address.
+>
+> > Mark these regs on arm64 by setting pstate to PSR_MODE_EL1t, which
+> > exceptions taken from the kernel never have (the kernel runs in EL1h,
+> > or EL2h with VHE). For regs with that mode, kunwind_stack_walk() steps
+> > to the frame record at x29 before reporting anything, so the unwind
+> > starts from the LR saved there and regs->pc is not reported.
+>
+> I tested this patch and confirmed it fixes the issue.
+>
+> ...
+>
+> > +/* PSR_MODE_EL1t marks these regs for kunwind_stack_walk() */
+> >  #define perf_arch_fetch_caller_regs(regs, __ip) { \
+> >       (regs)->pc =3D (__ip);    \
+> >       (regs)->regs[29] =3D (unsigned long) __builtin_frame_address(0); =
+\
+> >       (regs)->sp =3D current_stack_pointer; \
+> > -     (regs)->pstate =3D PSR_MODE_EL1h; \
+> > +     (regs)->pstate =3D PSR_MODE_EL1t; \
+> >  }
+>
+> It seems to me that the issue comes from a mismatch between the IP and
+> the frame pointer. Could we update the interface to pass them as a pair?
+>
+>   perf_arch_fetch_caller_regs(regs, caller_ip, caller_fp)
+>
+> I've read Will's comment on v1, so I'll wait to hear which approach he
+> prefers. If go with this version, please feel free to add my test tag:
+>
+> Tested-by: Leo Yan <leo.yan@arm.com>
+>
 
+Thanks, Leo! Also a gentle ping to arm64 maintainers, does this look good?
 
-See below,
-
-On 10/5/26 6:05 AM, Ard Biesheuvel wrote:
-> From: Ard Biesheuvel <ardb@kernel.org>
-> 
-> The compiler is permitted to omit BTI landing pads from static functions
-> that never have their address taken, but are only called directly, even
-> if those calls originate from other code sections.
-> 
-> This means that calls into a module's .text section from .init.text,
-> which may need to be routed via a PLT if .text is out of direct
-> branching range, may result in BTI exceptions due to the indirect calls
-> performed by the PLT veneers. (Note that calls to .init.text from .text
-> are not allowed.)
-> 
-> The 'solution' is to emit yet another veneer - this is what the ELF
-> psABI for AArch64 mandates in this case.
-> 
-> So derive an upper bound for the number of veneers that may be needed in
-> the core module region to ensure that any call from init code that ends
-> up needing a PLT can be directed at a veneer with a BTI landing pad, and
-> allocate the additional space.
-> 
-> Then, emit these veneers as needed, i.e., only when emitting a PLT entry
-> for a call from an init code section to a normal code section in the
-> same module. In practice, this only occurs when a module's .init.text
-> happens to be allocated far away from its .text section, which might
-> happen when the initial 128M 'near' module region runs out of space
-> between allocating the core module and allocating its init region.
-> 
-> Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
-> ---
->   arch/arm64/Kconfig                  |   7 +-
->   arch/arm64/include/asm/module.h     |  12 ++
->   arch/arm64/include/asm/module.lds.h |   3 +
->   arch/arm64/kernel/module-plts.c     | 128 +++++++++++++++++++-
->   4 files changed, 140 insertions(+), 10 deletions(-)
-> 
-> diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-> index cab741a695f5..23879cb05d6b 100644
-> --- a/arch/arm64/Kconfig
-> +++ b/arch/arm64/Kconfig
-> @@ -210,7 +210,8 @@ config ARM64
->   	select HAVE_HW_BREAKPOINT if PERF_EVENTS
->   	select HAVE_IOREMAP_PROT
->   	select HAVE_IRQ_TIME_ACCOUNTING
-> -	select HAVE_LIVEPATCH
-> +	# https://lore.kernel.org/all/20260812162058.612202-5-ardb@kernel.org/
-> +	select HAVE_LIVEPATCH if !ARM64_BTI_KERNEL
->   	select HAVE_MOD_ARCH_SPECIFIC
->   	select HAVE_NMI
->   	select HAVE_PERF_EVENTS
-> @@ -2198,10 +2199,6 @@ config ARM64_BTI_KERNEL
->   	depends on CC_HAS_BRANCH_PROT_PAC_RET_BTI
->   	# https://gcc.gnu.org/bugzilla/show_bug.cgi?id=94697
->   	depends on !CC_IS_GCC || GCC_VERSION >= 100100
-> -	# https://gcc.gnu.org/bugzilla/show_bug.cgi?id=106671
-> -	depends on !CC_IS_GCC
-> -	# https://github.com/llvm/llvm-project/issues/215547
-> -	depends on !CC_IS_CLANG || CLANG_VERSION < 210000
->   	depends on (!FUNCTION_GRAPH_TRACER || DYNAMIC_FTRACE_WITH_ARGS)
->   	help
->   	  Build the kernel with Branch Target Identification annotations
-> diff --git a/arch/arm64/include/asm/module.h b/arch/arm64/include/asm/module.h
-> index fb9b88eebeb1..0bdac3db5719 100644
-> --- a/arch/arm64/include/asm/module.h
-> +++ b/arch/arm64/include/asm/module.h
-> @@ -16,6 +16,7 @@ struct mod_plt_sec {
->   struct mod_arch_specific {
->   	struct mod_plt_sec	core;
->   	struct mod_plt_sec	init;
-> +	struct mod_plt_sec	bti;
->   
->   	/* for CONFIG_DYNAMIC_FTRACE */
->   	struct plt_entry	*ftrace_trampolines;
-> @@ -43,6 +44,17 @@ struct plt_entry {
->   	__le32	br;	/* br	x16				*/
->   };
->   
-> +struct bti_veneer {
-> +	/*
-> +	 * Functions with static linkage may lack BTI landing pads if their
-> +	 * address is never taken. E.g., a direct call from .init.text to a
-> +	 * static function in .text may need an additional veneer at the target
-> +	 * end if it is routed via a PLT entry.
-> +	 */
-> +	__le32	bti_c;
-> +	__le32	b;
-> +};
-> +
->   static inline bool is_forbidden_offset_for_adrp(void *place)
->   {
->   	return cpus_have_final_cap(ARM64_WORKAROUND_843419) &&
-> diff --git a/arch/arm64/include/asm/module.lds.h b/arch/arm64/include/asm/module.lds.h
-> index 603f92a8a73e..52bd10766803 100644
-> --- a/arch/arm64/include/asm/module.lds.h
-> +++ b/arch/arm64/include/asm/module.lds.h
-> @@ -1,6 +1,9 @@
->   SECTIONS {
->   	.plt 0 : { BYTE(0) }
->   	.init.plt 0 : { BYTE(0) }
-> +#ifdef CONFIG_ARM64_BTI_KERNEL
-> +	.text.bti_veneer 0 : { BYTE(0) }
-> +#endif
->   	.text.ftrace_trampoline 0 : { BYTE(0) }
->   	.init.text.ftrace_trampoline 0 : { BYTE(0) }
->   
-> diff --git a/arch/arm64/kernel/module-plts.c b/arch/arm64/kernel/module-plts.c
-> index 7afd370da9f4..e2c009cce96c 100644
-> --- a/arch/arm64/kernel/module-plts.c
-> +++ b/arch/arm64/kernel/module-plts.c
-> @@ -66,12 +66,48 @@ static bool plt_entries_equal(const struct plt_entry *a,
->   	       (q + aarch64_insn_adrp_get_offset(le32_to_cpu(b->adrp)));
->   }
->   
-> +static u64 module_emit_bti_veneer(struct module *mod, const Elf64_Shdr *sechdrs,
-> +				  u64 target)
-> +{
-> +	struct mod_plt_sec *pltsec = &mod->arch.bti;
-> +	struct bti_veneer *btiv = (void *)sechdrs[pltsec->plt_shndx].sh_addr;
-> +
-> +	/* Look for an existing entry pointing to 'target' */
-> +	for (int i = 0; i < pltsec->plt_num_entries; i++) {
-> +		u64 dst = (u64)&btiv[i].b +
-> +			  aarch64_get_branch_offset(btiv[i].b);
-> +		if (dst == target)
-> +			return (u64)&btiv[i];
-> +	}
-> +
-> +	/* Allocate a new veneer */
-> +	if (WARN_ON(pltsec->plt_num_entries >= pltsec->plt_max_entries))
-> +		return 0;
-> +
-> +	btiv += pltsec->plt_num_entries++;
-> +
-> +	btiv->bti_c	= aarch64_insn_gen_hint(AARCH64_INSN_HINT_BTIC);
-> +	btiv->b		= aarch64_insn_gen_branch_imm((u64)&btiv->b, target,
-> +						      AARCH64_INSN_BRANCH_NOLINK);
-> +
-> +	return (u64)btiv;
-> +}
-> +
-> +static bool target_needs_bti_veneer(struct module *mod, const Elf64_Sym *sym)
-> +{
-> +	if (sym->st_shndx == STN_UNDEF ||
-> +	    ELF64_ST_BIND(sym->st_info) != STB_LOCAL)
-> +		return false;
-> +
-> +	return !within_module_init((unsigned long)sym->st_value, mod);
-> +}
-
-Is this sufficient? At least a number of these cases tend to "work" 
-because the local function naturally starts with an instruction that is 
-a landing pad (ex: PACIA*).
-
-So this check will create a veneer where one isn't needed in that case, 
-right?
-
-
-
-> +
->   u64 module_emit_plt_entry(struct module *mod, Elf64_Shdr *sechdrs,
->   			  void *loc, const Elf64_Rela *rela,
->   			  Elf64_Sym *sym)
->   {
-> -	struct mod_plt_sec *pltsec = !within_module_init((unsigned long)loc, mod) ?
-> -						&mod->arch.core : &mod->arch.init;
-> +	bool is_init = within_module_init((unsigned long)loc, mod);
-> +	struct mod_plt_sec *pltsec = !is_init ? &mod->arch.core : &mod->arch.init;
->   	struct plt_entry *plt = (struct plt_entry *)sechdrs[pltsec->plt_shndx].sh_addr;
->   	int i = pltsec->plt_num_entries;
->   	int j = i - 1;
-> @@ -80,6 +116,16 @@ u64 module_emit_plt_entry(struct module *mod, Elf64_Shdr *sechdrs,
->   	if (is_forbidden_offset_for_adrp(&plt[i].adrp))
->   		i++;
->   
-> +	if (system_supports_bti_kernel() && is_init) {
-> +		/*
-> +		 * Check if the target is a function with static linkage within
-> +		 * the same module but in a non-init section: if so, point the
-> +		 * PLT entry at a BTI veneer instead.
-> +		 */
-> +		if (target_needs_bti_veneer(mod, sym))
-> +			val = module_emit_bti_veneer(mod, sechdrs, val);
-> +	}
-> +
->   	plt[i] = get_plt_entry(val, &plt[i]);
->   
->   	/*
-> @@ -277,11 +323,66 @@ static int partition_branch_plt_relas(Elf64_Sym *syms, Elf64_Rela *rela,
->   	return i;
->   }
->   
-> +static int count_bti_veneers(const Elf_Ehdr *ehdr, const Elf_Shdr *sechdrs,
-> +			     const char *secstrings, const Elf64_Sym *syms,
-> +			     Elf64_Word cur)
-> +{
-> +	int count = 0;
-> +
-> +	if (!system_supports_bti_kernel())
-> +		return 0;
-> +
-> +	/*
-> +	 * BTI veneers must be emitted within direct branching range of the
-> +	 * target function, so that PLTs emitted to perform calls that exceed
-> +	 * that range can use indirect calls as usual, even if the target
-> +	 * function lacks a landing pad. This is needed between init code
-> +	 * sections and normal code sections, which can be loaded far away from
-> +	 * each other. It should never be needed the other way around, given
-> +	 * that normal code cannot call init code.
-> +	 *
-> +	 * So go over init code sections, and find call/jump relocations
-> +	 * referring to symbols in the current section. If the symbol has
-> +	 * static linkage, allocate space for a BTI veneer.
-> +	 */
-> +
-> +	for (int i = 0; i < ehdr->e_shnum; i++) {
-> +		if (sechdrs[i].sh_type != SHT_RELA)
-> +			continue;
-> +
-> +		const Elf64_Shdr *dstsec = sechdrs + sechdrs[i].sh_info;
-> +
-> +		/* Ignore relocations that operate on non-exec sections */
-> +		if (!(dstsec->sh_flags & SHF_EXECINSTR))
-> +			continue;
-> +
-> +		/* Only look at .init code sections */
-> +		if (!module_init_layout_section(secstrings + dstsec->sh_name))
-> +			continue;
-> +
-> +		Elf64_Rela *rela = (void *)ehdr + sechdrs[i].sh_offset;
-> +		int num = sechdrs[i].sh_size / sizeof(Elf64_Rela);
-> +		for (int j = 0; j < num; j++) {
-> +			const Elf64_Sym *s = syms + ELF64_R_SYM(rela[j].r_info);
-> +
-> +			switch (ELF64_R_TYPE(rela[j].r_info)) {
-> +			case R_AARCH64_JUMP26:
-> +			case R_AARCH64_CALL26:
-> +				if (s->st_shndx == cur &&
-> +				    ELF64_ST_BIND(s->st_info) == STB_LOCAL)
-> +					count++;
-> +			}
-> +		}
-> +	}
-> +	return count;
-> +}
-> +
->   int module_frob_arch_sections(Elf_Ehdr *ehdr, Elf_Shdr *sechdrs,
->   			      char *secstrings, struct module *mod)
->   {
->   	unsigned long core_plts = 0;
->   	unsigned long init_plts = 0;
-> +	unsigned long bti_veneers = 0;
->   	Elf64_Sym *syms = NULL;
->   	Elf_Shdr *pltsec, *tramp = NULL, *init_tramp = NULL;
->   	int i;
-> @@ -295,6 +396,8 @@ int module_frob_arch_sections(Elf_Ehdr *ehdr, Elf_Shdr *sechdrs,
->   			mod->arch.core.plt_shndx = i;
->   		else if (!strcmp(secstrings + sechdrs[i].sh_name, ".init.plt"))
->   			mod->arch.init.plt_shndx = i;
-> +		else if (!strcmp(secstrings + sechdrs[i].sh_name, ".text.bti_veneer"))
-> +			mod->arch.bti.plt_shndx = i;
->   		else if (!strcmp(secstrings + sechdrs[i].sh_name,
->   				 ".text.ftrace_trampoline"))
->   			tramp = sechdrs + i;
-> @@ -305,7 +408,8 @@ int module_frob_arch_sections(Elf_Ehdr *ehdr, Elf_Shdr *sechdrs,
->   			syms = (Elf64_Sym *)sechdrs[i].sh_addr;
->   	}
->   
-> -	if (!mod->arch.core.plt_shndx || !mod->arch.init.plt_shndx) {
-> +	if (!mod->arch.core.plt_shndx || !mod->arch.init.plt_shndx ||
-> +	    (IS_ENABLED(CONFIG_ARM64_BTI_KERNEL) && !mod->arch.bti.plt_shndx)) {
->   		pr_err("%s: module PLT section(s) missing\n", mod->name);
->   		return -ENOEXEC;
->   	}
-> @@ -335,12 +439,16 @@ int module_frob_arch_sections(Elf_Ehdr *ehdr, Elf_Shdr *sechdrs,
->   		if (nents)
->   			sort(rels, nents, sizeof(Elf64_Rela), cmp_rela, NULL);
->   
-> -		if (!module_init_layout_section(secstrings + dstsec->sh_name))
-> +		if (!module_init_layout_section(secstrings + dstsec->sh_name)) {
->   			core_plts += count_plts(syms, rels, numrels,
->   						sechdrs[i].sh_info, dstsec);
-> -		else
-> +			bti_veneers += count_bti_veneers(ehdr, sechdrs,
-> +							 secstrings, syms,
-> +							 sechdrs[i].sh_info);
-> +		} else {
->   			init_plts += count_plts(syms, rels, numrels,
->   						sechdrs[i].sh_info, dstsec);
-> +		}
->   	}
->   
->   	pltsec = sechdrs + mod->arch.core.plt_shndx;
-> @@ -359,6 +467,16 @@ int module_frob_arch_sections(Elf_Ehdr *ehdr, Elf_Shdr *sechdrs,
->   	mod->arch.init.plt_num_entries = 0;
->   	mod->arch.init.plt_max_entries = init_plts;
->   
-> +	if (system_supports_bti_kernel()) {
-> +		pltsec = sechdrs + mod->arch.bti.plt_shndx;
-> +		pltsec->sh_type = SHT_NOBITS;
-> +		pltsec->sh_flags = SHF_EXECINSTR | SHF_ALLOC;
-> +		pltsec->sh_addralign = L1_CACHE_BYTES;
-> +		pltsec->sh_size = (bti_veneers + 1) * sizeof(struct bti_veneer);
-> +		mod->arch.bti.plt_num_entries = 0;
-> +		mod->arch.bti.plt_max_entries = bti_veneers;
-> +	}
-> +
->   	if (tramp) {
->   		tramp->sh_type = SHT_NOBITS;
->   		tramp->sh_flags = SHF_EXECINSTR | SHF_ALLOC;
-
+> Thanks,
+> Leo
 
