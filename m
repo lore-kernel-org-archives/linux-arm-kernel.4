@@ -2,91 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D6C606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 10:22:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA541606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 10:24:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uYrrNNWz;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cr91Ui75
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cxc18ne6;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmpGxWZI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=3rX1NCeWdLEtpaXs0SiOvzCTu2DybkSfc9DfJcytthY=; b=uYrrNNWzKjaepAoop/I2/8gpV9
-	2ELMu5rWTpylBe7s9Kn5KZmWXNxOt28CjPtGNHmwMHYHkyqQ68cPIoPnAhnt1dYqn7n1/KLYbwQ2w
-	3ZzBW9Zjdf03pYrA8AbE1a895M5qZxEIwlsdF8DX6I3+0KzK1SV1s5WGIUiTC5XXKHdhHlujf1Uru
-	JvCqZC4gmkTQPRVEzeZfn7Aaow9zyQ1/h484gSRBLwyqq+HNMdhlltDvdsyBPfCrDMrDWWXE/bRzQ
-	oy6nVaru5mf48yRTs1iMXUzVeLzZmGRgHq+9migs3sVXTsHJr5T2yqQvRzrVANP4LvKkp8/xJFBdL
-	kCMYXHzg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=gEEU/Ui8ZXjQ8VHoGITozyXnYb7hmz2WYmfTTGN29L4=; b=cxc18ne6pLKV0s
+	VX0Qs/AJAmSPEuXO0FCEs4FDB0LGuqu7kgo2fbXF0lXMorsXHd2dZuXBKIONS9kLI83NVZHc6YeVH
+	t3E7uwY/l3rcE0BqilamGHT5L1sBmEzdBVn0ToK/hETm3r1ZV15vxSKNTzlMCDIPe3phNa0WLsagd
+	EQZxZmEAhcEwS6LRKRUVhmFzzcSfX/QXHDo6zBRPQ+cClDbmpJV5lexlo8Cttp2dVReytfZ7wk9k4
+	gl3tXdq9U1u+G5aBr8kN8ANBMi9PYUuBJguLuCtM1rFzg8no5YexjKNqxQbaQVVVoZ6T7bMwVkR0G
+	RdEvIkcTBfwNelD5NLnw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbxlW-00000000P9T-0vWw;
-	Fri, 11 Dec 2026 10:22:14 +0000
-Received: from mgamail.intel.com ([192.198.163.10])
+	id 1xbxnQ-00000000PU9-3Av9;
+	Fri, 11 Dec 2026 10:24:12 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbxlS-00000000P7k-3wKw;
-	Fri, 11 Dec 2026 10:22:12 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796984531; x=1828520531;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=3rX1NCeWdLEtpaXs0SiOvzCTu2DybkSfc9DfJcytthY=;
-  b=cr91Ui75qe6+XudnVOUeDLjSIbhszEeawsEmq+ku3GUaa2TfVFoaw9XJ
-   TBW4vPWaruvB7e4jPrdnp9J7K2bCFxESGL4WOYToY3lqQGHs5brQ6HL4J
-   qnyMlI7C4o2Vn19gPJouUZBBFSJBLYfpa/Lx8Uq6oOdzvpqIr1w/HSnbl
-   G5eZb4gxI0wfoDTQXUetZPkgFIIgChF4BGXUbT3rDkVT0usx5YVUYKSxg
-   8o2DKq/6CsxdDZKOdWhUS+Y13kPHuBfwGmA4bNkbT1yoi5XvCFlZkiom0
-   BXYKRRvpRfrTT/xJzQcloE9RWYV3BNDKe2ksVkk9mvp/wuUhUysPL1bi8
-   w==;
-X-CSE-ConnectionGUID: CPiiA/T9RmmyULkYLIglVA==
-X-CSE-MsgGUID: 2FoTdK7+Q7K5EZpXp0LBFA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5892268"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5892268"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 02:22:08 -0800
-X-CSE-ConnectionGUID: gqOZ0UtjQaS9oKaoqrTAug==
-X-CSE-MsgGUID: gvaKb7FsS/GfxBuKTPO5BQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15839938"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa002.jf.intel.com with ESMTP; 11 Dec 2026 02:22:03 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbxlI-0000000090Z-3Y9S;
-	Fri, 11 Dec 2026 10:22:00 +0000
-Date: Fri, 11 Dec 2026 18:21:30 +0800
-From: kernel test robot <lkp@intel.com>
-To: Justin Yeh <justin.yeh@mediatek.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-media@vger.kernel.org,
-	Fish Wu <fish.wu@mediatek.com>, Bo Kong <bo.kong@mediatek.com>,
-	Project_Global_Chrome_Upstream_Group@mediatek.com,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Justin Yeh <justin.yeh@mediatek.com>
-Subject: Re: [PATCH v7 4/5] media: platform: mediatek: Add MT8188 AIE facial
- landmark support
-Message-ID: <20261211180548.flcRjBK0-lkp@intel.com>
-References: <20261209130227.1089985-5-justin.yeh@mediatek.com>
+	id 1xbxnP-00000000PTi-1lVV
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 11 Dec 2026 10:24:11 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 783E66284D;
+	Fri, 11 Dec 2026 10:24:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 291FD1F0093B;
+	Fri, 11 Dec 2026 10:24:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796984650;
+	bh=gEEU/Ui8ZXjQ8VHoGITozyXnYb7hmz2WYmfTTGN29L4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=LmpGxWZImtRgsuMIvoJTfEz5pfgo4WVsc9vThox1wNNFI3FYFFwqOvKyC+E1K+9Cf
+	 DNfCfbMguvytAphqaIkMjohgDDJN/RwxndCD+VHxCMVmh4xyA2NxfTiZ/cyMsAWQGX
+	 s2fBXb4/7vrz3HyW2RRE7jplMr5hF3Y+M2mIxS01JMPobyWIU7y9PgdH4Yl1iORlS3
+	 rCv24/UyIOORtqT1X9lVysdabAg/iD2wJVWY9Ih5wN76bE9M9OiVPVAIeGNf8mPcxv
+	 LJJU9b0D8vUazzXM6hDS/JFSKDKbZrEqrwo6AG5WD9zJuAmOTv4r+yVK+S3rHAQ1eV
+	 yPLynM5V/Em9w==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xbxnM-0000000A3gj-1kGj;
+	Fri, 11 Dec 2026 10:24:08 +0000
+From: Marc Zyngier <maz@kernel.org>
+To: kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Marc Zyngier <maz@kernel.org>
+Cc: Steffen Eiden <seiden@linux.ibm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Oliver Upton <oupton@kernel.org>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	justin.he@arm.com,
+	Dan Carpenter <dan@pereq.eu>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] KVM: arm64: Revert "KVM: arm64: Load the vcpu in KVM_SET_VCPU_EVENTS"
+Date: Fri, 11 Dec 2026 10:23:59 +0000
+Message-ID: <179698462867.2285069.213381761548193077.b4-ty@b4>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261211095007.2284301-1-maz@kernel.org>
+References: <20261211095007.2284301-1-maz@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209130227.1089985-5-justin.yeh@mediatek.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_022210_995025_7B4821DC 
-X-CRM114-Status: GOOD (  12.49  )
-X-Spam-Score: -5.2 (-----)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, maz@kernel.org, seiden@linux.ibm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, oupton@kernel.org, yuzenghui@huawei.com, fuad.tabba@linux.dev, justin.he@arm.com, dan@pereq.eu, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,80 +87,33 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Justin,
+On Fri, 11 Dec 2026 09:50:07 +0000, Marc Zyngier wrote:
+> This reverts commit 5651590be08a6dc7e36cbef415c8f23af1cda4d9.
+> 
+> Directly loading the vcpu on event injection opens a can of worm:
+> Nothing says that the vcpu is in a state where an exception can be
+> reliably injected, as it may not have been initialised yet, and
+> the state is essentially unknown.
+> 
+> [...]
 
-kernel test robot noticed the following build warnings:
+Applied to fixes, thanks!
 
-[auto build test WARNING on 9506959bd8b31926e29de94eb4edadf4ff2b1653]
+[1/1] KVM: arm64: Revert "KVM: arm64: Load the vcpu in KVM_SET_VCPU_EVENTS"
+      commit: 751b8a1fd1bb19d7523f29b8ae1b666d1dc92b1c
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Justin-Yeh/dt-bindings-media-mediatek-Add-MT8188-AIE/20261209-210203
-base:   9506959bd8b31926e29de94eb4edadf4ff2b1653
-patch link:    https://lore.kernel.org/r/20261209130227.1089985-5-justin.yeh%40mediatek.com
-patch subject: [PATCH v7 4/5] media: platform: mediatek: Add MT8188 AIE facial landmark support
-config: sh-allyesconfig (https://download.01.org/0day-ci/archive/20261211/20261211180548.flcRjBK0-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211180548.flcRjBK0-lkp@intel.com/reproduce)
+Cheers,
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261211180548.flcRjBK0-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
-   drivers/media/platform/mediatek/aie/mtk_aie_drv.c: In function 'aie_get_fld_result':
->> drivers/media/platform/mediatek/aie/mtk_aie_drv.c:3581:1: warning: the frame size of 1692 bytes is larger than 1280 bytes [-Wframe-larger-than=]
-    3581 | }
-         | ^
-
-
-vim +3581 drivers/media/platform/mediatek/aie/mtk_aie_drv.c
-
-  3547	
-  3548	void aie_get_fld_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg,
-  3549				struct v4l2_mtk_aie_result *res)
-  3550	{
-  3551		int i = 0, j = 0;
-  3552		u16 *out_parsing = NULL;
-  3553		u8 fld_rlt[FLD_MAX_FRAME][FLD_OUTPUT_SIZE];
-  3554	
-  3555		memcpy(fld_rlt, fd->fld_para->fld_output_va, sizeof(fld_rlt));
-  3556	
-  3557		for (j = 0; j < aie_cfg->fld_face_num; j++) {
-  3558			out_parsing = (unsigned short *)&fld_rlt[j][0];
-  3559			for (i = 0; i < FLD_CUR_LANDMARK; i++) {
-  3560				res->fld[j].landmark[i].x = *out_parsing;
-  3561				res->fld[j].landmark[i].y =
-  3562					*(out_parsing + 1);
-  3563	
-  3564				if (i % 2)
-  3565					out_parsing = out_parsing + 6;
-  3566				else
-  3567					out_parsing = out_parsing + 2;
-  3568			}
-  3569			out_parsing = (unsigned short *)&fld_rlt[j][0];
-  3570			if (FLD_CUR_LANDMARK % 2)
-  3571				out_parsing =
-  3572					out_parsing + ((FLD_CUR_LANDMARK + 1) / 2) * 8;
-  3573			else
-  3574				out_parsing = out_parsing + (FLD_CUR_LANDMARK / 2) * 8;
-  3575	
-  3576			res->fld[j].rop = *out_parsing;
-  3577			res->fld[j].rip = *(out_parsing + 1);
-  3578			res->fld[j].confidence = *(out_parsing + 2);
-  3579			res->fld[j].blink_score = *(out_parsing + 3);
-  3580		}
-> 3581	}
-
+	M.
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Without deviation from the norm, progress is not possible.
+
+
 
