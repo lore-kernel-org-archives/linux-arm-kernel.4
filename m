@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED270606B501
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 18:23:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8117606B502
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 18:23:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vETR8vcF;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=igqId8nV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A0bABLnc;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BKKRgYio
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
@@ -14,63 +14,64 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ygY/oXU6OcGQESii4IKYIUaPmAWnJbL9VmMQz8BPumI=; b=vETR8vcFWWvBzJ9qL0lNRhSiIv
-	vbAHBDS8uNJb2vsCu0zi5vmJuamCvutElGaCMtIoP5nascwIV/Ka+43fsNUoZSisqepptYvmrL/ww
-	LUycpaN6ihC8qSxcI39xim95oxhm+d0mjSsV6YpH4yGS04bzGqeday9Y3CT4MDiCVgjQ3jSXM5uCu
-	8pcU1MA9X7Ymo0iFnMIsjWjwGAfUhifeClSXZw4vdbTm+hvxwOXkJt4FMtyVhWQAcBl+Fzux+0Wr7
-	qT2LeOy84R378/wFhWZer+6uWb2iMVDIoeR9V3Ek2KHHPlCW2UgXgBeUOI4992+rPJ/Bm7qyPmnOV
-	7YYAaBYw==;
+	bh=RBeFtw7uYBc31xd8vpdwgZ4Tr7dl75eIzq2kkl2l3Ck=; b=A0bABLncj0370/79kM+Y6VZuLJ
+	R9yhkjb1VKGZghj65nnlRw8AiENZYHdc/NwbXcPsOtKelVViGKNEKFRoyDbnteRA+63ol1t3xcH7O
+	8ET7Y0TjwZPgDlLI2NJkolpTuh+gBDH2c9WI5pjRbCqFJjTpAgHAqkA77sliu1DasuinfKd6aYnYP
+	5NLSxZmrgWC4pvEuXYZyAcQV0RR5mhpkxOVBdgtQ4wUivRnX5Hn+epqDN3WsagYYJJKYiUw7oNBbq
+	YuO7H5rsvW0sXS6sYEfZ/Kq5kxNEWJW7GlJ4nsWomKdcfsScbPz+L9YrBRBtTfpSL3raef3z+G0KL
+	N1A4Ze4g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc5Gd-00000001d8m-2wpL;
-	Fri, 11 Dec 2026 18:22:51 +0000
+	id 1xc5H9-00000001djJ-0pUn;
+	Fri, 11 Dec 2026 18:23:23 +0000
 Received: from mail-oi1-x245.google.com ([2607:f8b0:4864:20::245])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc5Ga-00000001d3B-01PT
+	id 1xc5Gd-00000001d6R-159H
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 18:22:49 +0000
-Received: by mail-oi1-x245.google.com with SMTP id 5614622812f47-4e778acdbc6so1320099b6e.3
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 10:22:46 -0800 (PST)
+	Fri, 11 Dec 2026 18:22:52 +0000
+Received: by mail-oi1-x245.google.com with SMTP id 5614622812f47-5727b04b81eso1040857b6e.3
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 10:22:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797013366; x=1797618166; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1797013370; x=1797618170; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ygY/oXU6OcGQESii4IKYIUaPmAWnJbL9VmMQz8BPumI=;
-        b=igqId8nVqCm1aodZBCRY+/j1kGej39w3ShjAqxON45uRoUaubOeZXJ4hxmb126FWdx
-         Y6A1B4TppWniS2su6M11mv8rosoYyS1eAj+7yDmjclpBhHaHoOyQDYekIR7Nf9dbDCY+
-         FlL23rTo+DaXZIhKnTDQgBr+QDrJ8OnTCJFQ1ZdLEqpczxumHT7lwOVBLRvwrx6ZphdH
-         IZAWPIraWyadItqTlqicfM7lHDoWKyFrr5oUCr0EEHatNo4EpOBuPeM9qDDIdaBx3bkI
-         XNPirbAbW8Ypw5HECgC2ppsKlfCMSKvTot8FsXoxIAsHsl+iGMDYipgXmWnaEiUzpbil
-         cW+Q==
+        bh=RBeFtw7uYBc31xd8vpdwgZ4Tr7dl75eIzq2kkl2l3Ck=;
+        b=BKKRgYioWbre0p2D+wO0IChLsbfjHuIJgCq46N6q0cZwPs6TQnRXCyREhT3zjeTnNb
+         tGaUWqa2cETHYLpsTo20tXrlH7M4ms5p2OXNsSOywayNnt5iG2XhPngibnIMGlz9Wuaa
+         5ro3dPVTJSRofZFYWNU6VRohUETqy50epQVfJejl7znrzANpCuSOcolgHdjXEMcKnoSO
+         uv/JHEhIz8V/FN4pt11+IwcSRDTUvrn1uJaEFY7WDl0Z3vFoRnXtEEyt6VIxbbOSNpe7
+         RrGfY93ZWa4v/S0VheKYowyBqT4HSkwNDWMCp/as19AS8AtThS9ztmFEshcO5t4N7HLb
+         7yEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797013366; x=1797618166;
+        d=1e100.net; s=20260707; t=1797013370; x=1797618170;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ygY/oXU6OcGQESii4IKYIUaPmAWnJbL9VmMQz8BPumI=;
-        b=tk8xUdVSiLNH9tXrYDpKRLJuAFxpa4IWMy9JKR4CYocAKeMdqZVVx9StHZtCJvd5Ka
-         LM/fsjpbZHr59RBbLWWPtavfVdRcBUfr1nkEZSrD1Kcx1mvigWj9eiQ0ZpOR4NE7XRUt
-         mvva2HrtxUusl0mzHGuSVwBqikERQyswVbMolGwm8vbj0vuKpBJvQlqH0qnIpNRVtBWZ
-         1ovz0P8CqSb+nBReWWpRG6np896fkwhUr3R9UTNJbIJSJFvucrzBxZC6PbIJqH/qnsXT
-         Z01LCAnisrbeCkxPOIWuKAXxd3sImOXLh7wJ+24VTt9LWdkYffDDxKOyXlwv5X9g2RZS
-         gofw==
-X-Forwarded-Encrypted: i=1; AL+hErFxtQa/IcdWOyh5Reu4EcgQJlgYiZ6+eYc0AG2azou0dUkRTZIeNn+YRsBQmmpmo17xBBDNFXsY8ErlcsPHHxaQ@lists.infradead.org
-X-Gm-Message-State: APuU4Z/YvcfkAQVAWzwebSBuM3Y6cTyv7iFlRaj4CBnbgBs/Z02xNJ2Q
-	w2Rl6Y/mHBOQHsxLPmsSk31En2emlN/jNFVfzpo4T2KDwm7gx8qC1JURRCj8IxC6yPnXHLlUbtM
-	9CI13RpIcFK2f7luIcrQy1QWnRQ==
-X-Received: from iofz11-n1.prod.google.com ([2002:a05:6602:850b:10b0:9ca:bcca:dd8b])
+        bh=RBeFtw7uYBc31xd8vpdwgZ4Tr7dl75eIzq2kkl2l3Ck=;
+        b=xNZyqVXt0PMCBhq34Xt9NcHJSOioAwYBpyAg5v2ZevW4CQueZ/EEmu6eLZ+9I2nWdE
+         bBEyxCgfeEP01Ky1fvAQMqSjaLsXDqyW4ukBaMf3AZ2d2K10CSnVl41luq9f3N4VBKUJ
+         xGNIHWdSXs+/BOL6SyBg0VYZYwKhAXCbFTt+jty6QJ+4f+nRCl34lhOknkST+u68zOY/
+         GJsEbEczN+ATurtkv5Al20kQBWhz7VIU6owps52Cls2ZB6ygfK7WZkLRg0pVuLloZ2I4
+         yrSEHLkGySg08uuObgAM1Ff6BH4TvqqUWsx7+1dkeIGCHiO6yYd73Hh9CeFrD9T22dbt
+         xuuA==
+X-Forwarded-Encrypted: i=1; AL+hErFI3td/qAhruM7YWPGIWKrbTXWJoX9xxN5rAxEMR5xUvNVDuZLo5hmekZfwwKK0l4Gy/EJ1XxG/LEDbtuzWx3E+@lists.infradead.org
+X-Gm-Message-State: APuU4Z/6wqhO3m98yCLjdHkMGbFVPatARk3Saim0SJq5a+6rAKfgCrkL
+	lUlE17rjJdRj7oBFrbG3bjdCFFwW/7/HTBzf+CLoDCnoQTFtSoyarObuPI79n1MA4mMdvOh8xa2
+	bL3b+37uo4vEm+dATUFZMSv0tuw==
+X-Received: from ilbej8-n2.prod.google.com ([2002:a05:6e02:4e08:20b0:53e:21cf:3e01])
  (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:4f0d:b0:4d6:93c3:1af4 with SMTP id 5614622812f47-57fc62f65c9mr3538309b6e.63.1797013366026;
- Fri, 11 Dec 2026 10:22:46 -0800 (PST)
-Date: Fri, 11 Dec 2026 18:22:13 +0000
+ 2002:a05:6808:c16c:b0:564:48f3:dfa8 with SMTP id 5614622812f47-57fc6272cb3mr3994386b6e.11.1797013370003;
+ Fri, 11 Dec 2026 10:22:50 -0800 (PST)
+Date: Fri, 11 Dec 2026 18:22:17 +0000
 In-Reply-To: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211182238.2460233-7-coltonlewis@google.com>
-Subject: [PATCH v11 06/31] perf: arm_pmuv3: Generalize counter bitmasks
+Message-ID: <20261211182238.2460233-11-coltonlewis@google.com>
+Subject: [PATCH v11 10/31] perf: arm_pmuv3: Expose number of general-purpose
+ counters in sysfs
 From: Colton Lewis <coltonlewis@google.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
 Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
@@ -88,8 +89,8 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
 	Colton Lewis <coltonlewis@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_102248_065465_8112B8BF 
-X-CRM114-Status: GOOD (  12.69  )
+X-CRM114-CacheID: sfid-20261211_102251_343403_D8F16787 
+X-CRM114-Status: GOOD (  10.89  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -109,90 +110,54 @@ X-Spam-Status: No, score=-27.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The OVSR bitmasks are valid for enable and interrupt registers as well as
-overflow registers. Generalize the names.
+Expose the number of general-purpose event counters implemented by each
+ARMv8 PMUv3 instance at
+/sys/bus/event_source/devices/<pmu>/caps/num_counters.
 
-Acked-by: Mark Rutland <mark.rutland@arm.com>
+This allows userspace (such as VMMs configuring
+KVM_ARM_VCPU_PMU_V3_SET_NR_COUNTERS for a Partitioned PMU on
+heterogeneous systems) to query the maximum number of general-purpose
+counters for a specific PMU without reading PMCR_EL0.N directly from
+EL0.
+
+Suggested-by: James Clark <james.clark@linaro.org>
 Tested-by: James Clark <james.clark@linaro.org>
 Signed-off-by: Colton Lewis <coltonlewis@google.com>
 ---
- drivers/perf/arm_pmuv3.c       |  4 ++--
- include/linux/perf/arm_pmuv3.h | 14 +++++++-------
- tools/include/perf/arm_pmuv3.h | 12 +++++++-----
- 3 files changed, 16 insertions(+), 14 deletions(-)
+ drivers/perf/arm_pmuv3.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/drivers/perf/arm_pmuv3.c b/drivers/perf/arm_pmuv3.c
-index fbd631ec71a65..4a6c1f3bcea1f 100644
+index 667ce27d2347c..1676f13cc7c38 100644
 --- a/drivers/perf/arm_pmuv3.c
 +++ b/drivers/perf/arm_pmuv3.c
-@@ -535,7 +535,7 @@ static void armv8pmu_pmcr_write(u64 val)
+@@ -457,12 +457,26 @@ static ssize_t branches_show(struct device *dev,
  
- static int armv8pmu_has_overflowed(u64 pmovsr)
- {
--	return !!(pmovsr & ARMV8_PMU_OVERFLOWED_MASK);
-+	return !!(pmovsr & ARMV8_PMU_CNT_MASK_ALL);
- }
+ static DEVICE_ATTR_RO(branches);
  
- static int armv8pmu_counter_has_overflowed(u64 pmnc, int idx)
-@@ -771,7 +771,7 @@ static u64 armv8pmu_getreset_flags(void)
- 	value = read_pmovsclr();
++static ssize_t num_counters_show(struct device *dev,
++				 struct device_attribute *attr, char *page)
++{
++	struct pmu *pmu = dev_get_drvdata(dev);
++	struct arm_pmu *cpu_pmu = container_of(pmu, struct arm_pmu, pmu);
++	int nr_cntrs = bitmap_weight(cpu_pmu->cntr_mask,
++				     ARMV8_PMU_MAX_GENERAL_COUNTERS);
++
++	return sysfs_emit(page, "%d\n", nr_cntrs);
++}
++
++static DEVICE_ATTR_RO(num_counters);
++
+ static struct attribute *armv8_pmuv3_caps_attrs[] = {
+ 	&dev_attr_branches.attr,
+ 	&dev_attr_slots.attr,
+ 	&dev_attr_bus_slots.attr,
+ 	&dev_attr_bus_width.attr,
+ 	&dev_attr_threshold_max.attr,
++	&dev_attr_num_counters.attr,
+ 	NULL,
+ };
  
- 	/* Write to clear flags */
--	value &= ARMV8_PMU_OVERFLOWED_MASK;
-+	value &= ARMV8_PMU_CNT_MASK_ALL;
- 	write_pmovsclr(value);
- 
- 	return value;
-diff --git a/include/linux/perf/arm_pmuv3.h b/include/linux/perf/arm_pmuv3.h
-index d698efba28a27..fd2a34b4a64d1 100644
---- a/include/linux/perf/arm_pmuv3.h
-+++ b/include/linux/perf/arm_pmuv3.h
-@@ -224,14 +224,14 @@
- 				 ARMV8_PMU_PMCR_LC | ARMV8_PMU_PMCR_LP)
- 
- /*
-- * PMOVSR: counters overflow flag status reg
-+ * Counter bitmask layouts for overflow, enable, and interrupts
-  */
--#define ARMV8_PMU_OVSR_P		GENMASK(30, 0)
--#define ARMV8_PMU_OVSR_C		BIT(31)
--#define ARMV8_PMU_OVSR_F		BIT_ULL(32) /* arm64 only */
--/* Mask for writable bits is both P and C fields */
--#define ARMV8_PMU_OVERFLOWED_MASK	(ARMV8_PMU_OVSR_P | ARMV8_PMU_OVSR_C | \
--					ARMV8_PMU_OVSR_F)
-+#define ARMV8_PMU_CNT_MASK_P		GENMASK(30, 0)
-+#define ARMV8_PMU_CNT_MASK_C		BIT(31)
-+#define ARMV8_PMU_CNT_MASK_F		BIT_ULL(32) /* arm64 only */
-+#define ARMV8_PMU_CNT_MASK_ALL		(ARMV8_PMU_CNT_MASK_P | \
-+					 ARMV8_PMU_CNT_MASK_C | \
-+					 ARMV8_PMU_CNT_MASK_F)
- 
- /*
-  * PMXEVTYPER: Event selection reg
-diff --git a/tools/include/perf/arm_pmuv3.h b/tools/include/perf/arm_pmuv3.h
-index 1e397d55384ed..d045b0f3b93fe 100644
---- a/tools/include/perf/arm_pmuv3.h
-+++ b/tools/include/perf/arm_pmuv3.h
-@@ -226,12 +226,14 @@
- 				 ARMV8_PMU_PMCR_LC | ARMV8_PMU_PMCR_LP)
- 
- /*
-- * PMOVSR: counters overflow flag status reg
-+ * Counter bitmask layouts for overflow, enable, and interrupts
-  */
--#define ARMV8_PMU_OVSR_P		GENMASK(30, 0)
--#define ARMV8_PMU_OVSR_C		BIT(31)
--/* Mask for writable bits is both P and C fields */
--#define ARMV8_PMU_OVERFLOWED_MASK	(ARMV8_PMU_OVSR_P | ARMV8_PMU_OVSR_C)
-+#define ARMV8_PMU_CNT_MASK_P		GENMASK(30, 0)
-+#define ARMV8_PMU_CNT_MASK_C		BIT(31)
-+#define ARMV8_PMU_CNT_MASK_F		BIT_ULL(32) /* arm64 only */
-+#define ARMV8_PMU_CNT_MASK_ALL		(ARMV8_PMU_CNT_MASK_P | \
-+					 ARMV8_PMU_CNT_MASK_C | \
-+					 ARMV8_PMU_CNT_MASK_F)
- 
- /*
-  * PMXEVTYPER: Event selection reg
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
