@@ -2,76 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4149E606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 19:45:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 411EA606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 19:45:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=THij51BB;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=I+vZ0UF2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WH766Eb9;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vyk3ULkX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:From:Subject:Message-ID:References:Mime-Version:
-	In-Reply-To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Type:Cc:To:From:Subject:Message-ID:Mime-Version:Date:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mGrWk+4ii4q9QIlIZG70oZbVQUwO1Uu9f0yqnY75FlE=; b=THij51BBvR2GggEQ7Ea6NKXaf0
-	6saiWjjKoBeC3ce6Nq0wFMD+/V4d18whe5mRb+H/e4Sm6SYHvOxroG/pR+3fR035tjRYHgdb6R7vo
-	kp1bJOgSa7PZecF7jnn/hOPVy7ZRDzT4dHlU+pUmbgJNSefUVQFcz8vNkCQyZAcEhrArrw5GSbVtG
-	gpGzm/UG0t+SFOkHuizpQzmmzf36fJHzBB8CqRvCj/6M6VltIVuHPY4JNBDar4d7fMM4B3Lwusm1n
-	Tl0lp44mfUSwFAclSoh/w0ke/tXTsvQ2UXwylzB8620NExO3h+z5elf3va9/OTar9LlMXxLMdjZ6g
-	4g6e3OIg==;
+	bh=9s0J41f16fO36t5VVGf+U3cI2qvkQlmrKD3XC0N6pdA=; b=WH766Eb91FPL8tvz/Yo4XUw/tb
+	pIhiydBLRc+PNvemp6DFPfPEe9NTDc3N+xtpm3suUcF8EjBuiFgVO4rczeL2QxDJSqDr+VkB3YZx+
+	uoGDUBkfbIQNfUS75dSKNS6VTK44cwxGw6PgE+e88vkQ+vxd/c9VSI3u1gJfort3mU5SZk3stbLl7
+	BEfTeo6TBSlrbBj6GeGoKYZ/SUW9ra7fij2JSM9siyuZvRo0OdMU1oM0oxWHKK+kKAugIfHLqGky1
+	+TQcRQozlkiYqvzPM1q0CsCRGUj7wf0lDUhIxpFgbPLT9aQwhZZnlqhPRkyNm5/TLqkrK+Ao0BNBh
+	+sI6zryA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc6Yg-00000001qVp-04g2;
-	Fri, 11 Dec 2026 19:45:34 +0000
-Received: from mail-ed1-x547.google.com ([2a00:1450:4864:20::547])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc6Ye-00000001qUa-0dnV
-	for linux-arm-kernel@lists.infradead.org;
+	id 1xc6Yf-00000001qVe-3rRa;
 	Fri, 11 Dec 2026 19:45:33 +0000
-Received: by mail-ed1-x547.google.com with SMTP id 4fb4d7f45d1cf-6ba91bdc511so1535976a12.3
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 11:45:30 -0800 (PST)
+Received: from mail-ed1-x548.google.com ([2a00:1450:4864:20::548])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xc6Yc-00000001qUY-36P3
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 11 Dec 2026 19:45:32 +0000
+Received: by mail-ed1-x548.google.com with SMTP id 4fb4d7f45d1cf-6b8b0fffdb9so1098271a12.2
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 11:45:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797018329; x=1797623129; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1797018328; x=1797623128; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=mGrWk+4ii4q9QIlIZG70oZbVQUwO1Uu9f0yqnY75FlE=;
-        b=I+vZ0UF2JtyosPZACpyDZtQgvYtO3NIuVo+GhwwKlPg0AD8yxaHP2kV6u9qTkB/INV
-         387ZzP/cvJzpYBuPLrs54ydsGOYe/QLFpA+oAyjPzHddZCtWeVaCFm1OMIn6L9u9QH7A
-         0l2F97nd8GC84F9TFz3em47YvRxb0V1BEidvfg5vaiktWDphqg1TZGrpVuGt13pQrnD1
-         FAzfUjd5AIGf0KXPEqXWPCvcNBHIfwnK8z3F1te/kl9499B73nz32CK2CXmAPKw08+9p
-         y8erqVO488Lcf/N9IasR4eoX2xitfiwPSW8n0AHAAYlMGwd7GdxmeXN89o76yeCi7OMO
-         vOCA==
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=9s0J41f16fO36t5VVGf+U3cI2qvkQlmrKD3XC0N6pdA=;
+        b=Vyk3ULkX68DFjgxWgqXhs7xYQfYeBt/swQ6+Mxh8KTViAfb3z1W5Khlsy0jtzR51JS
+         UVHmcgBPNxIt826PkK6bfmdvoAAcYs44eohcCvWThSUCeXtoa2JlAim6tsWhrFcCxX4C
+         8mBIO6mW19NK8JnBxlzs9DapZJeYMcNrP9rFfO9HJhlhH4bW3YIYQbReWoHQgIxPr9+7
+         +MBdduMNZP2ogIP2r5A7gGyt9jAm6tu2sCVsyR6e2TKjsL1mVGYxaBslQaq1lGoryGLe
+         5tS+HfBBF1DtTjuSWZZolWHrecutOw9Emnt6tBT5RiFiw7XpoYemku7B+3Z3HYEjqxxD
+         iUjA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797018329; x=1797623129;
+        d=1e100.net; s=20260707; t=1797018328; x=1797623128;
         h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mGrWk+4ii4q9QIlIZG70oZbVQUwO1Uu9f0yqnY75FlE=;
-        b=up+nhiQsT//JbfnI+fDuqWULEUNHjD4/NLxjx6cAgpwqLKLAB62ON76o9eXmVDgzdo
-         K1qnfuS0YVtej1Sje1rMQs+ng8Ip4CKZ7g+MvpmzjBqYExGuyyBEDzgrmAfHWRTmYHb6
-         8Gph15tW+n1BmolMkF2hC2o9ysVyjGANK6sgTAxSqscBnEfGsoTKPnHRSnoHyOSAqBlO
-         /ZLCoi/iiKU+NN2H/nObLaTcXpnKPcP6jAP18o15mfsD/0IfkOcEP1dAUcXzuI8Bgc3T
-         8ZtgeDd19r7OKvOzfhEqQC/Xtv13txp/wdbM7JuMcHPBQMW2FIwEybIGZQusC/aeaUIk
-         1sSg==
-X-Forwarded-Encrypted: i=1; AL+hErFXRaDivvvYrVjfDFBgy9ar5eh9/B3+V780g+WgDmsfBi6c5lwxGtCyqsyvPkMlh9Y3AnsKjTrDWCDHDbwrcCHB@lists.infradead.org
-X-Gm-Message-State: AB4q+uFwJ/6GP3SMqBnMiEI0ek4aX3AP8z0dEeQ8zyg6dzfIhGv+XNtC
-	HeAEaL3+99NXlidEIf46V3xPHMTGlifc73C7xzs5NWElI80FaSh00k5VSAqKdXmvf12LmX7Q/C8
-	iKw==
-X-Received: from edgi3-n2.prod.google.com ([2002:a05:6402:a583:20b0:6bb:eae5:a95f])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6402:3554:b0:6bb:3e3f:2cc5
- with SMTP id 4fb4d7f45d1cf-6c168f555bdmr2526752a12.3.1797018329140; Fri, 11
- Dec 2026 11:45:29 -0800 (PST)
-Date: Fri, 11 Dec 2026 20:45:10 +0100
-In-Reply-To: <20261211-mm-zero-thp-tags-with-data-v1-0-7503207c0d31@google.com>
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9s0J41f16fO36t5VVGf+U3cI2qvkQlmrKD3XC0N6pdA=;
+        b=q8fFPvMJsaGUjHvMNhUeeTLeqf0oW1dO1b0ssZ0myst2i8EiHpHF7BpUQhJQgzfRdt
+         3oLJVIjs17oiftVVaVDolb0g5jpx+z6kwgGQBeyz3FIrQHnjOYuaMoEDaqLod9NBmjPI
+         /JyzeciIG4nIbgAdUiGPfm25wOvrGIM7MsRmNJTyTXf0SdEeKLCjwYYxF3Px0GVLOqeR
+         zoqzZMIyubTgx2jDmHMAn7sJ0gh740eGP4OoXqOtDgqTVeLqXBF2Hw2FKCFZXNTKhWWX
+         yam572rk4L8SpNGKvArh8CBNCQv354b3zotkeFaxZCknM5H7PyhsA2thdD06yq0K76Oz
+         3J+w==
+X-Forwarded-Encrypted: i=1; AL+hErGkSMoI3VTNoPZW73JtyruNdJ70aWRcpuldBxcBMlalaIQrBk3zwQmpCMFxPw2B/Wr32v0/hEk8w44Uk71soG+x@lists.infradead.org
+X-Gm-Message-State: AB4q+uG/yd036sKu4b9bfrkB5oU1M5zAZSX1Jd4Yql2yVddpOucO1aIK
+	6OTEj9aU01xKMx4tivoOB/DFKW5NH3j2lZLpASXBYp3VOrp7MFNMyz1yit8FQ6Hz40ABT/7K5xu
+	zPg==
+X-Received: from edea12.prod.google.com ([2002:a05:6402:a18c:b0:6b8:8131:beb5])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6402:3712:b0:6b4:9919:b54
+ with SMTP id 4fb4d7f45d1cf-6c16db2eb01mr2581085a12.42.1797018328182; Fri, 11
+ Dec 2026 11:45:28 -0800 (PST)
+Date: Fri, 11 Dec 2026 20:45:09 +0100
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261211-mm-zero-thp-tags-with-data-v1-0-7503207c0d31@google.com>
+X-B4-Tracking: v=1; b=H4sIAMZSHGsC/02NOQ7CMBAAvxK5ZiWfMclXEIXJ7hIXObDNIRB/x
+ 0AB5Uwx8xCZUqQs+uYhEl1ijstcQW0aMYxhPhJErCy01K3ScgvTBHdKC5RxhRKOGa6xjIChBOi
+ 4w+C7Fq2xogbWRBxvn/hu/+VEp3N9lK/8Lfrmf4CE57XqORZYZuBEBMYiB2rRG9n1F/XuH0ImG JZpiqVv3CCd9vag2TqyW/TKMpNU2hnDSlo02Hp0LPbP5ws3bog09gAAAA==
+X-Change-Id: 20261208-mm-zero-thp-tags-with-data-9f9da796d434
 X-Mailer: b4 0.14.3
-Message-ID: <20261211-mm-zero-thp-tags-with-data-v1-1-7503207c0d31@google.com>
-Subject: [PATCH 1/4] mm: Pass gfp to user_alloc_needs_zeroing()
+Message-ID: <20261211-mm-zero-thp-tags-with-data-v1-0-7503207c0d31@google.com>
+Subject: [PATCH 0/4] mm: Zero anon THP tags together with data on fault
 From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
 To: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, Hugh Dickins <hughd@google.com>, 
 	Catalin Marinas <catalin.marinas@arm.com>, Ryan Roberts <ryan.roberts@arm.com>
@@ -88,8 +89,8 @@ Cc: Will Deacon <will@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_114532_219298_99DD9790 
-X-CRM114-Status: GOOD (  20.65  )
+X-CRM114-CacheID: sfid-20261211_114531_118797_98CEE606 
+X-CRM114-Status: GOOD (  26.37  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -110,146 +111,333 @@ X-Spam-Status: No, score=-27.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-user_alloc_needs_zeroing() controls whether user pages get zeroed and is
-commonly called on pages that were just allocated. The allocator can
-zero pages itself, in which case there is no need to zero them again.
+(Based on my series skipping user folio zeroing with init_on_free=3D1 [1])
 
-Therefore, pass to it the GFP flags for the allocation it is being
-called to evaluate, such that it can detect whenever the allocator
-already zeroed the page and return false accordingly.
+The arm64 MTE ISA supports clearing both data and tags at the same time.
 
-Note that it already covered the special case init_on_alloc=3D1, so this
-only further extends this pattern. Architectures with aliasing caches
-are not affected. It's also worth pointing out that the comments above
-the calls to this helper from vma_alloc_anon_folio_pmd() and
-alloc_anon_folio() were already describing what this change implements.
+In fact, vma_alloc_zeroed_movable_folio() already makes use of those for
+PROT_MTE by passing (__GFP_ZERO | __GFP_ZEROTAGS) during its handling of
+order-0 anonymous faults.
 
-Update the callers, none of which currently allocates with __GFP_ZERO.
+However, anonymous mTHP faults (alloc_anon_folio()) and PMD THP faults,
+including huge-zero CoW (vma_alloc_anon_folio_pmd()), clear data during
+a first pass using the arch-agnostic machinery and then arm64 hooks a
+second tag-only pass (mte_sync_tags()) during the mm calls for creating
+the page table entries i.e. while a page table lock is held.
 
-This enables the helper to adapt to future changes to the GFP flags.
+This uses CPUs in a way they were not intended (details below), leading
+to very inefficient code, and also causes noticeable delays to
+concurrent user accesses and preempting tasks, while the whole folio is
+being traversed.
+
+Instead, this series delegates tag clearing to the allocator, similar to
+order-0, and automatically skips the later tag-only loops, since they
+detect that the pages have already been tagged.
+
+This results in tremendous userspace-visible gains during faults and
+mmap(MAP_POPULATE), for both single-threaded and concurrent accesses,
+along with more responsive CPUs.
+
+# Patches & Acknowledgment
+
+Before diving into the improvements, I would like to clarify that I have
+gone through some of the previous conversations on this topic,
+specifically how Ryan originally had implemented the single-pass
+data+tag clearing [2] then later agreed to postpone it ("arm64 will lose
+the MTE optimization but that can be added back later if needed" [3]) as
+he "was advised to keep it simple and follow the existing pattern" [4].
+
+I am also aware of David's opinion that "folio zeroing is a mess", that
+"random optimizations [...] [are] just bad", and, above all, that we
+"should not be [...] slapping more special casing on top" [5].
+
+Unfortunately, I am afraid that this is exactly what I'm doing here...
+
+But I'm hoping that the large performance improvements, minimal code
+change, reuse of existing infrastructure, introduction of (almost) no
+additional tech debt, and absence of impact on non-arm64 architectures
+or non-MTE arm64 are convincing enough to get this accepted.
+
+In more details:
+
+- patch 1 makes folio_zero_user() be skipped on zero-allocated folios
+- patch 2 introduces a thin abstraction for VM_MTE detection
+- patch 3 zero-allocates (data+tag) anonymous VM_MTE mTHP folios
+- patch 4 zero-allocates (data+tag) anonymous VM_MTE PMD THP folios
+
+Note that even with this series, init_on_free=3D1 still clears data (on
+free) and tags (on alloc) in separate passes. This will be handled in a
+later series.
+
+# Performance Gains
+
+## Page Clearing Speedup
+
+Starting with the obvious: two passes mean more work than a single one.
+As we would naively expect, the smallest speedup I measure when moving
+to a single-pass loop is ~2x (except C1-Ultra).  However, many cores
+show much more interesting second-order microarchitecture-dependent
+gains, which I analyse below.
+
+### Hardware Microbenchmark
+
+For those not interested in the details, here are the results of a
+custom microbenchmark comparing a single data+tag loop (DC GZVA) with a
+data loop (DC ZVA) immediately followed by a tag loop (STGM), as done by
+the kernel for (m)THP today, over contiguous buffers of 64 KiB and 2 MiB
+which are either "cold" in cache (pre-invalidated to PoC) or "warm" in
+data and tags (loop with one tag-checked read per line), on each CPU
+found on the MTE-capable Google Tensors G3 through G6, see [6] for
+further details on the methodology:
+
+                           64 KiB                     2 MiB
+                  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D
+  [SoC:CPU]Model     warm         cold          warm         cold
+  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+  [G3:3]A510      4.28-4.30x   4.04-4.07x       3.33x        3.52x
+  [G4:3]A520      3.01-3.02x      3.34x         3.20x        3.10x
+  [G5:1]A520      3.79-3.80x      3.49x         3.17x        3.49x
+  [G3:7]A715      1.96-1.97x      2.16x         2.33x        3.20x
+  [G4:6]A720         1.94x        2.72x         2.34x        3.06x
+  [G5:4]A725         2.54x     3.06-3.07x       2.32x     3.29-3.30x
+  [G5:6]A725         2.54x     3.01-3.02x       2.33x     3.30-3.31x
+  [G6:1]C1-Pro       1.94x        2.16x         2.77x        7.42x
+  [G6:5]C1-Pro       1.94x        2.15x      2.81-2.82x      8.49x
+  [G3:8]X3        2.19-2.20x      8.01x      3.54-3.57x      5.95x
+  [G4:7]X4           2.10x        1.99x         5.07x        2.17x
+  [G5:7]X4        2.11-2.12x      2.01x         5.14x        2.14x
+  [G6:6]C1-Ultra  2.05-2.06x   1.01-1.04x    4.74-4.75x   1.43-1.45x
+  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+### Userspace Speedup: perf bench
+
+To measure real-world user-visible fault speedups, this series was A/B
+tested on an android16-6.12 kernel (compatible with every device) with
+[6] backported, booted with init_on_alloc=3D0 init_on_free=3D0, and with th=
+e
+same 64 KiB and 2 MiB sysfs config, CPU and frequency pinning, and $SZ
+and $LOOPS values as [1]:
+
+      # '--prot' introduced by [7] and 'populate-only' by [8]
+      taskset -c $CPU perf bench -f simple mem mmap -f populate-only \
+          --prot read,write,mte -s $SZ -l $LOOPS
+
+This speeds up the perf-reported measurements as follows:
+
+                           64 KiB                      2 MiB
+                  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D
+  [SoC:CPU]Model     warm         cold          warm         cold
+  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+  [G3:3]A510       1.42-1.48x     1.69x         1.92x      2.15-2.19x
+  [G4:3]A520       1.58-1.69x   1.96-2.03x    2.12-2.20x     2.33x
+  [G5:1]A520         1.59x        1.93x         2.11x        2.29x
+  [G3:7]A715       1.44-1.65x   2.47-2.64x    2.01-2.29x   3.59-3.84x
+  [G4:6]A720         1.68x        2.75x         1.53x      3.35-3.41x
+  [G5:4]A725       1.60-1.87x   2.86-2.89x    1.55-1.72x   2.91-3.07x
+  [G5:6]A725       1.58-1.86x     2.85x       1.52-1.75x   2.97-3.13x
+  [G6:1]C1-Pro       1.87x      3.07-3.41x      2.18x        4.68x
+  [G6:5]C1-Pro       1.82x      3.47-3.50x      2.18x      4.64-4.76x
+  [G3:8]X3         1.40-1.60x   2.55-2.66x    0.74-1.03x   1.46-1.55x
+  [G4:7]X4           1.56x        1.37x       2.22-2.25x   1.46-1.49x
+  [G5:7]X4         1.50-1.58x   1.27-1.51x    1.85-1.90x   1.10-1.29x
+  [G6:6]C1-Ultra   1.52-1.63x     0.54x         1.79x        0.56x
+  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+Note the discrepancies in speedup with the micro-benchmark. Beyond
+Amdahl's law, those are mostly caused by the arm64 handling of (m)THP
+clearing, which happens piecewise with a barrier at each order-0 page
+while the micro-benchmark traverses the whole range uninterrupted. This
+is addressed in an arm64 follow-up series.
+
+### Microarchitectural Analysis
+
+The following is my understanding based on PMU captures.
+
+First, when the kernel zeroes data today (DC ZVA), most cores completely
+bypass L1D, going straight to L2 (or even beyond) instead. This is not
+only faster than stalling on L1D misses but also avoids thrashing the
+entries, which would impact the rest of the system.
+
+No CPU I've evaluated is capable of doing something similar for tag-only
+accesses. AFAIU, it could theoretically be possible (bypassing straight
+to the bus), but HW folks probably didn't expect SW to commonly write
+tags without benefiting from the corresponding data being fetched i.e.
+the kernel's current behavior when faulting in PROT_MTE (m)THPs.
+
+As a result, the tag-only loop (STGM) triggers _data_ RFO and stalls on
+L1D cache misses because it must first load data+tag to be able to zero
+the tag of the L1 entry in place, which eventually gets written back.
+This is slow (stalls on cache misses) and thrashes L1D entries for
+everyone to suffer.
+
+Since the tag+data instructions (DC GZVA, STZGM) support the same bypass
+behavior as the data-only DC ZVA, unifying the two passes into one fully
+addresses those issues, setting the tags directly in L2 and leaving
+unrelated L1D entries untouched.
+
+For example, this is how the Cortex-A520 sees speedups of over 3x.
+
+If the core is capable of a write-streaming mode that also bypasses L2
+then the same happens one level deeper: data-only and data+tag are fast
+while tag-only thrashes L2 entries and stalls on bus accesses. Here, the
+impact is much more dramatic since the data RFO must fetch from the SLC
+(when available) or main memory.
+
+This is how the Cortex-X3 and C1-Pro have a massive ~8x speedup.
+
+Note that even when the pages are warm in L2, PMUs show that tag-only
+still causes L2 line allocations on some cores (such as the Cortex-A7xx)
+while tag+data doesn't. Also, if a core's DC ZVA never bypasses L1D
+(e.g. Cortex-A510) and if the range to be cleared is large enough w.r.t.
+its caches, the data-only pass essentially guarantees that the tag-only
+pass will systematically miss in the caches, since both use the same
+address order.
+
+## Page Table Lock Contention
+
+In the following, I evaluate this series under init_on_free=3D1 such that
+the allocator only has the tags left to clear. As a result, the gains
+covered above from merging the two passes can't skew the results, which
+enables us to isolate the effect of moving the tag-only loop out of the
+PTL section.
+
+We also set 'hugepages-2048kB=3Dalways', and all other sizes to 'never'.
+
+### Inter-Thread Bottleneck Speedup
+
+We first run the multi-threaded test pinned on each cluster:
+
+      taskset -c $CLUSTER_CPUS perf bench -f simple mem mmap \
+          -f populate-only --prot read,write,mte -p 4KB -s 64MB \
+          -l 4 -t $CLUSTER_SIZE
+
+producing the following improvements to the perf results:
+
+            [SoC:CPUs]Model     2T        3T       4T
+            =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=
+=3D=3D   =3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D
+            [G3:0-3]A510         ~       1.17x    1.25x
+            [G4:0-3]A520       1.19x     1.21x    1.16x
+            [G3:4-7]A715       1.21x     1.25x    1.24x
+            [G4:4-6]A720       1.21x     1.15x     N/A
+            [G5:2-4]A725       1.23x     1.23x     N/A
+            [G6:2-5]C1-Pro     1.25x     1.15x    1.34x
+            =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=
+=3D=3D   =3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D
+
+### Wakeup Latency Speedup
+
+As mte_sync_tags() also runs with preemption disabled, we measure the
+impact on wakeup latency by continuously faulting VM_MTE THPs on a CPU:
+
+    while true; do taskset -c $CPU perf bench --prot ...,mte ...; done
+
+while simultaneously probing
+
+    cyclictest -t 1 -p 80 -a $CPU -i 200 -m -D 10s -h 5000 -q
+
+giving the following improvements in latency:
+
+    [SoC:CPU]Model      p99       p99.9       max
+    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D  =
+ =3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D
+    [G3:3]A510         4.86x      4.71x      5.17x
+    [G4:3]A520         2.61x      2.57x      2.26x
+    [G5:1]A520         3.08x      2.39x      1.24x
+    [G3:7]A715         8.78x      7.98x      2.60x
+    [G4:6]A720         3.29x      3.19x      1.74x
+    [G5:4]A725         5.21x      4.14x      1.40x
+    [G6:5]C1-Pro      41.03x     30.19x      1.54x
+    [G3:8]X3           9.96x      8.08x      0.65x
+    [G4:7]X4           5.10x      4.98x      2.59x
+    [G5:7]X4           6.77x      4.09x      0.79x
+    [G6:6]C1-Ultra    24.87x     18.23x      2.99x
+    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D  =
+ =3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D
+
+Note that 'max' reflects single-sample IRQ spikes visible even in the
+idle and non-MTE baselines, mentioned here only for completeness.
+
+[1]: https://lore.kernel.org/all/20261211-mm-dedupe-init-on-free-v1-0-5cbb1=
+2ae5325@google.com
+[2]: https://lore.kernel.org/all/20230626171430.3167004-3-ryan.roberts@arm.=
+com
+[3]: https://lore.kernel.org/all/b2c81404-67df-f841-ef02-919e841f49f2@arm.c=
+om
+[4]: https://lore.kernel.org/all/5216caaf-1fcf-4715-99c3-521e2a1cc756@arm.c=
+om
+[5]: https://lore.kernel.org/all/afb14c99-162c-4c36-b1ef-fe971678f6b9@kerne=
+l.org
+[6]: https://lore.kernel.org/all/20261201-mte-page-optim-v1-0-322b9e4096c7@=
+google.com
+[7]: https://lore.kernel.org/all/20261201-perf-prot-mte-v1-0-4dc4e1da7460@g=
+oogle.com
+[8]: https://lore.kernel.org/all/20261201-perf-populate-only-v1-1-5053b83e6=
+45c@google.com
+
+To: David Hildenbrand <david@kernel.org>
+To: Zi Yan <ziy@nvidia.com>
+To: Hugh Dickins <hughd@google.com>
+To: Catalin Marinas <catalin.marinas@arm.com>
+To: Ryan Roberts <ryan.roberts@arm.com>
+Cc: Will Deacon <will@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Nico Pache <nico.pache@linux.dev>
+Cc: Dev Jain <dev.jain@arm.com>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Lance Yang <lance.yang@linux.dev>
+Cc: Usama Arif <usama.arif@linux.dev>
+Cc: Kiryl Shutsemau <kas@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Matthew Wilcox <willy@infradead.org>
+Cc: Michael S. Tsirkin <mst@redhat.com>
+Cc: Samridh <samridh@modal.com>
+Cc: linux-mm@kvack.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
 
 Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 ---
- include/linux/highmem.h | 5 +++--
- include/linux/mm.h      | 4 ++--
- mm/huge_memory.c        | 2 +-
- mm/memory.c             | 2 +-
- mm/shmem.c              | 5 ++++-
- 5 files changed, 11 insertions(+), 7 deletions(-)
+Pierre-Cl=C3=A9ment Tosi (4):
+      mm: Pass gfp to user_alloc_needs_zeroing()
+      mm: Introduce vma_can_zero_tags() abstraction
+      mm: Zero tags along data on anon mTHP allocation
+      mm: Zero tags along data on anon PMD THP alloc
 
-diff --git a/include/linux/highmem.h b/include/linux/highmem.h
-index c3240f70471d..17c3a588d619 100644
---- a/include/linux/highmem.h
-+++ b/include/linux/highmem.h
-@@ -321,9 +321,10 @@ struct folio *vma_alloc_zeroed_movable_folio(struct vm=
-_area_struct *vma,
- 				   unsigned long vaddr)
- {
- 	struct folio *folio;
-+	gfp_t gfp =3D GFP_HIGHUSER_MOVABLE;
-=20
--	folio =3D vma_alloc_folio(GFP_HIGHUSER_MOVABLE, 0, vma, vaddr);
--	if (folio && user_alloc_needs_zeroing())
-+	folio =3D vma_alloc_folio(gfp, 0, vma, vaddr);
-+	if (folio && user_alloc_needs_zeroing(gfp))
- 		clear_user_highpage(&folio->page, vaddr);
-=20
- 	return folio;
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index 5ed148df78c5..c7d4128102da 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -5667,7 +5667,7 @@ static inline void mseal_mmap_page_zero(void) {}
-  * user_alloc_needs_zeroing checks if a user folio from page allocator nee=
-ds to
-  * be zeroed or not.
-  */
--static inline bool user_alloc_needs_zeroing(void)
-+static inline bool user_alloc_needs_zeroing(gfp_t gfp)
- {
- 	/*
- 	 * for user folios, arch with cache aliasing requires cache flush and
-@@ -5677,7 +5677,7 @@ static inline bool user_alloc_needs_zeroing(void)
- 	if (cpu_dcache_is_aliasing() || cpu_icache_is_aliasing())
- 		return true;
-=20
--	return !want_init_on_alloc(0) && !want_init_on_free();
-+	return !want_init_on_alloc(gfp) && !want_init_on_free();
- }
-=20
- int arch_get_shadow_stack_status(struct task_struct *t, unsigned long __us=
-er *status);
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 5cc21030aa6c..5d3abfbbaa27 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -1385,7 +1385,7 @@ static struct folio *vma_alloc_anon_folio_pmd(struct =
-vm_area_struct *vma,
- 	* make sure that the page corresponding to the faulting address will be
- 	* hot in the cache after zeroing.
- 	*/
--	if (user_alloc_needs_zeroing())
-+	if (user_alloc_needs_zeroing(gfp))
- 		folio_zero_user(folio, addr);
- 	/*
- 	 * The memory barrier inside __folio_mark_uptodate makes sure that
-diff --git a/mm/memory.c b/mm/memory.c
-index 7a0ed3a9ed2d..19b689889455 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -5519,7 +5519,7 @@ static struct folio *alloc_anon_folio(struct vm_fault=
- *vmf)
- 		 * that the page corresponding to the faulting address
- 		 * will be hot in the cache after zeroing.
- 		 */
--		if (user_alloc_needs_zeroing())
-+		if (user_alloc_needs_zeroing(gfp))
- 			folio_zero_user(folio, vmf->address);
- 		return folio;
- next:
-diff --git a/mm/shmem.c b/mm/shmem.c
-index 5f43bce205ff..09657868401d 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -2819,6 +2819,7 @@ static int shmem_get_folio_gfp(struct inode *inode, p=
-goff_t index,
- 	struct folio *folio;
- 	int error;
- 	bool alloced;
-+	gfp_t alloc_gfp;
- 	unsigned long orders =3D 0;
-=20
- 	if (WARN_ON_ONCE(!shmem_mapping(inode->i_mapping)))
-@@ -2904,6 +2905,7 @@ static int shmem_get_folio_gfp(struct inode *inode, p=
-goff_t index,
- 			if (folio_test_pmd_mappable(folio))
- 				count_vm_event(THP_FILE_ALLOC);
- 			count_mthp_stat(folio_order(folio), MTHP_STAT_SHMEM_ALLOC);
-+			alloc_gfp =3D huge_gfp;
- 			goto alloced;
- 		}
- 		if (PTR_ERR(folio) =3D=3D -EEXIST)
-@@ -2918,6 +2920,7 @@ static int shmem_get_folio_gfp(struct inode *inode, p=
-goff_t index,
- 		folio =3D NULL;
- 		goto unlock;
- 	}
-+	alloc_gfp =3D gfp;
-=20
- alloced:
- 	alloced =3D true;
-@@ -2939,7 +2942,7 @@ static int shmem_get_folio_gfp(struct inode *inode, p=
-goff_t index,
- 		long i, n =3D folio_nr_pages(folio);
-=20
- 		/* init_on_alloc already zeroed a new folio. */
--		if (!alloced || user_alloc_needs_zeroing()) {
-+		if (!alloced || user_alloc_needs_zeroing(alloc_gfp)) {
- 			for (i =3D 0; i < n; i++)
- 				clear_highpage(folio_page(folio, i));
- 			flush_dcache_folio(folio);
+ arch/arm64/mm/fault.c   |  2 +-
+ include/linux/highmem.h |  5 +++--
+ include/linux/mm.h      | 10 ++++++++--
+ mm/huge_memory.c        |  5 ++++-
+ mm/memory.c             |  6 +++++-
+ mm/shmem.c              |  5 ++++-
+ 6 files changed, 25 insertions(+), 8 deletions(-)
+---
+base-commit: 5c05274b2f45e48d714ffe012533f104d3d67d5f
+change-id: 20261208-mm-zero-thp-tags-with-data-9f9da796d434
+prerequisite-change-id: 20261208-mm-dedupe-init-on-free-34dfae6d7309:v1
+prerequisite-patch-id: 3fbe62141931ca1a69d788220e60e700bbab407a
+prerequisite-patch-id: 7553e0734748e09d54250b96952d1cbc69191e85
 
+Best regards,
 --=20
-2.56.1.987.g2ec0ab4260-goog
+Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 
 
