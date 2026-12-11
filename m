@@ -2,71 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8511606A331
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 16:29:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 011AC606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 16:29:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LiBkWfe9;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMk92yAg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=msqtMVDL;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=TT0BfJKa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=WR4UM7fV3X3CCUylkhf/Wty9Rwv+zJXcts1C2cg0fCY=; b=LiBkWfe9oJkMDq
-	zyPQrGBMIHSKd4t3HRVcHccYFX2pbKFj6vEWHT3V3BxfrK7maLVAsJESAxMeW6MbRJbjDK37+t7d+
-	qxa7Wl4IldwQW/lBFujWlQKZDVX5CraXGCtnPZY0wBt++U20RcfMxQPVcnat7SOPOumC/HxC0RHfP
-	dI9fKCYzJT13Eu/BOM4VGl0cR2kOGX9PPwr2fyQgG13mWC2QgfsdK4exUvR9wJlpNlhRs+7soQFkV
-	8b9frnKEJVZ6AI832Yth67ykhs6VusNKNVyT61SiVUl1eS7aJMogS4lNV+9qkDP6oJ2nweXGDe66s
-	rCeTBF6pZEOqjrKq4AfA==;
+	List-Owner; bh=+blxTaKbmTxdHg3FaltMf296XX54d03qD/42Yw7HdRw=; b=msqtMVDLFVWbaL
+	jUQgLkbV+8VY6943HS+3QXYyJmI0zcQ+JkfIvFRxOm90qF4wncxhBMS6cIpUo6zBPcYvoU/vi9BIx
+	FaAIEZqBDaDS9hB0Wxguwapq0wvHI4kTWiCwDVqjRbIWBRwkeNe7WI4kXEUkh0hsyV6hoU5iWVAfA
+	cSYzb8VyCYtYh75a9kTlf8Vn16nobIPiocHvop0yI9alAh09IKWAdRGytLRjof2Qu+m9/JIkaUXEF
+	zq5v/GDHGMEI9j94k2OEzxCidBbpAvbS6R6ZrIUZJKkibIzS71wz+sdNnjw5EPK1ph4JLzaKsODBp
+	M7DhYOucRiAlCsb8nyzA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc3Up-00000001KNq-3gUR;
-	Fri, 11 Dec 2026 16:29:23 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xc3VD-00000001Kdw-0Zg5;
+	Fri, 11 Dec 2026 16:29:47 +0000
+Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc3Uo-00000001KLi-0dSF;
-	Fri, 11 Dec 2026 16:29:22 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9861E6372F;
-	Fri, 11 Dec 2026 16:29:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E98021F01563;
-	Fri, 11 Dec 2026 16:29:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006561;
-	bh=WR4UM7fV3X3CCUylkhf/Wty9Rwv+zJXcts1C2cg0fCY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QMk92yAgN9T1mqWtehouTSvNbeIfy4fGs4BFpNeu6n5cFYMzk+YCNdht2h/VN/LOP
-	 CBCnoUS6pAJfVVVUo5wdVjivCtMQHVFSsuaA9UMeUJEXzCmatLXtl8q0+dAGCDX4X9
-	 8jpn3Z+WBubdO3bN3qEda1xZwgSX0mGUnWfxmr++JkvhZPKEBqxsKA0ScI+9EaZ7D8
-	 8l87+eF16c/4kLnM3DI8ImGnl1wIyF4y+C7NL58bQFTu7/6Oqj6pj4VbZMewT8lVwF
-	 DVqcCVpfm18ANsdSYLW4JCsg0xDt4HHdCxDSl9JlLJyFRjcZxmPDR4xVkq0eBTPXKW
-	 IqH0n6qRkLCcw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Ryder Lee <ryder.lee@mediatek.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Honghui Zhang <honghui.zhang@mediatek.com>,
-	linux-pci@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH 11/12] PCI: mediatek: Tear down port IRQs and domains on probe failure
-Date: Fri, 11 Dec 2026 16:26:20 +0000
-Message-ID: <20261211162734.32596-12-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261211162734.32596-1-lee@kernel.org>
-References: <20261211162734.32596-1-lee@kernel.org>
+	id 1xc3V9-00000001Kas-2EFp
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 11 Dec 2026 16:29:45 +0000
+Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so10091585e9.3
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 08:29:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797006581; x=1797611381; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+blxTaKbmTxdHg3FaltMf296XX54d03qD/42Yw7HdRw=;
+        b=TT0BfJKamHxokwqShA0lQUgFBU0MQujG4XnLTcFQaoMoMcu0zGZ3gnfXKay7oD1gbi
+         6gC5D1fVXYIyiLGifCxqs+YuYzLKc4Wr33mNe6ZAd+2iEsBupqA1dnWTiw+eWFAZhmfx
+         kzcdHmwEJJSIKJhI2v1sTYED7gqzOEFQvVI2UF9i0hXyZb9uPujRn7+CBQkJopZJlSdq
+         x33XX6YJIPgbk2r4dn8O0Ra7dk6QmVFsbC+7ZS5o06hV6zUtJwF4FSbK567dQoTwK751
+         zG4AIUiGN2h5PNh2Oy+XMpUCK9uvogvXoBsmDcgnioSlCVpCGvuZyEcHzE8pQha+djBn
+         WM7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797006581; x=1797611381;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+blxTaKbmTxdHg3FaltMf296XX54d03qD/42Yw7HdRw=;
+        b=RkM841sMbAgGi1tgS/PCTw3AmW4cuqrFNyU5F9Uy6KCSxVTKWnMdz7QV8gQdCpNI26
+         bOi5K05z/YKQcIc7MBeoeh8yH62z9RJ1YDCnwiaTX7dQOKWtvJOcY7LPMcXQYTNMyD5E
+         10JEOFnUbu3zulBPzLQy+LBDnHG6PVGs1AsGcsig6grDZYtjPc7820hapVVY7QzvKMD4
+         CgUB4bLl4Fxwx2mnXNsUyACpfqLLfQAn/0aOgkXzxZKE50AqJEBIBZR7sOcZA3zW0c5l
+         5eZohy7iBBI/g6X23eaBcdfsMXjIWqhc2einpaI6Qv3C6/wikVIlXNRfRazLnEIFYRPo
+         VT/A==
+X-Forwarded-Encrypted: i=1; AL+hErGedaiBtJiaD3PxEtFtr17GIsAXFmtSvvEG5KVq4G8bYdCADo3cfJH0Ht2QOk2CJttK2w6590KVOXWa+oFZ7Sw7@lists.infradead.org
+X-Gm-Message-State: APuU4Z819i0nyYJRq2nK2znRTIz0OY0FG6UwSQuBI29RWXNf0N90v2Zo
+	TWiYGBcwoboOYH8N2i2mqWUbvpwwW3uA0i1r32XwBM8/4XiSjYsHgzOKmCK8CXSGzyQ=
+X-Gm-Gg: AZFdTZedS8drA0ybyz2+rahoYYp5xUM4zC+5kEEvsUM8RwL1PAy9W7NsJHHxCFBkCxi
+	hZt+7np762toJD15toU22DY4DbA8p5BYapdqeHwE4RL1I343EFE69ilswCuh7h1dUOGXMD+WTZp
+	m4DksAONoQLLkif6dD5vg3suV+uEz4o9RdlWhJKjnbHdHabvFNtYoopnRZ2hGk732RUyFKnzzU2
+	6WVmgiPld9fbjNWomQS91mo6vltpvaHUN4K090JKnpy2qnjn35OLjHSc9QYkNRGvXJf1Feltyzm
+	mBv28Y42bxdstv5EpuLTxJAWKyQ8l3LU+AicTJoqKnDIqufDHwvjtaVW1EehvDVZmlMOsxc57ut
+	lzlJ+5Yz4JDKgcxCH4kllNOJOXoyPFWW+7SnyvLFojMp6oN2VL5djsYdoZLJfw12gGdmzS9HERG
+	4atnIiYskzeBukG/L+878hgJkmp/G3LsjeIXS9SjoJK26l3+bkybkSWyL/xFlQXTBF127NOFeWR
+	pzZGQnQMWNcMWfFQZoi3hBj5gjfb9PlMdZsmn5qQ2MAK09rs29OnxxCMNhbknz6omm1Gys9LMCt
+	D17jlG3HFmeVfKpBmuN8cPf4513GUypaka1dBA==
+X-Received: by 2002:a05:600c:6995:b0:4bb:d46d:a400 with SMTP id 5b1f17b1804b1-4bc27a47310mr64536645e9.25.1797006581309;
+        Fri, 11 Dec 2026 08:29:41 -0800 (PST)
+Received: from [10.11.12.111] ([79.115.63.240])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34290bd2esm7108966f8f.47.2026.12.11.08.29.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 08:29:40 -0800 (PST)
+Message-ID: <84b1f79e-b57a-4ed0-aea5-54b678da4032@linaro.org>
+Date: Fri, 11 Dec 2026 18:29:39 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 4/4] mailbox: goog-mba: Introduce the goog-mba mailbox
+ driver
+To: Douglas Anderson <dianders@chromium.org>,
+ Jassi Brar <jassisinghbrar@gmail.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+ Joonwon Kang <joonwonkang@google.com>,
+ =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+ Subhash Jadavani <sjadavani@google.com>, Lucas Wei <lucaswei@google.com>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ Brian Norris <briannorris@chromium.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, Kees Cook <kees@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, linux-hardening@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
+ Juan Yescas <jyescas@google.com>
+References: <20261211025619.3129204-1-dianders@chromium.org>
+ <20261210185604.v4.4.I5cef580a62c86ba6c3465ad336fa509afbdf1476@changeid>
+Content-Language: en-US
+From: Tudor Ambarus <tudor.ambarus@linaro.org>
+In-Reply-To: <20261210185604.v4.4.I5cef580a62c86ba6c3465ad336fa509afbdf1476@changeid>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261211_082943_610882_5DF7A08F 
+X-CRM114-Status: GOOD (  18.17  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,142 +115,85 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mtk_pcie_setup_irq() creates the INTx and MSI IRQ domains before
-calling platform_get_irq(), leaking those domains if IRQ lookup fails,
-and mtk_pcie_probe() omits mtk_pcie_irq_teardown() on the
-put_resources error path, leaving chained handlers and IRQ domains
-pointing to devm-freed port structures.
+Hi, Douglas,
 
-Fetch port->irq before creating the IRQ domains, guard port->irq > 0
-with synchronize_rcu() between clearing the chained handler and handler
-data in mtk_pcie_irq_teardown_port(), and invoke
-mtk_pcie_irq_teardown() on the probe error path.
+Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
 
-Fixes: b099631df160 ("PCI: mediatek: Add controller support for MT2712 and MT7622")
-Closes: https://sashiko.dev/#/bug/linux-883b688b-ee6e-4096-8297-7bb6fe1df17b
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/pci/controller/pcie-mediatek.c | 41 +++++++++++++++++---------
- 1 file changed, 27 insertions(+), 14 deletions(-)
+A few comments below, none blocking.
 
-diff --git a/drivers/pci/controller/pcie-mediatek.c b/drivers/pci/controller/pcie-mediatek.c
-index 788396fe9c43..c205737fe419 100644
---- a/drivers/pci/controller/pcie-mediatek.c
-+++ b/drivers/pci/controller/pcie-mediatek.c
-@@ -542,7 +542,11 @@ static void mtk_pcie_enable_msi(struct mtk_pcie_port *port)
- 
- static void mtk_pcie_irq_teardown_port(struct mtk_pcie_port *port)
- {
--	irq_set_chained_handler_and_data(port->irq, NULL, NULL);
-+	if (port->irq > 0) {
-+		irq_set_chained_handler(port->irq, NULL);
-+		synchronize_rcu();
-+		irq_set_handler_data(port->irq, NULL);
-+	}
- 
- 	if (port->irq_domain)
- 		irq_domain_remove(port->irq_domain);
-@@ -552,7 +556,8 @@ static void mtk_pcie_irq_teardown_port(struct mtk_pcie_port *port)
- 			irq_domain_remove(port->inner_domain);
- 	}
- 
--	irq_dispose_mapping(port->irq);
-+	if (port->irq > 0)
-+		irq_dispose_mapping(port->irq);
- }
- 
- static void mtk_pcie_irq_teardown(struct mtk_pcie *pcie)
-@@ -658,12 +663,6 @@ static int mtk_pcie_setup_irq(struct mtk_pcie_port *port,
- 	struct platform_device *pdev = to_platform_device(dev);
- 	int err;
- 
--	err = mtk_pcie_init_irq_domain(port, node);
--	if (err) {
--		dev_err(dev, "failed to init PCIe IRQ domain\n");
--		return err;
--	}
--
- 	if (of_property_present(dev->of_node, "interrupt-names"))
- 		port->irq = platform_get_irq_byname(pdev, "pcie_irq");
- 	else
-@@ -672,6 +671,12 @@ static int mtk_pcie_setup_irq(struct mtk_pcie_port *port,
- 	if (port->irq < 0)
- 		return port->irq;
- 
-+	err = mtk_pcie_init_irq_domain(port, node);
-+	if (err) {
-+		dev_err(dev, "failed to init PCIe IRQ domain\n");
-+		return err;
-+	}
-+
- 	irq_set_chained_handler_and_data(port->irq,
- 					 mtk_pcie_intr_handler, port);
- 
-@@ -1262,24 +1267,26 @@ static int mtk_pcie_setup(struct mtk_pcie *pcie)
- 	if (slot < 0) {
- 		for_each_available_child_of_node_scoped(node, child) {
- 			err = of_pci_get_devfn(child);
--			if (err < 0)
--				return dev_err_probe(dev, err, "failed to get devfn\n");
-+			if (err < 0) {
-+				err = dev_err_probe(dev, err, "failed to get devfn\n");
-+				goto err_irq_teardown;
-+			}
- 
- 			slot = PCI_SLOT(err);
- 
- 			err = mtk_pcie_parse_port(pcie, child, slot);
- 			if (err)
--				return err;
-+				goto err_irq_teardown;
- 		}
- 	} else {
- 		err = mtk_pcie_parse_port(pcie, node, slot);
- 		if (err)
--			return err;
-+			goto err_irq_teardown;
- 	}
- 
- 	err = mtk_pcie_subsys_powerup(pcie);
- 	if (err)
--		return err;
-+		goto err_irq_teardown;
- 
- 	/* enable each port, and then check link status */
- 	list_for_each_entry_safe(port, tmp, &pcie->ports, list) {
-@@ -1295,6 +1302,10 @@ static int mtk_pcie_setup(struct mtk_pcie *pcie)
- 		mtk_pcie_subsys_powerdown(pcie);
- 
- 	return 0;
-+
-+err_irq_teardown:
-+	mtk_pcie_irq_teardown(pcie);
-+	return err;
- }
- 
- static int mtk_pcie_probe(struct platform_device *pdev)
-@@ -1337,8 +1348,10 @@ static int mtk_pcie_probe(struct platform_device *pdev)
- 	return 0;
- 
- put_resources:
--	if (!list_empty(&pcie->ports))
-+	if (!list_empty(&pcie->ports)) {
-+		mtk_pcie_irq_teardown(pcie);
- 		mtk_pcie_put_resources(pcie);
-+	}
- 
- 	return err;
- }
--- 
-2.56.1.987.g2ec0ab4260-goog
+> +/**
+> + * goog_mba_rxq_send_data() - Mailbox send_data op for RX queue mode.
+> + * @chan: The Linux mbox_chan structure associated with the mailbox.
+> + * @msg: Unused; TX is not supported on RX-only queued mailboxes.
+> + *
+> + * Return: Always -EINVAL.
+> + */
+> +static int goog_mba_rxq_send_data(struct mbox_chan *chan, void *msg)
+> +{
+> +	struct goog_mbox_info *goog_mbox = chan->con_priv;
+> +
+> +	dev_err_ratelimited(goog_mbox->mba->dev,
+> +			    "%pfwP: Cannot TX on RX-only queued mailbox\n",
+> +			    goog_mbox->mbox.fwnode);
+> +	return -EINVAL;
+
+maybe -EOPNOTSUPP?
+
+Either way the client never sees it: msg_submit() treats every
+send_data() error as "retry later", so a refused message stays at the
+head of the channel's queue, no tx_done() is called, and a blocking
+mbox_send_message() only returns -ETIME after the timeout.
+
+I think the core should fail messages the controller can never send:
+keep retrying -EBUSY, plus -EAGAIN and -ENOSPC which some controllers
+use for a full queue, but drop the message on any other error, report
+the error through tx_done() and a blocking mbox_send_message(), and go
+on with the next queued message. I can send a patch if that sounds
+useful.
+
+cut
+
+> +	/* Start with all interrupts disabled and cleared */
+> +	writel(0x0, goog_mbox->iomem + GOOG_MBA_CLIENT_IRQ_CONFIG);
+> +	writel(GOOG_MBA_CLIENT_IRQ_STATUS_MSG_INT | GOOG_MBA_CLIENT_IRQ_STATUS_ACK_INT,
+> +	       goog_mbox->iomem + GOOG_MBA_CLIENT_IRQ_STATUS);
+Sashiko flagged this on v3 and again on v4 (part 4 of
+https://sashiko.dev/#/patchset/20261211025619.3129204-1-dianders@chromium.org):
+the startup ops deliberately don't clear MSG_INT so pending RX messages
+aren't lost, but probe does, acking a message the remote posted before
+probe without reading it. Clear only ACK_INT here?
+
+> diff --git a/include/linux/mailbox/goog-mba-message.h b/include/linux/mailbox/goog-mba-message.h
+
+> + * 2. Queued RX mode (google,rx-queue-payload-words):
+> + *    Exposes a single receive-only channel backed by a hardware circular queue
+> + *    of fixed-size slots. TX is not supported (send_data() returns -EINVAL).
+cut
+
+> + *	  completion before sending regular messages; violating either ordering
+> + *	  requirement triggers a one-time kernel warning and returns -EBUSY
+> + *	  from send_data(). Setting @init on a non-queued mailbox is rejected
+> + *	  by send_data() with -EINVAL.
+The comments might let the reader think that the core does something with
+the failed, but it's not the case as per my goog_mba_rxq_send_data()
+comment.
+
+Maybe add a short paragraph on the overview and refer to it from both places,
+e.g:
+ * Refused messages: a message the driver cannot accept (TX on an RX queue,
+ * @init misuse, wrong payload size) is a client bug. The refusal is not
+ * reported through mbox_send_message() or tx_done(): the mailbox core keeps
+ * the message queued on the channel and may still transmit it later.
+
+Cheers,
+ta
 
 
