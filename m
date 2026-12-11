@@ -2,140 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A1D9606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 15:29:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D2B9606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 15:30:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OiHloBrr;
-	dkim=pass (2048-bit key, unprotected) header.d=variscite.com header.i=@variscite.com header.a=rsa-sha256 header.s=selector2 header.b=GQEToOcL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oUJgxLmZ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WyNgLxW6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=EBDiCe3P6He2XZJV3Cr5m4hxLll5ZTuHlW6WHpPQCA0=; b=OiHloBrrkSQFhmBotr5fTSu4mS
-	5kGKlJIGpnvLA0D0RNxnna0Hw/XVrzwrFggTAD9J1/KhOwJryC8+4Z+Kwp5iiZdCXQPvLLYPdX0vh
-	KGyD7B6glC4YIfx+RilH7ehhHHVvJv7FnLrYbtv3tRGEAtArFO+pbbKXt0lcjY6sBmRgulDlsUm8v
-	gWedFOV2MQCKaCLOps3sYZRl2Hs5JL68KIsGLA+cousASwGOF/dSfOxhqu6Kr1k2gy4nZ1xrymWb3
-	wNOoIcMFjfDpLhxGXB8g00ZTGPUfd0Mc9maUTl7cJ+ue+xHo6y4YmcJHZTQw0g874TE2rU0cBXamF
-	AzBNIy0Q==;
+	bh=xJWRLSEByigqbwDnp/Y9LKeBZ0zWtUmfsQEgs0Y4JdI=; b=oUJgxLmZiKkWBdo6ELX+MEJcoP
+	QUD9MAQPDiNkV+VzpFLjhxBxu5Kp8gwiMyFBdFjhtkA/loss9IJfjQgmqxVGCnV4Z8g93VQe4MmUT
+	yCj212iu/lDLZlZclzewQvggoM9FMFzSwRONmOz2PJofbY4yWz+WQI6E2sN5TsY1STh1nSaVFqAJo
+	CuBTAvw7D1dt2C2npEX2TMZO0BC+H9gSVpVKuKzEMHvZBANRUc6T9rxYdi1MAOkiu+SE2LU0XqMcq
+	Qx+7N+56rDXNjNmd2rFTlpXGYAGTl329YiSgI9Nl8RPPVCmsttPCBZeK/XgFwWPeD2uFF2ZnnKizY
+	k1I3j59g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc2YS-000000019y8-39RM;
-	Fri, 11 Dec 2026 15:29:04 +0000
-Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
+	id 1xc2Zp-00000001ADy-0bKs;
+	Fri, 11 Dec 2026 15:30:29 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc2YP-000000019wR-3xud
+	id 1xc2Zn-00000001ADq-38g6
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 15:29:03 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=oN6lvX46K6OU7etjan1W/1UtquzyuLv3q9rbNT3kX9A116K40fek53zm5vwQXd3MD+012H3adD2cMAnngJNJrXBjTdcxgX9uj2WObmLS4dx3ofu+MKZ4ljOt95aLegBspH6DLYIvvU9onbwXsFxgqE0A/jUo2St2AtFlCJB5N22V4sLbMCUQZJH+CbOCiO4Wq2hiRlyVsE1wbGi6TjTEBsAGijkrzpo7UEHJ2HY1+mRZGcdAPRjIT5CXzcAoT+/7KCTpj52KlEOGk/w8mkQFtlg/a52ctCFvtU2gygnyS/6fvdni24U+hT9Zk65D/6/IN1hM6aM8YT5Ov90VaIkWfA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=EBDiCe3P6He2XZJV3Cr5m4hxLll5ZTuHlW6WHpPQCA0=;
- b=moH28T0HTB8MXnGyPN44lWZbr3l7/PaDWuSp7Ic0Nugory6kESTQRAnyqFxMlfhML/iyqAe62acnjHQjz7HxWNQI+jfMUBbl7aNy3WWRHf8rtUESR9Fa+0nYn2L0FCr2D4vv8ji5y2F393lskJfLVR6WWziRF7MgmkQ6h508DYoCEmxqA7DpUg4oj1zZv8S/ZRYf8Zrj4kjCn9eVhplM2Qk/JiGr/a+mbupjfkGxDtJgL4POCrZEk/OltA+2dcvcyEtBouc+tTcUPB5MTAmSDIXmxEkvJGSrdWhc2IayWMMaz2jYl4fK7KLzLUCuKVQoTAjvTO3JfU6A8Y2OE2n8eQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=variscite.com; dmarc=pass action=none
- header.from=variscite.com; dkim=pass header.d=variscite.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=variscite.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=EBDiCe3P6He2XZJV3Cr5m4hxLll5ZTuHlW6WHpPQCA0=;
- b=GQEToOcLriGmSALvZrCNylSx772bDPT4tMQ09chWghUEuSN2jph+o2FFUlZw25em/IF6m9bKHVgiYsaTcVeTgMoqcDz9yYkhrbCUikAGNUvh1cVrWmbV7ahevb2Ue4HC+37kb9dnFy5P95y06ZS2ifodbp7VIjyOdEjgkbcELdJxn6DvV0UsAMXT/tJw0359Ef8KSn9a84qowNcbb108E2qZXUqpE1YmbcZEf0lGQWU+yzhACX1IbTrg3Fj3HCN1cquNibgiDvNLctaICCmc8yeKuBdiLyRbcKd6oTI/QTr8c6ze+Mq61pYt5IHSGL+6uj6kmGU65cLNYOy6DF/cZA==
-Received: from AM6PR08MB5256.eurprd08.prod.outlook.com (2603:10a6:20b:e7::32)
- by AS8PR08MB5878.eurprd08.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 15:28:54 +0000
-Received: from AM6PR08MB5256.eurprd08.prod.outlook.com
- ([fe80::5caf:2af8:a051:9b55]) by AM6PR08MB5256.eurprd08.prod.outlook.com
- ([fe80::5caf:2af8:a051:9b55%5]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 15:28:54 +0000
-From: Stefano Radaelli <stefano.r@variscite.com>
-To: Fabio Estevam <festevam@gmail.com>, "Frank.Li@nxp.com" <Frank.Li@nxp.com>
-CC: "robh@kernel.org" <robh@kernel.org>, "krzk+dt@kernel.org"
-	<krzk+dt@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>
-Subject: Re: [PATCH] ARM: dts: imx6ul-var-som: Encode Micrel RMII clock select
- as <1>
-Thread-Topic: [PATCH] ARM: dts: imx6ul-var-som: Encode Micrel RMII clock
- select as <1>
-Thread-Index: AQHdiYLt/COPcK+fukazTceuv5bRPrdX9CUG
-Date: Fri, 11 Dec 2026 15:28:54 +0000
-Message-ID: <AM6PR08MB5256E48C6C062569F854DE52E9532@AM6PR08MB5256.eurprd08.prod.outlook.com>
-References: <20261211151831.898287-1-festevam@gmail.com>
-In-Reply-To: <20261211151831.898287-1-festevam@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-msip_labels: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=variscite.com;
-x-ms-traffictypediagnostic: AM6PR08MB5256:EE_|AS8PR08MB5878:EE_
-x-ms-publictraffictype: Email
-client-request-id: 210297cd-b843-4222-8e87-c5b6fae7c581
-request-id: 55d30bfd-bcad-4e27-ec43-08df579b7799
-x-ms-office365-filtering-correlation-id: 55d30bfd-bcad-4e27-ec43-08df579b7799
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|56012099006|6133799003|3023799007|38070700021|18002099003|22082099003|261102123227099003|10067099003|261009223027099003|261021121427099003;
-x-microsoft-antispam-message-info: uHCIb66CNuYz/X3DvEGujD3C3K7euLlQqXQs7MZedlEcNUHi6y26XaCTA+SIXUQf1UYCO4Q0tQVF7Hf4OPYNZ2/1Uhb5roYgrwSu/rByEFrVQaDOHCBVdwxgIPBvmqUWfjep9Yw03aSFee/oNwNn59krhlJVGizZ2ZR2hYpbqzKH9f1KbiICZMSZNDPlFAJXlygeafH37d+Jwt+RfYi7vS82aF6qSwwoFRFnhIPL3CASHC5HP9RZ4MQdI8R8hcdVqKLUmS5By1Iww60n7cLS5N+rX2jBxsNaEI9T0EEtbrKb+d67wsHhELPumgmolYNcYeJgXdocqdz0hHNqJkPlT5EhnkW+Qkr0WNe8LQyPnhCQUAa6po9FcoYe/HyQqap6EvAxTyh7j2icQRZNNaOsLaeXPJbIfgb1XDk0PX/TSZ1R8GsVhcxkEV/0UiJ/rnwyEDR97OUmhsontW+gFWdTD23rI4vmxhv4ZspRVTlHrGcmj8DKeKxc1azHKcN+YGxMfV39vAnVKIcYF2vqjL/PHFwBemqYeMWl4cwSpZbTJ2gaGnZx8iytooZOXUXWZ0XvX+/mAaNkDnsuGYnAZml/CN/pkyrj5mIJkfF2tXVLQ5LL1ZvUJQnkOBD76nPuqt6/XpdigpV/SMs8HyWzaHIbJpDpygxTidhvnk4Xg2k8AOkh1kVOA1yGjDMeVJ9QXP0H3jqtjFJN63E3ab6NkyE1y/qTslhzW/aMOh+VykGSDlc=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(56012099006)(6133799003)(3023799007)(38070700021)(18002099003)(22082099003)(261102123227099003)(10067099003)(261009223027099003)(261021121427099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?B6RGIgBlazA2olEruFKNRVEzKzR6ACruShYRvzR83IYQ+itxCq9SkPHdN+?=
- =?iso-8859-1?Q?U1G5r5VkuwkWw+Wdf8CiAFcZx+0RjCgAOLG+BUKruZzUdqrJOXqLUpaEMu?=
- =?iso-8859-1?Q?D4DEEvVRzPlHrlqre03BGK/7Z6Blv126u2c51gS3qiAoJ4leSFVKMEAKB6?=
- =?iso-8859-1?Q?B5rc1Ki6FZV/LQ5+kcKY9+KHDimwdaubaXmo4f0pcjKZXlEur3ThN2VitQ?=
- =?iso-8859-1?Q?GnJiU1MSbNSQUtirZexf7mArOaIjPZSMShwXPFN9RTPMBgIp4PXIPRxtNQ?=
- =?iso-8859-1?Q?ifXDojJVFB3tKgVbPhPcngfNYFSdN3mdn9cu03jfnKbACvihwT1sp7l3kM?=
- =?iso-8859-1?Q?PSosIehXXt58DMXsyxD5zFLs8hHpPkVM8H1dnfixNorKbDM1miu0t4MNdE?=
- =?iso-8859-1?Q?DkiCqcEO4MBhL3P9iSSrnN/yaNH7L3h/oaml3dXY44DxgWnr8ifpGMC+Gw?=
- =?iso-8859-1?Q?5XVRjknr6I+pKvsVyQ1U/GC0DCANr2W4ORWcXVoMDNFCv8Tsa8RySjGp8S?=
- =?iso-8859-1?Q?1Le5WHyTzHoO7B+xCR5cbvLTA1K/0G1JxOVDRTzqs+7yXfVHgfWRb+1xaf?=
- =?iso-8859-1?Q?zBOFX5+QQO3fCPvfltVwPmdPV6zRC5Oe0iZH1BV8Q4VpFhNUYmV1ShCoPK?=
- =?iso-8859-1?Q?RsOaADW+fAAw4xvaj1ZCHQ/CFZzXF+19pNzgv/Do5OV0rG94EuBIXUdqwo?=
- =?iso-8859-1?Q?gBZ6EWz2z/LvgTwOHMV2L16geAl6vEBbS3j60Oy3DZw+TBNi2Wm+OtBeeA?=
- =?iso-8859-1?Q?FfIoII3GpBKGY8HhEm+2FVzUTCM0Zh2etzzOM5D4Oso2NELo2knwOLzx2t?=
- =?iso-8859-1?Q?lOgnldTOccFE2r4ntvHnrOnFW5ykJmHwwUQQgXxe71vyQfAeoEBIx/7Ez4?=
- =?iso-8859-1?Q?5q8qOfPInnYkqgx2FTD2gcMl2sfTX4vh3ScYfWww9nqkvA0M/y1V8BWb+l?=
- =?iso-8859-1?Q?fUfK1LPjzLob7zGZ8BcMmx9n+MGWy2//Ex5K+/sSk190temNOp6YSIq4Oo?=
- =?iso-8859-1?Q?koM2UF1EQlZuseIKAIvy8HBNzac5m44RqYNCKUitdOYdZxOyqRfMDuEuWN?=
- =?iso-8859-1?Q?quhc4yL6B7oYTmoTz5A5bZEdzUR5x/j2KrY7Z418SFQWa3NDMWA6RNwOW+?=
- =?iso-8859-1?Q?E/agQOMw5DV7tJABeInvGyOZVsA7HC7X18FUBxaqywui7OjpfagSZM1FSY?=
- =?iso-8859-1?Q?lRd9eB/pPaauwdDmmQKpY1prDMYKT5Vo22VPMJ/f+Od9K1CkGs+QBQ7oUj?=
- =?iso-8859-1?Q?wTbZLeGvP8fwUToSWehu+9O+H85t0bvixj1zbeonKarJpQUb5rpQxu9wlj?=
- =?iso-8859-1?Q?ZnvkBu+ubrMcktc7OuYBK5Z5EpFBbWgzjC8KhGiRpQuT9u/3J5GPV3n0e7?=
- =?iso-8859-1?Q?EbXslQOLf+YYSwOk2mK8rNqw6QI/7eyPcfBlSbaYWj0TBYr6oYeC07czMx?=
- =?iso-8859-1?Q?LOPmEgemm8CeYQnu4tV4ieKsbqpnEpCDw4xkCgZnohq/t/NEbS4vR/BZR3?=
- =?iso-8859-1?Q?3IBj5KwQSDF9d/ls1DxQ4LyhpP5Kinsg4M5/UkRjb4opkJ+Adbtkjo0S6F?=
- =?iso-8859-1?Q?4n+eUo0cEYrYQVDiiDE0XGor3Mti3X3Ny6DQ4rAWw7ubFVuGdkO083cB6X?=
- =?iso-8859-1?Q?qrLCaChx83Cf0G5d/uqU8qjoldYdHXPb4GEMQz4AeFYarU4uCeMVWmERjh?=
- =?iso-8859-1?Q?rBOGbyW0248N4MwTlJXVr3YBjk9GGHnAVNfC0VdcOZBl0BvUBdCX989EY/?=
- =?iso-8859-1?Q?P1g29nvzIQeCPgsq08OyesWsbeqvU5O4nQrnInksS0BiE6olKAgwxbaffm?=
- =?iso-8859-1?Q?iSzfBgFnpA=3D=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	Fri, 11 Dec 2026 15:30:27 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id D5BBA62F67;
+	Fri, 11 Dec 2026 15:30:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D7211F01562;
+	Fri, 11 Dec 2026 15:30:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797003026;
+	bh=xJWRLSEByigqbwDnp/Y9LKeBZ0zWtUmfsQEgs0Y4JdI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WyNgLxW6xJe8RaRtLhFgLP1vpTcNTWV1Bb5BV7ZOqiQfsu0YQ74WnwMGg/YTvo4rz
+	 J+pk0kZA1EYrlxQ8oDWJh6SIfK10LBugCCi+RkrVT6Wj06WYz8ijBL7aguJaLx5W7d
+	 P/bIN2qMTmU+pas+7HEde46xVR26QUbj5qbkG3Okczu8cZwobQrj2FhCfCgUO0mdAb
+	 RZIrWMYzJY1UpXfq41KnFnaFj3yxqqyxghMRcrPRYyLiXXUPWMpddwFzv86EzyK0UE
+	 mwZiJZSVmcEEfXQxZcjHztC5yT3aiTZ+EAi6tuBABplqPxvqQ7lA00J8tXiaNvKVSh
+	 uUX/kiBuc/ttw==
+Date: Fri, 11 Dec 2026 16:30:23 +0100
+From: Maxime Ripard <mripard@kernel.org>
+To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Cc: Valeriy.Yatsenko@bshg.com, simon.holesch@bshg.com, 
+	michael@amarulasolutions.com, linux-amarula@amarulasolutions.com, 
+	Leonhard Hesse <leonhard.hesse@bshg.com>, =?utf-8?B?TcOgeGlt?= Pedraza Padilla <maximpedraza@gmail.com>, 
+	David Airlie <airlied@gmail.com>, Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Marek Vasut <marex@denx.de>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Sascha Hauer <s.hauer@pengutronix.de>, 
+	Simona Vetter <simona@ffwll.ch>, Stefan Agner <stefan@agner.ch>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v2 4/6] drm/mxsfb: Implement hw state readout
+Message-ID: <axwWzDCCK_OHmxZl@houat>
+References: <20261202103901.577431-1-dario.binacchi@amarulasolutions.com>
+ <20261202103901.577431-5-dario.binacchi@amarulasolutions.com>
+ <axlyHTzqvNwrLoRA@houat>
+ <CABGWkvqoSV6c+Jc1jMxyLyGrW+DLw-3Nrm0xO8JXL_Y8y00svg@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: variscite.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AM6PR08MB5256.eurprd08.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 55d30bfd-bcad-4e27-ec43-08df579b7799
-X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 15:28:54.7025
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 399ae6ac-38f4-4ef0-94a8-440b0ad581de
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: G7max3/hfTBuvlQZ6ceaFSUnRCTx1Ewgf/h1N9DUvO14t4ucaW2UWV2cso8e9Kl1zgqEmMcAW16DEDjysLDaCA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR08MB5878
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_072902_081923_76E71433 
-X-CRM114-Status: UNSURE (   8.11  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Type: multipart/signed; micalg=pgp-sha384;
+	protocol="application/pgp-signature"; boundary="zkn4birumtkqahjo"
+Content-Disposition: inline
+In-Reply-To: <CABGWkvqoSV6c+Jc1jMxyLyGrW+DLw-3Nrm0xO8JXL_Y8y00svg@mail.gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -146,26 +78,64 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> From: Fabio Estevam <festevam@gmail.com>=0A=
-=A0=0A=
-> The Micrel binding now requires a value of 1 for=0A=
-> micrel,rmii-reference-clock-select-25-mhz. The shared Variscite ENET1=0A=
-> and ENET2 descriptions still use a bare flag, which triggers the=0A=
-> following dt-schema warning:=0A=
-> =0A=
-> micrel,rmii-reference-clock-select-25-mhz: True is not of type 'array'=0A=
-> =0A=
-> Encode the property as <1> in both includes to fix the warning.=0A=
-> =0A=
-> Signed-off-by: Fabio Estevam <festevam@gmail.com>=0A=
-> ---=0A=
-=0A=
-Reviewed-by: Stefano Radaelli <stefano.r@variscite.com>=
+
+--zkn4birumtkqahjo
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [RFC PATCH v2 4/6] drm/mxsfb: Implement hw state readout
+MIME-Version: 1.0
+
+On Fri, Dec 11, 2026 at 03:43:49PM +0100, Dario Binacchi wrote:
+> Hi Maxime,
+>=20
+> On Wed, Dec 9, 2026 at 4:24=E2=80=AFPM Maxime Ripard <mripard@kernel.org>=
+ wrote:
+> >
+> > Hi,
+> >
+> > On Wed, Dec 02, 2026 at 11:38:52AM +0100, Dario Binacchi wrote:
+> > > +     /* The clock rate is rounded and may not match the one of the m=
+ode */
+> > > +     if (!drm_atomic_helper_sro_find_refresh_from_clk(mxsfb->drm, mx=
+sfb->clk,
+> > > +                                                      mode->htotal,
+> > > +                                                      mode->vtotal,
+> > > +                                                      &pixel_clock))
+> > > +             return -EINVAL;
+> > > +
+> > > +     mode->clock =3D DIV_ROUND_CLOSEST(pixel_clock, 1000);
+> > > +
+> >
+> > Why do you need to round things down here? the helper above should make
+> > that unnecessary?
+>=20
+> You are right, a plain division is enough. Dropped in v3.
+
+That's not what I meant, I was wondering why you were rounding down the
+clock returned by the helper, but I just realized that it's because
+mode->clock is in khz, when the helper returns a frequency in hertz.
+
+Maxime
+
+--zkn4birumtkqahjo
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCaxwXCgAKCRAnX84Zoj2+
+dveXAYCcmJX1dwTPqgo6te7FL9oeTa07Gyu4tPh2AORCrekwWKVhn3hexnq3uOyg
+jkdVEU8BgKm5PGYM4GSoXUrPXAu5QGgMJc9UKmL4OzPvPgFB/TzjYYsyiaoQPi9V
+8QXHpRuRmA==
+=1gol
+-----END PGP SIGNATURE-----
+
+--zkn4birumtkqahjo--
 
