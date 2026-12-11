@@ -2,69 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF317606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 14:25:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE373606A6BC
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 14:26:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pKOoS/Xi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4aCErzWo;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ODF91BY/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=byV7JF1k3p+ZI+wXtKBn9074Q5J92NqrBkFN3/ybNCE=; b=pKOoS/XiAztvkpBvT3L1MJmNXp
-	mGpAUUOkrljGd15GlG6pEhY8aZA30mM0fC4e5GYyZCEIYF0j9jYxiNUFN/YD02srUBQlJKf624Gb+
-	r2nstCyeBbTE50HCjAPOIIO0Pi6UL8yzoI2y0+H2r2qzP1KebVcTqVE7k6fgjhauoG6+9D8dZCCXG
-	1at4wOmnmlHutl93Td3dmxU66MQDqTPybjIvOR0VCwqB+EG6/9wSNL0n8gfd69tKFdZLY6qLhtjCE
-	We4tbynG7rS3xy1kNaR8tnQPWwIZGzOIg3oCVReXmrI4wvb+VfKcKRohwHuo2Bl284tnJiBcaV0a2
-	/7OyV70A==;
+	bh=f+Uoo9EGG37yV6vMQrWJzbsZQEvHMOaSqHP//EHBFyc=; b=4aCErzWoj5V/529H03h1+Zqcaw
+	CcCtK9Ii0aBKeGhmhv/STnEgH0N1V6GASCaP3CasAPW5zRWnKC0mMOUrN2C5+3GhHF5CcuA4ylyKo
+	Bo0vI5OMoTCIRjv61HM+KrqxytqP9X+5mM8HB4L7f7BwKLzyvNpklGDRKm4bz7lNZBOsv7j2RilNN
+	wsBei/8nvOXuBzjT7TAegOPswNjhVhCG+ASk6V3QFaAJytBp5+BTX9ekl6wGyFmgOdzHGL1cwAP0X
+	Y5xM2CTnYDxAqQ2Nqpjtr9jG2GzP+R9ZIcVYzMkeo0IbYoN25fNdLZm9O9+P5DGX/3wIYQeWrEYmD
+	N0Iq95Ug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc1YW-00000000wg1-1lMX;
-	Fri, 11 Dec 2026 14:25:04 +0000
-Received: from elvis.franken.de ([193.175.24.41])
+	id 1xc1Zr-00000000wuW-38kI;
+	Fri, 11 Dec 2026 14:26:27 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc1YT-00000000wew-09cm
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 14:25:03 +0000
-Received: by elvis.franken.de (Postfix, from userid 10)
-	id A66FD100417; Fri, 11 Dec 2026 15:24:56 +0100 (CET)
-Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 1CBC8C07CF; Fri, 11 Dec 2026 15:21:34 +0100 (CET)
-Date: Fri, 11 Dec 2026 15:21:34 +0100
-From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>, Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	=?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>,
-	Gregory CLEMENT <gregory.clement@bootlin.com>,
-	=?iso-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>,
-	Fu Chao-Ying <chao-ying.fu@globalfoundries.com>,
-	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, linux-doc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org, linux-hardening@vger.kernel.org
-Subject: Re: [PATCH v4 4/6] perf: add MIPS Coherence Manager 3 (CM3) PMU
- driver
-Message-ID: <axwG7qh4Xn0X22f0@alpha.franken.de>
-References: <20261123-i6500-cm3-pmu-v4-0-5a9f5351688f@mobileye.com>
- <20261123-i6500-cm3-pmu-v4-4-5a9f5351688f@mobileye.com>
+	id 1xc1Zo-00000000wtP-2Vkq;
+	Fri, 11 Dec 2026 14:26:26 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796999182;
+	bh=TLG9UoTpIwB4pdVcwnNGVB6kkrzLvYK+tyhsiVg/VzA=;
+	h=From:Subject:Date:To:Cc:From;
+	b=ODF91BY/frGwRr67u1bGd1Oa4AX/Fc349cdHYKk5Z3raG4r4eUP3l9aB00mzRwQtk
+	 vjDvnuWg4G85Xo2dTq/69jrlIziASvXbnktD6jomruGph6Qga/uRSiBl+2GUPuK5Gh
+	 FR7dts4/XXdBCezI+iKyApUndkD1G3/MZer0gVzQRc0mjB3cjbM6zdclyxyPMjYP4U
+	 VO4YKoFUOdBRrbyMw5/L2Qm1LykFnUxFnZ7RFBnbVUXRJptN05FcmFxX9v8x78vJNF
+	 2Dz7Viu6KkF1HU8KAK2amHfN7eQbze7lnlmQu2KqKOdGUEocY17yH5RXJUP7WlT/Pd
+	 DGU4XM3L0oOJw==
+Received: from [192.168.0.15] (unknown [100.64.0.170])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: detlev)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9211E17E0223;
+	Fri, 11 Dec 2026 15:26:20 +0100 (CET)
+From: Detlev Casanova <detlev.casanova@collabora.com>
+Subject: [PATCH v3 0/6] media: rkvdec: Enable multi-core support
+Date: Fri, 11 Dec 2026 09:26:05 -0500
+Message-Id: <20261211-rkvdec-multicore-v3-0-4046795546a1@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261123-i6500-cm3-pmu-v4-4-5a9f5351688f@mobileye.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WPy07EMAxFf6XKmqDUfSVd8R9oFq7jzATayZC0F
+ WjUfyftIIHE8lr28bl3kTh6TqIv7iLy6pMP1xyqp0LQBa9nlt7mLEBBq2qlZXxfLZOclnH2FCJ
+ Lo3VVWmxK1YHIZ7fIzn8eyNfTI6dleGOad87PRuSPJf+aH2tiwMSSwjT5uS+07RxnakMtODJom
+ sE1jTV2gLq2pu0ANaIl8dexLw7DVoFMt0XGM1a/isiaNKFTJZt+BbFrXXyaQ/w6iufRbnEQdKn
+ +d1xBqly0ddpYALL0QmEccQgRn7O2OG3b9g1QiO/7SwEAAA==
+X-Change-ID: 20260408-rkvdec-multicore-98831da51072
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
+ Heiko Stuebner <heiko@sntech.de>, 
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Hans Verkuil <hverkuil+cisco@kernel.org>, Jonas Karlman <jonas@kwiboo.se>
+Cc: =?utf-8?q?Sven_P=C3=BCschel?= <s.pueschel@pengutronix.de>, 
+ kernel@collabora.com, linux-media@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Detlev Casanova <detlev.casanova@collabora.com>, 
+ Lukas Splavec <lukas.splavec@puresig.cz>, 
+ Arun Iyengar <aiyengar1990@gmail.com>, Jason Gunthorpe <jgg@ziepe.ca>
+X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_062501_235087_4CCA48A9 
-X-CRM114-Status: GOOD (  24.58  )
-X-Spam-Score: -2.6 (--)
+X-CRM114-CacheID: sfid-20261211_062624_789115_57D07F7E 
+X-CRM114-Status: GOOD (  16.48  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,70 +86,108 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 23, 2026 at 01:37:14PM +0200, Vladimir Kondratiev wrote:
-> The CM3 of the MIPS I6500 multiprocessing system serializes the requests
-> of all cores, IOCUs and the hardware prefetcher before they reach the
-> shared L2 and the memory interface. It provides two programmable 32-bit
-> event counters and a 32-bit cycle counter to observe this traffic:
-> coherence manager requests, I/O and memory interface requests, AXI bus
-> utilization and PDTrace statistics. Each event is refined by a 64-bit
-> qualifier split into groups of bits (port, thread, command, CCA, L1/L2
-> state, ...), where a request is counted when it matches a set bit in
-> every group.
-> 
-> Expose the counters as uncore PMUs bound to the coherency-manager DT
-> node, using the GCR block already mapped by mips_cm_probe(). Events are
-> described by 'event' (config:0-8, 0x100 selecting the cycle counter)
-> and 'qual' (config1:0-63); a qualifier of 0 picks a per-event default
-> that counts every occurrence. Named events are provided for the common
-> combinations and double as templates for custom qualifiers.
-> 
-> Every cluster has its own CM3 and its own counters, so one PMU named
-> mips_cm3_pmu_<cluster> is registered per cluster found in GCR_CONFIG.
-> A cluster does not need CPUs, online or at all, for its L2 and memory
-> interface to be busy, so the counters of other clusters are accessed
-> through the GCR redirect block from whichever CPU runs the PMU. This
-> only requires the CM of that cluster to be powered, which is checked
-> in the CPC (CM core STAT_CONF) when an event is opened: the counters
-> of a powered down cluster are initialized lazily on first use and
-> events on it fail with -ENODEV meanwhile. A cluster that Linux booted
-> powers down with the last of its cores (CPC_PWRUP_CTL.CM_PWRUP is
-> left clear), so when the last online CPU of a cluster goes offline
-> its PMU is paused: counts are harvested, running events keep their
-> state but stop counting, new events are refused; it resumes when a
-> CPU of the cluster comes back. The counters are shared by the whole
-> cluster: events are system-wide only, pinned to a single CPU which
-> follows CPU hotplug; sampling, task events and the exclude_*
-> attributes are rejected.
-> 
-> Overflow interrupt not used, counters are polled with 250ms interval,
-> it is sufficient to guarantee no overflow with reasonable CPU
-> frequencies
-> 
-> Document the perf interface, the event numbers and the qualifier layouts
-> in Documentation/admin-guide/perf/mips_cm3_pmu.rst.
-> 
-> Signed-off-by: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
-> ---
->  Documentation/admin-guide/perf/index.rst        |    1 +
->  Documentation/admin-guide/perf/mips_cm3_pmu.rst |  317 +++++++
->  drivers/perf/Kconfig                            |   12 +
->  drivers/perf/Makefile                           |    1 +
->  drivers/perf/mips_cm3_pmu.c                     | 1128 +++++++++++++++++++++++
+Since the driver is used for decoding on rk3588 and that the SoC has
+2 identical decoding cores, enable support for it.
 
-the other parts of this series looks good to me, as this is touching
-drivers/perf I'd like to get a Acked-by before applying it to mips-next.
+Instead of exposing 2 v4l2 devices to userspace, the driver will only
+expose one and handle the 2 cores transparently.
 
-Thomas.
+The 2 cores are able to work in parallel, but only contexts are
+parallelized: 1 stream, that uses 1 context, will only be able to use
+1 core as it usually needs previous frames already decoded to use as
+reference frames.
+To avoid complex scheduling, only different streams can use cores at the
+same time.
 
--- 
-Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
-good idea.                                                [ RFC1925, 2.3 ]
+The implementation is based on Sven Püschel's RGA multi-core support[1]
+(and this patch set depends on it).
+It uses the maximum parallel jobs implementation in v4l2-core and also
+uses the same components mechanism to handle core probing.
+
+A fix for the RCB (Row and Cols Buffer) size computation is also provided
+as it was causing issues with some fluster tests.
+
+The v4l2 commit is not signed as it should be part of Sven's patch set
+v2.
+
+Performance-wise, fluster doesn't seem to run much faster, but I tested
+with an HEVC test video from Jellyfin and observed that frames start
+dropping with 6 concurrent gstreamer instances, instead of 4 without
+multi-core enabled.
+
+[1]: https://lore.kernel.org/all/20260606-spu-rga3multicore-v1-0-3ec2b15675f7@pengutronix.de/
+
+Changes in v3:
+- Rebase on 007722b8211f7b34fdf21b1e6a9c32497633ea29
+- Split multi-core/IOMMU commits
+- Reorder RCB NULL pointers check
+- Fix commit typos
+- Remove max_parallel_jobs export commit and depend on RGA's
+  multi-core series
+- Use dma api to map RCB sram buffers
+- Fix IS_ERR() mismatch on domain failure
+- Link to v2: https://patch.msgid.link/20260810-rkvdec-multicore-v2-0-986f89d22cdc@collabora.com
+
+Changes in v2:
+ - Remove job_finish/buf_done dance and use Sven's max parallel
+   implementation instead.
+ - Rework history to have a working driver at each commit.
+ - Remove the 2 cores limitation, any number of cores can be used now.
+
+Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
+---
+Detlev Casanova (6):
+      media: rkvdec: Keep RCB to the correct size
+      media: rkvdec: Remove unused need_reset
+      media: rkvdec: Use the DMA API to map SRAM RCB buffers
+      media: rkvdec: Split into core and master platform drivers
+      media: rkvdec: Use a global IOMMU domain for all cores
+      media: rkvdec: Add multicore support
+
+ .../media/platform/rockchip/rkvdec/rkvdec-h264.c   |  17 +-
+ .../media/platform/rockchip/rkvdec/rkvdec-hevc.c   |  16 +-
+ .../media/platform/rockchip/rkvdec/rkvdec-rcb.c    | 101 ++--
+ .../media/platform/rockchip/rkvdec/rkvdec-rcb.h    |   8 +-
+ .../platform/rockchip/rkvdec/rkvdec-vdpu381-h264.c |  24 +-
+ .../platform/rockchip/rkvdec/rkvdec-vdpu381-hevc.c |  24 +-
+ .../platform/rockchip/rkvdec/rkvdec-vdpu383-h264.c |  24 +-
+ .../platform/rockchip/rkvdec/rkvdec-vdpu383-hevc.c |  26 +-
+ .../media/platform/rockchip/rkvdec/rkvdec-vp9.c    |  27 +-
+ drivers/media/platform/rockchip/rkvdec/rkvdec.c    | 615 +++++++++++++++------
+ drivers/media/platform/rockchip/rkvdec/rkvdec.h    |  31 +-
+ 11 files changed, 596 insertions(+), 317 deletions(-)
+---
+base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+change-id: 20260408-rkvdec-multicore-98831da51072
+prerequisite-change-id: 20260602-spu-rga3multicore-ae8c8caf01e9:v2
+prerequisite-patch-id: 57496def46f4b8bf13d70a6f73dd9005b59d9ede
+prerequisite-patch-id: e89e8a899373aaaa8cd1242d30f86a957b4d7e27
+prerequisite-patch-id: d1f2bfc2a3ca3aef12a9678fe15bb93f346caf95
+prerequisite-patch-id: f46ff26bb00afaf45122256d30f68464589d9943
+prerequisite-patch-id: d516078719d7dbbdf632cfeed74e564d99777374
+prerequisite-patch-id: 6ad9550f96aeed8429737800e4afc6e35be2c3ed
+prerequisite-patch-id: 42252ba52d9c65ea011f6971395e709cc4bff684
+prerequisite-patch-id: ee88c845c3497ef96c88fe48aa0899c904ebbab7
+prerequisite-patch-id: cb6a14d144c4efa77ad6396b005fa1f97d3a834e
+prerequisite-patch-id: cb8e03525a4fb77166ebc86c91901a0b9e344ff0
+prerequisite-patch-id: d41bbe4976cbf9069ce20777787256ef53fbbd18
+prerequisite-patch-id: 73b60ff255c037c7dc36fa9bea857c7247719dc5
+prerequisite-patch-id: 280c6a3a05a9af2c9b42be2eed228c39d9fb2416
+prerequisite-patch-id: 34556969b465b8df2b44ef80db280a11f32d899d
+prerequisite-patch-id: 4d2909fb4317ff7197fbbe28952abc1b0c5889ee
+prerequisite-patch-id: 6a42180cc207a929265c148fd7518850967f5e84
+prerequisite-patch-id: 90922c8d70ee3f5d2b99109c29678d6128fefa39
+
+Best regards,
+--  
+Detlev Casanova <detlev.casanova@collabora.com>
+
 
