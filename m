@@ -2,132 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDC9C606A682
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 13:54:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C0C9606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 13:55:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SUANFIm5;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=Wgvw5rG1;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OOm3YlBh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JjpyTrUf;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzwOnWSM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=vMLdaQjIaJ/05D5ja7BNb8bHiqSWAlQVzpsu4ISdYTk=; b=SUANFIm5EBDglC
-	9XM72MN3H5AX+j875Q59TJZEqe9tONwvZsY5kYN9GV2snTPbkp1SaLBRXXDivDImSERCaFqI+1aP0
-	jce8CMB6Dd75ZRkIZlk0Q8HMUrH3g1xrO6SvN/07GIm2dz757Xvx+eN1CnkUqj/fDdgYWO5MfoQf7
-	7csve/vC8ibVJDGHXhFF8R+uwFFViBZbPLJ4Y2Hs+KFoXTrJMiS5ca6XcERLVtSKTe+P4n39OQRpC
-	mOoGN7AQmfFBSQyF5gqvB++qbn8h1fiapaI8596bCQgm0vJ+gLQwqgGdtnb2b8l9Z1TTxzNxhgA7o
-	78NI/D4h0iTHPqjW5Pxw==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=da9m5UCZWDTlMQIaHWUe++yNDrSYy6agWDiLtnLFOYY=; b=JjpyTrUfSctLbYrsKfQkPDBkZI
+	1vtGI/wxpGusk0FWj142/kxFw15bXWVbl7iR+6ugfEmejwbPMUP7JOutlc/oeryNcAJGdbgS+NnxD
+	DJhmtc9ID0y9m+tSBlk+gWsMJuIPMxAJkh1xN9i5bZP+1d/qVASbzCwNDO6dcgzHnMof0pyXB1z2v
+	BpxjZXOnsmViwvykWc0d3tNoLB65uYoSjQdwWEQIQlbwyAoy69yMt4EBkcOljZQ3+blWkp7s259zH
+	ZXyElwYSDf2G6896BskSdCFfx0zaGqPeDjU25zn5apewOMOx4IyV1JQEHuU0DaoST2D5hPBBavofJ
+	iCK0hc1A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc14i-00000000skk-3MwH;
-	Fri, 11 Dec 2026 13:54:16 +0000
-Received: from fout-b8-smtp.messagingengine.com ([202.12.124.151])
+	id 1xc15z-00000000suY-0Qd8;
+	Fri, 11 Dec 2026 13:55:35 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc14g-00000000sk6-0iPO
+	id 1xc15x-00000000suS-2fS6
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 13:54:15 +0000
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.stl.internal (Postfix) with ESMTP id 910211D00324
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 08:54:12 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 08:54:12 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796997244;
-	 x=1797083644; bh=vMLdaQjIaJ/05D5ja7BNb8bHiqSWAlQVzpsu4ISdYTk=; b=
-	Wgvw5rG1mkphYHwsE1yst2kcOG/yzKurQZ4WAgacxzLXTe9z5D5go1VU3nY4NHnB
-	01OAbS2EQseRcVxvFM6lt97opXy+f/JU9bTGrRf+PVEBGGw/9HcnaQsUqMV3jVdb
-	lX/7/+Q0N7/aL3uGs+QeHKvl+tm4liac21HWg6pqUVc76k1ItT8N4Yntzt5ZyznK
-	+6brI+Vx+F4cJ1YTY1eoyCxpFYOA2OwbNitrBBlYtaYKDEBv3n+kl0Q3UR9Cx9CA
-	nhXW7d6QijRefio2UKlkTbFH3h7QwqiXqTJPsO53FNFcvCjENiagc1XgQbt2uRMX
-	QczZjPrDTFEVPf+AsU4p8Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796997244; x=
-	1797083644; bh=vMLdaQjIaJ/05D5ja7BNb8bHiqSWAlQVzpsu4ISdYTk=; b=O
-	Om3YlBh3GlJd0AO1vQz7EKyw6iSU+zQx3+IAw2jWpGIriD6JWDwL02AT4u0I3cU/
-	7ztEdzNUju3sYZgjIsSgkNcVhr69M5/WRMjpoOa5Wdmri73EmbItl55At6QLxGP9
-	O8w4m7zQiGCJSzp8igaXwsU33Sk7gJfjE44pjLnQ2R/+dcsRi8fEEZ4HGsOfxgYb
-	lZt38V30MNlPN14jU4BjlPaTTf1oRO/vgrWYkO7CM1wuFtkDJzSzG2QH7Y1lKs1X
-	QQrCVt3su3o7JrO2cLEFDxXqrl2U91cIuu5RF/1rb7m6hIDjF52zrRoDI6sKPYRt
-	cVDLPffenBKv5gQIOzrPw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796997244; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm3:rsa-sha256:aarmm8H9bpQQif0TQSyGdwkllXbeeW3u3rnlgw0uP7ccxbw
-	r1Lh0dPXaT98uqE7AzEf+XtH6stIPVX+11xUPPreYqz76xc8HBoxLQnO3rVNnkhA
-	W8AeF2VY/MRdWCLAO3CEPnFC/P3cOz1T05xDBWphjAZRz7vT4FeAh/JgPpxCL13/
-	HPp8ffq5AFAoYaZrJB5UBXnE9KBB5Hmm3z7+QS2r55T4uoaWiOE/Vf8+DPRBw9ps
-	cXAzi3hsMlB/3kcTp75TIDbPGFCy2GaiS72HZJSIGNPlNz+QlNUR5gOZ+/FUXXYq
-	grufuUR/HGeStnEl6d6ptquWDH+e7L6X+h/biEA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Bhxpp7VaabWVA9waiNV1PI3mqFcvV9AV1C4ZQkQBKuM=:yQuJ55SJuxMY6YIZw0gyYUVghyf8h/alszBd5W7e4ng=;
-X-ME-Sender: <xms:dwAcawWRqQ8aIWoBF1pxtWhfq0-Hnr-K7KVBlOJJ_N-zQSoFdytsSQ>
-    <xme:dwAca_YQqOVmYz7dTM-IlAnoPvcJjEV02721ZICTFxzTQp-UYFb61nYT3jMndML46
-    pmga8f60OMueZzbCt2CRC0mCO3JlxrJakwdyPPUNqzr4Dx79Iyyikd->
-X-ME-Proxy-Cause: dmFkZTE8bzRR2OzNPybllwTJ9laK3pn0JM4CfN36r3UeyfgIK5DYfz/bndSq3luPlPbo09
-    j/wMweg/eQdxxziUzMhz9QPxxYxqSNjkGJ6mp5A9puyixVOHVlGfxRRQvSWAiNQE7FmfvE
-    51snXtvXLnB1PRxVVNC3POzIMdBLYAzwngyAjyOePh+NGAiZTmu+w5NmvrRcyXI8tyKg+s
-    pS7UDhaotVMjZtsl4kYybCzAAPXuiUynRNeRbIxTTqC0rLyAGeFy6XKVM9ZeXK1JRRrubf
-    TI/WFmxsFSSgExWGvUIFSz61ukTXTCuv+jEwiJdwB2uf2nnfwzQDK/gMIl43pbPqODnaep
-    9bPY3MVNGfJjvfJ1wMjHekxypdUdNLw0NBW4KqKDG3eg+oaF5ADMNlA/vT04j0Sbbi65Ty
-    PtI+dKhmkdcougC1oOoEesz+HOwE0IJnfUYLr6tGhenxHk1gQonIkCvXLqw3TX5FojL0OA
-    EjqyDmk7eKidcO7TK90YVR1Wc6cuEw5zLvziCurXh9tVacu9HNXEhL+MCpUXTmqYvBXC/T
-    a+CPYIWXEpZR25piTMus+PBI1DhfrKck3NndXFCZe/4k14NHSGhsVUASgyasagfBS86fbx
-    sO2KAbEdou0rEOmxBlKqg4/N8SJkM4pOD4vpZ5KTmjsQRH5282kfwUAykqEg
-X-ME-Proxy: <xmx:eQAca-NWVNW6cCRX4wb4YJ2n1UwM0107mMHNhnF7uNw5chnl4J-jvQ>
-    <xmx:egAca3rJ4rCXn4AIbLvWUWSF2Xdha2mGQs7Can6__MCpsEs73Vd-mQ>
-    <xmx:egAca74Xy6afW2qW_BIVF3DQy8dJHg2lE_rXI3hHnMx_hlT12QyNGg>
-    <xmx:egAca5prHsBDeVCpr4hGZXUdUVvU8RQW628fHd1PsSruDK24X8ECEA>
-    <xmx:fAAca3h-8j6HfMCD79ANGYxI8XDZmX56gct5o-UieWeYOVzZ5OcPpHWX>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 3DE0132A009C; Fri, 11 Dec 2026 08:53:59 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	Fri, 11 Dec 2026 13:55:33 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id EA3964112F;
+	Fri, 11 Dec 2026 13:55:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD9281F0093B;
+	Fri, 11 Dec 2026 13:55:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796997332;
+	bh=da9m5UCZWDTlMQIaHWUe++yNDrSYy6agWDiLtnLFOYY=;
+	h=From:To:Cc:Subject:Date;
+	b=dzwOnWSMZjh6UEGY6U/hoQIrAjTpNwjlVIKyits1bpD5YT8QcnEBzJTbWPjdUKsVJ
+	 otxLkkTo1aQEQ1YZqg+Co18LvRrIf+kzk5DgJSh8efqfCNk2S9EWpQOKY/ELa7Jmhz
+	 n7u4bvLfaNb/2pDXnNEHp+No6Sq1kI7DgT3dq6OqdNkkjl2j8N82kQ8dqQ/94YyeK1
+	 A/gQTuFAIeBlZWP5TNe6butKGSSGwtAfVHfBl/4ywd0Q5UlCvBKviBwD6wm9pdhLBT
+	 KHf2BTanJ5YyPgJjLfDTpU+JlazrPCWhZel27kbcS5dq/JdXga8z5NkNLwZQ+F6/0k
+	 W6sT/gSnGfZww==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xc15u-0000000A8qv-1rlK;
+	Fri, 11 Dec 2026 13:55:30 +0000
+From: Marc Zyngier <maz@kernel.org>
+To: Paolo Bonzini <pbonzini@redhat.com>
+Cc: Aashish Sharma <aashish@aashishsharma.net>,
+	Ben Avison <bavison@riscosopen.org>,
+	Dan Carpenter <dan@pereq.eu>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	James Clark <james.clark@linaro.org>,
+	Jia He <justin.he@arm.com>,
+	Kajetan Puchalski <kajetan.puchalski@arm.com>,
+	Leonardo Bras <leo.bras@arm.com>,
+	Leo Yan <leo.yan@arm.com>,
+	Mark Brown <broonie@kernel.org>,
+	Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	Yuan Yao <yaoyuan@linux.alibaba.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Oliver Upton <oupton@kernel.org>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [GIT PULL] KVM/arm64 fixes for 7.4, take #4
+Date: Fri, 11 Dec 2026 13:55:14 +0000
+Message-ID: <20261211135514.2777344-1-maz@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: ALRtkti0wgqB
-Date: Fri, 11 Dec 2026 14:53:38 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Robin Murphy" <robin.murphy@arm.com>,
- "Sven Schnelle" <svens@linux.ibm.com>, "Marc Zyngier" <maz@kernel.org>,
- "Mark Rutland" <mark.rutland@arm.com>, "Joerg Roedel" <joro@8bytes.org>,
- "Will Deacon" <will@kernel.org>
-Cc: "Catalin Marinas" <catalin.marinas@arm.com>,
- "Sudeep Holla" <sudeep.holla@kernel.org>, "Ard Biesheuvel" <ardb@kernel.org>,
- linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org,
- "Christian Borntraeger" <borntraeger@linux.ibm.com>,
- "Hendrik Brueckner" <brueckner@linux.ibm.com>,
- "Ulrich Weigand" <Ulrich.Weigand@de.ibm.com>, linux-s390@vger.kernel.org
-Message-Id: <a794f755-c7cf-4da6-868a-b1bf13a36449@app.fastmail.com>
-In-Reply-To: <a875f435-ceed-47de-bfde-499e890e829f@arm.com>
-References: <20261210144240.351272-1-svens@linux.ibm.com>
- <20261210144240.351272-2-svens@linux.ibm.com>
- <ee186ca5-4523-40cd-ae9c-a3e414e7562e@arm.com>
- <b4bbf75a-15d4-461f-a1f5-e78717d85b29@app.fastmail.com>
- <a875f435-ceed-47de-bfde-499e890e829f@arm.com>
-Subject: Re: [PATCH v2 1/3] iommu: sva: allow SVA without PASID
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_055414_257826_35A0026E 
-X-CRM114-Status: GOOD (  31.19  )
-X-Spam-Score: -2.1 (--)
+Content-Transfer-Encoding: 8bit
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: pbonzini@redhat.com, aashish@aashishsharma.net, bavison@riscosopen.org, dan@pereq.eu, fuad.tabba@linux.dev, james.clark@linaro.org, justin.he@arm.com, kajetan.puchalski@arm.com, leo.bras@arm.com, leo.yan@arm.com, broonie@kernel.org, raffaele.tranfaglia@gmail.com, weilin.chang@arm.com, yaoyuan@linux.alibaba.com, seiden@linux.ibm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, oupton@kernel.org, yuzenghui@huawei.com, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -138,99 +94,188 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026, at 18:24, Robin Murphy wrote:
-> On 2026-12-10 4:02 pm, Arnd Bergmann wrote:
->> On Thu, Dec 10, 2026, at 16:21, Robin Murphy wrote:
->>>> Create a new iommu_sva_bind_device_no_iommu() interface that lets device
->>>> drivers install an iommu_mm object in an mm for such devices.
->>>
->>> Why? The first paragraph has just gone to pains to explain that whatever
->>> this is neither needs nor can even use a PASID, so why on Earth do we
->>> now need to do all this hackery to set up fake SVA just to allocate a
->>> fake PASID to then not use?
->> 
->> The idea is that st64bv0 can only safely be enabled in a process that
->> has a valid PASID, because the same process can in theory use another
->> device over PCIe that does use the SMMU PASID feature.
->
-> But why? Sure SVA (currently) depends on PASIDs, and it is logical that 
-> using ST64BV0 in conjunction with real SVA devices wants ACCDATA_EL1 to 
-> hold the one true PASID for the process, but what exactly is "unsafe" 
-> about using ST64BV0 in a process with _no_ SVA attachment, with 
-> ACCDATA_EL1 just set to 0, or maybe the regular ASID or whatever?
+Paolo,
 
-It's not necessarily unsafe, but it requires the architecture code to
-know about it when enabling st64bv0 for a process.
+This is my last set of fixes for 7.4, fixing a whole gamut of crap all
+over the place, including some annoying regressions that have plagued
+this merge window.
 
-There is a risk in enabling st64bv0 without a valid PASID if a
-combination of things happen:
+The most critical stuff is the prefault and event injection part,
+which took us some time to get (sort of) right. And even then, I'm not
+really pleased with it.
 
- - One driver provides user access to an MMIO area for use with
-   st64bv0 without a PASID
- - A second driver provides access to another MMIO area on st64bv0/DMWr
-   capable hardware that requires a PASID but the driver does not
-   allocate a PASID or enable SVA.
- - A malicious userspace process manages to get access to both devices
- - The contents of the ACCDATA_EL1 are interpreted by the IOMMU
-   as valid and allow the device to access physical memory somewhere
+The remaining of the changes have a pretty large blast radius, with
+the NV MMU stuff taking the lion share. The diffstat looks scary, but
+most of it is in the selftests...
 
-You can argue that this would be a bug in the device driver, in the
-device, or in the iommu implementation. 
+I intend to let my Inbox silently explode until the new year, at which
+point I will delete everything and rely on people to resend whatever
+they think is that important. Oliver should be with you shortly to
+deliver the 7.5 pull request.
 
-The way I implemented it should at least avoid that specific attack
-vector even when those bugs exist, by ensuring that any device that
-accepts st64bv0 transactions can only go back to the address space
-of the process it was called from.
+Happy holiday!
 
->>> The code appears to imply quite the opposite of that, since it
->>> apparently allocates the fake PASID from a range many orders of
->>> magnitude larger than the largest real PASID could be (in PCIe at
->>> least), and that's before we even consider that devices may not even
->>> support that much. Thus if anything it appears to have the maximum
->>> possible likelihood of _not_ being usable by "any other device".
->>>
->>> Yes I'm being pedantic, but things this non-obvious really warrant being
->>> explained properly.
->> 
->> The allocation should normally get a small number that would work
->> for any type of IOMMU (or none). Unless I intentionally pick
->> the IOMMU_NO_PASID case, any limit would be artificial, though
->> maybe limiting it to a 20 bit number would make sense since that
->> is the largest that any PCI device can do.
->
-> Sure, but "should normally" is still a long way from an unequivocal 
-> "can" - all it takes is for someone to tweak the IDA internals if it's 
-> found that some other kind of allocation pattern works even better ;)
+Please pull,
 
-This is a problem we already have if there are multiple PASID capable
-devices that can be mapped into the same process but support a different
-number of PASIDs. If the first one gets a PASID that is out of range
-of the second one, iommu_sva_bind_device() fails with -EOVERFLOW.
+	M.
 
-I also realized that a malicious user may be able to deplete
-the available PASIDs by creating a lot of processes and have
-each one go through iommu_sva_bind_device().
+The following changes since commit 3385a832525527801012f5993d1f6a7a3d23092c:
 
-> I'll also point out that "SVA without PASID" is an actual use-case of 
-> interest for IOMMUs (i.e. just attaching an SVA domain as the whole 
-> device's regular iommu_domain), so in general we don't really want to 
-> conflate that with a different "not-SVA without IOMMU" notion either.
+  Merge branch kvm-arm64/mmu-fixes-7.4-2 into kvmarm-master/fixes (2026-11-19 11:16:29 +0000)
 
-Makes sense, though "SVA without PASID" is also barely "SVA" depending
-on your definition if that is independent of CONFIG_IOMMU_SVA.
+are available in the Git repository at:
 
-Any suggestions for what you would call a device that uses st64bv0
-to access a process address space without an IOMMU and needs the
-instruction to be enabled? I can try to come up with a different
-interface for enabling that, but it seems that the naming is the
-hardest part here.
+  git://git.kernel.org/pub/scm/linux/kernel/git/kvmarm/kvmarm.git tags/kvmarm-fixes-7.4-4
 
-     Arnd
+for you to fetch changes up to 7cf596e390fba9539a7473e2e2caaf35a1c1cfcc:
+
+  Merge branch kvm-arm64/vcpu-load-fixes-7.4-1 into kvmarm-master/fixes (2026-12-11 13:39:53 +0000)
+
+----------------------------------------------------------------
+KVM/arm64 fixes for 7.4, take #4
+
+* MMU fixes
+
+  - Fix handling of THP mappings when using only two levels of
+    translation
+
+  - Give a sensible meaning to a TTL-based invalidation that is not
+    possible by construction (unsupported page size)
+
+  - Fix freeing of split_page_cache
+
+  - Correctly manage the offset inside the mapping for the VNCR page
+    using the PA bits rather than the VA bits
+
+  - Inject an SEA when the VNCR walk fails to update the access
+    flag
+
+  - Fix S1 walk to always report a level-0 translation fault when the
+    walk never tried to fetch anything
+
+  - Fix S2 walk to correctly indicate completion of the translation
+    even if it failed, as there is no need to retry anything
+
+  - Fix a bunch of emulation issues when a PIE/POE is hidden from the
+    guest while the HW supports it
+
+  - Fallback to SW walk on vcpu migration or when recycling a S2 MMU
+
+  - Handle VMID rollover when reloading a S2 MMU
+
+  - Correctly report level-0 translation faults when the walk
+    parameters are invalid, rather than the start level
+
+* PMU fixes:
+
+  - Fix pKVM handling of PMU registers, which were getting wiped on
+    each switch instead of letting EL1 in charge.
+
+  - Address PMU selftest being migrated on systems with stupidly
+    asymmetric PMUs.
+
+* VCPU load fixes:
+
+  - Fix a whole lot of vcpu_load() regressions involving both
+    pre-faulting and event injection
+
+* Misc fixes:
+
+   - Correctly flush pending MMIO state when committing a L2->L1
+     exception entry
+
+   - Let AArch32 guest correctly observe fabricated cache topology
+
+   - Treat SCTLR2_EL2 as a R/W trap, and not something that requires
+     additional treatment related to HCR_EL2.TVM
+
+   - Allow more than 256 vgic RD regions, as expected from the API
+
+   - Make HACR_EL2 a non-VNCR register (it never was...)
+
+----------------------------------------------------------------
+Aashish Sharma (1):
+      KVM: arm64: Do not free split_page_cache in kvm_arch_flush_shadow_all()
+
+Ben Avison (1):
+      KVM: arm64: Give AArch32 guests' CLIDR reads the vCPU's CLIDR_EL1
+
+Dan Carpenter (6):
+      KVM: arm64: nv: Reset MMIO state when committing a nested exception
+      KVM: arm64: nv: Fix AT emulation for TCR2_EL1
+      KVM: arm64: Load no-access permissions when S1PIE or S1POE is hidden
+      KVM: arm64: nv: Update the shadow MMU's VMID for AT emulation
+      KVM: arm64: nv: Check ->last_vcpu_ran in __kvm_at_s1e01_fast()
+      KVM: arm64: nv: Check for pending unmaps in AT fast path
+
+Fuad Tabba (5):
+      KVM: arm64: Fix THP block mapping when the PMD level is folded
+      KVM: arm64: selftests: Test a THP whose first fault is on a tail page
+      KVM: arm64: Don't copy the PMU registers between the host and hyp vCPU
+      KVM: arm64: selftests: Test PMU counter overflow in vpmu_counter_access
+      KVM: arm64: nv: Return 1 for every stage-2 walk fault the guest causes
+
+James Clark (1):
+      KVM: arm64: selftests: Pin vpmu_counter_access to one CPU
+
+Jia He (6):
+      KVM: arm64: nv: Locate the VNCR page in the host page from its PA
+      KVM: arm64: nv: Inject an SEA when the VNCR walk cannot set the AF
+      KVM: arm64: selftests: Add a test for VNCR_EL2 translation faults
+      KVM: arm64: Initialise vCPU state before vcpu_load() in KVM_SET_VCPU_EVENTS
+      KVM: arm64: Initialise vCPU state before KVM_PRE_FAULT_MEMORY
+      KVM: selftests: arm64: Test pre-first-run KVM_PRE_FAULT_MEMORY and KVM_SET_VCPU_EVENTS
+
+Kajetan Puchalski (1):
+      KVM: arm64: Mark HACR_EL2 as non-VNCR
+
+Marc Zyngier (8):
+      KVM: arm64: nv: Upgrade sub-page TTL hint to maximum size
+      KVM: arm64: Fix fault reporting when the walk configuration is invalid
+      KVM: arm64: Revert "KVM: arm64: Load the vcpu in KVM_SET_VCPU_EVENTS"
+      Merge branch kvm-arm64/mmu-fixes-7.4-3 into kvmarm-master/fixes
+      Merge branch kvm-arm64/at-nv-fixes-7.4-1 into kvmarm-master/fixes
+      Merge branch kvm-arm64/misc-7.4-3 into kvmarm-master/fixes
+      Merge branch kvm-arm64/pmu-fixes-7.4-1 into kvmarm-master/fixes
+      Merge branch kvm-arm64/vcpu-load-fixes-7.4-1 into kvmarm-master/fixes
+
+Mark Brown (1):
+      KVM: arm64: Handle trapped reads of SCTLR2_EL2
+
+Raffaele Tranfaglia (2):
+      KVM: arm64: vgic-v3: Don't truncate the redistributor region index
+      KVM: arm64: selftests: Test redistributor region indices above 255
+
+ Documentation/virt/kvm/api.rst                     |  18 +-
+ arch/arm64/include/asm/kvm_host.h                  |   7 +-
+ arch/arm64/include/asm/kvm_mmu.h                   |   1 -
+ arch/arm64/include/asm/kvm_nested.h                |  20 +
+ arch/arm64/kvm/arm.c                               |  26 +-
+ arch/arm64/kvm/at.c                                |  71 +++-
+ arch/arm64/kvm/emulate-nested.c                    |   2 +-
+ arch/arm64/kvm/guest.c                             |  48 ++-
+ arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h         |  36 +-
+ arch/arm64/kvm/hyp/nvhe/hyp-main.c                 |  12 +-
+ arch/arm64/kvm/hyp/vhe/switch.c                    |   7 +-
+ arch/arm64/kvm/hyp/vhe/sysreg-sr.c                 |  12 +-
+ arch/arm64/kvm/mmu.c                               |  14 +-
+ arch/arm64/kvm/nested.c                            |  45 +--
+ arch/arm64/kvm/sys_regs.c                          |   6 +-
+ arch/arm64/kvm/vgic/vgic-kvm-device.c              |   2 +-
+ tools/testing/selftests/kvm/Makefile.kvm           |   1 +
+ .../selftests/kvm/arm64/nv_pre_fault_memory_test.c | 424 ++++++++++++++++++---
+ tools/testing/selftests/kvm/arm64/nv_vncr_abort.c  | 260 +++++++++++++
+ .../selftests/kvm/arm64/stage2_block_transitions.c |  56 ++-
+ tools/testing/selftests/kvm/arm64/vgic_init.c      |  13 +
+ .../selftests/kvm/arm64/vpmu_counter_access.c      | 217 ++++++++++-
+ 22 files changed, 1152 insertions(+), 146 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/arm64/nv_vncr_abort.c
 
