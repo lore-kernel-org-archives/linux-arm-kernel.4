@@ -2,31 +2,31 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 439E6606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 03:06:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE805606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 03:06:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JBnUd0Lc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C/PfHI+n
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
 	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=IlBn3ryuhW6gz6LWZQ3tvLGVTIZ2siM7s+5LiQ4de7Y=; b=JBnUd0LcyfxW5p
-	1vYbvii7kmKc8yMZHh0WmpjZ4rcKzdWCm6JQE9jwDQ+r7wzHiq5p+5gwsOoSDt6D7KSsTXAJF9inL
-	OwKATLPZs1szzjx+lo2ZU3CZvoGN1xo701rLDtvqMLV4KrAfOPgvuF2zsfbV/J8xjDjST4wHvG+UY
-	Y2OwkKvkRuf2zoNzUcW8qzA0ZvWt75sCJ9tKUg96hcz0OoCFuNOZoj6sjLq5/7bsfJAgymOh7XuBz
-	iCxijrLbfU6ASAscVsWjXCv983KbYrerOgwnNpKEklUjGsQOwm4eviOQsOd/39419Na5xrB9e509/
-	G5SxRxBqs9jT1gOA0tSQ==;
+	List-Owner; bh=tCNcpdYzS1h9z75uWV4JWMmPtilPLs2wyFyWlzfH1ro=; b=C/PfHI+naPd1Ho
+	Zo7N7bZ2f5dbob7PtvgrwlMfvu2Whrb/9PTZSwkMDS3AezJd+ZIOSb58MoyvFSZRFjJAJgEpV84N9
+	crEFfO7HintlYrcSGOSEF+/tUSQ68Cq/l5sfaGAna9kiYBuJNrFxrmsYxuA23r8lewHPn+FdQGnoc
+	BKHFO3+S5yKd7cTWYQRei9C9FNs8M4SzEYrLK+hbhC5ATAFN/zVf2oLhONNT5DpN/lnvHHMFT3J0s
+	GpCINEVraWbZM1nqG3Gqz3EpZ82ryPGLKCGGM0eyw/hX6KwzZAshutKYHrFthMQutb7bwkTR6ky5d
+	5U7kKABlZGohRzcZwZww==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbqxx-0000000H9X8-3oba;
-	Fri, 11 Dec 2026 03:06:37 +0000
+	id 1xbqxy-0000000H9ZB-39xP;
+	Fri, 11 Dec 2026 03:06:38 +0000
 Received: from mail.aspeedtech.com ([211.20.114.72] helo=twmbx01.aspeedtech.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbqxn-0000000H9NP-2B75
+	id 1xbqxv-0000000H9NP-00bh
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 03:06:28 +0000
+	Fri, 11 Dec 2026 03:06:36 +0000
 Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Fri, 11 Dec
@@ -35,14 +35,14 @@ Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
  Transport; Fri, 11 Dec 2026 11:06:15 +0800
 From: Ryan Chen <ryan_chen@aspeedtech.com>
-Date: Fri, 11 Dec 2026 11:06:17 +0800
-Subject: [PATCH v9 05/10] EDAC/aspeed: Let each chip provide its own
- interrupt handling
+Date: Fri, 11 Dec 2026 11:06:22 +0800
+Subject: [PATCH v9 10/10] MAINTAINERS: Step down as Aspeed AST2500 EDAC
+ driver maintainer
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261211-edac-v9-5-c8fa9101bb42@aspeedtech.com>
+Message-ID: <20261211-edac-v9-10-c8fa9101bb42@aspeedtech.com>
 References: <20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com>
 In-Reply-To: <20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com>
 To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
@@ -54,16 +54,16 @@ CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
 	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796958374; l=3217;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796958374; l=2944;
  i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
- bh=xgeIpW/gt9xpJgk4IbCWsibyhcgKJagQhQyBWGuYE5Y=;
- b=eS9zTGdwSjL7E3VU3plDI7ZX7XR/g8n8Hl/c/oBRYyii+XYH1PhOvaWQBiW34Fwg+0AC1VZFM
- 4x3WS/Qki9RAzHfjcvPe2mt08IAPAspvEzCLj2U1Kg04i+9GCHjhf5/
+ bh=G3PC/QkgRIYDVHFsxEsU/LG3WHjKg5hH8g0SdTPjZw4=;
+ b=nJdmvVJDjkKXtgaZkg5yEpCi50w+scjQYeviHBrAMqLn4sWebTGndYIsScs7v6PZWvTRL731L
+ 2iCx1SsryKODjwhYJV/uhWer2to6ccealbtzZX7kGXJUK7hLKc497Z5
 X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
  pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_190627_595425_704BFD8C 
-X-CRM114-Status: GOOD (  13.43  )
+X-CRM114-CacheID: sfid-20261210_190635_051583_7B538F6E 
+X-CRM114-Status: GOOD (  11.62  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -78,111 +78,88 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Prepare for the AST2700, which has separate registers to read, clear
-and mask its interrupts, so it can't share the interrupt handler or the
-code that enables the interrupt with the older chips.
+From: Stefan M Schaeckeler <sschaeck@cisco.com>
 
+I am stepping down as a maintainer for drivers/edac/aspeed_edac.c and
+Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
+
+Move my entry from the MAINTAINERS file to CREDITS to reflect my past
+contributions.
+
+[ ryan: keep the EDAC-AST2500 entry and list myself as its reviewer
+  rather than removing it, and take over the binding's maintainers
+  field ]
+
+Signed-off-by: Stefan M Schaeckeler <sschaeck@cisco.com>
+Link: https://lore.kernel.org/r/20260920225846.4039017-1-sschaeck@cisco.com
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
 ---
- drivers/edac/aspeed_edac.c | 25 +++++++++++++++++++------
- 1 file changed, 19 insertions(+), 6 deletions(-)
+Changes in v5:
+- Also hand over the maintainers field inside the binding, which
+  get_maintainer.pl reads directly for .yaml files.
 
-diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c
-index 92c85fb51e50..faec30dffbcb 100644
---- a/drivers/edac/aspeed_edac.c
-+++ b/drivers/edac/aspeed_edac.c
-@@ -30,6 +30,8 @@
- #define ASPEED_MCR_INTR_CTRL_CNT_UNREC  GENMASK(15, 12)
- #define ASPEED_MCR_INTR_CTRL_ENABLE     (BIT(0) | BIT(1))
+Changes in v4:
+- Merge Stefan's step-down patch into this one, keeping the MAINTAINERS
+  entry alive with a reviewer instead of removing it.
+
+Changes in v3:
+- New patch.
+---
+ CREDITS                                                           | 8 ++++++++
+ .../devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml       | 2 +-
+ MAINTAINERS                                                       | 2 +-
+ 3 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/CREDITS b/CREDITS
+index c6c7b173b064..855062c309fe 100644
+--- a/CREDITS
++++ b/CREDITS
+@@ -3696,6 +3696,14 @@ D: I2O kernel layer (config, block, core, pci, net). I2O disk support for LILO
+ D: XScale (IOP, IXP) porting and other random ARM bits
+ S: Portland, OR
  
-+struct driver_priv;
++N: Stefan Schaeckeler
++E: sschaeck@cisco.com
++E: schaecsn@gmx.net
++D: Author and initial maintainer of the Aspeed AST2500 EDAC driver
++S: 2253 Anna Dr.
++S: Santa Clara, CA 95050
++S: USA
 +
- struct aspeed_mc {
- 	u32 conf_reg;
- 	u32 conf_ecc;
-@@ -37,6 +39,8 @@ struct aspeed_mc {
- 	enum mem_type dram_type[2];
- 	unsigned long mtype_cap;
- 	bool unlock_needed;
-+	irqreturn_t (*irq_handler)(int irq, void *arg);
-+	void (*set_irq)(struct driver_priv *priv, bool enable);
- };
+ N: Eric Schenk
+ E: Eric.Schenk@dna.lth.se
+ D: Random kernel debugging.
+diff --git a/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml b/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
+index 685b6815f293..971d4c862fe7 100644
+--- a/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
++++ b/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
+@@ -7,7 +7,7 @@ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ title: Aspeed BMC SoC SDRAM EDAC controller
  
- struct driver_priv {
-@@ -134,7 +138,7 @@ static void count_un_rec(struct mem_ctl_info *mci, u8 un_rec_cnt,
- 	}
- }
+ maintainers:
+-  - Stefan Schaeckeler <sschaeck@cisco.com>
++  - Ryan Chen <ryan_chen@aspeedtech.com>
  
--static irqreturn_t mcr_isr(int irq, void *arg)
-+static irqreturn_t ast2400_irq_handler(int irq, void *arg)
- {
- 	struct mem_ctl_info *mci = arg;
- 	struct driver_priv *priv = mci->pvt_info;
-@@ -180,6 +184,12 @@ static irqreturn_t mcr_isr(int irq, void *arg)
- 	return IRQ_HANDLED;
- }
+ description: >
+   The Aspeed BMC SoCs support DDR memory with and without ECC (error
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 93abbb315065..323b2f90536d 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -9607,7 +9607,7 @@ F:	Documentation/devicetree/bindings/memory-controllers/marvell,mvebu-sdram-cont
+ F:	drivers/edac/armada_xp_*
  
-+static void ast2400_set_irq(struct driver_priv *priv, bool enable)
-+{
-+	mcr_update_bits(priv, ASPEED_MCR_INTR_CTRL, ASPEED_MCR_INTR_CTRL_ENABLE,
-+			enable ? ASPEED_MCR_INTR_CTRL_ENABLE : 0);
-+}
-+
- static int config_irq(void *ctx, struct platform_device *pdev)
- {
- 	struct mem_ctl_info *mci = ctx;
-@@ -193,15 +203,15 @@ static int config_irq(void *ctx, struct platform_device *pdev)
- 	if (irq < 0)
- 		return irq;
- 
--	rc = request_irq(irq, mcr_isr, IRQF_TRIGGER_HIGH, DRV_NAME, ctx);
-+	rc = request_irq(irq, priv->mc->irq_handler, IRQF_TRIGGER_HIGH,
-+			 DRV_NAME, ctx);
- 	if (rc)
- 		return rc;
- 
- 	priv->irq = irq;
- 
- 	/* enable interrupts */
--	mcr_update_bits(priv, ASPEED_MCR_INTR_CTRL, ASPEED_MCR_INTR_CTRL_ENABLE,
--			ASPEED_MCR_INTR_CTRL_ENABLE);
-+	priv->mc->set_irq(priv, true);
- 
- 	return 0;
- }
-@@ -347,8 +357,7 @@ static void aspeed_remove(struct platform_device *pdev)
- 	struct driver_priv *priv = mci->pvt_info;
- 
- 	/* disable interrupts */
--	mcr_update_bits(priv, ASPEED_MCR_INTR_CTRL,
--			ASPEED_MCR_INTR_CTRL_ENABLE, 0);
-+	priv->mc->set_irq(priv, false);
- 
- 	free_irq(priv->irq, mci);
- 
-@@ -364,6 +373,8 @@ static const struct aspeed_mc ast2400_mc = {
- 	.dram_type = { MEM_DDR3, MEM_DDR4 },
- 	.mtype_cap = MEM_FLAG_DDR3 | MEM_FLAG_DDR4,
- 	.unlock_needed = true,
-+	.irq_handler = ast2400_irq_handler,
-+	.set_irq = ast2400_set_irq,
- };
- 
- static const struct aspeed_mc ast2600_mc = {
-@@ -372,6 +383,8 @@ static const struct aspeed_mc ast2600_mc = {
- 	.conf_dram_type = ASPEED_MCR_CONF_DRAM_TYPE,
- 	.dram_type = { MEM_DDR3, MEM_DDR4 },
- 	.mtype_cap = MEM_FLAG_DDR3 | MEM_FLAG_DDR4,
-+	.irq_handler = ast2400_irq_handler,
-+	.set_irq = ast2400_set_irq,
- };
- 
- static const struct of_device_id aspeed_of_match[] = {
+ EDAC-AST2500
+-M:	Stefan Schaeckeler <sschaeck@cisco.com>
++R:	Ryan Chen <ryan_chen@aspeedtech.com>
+ S:	Supported
+ F:	Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
+ F:	drivers/edac/aspeed_edac.c
 
 -- 
 2.34.1
