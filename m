@@ -2,69 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FFCC606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 03:06:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96B1F606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 03:13:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bh6Nn9hz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zirOGfUZ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdtD+Vxa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
-	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/vpa0H4hmgNSjMA2T+wK29/47IKG0UAQ5NmVD79HSbw=; b=bh6Nn9hz1ntGIT
-	Lflxu1YyT+PHHjgx41fGXnNDA1EIVhK0VDiPmRD5+9vdHA3Snj/cXRha024dg8jIE8fIubDCI/gnC
-	uHm5BfRPHbeZDjsrjVigtlc27JwwaTiDqqb77hBPJa99Pykkb0KIMjb4k3/+xNVVSOhVLGUjK4O0R
-	M+Jn0dmHXyLLLR7AbcKST39WeH2QcRKnmXzqoEf1PPcOyAqmyT195GYH9EkNTuzM56ya4TJ54pP9V
-	O3sfQw6+DbEuFpklPYsgJgQjH+1OTycDquyOsSjXxMDUKBRxK24fombflIZt76Dy81N66rah+wyHS
-	xv3iCSWxmOjTxdK3ztTw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=ib89CPw+YNVYa2eJZ68xoCbzOI8qVY3lvals8PJRIL4=; b=zirOGfUZPI9ZPfv2qTh52X3O4k
+	jy3U3NQDv2a4ObV7VgeN+9+PZdZC/SFnRqU+pzJOT5E9itK/dRSCBWx5aeTH6zrqA4NA3RZXvehmp
+	TEDNqigJS8BWEX0EXEx6LEo5wdzhKenDhBixW34dp+uorRn7Rx1cYAV06pAuKuK7AwGit2wEbJqgn
+	u/WyenXEG+gVCzuNNxO5F/zk8PFeAJI35neLmI1gCNOg4myQUyEIeoxZxqSt9WXdz+LDoB6doY5FE
+	18VXXGMCBmmO2jRlGOeZNe9+fO32Ub4Hq9tjkqm1UzS3SVuh+noXwXnyjivI277Nrz9dGpZUGxcMw
+	18CYnpbw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbqxx-0000000H9Wv-3Tdo;
-	Fri, 11 Dec 2026 03:06:37 +0000
-Received: from mail.aspeedtech.com ([211.20.114.72] helo=twmbx01.aspeedtech.com)
+	id 1xbr4S-0000000HARf-0Elg;
+	Fri, 11 Dec 2026 03:13:20 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbqxm-0000000H9NP-02wu
+	id 1xbr4Q-0000000HARX-21hr
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 03:06:27 +0000
-Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Fri, 11 Dec
- 2026 11:06:15 +0800
-Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Fri, 11 Dec 2026 11:06:15 +0800
-From: Ryan Chen <ryan_chen@aspeedtech.com>
-Date: Fri, 11 Dec 2026 11:06:16 +0800
-Subject: [PATCH v9 04/10] EDAC/aspeed: Don't unlock the interrupt control
- register on AST2600
+	Fri, 11 Dec 2026 03:13:18 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id C07714192C;
+	Fri, 11 Dec 2026 03:13:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75C1E1F0092B;
+	Fri, 11 Dec 2026 03:13:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796958797;
+	bh=ib89CPw+YNVYa2eJZ68xoCbzOI8qVY3lvals8PJRIL4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=IdtD+VxaDE4Z1L/QBTxFcAUoy5NfpTAcaYGmGfP18TQVtqxrFmRA2ZPeJ66AXwDA7
+	 ghj/T2LMz2qJYJgR9MSCxM4U74tAqi/F44X2a/X+Loi7VGP3JBk6Jef58cy69pGrrW
+	 Pyu5vFG88l/bJPsVHNv5QSs/BhnY5HHGVkScp5iZQ8ArVhyK0KFjyUOi28DGCh9Smo
+	 /Fxbc/CKLg7NetWD4DcBVS8fyP7kzKPFcUJ8apeKDL2/HtDCblSo23AbrQRWFcbrn1
+	 PCeytsCuqdyR5pSY3mauC+K0nKcjCsIygM1Wkh/CUV88dSYvqTkG88jDH1Ur2l0iT7
+	 wTLpkm/5o/V+A==
+Subject: Re: [PATCH net 1/2] net: stmmac: dwmac-qcom-ethqos: fix DMA reset
+ timeout after safety error
+From: netdev-bot+sashiko@kernel.org
+To: hongmei.xu@oss.qualcomm.com
+Cc: mohd.anwar@oss.qualcomm.com, maxime.chevallier@bootlin.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, quic_jsuraj@quicinc.com,
+ fancer.lancer@gmail.com, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ rostedt@goodmis.org, linux@armlinux.org.uk, netdev@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev
+Date: Fri, 11 Dec 2026 03:13:15 +0000
+Message-ID: <179695879595.3148.13010877189617951108@kernel.org>
+In-Reply-To: <20261207-safety_fix-v1-1-ff8edc23f44c@oss.qualcomm.com>
+References: <20261207-safety_fix-v1-1-ff8edc23f44c@oss.qualcomm.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261211-edac-v9-4-c8fa9101bb42@aspeedtech.com>
-References: <20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com>
-In-Reply-To: <20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com>
-To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, Billy Tsai
-	<billy_tsai@aspeedtech.com>
-CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
-	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796958374; l=2732;
- i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
- bh=gT40e/F3bfwZ8GCReQrBK6lfbr2g1HxozOohXMdsTWQ=;
- b=KJESiMlDO0JcVWBHp+We0K5m+F6B7LAoWzjWyrpMQICRUIjct2tbj2iwbdSK36dbwxDkXzaz7
- XEnPhRdZ4QpA8gcxx/5ou7VBGryxScoEjlyZOcvFuLmi3wchkhNuCGw
-X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
- pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_190626_061293_0358F0E7 
-X-CRM114-Status: GOOD (  12.56  )
-X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,86 +75,241 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On the AST2600 the interrupt control register can be written without
-the unlock key. Unlocking also makes the rest of the memory controller
-settings writable, so skip it where it isn't needed.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
----
-Tested on an AST2600 by injecting correctable errors with the memory
-controller's error injection; the trigger is repeated because a single
-one doesn't always produce an error:
+Low priority / nit picks for your consideration:
 
-  # mw 1e6e0000 fc600309
-  # for i in 1 2 3 4 5 6 7 8; do mw 1e6e00b0 81; done
-  EDAC MC0: 1 CE address(es) not available on mc#0csrow#0channel#0 (csrow:0 channel:0 page:0x0 offset:0x0 grain:16 syndrome:0x0)
-  EDAC MC0: 1 CE on mc#0csrow#0channel#0 (csrow:0 channel:0 page:0x81818 offset:0x440 grain:16 syndrome:0x0)
----
- drivers/edac/aspeed_edac.c | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+- [Low] The commit message says the SGMII TX-to-RX loopback enabled by
+  the new qcom_ethqos_dma_reset() hook "is cleared by…
+- [Low] The Fixes: tag points at 5c2215167d12 ("net: stmmac: Add driver
+  support for common safety IRQ", 2024-02-09).
+- [Low] The commit message blames the DMA reset hang on the external PHY
+  not regaining CDR lock after serdes_powerup().
+- [Low] In qcom_ethqos_probe(), the new hook is registered under `if
+  (plat_dat->core_type == DWMAC_CORE_GMAC4)`.
+- [Low] net: stmmac: qcom-ethqos: use stmmac_do_callback() in
+  qcom_ethqos_dma_reset()
 
-diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c
-index d8e10df5a895..92c85fb51e50 100644
---- a/drivers/edac/aspeed_edac.c
-+++ b/drivers/edac/aspeed_edac.c
-@@ -36,6 +36,7 @@ struct aspeed_mc {
- 	u32 conf_dram_type;
- 	enum mem_type dram_type[2];
- 	unsigned long mtype_cap;
-+	bool unlock_needed;
- };
- 
- struct driver_priv {
-@@ -58,12 +59,14 @@ static void mcr_update_bits(struct driver_priv *priv, u32 reg, u32 mask,
- 	tmp = (tmp & ~mask) | (val & mask);
- 
- 	/* enable write to MCR register set */
--	writel(ASPEED_MCR_PROT_PASSWD, priv->regs + ASPEED_MCR_PROT);
-+	if (priv->mc->unlock_needed)
-+		writel(ASPEED_MCR_PROT_PASSWD, priv->regs + ASPEED_MCR_PROT);
- 
- 	writel(tmp, priv->regs + reg);
- 
- 	/* disable write to MCR register set */
--	writel(~ASPEED_MCR_PROT_PASSWD, priv->regs + ASPEED_MCR_PROT);
-+	if (priv->mc->unlock_needed)
-+		writel(~ASPEED_MCR_PROT_PASSWD, priv->regs + ASPEED_MCR_PROT);
- 
- 	spin_unlock_irqrestore(&priv->lock, flags);
- }
-@@ -360,12 +363,21 @@ static const struct aspeed_mc ast2400_mc = {
- 	.conf_dram_type = ASPEED_MCR_CONF_DRAM_TYPE,
- 	.dram_type = { MEM_DDR3, MEM_DDR4 },
- 	.mtype_cap = MEM_FLAG_DDR3 | MEM_FLAG_DDR4,
-+	.unlock_needed = true,
-+};
-+
-+static const struct aspeed_mc ast2600_mc = {
-+	.conf_reg = ASPEED_MCR_CONF,
-+	.conf_ecc = ASPEED_MCR_CONF_ECC,
-+	.conf_dram_type = ASPEED_MCR_CONF_DRAM_TYPE,
-+	.dram_type = { MEM_DDR3, MEM_DDR4 },
-+	.mtype_cap = MEM_FLAG_DDR3 | MEM_FLAG_DDR4,
- };
- 
- static const struct of_device_id aspeed_of_match[] = {
- 	{ .compatible = "aspeed,ast2400-sdram-edac", .data = &ast2400_mc },
- 	{ .compatible = "aspeed,ast2500-sdram-edac", .data = &ast2400_mc },
--	{ .compatible = "aspeed,ast2600-sdram-edac", .data = &ast2400_mc },
-+	{ .compatible = "aspeed,ast2600-sdram-edac", .data = &ast2600_mc },
- 	{},
- };
- 
+--
+
+net: stmmac: dwmac-qcom-ethqos: fix DMA reset timeout after safety error
+
+This patch adds a fix_soc_reset hook to dwmac-qcom-ethqos. The hook turns on
+SGMII TX-to-RX loopback and FUNC_CLK_EN before the GMAC4 DMA soft reset.
+The goal is to fix a DMA reset timeout that happens when
+stmmac_reset_subtask() runs dev_close()/dev_open() after a functional safety
+error.
+
+> After a functional safety error (TXUES), stmmac_reset_subtask() performs
+> dev_close()/dev_open(). During dev_close(), serdes_powerdown() shuts down
+> the SerDes. When dev_open() calls stmmac_reset() shortly after
+> serdes_powerup(), the external PHY has not yet recovered its CDR lock,
+> so the GMAC4 RX clock domain has no clock and the DMA soft reset hangs.
+
+[Severity: Low]
+The driver already turns on SGMII loopback and FUNC_CLK_EN before a DMA
+reset, in ethqos_clks_config():
+
+drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c:ethqos_clks_config() {
+    ...
+		qcom_ethqos_set_sgmii_loopback(ethqos, true);
+		ethqos_set_func_clk_en(ethqos);
+    ...
+}
+
+That code runs at probe time and on every runtime-PM resume. Could the
+commit message explain why it does not cover this path?
+
+The likely reason is that it never runs on this path:
+
+stmmac_reset_subtask()
+    dev_close()
+        stmmac_release()
+            pm_runtime_put()               <- async, no autosuspend
+    dev_open()
+        stmmac_open()
+            pm_runtime_resume_and_get()
+
+The device may never really runtime-suspend between the two calls. In that
+case clks_config(true) is skipped. The loopback that
+ethqos_mac_finish_serdes() cleared at the previous open is then not turned
+back on before stmmac_reset().
+
+The clks_config comment in qcom_ethqos_probe() already notes that this
+depends on "whether the device has already gone through one real
+suspend/resume cycle".
+
+The message also presents this as a TXUES safety error problem. However,
+stmmac_reset_subtask() runs the same dev_close()/dev_open() sequence for TX
+watchdog timeouts and DMA TX hard errors.
+
+Would it be worth mentioning those triggers too? It might also help to say
+that the new hook makes the loopback enable in ethqos_clks_config() partly
+redundant.
+
+> Register a fix_soc_reset hook that enables SGMII TX-to-RX loopback
+> before each DMA reset, providing an internal clock reference independent
+> of the external PHY. The loopback is cleared by ethqos_fix_mac_speed()
+> on subsequent link-up.
+
+[Severity: Low]
+Is this description accurate for this tree? There is no function called
+ethqos_fix_mac_speed(). Neither ethqos_fix_mac_speed_rgmii() nor
+ethqos_fix_mac_speed_sgmii() touches the loopback bit.
+
+The only place that clears loopback is ethqos_mac_finish_serdes():
+
+drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c:ethqos_mac_finish_serdes() {
+    ...
+	qcom_ethqos_set_sgmii_loopback(ethqos, false);
+    ...
+}
+
+phylink reaches that function through stmmac_mac_finish() during a major
+config (phylink_start() or phylink_resume()), not on every link-up.
+
+Commit 834c72ca306cf4 ("net: stmmac: qcom-ethqos: move loopback disable to
+.mac_finish()") moved the clear out of fix_mac_speed. Its changelog says it
+moves "the qcom_ethqos_set_sgmii_loopback() call which disables loopback
+from ethqos_fix_mac_speed() into ethqos' SerDes specific .mac_finish()
+method".
+
+Could the message be updated to name the callback that actually undoes the
+loopback?
+
+> Fixes: 5c2215167d12 ("net: stmmac: Add driver support for common safety IRQ")
+
+[Severity: Low]
+Is this the right commit for the Fixes: tag? 5c2215167d12 only added
+handling for a common safety IRQ line. It also predates the helper this fix
+depends on: qcom_ethqos_set_sgmii_loopback() was added later, in
+3c466d6537b99f.
+
+Stable trees that have 5c2215167d12 but not 3c466d6537b99f would pick up a
+patch that does not build.
+
+The hang is also not specific to the safety IRQ. Each of these callers
+reaches the same stmmac_reset_subtask() close/open sequence through
+stmmac_global_err():
+
+stmmac_tx_timeout()
+stmmac_dma_err_interrupt()        (DMA TX hard error)
+stmmac_safety_feat_interrupt()
+
+Would 3c466d6537b99f, or 834c72ca306cf4 which moved the loopback clear into
+mac_finish, be a better match for the origin?
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> index d24509a4b4d7f..e1c8451d5371d 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+
+[ ... ]
+
+> @@ -951,6 +970,8 @@ static int qcom_ethqos_probe(struct platform_device *pdev)
+>  		plat_dat->serdes_powerup = qcom_ethqos_serdes_powerup;
+>  		plat_dat->serdes_powerdown  = qcom_ethqos_serdes_powerdown;
+>  	}
+> +	if (plat_dat->core_type == DWMAC_CORE_GMAC4)
+> +		plat_dat->fix_soc_reset = qcom_ethqos_dma_reset;
+
+[Severity: Low]
+Can this condition ever be false? Earlier in qcom_ethqos_probe(), core_type
+is set unconditionally:
+
+	plat_dat->core_type = DWMAC_CORE_GMAC4;
+
+So qcom_ethqos_dma_reset() gets installed for every ethqos variant.
+
+The comment above qcom_ethqos_dma_reset() says that "QCOM GMAC4 DMA soft
+reset requires an internal clock reference (SGMII TX-to-RX loopback)".
+However, qcom_ethqos_set_sgmii_loopback() returns early unless both of these
+hold:
+
+- needs_sgmii_loopback is set, which is true only for emac_v4_0_0_data and
+  emac_v4_0_0_scmi_data.
+- phy_mode is SGMII or 2500BASEX.
+
+	if (!ethqos->data->needs_sgmii_loopback ||
+	    (ethqos->phy_mode != PHY_INTERFACE_MODE_2500BASEX &&
+	     ethqos->phy_mode != PHY_INTERFACE_MODE_SGMII))
+		return;
+
+On emac_v2_1_0, emac_v2_3_0 and emac_v3_0_0, and on any RGMII setup, the
+hook provides no loopback clock reference. It only adds a FUNC_CLK_EN write
+before the normal dma->reset.
+
+Should the guard be dropped, or changed to check the condition that
+actually matters? Should the comment also be narrowed to the v4
+SGMII/2500BASEX case?
+
+>  
+>  	/* Enable TSO on queue0 and enable TBS on rest of the queues */
+>  	for (i = 1; i < plat_dat->tx_queues_to_use; i++)
+
+[ ... ]
+
+> @@ -632,6 +632,25 @@ static void ethqos_fix_mac_speed_sgmii(void *bsp_priv,
+>  	ethqos_pcs_set_inband(ethqos, interface == PHY_INTERFACE_MODE_SGMII);
+>  }
+>  
+> +/* QCOM GMAC4 DMA soft reset requires an internal clock reference (SGMII
+> + * TX-to-RX loopback) when the external PHY clock is unavailable (e.g. after
+> + * a safety error brings the link down). Without this loopback, the DMA
+> + * reset bit never auto-clears and the reset times out.
+> + */
+> +static int qcom_ethqos_dma_reset(struct stmmac_priv *priv)
+> +{
+> +	struct plat_stmmacenet_data *plat = priv->plat;
+> +	struct qcom_ethqos *ethqos = plat->bsp_priv;
+> +
+> +	qcom_ethqos_set_sgmii_loopback(ethqos, true);
+> +	ethqos_set_func_clk_en(ethqos);
+> +
+> +	if (priv->hw->dma->reset)
+> +		return priv->hw->dma->reset(priv->ioaddr);
+> +
+> +	return -EINVAL;
+> +}
+> +
+>  static int qcom_ethqos_serdes_powerup(struct net_device *ndev, void *priv)
+>  {
+>  	struct qcom_ethqos *ethqos = priv;
+
+[Severity: Low]
+This open-codes the DMA reset dispatch rather than using the existing
+hwif helper. stmmac_reset() in hwif.c already does the same thing
+through the callback macro once fix_soc_reset is absent:
+
+	return stmmac_do_callback(priv, dma, reset, ioaddr);
+
+stmmac_do_callback() checks both priv->hw->dma and
+priv->hw->dma->reset and returns -EINVAL if either is missing. The
+version here only checks the reset op, and dereferences priv->hw->dma
+unconditionally.
+
+That is not a runtime problem today, because priv->hw->dma is set up
+for GMAC4 before stmmac_reset() is reached. But as far as I can see,
+this would be the only place in the stmmac directory that reaches into
+priv->hw->dma directly instead of going through the hwif wrappers.
+
+Could the last four lines simply become:
+
+	return stmmac_do_callback(priv, dma, reset, priv->ioaddr);
+
+hwif.h is already pulled in via stmmac.h. That keeps the glue code on
+the same abstraction as stmmac_reset() and drops the duplicated
+-EINVAL fallback.
 
 -- 
-2.34.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-safety_fix-v1-0-ff8edc23f44c%40oss.qualcomm.com
 
