@@ -2,67 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A76EF606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 02:35:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B80D0606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 02:47:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O3v9JahI;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=kSheGtT6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qqB4SiWd;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dJEGAzxb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=R1xuUKu6KPXL15g7vwkoiwRNyYhPuLouLwkh9xljUuw=; b=O3v9JahImWU1OvhpRIPp3iuedz
-	Hg0UzwT4qbQtMGY5Q9iRtXSnBjJMZ5B12NUly9Y3iTJh77WS8sERYEp9fuMwtYi2qFMOArDojkduk
-	86cRKKC4DmXV3mn1EcpguYsrDE7VzPeCbibPXsOPxPJrAX+WAbGtSEfy8RW0fW3UnbOkEtd6SdHYG
-	HV65oEf5oq8oCYQHRsBi5CMT0RpoYm7VIrWXbkfPhjw+3l57g+lAtrqi9qDFcINVg/5+20ImXSg/l
-	bQrfB1ET6z67zkbYtHo8wh/KC1Zbit+ua382/bwTTwUkwpQCH2BIOk/CVRWAUyE6WSHk435uul/iq
-	vtdoIGnw==;
+	bh=2v2PfINDQ8tJVyv60+dWBRlzTmQfEYa9OrYckRDr3ow=; b=qqB4SiWdSCsx78t3QjseBSd8lw
+	jgd5MXStQuTeMv9nw+ZInUUIrpi0MBGhI443Ir+HEdy8T2S32+CwnfTxxDJJLQkgZM97tF95cN+Vu
+	CmBeAClxa0CGL1edBGCwc2QMx9JmHQnikevUz4+ZaH5Sgc4peojqjffagmImZWPhhqR4pHPQRStC4
+	APQH0spwc08f91ctg7AsXe5hheU0yo/eBsXirNArNVDhFcWrwXy/FHg0EX+2h7v5XGO7Td99aQeE1
+	NKdb/mLMkq/1xCGQ09WeILDOKYxiK+NVZYopg9D2rWEAQWVqm9PaVrFsCLmGUb4nT632Tuo5Wff4j
+	lvv2GErg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbqTl-0000000H6nc-2nkC;
-	Fri, 11 Dec 2026 02:35:25 +0000
-Received: from m16.mail.126.com ([117.135.210.9])
+	id 1xbqfg-0000000H7t2-0KNe;
+	Fri, 11 Dec 2026 02:47:44 +0000
+Received: from mail-qv1-xf46.google.com ([2607:f8b0:4864:20::f46])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbqTg-0000000H6lA-1DTN
+	id 1xbqfc-0000000H7sW-2f9q
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 02:35:21 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=R1
-	xuUKu6KPXL15g7vwkoiwRNyYhPuLouLwkh9xljUuw=; b=kSheGtT6IrjsmQEOM5
-	pFkrHYb/lz7QknNtU/PYXdPTci85s4XfOeVPAq1Fi1lbAuW36VOsyuzCIsT2OalB
-	5dva38ogKiWF2Zs9HBN6wE4B2HM2ABZX5VLk1ZyMGOnGanIr3dmio9x4qOnG6neP
-	FPFP3EcwORSL44wKDXhhOMc4w=
-Received: from jrlc.. (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3n4BLYRtrmuIaFA--.53989S2;
-	Fri, 11 Dec 2026 10:34:51 +0800 (CST)
-From: XueBing Chen <chenxb_99091@126.com>
-To: Tony Lindgren <tony@atomide.com>,
-	Haojian Zhuang <haojian.zhuang@linaro.org>,
-	Linus Walleij <linusw@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-omap@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	XueBing Chen <chenxb_99091@126.com>
-Subject: [PATCH 0/1] pinctrl: single: Preallocate the context save buffer
-Date: Thu, 10 Dec 2026 21:34:50 -0500
-Message-Id: <20261211023451.188805-1-chenxb_99091@126.com>
-X-Mailer: git-send-email 2.34.1
+	Fri, 11 Dec 2026 02:47:42 +0000
+Received: by mail-qv1-xf46.google.com with SMTP id 6a1803df08f44-92109408212so7715156d6.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 18:47:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796957258; x=1797562058; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2v2PfINDQ8tJVyv60+dWBRlzTmQfEYa9OrYckRDr3ow=;
+        b=dJEGAzxbN9wSjD7U1xFizXg8XgEOEMrjkCT7LO6bg6sXS6J0cDX4xnQEryPo3OhdHk
+         Pp5+vEbvvI479FNMp+JPRMk6Co1Zc1hmEfEYTmqk1hsweTewXwgxz3hhgV13Yty1ibth
+         moSYIY9lcEX5CDKjcd7HIFwCwiScG7fBeYt3J9qhVHXvY731XbYOLWK+PGLG/6Qr3i/y
+         Iy/2ghPvgEVPHoEWRek8FnAJex6ihZrc1ptA/pyl6OBi9C1LaD6PdonEltE0v0ruR74Y
+         Y4Y1XoWABfaCrEQIt1NCH2YiT8XTUTbia+rdAlCz/ya8R64B5j5FIZLH1V/Fs+7dwnoF
+         566A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796957258; x=1797562058;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2v2PfINDQ8tJVyv60+dWBRlzTmQfEYa9OrYckRDr3ow=;
+        b=Fx4D/RCYq9c/D/K5bw3OX8l47i803cdfbp4RtA0SUBmqEFdrpVZ/YqtD9yDpF7X8nU
+         TDNx7iubjbUx6ZC2EDCWAlx/3XWI9Yu1G7DO/MoeHffqtlxJI9RTmZe5qnaYNCLKe6z9
+         CtZU6GTk5IgHHjKBhXcr/Twdm4sZLnfMxtNPAXU70eY05FPsp151nMRBSJ3jZGS1U4JT
+         rKa3r3AVno1MJBtjkQYu5Zq4u07qP5YlbcdSOFuT+k8mcFU/02eGZy6lSU2BYfnYH6lA
+         evcxgAl0c71xh3w2JmFRdO11kwHazdD1VBxUWa3WC9SOWj0tVWUeWxTdJ8FKYcF/TSxU
+         Mwjg==
+X-Forwarded-Encrypted: i=1; AL+hErEsGSwV5n98icVxTS4Mne4aY+YlAVEHOdxIW3bGu9fC4bpap+PCO4fp6D7uLby8gA66eTtTeAiJJMT9DsKZNMeF@lists.infradead.org
+X-Gm-Message-State: AB4q+uGKT5iWq+MW5tyKnlUFhelDZj9WWnMmVPxThkVU6szFRfgw6hsJ
+	PEfqVJDZbWFBiaYFAYYDpUSSgg4py+XHhYq0QbVZXbGa1oBfiwXJOyvqqu/C/hJSxOJDvBtV5hs
+	Bf2h6851P8g==
+X-Received: from qvbmu18.prod.google.com ([2002:a05:6214:3292:b0:921:c527:e9f9])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:419c:b0:921:6595:a2c6
+ with SMTP id 6a1803df08f44-923e52d70b1mr16539696d6.21.1796957258127; Thu, 10
+ Dec 2026 18:47:38 -0800 (PST)
+Date: Thu, 10 Dec 2026 21:47:37 -0500
+In-Reply-To: <20261204-stmmac-rx-mb-v14-1-5506796fd39e@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wD3n4BLYRtrmuIaFA--.53989S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvj4RJ_-mUUUUU
-X-CM-SenderInfo: hfkh05lebzmiizr6ij2wof0z/xtbBlAsM0WsbYUsvXQAA3q
+Mime-Version: 1.0
+References: <20261204-stmmac-rx-mb-v14-0-5506796fd39e@oss.qualcomm.com> <20261204-stmmac-rx-mb-v14-1-5506796fd39e@oss.qualcomm.com>
+Message-ID: <willemb.16ee6251f9e7@google.com>
+Subject: Re: [PATCH net-next v14 1/5] net: stmmac: selftests: Prevent RXC from
+ being disabled in LPI
+From: Willem de Bruijn <willemb@google.com>
+To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>, 
+	Maxime Chevallier <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Jose Abreu <Jose.Abreu@synopsys.com>, 
+	Ong Boon Leong <boon.leong.ong@intel.com>, Simon Horman <horms@kernel.org>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Matthew Gerlach <matthew.gerlach@altera.com>, Boon Khai Ng <boon.khai.ng@altera.com>, 
+	Russell King <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>
+Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	bpf@vger.kernel.org, Peilin He <he.peilin@zte.com.cn>
+Content-Type: text/plain; charset="utf-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_183520_719422_DDC99EF5 
-X-CRM114-Status: UNSURE (   4.76  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.8 (-)
+X-CRM114-CacheID: sfid-20261210_184740_714270_5CA84A14 
+X-CRM114-Status: GOOD (  20.26  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,27 +104,65 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Move allocation of the context save buffer to probe for controllers
-that lose register state during suspend. The buffer size is known at
-probe, so the driver can allocate it with GFP_KERNEL and avoid a
-GFP_ATOMIC allocation in suspend_noirq. If allocation fails, probe
-returns -ENOMEM.
+Lorenzo Bianconi wrote:
+> From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> 
+> RXC is critical to the RX path and some register banks in stmmac, so
+> it is blocked from being disabled in LPI when we know we're going
+> to need that clock.
+> 
+> During selftests, we're in MAC loopback so the PHY may enter LPI and
+> stop its RXC. This will prevent the RX path from properly receiving
+> the looped-back packets, hence failing the selftests.
+> 
+> As NETIF_F_VLAN_FEATURES may be empty on some platforms once the
+> software VLAN stripping is removed, the phylink config attribute
+> 'eee_rx_clk_stop_enable' may no longer be unconditionally set to
+> false, hence allowing RXC to be disabled during LPI on platforms
+> that don't have any VLAN features. This is already the case for
+> CONFIG_VLAN_8021Q=n builds.
+> 
+> Fixes: 091810dbded9 ("net: stmmac: Introduce selftests support")
+> Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> Signed-off-by: Peilin He <he.peilin@zte.com.cn>
 
-The patch passes checkpatch.pl. Hardware suspend/resume testing has
-not been performed.
+This lacks your Signed-off-by.
 
-XueBing Chen (1):
-  pinctrl: single: Allocate context at probe time
+> ---
+>  drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c
+> index df696e2c1528..41a8493cf9dd 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c
+> @@ -1940,12 +1940,14 @@ void stmmac_selftest_run(struct net_device *dev,
+>  		return;
+>  	}
+>  
+> +	phylink_rx_clk_stop_block(priv->phylink);
+>  	for (i = 0; i < count; i++) {
+>  		ret = stmmac_selftests[i].fn(priv);
+>  		if (ret && (ret != -EOPNOTSUPP))
+>  			etest->flags |= ETH_TEST_FL_FAILED;
+>  		buf[i] = ret;
+>  	}
+> +	phylink_rx_clk_stop_unblock(priv->phylink);
+>  
+>  	stmmac_set_mac_loopback(priv, priv->ioaddr, false);
+>  }
+> 
+> -- 
+> 2.56.1
+> 
 
- drivers/pinctrl/pinctrl-single.c | 25 +++++++++----------------
- 1 file changed, 9 insertions(+), 16 deletions(-)
 
 
