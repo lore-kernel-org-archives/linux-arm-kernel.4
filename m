@@ -2,134 +2,136 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3C0B606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 15:04:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 564FF606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 15:05:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U9DurXNY;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=d/VbcB4H
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JyNtEEX3;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xSKWrxFf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
-	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=iwxjIFueQv5uNA1oE/1jQ2ngGI+Dv4rXUgClN4oXCFE=; b=U9DurXNYDFwhXX
-	xiaIkid9V/N7jyESapmzxAReNUzyhchbpsjrL2OZjvfikCfLrCVQYA1/qiBuS25YeTbI7XDVZDPdW
-	oHA+bGyg0wq8EjFGTH2mVD3iZiSNxxhU1KJWfs1JBswi3I0SA8uTS5H719+UGFq1bNBKgB3vS2qY+
-	4J2DlE72kak6CCsWixVVEEqHwn6LbZVbc7Usfe6e7BsdIIiWQq4l/d/nUPtzjVd6L2njWe27KZDlG
-	9doCcKlpGrp/l4DkU2DeR7IHI++2Ajgafa/JqbjDs4x77YMt70T0VuhL0fEP/yGNWDr6MflHBe4CW
-	titzupK9p8335IITCAHw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Cc:To:Subject:
+	From:MIME-Version:Date:Message-ID:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Hv4uSe7W5/J1IrIQLVvGc52RWjQxzoor3ThEH1UlZcc=; b=JyNtEEX333bnUf0xDynnYKtATi
+	lwYq0Vb+WL8le/gpvlfvcVDnj8Kn4UhndZh0DevOn7ahSJhCUIJ/jQeur1r2eX+qhskFPvI0j6NVY
+	9EbJmx7CSazvBdo+ypTJA6JI5wMqwFIS8gpqRpNWbFZAZdw0FkFob/w2bfwn1lmLykLuCQdIrwX+n
+	5yZqp71uzESz3fEQatOplPMRUbFnvZPEJ5GaN8mxiKR/4OPwfb4Oq4MWomzbCmeyGyJXJ17Aj8KN2
+	s7FgHzGQ8Rj56RqMpq3uidaft1cm4DMXb9xrFqmqDCeKr1x+H7rstVKJ8zhD+hLA61g9+ydMuoXle
+	FKccF/cg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc2AX-000000015ba-3fIG;
-	Fri, 11 Dec 2026 15:04:21 +0000
-Received: from mail-swedencentralazon11013021.outbound.protection.outlook.com ([52.101.83.21] helo=GVXPR05CU001.outbound.protection.outlook.com)
+	id 1xc2BO-0000000164Q-2sd7;
+	Fri, 11 Dec 2026 15:05:14 +0000
+Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc2AK-000000015Qg-0GWb
+	id 1xc2BG-000000015yk-2Lsa
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 15:04:09 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xWjIlU0/Qd5u370lHDvbETGWy7NDuraXjjy6I/6tVhLRfkrTee7XB3o1TlBSST/tAwNhKhyqcMuzd7Nyr4tVvnPCwLt2f4twRM+91m/65c4phVyNPrmIxluYwMXvF7rWNvllsZ5u4YZHv21N6zZI6JfSZ+rFIIRrlx9X0D0AYlF5BqCYyQBuunK+SZc1uHX9jCm9ZtQedBoAAdSvr2JXO3SX8XNbNkuV3y3XKowkiWsdMAKzzABgYEtlUZTyEZEPqv/ogG+3MCsHDiuDModNlhqt42NuA/kPLrhB1GGy7FdxlsERT8cdcopvc7J2sVWtXrCG5Ibtbo7HcCCiDKZ4lg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iwxjIFueQv5uNA1oE/1jQ2ngGI+Dv4rXUgClN4oXCFE=;
- b=HPCiaWRK4BDEXFz6NviCiIfbyTrSVx/XUH8EyzdYysQHFGng9k4HHGZu9UMEM8Kr8bYrMZNeHP5N6La+fTAEnL6n1/lb8breJz/Ts1sg8GW0trLdx+4KRCcb/DW6bP6/+zhLfQoO0KGzsaZaTqwKDzlbjfkyR9UgLHLjzq0odGU0lUDG3tpzFwICxUgoC0xVrqxL4EO3Bm+Kkn9Q63+VgKSm0opQWOBinqVIsMZbARV7cmihgmOW6ZLwh25avNy+e3hyfzoNg046J6qsw1kg9YBdx3NixwaO84N6kUI5GTZAm/KI4c8uA29lEQZaa3vdTk4VTZaTw1RuMX7djY0YDA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=iwxjIFueQv5uNA1oE/1jQ2ngGI+Dv4rXUgClN4oXCFE=;
- b=d/VbcB4HGcIk9vp+io+uHECejdjYdTB6BZQrbmf6C10707pHN75rxwMdx6v+tCzHm4axriuLnDq85EehqZlmHgvEtqOJ1Scnjc26vbCNVhhGGeQK7KNZWuaErjF7oSbNQUa6PTQHWtOtjXsLV+AZrId04NFNmzZkMyQ0cteSYh3iMUjX6VzIA36tWNjg2/kJkDmcv85BTHfzBKnMXmHw97U8apFtSk7otEE5DomFPoZlM31b92D5Y5TbZpGePkvR9NboJpAhuOEpgqsqXsKKr5viV4sXyTnUiX6vR2EbhrGyfFuvfoSpsYK/GdeBNLXRz44m+CBmTEDpo0i2THnXTw==
-Received: from DUZPR01CA0245.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:4b5::25) by MRWPR10MB9810.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:501:83::18) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.0; Fri, 11 Dec
- 2026 15:03:59 +0000
-Received: from MAD0EPF000008C1.eurprd05.prod.outlook.com
- (2603:10a6:10:4b5:cafe::96) by DUZPR01CA0245.outlook.office365.com
- (2603:10a6:10:4b5::25) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
- 11 Dec 2026 15:03:59 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- MAD0EPF000008C1.mail.protection.outlook.com (10.167.241.197) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 11 Dec 2026 15:03:59 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 11 Dec
- 2026 16:05:19 +0100
-Received: from localhost (10.252.7.191) by STKDAG1NODE2.st.com (10.75.128.133)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 11 Dec
- 2026 16:03:54 +0100
-From: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
-Date: Fri, 11 Dec 2026 16:03:48 +0100
-Subject: [PATCH v7 5/6] arm64: dts: st: add LTDC pixel clock mux inputs on
- stm32mp23
+	Fri, 11 Dec 2026 15:05:13 +0000
+Received: by mail-wr1-x42c.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso668256f8f.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 07:05:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797001504; x=1797606304; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Hv4uSe7W5/J1IrIQLVvGc52RWjQxzoor3ThEH1UlZcc=;
+        b=xSKWrxFfynGuPNDN1elj0X5W0w/997gnPkVBxMT2C+hYf8+V5VUWL4wgXRsKnjvHWF
+         3Na4AYnRYcqsnfoSAUN3NPsvn2f1IAKUTxEdYzThQCShDksksm2YCzcrrybZWYzIbu00
+         OsvVC8VJNoksa3D8y618Ft6k0Gv5NIz/QceSIN4ksW73TZ03Sms9jQgUBrziRp5Vtbde
+         PiI80xsX/8kUmKbXUrFB1gtKjnUgeTnGxwPZqmFksQksm9cBP1wA0yOMqoeEVgO4GBux
+         TVvU+furtnVxXGplIubuWICxanIMhyCDZrNbrm0a+17I1Y5zb6g3CywQ+c8JMUe3sNM/
+         IfFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797001504; x=1797606304;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Hv4uSe7W5/J1IrIQLVvGc52RWjQxzoor3ThEH1UlZcc=;
+        b=hoTv886RL6s9N1+yQsVdiesPCQUBInlaoLTL1JbauT2I2BgOpS2Egu4btLgQcPx1Lq
+         JOPUwaWILJIklhvWNSN344F/N6pgtIftrOVObyh2i+LydeWm/l1zMB4/4ecmzqgUsc9q
+         tVnNl/NEbILp30qtSvv4FqxW8anu15oclC4K+eBUN7DuEECjsm6dBVRUyMGoi3986/m+
+         SMiFPRqsj+NwzuQIZr66afnD0cmov52MA+0zgIt2AfM2h7DE2gc1rdNfDxF6EGn4o7rc
+         0BKmAMb2SzI9Szz4n4ikg0PBCqOaL0yfjmIiZj2s9V764K42jnLrPqVgmxKnBMFFK+4W
+         mOwg==
+X-Forwarded-Encrypted: i=1; AL+hErH5kCZ4cgMw1o2EsivPZMllLE9XaY5xNp9KQb49CIKGF3ZVdUK61VqonS9b7/HSLbarszot1+itVyIrIjak239o@lists.infradead.org
+X-Gm-Message-State: APuU4Z9l3DkQQRgtTE5OGe6Y78U3g6AEYNQ2iCEINWkoet9UyIs3+OVL
+	rZCK7Cex2y6wtDF87tRlGygyckVBxvNOgKdotwKvjGeobe4UGEvkIO2S4cI49a/Za7s=
+X-Gm-Gg: AZFdTZceDuBnVw4RazhB/KUvjqT91Bjgl/QCMIbsuZmJ3NMyNdvKVhEBuvOQEvIcjCh
+	wxygZ1jFh+7em6qIW3EhOLDYvaK8qi75KYHDl72hsdzTTkIfZkZ2uHqht5wWX2t9j1VQqURKx+/
+	6+h5haV1FB7hwK2o362dhjFUGPLxbR+As0c18zXIQXU7DzQrwu1Fuv5hKbsrOXXHhiwv660yao4
+	7cNL1yAmt6VqA2h3p3O8bvlJKnFarA/+PLy8oVNxipEgNCpxKurj26Kwj0kliccML8RFxxXsMpa
+	Pj5sIT53/OjkWK24i929XHcpZGshzlXNMofJHNUEPXsu/VDQdvKOoikrawrZyoPj4Yduqfha7F8
+	NyVWGbmpjH/+fGcwgb854HOoGXG51q1J9Wl4wLVcfpodWTaV4l3xYv4Fa9npdSyXe7BpfuW+wmb
+	FFB4LNyy4stKeFmnCzxPQQB3nxp1FtPp77VQmsGWnluLUI69DAZLk+Cp0rmFQhlbKbfgSK/LLRl
+	GGwMTHtPEHJKO8dxuxZCcVUeNGda9UOUQeVYbgyCPAxDC9mGDyBXixzuHandL9+C/7y0m411Z5d
+	rc3/JOBTpn6ysMtujsQ8eAVGZ4/LPK5awZb0lMsXkrzKDv4WY3QSio0JwJN2E7W6iKjkEzvOXqh
+	FnwAFZuLdDUYcLaZkHjxXOkkRU9g=
+X-Received: by 2002:a05:600c:670e:b0:4bb:c507:3d74 with SMTP id 5b1f17b1804b1-4bc27a3fcc4mr55637985e9.30.1797001504130;
+        Fri, 11 Dec 2026 07:05:04 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:1642:30f4:8fc:e2d2? ([2a01:e0a:106d:1080:1642:30f4:8fc:e2d2])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4b80e4sm53044615e9.12.2026.12.11.07.05.02
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 07:05:03 -0800 (PST)
+Message-ID: <66df53ae-469f-412c-bec8-29652ec65eca@linaro.org>
+Date: Fri, 11 Dec 2026 16:05:02 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261211-ups_mp25_clk_syscfg-v7-5-f7b709d9eb76@foss.st.com>
-References: <20261211-ups_mp25_clk_syscfg-v7-0-f7b709d9eb76@foss.st.com>
-In-Reply-To: <20261211-ups_mp25_clk_syscfg-v7-0-f7b709d9eb76@foss.st.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue
-	<alexandre.torgue@foss.st.com>, Christophe Roullier
-	<christophe.roullier@foss.st.com>
-CC: Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	<linux-clk@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	Gabriel Fernandez <gabriel.fernandez@foss.st.com>, Amelie Delaunay
-	<amelie.delaunay@foss.st.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797001424; l=1062;
- i=gabriel.fernandez@foss.st.com; s=20261013; h=from:subject:message-id;
- bh=QyRvk8Ad+duS2yBqpiTNOtezjJPyeiGNsUFBB3YipfQ=;
- b=NOpFNTrXEdcgdEPv09FiafIzDlAr9z68LFjgR4XkjBPFI50qs1URdv7yKzvHP7FCwWc+JC5e2
- QPZ3473P5rxBn/9h3Er0HN8R95H0ZrlufjjbDDngo4S2SXQCK6wQKXG
-X-Developer-Key: i=gabriel.fernandez@foss.st.com; a=ed25519;
- pk=BVZE1QjIfcrviw9RyyOGQGGsg9CNbaxyjYn9pAlkNyQ=
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MAD0EPF000008C1:EE_|MRWPR10MB9810:EE_
-X-MS-Office365-Filtering-Correlation-Id: c2030fae-7a19-4653-9f57-08df5797fc32
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|376014|7416014|36860700016|82310400026|23010399003|261009223027099003|22082099003|18002099003|10067099003|261026121527099003|261021123027099003|261021121427099003|261102123227099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: 2dmyQXc5OpfrBUeQ5viMdvUkLucVP08IiEk+UBDZOQVHhZ4veDYhvXSYFajrw9RaEvQ5wwYxDY8EXg0lRUl+/jBvSCIuc1GgoQFwZHLWAM0Rqsk2xxTRWYaKHV3igFAn98QypZoETmnTxtX7Y0JGToIUEsvY7r5C4X9iX7bw3Vt+qAzChaQ7z2S/L4kPssHfdYmiH8aUW8RUb2HQgiqcwzlrOLRmm7or6EoFtDJkxUAAET9gARPc+AlfVy/izcZ8+hyfoB/EP/zi2Bu/Gu5kra6txycaQ7NMN1DB/fqeh7OP8FLQsVMVj/mS1RSarX8yiYPvq7CBt74RQWOJoR2Mh5PmOS6f+JaqLntF9glr91FlveeyY+4KJihesh6+js2u7p56ALDD4z0SiaSrTriTsgP8NZx96iXU9CD+Kx7jW6+18MZK6j/T6aqWvL80hJJ5y0HTzhZkfIEpH6R19DOS8QzXtg7tGBu+Q/0pbi0QXwaytllBKsRQOHIEPAx+VkOuZb6u5XVQW6/eQaU26SdTx0TjWGtYRgwroLv6sJlFwjBNvML2uk3ygOQhLPCWzVWJAwzM3u6yiDuJI4DKFR38Dp083LHvtAViaIGyqmxhaQR5sGcETHgTLPMZ7TTFqfxixFwg6nyD88GgdCZbXsnoSvg7tXPgrwZ7v46lD6xQblCcxqCZuWMNiCcNiEe1rSf+KwbqSq70Be3kamVUq3jUdQ==
-X-Forefront-Antispam-Report: CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(36860700016)(82310400026)(23010399003)(261009223027099003)(22082099003)(18002099003)(10067099003)(261026121527099003)(261021123027099003)(261021121427099003)(261102123227099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: mczktoxgAP3gDXfIpk879vT9vUvdjd+A1uz3vetWfGAi20XByFk329k1Epwnj1JWkAML4jKPqBZZwbJJMAX87AJz1+ApkrVJl2sBzjuO6JV8chC3pb1nA+XMZccTSdeeRQ2HbClLeyS6w9WW7MnuCgjWDxqEq+oDPt9JhQC0O9JTcW+WTdtDWSRtBDXTtCKXRSpIRKa0u3Sq2aNIaHd65rvGOOfbY6e9/OEZKyUNWewsYEnRQ1OBoeGwxm6qHlmfNWjy4Xv3edDrMETlzN6Lt2u6E5ynr7gyZ9q0pNk28ybg2evfRLg4eAb7E+5cG+ch+d94yB5UbcQ96o7ph14gE0zpnuthKEQwfnT8TXwVwXYm9QvC//EQNsmnD9sn1X34ElhV+8Tx80SrIiLWQE0ijL9Jr2mSs+8KpHavqc5/qjThVM6fQ1onkZVoU69rUyRu
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 15:03:59.1565
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c2030fae-7a19-4653-9f57-08df5797fc32
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource: MAD0EPF000008C1.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MRWPR10MB9810
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH v6 07/13] pmdomain: amlogic: meson-ee-pwrc: power up
+ memories for boot-enabled domains
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>, linux-kernel-dev@aliel.fr
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
+ Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org,
+ dri-devel@lists.freedesktop.org, linux-pm@vger.kernel.org
+References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
+ <20261201-meson-drm-create-hdmitx-phy-v6-7-5ccdf57a6cf5@aliel.fr>
+ <CAPx+jO_xhY+xmQ+6Mcj2OhKN3P9J-wWv=qJVB6gXk6GJ_n-KnQ@mail.gmail.com>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <CAPx+jO_xhY+xmQ+6Mcj2OhKN3P9J-wWv=qJVB6gXk6GJ_n-KnQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_070408_113143_DED804BE 
-X-CRM114-Status: UNSURE (   7.70  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261211_070506_949322_97421C4B 
+X-CRM114-Status: GOOD (  22.38  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -140,44 +142,111 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Describe the inputs of the LTDC pixel clock mux in the SYSCFG node of
-STM32MP235, which is the provider of the LTDC "ref" clock, and add its
-SoC specific compatible.
+On 12/11/26 15:36, Ulf Hansson wrote:
+> On Tue, Dec 1, 2026 at 9:14 PM Ronald Claveau via B4 Relay
+> <devnull+linux-kernel-dev.aliel.fr@kernel.org> wrote:
+>>
+>> From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+>>
+>> When a power domain is found already powered on at probe time (typically
+>> the VPU domain left enabled by the bootloader), the driver registers the
+>> genpd in the ON state with GENPD_FLAG_ALWAYS_ON and never calls
+>> meson_ee_pwrc_on(). As a result, the memory power-down bits of the domain
+>> are not touched.
+>>
+>> pwrc_ee_is_powered_off() only checks the top-level sleep bit, so a
+>> bootloader that enabled the VPU without waking every memory block
+>> leaves those memories powered down, and nothing in the genpd framework
+>> will wake them since pm_runtime_resume_and_get() is a no-op for an
+>> always-on domain.
+>>
+>> This is a preparatory change: a following patch drops the explicit
+>> HHI_MEM_PD_REG0 write from the meson_dw_hdmi driver, which relies on the
+>> power domain to power the HDMITX memory.
+>>
+>> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+> 
+> This looks like a standalone improvement for the pmdomain driver that
+> I could pick up for v7.5? Please let me know if you want me to queue
+> this.
 
-The LTDC of STM32MP231 and STM32MP233 doesn't use this clock, it takes
-the LTDC kernel clock directly, so their SYSCFG node is left unchanged.
+Yes please queue it, and add my:
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 
-Reviewed-by: Amelie Delaunay <amelie.delaunay@foss.st.com>
-Signed-off-by: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
----
- arch/arm64/boot/dts/st/stm32mp235.dtsi | 6 ++++++
- 1 file changed, 6 insertions(+)
+Thanks,
+Neil
 
-diff --git a/arch/arm64/boot/dts/st/stm32mp235.dtsi b/arch/arm64/boot/dts/st/stm32mp235.dtsi
-index 7a87c344a4fe..a3423c247df5 100644
---- a/arch/arm64/boot/dts/st/stm32mp235.dtsi
-+++ b/arch/arm64/boot/dts/st/stm32mp235.dtsi
-@@ -32,3 +32,9 @@ vdec: vdec@480d0000 {
- 		access-controllers = <&rifsc 89>;
- 	};
- };
-+
-+&syscfg {
-+	compatible = "st,stm32mp235-syscfg", "st,stm32mp23-syscfg", "syscon";
-+	clocks = <&rcc CK_KER_LTDC>, <&lvds>, <&clk_dsi_txbyte>;
-+	clock-names = "ltdc", "lvds", "dsi";
-+};
-
--- 
-2.43.0
+> 
+> Kind regards
+> Uffe
+> 
+> 
+>> ---
+>>   drivers/pmdomain/amlogic/meson-ee-pwrc.c | 19 ++++++++++++++-----
+>>   1 file changed, 14 insertions(+), 5 deletions(-)
+>>
+>> diff --git a/drivers/pmdomain/amlogic/meson-ee-pwrc.c b/drivers/pmdomain/amlogic/meson-ee-pwrc.c
+>> index 338f70d77bf0..b3ae5cd7bea8 100644
+>> --- a/drivers/pmdomain/amlogic/meson-ee-pwrc.c
+>> +++ b/drivers/pmdomain/amlogic/meson-ee-pwrc.c
+>> @@ -392,11 +392,21 @@ static int meson_ee_pwrc_off(struct generic_pm_domain *domain)
+>>          return 0;
+>>   }
+>>
+>> +static void meson_ee_pwrc_mem_power_up(struct meson_ee_pwrc_domain *dom)
+>> +{
+>> +       int i;
+>> +
+>> +       for (i = 0; i < dom->desc.mem_pd_count; i++)
+>> +               regmap_update_bits(dom->pwrc->regmap_hhi,
+>> +                                  dom->desc.mem_pd[i].reg,
+>> +                                  dom->desc.mem_pd[i].mask, 0);
+>> +}
+>> +
+>>   static int meson_ee_pwrc_on(struct generic_pm_domain *domain)
+>>   {
+>>          struct meson_ee_pwrc_domain *pwrc_domain =
+>>                  container_of(domain, struct meson_ee_pwrc_domain, base);
+>> -       int i, ret;
+>> +       int ret;
+>>
+>>          if (pwrc_domain->desc.top_pd)
+>>                  regmap_update_bits(pwrc_domain->pwrc->regmap_ao,
+>> @@ -404,10 +414,7 @@ static int meson_ee_pwrc_on(struct generic_pm_domain *domain)
+>>                                     pwrc_domain->desc.top_pd->sleep_mask, 0);
+>>          udelay(20);
+>>
+>> -       for (i = 0 ; i < pwrc_domain->desc.mem_pd_count ; ++i)
+>> -               regmap_update_bits(pwrc_domain->pwrc->regmap_hhi,
+>> -                                  pwrc_domain->desc.mem_pd[i].reg,
+>> -                                  pwrc_domain->desc.mem_pd[i].mask, 0);
+>> +       meson_ee_pwrc_mem_power_up(pwrc_domain);
+>>
+>>          udelay(20);
+>>
+>> @@ -478,6 +485,8 @@ static int meson_ee_pwrc_init_domain(struct platform_device *pdev,
+>>            * prepare/enable counters won't be in sync.
+>>            */
+>>          if (dom->num_clks && dom->desc.is_powered_off && !dom->desc.is_powered_off(dom)) {
+>> +               meson_ee_pwrc_mem_power_up(dom);
+>> +
+>>                  ret = clk_bulk_prepare_enable(dom->num_clks, dom->clks);
+>>                  if (ret)
+>>                          return ret;
+>>
+>> --
+>> 2.56.1
+>>
+>>
 
 
