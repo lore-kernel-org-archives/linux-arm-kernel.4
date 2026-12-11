@@ -2,68 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2919606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 11:40:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15C37606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 11:44:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bdWp1lOY;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnO/KrXA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OSfHjT+S;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xCxGvD2C
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=zUkvyn3tEAG9Zc7jqZpQ0ZomVtIQuePjMyzQWceVxFo=; b=bdWp1lOYKit3Su
-	1++kit29Puvp1upSzJtoa3iU5gOEty1P1Ezq4SEEp1nz8bWevSlDpdifTRxHo28GzFEDMrGUzxeJI
-	A2zYdGuuuYpYYgFk5hcrDx6h4hp8dtqLnLo62PLNq6m63VZTzjBnvMRv6DGfS1APDqnDoCYKOXAZe
-	emSNofHeGg1yvV+g7bx8PGQs/BW7VMBzS3eoyib/OvaCqplmiLt1PEjZF98qNpG5ey1w6mrEXg9z/
-	lNQ4J70XgaNriaKValgxFW4XEdfdnBe1DJHwDY07TboqWBg366ZuAd5zjnXM4OxD/ji9TRY0TAwoE
-	cGpE3pckreBSENEmQKcg==;
+	List-Owner; bh=MEmUZ15bndFxktT1DRp/CGFifDT6JN9RGs/91UboRLg=; b=OSfHjT+SxrmCWP
+	6AB93zCrv/+EUeH28ztlP4oZzX8oDEiV9HAVFq/cYqnolqbzyCqDPS95x6GtjlgJRkPH2HDnqBRRN
+	2wU/ICucXotGsSqoTsoBK9Q5IGsrdPdRDDjn8F1t/GcS806LocEKac0M1t24T5biQLJWte5T5IPgh
+	0yr/Xy4y1+ENVBlrg8dt1G7Jthmf02ehG3+jdMW5AoqK9588IiEiOxISMlIR4XpY7F7gsV+J9QJUP
+	Dr4XsQlfj0Q5ePg/792ipWmCHgKMDIsSZY/O75iOudm12gf49gXfd/b+FgyKnBs36DtVvi0t4qqe/
+	oeZ4z1hgslO2QJopeveQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbyzT-00000000afo-3jWj;
-	Fri, 11 Dec 2026 11:40:43 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xbz31-00000000b88-1Lsz;
+	Fri, 11 Dec 2026 11:44:23 +0000
+Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbyzS-00000000aeV-1R4g
+	id 1xbz2y-00000000b7Q-32ZL
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 11:40:42 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1C0DE41249;
-	Fri, 11 Dec 2026 11:40:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F0651F00A04;
-	Fri, 11 Dec 2026 11:40:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796989242;
-	bh=zUkvyn3tEAG9Zc7jqZpQ0ZomVtIQuePjMyzQWceVxFo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BnO/KrXAawBcbFRb/MOmgR1oF2llsFLeZum50mkBp/qnQCdZZrQgAXY/sTVZe7is1
-	 wd+eGEILdcMFF5aTkoHas+cqc6J2FHiitPFlpqKiAkZ5sOVe+VnSRWFMUYOVThHOvV
-	 WPIbsBD6MpJVGPg3EjSmI3m/zdYmelxtiimk1Xb1hgyoMMn08cA2G+ktBXc+yKLA7I
-	 hg50RYEeqvskx6u8EzwUePGKda72RAP2wpWoG2mHlMyj/crJsP+Wz0zSLPQo9tgS5k
-	 ATWuamhBO5RNBkLD9IOeRhBDKc+ju6QaOs4tPQoO22I+CaO2X4qGWnVWRBc7OvliHZ
-	 IVw8ggZ6ZQBhA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Patrice Chotard <patrice.chotard@foss.st.com>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>,
-	Francesco Virlinzi <francesco.virlinzi@st.com>,
-	Alexandre Torgue <alexandre.torgue@st.com>,
-	Tejun Heo <tj@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-ide@vger.kernel.org
-Subject: [PATCH 8/9] ata: ahci_st: Resume host if asserting power-down fails during suspend
-Date: Fri, 11 Dec 2026 11:40:19 +0000
-Message-ID: <20261211114020.3542807-9-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261211114020.3542807-1-lee@kernel.org>
-References: <20261211114020.3542807-1-lee@kernel.org>
+	Fri, 11 Dec 2026 11:44:22 +0000
+Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so7073555e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 03:44:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796989459; x=1797594259; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MEmUZ15bndFxktT1DRp/CGFifDT6JN9RGs/91UboRLg=;
+        b=xCxGvD2CNLuUJIuocv8jA0c1cTRriYJbRdY1q4dVDfPVmR6nRqRFG/RKODFG4RnYbd
+         oNwh+cVhlXGNSjKOAKKb60fN03Xd33JoE7gsYmXrC6fzASyOtHjhz/pfEI6I95elzWUl
+         02pAXTfXJ00OYB1PmEHFuDXc3m84auIF/IdDU0UML+z0JYn0W09KGOo73FV3CdRF5jIQ
+         ML2IR2pCTxrZSMjBAInGtaO//n8uGLyA2jG40RSfTYDRcroCrwb4RJqRpjIjvO07aHGC
+         ILfdbUSZb+IpsjoILpnUXXh7XedomlwJZROmYAlicXDmfG3nu55rlYH5TqOlPoIC05hn
+         kahw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796989459; x=1797594259;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MEmUZ15bndFxktT1DRp/CGFifDT6JN9RGs/91UboRLg=;
+        b=vBGPIeoCZ1thva1qCFCHklaPtYmwZDMfSVdTm5HZI9R99JE/a2lgTvmIQhHCQK9Ab7
+         jOcLWZtbq4gY4IJYloq71dhgNQ3nAZDpvCCVnVyIKtNqKdYa/GbMKIjd1drm4kD4j1sh
+         P8ZfHdU8rljuHf1J6M2mjZGAstl4gpm7SmZwWEs8byvnVHoSWS6Tf5+inzho9h+64Jsy
+         JsHBVwPyEPO8A94dJHZv6Af5Y3GQPZ6sxVfIryrtyeeQDa4rG2WiHraLNG8NxLaRp2jG
+         KjebdLy2JxDoDlr+VNgxUjpILMIfF7WovFO0ikAsRb6Vz07S3p33DZ0Xi9R2upCyHP+S
+         yeaw==
+X-Forwarded-Encrypted: i=1; AL+hErEGygKmUnMK7YZ5AWOKmAE84RUwE1XetF5BW8VKdTSARyRr2VLyKzh3nd+H069PmNV3e596JP4AH2sWxenybdbr@lists.infradead.org
+X-Gm-Message-State: APuU4Z+AJ9opJSqrhz1LLpRN5EYsqtxwBFFcz/Y2F0hLAYnTU9cv3MC1
+	6MYjWeq/EjLLh0womP5a9u93KowMgJ9279E6jxjV/zPKdZO5fFvhCyw7PWm8qF/XBjPNGNfBrlu
+	GGPr64V0=
+X-Gm-Gg: AZFdTZfngKJ1j2f0JAGHooqjF/Xm4h0yZPh9iZx867OZ1WSAoSgZ0PK7jvE9/qU+Nst
+	LtfS8FT35iNKTVaYNZDBeQyc81n0flQmNLeHEfUMQ0FIO2KT3TwRTtvWVzXlkM1OebwBugbNtkT
+	KyVSl6jifots2PEVW5N4IZKfUBMyxT+MoBv8B0Ysl2cwhbXi0xSslGojT5NL6f52eaWJSXoyo2z
+	MMbLX14PhNy/Ug1z5ERua6vKpZtMWfS6SRTWsiIxjMB/7YpDOnKpsBOV7jKuzOdFfNpN3KbqccF
+	5dxYSEXOhk3Jtwe3pJ9KLgNwPwkFONNaBhLbmMG9LsdVYDVbA86rXnYi4jHpQ4z+xxtXEXNGxib
+	XTXA7wULZ9D31ieMiHlRuml2dT5qI9AnAjvqKRQjtIlvV2KaUJU4Q6lwQJGTOIDCvRddFjVhM1b
+	KyJII8MTfcKXxVIa4EUElo/byJsKBOdYVTWz21xftzVQSuCS8P1srqAeVBBzsL7pxz+ft7vXdBF
+	XNs8E9d3mE+TDiIQc5JSOOp/wYWTHxARdqkD3x7q1Oqb4gsQuCd5Xek7BP7p51l+qtZMcEPnZuT
+	2Bn+JUJlO0pxIV1JaVhVqsCFZ0s7zaA+sXT2nR8=
+X-Received: by 2002:a05:600c:c0c9:b0:4bb:a60e:a316 with SMTP id 5b1f17b1804b1-4bc27a20122mr36262265e9.12.1796989458794;
+        Fri, 11 Dec 2026 03:44:18 -0800 (PST)
+Received: from [10.11.12.111] ([79.115.63.240])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27bf1a3asm41071955e9.1.2026.12.11.03.44.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 03:44:18 -0800 (PST)
+Message-ID: <67456838-60e7-4789-877c-fde9e922c621@linaro.org>
+Date: Fri, 11 Dec 2026 13:44:16 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/4] dt-bindings: mailbox: Add Google Laguna MailBox
+ Array
+To: Douglas Anderson <dianders@chromium.org>,
+ Jassi Brar <jassisinghbrar@gmail.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+ Joonwon Kang <joonwonkang@google.com>,
+ =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+ Subhash Jadavani <sjadavani@google.com>, Lucas Wei <lucaswei@google.com>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ Brian Norris <briannorris@chromium.org>,
+ Peter Griffin <peter.griffin@linaro.org>, Conor Dooley
+ <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-samsung-soc@vger.kernel.org
+References: <20261211025619.3129204-1-dianders@chromium.org>
+ <20261210185604.v4.3.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
+Content-Language: en-US
+From: Tudor Ambarus <tudor.ambarus@linaro.org>
+In-Reply-To: <20261210185604.v4.3.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261211_034420_821982_3099EACF 
+X-CRM114-Status: UNSURE (   8.76  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,56 +117,49 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In st_ahci_suspend(), if st_ahci_assert_pwrdwn() fails after
-ahci_platform_suspend_host() has succeeded, the error is returned
-without resuming the host.  The PM core then aborts suspend without
-calling st_ahci_resume(), leaving the AHCI host stranded in a suspended
-state.
 
-Call ahci_platform_resume_host() before returning the error.
+Thanks for addressing all the v3 comments!
 
-Fixes: 761a8c2765df ("ahci: st: Invoke AHCI Platform Suspend/Resume")
-Closes: https://sashiko.dev/#/bug/linux-15a09df7-d72d-4398-bee6-995947513768
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
-Cc: Patrice Chotard <patrice.chotard@foss.st.com>
-Cc: Damien Le Moal <dlemoal@kernel.org>
-Cc: Niklas Cassel <cassel@kernel.org>
-Cc: Francesco Virlinzi <francesco.virlinzi@st.com>
-Cc: Alexandre Torgue <alexandre.torgue@st.com>
-Cc: Tejun Heo <tj@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-ide@vger.kernel.org
+On 12/11/26 4:56 AM, Douglas Anderson wrote:
 
- drivers/ata/ahci_st.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+cut
 
-diff --git a/drivers/ata/ahci_st.c b/drivers/ata/ahci_st.c
-index 7192769311f4..2b585f81c4d7 100644
---- a/drivers/ata/ahci_st.c
-+++ b/drivers/ata/ahci_st.c
-@@ -198,8 +198,10 @@ static int st_ahci_suspend(struct device *dev)
- 		return err;
- 
- 	err = st_ahci_assert_pwrdwn(hpriv, dev);
--	if (err)
-+	if (err) {
-+		ahci_platform_resume_host(dev);
- 		return err;
-+	}
- 
- 	ahci_platform_disable_resources(hpriv);
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
+> +  Conventions will be supported with a small number of properties specified
+> +  for each mailbox.
 
+Nit: a short mapping from the conventions to the properties would help
+DT writers, e.g.:
+  1 (RX):            google,rx-payload-words = <N>
+  2 (TX):            no property
+  3 (half-duplex):   google,rx-payload-words = <N>
+  4 (queued RX):     google,rx-queue-payload-words = <N>
+  5 (queued TX):     google,tx-queue-payload-words = <N>
+
+
+cut
+
+> +    properties:
+> +      reg:
+> +        items:
+> +          - items:
+> +              - multipleOf: 0x1000
+> +                description:
+> +                  0x1000-byte aligned offset of this mailbox's client register
+> +                  window within the region mapped by `ranges`, matching the
+> +                  mailbox's index in the array.
+> +              - description:
+> +                  Size of this mailbox's client register window.
+
+Nit: since the windows are 0x1000 apart, "maximum: 0x1000" here would
+catch an oversized window in the schema rather than at probe time.
+
+Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
 
