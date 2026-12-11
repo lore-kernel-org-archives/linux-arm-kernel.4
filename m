@@ -2,105 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E061C606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 13:59:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CE8E606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 14:09:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pOKbN9T3;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZkF9W4fg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JMs9rY0d;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZb5azvi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+rQJPCkn9nxI9T9N4XHQUnDmwxg08o2uFo2bcLt2VFc=; b=pOKbN9T3rYNoNh
-	v4EXePdTl3R+xN+YeCK9g4AFbRTuL1hB9unK1EYrYWBD7g2ERiUx5PKMzbGeC0vSCrSgTjTbPgXxb
-	nvvKRON6F362Nb6cFaBtWzdhxf2Lmol7n6FNx8YQDtQwZmD7vKPEAc+vfJPnjurZyaywzc10PhAWF
-	bBXumYYsUb3zH5e/635nTQ9RQZsEGA+tV3Qsw4c2eyMe4oIrxuX18U9Ip5aNPw08fD86qw3cEvsls
-	SCpcbWWdyokBJ6HHgX1JZxcTP1fGg5XZEuhTrZQ/ktiexemsPvrE1DrPoCnl7ZAp1Lb/+ZN59GhP8
-	3m97UXqr1jsuMbsHjPNQ==;
+	List-Owner; bh=TS9aAHAYn3kN7cgnNvWsJQ4B3QEmKZGVjEkFQlxwMHQ=; b=JMs9rY0dlU4mBf
+	wpAVac2wGSdkspOEcSeHa10ciBRcgaedhzO6/vksY1yvuvEp+PEjrE2s/TubFOjkj3BpHA413GDN7
+	TUIyI4DseOH5ES/QCvwnuswhkmfFqVZ96oCOIxXXuByIGCzbSBkeqn+JvOLdPHx21nQ6mFfLWW0gn
+	8EcivmpEJbqkVLyhXVebp00qn4+M27a/SjDfSogu1qaPXyr+VPc5UM/EwUfyXtlihd7f21RGyBcxC
+	u5Ej+kplfmLekNY3qjXkkBY8VFGEkbWMeCVUp0Z38KrM+gqR+X9A22PEGU5XVgwFFDvrbOzM2l8oX
+	C2MEgaN42XeBPadRtisQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc19V-00000000tpZ-1Jfs;
-	Fri, 11 Dec 2026 13:59:13 +0000
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
+	id 1xc1JV-00000000vAi-0aBy;
+	Fri, 11 Dec 2026 14:09:33 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc19C-00000000taQ-3oKl
+	id 1xc1JT-00000000vAV-3BNy
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 13:58:56 +0000
-Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so8465525e9.2
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 05:58:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796997533; x=1797602333; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+rQJPCkn9nxI9T9N4XHQUnDmwxg08o2uFo2bcLt2VFc=;
-        b=ZkF9W4fgTQ+0w648jpUL/QLXNBGXXuII2WaFq697PZT2qLXt0Am2PKPpyvz9+RzM1u
-         B78cGBb9Md+38elhbOZP30un6UfIQU7mhvsp+Cof4lDUjJyLXcp7pujZMtzhnehs46zx
-         PNzqPUubPCx+M9tlUBlxpGPsRuIRp2jX9q220CH+lkd7rnMEJgBhHN8WacyKftZXE/a1
-         Q3WNVXKPlyIcROOQ7hHb7w3NXw0aL4w4C9LrUtS7WtLWsgPnpOCNnuiPO+wQ8RF9sAgL
-         mbkZtYoOUKBjlvSkC88yJTycWl8V62tZuffcNbTkOIXzF44Fogg37+xyEaZOnrfYvsr+
-         yESA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796997533; x=1797602333;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+rQJPCkn9nxI9T9N4XHQUnDmwxg08o2uFo2bcLt2VFc=;
-        b=ggiezoBY/G/pMewDQdyRE2hOka9nlCdwGhsZYOpDx6hlIqNiFH1rLfX6u+51iOo44M
-         sTV8dyY4AGaXMKyhagzr7geTUm5BA5Ahut+WIlG+qf4CbqVNWosFssXfhu74bXRHttjt
-         0SasBSEAuJudPL9gMbXFK8xzM6+Mx8sbgk86qhX0Ng5UdU+ogZ3u/Vnudyrd2pQR3u0N
-         TuowKPt3f4rx1hZ/oFXgeCp7M2j5r4lEv7NweWhGVTTA7HDofJeF8GdQUU5jID3OxrDY
-         Wnz2dpQCUf5153QxQyZCDNU3cTA6BNC0at+pkSL3u6WvMcwBINrEV2jCAW8pF/bmhtyF
-         qGjw==
-X-Forwarded-Encrypted: i=1; AL+hErHp7Sj3FrsHlwbad3z3tpsUQNibnyD6VRhATa4wNxZTjiiwY07ct4md8RjK9kgf6x5G51vlKRG73RYB6gvpLfs7@lists.infradead.org
-X-Gm-Message-State: APuU4Z9bWtvw+NZkmmwUda3ouR9CkrmRNDEPxsr+W0xkbwRG36Kp5skj
-	NMm2LK7QAI4WuV47vS8ewuk3OMHbNDmhtn/ksWslqdZd6IF/LpD8cWR+
-X-Gm-Gg: AZFdTZdYUGIUpq7A/lj2yBDYAe5pEni3oPailKYLmPVMCu0eDTp6CaRPJIOi0oC1Ri7
-	r4FQdc9YtgSDcy9ATczU6BzMPEjIfckkZk31WswbE1vXnVUdKaLbRwmPY9o4eFzRJ9XzCZLHK1z
-	K+Ct/HMFN1ofxASq5zR/Hbt5+U46Q3g/A8GJ7fhjI7yzIJ2ZBCJCwqVTF9pUdxSiLPDbnDjwMUj
-	PIIEdM2pWxs0qbSg3KHbSaLeJA8+G67NIoXAYqzEiAfhk3OYDYWQ/qv2UcYQwwXZHlQiTQwT2NJ
-	014gsF3OCcr0d7ZktdAXfaDDeYDlU2xdIFfY4T+psNJ+Nq/obWOp6AEG8dA/bhSYfRLMbG64XYM
-	VR8M7sQzQGJnSLtspcCYxT4NLfHeBOwwC52moYSvEd8884mP34P2Nzn9+5iNTTe5s+pF0wkqrL+
-	hFQ32PZqgSidjbGF3mghsiEt1S6qEt+9ABzY9JgBRhALFojKyKkXxjduM7NmrPWfVwdsoPlmYvH
-	Hlw1Rxxc1wcPQaDzSYJOdEQfFQN4SGGjqDUDq7E8ITDwqNzmWYhYXDCGBAqb91qimn/AGt3wVkz
-	uJwb3/Zg9oLaNzVprpACSgex+dAwnBmMecTlPOr2tQtEg0MAJhY=
-X-Received: by 2002:a05:600c:548d:b0:4bb:f744:73d5 with SMTP id 5b1f17b1804b1-4bc27a20102mr51804225e9.18.1796997532854;
-        Fri, 11 Dec 2026 05:58:52 -0800 (PST)
-Received: from angelo-Precision-7550 ([2.58.136.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b2dfe1sm42448275e9.4.2026.12.11.05.58.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 05:58:52 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Daniel Palmer <daniel@thingy.jp>,
-	Romain Perier <romain.perier@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Daniel Palmer <daniel@0x0f.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Russell King <linux@armlinux.org.uk>,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH v3 7/9] ARM: dts: sigmastar: v7: Move the reboot node
-Date: Fri, 11 Dec 2026 14:58:35 +0100
-Message-ID: <20261211135837.1216279-8-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211135837.1216279-1-angelo.compagnucci@gmail.com>
-References: <20261211135837.1216279-1-angelo.compagnucci@gmail.com>
+	Fri, 11 Dec 2026 14:09:31 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id EACF862CB8
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 14:09:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D0951F00A17
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 14:09:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796998170;
+	bh=TS9aAHAYn3kN7cgnNvWsJQ4B3QEmKZGVjEkFQlxwMHQ=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=GZb5azviC05MP/Iguw/haCXXeQ1jMfwNlkQcmylbM+hQ0kM+VT/5puo8BqECsWDBe
+	 8v9FMVzgoHXHCLPJ/yd6IvRSXpvJwMFz/Wswkt/gJLWzZVnYnGfwFAwNYyCCkcf2Ot
+	 ER4YfXG+viOQb6ndfkCbC2xhkNVJziyA1vGLREBPBrVEZzEFtlQWZe/LCPOAQA5N0i
+	 nlVImZDKgdwfs4xN0Wfx0mBELa2arO2C1OtfVMZbST88oAovxhwuLRIdQC5dMOUrC7
+	 JQ792xxP/rstyrsBedvsGFU4XdPFpeBZhLEYc7GXmRA/lpg6+DflNlM5wKqdEl5Vfr
+	 R577MHddcWiFw==
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c39f43238fso444632e87.3
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 06:09:30 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE83KYUF0PyPwZsAWY9NYtGi8B98LfGTp0+JBW3DH9mSHusdOMbKkWDJwXGVVotcpf8yqlOOH/2cMrcHdEIXh+Q@lists.infradead.org
+X-Gm-Message-State: AB4q+uF3Gz9BjisQQmNRZu0yF+qKCJrpu+8IUPSwe5kvdt96MgVwSZGR
+	ZqK6okOsnp9v5xDwfODK1RxbFLIrzxWWM36EozfSQcCT9FrWfxQftlXWCqiiakSt8WfTpH2hrtJ
+	56lvLpdSN0QxkBLyvy2LFXUwiWFqlBRk=
+X-Received: by 2002:a05:6512:3c92:b0:5c3:ab7f:4bc2 with SMTP id
+ 2adb3069b0e04-5c50555f237mr731706e87.55.1796998169420; Fri, 11 Dec 2026
+ 06:09:29 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_055854_976645_4469C6F5 
-X-CRM114-Status: GOOD (  12.44  )
-X-Spam-Score: -2.1 (--)
+References: <20261130142053.189002-1-shubham.paralikar@mediatek.com>
+In-Reply-To: <20261130142053.189002-1-shubham.paralikar@mediatek.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 11 Dec 2026 15:09:17 +0100
+X-Gmail-Original-Message-ID: <CAD++jLn7gXmdxE_f9JpbDtOjr3imucymZopgb7Za6fqiJRjG-w@mail.gmail.com>
+X-Gm-Features: Aa3M54rcyvUCvU0tsgC2kVVNYJmK2h_LbpmnuPw6luWUxvhDE60m22MbD24KscA
+Message-ID: <CAD++jLn7gXmdxE_f9JpbDtOjr3imucymZopgb7Za6fqiJRjG-w@mail.gmail.com>
+Subject: Re: [PATCH v5 0/1] pinctrl: mediatek: Add MT8901/MT8971 ACPI driver
+To: Shubham Paralikar <shubham.paralikar@mediatek.com>
+Cc: Sean Wang <sean.wang@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Bartosz Golaszewski <brgl@kernel.org>, =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <ukleinek@kernel.org>, 
+	Fred-WY.Chen@mediatek.com, Arnab.Layek@mediatek.com, 
+	linux-gpio@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,62 +81,34 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Daniel Palmer <daniel@0x0f.com>
+Hi Shubham,
 
-The reboot node is currently inside of soc and that makes
-the dt validation stuff complain that it wants some properties
-that don't exist for reboot which is just some glue and not
-a real device.
+thanks for your patch!
 
-Move the node out of soc to fix the warnings.
+First: look into what Andr=C3=A9 said: split up the patch it is way too big=
+.
 
-Signed-off-by: Daniel Palmer <daniel@0x0f.com>
-Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
----
- arch/arm/boot/dts/sigmastar/mstar-v7.dtsi | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+I have some overall comment as well:
 
-diff --git a/arch/arm/boot/dts/sigmastar/mstar-v7.dtsi b/arch/arm/boot/dts/sigmastar/mstar-v7.dtsi
-index 3eeafd8c71212..db661e189eec4 100644
---- a/arch/arm/boot/dts/sigmastar/mstar-v7.dtsi
-+++ b/arch/arm/boot/dts/sigmastar/mstar-v7.dtsi
-@@ -73,6 +73,13 @@ xtal_div2: xtal_div2 {
- 		};
- 	};
- 
-+	reboot {
-+		compatible = "syscon-reboot";
-+		regmap = <&pmsleep>;
-+		offset = <0xb8>;
-+		mask = <0x79>;
-+	};
-+
- 	soc: soc {
- 		compatible = "simple-bus";
- 		#address-cells = <1>;
-@@ -105,13 +112,6 @@ pmsleep: syscon@1c00 {
- 				reg = <0x1c00 0x100>;
- 			};
- 
--			reboot {
--				compatible = "syscon-reboot";
--				regmap = <&pmsleep>;
--				offset = <0xb8>;
--				mask = <0x79>;
--			};
--
- 			rtc@2400 {
- 				compatible = "mstar,msc313-rtc";
- 				reg = <0x2400 0x40>;
--- 
-2.53.0
+On Mon, Nov 30, 2026 at 3:21=E2=80=AFPM Shubham Paralikar
+<shubham.paralikar@mediatek.com> wrote:
 
+> MT8901 and MT8971 boot with ACPI firmware and both describe their
+> GPIO/pinctrl controller with the same _HID, NVDA9221. The existing
+> MediaTek Paris pinctrl drivers only probe from devicetree, so neither
+> SoC gets pin control, GPIOs or EINT interrupts.
+
+Is there a version of these SoC:s that do *not* have ACPI support
+so the drivers should actually have device tree bindings and
+.compatible fallbacks for that as well?
+
+Yours,
+Linus Walleij
 
