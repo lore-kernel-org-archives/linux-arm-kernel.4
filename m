@@ -2,116 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F30A6606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 19:12:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6239606A6A4
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 19:13:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HNoJ2LpS;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=AgOMR/qU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3+G+Zlq1;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=puo1tJSk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:Mime-Version:Date:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cvPNiTsaMyoK7ZT5kmUDit3xb7+1NkPuKgi68Ey3MdQ=; b=HNoJ2LpSVIIwIC+XemMiFVNJoO
-	D4yHYObJmzy+r8SvE3d8/OV+jILkqevoagjbUu+CVZNMjZSxDu6NSLTD1Th6diafjwWQW25CxajmC
-	b8LifPSoL0Pdq3hGioDi5FuB8IudhASLHX9m/bScf398+PBw/uPPar5uWSYXYF844KaWveOcbl3hi
-	Q7DOOWPyVS9x3eY9A/jq2pt2OyeBL7Z6dT2dDCZ1zIsoa6zYX6zmbTeKV44opuYH46xJI9WTGvfem
-	Tq3131s4NuqNpcTkZQAxOpnsyJowa4JAlxN1Xl7YILTKsE1qD4e/MqKTgiVZLzCCun95j5rhZUDfJ
-	IPuMUm5Q==;
+	bh=K917mvtMSd8M5Kf17xgp8vHsrHBFinHDJ6NEV6NnLOE=; b=3+G+Zlq1olNY1W1lyRhKyb2z86
+	8oTtyk/0kaTw9NE1BClHDSKlDovnjzpkFDsA+mmvuXPU9E+sIGcV3UE2wy4IYVjfHLIpMAQZVwIcc
+	khFJYZVty2tfuAbndgT6sfRqDfDfIswqi/VaYx1LOLVQRtepwm6IIRDodVRBYI/YTe6x60Q9CX3bA
+	679OGvd2hNNVnp7D0Uu3JXuaOWtfcfeR39EdNcDIZcSYdpvBL5SQShorocsw6iXLNmGUzQ9IcHINi
+	qjyZ+ugZ7/iyXvsoGwl9vMnW1UFP+LoWS+dTq+H8OMHQwWkDZWB/ms6V0dn6lrEGEbOLopEC35e1h
+	95KO3awg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc62n-00000001lLl-3r0W;
-	Fri, 11 Dec 2026 19:12:37 +0000
-Received: from mail-pg1-x531.google.com ([2607:f8b0:4864:20::531])
+	id 1xc63R-00000001lWI-0RyN;
+	Fri, 11 Dec 2026 19:13:17 +0000
+Received: from mail-pg1-x545.google.com ([2607:f8b0:4864:20::545])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc62j-00000001lKS-2oyH
+	id 1xc63O-00000001lVK-24Vh
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 19:12:37 +0000
-Received: by mail-pg1-x531.google.com with SMTP id 41be03b00d2f7-ce14f644f55so580344a12.3
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 11:12:33 -0800 (PST)
+	Fri, 11 Dec 2026 19:13:15 +0000
+Received: by mail-pg1-x545.google.com with SMTP id 41be03b00d2f7-ce1655b89d2so790242a12.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 11:13:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797016353; x=1797621153; darn=lists.infradead.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=cvPNiTsaMyoK7ZT5kmUDit3xb7+1NkPuKgi68Ey3MdQ=;
-        b=AgOMR/qUPRjTQFDFPwv9wz+fWtgoi3pmqyfQvs08+108hS0+MAqxJpT1gIt4N03Nq1
-         0hCVSaNzvUcOlur6kwdh0bSVA0thwH1NO2xb+xV2HDPi5s7w0x+zLta9kuMgwB88XaGI
-         thBT0DuHkPl6icQ4RHMMZQVTgpmkWVFi3w+25zXwFJ+w0IhcXRuQ+N0rdioXq4scoIzg
-         TAN5AkdPuVKSsN4bLlKhj8SipDWj0Bad3QLjstTu/Px4F9S+PpAZwRCi7/g7lDVKsAE1
-         DHzzkAb5u1ELlJB8JFCIaSFx3QH9o13cw1TgDwX85P0BX/uL0478mf1vt5ndJYLYyyDr
-         67fw==
+        d=google.com; s=20260707; t=1797016393; x=1797621193; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=K917mvtMSd8M5Kf17xgp8vHsrHBFinHDJ6NEV6NnLOE=;
+        b=puo1tJSk4ZfhN2GqFxSxi5IM+7QsvNghGAxO75y3TXUp00vidKJCsOi5DHQSqmaDNO
+         F2+DHVFyQVY8LW5UHIhubDA6Juc4u3GjC8duDelosawAzP1On8FXpgUjutttKUpfk+F7
+         go/N6RIdLa5bWB5mYEuSla375F6ARnVrGdzVMxr0aNVR6Jnt/ihuC6uImIT1T5jCHx3G
+         SgdTFdk/56zau+f0nQjYrsX+rDaCQPnY2vsHS2nhWmsazZ7r3UGORjav3U0q90gIzlr6
+         1NGKW268cWW9mC2km0rcbwr6HBOgFR94+BHoyMqc9EUEBz8H3x9FuOQ5uexDDe24VPkD
+         /7Hw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797016353; x=1797621153;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=cvPNiTsaMyoK7ZT5kmUDit3xb7+1NkPuKgi68Ey3MdQ=;
-        b=b+vKbzq3yZateqsARGRzwMME7XSof77LlNjLOTyUNEyeYl+aMIVXFNjNbQ3earlzxU
-         jI5tjhNzvIktW2rEXoErpVk/2G3/wN0m9+TCtu+squgq38OnzusXJ658TwkChf8UEqQ0
-         B0Y1xaq1/CuaC2rzyUETXRzeqOLZMU1hDbp9vjbExBxJj4tU7J/LWRsDWU5YoQwdq2cS
-         IUdVLKO2qpZKiA7jqFb2UxKCFCV/Trz9oQvwX9pIzAdQ5E/VIiFVJVxBCM0NBkjsjlLS
-         Lk50cB+7IzhgwLvJUvE53EV454QCxzheHMqTQ8zWfcrcja2ZaJ0PFJpGSjouo4mBoHMP
-         LI3A==
-X-Forwarded-Encrypted: i=1; AL+hErHtXMsSwAFz/gRv0xPNN9OcYH1hHYMFAmutiffBpjbZmKldvEOU0IWm65+thuEDquKhcjmPYb4jInUG1dv1W2fB@lists.infradead.org
-X-Gm-Message-State: APuU4Z/11rgr/lgkUSA1SC5kvB+9iL/8FbPoDpF/ls+rNNc96zgI5aX0
-	Wu46wJHYih2ClWAnIfOtKKKMqZbcrRR69LxLFYfimMq/VOnD1JLN/vM5gyUG72vzXk8=
-X-Gm-Gg: AZFdTZemK7+YZTjS/2daZz/+yYfkgleDDmmF2zaxVoEvU6qanN79LiiHHWTc0l74CEJ
-	CYU+icRTNKywIbDP2JwTtOAopoptCWpgivu0Rab0Wd5UyGlJB4pFUS8+Cj7sgpckfwxcmLTthCd
-	pGRCmz7zYxXloqrrf/UAUMR7kj+i0hKTsjuiClyrFIrgjPqGxUtrEQVt1k8J7HHkfMPOIp3MCAH
-	SB5QERcXbvkSdxg6hRUGmi8bP5NFo5UtYYDbmBHekhjQUu4HT004aZiMUmAKtCp7oJ2IC705jvD
-	GPZZ9FGXu0zxSOVXDFDvm59s5R0po2jKzS1WpF8d/G66WAeRDy9RBqmaHGckak2YCI6Jn0cMBL3
-	XZCCnFr2r73Fc1zTUUgZ1ZhK/k6EURWeu35vsc2OU4OWEKQpQ0BeytevZlxy0AN8Dc74Vz4m+pi
-	nq9CGz3yRczHRU//zdjwk8X0zpKLz6cTqg2506KzGvIXnZHYErXoA95xuXM5yGeRHhpRUO6GOxo
-	mjjjUnDlMm23gHyDGIU+0L7sgLVwvBuH7rUIAO+NJgTx5tZVt4u/eufQT7QrS3Aqh08w3ok9R8Z
-	B5kEv0zaPOS674QiTMbo7so99iyL8KdFsdMSYhD9VWe6cvs=
-X-Received: by 2002:a05:6a21:3b8d:b0:3e2:13e9:fbdf with SMTP id adf61e73a8af0-41f31f871b1mr3867733637.35.1797016352534;
-        Fri, 11 Dec 2026 11:12:32 -0800 (PST)
-Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id 41be03b00d2f7-ce195c5bf22sm2175373a12.9.2026.12.11.11.12.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 11:12:32 -0800 (PST)
-From: Kevin Hilman <khilman@baylibre.com>
-Date: Fri, 11 Dec 2026 11:12:23 -0800
-Subject: [PATCH] arm64: dts: rockchip: fix vdd_cpu_b suspend voltage
- selector on rk3399-firefly
+        d=1e100.net; s=20260707; t=1797016393; x=1797621193;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=K917mvtMSd8M5Kf17xgp8vHsrHBFinHDJ6NEV6NnLOE=;
+        b=MY2i/0PA2IXZaVC8c172EO47bPRL/oi0DNbjGW4ukTqnBz25R6YNpsykKb+GvAATLW
+         hGwcoeruBa1DF0gzUov7gbHXByW9qzQo6wPRO3QTrbOy2BK4MGCHFYosVZESAiYDH7Y0
+         wobGs8TW7n5pfnsHGHMiuOpwtb35CgAye+kMWhZIAdcKzFFNXjCunfac/oq0nG19WzeM
+         Svu3oHDQ9YdbBXAY4cX4xAc7hLBe3IZys5Kbz9QQxcjz0iN/Po1uhnBUeD8iVN2BPkxM
+         26qXESq+VG1jqrbq1KtgOr9XGHuy9Pef4Z7lhD5+dk1rGTjpsEj+uKGimMJqKajPSbtV
+         Efjg==
+X-Forwarded-Encrypted: i=1; AL+hErFqm4MdO+x6RvrIHrwnQzWySBXw5txNJquJwscxg0rQ50SZ8cfu1soONS9DZS/b572ysBnHyZWDnadBG50lylmQ@lists.infradead.org
+X-Gm-Message-State: APuU4Z8mqyn7TKiHHOMBMPpEOMgM7HwLk9ZndzPJ2txrRZwZZ+jMHZD1
+	dwry7vCXpzr2z6den14yvKyfUi6ZFRMfRHxKOo/uG06ZZ5g5x3VvrzTM5VEn0Uz/OZNsWVVxdTB
+	LlWJx/EE5ET68kLxyotvW7Q==
+X-Received: from pggo10-n2.prod.google.com ([2002:a05:6a02:828a:20b0:ce1:403b:b757])
+ (user=ericchancf job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a20:a11a:b0:414:2f28:b3ad with SMTP id adf61e73a8af0-41f3248963amr3656273637.55.1797016392888;
+ Fri, 11 Dec 2026 11:13:12 -0800 (PST)
+Date: Fri, 11 Dec 2026 19:13:09 +0000
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-rk3399-firefly-vdd-cpu-b-v1-1-1e2a3b277fa3@baylibre.com>
-X-B4-Tracking: v=1; b=H4sIABdLHGsC/yXMQQqDMBCF4avIrDuQSVrBXkW6aDJjHRWVpIoi3
- r1pu/zgvf+AJFElwb04IMqqSacxgy4FhPY5vgSVs8EaW5Ilwtg7V1XYaJRm2HFlxjAv6JGNZXP
- z5K5UQr7PeaDbL10//k6L7yS8vz04zw8nUFnnfAAAAA==
-X-Change-ID: 20261211-rk3399-firefly-vdd-cpu-b-d02d05b13416
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
- Kever Yang <kever.yang@rock-chips.com>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1945; i=khilman@baylibre.com;
- h=from:subject:message-id; bh=90RAaU3ulYoaPBWoRGj5lLatqnqKvBLIsl5z3nnYgxc=;
- b=kA0DAAgBWTcYmtP7xmUByyZiAGscSx/IX2oLo0IM6KBnqognyCKywwFygvGJCDtu/7Af4XWrI
- IkCMwQAAQgAHRYhBHuHRg4Wkn+p9b/xDFk3GJrT+8ZlBQJrHEsfAAoJEFk3GJrT+8ZlLmgP/3dI
- f21o0p9YA78Qsjz1FaeEy/0EnxxMN/7pdRPcdIefa/U6wDCpvISWl0APyzD3SqCqTwA6WkXyeaX
- wXiKsAPnnmy+REIYaQ2dHrz6EuNvN4alvcba1zf7tcmADlvA4UDssjogxV17eCzK+iLSv0VI5+0
- Yd+C43cKc9311mLomrSQyc3ad7SgQXWy8ITWBBJrDsOXlbJUqpjcI0TtP7u3H+Nucb7HZvI9x1d
- zAG5zds5QP4NtKC+2rGm9M1X/ZSFHKBOCBJVOqqlA+Fe6NMAvC6OmSqmKJE+nbvTgRHiHohjnIg
- 8Hjk8dGByUZl0oBMY/F+UaZBjywElOVsRRW5cHAv2panKDW1wFfwuJ2Qs3Ma0lqrO5fycHe8JcO
- U4WRRCwBRGSKubAheuHvafpn/0teyDx2DF4zORCi/NPt2c+OXdAAjxto3Skps8ihS6WAQBe3egg
- SgXaXR2GfUdzmNPo9F950hlgJYnzvI8KXwltONNDZzPoDD0tVK/59o0IQVFKeej9Pw52RpERLrD
- IDp0QmnaYY6Zwutt+5ZMerQ/o8U5IcOkZgW7S0aFL9vJ/WknymyiDYD7/seHnKP2r0hMxn0kM2a
- VGmui/RAvQjUxG+IPGlxELKCdBsnH0o/xWULTxUzkM03kD3ur1IMzEWWw3e07dHhJIr7RMyq87l
- Jp5i0
-X-Developer-Key: i=khilman@baylibre.com; a=openpgp;
- fpr=7B87460E16927FA9F5BFF10C5937189AD3FBC665
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211191311.1121886-1-ericchancf@google.com>
+Subject: [PATCH 0/2] coresight: tmc: Support stopping trace capture in ETF
+ link mode
+From: Eric Chan <ericchancf@google.com>
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: Mike Leach <mike.leach@arm.com>, James Clark <james.clark@linaro.org>, 
+	Leo Yan <leo.yan@arm.com>, coresight@lists.linaro.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Eric Chan <ericchancf@google.com>
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_111234_144925_89E4AD9E 
-X-CRM114-Status: GOOD (  13.75  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261211_111314_534334_36AF0973 
+X-CRM114-Status: UNSURE (   9.19  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -122,60 +92,52 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-22.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The SYR827 that supplies the big cluster (vdd_cpu_b) has two voltage
-registers, VSEL0 and VSEL1, and its VSEL pin selects which one sets the
-output.  On the Firefly-RK3399, that pin (GPIO1_C2, vsel1_pin) is low
-while the board runs, so the output comes from VSEL0.
+The stop_on_flush sysfs attribute was originally introduced to stop a
+TMC sink on a CTI flush during a kernel panic so the crash trace is not
+overwritten (see Documentation/trace/coresight/panic.rst).
 
-fcs,suspend-voltage-selector = <0> makes the fan53555 driver use VSEL0
-for suspend and write the run-time voltage to VSEL1, which has no
-effect.  vdd_cpu_b stays at its boot voltage while cpufreq raises the
-A72 clock, and the board hangs right after the regulator probes:
+This series extends stop_on_flush to ETF hardware FIFO (link) mode and
+exposes the LBUFLEVEL register under mgmt/ to support trace bandwidth
+and bottleneck diagnostics:
 
-  fan53555-regulator 0-0040: FAN53555 Option[8] Rev[1] Detected!
+- Link mode (hardware FIFO):
+  In a multi-level ETF topology, routing a sink-full or CTI trigger to
+  FLUSHIN stops upstream link ETFs and preserves their latched fill
+  levels in LBUFLEVEL. Comparing LBUFLEVEL across ETFs shows which FIFO
+  reached 100% first (the bottleneck) versus upstream ETFs that only
+  reached a lower fill level.
 
-Use <1>, as vdd_gpu does on this board and vdd_cpu_b does on every
-other RK3399 board with this regulator.  With it, vdd_cpu_b follows
-cpufreq: 825 mV idle, and 1.2 V with the A72s at 1.8 GHz under load.
+- Sink mode (circular buffer):
+  Stopping capture on buffer full with a known buffer_size and trigger
+  or timestamp interval lets users estimate average trace packet
+  throughput up to overflow.
 
-Tested on a Firefly-RK3399 with mainline U-Boot v2026.10 and Linux
-v7.3.8.
+Patch 1 honors drvdata->stop_on_flush in __tmc_etf_enable_hw() by
+setting TMC_FFCR_FON_FLIN and TMC_FFCR_STOP_ON_FLUSH (leaving the
+default FFCR unchanged when stop_on_flush is 0). Patch 2 exposes
+mgmt/lbuflevel (with CS_UNLOCK/CS_LOCK as required by the TMC TRM) and
+documents the new ABI entry.
 
-Fixes: 171582e00db1 ("arm64: dts: rockchip: add support for firefly-rk3399 board")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kevin Hilman <khilman@baylibre.com>
----
- arch/arm64/boot/dts/rockchip/rk3399-firefly.dts | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Eric Chan (2):
+  coresight: tmc: Support stop_on_flush in ETF link mode
+  coresight: tmc: Expose LBUFLEVEL in mgmt sysfs
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts b/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
-index 3d22ae64b234..54967d881cf7 100644
---- a/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
-@@ -519,7 +519,7 @@ regulator-state-mem {
- 	vdd_cpu_b: regulator@40 {
- 		compatible = "silergy,syr827";
- 		reg = <0x40>;
--		fcs,suspend-voltage-selector = <0>;
-+		fcs,suspend-voltage-selector = <1>;
- 		regulator-name = "vdd_cpu_b";
- 		regulator-min-microvolt = <712500>;
- 		regulator-max-microvolt = <1500000>;
+ .../testing/sysfs-bus-coresight-devices-tmc   | 13 ++++++++
+ .../hwtracing/coresight/coresight-tmc-core.c  | 30 +++++++++++++++++++
+ .../hwtracing/coresight/coresight-tmc-etf.c   | 15 ++++++++--
+ 3 files changed, 56 insertions(+), 2 deletions(-)
 
----
-base-commit: 03b7d7c0643bfc79f56f3b94ba170b808d483b79
-change-id: 20261211-rk3399-firefly-vdd-cpu-b-d02d05b13416
 
-Best regards,
---  
-Kevin Hilman <khilman@baylibre.com>
+base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
 
