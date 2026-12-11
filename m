@@ -2,66 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96BE6606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 17:48:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDE1F606A33B
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 17:48:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2zhI4SAd;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=E/Lt5WNS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Sr/WQF9i;
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=ijC3ruVU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mwaPZNM9YqcgYZbA3uKNQ0xYVuVyLxQm34/PB/bZkxI=; b=2zhI4SAddLNB3j
-	mGy/r0P/+32K+tp2NJ/uXX3la8oBjH30ZU+y93Xf0wTJumrBs6KK8bcBcFhshzzWAXOnZ8w7bkEPf
-	2h5LNruT58nL742l5k6kS3DpyNkI90/rS4DCnF3X0kRaKsAN86J+k74pvyfJYB0a/9mcNEDiF0ALH
-	hjK7F8Y02GSK59Av7knHBoUIAfbudRjO9svoo0yMLg+xJ0C0HL2e1R/Eh0tSUHC4xN9uF+rddi2If
-	3qGPOzcaTaFx/5oAWjuEHgpyDxfUAvZwwVyPuFLHtqoQiJR/W2eVt/ahd31CKt70kmkpuc9ZG0dpy
-	wQZM/A/ujDPK6ttJMHWA==;
+	List-Owner; bh=vT0M6zJi8tUlrRq8j7aVochFeK5vb4kGtp0wM+KkTqU=; b=Sr/WQF9io34FD+
+	FIZz42EzjNGBRuJQvK1ul5iHQvTofM7znUwpOmiXHtoRQfxw5LHPtHIbuQtXo/DeZd/tMN8Xobpmj
+	ipV5IxLZPrnSK9zaBnrdyNRUo2ZxNOo5Rh7C1dyWGYSK6m0ffbH1EZIbRZospS8WzUshXivSfjAx7
+	oxTUfDO3SpKa3xd+ioYHbEanYGzannUF7jwcgRYxxY4VlAYtOF5HrddCLqKOjPxQyYwnRcdXTbefh
+	WUOvb7GVw2wYybMG5EdPQokwqhrKWMwybwreQdMHTtx66YVxbTqclFtp7+Cf0lQREHBwIZjNXofcE
+	XuYcINC7QRUKNZk/wWtw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4jK-00000001XUC-2V36;
-	Fri, 11 Dec 2026 17:48:26 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc4jI-00000001XTk-2RAF
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 17:48:25 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CD08A1476;
-	Fri, 11 Dec 2026 09:48:20 -0800 (PST)
-Received: from ewhatever.cambridge.arm.com (ewhatever.cambridge.arm.com [10.2.197.99])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 3F0C83F7B4;
-	Fri, 11 Dec 2026 09:48:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797011303; bh=f/rTo+ze91bKnS5DE/ai6XXZQUP4erIa68mdQ+KeDyA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=E/Lt5WNSqacxs053zEiL4tGsnPOt8n3b38iRJ2YbCEUDde1U9E0DgNgjFmG6A7iRX
-	 3JXFtErmrqdlKPJHoFmL0oOuhj3OL2Fd+nPuKXckMBQrGuv0nPtT839+29JpO3qDkf
-	 6B3FjKXgkpZgQ9tEZ8U3CbH0xHOJJNk00WR12NPQ=
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-To: gregkh@linuxfoundation.org
-Cc: coresight@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	james.clark@linaro.org,
-	leo.yan@linux.dev,
-	mike.leach@arm.com,
-	Suzuki K Poulose <suzuki.poulose@arm.com>
-Subject: [RESEND] [GIT PULL] coresight: updates for Linux v7.5
-Date: Fri, 11 Dec 2026 17:48:14 +0000
-Message-ID: <20261211174814.932880-1-suzuki.poulose@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211174545.932808-1-suzuki.poulose@arm.com>
-References: <20261211174545.932808-1-suzuki.poulose@arm.com>
+	id 1xc4jh-00000001Xap-32Dc;
+	Fri, 11 Dec 2026 17:48:49 +0000
+Received: from 013.lax.mailroute.net ([199.89.1.16])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xc4jd-00000001XYx-3FY7;
+	Fri, 11 Dec 2026 17:48:48 +0000
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jmHB45vGyzlqdrB;
+	Fri, 11 Dec 2026 17:48:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1797011318; x=1799603319; bh=vT0M6zJi8tUlrRq8j7aVochF
+	eK5vb4kGtp0wM+KkTqU=; b=ijC3ruVUscTvig1Sqte3tf1ioOFQ1uUuUYhvtKYN
+	tv+7B2bqA9yacWYRARz1p+8c3AbxEzGJHFKoZYBj379y7r37pl0bXtMM98xjT0Ci
+	Q7dxYFQVLntlOo1Dnrf12/pPuObO/7h5UzLwxCszCdfIH/kggloAHvgMV8ivGZKv
+	kgE0gJIQYFMWirBAoBMGWEZEHVg7Kn8/ZEmYsVUa5jXkcDWUeMIqawxTSDJR9gqD
+	Hq+WPUiMCYL3PZoJbtMmbTUUPK7hypu2dajXMD1VpQmK3SHz075s1Q/2HEGE067S
+	D3hCmU+CO7wQOScGlJyVxbTFA9X4PexNl879EHH0+MApZQ==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id I9Yvov7AzACk; Fri, 11 Dec 2026 17:48:38 +0000 (UTC)
+Received: from [IPV6:2a00:79e0:2ed2:d:84ef:7533:5981:7d5] (unknown [104.135.182.41])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jmH9w2lC8zlgy0Z;
+	Fri, 11 Dec 2026 17:48:36 +0000 (UTC)
+Message-ID: <c53d72a5-9dff-4c65-b83f-a9936ac63883@acm.org>
+Date: Fri, 11 Dec 2026 09:48:35 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v13 02/15] ufs: dwc: Return a negative error if the link
+ is down
+To: Larisa Grigore <larisa.grigore@oss.nxp.com>,
+ Alim Akhtar <alim.akhtar@samsung.com>, Bean Huo <beanhuo@micron.com>,
+ Stanley Jhu <stanleyjhu@google.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Asutosh Das <quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>,
+ Pedro Sousa <pedrom.sousa@synopsys.com>,
+ Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>,
+ Ajay Neeli <ajay.neeli@amd.com>, Manivannan Sadhasivam <mani@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Krzysztof Kozlowski <krzk@kernel.org>, Peter Wang <peter.wang@mediatek.com>,
+ Chaotian Jing <chaotian.jing@mediatek.com>,
+ Stanley Jhu <chu.stanley@gmail.com>,
+ Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+ Heiko Stuebner <heiko@sntech.de>, Orson Zhai <orsonzhai@gmail.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Chunyan Zhang <zhang.lyra@gmail.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ NXP S32 Linux Team <s32@nxp.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ imx@lists.linux.dev, devicetree@vger.kernel.org, eballetb@redhat.com,
+ Frank Li <Frank.Li@nxp.com>
+References: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
+ <20261211-b4-ufs-s32n7-v13-2-9c196a0a00a8@oss.nxp.com>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261211-b4-ufs-s32n7-v13-2-9c196a0a00a8@oss.nxp.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_094824_694815_5537CD1E 
-X-CRM114-Status: UNSURE (   8.79  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261211_094845_836764_B6F6552B 
+X-CRM114-Status: GOOD (  11.79  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,107 +108,23 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-29.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-Resending with the Git repo fixed, apologies.
-
-
-Hi Greg
-
-Please find the CoreSight self-hosted tracing subsystem updates for Linux-v7.5.
-Almost all of them are fixes (majority of them reported by Sashiko).
-
-Kindly pull
-
-Suzuki
-
-
-
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
-
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
-
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/coresight/linux.git tags/coresight-next-v7.5
-
-for you to fetch changes up to c6ce787f576b493595a65dfd80e74955fbb0d118:
-
-  coresight: tpda: add missing MODULE_DEVICE_TABLE() (2026-12-11 17:37:56 +0000)
-
-----------------------------------------------------------------
-coresight: Updates for Linux v7.5
-
-CoreSight self-hosted tracing subsystem updates for v7.5 is full of fixes,
-most of them reported by Sashiko, better PM runtime resume handling and
-others.
-
-Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
-
-----------------------------------------------------------------
-Chao Xu (1):
-      coresight: funnel: inport schedule by priority can not take work
-
-James Clark (10):
-      coresight: etm3x: Remove redundant NULL check on perf event attr
-      coresight: etm-perf: Serialize AUX topology access
-      coresight: etm4x: Remove perf symlink if config registration fails
-      coresight: etm4x: Fix truncation of nr_ext_inp
-      coresight: etm-perf: Fix sink device reference leak in etm_setup_aux()
-      coresight: syscfg: Take csdev lock when removing owned features
-      coresight: syscfg: Fix deadlock in cscfg_create_device() error path
-      coresight: Fix resource leaks on coresight_build_path() errors
-      coresight: etm3x: Don't ignore etm_parse_event_config() errors
-      coresight: etm3x: Prohibit modifying seq_curr_state while session is enabled
-
-Jie Gan (4):
-      coresight: tpda: fix race between refcnt check and register access
-      coresight: Fix clock refcount imbalance on platform remove
-      coresight: tnoc: Fix clock refcount imbalance on platform remove
-      coresight: tnoc: fix trace ID path assignment failure on non-AMBA tnoc
-
-Leo Yan (1):
-      coresight: perf: End AUX output when an event is throttled
-
-Qianhui Xu (2):
-      coresight: ctcu: add missing MODULE_DEVICE_TABLE()
-      coresight: tpda: add missing MODULE_DEVICE_TABLE()
-
-Randy Dunlap (1):
-      coresight: coresight.h: add '*' to kernel-doc lines
-
-Yuanfang Zhang (1):
-      coresight: handle runtime PM resume failures
-
- drivers/hwtracing/coresight/coresight-catu.c       |  8 ++++
- drivers/hwtracing/coresight/coresight-core.c       | 39 +++++++++++++----
- drivers/hwtracing/coresight/coresight-cpu-debug.c  | 18 +++++---
- drivers/hwtracing/coresight/coresight-ctcu-core.c  |  9 ++++
- drivers/hwtracing/coresight/coresight-cti-sysfs.c  | 10 ++++-
- drivers/hwtracing/coresight/coresight-etm-perf.c   | 49 ++++++++++------------
- drivers/hwtracing/coresight/coresight-etm3x-core.c |  9 ++--
- .../hwtracing/coresight/coresight-etm3x-sysfs.c    | 10 +++--
- drivers/hwtracing/coresight/coresight-etm4x-core.c | 14 ++++++-
- .../hwtracing/coresight/coresight-etm4x-sysfs.c    |  5 ++-
- drivers/hwtracing/coresight/coresight-etm4x.h      |  2 +-
- drivers/hwtracing/coresight/coresight-funnel.c     | 17 +++++++-
- drivers/hwtracing/coresight/coresight-priv.h       |  1 +
- drivers/hwtracing/coresight/coresight-replicator.c |  8 ++++
- drivers/hwtracing/coresight/coresight-stm.c        | 15 ++++++-
- drivers/hwtracing/coresight/coresight-syscfg.c     |  8 +++-
- drivers/hwtracing/coresight/coresight-sysfs.c      | 15 +++++--
- drivers/hwtracing/coresight/coresight-tmc-core.c   |  8 ++++
- drivers/hwtracing/coresight/coresight-tnoc.c       | 18 +++++---
- drivers/hwtracing/coresight/coresight-tpda.c       | 19 ++++++---
- drivers/hwtracing/coresight/coresight-tpiu.c       |  8 ++++
- include/linux/coresight.h                          |  6 +--
- 22 files changed, 218 insertions(+), 78 deletions(-)
+On 12/11/26 1:41 AM, Larisa Grigore wrote:
+> ufshcd_dwc_link_is_up() returns 1 when the UniPro link is not up, and it
+> ignores the return value of ufshcd_dme_get(), so a failed read of
+> VS_POWERSTATE is also reported as "link down" with the value 1.
+> 
+> A subsequent patch exports this helper for use by other DWC glue
+> drivers. Before doing so, make it follow the usual kernel convention:
+> return -ENOLINK when the link is down, and report a failed
+> ufshcd_dme_get() as a negative errno instead of its positive UIC result.
+> Declare dme_result as u32 to match the ufshcd_dme_get() parameter type.
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
 
