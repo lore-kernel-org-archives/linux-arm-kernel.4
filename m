@@ -2,83 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A5D9606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 01:14:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A50EE606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 01:15:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lhqoCtBT;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VXxoTVqt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ACjWsZZ+;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=l+LwNbF8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
-	Subject:Message-ID:Mime-Version:Date:Reply-To:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=ZUeHkVN/u3FWRm/OPh4Ft6vcMOs5uEauwUyzmeEzx64=; b=lhqoCtBTHCDfiZzxvXnlFGvXkV
-	gRGEdTCJUeLFWmvt9DzA9sovI8ivhtiujx+46QQ/4RGCDVN8GCdtYFnbiMNyth5M+TvQ2AXkcqGL3
-	CZyo8+kA7UklPGMa+2CQbZ/BRVcLwyxdbxeMjwRuuON4gtB2dAmmlXKO2dJUIe1f1IujY/hOhlx5W
-	5Pts2HhK5Gx3Pw3BLUdttJXJnOCs36+f14aOUhvsPfOwo8meGDjYDV4FXTgt5WhioFkkmT9TDa1Pu
-	9de784yBchE8R3QEQmIbE6NHMF8925Hqeax7LtCAdHRjFZW4hjBALD6XoYoYHxH+UvKOA+Tc/6miB
-	AZ12QUqw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=G8noSyPEKNhD4xGVZvUK0D6PRgj2NB6O2v+6bL0F8Bw=; b=ACjWsZZ+MgA73c
+	pwY9xmmCUR2WDBx3KKiaoJayZzIdrji12EcAzWqxaKEjDDQI/wcGgMZvXMeKcbF2Xi336cWYdtX7G
+	dxyLQwjBkPT/M8uiJCzIZ517mX3uJ74oUm3Rg+CG23nBUfzDLd5VgqSZ7yO8t0krubs2MEHY8P2hJ
+	MATVVEbUMorqDqSyV5ef2kv924Nr2n/ypf82qS2lQlKkZBwx8sTn0YKFPws+8/151y9ZiWn1Y1pGQ
+	eoVzy3q7vcqnzKicP/EMum10OHUssawPCtecbIjnz62YNS9uCzpZ6zkzwin1K4HGAm2wI0a/bYu3p
+	gQ165KVuM2vhWC8JAxVA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbpDO-0000000Gz9J-2D6v;
-	Fri, 11 Dec 2026 01:14:26 +0000
-Received: from mail-dy1-x1346.google.com ([2607:f8b0:4864:20::1346])
+	id 1xbpEm-0000000GzI1-3t2B;
+	Fri, 11 Dec 2026 01:15:52 +0000
+Received: from canpmsgout12.his.huawei.com ([113.46.200.227])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbpDM-0000000Gz8y-28cj
+	id 1xbpEj-0000000GzGc-25lm
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 01:14:25 +0000
-Received: by mail-dy1-x1346.google.com with SMTP id 5a478bee46e88-30bcb065bfdso370337eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 10 Dec 2026 17:14:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796951663; x=1797556463; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZUeHkVN/u3FWRm/OPh4Ft6vcMOs5uEauwUyzmeEzx64=;
-        b=VXxoTVqtbFIAv+uSYIE6LDv/64D94QZktr2Pob1CjuOfuQbSUBvzHIw8VfFWPT5VKZ
-         /CpIqQuI9JdRAkx4L2mu69RLTgtbHzOikITm8LT4Zk7CDAFKgkmgeKV5JxQRP9wrWGRT
-         QY9WSRFrNTTouL/X1a8L1qMOsiOcz6Mw7lwkpKua9aoTFe5LXeP9hVzN4b1YCNVGWcDo
-         dXeJmST6Hl1ZNEHxdPZhwSb73/Gc4M2bovvOhT2/hyjlavuYSzzZArikUoNEcw+T8omp
-         xZ/dy5BbHWIi+kBc/Z8gOQcWNESCvBlTV8mVLa5SSqJG/xkhf+DYBPflw5bnRzkcGlQY
-         Stig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796951663; x=1797556463;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZUeHkVN/u3FWRm/OPh4Ft6vcMOs5uEauwUyzmeEzx64=;
-        b=ookYzP/HemrpbPNfzDIDw2zjdtRdKlajcOdJQsGYiAObbVKdFJDfgcZ/93o0x0p3zQ
-         RMQJb2pTHeOoiw22jDdZ431oSbk0wQFA40VrerZvmKYErAIm75AHQ6zdP5iiA69pp3Lh
-         YifPPysJSOQjqeWOuRAwv1HxIFBeMFwvFTiq1ofaB9c0R2P4SzI9Uk4wBjRU92iCQ3XF
-         nGwJkg3SkQiyTi3z3isHr/H4Avkk/iwD8Wq0p+NZHG/M52wnyd0DM+0OC3zBwTRX5Xx/
-         sVvus4BhcPcNV98uWz9lxvzeUP+QH9vt3g98njre33zGk4l4hDsUqgztOg5knnQ0Yak8
-         Kxvg==
-X-Forwarded-Encrypted: i=1; AL+hErFXA7w+Q6TVtlIYGJRaS5V4C8kdwPiB+yKFRVT4xz5D68KmIw5I5GQjYX57e8mHsK7KRf+bBoC3EFVAHbqoPzNn@lists.infradead.org
-X-Gm-Message-State: AB4q+uEZgRhzKlKEY8olkK5QhinFzMg2viEy3KXtgQEK+G+lCoTtXxJX
-	O77CqMBkM6mJ3RlPhyldDGsY7WaNOZNSlF9VFrYNTgUCzz9AnKTj36yNdnw0v8/Zldu36nazyiy
-	my9P05g==
-X-Received: from dycag18.prod.google.com ([2002:a05:7300:fa12:b0:389:e648:bde3])
- (user=yuzhao job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:4587:b0:386:95e7:8497
- with SMTP id 5a478bee46e88-389e368c3d0mr903039eec.28.1796951662453; Thu, 10
- Dec 2026 17:14:22 -0800 (PST)
-Date: Thu, 10 Dec 2026 18:14:19 -0700
+	Fri, 11 Dec 2026 01:15:52 +0000
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=G8noSyPEKNhD4xGVZvUK0D6PRgj2NB6O2v+6bL0F8Bw=;
+	b=l+LwNbF8NR5qvcUVknUXsUHXGCDWBBKKYGiNhO5uiqosZBvRZ8hpukTmgbKZLm5ciIaKdK4HA
+	xmhRRT2YhKV3V6PesjUxRLh3cgdD/9AoKS/v80vzO9kNxhVIYnLklp+nNeTPsjxj0SuygkuiQ9Q
+	eUKsWVvL9cMlimjYT9mYUv8=
+Received: from mail.maildlp.com (unknown [172.19.163.214])
+	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jls7X1tFbznTy3;
+	Fri, 11 Dec 2026 09:15:04 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 337074057C;
+	Fri, 11 Dec 2026 09:15:44 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Fri, 11 Dec
+ 2026 09:15:43 +0800
+Message-ID: <317f39c3-05e4-4daa-9747-c778b6390f6b@huawei.com>
+Date: Fri, 11 Dec 2026 09:15:42 +0800
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261211011419.3785272-1-yuzhao@google.com>
-Subject: [PATCH] arm64: mm: Reserve unmapped sub-page gaps in map_mem()
-From: Yu Zhao <yuzhao@google.com>
-To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>, Ard Biesheuvel <ardb@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, liulhong617 <liulhong617@gmail.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Yu Zhao <yuzhao@google.com>, stable@vger.kernel.org
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/8] arm_mpam: resctrl: Add a helper to find the
+ component counting an event
+To: Reinette Chatre <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
+	<james.morse@arm.com>, <Dave.Martin@arm.com>, <fenghuay@nvidia.com>
+CC: <tony.luck@intel.com>, <yu.c.chen@intel.com>, <babu.moger@amd.com>,
+	<fustini@kernel.org>, <tan.shaopeng@jp.fujitsu.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<patches@lists.linux.dev>
+References: <cover.1796932700.git.reinette.chatre@intel.com>
+ <434ef098b8127c21fe0efebca0bf1821a7a75b06.1796932700.git.reinette.chatre@intel.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <434ef098b8127c21fe0efebca0bf1821a7a75b06.1796932700.git.reinette.chatre@intel.com>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_171424_550407_3FAC4890 
-X-CRM114-Status: GOOD (  17.10  )
-X-Spam-Score: -9.5 (---------)
+X-CRM114-CacheID: sfid-20261210_171550_243258_7A4C4A76 
+X-CRM114-Status: GOOD (  19.56  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,77 +80,127 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-27.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-map
-reserved memory") rounds each memblock range inward to page boundaries
-in map_mem(), so that a no-map reserved-memory region that isn't page
-aligned doesn't end up in the linear map.
 
-However, the sub-page fragments that this leaves unmapped at either end
-of a range are still free in memblock. An early memblock allocation can
-then return memory that isn't in the linear map, and the kernel faults
-on the first access to it. For example, a 128-byte no-map region at
-0xffb87000 on a MediaTek MT8189 board leaves [0xffb87080, 0xffb88000)
-unmapped but free, and the kernel crashed early in boot when it zeroed
-memory that alloc_reserved_mem_array() got from there. The page
-allocator isn't affected, as memblock_free_all() only frees whole pages.
 
-Reserve the unmapped fragments in map_mem(), so that memblock doesn't
-allocate from them.
+在 2026/12/11 4:11, Reinette Chatre 写道:
+> resctrl_arch_rmid_read(), resctrl_arch_cntr_read() and
+> resctrl_arch_reset_cntr() each find the component counting an event by
+> converting the resctrl monitoring domain, or its header, to the MPAM
+> domain that contains it and indexing that domain's per-event components.
+> 
+> Each copy depends on how the MPAM domain embeds the resctrl monitoring
+> domain, so all three have to be kept in sync by hand when that structure
+> changes.
+> 
+> Add find_mon_comp() to do this lookup in one place and use it in all
+> three. Leave the checks of which events each function accepts in the
+> callers since they differ: resctrl_arch_rmid_read() only reads cache
+> occupancy, while resctrl_arch_cntr_read() and resctrl_arch_reset_cntr()
+> only handle bandwidth.
+> 
+> No functional change intended.
+> 
+> Suggested-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> Suggested-by: Ben Horgan <ben.horgan@arm.com>
+> Signed-off-by: Reinette Chatre <reinette.chatre@intel.com>
+> ---
+> Changes since v3:
+> - Add Ben's Suggested-by tag.
+> - Replace find_mbwu_mon_comp() with find_mon_comp(), which only does the
+>   lookup and so can also be used by resctrl_arch_rmid_read(). (Ben)
+> - Rework changelog.
+> 
+> Changes since RFC v2:
+> - New patch.
+> ---
+>  drivers/resctrl/mpam_resctrl.c | 22 +++++++++++++---------
+>  1 file changed, 13 insertions(+), 9 deletions(-)
+> 
+> diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
+> index 5468367776e2..242dc1552b89 100644
+> --- a/drivers/resctrl/mpam_resctrl.c
+> +++ b/drivers/resctrl/mpam_resctrl.c
+> @@ -510,12 +510,21 @@ static int read_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component
+>  			  CDP_NONE, closid, rmid, val);
+>  }
+>  
+> +static struct mpam_component *find_mon_comp(struct rdt_domain_hdr *hdr,
+> +					    enum resctrl_event_id eventid)
+> +{
+> +	struct mpam_resctrl_dom *l3_dom;
+> +
+> +	l3_dom = container_of(hdr, struct mpam_resctrl_dom, resctrl_mon_dom.hdr);
+> +
+> +	return l3_dom->mon_comp[eventid];
+> +}
 
-Fixes: 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-map reserved memory")
-Cc: stable@vger.kernel.org # v7.3+
-Signed-off-by: Yu Zhao <yuzhao@google.com>
----
- arch/arm64/mm/mmu.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+This is more clear.
 
-diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
-index 19459a4a870a..bb00859bafcd 100644
---- a/arch/arm64/mm/mmu.c
-+++ b/arch/arm64/mm/mmu.c
-@@ -1227,6 +1227,8 @@ static void __init map_mem(void)
- 
- 	/* map all the memory banks */
- 	for_each_mem_range(i, &start, &end) {
-+		phys_addr_t orig_start = start, orig_end = end;
-+
- 		/*
- 		 * for_each_mem_range may return sub-page-aligned boundaries
- 		 * after memblock_mark_nomap() splits regions at byte precision.
-@@ -1234,13 +1236,19 @@ static void __init map_mem(void)
- 		 * which could accidentally map no-map memory on the boundary.
- 		 * Round the mappable range inward: start UP, end DOWN, so
- 		 * that the mapped area never overlaps with adjacent no-map
--		 * regions. The cost is at most one page of unmapped gap at
--		 * each boundary.
-+		 * regions, and reserve any unmapped sub-page gaps so memblock
-+		 * does not allocate unmapped memory from them.
- 		 */
- 		start = PAGE_ALIGN(start);
- 		end = end & PAGE_MASK;
--		if (start >= end)
-+		if (start >= end) {
-+			memblock_reserve(orig_start, orig_end - orig_start);
- 			continue;
-+		}
-+		if (orig_start < start)
-+			memblock_reserve(orig_start, start - orig_start);
-+		if (end < orig_end)
-+			memblock_reserve(end, orig_end - end);
- 		/*
- 		 * The linear map must allow allocation tags reading/writing
- 		 * if MTE is present. Otherwise, it has the same attributes as
+Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
 
-base-commit: 17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+> +
+>  /* MBWU when not in ABMC mode (not supported), and CSU counters. */
+>  int resctrl_arch_rmid_read(struct rdt_resource *r, struct rdt_domain_hdr *hdr,
+>  			   u32 closid, u32 rmid, enum resctrl_event_id eventid,
+>  			   void *arch_priv, u64 *val, void *arch_mon_ctx)
+>  {
+> -	struct mpam_resctrl_dom *l3_dom;
+>  	struct mpam_component *mon_comp;
+>  	u32 mon_idx = *(u32 *)arch_mon_ctx;
+>  	enum mpam_device_features mon_type;
+> @@ -529,8 +538,7 @@ int resctrl_arch_rmid_read(struct rdt_resource *r, struct rdt_domain_hdr *hdr,
+>  	if (eventid >= QOS_NUM_EVENTS || !mon->class)
+>  		return -EINVAL;
+>  
+> -	l3_dom = container_of(hdr, struct mpam_resctrl_dom, resctrl_mon_dom.hdr);
+> -	mon_comp = l3_dom->mon_comp[eventid];
+> +	mon_comp = find_mon_comp(hdr, eventid);
+>  
+>  	if (eventid != QOS_L3_OCCUP_EVENT_ID)
+>  		return -EINVAL;
+> @@ -547,7 +555,6 @@ int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
+>  			   enum resctrl_event_id eventid, u64 *val)
+>  {
+>  	struct mpam_resctrl_mon *mon = &mpam_resctrl_counters[eventid];
+> -	struct mpam_resctrl_dom *l3_dom;
+>  	struct mpam_component *mon_comp;
+>  
+>  	if (!mpam_is_enabled())
+> @@ -556,8 +563,7 @@ int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
+>  	if (eventid == QOS_L3_OCCUP_EVENT_ID || !mon->class)
+>  		return -EINVAL;
+>  
+> -	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
+> -	mon_comp = l3_dom->mon_comp[eventid];
+> +	mon_comp = find_mon_comp(&d->hdr, eventid);
+>  
+>  	return read_mon_cdp_safe(mon, mon_comp, mpam_feat_msmon_mbwu,
+>  				 USE_PRE_ALLOCATED, closid, rmid, val);
+> @@ -604,7 +610,6 @@ void resctrl_arch_reset_cntr(struct rdt_resource *r, struct rdt_l3_mon_domain *d
+>  			     enum resctrl_event_id eventid)
+>  {
+>  	struct mpam_resctrl_mon *mon = &mpam_resctrl_counters[eventid];
+> -	struct mpam_resctrl_dom *l3_dom;
+>  	struct mpam_component *mon_comp;
+>  
+>  	if (!mpam_is_enabled())
+> @@ -613,8 +618,7 @@ void resctrl_arch_reset_cntr(struct rdt_resource *r, struct rdt_l3_mon_domain *d
+>  	if (eventid == QOS_L3_OCCUP_EVENT_ID || !mon->class)
+>  		return;
+>  
+> -	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
+> -	mon_comp = l3_dom->mon_comp[eventid];
+> +	mon_comp = find_mon_comp(&d->hdr, eventid);
+>  
+>  	reset_mon_cdp_safe(mon, mon_comp, USE_PRE_ALLOCATED, closid, rmid);
+>  }
 
 
