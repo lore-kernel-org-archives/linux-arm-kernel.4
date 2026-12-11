@@ -2,56 +2,57 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEE11606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 13:53:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C47606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 13:53:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IO4U7i/F;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=GhxtPjne
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qT4vrV7p;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=bJmP0/xy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TZDSSlfHG/Be4jvs2h67Nqf4iP/Axy9uU5yEuslPMmE=; b=IO4U7i/Fd+XMGo
-	uxJRUc67g0l3mwmv70vTlu+TD3Uy3P4HWZlQo+oFDWSnKA26gdHHnjK1K+zHcXNQXjnBiqRf8K77P
-	++2K/l20nFQlspLNdDp788TH5r/cZEK6U7q1AD1x0c3BaTDUfBcsa5Rilp/j0b98NE5g2lbHFGgQU
-	0ZnliZXKU+BdfLwltXAn7SwUKZe3gJoypGZSrjGnwz+7DdzvdVfyS383qpLy9tfYWbirPSODRcX9/
-	Lm8vg4YV/iEWiCgBHy2vQaHfNMq/dpaTigjsLzRn6qa4JWiTO80w6EbrtgMUUfJbFZm7T3YPwvRbp
-	qhbLNgyXFL53sI2oKvnw==;
+	List-Owner; bh=+2Zzx3bgsKlb/ZlQYE5wWONHPu7Tr5XJ+g4dklA5dZ8=; b=qT4vrV7pBNrBOj
+	plc6lGJzTdYoEp3MeQFoX1S5wneZeJo84TSIj0k7slOB6k9MNmQpOZLwFTuHlaijfdMdIXSU6tk+u
+	cjLus463dj5X9WGtO+VI8a5JuPvqtZKmZhe/ufb0io7CX000MBic7Dd0bgdWwMhaPVM/1i8g86IEx
+	B5nxsLca0+Zl0iAlDg3RjMvnftREy3mmPoLBqL2Hv9Z4XuoQbAP/PgwqdQTPnuuD6VLBdv/rKZEFj
+	p1LrULwf05b5KHQgjFX34fXS2sGHuJiBrDSpE9OSayfO8LIeIm4SSjBadOOm1gvn/CukPicFS4fui
+	Q8flggjnKj3MeoPYLKvQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc13O-00000000rbu-0sQk;
-	Fri, 11 Dec 2026 13:52:54 +0000
+	id 1xc13P-00000000rfg-3N1q;
+	Fri, 11 Dec 2026 13:52:55 +0000
 Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc13C-00000000rQ7-1y1s;
-	Fri, 11 Dec 2026 13:52:48 +0000
+	id 1xc13H-00000000rS8-12Z7;
+	Fri, 11 Dec 2026 13:52:50 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796997160;
-	bh=180VwuKkT5BOHTUXDLXB/DdYHlprNzOvkB1tzpMgnBg=;
+	s=mail; t=1796997165;
+	bh=INB8+3dWYGjwh1gKQSsCMPvBfZbYM+WCXYY8wopgC6c=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=GhxtPjneDw24LFDAa9p0U7j5GrSCf2v9noCpQQUavkxQ+nE+zr7wRhoGhNbEGARlT
-	 QLZ+Agyzgcsy+cNE4SaLJSAZRK8hjAsRANpNLOruekYnE0zi9Nghm719brZ+NdxTMs
-	 QPO4F4u29BgYBDzZ15osqgQPrX1mlZfDSur7tpRucwWhihC4CyqRnMOeO/2LZB3dvh
-	 t0VxYXtzozAURS6Eo6pxmKg/hr+r3IITzYbmY+fGtaCRxfZZf1PT3sgIcnQ43UiSgp
-	 g6sYxVGspExag/Tlzd71MvMN04dtdQNU3vVlmCfiY4oa2gNRmFEpyhpO6EtaTbINCX
-	 /pnX5z1Q8Darw==
+	b=bJmP0/xyxPl3qWPmPdxi73+6jZDDK2NPshz0/nDo1P9qk7ShubTYJl7vupIMkoYT/
+	 zx27cMqV6QSJRAg9JdY5s4DLahJ6YKUzKE1NslZldnZc5LWhoVjbY4ofgu/FZCr+zr
+	 GxSeM0DNi76FYbVoQfZtan2pSZjklXNbhK0TplJ7AfZxdI5iR53gAdRX/mMl/cQ+Tm
+	 HLXxNqtgVINDV/dtjXsCdVNPNVs/G9i/5CWn+WjH3XRfQ31GEBp/VEVNYTPg+CXHGp
+	 6MUVIXS/yYn+sxwMk5sglOYTCRjBD5KSipPohO8AXVUrLrBLke3p0q9EKOhDPblbYY
+	 yVVfLbzcyMq6A==
 Received: from [192.168.0.15] (unknown [100.64.0.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: detlev)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 0A47817E013F;
-	Fri, 11 Dec 2026 14:52:37 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 0EDB217E054F;
+	Fri, 11 Dec 2026 14:52:42 +0100 (CET)
 From: Detlev Casanova <detlev.casanova@collabora.com>
-Date: Fri, 11 Dec 2026 08:52:24 -0500
-Subject: [PATCH v6 4/8] media: Add missing types to v4l2_ctrl_ptr
+Date: Fri, 11 Dec 2026 08:52:26 -0500
+Subject: [PATCH v6 6/8] media: Trace stream on/off when vb2 queues start
+ and stop streaming
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-v4l2-add-ftrace-v6-4-6204ba8e0db8@collabora.com>
+Message-Id: <20261211-v4l2-add-ftrace-v6-6-6204ba8e0db8@collabora.com>
 References: <20261211-v4l2-add-ftrace-v6-0-6204ba8e0db8@collabora.com>
 In-Reply-To: <20261211-v4l2-add-ftrace-v6-0-6204ba8e0db8@collabora.com>
 To: Daniel Almeida <daniel.almeida@collabora.com>, 
@@ -70,9 +71,8 @@ Cc: Detlev Casanova <detlev.casanova@collabora.com>, kernel@collabora.com,
  linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_055242_889788_E2187567 
-X-CRM114-Status: UNSURE (   8.71  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261211_055247_550658_52FAB31D 
+X-CRM114-Status: GOOD (  18.78  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -92,45 +92,189 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The v4l2_ctrl_ptr union contains pointers for all control types, but
-v4l2_ctrl_hevc_decode_params, v4l2_ctrl_hevc_scaling_matrix,
-v4l2_ctrl_hevc_ext_sps_st_rps and v4l2_ctrl_hevc_ext_sps_lt_rps are
-missing.
+Automatically trace stream on/off events for all v4l2 drivers using vb2.
 
-Add them.
+The events are emitted when a queue actually starts or stops streaming,
+so that streams started by the read()/write() emulation, or stopped
+when the file handle is closed, are traced as well, and redundant
+VIDIOC_STREAMON/VIDIOC_STREAMOFF calls don't emit duplicate or unpaired
+events.
 
-Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+As vb2 core is not V4L2 specific, add trace_streamon/trace_streamoff
+operations to struct vb2_buf_ops, implemented by videobuf2-v4l2, which
+takes the client_id from the struct v4l2_fh owning the queue. Queues
+without an owner are not traced.
+
+The queue type is also logged so that userspace can identify the possible
+multiple stream on/off events per stream.
+
 Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
 ---
- include/media/v4l2-ctrls.h | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/media/common/videobuf2/videobuf2-core.c |  4 +++
+ drivers/media/common/videobuf2/videobuf2-v4l2.c | 24 ++++++++++++++++
+ drivers/media/v4l2-core/v4l2-trace.c            |  3 ++
+ include/media/videobuf2-core.h                  |  7 +++++
+ include/trace/events/v4l2.h                     | 38 +++++++++++++++++++++++++
+ 5 files changed, 76 insertions(+)
 
-diff --git a/include/media/v4l2-ctrls.h b/include/media/v4l2-ctrls.h
-index cec9217d97ac..54c60ecac753 100644
---- a/include/media/v4l2-ctrls.h
-+++ b/include/media/v4l2-ctrls.h
-@@ -49,6 +49,10 @@ struct video_device;
-  * @p_hevc_sps:			Pointer to an HEVC sequence parameter set structure.
-  * @p_hevc_pps:			Pointer to an HEVC picture parameter set structure.
-  * @p_hevc_slice_params:	Pointer to an HEVC slice parameters structure.
-+ * @p_hevc_decode_params:	Pointer to an HEVC decode parameters structure.
-+ * @p_hevc_scaling_matrix:	Pointer to an HEVC scaling matrix structure.
-+ * @p_hevc_ext_sps_st_rps:	Pointer to an HEVC short term RPS parameters structure.
-+ * @p_hevc_ext_sps_lt_rps:	Pointer to an HEVC long term RPS parameters structure.
-  * @p_hdr10_cll:		Pointer to an HDR10 Content Light Level structure.
-  * @p_hdr10_mastering:		Pointer to an HDR10 Mastering Display structure.
-  * @p_area:			Pointer to an area.
-@@ -81,6 +85,10 @@ union v4l2_ctrl_ptr {
- 	struct v4l2_ctrl_hevc_sps *p_hevc_sps;
- 	struct v4l2_ctrl_hevc_pps *p_hevc_pps;
- 	struct v4l2_ctrl_hevc_slice_params *p_hevc_slice_params;
-+	struct v4l2_ctrl_hevc_decode_params *p_hevc_decode_params;
-+	struct v4l2_ctrl_hevc_scaling_matrix *p_hevc_scaling_matrix;
-+	struct v4l2_ctrl_hevc_ext_sps_st_rps *p_hevc_ext_sps_st_rps;
-+	struct v4l2_ctrl_hevc_ext_sps_lt_rps *p_hevc_ext_sps_lt_rps;
- 	struct v4l2_ctrl_vp9_compressed_hdr *p_vp9_compressed_hdr_probs;
- 	struct v4l2_ctrl_vp9_frame *p_vp9_frame;
- 	struct v4l2_ctrl_hdr10_cll_info *p_hdr10_cll;
+diff --git a/drivers/media/common/videobuf2/videobuf2-core.c b/drivers/media/common/videobuf2/videobuf2-core.c
+index 66d5cf1e1aea..7adb62cf5583 100644
+--- a/drivers/media/common/videobuf2/videobuf2-core.c
++++ b/drivers/media/common/videobuf2/videobuf2-core.c
+@@ -2314,6 +2314,9 @@ static void __vb2_queue_cancel(struct vb2_queue *q)
+ 		WARN_ON(atomic_read(&q->owned_by_drv_count));
+ 	}
+ 
++	if (q->streaming)
++		call_void_bufop(q, trace_streamoff, q);
++
+ 	q->streaming = 0;
+ 	q->start_streaming_called = 0;
+ 	q->queued_count = 0;
+@@ -2391,6 +2394,7 @@ int vb2_core_streamon(struct vb2_queue *q, unsigned int type)
+ 	}
+ 
+ 	q->streaming = 1;
++	call_void_bufop(q, trace_streamon, q);
+ 
+ 	dprintk(q, 3, "successful\n");
+ 	return 0;
+diff --git a/drivers/media/common/videobuf2/videobuf2-v4l2.c b/drivers/media/common/videobuf2/videobuf2-v4l2.c
+index 5a1ee5eb9c0f..fd6a0c7c1a71 100644
+--- a/drivers/media/common/videobuf2/videobuf2-v4l2.c
++++ b/drivers/media/common/videobuf2/videobuf2-v4l2.c
+@@ -33,6 +33,8 @@
+ 
+ #include <media/videobuf2-v4l2.h>
+ 
++#include <trace/events/v4l2.h>
++
+ static int debug;
+ module_param(debug, int, 0644);
+ 
+@@ -604,12 +606,34 @@ static int __fill_vb2_buffer(struct vb2_buffer *vb, struct vb2_plane *planes)
+ 	return 0;
+ }
+ 
++/*
++ * q->owner is the struct v4l2_fh that allocated the buffers or started the
++ * file I/O emulator. Queues without an owner are not traced.
++ */
++static void __trace_streamon(struct vb2_queue *q)
++{
++	struct v4l2_fh *fh = q->owner;
++
++	if (fh)
++		trace_v4l2_streamon(fh->client_id, q->type);
++}
++
++static void __trace_streamoff(struct vb2_queue *q)
++{
++	struct v4l2_fh *fh = q->owner;
++
++	if (fh)
++		trace_v4l2_streamoff(fh->client_id, q->type);
++}
++
+ static const struct vb2_buf_ops v4l2_buf_ops = {
+ 	.verify_planes_array	= __verify_planes_array_core,
+ 	.init_buffer		= __init_vb2_v4l2_buffer,
+ 	.fill_user_buffer	= __fill_v4l2_buffer,
+ 	.fill_vb2_buffer	= __fill_vb2_buffer,
+ 	.copy_timestamp		= __copy_timestamp,
++	.trace_streamon		= __trace_streamon,
++	.trace_streamoff	= __trace_streamoff,
+ };
+ 
+ struct vb2_buffer *vb2_find_buffer(struct vb2_queue *q, u64 timestamp)
+diff --git a/drivers/media/v4l2-core/v4l2-trace.c b/drivers/media/v4l2-core/v4l2-trace.c
+index af9464403f95..6862a36031a8 100644
+--- a/drivers/media/v4l2-core/v4l2-trace.c
++++ b/drivers/media/v4l2-core/v4l2-trace.c
+@@ -7,6 +7,9 @@
+ #include <trace/events/v4l2.h>
+ #include <trace/events/v4l2_controls.h>
+ 
++EXPORT_TRACEPOINT_SYMBOL_GPL(v4l2_streamon);
++EXPORT_TRACEPOINT_SYMBOL_GPL(v4l2_streamoff);
++
+ EXPORT_TRACEPOINT_SYMBOL_GPL(vb2_v4l2_buf_done);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(vb2_v4l2_buf_queue);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(vb2_v4l2_dqbuf);
+diff --git a/include/media/videobuf2-core.h b/include/media/videobuf2-core.h
+index 3ed9a0df21b8..27480e0db3f8 100644
+--- a/include/media/videobuf2-core.h
++++ b/include/media/videobuf2-core.h
+@@ -461,6 +461,11 @@ struct vb2_ops {
+  *			will return an error.
+  * @copy_timestamp:	copy the timestamp from a userspace structure to
+  *			the &struct vb2_buffer.
++ * @trace_streamon:	called when the queue starts streaming, to emit the
++ *			framework specific trace event.
++ * @trace_streamoff:	called when a streaming queue stops streaming, either
++ *			on streamoff or when the queue is released, to emit
++ *			the framework specific trace event.
+  */
+ struct vb2_buf_ops {
+ 	int (*verify_planes_array)(struct vb2_buffer *vb, const void *pb);
+@@ -468,6 +473,8 @@ struct vb2_buf_ops {
+ 	void (*fill_user_buffer)(struct vb2_buffer *vb, void *pb);
+ 	int (*fill_vb2_buffer)(struct vb2_buffer *vb, struct vb2_plane *planes);
+ 	void (*copy_timestamp)(struct vb2_buffer *vb, const void *pb);
++	void (*trace_streamon)(struct vb2_queue *q);
++	void (*trace_streamoff)(struct vb2_queue *q);
+ };
+ 
+ /**
+diff --git a/include/trace/events/v4l2.h b/include/trace/events/v4l2.h
+index 248bc09bfc99..a4001344ece0 100644
+--- a/include/trace/events/v4l2.h
++++ b/include/trace/events/v4l2.h
+@@ -262,6 +262,44 @@ DEFINE_EVENT(vb2_v4l2_event_class, vb2_v4l2_qbuf,
+ 	TP_ARGS(q, vb)
+ );
+ 
++/* Events for stream on/off.
++ *
++ * These events will be fired every time a vb2 queue starts or stops streaming:
++ * on VIDIOC_STREAMON/VIDIOC_STREAMOFF, with the read()/write() emulation, or
++ * when the queue is released while streaming (e.g. on file close).
++ * client_id is the unique identifier of the struct v4l2_fh owning the queue.
++ * Queues without an owner (see &vb2_queue.owner) are not traced.
++ * type is the &enum v4l2_buf_type of the queue being started or stopped.
++ *
++ * Note that this event can be fired multiple times for a given client_id.
++ * E.g.: mem2mem drivers expect stream on/off on both output and capture queues.
++ */
++DECLARE_EVENT_CLASS(v4l2_stream_class,
++	TP_PROTO(u64 client_id, u32 type),
++	TP_ARGS(client_id, type),
++
++	TP_STRUCT__entry(__field(u64, client_id)
++			 __field(u32, type)
++	),
++
++	TP_fast_assign(__entry->client_id = client_id;
++		       __entry->type = type;
++	),
++
++	TP_printk("client_id = %llu, type = %s",
++		  __entry->client_id, show_type(__entry->type))
++);
++
++DEFINE_EVENT(v4l2_stream_class, v4l2_streamon,
++	TP_PROTO(u64 client_id, u32 type),
++	TP_ARGS(client_id, type)
++);
++
++DEFINE_EVENT(v4l2_stream_class, v4l2_streamoff,
++	TP_PROTO(u64 client_id, u32 type),
++	TP_ARGS(client_id, type)
++);
++
+ #endif /* if !defined(_TRACE_V4L2_H) || defined(TRACE_HEADER_MULTI_READ) */
+ 
+ /* This part must be outside protection */
 
 -- 
 2.56.1
