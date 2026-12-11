@@ -2,78 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 080B9606A338
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 20:24:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EA06606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 11 Dec 2026 20:24:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qJcoREbW;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pkZAgKV0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WZDg2Rt1;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Kj1eQJl4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:From:Subject:Message-ID:Mime-Version:Date:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Type:Cc:To:From:Subject:Message-ID:References:Mime-Version:
+	In-Reply-To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=UOKsw4sG9utMI4PeR1WmHVzSYzr3bzC87ZWifQJ671o=; b=qJcoREbWqeuOaR1CdT/wFQU5Zq
-	4PMQBmD+xRdZsC2ZZPTWDTFYI1GyMbOpWHvHEN9uKv4KTIDlwgVS2/ylz7Yq4MgwaFfc1Hmv3sv0r
-	xNSg35QllPgJmqFRq141ISR/Z6JodRXeTJSPYFnibuAmXJHKNE+b8qMN2406N9kcX6ZPWC9OmnkTC
-	3ZM+/Vn5K8APULr9UmxiFAqlra+CaAJ8E0WB0VN6oqo327/S+DUibLJO/S/UCBEW63P1JzaaOGZuM
-	Viu/idATykNVKBBwUq06gEFeMj/5FARZmH0gnMXOwWpQCM0Nur/p7IlwXBc3o7/DbJ/VR8PwcqIMC
-	hCRVUOBw==;
+	bh=77U5AxdIzeIRJhIdMqKTwWROHu180jhKLcf6UlUFvuM=; b=WZDg2Rt1o3Evv9qGJutpOFO1Hy
+	k/htkSiK+Q7BKvZ+/WAPFOq+Dosqlf1jd5lXe5q1+i/l6Nl+VpP9jpw5rHNfwt7jJKyWd5Gx92xet
+	6WUZMUDPFVuMyYufLWZog63szGSc4ImZu6JHZDHFH/yjWmIuf4RXPlzjJVzUHEFmNjH83gRPcuN1C
+	AJaW/XjJ/1kLLeeR4+N2CiMQNTNzPeEAnd5nkaxvi+9pmQOhpHRBLYP2tAIfTGR2o6S5rdO4Z3tBy
+	kYtYLOJVOHsYsO6C190t9tPX/5oPFtZl/EK9dTQ9wTug7t2c/jfxbQZlAC+GDt9svr73bPqDgfL0L
+	tT1v5eXg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc7A6-00000001uyQ-3gEp;
-	Fri, 11 Dec 2026 20:24:14 +0000
-Received: from mail-ej1-x645.google.com ([2a00:1450:4864:20::645])
+	id 1xc7AB-00000001uzb-45qu;
+	Fri, 11 Dec 2026 20:24:19 +0000
+Received: from mail-ed1-x545.google.com ([2a00:1450:4864:20::545])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc7A4-00000001uxf-3j6j
+	id 1xc7A5-00000001uxr-3n9F
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 11 Dec 2026 20:24:14 +0000
-Received: by mail-ej1-x645.google.com with SMTP id a640c23a62f3a-c5101fd59e3so57574166b.0
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 12:24:11 -0800 (PST)
+	Fri, 11 Dec 2026 20:24:15 +0000
+Received: by mail-ed1-x545.google.com with SMTP id 4fb4d7f45d1cf-6b6fb975053so1281557a12.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 11 Dec 2026 12:24:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797020649; x=1797625449; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1797020651; x=1797625451; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=UOKsw4sG9utMI4PeR1WmHVzSYzr3bzC87ZWifQJ671o=;
-        b=pkZAgKV04FcviqqQ9d/Cr61FehS0TFGmPxpWB7Oqz5NHePTWTgZDY3Ubw6t6G0zRfm
-         6oUBh6m2pgsSr89E6ppcwkBMYh1gusx2BLDr+P08ePhU8qyAK0g8yj3oLEcJ/T8lbxRk
-         gSPGZun0G7bSbqRAvKgeEzXrxNI8tW5Qnh+6P1k94kjxJDYa8Va6In2sIAGtY4pchCtS
-         OMA2hoIKs8ta2OjbqdCdlrARZqzPp/1jkL+nWe8WDsI0xCoRrMxJC/AmEF9YMIjsSDOy
-         zyI2fv9EjH5+zgWQnc5PSHQvET8w3QNfqs/x/a7ssMbFooos1F3qVvePf42PbPSfa8wz
-         tOiA==
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=77U5AxdIzeIRJhIdMqKTwWROHu180jhKLcf6UlUFvuM=;
+        b=Kj1eQJl4xuoJF3b57c/YzngTAQ3m5s2XyekA3kjucNbyjDBo28i+o6u6oqK6MhY3Tt
+         NESZHFYfnrhd2NW2IfuSytP4mJ0fuXxPLjsXXaZVhmU9S+4O+NO+3aK4vmC+U/h81Vqw
+         9hCqNWPLrHJmbpBcN6lVBB0VKL69817lumr0wIIbDkOEjqAH5qunoxJHMKwUybK4/4xM
+         D3VTCygOOuUP/9FAk7cudT5CgYH1GsrFUf63DDaFITiBbErZvT9D3Apclv01+neHip3j
+         5bM/Q7UEYwih3XGbSb+1reEeSmnHRM0SDt24QuPt6TYc2qYxOTdRxDDaS5UKi09on4O1
+         BSsQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797020649; x=1797625449;
+        d=1e100.net; s=20260707; t=1797020651; x=1797625451;
         h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UOKsw4sG9utMI4PeR1WmHVzSYzr3bzC87ZWifQJ671o=;
-        b=mX+bPP19NxL11sSooJrTUIYcfgdMWpPoCgGSum9LKavXhw0Vx8Yu93AVaEgukg9lii
-         BYUfCzaiy/PuCilFZabIIH/TdZ/ZIBKBG5/MG6L30NvtO5lSpgnERIdsc7ayZIxnqPGJ
-         ECOwy4+hnE5EFCAm/m21/y/QAJKW5v6Lx1tMGOWoFLUCAlcDin1Pj86cCJOzKW0rdUgV
-         yQfUcjvcFc+qAG4IFun6U2lSMANf4NtdG8IlLGNWIDNmwXgKO8289B0t5msM7IcH6DoZ
-         wgPZr+jrhUHNDZutBZXUSv6uVtpUAqEEjWc+V0fEdPn1DWq1dp1MJMTKZK8XZnM2iKjt
-         Kglg==
-X-Forwarded-Encrypted: i=1; AL+hErFhVwyhTU7w+6GwlkV1KChhnIf4VmHBT5v6hDO9QpyJavCZB3MzOYYh/ED2oEZEFzDlLOhpnptpkgVwTWRnd8+E@lists.infradead.org
-X-Gm-Message-State: AB4q+uFOZb4XRdLFxoVjUD7yIgtQyR4fixvkEY1g2MLak9miBXkFWKiW
-	FCBMrNDjkFy3gx3y1LAVknOlJrSrLJKYNeFsFBrtt0poNhpBgij5qcEenvPL03rcrjoT3IMdgh5
-	V9g==
-X-Received: from ejbhb8.prod.google.com ([2002:a17:906:b888:b0:c55:9021:cc3d])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:80d:b0:c55:7123:77e3
- with SMTP id a640c23a62f3a-c55d1130236mr327826766b.22.1797020649112; Fri, 11
- Dec 2026 12:24:09 -0800 (PST)
-Date: Fri, 11 Dec 2026 21:20:45 +0100
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=77U5AxdIzeIRJhIdMqKTwWROHu180jhKLcf6UlUFvuM=;
+        b=1qtGa2BaPeLa66eVInTtaTvciJZvJ7gWaKqECjN5Hl448+C36fKWMP5wv6W8hq0o76
+         3KH4bs9LafjgRO6UCcIUnIql29xdS83aR7dpofgcQVy9xe0dSb9N5Kw63uGIupCwLy0i
+         PTplBVGFfZy730e4gccm6vykTwR7/N7O+qBCVwTsOQWPvsdjsTUJasQZRM93kloNarQi
+         xI8p9nHG9Qf1p4579H63PmsSANZ4pki6WGsjLtpFq+Mmva7EOkCWGOqun5drKlnR/bNJ
+         ujyX2eZXplCAV/oYPKzUN5213Wk3GwKwMQEVzxuG/cRA1DtrPJ0qA4yXHnxDDy88xCWG
+         OnXA==
+X-Forwarded-Encrypted: i=1; AL+hErFpIXSWEYPAq8WCRYtrROve0Ya6WFwlnZdI7hhL7ochNfy7CD0B+lqZyQH3i/BlU2ypQ3Imol03Oy4RDpnieDOt@lists.infradead.org
+X-Gm-Message-State: AB4q+uFL0jW5Ae3BoGGvciT5i/09OJdsIn0I084T4b8kut3yaHpszYIH
+	SHQm04EGas6KTkUfHnZ1t2rZugsUlJj+YSTB3FV+kAy6+ah7AKKsAWHC5oQ0vXdUwgnViEkbO4Q
+	E1A==
+X-Received: from edvf4.prod.google.com ([2002:a05:6402:1604:b0:6bb:1f33:f068])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6402:c891:20b0:6bc:6c6b:350e
+ with SMTP id 4fb4d7f45d1cf-6c16d26a54dmr1829675a12.19.1797020650467; Fri, 11
+ Dec 2026 12:24:10 -0800 (PST)
+Date: Fri, 11 Dec 2026 21:20:46 +0100
+In-Reply-To: <20261211-mte-batch-thp-alloc-v1-0-96b812f08912@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAB5bHGsC/02O0WrEIBBFfyX43AHHxCTmV8o+6Dg2QrKxapfCs
- v9eyS5sH8+Fc7h3UThHLmLp7iLzLZZ4XBvgRydotdcvhugbCyXViErOsFcGZyutUNcEdtsOAjk
- PKpDRGIIRzUyZQ/w9q5+XJ2f+/mnx+hzf7aU7y6jMWU62rTZFCGrWVuMQ0PrlhuL/n5ejJL6dl
- bfEuYAPo/NGT67JL8/ZwkDHvse6dBIVD44kct8bO2pPE2mDMzrNwfW9wwk9KhKXx+MP34oJAB0 BAAA=
-X-Change-Id: 20261208-mte-batch-thp-alloc-0842fc951ff9
+References: <20261211-mte-batch-thp-alloc-v1-0-96b812f08912@google.com>
 X-Mailer: b4 0.14.3
-Message-ID: <20261211-mte-batch-thp-alloc-v1-0-96b812f08912@google.com>
-Subject: [PATCH 0/2] arm64: Batch MTE tagging on multi-page allocations
+Message-ID: <20261211-mte-batch-thp-alloc-v1-1-96b812f08912@google.com>
+Subject: [PATCH 1/2] arm64: Add helper for batch-unlocking of MTE pages
 From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
 To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
 	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>, David Hildenbrand <david@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>
@@ -85,8 +83,8 @@ Cc: Mark Rutland <mark.rutland@arm.com>, Vincenzo Frascino <vincenzo.frascino@ar
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_122413_019762_4FA8D733 
-X-CRM114-Status: GOOD (  10.90  )
+X-CRM114-CacheID: sfid-20261211_122413_969221_79D9BC55 
+X-CRM114-Status: GOOD (  15.25  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -102,219 +100,85 @@ X-Spam-Status: No, score=-27.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-(Based on my MTE page tagging helper APIs [1])
+Prepare for a change which will batch tag initialization, moving from
+per-page lock-tag-unlock to full-range (or subrange batched) lock-all,
+tag-all, unlock-all. The last step will be handled by the helper this
+change introduces, mte_finalize_pages().
 
-During the allocation of multi-page PROT_MTE folios with __GFP_ZEROTAGS,
-such as enabled by [2] for anonymous (m)THP faults, post_alloc_hook()
-invokes tag_clear_highpages(), which currently iterates one order-0 page
-at a time: locking each page (try_page_mte_tagging()), clearing its tags
-(and optionally its data), and immediately unlocking it with a barrier
-(set_page_mte_tagged()).
+For now, use it to implement the existing set_page_mte_tagged().
 
-As detailed in [2] and illustrated below, the constant interruption of
-the multi-page pass with accesses and barriers leads to a heavy loss of
-performance over an uninterrupted pass.
-
-Since tag_clear_highpages() operates on newly allocated pages that are
-not yet shared, this series batches the three phases across the full
-range: lock all pages, tag (and optionally clear data) in one contiguous
-pass, and finalize all pages with a single smp_wmb().
-
-Future series will propose extending this approach to tag sync-ing and
-KVM. As those deal with pages that can be accessed concurrently, I am
-expecting them to be more contentious since they will increase the worst
-case time spent spinning on the accessed page. For now, focus on the
-straightforward case.
-
-# Performance Gains
-
-Measured on Google Tensor G3 through G6 (android16-6.12 with [1] and
-[2] backported) using the same THP sysfs configuration, CPU/frequency
-pinning, and workload as [2]:
-
-    # '--prot' introduced by [3] and 'populate-only' by [4]
-    taskset -c $CPU perf bench -f simple mem mmap -f populate-only \
-        --prot read,write,mte -s $SZ -l $LOOPS
-
-with SZ=3D2MB, LOOPS=3D200 warm and SZ=3D128MB, LOOPS=3D1 cold.
-
-For good measure, I used order-0 allocations as a control group and they
-remained flat across all configurations.
-
-## Default (init_on_alloc=3D0 init_on_free=3D0)
-
-With init_on_free=3D0, tag_clear_highpages() calls mte_clear_highpages().
-
-Speedups of this series combined with [2]:
-
-                           64 KiB                      2 MiB
-                  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D
-  [SoC:CPU]Model     warm         cold          warm         cold
-  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-  [G3:3]A510       1.54-1.58x   1.76-1.80x    2.62-2.69x   2.99-3.02x
-  [G4:3]A520       1.69-1.73x   2.01-2.06x    2.70-2.76x   2.85-2.88x
-  [G5:1]A520       1.64-1.71x   2.01-2.05x    2.39-2.44x   2.61-2.68x
-  [G3:7]A715       1.60-1.65x   2.44-2.63x    2.49-2.72x   3.44-3.59x
-  [G4:6]A720       1.76-1.77x   2.67-2.69x    1.75-1.78x   3.58-3.71x
-  [G5:4]A725       1.78-1.82x   3.03-3.05x    1.77-1.81x   2.73-2.93x
-  [G5:6]A725       1.80-1.82x   2.98-3.15x    1.77-1.81x   2.82-3.07x
-  [G6:1]C1-Pro     1.84-1.87x   4.41-4.44x    2.19-2.21x   6.30-6.32x
-  [G6:5]C1-Pro     1.89-1.96x   4.83-4.88x    2.33-2.36x   6.48-6.66x
-  [G3:8]X3         1.70-1.94x   4.48-5.15x    2.18-2.30x   3.75-3.81x
-  [G4:7]X4         2.00-2.08x   2.77-2.95x    2.62-2.72x   4.01-4.11x
-  [G5:7]X4         1.94-1.98x   2.69-2.90x    2.64-2.70x   2.78-3.19x
-  [G6:6]C1-Ultra   1.71-1.76x       ~         2.43-2.52x   3.71-3.81x
-  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-
-Note that the regressions observed in [2] (e.g. C1-Ultra 2 MiB cold or
-Cortex-X3 2 MiB warm) are completely gone, shown to be artifacts of the
-unnecessary interruptions.
-
-For reference, speedups of this series alone on top of [2]:
-
-                           64 KiB                      2 MiB
-                  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D
-  [SoC:CPU]Model     warm         cold          warm         cold
-  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-  [G3:3]A510       1.04-1.08x   1.03-1.05x    1.27-1.33x   1.30-1.31x
-  [G4:3]A520       1.05-1.08x   1.03-1.04x    1.25-1.33x   1.24-1.26x
-  [G5:1]A520       1.03-1.06x   1.06-1.07x    1.12-1.16x   1.14-1.19x
-  [G3:7]A715       0.98-1.12x   0.94-1.08x    0.99-1.13x   0.97-1.01x
-  [G4:6]A720         1.09x      0.97-0.98x    1.14-1.15x   1.06-1.10x
-  [G5:4]A725       1.08-1.10x   1.04-1.05x    1.13-1.16x   0.93-1.01x
-  [G5:6]A725       1.09-1.10x   1.01-1.07x    1.12-1.17x   0.93-1.01x
-  [G6:1]C1-Pro     1.06-1.07x   1.23-1.33x    1.07-1.09x   1.29-1.36x
-  [G6:5]C1-Pro     1.07-1.09x   1.24-1.34x    1.11-1.12x   1.28-1.36x
-  [G3:8]X3         1.31-1.55x   1.73-1.96x    2.49-2.69x   2.40-2.57x
-  [G4:7]X4         1.31-1.35x   2.07-2.16x    1.22-1.25x   2.79-2.83x
-  [G5:7]X4         1.26-1.32x   1.83-1.93x    1.42-1.46x   2.15-2.48x
-  [G6:6]C1-Ultra   1.15-1.18x   1.67-1.68x    1.40-1.44x   6.11-6.24x
-  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-
-## Tag-Only Path (init_on_alloc=3D0 init_on_free=3D1)
-
-With init_on_free=3D1, tag_clear_highpages() calls mte_tag_highpages(),
-which currently uses STGM.
-
-Speedups of this series combined with [2]:
-
-                           64 KiB                      2 MiB
-                  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D
-  [SoC:CPU]Model     warm         cold          warm         cold
-  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-  [G3:3]A510       0.96-0.98x       ~         0.81-0.87x   0.98-0.99x
-  [G4:3]A520       0.99-1.04x     0.96x       0.89-0.94x   0.96-0.97x
-  [G5:1]A520           ~        0.95-0.96x        ~        0.96-0.97x
-  [G3:7]A715       0.92-0.99x   1.14-1.21x    0.71-0.86x   1.05-1.11x
-  [G4:6]A720       0.97-0.98x   1.31-1.32x    0.93-1.00x   1.43-1.45x
-  [G5:4]A725           ~        1.28-1.30x        ~        1.38-1.41x
-  [G5:6]A725       0.99-1.04x   1.30-1.31x    1.01-1.02x   1.41-1.42x
-  [G6:1]C1-Pro     1.12-1.19x   1.44-1.45x    1.11-1.15x   1.55-1.57x
-  [G6:5]C1-Pro     1.16-1.33x   1.46-1.47x    1.22-1.26x   1.55-1.59x
-  [G3:8]X3         0.90-1.00x   1.11-1.15x    0.88-1.01x   1.03-1.05x
-  [G4:7]X4         1.21-1.23x   1.44-1.46x    1.00-1.05x   1.87-1.91x
-  [G5:7]X4         1.29-1.35x   1.52-1.54x        ~        1.98-2.01x
-  [G6:6]C1-Ultra   1.18-1.23x   2.31-2.33x      0.95x      2.40-2.50x
-  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-
-To get numbers more representative of the final result I am aiming for,
-I also measured with both the baseline kernel and kernel under test
-including my patches (on top of [5]) teaching mte_tag_highpages() to use
-DC GVA instead of STGM.
-
-As shown in [6], this is due to STGM does not taking proper advantage of
-the DSU and cache integration on early LITTLE cores, like DC GVA does.
-
-Speedups of [2], this series, and DC GVA against baseline with DC GVA:
-
-                           64 KiB                      2 MiB
-                  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D
-  [SoC:CPU]Model     warm         cold          warm         cold
-  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-  [G3:3]A510       1.00-1.04x   1.03-1.06x    1.10-1.12x   1.11-1.12x
-  [G4:3]A520       1.05-1.06x   1.09-1.11x    1.09-1.20x   1.21-1.23x
-  [G5:1]A520       1.03-1.08x   1.11-1.14x    1.10-1.13x   1.27-1.33x
-  [G3:7]A715       0.83-1.14x   1.12-1.27x    0.77-0.88x   1.06-1.16x
-  [G4:6]A720       0.98-0.99x   1.30-1.32x        ~        1.43-1.48x
-  [G5:4]A725           ~        1.29-1.30x    1.01-1.02x   1.41-1.43x
-  [G5:6]A725           ~        1.29-1.31x    1.00-1.04x   1.41-1.45x
-  [G6:1]C1-Pro     1.15-1.26x     1.44x       1.15-1.18x   1.57-1.58x
-  [G6:5]C1-Pro     1.21-1.53x     1.46x       1.27-1.32x   1.58-1.60x
-  [G3:8]X3         0.91-1.12x   1.01-1.07x    0.88-1.02x   1.00-1.09x
-  [G4:7]X4         1.19-1.22x   1.46-1.47x    1.02-1.06x   1.87-1.90x
-  [G5:7]X4         1.26-1.36x   1.49-1.50x        ~        1.95-2.00x
-  [G6:6]C1-Ultra   1.09-1.15x   2.37-2.41x    0.97-0.98x   2.45-2.52x
-  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-
-[1]: https://lore.kernel.org/r/20261201-mte-page-helpers-v1-0-5aab4a7a7ebc@=
-google.com
-[2]: https://lore.kernel.org/all/20261211-mm-zero-thp-tags-with-data-v1-0-7=
-503207c0d31@google.com
-[3]: https://lore.kernel.org/all/20261201-perf-prot-mte-v1-0-4dc4e1da7460@g=
-oogle.com
-[4]: https://lore.kernel.org/all/20261201-perf-populate-only-v1-1-5053b83e6=
-45c@google.com
-[5]: https://lore.kernel.org/r/20261201-mte-page-optim-v1-0-322b9e4096c7@go=
-ogle.com
-[6]: https://lore.kernel.org/all/20261211-mte-page-dc-gva-v1-1-bd3ae7e5274d=
-@google.com
+Note that the new name favors a terminology based on the action/process
+(initialization =3D lock+tag+finalize) instead of using the overloaded
+term "tagged", which can be confusing since all pages are already
+"tagged" (i.e. mapped as Normal Tagged Memory) but also haven't yet been
+"tagged" (i.e. poisoned by KASAN or colored by userspace).
 
 Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 ---
-Pierre-Cl=C3=A9ment Tosi (2):
-      arm64: Add helper for batch-unlocking of MTE pages
-      arm64: Batch tagging in tag_clear_highpages()
-
  arch/arm64/include/asm/mte.h | 17 ++++++++++++++---
- arch/arm64/mm/fault.c        | 18 ++++++++++--------
- 2 files changed, 24 insertions(+), 11 deletions(-)
----
-base-commit: 012e4bc01e339a65dc7c59181b5efb33b171d12c
-change-id: 20261208-mte-batch-thp-alloc-0842fc951ff9
-prerequisite-change-id: 20261129-mte-page-api-f285a514f1ad:v1
-prerequisite-patch-id: fc2943d14606f01e9594700b3b8e616a4e66d1d7
-prerequisite-patch-id: 87fc04e73de4eaf7d0d5ab4be5718e362dc47409
-prerequisite-patch-id: 0925d5cf3e744a9d6a71462a7198cfea73bb737c
-prerequisite-patch-id: 1ef6c57e30b209f30577f98d8e289e77977964ed
-prerequisite-change-id: 20261201-mte-page-helpers-df6bd957ba51:v1
-prerequisite-patch-id: fc2943d14606f01e9594700b3b8e616a4e66d1d7
-prerequisite-patch-id: 87fc04e73de4eaf7d0d5ab4be5718e362dc47409
-prerequisite-patch-id: 0925d5cf3e744a9d6a71462a7198cfea73bb737c
-prerequisite-patch-id: 1ef6c57e30b209f30577f98d8e289e77977964ed
-prerequisite-patch-id: ac81e5ddbba72ec8ea464c767aedc522426b62c2
-prerequisite-patch-id: 1b3139b0bad170d61d8967218baf6ece07710e20
-prerequisite-patch-id: 3a8504e0a14189c4ee1c580b96449657f809d78b
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-Best regards,
+diff --git a/arch/arm64/include/asm/mte.h b/arch/arm64/include/asm/mte.h
+index c63a077f50ca..e970e1e77699 100644
+--- a/arch/arm64/include/asm/mte.h
++++ b/arch/arm64/include/asm/mte.h
+@@ -36,16 +36,22 @@ void mte_free_tag_storage(char *storage);
+ /* simple lock to avoid multiple threads tagging the same page */
+ #define PG_mte_lock	PG_arch_3
+=20
+-static inline void set_page_mte_tagged(struct page *page)
++static inline void mte_finalize_page_nosync(struct page *page)
+ {
+ 	VM_WARN_ON_ONCE(folio_test_hugetlb(page_folio(page)));
++	set_bit(PG_mte_tagged, &page->flags.f);
++}
+=20
++static inline void mte_finalize_pages(struct page *page, unsigned long npa=
+ges)
++{
+ 	/*
+ 	 * Ensure that the tags written prior to this function are visible
+ 	 * before the page flags update.
+ 	 */
+ 	smp_wmb();
+-	set_bit(PG_mte_tagged, &page->flags.f);
++
++	for (unsigned long i =3D 0; i < npages; i++)
++		mte_finalize_page_nosync(page + i);
+ }
+=20
+ static inline bool page_mte_tagged(struct page *page)
+@@ -110,7 +116,7 @@ size_t mte_probe_user_range(const char __user *uaddr, s=
+ize_t size);
+ /* unused if !CONFIG_ARM64_MTE, silence the compiler */
+ #define PG_mte_tagged	0
+=20
+-static inline void set_page_mte_tagged(struct page *page)
++static inline void mte_finalize_pages(struct page *page, unsigned long npa=
+ges)
+ {
+ }
+ static inline bool page_mte_tagged(struct page *page)
+@@ -156,6 +162,11 @@ static inline int mte_ptrace_copy_tags(struct task_str=
+uct *child,
+=20
+ #endif /* CONFIG_ARM64_MTE */
+=20
++static inline void set_page_mte_tagged(struct page *page)
++{
++	mte_finalize_pages(page, 1);
++}
++
+ #if defined(CONFIG_HUGETLB_PAGE) && defined(CONFIG_ARM64_MTE)
+ static inline void folio_set_hugetlb_mte_tagged(struct folio *folio)
+ {
+
 --=20
-Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+2.56.1.987.g2ec0ab4260-goog
 
 
